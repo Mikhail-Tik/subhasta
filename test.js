@@ -206,6 +206,13 @@ function run(){try{const d=w.document;const q=s=>d.querySelector(s),qa=s=>Array.
      R.w1812('battles');assert(qa('.wd-card [data-ru-b12]').length===W12.battles.length,'v36: 1812 lists every battle');R.battle(W12.battles[0].id);assert(q('.wd-card .wd-ch').textContent.length>2,'v36: a battle opens');
      if(W12.wp.scenes.length){R.scene(W12.wp.scenes[0].id);assert(/War and Peace|Война и мир/.test(q('.wd-card .wd-ck').textContent),'v36: a scene of War and Peace opens');}
      assert(W12.wp.scenes.every(x=>x.y>=1805&&x.y<=1820),'v36: the novel’s scenes keep its years');
+     /* v37: the time machine, when its record has a battle */
+     const FX=G('FIELD');if(FX&&FX.battles&&Object.keys(FX.battles).length){const id=Object.keys(FX.battles)[0],B=FX.battles[id],FF=w.__FIELD;
+       assert(B.field&&B.field.center&&B.field.center[0]>-180&&(B.units||[]).length>=3&&(B.hours||[]).length>=3,'v37: the field has a centre, units and hours: '+id);
+       assert((B.units||[]).every(u=>(u.at||[]).every(a=>typeof a.h==='string'&&Array.isArray(a.ll))),'v37: every unit stands somewhere at a stated hour');
+       assert(FF.open(id)&&q('.tm')&&!q('.tm').hidden&&/Машина времени|time machine/i.test(q('.tm-k').textContent),'v37: the time machine opens');FF.set({min:12*60});assert(FF.state().min===720,'v37: the hour moves');
+       const u0=B.units[0];assert(FF.select(u0.id)&&q('.tm-sel')&&!q('.tm-sel').hidden,'v37: a unit opens its soldier');FF.close();assert(q('.tm').hidden,'v37: the field closes');}
+     if(FX&&(FX.uniforms||[]).length){assert(FX.uniforms.every(u=>u.colours&&/^#[0-9a-f]{3,8}$/i.test(u.colours.coat||'')),'v37: every uniform has its coat colour');assert(/<svg/.test(w.__FIELD.svg(FX.uniforms[0].id)),'v37: a soldier is drawn');}
      if(RU.stories.find(x=>x.id==='war-and-peace-1812')){R.story('war-and-peace-1812',0);assert(/1\/\d+/.test(q('.wd-card .wd-ck').textContent),'v36: the novel plays as a story');}}}
    w.__S.go('world');w.__WORLD.mode('now');
    w.__WORLD.player('gagosian');assert(w.__WORLD.net().sel==='gagosian'&&/8 other offices|other offices/.test(q('.wd-ch').textContent),'a player card opens with its offices');q('.wd-x').click();
