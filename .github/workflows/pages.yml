@@ -15,6 +15,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # The job names the environment so that SITE_PASSWORD is found whether it was saved as a repository secret or as a secret of
+    # the github-pages environment (Settings → Environments → github-pages).
+    environment:
+      name: github-pages
     steps:
       - uses: actions/checkout@v4
       # The website behind a password — tools/lock_site.js encrypts every .html under docs/ (AES-256-GCM, PBKDF2 600k) into a .bin
