@@ -1,0 +1,1576 @@
+{
+ "asof": "2026-11-30",
+ "stories": [
+  {
+   "id": "kulikovo-1380",
+   "n": {
+    "en": "The Battle of Kulikovo, 1380",
+    "ru": "Куликовская битва, 1380"
+   },
+   "years": [
+    1378,
+    1918
+   ],
+   "lede": {
+    "en": "In the late summer of 1380 Dmitry of Moscow led the Russian princes’ army from Kolomna across the Oka and the Don to meet Mamai of the Golden Horde. The march, the day on the field by the Nepryadva, and what the record can and cannot tell: the numbers, the legends, the site itself.",
+    "ru": "На исходе лета 1380 года московский князь Дмитрий повёл войско русских князей из Коломны за Оку и Дон навстречу Мамаю, правителю Золотой Орды. Поход, день на поле у Непрядвы — и то, что источники позволяют и не позволяют утверждать: числа, предания, само место битвы."
+   },
+   "steps": [
+    {
+     "y": 1378,
+     "ll": [
+      47.9,
+      46.0
+     ],
+     "z": 3,
+     "h": {
+      "en": "The Horde divided",
+      "ru": "Орда в раздоре"
+     },
+     "t": {
+      "en": "After Khan Berdi Beg was killed in 1359 the Golden Horde fell into its “Great Troubles”. Mamai was not a descendant of Genghis Khan; he ruled the western Horde through khans he enthroned. Tokhtamysh took the eastern Horde with Timur’s support. Dmitry of Moscow had paid Mamai no tribute since 1374. In 1378 Mamai’s commander Begich was beaten on the river Vozha.",
+      "ru": "После убийства хана Бердибека в 1359 году в Золотой Орде началась «Великая замятня». Мамай не был потомком Чингисхана и правил западной частью Орды через ханов, которых сам возводил на престол. Восточную часть при поддержке Тимура занял Тохтамыш. Московский князь Дмитрий с 1374 года не платил Мамаю дани. В 1378 году мурза Бегич, посланный Мамаем, был разбит на реке Воже."
+     },
+     "wiki": {
+      "en": "Battle of Kulikovo",
+      "ru": "Куликовская битва"
+     },
+     "people": [
+      "dmitry-donskoy"
+     ],
+     "src": [
+      [
+       "Wikipedia (en): Battle of Kulikovo",
+       "https://en.wikipedia.org/wiki/Battle_of_Kulikovo"
+      ],
+      [
+       "Wikipedia (en): Dmitry Donskoy",
+       "https://en.wikipedia.org/wiki/Dmitry_Donskoy"
+      ]
+     ]
+    },
+    {
+     "y": 1380,
+     "ll": [
+      55.752,
+      37.618
+     ],
+     "z": 4,
+     "h": {
+      "en": "Mamai’s allies",
+      "ru": "Союзники Мамая"
+     },
+     "t": {
+      "en": "In 1380 Mamai allied himself with Jogaila of Lithuania. Jogaila’s brothers Andrei of Polotsk and Dmitri of Bryansk fought on Moscow’s side. Oleg of Ryazan, whose capital Mamai had burnt in 1378, is said to have taken Mamai’s side; the fact is sometimes challenged. Mamai’s envoys demanded a larger tribute. Dmitry gathered the princes’ regiments.",
+      "ru": "В 1380 году Мамай заключил союз с литовским князем Ягайло. Братья Ягайло, Андрей Полоцкий и Дмитрий Брянский, воевали на стороне Москвы. Олег Рязанский, чью столицу Мамай сжёг в 1378 году, как считается, встал на сторону Мамая; это иногда оспаривают. Послы Мамая потребовали увеличить дань. Дмитрий стал собирать полки князей."
+     },
+     "wiki": {
+      "en": "Dmitry Donskoy",
+      "ru": "Дмитрий Донской"
+     },
+     "people": [
+      "dmitry-donskoy"
+     ],
+     "src": [
+      [
+       "Wikipedia (en): Battle of Kulikovo",
+       "https://en.wikipedia.org/wiki/Battle_of_Kulikovo"
+      ]
+     ]
+    },
+    {
+     "y": 1380,
+     "ll": [
+      56.31,
+      38.13
+     ],
+     "z": 5,
+     "h": {
+      "en": "The blessing of Sergius",
+      "ru": "Благословение Сергия"
+     },
+     "t": {
+      "en": "Tradition has Sergius of Radonezh bless Dmitry before the march, once he was certain that the prince had tried every peaceful means, and send the monks Peresvet and Oslyabya with him. The sources contradict each other. The Life of Sergius dates from about 1418. The historian Charles Halperin holds that the meeting described in the later Tale “almost certainly did not happen”.",
+      "ru": "По преданию, Сергий Радонежский благословил Дмитрия перед походом, убедившись, что князь испробовал все мирные средства, и послал с ним иноков Пересвета и Ослябю. Источники противоречат друг другу. Житие Сергия составлено около 1418 года. Историк Чарльз Гальперин считает, что встречи, описанной в позднем «Сказании», почти наверняка не было."
+     },
+     "vf": "U",
+     "src": [
+      [
+       "Wikipedia (en): Dmitry Donskoy",
+       "https://en.wikipedia.org/wiki/Dmitry_Donskoy"
+      ],
+      [
+       "Wikipedia (en): Battle of Kulikovo",
+       "https://en.wikipedia.org/wiki/Battle_of_Kulikovo"
+      ]
+     ]
+    },
+    {
+     "y": 1380,
+     "date": "1380-08-28",
+     "date_os": "1380-08-20",
+     "ll": [
+      55.079,
+      38.778
+     ],
+     "z": 5,
+     "h": {
+      "en": "Kolomna, August 1380",
+      "ru": "Коломна, август 1380 года"
+     },
+     "t": {
+      "en": "The army assembled at Kolomna in August 1380. On 20 August Dmitry reviewed it and moved west along the Oka. It was drawn up in six regiments under some 23 banners. Modern estimates give 15,000–20,000 men; the traditional figure is 50,000–60,000. The chronicles’ hundreds of thousands are judged unreliable.",
+      "ru": "Войско собралось в Коломне в августе 1380 года. 20 августа Дмитрий устроил ему смотр и двинулся на запад вдоль Оки. Войско делилось на шесть полков — около 23 стягов. Современные оценки — 15–20 тысяч человек, традиционная — 50–60 тысяч. Сотни тысяч, названные в летописях, считаются недостоверными."
+     },
+     "route": [
+      [
+       55.752,
+       37.618
+      ],
+      [
+       55.079,
+       38.778
+      ]
+     ],
+     "people": [
+      "dmitry-donskoy"
+     ],
+     "vf": "U",
+     "src": [
+      [
+       "Wikipedia (en): Battle of Kulikovo",
+       "https://en.wikipedia.org/wiki/Battle_of_Kulikovo"
+      ]
+     ]
+    },
+    {
+     "y": 1380,
+     "ll": [
+      54.86,
+      37.79
+     ],
+     "z": 5,
+     "h": {
+      "en": "Across the Oka at Lopasnya",
+      "ru": "Переправа через Оку у Лопасни"
+     },
+     "t": {
+      "en": "On 24–25 August the army crossed the Oka at Lopasnya and went south. On 6 September it reached the Don. A council decided to cross the river before Mamai’s allies could join him, and so to cut off its own retreat.",
+      "ru": "24–25 августа войско перешло Оку у Лопасни и пошло на юг. 6 сентября оно вышло к Дону. Военный совет решил перейти реку раньше, чем к Мамаю подоспеют союзники, — и тем самым отрезать себе путь к отступлению."
+     },
+     "route": [
+      [
+       55.079,
+       38.778
+      ],
+      [
+       54.86,
+       37.79
+      ],
+      [
+       53.68,
+       38.66
+      ]
+     ],
+     "people": [
+      "dmitry-donskoy"
+     ],
+     "src": [
+      [
+       "Wikipedia (en): Battle of Kulikovo",
+       "https://en.wikipedia.org/wiki/Battle_of_Kulikovo"
+      ]
+     ]
+    },
+    {
+     "y": 1380,
+     "date": "1380-09-16",
+     "date_os": "1380-09-08",
+     "ll": [
+      53.665,
+      38.652
+     ],
+     "z": 5,
+     "h": {
+      "en": "The morning of 8 September",
+      "ru": "Утро 8 сентября"
+     },
+     "t": {
+      "en": "On 8 September 1380, the feast of the Nativity of the Theotokos, the army crossed the Don in thick fog. The Nikon Chronicle says the bridges were then destroyed. It formed up on a “clean field” near the mouth of the Nepryadva. The ambush regiment of Vladimir the Bold and Dmitry Bobrok hid in an oak grove. Dmitry changed clothes and horse with the boyar Mikhail Brenok, who stood under the grand prince’s banner.",
+      "ru": "8 сентября 1380 года, в праздник Рождества Богородицы, войско в густом тумане перешло Дон. По Никоновской летописи, мосты за собой разрушили. Полки построились на «чистом поле» близ устья Непрядвы. Засадный полк Владимира Храброго и Дмитрия Боброка укрылся в дубраве. Дмитрий поменялся одеждой и конём с боярином Михаилом Бренком, который встал под великокняжеским стягом."
+     },
+     "wiki": {
+      "en": "Kulikovo Field",
+      "ru": "Куликово поле"
+     },
+     "people": [
+      "dmitry-donskoy"
+     ],
+     "src": [
+      [
+       "Wikipedia (en): Battle of Kulikovo",
+       "https://en.wikipedia.org/wiki/Battle_of_Kulikovo"
+      ],
+      [
+       "Wikipedia (en): Kulikovo Field",
+       "https://en.wikipedia.org/wiki/Kulikovo_Field"
+      ]
+     ]
+    },
+    {
+     "y": 1380,
+     "date": "1380-09-16",
+     "date_os": "1380-09-08",
+     "ll": [
+      53.66,
+      38.66
+     ],
+     "z": 6,
+     "h": {
+      "en": "Peresvet and Chelubey",
+      "ru": "Пересвет и Челубей"
+     },
+     "t": {
+      "en": "The battle opened with a single combat. Alexander Peresvet rode against the Horde’s champion, Temir-Murza, also called Chelubey. Both were killed in the first pass. The main clash began at the “sixth hour of the day”, about half past ten; Britannica says about noon.",
+      "ru": "Битва началась с поединка. Александр Пересвет выехал против ордынского богатыря Темир-мурзы, которого называют и Челубеем. Оба пали при первой же сшибке. Главное сражение началось в «шестой час дня», около половины одиннадцатого; «Британника» называет полдень."
+     },
+     "wiki": {
+      "en": "Alexander Peresvet"
+     },
+     "src": [
+      [
+       "Wikipedia (en): Battle of Kulikovo",
+       "https://en.wikipedia.org/wiki/Battle_of_Kulikovo"
+      ],
+      [
+       "Wikipedia (en): Alexander Peresvet",
+       "https://en.wikipedia.org/wiki/Alexander_Peresvet"
+      ],
+      [
+       "Encyclopaedia Britannica: Battle of Kulikovo",
+       "https://britannica.com/event/Battle-of-Kulikovo"
+      ]
+     ]
+    },
+    {
+     "y": 1380,
+     "date": "1380-09-16",
+     "date_os": "1380-09-08",
+     "ll": [
+      53.67,
+      38.64
+     ],
+     "z": 6,
+     "h": {
+      "en": "The ambush regiment",
+      "ru": "Засадный полк"
+     },
+     "t": {
+      "en": "The Horde broke the Large Regiment’s banner and killed Brenok. Then the cavalry in ambush struck its flank. The pursuit ran more than 50 km, to the river Krasivaya Mecha. Dmitry, wounded and faint, was “hardly found among the corpses”; the Chronicle Tale has him fight to the end. A third of the commanders of the 23 banners were dead. The army stood six days “on the bones”.",
+      "ru": "Ордынцы подрубили стяг Большого полка и убили Бренка. Тогда им во фланг ударила конница из засады. Погоня шла больше 50 км, до реки Красивой Мечи. Раненого, обессилевшего Дмитрия едва отыскали среди убитых; по «Летописной повести», он бился до конца. Погибла треть воевод, стоявших под 23 стягами. Шесть дней войско стояло «на костях»."
+     },
+     "people": [
+      "dmitry-donskoy"
+     ],
+     "src": [
+      [
+       "Wikipedia (en): Battle of Kulikovo",
+       "https://en.wikipedia.org/wiki/Battle_of_Kulikovo"
+      ],
+      [
+       "Encyclopaedia Britannica: Battle of Kulikovo",
+       "https://britannica.com/event/Battle-of-Kulikovo"
+      ]
+     ]
+    },
+    {
+     "y": 1380,
+     "ll": [
+      53.668,
+      38.64
+     ],
+     "z": 5,
+     "h": {
+      "en": "The dead and the numbers",
+      "ru": "Павшие и числа"
+     },
+     "t": {
+      "en": "No reliable figure for the losses exists. The Zadonshchina counts 253,000 fallen; one copy of the later Tale gives the Russians 1,320,000 men. Historians’ estimates of Dmitry’s army have fallen from 100,000–150,000 (1881) to 6,000–7,000 (2014). Legend buries the dead at Monastyrshchino; no burials have been found. Dmitry is said to have built a church of the Nativity over the graves.",
+      "ru": "Достоверных данных о потерях нет. «Задонщина» насчитывает 253 тысячи павших; один из списков позднего «Сказания» даёт русским 1 320 000 воинов. Оценки войска Дмитрия у историков снизились со 100–150 тысяч (1881) до 6–7 тысяч (2014). По преданию, павших похоронили в Монастырщине; захоронений не найдено. Считается, что над могилами Дмитрий поставил церковь Рождества Богородицы."
+     },
+     "vf": "U",
+     "src": [
+      [
+       "Wikipedia (en): Battle of Kulikovo",
+       "https://en.wikipedia.org/wiki/Battle_of_Kulikovo"
+      ],
+      [
+       "Wikipedia (en): Kulikovo Field",
+       "https://en.wikipedia.org/wiki/Kulikovo_Field"
+      ],
+      [
+       "Wikipedia (en): Dmitry Donskoy",
+       "https://en.wikipedia.org/wiki/Dmitry_Donskoy"
+      ],
+      [
+       "Encyclopaedia Britannica: Battle of Kulikovo",
+       "https://britannica.com/event/Battle-of-Kulikovo"
+      ]
+     ]
+    },
+    {
+     "y": 1380,
+     "ll": [
+      45.03,
+      35.38
+     ],
+     "z": 4,
+     "h": {
+      "en": "Mamai’s end",
+      "ru": "Конец Мамая"
+     },
+     "t": {
+      "en": "Mamai’s khan Muhammad Bolak was killed in the battle. Jogaila turned back to Lithuania without fighting. Men of Ryazan fell on stragglers of the returning army; the return of prisoners was settled in the Moscow–Ryazan treaties of 1381 and 1402. Mamai fled to Caffa, the Genoese port in the Crimea, and was killed there.",
+      "ru": "Хан Мамая Мухаммед-Булак погиб в битве. Ягайло повернул в Литву, не вступив в бой. Рязанцы нападали на отставших от возвращавшегося войска; возврат пленных оговорён в московско-рязанских договорах 1381 и 1402 годов. Мамай бежал в Кафу, генуэзский порт в Крыму, и был там убит."
+     },
+     "src": [
+      [
+       "Wikipedia (en): Battle of Kulikovo",
+       "https://en.wikipedia.org/wiki/Battle_of_Kulikovo"
+      ]
+     ]
+    },
+    {
+     "y": 1382,
+     "ll": [
+      55.752,
+      37.618
+     ],
+     "z": 5,
+     "h": {
+      "en": "Tokhtamysh takes Moscow, 1382",
+      "ru": "Тохтамыш берёт Москву, 1382"
+     },
+     "t": {
+      "en": "Two years later Tokhtamysh, now master of the whole Horde, sacked Moscow. Dmitry pledged loyalty and was confirmed as grand prince. Britannica calls Tokhtamysh “the real victor” of Kulikovo. Dmitry became known as Donskoy, “of the Don”. He died on 19 May 1389 and lies in the Cathedral of the Archangel in the Kremlin.",
+      "ru": "Через два года Тохтамыш, теперь хозяин всей Орды, разорил Москву. Дмитрий признал его власть и был утверждён великим князем. «Британника» называет Тохтамыша настоящим победителем Куликовской битвы. Дмитрия стали звать Донским. Он умер 19 мая 1389 года и погребён в Архангельском соборе Кремля."
+     },
+     "people": [
+      "dmitry-donskoy"
+     ],
+     "src": [
+      [
+       "Wikipedia (en): Battle of Kulikovo",
+       "https://en.wikipedia.org/wiki/Battle_of_Kulikovo"
+      ],
+      [
+       "Wikipedia (en): Dmitry Donskoy",
+       "https://en.wikipedia.org/wiki/Dmitry_Donskoy"
+      ],
+      [
+       "Encyclopaedia Britannica: Battle of Kulikovo",
+       "https://britannica.com/event/Battle-of-Kulikovo"
+      ]
+     ]
+    },
+    {
+     "y": 1475,
+     "ll": [
+      55.752,
+      37.618
+     ],
+     "z": 5,
+     "h": {
+      "en": "How the battle was written",
+      "ru": "Как писали о битве"
+     },
+     "t": {
+      "en": "The battle is known from few early texts. The short Chronicle Tale survives in chronicles of about 1450 and the 1490s, the expanded one in chronicles of the 1480s. The Zadonshchina, a poem modelled on the Tale of Igor’s Campaign, survives in six manuscripts, the earliest of the 1470s. The Tale of the Rout of Mamai dates from the 16th century; scholars hold it the youngest and least reliable. No source from the Horde’s side survives.",
+      "ru": "О битве известно из немногих ранних текстов. Краткая «Летописная повесть» дошла в летописях около 1450 года и 1490-х годов, пространная — в летописях 1480-х. «Задонщина», поэма, написанная по образцу «Слова о полку Игореве», сохранилась в шести списках, старший — 1470-х годов. «Сказание о Мамаевом побоище» относится к XVI веку; учёные считают его самым поздним и наименее надёжным. Ордынских источников не сохранилось."
+     },
+     "src": [
+      [
+       "Wikipedia (en): Battle of Kulikovo",
+       "https://en.wikipedia.org/wiki/Battle_of_Kulikovo"
+      ]
+     ]
+    },
+    {
+     "y": 1850,
+     "ll": [
+      53.6236,
+      38.6728
+     ],
+     "z": 5,
+     "h": {
+      "en": "The field today",
+      "ru": "Поле сегодня"
+     },
+     "t": {
+      "en": "Stepan Nechayev fixed the site in the 19th century. The field lies between the Nepryadva, the Krasivaya Mecha and the Don, about 140 km from Tula. A 28-metre column was raised on Red Hill in 1848–1850. The memorial church of St Sergius was built in 1913–1918 to a design by Alexey Shchusev. Finds of weapons are few, and the exact place is still debated.",
+      "ru": "Место битвы в XIX веке определил Степан Нечаев. Поле лежит между Непрядвой, Красивой Мечей и Доном, примерно в 140 км от Тулы. В 1848–1850 годах на Красном холме поставили 28-метровую колонну. Храм-памятник Сергия Радонежского построен в 1913–1918 годах по проекту Алексея Щусева. Находок оружия мало, и о точном месте битвы спорят до сих пор."
+     },
+     "wiki": {
+      "en": "Kulikovo Field",
+      "ru": "Куликово поле"
+     },
+     "src": [
+      [
+       "Wikipedia (en): Kulikovo Field",
+       "https://en.wikipedia.org/wiki/Kulikovo_Field"
+      ],
+      [
+       "Wikipedia (en): Battle of Kulikovo",
+       "https://en.wikipedia.org/wiki/Battle_of_Kulikovo"
+      ]
+     ]
+    }
+   ],
+   "src": [
+    [
+     "Wikipedia (en): Battle of Kulikovo",
+     "https://en.wikipedia.org/wiki/Battle_of_Kulikovo"
+    ],
+    [
+     "Wikipedia (en): Kulikovo Field",
+     "https://en.wikipedia.org/wiki/Kulikovo_Field"
+    ],
+    [
+     "Wikipedia (en): Dmitry Donskoy",
+     "https://en.wikipedia.org/wiki/Dmitry_Donskoy"
+    ],
+    [
+     "Encyclopaedia Britannica: Battle of Kulikovo",
+     "https://britannica.com/event/Battle-of-Kulikovo"
+    ],
+    [
+     "Wikipedia (en): Alexander Peresvet",
+     "https://en.wikipedia.org/wiki/Alexander_Peresvet"
+    ]
+   ]
+  },
+  {
+   "id": "time-of-troubles-1598-1613",
+   "n": {
+    "en": "The Time of Troubles, 1598–1613",
+    "ru": "Смутное время, 1598–1613"
+   },
+   "years": [
+    1591,
+    1618
+   ],
+   "lede": {
+    "en": "The old dynasty ends in 1598. In fifteen years Russia sees a famine, an elected tsar, two pretenders named Dmitry, a tsar deposed by his boyars, a Polish garrison in the Kremlin and Swedes in Novgorod. The story runs from the death at Uglich to the vacant throne; the militia of Minin and Pozharsky has a story of its own.",
+    "ru": "В 1598 году пресекается старая династия. За пятнадцать лет Россия переживает голод, выборного царя, двух самозванцев по имени Дмитрий, царя, свергнутого боярами, польский гарнизон в Кремле и шведов в Новгороде. Рассказ идёт от смерти в Угличе до опустевшего престола; ополчению Минина и Пожарского посвящён отдельный рассказ."
+   },
+   "steps": [
+    {
+     "y": 1591,
+     "date": "1591-05-25",
+     "date_os": "1591-05-15",
+     "ll": [
+      57.528,
+      38.318
+     ],
+     "z": 5,
+     "h": {
+      "en": "Uglich, May 1591",
+      "ru": "Углич, май 1591 года"
+     },
+     "t": {
+      "en": "Dmitry, the youngest son of Ivan the Terrible, had lived at Uglich with his mother Maria Nagaya since 1584. On 15 May 1591 the boy, aged ten, was found in the palace courtyard with his throat cut. A commission under Vasily Shuysky found that he had wounded himself in an epileptic fit. The town rose and was put down. The bell that rang the alarm lost its clapper and was “exiled” to Siberia. Boris Godunov’s guilt was never established.",
+      "ru": "Дмитрий, младший сын Ивана Грозного, с 1584 года жил в Угличе с матерью, Марией Нагой. 15 мая 1591 года десятилетнего мальчика нашли во дворе дворца с перерезанным горлом. Комиссия Василия Шуйского заключила, что он поранил себя в припадке падучей. Город восстал и был усмирён. Колокол, ударивший в набат, лишили языка и «сослали» в Сибирь. Вина Бориса Годунова доказана не была."
+     },
+     "wiki": {
+      "en": "Uglich"
+     },
+     "people": [
+      "feodor-i",
+      "boris-godunov"
+     ],
+     "src": [
+      [
+       "Wikipedia (en): Uglich",
+       "https://en.wikipedia.org/wiki/Uglich"
+      ],
+      [
+       "Wikipedia (en): Boris Godunov",
+       "https://en.wikipedia.org/wiki/Boris_Godunov"
+      ],
+      [
+       "Wikipedia (en): Time of Troubles",
+       "https://en.wikipedia.org/wiki/Time_of_Troubles"
+      ]
+     ]
+    },
+    {
+     "y": 1598,
+     "date": "1598-03-03",
+     "date_os": "1598-02-21",
+     "ll": [
+      55.752,
+      37.618
+     ],
+     "z": 5,
+     "h": {
+      "en": "The dynasty ends; Boris is elected",
+      "ru": "Конец династии; избрание Бориса"
+     },
+     "t": {
+      "en": "Tsar Feodor I died childless in January 1598. With him ended the only ruling house Moscow had known. His widow Irina took the veil. A Zemsky Sobor met on 17 February and on 21 February elected her brother, Boris Godunov, proposed by Patriarch Job. The rival candidate was Feodor Romanov. Boris was crowned on 1 September 1598. In November 1600 Feodor Romanov was forced to become a monk.",
+      "ru": "Царь Фёдор Иванович умер бездетным в январе 1598 года. С ним пресеклась единственная династия, которую знала Москва. Его вдова Ирина постриглась в монахини. Земский собор открылся 17 февраля и 21 февраля избрал на царство её брата, Бориса Годунова; его предложил патриарх Иов. Соперником был Фёдор Романов. 1 сентября 1598 года Борис венчался на царство. В ноябре 1600 года Фёдора Романова насильно постригли в монахи."
+     },
+     "wiki": {
+      "en": "Boris Godunov",
+      "ru": "Борис Годунов"
+     },
+     "people": [
+      "feodor-i",
+      "boris-godunov"
+     ],
+     "src": [
+      [
+       "Wikipedia (en): Boris Godunov",
+       "https://en.wikipedia.org/wiki/Boris_Godunov"
+      ],
+      [
+       "Wikipedia (en): Time of Troubles",
+       "https://en.wikipedia.org/wiki/Time_of_Troubles"
+      ]
+     ]
+    },
+    {
+     "y": 1601,
+     "ll": [
+      55.752,
+      37.618
+     ],
+     "z": 4,
+     "h": {
+      "en": "The great famine, 1601–1603",
+      "ru": "Великий голод, 1601–1603"
+     },
+     "t": {
+      "en": "The harvests failed between 1601 and 1603; on summer nights it often froze. The eruption of Huaynaputina, a volcano in Peru, is a possible cause. The English Wikipedia says the famine killed about a third of the population; the figure is an estimate. Boris’s relief did little. Hunger riots followed, and in September 1603 the rising of Khlopko.",
+      "ru": "В 1601–1603 годах хлеб не родился: летом по ночам часто случались заморозки. Возможная причина — извержение вулкана Уайнапутина в Перу. По английской Википедии, голод унёс около трети населения; это оценка. Помощь, которую раздавал Борис, мало что изменила. Начались голодные бунты, а в сентябре 1603 года — восстание Хлопка."
+     },
+     "wiki": {
+      "en": "Time of Troubles",
+      "ru": "Смутное время"
+     },
+     "people": [
+      "boris-godunov"
+     ],
+     "vf": "U",
+     "src": [
+      [
+       "Wikipedia (en): Time of Troubles",
+       "https://en.wikipedia.org/wiki/Time_of_Troubles"
+      ],
+      [
+       "Wikipedia (en): Boris Godunov",
+       "https://en.wikipedia.org/wiki/Boris_Godunov"
+      ]
+     ]
+    },
+    {
+     "y": 1604,
+     "ll": [
+      50.061,
+      19.937
+     ],
+     "z": 4,
+     "h": {
+      "en": "A tsarevich in Kraków",
+      "ru": "«Царевич» в Кракове"
+     },
+     "t": {
+      "en": "A young man in Poland–Lithuania declared himself Dmitry of Uglich, saved from the killers of 1591. Moscow called him Grigory Otrepyev, a runaway monk. He had served Prince Ostrogski at Ostroh and the Wiśniowiecki family. In March 1604 he was at King Sigismund III’s court in Kraków. On 17 April he became a Roman Catholic. Jerzy Mniszech found him witnesses and soldiers; Mniszech’s daughter Marina was to be his tsaritsa.",
+      "ru": "В Речи Посполитой молодой человек объявил себя царевичем Дмитрием, спасшимся от убийц в 1591 году. Москва называла его беглым монахом Григорием Отрепьевым. Он служил у князя Острожского в Остроге и у Вишневецких. В марте 1604 года он был при дворе короля Сигизмунда III в Кракове. 17 апреля он принял католичество. Юрий Мнишек нашёл ему свидетелей и солдат; дочь Мнишека Марина должна была стать его царицей."
+     },
+     "wiki": {
+      "en": "False Dmitry I",
+      "ru": "Лжедмитрий I"
+     },
+     "people": [
+      "false-dmitry-i"
+     ],
+     "src": [
+      [
+       "Wikipedia (en): False Dmitry I",
+       "https://en.wikipedia.org/wiki/False_Dmitry_I"
+      ],
+      [
+       "Wikipedia (en): Time of Troubles",
+       "https://en.wikipedia.org/wiki/Time_of_Troubles"
+      ],
+      [
+       "Wikipedia (en): Boris Godunov",
+       "https://en.wikipedia.org/wiki/Boris_Godunov"
+      ]
+     ]
+    },
+    {
+     "y": 1604,
+     "ll": [
+      51.337,
+      33.87
+     ],
+     "z": 4,
+     "h": {
+      "en": "Across the Desna, autumn 1604",
+      "ru": "За Десну, осень 1604 года"
+     },
+     "t": {
+      "en": "In October 1604 the pretender crossed the Desna, then the border, with some 2,500–3,500 men. Chernigov, Putivl, Sevsk and Kursk went over to him. The tsar’s army beat him at Novgorod-Seversky and routed him at Dobrynichi; the Granat encyclopaedia dates that battle 20 January 1605. The revolt of the southern towns did not stop.",
+      "ru": "В октябре 1604 года самозванец перешёл Десну, тогдашнюю границу, с отрядом в 2,5–3,5 тысячи человек. На его сторону перешли Чернигов, Путивль, Севск и Курск. Царское войско отбило его у Новгорода-Северского и разгромило при Добрыничах; словарь Гранат датирует эту битву 20 января 1605 года. Восстание южных городов не прекратилось."
+     },
+     "route": [
+      [
+       50.061,
+       19.937
+      ],
+      [
+       51.494,
+       31.295
+      ],
+      [
+       51.337,
+       33.87
+      ],
+      [
+       52.148,
+       34.492
+      ]
+     ],
+     "people": [
+      "false-dmitry-i",
+      "boris-godunov"
+     ],
+     "src": [
+      [
+       "Wikipedia (en): False Dmitry I",
+       "https://en.wikipedia.org/wiki/False_Dmitry_I"
+      ],
+      [
+       "Wikipedia (en): Time of Troubles",
+       "https://en.wikipedia.org/wiki/Time_of_Troubles"
+      ],
+      [
+       "Wikipedia (en): Boris Godunov",
+       "https://en.wikipedia.org/wiki/Boris_Godunov"
+      ],
+      [
+       "М. Н. Покровский, «Смутное время», Энциклопедический словарь Гранат (Викитека)",
+       "https://ru.wikisource.org/wiki/%D0%AD%D0%A1%D0%93/%D0%A1%D0%BC%D1%83%D1%82%D0%BD%D0%BE%D0%B5_%D0%B2%D1%80%D0%B5%D0%BC%D1%8F"
+      ]
+     ]
+    },
+    {
+     "y": 1605,
+     "date": "1605-04-23",
+     "date_os": "1605-04-13",
+     "ll": [
+      55.752,
+      37.618
+     ],
+     "z": 5,
+     "h": {
+      "en": "Boris dies; Dmitry enters Moscow",
+      "ru": "Смерть Бориса; Дмитрий в Москве"
+     },
+     "t": {
+      "en": "Boris died in Moscow on 13 April 1605, of a stroke according to Margeret. His son Feodor II reigned for weeks. On 1 June Moscow rose; Feodor and his mother were killed by the pretender’s agents. On 20 June Dmitry entered the capital. Maria Nagaya “confirmed” him as her son. Patriarch Ignatius crowned him on 21 July. He pardoned the Romanovs and the Shuyskys.",
+      "ru": "Борис умер в Москве 13 апреля 1605 года — по словам Маржерета, от удара. Его сын Фёдор II процарствовал несколько недель. 1 июня Москва восстала; Фёдора и его мать убили люди самозванца. 20 июня Дмитрий вступил в столицу. Мария Нагая «признала» в нём сына. 21 июля патриарх Игнатий венчал его на царство. Романовых и Шуйских он помиловал."
+     },
+     "people": [
+      "boris-godunov",
+      "feodor-ii",
+      "false-dmitry-i"
+     ],
+     "src": [
+      [
+       "Wikipedia (en): Boris Godunov",
+       "https://en.wikipedia.org/wiki/Boris_Godunov"
+      ],
+      [
+       "Wikipedia (en): False Dmitry I",
+       "https://en.wikipedia.org/wiki/False_Dmitry_I"
+      ],
+      [
+       "Wikipedia (en): Time of Troubles",
+       "https://en.wikipedia.org/wiki/Time_of_Troubles"
+      ],
+      [
+       "М. Н. Покровский, «Смутное время», Энциклопедический словарь Гранат (Викитека)",
+       "https://ru.wikisource.org/wiki/%D0%AD%D0%A1%D0%93/%D0%A1%D0%BC%D1%83%D1%82%D0%BD%D0%BE%D0%B5_%D0%B2%D1%80%D0%B5%D0%BC%D1%8F"
+      ]
+     ]
+    },
+    {
+     "y": 1606,
+     "date": "1606-05-27",
+     "date_os": "1606-05-17",
+     "ll": [
+      55.752,
+      37.618
+     ],
+     "z": 5,
+     "h": {
+      "en": "Wedding and murder, May 1606",
+      "ru": "Свадьба и убийство, май 1606 года"
+     },
+     "t": {
+      "en": "On 8 May 1606 Dmitry married Marina Mniszech in Moscow. On the morning of 17 May conspirators stormed the palace. Dmitry leapt from a window, broke his leg and was killed. Some 420 Poles and several hundred Russians died in the riot. The corpse lay three days on Red Square and was burnt. Legend says the ashes were fired from a cannon towards Poland. On 19 May Shuysky was proclaimed tsar.",
+      "ru": "8 мая 1606 года Дмитрий обвенчался в Москве с Мариной Мнишек. Утром 17 мая заговорщики ворвались во дворец. Дмитрий выпрыгнул из окна, сломал ногу и был убит. В погроме погибло около 420 поляков и несколько сотен русских. Тело три дня лежало на Красной площади, затем его сожгли. По преданию, пеплом выстрелили из пушки в сторону Польши. 19 мая Шуйского провозгласили царём."
+     },
+     "people": [
+      "false-dmitry-i",
+      "vasily-iv"
+     ],
+     "src": [
+      [
+       "Wikipedia (en): False Dmitry I",
+       "https://en.wikipedia.org/wiki/False_Dmitry_I"
+      ],
+      [
+       "Wikipedia (en): Time of Troubles",
+       "https://en.wikipedia.org/wiki/Time_of_Troubles"
+      ],
+      [
+       "Wikipedia (en): Vasili IV of Russia",
+       "https://en.wikipedia.org/wiki/Vasily_Shuysky"
+      ]
+     ]
+    },
+    {
+     "y": 1607,
+     "date": "1607-10-20",
+     "date_os": "1607-10-10",
+     "ll": [
+      54.195,
+      37.62
+     ],
+     "z": 5,
+     "h": {
+      "en": "Bolotnikov and the siege of Tula",
+      "ru": "Болотников и осада Тулы"
+     },
+     "t": {
+      "en": "At Putivl Mikhail Molchanov and Grigory Shakhovskoy conspired against the new tsar. From there the rising of Ivan Bolotnikov, once a bondsman, spread. In May 1607 Bolotnikov fell back from Kaluga to Tula. The tsar besieged the town for four months. His men dammed the river Upa and flooded it. Tula surrendered on 10 October 1607. Bolotnikov was put to death at Kargopol.",
+      "ru": "В Путивле Михаил Молчанов и Григорий Шаховской составили заговор против нового царя. Оттуда поднялось восстание Ивана Болотникова, бывшего холопа. В мае 1607 года Болотников отошёл из-под Калуги в Тулу. Царь четыре месяца осаждал город. Осаждавшие запрудили Упу и затопили его. 10 октября 1607 года Тула сдалась. Болотникова казнили в Каргополе."
+     },
+     "people": [
+      "vasily-iv"
+     ],
+     "src": [
+      [
+       "Wikipedia (en): Time of Troubles",
+       "https://en.wikipedia.org/wiki/Time_of_Troubles"
+      ],
+      [
+       "М. Н. Покровский, «Смутное время», Энциклопедический словарь Гранат (Викитека)",
+       "https://ru.wikisource.org/wiki/%D0%AD%D0%A1%D0%93/%D0%A1%D0%BC%D1%83%D1%82%D0%BD%D0%BE%D0%B5_%D0%B2%D1%80%D0%B5%D0%BC%D1%8F"
+      ]
+     ]
+    },
+    {
+     "y": 1608,
+     "ll": [
+      55.826,
+      37.437
+     ],
+     "z": 5,
+     "h": {
+      "en": "The second Dmitry at Tushino",
+      "ru": "Второй Дмитрий в Тушине"
+     },
+     "t": {
+      "en": "A second false Dmitry came forward in July 1607. Polish lords joined him with mercenaries. In 1608 he set up his court at Tushino, outside Moscow, and kept the capital under siege for about eighteen months. Tushino became a second capital with its own patriarch, Filaret Romanov. From September 1608 Sapieha besieged the Trinity monastery of St Sergius. In late December 1609 the pretender fled to Kaluga; he was killed on 11 December 1610.",
+      "ru": "В июле 1607 года объявился второй Лжедмитрий. К нему пришли польские паны с наёмниками. В 1608 году он устроил свой двор в Тушине под Москвой и около полутора лет держал столицу в осаде. Тушино стало второй столицей со своим патриархом — Филаретом Романовым. С сентября 1608 года Сапега осаждал Троице-Сергиев монастырь. В конце декабря 1609 года самозванец бежал в Калугу; 11 декабря 1610 года он был убит."
+     },
+     "people": [
+      "vasily-iv"
+     ],
+     "src": [
+      [
+       "Wikipedia (en): Time of Troubles",
+       "https://en.wikipedia.org/wiki/Time_of_Troubles"
+      ],
+      [
+       "М. Н. Покровский, «Смутное время», Энциклопедический словарь Гранат (Викитека)",
+       "https://ru.wikisource.org/wiki/%D0%AD%D0%A1%D0%93/%D0%A1%D0%BC%D1%83%D1%82%D0%BD%D0%BE%D0%B5_%D0%B2%D1%80%D0%B5%D0%BC%D1%8F"
+      ]
+     ]
+    },
+    {
+     "y": 1609,
+     "ll": [
+      60.71,
+      28.75
+     ],
+     "z": 4,
+     "h": {
+      "en": "Vyborg: the Swedish alliance",
+      "ru": "Выборг: союз со Швецией"
+     },
+     "t": {
+      "en": "In February 1609 Mikhail Skopin-Shuysky, the tsar’s kinsman, signed a treaty at Vyborg with the envoys of Charles IX of Sweden. Sweden sent mercenaries under Jacob De la Gardie; Russia promised the fortress of Korela. On 10 May Skopin led them from Novgorod towards Moscow. In September 1609 King Sigismund III invaded and laid siege to Smolensk.",
+      "ru": "В феврале 1609 года Михаил Скопин-Шуйский, родственник царя, подписал в Выборге договор с послами шведского короля Карла IX. Швеция прислала наёмников под началом Якоба Делагарди; Россия обещала крепость Корелу. 10 мая Скопин повёл их из Новгорода к Москве. В сентябре 1609 года король Сигизмунд III вторгся в Россию и осадил Смоленск."
+     },
+     "route": [
+      [
+       60.71,
+       28.75
+      ],
+      [
+       58.5215,
+       31.2755
+      ],
+      [
+       56.4,
+       38.733
+      ],
+      [
+       55.752,
+       37.618
+      ]
+     ],
+     "people": [
+      "vasily-iv"
+     ],
+     "src": [
+      [
+       "Wikipedia (en): Time of Troubles",
+       "https://en.wikipedia.org/wiki/Time_of_Troubles"
+      ],
+      [
+       "Wikipedia (en): Vasili IV of Russia",
+       "https://en.wikipedia.org/wiki/Vasily_Shuysky"
+      ],
+      [
+       "М. Н. Покровский, «Смутное время», Энциклопедический словарь Гранат (Викитека)",
+       "https://ru.wikisource.org/wiki/%D0%AD%D0%A1%D0%93/%D0%A1%D0%BC%D1%83%D1%82%D0%BD%D0%BE%D0%B5_%D0%B2%D1%80%D0%B5%D0%BC%D1%8F"
+      ]
+     ]
+    },
+    {
+     "y": 1610,
+     "date": "1610-07-04",
+     "ll": [
+      55.658,
+      34.93
+     ],
+     "z": 5,
+     "h": {
+      "en": "Klushino, 4 July 1610",
+      "ru": "Клушино, 4 июля 1610 года"
+     },
+     "t": {
+      "en": "Near the village of Klushino Hetman Stanisław Żółkiewski, with some 6,500–6,800 men, most of them hussars, attacked the army of Dmitry Shuysky and De la Gardie: about 30,000 Russians and 5,000 mercenaries by the article’s count; the infobox allows as few as 10,000. In about five hours the tsar’s army was beaten and the mercenaries came to terms. The road to Moscow lay open.",
+      "ru": "У деревни Клушино гетман Станислав Жолкевский с 6,5–6,8 тысячи человек, большей частью гусар, напал на войско Дмитрия Шуйского и Делагарди — по подсчёту статьи, около 30 тысяч русских и 5 тысяч наёмников; в карточке статьи нижняя оценка — 10 тысяч. Примерно за пять часов царское войско было разбито, наёмники договорились с победителем. Дорога на Москву была открыта."
+     },
+     "wiki": {
+      "en": "Battle of Klushino"
+     },
+     "people": [
+      "vasily-iv"
+     ],
+     "vf": "U",
+     "src": [
+      [
+       "Wikipedia (en): Battle of Klushino",
+       "https://en.wikipedia.org/wiki/Battle_of_Klushino"
+      ],
+      [
+       "Wikipedia (en): Time of Troubles",
+       "https://en.wikipedia.org/wiki/Time_of_Troubles"
+      ]
+     ]
+    },
+    {
+     "y": 1610,
+     "date": "1610-07-27",
+     "date_os": "1610-07-17",
+     "ll": [
+      55.752,
+      37.618
+     ],
+     "z": 5,
+     "h": {
+      "en": "The Seven Boyars",
+      "ru": "Семибоярщина"
+     },
+     "t": {
+      "en": "On 17 July 1610 Tsar Vasily was seized and forced to become a monk. Seven boyars led by Fyodor Mstislavsky took power until a Zemsky Sobor could meet. On 17 August some 10,000 Muscovites swore an oath to Władysław, the son of Sigismund III. Żółkiewski entered Moscow; a garrison of 800 under Alexander Gosiewski held the Kremlin. Vasily was carried to Warsaw and died a prisoner at Gostynin on 12 September 1612.",
+      "ru": "17 июля 1610 года царя Василия схватили и насильно постригли в монахи. Власть до созыва Земского собора взяли семеро бояр во главе с Фёдором Мстиславским. 17 августа около 10 тысяч москвичей присягнули королевичу Владиславу, сыну Сигизмунда III. Жолкевский вошёл в Москву; Кремль занял гарнизон из 800 человек под началом Александра Гонсевского. Василия увезли в Варшаву; 12 сентября 1612 года он умер пленником в Гостынине."
+     },
+     "wiki": {
+      "en": "Vasili IV of Russia",
+      "ru": "Василий IV Шуйский"
+     },
+     "people": [
+      "vasily-iv",
+      "seven-boyars"
+     ],
+     "src": [
+      [
+       "Wikipedia (en): Time of Troubles",
+       "https://en.wikipedia.org/wiki/Time_of_Troubles"
+      ],
+      [
+       "Wikipedia (en): Vasili IV of Russia",
+       "https://en.wikipedia.org/wiki/Vasily_Shuysky"
+      ],
+      [
+       "Wikipedia (en): Battle of Klushino",
+       "https://en.wikipedia.org/wiki/Battle_of_Klushino"
+      ],
+      [
+       "М. Н. Покровский, «Смутное время», Энциклопедический словарь Гранат (Викитека)",
+       "https://ru.wikisource.org/wiki/%D0%AD%D0%A1%D0%93/%D0%A1%D0%BC%D1%83%D1%82%D0%BD%D0%BE%D0%B5_%D0%B2%D1%80%D0%B5%D0%BC%D1%8F"
+      ]
+     ]
+    },
+    {
+     "y": 1611,
+     "ll": [
+      58.5215,
+      31.2755
+     ],
+     "z": 4,
+     "h": {
+      "en": "1611: the lowest point",
+      "ru": "1611 год: самое дно"
+     },
+     "t": {
+      "en": "In March 1611 a rising in Moscow was put down; 7,000 were killed and the city was set on fire. Sweden occupied Korela in March. Smolensk fell to the king in June. On 17 July De la Gardie took Novgorod. On 22 July Lyapunov, a leader of the first militia, was killed. A third false Dmitry appeared at Ivangorod and Pskov.",
+      "ru": "В марте 1611 года восстание в Москве было подавлено: 7 тысяч человек убито, город подожжён. В марте шведы заняли Корелу. В июне королю сдался Смоленск. 17 июля Делагарди взял Новгород. 22 июля был убит Ляпунов, один из вождей первого ополчения. В Ивангороде и Пскове объявился третий Лжедмитрий."
+     },
+     "people": [
+      "seven-boyars"
+     ],
+     "src": [
+      [
+       "Wikipedia (en): Time of Troubles",
+       "https://en.wikipedia.org/wiki/Time_of_Troubles"
+      ],
+      [
+       "М. Н. Покровский, «Смутное время», Энциклопедический словарь Гранат (Викитека)",
+       "https://ru.wikisource.org/wiki/%D0%AD%D0%A1%D0%93/%D0%A1%D0%BC%D1%83%D1%82%D0%BD%D0%BE%D0%B5_%D0%B2%D1%80%D0%B5%D0%BC%D1%8F"
+      ]
+     ]
+    },
+    {
+     "y": 1613,
+     "date": "1613-03-03",
+     "date_os": "1613-02-21",
+     "ll": [
+      55.752,
+      37.618
+     ],
+     "z": 5,
+     "h": {
+      "en": "A new dynasty, 1613",
+      "ru": "Новая династия, 1613"
+     },
+     "t": {
+      "en": "In the autumn of 1611 Kuzma Minin began to raise money at Nizhny Novgorod; Prince Dmitry Pozharsky led the second militia. The Polish garrison surrendered on 27 October 1612. On 21 February 1613 a Zemsky Sobor elected Michael Romanov, aged sixteen, the son of Filaret. The Treaty of Stolbovo of 1617 ended the war with Sweden. A truce with Poland–Lithuania followed at Deulino.",
+      "ru": "Осенью 1611 года Кузьма Минин начал собирать деньги в Нижнем Новгороде; второе ополчение возглавил князь Дмитрий Пожарский. 27 октября 1612 года польский гарнизон сдался. 21 февраля 1613 года Земский собор избрал на царство шестнадцатилетнего Михаила Романова, сына Филарета. Столбовский мир 1617 года закончил войну со Швецией. С Речью Посполитой заключили перемирие в Деулине."
+     },
+     "people": [
+      "michael-i"
+     ],
+     "src": [
+      [
+       "Wikipedia (en): Time of Troubles",
+       "https://en.wikipedia.org/wiki/Time_of_Troubles"
+      ]
+     ]
+    }
+   ],
+   "src": [
+    [
+     "Wikipedia (en): Time of Troubles",
+     "https://en.wikipedia.org/wiki/Time_of_Troubles"
+    ],
+    [
+     "Wikipedia (en): False Dmitry I",
+     "https://en.wikipedia.org/wiki/False_Dmitry_I"
+    ],
+    [
+     "Wikipedia (en): Boris Godunov",
+     "https://en.wikipedia.org/wiki/Boris_Godunov"
+    ],
+    [
+     "Wikipedia (en): Vasili IV of Russia",
+     "https://en.wikipedia.org/wiki/Vasily_Shuysky"
+    ],
+    [
+     "Wikipedia (en): Battle of Klushino",
+     "https://en.wikipedia.org/wiki/Battle_of_Klushino"
+    ],
+    [
+     "Wikipedia (en): Uglich",
+     "https://en.wikipedia.org/wiki/Uglich"
+    ],
+    [
+     "М. Н. Покровский, «Смутное время», Энциклопедический словарь Гранат (Викитека)",
+     "https://ru.wikisource.org/wiki/%D0%AD%D0%A1%D0%93/%D0%A1%D0%BC%D1%83%D1%82%D0%BD%D0%BE%D0%B5_%D0%B2%D1%80%D0%B5%D0%BC%D1%8F"
+    ]
+   ]
+  },
+  {
+   "id": "pugachev-1773-1775",
+   "n": {
+    "en": "Pugachev’s rebellion, 1773–1775",
+    "ru": "Восстание Пугачёва, 1773–1775"
+   },
+   "years": [
+    1773,
+    1836
+   ],
+   "grades": [
+    8
+   ],
+   "lede": {
+    "en": "A Don Cossack calls himself Emperor Peter III and for a year carries the largest rising in the Russian Empire’s history from the river Yaik to Orenburg, the Urals, Kazan and down the Volga. Sixty years later Pushkin wrote it twice: as a history and as a novel, “The Captain’s Daughter”.",
+    "ru": "Донской казак называет себя императором Петром III и за год проносит самое крупное восстание в истории Российской империи от Яика к Оренбургу, на Урал, в Казань и вниз по Волге. Через шестьдесят лет Пушкин напишет о нём дважды — историю и роман «Капитанская дочка»."
+   },
+   "steps": [
+    {
+     "y": 1742,
+     "ll": [
+      47.95,
+      43.1
+     ],
+     "z": 4,
+     "h": {
+      "en": "A Cossack of the Don",
+      "ru": "Донской казак"
+     },
+     "t": {
+      "en": "Yemelyan Pugachev was born about 1742 in the stanitsa Zimoveyskaya on the Don. He served in Prussia in the Seven Years’ War and at the siege of Bender in 1770. Then he deserted. He was arrested and escaped several times, fled to Vetka on the Polish border, and in the autumn of 1772 came back as an Old Believer to the Volga, where he heard of the unrest among the Yaik Cossacks. He was held five months at Kazan and escaped again.",
+      "ru": "Емельян Пугачёв родился около 1742 года в Зимовейской станице на Дону. Он воевал в Пруссии в Семилетнюю войну и в 1770 году был при осаде Бендер. Потом бежал со службы. Его не раз арестовывали, и он не раз уходил; бежал в Ветку у польской границы, а осенью 1772 года под видом старовера пришёл на Волгу, где услышал о волнениях яицких казаков. Пять месяцев он просидел в Казани под стражей и снова бежал."
+     },
+     "wiki": {
+      "en": "Yemelyan Pugachev"
+     },
+     "vf": "U",
+     "src": [
+      [
+       "Wikipedia (en): Yemelyan Pugachev",
+       "https://en.wikipedia.org/wiki/Yemelyan_Pugachev"
+      ]
+     ]
+    },
+    {
+     "y": 1773,
+     "date": "1773-09-28",
+     "date_os": "1773-09-17",
+     "ll": [
+      51.23,
+      51.37
+     ],
+     "z": 5,
+     "h": {
+      "en": "“Peter III” on the Yaik, September 1773",
+      "ru": "«Пётр III» на Яике, сентябрь 1773 года"
+     },
+     "t": {
+      "en": "In August 1773, at farmsteads near Yaitsky Gorodok, today’s Uralsk, Pugachev gathered a first band of 80 Cossacks under the name of Peter III, Catherine II’s dead husband. His manifesto of 17 September 1773 “returned” to the Yaik host its old liberties. An assault on the town without guns failed. He went up the river, taking the outposts and their cannon.",
+      "ru": "В августе 1773 года на хуторах близ Яицкого городка, нынешнего Уральска, Пугачёв собрал первый отряд из 80 казаков под именем Петра III, покойного мужа Екатерины II. Манифест 17 сентября 1773 года «возвращал» Яицкому войску старые вольности. Приступ к городку без пушек не удался. Он пошёл вверх по реке, забирая крепости и их пушки."
+     },
+     "wiki": {
+      "en": "Pugachev’s Rebellion"
+     },
+     "people": [
+      "catherine-ii"
+     ],
+     "src": [
+      [
+       "Энциклопедия «Кругосвет»: Восстание крестьян под руководством Е. И. Пугачёва",
+       "https://www.krugosvet.ru/enc/istoriya/vosstanie-krestyan-pod-rukovodstvom-eipugacheva"
+      ],
+      [
+       "Wikipedia (en): Pugachev’s Rebellion",
+       "https://en.wikipedia.org/wiki/Pugachev%27s_Rebellion"
+      ]
+     ]
+    },
+    {
+     "y": 1773,
+     "date": "1773-10-16",
+     "date_os": "1773-10-05",
+     "ll": [
+      51.768,
+      55.097
+     ],
+     "z": 5,
+     "h": {
+      "en": "The siege of Orenburg",
+      "ru": "Осада Оренбурга"
+     },
+     "t": {
+      "en": "The rebels took Rassypnaya, Nizhneozernaya, Tatishcheva and Chernorechenskaya. On 5 October 1773 some 2,500 men with 20 guns shut in Orenburg, held by about 3,700 with 70 guns under Governor Reinsdorp. Assaults on 22 October and 2 November failed. The blockade lasted about six months. Pugachev kept court at Berda, 5 km away, and on 6 November set up a “State Military College”. A relief column was destroyed.",
+      "ru": "Восставшие взяли Рассыпную, Нижнеозёрную, Татищеву и Чернореченскую крепости. 5 октября 1773 года около 2,5 тысячи человек с 20 пушками обложили Оренбург, где у губернатора Рейнсдорпа было около 3,7 тысячи человек и 70 пушек. Приступы 22 октября и 2 ноября были отбиты. Блокада длилась около полугода. Пугачёв держал двор в Берде, в 5 км от города, и 6 ноября учредил «Государственную военную коллегию». Отряд, посланный на выручку, был разбит."
+     },
+     "route": [
+      [
+       51.23,
+       51.37
+      ],
+      [
+       51.67,
+       53.73
+      ],
+      [
+       51.768,
+       55.097
+      ]
+     ],
+     "people": [
+      "catherine-ii"
+     ],
+     "src": [
+      [
+       "Энциклопедия «Кругосвет»: Восстание крестьян под руководством Е. И. Пугачёва",
+       "https://www.krugosvet.ru/enc/istoriya/vosstanie-krestyan-pod-rukovodstvom-eipugacheva"
+      ],
+      [
+       "Wikipedia (en): Pugachev’s Rebellion",
+       "https://en.wikipedia.org/wiki/Pugachev%27s_Rebellion"
+      ]
+     ]
+    },
+    {
+     "y": 1774,
+     "ll": [
+      54.735,
+      55.958
+     ],
+     "z": 4,
+     "h": {
+      "en": "Bashkirs and ironworks",
+      "ru": "Башкиры и заводы"
+     },
+     "t": {
+      "en": "The rising was never only Cossack. In January 1774 Bashkir fighters numbered 10,000–12,000, over a third of the rebel forces; 77 of 86 Bashkir elders favoured the rising. Their leader was Salavat Yulayev. Ufa was besieged. Workers of the Urals ironworks joined, and some works cast guns and shot for the rebels.",
+      "ru": "Восстание никогда не было только казачьим. В январе 1774 года башкирских воинов было 10–12 тысяч — больше трети сил восставших; 77 из 86 башкирских старшин поддержали восстание. Их вождём был Салават Юлаев. Уфа была осаждена. К восстанию примкнули работные люди уральских заводов, и некоторые заводы лили для восставших пушки и ядра."
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Harvard, Imperiia Project: Pugachev’s Rebellion in the Bashkir Lands, 1773–1775",
+       "https://scalar.fas.harvard.edu/imperiia/pugachevs-rebellion-in-the-bashkir-lands-1773-1775"
+      ],
+      [
+       "Wikipedia (en): Pugachev’s Rebellion",
+       "https://en.wikipedia.org/wiki/Pugachev%27s_Rebellion"
+      ],
+      [
+       "Энциклопедия «Кругосвет»: Восстание крестьян под руководством Е. И. Пугачёва",
+       "https://www.krugosvet.ru/enc/istoriya/vosstanie-krestyan-pod-rukovodstvom-eipugacheva"
+      ]
+     ]
+    },
+    {
+     "y": 1774,
+     "date": "1774-04-02",
+     "date_os": "1774-03-22",
+     "ll": [
+      51.67,
+      53.73
+     ],
+     "z": 5,
+     "h": {
+      "en": "Tatishcheva, 22 March 1774",
+      "ru": "Татищева, 22 марта 1774 года"
+     },
+     "t": {
+      "en": "On 22 March 1774 government troops beat the rebels badly at the Tatishcheva fortress. The siege of Orenburg was over. In March Lieutenant-Colonel Ivan Michelson relieved Ufa. Pugachev withdrew to the Urals with what was left. There he took the Voznesensky, Avzyano-Petrovsky and Beloretsk works. In June a force of 3,000 Bashkirs under Salavat Yulayev joined him.",
+      "ru": "22 марта 1774 года правительственные войска нанесли восставшим тяжёлое поражение у Татищевой крепости. Осада Оренбурга кончилась. В марте подполковник Иван Михельсон освободил от осады Уфу. Пугачёв с остатками войска ушёл на Урал. Там он занял Вознесенский, Авзяно-Петровский и Белорецкий заводы. В июне к нему пришёл трёхтысячный башкирский отряд Салавата Юлаева."
+     },
+     "route": [
+      [
+       51.67,
+       53.73
+      ],
+      [
+       53.967,
+       58.4
+      ],
+      [
+       53.39,
+       59.03
+      ]
+     ],
+     "src": [
+      [
+       "Энциклопедия «Кругосвет»: Восстание крестьян под руководством Е. И. Пугачёва",
+       "https://www.krugosvet.ru/enc/istoriya/vosstanie-krestyan-pod-rukovodstvom-eipugacheva"
+      ],
+      [
+       "Harvard, Imperiia Project: Pugachev’s Rebellion in the Bashkir Lands, 1773–1775",
+       "https://scalar.fas.harvard.edu/imperiia/pugachevs-rebellion-in-the-bashkir-lands-1773-1775"
+      ],
+      [
+       "Wikipedia (en): Pugachev’s Rebellion",
+       "https://en.wikipedia.org/wiki/Pugachev%27s_Rebellion"
+      ]
+     ]
+    },
+    {
+     "y": 1774,
+     "ll": [
+      55.796,
+      49.106
+     ],
+     "z": 5,
+     "h": {
+      "en": "Kazan burns, July 1774",
+      "ru": "Пожар Казани, июль 1774 года"
+     },
+     "t": {
+      "en": "In July 1774 the rebels broke into Kazan and burnt most of the city. They held it one day and did not take the kremlin. Michelson’s corps beat them as they left. Pugachev crossed to the west bank of the Volga with a remnant.",
+      "ru": "В июле 1774 года восставшие ворвались в Казань и сожгли большую часть города. Они продержались в ней один день и кремля не взяли. Когда они уходили, их разбил корпус Михельсона. С остатком сил Пугачёв переправился на правый берег Волги."
+     },
+     "route": [
+      [
+       53.39,
+       59.03
+      ],
+      [
+       55.796,
+       49.106
+      ]
+     ],
+     "src": [
+      [
+       "Wikipedia (en): Pugachev’s Rebellion",
+       "https://en.wikipedia.org/wiki/Pugachev%27s_Rebellion"
+      ],
+      [
+       "Энциклопедия «Кругосвет»: Восстание крестьян под руководством Е. И. Пугачёва",
+       "https://www.krugosvet.ru/enc/istoriya/vosstanie-krestyan-pod-rukovodstvom-eipugacheva"
+      ],
+      [
+       "Wikipedia (en): Yemelyan Pugachev",
+       "https://en.wikipedia.org/wiki/Yemelyan_Pugachev"
+      ]
+     ]
+    },
+    {
+     "y": 1774,
+     "date": "1774-08-07",
+     "date_os": "1774-07-27",
+     "ll": [
+      54.187,
+      45.183
+     ],
+     "z": 4,
+     "h": {
+      "en": "The charter to the peasants",
+      "ru": "Грамота крестьянам"
+     },
+     "t": {
+      "en": "West of the Volga the rising became a peasant war. Kurmysh fell on 20 July, Alatyr on 24 July, Saransk on 27 July; there Pugachev’s charter granting the peasants freedom and land was read. Penza fell on 1 August and Petrovsk on 5 August. Catherine’s government answered with printed manifestos and with troops.",
+      "ru": "За Волгой восстание стало крестьянской войной. 20 июля пал Курмыш, 24 июля — Алатырь, 27 июля — Саранск; там огласили жалованную грамоту Пугачёва, дававшую крестьянам волю и землю. 1 августа пала Пенза, 5 августа — Петровск. Правительство Екатерины отвечало печатными манифестами и войсками."
+     },
+     "route": [
+      [
+       55.796,
+       49.106
+      ],
+      [
+       55.33,
+       46.07
+      ],
+      [
+       54.85,
+       46.58
+      ],
+      [
+       54.187,
+       45.183
+      ],
+      [
+       53.195,
+       45.018
+      ],
+      [
+       52.31,
+       45.39
+      ]
+     ],
+     "people": [
+      "catherine-ii"
+     ],
+     "quote": {
+      "ru": "Пугачёв бежал, но бегство его казалось нашествием.",
+      "en": "Pugachev was in flight, but his flight seemed an invasion.",
+      "tr": "compiler",
+      "who": {
+       "en": "Alexander Pushkin, “The History of Pugachev”",
+       "ru": "А. С. Пушкин, «История Пугачёва»"
+      },
+      "when": {
+       "en": "1834, on the summer of 1774",
+       "ru": "1834, о лете 1774 года"
+      },
+      "src": [
+       [
+        "Энциклопедия «Кругосвет»: Восстание крестьян под руководством Е. И. Пугачёва",
+        "https://www.krugosvet.ru/enc/istoriya/vosstanie-krestyan-pod-rukovodstvom-eipugacheva"
+       ]
+      ]
+     },
+     "src": [
+      [
+       "Энциклопедия «Кругосвет»: Восстание крестьян под руководством Е. И. Пугачёва",
+       "https://www.krugosvet.ru/enc/istoriya/vosstanie-krestyan-pod-rukovodstvom-eipugacheva"
+      ],
+      [
+       "Wikipedia (en): Pugachev’s Rebellion",
+       "https://en.wikipedia.org/wiki/Pugachev%27s_Rebellion"
+      ]
+     ]
+    },
+    {
+     "y": 1774,
+     "date": "1774-09-04",
+     "date_os": "1774-08-24",
+     "ll": [
+      48.708,
+      44.513
+     ],
+     "z": 5,
+     "h": {
+      "en": "Tsaritsyn and the last battle",
+      "ru": "Царицын и последний бой"
+     },
+     "t": {
+      "en": "On 21 August Pugachev came before Tsaritsyn and failed to take it. On 24 August Michelson caught him below the town: of 10,000 rebels 2,000 were killed and 6,000 captured, by the Krugosvet encyclopaedia’s count. About 200 crossed the Volga with him. In September his own Cossacks seized him to buy their pardon and brought him to Yaitsky Gorodok.",
+      "ru": "21 августа Пугачёв подошёл к Царицыну и взять его не смог. 24 августа Михельсон настиг его ниже города: по данным энциклопедии «Кругосвет», из 10 тысяч восставших 2 тысячи были убиты и 6 тысяч взяты в плен. С ним за Волгу ушло около 200 человек. В сентябре его схватили собственные казаки, чтобы купить себе прощение, и привезли в Яицкий городок."
+     },
+     "route": [
+      [
+       52.31,
+       45.39
+      ],
+      [
+       48.708,
+       44.513
+      ],
+      [
+       48.06,
+       46.11
+      ],
+      [
+       51.23,
+       51.37
+      ]
+     ],
+     "vf": "U",
+     "src": [
+      [
+       "Энциклопедия «Кругосвет»: Восстание крестьян под руководством Е. И. Пугачёва",
+       "https://www.krugosvet.ru/enc/istoriya/vosstanie-krestyan-pod-rukovodstvom-eipugacheva"
+      ],
+      [
+       "Wikipedia (en): Pugachev’s Rebellion",
+       "https://en.wikipedia.org/wiki/Pugachev%27s_Rebellion"
+      ],
+      [
+       "Wikipedia (en): Yemelyan Pugachev",
+       "https://en.wikipedia.org/wiki/Yemelyan_Pugachev"
+      ]
+     ]
+    },
+    {
+     "y": 1775,
+     "date": "1775-01-21",
+     "date_os": "1775-01-10",
+     "ll": [
+      55.746,
+      37.618
+     ],
+     "z": 5,
+     "h": {
+      "en": "Bolotnaya Square, 10 January 1775",
+      "ru": "Болотная площадь, 10 января 1775 года"
+     },
+     "t": {
+      "en": "Alexander Suvorov had Pugachev put in a metal cage and sent to Simbirsk and on to Moscow. After long questioning he was executed in public in Moscow on 10 January 1775: beheaded and then quartered. Four of his men died with him. His family was sent to the fortress of Kexholm. Salavat Yulayev, captured in November 1774, is said to have died in 1800 after 25 years in prison.",
+      "ru": "Александр Суворов велел посадить Пугачёва в железную клетку и отправить в Симбирск, а оттуда в Москву. После долгого следствия 10 января 1775 года его публично казнили в Москве: отрубили голову, затем четвертовали. С ним казнили четверых его сподвижников. Семью отправили в Кексгольмскую крепость. Салават Юлаев, схваченный в ноябре 1774 года, как считается, умер в 1800 году после 25 лет заключения."
+     },
+     "route": [
+      [
+       51.23,
+       51.37
+      ],
+      [
+       54.317,
+       48.403
+      ],
+      [
+       55.746,
+       37.618
+      ]
+     ],
+     "people": [
+      "catherine-ii"
+     ],
+     "src": [
+      [
+       "Wikipedia (en): Pugachev’s Rebellion",
+       "https://en.wikipedia.org/wiki/Pugachev%27s_Rebellion"
+      ],
+      [
+       "Wikipedia (en): Yemelyan Pugachev",
+       "https://en.wikipedia.org/wiki/Yemelyan_Pugachev"
+      ],
+      [
+       "Энциклопедия «Кругосвет»: Восстание крестьян под руководством Е. И. Пугачёва",
+       "https://www.krugosvet.ru/enc/istoriya/vosstanie-krestyan-pod-rukovodstvom-eipugacheva"
+      ],
+      [
+       "Harvard, Imperiia Project: Pugachev’s Rebellion in the Bashkir Lands, 1773–1775",
+       "https://scalar.fas.harvard.edu/imperiia/pugachevs-rebellion-in-the-bashkir-lands-1773-1775"
+      ]
+     ]
+    },
+    {
+     "y": 1775,
+     "ll": [
+      51.23,
+      51.37
+     ],
+     "z": 4,
+     "h": {
+      "en": "The names erased",
+      "ru": "Стёртые имена"
+     },
+     "t": {
+      "en": "The English Wikipedia counts some 20,000 rebels killed and 16,000 captured, and 3,500 dead on the government side; the figures are approximate. Catherine II had the river Yaik renamed the Ural, ended the Yaik host’s autonomy and in 1775 reformed the provinces. Zimoveyskaya was renamed Potemkinskaya. In 1917 it became Pugachevskaya.",
+      "ru": "Английская Википедия насчитывает около 20 тысяч убитых и 16 тысяч пленных восставших и 3,5 тысячи погибших на стороне правительства; цифры приблизительны. Екатерина II велела переименовать реку Яик в Урал, упразднила самоуправление Яицкого войска и в 1775 году провела губернскую реформу. Зимовейскую станицу переименовали в Потёмкинскую. В 1917 году она стала Пугачёвской."
+     },
+     "people": [
+      "catherine-ii"
+     ],
+     "vf": "U",
+     "src": [
+      [
+       "Wikipedia (en): Pugachev’s Rebellion",
+       "https://en.wikipedia.org/wiki/Pugachev%27s_Rebellion"
+      ],
+      [
+       "Энциклопедия «Кругосвет»: Восстание крестьян под руководством Е. И. Пугачёва",
+       "https://www.krugosvet.ru/enc/istoriya/vosstanie-krestyan-pod-rukovodstvom-eipugacheva"
+      ],
+      [
+       "Wikipedia (en): Yemelyan Pugachev",
+       "https://en.wikipedia.org/wiki/Yemelyan_Pugachev"
+      ]
+     ]
+    },
+    {
+     "y": 1834,
+     "ll": [
+      59.939,
+      30.316
+     ],
+     "z": 5,
+     "h": {
+      "en": "Pushkin’s “History of Pugachev”, 1834",
+      "ru": "«История Пугачёва» Пушкина, 1834"
+     },
+     "t": {
+      "en": "Sixty years on, Alexander Pushkin wrote the rising twice. His historical study, “A History of Pugachev”, came out in 1834. It preceded the novel and gave it its ground. Britannica names the two together: the history first, then the fiction.",
+      "ru": "Через шестьдесят лет Александр Пушкин написал о восстании дважды. Его исторический труд «История Пугачёва» вышел в 1834 году. Он предшествовал роману и дал ему почву. «Британника» называет обе книги вместе: сначала история, потом вымысел."
+     },
+     "people": [
+      "pushkin"
+     ],
+     "src": [
+      [
+       "Encyclopaedia Britannica: Aleksandr Pushkin, Return from exile",
+       "https://www.britannica.com/biography/Aleksandr-Sergeyevich-Pushkin/Return-from-exile"
+      ],
+      [
+       "Wikipedia (en): Yemelyan Pugachev",
+       "https://en.wikipedia.org/wiki/Yemelyan_Pugachev"
+      ]
+     ]
+    },
+    {
+     "y": 1836,
+     "ll": [
+      51.768,
+      55.097
+     ],
+     "z": 5,
+     "h": {
+      "en": "“The Captain’s Daughter”, 1836",
+      "ru": "«Капитанская дочка», 1836"
+     },
+     "t": {
+      "en": "The novel appeared in 1836 in the fourth issue of Pushkin’s journal Sovremennik. The young officer Pyotr Grinyov is sent to Orenburg and posted to Fort Belogorsky, “little more than a fence around a village”, under Captain Mironov. A stranger guides him through a snowstorm, and Grinyov gives him his fur coat. The stranger is Pugachev. When the fort falls he offers Grinyov a place in his army. It is Pushkin’s only completed novel, read in the eighth year of the Russian school.",
+      "ru": "Роман вышел в 1836 году в четвёртой книжке пушкинского журнала «Современник». Молодого офицера Петра Гринёва отправляют в Оренбург и назначают в Белогорскую крепость — деревушку, обнесённую забором, — под начало капитана Миронова. В буран его выводит на дорогу незнакомец, и Гринёв дарит ему свой тулуп. Незнакомец — Пугачёв. Когда крепость падёт, он предложит Гринёву служить у него. Это единственный законченный роман Пушкина; его читают в восьмом классе."
+     },
+     "wiki": {
+      "en": "The Captain’s Daughter",
+      "ru": "Капитанская дочка"
+     },
+     "people": [
+      "pushkin"
+     ],
+     "src": [
+      [
+       "Wikipedia (en): The Captain’s Daughter",
+       "https://en.wikipedia.org/wiki/The_Captain%27s_Daughter"
+      ],
+      [
+       "Wikipedia (en): Pugachev’s Rebellion",
+       "https://en.wikipedia.org/wiki/Pugachev%27s_Rebellion"
+      ],
+      [
+       "Encyclopaedia Britannica: Aleksandr Pushkin, Return from exile",
+       "https://www.britannica.com/biography/Aleksandr-Sergeyevich-Pushkin/Return-from-exile"
+      ]
+     ]
+    }
+   ],
+   "src": [
+    [
+     "Wikipedia (en): Pugachev’s Rebellion",
+     "https://en.wikipedia.org/wiki/Pugachev%27s_Rebellion"
+    ],
+    [
+     "Wikipedia (en): Yemelyan Pugachev",
+     "https://en.wikipedia.org/wiki/Yemelyan_Pugachev"
+    ],
+    [
+     "Harvard, Imperiia Project: Pugachev’s Rebellion in the Bashkir Lands, 1773–1775",
+     "https://scalar.fas.harvard.edu/imperiia/pugachevs-rebellion-in-the-bashkir-lands-1773-1775"
+    ],
+    [
+     "Энциклопедия «Кругосвет»: Восстание крестьян под руководством Е. И. Пугачёва",
+     "https://www.krugosvet.ru/enc/istoriya/vosstanie-krestyan-pod-rukovodstvom-eipugacheva"
+    ],
+    [
+     "Wikipedia (en): The Captain’s Daughter",
+     "https://en.wikipedia.org/wiki/The_Captain%27s_Daughter"
+    ],
+    [
+     "Encyclopaedia Britannica: Aleksandr Pushkin, Return from exile",
+     "https://www.britannica.com/biography/Aleksandr-Sergeyevich-Pushkin/Return-from-exile"
+    ]
+   ]
+  }
+ ],
+ "notes": {
+  "en": "Archive desk, 30 November 2026: three stories from QUEUE.md (Kulikovo; the Time of Troubles; Pugachev). Searches 16 of 40; fetches about 30 of 60. Pages opened: en Wikipedia Battle of Kulikovo, Kulikovo Field, Dmitry Donskoy, Alexander Peresvet, Time of Troubles, False Dmitry I, Boris Godunov, Vasili IV (address Vasily_Shuysky), Battle of Klushino, Uglich, Pugachev’s Rebellion, Yemelyan Pugachev, The Captain’s Daughter; Britannica (Battle of Kulikovo; Pushkin, Return from exile); the Granat encyclopaedia article on the Troubles (Russian Wikisource); Krugosvet; Harvard Imperiia. PICTURES: none. commons.wikimedia.org could not be opened from this session (the category page and every file page refused), so no licence could be read and no pic object was written; steps carry `wiki` titles for the lead picture instead. Wanted when Commons opens: Yvon’s Battle of Kulikovo (1850), Vasnetsov’s Duel of Peresvet and Chelubey (1914), Makovsky’s murder of Feodor Godunov (1862), Perov’s Pugachev’s Judgement (1875), the 1774 Simbirsk portrait. NOT OPENED: the Zadonshchina text (azbyka.ru refused; no quotation from it), Russian Wikisource pages of “The Captain’s Daughter” and Belinsky’s review, culture.ru, the Gutenberg text of the 1877 translation (only its catalogue page), Russian Wikipedia. So Pushkin’s “senseless and merciless” sentence is not quoted; the one Pushkin quotation is as quoted by Krugosvet, English by the compiler. THIN: Pushkin’s journey of 1833 (Kazan, Simbirsk, Orenburg, Berda, Uralsk) and the tsar’s change of the title to “History of the Pugachev Rebellion” were not found on any opened page and are not stated; Zadonshchina and the road of Dmitry’s return; Skopin-Shuysky’s death; the Sejm of 1611; synchrony rows (none written). `wiki.ru` titles are the Russian names given in the English articles’ text, not opened. Dates: `date_os` as the sources give; `date` Gregorian computed (+8 days in the 14th century, +10 in the 17th, +11 in the 18th). Unlabelled days in Russian events are taken as old style and mostly left in the text only; Klushino’s 4 July 1610 is new style (Granat gives 24 June). Sources disagree and the text follows: Dobrynichi 20 January 1605 (Granat); Shuysky deposed 17 July 1610 (two sources; his article says 19 July); Kazan “July 1774” (23 July in the English article, calendar unlabelled); Tsaritsyn 21–24 August (Krugosvet; the English article gives 5 September); Pugachev’s birth about 1742 (Harvard gives 1740); the Deulino truce is left undated (the opened page says 1619, the usual date is 1618). Coordinates are standard points for the named places, not read from a page; approximate (±15 km) for Lopasnya, the points on Kulikovo Field, Red Hill, Monastyrshchino, Zimoveyskaya (the old site), Tatishcheva and Berda; the Dobrynichi step’s route ends at Sevsk; the Horde step stands on the lower Volga. people ids: dmitry-donskoy, feodor-i, boris-godunov, feodor-ii, false-dmitry-i, vasily-iv, seven-boyars, michael-i, catherine-ii, pushkin.",
+  "ru": "Архивный стол, 30 ноября 2026 года: три рассказа из очереди (Куликовская битва, Смутное время, восстание Пугачёва). Иллюстраций нет: Викисклад из этой сессии не открывался, лицензии прочитать не удалось, поэтому шаги используют заглавные иллюстрации статей Википедии. Не открылись: текст «Задонщины», страницы «Капитанской дочки» в Викитеке, русская Википедия. Не найдено на открытых страницах и потому не утверждается: поездка Пушкина 1833 года и перемена заглавия «Истории Пугачёва». Даты: date_os — как в источниках, date — пересчёт на григорианский календарь. Координаты — стандартные точки мест; для Лопасни, точек Куликова поля, Зимовейской, Татищевой и Берды — приблизительные."
+ }
+}

@@ -5,9 +5,12 @@ pictures, never an invented URL), appends rows to the files of data/research/v35
 commits and pushes. Owners add items at the end or reorder; the desk never deletes rows.
 
 ## Russia — stories (stories_c.json)
-- [ ] The Battle of Kulikovo, 1380 (Dmitry Donskoy's march, the field, Zadonshchina)
-- [ ] The Time of Troubles, 1598–1613 (Godunov, the False Dmitrys, the Polish garrison, the Seven Boyars)
-- [ ] Pugachev's rebellion, 1773–1775 (the road of the rising, Pushkin's "The Captain's Daughter" and "A History of Pugachev")
+- [x] The Battle of Kulikovo, 1380 (Dmitry Donskoy's march, the field, Zadonshchina) — 2026-11-30
+  - Added: story kulikovo-1380 in stories_c.json, 13 steps (the Horde divided to the field today), no pictures (Commons not reachable), no Zadonshchina quotation (text not opened).
+- [x] The Time of Troubles, 1598–1613 (Godunov, the False Dmitrys, the Polish garrison, the Seven Boyars) — 2026-11-30
+  - Added: story time-of-troubles-1598-1613 in stories_c.json, 14 steps (Uglich 1591 to the election of 1613), no pictures.
+- [x] Pugachev's rebellion, 1773–1775 (the road of the rising, Pushkin's "The Captain's Daughter" and "A History of Pugachev") — 2026-11-30
+  - Added: story pugachev-1773-1775 in stories_c.json, 12 steps (the Don to Bolotnaya Square, then Pushkin's two books), one Pushkin quotation, no pictures; Pushkin's 1833 journey still to be sourced.
 - [ ] The Crimean War, 1853–1856 (Sevastopol, Tolstoy's Sevastopol Sketches, Roubaud's panorama)
 - [ ] The Russo-Japanese War, 1904–1905 (Port Arthur, Tsushima)
 - [ ] The Eastern Front, 1914–1917 (Tannenberg, the Brusilov offensive)
