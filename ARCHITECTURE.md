@@ -879,3 +879,31 @@ them, flagged), the year's events, the scenes of War and Peace at their places a
 English translation), the characters and the real people behind them, the monographs, the primary sources (joined to `RU.sources`), and
 where 1812 sits in the school course; `ru1812Open` (tabs), `ru12Battle`, `ru12Scene`, `ru12Char`; battles and scenes of the year drawn on
 the globe. Stories `war-and-peace-1812` and `home-front-1812` from `data/research/v36/stories_1812.json`.
+
+## 29. v37: the time machine and the lock (27–30 November 2026)
+
+**The lock.** `tools/lock_site.js`, run by `.github/workflows/pages.yml` on the copy of `docs/` it deploys (the repository keeps the plain
+page): the page is gzipped and encrypted with AES-256-GCM under a key derived from the password (PBKDF2-SHA-256, 600,000 rounds, a fresh
+16-byte salt and 12-byte IV each deploy); `docs/site.bin` is `SBH1` + salt + IV + ciphertext, and `docs/index.html` becomes a small gate
+(WebCrypto, DecompressionStream) that writes the page in place. "Remember" keeps the derived key, not the password, for that deploy's salt
+(`localStorage['subhasta.sitekey']`). Without the secret `SITE_PASSWORD` the gate says the site is closed and `site.bin` is not written.
+The other files beside the page, and the repository itself, stay public.
+
+**The record.** `data/research/v37/` under its `CONTRACT.md`: `material.json` (armies, uniforms with their colours, weapons, rations,
+daily life, what was built), `day.json` (the weather by day; three fields — features of the ground, units with positions at stated hours,
+the hours' events), `people.json` (the people on the field, voices, Moscow, prices, sources). `python3 -I tools/gen_field.py [folder]`
+writes `src/data_field.js` (`FIELD`): coordinates as `[lon, lat]`; every hour and position carries `m`, minutes from 00:00 of the battle's
+first day (a word such as dawn or evening is mapped to an hour), and `days` lists the battle's dates; a unit without a uniform of its own
+takes the typical one of its side and arm (`ARM_UNIFORM`) and is marked `uniform_typ`.
+
+**The engine.** `src/field.js`. `fldHas` (a field centre, three units, three hours); `fldOpen` builds the overlay `.tm`: the canvas, the
+header with the day's weather, the views (from the ground or from above; 1812 or today), the soldiers, the hour's panel, the selection,
+the rail with play. `fldAt` eases a unit between its stated positions; `fldSky` gives the sky by the minute (night, dawn, day, dusk; fog
+on the first day until `fogUntil`); `fldProj` projects the ground view (heading, zoom) or the top view; `fldDraw` collects the labels by
+priority and draws each only where there is room and never under a panel. `fldSoldierSVG` draws a figure from `colours` (coat, facings,
+collar, cuffs, trousers, headwear, plume, metal; eight kinds of headwear); `fldWeaponCard`; `fldSoldiers` (the gallery by army). Hook
+`window.__FIELD`. Entered from the 1812 hub and from a battle's card (`ru1812Open`, `ru12Battle` in `src/russia.js`).
+
+**Thin places, flagged in the data.** Most unit positions are read from battle maps; twelve units have two positions only; sunrise and
+sunset are computed; allied uniforms are few and the Russian Guard has none of its own; picture candidates on thirteen rows; ten Moscow
+witnesses without a quotation; one voice quoted in Russian.

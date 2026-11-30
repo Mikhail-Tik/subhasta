@@ -1,0 +1,3348 @@
+{
+ "asof": "2026-11-30",
+ "voices": [
+  {
+   "id": "v-antonina-nun",
+   "who": {
+    "en": "Antonina, a Moscow nun, born a serf of the Apraksins",
+    "ru": "Антонина, московская монахиня, урождённая крепостная Апраксиных"
+   },
+   "kind": "woman",
+   "side": "ru",
+   "y": 1811,
+   "place": {
+    "en": "Moscow",
+    "ru": "Москва"
+   },
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "quote": {
+    "en": "I cried out and dropped my lantern."
+   },
+   "t": {
+    "en": "An old nun who had been born a serf of the Apraksin family. In 1872 she told the collector Tolycheva how the great comet of 1811 frightened her one evening by a church. Her abbess called such lights “signs in the sky that God sends before misfortunes”. Rambaud retold her in French; the English is Achilles Rose’s.",
+    "ru": "Старая монахиня, урождённая крепостная Апраксиных. В 1872 году она рассказала собирательнице Толычевой, как однажды вечером у церкви её напугала большая комета 1811 года. Игуменья называла такие светила знаками, которые Бог посылает перед бедами. По-французски её рассказ пересказал Рамбо, по-английски — Ахиллес Роуз; русский подлинник Толычевой здесь не открыт."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ],
+    [
+     "Alfred Rambaud, “La grande Armée à Moscou d’après les récits de témoins moscovites”, Revue des Deux Mondes (Wikisource, fr)",
+     "https://fr.wikisource.org/wiki/La_grande_Arm%C3%A9e_%C3%A0_Moscou_d%E2%80%99apr%C3%A8s_les_r%C3%A9cits_de_t%C3%A9moins_moscovites"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-abbess-novodevichy",
+   "who": {
+    "en": "The abbess of the Novodevichy Convent",
+    "ru": "Игуменья Новодевичьего монастыря"
+   },
+   "kind": "woman",
+   "side": "ru",
+   "y": 1811,
+   "place": {
+    "en": "Novodevichy Convent, Moscow",
+    "ru": "Новодевичий монастырь, Москва"
+   },
+   "ll": [
+    55.7263,
+    37.5565
+   ],
+   "t": {
+    "en": "Her nuns remembered how she read the comet of 1811: “signs in the sky that God sends us before misfortunes”. Rambaud gives the saying in French from Tolycheva’s interviews. The convent stood in the path of the army that entered Moscow from the west.",
+    "ru": "Монахини вспоминали, как она истолковала комету 1811 года: это знамения на небе, которые Бог посылает перед несчастьями. Рамбо приводит эти слова по-французски по рассказам, собранным Толычевой. Монастырь стоял на пути армии, входившей в Москву с запада."
+   },
+   "src": [
+    [
+     "Alfred Rambaud, “La grande Armée à Moscou d’après les récits de témoins moscovites”, Revue des Deux Mondes (Wikisource, fr)",
+     "https://fr.wikisource.org/wiki/La_grande_Arm%C3%A9e_%C3%A0_Moscou_d%E2%80%99apr%C3%A8s_les_r%C3%A9cits_de_t%C3%A9moins_moscovites"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-soimonov-serf",
+   "who": {
+    "en": "Vasily Yermolayevich, a house serf of the Soimonov family",
+    "ru": "Василий Ермолаевич, дворовый Соймоновых"
+   },
+   "kind": "peasant",
+   "side": "ru",
+   "y": 1812,
+   "place": {
+    "en": "The Yauza bridge, Moscow",
+    "ru": "Яузский мост, Москва"
+   },
+   "ll": [
+    55.7478,
+    37.6454
+   ],
+   "quote": {
+    "en": "the order had been given to empty all the vodka (whiskey) from the distilleries of the crown into the street; … the liquor was running in rivulets, and the rabble drank until they were senselessly drunk,"
+   },
+   "t": {
+    "en": "A serf who fled across the Yauza as the French approached. He saw the crown’s vodka poured into the streets so that the enemy should not have it, and the crowd drinking from the gutters. His story is one of Tolycheva’s interviews, quoted by Rambaud in French and by Rose in English.",
+    "ru": "Дворовый человек, уходивший за Яузу, когда подходили французы. Он видел, как казённую водку выливали на улицу, чтобы она не досталась неприятелю, и как толпа пила её из канав. Его рассказ — из собранных Толычевой; по-французски его цитирует Рамбо, по-английски — Роуз."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ],
+    [
+     "Alfred Rambaud, “La grande Armée à Moscou d’après les récits de témoins moscovites”, Revue des Deux Mondes (Wikisource, fr)",
+     "https://fr.wikisource.org/wiki/La_grande_Arm%C3%A9e_%C3%A0_Moscou_d%E2%80%99apr%C3%A8s_les_r%C3%A9cits_de_t%C3%A9moins_moscovites"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-priest-wife-village",
+   "who": {
+    "en": "Maria Stepanovna, a village priest’s wife near Moscow",
+    "ru": "Мария Степановна, жена сельского священника под Москвой"
+   },
+   "kind": "woman",
+   "side": "ru",
+   "y": 1812,
+   "place": {
+    "en": "A village outside Moscow (Rose prints “Bogorodsic”)",
+    "ru": "Село под Москвой (у Роуза — «Bogorodsic»)"
+   },
+   "quote": {
+    "en": "The enemy appeared nearly every day in our village (Bogorodsic), … I myself began to cry, and even to-day my heart aches when I think of him."
+   },
+   "t": {
+    "en": "A priest’s wife in a village near Moscow. French foragers came almost every day during the occupation. Sixty years later the memory still hurt her. Tolycheva took down her story in 1872; Rambaud and Rose retold it.",
+    "ru": "Жена священника в подмосковном селе. Во время оккупации французские фуражиры появлялись почти каждый день. Шестьдесят лет спустя ей всё ещё было больно вспоминать. Её рассказ записала Толычева в 1872 году; его пересказали Рамбо и Роуз."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ],
+    [
+     "Alfred Rambaud, “La grande Armée à Moscou d’après les récits de témoins moscovites”, Revue des Deux Mondes (Wikisource, fr)",
+     "https://fr.wikisource.org/wiki/La_grande_Arm%C3%A9e_%C3%A0_Moscou_d%E2%80%99apr%C3%A8s_les_r%C3%A9cits_de_t%C3%A9moins_moscovites"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-deacon-wife",
+   "who": {
+    "en": "Yelena Alekseyevna, a deacon’s wife with a baby",
+    "ru": "Елена Алексеевна, дьяконица с грудным ребёнком"
+   },
+   "kind": "woman",
+   "side": "ru",
+   "y": 1812,
+   "place": {
+    "en": "Moscow",
+    "ru": "Москва"
+   },
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "t": {
+    "en": "She lived through the occupation with a baby at the breast. Her milk dried up, and keeping the child alive was hard. Her husband, the deacon Dmitry Vlasyevich, scolded her fears. Rambaud quotes her in French and once calls her a priest’s wife; the Russian original was not opened here.",
+    "ru": "Она пережила оккупацию с грудным младенцем. Молоко у неё пропало, и выходить ребёнка было трудно. Муж, дьякон Дмитрий Власьевич, бранил её за страхи. Рамбо приводит её слова по-французски и однажды называет её женой священника; русский подлинник здесь не открыт."
+   },
+   "src": [
+    [
+     "Alfred Rambaud, “La grande Armée à Moscou d’après les récits de témoins moscovites”, Revue des Deux Mondes (Wikisource, fr)",
+     "https://fr.wikisource.org/wiki/La_grande_Arm%C3%A9e_%C3%A0_Moscou_d%E2%80%99apr%C3%A8s_les_r%C3%A9cits_de_t%C3%A9moins_moscovites"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-merchant-alekseyev",
+   "who": {
+    "en": "Andrei Alekseyev, a Moscow petty tradesman",
+    "ru": "Андрей Алексеев, московский мелкий торговец"
+   },
+   "kind": "merchant",
+   "side": "ru",
+   "y": 1812,
+   "place": {
+    "en": "Moscow",
+    "ru": "Москва"
+   },
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "t": {
+    "en": "A small trader who stayed in the city. He told Tolycheva that the “real Frenchmen” had been kind men. Rambaud quotes him in French; Rose names him as “Andreas Alexieef”. Not every Muscovite remembered the occupiers alike.",
+    "ru": "Мелкий торговец, оставшийся в городе. Он рассказывал Толычевой, что «настоящие французы» были люди добрые. Рамбо приводит его слова по-французски, Роуз называет его «Andreas Alexieef». Не все москвичи вспоминали оккупантов одинаково."
+   },
+   "src": [
+    [
+     "Alfred Rambaud, “La grande Armée à Moscou d’après les récits de témoins moscovites”, Revue des Deux Mondes (Wikisource, fr)",
+     "https://fr.wikisource.org/wiki/La_grande_Arm%C3%A9e_%C3%A0_Moscou_d%E2%80%99apr%C3%A8s_les_r%C3%A9cits_de_t%C3%A9moins_moscovites"
+    ],
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-anna-grigoryevna",
+   "who": {
+    "en": "Anna Grigoryevna, a merchant’s daughter",
+    "ru": "Анна Григорьевна, купеческая дочь"
+   },
+   "kind": "woman",
+   "side": "ru",
+   "y": 1812,
+   "place": {
+    "en": "Moscow",
+    "ru": "Москва"
+   },
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "t": {
+    "en": "A girl of a small merchant family during the fire. Her father stayed alone in their cellar with her and the women of the house. In 1872 she lived at the Sheremetev almshouse and told her story to Tolycheva; Rambaud quotes it in French.",
+    "ru": "Девочка из небогатой купеческой семьи во время пожара. Отец остался в погребе один с нею и с женщинами дома. В 1872 году она жила в Шереметевском странноприимном доме и рассказала свою историю Толычевой; Рамбо приводит её по-французски."
+   },
+   "src": [
+    [
+     "Alfred Rambaud, “La grande Armée à Moscou d’après les récits de témoins moscovites”, Revue des Deux Mondes (Wikisource, fr)",
+     "https://fr.wikisource.org/wiki/La_grande_Arm%C3%A9e_%C3%A0_Moscou_d%E2%80%99apr%C3%A8s_les_r%C3%A9cits_de_t%C3%A9moins_moscovites"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-archpriest-vasily",
+   "who": {
+    "en": "Vasily Mikhailovich, sixteen in 1812, later an archpriest",
+    "ru": "Василий Михайлович, в 1812 году шестнадцатилетний, впоследствии протоиерей"
+   },
+   "kind": "child",
+   "side": "ru",
+   "y": 1812,
+   "place": {
+    "en": "Moscow",
+    "ru": "Москва"
+   },
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "t": {
+    "en": "A clergyman’s son of sixteen. He remembered Muscovites waiting “with growing impatience” for the metropolitan to appear in the anxious days before the city fell. He told Tolycheva as an old archpriest; Rambaud quotes him in French.",
+    "ru": "Шестнадцатилетний юноша из духовного сословия. Он вспоминал, как москвичи «со всё растущим нетерпением» ждали появления митрополита в тревожные дни перед сдачей города. Рассказ записан Толычевой, когда он был уже старым протоиереем; Рамбо цитирует его по-французски."
+   },
+   "src": [
+    [
+     "Alfred Rambaud, “La grande Armée à Moscou d’après les récits de témoins moscovites”, Revue des Deux Mondes (Wikisource, fr)",
+     "https://fr.wikisource.org/wiki/La_grande_Arm%C3%A9e_%C3%A0_Moscou_d%E2%80%99apr%C3%A8s_les_r%C3%A9cits_de_t%C3%A9moins_moscovites"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-coffin-maker",
+   "who": {
+    "en": "A coffin maker of the Polyanka",
+    "ru": "Гробовщик с Полянки"
+   },
+   "kind": "townsman",
+   "side": "ru",
+   "y": 1812,
+   "place": {
+    "en": "Polyanka, Zamoskvorechye, Moscow",
+    "ru": "Полянка, Замоскворечье, Москва"
+   },
+   "ll": [
+    55.737,
+    37.619
+   ],
+   "t": {
+    "en": "A craftsman of Zamoskvorechye. Rambaud quotes him offering his coffins to his neighbours: “Take my coffins, Orthodox Christians.” The words are Rambaud’s French, given here in paraphrase.",
+    "ru": "Ремесленник из Замоскворечья. Рамбо приводит его слова: он отдавал свои гробы соседям — «берите мои гробы, православные». Слова даны у Рамбо по-французски и здесь пересказаны."
+   },
+   "src": [
+    [
+     "Alfred Rambaud, “La grande Armée à Moscou d’après les récits de témoins moscovites”, Revue des Deux Mondes (Wikisource, fr)",
+     "https://fr.wikisource.org/wiki/La_grande_Arm%C3%A9e_%C3%A0_Moscou_d%E2%80%99apr%C3%A8s_les_r%C3%A9cits_de_t%C3%A9moins_moscovites"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-gatekeeper-boy",
+   "who": {
+    "en": "A gatekeeper’s son of about twelve",
+    "ru": "Сын дворника, мальчик лет двенадцати"
+   },
+   "kind": "child",
+   "side": "ru",
+   "y": 1812,
+   "place": {
+    "en": "Moscow",
+    "ru": "Москва"
+   },
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "t": {
+    "en": "Among Rambaud’s Moscow witnesses is a boy of about twelve, a gatekeeper’s son. In Rambaud’s French he tells someone that “two more, even prettier” lie hidden underneath. The context is not clear from the passage read; the occupiers searched yards and cellars for buried goods.",
+    "ru": "Среди московских свидетелей у Рамбо — мальчик лет двенадцати, сын дворника. Во французском пересказе он говорит, что под низом спрятаны «ещё две, даже красивее». Из прочитанного отрывка неясно, о чём речь; оккупанты искали закопанное добро по дворам и погребам."
+   },
+   "src": [
+    [
+     "Alfred Rambaud, “La grande Armée à Moscou d’après les récits de témoins moscovites”, Revue des Deux Mondes (Wikisource, fr)",
+     "https://fr.wikisource.org/wiki/La_grande_Arm%C3%A9e_%C3%A0_Moscou_d%E2%80%99apr%C3%A8s_les_r%C3%A9cits_de_t%C3%A9moins_moscovites"
+    ]
+   ],
+   "vf": "U"
+  },
+  {
+   "id": "v-requisitioned-man",
+   "who": {
+    "en": "A Muscovite pressed into work by the French",
+    "ru": "Москвич, взятый французами в работу"
+   },
+   "kind": "townsman",
+   "side": "ru",
+   "y": 1812,
+   "place": {
+    "en": "The Bird Market, Moscow",
+    "ru": "Птичий рынок, Москва"
+   },
+   "t": {
+    "en": "A man the occupiers took to work for them. He watched “his Frenchmen” probing the ground of the Bird Market again and again for buried valuables. Rambaud quotes him in French from Tolycheva’s book.",
+    "ru": "Человек, которого оккупанты взяли к себе в работу. Он видел, как «его французы» снова и снова щупали землю на Птичьем рынке в поисках зарытого добра. Рамбо приводит его слова по-французски по книге Толычевой."
+   },
+   "src": [
+    [
+     "Alfred Rambaud, “La grande Armée à Moscou d’après les récits de témoins moscovites”, Revue des Deux Mondes (Wikisource, fr)",
+     "https://fr.wikisource.org/wiki/La_grande_Arm%C3%A9e_%C3%A0_Moscou_d%E2%80%99apr%C3%A8s_les_r%C3%A9cits_de_t%C3%A9moins_moscovites"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-old-polyakova",
+   "who": {
+    "en": "Old Mrs Polyakova, a householder’s mother",
+    "ru": "Старушка Полякова, мать домовладельца"
+   },
+   "kind": "woman",
+   "side": "ru",
+   "y": 1812,
+   "place": {
+    "en": "Moscow",
+    "ru": "Москва"
+   },
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "t": {
+    "en": "An old woman who would not flee. She had spent her life in this house, she said, and would not leave it. Rambaud gives her words in French among the stories of those who stayed.",
+    "ru": "Старушка, не пожелавшая бежать. Она прожила жизнь в этом доме, говорила она, и не уйдёт из него. Рамбо приводит её слова по-французски среди рассказов оставшихся в Москве."
+   },
+   "src": [
+    [
+     "Alfred Rambaud, “La grande Armée à Moscou d’après les récits de témoins moscovites”, Revue des Deux Mondes (Wikisource, fr)",
+     "https://fr.wikisource.org/wiki/La_grande_Arm%C3%A9e_%C3%A0_Moscou_d%E2%80%99apr%C3%A8s_les_r%C3%A9cits_de_t%C3%A9moins_moscovites"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-nun-well",
+   "who": {
+    "en": "A Moscow nun at the convent well",
+    "ru": "Московская монахиня у монастырского колодца"
+   },
+   "kind": "woman",
+   "side": "ru",
+   "y": 1812,
+   "place": {
+    "en": "Moscow",
+    "ru": "Москва"
+   },
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "t": {
+    "en": "A nun who stood up to a soldier drawing water. Did he think the sisters would drink water his heathen hands had touched? Rambaud tells the story in French among the convent memories of the occupation.",
+    "ru": "Монахиня, давшая отпор солдату у колодца. Неужто он думает, что сёстры станут пить воду, которой касались его басурманские руки? Рамбо рассказывает это по-французски среди монастырских воспоминаний об оккупации."
+   },
+   "src": [
+    [
+     "Alfred Rambaud, “La grande Armée à Moscou d’après les récits de témoins moscovites”, Revue des Deux Mondes (Wikisource, fr)",
+     "https://fr.wikisource.org/wiki/La_grande_Arm%C3%A9e_%C3%A0_Moscou_d%E2%80%99apr%C3%A8s_les_r%C3%A9cits_de_t%C3%A9moins_moscovites"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-moscow-serfs-rumour",
+   "who": {
+    "en": "Moscow house serfs, as reported",
+    "ru": "Московские дворовые (в пересказе)"
+   },
+   "kind": "peasant",
+   "side": "ru",
+   "y": 1812,
+   "place": {
+    "en": "Moscow",
+    "ru": "Москва"
+   },
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "quote": {
+    "en": "Bonaparte comes to bring us liberty, we do not want any more seigneurs."
+   },
+   "t": {
+    "en": "A rumour among Moscow’s serfs before the invasion, as Rose reports it. Some hoped that Napoleon would free them. Talk like this worried the masters; it did not become a rising.",
+    "ru": "Слух среди московских дворовых накануне нашествия, как его передаёт Роуз: Бонапарт идёт дать нам волю, не хотим больше господ. Часть крепостных надеялась, что Наполеон освободит их. Такие разговоры тревожили господ, но восстанием не стали."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-sergei-glinka",
+   "who": {
+    "en": "Sergei Glinka, writer and militia volunteer",
+    "ru": "Сергей Глинка, литератор и ратник ополчения"
+   },
+   "kind": "noble",
+   "side": "ru",
+   "y": 1812,
+   "place": {
+    "en": "Moscow",
+    "ru": "Москва"
+   },
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "quote": {
+    "en": "Your excellency, I have sent my family away."
+   },
+   "t": {
+    "en": "A Moscow writer and editor of the “Russian Messenger”, brother of Fyodor Glinka. In the last days before the city fell he reported to the governor, Rostopchin, that he had sent his family away. Rose quotes the exchange in English.",
+    "ru": "Московский литератор, издатель «Русского вестника», брат Фёдора Глинки. В последние дни перед сдачей города он доложил генерал-губернатору Ростопчину, что отправил семью из Москвы. Роуз приводит этот разговор по-английски."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-volkonsky",
+   "who": {
+    "en": "Dmitry Volkonsky, lieutenant-general, diarist",
+    "ru": "Дмитрий Михайлович Волконский, генерал-лейтенант, автор дневника"
+   },
+   "kind": "noble",
+   "side": "ru",
+   "date": "1812-09-13",
+   "date_os": "1812-09-01",
+   "y": 1812,
+   "place": {
+    "en": "Moscow",
+    "ru": "Москва"
+   },
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "quote": {
+    "ru": "В Москве столько шатающихся солдат, что и здоровые даже кабаки разбивают. … С самой ретирады нашей начался пожар в Москве, и пылающие колонны огненные даже видны от нас."
+   },
+   "t": {
+    "en": "A general who kept a diary through 1812. On 1 (13) September he found Moscow full of stray soldiers breaking into taverns. Three days later, from the village of Kulakovo, he watched columns of fire over the city. Back in Moscow on 15 (27) November he found most of it burnt.",
+    "ru": "Генерал, весь 1812 год писавший дневник. 1 сентября он застал Москву полной бродячих солдат, разбивавших кабаки. Через три дня из деревни Кулаково он видел огненные столбы над городом. Вернувшись в Москву 15 ноября, он нашёл большую её часть сожжённой."
+   },
+   "src": [
+    [
+     "D. M. Volkonsky, diary of 1812, in “1812 год. Военные дневники” (militera.lib.ru)",
+     "https://militera.lib.ru/db/1812/02.html"
+    ]
+   ],
+   "vf": "V"
+  },
+  {
+   "id": "v-lossberg",
+   "who": {
+    "en": "Major von Lossberg, Westphalian battalion commander",
+    "ru": "Майор фон Лоссберг, командир вестфальского батальона"
+   },
+   "kind": "officer",
+   "side": "fr",
+   "date": "1812-07-25",
+   "y": 1812,
+   "place": {
+    "en": "Tolochin (Toloschin)",
+    "ru": "Толочин"
+   },
+   "ll": [
+    54.41,
+    29.695
+   ],
+   "quote": {
+    "en": "they shot before our eyes a commissary of the army who had been condemned to death for fraud."
+   },
+   "t": {
+    "en": "A German officer of the Westphalian contingent who wrote to his wife along the march. At Tolochin, on 25 July, the troops watched an army commissary shot for fraud. Discipline over supplies was already failing.",
+    "ru": "Немецкий офицер вестфальского контингента, писавший жене с похода. В Толочине 25 июля солдатам пришлось смотреть, как расстреливают армейского комиссара, осуждённого за мошенничество. Порядок со снабжением уже рушился."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-kerckhove",
+   "who": {
+    "en": "J. L. R. de Kerckhove, physician of the Grande Armée",
+    "ru": "Ж. Л. Р. де Керкхове, врач Великой армии"
+   },
+   "kind": "officer",
+   "side": "fr",
+   "y": 1812,
+   "place": {
+    "en": "Ostrovno, near Vitebsk",
+    "ru": "Островно под Витебском"
+   },
+   "ll": [
+    55.139,
+    29.8554
+   ],
+   "quote": {
+    "en": "I have no words to describe the horror of seeing the unburied cadavers, infesting the air, … An army extinguished by hunger and cold!"
+   },
+   "t": {
+    "en": "An army doctor who wrote a medical history of the campaign. He crossed the field of Ostrovno after the battle and found the dead unburied. His last word on the army was hunger and cold.",
+    "ru": "Военный врач, написавший медицинскую историю похода. После боя он проезжал поле у Островно, где лежали непогребённые тела. Его итог похода — армия, погубленная голодом и холодом."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-keller",
+   "who": {
+    "en": "Surgeon-major von Keller, Württemberg",
+    "ru": "Фон Келлер, штаб-лекарь вюртембергских войск"
+   },
+   "kind": "officer",
+   "side": "fr",
+   "y": 1812,
+   "place": {
+    "en": "Near Vilna",
+    "ru": "Под Вильной"
+   },
+   "ll": [
+    54.687,
+    25.28
+   ],
+   "quote": {
+    "en": "I was lying near Wilna, it was during the first days of December, during one of the coldest nights,"
+   },
+   "t": {
+    "en": "A German army surgeon on the last stage of the retreat. He spent one of the coldest nights of early December in the open near Vilna. Rose collects such German letters and memoirs in English.",
+    "ru": "Немецкий военный лекарь на последнем отрезке отступления. Одну из самых холодных ночей начала декабря он провёл под открытым небом у Вильны. Роуз собрал такие немецкие письма и воспоминания в английском переводе."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-beaupre",
+   "who": {
+    "en": "Jean-Baptiste Beaupré, French army surgeon",
+    "ru": "Жан-Батист Бопре, французский военный хирург"
+   },
+   "kind": "officer",
+   "side": "fr",
+   "y": 1812,
+   "place": {
+    "en": "The road west of Smolensk",
+    "ru": "Дорога к западу от Смоленска"
+   },
+   "ll": [
+    54.7826,
+    32.0453
+   ],
+   "quote": {
+    "en": "I felt much harassed; toward 5 in the morning, a feeling of lassitude impelled me to stop and rest."
+   },
+   "t": {
+    "en": "A surgeon leaving Smolensk in mid-November. He later described the deadly drowsiness of the cold: the wish to stop and rest that killed men on the road.",
+    "ru": "Хирург, уходивший из Смоленска в середине ноября. Позже он описал смертельную сонливость на морозе: желание остановиться и отдохнуть, которое губило людей на дороге."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-colonel-wife-berezina",
+   "who": {
+    "en": "A French colonel’s wife at the Berezina",
+    "ru": "Жена французского полковника на Березине"
+   },
+   "kind": "woman",
+   "side": "fr",
+   "date": [
+    "1812-11-26",
+    "1812-11-29"
+   ],
+   "date_os": [
+    "1812-11-14",
+    "1812-11-17"
+   ],
+   "y": 1812,
+   "place": {
+    "en": "Studianka crossing, Berezina",
+    "ru": "Переправа у Студянки, Березина"
+   },
+   "ll": [
+    54.32472,
+    28.35444
+   ],
+   "quote": {
+    "en": "O God, how wretched I am, I cannot even pray!"
+   },
+   "t": {
+    "en": "A woman who followed the army with her four-year-old daughter. Wounded in the crush at the bridges, she died beside her fallen horse. The Württemberg surgeon Huber reported her last words to Henri de Roos. Women and children travelled with every army of 1812.",
+    "ru": "Женщина, шедшая за армией с четырёхлетней дочерью. Раненная в давке у мостов, она погибла возле упавшей лошади. Вюртембергский хирург Губер передал её последние слова Генриху фон Роосу. С каждой армией 1812 года шли женщины и дети."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-larrey",
+   "who": {
+    "en": "Dominique-Jean Larrey, chief surgeon of the Grande Armée",
+    "ru": "Доминик-Жан Ларрей, главный хирург Великой армии"
+   },
+   "kind": "officer",
+   "side": "fr",
+   "date": "1813-03-11",
+   "y": 1813,
+   "place": {
+    "en": "Leipzig (writing of the Berezina)",
+    "ru": "Лейпциг (о Березине)"
+   },
+   "ll": [
+    51.3397,
+    12.3731
+   ],
+   "quote": {
+    "en": "Indeed, I owe my life to the soldiers."
+   },
+   "t": {
+    "en": "The surgeon who operated at Borodino and on the retreat. Writing to his wife from Leipzig on 11 March 1813, he said he owed his life to the soldiers at the Berezina.",
+    "ru": "Хирург, оперировавший при Бородине и на отступлении. В письме к жене из Лейпцига 11 марта 1813 года он написал, что обязан жизнью солдатам на Березине."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-sergeant-picart",
+   "who": {
+    "en": "Sergeant Picart of the Old Guard",
+    "ru": "Сержант Пикар, Старая гвардия"
+   },
+   "kind": "soldier",
+   "side": "fr",
+   "date": "1812-12-10",
+   "date_os": "1812-11-28",
+   "y": 1812,
+   "place": {
+    "en": "Vilna",
+    "ru": "Вильна"
+   },
+   "ll": [
+    54.687,
+    25.28
+   ],
+   "quote": {
+    "en": "Forward, comrade, we are of the old guard, we must be the first under arms."
+   },
+   "t": {
+    "en": "A veteran sergeant remembered by his comrade Bourgogne. When the alarm sounded in Vilna on 10 December, he still turned out first. Rose quotes the scene in English.",
+    "ru": "Старый сержант, каким его запомнил товарищ Бургонь. Когда 10 декабря в Вильне ударили тревогу, он всё равно встал в строй первым. Роуз приводит эту сцену по-английски."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-sergeant-toenges",
+   "who": {
+    "en": "Sergeant Toenges, a German soldier",
+    "ru": "Сержант Тёнгес, немецкий солдат"
+   },
+   "kind": "soldier",
+   "side": "fr",
+   "y": 1812,
+   "place": {
+    "en": "The road to Vilna",
+    "ru": "Дорога на Вильну"
+   },
+   "ll": [
+    54.687,
+    25.28
+   ],
+   "quote": {
+    "en": "I shall not leave him"
+   },
+   "t": {
+    "en": "A sergeant who dragged a blinded comrade along the road in December rather than leave him in the snow. Snow-blindness and frostbite took many men’s sight on the retreat.",
+    "ru": "Сержант, который в декабре тащил по дороге ослепшего товарища, чтобы не бросить его в снегу. Снежная слепота и обморожения лишили зрения многих на отступлении."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-lieutenant-yelin",
+   "who": {
+    "en": "Lieutenant Yelin, Württemberg, wounded and captured",
+    "ru": "Лейтенант Елин, вюртембержец, раненый и пленный"
+   },
+   "kind": "officer",
+   "side": "fr",
+   "y": 1812,
+   "place": {
+    "en": "Hospital at Vilna",
+    "ru": "Госпиталь в Вильне"
+   },
+   "ll": [
+    54.687,
+    25.28
+   ],
+   "quote": {
+    "en": "Terrible was the moment when the door was burst open. … We gave them all we had and implored them on our knees to have pity, but all in vain."
+   },
+   "t": {
+    "en": "A wounded officer in the Württemberg hospital at Vilna when Cossacks broke in. They took the prisoners’ clothes and tore off bandages in search of money. Later he was offered a chance to escape and refused: he had given his word.",
+    "ru": "Раненый офицер в вюртембергском госпитале в Вильне, куда ворвались казаки. Они отбирали у пленных одежду и срывали повязки в поисках денег. Позже ему предложили бежать, но он отказался: он дал слово."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-brandt",
+   "who": {
+    "en": "Heinrich von Brandt, an officer of the Grande Armée",
+    "ru": "Генрих фон Брандт, офицер Великой армии"
+   },
+   "kind": "officer",
+   "side": "fr",
+   "y": 1812,
+   "place": {
+    "en": "Smorgon",
+    "ru": "Сморгонь"
+   },
+   "ll": [
+    54.48,
+    26.4
+   ],
+   "quote": {
+    "en": "From an old Jewess we bought bread, rice, and also a little coffee, all at reasonable prices. … It was the first cup of coffee I had had for months, and it invigorated me very much."
+   },
+   "t": {
+    "en": "An officer on the retreat in December; Rose calls him by his later rank of general. At Smorgon he bought food from an old Jewish woman. Bread had cost an enormous price further back on the road. In Vilna a Jewish doctor dressed his wounds.",
+    "ru": "Офицер на отступлении в декабре; Роуз называет его по позднейшему чину генералом. В Сморгони он купил еду у старой еврейки. Чуть раньше по дороге хлеб стоил огромных денег. В Вильне его раны перевязал врач-еврей."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-dying-soldier-ilya",
+   "who": {
+    "en": "A wounded soldier at Ilya",
+    "ru": "Раненый солдат в Илье"
+   },
+   "kind": "soldier",
+   "side": "fr",
+   "y": 1812,
+   "place": {
+    "en": "Ilya, Vilna province",
+    "ru": "Илья, Виленская губерния"
+   },
+   "ll": [
+    54.4167,
+    27.3
+   ],
+   "quote": {
+    "en": "Captain, let me die here; we all are to perish, a few days sooner or later is of no consequence."
+   },
+   "t": {
+    "en": "An unnamed soldier who refused to go on, as Heinrich von Brandt remembered him. Brandt’s memoir, quoted by Rose, gives these words from the December retreat.",
+    "ru": "Безымянный солдат, отказавшийся идти дальше, — таким его запомнил Генрих фон Брандт. Его мемуары, которые цитирует Роуз, сохранили эти слова с декабрьского отступления."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-karl-schehl",
+   "who": {
+    "en": "Karl Schehl, a trumpeter of fifteen, prisoner",
+    "ru": "Карл Шель, пятнадцатилетний трубач, пленный"
+   },
+   "kind": "child",
+   "side": "fr",
+   "y": 1812,
+   "place": {
+    "en": "Moscow (as a prisoner)",
+    "ru": "Москва (в плену)"
+   },
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "quote": {
+    "en": "What you see here, colonel, is the sad remainder of those 800 men."
+   },
+   "t": {
+    "en": "A boy who volunteered as a trumpeter. Cossacks took him on the retreat and stripped him to his shirt. Peasant guards marched the prisoners back towards Moscow; Rose reports that 689 of about 700 died in four days. Playing the clarinet for his captors won him clothes and food. A Russian colonel then took him into service.",
+    "ru": "Мальчик, пошедший в армию трубачом. На отступлении его взяли казаки и раздели до рубашки. Крестьянский конвой гнал пленных обратно к Москве; по словам Роуза, из примерно семисот за четыре дня умерли 689. Игра на кларнете для конвоиров принесла ему одежду и еду. Потом русский полковник взял его к себе в услужение."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-village-girl",
+   "who": {
+    "en": "A village girl on the Moscow road, as Schehl heard her",
+    "ru": "Деревенская девочка на московской дороге (по рассказу Шеля)"
+   },
+   "kind": "peasant",
+   "side": "ru",
+   "y": 1812,
+   "place": {
+    "en": "A rebuilt village on the road to Moscow",
+    "ru": "Отстраивавшаяся деревня на дороге к Москве"
+   },
+   "quote": {
+    "en": "a girl in one of the straw huts screamed loud Matuschka! Matuschka! Franzusi! Franzusi Niewolni!"
+   },
+   "t": {
+    "en": "The villagers had come back and were living in new straw huts. A girl saw the prisoners’ cart and called for her mother: French captives! A woman struck the young Schehl with a club until a Cossack drove her off. The burnt villages hated the invaders.",
+    "ru": "Жители вернулись и жили в новых соломенных шалашах. Девочка увидела телегу с пленными и закричала матери, что везут пленных французов. Какая-то женщина стала бить юного Шеля дубиной, пока казак не прогнал её. Сожжённые деревни ненавидели пришельцев."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "v-bourgogne-moscow",
+   "who": {
+    "en": "Adrien Bourgogne, sergeant of the Imperial Guard",
+    "ru": "Адриен Бургонь, сержант императорской гвардии"
+   },
+   "kind": "soldier",
+   "side": "fr",
+   "date": "1812-09-14",
+   "date_os": "1812-09-02",
+   "y": 1812,
+   "place": {
+    "en": "Moscow",
+    "ru": "Москва"
+   },
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "quote": {
+    "en": "It was a beautiful summer's day; the sun was reflected on all the domes, spires, and gilded palaces. … The fire began an hour after our arrival."
+   },
+   "t": {
+    "en": "A sergeant of the Imperial Guard. He entered Moscow on a sunny afternoon and saw the first fires within the hour. His company stocked up for the winter, down to “seven large cases of sweet champagne”.",
+    "ru": "Сержант императорской гвардии. Он вошёл в Москву солнечным днём и уже через час увидел первые пожары. Его рота запасалась на зиму — вплоть до «семи больших ящиков сладкого шампанского»."
+   },
+   "src": [
+    [
+     "Memoirs of Sergeant Bourgogne, 1812–1813 (New York: Doubleday & McClure, 1899), Project Gutenberg #59489",
+     "https://m.gutenberg.org/files/59489/59489.txt"
+    ]
+   ],
+   "vf": "V"
+  },
+  {
+   "id": "v-captured-priest",
+   "who": {
+    "en": "A Russian army priest, prisoner of war",
+    "ru": "Русский полковой священник в плену"
+   },
+   "kind": "priest",
+   "side": "ru",
+   "date": "1812-09-14",
+   "date_os": "1812-09-02",
+   "y": 1812,
+   "place": {
+    "en": "The hill before Moscow",
+    "ru": "Холм перед Москвой"
+   },
+   "ll": [
+    55.7317,
+    37.5061
+   ],
+   "quote": {
+    "en": "this hill is called the Mont du Salut, and every good Muscovite on seeing the holy city must bow and cross himself."
+   },
+   "t": {
+    "en": "A priest, probably a regimental chaplain, taken prisoner at Borodino. He spoke French and was sadder than the other captives. When the column came in sight of Moscow, the prisoners bowed and crossed themselves, and he explained why to Bourgogne.",
+    "ru": "Священник, вероятно полковой, взятый в плен при Бородине. Он говорил по-французски и был печальнее других пленных. Когда колонна увидела Москву, пленные поклонились и перекрестились, и он объяснил Бургоню, почему."
+   },
+   "src": [
+    [
+     "Memoirs of Sergeant Bourgogne, 1812–1813 (New York: Doubleday & McClure, 1899), Project Gutenberg #59489",
+     "https://m.gutenberg.org/files/59489/59489.txt"
+    ]
+   ],
+   "vf": "V"
+  },
+  {
+   "id": "v-swiss-teacher",
+   "who": {
+    "en": "A Swiss teacher living in Moscow",
+    "ru": "Швейцарец, учитель в Москве"
+   },
+   "kind": "foreigner",
+   "y": 1812,
+   "place": {
+    "en": "Moscow",
+    "ru": "Москва"
+   },
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "quote": {
+    "en": "Mon Dieu! I have lost my wife and my son in the fire!"
+   },
+   "t": {
+    "en": "A man from near Zurich who had taught German and French in Moscow for seventeen years. Seized in the days of the fire, he found his son’s body in a cellar and his wife’s at the door of their burnt house. Bourgogne tried to save him from being shot.",
+    "ru": "Уроженец окрестностей Цюриха, семнадцать лет преподававший в Москве немецкий и французский. Схваченный в дни пожара, он нашёл тело сына в погребе, а тело жены — у дверей сгоревшего дома. Бургонь пытался спасти его от расстрела."
+   },
+   "src": [
+    [
+     "Memoirs of Sergeant Bourgogne, 1812–1813 (New York: Doubleday & McClure, 1899), Project Gutenberg #59489",
+     "https://m.gutenberg.org/files/59489/59489.txt"
+    ]
+   ],
+   "vf": "V"
+  },
+  {
+   "id": "v-bourgogne-knapsack",
+   "who": {
+    "en": "Adrien Bourgogne, leaving Moscow",
+    "ru": "Адриен Бургонь, уходящий из Москвы"
+   },
+   "kind": "soldier",
+   "side": "fr",
+   "date": "1812-10-20",
+   "date_os": "1812-10-08",
+   "y": 1812,
+   "place": {
+    "en": "The Kaluga road out of Moscow",
+    "ru": "Калужская дорога из Москвы"
+   },
+   "quote": {
+    "en": "I found several pounds of sugar, some rice, some biscuit, half a bottle of liqueur, a woman's Chinese silk dress,"
+   },
+   "t": {
+    "en": "Checking his knapsack on the road south, he also found a piece of the silver-gilt covering of the cross of Ivan the Great and two silver reliefs a foot long. Canteen keepers marched with their wives and crying children.",
+    "ru": "Перебирая ранец на дороге к югу, он нашёл ещё кусок серебряной позолоченной обшивки креста с Ивана Великого и два серебряных рельефа длиной в фут. С колонной шли маркитанты с жёнами и плачущими детьми."
+   },
+   "src": [
+    [
+     "Memoirs of Sergeant Bourgogne, 1812–1813 (New York: Doubleday & McClure, 1899), Project Gutenberg #59489",
+     "https://m.gutenberg.org/files/59489/59489.txt"
+    ]
+   ],
+   "vf": "V"
+  },
+  {
+   "id": "v-mother-dubois",
+   "who": {
+    "en": "Mother Dubois, cantinière of Bourgogne’s regiment",
+    "ru": "Матушка Дюбуа, маркитантка полка Бургоня"
+   },
+   "kind": "woman",
+   "side": "fr",
+   "date": "1812-11-05",
+   "date_os": "1812-10-24",
+   "y": 1812,
+   "place": {
+    "en": "A bivouac by a wood on the road to Smolensk",
+    "ru": "Бивак у леса на Смоленской дороге"
+   },
+   "quote": {
+    "en": "she was delivered of a fine boy--a miserable position for the poor woman."
+   },
+   "t": {
+    "en": "The regiment’s canteen woman gave birth in the snow, in about twenty degrees of frost. Colonel Bodel lent his cloak to cover her shelter. The baby died the next day; those near her said it was best for them both. The words are Bourgogne’s: no speech of hers is recorded.",
+    "ru": "Полковая маркитантка родила в снегу, при морозе около двадцати градусов. Полковник Бодель отдал свой плащ, чтобы укрыть её шалаш. На другой день младенец умер; окружающие утешали её, что так лучше для обоих. Слова — Бургоня: её собственной речи он не записал."
+   },
+   "src": [
+    [
+     "Memoirs of Sergeant Bourgogne, 1812–1813 (New York: Doubleday & McClure, 1899), Project Gutenberg #59489",
+     "https://m.gutenberg.org/files/59489/59489.txt"
+    ]
+   ],
+   "vf": "V"
+  },
+  {
+   "id": "v-bourgogne-frost",
+   "who": {
+    "en": "Adrien Bourgogne on the retreat",
+    "ru": "Адриен Бургонь на отступлении"
+   },
+   "kind": "soldier",
+   "side": "fr",
+   "date": "1812-11-06",
+   "date_os": "1812-10-25",
+   "y": 1812,
+   "place": {
+    "en": "The road to Smolensk",
+    "ru": "Смоленская дорога"
+   },
+   "quote": {
+    "en": "The blood was caught in a saucepan, cooked, and eaten. … Our lips were frozen, our brains too; the whole atmosphere was icy."
+   },
+   "t": {
+    "en": "By early November his company lived on horseflesh soup. On 6 November, in fog and about twenty-two degrees of frost, men bled the fallen horses for food. A few days later he wrote that without horseflesh he could have turned cannibal.",
+    "ru": "К началу ноября его рота жила супом из конины. 6 ноября, в тумане и при морозе около двадцати двух градусов, солдаты пускали кровь павшим лошадям, чтобы поесть. Через несколько дней он записал, что без конины мог бы стать людоедом."
+   },
+   "src": [
+    [
+     "Memoirs of Sergeant Bourgogne, 1812–1813 (New York: Doubleday & McClure, 1899), Project Gutenberg #59489",
+     "https://m.gutenberg.org/files/59489/59489.txt"
+    ]
+   ],
+   "vf": "V"
+  },
+  {
+   "id": "v-smolensk-cellar-woman",
+   "who": {
+    "en": "A woman in a thieves’ cellar at Smolensk",
+    "ru": "Женщина в воровском подвале в Смоленске"
+   },
+   "kind": "woman",
+   "date": "1812-11-09",
+   "date_os": "1812-10-28",
+   "y": 1812,
+   "place": {
+    "en": "Smolensk",
+    "ru": "Смоленск"
+   },
+   "ll": [
+    54.7826,
+    32.0453
+   ],
+   "quote": {
+    "en": "Run away; believe me, they will kill you."
+   },
+   "t": {
+    "en": "In ruined Smolensk Bourgogne stumbled into a cellar held by a band of marauders. A woman there warned him to flee; another woman held there was, she said, a Jewess. The city was full of stragglers living by robbery.",
+    "ru": "В разорённом Смоленске Бургонь забрёл в подвал, где засела шайка мародёров. Женщина предупредила его, чтобы он бежал; другая пленница там была, по её словам, еврейкой. Город был полон отставших, живших грабежом."
+   },
+   "src": [
+    [
+     "Memoirs of Sergeant Bourgogne, 1812–1813 (New York: Doubleday & McClure, 1899), Project Gutenberg #59489",
+     "https://m.gutenberg.org/files/59489/59489.txt"
+    ]
+   ],
+   "vf": "V"
+  },
+  {
+   "id": "v-wounded-krasnoi",
+   "who": {
+    "en": "A wounded soldier of the Guard at Krasnoi",
+    "ru": "Раненый гвардеец под Красным"
+   },
+   "kind": "soldier",
+   "side": "fr",
+   "date": [
+    "1812-11-16",
+    "1812-11-17"
+   ],
+   "date_os": [
+    "1812-11-04",
+    "1812-11-05"
+   ],
+   "y": 1812,
+   "place": {
+    "en": "Krasnoi",
+    "ru": "Красный"
+   },
+   "ll": [
+    54.56,
+    31.43
+   ],
+   "quote": {
+    "en": "...as I am wounded, and very likely dying, I shall go on as long as I have cartridges to fire with."
+   },
+   "t": {
+    "en": "A soldier in the night fighting at Krasnoi who chose to keep firing rather than be left behind. Bourgogne records his words.",
+    "ru": "Солдат в ночном бою под Красным, решивший стрелять до последнего патрона, раз уж его всё равно оставят. Его слова записал Бургонь."
+   },
+   "src": [
+    [
+     "Memoirs of Sergeant Bourgogne, 1812–1813 (New York: Doubleday & McClure, 1899), Project Gutenberg #59489",
+     "https://m.gutenberg.org/files/59489/59489.txt"
+    ]
+   ],
+   "vf": "V"
+  },
+  {
+   "id": "v-dragoon-melle",
+   "who": {
+    "en": "Melle, a dragoon of the Guard",
+    "ru": "Мелль, гвардейский драгун"
+   },
+   "kind": "soldier",
+   "side": "fr",
+   "date": "1812-11-17",
+   "date_os": "1812-11-05",
+   "y": 1812,
+   "place": {
+    "en": "Beyond Krasnoi, towards Lyady",
+    "ru": "За Красным, к Лядам"
+   },
+   "ll": [
+    54.56,
+    31.43
+   ],
+   "quote": {
+    "en": "If I save my horse, he will save me afterwards."
+   },
+   "t": {
+    "en": "A cavalryman who shared what he had with his horse in the night after Krasnoi. For a mounted man the horse was life; most of the army’s horses were already dead or eaten.",
+    "ru": "Кавалерист, деливший с конём последнее в ночь после Красного. Для конного лошадь была жизнью; большая часть лошадей армии к тому времени пала или была съедена."
+   },
+   "src": [
+    [
+     "Memoirs of Sergeant Bourgogne, 1812–1813 (New York: Doubleday & McClure, 1899), Project Gutenberg #59489",
+     "https://m.gutenberg.org/files/59489/59489.txt"
+    ]
+   ],
+   "vf": "V"
+  },
+  {
+   "id": "v-cossack-dobray",
+   "who": {
+    "en": "A Cossack near Tolochin",
+    "ru": "Казак под Толочином"
+   },
+   "kind": "soldier",
+   "side": "ru",
+   "date": "1812-11-22",
+   "date_os": "1812-11-10",
+   "y": 1812,
+   "place": {
+    "en": "Near Tolochin",
+    "ru": "Под Толочином"
+   },
+   "ll": [
+    54.41,
+    29.695
+   ],
+   "quote": {
+    "en": "Dobray Frantsouz,"
+   },
+   "t": {
+    "en": "One night on the road beyond Tolochin a Cossack came upon the wagon where Bourgogne and the grenadier Picart sheltered. Bourgogne heard him say “good Frenchman” in Russian and glosses it “Bon Français”.",
+    "ru": "Ночью на дороге за Толочином казак наткнулся на повозку, где укрывались Бургонь и гренадер Пикар. Бургонь услышал от него по-русски «добрый француз» и пояснил: «Bon Français»."
+   },
+   "src": [
+    [
+     "Memoirs of Sergeant Bourgogne, 1812–1813 (New York: Doubleday & McClure, 1899), Project Gutenberg #59489",
+     "https://m.gutenberg.org/files/59489/59489.txt"
+    ]
+   ],
+   "vf": "V"
+  },
+  {
+   "id": "v-old-pole",
+   "who": {
+    "en": "An old Pole in a forest cottage",
+    "ru": "Старик-поляк в лесной избе"
+   },
+   "kind": "peasant",
+   "date": "1812-11-23",
+   "date_os": "1812-11-11",
+   "y": 1812,
+   "place": {
+    "en": "A forest in Lithuania, off the Borisov road",
+    "ru": "Лес в Литве, в стороне от Борисовской дороги"
+   },
+   "quote": {
+    "en": "Ah, Frenchmen, that is well!"
+   },
+   "t": {
+    "en": "Lost in the forest, Bourgogne and Picart reached a cottage where an old Polish man welcomed them. A Jewish guide named Samuel later led them back to the army; he was paid in epaulettes and a hundred-rouble note.",
+    "ru": "Заблудившись в лесу, Бургонь и Пикар вышли к избе, где их приветил старик-поляк. Потом проводник-еврей по имени Самуил вывел их к армии; ему заплатили эполетами и сторублёвой ассигнацией."
+   },
+   "src": [
+    [
+     "Memoirs of Sergeant Bourgogne, 1812–1813 (New York: Doubleday & McClure, 1899), Project Gutenberg #59489",
+     "https://m.gutenberg.org/files/59489/59489.txt"
+    ]
+   ],
+   "vf": "V"
+  },
+  {
+   "id": "v-bourgogne-berezina",
+   "who": {
+    "en": "Adrien Bourgogne at the Berezina",
+    "ru": "Адриен Бургонь на Березине"
+   },
+   "kind": "soldier",
+   "side": "fr",
+   "date": "1812-11-26",
+   "date_os": "1812-11-14",
+   "y": 1812,
+   "place": {
+    "en": "The Berezina at Studianka",
+    "ru": "Березина у Студянки"
+   },
+   "ll": [
+    54.32472,
+    28.35444
+   ],
+   "quote": {
+    "en": "They had worked all night, standing up to their shoulders in ice-cold water, encouraged by their General. … I lay down wrapped up in my fur, and then found myself trembling all over with fever."
+   },
+   "t": {
+    "en": "He watched the pontoon builders, who had stood all night in the river to build the bridges. Feverish, he lay down in his fur by the crossing.",
+    "ru": "Он видел понтонёров, всю ночь стоявших в реке, чтобы навести мосты. В лихорадке он лёг у переправы, завернувшись в шубу."
+   },
+   "src": [
+    [
+     "Memoirs of Sergeant Bourgogne, 1812–1813 (New York: Doubleday & McClure, 1899), Project Gutenberg #59489",
+     "https://m.gutenberg.org/files/59489/59489.txt"
+    ]
+   ],
+   "vf": "V"
+  },
+  {
+   "id": "v-jewish-innkeeper",
+   "who": {
+    "en": "A Jewish innkeeper on the Vilna road",
+    "ru": "Еврей-шинкарь на Виленской дороге"
+   },
+   "kind": "merchant",
+   "date": "1812-12-01",
+   "date_os": "1812-11-19",
+   "y": 1812,
+   "place": {
+    "en": "A village on the road to Vilna",
+    "ru": "Местечко на дороге к Вильне"
+   },
+   "quote": {
+    "en": "“No,” he answered rudely, “I have none; the French have taken it all.”"
+   },
+   "t": {
+    "en": "An innkeeper who refused to sell the starving sergeant any spirits. The inns of Lithuania had been stripped by the armies on the way in and on the way out.",
+    "ru": "Шинкарь, отказавшийся продать голодному сержанту водки. Литовские корчмы опустошили армии и по дороге туда, и на обратном пути."
+   },
+   "src": [
+    [
+     "Memoirs of Sergeant Bourgogne, 1812–1813 (New York: Doubleday & McClure, 1899), Project Gutenberg #59489",
+     "https://m.gutenberg.org/files/59489/59489.txt"
+    ]
+   ],
+   "vf": "V"
+  },
+  {
+   "id": "v-jewish-girl",
+   "who": {
+    "en": "A Jewish girl of about fourteen",
+    "ru": "Еврейская девочка лет четырнадцати"
+   },
+   "kind": "child",
+   "date": "1812-12-01",
+   "date_os": "1812-11-19",
+   "y": 1812,
+   "place": {
+    "en": "A village on the road to Vilna",
+    "ru": "Местечко на дороге к Вильне"
+   },
+   "quote": {
+    "en": "If you will give me your silver lace, I will let you have a glass of brandy."
+   },
+   "t": {
+    "en": "In the same village a girl offered him a glass of brandy for the silver lace of his uniform. In Vilna he paid twenty francs for a bottle.",
+    "ru": "В том же местечке девочка предложила ему стакан водки за серебряный галун с мундира. В Вильне он заплатил за бутылку двадцать франков."
+   },
+   "src": [
+    [
+     "Memoirs of Sergeant Bourgogne, 1812–1813 (New York: Doubleday & McClure, 1899), Project Gutenberg #59489",
+     "https://m.gutenberg.org/files/59489/59489.txt"
+    ]
+   ],
+   "vf": "V"
+  }
+ ],
+ "moscow": [
+  {
+   "id": "m-stray-soldiers",
+   "date": "1812-09-13",
+   "date_os": "1812-09-01",
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "n": {
+    "en": "Stray soldiers and broken taverns",
+    "ru": "Бродячие солдаты и разбитые кабаки"
+   },
+   "t": {
+    "en": "The day of the council at Fili. Volkonsky found Moscow full of soldiers wandering from their units; even the healthy ones were breaking into taverns.",
+    "ru": "День совета в Филях. Волконский застал Москву полной солдат, отбившихся от частей; даже здоровые разбивали кабаки."
+   },
+   "src": [
+    [
+     "D. M. Volkonsky, diary of 1812, in “1812 год. Военные дневники” (militera.lib.ru)",
+     "https://militera.lib.ru/db/1812/02.html"
+    ],
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "m-truce-akinfov",
+   "date": "1812-09-14",
+   "date_os": "1812-09-02",
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "n": {
+    "en": "A truce to pass through",
+    "ru": "Перемирие для прохода"
+   },
+   "t": {
+    "en": "In the morning Miloradovich sent Captain Fyodor Akinfov to the French outposts. Murat first rejected the note, then agreed: the Russian rearguard would pass through the city, and the French would take it the same day.",
+    "ru": "Утром Милорадович послал к французским аванпостам капитана Фёдора Акинфова. Мюрат сначала отверг записку, затем согласился: русский арьергард пройдёт через город, а французы займут его в тот же день."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "m-stores-destroyed",
+   "date": "1812-09-14",
+   "date_os": "1812-09-02",
+   "ll": [
+    55.7478,
+    37.6454
+   ],
+   "n": {
+    "en": "The stores destroyed, the vodka poured out",
+    "ru": "Склады уничтожены, водка вылита"
+   },
+   "t": {
+    "en": "Before leaving, Rostopchin destroyed most of the city’s supplies on Kutuzov’s order. A serf crossing the Yauza saw the crown’s vodka poured into the streets and the crowd drinking from the gutters.",
+    "ru": "Перед уходом Ростопчин по приказу Кутузова уничтожил большую часть городских запасов. Дворовый человек, переходивший Яузу, видел, как казённую водку выливали на улицу, а толпа пила её из канав."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ],
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "m-poklonnaya",
+   "date": "1812-09-14",
+   "date_os": "1812-09-02",
+   "ll": [
+    55.7317,
+    37.5061
+   ],
+   "n": {
+    "en": "Napoleon on the Poklonnaya Hill",
+    "ru": "Наполеон на Поклонной горе"
+   },
+   "t": {
+    "en": "At about two in the afternoon Napoleon reached the Poklonnaya Hill, some three miles from the city limits. He waited half an hour, then had a cannon fired as the signal to advance.",
+    "ru": "Около двух часов дня Наполеон достиг Поклонной горы, примерно в трёх милях от городской черты. Полчаса он ждал, затем велел выстрелить из пушки — сигнал к движению."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "m-who-stayed",
+   "date": "1812-09-14",
+   "date_os": "1812-09-02",
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "n": {
+    "en": "Who stayed behind",
+    "ru": "Кто остался в городе"
+   },
+   "t": {
+    "en": "A police count early in 1812 gave Moscow 270,184 residents. Historians estimate that only 6,000–10,000 civilians stayed (Martin; Zemtsov says about 10,000), with 10,000–15,000 sick and wounded Russian soldiers left in the hospitals. The figures are estimates.",
+    "ru": "Полицейская перепись начала 1812 года насчитала в Москве 270 184 жителя. По оценкам историков, остались лишь 6–10 тысяч горожан (Мартин; у Земцова — около 10 тысяч) и 10–15 тысяч больных и раненых русских солдат в госпиталях. Цифры оценочные."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ]
+   ],
+   "vf": "U"
+  },
+  {
+   "id": "m-entry",
+   "date": [
+    "1812-09-14",
+    "1812-09-15"
+   ],
+   "date_os": [
+    "1812-09-02",
+    "1812-09-03"
+   ],
+   "ll": [
+    55.7495,
+    37.6125
+   ],
+   "n": {
+    "en": "Through an empty city to the Kremlin",
+    "ru": "Через пустой город к Кремлю"
+   },
+   "t": {
+    "en": "The French entered by the Dorogomilovo gate and others. At the Kamer-Kollezhsky rampart a young man told them the city was abandoned. On the Arbat Napoleon saw only a pharmacist’s family tending a wounded French general. At the Borovitsky gate he looked up at the Kremlin wall and called it a scary one. Murat’s corps took the Kremlin on the afternoon of the 14th; Napoleon himself reached it on the 15th (Riehn, as cited in the article on the fire).",
+    "ru": "Французы вошли через Дорогомиловскую и другие заставы. У Камер-Коллежского вала какой-то молодой человек сказал им, что город покинут. На Арбате Наполеон увидел лишь семью аптекаря, ухаживавшую за раненым французским генералом. У Боровицких ворот он взглянул на кремлёвскую стену и назвал её грозной. Корпус Мюрата занял Кремль днём 14-го; сам Наполеон въехал в него 15-го (по Рину, как его цитирует статья о пожаре)."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ],
+    [
+     "Wikipedia (en): Fire of Moscow (1812)",
+     "https://en.wikipedia.org/wiki/Fire_of_Moscow_(1812)"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "m-arson-begins",
+   "date": "1812-09-14",
+   "date_os": "1812-09-02",
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "n": {
+    "en": "The first fires",
+    "ru": "Первые пожары"
+   },
+   "t": {
+    "en": "Fires broke out in several parts of the city on the very evening of the entry. The French searched for fire engines in vain: some had been taken away and the rest disabled (Caulaincourt; Vionnet). Who lit them is still argued over: Russian arsonists on Rostopchin’s orders, looters, or chance.",
+    "ru": "Пожары вспыхнули в разных частях города в самый вечер вступления. Французы тщетно искали пожарные трубы: часть была вывезена, остальные испорчены (Коленкур; Вионне). Кто поджигал, спорят до сих пор: русские поджигатели по приказу Ростопчина, мародёры или случай."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ],
+    [
+     "Wikipedia (en): Fire of Moscow (1812)",
+     "https://en.wikipedia.org/wiki/Fire_of_Moscow_(1812)"
+    ]
+   ],
+   "vf": "U"
+  },
+  {
+   "id": "m-fire-height",
+   "date": [
+    "1812-09-14",
+    "1812-09-18"
+   ],
+   "date_os": [
+    "1812-09-02",
+    "1812-09-06"
+   ],
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "n": {
+    "en": "Four days of fire",
+    "ru": "Четыре дня огня"
+   },
+   "t": {
+    "en": "The fire raged until 18 September and destroyed most of Moscow. The glow was reportedly seen 215 km away. Rain began on the 18th, when about three-quarters of the city had burnt. Bourgogne saw suspected incendiaries shot or hanged on an open space the soldiers called the “Place des Pendus”. A French military court shot people suspected of arson; the figure of up to 400 is uncited and uncertain.",
+    "ru": "Пожар бушевал до 18 сентября и уничтожил большую часть Москвы. Зарево, по рассказам, было видно за 215 километров. 18-го, когда выгорело около трёх четвертей города, пошёл дождь. Бургонь видел, как заподозренных в поджогах расстреливали или вешали на пустыре, который солдаты прозвали «Площадью повешенных». Французский военный суд расстреливал заподозренных в поджогах; цифра «до 400 человек» без ссылки и недостоверна."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ],
+    [
+     "Wikipedia (en): Fire of Moscow (1812)",
+     "https://en.wikipedia.org/wiki/Fire_of_Moscow_(1812)"
+    ],
+    [
+     "Memoirs of Sergeant Bourgogne, 1812–1813 (New York: Doubleday & McClure, 1899), Project Gutenberg #59489",
+     "https://m.gutenberg.org/files/59489/59489.txt"
+    ]
+   ],
+   "vf": "U"
+  },
+  {
+   "id": "m-hunting-buried",
+   "date": [
+    "1812-09-14",
+    "1812-10-23"
+   ],
+   "date_os": [
+    "1812-09-02",
+    "1812-10-11"
+   ],
+   "n": {
+    "en": "Probing for buried goods",
+    "ru": "Щупами по земле"
+   },
+   "t": {
+    "en": "Muscovites had buried their valuables before they fled. Soldiers probed the ground for them, and a man pressed into their service remembered them probing all over the Bird Market. Cellars, gardens and church floors were dug up.",
+    "ru": "Москвичи перед бегством закапывали ценности. Солдаты искали их щупами; человек, взятый ими в работу, вспоминал, как они прощупывали весь Птичий рынок. Перекапывали погреба, сады и полы в церквах."
+   },
+   "src": [
+    [
+     "Alfred Rambaud, “La grande Armée à Moscou d’après les récits de témoins moscovites”, Revue des Deux Mondes (Wikisource, fr)",
+     "https://fr.wikisource.org/wiki/La_grande_Arm%C3%A9e_%C3%A0_Moscou_d%E2%80%99apr%C3%A8s_les_r%C3%A9cits_de_t%C3%A9moins_moscovites"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "m-churches",
+   "date": [
+    "1812-09-14",
+    "1812-10-23"
+   ],
+   "date_os": [
+    "1812-09-02",
+    "1812-10-11"
+   ],
+   "ll": [
+    55.7555,
+    37.6193
+   ],
+   "n": {
+    "en": "The churches under occupation",
+    "ru": "Храмы при оккупации"
+   },
+   "t": {
+    "en": "Some churches became stables; their wood went for fuel and their gold and silver were melted down. A dead horse was left on the altar of the Kazan Cathedral in place of the holy table. In the Archangel Cathedral wine ran from broken barrels. The shrine of St Alexis in the Chudov Monastery had been hidden in time.",
+    "ru": "Часть церквей превратили в конюшни; дерево шло на дрова, золото и серебро переплавляли. В Казанском соборе на месте престола оставили дохлую лошадь. В Архангельском соборе вино текло из разбитых бочек. Раку святителя Алексия в Чудовом монастыре успели спрятать."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "m-novodevichy",
+   "date": [
+    "1812-09-14",
+    "1812-10-23"
+   ],
+   "date_os": [
+    "1812-09-02",
+    "1812-10-11"
+   ],
+   "ll": [
+    55.7263,
+    37.5565
+   ],
+   "n": {
+    "en": "The nuns of Novodevichy",
+    "ru": "Монахини Новодевичьего"
+   },
+   "t": {
+    "en": "The nuns of the Novodevichy Convent stayed with the occupiers in their walls. At first, a young novice recalled, they ran from the soldiers; later they lived beside them. A nun refused water drawn by a soldier’s “heathen hands”. Their stories, told in 1872, are among the richest in Tolycheva’s collection.",
+    "ru": "Монахини Новодевичьего монастыря остались в стенах вместе с постояльцами-французами. Поначалу, вспоминала юная послушница, они бегали от солдат, потом жили бок о бок. Одна монахиня отказалась от воды, которой касались «басурманские руки». Их рассказы 1872 года — из самых богатых в собрании Толычевой."
+   },
+   "src": [
+    [
+     "Alfred Rambaud, “La grande Armée à Moscou d’après les récits de témoins moscovites”, Revue des Deux Mondes (Wikisource, fr)",
+     "https://fr.wikisource.org/wiki/La_grande_Arm%C3%A9e_%C3%A0_Moscou_d%E2%80%99apr%C3%A8s_les_r%C3%A9cits_de_t%C3%A9moins_moscovites"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "m-guard-quarters",
+   "date": "1812-09-14",
+   "date_os": "1812-09-02",
+   "ll": [
+    55.7615,
+    37.6095
+   ],
+   "n": {
+    "en": "The Guard in the Governor’s square",
+    "ru": "Гвардия на Губернаторской площади"
+   },
+   "t": {
+    "en": "Bourgogne’s regiment was led to the square before the governor’s house by a Jewish townsman they stopped in the street. The fire began an hour after they arrived. That night his patrol searched houses and came upon a convict.",
+    "ru": "Полк Бургоня привёл к площади перед домом генерал-губернатора остановленный на улице горожанин-еврей. Пожар начался через час после их прихода. Ночью патруль обыскивал дома и наткнулся на колодника."
+   },
+   "src": [
+    [
+     "Memoirs of Sergeant Bourgogne, 1812–1813 (New York: Doubleday & McClure, 1899), Project Gutenberg #59489",
+     "https://m.gutenberg.org/files/59489/59489.txt"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "m-wind",
+   "date": [
+    "1812-09-15",
+    "1812-09-16"
+   ],
+   "date_os": [
+    "1812-09-03",
+    "1812-09-04"
+   ],
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "n": {
+    "en": "The wind",
+    "ru": "Ветер"
+   },
+   "t": {
+    "en": "A strong wind rose in the night and drove the fire across the wooden city for more than a day. Volkonsky, retreating with the army, saw the columns of flame from the village of Kulakovo on 4 (16) September.",
+    "ru": "Ночью поднялся сильный ветер и больше суток гнал огонь по деревянному городу. Волконский, отступавший с армией, 4 сентября видел огненные столбы из деревни Кулаково."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ],
+    [
+     "D. M. Volkonsky, diary of 1812, in “1812 год. Военные дневники” (militera.lib.ru)",
+     "https://militera.lib.ru/db/1812/02.html"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "m-kaluga-gate",
+   "date": "1812-09-15",
+   "date_os": "1812-09-03",
+   "ll": [
+    55.7065,
+    37.6105
+   ],
+   "n": {
+    "en": "A powder magazine at the Kaluga Gate",
+    "ru": "Пороховой склад у Калужской заставы"
+   },
+   "t": {
+    "en": "The wind rose through the day. At about seven in the evening a powder magazine blew up at the Kaluga Gate, and half an hour later several blocks were alight (Dedem van de Gelder). The wind reached hurricane strength and 6,000–7,000 small shops caught fire again.",
+    "ru": "Весь день усиливался ветер. Около семи вечера у Калужской заставы взорвался пороховой склад, а через полчаса загорелись несколько кварталов (Дедем ван де Гелдер). Ветер дошёл до урагана, и снова вспыхнули 6–7 тысяч лавок."
+   },
+   "src": [
+    [
+     "Wikipedia (en): Fire of Moscow (1812)",
+     "https://en.wikipedia.org/wiki/Fire_of_Moscow_(1812)"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "m-petrovsky",
+   "date": "1812-09-16",
+   "date_os": "1812-09-04",
+   "ll": [
+    55.7942,
+    37.5494
+   ],
+   "n": {
+    "en": "Napoleon flees to the Petrovsky Palace",
+    "ru": "Наполеон уходит в Петровский дворец"
+   },
+   "t": {
+    "en": "By early morning the fire surrounded the Kremlin. Napoleon left it by a passage down to the Moscow River and rode out to the Petrovsky Palace on the St Petersburg road. Ségur described the escape.",
+    "ru": "К утру огонь окружил Кремль. Наполеон вышел из него ходом к Москве-реке и уехал в Петровский путевой дворец на Петербургской дороге. Сегюр описал этот уход."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "m-napoleon-returns",
+   "date": "1812-09-18",
+   "date_os": "1812-09-06",
+   "ll": [
+    55.7487,
+    37.6405
+   ],
+   "n": {
+    "en": "Back in the Kremlin; a messenger to Petersburg",
+    "ru": "Снова в Кремле; гонец в Петербург"
+   },
+   "t": {
+    "en": "Napoleon returned to the Kremlin and announced that he would winter in Moscow. A messenger of Ivan Tutolmin, head of the Foundling Home, was let through the French lines to St Petersburg with news of the children in his care.",
+    "ru": "Наполеон вернулся в Кремль и объявил, что зазимует в Москве. Гонца Ивана Тутолмина, главы Воспитательного дома, пропустили через французские линии в Петербург с вестями о питомцах."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "m-yakovlev",
+   "date": [
+    "1812-09-20",
+    "1812-10-04"
+   ],
+   "date_os": [
+    "1812-09-08",
+    "1812-09-22"
+   ],
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "n": {
+    "en": "A nobleman carries a letter",
+    "ru": "Барин везёт письмо"
+   },
+   "t": {
+    "en": "Late in September or early in October Napoleon let Ivan Yakovlev, a Moscow nobleman trapped in the city with his household, leave with a letter to Alexander I. Yakovlev was the father of Alexander Herzen, then a baby. No answer to any peace offer came.",
+    "ru": "В конце сентября или в начале октября Наполеон выпустил Ивана Яковлева, московского барина, застрявшего в городе с домочадцами, с письмом к Александру I. Яковлев был отцом Александра Герцена, тогда младенца. Ответа ни на одно мирное предложение не последовало."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "m-fires-die",
+   "date": "1812-09-21",
+   "date_os": "1812-09-09",
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "n": {
+    "en": "The fires die down; what was lost",
+    "ru": "Пожары стихают; что потеряно"
+   },
+   "t": {
+    "en": "The fires subsided around 21 September (uncited). The article’s infobox gives 6,496 of 9,151 houses and 122 of 329 churches destroyed; its text gives other figures. Both are uncited. The actress Louise Fusil said the fire began on Petrovka Street.",
+    "ru": "Пожары стихли около 21 сентября (без ссылки). Карточка статьи даёт 6496 уничтоженных домов из 9151 и 122 церкви из 329; в тексте статьи цифры другие. Ссылок нет ни для тех, ни для других. Актриса Луиза Фюзиль писала, что пожар начался на Петровке."
+   },
+   "src": [
+    [
+     "Wikipedia (en): Fire of Moscow (1812)",
+     "https://en.wikipedia.org/wiki/Fire_of_Moscow_(1812)"
+    ]
+   ],
+   "vf": "U"
+  },
+  {
+   "id": "m-municipal-police",
+   "date": "1812-10-12",
+   "date_os": "1812-09-30",
+   "ll": [
+    55.7583,
+    37.6375
+   ],
+   "n": {
+    "en": "A French-made police for Moscow",
+    "ru": "Полиция, созданная французами"
+   },
+   "t": {
+    "en": "The occupiers set up a municipal police. The municipality of Moscow merchants and officials who stayed met in the Rumyantsev house at Maroseyka 17.",
+    "ru": "Оккупанты учредили городскую полицию. Муниципалитет из оставшихся купцов и чиновников заседал в доме Румянцева на Маросейке, 17."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "m-army-leaves",
+   "date": "1812-10-19",
+   "date_os": "1812-10-07",
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "n": {
+    "en": "The Grande Armée leaves by the Old Kaluga road",
+    "ru": "Великая армия уходит по Старой Калужской дороге"
+   },
+   "t": {
+    "en": "The main army marched out by the Old Kaluga road; Napoleon slept at Troitskoye that night. Marshal Mortier stayed behind as governor with orders to burn the wine shops, barracks and public buildings, then the city and the Kremlin.",
+    "ru": "Главные силы ушли по Старой Калужской дороге; ночь Наполеон провёл в Троицком. Маршал Мортье остался губернатором с приказом сжечь винные лавки, казармы и казённые здания, затем город и Кремль."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "m-convoy-leaves",
+   "date": "1812-10-19",
+   "date_os": "1812-10-07",
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "n": {
+    "en": "Carts, wives and crying children",
+    "ru": "Повозки, жёны и плачущие дети"
+   },
+   "t": {
+    "en": "The army left loaded with loot. Bourgogne saw the canteen keepers go with their wives and crying children; in his own knapsack were sugar, rice, biscuit, liqueur, a woman’s Chinese silk dress and a piece of the silver-gilt covering of the cross from the Ivan the Great Bell Tower.",
+    "ru": "Армия уходила, нагруженная добычей. Бургонь видел маркитантов с жёнами и плачущими детьми; в его собственном ранце были сахар, рис, сухари, ликёр, китайское шёлковое женское платье и кусок серебряной позолоченной обшивки креста с колокольни Ивана Великого."
+   },
+   "src": [
+    [
+     "Memoirs of Sergeant Bourgogne, 1812–1813 (New York: Doubleday & McClure, 1899), Project Gutenberg #59489",
+     "https://m.gutenberg.org/files/59489/59489.txt"
+    ]
+   ],
+   "vf": "V"
+  },
+  {
+   "id": "m-return",
+   "date": [
+    "1812-10-22",
+    "1812-10-23"
+   ],
+   "date_os": [
+    "1812-10-10",
+    "1812-10-11"
+   ],
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "n": {
+    "en": "The Russians come back",
+    "ru": "Русские возвращаются"
+   },
+   "t": {
+    "en": "Wintzingerode, commanding the vanguard, rode into the city and was captured by Mortier’s men. Command passed to Alexander Benckendorff. The exact days are as usually given; the page opened is not clear on them.",
+    "ru": "Винцингероде, командовавший авангардом, въехал в город и был захвачен людьми Мортье. Командование перешло к Александру Бенкендорфу. Точные дни — по обычной датировке; открытая страница их не уточняет."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ]
+   ],
+   "vf": "U"
+  },
+  {
+   "id": "m-kremlin-mined",
+   "date": "1812-10-23",
+   "date_os": "1812-10-11",
+   "ll": [
+    55.7489,
+    37.614
+   ],
+   "n": {
+    "en": "The Kremlin blown up",
+    "ru": "Взрывы в Кремле"
+   },
+   "t": {
+    "en": "Mortier’s mines under the Kremlin went off only in part. The Vodovzvodnaya Tower was destroyed; the Nikolskaya, First Nameless and Petrovskaya towers, the wall and part of the Arsenal were badly damaged, and the Palace of Facets caught fire. The Ivan the Great Bell Tower stood almost unharmed; the church beside it was destroyed. The day is the usual dating, not given on the page opened.",
+    "ru": "Мины Мортье под Кремлём взорвались лишь частично. Водовзводная башня была разрушена; Никольская, Первая Безымянная и Петровская башни, стена и часть Арсенала сильно пострадали, загорелась Грановитая палата. Колокольня Ивана Великого устояла почти невредимой; соседняя церковь была разрушена. День — общепринятая датировка, на открытой странице его нет."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ]
+   ],
+   "vf": "U"
+  },
+  {
+   "id": "m-sukharev-market",
+   "date": [
+    "1812-10-25",
+    "1812-11-01"
+   ],
+   "date_os": [
+    "1812-10-13",
+    "1812-10-20"
+   ],
+   "ll": [
+    55.772,
+    37.6325
+   ],
+   "n": {
+    "en": "The market of loot at the Sukharev Tower",
+    "ru": "Торг награбленным у Сухаревой башни"
+   },
+   "t": {
+    "en": "On the first Sunday after the return a market of looted goods opened by the Sukharev Tower. The page gives no exact date; the range covers the first two Sundays.",
+    "ru": "В первое воскресенье после возвращения у Сухаревой башни открылся торг награбленным. Точной даты страница не даёт; диапазон охватывает два первых воскресенья."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "m-benckendorff-letter",
+   "date": "1812-10-26",
+   "date_os": "1812-10-14",
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "n": {
+    "en": "Looters from the villages",
+    "ru": "Мародёры из деревень"
+   },
+   "t": {
+    "en": "Benckendorff wrote to Mikhail Vorontsov that peasants from the countryside were pouring in to loot, drinking in the ruins. He had the dead carried out of the streets.",
+    "ru": "Бенкендорф писал Михаилу Воронцову, что в город хлынули крестьяне из окрестностей грабить и пьянствовать на пепелище. Он велел убирать с улиц мёртвых."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "m-corpses",
+   "date": "1812-10-28",
+   "date_os": "1812-10-16",
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "n": {
+    "en": "The dead counted",
+    "ru": "Счёт мёртвым"
+   },
+   "t": {
+    "en": "The Moscow police chief Ivashkin reported to Rostopchin that 11,959 human bodies and 12,546 horse carcasses had been removed from the streets. The article dates the report 16 October Old Style; clearing the dead went on for months.",
+    "ru": "Обер-полицмейстер Ивашкин доложил Ростопчину, что с улиц убрано 11 959 человеческих тел и 12 546 конских туш. Статья датирует рапорт 16 октября по старому стилю; уборка мёртвых шла месяцами."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "m-volkonsky-returns",
+   "date": "1812-11-27",
+   "date_os": "1812-11-15",
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "n": {
+    "en": "“The greater part of Moscow is burnt”",
+    "ru": "«Большая часть Москвы созжена»"
+   },
+   "t": {
+    "en": "Volkonsky came back to the city. The burning and plunder, he wrote, began even before Moscow, along the road; the greater part of the city was burnt.",
+    "ru": "Волконский вернулся в город. Горестное зрелище сожжения и грабежа, писал он, началось ещё на подъезде к Москве; большая часть города сожжена."
+   },
+   "src": [
+    [
+     "D. M. Volkonsky, diary of 1812, in “1812 год. Военные дневники” (militera.lib.ru)",
+     "https://militera.lib.ru/db/1812/02.html"
+    ]
+   ],
+   "vf": "V"
+  },
+  {
+   "id": "m-amnesty",
+   "date": "1814-09-11",
+   "date_os": "1814-08-30",
+   "n": {
+    "en": "Amnesty",
+    "ru": "Прощение"
+   },
+   "t": {
+    "en": "An imperial manifesto of 30 August 1814 pardoned most crimes committed during the invasion, including service to the enemy. The article gives the day without a calendar; Russian manifestos were dated in Old Style.",
+    "ru": "Высочайший манифест 30 августа 1814 года простил большинство преступлений, совершённых во время нашествия, в том числе службу неприятелю. Статья даёт число без указания стиля; русские манифесты датировались по старому стилю."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "m-rebuilding",
+   "date": null,
+   "date_os": null,
+   "y": 1813,
+   "ll": [
+    55.752,
+    37.6175
+   ],
+   "n": {
+    "en": "Half a century to rebuild",
+    "ru": "Полвека на восстановление"
+   },
+   "t": {
+    "en": "Rebuilding went on under the military governors Alexander Tormasov (1814–1819) and Dmitry Golitsyn (1820–c. 1840). The city needed at least half a century to be fully rebuilt and to regain its pre-war population.",
+    "ru": "Восстановление шло при военных генерал-губернаторах Александре Тормасове (1814–1819) и Дмитрии Голицыне (1820 — около 1840). Чтобы полностью отстроиться и вернуть довоенное население, городу понадобилось не меньше полувека."
+   },
+   "src": [
+    [
+     "Wikipedia (en): French occupation of Moscow",
+     "https://en.wikipedia.org/wiki/French_occupation_of_Moscow"
+    ],
+    [
+     "Wikipedia (en): Fire of Moscow (1812)",
+     "https://en.wikipedia.org/wiki/Fire_of_Moscow_(1812)"
+    ]
+   ],
+   "vf": "S"
+  }
+ ],
+ "prices": [
+  {
+   "id": "p-private-pay",
+   "what": {
+    "en": "A private soldier’s pay",
+    "ru": "Жалованье рядового"
+   },
+   "where": {
+    "en": "Russia",
+    "ru": "Россия"
+   },
+   "y": 1812,
+   "price": "10",
+   "unit": {
+    "en": "roubles a year",
+    "ru": "рублей в год"
+   },
+   "t": {
+    "en": "About ten roubles a year. Moskvich Mag, after the historian Ilya Ulyanov, says it was paid in two halves and went almost all on extra kit and on food for the company kettle; Rambler says three payments a year. A free hired worker earned about as much in a month.",
+    "ru": "Около десяти рублей в год. «Москвич Mag» со ссылкой на историка Илью Ульянова пишет, что их выдавали двумя половинами и почти всё уходило на мелочи снаряжения и на приварок для артельного котла; «Рамблер» говорит о трёх выдачах в год. Вольнонаёмный работник получал примерно столько же за месяц."
+   },
+   "src": [
+    [
+     "Москвич Mag (И. Иванова): «Рекрутский набор в 1812 году», 2022",
+     "https://moskvichmag.ru/?p=270126"
+    ],
+    [
+     "Рамблер/Финансы (по «Русской семёрке»): «Какую зарплату получали солдаты армии Кутузова», 2020",
+     "https://finance.rambler.ru/other/43769258-kakuyu-zarplatu-poluchali-soldaty-armii-kutuzova/"
+    ],
+    [
+     "«Профиль»: «Сколько стоила России война 1812 года», 2016",
+     "https://profile.ru/culture/item/108609-skolko-stoila-rossii-vojna-1812-goda"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "p-free-worker",
+   "what": {
+    "en": "A free hired worker’s wage",
+    "ru": "Заработок вольнонаёмного работника"
+   },
+   "where": {
+    "en": "Russia",
+    "ru": "Россия"
+   },
+   "y": 1812,
+   "price": "about 10",
+   "unit": {
+    "en": "roubles a month",
+    "ru": "рублей в месяц"
+   },
+   "t": {
+    "en": "The popular press gives about ten roubles a month for a free worker under Alexander I, without a source. Compare the day labourer’s rate near Moscow in the dear spring of 1812.",
+    "ru": "Популярные издания называют около десяти рублей в месяц для вольнонаёмного работника при Александре I, без ссылки на источник. Ср. подённую плату под Москвой дорогой весной 1812 года."
+   },
+   "src": [
+    [
+     "Рамблер/Финансы (по «Русской семёрке»): «Какую зарплату получали солдаты армии Кутузова», 2020",
+     "https://finance.rambler.ru/other/43769258-kakuyu-zarplatu-poluchali-soldaty-armii-kutuzova/"
+    ],
+    [
+     "«Профиль»: «Сколько стоила России война 1812 года», 2016",
+     "https://profile.ru/culture/item/108609-skolko-stoila-rossii-vojna-1812-goda"
+    ]
+   ],
+   "vf": "U"
+  },
+  {
+   "id": "p-day-labourer",
+   "what": {
+    "en": "A day labourer’s hire",
+    "ru": "Подённая плата"
+   },
+   "where": {
+    "en": "Moscow province (Valuevo)",
+    "ru": "Московская губерния (Валуево)"
+   },
+   "y": 1812,
+   "price": "1 rouble 10 kopecks",
+   "unit": {
+    "en": "a day",
+    "ru": "в день"
+   },
+   "t": {
+    "en": "Dmitry Volkonsky noted on 17 (29) May 1812 that everything had grown dear: day labourers cost 1 rouble 10 kopecks a day.",
+    "ru": "Дмитрий Волконский записал 17 мая 1812 года, что дороговизна дошла до того, что подёнщики берут по 1 р. 10 коп. в день."
+   },
+   "src": [
+    [
+     "D. M. Volkonsky, diary of 1812, in “1812 год. Военные дневники” (militera.lib.ru)",
+     "https://militera.lib.ru/db/1812/02.html"
+    ]
+   ],
+   "vf": "V"
+  },
+  {
+   "id": "p-hay",
+   "what": {
+    "en": "Hay",
+    "ru": "Сено"
+   },
+   "where": {
+    "en": "Moscow province (Valuevo)",
+    "ru": "Московская губерния (Валуево)"
+   },
+   "y": 1812,
+   "price": "2",
+   "unit": {
+    "en": "roubles a pood (16.4 kg)",
+    "ru": "рубля за пуд"
+   },
+   "t": {
+    "en": "In the same diary entry of 17 (29) May 1812 Volkonsky put hay at 2 roubles a pood — a sign of dearness before the war began.",
+    "ru": "В той же записи от 17 мая 1812 года Волконский отмечает сено по 2 р. за пуд — признак дороговизны ещё до начала войны."
+   },
+   "src": [
+    [
+     "D. M. Volkonsky, diary of 1812, in “1812 год. Военные дневники” (militera.lib.ru)",
+     "https://militera.lib.ru/db/1812/02.html"
+    ]
+   ],
+   "vf": "V"
+  },
+  {
+   "id": "p-ensign-pay",
+   "what": {
+    "en": "An ensign’s pay",
+    "ru": "Жалованье прапорщика"
+   },
+   "where": {
+    "en": "Russia",
+    "ru": "Россия"
+   },
+   "y": 1800,
+   "price": "200",
+   "unit": {
+    "en": "roubles a year",
+    "ru": "рублей в год"
+   },
+   "t": {
+    "en": "The Sytin Military Encyclopedia’s table for 1796–1800 gives a second lieutenant or ensign 200 roubles a year; it says the army’s pay stood on a firm footing only from the start of Alexander I’s reign. The popular press gives 15 roubles a month for 1812.",
+    "ru": "Таблица Военной энциклопедии Сытина за 1796–1800 годы даёт подпоручику и прапорщику 200 рублей в год; энциклопедия пишет, что содержание армии стало на прочное основание лишь к началу царствования Александра I. Популярные издания называют для 1812 года 15 рублей в месяц."
+   },
+   "src": [
+    [
+     "Военная энциклопедия Сытина (1911–1915): «Довольствие войск» (Викитека)",
+     "https://ru.wikisource.org/wiki/%D0%92%D0%AD/%D0%92%D0%A2/%D0%94%D0%BE%D0%B2%D0%BE%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B8%D0%B5_%D0%B2%D0%BE%D0%B9%D1%81%D0%BA"
+    ],
+    [
+     "Рамблер/Финансы (по «Русской семёрке»): «Какую зарплату получали солдаты армии Кутузова», 2020",
+     "https://finance.rambler.ru/other/43769258-kakuyu-zarplatu-poluchali-soldaty-armii-kutuzova/"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "p-lieutenant-pay",
+   "what": {
+    "en": "A lieutenant’s pay",
+    "ru": "Жалованье поручика"
+   },
+   "where": {
+    "en": "Russia",
+    "ru": "Россия"
+   },
+   "y": 1800,
+   "price": "240",
+   "unit": {
+    "en": "roubles a year",
+    "ru": "рублей в год"
+   },
+   "t": {
+    "en": "From the same table of 1796–1800. Officers also drew table money by post and quarters money by rank, town and family.",
+    "ru": "По той же таблице 1796–1800 годов. Офицеры получали ещё столовые по должности и квартирные по чину, городу и семейному положению."
+   },
+   "src": [
+    [
+     "Военная энциклопедия Сытина (1911–1915): «Довольствие войск» (Викитека)",
+     "https://ru.wikisource.org/wiki/%D0%92%D0%AD/%D0%92%D0%A2/%D0%94%D0%BE%D0%B2%D0%BE%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B8%D0%B5_%D0%B2%D0%BE%D0%B9%D1%81%D0%BA"
+    ],
+    [
+     "Рамблер/Финансы (по «Русской семёрке»): «Какую зарплату получали солдаты армии Кутузова», 2020",
+     "https://finance.rambler.ru/other/43769258-kakuyu-zarplatu-poluchali-soldaty-armii-kutuzova/"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "p-captain-pay",
+   "what": {
+    "en": "A captain’s pay",
+    "ru": "Жалованье капитана"
+   },
+   "where": {
+    "en": "Russia",
+    "ru": "Россия"
+   },
+   "y": 1800,
+   "price": "340",
+   "unit": {
+    "en": "roubles a year",
+    "ru": "рублей в год"
+   },
+   "t": {
+    "en": "Captain and staff captain: 340 roubles a year in the Sytin table of 1796–1800; a major had 460.",
+    "ru": "Капитан и штабс-капитан — 340 рублей в год по таблице Сытина 1796–1800 годов; майор — 460."
+   },
+   "src": [
+    [
+     "Военная энциклопедия Сытина (1911–1915): «Довольствие войск» (Викитека)",
+     "https://ru.wikisource.org/wiki/%D0%92%D0%AD/%D0%92%D0%A2/%D0%94%D0%BE%D0%B2%D0%BE%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B8%D0%B5_%D0%B2%D0%BE%D0%B9%D1%81%D0%BA"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "p-colonel-pay",
+   "what": {
+    "en": "A colonel’s pay",
+    "ru": "Жалованье полковника"
+   },
+   "where": {
+    "en": "Russia",
+    "ru": "Россия"
+   },
+   "y": 1800,
+   "price": "900",
+   "unit": {
+    "en": "roubles a year",
+    "ru": "рублей в год"
+   },
+   "t": {
+    "en": "900 roubles a year in the Sytin table of 1796–1800. The popular press gives 85 roubles a month (1,020 a year) for the war years; the two do not agree.",
+    "ru": "900 рублей в год по таблице Сытина 1796–1800 годов. Популярные издания называют для военных лет 85 рублей в месяц (1020 в год); данные расходятся."
+   },
+   "src": [
+    [
+     "Военная энциклопедия Сытина (1911–1915): «Довольствие войск» (Викитека)",
+     "https://ru.wikisource.org/wiki/%D0%92%D0%AD/%D0%92%D0%A2/%D0%94%D0%BE%D0%B2%D0%BE%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B8%D0%B5_%D0%B2%D0%BE%D0%B9%D1%81%D0%BA"
+    ],
+    [
+     "«Профиль»: «Сколько стоила России война 1812 года», 2016",
+     "https://profile.ru/culture/item/108609-skolko-stoila-rossii-vojna-1812-goda"
+    ]
+   ],
+   "vf": "U"
+  },
+  {
+   "id": "p-general-pay",
+   "what": {
+    "en": "A general’s pay",
+    "ru": "Жалованье генерала"
+   },
+   "where": {
+    "en": "Russia",
+    "ru": "Россия"
+   },
+   "y": 1800,
+   "price": "2,066–4,107",
+   "unit": {
+    "en": "roubles a year",
+    "ru": "рублей в год"
+   },
+   "t": {
+    "en": "Major-general 2,066.40, lieutenant-general 2,493, full general 4,107.60 and field marshal 8,180.80 roubles a year, in the Sytin table of 1796–1800. A private earned about ten.",
+    "ru": "Генерал-майор — 2066,40, генерал-лейтенант — 2493, полный генерал — 4107,60, генерал-фельдмаршал — 8180,80 рубля в год по таблице Сытина 1796–1800 годов. Рядовой получал около десяти."
+   },
+   "src": [
+    [
+     "Военная энциклопедия Сытина (1911–1915): «Довольствие войск» (Викитека)",
+     "https://ru.wikisource.org/wiki/%D0%92%D0%AD/%D0%92%D0%A2/%D0%94%D0%BE%D0%B2%D0%BE%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B8%D0%B5_%D0%B2%D0%BE%D0%B9%D1%81%D0%BA"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "p-meat-salt",
+   "what": {
+    "en": "The soldier’s meat and salt allowance",
+    "ru": "Мясная и соляная дача солдату"
+   },
+   "where": {
+    "en": "Russia",
+    "ru": "Россия"
+   },
+   "y": 1802,
+   "price": "84 lb beef + 20 lb salt",
+   "unit": {
+    "en": "Russian pounds a year per combatant",
+    "ru": "фунтов в год на строевого"
+   },
+   "t": {
+    "en": "In 1802 Alexander I replaced the old cash allowance with yearly sums for meat: 84 pounds of beef for a combatant, 42 for a non-combatant, and 20 pounds of salt each. Rambler speaks of “meat” and “salt” kopecks paid from the treasury.",
+    "ru": "В 1802 году Александр I отменил штатный приварочный оклад и установил годовые суммы на мясные порции: 84 фунта говядины строевому, 42 нестроевому и по 20 фунтов соли каждому. «Рамблер» говорит о «мясных» и «соляных» копейках из казны."
+   },
+   "src": [
+    [
+     "Военная энциклопедия Сытина (1911–1915): «Довольствие войск» (Викитека)",
+     "https://ru.wikisource.org/wiki/%D0%92%D0%AD/%D0%92%D0%A2/%D0%94%D0%BE%D0%B2%D0%BE%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B8%D0%B5_%D0%B2%D0%BE%D0%B9%D1%81%D0%BA"
+    ],
+    [
+     "Рамблер/Финансы (по «Русской семёрке»): «Какую зарплату получали солдаты армии Кутузова», 2020",
+     "https://finance.rambler.ru/other/43769258-kakuyu-zarplatu-poluchali-soldaty-armii-kutuzova/"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "p-quitrent",
+   "what": {
+    "en": "A serf’s quitrent (obrok)",
+    "ru": "Оброк крепостного"
+   },
+   "where": {
+    "en": "Orlov-Davydov estate of Yekaterininskoye",
+    "ru": "Екатерининская вотчина Орловых-Давыдовых"
+   },
+   "y": 1812,
+   "price": "15 per household; 20 per soul",
+   "unit": {
+    "en": "roubles a half-year",
+    "ru": "рублей за полугодие"
+   },
+   "t": {
+    "en": "A steward’s report of January 1812 in the Russian State Archive of Ancient Acts: the first half-year’s quitrent was collected at 15 roubles a household, the second at 20 roubles a soul.",
+    "ru": "Донесение управляющего от января 1812 года в РГАДА: оброк за первое полугодие собирали по 15 рублей со двора, за второе — по 20 рублей с души."
+   },
+   "src": [
+    [
+     "М. Д. Ковалева, «Отечественная война 1812 г. и экономическое положение усадеб Центральной России (по материалам РГАДА)»",
+     "https://history.rsuh.ru/jour/article/download/227/228"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "p-serf-price",
+   "what": {
+    "en": "The price of a serf",
+    "ru": "Цена крепостной души"
+   },
+   "where": {
+    "en": "Russia",
+    "ru": "Россия"
+   },
+   "y": 1812,
+   "price": "150–200",
+   "unit": {
+    "en": "roubles a soul",
+    "ru": "рублей за душу"
+   },
+   "t": {
+    "en": "The popular press gives 150–200 roubles as the price of buying a serf in 1812, without a source. Treat it as an order of magnitude.",
+    "ru": "Популярные издания называют 150–200 рублей как цену покупки крепостного в 1812 году, без ссылки на источник. Это лишь порядок величины."
+   },
+   "src": [
+    [
+     "«Профиль»: «Сколько стоила России война 1812 года», 2016",
+     "https://profile.ru/culture/item/108609-skolko-stoila-rossii-vojna-1812-goda"
+    ],
+    [
+     "Рамблер/Финансы (по «Русской семёрке»): «Какую зарплату получали солдаты армии Кутузова», 2020",
+     "https://finance.rambler.ru/other/43769258-kakuyu-zarplatu-poluchali-soldaty-armii-kutuzova/"
+    ]
+   ],
+   "vf": "U"
+  },
+  {
+   "id": "p-recruits-1814",
+   "what": {
+    "en": "Recruits supplied by an estate",
+    "ru": "Рекруты от вотчины"
+   },
+   "where": {
+    "en": "Golitsyn estate of Gryvy, Smolensk province",
+    "ru": "Смоленская вотчина Голицыных (Гривы)"
+   },
+   "y": 1814,
+   "price": "2,589 roubles 37 kopecks for 22 recruits",
+   "unit": {
+    "en": "roubles (about 118 a recruit)",
+    "ru": "рублей (около 118 за рекрута)"
+   },
+   "t": {
+    "en": "The Golitsyn family’s accounts for 1814 show 22 recruits costing 2,589 roubles 37 kopecks. Estates paid to equip and send the men demanded by the levies of 1812–14.",
+    "ru": "Счета Голицыных за 1814 год: 22 рекрута обошлись в 2589 рублей 37 копеек. Имения платили за снаряжение и отправку людей, которых требовали наборы 1812–1814 годов."
+   },
+   "src": [
+    [
+     "М. Д. Ковалева, «Отечественная война 1812 г. и экономическое положение усадеб Центральной России (по материалам РГАДА)»",
+     "https://history.rsuh.ru/jour/article/download/227/228"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "p-recruit-kit",
+   "what": {
+    "en": "A recruit’s greatcoat and boots",
+    "ru": "Шинель и сапоги рекрута"
+   },
+   "where": {
+    "en": "Russia",
+    "ru": "Россия"
+   },
+   "y": 1812,
+   "price": "about 50",
+   "unit": {
+    "en": "roubles a recruit, paid by the community",
+    "ru": "рублей с рекрута, за счёт общества"
+   },
+   "t": {
+    "en": "“Profile” puts the uniform and boots of a recruit at about 50 roubles, paid by the communities, and 16 million roubles for 320,000 recruits in 1812. No source is given.",
+    "ru": "«Профиль» оценивает обмундирование и сапоги рекрута примерно в 50 рублей за счёт обществ и 16 млн рублей на 320 тысяч рекрутов 1812 года. Источник не указан."
+   },
+   "src": [
+    [
+     "«Профиль»: «Сколько стоила России война 1812 года», 2016",
+     "https://profile.ru/culture/item/108609-skolko-stoila-rossii-vojna-1812-goda"
+    ]
+   ],
+   "vf": "U"
+  },
+  {
+   "id": "p-militia-salt",
+   "what": {
+    "en": "Salt money for a militiaman",
+    "ru": "Соляные деньги ратнику"
+   },
+   "where": {
+    "en": "Tula province",
+    "ru": "Тульская губерния"
+   },
+   "y": 1812,
+   "price": "21",
+   "unit": {
+    "en": "kopecks for three months",
+    "ru": "копейка на три месяца"
+   },
+   "t": {
+    "en": "In August 1812 the Tula militia committee ordered three months’ supplies for each warrior: rye flour baked into rusks, groats, and 21 kopecks for salt.",
+    "ru": "В августе 1812 года тульский комитет ополчения назначил каждому ратнику запас на три месяца: ржаную муку в сухарях, крупу и 21 копейку на соль."
+   },
+   "src": [
+    [
+     "М. Д. Ковалева, «Отечественная война 1812 г. и экономическое положение усадеб Центральной России (по материалам РГАДА)»",
+     "https://history.rsuh.ru/jour/article/download/227/228"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "p-broadsheet",
+   "what": {
+    "en": "Rostopchin’s broadsheet",
+    "ru": "Афишка Ростопчина"
+   },
+   "where": {
+    "en": "Moscow",
+    "ru": "Москва"
+   },
+   "y": 1812,
+   "price": "1",
+   "unit": {
+    "en": "kopeck a copy",
+    "ru": "копейка за экземпляр"
+   },
+   "t": {
+    "en": "Rose reports that 5,000 copies of one broadsheet sold in a single day at one kopeck each. The cheapest printed news in the city.",
+    "ru": "По словам Роуза, 5000 экземпляров одной афишки разошлись за день по копейке. Самое дешёвое печатное слово в городе."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "p-leppich",
+   "what": {
+    "en": "Leppich’s war balloon",
+    "ru": "Воздушный шар Леппиха"
+   },
+   "where": {
+    "en": "Moscow",
+    "ru": "Москва"
+   },
+   "y": 1812,
+   "price": "120,000",
+   "unit": {
+    "en": "roubles advanced for materials",
+    "ru": "рублей на материалы"
+   },
+   "t": {
+    "en": "Rostopchin told the emperor that he had already given the German inventor Franz Leppich 120,000 roubles for materials. The balloon never flew against the French.",
+    "ru": "Ростопчин сообщал императору, что уже выдал немецкому изобретателю Францу Леппиху 120 тысяч рублей на материалы. Против французов шар так и не взлетел."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "p-assignat",
+   "what": {
+    "en": "The paper rouble in silver",
+    "ru": "Ассигнационный рубль в серебре"
+   },
+   "where": {
+    "en": "Russia",
+    "ru": "Россия"
+   },
+   "y": 1812,
+   "price": "25 → 20",
+   "unit": {
+    "en": "silver kopecks for one paper rouble",
+    "ru": "серебряных копеек за бумажный рубль"
+   },
+   "t": {
+    "en": "By 1812 a paper rouble (assignat) was worth about 25 silver kopecks; by late 1812 or January 1813, no more than 20. Most sources here do not say which rouble they mean. About 64.5 million paper roubles were printed in the autumn of 1812.",
+    "ru": "К 1812 году ассигнационный рубль стоил около 25 копеек серебром, к концу 1812-го или январю 1813-го — не больше 20. Большинство источников здесь не уточняют, о каком рубле речь. Осенью 1812 года выпустили около 64,5 млн бумажных рублей."
+   },
+   "src": [
+    [
+     "Рамблер/Финансы (по «Русской семёрке»): «Какую зарплату получали солдаты армии Кутузова», 2020",
+     "https://finance.rambler.ru/other/43769258-kakuyu-zarplatu-poluchali-soldaty-armii-kutuzova/"
+    ],
+    [
+     "«Профиль»: «Сколько стоила России война 1812 года», 2016",
+     "https://profile.ru/culture/item/108609-skolko-stoila-rossii-vojna-1812-goda"
+    ]
+   ],
+   "vf": "U"
+  },
+  {
+   "id": "p-kutuzov-reward",
+   "what": {
+    "en": "Kutuzov’s reward for Borodino",
+    "ru": "Награда Кутузову за Бородино"
+   },
+   "where": {
+    "en": "Russia",
+    "ru": "Россия"
+   },
+   "y": 1812,
+   "price": "100,000",
+   "unit": {
+    "en": "roubles",
+    "ru": "рублей"
+   },
+   "t": {
+    "en": "Alexander I granted Kutuzov 100,000 roubles for Borodino; Tormasov received 50,000 for the first victory of 1812. After the French were expelled the army got half a year’s pay, about 4 million roubles in all.",
+    "ru": "Александр I пожаловал Кутузову за Бородино 100 тысяч рублей; Тормасов получил 50 тысяч за первую победу 1812 года. После изгнания французов армии выдали полугодовое жалованье — около 4 млн рублей."
+   },
+   "src": [
+    [
+     "Рамблер/Финансы (по «Русской семёрке»): «Какую зарплату получали солдаты армии Кутузова», 2020",
+     "https://finance.rambler.ru/other/43769258-kakuyu-zarplatu-poluchali-soldaty-armii-kutuzova/"
+    ],
+    [
+     "«Профиль»: «Сколько стоила России война 1812 года», 2016",
+     "https://profile.ru/culture/item/108609-skolko-stoila-rossii-vojna-1812-goda"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "p-war-budget",
+   "what": {
+    "en": "The war in the state budget",
+    "ru": "Война в государственном бюджете"
+   },
+   "where": {
+    "en": "Russia",
+    "ru": "Россия"
+   },
+   "y": 1812,
+   "price": "157.5 million",
+   "unit": {
+    "en": "roubles spent by the War Ministry",
+    "ru": "рублей расходов Военного министерства"
+   },
+   "t": {
+    "en": "“Profile” gives 157.5 million roubles for the army in 1812, against total state revenue of 331,984,378 and spending of 342,192,564 roubles. The land army had cost 43 million in 1807.",
+    "ru": "«Профиль» называет 157,5 млн рублей на армию в 1812 году при общих доходах казны 331 984 378 и расходах 342 192 564 рубля. В 1807 году сухопутная армия стоила 43 млн."
+   },
+   "src": [
+    [
+     "«Профиль»: «Сколько стоила России война 1812 года», 2016",
+     "https://profile.ru/culture/item/108609-skolko-stoila-rossii-vojna-1812-goda"
+    ],
+    [
+     "Рамблер/Финансы (по «Русской семёрке»): «Какую зарплату получали солдаты армии Кутузова», 2020",
+     "https://finance.rambler.ru/other/43769258-kakuyu-zarplatu-poluchali-soldaty-armii-kutuzova/"
+    ]
+   ],
+   "vf": "U"
+  },
+  {
+   "id": "p-requisitions",
+   "what": {
+    "en": "Food and fodder taken for the armies",
+    "ru": "Реквизиции продовольствия и фуража"
+   },
+   "where": {
+    "en": "Russia",
+    "ru": "Россия"
+   },
+   "y": 1812,
+   "price": "about 200 million",
+   "unit": {
+    "en": "roubles",
+    "ru": "рублей"
+   },
+   "t": {
+    "en": "By the Ministry of Finance’s reckoning, as “Profile” reports it, the food and fodder taken from civilians and eaten by men and horses came to about 200 million roubles.",
+    "ru": "По расчётам Министерства финансов, как их передаёт «Профиль», продовольствие и фураж, взятые у населения и съеденные людьми и лошадьми, стоили около 200 млн рублей."
+   },
+   "src": [
+    [
+     "«Профиль»: «Сколько стоила России война 1812 года», 2016",
+     "https://profile.ru/culture/item/108609-skolko-stoila-rossii-vojna-1812-goda"
+    ]
+   ],
+   "vf": "U"
+  },
+  {
+   "id": "p-moscow-losses",
+   "what": {
+    "en": "Moscow’s losses",
+    "ru": "Убытки Москвы"
+   },
+   "where": {
+    "en": "Moscow",
+    "ru": "Москва"
+   },
+   "y": 1812,
+   "price": "280,009,507 roubles 70 kopecks",
+   "unit": {
+    "en": "roubles (Treasury estimate)",
+    "ru": "рублей (оценка казны)"
+   },
+   "t": {
+    "en": "“Profile” gives this Treasury estimate of the damage to Moscow; total direct damage from the invasion was put at over a billion roubles. Rambler prints the Moscow figure as “over 280,000”, evidently a slip.",
+    "ru": "«Профиль» приводит эту казённую оценку ущерба Москве; прямой ущерб от нашествия в целом оценивали более чем в миллиард рублей. «Рамблер» печатает московскую цифру как «свыше 280 000» — очевидно, опечатка."
+   },
+   "src": [
+    [
+     "«Профиль»: «Сколько стоила России война 1812 года», 2016",
+     "https://profile.ru/culture/item/108609-skolko-stoila-rossii-vojna-1812-goda"
+    ],
+    [
+     "Рамблер/Финансы (по «Русской семёрке»): «Какую зарплату получали солдаты армии Кутузова», 2020",
+     "https://finance.rambler.ru/other/43769258-kakuyu-zarplatu-poluchali-soldaty-armii-kutuzova/"
+    ]
+   ],
+   "vf": "U"
+  },
+  {
+   "id": "p-donations",
+   "what": {
+    "en": "Donations for the war",
+    "ru": "Пожертвования на войну"
+   },
+   "where": {
+    "en": "Russia",
+    "ru": "Россия"
+   },
+   "y": 1812,
+   "price": "almost 100 million",
+   "unit": {
+    "en": "roubles from all estates of the realm",
+    "ru": "рублей от всех сословий"
+   },
+   "t": {
+    "en": "“Profile” gives nearly 100 million roubles in voluntary donations: 4.5 million from Tula province, 4 million from St Petersburg province, 756,000 from the Crimea and 300,000 from Odessa.",
+    "ru": "«Профиль» называет почти 100 млн рублей добровольных пожертвований: 4,5 млн от Тульской губернии, 4 млн от Петербургской, 756 тысяч из Крыма и 300 тысяч из Одессы."
+   },
+   "src": [
+    [
+     "«Профиль»: «Сколько стоила России война 1812 года», 2016",
+     "https://profile.ru/culture/item/108609-skolko-stoila-rossii-vojna-1812-goda"
+    ]
+   ],
+   "vf": "U"
+  },
+  {
+   "id": "p-french-pay",
+   "what": {
+    "en": "A French infantryman’s pay",
+    "ru": "Жалованье французского пехотинца"
+   },
+   "where": {
+    "en": "France",
+    "ru": "Франция"
+   },
+   "y": 1812,
+   "price": "5",
+   "unit": {
+    "en": "francs a month",
+    "ru": "франков в месяц"
+   },
+   "t": {
+    "en": "Rambler gives a French rifleman 5 francs a month, less 9 sous for food and 4 for the company fund. No source is cited.",
+    "ru": "«Рамблер» называет 5 франков в месяц для французского стрелка, за вычетом 9 су на еду и 4 су в ротную кассу. Источник не указан."
+   },
+   "src": [
+    [
+     "Рамблер/Финансы (по «Русской семёрке»): «Какую зарплату получали солдаты армии Кутузова», 2020",
+     "https://finance.rambler.ru/other/43769258-kakuyu-zarplatu-poluchali-soldaty-armii-kutuzova/"
+    ]
+   ],
+   "vf": "U"
+  },
+  {
+   "id": "p-smorgon-bread",
+   "what": {
+    "en": "Bread on the retreat",
+    "ru": "Хлеб на отступлении"
+   },
+   "where": {
+    "en": "Molodechno–Smorgon road",
+    "ru": "Дорога Молодечно — Сморгонь"
+   },
+   "y": 1812,
+   "price": "“an enormous price” → “reasonable prices”",
+   "unit": {
+    "en": "no figure given",
+    "ru": "без цифр"
+   },
+   "t": {
+    "en": "Heinrich von Brandt paid an enormous price for bread on the road in December, then at Smorgon bought bread, rice and coffee from an old Jewish woman at reasonable prices. Rose quotes him; no sums are given.",
+    "ru": "Генрих фон Брандт в декабре платил за хлеб на дороге огромные деньги, а в Сморгони купил у старой еврейки хлеб, рис и кофе по сходной цене. Роуз цитирует его; сумм нет."
+   },
+   "src": [
+    [
+     "Achilles Rose, “Napoleon’s Campaign in Russia Anno 1812” (Project Gutenberg #7973)",
+     "https://www.gutenberg.org/files/7973/7973-h/7973-h.htm"
+    ]
+   ],
+   "vf": "S"
+  },
+  {
+   "id": "p-vilna-brandy",
+   "what": {
+    "en": "A bottle of brandy",
+    "ru": "Бутылка водки"
+   },
+   "where": {
+    "en": "Vilna",
+    "ru": "Вильна"
+   },
+   "y": 1812,
+   "price": "20",
+   "unit": {
+    "en": "francs",
+    "ru": "франков"
+   },
+   "t": {
+    "en": "Bourgogne bought a bottle for twenty francs in Vilna in early December. On the road a girl had offered a single glass for the silver lace off his uniform.",
+    "ru": "Бургонь купил бутылку за двадцать франков в Вильне в начале декабря. На дороге девочка предлагала ему один стакан за серебряный галун с мундира."
+   },
+   "src": [
+    [
+     "Memoirs of Sergeant Bourgogne, 1812–1813 (New York: Doubleday & McClure, 1899), Project Gutenberg #59489",
+     "https://m.gutenberg.org/files/59489/59489.txt"
+    ]
+   ],
+   "vf": "V"
+  },
+  {
+   "id": "p-guide-samuel",
+   "what": {
+    "en": "A guide out of the forest",
+    "ru": "Проводник из леса"
+   },
+   "where": {
+    "en": "Lithuanian forest off the Borisov road",
+    "ru": "Литовский лес в стороне от Борисовской дороги"
+   },
+   "y": 1812,
+   "price": "the value of 500 francs",
+   "unit": {
+    "en": "three pairs of epaulettes and a 100-rouble note",
+    "ru": "три пары эполет и сторублёвая ассигнация"
+   },
+   "t": {
+    "en": "Lost with a comrade in late November, Bourgogne paid a Jewish guide named Samuel with three pairs of epaulettes and a hundred-rouble note, worth some 500 francs in all; 25 roubles of it were to go to their host.",
+    "ru": "Заблудившись с товарищем в конце ноября, Бургонь заплатил проводнику-еврею Самуилу тремя парами эполет и сторублёвой ассигнацией — всего около 500 франков; 25 рублей из них полагались хозяину избы."
+   },
+   "src": [
+    [
+     "Memoirs of Sergeant Bourgogne, 1812–1813 (New York: Doubleday & McClure, 1899), Project Gutenberg #59489",
+     "https://m.gutenberg.org/files/59489/59489.txt"
+    ]
+   ],
+   "vf": "V"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s-wikipedia-api",
+   "n": {
+    "en": "Wikipedia (MediaWiki Action API)",
+    "ru": "Википедия (MediaWiki Action API)"
+   },
+   "url": "https://www.mediawiki.org/wiki/API:Cross-site_requests/ja",
+   "kind": "api",
+   "cors": "yes",
+   "licence": {
+    "en": "Article text under Wikipedia’s free licence (CC BY-SA); not restated on the page read",
+    "ru": "Текст статей — по свободной лицензии Википедии (CC BY-SA); на прочитанной странице не повторено"
+   },
+   "what": {
+    "en": "Search and read articles in English and Russian: titles, extracts, coordinates, lead images. The MediaWiki documentation says unauthenticated cross-origin requests may come from any origin with origin=*, and that format=json takes a JSONP callback.",
+    "ru": "Поиск и чтение статей на английском и русском: заголовки, выдержки, координаты, заглавные иллюстрации. Документация MediaWiki разрешает анонимные кросс-доменные запросы с любого источника при origin=*, а format=json принимает JSONP-параметр callback."
+   },
+   "how": "https://en.wikipedia.org/w/api.php?action=query&...&format=json&origin=*  (or &callback=fn for JSONP; ru.wikipedia.org likewise)",
+   "src": [
+    [
+     "MediaWiki: API:Cross-site requests (mediawiki.org)",
+     "https://www.mediawiki.org/wiki/API:Cross-site_requests/ja"
+    ]
+   ]
+  },
+  {
+   "id": "s-commons-api",
+   "n": {
+    "en": "Wikimedia Commons API",
+    "ru": "API Викисклада"
+   },
+   "url": "https://www.mediawiki.org/wiki/API:Cross-site_requests/ja",
+   "kind": "api",
+   "cors": "yes",
+   "licence": {
+    "en": "Each file carries its own licence; the page must check it per file",
+    "ru": "У каждого файла своя лицензия; странице нужно проверять её для каждого файла"
+   },
+   "what": {
+    "en": "Find files by category or search and read their licence, author and date before showing them: the way to fill the atlas with paintings, engravings and Prokudin-Gorsky photographs. The documentation’s own example of an origin=* request is a Commons query.",
+    "ru": "Поиск файлов по категориям и запросам; чтение лицензии, автора и даты перед показом: так атлас наполняется картинами, гравюрами и снимками Прокудина-Горского. Пример запроса с origin=* в самой документации — запрос к Викискладу."
+   },
+   "how": "https://commons.wikimedia.org/w/api.php?action=query&list=allimages&ailimit=3&format=json&origin=*",
+   "src": [
+    [
+     "MediaWiki: API:Cross-site requests (mediawiki.org)",
+     "https://www.mediawiki.org/wiki/API:Cross-site_requests/ja"
+    ]
+   ]
+  },
+  {
+   "id": "s-wikisource-api",
+   "n": {
+    "en": "Wikisource (MediaWiki Action API)",
+    "ru": "Викитека (MediaWiki Action API)"
+   },
+   "url": "https://www.mediawiki.org/wiki/API:Cross-site_requests/ja",
+   "kind": "corpus",
+   "cors": "yes",
+   "licence": {
+    "en": "Public-domain texts; editorial apparatus under Wikisource’s licence (not restated on the page read)",
+    "ru": "Тексты в общественном достоянии; редакционный аппарат — по лицензии Викитеки (на прочитанной странице не повторено)"
+   },
+   "what": {
+    "en": "Full texts of memoirs, manifestos and letters of 1812 in Russian and English. Wikisource runs the same MediaWiki API, so the documented origin=* rule applies. Note: some ru.wikisource pages with brackets in the title would not open from this session.",
+    "ru": "Полные тексты мемуаров, манифестов и писем 1812 года на русском и английском. Викитека работает на том же API MediaWiki, так что правило origin=* действует и здесь. Оговорка: часть страниц ru.wikisource со скобками в названии из этой сессии не открылась."
+   },
+   "how": "https://ru.wikisource.org/w/api.php?action=parse&page=<Title>&prop=text&format=json&origin=*",
+   "src": [
+    [
+     "MediaWiki: API:Cross-site requests (mediawiki.org)",
+     "https://www.mediawiki.org/wiki/API:Cross-site_requests/ja"
+    ]
+   ]
+  },
+  {
+   "id": "s-wikidata",
+   "n": {
+    "en": "Wikidata (query service and entity data)",
+    "ru": "Викиданные (сервис запросов и данные сущностей)"
+   },
+   "url": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+   "kind": "api",
+   "cors": "unknown",
+   "licence": {
+    "en": "CC0: free, no attribution required (Wikidata asks for credit anyway)",
+    "ru": "CC0: свободно, без обязательной атрибуции (Викиданные всё же просят указывать источник)"
+   },
+   "what": {
+    "en": "Structured facts for every person, battle and place: dates, coordinates, Wikipedia titles in both languages, Commons images. The Data access page lists a SPARQL service taking GET or POST, entity JSON by appending .json, and asks for a proper User-Agent and to stop on HTTP 429.",
+    "ru": "Структурированные факты о людях, сражениях и местах: даты, координаты, названия статей на двух языках, изображения Викисклада. Страница Data access называет SPARQL-сервис (GET или POST), JSON сущности по расширению .json и просит указывать User-Agent и останавливаться при ответе 429."
+   },
+   "how": "SPARQL: GET or POST to the query service (address not printed in the page text read); entity JSON: …/Special:EntityData/<Q-id>.json",
+   "src": [
+    [
+     "Wikidata: Data access",
+     "https://www.wikidata.org/wiki/Wikidata:Data_access"
+    ]
+   ]
+  },
+  {
+   "id": "s-europeana",
+   "n": {
+    "en": "Europeana Search API",
+    "ru": "Europeana Search API"
+   },
+   "url": "https://pro.europeana.eu/page/search",
+   "kind": "search",
+   "cors": "yes",
+   "licence": {
+    "en": "Rights per item; results can be filtered by reusability (CC0 is one value). An API key (wskey) is required",
+    "ru": "Права — по каждому объекту; выдачу можно фильтровать по reusability (CC0 — одно из значений). Нужен бесплатный ключ wskey"
+   },
+   "what": {
+    "en": "Paintings, prints, maps and books of 1812 from European museums and libraries. Responses are always JSON; the documentation lists a callback parameter for JSONP, which lets a page call it from the browser.",
+    "ru": "Картины, гравюры, карты и книги 1812 года из европейских музеев и библиотек. Ответ всегда в JSON; документация называет параметр callback для JSONP, так что страница может обращаться к API из браузера."
+   },
+   "how": "HTTPS GET to the Search API with query=<terms>&wskey=<key>[&callback=fn]; JSON with items, totalResults, nextCursor (base address not printed in the page text read)",
+   "src": [
+    [
+     "Europeana: Search API documentation",
+     "https://pro.europeana.eu/page/search"
+    ]
+   ]
+  },
+  {
+   "id": "s-gallica-iiif",
+   "n": {
+    "en": "Gallica IIIF (Bibliothèque nationale de France)",
+    "ru": "Gallica IIIF (Национальная библиотека Франции)"
+   },
+   "url": "https://api.bnf.fr/fr/api-iiif-de-recuperation-des-images-de-gallica",
+   "kind": "iiif",
+   "cors": "unknown",
+   "licence": {
+    "en": "Gallica’s conditions of use (Conditions d’utilisation des contenus de Gallica)",
+    "ru": "Условия использования материалов Gallica"
+   },
+   "what": {
+    "en": "Every image in Gallica: French prints, maps, bulletins and memoirs of the Russian campaign, with zoomable crops by IIIF. The page names Mirador and OpenSeadragon as viewers but says nothing of CORS.",
+    "ru": "Все изображения Gallica: французские гравюры, карты, бюллетени и мемуары о русском походе, с масштабированием и вырезками по IIIF. Страница называет просмотрщики Mirador и OpenSeadragon, но о CORS не говорит."
+   },
+   "how": "https://gallica.bnf.fr/iiif/ark:/12148/<id>/f<page>/<region>/full/0/native.jpg ; manifest: https://gallica.bnf.fr/iiif/ark:/12148/<id>/manifest.json",
+   "src": [
+    [
+     "BnF API: API IIIF de récupération des images de Gallica",
+     "https://api.bnf.fr/fr/api-iiif-de-recuperation-des-images-de-gallica"
+    ]
+   ]
+  },
+  {
+   "id": "s-loc-json",
+   "n": {
+    "en": "Library of Congress JSON API (incl. Prokudin-Gorsky)",
+    "ru": "JSON API Библиотеки Конгресса (в т. ч. Прокудин-Горский)"
+   },
+   "url": "https://www.loc.gov/apis/json-and-yaml/requests/",
+   "kind": "api",
+   "cors": "unknown",
+   "licence": {
+    "en": "Public, no key or authentication; rights vary by item",
+    "ru": "Открыт, без ключа и авторизации; права зависят от объекта"
+   },
+   "what": {
+    "en": "Any loc.gov search or collection page returns its data with fo=json: the way to the Prokudin-Gorsky colour photographs of the 1812 places (1911–12). Limit: 20 requests a minute for the JSON API, or a one-hour block. CORS is not mentioned.",
+    "ru": "Любая страница поиска или коллекции loc.gov отдаёт данные при fo=json — так открываются цветные снимки Прокудина-Горского мест 1812 года (1911–1912). Лимит — 20 запросов в минуту к JSON API, иначе блокировка на час. О CORS не сказано."
+   },
+   "how": "https://www.loc.gov/{endpoint}/?q=<terms>&fa=<facet>&fo=json  (endpoints: search, collections/{collection}, item, resource)",
+   "src": [
+    [
+     "Library of Congress: JSON/YAML API requests",
+     "https://www.loc.gov/apis/json-and-yaml/requests/"
+    ],
+    [
+     "Library of Congress: Working within limits",
+     "https://www.loc.gov/apis/json-and-yaml/working-within-limits/"
+    ]
+   ]
+  },
+  {
+   "id": "s-overpass",
+   "n": {
+    "en": "Overpass API (OpenStreetMap)",
+    "ru": "Overpass API (OpenStreetMap)"
+   },
+   "url": "https://wiki.openstreetmap.org/wiki/Overpass_API",
+   "kind": "api",
+   "cors": "unknown",
+   "licence": {
+    "en": "Data from OpenStreetMap, with attribution; server software GNU AGPL v3",
+    "ru": "Данные OpenStreetMap с указанием источника; ПО сервера — GNU AGPL v3"
+   },
+   "what": {
+    "en": "Today’s map features around the 1812 sites: monuments, churches, battlefield memorials, village outlines. The main instance allows at most 10,000 queries and 1 GB a day, asks apps to send User-Agent or Referer, and to pause 30 s after 429 or 406. CORS is not discussed.",
+    "ru": "Нынешние объекты карты вокруг мест 1812 года: памятники, церкви, мемориалы на полях сражений, контуры сёл. Основной сервер допускает не больше 10 000 запросов и 1 ГБ в день, просит передавать User-Agent или Referer и делать паузу 30 с после ответов 429 и 406. О CORS не сказано."
+   },
+   "how": "POST https://overpass-api.de/api/interpreter  with body data=<url-encoded query>, [out:json]",
+   "src": [
+    [
+     "OpenStreetMap Wiki: Overpass API",
+     "https://wiki.openstreetmap.org/wiki/Overpass_API"
+    ]
+   ]
+  },
+  {
+   "id": "s-ohm",
+   "n": {
+    "en": "OpenHistoricalMap",
+    "ru": "OpenHistoricalMap"
+   },
+   "url": "https://wiki.openstreetmap.org/wiki/OpenHistoricalMap/Reuse",
+   "kind": "tiles",
+   "cors": "unknown",
+   "licence": {
+    "en": "CC0 in general; the landmasses tileset and coastline under ODbL. Credit contributors as a courtesy",
+    "ru": "В целом CC0; слой суши и береговая линия — ODbL. Указывать участников просят из вежливости"
+   },
+   "what": {
+    "en": "A historical base map filtered by date: borders, towns and roads as they stood in 1812. Vector tiles for MapLibre GL JS, filtered by start_decdate/end_decdate with the maplibre-gl-dates plugin; raw elements by its OSM-style API.",
+    "ru": "Историческая подложка с фильтром по дате: границы, города и дороги, как они были в 1812 году. Векторные тайлы для MapLibre GL JS с фильтром по start_decdate/end_decdate через плагин maplibre-gl-dates; исходные объекты — через API в стиле OSM."
+   },
+   "how": "https://vtiles.openhistoricalmap.org/maps/ohm/{z}/{x}/{y}.pbf ; style https://www.openhistoricalmap.org/map-styles/main/main.json ; map.filterByDate('1812-09-14') ; API https://www.openhistoricalmap.org/api/0.6/",
+   "src": [
+    [
+     "OpenStreetMap Wiki: OpenHistoricalMap/Reuse",
+     "https://wiki.openstreetmap.org/wiki/OpenHistoricalMap/Reuse"
+    ]
+   ]
+  },
+  {
+   "id": "s-pastvu",
+   "n": {
+    "en": "PastVu",
+    "ru": "PastVu"
+   },
+   "url": "https://docs.pastvu.com/en/dev/api",
+   "kind": "api",
+   "cors": "unknown",
+   "licence": {
+    "en": "Documentation CC BY 4.0; photo licences not stated in the API docs",
+    "ru": "Документация — CC BY 4.0; лицензии снимков в документации API не указаны"
+   },
+   "what": {
+    "en": "Old photographs and paintings pinned to the map, with years: Moscow’s streets after the rebuilding, the Borodino field, Smolensk. Photos near a point (up to 30 per call) or in a polygon, filtered by year.",
+    "ru": "Старые фотографии и картины, привязанные к карте и датированные: улицы отстроенной Москвы, Бородинское поле, Смоленск. Снимки рядом с точкой (до 30 за запрос) или внутри многоугольника, с фильтром по годам."
+   },
+   "how": "https://api.pastvu.com/api2?method=photo.giveNearestPhotos&params={\"geo\":[lat,lon],\"year\":1860,\"year2\":1917,\"limit\":30}  (params URL-encoded); image https://img.pastvu.com/d/<file>",
+   "src": [
+    [
+     "PastVu API documentation",
+     "https://docs.pastvu.com/en/dev/api"
+    ]
+   ]
+  },
+  {
+   "id": "s-internet-archive",
+   "n": {
+    "en": "Internet Archive search APIs",
+    "ru": "Поисковые API Internet Archive"
+   },
+   "url": "https://doc-tools.readthedocs.io/en/ia-test-gsod/item-search-apis.html",
+   "kind": "search",
+   "cors": "unknown",
+   "licence": {
+    "en": "Varies by item",
+    "ru": "Зависит от объекта"
+   },
+   "what": {
+    "en": "Scanned books of the 19th century: English translations of 1812 memoirs such as Wilson’s narrative and Bourgogne’s memoirs. Advanced search returns JSON; the scraping API pages with a cursor. Sorted paging stops at 10,000 results.",
+    "ru": "Сканы книг XIX века: английские переводы мемуаров 1812 года, например записок Вильсона и Бургоня. Расширенный поиск отдаёт JSON; scraping API листает выдачу курсором. Сортированная выдача ограничена 10 000 результатов."
+   },
+   "how": "https://archive.org/advancedsearch.php?q=<query>&output=json&rows=100&page=1 ; https://archive.org/services/search/v1/scrape?q=<query>&fields=title&count=100&cursor=<c>",
+   "src": [
+    [
+     "Internet Archive: Item Search APIs",
+     "https://doc-tools.readthedocs.io/en/ia-test-gsod/item-search-apis.html"
+    ]
+   ]
+  },
+  {
+   "id": "s-rumsey",
+   "n": {
+    "en": "David Rumsey Map Collection (IIIF)",
+    "ru": "Коллекция карт Дэвида Рамзи (IIIF)"
+   },
+   "url": "https://davidrumseymapcenter.github.io/gallery-builder-tutorial/addrumsey.html",
+   "kind": "iiif",
+   "cors": "unknown",
+   "licence": {
+    "en": "Not stated on the page read",
+    "ru": "На прочитанной странице не указана"
+   },
+   "what": {
+    "en": "Old maps of Russia and of the 1812 campaign as IIIF manifests that viewers can open and overlay. The Map Center’s tutorial says to copy each item’s manifest from the SHARE menu (“IIIF Manifests”). No URL pattern or CORS note is printed.",
+    "ru": "Старые карты России и похода 1812 года в виде IIIF-манифестов, которые можно открыть в просмотрщике и наложить на карту. Учебник Map Center советует копировать манифест из меню SHARE («IIIF Manifests»). Шаблон адреса и CORS не указаны."
+   },
+   "how": "Per item: davidrumsey.com → SHARE → IIIF Manifests → copy the manifest URL; open it in any IIIF viewer",
+   "src": [
+    [
+     "David Rumsey Map Center: Gallery Builder tutorial",
+     "https://davidrumseymapcenter.github.io/gallery-builder-tutorial/addrumsey.html"
+    ]
+   ]
+  },
+  {
+   "id": "s-neb",
+   "n": {
+    "en": "National Electronic Library of Russia (NEB)",
+    "ru": "Национальная электронная библиотека (НЭБ)"
+   },
+   "url": "https://rusneb.ru/faq/",
+   "kind": "catalogue",
+   "cors": "unknown",
+   "licence": {
+    "en": "Public-domain works free to read and download as PDF; copyrighted works only in library reading rooms",
+    "ru": "Произведения в общественном достоянии — свободно читать и скачивать в PDF; охраняемые — только в читальных залах"
+   },
+   "what": {
+    "en": "The joint Russian library catalogue with scans of 19th-century books: Tolycheva’s eyewitness stories (1872), Mikhailovsky-Danilevsky, journals. The FAQ documents no API; a page can only link to catalogue records.",
+    "ru": "Сводный каталог российских библиотек со сканами книг XIX века: «Рассказы очевидцев» Толычевой (1872), Михайловский-Данилевский, журналы. API в справке не описан; страница может лишь ссылаться на записи каталога."
+   },
+   "how": "No API documented. Link: https://rusneb.ru/catalog/<record-id>/ (e.g. https://rusneb.ru/catalog/000199_000009_003608908/)",
+   "src": [
+    [
+     "НЭБ: вопросы и ответы",
+     "https://rusneb.ru/faq/"
+    ],
+    [
+     "НЭБ: каталожная запись (результат поиска)",
+     "https://rusneb.ru/catalog/000199_000009_003608908/"
+    ]
+   ]
+  },
+  {
+   "id": "s-goskatalog",
+   "n": {
+    "en": "State Catalogue of the Museum Fund of Russia (open data)",
+    "ru": "Государственный каталог музейного фонда РФ (открытые данные)"
+   },
+   "url": "https://habr.com/ru/post/592863/",
+   "kind": "catalogue",
+   "cors": "unknown",
+   "licence": {
+    "en": "Text records are open data; images are published for information and belong to the museums",
+    "ru": "Текстовые записи — открытые данные; изображения публикуются в информационных целях и принадлежат музеям"
+   },
+   "what": {
+    "en": "Records of objects held by Russian museums, including portraits, weapons, uniforms and medals of 1812. The open data is a bulk ZIP on the Ministry of Culture’s portal, not a live API; a 2021 user report found it hard to unpack.",
+    "ru": "Записи о предметах российских музеев, в том числе портретах, оружии, мундирах и медалях 1812 года. Открытые данные — архив ZIP на портале Минкультуры, а не живой API; в отзыве 2021 года его не удалось распаковать."
+   },
+   "how": "No live API documented: download the “7705851331-museum-exhibits” dataset from opendata.mkrf.ru and serve it yourself",
+   "src": [
+    [
+     "Habr: PereslavlFoto on Goskatalog open data (2021)",
+     "https://habr.com/ru/post/592863/"
+    ],
+    [
+     "Wikipedia (en): State Catalogue of the Museum Fund of Russia (search result)",
+     "https://en.wikipedia.org/wiki/State_Catalogue_of_the_Museum_Fund_of_Russia"
+    ]
+   ]
+  },
+  {
+   "id": "s-prozhito",
+   "n": {
+    "en": "Prozhito diary corpus",
+    "ru": "Корпус дневников «Прожито»"
+   },
+   "url": "https://daviscentercollection.omeka.fas.harvard.edu/items/show/82",
+   "kind": "corpus",
+   "cors": "unknown",
+   "licence": {
+    "en": "Not stated in the record read",
+    "ru": "В прочитанной записи не указана"
+   },
+   "what": {
+    "en": "Personal diaries transcribed by volunteers, searchable by word and date in the “dnevniki” tab. The Harvard Davis Center record gives its span as 1880–2000, so it holds little or nothing for 1812. No API is described.",
+    "ru": "Личные дневники, расшифрованные волонтёрами, с поиском по слову и дате во вкладке «Дневники». Запись Дэвис-центра Гарварда указывает охват 1880–2000 годов, так что для 1812 года там почти ничего нет. API не описан."
+   },
+   "how": "No API documented; search on the site by word and date",
+   "src": [
+    [
+     "Harvard Davis Center Collection: Prozhito",
+     "https://daviscentercollection.omeka.fas.harvard.edu/items/show/82"
+    ]
+   ]
+  }
+ ],
+ "notes": {
+  "en": "Thin or open. (1) Access: mid-task the page reader hit a usage limit and its allowlist was reset; afterwards gutenberg.org (www), museum.ru, feb-web.ru and batyushkov.lit-info.ru stopped answering, az.lib.ru and the http-only militera.lib.ru pages looped between https and http, ru.wikisource titles with brackets never opened, and prlib.ru showed only a security check. So Durova, Herzen, Volkova’s letters, Pamfil Nazarov, Mitarevsky, Lazhechnikov and Tolycheva’s Russian original were found but not read. (2) Voices: 43 rows, 33 with a quote. Russian-language quotes are thin: only Volkonsky’s diary is quoted in Russian. Ten Moscow witnesses from Tolycheva’s 1872 collection are known here only from Rambaud’s French retelling (Revue des Deux Mondes, vol. 106; the year was not printed on the page read). They carry no quote, since French is outside the {en, ru} shape and the Russian original was not opened. Three of them are quoted in Achilles Rose’s English. Rose spells the Apraksins “Syraxine”; Rambaud has “Apraxine”. Rose’s publication year was not printed on the page read. Bourgogne’s 1899 English edition names no translator; its dates are New Style, and some of its days are approximate in the narrative. (3) Moscow: the evacuation before 13 September is thin. The Kremlin explosions (23 October) and the Russian return (22–23 October) follow the usual dating; neither article opened gives the day, so these rows are vf U. The Ivashkin count follows the article’s date. The 1814 amnesty is placed in Old Style by inference. House and church losses are uncited in the article and conflict with its own text. (4) Prices: no price for bread, rye, oats or a horse was found in a page that opened. Officers’ pay comes from the Sytin encyclopaedia’s table for 1796–1800. Many war-finance figures come from popular articles (Profile 2016, Rambler 2020) that cite no sources (vf U). Rambler’s Moscow-loss figure differs from Profile’s. Currencies are mixed (paper roubles, silver kopecks, francs). (5) Sources: `cors` is yes only for the MediaWiki API (Wikipedia, Commons, Wikisource), which documents origin=* and JSONP, and for Europeana, which documents a JSONP callback. Elsewhere the documentation read is silent, so the value is unknown. The Wikidata query service manual would not open, and the Data access page printed no endpoint address. Prozhito is described from a Harvard catalogue record (span 1880–2000). Goskatalog rests on a 2021 Habr user report, not on ministry documentation. No documentation was opened for the Russian State Library, the Presidential Library, Runivers, the Hermitage, the Russian Museum or Old Maps Online, so they have no rows. (6) Old Style dates are computed as New Style minus 12 days. Web searches used: 38 of 50.",
+  "ru": "Что слабо и что осталось открытым. (1) Доступ: посреди работы инструмент чтения страниц упёрся в лимит, и его список разрешённых адресов обнулился. После этого перестали отвечать gutenberg.org (www), museum.ru, feb-web.ru и batyushkov.lit-info.ru. Страницы az.lib.ru и militera.lib.ru, доступные только по http, зацикливались между https и http. Страницы ru.wikisource со скобками в названии не открывались вовсе, а prlib.ru показывал лишь проверку безопасности. Поэтому Дурова, Герцен, письма Волковой, Памфил Назаров, Митаревский, Лажечников и русский подлинник Толычевой найдены, но не прочитаны. (2) Голоса: 43 записи, из них 33 с цитатой. Цитат по-русски мало: по-русски цитируется только дневник Волконского. Десять московских свидетелей из собрания Толычевой (1872) известны здесь лишь по французскому пересказу Рамбо (Revue des Deux Mondes, т. 106; год на прочитанной странице не напечатан). Цитаты у них нет: французский язык не входит в схему {en, ru}, а русский подлинник не открыт. Троих из них цитирует по-английски Ахиллес Роуз. У Роуза фамилия Апраксиных искажена («Syraxine»), у Рамбо — «Apraxine». Год издания книги Роуза на прочитанной странице не указан. В английском издании Бургоня 1899 года переводчик не назван; даты у него по новому стилю, некоторые дни в повествовании приблизительны. (3) Москва: эвакуация до 13 сентября освещена слабо. Взрывы в Кремле (23 октября) и возвращение русских (22–23 октября) датированы по общепринятой традиции: ни одна открытая статья дня не даёт, поэтому у этих записей vf U. Рапорт Ивашкина датирован по статье. Манифест о прощении 1814 года отнесён к старому стилю по умозаключению. Потери домов и церквей в статье даны без ссылок и расходятся с её же текстом. (4) Цены: цены на хлеб, рожь, овёс и лошадь на открывшихся страницах не найдены. Жалованье офицеров взято из таблицы Военной энциклопедии Сытина за 1796–1800 годы. Многие финансовые цифры войны — из популярных статей («Профиль», 2016; «Рамблер», 2020), которые не ссылаются на источники (vf U). Цифра убытков Москвы у «Рамблера» расходится с «Профилем». Валюты смешаны: ассигнации, серебряные копейки, франки. (5) Источники: значение `cors` равно yes только для API MediaWiki (Википедия, Викисклад, Викитека), где описаны origin=* и JSONP, и для Europeana, где описан JSONP-параметр callback. Остальная прочитанная документация молчит, поэтому стоит unknown. Руководство по сервису запросов Викиданных не открылось, а страница Data access не печатает адреса. «Прожито» описан по каталожной записи Гарварда (охват 1880–2000). Госкаталог описан по отзыву пользователя на Хабре (2021), а не по документации министерства. Для РГБ, Президентской библиотеки, Руниверса, Эрмитажа, Русского музея и Old Maps Online документация не открыта, поэтому записей о них нет. (6) Даты по старому стилю вычислены как новый стиль минус 12 дней. Использовано веб-поисков: 38 из 50."
+ }
+}

@@ -53,6 +53,8 @@ def norm(o):
             c = [re.sub(r'^(File|Image|Файл):', '', clean(x)) for x in (v or []) if isinstance(x, str) and clean(x)]
             c = [x for x in c if re.search(r'\.(jpe?g|png|tiff?|gif|svg)$', x, re.I)]
             if c: out[k] = list(dict.fromkeys(c))[:8]
+        elif k == 'colours':   # the #hex colours a soldier is drawn in: kept as they are (not a text to translate)
+            if isinstance(v, dict): out[k] = {kk: vv for kk, vv in v.items() if isinstance(vv, str) and vv}
         elif k == 'wiki':
             if isinstance(v, dict):
                 w = {lg: clean(v[lg]) for lg in ('en', 'ru') if isinstance(v.get(lg), str) and clean(v.get(lg))}
@@ -74,6 +76,24 @@ F = {'asof': max([x.get('asof', '') for x in (M, D, P) if x] or ['']), 'armies':
      'weapons': norm(M.get('weapons') or []), 'rations': norm(M.get('rations') or []), 'life': norm(M.get('life') or []),
      'weather': norm(D.get('weather') or []), 'built': norm(D.get('built') or []), 'voices': norm(P.get('voices') or []),
      'moscow': norm(P.get('moscow') or []), 'prices': norm(P.get('prices') or []), 'sources': norm(P.get('sources') or []), 'battles': {}}
+# a unit without its own uniform row takes the typical uniform of its arm and side (the card says so)
+ARM_UNIFORM = {('ru', 'line-infantry'): 'ru-musketeer', ('ru', 'grenadiers'): 'ru-grenadier', ('ru', 'guard-infantry'): 'ru-grenadier', ('ru', 'light-infantry'): 'ru-jager',
+    ('ru', 'jaegers'): 'ru-jager', ('ru', 'cuirassiers'): 'ru-cuirassier', ('ru', 'dragoons'): 'ru-dragoon', ('ru', 'hussars'): 'ru-hus-akhtyrka', ('ru', 'uhlans'): 'ru-uhl-polish',
+    ('ru', 'cossacks'): 'ru-don-cossack', ('ru', 'militia'): 'ru-mil-moscow', ('ru', 'foot-artillery'): 'ru-foot-art', ('ru', 'horse-artillery'): 'ru-horse-art', ('ru', 'pioneers'): 'ru-pioneer',
+    ('fr', 'line-infantry'): 'fr-fusilier', ('fr', 'grenadiers'): 'fr-grenadier', ('fr', 'guard-infantry'): 'fr-guard-grenadier', ('fr', 'light-infantry'): 'fr-light-chasseur',
+    ('fr', 'cuirassiers'): 'fr-cuirassier', ('fr', 'dragoons'): 'fr-dragoon', ('fr', 'hussars'): 'fr-hussar-7', ('fr', 'uhlans'): 'fr-lancer-line', ('fr', 'chevau-legers'): 'fr-lancer-line',
+    ('fr', 'carabiniers'): 'fr-carabinier', ('fr', 'foot-artillery'): 'fr-foot-art', ('fr', 'horse-artillery'): 'fr-horse-art', ('fr', 'pioneers'): 'fr-fusilier'}
+UNI_IDS = {u.get('id') for u in F['uniforms']}
+# the hour of a row as minutes from 00:00 of the battle's first day (a battle may run over several days); a word stands for an hour
+WORD_H = {'dawn': None, 'morning': '08:00', 'day': '12:00', 'noon': '12:00', 'afternoon': '15:00', 'evening': '19:00', 'night': '22:00'}
+def minutes(row, days, rise):
+    h = row.get('h'); h = h.get('en') if isinstance(h, dict) else h
+    if not isinstance(h, str): return None
+    h = WORD_H.get(h.strip().lower(), h) or rise or '06:00'
+    m = re.match(r'^(\d{1,2})[:.](\d{2})', h)
+    if not m: return None
+    d = row.get('date'); di = days.index(d) if d in days else 0
+    return di * 1440 + int(m.group(1)) * 60 + int(m.group(2))
 for bid, b in (D.get('battles') or {}).items():
     if not isinstance(b, dict): continue
     nb = norm(b)
@@ -83,10 +103,26 @@ for bid, b in (D.get('battles') or {}).items():
         if pts: fld['center'] = [round(sum(p[0] for p in pts) / len(pts), 5), round(sum(p[1] for p in pts) / len(pts), 5)]
     if not fld.get('center'): held.append(('battle', f'{bid}: no centre')); continue
     nb['field'] = fld
+    rows = list(nb.get('hours') or []) + [a for u in nb.get('units', []) for a in (u.get('at') or []) if isinstance(a, dict)] + [a for pe in (nb.get('people') or []) for a in (pe.get('at') or []) if isinstance(a, dict)]
+    days = sorted({r['date'] for r in rows if isinstance(r.get('date'), str)}) or [b.get('date') if isinstance(b.get('date'), str) else '']
+    rise = (nb.get('sun') or {}).get('rise')
+    for r in rows:
+        r['m'] = minutes(r, days, rise)
+        if isinstance(r.get('h'), dict): r['h'] = r['h'].get('en') or ''
+    nb['days'] = days
+    nb['hours'] = sorted([h for h in nb.get('hours', []) if h.get('m') is not None], key=lambda h: h['m'])
     nb['units'] = [u for u in nb.get('units', []) if u.get('at') and any(isinstance(a, dict) and a.get('ll') for a in u['at'])]
-    for u in nb['units']: u['at'] = [a for a in u['at'] if isinstance(a, dict) and a.get('ll') and a.get('h')]
+    for u in nb['units']:
+        u['at'] = sorted([a for a in u['at'] if isinstance(a, dict) and a.get('ll') and a.get('m') is not None], key=lambda a: a['m'])
+        if not u.get('uniform') or u['uniform'] not in UNI_IDS:
+            side = 'ru' if u.get('side') == 'ru' else 'fr'
+            pl = side == 'fr' and re.search(r'poniat|polish|\bpl-|польск', json.dumps([u.get('id'), u.get('n'), u.get('cmd')], ensure_ascii=False), re.I)
+            cand = 'pl-line' if pl and (u.get('arm') or '').endswith('infantry') else ARM_UNIFORM.get((side, u.get('arm')))
+            if cand in UNI_IDS: u['uniform'] = cand; u['uniform_typ'] = True
+            else: u.pop('uniform', None)
+    nb['units'] = [u for u in nb['units'] if u['at']]
     for pe in nb.get('people', []) or []:
-        if isinstance(pe.get('at'), list): pe['at'] = [a for a in pe['at'] if isinstance(a, dict) and a.get('ll') and a.get('h')]
+        if isinstance(pe.get('at'), list): pe['at'] = sorted([a for a in pe['at'] if isinstance(a, dict) and a.get('ll') and a.get('m') is not None], key=lambda a: a['m'])
     src = B12.get(bid) or {}
     nb['n'] = bi(src.get('n')) or nb.get('n') or {'en': bid.title()}
     d = src.get('date'); nb['date'] = d[0] if isinstance(d, list) and d else d
