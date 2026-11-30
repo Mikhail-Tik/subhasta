@@ -11,6 +11,7 @@
    the .bin, decrypts and unpacks it (WebCrypto, DecompressionStream) and writes the page in place. "Remember me" keeps the derived
    key (not the password) in this browser for that deploy's salt, so one entry opens every page; a new deploy asks again only if the
    password changed. Without SITE_PASSWORD the site is closed: every gate says so and no .bin is written (fails closed).
+   Nothing about the password is ever printed — not its length either: the log of a public repository's workflow is public.
    What stays public: the other files beside the pages (pictures, textures, i18n/ru.json, live/*.json, kb/index.json, hist/*.json)
    and the repository itself (github.com/Mikhail-Tik/subhasta is public, the plain pages included). */
 'use strict';
@@ -101,5 +102,4 @@ $('f').addEventListener('submit',function(ev){ev.preventDefault();var pw=$('p').
     fs.writeFileSync(f, gate({ salt: hexs, ver: hexs.slice(0, 10), bin: path.basename(binOf(f)) }));
     console.log(`locked: ${path.relative(dir, f)} — ${html.length >> 10} KB page → ${out.length >> 10} KB encrypted (${ROUNDS} PBKDF2 rounds)`);
   }
-  if (pw.length < 10) console.log('note: the password is short (under 10 characters); a longer one resists guessing far better');
 })().catch(e => { console.error(e); process.exit(1); });
