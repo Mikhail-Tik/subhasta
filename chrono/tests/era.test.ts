@@ -1,0 +1,92 @@
+import { describe, expect, it } from 'vitest';
+import { era1812 } from '../src/data/eras/1812';
+import { checkEra } from '../src/core/validate';
+import { type EraIndex, indexEra, strengthAt, progressAt } from '../src/core/era';
+import { loadEra } from '../src/core/load';
+import { distanceKm, slerp, vecToLl } from '../src/core/math';
+
+/** Where the head of a line stands at a place on the timeline. */
+function headOf(ix: EraIndex, id: string, t: number): { lat: number; lng: number } {
+  const k = ix.tracks.find((x) => x.id === id)!;
+  const p = progressAt(k, ix.dayOfT(t));
+  let i = 0;
+  while (i < k.along.length - 2 && k.along[i + 1]! <= p) i++;
+  const span = k.along[i + 1]! - k.along[i]!;
+  return vecToLl(slerp(k.points[i]!, k.points[i + 1]!, span > 0 ? Math.min(1, Math.max(0, (p - k.along[i]!) / span)) : 0));
+}
+
+const verdict = checkEra(era1812);
+
+describe('the 1812 package', () => {
+  it('passes the check', () => {
+    if (verdict.errors.length) console.error(verdict.errors.join('\n'));
+    expect(verdict.errors).toEqual([]);
+    expect(verdict.pkg).not.toBeNull();
+  });
+  it('says what is still unverified', () => {
+    console.info(`check:era — ${verdict.warnings.length} предупреждений:\n  ` + verdict.warnings.join('\n  '));
+    expect(verdict.warnings.every((w) => /учебник|отметкой U|не сверен/.test(w))).toBe(true);
+  });
+  it('has seven chapters that tile the timeline', () => {
+    const ix = indexEra(verdict.pkg!);
+    expect(ix.chapters.map((c) => c.id)).toEqual(['neman', 'smolensk', 'borodino', 'moscow', 'tarutino', 'maloyaroslavets', 'berezina']);
+    expect(ix.beats.length).toBe(18);
+    expect(ix.seconds).toBeGreaterThan(200);
+  });
+  it('counts the Grande Armée as Minard did', () => {
+    const ix = loadEra(era1812);
+    expect(strengthAt(ix, 0)).toEqual({ total: 422000, main: 340000 });
+    expect(strengthAt(ix, 1)).toEqual({ total: 10000, main: 4000 });
+    const moscow = strengthAt(ix, ix.chapters[3]!.timelineStart + 0.07)!;
+    expect(moscow.main).toBe(100000);
+    let last = Infinity;                                    // the count never grows, but for Minard's own bump at Smorgon
+    for (let i = 0; i <= 400; i++) { const s = strengthAt(ix, i / 400)!; expect(s.total).toBeLessThanOrEqual(last + 2500); last = s.total; }
+  });
+  it('keeps every line still while the date on the screen stands still', () => {
+    const ix = loadEra(era1812);
+    ix.beats.forEach((key, n) => {
+      const next = ix.beats[n + 1];
+      if (!next) return;
+      const takeoff = next.t - (next.t - key.t) * 0.46;
+      const a = key.t + 1e-6, b = takeoff - 1e-6;
+      expect(ix.dayOfT(a)).toBe(ix.dayOfT(b));
+      for (const k of ix.tracks) expect(progressAt(k, ix.dayOfT(b))).toBe(progressAt(k, ix.dayOfT(a)));
+    });
+  });
+  it('has the Grande Armée where it was on the day of a scene', () => {
+    const ix = loadEra(era1812);
+    const scene = (what: string): number => ix.beats.find((b) => b.what === what)!.t + 1e-6;
+    const place = (id: string): { lat: number; lng: number } => ix.places.find((p) => p.id === id)!.coord;
+    /* going in: at Smolensk on the days of the battle, on the field of Borodino on the day of the battle, in Moscow on 2 (14) September */
+    expect(distanceKm(headOf(ix, 'grande-armee-1-in', scene('Смоленское сражение')), place('smolensk'))).toBeLessThan(5);
+    expect(distanceKm(headOf(ix, 'grande-armee-1-in', scene('Бородинское сражение')), place('borodino'))).toBeLessThan(3);
+    expect(distanceKm(headOf(ix, 'grande-armee-1-in', scene('Оставление Москвы. Пожар')), place('moscow'))).toBeLessThan(1);
+    /* coming out: before Maloyaroslavets on 12 (24) October, at the crossing at Studyonka, over the Niemen at Kovno */
+    expect(distanceKm(headOf(ix, 'grande-armee-1-out', scene('Сражение под Малоярославцем')), place('maloyaroslavets'))).toBeLessThan(5);
+    expect(distanceKm(headOf(ix, 'grande-armee-1-out', scene('Переправа через Березину')), place('studyonka'))).toBeLessThan(2);
+    expect(distanceKm(headOf(ix, 'grande-armee-1-out', scene('Остатки армии за Неманом')), place('kovno'))).toBeLessThan(1);
+    /* and every town a ribbon is pinned to lies on the ribbon itself: the line is drawn through its towns, not past them */
+    const main = ix.tracks.find((k) => k.id === 'grande-armee-1-out')!;
+    for (const id of ['maloyaroslavets', 'mozhaisk', 'vyazma', 'smolensk', 'orsha', 'studyonka', 'vilna', 'kovno']) {
+      const c = place(id);
+      expect(Math.min(...main.points.map((v) => distanceKm(vecToLl(v), c))), id).toBeLessThan(4);
+    }
+  });
+  it('moves every line forwards only', () => {
+    const ix = loadEra(era1812);
+    for (const k of ix.tracks) {
+      expect(k.keys.length).toBeGreaterThanOrEqual(2);
+      k.keys.forEach((key, i) => { if (i) { expect(key.day).toBeGreaterThanOrEqual(k.keys[i - 1]!.day); expect(key.along).toBeGreaterThanOrEqual(k.keys[i - 1]!.along); } });
+      let last = -1;
+      for (let i = 0; i <= 200; i++) { const p = progressAt(k, ix.dayOfT(i / 200)); expect(p).toBeGreaterThanOrEqual(last - 1e-9); last = p; }
+    }
+  });
+  it('refuses a misspelt field and a date that does not agree with itself', () => {
+    const broken = JSON.parse(JSON.stringify(era1812));
+    broken.chapters[2].dateDisplay = '26 августа (8 сентября) 1812 г.';
+    expect(checkEra(broken).errors.join(' ')).toMatch(/расходится с датой/);
+    const typo = JSON.parse(JSON.stringify(era1812));
+    typo.chapters[0].titel = 'Неман';
+    expect(checkEra(typo).errors.length).toBeGreaterThan(0);
+  });
+});

@@ -1,0 +1,299 @@
+{
+  "id": "berezina",
+  "order": 7,
+  "title": "Березина",
+  "subtitle": "Переправа и изгнание неприятеля",
+  "dateDisplay": "14–16 (26–28) ноября 1812 г.",
+  "timelineStart": 0.725,
+  "timelineEnd": 1.0,
+  "mood": "frost-blizzard",
+  "sensorySummary": {
+    "weather": "По Березине идёт лёд; ночью снег. На 16 (28) ноября у Минара −25 °C.",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#9EB8D6",
+      "#7FA6C9",
+      "#C83E2B"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 54.56,
+      "lng": 31.43
+    },
+    "distance": 520,
+    "pitch": 64.0,
+    "bearing": 262,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0,
+      "caption": "Мороз: у Смоленска 14 ноября, по Минару, −26 °C. Кутузов ведёт армию параллельной дорогой южнее; 3–6 (15–18) ноября под Красным отрезан корпус Нея.",
+      "what": "Параллельное преследование",
+      "where": {
+        "name": "Красный",
+        "coord": {
+          "lat": 54.56,
+          "lng": 31.43
+        }
+      },
+      "date": {
+        "start": "1812-11-17",
+        "precision": "day",
+        "time": "11:00"
+      },
+      "durationSec": 14,
+      "bibliographyIds": [
+        "bre-1812",
+        "subhasta-war1812",
+        "minard-1869"
+      ]
+    },
+    {
+      "timeOffset": 0.2,
+      "caption": "14 (26) ноября у Студёнки понтонёры по пояс в воде наводят мосты через Березину. По реке идёт лёд.",
+      "what": "Переправа через Березину",
+      "where": {
+        "name": "Студёнка",
+        "coord": {
+          "lat": 54.3264,
+          "lng": 28.3547
+        }
+      },
+      "date": {
+        "start": "1812-11-26",
+        "precision": "day",
+        "time": "09:00"
+      },
+      "durationSec": 14,
+      "bibliographyIds": [
+        "bre-1812",
+        "subhasta-war1812",
+        "subhasta-day1812"
+      ],
+      "camera": {
+        "target": {
+          "lat": 54.45,
+          "lng": 29.6
+        },
+        "distance": 1150,
+        "pitch": 58.0,
+        "bearing": 268,
+        "transitionMs": 3500
+      }
+    },
+    {
+      "timeOffset": 0.4,
+      "caption": "16 (28) ноября русские войска атакуют на обоих берегах. Утром 17 (29) ноября мосты сожжены; на восточном берегу остаются тысячи отставших.",
+      "what": "Бой на обоих берегах",
+      "where": {
+        "name": "Студёнка",
+        "coord": {
+          "lat": 54.3264,
+          "lng": 28.3547
+        }
+      },
+      "date": {
+        "start": "1812-11-28",
+        "precision": "day",
+        "time": "10:00"
+      },
+      "durationSec": 14,
+      "bibliographyIds": [
+        "bre-1812",
+        "subhasta-war1812"
+      ],
+      "camera": {
+        "target": {
+          "lat": 54.3264,
+          "lng": 28.3547
+        },
+        "distance": 390,
+        "pitch": 65.5,
+        "bearing": 250,
+        "transitionMs": 3500
+      }
+    },
+    {
+      "timeOffset": 0.62,
+      "caption": "В декабре остатки Великой армии уходят за Неман. Из 422 000 вошедших Минар насчитал 10 000 вернувшихся.",
+      "what": "Остатки армии за Неманом",
+      "where": {
+        "name": "Ковно",
+        "coord": {
+          "lat": 54.8985,
+          "lng": 23.9036
+        },
+        "modernName": "Каунас"
+      },
+      "date": {
+        "start": "1812-12-14",
+        "precision": "day",
+        "time": "13:00"
+      },
+      "durationSec": 14,
+      "bibliographyIds": [
+        "bre-1812",
+        "subhasta-war1812",
+        "minard-1869"
+      ],
+      "camera": {
+        "target": {
+          "lat": 54.6,
+          "lng": 25.6
+        },
+        "distance": 950,
+        "pitch": 60.0,
+        "bearing": 276,
+        "transitionMs": 3500
+      }
+    },
+    {
+      "timeOffset": 0.82,
+      "caption": "25 декабря 1812 года (6 января 1813 года) манифест Александра I объявляет: неприятель изгнан из пределов России.",
+      "what": "Манифест об окончании войны",
+      "where": {
+        "name": "Петербург",
+        "coord": {
+          "lat": 59.94,
+          "lng": 30.31
+        },
+        "modernName": "Санкт-Петербург"
+      },
+      "date": {
+        "start": "1813-01-06",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 14,
+      "bibliographyIds": [
+        "manifest-1812-12-25",
+        "subhasta-war1812"
+      ],
+      "camera": {
+        "target": {
+          "lat": 55.0,
+          "lng": 31.0
+        },
+        "distance": 2700,
+        "pitch": 49.0,
+        "bearing": 0,
+        "transitionMs": 3500
+      }
+    }
+  ],
+  "primarySources": [],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "14–16 (26–28) ноября 1812 г. — переправа через Березину",
+      "25 декабря 1812 г. (6 января 1813 г.) — манифест об окончании Отечественной войны"
+    ],
+    "keyFigures": [
+      "М. И. Кутузов",
+      "П. В. Чичагов",
+      "П. Х. Витгенштейн",
+      "Александр I"
+    ],
+    "terms": [
+      "параллельное преследование",
+      "манифест 25 декабря 1812 г."
+    ],
+    "examTakeaway": "Катастрофа остатков Великой армии на Березине. Изгнание неприятеля из России. Манифест Александра I об окончании Отечественной войны.",
+    "textbookRefs": [
+      {
+        "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
+        "grade": 8,
+        "verified": false
+      }
+    ]
+  },
+  "quizzes": [],
+  "date": {
+    "start": "1812-11-26",
+    "precision": "day",
+    "end": "1812-11-28"
+  },
+  "place": {
+    "name": "Студёнка",
+    "coord": {
+      "lat": 54.3264,
+      "lng": 28.3547
+    }
+  },
+  "places": [
+    {
+      "id": "krasny",
+      "name": "Красный",
+      "coord": {
+        "lat": 54.56,
+        "lng": 31.43
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "orsha",
+      "name": "Орша",
+      "coord": {
+        "lat": 54.51,
+        "lng": 30.42
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "studyonka",
+      "name": "Студёнка",
+      "coord": {
+        "lat": 54.3264,
+        "lng": 28.3547
+      },
+      "kind": "village",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "borisov",
+      "name": "Борисов",
+      "coord": {
+        "lat": 54.22778,
+        "lng": 28.50472
+      },
+      "kind": "city",
+      "rank": 3
+    },
+    {
+      "id": "molodechno",
+      "name": "Молодечно",
+      "coord": {
+        "lat": 54.31,
+        "lng": 26.85
+      },
+      "kind": "city",
+      "rank": 3
+    },
+    {
+      "id": "smorgon",
+      "name": "Сморгонь",
+      "coord": {
+        "lat": 54.48,
+        "lng": 26.4
+      },
+      "kind": "city",
+      "rank": 3
+    },
+    {
+      "id": "r-berezina",
+      "name": "Березина",
+      "coord": {
+        "lat": 53.75,
+        "lng": 28.95
+      },
+      "kind": "river",
+      "rank": 2
+    }
+  ]
+}

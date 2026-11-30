@@ -1,0 +1,197 @@
+{
+  "id": "smolensk",
+  "order": 2,
+  "title": "Смоленск",
+  "subtitle": "Соединение армий и сражение за город",
+  "dateDisplay": "4–6 (16–18) августа 1812 г.",
+  "timelineStart": 0.109,
+  "timelineEnd": 0.218,
+  "mood": "heat-smoke",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#CFA06C",
+      "#C83E2B"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 54.7,
+      "lng": 29.3
+    },
+    "distance": 1250,
+    "pitch": 57.5,
+    "bearing": 72,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0,
+      "caption": "Русские армии отходят порознь: 1-я — через Витебск, 2-я — через Бобруйск. У Смоленска они соединяются.",
+      "what": "Отход к Смоленску",
+      "where": {
+        "name": "Витебск",
+        "coord": {
+          "lat": 55.183,
+          "lng": 30.167
+        }
+      },
+      "date": {
+        "start": "1812-07-27",
+        "precision": "day",
+        "time": "13:00"
+      },
+      "durationSec": 14,
+      "bibliographyIds": [
+        "bre-1812",
+        "subhasta-war1812"
+      ]
+    },
+    {
+      "timeOffset": 0.5,
+      "caption": "4–6 (16–18) августа — сражение за Смоленск. Город горит. Армия отходит по Московской дороге.",
+      "what": "Смоленское сражение",
+      "where": {
+        "name": "Смоленск",
+        "coord": {
+          "lat": 54.7818,
+          "lng": 32.0401
+        }
+      },
+      "date": {
+        "start": "1812-08-17",
+        "precision": "day",
+        "time": "18:00"
+      },
+      "durationSec": 14,
+      "bibliographyIds": [
+        "bre-1812",
+        "subhasta-war1812"
+      ],
+      "camera": {
+        "target": {
+          "lat": 54.78,
+          "lng": 32.04
+        },
+        "distance": 430,
+        "pitch": 65.0,
+        "bearing": 96,
+        "transitionMs": 3500
+      }
+    }
+  ],
+  "primarySources": [],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "4–6 (16–18) августа 1812 г. — Смоленское сражение",
+      "8 (20) августа 1812 г. — назначение М. И. Кутузова главнокомандующим"
+    ],
+    "keyFigures": [
+      "М. Б. Барклай-де-Толли",
+      "П. И. Багратион",
+      "Н. Н. Раевский",
+      "Д. С. Дохтуров",
+      "М. И. Кутузов"
+    ],
+    "terms": [
+      "соединение армий"
+    ],
+    "examTakeaway": "Соединение 1-й и 2-й армий сорвало план Наполеона разбить их поодиночке. Оборона Смоленска. Назначение М. И. Кутузова главнокомандующим.",
+    "textbookRefs": [
+      {
+        "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
+        "grade": 8,
+        "verified": false
+      }
+    ]
+  },
+  "quizzes": [],
+  "date": {
+    "start": "1812-08-16",
+    "precision": "day",
+    "end": "1812-08-18"
+  },
+  "place": {
+    "name": "Смоленск",
+    "coord": {
+      "lat": 54.7818,
+      "lng": 32.0401
+    }
+  },
+  "places": [
+    {
+      "id": "vitebsk",
+      "name": "Витебск",
+      "coord": {
+        "lat": 55.183,
+        "lng": 30.167
+      },
+      "kind": "city",
+      "rank": 1
+    },
+    {
+      "id": "smolensk",
+      "name": "Смоленск",
+      "coord": {
+        "lat": 54.7818,
+        "lng": 32.0401
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "polotsk",
+      "name": "Полоцк",
+      "coord": {
+        "lat": 55.483,
+        "lng": 28.8
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "mogilev",
+      "name": "Могилёв",
+      "coord": {
+        "lat": 53.9,
+        "lng": 30.33
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "minsk",
+      "name": "Минск",
+      "coord": {
+        "lat": 53.9,
+        "lng": 27.57
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "r-dvina",
+      "name": "Зап. Двина",
+      "coord": {
+        "lat": 55.72,
+        "lng": 27.3
+      },
+      "kind": "river",
+      "rank": 2
+    },
+    {
+      "id": "r-dnepr",
+      "name": "Днепр",
+      "coord": {
+        "lat": 54.2,
+        "lng": 30.3
+      },
+      "kind": "river",
+      "rank": 2
+    }
+  ]
+}

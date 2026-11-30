@@ -1,22 +1,35 @@
 #!/usr/bin/env node
-/* tools/lock_site.js (v37) — the website behind a password.
+/* tools/lock_site.js (v38) — the website behind a password.
 
      SITE_PASSWORD=… node tools/lock_site.js docs
 
-   Run by .github/workflows/pages.yml on the copy of docs/ it deploys (the repository keeps the plain page). It gzips docs/index.html,
-   encrypts it with AES-256-GCM under a key derived from the password (PBKDF2-SHA-256, 600,000 rounds, a fresh 16-byte salt and 12-byte
-   IV each deploy), writes the result to docs/site.bin and replaces docs/index.html with a small gate: the reader types the password, the
-   browser derives the same key, fetches site.bin, decrypts and unpacks it (WebCrypto, DecompressionStream) and writes the page in place.
-   "Remember me" keeps the derived key (not the password) in this browser for that deploy's salt; a new deploy asks again only if the
-   password changed. Without SITE_PASSWORD the site is closed: the gate says so and site.bin is not written (fails closed).
-   What stays public: the other files beside the page (pictures, i18n/ru.json, live/*.json, kb/index.json, hist/*.json) and the
-   repository itself (github.com/Mikhail-Tik/subhasta is public, docs/index.html included). */
+   Run by .github/workflows/pages.yml on the copy of docs/ it deploys (the repository keeps the plain pages). Every page under the
+   folder is locked — docs/index.html, docs/chrono/index.html and any .html added later, without anyone having to list it. Each page
+   is gzipped, encrypted with AES-256-GCM under a key derived from the password (PBKDF2-SHA-256, 600,000 rounds, a fresh 16-byte
+   salt each deploy, shared by the pages, and a fresh 12-byte IV for each page), written beside itself as site.bin (for an index.html;
+   <name>.bin otherwise) and replaced with a small gate: the reader types the password, the browser derives the same key, fetches
+   the .bin, decrypts and unpacks it (WebCrypto, DecompressionStream) and writes the page in place. "Remember me" keeps the derived
+   key (not the password) in this browser for that deploy's salt, so one entry opens every page; a new deploy asks again only if the
+   password changed. Without SITE_PASSWORD the site is closed: every gate says so and no .bin is written (fails closed).
+   What stays public: the other files beside the pages (pictures, textures, i18n/ru.json, live/*.json, kb/index.json, hist/*.json)
+   and the repository itself (github.com/Mikhail-Tik/subhasta is public, the plain pages included). */
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const { webcrypto } = require('crypto');
 const dir = process.argv[2] || 'docs';
-const indexF = path.join(dir, 'index.html'), binF = path.join(dir, 'site.bin');
+const indexF = path.join(dir, 'index.html');
 const ROUNDS = 600000;
+/* every page under the folder, so that a page added later is closed without being listed anywhere */
+function pages(d) {
+  const out = [];
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const f = path.join(d, e.name);
+    if (e.isDirectory()) out.push(...pages(f));
+    else if (/\.html?$/i.test(e.name)) out.push(f);
+  }
+  return out.sort();
+}
+const binOf = f => path.join(path.dirname(f), /^index\.html?$/i.test(path.basename(f)) ? 'site.bin' : path.basename(f).replace(/\.html?$/i, '.bin'));
 const pw = process.env.SITE_PASSWORD || '';
 
 function gate(opts) {
@@ -45,7 +58,7 @@ ${closed ? '<p>The site is closed until its owner sets a password.</p><p>Сай�
 <button id="b" type="submit">Enter · Войти</button><p class="e" id="e" role="alert"></p></form>
 <p class="n">The page is encrypted (AES-256). It opens in your browser only with the password. · Страница зашифрована (AES-256) и открывается в браузере только с паролем.</p>
 <script>
-(function(){var BIN='site.bin?v=${opts.ver}',SALT='${opts.salt}',ROUNDS=${ROUNDS},KEY='subhasta.sitekey';
+(function(){var BIN='${opts.bin}?v=${opts.ver}',SALT='${opts.salt}',ROUNDS=${ROUNDS},KEY='subhasta.sitekey';
 var $=function(i){return document.getElementById(i);};var te=new TextEncoder();
 function hex(h){var a=new Uint8Array(h.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a;}
 function b64(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s);}function unb64(s){var t=atob(s),a=new Uint8Array(t.length);for(var i=0;i<t.length;i++)a[i]=t.charCodeAt(i);return a;}
@@ -64,24 +77,29 @@ $('f').addEventListener('submit',function(ev){ev.preventDefault();var pw=$('p').
 
 (async () => {
   if (!fs.existsSync(indexF)) { console.error(`no ${indexF}`); process.exit(1); }
+  const all = pages(dir);
   if (!pw) {
-    fs.writeFileSync(indexF, gate({ closed: true }));
-    if (fs.existsSync(binF)) fs.unlinkSync(binF);
-    console.log('SITE_PASSWORD is not set: the site is closed (the gate says so). Set the repository secret SITE_PASSWORD and run the workflow again.');
+    for (const f of all) {
+      fs.writeFileSync(f, gate({ closed: true }));
+      if (fs.existsSync(binOf(f))) fs.unlinkSync(binOf(f));
+    }
+    console.log(`SITE_PASSWORD is not set: the site is closed (${all.length} page${all.length === 1 ? '' : 's'}; every gate says so). Set the repository secret SITE_PASSWORD and run the workflow again.`);
     return;
   }
   const subtle = webcrypto.subtle;
-  const html = fs.readFileSync(indexF);
-  const gz = zlib.gzipSync(html, { level: 9 });
-  const salt = webcrypto.getRandomValues(new Uint8Array(16)), iv = webcrypto.getRandomValues(new Uint8Array(12));
+  const salt = webcrypto.getRandomValues(new Uint8Array(16));
   const base = await subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
   const raw = new Uint8Array(await subtle.deriveBits({ name: 'PBKDF2', salt, iterations: ROUNDS, hash: 'SHA-256' }, base, 256));
   const key = await subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt']);
-  const ct = new Uint8Array(await subtle.encrypt({ name: 'AES-GCM', iv }, key, gz));
-  const out = Buffer.concat([Buffer.from('SBH1'), Buffer.from(salt), Buffer.from(iv), Buffer.from(ct)]);
-  fs.writeFileSync(binF, out);
   const hexs = Buffer.from(salt).toString('hex');
-  fs.writeFileSync(indexF, gate({ salt: hexs, ver: hexs.slice(0, 10) }));
+  for (const f of all) {
+    const html = fs.readFileSync(f);
+    const iv = webcrypto.getRandomValues(new Uint8Array(12));           // never the same IV twice under one key
+    const ct = new Uint8Array(await subtle.encrypt({ name: 'AES-GCM', iv }, key, zlib.gzipSync(html, { level: 9 })));
+    const out = Buffer.concat([Buffer.from('SBH1'), Buffer.from(salt), Buffer.from(iv), Buffer.from(ct)]);
+    fs.writeFileSync(binOf(f), out);
+    fs.writeFileSync(f, gate({ salt: hexs, ver: hexs.slice(0, 10), bin: path.basename(binOf(f)) }));
+    console.log(`locked: ${path.relative(dir, f)} — ${html.length >> 10} KB page → ${out.length >> 10} KB encrypted (${ROUNDS} PBKDF2 rounds)`);
+  }
   if (pw.length < 10) console.log('note: the password is short (under 10 characters); a longer one resists guessing far better');
-  console.log(`locked: ${html.length >> 10} KB page → ${out.length >> 10} KB encrypted (${ROUNDS} PBKDF2 rounds)`);
 })().catch(e => { console.error(e); process.exit(1); });

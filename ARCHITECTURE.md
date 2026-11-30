@@ -882,7 +882,8 @@ the globe. Stories `war-and-peace-1812` and `home-front-1812` from `data/researc
 
 ## 29. v37: the time machine and the lock (27–30 November 2026)
 
-**The lock.** `tools/lock_site.js`, run by `.github/workflows/pages.yml` on the copy of `docs/` it deploys (the repository keeps the plain
+**The lock.** (Since v38 it covers every `.html` under `docs/` — the atlas and `docs/chrono/index.html` — with one salt and key per
+deploy and a fresh IV for each page, so one entry opens them all; see §30.) `tools/lock_site.js`, run by `.github/workflows/pages.yml` on the copy of `docs/` it deploys (the repository keeps the plain
 page): the page is gzipped and encrypted with AES-256-GCM under a key derived from the password (PBKDF2-SHA-256, 600,000 rounds, a fresh
 16-byte salt and 12-byte IV each deploy); `docs/site.bin` is `SBH1` + salt + IV + ciphertext, and `docs/index.html` becomes a small gate
 (WebCrypto, DecompressionStream) that writes the page in place. "Remember" keeps the derived key, not the password, for that deploy's salt
@@ -907,3 +908,45 @@ collar, cuffs, trousers, headwear, plume, metal; eight kinds of headwear); `fldW
 **Thin places, flagged in the data.** Most unit positions are read from battle maps; twelve units have two positions only; sunrise and
 sunset are computed; allied uniforms are few and the Russian Guard has none of its own; picture candidates on thirteen rows; ten Moscow
 witnesses without a quotation; one voice quoted in Russian.
+
+## 30. v38: ChronoGlobe, Phase 1 — the core of time and the globe (30 November 2026)
+
+A second product in the same repository, under `chrono/` only (Vite 8, strict TypeScript 7, Three.js 0.187; `chrono/README.md` has the
+commands). Its constitution is `CLAUDE.md`; its six review commands are in `.claude/commands/`. Nothing of the atlas is imported by it
+and nothing of it by the atlas: they share `data/research/`, the relief pictures in `docs/img/relief/` and the site's lock.
+
+**One number.** The film is a pure function of `t` in 0–1: `sampleFrame(era, t)` (`chrono/src/core/frame.ts`) returns the camera, the
+date, the sun, the air, every line's progress and the titles. `Clock` (`core/clock.ts`) only moves `t` (playing, a damped spring under
+the hand, an arc for a jump). A scene is held for 54 % of its span and the flight to the next takes 46 %; the calendar and the light
+stand still in a hold and run in a flight.
+
+**Date and place.** A line's timetable is kept in days (`Track.keys` in `core/era.ts`), not in places on the timeline, so a line moves
+with the calendar and stands still with it: the date on the screen always finds an army's head where the army was that day. A date on
+a point of a path is the day the head leaves it; where an army came days before it left, the day it came stands on a point just short
+of the node. A strength's place on a line is given by the package as a share of the path along its straight legs and carried onto the
+drawn line (a centripetal Catmull–Rom spline through every point of the path), exactly where it stands on a point of the path. The
+number on the screen is never interpolated: it is the figure of the last point the head has passed. Tests in `chrono/tests/era.test.ts`
+hold all of this (Smolensk, Borodino, Moscow, Maloyaroslavets, Studyonka, Kovno on their days; no line moving in a hold).
+
+**The era package.** `chrono/src/types/chronoglobe.ts` (schema 1.0) and JSON under `chrono/src/data/eras/1812/`; `checkEra`
+(`core/validate.ts`, zod) is the full check, run by the tests. `tools/gen_era_1812.py` writes `vectors.generated.json` from Minard's
+tables (`data/research/v38/minard/`) and the research record of v36: the numbers are Minard's, untouched; his geography is a scheme, so
+a node he drew at a town is put on that town and a node between two towns keeps its place between them (`PIN`, `NEAR` and the note
+above them; `data/research/v38/README.md` says what this does not settle).
+
+**The globe.** `chrono/src/globe/`: the earth is baked once into a styled texture (relief and ink, the close tiles of the theatre) and
+lit per frame by the sun of the date and hour; ribbons whose width is the count (rounded ends, a pool of light at the head of a ribbon
+that carries a count, plain lines dashed with an arrowhead); rivers as constant-width lines; DOM labels with collision avoidance whose
+set depends only on the frame; a camera pose solved so the limb stays in the frame. `Stage` owns the renderer and disposes of it.
+
+**The page.** `npm run pack` folds the build into one page twice: `docs/chrono/index.html` for the website (relief from
+`../img/relief/`) and `chrono/dist-artifact/` (the page in the artifact's content form and the four relief files beside it) for the
+preview artifact of the phase. Fonts are inside the page; nothing is requested from outside. `npm run check` = types, tests, the
+package check, the build and `tools/measure.mjs` (draw calls ≤ 120, titles over the globe ≤ 15 %, page ≤ 2.5 MB, no outside
+request, no page error; the frame time is printed but only true on a real device).
+
+**The lock, wider.** `tools/lock_site.js` now walks `docs/` and locks every `.html` it finds (one salt and key a deploy, an IV a page;
+`site.bin` beside each `index.html`), so the film is closed with the atlas and a page added later is closed without being listed.
+Checked end to end on a copy with a throwaway password: a wrong password is refused, the right one opens the atlas, and the remembered
+key opens the film without a second prompt.
+

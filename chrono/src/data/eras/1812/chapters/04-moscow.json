@@ -1,0 +1,136 @@
+{
+  "id": "moscow",
+  "order": 4,
+  "title": "Фили. Москва",
+  "subtitle": "Военный совет и оставление Москвы",
+  "dateDisplay": "1–2 (13–14) сентября 1812 г.",
+  "timelineStart": 0.39,
+  "timelineEnd": 0.507,
+  "mood": "fire-ash",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#B5633C",
+      "#C83E2B"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 55.7445,
+      "lng": 37.4856
+    },
+    "distance": 390,
+    "pitch": 65.5,
+    "bearing": 72,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0,
+      "caption": "1 (13) сентября, Фили. Военный совет: Кутузов приказывает оставить Москву, чтобы сохранить армию.",
+      "what": "Военный совет в Филях",
+      "where": {
+        "name": "Фили",
+        "coord": {
+          "lat": 55.7445,
+          "lng": 37.4856
+        }
+      },
+      "date": {
+        "start": "1812-09-13",
+        "precision": "hour",
+        "time": "16:00"
+      },
+      "durationSec": 16,
+      "bibliographyIds": [
+        "bre-1812",
+        "subhasta-war1812"
+      ]
+    },
+    {
+      "timeOffset": 0.52,
+      "caption": "2 (14) сентября армия уходит через Москву. Вечером в городе начинаются пожары; к 6 (18) сентября сгорает около трёх четвертей Москвы.",
+      "what": "Оставление Москвы. Пожар",
+      "where": {
+        "name": "Москва",
+        "coord": {
+          "lat": 55.752,
+          "lng": 37.6175
+        }
+      },
+      "date": {
+        "start": "1812-09-14",
+        "precision": "day",
+        "time": "21:00"
+      },
+      "durationSec": 14,
+      "bibliographyIds": [
+        "bre-1812",
+        "subhasta-war1812"
+      ],
+      "camera": {
+        "target": {
+          "lat": 55.752,
+          "lng": 37.6175
+        },
+        "distance": 350,
+        "pitch": 66.0,
+        "bearing": 105,
+        "transitionMs": 3500
+      }
+    }
+  ],
+  "primarySources": [],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "1 (13) сентября 1812 г. — военный совет в Филях",
+      "2 (14) сентября 1812 г. — оставление Москвы"
+    ],
+    "keyFigures": [
+      "М. И. Кутузов",
+      "Александр I",
+      "Ф. В. Ростопчин"
+    ],
+    "terms": [
+      "военный совет в Филях",
+      "московский пожар"
+    ],
+    "examTakeaway": "Решение М. И. Кутузова оставить Москву ради сохранения армии. Пожар Москвы. Отказ Александра I от переговоров о мире.",
+    "textbookRefs": [
+      {
+        "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
+        "grade": 8,
+        "verified": false
+      }
+    ]
+  },
+  "quizzes": [],
+  "date": {
+    "start": "1812-09-13",
+    "precision": "day",
+    "end": "1812-09-14"
+  },
+  "place": {
+    "name": "Фили",
+    "coord": {
+      "lat": 55.7445,
+      "lng": 37.4856
+    }
+  },
+  "places": [
+    {
+      "id": "fili",
+      "name": "Фили",
+      "coord": {
+        "lat": 55.7445,
+        "lng": 37.4856
+      },
+      "kind": "village",
+      "rank": 2,
+      "emphasis": true
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "tarutino",
+  "order": 5,
+  "title": "Тарутино",
+  "subtitle": "Марш-манёвр и народная война",
+  "dateDisplay": "сентябрь — октябрь 1812 г.",
+  "timelineStart": 0.507,
+  "timelineEnd": 0.616,
+  "mood": "autumn-maneuver",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#C4A66A",
+      "#D4AF37"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 55.42,
+      "lng": 37.3
+    },
+    "distance": 420,
+    "pitch": 65.0,
+    "bearing": 205,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0,
+      "caption": "Армия сворачивает с Рязанской дороги на Калужскую и встаёт лагерем у Тарутина. Наполеон из Москвы предлагает переговоры — ответа нет.",
+      "what": "Тарутинский лагерь",
+      "where": {
+        "name": "Тарутино",
+        "coord": {
+          "lat": 55.1636,
+          "lng": 36.9686
+        }
+      },
+      "date": {
+        "start": "1812-10-05",
+        "precision": "month",
+        "time": "11:00"
+      },
+      "durationSec": 14,
+      "bibliographyIds": [
+        "bre-1812",
+        "subhasta-war1812"
+      ]
+    },
+    {
+      "timeOffset": 0.5,
+      "caption": "6 (18) октября под Тарутином разбит авангард Мюрата. На следующий день Наполеон выходит из Москвы.",
+      "what": "Тарутинский бой",
+      "where": {
+        "name": "Тарутино",
+        "coord": {
+          "lat": 55.1636,
+          "lng": 36.9686
+        }
+      },
+      "date": {
+        "start": "1812-10-18",
+        "precision": "day",
+        "time": "07:00"
+      },
+      "durationSec": 14,
+      "bibliographyIds": [
+        "bre-1812",
+        "subhasta-war1812"
+      ],
+      "camera": {
+        "target": {
+          "lat": 55.1636,
+          "lng": 36.9686
+        },
+        "distance": 390,
+        "pitch": 65.5,
+        "bearing": 250,
+        "transitionMs": 3500
+      }
+    }
+  ],
+  "primarySources": [],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "6 (18) октября 1812 г. — Тарутинский бой"
+    ],
+    "keyFigures": [
+      "М. И. Кутузов",
+      "Д. В. Давыдов",
+      "А. Н. Сеславин",
+      "А. С. Фигнер",
+      "Василиса Кожина",
+      "Герасим Курин"
+    ],
+    "terms": [
+      "Тарутинский манёвр",
+      "партизанское движение",
+      "народное ополчение"
+    ],
+    "examTakeaway": "Тарутинский марш-манёвр закрыл дороги на Калугу и Тулу и дал армии время для пополнения. Армейские партизанские отряды и крестьянские отряды. Разгром авангарда Мюрата под Тарутином.",
+    "textbookRefs": [
+      {
+        "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
+        "grade": 8,
+        "verified": false
+      }
+    ]
+  },
+  "quizzes": [],
+  "date": {
+    "start": "1812-09-14",
+    "precision": "month",
+    "end": "1812-10-18"
+  },
+  "place": {
+    "name": "Тарутино",
+    "coord": {
+      "lat": 55.1636,
+      "lng": 36.9686
+    }
+  },
+  "places": [
+    {
+      "id": "tarutino",
+      "name": "Тарутино",
+      "coord": {
+        "lat": 55.1636,
+        "lng": 36.9686
+      },
+      "kind": "village",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "kaluga",
+      "name": "Калуга",
+      "coord": {
+        "lat": 54.51,
+        "lng": 36.26
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "tula",
+      "name": "Тула",
+      "coord": {
+        "lat": 54.19,
+        "lng": 37.62
+      },
+      "kind": "city",
+      "rank": 3
+    },
+    {
+      "id": "podolsk",
+      "name": "Подольск",
+      "coord": {
+        "lat": 55.43,
+        "lng": 37.55
+      },
+      "kind": "city",
+      "rank": 3
+    }
+  ]
+}

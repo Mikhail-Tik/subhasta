@@ -1,0 +1,135 @@
+{
+  "id": "maloyaroslavets",
+  "order": 6,
+  "title": "Малоярославец",
+  "subtitle": "Путь на юг закрыт",
+  "dateDisplay": "12 (24) октября 1812 г.",
+  "timelineStart": 0.616,
+  "timelineEnd": 0.725,
+  "mood": "autumn-sleet",
+  "sensorySummary": {
+    "weather": "0 °C по Минару; накануне, по Сегюру, проливной дождь.",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#8E98A6",
+      "#D4AF37"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 55.0167,
+      "lng": 36.4667
+    },
+    "distance": 390,
+    "pitch": 65.5,
+    "bearing": 225,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0,
+      "caption": "12 (24) октября, Малоярославец. Город не меньше восьми раз переходит из рук в руки.",
+      "what": "Сражение под Малоярославцем",
+      "where": {
+        "name": "Малоярославец",
+        "coord": {
+          "lat": 55.0167,
+          "lng": 36.4667
+        }
+      },
+      "date": {
+        "start": "1812-10-24",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 14,
+      "bibliographyIds": [
+        "bre-1812",
+        "subhasta-war1812",
+        "subhasta-day1812"
+      ]
+    },
+    {
+      "timeOffset": 0.5,
+      "caption": "Дорога на Калугу закрыта. Наполеон поворачивает на Можайск — на Смоленскую дорогу, по которой пришёл.",
+      "what": "Поворот на Смоленскую дорогу",
+      "where": {
+        "name": "Смоленская дорога",
+        "coord": {
+          "lat": 55.21,
+          "lng": 34.29
+        }
+      },
+      "date": {
+        "start": "1812-10-26",
+        "precision": "month",
+        "time": "15:00"
+      },
+      "durationSec": 14,
+      "bibliographyIds": [
+        "bre-1812",
+        "subhasta-war1812"
+      ],
+      "camera": {
+        "target": {
+          "lat": 55.0,
+          "lng": 34.6
+        },
+        "distance": 1050,
+        "pitch": 59.0,
+        "bearing": 268,
+        "transitionMs": 3500
+      }
+    }
+  ],
+  "primarySources": [],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "12 (24) октября 1812 г. — сражение под Малоярославцем"
+    ],
+    "keyFigures": [
+      "М. И. Кутузов",
+      "Д. С. Дохтуров",
+      "Н. Н. Раевский"
+    ],
+    "terms": [
+      "Старая Смоленская дорога",
+      "параллельное преследование"
+    ],
+    "examTakeaway": "Сражение под Малоярославцем закрыло Наполеону путь в южные губернии и заставило отступать по разорённой Смоленской дороге.",
+    "textbookRefs": [
+      {
+        "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
+        "grade": 8,
+        "verified": false
+      }
+    ]
+  },
+  "quizzes": [],
+  "date": {
+    "start": "1812-10-24",
+    "precision": "day"
+  },
+  "place": {
+    "name": "Малоярославец",
+    "coord": {
+      "lat": 55.0167,
+      "lng": 36.4667
+    }
+  },
+  "places": [
+    {
+      "id": "maloyaroslavets",
+      "name": "Малоярославец",
+      "coord": {
+        "lat": 55.0167,
+        "lng": 36.4667
+      },
+      "kind": "city",
+      "rank": 2,
+      "emphasis": true
+    }
+  ]
+}

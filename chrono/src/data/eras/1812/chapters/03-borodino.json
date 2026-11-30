@@ -1,0 +1,225 @@
+{
+  "id": "borodino",
+  "order": 3,
+  "title": "Бородино",
+  "subtitle": "Генеральное сражение",
+  "dateDisplay": "26 августа (7 сентября) 1812 г.",
+  "timelineStart": 0.218,
+  "timelineEnd": 0.39,
+  "mood": "heat-smoke",
+  "sensorySummary": {
+    "weather": "Утром туман над Колочей; восход около 5:18 по местному времени.",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#CFA06C",
+      "#D4AF37",
+      "#C83E2B"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 55.0,
+      "lng": 30.6
+    },
+    "distance": 1500,
+    "pitch": 55.5,
+    "bearing": 62,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0,
+      "caption": "8 (20) августа главнокомандующим назначен М. И. Кутузов; 17 (29) августа он прибывает к армии. Отход к Москве продолжается.",
+      "what": "Кутузов — главнокомандующий",
+      "where": {
+        "name": "Смоленская дорога",
+        "coord": {
+          "lat": 55.21,
+          "lng": 34.29
+        }
+      },
+      "date": {
+        "start": "1812-08-29",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 14,
+      "bibliographyIds": [
+        "bre-1812",
+        "subhasta-war1812"
+      ]
+    },
+    {
+      "timeOffset": 0.34,
+      "caption": "26 августа (7 сентября). На рассвете начинается Бородинское сражение — в 124 километрах от Москвы.",
+      "what": "Бородинское сражение",
+      "where": {
+        "name": "Бородино",
+        "coord": {
+          "lat": 55.5258,
+          "lng": 35.8211
+        }
+      },
+      "date": {
+        "start": "1812-09-07",
+        "precision": "day",
+        "time": "05:30"
+      },
+      "durationSec": 16,
+      "bibliographyIds": [
+        "bre-1812",
+        "subhasta-war1812",
+        "subhasta-day1812"
+      ],
+      "camera": {
+        "target": {
+          "lat": 55.5258,
+          "lng": 35.8211
+        },
+        "distance": 460,
+        "pitch": 64.5,
+        "bearing": 80,
+        "transitionMs": 3500
+      }
+    },
+    {
+      "timeOffset": 0.68,
+      "caption": "К вечеру обе армии остаются на поле. Ночью Кутузов отводит войска. По счёту Минара, из 127 100 человек главных сил у Наполеона осталось 100 000.",
+      "what": "Бородинское сражение",
+      "where": {
+        "name": "Бородино",
+        "coord": {
+          "lat": 55.5258,
+          "lng": 35.8211
+        }
+      },
+      "date": {
+        "start": "1812-09-07",
+        "precision": "day",
+        "time": "17:30"
+      },
+      "durationSec": 14,
+      "bibliographyIds": [
+        "bre-1812",
+        "subhasta-war1812",
+        "minard-1869"
+      ],
+      "camera": {
+        "target": {
+          "lat": 55.53,
+          "lng": 35.9
+        },
+        "distance": 430,
+        "pitch": 65.0,
+        "bearing": 60,
+        "transitionMs": 3500
+      }
+    }
+  ],
+  "primarySources": [],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "24 августа (5 сентября) 1812 г. — бой за Шевардинский редут",
+      "26 августа (7 сентября) 1812 г. — Бородинское сражение"
+    ],
+    "keyFigures": [
+      "М. И. Кутузов",
+      "П. И. Багратион",
+      "М. Б. Барклай-де-Толли",
+      "Н. Н. Раевский",
+      "М. И. Платов",
+      "Ф. П. Уваров"
+    ],
+    "terms": [
+      "Багратионовы флеши",
+      "батарея Раевского",
+      "Шевардинский редут"
+    ],
+    "examTakeaway": "Нравственная и политическая победа русской армии: план Наполеона разгромить её в генеральном сражении сорван.",
+    "textbookRefs": [
+      {
+        "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
+        "grade": 8,
+        "verified": false
+      }
+    ]
+  },
+  "quizzes": [],
+  "date": {
+    "start": "1812-09-07",
+    "precision": "day"
+  },
+  "place": {
+    "name": "Бородино",
+    "coord": {
+      "lat": 55.5258,
+      "lng": 35.8211
+    }
+  },
+  "places": [
+    {
+      "id": "dorogobuzh",
+      "name": "Дорогобуж",
+      "coord": {
+        "lat": 54.9167,
+        "lng": 33.3
+      },
+      "kind": "city",
+      "rank": 3
+    },
+    {
+      "id": "vyazma",
+      "name": "Вязьма",
+      "coord": {
+        "lat": 55.21,
+        "lng": 34.29
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "gzhatsk",
+      "name": "Гжатск",
+      "coord": {
+        "lat": 55.55,
+        "lng": 35.0
+      },
+      "kind": "city",
+      "rank": 3,
+      "modernName": "Гагарин"
+    },
+    {
+      "id": "borodino",
+      "name": "Бородино",
+      "coord": {
+        "lat": 55.5258,
+        "lng": 35.8211
+      },
+      "kind": "field",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "mozhaisk",
+      "name": "Можайск",
+      "coord": {
+        "lat": 55.5,
+        "lng": 36.03
+      },
+      "kind": "city",
+      "rank": 3
+    },
+    {
+      "id": "moscow",
+      "name": "Москва",
+      "coord": {
+        "lat": 55.752,
+        "lng": 37.6175
+      },
+      "kind": "city",
+      "rank": 1
+    }
+  ]
+}

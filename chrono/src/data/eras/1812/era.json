@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "1.0",
+  "eraId": "war-1812",
+  "title": "Отечественная война 1812 года",
+  "curriculumStandard": "ФГОС ООО / СОО, Историко-культурный стандарт РФ",
+  "globalTimelineRange": {
+    "startDate": "1812-06-24",
+    "endDate": "1813-01-06"
+  },
+  "locale": "ru",
+  "factions": [
+    {
+      "id": "russia",
+      "label": "Русская армия",
+      "role": "home",
+      "color": "gold"
+    },
+    {
+      "id": "coalition",
+      "label": "Великая армия",
+      "role": "enemy",
+      "color": "vermilion"
+    },
+    {
+      "id": "partisans",
+      "label": "Партизаны",
+      "role": "irregular",
+      "color": "gold"
+    }
+  ],
+  "quizLabels": {
+    "commander-choice": "Ставка главнокомандующего"
+  },
+  "moods": [
+    {
+      "id": "dawn-invasion",
+      "label": "Тревожный рассвет",
+      "air": {
+        "haze": "#C79060",
+        "rim": "#FFB86B",
+        "exposure": 1.0
+      },
+      "ground": {
+        "tint": "#8E8468",
+        "snow": 0,
+        "saturation": 1.0
+      },
+      "particles": {
+        "smoke": 0,
+        "embers": 0,
+        "snowfall": 0,
+        "rain": 0,
+        "dust": 0.1,
+        "windBearing": 250,
+        "windForce": 0.15
+      },
+      "audio": {
+        "wind": 0.3,
+        "river": 0.5
+      }
+    },
+    {
+      "id": "heat-smoke",
+      "label": "Зной и пороховой дым",
+      "air": {
+        "haze": "#CFA06C",
+        "rim": "#FFC78A",
+        "exposure": 1.08
+      },
+      "ground": {
+        "tint": "#96895F",
+        "snow": 0,
+        "saturation": 1.05
+      },
+      "particles": {
+        "smoke": 0.7,
+        "embers": 0,
+        "snowfall": 0,
+        "rain": 0,
+        "dust": 0.5,
+        "windBearing": 200,
+        "windForce": 0.2
+      },
+      "audio": {
+        "wind": 0.2,
+        "cannonade": 0.8
+      }
+    },
+    {
+      "id": "fire-ash",
+      "label": "Зарево и пепел",
+      "air": {
+        "haze": "#B5633C",
+        "rim": "#FF8A4A",
+        "exposure": 0.92
+      },
+      "ground": {
+        "tint": "#7C6450",
+        "snow": 0,
+        "saturation": 0.9
+      },
+      "particles": {
+        "smoke": 0.8,
+        "embers": 0.9,
+        "snowfall": 0,
+        "rain": 0,
+        "dust": 0,
+        "windBearing": 290,
+        "windForce": 0.6
+      },
+      "audio": {
+        "wind": 0.5,
+        "fire": 0.9
+      }
+    },
+    {
+      "id": "autumn-maneuver",
+      "label": "Золотая осень",
+      "air": {
+        "haze": "#C4A66A",
+        "rim": "#F2CF8A",
+        "exposure": 1.0
+      },
+      "ground": {
+        "tint": "#98885A",
+        "snow": 0,
+        "saturation": 1.1
+      },
+      "particles": {
+        "smoke": 0.15,
+        "embers": 0,
+        "snowfall": 0,
+        "rain": 0,
+        "dust": 0,
+        "windBearing": 230,
+        "windForce": 0.2
+      },
+      "audio": {
+        "wind": 0.3,
+        "forest": 0.5,
+        "camp": 0.6
+      }
+    },
+    {
+      "id": "autumn-sleet",
+      "label": "Октябрь: дождь со снегом",
+      "air": {
+        "haze": "#8E98A6",
+        "rim": "#B8C6D8",
+        "exposure": 0.9
+      },
+      "ground": {
+        "tint": "#77786C",
+        "snow": 0.06,
+        "saturation": 0.8
+      },
+      "particles": {
+        "smoke": 0,
+        "embers": 0,
+        "snowfall": 0.2,
+        "rain": 0.6,
+        "dust": 0,
+        "windBearing": 300,
+        "windForce": 0.5
+      },
+      "audio": {
+        "wind": 0.6
+      }
+    },
+    {
+      "id": "frost-blizzard",
+      "label": "Мороз и метель",
+      "air": {
+        "haze": "#9EB8D6",
+        "rim": "#9EC7FF",
+        "exposure": 0.98
+      },
+      "ground": {
+        "tint": "#A9B6C6",
+        "snow": 0.82,
+        "saturation": 0.6
+      },
+      "particles": {
+        "smoke": 0,
+        "embers": 0,
+        "snowfall": 0.9,
+        "rain": 0,
+        "dust": 0,
+        "windBearing": 300,
+        "windForce": 0.8
+      },
+      "audio": {
+        "wind": 0.8,
+        "blizzard": 0.9
+      }
+    }
+  ]
+}

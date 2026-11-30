@@ -1,0 +1,89 @@
+/* core/clock.ts — the one clock.
+
+   It holds a single number, t from 0 to 1, and three ways of moving it: playing at the film's own pace, a hand on the timeline
+   (the shown moment follows the hand on a damped spring, so nothing ever snaps), and a flight to a chosen scene (the camera takes
+   its own arc there while the map runs through the time between). Everything else is read from sampleFrame(era, t). */
+import { type EraIndex } from './era';
+import { type Frame, type Pose, flyPose, keyAt, sampleFrame } from './frame';
+import { clamp, lerp, smoother } from './math';
+
+interface Flight { t0: number; t1: number; from: Pose; elapsed: number; seconds: number }
+
+export class Clock {
+  t = 0;
+  playing = false;
+  private target = 0;
+  private flight: Flight | null = null;
+  private settle: { from: Pose; w: number } | null = null;
+  private last: Frame;
+
+  constructor(private readonly ix: EraIndex, start = 0) {
+    this.t = this.target = clamp(start);
+    this.last = sampleFrame(ix, this.t);
+  }
+
+  get frame(): Frame { return this.last; }
+  get busy(): boolean { return this.playing || this.flight !== null || this.settle !== null || Math.abs(this.target - this.t) > 1e-6; }
+
+  play(): void { if (this.t >= 1) { this.t = this.target = 0; } this.flight = null; this.playing = true; }
+  pause(): void { this.playing = false; }
+  toggle(): void { if (this.playing) this.pause(); else this.play(); }
+
+  /** A hand on the timeline. */
+  scrubTo(t: number): void {
+    if (this.flight) { this.settle = { from: this.last.pose, w: 0 }; this.flight = null; }
+    this.playing = false;
+    this.target = clamp(t);
+  }
+  /** A flight to a moment: a chapter chosen, a step to the next scene. */
+  flyTo(t: number): void {
+    const t1 = clamp(t);
+    if (Math.abs(t1 - this.t) < 1e-6) return;
+    this.playing = false;
+    this.settle = null;
+    this.flight = { t0: this.t, t1, from: this.last.pose, elapsed: 0, seconds: clamp(1.1 + 5.2 * Math.abs(t1 - this.t), 1.1, 3.6) };
+    this.target = t1;
+  }
+  /** To the scene before or after the one on the screen. */
+  step(dir: 1 | -1): void {
+    const b = this.ix.beats, i = keyAt(this.ix, this.target + 1e-9);
+    const here = b[i]!.t;
+    const j = dir > 0 ? Math.min(b.length - 1, i + 1) : this.target - here > 0.004 ? i : Math.max(0, i - 1);
+    this.flyTo(b[j]!.t);
+  }
+
+  /** Seconds of the film for one unit of the timeline at this moment. */
+  private pace(t: number): number {
+    const b = this.ix.beats, i = keyAt(this.ix, t), a = b[i]!, end = b[i + 1]?.t ?? 1;
+    return a.seconds / Math.max(1e-6, end - a.t);
+  }
+
+  update(dt: number): Frame {
+    const step = Math.min(0.1, Math.max(0, dt));
+    if (this.flight) {
+      const f = this.flight;
+      f.elapsed += step;
+      const e = smoother(f.elapsed / f.seconds);
+      this.t = lerp(f.t0, f.t1, e);
+      const frame = sampleFrame(this.ix, this.t);
+      this.last = { ...frame, pose: flyPose(f.from, sampleFrame(this.ix, f.t1).pose, e) };
+      if (f.elapsed >= f.seconds) { this.t = f.t1; this.flight = null; this.last = sampleFrame(this.ix, this.t); }
+      return this.last;
+    }
+    if (this.playing) {
+      this.target = clamp(this.target + step / this.pace(this.target));
+      this.t = this.target;
+      if (this.t >= 1) this.playing = false;
+    } else {
+      this.t += (this.target - this.t) * (1 - Math.exp(-step / 0.085));
+      if (Math.abs(this.target - this.t) < 2e-5) this.t = this.target;
+    }
+    let frame = sampleFrame(this.ix, this.t);
+    if (this.settle) {
+      this.settle.w += step / 0.45;
+      if (this.settle.w >= 1) this.settle = null;
+      else frame = { ...frame, pose: flyPose(this.settle.from, frame.pose, smoother(this.settle.w)) };
+    }
+    return (this.last = frame);
+  }
+}

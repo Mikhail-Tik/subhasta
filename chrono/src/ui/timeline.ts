@@ -1,0 +1,106 @@
+/* ui/timeline.ts — the one control: a line of time with the chapters as its spans.
+   A hand on it scrubs; a tap flies there; the arrows step from scene to scene; the space bar plays. */
+import type { EraIndex } from '../core/era';
+import type { Frame } from '../core/frame';
+import { roman } from './format';
+
+export interface TimelineActions { scrub(t: number): void; fly(t: number): void; step(dir: 1 | -1): void; toggle(): void; touched(): void }
+
+export class Timeline {
+  private readonly track = document.createElement('div');
+  private readonly done = document.createElement('i');
+  private readonly head = document.createElement('i');
+  private readonly play = document.createElement('button');
+  private readonly now = document.createElement('div');
+  private readonly spans: HTMLElement[] = [];
+  private chapter = -1; private playing: boolean | null = null; private lastT = -1;
+
+  constructor(host: HTMLElement, private readonly ix: EraIndex, private readonly act: TimelineActions) {
+    this.play.type = 'button'; this.play.className = 'cg-play'; this.play.append(document.createElement('i'));
+    this.play.addEventListener('click', () => { act.touched(); act.toggle(); });
+
+    this.track.className = 'cg-track'; this.track.tabIndex = 0;
+    this.track.setAttribute('role', 'slider'); this.track.setAttribute('aria-label', 'Линия времени');
+    this.track.setAttribute('aria-valuemin', '0'); this.track.setAttribute('aria-valuemax', '100');
+    const line = document.createElement('div'); line.className = 'cg-line';
+    this.done.className = 'cg-done'; this.head.className = 'cg-head';
+    line.append(this.done);
+    for (const b of ix.beats) { const tick = document.createElement('i'); tick.className = b.beatInChapter ? 'cg-tick' : 'cg-tick cg-tick-ch'; tick.style.left = `${(b.t * 100).toFixed(3)}%`; line.append(tick); }
+    const end = document.createElement('i'); end.className = 'cg-tick cg-tick-ch'; end.style.left = '100%'; line.append(end);
+    line.append(this.head);
+    const names = document.createElement('div'); names.className = 'cg-spans';
+    ix.chapters.forEach((c) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'cg-span'; b.style.flex = `${(c.timelineEnd - c.timelineStart).toFixed(4)} 1 0`;
+      const name = document.createElement('b'); name.textContent = c.title;
+      const date = document.createElement('small'); date.textContent = c.dateDisplay.replace(/\s*\d{4}\s*г\.$/, '');
+      b.append(name, date);
+      b.addEventListener('pointerdown', (e) => e.stopPropagation());
+      b.addEventListener('click', () => { act.touched(); act.fly(c.timelineStart); });
+      names.append(b); this.spans.push(b);
+    });
+    this.track.append(line, names);
+    this.now.className = 'cg-now';
+    host.append(this.play, this.track, this.now);
+    this.bind(line);
+  }
+
+  private bind(line: HTMLElement): void {
+    const at = (e: PointerEvent): number => { const r = line.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); };
+    let down: { x: number; time: number; moved: boolean } | null = null;
+    this.track.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      this.track.setPointerCapture(e.pointerId);
+      down = { x: e.clientX, time: performance.now(), moved: false };
+      this.track.classList.add('cg-held');
+      this.act.touched();
+    });
+    this.track.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      if (Math.abs(e.clientX - down.x) > 3) down.moved = true;
+      if (down.moved) this.act.scrub(at(e));
+    });
+    const up = (e: PointerEvent): void => {
+      if (!down) return;
+      const tap = !down.moved && performance.now() - down.time < 400;
+      down = null; this.track.classList.remove('cg-held');
+      if (tap) this.act.fly(at(e));
+    };
+    this.track.addEventListener('pointerup', up);
+    this.track.addEventListener('pointercancel', () => { down = null; this.track.classList.remove('cg-held'); });
+    const keys = (e: KeyboardEvent): void => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (tag === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') this.act.step(1);
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') this.act.step(-1);
+      else if (e.key === 'Home') this.act.fly(0);
+      else if (e.key === 'End') this.act.fly(1);
+      else if (e.key === ' ' || e.key === 'k' || e.key === 'л') this.act.toggle();
+      else return;
+      e.preventDefault(); this.act.touched();
+    };
+    addEventListener('keydown', keys);
+  }
+
+  update(frame: Frame, playing: boolean): void {
+    if (frame.t !== this.lastT) {
+      this.lastT = frame.t;
+      const pct = `${(frame.t * 100).toFixed(3)}%`;
+      this.done.style.width = pct; this.head.style.left = pct;
+      this.track.setAttribute('aria-valuenow', (frame.t * 100).toFixed(1));
+    }
+    if (frame.chapterIndex !== this.chapter) {
+      this.chapter = frame.chapterIndex;
+      this.spans.forEach((s, i) => { s.classList.toggle('cg-past', i < this.chapter); s.classList.toggle('cg-here', i === this.chapter); });
+      const c = this.ix.chapters[this.chapter]!;
+      this.now.textContent = `${roman(c.order)} · ${c.title}`;
+      this.track.setAttribute('aria-valuetext', `Глава ${c.order}. ${c.title}. ${c.dateDisplay}`);
+    }
+    if (playing !== this.playing) {
+      this.playing = playing;
+      this.play.classList.toggle('cg-playing', playing);
+      this.play.setAttribute('aria-label', playing ? 'Пауза' : 'Пуск');
+    }
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "id": "neman",
+  "order": 1,
+  "title": "Неман",
+  "subtitle": "Вторжение Великой армии",
+  "dateDisplay": "12 (24) июня 1812 г.",
+  "timelineStart": 0,
+  "timelineEnd": 0.109,
+  "mood": "dawn-invasion",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#C79060",
+      "#C83E2B"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 54.95,
+      "lng": 24.9
+    },
+    "distance": 820,
+    "pitch": 61.0,
+    "bearing": 78,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0,
+      "caption": "12 (24) июня 1812 года Великая армия переходит Неман у Ковно. По счёту Минара, в поход идут 422 000 человек.",
+      "what": "Переправа через Неман",
+      "where": {
+        "name": "Ковно",
+        "coord": {
+          "lat": 54.8985,
+          "lng": 23.9036
+        },
+        "modernName": "Каунас"
+      },
+      "date": {
+        "start": "1812-06-24",
+        "precision": "day",
+        "time": "05:00"
+      },
+      "durationSec": 14,
+      "bibliographyIds": [
+        "bre-1812",
+        "subhasta-war1812",
+        "minard-1869"
+      ]
+    },
+    {
+      "timeOffset": 0.5,
+      "caption": "Через четыре дня Наполеон в Вильне. Русские армии разделены и отходят вглубь страны, уклоняясь от сражения на границе.",
+      "what": "Отход русских армий",
+      "where": {
+        "name": "Вильна",
+        "coord": {
+          "lat": 54.687,
+          "lng": 25.28
+        },
+        "modernName": "Вильнюс"
+      },
+      "date": {
+        "start": "1812-06-28",
+        "precision": "day",
+        "time": "14:00"
+      },
+      "durationSec": 14,
+      "bibliographyIds": [
+        "bre-1812",
+        "subhasta-war1812"
+      ],
+      "camera": {
+        "target": {
+          "lat": 54.75,
+          "lng": 26.0
+        },
+        "distance": 760,
+        "pitch": 61.5,
+        "bearing": 85,
+        "transitionMs": 3500
+      }
+    }
+  ],
+  "primarySources": [],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "12 (24) июня 1812 г. — начало Отечественной войны"
+    ],
+    "keyFigures": [
+      "Наполеон I",
+      "Александр I",
+      "М. Б. Барклай-де-Толли",
+      "П. И. Багратион",
+      "А. П. Тормасов"
+    ],
+    "terms": [
+      "Великая армия",
+      "«двунадесять языков»"
+    ],
+    "examTakeaway": "Вторжение Великой армии в Россию. Русские армии разделены (1-я — М. Б. Барклая-де-Толли, 2-я — П. И. Багратиона, 3-я — А. П. Тормасова) и отступают, уклоняясь от генерального сражения на границе.",
+    "textbookRefs": [
+      {
+        "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
+        "grade": 8,
+        "verified": false
+      }
+    ]
+  },
+  "quizzes": [],
+  "date": {
+    "start": "1812-06-24",
+    "precision": "day"
+  },
+  "place": {
+    "name": "Ковно",
+    "coord": {
+      "lat": 54.8985,
+      "lng": 23.9036
+    },
+    "modernName": "Каунас"
+  },
+  "places": [
+    {
+      "id": "kovno",
+      "name": "Ковно",
+      "coord": {
+        "lat": 54.8985,
+        "lng": 23.9036
+      },
+      "kind": "city",
+      "rank": 1,
+      "modernName": "Каунас",
+      "emphasis": true
+    },
+    {
+      "id": "vilna",
+      "name": "Вильна",
+      "coord": {
+        "lat": 54.687,
+        "lng": 25.28
+      },
+      "kind": "city",
+      "rank": 1,
+      "modernName": "Вильнюс"
+    },
+    {
+      "id": "riga",
+      "name": "Рига",
+      "coord": {
+        "lat": 56.95,
+        "lng": 24.11
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "peterburg",
+      "name": "Петербург",
+      "coord": {
+        "lat": 59.94,
+        "lng": 30.31
+      },
+      "kind": "city",
+      "rank": 1,
+      "modernName": "Санкт-Петербург"
+    },
+    {
+      "id": "warsaw",
+      "name": "Варшава",
+      "coord": {
+        "lat": 52.23,
+        "lng": 21.01
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "r-neman",
+      "name": "Неман",
+      "coord": {
+        "lat": 54.3,
+        "lng": 24.05
+      },
+      "kind": "river",
+      "rank": 2
+    }
+  ]
+}

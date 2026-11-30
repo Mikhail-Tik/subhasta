@@ -1,0 +1,123 @@
+/* tools/measure.mjs — what the page weighs and what a frame costs.
+
+     node tools/measure.mjs            serves ../docs itself and opens chrono/index.html there (run `npm run pack` first)
+     node tools/measure.mjs <url>      measures a page that is already being served
+
+   Walks the film in 40 steps and reports the heaviest frame by draw calls and triangles, the room the titles take on the screen
+   at their largest, and the page's weight. The titles are measured twice: by what covers the globe (every visible line of text,
+   and the whole strip of the timeline) — that figure has the budget — and by the boxes of their blocks, for the record. The budgets are the constitution's (CLAUDE.md, sections 3 and 10): a failing budget
+   exits with 1. The frame time is printed too, but it is only true on real hardware: here the browser draws in software.
+   Without a browser the weight is still checked and the other rows say that they were not measured. */
+import { createServer } from 'node:http';
+import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { dirname, extname, join, normalize, sep } from 'node:path';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const docs = join(here, '..', '..', 'docs');
+const pageFile = join(docs, 'chrono', 'index.html');
+const BUDGET = { calls: 120, pageKb: 2500, titlesShare: 0.15 };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
+
+function serve(root) {
+  return new Promise((resolve) => {
+    const server = createServer((req, res) => {
+      const rel = normalize(decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname)).replace(/^[/\\]+/, '');
+      let file = join(root, rel);
+      if (file !== root && !file.startsWith(root + sep)) { res.writeHead(403).end(); return; }
+      if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
+      if (!existsSync(file)) { res.writeHead(404).end(); return; }
+      res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
+      createReadStream(file).pipe(res);
+    });
+    server.listen(0, '127.0.0.1', () => resolve(server));
+  });
+}
+
+/* the browser that is at hand: Playwright's own, or a Chrome on the machine (CHROME_PATH names one) */
+async function launch() {
+  let chromium;
+  try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { return null; }
+  const args = ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--no-sandbox'];
+  const paths = [process.env.CHROME_PATH, '/opt/google/chrome/chrome', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].filter((p) => p && existsSync(p));
+  for (const options of [{}, ...paths.map((executablePath) => ({ executablePath }))]) {
+    try { return await chromium.launch({ ...options, args }); } catch { /* the next one */ }
+  }
+  return null;
+}
+
+if (!existsSync(pageFile)) { console.error('no docs/chrono/index.html: run `npm run pack` first'); process.exit(1); }
+const pageKb = statSync(pageFile).size / 1024;
+const rows = [['page', `${pageKb.toFixed(0)} KB`, `≤ ${BUDGET.pageKb} KB`, pageKb <= BUDGET.pageKb]];
+
+const browser = await launch();
+if (!browser) {
+  rows.push(['draw calls, titles, requests, errors', 'not measured', 'no browser here', true]);
+} else {
+  const server = process.argv[2] ? null : await serve(docs);
+  const url = process.argv[2] ?? `http://127.0.0.1:${server.address().port}/chrono/index.html`;
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+  page.setDefaultTimeout(240000);
+  const errors = [], outside = [];
+  page.on('pageerror', (e) => errors.push(String(e).slice(0, 300)));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 300)); });
+  page.on('request', (r) => { if (!r.url().startsWith(new URL(url).origin) && !/^(data|blob):/.test(r.url())) outside.push(r.url()); });
+  page.on('response', (r) => { if (r.status() >= 400) errors.push(`HTTP ${r.status()} ${r.url()}`); });
+  await page.goto(url, { waitUntil: 'load' });
+  await page.waitForFunction(() => document.querySelector('.cg-ready'));
+  await page.waitForTimeout(1500);
+  const result = await page.evaluate(async () => {
+    const c = window.__chrono;
+    const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    let calls = 0, triangles = 0, heaviest = 0, titles = 0, widest = 0, blocks = 0;
+    const screen = innerWidth * innerHeight;
+    const shown = (node) => { let o = 1; for (let el = node; el && el !== document.body; el = el.parentElement) { if (el.hidden) return false; o *= Number(getComputedStyle(el).opacity); } return o > 0.05; };
+    const range = document.createRange();
+    /* every visible line of text under a block, each counted once */
+    const ink = (root) => {
+      let area = 0;
+      const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        if (!n.nodeValue.trim() || !shown(n.parentElement)) continue;
+        range.selectNodeContents(n);
+        for (const r of range.getClientRects()) area += r.width * r.height;
+      }
+      return area;
+    };
+    const box = (el) => { if (!el || !shown(el)) return 0; const r = el.getBoundingClientRect(); return r.width * r.height; };
+    const times = [];
+    for (let i = 0; i <= 40; i++) {
+      c.seek(i / 40);
+      const t0 = performance.now();
+      await frame();
+      times.push((performance.now() - t0) / 2);
+      const s = c.stage.stats;
+      if (s.calls > calls) { calls = s.calls; heaviest = i / 40; }
+      triangles = Math.max(triangles, s.triangles);
+      let area = box(document.querySelector('.cg-tl'));
+      for (const el of document.querySelectorAll('.cg-title, .cg-top, .cg-film, .cg-hint')) area += ink(el);
+      if (area / screen > titles) { titles = area / screen; widest = i / 40; }
+      let sum = 0;
+      for (const el of document.querySelectorAll('.cg-title .cg-kick, .cg-h1, .cg-sub, .cg-cap, .cg-air, .cg-triad, .cg-tl, .cg-top, .cg-hint')) sum += box(el);
+      blocks = Math.max(blocks, sum / screen);
+    }
+    times.sort((a, b) => a - b);
+    return { calls, triangles, heaviest, titles, widest, blocks, medianMs: times[times.length >> 1], scale: c.stage.stats.scale };
+  });
+  await browser.close();
+  server?.close();
+  rows.push(
+    ['draw calls, heaviest frame', `${result.calls} (t = ${result.heaviest})`, `≤ ${BUDGET.calls}`, result.calls <= BUDGET.calls],
+    ['triangles, heaviest frame', result.triangles, '—', true],
+    ['titles over the globe, at most', `${(result.titles * 100).toFixed(1)} % (t = ${result.widest})`, `≤ ${BUDGET.titlesShare * 100} %`, result.titles <= BUDGET.titlesShare],
+    ['the same by the boxes of the blocks', `${(result.blocks * 100).toFixed(1)} %`, 'for the record', true],
+    ['requests outside the page', outside.length, '0', outside.length === 0],
+    ['page errors', errors.length, '0', errors.length === 0],
+    ['frame, median (software rendering here)', `${result.medianMs.toFixed(1)} ms`, 'measure on the device', true],
+  );
+  if (errors.length) console.log(errors.join('\n'));
+  if (outside.length) console.log(outside.slice(0, 5).join('\n'));
+}
+for (const [name, value, budget, ok] of rows) console.log(`${ok ? 'ok  ' : 'FAIL'}  ${String(name).padEnd(42)} ${String(value).padEnd(22)} ${budget}`);
+process.exit(rows.every((r) => r[3]) ? 0 : 1);

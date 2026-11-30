@@ -1,0 +1,32 @@
+{
+  "name": "chrono",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "ChronoGlobe (working name): a film of history on a 3D globe, driven by one clock. A sub-project of the Subhasta repository.",
+  "scripts": {
+    "dev": "vite",
+    "geo": "node tools/build-geo.mjs",
+    "fonts": "node tools/build-fonts.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:era": "vitest run tests/era.test.ts",
+    "build": "vite build",
+    "pack": "vite build && node tools/pack.mjs",
+    "measure": "node tools/measure.mjs",
+    "check": "tsc --noEmit && vitest run && npm run pack && node tools/measure.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "5.3.0",
+    "@fontsource-variable/manrope": "5.3.0",
+    "@fontsource/cormorant-garamond": "5.3.0",
+    "@types/three": "0.187.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.0",
+    "zod": "4.6.7"
+  }
+}

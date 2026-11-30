@@ -1,0 +1,257 @@
+/* core/era.ts — an era package made ready for the clock.
+
+   The package says what happened, where and when. This file turns it into things a frame can be read from in a few lookups:
+   every scene as a key on the timeline, the calendar as a function of the timeline and back, every line on the map as a dense
+   path with its own timetable. Nothing here knows about 1812. */
+import type {
+  CameraKeyframe, ChronoChapter, Faction, HistoricalDate, HistoricalEraPackage, MoodPreset, NarrativeBeat, PaletteToken,
+  PlaceLabel, PlaceRef, Trajectory, TrajectoryStyle,
+} from '../types/chronoglobe';
+import { hoursOf, isoToJdn } from './calendar';
+import { type Vec3, EARTH_KM, angleBetween, clamp, lerp, llToVec, normalize } from './math';
+
+/** A scene on the timeline. */
+export interface BeatKey {
+  index: number;
+  t: number;                    // place on the timeline, 0–1
+  chapterIndex: number;
+  beatInChapter: number;
+  chapter: ChronoChapter;
+  beat: NarrativeBeat;
+  camera: CameraKeyframe;
+  day: number;                  // Julian day number with the hour as a fraction
+  hour: number;                 // local solar hour of the scene's light
+  precision: HistoricalDate['precision'];
+  seconds: number;              // how long the scene and the flight after it play
+  what: string;
+  where: PlaceRef;
+  moodId: string;
+}
+
+/** A line on the map, ready to draw and to time. */
+export interface Track {
+  id: string;
+  label: string;
+  style: TrajectoryStyle;
+  color: PaletteToken;
+  faction: Faction | null;
+  points: Vec3[];               // unit vectors along the smoothed path
+  along: number[];              // share of the path's length at each point, 0–1
+  lengthKm: number;
+  widthKm: number[] | null;     // by strength, where the source gives one; otherwise the style decides
+  strength: { along: number; men: number }[] | null;
+  keys: { day: number; along: number }[]; // the timetable: where the head is on which day (Julian day number, hour as a fraction)
+  next: Track | null;           // the line that carries the same body on (an advance, then its retreat)
+}
+
+export interface EraIndex {
+  pkg: HistoricalEraPackage;
+  chapters: ChronoChapter[];
+  beats: BeatKey[];
+  tracks: Track[];
+  places: PlaceLabel[];
+  placeChapter: Map<string, number>;   // the chapter that first names a place: its label waits for that chapter
+  seconds: number;              // the whole film at its own pace
+  moods: Map<string, MoodPreset>;
+  /** A moment of the calendar (Julian day number, hour as a fraction) to its place on the timeline. */
+  tOfDay(day: number): number;
+  /** The calendar at a place on the timeline: it stands still while a scene is held and runs while the camera flies. */
+  dayOfT(t: number): number;
+}
+
+/** How much of the way from one scene to the next is flight; the rest is the scene itself, held. */
+export const TRAVEL_SHARE = 0.46;
+const STEP = 0.0012;            // radians between points of a dense path: about 7.6 km
+const DEFAULT_SECONDS = 14;
+
+/** Minard's own proportion, kept: a ribbon's width in kilometres for a number of men. */
+export const widthForMen = (men: number): number => 5 + (men / 1000) * 0.15;
+const STYLE_WIDTH: Record<TrajectoryStyle, number> = {
+  'solid-advance': 9, 'flank-maneuver': 8, 'retreat-dashed': 8, 'partisan-raid': 4, 'supply-train': 4,
+  journey: 4, 'character-path': 4, expedition: 5, diffusion: 6, provenance: 4,
+};
+
+export const dayOfDate = (d: HistoricalDate): number => isoToJdn(d.start) + (hoursOf(d.time) ?? 12) / 24;
+
+function beatsOf(chapters: ChronoChapter[]): BeatKey[] {
+  const out: BeatKey[] = [];
+  chapters.forEach((chapter, chapterIndex) => {
+    const span = chapter.timelineEnd - chapter.timelineStart;
+    let camera = chapter.camera;
+    chapter.narrativeBeats.forEach((beat, beatInChapter) => {
+      camera = beat.camera ?? (beatInChapter === 0 ? chapter.camera : camera);
+      const date = beat.date ?? chapter.date;
+      out.push({
+        index: out.length, t: chapter.timelineStart + beat.timeOffset * span, chapterIndex, beatInChapter, chapter, beat, camera,
+        day: dayOfDate(date), hour: hoursOf(date.time) ?? 12, precision: date.precision, seconds: beat.durationSec ?? DEFAULT_SECONDS,
+        what: beat.what ?? chapter.title, where: beat.where ?? chapter.place, moodId: chapter.mood,
+      });
+    });
+  });
+  return out;
+}
+
+/** The calendar runs while the camera flies and stands still while a scene is held. */
+function calendar(beats: BeatKey[]): (t: number) => number {
+  return (t) => {
+    let i = 0;
+    while (i < beats.length - 1 && beats[i + 1]!.t <= t) i++;
+    const a = beats[i]!, b = beats[i + 1];
+    if (!b) return a.day;
+    const takeoff = b.t - (b.t - a.t) * TRAVEL_SHARE;
+    return t < takeoff ? a.day : lerp(a.day, b.day, clamp((t - takeoff) / (b.t - takeoff)));
+  };
+}
+/** The same function, turned round. */
+function calendarInverse(beats: BeatKey[]): (day: number) => number {
+  return (day) => {
+    if (!beats.length) return 0;
+    if (day <= beats[0]!.day) return beats[0]!.t;
+    for (let i = 0; i < beats.length - 1; i++) {
+      const a = beats[i]!, b = beats[i + 1]!;
+      if (day <= b.day) {
+        const flight = b.t - (b.t - a.t) * TRAVEL_SHARE;
+        return b.day === a.day ? flight : lerp(flight, b.t, clamp((day - a.day) / (b.day - a.day)));
+      }
+    }
+    return beats[beats.length - 1]!.t;
+  };
+}
+
+const blend = (a: Vec3, b: Vec3, wa: number, wb: number): Vec3 => [a[0] * wa + b[0] * wb, a[1] * wa + b[1] * wb, a[2] * wa + b[2] * wb];
+const knot = (a: Vec3, b: Vec3): number => Math.sqrt(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]));
+
+/** A smooth line through every point the source gives (a centripetal Catmull–Rom spline): the corners are rounded, and the line
+    still passes through each of its towns. */
+function densePath(tr: Trajectory): { points: Vec3[]; along: number[]; lengthKm: number; atWaypoint: number[]; byLegs: number[] } {
+  const way = tr.path.map((p) => llToVec(p.lat, p.lng));
+  /* the share of the path at each of its own points, measured along the straight legs between them: the measure the package
+     itself uses for a strength's place on the line */
+  const legs = [0];
+  for (let i = 1; i < way.length; i++) legs.push(legs[i - 1]! + angleBetween(way[i - 1]!, way[i]!));
+  const byLegs = legs.map((c) => c / (legs[legs.length - 1]! || 1));
+  const points: Vec3[] = [], waypointIndex: number[] = [];
+  for (let i = 0; i < way.length - 1; i++) {
+    waypointIndex.push(points.length);
+    const p1 = way[i]!, p2 = way[i + 1]!, gap = angleBetween(p1, p2);
+    if (gap < 1e-9) continue;                                // two points of the source at one place
+    /* the neighbours shape the bend; at an end of the line, and where a neighbour stands on the same place, the segment is mirrored */
+    let p0 = way[i - 1], p3 = way[i + 2];
+    if (!p0 || angleBetween(p0, p1) < 1e-9) p0 = blend(p1, p2, 2, -1);
+    if (!p3 || angleBetween(p3, p2) < 1e-9) p3 = blend(p2, p1, 2, -1);
+    const t1 = knot(p0, p1), t2 = t1 + knot(p1, p2), t3 = t2 + knot(p2, p3);
+    const n = Math.max(1, Math.ceil(gap / STEP));
+    for (let k = 0; k < n; k++) {
+      const t = t1 + (t2 - t1) * (k / n);
+      const a1 = blend(p0, p1, (t1 - t) / t1, t / t1);
+      const a2 = blend(p1, p2, (t2 - t) / (t2 - t1), (t - t1) / (t2 - t1));
+      const a3 = blend(p2, p3, (t3 - t) / (t3 - t2), (t - t2) / (t3 - t2));
+      const b1 = blend(a1, a2, (t2 - t) / t2, t / t2);
+      const b2 = blend(a2, a3, (t3 - t) / (t3 - t1), (t - t1) / (t3 - t1));
+      points.push(normalize(blend(b1, b2, (t2 - t) / (t2 - t1), (t - t1) / (t2 - t1))));
+    }
+  }
+  waypointIndex.push(points.length);
+  points.push(way[way.length - 1]!);
+  const cum = [0];
+  for (let i = 1; i < points.length; i++) cum.push(cum[i - 1]! + angleBetween(points[i - 1]!, points[i]!));
+  const total = cum[cum.length - 1]! || 1;
+  const along = cum.map((c) => c / total);
+  return { points, along, lengthKm: total * EARTH_KM, atWaypoint: waypointIndex.map((i) => along[i]!), byLegs };
+}
+
+function interpolate(pairs: { along: number; men: number }[], x: number): number {
+  if (x <= pairs[0]!.along) return pairs[0]!.men;
+  for (let i = 0; i < pairs.length - 1; i++) {
+    const a = pairs[i]!, b = pairs[i + 1]!;
+    if (x <= b.along) return b.along === a.along ? b.men : lerp(a.men, b.men, (x - a.along) / (b.along - a.along));
+  }
+  return pairs[pairs.length - 1]!.men;
+}
+
+function trackOf(tr: Trajectory, pkg: HistoricalEraPackage, dayOfT: (t: number) => number): Track {
+  const { points, along, lengthKm, atWaypoint, byLegs } = densePath(tr);
+  /* a strength's place, carried from the package's measure to the drawn line; one that stands on a point of the path stays on it */
+  const carry = (x: number): number => {
+    const on = byLegs.findIndex((v) => Math.abs(v - x) < 1e-5);
+    if (on >= 0) return atWaypoint[on]!;
+    for (let i = 0; i < byLegs.length - 1; i++) {
+      if (x <= byLegs[i + 1]!) return lerp(atWaypoint[i]!, atWaypoint[i + 1]!, (x - byLegs[i]!) / ((byLegs[i + 1]! - byLegs[i]!) || 1));
+    }
+    return 1;
+  };
+  const faction = 'faction' in tr ? pkg.factions.find((f) => f.id === tr.faction) ?? null : null;
+  const color: PaletteToken = 'faction' in tr ? faction?.color ?? 'parchment' : tr.color ?? 'parchment';
+  const strength = 'strength' in tr && tr.strength?.length ? tr.strength.map((s) => ({ along: carry(s.along), men: s.men })) : null;
+  /* The timetable is kept in days, not in places on the timeline: a line moves with the calendar and stands still with it, so the
+     date on the screen always finds the head where the army was on that date. A date on a point is the day the head sets out
+     from it (or comes to the last one): the first hour of that day. Where the direction gives a place on the timeline instead
+     (and for a line's own start and end), it is read as the calendar's day at that place. */
+  const last = tr.path.length - 1;
+  const keys: { day: number; along: number }[] = [];
+  tr.path.forEach((p, i) => {
+    const day = p.date ? isoToJdn(p.date) : p.at !== undefined ? dayOfT(p.at) : i === 0 ? dayOfT(tr.progressStart) : i === last ? dayOfT(tr.progressEnd) : null;
+    if (day !== null) keys.push({ day, along: atWaypoint[i]! });
+  });
+  return {
+    id: tr.id, label: tr.label, style: tr.style, color, faction, points, along, lengthKm,
+    widthKm: strength ? along.map((a) => widthForMen(interpolate(strength, a))) : null, strength, keys, next: null,
+  };
+}
+
+/** How far along its path a line's head is on a day of the calendar: −1 before it sets out. */
+export function progressAt(track: Track, day: number): number {
+  const k = track.keys;
+  if (!k.length || day < k[0]!.day) return -1;
+  for (let i = 0; i < k.length - 1; i++) {
+    const a = k[i]!, b = k[i + 1]!;
+    if (day <= b.day) return b.day === a.day ? b.along : lerp(a.along, b.along, (day - a.day) / (b.day - a.day));
+  }
+  return k[k.length - 1]!.along;
+}
+/** The count as the source wrote it: the figure of the last point the head has passed. A ribbon's width is smoothed between
+    Minard's points; a number on the screen never is. */
+export function menAt(track: Track, along: number): number {
+  if (!track.strength) return 0;
+  let men = track.strength[0]!.men;
+  for (const s of track.strength) { if (s.along <= along + 1e-6) men = s.men; else break; }
+  return men;
+}
+export const styleWidthKm = (style: TrajectoryStyle): number => STYLE_WIDTH[style];
+
+export function indexEra(pkg: HistoricalEraPackage): EraIndex {
+  const chapters = [...pkg.chapters].sort((a, b) => a.order - b.order);
+  const beats = beatsOf(chapters);
+  const tOfDay = calendarInverse(beats), dayOfT = calendar(beats);
+  const tracks = [...(pkg.vectors ?? []), ...chapters.flatMap((c) => c.vectors)].map((v) => trackOf(v, pkg, dayOfT));
+  /* a body's advance and its retreat are two lines; the second takes over where and when the first ends */
+  for (const a of tracks) {
+    if (!a.strength || !a.keys.length) continue;
+    const end = a.points[a.points.length - 1]!, done = a.keys[a.keys.length - 1]!.day;
+    a.next = tracks.find((b) => b !== a && b.strength && b.faction === a.faction && b.keys.length > 0 && b.keys[0]!.day >= done
+      && angleBetween(end, b.points[0]!) * EARTH_KM < 60) ?? null;
+  }
+  const placeChapter = new Map<string, number>(), places: PlaceLabel[] = [];
+  chapters.forEach((c, i) => { for (const p of c.places ?? []) if (!placeChapter.has(p.id)) { placeChapter.set(p.id, i); places.push(p); } });
+  const moods = new Map<string, MoodPreset>((pkg.moods ?? []).map((m) => [m.id, m]));
+  return { pkg, chapters, beats, tracks, places, placeChapter, seconds: beats.reduce((s, b) => s + b.seconds, 0), moods, tOfDay, dayOfT };
+}
+
+/** The strength of a side as the sources count it, at a moment: every body once, at the head of the line that carries it now. */
+export function strengthAt(ix: EraIndex, t: number, role: Faction['role'] = 'enemy'): { total: number; main: number } | null {
+  const lines = ix.tracks.filter((k) => k.strength && k.faction?.role === role);
+  if (!lines.length) return null;
+  const carried = new Set(lines.map((k) => k.next).filter(Boolean));
+  const day = ix.dayOfT(t);
+  let total = 0, main = 0, mainStart = -1;
+  for (const first of lines) {
+    if (carried.has(first)) continue;                 // not the first line of its body
+    let line = first;
+    while (line.next && day >= line.next.keys[0]!.day) line = line.next;
+    const men = menAt(line, Math.max(0, progressAt(line, day)));
+    total += men;
+    const start = first.strength![0]!.men;
+    if (start > mainStart) { mainStart = start; main = men; }
+  }
+  return { total, main };
+}

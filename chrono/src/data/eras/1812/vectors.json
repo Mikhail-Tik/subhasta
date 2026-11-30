@@ -1,0 +1,341 @@
+[
+  {
+    "id": "ru-1st-army",
+    "label": "1-я Западная армия",
+    "faction": "russia",
+    "style": "retreat-dashed",
+    "commander": "М. Б. Барклай-де-Толли",
+    "progressStart": 0,
+    "progressEnd": 1,
+    "bibliographyId": "subhasta-war1812",
+    "path": [
+      {
+        "lat": 54.687,
+        "lng": 25.28,
+        "date": "1812-06-28",
+        "place": "Вильна"
+      },
+      {
+        "lat": 55.13,
+        "lng": 26.16,
+        "place": "Свенцяны"
+      },
+      {
+        "lat": 55.79,
+        "lng": 27.94,
+        "place": "Дрисса"
+      },
+      {
+        "lat": 55.483,
+        "lng": 28.8,
+        "place": "Полоцк"
+      },
+      {
+        "lat": 55.183,
+        "lng": 30.167,
+        "date": "1812-07-27",
+        "place": "Витебск"
+      },
+      {
+        "lat": 54.7818,
+        "lng": 32.0401,
+        "date": "1812-08-16",
+        "place": "Смоленск"
+      }
+    ]
+  },
+  {
+    "id": "ru-2nd-army",
+    "label": "2-я Западная армия",
+    "faction": "russia",
+    "style": "retreat-dashed",
+    "commander": "П. И. Багратион",
+    "progressStart": 0,
+    "progressEnd": 1,
+    "bibliographyId": "subhasta-war1812",
+    "path": [
+      {
+        "lat": 53.16,
+        "lng": 24.45,
+        "at": 0.0,
+        "place": "Волковыск"
+      },
+      {
+        "lat": 53.45,
+        "lng": 26.467,
+        "date": "1812-07-09",
+        "place": "Мир"
+      },
+      {
+        "lat": 53.22,
+        "lng": 26.68,
+        "place": "Несвиж"
+      },
+      {
+        "lat": 53.14,
+        "lng": 29.22,
+        "place": "Бобруйск"
+      },
+      {
+        "lat": 53.9,
+        "lng": 30.3333,
+        "date": "1812-07-23",
+        "place": "Салтановка"
+      },
+      {
+        "lat": 54.02,
+        "lng": 31.72,
+        "place": "Мстиславль"
+      },
+      {
+        "lat": 54.7818,
+        "lng": 32.0401,
+        "date": "1812-08-16",
+        "place": "Смоленск"
+      }
+    ]
+  },
+  {
+    "id": "ru-main-retreat",
+    "label": "Соединённая армия",
+    "faction": "russia",
+    "style": "retreat-dashed",
+    "commander": "М. Б. Барклай-де-Толли; с 17 (29) августа — М. И. Кутузов",
+    "progressStart": 0,
+    "progressEnd": 1,
+    "bibliographyId": "subhasta-war1812",
+    "path": [
+      {
+        "lat": 54.7818,
+        "lng": 32.0401,
+        "date": "1812-08-18",
+        "place": "Смоленск"
+      },
+      {
+        "lat": 54.8231,
+        "lng": 32.2411,
+        "date": "1812-08-19",
+        "place": "Валутина гора"
+      },
+      {
+        "lat": 54.92,
+        "lng": 33.3,
+        "place": "Дорогобуж"
+      },
+      {
+        "lat": 55.21,
+        "lng": 34.29,
+        "place": "Вязьма"
+      },
+      {
+        "lat": 55.55,
+        "lng": 35.0,
+        "place": "Гжатск"
+      },
+      {
+        "lat": 55.5258,
+        "lng": 35.8211,
+        "date": "1812-09-05",
+        "place": "Бородино"
+      },
+      {
+        "lat": 55.5258,
+        "lng": 35.8211,
+        "date": "1812-09-08",
+        "place": "Бородино"
+      },
+      {
+        "lat": 55.5,
+        "lng": 36.03,
+        "place": "Можайск"
+      },
+      {
+        "lat": 55.7445,
+        "lng": 37.4856,
+        "date": "1812-09-13",
+        "place": "Фили"
+      },
+      {
+        "lat": 55.752,
+        "lng": 37.6175,
+        "date": "1812-09-14",
+        "place": "Москва"
+      }
+    ]
+  },
+  {
+    "id": "ru-flank-march",
+    "label": "Тарутинский марш-манёвр",
+    "faction": "russia",
+    "style": "flank-maneuver",
+    "commander": "М. И. Кутузов",
+    "progressStart": 0,
+    "progressEnd": 1,
+    "bibliographyId": "subhasta-war1812",
+    "path": [
+      {
+        "lat": 55.752,
+        "lng": 37.6175,
+        "date": "1812-09-14",
+        "place": "Москва"
+      },
+      {
+        "lat": 55.6,
+        "lng": 37.95,
+        "place": "Рязанская дорога"
+      },
+      {
+        "lat": 55.43,
+        "lng": 37.55,
+        "place": "Подольск"
+      },
+      {
+        "lat": 55.43,
+        "lng": 37.27,
+        "place": "Красная Пахра"
+      },
+      {
+        "lat": 55.1636,
+        "lng": 36.9686,
+        "at": 0.507,
+        "place": "Тарутино"
+      }
+    ]
+  },
+  {
+    "id": "ru-to-maloyaroslavets",
+    "label": "К Малоярославцу",
+    "faction": "russia",
+    "style": "solid-advance",
+    "commander": "М. И. Кутузов",
+    "progressStart": 0,
+    "progressEnd": 1,
+    "bibliographyId": "subhasta-war1812",
+    "path": [
+      {
+        "lat": 55.1636,
+        "lng": 36.9686,
+        "at": 0.59,
+        "place": "Тарутино"
+      },
+      {
+        "lat": 55.0167,
+        "lng": 36.4667,
+        "date": "1812-10-24",
+        "place": "Малоярославец"
+      }
+    ]
+  },
+  {
+    "id": "ru-pursuit",
+    "label": "Параллельное преследование",
+    "faction": "russia",
+    "style": "solid-advance",
+    "commander": "М. И. Кутузов",
+    "progressStart": 0,
+    "progressEnd": 1,
+    "bibliographyId": "subhasta-war1812",
+    "path": [
+      {
+        "lat": 55.0167,
+        "lng": 36.4667,
+        "at": 0.6705,
+        "place": "Малоярославец"
+      },
+      {
+        "lat": 54.97,
+        "lng": 35.86,
+        "place": "Медынь"
+      },
+      {
+        "lat": 55.2,
+        "lng": 34.25,
+        "date": "1812-11-03",
+        "place": "Вязьма"
+      },
+      {
+        "lat": 54.58,
+        "lng": 33.18,
+        "place": "Ельня"
+      },
+      {
+        "lat": 54.56,
+        "lng": 31.43,
+        "date": "1812-11-17",
+        "place": "Красный"
+      },
+      {
+        "lat": 54.32,
+        "lng": 30.29,
+        "at": 0.78,
+        "place": "Копыс"
+      }
+    ]
+  },
+  {
+    "id": "ru-wittgenstein",
+    "label": "Корпус Витгенштейна",
+    "faction": "russia",
+    "style": "solid-advance",
+    "commander": "П. Х. Витгенштейн",
+    "progressStart": 0,
+    "progressEnd": 1,
+    "bibliographyId": "subhasta-war1812",
+    "path": [
+      {
+        "lat": 55.483,
+        "lng": 28.8,
+        "date": "1812-10-20",
+        "place": "Полоцк"
+      },
+      {
+        "lat": 54.75,
+        "lng": 29.25,
+        "date": "1812-10-31",
+        "place": "Чашники"
+      },
+      {
+        "lat": 54.833,
+        "lng": 29.183,
+        "date": "1812-11-14",
+        "place": "Смоляны"
+      },
+      {
+        "lat": 54.345,
+        "lng": 28.43,
+        "date": "1812-11-28",
+        "place": "Студёнка"
+      }
+    ]
+  },
+  {
+    "id": "ru-chichagov",
+    "label": "Армия Чичагова",
+    "faction": "russia",
+    "style": "solid-advance",
+    "commander": "П. В. Чичагов",
+    "progressStart": 0,
+    "progressEnd": 1,
+    "bibliographyId": "subhasta-war1812",
+    "path": [
+      {
+        "lat": 53.9,
+        "lng": 27.57,
+        "at": 0.7,
+        "place": "Минск"
+      },
+      {
+        "lat": 54.22778,
+        "lng": 28.50472,
+        "date": "1812-11-21",
+        "place": "Борисов"
+      },
+      {
+        "lat": 54.3,
+        "lng": 28.3,
+        "date": "1812-11-28",
+        "place": "Березина"
+      }
+    ]
+  }
+]
