@@ -52,7 +52,7 @@ root = pathlib.Path(__file__).resolve().parent
 src = root / 'src'
 read = lambda p: p.read_text(encoding='utf-8')
 
-DATA_ORDER = ['data_houses', 'data_market', 'data_more', 'data_people', 'data_reel', 'data_under', 'data_pulse', 'data_atlas', 'data_world', 'data_flows', 'data_globe', 'data_circle', 'data_bench', 'data_movements', 'data_live', 'data_places', 'data_nav', 'data_season', 'data_net', 'data_eye', 'data_school', 'data_landmarks', 'data_regions', 'data_history', 'data_objects', 'data_russia', 'data_geo', 'data_econ']
+DATA_ORDER = ['data_houses', 'data_market', 'data_more', 'data_people', 'data_reel', 'data_under', 'data_pulse', 'data_atlas', 'data_world', 'data_flows', 'data_globe', 'data_circle', 'data_bench', 'data_movements', 'data_live', 'data_places', 'data_nav', 'data_season', 'data_net', 'data_eye', 'data_school', 'data_landmarks', 'data_regions', 'data_history', 'data_objects', 'data_russia', 'data_geo', 'data_econ', 'data_field']
 page = read(src / 'page.html')
 css = read(src / 'style.css') + '\n' + read(src / 'globe.css') + '\n' + read(src / 'circle.css') + '\n' + read(src / 'lab.css') + '\n' + read(src / 'ask.css') + '\n' + read(src / 'world.css') + '\n' + read(src / 'library.css') + '\n' + read(src / 'nav.css') + '\n' + read(src / 'polish.css')
 data = {n: read(src / f'{n}.js') for n in DATA_ORDER}
@@ -63,7 +63,7 @@ data['data_reel'] = data['data_reel'].replace('/*__IMGMETA__*/{}', imeta_js)
 nga = json.load(open(root / 'data' / 'nga_subset.json', encoding='utf-8'))
 nga_js = json.dumps(nga, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 app = read(src / 'app.js')
-for ph, f in (('/*__UNDER__*/', 'under.js'), ('/*__PULSE__*/', 'pulse.js'), ('/*__ATLAS__*/', 'atlas.js'), ('/*__CLINIC__*/', 'clinic.js'), ('/*__GLOBE__*/', 'globe.js'), ('/*__CIRCLE__*/', 'circle.js'), ('/*__LAB__*/', 'lab.js'), ('/*__LABPROV__*/', 'lab_prov.js'), ('/*__LABHANDS__*/', 'lab_hands.js'), ('/*__TODAY__*/', 'today.js'), ('/*__MOVE__*/', 'move.js'), ('/*__ASK__*/', 'ask.js'), ('/*__I18N__*/', 'i18n.js'), ('/*__RELIEF__*/', 'relief.js'), ('/*__WORLD__*/', 'world.js'), ('/*__RUSSIA__*/', 'russia.js'), ('/*__LIBRARY__*/', 'library.js'), ('/*__COMPARE__*/', 'compare.js'), ('/*__NAV__*/', 'nav.js'), ('/*__SEASON__*/', 'season.js'), ('/*__DEAL__*/', 'deal.js'), ('/*__OCEAN__*/', 'ocean.js'), ('/*__BRIEF__*/', 'brief.js'), ('/*__EYE__*/', 'eye.js'), ('/*__SCHOOL__*/', 'school.js')):
+for ph, f in (('/*__UNDER__*/', 'under.js'), ('/*__PULSE__*/', 'pulse.js'), ('/*__ATLAS__*/', 'atlas.js'), ('/*__CLINIC__*/', 'clinic.js'), ('/*__GLOBE__*/', 'globe.js'), ('/*__CIRCLE__*/', 'circle.js'), ('/*__LAB__*/', 'lab.js'), ('/*__LABPROV__*/', 'lab_prov.js'), ('/*__LABHANDS__*/', 'lab_hands.js'), ('/*__TODAY__*/', 'today.js'), ('/*__MOVE__*/', 'move.js'), ('/*__ASK__*/', 'ask.js'), ('/*__I18N__*/', 'i18n.js'), ('/*__RELIEF__*/', 'relief.js'), ('/*__WORLD__*/', 'world.js'), ('/*__RUSSIA__*/', 'russia.js'), ('/*__FIELD__*/', 'field.js'), ('/*__LIBRARY__*/', 'library.js'), ('/*__COMPARE__*/', 'compare.js'), ('/*__NAV__*/', 'nav.js'), ('/*__SEASON__*/', 'season.js'), ('/*__DEAL__*/', 'deal.js'), ('/*__OCEAN__*/', 'ocean.js'), ('/*__BRIEF__*/', 'brief.js'), ('/*__EYE__*/', 'eye.js'), ('/*__SCHOOL__*/', 'school.js')):
     assert app.count(ph) == 1, f'app.js must carry exactly one {ph}'
     app = app.replace(ph, read(src / f))
 reel = read(src / 'reel.js')

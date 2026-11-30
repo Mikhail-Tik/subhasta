@@ -829,7 +829,7 @@ function renderLexicon(){const el=$('#v-lexicon');el.innerHTML=`<div class="head
 /*__TODAY__*/
 /*__MOVE__*/
 /*__ASK__*/
-/*__I18N__*/ /*__RELIEF__*/ /*__WORLD__*/ /*__RUSSIA__*/ /*__LIBRARY__*/ /*__COMPARE__*/ /*__NAV__*/ /*__SEASON__*/ /*__DEAL__*/ /*__OCEAN__*/ /*__BRIEF__*/ /*__EYE__*/ /*__SCHOOL__*/
+/*__I18N__*/ /*__RELIEF__*/ /*__WORLD__*/ /*__RUSSIA__*/ /*__FIELD__*/ /*__LIBRARY__*/ /*__COMPARE__*/ /*__NAV__*/ /*__SEASON__*/ /*__DEAL__*/ /*__OCEAN__*/ /*__BRIEF__*/ /*__EYE__*/ /*__SCHOOL__*/
 
 /* ---------- PALETTE ---------- */
 let palIdx=[],palSel=0,palFns=[];
