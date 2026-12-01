@@ -49,7 +49,22 @@ const out = join(root, 'dist-artifact');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'tex', 'hd'), { recursive: true });
 writeFileSync(join(out, 'index.html'), `<title>${title}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n${notices}\n<style>${style}</style>\n${body('tex/')}\n`);
-const tiles = (process.env.CHRONO_TILES ?? '8_1,9_1').split(',');
+/* the close tiles of the relief the cartridges' cameras ever look at (22.5° tiles, as globe/earth.ts cuts the theatre) */
+const eras = join(root, 'src', 'data', 'eras');
+const want = new Set();
+for (const era of readdirSync(eras, { withFileTypes: true }).filter((d) => d.isDirectory())) {
+  const targets = [];
+  for (const f of readdirSync(join(eras, era.name, 'chapters')).filter((n) => n.endsWith('.json'))) {
+    const c = JSON.parse(readFileSync(join(eras, era.name, 'chapters', f), 'utf8'));
+    targets.push(c.camera.target, ...c.narrativeBeats.filter((b) => b.camera).map((b) => b.camera.target));
+  }
+  if (!targets.length) continue;
+  const lng = targets.map((p) => p.lng), lat = targets.map((p) => p.lat);
+  const c0 = Math.floor((Math.min(...lng) - 6 + 180) / 22.5), c1 = Math.floor((Math.max(...lng) + 6 + 180) / 22.5);
+  const r0 = Math.floor((90 - (Math.max(...lat) + 6)) / 22.5), r1 = Math.floor((90 - (Math.min(...lat) - 6)) / 22.5);
+  for (let c = c0; c <= Math.min(c1, c0 + 1); c++) for (let r = r0; r <= Math.min(r1, r0 + 1); r++) want.add(`${c}_${r}`);
+}
+const tiles = [...want].sort();
 const files = ['relief-4k.jpg', 'ink-4k.jpg', ...tiles.map((t) => `hd/${t}.jpg`)];
 for (const f of files) copyFileSync(join(relief, f), join(out, 'tex', f));
 const kb = (s) => `${(Buffer.byteLength(s) / 1024).toFixed(0)} KB`;

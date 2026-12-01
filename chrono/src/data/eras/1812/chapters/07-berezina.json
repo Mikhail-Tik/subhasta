@@ -46,10 +46,17 @@
         "time": "11:00"
       },
       "durationSec": 14,
-      "bibliographyIds": [
-        "bre-1812",
-        "subhasta-war1812",
-        "minard-1869"
+      "provenance": [
+        {
+          "sourceId": "bre-1812",
+          "citationDetail": "статья «Отечественная война 1812»",
+          "certainty": "U"
+        },
+        {
+          "sourceId": "minard-1869",
+          "citationDetail": "числа и шкала температур карты",
+          "certainty": "S"
+        }
       ]
     },
     {
@@ -69,11 +76,6 @@
         "time": "09:00"
       },
       "durationSec": 14,
-      "bibliographyIds": [
-        "bre-1812",
-        "subhasta-war1812",
-        "subhasta-day1812"
-      ],
       "camera": {
         "target": {
           "lat": 54.45,
@@ -83,7 +85,14 @@
         "pitch": 58.0,
         "bearing": 268,
         "transitionMs": 3500
-      }
+      },
+      "provenance": [
+        {
+          "sourceId": "bre-1812",
+          "citationDetail": "статья «Отечественная война 1812»",
+          "certainty": "U"
+        }
+      ]
     },
     {
       "timeOffset": 0.4,
@@ -102,10 +111,6 @@
         "time": "10:00"
       },
       "durationSec": 14,
-      "bibliographyIds": [
-        "bre-1812",
-        "subhasta-war1812"
-      ],
       "camera": {
         "target": {
           "lat": 54.3264,
@@ -115,7 +120,14 @@
         "pitch": 65.5,
         "bearing": 250,
         "transitionMs": 3500
-      }
+      },
+      "provenance": [
+        {
+          "sourceId": "bre-1812",
+          "citationDetail": "статья «Отечественная война 1812»",
+          "certainty": "U"
+        }
+      ]
     },
     {
       "timeOffset": 0.62,
@@ -135,11 +147,6 @@
         "time": "13:00"
       },
       "durationSec": 14,
-      "bibliographyIds": [
-        "bre-1812",
-        "subhasta-war1812",
-        "minard-1869"
-      ],
       "camera": {
         "target": {
           "lat": 54.6,
@@ -149,7 +156,19 @@
         "pitch": 60.0,
         "bearing": 276,
         "transitionMs": 3500
-      }
+      },
+      "provenance": [
+        {
+          "sourceId": "bre-1812",
+          "citationDetail": "статья «Отечественная война 1812»",
+          "certainty": "U"
+        },
+        {
+          "sourceId": "minard-1869",
+          "citationDetail": "числа и шкала температур карты",
+          "certainty": "S"
+        }
+      ]
     },
     {
       "timeOffset": 0.82,
@@ -169,10 +188,6 @@
         "time": "12:00"
       },
       "durationSec": 14,
-      "bibliographyIds": [
-        "manifest-1812-12-25",
-        "subhasta-war1812"
-      ],
       "camera": {
         "target": {
           "lat": 55.0,
@@ -182,10 +197,16 @@
         "pitch": 49.0,
         "bearing": 0,
         "transitionMs": 3500
-      }
+      },
+      "provenance": [
+        {
+          "sourceId": "manifest-1812-12-25",
+          "citationDetail": "текст манифеста",
+          "certainty": "V"
+        }
+      ]
     }
   ],
-  "primarySources": [],
   "fgosMarker": {
     "datesToMemorize": [
       "14–16 (26–28) ноября 1812 г. — переправа через Березину",
@@ -207,6 +228,13 @@
         "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
         "grade": 8,
         "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "bre-1812",
+        "citationDetail": "ждёт сверки с источником из белого списка",
+        "certainty": "U"
       }
     ]
   },

@@ -23,9 +23,20 @@ describe('the 1812 package', () => {
     expect(verdict.errors).toEqual([]);
     expect(verdict.pkg).not.toBeNull();
   });
-  it('says what is still unverified', () => {
-    console.info(`check:era — ${verdict.warnings.length} предупреждений:\n  ` + verdict.warnings.join('\n  '));
-    expect(verdict.warnings.every((w) => /учебник|отметкой U|не сверен/.test(w))).toBe(true);
+  it('says what is still open: unverified marks, gaps in the rule of three, the textbook', () => {
+    expect(verdict.warnings.every((w) => /учебник|не сверено|правило трёх свидетельств|не из белого списка|не назван активным|weatherRecord|далека от главы/.test(w))).toBe(true);
+  });
+  it('rests on no crowd-written source and names an authority for every node', () => {
+    const pkg = verdict.pkg!;
+    expect(JSON.stringify(pkg.sources)).not.toMatch(/wikipedia|википеди|wikimedia|wikisource/i);
+    expect(pkg.sources.every((s) => s.authorOrInstitution && s.title)).toBe(true);
+    expect(verdict.marks.V + verdict.marks.S + verdict.marks.U).toBeGreaterThan(40);
+  });
+  it('ships no layout proof: every voice in the grid is a real one', () => {
+    const all = JSON.stringify(era1812);
+    expect(all).not.toMatch(/"dev-|ПРОБА|Проба вёрстки/);
+    const pkg = verdict.pkg!;
+    for (const n of pkg.synchrony ?? []) expect(pkg.sources.some((s) => s.id === n.provenance.sourceId), n.id).toBe(true);
   });
   it('has seven chapters that tile the timeline', () => {
     const ix = indexEra(verdict.pkg!);

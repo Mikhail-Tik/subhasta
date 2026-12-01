@@ -101,113 +101,171 @@
    {
     "along": 0.0,
     "men": 340000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.036684,
     "men": 340000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.112844,
     "men": 340000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.152963,
     "men": 320000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.222889,
     "men": 300000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.292734,
     "men": 280000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.328497,
     "men": 240000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.364204,
     "men": 210000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.43375,
     "men": 180000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.456624,
     "men": 175000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.587835,
     "men": 175000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.593323,
     "men": 145000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.681234,
     "men": 140000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.819201,
     "men": 127100,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.872424,
     "men": 127100,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.874639,
     "men": 100000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.889064,
     "men": 100000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 1.0,
     "men": 100000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    }
   ],
-  "bibliographyId": "histdata-minard"
+  "provenance": {
+   "sourceId": "histdata-minard",
+   "citationDetail": "Minard.troops: колонна 1, наступление",
+   "certainty": "S"
+  }
  },
  {
   "id": "grande-armee-1-out",
@@ -327,125 +385,189 @@
    {
     "along": 0.0,
     "men": 100000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.016132,
     "men": 98000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.110743,
     "men": 97000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.114695,
     "men": 96000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.174943,
     "men": 87000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.289184,
     "men": 55000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.359929,
     "men": 37000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.441698,
     "men": 24000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.549871,
     "men": 20000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.629632,
     "men": 20000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.677523,
     "men": 20000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.691559,
     "men": 20000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.692139,
     "men": 28000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.748061,
     "men": 28000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.798864,
     "men": 12000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.833477,
     "men": 14000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.908981,
     "men": 8000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.96971,
     "men": 4000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.989911,
     "men": 4000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 1.0,
     "men": 4000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    }
   ],
-  "bibliographyId": "histdata-minard"
+  "provenance": {
+   "sourceId": "histdata-minard",
+   "citationDetail": "Minard.troops: колонна 1, отступление",
+   "certainty": "S"
+  }
  },
  {
   "id": "grande-armee-2-in",
@@ -486,41 +608,63 @@
    {
     "along": 0.0,
     "men": 60000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.087907,
     "men": 60000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.309406,
     "men": 60000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.649116,
     "men": 40000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.783802,
     "men": 33000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 1.0,
     "men": 33000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    }
   ],
-  "bibliographyId": "histdata-minard"
+  "provenance": {
+   "sourceId": "histdata-minard",
+   "citationDetail": "Minard.troops: колонна 2, наступление",
+   "certainty": "S"
+  }
  },
  {
   "id": "grande-armee-2-out",
@@ -558,35 +702,54 @@
    {
     "along": 0.0,
     "men": 33000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.644765,
     "men": 30000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.857982,
     "men": 30000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.935914,
     "men": 30000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 1.0,
     "men": 0,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    }
   ],
-  "bibliographyId": "histdata-minard"
+  "provenance": {
+   "sourceId": "histdata-minard",
+   "citationDetail": "Minard.troops: колонна 2, отступление",
+   "certainty": "S"
+  }
  },
  {
   "id": "grande-armee-3-in",
@@ -615,23 +778,36 @@
    {
     "along": 0.0,
     "men": 22000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.375092,
     "men": 22000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 1.0,
     "men": 6000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    }
   ],
-  "bibliographyId": "histdata-minard"
+  "provenance": {
+   "sourceId": "histdata-minard",
+   "citationDetail": "Minard.troops: колонна 3, наступление",
+   "certainty": "S"
+  }
  },
  {
   "id": "grande-armee-3-out",
@@ -660,22 +836,35 @@
    {
     "along": 0.0,
     "men": 6000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 0.937827,
     "men": 6000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    },
    {
     "along": 1.0,
     "men": 6000,
-    "bibliographyId": "minard-1869",
-    "certainty": "S"
+    "provenance": {
+     "sourceId": "minard-1869",
+     "citationDetail": "число у точки карты (по таблице Minard.troops)",
+     "certainty": "S"
+    }
    }
   ],
-  "bibliographyId": "histdata-minard"
+  "provenance": {
+   "sourceId": "histdata-minard",
+   "citationDetail": "Minard.troops: колонна 3, отступление",
+   "certainty": "S"
+  }
  }
 ]

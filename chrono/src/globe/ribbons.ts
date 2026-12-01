@@ -17,13 +17,12 @@ interface Line {
   head: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
   ember: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> | null;   // only where the source counts men
   color: THREE.Color;
-  cools: boolean;          // an enemy's retreat turns from vermilion to lazurite as the frost comes
+  cools: THREE.Color | null;   // the colour a side's retreat takes as the frost comes (the cartridge names it: Faction.frostColor)
   terminal: boolean;       // no other line takes over where this one ends: its head stays
   dashKm: number;          // 0 for a solid line
 }
 
 const KM = 1 / EARTH_RADIUS_KM;
-const LAZURITE = new THREE.Color(PALETTE.lazurite);
 const HEAD_TINT = new THREE.Color(0xfff0d0);
 
 export class Ribbons {
@@ -96,7 +95,7 @@ export class Ribbons {
 
     const end = track.points[n - 1]!, done = track.keys.length ? track.keys[track.keys.length - 1]!.day : Number.POSITIVE_INFINITY;
     const terminal = !all.some((o) => o !== track && o.faction === track.faction && o.keys.length > 0 && o.keys[0]!.day >= done - 1e-6 && angleBetween(end, o.points[0]!) * EARTH_RADIUS_KM < 60);
-    return { track, body, glow, head, ember, color, cools: track.faction?.role === 'enemy' && track.style === 'retreat-dashed', terminal, dashKm: dashed ? 46 : 0 };
+    return { track, body, glow, head, ember, color, cools: track.faction?.frostColor && track.style === 'retreat-dashed' ? new THREE.Color(PALETTE[track.faction.frostColor]) : null, terminal, dashKm: dashed ? 46 : 0 };
   }
 
   /** Draws every line up to the share of its path the frame names. `distanceKm` is the camera's, so a ribbon keeps a readable
@@ -112,7 +111,7 @@ export class Ribbons {
       line.head.visible = live && !line.track.strength && progress * line.track.lengthKm > 10;
       if (line.ember) line.ember.visible = live;
       if (!on) return;
-      const color = line.cools ? this.tmp.copy(line.color).lerp(LAZURITE, clamp(frame.air.snow * 1.05)) : line.color;
+      const color = line.cools ? this.tmp.copy(line.color).lerp(line.cools, clamp(frame.air.snow * 1.05)) : line.color;
       for (const m of [line.body, line.glow]) {
         const u = m.material.uniforms;
         u.uProgress!.value = progress; u.uScale!.value = scale; (u.uColor!.value as THREE.Color).copy(color);

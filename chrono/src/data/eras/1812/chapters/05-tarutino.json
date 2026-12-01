@@ -45,9 +45,12 @@
         "time": "11:00"
       },
       "durationSec": 14,
-      "bibliographyIds": [
-        "bre-1812",
-        "subhasta-war1812"
+      "provenance": [
+        {
+          "sourceId": "bre-1812",
+          "citationDetail": "статья «Отечественная война 1812»",
+          "certainty": "U"
+        }
       ]
     },
     {
@@ -67,10 +70,6 @@
         "time": "07:00"
       },
       "durationSec": 14,
-      "bibliographyIds": [
-        "bre-1812",
-        "subhasta-war1812"
-      ],
       "camera": {
         "target": {
           "lat": 55.1636,
@@ -80,10 +79,16 @@
         "pitch": 65.5,
         "bearing": 250,
         "transitionMs": 3500
-      }
+      },
+      "provenance": [
+        {
+          "sourceId": "bre-1812",
+          "citationDetail": "статья «Отечественная война 1812»",
+          "certainty": "U"
+        }
+      ]
     }
   ],
-  "primarySources": [],
   "fgosMarker": {
     "datesToMemorize": [
       "6 (18) октября 1812 г. — Тарутинский бой"
@@ -107,6 +112,13 @@
         "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
         "grade": 8,
         "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "bre-1812",
+        "citationDetail": "ждёт сверки с источником из белого списка",
+        "certainty": "U"
       }
     ]
   },

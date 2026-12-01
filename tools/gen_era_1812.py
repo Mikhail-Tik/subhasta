@@ -175,8 +175,9 @@ for g in (1, 2, 3):
             'style': 'solid-advance' if d == 'A' else 'retreat-dashed',
             'path': path,
             'progressStart': 0, 'progressEnd': 1,
-            'strength': [{'along': round(c / total, 6), 'men': n['men'], 'bibliographyId': 'minard-1869', 'certainty': 'S'} for c, n in zip(cum, nodes)],
-            'bibliographyId': 'histdata-minard',
+            'strength': [{'along': round(c / total, 6), 'men': n['men'],
+                          'provenance': {'sourceId': 'minard-1869', 'citationDetail': 'число у точки карты (по таблице Minard.troops)', 'certainty': 'S'}} for c, n in zip(cum, nodes)],
+            'provenance': {'sourceId': 'histdata-minard', 'citationDetail': 'Minard.troops: колонна %d, %s' % (g, 'наступление' if d == 'A' else 'отступление'), 'certainty': 'S'},
         })
 
 have = {(int(r['group']), r['direction'], float(r['long']), float(r['lat'])) for r in troops}

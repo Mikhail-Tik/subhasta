@@ -2,21 +2,30 @@
 
    A frame says where the camera is, where the sun stands, what the air is like and how far each line has come; the stage sets
    those and renders. It keeps no story of its own. The only thing it adds is the viewer's own hand: a drag turns the camera a
-   little, a pinch brings it nearer, and when the hand lets go the camera eases back to where the film has it. */
+   little, a pinch brings it nearer, a glance goes to another region of the same moment — and when the hand lets go the camera
+   eases back to where the film has it. A finger drawn up or down the picture is not the stage's: it scrolls the film. */
 import * as THREE from 'three';
 import type { EraIndex } from '../core/era';
 import type { Frame, Pose } from '../core/frame';
-import { D2R, clamp, lerp } from '../core/math';
+import { D2R, EARTH_KM, angleBetween, clamp, lerp, llToVec, slerp, smoother, vecToLl } from '../core/math';
 import { sunDirection } from '../core/sun';
 import { Air } from './air';
 import { Earth, type Theatre } from './earth';
 import { Glow } from './glow';
 import { Labels, type Box } from './labels';
 import { Linework, type RiverData } from './linework';
+import { Pins, type PinSpec } from './pins';
 import { Ribbons } from './ribbons';
 import { EARTH_RADIUS_KM, PALETTE } from './tokens';
 
-export interface StageOptions { textures: string; rivers: RiverData; labels: HTMLElement }
+export interface StageOptions {
+  textures: string; rivers: RiverData; labels: HTMLElement;
+  /** A region's pin was touched. */
+  pick(regionId: string): void;
+  /** A finger drew up or down the picture (pixels), and then let go (pixels per millisecond). */
+  swipe(dy: number): void;
+  swipeEnd(velocity: number): void;
+}
 
 export class Stage {
   readonly renderer: THREE.WebGLRenderer;
@@ -27,6 +36,7 @@ export class Stage {
   private readonly rivers: Linework;
   private readonly ribbons: Ribbons;
   private readonly labels: Labels;
+  private readonly pins: Pins;
   private readonly theatre: Theatre | null;
   private readonly places: Map<string, string>;
   private readonly glow: Glow;
@@ -36,6 +46,9 @@ export class Stage {
   private slow = 0; private fast = 0;
   /* the viewer's hand on the globe */
   private hand = { bearing: 0, pitch: 0, zoom: 1, held: false, idle: 0 };
+  /* a glance at another place of the same moment, and the room an open panel takes from the picture */
+  private look = { lat: 0, lng: 0, on: false, w: 0 };
+  private inset = { right: 0, bottom: 0, toRight: 0, toBottom: 0 };
   private readonly up = new THREE.Vector3(); private readonly north = new THREE.Vector3(); private readonly east = new THREE.Vector3();
   private readonly target = new THREE.Vector3(); private readonly head = new THREE.Vector3();
   ready = false;
@@ -46,10 +59,11 @@ export class Stage {
     this.renderer.setClearColor(PALETTE.obsidian);
     this.basePixelRatio = Math.min(devicePixelRatio || 1, this.light ? 1.75 : 2);
     this.theatre = theatreOf(ix);
-    this.air = new Air(this.basePixelRatio);
+    this.air = new Air();
     this.rivers = new Linework(opts.rivers, this.theatre);
     this.ribbons = new Ribbons(ix);
     this.labels = new Labels(opts.labels, ix.places, ix.placeChapter);
+    this.pins = new Pins(opts.labels, opts.pick);
     this.places = new Map(ix.places.map((p) => [p.name, p.id]));
     this.glow = new Glow();
     this.scene.add(this.earth.mesh, this.air.group, this.rivers.group, this.glow.sprite, this.ribbons.group);
@@ -62,7 +76,15 @@ export class Stage {
     this.ready = true;
   }
 
-  measureLabels(): void { this.labels.measure(); }
+  measureLabels(): void { this.labels.measure(); this.pins.measure(); }
+
+  /** The regions that speak in this chapter, and the one the inspector is open at. */
+  setPins(specs: PinSpec[], active: string | null): void { this.pins.set(specs, active); }
+  /** Turns the camera to another place of the same moment; the film's own line waits until the hand lets go. */
+  glance(lat: number, lng: number): void { this.look.lat = lat; this.look.lng = lng; this.look.on = true; }
+  /** An open panel covers this much of the picture: the scene moves aside so that its place stays in view. */
+  setInset(right: number, bottom: number): void { this.inset.toRight = right; this.inset.toBottom = bottom; }
+  zoomBy(deltaY: number): void { this.hand.zoom = clamp(this.hand.zoom * Math.exp(deltaY * 0.0022), 0.45, 2.2); this.hand.idle = 0; }
 
   resize(): void {
     const w = Math.max(1, this.canvas.clientWidth), h = Math.max(1, this.canvas.clientHeight);
@@ -73,7 +95,11 @@ export class Stage {
   }
 
   /** True while the viewer's hand has the camera off the film's line: the page keeps drawing until it is back. */
-  get handActive(): boolean { const h = this.hand; return h.held || Math.abs(h.bearing) > 0.02 || Math.abs(h.pitch) > 0.02 || Math.abs(h.zoom - 1) > 0.002; }
+  get handActive(): boolean {
+    const h = this.hand, i = this.inset;
+    return h.held || Math.abs(h.bearing) > 0.02 || Math.abs(h.pitch) > 0.02 || Math.abs(h.zoom - 1) > 0.002 || this.look.on !== (this.look.w > 0.999)
+      || (this.look.w > 0.001 && this.look.w < 0.999) || Math.abs(i.right - i.toRight) > 0.5 || Math.abs(i.bottom - i.toBottom) > 0.5;
+  }
 
   draw(frame: Frame, dt: number, keep: Box[]): void {
     this.easeHand(dt);
@@ -95,7 +121,8 @@ export class Stage {
     /* the name of the scene's own place is the one in gold; if the scene's place has no label, the chapter's */
     const named = this.places.get(frame.where.name) ?? '';
     const place = named || (frame.key.chapter.places?.find((p) => p.emphasis)?.id ?? '');
-    this.labels.update(this.camera, this.width, this.height, pose.distance, frame.chapterIndex, place, keep);
+    const flags = this.pins.update(this.camera, this.width, this.height, frame.titles, keep);
+    this.labels.update(this.camera, this.width, this.height, pose.distance, frame.chapterIndex, place, flags.length ? keep.concat(flags) : keep);
     this.pace(dt);
   }
 
@@ -105,9 +132,17 @@ export class Stage {
     const aspect = this.width / this.height;
     const tall = clamp((1.3 - aspect) / (1.3 - 0.45));
     const h = this.hand;
+    /* a glance: the target goes to the other place along the great circle, and the camera steps back by the length of the hop */
+    let lat = p.lat, lng = p.lng, back = 1;
+    if (this.look.w > 0.001) {
+      const from = llToVec(p.lat, p.lng), to = llToVec(this.look.lat, this.look.lng), w = smoother(this.look.w);
+      const at = vecToLl(slerp(from, to, w));
+      lat = at.lat; lng = at.lng;
+      back = 1 + 0.75 * w * clamp(angleBetween(from, to) * EARTH_KM / Math.max(300, p.distance * 1.6));
+    }
     const pose: Pose = {
-      lat: p.lat, lng: p.lng, fov: p.fov + 15 * tall,
-      distance: p.distance * (1 + 0.85 * tall) * h.zoom,
+      lat, lng, fov: p.fov + 15 * tall,
+      distance: p.distance * (1 + 0.85 * tall) * h.zoom * back,
       pitch: clamp(p.pitch + h.pitch, 4, 76), bearing: p.bearing + h.bearing,
     };
     const la = pose.lat * D2R, lo = pose.lng * D2R, c = Math.cos(la);
@@ -121,8 +156,10 @@ export class Stage {
     this.camera.up.copy(this.up);
     this.camera.lookAt(this.target);
     this.camera.fov = pose.fov; this.camera.aspect = aspect;
-    /* on a tall screen the titles sit above and the timeline below: the place of the scene goes a little above the middle */
-    if (tall > 0.05) this.camera.setViewOffset(this.width, this.height, 0, this.height * 0.07 * tall, this.width, this.height);
+    /* on a tall screen the titles sit above and the timeline below: the place of the scene goes a little above the middle;
+       an open panel moves the scene aside by half its own size */
+    const dx = this.inset.right / 2, dy = Math.max(this.height * 0.07 * tall, this.inset.bottom / 2);
+    if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) this.camera.setViewOffset(this.width, this.height, dx, dy, this.width, this.height);
     else this.camera.clearViewOffset();
     this.camera.updateProjectionMatrix(); this.camera.updateMatrixWorld();
     return pose;
@@ -132,9 +169,13 @@ export class Stage {
   private bindHand(): void {
     const el = this.canvas, touches = new Map<number, { x: number; y: number }>();
     let pinch = 0;
+    /* one finger on a touch screen: drawn up or down it scrolls the film, drawn sideways it turns the camera. The first few
+       pixels decide which. A mouse always turns the camera: it has a wheel for the film. */
+    let axis: 'none' | 'film' | 'turn' = 'none', travel = { x: 0, y: 0 }, speed = 0, stamp = 0;
     el.addEventListener('pointerdown', (e) => {
       touches.set(e.pointerId, { x: e.clientX, y: e.clientY }); el.setPointerCapture(e.pointerId);
       this.hand.held = true; pinch = 0;
+      axis = e.pointerType === 'touch' ? 'none' : 'turn'; travel = { x: 0, y: 0 }; speed = 0; stamp = e.timeStamp;
     });
     el.addEventListener('pointermove', (e) => {
       const was = touches.get(e.pointerId);
@@ -142,23 +183,42 @@ export class Stage {
       const now = { x: e.clientX, y: e.clientY };
       touches.set(e.pointerId, now);
       if (touches.size === 1) {
+        if (axis === 'none') {
+          travel.x += now.x - was.x; travel.y += now.y - was.y;
+          if (Math.hypot(travel.x, travel.y) < 9) return;
+          axis = Math.abs(travel.y) > Math.abs(travel.x) * 1.15 ? 'film' : 'turn';
+        }
+        if (axis === 'film') {
+          const dt = Math.max(1, e.timeStamp - stamp); stamp = e.timeStamp;
+          speed = lerp(speed, (now.y - was.y) / dt, 0.5);
+          this.opts.swipe(now.y - was.y);
+          return;
+        }
         this.hand.bearing = clamp(this.hand.bearing - (now.x - was.x) * 0.22, -70, 70);
         this.hand.pitch = clamp(this.hand.pitch - (now.y - was.y) * 0.14, -24, 18);
       } else if (touches.size === 2) {
+        axis = 'turn';
         const [a, b] = [...touches.values()] as [{ x: number; y: number }, { x: number; y: number }];
         const d = Math.hypot(a.x - b.x, a.y - b.y);
         if (pinch) this.hand.zoom = clamp(this.hand.zoom * (pinch / d), 0.45, 2.2);
         pinch = d;
       }
     });
-    const end = (e: PointerEvent): void => { touches.delete(e.pointerId); pinch = 0; if (!touches.size) { this.hand.held = false; this.hand.idle = 0; } };
+    const end = (e: PointerEvent): void => {
+      touches.delete(e.pointerId); pinch = 0;
+      if (touches.size) return;
+      this.hand.held = false; this.hand.idle = 0;
+      if (axis === 'film') this.opts.swipeEnd(e.timeStamp - stamp < 90 ? speed : 0);
+      axis = 'none';
+    };
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
-    el.addEventListener('wheel', (e) => { e.preventDefault(); this.hand.zoom = clamp(this.hand.zoom * Math.exp(e.deltaY * 0.0012), 0.45, 2.2); this.hand.idle = 0; }, { passive: false });
   }
-  /** Lets go of a turned or zoomed camera: after a breath it eases back to the film's line. */
-  release(): void { this.hand.idle = 9; }
+  /** Lets go of a turned or zoomed camera and of a glance: after a breath it eases back to the film's line. */
+  release(): void { this.hand.idle = 9; this.look.on = false; }
   private easeHand(dt: number): void {
-    const h = this.hand;
+    const h = this.hand, k2 = 1 - Math.exp(-dt / 0.16);
+    this.look.w = clamp(this.look.w + (this.look.on ? 1 : -1) * dt / 0.9);
+    this.inset.right = lerp(this.inset.right, this.inset.toRight, k2); this.inset.bottom = lerp(this.inset.bottom, this.inset.toBottom, k2);
     if (h.held) return;
     h.idle += dt;
     if (h.idle < 1.6) return;
@@ -179,7 +239,7 @@ export class Stage {
   }
 
   dispose(): void {
-    this.earth.dispose(); this.air.dispose(); this.rivers.dispose(); this.ribbons.dispose(); this.labels.dispose(); this.glow.dispose();
+    this.earth.dispose(); this.air.dispose(); this.rivers.dispose(); this.ribbons.dispose(); this.labels.dispose(); this.pins.dispose(); this.glow.dispose();
     this.renderer.dispose();
   }
 }

@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""tools/gen_synchrony_1812.py — the synchrony grid of the 1812 cartridge (ChronoGlobe).
+
+    python3 -I tools/gen_synchrony_1812.py
+
+Reads the checked research of v39 (data/research/v39/synchrony_1812.json: one record for every document, witness and reflection,
+with the page it was read on and the verdict of an independent second reading) and writes, into chrono/src/data/eras/1812/:
+
+    synchrony.generated.json   the nodes of the grid: time × region × lens
+    sources.generated.json     the library records those nodes point into
+    artworks.generated.json    the museum records of the prints and paintings among them
+    regions.generated.json     the regions, where each stands in each chapter, and the chapters each is active in
+
+Only a record whose second reading confirmed its words goes in; the rest stay in the research file with the reason. A region is
+active in a chapter when the grid holds at least one confirmed voice from it there — the cartridge's check then says which of the
+three kinds of evidence that region still lacks. Never edit the outputs by hand.
+"""
+import json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, 'data', 'research', 'v39', 'synchrony_1812.json')
+ERA = os.path.join(ROOT, 'chrono', 'src', 'data', 'eras', '1812')
+
+CHAPTERS = ['neman', 'smolensk', 'borodino', 'moscow', 'tarutino', 'maloyaroslavets', 'berezina']
+def P(name, lat, lng, modern=None):
+    p = {'name': name, 'coord': {'lat': lat, 'lng': lng}}
+    if modern: p['modernName'] = modern
+    return p
+# The regions of 1812 and where each stands. The army moves with the campaign; the provinces speak from where the people's war
+# and the refugees were in that chapter. Coordinates: the cartridge's own places.
+REGIONS = [
+    {'id': 'army', 'name': 'Армия', 'kind': 'front', 'place': P('Бородино', 55.5258, 35.8211),
+     'stands': {'neman': P('Вильна', 54.687, 25.28, 'Вильнюс'), 'smolensk': P('Смоленск', 54.7818, 32.0401), 'borodino': P('Бородино', 55.5258, 35.8211),
+                'moscow': P('Фили', 55.7467, 37.5131), 'tarutino': P('Тарутино', 55.1636, 36.9686), 'maloyaroslavets': P('Малоярославец', 55.0167, 36.4667),
+                'berezina': P('Студёнка', 54.3264, 28.3547)}},
+    {'id': 'petersburg', 'name': 'Петербург', 'kind': 'capital', 'place': P('Петербург', 59.94, 30.31, 'Санкт-Петербург'), 'stands': {}},
+    {'id': 'moscow', 'name': 'Москва', 'kind': 'city', 'place': P('Москва', 55.752, 37.6175), 'stands': {}},
+    {'id': 'province', 'name': 'Провинция', 'kind': 'province', 'place': P('Калуга', 54.5138, 36.2612),
+     'stands': {'smolensk': P('Смоленская губерния', 55.07, 33.25), 'moscow': P('Тамбов', 52.7213, 41.4523), 'berezina': P('Смоленская губерния', 55.07, 33.25)}},
+    {'id': 'europe', 'name': 'Европа', 'kind': 'abroad', 'place': P('Париж', 48.8566, 2.3522),
+     'stands': {'neman': P('Вилковишки', 54.6517, 23.0322, 'Вилкавишкис'), 'berezina': P('Молодечно', 54.31, 26.85)}},
+]
+FORMS = {'order', 'report', 'letter', 'diary', 'memoir', 'bulletin', 'manifesto', 'broadsheet', 'newspaper', 'record', 'poem', 'fable', 'song', 'prose',
+         'print', 'painting', 'portrait', 'medal', 'building'}
+
+def slug(s): return re.sub(r'-+', '-', re.sub(r'[^a-z0-9]+', '-', s.lower())).strip('-')
+
+if not os.path.exists(SRC): sys.exit('no %s yet' % os.path.relpath(SRC, ROOT))
+data = json.load(open(SRC, encoding='utf-8'))
+nodes, sources, artworks, skipped = [], {}, [], []
+for r in data['records']:
+    if r.get('check', {}).get('status') != 'confirmed':
+        skipped.append((r['id'], r.get('check', {}).get('status', 'unchecked'))); continue
+    s = r['source']
+    if s['id'] not in sources:
+        rec = {'id': s['id'], 'sourceType': s['source_type'], 'authorOrInstitution': s['author_or_institution'], 'title': s['title']}
+        for a, b in (('year', 'year'), ('url', 'url'), ('host', 'host'), ('note', 'note')):
+            if s.get(a): rec[b] = s[a]
+        sources[s['id']] = rec
+    assert r['chapter'] in CHAPTERS, r['id']
+    assert r['form'] in FORMS, (r['id'], r['form'])
+    d = {'start': r['date_ns'], 'precision': r.get('date_precision', 'day')}
+    if r.get('date_ns_end'): d['end'] = r['date_ns_end']
+    n = {'id': r['id'], 'chapterId': r['chapter'], 'date': d, 'regionId': r['region'], 'lens': r['lens'], 'kind': r['kind'], 'form': r['form'],
+         'headline': r['headline'], 'context': r['context']}
+    if r.get('excerpt'):
+        x = {'text': r['excerpt']['text'], 'lang': r['excerpt'].get('lang', 'ru')}
+        for k in ('speaker', 'addressee'):
+            if r['excerpt'].get(k): x[k] = r['excerpt'][k]
+        if r['excerpt'].get('translation'): x['translation'] = {'text': r['excerpt']['translation'], 'translator': r['excerpt'].get('translator', 'перевод редакции')}
+        n['excerpt'] = x
+    n['provenance'] = {'sourceId': s['id'], 'citationDetail': r['citation_detail'], 'certainty': r['flag']}
+    if r.get('place'): n['place'] = P(r['place']['name'], r['place']['lat'], r['place']['lng'], r['place'].get('modern'))
+    if r.get('later'): n['later'] = True
+    if r.get('artwork'):
+        a = r['artwork']
+        label = {'maker': a['maker'], 'title': a['title'], 'dateLabel': a['date'], 'medium': a['medium'], 'collection': a['collection']}
+        for k in ('dimensions', 'inventory', 'city'):
+            if a.get(k): label[k] = a[k]
+        artworks.append({'id': r['id'], 'kind': a.get('kind', 'print'), 'label': label, 'provenance': n['provenance']})
+        n['artworkId'] = r['id']
+    nodes.append(n)
+
+active = {r['id']: [c for c in CHAPTERS if any(n['regionId'] == r['id'] and n['chapterId'] == c for n in nodes)] for r in REGIONS}
+regions = []
+for r in REGIONS:
+    if not active[r['id']]: continue
+    out = {'id': r['id'], 'name': r['name'], 'kind': r['kind'], 'place': r['place'], 'activeIn': active[r['id']]}
+    stands = [{'chapterId': c, 'place': p} for c, p in r['stands'].items() if c in active[r['id']]]
+    if stands: out['stands'] = stands
+    regions.append(out)
+
+def save(name, value):
+    with open(os.path.join(ERA, name), 'w', encoding='utf-8') as f:
+        json.dump(value, f, ensure_ascii=False, indent=1); f.write('\n')
+nodes.sort(key=lambda n: (CHAPTERS.index(n['chapterId']), n['date']['start'], n['id']))
+save('synchrony.generated.json', nodes)
+save('sources.generated.json', sorted(sources.values(), key=lambda s: s['id']))
+save('artworks.generated.json', artworks)
+save('regions.generated.json', regions)
+print('wrote %d nodes, %d sources, %d artworks, %d regions; left out %d (%s)' % (
+    len(nodes), len(sources), len(artworks), len(regions), len(skipped), ', '.join('%s: %s' % s for s in skipped[:8]) or '—'))
+for c in CHAPTERS:
+    row = []
+    for r in regions:
+        here = [n for n in nodes if n['chapterId'] == c and n['regionId'] == r['id']]
+        row.append('%s %d/%d/%d' % (r['id'], sum(n['kind'] == 'official' for n in here), sum(n['kind'] == 'witness' for n in here), sum(n['kind'] == 'reflection' for n in here)))
+    print('  %-16s %s' % (c, ' · '.join(row)))

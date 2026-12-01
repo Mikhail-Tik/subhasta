@@ -46,9 +46,12 @@
         "time": "12:00"
       },
       "durationSec": 14,
-      "bibliographyIds": [
-        "bre-1812",
-        "subhasta-war1812"
+      "provenance": [
+        {
+          "sourceId": "bre-1812",
+          "citationDetail": "статья «Отечественная война 1812»",
+          "certainty": "U"
+        }
       ]
     },
     {
@@ -68,11 +71,6 @@
         "time": "05:30"
       },
       "durationSec": 16,
-      "bibliographyIds": [
-        "bre-1812",
-        "subhasta-war1812",
-        "subhasta-day1812"
-      ],
       "camera": {
         "target": {
           "lat": 55.5258,
@@ -82,7 +80,14 @@
         "pitch": 64.5,
         "bearing": 80,
         "transitionMs": 3500
-      }
+      },
+      "provenance": [
+        {
+          "sourceId": "bre-1812",
+          "citationDetail": "статья «Отечественная война 1812»",
+          "certainty": "U"
+        }
+      ]
     },
     {
       "timeOffset": 0.68,
@@ -101,11 +106,6 @@
         "time": "17:30"
       },
       "durationSec": 14,
-      "bibliographyIds": [
-        "bre-1812",
-        "subhasta-war1812",
-        "minard-1869"
-      ],
       "camera": {
         "target": {
           "lat": 55.53,
@@ -115,10 +115,21 @@
         "pitch": 65.0,
         "bearing": 60,
         "transitionMs": 3500
-      }
+      },
+      "provenance": [
+        {
+          "sourceId": "bre-1812",
+          "citationDetail": "статья «Отечественная война 1812»",
+          "certainty": "U"
+        },
+        {
+          "sourceId": "minard-1869",
+          "citationDetail": "числа и шкала температур карты",
+          "certainty": "S"
+        }
+      ]
     }
   ],
-  "primarySources": [],
   "fgosMarker": {
     "datesToMemorize": [
       "24 августа (5 сентября) 1812 г. — бой за Шевардинский редут",
@@ -143,6 +154,13 @@
         "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
         "grade": 8,
         "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "bre-1812",
+        "citationDetail": "ждёт сверки с источником из белого списка",
+        "certainty": "U"
       }
     ]
   },

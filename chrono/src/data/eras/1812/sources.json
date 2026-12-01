@@ -1,0 +1,43 @@
+[
+  {
+    "id": "minard-1869",
+    "sourceType": "map_dataset",
+    "authorOrInstitution": "Ш. Ж. Минар",
+    "title": "Carte figurative des pertes successives en hommes de l’Armée Française dans la campagne de Russie 1812–1813. Paris, 1869",
+    "year": 1869,
+    "note": "Числа — по Минару (он следовал Тьеру, Сегюру, Фезенсаку, Шамбре и Жакобу). Его карта — схема: полосы идут рядом, а не по дорогам. На глобусе узел, поставленный Минаром у города, стоит на самом городе; числа не тронуты. Даты у него есть только на шкале температур отступления."
+  },
+  {
+    "id": "histdata-minard",
+    "sourceType": "map_dataset",
+    "authorOrInstitution": "М. Френдли, пакет HistData (исходный файл — Л. Уилкинсон)",
+    "title": "HistData: Minard.troops, Minard.cities, Minard.temp — оцифровка карты Минара",
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/HistData/Minard.troops.csv",
+    "host": "library",
+    "note": "Копия таблиц лежит в data/research/v38/minard. Ширина ленты между точками Минара сглажена; число на экране — всегда его собственное, у последней пройденной точки."
+  },
+  {
+    "id": "bre-1812",
+    "sourceType": "academic_monograph",
+    "authorOrInstitution": "Большая российская энциклопедия",
+    "title": "Отечественная война 1812 (статья)",
+    "url": "https://bigenc.ru/c/otechestvennaia-voina-1812-30a318",
+    "host": "academic_edition"
+  },
+  {
+    "id": "manifest-1812-12-25",
+    "sourceType": "archival_doc",
+    "authorOrInstitution": "Александр I",
+    "title": "Манифест 25 декабря 1812 г. «О принесении Господу Богу благодарения за освобождение России от нашествия неприятельского» (РГИА)",
+    "url": "https://doc.histrf.ru/19/manifest-ob-izgnanii-napoleona/",
+    "host": "official_site"
+  },
+  {
+    "id": "natural-earth",
+    "sourceType": "map_dataset",
+    "authorOrInstitution": "Natural Earth",
+    "title": "Natural Earth II: рельеф; реки 1:10 000 000 (общественное достояние)",
+    "url": "https://github.com/nvkelso/natural-earth-vector",
+    "host": "library"
+  }
+]

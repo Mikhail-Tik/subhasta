@@ -1,11 +1,11 @@
-/* core/era.ts — an era package made ready for the clock.
+/* core/era.ts — a cartridge made ready for the clock.
 
-   The package says what happened, where and when. This file turns it into things a frame can be read from in a few lookups:
+   The cartridge says what happened, where and when. This file turns it into things a frame can be read from in a few lookups:
    every scene as a key on the timeline, the calendar as a function of the timeline and back, every line on the map as a dense
-   path with its own timetable. Nothing here knows about 1812. */
+   path with its own timetable, the synchrony grid by chapter and region, every provenance unfolded. Nothing here knows about 1812. */
 import type {
   CameraKeyframe, ChronoChapter, Faction, HistoricalDate, HistoricalEraPackage, MoodPreset, NarrativeBeat, PaletteToken,
-  PlaceLabel, PlaceRef, Trajectory, TrajectoryStyle,
+  PlaceLabel, PlaceRef, Provenance, RegionNode, SourceProvenance, SourceRecord, SynchronyNode, Trajectory, TrajectoryStyle,
 } from '../types/chronoglobe';
 import { hoursOf, isoToJdn } from './calendar';
 import { type Vec3, EARTH_KM, angleBetween, clamp, lerp, llToVec, normalize } from './math';
@@ -57,6 +57,17 @@ export interface EraIndex {
   tOfDay(day: number): number;
   /** The calendar at a place on the timeline: it stands still while a scene is held and runs while the camera flies. */
   dayOfT(t: number): number;
+  /** Dates in both styles (Russia before February 1918) or in one. */
+  dual: boolean;
+  regions: RegionNode[];
+  nodes: Map<string, SynchronyNode>;
+  /** The synchrony grid of a chapter, in the order of its dates. */
+  nodesOf(chapterIndex: number): SynchronyNode[];
+  /** Where a region stands in a chapter: an army moves, a capital does not. */
+  regionPlace(regionId: string, chapterIndex: number): PlaceRef | null;
+  source(id: string): SourceRecord | undefined;
+  /** A provenance unfolded into the blueprint's four fields: what the screen and any outside reader get. */
+  provenance(p: Provenance): SourceProvenance;
 }
 
 /** How much of the way from one scene to the next is flight; the rest is the scene itself, held. */
@@ -234,12 +245,32 @@ export function indexEra(pkg: HistoricalEraPackage): EraIndex {
   const placeChapter = new Map<string, number>(), places: PlaceLabel[] = [];
   chapters.forEach((c, i) => { for (const p of c.places ?? []) if (!placeChapter.has(p.id)) { placeChapter.set(p.id, i); places.push(p); } });
   const moods = new Map<string, MoodPreset>((pkg.moods ?? []).map((m) => [m.id, m]));
-  return { pkg, chapters, beats, tracks, places, placeChapter, seconds: beats.reduce((s, b) => s + b.seconds, 0), moods, tOfDay, dayOfT };
+  const sources = new Map(pkg.sources.map((s) => [s.id, s]));
+  const grid = chapters.map((c) => pkg.synchrony.filter((n) => n.chapterId === c.id)
+    .sort((a, b) => Number(a.later ?? false) - Number(b.later ?? false) || isoToJdn(a.date.start) - isoToJdn(b.date.start) || a.id.localeCompare(b.id)));
+  const regionPlace = (regionId: string, chapterIndex: number): PlaceRef | null => {
+    const r = pkg.regions.find((x) => x.id === regionId), chapterId = chapters[chapterIndex]?.id;
+    return r ? r.stands?.find((s) => s.chapterId === chapterId)?.place ?? r.place : null;
+  };
+  const provenance = (p: Provenance): SourceProvenance => {
+    const s = sources.get(p.sourceId);
+    return {
+      source_type: s?.sourceType ?? 'academic_monograph', author_or_institution: s?.authorOrInstitution ?? '', title: s?.title ?? p.sourceId,
+      citation_detail: p.citationDetail, certainty: p.certainty, ...(s?.url ? { url: s.url } : {}),
+    };
+  };
+  return {
+    pkg, chapters, beats, tracks, places, placeChapter, seconds: beats.reduce((s, b) => s + b.seconds, 0), moods, tOfDay, dayOfT,
+    dual: pkg.calendar === 'julian-gregorian', regions: pkg.regions, nodes: new Map(pkg.synchrony.map((n) => [n.id, n])),
+    nodesOf: (i) => grid[i] ?? [], regionPlace, source: (id) => sources.get(id), provenance,
+  };
 }
 
-/** The strength of a side as the sources count it, at a moment: every body once, at the head of the line that carries it now. */
-export function strengthAt(ix: EraIndex, t: number, role: Faction['role'] = 'enemy'): { total: number; main: number } | null {
-  const lines = ix.tracks.filter((k) => k.strength && k.faction?.role === role);
+/** The strength of the side the cartridge's counter names, as the sources count it at a moment: every body once, at the head of
+    the line that carries it now. */
+export function strengthAt(ix: EraIndex, t: number): { total: number; main: number } | null {
+  const side = ix.pkg.strengthCounter?.factionId;
+  const lines = side ? ix.tracks.filter((k) => k.strength && k.faction?.id === side) : [];
   if (!lines.length) return null;
   const carried = new Set(lines.map((k) => k.next).filter(Boolean));
   const day = ix.dayOfT(t);

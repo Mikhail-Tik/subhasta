@@ -46,10 +46,17 @@
         "time": "05:00"
       },
       "durationSec": 14,
-      "bibliographyIds": [
-        "bre-1812",
-        "subhasta-war1812",
-        "minard-1869"
+      "provenance": [
+        {
+          "sourceId": "bre-1812",
+          "citationDetail": "статья «Отечественная война 1812»",
+          "certainty": "U"
+        },
+        {
+          "sourceId": "minard-1869",
+          "citationDetail": "числа и шкала температур карты",
+          "certainty": "S"
+        }
       ]
     },
     {
@@ -70,10 +77,6 @@
         "time": "14:00"
       },
       "durationSec": 14,
-      "bibliographyIds": [
-        "bre-1812",
-        "subhasta-war1812"
-      ],
       "camera": {
         "target": {
           "lat": 54.75,
@@ -83,10 +86,16 @@
         "pitch": 61.5,
         "bearing": 85,
         "transitionMs": 3500
-      }
+      },
+      "provenance": [
+        {
+          "sourceId": "bre-1812",
+          "citationDetail": "статья «Отечественная война 1812»",
+          "certainty": "U"
+        }
+      ]
     }
   ],
-  "primarySources": [],
   "fgosMarker": {
     "datesToMemorize": [
       "12 (24) июня 1812 г. — начало Отечественной войны"
@@ -108,6 +117,13 @@
         "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
         "grade": 8,
         "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "bre-1812",
+        "citationDetail": "ждёт сверки с источником из белого списка",
+        "certainty": "U"
       }
     ]
   },

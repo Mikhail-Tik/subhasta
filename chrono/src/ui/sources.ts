@@ -1,9 +1,26 @@
-/* ui/sources.ts — where every number on the screen comes from. The list is read from the package; nothing is typed here twice. */
+/* ui/sources.ts — the library every fact on the screen points into. The list is read from the cartridge; nothing is typed here
+   twice. Each record says what kind of source it is, who stands behind it, and how many places of the film rest on it. */
 import { PRODUCT_NAME } from '../brand';
 import type { EraIndex } from '../core/era';
+import type { Provenance } from '../types/chronoglobe';
+import { MARK_NAME, SOURCE_NAME } from './inspector';
 
-const MARK: Record<string, string> = { V: 'сверено по изданию источника', S: 'по надёжной вторичной литературе', U: 'ещё не сверено' };
-const KIND: Record<string, string> = { primary: 'Первоисточник', monograph: 'Справочное издание', textbook: 'Учебник', standard: 'Стандарт', dataset: 'Данные', map: 'Карта' };
+/** Every provenance of the cartridge, wherever it stands. */
+function everyProvenance(ix: EraIndex): Provenance[] {
+  const out: Provenance[] = [];
+  const pkg = ix.pkg;
+  for (const c of pkg.chapters) {
+    for (const b of c.narrativeBeats) out.push(...b.provenance);
+    for (const v of c.vectors) out.push(v.provenance);
+    if (c.sensorySummary.weatherRecord) out.push(c.sensorySummary.weatherRecord.provenance);
+    out.push(...(c.fgosMarker.provenance ?? []), ...(c.fgosMarker.curriculumRefs ?? []).map((r) => r.provenance));
+  }
+  for (const v of pkg.vectors ?? []) out.push(v.provenance);
+  for (const n of pkg.synchrony) out.push(n.provenance);
+  for (const a of pkg.artworks) out.push(a.provenance);
+  for (const r of pkg.regions) out.push(...(r.state ?? []).map((s) => s.provenance));
+  return out;
+}
 
 export class Sources {
   private readonly panel = document.createElement('aside');
@@ -11,35 +28,44 @@ export class Sources {
 
   constructor(host: HTMLElement, ix: EraIndex) {
     const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text?: string): HTMLElementTagNameMap[K] => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
-    this.panel.className = 'cg-sources'; this.panel.hidden = true;
+    this.panel.className = 'cg-panel cg-sources'; this.panel.hidden = true;
     this.panel.setAttribute('role', 'dialog'); this.panel.setAttribute('aria-label', 'Источники');
     const close = el('button', 'cg-link cg-close', 'Закрыть'); close.type = 'button';
     close.addEventListener('click', () => this.toggle(false));
     const head = el('div', 'cg-sources-head'); head.append(el('div', 'cg-kick', 'Источники'), close);
+
+    const all = everyProvenance(ix);
+    const marks = { V: 0, S: 0, U: 0 };
+    const uses = new Map<string, number>();
+    for (const p of all) { marks[p.certainty]++; uses.set(p.sourceId, (uses.get(p.sourceId) ?? 0) + 1); }
     const note = el('p', 'cg-sources-note',
-      `Это рабочий прототип: ${PRODUCT_NAME}, Фаза 1. Титры опираются на даты, места и последовательность событий; со страницами учебника они ещё не сверены. ` +
-      'Ширина красной ленты — численность по Минару (1869). Золотые линии — маршруты русских армий по опорным пунктам, без масштаба численности.');
+      `${PRODUCT_NAME}, рабочая сборка. У каждого титра, числа и выдержки есть происхождение: род источника, автор или учреждение, издание и место в нём. ` +
+      `Всего ссылок — ${all.length}: ${marks.V} сверено по изданию, ${marks.S} — по надёжному изданию, ${marks.U} ещё ждут сверки. ` +
+      'Краудсорсинговые пересказы источником не служат.');
+    this.panel.append(head, note);
+    for (const line of ix.pkg.methodNotes ?? []) this.panel.append(el('p', 'cg-sources-note cg-sources-method', line));
+
     const list = el('ol', 'cg-sources-list');
-    for (const b of ix.pkg.bibliography) {
+    for (const s of ix.pkg.sources) {
       const li = el('li');
-      const c = b.citation;
-      const where = [c.editor, c.place, c.year ? String(c.year) : '', c.volume, c.pages, c.archive].filter(Boolean).join(', ');
-      li.append(el('span', 'cg-src-kind', `${KIND[b.kind] ?? b.kind} · ${b.certainty} — ${MARK[b.certainty]}`));
-      li.append(el('span', 'cg-src-title', where ? `${c.title}. ${where}.` : c.title));
-      if (c.url) { const a = el('a', 'cg-src-url', c.url.replace(/^https:\/\//, '')); a.href = c.url; a.target = '_blank'; a.rel = 'noopener'; li.append(a); }
-      if (b.note) li.append(el('span', 'cg-src-note', b.note));
+      const n = uses.get(s.id) ?? 0;
+      li.append(el('span', 'cg-src-kind', `${SOURCE_NAME[s.sourceType]}${n ? ` · ссылок: ${n}` : ''}`));
+      li.append(el('span', 'cg-src-title', `${s.authorOrInstitution}. ${s.title}${/[.!?»]$/.test(s.title) ? '' : '.'}`));
+      if (s.url) { const a = el('a', 'cg-src-url', s.url.replace(/^https:\/\//, '')); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; li.append(a); }
+      if (s.note) li.append(el('span', 'cg-src-note', s.note));
       list.append(li);
     }
+    const legend = el('p', 'cg-sources-note', `Отметки: V — ${MARK_NAME.V}; S — ${MARK_NAME.S}; U — ${MARK_NAME.U}.`);
     const credits = el('p', 'cg-sources-note',
       'Рельеф и реки — Natural Earth, общественное достояние. Шрифты Cormorant Garamond, Manrope и JetBrains Mono — SIL Open Font License. Трёхмерная графика — three.js, лицензия MIT.');
-    this.panel.append(head, note, list, credits);
+    this.panel.append(list, legend, credits);
     host.append(this.panel);
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && !this.panel.hidden) { this.toggle(false); e.preventDefault(); } });
   }
 
   get open(): boolean { return !this.panel.hidden; }
 
-  toggle(on = this.panel.hidden, opener?: HTMLElement): void {
+  toggle(on: boolean = !this.open, opener?: HTMLElement): void {
     if (opener) this.opener = opener;
     this.panel.hidden = !on;
     if (on) (this.panel.querySelector('.cg-close') as HTMLElement).focus(); else this.opener?.focus();

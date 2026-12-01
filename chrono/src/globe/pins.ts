@@ -1,0 +1,71 @@
+/* globe/pins.ts — the regions of the synchrony grid, marked on the globe.
+
+   A pin stands where a region is in this chapter (an army moves, a capital does not) and says how many voices the grid holds
+   from there. A touch opens the inspector at that region. Pins are the only things on the globe that answer a touch; like the
+   names, they are set anew for every frame and remember nothing. */
+import * as THREE from 'three';
+import { llToVec } from '../core/math';
+import type { Box } from './labels';
+
+export interface PinSpec { id: string; name: string; count: number; lat: number; lng: number }
+
+interface Pin { spec: PinSpec; el: HTMLButtonElement; v: THREE.Vector3; w: number; h: number; shown: boolean }
+
+export class Pins {
+  private pins: Pin[] = [];
+  private readonly p = new THREE.Vector3();
+  private readonly toCam = new THREE.Vector3();
+  private key = '';
+
+  constructor(private readonly root: HTMLElement, private readonly pick: (regionId: string) => void) {}
+
+  /** The regions that speak in this chapter. Rebuilt only when the list changes. */
+  set(specs: PinSpec[], active: string | null): void {
+    const key = specs.map((s) => `${s.id}:${s.count}:${s.lat.toFixed(3)}:${s.lng.toFixed(3)}`).join('|');
+    if (key !== this.key) {
+      this.key = key;
+      for (const pin of this.pins) pin.el.remove();
+      this.pins = specs.map((spec) => {
+        const el = document.createElement('button');
+        el.type = 'button'; el.className = 'cg-pin';
+        el.setAttribute('aria-label', `${spec.name}: в это же время, записей — ${spec.count}`);
+        const name = document.createElement('span'); name.textContent = spec.name;
+        const count = document.createElement('b'); count.textContent = String(spec.count);
+        el.append(document.createElement('i'), name, count);
+        el.addEventListener('click', (e) => { e.stopPropagation(); this.pick(spec.id); });
+        el.addEventListener('pointerdown', (e) => e.stopPropagation());
+        this.root.append(el);
+        const u = llToVec(spec.lat, spec.lng), r = el.getBoundingClientRect();
+        return { spec, el, v: new THREE.Vector3(u[0], u[1], u[2]).multiplyScalar(1.002), w: r.width, h: r.height, shown: false };
+      });
+    }
+    for (const pin of this.pins) pin.el.classList.toggle('cg-pin-active', pin.spec.id === active);
+  }
+
+  /** Places the pins for this frame and says what room they take, so that no name is set under one. */
+  update(camera: THREE.PerspectiveCamera, width: number, height: number, opacity: number, keep: Box[]): Box[] {
+    const taken: Box[] = [];
+    for (const pin of this.pins) {
+      this.toCam.copy(camera.position).sub(pin.v).normalize();
+      let show = opacity > 0.02 && this.toCam.dot(this.p.copy(pin.v).normalize()) > 0.12;
+      let x = 0, y = 0;
+      if (show) {
+        this.p.copy(pin.v).project(camera);
+        x = (this.p.x + 1) / 2 * width; y = (1 - this.p.y) / 2 * height;
+        show = this.p.z < 1 && x > 8 && x < width - 8 && y > 8 && y < height - 8;
+      }
+      if (show) {
+        /* the flag stands above its point; a pin under the titles would be a pin no finger can find */
+        const box: Box = { x: x - pin.w / 2, y: y - pin.h - 14, w: pin.w, h: pin.h + 6 };
+        if (keep.some((k) => box.x < k.x + k.w && box.x + box.w > k.x && box.y < k.y + k.h && box.y + box.h > k.y)) show = false;
+        else { taken.push(box); pin.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`; }
+      }
+      pin.el.style.opacity = show ? opacity.toFixed(3) : '0';
+      if (show !== pin.shown) { pin.shown = show; pin.el.classList.toggle('cg-pin-on', show); }
+    }
+    return taken;
+  }
+
+  measure(): void { for (const pin of this.pins) { const r = pin.el.getBoundingClientRect(); if (r.width) { pin.w = r.width; pin.h = r.height; } } }
+  dispose(): void { for (const pin of this.pins) pin.el.remove(); this.pins = []; }
+}

@@ -1,19 +1,29 @@
 /**
- * chronoglobe.ts — единая схема пакета эпохи. Версия 1.0, утверждена автором проекта 30 ноября 2026 г.
+ * chronoglobe.ts — единая схема картриджа синхронии (SynchronyCartridge). Версия 2.0, 30 ноября 2026 г.
  *
- * Один пакет описывает одну эпоху или тему. Ядро (глобус, таймлайн, камера, погода, звук, квизы) ничего не знает
- * о 1812 годе: оно читает только то, что описано здесь. Новая эпоха — новая папка JSON по этой же схеме.
+ * Один картридж описывает одну эпоху или тему. Ядро (глобус, лента времени, камера, свет, инспектор синхронии, игры)
+ * ничего не знает о 1812 годе: оно читает только то, что описано здесь. Новая эпоха — новая папка JSON по этой же схеме.
  *
- * Основа — эталонная схема из производственного документа (раздел 4). Все её сущности и поля сохранены
- * под прежними именами. Добавленное помечено знаком «+», уточнённое — знаком «~»; список — в конце файла.
+ * Версия 2.0 выполняет шаг 1 чертежа v3 («1812 DNA Extraction Protocol»). Пять частей картриджа из чертежа:
  *
- * Данные приходят из JSON и проходят через валидатор (`npm run check:era`). Он проверяет то, чего не видит
- * компилятор: диапазоны, порядок глав, согласие экранной даты с машинной, источник у каждой цитаты и цифры.
+ *   chronology_spine[]    →  chapters[] и их сцены (narrativeBeats): хребет времени, по которому идёт фильм;
+ *   regional_nodes[]      →  regions[]: места действия с состоянием на каждую главу;
+ *   primary_sources[]     →  synchrony[]: узлы сетки «время × регион × линза» — документ, свидетель, слово и образ;
+ *   visual_artifacts[]    →  artworks[]: полотна, листы и рукописи с музейной записью и точками фокуса;
+ *   perspective_lenses{}  →  поле `lens` у каждого узла и экзаменационный слой глав (fgosMarker); имена — lensLabels.
+ *
+ * Происхождение (source_provenance) обязательно у каждого узла содержания: у титра сцены, выдержки, числа, записи
+ * погоды, полотна, вопроса. Узел называет запись библиотеки источников картриджа (`sources`) и место в ней
+ * (`citationDetail`); вместе они дают четыре поля чертежа: source_type, author_or_institution, title, citation_detail.
+ * Википедия и другие краудсорсинговые пересказы источником быть не могут: это проверяет `npm run check:era`.
+ *
+ * Данные приходят из JSON и проходят через проверку. Она ловит то, чего не видит компилятор: диапазоны, порядок глав,
+ * согласие экранной даты с машинной, источник у каждого узла, белый список адресов, правило трёх свидетельств.
  */
 
 /* ───────────────────────────── Примитивы ───────────────────────────── */
 
-/** Доля от 0 до 1: позиция на общем таймлайне или внутри главы. */
+/** Доля от 0 до 1: позиция на общей ленте времени или внутри главы. */
 export type Unit01 = number;
 /** Дата по новому (григорианскому) стилю: "1812-09-07". Старый стиль движок выводит сам. */
 export type IsoDate = `${number}-${number}-${number}`;
@@ -24,24 +34,23 @@ export type HexColor = `#${string}`;
 /** Идентификатор: латиница, цифры, дефис — "borodino", "kutuzov-report-borodino". */
 export type Id = string;
 
-/** + Отметка проверки, общая для всего репозитория. */
+/** Отметка проверки, общая для всего репозитория. */
 export type Certainty =
-  | 'V'   // сверено по изданию первоисточника
-  | 'S'   // по надёжной вторичной литературе
+  | 'V'   // сверено по изданию первоисточника (академическое издание с пагинацией, факсимиле, запись самого музея)
+  | 'S'   // по надёжной вторичной литературе или по тексту без пагинации издания
   | 'U';  // не проверено: видно только в рабочей сборке, в выпуск не попадает
 
 /* ───────────────────────────── Время ───────────────────────────── */
 
 /**
- * + Момент или промежуток. Машинная дата хранится по новому стилю; строку «26 августа (7 сентября) 1812 г.»
- * движок собирает сам (в XIX веке разница 12 дней) и сверяет с тем, что написано в `dateDisplay`.
- * Две независимые записи одной даты ловят опечатку в любой из них.
+ * Момент или промежуток. Машинная дата хранится по новому стилю; строку «26 августа (7 сентября) 1812 г.»
+ * движок собирает сам и сверяет с тем, что написано в `dateDisplay`.
  */
 export interface HistoricalDate {
   start: IsoDate;
   end?: IsoDate;
   time?: ClockTime;
-  precision: 'hour' | 'day' | 'month' | 'season';
+  precision: 'hour' | 'day' | 'month' | 'season' | 'year';
 }
 
 /* ───────────────────────────── Место и камера ───────────────────────────── */
@@ -52,14 +61,14 @@ export interface GeoCoordinate {
   altitude?: number;  // км над поверхностью
 }
 
-/** + Именованное место: ответ на вопрос «Где». */
+/** Именованное место: ответ на вопрос «Где». */
 export interface PlaceRef {
   name: string;          // историческое имя, как в учебнике: «Ковно»
   modernName?: string;   // нынешнее имя, если оно другое: «Каунас»
   coord: GeoCoordinate;
 }
 
-/** + Подпись на глобусе. */
+/** Подпись на глобусе. */
 export interface PlaceLabel extends PlaceRef {
   id: Id;
   kind: 'city' | 'village' | 'river' | 'field' | 'fortress' | 'region';
@@ -73,21 +82,13 @@ export interface CameraKeyframe {
   pitch: number;         // угол наклона: 0 — вид сверху, 60 — кинематографический горизонт
   bearing: number;       // азимут: 0 — на север, 90 — на восток
   transitionMs: number;  // длительность перелёта при переходе по клику; при перемотке позу задаёт время
-  fov?: number;          // + угол объектива в градусах, по умолчанию 35
+  fov?: number;          // угол объектива в градусах, по умолчанию 35
 }
 
 /* ───────────────────────────── Настроение: свет, воздух, звук ───────────────────────────── */
 
-/** Настроения 1812 года из эталонной схемы. */
-export type EraMood =
-  | 'dawn-invasion'      // Тревожный рассвет (июнь 1812)
-  | 'heat-smoke'         // Зной, пыль и пороховой дым (Смоленск, Бородино)
-  | 'fire-ash'           // Зарево пожара и пепел (Москва)
-  | 'autumn-maneuver'    // Золотая осень и скрытый марш (Тарутино)
-  | 'frost-blizzard';    // Лютый мороз и метель (Малоярославец, Березина)
-
-/** ~ Глава называет настроение по имени. Другая эпоха добавляет свои настроения в `moods` пакета. */
-export type MoodId = EraMood | (string & {});
+/** Глава называет настроение по имени; сами настроения — данные картриджа (`moods`). */
+export type MoodId = string;
 
 /** Цвета из «Конституции проекта». */
 export type PaletteToken = 'obsidian' | 'parchment' | 'gold' | 'vermilion' | 'lazurite';
@@ -95,7 +96,7 @@ export type PaletteToken = 'obsidian' | 'parchment' | 'gold' | 'vermilion' | 'la
 export type AudioLayer = 'wind' | 'forest' | 'river' | 'cannonade' | 'fire' | 'blizzard' | 'camp';
 
 /**
- * + Настроение как данные. Ядро не знает слов «пожар» и «метель»: оно читает числа и плавно переходит
+ * Настроение как данные. Ядро не знает слов «пожар» и «метель»: оно читает числа и плавно переходит
  * от одного набора к другому. Солнце сюда не входит — оно ставится по дате, часу и долготе сцены.
  */
 export interface MoodPreset {
@@ -115,30 +116,62 @@ export interface MoodPreset {
   audio: Partial<Record<AudioLayer, Unit01>>;
 }
 
-/* ───────────────────────────── Источники и проверка ───────────────────────────── */
+/* ───────────────────────────── Происхождение (source_provenance) ───────────────────────────── */
 
-/** + Библиографическая ссылка, по которой можно найти страницу. */
-export interface Citation {
-  title: string;       // «М. И. Кутузов. Сборник документов»
-  editor?: string;
-  place?: string;
-  year?: number;
-  volume?: string;     // «Т. 4, ч. 1»
-  pages?: string;      // «С. 154»
-  archive?: string;    // фонд, опись, дело
-  url?: string;        // только проверенный адрес: ссылки не выдумываются
-}
+/**
+ * Род источника. Первые пять — из чертежа v3; три последних добавлены, потому что без них нельзя честно назвать
+ * стихотворение в академическом издании, федеральную программу (она не документ ФИПИ) и карту Минара.
+ * Учебник сюда не входит: он не источник фактов, а адресат сверки (`TextbookRef`).
+ */
+export type SourceType =
+  | 'memoir'              // воспоминания, дневники, частные письма
+  | 'archival_doc'        // акты власти, приказы, донесения, афиши, архивные дела, печать эпохи
+  | 'academic_monograph'  // исследования, документальные публикации с комментарием, академические энциклопедии
+  | 'fipi_codifier'       // кодификаторы и спецификации ФИПИ
+  | 'museum_catalog'      // запись музея или Госкаталога о предмете
+  | 'literary_work'       // + стихотворение, басня, проза в академическом издании
+  | 'state_standard'      // + ФГОС, федеральная рабочая программа, Историко-культурный стандарт
+  | 'map_dataset';        // + историческая карта или набор данных
 
-/** + Запись библиографии пакета. На неё ссылаются цитаты, титры, погода, численность, вопросы. */
-export interface BibliographyEntry {
+/** Где прочитан текст: от этого зависит, можно ли ставить отметку V. */
+export type SourceHost =
+  | 'academic_edition'    // электронное академическое издание с пагинацией печатного
+  | 'facsimile'           // постраничное воспроизведение издания
+  | 'state_archive'
+  | 'museum'
+  | 'library'
+  | 'official_site';      // сайт ведомства или учреждения, издавшего документ
+
+/** Запись библиотеки источников картриджа. На неё ссылаются все узлы содержания. */
+export interface SourceRecord {
   id: Id;
-  kind: 'primary' | 'monograph' | 'textbook' | 'standard' | 'dataset' | 'map';
-  citation: Citation;
-  certainty: Certainty;
+  sourceType: SourceType;
+  authorOrInstitution: string;   // «Ф. Н. Глинка», «Государственный Эрмитаж», «ФИПИ»
+  title: string;                 // произведение или документ и издание: «Письма русского офицера. М.: Воениздат, 1987»
+  year?: number;                 // год издания или документа
+  url?: string;                  // страница, по которой сверено; хост — только из белого списка проверки
+  host?: SourceHost;
   note?: string;
 }
 
-/** + Изображение: только общественное достояние и открытые лицензии, всегда с подписью. */
+/** Ссылка узла на источник: какая запись и какое место в ней. */
+export interface Provenance {
+  sourceId: Id;
+  citationDetail: string;        // том, часть, № документа, страница, инвентарный номер, код элемента содержания
+  certainty: Certainty;
+}
+
+/** Происхождение, развёрнутое в четыре поля чертежа: так его получает экран и любой внешний потребитель. */
+export interface SourceProvenance {
+  source_type: SourceType;
+  author_or_institution: string;
+  title: string;
+  citation_detail: string;
+  certainty: Certainty;
+  url?: string;
+}
+
+/** Изображение: только общественное достояние и открытые лицензии, всегда с подписью. */
 export interface ImageRef {
   src: string;
   alt: string;
@@ -147,65 +180,111 @@ export interface ImageRef {
   sourceUrl: string;
 }
 
-export type SourceKind =
-  | 'order' | 'report' | 'letter' | 'diary' | 'memoir' | 'bulletin' | 'manifesto' | 'newspaper' | 'record';
+/* ───────────────────────────── Регионы (regional_nodes) ───────────────────────────── */
 
-export interface PrimarySourceArtifact {
+/** Пять линз, через которые виден один и тот же момент. */
+export type Lens =
+  | 'geopolitics'   // власть, война, дипломатия
+  | 'literature'    // словесность и мысль
+  | 'arts'          // изобразительное искусство, архитектура, театр
+  | 'everyday'      // быт и вещи
+  | 'exam';         // экзаменационные опоры (не делится по регионам: слой глав)
+
+/**
+ * Регион — место, из которого смотрят на общий момент: столица, город, фронт, провинция, заграница.
+ * Правило чертежа: чем больше регионов, тем богаче первоисточники. В каждой главе, где регион назван активным,
+ * у него должны быть документ власти, свидетель и отклик в слове или образе (проверка считает покрытие).
+ */
+export interface RegionNode {
   id: Id;
-  author: string;        // «Денис Васильевич Давыдов»
-  role: string;          // «Подполковник Ахтырского гусарского полка, командир партизанского отряда»
-  dateLabel: string;     // «2 сентября 1812 г.»
-  locationName: string;  // «Окрестности Бородина»
-  quote: string;         // подлинная цитата, дословно по изданию
-  archiveRef: string;    // экранная строка ссылки
-  sensoryTags: string[]; // [«запах пороховой гари», «густой дым», «звон стали»]
+  name: string;                  // «Петербург»
+  kind: 'capital' | 'city' | 'front' | 'province' | 'abroad';
+  place: PlaceRef;               // где стоит метка региона на глобусе
+  /** Для региона, который движется (действующая армия): где он стоит в какой главе. */
+  stands?: { chapterId: Id; place: PlaceRef }[];
+  /** Главы, в которых регион активен. */
+  activeIn: Id[];
+  /** Что происходит в регионе в этой главе — одна строка с источником. */
+  state?: { chapterId: Id; text: string; provenance: Provenance }[];
+}
 
-  kind: SourceKind;          // +
-  bibliographyId: Id;        // + запись библиографии с томом и страницей
-  certainty: Certainty;      // + цитата с отметкой 'U' в выпуск не попадает
-  date?: HistoricalDate;     // + когда написано
-  location?: GeoCoordinate;  // + где написано
-  timeOffset?: Unit01;       // + когда карточка появляется внутри главы
-  original?: {               // + для источников не на русском языке
-    lang: 'fr' | 'de' | 'en' | 'pl' | 'it';
-    text: string;
-    translator: string;      // имя переводчика по изданию или «перевод редакции»
-  };
-  image?: ImageRef;          // + факсимиле или портрет автора
+/* ───────────────────────────── Сетка синхронии (primary_sources) ───────────────────────────── */
+
+/** Чем узел служит правилу трёх свидетельств. */
+export type EvidenceKind =
+  | 'official'     // документ власти или армии
+  | 'witness'      // письмо, дневник, воспоминание очевидца
+  | 'reflection'   // отклик в слове или образе
+  | 'context';     // сведение из исследования или справочника (в счёт правила не идёт)
+
+/** Вид текста или вещи — для подписи на карточке и для игры «Кто это написал?». */
+export type EvidenceForm =
+  | 'order' | 'report' | 'letter' | 'diary' | 'memoir' | 'bulletin' | 'manifesto' | 'broadsheet' | 'newspaper' | 'record'
+  | 'poem' | 'fable' | 'song' | 'prose' | 'print' | 'painting' | 'portrait' | 'medal' | 'building';
+
+/** Дословная выдержка. Иноязычная приводится в оригинале; перевод — с именем переводчика или «перевод редакции». */
+export interface Excerpt {
+  text: string;                  // дословно по изданию, до 360 знаков; пропуск помечен […]
+  lang: 'ru' | 'fr' | 'de' | 'en' | 'pl' | 'it';
+  speaker?: string;              // кто говорит или пишет
+  addressee?: string;            // кому
+  translation?: { text: string; translator: string };
+}
+
+/**
+ * Узел сетки синхронии: что в этот момент написано, сказано или сделано в этом регионе.
+ * Три координаты узла — время (`date`, глава), регион и линза.
+ */
+export interface SynchronyNode {
+  id: Id;
+  chapterId: Id;                 // глава, в которой узел показан
+  date: HistoricalDate;          // когда написано или создано
+  regionId: Id;
+  lens: Exclude<Lens, 'exam'>;
+  kind: EvidenceKind;
+  form: EvidenceForm;
+  headline: string;              // до 70 знаков
+  context: string;               // современный комментарий: что это, кто, кому, где; до 260 знаков
+  excerpt?: Excerpt;             // обязательна для 'official' и 'witness'; у образа её может не быть
+  provenance: Provenance;        // обязательно
+  place?: PlaceRef;              // где именно; по умолчанию — место региона в этой главе
+  artworkId?: Id;                // полотно или лист из `artworks`
+  /** Отклик создан позже события (стихи 1836 года о 1812-м, галерея 1826 года): показывается как память о нём. */
+  later?: boolean;
 }
 
 /* ───────────────────────────── Траектории на карте ───────────────────────────── */
 
 export type FactionId = Id;
 
-/** + Сторона. Эталонные 'russia' | 'coalition' | 'partisans' становятся записями этого справочника. */
+/** Сторона. */
 export interface Faction {
   id: FactionId;
   label: string;         // «Русская армия», «Великая армия», «Партизаны»
   role: 'home' | 'enemy' | 'irregular' | 'ally' | 'neutral';
   color: PaletteToken;
+  /** + Цвет, в который уходит линия отступления этой стороны, когда ложится снег. */
+  frostColor?: PaletteToken;
 }
 
-/** + Точка маршрута: координата и, если известно, когда здесь были. */
+/** Точка маршрута: координата и, если известно, когда здесь были. */
 export interface RoutePoint extends GeoCoordinate {
-  at?: Unit01;           // позиция на общем таймлайне
-  date?: IsoDate;        // либо дата: движок сам переведёт её в позицию на таймлайне
+  at?: Unit01;           // позиция на общей ленте времени
+  date?: IsoDate;        // либо дата: день, когда голова колонны уходит из точки
   place?: string;
 }
 
-/** + Численность вдоль пути: она задаёт ширину ленты на карте (приём Шарля Минара, 1869). */
+/** Численность вдоль пути: она задаёт ширину ленты на карте (приём Шарля Минара, 1869). */
 export interface StrengthPoint {
-  along: Unit01;         // доля длины пути
+  along: Unit01;         // доля длины пути, измеренная по прямым между его точками
   men: number;
-  bibliographyId: Id;
-  certainty: Certainty;
+  provenance: Provenance;
 }
 
-/** Военные стили линии — из эталона; обозы добавлены. */
 export type MilitaryTrajectoryStyle =
   | 'solid-advance' | 'flank-maneuver' | 'retreat-dashed' | 'partisan-raid' | 'supply-train';
 
-/** + Стили для литературы, искусства и экспедиций. Задел: ядро Фазы 1 ведёт их тонкой линией. */
+/** Стили для литературы, искусства и экспедиций. */
 export type CultureTrajectoryStyle =
   | 'journey'            // путь человека: писатель, художник, путешественник
   | 'character-path'     // путь литературного героя по реальным местам
@@ -215,24 +294,24 @@ export type CultureTrajectoryStyle =
 
 export type TrajectoryStyle = MilitaryTrajectoryStyle | CultureTrajectoryStyle;
 
-/** + Общая часть любой линии, которую ведёт время. */
+/** Общая часть любой линии, которую ведёт время. */
 export interface TrajectoryBase {
   id: Id;
   label: string;
-  path: RoutePoint[];        // ~ GeoCoordinate с необязательным временем
-  progressStart: Unit01;     // появление на общем таймлайне
+  path: RoutePoint[];
+  progressStart: Unit01;     // появление на общей ленте времени
   progressEnd: Unit01;
-  bibliographyId?: Id;       // + откуда взят маршрут
+  provenance: Provenance;    // откуда взят маршрут
 }
 
 export interface ArmyVector extends TrajectoryBase {
-  faction: FactionId;        // ~ ссылка на справочник сторон пакета
+  faction: FactionId;
   style: MilitaryTrajectoryStyle;
-  commander?: string;        // +
-  strength?: StrengthPoint[]; // +
+  commander?: string;
+  strength?: StrengthPoint[];
 }
 
-/** + Траектория не армии: человек, герой книги, экспедиция, течение, вещь. */
+/** Траектория не армии: человек, герой книги, экспедиция, течение, вещь. */
 export interface CultureTrajectory extends TrajectoryBase {
   subject: 'person' | 'character' | 'expedition' | 'movement' | 'object';
   style: CultureTrajectoryStyle;
@@ -242,58 +321,74 @@ export interface CultureTrajectory extends TrajectoryBase {
   color?: PaletteToken;
 }
 
-/** + Любая линия на карте. Поле `vectors` принимает и армии, и культурные траектории. */
 export type Trajectory = ArmyVector | CultureTrajectory;
 
-/* ───────────────────────────── Учебник и экзамен ───────────────────────────── */
+/** + Счётчик на экране: чья численность и как она названа. */
+export interface StrengthCounter {
+  factionId: FactionId;
+  label: string;             // «Великая армия · по Минару»
+  mainLabel: string;         // «главные силы»
+}
 
-/** + Где это сказано в учебнике. `verified` ставится только после сверки со страницей. */
+/* ───────────────────────────── Учебник и экзамен (линза «Экзамен») ───────────────────────────── */
+
+/** Где это сказано в учебнике. `verified` ставится только после сверки со страницей. */
 export interface TextbookRef {
   textbook: string;      // название, класс, редактор, год издания
   grade: number;
   paragraph?: string;    // «§ 4»
   pages?: string;
-  wording?: string;      // формулировка учебника дословно — для режима ЕГЭ/ОГЭ
+  wording?: string;      // формулировка учебника дословно — только после сверки
   verified: boolean;
 }
 
-/** + Какому заданию экзамена соответствует материал. */
+/** Какому заданию экзамена соответствует материал. */
 export interface ExamTaskRef {
   exam: 'ОГЭ' | 'ЕГЭ';
   taskType: string;      // «работа с исторической картой», «хронология», «анализ источника»
+}
+
+/** + Опора в официальном документе: элемент кодификатора ФИПИ, единица федеральной программы, строка стандарта. */
+export interface CurriculumRef {
+  exam?: 'ОГЭ' | 'ЕГЭ';
+  subject?: 'история' | 'литература';
+  code?: string;         // код элемента содержания
+  wording: string;       // формулировка документа дословно
+  provenance: Provenance; // sourceType записи — 'fipi_codifier' или 'state_standard'
 }
 
 export interface FgosExamMarker {
   datesToMemorize: string[];
   keyFigures: string[];
   terms: string[];
-  examTakeaway: string;                               // чёткая формулировка причин и итогов для ОГЭ и ЕГЭ
+  examTakeaway: string;                               // формулировка причин и итогов для ОГЭ и ЕГЭ
 
-  textbookRefs: TextbookRef[];                        // +
-  standardRef?: string;                               // + раздел Историко-культурного стандарта
-  causeEffect?: { cause: string; effect: string }[];  // + причинно-следственные связи
-  glossary?: { term: string; definition: string }[];  // + определения терминов
-  examTasks?: ExamTaskRef[];                          // +
+  textbookRefs: TextbookRef[];
+  curriculumRefs?: CurriculumRef[];                   // + кодификаторы, программа, стандарт — с происхождением
+  causeEffect?: { cause: string; effect: string }[];
+  glossary?: { term: string; definition: string }[];
+  examTasks?: ExamTaskRef[];
+  provenance?: Provenance[];                          // + на чём основаны даты, имена и вывод этого слоя
 }
 
-/* ───────────────────────────── Разбор полотен и рукописей ───────────────────────────── */
+/* ───────────────────────────── Полотна, листы, рукописи (visual_artifacts) ───────────────────────────── */
 
-/** + Лицензии, допустимые для изображений высокого разрешения в музейном разборе. */
+/** Лицензии, допустимые для изображений высокого разрешения. */
 export type OpenLicence = 'PD' | 'CC0' | 'CC BY';
 
-/** + Музейный титр. */
+/** Музейный титр. */
 export interface MuseumLabel {
   maker: string;         // автор; для рукописи — писавший
   title: string;
   dateLabel: string;     // «1887–1895»
-  medium: string;        // «Холст, масло», «Бумага, чернила»
+  medium: string;        // «Холст, масло», «Бумага, офорт, акварель»
   dimensions?: string;   // «343 × 419 см»
   collection: string;    // собрание
   inventory?: string;    // инвентарный номер
   city?: string;
 }
 
-/** + Изображение высокого разрешения: один файл или пирамида плиток. */
+/** Изображение высокого разрешения: один файл или пирамида плиток. */
 export interface ArtworkImage {
   src: string;
   width: number;         // пиксели оригинала
@@ -305,7 +400,7 @@ export interface ArtworkImage {
   permission?: string;   // разрешение собрания на использование изображения: номер и дата письма или договора
 }
 
-/** + Точка фокуса: куда и насколько приблизиться и что там увидеть. */
+/** Точка фокуса: куда и насколько приблизиться и что там увидеть. */
 export interface FocusPoint {
   id: Id;
   x: Unit01;             // доля ширины от левого края
@@ -313,30 +408,30 @@ export interface FocusPoint {
   zoom: number;          // 1 — всё полотно, 4 — вчетверо ближе
   title: string;
   note: string;          // до 280 знаков
-  bibliographyIds?: Id[];
-  certainty: Certainty;
+  provenance: Provenance;
 }
 
-/** + Картина, рукопись или лист, которые можно рассмотреть по точкам фокуса. */
-export interface ArtworkInspection {
+/**
+ * Картина, лист, рукопись или вещь. Запись существует и без изображения: музейный титр можно привести всегда,
+ * а изображение — только с открытой лицензией и, для предмета российского музейного собрания, с разрешением музея.
+ */
+export interface ArtworkRecord {
   id: Id;
-  kind: 'painting' | 'manuscript' | 'drawing' | 'print' | 'map' | 'object';
+  kind: 'painting' | 'manuscript' | 'drawing' | 'print' | 'map' | 'object' | 'sculpture' | 'building';
   label: MuseumLabel;
-  image: ArtworkImage;
-  focusPoints: FocusPoint[];
-  bibliographyIds: Id[];
-  certainty: Certainty;  // проверка титра и атрибуции
-  timeOffset?: Unit01;   // когда разбор доступен внутри главы
+  provenance: Provenance;        // запись музея или каталога, по которой дан титр
+  image?: ArtworkImage;
+  focusPoints?: FocusPoint[];
 }
 
-/* ───────────────────────────── Квизы ───────────────────────────── */
+/* ───────────────────────────── Игры ───────────────────────────── */
 
 export interface QuizOption {
   id: Id;
   text: string;
   isCorrect: boolean;
   consequenceCamera?: CameraKeyframe;
-  consequenceCaption?: string;   // + что произошло на самом деле: альтернативная история не сочиняется
+  consequenceCaption?: string;   // что произошло на самом деле: альтернативная история не сочиняется
 }
 
 /** Общая часть всех механик. */
@@ -346,22 +441,22 @@ export interface QuizBase {
   question: string;
   hint?: string;
   curiosityFact: string;         // факт-награда после ответа
-  explanation: string;           // + почему ответ верен
-  bibliographyIds: Id[];         // + на чём основаны вопрос и факт-награда
-  points?: number;               // + база очков, по умолчанию 1000
-  difficulty?: 1 | 2 | 3;        // +
-  exam?: ExamTaskRef;            // +
+  explanation: string;           // почему ответ верен
+  provenance: Provenance[];      // на чём основаны вопрос и факт-награда
+  points?: number;               // база очков, по умолчанию 1000
+  difficulty?: 1 | 2 | 3;
+  exam?: ExamTaskRef;
 }
 
 /** «Гео-снайпер»: метка на глобусе; очки — за точность в километрах и за скорость. */
 export interface GeoSniperQuiz extends QuizBase {
   type: 'geo-sniper';
   targetCoord: GeoCoordinate;
-  toleranceKm: number;           // дальше этого расстояния очков нет
-  revealLabel: string;           // + подпись точки после ответа: «Фили»
+  toleranceKm: number;
+  revealLabel: string;
 }
 
-/** Выбор манёвра в критический момент. Имя на экране — из `quizLabels` пакета. */
+/** Выбор манёвра в критический момент. Имя на экране — из `quizLabels` картриджа. */
 export interface CommanderChoiceQuiz extends QuizBase {
   type: 'commander-choice';
   options: QuizOption[];
@@ -370,7 +465,7 @@ export interface CommanderChoiceQuiz extends QuizBase {
 /** «Детектив архивов»: чей это документ и к какому моменту он относится. */
 export interface ArchiveDetectiveQuiz extends QuizBase {
   type: 'archive-detective';
-  sourceId: Id;                  // + карточка первоисточника, по которой задан вопрос
+  nodeId: Id;                    // узел сетки синхронии, по которому задан вопрос
   options: QuizOption[];
 }
 
@@ -380,26 +475,22 @@ export interface BlitzDuelQuiz extends QuizBase {
   options: QuizOption[];
 }
 
-/** + Пятая механика: найти деталь на полотне или в рукописи. */
+/** Найти деталь на полотне или в рукописи. */
 export interface ArtworkDetailQuiz extends QuizBase {
   type: 'artwork-detail';
   artworkId: Id;
-  target: { x: Unit01; y: Unit01 };  // где искомая деталь
-  toleranceFraction: Unit01;         // радиус попадания в долях ширины изображения
-  revealFocusPointId?: Id;           // какую точку фокуса показать после ответа
+  target: { x: Unit01; y: Unit01 };
+  toleranceFraction: Unit01;
+  revealFocusPointId?: Id;
 }
 
-/**
- * ~ В эталоне это один интерфейс с необязательными полями. Здесь — объединение по `type`:
- * компилятор не даст описать «Гео-снайпер» без цели, а выбор — без вариантов.
- */
 export type GlobeQuizChallenge =
   | GeoSniperQuiz | CommanderChoiceQuiz | ArchiveDetectiveQuiz | BlitzDuelQuiz | ArtworkDetailQuiz;
 
 export type QuizType = GlobeQuizChallenge['type'];
 
 /**
- * + Имена механик на экране. Пакет переопределяет любое из них. По умолчанию:
+ * Имена механик на экране. Картридж переопределяет любое из них. По умолчанию:
  * geo-sniper — «Гео-снайпер», commander-choice — «Точка поворота», archive-detective — «Детектив архивов»,
  * blitz-duel — «Блиц-дуэль», artwork-detail — «Деталь полотна».
  */
@@ -407,47 +498,48 @@ export type QuizLabels = Partial<Record<QuizType, string>>;
 
 /* ───────────────────────────── Капсулы времени и сенсорный слой ───────────────────────────── */
 
-/** + Вещь или подробность, которую можно рассмотреть: мундир, ружьё, паёк, цена, погода дня, картина. */
+/** Вещь или подробность, которую можно рассмотреть: мундир, ружьё, паёк, цена, погода дня, картина. */
 export interface TimeCapsule {
   id: Id;
   kind: 'uniform' | 'weapon' | 'ration' | 'price' | 'object' | 'weather' | 'daily-life' | 'construction' | 'artwork';
   title: string;
   text: string;                  // до 180 знаков
   timeOffset: Unit01;            // когда капсула доступна внутри главы
-  facts: { label: string; value: string; bibliographyId: Id; certainty: Certainty }[];
+  facts: { label: string; value: string; provenance: Provenance }[];
   image?: ImageRef;
-  artworkId?: Id;                // + разбор полотна или рукописи из `artworks` главы
+  artworkId?: Id;
 }
 
-/** + Погода дня как запись с источником. */
+/** Погода дня как запись с источником. */
 export interface WeatherRecord {
   sky: 'clear' | 'cloud' | 'overcast' | 'fog' | 'rain' | 'sleet' | 'snow' | 'blizzard';
   tempC?: { min?: number; max?: number };
   wind?: string;
-  bibliographyId?: Id;
-  certainty: Certainty;
+  provenance: Provenance;
 }
 
-/** + Сенсорная деталь. Реконструкция без источника так и помечается. */
+/** Сенсорная деталь. Реконструкция без источника так и помечается. */
 export interface SensoryDetail {
   sense: 'smell' | 'sound' | 'sight' | 'touch' | 'taste';
   text: string;
   basis: 'source' | 'reconstruction';
-  bibliographyId?: Id;           // обязателен при basis: 'source'
+  provenance?: Provenance;       // обязательно при basis: 'source'
 }
 
-/* ───────────────────────────── Глава ───────────────────────────── */
+/* ───────────────────────────── Хребет времени (chronology_spine) ───────────────────────────── */
 
-/** Микро-сцена на 12–20 секунд: титр и ответ на «Что · Где · Когда» в эту секунду. */
+/** Сцена на 12–20 секунд: титр и ответ на «Что · Где · Когда» в эту секунду. */
 export interface NarrativeBeat {
   timeOffset: Unit01;            // смещение внутри главы
   caption: string;               // субтитр до 180 знаков, читается за 6 секунд
-  what?: string;                 // + «Что»: по умолчанию — заголовок главы
-  where?: PlaceRef;              // + «Где»: по умолчанию — место главы
-  date?: HistoricalDate;         // + «Когда»: между сценами дата идёт плавно
-  camera?: CameraKeyframe;       // + свой план сцены
-  durationSec?: number;          // + длительность при воспроизведении, 12–20
-  bibliographyIds?: Id[];        // + на чём основан титр
+  what?: string;                 // «Что»: по умолчанию — заголовок главы
+  where?: PlaceRef;              // «Где»: по умолчанию — место главы
+  date?: HistoricalDate;         // «Когда»: между сценами дата идёт плавно
+  camera?: CameraKeyframe;       // свой план сцены
+  durationSec?: number;          // длительность при воспроизведении, 12–20
+  provenance: Provenance[];      // на чём основан титр: не меньше одной ссылки
+  /** + Узел сетки синхронии, чья выдержка выходит на главный экран в этой сцене (кинетическая цитата). */
+  pullQuoteNodeId?: Id;
 }
 
 export interface ChronoChapter {
@@ -456,33 +548,31 @@ export interface ChronoChapter {
   title: string;                 // короткий кинематографический заголовок (2–4 слова)
   subtitle: string;              // подзаголовок по учебнику
   dateDisplay: string;           // «26 августа (7 сентября) 1812 г.»
-  timelineStart: Unit01;         // позиция на общем скруббере
+  timelineStart: Unit01;         // позиция на общей ленте времени
   timelineEnd: Unit01;
   mood: MoodId;
   sensorySummary: {
     weather: string;             // экранная строка погоды
     smellAndSound: string;       // экранная строка запахов и звуков
     colorPaletteHex: HexColor[];
-    weatherRecord?: WeatherRecord;  // +
-    details?: SensoryDetail[];      // +
+    weatherRecord?: WeatherRecord;
+    details?: SensoryDetail[];
   };
   camera: CameraKeyframe;        // общий план главы
-  vectors: Trajectory[];         // ~ армии и, для других тем, культурные траектории
+  vectors: Trajectory[];
   narrativeBeats: NarrativeBeat[];
-  primarySources: PrimarySourceArtifact[];
   fgosMarker: FgosExamMarker;
   quizzes: GlobeQuizChallenge[];
 
-  date: HistoricalDate;          // + машинная дата главы; сверяется с dateDisplay
-  place: PlaceRef;               // + место главы
-  places?: PlaceLabel[];         // + подписи на глобусе
-  capsules?: TimeCapsule[];      // +
-  artworks?: ArtworkInspection[]; // + разбор полотен и рукописей
+  date: HistoricalDate;          // машинная дата главы; сверяется с dateDisplay
+  place: PlaceRef;               // место главы
+  places?: PlaceLabel[];         // подписи на глобусе
+  capsules?: TimeCapsule[];
 }
 
-/* ───────────────────────────── Попечитель пакета ───────────────────────────── */
+/* ───────────────────────────── Попечитель картриджа ───────────────────────────── */
 
-/** + Музей, галерея, архив или фонд, при поддержке которого выпущен пакет. */
+/** Музей, галерея, архив или фонд, при поддержке которого выпущен картридж. */
 export interface CuratorAttribution {
   role: 'museum' | 'gallery' | 'foundation' | 'archive' | 'library' | 'university' | 'patron';
   name: string;
@@ -493,50 +583,59 @@ export interface CuratorAttribution {
   agreementRef?: string;         // письмо или договор: номер и дата
 }
 
-/* ───────────────────────────── Пакет эпохи ───────────────────────────── */
+/* ───────────────────────────── Картридж ───────────────────────────── */
 
-export interface HistoricalEraPackage {
-  schemaVersion: '1.0';          // + меняется только вместе с миграцией пакетов
+export interface SynchronyCartridge {
+  schemaVersion: '2.0';          // меняется только вместе с миграцией картриджей
   eraId: string;
   title: string;
   curriculumStandard: string;    // «ФГОС ООО / СОО, Историко-культурный стандарт РФ»
-  globalTimelineRange: {
-    startDate: IsoDate;          // ~ машинная дата по новому стилю
-    endDate: IsoDate;
-  };
-  chapters: ChronoChapter[];
+  globalTimelineRange: { startDate: IsoDate; endDate: IsoDate };
+  locale: 'ru';                  // язык картриджа; переводы подключаются отдельными файлами-накладками
+  /** + Как показывать даты: в двух стилях (Россия до февраля 1918 г.) или в одном. */
+  calendar: 'julian-gregorian' | 'gregorian';
 
-  locale: 'ru';                  // + язык пакета; переводы подключаются отдельными файлами-накладками
-  factions: Faction[];           // +
-  moods?: MoodPreset[];          // + настроения эпохи сверх базовых
-  vectors?: Trajectory[];        // + сквозные линии, идущие через несколько глав
-  bibliography: BibliographyEntry[]; // +
-  quizLabels?: QuizLabels;       // + имена механик на экране
-  curators?: CuratorAttribution[]; // + попечители пакета
+  chapters: ChronoChapter[];     // chronology_spine
+  regions: RegionNode[];         // regional_nodes
+  synchrony: SynchronyNode[];    // primary_sources: сетка «время × регион × линза»
+  artworks: ArtworkRecord[];     // visual_artifacts
+  lensLabels?: Partial<Record<Lens, string>>;   // perspective_lenses: имена линз на экране
+  sources: SourceRecord[];       // библиотека источников: на неё ссылается каждое происхождение
+
+  factions: Faction[];
+  moods?: MoodPreset[];
+  vectors?: Trajectory[];        // сквозные линии, идущие через несколько глав
+  strengthCounter?: StrengthCounter;   // + счётчик численности на экране
+  methodNotes?: string[];        // + как читать карту: строки для панели источников
+  quizLabels?: QuizLabels;
+  curators?: CuratorAttribution[];
 }
+
+/** Прежнее имя типа: пакет эпохи. */
+export type HistoricalEraPackage = SynchronyCartridge;
 
 /* ───────────────────────────── Личный атлас ───────────────────────────── */
 
 /**
- * + Избранное пользователя с его заметками. Живёт на устройстве (localStorage, ключ `chrono.personal-atlas.v1`),
+ * Избранное пользователя с его заметками. Живёт на устройстве (localStorage, ключ `chrono.personal-atlas.v2`),
  * выгружается и загружается одним файлом JSON; на сервер ничего не уходит. В режиме киоска атлас выключен.
- * К пакету эпохи не относится: это данные читателя, а не издателя.
+ * К картриджу не относится: это данные читателя, а не издателя.
  */
 export type AtlasItemRef =
   | { kind: 'beat'; eraId: Id; chapterId: Id; timeOffset: Unit01 }
-  | { kind: 'source'; eraId: Id; chapterId: Id; sourceId: Id; excerpt?: string }
+  | { kind: 'node'; eraId: Id; nodeId: Id; excerpt?: string }
   | { kind: 'capsule'; eraId: Id; chapterId: Id; capsuleId: Id }
-  | { kind: 'artwork-fragment'; eraId: Id; chapterId: Id; artworkId: Id; x: Unit01; y: Unit01; zoom: number; focusPointId?: Id }
+  | { kind: 'artwork-fragment'; eraId: Id; artworkId: Id; x: Unit01; y: Unit01; zoom: number; focusPointId?: Id }
   | { kind: 'place'; eraId: Id; placeId: Id };
 
 export interface PersonalAtlasEntry {
   id: Id;
   savedAt: string;               // ISO 8601 с временем
   ref: AtlasItemRef;
-  t?: Unit01;                    // момент общего таймлайна, к которому можно вернуться
+  t?: Unit01;                    // момент общей ленты времени, к которому можно вернуться
   note?: string;                 // личная заметка
   tags?: string[];
-  snapshot: {                    // что показать, если пакета эпохи нет под рукой
+  snapshot: {                    // что показать, если картриджа нет под рукой
     title: string;
     text?: string;
     credit?: string;             // источник цитаты или подпись изображения
@@ -544,42 +643,25 @@ export interface PersonalAtlasEntry {
 }
 
 export interface PersonalAtlas {
-  schemaVersion: '1.0';
+  schemaVersion: '2.0';
   product: string;               // название продукта на момент выгрузки
   exportedAt?: string;
   entries: PersonalAtlasEntry[];
 }
 
 /*
- * ОТЛИЧИЯ ОТ ЭТАЛОННОЙ СХЕМЫ (раздел 4 производственного документа)
+ * ЧТО ИЗМЕНИЛОСЬ ОТ ВЕРСИИ 1.0 К 2.0 (миграция: tools/migrate_era_v2.py)
  *
- * Сохранено: все девять сущностей и все их поля под прежними именами.
- *
- * Уточнено (~):
- *   1. GlobeQuizChallenge — объединение механик по `type` вместо одного интерфейса с необязательными полями.
- *   2. ArmyVector.faction — ссылка на справочник сторон пакета: у другой эпохи другие стороны.
- *   3. ChronoChapter.mood — имя настроения; пять настроений 1812 года остаются типом EraMood.
- *   4. globalTimelineRange и colorPaletteHex — типизированные дата и цвет вместо произвольной строки.
- *   5. CameraKeyframe.distance — единица названа: километры по лучу зрения.
- *   6. ChronoChapter.vectors — принимает любую траекторию, не только армию.
- *
- * Добавлено (+):
- *   1. Проверяемость: BibliographyEntry, Citation, Certainty (V/S/U) и ссылка на источник у цитат, титров,
- *      погоды, численности, фактов капсул и вопросов.
- *   2. Учебник: TextbookRef с признаком `verified` и дословной формулировкой; ExamTaskRef.
- *   3. Время: HistoricalDate (машинная дата по новому стилю) рядом с экранной строкой.
- *   4. «Что · Где · Когда» в каждой сцене: what, where, date и свой план камеры у NarrativeBeat.
- *   5. Армии: численность вдоль пути (ширина ленты), время в точках маршрута, обозы, сквозные линии пакета.
- *   6. Настроение как данные (MoodPreset) и справочник сторон (Faction) — основа «конструктора эпох».
- *   7. Капсулы времени (TimeCapsule), запись погоды (WeatherRecord), сенсорные детали с пометкой реконструкции.
- *   8. Подписи на глобусе (PlaceLabel) с историческим и нынешним именем места.
- *   9. Изображения с лицензией и подписью (ImageRef); оригинал и переводчик для иноязычных источников.
- *  10. schemaVersion и locale у пакета.
- *
- * Добавлено по решению автора проекта 30 ноября 2026 г. (задел под искусство, литературу и «Личный атлас»):
- *  11. Универсальные траектории: CultureTrajectory и стили journey, character-path, expedition, diffusion, provenance.
- *  12. Музейный разбор: ArtworkInspection с точками фокуса, титром и проверкой; пятая механика artwork-detail.
- *  13. Личный атлас: PersonalAtlas и PersonalAtlasEntry — избранное с заметками, на устройстве, с выгрузкой в файл.
- *  14. Попечитель пакета: CuratorAttribution в HistoricalEraPackage.
- *  15. Имена механик на экране: QuizLabels в пакете (commander-choice по умолчанию — «Точка поворота»).
+ *  1. Пакет эпохи назван картриджем синхронии (SynchronyCartridge); прежнее имя типа осталось синонимом.
+ *  2. Библиография стала библиотекой источников (`sources`: SourceRecord) с родом источника из белого списка;
+ *     пары «bibliographyId + certainty» заменены объектом Provenance, обязательным у каждого узла содержания.
+ *  3. Появились регионы (`regions`), сетка синхронии (`synchrony`: SynchronyNode) и пять линз (Lens).
+ *     Карточки первоисточников главы (PrimarySourceArtifact) вошли в сетку синхронии как её узлы.
+ *  4. Полотна и листы вынесены на уровень картриджа (`artworks`: ArtworkRecord); запись может жить без изображения.
+ *  5. Экзаменационный слой получил опоры в официальных документах (CurriculumRef) с происхождением.
+ *  6. Из движка в данные ушло последнее, что знало о 1812 годе: счётчик численности (strengthCounter), цвет
+ *     зимнего отступления стороны (Faction.frostColor), пояснения к карте (methodNotes), способ показа дат (calendar).
+ *  7. Настроения — только данные: закрытый список настроений 1812 года из типа убран.
+ *  8. У сцены может быть кинетическая цитата: выдержка узла синхронии на главном экране (pullQuoteNodeId).
+ *  9. Личный атлас ссылается на узел сетки (`node`) вместо карточки главы; версия его схемы — 2.0.
  */

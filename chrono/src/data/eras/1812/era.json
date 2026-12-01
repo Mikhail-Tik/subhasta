@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "2.0",
   "eraId": "war-1812",
   "title": "Отечественная война 1812 года",
   "curriculumStandard": "ФГОС ООО / СОО, Историко-культурный стандарт РФ",
@@ -19,7 +19,8 @@
       "id": "coalition",
       "label": "Великая армия",
       "role": "enemy",
-      "color": "vermilion"
+      "color": "vermilion",
+      "frostColor": "lazurite"
     },
     {
       "id": "partisans",
@@ -194,5 +195,15 @@
         "blizzard": 0.9
       }
     }
+  ],
+  "calendar": "julian-gregorian",
+  "strengthCounter": {
+    "factionId": "coalition",
+    "label": "Великая армия · по Минару",
+    "mainLabel": "главные силы"
+  },
+  "methodNotes": [
+    "Ширина красной ленты — численность по Минару (1869); число на экране — всегда его собственное, у последней пройденной точки.",
+    "Золотые линии — пути русских армий по опорным пунктам, без масштаба численности."
   ]
 }

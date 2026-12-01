@@ -96,10 +96,10 @@ if (!browser) {
       if (s.calls > calls) { calls = s.calls; heaviest = i / 40; }
       triangles = Math.max(triangles, s.triangles);
       let area = box(document.querySelector('.cg-tl'));
-      for (const el of document.querySelectorAll('.cg-title, .cg-top, .cg-film, .cg-hint')) area += ink(el);
+      for (const el of document.querySelectorAll('.cg-title, .cg-top, .cg-film, .cg-hint, .cg-quote')) area += ink(el);
       if (area / screen > titles) { titles = area / screen; widest = i / 40; }
       let sum = 0;
-      for (const el of document.querySelectorAll('.cg-title .cg-kick, .cg-h1, .cg-sub, .cg-cap, .cg-air, .cg-triad, .cg-tl, .cg-top, .cg-hint')) sum += box(el);
+      for (const el of document.querySelectorAll('.cg-title .cg-kick, .cg-h1, .cg-sub, .cg-cap, .cg-air, .cg-triad, .cg-tl, .cg-top, .cg-hint, .cg-quote')) sum += box(el);
       blocks = Math.max(blocks, sum / screen);
     }
     times.sort((a, b) => a - b);

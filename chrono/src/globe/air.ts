@@ -8,8 +8,9 @@ export class Air {
   readonly group = new THREE.Group();
   private readonly halo: THREE.Mesh<THREE.SphereGeometry, THREE.ShaderMaterial>;
   private readonly stars: THREE.Points<THREE.BufferGeometry, THREE.PointsMaterial>;
+  private readonly starDot: THREE.CanvasTexture;
 
-  constructor(pixelRatio: number) {
+  constructor() {
     this.halo = new THREE.Mesh(new THREE.SphereGeometry(SHELL, 128, 64), new THREE.ShaderMaterial({
       vertexShader: AIR_VERT, fragmentShader: AIR_FRAG, side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
       uniforms: { sun: { value: new THREE.Vector3(1, 0, 0) }, camP: { value: new THREE.Vector3() }, rim: { value: new THREE.Vector3(1, 0.8, 0.55) }, shell: { value: SHELL } },
@@ -24,7 +25,14 @@ export class Air {
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(a, 3));
-    this.stars = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xcfd6e6, size: 1.4 * pixelRatio, sizeAttenuation: false, transparent: true, opacity: 0.5, depthWrite: false }));
+    /* a star is a soft round point of light, a pixel and a half across on any screen (three.js scales the size by the pixel ratio) */
+    const dot = document.createElement('canvas');
+    dot.width = dot.height = 32;
+    const ctx = dot.getContext('2d')!, glow = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+    glow.addColorStop(0, 'rgba(255,255,255,1)'); glow.addColorStop(0.35, 'rgba(255,255,255,.7)'); glow.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, 32, 32);
+    this.starDot = new THREE.CanvasTexture(dot);
+    this.stars = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xcfd6e6, map: this.starDot, size: 2.4, sizeAttenuation: false, transparent: true, opacity: 0.62, depthWrite: false }));
     this.group.add(this.stars, this.halo);
   }
 
@@ -32,6 +40,6 @@ export class Air {
 
   dispose(): void {
     this.halo.geometry.dispose(); this.halo.material.dispose();
-    this.stars.geometry.dispose(); this.stars.material.dispose();
+    this.stars.geometry.dispose(); this.stars.material.dispose(); this.starDot.dispose();
   }
 }

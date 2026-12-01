@@ -51,25 +51,28 @@ export const formatHour = (h: number): string => { const t = Math.round(h * 60);
 
 export type YearSuffix = ' г.' | ' года' | '';
 
-/** One day in both styles: «26 августа (7 сентября) 1812 г.», «12 (24) июня 1812 г.», «25 декабря 1812 г. (6 января 1813 г.)». */
-export function formatDualDay(iso: string, suffix: YearSuffix = ' г.'): string {
+/** One day in both styles: «26 августа (7 сентября) 1812 г.», «12 (24) июня 1812 г.», «25 декабря 1812 г. (6 января 1813 г.)».
+    A cartridge whose calendar is one style (after February 1918, or outside Russia) passes `dual = false`: «7 сентября 1812 г.». */
+export function formatDualDay(iso: string, suffix: YearSuffix = ' г.', dual = true): string {
   const n = parseIso(iso), o = oldStyle(iso);
+  if (!dual) return `${n.d} ${GEN[n.m - 1]} ${n.y}${suffix}`;
   if (o.y !== n.y) return `${o.d} ${GEN[o.m - 1]} ${o.y}${suffix} (${n.d} ${GEN[n.m - 1]} ${n.y}${suffix})`;
   if (o.m !== n.m) return `${o.d} ${GEN[o.m - 1]} (${n.d} ${GEN[n.m - 1]}) ${n.y}${suffix}`;
   return `${o.d} (${n.d}) ${GEN[o.m - 1]} ${n.y}${suffix}`;
 }
 const span = (a: Ymd, b: Ymd): string => (a.m === b.m ? `${a.d}–${b.d} ${GEN[a.m - 1]}` : `${a.d} ${GEN[a.m - 1]} — ${b.d} ${GEN[b.m - 1]}`);
 /** A day or a run of days in both styles: «4–6 (16–18) августа 1812 г.». */
-export function formatDual(start: string, end?: string, suffix: YearSuffix = ' г.'): string {
-  if (!end || end === start) return formatDualDay(start, suffix);
+export function formatDual(start: string, end?: string, suffix: YearSuffix = ' г.', dual = true): string {
+  if (!end || end === start) return formatDualDay(start, suffix, dual);
   const n1 = parseIso(start), n2 = parseIso(end), o1 = oldStyle(start), o2 = oldStyle(end);
+  if (!dual) return n1.y === n2.y ? `${span(n1, n2)} ${n1.y}${suffix}` : `${formatDualDay(start, suffix, false)} — ${formatDualDay(end, suffix, false)}`;
   if (o1.y !== n2.y || o1.y !== o2.y || n1.y !== n2.y) return `${formatDualDay(start, suffix)} — ${formatDualDay(end, suffix)}`;
   if (o1.m === o2.m && n1.m === n2.m && o1.m === n1.m) return `${o1.d}–${o2.d} (${n1.d}–${n2.d}) ${GEN[o1.m - 1]} ${n1.y}${suffix}`;
   return `${span(o1, o2)} (${span(n1, n2)}) ${n1.y}${suffix}`;
 }
 /** A month or a run of months, by the old style: «сентябрь — октябрь 1812 г.». */
-export function formatMonths(start: string, end?: string, suffix: YearSuffix = ' г.'): string {
-  const a = oldStyle(start), b = oldStyle(end ?? start);
+export function formatMonths(start: string, end?: string, suffix: YearSuffix = ' г.', dual = true): string {
+  const a = dual ? oldStyle(start) : parseIso(start), b = dual ? oldStyle(end ?? start) : parseIso(end ?? start);
   if (a.y !== b.y) return `${NOM[a.m - 1]} ${a.y}${suffix} — ${NOM[b.m - 1]} ${b.y}${suffix}`;
   return a.m === b.m ? `${NOM[a.m - 1]} ${a.y}${suffix}` : `${NOM[a.m - 1]} — ${NOM[b.m - 1]} ${a.y}${suffix}`;
 }

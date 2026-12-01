@@ -7,7 +7,6 @@
     "commander": "М. Б. Барклай-де-Толли",
     "progressStart": 0,
     "progressEnd": 1,
-    "bibliographyId": "subhasta-war1812",
     "path": [
       {
         "lat": 54.687,
@@ -42,7 +41,12 @@
         "date": "1812-08-16",
         "place": "Смоленск"
       }
-    ]
+    ],
+    "provenance": {
+      "sourceId": "bre-1812",
+      "citationDetail": "опорные пункты пути; линия схематична, ждёт сверки",
+      "certainty": "U"
+    }
   },
   {
     "id": "ru-2nd-army",
@@ -52,7 +56,6 @@
     "commander": "П. И. Багратион",
     "progressStart": 0,
     "progressEnd": 1,
-    "bibliographyId": "subhasta-war1812",
     "path": [
       {
         "lat": 53.16,
@@ -93,7 +96,12 @@
         "date": "1812-08-16",
         "place": "Смоленск"
       }
-    ]
+    ],
+    "provenance": {
+      "sourceId": "bre-1812",
+      "citationDetail": "опорные пункты пути; линия схематична, ждёт сверки",
+      "certainty": "U"
+    }
   },
   {
     "id": "ru-main-retreat",
@@ -103,7 +111,6 @@
     "commander": "М. Б. Барклай-де-Толли; с 17 (29) августа — М. И. Кутузов",
     "progressStart": 0,
     "progressEnd": 1,
-    "bibliographyId": "subhasta-war1812",
     "path": [
       {
         "lat": 54.7818,
@@ -161,7 +168,12 @@
         "date": "1812-09-14",
         "place": "Москва"
       }
-    ]
+    ],
+    "provenance": {
+      "sourceId": "bre-1812",
+      "citationDetail": "опорные пункты пути; линия схематична, ждёт сверки",
+      "certainty": "U"
+    }
   },
   {
     "id": "ru-flank-march",
@@ -171,7 +183,6 @@
     "commander": "М. И. Кутузов",
     "progressStart": 0,
     "progressEnd": 1,
-    "bibliographyId": "subhasta-war1812",
     "path": [
       {
         "lat": 55.752,
@@ -200,7 +211,12 @@
         "at": 0.507,
         "place": "Тарутино"
       }
-    ]
+    ],
+    "provenance": {
+      "sourceId": "bre-1812",
+      "citationDetail": "опорные пункты пути; линия схематична, ждёт сверки",
+      "certainty": "U"
+    }
   },
   {
     "id": "ru-to-maloyaroslavets",
@@ -210,7 +226,6 @@
     "commander": "М. И. Кутузов",
     "progressStart": 0,
     "progressEnd": 1,
-    "bibliographyId": "subhasta-war1812",
     "path": [
       {
         "lat": 55.1636,
@@ -224,7 +239,12 @@
         "date": "1812-10-24",
         "place": "Малоярославец"
       }
-    ]
+    ],
+    "provenance": {
+      "sourceId": "bre-1812",
+      "citationDetail": "опорные пункты пути; линия схематична, ждёт сверки",
+      "certainty": "U"
+    }
   },
   {
     "id": "ru-pursuit",
@@ -234,7 +254,6 @@
     "commander": "М. И. Кутузов",
     "progressStart": 0,
     "progressEnd": 1,
-    "bibliographyId": "subhasta-war1812",
     "path": [
       {
         "lat": 55.0167,
@@ -270,7 +289,12 @@
         "at": 0.78,
         "place": "Копыс"
       }
-    ]
+    ],
+    "provenance": {
+      "sourceId": "bre-1812",
+      "citationDetail": "опорные пункты пути; линия схематична, ждёт сверки",
+      "certainty": "U"
+    }
   },
   {
     "id": "ru-wittgenstein",
@@ -280,7 +304,6 @@
     "commander": "П. Х. Витгенштейн",
     "progressStart": 0,
     "progressEnd": 1,
-    "bibliographyId": "subhasta-war1812",
     "path": [
       {
         "lat": 55.483,
@@ -306,7 +329,12 @@
         "date": "1812-11-28",
         "place": "Студёнка"
       }
-    ]
+    ],
+    "provenance": {
+      "sourceId": "bre-1812",
+      "citationDetail": "опорные пункты пути; линия схематична, ждёт сверки",
+      "certainty": "U"
+    }
   },
   {
     "id": "ru-chichagov",
@@ -316,7 +344,6 @@
     "commander": "П. В. Чичагов",
     "progressStart": 0,
     "progressEnd": 1,
-    "bibliographyId": "subhasta-war1812",
     "path": [
       {
         "lat": 53.9,
@@ -336,6 +363,11 @@
         "date": "1812-11-28",
         "place": "Березина"
       }
-    ]
+    ],
+    "provenance": {
+      "sourceId": "bre-1812",
+      "citationDetail": "опорные пункты пути; линия схематична, ждёт сверки",
+      "certainty": "U"
+    }
   }
 ]

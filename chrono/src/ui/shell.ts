@@ -1,9 +1,13 @@
 /* ui/shell.ts — the titles over the globe. The globe is the screen; the interface is a film's titling: a kicker, a title,
-   one line of story, and the three answers every second of the film can give — what, where, when. */
+   one line of story, the three answers every second of the film can give — what, where, when — and, where a scene has them,
+   the words of someone who was there, coming up word by word while the scene is held. */
 import { PRODUCT_NAME } from '../brand';
+import { formatDual, formatMonths } from '../core/calendar';
 import type { EraIndex } from '../core/era';
 import type { Frame } from '../core/frame';
+import { clamp } from '../core/math';
 import type { Box } from '../globe/labels';
+import type { SynchronyNode } from '../types/chronoglobe';
 import { coords, men, roman } from './format';
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text?: string): HTMLElementTagNameMap[K] => {
@@ -18,6 +22,11 @@ export class Shell {
   readonly labels = h('div', 'cg-labels');
   readonly timeline = h('footer', 'cg-tl');
   readonly sourcesButton = h('button', 'cg-link', 'Источники');
+  readonly synchronyButton = h('button', 'cg-link cg-link-sync', 'В это же время');
+  /** The words on the main stage were touched: the inspector opens at their card. */
+  onQuote: (nodeId: string) => void = () => {};
+  /** Other boxes the names on the globe must keep clear of (an open panel). */
+  extraKeep: () => Box[] = () => [];
   private readonly root: HTMLElement;
   private readonly title = h('header', 'cg-title');
   private readonly kick = h('div', 'cg-kick');
@@ -37,7 +46,13 @@ export class Shell {
   private readonly bar = h('i', '');
   private readonly loadNote = h('p', '', 'Загрузка рельефа');
   private readonly hint = h('p', 'cg-hint');
+  private readonly quote = h('button', 'cg-quote');
+  private readonly quoteText = h('span', 'cg-quote-text');
+  private readonly quoteBy = h('span', 'cg-quote-by');
+  private words: HTMLElement[] = [];
+  private shownWords = -1; private quoteNode: SynchronyNode | null = null;
   private shownKey = -1; private shownChapter = -1;
+  private readonly narrow = matchMedia('(max-width:760px),(max-aspect-ratio:4/5)');
   private cache = new Map<HTMLElement, string>();
   private rects: Box[] = [];
   private rectsStale = true;
@@ -47,8 +62,11 @@ export class Shell {
     this.canvas.setAttribute('aria-label', 'Глобус: ход кампании на карте');
     this.title.append(this.kick, this.h1, this.sub);
     const top = h('nav', 'cg-top');
-    top.append(h('span', 'cg-era', `Эпоха · ${ix.pkg.title}`), h('i', ''), this.sourcesButton);
-    this.sourcesButton.type = 'button';
+    top.append(h('span', 'cg-era', `Эпоха · ${ix.pkg.title}`), h('i', ''), this.synchronyButton, this.sourcesButton);
+    this.sourcesButton.type = 'button'; this.synchronyButton.type = 'button';
+    this.quote.type = 'button'; this.quote.hidden = true;
+    this.quote.append(this.quoteText, this.quoteBy);
+    this.quote.addEventListener('click', () => { if (this.quoteNode) this.onQuote(this.quoteNode.id); });
 
     const triad = h('dl', 'cg-triad');
     const cell = (label: string, value: HTMLElement, cls = 'cg-cell'): HTMLElement => { const d = h('div', cls); d.append(h('dt', '', label), value); return d; };
@@ -62,14 +80,16 @@ export class Shell {
     const track = h('div', 'cg-load-bar'); track.append(this.bar);
     loadTitle.append(h('div', 'cg-kick', PRODUCT_NAME), h('div', 'cg-load-name', ix.pkg.title), track, this.loadNote);
     this.loader.append(loadTitle);
-    this.hint.textContent = matchMedia('(pointer: coarse)').matches ? 'Проведите по линии времени' : 'Тяните линию времени · пробел — пуск';
+    this.hint.textContent = matchMedia('(pointer: coarse)').matches ? 'Листайте вверх · линия времени внизу' : 'Крутите колесо или тяните линию времени · пробел — пуск';
 
-    this.root.append(this.canvas, h('div', 'cg-grade'), h('div', 'cg-grain'), this.labels, this.title, top, this.film, this.hint, this.timeline, this.loader);
+    this.root.append(this.canvas, h('div', 'cg-grade'), h('div', 'cg-grain'), this.labels, this.title, top, this.quote, this.film, this.hint, this.timeline, this.loader);
     host.append(this.root);
     addEventListener('resize', () => { this.rectsStale = true; });
   }
 
   get element(): HTMLElement { return this.root; }
+  /** The room the titles take has changed (a panel opened or closed). */
+  stale(): void { this.rectsStale = true; }
 
   progress(done: number): void { this.bar.style.transform = `scaleX(${Math.min(1, Math.max(0.04, done)).toFixed(3)})`; }
   ready(): void { this.root.classList.add('cg-ready'); setTimeout(() => this.loader.remove(), 900); this.rectsStale = true; }
@@ -100,8 +120,10 @@ export class Shell {
       this.set(this.cap, frame.caption);
       this.set(this.what, frame.what);
       this.set(this.whereName, frame.where.modernName ? `${frame.where.name} · ныне ${frame.where.modernName}` : frame.where.name);
+      this.setQuote(frame.quote);
       this.rectsStale = true;
     }
+    this.revealQuote(frame);
     this.title.style.opacity = frame.chapterTitles.toFixed(3);
     this.cap.style.opacity = this.what.style.opacity = this.whereName.style.opacity = frame.titles.toFixed(3);
     this.air.style.opacity = frame.titles.toFixed(3);
@@ -112,30 +134,66 @@ export class Shell {
     const s = frame.strength;
     this.armyCell.hidden = !s;
     if (s) {
-      const dt = this.armyCell.firstElementChild as HTMLElement;
-      this.set(dt, 'Великая армия · по Минару');
+      const dt = this.armyCell.firstElementChild as HTMLElement, counter = this.ix.pkg.strengthCounter;
+      this.set(dt, counter?.label ?? '');
       const total = men(s.total), text = `${total}|${s.main}`;
       if (this.cache.get(this.army) !== text) {
         this.cache.set(this.army, text);
-        const small = document.createElement('small'); small.textContent = `главные силы ${men(s.main)}`;
+        const small = document.createElement('small'); small.textContent = `${counter?.mainLabel ?? ''} ${men(s.main)}`;
         this.army.replaceChildren(total, small);
       }
     }
+  }
+
+  /** The scene's own words: an excerpt of the synchrony grid, set as one word per span so that it can come up word by word. */
+  private setQuote(node: SynchronyNode | null): void {
+    this.quoteNode = node?.excerpt ? node : null;
+    this.quote.hidden = !this.quoteNode;
+    this.words = []; this.shownWords = -1;
+    if (!this.quoteNode) return;
+    const x = this.quoteNode.excerpt!, d = this.quoteNode.date;
+    this.quoteText.replaceChildren();
+    this.quoteText.lang = x.translation ? 'ru' : x.lang;
+    for (const word of (x.translation?.text ?? x.text).split(/\s+/).filter(Boolean)) {
+      const span = document.createElement('span');
+      span.textContent = word;
+      this.words.push(span);
+      this.quoteText.append(span, ' ');
+    }
+    const when = d.precision === 'day' || d.precision === 'hour' ? formatDual(d.start, d.end, ' г.', this.ix.dual) : formatMonths(d.start, d.end, ' г.', this.ix.dual);
+    this.quoteBy.textContent = `${[x.speaker, x.addressee].filter(Boolean).join(' — ')}${x.speaker ? ' · ' : ''}${when}`;
+    this.quote.setAttribute('aria-label', `${x.translation?.text ?? x.text} — ${this.quoteBy.textContent}. Открыть источник`);
+  }
+  /** The words come up one after another through the first half of the hold and stay until the camera leaves. */
+  private revealQuote(frame: Frame): void {
+    if (!this.quoteNode) return;
+    this.quote.style.opacity = frame.titles.toFixed(3);
+    const n = this.words.length, up = frame.flight > 0 ? n : Math.round(clamp((frame.held - 0.06) / 0.5) * n);
+    if (up === this.shownWords) return;
+    this.shownWords = up;
+    this.words.forEach((w, i) => w.classList.toggle('cg-up', i < up));
+    this.quoteBy.classList.toggle('cg-up', up >= n);
   }
 
   /** The room the titles take: no name on the globe is ever set under them. */
   keep(): Box[] {
     if (!this.rectsStale) return this.rects;
     this.rectsStale = false;
+    /* on a narrow screen the scene's words stand under the chapter's title, however many lines the title takes */
+    this.quote.style.top = this.narrow.matches ? `${Math.round(this.title.getBoundingClientRect().bottom + 12)}px` : '';
     const out: Box[] = [];
-    for (const el of [this.kick, this.h1, this.sub, this.cap, this.air, this.film.lastElementChild as HTMLElement, this.timeline, this.sourcesButton.parentElement as HTMLElement]) {
-      if (!el || (el as HTMLElement).hidden) continue;
+    for (const el of [this.kick, this.h1, this.sub, this.cap, this.air, this.film.lastElementChild as HTMLElement, this.timeline, this.sourcesButton.parentElement as HTMLElement, this.quote]) {
+      /* a block the open inspector has put away keeps nothing: the globe has that room back */
+      if (!el || (el as HTMLElement).hidden || getComputedStyle(el).visibility === 'hidden') continue;
       const r = el.getBoundingClientRect();
       if (r.width && r.height) out.push({ x: r.left - 8, y: r.top - 6, w: r.width + 16, h: r.height + 12 });
     }
     /* and nothing below the line of time */
-    const tl = this.timeline.getBoundingClientRect();
-    out.push({ x: 0, y: tl.top - 10, w: innerWidth, h: innerHeight - tl.top + 10 });
+    if (getComputedStyle(this.timeline).visibility !== 'hidden') {
+      const tl = this.timeline.getBoundingClientRect();
+      out.push({ x: 0, y: tl.top - 10, w: innerWidth, h: innerHeight - tl.top + 10 });
+    }
+    out.push(...this.extraKeep());
     return (this.rects = out);
   }
 }

@@ -1,19 +1,22 @@
 /* core/clock.ts — the one clock.
 
-   It holds a single number, t from 0 to 1, and three ways of moving it: playing at the film's own pace, a hand on the timeline
-   (the shown moment follows the hand on a damped spring, so nothing ever snaps), and a flight to a chosen scene (the camera takes
-   its own arc there while the map runs through the time between). Everything else is read from sampleFrame(era, t). */
+   It holds a single number, t from 0 to 1, and four ways of moving it: playing at the film's own pace, a hand on the timeline
+   (the shown moment follows the hand on a damped spring, so nothing ever snaps), a flight to a chosen scene (the camera takes
+   its own arc there while the map runs through the time between), and a glide — the film's own road to the nearest scene, taken
+   when a scrolling hand lets go. Everything else is read from sampleFrame(era, t). */
 import { type EraIndex } from './era';
 import { type Frame, type Pose, flyPose, keyAt, sampleFrame } from './frame';
 import { clamp, lerp, smoother } from './math';
 
 interface Flight { t0: number; t1: number; from: Pose; elapsed: number; seconds: number }
+interface Glide { t0: number; t1: number; elapsed: number; seconds: number }
 
 export class Clock {
   t = 0;
   playing = false;
   private target = 0;
   private flight: Flight | null = null;
+  private glide: Glide | null = null;
   private settle: { from: Pose; w: number } | null = null;
   private last: Frame;
 
@@ -23,24 +26,36 @@ export class Clock {
   }
 
   get frame(): Frame { return this.last; }
-  get busy(): boolean { return this.playing || this.flight !== null || this.settle !== null || Math.abs(this.target - this.t) > 1e-6; }
+  get busy(): boolean { return this.playing || this.flight !== null || this.glide !== null || this.settle !== null || Math.abs(this.target - this.t) > 1e-6; }
+  /** Where the clock is heading: the moment a hand or a flight has asked for. */
+  get aim(): number { return this.target; }
 
-  play(): void { if (this.t >= 1) { this.t = this.target = 0; } this.flight = null; this.playing = true; }
+  play(): void { if (this.t >= 1) { this.t = this.target = 0; } this.flight = null; this.glide = null; this.playing = true; }
   pause(): void { this.playing = false; }
   toggle(): void { if (this.playing) this.pause(); else this.play(); }
 
   /** A hand on the timeline. */
   scrubTo(t: number): void {
     if (this.flight) { this.settle = { from: this.last.pose, w: 0 }; this.flight = null; }
-    this.playing = false;
+    this.playing = false; this.glide = null;
     this.target = clamp(t);
+  }
+  /** The film's own road to a moment, unhurried: the camera, the calendar and the lines pass through everything between. */
+  glideTo(t: number): void {
+    const t1 = clamp(t);
+    this.playing = false; this.flight = null;
+    if (Math.abs(t1 - this.t) < 1e-6) { this.glide = null; this.target = t1; return; }
+    /* as long as the film would take, but never a wait: between a third of a second and a second and a half */
+    const seconds = clamp(Math.abs(t1 - this.t) * this.pace((t1 + this.t) / 2) * 0.32, 0.35, 1.5);
+    this.glide = { t0: this.t, t1, elapsed: 0, seconds };
+    this.target = t1;
   }
   /** A flight to a moment: a chapter chosen, a step to the next scene. */
   flyTo(t: number): void {
     const t1 = clamp(t);
     if (Math.abs(t1 - this.t) < 1e-6) return;
     this.playing = false;
-    this.settle = null;
+    this.settle = null; this.glide = null;
     this.flight = { t0: this.t, t1, from: this.last.pose, elapsed: 0, seconds: clamp(1.1 + 5.2 * Math.abs(t1 - this.t), 1.1, 3.6) };
     this.target = t1;
   }
@@ -70,7 +85,12 @@ export class Clock {
       if (f.elapsed >= f.seconds) { this.t = f.t1; this.flight = null; this.last = sampleFrame(this.ix, this.t); }
       return this.last;
     }
-    if (this.playing) {
+    if (this.glide) {
+      const g = this.glide;
+      g.elapsed += step;
+      this.t = lerp(g.t0, g.t1, smoother(g.elapsed / g.seconds));
+      if (g.elapsed >= g.seconds) { this.t = g.t1; this.glide = null; }
+    } else if (this.playing) {
       this.target = clamp(this.target + step / this.pace(this.target));
       this.t = this.target;
       if (this.t >= 1) this.playing = false;

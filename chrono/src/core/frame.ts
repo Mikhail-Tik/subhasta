@@ -3,7 +3,7 @@
    sampleFrame(era, t) is a pure function: the same t gives the same frame, whether the film is playing or a hand has dragged the
    timeline there. The camera, the calendar, the sun, the air, every line on the map and the titles are all read from it; nothing
    keeps a state of its own between frames. */
-import type { PlaceRef } from '../types/chronoglobe';
+import type { PlaceRef, SynchronyNode } from '../types/chronoglobe';
 import { formatDualDay, formatHour, formatMonths, jdnToIso, dayOfYear } from './calendar';
 import { type BeatKey, type EraIndex, TRAVEL_SHARE, progressAt, strengthAt } from './era';
 import { type Vec3, EARTH_KM, angleBetween, clamp, hexToRgb, lerp, lerpAngle, llToVec, mix3, smoother, smoothstep, slerp, vecToLl } from './math';
@@ -17,6 +17,8 @@ export interface Frame {
   key: BeatKey;                 // the scene whose titles are on the screen
   chapterIndex: number;
   flight: number;               // 0 while a scene is held, 0–1 through the flight to the next one
+  held: number;                 // 0–1 through the time the scene is held; 1 from then on
+  quote: SynchronyNode | null;  // the scene's own words on the main stage: an excerpt from the synchrony grid
   titles: number;               // opacity of the scene's titles: they leave before the flight and come back on arrival
   chapterTitles: number;        // the same for the chapter's own title: it only leaves when the flight crosses into another chapter
   pose: Pose;
@@ -72,10 +74,10 @@ const mixAir = (a: Air, b: Air, e: number): Air => ({
   tint: mix3(a.tint, b.tint, e), snow: lerp(a.snow, b.snow, e), saturation: lerp(a.saturation, b.saturation, e), embers: lerp(a.embers, b.embers, e),
 });
 
-function whenOf(day: number, key: BeatKey, exact: boolean): string {
+function whenOf(day: number, key: BeatKey, exact: boolean, dual: boolean): string {
   const iso = jdnToIso(Math.floor(day));
-  if (exact && (key.precision === 'month' || key.precision === 'season')) return formatMonths(iso, undefined, '');
-  return formatDualDay(iso, '');
+  if (exact && (key.precision === 'month' || key.precision === 'season' || key.precision === 'year')) return formatMonths(iso, undefined, '', dual);
+  return formatDualDay(iso, '', dual);
 }
 
 /** The index of the scene that holds t: the last one that has begun. */
@@ -112,9 +114,10 @@ export function sampleFrame(ix: EraIndex, time: number): Frame {
   const at = titles >= 1 ? { lat: place.lat, lng: place.lng } : vecToLl(slerp(llToVec(pose.lat, pose.lng), llToVec(place.lat, place.lng), titles));
 
   return {
-    t, key: front, chapterIndex: front.chapterIndex, flight: linear, titles,
+    t, key: front, chapterIndex: front.chapterIndex, flight: linear, held: s, titles,
+    quote: front.beat.pullQuoteNodeId ? ix.nodes.get(front.beat.pullQuoteNodeId) ?? null : null,
     chapterTitles: b && !holding && a.chapterIndex !== b.chapterIndex ? titles : 1, pose, day,
-    when: whenOf(holding ? a.day : day, front, exact),
+    when: whenOf(holding ? a.day : day, front, exact, ix.dual),
     hour: (holding && a.precision === 'hour') || (sameDay && a.precision === 'hour' && b!.precision === 'hour') ? formatHour(hour) : null,
     what: front.what, where: front.where, at, caption: front.beat.caption,
     sun: { dayOfYear: dayOfYear(jdnToIso(Math.floor(day))), hour, lng: pose.lng },

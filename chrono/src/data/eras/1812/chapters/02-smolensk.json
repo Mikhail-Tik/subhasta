@@ -45,9 +45,12 @@
         "time": "13:00"
       },
       "durationSec": 14,
-      "bibliographyIds": [
-        "bre-1812",
-        "subhasta-war1812"
+      "provenance": [
+        {
+          "sourceId": "bre-1812",
+          "citationDetail": "статья «Отечественная война 1812»",
+          "certainty": "U"
+        }
       ]
     },
     {
@@ -67,10 +70,6 @@
         "time": "18:00"
       },
       "durationSec": 14,
-      "bibliographyIds": [
-        "bre-1812",
-        "subhasta-war1812"
-      ],
       "camera": {
         "target": {
           "lat": 54.78,
@@ -80,10 +79,16 @@
         "pitch": 65.0,
         "bearing": 96,
         "transitionMs": 3500
-      }
+      },
+      "provenance": [
+        {
+          "sourceId": "bre-1812",
+          "citationDetail": "статья «Отечественная война 1812»",
+          "certainty": "U"
+        }
+      ]
     }
   ],
-  "primarySources": [],
   "fgosMarker": {
     "datesToMemorize": [
       "4–6 (16–18) августа 1812 г. — Смоленское сражение",
@@ -105,6 +110,13 @@
         "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
         "grade": 8,
         "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "bre-1812",
+        "citationDetail": "ждёт сверки с источником из белого списка",
+        "certainty": "U"
       }
     ]
   },

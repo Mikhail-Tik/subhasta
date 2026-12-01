@@ -1,0 +1,70 @@
+/* core/whitelist.ts — where a cartridge may send its reader to check a fact.
+
+   The editorial standard (CLAUDE.md, section 8; the v3 blueprint's zero-Wikipedia mandate): a fact rests on an academic, archival,
+   museum or state educational authority. Crowd-written summaries are not sources, however right they happen to be.
+   Two lists. A banned host is an error in any build. A host on neither list is a question for the editor: a warning in a working
+   build and an error in a release, until someone has looked at the site and put it on the trusted list here — with a word on who
+   stands behind it. A source with no address at all (a printed book) is fine: the citation is the address. */
+
+/** Never a source: crowd-written encyclopaedias and their mirrors, answer and essay banks, blogs. */
+export const BANNED_HOSTS: readonly string[] = [
+  'wikipedia.org', 'wikisource.org', 'wikimedia.org', 'wikiquote.org', 'wikidata.org', 'wikibooks.org', 'wiktionary.org',
+  'fandom.com', 'wikia.com', 'ruwiki.ru', 'wikireading.ru', 'wiki2.org', 'dic.academic.ru', 'academic.ru',
+  'livejournal.com', 'dzen.ru', 'zen.yandex.ru', 'pikabu.ru', 'otvet.mail.ru', 'znanija.com', 'studfile.net', 'studopedia.ru',
+  'referat.ru', 'allbest.ru', 'infourok.ru', 'citaty.info', 'quora.com', 'reddit.com',
+];
+
+/** Words that give away a banned source in a title or a note. */
+export const BANNED_WORDS: readonly RegExp[] = [/википеди/i, /wikipedia/i, /викитек/i, /wikisource/i, /викицитат/i, /wikiquote/i, /wikimedia/i, /fandom/i];
+
+/** Institutions whose own pages may be cited. Each line says who stands behind the host. */
+export const TRUSTED_HOSTS: readonly string[] = [
+  /* the state's educational documents */
+  'fipi.ru',                    // ФИПИ: кодификаторы, спецификации, открытый банк
+  'edsoo.ru',                   // Единое содержание общего образования: федеральные рабочие программы
+  'edu.gov.ru',                 // Министерство просвещения
+  'publication.pravo.gov.ru',   // официальное опубликование правовых актов
+  /* academies, encyclopaedias, academic editions */
+  'bigenc.ru',                  // Большая российская энциклопедия
+  'feb-web.ru',                 // ФЭБ «Русская литература и фольклор» (ИМЛИ РАН)
+  'rvb.ru',                     // Русская виртуальная библиотека: академические издания
+  'pushkinskijdom.ru',          // Пушкинский Дом (ИРЛИ РАН)
+  /* libraries and archives */
+  'prlib.ru',                   // Президентская библиотека
+  'runivers.ru',                // Руниверс: факсимиле изданий
+  'rusneb.ru',                  // Национальная электронная библиотека
+  'rsl.ru',                     // Российская государственная библиотека
+  'nlr.ru',                     // Российская национальная библиотека
+  'shpl.ru',                    // Государственная публичная историческая библиотека
+  'histrf.ru',                  // Российское военно-историческое общество; doc.histrf.ru — «100 главных документов»
+  'gallica.bnf.fr',             // Национальная библиотека Франции: факсимиле
+  'archive.org',                // факсимиле изданий
+  'hathitrust.org',             // факсимиле изданий
+  'books.google.com', 'books.google.ru',   // факсимиле изданий
+  /* museums */
+  'hermitagemuseum.org',        // Государственный Эрмитаж
+  'tretyakovgallery.ru',        // Государственная Третьяковская галерея
+  'rusmuseum.ru', 'rusmuseumvrm.ru',       // Государственный Русский музей
+  'shm.ru',                     // Государственный исторический музей и Музей Отечественной войны 1812 года
+  'pushkinmuseum.art',          // ГМИИ им. А. С. Пушкина
+  'goskatalog.ru',              // Государственный каталог Музейного фонда
+  '1812panorama.ru',            // Музей-панорама «Бородинская битва»
+  'borodino.ru',                // Бородинский военно-исторический музей-заповедник
+  'kreml.ru',                   // Музеи Московского Кремля
+  /* maps and data named as such */
+  'naturalearthdata.com', 'github.com', 'raw.githubusercontent.com', 'cran.r-project.org',
+];
+
+const hostOf = (url: string): string => { try { return new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; } };
+const under = (host: string, list: readonly string[]): boolean => list.some((h) => host === h || host.endsWith(`.${h}`));
+
+export type HostVerdict = 'trusted' | 'banned' | 'unknown';
+
+export function judgeHost(url: string): HostVerdict {
+  const host = hostOf(url);
+  if (!host || under(host, BANNED_HOSTS)) return 'banned';
+  return under(host, TRUSTED_HOSTS) ? 'trusted' : 'unknown';
+}
+
+/** A banned source named in words: «по Википедии», "Wikipedia (en)". */
+export const namesBannedSource = (text: string): boolean => BANNED_WORDS.some((w) => w.test(text));
