@@ -41,7 +41,7 @@
       },
       "date": {
         "start": "1812-09-13",
-        "precision": "hour",
+        "precision": "day",
         "time": "16:00"
       },
       "durationSec": 16,
@@ -49,13 +49,23 @@
         {
           "sourceId": "bre-1812",
           "citationDetail": "статья «Отечественная война 1812»",
-          "certainty": "U"
+          "certainty": "S"
+        },
+        {
+          "sourceId": "panorama-slovar-2014",
+          "citationDetail": "раздел «Хронология»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "prlib-day",
+          "citationDetail": "страница к 13 сентября 1812 г. (английская версия)",
+          "certainty": "S"
         }
       ]
     },
     {
       "timeOffset": 0.52,
-      "caption": "2 (14) сентября армия уходит через Москву. Вечером в городе начинаются пожары; к 6 (18) сентября сгорает около трёх четвертей Москвы.",
+      "caption": "2 (14) сентября армия уходит через Москву. Вечером в городе начинаются пожары; они идут до 8 (20) сентября и уничтожают больше двух третей строений.",
       "what": "Оставление Москвы. Пожар",
       "where": {
         "name": "Москва",
@@ -84,9 +94,20 @@
         {
           "sourceId": "bre-1812",
           "citationDetail": "статья «Отечественная война 1812»",
-          "certainty": "U"
+          "certainty": "S"
+        },
+        {
+          "sourceId": "panorama-slovar-2014",
+          "citationDetail": "раздел «Хронология»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "panorama-1812-map",
+          "citationDetail": "раздел «Шумел, горел пожар московский…»",
+          "certainty": "S"
         }
-      ]
+      ],
+      "pullQuoteNodeId": "pushkin-onegin-napoleon"
     }
   ],
   "fgosMarker": {
@@ -114,8 +135,51 @@
     "provenance": [
       {
         "sourceId": "bre-1812",
-        "citationDetail": "ждёт сверки с источником из белого списка",
-        "certainty": "U"
+        "citationDetail": "статья «Отечественная война 1812»",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "panorama-slovar-2014",
+        "citationDetail": "раздел «Хронология»",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "panorama-1812-map",
+        "citationDetail": "раздел «Шумел, горел пожар московский…»",
+        "certainty": "S"
+      }
+    ],
+    "curriculumRefs": [
+      {
+        "subject": "история",
+        "wording": "Отечественная война 1812 г.",
+        "provenance": {
+          "sourceId": "frp-history",
+          "citationDetail": "8 класс, раздел «Политика правительства Александра I»; в поурочном планировании — уроки 94–95 «Недаром помнит вся Россия…»",
+          "certainty": "V"
+        }
+      },
+      {
+        "exam": "ОГЭ",
+        "subject": "история",
+        "code": "4.2",
+        "wording": "Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в.",
+        "provenance": {
+          "sourceId": "fipi-oge-2026-history",
+          "citationDetail": "элемент содержания 4.2",
+          "certainty": "V"
+        }
+      },
+      {
+        "exam": "ЕГЭ",
+        "subject": "история",
+        "code": "4.2",
+        "wording": "Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в.",
+        "provenance": {
+          "sourceId": "fipi-ege-2026-history",
+          "citationDetail": "элемент содержания 4.2",
+          "certainty": "V"
+        }
       }
     ]
   },

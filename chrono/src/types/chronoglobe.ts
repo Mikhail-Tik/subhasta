@@ -220,7 +220,7 @@ export type EvidenceKind =
 /** Вид текста или вещи — для подписи на карточке и для игры «Кто это написал?». */
 export type EvidenceForm =
   | 'order' | 'report' | 'letter' | 'diary' | 'memoir' | 'bulletin' | 'manifesto' | 'broadsheet' | 'newspaper' | 'record'
-  | 'poem' | 'fable' | 'song' | 'prose' | 'print' | 'painting' | 'portrait' | 'medal' | 'building';
+  | 'poem' | 'fable' | 'song' | 'prose' | 'print' | 'painting' | 'drawing' | 'portrait' | 'medal' | 'object' | 'building';
 
 /** Дословная выдержка. Иноязычная приводится в оригинале; перевод — с именем переводчика или «перевод редакции». */
 export interface Excerpt {
@@ -249,7 +249,10 @@ export interface SynchronyNode {
   provenance: Provenance;        // обязательно
   place?: PlaceRef;              // где именно; по умолчанию — место региона в этой главе
   artworkId?: Id;                // полотно или лист из `artworks`
-  /** Отклик создан позже события (стихи 1836 года о 1812-м, галерея 1826 года): показывается как память о нём. */
+  /**
+   * Текст или вещь созданы позже событий. Дата узла тогда — либо день, о котором рассказ (записки Давыдова о 26 августа):
+   * карточка добавляет «записано позже», — либо дата создания, если она за пределами главы (стихи 1836 года): «позже: 1836 г.».
+   */
   later?: boolean;
 }
 
@@ -512,7 +515,7 @@ export interface TimeCapsule {
 
 /** Погода дня как запись с источником. */
 export interface WeatherRecord {
-  sky: 'clear' | 'cloud' | 'overcast' | 'fog' | 'rain' | 'sleet' | 'snow' | 'blizzard';
+  sky?: 'clear' | 'cloud' | 'overcast' | 'fog' | 'rain' | 'sleet' | 'snow' | 'blizzard';   // источник может дать одну температуру
   tempC?: { min?: number; max?: number };
   wind?: string;
   provenance: Provenance;

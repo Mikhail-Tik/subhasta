@@ -8,7 +8,7 @@
   "timelineEnd": 0.39,
   "mood": "heat-smoke",
   "sensorySummary": {
-    "weather": "Утром туман над Колочей; восход около 5:18 по местному времени.",
+    "weather": "",
     "smellAndSound": "",
     "colorPaletteHex": [
       "#07090D",
@@ -50,7 +50,17 @@
         {
           "sourceId": "bre-1812",
           "citationDetail": "статья «Отечественная война 1812»",
-          "certainty": "U"
+          "certainty": "S"
+        },
+        {
+          "sourceId": "prlib-day",
+          "citationDetail": "страница к 16 сентября 1747 г.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "prlib-exhibitions",
+          "citationDetail": "вводный текст выставки «210 лет со дня Бородинской битвы»",
+          "certainty": "S"
         }
       ]
     },
@@ -68,7 +78,7 @@
       "date": {
         "start": "1812-09-07",
         "precision": "day",
-        "time": "05:30"
+        "time": "06:00"
       },
       "durationSec": 16,
       "camera": {
@@ -83,11 +93,22 @@
       },
       "provenance": [
         {
-          "sourceId": "bre-1812",
-          "citationDetail": "статья «Отечественная война 1812»",
-          "certainty": "U"
+          "sourceId": "bre-borodino",
+          "citationDetail": "статья «Бородинское сражение 1812»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "panorama-1812-map",
+          "citationDetail": "раздел «…В этом слове целая поэма»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "concept-2020",
+          "citationDetail": "Раздел IV, перечень «Основные события», с. 91",
+          "certainty": "V"
         }
-      ]
+      ],
+      "pullQuoteNodeId": "bulgakov-moscow-26-aug"
     },
     {
       "timeOffset": 0.68,
@@ -118,16 +139,27 @@
       },
       "provenance": [
         {
-          "sourceId": "bre-1812",
-          "citationDetail": "статья «Отечественная война 1812»",
-          "certainty": "U"
+          "sourceId": "bre-borodino",
+          "citationDetail": "статья «Бородинское сражение 1812»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "borodino-museum",
+          "citationDetail": "А. В. Горбунов. «Бородинское поле – уникальная историческая территория»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "prlib-exhibitions",
+          "citationDetail": "вводный текст выставки «210 лет со дня Бородинской битвы»",
+          "certainty": "S"
         },
         {
           "sourceId": "minard-1869",
           "citationDetail": "числа и шкала температур карты",
           "certainty": "S"
         }
-      ]
+      ],
+      "pullQuoteNodeId": "pushkin-vospominaniya-borodino"
     }
   ],
   "fgosMarker": {
@@ -148,7 +180,7 @@
       "батарея Раевского",
       "Шевардинский редут"
     ],
-    "examTakeaway": "Нравственная и политическая победа русской армии: план Наполеона разгромить её в генеральном сражении сорван.",
+    "examTakeaway": "Наполеону не удалось разгромить русскую армию в генеральном сражении: его план сорван. В этом — нравственная и политическая победа русской армии.",
     "textbookRefs": [
       {
         "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
@@ -158,9 +190,71 @@
     ],
     "provenance": [
       {
-        "sourceId": "bre-1812",
-        "citationDetail": "ждёт сверки с источником из белого списка",
-        "certainty": "U"
+        "sourceId": "bre-borodino",
+        "citationDetail": "статья «Бородинское сражение 1812»",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "panorama-slovar-2014",
+        "citationDetail": "раздел «Хронология»",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "borodino-museum",
+        "citationDetail": "А. В. Горбунов. «Бородинское сражение как «нравственная победа» русской армии»",
+        "certainty": "S"
+      }
+    ],
+    "curriculumRefs": [
+      {
+        "subject": "история",
+        "wording": "Отечественная война 1812 г.",
+        "provenance": {
+          "sourceId": "frp-history",
+          "citationDetail": "8 класс, раздел «Политика правительства Александра I»; в поурочном планировании — уроки 94–95 «Недаром помнит вся Россия…»",
+          "certainty": "V"
+        }
+      },
+      {
+        "exam": "ОГЭ",
+        "subject": "история",
+        "code": "4.2",
+        "wording": "Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в.",
+        "provenance": {
+          "sourceId": "fipi-oge-2026-history",
+          "citationDetail": "элемент содержания 4.2",
+          "certainty": "V"
+        }
+      },
+      {
+        "exam": "ЕГЭ",
+        "subject": "история",
+        "code": "4.2",
+        "wording": "Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в.",
+        "provenance": {
+          "sourceId": "fipi-ege-2026-history",
+          "citationDetail": "элемент содержания 4.2",
+          "certainty": "V"
+        }
+      },
+      {
+        "subject": "история",
+        "wording": "26 августа 1812 г. – Бородинская битва",
+        "provenance": {
+          "sourceId": "iks-2014",
+          "citationDetail": "раздел IV, «События/даты»; даты стандарта — по старому стилю",
+          "certainty": "V"
+        }
+      },
+      {
+        "subject": "литература",
+        "code": "3.4",
+        "wording": "М.Ю. Лермонтов. Стихотворение «Бородино»",
+        "provenance": {
+          "sourceId": "fipi-uk-literature",
+          "citationDetail": "таблица 7, 5 класс",
+          "certainty": "V"
+        }
       }
     ]
   },

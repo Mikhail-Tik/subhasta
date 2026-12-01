@@ -1,0 +1,571 @@
+{
+ "asof": "2026-11-30",
+ "textbooks": [
+  {
+   "title": "История. История России, XVIII – начало XIX в.: 8-й класс: учебник",
+   "editors": "Мединский В.Р., Торкунов А.В. (в федеральном перечне и в каталогах названы авторами; пометы «под ред.» я не видел)",
+   "grade": 8,
+   "year": 2026,
+   "isbn": "978-5-09-135456-0, 978-5-09-138004-0",
+   "publisher_url": "https://prosv.ru/product/istoriya-istoriya-rossii-xviii-nachalo-xix-v-8-klass192085901/",
+   "covers": "История России XVIII – начала XIX в. Номер в федеральном перечне 1.1.2.5.1.1.8, издатель АО «Издательство «Просвещение». По федеральной программе к 8 классу отнесены и война 1812 г., и восстание 14 декабря 1825 г.; оглавление самой книги не прочитано, поэтому номера параграфов не установлены.",
+   "toc": [],
+   "preview": "Официального оглавления или превью прочитать не удалось: страница издательства закрыта для автоматического чтения (robots), каталог prosv.ru уводит на вход id.prosv.ru, в «Медиатеке» media.prosv.ru этой книги в списках 8 класса нет. Бесплатного полного текста на официальных сайтах не найдено. Год, ISBN, 384 с., «2-е издание, обновленное», серия «История России (6-9). Гос.учебник» — со страницы магазина labirint.ru (не издательство).",
+   "read_url": "https://www.labirint.ru/books/1026846/",
+   "fpu_read_url": "https://co44tula-r71.gosuslugi.ru/netcat_files/104/3349/Prikaz_ob_utverzhdenii_perechnya_uchebnikov_i_rab_tetradey_2026_2027.pdf",
+   "flag": "S"
+  },
+  {
+   "title": "История. История России, 1825 – 1914 гг.: 9-й класс: учебник",
+   "editors": "Мединский В.Р., Торкунов А.В. (авторы)",
+   "grade": 9,
+   "year": 2026,
+   "isbn": "978-5-09-135457-7 (изд. 2026, 384 с.); 978-5-09-123949-2 (изд. 2025, 400 с.)",
+   "publisher_url": "",
+   "covers": "История России с 1825 по 1914 г. Номер в федеральном перечне 1.1.2.5.1.1.9. По федеральной программе 9 класс открывается политикой Николая I и включает культуру первой половины XIX в. (Золотой век). ФИПИ в «Навигаторе» ссылается на издание «Москва : Просвещение, 2024».",
+   "toc": [],
+   "preview": "Официального оглавления не прочитано; адрес страницы издательства для этой книги поиском не получен. Библиографические данные — со страниц магазина labirint.ru (https://www.labirint.ru/books/1026847/ и https://www.labirint.ru/books/1024215/).",
+   "read_url": "https://www.labirint.ru/books/1026847/",
+   "fpu_read_url": "https://co44tula-r71.gosuslugi.ru/netcat_files/104/3349/Prikaz_ob_utverzhdenii_perechnya_uchebnikov_i_rab_tetradey_2026_2027.pdf",
+   "flag": "S"
+  },
+  {
+   "title": "История. История России, XVI-XVII вв.: 7-й класс: учебник",
+   "editors": "Мединский В.Р., Торкунов А.В. (авторы)",
+   "grade": 7,
+   "year": 2026,
+   "isbn": "978-5-09-123948-5, 978-5-09-134760-9",
+   "publisher_url": "",
+   "covers": "История России XVI–XVII вв. Номер в федеральном перечне 1.1.2.5.1.1.7. К темам 1812 и 1825 гг. отношения не имеет.",
+   "toc": [],
+   "preview": "Оглавление не прочитано. Данные (272 с., «2-е издание, стереотипное») — со страницы магазина labirint.ru. Найденная поиском страница prosv.ru «XVI - конец XVII в. 7 класс», судя по названию, относится к прежней линии под общ. ред. Мединского и здесь не использована.",
+   "read_url": "https://www.labirint.ru/books/1024213/",
+   "fpu_read_url": "https://co44tula-r71.gosuslugi.ru/netcat_files/104/3349/Prikaz_ob_utverzhdenii_perechnya_uchebnikov_i_rab_tetradey_2026_2027.pdf",
+   "flag": "S"
+  },
+  {
+   "title": "История. История России, IX- начало XVI в.: 6-й класс: учебник",
+   "editors": "Мединский В.Р., Торкунов А.В. (авторы)",
+   "grade": 6,
+   "year": 2026,
+   "isbn": "978-5-09-123947-8, 978-5-09-134759-3",
+   "publisher_url": "",
+   "covers": "История России с IX до начала XVI в. Номер в федеральном перечне 1.1.2.5.1.1.6. С этой книги начинается курс «История России»; в 5 классе единый учебник только по всеобщей истории (Мединский В.Р., Чубарьян А.О., История Древнего мира, № 1.1.2.5.1.1.1).",
+   "toc": [],
+   "preview": "Оглавление не прочитано. Данные (240 с., «2-е издание, стереотипное») — со страницы магазина labirint.ru.",
+   "read_url": "https://www.labirint.ru/books/1024212/",
+   "fpu_read_url": "https://sh3-boksitogorsk-r41.gosweb.gosuslugi.ru/netcat_files/33/376/Uchebno_metodicheskoe_obespechenie_obrazovatel_nogo_protsessa.pdf",
+   "flag": "S"
+  }
+ ],
+ "programme": [
+  {
+   "grade": 8,
+   "unit": "внешняя политика до 1812 г.",
+   "verbatim": "Участие России в 3-й и 4-й антинаполеоновских коалициях.",
+   "document": "ФРП История 5–9, 2025",
+   "order": "370/704",
+   "section": "Содержание, 8 кл., «Политика правительства Александра I»",
+   "read_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_istoriya_5-9.pdf",
+   "flag": "V"
+  },
+  {
+   "grade": 8,
+   "unit": "1812",
+   "verbatim": "Отечественная война 1812 г.",
+   "document": "ФРП История 5–9, 2025",
+   "order": "370/704",
+   "section": "Содержание, 8 кл., «Политика правительства Александра I»",
+   "read_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_istoriya_5-9.pdf",
+   "flag": "V"
+  },
+  {
+   "grade": 8,
+   "unit": "заграничные походы",
+   "verbatim": "Заграничные походы Русской армии в 1813–1814 гг.",
+   "document": "ФРП История 5–9, 2025",
+   "order": "370/704",
+   "section": "Содержание, 8 кл., «Политика правительства Александра I»",
+   "read_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_istoriya_5-9.pdf",
+   "flag": "V"
+  },
+  {
+   "grade": 8,
+   "unit": "внутренняя политика 1815–1825 гг.",
+   "verbatim": "Консервативные тенденции во внутренней политике Александра I.",
+   "document": "ФРП История 5–9, 2025",
+   "order": "370/704",
+   "section": "Содержание, 8 кл., «Политика правительства Александра I»",
+   "read_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_istoriya_5-9.pdf",
+   "flag": "V"
+  },
+  {
+   "grade": 8,
+   "unit": "декабристы",
+   "verbatim": "Восстание декабристов 14 декабря 1825 г.",
+   "document": "ФРП История 5–9, 2025",
+   "order": "370/704",
+   "section": "Содержание, 8 кл., последняя строка раздела «Политика правительства Александра I»",
+   "read_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_istoriya_5-9.pdf",
+   "flag": "V"
+  },
+  {
+   "grade": 8,
+   "unit": "всеобщая история: Наполеон",
+   "verbatim": "Поход армии Наполеона в Россию и крушение Французской империи.",
+   "document": "ФРП История 5–9, 2025",
+   "order": "370/704",
+   "section": "Содержание, 8 кл., всеобщая история, «Начало революционной эпохи»",
+   "read_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_istoriya_5-9.pdf",
+   "flag": "V"
+  },
+  {
+   "grade": 8,
+   "unit": "урок о 1812 г.",
+   "verbatim": "Урок 94 «Недаром помнит вся Россия…»",
+   "document": "ФРП История 5–9, 2025",
+   "order": "370/704",
+   "section": "Поурочное планирование, 8 кл.; урок 95 назван так же",
+   "read_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_istoriya_5-9.pdf",
+   "flag": "V"
+  },
+  {
+   "grade": 8,
+   "unit": "урок о походах",
+   "verbatim": "Урок 96 Заграничные походы русской армии. Венский конгресс",
+   "document": "ФРП История 5–9, 2025",
+   "order": "370/704",
+   "section": "Поурочное планирование, 8 кл.",
+   "read_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_istoriya_5-9.pdf",
+   "flag": "V"
+  },
+  {
+   "grade": 8,
+   "unit": "урок о 1815–1825 гг.",
+   "verbatim": "Урок 97 Либеральные и консервативные тенденции в политике Александра I в 1815 – 1825 гг.",
+   "document": "ФРП История 5–9, 2025",
+   "order": "370/704",
+   "section": "Поурочное планирование, 8 кл.",
+   "read_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_istoriya_5-9.pdf",
+   "flag": "V"
+  },
+  {
+   "grade": 8,
+   "unit": "урок о декабристах",
+   "verbatim": "Урок 98 Общественное движение в первой четверти XIX в. Восстание декабристов",
+   "document": "ФРП История 5–9, 2025",
+   "order": "370/704",
+   "section": "Поурочное планирование, 8 кл.; урок 99 назван так же",
+   "read_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_istoriya_5-9.pdf",
+   "flag": "V"
+  },
+  {
+   "grade": 9,
+   "unit": "культура, Золотой век",
+   "verbatim": "Золотой век русской литературы (А.С. Пушкин, М.Ю. Лермонтов, Н.В. Гоголь, В.Г. Белинский).",
+   "document": "ФРП История 5–9, 2025",
+   "order": "370/704",
+   "section": "Содержание, 9 кл., «Культурное пространство империи в первой половине XIX в.»; 5 ч.",
+   "read_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_istoriya_5-9.pdf",
+   "flag": "V"
+  }
+ ],
+ "iks": [
+  {
+   "kind": "wording",
+   "verbatim": "после победы в Отечественной войне 1812 года и Заграничных походов Россия стала великой мировой державой.",
+   "document": "Концепция «История России» 2020, прил. Б (ИКС)",
+   "section": "Раздел IV, вводный текст",
+   "read_url": "https://historyrussia.org/images/pdf/Concepts-2020.pdf",
+   "flag": "S"
+  },
+  {
+   "kind": "wording",
+   "verbatim": "Отечественная война 1812 г. – важнейшее событие российской и мировой истории XIX в.",
+   "document": "Концепция «История России» 2020, прил. Б (ИКС)",
+   "section": "Раздел IV, «Александровская эпоха: государственный либерализм»",
+   "read_url": "https://historyrussia.org/images/pdf/Concepts-2020.pdf",
+   "flag": "S"
+  },
+  {
+   "kind": "wording",
+   "verbatim": "Восстание 14 декабря 1825 г.",
+   "document": "Концепция «История России» 2020, прил. Б (ИКС)",
+   "section": "Раздел IV, там же; слова «декабристов» в редакции 2020 г. нет",
+   "read_url": "https://historyrussia.org/images/pdf/Concepts-2020.pdf",
+   "flag": "S"
+  },
+  {
+   "kind": "wording",
+   "verbatim": "Ампир как стиль империи. Культ гражданственности. Золотой век русской литературы.",
+   "document": "Концепция «История России» 2020, прил. Б (ИКС)",
+   "section": "Раздел IV, «Культурное пространство империи в первой половине XIX в.»",
+   "read_url": "https://historyrussia.org/images/pdf/Concepts-2020.pdf",
+   "flag": "S"
+  },
+  {
+   "kind": "terms",
+   "verbatim": "Ампир; Классицизм; Консерватизм; Конституционализм; Либерализм; Романтизм",
+   "document": "Концепция «История России» 2020, прил. Б (ИКС)",
+   "section": "Раздел IV, «Понятия и термины» (выборка); списков лиц и дат в редакции 2020 г. нет",
+   "read_url": "https://historyrussia.org/images/pdf/Concepts-2020.pdf",
+   "flag": "S"
+  },
+  {
+   "kind": "persons",
+   "verbatim": "Александр I, А.А. Аракчеев, П.И. Багратион, М.Б. Барклай-де-Толли, М.И. Кутузов, М.И. Платов, Н.Н. Раевский, М.М. Сперанский",
+   "document": "ИКС в Концепции нового УМК (РИО, 2014)",
+   "section": "Раздел IV, Персоналии: государственные и военные деятели (выборка)",
+   "read_url": "https://historyrussia.org/images/documents/konsepsiyafinal.pdf",
+   "flag": "V"
+  },
+  {
+   "kind": "persons",
+   "verbatim": "Н.М. Муравьев, П.И. Пестель, К.Ф. Рылеев; В.А. Жуковский, И.А. Крылов, А.С. Пушкин, Н.М. Карамзин",
+   "document": "ИКС в Концепции нового УМК (РИО, 2014)",
+   "section": "Раздел IV, Персоналии: общественные деятели; деятели культуры; деятели науки (выборка)",
+   "read_url": "https://historyrussia.org/images/documents/konsepsiyafinal.pdf",
+   "flag": "V"
+  },
+  {
+   "kind": "dates",
+   "verbatim": "12 июня – 14 декабря 1812 г. – Отечественная война 1812 г. | 26 августа 1812 г. – Бородинская битва | 1813 – 1814 гг. – Заграничные походы русской армии",
+   "document": "ИКС в Концепции нового УМК (РИО, 2014)",
+   "section": "Раздел IV, События/даты",
+   "read_url": "https://historyrussia.org/images/documents/konsepsiyafinal.pdf",
+   "flag": "V"
+  },
+  {
+   "kind": "dates",
+   "verbatim": "4-7 октября 1813 г. – битва при Лейпциге | 1815 г. – Венский конгресс | 1821 г. – образование Северного и Южного обществ",
+   "document": "ИКС в Концепции нового УМК (РИО, 2014)",
+   "section": "Раздел IV, События/даты",
+   "read_url": "https://historyrussia.org/images/documents/konsepsiyafinal.pdf",
+   "flag": "V"
+  },
+  {
+   "kind": "dates",
+   "verbatim": "14 декабря 1825 г. – восстание декабристов на Сенатской площади",
+   "document": "ИКС в Концепции нового УМК (РИО, 2014)",
+   "section": "Раздел IV, События/даты",
+   "read_url": "https://historyrussia.org/images/documents/konsepsiyafinal.pdf",
+   "flag": "V"
+  }
+ ],
+ "codifiers": [
+  {
+   "exam": "ОГЭ",
+   "subject": "история",
+   "year": 2026,
+   "code": "4.2",
+   "verbatim": "Внешняя политика России. Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в. Россия – великая мировая держава",
+   "document": "Навигатор ОГЭ-2026, история (ФИПИ)",
+   "section": "«ИСТОРИЯ РОССИИ С 1825 по 1914 г.»; класс изучения: 9 (начавшие ФОП ООО до 01.09.2025) / 8 (с 01.09.2025)",
+   "read_url": "https://doc.fipi.ru/navigator-podgotovki/navigator-oge/is-9_4__istorija_19_v.pdf",
+   "flag": "V"
+  },
+  {
+   "exam": "ОГЭ",
+   "subject": "история",
+   "year": 2026,
+   "code": "4.1",
+   "verbatim": "Движение и восстание декабристов.",
+   "document": "Навигатор ОГЭ-2026, история (ФИПИ)",
+   "section": "последняя фраза элемента 4.1 о внутренней политике Александра I; класс изучения: 9 / 8",
+   "read_url": "https://doc.fipi.ru/navigator-podgotovki/navigator-oge/is-9_4__istorija_19_v.pdf",
+   "flag": "V"
+  },
+  {
+   "exam": "ОГЭ",
+   "subject": "история",
+   "year": 2026,
+   "code": "4.5",
+   "verbatim": "Культурное пространство империи в первой половине XIX в.",
+   "document": "Навигатор ОГЭ-2026, история (ФИПИ)",
+   "section": "тот же раздел; класс изучения: 9 / 9",
+   "read_url": "https://doc.fipi.ru/navigator-podgotovki/navigator-oge/is-9_4__istorija_19_v.pdf",
+   "flag": "V"
+  },
+  {
+   "exam": "ОГЭ",
+   "subject": "история",
+   "year": 2025,
+   "code": "4.2",
+   "verbatim": "Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в.",
+   "document": "Кодификатор ОГЭ-2025, история (копия)",
+   "section": "Раздел 2, таблица 3, «4 Российская империя в XIX – начале XX в.»; фраза из элемента 4.2; списка дат в документе нет",
+   "read_url": "https://shkolayashaltinskaya-r08.gosweb.gosuslugi.ru/netcat_files/30/69/IS_9_OGE_2025_KODIF.pdf",
+   "flag": "S"
+  },
+  {
+   "exam": "ЕГЭ",
+   "subject": "история",
+   "year": 2026,
+   "code": "4.2",
+   "verbatim": "Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в.",
+   "document": "Навигатор ЕГЭ-2026, история (ФИПИ)",
+   "section": "«ИСТОРИЯ РОССИИ С 1825 до 1914 Г.»; фраза из элемента 4.2; элементы 4.1, 4.2 и 4.5 сформулированы как в ОГЭ 2026",
+   "read_url": "https://doc.fipi.ru/navigator-podgotovki/navigator-ege/2026/is-4-istorija-rossii-do-1914.pdf",
+   "flag": "V"
+  },
+  {
+   "exam": "ЕГЭ",
+   "subject": "история",
+   "year": 2025,
+   "code": "1–6",
+   "verbatim": "История России с древнейших времён до 1914 г.",
+   "document": "Кодификатор ЕГЭ-2025, история (копия)",
+   "section": "Раздел 2, таблица 3; сноска отсылает за содержанием к кодификатору ОГЭ по истории; списка дат нет",
+   "read_url": "https://sh-gamiyaxskaya-2-sgamiyax-r82.gosweb.gosuslugi.ru/netcat_files/209/3133/IS_11_EGE_2025_KODIF.pdf",
+   "flag": "S"
+  },
+  {
+   "exam": "ОГЭ",
+   "subject": "литература",
+   "year": 2026,
+   "code": "6",
+   "verbatim": "И.А. Крылов. Басни",
+   "document": "Кодификатор ОГЭ-2026, литература (копия)",
+   "section": "Раздел 2, таблица 3",
+   "read_url": "https://synergy.ru/assets/upload/news/articles_oge/oge/2026/li_9_oge_2026_kodif.pdf",
+   "flag": "S"
+  },
+  {
+   "exam": "ОГЭ",
+   "subject": "литература",
+   "year": 2026,
+   "code": "7",
+   "verbatim": "В.А. Жуковский. Стихотворения. Баллады",
+   "document": "Кодификатор ОГЭ-2026, литература (копия)",
+   "section": "Раздел 2, таблица 3",
+   "read_url": "https://synergy.ru/assets/upload/news/articles_oge/oge/2026/li_9_oge_2026_kodif.pdf",
+   "flag": "S"
+  },
+  {
+   "exam": "ОГЭ",
+   "subject": "литература",
+   "year": 2026,
+   "code": "8",
+   "verbatim": "А.С. Грибоедов. Комедия «Горе от ума»",
+   "document": "Кодификатор ОГЭ-2026, литература (копия)",
+   "section": "Раздел 2, таблица 3",
+   "read_url": "https://synergy.ru/assets/upload/news/articles_oge/oge/2026/li_9_oge_2026_kodif.pdf",
+   "flag": "S"
+  },
+  {
+   "exam": "ОГЭ",
+   "subject": "литература",
+   "year": 2026,
+   "code": "9",
+   "verbatim": "А.С. Пушкин. Стихотворения",
+   "document": "Кодификатор ОГЭ-2026, литература (копия)",
+   "section": "Раздел 2, таблица 3",
+   "read_url": "https://synergy.ru/assets/upload/news/articles_oge/oge/2026/li_9_oge_2026_kodif.pdf",
+   "flag": "S"
+  },
+  {
+   "exam": "ОГЭ",
+   "subject": "литература",
+   "year": 2026,
+   "code": "10",
+   "verbatim": "А.С. Пушкин. Роман в стихах «Евгений Онегин»",
+   "document": "Кодификатор ОГЭ-2026, литература (копия)",
+   "section": "Раздел 2, таблица 3",
+   "read_url": "https://synergy.ru/assets/upload/news/articles_oge/oge/2026/li_9_oge_2026_kodif.pdf",
+   "flag": "S"
+  },
+  {
+   "exam": "ОГЭ",
+   "subject": "литература",
+   "year": 2026,
+   "code": "11",
+   "verbatim": "А.С. Пушкин. «Повести Белкина» («Станционный смотритель»)",
+   "document": "Кодификатор ОГЭ-2026, литература (копия)",
+   "section": "Раздел 2, таблица 3",
+   "read_url": "https://synergy.ru/assets/upload/news/articles_oge/oge/2026/li_9_oge_2026_kodif.pdf",
+   "flag": "S"
+  },
+  {
+   "exam": "ОГЭ",
+   "subject": "литература",
+   "year": 2026,
+   "code": "21",
+   "verbatim": "Поэзия пушкинской эпохи: Е.А. Баратынский, К.Н. Батюшков, А.А. Дельвиг, Н.М. Языков",
+   "document": "Кодификатор ОГЭ-2026, литература (копия)",
+   "section": "Раздел 2, таблица 3",
+   "read_url": "https://synergy.ru/assets/upload/news/articles_oge/oge/2026/li_9_oge_2026_kodif.pdf",
+   "flag": "S"
+  },
+  {
+   "exam": "ЕГЭ",
+   "subject": "литература",
+   "year": 2026,
+   "code": "ОШ4",
+   "verbatim": "Поэзия первой половины XIX в.: В.А. Жуковский, А.С. Пушкин, М.Ю. Лермонтов",
+   "document": "Кодификатор ЕГЭ-2026, литература (копия)",
+   "section": "Раздел 2, таблица 3",
+   "read_url": "https://synergy.ru/assets/upload/news/articles_ege/ege/2026/li_11_ege_2026_kodif.pdf",
+   "flag": "S"
+  },
+  {
+   "exam": "ЕГЭ",
+   "subject": "литература",
+   "year": 2026,
+   "code": "ОШ5",
+   "verbatim": "А.С. Грибоедов. Комедия «Горе от ума»",
+   "document": "Кодификатор ЕГЭ-2026, литература (копия)",
+   "section": "Раздел 2, таблица 3",
+   "read_url": "https://synergy.ru/assets/upload/news/articles_ege/ege/2026/li_11_ege_2026_kodif.pdf",
+   "flag": "S"
+  },
+  {
+   "exam": "УК ФИПИ",
+   "subject": "литература",
+   "year": 0,
+   "code": "3.1",
+   "verbatim": "И.А. Крылов. Басни (три по выбору). Например, «Волк на псарне», «Листы и Корни», «Свинья под Дубом», «Квартет», «Осёл и Соловей», «Ворона и Лисица» и другие",
+   "document": "УК ФИПИ, литература 5–9",
+   "section": "Таблица 7, 5 класс",
+   "read_url": "https://doc.fipi.ru/metodicheskaya-kopilka/univers-kodifikatory-oko/osnovnoye-obshcheye-obrazovaniye/literatura_5-9_un_kodifikator.pdf",
+   "flag": "V"
+  },
+  {
+   "exam": "УК ФИПИ",
+   "subject": "литература",
+   "year": 0,
+   "code": "3.4",
+   "verbatim": "М.Ю. Лермонтов. Стихотворение «Бородино»",
+   "document": "УК ФИПИ, литература 5–9",
+   "section": "Таблица 7, 5 класс",
+   "read_url": "https://doc.fipi.ru/metodicheskaya-kopilka/univers-kodifikatory-oko/osnovnoye-obshcheye-obrazovaniye/literatura_5-9_un_kodifikator.pdf",
+   "flag": "V"
+  },
+  {
+   "exam": "УК ФИПИ",
+   "subject": "литература",
+   "year": 0,
+   "code": "2.1",
+   "verbatim": "«Во глубине сибирских руд…», «19 октября» («Роняет лес багряный свой убор…»), «И.И. Пущину»",
+   "document": "УК ФИПИ, литература 5–9",
+   "section": "Таблица 9, 7 класс; часть элемента «А.С. Пушкин. Стихотворения (не менее четырёх)»",
+   "read_url": "https://doc.fipi.ru/metodicheskaya-kopilka/univers-kodifikatory-oko/osnovnoye-obshcheye-obrazovaniye/literatura_5-9_un_kodifikator.pdf",
+   "flag": "V"
+  },
+  {
+   "exam": "УК ФИПИ",
+   "subject": "литература",
+   "year": 0,
+   "code": "3.1",
+   "verbatim": "А.С. Пушкин. Стихотворения (не менее двух). Например, «К Чаадаеву», «Анчар» и другие",
+   "document": "УК ФИПИ, литература 5–9",
+   "section": "Таблица 10, 8 класс",
+   "read_url": "https://doc.fipi.ru/metodicheskaya-kopilka/univers-kodifikatory-oko/osnovnoye-obshcheye-obrazovaniye/literatura_5-9_un_kodifikator.pdf",
+   "flag": "V"
+  },
+  {
+   "exam": "УК ФИПИ",
+   "subject": "литература",
+   "year": 0,
+   "code": "3.1",
+   "verbatim": "В.А. Жуковский. Баллады, элегии (две по выбору). Например, «Светлана», «Невыразимое», «Море» и другие",
+   "document": "УК ФИПИ, литература 5–9",
+   "section": "Таблица 11, 9 класс",
+   "read_url": "https://doc.fipi.ru/metodicheskaya-kopilka/univers-kodifikatory-oko/osnovnoye-obshcheye-obrazovaniye/literatura_5-9_un_kodifikator.pdf",
+   "flag": "V"
+  }
+ ],
+ "notes": [
+  "GRADE: in the current federal work programme (edsoo.ru, 2025 edition) the war of 1812 AND the uprising of 14 December 1825 are grade-8 content: the last section of the grade-8 course, headed «Политика правительства Александра I» (topic 2.6, 12 hours). Lesson plan: lessons 91-100; 94-95 are the 1812 lessons, 96 the foreign campaigns and the Congress of Vienna, 97 policy of 1815-1825, 98-99 the social movement and the Decembrists, 100 review.",
+  "HOURS: grade 8 = Russian history 68 h + world history 34 h (3 h a week); grade 9 = 45 + 23. Read in the programme's table and again in the ministry letter for 2026/27.",
+  "CULTURE: the Golden Age is grade-9 content (section on culture of the first half of the 19th century, 5 hours, lessons 34-38), after the Nicholas I section. Grade 8 has only 18th-century culture. A module 'Decembrists + Golden Age' therefore straddles grades 8 and 9.",
+  "TEXTBOOKS: the federal list names Medinsky and Torkunov as AUTHORS, not editors. There are four «История России» books, grades 6-9 (not 5-9): 6 = 9th to early 16th c., 7 = 16th-17th c., 8 = 18th to early 19th c., 9 = 1825-1914. Grade 5 has only the world-history book (Medinsky, Chubaryan). Do not confuse with two older Prosveshcheniye lines (ed. Torkunov; under general editorship of Medinsky), whose grade-8 volumes stop at the 18th century.",
+  "OWNER'S ASSUMPTION: 1812 in the grade-8 book is consistent with four official readings (federal-list titles: the grade-9 book starts at 1825; the programme; the class column of FIPI's OGE-2026 navigator; the ministry letter). It is NOT verified against the book's own table of contents: paragraph numbers and titles for all six requested topics remain unknown, so every `toc` array is empty on purpose.",
+  "NOT USED: search results showed unofficial answer-key and summary sites that display the table of contents (one result title mentions paragraphs 49-50 of the grade-8 book). I did not open or use them.",
+  "TRANSITION 2026/27: the ministry letter tells grade 9 to compress the course and take the Alexander I topics (1812 and the Decembrists included) if they were not studied in grade 8. FIPI's OGE-2026 navigator gives, for elements 4.1 and 4.2, grade 9 for pupils who started the federal programme before 1 September 2025 and grade 8 for later starters (the two class columns were separated by the reading tool from running text: spot-check).",
+  "INCONSISTENCY 1: the programme's own closing annex (per-class codifier) still lists the Alexander era under grade 9 (code 2.2 for 1812, 2.4 for the Decembrists) and ends grade 8 with the 18th century. FIPI's universal codifier for history does the same.",
+  "INCONSISTENCY 2: the 2020 Concept, Appendix A (core content), places 1812 and the Decembrists in grade 9. The programme's content section and lesson plan, as amended by order 704 of 09.10.2024, carry the newer split.",
+  "WORDING: the programme writes «Заграничные походы Русской армии» (plural, capital letter); the 2026/27 letter has the singular; the lesson title has a small letter. ИКС 2020 says «Восстание 14 декабря 1825 г.» without the word «декабристов» (ИКС 2014 and the programme have it). ИКС says «российской и мировой истории», the OGE codifier «отечественной и мировой истории».",
+  "ИКС: the 2020 edition (Appendix Б of the Concept) keeps only lists of terms; lists of persons and of events/dates exist only in the 2014 edition (Russian Historical Society site). Its dates are Old Style. The approval line of the 2020 Concept was read in the ministry letter for 2025/26, not in the PDF itself (the copy on historyrussia.org starts at page 2).",
+  "NEWER CONCEPT: «Концепция исторического просвещения в образовательных организациях» (approved at the ministry collegium, protocol of 15.04.2026 No. 1; edsoo.ru/wp-content/uploads/2026/05/konczepcziya-istoricheskogo-prosveshheniya.pdf) builds on ИКС and the 2020 Concept, does not replace them and says nothing on 1812.",
+  "FIPI HISTORY: exam codifiers are published only as ZIP archives; fipi.ru already shows the 2027 set, which I could not open. The 2026 wording comes from FIPI's navigators; codifier PDFs themselves were read only for 2025, as copies on school sites. The EGE codifier does not itemise Russian history before 1914: positions 1-6 refer to the OGE codifier. Neither codifier contains a list of dates or events for Russian history, so there are no entries for 1812, 1813-1814 or 1825; the foreign campaigns are not named in the coded elements at all.",
+  "FIPI LITERATURE: OGE 2026 codes 6-13 and 21, EGE 2026 codes ОШ4-ОШ7 (ОШ7 is «Капитанская дочка») and 12 («Война и мир»). Concrete titles tied to 1812-1830 («Волк на псарне», «Бородино», «К Чаадаеву», «Во глубине сибирских руд…») appear only in FIPI's universal codifier. The literature codifier PDFs were read as copies on synergy.ru, a third-party site.",
+  "OPEN BANK: not opened (the bank is a dynamic site I could not reach). FIPI's navigator lists open-bank task codes for the section that contains element 4.2 but does not say which tasks concern 1812, so I cannot confirm 1812 items. FIPI's separate collection of 125 history tasks has grade-9 series on Alexander I and on the Decembrists.",
+  "FEDERAL LIST: three orders were named in documents I read: No. 769 of 05.11.2024, No. 495 of 26.06.2025 (amended by No. 973 of 18.12.2025) and No. 436 of 22.06.2026. Numbers 1.1.2.5.1.1.6-9 were read in a school order and in a Prosveshcheniye presentation hosted on a school site, not in the order itself.",
+  "FILM LIST: the 2026/27 letter recommends fragments of «Звезда пленительного счастья» for the Decembrist topic (listed under grade 9); it lists no film for 1812.",
+  "SYNCHRONY: grade-8 world history, section «Начало революционной эпохи», includes Napoleon's Russian campaign and the Congress of Vienna.",
+  "METHOD: every page was read through the fetch tool, which returns quotations in fragments of up to 125 characters; I re-joined them. Treat each quotation as needing a spot-check against the PDF before print. Direct download of the PDFs was refused by the network policy. The search allowance ran out mid-task, which stopped the hunt for an official table of contents."
+ ],
+ "unreached": [
+  {
+   "what": "Publisher's page of the grade-8 textbook (title confirmed only by the search result)",
+   "url": "https://prosv.ru/product/istoriya-istoriya-rossii-xviii-nachalo-xix-v-8-klass192085901/",
+   "reason": "robots_disallowed"
+  },
+  {
+   "what": "Publisher's catalogue of the Medinsky-Torkunov line",
+   "url": "https://prosv.ru/catalog/istoriya-istoriya-rossii-medinskii-v-r-torkunov-a-v-6-9/",
+   "reason": "redirects to the sign-in host id.prosv.ru, which could not be fetched"
+  },
+  {
+   "what": "Publisher's shop page (older grade-7 book)",
+   "url": "https://shop.prosv.ru/istoriya-rossii--7-klass--uchebnik18620",
+   "reason": "robots_disallowed"
+  },
+  {
+   "what": "2020 Concept in the ministry's document bank",
+   "url": "https://docs.edu.gov.ru/document/b12aa655a39f6016af3974a98620bc34/",
+   "reason": "robots.txt unreachable, two attempts"
+  },
+  {
+   "what": "FIPI codifiers for 2027 (history, literature; OGE and EGE)",
+   "url": "https://doc.fipi.ru/oge/demoversii-specifikacii-kodifikatory/2027/is_9_2027.zip",
+   "reason": "ZIP archive, address not allowed for fetching"
+  },
+  {
+   "what": "Copies of the OGE history codifier for 2026 and 2027",
+   "url": "https://sys3.ru/synergy-api/uploads/documents_ege_oge/2027/ege-oge/oge/istorija/is-9_oge_2027_kodif.pdf",
+   "reason": "address not allowed for fetching"
+  },
+  {
+   "what": "School copy of the EGE history codifier for 2026",
+   "url": "https://shkola1-gvard.gosuslugi.ru/netcat_files/30/50/Istoriya_11_EGE_2026_KODIFIKATORY.pdf",
+   "reason": "address not allowed for fetching"
+  },
+  {
+   "what": "Text of the federal-list order No. 769",
+   "url": "https://legalacts.ru/doc/prikaz-minprosveshchenija-rossii-ot-05112024-n-769-ob-utverzhdenii/",
+   "reason": "server error, then client error"
+  },
+  {
+   "what": "Bookshop page of the grade-8 textbook",
+   "url": "https://www.chitai-gorod.ru/product/medinskij-istoria-istoria-rossii-8-klass-xviii-nacalo-xix-v-ucebnik-fgos-2021-3115043",
+   "reason": "client error"
+  },
+  {
+   "what": "News item on the new textbook line",
+   "url": "https://histrf.ru/read/news/novaya-lineyka-edinyh-uchebnikov-po-istorii",
+   "reason": "redirects to history.ru, address not allowed"
+  },
+  {
+   "what": "Two school work programmes for grade 8 that might map lessons to paragraphs",
+   "url": "https://xn--80akifh3ao8a.xn--p1ai/wp-content/uploads/2025/10/RP-Istoriya-8-kl.-2025-2026-uch.-god.pdf",
+   "reason": "server error; a second one (perfectu.ru) gave a client error"
+  },
+  {
+   "what": "FIPI open bank of tasks",
+   "url": "https://ege.fipi.ru/bank/",
+   "reason": "not opened: dynamic site, address not allowed"
+  },
+  {
+   "what": "Programme, topic 2.6: full list of pupil activities",
+   "url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_istoriya_5-9.pdf",
+   "reason": "read only in part; the last request was cut off by the usage limit"
+  }
+ ],
+ "legend": {
+  "ФРП История 5–9, 2025": "Федеральная рабочая программа основного общего образования. История (для 5–9 классов образовательных организаций). Москва – 2025",
+  "370/704": "ФОП ООО: приказ Минпросвещения России от 18.05.2023 № 370, изм. приказом от 09.10.2024 № 704 (реквизиты по письму edsoo.ru на 2025/26 уч. г.; в PDF программы их нет)",
+  "(копия)": "PDF проекта кодификатора ФИПИ, прочитанный не на fipi.ru: у ФИПИ кодификаторы выложены только ZIP-архивами. История 2025 — на сайтах школ (gosuslugi.ru), литература 2026 — на synergy.ru (сторонний, не официальный сайт).",
+  "УК ФИПИ": "Универсальный кодификатор ФИПИ для процедур оценки качества образования; не экзаменационный, года в документе нет (year: 0)."
+ }
+}

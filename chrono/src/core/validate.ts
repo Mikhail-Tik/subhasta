@@ -63,7 +63,7 @@ const excerpt = z.strictObject({
 const node = z.strictObject({
   id, chapterId: id, date: hdate, regionId: id, lens: z.enum(['geopolitics', 'literature', 'arts', 'everyday']),
   kind: z.enum(['official', 'witness', 'reflection', 'context']),
-  form: z.enum(['order', 'report', 'letter', 'diary', 'memoir', 'bulletin', 'manifesto', 'broadsheet', 'newspaper', 'record', 'poem', 'fable', 'song', 'prose', 'print', 'painting', 'portrait', 'medal', 'building']),
+  form: z.enum(['order', 'report', 'letter', 'diary', 'memoir', 'bulletin', 'manifesto', 'broadsheet', 'newspaper', 'record', 'poem', 'fable', 'song', 'prose', 'print', 'painting', 'drawing', 'portrait', 'object', 'medal', 'building']),
   headline: z.string().min(1).max(70), context: z.string().min(1).max(260), excerpt: excerpt.optional(), provenance,
   place: placeRef.optional(), artworkId: id.optional(), later: z.boolean().optional(),
 });
@@ -135,7 +135,7 @@ const chapter = z.strictObject({
   sensorySummary: z.strictObject({
     weather: z.string(), smellAndSound: z.string(), colorPaletteHex: z.array(hex),
     weatherRecord: z.strictObject({
-      sky: z.enum(['clear', 'cloud', 'overcast', 'fog', 'rain', 'sleet', 'snow', 'blizzard']),
+      sky: z.enum(['clear', 'cloud', 'overcast', 'fog', 'rain', 'sleet', 'snow', 'blizzard']).optional(),
       tempC: z.strictObject({ min: z.number().optional(), max: z.number().optional() }).optional(), wind: text.optional(), provenance,
     }).optional(),
     details: z.array(z.strictObject({ sense: z.enum(['smell', 'sound', 'sight', 'touch', 'taste']), text, basis: z.enum(['source', 'reconstruction']), provenance: provenance.optional() })).optional(),
@@ -336,10 +336,19 @@ export function checkEra(input: unknown, opts: { release?: boolean } = {}): Verd
     if (n.excerpt && n.excerpt.lang !== 'ru' && !n.excerpt.translation) err(`${at}: иноязычной выдержке нужен перевод с именем переводчика или пометкой «перевод редакции»`);
     if (n.artworkId && !artworks.has(n.artworkId)) err(`${at}: нет полотна «${n.artworkId}»`);
     const kind = sources.get(n.provenance.sourceId)?.sourceType;
-    if (kind && !FITS[n.kind]!.includes(kind)) err(`${at}: роду свидетельства «${n.kind}» не отвечает род источника «${kind}»`);
-    const w = span.get(n.chapterId)!, day = isoToJdn(n.date.start);
-    if (!n.later && (day < w.from - 45 || day > w.to + 45)) warnings.push(`${at}: дата ${n.date.start} далека от главы «${n.chapterId}» — если это память о событии, поставьте later: true`);
-    if (n.later && day <= w.to) warnings.push(`${at}: later: true, а дата не позже главы`);
+    /* a work of art or a building may be described by scholarship where the museum's own record could not be read; a text may not */
+    const scholarlyRecordOfAThing = n.kind === 'reflection' && kind === 'academic_monograph' && !!n.artworkId && !n.excerpt;
+    if (kind && !FITS[n.kind]!.includes(kind) && !scholarlyRecordOfAThing) err(`${at}: роду свидетельства «${n.kind}» не отвечает род источника «${kind}»`);
+    /* a date is a span: a year or a month counts as a whole, so «1812 год» stands near every chapter of that year */
+    const w = span.get(n.chapterId)!, y = n.date.start.slice(0, 4), m = n.date.start.slice(5, 7);
+    const lastOfMonth = (iso: string): string => { const d = new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7), 0)); return d.toISOString().slice(0, 10); };
+    const [a, b] = n.date.precision === 'year' ? [`${y}-01-01`, `${y}-12-31`]
+      : n.date.precision === 'month' || n.date.precision === 'season' ? [`${y}-${m}-01`, lastOfMonth(n.date.end ?? n.date.start)]
+      : [n.date.start, n.date.end ?? n.date.start];
+    const near = isoToJdn(b) >= w.from - 45 && isoToJdn(a) <= w.to + 45;
+    /* later: the text was written after the events; its date is then either the day it tells of or the day it was written */
+    if (!near && !n.later) warnings.push(`${at}: дата ${n.date.start} далека от главы «${n.chapterId}» — если текст написан позже, поставьте later: true`);
+    if (!near && n.later && isoToJdn(a) < w.from) warnings.push(`${at}: дата ${n.date.start} раньше главы «${n.chapterId}»`);
   }
 
   /* the rule of three: an active region has a document, a witness and a reflection in every chapter it is active in */

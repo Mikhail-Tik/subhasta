@@ -9,7 +9,7 @@ import type { Box } from './labels';
 
 export interface PinSpec { id: string; name: string; count: number; lat: number; lng: number }
 
-interface Pin { spec: PinSpec; el: HTMLButtonElement; v: THREE.Vector3; w: number; h: number; shown: boolean }
+interface Pin { spec: PinSpec; el: HTMLButtonElement; v: THREE.Vector3; w: number; h: number; shown: boolean; lift: number }
 
 export class Pins {
   private pins: Pin[] = [];
@@ -36,7 +36,7 @@ export class Pins {
         el.addEventListener('pointerdown', (e) => e.stopPropagation());
         this.root.append(el);
         const u = llToVec(spec.lat, spec.lng), r = el.getBoundingClientRect();
-        return { spec, el, v: new THREE.Vector3(u[0], u[1], u[2]).multiplyScalar(1.002), w: r.width, h: r.height, shown: false };
+        return { spec, el, v: new THREE.Vector3(u[0], u[1], u[2]).multiplyScalar(1.002), w: r.width, h: r.height, shown: false, lift: -1 };
       });
     }
     for (const pin of this.pins) pin.el.classList.toggle('cg-pin-active', pin.spec.id === active);
@@ -55,10 +55,18 @@ export class Pins {
         show = this.p.z < 1 && x > 8 && x < width - 8 && y > 8 && y < height - 8;
       }
       if (show) {
-        /* the flag stands above its point; a pin under the titles would be a pin no finger can find */
+        /* the flag stands above its point; two regions that stand close on a far view stack their flags, the later one higher,
+           each on a longer staff; a pin under the titles would be a pin no finger can find */
         const box: Box = { x: x - pin.w / 2, y: y - pin.h - 14, w: pin.w, h: pin.h + 6 };
-        if (keep.some((k) => box.x < k.x + k.w && box.x + box.w > k.x && box.y < k.y + k.h && box.y + box.h > k.y)) show = false;
-        else { taken.push(box); pin.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`; }
+        const hits = (k: Box): boolean => box.x < k.x + k.w && box.x + box.w > k.x && box.y < k.y + k.h && box.y + box.h > k.y;
+        let lift = 0;
+        while (lift < 3 && taken.some(hits)) { lift++; box.y -= pin.h + 5; }
+        if (taken.some(hits) || keep.some(hits)) show = false;
+        else {
+          taken.push(box);
+          pin.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+          if (lift !== pin.lift) { pin.lift = lift; pin.el.style.setProperty('--lift', `${(lift * (pin.h + 5)).toFixed(0)}px`); }
+        }
       }
       pin.el.style.opacity = show ? opacity.toFixed(3) : '0';
       if (show !== pin.shown) { pin.shown = show; pin.el.classList.toggle('cg-pin-on', show); }

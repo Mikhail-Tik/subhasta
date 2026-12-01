@@ -1,0 +1,239 @@
+{
+ "asof": "2026-11-30",
+ "checks": [
+  {
+   "id": "vyazemsky-journal-war-22-june",
+   "status": "confirmed",
+   "found_text": "Политика кончена: Наполеон вступил в границы, и война объявлена.",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "1 clean reading: asked only for the sentence beginning «Политика» in the June entry «22-го»; page gave the full sentence, identical to the excerpt. Stands under Июнь, «22-го» (entry opens «22-го. Прибыл для командования дивизиею в Торчин.»), after mark [197], before [198]; next sentence on page: «Все сии дни жарки, и лето дает себя знать.» 22 June + 12 = 4 July OK. Page mark seen; the print edition is not named on this page itself (see editions). Edition confirmed on the e-book's index page (see editions); text published there by С. В. Шумихин."
+  },
+  {
+   "id": "volkonsky-diary-news-neman-24-june",
+   "status": "confirmed",
+   "found_text": "24-го приехал я в Москву, узнал к нещастию, что французы взошли 13-го в наши границы, перейдя Немен в Ковне.",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "1 clean reading: asked for the whole entry of 24 June without giving its words; identical to the excerpt (spellings «к нещастию», «Немен», date «13-го» as on page). Under Июнь; mark [134] before, [135] after (inside the next entry, 26-го). 24 June + 12 = 6 July OK. The diary's own «13-го» for the crossing differs from the usual 12 (24) June - needs an editorial remark when shown. Edition not named in the part of the page seen. Edition confirmed on the e-book's index page."
+  },
+  {
+   "id": "vyazemsky-journal-kobrin-15-july",
+   "status": "confirmed",
+   "found_text": "Сим кончилась победа около 12-ти часов полдня. У неприятеля взято 8 пушек, 4 знамя, генерал 1, штаб и обер-офицеров 53, рядовых 2500, множество лошадей и оружия.",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "1 clean reading: gave only «Сим кончилась», page returned both sentences, identical to the excerpt (incl. «4 знамя»). July entry «15-го», mark [200] before, [201] after. 15 July + 12 = 27 July OK. Edition not named on the page itself. Edition confirmed on the e-book's index page."
+  },
+  {
+   "id": "volkonsky-diary-sloboda-15-july",
+   "status": "confirmed",
+   "found_text": "Приехал Растопчин и с ним штац-секретарь Шишков, прочли указ о необходимости вооружения, о превосходстве сил неприятеля разнодержавными войсками. Тут же согласились дать по 10-ти человек со ста душ. Сей ужасной набор начнут скоро только в здешней губернии, а купцы, говорят, дают 35 миллионов.",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "2 readings (one summary, one verbatim in 5 consecutive pieces from «Приехал Растопчин»); joined pieces identical to the excerpt. A footnote marker stands on the page after «войсками» (omitted in the excerpt - acceptable). July entry «15-го», mark [137] before, [138] after (inside 16-го). 15 July + 12 = 27 July OK. Edition confirmed on the e-book's index page."
+  },
+  {
+   "id": "vyazemsky-journal-gorodechna-31-july",
+   "status": "confirmed",
+   "found_text": "Армия наша была атакована неприятельскою армиею около 2-го часа пополудни и сражалась до самой ночи. 200 орудий с лишком гремело; темнота развела их.",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "1 clean reading: gave only the first four words; page returned both sentences, identical. Under Июль, «31-го»; mark [204] before, [205] after. 31 July + 12 = 12 Aug OK. Edition not named on the page itself. Edition confirmed on the e-book's index page."
+  },
+  {
+   "id": "volkonsky-diary-smolensk-news-11-aug",
+   "status": "confirmed",
+   "found_text": "11-го узнал я, что Смоленск взят, тотчас послал в Москву Порошкова, с ним уже подробно описывают, что точно наши были атакованы и Смоленск сожгли и потеряли.",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "1 clean reading in 3 consecutive pieces from the entry's first word; identical. Under Август, «11-го»; mark [140] before, [141] after (inside 19-го). 11 Aug + 12 = 23 Aug OK. Edition confirmed on the e-book's index page."
+  },
+  {
+   "id": "davydov-borodino-rodnoe-selo",
+   "status": "confirmed",
+   "found_text": "Эти поля, это село мне были более, нежели другим, знакомы! Там я провел и беспечные лета детства моего и [155] ощутил первые порывы сердца к любви и к славе. Но в каком виде нашел я приют моей юности! Дом отеческий одевался дымом биваков; ряды штыков сверкали среди жатвы, покрывавшей поля, и громады войск толпились на родимых холмах и долинах.",
+   "citation_seen": true,
+   "date_ok": "partly",
+   "note": "1 clean reading in 6 consecutive pieces; identical to the excerpt. Mark [155] stands between «и» and «ощутил» (inside the 2nd sentence, as the citation says). 21 Aug + 12 = 2 Sept arithmetic OK, but the passage itself carries no date: the nearest date before it in the text is «Двадцать первого августа» (it belongs to the talk with Bagration, not to the arrival at Borodino) - the day should be shown as approximate. Edition not named in the part of the page seen. Edition «Давыдов Д.В. Военные записки — М.: Воениздат, 1982» confirmed on the e-book's index page."
+  },
+  {
+   "id": "volkonsky-diary-moscow-26-aug",
+   "status": "confirmed",
+   "found_text": "Я обедал у батюшки. Соловая Кат. Алекс. поехала, и множество выезжали из городу.",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "1 clean reading (asked only for the sentence beginning «Я обедал у» + next); identical. Under Август, «26-го». Page marks: [142] stands earlier, inside the 25-го entry («об успехах [142] армии»); no mark inside the 26-го entry; next mark [143] in the 1 Sept entry - so the passage is on p. 142 only, not «141–142». 26 Aug + 12 = 7 Sept OK. Edition confirmed on the index page; page should read 142, not 141–142."
+  },
+  {
+   "id": "bulgakov-moscow-26-aug",
+   "status": "confirmed",
+   "found_text": "Настало достопамятное 26 августа. О Бородинской сече говорили в Москве, как предки наши говаривали о Мамаевом побоище.",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "1 clean reading after one failed attempt (usage limit); identical, two consecutive sentences, after the printed page mark «- 265 -». Edition named on the page matches the citation. 26 Aug + 12 = 7 Sept OK (a later memoir, not a diary). Extra reading: the two sentences stand between «- 265 -» and «- 266 -», no mark inside."
+  },
+  {
+   "id": "volkonsky-diary-fili-1-sept",
+   "status": "confirmed",
+   "found_text": "Вечеру приехал я в армию на Фили, узнал, что князь Кутузов приглашал некоторых генералов на совещание, что делать, ибо на Поклонной горе драться нельзя, а неприятель послал в обход на Москву. Барклай предложил первой, чтобы отступить всей армии по Резанской дороге через Москву.",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "1 clean reading in 7 consecutive pieces; identical (incl. «первой», «Резанской»). After [143] («а батюшка [143] уехал в Ивановское»), next mark [144] later. The entry has no explicit «1-го» date line: the heading «Сентябрь» is set inside the 31 Aug entry and the text later says «утром 1-го сентября» - so 1 Sept is right but the 'entry' is a run-on paragraph. 1 Sept + 12 = 13 Sept OK. Edition confirmed on the index page."
+  },
+  {
+   "id": "volkonsky-diary-moscow-2-sept",
+   "status": "confirmed",
+   "found_text": "Итак, 2-го город без полицыи, наполнен мародерами, кои все начали грабить, разбили все кабаки и лавки, перепились пьяные, народ в отчаянии защищает себя, и повсюду начались грабительства от своих.",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "1 clean reading in 3 consecutive pieces; identical (incl. «полицыи»). Under Сентябрь, in the paragraph that opens «В таком ужасном волнении 2-го числа»; between [143] and [144]. 2 Sept + 12 = 14 Sept OK. Edition confirmed on the index page."
+  },
+  {
+   "id": "bulgakov-moscow-2-sept",
+   "status": "confirmed",
+   "found_text": "Как ни тяжела было для меня разлука с начальником, с коим желал я разделять все заботы и опасности; но дабы скорее возвратиться, я отправился в тот же день в подмосковную свою деревню, с. Семердино, выпроводил оттуда жену и детей к тетке ее, Княгине Наталье Петровне Куракиной, имевшей вотчину Владимирской губернии в Шуйском уезде, и возвратился поспешно в Москву в самый день занятия оной неприятелем, был им захвачен на улице и особенным промыслом Всевышнего спасся от смерти. Москва уже пылала, когда я из оной выезжал.",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "1 clean reading of the whole long sentence in 5 consecutive pieces + next sentence; the excerpt is its tail from «возвратился поспешно…» plus the next sentence, identical; […] honestly marks the omitted opening. After the printed mark «- 268 -». The date 2 Sept is inferred (day Moscow was occupied), the text does not give it. 2 Sept + 12 = 14 Sept OK. Extra reading: no page mark inside the excerpt; «- 268 -» stands before it («торжественный залог в манифесте своем?..» / «Он меча не положит, не»), «- 269 -» comes later."
+  },
+  {
+   "id": "volkonsky-diary-fire-4-sept",
+   "status": "confirmed",
+   "found_text": "С самой ретирады нашей начался пожар в Москве, и пылающие колонны огненные даже видны от нас. Ужасное сие позорище ежечасно перед нашими глазами, а паче страшно видеть ночью.",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "1 clean reading in 4 consecutive pieces; identical, with the comma after «в Москве». Entry «4-го» (opens «4-го армия пошла далее отступать») under Сентябрь; between [144] and [145]. 4 Sept + 12 = 16 Sept OK. Edition confirmed on the index page."
+  },
+  {
+   "id": "vyazemsky-journal-moscow-news-12-sept",
+   "status": "confirmed",
+   "found_text": "Французы в Москве! Вот до чего дошла Россия! Вот плоды отступления, плоды невежества, водворения иностранцев, плоды просвящения, плоды, Аракчеевым, Клейнмихелем, etc, etc насажденные, распутством двора вырощенные. Боже! За что же? Наказание столь любящей тебя нации!",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "1 clean reading in consecutive pieces; both parts of the excerpt identical and in this order; the […] replaces exactly the one sentence «Вот плоды отступления … вырощенные.» (the page reader's comma-splitting of that omitted sentence may be imperfect - it is not part of the excerpt). Under сентябрь «12-го», between [215] and [216]. 12 Sept + 12 = 24 Sept OK. Edition confirmed on the e-book's index page."
+  },
+  {
+   "id": "volkonsky-diary-tula-road-10-sept",
+   "status": "confirmed",
+   "found_text": "Заехал на [146] дороге в кабак узнать, тут ли дядя, нашел пьяного ундер-офицера, которой доказал мне грубостию, сколь народ готов уже к волнению, полагая, что все уходят от неприятеля.",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "1 clean reading in 5 consecutive pieces; identical. Mark [146] stands inside the sentence between «на» and «дороге», as the citation says (pp. 145–146). Entry of 10 Sept. 10 Sept + 12 = 22 Sept OK. Edition confirmed on the index page."
+  },
+  {
+   "id": "volkonsky-diary-podolsk-5-sept",
+   "status": "confirmed",
+   "found_text": "Вторая колонна отстала далеко, так, что, естли бы неприятель захотел или знал, мог отрезать армию. Мы едва в ночь прибыли к Подольску на квартеры в деревню Кутузове от Москвы 34 версты, где войска и заняли позицыю.",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "1 clean reading in 6 consecutive pieces; identical («естли», «квартеры», «позицыю»). Entry of 5 Sept; after [145] (earlier in the entry), next mark [146] in the 10 Sept entry. 5 Sept + 12 = 17 Sept OK. Edition confirmed on the index page."
+  },
+  {
+   "id": "davydov-vorota-zaperty",
+   "status": "confirmed",
+   "found_text": "В каждом селении ворота были заперты; при них стояли стар и млад с вилами, кольями, топорами и некоторые из них с огнестрельным оружием.",
+   "citation_seen": true,
+   "date_ok": "partly",
+   "note": "1 clean reading in 2 consecutive pieces; identical. Next sentence on page: «К каждому селению один из нас принужден был подъезжать и говорить жителям, что мы русские, что мы пришли на помощь к ним и на защиту православный церкви.» Position between [162] and [163] not contradicted by the page reader. Passage is undated in the text; item precision is month, 1 Sept + 12 = 13 Sept arithmetic OK. Extra reading: [162] stands before (…«вам поручен арьергард» [162] «я прислан к»…), [163] after (…«от ударов коих» [163] «судьба спасла нас»…) - citation confirmed; edition confirmed on the index page."
+  },
+  {
+   "id": "davydov-kaftan-boroda",
+   "status": "confirmed",
+   "found_text": "Тогда я на опыте узнал, что в Народной войне должно не только говорить языком черни, но приноравливаться к ней и в обычаях и в одежде{87}. Я надел мужичий кафтан, стал отпускать бороду, вместо ордена св. Анны повесил образов. Николая{88} и заговорил с ними языком народным.",
+   "citation_seen": true,
+   "date_ok": "partly",
+   "note": "Assembled from 3 readings (full quotation refused twice; then three short consecutive fragments: opening up to «языком черни» / «, но приноравливаться … в одежде{87}.» + «Я надел … бороду,» / «вместо ордена … языком народным.»). Excerpt matches; it drops the footnote marks {87},{88} (apparatus) and the […] replaces «, вместо ордена св. Анны повесил образов. Николая» (OCR garble of «образ св. Николая» confirmed on the page). Between [163] and [164]. Passage undated (month precision); 1 Sept + 12 = 13 Sept arithmetic OK. Extra reading confirms [163] before and [164] after; edition confirmed on the index page."
+  },
+  {
+   "id": "davydov-nastavlenie-krestyanam",
+   "status": "confirmed",
+   "found_text": "Примите их, — говорил я им, — дружелюбно, поднесите с поклонами (ибо, не зная русского языка, поклоны они понимают лучше слов) все, что у вас есть съестного, а особенно питейного, уложите спать пьяными и, когда приметите, что они точно заснули, бросьтесь все на оружие их, обыкновенно",
+   "citation_seen": true,
+   "date_ok": "partly",
+   "note": "2 readings (first refused/paraphrased, second verbatim in 7 short consecutive fragments); identical up to «оружие их»; on the page a comma and «обыкновенно…» follow, so […] is correct. After [164]; no page mark inside the quoted stretch ([165] comes later in the same long speech, «другая [165] шайка басурманов»). Undated passage (month precision); 1 Sept + 12 = 13 Sept OK. Edition confirmed on the index page."
+  },
+  {
+   "id": "davydov-uznal-ot-plennyh-16-oct",
+   "status": "confirmed",
+   "found_text": "Тогда только я узнал от пленных, приведенных ко мне со стороны сел Котельска и Крутого, что неприятельская армия выступила из Москвы, но, по какому направлению и с каким предположением, мне было не известно.",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "2 readings (opening to «Котельска и Крутого,», then the rest to the full stop); joined = excerpt exactly («не известно» separate). In the paragraph that opens «Шестнадцатого, в ночь, я получил известие от начальника сего ополчения», between [194] and [195]. 16 Oct + 12 = 28 Oct OK. Extra reading: the sentence is inside the «Шестнадцатого» paragraph itself. Edition confirmed on the index page."
+  },
+  {
+   "id": "volkonsky-diary-maloyaroslavets-news-19-oct",
+   "status": "confirmed",
+   "found_text": "Вечеру узнали мы о новом поражении неприятеля при Новоярославце, что подает надежду, что освободится Россия от злодея и что могут они погибнуть.",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "1 reading: quoted verbatim up to «…от злодея и что», the reader then named the remaining words «могут они погибнуть.» as the end of the sentence (cut for length) - all words agree with the excerpt («Новоярославце» as on page). Entry opens «19-го», between [150] and [151]. 19 Oct + 12 = 31 Oct OK. (A second reading at offset 100000 found only 1813 text there.) The context sentence from the entry of the 15th mentioned in the citation was not re-read (not part of the excerpt). Edition confirmed on the index page."
+  },
+  {
+   "id": "davydov-smolenskaya-doroga-21-oct",
+   "status": "confirmed",
+   "found_text": "Не доходя за три версты до большой дороги, нам уже начало попадаться несметное число обозов и туча мародеров. [Все мы били… / Когда же достигли…] Фуры, телеги, кареты, палубы, конные и пешие солдаты, офицеры, денщики и всякая сволочь, — все валило толпою.",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "2 readings: first sentence verbatim; then the sentence openings after it («Все мы били», «Когда же достигли», «Фуры, телеги, кареты») and the «Фуры…» sentence verbatim. Both sides of […] identical and in order; […] covers exactly two sentences. Paragraph «Двадцать первого…», between [197] and [198]. 21 Oct + 12 = 2 Nov OK. Extra reading: the passage is NOT in the paragraph «Двадцать первого…» but two paragraphs later, in the one that opens «Того же числа, то есть 21-го, около полуночи» - same day, so the date holds, but the paragraph label in the citation should be corrected. Edition confirmed on the index page."
+  },
+  {
+   "id": "davydov-lyakhovo",
+   "status": "confirmed",
+   "found_text": "Переговоры продолжались не более часа. Следствие их было — сдача двух тысяч рядовых, шестидесяти офицеров и одного генерала военнопленными.",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "2 readings: both sentences verbatim and consecutive, identical to the excerpt; after [207], before [208]. The paragraph «Двадцать восьмого, поутру, Фигнер, Сеславин и я…» lies between [205] and [206]; the excerpt stands 13 paragraphs later, in the one opening «Вместо того мы услышали барабанный бой». A third reading listed those paragraphs: no new day begins («Вечерело.» only), and «Двадцать девятого» comes later - so 28 Oct holds; 28 Oct + 12 = 9 Nov OK. The citation's paragraph label is imprecise (page mark right). Edition confirmed on the index page."
+  },
+  {
+   "id": "davydov-krasny-gvardiya",
+   "status": "confirmed",
+   "found_text": "Колонны валили одна за другою, отгоняя нас ружейными выстрелами, и смеялись над нашим вокруг них безуспешным рыцарством. [new paragraph] В течение дня сего мы еще взяли одного генерала (Мартушевича), множество обозов{124} и пленных до семисот человек; но гвардия с Наполеоном прошла посреди толпы казаков наших, как стопушечный корабль между рыбачьими лодками.",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "3 readings (1st sentence; 2nd sentence up to «;»; rest after «;»), each verbatim; joined = excerpt, except the page has a paragraph break between the two sentences (nothing else stands there) and a footnote mark {124} after «обозов» (dropped in the excerpt - apparatus). Between [213] and [214]. The sentences are not in the paragraph «Третьего отряд графа Ожаровского подошел к Куткову…» (which lies between [212] and [213]) but in the later paragraphs «Я как теперь вижу графа…» and «В течение дня сего…»; a 4th reading found no new day in between («Сего числа, на рассвете», «под вечер») - so 3 Nov holds; 3 Nov + 12 = 15 Nov OK. Paragraph label in the citation is imprecise. Edition confirmed on the index page."
+  },
+  {
+   "id": "vyazemsky-journal-road-7-nov",
+   "status": "confirmed",
+   "found_text": "Здесь все предано огню, повсюду пустота, кучи мертвых от болезни французов находим на дорогах; болные их оставлены по деревням брошеными, без пищи, без одежды, без призрения.",
+   "citation_seen": "partly",
+   "date_ok": false,
+   "note": "Words: 1 clean reading in 7 consecutive pieces, identical («болные», «брошеными»), between [225] and [226]. DATE WRONG: two readings agree the sentence stands in the November entry «6-го» (it opens «6-го. Я с полками Витебским и 13-м егерским поступил в авангард...», sentence follows «Авангард шел до Смолевич»). The November headings run 1-го…6-го, then 8-го: there is NO «7-го» entry («7-го» occurs only in a list of regiments). Item should be 6 (18) Nov 1812 unless the editor argues the march to Smolevichi was the next day; citation «запись «7-го»» must be corrected. Page mark and edition (index page) confirmed; only the entry label «7-го» is wrong."
+  },
+  {
+   "id": "volkonsky-diary-moscow-return-15-nov",
+   "status": "confirmed",
+   "found_text": "Горестное зрелище созжения и ограбления началось еще за Москвою, большая часть Москвы созжена. Я въехал к себе на двор, которой благодаря бога несозжен, но в нем разграблено имущество, множество нашел я живущих и едва мог очистить себе покой во флигиле.",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "2 readings: first sentence verbatim and the second up to «несозжен», then the rest of the second sentence verbatim («но в нем разграблено … во флигиле.»); joined = excerpt (spellings «созжения», «созжена», «несозжен», «флигиле»; the comma after «несозжен» was not shown explicitly at the seam). Entry opens «15-го числа.», between [152] and [153]. 15 Nov + 12 = 27 Nov OK. Edition confirmed on the index page."
+  },
+  {
+   "id": "volkonsky-diary-prisoners-25-nov",
+   "status": "confirmed",
+   "found_text": "Встретил я пленных французов и разных с ними народов, оне в гибельном положении, их ставят на биваках без одежды и даже почти без пищи, то их множество по дороге умирает, даже говорят, в отчаянии они людей умирающих едят.",
+   "citation_seen": true,
+   "date_ok": "partly",
+   "note": "1 clean reading in 4 consecutive pieces; identical up to «умирает», […] correctly replaces «, даже говорят, в отчаянии они людей умирающих едят.» Between [153] and [154]. No «25-го» heading: the date is in the preceding paragraph («на коих я и поехал 25-го»), and the meeting with prisoners happens on the road that day or after. 25 Nov + 12 = 7 Dec OK. Edition confirmed on the index page."
+  }
+ ],
+ "editions": [
+  {
+   "read_url": "https://militera.lib.ru/db/1812/02.html",
+   "edition_as_named_on_page": "The reading page itself names no print edition (only the intro note «Мы впервые публикуем здесь текст дневника Д. М. Волконского»). The e-book's index page https://militera.lib.ru/db/1812/index.html gives: «1812 год... Военные дневники / Сост., вступ. ст. А. Г. Тартаковского. — М.: Сов. Россия, 1990.—464 с.—(Русские дневники). Тираж 30 000 экз. ISBN 5—268—00886—2»; TOC: Д. М. Волконский (А. Г. Тартаковский), «Дневник. 1812-1814 гг.» → 02.html."
+  },
+  {
+   "read_url": "https://militera.lib.ru/db/1812/03.html",
+   "edition_as_named_on_page": "The reading page names no print edition (it mentions only an earlier publication in «Археографическом ежегоднике за 1981 год»). Index page https://militera.lib.ru/db/1812/index.html: «1812 год... Военные дневники / Сост., вступ. ст. А. Г. Тартаковского. — М.: Сов. Россия, 1990.—464 с.—(Русские дневники). Тираж 30 000 экз. ISBN 5—268—00886—2»; TOC: В. В. Вяземский (С. В. Шумихин), «Журнал» 1812 г. → 03.html (so the publication of this text is by С. В. Шумихин - worth adding to the citation)."
+  },
+  {
+   "read_url": "https://militera.lib.ru/memo/russian/davydov_dv/05.html",
+   "edition_as_named_on_page": "The reading page names no print edition (header «Давыдов Д.В. Военные записки», sections «1812 год», «I. Вместо вступления», «II. Дневник партизанских действий 1812 года»). Index page https://militera.lib.ru/memo/russian/davydov_dv/index.html: «Давыдов Д.В. Военные записки — М.: Воениздат, 1982»; TOC: «1812 год [125]» → 05.html. Oddity: the TOC gives «Занятие Дрездена 1813 года 10 марта [164]», but 05.html runs past [213], so [164] there is presumably a slip for 264."
+  },
+  {
+   "read_url": "https://feb-web.ru/feb/rosarc/rak/rak-229-.htm?cmd=p",
+   "edition_as_named_on_page": "Булгаков А. Я. Воспоминания о 1812 г. и вечерних беседах у графа Ф. В. Ростопчина / Публ. Ф. А. Петрова и М. В. Фалалеевой // Российский Архив: История Отечества в свидетельствах и документах XVIII—XX вв.: Альманах. — М.: Студия ТРИТЭ: Рос. Архив, 2011. — [Т. XX]. — С. 229—285 (relayed by the page reader in structured form; matches the citation; printed page marks shown as «- 265 -»)."
+  }
+ ]
+}

@@ -1,1 +1,228 @@
-[]
+[
+ {
+  "id": "army",
+  "name": "Армия",
+  "kind": "front",
+  "place": {
+   "name": "Бородино",
+   "coord": {
+    "lat": 55.5258,
+    "lng": 35.8211
+   }
+  },
+  "activeIn": [
+   "neman",
+   "smolensk",
+   "borodino",
+   "moscow",
+   "tarutino",
+   "maloyaroslavets",
+   "berezina"
+  ],
+  "stands": [
+   {
+    "chapterId": "neman",
+    "place": {
+     "name": "Вильна",
+     "coord": {
+      "lat": 54.687,
+      "lng": 25.28
+     },
+     "modernName": "Вильнюс"
+    }
+   },
+   {
+    "chapterId": "smolensk",
+    "place": {
+     "name": "Смоленск",
+     "coord": {
+      "lat": 54.7818,
+      "lng": 32.0401
+     }
+    }
+   },
+   {
+    "chapterId": "borodino",
+    "place": {
+     "name": "Бородино",
+     "coord": {
+      "lat": 55.5258,
+      "lng": 35.8211
+     }
+    }
+   },
+   {
+    "chapterId": "moscow",
+    "place": {
+     "name": "Фили",
+     "coord": {
+      "lat": 55.7467,
+      "lng": 37.5131
+     }
+    }
+   },
+   {
+    "chapterId": "tarutino",
+    "place": {
+     "name": "Тарутино",
+     "coord": {
+      "lat": 55.1636,
+      "lng": 36.9686
+     }
+    }
+   },
+   {
+    "chapterId": "maloyaroslavets",
+    "place": {
+     "name": "Малоярославец",
+     "coord": {
+      "lat": 55.0167,
+      "lng": 36.4667
+     }
+    }
+   },
+   {
+    "chapterId": "berezina",
+    "place": {
+     "name": "Студянка",
+     "coord": {
+      "lat": 54.3264,
+      "lng": 28.3547
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "petersburg",
+  "name": "Петербург",
+  "kind": "capital",
+  "place": {
+   "name": "Петербург",
+   "coord": {
+    "lat": 59.94,
+    "lng": 30.31
+   },
+   "modernName": "Санкт-Петербург"
+  },
+  "activeIn": [
+   "neman",
+   "smolensk",
+   "borodino",
+   "tarutino",
+   "maloyaroslavets",
+   "berezina"
+  ]
+ },
+ {
+  "id": "moscow",
+  "name": "Москва",
+  "kind": "city",
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.752,
+    "lng": 37.6175
+   }
+  },
+  "activeIn": [
+   "neman",
+   "smolensk",
+   "borodino",
+   "moscow",
+   "tarutino",
+   "maloyaroslavets",
+   "berezina"
+  ]
+ },
+ {
+  "id": "province",
+  "name": "Провинция",
+  "kind": "province",
+  "place": {
+   "name": "Калуга",
+   "coord": {
+    "lat": 54.5138,
+    "lng": 36.2612
+   }
+  },
+  "activeIn": [
+   "smolensk",
+   "tarutino",
+   "maloyaroslavets",
+   "berezina"
+  ],
+  "stands": [
+   {
+    "chapterId": "smolensk",
+    "place": {
+     "name": "Смоленская губерния",
+     "coord": {
+      "lat": 55.07,
+      "lng": 33.25
+     }
+    }
+   },
+   {
+    "chapterId": "berezina",
+    "place": {
+     "name": "Смоленская губерния",
+     "coord": {
+      "lat": 55.07,
+      "lng": 33.25
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "europe",
+  "name": "Европа",
+  "kind": "abroad",
+  "place": {
+   "name": "Париж",
+   "coord": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   }
+  },
+  "activeIn": [
+   "smolensk",
+   "moscow",
+   "maloyaroslavets",
+   "berezina"
+  ],
+  "stands": [
+   {
+    "chapterId": "berezina",
+    "place": {
+     "name": "Молодечно",
+     "coord": {
+      "lat": 54.31,
+      "lng": 26.85
+     }
+    }
+   },
+   {
+    "chapterId": "smolensk",
+    "place": {
+     "name": "Смоленск",
+     "coord": {
+      "lat": 54.7826,
+      "lng": 32.0453
+     }
+    }
+   },
+   {
+    "chapterId": "moscow",
+    "place": {
+     "name": "Москва",
+     "coord": {
+      "lat": 55.7522,
+      "lng": 37.6156
+     }
+    }
+   }
+  ]
+ }
+]

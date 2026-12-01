@@ -17,11 +17,15 @@ const KIND_NAME: Record<EvidenceKind, string> = { official: 'Документ', 
 const FORM_NAME: Record<EvidenceForm, string> = {
   order: 'приказ', report: 'донесение', letter: 'письмо', diary: 'дневник', memoir: 'воспоминания', bulletin: 'бюллетень', manifesto: 'манифест',
   broadsheet: 'афиша', newspaper: 'газета', record: 'запись', poem: 'стихи', fable: 'басня', song: 'песня', prose: 'проза', print: 'гравюра',
-  painting: 'картина', portrait: 'портрет', medal: 'медаль', building: 'здание',
+  painting: 'картина', drawing: 'рисунок', portrait: 'портрет', medal: 'медальон', object: 'вещь', building: 'зал',
 };
+/** Parts of a citation set as sentences: each begins with a capital and ends with one full stop. */
+export function sentences(...parts: string[]): string {
+  return parts.map((p) => p.trim()).filter(Boolean).map((p) => p.charAt(0).toUpperCase() + p.slice(1)).map((p) => (/[.!?…]$/.test(p) ? p : `${p}.`)).join(' ');
+}
 export const SOURCE_NAME: Record<SourceType, string> = {
-  memoir: 'Воспоминания и письма', archival_doc: 'Документ эпохи', academic_monograph: 'Исследование', fipi_codifier: 'Кодификатор ФИПИ',
-  museum_catalog: 'Запись музея', literary_work: 'Академическое издание', state_standard: 'Государственный стандарт', map_dataset: 'Карта и данные',
+  memoir: 'Воспоминания и письма', archival_doc: 'Документ эпохи', academic_monograph: 'Исследование, справочник', fipi_codifier: 'ФИПИ',
+  museum_catalog: 'Музей', literary_work: 'Академическое издание', state_standard: 'Программа и стандарт', map_dataset: 'Карта и данные',
 };
 export const MARK_NAME: Record<Certainty, string> = { V: 'сверено по изданию', S: 'по надёжному изданию', U: 'ещё не сверено' };
 
@@ -155,6 +159,13 @@ export class Inspector {
     if (this.narrow.matches) this.act.inset(0, r.height); else this.act.inset(r.width, 0);
   }
 
+  /** A text written after the events: its own date when it lies past the chapter, else the day it tells of and a word that it was written later. */
+  private whenOf(n: SynchronyNode): string {
+    if (!n.later) return this.dateOf(n);
+    const c = this.ix.chapters.find((x) => x.id === n.chapterId), end = c ? (c.date.end ?? c.date.start) : n.date.start;
+    return n.date.start > end ? `позже: ${this.dateOf(n)}` : `${this.dateOf(n)} · записано позже`;
+  }
+
   private dateOf(n: SynchronyNode): string {
     const d = n.date;
     if (d.precision === 'year') return `${d.start.slice(0, 4)} г.`;
@@ -167,7 +178,7 @@ export class Inspector {
     const mark = el('i', `cg-mark cg-mark-${s.certainty}`, s.certainty);
     mark.title = MARK_NAME[s.certainty];
     mark.setAttribute('aria-label', MARK_NAME[s.certainty]);
-    line.append(el('b', '', SOURCE_NAME[s.source_type]), document.createTextNode(`${s.author_or_institution}. ${s.title}. ${s.citation_detail}.`), mark);
+    line.append(el('b', '', SOURCE_NAME[s.source_type]), document.createTextNode(sentences(s.author_or_institution, s.title, s.citation_detail)), mark);
     return line;
   }
 
@@ -224,7 +235,7 @@ export class Inspector {
     const card = el('article', `cg-card cg-card-${n.kind}`);
     card.dataset.from = String(isoToJdn(n.date.start)); card.dataset.to = String(isoToJdn(n.date.end ?? n.date.start));
     const meta = el('p', 'cg-card-meta');
-    meta.append(el('span', 'cg-card-region', region?.name ?? n.regionId), el('span', '', n.later ? `позже: ${this.dateOf(n)}` : this.dateOf(n)), el('span', 'cg-card-kind', `${KIND_NAME[n.kind]} · ${FORM_NAME[n.form]}`));
+    meta.append(el('span', 'cg-card-region', region?.name ?? n.regionId), el('span', '', this.whenOf(n)), el('span', 'cg-card-kind', `${KIND_NAME[n.kind]} · ${FORM_NAME[n.form]}`));
     card.append(meta, el('h3', '', n.headline));
     if (n.excerpt) {
       const q = el('blockquote', 'cg-card-quote');
@@ -238,7 +249,7 @@ export class Inspector {
     const art = n.artworkId ? this.ix.pkg.artworks.find((a) => a.id === n.artworkId) : undefined;
     if (art) {
       const l = art.label, plate = el('p', 'cg-card-plate');
-      plate.append(el('b', '', l.maker), document.createTextNode(` ${l.title}. ${l.dateLabel}. ${l.medium}${l.dimensions ? `. ${l.dimensions}` : ''}. ${l.collection}${l.inventory ? `, ${l.inventory}` : ''}.`));
+      plate.append(el('b', '', l.maker), document.createTextNode(` ${sentences(l.title, l.dateLabel, l.medium, l.dimensions ?? '', `${l.collection}${l.inventory ? `, инв. ${l.inventory}` : ''}`)}`));
       card.append(plate);
     }
     card.append(el('p', 'cg-card-context', n.context), this.source(n.provenance));

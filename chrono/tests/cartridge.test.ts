@@ -57,6 +57,7 @@ describe('the cartridge standard', () => {
     const first = sampleFrame(ix, 0), last = sampleFrame(ix, 1);
     expect(first.when).toBe('14 (26) декабря 1825');
     expect(first.quote?.id).toBe('n-mem');
+    expect(first.hour).toBe('09:00');           // the hour is shown where the record gives it
     expect(first.strength).toBeNull();
     expect(last.lines[0]!.progress).toBeGreaterThan(0.99);
     const clock = new Clock(ix);

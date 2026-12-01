@@ -49,9 +49,20 @@
         {
           "sourceId": "bre-1812",
           "citationDetail": "статья «Отечественная война 1812»",
-          "certainty": "U"
+          "certainty": "S"
+        },
+        {
+          "sourceId": "panorama-slovar-2014",
+          "citationDetail": "раздел «Хронология»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "panorama-1812-map",
+          "citationDetail": "раздел «Шумел, горел пожар московский…»",
+          "certainty": "S"
         }
-      ]
+      ],
+      "pullQuoteNodeId": "davydov-vorota-zaperty"
     },
     {
       "timeOffset": 0.5,
@@ -84,9 +95,20 @@
         {
           "sourceId": "bre-1812",
           "citationDetail": "статья «Отечественная война 1812»",
-          "certainty": "U"
+          "certainty": "S"
+        },
+        {
+          "sourceId": "panorama-slovar-2014",
+          "citationDetail": "раздел «Хронология»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "panorama-1812-map",
+          "citationDetail": "раздел «Шумел, горел пожар московский…»",
+          "certainty": "S"
         }
-      ]
+      ],
+      "pullQuoteNodeId": "zhukovsky-pevets"
     }
   ],
   "fgosMarker": {
@@ -117,8 +139,61 @@
     "provenance": [
       {
         "sourceId": "bre-1812",
-        "citationDetail": "ждёт сверки с источником из белого списка",
-        "certainty": "U"
+        "citationDetail": "статья «Отечественная война 1812»",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "panorama-slovar-2014",
+        "citationDetail": "раздел «Хронология»",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "rvio-history-rf",
+        "citationDetail": "статья «История Российской империи в первой половине XIX века - основные даты к ЕГЭ»; статья «Тарутинский маневр»",
+        "certainty": "S"
+      }
+    ],
+    "curriculumRefs": [
+      {
+        "subject": "история",
+        "wording": "Отечественная война 1812 г.",
+        "provenance": {
+          "sourceId": "frp-history",
+          "citationDetail": "8 класс, раздел «Политика правительства Александра I»; в поурочном планировании — уроки 94–95 «Недаром помнит вся Россия…»",
+          "certainty": "V"
+        }
+      },
+      {
+        "exam": "ОГЭ",
+        "subject": "история",
+        "code": "4.2",
+        "wording": "Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в.",
+        "provenance": {
+          "sourceId": "fipi-oge-2026-history",
+          "citationDetail": "элемент содержания 4.2",
+          "certainty": "V"
+        }
+      },
+      {
+        "exam": "ЕГЭ",
+        "subject": "история",
+        "code": "4.2",
+        "wording": "Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в.",
+        "provenance": {
+          "sourceId": "fipi-ege-2026-history",
+          "citationDetail": "элемент содержания 4.2",
+          "certainty": "V"
+        }
+      },
+      {
+        "subject": "литература",
+        "code": "3.1",
+        "wording": "И.А. Крылов. Басни (три по выбору). Например, «Волк на псарне», «Листы и Корни», «Свинья под Дубом», «Квартет», «Осёл и Соловей», «Ворона и Лисица» и другие",
+        "provenance": {
+          "sourceId": "fipi-uk-literature",
+          "citationDetail": "таблица 7, 5 класс",
+          "certainty": "V"
+        }
       }
     ]
   },

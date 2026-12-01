@@ -3,19 +3,30 @@
   "order": 7,
   "title": "Березина",
   "subtitle": "Переправа и изгнание неприятеля",
-  "dateDisplay": "14–16 (26–28) ноября 1812 г.",
+  "dateDisplay": "14–17 (26–29) ноября 1812 г.",
   "timelineStart": 0.725,
   "timelineEnd": 1.0,
   "mood": "frost-blizzard",
   "sensorySummary": {
-    "weather": "По Березине идёт лёд; ночью снег. На 16 (28) ноября у Минара −25 °C.",
+    "weather": "На шкале температур Минара 28 ноября — 20° мороза по Реомюру: −25 °C.",
     "smellAndSound": "",
     "colorPaletteHex": [
       "#07090D",
       "#9EB8D6",
       "#7FA6C9",
       "#C83E2B"
-    ]
+    ],
+    "weatherRecord": {
+      "tempC": {
+        "min": -25,
+        "max": -25
+      },
+      "provenance": {
+        "sourceId": "minard-1869",
+        "citationDetail": "шкала температур отступления: 28 ноября, −20° по Реомюру",
+        "certainty": "S"
+      }
+    }
   },
   "camera": {
     "target": {
@@ -31,7 +42,7 @@
   "narrativeBeats": [
     {
       "timeOffset": 0,
-      "caption": "Мороз: у Смоленска 14 ноября, по Минару, −26 °C. Кутузов ведёт армию параллельной дорогой южнее; 3–6 (15–18) ноября под Красным отрезан корпус Нея.",
+      "caption": "Мороз: у Смоленска 14 ноября, по Минару, −26 °C. Кутузов ведёт армию параллельной дорогой; 3–6 (15–18) ноября под Красным отрезан корпус Нея.",
       "what": "Параллельное преследование",
       "where": {
         "name": "Красный",
@@ -50,21 +61,32 @@
         {
           "sourceId": "bre-1812",
           "citationDetail": "статья «Отечественная война 1812»",
-          "certainty": "U"
+          "certainty": "S"
+        },
+        {
+          "sourceId": "panorama-1812-map",
+          "citationDetail": "раздел «Враг бежит со всех ног…»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "rvio-history-rf",
+          "citationDetail": "презентация «Недаром помнит вся Россия…» §49",
+          "certainty": "S"
         },
         {
           "sourceId": "minard-1869",
           "citationDetail": "числа и шкала температур карты",
           "certainty": "S"
         }
-      ]
+      ],
+      "pullQuoteNodeId": "krylov-vorona-i-kuritsa"
     },
     {
       "timeOffset": 0.2,
-      "caption": "14 (26) ноября у Студёнки понтонёры по пояс в воде наводят мосты через Березину. По реке идёт лёд.",
+      "caption": "14 (26) ноября у деревни Студянки французские понтонёры наводят мосты через Березину — ценой сотен жизней.",
       "what": "Переправа через Березину",
       "where": {
-        "name": "Студёнка",
+        "name": "Студянка",
         "coord": {
           "lat": 54.3264,
           "lng": 28.3547
@@ -88,9 +110,14 @@
       },
       "provenance": [
         {
-          "sourceId": "bre-1812",
-          "citationDetail": "статья «Отечественная война 1812»",
-          "certainty": "U"
+          "sourceId": "panorama-1812-map",
+          "citationDetail": "раздел «Самый ужасный эпизод роковой русской кампании»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "rvio-history-rf",
+          "citationDetail": "статья «История Российской империи в первой половине XIX века - основные даты к ЕГЭ»",
+          "certainty": "S"
         }
       ]
     },
@@ -99,7 +126,7 @@
       "caption": "16 (28) ноября русские войска атакуют на обоих берегах. Утром 17 (29) ноября мосты сожжены; на восточном берегу остаются тысячи отставших.",
       "what": "Бой на обоих берегах",
       "where": {
-        "name": "Студёнка",
+        "name": "Студянка",
         "coord": {
           "lat": 54.3264,
           "lng": 28.3547
@@ -123,9 +150,19 @@
       },
       "provenance": [
         {
-          "sourceId": "bre-1812",
-          "citationDetail": "статья «Отечественная война 1812»",
-          "certainty": "U"
+          "sourceId": "panorama-1812-map",
+          "citationDetail": "раздел «Самый ужасный эпизод роковой русской кампании»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "prlib-day",
+          "citationDetail": "страница к 28 ноября 1812 г. (английская версия)",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "rvio-history-rf",
+          "citationDetail": "статья «История Российской империи в первой половине XIX века - основные даты к ЕГЭ»; статья «Сражение на Березине. Агония армии Наполеона»",
+          "certainty": "S"
         }
       ]
     },
@@ -159,28 +196,39 @@
       },
       "provenance": [
         {
-          "sourceId": "bre-1812",
-          "citationDetail": "статья «Отечественная война 1812»",
-          "certainty": "U"
+          "sourceId": "panorama-1812-map",
+          "citationDetail": "раздел «Уже нет ни единого врага на лице земли нашей»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "rvio-history-rf",
+          "citationDetail": "статья «История Российской империи в первой половине XIX века - основные даты к ЕГЭ»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fondation-napoleon",
+          "citationDetail": "хронология отступления",
+          "certainty": "S"
         },
         {
           "sourceId": "minard-1869",
           "citationDetail": "числа и шкала температур карты",
           "certainty": "S"
         }
-      ]
+      ],
+      "pullQuoteNodeId": "pushkin-onegin-groza-1812"
     },
     {
       "timeOffset": 0.82,
       "caption": "25 декабря 1812 года (6 января 1813 года) манифест Александра I объявляет: неприятель изгнан из пределов России.",
       "what": "Манифест об окончании войны",
       "where": {
-        "name": "Петербург",
+        "name": "Вильна",
         "coord": {
-          "lat": 59.94,
-          "lng": 30.31
+          "lat": 54.687,
+          "lng": 25.28
         },
-        "modernName": "Санкт-Петербург"
+        "modernName": "Вильнюс"
       },
       "date": {
         "start": "1813-01-06",
@@ -200,16 +248,32 @@
       },
       "provenance": [
         {
+          "sourceId": "panorama-1812-map",
+          "citationDetail": "раздел «Погибель войск его…»; раздел «Уже нет ни единого врага на лице земли нашей»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "prlib-day",
+          "citationDetail": "страница к 6 января 1813 г.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "rvio-history-rf",
+          "citationDetail": "статья «День победы в первой Отечественной войне»",
+          "certainty": "S"
+        },
+        {
           "sourceId": "manifest-1812-12-25",
           "citationDetail": "текст манифеста",
           "certainty": "V"
         }
-      ]
+      ],
+      "pullQuoteNodeId": "pushkin-pered-grobnitseyu"
     }
   ],
   "fgosMarker": {
     "datesToMemorize": [
-      "14–16 (26–28) ноября 1812 г. — переправа через Березину",
+      "14 (26) ноября 1812 г. — начало переправы через Березину; утром 17 (29) ноября мосты сожжены",
       "25 декабря 1812 г. (6 января 1813 г.) — манифест об окончании Отечественной войны"
     ],
     "keyFigures": [
@@ -233,8 +297,64 @@
     "provenance": [
       {
         "sourceId": "bre-1812",
-        "citationDetail": "ждёт сверки с источником из белого списка",
-        "certainty": "U"
+        "citationDetail": "статья «Отечественная война 1812»",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "prlib-day",
+        "citationDetail": "страница к 6 января 1813 г.; страница к 17 января 1769 г.",
+        "certainty": "S"
+      }
+    ],
+    "curriculumRefs": [
+      {
+        "subject": "история",
+        "wording": "Отечественная война 1812 г.",
+        "provenance": {
+          "sourceId": "frp-history",
+          "citationDetail": "8 класс, раздел «Политика правительства Александра I»; в поурочном планировании — уроки 94–95 «Недаром помнит вся Россия…»",
+          "certainty": "V"
+        }
+      },
+      {
+        "exam": "ОГЭ",
+        "subject": "история",
+        "code": "4.2",
+        "wording": "Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в.",
+        "provenance": {
+          "sourceId": "fipi-oge-2026-history",
+          "citationDetail": "элемент содержания 4.2",
+          "certainty": "V"
+        }
+      },
+      {
+        "exam": "ЕГЭ",
+        "subject": "история",
+        "code": "4.2",
+        "wording": "Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в.",
+        "provenance": {
+          "sourceId": "fipi-ege-2026-history",
+          "citationDetail": "элемент содержания 4.2",
+          "certainty": "V"
+        }
+      },
+      {
+        "subject": "история",
+        "wording": "12 июня – 14 декабря 1812 г. – Отечественная война 1812 г.",
+        "provenance": {
+          "sourceId": "iks-2014",
+          "citationDetail": "раздел IV, «События/даты»; даты стандарта — по старому стилю",
+          "certainty": "V"
+        }
+      },
+      {
+        "subject": "история",
+        "wording": "Поход армии Наполеона в Россию и крушение Французской империи.",
+        "provenance": {
+          "sourceId": "frp-history",
+          "citationDetail": "8 класс, всеобщая история, раздел «Начало революционной эпохи»",
+          "certainty": "V"
+        }
       }
     ]
   },
@@ -242,10 +362,10 @@
   "date": {
     "start": "1812-11-26",
     "precision": "day",
-    "end": "1812-11-28"
+    "end": "1812-11-29"
   },
   "place": {
-    "name": "Студёнка",
+    "name": "Студянка",
     "coord": {
       "lat": 54.3264,
       "lng": 28.3547
@@ -274,7 +394,7 @@
     },
     {
       "id": "studyonka",
-      "name": "Студёнка",
+      "name": "Студянка",
       "coord": {
         "lat": 54.3264,
         "lng": 28.3547

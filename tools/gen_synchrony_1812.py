@@ -32,7 +32,7 @@ REGIONS = [
     {'id': 'army', 'name': 'Армия', 'kind': 'front', 'place': P('Бородино', 55.5258, 35.8211),
      'stands': {'neman': P('Вильна', 54.687, 25.28, 'Вильнюс'), 'smolensk': P('Смоленск', 54.7818, 32.0401), 'borodino': P('Бородино', 55.5258, 35.8211),
                 'moscow': P('Фили', 55.7467, 37.5131), 'tarutino': P('Тарутино', 55.1636, 36.9686), 'maloyaroslavets': P('Малоярославец', 55.0167, 36.4667),
-                'berezina': P('Студёнка', 54.3264, 28.3547)}},
+                'berezina': P('Студянка', 54.3264, 28.3547)}},
     {'id': 'petersburg', 'name': 'Петербург', 'kind': 'capital', 'place': P('Петербург', 59.94, 30.31, 'Санкт-Петербург'), 'stands': {}},
     {'id': 'moscow', 'name': 'Москва', 'kind': 'city', 'place': P('Москва', 55.752, 37.6175), 'stands': {}},
     {'id': 'province', 'name': 'Провинция', 'kind': 'province', 'place': P('Калуга', 54.5138, 36.2612),
@@ -41,18 +41,20 @@ REGIONS = [
      'stands': {'neman': P('Вилковишки', 54.6517, 23.0322, 'Вилкавишкис'), 'berezina': P('Молодечно', 54.31, 26.85)}},
 ]
 FORMS = {'order', 'report', 'letter', 'diary', 'memoir', 'bulletin', 'manifesto', 'broadsheet', 'newspaper', 'record', 'poem', 'fable', 'song', 'prose',
-         'print', 'painting', 'portrait', 'medal', 'building'}
+         'print', 'painting', 'drawing', 'portrait', 'medal', 'object', 'building'}
 
 def slug(s): return re.sub(r'-+', '-', re.sub(r'[^a-z0-9]+', '-', s.lower())).strip('-')
 
 if not os.path.exists(SRC): sys.exit('no %s yet' % os.path.relpath(SRC, ROOT))
 data = json.load(open(SRC, encoding='utf-8'))
 nodes, sources, artworks, skipped = [], {}, [], []
+# a record the cartridge's own library already holds (the manifesto of 25 December, cited by a scene too) is not written twice
+OWN = {s['id'] for s in json.load(open(os.path.join(ERA, 'sources.json'), encoding='utf-8'))}
 for r in data['records']:
     if r.get('check', {}).get('status') != 'confirmed':
         skipped.append((r['id'], r.get('check', {}).get('status', 'unchecked'))); continue
     s = r['source']
-    if s['id'] not in sources:
+    if s['id'] not in sources and s['id'] not in OWN:
         rec = {'id': s['id'], 'sourceType': s['source_type'], 'authorOrInstitution': s['author_or_institution'], 'title': s['title']}
         for a, b in (('year', 'year'), ('url', 'url'), ('host', 'host'), ('note', 'note')):
             if s.get(a): rec[b] = s[a]
@@ -60,6 +62,9 @@ for r in data['records']:
     assert r['chapter'] in CHAPTERS, r['id']
     assert r['form'] in FORMS, (r['id'], r['form'])
     d = {'start': r['date_ns'], 'precision': r.get('date_precision', 'day')}
+    # a date known to the month or to the year stands in the middle of it, where both calendar styles name the same month and year
+    if d['precision'] == 'month': d['start'] = d['start'][:8] + '15'
+    if d['precision'] == 'year': d['start'] = d['start'][:5] + '07-01'
     if r.get('date_ns_end'): d['end'] = r['date_ns_end']
     n = {'id': r['id'], 'chapterId': r['chapter'], 'date': d, 'regionId': r['region'], 'lens': r['lens'], 'kind': r['kind'], 'form': r['form'],
          'headline': r['headline'], 'context': r['context']}
@@ -82,6 +87,19 @@ for r in data['records']:
     nodes.append(n)
 
 active = {r['id']: [c for c in CHAPTERS if any(n['regionId'] == r['id'] and n['chapterId'] == c for n in nodes)] for r in REGIONS}
+# A region with no stand named for a chapter stands at its own place — unless every voice it has there speaks from far away
+# (Stendhal writes from Smolensk, not Paris): then its pin stands where its first voice speaks.
+import math
+def km(a, b):
+    p1, p2 = math.radians(a['lat']), math.radians(b['lat']); dl = math.radians(b['lng'] - a['lng'])
+    return 6371 * math.acos(min(1, math.sin(p1) * math.sin(p2) + math.cos(p1) * math.cos(p2) * math.cos(dl)))
+for r in REGIONS:
+    for c in active[r['id']]:
+        if c in r['stands']: continue
+        here = [n for n in nodes if n['regionId'] == r['id'] and n['chapterId'] == c and n.get('place')]
+        if here and all(km(n['place']['coord'], r['place']['coord']) > 300 for n in here):
+            first = min(here, key=lambda n: n['date']['start'])
+            r['stands'][c] = first['place']
 regions = []
 for r in REGIONS:
     if not active[r['id']]: continue

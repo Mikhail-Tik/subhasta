@@ -95,6 +95,8 @@ if (!browser) {
       const s = c.stage.stats;
       if (s.calls > calls) { calls = s.calls; heaviest = i / 40; }
       triangles = Math.max(triangles, s.triangles);
+      /* the titles are measured once their fades have settled: a block on its way out is not counted as standing there */
+      await new Promise((r) => setTimeout(r, 700));
       let area = box(document.querySelector('.cg-tl'));
       for (const el of document.querySelectorAll('.cg-title, .cg-top, .cg-film, .cg-hint, .cg-quote')) area += ink(el);
       if (area / screen > titles) { titles = area / screen; widest = i / 40; }

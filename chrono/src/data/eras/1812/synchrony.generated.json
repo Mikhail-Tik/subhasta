@@ -1,1 +1,2881 @@
-[]
+[
+ {
+  "id": "barclay-order-troops-june-1812",
+  "chapterId": "neman",
+  "date": {
+   "start": "1812-06-15",
+   "precision": "month"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "order",
+  "headline": "Барклай-де-Толли — войскам: немощных духом изгнать из рядов",
+  "context": "Из приказа военного министра М. Б. Барклая-де-Толли русским войскам, июнь 1812 года. Точного дня в издании нет: это начало войны.",
+  "excerpt": {
+   "text": "Воины!.. Ежели, сверх ожидания, найдутся среди вас немощные духом храбрости, […] то укажите сих несчастных, без боя уже побежденных, и они будут изгнаны из рядов ваших. Да останутся в них одни надеющиеся на мужество свое...",
+   "lang": "ru",
+   "speaker": "М. Б. Барклай-де-Толли, военный министр",
+   "addressee": "русские войска"
+  },
+  "provenance": {
+   "sourceId": "doblest-1944",
+   "citationDetail": "док. № 25, с. 63–65; под текстом: «Столетие военного министерства», т. III, отд. IV, с. 139",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вильна",
+   "coord": {
+    "lat": 54.687,
+    "lng": 25.28
+   }
+  }
+ },
+ {
+  "id": "pushchin-litsey-provody-gvardii",
+  "chapterId": "neman",
+  "date": {
+   "start": "1812-07-01",
+   "precision": "year"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Лицеисты провожают гвардию в поход",
+  "context": "Иван Пущин, лицейский друг Пушкина, вспоминает канун «грозы 1812 года»: гвардейские полки идут мимо Царскосельского лицея. Это воспоминания, а не дневник: дня проводов он не называет.",
+  "excerpt": {
+   "text": "Началось с того, что мы провожали все гвардейские полки, потому что они проходили мимо самого Лицея; мы всегда были тут, при их появлении, выходили даже во время классов, напутствовали воинов сердечною молитвой, обнимались с родными и знакомыми; усатые гренадеры из рядов благословляли нас крестом. Не одна слеза тут пролита!",
+   "lang": "ru",
+   "speaker": "И. И. Пущин"
+  },
+  "provenance": {
+   "sourceId": "pushchin-zapiski",
+   "citationDetail": "т. 1, с. 70",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Царское Село, Лицей",
+   "coord": {
+    "lat": 59.7163,
+    "lng": 30.3956
+   }
+  }
+ },
+ {
+  "id": "vyazemsky-journal-war-22-june",
+  "chapterId": "neman",
+  "date": {
+   "start": "1812-07-04",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "«Политика кончена»: весть о войне в 3-й армии",
+  "context": "Походный «Журнал» генерал-майора В. В. Вяземского, 3-я Западная армия на Волыни. Через пять месяцев автор будет смертельно ранен под Борисовом; журнал напечатан в 1990 году.",
+  "excerpt": {
+   "text": "Политика кончена: Наполеон вступил в границы, и война объявлена.",
+   "lang": "ru",
+   "speaker": "В. В. Вяземский"
+  },
+  "provenance": {
+   "sourceId": "dnevniki-1990-vyazemsky",
+   "citationDetail": "запись 22 июня, с. 197",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Торчин, Волынская губерния",
+   "coord": {
+    "lat": 50.77,
+    "lng": 25.0
+   }
+  }
+ },
+ {
+  "id": "volkonsky-diary-news-neman-24-june",
+  "chapterId": "neman",
+  "date": {
+   "start": "1812-07-06",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Москва узнаёт о переходе французов через Неман",
+  "context": "Дневник отставного генерал-лейтенанта Д. М. Волконского: запись в день приезда в Москву. Весть шла двенадцать дней; переход через Неман в ней отнесён к 13-му числу.",
+  "excerpt": {
+   "text": "24-го приехал я в Москву, узнал к нещастию, что французы взошли 13-го в наши границы, перейдя Немен в Ковне.",
+   "lang": "ru",
+   "speaker": "Д. М. Волконский"
+  },
+  "provenance": {
+   "sourceId": "dnevniki-1990-volkonsky",
+   "citationDetail": "запись 24 июня, с. 134",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6173
+   }
+  }
+ },
+ {
+  "id": "klauber-perekhod-cherez-neman",
+  "chapterId": "neman",
+  "date": {
+   "start": "1814-07-01",
+   "precision": "year"
+  },
+  "regionId": "army",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Гравюра Клаубера: переход через Неман",
+  "context": "В названии листа — день вторжения: «12 июня 1812-го года», по старому стилю. И.-С. Клаубер резал гравюру в 1814–1817 годах: война уже стала историей, а её первый день — сюжетом.",
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. Гр.-31727",
+   "certainty": "V"
+  },
+  "later": true,
+  "artworkId": "klauber-perekhod-cherez-neman"
+ },
+ {
+  "id": "pushkin-byla-pora",
+  "chapterId": "neman",
+  "date": {
+   "start": "1836-10-31",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "poem",
+  "headline": "Пушкин: «Вы помните: текла за ратью рать…»",
+  "context": "Последняя лицейская годовщина Пушкина: он начал читать её товарищам 19 (31) октября 1836 года. Строфа — о 1812 годе: лицеисты прощаются с теми, кто уходит на войну.",
+  "excerpt": {
+   "text": "Вы помните: текла за ратью рать,\nСо старшими мы братьями прощались\nИ в сень наук с досадой возвращались,\nЗавидуя тому, кто умирать\nШел мимо нас... и племена сразились,",
+   "lang": "ru",
+   "speaker": "А. С. Пушкин",
+   "addressee": "лицейские товарищи"
+  },
+  "provenance": {
+   "sourceId": "pushkin-ss10",
+   "citationDetail": "т. 2, с. 467–468; комментарий Т. Г. Цявловской",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Царское Село, Лицей",
+   "coord": {
+    "lat": 59.7163,
+    "lng": 30.3956
+   }
+  },
+  "later": true
+ },
+ {
+  "id": "luchaninov-blagoslovenie-opolchentsa",
+  "chapterId": "smolensk",
+  "date": {
+   "start": "1812-07-01",
+   "precision": "year"
+  },
+  "regionId": "province",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "painting",
+  "headline": "Картина «Благословение ополченца 1812 года»",
+  "context": "Проводы на войну как сюжет живописи: что на холсте, сказано в заглавии. Картину И. В. Лучанинова Русский музей датирует 1810-ми годами.",
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. Ж-3334",
+   "certainty": "V"
+  },
+  "artworkId": "luchaninov-blagoslovenie-opolchentsa"
+ },
+ {
+  "id": "pushchin-litsey-relyatsii",
+  "chapterId": "smolensk",
+  "date": {
+   "start": "1812-07-01",
+   "precision": "year"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "В Лицее вслух читают реляции с войны",
+  "context": "Так война доходит до Царского Села: по воскресеньям родные привозят реляции, профессор Кошанский читает их лицеистам в зале, газетная комната не пустеет. Воспоминания И. И. Пущина.",
+  "excerpt": {
+   "text": "Когда начались военные действия, всякое воскресенье кто-нибудь из родных привозил реляции; Кошанский читал нам их громогласно в зале. Газетная комната никогда не была пуста в часы, свободные от классов; […]",
+   "lang": "ru",
+   "speaker": "И. И. Пущин"
+  },
+  "provenance": {
+   "sourceId": "pushchin-zapiski",
+   "citationDetail": "т. 1, с. 70",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Царское Село, Лицей",
+   "coord": {
+    "lat": 59.7163,
+    "lng": 30.3956
+   }
+  }
+ },
+ {
+  "id": "bagration-report-mir-1812-06-28",
+  "chapterId": "smolensk",
+  "date": {
+   "start": "1812-07-10",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Багратион — царю: польские уланы разбиты казаками у Мира",
+  "context": "Из рапорта командующего 2-й армией П. И. Багратиона Александру I, 28 июня (10 июля) 1812 года: армия отходит на соединение с 1-й, а казаки Платова у местечка Мир разбивают бригаду польских улан.",
+  "excerpt": {
+   "text": "27-го числа в ночи, чрез адъютанта моего князя Меньшикова, бывшего в сем деле, получил донесение генерала от кавалерии Платова, что бригада польских улан, состоящая из трех полков под командою генерала Турно, […] после нескольких часов весьма упорного сопротивления, быв совершенно разбита, обращена в бегство.",
+   "lang": "ru",
+   "speaker": "П. И. Багратион, командующий 2-й Западной армией",
+   "addressee": "Александр I"
+  },
+  "provenance": {
+   "sourceId": "doblest-1944",
+   "citationDetail": "док. № 26, с. 65; архив: ф. ВУА, д. 3506, л. 6",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Мир",
+   "coord": {
+    "lat": 53.4511,
+    "lng": 26.4667
+   }
+  }
+ },
+ {
+  "id": "shishkov-manifest-opolchenie",
+  "chapterId": "smolensk",
+  "date": {
+   "start": "1812-07-18",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "manifesto",
+  "headline": "Манифест об ополчении: Пожарский, Палицын, Минин",
+  "context": "Манифест Александра I о всеобщем ополчении подписан 6 (18) июля 1812 года в лагере близ Полоцка. Манифесты этой войны писал государственный секретарь А. С. Шишков.",
+  "excerpt": {
+   "text": "Да встретит он в каждом дворянине Пожарского, в каждом духовном Палицына, в каждом гражданине Минина",
+   "lang": "ru",
+   "speaker": "Александр I (текст манифеста — А. С. Шишкова)"
+  },
+  "provenance": {
+   "sourceId": "manifest-1812-07-06-neb",
+   "citationDetail": "страница подборки; помета манифеста: «В лагере близ Полоцка 1812 года июля 6 дня»",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Лагерь близ Полоцка",
+   "coord": {
+    "lat": 55.4853,
+    "lng": 28.7686
+   }
+  }
+ },
+ {
+  "id": "volkonsky-diary-sloboda-15-july",
+  "chapterId": "smolensk",
+  "date": {
+   "start": "1812-07-27",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Москва даёт ратников и миллионы на ополчение",
+  "context": "Дневник Д. М. Волконского: запись 15 (27) июля о собрании в Слободском дворце в дни приезда Александра I в Москву. Десять ратников с сотни душ — так выглядит ополчение в цифрах.",
+  "excerpt": {
+   "text": "Приехал Растопчин и с ним штац-секретарь Шишков, прочли указ о необходимости вооружения, о превосходстве сил неприятеля разнодержавными войсками. Тут же согласились дать по 10-ти человек со ста душ. Сей ужасной набор начнут скоро только в здешней губернии, а купцы, говорят, дают 35 миллионов.",
+   "lang": "ru",
+   "speaker": "Д. М. Волконский"
+  },
+  "provenance": {
+   "sourceId": "dnevniki-1990-volkonsky",
+   "citationDetail": "запись 15 июля, с. 137",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Москва, Слободской дворец",
+   "coord": {
+    "lat": 55.7667,
+    "lng": 37.6836
+   }
+  }
+ },
+ {
+  "id": "vyazemsky-journal-kobrin-15-july",
+  "chapterId": "smolensk",
+  "date": {
+   "start": "1812-07-27",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Кобрин: победа 3-й армии, восемь пушек и четыре знамени",
+  "context": "«Журнал» генерал-майора В. В. Вяземского: бой под Кобрином 15 (27) июля, далеко на юге от главного пути войны. В этот же день в Москве дворянство и купечество собрались в Слободском дворце.",
+  "excerpt": {
+   "text": "Сим кончилась победа около 12-ти часов полдня. У неприятеля взято 8 пушек, 4 знамя, генерал 1, штаб и обер-офицеров 53, рядовых 2500, множество лошадей и оружия.",
+   "lang": "ru",
+   "speaker": "В. В. Вяземский"
+  },
+  "provenance": {
+   "sourceId": "dnevniki-1990-vyazemsky",
+   "citationDetail": "запись 15 июля, с. 200",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Кобрин",
+   "coord": {
+    "lat": 52.213,
+    "lng": 24.357
+   }
+  }
+ },
+ {
+  "id": "manifest-1812-07-18-militia-districts",
+  "chapterId": "smolensk",
+  "date": {
+   "start": "1812-07-30",
+   "precision": "day"
+  },
+  "regionId": "province",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "manifesto",
+  "headline": "Манифест 18 июля: ратник вернётся домой с честью и славою",
+  "context": "Александр I об ополчении, 18 (30) июля 1812 года: крестьянин, ушедший ратником, после изгнания врага возвращается к прежней жизни. Ополчение собирают губернии.",
+  "excerpt": {
+   "text": "каждый из воинов по изгнании неприятеля из земли нашей возвратится с честию и славою в первобытное своё состояние и к прежним своим обязанностям",
+   "lang": "ru",
+   "speaker": "Александр I",
+   "addressee": "ополчение"
+  },
+  "provenance": {
+   "sourceId": "manifest-1812-07-18",
+   "citationDetail": "справочник, с. 10, статья «Московское ополчение»",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.752,
+    "lng": 37.6175
+   }
+  }
+ },
+ {
+  "id": "vyazemsky-journal-gorodechna-31-july",
+  "chapterId": "smolensk",
+  "date": {
+   "start": "1812-08-12",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Городечна: двести орудий гремят до темноты",
+  "context": "«Журнал» генерал-майора В. В. Вяземского: сражение 3-й Западной армии при Городечне 31 июля (12 августа), за несколько дней до боёв за Смоленск.",
+  "excerpt": {
+   "text": "Армия наша была атакована неприятельскою армиею около 2-го часа пополудни и сражалась до самой ночи. 200 орудий с лишком гремело; темнота развела их.",
+   "lang": "ru",
+   "speaker": "В. В. Вяземский"
+  },
+  "provenance": {
+   "sourceId": "dnevniki-1990-vyazemsky",
+   "citationDetail": "запись 31 июля, с. 204",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Городечна",
+   "coord": {
+    "lat": 52.44,
+    "lng": 24.39
+   }
+  }
+ },
+ {
+  "id": "stendhal-smolensk-pozhar",
+  "chapterId": "smolensk",
+  "date": {
+   "start": "1812-08-19",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "literature",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Стендаль под Смоленском: пожар как зрелище",
+  "context": "Анри Бейль, будущий Стендаль, идёт с Великой армией и пишет другу в Гренобль. Письмо помечено: Смоленск, 19 августа 1812 года (7 августа по старому стилю).",
+  "excerpt": {
+   "text": "L'incendie nous parut un si beau spectacle que, quoiqu'il fût sept heures, malgré la crainte de manquer le dîner […], et celle des obus que les Russes lançaient, à travers les flammes, sur les Français […], nous descendîmes par la porte qui se trouve près la jolie chapelle ; un obus venait d'y éclater, tout fumait encore.",
+   "lang": "fr",
+   "speaker": "Henri Beyle (Stendhal)",
+   "addressee": "Félix Faure, à Grenoble",
+   "translation": {
+    "text": "Пожар показался нам таким прекрасным зрелищем, что, хотя было уже семь часов, несмотря на страх пропустить обед (вещь в таком городе единственная) и на страх перед гранатами, которые русские сквозь пламя бросали во французов […], мы спустились через ворота, что возле красивой часовни; там только что разорвалась граната, всё ещё дымилось.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "stendhal-correspondance",
+   "citationDetail": "№ 199, с. 381",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Смоленск",
+   "coord": {
+    "lat": 54.7826,
+    "lng": 32.0453
+   }
+  }
+ },
+ {
+  "id": "barclay-report-smolensk-1812-08-09",
+  "chapterId": "smolensk",
+  "date": {
+   "start": "1812-08-21",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Барклай — царю: 1-й армии занять Смоленск, 2-й идти к Дорогобужу",
+  "context": "Из донесения командующего 1-й армией М. Б. Барклая-де-Толли Александру I о сражении под Смоленском, 9 (21) августа 1812 года: как он и Багратион условились развести армии.",
+  "excerpt": {
+   "text": "Обстоятельства сего дела вашему величеству конечно уже известны из донесений главнокомандующего 2-ю армиею и служат новым доказательством непоколебимой храбрости войск ваших. […] положили мы оба с князем Багратионом, чтобы 1-й армии занять Смоленск и оставаться на правом берегу Днепра, прикрывая марш 2-й армии к Дорогобужу.",
+   "lang": "ru",
+   "speaker": "М. Б. Барклай-де-Толли, командующий 1-й Западной армией",
+   "addressee": "Александр I"
+  },
+  "provenance": {
+   "sourceId": "doblest-1944",
+   "citationDetail": "док. № 36, с. 75–77; архив: ф. ВУА, д. 3502, л. 136 об.–137, 138–138 об.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Смоленск",
+   "coord": {
+    "lat": 54.7826,
+    "lng": 32.0453
+   }
+  }
+ },
+ {
+  "id": "volkonsky-diary-smolensk-news-11-aug",
+  "chapterId": "smolensk",
+  "date": {
+   "start": "1812-08-23",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Под Москвой узнают: Смоленск сожжён и оставлен",
+  "context": "Дневник Д. М. Волконского: весть о Смоленске доходит до подмосковного Валуева через пять дней после оставления города. Он тотчас посылает человека в Москву за подробностями.",
+  "excerpt": {
+   "text": "11-го узнал я, что Смоленск взят, тотчас послал в Москву Порошкова, с ним уже подробно описывают, что точно наши были атакованы и Смоленск сожгли и потеряли.",
+   "lang": "ru",
+   "speaker": "Д. М. Волконский"
+  },
+  "provenance": {
+   "sourceId": "dnevniki-1990-volkonsky",
+   "citationDetail": "запись 11 августа, с. 140",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Валуево под Москвой",
+   "coord": {
+    "lat": 55.571,
+    "lng": 37.352
+   }
+  }
+ },
+ {
+  "id": "tolstoy-narodnoe-opolchenie",
+  "chapterId": "smolensk",
+  "date": {
+   "start": "1816-07-01",
+   "precision": "year"
+  },
+  "regionId": "petersburg",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "medal",
+  "headline": "Фёдор Толстой: «Народное ополчение» в воске",
+  "context": "Восковой барельеф 1816 года из серии медальонов Ф. П. Толстого о войне 1812 года и Заграничных походах. В Русском музее — восковые оригиналы, отчеканенные по ним медали и гравюры Н. И. Уткина.",
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. СК-523 (воск); гипсовый отлив — СК-1746",
+   "certainty": "V"
+  },
+  "later": true,
+  "artworkId": "tolstoy-narodnoe-opolchenie"
+ },
+ {
+  "id": "pushkin-roslavlev-gostinye",
+  "chapterId": "smolensk",
+  "date": {
+   "start": "1831-06-15",
+   "precision": "month"
+  },
+  "regionId": "moscow",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "prose",
+  "headline": "Пушкин, «Рославлев»: гостиные полны патриотов",
+  "context": "Повесть о московском свете 1812 года; это проза, а не мемуары. Рассказчица вспоминает, как известие о нашествии переменило гостиные. Пушкин начал повесть в июне 1831 года.",
+  "excerpt": {
+   "text": "Гонители французского языка и Кузнецкого моста взяли в обществах решительный верх, и гостиные наполнились патриотами: кто высыпал из табакерки французский табак и стал нюхать русский; кто сжег десяток французских брошюрок, кто отказался от лафита и принялся за кислые щи. Все закаялись говорить по-французски; […]",
+   "lang": "ru",
+   "speaker": "А. С. Пушкин (рассказчица повести)"
+  },
+  "provenance": {
+   "sourceId": "pushkin-ss10",
+   "citationDetail": "т. 5, с. 141; комментарий С. М. Петрова",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7522,
+    "lng": 37.6156
+   }
+  },
+  "later": true
+ },
+ {
+  "id": "stael-kutuzov-kazansky-sobor",
+  "chapterId": "borodino",
+  "date": {
+   "start": "1812-08-15",
+   "precision": "month"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Кутузов молится в Казанском соборе",
+  "context": "Тот же рассказ госпожи де Сталь: перед отъездом к армии Кутузов идёт молиться в Казанский собор, и народ, идущий следом, кричит ему, чтобы он спас Россию.",
+  "excerpt": {
+   "text": "Avant de partir, le général Kutusow alla faire sa prière dans l’église de Notre-Dame de Kazan, et tout le peuple, qui suivait ses pas, lui cria de sauver la Russie. Quel moment pour un être mortel !",
+   "lang": "fr",
+   "speaker": "Germaine de Staël",
+   "translation": {
+    "text": "Перед отъездом генерал Кутузов пошёл помолиться в церковь Казанской Божией Матери, и весь народ, шедший за ним, кричал ему, чтобы он спас Россию. Какая минута для смертного!",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "stael-dix-annees",
+   "citationDetail": "часть 2, глава XX; с. 265 электронного издания",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Санкт-Петербург, Казанский собор",
+   "coord": {
+    "lat": 59.9342,
+    "lng": 30.3246
+   }
+  }
+ },
+ {
+  "id": "stael-kutuzov-nakanune-otezda",
+  "chapterId": "borodino",
+  "date": {
+   "start": "1812-08-15",
+   "precision": "month"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Госпожа де Сталь прощается с Кутузовым",
+  "context": "Писательница Жермена де Сталь летом 1812 года в Петербурге и видит Кутузова накануне его отъезда к армии. Из книги «Десять лет в изгнании».",
+  "excerpt": {
+   "text": "J’allai le voir la veille de son départ ; c’était un vieillard plein de grâce dans les manières, et de vivacité dans la physionomie […]. Je fus émue en quittant cet illustre maréchal Kutusow ; je ne savais si j’embrassais un vainqueur ou un martyr, mais je vis qu’il comprenait la grandeur de la cause dont il était chargé.",
+   "lang": "fr",
+   "speaker": "Germaine de Staël",
+   "translation": {
+    "text": "Я посетила его накануне отъезда; это был старец с изящными манерами и живым лицом […]. Я была взволнована, расставаясь с прославленным маршалом Кутузовым; не знаю, обнимала ли я победителя или мученика, но я видела, что он понимает величие дела, которое ему поручено.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "stael-dix-annees",
+   "citationDetail": "часть 2, глава XX; с. 264–265 электронного издания",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9386,
+    "lng": 30.3141
+   }
+  }
+ },
+ {
+  "id": "davydov-borodino-rodnoe-selo",
+  "chapterId": "borodino",
+  "date": {
+   "start": "1812-09-02",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Давыдов узнаёт родное Бородино в дыму биваков",
+  "context": "Денис Давыдов — об армии, подошедшей к Бородину: в этом селе прошло его детство. В эти же дни, 21 августа, он излагает Багратиону план партизанских действий.",
+  "excerpt": {
+   "text": "Эти поля, это село мне были более, нежели другим, знакомы! Там я провел и беспечные лета детства моего и ощутил первые порывы сердца к любви и к славе. Но в каком виде нашел я приют моей юности! Дом отеческий одевался дымом биваков; ряды штыков сверкали среди жатвы, покрывавшей поля, и громады войск толпились на родимых холмах и долинах.",
+   "lang": "ru",
+   "speaker": "Д. В. Давыдов"
+  },
+  "provenance": {
+   "sourceId": "davydov-zapiski-1982",
+   "citationDetail": "с. 154–155",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Бородино",
+   "coord": {
+    "lat": 55.5197,
+    "lng": 35.8206
+   }
+  },
+  "later": true
+ },
+ {
+  "id": "bulgakov-moscow-26-aug",
+  "chapterId": "borodino",
+  "date": {
+   "start": "1812-09-07",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "О Бородине в Москве говорят как о Мамаевом побоище",
+  "context": "Воспоминания А. Я. Булгакова, служившего при московском главнокомандующем Ф. В. Ростопчине. Написаны много позже и напечатаны по рукописи Исторического музея в 2011 году.",
+  "excerpt": {
+   "text": "Настало достопамятное 26 августа. О Бородинской сече говорили в Москве, как предки наши говаривали о Мамаевом побоище.",
+   "lang": "ru",
+   "speaker": "А. Я. Булгаков"
+  },
+  "provenance": {
+   "sourceId": "bulgakov-rosarkhiv-2011",
+   "citationDetail": "с. 265",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6173
+   }
+  },
+  "later": true
+ },
+ {
+  "id": "volkonsky-diary-moscow-26-aug",
+  "chapterId": "borodino",
+  "date": {
+   "start": "1812-09-07",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "День Бородина в Москве: многие уезжают из города",
+  "context": "Дневник Д. М. Волконского: запись, сделанная в самый день Бородинского сражения. В ста с лишним верстах от поля — обед у отца и кареты, уходящие из города.",
+  "excerpt": {
+   "text": "Я обедал у батюшки. Соловая Кат. Алекс. поехала, и множество выезжали из городу.",
+   "lang": "ru",
+   "speaker": "Д. М. Волконский"
+  },
+  "provenance": {
+   "sourceId": "dnevniki-1990-volkonsky",
+   "citationDetail": "запись 26 августа, с. 142",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6173
+   }
+  }
+ },
+ {
+  "id": "kutuzov-report-borodino",
+  "chapterId": "borodino",
+  "date": {
+   "start": "1812-09-08",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Кутузов — царю: неприятель не выиграл ни на шаг земли",
+  "context": "Из донесения главнокомандующего М. И. Кутузова Александру I, написанного на другой день после сражения — о «вчерашнем числе».",
+  "excerpt": {
+   "text": "Сражение было общее и продолжалось до самой ночи; потеря с обеих сторон велика. […] батареи переходили из рук в руки, и кончилось тем, [что] неприятель нигде не выиграл ни на шаг земли с превосходными своими силами",
+   "lang": "ru",
+   "speaker": "М. И. Кутузов, главнокомандующий армиями",
+   "addressee": "Александр I"
+  },
+  "provenance": {
+   "sourceId": "doblest-1944",
+   "citationDetail": "док. № 37, с. 78; архив: ф. ВУА, д. 3470, л. 1655–1657",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Бородино",
+   "coord": {
+    "lat": 55.5292,
+    "lng": 35.8208
+   }
+  }
+ },
+ {
+  "id": "pushkin-vospominaniya-borodino",
+  "chapterId": "borodino",
+  "date": {
+   "start": "1814-10-15",
+   "precision": "month"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "poem",
+  "headline": "Юный Пушкин: «О бородинские кровавые поля!»",
+  "context": "«Воспоминания в Царском Селе» лицеист Пушкин написал осенью 1814 года к публичному экзамену 8 января 1815 года, где его слушал Державин. Первые его стихи, напечатанные за полной подписью.",
+  "excerpt": {
+   "text": "О бородинские кровавые поля!\nНе вы неистовству и гордости пределы!",
+   "lang": "ru",
+   "speaker": "А. С. Пушкин"
+  },
+  "provenance": {
+   "sourceId": "pushkin-ss10",
+   "citationDetail": "т. 1, с. 9–13; комментарий — с. 554",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Царское Село, Лицей",
+   "coord": {
+    "lat": 59.7163,
+    "lng": 30.3956
+   }
+  },
+  "later": true
+ },
+ {
+  "id": "tolstoy-bitva-borodinskaya",
+  "chapterId": "borodino",
+  "date": {
+   "start": "1816-07-01",
+   "precision": "year"
+  },
+  "regionId": "army",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "medal",
+  "headline": "Фёдор Толстой: медальон «Битва Бородинская»",
+  "context": "Восковой медальон на грифельной доске, 1816 год: сражение, уложенное в круг поперечником в шестнадцать сантиметров. В Русском музее есть гипсовый отлив с него и гравюра Н. И. Уткина.",
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. СК-524 (воск); гипсовый отлив — СК-1745; гравюра Н. И. Уткина — Гр.-7276",
+   "certainty": "V"
+  },
+  "later": true,
+  "artworkId": "tolstoy-bitva-borodinskaya"
+ },
+ {
+  "id": "lermontov-borodino",
+  "chapterId": "borodino",
+  "date": {
+   "start": "1837-07-01",
+   "precision": "year"
+  },
+  "regionId": "army",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "poem",
+  "headline": "Лермонтов, «Бородино»: «Не Москва ль за нами?»",
+  "context": "Написано к двадцатипятилетию войны, не позднее середины апреля 1837 года, и напечатано в «Современнике». О сражении старый солдат рассказывает молодым.",
+  "excerpt": {
+   "text": "«Скажи-ка, дядя, ведь недаром\nМосква, спаленная пожаром,\nФранцузу отдана?\n[…]\n«Ребята! не Москва ль за нами?\nУмремте ж под Москвой,\nКак наши братья умирали!»",
+   "lang": "ru",
+   "speaker": "М. Ю. Лермонтов"
+  },
+  "provenance": {
+   "sourceId": "lermontov-ss4",
+   "citationDetail": "№ 342, с. 281–284; комментарий издания",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Бородино",
+   "coord": {
+    "lat": 55.5222,
+    "lng": 35.8233
+   }
+  },
+  "later": true
+ },
+ {
+  "id": "volkonsky-diary-fili-1-sept",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1812-09-13",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Вечер 1 сентября в Филях: что узнал приехавший генерал",
+  "context": "Дневник Д. М. Волконского: вечером 1 (13) сентября он приезжает в армию на Фили и записывает то, что узнал о совете у Кутузова. В совете он не был: запись с чужих слов, по горячим следам.",
+  "excerpt": {
+   "text": "Вечеру приехал я в армию на Фили, узнал, что князь Кутузов приглашал некоторых генералов на совещание, что делать, ибо на Поклонной горе драться нельзя, а неприятель послал в обход на Москву. Барклай предложил первой, чтобы отступить всей армии по Резанской дороге через Москву.",
+   "lang": "ru",
+   "speaker": "Д. М. Волконский"
+  },
+  "provenance": {
+   "sourceId": "dnevniki-1990-volkonsky",
+   "citationDetail": "запись о 1 сентября, с. 143",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Фили",
+   "coord": {
+    "lat": 55.74,
+    "lng": 37.485
+   }
+  }
+ },
+ {
+  "id": "bulgakov-moscow-2-sept",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1812-09-14",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Чиновник Ростопчина схвачен французами на улице",
+  "context": "А. Я. Булгаков отвёз семью из подмосковной и вернулся в Москву в самый день её занятия неприятелем. Воспоминания написаны много позже.",
+  "excerpt": {
+   "text": "[…] возвратился поспешно в Москву в самый день занятия оной неприятелем, был им захвачен на улице и особенным промыслом Всевышнего спасся от смерти. Москва уже пылала, когда я из оной выезжал.",
+   "lang": "ru",
+   "speaker": "А. Я. Булгаков"
+  },
+  "provenance": {
+   "sourceId": "bulgakov-rosarkhiv-2011",
+   "citationDetail": "с. 268",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6173
+   }
+  },
+  "later": true
+ },
+ {
+  "id": "volkonsky-diary-moscow-2-sept",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1812-09-14",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "2 сентября: Москва без полиции",
+  "context": "Дневник Д. М. Волконского: 2 (14) сентября он на Арбате и у себя на Самотёке, а потом уходит с Главной квартирой по Рязанской дороге. Так выглядит город в часы, когда через него уходит армия.",
+  "excerpt": {
+   "text": "Итак, 2-го город без полицыи, наполнен мародерами, кои все начали грабить, разбили все кабаки и лавки, перепились пьяные, народ в отчаянии защищает себя, и повсюду начались грабительства от своих.",
+   "lang": "ru",
+   "speaker": "Д. М. Волконский"
+  },
+  "provenance": {
+   "sourceId": "dnevniki-1990-volkonsky",
+   "citationDetail": "запись о 2 сентября, с. 143",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6173
+   }
+  }
+ },
+ {
+  "id": "kutuzov-order-1812-09-03",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1812-09-15",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "order",
+  "headline": "Приказ Кутузова: шестьдесят драгун разбили два эскадрона",
+  "context": "Из приказа по армиям 3 (15) сентября 1812 года — на другой день после оставления Москвы. Армия уходит, а приказ отмечает удачу малого отряда.",
+  "excerpt": {
+   "text": "...Казанского драгунского полка поручик Лазовский, будучи послан с командою, состоящею из 60 человек из отряда генерал-майора Винценгероде, встречен был двумя неприятельскими эскадронами, коих разбил и взял в плен 53 человека.",
+   "lang": "ru",
+   "speaker": "М. И. Кутузов, главнокомандующий армиями",
+   "addressee": "армии"
+  },
+  "provenance": {
+   "sourceId": "doblest-1944",
+   "citationDetail": "док. № 45, с. 90; архив: ф. ВУА, д. 3524, л. 14",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Рязанская дорога под Москвой",
+   "coord": {
+    "lat": 55.677,
+    "lng": 37.893
+   }
+  }
+ },
+ {
+  "id": "kutuzov-report-moscow-1812-09-04",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1812-09-16",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Кутузов — царю: вступление врага в Москву не покорение России",
+  "context": "Донесение главнокомандующего Александру I через два дня после оставления Москвы, 4 (16) сентября 1812 года, из деревни Жилино на Рязанской дороге: решение принято после совета с генералами.",
+  "excerpt": {
+   "text": "В таком крайне сумнительном положении, по совещании с первенствующими нашими генералами, из которых некоторые были противного мнения, должен был я решиться попустить неприятеля взойти в Москву […] Осмеливаюсь всеподданнейше донести вам, всемилостивейший государь, что вступление неприятеля в Москву не есть еще покорение России.",
+   "lang": "ru",
+   "speaker": "М. И. Кутузов, главнокомандующий армиями",
+   "addressee": "Александр I"
+  },
+  "provenance": {
+   "sourceId": "kutuzov-donesenie-1812-09-04",
+   "citationDetail": "по статье: с. 144, сноска 22",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Жилино",
+   "coord": {
+    "lat": 55.634,
+    "lng": 37.96
+   }
+  }
+ },
+ {
+  "id": "volkonsky-diary-fire-4-sept",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1812-09-16",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Зарево Москвы видно с армейского бивака",
+  "context": "Дневник Д. М. Волконского: 4 (16) сентября он с Главной квартирой в деревне Кулакове и видит пожар оставленной Москвы. «Позорище» в языке того времени — зрелище.",
+  "excerpt": {
+   "text": "С самой ретирады нашей начался пожар в Москве, и пылающие колонны огненные даже видны от нас. Ужасное сие позорище ежечасно перед нашими глазами, а паче страшно видеть ночью.",
+   "lang": "ru",
+   "speaker": "Д. М. Волконский"
+  },
+  "provenance": {
+   "sourceId": "dnevniki-1990-volkonsky",
+   "citationDetail": "запись 4 сентября, с. 144",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Деревня Кулаково на Рязанской дороге",
+   "coord": {
+    "lat": 55.53,
+    "lng": 38.06
+   }
+  }
+ },
+ {
+  "id": "vyazemsky-journal-moscow-news-12-sept",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1812-09-24",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "«Французы в Москве!» — весть доходит до Волыни",
+  "context": "«Журнал» генерал-майора В. В. Вяземского, 3-я Западная армия: весть о занятии Москвы пришла на Волынь через десять дней. В пропуске — резкие упрёки тем, кого он винит в отступлении.",
+  "excerpt": {
+   "text": "Французы в Москве! Вот до чего дошла Россия! […] Боже! За что же? Наказание столь любящей тебя нации!",
+   "lang": "ru",
+   "speaker": "В. В. Вяземский"
+  },
+  "provenance": {
+   "sourceId": "dnevniki-1990-vyazemsky",
+   "citationDetail": "запись 12 сентября, с. 215",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Волынь, расположение 3-й Западной армии",
+   "coord": {
+    "lat": 50.75,
+    "lng": 25.33
+   }
+  }
+ },
+ {
+  "id": "stendhal-moskva-volter",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1812-10-04",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "literature",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Стендаль в горящей Москве уносит том Вольтера",
+  "context": "Письмо из Москвы помечено 4 октября 1812 года (22 сентября по старому стилю). Бейль вспоминает дни пожара: огонь подходит к дому, который они оставляют, и он берёт оттуда одну книгу.",
+  "excerpt": {
+   "text": "Je pillai dans la maison, avant de la quitter, un volume de Voltaire, celui qui a pour titre Facéties.",
+   "lang": "fr",
+   "speaker": "Henri Beyle (Stendhal)",
+   "addressee": "Félix Faure, à Grenoble",
+   "translation": {
+    "text": "Прежде чем покинуть дом, я унёс оттуда как добычу том Вольтера — тот, что озаглавлен «Фацеции».",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "stendhal-correspondance",
+   "citationDetail": "№ 202, с. 389",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7522,
+    "lng": 37.6156
+   }
+  }
+ },
+ {
+  "id": "batyushkov-k-dashkovu",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1813-03-15",
+   "precision": "month"
+  },
+  "regionId": "moscow",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "poem",
+  "headline": "Батюшков о сожжённой Москве: «Я видел море зла»",
+  "context": "Послание Д. В. Дашкову подсказано зрелищем погорелой, разорённой Москвы. В списках стоит помета: «К Дашкову 1813 марта С. Петербург».",
+  "excerpt": {
+   "text": "Мой друг! я видел море зла\nИ неба мстительного кары;\nВрагов неистовых дела,\nВойну и гибельны пожары.\nЯ видел сонмы богачей,\nБегущих в рубищах издранных;",
+   "lang": "ru",
+   "speaker": "К. Н. Батюшков",
+   "addressee": "Д. В. Дашков"
+  },
+  "provenance": {
+   "sourceId": "batyushkov-opyty",
+   "citationDetail": "стихи 1–6",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7522,
+    "lng": 37.6156
+   }
+  },
+  "later": true
+ },
+ {
+  "id": "terebenev-napoleon-s-satanoy",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1813-07-01",
+   "precision": "year"
+  },
+  "regionId": "moscow",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Карикатура Теребенёва: Наполеон и сатана",
+  "context": "Раскрашенный офорт 1813 года: «Наполеон с сатаной после сожжения Москвы». Сатира шла за событиями по пятам: в Русском музее — девятнадцать листов И. И. Теребенёва 1812–1814 годов.",
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. Гр.-8796",
+   "certainty": "V"
+  },
+  "later": true,
+  "artworkId": "terebenev-napoleon-s-satanoy"
+ },
+ {
+  "id": "james-ruiny-moskvy",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1814-07-01",
+   "precision": "year"
+  },
+  "regionId": "moscow",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "drawing",
+  "headline": "Акварель 1814 года: руины Москвы после пожара",
+  "context": "Дж.-Т. Джеймс рисует Москву через два года после пожара. В том же собрании — его листы «Руины дома Салтыкова в Москве», «Бородинское поле» и «Руины на главной улице Смоленска».",
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. Р-18895",
+   "certainty": "V"
+  },
+  "later": true,
+  "artworkId": "james-ruiny-moskvy"
+ },
+ {
+  "id": "pushkin-vospominaniya-moskva",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1814-10-15",
+   "precision": "month"
+  },
+  "regionId": "moscow",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "poem",
+  "headline": "Пушкин-лицеист: «Края Москвы, края родные…»",
+  "context": "Строфа о занятой и сожжённой Москве из «Воспоминаний в Царском Селе» (осень 1814 года). Для Пушкина это город, где прошла, по его слову, «заря цветущих лет».",
+  "excerpt": {
+   "text": "Края Москвы, края родные,\nГде на заре цветущих лет\nЧасы беспечности я тратил золотые,\nНе зная горести и бед,\nИ вы их видели, врагов моей отчизны!\nИ вас багрила кровь и пламень пожирал!",
+   "lang": "ru",
+   "speaker": "А. С. Пушкин"
+  },
+  "provenance": {
+   "sourceId": "pushkin-ss10",
+   "citationDetail": "т. 1, с. 9–13; комментарий — с. 554",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7522,
+    "lng": 37.6156
+   }
+  },
+  "later": true
+ },
+ {
+  "id": "pushkin-onegin-napoleon",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1830-03-15",
+   "precision": "month"
+  },
+  "regionId": "moscow",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "poem",
+  "headline": "«Онегин»: «Напрасно ждал Наполеон…»",
+  "context": "Седьмая глава «Евгения Онегина», строфа XXXVII: Наполеон ждёт ключей от Кремля, а Москва готовит ему пожар. Глава вышла в свет в марте 1830 года.",
+  "excerpt": {
+   "text": "Напрасно ждал Наполеон,\nПоследним счастьем упоенный,\nМосквы коленопреклоненной\nС ключами старого Кремля:\nНет, не пошла Москва моя\nК нему с повинной головою.",
+   "lang": "ru",
+   "speaker": "А. С. Пушкин"
+  },
+  "provenance": {
+   "sourceId": "pushkin-ss10",
+   "citationDetail": "т. 4, с. 146–147; комментарий Д. Д. Благого — с. 547–548",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7522,
+    "lng": 37.6156
+   }
+  },
+  "later": true
+ },
+ {
+  "id": "batyushkov-nizhny-navodnen-moskvoyu",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-07-01",
+   "precision": "year"
+  },
+  "regionId": "province",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Нижний Новгород «весь наводнён Москвою»",
+  "context": "Так Батюшков пишет в 1812 году из Нижнего Новгорода, куда съехались московские семьи. Фразу приводит М. О. Гершензон в «Грибоедовской Москве»; адресата и дня письма он не называет.",
+  "excerpt": {
+   "text": "Город мал и весь наводнен Москвою",
+   "lang": "ru",
+   "speaker": "К. Н. Батюшков"
+  },
+  "provenance": {
+   "sourceId": "gershenzon-batyushkov",
+   "citationDetail": "с. 34",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Нижний Новгород",
+   "coord": {
+    "lat": 56.3269,
+    "lng": 44.0059
+   }
+  }
+ },
+ {
+  "id": "shiflyar-starostikha-vasilisa",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-07-01",
+   "precision": "year"
+  },
+  "regionId": "province",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Карикатура: французы «в команде у старостихи Василисы»",
+  "context": "Раскрашенный офорт 1812 года, по записи Русского музея — работы С. П. Шифляра. Лист о крестьянке, взявшей французов в плен: её имя стало знаменитым уже в год войны.",
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. Гр.-6793",
+   "certainty": "V"
+  },
+  "artworkId": "shiflyar-starostikha-vasilisa"
+ },
+ {
+  "id": "terebenev-russky-stsevola",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-07-01",
+   "precision": "year"
+  },
+  "regionId": "petersburg",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Карикатура Теребенёва «Русский Сцевола»",
+  "context": "Раскрашенный офорт 1812 года из журнала «Сын отечества». По записи музея, крестьянин, насильно взятый в наполеоновскую армию и заклеймённый, отрубает себе руку на глазах у французов.",
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "запись предмета, инв. Гр.-8777",
+   "certainty": "V"
+  },
+  "artworkId": "terebenev-russky-stsevola"
+ },
+ {
+  "id": "davydov-kaftan-boroda",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-09-15",
+   "precision": "month"
+  },
+  "regionId": "province",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Давыдов надевает мужичий кафтан и отпускает бороду",
+  "context": "Подполковник Денис Давыдов о тех же первых днях партизанского поиска: гусарский мундир похож на французский, и крестьяне не верят, что перед ними свои.",
+  "excerpt": {
+   "text": "Тогда я на опыте узнал, что в Народной войне должно не только говорить языком черни, но приноравливаться к ней и в обычаях и в одежде. Я надел мужичий кафтан, стал отпускать бороду […] и заговорил с ними языком народным.",
+   "lang": "ru",
+   "speaker": "Д. В. Давыдов"
+  },
+  "provenance": {
+   "sourceId": "davydov-zapiski-1982",
+   "citationDetail": "с. 163",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Смоленская губерния, тыл Великой армии",
+   "coord": {
+    "lat": 54.74,
+    "lng": 35.23
+   }
+  },
+  "later": true
+ },
+ {
+  "id": "davydov-vorota-zaperty",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-09-15",
+   "precision": "month"
+  },
+  "regionId": "province",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Сёла запирают ворота и встречают вилами и топорами",
+  "context": "Денис Давыдов о первых днях своего поиска в тылу неприятеля, с 29 августа по 8 сентября: крестьяне сами стерегут сёла и принимают его гусар за французов.",
+  "excerpt": {
+   "text": "В каждом селении ворота были заперты; при них стояли стар и млад с вилами, кольями, топорами и некоторые из них с огнестрельным оружием.",
+   "lang": "ru",
+   "speaker": "Д. В. Давыдов"
+  },
+  "provenance": {
+   "sourceId": "davydov-zapiski-1982",
+   "citationDetail": "с. 162",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Смоленская губерния, тыл Великой армии",
+   "coord": {
+    "lat": 54.74,
+    "lng": 35.23
+   }
+  },
+  "later": true
+ },
+ {
+  "id": "rostopchin-appeal-peasants-1812-09",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-09-15",
+   "precision": "month"
+  },
+  "regionId": "moscow",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "broadsheet",
+  "headline": "Ростопчин — крестьянам губернии: «Истребим гадину заморскую»",
+  "context": "Воззвание московского главнокомандующего к крестьянам и жителям Московской губернии, написанное после оставления Москвы. Язык нарочито простонародный: афиши Ростопчина обращались к тем, кто читал по складам.",
+  "excerpt": {
+   "text": "Враг рода человеческого, наказание Божие за грехи наши, дьявольское наваждение, злой Француз, взошел в Москву, предал ее мечу, пламени. Ограбил храмы Божий, осквернил алтари непотребством, сосуды пьянством, посмешищем. Истребим гадину заморскую и предадим тела их волкам, вороньям.",
+   "lang": "ru",
+   "speaker": "Ф. В. Ростопчин, московский главнокомандующий",
+   "addressee": "крестьяне и жители Московской губернии"
+  },
+  "provenance": {
+   "sourceId": "rostopchin-vozzvanie-1812",
+   "citationDetail": "справочник, с. 5–6",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Московская губерния",
+   "coord": {
+    "lat": 55.752,
+    "lng": 37.6175
+   }
+  }
+ },
+ {
+  "id": "volkonsky-diary-podolsk-5-sept",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-09-17",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Фланговый марш: ночью армия приходит к Подольску",
+  "context": "Дневник Д. М. Волконского, едущего при Главной квартире: 5 (17) сентября армия сворачивает с Рязанской дороги к Подольску. Это начало марша на Калужскую дорогу — глазами того, кто в нём идёт.",
+  "excerpt": {
+   "text": "Вторая колонна отстала далеко, так, что, естли бы неприятель захотел или знал, мог отрезать армию. Мы едва в ночь прибыли к Подольску на квартеры в деревню Кутузове от Москвы 34 версты, где войска и заняли позицыю.",
+   "lang": "ru",
+   "speaker": "Д. М. Волконский"
+  },
+  "provenance": {
+   "sourceId": "dnevniki-1990-volkonsky",
+   "citationDetail": "запись 5 сентября, с. 145",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Подольск, деревня Кутузово",
+   "coord": {
+    "lat": 55.4311,
+    "lng": 37.5456
+   }
+  }
+ },
+ {
+  "id": "kutuzov-order-1812-09-20",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-10-02",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "order",
+  "headline": "Приказ Кутузова: донцы, татары и башкиры взяли 500 пленных",
+  "context": "Из приказа по армиям 20 сентября (2 октября) 1812 года: благодарность донскому полковнику Ефремову за дело 14 сентября на Серпуховской дороге. В его отряде — донской, крымско-татарские и башкирский полки.",
+  "excerpt": {
+   "text": "...Войска Донского г. полковник Ефремов, быв отряжен от армии на Серпуховскую дорогу с полками: Донским Андреанова 2, Симферопольским, Конно-татарским и с 1-м Башкирским, 14-го числа сентября при селении Вышневском, встретив неприятеля, нанес ему сильное поражение, при коем взято в плен 500 человек.",
+   "lang": "ru",
+   "speaker": "М. И. Кутузов, главнокомандующий армиями",
+   "addressee": "армии"
+  },
+  "provenance": {
+   "sourceId": "doblest-1944",
+   "citationDetail": "док. № 47, с. 91; архив: ф. ВУА, д. 3524, л. 30 об.–31",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Тарутинский лагерь",
+   "coord": {
+    "lat": 55.1806,
+    "lng": 37.0083
+   }
+  }
+ },
+ {
+  "id": "vlastov-report-zhartsy-1812-09-21",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-10-03",
+   "precision": "day"
+  },
+  "regionId": "province",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Мужики деревни Жарцы с казаком во главе отбили французов",
+  "context": "Рапорт генерала Властова генералу Витгенштейну, 21 сентября (3 октября) 1812 года: 8 сентября отряд генерала Леграна хотел занять деревню Жарцы между Полотой и Двиной.",
+  "excerpt": {
+   "text": "[…] жители той деревни, русские мужики, узнав о приближении неприятеля, просили находившегося у них на залоге казака, чтоб он ими командовал […] Тогда мужики, тотчас взяв свои ружья, бросились в лес, […] а мужики тотчас встретили его из леса ружейным огнем, отчего неприятель оставил покушение свое занять ту деревню и пошел мимо оной.",
+   "lang": "ru",
+   "speaker": "генерал Властов",
+   "addressee": "генерал П. Х. Витгенштейн"
+  },
+  "provenance": {
+   "sourceId": "doblest-1944",
+   "citationDetail": "док. № 49, с. 92; архив: ф. ВУА, д. 3514, л. 319",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Жарцы под Полоцком",
+   "coord": {
+    "lat": 55.4856,
+    "lng": 28.7686
+   }
+  }
+ },
+ {
+  "id": "journal-hq-1812-09-24-borovsk-peasants",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-10-06",
+   "precision": "day"
+  },
+  "regionId": "province",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Штабной журнал: в Боровском уезде вооружились тысячи крестьян",
+  "context": "Журнал военных действий главной квартиры Кутузова, 24 сентября (6 октября) 1812 года, со слов донесения поручика фон Визина: в селе Каменском — до тысячи вооружённых крестьян.",
+  "excerpt": {
+   "text": "Он доносит, что в Боровском уезде жители вооружены, и при появлении неприятеля соседние селения собираются в назначенное место. Между прочим в селе Каменском примечено им до 1 000 человек вооруженных крестьян конных и пеших, коими 23-го числа прогнаны неприятельские фуражиры, причем убит 1 офицер и 6 рядовых.",
+   "lang": "ru",
+   "speaker": "журнал военных действий главной квартиры"
+  },
+  "provenance": {
+   "sourceId": "doblest-1944",
+   "citationDetail": "док. № 50, с. 92–94; архив: ф. ВУА, д. 3484, л. 8 об.–9 об., 11 об.–12",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Боровский уезд",
+   "coord": {
+    "lat": 55.2064,
+    "lng": 36.4861
+   }
+  }
+ },
+ {
+  "id": "journal-hq-1812-09-24-moscow-outposts",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-10-06",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Штабной журнал: французские аванпосты от Москвы не удаляются",
+  "context": "Журнал военных действий главной квартиры Кутузова, запись за 24 сентября (6 октября) 1812 года — со слов рапорта генерал-адъютанта Винценгероде о неприятеле в занятой Москве.",
+  "excerpt": {
+   "text": "Генерал-адъютант Винценгероде из деревни Давыдовки от 17 сентября рапортует, что неприятель, делав движение по Владимирской дороге и обратно, пошел к Москве и что неприятельские аванпосты по всем дорогам от оной столицы не удаляются.",
+   "lang": "ru",
+   "speaker": "журнал военных действий главной квартиры"
+  },
+  "provenance": {
+   "sourceId": "doblest-1944",
+   "citationDetail": "док. № 50, с. 92–94; архив: ф. ВУА, д. 3484, л. 8 об.–9 об., 11 об.–12",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7558,
+    "lng": 37.6173
+   }
+  }
+ },
+ {
+  "id": "journal-hq-1812-09-29-figner",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-10-11",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Штабной журнал: Фигнер между армией врага и её авангардом",
+  "context": "Журнал военных действий главной квартиры Кутузова, запись за 29 сентября (11 октября) 1812 года — о партизанской партии капитана артиллерии Фигнера.",
+  "excerpt": {
+   "text": "Артиллерии капитан Фигнер находится между большою неприятельскою армиею и его авангардом и старается в столь выгодном для него положении узнавать о силе, движениях и намерениях неприятеля. В течение двух дней доставлено им пленных до 200 рядовых и 4 офицера.",
+   "lang": "ru",
+   "speaker": "журнал военных действий главной квартиры"
+  },
+  "provenance": {
+   "sourceId": "doblest-1944",
+   "citationDetail": "док. № 52, с. 95; архив: ф. ВУА, д. 3484, л. 12–13, 13 об., 15–16, 17",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Тарутинский лагерь, главная квартира",
+   "coord": {
+    "lat": 55.1806,
+    "lng": 37.0083
+   }
+  }
+ },
+ {
+  "id": "syn-otechestva-kirillovtsy",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-10-15",
+   "precision": "month"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "context",
+  "form": "newspaper",
+  "headline": "«Сын отечества»: крестьяне зовут своих «кирилловцами»",
+  "context": "Петербургский журнал объясняет слово: крестьяне, начитавшись в газетах об испанских гверильясах, зовут «кирилловцами» тех, кто по деревням встаёт против неприятельских набегов.",
+  "excerpt": {
+   "text": "„Боитесь ли вы французов?“ — спросил у крестьян (Московской губернии) один из наших офицеров. — „Чего бояться, батюшка? — отвечали они, — наши кирилловцы их приугомонили: не смеют носу показать“.",
+   "lang": "ru",
+   "speaker": "«Сын отечества» (заметка без подписи)"
+  },
+  "provenance": {
+   "sourceId": "syn-otechestva-1812",
+   "citationDetail": "«Сын отечества», 1812, № IV, с. 216; у Грушкина — с. 317, сноска 3",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9386,
+    "lng": 30.3141
+   }
+  }
+ },
+ {
+  "id": "zhukovsky-pevets",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-10-15",
+   "precision": "month"
+  },
+  "regionId": "army",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "poem",
+  "headline": "Жуковский в Тарутине: «Хвала тебе, наш бодрый вождь»",
+  "context": "«Певец во стане русских воинов» написан в сентябре — начале октября 1812 года; в подзаголовке: «Писано после отдачи Москвы перед сражением при Тарутине». Строки — о Кутузове.",
+  "excerpt": {
+   "text": "Хвала тебе, наш бодрый вождь,\nГерой под сединами!\nКак юный ратник, вихрь, и дождь,\nИ труд он делит с нами.",
+   "lang": "ru",
+   "speaker": "В. А. Жуковский"
+  },
+  "provenance": {
+   "sourceId": "zhukovsky-ss4",
+   "citationDetail": "т. 1, с. 149–166 (строки — после с. 152); примечания В. П. Петушкова — с. 430–431",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Тарутино",
+   "coord": {
+    "lat": 55.19,
+    "lng": 37.02
+   }
+  }
+ },
+ {
+  "id": "krylov-volk-na-psarne",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-10-19",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "fable",
+  "headline": "Крылов, «Волк на псарне»: «Ты сер, а я, приятель, сед»",
+  "context": "Басня написана в первых числах октября, когда в Петербурге узнали, что Наполеон через Лористона ищет мира у Кутузова. Напечатана в «Сыне отечества» (цензурное разрешение 7 октября).",
+  "excerpt": {
+   "text": "Ты сер, а я, приятель, сед,\nИ волчью вашу я давно натуру знаю;\nА потому обычай мой:\nС волками иначе не делать мировой,\nКак снявши шкуру с них долой",
+   "lang": "ru",
+   "speaker": "И. А. Крылов (слова Ловчего)"
+  },
+  "provenance": {
+   "sourceId": "krylov-pss",
+   "citationDetail": "т. 3, с. 41–42; комментарий Н. Л. Степанова — с. 422–424",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9386,
+    "lng": 30.3141
+   }
+  }
+ },
+ {
+  "id": "journal-hq-1812-10-08-peasants-hunted",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-10-20",
+   "precision": "day"
+  },
+  "regionId": "province",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Штабной журнал: голодный неприятель ищет крестьян по лесам",
+  "context": "Журнал военных действий главной квартиры Кутузова, 8 (20) октября 1812 года, о войсках Наполеона под Москвой: фуражиры рассыпаются по деревням, собранную муку отправляют в Москву.",
+  "excerpt": {
+   "text": "От чрезвычайного голода неприятель, рассеясь большими партиями, ищет скрывающихся по лесам крестьян и, отнимая сначала их имущества, лишает их потом и жизни.",
+   "lang": "ru",
+   "speaker": "журнал военных действий главной квартиры"
+  },
+  "provenance": {
+   "sourceId": "doblest-1944",
+   "citationDetail": "док. № 53, с. 97; архив: ф. ВУА, д. 3484, л. 18–18 об.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Подмосковье",
+   "coord": {
+    "lat": 55.55,
+    "lng": 37.3
+   }
+  }
+ },
+ {
+  "id": "kutuzov-wittgenstein-tarutino-1812-10-08",
+  "chapterId": "tarutino",
+  "date": {
+   "start": "1812-10-20",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Кутузов о Тарутине: за четыре часа неприятель разбит",
+  "context": "Сообщение М. И. Кутузова генералу Витгенштейну, 8 (20) октября 1812 года: 6 октября армия из Тарутинского лагеря напала на корпус Мюрата у речки Чернишни.",
+  "excerpt": {
+   "text": "[…] в полночь колонны правого фланга, достигши назначенных пунктов, на рассвете в 6 часов, соединенно с колоннами левого фланга атаковали неприятеля, который в течение четырех часов времени был разбит и преследуем более 28 верст за село Вороново.",
+   "lang": "ru",
+   "speaker": "М. И. Кутузов, главнокомандующий армиями",
+   "addressee": "генерал П. Х. Витгенштейн"
+  },
+  "provenance": {
+   "sourceId": "doblest-1944",
+   "citationDetail": "док. № 55, с. 98; архив: ф. ВУА, д. 3514, л. 368",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Тарутино",
+   "coord": {
+    "lat": 55.1806,
+    "lng": 37.0083
+   }
+  }
+ },
+ {
+  "id": "krylov-oboz",
+  "chapterId": "maloyaroslavets",
+  "date": {
+   "start": "1812-07-01",
+   "precision": "year"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "fable",
+  "headline": "Крылов, «Обоз»: легко судить чужие ошибки",
+  "context": "Мораль басни из второй книги. Историк литературы Ю. В. Стенник относит «Обоз» к прямым откликам Крылова на события войны 1812 года.",
+  "excerpt": {
+   "text": "Как в людях многие имеют слабость ту же:\nВсё кажется в другом ошибкой нам:\nА примешься за дело сам,\nТак напроказишь вдвое хуже.",
+   "lang": "ru",
+   "speaker": "И. А. Крылов"
+  },
+  "provenance": {
+   "sourceId": "krylov-pss",
+   "citationDetail": "т. 3, с. 53; о басне: Стенник Ю. В. И. А. Крылов баснописец // История русской литературы. 1981. С. 197, 200",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9386,
+    "lng": 30.3141
+   }
+  }
+ },
+ {
+  "id": "malet-pismo-iz-parizha",
+  "chapterId": "maloyaroslavets",
+  "date": {
+   "start": "1812-10-23",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Париж, 23 октября: «невообразимое событие»",
+  "context": "Письмо помечено «23 октября 1812» — это канун боя за Малоярославец. Автор рассказывает о деле генерала Мале: в Тюильри не пускают, министра полиции под конвоем везут в тюрьму Ла Форс. Имени автора издатель не знает.",
+  "excerpt": {
+   "text": "Monseigneur, un événement inimaginable vient de se passer à Paris, je veux vous en rendre compte. […] Je voulais entrer aux Tuileries par la grille en face de la rue Napoléon. On n'entrait point.",
+   "lang": "fr",
+   "speaker": "автор неизвестен (Париж)",
+   "addressee": "«Monseigneur» — по А. Шюке, вероятно, Дюрок",
+   "translation": {
+    "text": "Монсеньор, в Париже только что произошло невообразимое событие; хочу дать вам о нём отчёт. […] Я хотел войти в Тюильри через решётку против улицы Наполеона. Туда не пускали.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "chuquet-malet",
+   "citationDetail": "№ 16, с. 47–48",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Париж",
+   "coord": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   }
+  }
+ },
+ {
+  "id": "newspaper-ruza-peasants-1812-10-11",
+  "chapterId": "maloyaroslavets",
+  "date": {
+   "start": "1812-10-23",
+   "precision": "day"
+  },
+  "regionId": "province",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "newspaper",
+  "headline": "Газеты: рузские крестьяне по колоколу сходились тысячами",
+  "context": "Сообщение петербургских газет 1812 года о Рузском уезде под Москвой: в каждом селе завели колокол для сбора, а 11 (23) октября полторы тысячи крестьян помогли казакам выбить неприятеля из Рузы.",
+  "excerpt": {
+   "text": "крестьяне, вооружаясь и заведя в каждом селении для сбору колокола, поспешно собирались при появлении неприятельских отрядов до нескольких тысяч человек […] Минувшего же октября 11-го числа, собравшись до 1500 человек, помогли они казакам и совсем выгнать неприятеля из Рузы",
+   "lang": "ru",
+   "speaker": "«Северная почта», «Русский вестник»"
+  },
+  "provenance": {
+   "sourceId": "severnaya-pochta-1812-ruza",
+   "citationDetail": "справочник, с. 6",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Руза",
+   "coord": {
+    "lat": 55.7014,
+    "lng": 36.1953
+   }
+  }
+ },
+ {
+  "id": "davydov-uznal-ot-plennyh-16-oct",
+  "chapterId": "maloyaroslavets",
+  "date": {
+   "start": "1812-10-28",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Партизаны узнают от пленных: французы вышли из Москвы",
+  "context": "Денис Давыдов под 16 октября: о выходе Наполеона из Москвы его отряд, действующий в тылу, узнаёт только от пленных — на девятый день.",
+  "excerpt": {
+   "text": "Тогда только я узнал от пленных, приведенных ко мне со стороны сел Котельска и Крутого, что неприятельская армия выступила из Москвы, но, по какому направлению и с каким предположением, мне было не известно.",
+   "lang": "ru",
+   "speaker": "Д. В. Давыдов"
+  },
+  "provenance": {
+   "sourceId": "davydov-zapiski-1982",
+   "citationDetail": "с. 194",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Смоленская губерния, близ большой Смоленской дороги",
+   "coord": {
+    "lat": 55.05,
+    "lng": 33.9
+   }
+  },
+  "later": true
+ },
+ {
+  "id": "konovnitsyn-wittgenstein-maloyaroslavets-1812-10-16",
+  "chapterId": "maloyaroslavets",
+  "date": {
+   "start": "1812-10-28",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Штаб Кутузова: неприятель остановлен у Малоярославца",
+  "context": "Сообщение дежурного генерала П. П. Коновницына генералу Витгенштейну, 16 (28) октября 1812 года, написанное по поручению фельдмаршала.",
+  "excerpt": {
+   "text": "[…] большая армия наша со старой Калужской дороги из лагеря близ Тарутина перешла на новую, к городу Малоярославцу, по причине, что неприятель следовал по направлению чрез Боровск к Калуге. Быстрое прибытие наших сил к Малоярославцу остановило его стремление, он был 12-го числа поражен у сего города и претерпел значущий урон в людях.",
+   "lang": "ru",
+   "speaker": "П. П. Коновницын (по поручению М. И. Кутузова)",
+   "addressee": "генерал П. Х. Витгенштейн"
+  },
+  "provenance": {
+   "sourceId": "doblest-1944",
+   "citationDetail": "док. № 58, с. 100; архив: ф. ВУА, д. 3514, л. 453",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Малоярославец",
+   "coord": {
+    "lat": 55.0117,
+    "lng": 36.4631
+   }
+  }
+ },
+ {
+  "id": "volkonsky-diary-maloyaroslavets-news-19-oct",
+  "chapterId": "maloyaroslavets",
+  "date": {
+   "start": "1812-10-31",
+   "precision": "day"
+  },
+  "regionId": "province",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Весть о Малоярославце доходит до ярославской усадьбы",
+  "context": "Дневник Д. М. Волконского, живущего в октябре в Иловне: весть о сражении 12 октября идёт сюда неделю. Малоярославец он называет «Новоярославцем».",
+  "excerpt": {
+   "text": "Вечеру узнали мы о новом поражении неприятеля при Новоярославце, что подает надежду, что освободится Россия от злодея и что могут они погибнуть.",
+   "lang": "ru",
+   "speaker": "Д. М. Волконский"
+  },
+  "provenance": {
+   "sourceId": "dnevniki-1990-volkonsky",
+   "citationDetail": "запись 19 октября, с. 150",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Иловна, Ярославская губерния",
+   "coord": {
+    "lat": 58.4,
+    "lng": 38.2
+   }
+  }
+ },
+ {
+  "id": "davydov-smolenskaya-doroga-21-oct",
+  "chapterId": "maloyaroslavets",
+  "date": {
+   "start": "1812-11-02",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Смоленская дорога: обозы и толпы сплошным потоком",
+  "context": "Денис Давыдов под 21 октября: его партия выходит к большой Смоленской дороге, по которой уходит армия Наполеона.",
+  "excerpt": {
+   "text": "Не доходя за три версты до большой дороги, нам уже начало попадаться несметное число обозов и туча мародеров. […] Фуры, телеги, кареты, палубы, конные и пешие солдаты, офицеры, денщики […] все валило толпою.",
+   "lang": "ru",
+   "speaker": "Д. В. Давыдов"
+  },
+  "provenance": {
+   "sourceId": "davydov-zapiski-1982",
+   "citationDetail": "с. 197, абзац «Того же числа, то есть 21-го…»",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Село Рыбки у большой Смоленской дороги",
+   "coord": {
+    "lat": 55.12,
+    "lng": 33.55
+   }
+  },
+  "later": true
+ },
+ {
+  "id": "kutuzov-order-1812-10-29",
+  "chapterId": "maloyaroslavets",
+  "date": {
+   "start": "1812-11-10",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "order",
+  "headline": "Кутузов — армии: зима и морозы; вам ли бояться их",
+  "context": "Приказ по армиям 29 октября (10 ноября) 1812 года: Великая армия уходит по Смоленской дороге, русская идёт следом. Поводом стала победа Платова 26–27 октября над корпусом вице-короля Италии.",
+  "excerpt": {
+   "text": "После таковых чрезвычайных успехов […] остается только быстро его преследовать, и тогда может быть земля русская, которую мечтал он поработить, усеется костьми его. […] Настают зима, вьюги и морозы; вам ли бояться их, дети севера. Железная грудь ваша не страшится ни суровости погод, ни злости врагов.",
+   "lang": "ru",
+   "speaker": "М. И. Кутузов, главнокомандующий армиями",
+   "addressee": "армии"
+  },
+  "provenance": {
+   "sourceId": "doblest-1944",
+   "citationDetail": "док. № 61, с. 103–104; архив: ф. ВУА, д. 3524, л. 61–61 об.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Духовщина",
+   "coord": {
+    "lat": 55.195,
+    "lng": 32.412
+   }
+  }
+ },
+ {
+  "id": "venetsianov-izgnanie-aktris",
+  "chapterId": "maloyaroslavets",
+  "date": {
+   "start": "1813-07-01",
+   "precision": "year"
+  },
+  "regionId": "moscow",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Венецианов: «Изгнание из Москвы французских актрис»",
+  "context": "Раскрашенный офорт А. Г. Венецианова, 1813 год. В том же собрании — его листы на французские моды: «Французский парикмахер», «Французское воспитание», «Французский магазин помады и духов».",
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. Гр.-8761",
+   "certainty": "V"
+  },
+  "later": true,
+  "artworkId": "venetsianov-izgnanie-aktris"
+ },
+ {
+  "id": "tolstoy-boy-pri-malom-yaroslavtse",
+  "chapterId": "maloyaroslavets",
+  "date": {
+   "start": "1817-07-01",
+   "precision": "year"
+  },
+  "regionId": "army",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "medal",
+  "headline": "Фёдор Толстой: медальон «Бой при Малом Ярославце»",
+  "context": "Восковой барельеф на грифельной доске, 1817–1819 годы, из серии медальонов о войне 1812 года и Заграничных походах. В Русском музее есть и гипсовый отлив 1819 года.",
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. СК-698 (воск); гипсовый отлив — СК-1749",
+   "certainty": "V"
+  },
+  "later": true,
+  "artworkId": "tolstoy-boy-pri-malom-yaroslavtse"
+ },
+ {
+  "id": "krylov-shchuka-i-kot",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-07-01",
+   "precision": "year"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "fable",
+  "headline": "Крылов, «Щука и Кот»: намёк на адмирала Чичагова",
+  "context": "По словам историка литературы Ю. В. Стенника, в басне — «самоуверенный адмирал Чичагов, упустивший французскую армию под Березиной».",
+  "excerpt": {
+   "text": "Беда, коль пироги начнет печи сапожник,\nА сапоги тачать пирожник,\nИ дело не пойдет на лад.",
+   "lang": "ru",
+   "speaker": "И. А. Крылов"
+  },
+  "provenance": {
+   "sourceId": "krylov-pss",
+   "citationDetail": "т. 3, с. 49–50; о басне: Стенник Ю. В. И. А. Крылов баснописец // История русской литературы. 1981. С. 200",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9386,
+    "lng": 30.3141
+   }
+  }
+ },
+ {
+  "id": "terebenev-napoleon-v-russkoy-bane",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-07-01",
+   "precision": "year"
+  },
+  "regionId": "petersburg",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Карикатура «Наполеон в русской бане»",
+  "context": "Офорт И. И. Теребенёва, девятый лист серии «Карикатуры на войну 1812 года» (1812–1814). В Русский музей поступил в 1937 году из научной библиотеки музея.",
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "запись предмета, инв. Гр.-313",
+   "certainty": "V"
+  },
+  "artworkId": "terebenev-napoleon-v-russkoy-bane"
+ },
+ {
+  "id": "davydov-lyakhovo",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-11-09",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Ляхово: бригада Ожеро сдаётся партизанам",
+  "context": "Денис Давыдов о бое 28 октября (9 ноября) у Ляхова; «их» — переговоров о сдаче. Партизанские отряды окружили бригаду генерала Ожеро.",
+  "excerpt": {
+   "text": "Переговоры продолжались не более часа. Следствие их было — сдача двух тысяч рядовых, шестидесяти офицеров и одного генерала военнопленными.",
+   "lang": "ru",
+   "speaker": "Д. В. Давыдов"
+  },
+  "provenance": {
+   "sourceId": "davydov-zapiski-1982",
+   "citationDetail": "с. 207, абзац «Вместо того мы услышали барабанный бой…»",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Ляхово, Смоленская губерния",
+   "coord": {
+    "lat": 54.75,
+    "lng": 32.9
+   }
+  },
+  "later": true
+ },
+ {
+  "id": "journal-hq-1812-10-29-lyakhovo",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-11-10",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Штабной журнал: у Ляхова партизаны принудили неприятеля сдаться",
+  "context": "Журнал главной квартиры Кутузова, 29 октября (10 ноября) 1812 года, о деле 28 октября у села Ляхова: граф Орлов-Денисов и партизаны Сеславин, Фигнер и Давыдов окружают бригаду Ожеро.",
+  "excerpt": {
+   "text": "[…] немедленно присоединился к партизанам: гвардии капитану Сеславину, артиллерии капитану Фигнеру и подполковнику Давыдову, […] Отряды партизанов мгновенно окружили оную и по некоторому сопротивлению принудили неприятеля положить ружье […]",
+   "lang": "ru",
+   "speaker": "журнал военных действий главной квартиры"
+  },
+  "provenance": {
+   "sourceId": "doblest-1944",
+   "citationDetail": "док. № 62, с. 104; архив: ф. ВУА, д. 3484, л. 36 об.–37, 87 об.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Ляхово",
+   "coord": {
+    "lat": 54.8,
+    "lng": 32.85
+   }
+  }
+ },
+ {
+  "id": "kutuzov-wittgenstein-1812-11-02",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-11-14",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "letter",
+  "headline": "Кутузов: дорога усыпана изнемогающими от голода и стужи",
+  "context": "Письмо главнокомандующего генералу Витгенштейну, 2 (14) ноября 1812 года, когда армия Наполеона уходит от Смоленска к Красному. Место написания в издании не названо.",
+  "excerpt": {
+   "text": "Успехи нашего оружия доставляют нам ежедневно важные выгоды и значительные победы. Неприятель столь сильно преследуем главною армиею, что оставляет всю дорогу, где проходит, усыпанную усталыми, изнемогающими от голода и стужи.",
+   "lang": "ru",
+   "speaker": "М. И. Кутузов, главнокомандующий армиями",
+   "addressee": "генерал П. Х. Витгенштейн"
+  },
+  "provenance": {
+   "sourceId": "doblest-1944",
+   "citationDetail": "док. № 63, с. 105; архив: ф. ВУА, д. 3514, л. 485–485 об.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Смоленская дорога",
+   "coord": {
+    "lat": 54.5606,
+    "lng": 31.435
+   }
+  }
+ },
+ {
+  "id": "davydov-krasny-gvardiya",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-11-15",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Гвардия Наполеона проходит сквозь казаков под Красным",
+  "context": "Денис Давыдов о 3 (15) ноября под Красным: партизаны и казаки нападают на колонны, идущие по большой дороге, но Старую гвардию расстроить не могут.",
+  "excerpt": {
+   "text": "Колонны валили одна за другою, отгоняя нас ружейными выстрелами, и смеялись над нашим вокруг них безуспешным рыцарством.\nВ течение дня сего мы еще взяли одного генерала (Мартушевича), множество обозов и пленных до семисот человек; но гвардия с Наполеоном прошла посреди толпы казаков наших, как стопушечный корабль между рыбачьими лодками.",
+   "lang": "ru",
+   "speaker": "Д. В. Давыдов"
+  },
+  "provenance": {
+   "sourceId": "davydov-zapiski-1982",
+   "citationDetail": "с. 213, абзацы «Я как теперь вижу графа…» и «В течение дня сего…»",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Большая дорога под Красным",
+   "coord": {
+    "lat": 54.567,
+    "lng": 31.433
+   }
+  },
+  "later": true
+ },
+ {
+  "id": "vyazemsky-journal-road-7-nov",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-11-18",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Дорога к Березине: пожарища и брошенные больные",
+  "context": "«Журнал» генерал-майора В. В. Вяземского, запись 6 (18) ноября 1812 года: армия адмирала П. В. Чичагова, в которой он служит, идёт от Минска к Березине — навстречу Наполеону.",
+  "excerpt": {
+   "text": "Здесь все предано огню, повсюду пустота, кучи мертвых от болезни французов находим на дорогах; болные их оставлены по деревням брошеными, без пищи, без одежды, без призрения.",
+   "lang": "ru",
+   "speaker": "В. В. Вяземский"
+  },
+  "provenance": {
+   "sourceId": "dnevniki-1990-vyazemsky",
+   "citationDetail": "запись «6-го» ноября, с. 225",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Дорога к Смолевичам",
+   "coord": {
+    "lat": 54.03,
+    "lng": 28.09
+   }
+  }
+ },
+ {
+  "id": "miloradovich-report-krasny-1812-11-07",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-11-19",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Милорадович — Кутузову: под Красным дорога врагу перерезана",
+  "context": "Рапорт начальника авангарда М. А. Милорадовича фельдмаршалу Кутузову о боях под Красным, 7 (19) ноября 1812 года: атака 3 ноября у деревни Ржавки.",
+  "excerpt": {
+   "text": "3-го числа сего месяца атаковал я с вверенным мне авангардом неприятеля, состоящего из молодой гвардии и частию корпуса маршала Давуста, идущего по большой дороге у деревни Ржавки. […] На левом фланге, под командою генерал-лейтенанта Раевского, 1-й кавалерийский корпус неоднократно перерезывал дорогу неприятелю.",
+   "lang": "ru",
+   "speaker": "М. А. Милорадович, начальник авангарда",
+   "addressee": "М. И. Кутузов"
+  },
+  "provenance": {
+   "sourceId": "doblest-1944",
+   "citationDetail": "док. № 64, с. 106; архив: ф. ВУА, д. 3510, л. 243–244",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Красный",
+   "coord": {
+    "lat": 54.5606,
+    "lng": 31.435
+   }
+  }
+ },
+ {
+  "id": "krylov-vorona-i-kuritsa",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-11-27",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "fable",
+  "headline": "Крылов, «Ворона и Курица»: Москва оставлена",
+  "context": "Напечатана в «Сыне отечества» в ноябре 1812 года (цензурное разрешение 15 ноября). Кутузов назван Смоленским князем — этот титул он получил после боёв под Красным.",
+  "excerpt": {
+   "text": "Когда Смоленский Князь,\nПротиву дерзости искусством воружась,\nВандалам новым сеть поставил\nИ на погибель им Москву оставил:",
+   "lang": "ru",
+   "speaker": "И. А. Крылов"
+  },
+  "provenance": {
+   "sourceId": "krylov-pss",
+   "citationDetail": "т. 3, с. 10; комментарий Н. Л. Степанова — с. 403",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9386,
+    "lng": 30.3141
+   }
+  }
+ },
+ {
+  "id": "volkonsky-diary-moscow-return-15-nov",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-11-27",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Возвращение в Москву: большая часть города сожжена",
+  "context": "Дневник Д. М. Волконского: первая запись, сделанная в Москве после ухода французов, — в те самые дни, когда остатки Великой армии переходят Березину.",
+  "excerpt": {
+   "text": "Горестное зрелище созжения и ограбления началось еще за Москвою, большая часть Москвы созжена. Я въехал к себе на двор, которой благодаря бога несозжен, но в нем разграблено имущество, множество нашел я живущих и едва мог очистить себе покой во флигиле.",
+   "lang": "ru",
+   "speaker": "Д. М. Волконский"
+  },
+  "provenance": {
+   "sourceId": "dnevniki-1990-volkonsky",
+   "citationDetail": "запись 15 ноября, с. 152",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Москва, Самотёка",
+   "coord": {
+    "lat": 55.7735,
+    "lng": 37.6215
+   }
+  }
+ },
+ {
+  "id": "seslavin-report-borisov-1812-11-16",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-11-28",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Партизан Сеславин — Витгенштейну: «я город Борисов занял»",
+  "context": "Рапорт партизана А. Н. Сеславина, 16 (28) ноября 1812 года — в дни переправы Наполеона через Березину выше по реке, у Студянки.",
+  "excerpt": {
+   "text": "Приказание вашего сиятельства я исполнил. После невероятных усилий со стороны неприятеля я город Борисов занял и открыл сообщение с армиею адмирала Чичагова. Последствием сего дела было взятие более 3 000 пленных",
+   "lang": "ru",
+   "speaker": "Сеславин",
+   "addressee": "генерал П. Х. Витгенштейн"
+  },
+  "provenance": {
+   "sourceId": "doblest-1944",
+   "citationDetail": "док. № 68, с. 111; архив: ф. ВУА, д. 3488, л. 233",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Борисов",
+   "coord": {
+    "lat": 54.2279,
+    "lng": 28.505
+   }
+  }
+ },
+ {
+  "id": "berg-report-berezina-1812-11-19",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-12-01",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Генерал Берг о Березине: батарея бьёт по дороге к переправе",
+  "context": "Из рапорта генерала Берга генералу Витгенштейну о боях на Березине, 19 ноября (1 декабря) 1812 года: войска Витгенштейна наступают на восточном берегу.",
+  "excerpt": {
+   "text": "[…] поставил батарею из 12-ти орудий батарейной роты № 5 на выгодном месте, действующей против неприятельской батареи, защищавшей дорогу, ведущую к переправе, которая весьма большое сделала замешательство в его обозе, действуя по нем. […] Неприятель покусился атаковать вторично наш правый фланг, но и сия атака была для него неудачна.",
+   "lang": "ru",
+   "speaker": "генерал Берг",
+   "addressee": "генерал П. Х. Витгенштейн"
+  },
+  "provenance": {
+   "sourceId": "doblest-1944",
+   "citationDetail": "док. № 69, с. 112; архив: ф. ВУА, д. 3514, л. 557–558",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "река Березина, район переправы",
+   "coord": {
+    "lat": 54.325,
+    "lng": 28.354
+   }
+  }
+ },
+ {
+  "id": "bulletin-29",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-12-03",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "bulletin",
+  "headline": "29-й бюллетень: «Здоровье Его Величества…»",
+  "context": "Бюллетень Великой армии помечен: Молодечно, 3 декабря 1812 года. Он признаёт гибель лошадей в морозы и кончается фразой о здоровье императора.",
+  "excerpt": {
+   "text": "Plus de trente mille chevaux périrent en peu de jours ; notre cavalerie se trouva toute à pied ; notre artillerie et nos transports se trouvaient sans attelages. […] La santé de Sa Majesté n'a jamais été meilleure.",
+   "lang": "fr",
+   "speaker": "Napoléon (Bulletin de la Grande Armée)",
+   "translation": {
+    "text": "Более тридцати тысяч лошадей пало за несколько дней; наша кавалерия оказалась вся пешей; наша артиллерия и обозы остались без упряжек. […] Здоровье Его Величества никогда не было лучше.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "bulletin-29",
+   "citationDetail": "текст бюллетеня на сайте фонда",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Молодечно",
+   "coord": {
+    "lat": 54.3107,
+    "lng": 26.8388
+   }
+  }
+ },
+ {
+  "id": "stendhal-vilna",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-12-07",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Стендаль из Вильны: «Я всё потерял»",
+  "context": "Письмо сестре Полине помечено: Вильна, 7 декабря 1812 года (25 ноября по старому стилю). Дорога от Москвы, пишет он там же, заняла пятьдесят дней.",
+  "excerpt": {
+   "text": "J'ai tout perdu et n'ai que les habits que je porte. Ce qui est bien plus beau, c'est que je sois maigre. J'ai eu beaucoup de peines physiques, nul plaisir moral ; mais tout est oublié et je suis prêt à recommencer pour le service de Sa Majesté.",
+   "lang": "fr",
+   "speaker": "Henri Beyle (Stendhal)",
+   "addressee": "sa sœur Pauline",
+   "translation": {
+    "text": "Я всё потерял, и у меня осталось только платье, что на мне. А что куда лучше — я похудел. Я вынес много телесных мук и ни одной душевной радости; но всё забыто, и я готов начать сызнова ради службы Его Величеству.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "stendhal-correspondance",
+   "citationDetail": "№ 206, с. 394–395",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вильна",
+   "coord": {
+    "lat": 54.6872,
+    "lng": 25.2797
+   }
+  }
+ },
+ {
+  "id": "volkonsky-diary-prisoners-25-nov",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-12-07",
+   "precision": "day"
+  },
+  "regionId": "province",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Пленные на зимней дороге: без одежды и почти без пищи",
+  "context": "Дневник Д. М. Волконского: 25 ноября (7 декабря) он едет дорогой на Рославль и записывает встречу с колонной пленных.",
+  "excerpt": {
+   "text": "Встретил я пленных французов и разных с ними народов, оне в гибельном положении, их ставят на биваках без одежды и даже почти без пищи, то их множество по дороге умирает […]",
+   "lang": "ru",
+   "speaker": "Д. М. Волконский"
+  },
+  "provenance": {
+   "sourceId": "dnevniki-1990-volkonsky",
+   "citationDetail": "запись 25 ноября, с. 153",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Дорога на Рославль",
+   "coord": {
+    "lat": 53.95,
+    "lng": 32.86
+   }
+  }
+ },
+ {
+  "id": "berthier-vilna",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-12-09",
+   "precision": "day"
+  },
+  "regionId": "europe",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "report",
+  "headline": "Бертье — Наполеону: армия совершенно расстроена",
+  "context": "Начальник штаба Великой армии пишет императору из Вильны 9 декабря 1812 года, в пять часов утра. Перед этими словами — оговорка: он обязан сказать государю всю правду.",
+  "excerpt": {
+   "text": "L'armée est totalement débandée. Le soldat jette son fusil parce qu'il ne peut pas le tenir. Officiers et soldats, ne cherchent qu'à sauver leur vie de la rigueur du froid qui est toujours de 22 à 23 degrés.",
+   "lang": "fr",
+   "speaker": "Maréchal Berthier, major général",
+   "addressee": "Napoléon",
+   "translation": {
+    "text": "Армия совершенно распалась. Солдат бросает ружьё, потому что не может его удержать. Офицеры и солдаты думают только о том, как спасти жизнь от жестокого холода, который всё время держится на 22–23 градусах.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "chuquet-berthier",
+   "citationDetail": "№ 45, депеша «Vilna, 9 décembre 1812, 5 heures du matin», с. 170–171",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вильна",
+   "coord": {
+    "lat": 54.6872,
+    "lng": 25.2797
+   }
+  }
+ },
+ {
+  "id": "rimskaya-korsakova-dom-tsel",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1812-12-11",
+   "precision": "day"
+  },
+  "regionId": "moscow",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "letter",
+  "headline": "Москва после французов: «Дом мой цел, но…»",
+  "context": "М. И. Римская-Корсакова, уехавшая с семьёй в Нижний Новгород, ненадолго возвращается в Москву и 29 ноября 1812 года пишет сыну Григорию о своём доме. Письмо приводит М. О. Гершензон.",
+  "excerpt": {
+   "text": "Дом мой цел, но эдак быть запачкану, загажену,— одним словом, хуже всякой блинной. В нем стоял гвардейский капитан и 180 рядовых, стены все в гвоздях, стекла, рамы — все изломано, перебито; но всего страннее, что они оставили зеркала, ни одного не разбили.",
+   "lang": "ru",
+   "speaker": "М. И. Римская-Корсакова",
+   "addressee": "сын Григорий Корсаков"
+  },
+  "provenance": {
+   "sourceId": "gershenzon-korsakova",
+   "citationDetail": "с. 37",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Москва",
+   "coord": {
+    "lat": 55.7522,
+    "lng": 37.6156
+   }
+  }
+ },
+ {
+  "id": "kutuzov-order-1812-12-21",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1813-01-02",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "order",
+  "headline": "Кутузов — армии: вы на границах империи",
+  "context": "Из приказа главнокомандующего всеми русскими армиями 21 декабря 1812 года (2 января 1813 года): войска вышли к границе. Впереди — Заграничные походы.",
+  "excerpt": {
+   "text": "Храбрые и победоносные войска. Наконец вы на границах империи. Каждый из вас есть спаситель отечества. Россия приветствует вас сим именем. […] Пройдем границы и потщимся довершить поражение неприятеля на собственных полях его. Но не последуем примеру врагов наших в их буйстве и неистовствах, унижающих солдата.",
+   "lang": "ru",
+   "speaker": "М. И. Кутузов, главнокомандующий всеми русскими армиями",
+   "addressee": "войска"
+  },
+  "provenance": {
+   "sourceId": "doblest-1944",
+   "citationDetail": "док. № 74, с. 116–117; под текстом: «Исторические записки о жизни и военных подвигах… Голенищева-Кутузова-Смоленского». СПб., 1813. С. 272–273",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вильна",
+   "coord": {
+    "lat": 54.687,
+    "lng": 25.28
+   }
+  }
+ },
+ {
+  "id": "manifest-1812-12-25",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1813-01-06",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "manifesto",
+  "headline": "Манифест: нет ни единого врага на лице земли Нашей",
+  "context": "Манифест Александра I дан в Вильне 25 декабря 1812 года (6 января 1813 года); по помете на документе, слушан в Общем собрании Сената 30 декабря.",
+  "excerpt": {
+   "text": "[…] объявляем Мы любезным Нашим верноподданным, что событие превзошло даже и самую надежду Нашу, и что объявленное Нами, при открытии войны сей, свыше меры исполнилось: уже нет ни единого врага на лице земли Нашей; или лучше сказать, все они здесь остались, но как? Мертвые, раненые и пленные.",
+   "lang": "ru",
+   "speaker": "Александр I",
+   "addressee": "верноподданные Российской империи"
+  },
+  "provenance": {
+   "sourceId": "manifest-1812-12-25",
+   "citationDetail": "РГИА. Ф. 1329. Оп. 1. Д. 355. Л. 172–176 об.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вильна",
+   "coord": {
+    "lat": 54.687,
+    "lng": 25.28
+   },
+   "modernName": "Вильнюс"
+  }
+ },
+ {
+  "id": "ivanov-postoy-ka",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1813-07-01",
+   "precision": "year"
+  },
+  "regionId": "petersburg",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Карикатура: «Не в свои ты сани, брат, садишься!»",
+  "context": "Раскрашенный офорт И. А. Иванова, 1813 год. Полное название листа — «Постой-ка, не в свои ты сани, брат, садишься!».",
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. Гр.-8805",
+   "certainty": "V"
+  },
+  "artworkId": "ivanov-postoy-ka"
+ },
+ {
+  "id": "terebenev-smotr-smolensk",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1813-07-01",
+   "precision": "year"
+  },
+  "regionId": "army",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "print",
+  "headline": "Карикатура: смотр французам на обратном пути",
+  "context": "Раскрашенный офорт И. И. Теребенёва, 1813 год: «Смотр французским войскам на обратном их походе через Смоленск». Отступление Великой армии уже стало предметом насмешки.",
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. Гр.-8797",
+   "certainty": "V"
+  },
+  "artworkId": "terebenev-smotr-smolensk"
+ },
+ {
+  "id": "ifz-chashka-kutuzov",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1815-07-01",
+   "precision": "year"
+  },
+  "regionId": "petersburg",
+  "lens": "everyday",
+  "kind": "reflection",
+  "form": "object",
+  "headline": "Чашка с портретом Кутузова",
+  "context": "Память о войне входит в быт: чашка с блюдцем Императорского фарфорового завода, вторая половина 1810-х годов. В том же собрании — хрустальная стопа с его портретом.",
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. Ф-2255/а,б; хрустальная стопа — СТ-478",
+   "certainty": "V"
+  },
+  "later": true,
+  "artworkId": "ifz-chashka-kutuzov"
+ },
+ {
+  "id": "tolstoy-srazhenie-pri-berezine",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1819-07-01",
+   "precision": "year"
+  },
+  "regionId": "army",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "medal",
+  "headline": "Фёдор Толстой: медальон «Сражение при Березине»",
+  "context": "Восковой барельеф на грифельной доске, 1819 год, из той же серии медальонов Ф. П. Толстого. Гипсовый отлив 1820 года — в том же собрании.",
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. СК-526 (воск); гипсовый отлив — СК-1735",
+   "certainty": "V"
+  },
+  "later": true,
+  "artworkId": "tolstoy-srazhenie-pri-berezine"
+ },
+ {
+  "id": "tolstoy-begstvo-napoleona-za-neman",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1820-07-01",
+   "precision": "year"
+  },
+  "regionId": "army",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "medal",
+  "headline": "Фёдор Толстой: «Бегство Наполеона за Неман»",
+  "context": "Последний сюжет кампании в серии медальонов: восковой барельеф 1820 года. Гравюру Н. И. Уткина на тот же сюжет Русский музей датирует 1816 годом.",
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. СК-527 (воск); гипсовый отлив — СК-1736; гравюра Н. И. Уткина — Гр.-7281",
+   "certainty": "V"
+  },
+  "later": true,
+  "artworkId": "tolstoy-begstvo-napoleona-za-neman"
+ },
+ {
+  "id": "dawe-voennaya-galereya",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1827-01-06",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "arts",
+  "kind": "reflection",
+  "form": "building",
+  "headline": "Военная галерея Зимнего дворца освящена",
+  "context": "25 декабря 1826 года галерею освятили при генералах, офицерах и солдатах с медалями 1812 года и за взятие Парижа. Около 150 портретов написал сам Доу, около 180 — его помощники; зал отделывал Росси.",
+  "provenance": {
+   "sourceId": "manuilov-modzalevsky-1939",
+   "citationDetail": "с. 129, 131–132",
+   "certainty": "S"
+  },
+  "later": true,
+  "artworkId": "dawe-voennaya-galereya"
+ },
+ {
+  "id": "pushkin-onegin-groza-1812",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1831-07-01",
+   "precision": "year"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "poem",
+  "headline": "Пушкин: «Гроза двенадцатого года…»",
+  "context": "Строфа из «десятой главы» «Евгения Онегина» ставит вопрос, о котором спорили современники: что спасло Россию в 1812 году. Следующая строфа начинается словами «Но бог помог…».",
+  "excerpt": {
+   "text": "Гроза двенадцатого года\nНастала — кто тут нам помог?\nОстервенение народа,\nБарклай, зима иль русский бог?",
+   "lang": "ru",
+   "speaker": "А. С. Пушкин"
+  },
+  "provenance": {
+   "sourceId": "pushkin-ss10",
+   "citationDetail": "т. 4, с. 193",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург",
+   "coord": {
+    "lat": 59.9386,
+    "lng": 30.3141
+   }
+  },
+  "later": true
+ },
+ {
+  "id": "pushkin-pered-grobnitseyu",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1831-07-01",
+   "precision": "year"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "poem",
+  "headline": "Пушкин у гробницы Кутузова в Казанском соборе",
+  "context": "Стихотворение 1831 года. «Святая гробница» — могила Кутузова в Казанском соборе Петербурга; над ней — «знамен нависший ряд». Первые строфы Пушкин напечатал в «Современнике» в 1836 году.",
+  "excerpt": {
+   "text": "Перед гробницею святой\nСтою с поникшею главой...\nВсе спит кругом; одни лампады\nВо мраке храма золотят\nСтолпов гранитные громады\nИ их знамен нависший ряд.",
+   "lang": "ru",
+   "speaker": "А. С. Пушкин"
+  },
+  "provenance": {
+   "sourceId": "pushkin-ss10",
+   "citationDetail": "т. 2, с. 337; комментарий Т. Г. Цявловской — с. 731",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург, Казанский собор",
+   "coord": {
+    "lat": 59.9342,
+    "lng": 30.3246
+   }
+  },
+  "later": true
+ },
+ {
+  "id": "pushkin-polkovodets",
+  "chapterId": "berezina",
+  "date": {
+   "start": "1835-04-19",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "poem",
+  "headline": "Пушкин, «Полководец»: Военная галерея Зимнего дворца",
+  "context": "Написано 7 (19) апреля 1835 года. «Палата» — Военная галерея с портретами генералов 1812 года работы Доу и его помощников; стихи посвящены памяти Барклая-де-Толли.",
+  "excerpt": {
+   "text": "У русского царя в чертогах есть палата:\nОна не золотом, не бархатом богата;\n[…]\nТолпою тесною художник поместил\nСюда начальников народных наших сил,\nПокрытых славою чудесного похода\nИ вечной памятью двенадцатого года.",
+   "lang": "ru",
+   "speaker": "А. С. Пушкин"
+  },
+  "provenance": {
+   "sourceId": "pushkin-ss10",
+   "citationDetail": "т. 2, с. 430; комментарий Т. Г. Цявловской — с. 741",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Санкт-Петербург, Зимний дворец",
+   "coord": {
+    "lat": 59.9398,
+    "lng": 30.3146
+   }
+  },
+  "later": true
+ }
+]

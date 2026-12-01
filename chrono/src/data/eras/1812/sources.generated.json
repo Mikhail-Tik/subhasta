@@ -1,1 +1,247 @@
-[]
+[
+ {
+  "id": "batyushkov-opyty",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "К. Н. Батюшков",
+  "title": "Опыты в стихах и прозе (СПб., 1817) — критический текст Русской виртуальной библиотеки",
+  "url": "https://rvb.ru/batyushkov/0stihi/01opyt/01eleg/038.htm",
+  "host": "academic_edition",
+  "note": "Комментарий: Благой Д. Д. // Батюшков К. Н. Сочинения. М.; Л.: Academia, 1934. С. 466–467."
+ },
+ {
+  "id": "bulgakov-rosarkhiv-2011",
+  "sourceType": "memoir",
+  "authorOrInstitution": "А. Я. Булгаков",
+  "title": "Воспоминания о 1812 г. и вечерних беседах у графа Ф. В. Ростопчина / Публ. Ф. А. Петрова и М. В. Фалалеевой // Российский Архив. Т. XX. М.: Студия ТРИТЭ: Рос. Архив, 2011. С. 229–285",
+  "year": 2011,
+  "url": "https://feb-web.ru/feb/rosarc/rak/rak-229-.htm?cmd=p",
+  "host": "academic_edition"
+ },
+ {
+  "id": "bulletin-29",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Наполеон I; Великая армия",
+  "title": "29e Bulletin de la Grande Armée, Molodetchna, 3 décembre 1812 — публикация Fondation Napoléon",
+  "year": 1812,
+  "url": "https://www.napoleon.org/histoire-des-2-empires/articles/29e-bulletin-de-la-grande-armee-molodetchna-3-decembre-1812/",
+  "host": "official_site",
+  "note": "Сайт фонда не называет издания, по которому дан текст; с «Монитёром» и с «Correspondance de Napoléon Ier» не сверено."
+ },
+ {
+  "id": "chuquet-berthier",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Л.-А. Бертье",
+  "title": "«Berthier à Napoléon» (№ 45) // Chuquet A. 1812, la guerre de Russie: notes et documents. Troisième série. Paris: Fontemoing et Cie, 1912",
+  "year": 1912,
+  "url": "https://archive.org/stream/1812laguerrederu03chuquoft/1812laguerrederu03chuquoft_djvu.txt",
+  "host": "facsimile",
+  "note": "Прочитан распознанный текст постраничной копии в Internet Archive; по примечанию издателя, письма Бертье взяты из военного и Национального архивов."
+ },
+ {
+  "id": "chuquet-malet",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Автор неизвестен (Париж); публикация А. Шюке",
+  "title": "«L’affaire Malet» (№ 16) // Chuquet A. 1812, la guerre de Russie: notes et documents. Troisième série. Paris: Fontemoing et Cie, 1912",
+  "year": 1912,
+  "url": "https://archive.org/stream/1812laguerrederu03chuquoft/1812laguerrederu03chuquoft_djvu.txt",
+  "host": "facsimile",
+  "note": "Прочитан распознанный текст постраничной копии в Internet Archive."
+ },
+ {
+  "id": "davydov-zapiski-1982",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Д. В. Давыдов",
+  "title": "Дневник партизанских действий 1812 года // Давыдов Д. В. Военные записки. М.: Воениздат, 1982",
+  "year": 1982,
+  "host": "library",
+  "note": "Прочитано в электронной копии издания с отметками его страниц; с печатным экземпляром не сверено. Записки обработаны автором после войны."
+ },
+ {
+  "id": "dnevniki-1990-volkonsky",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Д. М. Волконский",
+  "title": "Дневник. 1812–1814 гг. // 1812 год… Военные дневники / Сост., вступ. ст. А. Г. Тартаковского. М.: Советская Россия, 1990",
+  "year": 1990,
+  "host": "library",
+  "note": "Прочитано в электронной копии издания с отметками его страниц; с печатным экземпляром не сверено."
+ },
+ {
+  "id": "dnevniki-1990-vyazemsky",
+  "sourceType": "memoir",
+  "authorOrInstitution": "В. В. Вяземский",
+  "title": "«Журнал» 1812 г. // 1812 год… Военные дневники / Сост., вступ. ст. А. Г. Тартаковского. М.: Советская Россия, 1990",
+  "year": 1990,
+  "host": "library",
+  "note": "Прочитано в электронной копии издания с отметками его страниц; с печатным экземпляром не сверено."
+ },
+ {
+  "id": "doblest-1944",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Главное архивное управление НКВД СССР (публикация документов военного архива)",
+  "title": "О доблести и героизме русских солдат и офицеров / Под ред. Н. Коробкова. М.: Госполитиздат, 1944. Гл. IV: Отечественная война 1812 года",
+  "year": 1944,
+  "url": "https://www.booksite.ru/fulltext/182541/text.pdf",
+  "host": "library",
+  "note": "Сборник документов с архивными шифрами; прочитан в электронной библиотеке Вологодской областной научной библиотеки. Номера страниц взяты по текстовому слою копии."
+ },
+ {
+  "id": "gershenzon-batyushkov",
+  "sourceType": "memoir",
+  "authorOrInstitution": "К. Н. Батюшков",
+  "title": "Письмо 1812 г. из Нижнего Новгорода — в кн.: Гершензон М. О. Грибоедовская Москва. П. Я. Чаадаев. Очерки прошлого. М.: Московский рабочий, 1989",
+  "year": 1989,
+  "url": "https://feb-web.ru/feb/griboed/critics/gri_mos.htm?cmd=p",
+  "host": "academic_edition",
+  "note": "Гершензон приводит одну фразу без адресата и дня; по изданию писем Батюшкова не сверено."
+ },
+ {
+  "id": "gershenzon-korsakova",
+  "sourceType": "memoir",
+  "authorOrInstitution": "М. И. Римская-Корсакова",
+  "title": "Письма сыну, 1812 г. — в кн.: Гершензон М. О. Грибоедовская Москва. П. Я. Чаадаев. Очерки прошлого. М.: Московский рабочий, 1989",
+  "year": 1989,
+  "url": "https://feb-web.ru/feb/griboed/critics/gri_mos.htm?cmd=p",
+  "host": "academic_edition"
+ },
+ {
+  "id": "krylov-pss",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "И. А. Крылов",
+  "title": "Полное собрание сочинений. М.: Гос. изд-во худож. лит., 1945–1946. Т. 3: Басни. Стихотворения. Письма",
+  "year": 1946,
+  "host": "academic_edition",
+  "note": "Сверено по электронному изданию Русской виртуальной библиотеки (rvb.ru) с пагинацией печатного; комментарий к басням — Н. Л. Степанова."
+ },
+ {
+  "id": "kutuzov-donesenie-1812-09-04",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "М. И. Кутузов",
+  "title": "Донесение Александру I из деревни Жилино, 4 сентября 1812 г. — цит. по: Безотосный В. М. Совет в Филях (статья на сайте Государственного Бородинского военно-исторического музея-заповедника)",
+  "year": 1812,
+  "url": "https://www.borodino.ru/wp-content/uploads/2021/12/13-Bezotosnyj.pdf",
+  "host": "museum",
+  "note": "Статья ссылается на «Бумаги, относящиеся до Отечественной войны 1812 года» П. И. Щукина (ч. I. М., 1897. С. 95) и на сборник документов «М. И. Кутузов»; по этим изданиям ещё не сверено."
+ },
+ {
+  "id": "lermontov-ss4",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "М. Ю. Лермонтов",
+  "title": "Собрание сочинений: В 4 т. Т. 1: Стихотворения 1828–1841 гг. — электронное издание Русской виртуальной библиотеки по печатному тому",
+  "url": "https://rvb.ru/19vek/lermontov/source/lermontov_pssv_4tt_tom1_2014.pdf",
+  "host": "academic_edition"
+ },
+ {
+  "id": "manifest-1812-07-06-neb",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Александр I (текст А. С. Шишкова)",
+  "title": "Манифест о созыве всеобщего ополчения, 6 июля 1812 г. — по подборке Национальной электронной библиотеки «„Сей старец дорог нам…“: Александр Семёнович Шишков»",
+  "year": 1812,
+  "url": "https://rusneb.ru/collections/99_this-old-man-dear-to-us-alexander-shishkov/",
+  "host": "library",
+  "note": "С Полным собранием законов не сверено."
+ },
+ {
+  "id": "manifest-1812-07-18",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Александр I",
+  "title": "Манифест об ополчении, 18 июля 1812 г. — цит. по: Александров Н. В., Костерев Н. А. Отечественная война 1812 года в Подмосковье: Словарь-справочник. М., 2014 (файл на сайте Музея-панорамы «Бородинская битва»)",
+  "year": 1812,
+  "url": "https://1812panorama.ru/lemus/1812_12.pdf",
+  "host": "museum",
+  "note": "Документ приведён в справочнике без ссылки на издание или архив; полный текст по «Полному собранию законов» и изданиям документов ещё не сверен."
+ },
+ {
+  "id": "manuilov-modzalevsky-1939",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "В. А. Мануйлов, Л. Б. Модзалевский",
+  "title": "«Полководец» Пушкина // Пушкин: Временник Пушкинской комиссии. Вып. 4/5. М.; Л.: Изд-во АН СССР, 1939. С. 125–164",
+  "year": 1939,
+  "url": "https://feb-web.ru/feb/pushkin/serial/v39/v39-125-.htm?cmd=p",
+  "host": "academic_edition"
+ },
+ {
+  "id": "pushchin-zapiski",
+  "sourceType": "memoir",
+  "authorOrInstitution": "И. И. Пущин",
+  "title": "Записки о Пушкине // Пушкин в воспоминаниях современников. 3-е изд., доп. СПб.: Академический проект, 1998. Т. 1",
+  "year": 1998,
+  "url": "https://feb-web.ru/feb/pushkin/critics/vs1/vs1-060-.htm?cmd=p",
+  "host": "academic_edition"
+ },
+ {
+  "id": "pushkin-ss10",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "А. С. Пушкин",
+  "title": "Собрание сочинений: В 10 т. М.: ГИХЛ, 1959–1962",
+  "year": 1959,
+  "host": "academic_edition",
+  "note": "Сверено по электронному изданию Русской виртуальной библиотеки (rvb.ru), которое воспроизводит печатное с его страницами."
+ },
+ {
+  "id": "rostopchin-vozzvanie-1812",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Ф. В. Ростопчин",
+  "title": "Воззвание к крестьянам и жителям Московской губернии, сентябрь 1812 г. — цит. по: Александров Н. В., Костерев Н. А. Отечественная война 1812 года в Подмосковье: Словарь-справочник. М., 2014 (файл на сайте Музея-панорамы «Бородинская битва»)",
+  "year": 1812,
+  "url": "https://1812panorama.ru/lemus/1812_12.pdf",
+  "host": "museum",
+  "note": "Документ приведён в справочнике без ссылки на издание или архив; полный текст по «Полному собранию законов» и изданиям документов ещё не сверен."
+ },
+ {
+  "id": "rusmuseum-1812",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Государственный Русский музей",
+  "title": "Виртуальная выставка «1812 год в произведениях искусства из собрания Русского музея» и записи предметов на портале «Виртуальный Русский музей»",
+  "url": "https://rusmuseumvrm.ru/online_resources/art_gallery/1812/index.php?lang=ru&show=asc&p=0&t=0&page=1&mp3=1&ps=500",
+  "host": "museum",
+  "note": "Сведения о предметах — записи самого музея. Изображения на портале защищены: для публикации нужно письменное разрешение музея, поэтому здесь приведены только музейные титры."
+ },
+ {
+  "id": "severnaya-pochta-1812-ruza",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "«Северная почта»; «Русский вестник»",
+  "title": "Сообщение о крестьянах Рузского уезда, 1812 г. — цит. по: Александров Н. В., Костерев Н. А. Отечественная война 1812 года в Подмосковье: Словарь-справочник. М., 2014 (файл на сайте Музея-панорамы «Бородинская битва»)",
+  "year": 1812,
+  "url": "https://1812panorama.ru/lemus/1812_12.pdf",
+  "host": "museum",
+  "note": "Номер и дата газеты в справочнике не указаны; дата узла — день события, названного в сообщении."
+ },
+ {
+  "id": "stael-dix-annees",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Жермена де Сталь",
+  "title": "Dix années d’exil. Seconde partie, chap. XX. Электронное издание Institut Coppet (Париж)",
+  "url": "https://editions.institutcoppet.org/EL/Stael-Dix-annees.pdf",
+  "host": "library",
+  "note": "Современное электронное издание, не постраничная копия; с первым изданием не сверено."
+ },
+ {
+  "id": "stendhal-correspondance",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Стендаль (Анри Бейль)",
+  "title": "Correspondance de Stendhal (1800–1842). T. 1. 1908 — экземпляр в Internet Archive",
+  "year": 1908,
+  "url": "https://archive.org/stream/correspondancede01stenuoft/correspondancede01stenuoft_djvu.txt",
+  "host": "facsimile",
+  "note": "Прочитан распознанный текст постраничной копии; номера страниц взяты по колонтитулам и могут отличаться на единицу."
+ },
+ {
+  "id": "syn-otechestva-1812",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "«Сын отечества» (редактор Н. И. Греч)",
+  "title": "«Сын отечества», 1812, № IV — по: Грушкин А. И. Война 1812 года в русской литературе // История русской литературы: В 10 т. Т. V, ч. 1. М.; Л.: Изд-во АН СССР, 1941",
+  "year": 1941,
+  "url": "https://feb-web.ru/feb/irl/il0/il5/il523152.htm?cmd=p",
+  "host": "academic_edition",
+  "note": "Журнал прочитан в цитате академической «Истории русской литературы», а не в самом номере."
+ },
+ {
+  "id": "zhukovsky-ss4",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "В. А. Жуковский",
+  "title": "Собрание сочинений: В 4 т. М.; Л.: Гос. изд-во худож. лит., 1959–1960. Т. 1: Стихотворения",
+  "year": 1959,
+  "url": "https://rvb.ru/19vek/zhukovsky/01text/vol1/01versus/086.htm",
+  "host": "academic_edition"
+ }
+]

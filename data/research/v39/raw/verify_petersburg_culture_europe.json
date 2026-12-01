@@ -1,0 +1,389 @@
+{
+ "asof": "2026-11-30",
+ "checks": [
+  {
+   "id": "pushchin-litsey-provody-gvardii",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "Two readings of the FEB page: 1st gave the opening and closing clauses, 2nd the middle in six consecutive fragments; assembled text equals the excerpt word for word. Passage stands between FEB page markers «- 70 -» and «- 71 -» (= p. 70); header names Пушкин в воспоминаниях современников, 3-е изд., доп., СПб.: Академический проект, 1998, т. 1, с. 60–100. Date is a year placeholder (1812-01-01 in both styles), nothing to convert."
+  },
+  {
+   "id": "pushkin-byla-pora",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "Second reading gave the five lines one by one; all equal the excerpt incl. «Шел мимо нас... и племена сразились,». Page names Собр. соч. в 10 т., М.: ГИХЛ, 1959—1962, Том 2. Only page mark 467 is printed on the page and it stands before the quoted stanza (RVB marks close a page, so the stanza is on p. 468); no mark 468 was reported; Tsyavlovskaya's commentary is on another page, not opened. 19 Oct + 12 = 31 Oct 1836 OK."
+  },
+  {
+   "id": "vigel-baryni-hvalyat-russky",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "Three parts of the OCR PDF opened; the sentence is in the last one (characters 740 000–813 429) and was returned whole in six consecutive fragments. It equals the excerpt, incl. the apostrophe in «из’являть»; the word «начали» is split «на-/чали» by the page break. Running heads: «БЕСЕДА» 359 before, 360 «БЕСЕДА» after, so pp. 359–360. On p. 371 (running head «ВОЙНА С ТУРЦИЕЙ»): «весь Петербург в 1811 году нетерпеливо желал скорейшего окончания частной войны». Title page: Ф. Ф. Вигель, Записки, редакция и вступительная статья С. Я. Штрайха, том первый, Артель писателей «Круг»; the year is garbled in the OCR («1М8»), the preface is dated «Москва, январь-февраль 1928 г.». Year placeholder date (1811)."
+  },
+  {
+   "id": "klauber-perekhod-cherez-neman",
+   "status": "confirmed",
+   "found_text": "Клаубер И.-С. / Переход через Неман 12 июня 1812-го года и начало войны 1812-го, 1813-го и 1814-го года / 1814-1817 / Гравюра резцом. И.:50,8 х 80. Л.:61,1 х 87 / Гр.-31727",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "One reading of the exhibition list (characters 95 000–195 000 of the page). Artist, title, date, every word and number of the technique line and the inventory number equal the node. Spacing only: the reading shows «И.:50,8» and «Л.:61,1» with no space after the colons, the node has «И.: 50,8 … Л.: 61,1» (treated like a line break, not counted as a difference). Node date 1814 = first year of the museum dating."
+  },
+  {
+   "id": "shishkov-manifest-opolchenie",
+   "status": "confirmed",
+   "found_text": "«Да встретит он в каждом дворянине Пожарского, в каждом духовном Палицына, в каждом гражданине Минина».",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "One reading, sentence returned verbatim; equals the excerpt (the page closes it with a full stop, the excerpt stops before it). Before it: «не внимая никаким его лукавствам и обманам»; after it: «В лагере близ Полоцка 1812 года июля 6 дня». Heading on the page: «Из Манифеста Александра I о созыве всеобщего ополчения»; collection title and «Исполнитель: В.М. Мешков» seen. 6 July + 12 = 18 July OK."
+  },
+  {
+   "id": "pushchin-litsey-relyatsii",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "Two readings; assembled text equals the excerpt. The sentence goes on after «свободные от классов;» («читались наперерыв русские и иностранные журналы, при неумолкаемых толках и прениях; …»), so the mark […] is an honest cut. Same p. 70 (between markers 70 and 71). Between this passage and the previous Pushchin excerpt the page has a quoted verse («Сыны Бородина, о кульмские герои!…») and one more sentence. Year placeholder date."
+  },
+  {
+   "id": "glinka-soldatskaya-pesn",
+   "status": "unreadable",
+   "found_text": "",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "Five readings in five wordings: the fetch model refused every time to give the words of the stanza (it treats the text as song lyrics), so no verbatim comparison was possible. A yes/no comparison answered «yes, printed exactly so» for all four lines of the excerpt, but the same answer said line 1 ends with a comma, which the excerpt does not have — contradictory, not a reading. Seen on the page: full title «Солдатская песнь, сочиненная и петая во время соединения войск у города Смоленска в июле 1812 года», tune «Веселяся в чистом поле», source line «Воспроизводится по изданию: Ф. Н. Глинка. Избранные произведения. Л., 1957 (Библиотека поэта; Большая серия)», no page numbers (as the citation says). Placeholder date agrees with the title (July 1812)."
+  },
+  {
+   "id": "stendhal-smolensk-pozhar",
+   "status": "confirmed",
+   "found_text": "L'incendie nous parut un si beau spectacle que, quoiqu'il fût sept heures, malgré la crainte de manquer le dîner (chose unique dans une telle ville), et celle des obus que les Russes lançaient, à travers les flammes, sur les Français qui pouvaient être sur le bord du Borysthène (le Dnieper), nous descendîmes par la porte qui se trouve près la jolie chapelle ; un obus venait d'y éclater, tout fumait encore.",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "One reading of the OCR text (characters 980 000–1 080 000 of 1 207 357), sentence returned whole in six consecutive fragments; equals the excerpt, and the two […] stand exactly for «(chose unique dans une telle ville)» and «qui pouvaient être sur le bord du Borysthène (le Dnieper)». Heading seen: «199. — C. / A FÉLIX FAURE, A GRENOBLE / Smolensk, le i9 Août 1812.» (OCR «i9»). Title page seen: Correspondance de Stendhal (1800-1842), Ad. Paupe et P.-A. Cheramy, tome premier, Paris, Charles Bosse, 1908. Page: reader gave «nearest printed page: 382», not settled whether the sentence is on p. 381 or 382. 19 Aug NS - 12 = 7 Aug OS OK."
+  },
+  {
+   "id": "tolstoy-narodnoe-opolchenie",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "Two readings of the exhibition list (characters 190 000–290 000): Толстой Ф. П. / Народное ополчение 1812 г. Барельеф / 1816 / Воск. 0,12 х 0,15 (на свету); 0,26 х 0,26 х 0,03 (в раме) / СК-523 — all equal the node; here «Барельеф» is printed with the title, and the series line reads «Медальоны на события Отечественной войны 1812 года и Заграничных походов 1813–1814 годов». Plaster record also seen: «Народное ополчение. 1812 год», 1816, Гипс. 19,5 х 19,5, СК-1746."
+  },
+  {
+   "id": "luchaninov-blagoslovenie-opolchentsa",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "One reading of the list page: Лучанинов И. В. / Благословение ополченца 1812 года / 1810-е / Холст, масло. 78 х 65 / Ж-3334 — all five fields equal the node. The record stands in the second list on that page (headed «Всего: 56»), not among the 20 records of list page 7 itself. Node date 1812 is the subject year, museum date is «1810-е» (as the node says)."
+  },
+  {
+   "id": "pushkin-roslavlev-gostinye",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "Two readings (first clause to «патриотами:», then the rest in fragments); equals the excerpt. The sentence goes on after «говорить по-французски;» («все закричали о Пожарском и Минине…»), so […] is honest. Passage stands between page marks 140 and 141 (= p. 141, RVB marks close a page); marks on the page run 136–146. Edition line seen: Собр. соч. в 10 т., М.: ГИХЛ, 1959—1962, Том 5. Романы, повести. Commentary p. 640 is not on this page. Month placeholder date (June 1831), no date printed with the text."
+  },
+  {
+   "id": "stael-kutuzov-nakanune-otezda",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "One reading of the last part of the PDF (characters 350 000–439 127), passage returned whole in 13 consecutive fragments; the excerpt equals it, and […] stands for «, quoiqu'il eût perdu un œil … carrière militaire. En le regardant, je craignais … énergie physique et morale.» Page break falls inside «compre-/nait»: running heads «264 GERMAINE DE STAËL» before and «DIX ANNÉES D'EXIL 265» after, so pp. 264–265; chapter heading «CHAPITRE XX … Départ pour la Suède — Passage en Finlande», listed at p. 262 in the table of contents. Title page (first part): Germaine de Staël, Dix années d'exil, préface par Benoît Malbranque, Institut Coppet, 2026. Month placeholder date (Aug 1812), no day claimed."
+  },
+  {
+   "id": "stael-kutuzov-kazansky-sobor",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "One reading (same part of the PDF), four consecutive fragments; assembled text equals the excerpt, incl. «Quel moment pour un être mortel !». Stands between running heads 265 and 266 (= p. 265), chapter XX. Month placeholder date."
+  },
+  {
+   "id": "pushkin-vospominaniya-borodino",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "One reading, both lines returned verbatim and equal the excerpt. Edition line seen: Собр. соч. в 10 т., М.: ГИХЛ, 1959—1962, Том 1. Стихотворения 1814–1822; page marks 9, 10, 11, 12, 13 printed on the page (mark 9 closes the first 24 lines). Commentary p. 554 and the Tomashevsky 1977 reference are not on this page; no date printed with the poem. Month placeholder date."
+  },
+  {
+   "id": "tolstoy-bitva-borodinskaya",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "One reading of the exhibition list (characters 190 000–290 000): Толстой Ф. П. / Битва Бородинская, 1812 год / 1816 / Воск на грифельной доске. Дм – 16 / СК-524 — all equal the node. Also seen: plaster «Битва Бородинская. 1812 год», 1817, Гипс. 19,5 х 19,5, СК-1745; engraving Уткин Н. И., \"Битва Бородинская 1812 г.\", 1816, Гр.-7276 (in the part 95 000–195 000)."
+  },
+  {
+   "id": "lermontov-borodino",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "Two readings of the PDF text (characters 290 000–390 000 of 1 463 887). All six lines equal the excerpt: «Скажи-ка, дядя, ведь недаром (one word; the opening guillemet is closed only at «Про день Бородина!», so leaving it open is an honest cut) / Москва, спаленная пожаром, / Французу отдана? … «Ребята! не Москва ль за нами? / Умремте ж под Москвой, / Как наши братья умирали!». The first reading said no closing guillemet follows «умирали!»; the second, asked to name the characters one by one, gave «!» and then «»» — taken as printed. Poem No. 342, pp. 281–284 seen; title page: М. Ю. Лермонтов, Собрание сочинений в четырех томах, том первый, Стихотворения 1828–1841, Издательство Пушкинского Дома, СПб., 2014. The commentary page (notes/342.html) was not opened. Year placeholder date (1837)."
+  },
+  {
+   "id": "batyushkov-k-dashkovu",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "One reading, six lines verbatim, equal the excerpt. Title is printed on the page as «К Д<АШКО>ВУ» (editorial angle brackets), not «К Дашкову». Source line seen: «Критический текст на основе издания: К. Батюшков. Опыты в стихах и прозе. СПб.: Н. Греч, 1817.»; no page numbers on the page (as the citation says). Blagoy 1934 commentary pp. 466–467 is not on this page. Month placeholder date (March 1813) is not stated on this page."
+  },
+  {
+   "id": "pushkin-vospominaniya-moskva",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "One reading, six lines returned verbatim and equal the excerpt. Edition line seen (Том 1. Стихотворения 1814–1822); page marks 9–13 printed on the page. Commentary p. 554 and Tomashevsky 1977 not on this page. Month placeholder date."
+  },
+  {
+   "id": "pushkin-onegin-napoleon",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "One reading, six lines verbatim, equal the excerpt; they stand under stanza XXXVII of chapter seven. Page mark 146 is printed after the 4th line of the stanza, i.e. between the 1st and 2nd quoted lines, as the citation says (marks 145 and 147 stand in stanzas XXXV and XL). Edition line seen: Собр. соч. в 10 т., М.: ГИХЛ, 1959—1962, Том 4. Blagoy's commentary pp. 547–548 not on this page. Month placeholder date."
+  },
+  {
+   "id": "terebenev-napoleon-s-satanoy",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "One reading of the exhibition list (first 100 000 characters of a 1 032 407-character page): Теребенев И. И. / Наполеон с сатаной после сожжения Москвы / 1813 / Бумага, офорт раскрашенный. И.: 20,6 х 25,5; л.: 37,2 х 29,1 / Гр.-8796 — all equal the node. The separate object page (museum_url) was not opened."
+  },
+  {
+   "id": "james-ruiny-moskvy",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "One reading of the exhibition list (characters 95 000–195 000): Джеймс Дж.-Т. / Руины Москвы после пожара 1812 года / 1814 / Бумага, акварель, тушь. 14,5 x 20,5 / Р-18895 — all equal the node."
+  },
+  {
+   "id": "stendhal-moskva-volter",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "One reading (same part of the OCR text): «Je pillai dans la maison, avant de la quitter, un volume de Voltaire, celui qui a pour titre Facéties.» verbatim, equals the excerpt. Heading seen: «202. — C. / A FÉLIX FAURE, A GRENOBLE / Moscou, 4 octobre 1812, essendo di servizio presso l'intendante générale. (Journal du 14 au 15 septembre 1812).» — the letter is dated 4 Oct, but the heading itself says it carries the journal of 14–15 September, so the looting it tells of belongs to mid-September. Page given by the reader only as «about 390» (citation says 389). 4 Oct NS - 12 = 22 Sept OS OK."
+  },
+  {
+   "id": "zhukovsky-pevets",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "One reading of the four lines, verbatim, equal the excerpt. Page mark 152 stands immediately before them (RVB marks close a page, so the lines open p. 153); first mark 149 (it stands some thirty lines into the poem), last 166. Edition line seen: «Воспроизводится по изданию: В.А. Жуковский. Собрание сочинений в 4 т. М.; Л.: Государственное издательство художественной литературы, 1959. Т. 1. Стихотворения.» Petushkov's notes pp. 430–431 are not on this page. No date is printed with the poem: the day 6 Oct 1812 is not on this page (6+12=18 OK), and the node gives a day while date_precision is «month»."
+  },
+  {
+   "id": "krylov-volk-na-psarne",
+   "status": "differs",
+   "found_text": "«Ты сер, а я, приятель, сед,\nИ волчью вашу я давно натуру знаю;\nА потому обычай мой:\nС волками иначе не делать мировой,\nКак снявши шкуру с них долой».\nИ тут же выпустил на Волка гончих стаю.",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "PUNCTUATION ONLY, one character. Two readings. Words and all other punctuation equal the excerpt; the page prints an opening guillemet before «Ты сер» (the huntsman's speech reopens after «Тут ловчий перервал в ответ:»), the excerpt drops it but keeps the closing » after «долой», so its quote is unbalanced. Heading: Книга вторая / VIII / ВОЛК НА ПСАРНЕ. Edition line seen: Полное собрание сочинений, М.: Гос. изд-во худож. лит., 1945—1946, Т. 3, C. 41—42; page mark 41 stands just before the quoted lines, so they are on p. 42. Stepanov's commentary pp. 422–424 not on this page; the date 7 Oct 1812 is not on this page (7+12=19 OK)."
+  },
+  {
+   "id": "syn-otechestva-kirillovtsy",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "Two readings of the FEB page. First: the note in six consecutive fragments, all words, brackets, dashes and commas equal the excerpt. Second (end of the quotation, character by character): «носу показать“.» — closing “ then full stop, as in the excerpt; Grushkin opens the note with «„ (the outer guillemet is dropped in the excerpt). Footnotes of p. 317: 1 «Сын отечества, 1812, № X, стр. 158.», 2 «Там же, № III, стр. 93 и 96.», 3 «Там же, № IV, стр. 216.»; the place stands between FEB markers «- 317 -» and «- 318 -». Introduced by «помещались такие, например, заметки», no author named. Month placeholder date (Oct 1812) is not on this page."
+  },
+  {
+   "id": "terebenev-russky-stsevola",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "One reading of the object page: Теребенев И. И., 1780, Санкт-Петербург – 1815, Санкт-Петербург / Русский Сцевола / 1812 / Бумага, офорт раскрашенный. И.: 17 х 27; л.: 24,3 х 34,2; д.: 20,6 х 29,8 / Гр.-8777 / Пост. в 1918 (собрание Е. Е. Рейтерна) — all equal the node. Annotation cites Г. Павлова, «Герои и злодеи русской истории» (СПб, 2010), С. 275, and says «Сын отечества» was founded by Грeч in September 1812 (museum's wording)."
+  },
+  {
+   "id": "shiflyar-starostikha-vasilisa",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "One reading of the exhibition list (first 100 000 characters): Шифляр С. П. / Французы голодные крысы в команде у старостихи Василисы / 1812 / Бумага, офорт раскрашенный. И.: 18 х 26; л.: 25 х 37,8; д.: 23,4 х 30,6 / Гр.-6793 — all equal the node. Object page (museum_url) not opened."
+  },
+  {
+   "id": "batyushkov-nizhny-navodnen-moskvoyu",
+   "status": "confirmed",
+   "found_text": "«Город мал и весь наводнен Москвою»,— писал отсюда Батюшков",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "One reading; the seven words equal the excerpt. Stands between FEB markers «- 34 -» and «- 35 -» (= p. 34); header names Гершензон, Грибоедовская Москва. П. Я. Чаадаев. Очерки прошлого, Моск. рабочий, 1989, с. 27–106. The page gives no date for Batyushkov's letter (only «писал отсюда», i.e. from Nizhny). Year placeholder date."
+  },
+  {
+   "id": "malet-pismo-iz-parizha",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "One reading of the OCR text (characters 60 000–160 000 of 720 067). «Monseigneur, un événement inimaginable vient de se passer à Paris, je veux vous en rendre compte.» and «Je voulais entrer aux Tuileries par la grille en face de la rue Napoléon. On n'entrait point.» returned verbatim, equal the excerpt. Document No. 16 «L'affaire Malet», letter dated «Le 23 octobre 1812.»; editor: «De qui est cette lettre envoyée de Paris et sans doute adressée à Duroc? Nous ne savons». Both quoted places are on printed p. 47, the running head of p. 48 comes later. Title page seen in the first part: Arthur Chuquet, 1812, La Guerre de Russie, Notes et Documents, Troisième série, Paris, Fontemoing et Cie, 1912. 23 Oct NS - 12 = 11 Oct OS OK."
+  },
+  {
+   "id": "krylov-oboz",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "One reading, four lines verbatim, equal the excerpt (incl. «Всё»). Heading: Книга вторая / XX / ОБОЗ. Edition line seen: Т. 3 … C. 53; page mark 53 printed after the last line. The Stennik 1981 reference is not on this page. Year placeholder date."
+  },
+  {
+   "id": "tolstoy-boy-pri-malom-yaroslavtse",
+   "status": "differs",
+   "found_text": "Толстой Ф. П. / Бой при Малом Ярославце / Медальоны на события Отечественной войны 1812 года и Заграничных походов 1813–1814 годов. Барельеф / 1817-1819 / Воск на грифельной доске. Дм – 16 / Государственный Русский музей / СК-698",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "WORD PLACEMENT ONLY. Two readings of list page 7. Artist, title, date 1817-1819 and СК-698 equal the node. The technique line is printed «Воск на грифельной доске. Дм – 16»; the word «Барельеф» is printed in the record, but at the end of the series line before the date, not after the sizes as in the node («…Дм – 16. Барельеф»). Plaster record seen: «Бой при Малом Ярославце. 1812 год», 1819, Гипс. 19,5 х 19,5, СК-1749."
+  },
+  {
+   "id": "venetsianov-izgnanie-aktris",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "One reading of the exhibition list (first 100 000 characters): Венецианов А. Г. / Изгнание из Москвы французских актрис / 1813 / Бумага, офорт раскрашенный. И.: 19 х 27; л.: 29 х 35; д.: 22,4 х 22,9 / Гр.-8761 — all equal the node. Odd but as printed: the board size (22,4 х 22,9) is narrower than the image (19 х 27). Object page (museum_url) not opened."
+  },
+  {
+   "id": "krylov-vorona-i-kuritsa",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "One reading, four lines verbatim, equal the excerpt. Heading: Книга первая / IV / ВОРОНА И КУРИЦА. Edition line seen: Т. 3 … C. 10; page mark 10 printed after the last line. Stepanov's commentary p. 403 not on this page; the date 15 Nov 1812 is not on this page (15+12=27 OK)."
+  },
+  {
+   "id": "krylov-shchuka-i-kot",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "One reading, three lines verbatim, equal the excerpt. Heading: Книга вторая / XVI / ЩУКА И КОТ. Edition line seen: Т. 3 … C. 49—50; page mark 49 stands further down (after «Смотри, кума, чтобы не осрамиться:»), so lines 1–3 are on p. 49. Stennik 1981 not on this page. Year placeholder date."
+  },
+  {
+   "id": "bulletin-29",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "Two readings. Horse sentence: three clauses with the same words and accents as the excerpt; second reading showed the marks: «peu de jours ; notre cavalerie se» and «toute à pied ; notre artillerie et» (semicolon with a space before it), verb «se trouvaient sans attelages». «La santé de Sa Majesté n'a jamais été meilleure.» verbatim and it is the last sentence of the bulletin. Page title «29e Bulletin de la Grande Armée, Molodetchna, 3 décembre 1812»; no source publication named on the page, as the citation says. 3 Dec NS - 12 = 21 Nov OS OK."
+  },
+  {
+   "id": "berthier-vilna",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "One reading of the OCR text (characters 240 000–340 000 of 720 067): the three sentences returned in four consecutive fragments, equal the excerpt incl. the comma in «Officiers et soldats, ne cherchent». Seen: heading «45. Berthier à Napoléon.», date line «Vilna, 9 décembre 1812, 5 hcui*es du matin.» (OCR for «heures»), archive mark «A. F. iv. 1643». The sentences stand between running heads 171 and 172 (= p. 171); that the dispatch begins on p. 170 was not checked. Title page seen in the first part: Chuquet, Troisième série, Paris, Fontemoing et Cie, 1912. 9 Dec NS - 12 = 27 Nov OS OK."
+  },
+  {
+   "id": "stendhal-vilna",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "One reading (same part of the OCR text), five consecutive fragments; assembled text equals the excerpt word for word incl. «nul plaisir moral ;». Heading seen: «206. — P. / A SA SŒUR PAULINE / Wilna, 7 décembre 1812.» Page given by the reader only as «about 395» (citation says 394–395). 7 Dec NS - 12 = 25 Nov OS OK."
+  },
+  {
+   "id": "rimskaya-korsakova-dom-tsel",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "One reading in six consecutive fragments; assembled text equals the excerpt word for word, incl. «загажену,—» and «рамы — все изломано, перебито;». Stands between FEB markers «- 37 -» and «- 38 -» (= p. 37). Page dates the letter «29 ноября она пишет оттуда» (year only from context) and names the son Grigory as addressee. 29 Nov + 12 = 11 Dec OK."
+  },
+  {
+   "id": "tolstoy-srazhenie-pri-berezine",
+   "status": "differs",
+   "found_text": "Толстой Ф. П. / Сражение при Березине. 1812 год / Медальоны на события Отечественной войны 1812 года и Заграничных походов 1813–1814 годов. Барельеф / 1819 / Воск на грифельной доске. Дм – 16 / Государственный Русский музей / СК-526",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "WORD PLACEMENT ONLY. Two readings of list page 7. Artist, title, date 1819 and СК-526 equal the node. Technique line is printed «Воск на грифельной доске. Дм – 16»; «Барельеф» stands at the end of the series line, not after the sizes as in the node. Plaster record seen: same title, 1820, Гипс. 19,5 х 19,5, СК-1735."
+  },
+  {
+   "id": "tolstoy-begstvo-napoleona-za-neman",
+   "status": "differs",
+   "found_text": "Толстой Ф. П. / Бегство Наполеона за Неман, 1812 год / Медальоны на события Отечественной войны 1812 года и Заграничных походов 1813–1814 годов. Барельеф / 1820 / Воск на грифельной доске. Дм – 16 / Государственный Русский музей / СК-527",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "WORD PLACEMENT ONLY. Two readings of list page 7. Artist, title, date 1820 and СК-527 equal the node. Technique line is printed «Воск на грифельной доске. Дм – 16»; «Барельеф» stands at the end of the series line, not after the sizes as in the node. Plaster seen: «Бегство Наполеона за Неман. 1812 год», 1820, «Гипс. 19,5 х 19,5ммм», СК-1736. Utkin's engraving Гр.-7281 named in the citation is not in the part of this page that could be read (first 100 000 of 302 055 characters)."
+  },
+  {
+   "id": "terebenev-smotr-smolensk",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "One reading of the exhibition list (characters 95 000–195 000): Теребенев И. И. / Смотр французским войскам на обратном их походе через Смоленск / 1813 / Бумага, офорт раскрашенный. И.: 17,7 х 40,8; л.: 25,7 х 43,5; д.: 22,6 х 41 / Гр.-8797 — all equal the node. Object page (museum_url) not opened."
+  },
+  {
+   "id": "ivanov-postoy-ka",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "One reading of the exhibition list (characters 95 000–195 000): Иванов И. А. / Постой-ка, не в свои ты сани, брат, садишься! / 1813 / Бумага, офорт раскрашенный. И.: 15 х 28,8; л.: 29 х 35; д.: 19 х 29,5 / Гр.-8805 — all equal the node. Object page (museum_url) not opened."
+  },
+  {
+   "id": "terebenev-napoleon-v-russkoy-bane",
+   "status": "differs",
+   "found_text": "Теребенев И. И. / «Наполеон в Русской бане» / 1812-1813-1814 / Бумага, офорт. И.: 18,9 х 30,7. Д.:- Л.:26,9 х 35,3 / Гр.-313",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "PUNCTUATION ONLY. Two pages read: the object page at read_url (English interface) prints the line as «Paper, etching. И.: 18,9 х 30,7. Д.:- Л.:26,9 х 35,3»; the Russian exhibition list prints «Бумага, офорт. И.: 18,9 х 30,7. Д.:- Л.:26,9 х 35,3». The node has «Бумага, офорт. И.: 18,9 х 30,7; Л.: 26,9 х 35,3»: same words and numbers, but the empty «Д.:-» is dropped and the full stop turned into a semicolon. Artist, title, date 1812-1813-1814, Гр.-313 and «Пост. в 31.08.1937 из научной библиотеки Государственного Русского музея» equal the node; no annotation on the page."
+  },
+  {
+   "id": "pushkin-onegin-groza-1812",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "One reading, four lines verbatim, equal the excerpt; under stanza III of «Десятая глава». Edition line seen: Собр. соч. в 10 т., М.: ГИХЛ, 1959—1962, Том 4; page mark 193 stands between stanzas III and IV, as cited. Year placeholder date."
+  },
+  {
+   "id": "pushkin-pered-grobnitseyu",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "One reading, six lines verbatim, equal the excerpt (incl. «главой...»). Edition line seen: Собр. соч. в 10 т., М.: ГИХЛ, 1959—1962, Том 2; page mark 337 stands further down, between «Полкам, оставленным тобой!» and «Явись и дланию своей», so the quoted lines are on p. 337. Tsyavlovskaya's commentary p. 731 not on this page. Year placeholder date."
+  },
+  {
+   "id": "pushkin-polkovodets",
+   "status": "confirmed",
+   "found_text": "",
+   "citation_seen": "partly",
+   "date_ok": true,
+   "note": "One reading: lines 1–2 and the four lines from «Толпою тесною…» verbatim, equal the excerpt; eight verse lines lie between them, so […] is an honest cut. Edition line seen (Том 2); page mark 430 stands after «Тем более томим я грустию тяжелой.», so all quoted lines are on p. 430. Date and first printing were then seen in Manuylov–Modzalevsky (FEB): «написано стихотворение в один день — 7 апреля 1835 г.» on p. 140, «напечатан был Пушкиным в следующем же году в „Современнике“» on p. 148 with footnote «1836 г., т. III, стр. 192—194». Only Tsyavlovskaya's commentary p. 741 was not opened. 7 Apr + 12 = 19 Apr OK."
+  },
+  {
+   "id": "dawe-voennaya-galereya",
+   "status": "confirmed",
+   "found_text": "«25 декабря 1826 г. военная галерея была освящена в присутствии царской семьи»",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "No excerpt and no museum record at read_url: checked the facts carried in the artwork fields against the article. Consecration date quoted above stands between FEB markers «- 131 -» and «- 132 -»; assistants («среди которых следует упомянуть В. Тропинина, В. Голике и крепостного А. Полякова», as read) between «- 129 -» and «- 130 -»; «сам Доу написал около 150 портретов, а его помощники около 180» on p. 131. Header: Временник Пушкинской комиссии, [Вып.] 4/5, 1939, с. 125–164. Title of the node is a descriptive label, no inventory number; the Hermitage page (museum_url) was not opened. 25 Dec 1826 + 12 = 6 Jan 1827 OK."
+  },
+  {
+   "id": "ifz-chashka-kutuzov",
+   "status": "differs",
+   "found_text": "Императорский фарфоровый завод / Чашка с блюдцем с портретом М. И. Голенищева-Кутузова / Вторая половина 1810-х / Фарфор, роспись надглазурная, золочение, цировка;. 7,4 х 8,4 х 6,5; дм блюдца — 13,4 / Государственный Русский музей / Ф-2255/а,б",
+   "citation_seen": true,
+   "date_ok": true,
+   "note": "PUNCTUATION ONLY, one character. Two readings of the exhibition list (characters 190 000–290 000). Maker, title, date, inventory number, all words and numbers equal the node; between «цировка» and «7,4» the page prints semicolon, full stop, space («цировка;. 7,4», evidently a museum typo), the node has «цировка. 7,4» — a silent repair. Glass also seen (95 000–195 000): Императорский стеклянный завод / Стопа с портретом М. И. Голенищева-Кутузова / Середина 1810-х / СТ-478. Node date 1815 is conventional."
+  }
+ ]
+}

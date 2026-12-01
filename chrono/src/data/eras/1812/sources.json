@@ -17,14 +17,6 @@
     "note": "Копия таблиц лежит в data/research/v38/minard. Ширина ленты между точками Минара сглажена; число на экране — всегда его собственное, у последней пройденной точки."
   },
   {
-    "id": "bre-1812",
-    "sourceType": "academic_monograph",
-    "authorOrInstitution": "Большая российская энциклопедия",
-    "title": "Отечественная война 1812 (статья)",
-    "url": "https://bigenc.ru/c/otechestvennaia-voina-1812-30a318",
-    "host": "academic_edition"
-  },
-  {
     "id": "manifest-1812-12-25",
     "sourceType": "archival_doc",
     "authorOrInstitution": "Александр I",

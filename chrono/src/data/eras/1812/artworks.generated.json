@@ -1,1 +1,306 @@
-[]
+[
+ {
+  "id": "klauber-perekhod-cherez-neman",
+  "kind": "print",
+  "label": {
+   "maker": "И.-С. Клаубер",
+   "title": "Переход через Неман 12 июня 1812-го года и начало войны 1812-го, 1813-го и 1814-го года",
+   "dateLabel": "1814–1817",
+   "medium": "Гравюра резцом",
+   "collection": "Государственный Русский музей",
+   "dimensions": "изображение 50,8 × 80; лист 61,1 × 87",
+   "inventory": "Гр.-31727"
+  },
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. Гр.-31727",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "luchaninov-blagoslovenie-opolchentsa",
+  "kind": "painting",
+  "label": {
+   "maker": "И. В. Лучанинов",
+   "title": "Благословение ополченца 1812 года",
+   "dateLabel": "1810-е",
+   "medium": "Холст, масло",
+   "collection": "Государственный Русский музей",
+   "dimensions": "78 × 65",
+   "inventory": "Ж-3334"
+  },
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. Ж-3334",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "tolstoy-narodnoe-opolchenie",
+  "kind": "sculpture",
+  "label": {
+   "maker": "Ф. П. Толстой",
+   "title": "Народное ополчение 1812 г. Барельеф",
+   "dateLabel": "1816",
+   "medium": "Воск",
+   "collection": "Государственный Русский музей",
+   "dimensions": "0,12 × 0,15 (на свету)",
+   "inventory": "СК-523"
+  },
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. СК-523 (воск); гипсовый отлив — СК-1746",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "tolstoy-bitva-borodinskaya",
+  "kind": "sculpture",
+  "label": {
+   "maker": "Ф. П. Толстой",
+   "title": "Битва Бородинская, 1812 год",
+   "dateLabel": "1816",
+   "medium": "Воск на грифельной доске",
+   "collection": "Государственный Русский музей",
+   "dimensions": "диаметр 16",
+   "inventory": "СК-524"
+  },
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. СК-524 (воск); гипсовый отлив — СК-1745; гравюра Н. И. Уткина — Гр.-7276",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "terebenev-napoleon-s-satanoy",
+  "kind": "print",
+  "label": {
+   "maker": "И. И. Теребенёв",
+   "title": "Наполеон с сатаной после сожжения Москвы",
+   "dateLabel": "1813",
+   "medium": "Бумага, офорт раскрашенный",
+   "collection": "Государственный Русский музей",
+   "dimensions": "изображение 20,6 × 25,5; лист 37,2 × 29,1",
+   "inventory": "Гр.-8796"
+  },
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. Гр.-8796",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "james-ruiny-moskvy",
+  "kind": "drawing",
+  "label": {
+   "maker": "Дж.-Т. Джеймс",
+   "title": "Руины Москвы после пожара 1812 года",
+   "dateLabel": "1814",
+   "medium": "Бумага, акварель, тушь",
+   "collection": "Государственный Русский музей",
+   "dimensions": "14,5 × 20,5",
+   "inventory": "Р-18895"
+  },
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. Р-18895",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "shiflyar-starostikha-vasilisa",
+  "kind": "print",
+  "label": {
+   "maker": "С. П. Шифляр",
+   "title": "Французы голодные крысы в команде у старостихи Василисы",
+   "dateLabel": "1812",
+   "medium": "Бумага, офорт раскрашенный",
+   "collection": "Государственный Русский музей",
+   "dimensions": "изображение 18 × 26; лист 25 × 37,8; доска 23,4 × 30,6",
+   "inventory": "Гр.-6793"
+  },
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. Гр.-6793",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "terebenev-russky-stsevola",
+  "kind": "print",
+  "label": {
+   "maker": "И. И. Теребенёв",
+   "title": "Русский Сцевола",
+   "dateLabel": "1812",
+   "medium": "Бумага, офорт раскрашенный",
+   "collection": "Государственный Русский музей",
+   "dimensions": "изображение 17 × 27; лист 24,3 × 34,2; доска 20,6 × 29,8",
+   "inventory": "Гр.-8777"
+  },
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "запись предмета, инв. Гр.-8777",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "venetsianov-izgnanie-aktris",
+  "kind": "print",
+  "label": {
+   "maker": "А. Г. Венецианов",
+   "title": "Изгнание из Москвы французских актрис",
+   "dateLabel": "1813",
+   "medium": "Бумага, офорт раскрашенный",
+   "collection": "Государственный Русский музей",
+   "dimensions": "изображение 19 × 27; лист 29 × 35; доска 22,4 × 22,9",
+   "inventory": "Гр.-8761"
+  },
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. Гр.-8761",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "tolstoy-boy-pri-malom-yaroslavtse",
+  "kind": "sculpture",
+  "label": {
+   "maker": "Ф. П. Толстой",
+   "title": "Бой при Малом Ярославце",
+   "dateLabel": "1817–1819",
+   "medium": "Воск на грифельной доске",
+   "collection": "Государственный Русский музей",
+   "dimensions": "диаметр 16",
+   "inventory": "СК-698"
+  },
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. СК-698 (воск); гипсовый отлив — СК-1749",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "terebenev-napoleon-v-russkoy-bane",
+  "kind": "print",
+  "label": {
+   "maker": "И. И. Теребенёв",
+   "title": "Наполеон в Русской бане",
+   "dateLabel": "1812–1814",
+   "medium": "Бумага, офорт",
+   "collection": "Государственный Русский музей",
+   "dimensions": "изображение 18,9 × 30,7; лист 26,9 × 35,3",
+   "inventory": "Гр.-313"
+  },
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "запись предмета, инв. Гр.-313",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ivanov-postoy-ka",
+  "kind": "print",
+  "label": {
+   "maker": "И. А. Иванов",
+   "title": "Постой-ка, не в свои ты сани, брат, садишься!",
+   "dateLabel": "1813",
+   "medium": "Бумага, офорт раскрашенный",
+   "collection": "Государственный Русский музей",
+   "dimensions": "изображение 15 × 28,8; лист 29 × 35; доска 19 × 29,5",
+   "inventory": "Гр.-8805"
+  },
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. Гр.-8805",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "terebenev-smotr-smolensk",
+  "kind": "print",
+  "label": {
+   "maker": "И. И. Теребенёв",
+   "title": "Смотр французским войскам на обратном их походе через Смоленск",
+   "dateLabel": "1813",
+   "medium": "Бумага, офорт раскрашенный",
+   "collection": "Государственный Русский музей",
+   "dimensions": "изображение 17,7 × 40,8; лист 25,7 × 43,5; доска 22,6 × 41",
+   "inventory": "Гр.-8797"
+  },
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. Гр.-8797",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ifz-chashka-kutuzov",
+  "kind": "object",
+  "label": {
+   "maker": "Императорский фарфоровый завод",
+   "title": "Чашка с блюдцем с портретом М. И. Голенищева-Кутузова",
+   "dateLabel": "вторая половина 1810-х",
+   "medium": "Фарфор, роспись надглазурная, золочение, цировка",
+   "collection": "Государственный Русский музей",
+   "dimensions": "7,4 × 8,4 × 6,5; диаметр блюдца 13,4",
+   "inventory": "Ф-2255/а,б"
+  },
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. Ф-2255/а,б; хрустальная стопа — СТ-478",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "tolstoy-srazhenie-pri-berezine",
+  "kind": "sculpture",
+  "label": {
+   "maker": "Ф. П. Толстой",
+   "title": "Сражение при Березине. 1812 год",
+   "dateLabel": "1819",
+   "medium": "Воск на грифельной доске",
+   "collection": "Государственный Русский музей",
+   "dimensions": "диаметр 16",
+   "inventory": "СК-526"
+  },
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. СК-526 (воск); гипсовый отлив — СК-1735",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "tolstoy-begstvo-napoleona-za-neman",
+  "kind": "sculpture",
+  "label": {
+   "maker": "Ф. П. Толстой",
+   "title": "Бегство Наполеона за Неман, 1812 год",
+   "dateLabel": "1820",
+   "medium": "Воск на грифельной доске",
+   "collection": "Государственный Русский музей",
+   "dimensions": "диаметр 16",
+   "inventory": "СК-527"
+  },
+  "provenance": {
+   "sourceId": "rusmuseum-1812",
+   "citationDetail": "инв. СК-527 (воск); гипсовый отлив — СК-1736; гравюра Н. И. Уткина — Гр.-7281",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "dawe-voennaya-galereya",
+  "kind": "building",
+  "label": {
+   "maker": "Дж. Доу и его помощники; зал отделан Росси",
+   "title": "Военная галерея Зимнего дворца",
+   "dateLabel": "освящена 25 декабря 1826 года",
+   "medium": "Портретная галерея",
+   "collection": "Государственный Эрмитаж"
+  },
+  "provenance": {
+   "sourceId": "manuilov-modzalevsky-1939",
+   "citationDetail": "с. 129, 131–132",
+   "certainty": "S"
+  }
+ }
+]

@@ -8,13 +8,24 @@
   "timelineEnd": 0.725,
   "mood": "autumn-sleet",
   "sensorySummary": {
-    "weather": "0 °C по Минару; накануне, по Сегюру, проливной дождь.",
+    "weather": "На шкале температур Минара 24 октября — ноль градусов.",
     "smellAndSound": "",
     "colorPaletteHex": [
       "#07090D",
       "#8E98A6",
       "#D4AF37"
-    ]
+    ],
+    "weatherRecord": {
+      "tempC": {
+        "min": 0,
+        "max": 0
+      },
+      "provenance": {
+        "sourceId": "minard-1869",
+        "citationDetail": "шкала температур отступления: 24 октября, 0°",
+        "certainty": "S"
+      }
+    }
   },
   "camera": {
     "target": {
@@ -47,11 +58,22 @@
       "durationSec": 14,
       "provenance": [
         {
-          "sourceId": "bre-1812",
-          "citationDetail": "статья «Отечественная война 1812»",
-          "certainty": "U"
+          "sourceId": "bre-maloyaroslavets",
+          "citationDetail": "с. 670",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "prlib-day",
+          "citationDetail": "страница к 25 июня 1812 г.; страница к 24 октября 1812 г. (английская версия)",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "rvio-history-rf",
+          "citationDetail": "статья «История Российской империи в первой половине XIX века - основные даты к ЕГЭ»",
+          "certainty": "S"
         }
-      ]
+      ],
+      "pullQuoteNodeId": "volkonsky-diary-maloyaroslavets-news-19-oct"
     },
     {
       "timeOffset": 0.5,
@@ -82,11 +104,22 @@
       },
       "provenance": [
         {
-          "sourceId": "bre-1812",
-          "citationDetail": "статья «Отечественная война 1812»",
-          "certainty": "U"
+          "sourceId": "bre-maloyaroslavets",
+          "citationDetail": "с. 670",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "panorama-slovar-2014",
+          "citationDetail": "раздел «Хронология»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "prlib-day",
+          "citationDetail": "страница к 25 сентября 1771 г.",
+          "certainty": "S"
         }
-      ]
+      ],
+      "pullQuoteNodeId": "krylov-oboz"
     }
   ],
   "fgosMarker": {
@@ -113,8 +146,51 @@
     "provenance": [
       {
         "sourceId": "bre-1812",
-        "citationDetail": "ждёт сверки с источником из белого списка",
-        "certainty": "U"
+        "citationDetail": "статья «Отечественная война 1812»",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "bre-maloyaroslavets",
+        "citationDetail": "с. 670",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "panorama-slovar-2014",
+        "citationDetail": "раздел «Хронология»",
+        "certainty": "S"
+      }
+    ],
+    "curriculumRefs": [
+      {
+        "subject": "история",
+        "wording": "Отечественная война 1812 г.",
+        "provenance": {
+          "sourceId": "frp-history",
+          "citationDetail": "8 класс, раздел «Политика правительства Александра I»; в поурочном планировании — уроки 94–95 «Недаром помнит вся Россия…»",
+          "certainty": "V"
+        }
+      },
+      {
+        "exam": "ОГЭ",
+        "subject": "история",
+        "code": "4.2",
+        "wording": "Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в.",
+        "provenance": {
+          "sourceId": "fipi-oge-2026-history",
+          "citationDetail": "элемент содержания 4.2",
+          "certainty": "V"
+        }
+      },
+      {
+        "exam": "ЕГЭ",
+        "subject": "история",
+        "code": "4.2",
+        "wording": "Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в.",
+        "provenance": {
+          "sourceId": "fipi-ege-2026-history",
+          "citationDetail": "элемент содержания 4.2",
+          "certainty": "V"
+        }
       }
     ]
   },

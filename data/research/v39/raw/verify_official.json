@@ -1,0 +1,213 @@
+{
+  "asof": "2026-12-01",
+  "checks": [
+    {
+      "id": "barclay-order-troops-june-1812",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": "partly",
+      "date_ok": true,
+      "note": "Two readings of the booksite.ru PDF (text layer, chars 100000-200000): asked for doc. No. 25 beginning «Воины» and then for consecutive short pieces from «Ежели, сверх ожидания» and the sentence «Да останутся». Page shows «Воины!.. Ежели, сверх ожидания, найдутся среди вас немощные духом храбрости, если они не ободрятся ... то укажите сих несчастных, без боя уже побежденных, и они будут изгнаны из рядов ваших.» and «Да останутся в них одни надеющиеся на мужество свое...» — equal to the excerpt; the omitted middle (about Charles XII, Frederick, Italy, the Alps) is correctly marked […]. Heading «Из приказа военного министра Барклая-де-Толли русским войскам», date line «Июнь 1812 г.» seen. Source note «Столетие военного министерства (1802—1902 гг.), т. III, отд. IV, стр. 139» seen. Doc. number seen; the folios 63/65 not confirmed (the fetch saw only «65» in the following doc. No. 26)."
+    },
+    {
+      "id": "bagration-report-mir-1812-06-28",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": "partly",
+      "date_ok": true,
+      "note": "One reading (booksite.ru PDF, chars 100000-200000), asked for the sentence beginning «27-го числа» in short consecutive pieces. Page: «27-го числа в ночи, чрез адъютанта моего князя Меньшикова, бывшего в сем деле, получил донесение генерала от кавалерии Платова, что бригада польских улан, состоящая из трех полков под командою генерала Турно, вышедшая т рассвете 27-го числа из Мира, после нескольких часов весьма упорного сопротивления, быв совершенно разбита, обращена в бегство.» — excerpt equal, the omitted clause with the OCR fault correctly marked […]. Date line «28 июня [10 июля] 1812 г.» seen. Archive note seen as «<J>. ВУА, д. 3506, л. б.» (OCR of «Ф. ВУА, д. 3506, л. 6»). Doc. No. 26 seen; page 65 only as a folio near the doc, not tied exactly."
+    },
+    {
+      "id": "manifest-1812-07-06-militia",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": true,
+      "date_ok": true,
+      "note": "Two readings of the 1812panorama.ru PDF (Aleksandrov & Kosterev, «Отечественная война 1812 года в Подмосковье. Словарь—справочник», Москва, 2014; no publisher named in the visible part). Asked for the sentence on the 6 July manifesto containing «единодушным и общим», then whether the closing quote falls after «восстанием» or «покушений». Page 10, article «Московское ополчение»: «согласно манифесту императора Александра I от 6 июля 1812 г. с целью «единодушным и общим восстанием содействовать противу всех вражеских замыслов и покушений»» — quote closes after «покушений»; excerpt equal. Page 10 confirmed (marker «10» before the article, «11» later). Quoted second-hand from a reference book, not from ПСЗ — flag S is right."
+    },
+    {
+      "id": "manifest-1812-07-18-militia-districts",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": true,
+      "date_ok": true,
+      "note": "Two readings of the 1812panorama.ru PDF, p. 10. Page: «В манифесте Александра I от 18 июля подчёркивалось, что «каждый из воинов по изгнании неприятеля из земли нашей возвратится с честию и славою в первобытное своё состояние и к прежним своим обязанностям».» — excerpt equal (ё as printed). Date «от 18 июля» (year from context). Second-hand quotation from a reference book; flag S is right."
+    },
+    {
+      "id": "barclay-report-smolensk-1812-08-09",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": "partly",
+      "date_ok": true,
+      "note": "One reading (booksite.ru PDF, chars 100000-200000), asked for the whole sentences beginning «Обстоятельства сего дела» and containing «положили мы оба». Page: «Обстоятельства сего дела вашему величеству конечно уже известны из донесений главнокомандующего 2-ю армиею и служат новым доказательством непоколебимой храбрости войск ваших.» and «Взяв сие в рассуждение, положили мы оба с князем Багратионом, чтобы 1-й армии занять Смоленск и оставаться на правом берегу Днепра, прикрывая марш 2-й армии к Дорогобужу.» Excerpt equal; it cuts at «положили» after […] (lower case at the cut, fine). Date line «9 [21] августа 1812 г.» seen. Archive note read as «Ф. ВУА, д. 3502, л. 136 об.—137, 138—138 об.» — i.e. two ranges, while citation_detail gives a single range «л. 136 об.—138 об.»; minor. Folios 75/77 not seen."
+    },
+    {
+      "id": "kutuzov-report-borodino",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": "partly",
+      "date_ok": "partly",
+      "note": "One reading (booksite.ru PDF, chars 100000-200000), asked for the heading, date line, the sentence beginning «Сражение было общее» and the passage from «батареи переходили». Page: «Сражение было общее и продолжалось до самой ночи; потеря с обеих сторон велика.» and «батареи переходили из рук в руки, и кончилось тем, что неприятель нигде не выиграл ни на шаг земли с превосходными своими силами» — excerpt equal; its «[что]» is an editorial restoration of OCR «чго» (the fetch model returned «что»), which is acceptable as marked. Heading «Из донесения главнокомандующего всеми русскими армиями фельдмаршала Кутузова Александру I о сражении при Бородине» and archive note «Ф. ВУА, д. 3470, л. 1655—1657» seen. DATE: the page prints only «Сентябрь 1812 г.», not 27 августа; the day comes from an external catalogue record (as the researcher's note says), so date_ok is partly. Page 78 not seen."
+    },
+    {
+      "id": "kutuzov-order-1812-09-03",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": "partly",
+      "date_ok": true,
+      "note": "One reading (booksite.ru PDF, chars 200000-300000), asked for the whole sentence mentioning «поручик Лазовский» in short pieces. Page: «...Казанского драгунского полка поручик Лазовский, будучи послан с командою, состоящею из 60 человек из отряда генерал-майора Винценгероде, встречен был двумя неприятельскими эскадронами, коих разбил и взял в плен 53 человека.» — equal to the excerpt. Heading «№ 45 Из приказа главнокомандующего армиями фельдмаршала Кутузова», date «3 [15] сентября 1312 г.» (OCR for 1812), archive note «Ф. ВУА, д. 3524, л. 14» seen. Folio «89» printed before No. 45 and «90» after No. 46, consistent with p. 90 but not tied exactly."
+    },
+    {
+      "id": "kutuzov-report-moscow-1812-09-04",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": true,
+      "date_ok": true,
+      "note": "Two readings of the borodino.ru PDF (Bezotosny, «Совет в Филях»), p. 144 (running head «144 В.М. Безотосный»). Lead-in: «Вот как сам Кутузов, находясь в деревне Жилино, 4 сентября очень кратко описал императору сам Военный совет в Филях:». Quote: «В таком крайне сумнительном положении, по совещании с первенствующими нашими генералами, из которых некоторые были противного мнения, должен был я решиться попустить неприятеля взойти в Москву… Осмеливаюсь всеподданнейше донести вам, всемилостивейший государь, что вступление неприятеля в Москву не есть еще покорение России. Напротив…» — excerpt words equal. CORRECTION to the researcher's note: the two pieces are NOT separated by the author's words; they stand inside one quotation, joined by the article's own ellipsis «…», which the excerpt renders as […] (acceptable). Footnote 22 stands after the next sentence of the paragraph and reads as in citation_detail («…Щукиным. Ч. I. М., 1897. С. 95; М.И. Кутузов. Сб. документов. Т. VI. Ч. 1. С. 233–234.»); footnote 21 reads «М.И. Кутузов. Т. IV. Ч. I. C. 221, 234.» Still a quotation from a modern article, not from the documentary edition — flag S is right."
+    },
+    {
+      "id": "rostopchin-appeal-peasants-1812-09",
+      "status": "differs",
+      "found_text": "Враг рода человеческого, наказание Божие за грехи наши, дьявольское наваждение, злой Француз, взошел в Москву, предал ее мечу, пламени. Ограбил храмы Божий, осквернил алтари непотребством, сосуды пьянством, посмешищем. Истребим гадину заморскую и предадим тела их волкам, вороньям.",
+      "citation_seen": true,
+      "date_ok": "partly",
+      "note": "Three readings of the 1812panorama.ru PDF (pp. 5–6). All words agree with the excerpt, including «храмы Божий» as printed. The ONLY difference: the excerpt puts […] between «посмешищем.» and «Истребим», but the third reading, which asked exactly what stands between them, says nothing does — in this reference book the sentences are consecutive (the second reading also returned them as consecutive). So the omission mark should be removed (or the excerpt checked against a printed edition of the afisha, where the text between may differ). The quote continues «Куда ни придут, тут и вали их живых и мертвых в могилу глубокую»; page marker «6» stands before «дьявольское наваждение», so pp. 5–6 is right. Date: the book only says «после оставления Москвы»; the month September is an inference, hence partly."
+    },
+    {
+      "id": "kutuzov-order-1812-09-20",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": "partly",
+      "date_ok": true,
+      "note": "One reading (booksite.ru PDF, chars 200000-300000), asked for the whole sentence mentioning «полковник Ефремов» in short pieces. Page: «...Войска Донского г. полковник Ефремов, быв отряжен от армии на Серпуховскую дорогу с полками: Донским Андреанова 2, Симферопольским, Конно-татарским и с 1-м Башкирским, 14-го числа сентября при селении Вышневском, встретив неприятеля, нанес ему сильное поражение, при коем взято в плен 500 человек.» — equal to the excerpt. Heading «№ 47 Из приказа ...», date «20 сентября [2 октября] 1812 г.», archive note and signature «Ф. ВУА, д. 3524, л. 30 об. — 31. Кутузов» seen. Folios «90» (after No. 46) and «91» (inside No. 48) bracket it; p. 91 plausible, not tied exactly."
+    },
+    {
+      "id": "vlastov-report-zhartsy-1812-09-21",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": "partly",
+      "date_ok": true,
+      "note": "One reading (booksite.ru PDF, chars 200000-300000), asked for the full passage from «жители той деревни» to «пошел мимо оной», nothing skipped. Page: «жители той деревни, русские мужики, узнав о приближении неприятеля, просили находившегося у них на залоге казака, чтоб he [OCR for он] ими командовал, который за то охотно взялся. Тогда мужики, тотчас взяв свои ружья, бросились в лес, и как скоро неприятель приблизился, то казак, распоряжаясь ими, кричал: егеря направо, казаки налево, а мужики тотчас встретили его из леса ружейным огнем, отчего неприятель оставил покушение свое занять ту деревню и пошел мимо оной.» Excerpt equal, all omissions marked […]. Heading «Рапорт генерала Властова генералу Витгенштейну об отваге крестьян деревни Жарцы», date «21 сентября [3 октября] 1812 г.», «Ф. ВУА, д. 3514, л. 319. Властов.» seen. Folios 91 and 92 between docs 48 and 50; p. 92 plausible."
+    },
+    {
+      "id": "journal-hq-1812-09-24-borovsk-peasants",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": "partly",
+      "date_ok": true,
+      "note": "One reading (booksite.ru PDF, chars 200000-300000), asked for the two sentences beginning «Он доносит, что в Боровском», every word. Page: «Он доносит, что в Боровском уезде жители вооружены, и при появлении неприятеля соседние селения собираются в назначенное место. Между прочим в селе Каменском примечено^ им до 1 ООО человек вооруженных крестьян конных и пеших, коими 23-го числа прогнаны неприятельские фуражиры, причем убит 1 офицер и 6 рядовых.» — equal to the excerpt (OCR «^» and «ООО» for «000» only). Heading «Из журнала военных действий главной квартиры фельдмаршала Кутузова за 1812 г.», date «24 сентября [6 октября].», archive note «Ф. ВУА, д. 3484, л. 8 об.—9 об., 11 об.—12.» seen. Folios 92 and 93 printed between docs 49 and 51, consistent with «между с. 92 и 94»."
+    },
+    {
+      "id": "journal-hq-1812-09-24-moscow-outposts",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": "partly",
+      "date_ok": true,
+      "note": "One reading (same fetch as the Borovsk item, doc. No. 50), asked for the full sentence beginning «Генерал-адъютант Винценгероде». Page: «Генерал-адъютант Винценгероде из деревни Давыдовки от 17 сентября рапортует, что неприятель, делав движение по Владимирской дороге и обратно, пошел к Москве и что неприятельские аванпосты по всем дорогам от оной столицы не удаляются.» — equal to the excerpt. Same heading, date «24 сентября [6 октября].» and archive note as above; folios 92-93 nearby."
+    },
+    {
+      "id": "journal-hq-1812-09-29-figner",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": "partly",
+      "date_ok": true,
+      "note": "One reading (booksite.ru PDF, chars 200000-300000), asked for the two sentences beginning «Артиллерии капитан Фигнер». Page: «Артиллерии капитан Фигнер находится между большою неприятельскою армиею и его авангардом и старается в столь выгодном для него положении узнавать о силе, движениях и намерениях неприятеля. В течение двух дней доставлено им пленных до 200 рядовых и 4 офицера.» — equal. Heading «№ 52 Из журнала военных действий главной квартиры фельдмаршала Кутузова за 1812 г.», date «29 сентября [11 октября].», archive note «Ф. ВУА, д. 3484, л. 12—13, 13 об., 15—16, 17.» seen. Folios 94-98 printed between docs 51 and 56; p. 95 not tied exactly."
+    },
+    {
+      "id": "journal-hq-1812-10-08-peasants-hunted",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": "partly",
+      "date_ok": true,
+      "note": "One reading (same fetch), asked for the whole sentence beginning «От чрезвычайного голода». Page: «О т чрезвычайного голода неприятель, рассеясь большими партиями, ищет скрывающихся по лесам крестьян и, отнимая сначала их имущества, лишает их потом и жизни.» — equal (OCR space in «О т» only). Heading «№ 53 Из журнала военных действий ...», date «8 [20] октября.», archive note «Ф. ВУА, д. 3484, л. 18—18 об.» seen. Folios 94-98 nearby; p. 97 not tied exactly."
+    },
+    {
+      "id": "kutuzov-wittgenstein-tarutino-1812-10-08",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": "partly",
+      "date_ok": true,
+      "note": "One reading (same fetch), asked for the whole sentence containing «из позиции при Тарутине». Page: «Открыв партизанами нашими, что корпус армии под командою короля неаполитанского, тысяч в 50, от прочих неприятельских войск был в таком расположении в позиции при речке Чернишне, что можно было сделать на оный удобное нападение, 5-го числа октября в 7 часов пополудни армия наша из позиции при Тарутине разными колоннами выступила чрез реку Нару, и в полночь колонны правого фланга, достигши назначенных пунктов, на рассвете в 6 часов, соединенно с колоннами левого фланга атаковали неприятеля, который в течение четырех часов времени был разбит и преследуем более 28 верст за село Вороново.» Excerpt equal from «армия наша», the omitted opening marked […]. Heading «№ 55 Сообщение фельдмаршала Кутузова генералу Витгенштейну о сражении при Тарутине», date «8 [20] октября 1812 г.», «Ф. ВУА, д. 3514, л. 368. Кутузов.» seen. Folios 94-98 nearby; p. 98 not tied exactly."
+    },
+    {
+      "id": "newspaper-ruza-peasants-1812-10-11",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": true,
+      "date_ok": "partly",
+      "note": "Two readings of the 1812panorama.ru PDF, p. 6. Page: «крестьяне, вооружаясь и заведя в каждом селении для сбору колокола, поспешно собирались при появлении неприятельских отрядов до нескольких тысяч человек и с таким единодушием и мужеством нападали на неприятельские партии, что из оных истреблено ими более тысячи человек, не считая взятых при их помощи казаками в плен. Минувшего же октября 11-го числа, собравшись до 1500 человек, помогли они казакам и совсем выгнать неприятеля из Рузы» — excerpt equal, the middle correctly marked […]. Introduced as from «Северной почты» и «Русского вестника»; no issue number or publication date on the page, so 11 October is the event date only (date_ok partly, as the researcher notes)."
+    },
+    {
+      "id": "konovnitsyn-wittgenstein-maloyaroslavets-1812-10-16",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": "partly",
+      "date_ok": true,
+      "note": "One reading (booksite.ru PDF, chars 200000-300000), asked for the sentence containing «большая армия наша» and the following one beginning «Быстрое прибытие». Page: «11-го числа сего месяца большая армия наша со старой Калужской дороги из- лагеря близ Тарутина перешла на новую, к городу Малоярославцу, по причине, что неприятель следовал по направлению чрез Боровск к Калуге. Быстрое прибытие наших сил к Малоярославцу остановило его стремление, он был 12-го числа поражен у сего города и претерпел значущий урон в людях.» — excerpt equal (opening «11-го числа сего месяца» omitted and marked […]; «из-» is an OCR hyphen). Heading «Сообщение генерала Коновницына генералу Витгенштейну о сражении при Малоярославце», date «16 [28] октября 1812 г.», «Ф. ВУА, д. 3514, л. 453. Коновницын.» seen. Folios 99-103 between docs 57 and 62; p. 100 not tied exactly."
+    },
+    {
+      "id": "journal-hq-1812-10-29-lyakhovo",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": "partly",
+      "date_ok": true,
+      "note": "One reading (booksite.ru PDF, chars 200000-300000), asked for the whole sentences containing «присоединился к партизанам» and beginning «Отряды партизанов». Page: «Он же 28-го числа, узнав, что неприятель в числе 2 ООО занимал Смоленскую дорогу, идущую от Ельни, будучи разделен на три части в с. Язвине, Ляхове и Долгомостье, немедленно присоединился к партизанам: гвардии капитану Сеславину, артиллерии капитану Фигнеру и подполковнику Давыдову, которые находились уже в с. Дубасищах, решился атаковать неприятеля ... ретировался в деревню Ляхово. Отряды партизанов мгновенно окружили оную и по некоторому сопротивлению принудили неприятеля положить ружье, между тем как граф Орлов-Денисов ...» — excerpt equal, omissions marked […]; «оную» does refer to «деревню Ляхово». Heading «Из журнала военных действий ...», date «29 октября [10 ноября].», archive note «Ф. ВУА, д. 3484, л. 36 об.— 37, 87 об.» seen. Folios 103-105 nearby; p. 104 not tied exactly."
+    },
+    {
+      "id": "kutuzov-order-1812-10-29",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": "partly",
+      "date_ok": true,
+      "note": "One reading (same fetch), asked for the whole sentence beginning «После таковых чрезвычайных успехов» and the sentences from «Настают зима». Page: «После таковых чрезвычайных успехов, одерживаемых нами ежедневно и повсюду над неприятелем, остается только быстро его преследовать, и тогда может быть земля русская, которую 1мечтал он поработить, усеется костьми его.» and «Настают зима, вьюги и морозы; вам ли бояться их, дети севера. Ж елезная грудь ваша не страшится ни суровости погод, ни злости вра­гов.» — excerpt equal; omissions marked […]; the two OCR traces («1мечтал», «Ж елезная») are the same ones the researcher removed. Heading «Приказ главнокомандующего армиями фельдмаршала Кутузова», date «29 октября [10 ноября] 1812 г.», «Ф. ВУА, д. 3524, л. 61—61 об. Кутузов.» seen. Folios 99-103 before doc. 62 and 103-105 after; pp. 103-104 plausible, not tied exactly."
+    },
+    {
+      "id": "kutuzov-wittgenstein-1812-11-02",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": "partly",
+      "date_ok": true,
+      "note": "One reading (same fetch), asked for the first two sentences beginning «Успехи нашего оружия». Page: «Успехи нашего оружия доставляют нам ежедневно важные выгоды и значительные победы. Неприятель столь сильно преследуем главною армиею, что оставляет всю дорогу, где проходит, усыпанную усталыми, изнемогающими от голода и стужи.» — equal. Heading «Письмо фельдмаршала Кутузова генералу Витгенштейну о преследовании армии Наполеона», date «2 [14] ноября 1812 г.», archive note «Ф. ВУА, д. 3514, л. 485—485 об.» seen. Folios 103-105 nearby; p. 105 not tied exactly."
+    },
+    {
+      "id": "miloradovich-report-krasny-1812-11-07",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": "partly",
+      "date_ok": true,
+      "note": "One reading (booksite.ru PDF, chars 200000-300000), asked for the first sentence (beginning «3-го числа») and the whole sentence beginning «На левом фланге». Page: «3-го числа сего месяца атаковал я с вверенным мне авангардом неприятеля, состоящего из молодой гвардии и ча-стию корпуса маршала Давуста, идущего по большой дороге у деревни Ржавки.» and «На левом фланге, под командою генерал-лейтенанта Раевского, 1-й кавалерийский корпус неоднократно перерезывал дорогу неприятелю.» — equal to the excerpt (line-break hyphen only). Heading «Рапорт генерала Милорадовича фельдмаршалу Кутузову о боях под Красным», date «7 [/9] ноября 1812 г.» (OCR for 7 [19]), «Ф. ВУА, д. 3510, л. 243—244. Милорадович.» seen. Folios 105-111 printed between docs 63 and 69; p. 106 not tied exactly."
+    },
+    {
+      "id": "seslavin-report-borisov-1812-11-16",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": "partly",
+      "date_ok": true,
+      "note": "One reading (same fetch as Miloradovich), asked for the first three sentences. Page: «Приказание вашего сиятельства я исполнил. После невероятных усилий со стороны неприятеля я город Борисов занял и открыл сообщение с армиею адмирала Чичагова. Последствием сего дела было взятие более 3 000 пленных *.» — equal (the excerpt leaves out the footnote sign, as the researcher says). Heading «Рапорт Сеславина генералу Витгенштейну о занятии города Борисова», date «16 [28] ноября 1812 г.», «Ф. ВУА, д. 3488, л. 233. Сеславин.» seen. Folios 109-111 printed before doc. 69; p. 111 plausible, not tied exactly."
+    },
+    {
+      "id": "berg-report-berezina-1812-11-19",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": true,
+      "date_ok": true,
+      "note": "One reading (booksite.ru PDF, chars 200000-300000), asked for the whole sentence containing «батарею из 12-ти орудий» and the sentence beginning «Неприятель покусился». Page: «Генерал-майор Властов с полками авангарда ... почему я тот же час отрядил к нему 24-й егерский полк на правый фланг и, соединясь с авангардом, поставил батарею из 12-ти орудий батарейной роты № 5 на выгодном месте, действующей против неприятельской батареи, защищавшей дорогу, ведущую к переправе, которая весьма большое сделала замешательство в его обозе, действуя по нем.» and «Неприятель покусился атаковать вторично наш правый фланг, но и сия атака была для него неудачна.» — excerpt equal, omissions marked […]. Heading «Из рапорта генерала Берга генералу Витгенштейну о боях на реке Березине», date «19 ноября [1 декабря] 1812 г.», «Ф. ВУА, д. 3514, л. 557—558. Берг.» seen. Folio «111» just before the doc and «112» after its footnote (folios in this text layer stand at page foot), so p. 112 agrees."
+    },
+    {
+      "id": "kutuzov-order-1812-12-21",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": "partly",
+      "date_ok": true,
+      "note": "One reading (booksite.ru PDF, chars 200000-300000), asked for the first four sentences and the sentences from «Пройдем границы». Page: «Храбрые и победоносные войска. Наконец вы на границах империи. Каждый из вас есть спаситель отечества. Россия приветствует вас сим именем.» and «Пройдем границы и потщимся довершить поражение неприятеля на собственных полях его. Но не последуем примеру врагов наших в их буйстве и неистовствах, унижающих солдата.» — equal to the excerpt. Heading «Из приказа главнокомандующего всеми русскими армиями генерал-фельдмаршала Кутузова», date «21 декабря 1812 г. [2 января 1813 г.]», source note «Исторические записки о жизни и военных подвигах генерал-фельдмаршала светлейшего князя Голенищева-Кутузова-Смоленского, Спб. 1813, стр. 272—273» seen. Folio «8* 115» printed just before the doc, so it starts on p. 116; p. 117 not seen."
+    },
+    {
+      "id": "manifest-1812-12-25",
+      "status": "confirmed",
+      "found_text": "",
+      "citation_seen": true,
+      "date_ok": true,
+      "note": "One reading of doc.histrf.ru, asked for the whole sentence containing «объявляем Мы любезным». Page: «Ныне с сердечною радостью и горячею к Богу благодарностью объявляем Мы любезным Нашим верноподданным, что событие превзошло даже и самую надежду Нашу, и что объявленное Нами, при открытии войны сей, свыше меры исполнилось: уже нет ни единого врага на лице земли Нашей; или лучше сказать, все они здесь остались, но как? Мертвые, раненые и пленные.» — excerpt equal, opening words marked […]. Title «Манифест «О принесении Господу Богу благодарения за освобождение России от нашествия неприятельского»», date «25.12.1812», archive reference «Ф.1329. Оп.1. Д.355. Л.172-176об.» seen (the fetch did not echo the archive name РГИА)."
+    }
+  ]
+}

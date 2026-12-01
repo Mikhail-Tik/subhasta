@@ -950,3 +950,46 @@ request, no page error; the frame time is printed but only true on a real device
 Checked end to end on a copy with a throwaway password: a wrong password is refused, the right one opens the atlas, and the remembered
 key opens the film without a second prompt.
 
+
+## 31. v39: ChronoGlobe, Phase 2 — the cartridge, the dual scroll and the synchrony grid (30 November – 1 December 2026)
+
+The owner's blueprint v3.0, steps 1–2. `chrono/AUDIT.md` (in Russian) is the audit: what of Phase 1 was engine and what was content,
+the five gaps against the blueprint and how each was closed, where we depart from it (no React, no network duels or audio yet; how
+to read the 85 % rule with an open drawer) and the map of the next phases.
+
+**The cartridge.** Schema 2.0 (`SynchronyCartridge`, `chrono/src/types/chronoglobe.ts`): a library of typed sources (`sources`, eight
+kinds: the blueprint's five plus a literary work, a state standard and a map dataset), a `Provenance {sourceId, citationDetail,
+certainty}` on every scene, line, strength point, weather record, grid node and artwork, unfolded by `ix.provenance()` into the
+blueprint's four fields; `regions` (where each stands in each chapter, the chapters it is active in); `synchrony` — nodes of time ×
+region × lens with a kind (official, witness, reflection, context), a form, a headline, a commentary, a verbatim excerpt with its
+edition and page (a foreign one with the editors' translation); `artworks` as museum records. The engine names no era: the counter's
+label, the winter colour of a retreat, the calendar and the notes on the map come from the cartridge; `chrono/src/data/eras/index.ts`
+lists the cartridges, and a test plays a tiny cartridge of another era through the release check. `tools/migrate_era_v2.py` is the
+one-off migration of the 1.0 package.
+
+**The check.** `checkEra(pkg, {release})` (`core/validate.ts`): zero Wikipedia (`core/whitelist.ts`: a banned host or a wiki named in a
+title is an error in any build; a host on neither list is a warning in a draft and an error in a release; every trusted host is
+signed with who stands behind it); the kind of evidence must fit the kind of source; the rule of three per active region and chapter
+(a document, a witness, a reflection — a gap is a warning in a draft, an error in a release); a date is a span (a year or a month
+counts whole); `later` marks a text written after the events, and the card says so («записано позже», or «позже: 1836 г.»).
+
+**The grid of 1812 (v39).** Researchers' finds (`data/research/v39/raw/sources_*.json`: the words, the edition, the page read) → an
+independent second reading of every item on the same page (`raw/verify_*.json`) → the editor's decisions
+(`data/research/v39/editorial/part*.py`, built into `editorial_1812.json`: one library record an edition, the lens, the form, a
+headline of at most 70 characters and a commentary of at most 260, the editors' translation, what is left out and why; a cut may
+shorten a find, never reword it — `tools/curate_synchrony_1812.py` checks the cut against both readings) → `synchrony_1812.json` →
+`tools/gen_synchrony_1812.py` → the cartridge, with the coverage table printed. Only what the second reading confirmed goes in: 96 of
+101 finds (one stanza could not be read a second time; four left out by the editor). The captions of the film were checked against
+authorities (`raw/claims_checked.json`, applied by `tools/apply_claims_1812.py`): the hour of Borodino is «about six», not 5:30; the
+manifesto of 25 December was given at Vilna; the village is Studyanka; unsourced weather lines were removed (only Minard's
+temperatures remain). The curriculum research (`raw/curriculum*.json`): the federal programme, the ИКС and FIPI's codifiers; the
+textbook's table of contents could not be read from an official copy, so `textbookRefs` stay `verified: false`.
+
+**The two scrolls.** Track A: `core/scroll.ts` maps the scroll to `t` (a scene's hold takes 16 % of its scroll; a stroke that stops
+rests on the nearer scene, forward after a fifth of the way), `ui/scroll.ts` reads the wheel (360 px a scene; ctrl + wheel zooms) and
+a vertical swipe on the globe (a horizontal one turns it); `Clock.glideTo` carries the film to the resting scene. Track B:
+`ui/inspector.ts` — «В это же время», a panel on the right of a wide screen and a sheet on a phone, lens tabs with counts, region
+chips, cards in date order with the parchment excerpt, the unfolded citation and its V/S mark, «На глобусе» to look at the place;
+the exam tab shows the chapter's dates, terms, programme lines and FIPI codes. Region pins on the globe (`globe/pins.ts`) open the
+inspector at that region; pins that would overlap are stacked. A scene may name a pull quote (`pullQuoteNodeId`, at most 170
+characters): its words come up one by one through the first half of the hold, verse keeps its lines, a touch opens its card.

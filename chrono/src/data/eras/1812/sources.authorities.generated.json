@@ -1,0 +1,141 @@
+[
+ {
+  "id": "bre-1812",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Большая российская энциклопедия",
+  "title": "Отечественная война 1812 (статья портала БРЭ)",
+  "url": "https://bigenc.ru/c/otechestvennaia-voina-1812-30a318",
+  "host": "academic_edition"
+ },
+ {
+  "id": "bre-borodino",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Большая российская энциклопедия",
+  "title": "Бородинское сражение 1812 (статья портала БРЭ)",
+  "url": "https://bigenc.ru/c/borodinskoe-srazhenie-1812-f96ce2",
+  "host": "academic_edition"
+ },
+ {
+  "id": "bre-maloyaroslavets",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Д. В. Гордиенко; Большая российская энциклопедия",
+  "title": "Малоярославецкое сражение 1812 // Большая российская энциклопедия. Т. 18. М., 2011",
+  "year": 2011,
+  "url": "https://old.bigenc.ru/military_science/text/2169946",
+  "host": "academic_edition"
+ },
+ {
+  "id": "panorama-slovar-2014",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Н. В. Александров, Н. А. Костерев; издание на сайте Музея-панорамы «Бородинская битва»",
+  "title": "Отечественная война 1812 года в Подмосковье. Словарь-справочник. М., 2014",
+  "year": 2014,
+  "url": "https://1812panorama.ru/lemus/1812_12.pdf",
+  "host": "museum"
+ },
+ {
+  "id": "panorama-1812-map",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Музей-панорама «Бородинская битва» (Москва)",
+  "title": "1812 год на карте Российской Империи: виртуальная выставка музея",
+  "year": 2011,
+  "host": "museum",
+  "note": "Разделы выставки — отдельные страницы сайта музея (1812panorama.ru/virtual); какой раздел прочитан, сказано в каждой ссылке."
+ },
+ {
+  "id": "borodino-museum",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Государственный Бородинский военно-исторический музей-заповедник",
+  "title": "Статьи и доклады сотрудников музея на его сайте",
+  "host": "museum",
+  "note": "Публикации лежат на сайте музея-заповедника (borodino.ru) без выходных данных; автор и название прочитанной — в каждой ссылке."
+ },
+ {
+  "id": "prlib-day",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Президентская библиотека имени Б. Н. Ельцина",
+  "title": "«День в истории»: справочные страницы библиотеки о событиях 1812 года",
+  "host": "library",
+  "note": "Каждая страница посвящена одному дню (prlib.ru/history); какая прочитана, сказано в каждой ссылке."
+ },
+ {
+  "id": "prlib-exhibitions",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Президентская библиотека имени Б. Н. Ельцина",
+  "title": "Электронные выставки из фондов библиотеки: «210 лет со дня Бородинской битвы»; «Кутузов М. И.: к 275-летию со дня рождения»",
+  "host": "library"
+ },
+ {
+  "id": "concept-2020",
+  "sourceType": "state_standard",
+  "authorOrInstitution": "Министерство просвещения Российской Федерации",
+  "title": "Концепция преподавания учебного курса «История России» с Историко-культурным стандартом (редакция 2020 г.)",
+  "year": 2020,
+  "url": "https://historyrussia.org/images/pdf/Concepts-2020.pdf",
+  "host": "official_site",
+  "note": "Прочитана в копии на сайте Российского исторического общества."
+ },
+ {
+  "id": "rvio-history-rf",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Российское военно-историческое общество",
+  "title": "Портал «История.РФ»: статьи о войне 1812 года",
+  "host": "official_site",
+  "note": "Статьи портала (history.ru) без подписи автора; какая прочитана, сказано в каждой ссылке."
+ },
+ {
+  "id": "fondation-napoleon",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Napoleon’s Russian Campaign: The Retreat (хронология на сайте фонда, 2015)",
+  "year": 2015,
+  "url": "https://www.napoleon.org/en/history-of-the-two-empires/timelines/napoleons-russian-campaign-the-retreat/",
+  "host": "official_site"
+ },
+ {
+  "id": "frp-history",
+  "sourceType": "state_standard",
+  "authorOrInstitution": "Министерство просвещения Российской Федерации",
+  "title": "Федеральная рабочая программа основного общего образования. История (для 5–9 классов образовательных организаций). М., 2025",
+  "year": 2025,
+  "url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_istoriya_5-9.pdf",
+  "host": "official_site",
+  "note": "Портал «Единое содержание общего образования», редакция 2025 г."
+ },
+ {
+  "id": "fipi-oge-2026-history",
+  "sourceType": "fipi_codifier",
+  "authorOrInstitution": "ФИПИ",
+  "title": "Навигатор самостоятельной подготовки к ОГЭ-2026. История. Раздел «История России XIX в.»",
+  "year": 2026,
+  "url": "https://doc.fipi.ru/navigator-podgotovki/navigator-oge/is-9_4__istorija_19_v.pdf",
+  "host": "official_site"
+ },
+ {
+  "id": "fipi-ege-2026-history",
+  "sourceType": "fipi_codifier",
+  "authorOrInstitution": "ФИПИ",
+  "title": "Навигатор самостоятельной подготовки к ЕГЭ-2026. История. Раздел «История России до 1914 г.»",
+  "year": 2026,
+  "url": "https://doc.fipi.ru/navigator-podgotovki/navigator-ege/2026/is-4-istorija-rossii-do-1914.pdf",
+  "host": "official_site"
+ },
+ {
+  "id": "iks-2014",
+  "sourceType": "state_standard",
+  "authorOrInstitution": "Российское историческое общество",
+  "title": "Историко-культурный стандарт // Концепция нового учебно-методического комплекса по отечественной истории (2014)",
+  "year": 2014,
+  "url": "https://historyrussia.org/images/documents/konsepsiyafinal.pdf",
+  "host": "official_site",
+  "note": "Перечни лиц и дат есть только в редакции 2014 г.; даты в ней — по старому стилю."
+ },
+ {
+  "id": "fipi-uk-literature",
+  "sourceType": "fipi_codifier",
+  "authorOrInstitution": "ФИПИ",
+  "title": "Универсальный кодификатор для процедур оценки качества образования. Литература, 5–9 классы",
+  "url": "https://doc.fipi.ru/metodicheskaya-kopilka/univers-kodifikatory-oko/osnovnoye-obshcheye-obrazovaniye/literatura_5-9_un_kodifikator.pdf",
+  "host": "official_site"
+ }
+]

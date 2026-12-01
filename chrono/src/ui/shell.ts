@@ -149,18 +149,25 @@ export class Shell {
   private setQuote(node: SynchronyNode | null): void {
     this.quoteNode = node?.excerpt ? node : null;
     this.quote.hidden = !this.quoteNode;
+    /* the hint stands where the scene's words come: it gives way to them */
+    this.hint.classList.toggle('cg-yield', !!this.quoteNode);
     this.words = []; this.shownWords = -1;
     if (!this.quoteNode) return;
     const x = this.quoteNode.excerpt!, d = this.quoteNode.date;
     this.quoteText.replaceChildren();
     this.quoteText.lang = x.translation ? 'ru' : x.lang;
-    for (const word of (x.translation?.text ?? x.text).split(/\s+/).filter(Boolean)) {
-      const span = document.createElement('span');
-      span.textContent = word;
-      this.words.push(span);
-      this.quoteText.append(span, ' ');
-    }
-    const when = d.precision === 'day' || d.precision === 'hour' ? formatDual(d.start, d.end, ' г.', this.ix.dual) : formatMonths(d.start, d.end, ' г.', this.ix.dual);
+    /* verse keeps its lines */
+    (x.translation?.text ?? x.text).split('\n').forEach((line, i) => {
+      if (i) this.quoteText.append(document.createElement('br'));
+      for (const word of line.split(/\s+/).filter(Boolean)) {
+        const span = document.createElement('span');
+        span.textContent = word;
+        this.words.push(span);
+        this.quoteText.append(span, ' ');
+      }
+    });
+    const when = d.precision === 'year' ? `${d.start.slice(0, 4)} г.`
+      : d.precision === 'day' || d.precision === 'hour' ? formatDual(d.start, d.end, ' г.', this.ix.dual) : formatMonths(d.start, d.end, ' г.', this.ix.dual);
     this.quoteBy.textContent = `${[x.speaker, x.addressee].filter(Boolean).join(' — ')}${x.speaker ? ' · ' : ''}${when}`;
     this.quote.setAttribute('aria-label', `${x.translation?.text ?? x.text} — ${this.quoteBy.textContent}. Открыть источник`);
   }

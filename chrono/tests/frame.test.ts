@@ -52,7 +52,7 @@ describe('a frame', () => {
     const a = sampleFrame(ix, 0), z = sampleFrame(ix, 1);
     expect(a.when).toBe('12 (24) июня 1812'); expect(a.where.name).toBe('Ковно'); expect(a.chapterIndex).toBe(0);
     expect(z.when).toBe('25 декабря 1812 (6 января 1813)'); expect(z.chapterIndex).toBe(6);
-    expect(sampleFrame(ix, ix.chapters[3]!.timelineStart).hour).toBe('16:00');     // the council at Fili: the hour is in the record
+    expect(sampleFrame(ix, ix.chapters[3]!.timelineStart).hour).toBeNull();        // the council at Fili: no authority gave its hour, so none is shown
     expect(a.hour).toBeNull();
   });
 });

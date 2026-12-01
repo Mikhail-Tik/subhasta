@@ -49,9 +49,15 @@
         {
           "sourceId": "bre-1812",
           "citationDetail": "статья «Отечественная война 1812»",
-          "certainty": "U"
+          "certainty": "S"
+        },
+        {
+          "sourceId": "prlib-day",
+          "citationDetail": "страница к 16 августа 1812 г.",
+          "certainty": "S"
         }
-      ]
+      ],
+      "pullQuoteNodeId": "shishkov-manifest-opolchenie"
     },
     {
       "timeOffset": 0.5,
@@ -84,9 +90,20 @@
         {
           "sourceId": "bre-1812",
           "citationDetail": "статья «Отечественная война 1812»",
-          "certainty": "U"
+          "certainty": "S"
+        },
+        {
+          "sourceId": "panorama-1812-map",
+          "citationDetail": "раздел «Врата Москвы»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "borodino-museum",
+          "citationDetail": "Ф. Бокур. «Причины, заставившие Наполеона идти на Москву. Неопубликованное письмо Наполеона»",
+          "certainty": "S"
         }
-      ]
+      ],
+      "pullQuoteNodeId": "volkonsky-diary-smolensk-news-11-aug"
     }
   ],
   "fgosMarker": {
@@ -115,8 +132,51 @@
     "provenance": [
       {
         "sourceId": "bre-1812",
-        "citationDetail": "ждёт сверки с источником из белого списка",
-        "certainty": "U"
+        "citationDetail": "статья «Отечественная война 1812»",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "prlib-day",
+        "citationDetail": "страница к 16 августа 1812 г.; страница к 16 сентября 1747 г.",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "prlib-exhibitions",
+        "citationDetail": "вводный текст выставки «Кутузов М. И.»",
+        "certainty": "S"
+      }
+    ],
+    "curriculumRefs": [
+      {
+        "subject": "история",
+        "wording": "Отечественная война 1812 г.",
+        "provenance": {
+          "sourceId": "frp-history",
+          "citationDetail": "8 класс, раздел «Политика правительства Александра I»; в поурочном планировании — уроки 94–95 «Недаром помнит вся Россия…»",
+          "certainty": "V"
+        }
+      },
+      {
+        "exam": "ОГЭ",
+        "subject": "история",
+        "code": "4.2",
+        "wording": "Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в.",
+        "provenance": {
+          "sourceId": "fipi-oge-2026-history",
+          "citationDetail": "элемент содержания 4.2",
+          "certainty": "V"
+        }
+      },
+      {
+        "exam": "ЕГЭ",
+        "subject": "история",
+        "code": "4.2",
+        "wording": "Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в.",
+        "provenance": {
+          "sourceId": "fipi-ege-2026-history",
+          "citationDetail": "элемент содержания 4.2",
+          "certainty": "V"
+        }
       }
     ]
   },
