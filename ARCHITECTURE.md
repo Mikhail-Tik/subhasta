@@ -1031,3 +1031,28 @@ generated files: a library deduplicated by author and title, hosts judged agains
 both styles, times parsed into a clock and the source's words, a battle's sheet centred on the fighting. The release check stops on
 the same 29 items as in v39; the depth adds none.
 
+## 33. v41: ChronoGlobe — the plan of the real-scale field and the soldiers' engine (1 December 2026)
+
+The owner judged the depth of v40 too schematic: he wants the field itself at 1:1 — relief, men who march and run, a camera
+that goes down to the ranks, real time, the whole synchrony — at the level of a documentary, explored for hours, and ready to be
+opened from Subhasta's Then mode. The plan is a Claude doc (link in STATE.md): nine milestones with gates (M0 data and schema
+2.2, M1 the land, M2 the soldiers, M3 the order of battle and the anchor points, M4 the choreography, M5 the camera, M6 people
+and synchrony, M7 inside Subhasta, M8 the whole day and the other battles).
+
+**The soldiers' engine** (`chrono/src/field3d/`). `geometry.ts` builds the figures in code — no borrowed model, no licence: a
+foot soldier (two levels of detail, a kiver, a shako, a bearskin, a bicorne or a helmet), a horse with its rider (sabre or
+lance, a cuirass where the plate names one), a gun with its wheels; every vertex carries a BONE (the joint it turns about) and
+a PART (the column of a palette row). `crowd.ts`: each unit is one row of a float texture (place, facing, formation and the one
+it is changing into with the blend, gait, distance walked, strength left, time of the last volley); each figure is an instance
+that knows only its unit and its index. The vertex shader works out the rest: the man's place in a line, an attack column, a
+square (faces turned out), open order or round his gun; the ground's height under him; the legs in step (the phase is the
+unit's distance walked over the pace); the musket on the shoulder, levelled, raised to fire, being loaded or ordered; the flash;
+the horse's walk, trot and gallop by the leg phases of each gait; the gun's recoil and the wheels' turn. Three levels of detail
+by distance (full figure, simple figure, a block on the ground), refilled only when a unit changes level. The palette is a
+texture of 16 parts a row: a colour no source names has alpha 0 and is drawn as an uncoloured engraving (hatching that fades
+to an even grey with distance). `smoke.ts`: a cloud is born at a known time and place, and every puff's position, size and
+opacity is a function of its age — no state from frame to frame. `bench.ts`: the drill ground at 1:1 (`#bench`).
+
+**Data access.** The workspace reaches only GitHub and the package registries; the DEM (Copernicus GLO-30 or SRTM), the old
+maps and the museum portraits need the owner's computer linked to the session, or the files attached.
+

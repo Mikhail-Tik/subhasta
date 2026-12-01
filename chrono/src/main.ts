@@ -13,6 +13,7 @@ import { Clock } from './core/clock';
 import { loadEra } from './core/load';
 import { CARTRIDGES, DEFAULT_CARTRIDGE } from './data/eras';
 import rivers from './data/geo/rivers.json';
+import { startBench } from './field3d/bench';
 import { Stage } from './globe/stage';
 import { PALETTE } from './globe/tokens';
 import { Altimeter } from './ui/altimeter';
@@ -166,4 +167,7 @@ function start(): void {
   window.__chrono = { ix, clock, stage, room, seek: (t: number): void => { clock.scrubTo(t); for (let i = 0; i < 200; i++) clock.update(0.05); dirty = true; }, field: enterField, leaveField };
 }
 
-start();
+/* `#bench`: the test bench of the soldiers' engine, in place of the film */
+const host = document.getElementById('chrono');
+if (location.hash === '#bench' && host) startBench(host);
+else start();

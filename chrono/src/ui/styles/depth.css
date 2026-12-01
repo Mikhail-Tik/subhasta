@@ -114,3 +114,5 @@
   .cg-fb-note{display:none}
   .cg-fb-key{gap:.3rem .8rem}
 }
+.cg-alt-bench{display:block;margin-top:.55rem;font:500 max(.6rem,9.5px)/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(212,175,55,.85);text-decoration:none;border-top:1px solid var(--hair);padding-top:.45rem}
+.cg-alt-bench:hover{color:#d4af37}

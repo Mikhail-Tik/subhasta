@@ -63,7 +63,11 @@ export class Altimeter {
       this.act.touched();
     });
     follow.append(cap, this.select);
-    this.element.append(scale, this.km, follow);
+    /* the soldiers' engine on its test bench, at 1:1 */
+    const bench = document.createElement('a');
+    bench.className = 'cg-alt-bench'; bench.href = '#bench'; bench.textContent = 'Солдаты 1:1 — стенд';
+    bench.addEventListener('click', (e) => { e.preventDefault(); location.hash = 'bench'; location.reload(); });
+    this.element.append(scale, this.km, follow, bench);
     host.append(this.element);
     this.set('globe', null);
   }
