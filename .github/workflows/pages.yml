@@ -21,9 +21,11 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/checkout@v4
-      # The website behind a password — tools/lock_site.js encrypts every .html under docs/ (AES-256-GCM, PBKDF2 600k) into a .bin
-      # beside it and leaves a small gate in its place; the password is the repository secret SITE_PASSWORD (Settings → Secrets and
-      # variables → Actions → Secrets). Without it the site is closed (fails closed). The repository keeps the plain pages.
+      # The whole website behind a password — tools/lock_site.js encrypts every file under docs/ (AES-256-GCM, PBKDF2 600k): each
+      # page becomes a small gate with its text sealed beside it, every other file is sealed in place, and a public service worker
+      # (sw.js) decrypts them in the reader's browser once the password has been typed. The password is the repository secret
+      # SITE_PASSWORD (Settings → Secrets and variables → Actions → Secrets). Without it the site is closed (fails closed).
+      # The repository keeps the plain files: keep the repository private.
       # A password saved under a near name is read too. A repository *variable* is never read: a variable's value is printed in
       # this public log; the step only says that one exists, so that the owner can move it to a secret.
       - name: Lock the pages behind the password
