@@ -23,10 +23,13 @@ jobs:
       - uses: actions/checkout@v4
       # The website behind a password — tools/lock_site.js encrypts every .html under docs/ (AES-256-GCM, PBKDF2 600k) into a .bin
       # beside it and leaves a small gate in its place; the password is the repository secret SITE_PASSWORD (Settings → Secrets and
-      # variables → Actions). Without it the site is closed (fails closed). The repository keeps the plain pages.
+      # variables → Actions → Secrets). Without it the site is closed (fails closed). The repository keeps the plain pages.
+      # A password saved under a near name is read too. A repository *variable* is never read: a variable's value is printed in
+      # this public log; the step only says that one exists, so that the owner can move it to a secret.
       - name: Lock the pages behind the password
         env:
-          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD || secrets.SITEPASSWORD || secrets.SITE_PASS || secrets.PASSWORD }}
+          SITE_PASSWORD_SAVED_AS_VARIABLE: ${{ vars.SITE_PASSWORD != '' || vars.SITEPASSWORD != '' || vars.PASSWORD != '' }}
         run: node tools/lock_site.js docs
       - uses: actions/configure-pages@v5
         with:

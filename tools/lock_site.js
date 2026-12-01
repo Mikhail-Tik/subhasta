@@ -85,6 +85,7 @@ $('f').addEventListener('submit',function(ev){ev.preventDefault();var pw=$('p').
       if (fs.existsSync(binOf(f))) fs.unlinkSync(binOf(f));
     }
     console.log(`SITE_PASSWORD is not set: the site is closed (${all.length} page${all.length === 1 ? '' : 's'}; every gate says so). Set the repository secret SITE_PASSWORD and run the workflow again.`);
+    if (process.env.SITE_PASSWORD_SAVED_AS_VARIABLE === 'true') console.log('A repository VARIABLE with the password\'s name exists. A variable is not secret and is not read: delete it and save the same value under Settings → Secrets and variables → Actions → Secrets → New repository secret, name SITE_PASSWORD.');
     return;
   }
   const subtle = webcrypto.subtle;
