@@ -1,0 +1,1938 @@
+[
+ {
+  "id": "ga",
+  "side": "coalition",
+  "name": "Великая армия",
+  "level": "army",
+  "nameOriginal": "Grande Armée",
+  "commanders": [
+   {
+    "name": "Наполеон I",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-d956d5",
+     "citationDetail": "страница раздела: «Ее главные силы составляли левое крыло (ок. 220 тыс.), под личным командованием императора Наполеона I»",
+     "certainty": "V"
+    },
+    "personId": "napoleon",
+    "from": "1812-06-24"
+   }
+  ],
+  "composition": "По тексту выставки Музея-панорамы — три группы при переправе через Неман: левое крыло (главные силы, ок. 220 тыс., под личным командованием Наполеона I), войска центра (ок. 80 тыс., вице-король Италии Э. Богарне), правое крыло (ок. 80 тыс., вестфальский король Жером Бонапарт). Итог на Немане для продукта — 422 000 по Минару (решение автора проекта); сам график Минара в этой сессии не открывался.",
+  "strength": [
+   {
+    "what": "«un total de 608 000 hommes, parmi lesquels on dénombrait 150 000 Français seulement»; 492 000 пехоты, 96 000 кавалерии, 20 000 понтонёров и саперов (П.…",
+    "provenance": {
+     "sourceId": "paul-gani-re-fondation-napol-42b756",
+     "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+     "certainty": "S"
+    },
+    "men": 608000,
+    "date": "1812-06-24"
+   },
+   {
+    "what": "у Гжатска 1 сентября: «Cent quarante mille hommes le suivent»",
+    "provenance": {
+     "sourceId": "paul-gani-re-fondation-napol-42b756",
+     "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+     "certainty": "S"
+    },
+    "men": 140000,
+    "date": "1812-09-01"
+   },
+   {
+    "what": "при Бородине: «около 135 тысяч солдат при 587 орудиях»",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-e4a89a",
+     "citationDetail": "страница раздела «Бородино»; даты по новому стилю («7 сентября около 6 часов…»)",
+     "certainty": "V"
+    },
+    "men": 135000,
+    "guns": 587,
+    "date": "1812-09-07"
+   },
+   {
+    "what": "при Бородине: «Il dispose de 135 000 hommes et de 587 pièces d'artillerie»; после сражения — «un peu plus de 100 000»",
+    "provenance": {
+     "sourceId": "paul-gani-re-fondation-napol-42b756",
+     "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+     "certainty": "S"
+    },
+    "men": 135000,
+    "guns": 587,
+    "date": "1812-09-07"
+   },
+   {
+    "what": "у Березины: «Общая численность французских войск вместе с отставшими и больными … примерно — 85-90 тыс.»; «Боеспособное же ядро … примерно 40 тыс. солдат»",
+    "provenance": {
+     "sourceId": "prezidentskaya-biblioteka-im-3d5895",
+     "citationDetail": "страница раздела «День в истории»; даты двойные: «16 (28) ноября 1812 г.»",
+     "certainty": "S"
+    },
+    "men": 85000,
+    "date": "1812-11-26"
+   },
+   {
+    "what": "после Березины, по Ж. Шамбре: Наполеон имел «под ружьем» 8 800 человек",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-87dac5",
+     "citationDetail": "страница раздела «Березина»; даты двойные: «14-16 (26-28) ноября»",
+     "certainty": "V"
+    },
+    "men": 8800,
+    "date": "1812-11-29"
+   },
+   {
+    "what": "«из 647 тыс. завоевателей, вторгшихся в Россию, покинуть ее удалось только 70–80 тыс. человек» (647 тыс. — ещё одна оценка общей численности вторжения)",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-8e9eaa",
+     "citationDetail": "страница раздела «Неман» (финал кампании)",
+     "certainty": "V"
+    },
+    "men": 70000,
+    "date": "1812-12-14"
+   },
+   {
+    "what": "перешли Неман 22 июня – 1 июля: «environ 380 000 soldats de la Grande Armée traversèrent le fleuve»; в апреле 1812 г. Александр I и его окружение оценивали…",
+    "provenance": {
+     "sourceId": "hamish-davey-wright-trad-e-p-b50b7b",
+     "citationDetail": "записи 22 июня – 1 июля 1812 г.",
+     "certainty": "S"
+    },
+    "men": 380000,
+    "date": "1812-06-22"
+   },
+   {
+    "what": "главная армия Наполеона после перехода границы — по К. фон Клаузевицу (табл. 4 у А. Ильяшенко); далее: у Смоленска 182 000, перед Бородином 130 000 (потери…",
+    "provenance": {
+     "sourceId": "protoierei-a-ilyashenko-gosu-4a6324",
+     "citationDetail": "табл. 4, с. 479",
+     "certainty": "V"
+    },
+    "men": 301000,
+    "date": "1812-06-24"
+   },
+   {
+    "what": "перед Бородином, по К. Ф. Толю: «под ружьем всего войска с артиллериею более 185000 человек»",
+    "provenance": {
+     "sourceId": "protoierei-a-ilyashenko-gosu-4a6324",
+     "citationDetail": "с. 481",
+     "certainty": "V"
+    },
+    "men": 185000,
+    "date": "1812-09-06"
+   },
+   {
+    "what": "в Москве, по Ж. Шамбре (через А. Н. Троицкого): «Наполеон в Москве имел тогда около 116 тысяч человек»",
+    "provenance": {
+     "sourceId": "protoierei-a-ilyashenko-gosu-4a6324",
+     "citationDetail": "с. 479",
+     "certainty": "V"
+    },
+    "men": 116000,
+    "date": "1812-10-19"
+   },
+   {
+    "what": "под Смоленском: «Наполеон, стянув к городу до 140 тыс. человек и 350 орудий»",
+    "provenance": {
+     "sourceId": "prezidentskaya-biblioteka-im-cb95d6",
+     "citationDetail": "страница раздела «День в истории»; даты двойные: «4 (16) августа», «в ночь на 6 (18) августа»",
+     "certainty": "S"
+    },
+    "men": 140000,
+    "guns": 350,
+    "date": "1812-08-16"
+   },
+   {
+    "what": "под Вязьмой (корпуса Нея, Даву, Богарне, Понятовского): «общей численностью около 37,5 тыс. человек»",
+    "provenance": {
+     "sourceId": "prezidentskaya-biblioteka-im-76e362",
+     "citationDetail": "страница раздела «День в истории»; дата двойная: «22 октября (3 ноября) 1812 года»",
+     "certainty": "S"
+    },
+    "men": 37500,
+    "date": "1812-11-03"
+   }
+  ],
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-d956d5",
+   "citationDetail": "страница раздела «Неман»",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ga-left",
+  "side": "coalition",
+  "name": "Левое крыло Великой армии (главные силы)",
+  "level": "army",
+  "nameOriginal": "aile gauche (gros de l'armée)",
+  "parentId": "ga",
+  "commanders": [
+   {
+    "name": "Наполеон I",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-d956d5",
+     "citationDetail": "страница раздела «Неман»",
+     "certainty": "V"
+    },
+    "personId": "napoleon",
+    "from": "1812-06-24"
+   }
+  ],
+  "composition": "Главные силы; первыми перешли Неман передовые части 1-го армейского корпуса маршала Л. Н. Даву.",
+  "strength": [
+   {
+    "what": "«ок. 220 тыс.» при переправе через Неман",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-d956d5",
+     "citationDetail": "«Ее главные силы составляли левое крыло (ок. 220 тыс.), под личным командованием императора Наполеона I»",
+     "certainty": "V"
+    },
+    "men": 220000,
+    "date": "1812-06-24"
+   }
+  ],
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-d956d5",
+   "citationDetail": "страница раздела «Неман»",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ga-center",
+  "side": "coalition",
+  "name": "Войска центра Великой армии",
+  "level": "army",
+  "nameOriginal": "centre (armée d'Italie)",
+  "parentId": "ga",
+  "commanders": [
+   {
+    "name": "Евгений Богарне, вице-король Италии",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-d956d5",
+     "citationDetail": "«под командованием вице-короля Италии принца Э. Богарне (ок. 80 тыс.)»",
+     "certainty": "V"
+    },
+    "personId": "eugene",
+    "from": "1812-06-25"
+   }
+  ],
+  "strength": [
+   {
+    "what": "«ок. 80 тыс.» при переправе у Пилон 25 июня – 1 июля",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-d956d5",
+     "citationDetail": "«под командованием вице-короля Италии принца Э. Богарне (ок. 80 тыс.)»",
+     "certainty": "V"
+    },
+    "men": 80000,
+    "date": "1812-06-25"
+   }
+  ],
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-d956d5",
+   "citationDetail": "страница раздела «Неман»",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ga-right",
+  "side": "coalition",
+  "name": "Правое крыло Великой армии",
+  "level": "army",
+  "nameOriginal": "aile droite",
+  "parentId": "ga",
+  "commanders": [
+   {
+    "name": "Жером Бонапарт, король Вестфалии",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-d956d5",
+     "citationDetail": "«Правое крыло под началом вестфальского короля Жерома Бонапарта (ок. 80 тыс.)»",
+     "certainty": "V"
+    },
+    "from": "1812-06-29"
+   }
+  ],
+  "strength": [
+   {
+    "what": "«ок. 80 тыс.» при переправе у Гродно 29–30 июня",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-d956d5",
+     "citationDetail": "«Правое крыло под началом вестфальского короля Жерома Бонапарта (ок. 80 тыс.)»",
+     "certainty": "V"
+    },
+    "men": 80000,
+    "date": "1812-06-29"
+   },
+   {
+    "what": "«celles de son frère Jérôme (16 000 hommes)» — силы Жерома в изложении П. Ганьера; к какому моменту и составу относится цифра, в прочитанном фрагменте не…",
+    "provenance": {
+     "sourceId": "paul-gani-re-fondation-napol-42b756",
+     "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+     "certainty": "S"
+    },
+    "men": 16000
+   }
+  ],
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-d956d5",
+   "citationDetail": "страница раздела «Неман»",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-1",
+  "side": "russia",
+  "name": "1-я Западная армия",
+  "level": "army",
+  "nameOriginal": "1-я Западная армия",
+  "commanders": [
+   {
+    "name": "М. Б. Барклай де Толли, генерал от инфантерии",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-d956d5",
+     "citationDetail": "«Первой Западной армии генерала от инфантерии М.Б. Барклая де Толли (ок. 120 тыс.)»",
+     "certainty": "V"
+    },
+    "personId": "barclay",
+    "from": "1812-06-24"
+   }
+  ],
+  "strength": [
+   {
+    "what": "«ок. 120 тыс.» к началу вторжения, в районе Вильно",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-d956d5",
+     "citationDetail": "«Первой Западной армии генерала от инфантерии М.Б. Барклая де Толли (ок. 120 тыс.)»",
+     "certainty": "V"
+    },
+    "men": 120000,
+    "date": "1812-06-24"
+   },
+   {
+    "what": "под Смоленском: «Barclay de Tolly qui ne dispose que de 80 000 hommes» (дата — по контексту рассказа о Смоленске)",
+    "provenance": {
+     "sourceId": "paul-gani-re-fondation-napol-42b756",
+     "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+     "certainty": "S"
+    },
+    "men": 80000,
+    "date": "1812-08-16"
+   }
+  ],
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-d956d5",
+   "citationDetail": "страница раздела «Неман»",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-2",
+  "side": "russia",
+  "name": "2-я Западная армия",
+  "level": "army",
+  "nameOriginal": "2-я Западная армия",
+  "commanders": [
+   {
+    "name": "П. И. Багратион, генерал от инфантерии",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-d956d5",
+     "citationDetail": "«Вторую Западную армию генерала от инфантерии П.И. Багратиона (ок. 48 тыс.)»",
+     "certainty": "V"
+    },
+    "personId": "bagration",
+    "from": "1812-06-24"
+   }
+  ],
+  "composition": "По Д. Г. Целорунго (Бородино): 7-й и 8-й пехотные корпуса, 2-я кирасирская дивизия, 4-й резервный кавалерийский корпус, артиллерийские роты.",
+  "strength": [
+   {
+    "what": "«ок. 48 тыс.» к началу вторжения",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-d956d5",
+     "citationDetail": "«Вторую Западную армию генерала от инфантерии П.И. Багратиона (ок. 48 тыс.)»",
+     "certainty": "V"
+    },
+    "men": 48000,
+    "date": "1812-06-24"
+   },
+   {
+    "what": "численность армии на 24 августа (5 сентября) 1812 г., итог табл. 20",
+    "provenance": {
+     "sourceId": "d-g-tselorungo-gosudarstvenn-f98fa3",
+     "citationDetail": "табл. 20, с. 90",
+     "certainty": "V"
+    },
+    "men": 33641,
+    "date": "1812-09-05"
+   },
+   {
+    "what": "численность армии на 26 августа (7 сентября) 1812 г., после Бородина, итог табл. 20",
+    "provenance": {
+     "sourceId": "d-g-tselorungo-gosudarstvenn-f98fa3",
+     "citationDetail": "табл. 20, с. 90",
+     "certainty": "V"
+    },
+    "men": 16159,
+    "date": "1812-09-07"
+   }
+  ],
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-d956d5",
+   "citationDetail": "страница раздела «Неман»",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-3",
+  "side": "russia",
+  "name": "3-я Резервная обсервационная армия",
+  "level": "army",
+  "nameOriginal": "3-я Резервная обсервационная армия",
+  "commanders": [
+   {
+    "name": "А. П. Тормасов, генерал от кавалерии",
+    "provenance": {
+     "sourceId": "s-v-potrashkov-gosudarstvenn-9ca2f4",
+     "citationDetail": "с. 2–3, 13–14; «21 сентября П.В. Чичагов вступил в командование соединенными армиями»",
+     "certainty": "V"
+    },
+    "personId": "tormasov",
+    "to": "1812-10-03"
+   },
+   {
+    "name": "П. В. Чичагов, адмирал (командование соединёнными армиями)",
+    "provenance": {
+     "sourceId": "s-v-potrashkov-gosudarstvenn-9ca2f4",
+     "citationDetail": "с. 13 (или 14): «21 сентября П.В. Чичагов вступил в командование соединенными армиями» (ст. ст.)",
+     "certainty": "V"
+    },
+    "personId": "chichagov",
+    "from": "1812-10-03"
+   }
+  ],
+  "composition": "По С. В. Потрашкову: корпуса Ф. В. Остен-Сакена, С. М. Каменского и Е. И. Маркова; 18-я, 15-я и 9-я пехотные дивизии; Павлоградский и Александрийский гусарские, Владимирский, Тверской и Таганрогский драгунские полки; начальник штаба И. Н. Инзов; кавалерией командовали К. О. Ламберт и Е. И. Чаплиц, авангардом — Ламберт.",
+  "strength": [
+   {
+    "what": "«ок. 46 тыс.» к началу вторжения",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-d956d5",
+     "citationDetail": "«генерала от кавалерии А.П. Тормасова (ок. 46 тыс.)»",
+     "certainty": "V"
+    },
+    "men": 46000,
+    "date": "1812-06-24"
+   },
+   {
+    "what": "главные силы армии у Городечны; ещё «примерно 13 тыс.» разосланы и в бою не участвовали",
+    "provenance": {
+     "sourceId": "s-v-potrashkov-gosudarstvenn-9ca2f4",
+     "citationDetail": "с. 9–10: «главные силы армии, численностью 18 тыс.»; «Еще примерно 13 тыс. были разосланы»",
+     "certainty": "V"
+    },
+    "men": 18000,
+    "date": "1812-08-12"
+   }
+  ],
+  "provenance": {
+   "sourceId": "s-v-potrashkov-gosudarstvenn-9ca2f4",
+   "citationDetail": "с. 1–17 (печатные номера страниц; первая страница без номера)",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-c7",
+  "side": "russia",
+  "name": "7-й пехотный корпус",
+  "level": "corps",
+  "nameOriginal": "7-й пехотный корпус",
+  "parentId": "ru-2",
+  "commanders": [
+   {
+    "name": "Н. Н. Раевский, генерал-лейтенант",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-bf14dd",
+     "citationDetail": "«войска 7-го корпуса генерала-лейтенанта Н.Н. Раевского, усиленные двумя пехотными полками из 4-го корпуса»",
+     "certainty": "V"
+    },
+    "personId": "raevsky"
+   }
+  ],
+  "composition": "12-я и 26-я пехотные дивизии; шесть артиллерийских рот (по табл. 1 и 15 у Д. Г. Целорунго).",
+  "strength": [
+   {
+    "what": "пехота корпуса по строевой ведомости на 24 августа (5 сентября) 1812 г.",
+    "provenance": {
+     "sourceId": "d-g-tselorungo-gosudarstvenn-f98fa3",
+     "citationDetail": "с. 63; табл. 1, с. 64",
+     "certainty": "V"
+    },
+    "men": 11552,
+    "date": "1812-09-05"
+   },
+   {
+    "what": "наиболее вероятная численность на 24 августа (5 сентября) по С. В. Шведову (у Д. Г. Целорунго — 11 552 по строевой ведомости)",
+    "provenance": {
+     "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+     "citationDetail": "табл. 3, с. 7",
+     "certainty": "V"
+    },
+    "men": 12500,
+    "date": "1812-09-05"
+   }
+  ],
+  "provenance": {
+   "sourceId": "d-g-tselorungo-gosudarstvenn-f98fa3",
+   "citationDetail": "с. 61–92",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-c8",
+  "side": "russia",
+  "name": "8-й пехотный корпус",
+  "level": "corps",
+  "nameOriginal": "8-й пехотный корпус",
+  "parentId": "ru-2",
+  "commanders": [
+   {
+    "name": "Н. М. Бороздин",
+    "provenance": {
+     "sourceId": "v-a-bessonov-gosudarstvennyi-b86da3",
+     "citationDetail": "10 сентября (ст. ст.): в отряде Милорадовича у Десны — 8-й корпус (Бороздин)",
+     "certainty": "S"
+    }
+   }
+  ],
+  "strength": [
+   {
+    "what": "по строевой ведомости перед сражением (итог табл. 5); в тексте отдельно — 13 904 пехоты без шести артиллерийских рот (с. 69)",
+    "provenance": {
+     "sourceId": "d-g-tselorungo-gosudarstvenn-f98fa3",
+     "citationDetail": "табл. 5, с. 70; с. 69",
+     "certainty": "V"
+    },
+    "men": 14124,
+    "date": "1812-09-05"
+   },
+   {
+    "what": "наиболее вероятная численность на 24 августа (5 сентября) по С. В. Шведову (у Д. Г. Целорунго — 14 124 по строевой ведомости)",
+    "provenance": {
+     "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+     "citationDetail": "табл. 3, с. 7",
+     "certainty": "V"
+    },
+    "men": 17000,
+    "date": "1812-09-05"
+   }
+  ],
+  "provenance": {
+   "sourceId": "d-g-tselorungo-gosudarstvenn-f98fa3",
+   "citationDetail": "с. 61–92",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-cav-4",
+  "side": "russia",
+  "name": "4-й резервный кавалерийский корпус",
+  "level": "cavalry-corps",
+  "nameOriginal": "4-й резервный кавалерийский корпус",
+  "parentId": "ru-2",
+  "commanders": [
+   {
+    "name": "И. В. Васильчиков (кавалерийский арьергард, сентябрь 1812 г.)",
+    "provenance": {
+     "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+     "citationDetail": "с. 2: «кавалерийский арьергард генерал-адъютанта И.В. Васильчикова – на Тульской дороге»",
+     "certainty": "V"
+    }
+   }
+  ],
+  "strength": [
+   {
+    "what": "численность на 24 августа (5 сентября) 1812 г.",
+    "provenance": {
+     "sourceId": "d-g-tselorungo-gosudarstvenn-f98fa3",
+     "citationDetail": "табл. 14, с. 80",
+     "certainty": "V"
+    },
+    "men": 3474,
+    "date": "1812-09-05"
+   },
+   {
+    "what": "наиболее вероятная численность на 24 августа (5 сентября) по С. В. Шведову (у Д. Г. Целорунго — 3474)",
+    "provenance": {
+     "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+     "citationDetail": "табл. 3, с. 7",
+     "certainty": "V"
+    },
+    "men": 4300,
+    "date": "1812-09-05"
+   }
+  ],
+  "provenance": {
+   "sourceId": "d-g-tselorungo-gosudarstvenn-f98fa3",
+   "citationDetail": "с. 61–92",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-2-cuir2",
+  "side": "russia",
+  "name": "2-я кирасирская дивизия",
+  "level": "division",
+  "nameOriginal": "2-я кирасирская дивизия",
+  "parentId": "ru-2",
+  "commanders": [],
+  "strength": [
+   {
+    "what": "офицеры и нижние чины в строю на 24 августа (5 сентября) по ведомости «по 5 руб.» (от 17 сентября)",
+    "provenance": {
+     "sourceId": "d-g-tselorungo-gosudarstvenn-f98fa3",
+     "citationDetail": "табл. 11, с. 77",
+     "certainty": "V"
+    },
+    "men": 2382,
+    "date": "1812-09-05"
+   },
+   {
+    "what": "наиболее вероятная численность на 24 августа (5 сентября) по С. В. Шведову (у Д. Г. Целорунго — 2382)",
+    "provenance": {
+     "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+     "citationDetail": "табл. 3, с. 7",
+     "certainty": "V"
+    },
+    "men": 2800,
+    "date": "1812-09-05"
+   }
+  ],
+  "provenance": {
+   "sourceId": "d-g-tselorungo-gosudarstvenn-f98fa3",
+   "citationDetail": "с. 61–92",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ga-7",
+  "side": "coalition",
+  "name": "7-й (саксонский) армейский корпус",
+  "level": "corps",
+  "nameOriginal": "7e corps (saxon)",
+  "parentId": "ga",
+  "commanders": [
+   {
+    "name": "Ж.-Л. Ренье",
+    "provenance": {
+     "sourceId": "v-v-adadurov-gosudarstvennyi-9202dd",
+     "citationDetail": "текст к сноскам 8–13",
+     "certainty": "S"
+    },
+    "personId": "reynier"
+   }
+  ],
+  "composition": "Саксонцы (так в статье В. В. Ададурова: «7-й (саксонский) корпус»); вместе с австрийским корпусом — «числом более 42 тыс. человек» в начале августа (сноска 9).",
+  "strength": [
+   {
+    "what": "«численностью в 14,7 тыс. человек» (начало августа 1812 г.)",
+    "provenance": {
+     "sourceId": "v-v-adadurov-gosudarstvennyi-9202dd",
+     "citationDetail": "текст у сносок 8–9",
+     "certainty": "S"
+    },
+    "men": 14700,
+    "date": "1812-08-02"
+   }
+  ],
+  "provenance": {
+   "sourceId": "v-v-adadurov-gosudarstvennyi-9202dd",
+   "citationDetail": "номеров страниц в файле нет; ссылки по номерам сносок",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "ga-austria",
+  "side": "coalition",
+  "name": "Австрийский вспомогательный (обсервационный) корпус",
+  "level": "corps",
+  "nameOriginal": "k.k. Auxiliarkorps",
+  "parentId": "ga",
+  "commanders": [
+   {
+    "name": "К. Ф. цу Шварценберг",
+    "provenance": {
+     "sourceId": "v-v-adadurov-gosudarstvennyi-9202dd",
+     "citationDetail": "текст к сноскам 8–17",
+     "certainty": "S"
+    },
+    "personId": "schwarzenberg"
+   }
+  ],
+  "composition": "Австрийцы.",
+  "strength": [
+   {
+    "what": "«австрийский обсервационный корпус … (29 тыс. человек)» (начало августа 1812 г.)",
+    "provenance": {
+     "sourceId": "v-v-adadurov-gosudarstvennyi-9202dd",
+     "citationDetail": "текст у сносок 8–9",
+     "certainty": "S"
+    },
+    "men": 29000,
+    "date": "1812-08-02"
+   },
+   {
+    "what": "«les 30 000 Autrichiens commandés par le prince Schwarzenberg» (у В. В. Ададурова — 29 тыс. на начало августа)",
+    "provenance": {
+     "sourceId": "paul-gani-re-fondation-napol-42b756",
+     "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+     "certainty": "S"
+    },
+    "men": 30000,
+    "date": "1812-06-24"
+   }
+  ],
+  "provenance": {
+   "sourceId": "v-v-adadurov-gosudarstvennyi-9202dd",
+   "citationDetail": "номеров страниц в файле нет; ссылки по номерам сносок",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "ga-cav",
+  "side": "coalition",
+  "name": "Авангард Великой армии (резервная кавалерия) под командованием И. Мюрата",
+  "level": "cavalry-corps",
+  "nameOriginal": "avant-garde / réserve de cavalerie (Murat)",
+  "parentId": "ga",
+  "commanders": [
+   {
+    "name": "И. Мюрат, король Неаполитанский",
+    "provenance": {
+     "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+     "citationDetail": "с. 3, 9, 19",
+     "certainty": "V"
+    },
+    "personId": "murat"
+   }
+  ],
+  "composition": "В сентябре 1812 г. — 2-й и 4-й кавалерийские корпуса и 2-я дивизия Дюфура (приказ о сосредоточении у Бронниц 22 сентября, с. 3); 3 октября: справа дивизия Дюфура, слева Легион Вислы Клапареда.",
+  "strength": [
+   {
+    "what": "«Авангард Мюрата насчитывал примерно 26 тыс. человек» (бои 3–4 октября)",
+    "provenance": {
+     "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+     "citationDetail": "с. 19",
+     "certainty": "V"
+    },
+    "men": 26000,
+    "date": "1812-10-03"
+   }
+  ],
+  "provenance": {
+   "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+   "citationDetail": "с. 1–25 (номера страниц по колонтитулам извлечённого текста); даты по новому стилю (оговорено автором)",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-main",
+  "side": "russia",
+  "name": "Главная (соединённая) армия под командованием М. И. Кутузова",
+  "level": "army",
+  "nameOriginal": "Соединённые 1-я и 2-я Западные армии",
+  "commanders": [
+   {
+    "name": "М. И. Кутузов",
+    "provenance": {
+     "sourceId": "rossiiskoe-voenno-istoriches-ee6ec8",
+     "citationDetail": "раздел о Тарутинском лагере и бое: Кутузов лично руководил атакой на авангард Мюрата",
+     "certainty": "S"
+    },
+    "personId": "kutuzov"
+   }
+  ],
+  "composition": "В сентябре 1812 г. (В. А. Бессонов; В. Н. Земцов): авангард/арьергард М. А. Милорадовича — 8-й пехотный и 1-й кавалерийский корпуса; отряд Н. Н. Раевского — 7-й пехотный и 4-й кавалерийский корпуса (кавалерийский арьергард И. В. Васильчикова); на Чириковской дороге — 4-й пехотный (А. И. Остерман-Толстой) и 2-й кавалерийский корпуса.",
+  "strength": [
+   {
+    "what": "при Бородине: «около 114 тысяч человек регулярного войска при 624 артиллерийских орудиях», кроме того «около 8 тысяч казаков и 10 тысяч ратников ополчения»",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-e4a89a",
+     "citationDetail": "страница раздела «Бородино»; даты по новому стилю («7 сентября около 6 часов…»)",
+     "certainty": "V"
+    },
+    "men": 114000,
+    "guns": 624,
+    "date": "1812-09-07"
+   },
+   {
+    "what": "на 24 августа (5 сентября): «Итого около 114 тыс., чел. в строю» (регулярные войска); казаков ок. 9 тыс. (23 полка, 2 арт. роты); ратников во второй линии «не…",
+    "provenance": {
+     "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+     "citationDetail": "с. 3, 5–6; табл. 3, с. 7–8",
+     "certainty": "V"
+    },
+    "men": 114000,
+    "date": "1812-09-05"
+   }
+  ],
+  "provenance": {
+   "sourceId": "v-a-bessonov-gosudarstvennyi-b86da3",
+   "citationDetail": "текст без печатных номеров страниц; даты по старому стилю (сноска 7: «В тексте даты приводятся по старому стилю»)",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "ru-rearguard",
+  "side": "russia",
+  "name": "Арьергард главной армии (М. А. Милорадович)",
+  "level": "detachment",
+  "nameOriginal": "Арьергард",
+  "parentId": "ru-main",
+  "commanders": [
+   {
+    "name": "М. А. Милорадович",
+    "provenance": {
+     "sourceId": "v-a-bessonov-gosudarstvennyi-b86da3",
+     "citationDetail": "вечером 15 сентября (ст. ст.) приказом командование арьергардом передано Милорадовичу «как старшему генералу»",
+     "certainty": "S"
+    },
+    "personId": "miloradovich",
+    "from": "1812-09-27"
+   }
+  ],
+  "composition": "8-й пехотный и 1-й кавалерийский корпуса (у Десны 21 сентября н. ст., В. Н. Земцов, с. 2); 17 (29) сентября у Чирикова — также части 7-го пехотного и 4-го кавалерийского корпусов (В. А. Бессонов).",
+  "strength": [
+   {
+    "what": "пехота: «не менее 14,5 тыс. пехоты и 5,8 тыс. кавалерии, не считая казаков» (бои 3–4 октября)",
+    "provenance": {
+     "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+     "citationDetail": "с. 19–20",
+     "certainty": "V"
+    },
+    "men": 14500,
+    "date": "1812-10-03"
+   },
+   {
+    "what": "кавалерия (там же), без казаков",
+    "provenance": {
+     "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+     "citationDetail": "с. 19–20",
+     "certainty": "V"
+    },
+    "men": 5800,
+    "date": "1812-10-03"
+   }
+  ],
+  "provenance": {
+   "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+   "citationDetail": "с. 1–25 (номера страниц по колонтитулам извлечённого текста); даты по новому стилю (оговорено автором)",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ga-1",
+  "side": "coalition",
+  "name": "1-й армейский корпус",
+  "level": "corps",
+  "nameOriginal": "1er corps",
+  "parentId": "ga",
+  "commanders": [
+   {
+    "name": "Л. Н. Даву, маршал",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-d956d5",
+     "citationDetail": "«…передовые части 1-го армейского корпуса маршала Л.Н. Даву»",
+     "certainty": "V"
+    },
+    "personId": "davout",
+    "from": "1812-06-24"
+   }
+  ],
+  "strength": [
+   {
+    "what": "«les 70 000 hommes du maréchal Davout» (в рассказе о движении к Минску)",
+    "provenance": {
+     "sourceId": "paul-gani-re-fondation-napol-42b756",
+     "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+     "certainty": "S"
+    },
+    "men": 70000
+   }
+  ],
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-d956d5",
+   "citationDetail": "страница раздела «Неман»",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ga-2",
+  "side": "coalition",
+  "name": "2-й армейский корпус",
+  "level": "corps",
+  "nameOriginal": "2e corps",
+  "parentId": "ga",
+  "commanders": [
+   {
+    "name": "Н. Ш. Удино, маршал",
+    "provenance": {
+     "sourceId": "prezidentskaya-biblioteka-im-3d5895",
+     "citationDetail": "«2-й армейский корпус французов под командованием маршала Удино»; «В начале битвы на правом берегу Удино был ранен и Наполеон передал командование маршалу М. Нею»",
+     "certainty": "S"
+    },
+    "personId": "oudinot",
+    "to": "1812-11-28"
+   }
+  ],
+  "composition": "Под Клястицами — дивизия К. Леграна (histrf.ru).",
+  "strength": [
+   {
+    "what": "под Клястицами: «у маршала Удино было 28 тысяч человек и 114 орудий»",
+    "provenance": {
+     "sourceId": "rossiiskoe-voenno-istoriches-474b6e",
+     "citationDetail": "статья портала; даты в тексте без указания стиля («С 30 июля по 1 августа 1812 года» — новый стиль; подпись к картине П. Гесса — «19 (31) июля 1812 года»)",
+     "certainty": "S"
+    },
+    "men": 28000,
+    "guns": 114,
+    "date": "1812-07-30"
+   }
+  ],
+  "provenance": {
+   "sourceId": "prezidentskaya-biblioteka-im-3d5895",
+   "citationDetail": "страница раздела «День в истории»; даты двойные: «16 (28) ноября 1812 г.»",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "ga-4",
+  "side": "coalition",
+  "name": "4-й армейский корпус (итальянский)",
+  "level": "corps",
+  "nameOriginal": "4e corps (armée d'Italie)",
+  "parentId": "ga",
+  "commanders": [
+   {
+    "name": "Евгений Богарне, вице-король Италии",
+    "provenance": {
+     "sourceId": "prezidentskaya-biblioteka-im-e873f6",
+     "citationDetail": "«4-й итальянский корпус Богарне»",
+     "certainty": "S"
+    },
+    "personId": "eugene",
+    "from": "1812-06-25"
+   }
+  ],
+  "composition": "Итальянцы (у Малоярославца — «24,000 Italians», Fondation Napoléon); 13-я пехотная дивизия генерала А. Ж. Дельзона (Музей-панорама).",
+  "strength": [
+   {
+    "what": "у Малоярославца: «24,000 Italians against 32,000 Russians»",
+    "provenance": {
+     "sourceId": "fondation-napol-on-napoleon-1460af",
+     "citationDetail": "запись 24 октября",
+     "certainty": "S"
+    },
+    "men": 24000,
+    "date": "1812-10-24"
+   }
+  ],
+  "provenance": {
+   "sourceId": "prezidentskaya-biblioteka-im-e873f6",
+   "citationDetail": "страница раздела «День в истории»; даты двойные: «3 (15) — 6 (18) ноября 1812 г.»",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "ga-5",
+  "side": "coalition",
+  "name": "5-й (польский) армейский корпус",
+  "level": "corps",
+  "nameOriginal": "5e corps (polonais)",
+  "parentId": "ga",
+  "commanders": [
+   {
+    "name": "Ю. Понятовский",
+    "provenance": {
+     "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+     "citationDetail": "с. 2: «передвинуть 5-й армейский корпус дивизионного генерала Ю.А. Понятовского»",
+     "certainty": "V"
+    },
+    "personId": "poniatowski"
+   }
+  ],
+  "strength": [
+   {
+    "what": "«les forces du général Poniatowski (35 000 hommes)»",
+    "provenance": {
+     "sourceId": "paul-gani-re-fondation-napol-42b756",
+     "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+     "certainty": "S"
+    },
+    "men": 35000
+   }
+  ],
+  "provenance": {
+   "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+   "citationDetail": "с. 1–25 (номера страниц по колонтитулам извлечённого текста); даты по новому стилю (оговорено автором)",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ga-6",
+  "side": "coalition",
+  "name": "6-й (баварский) армейский корпус",
+  "level": "corps",
+  "nameOriginal": "6e corps (bavarois)",
+  "parentId": "ga",
+  "commanders": [
+   {
+    "name": "Л. Гувион Сен-Сир",
+    "provenance": {
+     "sourceId": "paul-gani-re-fondation-napol-42b756",
+     "citationDetail": "«le général Gouvion Saint-Cyr (17 000 hommes)»",
+     "certainty": "S"
+    }
+   },
+   {
+    "name": "Л. Гувион Сен-Сир — командование соединёнными 2-м и 6-м корпусами после ранения Удино под Полоцком",
+    "provenance": {
+     "sourceId": "rossiiskoe-voenno-istoriches-d5cf70",
+     "citationDetail": "«передал командование соединением Сен-Сиру»",
+     "certainty": "S"
+    }
+   }
+  ],
+  "composition": "Баварцы.",
+  "strength": [
+   {
+    "what": "«le général Gouvion Saint-Cyr (17 000 hommes)»",
+    "provenance": {
+     "sourceId": "paul-gani-re-fondation-napol-42b756",
+     "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+     "certainty": "S"
+    },
+    "men": 17000
+   }
+  ],
+  "provenance": {
+   "sourceId": "paul-gani-re-fondation-napol-42b756",
+   "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "ga-9",
+  "side": "coalition",
+  "name": "9-й армейский корпус",
+  "level": "corps",
+  "nameOriginal": "9e corps",
+  "parentId": "ga",
+  "commanders": [
+   {
+    "name": "К. П. Виктор, маршал",
+    "provenance": {
+     "sourceId": "prezidentskaya-biblioteka-im-3d5895",
+     "citationDetail": "«9-й армейский корпус маршала К. П. Виктора»",
+     "certainty": "S"
+    },
+    "personId": "victor"
+   }
+  ],
+  "composition": "В составе — дивизия генерала Л. Партуно (сдалась у Борисова, «около 4 тыс. человек»).",
+  "strength": [
+   {
+    "what": "«le maréchal Victor (20 000 hommes)»",
+    "provenance": {
+     "sourceId": "paul-gani-re-fondation-napol-42b756",
+     "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+     "certainty": "S"
+    },
+    "men": 20000
+   },
+   {
+    "what": "по Клаузевицу: «в течение кампании подошли еще с маршалом Виктором 33000 человек»",
+    "provenance": {
+     "sourceId": "protoierei-a-ilyashenko-gosu-4a6324",
+     "citationDetail": "с. 481",
+     "certainty": "V"
+    },
+    "men": 33000
+   }
+  ],
+  "provenance": {
+   "sourceId": "prezidentskaya-biblioteka-im-3d5895",
+   "citationDetail": "страница раздела «День в истории»; даты двойные: «16 (28) ноября 1812 г.»",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "ga-10",
+  "side": "coalition",
+  "name": "10-й армейский корпус",
+  "level": "corps",
+  "nameOriginal": "10e corps",
+  "parentId": "ga",
+  "commanders": [
+   {
+    "name": "Ж. Э. Ж. А. Макдональд, маршал",
+    "provenance": {
+     "sourceId": "paul-gani-re-fondation-napol-42b756",
+     "citationDetail": "«le corps du maréchal Macdonald, composé essentiellement de Prussiens et de Polonais»",
+     "certainty": "S"
+    },
+    "personId": "macdonald"
+   },
+   {
+    "name": "Г. Д. Л. Йорк (прусский контингент)",
+    "provenance": {
+     "sourceId": "paul-gani-re-fondation-napol-42b756",
+     "citationDetail": "«les 20 000 Prussiens placés sous les ordres du général York»",
+     "certainty": "S"
+    }
+   }
+  ],
+  "composition": "«composé essentiellement de Prussiens et de Polonais» (П. Ганьер).",
+  "strength": [
+   {
+    "what": "прусский контингент: «les 20 000 Prussiens placés sous les ordres du général York»",
+    "provenance": {
+     "sourceId": "paul-gani-re-fondation-napol-42b756",
+     "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+     "certainty": "S"
+    },
+    "men": 20000
+   }
+  ],
+  "provenance": {
+   "sourceId": "paul-gani-re-fondation-napol-42b756",
+   "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "ga-11",
+  "side": "coalition",
+  "name": "11-й армейский корпус (резерв)",
+  "level": "corps",
+  "nameOriginal": "11e corps",
+  "parentId": "ga",
+  "commanders": [
+   {
+    "name": "П. Ф. Ш. Ожеро, маршал",
+    "provenance": {
+     "sourceId": "paul-gani-re-fondation-napol-42b756",
+     "citationDetail": "«le maréchal Augereau (63 000 hommes)»",
+     "certainty": "S"
+    }
+   }
+  ],
+  "strength": [
+   {
+    "what": "«le maréchal Augereau (63 000 hommes)»",
+    "provenance": {
+     "sourceId": "paul-gani-re-fondation-napol-42b756",
+     "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+     "certainty": "S"
+    },
+    "men": 63000
+   }
+  ],
+  "provenance": {
+   "sourceId": "paul-gani-re-fondation-napol-42b756",
+   "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "ga-cav-3",
+  "side": "coalition",
+  "name": "3-й кавалерийский корпус резерва",
+  "level": "cavalry-corps",
+  "nameOriginal": "3e corps de cavalerie",
+  "parentId": "ga-cav",
+  "commanders": [
+   {
+    "name": "Э. Груши",
+    "provenance": {
+     "sourceId": "paul-gani-re-fondation-napol-42b756",
+     "citationDetail": "«les 15 000 cavaliers des généraux Grouchy et Latour-Maubourg»",
+     "certainty": "S"
+    }
+   }
+  ],
+  "composition": "При Бородине в корпусе служил полковник Ш. П. Л. Гриуа.",
+  "strength": [
+   {
+    "what": "вместе с 4-м кавалерийским корпусом Латур-Мобура: «les 15 000 cavaliers des généraux Grouchy et Latour-Maubourg»",
+    "provenance": {
+     "sourceId": "paul-gani-re-fondation-napol-42b756",
+     "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+     "certainty": "S"
+    },
+    "men": 15000
+   }
+  ],
+  "provenance": {
+   "sourceId": "paul-gani-re-fondation-napol-42b756",
+   "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "ga-cav-4",
+  "side": "coalition",
+  "name": "4-й кавалерийский корпус резерва",
+  "level": "cavalry-corps",
+  "nameOriginal": "4e corps de cavalerie",
+  "parentId": "ga-cav",
+  "commanders": [
+   {
+    "name": "М. В. Н. Латур-Мобур",
+    "provenance": {
+     "sourceId": "paul-gani-re-fondation-napol-42b756",
+     "citationDetail": "«les 15 000 cavaliers des généraux Grouchy et Latour-Maubourg»",
+     "certainty": "S"
+    }
+   }
+  ],
+  "strength": [
+   {
+    "what": "вместе с 3-м кавалерийским корпусом Груши (общая цифра 15 000)",
+    "provenance": {
+     "sourceId": "paul-gani-re-fondation-napol-42b756",
+     "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+     "certainty": "S"
+    },
+    "men": 15000
+   }
+  ],
+  "provenance": {
+   "sourceId": "paul-gani-re-fondation-napol-42b756",
+   "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "ru-c2",
+  "side": "russia",
+  "name": "2-й пехотный корпус",
+  "level": "corps",
+  "nameOriginal": "2-й пехотный корпус",
+  "parentId": "ru-1",
+  "commanders": [],
+  "strength": [
+   {
+    "what": "наиболее вероятная численность на 24 августа (5 сентября) 1812 г.",
+    "provenance": {
+     "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+     "citationDetail": "табл. 3, с. 7",
+     "certainty": "V"
+    },
+    "men": 11450,
+    "date": "1812-09-05"
+   }
+  ],
+  "provenance": {
+   "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+   "citationDetail": "с. 1–8; табл. 3 (с. 7–8), столбец «наиболее вероятная» численность на 24 августа",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-c3",
+  "side": "russia",
+  "name": "3-й пехотный корпус",
+  "level": "corps",
+  "nameOriginal": "3-й пехотный корпус",
+  "parentId": "ru-1",
+  "commanders": [],
+  "strength": [
+   {
+    "what": "наиболее вероятная численность на 24 августа (5 сентября) 1812 г.",
+    "provenance": {
+     "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+     "citationDetail": "табл. 3, с. 7",
+     "certainty": "V"
+    },
+    "men": 10800,
+    "date": "1812-09-05"
+   }
+  ],
+  "provenance": {
+   "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+   "citationDetail": "с. 1–8; табл. 3 (с. 7–8), столбец «наиболее вероятная» численность на 24 августа",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-c4",
+  "side": "russia",
+  "name": "4-й пехотный корпус",
+  "level": "corps",
+  "nameOriginal": "4-й пехотный корпус",
+  "parentId": "ru-1",
+  "commanders": [
+   {
+    "name": "А. И. Остерман-Толстой",
+    "provenance": {
+     "sourceId": "v-a-bessonov-gosudarstvennyi-b86da3",
+     "citationDetail": "13 сентября (ст. ст.): на Чириковскую дорогу направлены 4-й пехотный и 2-й кавалерийский корпуса Остермана-Толстого",
+     "certainty": "S"
+    }
+   }
+  ],
+  "strength": [
+   {
+    "what": "наиболее вероятная численность на 24 августа (5 сентября) 1812 г.",
+    "provenance": {
+     "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+     "citationDetail": "табл. 3, с. 7",
+     "certainty": "V"
+    },
+    "men": 12000,
+    "date": "1812-09-05"
+   }
+  ],
+  "provenance": {
+   "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+   "citationDetail": "с. 1–8; табл. 3 (с. 7–8), столбец «наиболее вероятная» численность на 24 августа",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-guard",
+  "side": "russia",
+  "name": "5-й (гвардейский) пехотный корпус",
+  "level": "guard",
+  "nameOriginal": "5-й пехотный корпус",
+  "parentId": "ru-1",
+  "commanders": [],
+  "strength": [
+   {
+    "what": "«5-й пехотный корпус» — наиболее вероятная численность на 24 августа (5 сентября) 1812 г.",
+    "provenance": {
+     "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+     "citationDetail": "табл. 3, с. 7",
+     "certainty": "V"
+    },
+    "men": 15000,
+    "date": "1812-09-05"
+   }
+  ],
+  "provenance": {
+   "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+   "citationDetail": "с. 1–8; табл. 3 (с. 7–8), столбец «наиболее вероятная» численность на 24 августа",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-c6",
+  "side": "russia",
+  "name": "6-й пехотный корпус",
+  "level": "corps",
+  "nameOriginal": "6-й пехотный корпус",
+  "parentId": "ru-1",
+  "commanders": [
+   {
+    "name": "Д. С. Дохтуров, генерал от инфантерии",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-bf14dd",
+     "citationDetail": "«…оставив для прикрытия части 6-го корпуса генерала от инфантерии Д.С. Дохтурова»",
+     "certainty": "V"
+    }
+   }
+  ],
+  "strength": [
+   {
+    "what": "наиболее вероятная численность на 24 августа (5 сентября) 1812 г.",
+    "provenance": {
+     "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+     "citationDetail": "табл. 3, с. 7",
+     "certainty": "V"
+    },
+    "men": 12500,
+    "date": "1812-09-05"
+   },
+   {
+    "what": "в Смоленске: «Войска Дохтурова численностью около 30 тыс. человек» (корпус с приданными войсками)",
+    "provenance": {
+     "sourceId": "prezidentskaya-biblioteka-im-cb95d6",
+     "citationDetail": "страница раздела «День в истории»; даты двойные: «4 (16) августа», «в ночь на 6 (18) августа»",
+     "certainty": "S"
+    },
+    "men": 30000,
+    "date": "1812-08-17"
+   }
+  ],
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-bf14dd",
+   "citationDetail": "страница раздела «Смоленск»",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-cav-1",
+  "side": "russia",
+  "name": "1-й кавалерийский корпус",
+  "level": "cavalry-corps",
+  "nameOriginal": "1-й кавалерийский корпус",
+  "parentId": "ru-1",
+  "commanders": [
+   {
+    "name": "П. И. Меллер-Закомельский (сентябрь 1812 г.)",
+    "provenance": {
+     "sourceId": "v-a-bessonov-gosudarstvennyi-b86da3",
+     "citationDetail": "10 сентября (ст. ст.): «1st Cavalry Corps (Meller-Zakomelsky)» в отряде Милорадовича",
+     "certainty": "S"
+    }
+   }
+  ],
+  "strength": [
+   {
+    "what": "наиболее вероятная численность на 24 августа (5 сентября) 1812 г.",
+    "provenance": {
+     "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+     "citationDetail": "табл. 3, с. 7",
+     "certainty": "V"
+    },
+    "men": 3400,
+    "date": "1812-09-05"
+   }
+  ],
+  "provenance": {
+   "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+   "citationDetail": "с. 1–8; табл. 3 (с. 7–8), столбец «наиболее вероятная» численность на 24 августа",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-cav-2",
+  "side": "russia",
+  "name": "2-й и 3-й кавалерийские корпуса (вместе)",
+  "level": "cavalry-corps",
+  "nameOriginal": "2-й и 3-й кавалерийские корпуса",
+  "parentId": "ru-1",
+  "commanders": [],
+  "composition": "У С. В. Шведова 2-й и 3-й кавалерийские корпуса даны одной строкой.",
+  "strength": [
+   {
+    "what": "2-й и 3-й кавалерийские корпуса вместе — наиболее вероятная численность на 24 августа (5 сентября)",
+    "provenance": {
+     "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+     "citationDetail": "табл. 3, с. 7",
+     "certainty": "V"
+    },
+    "men": 7600,
+    "date": "1812-09-05"
+   }
+  ],
+  "provenance": {
+   "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+   "citationDetail": "с. 1–8; табл. 3 (с. 7–8), столбец «наиболее вероятная» численность на 24 августа",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-1-cuir1",
+  "side": "russia",
+  "name": "1-я кирасирская дивизия",
+  "level": "division",
+  "nameOriginal": "1-я кирасирская дивизия",
+  "parentId": "ru-1",
+  "commanders": [],
+  "strength": [
+   {
+    "what": "наиболее вероятная численность на 24 августа (5 сентября) 1812 г.",
+    "provenance": {
+     "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+     "citationDetail": "табл. 3, с. 7",
+     "certainty": "V"
+    },
+    "men": 2700,
+    "date": "1812-09-05"
+   }
+  ],
+  "provenance": {
+   "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+   "citationDetail": "с. 1–8; табл. 3 (с. 7–8), столбец «наиболее вероятная» численность на 24 августа",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-artres",
+  "side": "russia",
+  "name": "Резервная артиллерия главной армии",
+  "level": "division",
+  "nameOriginal": "Резервная артиллерия",
+  "parentId": "ru-main",
+  "commanders": [],
+  "strength": [
+   {
+    "what": "наиболее вероятная численность на 24 августа (5 сентября) 1812 г.",
+    "provenance": {
+     "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+     "citationDetail": "табл. 3, с. 7",
+     "certainty": "V"
+    },
+    "men": 2000,
+    "date": "1812-09-05"
+   }
+  ],
+  "provenance": {
+   "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+   "citationDetail": "с. 1–8; табл. 3 (с. 7–8), столбец «наиболее вероятная» численность на 24 августа",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-cossacks",
+  "side": "russia",
+  "name": "Казачьи полки при главной армии",
+  "level": "detachment",
+  "nameOriginal": "Казачьи полки",
+  "parentId": "ru-main",
+  "commanders": [
+   {
+    "name": "М. И. Платов",
+    "provenance": {
+     "sourceId": "fondation-napol-on-napoleon-addd33",
+     "citationDetail": "записи 8–10 июля: «Platov's cossacks…»",
+     "certainty": "S"
+    },
+    "personId": "platov",
+    "from": "1812-07-08"
+   }
+  ],
+  "composition": "При Бородине: «на позиции находились 23 казачьих полка (120 сотен) и 2 казачьи арт. роты» (С. В. Шведов, с. 3). Арьергард Платова удерживал Можайск «в течение суток» после Бородина (словарь-справочник, с. 9).",
+  "strength": [
+   {
+    "what": "казаки при Бородине — около 9 тыс. (С. В. Шведов)",
+    "provenance": {
+     "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+     "citationDetail": "с. 3",
+     "certainty": "V"
+    },
+    "men": 9000,
+    "date": "1812-09-05"
+   },
+   {
+    "what": "«около 8 тысяч казаков» в распоряжении Кутузова при Бородине",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-e4a89a",
+     "citationDetail": "страница раздела «Бородино»; даты по новому стилю («7 сентября около 6 часов…»)",
+     "certainty": "V"
+    },
+    "men": 8000,
+    "date": "1812-09-07"
+   }
+  ],
+  "provenance": {
+   "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+   "citationDetail": "с. 1–8; табл. 3 (с. 7–8), столбец «наиболее вероятная» численность на 24 августа",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-militia-borodino",
+  "side": "russia",
+  "name": "Ратники ополчения при Бородине (Московское и Смоленское ополчения)",
+  "level": "militia",
+  "nameOriginal": "ополчение",
+  "parentId": "ru-main",
+  "commanders": [],
+  "composition": "Названия ополчений в прочитанных текстах не даны; в источниках — «ратники ополчения».",
+  "strength": [
+   {
+    "what": "«10 тысяч ратников ополчения» (Музей-панорама)",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-e4a89a",
+     "citationDetail": "страница раздела «Бородино»; даты по новому стилю («7 сентября около 6 часов…»)",
+     "certainty": "V"
+    },
+    "men": 10000,
+    "date": "1812-09-07"
+   },
+   {
+    "what": "«В боевых порядках во второй линии находилось не менее 15 тыс. ратников» (С. В. Шведов)",
+    "provenance": {
+     "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+     "citationDetail": "с. 5–6",
+     "certainty": "V"
+    },
+    "men": 15000,
+    "date": "1812-09-07"
+   }
+  ],
+  "provenance": {
+   "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+   "citationDetail": "с. 1–8; табл. 3 (с. 7–8), столбец «наиболее вероятная» численность на 24 августа",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-c1",
+  "side": "russia",
+  "name": "1-й пехотный корпус (отдельный корпус на петербургском направлении)",
+  "level": "corps",
+  "nameOriginal": "1-й пехотный корпус",
+  "parentId": "ru-1",
+  "commanders": [
+   {
+    "name": "П. Х. Витгенштейн, генерал от инфантерии",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-87dac5",
+     "citationDetail": "«войска корпуса генерала от инфантерии П.Х. Витгенштейна»",
+     "certainty": "V"
+    },
+    "personId": "wittgenstein"
+   }
+  ],
+  "strength": [
+   {
+    "what": "«15 (27) ноября на левом берегу войска Витгенштейна (40 тыс. человек)»",
+    "provenance": {
+     "sourceId": "prezidentskaya-biblioteka-im-3d5895",
+     "citationDetail": "страница раздела «День в истории»; даты двойные: «16 (28) ноября 1812 г.»",
+     "certainty": "S"
+    },
+    "men": 40000,
+    "date": "1812-11-27"
+   },
+   {
+    "what": "под Клястицами: «Корпус Витгенштейна насчитывал 17 тысяч человек и 84 орудий»",
+    "provenance": {
+     "sourceId": "rossiiskoe-voenno-istoriches-474b6e",
+     "citationDetail": "статья портала; даты в тексте без указания стиля («С 30 июля по 1 августа 1812 года» — новый стиль; подпись к картине П. Гесса — «19 (31) июля 1812 года»)",
+     "certainty": "S"
+    },
+    "men": 17000,
+    "guns": 84,
+    "date": "1812-07-30"
+   },
+   {
+    "what": "«против 18 тысяч русских» — численность корпуса в рассуждении о возможном соединении корпусов Удино и Макдональда (почти 70 тыс.)",
+    "provenance": {
+     "sourceId": "rossiiskoe-voenno-istoriches-d5cf70",
+     "citationDetail": "статья портала; даты по старому стилю с новым в скобках, напр. «16 (28 по н. ст.) июня 1812 года»",
+     "certainty": "S"
+    },
+    "men": 18000
+   },
+   {
+    "what": "подкрепление ко второму Полоцку: «20 тысяч ополченцев»",
+    "provenance": {
+     "sourceId": "rossiiskoe-voenno-istoriches-d5cf70",
+     "citationDetail": "статья портала; даты по старому стилю с новым в скобках, напр. «16 (28 по н. ст.) июня 1812 года»",
+     "certainty": "S"
+    },
+    "men": 20000,
+    "date": "1812-10-19"
+   }
+  ],
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-87dac5",
+   "citationDetail": "страница раздела «Березина»; даты двойные: «14-16 (26-28) ноября»",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-danube",
+  "side": "russia",
+  "name": "Дунайская (Молдавская) армия; с 21 сентября (3 октября) — соединённая с 3-й армией («3-я Западная армия»)",
+  "level": "army",
+  "nameOriginal": "Молдавская армия",
+  "commanders": [
+   {
+    "name": "П. В. Чичагов, адмирал",
+    "provenance": {
+     "sourceId": "prezidentskaya-biblioteka-im-3d5895",
+     "citationDetail": "«войска 3-й западной армии адмирала Чичагова»",
+     "certainty": "S"
+    },
+    "personId": "chichagov"
+   }
+  ],
+  "composition": "У С. В. Потрашкова — «Молдавская армия»; у Президентской библиотеки и Fondation Napoléon соединённые армии на Березине — «3-я Западная армия».",
+  "strength": [
+   {
+    "what": "«12 (24) ноября Чичагов … отвёл войска (около 30 тыс. человек)» из Борисова",
+    "provenance": {
+     "sourceId": "prezidentskaya-biblioteka-im-3d5895",
+     "citationDetail": "страница раздела «День в истории»; даты двойные: «16 (28) ноября 1812 г.»",
+     "certainty": "S"
+    },
+    "men": 30000,
+    "date": "1812-11-24"
+   }
+  ],
+  "provenance": {
+   "sourceId": "prezidentskaya-biblioteka-im-3d5895",
+   "citationDetail": "страница раздела «День в истории»; даты двойные: «16 (28) ноября 1812 г.»",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "ru-27div",
+  "side": "russia",
+  "name": "Отряд Д. П. Неверовского (27-я пехотная дивизия с приданными частями)",
+  "level": "division",
+  "nameOriginal": "27-я пехотная дивизия",
+  "commanders": [
+   {
+    "name": "Д. П. Неверовский, генерал-майор",
+    "provenance": {
+     "sourceId": "muzei-panorama-borodinskaya-182491",
+     "citationDetail": "страница раздела «Красный» (август 1812 г.); даты по новому стилю",
+     "certainty": "V"
+    }
+   }
+  ],
+  "composition": "«27-я пехотная дивизия, усиленная 4-мя эскадронами драгун, 3-мя казачьими полками и артиллерийской ротой»; дивизия «почти целиком состояла из рекрут, лишь весной 1812 года призванных в армию».",
+  "strength": [],
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-182491",
+   "citationDetail": "страница раздела «Красный» (август 1812 г.); даты по новому стилю",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-vanguard",
+  "side": "russia",
+  "name": "Авангард главной армии в преследовании (М. А. Милорадович)",
+  "level": "detachment",
+  "nameOriginal": "Авангард",
+  "parentId": "ru-main",
+  "commanders": [
+   {
+    "name": "М. А. Милорадович",
+    "provenance": {
+     "sourceId": "prezidentskaya-biblioteka-im-e873f6",
+     "citationDetail": "«3 (15) ноября у села Красное отряд генерала М. А. Милорадовича…»",
+     "certainty": "S"
+    },
+    "personId": "miloradovich"
+   }
+  ],
+  "strength": [],
+  "provenance": {
+   "sourceId": "prezidentskaya-biblioteka-im-e873f6",
+   "citationDetail": "страница раздела «День в истории»; даты двойные: «3 (15) — 6 (18) ноября 1812 г.»",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "ru-militia-moscow",
+  "side": "russia",
+  "name": "Московское ополчение («Московская военная сила»)",
+  "level": "militia",
+  "nameOriginal": "Московское ополчение",
+  "commanders": [
+   {
+    "name": "И. И. Марков (Морков), генерал-лейтенант",
+    "provenance": {
+     "sourceId": "n-v-aleksandrov-n-a-kosterev-876032",
+     "citationDetail": "с. 10: «“Московскую военную силу” возглавил генерал-лейтенант И.И. Марков (Морков)»; избранный 16 июля (ст. ст.) начальником ополчения М. И. Кутузов был утверждён начальником Петербургского ополчения",
+     "certainty": "V"
+    }
+   }
+  ],
+  "composition": "«Всего в Московской губернии было развёрнуто 12 полков ополчения» (с. 10). Округ ополчения — 1-й (по манифесту 18 июля 1812 г.; текст манифеста не открылся).",
+  "strength": [
+   {
+    "what": "«К 18 августа московское ополчение насчитывало 24835 человек»",
+    "provenance": {
+     "sourceId": "n-v-aleksandrov-n-a-kosterev-876032",
+     "citationDetail": "с. 10",
+     "certainty": "V"
+    },
+    "men": 24835,
+    "date": "1812-08-30"
+   },
+   {
+    "what": "«Боевое крещение ополчение (21701 человек) приняло на Бородинском поле»",
+    "provenance": {
+     "sourceId": "n-v-aleksandrov-n-a-kosterev-876032",
+     "citationDetail": "с. 10",
+     "certainty": "V"
+    },
+    "men": 21701,
+    "date": "1812-09-07"
+   },
+   {
+    "what": "«Всего в Отечественной войне 1812 г. участвовали 27672 воина московского ополчения»",
+    "provenance": {
+     "sourceId": "n-v-aleksandrov-n-a-kosterev-876032",
+     "citationDetail": "с. 11",
+     "certainty": "V"
+    },
+    "men": 27672
+   }
+  ],
+  "provenance": {
+   "sourceId": "n-v-aleksandrov-n-a-kosterev-876032",
+   "citationDetail": "статья «Московское ополчение», с. 10–11",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-partisan-dorokhov",
+  "side": "russia",
+  "name": "Армейский партизанский (летучий) отряд И. С. Дорохова",
+  "level": "detachment",
+  "nameOriginal": "отряд Дорохова",
+  "parentId": "ru-main",
+  "commanders": [
+   {
+    "name": "И. С. Дорохов",
+    "provenance": {
+     "sourceId": "n-v-aleksandrov-n-a-kosterev-876032",
+     "citationDetail": "с. 25",
+     "certainty": "V"
+    }
+   }
+  ],
+  "composition": "«Одна из наиболее прославленных операций Дорохова – захват города Вереи»; в операции участвовал «крестьянский партизанский отряд Боровского уезда» (с. 25).",
+  "strength": [],
+  "provenance": {
+   "sourceId": "n-v-aleksandrov-n-a-kosterev-876032",
+   "citationDetail": "с. 25",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-partisan-chushkin",
+  "side": "russia",
+  "name": "Крестьянский партизанский отряд Чушкина (Богородский уезд)",
+  "level": "detachment",
+  "nameOriginal": "отряд Чушкина",
+  "commanders": [
+   {
+    "name": "Чушкин",
+    "provenance": {
+     "sourceId": "n-v-aleksandrov-n-a-kosterev-876032",
+     "citationDetail": "с. 6",
+     "certainty": "V"
+    }
+   }
+  ],
+  "composition": "Крестьяне; в той же статье — отряд Г. М. Курина, «крестьянина села Павлово Вохонской экономической волости», и его соратник Стулов.",
+  "strength": [
+   {
+    "what": "«Командовал отрядом численностью около 1000 чел.»",
+    "provenance": {
+     "sourceId": "n-v-aleksandrov-n-a-kosterev-876032",
+     "citationDetail": "с. 6",
+     "certainty": "V"
+    },
+    "men": 1000
+   }
+  ],
+  "provenance": {
+   "sourceId": "n-v-aleksandrov-n-a-kosterev-876032",
+   "citationDetail": "с. 5–6",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru",
+  "side": "russia",
+  "name": "Российская армия в целом (сухопутные силы империи)",
+  "level": "army",
+  "nameOriginal": "Российская армия",
+  "commanders": [],
+  "composition": "Сводные оценки общей численности — по обзору Н. Н. Трошина; Трошин показывает, что они относятся к разным датам и к разным понятиям (штатная и списочная численность).",
+  "strength": [
+   {
+    "what": "Д. П. Бутурлин (на 1 января 1812 г.): «все сухопутные силы Российской Империи состояли из 517 682 человек регулярных войск»",
+    "provenance": {
+     "sourceId": "n-n-troshin-gosudarstvennyi-6042f3",
+     "citationDetail": "с. 274",
+     "certainty": "V"
+    },
+    "men": 517682,
+    "date": "1812-01-13"
+   },
+   {
+    "what": "А. И. Михайловский-Данилевский (к марту 1812 г.): «регулярную военную силу России составляли … 590 973 человека»",
+    "provenance": {
+     "sourceId": "n-n-troshin-gosudarstvennyi-6042f3",
+     "citationDetail": "с. 274",
+     "certainty": "V"
+    },
+    "men": 590973,
+    "date": "1812-03-13"
+   },
+   {
+    "what": "М. И. Богданович (на 11 июня 1812 г.): регулярные войска «до 480 тыс. человек»",
+    "provenance": {
+     "sourceId": "n-n-troshin-gosudarstvennyi-6042f3",
+     "citationDetail": "с. 277",
+     "certainty": "V"
+    },
+    "men": 480000,
+    "date": "1812-06-23"
+   },
+   {
+    "what": "энциклопедия «Отечественная война 1812 года» (2004): «в начале 1812 г. общая численность российской армии составляла 622 тыс. чел.»; у В. М. Безотосного — «до…",
+    "provenance": {
+     "sourceId": "n-n-troshin-gosudarstvennyi-6042f3",
+     "citationDetail": "с. 279",
+     "certainty": "V"
+    },
+    "men": 622000
+   },
+   {
+    "what": "оценка самого Н. Н. Трошина на начало войны: «русская армия насчитывала 870 тыс. человек»",
+    "provenance": {
+     "sourceId": "n-n-troshin-gosudarstvennyi-6042f3",
+     "citationDetail": "с. 283",
+     "certainty": "V"
+    },
+    "men": 870000
+   }
+  ],
+  "provenance": {
+   "sourceId": "n-n-troshin-gosudarstvennyi-6042f3",
+   "citationDetail": "с. 274–284 (журнальная пагинация по колонтитулам)",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-militia-spb",
+  "side": "russia",
+  "name": "Петербургское ополчение (при корпусе Витгенштейна)",
+  "level": "militia",
+  "nameOriginal": "С.-Петербургское ополчение",
+  "parentId": "ru-c1",
+  "commanders": [],
+  "composition": "«пешие дружины, по численности соответствовавшие батальону»; под Полоцком и на Березине — по 14 дружин, при Чашниках и Смолянах — по 13 (Ю. Л. Жмодиков).",
+  "strength": [],
+  "provenance": {
+   "sourceId": "yu-l-zhmodikov-gosudarstvenn-9955c3",
+   "citationDetail": "номеров страниц статьи в файле нет; приложения 1–3; даты двойные, напр. «6—8 (18—20) октября»",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "ga-3",
+  "side": "coalition",
+  "name": "3-й армейский корпус",
+  "level": "corps",
+  "commanders": [
+   {
+    "personId": "ney",
+    "name": "М. Ней",
+    "provenance": {
+     "sourceId": "fran-ois-guy-hourtoulle-fond-b2fb5e",
+     "citationDetail": "«le commandement du 3e corps»",
+     "certainty": "S"
+    }
+   }
+  ],
+  "strength": [],
+  "provenance": {
+   "sourceId": "fran-ois-guy-hourtoulle-fond-b2fb5e",
+   "citationDetail": "«le commandement du 3e corps»",
+   "certainty": "S"
+  }
+ }
+]

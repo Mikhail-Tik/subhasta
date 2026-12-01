@@ -1,0 +1,1161 @@
+[
+ {
+  "id": "col-ga-1-1",
+  "label": "1-й армейский корпус · маршал",
+  "faction": "coalition",
+  "style": "solid-advance",
+  "scale": "operational",
+  "unitId": "ga-1",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-d956d5",
+   "citationDetail": "страница раздела «Неман»",
+   "certainty": "V"
+  },
+  "path": [
+   {
+    "lat": 54.8985,
+    "lng": 23.9036,
+    "date": "1812-06-24",
+    "place": "Понемунь близ Ковно, р. Неман"
+   },
+   {
+    "lat": 53.9006,
+    "lng": 27.559,
+    "date": "1812-07-08",
+    "place": "Минск"
+   },
+   {
+    "lat": 53.79,
+    "lng": 30.3,
+    "date": "1812-07-23",
+    "place": "Салтановка (под Могилёвом)"
+   },
+   {
+    "lat": 54.7818,
+    "lng": 32.0401,
+    "date": "1812-08-17",
+    "place": "Смоленск"
+   }
+  ]
+ },
+ {
+  "id": "col-ga-1-2",
+  "label": "1-й армейский корпус · маршал",
+  "faction": "coalition",
+  "style": "retreat-dashed",
+  "scale": "operational",
+  "unitId": "ga-1",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "prezidentskaya-biblioteka-im-cb95d6",
+   "citationDetail": "страница раздела «День в истории»; даты двойные: «4 (16) августа», «в ночь на 6 (18) августа»",
+   "certainty": "S"
+  },
+  "path": [
+   {
+    "lat": 54.7818,
+    "lng": 32.0401,
+    "date": "1812-08-17",
+    "place": "Смоленск"
+   },
+   {
+    "lat": 55.5525,
+    "lng": 34.9944,
+    "date": "1812-10-31",
+    "place": "Гжатск"
+   },
+   {
+    "lat": 55.2116,
+    "lng": 34.2958,
+    "date": "1812-11-03",
+    "place": "Вязьма"
+   }
+  ]
+ },
+ {
+  "id": "col-ga-cav-1",
+  "label": "Авангард Великой армии (резервная кавалерия) под…",
+  "faction": "coalition",
+  "style": "solid-advance",
+  "scale": "operational",
+  "unitId": "ga-cav",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "fondation-napol-on-napoleon-addd33",
+   "citationDetail": "«On 25 July, Murat came across Ostermann-Tolstoy's forces»",
+   "certainty": "S"
+  },
+  "path": [
+   {
+    "lat": 55.15,
+    "lng": 29.8,
+    "date": "1812-07-25",
+    "place": "Островно"
+   },
+   {
+    "lat": 54.5606,
+    "lng": 31.4256,
+    "date": "1812-08-14",
+    "place": "Красный"
+   },
+   {
+    "lat": 54.7818,
+    "lng": 32.0401,
+    "date": "1812-08-15",
+    "place": "Смоленск"
+   },
+   {
+    "lat": 55.752,
+    "lng": 37.6175,
+    "date": "1812-09-14",
+    "place": "Москва"
+   },
+   {
+    "lat": 55.4311,
+    "lng": 37.5447,
+    "date": "1812-09-25",
+    "place": "Подольск"
+   },
+   {
+    "lat": 55.24,
+    "lng": 37.02,
+    "date": "1812-10-04",
+    "place": "Винково, р. Чернишня"
+   },
+   {
+    "lat": 55.24,
+    "lng": 37.02,
+    "date": "1812-10-18",
+    "place": "Тарутино (Винково)"
+   }
+  ]
+ },
+ {
+  "id": "col-ga-3-1",
+  "label": "3-й армейский корпус · Ней",
+  "faction": "coalition",
+  "style": "solid-advance",
+  "scale": "operational",
+  "unitId": "ga-3",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-bf14dd",
+   "citationDetail": "«Войска Великой армии под командованием И. Мюрата и М. Нея подступили к Смоленску днем 15 августа»",
+   "certainty": "V"
+  },
+  "path": [
+   {
+    "lat": 54.7818,
+    "lng": 32.0401,
+    "date": "1812-08-15",
+    "place": "Смоленск"
+   },
+   {
+    "lat": 54.7818,
+    "lng": 32.0401,
+    "date": "1812-08-17",
+    "place": "Смоленск"
+   }
+  ]
+ },
+ {
+  "id": "col-ga-3-2",
+  "label": "3-й армейский корпус · Ней",
+  "faction": "coalition",
+  "style": "retreat-dashed",
+  "scale": "operational",
+  "unitId": "ga-3",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "prezidentskaya-biblioteka-im-cb95d6",
+   "citationDetail": "страница раздела «День в истории»; даты двойные: «4 (16) августа», «в ночь на 6 (18) августа»",
+   "certainty": "S"
+  },
+  "path": [
+   {
+    "lat": 54.7818,
+    "lng": 32.0401,
+    "date": "1812-08-17",
+    "place": "Смоленск"
+   },
+   {
+    "lat": 55.2116,
+    "lng": 34.2958,
+    "date": "1812-11-03",
+    "place": "Вязьма"
+   },
+   {
+    "lat": 54.32,
+    "lng": 28.35,
+    "date": "1812-11-27",
+    "place": "Студёнка на Березине"
+   }
+  ]
+ },
+ {
+  "id": "col-ga-4-2",
+  "label": "4-й армейский корпус (итальянский) · Италии",
+  "faction": "coalition",
+  "style": "retreat-dashed",
+  "scale": "operational",
+  "unitId": "ga-4",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-d956d5",
+   "citationDetail": "страница раздела «Неман»",
+   "certainty": "V"
+  },
+  "path": [
+   {
+    "lat": 54.63,
+    "lng": 23.94,
+    "date": "1812-06-25",
+    "place": "Пилоны (Пилоняй), р. Неман, южнее Ковно"
+   },
+   {
+    "lat": 55.0167,
+    "lng": 36.4667,
+    "date": "1812-10-23",
+    "place": "Малоярославец"
+   },
+   {
+    "lat": 55.0167,
+    "lng": 36.4667,
+    "date": "1812-10-24",
+    "place": "Малоярославец"
+   },
+   {
+    "lat": 55.2116,
+    "lng": 34.2958,
+    "date": "1812-11-03",
+    "place": "Вязьма"
+   },
+   {
+    "lat": 54.5606,
+    "lng": 31.4256,
+    "date": "1812-11-16",
+    "place": "Красный"
+   }
+  ]
+ },
+ {
+  "id": "col-ru-1-1",
+  "label": "1-я Западная армия · инфантерии",
+  "faction": "russia",
+  "style": "retreat-dashed",
+  "scale": "operational",
+  "unitId": "ru-1",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-d956d5",
+   "citationDetail": "страница раздела «Неман»",
+   "certainty": "V"
+  },
+  "path": [
+   {
+    "lat": 54.6872,
+    "lng": 25.2797,
+    "date": "1812-06-24",
+    "place": "район Вильно"
+   },
+   {
+    "lat": 54.7818,
+    "lng": 32.0401,
+    "date": "1812-08-02",
+    "place": "Смоленск"
+   },
+   {
+    "lat": 54.7818,
+    "lng": 32.0401,
+    "date": "1812-08-03",
+    "place": "Смоленск"
+   },
+   {
+    "lat": 54.7818,
+    "lng": 32.0401,
+    "date": "1812-08-07",
+    "place": "под Смоленском"
+   }
+  ]
+ },
+ {
+  "id": "col-ru-2-1",
+  "label": "2-я Западная армия · инфантерии",
+  "faction": "russia",
+  "style": "retreat-dashed",
+  "scale": "operational",
+  "unitId": "ru-2",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "fondation-napol-on-napoleon-addd33",
+   "citationDetail": "запись 23 июля (Battle of Saltanovka)",
+   "certainty": "S"
+  },
+  "path": [
+   {
+    "lat": 53.79,
+    "lng": 30.3,
+    "date": "1812-07-23",
+    "place": "Салтановка (под Могилёвом)"
+   },
+   {
+    "lat": 54.7818,
+    "lng": 32.0401,
+    "date": "1812-08-02",
+    "place": "Смоленск"
+   },
+   {
+    "lat": 54.7818,
+    "lng": 32.0401,
+    "date": "1812-08-03",
+    "place": "Смоленск"
+   }
+  ]
+ },
+ {
+  "id": "col-ru-3-1",
+  "label": "3-я Резервная обсервационная армия · кавалерии",
+  "faction": "russia",
+  "style": "retreat-dashed",
+  "scale": "operational",
+  "unitId": "ru-3",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "s-v-potrashkov-gosudarstvenn-9ca2f4",
+   "citationDetail": "с. 7 (или 8): «13 июля был занят Брест»",
+   "certainty": "V"
+  },
+  "path": [
+   {
+    "lat": 52.0976,
+    "lng": 23.7341,
+    "date": "1812-07-25",
+    "place": "Брест"
+   },
+   {
+    "lat": 52.2138,
+    "lng": 24.3564,
+    "date": "1812-07-27",
+    "place": "Кобрин"
+   },
+   {
+    "lat": 52.2031,
+    "lng": 24.7836,
+    "date": "1812-08-01",
+    "place": "Антополь"
+   },
+   {
+    "lat": 52.37,
+    "lng": 24.5,
+    "date": "1812-08-12",
+    "place": "Городечно"
+   },
+   {
+    "lat": 51.6667,
+    "lng": 24.5167,
+    "date": "1812-08-19",
+    "place": "Ратно"
+   },
+   {
+    "lat": 50.75,
+    "lng": 25.33,
+    "date": "1812-10-03",
+    "place": "правый берег р. Стырь (Волынь)"
+   }
+  ]
+ },
+ {
+  "id": "col-ru-main-1",
+  "label": "Главная (соединённая) армия под командованием М. И.…",
+  "faction": "russia",
+  "style": "retreat-dashed",
+  "scale": "operational",
+  "unitId": "ru-main",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "rossiiskoe-voenno-istoriches-ee6ec8",
+   "citationDetail": "«4 (16) сентября» … «неожиданно для всех повернула на запад»",
+   "certainty": "S"
+  },
+  "path": [
+   {
+    "lat": 55.555,
+    "lng": 38.08,
+    "date": "1812-09-16",
+    "place": "Боровский перевоз через Москву-реку (у нынешнего Чулкова)"
+   },
+   {
+    "lat": 55.4311,
+    "lng": 37.5447,
+    "date": "1812-09-18",
+    "place": "Тульская дорога у Подольска"
+   },
+   {
+    "lat": 55.4167,
+    "lng": 37.2667,
+    "date": "1812-09-20",
+    "place": "Красная Пахра, укреплённый лагерь"
+   },
+   {
+    "lat": 55.4167,
+    "lng": 37.2667,
+    "date": "1812-09-21",
+    "place": "Красная Пахра, Старая Калужская дорога"
+   },
+   {
+    "lat": 55.4167,
+    "lng": 37.2667,
+    "date": "1812-09-21",
+    "place": "Красная Пахра"
+   },
+   {
+    "lat": 55.4167,
+    "lng": 37.2667,
+    "date": "1812-09-26",
+    "place": "Красная Пахра"
+   },
+   {
+    "lat": 55.39,
+    "lng": 37.21,
+    "date": "1812-09-29",
+    "place": "Бабенки, левый берег р. Мочи"
+   },
+   {
+    "lat": 55.25,
+    "lng": 37.05,
+    "date": "1812-10-01",
+    "place": "Спас-Купля"
+   },
+   {
+    "lat": 55.215,
+    "lng": 36.977,
+    "date": "1812-10-02",
+    "place": "Тарутино"
+   },
+   {
+    "lat": 55.215,
+    "lng": 36.977,
+    "date": "1812-10-03",
+    "place": "Тарутино, р. Нара"
+   }
+  ]
+ },
+ {
+  "id": "col-ru-main-2",
+  "label": "Главная (соединённая) армия под командованием М. И.…",
+  "faction": "russia",
+  "style": "solid-advance",
+  "scale": "operational",
+  "unitId": "ru-main",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "v-a-bessonov-gosudarstvennyi-b86da3",
+   "citationDetail": "текст без печатных номеров страниц; даты по старому стилю (сноска 7: «В тексте даты приводятся по старому стилю»)",
+   "certainty": "S"
+  },
+  "path": [
+   {
+    "lat": 55.215,
+    "lng": 36.977,
+    "date": "1812-10-03",
+    "place": "Тарутино, р. Нара"
+   },
+   {
+    "lat": 54.6872,
+    "lng": 25.2797,
+    "date": "1812-12-12",
+    "place": "Вильна"
+   }
+  ]
+ },
+ {
+  "id": "col-ru-rearguard-1",
+  "label": "Арьергард главной армии (М. А. Милорадович) · Милорадович",
+  "faction": "russia",
+  "style": "retreat-dashed",
+  "scale": "operational",
+  "unitId": "ru-rearguard",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+   "citationDetail": "с. 1",
+   "certainty": "V"
+  },
+  "path": [
+   {
+    "lat": 55.752,
+    "lng": 37.6175,
+    "date": "1812-09-14",
+    "place": "Москва — Рязанская дорога"
+   },
+   {
+    "lat": 55.5,
+    "lng": 37.36,
+    "date": "1812-09-21",
+    "place": "Десна, Старая Калужская дорога"
+   },
+   {
+    "lat": 55.44,
+    "lng": 37.49,
+    "date": "1812-09-25",
+    "place": "Дубровицы, р. Десна"
+   },
+   {
+    "lat": 55.38,
+    "lng": 37.21,
+    "date": "1812-09-29",
+    "place": "Чириково"
+   },
+   {
+    "lat": 55.326,
+    "lng": 37.177,
+    "date": "1812-10-02",
+    "place": "Вороново"
+   },
+   {
+    "lat": 55.25,
+    "lng": 37.05,
+    "date": "1812-10-03",
+    "place": "Спас-Купля"
+   },
+   {
+    "lat": 55.24,
+    "lng": 37.02,
+    "date": "1812-10-04",
+    "place": "Винково, р. Чернишня"
+   }
+  ]
+ },
+ {
+  "id": "col-ga-5-1",
+  "label": "5-й (польский) армейский корпус · Понятовский",
+  "faction": "coalition",
+  "style": "solid-advance",
+  "scale": "operational",
+  "unitId": "ga-5",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+   "citationDetail": "с. 9, 12–13",
+   "certainty": "V"
+  },
+  "path": [
+   {
+    "lat": 55.4311,
+    "lng": 37.5447,
+    "date": "1812-09-25",
+    "place": "Подольск"
+   },
+   {
+    "lat": 55.38,
+    "lng": 37.21,
+    "date": "1812-09-29",
+    "place": "Чириково"
+   }
+  ]
+ },
+ {
+  "id": "col-ga-5-2",
+  "label": "5-й (польский) армейский корпус · Понятовский",
+  "faction": "coalition",
+  "style": "retreat-dashed",
+  "scale": "operational",
+  "unitId": "ga-5",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+   "citationDetail": "с. 15–16",
+   "certainty": "V"
+  },
+  "path": [
+   {
+    "lat": 55.38,
+    "lng": 37.21,
+    "date": "1812-09-29",
+    "place": "Чириково"
+   },
+   {
+    "lat": 55.2116,
+    "lng": 34.2958,
+    "date": "1812-11-03",
+    "place": "Вязьма"
+   }
+  ]
+ },
+ {
+  "id": "col-ga-2-1",
+  "label": "2-й армейский корпус · маршал",
+  "faction": "coalition",
+  "style": "solid-advance",
+  "scale": "operational",
+  "unitId": "ga-2",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "rossiiskoe-voenno-istoriches-d5cf70",
+   "citationDetail": "статья портала; даты по старому стилю с новым в скобках, напр. «16 (28 по н. ст.) июня 1812 года»",
+   "certainty": "S"
+  },
+  "path": [
+   {
+    "lat": 55.25,
+    "lng": 24.75,
+    "date": "1812-06-28",
+    "place": "Вилькомир"
+   },
+   {
+    "lat": 55.87,
+    "lng": 28.6,
+    "date": "1812-07-30",
+    "place": "Якубово — Клястицы"
+   },
+   {
+    "lat": 55.4879,
+    "lng": 28.7856,
+    "date": "1812-08-17",
+    "place": "Полоцк"
+   },
+   {
+    "lat": 55.4879,
+    "lng": 28.7856,
+    "date": "1812-10-18",
+    "place": "Полоцк"
+   }
+  ]
+ },
+ {
+  "id": "col-ga-2-2",
+  "label": "2-й армейский корпус · маршал",
+  "faction": "coalition",
+  "style": "retreat-dashed",
+  "scale": "operational",
+  "unitId": "ga-2",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "fondation-napol-on-napoleon-1460af",
+   "citationDetail": "запись 18 октября",
+   "certainty": "S"
+  },
+  "path": [
+   {
+    "lat": 55.4879,
+    "lng": 28.7856,
+    "date": "1812-10-18",
+    "place": "Полоцк"
+   },
+   {
+    "lat": 54.2279,
+    "lng": 28.505,
+    "date": "1812-11-23",
+    "place": "Борисов"
+   },
+   {
+    "lat": 54.32,
+    "lng": 28.35,
+    "date": "1812-11-27",
+    "place": "Студёнка на Березине"
+   },
+   {
+    "lat": 54.32,
+    "lng": 28.35,
+    "date": "1812-11-28",
+    "place": "правый берег Березины у Студёнки"
+   }
+  ]
+ },
+ {
+  "id": "col-ga-9-2",
+  "label": "9-й армейский корпус · маршал",
+  "faction": "coalition",
+  "style": "retreat-dashed",
+  "scale": "operational",
+  "unitId": "ga-9",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "fondation-napol-on-napoleon-1460af",
+   "citationDetail": "«On the 13th – 14th November, Victor attempted an attack on Wittgenstein's men near Smoliany»",
+   "certainty": "S"
+  },
+  "path": [
+   {
+    "lat": 54.6,
+    "lng": 30.06,
+    "date": "1812-11-13",
+    "place": "Смоляны"
+   },
+   {
+    "lat": 54.32,
+    "lng": 28.35,
+    "date": "1812-11-27",
+    "place": "Студёнка на Березине"
+   },
+   {
+    "lat": 54.32,
+    "lng": 28.33,
+    "date": "1812-11-28",
+    "place": "левый берег Березины у Студёнки"
+   }
+  ]
+ },
+ {
+  "id": "col-ru-c1-1",
+  "label": "1-й пехотный корпус (отдельный корпус на петербургском…",
+  "faction": "russia",
+  "style": "retreat-dashed",
+  "scale": "operational",
+  "unitId": "ru-c1",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "rossiiskoe-voenno-istoriches-d5cf70",
+   "citationDetail": "статья портала; даты по старому стилю с новым в скобках, напр. «16 (28 по н. ст.) июня 1812 года»",
+   "certainty": "S"
+  },
+  "path": [
+   {
+    "lat": 55.25,
+    "lng": 24.75,
+    "date": "1812-06-28",
+    "place": "Вилькомир"
+   },
+   {
+    "lat": 55.87,
+    "lng": 28.6,
+    "date": "1812-07-28",
+    "place": "Клястицы"
+   },
+   {
+    "lat": 55.87,
+    "lng": 28.6,
+    "date": "1812-07-30",
+    "place": "Якубово — Клястицы"
+   },
+   {
+    "lat": 55.83,
+    "lng": 28.75,
+    "date": "1812-08-01",
+    "place": "переправа через Дриссу (Боярщина)"
+   },
+   {
+    "lat": 55.4879,
+    "lng": 28.7856,
+    "date": "1812-08-17",
+    "place": "Полоцк"
+   }
+  ]
+ },
+ {
+  "id": "col-ru-c1-2",
+  "label": "1-й пехотный корпус (отдельный корпус на петербургском…",
+  "faction": "russia",
+  "style": "solid-advance",
+  "scale": "operational",
+  "unitId": "ru-c1",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "fondation-napol-on-napoleon-addd33",
+   "citationDetail": "записи 17–18 августа",
+   "certainty": "S"
+  },
+  "path": [
+   {
+    "lat": 55.4879,
+    "lng": 28.7856,
+    "date": "1812-08-17",
+    "place": "Полоцк"
+   },
+   {
+    "lat": 55.4879,
+    "lng": 28.7856,
+    "date": "1812-10-18",
+    "place": "Полоцк"
+   },
+   {
+    "lat": 55.4879,
+    "lng": 28.7856,
+    "date": "1812-10-19",
+    "place": "Полоцк"
+   },
+   {
+    "lat": 54.8585,
+    "lng": 29.1617,
+    "date": "1812-10-31",
+    "place": "Чашники"
+   },
+   {
+    "lat": 54.6,
+    "lng": 30.06,
+    "date": "1812-11-13",
+    "place": "Смоляны"
+   },
+   {
+    "lat": 54.32,
+    "lng": 28.33,
+    "date": "1812-11-27",
+    "place": "левый берег Березины у Студёнки"
+   },
+   {
+    "lat": 54.32,
+    "lng": 28.35,
+    "date": "1812-11-29",
+    "place": "Студёнка"
+   }
+  ]
+ },
+ {
+  "id": "col-ru-danube-2",
+  "label": "Дунайская (Молдавская) армия; с 21 сентября (3 октября) —…",
+  "faction": "russia",
+  "style": "solid-advance",
+  "scale": "operational",
+  "unitId": "ru-danube",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "fondation-napol-on-napoleon-1460af",
+   "citationDetail": "запись 22 ноября: «moved his headquarters across the river Berezina and into the town of Borisov»",
+   "certainty": "S"
+  },
+  "path": [
+   {
+    "lat": 54.2279,
+    "lng": 28.505,
+    "date": "1812-11-22",
+    "place": "Борисов"
+   },
+   {
+    "lat": 54.2279,
+    "lng": 28.505,
+    "date": "1812-11-24",
+    "place": "Борисов"
+   },
+   {
+    "lat": 54.2279,
+    "lng": 28.505,
+    "date": "1812-11-26",
+    "place": "Березина у Борисова"
+   },
+   {
+    "lat": 54.3,
+    "lng": 28.4,
+    "date": "1812-11-28",
+    "place": "правый берег Березины"
+   }
+  ]
+ },
+ {
+  "id": "col-ga-7-1",
+  "label": "7-й (саксонский) армейский корпус · Ренье",
+  "faction": "coalition",
+  "style": "solid-advance",
+  "scale": "operational",
+  "unitId": "ga-7",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "v-v-adadurov-gosudarstvennyi-9202dd",
+   "citationDetail": "сноска 10",
+   "certainty": "S"
+  },
+  "path": [
+   {
+    "lat": 52.37,
+    "lng": 24.5,
+    "date": "1812-08-12",
+    "place": "Подубно"
+   },
+   {
+    "lat": 51.4886,
+    "lng": 23.9364,
+    "date": "1812-08-21",
+    "place": "Шацк"
+   },
+   {
+    "lat": 51.2264,
+    "lng": 24.0372,
+    "date": "1812-08-25",
+    "place": "Любомль"
+   },
+   {
+    "lat": 51.2153,
+    "lng": 24.7086,
+    "date": "1812-08-28",
+    "place": "р. Стырь у Ковеля"
+   }
+  ]
+ },
+ {
+  "id": "col-ga-austria-1",
+  "label": "Австрийский вспомогательный (обсервационный) корпус ·…",
+  "faction": "coalition",
+  "style": "solid-advance",
+  "scale": "operational",
+  "unitId": "ga-austria",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "v-v-adadurov-gosudarstvennyi-9202dd",
+   "citationDetail": "сноска 11",
+   "certainty": "S"
+  },
+  "path": [
+   {
+    "lat": 52.37,
+    "lng": 24.5,
+    "date": "1812-08-13",
+    "place": "Городечно"
+   },
+   {
+    "lat": 50.766,
+    "lng": 25.003,
+    "date": "1812-09-21",
+    "place": "Торчин"
+   },
+   {
+    "lat": 51.55,
+    "lng": 23.6,
+    "date": "1812-09-30",
+    "place": "левый берег Западного Буга"
+   }
+  ]
+ },
+ {
+  "id": "col-ru-27div-1",
+  "label": "Отряд Д. П. Неверовского (27-я пехотная дивизия с…",
+  "faction": "russia",
+  "style": "retreat-dashed",
+  "scale": "operational",
+  "unitId": "ru-27div",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-182491",
+   "citationDetail": "страница раздела «Красный» (август 1812 г.); даты по новому стилю",
+   "certainty": "V"
+  },
+  "path": [
+   {
+    "lat": 54.5606,
+    "lng": 31.4256,
+    "date": "1812-08-14",
+    "place": "Красный"
+   },
+   {
+    "lat": 54.7818,
+    "lng": 32.0401,
+    "date": "1812-08-15",
+    "place": "Смоленск"
+   }
+  ]
+ },
+ {
+  "id": "col-ru-vanguard-2",
+  "label": "Авангард главной армии в преследовании (М. А. Милорадович)…",
+  "faction": "russia",
+  "style": "solid-advance",
+  "scale": "operational",
+  "unitId": "ru-vanguard",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "prezidentskaya-biblioteka-im-76e362",
+   "citationDetail": "страница раздела «День в истории»; дата двойная: «22 октября (3 ноября) 1812 года»",
+   "certainty": "S"
+  },
+  "path": [
+   {
+    "lat": 55.2116,
+    "lng": 34.2958,
+    "date": "1812-11-03",
+    "place": "Вязьма"
+   },
+   {
+    "lat": 54.5606,
+    "lng": 31.4256,
+    "date": "1812-11-15",
+    "place": "Красный"
+   }
+  ]
+ },
+ {
+  "id": "col-ga-2",
+  "label": "Великая армия · I",
+  "faction": "coalition",
+  "style": "retreat-dashed",
+  "scale": "operational",
+  "unitId": "ga",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-a15434",
+   "citationDetail": "страница раздела «Вильна» (финал кампании); даты в цитатах мемуаристов — по новому стилю, дата манифеста помечена «по старому стилю»",
+   "certainty": "V"
+  },
+  "path": [
+   {
+    "lat": 54.6872,
+    "lng": 25.2797,
+    "date": "1812-12-09",
+    "place": "Вильна"
+   },
+   {
+    "lat": 54.8985,
+    "lng": 23.9036,
+    "date": "1812-12-14",
+    "place": "Ковно, р. Неман"
+   }
+  ]
+ },
+ {
+  "id": "col-ru-militia-spb-2",
+  "label": "Петербургское ополчение (при корпусе Витгенштейна)",
+  "faction": "russia",
+  "style": "solid-advance",
+  "scale": "operational",
+  "unitId": "ru-militia-spb",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "yu-l-zhmodikov-gosudarstvenn-9955c3",
+   "citationDetail": "номеров страниц статьи в файле нет; приложения 1–3; даты двойные, напр. «6—8 (18—20) октября»",
+   "certainty": "S"
+  },
+  "path": [
+   {
+    "lat": 55.4879,
+    "lng": 28.7856,
+    "date": "1812-10-18",
+    "place": "Полоцк"
+   },
+   {
+    "lat": 54.8585,
+    "lng": 29.1617,
+    "date": "1812-10-31",
+    "place": "Чашники"
+   },
+   {
+    "lat": 55.1904,
+    "lng": 30.2049,
+    "date": "1812-11-07",
+    "place": "Витебск"
+   },
+   {
+    "lat": 54.6,
+    "lng": 30.06,
+    "date": "1812-11-13",
+    "place": "Смоляны"
+   },
+   {
+    "lat": 54.32,
+    "lng": 28.35,
+    "date": "1812-11-26",
+    "place": "Березина у Студёнки"
+   }
+  ]
+ },
+ {
+  "id": "col-ru-cossacks-1",
+  "label": "Казачьи полки при главной армии · Платов",
+  "faction": "russia",
+  "style": "retreat-dashed",
+  "scale": "operational",
+  "unitId": "ru-cossacks",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "fondation-napol-on-napoleon-addd33",
+   "citationDetail": "«Platov's cossacks ambushed Jerome's advanced Polish lancers on 8, 9 and 10 July»",
+   "certainty": "S"
+  },
+  "path": [
+   {
+    "lat": 53.4537,
+    "lng": 26.4729,
+    "date": "1812-07-08",
+    "place": "Кореличи — Мир"
+   },
+   {
+    "lat": 55.5069,
+    "lng": 36.017,
+    "date": "1812-09-08",
+    "place": "Можайск"
+   }
+  ]
+ },
+ {
+  "id": "col-ru-cossacks-2",
+  "label": "Казачьи полки при главной армии · Платов",
+  "faction": "russia",
+  "style": "solid-advance",
+  "scale": "operational",
+  "unitId": "ru-cossacks",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "n-v-aleksandrov-n-a-kosterev-876032",
+   "citationDetail": "с. 9",
+   "certainty": "V"
+  },
+  "path": [
+   {
+    "lat": 55.5069,
+    "lng": 36.017,
+    "date": "1812-09-08",
+    "place": "Можайск"
+   },
+   {
+    "lat": 55.2116,
+    "lng": 34.2958,
+    "date": "1812-11-03",
+    "place": "Вязьма"
+   }
+  ]
+ },
+ {
+  "id": "col-ru-c6-1",
+  "label": "6-й пехотный корпус · инфантерии",
+  "faction": "russia",
+  "style": "retreat-dashed",
+  "scale": "operational",
+  "unitId": "ru-c6",
+  "progressStart": 0,
+  "progressEnd": 1,
+  "provenance": {
+   "sourceId": "prezidentskaya-biblioteka-im-cb95d6",
+   "citationDetail": "страница раздела «День в истории»; даты двойные: «4 (16) августа», «в ночь на 6 (18) августа»",
+   "certainty": "S"
+  },
+  "path": [
+   {
+    "lat": 54.7818,
+    "lng": 32.0401,
+    "date": "1812-08-17",
+    "place": "Смоленск"
+   },
+   {
+    "lat": 54.79,
+    "lng": 32.05,
+    "date": "1812-08-18",
+    "place": "Смоленск — правый берег Днепра"
+   }
+  ]
+ }
+]

@@ -1,0 +1,877 @@
+[
+ {
+  "id": "fr-fusilier",
+  "side": "coalition",
+  "army": "Великая армия (Франция)",
+  "arm": "infantry",
+  "rank": "рядовой",
+  "name": "Линейная пехота, фузилёр",
+  "year": "1806–1812",
+  "parts": [
+   {
+    "part": "headgear",
+    "text": "Кивер (shako): «En 1806, le shako est adopté pour remplacer le traditionnel chapeau de feutre à deux ou trois cornes» — с 1806 г. заменил войлочную двух- или треугольную шляпу. Чешуйчатые подбородные ремни: «des jugulaires de cuir cousues d'écailles de cuivre» (кожаные, обшитые медной чешуёй). Высота кивера в источнике не дана. Перевод редакции.",
+    "provenance": {
+     "sourceId": "fran-ois-houdecek-fondation-eb4fff",
+     "citationDetail": "раздел о кивере",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "plate",
+    "text": "Спереди — медная бляха с номером полка: «la plaque de cuivre qui, ornant le devant de la coiffure, porte le numéro du régiment». Перевод редакции.",
+    "provenance": {
+     "sourceId": "fran-ois-houdecek-fondation-bfa7c3",
+     "citationDetail": "раздел о кивере",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "plume",
+    "text": "Кивер «surmontée d'un plumet puis d'une houpette (pompon) de la couleur de la compagnie du soldat» — сначала султан, затем помпон цвета роты солдата. Цвета рот в источнике не названы. Перевод редакции.",
+    "provenance": {
+     "sourceId": "fran-ois-houdecek-fondation-bfa7c3",
+     "citationDetail": "раздел о кивере",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "cords",
+    "text": "В дни парадов — кистевой шнур: «un cordon de schako (supprimé en 1810 mais conservé par certaine unité)» — отменён в 1810 г., но кое-где сохранялся. Перевод редакции.",
+    "provenance": {
+     "sourceId": "fran-ois-houdecek-fondation-bfa7c3",
+     "citationDetail": "раздел о кивере",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "coat",
+    "text": "Мундир «à la française» начала Империи «très proche de celui de 1793 par la couleur, le bleu national» — по цвету («национальный синий») близок к мундиру 1793 г.; к концу периода силуэт сужается, талия поднимается. По регламенту, изданному в январе 1812 г., солдат получает «un habit-veste de coupe plus ample portant des basques courtes pour ne pas gêner la marche» — мундир-куртку свободного…",
+    "provenance": {
+     "sourceId": "fran-ois-houdecek-fondation-bfa7c3",
+     "citationDetail": "раздел о мундире; «Le nouveau règlement est publié en janvier 1812»",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "trousers",
+    "text": "Кюлоты, гетры и чулки мешали на марше и заменялись широкими штанами из ранца («le pantalon ample»); по регламенту 1812 г. «la culotte est abandonnée au profit du pantalon serré dans le bas par des guêtres» — кюлоты упразднены в пользу панталон, стянутых внизу гетрами. Цвет не назван. Перевод редакции.",
+    "provenance": {
+     "sourceId": "fran-ois-houdecek-fondation-bfa7c3",
+     "citationDetail": "раздел о мундире",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "footwear",
+    "text": "Башмаки: у солдата «trois paires de souliers, dont on ne distingue pas le pied droit du pied gauche»; «Les semelles sont cloutées, et il n'existe que trois tailles» — три пары, без различия правой и левой ноги, подошвы на гвоздях, всего три размера. Перевод редакции.",
+    "provenance": {
+     "sourceId": "fran-ois-houdecek-fondation-bfa7c3",
+     "citationDetail": "раздел об обуви",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "belts",
+    "text": "Портупеи и перевязи белые: в списке принадлежностей для ухода — «blanc pour les buffleteries». Перевод редакции.",
+    "provenance": {
+     "sourceId": "fran-ois-houdecek-fondation-bfa7c3",
+     "citationDetail": "раздел о ранце и уходе за снаряжением",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "cartridge-box",
+    "text": "Патронная сума (giberne) вмещает до 35 патронов: «La giberne peut porter jusque 35 cartouches». Перевод редакции.",
+    "provenance": {
+     "sourceId": "fran-ois-houdecek-fondation-bfa7c3",
+     "citationDetail": "раздел о ружье и суме",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "other",
+    "text": "Шинель: «à partir de1806, une capote de drap gris ou beige» — с 1806 г. шинель серого или бежевого сукна; в хорошую погоду её носят на ранце, пристёгнутой двумя ремнями. Ранец (havresac) «fait de peau de vache et supporté par deux bretelles» — из коровьей кожи на двух лямках. Полная выкладка — «environ 20 kg», на деле — «jusqu'à 30 kg». Холодное оружие — тесак «briquet». Перевод редакции.",
+    "provenance": {
+     "sourceId": "fran-ois-houdecek-fondation-bfa7c3",
+     "citationDetail": "разделы о шинели, ранце и выкладке",
+     "certainty": "S"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "coatee",
+   "headgear": "shako",
+   "coat": "#26407a",
+   "facing": "unknown",
+   "trousers": "unknown",
+   "belts": "#ece7da",
+   "headgearColour": "unknown",
+   "metal": "gold",
+   "weapon": "musket"
+  },
+  "provenance": {
+   "sourceId": "fran-ois-houdecek-fondation-eb4fff",
+   "citationDetail": "вся статья",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "fr-guard-grenadier",
+  "side": "coalition",
+  "army": "Великая армия (Франция), Императорская гвардия",
+  "arm": "guard",
+  "rank": "рядовой",
+  "name": "Пешие гренадеры Императорской гвардии (Старая гвардия)",
+  "year": "Первая империя",
+  "parts": [
+   {
+    "part": "coat",
+    "text": "«Sur cet uniforme les couleurs blanche et bleue dominent» — в мундире преобладают белый и синий цвета. Перевод редакции.",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-ff4378",
+     "citationDetail": "текст о манекене",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "epaulettes",
+    "text": "«Ses épaulettes rouges» — эполеты красные. По Ж.-Ф. Брюну, эполеты и султан отличают гренадер (красные) от егерей (красно-зелёные): «Épaulettes et plumet de bonnet permettent de leur côté de distinguer les grenadiers (rouge) des chasseurs (rouge et vert)». Перевод редакции.",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-jean-cc0309",
+     "citationDetail": "текст о манекене; статья Брюна, раздел об униформе",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "headgear",
+    "text": "Медвежья шапка — «bonnet (= dit ourson)». По Брюну: «Dit aussi « ourson » ou « bonnet d'oursin », il équipait à partir de la Révolution les grenadiers»; «Théoriquement en poil d'ourson, il est parfois confectionné en poils de chèvre à la fin de l'Empire»; встречаются варианты — «présence ou absence de plaque frontale, de calotte au sommet ou de visière». Высота не дана. Перевод редакции.",
+    "provenance": {
+     "sourceId": "jean-fran-ois-brun-universit-d7494c",
+     "citationDetail": "раздел о медвежьей шапке",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "cords",
+    "text": "Для парадной формы к шапке добавляют лишь шнур и султан: «y ajoutant seulement, pour la grande tenue, cordon et plumet». Перевод редакции.",
+    "provenance": {
+     "sourceId": "jean-fran-ois-brun-fondation-75143c",
+     "citationDetail": "раздел о медвежьей шапке",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "plume",
+    "text": "Султан гренадер — красный («grenadiers (rouge)»). Перевод редакции.",
+    "provenance": {
+     "sourceId": "jean-fran-ois-brun-fondation-75143c",
+     "citationDetail": "раздел об униформе",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "buttons",
+    "text": "Общая для всей гвардии пуговица — «le bouton timbré d'une aigle couronnée» (с оттиском коронованного орла). Металл не назван. Перевод редакции.",
+    "provenance": {
+     "sourceId": "jean-fran-ois-brun-fondation-75143c",
+     "citationDetail": "раздел об униформе",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "footwear",
+    "text": "«Ses souliers de cuir surmontés de guêtres blanches montant jusqu'aux genoux» — кожаные башмаки и белые гетры до колен; «Ses gants blancs» — белые перчатки. По Брюну, Старая гвардия сохраняет «légèrement désuet» облик «avec ses guêtres blanches». Перевод редакции.",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-d2dbbd",
+     "citationDetail": "текст о манекене",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "other",
+    "text": "Солдаты полков Старой гвардии носили золотые серьги («dont les soldats portent des boucles d'oreille en or»); городская форма — «chapeau de feutre noir, habit, culotte, bas blancs et souliers à boucles». Вооружение — ружьё образца 1777 г. со штыком (пособие музея). Перевод редакции.",
+    "provenance": {
+     "sourceId": "jean-fran-ois-brun-fondation-75143c",
+     "citationDetail": "раздел о Старой гвардии",
+     "certainty": "S"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "lapelled-coat",
+   "headgear": "bearskin",
+   "coat": "#26407a",
+   "facing": "unknown",
+   "trousers": "unknown",
+   "belts": "unknown",
+   "headgearColour": "unknown",
+   "metal": "gold",
+   "weapon": "musket",
+   "plume": "#b22b2b",
+   "epaulettes": true,
+   "lapels": "#ece7da",
+   "epaulettesColour": "#b22b2b"
+  },
+  "provenance": {
+   "sourceId": "mus-e-de-l-arm-e-paris-fonda-bfd8dd",
+   "citationDetail": "см. части",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "fr-guard-chasseur",
+  "side": "coalition",
+  "army": "Великая армия (Франция), Императорская гвардия",
+  "arm": "guard",
+  "rank": "рядовой",
+  "name": "Пешие егеря Императорской гвардии (Старая гвардия)",
+  "year": "Первая империя",
+  "parts": [
+   {
+    "part": "epaulettes",
+    "text": "Эполеты и султан шапки — красно-зелёные: «Épaulettes et plumet de bonnet permettent ... de distinguer les grenadiers (rouge) des chasseurs (rouge et vert)». Перевод редакции.",
+    "provenance": {
+     "sourceId": "jean-fran-ois-brun-universit-494143",
+     "citationDetail": "раздел об униформе",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "plume",
+    "text": "Султан на шапке — «rouge et vert» (красный и зелёный). Перевод редакции.",
+    "provenance": {
+     "sourceId": "jean-fran-ois-brun-fondation-75143c",
+     "citationDetail": "раздел об униформе",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "buttons",
+    "text": "Пуговица, общая для всей гвардии, — «timbré d'une aigle couronnée». Перевод редакции.",
+    "provenance": {
+     "sourceId": "jean-fran-ois-brun-fondation-75143c",
+     "citationDetail": "раздел об униформе",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "footwear",
+    "text": "Белые гетры Старой гвардии («ses guêtres blanches»). Перевод редакции.",
+    "provenance": {
+     "sourceId": "jean-fran-ois-brun-fondation-75143c",
+     "citationDetail": "раздел об униформе",
+     "certainty": "S"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "coatee",
+   "headgear": "bearskin",
+   "coat": "unknown",
+   "facing": "unknown",
+   "trousers": "unknown",
+   "belts": "unknown",
+   "headgearColour": "unknown",
+   "metal": "gold",
+   "weapon": "musket",
+   "plume": "#b22b2b/#2c5a3a",
+   "epaulettes": true,
+   "epaulettesColour": "#b22b2b/#2c5a3a"
+  },
+  "provenance": {
+   "sourceId": "jean-fran-ois-brun-universit-02c666",
+   "citationDetail": "раздел об униформе",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "fr-carabinier",
+  "side": "coalition",
+  "army": "Великая армия (Франция)",
+  "arm": "heavy-cavalry",
+  "rank": "рядовой",
+  "name": "2-й карабинерный полк, 4-я рота (кавалерист Антуан Фово, погиб при Ватерлоо 18 июня 1815…",
+  "year": "до 1810 и после 1810",
+  "parts": [
+   {
+    "part": "coat",
+    "text": "До 1810 г.: «l'habit en drap bleu à revers d'écarlate» — мундир синего сукна с алыми лацканами. Цвет мундира после 1810 г. лист не называет. Перевод редакции.",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-3e813d",
+     "citationDetail": "Inv. 5077I; Cc206; G276-1",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "lapels",
+    "text": "До 1810 г. — «revers d'écarlate» (алые лацканы). Перевод редакции.",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-f786d4",
+     "citationDetail": "Inv. 5077I; Cc206; G276-1",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "headgear",
+    "text": "До 1810 г. — «le bonnet en peau d'ours noir» (шапка из чёрного медвежьего меха). С 1810 г. император, желая лучше защитить элитных всадников, ввёл «le port de la cuirasse et du casque en cuir fauve» — так в листе (кираса и каска «из рыжевато-жёлтой кожи»); на каске — «chenille rouge» (красный гребень-щётка), отличающий карабинеров от кирасир. Перевод редакции.",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-f786d4",
+     "citationDetail": "Inv. 5077I; Cc206; G276-1",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "other",
+    "text": "Кираса: стальной нагрудник («le plastron est fabriqué en acier»), обтянутый листовой латунью — «La feuille de laiton qui recouvre le plastron distingue» карабинеров от кирасир; внутри — подкладка-молетон, пришитая к заклёпкам; сохранился кожаный пояс, оплечья утрачены. Размеры кирасы: высота 38 см, ширина 34,5 см; масса 6,96 кг. Перевод редакции.",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-f786d4",
+     "citationDetail": "Inv. 5077I; Cc206; G276-1; «Hauteur : 38 cm, Largeur : 34,5 cm, Poids : 6,96 kg»",
+     "certainty": "V"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "coatee",
+   "headgear": "helmet-crest",
+   "coat": "unknown",
+   "facing": "unknown",
+   "trousers": "unknown",
+   "belts": "unknown",
+   "headgearColour": "unknown",
+   "metal": "gold",
+   "weapon": "sword",
+   "armour": "cuirass-brass"
+  },
+  "provenance": {
+   "sourceId": "mus-e-de-l-arm-e-paris-3e813d",
+   "citationDetail": "Inv. 5077I; Cc206; G276-1",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "fr-guard-chasseur-cheval",
+  "side": "coalition",
+  "army": "Великая армия (Франция), Императорская гвардия",
+  "arm": "guard",
+  "rank": "рядовой",
+  "name": "Конные егеря Императорской гвардии",
+  "year": "Первая империя",
+  "parts": [
+   {
+    "part": "coat",
+    "text": "«la luxueuse tenue à la hussarde des chasseurs» — роскошная форма гусарского образца. Цвета не названы. Перевод редакции.",
+    "provenance": {
+     "sourceId": "jean-fran-ois-brun-fondation-fc6a8d",
+     "citationDetail": "раздел об униформе",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "headgear",
+    "text": "«Chasseurs et artilleurs à cheval utilisent ... le colback en peau d'ours» — меховой кольбак из медвежьего меха. Перевод редакции.",
+    "provenance": {
+     "sourceId": "jean-fran-ois-brun-fondation-75143c",
+     "citationDetail": "раздел о головных уборах",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "coat",
+    "text": "Мундир конного егеря гвардии, принадлежавший Наполеону I (Музей армии, Inv. 4893 DEP), был «A l'origine ... verte» — изначально зелёным (выцвел до синеватого). Перевод редакции. См. fr-napoleon.",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-6b6667",
+     "citationDetail": "Inv. 4893 DEP",
+     "certainty": "V"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "dolman",
+   "headgear": "colpack",
+   "coat": "unknown",
+   "facing": "unknown",
+   "trousers": "unknown",
+   "belts": "unknown",
+   "headgearColour": "unknown",
+   "metal": "gold",
+   "weapon": "sabre"
+  },
+  "provenance": {
+   "sourceId": "jean-fran-ois-brun-fondation-75143c",
+   "citationDetail": "раздел об униформе",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "fr-guard-polish-lancer",
+  "side": "coalition",
+  "army": "Великая армия, Императорская гвардия (польский полк)",
+  "arm": "light-cavalry",
+  "rank": "рядовой",
+  "name": "1-й полк шволежеров-улан гвардии (польский)",
+  "year": "Первая империя",
+  "parts": [
+   {
+    "part": "coat",
+    "text": "«la coupe polonaise, élégante et très moderne, des chevau-légers», «avec une dominante bleue pour le 1er régiment, rouge pour le 2e» — польский покрой; у 1-го полка преобладает синий цвет, у 2-го — красный. Перевод редакции.",
+    "provenance": {
+     "sourceId": "jean-fran-ois-brun-fondation-fc6a8d",
+     "citationDetail": "раздел об униформе",
+     "certainty": "S"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "coatee",
+   "headgear": "czapka",
+   "coat": "#26407a",
+   "facing": "unknown",
+   "trousers": "unknown",
+   "belts": "unknown",
+   "headgearColour": "unknown",
+   "metal": "gold",
+   "weapon": "lance"
+  },
+  "provenance": {
+   "sourceId": "jean-fran-ois-brun-fondation-75143c",
+   "citationDetail": "раздел об униформе",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "fr-general-division",
+  "side": "coalition",
+  "army": "Французская армия",
+  "arm": "staff",
+  "rank": "дивизионный генерал",
+  "name": "Генералитет (мундир Бонапарта при Маренго, 14 июня 1800 г.): дивизионный генерал",
+  "year": "1798–1800 (не 1812!)",
+  "parts": [
+   {
+    "part": "coat",
+    "text": "«L'habit en drap de laine bleu « national » a une coupe très dégagée sur les cuisses, laissant voir la veste blanche portée en dessous» — мундир из шерстяного сукна «национального» синего цвета, сильно открытый на бёдрах, так что видна белая жилетка. Перевод редакции.",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-9e0288",
+     "citationDetail": "Inv. Ca 14 ; P 601.1",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "lapels",
+    "text": "«Le devant de l'habit est largement croisé mais se porte les trois premiers boutons dégrafés», «dégageant ainsi les larges revers repliés sur la poitrine» — глубоко запахнутый борт, три верхние пуговицы расстёгнуты, видны широкие лацканы, отвёрнутые на груди. Перевод редакции.",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-7afe4f",
+     "citationDetail": "Inv. Ca 14 ; P 601.1",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "collar",
+    "text": "«Le haut collet renversé et les parements de poches fermés en bottes sont de couleur écarlate» — высокий отложной воротник алый (écarlate). Перевод редакции.",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-7afe4f",
+     "citationDetail": "Inv. Ca 14 ; P 601.1",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "cuffs",
+    "text": "По той же фразе — «parements ... fermés en bottes ... de couleur écarlate»: обшлага «сапожком», алые. Перевод редакции.",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-7afe4f",
+     "citationDetail": "Inv. Ca 14 ; P 601.1",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "other",
+    "text": "Шитьё: «richement brodé d'une frise de feuilles de chêne en argent doré sur le collet, les parements, les épaules et les devants»; «Les broderies suivent le bord des basques, le pourtour des poches ainsi que leurs pattes» — дубовые листья золочёного серебра на воротнике, обшлагах, плечах и бортах, по краю фалд и вокруг карманов. Перевод редакции.",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-7afe4f",
+     "citationDetail": "Inv. Ca 14 ; P 601.1",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "rank-marks",
+    "text": "«Le grade d'officier général s'identifie au niveau du collet et des parements par une rangée de feuilles de chêne pour le général de brigade et deux rangées pour le général de division» — бригадный генерал: один ряд дубовых листьев на воротнике и обшлагах; дивизионный: два ряда. Перевод редакции.",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-7afe4f",
+     "citationDetail": "Inv. Ca 14 ; P 601.1",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "waistcoat",
+    "text": "Под мундиром — «la veste blanche» (белый камзол). Перевод редакции.",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-7afe4f",
+     "citationDetail": "Inv. Ca 14 ; P 601.1",
+     "certainty": "V"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "lapelled-coat",
+   "headgear": "none",
+   "coat": "#26407a",
+   "facing": "unknown",
+   "trousers": "unknown",
+   "belts": "unknown",
+   "headgearColour": "unknown",
+   "metal": "gold",
+   "weapon": "sword",
+   "collar": "#c8262d",
+   "cuffs": "#c8262d",
+   "epaulettes": true,
+   "lapels": "unknown"
+  },
+  "provenance": {
+   "sourceId": "mus-e-de-l-arm-e-paris-1e28e9",
+   "citationDetail": "Inv. Ca 14 ; P 601.1",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "fr-napoleon",
+  "side": "coalition",
+  "army": "Великая армия",
+  "arm": "guard",
+  "rank": "император (в мундире полковника конных егерей гвардии)",
+  "name": "Наполеон I: император (в мундире полковника конных егерей гвардии)",
+  "year": "кампания 1812 г. (шляпа); мундир — без точной даты",
+  "parts": [
+   {
+    "part": "headgear",
+    "text": "«Chapeau porté par Napoléon Ier pendant la Campagne de Russie» (Inv. 2809 PO). «Le « petit chapeau » en castor uni n'est pas une pièce d'uniforme militaire, à l'origine», «sans galon, orné simplement d'une petite ganse de soie noire et d'un bouton maintenant la cocarde»; кокарда нерегламентного размера, цвета от центра — «blanc, bleu, rouge». Материалы по листу: «feutre (étoffe), soie…",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-6b6667",
+     "citationDetail": "Inv. 2809 PO (chapeau)",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "coat",
+    "text": "«Habit de chasseur à cheval de la Garde Impériale ayant appartenu à Napoléon Ier» (Inv. 4893 DEP): «A l'origine, celle-ci était verte – les couleurs ont passé avec le temps», «Celle-ci a en effet bleui» — изначально зелёный, со временем выцвел и посинел. Материалы: «drap de laine, soie, laiton argenté, broderie de fils d'argent, argent estampé». Воротник, обшлага, лацканы, фалды в листе не…",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-9ee1e3",
+     "citationDetail": "Inv. 4893 DEP (habit)",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "epaulettes",
+    "text": "«Avec cette tenue, l'empereur porte des épaulettes brodées d'or, notamment lors de sa dernière campagne» — при этом мундире — эполеты, шитые золотом. Перевод редакции.",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-9ee1e3",
+     "citationDetail": "Inv. 4893 DEP",
+     "certainty": "V"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "coatee",
+   "headgear": "bicorne",
+   "coat": "#2c5a3a",
+   "facing": "unknown",
+   "trousers": "unknown",
+   "belts": "unknown",
+   "headgearColour": "unknown",
+   "metal": "gold",
+   "weapon": "none",
+   "epaulettes": true
+  },
+  "provenance": {
+   "sourceId": "mus-e-de-l-arm-e-paris-6b6667",
+   "citationDetail": "Inv. 4893 DEP (habit), 2809 PO (chapeau)",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "fr-cuirassier",
+  "side": "coalition",
+  "army": "Великая армия (Франция)",
+  "arm": "heavy-cavalry",
+  "rank": "рядовой",
+  "name": "Кирасиры (кираса «2e modèle 1810»)",
+  "year": "по полю даты записи — «vers 1807»; в названии — «2e modèle 1810»",
+  "parts": [
+   {
+    "part": "other",
+    "text": "Кираса из двух половин: нагрудник (plastron) «0,295 (l) x 0,43 (h) m», наспинник (dossière) «0,30 (l) x 0,39 (h) m», «Circonférence : 1,065 m»; по краю — «28 rivets en laiton arrondis» (28 круглых латунных заклёпок). Материалы по записи (в англоязычной передаче): шерстяное сукно, кожа, листовое железо, латунь, хлопок. Половины стягиваются ремнём с пряжкой, приклёпанным справа внизу наспинника, и…",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-d46ac3",
+     "citationDetail": "Inventaire: 21098",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "shoulder-straps",
+    "text": "Оплечья (épaulières) — «bufle épais» (толстая буйволовая кожа), покрытая «textile écarlate» (алая ткань) и «écailles de laiton» (латунная чешуя); оканчиваются застёжкой и кожаным язычком (последнее — по первому чтению). Перевод редакции.",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-705d66",
+     "citationDetail": "Inventaire: 21098",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "piping",
+    "text": "«Sur le bord de la cuirasse figure une fraise» из «drap écarlate» (алое сукно) с «une tresse blanche» (белая тесьма) — по полосе на каждую половину, пришита к подкладке железной проволокой (последнее — по первому чтению). Перевод редакции.",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-705d66",
+     "citationDetail": "Inventaire: 21098",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "other",
+    "text": "Подкладка (matelassure) «en toile», набита «crin et de laine» (конским волосом и шерстью), шерсть закреплена на заклёпках железной проволокой; в подкладке нагрудника — карман для солдатской книжки (по первому чтению, в пересказе). Перевод редакции.",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-705d66",
+     "citationDetail": "Inventaire: 21098",
+     "certainty": "V"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "coatee",
+   "headgear": "none",
+   "coat": "unknown",
+   "facing": "unknown",
+   "trousers": "unknown",
+   "belts": "unknown",
+   "headgearColour": "unknown",
+   "metal": "gold",
+   "weapon": "sword",
+   "armour": "cuirass-steel"
+  },
+  "provenance": {
+   "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-25de98",
+   "citationDetail": "Inventaire: 21098",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "fr-line-officer",
+  "side": "coalition",
+  "army": "Великая армия (Франция)",
+  "arm": "infantry",
+  "rank": "офицер (капитан)",
+  "name": "114-й линейный пехотный полк, фузилёры (капитан Ришар): офицер (капитан)",
+  "year": "1813",
+  "parts": [
+   {
+    "part": "headgear",
+    "text": "Офицерский кивер фузилёра 114-го полка (Бордо, мастерская «Au désir de plaire», 1813): диаметр 0,17 м; высота 0,255 м без помпона, 0,315 м с помпоном. Описание музея дословно: «Shako d'officier du 114e Régiment d'Infanterie ayant appartenu au capitaine Richard. Bouton sur la cocarde. Pompon rajouté.» — пуговица на кокарде; помпон добавлен позднее. Материалы (в англоязычной передаче записи)…",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-0cf887",
+     "citationDetail": "Inv. 9721",
+     "certainty": "V"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "coatee",
+   "headgear": "shako",
+   "coat": "unknown",
+   "facing": "unknown",
+   "trousers": "unknown",
+   "belts": "unknown",
+   "headgearColour": "unknown",
+   "metal": "gold",
+   "weapon": "sword"
+  },
+  "provenance": {
+   "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-2d5d71",
+   "citationDetail": "Inv. 9721",
+   "certainty": "V"
+  }
+ },
+ {
+  "id": "ru-guard-hussar",
+  "side": "russia",
+  "army": "Русская армия",
+  "arm": "light-cavalry",
+  "rank": "рядовой; обер-офицер",
+  "name": "Лейб-гвардии Гусарский полк (литографический лист 11 «1812–1816» полкового альбома)…",
+  "year": "1812–1816",
+  "parts": [
+   {
+    "part": "headgear",
+    "text": "Кивер образца 1812 г.: по комментарию, фигуры листа — «в доломанах, ментиках и киверах образца 1812 г.»; на гравюре вел. кн. Михаила Павловича — «в киверах образца 1812 г., однако в доломанах образца 1809 г. и ментиках образца 1801 г.». Цвет кивера в прочитанном тексте не назван.",
+    "provenance": {
+     "sourceId": "v-v-koltsov-i-v-kramareva-so-efe993",
+     "citationDetail": "альбом Л.-гв. Гусарского полка, лист 11 (1812–1816), комментарий, с. 19",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "plume",
+    "text": "Султаны — из волоса, «имевших к корню (у офицеров, рядовых и трубачей) чёрные волосы»; во втором чтении — преимущественно чёрный волос, «изредка перемешанные с оранжевыми».",
+    "provenance": {
+     "sourceId": "v-v-koltsov-i-v-kramareva-so-94216d",
+     "citationDetail": "лист 11 (1812–1816), комментарий, с. 18",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "other",
+    "text": "Репеек (розетка на кивере) рядового: «Репеек рядового на хромолитографии жёлтый с красной серединой».",
+    "provenance": {
+     "sourceId": "v-v-koltsov-i-v-kramareva-so-94216d",
+     "citationDetail": "лист 11 (1812–1816), комментарий, с. 19",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "belts",
+    "text": "«В декабре 1812 г. в полку были отменены карабины и панталеры, возвращённые в сентябре 1814 г.»",
+    "provenance": {
+     "sourceId": "v-v-koltsov-i-v-kramareva-so-94216d",
+     "citationDetail": "лист 11 (1812–1816), комментарий, с. 18",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "trousers",
+    "text": "«Отделка чикчир рядового на хромолитографии более «пышная», чем на раскрашенной гравюре». Цвет чикчир в прочитанном тексте не назван.",
+    "provenance": {
+     "sourceId": "v-v-koltsov-i-v-kramareva-so-94216d",
+     "citationDetail": "лист 11 (1812–1816), комментарий, с. 19",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "other",
+    "text": "Ташки: великий князь Михаил Павлович «оставил гвардейским гусарам красные ташки и вальтрапы образца 1801 г.».",
+    "provenance": {
+     "sourceId": "v-v-koltsov-i-v-kramareva-so-94216d",
+     "citationDetail": "лист 11, комментарий, с. 19",
+     "certainty": "S"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "dolman",
+   "headgear": "kiver",
+   "coat": "unknown",
+   "facing": "unknown",
+   "trousers": "unknown",
+   "belts": "unknown",
+   "headgearColour": "unknown",
+   "metal": "gold",
+   "weapon": "sabre",
+   "plume": "#1b1a18"
+  },
+  "provenance": {
+   "sourceId": "v-v-koltsov-i-v-kramareva-so-efe993",
+   "citationDetail": "альбом Л.-гв. Гусарского полка, лист 11 (1812–1816), с. 17–19; лист в собрании — КП-20213/9, л. 11 (по одному чтению, с. 39)",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "ru-cuirassier-his-majesty",
+  "side": "russia",
+  "army": "Русская армия",
+  "arm": "heavy-cavalry",
+  "rank": "рядовой; унтер-офицер; офицер",
+  "name": "Кирасирский Его Величества полк (лист 12 полкового альбома, «1811–1812»; лист 13 —…",
+  "year": "1811–1812",
+  "parts": [
+   {
+    "part": "coat",
+    "text": "Колет: на листе 12 унтер-офицер 1-го эскадрона — «в колете и походных рейтузах»; рядовой (строевой кирасир) 1-го эскадрона — в парадной форме. Цвет колета в прочитанном тексте не назван.",
+    "provenance": {
+     "sourceId": "v-v-koltsov-i-v-kramareva-so-94216d",
+     "citationDetail": "альбом Кирасирского Его Величества полка, лист 12, комментарий, с. 87",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "collar",
+    "text": "«В 1812 г. воротники повелено было «иметь ниже прежних, застёгнутые на крючках»».",
+    "provenance": {
+     "sourceId": "v-v-koltsov-i-v-kramareva-so-94216d",
+     "citationDetail": "лист 12, комментарий, с. 88",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "piping",
+    "text": "Ошибка художников: «Художники ошибочно дали белую выпушку на воротники сюртука, вицмундира и обшлага колетов» — то есть белой выпушки там не было; какой была выпушка, в прочитанном тексте не сказано.",
+    "provenance": {
+     "sourceId": "v-v-koltsov-i-v-kramareva-so-94216d",
+     "citationDetail": "лист 12, комментарий, с. 88 (та же ошибка отмечена к листу 10)",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "other",
+    "text": "Кираса: «В 1812 г. были введены чёрные железные кирасы».",
+    "provenance": {
+     "sourceId": "v-v-koltsov-i-v-kramareva-so-94216d",
+     "citationDetail": "комментарий к листу 13 (лист датирован надписью «1813–1827»; кат. № 54, с. 104), с. 88",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "shoulder-straps",
+    "text": "Помочные ремни кирасы: «У офицеров помочные ремни изготавливались в виде короткой медной чешуи, у нижних чинов – в виде короткой чёрной чешуи с медными наконечниками».",
+    "provenance": {
+     "sourceId": "v-v-koltsov-i-v-kramareva-so-94216d",
+     "citationDetail": "комментарий к листу 13, с. 88 (сразу после фразы о кирасах 1812 г.)",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "other",
+    "text": "Темляк рядовых — кисти по эскадронам: «В 1-м эскадроне кисть была белая, во 2-м – голубая, в 3-м – жёлтая, в 4-м – чёрная, в 5-м зелёная». «При увеличении числа эскадронов в 1812 г. 6-й эскадрон получил красные кисти, 7-й – белые с красным».",
+    "provenance": {
+     "sourceId": "v-v-koltsov-i-v-kramareva-so-94216d",
+     "citationDetail": "лист 12, комментарий, с. 88",
+     "certainty": "S"
+    }
+   },
+   {
+    "part": "other",
+    "text": "Офицерская внеслужебная одежда: штаб-офицер (полковник) вне службы — «в тёмно-зелёном вицмундире»; генерал вне службы — в сюртуке.",
+    "provenance": {
+     "sourceId": "v-v-koltsov-i-v-kramareva-so-94216d",
+     "citationDetail": "лист 12, комментарий, с. 87",
+     "certainty": "S"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "kolet",
+   "headgear": "kiver",
+   "coat": "unknown",
+   "facing": "unknown",
+   "trousers": "unknown",
+   "belts": "unknown",
+   "headgearColour": "unknown",
+   "metal": "gold",
+   "weapon": "sword",
+   "piping": "#ece7da",
+   "armour": "cuirass-black"
+  },
+  "provenance": {
+   "sourceId": "v-v-koltsov-i-v-kramareva-so-efe993",
+   "citationDetail": "альбом Кирасирского Его Величества полка, листы 12–13, с. 87–88",
+   "certainty": "S"
+  }
+ }
+]

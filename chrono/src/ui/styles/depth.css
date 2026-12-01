@@ -1,0 +1,116 @@
+/* depth.css — what the film shows when the camera comes down: leaders and columns on the ground, the altimeter, the battlefield's
+   own hours. The same matte glass, hair rules and three families as the titles. */
+
+/* a leader, a column or a fight on the ground: a mark that answers a touch */
+.cg-fig{position:absolute;left:0;top:0;translate:-.3rem -50%;appearance:none;margin:0;padding:.22rem .5rem .22rem .3rem;display:inline-flex;align-items:center;gap:.42rem;
+  white-space:nowrap;pointer-events:none;cursor:pointer;opacity:0;transition:opacity .3s ease;will-change:transform,opacity;border:0;background:none;
+  font:500 max(.66rem,9.5px)/1 var(--sans);letter-spacing:.06em;color:var(--parchment);
+  text-shadow:0 0 .14rem rgba(7,9,13,.95),0 0 .4rem rgba(7,9,13,.9)}
+.cg-fig-on{opacity:1;pointer-events:auto}
+.cg-fig i{flex:0 0 auto;width:.62rem;height:.62rem;border-radius:50%;border:1.5px solid var(--parchment);background:rgba(7,9,13,.6)}
+.cg-fig-person{font:600 max(.86rem,12px)/1 var(--serif);letter-spacing:.02em}
+.cg-fig-person i{width:.78rem;height:.78rem;border-width:2px}
+.cg-fig-gold i{border-color:var(--gold);background:rgba(212,175,55,.35)}
+.cg-fig-vermilion i{border-color:var(--vermilion);background:rgba(200,62,43,.35)}
+.cg-fig-unit{font:500 max(.6rem,9px)/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(242,236,225,.86)}
+.cg-fig-unit i{border-radius:1px;width:.7rem;height:.42rem}
+.cg-fig-event{font:italic 500 max(.84rem,11.5px)/1 var(--serif);color:rgba(242,236,225,.82)}
+.cg-fig-event i{border:0;border-radius:0;background:none;width:.8rem;height:.8rem;position:relative}
+.cg-fig-event i::before,.cg-fig-event i::after{content:"";position:absolute;left:50%;top:-.05rem;width:1.5px;height:.9rem;background:currentColor;transform-origin:50% 50%}
+.cg-fig-event i::before{transform:rotate(45deg)}
+.cg-fig-event i::after{transform:rotate(-45deg)}
+.cg-fig-live{color:var(--vermilion)}
+.cg-fig:hover span{color:var(--gold)}
+.cg-fig:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+
+/* the altimeter: three heights and whom to follow */
+.cg-alt{position:absolute;right:var(--side);bottom:calc(var(--bottom) + 15.5rem);z-index:3;display:grid;justify-items:end;gap:.55rem;
+  font:500 max(.6rem,9px)/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(242,236,225,.62);opacity:0;transition:opacity 1s ease .8s,right .32s ease}
+.cg-ready .cg-alt{opacity:1}
+.cg-alt-scale{display:grid;justify-items:end;position:relative;padding-right:1.1rem}
+.cg-alt-scale::after{content:"";position:absolute;right:.32rem;top:.55rem;bottom:.55rem;width:1px;background:var(--hair)}
+.cg-alt-step{appearance:none;background:none;border:0;margin:0;padding:.42rem 0;display:flex;align-items:center;gap:.6rem;cursor:pointer;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit}
+.cg-alt-step i{order:2;position:relative;z-index:1;margin-right:-1.1rem;width:.66rem;height:.66rem;border:1px solid rgba(242,236,225,.55);background:var(--obsidian);transform:rotate(45deg)}
+.cg-alt-step:hover{color:var(--parchment)}
+.cg-alt-step[aria-pressed="true"]{color:var(--gold)}
+.cg-alt-step[aria-pressed="true"] i{border-color:var(--gold);background:var(--gold)}
+.cg-alt-step:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.cg-alt-km{margin:0;padding-right:1.1rem;font-size:max(.68rem,10px);letter-spacing:.08em;color:var(--parchment);font-variant-numeric:tabular-nums}
+.cg-alt-follow{display:grid;justify-items:end;gap:.35rem;padding-right:1.1rem}
+.cg-alt-follow select{max-width:13rem;appearance:none;-webkit-appearance:none;background:rgba(7,9,13,.55);color:var(--parchment);border:1px solid var(--hair);border-radius:1px;
+  padding:.45rem .6rem;font:500 max(.74rem,11px)/1.2 var(--sans);letter-spacing:0;text-transform:none;cursor:pointer}
+.cg-alt-follow select:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+.cg-open-panel .cg-alt{right:calc(var(--side) + var(--panel))}
+
+/* the battlefield's hours */
+.cg-fb{position:absolute;left:var(--side);top:clamp(5rem,10vh,7.5rem);bottom:var(--bottom);width:min(25rem,33vw);z-index:4;display:grid;align-content:start;gap:.85rem;
+  padding:1.2rem 1.3rem 1.1rem;overflow-y:auto;overscroll-behavior:contain;
+  background:rgba(9,12,18,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--hair)}
+.cg-fb header{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1.2rem}
+.cg-fb-kick{flex:1 0 100%;margin:0;font:500 max(.58rem,8.5px)/1.3 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.cg-fb h2{margin:0;font:500 max(1.8rem,22px)/1 var(--serif)}
+.cg-fb header p:last-child{margin:0;font:400 max(.9rem,12.5px)/1.3 var(--sans);color:rgba(242,236,225,.7)}
+.cg-fb-row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem}
+.cg-fb-play{margin-top:0}
+.cg-fb-time{margin:0;min-width:5.2rem;font:500 max(1.4rem,17px)/1 var(--mono);color:var(--parchment);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cg-fb-track{position:relative;flex:1 0 100%;min-width:0;height:2.4rem}
+.cg-fb-range{position:absolute;inset:0;width:100%;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
+.cg-fb-range::-webkit-slider-runnable-track{height:1px;background:rgba(242,236,225,.35)}
+.cg-fb-range::-moz-range-track{height:1px;background:rgba(242,236,225,.35)}
+.cg-fb-range::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-7px;background:var(--gold);transform:rotate(45deg);border:0}
+.cg-fb-range::-moz-range-thumb{width:12px;height:12px;background:var(--gold);transform:rotate(45deg);border:0;border-radius:0}
+.cg-fb-ticks{position:absolute;left:0;right:0;top:50%;height:0;pointer-events:none}
+.cg-fb-tick{position:absolute;top:-.85rem;width:11px;height:1.7rem;margin-left:-5px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto}
+.cg-fb-tick::before{content:"";position:absolute;left:5px;top:.35rem;width:1px;height:1rem;background:rgba(242,236,225,.6)}
+.cg-fb-tick-on::before{background:var(--gold);width:2px;left:4.5px}
+.cg-fb-phase{margin:0;max-width:62rem;font:400 max(.92rem,12.5px)/1.5 var(--sans);color:rgba(242,236,225,.85);min-height:3em}
+.cg-fb-phase b{font:500 max(1.08rem,14px)/1.3 var(--serif);color:var(--parchment)}
+.cg-fb-links{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem}
+.cg-fb-key{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.2rem;font:500 max(.62rem,9.5px)/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(242,236,225,.72)}
+.cg-fb-key span{display:inline-flex;align-items:center;gap:.45rem}
+.cg-fb-key i{display:inline-block;width:1.1rem;height:.66rem;border:1px solid rgba(242,236,225,.6)}
+.cg-fb-key svg{width:1.3rem;height:.8rem;color:rgba(242,236,225,.8)}
+.cg-fb-note{margin:0;max-width:62rem;font:400 max(.74rem,11px)/1.45 var(--sans);color:rgba(242,236,225,.55)}
+.cg-fb>*{min-width:0}
+
+/* the plan of a battlefield, drawn over the globe */
+.cg-field{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;transition:opacity .25s linear}
+.cg-f-sheet{fill:#efe7d6;fill-opacity:.96;stroke:rgba(42,36,28,.55);stroke-width:1;filter:drop-shadow(0 12px 34px rgba(0,0,0,.55))}
+.cg-f-grid{fill:none;stroke:rgba(42,36,28,.1);stroke-width:1}
+.cg-f-name{font-family:var(--serif);font-style:italic;font-weight:600;fill:#2a241c;paint-order:stroke;stroke:rgba(239,231,214,.94);stroke-width:3.5px;stroke-linejoin:round;dominant-baseline:middle}
+.cg-f-water{fill:#3f6f99}
+.cg-f-work{font-family:var(--mono);font-style:normal;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.cg-f-trail{fill:none;stroke-width:2;stroke-dasharray:1.5 4.5;stroke-linecap:round;opacity:.85}
+.cg-f-unit{pointer-events:auto;cursor:pointer}
+.cg-f-unit rect{stroke:#2a241c;stroke-width:1.3}
+.cg-f-unit:hover rect:first-of-type{stroke-width:2.6}
+.cg-f-reserve rect:first-of-type{stroke-dasharray:3 2;fill-opacity:.55}
+.cg-f-sign{fill:none;stroke:#2a241c;stroke-width:1.1}
+.cg-f-label{font:600 10.5px/1 var(--mono);fill:#2a241c;paint-order:stroke;stroke:rgba(239,231,214,.95);stroke-width:3px;stroke-linejoin:round;dominant-baseline:middle}
+.cg-f-who{font:700 13.5px var(--serif);fill:#2a241c;paint-order:stroke;stroke:rgba(239,231,214,.95);stroke-width:3.5px;stroke-linejoin:round}
+.cg-f-scale{fill:none;stroke:#2a241c;stroke-width:1.6}
+.cg-f-km{font:600 10px var(--mono);fill:#2a241c}
+.cg-f-north{fill:#2a241c}
+.cg-f-arrow{opacity:.85}
+.cg-f-hair{stroke:#2a241c;stroke-width:.8;opacity:.55}
+.cg-f-spot{fill:#2a241c;opacity:.6}
+.cg-f-stale{opacity:.42}
+.cg-fb-up{color:var(--gold)}
+/* on the field the film's own furniture steps aside */
+.cg-in-field .cg-title,.cg-in-field .cg-film,.cg-in-field .cg-tl,.cg-in-field .cg-quote,.cg-in-field .cg-hint,.cg-in-field .cg-alt{visibility:hidden}
+
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  .cg-alt{right:var(--side);bottom:calc(var(--bottom) + 24.5rem);gap:.4rem}
+  .cg-alt-step span{display:none}
+  .cg-alt-step[aria-pressed="true"] span{display:inline}
+  .cg-alt-follow span{display:none}
+  .cg-alt-follow select{max-width:9.5rem}
+  .cg-fb{left:0;right:0;top:auto;bottom:0;width:auto;max-height:56vh;padding:1rem var(--side) calc(var(--bottom) + .4rem);border-left:0;border-right:0;border-bottom:0}
+  .cg-fb-phase{font-size:12.5px;max-height:6.2em;overflow:auto}
+  .cg-fb{gap:.55rem}
+  .cg-fb h2{font-size:20px}
+  .cg-fb-row{flex-wrap:wrap;gap:.5rem .9rem}
+  .cg-fb-time{font-size:15px;white-space:normal;flex:1 1 0;min-width:0}
+  .cg-fb-note{display:none}
+  .cg-fb-key{gap:.3rem .8rem}
+}

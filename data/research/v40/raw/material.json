@@ -1,0 +1,1716 @@
+{
+ "asof": "2026-12-01",
+ "arms": [
+  {
+   "id": "fr-line-infantry",
+   "side": "fr",
+   "branch": "infantry",
+   "name_ru": "Линейная пехота (Великая армия)",
+   "name_orig": "infanterie de ligne",
+   "role_ru": "По глоссарию Музея армии: «L'arme de l'infanterie regroupe les unités militaires qui combattent à pied» — пехота объединяет части, сражающиеся в пешем строю. Против кавалерии она строит каре: «Le carré est une formation tactique défensive utilisée par l'infanterie, pour repousser une charge de cavalerie». В наступлении — колонны со штыком наперевес (Ваграм: «8000 fantassins français, baïonnette au canon, formés en colonnes»). Перевод редакции.",
+   "numbers_ru": "Армия вторжения (БРЭ): «Императорская гвардия, 12 пехотных корпусов, кавалерийский резерв (4 корпуса), артиллерия и инженерные парки» — «всего 678 тыс. человек и около 2,8 тыс. орудий»; общая численность армии Наполеона — «около 1,2 млн человек». Иные оценки численности — только со своим источником.",
+   "provenance": {
+    "source_type": "museum_catalog",
+    "author_or_institution": "Musée de l'Armée (Paris)",
+    "title": "Livret de l'exposition «Napoléon stratège» (Paris, Musée de l'Armée), glossaire et notices des batailles",
+    "citation_detail": "Glossaire: «INFANTERIE», «CARRÉ»; notice «Wagram». Номера страниц в извлечённом тексте не читаются — указаны разделы",
+    "read_url": "https://www.musee-armee.fr/expoNapoleonStratege/docs/MA-livret-napoleon-strategeFR.pdf",
+    "flag": "S",
+    "note": "Прочитано один раз; цитаты дословные. Число 8000 относится к Ваграму (1809), не к 1812 г., и приведено лишь как пример построения."
+   },
+   "numbers_provenance": {
+    "source_type": "academic_monograph",
+    "author_or_institution": "Большая российская энциклопедия",
+    "title": "«Отечественная война 1812», электронная версия БРЭ (bigenc.ru)",
+    "citation_detail": "раздел о силах сторон",
+    "read_url": "https://bigenc.ru/c/otechestvennaia-voina-1812-30a318",
+    "flag": "S",
+    "note": "678 тыс., 2,8 тыс. орудий и состав (гвардия, 12 пехотных корпусов, 4 корпуса кавалерийского резерва) прочитаны дважды, совпали; «около 1,2 млн» — прочитано один раз (только во втором чтении)."
+   }
+  },
+  {
+   "id": "fr-light-infantry",
+   "side": "fr",
+   "branch": "infantry",
+   "name_ru": "Лёгкая пехота, стрелки (тиральеры)",
+   "name_orig": "infanterie légère, tirailleurs",
+   "role_ru": "Рассыпной стрелковый бой, по глоссарию Музея армии, «souvent pratiquée par des troupes légères qui se déploient devant le front des troupes» — его ведут обычно лёгкие войска, развёртываясь перед фронтом своих частей. Перевод редакции.",
+   "numbers_ru": "",
+   "provenance": {
+    "source_type": "museum_catalog",
+    "author_or_institution": "Musée de l'Armée (Paris)",
+    "title": "Livret de l'exposition «Napoléon stratège» (Paris, Musée de l'Armée), glossaire",
+    "citation_detail": "Glossaire: «TIRAILLEURS»",
+    "read_url": "https://www.musee-armee.fr/expoNapoleonStratege/docs/MA-livret-napoleon-strategeFR.pdf",
+    "flag": "S",
+    "note": "Прочитано один раз; отдельной статьи о лёгкой пехоте и вольтижёрах в буклете нет."
+   }
+  },
+  {
+   "id": "fr-heavy-cavalry",
+   "side": "fr",
+   "branch": "cavalry",
+   "name_ru": "Тяжёлая кавалерия (кирасиры, карабинеры)",
+   "name_orig": "cavalerie lourde (cuirassiers, carabiniers)",
+   "role_ru": "Кавалерия, по глоссарию Музея армии, — части, «qui combattent à cheval»; атака ведётся не беспорядочным броском: «La charge de cavalerie n'est pas une grande ruée en avant, mais une manœuvre offensive organisée par escadrons». При Москве-реке (Бородино) «Napoléon donne l'ordre à sa cavalerie lourde d'attaquer les redoutes» — действие, по словам буклета, небывалое, ибо такая задача «traditionnellement dévolu[e] à l'infanterie». Перевод редакции.",
+   "numbers_ru": "",
+   "provenance": {
+    "source_type": "museum_catalog",
+    "author_or_institution": "Musée de l'Armée (Paris)",
+    "title": "Livret de l'exposition «Napoléon stratège» (Paris, Musée de l'Armée), glossaire et notice «Moskowa»",
+    "citation_detail": "Glossaire: «CAVALERIE», «CHARGE DE CAVALERIE»; notice «Moskowa»",
+    "read_url": "https://www.musee-armee.fr/expoNapoleonStratege/docs/MA-livret-napoleon-strategeFR.pdf",
+    "flag": "S",
+    "note": "Прочитано один раз; отдельных статей о кирасирах и карабинерах в буклете нет."
+   }
+  },
+  {
+   "id": "fr-artillery",
+   "side": "fr",
+   "branch": "artillery",
+   "name_ru": "Артиллерия (пешая и конная)",
+   "name_orig": "artillerie à pied, artillerie à cheval",
+   "role_ru": "«L'arme de l'artillerie regroupe l'ensemble des armes lourdes (canons, mortiers, obusiers)»; «Les pièces d'artillerie sont utilisées par des artilleurs». Наполеон собирал орудия в большие батареи: при Ваграме он «décide de rassembler une batterie de cent canons». Перевод редакции.",
+   "numbers_ru": "Армия вторжения — «около 2,8 тыс. орудий» (БРЭ); при Бородине у Наполеона — «587 орудиями» (БРЭ). Гвардейская артиллерия — см. fr-guard.",
+   "provenance": {
+    "source_type": "museum_catalog",
+    "author_or_institution": "Musée de l'Armée (Paris)",
+    "title": "Livret de l'exposition «Napoléon stratège» (Paris, Musée de l'Armée), glossaire et notice «Wagram»",
+    "citation_detail": "Glossaire: «ARTILLERIE»; notice «Wagram»",
+    "read_url": "https://www.musee-armee.fr/expoNapoleonStratege/docs/MA-livret-napoleon-strategeFR.pdf",
+    "flag": "S",
+    "note": "Прочитано один раз; пешая и конная артиллерия в буклете не разделены."
+   },
+   "numbers_provenance": {
+    "source_type": "academic_monograph",
+    "author_or_institution": "Большая российская энциклопедия",
+    "title": "«Отечественная война 1812», электронная версия БРЭ (bigenc.ru)",
+    "citation_detail": "раздел о силах сторон",
+    "read_url": "https://bigenc.ru/c/otechestvennaia-voina-1812-30a318",
+    "flag": "S",
+    "note": "Прочитано дважды, совпало."
+   }
+  },
+  {
+   "id": "fr-guard",
+   "side": "fr",
+   "branch": "guard",
+   "name_ru": "Императорская гвардия",
+   "name_orig": "Garde impériale",
+   "role_ru": "По Ж.-Ф. Брюну, «L'emploi de la Garde obéit en effet à trois modes successifs»: до 1808 г. она — общевойсковой резерв, вводимый лишь в крайнем случае («une réserve interarmes appelée à « donner » seulement en dernier recours»); затем «Les régiments de Vieille Garde conservent leur fonction de ressource ultime», а «La Jeune Garde en revanche est constamment employée, au même titre que la Ligne»; фузилёров стали называть Средней гвардией. В день сражения добавляется понятие тактического резерва; «c'est l'Artillerie de la Garde qui décide la plupart des batailles». Перевод редакции.",
+   "numbers_ru": "1812 г.: «56 169 hommes» (таблица численности). Боевой состав на 15 июня 1812 г.: «1 division d'infanterie (Vieille Garde)», «2 divisions d'infanterie (Jeune Garde)», «1 division polonaise (légion du grand-duché de Varsovie) « à la suite »», «1 division de cavalerie». Артиллерия: «en 1812, les 212 canons et obusiers de la Garde représentent 26% du total détenu par la Grande Armée», тогда как по численности гвардия — «seulement 7,98% des combattants». В той же статье другая цифра: «De 24 tubes en 1805 et 36 en 1807, on passe à 104 en juin 1812 puis à 196 en 1813» — статья не поясняет расхождения 212 и 104 (вероятно, разный счёт); записаны обе.",
+   "provenance": {
+    "source_type": "academic_monograph",
+    "author_or_institution": "Jean-François Brun (Université de Saint-Étienne), Fondation Napoléon",
+    "title": "«La Garde impériale : un outil de guerre (2/4)», napoleon.org, Histoire des deux Empires, mise en ligne juin 2025",
+    "citation_detail": "разделы об употреблении гвардии и таблицы численности",
+    "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-un-outil-de-guerre-2/",
+    "flag": "S",
+    "note": "Прочитано дважды разными вопросами; 56 169, 212, 26%, 7,98%, 104 и состав на 15 июня совпали в обоих чтениях."
+   }
+  },
+  {
+   "id": "fr-pontonniers",
+   "side": "fr",
+   "branch": "engineers",
+   "name_ru": "Понтонёры",
+   "name_orig": "pontonniers",
+   "role_ru": "Наводили переправы. На Березине «Les pontonniers néerlandais du général Eblé, travaillant dans l'eau glacée pendant les journées du 26 au 28 novembre» (по н. ст.; 14–16 ноября по ст. ст.) устроили два пункта переправы; успех операции, по статье, держался на быстроте постройки. Мосты сожжены «sur l'ordre de Napoléon vers 9 heures». Перевод редакции.",
+   "numbers_ru": "«Parmi les 400 hommes qui ont construit les ponts, seuls le capitaine Benthien, commandant des pontonniers, le sergent-major Schroder et six de leurs hommes survivront à la bataille» — из 400 строителей мостов выжили лишь капитан Бентьен, старший сержант Шрёдер и шестеро их людей. Мостов — два.",
+   "provenance": {
+    "source_type": "academic_monograph",
+    "author_or_institution": "Lieutenant-colonel Rémi Scarpa; сайт «Chemins de mémoire» Министерства вооружённых сил Франции",
+    "title": "«Bérézina 1812, victoire sur le drapeau du 126e RI», рубрика «Tradition», с. 17–18 (PDF на cheminsdememoire.gouv.fr; название и дата издания на страницах не указаны, позже июня 2013 г.)",
+    "citation_detail": "с. 17–18",
+    "read_url": "https://www.cheminsdememoire.gouv.fr/sites/default/files/2022-08/Berezina.pdf",
+    "flag": "S",
+    "note": "Прочитано дважды: 400, два моста, 26–28 ноября, около 9 часов совпали. Во втором чтении модель ошибочно насчитала «девять выживших» при двух названных именах — записаны слова источника, без подсчёта. Даты н. ст. по источнику; ст. ст. вычислен (−12 дней)."
+   }
+  },
+  {
+   "id": "ru-militia",
+   "side": "ru",
+   "branch": "militia",
+   "name_ru": "Земское (народное) ополчение 1812 г.",
+   "name_orig": "",
+   "role_ru": "Ополчения созывались манифестами 6 и 18 июля 1812 г. (ст. ст.; 18 и 30 июля н. ст.); число ратников росло — «с одного от 25 д. м. п. до одного от десяти душ к концу июля»; в отличие от милиции 1806–1807 гг., земские ополчения распустили в начале 1814 г. (М. Белан). «Дружины С.-Петербургского и Новгородского ополчений» «непосредственно участвовали в боевых действиях»; в губернские ополчения «по примеру С.-Петербургского» включали унтер-офицеров и старослужащих солдат армии; казанские пешие ратники вооружались «ружьем со штыком и топором» (И. Ю. Лапина).",
+   "numbers_ru": "«Губернские ополчения насчитывали 100 тыс. человек» (БРЭ).",
+   "provenance": {
+    "source_type": "academic_monograph",
+    "author_or_institution": "М. Белан (Оксфордский университет); И. Ю. Лапина (РГПУ им. А. И. Герцена); Большая российская энциклопедия",
+    "title": "М. Белан. Сбор ополчений 1806–1812 годов в контексте социальных отношений (Санкт-Петербургская и Московская губернии) // Quaestio Rossica. 2022. Т. 10, № 3. С. 884–902 (DOI 10.15826/qr.2022.3.707); И. Ю. Лапина. Социально-классовый состав земского ополчения России 1812–1814 годов (на примере ополчений 3-го округа) // Известия РГПУ им. А. И. Герцена (серия «История, социология»), с. 214–220; БРЭ, «Отечественная война 1812»",
+    "citation_detail": "Белан: с. 886, 889; Лапина: с. 218–219; БРЭ: раздел о силах сторон",
+    "read_url": "https://publications.hse.ru/pubs/share/direct/861500288.pdf",
+    "flag": "S",
+    "note": "Лапина прочитана по https://lib.herzen.spb.ru/media/magazines/contents/1/11(71)/lapina_11_71_214_220.pdf (номер и год выпуска в тексте не указаны; в пути — № 11(71)); БРЭ — https://bigenc.ru/c/otechestvennaia-voina-1812-30a318. 100 тыс. — прочитано дважды, совпало. Числа Белана (1 с 25 / 1 с 10 душ), даты манифестов (6 и 18 июля) и роспуск в начале 1814 г. прочитаны дважды, совпали. Одежда ратников в обеих статьях не описана."
+   }
+  },
+  {
+   "id": "ru-cossacks",
+   "side": "ru",
+   "branch": "irregular",
+   "name_ru": "Казачьи войска",
+   "name_orig": "",
+   "role_ru": "",
+   "numbers_ru": "В составе армий к началу войны (БРЭ): 1-я Западная — «1 казачий корпус»; 2-я Западная — «9 казачьих полков»; 3-я Западная (Обсервационная) — «9 казачьих полков».",
+   "provenance": {
+    "source_type": "academic_monograph",
+    "author_or_institution": "Большая российская энциклопедия",
+    "title": "«Отечественная война 1812», электронная версия БРЭ (bigenc.ru); автор и дата на странице не показаны",
+    "citation_detail": "раздел о силах сторон",
+    "read_url": "https://bigenc.ru/c/otechestvennaia-voina-1812-30a318",
+    "flag": "S",
+    "note": "Прочитано дважды, совпало. Описания роли и способа боя казаков в прочитанных источниках нет: статьи БРЭ о казачьих войсках найти поиском не удалось."
+   }
+  },
+  {
+   "id": "ru-line-infantry",
+   "side": "ru",
+   "branch": "infantry",
+   "name_ru": "Пехота (пехотные корпуса Западных армий)",
+   "name_orig": "",
+   "role_ru": "",
+   "numbers_ru": "Пехотных корпусов (БРЭ): в 1-й Западной армии — 6, во 2-й — 2, в 3-й — 3. Всего в 1-й армии «около 128 тыс. человек», во 2-й «примерно 45–50 тыс.», в 3-й «43 тыс.» (все роды войск).",
+   "provenance": {
+    "source_type": "academic_monograph",
+    "author_or_institution": "Большая российская энциклопедия",
+    "title": "«Отечественная война 1812», электронная версия БРЭ (bigenc.ru)",
+    "citation_detail": "раздел о силах сторон",
+    "read_url": "https://bigenc.ru/c/otechestvennaia-voina-1812-30a318",
+    "flag": "S",
+    "note": "Прочитано дважды, совпало. Описания роли линейной пехоты, гренадер и егерей в прочитанных источниках нет."
+   }
+  },
+  {
+   "id": "ru-cavalry",
+   "side": "ru",
+   "branch": "cavalry",
+   "name_ru": "Регулярная кавалерия (кавалерийские корпуса)",
+   "name_orig": "",
+   "role_ru": "",
+   "numbers_ru": "Кавалерийских корпусов (БРЭ): в 1-й Западной армии — «3 резервных кавалерийских», во 2-й — «1 кавалерийский», в 3-й — «1 кавалерийский». К октябрю 1812 г., по БРЭ, русская «кавалерия превосходила по численности французскую в 3,5 раза».",
+   "provenance": {
+    "source_type": "academic_monograph",
+    "author_or_institution": "Большая российская энциклопедия",
+    "title": "«Отечественная война 1812», электронная версия БРЭ (bigenc.ru)",
+    "citation_detail": "разделы о силах сторон и о Тарутинском периоде",
+    "read_url": "https://bigenc.ru/c/otechestvennaia-voina-1812-30a318",
+    "flag": "S",
+    "note": "Число корпусов прочитано дважды; «в 3,5 раза» прочитано один раз. Роли кирасир, драгун, гусар и улан в прочитанных источниках не описаны."
+   }
+  },
+  {
+   "id": "ru-artillery",
+   "side": "ru",
+   "branch": "artillery",
+   "name_ru": "Артиллерия (пешая и конная)",
+   "name_orig": "",
+   "role_ru": "",
+   "numbers_ru": "Орудий (БРЭ): 1-я Западная армия — 558, 2-я — 216, 3-я — 168; при Бородине русская армия — «132 тыс. человек и 624 орудий», у Наполеона — «около 135 тыс. человек и 587 орудиями». К октябрю «Артиллерии теперь имелось в 2 раза больше, чем у противника».",
+   "provenance": {
+    "source_type": "academic_monograph",
+    "author_or_institution": "Большая российская энциклопедия",
+    "title": "«Отечественная война 1812», электронная версия БРЭ (bigenc.ru)",
+    "citation_detail": "разделы о силах сторон и о Бородинском сражении",
+    "read_url": "https://bigenc.ru/c/otechestvennaia-voina-1812-30a318",
+    "flag": "S",
+    "note": "558/216/168, 132 тыс./624, 135 тыс./587 прочитаны дважды, совпали; «в 2 раза» — один раз."
+   }
+  },
+  {
+   "id": "ru-guard-sappers",
+   "side": "ru",
+   "branch": "engineers",
+   "name_ru": "Лейб-гвардии Сапёрный батальон",
+   "name_orig": "Life Guards Sapper (Engineer) Battalion",
+   "role_ru": "Инженерная часть гвардии. По странице ГИМ, история батальона «begins back in December of 1812»: он «formed from the best recruits and officers of engineer units» — из лучших нижних чинов и офицеров инженерных частей. Шефом с 1817 г. стал великий князь Николай Павлович. Способ действий в бою на странице не описан. Перевод редакции.",
+   "numbers_ru": "«around 1000 people in total», «2 engineer and 2 mining companies» — около 1000 человек: 2 сапёрные (инженерные) и 2 минёрные роты.",
+   "provenance": {
+    "source_type": "museum_catalog",
+    "author_or_institution": "Государственный исторический музей (ГИМ), путеводитель nav.shm.ru",
+    "title": "Экспонат «The officer's uniform of the Life Guards Sapper (Engineer) Battalion» (англ. версия страницы), витрина 1",
+    "citation_detail": "страница экспоната 1356; инвентарный номер не указан",
+    "read_url": "https://nav.shm.ru/en/exhibits/1356/",
+    "flag": "S",
+    "note": "Прочитано дважды, декабрь 1812, ~1000 человек и 2+2 роты совпали. Цитаты по английской версии страницы, русскую не открывали. Сам мундир — 1830–1850-х гг. (Николая I), для образа 1812 г. не годится. Описание: путеводитель музея, не каталожная карточка — поэтому S."
+   }
+  }
+ ],
+ "weapons": [
+  {
+   "id": "fr-musket-1777",
+   "side": "fr",
+   "kind": "musket",
+   "name_ru": "Пехотное ружьё образца 1777 года",
+   "name_orig": "fusil d'infanterie modèle 1777",
+   "system_ru": "Французское гладкоствольное кремнёвое ружьё, заряжаемое с дула; принято в конце Старого порядка, состояло на вооружении всю эпоху Революции и Империи",
+   "year": "1777",
+   "specs": [
+    {
+     "what_ru": "калибр",
+     "value": "17,5",
+     "unit": "мм",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Le fusil d'infanterie modèle 1777» (support de visite, parcours Louis XIV – Napoléon Bonaparte)",
+      "citation_detail": "Inv. M 459; «son calibre est de 17,5 mm»",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_fusil-1777.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды разными вопросами, чтения совпали."
+     }
+    },
+    {
+     "what_ru": "длина ружья без штыка",
+     "value": "1,52",
+     "unit": "м",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Le fusil d'infanterie modèle 1777»",
+      "citation_detail": "Inv. M 459; «Il mesure 1,52 m (1,14 m pour le canon)»",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_fusil-1777.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало. Ф. Удесек (napoleon.org) даёт 1,515 м — см. следующую строку."
+     }
+    },
+    {
+     "what_ru": "длина ружья без штыка",
+     "value": "1,515",
+     "unit": "м",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "François Houdecek (Fondation Napoléon)",
+      "title": "«Le paquetage du fantassin napoléonien», napoleon.org, Histoire des deux Empires (страница изменена 1 сентября 2023)",
+      "citation_detail": "раздел о ружье: «Sans la baïonnette, il mesure 1,515 m»",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-paquetage-du-fantassin-napoleonien",
+      "flag": "S",
+      "note": "Прочитано дважды, совпало. Расхождение с 1,52 м Музея армии — в округлении; обе цифры записаны."
+     }
+    },
+    {
+     "what_ru": "длина ствола",
+     "value": "1,14",
+     "unit": "м",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Le fusil d'infanterie modèle 1777»",
+      "citation_detail": "Inv. M 459; «1,14 m pour le canon»",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_fusil-1777.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало."
+     }
+    },
+    {
+     "what_ru": "масса",
+     "value": "4,6",
+     "unit": "кг",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Le fusil d'infanterie modèle 1777»",
+      "citation_detail": "Inv. M 459; «pèse 4,6 kg»",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_fusil-1777.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало."
+     }
+    },
+    {
+     "what_ru": "длина с примкнутым трёхгранным (втульчатым) штыком",
+     "value": "1,92",
+     "unit": "м",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Le fusil d'infanterie modèle 1777»",
+      "citation_detail": "Inv. M 459; «Prolongé de sa baïonnette à douille, il atteint la longueur impressionnante de 1,92 m»",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_fusil-1777.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало."
+     }
+    },
+    {
+     "what_ru": "дальность точного огня",
+     "value": "до 150",
+     "unit": "м",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Le fusil d'infanterie modèle 1777»",
+      "citation_detail": "Inv. M 459; «le tir est juste jusqu'à 150 m, efficace jusqu'à 200 ou 250 m et très imprécis au-delà»",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_fusil-1777.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало."
+     }
+    },
+    {
+     "what_ru": "действительная дальность огня",
+     "value": "200–250",
+     "unit": "м",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Le fusil d'infanterie modèle 1777»",
+      "citation_detail": "Inv. M 459; «efficace jusqu'à 200 ou 250 m»",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_fusil-1777.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало."
+     }
+    },
+    {
+     "what_ru": "осечки замка",
+     "value": "в среднем 1 выстрел из 15",
+     "unit": "",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Le fusil d'infanterie modèle 1777»",
+      "citation_detail": "Inv. M 459; «sujette aux ratés (1 coup sur quinze en moyenne)»",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_fusil-1777.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало. Скорострельности в листе нет."
+     }
+    },
+    {
+     "what_ru": "патронов в сумке (лядунке)",
+     "value": "до 35",
+     "unit": "патронов",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "François Houdecek (Fondation Napoléon)",
+      "title": "«Le paquetage du fantassin napoléonien», napoleon.org",
+      "citation_detail": "«La giberne peut porter jusque 35 cartouches»",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-paquetage-du-fantassin-napoleonien",
+      "flag": "S",
+      "note": "Прочитано дважды, совпало."
+     }
+    }
+   ],
+   "used_by_ru": "Французская пехота всех родов; по листу Музея армии — «utilisé pendant la longue période des guerres de la Révolution et du Premier Empire»; по Ф. Удесеку — «l'arme principale du fantassin».",
+   "description_ru": "«Fusil à silex à un coup, à chargement par la bouche et à canon lisse (sans rayures internes)» — однозарядное кремнёвое ружьё, заряжаемое с дула, с гладким стволом. Втульчатый штык (baïonnette à douille). Замок склонен к осечкам. Перевод редакции. Модификация «corrigé an IX» в прочитанных источниках не описана.",
+   "museum_object": {
+    "museum": "Musée de l'Armée (Paris)",
+    "title": "Fusil d'infanterie modèle 1777",
+    "inventory": "M 459",
+    "record_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_fusil-1777.pdf"
+   },
+   "provenance": {
+    "source_type": "museum_catalog",
+    "author_or_institution": "Musée de l'Armée (Paris)",
+    "title": "Fiche objet «Le fusil d'infanterie modèle 1777» (support de visite, parcours Louis XIV – Napoléon Bonaparte)",
+    "citation_detail": "Inv. M 459",
+    "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_fusil-1777.pdf",
+    "flag": "V",
+    "note": "Лист прочитан дважды. «record_url» — это лист музея (PDF), а не страница базы коллекций: страницу базы найти не удалось."
+   }
+  },
+  {
+   "id": "fr-4pdr",
+   "side": "fr",
+   "kind": "cannon",
+   "name_ru": "4-фунтовая полевая пушка системы Грибоваля",
+   "name_orig": "pièce de campagne de 4, modèle 1764, système Gribeauval",
+   "system_ru": "Система Грибоваля: по листу Музея армии, Грибоваль совместно с техником Марицем завершил работу в 1765 г.; впервые применена в Войне за независимость США (1776–1783); «Le matériel défini par Gribeauval reste quasiment inchangé sous la Révolution et le Premier Empire»",
+   "year": "1764",
+   "specs": [
+    {
+     "what_ru": "калибр (вес ядра)",
+     "value": "4",
+     "unit": "французских фунта (livres); 1 livre ≈ 489,5 г",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet: modèle réduit de voiture-pièce de campagne de 4, modèle 1764, du système Gribeauval, à l'échelle 1/4 (support de visite)",
+      "citation_detail": "Inv. O 83 ; O 106; «un canon de 4 ... tirant un boulet de 4 livres»; «une livre équivaut à environ 489,5 gr»",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_artill-gribeauval.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало."
+     }
+    },
+    {
+     "what_ru": "калибр",
+     "value": "около 84",
+     "unit": "мм",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet: modèle réduit de voiture-pièce de campagne de 4, système Gribeauval",
+      "citation_detail": "Inv. O 83 ; O 106; «le calibre du canon de 4 est d'environ 84 mm»",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_artill-gribeauval.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало."
+     }
+    },
+    {
+     "what_ru": "длина орудия (натурального)",
+     "value": "1,46",
+     "unit": "м",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet: modèle réduit de voiture-pièce de campagne de 4, système Gribeauval",
+      "citation_detail": "Inv. O 83 ; O 106; «long de 1,46 m pour une masse de 290 kg»",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_artill-gribeauval.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало. В листе не уточнено, ствол это или орудие целиком; записано как «le matériel correspondant»."
+     }
+    },
+    {
+     "what_ru": "масса (ствола)",
+     "value": "290",
+     "unit": "кг",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet: modèle réduit de voiture-pièce de campagne de 4, système Gribeauval",
+      "citation_detail": "Inv. O 83 ; O 106; «pour une masse de 290 kg»",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_artill-gribeauval.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало."
+     }
+    },
+    {
+     "what_ru": "длина лафета",
+     "value": "2,36",
+     "unit": "м",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet: modèle réduit de voiture-pièce de campagne de 4, système Gribeauval",
+      "citation_detail": "Inv. O 83 ; O 106; «L'affût est long de 2,36 m»",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_artill-gribeauval.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало."
+     }
+    },
+    {
+     "what_ru": "масса в походе (с передком)",
+     "value": "немного более 1000",
+     "unit": "кг",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet: modèle réduit de voiture-pièce de campagne de 4, système Gribeauval",
+      "citation_detail": "Inv. O 83 ; O 106; «en situation attelée, la masse de l'ensemble atteint un peu plus de 1 000 kg»",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_artill-gribeauval.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало."
+     }
+    },
+    {
+     "what_ru": "запряжка",
+     "value": "4",
+     "unit": "лошади (передок с дышлом)",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet: modèle réduit de voiture-pièce de campagne de 4, système Gribeauval",
+      "citation_detail": "Inv. O 83 ; O 106; «un avant-train à timon tiré par quatre chevaux»",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_artill-gribeauval.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало. Число орудийной прислуги в листе не дано."
+     }
+    },
+    {
+     "what_ru": "возимый боекомплект при орудии",
+     "value": "18",
+     "unit": "выстрелов (картузы с ядрами и картечные банки)",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet: modèle réduit de voiture-pièce de campagne de 4, système Gribeauval",
+      "citation_detail": "Inv. O 83 ; O 106; «18 coups prêts à l'emploi sous forme de cartouches à boulets et de boîtes à mitraille»",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_artill-gribeauval.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало."
+     }
+    },
+    {
+     "what_ru": "действительная дальность (ядром)",
+     "value": "около 1000",
+     "unit": "м",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet: modèle réduit de voiture-pièce de campagne de 4, système Gribeauval",
+      "citation_detail": "Inv. O 83 ; O 106; «Vers 1760, la portée utile est de 1 000 m environ»",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_artill-gribeauval.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало. Лист относит цифру к «около 1760 г.»; дальности картечного выстрела в листе нет."
+     }
+    },
+    {
+     "what_ru": "скорострельность",
+     "value": "1–2",
+     "unit": "выстрела в минуту",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet: modèle réduit de voiture-pièce de campagne de 4, système Gribeauval",
+      "citation_detail": "Inv. O 83 ; O 106; «La cadence de tir est de un à deux coups par minute»",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_artill-gribeauval.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало."
+     }
+    }
+   ],
+   "used_by_ru": "Французская полевая артиллерия эпохи Революции и Империи (лист Музея армии); точнее — не указано.",
+   "description_ru": "Полевое орудие, снятое с передка, ставится на позицию и заряжается прислугой («Une fois dételée de son avant-train, la pièce est mise en batterie et chargée par ses servants»). Перевод редакции.",
+   "museum_object": {
+    "museum": "Musée de l'Armée (Paris)",
+    "title": "Modèle réduit de voiture-pièce de campagne de 4, modèle 1764, du système Gribeauval, à l'échelle 1/4",
+    "inventory": "O 83 ; O 106",
+    "record_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_artill-gribeauval.pdf"
+   },
+   "provenance": {
+    "source_type": "museum_catalog",
+    "author_or_institution": "Musée de l'Armée (Paris)",
+    "title": "Fiche objet: modèle réduit de voiture-pièce de campagne de 4, modèle 1764, du système Gribeauval, à l'échelle 1/4 (support de visite, parcours Louis XIV – Napoléon Bonaparte)",
+    "citation_detail": "Inv. O 83 ; O 106",
+    "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_artill-gribeauval.pdf",
+    "flag": "V",
+    "note": "Предмет музея — модель в 1/4 натуральной величины; цифры в листе даны для натурального орудия. Лист прочитан дважды."
+   }
+  },
+  {
+   "id": "fr-12pdr",
+   "side": "fr",
+   "kind": "cannon",
+   "name_ru": "12-фунтовая полевая пушка системы Грибоваля",
+   "name_orig": "canon de campagne de 12, système Gribeauval («Le Drôle»)",
+   "system_ru": "Система Грибоваля (см. fr-4pdr)",
+   "year": "отливка: по полю даты — 21 сентября 1811 г.; по тексту описания — 1813 г.",
+   "specs": [
+    {
+     "what_ru": "калибр (вес ядра)",
+     "value": "12",
+     "unit": "фунтов (pounds)",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée – Hôtel des Invalides (запись музея на Google Arts & Culture)",
+      "title": "«Le Drôle, 12-pound campaign cannon, Gribeauval system», fondeur Crucy, Strasbourg",
+      "citation_detail": "Inv. 08129 I; поле «Dimensions»: «Caliber: 12 pounds / 1,50 (h) x 2,30 (l) m»",
+      "read_url": "https://artsandculture.google.com/asset/le-drôle-12-pound-campaign-cannon-gribeauval-system-crucy-smelter/EwHKKkCzffuUhg",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало."
+     }
+    },
+    {
+     "what_ru": "габариты орудия на лафете: высота × длина",
+     "value": "1,50 × 2,30",
+     "unit": "м",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée – Hôtel des Invalides (Google Arts & Culture)",
+      "title": "«Le Drôle, 12-pound campaign cannon, Gribeauval system»",
+      "citation_detail": "Inv. 08129 I",
+      "read_url": "https://artsandculture.google.com/asset/le-drôle-12-pound-campaign-cannon-gribeauval-system-crucy-smelter/EwHKKkCzffuUhg",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало. Что именно измерено (ствол или орудие на лафете), в записи не сказано; материалы записи — «Bronze, wood, iron, cast iron», т. е. с лафетом."
+     }
+    }
+   ],
+   "used_by_ru": "Французская артиллерия; именно это орудие, по надписи на нём, взято 12-й прусской бригадой принца Августа Прусского у Императорской гвардии под Лейпцигом 18 октября 1813 г. (н. ст.; 6 октября ст. ст.).",
+   "description_ru": "Бронзовая 12-фунтовая полевая пушка системы Грибоваля работы литейщика Крюси (Страсбург). Запись музея датирует её 21 сентября 1811 г., а текст описания говорит «manufactured in 1813» — расхождение внутри одной записи, записаны обе даты. Возвращена во Францию после Второй мировой войны (поступление 10 марта 1950 г., «restitution»). Дальность, масса ствола, прислуга и запряжка в записи не даны.",
+   "museum_object": {
+    "museum": "Musée de l'Armée – Hôtel des Invalides (Paris)",
+    "title": "Le Drôle, 12-pound campaign cannon, Gribeauval system (Crucy, Strasbourg)",
+    "inventory": "08129 I",
+    "record_url": "https://artsandculture.google.com/asset/le-drôle-12-pound-campaign-cannon-gribeauval-system-crucy-smelter/EwHKKkCzffuUhg"
+   },
+   "provenance": {
+    "source_type": "museum_catalog",
+    "author_or_institution": "Musée de l'Armée – Hôtel des Invalides (запись музея на Google Arts & Culture)",
+    "title": "«Le Drôle, 12-pound campaign cannon, Gribeauval system», Crucy (Smelter), Strasbourg",
+    "citation_detail": "Inv. 08129 I",
+    "read_url": "https://artsandculture.google.com/asset/le-drôle-12-pound-campaign-cannon-gribeauval-system-crucy-smelter/EwHKKkCzffuUhg",
+    "flag": "V",
+    "note": "Прочитано дважды."
+   }
+  },
+  {
+   "id": "fr-cannon-1792-kremlin",
+   "side": "fr",
+   "kind": "cannon",
+   "name_ru": "Пушка французская 1792 г. (трофей 1812 г., Московский Кремль)",
+   "name_orig": "Cannon. 1792 (France, Paris)",
+   "system_ru": "Система в записи музея не названа",
+   "year": "1792",
+   "specs": [
+    {
+     "what_ru": "калибр",
+     "value": "120",
+     "unit": "мм",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Музеи Московского Кремля",
+      "title": "Collection online: «Cannon. 1792», France, Paris; bronze, iron",
+      "citation_detail": "Арт-75; «Calibre: 120 mm; Total length: 226,0 cm»",
+      "read_url": "https://collectiononline.kreml.ru/en/entity/OBJECT/25220",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало."
+     }
+    },
+    {
+     "what_ru": "общая длина",
+     "value": "226,0",
+     "unit": "см",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Музеи Московского Кремля",
+      "title": "Collection online: «Cannon. 1792»",
+      "citation_detail": "Арт-75",
+      "read_url": "https://collectiononline.kreml.ru/en/entity/OBJECT/25220",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало."
+     }
+    }
+   ],
+   "used_by_ru": "Запись ссылается на книгу: В. Р. Новосёлов. «Поверженные боги войны. Трофейные артиллерийские орудия Отечественной войны 1812 года» (М., 2012) — т. е. предмет из трофеев 1812 г.; обстоятельства взятия в записи не указаны.",
+   "description_ru": "Бронзовая пушка, отлита в Париже в 1792 г. Число фунтов и принадлежность к системе Грибоваля в записи не указаны — не выводить.",
+   "museum_object": {
+    "museum": "Музеи Московского Кремля",
+    "title": "Cannon. 1792 (France, Paris)",
+    "inventory": "Арт-75",
+    "record_url": "https://collectiononline.kreml.ru/en/entity/OBJECT/25220"
+   },
+   "provenance": {
+    "source_type": "museum_catalog",
+    "author_or_institution": "Музеи Московского Кремля",
+    "title": "Collection online, запись «Cannon. 1792»",
+    "citation_detail": "Арт-75",
+    "read_url": "https://collectiononline.kreml.ru/en/entity/OBJECT/25220",
+    "flag": "V",
+    "note": "Английская версия записи; прочитано дважды."
+   }
+  },
+  {
+   "id": "it-howitzer-1804-kremlin",
+   "side": "allied",
+   "kind": "howitzer",
+   "name_ru": "Гаубица «Millezimo» (ствол), Турин, 1804 г. (трофей 1812 г., Московский Кремль)",
+   "name_orig": "Howitzer «Millezimo» (tube). 1804 (Italy, Turin)",
+   "system_ru": "Система в записи музея не названа",
+   "year": "1804",
+   "specs": [
+    {
+     "what_ru": "калибр",
+     "value": "152",
+     "unit": "мм",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Музеи Московского Кремля",
+      "title": "Collection online: «Howitzer ‘Millezimo’ (tube). 1804», Italy, Turin; bronze",
+      "citation_detail": "Арт-544; «Total length: 115, cm; calibre: 152 mm»",
+      "read_url": "https://collectiononline.kreml.ru/en/entity/OBJECT/24998",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало."
+     }
+    },
+    {
+     "what_ru": "общая длина ствола",
+     "value": "115",
+     "unit": "см",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Музеи Московского Кремля",
+      "title": "Collection online: «Howitzer ‘Millezimo’ (tube). 1804»",
+      "citation_detail": "Арт-544",
+      "read_url": "https://collectiononline.kreml.ru/en/entity/OBJECT/24998",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало."
+     }
+    }
+   ],
+   "used_by_ru": "Запись ссылается на книгу В. Р. Новосёлова о трофейной артиллерии 1812 г. (М., 2012); чьей армии принадлежала гаубица в 1812 г., в записи не сказано.",
+   "description_ru": "Бронзовый гаубичный ствол собственного имени «Millezimo», отлит в Турине в 1804 г.",
+   "museum_object": {
+    "museum": "Музеи Московского Кремля",
+    "title": "Howitzer «Millezimo» (tube). 1804",
+    "inventory": "Арт-544",
+    "record_url": "https://collectiononline.kreml.ru/en/entity/OBJECT/24998"
+   },
+   "provenance": {
+    "source_type": "museum_catalog",
+    "author_or_institution": "Музеи Московского Кремля",
+    "title": "Collection online, запись «Howitzer ‘Millezimo’ (tube). 1804»",
+    "citation_detail": "Арт-544",
+    "read_url": "https://collectiononline.kreml.ru/en/entity/OBJECT/24998",
+    "flag": "V",
+    "note": "Прочитано дважды."
+   }
+  },
+  {
+   "id": "wurt-cannon-1800-kremlin",
+   "side": "allied",
+   "kind": "cannon",
+   "name_ru": "Вюртембергский пушечный ствол 1800 г. (трофей 1812 г., Московский Кремль)",
+   "name_orig": "Cannon (barrel). 1800 (Wurttemberg)",
+   "system_ru": "Система в записи не названа",
+   "year": "1800",
+   "specs": [
+    {
+     "what_ru": "калибр",
+     "value": "95",
+     "unit": "мм",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Музеи Московского Кремля",
+      "title": "Collection online: «Cannon (barrel). 1800», Wurttemberg; bronze",
+      "citation_detail": "Арт-246; «Total length: 157,0 cm; calibre: 95 mm»",
+      "read_url": "https://collectiononline.kreml.ru/en/entity/OBJECT/24676",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало."
+     }
+    },
+    {
+     "what_ru": "общая длина ствола",
+     "value": "157,0",
+     "unit": "см",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Музеи Московского Кремля",
+      "title": "Collection online: «Cannon (barrel). 1800»",
+      "citation_detail": "Арт-246",
+      "read_url": "https://collectiononline.kreml.ru/en/entity/OBJECT/24676",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало."
+     }
+    }
+   ],
+   "used_by_ru": "Вюртембергская артиллерия (союзник Наполеона); запись ссылается на книгу В. Р. Новосёлова о трофеях 1812 г.",
+   "description_ru": "Бронзовый пушечный ствол вюртембергской отливки 1800 г.",
+   "museum_object": {
+    "museum": "Музеи Московского Кремля",
+    "title": "Cannon (barrel). 1800 (Wurttemberg)",
+    "inventory": "Арт-246",
+    "record_url": "https://collectiononline.kreml.ru/en/entity/OBJECT/24676"
+   },
+   "provenance": {
+    "source_type": "museum_catalog",
+    "author_or_institution": "Музеи Московского Кремля",
+    "title": "Collection online, запись «Cannon (barrel). 1800»",
+    "citation_detail": "Арт-246",
+    "read_url": "https://collectiononline.kreml.ru/en/entity/OBJECT/24676",
+    "flag": "V",
+    "note": "Прочитано дважды."
+   }
+  },
+  {
+   "id": "sax-4pdr-quickloading",
+   "side": "allied",
+   "kind": "cannon",
+   "name_ru": "Саксонская 4-фунтовая пушка быстрого заряжания системы 1766 г.",
+   "name_orig": "",
+   "system_ru": "Саксонская артиллерия; в статье — «пушки быстрого заряжания системы 1766 г.»",
+   "year": "1766 (система)",
+   "specs": [
+    {
+     "what_ru": "общая длина ствола",
+     "value": "133–136",
+     "unit": "см",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "С. Д. Луняшин (Музеи Московского Кремля)",
+      "title": "«Саксонские пушки и «пушки корабельные» конца 1760-х годов из собрания Музеев Московского Кремля. К вопросу об атрибуции» (© 2022; поступила 21.01.2022), с. 50–61; название журнала в тексте не указано",
+      "citation_detail": "с. 53: «общая длина колеблется от 133 до 136 сантиметров»",
+      "read_url": "https://kreml.ru/storage/mediafiles/files/newsletters/2617/lunyashin.pdf",
+      "flag": "S",
+      "note": "Прочитано дважды, совпало. Страницы — по колонтитулам, могут быть неточны."
+     }
+    },
+    {
+     "what_ru": "масса ствола",
+     "value": "около 308",
+     "unit": "кг",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "С. Д. Луняшин (Музеи Московского Кремля)",
+      "title": "«Саксонские пушки и «пушки корабельные» конца 1760-х годов из собрания Музеев Московского Кремля»",
+      "citation_detail": "с. 53: «Вес составляет около 308 килограммов»",
+      "read_url": "https://kreml.ru/storage/mediafiles/files/newsletters/2617/lunyashin.pdf",
+      "flag": "S",
+      "note": "Прочитано дважды, совпало."
+     }
+    }
+   ],
+   "used_by_ru": "Саксонский корпус Великой армии: «в поход 1812 г. саксонский корпус выступил с двадцатью такими орудиями»; «Русские войска захватили восемь их них в результате сражения под Кобрином 27 июля 1812 г.» (стиль даты в статье не указан).",
+   "description_ru": "В Кремле хранятся «семь стволов 4-фунтовых саксонских пушек»; «Восьмое же орудие в 1955 г. было передано вместе с 34 другими пушками в Музей-заповедник «Бородинское поле»». К 1911 г. В. А. Петров насчитал в Кремле «четырнадцать трофейных саксонских орудий» (12 пушек и 2 гаубицы).",
+   "museum_object": null,
+   "provenance": {
+    "source_type": "academic_monograph",
+    "author_or_institution": "С. Д. Луняшин (Музеи Московского Кремля)",
+    "title": "«Саксонские пушки и «пушки корабельные» конца 1760-х годов из собрания Музеев Московского Кремля. К вопросу об атрибуции», с. 50–61, 2022",
+    "citation_detail": "с. 51, 53, 57",
+    "read_url": "https://kreml.ru/storage/mediafiles/files/newsletters/2617/lunyashin.pdf",
+    "flag": "S",
+    "note": "Все числа прочитаны дважды, совпали. Инвентарные номера стволов в прочитанном тексте не названы — museum_object: null."
+   }
+  }
+ ],
+ "uniforms": [
+  {
+   "id": "fr-fusilier",
+   "side": "fr",
+   "army_ru": "Великая армия (Франция)",
+   "branch": "infantry",
+   "rank_ru": "рядовой",
+   "unit_ru": "линейная пехота, фузилёр",
+   "year": "1806–1812",
+   "parts": [
+    {
+     "part": "headgear",
+     "text_ru": "Кивер (shako): «En 1806, le shako est adopté pour remplacer le traditionnel chapeau de feutre à deux ou trois cornes» — с 1806 г. заменил войлочную двух- или треугольную шляпу. Чешуйчатые подбородные ремни: «des jugulaires de cuir cousues d'écailles de cuivre» (кожаные, обшитые медной чешуёй). Высота кивера в источнике не дана. Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "François Houdecek (Fondation Napoléon)",
+      "title": "«Le paquetage du fantassin napoléonien», napoleon.org, Histoire des deux Empires (страница изменена 1 сентября 2023)",
+      "citation_detail": "раздел о кивере",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-paquetage-du-fantassin-napoleonien",
+      "flag": "S",
+      "note": "Прочитано дважды; год 1806 совпал в обоих чтениях."
+     }
+    },
+    {
+     "part": "plate",
+     "text_ru": "Спереди — медная бляха с номером полка: «la plaque de cuivre qui, ornant le devant de la coiffure, porte le numéro du régiment». Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "François Houdecek (Fondation Napoléon)",
+      "title": "«Le paquetage du fantassin napoléonien», napoleon.org",
+      "citation_detail": "раздел о кивере",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-paquetage-du-fantassin-napoleonien",
+      "flag": "S",
+      "note": "Прочитано один раз (чисел нет)."
+     }
+    },
+    {
+     "part": "plume",
+     "text_ru": "Кивер «surmontée d'un plumet puis d'une houpette (pompon) de la couleur de la compagnie du soldat» — сначала султан, затем помпон цвета роты солдата. Цвета рот в источнике не названы. Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "François Houdecek (Fondation Napoléon)",
+      "title": "«Le paquetage du fantassin napoléonien», napoleon.org",
+      "citation_detail": "раздел о кивере",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-paquetage-du-fantassin-napoleonien",
+      "flag": "S",
+      "note": "Прочитано один раз."
+     }
+    },
+    {
+     "part": "cords",
+     "text_ru": "В дни парадов — кистевой шнур: «un cordon de schako (supprimé en 1810 mais conservé par certaine unité)» — отменён в 1810 г., но кое-где сохранялся. Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "François Houdecek (Fondation Napoléon)",
+      "title": "«Le paquetage du fantassin napoléonien», napoleon.org",
+      "citation_detail": "раздел о кивере",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-paquetage-du-fantassin-napoleonien",
+      "flag": "S",
+      "note": "Прочитано дважды; год 1810 совпал."
+     }
+    },
+    {
+     "part": "coat",
+     "text_ru": "Мундир «à la française» начала Империи «très proche de celui de 1793 par la couleur, le bleu national» — по цвету («национальный синий») близок к мундиру 1793 г.; к концу периода силуэт сужается, талия поднимается. По регламенту, изданному в январе 1812 г., солдат получает «un habit-veste de coupe plus ample portant des basques courtes pour ne pas gêner la marche» — мундир-куртку свободного покроя с короткими фалдами. Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "François Houdecek (Fondation Napoléon)",
+      "title": "«Le paquetage du fantassin napoléonien», napoleon.org",
+      "citation_detail": "раздел о мундире; «Le nouveau règlement est publié en janvier 1812»",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-paquetage-du-fantassin-napoleonien",
+      "flag": "S",
+      "note": "Прочитано дважды; январь 1812 г. совпал. Цвет лацканов, воротника, обшлагов и фалдовых отворотов в статье не описан."
+     }
+    },
+    {
+     "part": "trousers",
+     "text_ru": "Кюлоты, гетры и чулки мешали на марше и заменялись широкими штанами из ранца («le pantalon ample»); по регламенту 1812 г. «la culotte est abandonnée au profit du pantalon serré dans le bas par des guêtres» — кюлоты упразднены в пользу панталон, стянутых внизу гетрами. Цвет не назван. Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "François Houdecek (Fondation Napoléon)",
+      "title": "«Le paquetage du fantassin napoléonien», napoleon.org",
+      "citation_detail": "раздел о мундире",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-paquetage-du-fantassin-napoleonien",
+      "flag": "S",
+      "note": "Прочитано один раз."
+     }
+    },
+    {
+     "part": "footwear",
+     "text_ru": "Башмаки: у солдата «trois paires de souliers, dont on ne distingue pas le pied droit du pied gauche»; «Les semelles sont cloutées, et il n'existe que trois tailles» — три пары, без различия правой и левой ноги, подошвы на гвоздях, всего три размера. Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "François Houdecek (Fondation Napoléon)",
+      "title": "«Le paquetage du fantassin napoléonien», napoleon.org",
+      "citation_detail": "раздел об обуви",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-paquetage-du-fantassin-napoleonien",
+      "flag": "S",
+      "note": "Прочитано один раз; числа (3 пары, 3 размера) прочитаны однажды — при выпуске перепроверить."
+     }
+    },
+    {
+     "part": "belts",
+     "text_ru": "Портупеи и перевязи белые: в списке принадлежностей для ухода — «blanc pour les buffleteries». Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "François Houdecek (Fondation Napoléon)",
+      "title": "«Le paquetage du fantassin napoléonien», napoleon.org",
+      "citation_detail": "раздел о ранце и уходе за снаряжением",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-paquetage-du-fantassin-napoleonien",
+      "flag": "S",
+      "note": "Прочитано дважды."
+     }
+    },
+    {
+     "part": "cartridge_box",
+     "text_ru": "Патронная сума (giberne) вмещает до 35 патронов: «La giberne peut porter jusque 35 cartouches». Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "François Houdecek (Fondation Napoléon)",
+      "title": "«Le paquetage du fantassin napoléonien», napoleon.org",
+      "citation_detail": "раздел о ружье и суме",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-paquetage-du-fantassin-napoleonien",
+      "flag": "S",
+      "note": "Прочитано дважды, 35 совпало."
+     }
+    },
+    {
+     "part": "other",
+     "text_ru": "Шинель: «à partir de1806, une capote de drap gris ou beige» — с 1806 г. шинель серого или бежевого сукна; в хорошую погоду её носят на ранце, пристёгнутой двумя ремнями. Ранец (havresac) «fait de peau de vache et supporté par deux bretelles» — из коровьей кожи на двух лямках. Полная выкладка — «environ 20 kg», на деле — «jusqu'à 30 kg». Холодное оружие — тесак «briquet». Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "François Houdecek (Fondation Napoléon)",
+      "title": "«Le paquetage du fantassin napoléonien», napoleon.org",
+      "citation_detail": "разделы о шинели, ранце и выкладке",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-paquetage-du-fantassin-napoleonien",
+      "flag": "S",
+      "note": "Прочитано дважды; 1806, 20 кг и 30 кг совпали."
+     }
+    }
+   ],
+   "provenance": {
+    "source_type": "academic_monograph",
+    "author_or_institution": "François Houdecek (Fondation Napoléon)",
+    "title": "«Le paquetage du fantassin napoléonien», napoleon.org, Histoire des deux Empires (страница изменена 1 сентября 2023)",
+    "citation_detail": "вся статья",
+    "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-paquetage-du-fantassin-napoleonien",
+    "flag": "S",
+    "note": "Не найдено в источнике: воротник, обшлага, лацканы, фалдовые отвороты, выпушка, пуговицы, жилет, эполеты/погоны, высота кивера, знаки различия."
+   }
+  },
+  {
+   "id": "fr-guard-grenadier",
+   "side": "fr",
+   "army_ru": "Великая армия (Франция), Императорская гвардия",
+   "branch": "guard",
+   "rank_ru": "рядовой",
+   "unit_ru": "пешие гренадеры Императорской гвардии (Старая гвардия)",
+   "year": "Первая империя",
+   "parts": [
+    {
+     "part": "coat",
+     "text_ru": "«Sur cet uniforme les couleurs blanche et bleue dominent» — в мундире преобладают белый и синий цвета. Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Livret-jeux «Grenadier» (activité jeune public) — о манекене «grenadier à pied de la Garde impériale sous le règne de Napoléon Ier»",
+      "citation_detail": "текст о манекене",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Livrets_Jeux/activite-jeux-Grenadier.pdf",
+      "flag": "S",
+      "note": "Детское пособие музея, прочитано один раз; покрой, лацканы, обшлага, фалды не описаны."
+     }
+    },
+    {
+     "part": "epaulettes",
+     "text_ru": "«Ses épaulettes rouges» — эполеты красные. По Ж.-Ф. Брюну, эполеты и султан отличают гренадер (красные) от егерей (красно-зелёные): «Épaulettes et plumet de bonnet permettent de leur côté de distinguer les grenadiers (rouge) des chasseurs (rouge et vert)». Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris); Jean-François Brun (Fondation Napoléon)",
+      "title": "Livret-jeux «Grenadier»; J.-F. Brun, «La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org, сентябрь 2025",
+      "citation_detail": "текст о манекене; статья Брюна, раздел об униформе",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Livrets_Jeux/activite-jeux-Grenadier.pdf",
+      "flag": "S",
+      "note": "Цитата Брюна прочитана по https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/ ; один раз."
+     }
+    },
+    {
+     "part": "headgear",
+     "text_ru": "Медвежья шапка — «bonnet (= dit ourson)». По Брюну: «Dit aussi « ourson » ou « bonnet d'oursin », il équipait à partir de la Révolution les grenadiers»; «Théoriquement en poil d'ourson, il est parfois confectionné en poils de chèvre à la fin de l'Empire»; встречаются варианты — «présence ou absence de plaque frontale, de calotte au sommet ou de visière». Высота не дана. Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "Jean-François Brun (Université de Saint-Étienne), Fondation Napoléon",
+      "title": "«La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org, Histoire des deux Empires, опубликовано в сентябре 2025",
+      "citation_detail": "раздел о медвежьей шапке",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/",
+      "flag": "S",
+      "note": "Прочитано один раз."
+     }
+    },
+    {
+     "part": "cords",
+     "text_ru": "Для парадной формы к шапке добавляют лишь шнур и султан: «y ajoutant seulement, pour la grande tenue, cordon et plumet». Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "Jean-François Brun, Fondation Napoléon",
+      "title": "«La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org",
+      "citation_detail": "раздел о медвежьей шапке",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/",
+      "flag": "S",
+      "note": "Прочитано один раз."
+     }
+    },
+    {
+     "part": "plume",
+     "text_ru": "Султан гренадер — красный («grenadiers (rouge)»). Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "Jean-François Brun, Fondation Napoléon",
+      "title": "«La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org",
+      "citation_detail": "раздел об униформе",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/",
+      "flag": "S",
+      "note": "Прочитано один раз."
+     }
+    },
+    {
+     "part": "buttons",
+     "text_ru": "Общая для всей гвардии пуговица — «le bouton timbré d'une aigle couronnée» (с оттиском коронованного орла). Металл не назван. Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "Jean-François Brun, Fondation Napoléon",
+      "title": "«La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org",
+      "citation_detail": "раздел об униформе",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/",
+      "flag": "S",
+      "note": "Прочитано один раз."
+     }
+    },
+    {
+     "part": "footwear",
+     "text_ru": "«Ses souliers de cuir surmontés de guêtres blanches montant jusqu'aux genoux» — кожаные башмаки и белые гетры до колен; «Ses gants blancs» — белые перчатки. По Брюну, Старая гвардия сохраняет «légèrement désuet» облик «avec ses guêtres blanches». Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Livret-jeux «Grenadier» (activité jeune public)",
+      "citation_detail": "текст о манекене",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Livrets_Jeux/activite-jeux-Grenadier.pdf",
+      "flag": "S",
+      "note": "Прочитано один раз."
+     }
+    },
+    {
+     "part": "other",
+     "text_ru": "Солдаты полков Старой гвардии носили золотые серьги («dont les soldats portent des boucles d'oreille en or»); городская форма — «chapeau de feutre noir, habit, culotte, bas blancs et souliers à boucles». Вооружение — ружьё образца 1777 г. со штыком (пособие музея). Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "Jean-François Brun, Fondation Napoléon",
+      "title": "«La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org",
+      "citation_detail": "раздел о Старой гвардии",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/",
+      "flag": "S",
+      "note": "Прочитано один раз."
+     }
+    }
+   ],
+   "provenance": {
+    "source_type": "museum_catalog",
+    "author_or_institution": "Musée de l'Armée (Paris); Fondation Napoléon",
+    "title": "Livret-jeux «Grenadier»; J.-F. Brun, «La Garde impériale : la gloire jusqu'au tombeau (4/4)»",
+    "citation_detail": "см. части",
+    "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Livrets_Jeux/activite-jeux-Grenadier.pdf",
+    "flag": "S",
+    "note": "Не найдено: покрой и цвет воротника, лацканов, обшлагов, фалдовых отворотов; бляха и высота шапки; жилет; кюлоты; перевязи и сума; знаки различия."
+   }
+  },
+  {
+   "id": "fr-guard-chasseur",
+   "side": "fr",
+   "army_ru": "Великая армия (Франция), Императорская гвардия",
+   "branch": "guard",
+   "rank_ru": "рядовой",
+   "unit_ru": "пешие егеря Императорской гвардии (Старая гвардия)",
+   "year": "Первая империя",
+   "parts": [
+    {
+     "part": "epaulettes",
+     "text_ru": "Эполеты и султан шапки — красно-зелёные: «Épaulettes et plumet de bonnet permettent ... de distinguer les grenadiers (rouge) des chasseurs (rouge et vert)». Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "Jean-François Brun (Université de Saint-Étienne), Fondation Napoléon",
+      "title": "«La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org, сентябрь 2025",
+      "citation_detail": "раздел об униформе",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/",
+      "flag": "S",
+      "note": "Прочитано один раз."
+     }
+    },
+    {
+     "part": "plume",
+     "text_ru": "Султан на шапке — «rouge et vert» (красный и зелёный). Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "Jean-François Brun, Fondation Napoléon",
+      "title": "«La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org",
+      "citation_detail": "раздел об униформе",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/",
+      "flag": "S",
+      "note": "Прочитано один раз."
+     }
+    },
+    {
+     "part": "buttons",
+     "text_ru": "Пуговица, общая для всей гвардии, — «timbré d'une aigle couronnée». Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "Jean-François Brun, Fondation Napoléon",
+      "title": "«La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org",
+      "citation_detail": "раздел об униформе",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/",
+      "flag": "S",
+      "note": "Прочитано один раз."
+     }
+    },
+    {
+     "part": "footwear",
+     "text_ru": "Белые гетры Старой гвардии («ses guêtres blanches»). Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "Jean-François Brun, Fondation Napoléon",
+      "title": "«La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org",
+      "citation_detail": "раздел об униформе",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/",
+      "flag": "S",
+      "note": "Прочитано один раз."
+     }
+    }
+   ],
+   "provenance": {
+    "source_type": "academic_monograph",
+    "author_or_institution": "Jean-François Brun (Université de Saint-Étienne), Fondation Napoléon",
+    "title": "«La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org, Histoire des deux Empires, сентябрь 2025",
+    "citation_detail": "раздел об униформе",
+    "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/",
+    "flag": "S",
+    "note": "Не найдено: мундир, воротник, обшлага, лацканы, фалды, головной убор (в статье шапка названа лишь для гренадер), перевязи, сума, знаки различия."
+   }
+  },
+  {
+   "id": "fr-carabinier",
+   "side": "fr",
+   "army_ru": "Великая армия (Франция)",
+   "branch": "cavalry",
+   "rank_ru": "рядовой",
+   "unit_ru": "2-й карабинерный полк, 4-я рота (кавалерист Антуан Фово, погиб при Ватерлоо 18 июня 1815 г.)",
+   "year": "до 1810 и после 1810",
+   "parts": [
+    {
+     "part": "coat",
+     "text_ru": "До 1810 г.: «l'habit en drap bleu à revers d'écarlate» — мундир синего сукна с алыми лацканами. Цвет мундира после 1810 г. лист не называет. Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Habit, cuirasse» — cuirasse du 2e régiment des carabiniers (Antoine Fauveau), ressources pédagogiques 2026",
+      "citation_detail": "Inv. 5077I; Cc206; G276-1",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Habit_Cuirasse_FauveauVF26.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды, совпало."
+     }
+    },
+    {
+     "part": "lapels",
+     "text_ru": "До 1810 г. — «revers d'écarlate» (алые лацканы). Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Habit, cuirasse» (Antoine Fauveau)",
+      "citation_detail": "Inv. 5077I; Cc206; G276-1",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Habit_Cuirasse_FauveauVF26.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды."
+     }
+    },
+    {
+     "part": "headgear",
+     "text_ru": "До 1810 г. — «le bonnet en peau d'ours noir» (шапка из чёрного медвежьего меха). С 1810 г. император, желая лучше защитить элитных всадников, ввёл «le port de la cuirasse et du casque en cuir fauve» — так в листе (кираса и каска «из рыжевато-жёлтой кожи»); на каске — «chenille rouge» (красный гребень-щётка), отличающий карабинеров от кирасир. Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Habit, cuirasse» (Antoine Fauveau)",
+      "citation_detail": "Inv. 5077I; Cc206; G276-1",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Habit_Cuirasse_FauveauVF26.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды; слова «casque en cuir fauve» в обоих чтениях одинаковы, хотя для каски кожа как материал необычна — сверить с карточкой каски в napoleon.org (casque et cuirasse d'officier de carabinier)."
+     }
+    },
+    {
+     "part": "other",
+     "text_ru": "Кираса: стальной нагрудник («le plastron est fabriqué en acier»), обтянутый листовой латунью — «La feuille de laiton qui recouvre le plastron distingue» карабинеров от кирасир; внутри — подкладка-молетон, пришитая к заклёпкам; сохранился кожаный пояс, оплечья утрачены. Размеры кирасы: высота 38 см, ширина 34,5 см; масса 6,96 кг. Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Habit, cuirasse» (Antoine Fauveau)",
+      "citation_detail": "Inv. 5077I; Cc206; G276-1; «Hauteur : 38 cm, Largeur : 34,5 cm, Poids : 6,96 kg»",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Habit_Cuirasse_FauveauVF26.pdf",
+      "flag": "V",
+      "note": "Прочитано дважды; 6,96 кг, 38 см и 34,5 см совпали."
+     }
+    }
+   ],
+   "provenance": {
+    "source_type": "museum_catalog",
+    "author_or_institution": "Musée de l'Armée (Paris)",
+    "title": "Fiche objet «Habit, cuirasse» — cuirasse du 2e régiment des carabiniers (Antoine Fauveau), ressources pédagogiques 2026",
+    "citation_detail": "Inv. 5077I; Cc206; G276-1",
+    "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Habit_Cuirasse_FauveauVF26.pdf",
+    "flag": "V",
+    "note": "Не найдено: мундир после 1810 г., воротник, обшлага, фалды, выпушка, пуговицы, эполеты, конский хвост и султан каски, штаны, сапоги, перевязи."
+   }
+  },
+  {
+   "id": "fr-guard-chasseur-cheval",
+   "side": "fr",
+   "army_ru": "Великая армия (Франция), Императорская гвардия",
+   "branch": "guard",
+   "rank_ru": "рядовой",
+   "unit_ru": "конные егеря Императорской гвардии",
+   "year": "Первая империя",
+   "parts": [
+    {
+     "part": "coat",
+     "text_ru": "«la luxueuse tenue à la hussarde des chasseurs» — роскошная форма гусарского образца. Цвета не названы. Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "Jean-François Brun, Fondation Napoléon",
+      "title": "«La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org, сентябрь 2025",
+      "citation_detail": "раздел об униформе",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/",
+      "flag": "S",
+      "note": "Прочитано один раз."
+     }
+    },
+    {
+     "part": "headgear",
+     "text_ru": "«Chasseurs et artilleurs à cheval utilisent ... le colback en peau d'ours» — меховой кольбак из медвежьего меха. Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "Jean-François Brun, Fondation Napoléon",
+      "title": "«La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org",
+      "citation_detail": "раздел о головных уборах",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/",
+      "flag": "S",
+      "note": "Прочитано один раз."
+     }
+    },
+    {
+     "part": "coat",
+     "text_ru": "Мундир конного егеря гвардии, принадлежавший Наполеону I (Музей армии, Inv. 4893 DEP), был «A l'origine ... verte» — изначально зелёным (выцвел до синеватого). Перевод редакции. См. fr-napoleon.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Chapeau, habit, veste» de Napoléon Ier, ressources pédagogiques 2026",
+      "citation_detail": "Inv. 4893 DEP",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Chapeau_Habit_veste.pdf",
+      "flag": "V",
+      "note": "Офицерский (императорский) экземпляр; прочитано один раз."
+     }
+    }
+   ],
+   "provenance": {
+    "source_type": "academic_monograph",
+    "author_or_institution": "Jean-François Brun, Fondation Napoléon",
+    "title": "«La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org",
+    "citation_detail": "раздел об униформе",
+    "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/",
+    "flag": "S",
+    "note": "Только общий облик; части не описаны."
+   }
+  },
+  {
+   "id": "fr-guard-polish-lancer",
+   "side": "fr",
+   "army_ru": "Великая армия, Императорская гвардия (польский полк)",
+   "branch": "guard",
+   "rank_ru": "рядовой",
+   "unit_ru": "1-й полк шволежеров-улан гвардии (польский)",
+   "year": "Первая империя",
+   "parts": [
+    {
+     "part": "coat",
+     "text_ru": "«la coupe polonaise, élégante et très moderne, des chevau-légers», «avec une dominante bleue pour le 1er régiment, rouge pour le 2e» — польский покрой; у 1-го полка преобладает синий цвет, у 2-го — красный. Перевод редакции.",
+     "provenance": {
+      "source_type": "academic_monograph",
+      "author_or_institution": "Jean-François Brun, Fondation Napoléon",
+      "title": "«La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org, сентябрь 2025",
+      "citation_detail": "раздел об униформе",
+      "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/",
+      "flag": "S",
+      "note": "Прочитано один раз; номера полков (1-й, 2-й) прочитаны однажды."
+     }
+    }
+   ],
+   "provenance": {
+    "source_type": "academic_monograph",
+    "author_or_institution": "Jean-François Brun, Fondation Napoléon",
+    "title": "«La Garde impériale : la gloire jusqu'au tombeau (4/4)», napoleon.org",
+    "citation_detail": "раздел об униформе",
+    "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-lorgueil-du-bonnet-a-poil-4-5/",
+    "flag": "S",
+    "note": "Не найдено: шапка (чапка), лацканы, воротник, эполеты, штаны, пика и всё прочее."
+   }
+  },
+  {
+   "id": "fr-general-division",
+   "side": "fr",
+   "army_ru": "Французская армия",
+   "branch": "infantry",
+   "rank_ru": "дивизионный генерал",
+   "unit_ru": "генералитет (мундир Бонапарта при Маренго, 14 июня 1800 г.)",
+   "year": "1798–1800 (не 1812!)",
+   "parts": [
+    {
+     "part": "coat",
+     "text_ru": "«L'habit en drap de laine bleu « national » a une coupe très dégagée sur les cuisses, laissant voir la veste blanche portée en dessous» — мундир из шерстяного сукна «национального» синего цвета, сильно открытый на бёдрах, так что видна белая жилетка. Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Habit de général de division» (porté par Bonaparte à la bataille de Marengo), ressources pédagogiques 2026",
+      "citation_detail": "Inv. Ca 14 ; P 601.1",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Habit_General_DivisionVF26.pdf",
+      "flag": "V",
+      "note": "Прочитано один раз (описание без чисел, кроме высоты 1,15 м — не использована)."
+     }
+    },
+    {
+     "part": "lapels",
+     "text_ru": "«Le devant de l'habit est largement croisé mais se porte les trois premiers boutons dégrafés», «dégageant ainsi les larges revers repliés sur la poitrine» — глубоко запахнутый борт, три верхние пуговицы расстёгнуты, видны широкие лацканы, отвёрнутые на груди. Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Habit de général de division»",
+      "citation_detail": "Inv. Ca 14 ; P 601.1",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Habit_General_DivisionVF26.pdf",
+      "flag": "V",
+      "note": "Прочитано один раз."
+     }
+    },
+    {
+     "part": "collar",
+     "text_ru": "«Le haut collet renversé et les parements de poches fermés en bottes sont de couleur écarlate» — высокий отложной воротник алый (écarlate). Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Habit de général de division»",
+      "citation_detail": "Inv. Ca 14 ; P 601.1",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Habit_General_DivisionVF26.pdf",
+      "flag": "V",
+      "note": "Прочитано один раз; формулировка «parements de poches fermés en bottes» передана как прочитана — неясно, обшлага или клапаны карманов; сверить с PDF глазами."
+     }
+    },
+    {
+     "part": "cuffs",
+     "text_ru": "По той же фразе — «parements ... fermés en bottes ... de couleur écarlate»: обшлага «сапожком», алые. Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Habit de général de division»",
+      "citation_detail": "Inv. Ca 14 ; P 601.1",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Habit_General_DivisionVF26.pdf",
+      "flag": "V",
+      "note": "См. оговорку у collar."
+     }
+    },
+    {
+     "part": "other",
+     "text_ru": "Шитьё: «richement brodé d'une frise de feuilles de chêne en argent doré sur le collet, les parements, les épaules et les devants»; «Les broderies suivent le bord des basques, le pourtour des poches ainsi que leurs pattes» — дубовые листья золочёного серебра на воротнике, обшлагах, плечах и бортах, по краю фалд и вокруг карманов. Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Habit de général de division»",
+      "citation_detail": "Inv. Ca 14 ; P 601.1",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Habit_General_DivisionVF26.pdf",
+      "flag": "V",
+      "note": "Прочитано один раз."
+     }
+    },
+    {
+     "part": "rank_marks",
+     "text_ru": "«Le grade d'officier général s'identifie au niveau du collet et des parements par une rangée de feuilles de chêne pour le général de brigade et deux rangées pour le général de division» — бригадный генерал: один ряд дубовых листьев на воротнике и обшлагах; дивизионный: два ряда. Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Habit de général de division»",
+      "citation_detail": "Inv. Ca 14 ; P 601.1",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Habit_General_DivisionVF26.pdf",
+      "flag": "V",
+      "note": "Прочитано один раз."
+     }
+    },
+    {
+     "part": "waistcoat",
+     "text_ru": "Под мундиром — «la veste blanche» (белый камзол). Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Habit de général de division»",
+      "citation_detail": "Inv. Ca 14 ; P 601.1",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Habit_General_DivisionVF26.pdf",
+      "flag": "V",
+      "note": "Прочитано один раз."
+     }
+    }
+   ],
+   "provenance": {
+    "source_type": "museum_catalog",
+    "author_or_institution": "Musée de l'Armée (Paris)",
+    "title": "Fiche objet «Habit de général de division porté par Bonaparte à la bataille de Marengo, 14 juin 1800» (fabriqué entre 1798 et 1800), ressources pédagogiques 2026",
+    "citation_detail": "Inv. Ca 14 ; P 601.1",
+    "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Habit_General_DivisionVF26.pdf",
+    "flag": "V",
+    "note": "ВНИМАНИЕ: мундир 1798–1800 гг., а не 1812 г.; знаки различия (ряды дубовых листьев) даны в листе как общие для генералитета. Не найдено: эполеты, шарф, шляпа и плюмаж, штаны, сапоги."
+   }
+  },
+  {
+   "id": "fr-napoleon",
+   "side": "fr",
+   "army_ru": "Великая армия",
+   "branch": "guard",
+   "rank_ru": "император (в мундире полковника конных егерей гвардии)",
+   "unit_ru": "Наполеон I",
+   "year": "кампания 1812 г. (шляпа); мундир — без точной даты",
+   "parts": [
+    {
+     "part": "headgear",
+     "text_ru": "«Chapeau porté par Napoléon Ier pendant la Campagne de Russie» (Inv. 2809 PO). «Le « petit chapeau » en castor uni n'est pas une pièce d'uniforme militaire, à l'origine», «sans galon, orné simplement d'une petite ganse de soie noire et d'un bouton maintenant la cocarde»; кокарда нерегламентного размера, цвета от центра — «blanc, bleu, rouge». Материалы по листу: «feutre (étoffe), soie (textile)». Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Chapeau, habit, veste» de Napoléon Ier, ressources pédagogiques 2026",
+      "citation_detail": "Inv. 2809 PO (chapeau)",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Chapeau_Habit_veste.pdf",
+      "flag": "V",
+      "note": "Прочитано один раз. Лист упоминает и другой экземпляр шляпы — бывшей при Эйлау и подаренной А.-Ж. Гро 8 февраля 1807 г.; здесь записана шляпа русского похода."
+     }
+    },
+    {
+     "part": "coat",
+     "text_ru": "«Habit de chasseur à cheval de la Garde Impériale ayant appartenu à Napoléon Ier» (Inv. 4893 DEP): «A l'origine, celle-ci était verte – les couleurs ont passé avec le temps», «Celle-ci a en effet bleui» — изначально зелёный, со временем выцвел и посинел. Материалы: «drap de laine, soie, laiton argenté, broderie de fils d'argent, argent estampé». Воротник, обшлага, лацканы, фалды в листе не описаны. Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Chapeau, habit, veste» de Napoléon Ier",
+      "citation_detail": "Inv. 4893 DEP (habit)",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Chapeau_Habit_veste.pdf",
+      "flag": "V",
+      "note": "Прочитано один раз."
+     }
+    },
+    {
+     "part": "epaulettes",
+     "text_ru": "«Avec cette tenue, l'empereur porte des épaulettes brodées d'or, notamment lors de sa dernière campagne» — при этом мундире — эполеты, шитые золотом. Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée (Paris)",
+      "title": "Fiche objet «Chapeau, habit, veste» de Napoléon Ier",
+      "citation_detail": "Inv. 4893 DEP",
+      "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Chapeau_Habit_veste.pdf",
+      "flag": "V",
+      "note": "Прочитано один раз. Расхождение внутри листа: материалы мундира — серебряное шитьё, эполеты — «brodées d'or»."
+     }
+    }
+   ],
+   "provenance": {
+    "source_type": "museum_catalog",
+    "author_or_institution": "Musée de l'Armée (Paris)",
+    "title": "Fiche objet «Chapeau, habit, veste» de Napoléon Ier, ressources pédagogiques 2026",
+    "citation_detail": "Inv. 4893 DEP (habit), 2809 PO (chapeau)",
+    "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Chapeau_Habit_veste.pdf",
+    "flag": "V",
+    "note": "Нет в контрольном списке v37; добавлено как реальный предмет кампании 1812 г. Жилет (veste) в листе не описан."
+   }
+  },
+  {
+   "id": "fr-cuirassier",
+   "side": "fr",
+   "army_ru": "Великая армия (Франция)",
+   "branch": "cavalry",
+   "rank_ru": "рядовой",
+   "unit_ru": "кирасиры (кираса «2e modèle 1810»)",
+   "year": "по полю даты записи — «vers 1807»; в названии — «2e modèle 1810»",
+   "parts": [
+    {
+     "part": "other",
+     "text_ru": "Кираса из двух половин: нагрудник (plastron) «0,295 (l) x 0,43 (h) m», наспинник (dossière) «0,30 (l) x 0,39 (h) m», «Circonférence : 1,065 m»; по краю — «28 rivets en laiton arrondis» (28 круглых латунных заклёпок). Материалы по записи (в англоязычной передаче): шерстяное сукно, кожа, листовое железо, латунь, хлопок. Половины стягиваются ремнём с пряжкой, приклёпанным справа внизу наспинника, и встречным ремнём слева (по первому чтению, в пересказе). Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée – Hôtel des Invalides (запись музея на Google Arts & Culture)",
+      "title": "«Cuirasse de cuirassier 2e modèle 1810», Zuderell (fourbisseur), Paris",
+      "citation_detail": "Inventaire: 21098",
+      "read_url": "https://artsandculture.google.com/asset/cuirasse-de-cuirassier-2e-mod%C3%A8le-1810-zuderell-furbisher/GQFH-SLepFq-9w?hl=fr",
+      "flag": "V",
+      "note": "Размеры и 28 заклёпок прочитаны дважды, совпали. Описание застёжки — пересказ модели, один раз."
+     }
+    },
+    {
+     "part": "shoulder_straps",
+     "text_ru": "Оплечья (épaulières) — «bufle épais» (толстая буйволовая кожа), покрытая «textile écarlate» (алая ткань) и «écailles de laiton» (латунная чешуя); оканчиваются застёжкой и кожаным язычком (последнее — по первому чтению). Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée – Hôtel des Invalides (Google Arts & Culture)",
+      "title": "«Cuirasse de cuirassier 2e modèle 1810»",
+      "citation_detail": "Inventaire: 21098",
+      "read_url": "https://artsandculture.google.com/asset/cuirasse-de-cuirassier-2e-mod%C3%A8le-1810-zuderell-furbisher/GQFH-SLepFq-9w?hl=fr",
+      "flag": "V",
+      "note": "Французские слова цвета получены во втором чтении дословно."
+     }
+    },
+    {
+     "part": "piping",
+     "text_ru": "«Sur le bord de la cuirasse figure une fraise» из «drap écarlate» (алое сукно) с «une tresse blanche» (белая тесьма) — по полосе на каждую половину, пришита к подкладке железной проволокой (последнее — по первому чтению). Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée – Hôtel des Invalides (Google Arts & Culture)",
+      "title": "«Cuirasse de cuirassier 2e modèle 1810»",
+      "citation_detail": "Inventaire: 21098",
+      "read_url": "https://artsandculture.google.com/asset/cuirasse-de-cuirassier-2e-mod%C3%A8le-1810-zuderell-furbisher/GQFH-SLepFq-9w?hl=fr",
+      "flag": "V",
+      "note": "Прочитано дважды (цветовые слова дословно во втором чтении)."
+     }
+    },
+    {
+     "part": "other",
+     "text_ru": "Подкладка (matelassure) «en toile», набита «crin et de laine» (конским волосом и шерстью), шерсть закреплена на заклёпках железной проволокой; в подкладке нагрудника — карман для солдатской книжки (по первому чтению, в пересказе). Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée – Hôtel des Invalides (Google Arts & Culture)",
+      "title": "«Cuirasse de cuirassier 2e modèle 1810»",
+      "citation_detail": "Inventaire: 21098",
+      "read_url": "https://artsandculture.google.com/asset/cuirasse-de-cuirassier-2e-mod%C3%A8le-1810-zuderell-furbisher/GQFH-SLepFq-9w?hl=fr",
+      "flag": "V",
+      "note": "Материал подкладки — дословно во втором чтении."
+     }
+    }
+   ],
+   "provenance": {
+    "source_type": "museum_catalog",
+    "author_or_institution": "Musée de l'Armée – Hôtel des Invalides (запись музея на Google Arts & Culture)",
+    "title": "«Cuirasse de cuirassier 2e modèle 1810», Zuderell (fourbisseur), Paris; поступление 4 апреля 1973 г. (публичные торги)",
+    "citation_detail": "Inventaire: 21098",
+    "read_url": "https://artsandculture.google.com/asset/cuirasse-de-cuirassier-2e-mod%C3%A8le-1810-zuderell-furbisher/GQFH-SLepFq-9w?hl=fr",
+    "flag": "V",
+    "note": "Запись описывает только кирасу. Не найдено: мундир, воротник, обшлага, фалды, пуговицы, каска, штаны, сапоги, перевязи. Дата «vers 1807» расходится с названием «2e modèle 1810» — записаны обе."
+   }
+  },
+  {
+   "id": "fr-line-officer",
+   "side": "fr",
+   "army_ru": "Великая армия (Франция)",
+   "branch": "infantry",
+   "rank_ru": "офицер (капитан)",
+   "unit_ru": "114-й линейный пехотный полк, фузилёры (капитан Ришар)",
+   "year": "1813",
+   "parts": [
+    {
+     "part": "headgear",
+     "text_ru": "Офицерский кивер фузилёра 114-го полка (Бордо, мастерская «Au désir de plaire», 1813): диаметр 0,17 м; высота 0,255 м без помпона, 0,315 м с помпоном. Описание музея дословно: «Shako d'officier du 114e Régiment d'Infanterie ayant appartenu au capitaine Richard. Bouton sur la cocarde. Pompon rajouté.» — пуговица на кокарде; помпон добавлен позднее. Материалы (в англоязычной передаче записи): кожа, канитель, серебряная нить, шерсть, картон, шёлковый бархат, шёлк, медь, позолота. Цвет тульи, галун, бляха и чешуя в записи не описаны. Перевод редакции.",
+     "provenance": {
+      "source_type": "museum_catalog",
+      "author_or_institution": "Musée de l'Armée – Hôtel des Invalides (запись музея на Google Arts & Culture)",
+      "title": "«Shako d'officier de fusilier du 114e régiment d'infanterie», Au désir de plaire (Bordeaux), 1813; покупка 12 февраля 1952 г.",
+      "citation_detail": "Inv. 9721",
+      "read_url": "https://artsandculture.google.com/asset/shako-d-officier-de-fusilier-du-114e-régiment-d-infanterie-au-désir-de-plaire-manufacturer/xAFZm8RqCg-Nmw",
+      "flag": "V",
+      "note": "Размеры, дата и номер прочитаны дважды, совпали; материалы — один раз."
+     }
+    }
+   ],
+   "provenance": {
+    "source_type": "museum_catalog",
+    "author_or_institution": "Musée de l'Armée – Hôtel des Invalides (Google Arts & Culture)",
+    "title": "«Shako d'officier de fusilier du 114e régiment d'infanterie», 1813",
+    "citation_detail": "Inv. 9721",
+    "read_url": "https://artsandculture.google.com/asset/shako-d-officier-de-fusilier-du-114e-régiment-d-infanterie-au-désir-de-plaire-manufacturer/xAFZm8RqCg-Nmw",
+    "flag": "V",
+    "note": "Только головной убор. Кивер 1813 г., не 1812-го; для офицера 1812 г. — как ближайший датированный образец."
+   }
+  }
+ ],
+ "unreached": [
+  {
+   "what": "Военная энциклопедия Сытина (1911–1915), статья «Единорог» — читательская копия booksite.ru",
+   "url": "https://www.booksite.ru/fulltext/1/001/008/036/825.htm",
+   "why": "дважды client_error"
+  },
+  {
+   "what": "booksite.ru, Военная энциклопедия Сытина, статья о кавалерии (нашлась поиском)",
+   "url": "https://booksite.ru/FullText/1/001/008/057/334.htm",
+   "why": "client_error; сайт booksite.ru не открывается ни с www, ни без"
+  },
+  {
+   "what": "НЭБ: запись «Версия для слепых» (поиск по Висковатову)",
+   "url": "https://rusneb.ru/catalog/000200_000018_RU_NLR_bibl_1932320/",
+   "why": "SERVER_ERROR"
+  },
+  {
+   "what": "БРЭ, «Гладкоствольное оружие»",
+   "url": "https://bigenc.ru/c/gladkostvol-noe-oruzhie-b54498",
+   "why": "client_error"
+  },
+  {
+   "what": "РВИО, PDF (перенаправление histrf.ru → history.ru)",
+   "url": "https://histrf.ru/uploads/media/default/0001/08/0ba8caf6e2aa9c833cb68c6c0feba0abcb8d5e29.pdf",
+   "why": "адрес перенаправления не разрешён к чтению без поисковой выдачи"
+  },
+  {
+   "what": "Fondation Napoléon, «Casque et cuirasse d'officier de carabinier (1811 et 1815)» — нужна для сверки «casque en cuir fauve»",
+   "url": "https://www.napoleon.org/histoire-des-2-empires/objets/casque-et-cuirasse-dofficier-de-carabinier-1811-et-1815/",
+   "why": "адрес взят со страницы-списка, инструмент не допустил его к чтению (URL_NOT_ON_ALLOWLIST)"
+  },
+  {
+   "what": "Висковатов, «Историческое описание одежды и вооружения российских войск», части за 1801–1825 гг. (факсимиле с текстом)",
+   "url": "—",
+   "why": "Читаемого текстового слоя не найдено: в Bibliothèques numériques de la Défense только каталожная запись ч. 3 (1842); НЭБ — ошибка сервера; страницы Руниверса и ПБ поиском не найдены. Русские мундиры поэтому не описаны."
+  },
+  {
+   "what": "Президентская библиотека, коллекция «Ополчение Отечественной войны 1812 года»",
+   "url": "https://prlib.ru/en/section/689885",
+   "why": "вместо страницы — проверка браузера"
+  },
+  {
+   "what": "Лупанова Е. Прицельные приспособления... (history.jes.su)",
+   "url": "https://history.jes.su/s207987840017329-0-1/?sl=en",
+   "why": "полный текст за платным доступом; ТТХ системы 1805 г. в аннотации нет"
+  },
+  {
+   "what": "Военно-исторический музей артиллерии (artillery-museum.ru): записи предметов — единороги и пушки системы 1805 г., ружьё 1808 г., штуцер, пистолеты",
+   "url": "—",
+   "why": "поиск не вывел ни одной страницы предмета"
+  },
+  {
+   "what": "Бородинский музей-заповедник, Музей-панорама «Бородинская битва» (в т. ч. PDF «словарь-справочник»), ГИМ: записи мундиров, киверов, оружия 1812 г.",
+   "url": "—",
+   "why": "поиск не вывел ни страниц предметов, ни PDF словаря-справочника"
+  },
+  {
+   "what": "БРЭ: статьи «Гусары», «Уланы», «Кирасиры», «Драгуны», «Егеря», «Гренадеры», «Конная артиллерия», «Пионеры», «Понтонёры», «Казачьи войска», «Единорог», «Штуцер», «Палаш»",
+   "url": "—",
+   "why": "адреса статей поиском не найдены (без адреса из выдачи чтение запрещено правилами)"
+  },
+  {
+   "what": "Google Arts & Culture: «Musket» (Музей-заповедник А. С. Пушкина)",
+   "url": "https://artsandculture.google.com/incognito/asset/musket/rQHTZcUsVAfqtQ",
+   "why": "страница без даты, номера, размеров и описания"
+  },
+  {
+   "what": "Fondation Napoléon / Musée de l'Armée: сабли (briquet, лёгкая кавалерийская an XI, тяжёлая an XI/XIII), пики, пистолеты an IX/XIII, драгунское ружьё, мушкетон; орудия 8-фунтовое, 6-дюймовая гаубица, системы XI года",
+   "url": "—",
+   "why": "записей с ТТХ на разрешённых сайтах поиском не найдено в пределах бюджета вызовов"
+  },
+  {
+   "what": "ГИМ, путеводитель nav.shm.ru: мундир, пригодный для 1812 г.",
+   "url": "https://nav.shm.ru/en/exhibits/1356/",
+   "why": "единственный найденный экспонат — мундир 1830–1850-х гг.; из страницы взяты лишь сведения о формировании батальона (см. ru-guard-sappers)"
+  }
+ ]
+}

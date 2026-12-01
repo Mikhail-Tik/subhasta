@@ -993,3 +993,41 @@ chips, cards in date order with the parchment excerpt, the unfolded citation and
 the exam tab shows the chapter's dates, terms, programme lines and FIPI codes. Region pins on the globe (`globe/pins.ts`) open the
 inspector at that region; pins that would overlap are stacked. A scene may name a pull quote (`pullQuoteNodeId`, at most 170
 characters): its words come up one by one through the first half of the hold, verse keeps its lines, a touch opens its card.
+
+## 32. v40: ChronoGlobe — the depth of the epoch (1 December 2026)
+
+The owner asked for the ground: to follow the armies down from the strategy to the tactics, to see where Napoleon, Kutuzov and the
+generals were, the guns, the horse, the uniforms, and to compare them — at the level of a specialist's study — and called the old
+«В это же время» drawer a dead end. Schema 2.1 (additive, approved with the request) carries it; `chrono/AUDIT.md` §9 has the
+record of what is in and what is missing.
+
+**The reading room** (`ui/room.ts`) replaces the inspector and the sources list. One panel (a sheet on a phone) with a history of
+its own (`go`, `back`, deep links `#p-…`, `#u-…`, `#w-…`): the day (what the grid, the people and the fights say of the film's
+date), a person (dossier, posts with dates, his road with every stop sourced; «Следовать за ним», «Весь путь на глобусе»), a unit
+(commanders by date, strength by every source as bars never added up, composition, uniforms, its column), a weapon (drawn to its
+recorded dimensions by `ui/drawings.ts`; two side by side at one scale), a uniform (a plate drawn from the words of its source:
+`UniformDrawing` colours are `#rrggbb` only where the source names the colour, `unknown` is hatched, two colours split), a
+battle, an event, and the indexes. Every row opens a further page; nothing is a dead end.
+
+**The heights** (`ui/altimeter.ts`, `globe/stage.ts`). The stage gained a director: a pose chosen by the viewer — a level (theatre
+620 km, pitch 50; ground 170 km, pitch 69), a followed person (`ix.personAt(id, day)`) or column (`headAt(track, day)`), looking ahead
+along the road — reached on the same damped spring as before, rising over a long way; it hands the camera back to the film when
+released and rests (stops drawing) once arrived. Columns of single units (`Track.operational`) come up below 1,800 km and are drawn
+only while their unit marches; the whole army's ribbon steps back behind them.
+
+**The battlefield** (`globe/field.ts`, `ui/fieldbar.ts`). A plan laid on the ground, drawn as SVG over the canvas and projected
+through the camera point by point every frame it changes: the sheet, a grid of kilometres, the scale and the north on its own
+edges, the places (villages as clusters of houses, works turned toward the enemy — the way from the defenders' first places to the
+attackers'), units as blocks in their side's colour with the sign of the arm, crowded blocks moved apart on hairlines, names set
+where they collide with nothing, the road each unit came by, an arrow to its next place, the commanders' posts. A unit appears at
+the hour a source first puts it on the field and pales when no source has placed it for half a day. The hours: phases ordered on a
+clock, the time shown in the source's own words (`timeLabel`) where it gives no hour. The panel stands left on a wide screen and at
+the foot of a narrow one; the plan takes the rest (`Stage.setFieldInset`).
+
+**The research** (`data/research/v40/`). Four researchers under `RULES.md` (people, forces, battles, material, then a round for the
+Russian material) wrote raw records; `tools/gen_depth_1812.py` reads them with the editor's table (`editorial.py`) and writes the
+generated files: a library deduplicated by author and title, hosts judged against the whitelist (new trusted hosts are signed in
+`core/whitelist.ts`; a mirror of a library keeps the edition and loses the link), working notes screened out of the text, dates in
+both styles, times parsed into a clock and the source's words, a battle's sheet centred on the fighting. The release check stops on
+the same 29 items as in v39; the depth adds none.
+

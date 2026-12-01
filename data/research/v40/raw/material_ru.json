@@ -1,0 +1,548 @@
+{
+  "asof": "2026-12-01",
+  "arms": [],
+  "weapons": [
+    {
+      "id": "ru-tesak-1807",
+      "side": "ru",
+      "kind": "sidearm",
+      "name_ru": "Тесак пехотный солдатский образца 1807 г.",
+      "name_orig": "",
+      "system_ru": "Холодное оружие нижних чинов пехоты: «В 1807–1817 гг. на вооружении нижних чинов пехотных частей состоял тесак пехотный солдатский образца 1807 г.»; «Через десять лет этот образец был заменён на тесак пехотный солдатский образца 1817 г.»",
+      "year": "1807",
+      "specs": [
+        {
+          "what_ru": "общая длина (музейный экземпляр В-6300/2091)",
+          "value": "913",
+          "unit": "мм",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "Е. П. Петрова (Государственный Владимиро-Суздальский музей-заповедник)",
+            "title": "«Русские тесаки XVIII–XIX веков в собрании оружия Государственного Владимиро-Суздальского музея-заповедника»: каталог (Владимир, 2015; 36 с., ил.)",
+            "citation_detail": "кат. № 3 «Тесак пехотный солдатский образца 1807 г.», с. 13; В-6300/2091, О-36; «Общая длина 913 мм»",
+            "read_url": "https://vladmuseum.ru/upload/iblock/e95/87.%20%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B5%20%D1%82%D0%B5%D1%81%D0%B0%D0%BA%D0%B8%20XVIII%E2%80%93XIX%20%D0%B2%D0%B5%D0%BA%D0%BE%D0%B2%20%D0%B2%20%D1%81%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D0%B8%D0%B8%20%D0%BE%D1%80%D1%83%D0%B6%D0%B8%D1%8F%20%D0%93%D0%92%D0%A1%D0%9C%D0%97.pdf",
+            "flag": "V",
+            "note": "Прочитано дважды разными вопросами, совпало. Номер страницы — по одному чтению."
+          }
+        },
+        {
+          "what_ru": "длина клинка (тот же экземпляр)",
+          "value": "767",
+          "unit": "мм",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "Е. П. Петрова (Государственный Владимиро-Суздальский музей-заповедник)",
+            "title": "«Русские тесаки XVIII–XIX веков в собрании оружия ГВСМЗ»: каталог (Владимир, 2015)",
+            "citation_detail": "кат. № 3, с. 13; В-6300/2091, О-36; «Длина клинка 767 мм»",
+            "read_url": "https://vladmuseum.ru/upload/iblock/e95/87.%20%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B5%20%D1%82%D0%B5%D1%81%D0%B0%D0%BA%D0%B8%20XVIII%E2%80%93XIX%20%D0%B2%D0%B5%D0%BA%D0%BE%D0%B2%20%D0%B2%20%D1%81%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D0%B8%D0%B8%20%D0%BE%D1%80%D1%83%D0%B6%D0%B8%D1%8F%20%D0%93%D0%92%D0%A1%D0%9C%D0%97.pdf",
+            "flag": "V",
+            "note": "Прочитано дважды, совпало."
+          }
+        },
+        {
+          "what_ru": "ширина клинка (тот же экземпляр)",
+          "value": "32",
+          "unit": "мм",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "Е. П. Петрова (Государственный Владимиро-Суздальский музей-заповедник)",
+            "title": "«Русские тесаки XVIII–XIX веков в собрании оружия ГВСМЗ»: каталог (Владимир, 2015)",
+            "citation_detail": "кат. № 3, с. 13; В-6300/2091, О-36; «Ширина клинка 32 мм»",
+            "read_url": "https://vladmuseum.ru/upload/iblock/e95/87.%20%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B5%20%D1%82%D0%B5%D1%81%D0%B0%D0%BA%D0%B8%20XVIII%E2%80%93XIX%20%D0%B2%D0%B5%D0%BA%D0%BE%D0%B2%20%D0%B2%20%D1%81%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D0%B8%D0%B8%20%D0%BE%D1%80%D1%83%D0%B6%D0%B8%D1%8F%20%D0%93%D0%92%D0%A1%D0%9C%D0%97.pdf",
+            "flag": "V",
+            "note": "Прочитано дважды, совпало. Массы в каталоге нет."
+          }
+        }
+      ],
+      "used_by_ru": "Нижние чины пехотных частей в 1807–1817 гг. (введение каталога, с. 5). Об участии в войне 1812 г. каталог особо не говорит. Общая оценка автора: «В условиях военного времени солдатские пехотные тесаки оказывались абсолютно бесполезными» (с. 5; пример в каталоге — Крымская война).",
+      "description_ru": "По каталогу: «Сталь, латунь, ковка, литьё». «Клинок стальной, незначительной кривизны, однолезвийный, с одним широким долом». На правой стороне клинка надпись «FRINCIA», на левой — композиция из солнца, полумесяца и звёзд. «Эфес латунный, состоит из рукояти с головкой и гарды»; рукоять овальная, снаружи с продольными наклонными желобками, изнутри гладкая; головка шаровидная, слегка вытянутая, с пуговкой; гарда — сердцевидная чашка, переходящая в защитную дужку, соединённую с головкой; конец крестовины с расширением; на дужке — плохо читаемые клейма инспекторской приёмки.",
+      "museum_object": {
+        "museum": "Государственный Владимиро-Суздальский музей-заповедник (ГВСМЗ)",
+        "title": "Тесак пехотный солдатский образца 1807 г. Россия. 1807–1817 гг.",
+        "inventory": "В-6300/2091, О-36",
+        "record_url": "https://vladmuseum.ru/upload/iblock/e95/87.%20%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B5%20%D1%82%D0%B5%D1%81%D0%B0%D0%BA%D0%B8%20XVIII%E2%80%93XIX%20%D0%B2%D0%B5%D0%BA%D0%BE%D0%B2%20%D0%B2%20%D1%81%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D0%B8%D0%B8%20%D0%BE%D1%80%D1%83%D0%B6%D0%B8%D1%8F%20%D0%93%D0%92%D0%A1%D0%9C%D0%97.pdf"
+      },
+      "provenance": {
+        "source_type": "museum_catalog",
+        "author_or_institution": "Е. П. Петрова, составитель и хранитель коллекции «Оружие» (Государственный Владимиро-Суздальский музей-заповедник)",
+        "title": "«Русские тесаки XVIII–XIX веков в собрании оружия Государственного Владимиро-Суздальского музея-заповедника»: каталог (Владимир, 2015; 36 с., ил.); издательство и тираж в тексте не указаны",
+        "citation_detail": "введение, с. 5; кат. № 3, с. 13; В-6300/2091, О-36",
+        "read_url": "https://vladmuseum.ru/upload/iblock/e95/87.%20%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B5%20%D1%82%D0%B5%D1%81%D0%B0%D0%BA%D0%B8%20XVIII%E2%80%93XIX%20%D0%B2%D0%B5%D0%BA%D0%BE%D0%B2%20%D0%B2%20%D1%81%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D0%B8%D0%B8%20%D0%BE%D1%80%D1%83%D0%B6%D0%B8%D1%8F%20%D0%93%D0%92%D0%A1%D0%9C%D0%97.pdf",
+        "flag": "V",
+        "note": "Собственный каталог государственного музея; PDF прочитан дважды разными вопросами. ВНИМАНИЕ редактору: узла vladmuseum.ru нет в chrono/src/core/whitelist.ts — без решения автора проекта запись в выпуске даст ошибку «незнакомый узел»."
+      }
+    },
+    {
+      "id": "fr-8pdr",
+      "side": "fr",
+      "kind": "cannon",
+      "name_ru": "8-фунтовая полевая пушка системы Грибоваля",
+      "name_orig": "canon de 8 (système Gribeauval, service de campagne)",
+      "system_ru": "Система Грибоваля, полевая служба: «trois canons courts de 4, 8 et 12 livres et un obusier léger de 6 pouces pour le service de campagne»; «ce service est composé d'un obusier (6 pouces) et de canons courts de petits calibres (4, 8 et 12 livres)». Перевод редакции: три короткие пушки 4, 8 и 12 фунтов и лёгкая 6-дюймовая гаубица для полевой службы.",
+      "year": "",
+      "specs": [
+        {
+          "what_ru": "калибр (по весу ядра)",
+          "value": "8",
+          "unit": "ливров (фунтов)",
+          "provenance": {
+            "source_type": "academic_monograph",
+            "author_or_institution": "Christophe Pommier, docteur en histoire, conservateur-adjoint, département Artillerie, Musée de l'Armée (Fondation Napoléon, napoleon.org)",
+            "title": "«Le système Gribeauval», napoleon.org, Histoire des deux Empires (по метаданным страницы — изменена 11 сентября 2025)",
+            "citation_detail": "«canons courts de petits calibres (4, 8 et 12 livres)»",
+            "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-systeme-gribeauval/",
+            "flag": "S",
+            "note": "Прочитано трижды разными вопросами, совпало. Раздел статьи для этой фразы не установлен."
+          }
+        }
+      ],
+      "used_by_ru": "Полевая артиллерия системы Грибоваля; в каких частях Великой армии в 1812 г. — в статье не сказано.",
+      "description_ru": "Короткая пушка «de petits calibres» полевой службы. Масса ствола и лафета, длина, вес снаряда, дальность, расчёт и скорострельность в статье не даны («Not in the article»). Восьмифунтовые пушки упомянуты в статье и в крепостной службе: «Les canons (de 8, 12 et 16 livres de calibre) sont placés sur des affûts spécifiquement conçus» (по одному чтению).",
+      "museum_object": null,
+      "provenance": {
+        "source_type": "academic_monograph",
+        "author_or_institution": "Christophe Pommier (Musée de l'Armée) — napoleon.org",
+        "title": "«Le système Gribeauval», napoleon.org, Histoire des deux Empires",
+        "citation_detail": "разделы «Une mise au point rapide et réussie», «Le système en question», «À l'épreuve du feu», «Le système de l'an XI : la modernisation manquée»",
+        "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-systeme-gribeauval/",
+        "flag": "S",
+        "note": "ТТХ 8-фунтовой пушки (масса, длина, дальность) на разрешённых сайтах не найдены; лист Музея армии MA_artill-gribeauval.pdf уже использован в material.json для 4- и 12-фунтовых."
+      }
+    },
+    {
+      "id": "fr-howitzer-6in",
+      "side": "fr",
+      "kind": "howitzer",
+      "name_ru": "6-дюймовая полевая гаубица системы Грибоваля",
+      "name_orig": "obusier de 6 pouces (système Gribeauval)",
+      "system_ru": "Система Грибоваля, полевая служба: «un obusier léger de 6 pouces pour le service de campagne» — лёгкая гаубица для полевой службы.",
+      "year": "",
+      "specs": [
+        {
+          "what_ru": "калибр",
+          "value": "6",
+          "unit": "дюймов (pouces)",
+          "provenance": {
+            "source_type": "academic_monograph",
+            "author_or_institution": "Christophe Pommier (Musée de l'Armée) — napoleon.org",
+            "title": "«Le système Gribeauval», napoleon.org, Histoire des deux Empires",
+            "citation_detail": "«ce service est composé d'un obusier (6 pouces) et de canons courts de petits calibres (4, 8 et 12 livres)»",
+            "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-systeme-gribeauval/",
+            "flag": "S",
+            "note": "Прочитано трижды разными вопросами, совпало."
+          }
+        }
+      ],
+      "used_by_ru": "Полевая артиллерия системы Грибоваля. После Империи: «excepté les obusiers de 6 et 8 pouces, remplacés par l'obusier de 24» — при возврате к системе Грибоваля 6- и 8-дюймовые гаубицы заменены гаубицей «de 24»; возврат утверждён «l'ordonnance royale du 30 janvier 1815».",
+      "description_ru": "Масса, длина, вес снаряда, дальность, расчёт и скорострельность в статье не даны. Перевод редакции.",
+      "museum_object": null,
+      "provenance": {
+        "source_type": "academic_monograph",
+        "author_or_institution": "Christophe Pommier (Musée de l'Armée) — napoleon.org",
+        "title": "«Le système Gribeauval», napoleon.org, Histoire des deux Empires",
+        "citation_detail": "о полевой службе и о возврате к системе Грибоваля (ordonnance royale du 30 janvier 1815)",
+        "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-systeme-gribeauval/",
+        "flag": "S",
+        "note": "Дата 30 января 1815 г. прочитана дважды, совпало."
+      }
+    },
+    {
+      "id": "fr-6pdr-an-xi",
+      "side": "fr",
+      "kind": "cannon",
+      "name_ru": "6-фунтовая пушка системы XI года",
+      "name_orig": "canon de 6 livres (système de l'an XI)",
+      "system_ru": "Система XI года: материальная часть принята «l'arrêté du 12 floréal an XI (2 mai 1803)»; Мармон предлагал «le seul emploi des calibres de 6 et 12 livres pour l'artillerie de campagne». Название раздела статьи: «Le système de l'an XI : la modernisation manquée» («несостоявшаяся модернизация»).",
+      "year": "1803 (an XI)",
+      "specs": [
+        {
+          "what_ru": "калибр (по весу ядра)",
+          "value": "6",
+          "unit": "ливров (фунтов)",
+          "provenance": {
+            "source_type": "academic_monograph",
+            "author_or_institution": "Christophe Pommier (Musée de l'Armée) — napoleon.org",
+            "title": "«Le système Gribeauval», napoleon.org, Histoire des deux Empires",
+            "citation_detail": "раздел «Le système de l'an XI : la modernisation manquée»; «le seul emploi des calibres de 6 et 12 livres pour l'artillerie de campagne»",
+            "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-systeme-gribeauval/",
+            "flag": "S",
+            "note": "Прочитано трижды, совпало. Дата принятия (12 флореаля XI года = 2 мая 1803 г.) прочитана дважды, совпало."
+          }
+        }
+      ],
+      "used_by_ru": "По статье, в 1810 г. артиллерийский комитет частично вернулся к системе Грибоваля, сохранив из системы XI года лишь гаубицу и 6-фунтовую пушку: «Seuls l'obusier et le canon de 6 livres (auquel Napoléon Ier est attaché)» — к этой пушке, по словам автора, был привязан Наполеон. Год 1810 прочитан дважды, совпало. Перевод редакции.",
+      "description_ru": "Масса, длина, вес снаряда, дальность, расчёт и скорострельность в статье не даны.",
+      "museum_object": null,
+      "provenance": {
+        "source_type": "academic_monograph",
+        "author_or_institution": "Christophe Pommier (Musée de l'Armée) — napoleon.org",
+        "title": "«Le système Gribeauval», napoleon.org, Histoire des deux Empires",
+        "citation_detail": "раздел «Le système de l'an XI : la modernisation manquée»",
+        "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-systeme-gribeauval/",
+        "flag": "S",
+        "note": "Три чтения разными вопросами."
+      }
+    },
+    {
+      "id": "fr-howitzer-24-an-xi",
+      "side": "fr",
+      "kind": "howitzer",
+      "name_ru": "Гаубица «двадцатичетырёхфунтовая» (5 дюймов 6 линий) системы XI года",
+      "name_orig": "obusier de 5 pouces 6 lignes, dit obusier de 24 (système de l'an XI)",
+      "system_ru": "Система XI года (arrêté du 12 floréal an XI — 2 мая 1803 г.): «un obusier de 5 pouces 6 lignes (plus communément nommé obusier de 24)».",
+      "year": "1803 (an XI)",
+      "specs": [
+        {
+          "what_ru": "калибр",
+          "value": "5 дюймов 6 линий",
+          "unit": "pouces, lignes",
+          "provenance": {
+            "source_type": "academic_monograph",
+            "author_or_institution": "Christophe Pommier (Musée de l'Armée) — napoleon.org",
+            "title": "«Le système Gribeauval», napoleon.org, Histoire des deux Empires",
+            "citation_detail": "раздел «Le système de l'an XI : la modernisation manquée»; «un obusier de 5 pouces 6 lignes (plus communément nommé obusier de 24)»",
+            "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-systeme-gribeauval/",
+            "flag": "S",
+            "note": "Прочитано дважды, совпало. Перевод в миллиметры в статье не дан и не выводится."
+          }
+        }
+      ],
+      "used_by_ru": "Сохранена комитетом в 1810 г. вместе с 6-фунтовой пушкой («Seuls l'obusier et le canon de 6 livres»); после 1815 г. заменила 6- и 8-дюймовые гаубицы Грибоваля: «excepté les obusiers de 6 et 8 pouces, remplacés par l'obusier de 24».",
+      "description_ru": "Масса, длина, вес снаряда, дальность, расчёт и скорострельность в статье не даны.",
+      "museum_object": null,
+      "provenance": {
+        "source_type": "academic_monograph",
+        "author_or_institution": "Christophe Pommier (Musée de l'Armée) — napoleon.org",
+        "title": "«Le système Gribeauval», napoleon.org, Histoire des deux Empires",
+        "citation_detail": "раздел «Le système de l'an XI : la modernisation manquée»",
+        "read_url": "https://www.napoleon.org/histoire-des-2-empires/articles/le-systeme-gribeauval/",
+        "flag": "S",
+        "note": "Три чтения разными вопросами."
+      }
+    },
+    {
+      "id": "fr-sabre-klingenthal-1812-kremlin",
+      "side": "fr",
+      "kind": "sabre",
+      "name_ru": "Сабля с ножнами, Императорская фабрика в Клингентале, 1810-е гг.; клинок 1812 г. (Музеи Московского Кремля)",
+      "name_orig": "Sabre and scabbard. 1810-s; blade - 1812",
+      "system_ru": "Образец (an IX, an XI, an XIII и т. п.) и род войск в записи музея не названы — не выводить.",
+      "year": "1810-е; клинок — 1812",
+      "specs": [
+        {
+          "what_ru": "общая длина",
+          "value": "102,0",
+          "unit": "см",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "Музеи Московского Кремля",
+            "title": "Collection online: «Sabre and scabbard. 1810-s; blade - 1812»",
+            "citation_detail": "Ор-4539; «Total length: 102,0 cm»",
+            "read_url": "https://collectiononline.kreml.ru/en/entity/OBJECT/1105",
+            "flag": "V",
+            "note": "Прочитано дважды, совпало."
+          }
+        },
+        {
+          "what_ru": "общая длина в ножнах",
+          "value": "105,0",
+          "unit": "см",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "Музеи Московского Кремля",
+            "title": "Collection online: «Sabre and scabbard. 1810-s; blade - 1812»",
+            "citation_detail": "Ор-4539; «Total length of the sword in a scabbard: 105,0 cm»",
+            "read_url": "https://collectiononline.kreml.ru/en/entity/OBJECT/1105",
+            "flag": "V",
+            "note": "Прочитано дважды, совпало."
+          }
+        },
+        {
+          "what_ru": "длина клинка",
+          "value": "88,0",
+          "unit": "см",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "Музеи Московского Кремля",
+            "title": "Collection online: «Sabre and scabbard. 1810-s; blade - 1812»",
+            "citation_detail": "Ор-4539; «length of the sword-blade: 88,0 cm»",
+            "read_url": "https://collectiononline.kreml.ru/en/entity/OBJECT/1105",
+            "flag": "V",
+            "note": "Прочитано дважды, совпало."
+          }
+        },
+        {
+          "what_ru": "ширина клинка у основания",
+          "value": "3,5",
+          "unit": "см",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "Музеи Московского Кремля",
+            "title": "Collection online: «Sabre and scabbard. 1810-s; blade - 1812»",
+            "citation_detail": "Ор-4539; «width of the sword-blade base: 3,5 cm»",
+            "read_url": "https://collectiononline.kreml.ru/en/entity/OBJECT/1105",
+            "flag": "V",
+            "note": "Прочитано дважды, совпало."
+          }
+        },
+        {
+          "what_ru": "длина ножен",
+          "value": "92,0",
+          "unit": "см",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "Музеи Московского Кремля",
+            "title": "Collection online: «Sabre and scabbard. 1810-s; blade - 1812»",
+            "citation_detail": "Ор-4539; «Length of the scabbard: 92,0 cm»",
+            "read_url": "https://collectiononline.kreml.ru/en/entity/OBJECT/1105",
+            "flag": "V",
+            "note": "Прочитано дважды, совпало. Массы в записи нет."
+          }
+        }
+      ],
+      "used_by_ru": "В записи не сказано, кому принадлежала сабля и как попала в собрание. Сторона «fr» поставлена только по изготовителю — «Imperial Factory of Klingenthal»; место в записи указано как «Germany, Klingenthal». Принадлежность к французской армии записью не подтверждена — решение редактора.",
+      "description_ru": "Материалы: «Steel, wood, iron»; техника: «Forging, engraving, carving». Публикация в записи: В. Р. Новосёлов. «Европейское холодное оружие X–XX веков» (М., 2019) — каталог собрания Музеев Московского Кремля (в записи по-английски: «V.R. Novosyolov. European Edged Weapons of the 10th - 20th centuries. Moscow 2019»).",
+      "museum_object": {
+        "museum": "Музеи Московского Кремля",
+        "title": "Sabre and scabbard. 1810-s; blade - 1812",
+        "inventory": "Ор-4539",
+        "record_url": "https://collectiononline.kreml.ru/en/entity/OBJECT/1105"
+      },
+      "provenance": {
+        "source_type": "museum_catalog",
+        "author_or_institution": "Музеи Московского Кремля",
+        "title": "Collection online, запись «Sabre and scabbard. 1810-s; blade - 1812»",
+        "citation_detail": "Ор-4539",
+        "read_url": "https://collectiononline.kreml.ru/en/entity/OBJECT/1105",
+        "flag": "V",
+        "note": "Английская версия записи; прочитано дважды. Описательного текста в записи нет."
+      }
+    }
+  ],
+  "uniforms": [
+    {
+      "id": "ru-guard-hussar",
+      "side": "ru",
+      "army_ru": "Русская армия",
+      "branch": "guard",
+      "rank_ru": "рядовой; обер-офицер",
+      "unit_ru": "Лейб-гвардии Гусарский полк (литографический лист 11 «1812–1816» полкового альбома)",
+      "year": "1812–1816",
+      "parts": [
+        {
+          "part": "headgear",
+          "text_ru": "Кивер образца 1812 г.: по комментарию, фигуры листа — «в доломанах, ментиках и киверах образца 1812 г.»; на гравюре вел. кн. Михаила Павловича — «в киверах образца 1812 г., однако в доломанах образца 1809 г. и ментиках образца 1801 г.». Цвет кивера в прочитанном тексте не назван.",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "В. В. Кольцов, И. В. Крамарева (сост.); Самарский областной историко-краеведческий музей им. П. В. Алабина (СОИКМ)",
+            "title": "«Рисунки обмундирования полков Лейб-гвардии Гусарского, Уланского и Кирасирского Его Величества: Литографические альбомы из собрания СОИКМ им. П. В. Алабина» (Самара, 2011; 128 с.)",
+            "citation_detail": "альбом Л.-гв. Гусарского полка, лист 11 (1812–1816), комментарий, с. 19",
+            "read_url": "https://alabin.ru/biblioteka/gusary.pdf",
+            "flag": "S",
+            "note": "«Кивер образца 1812 г.» подтверждён двумя чтениями; фраза о доломанах и ментиках «образца 1812 г.» и о гравюре Михаила Павловича — по одному чтению."
+          }
+        },
+        {
+          "part": "plume",
+          "text_ru": "Султаны — из волоса, «имевших к корню (у офицеров, рядовых и трубачей) чёрные волосы»; во втором чтении — преимущественно чёрный волос, «изредка перемешанные с оранжевыми».",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "В. В. Кольцов, И. В. Крамарева (сост.); СОИКМ им. П. В. Алабина",
+            "title": "«Рисунки обмундирования полков Лейб-гвардии Гусарского, Уланского и Кирасирского Его Величества» (Самара, 2011)",
+            "citation_detail": "лист 11 (1812–1816), комментарий, с. 18",
+            "read_url": "https://alabin.ru/biblioteka/gusary.pdf",
+            "flag": "S",
+            "note": "Два чтения дали две разные выдержки из одного места; обе приведены словами источника."
+          }
+        },
+        {
+          "part": "other",
+          "text_ru": "Репеек (розетка на кивере) рядового: «Репеек рядового на хромолитографии жёлтый с красной серединой».",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "В. В. Кольцов, И. В. Крамарева (сост.); СОИКМ им. П. В. Алабина",
+            "title": "«Рисунки обмундирования полков Лейб-гвардии Гусарского, Уланского и Кирасирского Его Величества» (Самара, 2011)",
+            "citation_detail": "лист 11 (1812–1816), комментарий, с. 19",
+            "read_url": "https://alabin.ru/biblioteka/gusary.pdf",
+            "flag": "S",
+            "note": "Прочитано дважды, совпало. «На кивере» — пояснение редакции к слову «репеек»."
+          }
+        },
+        {
+          "part": "belts",
+          "text_ru": "«В декабре 1812 г. в полку были отменены карабины и панталеры, возвращённые в сентябре 1814 г.»",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "В. В. Кольцов, И. В. Крамарева (сост.); СОИКМ им. П. В. Алабина",
+            "title": "«Рисунки обмундирования полков Лейб-гвардии Гусарского, Уланского и Кирасирского Его Величества» (Самара, 2011)",
+            "citation_detail": "лист 11 (1812–1816), комментарий, с. 18",
+            "read_url": "https://alabin.ru/biblioteka/gusary.pdf",
+            "flag": "S",
+            "note": "Прочитано дважды, даты совпали."
+          }
+        },
+        {
+          "part": "trousers",
+          "text_ru": "«Отделка чикчир рядового на хромолитографии более «пышная», чем на раскрашенной гравюре». Цвет чикчир в прочитанном тексте не назван.",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "В. В. Кольцов, И. В. Крамарева (сост.); СОИКМ им. П. В. Алабина",
+            "title": "«Рисунки обмундирования полков Лейб-гвардии Гусарского, Уланского и Кирасирского Его Величества» (Самара, 2011)",
+            "citation_detail": "лист 11 (1812–1816), комментарий, с. 19",
+            "read_url": "https://alabin.ru/biblioteka/gusary.pdf",
+            "flag": "S",
+            "note": "Прочитано один раз (чисел нет)."
+          }
+        },
+        {
+          "part": "other",
+          "text_ru": "Ташки: великий князь Михаил Павлович «оставил гвардейским гусарам красные ташки и вальтрапы образца 1801 г.».",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "В. В. Кольцов, И. В. Крамарева (сост.); СОИКМ им. П. В. Алабина",
+            "title": "«Рисунки обмундирования полков Лейб-гвардии Гусарского, Уланского и Кирасирского Его Величества» (Самара, 2011)",
+            "citation_detail": "лист 11, комментарий, с. 19",
+            "read_url": "https://alabin.ru/biblioteka/gusary.pdf",
+            "flag": "S",
+            "note": "Только по первому чтению; второе чтение этой фразы для листа 11 не нашло. Относится ли она к 1812 г., из выдержки не ясно — сверить по странице."
+          }
+        }
+      ],
+      "provenance": {
+        "source_type": "museum_catalog",
+        "author_or_institution": "В. В. Кольцов, И. В. Крамарева (сост.); Самарский областной историко-краеведческий музей им. П. В. Алабина (СОИКМ)",
+        "title": "«Рисунки обмундирования полков Лейб-гвардии Гусарского, Уланского и Кирасирского Его Величества: Литографические альбомы из собрания СОИКМ им. П. В. Алабина» (Самара, 2011; 128 с.)",
+        "citation_detail": "альбом Л.-гв. Гусарского полка, лист 11 (1812–1816), с. 17–19; лист в собрании — КП-20213/9, л. 11 (по одному чтению, с. 39)",
+        "read_url": "https://alabin.ru/biblioteka/gusary.pdf",
+        "flag": "S",
+        "note": "Музейное издание с комментарием к литографиям полкового альбома. Не найдено в прочитанном тексте: цвета доломана, ментика, шнуров, пуговиц, чикчир, кушака. На листе — офицер в повседневной форме 1812–1814 гг., гусар в парадной форме, офицер в вицмундире 1818–1826 гг. (по второму чтению). ВНИМАНИЕ: узла alabin.ru нет в whitelist.ts. Армейские гусарские полки (Ахтырский, Сумской и др.) не найдены."
+      }
+    },
+    {
+      "id": "ru-cuirassier-his-majesty",
+      "side": "ru",
+      "army_ru": "Русская армия",
+      "branch": "cavalry",
+      "rank_ru": "рядовой; унтер-офицер; офицер",
+      "unit_ru": "Кирасирский Его Величества полк (лист 12 полкового альбома, «1811–1812»; лист 13 — «Л.-гв. Кирасирского полка 1814 г.»)",
+      "year": "1811–1812",
+      "parts": [
+        {
+          "part": "coat",
+          "text_ru": "Колет: на листе 12 унтер-офицер 1-го эскадрона — «в колете и походных рейтузах»; рядовой (строевой кирасир) 1-го эскадрона — в парадной форме. Цвет колета в прочитанном тексте не назван.",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "В. В. Кольцов, И. В. Крамарева (сост.); СОИКМ им. П. В. Алабина",
+            "title": "«Рисунки обмундирования полков Лейб-гвардии Гусарского, Уланского и Кирасирского Его Величества» (Самара, 2011)",
+            "citation_detail": "альбом Кирасирского Его Величества полка, лист 12, комментарий, с. 87",
+            "read_url": "https://alabin.ru/biblioteka/gusary.pdf",
+            "flag": "S",
+            "note": "По одному чтению; годы, к которым отнесены фигуры (образец рейтуз, периоды формы), прочитаны один раз и потому не записаны."
+          }
+        },
+        {
+          "part": "collar",
+          "text_ru": "«В 1812 г. воротники повелено было «иметь ниже прежних, застёгнутые на крючках»».",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "В. В. Кольцов, И. В. Крамарева (сост.); СОИКМ им. П. В. Алабина",
+            "title": "«Рисунки обмундирования полков Лейб-гвардии Гусарского, Уланского и Кирасирского Его Величества» (Самара, 2011)",
+            "citation_detail": "лист 12, комментарий, с. 88",
+            "read_url": "https://alabin.ru/biblioteka/gusary.pdf",
+            "flag": "S",
+            "note": "Прочитано дважды, совпало."
+          }
+        },
+        {
+          "part": "piping",
+          "text_ru": "Ошибка художников: «Художники ошибочно дали белую выпушку на воротники сюртука, вицмундира и обшлага колетов» — то есть белой выпушки там не было; какой была выпушка, в прочитанном тексте не сказано.",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "В. В. Кольцов, И. В. Крамарева (сост.); СОИКМ им. П. В. Алабина",
+            "title": "«Рисунки обмундирования полков Лейб-гвардии Гусарского, Уланского и Кирасирского Его Величества» (Самара, 2011)",
+            "citation_detail": "лист 12, комментарий, с. 88 (та же ошибка отмечена к листу 10)",
+            "read_url": "https://alabin.ru/biblioteka/gusary.pdf",
+            "flag": "S",
+            "note": "Прочитано дважды, совпало."
+          }
+        },
+        {
+          "part": "other",
+          "text_ru": "Кираса: «В 1812 г. были введены чёрные железные кирасы».",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "В. В. Кольцов, И. В. Крамарева (сост.); СОИКМ им. П. В. Алабина",
+            "title": "«Рисунки обмундирования полков Лейб-гвардии Гусарского, Уланского и Кирасирского Его Величества» (Самара, 2011)",
+            "citation_detail": "комментарий к листу 13 (лист датирован надписью «1813–1827»; кат. № 54, с. 104), с. 88",
+            "read_url": "https://alabin.ru/biblioteka/gusary.pdf",
+            "flag": "S",
+            "note": "Прочитано дважды, год совпал."
+          }
+        },
+        {
+          "part": "shoulder_straps",
+          "text_ru": "Помочные ремни кирасы: «У офицеров помочные ремни изготавливались в виде короткой медной чешуи, у нижних чинов – в виде короткой чёрной чешуи с медными наконечниками».",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "В. В. Кольцов, И. В. Крамарева (сост.); СОИКМ им. П. В. Алабина",
+            "title": "«Рисунки обмундирования полков Лейб-гвардии Гусарского, Уланского и Кирасирского Его Величества» (Самара, 2011)",
+            "citation_detail": "комментарий к листу 13, с. 88 (сразу после фразы о кирасах 1812 г.)",
+            "read_url": "https://alabin.ru/biblioteka/gusary.pdf",
+            "flag": "S",
+            "note": "Прочитано дважды, совпало. С какого года — в выдержке не сказано."
+          }
+        },
+        {
+          "part": "other",
+          "text_ru": "Темляк рядовых — кисти по эскадронам: «В 1-м эскадроне кисть была белая, во 2-м – голубая, в 3-м – жёлтая, в 4-м – чёрная, в 5-м зелёная». «При увеличении числа эскадронов в 1812 г. 6-й эскадрон получил красные кисти, 7-й – белые с красным».",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "В. В. Кольцов, И. В. Крамарева (сост.); СОИКМ им. П. В. Алабина",
+            "title": "«Рисунки обмундирования полков Лейб-гвардии Гусарского, Уланского и Кирасирского Его Величества» (Самара, 2011)",
+            "citation_detail": "лист 12, комментарий, с. 88",
+            "read_url": "https://alabin.ru/biblioteka/gusary.pdf",
+            "flag": "S",
+            "note": "Прочитано дважды, совпало."
+          }
+        },
+        {
+          "part": "other",
+          "text_ru": "Офицерская внеслужебная одежда: штаб-офицер (полковник) вне службы — «в тёмно-зелёном вицмундире»; генерал вне службы — в сюртуке.",
+          "provenance": {
+            "source_type": "museum_catalog",
+            "author_or_institution": "В. В. Кольцов, И. В. Крамарева (сост.); СОИКМ им. П. В. Алабина",
+            "title": "«Рисунки обмундирования полков Лейб-гвардии Гусарского, Уланского и Кирасирского Его Величества» (Самара, 2011)",
+            "citation_detail": "лист 12, комментарий, с. 87",
+            "read_url": "https://alabin.ru/biblioteka/gusary.pdf",
+            "flag": "S",
+            "note": "По одному чтению (чисел не записано)."
+          }
+        }
+      ],
+      "provenance": {
+        "source_type": "museum_catalog",
+        "author_or_institution": "В. В. Кольцов, И. В. Крамарева (сост.); Самарский областной историко-краеведческий музей им. П. В. Алабина (СОИКМ)",
+        "title": "«Рисунки обмундирования полков Лейб-гвардии Гусарского, Уланского и Кирасирского Его Величества: Литографические альбомы из собрания СОИКМ им. П. В. Алабина» (Самара, 2011; 128 с.)",
+        "citation_detail": "альбом Кирасирского Его Величества полка, листы 12–13, с. 87–88",
+        "read_url": "https://alabin.ru/biblioteka/gusary.pdf",
+        "flag": "S",
+        "note": "Прочитана часть PDF со смещения 100 000 знаков дважды. Не найдено: цвета колета, воротника, обшлагов, рейтуз; каска; вальтрап. Раздел Л.-гв. Уланского полка в прочитанные части не попал. ВНИМАНИЕ: узла alabin.ru нет в whitelist.ts."
+      }
+    }
+  ],
+  "unreached": [
+    {"what": "Музей-панорама «Бородинская битва»: «Маршрутный лист … экскурсии по основной экспозиции «Честь Бородинского дня»» (metodmaterial24.pdf)", "url": "https://www.1812panorama.ru:443/sites/default/files/metodmaterial24.pdf", "why": "открылся, но описаний мундиров и ТТХ оружия нет — только названия разделов экспозиции"},
+    {"what": "РВИО, PDF (histrf.ru → history.ru), найден поиском по обмундированию 1812 г.", "url": "https://histrf.ru/uploads/media/default/0001/21/1f8ed649bc178b363c83b265ce02626f9006b259.pdf", "why": "перенаправление на history.ru; адрес перенаправления инструмент не допустил (URL_NOT_ON_ALLOWLIST)"},
+    {"what": "БРЭ, страница-список «Оборонная промышленность и военное дело» (искал ссылки на статьи «Единорог», «Кивер», «Кирасиры» и др.)", "url": "https://bigenc.ru/l/oboronnaia-promyshlennost-i-voennoe-delo-904f15", "why": "robots_disallowed"},
+    {"what": "БРЭ: статьи «Единорог», «Кивер», «Мундир», «Кирасиры», «Гусары», «Уланы», «Егеря», «Казачьи войска», «Ополчение», «Артиллерия»", "url": "—", "why": "ни один поиск (по названию, по фразе, по адресу bigenc.ru/c/…) не вывел адрес статьи"},
+    {"what": "Президентская библиотека, запись prlib.ru/en/item/732431 (найдена поиском по Бородинским сборникам)", "url": "https://prlib.ru/en/item/732431", "why": "вместо страницы — проверка браузера («Security Check»)"},
+    {"what": "ГИМ: путеводитель nav.shm.ru и каталог shm.ru — кивера, мундиры, ружьё 1808 г.", "url": "—", "why": "поиск по-русски и по-английски не вывел ни одной страницы предмета (кроме уже использованной nav.shm.ru/en/exhibits/1356)"},
+    {"what": "Музеи Московского Кремля, Collection online: русские орудия системы 1805 г., единороги, ружьё 1808 г., мундиры 1812 г.", "url": "https://collectiononline.kreml.ru/en", "why": "поиск выдаёт только номера записей без названий; открытые записи — охотничье оружие XVIII в., мундиры Александра I 1801 г. без цветов (Тк-3023, Тк-3020), гравюры, пресс-папье; русских предметов 1812 г. с ТТХ не найдено"},
+    {"what": "Музеи Московского Кремля, статьи PDF: Щербина (Оружейная палата в 1830–1850-е), Новосёлов (шпага на портрете Ивана Антоновича; златоустовские сабли 1817 г.)", "url": "https://kreml.ru/storage/mediafiles/files/file_6a90498567797.pdf", "why": "открылись; предметов 1812 г. и чисел нет (в статье о златоустовских саблях упомянуты образцы 1816 г. — «5 гусарских сабель и 5 палашей», «2 пики (уланская и казачья)» — без размеров)"},
+    {"what": "Висковатов, «Историческое описание одежды и вооружения российских войск» — копия с текстовым слоем", "url": "—", "why": "поиск по archive.org, HathiTrust, Руниверсу, ПБ, НЭБ дал только каталожные записи и картинки на сайтах-не-авторитетах (NYPL, romanovempire.org); текста нет"},
+    {"what": "«Москвич Mag», «Рекрутский набор в 1812 году…» (рубрика «Неизвестный Исторический музей»)", "url": "https://moskvichmag.ru/neizvestnyj-istoricheskij-muzej/rekrutskij-nabor-v-1812-godu-kak-snaryazhali-russkih-soldat-v-nachale-xix-veka/", "why": "открылась, но это журналистский текст (И. Иванова) со словами экскурсовода ГИМ, без инвентарных номеров — не авторитет, не использован"},
+    {"what": "Военно-исторический музей артиллерии (artillery-museum.ru), Бородинский музей-заповедник (borodino.ru): ТТХ системы 1805 г., ружьё 1808 г., штуцер, мундиры", "url": "—", "why": "поиск снова не вывел ни страниц предметов, ни PDF сборников"},
+    {"what": "Musée de l'Armée / napoleon.org: сабли an IX/an XI/an XIII, пика, пистолет an IX/an XIII, мушкетон — листы с ТТХ", "url": "—", "why": "поиск вывел только аукционы и вики; листов музея не найдено"},
+    {"what": "Польская, баварская, саксонская, австрийская линейная пехота", "url": "—", "why": "не искалось: исчерпан бюджет вызовов"}
+  ]
+}

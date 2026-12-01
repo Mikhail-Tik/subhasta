@@ -10,6 +10,8 @@
      synchrony.generated.json   primary_sources — the grid: time × region × lens
      artworks.generated.json    visual_artifacts — museum records of prints and paintings
      sources.generated.json     the library records the grid points into
+   and, written by tools/gen_depth_1812.py from the research of data/research/v40/ (schema 2.1, the depth of the epoch):
+     people · forces · arms · equipment · uniforms · battles · chronicle · columns .generated.json, and depth.sources.generated.json
    and, written by tools/apply_claims_1812.py from the check of every caption against an authority:
      sources.authorities.generated.json   the encyclopaedias, museums, libraries and state documents the captions rest on
    A generated file is never edited by hand. */
@@ -17,6 +19,15 @@ import era from './era.json';
 import sources from './sources.json';
 import gridSources from './sources.generated.json';
 import authorities from './sources.authorities.generated.json';
+import depthSources from './depth.sources.generated.json';
+import people from './people.generated.json';
+import forces from './forces.generated.json';
+import arms from './arms.generated.json';
+import equipment from './equipment.generated.json';
+import uniforms from './uniforms.generated.json';
+import battles from './battles.generated.json';
+import chronicle from './chronicle.generated.json';
+import columns from './columns.generated.json';
 import regions from './regions.generated.json';
 import synchrony from './synchrony.generated.json';
 import artworks from './artworks.generated.json';
@@ -31,4 +42,8 @@ import c6 from './chapters/06-maloyaroslavets.json';
 import c7 from './chapters/07-berezina.json';
 
 /** Untyped on purpose: JSON becomes a SynchronyCartridge only by passing through the loader. */
-export const era1812: unknown = { ...era, sources: [...sources, ...authorities, ...gridSources], regions, synchrony, artworks, vectors: [...generated, ...authored], chapters: [c1, c2, c3, c4, c5, c6, c7] };
+export const era1812: unknown = {
+  ...era, schemaVersion: '2.1', sources: [...sources, ...authorities, ...gridSources, ...depthSources], regions, synchrony, artworks,
+  vectors: [...generated, ...authored, ...columns], chapters: [c1, c2, c3, c4, c5, c6, c7],
+  people, forces, arms, equipment, uniforms, battles, chronicle,
+};

@@ -1,0 +1,685 @@
+[
+ {
+  "id": "fr-musket-1777",
+  "sides": [
+   "coalition"
+  ],
+  "kind": "musket",
+  "name": "Пехотное ружьё образца 1777 года",
+  "description": "«Fusil à silex à un coup, à chargement par la bouche et à canon lisse (sans rayures internes)» — однозарядное кремнёвое ружьё, заряжаемое с дула, с гладким стволом. Втульчатый штык (baïonnette à douille). Замок склонен к осечкам. Перевод редакции. Модификация «corrigé an IX» в прочитанных источниках не описана.",
+  "specs": [
+   {
+    "what": "калибр",
+    "value": "17,5",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-0b5a51",
+     "citationDetail": "Inv. M 459; «son calibre est de 17,5 mm»",
+     "certainty": "V"
+    },
+    "unit": "мм"
+   },
+   {
+    "what": "длина ружья без штыка",
+    "value": "1,52",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-ae0453",
+     "citationDetail": "Inv. M 459; «Il mesure 1,52 m (1,14 m pour le canon)»",
+     "certainty": "V"
+    },
+    "unit": "м"
+   },
+   {
+    "what": "длина ружья без штыка",
+    "value": "1,515",
+    "provenance": {
+     "sourceId": "fran-ois-houdecek-fondation-eb4fff",
+     "citationDetail": "раздел о ружье: «Sans la baïonnette, il mesure 1,515 m»",
+     "certainty": "S"
+    },
+    "unit": "м"
+   },
+   {
+    "what": "длина ствола",
+    "value": "1,14",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-ae0453",
+     "citationDetail": "Inv. M 459; «1,14 m pour le canon»",
+     "certainty": "V"
+    },
+    "unit": "м"
+   },
+   {
+    "what": "масса",
+    "value": "4,6",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-ae0453",
+     "citationDetail": "Inv. M 459; «pèse 4,6 kg»",
+     "certainty": "V"
+    },
+    "unit": "кг"
+   },
+   {
+    "what": "длина с примкнутым трёхгранным (втульчатым) штыком",
+    "value": "1,92",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-ae0453",
+     "citationDetail": "Inv. M 459; «Prolongé de sa baïonnette à douille, il atteint la longueur impressionnante de 1,92 m»",
+     "certainty": "V"
+    },
+    "unit": "м"
+   },
+   {
+    "what": "дальность точного огня",
+    "value": "до 150",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-ae0453",
+     "citationDetail": "Inv. M 459; «le tir est juste jusqu'à 150 m, efficace jusqu'à 200 ou 250 m et très imprécis au-delà»",
+     "certainty": "V"
+    },
+    "unit": "м"
+   },
+   {
+    "what": "действительная дальность огня",
+    "value": "200–250",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-ae0453",
+     "citationDetail": "Inv. M 459; «efficace jusqu'à 200 ou 250 m»",
+     "certainty": "V"
+    },
+    "unit": "м"
+   },
+   {
+    "what": "осечки замка",
+    "value": "в среднем 1 выстрел из 15",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-ae0453",
+     "citationDetail": "Inv. M 459; «sujette aux ratés (1 coup sur quinze en moyenne)»",
+     "certainty": "V"
+    }
+   },
+   {
+    "what": "патронов в сумке (лядунке)",
+    "value": "до 35",
+    "provenance": {
+     "sourceId": "fran-ois-houdecek-fondation-bfa7c3",
+     "citationDetail": "«La giberne peut porter jusque 35 cartouches»",
+     "certainty": "S"
+    },
+    "unit": "патронов"
+   }
+  ],
+  "provenance": {
+   "sourceId": "mus-e-de-l-arm-e-paris-0b5a51",
+   "citationDetail": "Inv. M 459",
+   "certainty": "V"
+  },
+  "nameOriginal": "fusil d'infanterie modèle 1777",
+  "system": "Французское гладкоствольное кремнёвое ружьё, заряжаемое с дула; принято в конце Старого порядка, состояло на вооружении всю эпоху Революции и Империи",
+  "year": "1777",
+  "usedBy": "Французская пехота всех родов; по листу Музея армии — «utilisé pendant la longue période des guerres de la Révolution et du Premier Empire»; по Ф. Удесеку — «l'arme principale du fantassin».",
+  "museumObject": {
+   "museum": "Musée de l'Armée (Paris)",
+   "title": "Fusil d'infanterie modèle 1777",
+   "inventory": "M 459",
+   "url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_fusil-1777.pdf"
+  },
+  "drawing": {
+   "calibreMm": 17.5
+  }
+ },
+ {
+  "id": "fr-4pdr",
+  "sides": [
+   "coalition"
+  ],
+  "kind": "cannon",
+  "name": "4-фунтовая полевая пушка системы Грибоваля",
+  "description": "Полевое орудие, снятое с передка, ставится на позицию и заряжается прислугой («Une fois dételée de son avant-train, la pièce est mise en batterie et chargée par ses servants»). Перевод редакции.",
+  "specs": [
+   {
+    "what": "калибр (вес ядра)",
+    "value": "4",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-a6029a",
+     "citationDetail": "Inv. O 83 ; O 106; «un canon de 4 ... tirant un boulet de 4 livres»; «une livre équivaut à environ 489,5 gr»",
+     "certainty": "V"
+    },
+    "unit": "французских фунта (livres); 1 livre ≈ 489,5 г"
+   },
+   {
+    "what": "калибр",
+    "value": "около 84",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-e690bd",
+     "citationDetail": "Inv. O 83 ; O 106; «le calibre du canon de 4 est d'environ 84 mm»",
+     "certainty": "V"
+    },
+    "unit": "мм"
+   },
+   {
+    "what": "длина орудия (натурального)",
+    "value": "1,46",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-e690bd",
+     "citationDetail": "Inv. O 83 ; O 106; «long de 1,46 m pour une masse de 290 kg»",
+     "certainty": "V"
+    },
+    "unit": "м"
+   },
+   {
+    "what": "масса (ствола)",
+    "value": "290",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-e690bd",
+     "citationDetail": "Inv. O 83 ; O 106; «pour une masse de 290 kg»",
+     "certainty": "V"
+    },
+    "unit": "кг"
+   },
+   {
+    "what": "длина лафета",
+    "value": "2,36",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-e690bd",
+     "citationDetail": "Inv. O 83 ; O 106; «L'affût est long de 2,36 m»",
+     "certainty": "V"
+    },
+    "unit": "м"
+   },
+   {
+    "what": "масса в походе (с передком)",
+    "value": "немного более 1000",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-e690bd",
+     "citationDetail": "Inv. O 83 ; O 106; «en situation attelée, la masse de l'ensemble atteint un peu plus de 1 000 kg»",
+     "certainty": "V"
+    },
+    "unit": "кг"
+   },
+   {
+    "what": "запряжка",
+    "value": "4",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-e690bd",
+     "citationDetail": "Inv. O 83 ; O 106; «un avant-train à timon tiré par quatre chevaux»",
+     "certainty": "V"
+    },
+    "unit": "лошади (передок с дышлом)"
+   },
+   {
+    "what": "возимый боекомплект при орудии",
+    "value": "18",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-e690bd",
+     "citationDetail": "Inv. O 83 ; O 106; «18 coups prêts à l'emploi sous forme de cartouches à boulets et de boîtes à mitraille»",
+     "certainty": "V"
+    },
+    "unit": "выстрелов (картузы с ядрами и картечные банки)"
+   },
+   {
+    "what": "действительная дальность (ядром)",
+    "value": "около 1000",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-e690bd",
+     "citationDetail": "Inv. O 83 ; O 106; «Vers 1760, la portée utile est de 1 000 m environ»",
+     "certainty": "V"
+    },
+    "unit": "м"
+   },
+   {
+    "what": "скорострельность",
+    "value": "1–2",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-paris-e690bd",
+     "citationDetail": "Inv. O 83 ; O 106; «La cadence de tir est de un à deux coups par minute»",
+     "certainty": "V"
+    },
+    "unit": "выстрела в минуту"
+   }
+  ],
+  "provenance": {
+   "sourceId": "mus-e-de-l-arm-e-paris-9bfc37",
+   "citationDetail": "Inv. O 83 ; O 106",
+   "certainty": "V"
+  },
+  "nameOriginal": "pièce de campagne de 4, modèle 1764, système Gribeauval",
+  "system": "Система Грибоваля: по листу Музея армии, Грибоваль совместно с техником Марицем завершил работу в 1765 г.; впервые применена в Войне за независимость США (1776–1783); «Le matériel défini par Gribeauval reste quasiment inchangé sous la Révolution et le Premier Empire»",
+  "year": "1764",
+  "usedBy": "Французская полевая артиллерия эпохи Революции и Империи (лист Музея армии); точнее — не указано.",
+  "museumObject": {
+   "museum": "Musée de l'Armée (Paris)",
+   "title": "Modèle réduit de voiture-pièce de campagne de 4, modèle 1764, du système Gribeauval, à l'échelle 1/4",
+   "inventory": "O 83 ; O 106",
+   "url": "https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Objets/Fiches-Louis-XIV-Napo-Bonaparte/MA_artill-gribeauval.pdf"
+  },
+  "drawing": {
+   "calibreMm": 84.0
+  }
+ },
+ {
+  "id": "fr-12pdr",
+  "sides": [
+   "coalition"
+  ],
+  "kind": "cannon",
+  "name": "12-фунтовая полевая пушка системы Грибоваля",
+  "description": "Бронзовая 12-фунтовая полевая пушка системы Грибоваля работы литейщика Крюси (Страсбург). Запись музея датирует её 21 сентября 1811 г., а текст описания говорит «manufactured in 1813» — расхождение внутри одной записи, записаны обе даты. Возвращена во Францию после Второй мировой войны (поступление 10 марта 1950 г., «restitution»). Дальность, масса ствола, прислуга и запряжка в записи не даны.",
+  "specs": [
+   {
+    "what": "калибр (вес ядра)",
+    "value": "12",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-3bde4d",
+     "citationDetail": "Inv. 08129 I; поле «Dimensions»: «Caliber: 12 pounds / 1,50 (h) x 2,30 (l) m»",
+     "certainty": "V"
+    },
+    "unit": "фунтов (pounds)"
+   },
+   {
+    "what": "габариты орудия на лафете: высота × длина",
+    "value": "1,50 × 2,30",
+    "provenance": {
+     "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-3665a2",
+     "citationDetail": "Inv. 08129 I",
+     "certainty": "V"
+    },
+    "unit": "м"
+   }
+  ],
+  "provenance": {
+   "sourceId": "mus-e-de-l-arm-e-h-tel-des-i-e3e7e7",
+   "citationDetail": "Inv. 08129 I",
+   "certainty": "V"
+  },
+  "nameOriginal": "canon de campagne de 12, système Gribeauval («Le Drôle»)",
+  "system": "Система Грибоваля (см. fr-4pdr)",
+  "year": "отливка: по полю даты — 21 сентября 1811 г.; по тексту описания — 1813 г.",
+  "usedBy": "Французская артиллерия; именно это орудие, по надписи на нём, взято 12-й прусской бригадой принца Августа Прусского у Императорской гвардии под Лейпцигом 18 октября 1813 г. (н. ст.; 6 октября ст. ст.).",
+  "museumObject": {
+   "museum": "Musée de l'Armée – Hôtel des Invalides (Paris)",
+   "title": "Le Drôle, 12-pound campaign cannon, Gribeauval system (Crucy, Strasbourg)",
+   "inventory": "08129 I",
+   "url": "https://artsandculture.google.com/asset/le-drôle-12-pound-campaign-cannon-gribeauval-system-crucy-smelter/EwHKKkCzffuUhg"
+  }
+ },
+ {
+  "id": "fr-cannon-1792-kremlin",
+  "sides": [
+   "coalition"
+  ],
+  "kind": "cannon",
+  "name": "Пушка французская 1792 г. (трофей 1812 г., Московский Кремль)",
+  "description": "Бронзовая пушка, отлита в Париже в 1792 г. Число фунтов и принадлежность к системе Грибоваля в записи не указаны — не выводить.",
+  "specs": [
+   {
+    "what": "калибр",
+    "value": "120",
+    "provenance": {
+     "sourceId": "muzei-moskovskogo-kremlya-d75740",
+     "citationDetail": "Арт-75; «Calibre: 120 mm; Total length: 226,0 cm»",
+     "certainty": "V"
+    },
+    "unit": "мм"
+   },
+   {
+    "what": "общая длина",
+    "value": "226,0",
+    "provenance": {
+     "sourceId": "muzei-moskovskogo-kremlya-5b4ffb",
+     "citationDetail": "Арт-75",
+     "certainty": "V"
+    },
+    "unit": "см"
+   }
+  ],
+  "provenance": {
+   "sourceId": "muzei-moskovskogo-kremlya-afbbf6",
+   "citationDetail": "Арт-75",
+   "certainty": "V"
+  },
+  "nameOriginal": "Cannon. 1792 (France, Paris)",
+  "system": "Система в записи музея не названа",
+  "year": "1792",
+  "usedBy": "Запись ссылается на книгу: В. Р. Новосёлов. «Поверженные боги войны. Трофейные артиллерийские орудия Отечественной войны 1812 года» (М., 2012) — т. е. предмет из трофеев 1812 г.; обстоятельства взятия в записи не указаны.",
+  "museumObject": {
+   "museum": "Музеи Московского Кремля",
+   "title": "Cannon. 1792 (France, Paris)",
+   "inventory": "Арт-75",
+   "url": "https://collectiononline.kreml.ru/en/entity/OBJECT/25220"
+  },
+  "drawing": {
+   "calibreMm": 120.0
+  }
+ },
+ {
+  "id": "it-howitzer-1804-kremlin",
+  "sides": [
+   "coalition"
+  ],
+  "kind": "howitzer",
+  "name": "Гаубица «Millezimo» (ствол), Турин, 1804 г. (трофей 1812 г., Московский Кремль)",
+  "description": "Бронзовый гаубичный ствол собственного имени «Millezimo», отлит в Турине в 1804 г.",
+  "specs": [
+   {
+    "what": "калибр",
+    "value": "152",
+    "provenance": {
+     "sourceId": "muzei-moskovskogo-kremlya-a742b4",
+     "citationDetail": "Арт-544; «Total length: 115, cm; calibre: 152 mm»",
+     "certainty": "V"
+    },
+    "unit": "мм"
+   },
+   {
+    "what": "общая длина ствола",
+    "value": "115",
+    "provenance": {
+     "sourceId": "muzei-moskovskogo-kremlya-082db2",
+     "citationDetail": "Арт-544",
+     "certainty": "V"
+    },
+    "unit": "см"
+   }
+  ],
+  "provenance": {
+   "sourceId": "muzei-moskovskogo-kremlya-8618db",
+   "citationDetail": "Арт-544",
+   "certainty": "V"
+  },
+  "nameOriginal": "Howitzer «Millezimo» (tube). 1804 (Italy, Turin)",
+  "system": "Система в записи музея не названа",
+  "year": "1804",
+  "usedBy": "Запись ссылается на книгу В. Р. Новосёлова о трофейной артиллерии 1812 г. (М., 2012); чьей армии принадлежала гаубица в 1812 г., в записи не сказано.",
+  "museumObject": {
+   "museum": "Музеи Московского Кремля",
+   "title": "Howitzer «Millezimo» (tube). 1804",
+   "inventory": "Арт-544",
+   "url": "https://collectiononline.kreml.ru/en/entity/OBJECT/24998"
+  },
+  "drawing": {
+   "calibreMm": 152.0
+  }
+ },
+ {
+  "id": "wurt-cannon-1800-kremlin",
+  "sides": [
+   "coalition"
+  ],
+  "kind": "cannon",
+  "name": "Вюртембергский пушечный ствол 1800 г. (трофей 1812 г., Московский Кремль)",
+  "description": "Бронзовый пушечный ствол вюртембергской отливки 1800 г.",
+  "specs": [
+   {
+    "what": "калибр",
+    "value": "95",
+    "provenance": {
+     "sourceId": "muzei-moskovskogo-kremlya-f5d210",
+     "citationDetail": "Арт-246; «Total length: 157,0 cm; calibre: 95 mm»",
+     "certainty": "V"
+    },
+    "unit": "мм"
+   },
+   {
+    "what": "общая длина ствола",
+    "value": "157,0",
+    "provenance": {
+     "sourceId": "muzei-moskovskogo-kremlya-52cc29",
+     "citationDetail": "Арт-246",
+     "certainty": "V"
+    },
+    "unit": "см"
+   }
+  ],
+  "provenance": {
+   "sourceId": "muzei-moskovskogo-kremlya-1c6f69",
+   "citationDetail": "Арт-246",
+   "certainty": "V"
+  },
+  "nameOriginal": "Cannon (barrel). 1800 (Wurttemberg)",
+  "system": "Система в записи не названа",
+  "year": "1800",
+  "usedBy": "Вюртембергская артиллерия (союзник Наполеона); запись ссылается на книгу В. Р. Новосёлова о трофеях 1812 г.",
+  "museumObject": {
+   "museum": "Музеи Московского Кремля",
+   "title": "Cannon (barrel). 1800 (Wurttemberg)",
+   "inventory": "Арт-246",
+   "url": "https://collectiononline.kreml.ru/en/entity/OBJECT/24676"
+  },
+  "drawing": {
+   "calibreMm": 95.0
+  }
+ },
+ {
+  "id": "sax-4pdr-quickloading",
+  "sides": [
+   "coalition"
+  ],
+  "kind": "cannon",
+  "name": "Саксонская 4-фунтовая пушка быстрого заряжания системы 1766 г.",
+  "description": "В Кремле хранятся «семь стволов 4-фунтовых саксонских пушек»; «Восьмое же орудие в 1955 г. было передано вместе с 34 другими пушками в Музей-заповедник «Бородинское поле»». К 1911 г. В. А. Петров насчитал в Кремле «четырнадцать трофейных саксонских орудий» (12 пушек и 2 гаубицы).",
+  "specs": [
+   {
+    "what": "общая длина ствола",
+    "value": "133–136",
+    "provenance": {
+     "sourceId": "s-d-lunyashin-muzei-moskovsk-6bc361",
+     "citationDetail": "с. 53: «общая длина колеблется от 133 до 136 сантиметров»",
+     "certainty": "S"
+    },
+    "unit": "см"
+   },
+   {
+    "what": "масса ствола",
+    "value": "около 308",
+    "provenance": {
+     "sourceId": "s-d-lunyashin-muzei-moskovsk-46d4e0",
+     "citationDetail": "с. 53: «Вес составляет около 308 килограммов»",
+     "certainty": "S"
+    },
+    "unit": "кг"
+   }
+  ],
+  "provenance": {
+   "sourceId": "s-d-lunyashin-muzei-moskovsk-3b48c7",
+   "citationDetail": "с. 51, 53, 57",
+   "certainty": "S"
+  },
+  "system": "Саксонская артиллерия; в статье — «пушки быстрого заряжания системы 1766 г.»",
+  "year": "1766 (система)",
+  "usedBy": "Саксонский корпус Великой армии: «в поход 1812 г. саксонский корпус выступил с двадцатью такими орудиями»; «Русские войска захватили восемь их них в результате сражения под Кобрином 27 июля 1812 г.»."
+ },
+ {
+  "id": "fr-8pdr",
+  "sides": [
+   "coalition"
+  ],
+  "kind": "cannon",
+  "name": "8-фунтовая полевая пушка системы Грибоваля",
+  "description": "Короткая пушка «de petits calibres» полевой службы. Масса ствола и лафета, длина, вес снаряда, дальность, расчёт и скорострельность в статье не даны («Not in the article»). Восьмифунтовые пушки упомянуты в статье и в крепостной службе: «Les canons (de 8, 12 et 16 livres de calibre) sont placés sur des affûts spécifiquement conçus» (по одному чтению).",
+  "specs": [
+   {
+    "what": "калибр (по весу ядра)",
+    "value": "8",
+    "provenance": {
+     "sourceId": "christophe-pommier-docteur-e-86b05d",
+     "citationDetail": "«canons courts de petits calibres (4, 8 et 12 livres)»",
+     "certainty": "S"
+    },
+    "unit": "ливров (фунтов)"
+   }
+  ],
+  "provenance": {
+   "sourceId": "christophe-pommier-mus-e-de-e98940",
+   "citationDetail": "разделы «Une mise au point rapide et réussie», «Le système en question», «À l'épreuve du feu», «Le système de l'an XI : la modernisation manquée»",
+   "certainty": "S"
+  },
+  "nameOriginal": "canon de 8 (système Gribeauval, service de campagne)",
+  "system": "Система Грибоваля, полевая служба: «trois canons courts de 4, 8 et 12 livres et un obusier léger de 6 pouces pour le service de campagne»; «ce service est composé d'un obusier (6 pouces) et de canons courts de petits calibres (4, 8 et 12 livres)». Перевод редакции: три короткие пушки 4, 8 и 12 фунтов и лёгкая 6-дюймовая гаубица для полевой службы.",
+  "usedBy": "Полевая артиллерия системы Грибоваля; в каких частях Великой армии в 1812 г. — в статье не сказано."
+ },
+ {
+  "id": "fr-howitzer-6in",
+  "sides": [
+   "coalition"
+  ],
+  "kind": "howitzer",
+  "name": "6-дюймовая полевая гаубица системы Грибоваля",
+  "description": "Масса, длина, вес снаряда, дальность, расчёт и скорострельность в статье не даны. Перевод редакции.",
+  "specs": [
+   {
+    "what": "калибр",
+    "value": "6",
+    "provenance": {
+     "sourceId": "christophe-pommier-mus-e-de-e98940",
+     "citationDetail": "«ce service est composé d'un obusier (6 pouces) et de canons courts de petits calibres (4, 8 et 12 livres)»",
+     "certainty": "S"
+    },
+    "unit": "дюймов (pouces)"
+   }
+  ],
+  "provenance": {
+   "sourceId": "christophe-pommier-mus-e-de-e98940",
+   "citationDetail": "о полевой службе и о возврате к системе Грибоваля (ordonnance royale du 30 janvier 1815)",
+   "certainty": "S"
+  },
+  "nameOriginal": "obusier de 6 pouces (système Gribeauval)",
+  "system": "Система Грибоваля, полевая служба: «un obusier léger de 6 pouces pour le service de campagne» — лёгкая гаубица для полевой службы.",
+  "usedBy": "Полевая артиллерия системы Грибоваля. После Империи: «excepté les obusiers de 6 et 8 pouces, remplacés par l'obusier de 24» — при возврате к системе Грибоваля 6- и 8-дюймовые гаубицы заменены гаубицей «de 24»; возврат утверждён «l'ordonnance royale du 30 janvier 1815»."
+ },
+ {
+  "id": "fr-6pdr-an-xi",
+  "sides": [
+   "coalition"
+  ],
+  "kind": "cannon",
+  "name": "6-фунтовая пушка системы XI года",
+  "description": "Масса, длина, вес снаряда, дальность, расчёт и скорострельность в статье не даны.",
+  "specs": [
+   {
+    "what": "калибр (по весу ядра)",
+    "value": "6",
+    "provenance": {
+     "sourceId": "christophe-pommier-mus-e-de-e98940",
+     "citationDetail": "раздел «Le système de l'an XI : la modernisation manquée»; «le seul emploi des calibres de 6 et 12 livres pour l'artillerie de campagne»",
+     "certainty": "S"
+    },
+    "unit": "ливров (фунтов)"
+   }
+  ],
+  "provenance": {
+   "sourceId": "christophe-pommier-mus-e-de-e98940",
+   "citationDetail": "раздел «Le système de l'an XI : la modernisation manquée»",
+   "certainty": "S"
+  },
+  "nameOriginal": "canon de 6 livres (système de l'an XI)",
+  "system": "Система XI года: материальная часть принята «l'arrêté du 12 floréal an XI (2 mai 1803)»; Мармон предлагал «le seul emploi des calibres de 6 et 12 livres pour l'artillerie de campagne». Название раздела статьи: «Le système de l'an XI : la modernisation manquée» («несостоявшаяся модернизация»).",
+  "year": "1803 (an XI)",
+  "usedBy": "По статье, в 1810 г. артиллерийский комитет частично вернулся к системе Грибоваля, сохранив из системы XI года лишь гаубицу и 6-фунтовую пушку: «Seuls l'obusier et le canon de 6 livres (auquel Napoléon Ier est attaché)» — к этой пушке, по словам автора, был привязан Наполеон. Год 1810 прочитан дважды, совпало. Перевод редакции."
+ },
+ {
+  "id": "fr-howitzer-24-an-xi",
+  "sides": [
+   "coalition"
+  ],
+  "kind": "howitzer",
+  "name": "Гаубица «двадцатичетырёхфунтовая» (5 дюймов 6 линий) системы XI года",
+  "description": "Масса, длина, вес снаряда, дальность, расчёт и скорострельность в статье не даны.",
+  "specs": [
+   {
+    "what": "калибр",
+    "value": "5 дюймов 6 линий",
+    "provenance": {
+     "sourceId": "christophe-pommier-mus-e-de-e98940",
+     "citationDetail": "раздел «Le système de l'an XI : la modernisation manquée»; «un obusier de 5 pouces 6 lignes (plus communément nommé obusier de 24)»",
+     "certainty": "S"
+    },
+    "unit": "pouces, lignes"
+   }
+  ],
+  "provenance": {
+   "sourceId": "christophe-pommier-mus-e-de-e98940",
+   "citationDetail": "раздел «Le système de l'an XI : la modernisation manquée»",
+   "certainty": "S"
+  },
+  "nameOriginal": "obusier de 5 pouces 6 lignes, dit obusier de 24 (système de l'an XI)",
+  "system": "Система XI года (arrêté du 12 floréal an XI — 2 мая 1803 г.): «un obusier de 5 pouces 6 lignes (plus communément nommé obusier de 24)».",
+  "year": "1803 (an XI)",
+  "usedBy": "Сохранена комитетом в 1810 г. вместе с 6-фунтовой пушкой («Seuls l'obusier et le canon de 6 livres»); после 1815 г. заменила 6- и 8-дюймовые гаубицы Грибоваля: «excepté les obusiers de 6 et 8 pouces, remplacés par l'obusier de 24»."
+ },
+ {
+  "id": "fr-sabre-klingenthal-1812-kremlin",
+  "sides": [
+   "coalition"
+  ],
+  "kind": "sabre",
+  "name": "Сабля с ножнами, Императорская фабрика в Клингентале, 1810-е гг.; клинок 1812 г. (Музеи Московского Кремля)",
+  "description": "Материалы: «Steel, wood, iron»; техника: «Forging, engraving, carving». Публикация в записи: В. Р. Новосёлов. «Европейское холодное оружие X–XX веков» (М., 2019) — каталог собрания Музеев Московского Кремля (в записи по-английски: «V.R. Novosyolov. European Edged Weapons of the 10th - 20th centuries. Moscow 2019»).",
+  "specs": [
+   {
+    "what": "общая длина",
+    "value": "102,0",
+    "provenance": {
+     "sourceId": "muzei-moskovskogo-kremlya-795a3a",
+     "citationDetail": "Ор-4539; «Total length: 102,0 cm»",
+     "certainty": "V"
+    },
+    "unit": "см"
+   },
+   {
+    "what": "общая длина в ножнах",
+    "value": "105,0",
+    "provenance": {
+     "sourceId": "muzei-moskovskogo-kremlya-795a3a",
+     "citationDetail": "Ор-4539; «Total length of the sword in a scabbard: 105,0 cm»",
+     "certainty": "V"
+    },
+    "unit": "см"
+   },
+   {
+    "what": "длина клинка",
+    "value": "88,0",
+    "provenance": {
+     "sourceId": "muzei-moskovskogo-kremlya-795a3a",
+     "citationDetail": "Ор-4539; «length of the sword-blade: 88,0 cm»",
+     "certainty": "V"
+    },
+    "unit": "см"
+   },
+   {
+    "what": "ширина клинка у основания",
+    "value": "3,5",
+    "provenance": {
+     "sourceId": "muzei-moskovskogo-kremlya-795a3a",
+     "citationDetail": "Ор-4539; «width of the sword-blade base: 3,5 cm»",
+     "certainty": "V"
+    },
+    "unit": "см"
+   },
+   {
+    "what": "длина ножен",
+    "value": "92,0",
+    "provenance": {
+     "sourceId": "muzei-moskovskogo-kremlya-795a3a",
+     "citationDetail": "Ор-4539; «Length of the scabbard: 92,0 cm»",
+     "certainty": "V"
+    },
+    "unit": "см"
+   }
+  ],
+  "provenance": {
+   "sourceId": "muzei-moskovskogo-kremlya-70cbae",
+   "citationDetail": "Ор-4539",
+   "certainty": "V"
+  },
+  "nameOriginal": "Sabre and scabbard. 1810-s; blade - 1812",
+  "system": "Образец (an IX, an XI, an XIII и т. п.) и род войск в записи музея не названы — не выводить.",
+  "year": "1810-е; клинок — 1812",
+  "usedBy": "В записи не сказано, кому принадлежала сабля и как попала в собрание. Сторона «fr» поставлена только по изготовителю — «Imperial Factory of Klingenthal»; место в записи указано как «Germany, Klingenthal». Принадлежность к французской армии записью не подтверждена — решение редактора.",
+  "museumObject": {
+   "museum": "Музеи Московского Кремля",
+   "title": "Sabre and scabbard. 1810-s; blade - 1812",
+   "inventory": "Ор-4539",
+   "url": "https://collectiononline.kreml.ru/en/entity/OBJECT/1105"
+  }
+ }
+]

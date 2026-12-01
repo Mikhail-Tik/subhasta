@@ -1,7 +1,7 @@
 /* globe/pins.ts — the regions of the synchrony grid, marked on the globe.
 
    A pin stands where a region is in this chapter (an army moves, a capital does not) and says how many voices the grid holds
-   from there. A touch opens the inspector at that region. Pins are the only things on the globe that answer a touch; like the
+   from there. A touch opens the reading room at that region. Pins are the only things on the globe that answer a touch; like the
    names, they are set anew for every frame and remember nothing. */
 import * as THREE from 'three';
 import { llToVec } from '../core/math';

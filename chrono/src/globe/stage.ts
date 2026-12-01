@@ -6,8 +6,12 @@
    eases back to where the film has it. A finger drawn up or down the picture is not the stage's: it scrolls the film. */
 import * as THREE from 'three';
 import type { EraIndex } from '../core/era';
+import { headAt } from '../core/era';
 import type { Frame, Pose } from '../core/frame';
-import { D2R, EARTH_KM, angleBetween, clamp, lerp, llToVec, slerp, smoother, vecToLl } from '../core/math';
+import { D2R, EARTH_KM, R2D, angleBetween, clamp, lerp, lerpAngle, llToVec, slerp, smoother, smoothstep, vecToLl } from '../core/math';
+import type { BattleUnit, TacticalBattle } from '../types/chronoglobe';
+import { Field } from './field';
+import { Figures, type FigurePick } from './figures';
 import { sunDirection } from '../core/sun';
 import { Air } from './air';
 import { Earth, type Theatre } from './earth';
@@ -25,7 +29,15 @@ export interface StageOptions {
   /** A finger drew up or down the picture (pixels), and then let go (pixels per millisecond). */
   swipe(dy: number): void;
   swipeEnd(velocity: number): void;
+  /** A leader, a column or a fight was touched on the globe; a unit on a battlefield. */
+  pickFigure(p: FigurePick): void;
+  pickBattleUnit(u: BattleUnit, battle: TacticalBattle): void;
 }
+
+/** How near the ground the camera is: the whole theatre of the war, a front, or the road an army walks. */
+export type Level = 'globe' | 'theatre' | 'ground';
+export type FollowTarget = { kind: 'person' | 'line'; id: string };
+const LEVEL_KM: Record<Exclude<Level, 'globe'>, { distance: number; pitch: number }> = { theatre: { distance: 620, pitch: 50 }, ground: { distance: 170, pitch: 69 } };
 
 export class Stage {
   readonly renderer: THREE.WebGLRenderer;
@@ -49,11 +61,25 @@ export class Stage {
   /* a glance at another place of the same moment, and the room an open panel takes from the picture */
   private look = { lat: 0, lng: 0, on: false, w: 0 };
   private inset = { right: 0, bottom: 0, toRight: 0, toBottom: 0 };
+  /* the battlefield's own panel: at the left on a wide screen, at the foot on a narrow one */
+  private fieldInset = { left: 0, bottom: 0 };
   private readonly up = new THREE.Vector3(); private readonly north = new THREE.Vector3(); private readonly east = new THREE.Vector3();
   private readonly target = new THREE.Vector3(); private readonly head = new THREE.Vector3();
+  /* the viewer's choice of how near and whom to follow, the battlefield, and the camera's own pose while it is not the film's */
+  private level: Level = 'globe';
+  private followed: FollowTarget | null = null;
+  private readonly field: Field;
+  private readonly figures: Figures;
+  private route: THREE.Line<THREE.BufferGeometry, THREE.LineDashedMaterial> | null = null;
+  private cam: Pose | null = null;
+  battleMinutes = 0;
+  private fieldOpacity = 0;
+  private settled = false;
+  /** The camera's distance in kilometres in the last frame, for the altimeter. */
+  distanceKm = 0;
   ready = false;
 
-  constructor(private readonly canvas: HTMLCanvasElement, ix: EraIndex, private readonly opts: StageOptions) {
+  constructor(private readonly canvas: HTMLCanvasElement, private readonly ix: EraIndex, private readonly opts: StageOptions) {
     this.light = matchMedia('(pointer: coarse)').matches || ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 4;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setClearColor(PALETTE.obsidian);
@@ -66,24 +92,109 @@ export class Stage {
     this.pins = new Pins(opts.labels, opts.pick);
     this.places = new Map(ix.places.map((p) => [p.name, p.id]));
     this.glow = new Glow();
+    this.field = new Field(opts.labels, ix, opts.pickBattleUnit);
+    this.figures = new Figures(opts.labels, ix, opts.pickFigure);
     this.scene.add(this.earth.mesh, this.air.group, this.rivers.group, this.glow.sprite, this.ribbons.group);
     this.resize();
     this.bindHand();
   }
+
+  get currentLevel(): Level { return this.level; }
+  get following(): FollowTarget | null { return this.followed; }
+  get battle(): TacticalBattle | null { return this.field.battle; }
+  /** How near the ground: the camera flies there along an arc and stays until another level is chosen. */
+  setLevel(level: Level): void { this.level = level; if (level === 'globe') this.followed = null; this.hand.idle = 9; }
+  /** The camera follows a leader or a column through the film's days (from near the ground, unless a level is chosen). */
+  follow(target: FollowTarget | null): void { this.followed = target; if (target && this.level === 'globe') this.level = 'ground'; this.hand.idle = 9; }
+  /** Down onto a battlefield, at an hour (minutes since midnight of its first day); null goes back up. */
+  setBattle(battle: TacticalBattle | null, minutes?: number): void {
+    this.field.set(battle);
+    if (battle) this.battleMinutes = minutes ?? 0;
+    this.hand.idle = 9;
+  }
+  /** A person's road, drawn on the globe as a dashed line through his stops; null takes it away. */
+  setRoute(points: { lat: number; lng: number }[] | null): void {
+    if (this.route) { this.scene.remove(this.route); this.route.geometry.dispose(); this.route.material.dispose(); this.route = null; }
+    if (!points || points.length < 2) return;
+    const pts: THREE.Vector3[] = [];
+    for (let i = 0; i < points.length - 1; i++) {
+      const a = llToVec(points[i]!.lat, points[i]!.lng), b = llToVec(points[i + 1]!.lat, points[i + 1]!.lng);
+      const n = Math.max(1, Math.ceil(angleBetween(a, b) / 0.004));
+      for (let k = 0; k < n; k++) { const v = slerp(a, b, k / n); pts.push(new THREE.Vector3(v[0], v[1], v[2]).multiplyScalar(1.0019)); }
+    }
+    const last = llToVec(points[points.length - 1]!.lat, points[points.length - 1]!.lng);
+    pts.push(new THREE.Vector3(last[0], last[1], last[2]).multiplyScalar(1.0019));
+    const g = new THREE.BufferGeometry().setFromPoints(pts);
+    this.route = new THREE.Line(g, new THREE.LineDashedMaterial({ color: PALETTE.gold, dashSize: 0.0035, gapSize: 0.0022, transparent: true, opacity: 0.95, depthWrite: false }));
+    this.route.computeLineDistances(); this.route.renderOrder = 8; this.route.frustumCulled = false;
+    this.scene.add(this.route);
+  }
+
+  /** Where a followed leader or column is on a day, and a point a little ahead of it. */
+  private followedAt(day: number): { at: { lat: number; lng: number }; ahead: { lat: number; lng: number } | null } | null {
+    const f = this.followed;
+    if (!f) return null;
+    if (f.kind === 'person') {
+      const now = this.ix.personAt(f.id, day), soon = this.ix.personAt(f.id, day + 2);
+      if (!now) return null;
+      return { at: now.at, ahead: soon && (Math.abs(soon.at.lat - now.at.lat) + Math.abs(soon.at.lng - now.at.lng) > 0.01) ? soon.at : null };
+    }
+    const track = this.ix.tracks.find((k) => k.id === f.id);
+    const h = track ? headAt(track, day) : null;
+    return h ? { at: h.at, ahead: h.ahead } : null;
+  }
+  /** The pose the viewer's choice asks for, or null: then the film has the camera. */
+  private director(frame: Frame): Pose | null {
+    const film = frame.pose, b = this.field.battle;
+    /* the battlefield is seen almost from above, like the plan on a table, a little tilted so that the ground keeps its depth */
+    if (b) return { lat: b.centre.lat - b.extentKm * 0.0006, lng: b.centre.lng, distance: b.extentKm * 2.15, pitch: 22, bearing: 0, fov: 35 };
+    if (this.level === 'globe' && !this.followed) return null;
+    const f = this.followedAt(frame.day);
+    const at = f?.at ?? { lat: film.lat, lng: film.lng };
+    const lv = this.level === 'globe' ? null : LEVEL_KM[this.level];
+    let bearing = film.bearing;
+    if (f?.ahead && lv) {
+      const a = at.lat * D2R, c = f.ahead.lat * D2R, dl = (f.ahead.lng - at.lng) * D2R;
+      bearing = Math.atan2(Math.sin(dl) * Math.cos(c), Math.cos(a) * Math.sin(c) - Math.sin(a) * Math.cos(c) * Math.cos(dl)) * R2D;
+    } else if (this.cam) bearing = this.cam.bearing;
+    return { lat: at.lat, lng: at.lng, distance: lv?.distance ?? Math.min(film.distance, 1500), pitch: lv?.pitch ?? film.pitch, bearing, fov: film.fov };
+  }
+  /** The camera goes to the chosen pose on a damped spring, rising over a long way, and hands back to the film when close. */
+  private steer(frame: Frame, dt: number): Pose {
+    const want = this.director(frame);
+    const goal = want ?? frame.pose;
+    if (!this.cam) { if (!want) return frame.pose; this.cam = { ...frame.pose }; }
+    const c = this.cam, k = 1 - Math.exp(-Math.min(0.1, dt) / 0.55);
+    const from = llToVec(c.lat, c.lng), to = llToVec(goal.lat, goal.lng), gap = angleBetween(from, to) * EARTH_KM;
+    const at = vecToLl(slerp(from, to, k));
+    const rise = goal.distance + gap * 0.9;
+    c.lat = at.lat; c.lng = at.lng;
+    c.distance = Math.exp(lerp(Math.log(c.distance), Math.log(gap > 5 ? Math.max(rise, goal.distance) : goal.distance), k));
+    c.pitch = lerp(c.pitch, goal.pitch, k); c.bearing = lerpAngle(c.bearing, goal.bearing, k); c.fov = lerp(c.fov, goal.fov, k);
+    if (!want && gap < 0.5 && Math.abs(Math.log(c.distance / goal.distance)) < 0.01 && Math.abs(c.pitch - goal.pitch) < 0.3) { this.cam = null; return frame.pose; }
+    /* there: the page may stop drawing until something moves again */
+    this.settled = !!want && gap < 0.01 && Math.abs(Math.log(c.distance / goal.distance)) < 0.001 && Math.abs(c.pitch - goal.pitch) < 0.02
+      && Math.abs(((c.bearing - goal.bearing + 540) % 360) - 180) < 0.02 && Math.abs(c.fov - goal.fov) < 0.02;
+    return { ...c };
+  }
+  /** True while the director's camera is still on its way. */
+  get steering(): boolean { return this.cam !== null && !this.settled; }
 
   async load(onStep: (done: number) => void): Promise<void> {
     await this.earth.build(this.renderer, this.opts.textures, this.theatre, this.light, onStep);
     this.ready = true;
   }
 
-  measureLabels(): void { this.labels.measure(); this.pins.measure(); }
+  measureLabels(): void { this.labels.measure(); this.pins.measure(); this.figures.measure(); }
 
-  /** The regions that speak in this chapter, and the one the inspector is open at. */
+  /** The regions that speak in this chapter, and the one the reading room is open at. */
   setPins(specs: PinSpec[], active: string | null): void { this.pins.set(specs, active); }
   /** Turns the camera to another place of the same moment; the film's own line waits until the hand lets go. */
   glance(lat: number, lng: number): void { this.look.lat = lat; this.look.lng = lng; this.look.on = true; }
   /** An open panel covers this much of the picture: the scene moves aside so that its place stays in view. */
   setInset(right: number, bottom: number): void { this.inset.toRight = right; this.inset.toBottom = bottom; }
+  /** The battlefield's panel covers this much of the picture, from the left or from the foot. */
+  setFieldInset(left: number, bottom: number): void { this.fieldInset.left = left; this.fieldInset.bottom = bottom; }
   zoomBy(deltaY: number): void { this.hand.zoom = clamp(this.hand.zoom * Math.exp(deltaY * 0.0022), 0.45, 2.2); this.hand.idle = 0; }
 
   resize(): void {
@@ -103,7 +214,14 @@ export class Stage {
 
   draw(frame: Frame, dt: number, keep: Box[]): void {
     this.easeHand(dt);
-    const pose = this.place(frame.pose);
+    const pose = this.place(this.steer(frame, dt));
+    this.distanceKm = pose.distance;
+    /* a battlefield's plate comes up as the camera comes down to it; the rest of the map steps back */
+    const b = this.field.battle;
+    this.fieldOpacity = b ? smoothstep(b.extentKm * 9, b.extentKm * 4.2, pose.distance) : 0;
+    const onField = this.fieldOpacity > 0.5;
+    this.rivers.group.visible = !onField; this.ribbons.group.visible = !onField;
+    if (this.route) this.route.visible = !onField;
     const s = sunDirection(frame.sun.dayOfYear, frame.sun.hour, frame.sun.lng);
     const eu = this.earth.uniforms, au = this.air.uniforms;
     (eu.sun!.value as THREE.Vector3).set(s[0], s[1], s[2]);
@@ -116,13 +234,17 @@ export class Stage {
     eu.snow!.value = frame.air.snow; eu.saturation!.value = frame.air.saturation; eu.exposure!.value = frame.air.exposure;
     this.rivers.update(pose.distance, frame.air.snow);
     this.ribbons.update(frame, pose.distance);
+    if (this.route) { const sc = clamp(pose.distance / 1500, 0.06, 1.4); this.route.material.dashSize = 0.0035 * sc; this.route.material.gapSize = 0.0022 * sc; }
     this.glow.update(frame, pose.distance);
     this.renderer.render(this.scene, this.camera);
+    this.field.draw(this.camera, this.width, this.height, this.battleMinutes, this.fieldOpacity);
     /* the name of the scene's own place is the one in gold; if the scene's place has no label, the chapter's */
     const named = this.places.get(frame.where.name) ?? '';
     const place = named || (frame.key.chapter.places?.find((p) => p.emphasis)?.id ?? '');
-    const flags = this.pins.update(this.camera, this.width, this.height, frame.titles, keep);
-    this.labels.update(this.camera, this.width, this.height, pose.distance, frame.chapterIndex, place, flags.length ? keep.concat(flags) : keep);
+    const all: Box[] = onField ? [{ x: 0, y: 0, w: this.width, h: this.height }] : keep;
+    const flags = this.pins.update(this.camera, this.width, this.height, onField ? 0 : frame.titles, keep);
+    const marks = this.figures.update(frame, this.camera, this.width, this.height, pose.distance, flags.length ? keep.concat(flags) : keep, onField);
+    this.labels.update(this.camera, this.width, this.height, pose.distance, frame.chapterIndex, place, all.concat(flags, marks));
     this.pace(dt);
   }
 
@@ -140,10 +262,12 @@ export class Stage {
       lat = at.lat; lng = at.lng;
       back = 1 + 0.75 * w * clamp(angleBetween(from, to) * EARTH_KM / Math.max(300, p.distance * 1.6));
     }
+    const near = this.cam !== null || this.field.battle !== null;
     const pose: Pose = {
       lat, lng, fov: p.fov + 15 * tall,
-      distance: p.distance * (1 + 0.85 * tall) * h.zoom * back,
-      pitch: clamp(p.pitch + h.pitch, 4, 76), bearing: p.bearing + h.bearing,
+      /* a battlefield's plan is square: on a tall screen it needs no stepping back */
+      distance: p.distance * (1 + 0.85 * tall * (this.field.battle ? 0.12 : 1)) * h.zoom * back,
+      pitch: clamp(p.pitch + h.pitch, 4, near ? 80 : 76), bearing: p.bearing + h.bearing,
     };
     const la = pose.lat * D2R, lo = pose.lng * D2R, c = Math.cos(la);
     this.target.set(c * Math.cos(lo), Math.sin(la), -c * Math.sin(lo));
@@ -156,9 +280,12 @@ export class Stage {
     this.camera.up.copy(this.up);
     this.camera.lookAt(this.target);
     this.camera.fov = pose.fov; this.camera.aspect = aspect;
+    /* near the ground the near plane comes in with the camera, or the ground itself would be cut away */
+    this.camera.near = clamp(d * 0.2, 0.00004, 0.004);
     /* on a tall screen the titles sit above and the timeline below: the place of the scene goes a little above the middle;
        an open panel moves the scene aside by half its own size */
-    const dx = this.inset.right / 2, dy = Math.max(this.height * 0.07 * tall, this.inset.bottom / 2);
+    const fi = this.field.battle ? this.fieldInset : { left: 0, bottom: 0 };
+    const dx = (this.inset.right - fi.left) / 2, dy = Math.max(this.height * 0.07 * tall, this.inset.bottom / 2, fi.bottom / 2);
     if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) this.camera.setViewOffset(this.width, this.height, dx, dy, this.width, this.height);
     else this.camera.clearViewOffset();
     this.camera.updateProjectionMatrix(); this.camera.updateMatrixWorld();
@@ -240,6 +367,7 @@ export class Stage {
 
   dispose(): void {
     this.earth.dispose(); this.air.dispose(); this.rivers.dispose(); this.ribbons.dispose(); this.labels.dispose(); this.pins.dispose(); this.glow.dispose();
+    this.field.dispose(); this.figures.dispose(); this.setRoute(null);
     this.renderer.dispose();
   }
 }

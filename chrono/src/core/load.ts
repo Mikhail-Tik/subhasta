@@ -8,8 +8,8 @@ import { type EraIndex, indexEra } from './era';
 
 export function loadEra(input: unknown): EraIndex {
   const pkg = input as SynchronyCartridge;
-  if (!pkg || pkg.schemaVersion !== '2.0' || !Array.isArray(pkg.chapters) || !pkg.chapters.length || !Array.isArray(pkg.sources)) {
-    throw new Error('Картридж не прочитан: ожидается схема 2.0 с главами и библиотекой источников.');
+  if (!pkg || (pkg.schemaVersion !== '2.0' && pkg.schemaVersion !== '2.1') || !Array.isArray(pkg.chapters) || !pkg.chapters.length || !Array.isArray(pkg.sources)) {
+    throw new Error('Картридж не прочитан: ожидается схема 2.0 или 2.1 с главами и библиотекой источников.');
   }
   return indexEra(pkg);
 }

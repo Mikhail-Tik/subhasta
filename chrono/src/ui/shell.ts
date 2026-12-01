@@ -21,9 +21,9 @@ export class Shell {
   readonly canvas = h('canvas', 'cg-gl');
   readonly labels = h('div', 'cg-labels');
   readonly timeline = h('footer', 'cg-tl');
-  readonly sourcesButton = h('button', 'cg-link', 'Источники');
+  readonly sourcesButton = h('button', 'cg-link', 'Атлас эпохи');
   readonly synchronyButton = h('button', 'cg-link cg-link-sync', 'В это же время');
-  /** The words on the main stage were touched: the inspector opens at their card. */
+  /** The words on the main stage were touched: the reading room opens at their document. */
   onQuote: (nodeId: string) => void = () => {};
   /** Other boxes the names on the globe must keep clear of (an open panel). */
   extraKeep: () => Box[] = () => [];
@@ -190,7 +190,7 @@ export class Shell {
     this.quote.style.top = this.narrow.matches ? `${Math.round(this.title.getBoundingClientRect().bottom + 12)}px` : '';
     const out: Box[] = [];
     for (const el of [this.kick, this.h1, this.sub, this.cap, this.air, this.film.lastElementChild as HTMLElement, this.timeline, this.sourcesButton.parentElement as HTMLElement, this.quote]) {
-      /* a block the open inspector has put away keeps nothing: the globe has that room back */
+      /* a block the open room has put away keeps nothing: the globe has that room back */
       if (!el || (el as HTMLElement).hidden || getComputedStyle(el).visibility === 'hidden') continue;
       const r = el.getBoundingClientRect();
       if (r.width && r.height) out.push({ x: r.left - 8, y: r.top - 6, w: r.width + 16, h: r.height + 12 });

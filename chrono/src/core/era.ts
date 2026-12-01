@@ -4,11 +4,12 @@
    every scene as a key on the timeline, the calendar as a function of the timeline and back, every line on the map as a dense
    path with its own timetable, the synchrony grid by chapter and region, every provenance unfolded. Nothing here knows about 1812. */
 import type {
-  CameraKeyframe, ChronoChapter, Faction, HistoricalDate, HistoricalEraPackage, MoodPreset, NarrativeBeat, PaletteToken,
-  PlaceLabel, PlaceRef, Provenance, RegionNode, SourceProvenance, SourceRecord, SynchronyNode, Trajectory, TrajectoryStyle,
+  CameraKeyframe, ChronicleEvent, ChronoChapter, EquipmentItem, Faction, ForceUnit, HistoricalDate, HistoricalEraPackage, MoodPreset, NarrativeBeat,
+  PaletteToken, Person, PersonStop, PlaceLabel, PlaceRef, Provenance, RegionNode, SourceProvenance, SourceRecord, SynchronyNode, TacticalBattle,
+  Trajectory, TrajectoryStyle, UniformPlate,
 } from '../types/chronoglobe';
 import { hoursOf, isoToJdn } from './calendar';
-import { type Vec3, EARTH_KM, angleBetween, clamp, lerp, llToVec, normalize } from './math';
+import { type LatLng, type Vec3, EARTH_KM, angleBetween, clamp, lerp, llToVec, normalize, slerp, vecToLl } from './math';
 
 /** A scene on the timeline. */
 export interface BeatKey {
@@ -42,6 +43,9 @@ export interface Track {
   strength: { along: number; men: number }[] | null;
   keys: { day: number; along: number }[]; // the timetable: where the head is on which day (Julian day number, hour as a fraction)
   next: Track | null;           // the line that carries the same body on (an advance, then its retreat)
+  /** 2.1: a column of one unit, shown near the ground; the unit it carries. */
+  operational: boolean;
+  unitId: string | null;
 }
 
 export interface EraIndex {
@@ -68,7 +72,23 @@ export interface EraIndex {
   source(id: string): SourceRecord | undefined;
   /** A provenance unfolded into the blueprint's four fields: what the screen and any outside reader get. */
   provenance(p: Provenance): SourceProvenance;
+  /* 2.1 — the depth of the epoch */
+  people: Map<string, Person>;
+  forces: Map<string, ForceUnit>;
+  equipment: Map<string, EquipmentItem>;
+  uniforms: Map<string, UniformPlate>;
+  battles: Map<string, TacticalBattle>;
+  chronicle: ChronicleEvent[];          // in the order of their dates
+  /** The units under a unit, in the cartridge's order. */
+  childrenOf(unitId: string): ForceUnit[];
+  /** Where a person was on a day (Julian day number), by the stops of his route; between two stops close in time, on the way. */
+  personAt(personId: string, day: number): PersonFix | null;
+  /** The synchrony nodes a person wrote, received or is the subject of. */
+  nodesOfPerson(personId: string): SynchronyNode[];
 }
+
+/** A person's place on a day: at a stop, or on the road between two. */
+export interface PersonFix { at: LatLng; stop: PersonStop; next: PersonStop | null; moving: boolean }
 
 /** How much of the way from one scene to the next is flight; the rest is the scene itself, held. */
 export const TRAVEL_SHARE = 0.46;
@@ -207,6 +227,7 @@ function trackOf(tr: Trajectory, pkg: HistoricalEraPackage, dayOfT: (t: number) 
   return {
     id: tr.id, label: tr.label, style: tr.style, color, faction, points, along, lengthKm,
     widthKm: strength ? along.map((a) => widthForMen(interpolate(strength, a))) : null, strength, keys, next: null,
+    operational: 'scale' in tr && tr.scale === 'operational', unitId: 'unitId' in tr ? tr.unitId ?? null : null,
   };
 }
 
@@ -219,6 +240,18 @@ export function progressAt(track: Track, day: number): number {
     if (day <= b.day) return b.day === a.day ? b.along : lerp(a.along, b.along, (day - a.day) / (b.day - a.day));
   }
   return k[k.length - 1]!.along;
+}
+/** Where the head of a line is on a day, and which way it goes: for a camera that follows a column. */
+export function headAt(track: Track, day: number): { at: LatLng; ahead: LatLng } | null {
+  const p = progressAt(track, day);
+  if (p < 0) return null;
+  const a = track.along;
+  let lo = 0, hi = a.length - 1;
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (a[mid]! <= p) lo = mid; else hi = mid; }
+  const f = a[hi]! > a[lo]! ? clamp((p - a[lo]!) / (a[hi]! - a[lo]!)) : 0;
+  const here = slerp(track.points[lo]!, track.points[hi]!, f);
+  const ahead = track.points[Math.min(track.points.length - 1, hi + 3)]!;
+  return { at: vecToLl(here), ahead: vecToLl(ahead) };
 }
 /** The count as the source wrote it: the figure of the last point the head has passed. A ribbon's width is smoothed between
     Minard's points; a number on the screen never is. */
@@ -263,6 +296,42 @@ export function indexEra(pkg: HistoricalEraPackage): EraIndex {
     pkg, chapters, beats, tracks, places, placeChapter, seconds: beats.reduce((s, b) => s + b.seconds, 0), moods, tOfDay, dayOfT,
     dual: pkg.calendar === 'julian-gregorian', regions: pkg.regions, nodes: new Map(pkg.synchrony.map((n) => [n.id, n])),
     nodesOf: (i) => grid[i] ?? [], regionPlace, source: (id) => sources.get(id), provenance,
+    ...depthOf(pkg),
+  };
+}
+
+/** The people, forces and things of the epoch, ready for lookups. */
+function depthOf(pkg: HistoricalEraPackage): Pick<EraIndex, 'people' | 'forces' | 'equipment' | 'uniforms' | 'battles' | 'chronicle' | 'childrenOf' | 'personAt' | 'nodesOfPerson'> {
+  const people = new Map((pkg.people ?? []).map((p) => [p.id, p]));
+  const forces = new Map((pkg.forces ?? []).map((u) => [u.id, u]));
+  const children = new Map<string, ForceUnit[]>();
+  for (const u of pkg.forces ?? []) if (u.parentId) { const list = children.get(u.parentId) ?? []; list.push(u); children.set(u.parentId, list); }
+  const chronicle = [...(pkg.chronicle ?? [])].sort((a, b) => isoToJdn(a.date.start) - isoToJdn(b.date.start) || a.id.localeCompare(b.id));
+  /* a stop lasts from its first day to the end of its last (or of its first, if no last is given) */
+  const routes = new Map((pkg.people ?? []).map((p) => [p.id, (p.stops ?? []).map((s) => ({ s, a: isoToJdn(s.from), b: isoToJdn(s.to ?? s.from) + 1 }))]));
+  const byPerson = new Map<string, SynchronyNode[]>();
+  for (const n of pkg.synchrony) for (const pid of n.people ?? []) { const list = byPerson.get(pid) ?? []; list.push(n); byPerson.set(pid, list); }
+  const personAt = (personId: string, day: number): PersonFix | null => {
+    const r = routes.get(personId);
+    if (!r || !r.length || day < r[0]!.a) return null;
+    for (let i = 0; i < r.length; i++) {
+      const x = r[i]!, y = r[i + 1];
+      if (day < x.b) return { at: { lat: x.s.place.coord.lat, lng: x.s.place.coord.lng }, stop: x.s, next: y?.s ?? null, moving: false };
+      if (y && day < y.a) {
+        /* on the road: along the great circle, by the days, if the two stops are a few days apart; otherwise still at the last one */
+        if (y.a - x.b > 8) return { at: { lat: x.s.place.coord.lat, lng: x.s.place.coord.lng }, stop: x.s, next: y.s, moving: false };
+        const w = clamp((day - x.b) / Math.max(0.5, y.a - x.b));
+        const v = slerp(llToVec(x.s.place.coord.lat, x.s.place.coord.lng), llToVec(y.s.place.coord.lat, y.s.place.coord.lng), w);
+        return { at: vecToLl(v), stop: x.s, next: y.s, moving: true };
+      }
+    }
+    const last = r[r.length - 1]!;
+    return day < last.b + 3 ? { at: { lat: last.s.place.coord.lat, lng: last.s.place.coord.lng }, stop: last.s, next: null, moving: false } : null;
+  };
+  return {
+    people, forces, equipment: new Map((pkg.equipment ?? []).map((x) => [x.id, x])), uniforms: new Map((pkg.uniforms ?? []).map((x) => [x.id, x])),
+    battles: new Map((pkg.battles ?? []).map((x) => [x.id, x])), chronicle,
+    childrenOf: (id) => children.get(id) ?? [], personAt, nodesOfPerson: (id) => byPerson.get(id) ?? [],
   };
 }
 

@@ -1,6 +1,6 @@
 /* ui/scroll.ts — Track A of the dual scroll: a wheel or a swipe over the picture drives the film, scene by scene.
 
-   The panels (the synchrony inspector, the sources) scroll themselves: that is Track B, and a wheel over them never moves the film.
+   The reading room scrolls itself: that is Track B, and a wheel over them never moves the film.
    When the hand lets go, the film goes on to the scene it was heading for, so the screen never rests between two scenes. */
 import type { Clock } from '../core/clock';
 import type { EraIndex } from '../core/era';

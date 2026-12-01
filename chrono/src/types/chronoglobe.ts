@@ -249,6 +249,7 @@ export interface SynchronyNode {
   provenance: Provenance;        // обязательно
   place?: PlaceRef;              // где именно; по умолчанию — место региона в этой главе
   artworkId?: Id;                // полотно или лист из `artworks`
+  people?: Id[];                 // + 2.1: кто написал, кому, о ком — люди из `people`
   /**
    * Текст или вещь созданы позже событий. Дата узла тогда — либо день, о котором рассказ (записки Давыдова о 26 августа):
    * карточка добавляет «записано позже», — либо дата создания, если она за пределами главы (стихи 1836 года): «позже: 1836 г.».
@@ -312,6 +313,9 @@ export interface ArmyVector extends TrajectoryBase {
   style: MilitaryTrajectoryStyle;
   commander?: string;
   strength?: StrengthPoint[];
+  /** + 2.1: 'operational' — колонна одного соединения: видна, когда камера опускается к театру войны и к земле. */
+  scale?: 'strategic' | 'operational';
+  unitId?: Id;                   // соединение из `forces`
 }
 
 /** Траектория не армии: человек, герой книги, экспедиция, течение, вещь. */
@@ -588,8 +592,187 @@ export interface CuratorAttribution {
 
 /* ───────────────────────────── Картридж ───────────────────────────── */
 
+/* ───────────────────── Схема 2.1: глубина эпохи — люди, войска, оружие, мундиры, поле боя, хроника ─────────────────────
+   Всё здесь необязательно: картридж 2.0 остаётся годным. Каждая запись несёт происхождение; ничто не показывается без источника. */
+
+/** Человек эпохи: кто он, что он делал в эту эпоху и где он был день за днём. */
+export interface Person {
+  id: Id;
+  name: string;                  // полное имя: «Михаил Илларионович Голенищев-Кутузов»
+  short: string;                 // как в титрах: «М. И. Кутузов»
+  nameOriginal?: string;         // на родном языке, если он не русский: «Napoléon Bonaparte»
+  side: FactionId | 'civil';     // чьей стороны: id стороны из `factions` или 'civil'
+  born?: string;                 // как в источнике: «5 (16) сентября 1745, Санкт-Петербург»
+  died?: string;
+  rank?: string;                 // чин или титул в начале эпохи
+  role: string;                  // 2–3 предложения о роли в эпохе, до 450 знаков
+  roleProvenance: Provenance;
+  posts?: PersonPost[];          // должности и командования с датами
+  stops?: PersonStop[];          // маршрут: где он был (ставка, ночлег), по датам
+  portrait?: PortraitRecord;     // портрет эпохи в музее: запись, а не картинка
+  provenance: Provenance[];      // общая опора записи
+}
+export interface PersonPost {
+  from?: IsoDate; to?: IsoDate;
+  post: string;                  // «главнокомандующий всеми русскими армиями»
+  unitId?: Id;                   // часть из `forces`, если он ею командовал
+  provenance: Provenance;
+}
+/** Остановка на маршруте человека: с какого по какой день он был здесь (или его ставка). */
+export interface PersonStop {
+  from: IsoDate; to?: IsoDate;
+  place: PlaceRef;
+  what: string;                  // до 120 знаков: «ставка в Гжатске», «переправа через Неман»
+  provenance: Provenance;
+}
+/** Портрет в музейном собрании: художник, название, инвентарный номер, ссылка на страницу музея. Изображение не копируется. */
+export interface PortraitRecord {
+  maker: string; title: string; date?: string; collection: string; inventory?: string; url?: string;
+  provenance: Provenance;
+}
+
+/** Воинская часть или соединение: армия, корпус, дивизия; состав, командиры, численность по источникам. */
+export interface ForceUnit {
+  id: Id;
+  side: FactionId;
+  name: string;                  // «I пехотный корпус»
+  nameOriginal?: string;         // «1er corps d'armée»
+  level: 'army' | 'corps' | 'cavalry-corps' | 'division' | 'brigade' | 'regiment' | 'guard' | 'detachment' | 'militia';
+  parentId?: Id;
+  commanders: { personId?: Id; name: string; from?: IsoDate; to?: IsoDate; provenance: Provenance }[];
+  composition?: string;          // «французы, голландцы, немцы» — как в источнике
+  arms?: ArmOfService[];         // рода войск в составе
+  strength: StrengthFigure[];    // каждая цифра — со своим источником; разные цифры не сводятся
+  uniformIds?: Id[];             // мундиры, которые носили в этой части
+  provenance: Provenance;
+}
+export type ArmOfService = 'infantry' | 'light-infantry' | 'grenadiers' | 'guard' | 'cavalry' | 'heavy-cavalry' | 'light-cavalry' | 'cossacks'
+  | 'artillery' | 'horse-artillery' | 'engineers' | 'militia' | 'staff';
+/** Род войск стороны: что он делал на поле и как воевал — по источнику. */
+export interface ArmRecord {
+  id: Id;
+  side: FactionId;
+  arm: ArmOfService;
+  name: string;                  // «Егеря», «Кирасиры»
+  nameOriginal?: string;
+  role: string;                  // до 600 знаков
+  numbers?: string;              // численность словами источника
+  provenance: Provenance;
+}
+/** Численность на дату: люди и орудия, как их называет один источник. */
+export interface StrengthFigure {
+  date?: IsoDate;
+  men?: number; guns?: number;
+  what: string;                  // «к началу кампании», «к Бородину», «по донесению Кутузова»
+  provenance: Provenance;
+}
+
+/** Оружие или орудие: что это, кто им воевал и его характеристики — каждая со своим источником. */
+export interface EquipmentItem {
+  id: Id;
+  sides: FactionId[];
+  kind: 'musket' | 'rifle' | 'carbine' | 'pistol' | 'sabre' | 'sword' | 'lance' | 'bayonet' | 'cannon' | 'unicorn' | 'howitzer' | 'mortar';
+  name: string;                  // «½-пудовый единорог образца 1805 года»
+  nameOriginal?: string;
+  system?: string;               // «система 1805 года (аракчеевская)»
+  year?: string;
+  description: string;           // до 500 знаков
+  usedBy?: string;
+  specs: EquipmentSpec[];
+  museumObject?: { museum: string; title: string; inventory?: string; url?: string };
+  /** Чертёж — схема по размерам, не изображение предмета. */
+  drawing?: { barrelCalibres?: number; calibreMm?: number; lengthMm?: number; bladeMm?: number; curve?: number };
+  provenance: Provenance;
+}
+export interface EquipmentSpec { what: string; value: string; unit?: string; provenance: Provenance }
+
+/** Мундир: как выглядели солдат или офицер такой-то части, по частям — для рисунка и для сравнения. */
+export interface UniformPlate {
+  id: Id;
+  side: FactionId;
+  army: string;                  // «Русская армия», «Великая армия: Франция», «Великая армия: Польша»
+  arm: ArmOfService;
+  rank: string;                  // «рядовой», «офицер», «маршал»
+  name: string;                  // «Рядовой мушкетёрского полка»
+  year: string;
+  parts: UniformPart[];          // описание по частям, словами источника
+  /** Цвета и покрой для рисунка: реконструкция по описанию, не изображение подлинника. */
+  drawing: UniformDrawing;
+  provenance: Provenance;
+}
+export type UniformPartName = 'coat' | 'collar' | 'cuffs' | 'lapels' | 'turnbacks' | 'piping' | 'shoulder-straps' | 'epaulettes' | 'buttons'
+  | 'waistcoat' | 'trousers' | 'headgear' | 'plume' | 'cords' | 'plate' | 'belts' | 'cartridge-box' | 'footwear' | 'rank-marks' | 'armour' | 'other';
+export interface UniformPart { part: UniformPartName; text: string; provenance: Provenance }
+/** Цвет части — #rrggbb по словам источника; 'unknown' — источник цвета не называет, часть рисуется нераскрашенной (штриховкой).
+    Двухцветный султан или эполеты — «#rrggbb/#rrggbb». */
+export interface UniformDrawing {
+  basis: 'reconstruction';
+  body: 'coatee' | 'lapelled-coat' | 'kolet' | 'dolman' | 'kaftan' | 'surtout';
+  headgear: 'shako' | 'kiver' | 'bicorne' | 'bearskin' | 'helmet-crest' | 'czapka' | 'busby' | 'colpack' | 'cossack-cap' | 'forage-cap' | 'militia-cap' | 'none';
+  coat: string; facing: string; collar?: string; cuffs?: string; lapels?: string; piping?: string;
+  trousers: string; metal: 'gold' | 'silver'; headgearColour?: string; plume?: string; belts?: string;
+  armour?: 'cuirass-steel' | 'cuirass-brass' | 'cuirass-black';
+  weapon?: 'musket' | 'rifle' | 'sabre' | 'lance' | 'sword' | 'rammer' | 'none';
+  epaulettes?: boolean; epaulettesColour?: string; frogging?: string; pelisse?: string;
+}
+
+/** Сражение крупным планом: поле, его части по часам, ставки, фазы, силы и потери — каждое со своим источником. */
+export interface TacticalBattle {
+  id: Id;
+  name: string;
+  chapterId: Id;
+  date: HistoricalDate;
+  centre: GeoCoordinate;
+  extentKm: number;              // сторона квадрата поля на карте
+  features: FieldFeature[];
+  phases: BattlePhase[];
+  units: BattleUnit[];
+  hq: BattleHq[];
+  strengths: (StrengthFigure & { side: FactionId })[];
+  losses: (StrengthFigure & { side: FactionId })[];
+  /** Как поставлены части: «по описаниям в источниках; схема, не съёмка». */
+  method: string;
+  provenance: Provenance[];
+}
+export interface FieldFeature {
+  id: Id;
+  kind: 'village' | 'river' | 'stream' | 'road' | 'wood' | 'height' | 'redoubt' | 'fleche' | 'battery' | 'bridge' | 'ravine' | 'town';
+  name: string;
+  point?: GeoCoordinate;
+  line?: GeoCoordinate[];
+  placed: string;                // как получены координаты: «справочник», «по описанию: …»
+  provenance: Provenance;
+}
+/** `time` places a moment on the battle's clock; `timeLabel`, when given, is how the source says it («рано утром», «около 7 ч»). */
+export interface BattlePhase { time: ClockTime; timeLabel?: string; date?: IsoDate; title: string; text: string; provenance: Provenance }
+export interface BattleUnit {
+  id: Id;
+  side: FactionId;
+  name: string;
+  unitId?: Id;                   // соединение из `forces`, если оно там есть
+  level: 'army' | 'corps' | 'division' | 'brigade' | 'regiment' | 'detachment' | 'battery';
+  arm: ArmOfService;
+  commander?: string; commanderId?: Id;
+  positions: { time: ClockTime; timeLabel?: string; date?: IsoDate; coord: GeoCoordinate; state: 'deployed' | 'attacking' | 'defending' | 'reserve' | 'withdrawing'; placed: string; provenance: Provenance }[];
+  note?: string;
+}
+export interface BattleHq { personId?: Id; who: string; time: ClockTime; timeLabel?: string; date?: IsoDate; coord: GeoCoordinate; place: string; placed: string; provenance: Provenance }
+
+/** Событие хроники эпохи: бой, приказ, шаг дипломатии — с датой, местом, участниками и источником. */
+export interface ChronicleEvent {
+  id: Id;
+  date: HistoricalDate;
+  place?: PlaceRef;
+  kind: 'battle' | 'combat' | 'siege' | 'movement' | 'decision' | 'diplomacy' | 'people' | 'culture';
+  title: string;                 // до 90 знаков
+  text: string;                  // до 400 знаков
+  sides?: { side: FactionId; commanders?: string[]; forces?: StrengthFigure[]; losses?: StrengthFigure[] }[];
+  personIds?: Id[]; unitIds?: Id[]; battleId?: Id;
+  provenance: Provenance;
+}
+
 export interface SynchronyCartridge {
-  schemaVersion: '2.0';          // меняется только вместе с миграцией картриджей
+  schemaVersion: '2.0' | '2.1';  // меняется только вместе с миграцией картриджей; 2.1 добавляет глубину эпохи, ничего не отнимая
   eraId: string;
   title: string;
   curriculumStandard: string;    // «ФГОС ООО / СОО, Историко-культурный стандарт РФ»
@@ -612,6 +795,14 @@ export interface SynchronyCartridge {
   methodNotes?: string[];        // + как читать карту: строки для панели источников
   quizLabels?: QuizLabels;
   curators?: CuratorAttribution[];
+  /* 2.1 — глубина эпохи */
+  people?: Person[];
+  forces?: ForceUnit[];
+  arms?: ArmRecord[];
+  equipment?: EquipmentItem[];
+  uniforms?: UniformPlate[];
+  battles?: TacticalBattle[];
+  chronicle?: ChronicleEvent[];
 }
 
 /** Прежнее имя типа: пакет эпохи. */

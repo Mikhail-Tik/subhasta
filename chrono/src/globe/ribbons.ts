@@ -30,8 +30,10 @@ export class Ribbons {
   private readonly lines: Line[] = [];
   private readonly tmp = new THREE.Color();
 
+  private readonly columns: boolean;
   constructor(ix: EraIndex) {
     for (const track of ix.tracks) this.lines.push(this.build(track, ix.tracks));
+    this.columns = ix.tracks.some((k) => k.operational);
   }
 
   private build(track: Track, all: Track[]): Line {
@@ -102,10 +104,17 @@ export class Ribbons {
       width from far and from near; the proportion between ribbons is never touched. */
   update(frame: Frame, distanceKm: number): void {
     const scale = clamp(distanceKm / 1500, 0.12, 1.4);
+    /* near the ground the columns of single units come up and the whole army's ribbon steps back behind them */
+    const near = clamp((1800 - distanceKm) / 900);
     this.lines.forEach((line, i) => {
       const progress = frame.lines[i]?.progress ?? -1;
-      const on = progress >= 0;
-      line.body.visible = line.glow.visible = on;
+      /* a single unit's column is drawn only while it is on its road: once it has arrived it gives the picture back */
+      const op = line.track.operational, done = progress >= 0.9995 && !line.terminal;
+      const fade = op ? (done ? 0 : near) : this.columns ? 1 - 0.6 * near : 1;
+      const on = progress >= 0 && fade > 0.02;
+      line.body.visible = on;
+      /* a column is a thin line: it needs no glow of its own (and the frame keeps its budget of draw calls) */
+      line.glow.visible = on && !op;
       /* a plain line ends in an arrowhead; a ribbon that carries a count ends in its own bright front and needs none */
       const live = on && (progress < 0.9995 || line.terminal);
       line.head.visible = live && !line.track.strength && progress * line.track.lengthKm > 10;
@@ -120,8 +129,8 @@ export class Ribbons {
       line.glow.material.uniforms.uPad!.value = 16 * KM * scale;
       /* a line that has handed its body on to the next one steps back: the eye goes to what is moving now */
       const past = progress >= 0.9995 && !line.terminal;
-      line.body.material.uniforms.uOpacity!.value = past ? 0.5 : 0.95;
-      line.glow.material.uniforms.uOpacity!.value = past ? 0.05 : 0.14;
+      line.body.material.uniforms.uOpacity!.value = (past ? 0.5 : 0.95) * fade;
+      line.glow.material.uniforms.uOpacity!.value = (past ? 0.05 : 0.14) * fade;
       if (line.head.visible) this.placeHead(line, progress, scale, color);
       if (line.ember?.visible) this.placeEmber(line, progress, scale, color);
     });

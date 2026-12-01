@@ -26,6 +26,8 @@ export const TRUSTED_HOSTS: readonly string[] = [
   'publication.pravo.gov.ru',   // официальное опубликование правовых актов
   /* academies, encyclopaedias, academic editions */
   'bigenc.ru',                  // Большая российская энциклопедия
+  'vle.lt',                     // Visuotinė lietuvių enciklopedija: государственная энциклопедия Литвы
+  'dlib.si',                    // Digitalna knjižnica Slovenije (Национальная и университетская библиотека Словении): факсимиле
   'feb-web.ru',                 // ФЭБ «Русская литература и фольклор» (ИМЛИ РАН)
   'rvb.ru',                     // Русская виртуальная библиотека: академические издания
   'pushkinskijdom.ru',          // Пушкинский Дом (ИРЛИ РАН)
@@ -43,6 +45,10 @@ export const TRUSTED_HOSTS: readonly string[] = [
   'hathitrust.org',             // факсимиле изданий
   'books.google.com', 'books.google.ru',   // факсимиле изданий
   'booksite.ru',                // Вологодская областная универсальная научная библиотека: электронные копии изданий
+  'publications.hse.ru',        // НИУ «Высшая школа экономики»: публикации сотрудников
+  'herzen.spb.ru',              // РГПУ им. А. И. Герцена: научные журналы университета
+  'cheminsdememoire.gouv.fr',   // Министерство вооружённых сил Франции: «Пути памяти»
+  'artsandculture.google.com',  // записи музеев, опубликованные самими музеями (Musée de l'Armée и др.)
   'imwerden.de',                // библиотека ImWerden (Мюнхен): постраничные копии изданий
   'napoleon.org',               // Fondation Napoléon (Париж): документы эпохи
   'institutcoppet.org',         // Institut Coppet (Париж): электронные издания классических текстов
@@ -55,9 +61,13 @@ export const TRUSTED_HOSTS: readonly string[] = [
   'goskatalog.ru',              // Государственный каталог Музейного фонда
   '1812panorama.ru',            // Музей-панорама «Бородинская битва»
   'borodino.ru',                // Бородинский военно-исторический музей-заповедник
-  'kreml.ru',                   // Музеи Московского Кремля
+  'kreml.ru',                   // Музеи Московского Кремля; collectiononline.kreml.ru — их собрание онлайн
+  'musee-armee.fr',             // Musée de l'Armée (Париж): карточки предметов собрания
+  'vladmuseum.ru',              // Владимиро-Суздальский музей-заповедник: каталоги собрания
+  'alabin.ru',                  // Самарский областной историко-краеведческий музей им. П. В. Алабина: издания музея
   /* maps and data named as such */
   'naturalearthdata.com', 'github.com', 'raw.githubusercontent.com', 'cran.r-project.org',
+  'geonames.nga.mil',           // GEOnet Names Server, National Geospatial-Intelligence Agency (США): государственный газетир
 ];
 
 const hostOf = (url: string): string => { try { return new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; } };

@@ -65,7 +65,7 @@ const node = z.strictObject({
   kind: z.enum(['official', 'witness', 'reflection', 'context']),
   form: z.enum(['order', 'report', 'letter', 'diary', 'memoir', 'bulletin', 'manifesto', 'broadsheet', 'newspaper', 'record', 'poem', 'fable', 'song', 'prose', 'print', 'painting', 'drawing', 'portrait', 'object', 'medal', 'building']),
   headline: z.string().min(1).max(70), context: z.string().min(1).max(260), excerpt: excerpt.optional(), provenance,
-  place: placeRef.optional(), artworkId: id.optional(), later: z.boolean().optional(),
+  place: placeRef.optional(), artworkId: id.optional(), later: z.boolean().optional(), people: z.array(id).optional(),
 });
 
 /* lines on the map */
@@ -74,6 +74,7 @@ const trajectoryBase = { id, label: text, path: z.array(routePoint).min(2), prog
 const army = z.strictObject({
   ...trajectoryBase, faction: id, style: z.enum(['solid-advance', 'flank-maneuver', 'retreat-dashed', 'partisan-raid', 'supply-train']),
   commander: text.optional(), strength: z.array(z.strictObject({ along: unit, men: z.number().min(0), provenance })).optional(),
+  scale: z.enum(['strategic', 'operational']).optional(), unitId: id.optional(),
 });
 const culture = z.strictObject({
   ...trajectoryBase, subject: z.enum(['person', 'character', 'expedition', 'movement', 'object']),
@@ -145,8 +146,70 @@ const chapter = z.strictObject({
 });
 const quizType = z.enum(['geo-sniper', 'commander-choice', 'archive-detective', 'blitz-duel', 'artwork-detail']);
 
+/* 2.1 — the depth of the epoch */
+const arm = z.enum(['infantry', 'light-infantry', 'grenadiers', 'guard', 'cavalry', 'heavy-cavalry', 'light-cavalry', 'cossacks', 'artillery', 'horse-artillery', 'engineers', 'militia', 'staff']);
+const figure = z.strictObject({ date: isoDate.optional(), men: z.number().int().min(0).optional(), guns: z.number().int().min(0).optional(), what: text, provenance });
+const person = z.strictObject({
+  id, name: text, short: text, nameOriginal: text.optional(), side: id, born: text.optional(), died: text.optional(), rank: text.optional(),
+  role: z.string().min(1).max(450), roleProvenance: provenance,
+  posts: z.array(z.strictObject({ from: isoDate.optional(), to: isoDate.optional(), post: text, unitId: id.optional(), provenance })).optional(),
+  stops: z.array(z.strictObject({ from: isoDate, to: isoDate.optional(), place: placeRef, what: z.string().min(1).max(120), provenance })).optional(),
+  portrait: z.strictObject({ maker: text, title: text, date: text.optional(), collection: text, inventory: text.optional(), url: https.optional(), provenance }).optional(),
+  provenance: z.array(provenance).min(1),
+});
+const force = z.strictObject({
+  id, side: id, name: text, nameOriginal: text.optional(),
+  level: z.enum(['army', 'corps', 'cavalry-corps', 'division', 'brigade', 'regiment', 'guard', 'detachment', 'militia']), parentId: id.optional(),
+  commanders: z.array(z.strictObject({ personId: id.optional(), name: text, from: isoDate.optional(), to: isoDate.optional(), provenance })),
+  composition: text.optional(), arms: z.array(arm).optional(), strength: z.array(figure), uniformIds: z.array(id).optional(), provenance,
+});
+const armRecord = z.strictObject({ id, side: id, arm, name: text, nameOriginal: text.optional(), role: z.string().min(1).max(600), numbers: text.optional(), provenance });
+const equipment = z.strictObject({
+  id, sides: z.array(id).min(1),
+  kind: z.enum(['musket', 'rifle', 'carbine', 'pistol', 'sabre', 'sword', 'lance', 'bayonet', 'cannon', 'unicorn', 'howitzer', 'mortar']),
+  name: text, nameOriginal: text.optional(), system: text.optional(), year: text.optional(), description: z.string().min(1).max(500), usedBy: text.optional(),
+  specs: z.array(z.strictObject({ what: text, value: text, unit: text.optional(), provenance })),
+  museumObject: z.strictObject({ museum: text, title: text, inventory: text.optional(), url: https.optional() }).optional(),
+  drawing: z.strictObject({ barrelCalibres: z.number().positive().optional(), calibreMm: z.number().positive().optional(), lengthMm: z.number().positive().optional(), bladeMm: z.number().positive().optional(), curve: z.number().min(0).max(1).optional() }).optional(),
+  provenance,
+});
+const colour = z.string().regex(/^(#[0-9a-f]{6}(\/#[0-9a-f]{6})?|unknown)$/, 'цвет рисунка: #rrggbb, «#rrggbb/#rrggbb» или unknown');
+const uniform = z.strictObject({
+  id, side: id, army: text, arm, rank: text, name: text, year: text,
+  parts: z.array(z.strictObject({ part: z.enum(['coat', 'collar', 'cuffs', 'lapels', 'turnbacks', 'piping', 'shoulder-straps', 'epaulettes', 'buttons', 'waistcoat', 'trousers', 'headgear', 'plume', 'cords', 'plate', 'belts', 'cartridge-box', 'footwear', 'rank-marks', 'armour', 'other']), text, provenance })).min(1),
+  drawing: z.strictObject({
+    basis: z.literal('reconstruction'), body: z.enum(['coatee', 'lapelled-coat', 'kolet', 'dolman', 'kaftan', 'surtout']),
+    headgear: z.enum(['shako', 'kiver', 'bicorne', 'bearskin', 'helmet-crest', 'czapka', 'busby', 'colpack', 'cossack-cap', 'forage-cap', 'militia-cap', 'none']),
+    coat: colour, facing: colour, collar: colour.optional(), cuffs: colour.optional(), lapels: colour.optional(), piping: colour.optional(),
+    trousers: colour, metal: z.enum(['gold', 'silver']), headgearColour: colour.optional(), plume: colour.optional(), belts: colour.optional(),
+    armour: z.enum(['cuirass-steel', 'cuirass-brass', 'cuirass-black']).optional(), weapon: z.enum(['musket', 'rifle', 'sabre', 'lance', 'sword', 'rammer', 'none']).optional(),
+    epaulettes: z.boolean().optional(), epaulettesColour: colour.optional(), frogging: colour.optional(), pelisse: colour.optional(),
+  }),
+  provenance,
+});
+const fieldKind = z.enum(['village', 'river', 'stream', 'road', 'wood', 'height', 'redoubt', 'fleche', 'battery', 'bridge', 'ravine', 'town']);
+const sideFigure = figure.extend({ side: id });
+const battle = z.strictObject({
+  id, name: text, chapterId: id, date: hdate, centre: geo, extentKm: z.number().min(1).max(80),
+  features: z.array(z.strictObject({ id, kind: fieldKind, name: text, point: geo.optional(), line: z.array(geo).min(2).optional(), placed: text, provenance })),
+  phases: z.array(z.strictObject({ time: clock, timeLabel: text.optional(), date: isoDate.optional(), title: z.string().min(1).max(90), text: z.string().min(1).max(320), provenance })),
+  units: z.array(z.strictObject({
+    id, side: id, name: text, unitId: id.optional(), level: z.enum(['army', 'corps', 'division', 'brigade', 'regiment', 'detachment', 'battery']), arm,
+    commander: text.optional(), commanderId: id.optional(), note: text.optional(),
+    positions: z.array(z.strictObject({ time: clock, timeLabel: text.optional(), date: isoDate.optional(), coord: geo, state: z.enum(['deployed', 'attacking', 'defending', 'reserve', 'withdrawing']), placed: text, provenance })).min(1),
+  })),
+  hq: z.array(z.strictObject({ personId: id.optional(), who: text, time: clock, timeLabel: text.optional(), date: isoDate.optional(), coord: geo, place: text, placed: text, provenance })),
+  strengths: z.array(sideFigure), losses: z.array(sideFigure), method: text, provenance: z.array(provenance).min(1),
+});
+const chronicle = z.strictObject({
+  id, date: hdate, place: placeRef.optional(), kind: z.enum(['battle', 'combat', 'siege', 'movement', 'decision', 'diplomacy', 'people', 'culture']),
+  title: z.string().min(1).max(90), text: z.string().min(1).max(400),
+  sides: z.array(z.strictObject({ side: id, commanders: z.array(text).optional(), forces: z.array(figure).optional(), losses: z.array(figure).optional() })).optional(),
+  personIds: z.array(id).optional(), unitIds: z.array(id).optional(), battleId: id.optional(), provenance,
+});
+
 export const eraSchema = z.strictObject({
-  schemaVersion: z.literal('2.0'), eraId: id, title: text, curriculumStandard: text,
+  schemaVersion: z.enum(['2.0', '2.1']), eraId: id, title: text, curriculumStandard: text,
   globalTimelineRange: z.strictObject({ startDate: isoDate, endDate: isoDate }),
   locale: z.literal('ru'), calendar: z.enum(['julian-gregorian', 'gregorian']),
   chapters: z.array(chapter).min(1), regions: z.array(region), synchrony: z.array(node), artworks: z.array(artwork),
@@ -160,6 +223,8 @@ export const eraSchema = z.strictObject({
     role: z.enum(['museum', 'gallery', 'foundation', 'archive', 'library', 'university', 'patron']), name: text, line: text.optional(), city: text.optional(),
     url: https.optional(), logo: z.strictObject({ src: text, alt: text, permission: text }).optional(), agreementRef: text.optional(),
   })).optional(),
+  people: z.array(person).optional(), forces: z.array(force).optional(), arms: z.array(armRecord).optional(), equipment: z.array(equipment).optional(),
+  uniforms: z.array(uniform).optional(), battles: z.array(battle).optional(), chronicle: z.array(chronicle).optional(),
 });
 
 /* the mirror must not drift from the types: what the check lets through is a cartridge the engine's types accept */
@@ -350,6 +415,81 @@ export function checkEra(input: unknown, opts: { release?: boolean } = {}): Verd
     if (!near && !n.later) warnings.push(`${at}: дата ${n.date.start} далека от главы «${n.chapterId}» — если текст написан позже, поставьте later: true`);
     if (!near && n.later && isoToJdn(a) < w.from) warnings.push(`${at}: дата ${n.date.start} раньше главы «${n.chapterId}»`);
   }
+
+  /* 2.1 — the depth of the epoch: every record cites, every reference resolves, every date and place is a real one */
+  const uniq = (what: string, ids: readonly string[]): void => { if (new Set(ids).size !== ids.length) err(`${what}: повторяется идентификатор`); };
+  const people = new Map((pkg.people ?? []).map((x) => [x.id, x]));
+  const forces = new Map((pkg.forces ?? []).map((x) => [x.id, x]));
+  const kit = new Map((pkg.equipment ?? []).map((x) => [x.id, x]));
+  const plates = new Map((pkg.uniforms ?? []).map((x) => [x.id, x]));
+  const battles = new Map((pkg.battles ?? []).map((x) => [x.id, x]));
+  uniq('people', (pkg.people ?? []).map((x) => x.id));
+  uniq('forces', (pkg.forces ?? []).map((x) => x.id)); uniq('equipment', (pkg.equipment ?? []).map((x) => x.id));
+  uniq('uniforms', (pkg.uniforms ?? []).map((x) => x.id)); uniq('battles', (pkg.battles ?? []).map((x) => x.id)); uniq('chronicle', (pkg.chronicle ?? []).map((x) => x.id));
+  const sideOk = (where: string, side: string, civil = false): void => { if (!factions.has(side) && !(civil && side === 'civil')) err(`${where}: нет стороны «${side}»`); };
+  const span2 = (where: string, from?: string, to?: string): void => { if (from && to && isoToJdn(to) < isoToJdn(from)) err(`${where}: конец раньше начала`); };
+  for (const x of pkg.people ?? []) {
+    const at = `человек «${x.id}»`;
+    sideOk(at, x.side, true);
+    cite(at, [...x.provenance, x.roleProvenance, ...(x.posts ?? []).map((q) => q.provenance), ...(x.stops ?? []).map((q) => q.provenance), ...(x.portrait ? [x.portrait.provenance] : [])]);
+    for (const q of x.posts ?? []) { span2(`${at}, должность`, q.from, q.to); if (q.unitId && !forces.has(q.unitId)) err(`${at}: нет соединения «${q.unitId}»`); }
+    (x.stops ?? []).forEach((q, i, all) => {
+      span2(`${at}, остановка ${i + 1}`, q.from, q.to);
+      if (i && isoToJdn(q.from) < isoToJdn(all[i - 1]!.from)) err(`${at}: остановки маршрута идут не по датам (${q.from})`);
+    });
+    if (x.portrait?.url && judgeHost(x.portrait.url) === 'banned') err(`${at}: портрет со запрещённого адреса`);
+  }
+  for (const x of pkg.forces ?? []) {
+    const at = `соединение «${x.id}»`;
+    sideOk(at, x.side);
+    cite(at, [x.provenance, ...x.commanders.map((c) => c.provenance), ...x.strength.map((f) => f.provenance)]);
+    if (x.parentId && !forces.has(x.parentId)) err(`${at}: нет старшего соединения «${x.parentId}»`);
+    for (const c of x.commanders) { if (c.personId && !people.has(c.personId)) err(`${at}: нет человека «${c.personId}»`); span2(`${at}, командир`, c.from, c.to); }
+    for (const u of x.uniformIds ?? []) if (!plates.has(u)) err(`${at}: нет мундира «${u}»`);
+  }
+  uniq('arms', (pkg.arms ?? []).map((x) => x.id));
+  for (const x of pkg.arms ?? []) { sideOk(`род войск «${x.id}»`, x.side); cite(`род войск «${x.id}»`, [x.provenance]); }
+  for (const x of pkg.equipment ?? []) {
+    const at = `оружие «${x.id}»`;
+    for (const sd of x.sides) sideOk(at, sd);
+    cite(at, [x.provenance, ...x.specs.map((q) => q.provenance)]);
+    if (x.museumObject?.url && judgeHost(x.museumObject.url) === 'banned') err(`${at}: предмет музея со запрещённого адреса`);
+  }
+  for (const x of pkg.uniforms ?? []) {
+    const at = `мундир «${x.id}»`;
+    sideOk(at, x.side);
+    cite(at, [x.provenance, ...x.parts.map((q) => q.provenance)]);
+  }
+  for (const x of pkg.battles ?? []) {
+    const at = `сражение «${x.id}»`;
+    if (!chapterIds.has(x.chapterId)) err(`${at}: нет главы «${x.chapterId}»`);
+    cite(at, [...x.provenance, ...x.features.map((f) => f.provenance), ...x.phases.map((f) => f.provenance), ...x.hq.map((f) => f.provenance),
+      ...x.units.flatMap((u) => u.positions.map((q) => q.provenance)), ...x.strengths.map((f) => f.provenance), ...x.losses.map((f) => f.provenance)]);
+    uniq(`${at}, части`, x.units.map((u) => u.id)); uniq(`${at}, поле`, x.features.map((f) => f.id));
+    for (const f of x.features) if (!f.point && !f.line) err(`${at}: у «${f.id}» нет ни точки, ни линии`);
+    for (const u of x.units) {
+      sideOk(`${at}, «${u.id}»`, u.side);
+      if (u.unitId && !forces.has(u.unitId)) err(`${at}: нет соединения «${u.unitId}»`);
+      if (u.commanderId && !people.has(u.commanderId)) err(`${at}: нет человека «${u.commanderId}»`);
+    }
+    for (const h of x.hq) if (h.personId && !people.has(h.personId)) err(`${at}: нет человека «${h.personId}»`);
+    for (const f of [...x.strengths, ...x.losses]) sideOk(at, f.side);
+    /* the field is a square of extentKm around the centre: a unit far outside it was placed by mistake */
+    const far = (c: { lat: number; lng: number }): boolean => Math.abs(c.lat - x.centre.lat) * 111 > x.extentKm || Math.abs(c.lng - x.centre.lng) * 111 * Math.cos(x.centre.lat * Math.PI / 180) > x.extentKm;
+    for (const u of x.units) for (const q of u.positions) if (far(q.coord)) warnings.push(`${at}: часть «${u.id}» в ${q.time} стоит за краем поля`);
+  }
+  for (const x of pkg.chronicle ?? []) {
+    const at = `событие «${x.id}»`;
+    cite(at, [x.provenance, ...(x.sides ?? []).flatMap((q) => [...(q.forces ?? []), ...(q.losses ?? [])].map((f) => f.provenance))]);
+    for (const q of x.sides ?? []) sideOk(at, q.side);
+    for (const pid of x.personIds ?? []) if (!people.has(pid)) err(`${at}: нет человека «${pid}»`);
+    for (const uid of x.unitIds ?? []) if (!forces.has(uid)) err(`${at}: нет соединения «${uid}»`);
+    if (x.battleId && !battles.has(x.battleId)) err(`${at}: нет сражения «${x.battleId}»`);
+    span2(at, x.date.start, x.date.end);
+  }
+  for (const n of pkg.synchrony) for (const pid of n.people ?? []) if (!people.has(pid)) err(`узел «${n.id}»: нет человека «${pid}»`);
+  for (const v of [...(pkg.vectors ?? []), ...chapters.flatMap((c) => c.vectors)]) if ('unitId' in v && v.unitId && !forces.has(v.unitId)) err(`линия «${v.id}»: нет соединения «${v.unitId}»`);
+  void kit;
 
   /* the rule of three: an active region has a document, a witness and a reflection in every chapter it is active in */
   const coverage: Coverage[] = [];

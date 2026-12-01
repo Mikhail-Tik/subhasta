@@ -1,0 +1,1782 @@
+[
+ {
+  "id": "kobrin",
+  "date": {
+   "start": "1812-07-27",
+   "precision": "day"
+  },
+  "kind": "combat",
+  "title": "Кобринский бой",
+  "text": "«окружена и разгромлена саксонская бригада генерала Кленгеля»; в русском лагере бой расценён как полная победа (С. В. Потрашков).",
+  "provenance": {
+   "sourceId": "s-v-potrashkov-gosudarstvenn-9ca2f4",
+   "citationDetail": "с. 7–8; сноска 37, с. 16",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Кобрин (ныне Брестская обл., Беларусь)",
+   "coord": {
+    "lat": 52.2138,
+    "lng": 24.3564
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "А. П. Тормасов (3-я Резервная обсервационная армия)"
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "генерал Кленгель (саксонская бригада 7-го корпуса)"
+    ],
+    "forces": [
+     {
+      "men": 5000,
+      "what": "«5-тысячный отряд» генерала Кленгеля",
+      "provenance": {
+       "sourceId": "v-v-adadurov-gosudarstvennyi-9202dd",
+       "citationDetail": "сноска 5",
+       "certainty": "S"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gorodechna",
+  "date": {
+   "start": "1812-08-12",
+   "precision": "day"
+  },
+  "kind": "battle",
+  "title": "Сражение при Городечне (Подубне)",
+  "text": "По С. В. Потрашкову: Тормасов, «вдвое слабее противника», бился с 9 до 22 часов и ночью отошёл к Кобрину из-за угрозы обхода (пересказ). По В. В. Ададурову: 12 августа «саксонцы нанесли поражение русским под Подубней»; 13 августа австрийская артиллерия ударила по русскому бивуаку у Городечны.",
+  "provenance": {
+   "sourceId": "s-v-potrashkov-gosudarstvenn-9ca2f4",
+   "citationDetail": "с. 9–11",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Городечно (ныне Кобринский р-н Брестской обл., Беларусь)",
+   "coord": {
+    "lat": 52.37,
+    "lng": 24.5
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "А. П. Тормасов"
+    ],
+    "forces": [
+     {
+      "men": 18000,
+      "what": "главные силы армии; ещё «примерно 13 тыс.» разосланы",
+      "provenance": {
+       "sourceId": "s-v-potrashkov-gosudarstvenn-9ca2f4",
+       "citationDetail": "с. 9: «главные силы армии, численностью 18 тыс.»",
+       "certainty": "V"
+      }
+     }
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "Ж.-Л. Ренье (7-й саксонский корпус)",
+     "К. Ф. цу Шварценберг (австрийский корпус)"
+    ],
+    "losses": [
+     {
+      "men": 230,
+      "what": "взято русскими в плен: «230 человек в плен с 4 офицерами»",
+      "provenance": {
+       "sourceId": "s-v-potrashkov-gosudarstvenn-9ca2f4",
+       "citationDetail": "с. 10",
+       "certainty": "V"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mir",
+  "date": {
+   "start": "1812-07-08",
+   "precision": "day",
+   "end": "1812-07-10"
+  },
+  "kind": "combat",
+  "title": "Бои у Кореличей и Мира",
+  "text": "Казаки Платова устроили засаду передовым польским уланам Жерома (Fondation Napoléon: «Platov's cossacks ambushed Jerome's advanced Polish lancers on 8, 9 and 10 July»).",
+  "provenance": {
+   "sourceId": "fondation-napol-on-napoleon-addd33",
+   "citationDetail": "записи 8–10 июля",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Мир (ныне Гродненская обл., Беларусь)",
+   "coord": {
+    "lat": 53.4537,
+    "lng": 26.4729
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "М. И. Платов (казаки)"
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "передовые польские уланы правого крыла Жерома"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "saltanovka",
+  "date": {
+   "start": "1812-07-23",
+   "precision": "day"
+  },
+  "kind": "combat",
+  "title": "Бой у Салтановки (Могилёв)",
+  "text": "Корпус Раевского сдерживал Даву достаточно долго, чтобы армия Багратиона двинулась к Смоленску (Fondation Napoléon, пересказ).",
+  "provenance": {
+   "sourceId": "fondation-napol-on-napoleon-addd33",
+   "citationDetail": "запись «Battle of Saltanovka (23 July)»",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Салтановка (ныне Быховский р-н Могилёвской обл., Беларусь)",
+   "coord": {
+    "lat": 53.79,
+    "lng": 30.3
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "Н. Н. Раевский (7-й пехотный корпус)"
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "Л. Н. Даву (1-й корпус)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ostrovno",
+  "date": {
+   "start": "1812-07-25",
+   "precision": "day",
+   "end": "1812-07-27"
+  },
+  "kind": "combat",
+  "title": "Бои у Островно",
+  "text": "Остерман-Толстой сражался с Мюратом у Островно, затем Коновницын задержал французов ещё на день; 27 июля Барклай оставил Витебск (Fondation Napoléon, пересказ).",
+  "provenance": {
+   "sourceId": "fondation-napol-on-napoleon-addd33",
+   "citationDetail": "записи 25–27 июля: «On 25 July, Murat came across Ostermann-Tolstoy's forces»",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Островно (ныне Бешенковичский р-н Витебской обл., Беларусь)",
+   "coord": {
+    "lat": 55.15,
+    "lng": 29.8
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "А. И. Остерман-Толстой (4-й пехотный корпус)",
+     "П. П. Коновницын (на следующий день)"
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "И. Мюрат"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "smolensk",
+  "date": {
+   "start": "1812-08-16",
+   "precision": "day",
+   "end": "1812-08-18"
+  },
+  "kind": "battle",
+  "title": "Смоленское сражение",
+  "text": "«В результате Смоленского сражения был сорван замысел Наполеона» навязать генеральное сражение на невыгодных для русских условиях; в ночь на 6 (18) августа русские «были вынуждены оставить город» (Президентская библиотека). Сегюр: «победа почти бесплодная, слава кровавая» (Музей-панорама).",
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-bf14dd",
+   "citationDetail": "страница раздела «Смоленск»",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Смоленск",
+   "coord": {
+    "lat": 54.7818,
+    "lng": 32.0401
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "Н. Н. Раевский (7-й корпус)",
+     "Д. П. Неверовский (27-я пехотная дивизия)",
+     "Д. С. Дохтуров (6-й корпус, арьергард)",
+     "М. Б. Барклай де Толли"
+    ],
+    "forces": [
+     {
+      "men": 30000,
+      "what": "«Войска Дохтурова численностью около 30 тыс. человек»",
+      "provenance": {
+       "sourceId": "prezidentskaya-biblioteka-im-cb95d6",
+       "citationDetail": "страница раздела «День в истории»; даты двойные: «4 (16) августа», «в ночь на 6 (18) августа»",
+       "certainty": "S"
+      }
+     }
+    ],
+    "losses": [
+     {
+      "men": 11000,
+      "what": "«About 11,000 Russians died defending the city»",
+      "provenance": {
+       "sourceId": "fondation-napol-on-napoleon-addd33",
+       "citationDetail": "записи 15–17 августа",
+       "certainty": "S"
+      }
+     }
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "Наполеон I",
+     "И. Мюрат",
+     "М. Ней",
+     "Л. Н. Даву",
+     "Э. Груши (кавалерия)"
+    ],
+    "forces": [
+     {
+      "men": 140000,
+      "what": "«Наполеон, стянув к городу до 140 тыс. человек и 350 орудий»",
+      "provenance": {
+       "sourceId": "prezidentskaya-biblioteka-im-cb95d6",
+       "citationDetail": "страница раздела «День в истории»; даты двойные: «4 (16) августа», «в ночь на 6 (18) августа»",
+       "certainty": "S"
+      }
+     }
+    ]
+   }
+  ],
+  "battleId": "smolensk"
+ },
+ {
+  "id": "polotsk-1",
+  "date": {
+   "start": "1812-08-17",
+   "precision": "day",
+   "end": "1812-08-18"
+  },
+  "kind": "battle",
+  "title": "Первое сражение под Полоцком",
+  "text": "По хронологии Fondation Napoléon, первое сражение под Полоцком завершилось отходом Витгенштейна (пересказ).",
+  "provenance": {
+   "sourceId": "fondation-napol-on-napoleon-addd33",
+   "citationDetail": "«the First Battle of Polotsk took place between 17 and 18 August»",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Полоцк",
+   "coord": {
+    "lat": 55.4879,
+    "lng": 28.7856
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "П. Х. Витгенштейн"
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "Н. Ш. Удино",
+     "Л. Гувион Сен-Сир (баварцы)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "valutina-gora",
+  "date": {
+   "start": "1812-08-19",
+   "precision": "day"
+  },
+  "kind": "combat",
+  "title": "Бой у Валутиной Горы (Лубино)",
+  "text": "Схватки у Валутина и Гедеонова закончились без решительного итога, русские отошли (Fondation Napoléon, пересказ).",
+  "provenance": {
+   "sourceId": "fondation-napol-on-napoleon-addd33",
+   "citationDetail": "«which took place on 19 August near Valutino and Gedeonovo»",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Валутина Гора, у Лубина (ныне Смоленский р-н)",
+   "coord": {
+    "lat": 54.85,
+    "lng": 32.3
+   }
+  },
+  "sides": [
+   {
+    "side": "russia"
+   },
+   {
+    "side": "coalition"
+   }
+  ]
+ },
+ {
+  "id": "shevardino",
+  "date": {
+   "start": "1812-09-05",
+   "precision": "day"
+  },
+  "kind": "combat",
+  "title": "Шевардинский бой",
+  "text": "Бои у Шевардина и соседних деревень 5 сентября (Fondation Napoléon); дословной формулы итога не прочитано.",
+  "provenance": {
+   "sourceId": "fondation-napol-on-napoleon-addd33",
+   "citationDetail": "запись 5 сентября",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Шевардино (ныне Можайский г. о. Московской обл.)",
+   "coord": {
+    "lat": 55.5097,
+    "lng": 35.8231
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "А. И. Горчаков (по Д. Г. Целорунго)"
+    ],
+    "losses": [
+     {
+      "men": 5000,
+      "what": "«the Russians lost between 5,000 and 6,000 men»",
+      "provenance": {
+       "sourceId": "fondation-napol-on-napoleon-addd33",
+       "citationDetail": "запись 5 сентября",
+       "certainty": "S"
+      }
+     },
+     {
+      "men": 4500,
+      "what": "потери 2-й Западной армии 24 августа (5 сентября): 4396 нижних чинов (пехота 3789, артиллерия до 100, кавалерия 507), «около 4500» с офицерами",
+      "provenance": {
+       "sourceId": "d-g-tselorungo-gosudarstvenn-f98fa3",
+       "citationDetail": "с. 90",
+       "certainty": "V"
+      }
+     }
+    ]
+   },
+   {
+    "side": "coalition",
+    "losses": [
+     {
+      "men": 4000,
+      "what": "«French losses totalled about 4,000»",
+      "provenance": {
+       "sourceId": "fondation-napol-on-napoleon-addd33",
+       "citationDetail": "запись 5 сентября",
+       "certainty": "S"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "borodino",
+  "date": {
+   "start": "1812-09-07",
+   "precision": "day"
+  },
+  "kind": "battle",
+  "title": "Бородинское сражение",
+  "text": "Сражение началось 7 сентября около 6 часов и длилось около 15 часов; армия Кутузова «сумела достойно выдержать мощный натиск наполеоновских войск», «Наполеон итогами битвы был разочарован» (Музей-панорама). Формула продукта — нравственная и политическая победа русской армии (учебник; решение автора проекта).",
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-e4a89a",
+   "citationDetail": "страница раздела «Бородино»; даты по новому стилю («7 сентября около 6 часов…»)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Бородинское поле (ныне Можайский г. о. Московской обл.)",
+   "coord": {
+    "lat": 55.52,
+    "lng": 35.82
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "М. И. Кутузов"
+    ],
+    "forces": [
+     {
+      "men": 33641,
+      "what": "только 2-я Западная армия на 24 августа (5 сентября); 16 159 — на 26 августа (7 сентября), итог табл. 20",
+      "provenance": {
+       "sourceId": "d-g-tselorungo-gosudarstvenn-f98fa3",
+       "citationDetail": "табл. 20, с. 90",
+       "certainty": "V"
+      }
+     },
+     {
+      "men": 114000,
+      "what": "«около 114 тысяч человек регулярного войска при 624 артиллерийских орудиях»; кроме того «около 8 тысяч казаков и 10 тысяч ратников ополчения»",
+      "provenance": {
+       "sourceId": "muzei-panorama-borodinskaya-e4a89a",
+       "citationDetail": "страница раздела «Бородино»; даты по новому стилю («7 сентября около 6 часов…»)",
+       "certainty": "V"
+      }
+     },
+     {
+      "men": 114000,
+      "what": "«Итого около 114 тыс., чел. в строю» на 24 августа (5 сентября); по корпусам — табл. 3",
+      "provenance": {
+       "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+       "citationDetail": "с. 3; табл. 3, с. 7–8",
+       "certainty": "V"
+      }
+     },
+     {
+      "men": 127000,
+      "what": "«Koutousov dispose de 127 000 hommes et de 600 canons»",
+      "provenance": {
+       "sourceId": "paul-gani-re-fondation-napol-42b756",
+       "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+       "certainty": "S"
+      }
+     }
+    ],
+    "losses": [
+     {
+      "men": 45000,
+      "what": "«the Russians had 45,000 dead, wounded or missing»",
+      "provenance": {
+       "sourceId": "fondation-napol-on-napoleon-addd33",
+       "citationDetail": "раздел о Бородинском сражении",
+       "certainty": "S"
+      }
+     },
+     {
+      "men": 17482,
+      "what": "потери только 2-й Западной армии 24–26 августа (5–7 сентября), включая Шевардино, итог табл. 20",
+      "provenance": {
+       "sourceId": "d-g-tselorungo-gosudarstvenn-f98fa3",
+       "citationDetail": "табл. 20, с. 90",
+       "certainty": "V"
+      }
+     },
+     {
+      "men": 40000,
+      "what": "«Общие потери российской армии в сражении составили от 40 до 43 тысяч человек»; генералов «убиты и смертельно ранены 4, ранены и контужены 23»",
+      "provenance": {
+       "sourceId": "muzei-panorama-borodinskaya-e4a89a",
+       "citationDetail": "страница раздела «Бородино»; даты по новому стилю («7 сентября около 6 часов…»)",
+       "certainty": "V"
+      }
+     },
+     {
+      "men": 53000,
+      "what": "«Итого русская армия потеряла в Бородинском сражении около 53 тыс. человек» (кавалерия 8 тыс., пехота 39 тыс., артиллерия 3 тыс.)",
+      "provenance": {
+       "sourceId": "s-v-shvedov-gosudarstvennyi-35179e",
+       "citationDetail": "с. 6",
+       "certainty": "V"
+      }
+     }
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "Наполеон I"
+    ],
+    "forces": [
+     {
+      "men": 135000,
+      "what": "«около 135 тысяч солдат при 587 орудиях»",
+      "provenance": {
+       "sourceId": "muzei-panorama-borodinskaya-e4a89a",
+       "citationDetail": "страница раздела «Бородино»; даты по новому стилю («7 сентября около 6 часов…»)",
+       "certainty": "V"
+      }
+     },
+     {
+      "men": 135000,
+      "what": "«Il dispose de 135 000 hommes et de 587 pièces d'artillerie»",
+      "provenance": {
+       "sourceId": "paul-gani-re-fondation-napol-42b756",
+       "citationDetail": "текст статьи (страницы журнала в веб-версии не размечены)",
+       "certainty": "S"
+      }
+     }
+    ],
+    "losses": [
+     {
+      "men": 28000,
+      "what": "«Napoleon's losses totalled between 28,000 and 35,000»",
+      "provenance": {
+       "sourceId": "fondation-napol-on-napoleon-addd33",
+       "citationDetail": "раздел о Бородинском сражении",
+       "certainty": "S"
+      }
+     },
+     {
+      "men": 40000,
+      "what": "«Примерно столько же, около 40 тысяч, оставила на поле Бородина Великая армия»; генералов «убиты и умерли от ран 12 …, ранены один маршал и 38 генералов»",
+      "provenance": {
+       "sourceId": "muzei-panorama-borodinskaya-e4a89a",
+       "citationDetail": "страница раздела «Бородино»; даты по новому стилю («7 сентября около 6 часов…»)",
+       "certainty": "V"
+      }
+     }
+    ]
+   }
+  ],
+  "battleId": "borodino"
+ },
+ {
+  "id": "torchin",
+  "date": {
+   "start": "1812-09-21",
+   "precision": "day"
+  },
+  "kind": "combat",
+  "title": "Бой у Торчина",
+  "text": "По В. В. Ададурову, после боя австрийский корпус отходил, избегая столкновений (пересказ).",
+  "provenance": {
+   "sourceId": "v-v-adadurov-gosudarstvennyi-9202dd",
+   "citationDetail": "сноска 52",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Торчин (ныне Волынская обл., Украина)",
+   "coord": {
+    "lat": 50.766,
+    "lng": 25.003
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "казаки"
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "Цехмейстер (австрийская, саксонская и польская кавалерия)"
+    ],
+    "losses": [
+     {
+      "men": 400,
+      "what": "«около 400 человек убитыми и ранеными»",
+      "provenance": {
+       "sourceId": "v-v-adadurov-gosudarstvennyi-9202dd",
+       "citationDetail": "сноска 52",
+       "certainty": "S"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dubrovitsy",
+  "date": {
+   "start": "1812-09-25",
+   "precision": "day"
+  },
+  "kind": "combat",
+  "title": "Бой у Дубровиц",
+  "text": "Милорадович донёс: «имели порядочное дело под Дубровицами»; вечером — перестрелка кавалерии и артиллерии (В. А. Бессонов).",
+  "provenance": {
+   "sourceId": "v-a-bessonov-gosudarstvennyi-b86da3",
+   "citationDetail": "текст без печатных номеров страниц; даты по старому стилю (сноска 7: «В тексте даты приводятся по старому стилю»)",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Дубровицы (ныне г. о. Подольск)",
+   "coord": {
+    "lat": 55.44,
+    "lng": 37.49
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "М. А. Милорадович"
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "И. Мюрат (Легион Вислы)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chirikovo",
+  "date": {
+   "start": "1812-09-29",
+   "precision": "day"
+  },
+  "kind": "combat",
+  "title": "Бой при Чирикове",
+  "text": "«бой при Чирикове закончился в пользу русской армии» (В. А. Бессонов); у В. Н. Земцова (по французским документам): «Понятовский смог удержать позиции».",
+  "provenance": {
+   "sourceId": "v-a-bessonov-gosudarstvennyi-b86da3",
+   "citationDetail": "текст без печатных номеров страниц; даты по старому стилю (сноска 7: «В тексте даты приводятся по старому стилю»)",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Чириково (ныне Троицкий АО г. Москвы)",
+   "coord": {
+    "lat": 55.38,
+    "lng": 37.21
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "М. А. Милорадович (арьергард: 8-й пехотный, 1-й кавалерийский корпуса, части 7-го пехотного и 4-го кавалерийского)"
+    ],
+    "losses": [
+     {
+      "men": 804,
+      "what": "по ведомости Кикина: убиты 1 офицер и 96 нижних чинов, ранены 10 офицеров и 336 нижних чинов, без вести 361",
+      "provenance": {
+       "sourceId": "v-a-bessonov-gosudarstvennyi-b86da3",
+       "citationDetail": "текст без печатных номеров страниц; даты по старому стилю (сноска 7: «В тексте даты приводятся по старому стилю»)",
+       "certainty": "S"
+      }
+     }
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "Ю. Понятовский (5-й корпус)",
+     "И. Мюрат (2-й резервный кавалерийский корпус, Легион Вислы)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "voronovo",
+  "date": {
+   "start": "1812-10-02",
+   "precision": "day"
+  },
+  "kind": "combat",
+  "title": "Бой у Вороново",
+  "text": "Пехота и артиллерия отошли через Вороновское дефиле, Милорадович сдерживал преследование кавалерией; противник не наседал (В. А. Бессонов, пересказ).",
+  "provenance": {
+   "sourceId": "v-a-bessonov-gosudarstvennyi-b86da3",
+   "citationDetail": "текст без печатных номеров страниц; даты по старому стилю (сноска 7: «В тексте даты приводятся по старому стилю»)",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Вороново (ныне Троицкий АО г. Москвы)",
+   "coord": {
+    "lat": 55.326,
+    "lng": 37.177
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "М. А. Милорадович"
+    ],
+    "losses": [
+     {
+      "men": 21,
+      "what": "8 убитых, 9 раненых, 4 без вести (по Кикину)",
+      "provenance": {
+       "sourceId": "v-a-bessonov-gosudarstvennyi-b86da3",
+       "citationDetail": "текст без печатных номеров страниц; даты по старому стилю (сноска 7: «В тексте даты приводятся по старому стилю»)",
+       "certainty": "S"
+      }
+     }
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "И. Мюрат"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "spas-kupl",
+  "date": {
+   "start": "1812-10-03",
+   "precision": "day"
+  },
+  "kind": "combat",
+  "title": "Бой у Спас-Купли",
+  "text": "Дата 21 сентября (ст. ст.) — у В. А. Бессонова, 3 октября (н. ст.) — у В. Н. Земцова; итог в двух чтениях не прочитан.",
+  "provenance": {
+   "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+   "citationDetail": "с. 18",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Спас-Купля (ныне Калужская обл.)",
+   "coord": {
+    "lat": 55.25,
+    "lng": 37.05
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "М. А. Милорадович"
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "И. Мюрат"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vinkovo-oct4",
+  "date": {
+   "start": "1812-10-04",
+   "precision": "day"
+  },
+  "kind": "combat",
+  "title": "Бой у Винкова (на р. Чернишне)",
+  "text": "Арьергард «дал возможность главным силам закрепиться в Тарутинском лагере» (В. Н. Земцов, с. 19).",
+  "provenance": {
+   "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+   "citationDetail": "с. 18–19",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Винково (ныне Жуковский р-н Калужской обл.)",
+   "coord": {
+    "lat": 55.24,
+    "lng": 37.02
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "М. А. Милорадович"
+    ],
+    "forces": [
+     {
+      "men": 14500,
+      "what": "пехота: «не менее 14,5 тыс. пехоты и 5,8 тыс. кавалерии, не считая казаков»",
+      "provenance": {
+       "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+       "citationDetail": "с. 19–20",
+       "certainty": "V"
+      }
+     },
+     {
+      "men": 5800,
+      "what": "кавалерия (там же)",
+      "provenance": {
+       "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+       "citationDetail": "с. 19–20",
+       "certainty": "V"
+      }
+     }
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "И. Мюрат"
+    ],
+    "forces": [
+     {
+      "men": 26000,
+      "what": "«Авангард Мюрата насчитывал примерно 26 тыс. человек»",
+      "provenance": {
+       "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+       "citationDetail": "с. 19",
+       "certainty": "V"
+      }
+     }
+    ],
+    "losses": [
+     {
+      "men": 800,
+      "what": "«потери французской стороны оказались очень значительными – до 800 человек» (3–4 октября)",
+      "provenance": {
+       "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+       "citationDetail": "с. 18–19",
+       "certainty": "V"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tarutino",
+  "date": {
+   "start": "1812-10-18",
+   "precision": "day"
+  },
+  "kind": "battle",
+  "title": "Тарутинское сражение",
+  "text": "Французы были вынуждены отступить, их преследовали до Спас-Купли; главные силы Кутузов в дело не вводил (history.ru, пересказ).",
+  "provenance": {
+   "sourceId": "rossiiskoe-voenno-istoriches-ee6ec8",
+   "citationDetail": "статья портала; даты двойные: «4 (16) сентября», «21 сентября (3 октября)»",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "р. Чернишня у Винкова и Тарутина (ныне Жуковский р-н…",
+   "coord": {
+    "lat": 55.24,
+    "lng": 37.02
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "М. И. Кутузов"
+    ],
+    "losses": [
+     {
+      "men": 300,
+      "what": "убитыми: «300 убитыми и 904 ранеными»",
+      "provenance": {
+       "sourceId": "rossiiskoe-voenno-istoriches-ee6ec8",
+       "citationDetail": "статья портала; даты двойные: «4 (16) сентября», «21 сентября (3 октября)»",
+       "certainty": "S"
+      }
+     },
+     {
+      "men": 904,
+      "what": "ранеными (там же)",
+      "provenance": {
+       "sourceId": "rossiiskoe-voenno-istoriches-ee6ec8",
+       "citationDetail": "статья портала; даты двойные: «4 (16) сентября», «21 сентября (3 октября)»",
+       "certainty": "S"
+      }
+     }
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "И. Мюрат"
+    ],
+    "losses": [
+     {
+      "men": 2500,
+      "what": "«от 2500 до 4000 человек убитыми и ранеными» (по разным источникам), а также 2000 пленных, 38 орудий и весь обоз",
+      "provenance": {
+       "sourceId": "rossiiskoe-voenno-istoriches-ee6ec8",
+       "citationDetail": "статья портала; даты двойные: «4 (16) сентября», «21 сентября (3 октября)»",
+       "certainty": "S"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "polotsk-2",
+  "date": {
+   "start": "1812-10-18",
+   "precision": "day",
+   "end": "1812-10-20"
+  },
+  "kind": "battle",
+  "title": "Второе сражение под Полоцком",
+  "text": "По Fondation Napoléon, русские превосходили французов «by almost five to one»; дословной формулы итога не прочитано.",
+  "provenance": {
+   "sourceId": "fondation-napol-on-napoleon-1460af",
+   "citationDetail": "запись 18 октября",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Полоцк",
+   "coord": {
+    "lat": 55.4879,
+    "lng": 28.7856
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "П. Х. Витгенштейн"
+    ],
+    "forces": [
+     {
+      "men": 20000,
+      "what": "подкрепление Витгенштейну: «20 тысяч ополченцев»",
+      "provenance": {
+       "sourceId": "rossiiskoe-voenno-istoriches-d5cf70",
+       "citationDetail": "статья портала; даты по старому стилю с новым в скобках, напр. «16 (28 по н. ст.) июня 1812 года»",
+       "certainty": "S"
+      }
+     }
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "Л. Гувион Сен-Сир",
+     "Н. Ш. Удино"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "maloyaroslavets",
+  "date": {
+   "start": "1812-10-24",
+   "precision": "day"
+  },
+  "kind": "battle",
+  "title": "Малоярославецкое сражение",
+  "text": "«Малоярославец … остался в руках французов», но русские войска, «перекрыв все дороги на Калугу», решили свою основную задачу; 15 (27) октября Наполеон отдал приказ об отступлении (Музей-панорама). 18-часовая битва.",
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-2dbc25",
+   "citationDetail": "страница раздела «Малоярославец»; даты двойные, напр. «7 (19) октября»",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Малоярославец",
+   "coord": {
+    "lat": 55.0167,
+    "lng": 36.4667
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "Д. С. Дохтуров",
+     "М. И. Кутузов"
+    ],
+    "forces": [
+     {
+      "men": 32000,
+      "what": "«24,000 Italians against 32,000 Russians»",
+      "provenance": {
+       "sourceId": "fondation-napol-on-napoleon-1460af",
+       "citationDetail": "запись 24 октября",
+       "certainty": "S"
+      }
+     }
+    ],
+    "losses": [
+     {
+      "men": 7000,
+      "what": "«Убитых и раненых русских солдат насчитывалось до 7000 человек»",
+      "provenance": {
+       "sourceId": "muzei-panorama-borodinskaya-2dbc25",
+       "citationDetail": "страница раздела «Малоярославец»; даты двойные, напр. «7 (19) октября»",
+       "certainty": "V"
+      }
+     },
+     {
+      "men": 7000,
+      "what": "«Each side lost about 7,000 men»",
+      "provenance": {
+       "sourceId": "fondation-napol-on-napoleon-1460af",
+       "citationDetail": "запись 24 октября",
+       "certainty": "S"
+      }
+     }
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "Евгений Богарне (4-й корпус)",
+     "А. Ж. Дельзон (13-я пехотная дивизия)",
+     "Л. Н. Даву"
+    ],
+    "forces": [
+     {
+      "men": 24000,
+      "what": "«24,000 Italians»",
+      "provenance": {
+       "sourceId": "fondation-napol-on-napoleon-1460af",
+       "citationDetail": "запись 24 октября",
+       "certainty": "S"
+      }
+     }
+    ],
+    "losses": [
+     {
+      "men": 7000,
+      "what": "«…столько же потерял неприятель»",
+      "provenance": {
+       "sourceId": "muzei-panorama-borodinskaya-2dbc25",
+       "citationDetail": "страница раздела «Малоярославец»; даты двойные, напр. «7 (19) октября»",
+       "certainty": "V"
+      }
+     },
+     {
+      "men": 7000,
+      "what": "«Each side lost about 7,000 men»",
+      "provenance": {
+       "sourceId": "fondation-napol-on-napoleon-1460af",
+       "citationDetail": "запись 24 октября",
+       "certainty": "S"
+      }
+     }
+    ]
+   }
+  ],
+  "battleId": "maloyaroslavets"
+ },
+ {
+  "id": "vyazma",
+  "date": {
+   "start": "1812-11-03",
+   "precision": "day"
+  },
+  "kind": "battle",
+  "title": "Вяземское сражение",
+  "text": "«Победа русской армии в сражении под Вязьмой»: «Поражение под Вязьмой окончательно подорвало боевой дух французских войск» (Президентская библиотека).",
+  "provenance": {
+   "sourceId": "prezidentskaya-biblioteka-im-76e362",
+   "citationDetail": "страница раздела «День в истории»; дата двойная: «22 октября (3 ноября) 1812 года»",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Вязьма",
+   "coord": {
+    "lat": 55.2116,
+    "lng": 34.2958
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "М. А. Милорадович (по записи 1 ноября)",
+     "М. А. Милорадович",
+     "М. И. Платов",
+     "И. Ф. Паскевич (дивизия)",
+     "А. Н. Сеславин, А. С. Фигнер (партизанские отряды)",
+     "М. И. Кутузов (главная армия)"
+    ],
+    "losses": [
+     {
+      "men": 2000,
+      "what": "«потери русских войск не превышали 2 тыс. человек»",
+      "provenance": {
+       "sourceId": "prezidentskaya-biblioteka-im-76e362",
+       "citationDetail": "страница раздела «День в истории»; дата двойная: «22 октября (3 ноября) 1812 года»",
+       "certainty": "S"
+      }
+     }
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "Л. Н. Даву",
+     "Евгений Богарне",
+     "М. Ней",
+     "Ю. Понятовский"
+    ],
+    "forces": [
+     {
+      "men": 37500,
+      "what": "«общей численностью около 37,5 тыс. человек»",
+      "provenance": {
+       "sourceId": "prezidentskaya-biblioteka-im-76e362",
+       "citationDetail": "страница раздела «День в истории»; дата двойная: «22 октября (3 ноября) 1812 года»",
+       "certainty": "S"
+      }
+     }
+    ],
+    "losses": [
+     {
+      "men": 8000,
+      "what": "«французская армия потеряла около 8 тыс. человек убитыми и пленными»",
+      "provenance": {
+       "sourceId": "prezidentskaya-biblioteka-im-76e362",
+       "citationDetail": "страница раздела «День в истории»; дата двойная: «22 октября (3 ноября) 1812 года»",
+       "certainty": "S"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "smoliany",
+  "date": {
+   "start": "1812-11-13",
+   "precision": "day",
+   "end": "1812-11-14"
+  },
+  "kind": "battle",
+  "title": "Сражение при Смолянах",
+  "text": "«Victor attempted an attack on Wittgenstein's men near Smoliany» — Виктор попытался атаковать Витгенштейна у Смолян (Fondation Napoléon).",
+  "provenance": {
+   "sourceId": "fondation-napol-on-napoleon-1460af",
+   "citationDetail": "запись 13–14 ноября",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Смоляны (ныне Оршанский р-н Витебской обл., Беларусь)",
+   "coord": {
+    "lat": 54.6,
+    "lng": 30.06
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "П. Х. Витгенштейн"
+    ],
+    "losses": [
+     {
+      "men": 8,
+      "what": "ополчение: «В сражении при Смольне было ранено 8 офицеров» (двое умерли от ран, трое контужены)",
+      "provenance": {
+       "sourceId": "yu-l-zhmodikov-gosudarstvenn-9955c3",
+       "citationDetail": "номеров страниц статьи в файле нет; приложения 1–3; даты двойные, напр. «6—8 (18—20) октября»",
+       "certainty": "S"
+      }
+     }
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "К. Виктор"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "borisov",
+  "date": {
+   "start": "1812-11-22",
+   "precision": "day",
+   "end": "1812-11-24"
+  },
+  "kind": "combat",
+  "title": "Бой за Борисов",
+  "text": "11 (23) ноября к Борисову подошёл авангард Удино; 12 (24) ноября Чичагов, «переоценив силы противника», отвёл войска (около 30 тыс.) за Березину (Президентская библиотека); у Fondation Napoléon штаб Чичагова в Борисове — 22 ноября, затем отход за реку.",
+  "provenance": {
+   "sourceId": "fondation-napol-on-napoleon-1460af",
+   "citationDetail": "запись 22 ноября",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Борисов",
+   "coord": {
+    "lat": 54.2279,
+    "lng": 28.505
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "П. В. Чичагов"
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "Н. Ш. Удино (авангард)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "berezina",
+  "date": {
+   "start": "1812-11-26",
+   "precision": "day",
+   "end": "1812-11-28"
+  },
+  "kind": "battle",
+  "title": "Сражение на Березине",
+  "text": "«Окружить и разбить французскую армию не удалось, но она понесла большие потери» (Президентская библиотека); «Совершив быстрый маневр, Наполеон сумел избежать окружения, которое готовило ему русское командование» (Музей-панорама).",
+  "provenance": {
+   "sourceId": "prezidentskaya-biblioteka-im-3d5895",
+   "citationDetail": "страница раздела «День в истории»; даты двойные: «16 (28) ноября 1812 г.»",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "р. Березина у Студёнки и Борисова (ныне Минская обл.…",
+   "coord": {
+    "lat": 54.32,
+    "lng": 28.35
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "П. В. Чичагов",
+     "П. Х. Витгенштейн",
+     "М. И. Кутузов (главная группировка)",
+     "И. В. Сабанеев"
+    ],
+    "forces": [
+     {
+      "men": 30000,
+      "what": "армия Чичагова, отведённая из Борисова 12 (24) ноября: «около 30 тыс. человек»",
+      "provenance": {
+       "sourceId": "prezidentskaya-biblioteka-im-3d5895",
+       "citationDetail": "страница раздела «День в истории»; даты двойные: «16 (28) ноября 1812 г.»",
+       "certainty": "S"
+      }
+     },
+     {
+      "men": 40000,
+      "what": "«войска Витгенштейна (40 тыс. человек)» на левом берегу 15 (27) ноября",
+      "provenance": {
+       "sourceId": "prezidentskaya-biblioteka-im-3d5895",
+       "citationDetail": "страница раздела «День в истории»; даты двойные: «16 (28) ноября 1812 г.»",
+       "certainty": "S"
+      }
+     }
+    ],
+    "losses": [
+     {
+      "men": 6000,
+      "what": "«Русская армия потеряла за это время 6-8 тыс. человек»",
+      "provenance": {
+       "sourceId": "prezidentskaya-biblioteka-im-3d5895",
+       "citationDetail": "страница раздела «День в истории»; даты двойные: «16 (28) ноября 1812 г.»",
+       "certainty": "S"
+      }
+     }
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "Наполеон I",
+     "М. Ней",
+     "Н. Ш. Удино",
+     "К. Виктор"
+    ],
+    "forces": [
+     {
+      "men": 50000,
+      "what": "перешли Березину 27 ноября: «50,000 men led by Ney, Oudinot and Victor crossed»",
+      "provenance": {
+       "sourceId": "fondation-napol-on-napoleon-1460af",
+       "citationDetail": "запись 27 ноября",
+       "certainty": "S"
+      }
+     },
+     {
+      "men": 85000,
+      "what": "вместе с отставшими и больными «примерно — 85-90 тыс.»; боеспособное ядро «примерно 40 тыс.»; у Студёнки переправились главные силы «около 19 тыс. боеспособных»",
+      "provenance": {
+       "sourceId": "prezidentskaya-biblioteka-im-3d5895",
+       "citationDetail": "страница раздела «День в истории»; даты двойные: «16 (28) ноября 1812 г.»",
+       "certainty": "S"
+      }
+     }
+    ],
+    "losses": [
+     {
+      "men": 25000,
+      "what": "«the loss of between 25,000 and 40,000 men»",
+      "provenance": {
+       "sourceId": "fondation-napol-on-napoleon-1460af",
+       "citationDetail": "запись 26–28 ноября",
+       "certainty": "S"
+      }
+     },
+     {
+      "men": 30000,
+      "what": "«По разным подсчетам, потери Великой армии убитыми, ранеными и пленными составляли 30–50 тысяч человек»",
+      "provenance": {
+       "sourceId": "muzei-panorama-borodinskaya-87dac5",
+       "citationDetail": "страница раздела «Березина»; даты двойные: «14-16 (26-28) ноября»",
+       "certainty": "V"
+      }
+     },
+     {
+      "men": 50000,
+      "what": "«около 50 тыс. человек не смогли переправиться через реку»; сдалась дивизия Партуно «около 4 тыс. человек»",
+      "provenance": {
+       "sourceId": "prezidentskaya-biblioteka-im-3d5895",
+       "citationDetail": "страница раздела «День в истории»; даты двойные: «16 (28) ноября 1812 г.»",
+       "certainty": "S"
+      }
+     }
+    ]
+   }
+  ],
+  "battleId": "berezina"
+ },
+ {
+  "id": "krasnoe-aug",
+  "date": {
+   "start": "1812-08-14",
+   "precision": "day"
+  },
+  "kind": "combat",
+  "title": "Бой под Красным (отряд Неверовского)",
+  "text": "«Благодаря подвигу солдат Неверовского были спасены Смоленск и русские армии и сорван маневр Наполеона».",
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-182491",
+   "citationDetail": "страница раздела «Красный» (август 1812 г.); даты по новому стилю",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Красный (ныне пгт Красный Смоленской обл.)",
+   "coord": {
+    "lat": 54.5606,
+    "lng": 31.4256
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "Д. П. Неверовский (27-я пехотная дивизия, 4 эскадрона драгун, 3 казачьих полка, артиллерийская рота)"
+    ],
+    "losses": [
+     {
+      "men": 1500,
+      "what": "«оставили на поле брани около 1500 своих солдат»",
+      "provenance": {
+       "sourceId": "muzei-panorama-borodinskaya-182491",
+       "citationDetail": "страница раздела «Красный» (август 1812 г.); даты по новому стилю",
+       "certainty": "V"
+      }
+     }
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "И. Мюрат (авангард)",
+     "Наполеон I (сосредоточил «более 180 000 человек» для маневра на Смоленск)"
+    ],
+    "forces": [
+     {
+      "men": 180000,
+      "what": "не силы под Красным, а главные силы, сосредоточенные Наполеоном для маневра: «более 180 000 человек»",
+      "provenance": {
+       "sourceId": "muzei-panorama-borodinskaya-182491",
+       "citationDetail": "страница раздела «Красный» (август 1812 г.); даты по новому стилю",
+       "certainty": "V"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "krasnoe-nov",
+  "date": {
+   "start": "1812-11-15",
+   "precision": "day",
+   "end": "1812-11-18"
+  },
+  "kind": "battle",
+  "title": "Сражение под Красным (второе)",
+  "text": "«Битва закончилась убедительной победой армии Кутузова»; «Практически были уничтожены 4-й итальянский корпус Богарне и корпус маршала Нея».",
+  "provenance": {
+   "sourceId": "prezidentskaya-biblioteka-im-e873f6",
+   "citationDetail": "страница раздела «День в истории»; даты двойные: «3 (15) — 6 (18) ноября 1812 г.»",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Красный (ныне пгт Красный Смоленской обл.)",
+   "coord": {
+    "lat": 54.5606,
+    "lng": 31.4256
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "М. И. Кутузов",
+     "М. А. Милорадович"
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "Наполеон I",
+     "Евгений Богарне (4-й корпус)",
+     "Л. Н. Даву",
+     "М. Ней"
+    ],
+    "losses": [
+     {
+      "men": 2000,
+      "what": "3 (15) ноября отряд Милорадовича «захватил в плен 2 тыс. человек и 11 орудий»",
+      "provenance": {
+       "sourceId": "prezidentskaya-biblioteka-im-e873f6",
+       "citationDetail": "страница раздела «День в истории»; даты двойные: «3 (15) — 6 (18) ноября 1812 г.»",
+       "certainty": "S"
+      }
+     },
+     {
+      "men": 6000,
+      "what": "«Всего от Смоленска до Красного французы потеряли более 6 тыс. убитыми и 26 тыс. пленными» — убитыми",
+      "provenance": {
+       "sourceId": "prezidentskaya-biblioteka-im-e873f6",
+       "citationDetail": "страница раздела «День в истории»; даты двойные: «3 (15) — 6 (18) ноября 1812 г.»",
+       "certainty": "S"
+      }
+     },
+     {
+      "men": 26000,
+      "what": "пленными (там же)",
+      "provenance": {
+       "sourceId": "prezidentskaya-biblioteka-im-e873f6",
+       "citationDetail": "страница раздела «День в истории»; даты двойные: «3 (15) — 6 (18) ноября 1812 г.»",
+       "certainty": "S"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vilkomir",
+  "date": {
+   "start": "1812-06-28",
+   "precision": "day"
+  },
+  "kind": "combat",
+  "title": "Арьергардный бой у Вилькомира",
+  "text": "Арьергард Кульнева двенадцать часов сражался против наступавших войск Удино (history.ru, пересказ).",
+  "provenance": {
+   "sourceId": "rossiiskoe-voenno-istoriches-d5cf70",
+   "citationDetail": "статья портала; даты по старому стилю с новым в скобках, напр. «16 (28 по н. ст.) июня 1812 года»",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Вилькомир (ныне Укмерге, Литва)",
+   "coord": {
+    "lat": 55.25,
+    "lng": 24.75
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "Я. П. Кульнев (арьергард 1-го пехотного корпуса Витгенштейна)"
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "Н. Ш. Удино (2-й корпус)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "klyastitsy",
+  "date": {
+   "start": "1812-07-30",
+   "precision": "day",
+   "end": "1812-08-01"
+  },
+  "kind": "battle",
+  "title": "Сражение под Клястицами",
+  "text": "«Эта победа стала первой в череде славных викторий русского оружия в войне 1812 года»; «С большими потерями французы отошли к Полоцку»; P.S.: «первая бесспорная русская победа».",
+  "provenance": {
+   "sourceId": "rossiiskoe-voenno-istoriches-474b6e",
+   "citationDetail": "статья портала; даты в тексте без указания стиля («С 30 июля по 1 августа 1812 года» — новый стиль; подпись к картине П. Гесса — «19 (31) июля 1812 года»)",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Клястицы, Якубово, Боярщина, Головчицы (ныне Россонский…",
+   "coord": {
+    "lat": 55.87,
+    "lng": 28.6
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "П. Х. Витгенштейн (1-й пехотный корпус)",
+     "Я. П. Кульнев (авангард; убит)"
+    ],
+    "forces": [
+     {
+      "men": 17000,
+      "what": "«Корпус Витгенштейна насчитывал 17 тысяч человек и 84 орудий»",
+      "provenance": {
+       "sourceId": "rossiiskoe-voenno-istoriches-474b6e",
+       "citationDetail": "статья портала; даты в тексте без указания стиля («С 30 июля по 1 августа 1812 года» — новый стиль; подпись к картине П. Гесса — «19 (31) июля 1812 года»)",
+       "certainty": "S"
+      }
+     }
+    ],
+    "losses": [
+     {
+      "men": 2000,
+      "what": "«Русские войска потеряли 2000 человек и девять орудий»",
+      "provenance": {
+       "sourceId": "rossiiskoe-voenno-istoriches-474b6e",
+       "citationDetail": "статья портала; даты в тексте без указания стиля («С 30 июля по 1 августа 1812 года» — новый стиль; подпись к картине П. Гесса — «19 (31) июля 1812 года»)",
+       "certainty": "S"
+      }
+     }
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "Н. Ш. Удино (2-й корпус)",
+     "К. Легран (дивизия)"
+    ],
+    "forces": [
+     {
+      "men": 28000,
+      "what": "«у маршала Удино было 28 тысяч человек и 114 орудий»",
+      "provenance": {
+       "sourceId": "rossiiskoe-voenno-istoriches-474b6e",
+       "citationDetail": "статья портала; даты в тексте без указания стиля («С 30 июля по 1 августа 1812 года» — новый стиль; подпись к картине П. Гесса — «19 (31) июля 1812 года»)",
+       "certainty": "S"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mozhaysk",
+  "date": {
+   "start": "1812-09-08",
+   "precision": "day"
+  },
+  "kind": "combat",
+  "title": "Арьергардное дело у Можайска",
+  "text": "«Арьергард под командованием Платова удерживал город в течение суток»; уходя, войска оставили «около десяти тысяч раненых» (словарь-справочник).",
+  "provenance": {
+   "sourceId": "n-v-aleksandrov-n-a-kosterev-876032",
+   "citationDetail": "с. 9",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Можайск",
+   "coord": {
+    "lat": 55.5069,
+    "lng": 36.017
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "М. И. Платов (арьергард)"
+    ]
+   },
+   {
+    "side": "coalition"
+   }
+  ]
+ },
+ {
+  "id": "dorokhov-raid",
+  "date": {
+   "start": "1812-09-18",
+   "precision": "day",
+   "end": "1812-09-27"
+  },
+  "kind": "combat",
+  "title": "Поиск отряда И. С. Дорохова (6–15 сентября ст. ст.)",
+  "text": "«с 6 по 15 сентября нанес французам ряд чувствительных ударов» (словарь-справочник, с. 25).",
+  "provenance": {
+   "sourceId": "n-v-aleksandrov-n-a-kosterev-876032",
+   "citationDetail": "с. 25",
+   "certainty": "V"
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "И. С. Дорохов"
+    ]
+   },
+   {
+    "side": "coalition",
+    "losses": [
+     {
+      "men": 1400,
+      "what": "«приведя с собою более1400 пленных, в том числе 48 офицеров»",
+      "provenance": {
+       "sourceId": "n-v-aleksandrov-n-a-kosterev-876032",
+       "citationDetail": "с. 25",
+       "certainty": "V"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vilna",
+  "date": {
+   "start": "1812-12-10",
+   "precision": "day"
+  },
+  "kind": "combat",
+  "title": "Занятие Вильны",
+  "text": "8–9 декабря через Вильну шли остатки армии; русские вошли в Вильну 10 декабря (Музей-панорама); 12 декабря — «triumphant entrance» Кутузова (Fondation Napoléon).",
+  "provenance": {
+   "sourceId": "muzei-panorama-borodinskaya-a15434",
+   "citationDetail": "страница раздела «Вильна» (финал кампании); даты в цитатах мемуаристов — по новому стилю, дата манифеста помечена «по старому стилю»",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вильна (ныне Вильнюс, Литва)",
+   "coord": {
+    "lat": 54.6872,
+    "lng": 25.2797
+   }
+  },
+  "sides": [
+   {
+    "side": "russia",
+    "commanders": [
+     "М. И. Кутузов (въезд 12 декабря)"
+    ]
+   },
+   {
+    "side": "coalition",
+    "commanders": [
+     "остатки Великой армии (И. Мюрат оставлен Наполеоном во главе армии)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chashniki",
+  "date": {
+   "start": "1812-10-31",
+   "precision": "day"
+  },
+  "kind": "battle",
+  "title": "Сражение при Чашниках",
+  "text": "Итог сражения в прочитанном источнике не сформулирован (статья Ю. Л. Жмодикова посвящена потерям ополчения: контужен подполковник Розиниус, 6-я дружина).",
+  "provenance": {
+   "sourceId": "yu-l-zhmodikov-gosudarstvenn-9955c3",
+   "citationDetail": "номеров страниц статьи в файле нет; приложения 1–3; даты двойные, напр. «6—8 (18—20) октября»",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Чашники (ныне Витебская обл., Беларусь)",
+   "coord": {
+    "lat": 54.8585,
+    "lng": 29.1617
+   }
+  },
+  "sides": [
+   {
+    "side": "russia"
+   },
+   {
+    "side": "coalition"
+   }
+  ]
+ },
+ {
+  "id": "vitebsk-nov",
+  "date": {
+   "start": "1812-11-07",
+   "precision": "day"
+  },
+  "kind": "combat",
+  "title": "Бой за Витебск (октябрь – ноябрь 1812)",
+  "text": "Итог в прочитанном источнике не сформулирован.",
+  "provenance": {
+   "sourceId": "yu-l-zhmodikov-gosudarstvenn-9955c3",
+   "citationDetail": "номеров страниц статьи в файле нет; приложения 1–3; даты двойные, напр. «6—8 (18—20) октября»",
+   "certainty": "S"
+  },
+  "place": {
+   "name": "Витебск",
+   "coord": {
+    "lat": 55.1904,
+    "lng": 30.2049
+   }
+  },
+  "sides": [
+   {
+    "side": "russia"
+   },
+   {
+    "side": "coalition"
+   }
+  ]
+ }
+]

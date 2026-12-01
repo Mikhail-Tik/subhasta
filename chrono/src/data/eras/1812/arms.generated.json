@@ -1,0 +1,111 @@
+[
+ {
+  "id": "fr-line-infantry",
+  "side": "coalition",
+  "arm": "infantry",
+  "name": "Линейная пехота (Великая армия)",
+  "role": "По глоссарию Музея армии: «L'arme de l'infanterie regroupe les unités militaires qui combattent à pied» — пехота объединяет части, сражающиеся в пешем строю. Против кавалерии она строит каре: «Le carré est une formation tactique défensive utilisée par l'infanterie, pour repousser une charge de cavalerie». В наступлении — колонны со штыком наперевес (Ваграм: «8000 fantassins français, baïonnette au canon, formés en colonnes»). Перевод редакции.",
+  "provenance": {
+   "sourceId": "mus-e-de-l-arm-e-paris-61c553",
+   "citationDetail": "Glossaire: «INFANTERIE», «CARRÉ»; notice «Wagram». Номера страниц в извлечённом тексте не читаются — указаны разделы",
+   "certainty": "S"
+  },
+  "nameOriginal": "infanterie de ligne",
+  "numbers": "Армия вторжения (БРЭ): «Императорская гвардия, 12 пехотных корпусов, кавалерийский резерв (4 корпуса), артиллерия и инженерные парки» — «всего 678 тыс. человек и около 2,8 тыс. орудий»; общая численность армии Наполеона — «около 1,2 млн человек». Иные оценки численности — только со своим источником."
+ },
+ {
+  "id": "fr-light-infantry",
+  "side": "coalition",
+  "arm": "light-infantry",
+  "name": "Лёгкая пехота, стрелки (тиральеры)",
+  "role": "Рассыпной стрелковый бой, по глоссарию Музея армии, «souvent pratiquée par des troupes légères qui se déploient devant le front des troupes» — его ведут обычно лёгкие войска, развёртываясь перед фронтом своих частей. Перевод редакции.",
+  "provenance": {
+   "sourceId": "mus-e-de-l-arm-e-paris-08d5d0",
+   "citationDetail": "Glossaire: «TIRAILLEURS»",
+   "certainty": "S"
+  },
+  "nameOriginal": "infanterie légère, tirailleurs"
+ },
+ {
+  "id": "fr-heavy-cavalry",
+  "side": "coalition",
+  "arm": "heavy-cavalry",
+  "name": "Тяжёлая кавалерия (кирасиры, карабинеры)",
+  "role": "Кавалерия, по глоссарию Музея армии, — части, «qui combattent à cheval»; атака ведётся не беспорядочным броском: «La charge de cavalerie n'est pas une grande ruée en avant, mais une manœuvre offensive organisée par escadrons». При Москве-реке (Бородино) «Napoléon donne l'ordre à sa cavalerie lourde d'attaquer les redoutes» — действие, по словам буклета, небывалое, ибо такая задача «traditionnellement dévolu[e] à l'infanterie». Перевод редакции.",
+  "provenance": {
+   "sourceId": "mus-e-de-l-arm-e-paris-f1ad54",
+   "citationDetail": "Glossaire: «CAVALERIE», «CHARGE DE CAVALERIE»; notice «Moskowa»",
+   "certainty": "S"
+  },
+  "nameOriginal": "cavalerie lourde (cuirassiers, carabiniers)"
+ },
+ {
+  "id": "fr-artillery",
+  "side": "coalition",
+  "arm": "artillery",
+  "name": "Артиллерия (пешая и конная)",
+  "role": "«L'arme de l'artillerie regroupe l'ensemble des armes lourdes (canons, mortiers, obusiers)»; «Les pièces d'artillerie sont utilisées par des artilleurs». Наполеон собирал орудия в большие батареи: при Ваграме он «décide de rassembler une batterie de cent canons». Перевод редакции.",
+  "provenance": {
+   "sourceId": "mus-e-de-l-arm-e-paris-1fcbe9",
+   "citationDetail": "Glossaire: «ARTILLERIE»; notice «Wagram»",
+   "certainty": "S"
+  },
+  "nameOriginal": "artillerie à pied, artillerie à cheval",
+  "numbers": "Армия вторжения — «около 2,8 тыс. орудий» (БРЭ); при Бородине у Наполеона — «587 орудиями» (БРЭ). Гвардейская артиллерия — см. fr-guard."
+ },
+ {
+  "id": "fr-guard",
+  "side": "coalition",
+  "arm": "guard",
+  "name": "Императорская гвардия",
+  "role": "По Ж.-Ф. Брюну, «L'emploi de la Garde obéit en effet à trois modes successifs»: до 1808 г. она — общевойсковой резерв, вводимый лишь в крайнем случае («une réserve interarmes appelée à « donner » seulement en dernier recours»); затем «Les régiments de Vieille Garde conservent leur fonction de ressource ultime», а «La Jeune Garde en revanche est constamment employée, au même titre que la Ligne»; фузилёров стали называть Средней гвардией. В день сражения добавляется понятие тактического резерва; «c'est l'Artillerie de la Garde qui décide la plupart des batailles». Перевод редакции.",
+  "provenance": {
+   "sourceId": "jean-fran-ois-brun-universit-e0f030",
+   "citationDetail": "разделы об употреблении гвардии и таблицы численности",
+   "certainty": "S"
+  },
+  "nameOriginal": "Garde impériale",
+  "numbers": "1812 г.: «56 169 hommes» (таблица численности). Боевой состав на 15 июня 1812 г.: «1 division d'infanterie (Vieille Garde)», «2 divisions d'infanterie (Jeune Garde)», «1 division polonaise (légion du grand-duché de Varsovie) « à la suite »», «1 division de cavalerie». Артиллерия: «en 1812, les 212…"
+ },
+ {
+  "id": "fr-pontonniers",
+  "side": "coalition",
+  "arm": "engineers",
+  "name": "Понтонёры",
+  "role": "Наводили переправы. На Березине «Les pontonniers néerlandais du général Eblé, travaillant dans l'eau glacée pendant les journées du 26 au 28 novembre» (по н. ст.; 14–16 ноября по ст. ст.) устроили два пункта переправы; успех операции, по статье, держался на быстроте постройки. Мосты сожжены «sur l'ordre de Napoléon vers 9 heures». Перевод редакции.",
+  "provenance": {
+   "sourceId": "lieutenant-colonel-r-mi-scar-e5a826",
+   "citationDetail": "с. 17–18",
+   "certainty": "S"
+  },
+  "nameOriginal": "pontonniers",
+  "numbers": "«Parmi les 400 hommes qui ont construit les ponts, seuls le capitaine Benthien, commandant des pontonniers, le sergent-major Schroder et six de leurs hommes survivront à la bataille» — из 400 строителей мостов выжили лишь капитан Бентьен, старший сержант Шрёдер и шестеро их людей. Мостов — два."
+ },
+ {
+  "id": "ru-militia",
+  "side": "russia",
+  "arm": "militia",
+  "name": "Земское (народное) ополчение 1812 г.",
+  "role": "Ополчения созывались манифестами 6 и 18 июля 1812 г. (ст. ст.; 18 и 30 июля н. ст.); число ратников росло — «с одного от 25 д. м. п. до одного от десяти душ к концу июля»; в отличие от милиции 1806–1807 гг., земские ополчения распустили в начале 1814 г. (М. Белан). «Дружины С.-Петербургского и Новгородского ополчений» «непосредственно участвовали в боевых действиях»; в губернские ополчения «по примеру С.-Петербургского» включали унтер-офицеров и старослужащих солдат армии; казанские пешие ратники вооружались «ружьем со штыком и топором» (И. Ю. Лапина).",
+  "provenance": {
+   "sourceId": "m-belan-oksfordskii-universi-78dafc",
+   "citationDetail": "Белан: с. 886, 889; Лапина: с. 218–219; БРЭ: раздел о силах сторон",
+   "certainty": "S"
+  },
+  "numbers": "«Губернские ополчения насчитывали 100 тыс. человек» (БРЭ)."
+ },
+ {
+  "id": "ru-guard-sappers",
+  "side": "russia",
+  "arm": "guard",
+  "name": "Лейб-гвардии Сапёрный батальон",
+  "role": "Инженерная часть гвардии. По странице ГИМ, история батальона «begins back in December of 1812»: он «formed from the best recruits and officers of engineer units» — из лучших нижних чинов и офицеров инженерных частей. Шефом с 1817 г. стал великий князь Николай Павлович. Способ действий в бою на странице не описан. Перевод редакции.",
+  "provenance": {
+   "sourceId": "gosudarstvennyi-istoricheski-be951c",
+   "citationDetail": "страница экспоната 1356; инвентарный номер не указан",
+   "certainty": "S"
+  },
+  "nameOriginal": "Life Guards Sapper (Engineer) Battalion",
+  "numbers": "«around 1000 people in total», «2 engineer and 2 mining companies» — около 1000 человек: 2 сапёрные (инженерные) и 2 минёрные роты."
+ }
+]
