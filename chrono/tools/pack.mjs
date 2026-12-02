@@ -6,7 +6,7 @@
      dist-artifact/tex/…            the relief files it is published with
    and copies the licences of what is built into the page to licenses/ (the page itself carries the library's notice, as its
    licence asks). Run by `npm run pack`. */
-import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -34,7 +34,7 @@ const LICENCES = [
 mkdirSync(join(root, 'licenses'), { recursive: true });
 for (const [name, from] of LICENCES) copyFileSync(join(modules, from), join(root, 'licenses', name));
 const mit = readFileSync(join(modules, 'three', 'LICENSE'), 'utf8').trim().replace(/--+/g, '—');
-const notices = `<!--\nBuilt into this page:\nthree.js — ${mit}\n\nCormorant Garamond, Manrope, JetBrains Mono — SIL Open Font License 1.1 (the copyright and licence are in the fonts themselves; texts in chrono/licenses/).\nRelief and rivers — Natural Earth, public domain.\n-->`;
+const notices = `<!--\nBuilt into this page:\nthree.js — ${mit}\n\nCormorant Garamond, Manrope, JetBrains Mono — SIL Open Font License 1.1 (the copyright and licence are in the fonts themselves; texts in chrono/licenses/).\nRelief and rivers — Natural Earth, public domain.\nRelief of the battlefields (files beside the page, field/) — produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30 (licence: chrono/licenses/copernicus-worlddem-30.txt).\n-->`;
 
 const body = (tex) => `<div id="chrono"></div>\n<script>window.__CHRONO_TEX=${JSON.stringify(tex)};</script>\n<script type="module">${script}</script>`;
 
@@ -48,6 +48,7 @@ writeFileSync(join(root, '..', 'docs', 'chrono', 'index.html'), site);
 const out = join(root, 'dist-artifact');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'tex', 'hd'), { recursive: true });
+mkdirSync(join(out, 'tex', 'field'), { recursive: true });
 writeFileSync(join(out, 'index.html'), `<title>${title}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n${notices}\n<style>${style}</style>\n${body('tex/')}\n`);
 /* the close tiles of the relief the cartridges' cameras ever look at (22.5° tiles, as globe/earth.ts cuts the theatre) */
 const eras = join(root, 'src', 'data', 'eras');
@@ -65,7 +66,9 @@ for (const era of readdirSync(eras, { withFileTypes: true }).filter((d) => d.isD
   for (let c = c0; c <= Math.min(c1, c0 + 1); c++) for (let r = r0; r <= Math.min(r1, r0 + 1); r++) want.add(`${c}_${r}`);
 }
 const tiles = [...want].sort();
-const files = ['relief-4k.jpg', 'ink-4k.jpg', ...tiles.map((t) => `hd/${t}.jpg`)];
+/* the measured battlefields (tools/terrain_*.py): read only when a field is opened at 1:1 */
+const field = existsSync(join(relief, 'field')) ? readdirSync(join(relief, 'field')).sort().map((f) => `field/${f}`) : [];
+const files = ['relief-4k.jpg', 'ink-4k.jpg', ...tiles.map((t) => `hd/${t}.jpg`), ...field];
 for (const f of files) copyFileSync(join(relief, f), join(out, 'tex', f));
 const kb = (s) => `${(Buffer.byteLength(s) / 1024).toFixed(0)} KB`;
 console.log(`packed: page ${kb(site)} (script ${kb(script)}, styles ${kb(style)}); artifact files: ${files.join(', ')}`);

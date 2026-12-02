@@ -1,7 +1,7 @@
 /* field3d/bench.ts — the test bench of the soldiers' engine: a drill ground at 1:1, not a battlefield.
 
-   Until the relief of the Borodino field is in the package, the engine is shown on flat ground with a ten-metre grid, so the
-   scale can be checked by eye: a battalion in line firing volleys, a battalion marching in column, forming square and charging,
+   The engine on flat ground with a ten-metre grid, so the scale can be checked by eye (the real relief of the field is the
+   ground view, field3d/view.ts): a battalion in line firing volleys, a battalion marching in column, forming square and charging,
    a squadron of cuirassiers at the walk, the trot and the gallop, a battery of twelve-pounders with its crews, and two divisions
    standing behind for the mass — some ten thousand figures, each one man. What is drilled here is not history: it is the
    machinery the battle will run on. The colours of the figures are those the cartridge's uniform plates take from their sources;
@@ -11,39 +11,14 @@ import * as THREE from 'three';
 import './styles.css';
 import { loadEra } from '../core/load';
 import { D2R } from '../core/math';
-import { sunDirection } from '../core/sun';
 import { CARTRIDGES, DEFAULT_CARTRIDGE } from '../data/eras';
 import type { UniformDrawing } from '../types/chronoglobe';
+import { fromPlate, localSun, MATERIAL } from './common';
 import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec, hash11, seedOf } from './crowd';
-import type { P } from './geometry';
 import { type Emission, Smoke } from './smoke';
 
 const LENGTH = 180;
 const LAT = 55.52, LNG = 35.82, DAY = 251, HOUR = 7;
-
-/* ───────── colours from the plates ───────── */
-type Palette = Partial<Record<keyof typeof P, string | null>>;
-const MATERIAL: Palette = { skin: '#c79f82', boots: '#1d1b19', wood: '#6b4a2e', steel: '#8b9096', flash: '#ffd27a' };
-const first = (c?: string): string | null => (!c || c === 'unknown' ? null : c.split('/')[0] ?? null);
-function fromPlate(d: UniformDrawing | undefined): Palette {
-  if (!d) return { ...MATERIAL };
-  return {
-    ...MATERIAL,
-    coat: first(d.coat), collar: first(d.collar ?? d.facing), cuffs: first(d.cuffs ?? d.facing), lapels: first(d.lapels),
-    trousers: first(d.trousers), headgear: first(d.headgearColour), plume: first(d.plume), belts: first(d.belts),
-    metal: d.metal === 'silver' ? '#c9ccd0' : '#c9a227',
-    armour: d.armour === 'cuirass-black' ? '#1f1f22' : d.armour === 'cuirass-brass' ? '#b8923a' : d.armour === 'cuirass-steel' ? '#9ea4aa' : null,
-  };
-}
-
-/* ───────── the sun of the day, in the field's own frame (x east, y up, z south) ───────── */
-function localSun(): THREE.Vector3 {
-  const s = sunDirection(DAY, HOUR, LNG), la = LAT * D2R, lo = LNG * D2R;
-  const east = [-Math.sin(lo), 0, -Math.cos(lo)], north = [-Math.sin(la) * Math.cos(lo), Math.cos(la), Math.sin(la) * Math.sin(lo)];
-  const up = [Math.cos(la) * Math.cos(lo), Math.sin(la), -Math.cos(la) * Math.sin(lo)];
-  const d = (a: number[]): number => s[0] * a[0]! + s[1] * a[1]! + s[2] * a[2]!;
-  return new THREE.Vector3(d(east), d(up), -d(north)).normalize();
-}
 
 /* ───────── a route: where a unit is after walking `dist` metres along a polyline ───────── */
 function along(path: [number, number][], dist: number): { x: number; z: number; yaw: number } {
@@ -79,7 +54,7 @@ export function startBench(host: HTMLElement): void {
   const camera = new THREE.PerspectiveCamera(42, 1, 0.25, 40000);
 
   /* light and air of the morning */
-  const sun = localSun();
+  const sun = localSun(LAT, LNG, DAY, HOUR);
   const sky = new THREE.Color('#9fb3c8'), horizon = new THREE.Color('#d9d6cc'), groundBounce = new THREE.Color('#6b5f47');
   const fog = horizon.clone();
   scene.background = horizon;
@@ -87,7 +62,7 @@ export function startBench(host: HTMLElement): void {
   /* the ground: a flat drill ground, a stubble field after the harvest, with a ten-metre grid to read the scale by */
   const heights = new THREE.DataTexture(new Float32Array([0, 0, 0, 0]), 2, 2, THREE.RedFormat, THREE.FloatType);
   heights.needsUpdate = true;
-  const crowd = new Crowd(heights, new THREE.Vector4(-5000, -5000, 10000, 10000));
+  const crowd = new Crowd(heights, new THREE.Vector4(-5000, -5000, 10000, 10000));   /* two points 10 km apart, both at 0 */
   crowd.light(sun, sky, groundBounce, fog, 0.00017);
   const groundMat = new THREE.ShaderMaterial({
     uniforms: { uSun: crowd.uniforms.uSun!, uFog: crowd.uniforms.uFog!, uFogDensity: crowd.uniforms.uFogDensity!, uEye: crowd.uniforms.uEye! },
@@ -297,7 +272,7 @@ export function startBench(host: HTMLElement): void {
     <header class="fb-head">
       <p class="fb-kick">Стенд движка · масштаб 1:1 · сетка 10 м</p>
       <h1>Солдаты на учебном плацу</h1>
-      <p class="fb-note">Это не Бородинское поле, а проверка движка: строи, шаг в ногу, каре, залпы, конница, орудия. Рельеф поля встанет сюда из данных Copernicus DEM, как только они будут скачаны. Каждая фигура — один человек. Цвета — только названные источниками; серые со штриховкой части — цвет не установлен. Свет — солнце над Бородином 7 сентября 1812 года в 7 часов утра по местному солнечному времени.</p>
+      <p class="fb-note">Это не Бородинское поле, а проверка движка: строи, шаг в ногу, каре, залпы, конница, орудия. Настоящий рельеф поля — в режиме «Земля 1:1» на панели Бородинского сражения. Каждая фигура — один человек. Цвета — только названные источниками; серые со штриховкой части — цвет не установлен. Свет — солнце над Бородином 7 сентября 1812 года в 7 часов утра по местному солнечному времени.</p>
     </header>
     <p class="fb-stats" aria-live="polite"></p>
     <section class="fb-units" aria-label="Части на стенде"><h2><button type="button" class="fb-units-toggle" aria-expanded="true">Части на стенде</button></h2><ol></ol></section>

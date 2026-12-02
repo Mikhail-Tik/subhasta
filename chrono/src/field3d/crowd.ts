@@ -70,13 +70,26 @@ const COMMON = /* glsl */ `
 uniform sampler2D uUnits;
 uniform sampler2D uHeight;
 uniform vec4 uHRect;
+uniform float uCurve;
 uniform float uTime;
 vec4 U(int col, int row) { return texelFetch(uUnits, ivec2(col, row), 0); }
 float hash11(float p) { p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }
 vec3 rx(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(v.x, c * v.y - s * v.z, s * v.y + c * v.z); }
 vec3 ry(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(c * v.x - s * v.z, v.y, s * v.x + c * v.z); }
 vec3 rz(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(c * v.x - s * v.y, s * v.x + c * v.y, v.z); }
-float ground(vec2 xz) { return texture(uHeight, (xz - uHRect.xy) / uHRect.zw).r; }
+/* the ground under a point: the heights stand on a grid (uHRect: the first point, the spacing), and between four points the
+   ground is the same two triangles the terrain's mesh is cut into, so a man's feet rest exactly on the surface drawn; the
+   earth's curve drops it by d²/2R from the field's centre */
+float hAt(ivec2 c) { return texelFetch(uHeight, c, 0).r; }
+float ground(vec2 xz) {
+  vec2 size = vec2(textureSize(uHeight, 0));
+  vec2 g = clamp((xz - uHRect.xy) / uHRect.zw, vec2(0.0), size - 1.001);
+  vec2 i = floor(g), f = g - i;
+  ivec2 c = ivec2(i);
+  float h00 = hAt(c), h10 = hAt(c + ivec2(1, 0)), h01 = hAt(c + ivec2(0, 1)), h11 = hAt(c + ivec2(1, 1));
+  float h = f.x + f.y < 1.0 ? h00 + (h10 - h00) * f.x + (h01 - h00) * f.y : h11 + (h01 - h11) * (1.0 - f.x) + (h10 - h11) * (1.0 - f.y);
+  return h - uCurve * dot(xz, xz);
+}
 
 /* a man's place in his unit: x to the right of the unit's centre, z behind its front; w = his own turn (a square faces out) */
 vec4 slot(float form, float n, float seed, vec4 g, vec4 h) {
@@ -328,11 +341,20 @@ uniform vec3 uGround;
 uniform vec3 uFog;
 uniform float uFogDensity;
 uniform vec3 uEye;
+uniform sampler2D uShade;
+uniform vec4 uHRect;
+uniform float uShadeOn;
 varying vec3 vN;
 varying vec3 vW;
 varying float vPart;
 varying float vRow;
 varying float vFlash;
+/* the sun on this spot: 1 in the open, 0 where the land between it and the sun hides it (the terrain's shadow map) */
+float sunlit(vec2 xz) {
+  if (uShadeOn < 0.5) return 1.0;
+  vec2 size = vec2(textureSize(uShade, 0));
+  return texture(uShade, ((xz - uHRect.xy) / uHRect.zw + 0.5) / size).r;
+}
 void main() {
   vec4 pc = texelFetch(uPalette, ivec2(int(vPart + 0.5), int(vRow + 0.5)), 0);
   vec3 base = pc.rgb;
@@ -348,7 +370,7 @@ void main() {
   float sun = max(dot(n, uSun), 0.0);
   vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
   /* sky light all round, the low sun on one side, a little light back from the ground on the shaded side */
-  vec3 col = base * (amb * 1.05 + uSunColour * sun * 0.95);
+  vec3 col = base * (amb * 1.05 + uSunColour * sun * 0.95 * sunlit(vW.xz));
   if (vPart > ${P.flash - 0.5} && vPart < ${P.flash + 0.5}) col = vec3(1.0, 0.78, 0.38) * 1.6;
   float d = length(vW - uEye);
   col = mix(col, uFog, clamp(1.0 - exp(-uFogDensity * uFogDensity * d * d), 0.0, 1.0));
@@ -375,7 +397,15 @@ const BLOB_FS = /* glsl */ `
 varying vec2 vUv;
 varying vec3 vW;
 uniform float uOpacity;
-void main() { float r = length(vUv); gl_FragColor = vec4(0.05, 0.05, 0.04, uOpacity * (1.0 - smoothstep(0.35, 1.0, r))); }`;
+uniform sampler2D uShade;
+uniform vec4 uHRect;
+uniform float uShadeOn;
+void main() {
+  float lit = 1.0;
+  if (uShadeOn > 0.5) { vec2 size = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((vW.xz - uHRect.xy) / uHRect.zw + 0.5) / size).r; }
+  float r = length(vUv);
+  gl_FragColor = vec4(0.05, 0.05, 0.04, uOpacity * (0.35 + 0.65 * lit) * (1.0 - smoothstep(0.35, 1.0, r)));
+}`;
 
 /* ───────── the far block: the unit as one shape on the ground, rows of men as stripes ───────── */
 const BLOCK_VS = /* glsl */ `
@@ -446,6 +476,8 @@ export class Crowd {
   /** figures drawn in the last frame, by detail: near, simplified, as blocks */
   readonly drawn = { near: 0, mid: 0, blocks: 0 };
 
+  /** `height`: a float texture of heights (red), read point by point; `heightRect`: x, z of its first point and the spacing of
+   *  its points in metres (columns run east, rows south). */
   constructor(height: THREE.Texture, heightRect: THREE.Vector4, readonly capacity = 512, paletteRows = 64) {
     this.data = new Float32Array(capacity * COLS * 4);
     this.tex = new THREE.DataTexture(this.data, COLS, capacity, THREE.RGBAFormat, THREE.FloatType);
@@ -454,7 +486,8 @@ export class Crowd {
     this.palTex = new THREE.DataTexture(this.pal, PARTS, paletteRows, THREE.RGBAFormat, THREE.UnsignedByteType);
     this.palTex.needsUpdate = true;
     this.uniforms = {
-      uUnits: { value: this.tex }, uHeight: { value: height }, uHRect: { value: heightRect }, uTime: { value: 0 },
+      uUnits: { value: this.tex }, uHeight: { value: height }, uHRect: { value: heightRect }, uCurve: { value: 0 }, uTime: { value: 0 },
+      uShade: { value: null }, uShadeOn: { value: 0 },
       uPalette: { value: this.palTex }, uSun: { value: new THREE.Vector3(0.6, 0.4, 0.5).normalize() }, uSunColour: { value: new THREE.Color(1.0, 0.93, 0.82) },
       uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
       uFogDensity: { value: 0.00022 }, uEye: { value: new THREE.Vector3() }, uSize: { value: 0.55 }, uOpacity: { value: 0.32 },
@@ -605,6 +638,13 @@ export class Crowd {
     this.blockRows.needsUpdate = true;
     (this.blockMesh.geometry as THREE.InstancedBufferGeometry).instanceCount = blocks.length;
     this.drawn.blocks = blocks.reduce((n, r) => n + this.units[r]!.men, 0);
+  }
+
+  /** The terrain's shadow map (one texel per height point; red = sunlit), and the earth's curve (1 / 2R; 0 on a flat ground). */
+  terrain(shade: THREE.Texture | null, curve: number): void {
+    this.uniforms.uShade!.value = shade;
+    this.uniforms.uShadeOn!.value = shade ? 1 : 0;
+    this.uniforms.uCurve!.value = curve;
   }
 
   /** Sun and sky for the figures' light, and the haze over distance. */

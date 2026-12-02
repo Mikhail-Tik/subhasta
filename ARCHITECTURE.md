@@ -1056,3 +1056,60 @@ opacity is a function of its age — no state from frame to frame. `bench.ts`: t
 **Data access.** The workspace reaches only GitHub and the package registries; the DEM (Copernicus GLO-30 or SRTM), the old
 maps and the museum portraits need the owner's computer linked to the session, or the files attached.
 
+## 34. v42: ChronoGlobe — the ground of Borodino at 1:1 (2 December 2026)
+
+The owner downloaded the Copernicus DEM tile N55 E035 and attached it; the relief of the field is in. It is milestone M1 of the
+plan (the land), begun: the measured shape of the land, not yet its cover.
+
+**From the surface to the ground** (`tools/terrain_borodino.py`, numpy only; the tile is not kept in the repository — its address
+and sha256 are in the tool). The tile is read by its own TIFF reader (deflate with the floating-point predictor), checked
+against the sha256, and cut to a 14 × 14 km square round the middle of the battle sheet (535 × 455 points, ≈26 × 31 m apart).
+Copernicus is a surface model: crowns in woods, roofs in villages. The cover is found where the surface stands more than 4.5 m
+over a surface fitted to the open ground around it (open ground is first taken where the surface is smooth — the spread of its
+curvature over ~100 m, which a valley does not raise and crowns do — then everywhere away from the first guess); narrow tree
+rows in ravines by a second test (textured and 5 m over the lowest point within ~60 m). At every edge of a wide patch the
+crown step is measured: the open ground outside is carried across the edge in a straight line (so a slope does not bias it),
+and the step (median 13.4 m, 12,700 samples) is spread inside the patch smoothly; ground = surface − step, the crowns' own ups
+and downs smoothed away; narrow strips and the edge band are filled from the ground around; no land is left under the
+reservoir's level. The reservoir (1960) is found as large dead-flat water and flagged. Watercourses: depressions filled
+(priority flood), each point drains to its steepest neighbour, catchments counted; lines from 0.4 km² are traced into
+polylines with a size class. Out: heights (uint16, centimetres above 150 m) and a byte of marks per point (cover taken off, edge
+band, water, watercourse and its class), both as base64 in one JSON file; the polylines; and a manifest (`chrono/src/data/eras/1812/grounds.generated.json`: the
+grid and its place, the method, the statistics, the licence notice, the sha256 of every file). The same tile gives the same
+bytes; the tests check the files against the manifest.
+
+**The ground on the page** (`chrono/src/field3d/ground.ts`, `view.ts`). One frame for the field: x east, z south, y up, metres
+from the manifest's origin, the land dropping by d²/2R with the earth's curve. The land is one mesh with a vertex on every
+grid point; between four points it is two triangles split on the same diagonal in the mesh, in the figures' shader (`ground()`
+now reads the heights point by point) and in `heightAt()` on the CPU — so feet, the foot of a sign and the surface drawn are
+one surface (tested). The land's own shadows: a pass bakes, for every grid point, whether the land between it and the sun hides
+it (a march along the ray with a soft edge for the sun's disc), redone only when the sun has moved; the figures read the same
+map. The light is the sun of the hour from the battle's own clock; the land is lit against what the sun gives flat open ground
+at that hour (the eye adapts to the low sun, the relief keeps its light and shade). The ground is one even late-summer colour
+with a fine grain near the eye, lines of equal height every 2.5 m (firmer every 10 m), the watercourses as ink-blue ribbons,
+the reservoir hatched; where the heights are an estimate the page tints them on request. The edge of the measured square is cut
+like a museum relief model.
+
+**Same panel, same hours.** «План / Земля 1:1» on the field bar: the plan on the globe or the ground at 1:1, under one bar of
+hours. Both read the units by one rule (`core/battle.ts`, used by the plan too): a unit appears at its first record, goes in a
+straight line between records, stays at its last and pales after half a day. On the ground a unit is a sign on a pole (the
+plan's sign: side colour, arm), with its road dashed on the ground and an arrow to its next place; places and the
+headquarters by their records; picking one shows its record and source and, when the record says the place is rough, its
+circle on the ground (±1 km for the reference points). The sign is not a formation or a strength: the records give neither.
+The camera: over the field (orbit, pan, zoom, keys), or at a man's height (walk, look about, run with Shift), with views made
+from the records — every earthwork, every headquarters — facing the other side (its headquarters where a record names one);
+every change of view runs on a damped spring. The globe's renderer draws the ground (one WebGL context); the globe waits.
+
+**The scale battalion.** Five hundred men in three ranks (front ≈ 103 m), by the soldiers' engine, standing behind the earthwork
+nearest the battle's centre and facing the other side; it can be set down anywhere, formed in line, column or square (the
+engine's blend), marched out and back, and stood beside. It is said on the page to be a scale, not a unit of the battle; its
+cloth is uncoloured (hatched).
+
+**Budgets.** The ground: 7 draw calls (sky, land, sides, watercourses, roads, figures) plus the shadow pass; ≈0.8 M triangles; its
+files (1.0 MB as base64 JSON, 0.5 MB gzipped; an artifact serves no .bin) are read only when it opens. The film is unchanged (91 draw calls, page 1.9 MB). `tools/measure.mjs` now opens the
+ground and counts its calls from every view.
+
+**Not yet, and said so on the page:** the cover of 1812 (fields, woods, villages, roads — an old map); strengths and formations
+of the units (the order of battle, M3); the places of villages and works are still reference points (±1 km); the weather of the
+day is not in the records (the sky is a clear default). The schema is untouched: the ground's manifest lies beside the cartridge
+(`GROUNDS` in `chrono/src/data/eras/index.ts`) until the owner decides on schema 2.2.

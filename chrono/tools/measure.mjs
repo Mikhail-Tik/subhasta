@@ -9,7 +9,7 @@
    exits with 1. The frame time is printed too, but it is only true on real hardware: here the browser draws in software.
    Without a browser the weight is still checked and the other rows say that they were not measured. */
 import { createServer } from 'node:http';
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readdirSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, extname, join, normalize, sep } from 'node:path';
@@ -50,6 +50,12 @@ async function launch() {
 if (!existsSync(pageFile)) { console.error('no docs/chrono/index.html: run `npm run pack` first'); process.exit(1); }
 const pageKb = statSync(pageFile).size / 1024;
 const rows = [['page', `${pageKb.toFixed(0)} KB`, `≤ ${BUDGET.pageKb} KB`, pageKb <= BUDGET.pageKb]];
+/* the measured battlefields are read only when one is opened: their weight is for the record */
+const fieldDir = join(docs, 'img', 'relief', 'field');
+if (existsSync(fieldDir)) {
+  const kb = readdirSync(fieldDir).reduce((n, f) => n + statSync(join(fieldDir, f)).size, 0) / 1024;
+  rows.push(['battlefield relief, read on opening', `${kb.toFixed(0)} KB`, 'for the record', true]);
+}
 
 const browser = await launch();
 if (!browser) {
@@ -107,6 +113,25 @@ if (!browser) {
     times.sort((a, b) => a - b);
     return { calls, triangles, heaviest, titles, widest, blocks, medianMs: times[times.length >> 1], scale: c.stage.stats.scale };
   });
+  /* the measured battlefield at 1:1, where the cartridge has one: its frames from every view it offers */
+  const ground = await page.evaluate(async () => {
+    const link = document.querySelector('.cg-alt a[href="#ground"]');
+    if (!link || link.hidden) return null;
+    link.click();
+    const t0 = performance.now();
+    while (!document.querySelector('.cg-g-ready')) { if (performance.now() - t0 > 180000) return { failed: true }; await new Promise((r) => setTimeout(r, 250)); }
+    const c = window.__chrono, g = c.ground(), info = c.stage.renderer.info.render;
+    const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    let calls = 0, triangles = 0;
+    const views = g.presets().length;
+    for (let i = 0; i < views; i++) {
+      g.preset(i, true);
+      await frame(); await frame();
+      /* the frame's own draw calls, and one more for the pass that bakes the land's shadows */
+      calls = Math.max(calls, info.calls + 1); triangles = Math.max(triangles, info.triangles);
+    }
+    return { calls, triangles, views };
+  });
   await browser.close();
   server?.close();
   rows.push(
@@ -117,6 +142,11 @@ if (!browser) {
     ['requests outside the page', outside.length, '0', outside.length === 0],
     ['page errors', errors.length, '0', errors.length === 0],
     ['frame, median (software rendering here)', `${result.medianMs.toFixed(1)} ms`, 'measure on the device', true],
+  );
+  if (ground?.failed) rows.push(['draw calls, the ground at 1:1', 'did not open', `≤ ${BUDGET.calls}`, false]);
+  else if (ground) rows.push(
+    ['draw calls, the ground at 1:1', `${ground.calls} (${ground.views} views)`, `≤ ${BUDGET.calls}`, ground.calls <= BUDGET.calls],
+    ['triangles, the ground at 1:1', ground.triangles, '—', true],
   );
   if (errors.length) console.log(errors.join('\n'));
   if (outside.length) console.log(outside.slice(0, 5).join('\n'));

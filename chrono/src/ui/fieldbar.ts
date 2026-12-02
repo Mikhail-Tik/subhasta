@@ -11,6 +11,8 @@ export interface FieldBarActions {
   leave(): void;
   details(battleId: string): void;
   touched(): void;
+  /** the picture over the same hours: the plan on the globe, or the ground at 1:1 (where the battle has one) */
+  view?(mode: 'plan' | 'ground'): void;
 }
 
 const clock = (m: number): string => { const d = ((m % 1440) + 1440) % 1440; return `${String(Math.floor(d / 60)).padStart(2, '0')}:${String(Math.round(d % 60)).padStart(2, '0')}`; };
@@ -24,6 +26,7 @@ export class FieldBar {
   private readonly ticks = document.createElement('div');
   private readonly phase = document.createElement('p');
   private readonly play = document.createElement('button');
+  private readonly views = document.createElement('div');
   private battle: TacticalBattle | null = null;
   private stamps: { m: number; label: string; title: string; text: string }[] = [];
   private timer = 0;
@@ -38,6 +41,15 @@ export class FieldBar {
     const kick = document.createElement('p');
     kick.className = 'cg-fb-kick'; kick.textContent = 'Поле боя · схема по описаниям источников';
     head.append(kick, this.title, this.date);
+    /* the plan or the ground: one bar of hours for both */
+    this.views.className = 'cg-fb-views'; this.views.hidden = true;
+    this.views.setAttribute('role', 'group'); this.views.setAttribute('aria-label', 'Вид поля');
+    for (const [mode, name] of [['plan', 'План'], ['ground', 'Земля 1:1']] as const) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.view = mode; b.textContent = name; b.setAttribute('aria-pressed', String(mode === 'plan'));
+      b.addEventListener('click', () => { this.setView(mode); this.act.view?.(mode); this.act.touched(); });
+      this.views.append(b);
+    }
     this.time.className = 'cg-fb-time';
     this.range.type = 'range'; this.range.className = 'cg-fb-range'; this.range.step = '5';
     this.range.setAttribute('aria-label', 'Час сражения');
@@ -76,14 +88,19 @@ export class FieldBar {
     const links = document.createElement('div');
     links.className = 'cg-fb-links';
     links.append(more, up);
-    e.append(head, row, this.phase, legend, note, links);
+    e.append(head, this.views, row, this.phase, legend, note, links);
     host.append(e);
   }
 
   get open(): boolean { return !this.element.hidden; }
 
-  show(b: TacticalBattle, minutes?: number): number {
+  /** Which picture the buttons show as chosen. */
+  setView(mode: 'plan' | 'ground'): void { for (const b of this.views.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.view === mode)); }
+
+  show(b: TacticalBattle, minutes?: number, ground = false): number {
     this.battle = b;
+    this.views.hidden = !ground;
+    this.setView('plan');
     const first = isoToJdn(b.date.start);
     const at = (time: string, date?: string): number => (date ? isoToJdn(date) - first : 0) * 1440 + Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
     const times = [...b.phases.map((p) => at(p.time, p.date)), ...b.units.flatMap((u) => u.positions.map((p) => at(p.time, p.date)))];

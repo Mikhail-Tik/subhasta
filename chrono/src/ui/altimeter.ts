@@ -12,6 +12,8 @@ export interface AltimeterActions {
   level(l: Level): void;
   follow(t: FollowTarget | null): void;
   touched(): void;
+  /** onto the measured battlefield at 1:1, when the cartridge has one */
+  ground?(): void;
 }
 
 export class Altimeter {
@@ -67,7 +69,12 @@ export class Altimeter {
     const bench = document.createElement('a');
     bench.className = 'cg-alt-bench'; bench.href = '#bench'; bench.textContent = 'Солдаты 1:1 — стенд';
     bench.addEventListener('click', (e) => { e.preventDefault(); location.hash = 'bench'; location.reload(); });
-    this.element.append(scale, this.km, follow, bench);
+    /* the measured battlefield, at 1:1, where the cartridge has one */
+    const field = document.createElement('a');
+    field.className = 'cg-alt-bench'; field.href = '#ground'; field.textContent = 'Поле боя 1:1 — рельеф';
+    field.hidden = !act.ground;
+    field.addEventListener('click', (e) => { e.preventDefault(); act.ground?.(); });
+    this.element.append(scale, this.km, follow, field, bench);
     host.append(this.element);
     this.set('globe', null);
   }

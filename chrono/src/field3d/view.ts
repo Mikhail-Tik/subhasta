@@ -1,0 +1,744 @@
+/* field3d/view.ts — the battlefield at 1:1: the real relief, the sun of the hour, the units where the sources put them.
+
+   It opens from the plan, under the same panel and the same hours: the bar that moves the plan's units moves these, by the
+   same rule (core/battle.ts), and the sun with them. What stands on the ground is what the cartridge knows and no more:
+   - the land: measured (a radar model of the surface, the modern woods taken off by estimate), in one neutral colour,
+     because what grew on it in 1812 is not yet drawn from an old map;
+   - places and units: signs on poles where the records put them, and the road each came by; the sign is not a formation
+     and not a strength — the records give neither yet;
+   - the figures: one battalion of five hundred men to measure the field by, said to be what it is (a scale, not a unit
+     of the battle), which can be set down anywhere, formed in line, column or square, and marched.
+   It draws with the globe's renderer (one WebGL context for the page) while the globe waits. */
+import * as THREE from 'three';
+import { battleClock, unitsAt, type UnitAt } from '../core/battle';
+import type { EraIndex } from '../core/era';
+import { D2R } from '../core/math';
+import { PALETTE } from '../globe/tokens';
+import type { BattleUnit, FieldFeature, TacticalBattle } from '../types/chronoglobe';
+import { airOf, dayOfYear, localSun, MATERIAL, skyDome } from './common';
+import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from './crowd';
+import { Ground, groundBytes, type GroundManifest, ShadowMap, type Stream, TERRAIN_FS, TERRAIN_VS } from './ground';
+import './view.css';
+
+export interface FieldViewOptions {
+  renderer: THREE.WebGLRenderer;
+  /** the page's frame: the view's layer goes over the picture, under the panels */
+  host: HTMLElement;
+  ix: EraIndex;
+  battle: TacticalBattle;
+  ground: GroundManifest;
+  /** where the page's relief files are */
+  textures: string;
+  minutes: number;
+  /** the room the panels take: the view centres itself in the rest */
+  inset(): { left: number; bottom: number };
+}
+
+const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+const short = (s: string): string => s.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+const hex = (n: number): string => `#${n.toString(16).padStart(6, '0')}`;
+const RANK: Record<BattleUnit['level'], number> = { army: 0, corps: 1, division: 2, detachment: 3, brigade: 4, regiment: 5, battery: 6 };
+/** how far a record's place may be off, when the record says (in kilometres) */
+function roughKm(placed: string): number {
+  const m = /погрешность до ~?\s*([\d,.]+)\s*км/.exec(placed);
+  if (m) return Number(m[1]!.replace(',', '.'));
+  return /справочное значение|приблизительно/.test(placed) ? 1 : 0;
+}
+
+interface Line { pts: THREE.Vector3[]; width: number; colour: THREE.Color; lift: number; dash?: boolean; sign?: boolean }
+type Pick = { kind: 'place'; f: FieldFeature } | { kind: 'unit'; x: UnitAt } | { kind: 'hq'; who: string; place: string; placed: string; prov: TacticalBattle['hq'][number]['provenance'] };
+
+export class FieldView {
+  private readonly o: FieldViewOptions;
+  private readonly layer = document.createElement('div');
+  private readonly marks = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  private readonly card = document.createElement('section');
+  private readonly pickCard = document.createElement('aside');
+  private readonly readout = document.createElement('p');
+  private readonly scene = new THREE.Scene();
+  private readonly camera = new THREE.PerspectiveCamera(45, 1, 0.3, 70000);
+  private ground: Ground | null = null;
+  private shadow: ShadowMap | null = null;
+  private crowd: Crowd | null = null;
+  private sky = skyDome();
+  private terrainMat: THREE.ShaderMaterial | null = null;
+  private trailMesh: THREE.Mesh | null = null;
+  private readonly owned: { dispose(): void }[] = [];
+  private raf = 0;
+  private dead = false;
+  private last = performance.now();
+  private minutes: number;
+  private units: UnitAt[] = [];
+  private picked: Pick | null = null;
+  private sunNow = new THREE.Vector3(0, 1, 0);
+  /* the camera: what is wanted (rig), and where it is (pos, look), brought together on a damped spring */
+  private rig = { mode: 'orbit' as 'orbit' | 'walk', tx: 0, tz: 0, dist: 6000, pitch: 34, bearing: 290, wx: 0, wz: 0, wb: 0, wt: -2 };
+  private readonly pos = new THREE.Vector3(0, 4000, 6000);
+  private readonly look = new THREE.Vector3();
+  private readonly keys = new Set<string>();
+  private drag: { x: number; y: number; pan: boolean; moved: number } | null = null;
+  private readonly pointers = new Map<number, { x: number; y: number }>();
+  /* the scale battalion */
+  private drill = 0;
+  private bat = { on: true, x: 0, z: 0, yaw: -Math.PI / 2, form: 'line' as Formation, from: 'line' as Formation, since: -99, march: -1, placing: false };
+  private batRow = 0;
+  private readonly batSpec: UnitSpec = { id: 'scale', name: 'Мерка', kind: 'foot', men: 500, files: 167, ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: 36, headgear: 'kiver', palette: 0, stride: 0.7 };
+  private readonly size = new THREE.Vector2();
+  private readonly want = new THREE.Vector3();
+  private readonly at = new THREE.Vector3();
+
+  constructor(o: FieldViewOptions) {
+    this.o = o;
+    this.minutes = o.minutes;
+    this.layer.className = 'cg-g';
+    this.marks.setAttribute('class', 'cg-g-marks');
+    this.marks.setAttribute('aria-hidden', 'true');
+    this.layer.append(this.marks);
+    this.buildCard();
+    this.pickCard.className = 'cg-g-pick'; this.pickCard.hidden = true;
+    const credit = document.createElement('p');
+    credit.className = 'cg-g-credit';
+    credit.textContent = `Рельеф: ${o.ground.source.notice}`;
+    const loading = document.createElement('p');
+    loading.className = 'cg-g-loading'; loading.textContent = 'Поднимается рельеф поля…';
+    this.layer.append(this.card, this.pickCard, credit, loading);
+    o.host.append(this.layer);
+    this.scene.add(this.sky.mesh);
+    this.listen();
+  }
+
+  /** Reads the files, builds the land, and starts drawing. */
+  async load(): Promise<void> {
+    const base = this.o.textures, f = this.o.ground.files;
+    const [raw, s] = await Promise.all([
+      fetch(base + f.ground).then((r) => { if (!r.ok) throw new Error(f.ground); return r.json(); }),
+      fetch(base + f.streams).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ]);
+    if (this.dead) return;
+    const { heights, marks } = groundBytes(raw);
+    const g = new Ground(this.o.ground, heights, marks);
+    this.ground = g;
+    this.owned.push(g);
+    this.shadow = new ShadowMap(g);
+    this.owned.push(this.shadow);
+
+    /* the figures' engine, standing on these heights, in these shadows */
+    const crowd = new Crowd(g.heightTex, g.grid, 8, 4);
+    crowd.terrain(this.shadow.target.texture, g.curve);
+    crowd.palette(0, { ...MATERIAL });
+    this.crowd = crowd;
+    this.owned.push(crowd);
+    this.scene.add(crowd.group);
+    this.batRow = crowd.add(this.batSpec);
+
+    /* the land */
+    const u = crowd.uniforms;
+    const terrainUniforms = {
+      uSun: u.uSun!, uSunColour: u.uSunColour!, uSky: u.uSky!, uGround: u.uGround!, uFog: u.uFog!, uFogDensity: u.uFogDensity!, uEye: u.uEye!,
+      uShadeMap: { value: this.shadow.target.texture }, uCover: { value: g.coverTex }, uGrid: { value: g.grid }, uYRef: { value: g.yRef }, uCurveK: { value: g.curve },
+      uShowCover: { value: 0 }, uContours: { value: 1 }, uRing: { value: new THREE.Vector4(0, 0, 0, 0) }, uRingColour: { value: new THREE.Color('#7a2418') }, uSide: { value: 0 },
+    };
+    this.terrainMat = new THREE.ShaderMaterial({ uniforms: terrainUniforms, vertexShader: TERRAIN_VS, fragmentShader: TERRAIN_FS });
+    const sideMat = new THREE.ShaderMaterial({ uniforms: { ...terrainUniforms, uSide: { value: 1 } }, vertexShader: TERRAIN_VS, fragmentShader: TERRAIN_FS, side: THREE.DoubleSide });
+    const land = new THREE.Mesh(g.surface(), this.terrainMat);
+    const sides = new THREE.Mesh(g.sides(40), sideMat);
+    this.scene.add(land, sides);
+    this.owned.push(land.geometry, sides.geometry, this.terrainMat, sideMat);
+
+    /* the watercourses the land gathers water in; the roads and arrows of the units (rebuilt with the hour) */
+    const lineMat = this.lineMaterial();
+    this.owned.push(lineMat);
+    if (s) {
+      const water = new THREE.Mesh(this.ribbons(g.streams(s).map((w: Stream) => ({ pts: w.pts, width: 0.55 + w.cls * 0.14, colour: new THREE.Color('#2f4d68'), lift: 0.25 }))), lineMat);
+      water.renderOrder = 1; water.frustumCulled = false;
+      this.owned.push(water.geometry);
+      this.scene.add(water);
+    }
+    this.trailMesh = new THREE.Mesh(new THREE.BufferGeometry(), lineMat);
+    this.trailMesh.renderOrder = 2; this.trailMesh.frustumCulled = false;
+    this.scene.add(this.trailMesh);
+
+    /* the scale battalion stands behind the work nearest the battle's centre (or at the centre), facing the other side */
+    const c0 = g.toLocal(this.o.battle.centre.lat, this.o.battle.centre.lng);
+    const works = this.o.battle.features.filter((x) => x.point && (x.kind === 'fleche' || x.kind === 'redoubt' || x.kind === 'battery'))
+      .map((x) => g.toLocal(x.point!.lat, x.point!.lng)).sort((a, b) => Math.hypot(a.x - c0.x, a.z - c0.z) - Math.hypot(b.x - c0.x, b.z - c0.z));
+    const at = works[0] ?? c0;
+    const face = this.facing(at.x, at.z);
+    this.bat.x = at.x + Math.sin(face) * -90; this.bat.z = at.z - Math.cos(face) * -90; this.bat.yaw = face;
+
+    this.setMinutes(this.minutes);
+    this.fillViews();
+    this.preset(0, true);
+    this.layer.classList.add('cg-g-ready');
+    this.raf = requestAnimationFrame(this.frame);
+  }
+
+  /** The hour on the battle's clock: the sun, the units, their roads. */
+  setMinutes(m: number): void {
+    this.minutes = m;
+    const g = this.ground, crowd = this.crowd;
+    if (!g || !crowd) return;
+    const b = this.o.battle;
+    const day = dayOfYear(b.date.start) + Math.floor(m / 1440), hour = (((m % 1440) + 1440) % 1440) / 60;
+    this.sunNow = localSun(g.m.origin.lat, g.m.origin.lng, day, hour);
+    const air = airOf(this.sunNow);
+    crowd.light(this.sunNow, air.sky, air.bounce, air.fog, 0.00011);
+    (crowd.uniforms.uSunColour!.value as THREE.Color).copy(air.sunColour);
+    this.sky.set(air);
+    this.scene.background = air.horizon;
+    this.units = unitsAt(b, m).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
+    /* the roads the units came by (dashed) and where they are going (an arrow), laid on the ground */
+    const lines: Line[] = [];
+    for (const x of this.units) {
+      const col = new THREE.Color(this.colourOf(x.u.side));
+      const path = [...x.trail, { lat: x.lat, lng: x.lng }].map((p) => g.toLocal(p.lat, p.lng));
+      if (path.length > 1) lines.push({ pts: this.dense(path), width: 1.2, colour: col, lift: 0.6, dash: true });
+      if (x.next) {
+        const a = g.toLocal(x.lat, x.lng), n = g.toLocal(x.next.lat, x.next.lng), len = Math.hypot(n.x - a.x, n.z - a.z);
+        if (len > 60) {
+          const ux = (n.x - a.x) / len, uz = (n.z - a.z) / len, tip = Math.min(160, len * 0.35);
+          const neck = { x: n.x - ux * tip, z: n.z - uz * tip };
+          lines.push({ pts: this.dense([a, neck]), width: 1.6, colour: col, lift: 0.8, sign: true });
+          lines.push({ pts: this.dense([neck, n]), width: 0, colour: col, lift: 0.8, sign: true });
+        }
+      }
+    }
+    if (this.trailMesh) { this.trailMesh.geometry.dispose(); this.trailMesh.geometry = this.ribbons(lines); }
+    if (this.picked?.kind === 'unit') {
+      const id = this.picked.x.u.id, now = this.units.find((x) => x.u.id === id);
+      if (now) this.picked = { kind: 'unit', x: now };
+    }
+    this.ring();
+  }
+
+  dispose(): void {
+    this.dead = true;
+    cancelAnimationFrame(this.raf);
+    removeEventListener('keydown', this.onKeyDown, true); removeEventListener('keyup', this.onKeyUp); removeEventListener('blur', this.onBlur);
+    if (this.trailMesh) this.trailMesh.geometry.dispose();
+    for (const d of this.owned) d.dispose();
+    this.sky.dispose();
+    this.layer.remove();
+  }
+
+  /* ───────── the frame ───────── */
+  private readonly frame = (now: number): void => {
+    if (this.dead) return;
+    this.raf = requestAnimationFrame(this.frame);
+    const dt = Math.min(0.1, (now - this.last) / 1000);
+    this.last = now;
+    this.drill += dt;
+    const g = this.ground!, r = this.o.renderer, crowd = this.crowd!;
+    const size = r.getSize(this.size);
+    const w = Math.max(1, size.x), h = Math.max(1, size.y), inset = this.o.inset();
+    this.camera.aspect = w / h;
+    this.camera.setViewOffset(w, h, -inset.left / 2, inset.bottom / 2, w, h);
+    this.steer(dt);
+    const above = this.camera.position.y - g.heightAt(this.camera.position.x, this.camera.position.z);
+    this.camera.near = Math.min(150, Math.max(0.25, above * 0.2));
+    this.camera.updateProjectionMatrix();
+    (crowd.uniforms.uEye!.value as THREE.Vector3).copy(this.camera.position);
+    crowd.uniforms.uFogDensity!.value = 0.00012 * (1 - 0.7 * Math.min(1, Math.max(0, (above - 200) / 3500)));
+    crowd.set(this.batRow, this.battalion());
+    crowd.update(this.camera, this.drill);
+    this.shadow!.bake(r, this.sunNow);
+    this.sky.mesh.position.copy(this.camera.position);
+    r.render(this.scene, this.camera);
+    this.draw(w, h, above);
+  };
+
+  /* ───────── the camera ───────── */
+  private steer(dt: number): void {
+    const g = this.ground!, rig = this.rig;
+    const want = this.want, at = this.at;
+    if (rig.mode === 'walk') {
+      for (const k of this.keys) {
+        const run = this.keys.has('shift') ? 5 : 1.6, b = rig.wb * D2R;
+        const fx = Math.sin(b), fz = -Math.cos(b);
+        if (k === 'w' || k === 'arrowup') { rig.wx += fx * run * dt; rig.wz += fz * run * dt; }
+        if (k === 's' || k === 'arrowdown') { rig.wx -= fx * run * dt; rig.wz -= fz * run * dt; }
+        if (k === 'a') { rig.wx -= -fz * run * dt; rig.wz -= fx * run * dt; }
+        if (k === 'd') { rig.wx += -fz * run * dt; rig.wz += fx * run * dt; }
+        if (k === 'arrowleft' || k === 'q') rig.wb -= 50 * dt;
+        if (k === 'arrowright' || k === 'e') rig.wb += 50 * dt;
+      }
+      const b = rig.wb * D2R, t = rig.wt * D2R;
+      want.set(rig.wx, g.heightAt(rig.wx, rig.wz) + 1.7, rig.wz);
+      at.set(want.x + Math.sin(b) * Math.cos(t) * 60, want.y + Math.sin(t) * 60, want.z - Math.cos(b) * Math.cos(t) * 60);
+    } else {
+      const b = rig.bearing * D2R, e = rig.pitch * D2R;
+      const ty = g.heightAt(rig.tx, rig.tz);
+      at.set(rig.tx, ty, rig.tz);
+      want.set(rig.tx - Math.sin(b) * rig.dist * Math.cos(e), ty + rig.dist * Math.sin(e), rig.tz + Math.cos(b) * rig.dist * Math.cos(e));
+    }
+    const k = 1 - Math.exp(-dt / 0.32);
+    this.pos.lerp(want, k);
+    this.look.lerp(at, k);
+    const floor = g.heightAt(this.pos.x, this.pos.z) + (rig.mode === 'walk' ? 1.2 : 2);
+    if (this.pos.y < floor) this.pos.y = floor;
+    this.camera.position.copy(this.pos);
+    this.camera.lookAt(this.look);
+  }
+
+  /** A view: 0 the whole field from above; then the works on the ground, then the headquarters, at a man's height. */
+  private presets(): { name: string; go(): void }[] {
+    const g = this.ground!, b = this.o.battle;
+    const out: { name: string; go(): void }[] = [];
+    const c = g.toLocal(b.centre.lat, b.centre.lng);
+    out.push({ name: 'Над полем', go: () => Object.assign(this.rig, { mode: 'orbit', tx: c.x, tz: c.z, dist: b.extentKm * 820, pitch: 33, bearing: 292 }) });
+    for (const f of b.features) {
+      if (!f.point || !(f.kind === 'fleche' || f.kind === 'battery' || f.kind === 'redoubt')) continue;
+      const p = g.toLocal(f.point.lat, f.point.lng);
+      out.push({ name: short(f.name), go: () => this.walkTo(p.x, p.z, this.facing(p.x, p.z) / D2R) });
+    }
+    const seen = new Set<string>();
+    for (const q of b.hq) {
+      if (seen.has(q.who)) continue;
+      seen.add(q.who);
+      const p = g.toLocal(q.coord.lat, q.coord.lng);
+      const side = q.personId ? this.o.ix.people.get(q.personId)?.side : undefined;
+      out.push({ name: `${q.who}: ставка`, go: () => this.walkTo(p.x, p.z, this.facing(p.x, p.z, side) / D2R) });
+    }
+    return out;
+  }
+  private preset(i: number, snap = false): void {
+    this.presets()[i]?.go();
+    if (snap) { this.steer(10); }
+  }
+  private walkTo(x: number, z: number, bearing: number): void { Object.assign(this.rig, { mode: 'walk', wx: x, wz: z, wb: bearing, wt: -1.5 }); }
+  /** The side a point belongs to: the side of the record that stands nearest it. */
+  private sideAt(x: number, z: number): string {
+    const g = this.ground!;
+    let owner = '', best = Infinity;
+    for (const u of this.o.battle.units) for (const p of u.positions) {
+      const q = g.toLocal(p.coord.lat, p.coord.lng), d = Math.hypot(q.x - x, q.z - z);
+      if (d < best) { best = d; owner = u.side; }
+    }
+    return owner;
+  }
+  /** Which way a man at a point looks: towards the other side — its headquarters where a record puts one, else the middle of
+   *  its units' records. The side of the point is given, or that of the record nearest it. */
+  private facing(x: number, z: number, own?: string): number {
+    const g = this.ground!, b = this.o.battle, ix = this.o.ix, side = own ?? this.sideAt(x, z);
+    let pts = b.hq.filter((q) => { const s = q.personId ? ix.people.get(q.personId)?.side : undefined; return !!s && s !== side; })
+      .map((q) => g.toLocal(q.coord.lat, q.coord.lng));
+    if (!pts.length) pts = b.units.filter((u) => u.side !== side).flatMap((u) => u.positions.map((p) => g.toLocal(p.coord.lat, p.coord.lng)));
+    if (!pts.length) return 0;
+    const cx = pts.reduce((n, q) => n + q.x, 0) / pts.length, cz = pts.reduce((n, q) => n + q.z, 0) / pts.length;
+    return Math.atan2(cx - x, -(cz - z));
+  }
+
+  /* ───────── the scale battalion ───────── */
+  private battalion(): UnitPose {
+    const B = this.bat;
+    const blend = Math.min(1, Math.max(0, (this.drill - B.since) / 6));
+    let x = B.x, z = B.z, yaw = B.yaw, gait: Gait = 'order', odometer = 0;
+    if (B.march >= 0) {
+      /* at the ordinary step, out 240 m and back, turning about at each end */
+      const speed = 1.05, run = (this.drill - B.march) * speed, leg = 240, lap = run % (leg * 2);
+      const out = lap < leg, along = out ? lap : leg * 2 - lap;
+      x = B.x + Math.sin(B.yaw) * along; z = B.z - Math.cos(B.yaw) * along;
+      yaw = out ? B.yaw : B.yaw + Math.PI;
+      gait = 'march'; odometer = run;
+    }
+    return { x, z, yaw, form: blend < 1 ? B.from : B.form, formTo: B.form, blend, gait, odometer, alive: this.bat.on ? 1 : 0 };
+  }
+  private form(f: Formation): void {
+    if (f === this.bat.form) return;
+    this.bat.from = this.bat.form; this.bat.form = f; this.bat.since = this.drill;
+  }
+
+  /* ───────── things laid on the ground: watercourses, roads, arrows ───────── */
+  private dense(path: { x: number; z: number }[]): THREE.Vector3[] {
+    const g = this.ground!, out: THREE.Vector3[] = [];
+    for (let k = 0; k < path.length - 1; k++) {
+      const a = path[k]!, b = path[k + 1]!, n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 20));
+      for (let s = 0; s < n; s++) { const x = a.x + ((b.x - a.x) * s) / n, z = a.z + ((b.z - a.z) * s) / n; out.push(new THREE.Vector3(x, g.heightAt(x, z), z)); }
+    }
+    const l = path[path.length - 1]!;
+    out.push(new THREE.Vector3(l.x, g.heightAt(l.x, l.z), l.z));
+    return out;
+  }
+  /** Lines along the ground, as one geometry: each vertex is a point of the line and its sideways reach; the shader widens the
+   *  line with distance (a watercourse stays a thin ink line under the eye and still reads from three kilometres up). A width
+   *  of 0 draws the line as a point at its end: an arrow's head. */
+  private ribbons(lines: Line[]): THREE.BufferGeometry {
+    const pos: number[] = [], off: number[] = [], col: number[] = [], along: number[] = [];
+    for (const l of lines) {
+      const n = l.pts.length;
+      if (n < 2) continue;
+      let run = 0;
+      const head = l.width === 0;
+      for (let k = 0; k < n - 1; k++) {
+        const a = l.pts[k]!, b = l.pts[k + 1]!;
+        const dx = b.x - a.x, dz = b.z - a.z, len = Math.hypot(dx, dz) || 1;
+        const px = -dz / len, pz = dx / len;
+        const wa = head ? 5.5 * (1 - k / (n - 1)) : l.width, wb = head ? 5.5 * (1 - (k + 1) / (n - 1)) : l.width;
+        const ya = a.y + l.lift, yb = b.y + l.lift;
+        /* two triangles facing up: a+, b+, a−, then b+, b−, a− */
+        const v: [THREE.Vector3, number, number][] = [[a, wa, 1], [b, wb, 1], [a, wa, -1], [b, wb, 1], [b, wb, -1], [a, wa, -1]];
+        const r0 = run, r1 = run + len;
+        run = r1;
+        for (const [q, w, side] of v) {
+          pos.push(q.x, q === a ? ya : yb, q.z);
+          off.push(px * w * side, pz * w * side);
+          col.push(l.colour.r, l.colour.g, l.colour.b);
+          along.push(l.dash ? (q === a ? r0 : r1) : l.sign ? -2 : -1);
+        }
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('aOff', new THREE.Float32BufferAttribute(off, 2));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    geo.setAttribute('aAlong', new THREE.Float32BufferAttribute(along, 1));
+    return geo;
+  }
+  private lineMaterial(): THREE.ShaderMaterial {
+    const u = this.crowd!.uniforms;
+    return new THREE.ShaderMaterial({
+      uniforms: { uFog: u.uFog!, uFogDensity: u.uFogDensity!, uEye: u.uEye! },
+      vertexShader: `attribute vec3 color; attribute float aAlong; attribute vec2 aOff; uniform vec3 uEye;
+        varying vec3 vC; varying float vA; varying vec3 vW; varying float vD;
+        void main(){
+          vC = color; vA = aAlong;
+          vec4 w = modelMatrix * vec4(position, 1.0);
+          float d = length(w.xyz - uEye);
+          /* a pixel's width is about d / 1100 at this camera: aOff is the line's half-width in pixels, never under 0.3 m on the ground */
+          w.xz += aOff * max(0.3, d * 0.0009);
+          vW = w.xyz; vD = d;
+          gl_Position = projectionMatrix * viewMatrix * w; }`,
+      /* aAlong: the distance along a dashed road; -2 an arrow; -1 a watercourse. Roads and arrows are the map's signs: they fade
+         away under the eye (a man on the field sees the field), watercourses only right at his feet */
+      fragmentShader: `varying vec3 vC; varying float vA; varying vec3 vW; varying float vD; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
+        void main(){ if (vA >= 0.0 && fract(vA / max(34.0, vD * 0.012)) > 0.55) discard;
+          vec3 c = mix(vC, uFog, clamp(1.0 - exp(-uFogDensity * uFogDensity * vD * vD), 0.0, 1.0));
+          bool sign = vA >= 0.0 || vA < -1.5;
+          float a = sign ? smoothstep(90.0, 320.0, vD) : smoothstep(8.0, 40.0, vD);
+          gl_FragColor = vec4(c, 0.88 * a); }`,
+      transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4,
+    });
+  }
+
+  private colourOf(side: string): string { return hex(PALETTE[this.o.ix.pkg.factions.find((s) => s.id === side)?.color ?? 'parchment']); }
+
+  /** The ring of the picked place or unit, when its record says how far off it may be. */
+  private ring(): void {
+    const g = this.ground, u = this.terrainMat?.uniforms.uRing;
+    if (!g || !u) return;
+    const v = u.value as THREE.Vector4;
+    v.set(0, 0, 0, 0);
+    const p = this.picked;
+    if (!p) return;
+    const ll = p.kind === 'place' ? p.f.point : p.kind === 'unit' ? { lat: p.x.lat, lng: p.x.lng } : null;
+    const km = p.kind === 'place' ? roughKm(p.f.placed) : p.kind === 'unit' ? roughKm(p.x.u.positions[p.x.record]?.placed ?? '') : roughKm(p.placed);
+    if (!ll || !km) return;
+    const q = g.toLocal(ll.lat, ll.lng);
+    v.set(q.x, q.z, km * 1000, 1);
+  }
+
+  /* ───────── the signs over the ground: places, units, headquarters ───────── */
+  private draw(w: number, h: number, above: number): void {
+    const g = this.ground!, b = this.o.battle, cam = this.camera;
+    this.marks.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const v = new THREE.Vector3();
+    const project = (x: number, y: number, z: number): [number, number] | null => {
+      v.set(x, y, z).project(cam);
+      if (v.z > 1 || v.z < -1) return null;
+      return [(v.x * 0.5 + 0.5) * w, (-v.y * 0.5 + 0.5) * h];
+    };
+    const low = above < 450;
+    const hidden = (x: number, y: number, z: number): boolean => {
+      if (!low) return false;
+      const to = new THREE.Vector3(x, y + 3, z).sub(cam.position), d = to.length();
+      const hit = g.pick(cam.position, to.normalize(), d);
+      return !!hit && hit.distanceTo(cam.position) < d - 25;
+    };
+    const taken: { x: number; y: number; w: number; h: number }[] = [];
+    const free = (r: { x: number; y: number; w: number; h: number }): boolean => {
+      if (taken.some((t) => r.x < t.x + t.w && t.x < r.x + r.w && r.y < t.y + t.h && t.y < r.y + r.h)) return false;
+      taken.push(r);
+      return true;
+    };
+    const out: string[] = [];
+    const labels: string[] = [];
+    const pickedId = this.picked?.kind === 'unit' ? this.picked.x.u.id : this.picked?.kind === 'place' ? this.picked.f.id : this.picked?.kind === 'hq' ? `hq:${this.picked.who}` : '';
+    /* places */
+    for (const f of b.features) {
+      if (!f.point) continue;
+      const q = g.toLocal(f.point.lat, f.point.lng), y = g.heightAt(q.x, q.z);
+      const s = project(q.x, y, q.z);
+      if (!s) continue;
+      const work = f.kind === 'fleche' || f.kind === 'battery' || f.kind === 'redoubt';
+      const behind = hidden(q.x, y, q.z), on = pickedId === f.id;
+      const cls = `cg-g-place${work ? ' cg-g-work' : ''}${behind ? ' cg-g-behind' : ''}${on ? ' cg-g-on' : ''}`;
+      out.push(`<g class="${cls}" data-k="place:${esc(f.id)}">${work ? `<rect x="${(s[0] - 4).toFixed(1)}" y="${(s[1] - 4).toFixed(1)}" width="8" height="8"/>` : `<circle cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="3.2"/>`}`);
+      const name = short(f.name), tw = name.length * (work ? 6.6 : 7.4) + 6;
+      const box = { x: s[0] + 8, y: s[1] - 20, w: tw, h: 17 };
+      if (on || free(box)) labels.push(`<text class="${cls}" data-k="place:${esc(f.id)}" x="${(s[0] + 9).toFixed(1)}" y="${(s[1] - 9).toFixed(1)}">${esc(name)}</text>`);
+      out.push('</g>');
+    }
+    /* units: a sign on a pole over the spot the record puts them at; the signs are reserved first, so no name covers one */
+    for (const x of this.units) {
+      const q = g.toLocal(x.lat, x.lng), s = project(q.x, g.heightAt(q.x, q.z), q.z);
+      if (s) taken.push({ x: s[0] - 12, y: s[1] - (30 + (6 - RANK[x.u.level]) * 3) - 7, w: 24, h: 14 });
+    }
+    for (const x of this.units) {
+      const q = g.toLocal(x.lat, x.lng), y = g.heightAt(q.x, q.z);
+      const s = project(q.x, y, q.z);
+      if (!s) continue;
+      const on = pickedId === x.u.id, behind = hidden(q.x, y, q.z);
+      const tall = 30 + (6 - RANK[x.u.level]) * 3, top = s[1] - tall;
+      const col = this.colourOf(x.u.side);
+      const sign = x.u.arm === 'cavalry' || x.u.arm === 'cossacks' ? `<path d="M${s[0] - 11} ${top + 6} L${s[0] + 11} ${top - 6}"/>`
+        : x.u.arm === 'artillery' ? `<circle cx="${s[0]}" cy="${top}" r="2.4"/>`
+        : `<path d="M${s[0] - 11} ${top - 6} L${s[0] + 11} ${top + 6} M${s[0] + 11} ${top - 6} L${s[0] - 11} ${top + 6}"/>`;
+      const cls = `cg-g-unit${x.stale ? ' cg-g-stale' : ''}${x.state === 'reserve' ? ' cg-g-reserve' : ''}${behind ? ' cg-g-behind' : ''}${on ? ' cg-g-on' : ''}`;
+      out.push(`<g class="${cls}" data-k="unit:${esc(x.u.id)}"><line x1="${s[0].toFixed(1)}" y1="${s[1].toFixed(1)}" x2="${s[0].toFixed(1)}" y2="${(top + 7).toFixed(1)}"/>`
+        + `<circle class="cg-g-foot" cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="2"/>`
+        + `<rect x="${(s[0] - 11).toFixed(1)}" y="${(top - 6).toFixed(1)}" width="22" height="12" fill="${col}"/>${sign}</g>`);
+      const name = short(x.u.name), tw = name.length * 6.2 + 6;
+      const box = { x: s[0] + 14, y: top - 9, w: tw, h: 15 };
+      if (on || (!behind && free(box))) labels.push(`<text class="cg-g-uname${x.stale ? ' cg-g-stale' : ''}${on ? ' cg-g-on' : ''}" data-k="unit:${esc(x.u.id)}" x="${(s[0] + 15).toFixed(1)}" y="${(top + 0.5).toFixed(1)}">${esc(name)}</text>`);
+    }
+    /* headquarters: who stood where, by the latest record up to this hour */
+    const at = battleClock(b);
+    const last = new Map<string, TacticalBattle['hq'][number]>();
+    for (const q of [...b.hq].sort((p, r) => at(p.time, p.date) - at(r.time, r.date))) if (at(q.time, q.date) <= this.minutes) last.set(q.who, q);
+    for (const [who, q] of last) {
+      const p = g.toLocal(q.coord.lat, q.coord.lng), y = g.heightAt(p.x, p.z), s = project(p.x, y, p.z);
+      if (!s) continue;
+      const on = pickedId === `hq:${who}`;
+      out.push(`<g class="cg-g-hq${on ? ' cg-g-on' : ''}" data-k="hq:${esc(who)}"><line x1="${s[0].toFixed(1)}" y1="${s[1].toFixed(1)}" x2="${s[0].toFixed(1)}" y2="${(s[1] - 46).toFixed(1)}"/><path d="M${s[0].toFixed(1)} ${(s[1] - 46).toFixed(1)} l15 5 l-15 5z"/></g>`);
+      if (on || free({ x: s[0] + 18, y: s[1] - 52, w: who.length * 8 + 8, h: 17 })) labels.push(`<text class="cg-g-who" data-k="hq:${esc(who)}" x="${(s[0] + 19).toFixed(1)}" y="${(s[1] - 39).toFixed(1)}">${esc(who)}</text>`);
+    }
+    this.marks.innerHTML = out.join('') + labels.join('');
+    /* the readout: where the eye looks, how high the ground is there */
+    const ll = g.toLatLng(this.look.x, this.look.z);
+    const alt = g.altitude(this.look.x, this.look.z);
+    this.readout.textContent = `${ll.lat.toFixed(4)}° с. ш. · ${ll.lng.toFixed(4)}° в. д. · земля ${alt.toFixed(0)} м над морем · глаз ${Math.max(0, above).toFixed(0)} м над землёй`;
+    this.drawPick();
+  }
+
+  private drawPick(): void {
+    const p = this.picked, el = this.pickCard;
+    if (!p) { el.hidden = true; return; }
+    const prov = p.kind === 'place' ? p.f.provenance : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.provenance : p.prov;
+    const src = prov ? this.o.ix.provenance(prov) : null;
+    const key = p.kind === 'place' ? `p${p.f.id}` : p.kind === 'unit' ? `u${p.x.u.id}${p.x.record}` : `h${p.who}`;
+    if (el.dataset.key === key && !el.hidden) return;
+    el.dataset.key = key;
+    const title = p.kind === 'place' ? p.f.name : p.kind === 'unit' ? p.x.u.name : p.who;
+    const placed = p.kind === 'place' ? p.f.placed : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.placed ?? '' : `${p.place}. ${p.placed}`;
+    const km = p.kind === 'place' ? roughKm(p.f.placed) : p.kind === 'unit' ? roughKm(placed) : roughKm(p.placed);
+    el.innerHTML = `<button type="button" class="cg-g-x" aria-label="Закрыть">×</button><p class="cg-g-kick">${p.kind === 'unit' ? 'Часть по записи' : p.kind === 'hq' ? 'Ставка по записи' : 'Место по записи'}</p><h3></h3><p class="cg-g-placed"></p>${km ? `<p class="cg-g-km">Место приблизительно: круг на земле — ${km.toLocaleString('ru-RU')} км.</p>` : ''}<p class="cg-g-src"></p>`;
+    (el.querySelector('h3') as HTMLElement).textContent = title;
+    (el.querySelector('.cg-g-placed') as HTMLElement).textContent = placed;
+    (el.querySelector('.cg-g-src') as HTMLElement).textContent = src ? `${src.author_or_institution ? `${src.author_or_institution}. ` : ''}${src.title}. ${src.citation_detail} · ${src.certainty}` : '';
+    el.querySelector('.cg-g-x')!.addEventListener('click', () => { this.picked = null; this.ring(); this.drawPick(); });
+    el.hidden = false;
+  }
+
+  /* ───────── the panel ───────── */
+  private buildCard(): void {
+    const o = this.o, c = this.card;
+    c.className = 'cg-g-card';
+    c.innerHTML = `<p class="cg-g-kick">Земля 1:1 · рельеф по радарной съёмке</p><h3></h3>
+      <div class="cg-g-views" role="group" aria-label="Виды"></div>
+      <div class="cg-g-toggles">
+        <label><input type="checkbox" data-t="contours" checked> горизонтали через 2,5 м</label>
+        <label><input type="checkbox" data-t="cover"> где высота земли — оценка</label>
+      </div>
+      <div class="cg-g-bat" role="group" aria-label="Мерка">
+        <label><input type="checkbox" data-t="bat" checked> мерка: батальон 500 чел.</label>
+        <span><button type="button" data-f="line" aria-pressed="true">линия</button><button type="button" data-f="column" aria-pressed="false">колонна</button><button type="button" data-f="square" aria-pressed="false">каре</button><button type="button" data-a="march" aria-pressed="false">шагом</button><button type="button" data-a="place">поставить…</button><button type="button" data-a="near">встать рядом</button></span>
+      </div>
+      <details class="cg-g-how"><summary>Что здесь точно, а что — нет</summary></details>`;
+    (c.querySelector('h3') as HTMLElement).textContent = o.ground.name;
+    /* on a phone the card folds to its name and views, so the field keeps the screen */
+    const more = document.createElement('button');
+    more.type = 'button'; more.className = 'cg-g-more'; more.textContent = 'ещё';
+    const fold = (on: boolean): void => { c.classList.toggle('cg-g-folded', on); more.setAttribute('aria-expanded', String(!on)); };
+    more.addEventListener('click', () => fold(!c.classList.contains('cg-g-folded')));
+    c.append(more);
+    fold(matchMedia('(max-width:760px),(max-aspect-ratio:4/5)').matches);
+    const how = c.querySelector('.cg-g-how') as HTMLElement;
+    const m = o.ground;
+    const items = [
+      `Рельеф измерен: ${m.source.title} — ${m.source.what}. Точки через ≈${m.grid.cellMetres[0].toFixed(0)}×${m.grid.cellMetres[1].toFixed(0)} м.`,
+      `Современный лес, сады и постройки сняты оценкой (${Math.round(m.stats.coverShare * 100)} % суши): высота крон измерена на опушках (медиана ${m.stats.stepMedian ?? '—'} м) и вычтена; под большим лесом земля известна с точностью до нескольких метров — включите «где высота — оценка».`,
+      'Покров 1812 года не нарисован: где были поля, луга, лес и деревни, покажет старая карта. Цвет земли — условный, один на всё поле.',
+      'Синие линии — водотоки, найденные по стоку воды с рельефа, а не ручьи с карты 1812 года. Заштриховано — Можайское водохранилище (1960); долина под ним неизвестна.',
+      'Знаки частей стоят там, куда их ставят записи плана, между записями — по прямой. Знак — не строй и не численность: их записи пока не дают.',
+      'Мерка — 500 человек в три шеренги, фронт ≈ 103 м: чтобы видеть размеры поля. Это не часть из источника; цвета сукна не раскрашены (штриховка).',
+      'Солнце — расчёт на этот час по местному солнечному времени; погода дня в записях пакета нет, небо условно ясное.',
+      `${m.source.notice}. ${m.source.disclaimer}.`,
+    ];
+    for (const t of items) { const p = document.createElement('p'); p.textContent = t; how.append(p); }
+    this.readout.className = 'cg-g-readout';
+    c.append(this.readout);
+    for (const i of c.querySelectorAll<HTMLInputElement>('input[data-t]')) i.addEventListener('change', () => {
+      const t = i.dataset.t, u = this.terrainMat?.uniforms;
+      if (t === 'contours' && u) u.uContours!.value = i.checked ? 1 : 0;
+      if (t === 'cover' && u) u.uShowCover!.value = i.checked ? 1 : 0;
+      if (t === 'bat') this.bat.on = i.checked;
+    });
+    for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-f]')) btn.addEventListener('click', () => {
+      this.form(btn.dataset.f as Formation);
+      for (const o2 of c.querySelectorAll('[data-f]')) o2.setAttribute('aria-pressed', String(o2 === btn));
+    });
+    c.querySelector('[data-a="march"]')!.addEventListener('click', (e) => {
+      const btn = e.currentTarget as HTMLButtonElement, on = this.bat.march < 0;
+      this.bat.march = on ? this.drill : -1;
+      btn.setAttribute('aria-pressed', String(on));
+      if (on) { this.form('column'); for (const o2 of c.querySelectorAll('[data-f]')) o2.setAttribute('aria-pressed', String((o2 as HTMLElement).dataset.f === 'column')); }
+    });
+    c.querySelector('[data-a="place"]')!.addEventListener('click', () => { this.bat.placing = true; this.layer.classList.add('cg-g-placing'); });
+    c.querySelector('[data-a="near"]')!.addEventListener('click', () => {
+      /* in front of the right flank, a few paces out, looking back along the front rank */
+      const p = this.battalion(), half = (this.batSpec.files * this.batSpec.fileSpacing) / 2;
+      const rx = Math.cos(p.yaw), rz = Math.sin(p.yaw), fx = Math.sin(p.yaw), fz = -Math.cos(p.yaw);
+      const ex = p.x + rx * (half + 7) + fx * 14, ez = p.z + rz * (half + 7) + fz * 14;
+      Object.assign(this.rig, { mode: 'walk', wx: ex, wz: ez, wb: Math.atan2(p.x + fx * 2 - ex, -(p.z + fz * 2 - ez)) / D2R, wt: -4 });
+    });
+  }
+  private fillViews(): void {
+    const box = this.card.querySelector('.cg-g-views') as HTMLElement;
+    box.replaceChildren();
+    this.presets().forEach((p, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.textContent = p.name;
+      btn.addEventListener('click', () => this.preset(i));
+      box.append(btn);
+    });
+  }
+
+  /* ───────── the hand ───────── */
+  private readonly onKeyDown = (e: KeyboardEvent): void => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    const control = (e.target as HTMLElement)?.closest?.('input,textarea,select,button,summary');
+    /* the film's own keys (space, Home, End: play and jump the film) wait while the ground is open; a focused control keeps
+       its own use of them */
+    if (k === ' ' || k === 'home' || k === 'end') { e.stopPropagation(); if (!control) e.preventDefault(); return; }
+    if ((e.target as HTMLElement)?.closest?.('input,textarea,select')) return;
+    if (!['w', 'a', 's', 'd', 'q', 'e', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift'].includes(k)) return;
+    if (this.rig.mode === 'walk') { this.keys.add(k); e.preventDefault(); return; }
+    const rig = this.rig, b = rig.bearing * D2R, s = rig.dist * 0.06;
+    if (k === 'w' || k === 'arrowup') { rig.tx += Math.sin(b) * s; rig.tz -= Math.cos(b) * s; }
+    else if (k === 's' || k === 'arrowdown') { rig.tx -= Math.sin(b) * s; rig.tz += Math.cos(b) * s; }
+    else if (k === 'a' || k === 'arrowleft') { rig.tx -= Math.cos(b) * s; rig.tz -= Math.sin(b) * s; }
+    else if (k === 'd' || k === 'arrowright') { rig.tx += Math.cos(b) * s; rig.tz += Math.sin(b) * s; }
+    else if (k === 'q') rig.bearing -= 10; else if (k === 'e') rig.bearing += 10;
+    e.preventDefault();
+  };
+  private readonly onKeyUp = (e: KeyboardEvent): void => { this.keys.delete(e.key.toLowerCase()); };
+  private readonly onBlur = (): void => { this.keys.clear(); };
+
+  private listen(): void {
+    const L = this.layer;
+    /* in the capture phase: the ground's keys are taken before the film's (they check defaultPrevented) */
+    addEventListener('keydown', this.onKeyDown, true); addEventListener('keyup', this.onKeyUp); addEventListener('blur', this.onBlur);
+    L.addEventListener('pointerdown', (e) => {
+      if ((e.target as Element).closest('.cg-g-card,.cg-g-pick,.cg-g-credit')) return;
+      const k = (e.target as Element).closest('[data-k]')?.getAttribute('data-k');
+      if (k) { this.select(k); return; }
+      L.setPointerCapture(e.pointerId);
+      this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      this.drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey, moved: 0 };
+    });
+    L.addEventListener('pointermove', (e) => {
+      const d = this.drag;
+      if (!d || !this.pointers.has(e.pointerId)) return;
+      const was = this.pointers.get(e.pointerId)!;
+      if (this.pointers.size === 2) {
+        const other = [...this.pointers.entries()].find(([id]) => id !== e.pointerId)![1];
+        const before = Math.hypot(was.x - other.x, was.y - other.y), after = Math.hypot(e.clientX - other.x, e.clientY - other.y);
+        this.zoom(before / Math.max(1, after));
+        this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        d.moved += 10;
+        return;
+      }
+      const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      d.x = e.clientX; d.y = e.clientY; d.moved += Math.abs(dx) + Math.abs(dy);
+      this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const rig = this.rig;
+      if (rig.mode === 'walk') { rig.wb -= dx * 0.18; rig.wt = Math.min(40, Math.max(-60, rig.wt + dy * 0.15)); return; }
+      if (d.pan) {
+        const b = rig.bearing * D2R, s = rig.dist / 650;
+        rig.tx += (-Math.cos(b) * dx - Math.sin(b) * dy) * s; rig.tz += (-Math.sin(b) * dx + Math.cos(b) * dy) * s;
+      } else { rig.bearing -= dx * 0.25; rig.pitch = Math.min(88, Math.max(1, rig.pitch + dy * 0.2)); }
+      this.clamp();
+    });
+    const end = (e: PointerEvent): void => {
+      const d = this.drag;
+      this.pointers.delete(e.pointerId);
+      if (this.pointers.size) return;
+      this.drag = null;
+      if (d && d.moved < 6 && this.bat.placing) {
+        const hit = this.hit(e);
+        if (hit) { this.bat.x = hit.x; this.bat.z = hit.z; this.bat.yaw = this.facing(hit.x, hit.z); if (this.bat.march >= 0) this.bat.march = this.drill; }
+        this.bat.placing = false; this.layer.classList.remove('cg-g-placing');
+      }
+    };
+    L.addEventListener('pointerup', end); L.addEventListener('pointercancel', end);
+    L.addEventListener('contextmenu', (e) => e.preventDefault());
+    L.addEventListener('dblclick', (e) => {
+      const hit = this.hit(e);
+      if (!hit) return;
+      const rig = this.rig;
+      if (rig.mode === 'walk') { rig.wx = hit.x; rig.wz = hit.z; return; }
+      rig.tx = hit.x; rig.tz = hit.z; rig.dist = Math.max(60, rig.dist * 0.55);
+    });
+    L.addEventListener('wheel', (e) => {
+      e.stopPropagation();                       /* the film's scroll does not see a wheel over the ground */
+      if ((e.target as Element).closest('.cg-g-card,.cg-g-pick')) return;
+      e.preventDefault();
+      if (this.rig.mode === 'walk') {
+        if (e.deltaY > 0 && this.rig.wt > -50) { this.leaveWalk(); return; }
+        const b = this.rig.wb * D2R, s = -Math.sign(e.deltaY) * 6;
+        this.rig.wx += Math.sin(b) * s; this.rig.wz -= Math.cos(b) * s;
+        return;
+      }
+      this.zoom(Math.exp(e.deltaY * 0.0012));
+    }, { passive: false });
+  }
+  private zoom(f: number): void {
+    const rig = this.rig;
+    if (rig.mode === 'walk') { if (f > 1.02) this.leaveWalk(); return; }
+    rig.dist = Math.min(16000, Math.max(8, rig.dist * f));
+  }
+  /** From a man's height back up to the orbit, over the same spot. */
+  private leaveWalk(): void {
+    const rig = this.rig;
+    Object.assign(rig, { mode: 'orbit', tx: rig.wx + Math.sin(rig.wb * D2R) * 40, tz: rig.wz - Math.cos(rig.wb * D2R) * 40, dist: 120, pitch: 14, bearing: rig.wb });
+  }
+  private clamp(): void {
+    const g = this.ground;
+    if (!g) return;
+    const [w0, n0, e0, s0] = g.bounds;
+    this.rig.tx = Math.min(e0, Math.max(w0, this.rig.tx)); this.rig.tz = Math.min(s0, Math.max(n0, this.rig.tz));
+  }
+  private hit(e: MouseEvent): THREE.Vector3 | null {
+    const g = this.ground;
+    if (!g) return null;
+    const r = this.layer.getBoundingClientRect();
+    const ndc = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera(ndc, this.camera);
+    return g.pick(ray.ray.origin, ray.ray.direction);
+  }
+  private select(k: string): void {
+    const [kind, ...rest] = k.split(':');
+    const id = rest.join(':'), b = this.o.battle;
+    if (kind === 'place') { const f = b.features.find((x) => x.id === id); if (f) this.picked = { kind: 'place', f }; }
+    else if (kind === 'unit') { const x = this.units.find((y) => y.u.id === id); if (x) this.picked = { kind: 'unit', x }; }
+    else if (kind === 'hq') {
+      const q = [...b.hq].reverse().find((y) => y.who === id);
+      if (q) this.picked = { kind: 'hq', who: q.who, place: q.place, placed: q.placed, prov: q.provenance };
+    }
+    this.ring();
+    this.drawPick();
+  }
+
+}

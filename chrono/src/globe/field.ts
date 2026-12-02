@@ -11,7 +11,7 @@
    battle, the hour and the camera: it keeps no other state. */
 import * as THREE from 'three';
 import type { EraIndex } from '../core/era';
-import { isoToJdn } from '../core/calendar';
+import { battleClock, unitsAt } from '../core/battle';
 import { llToVec } from '../core/math';
 import type { BattleUnit, FieldFeature, TacticalBattle } from '../types/chronoglobe';
 import { PALETTE } from './tokens';
@@ -143,24 +143,14 @@ export class Field {
     }
 
     /* the units at this hour: where the sources put them, the road they came by, an arrow to the next place */
-    const day0 = isoToJdn(b.date.start);
-    const at = (time: string, date?: string): number => (date ? isoToJdn(date) - day0 : 0) * 1440 + Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
+    const at = battleClock(b);
     const units: { u: BattleUnit; p: Pt; trail: Pt[]; next: Pt | null; back: boolean; state: string; stale: boolean }[] = [];
-    for (const u of b.units) {
-      const pos = u.positions.map((q) => ({ m: at(q.time, q.date), q })).sort((x, y) => x.m - y.m);
-      if (!pos.length || minutes < pos[0]!.m) continue;
-      let i = 0;
-      while (i < pos.length - 1 && pos[i + 1]!.m <= minutes) i++;
-      const a = pos[i]!, nb = pos[i + 1];
-      const f = nb ? Math.min(1, (minutes - a.m) / Math.max(1, nb.m - a.m)) : 0;
-      const lat = nb ? a.q.coord.lat + (nb.q.coord.lat - a.q.coord.lat) * f : a.q.coord.lat;
-      const lng = nb ? a.q.coord.lng + (nb.q.coord.lng - a.q.coord.lng) * f : a.q.coord.lng;
-      const p = ll(lat, lng);
+    for (const x of unitsAt(b, minutes)) {
+      const p = ll(x.lat, x.lng);
       if (!p) continue;
-      const trail = pos.slice(0, i + 1).map((x) => ll(x.q.coord.lat, x.q.coord.lng)).filter((x): x is Pt => !!x);
-      const moving = nb && f > 0 && (nb.q.state === 'attacking' || nb.q.state === 'withdrawing' || a.q.state === 'attacking');
+      const trail = x.trail.map((q) => ll(q.lat, q.lng)).filter((q): q is Pt => !!q);
       /* a unit no source has placed for half a day stands where it was last seen, pale */
-      units.push({ u, p, trail, next: moving ? ll(nb.q.coord.lat, nb.q.coord.lng) : null, back: nb?.q.state === 'withdrawing', state: a.q.state, stale: !nb && minutes - a.m > 720 });
+      units.push({ u: x.u, p, trail, next: x.next ? ll(x.next.lat, x.next.lng) : null, back: x.back, state: x.state, stale: x.stale });
     }
     units.sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
     const colourOf = (side: string): string => hex(PALETTE[this.ix.pkg.factions.find((s) => s.id === side)?.color ?? 'parchment']);

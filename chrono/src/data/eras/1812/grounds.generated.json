@@ -1,0 +1,81 @@
+{
+ "_generated": "by tools/terrain_borodino.py from the Copernicus DEM GLO-30 tile; do not edit",
+ "grounds": [
+  {
+   "battleId": "borodino",
+   "name": "Бородинское поле",
+   "files": {
+    "ground": "field/borodino-ground.json",
+    "streams": "field/borodino-streams.json"
+   },
+   "grid": {
+    "cols": 535,
+    "rows": 455,
+    "north": 55.571111111,
+    "west": 35.696666667,
+    "stepLat": 0.0002777777777777778,
+    "stepLng": 0.0004166666666666667,
+    "pixel": "point",
+    "cellMetres": [
+     26.237,
+     30.888
+    ]
+   },
+   "origin": {
+    "lat": 55.508,
+    "lng": 35.808
+   },
+   "heights": {
+    "base": 150.0,
+    "unit": 0.01,
+    "encoding": "uint16 little-endian, rows from north to south",
+    "min": 174.0,
+    "max": 259.43,
+    "datum": "над уровнем моря, по геоиду модели Copernicus DEM"
+   },
+   "marks": {
+    "1": "современный покров снят оценкой (лес, сады, постройки)",
+    "2": "полоса опушки, заполнена с обеих сторон",
+    "4": "вода Можайского водохранилища (с 1960 г.); долина под ней этой моделью не видна",
+    "8": "водоток по рельефу (расчёт стока), не по карте 1812 г.",
+    "16-240": "класс водотока: log2 площади водосбора"
+   },
+   "stats": {
+    "coverShare": 0.505,
+    "waterShare": 0.039,
+    "stepMedian": 13.4,
+    "stepIQR": [
+     9.3,
+     17.5
+    ],
+    "stepSamples": 12679,
+    "streamKm2": 0.4
+   },
+   "source": {
+    "title": "Copernicus DEM GLO-30 (Copernicus WorldDEM-30), тайл N55 E035",
+    "author": "DLR e.V., Airbus Defence and Space GmbH; Европейский союз и ЕКА (программа Copernicus)",
+    "kind": "набор картографических данных",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N55_00_E035_00_DEM/Copernicus_DSM_COG_10_N55_00_E035_00_DEM.tif",
+    "licence": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "sha256": "a2ee39667c757bebfb24bee5409e7ca438f1e88c77afe5b130d595ed22be9cc1",
+    "notice": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+    "what": "цифровая модель поверхности (радар TanDEM-X, съёмка 2010–2015 гг.): в лесах и посёлках — верх крон и крыш"
+   },
+   "method": [
+    "Квадрат 14 × 14 км вокруг середины листа сражения, точки модели через 1,5″ по долготе и 1″ по широте (≈26 × 31 м).",
+    "Современный лес, сады и постройки найдены по шероховатости и подъёму поверхности; край снят по середине ступени.",
+    "Высота крон измерена на опушках (открытая земля продолжена через край по прямой) и разнесена внутрь плавно; земля = поверхность − кроны; внутри большого леса высота земли — оценка, точность — несколько метров.",
+    "Вода Можайского водохранилища (1960) отмечена; долина реки под ней неизвестна.",
+    "Водотоки — по стоку с рельефа (понижения залиты, сток к круче из 8 соседей, водосбор от 0,4 км²).",
+    "Насыпи и выемки железной дороги (1870) и дорог остались в высотах."
+   ],
+   "sha256": {
+    "heights": "a23a71813186848f1f38deec6cbf425ba397c393c489274e37caf4e586d2a4e7",
+    "marks": "35e332799cf6f3c7e32a7c17d2c67db0be26b22687c21211912e062055766633",
+    "ground": "bbda5d8f7434b2d49cc66b4ec471d667f71fb9e6cc89f4c9b4864441548b2e94",
+    "streams": "3ee268ea6d76c04a568d0245e2ab9001ebbaf8d549e5b1710f8ef2d5d96c9b8d"
+   }
+  }
+ ]
+}

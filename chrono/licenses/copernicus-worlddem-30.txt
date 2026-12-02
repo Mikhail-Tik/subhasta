@@ -1,0 +1,18 @@
+The relief of the battlefields (docs/img/relief/field/*, made by tools/terrain_borodino.py) is derived from the
+Copernicus DEM GLO-30 (Copernicus WorldDEM-30), tile Copernicus_DSM_COG_10_N55_00_E035_00_DEM.
+
+It is adapted data, and carries the notice the licence asks for (Article 6(b)):
+
+  produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided
+  under COPERNICUS by the European Union and ESA; all rights reserved
+
+and its disclaimer (Article 6(c)):
+
+  The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any
+  use of the Copernicus WorldDEM-30
+
+Licence (free, worldwide, without limitation in time; reproduction, distribution and adaptation allowed with the notices
+above, which pass on to anyone the data is given to; no endorsement by the provider is implied):
+  https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf
+Source tile:
+  https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N55_00_E035_00_DEM/Copernicus_DSM_COG_10_N55_00_E035_00_DEM.tif

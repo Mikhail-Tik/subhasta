@@ -11,9 +11,11 @@ import './ui/styles/depth.css';
 import { isoToJdn } from './core/calendar';
 import { Clock } from './core/clock';
 import { loadEra } from './core/load';
-import { CARTRIDGES, DEFAULT_CARTRIDGE } from './data/eras';
+import { CARTRIDGES, DEFAULT_CARTRIDGE, GROUNDS } from './data/eras';
 import rivers from './data/geo/rivers.json';
 import { startBench } from './field3d/bench';
+import { readGrounds } from './field3d/ground';
+import { FieldView } from './field3d/view';
 import { Stage } from './globe/stage';
 import { PALETTE } from './globe/tokens';
 import { Altimeter } from './ui/altimeter';
@@ -28,7 +30,9 @@ declare global { interface Window { __CHRONO_TEX?: string; __CHRONO_ERA?: string
 function start(): void {
   const host = document.getElementById('chrono');
   if (!host) return;
-  const ix = loadEra(CARTRIDGES[window.__CHRONO_ERA ?? DEFAULT_CARTRIDGE] ?? CARTRIDGES[DEFAULT_CARTRIDGE]);
+  const era = window.__CHRONO_ERA && CARTRIDGES[window.__CHRONO_ERA] ? window.__CHRONO_ERA : DEFAULT_CARTRIDGE;
+  const ix = loadEra(CARTRIDGES[era]);
+  const grounds = readGrounds(GROUNDS[era]);
   const shell = new Shell(host, ix);
 
   /* a link may name a chapter (…#borodino) or a page of the room (…#p-kutuzov) */
@@ -59,11 +63,38 @@ function start(): void {
   const narrow = matchMedia('(max-width:760px),(max-aspect-ratio:4/5)');
   const onFields = new Set([...ix.battles.values()].flatMap((b) => b.units.map((u) => u.side)));
   const key = ix.pkg.factions.filter((f) => onFields.has(f.id)).map((f) => ({ name: f.label, colour: `#${PALETTE[f.color].toString(16).padStart(6, '0')}` }));
+  /* the ground at 1:1: the same panel and hours, the globe waits while it draws */
+  let ground: FieldView | null = null;
+  const openGround = (): void => {
+    const b = stage.battle, m = b ? grounds.find((g) => g.battleId === b.id) : undefined;
+    if (!b || !m || ground) return;
+    ground = new FieldView({
+      renderer: stage.renderer, host: shell.element, ix, battle: b, ground: m, textures: window.__CHRONO_TEX ?? 'tex/', minutes: fieldBar.value,
+      inset: () => {
+        if (!fieldBar.open) return { left: 0, bottom: 0 };
+        const r = fieldBar.element.getBoundingClientRect();
+        return narrow.matches ? { left: 0, bottom: Math.max(0, innerHeight - r.top) } : { left: r.right + 12, bottom: 0 };
+      },
+    });
+    shell.element.classList.add('cg-on-ground');
+    fieldBar.setView('ground');
+    ground.load().catch((e: unknown) => { console.error(e); closeGround(); shell.stale(); });
+  };
+  const closeGround = (): void => {
+    if (!ground) return;
+    ground.dispose();
+    ground = null;
+    shell.element.classList.remove('cg-on-ground');
+    fieldBar.setView('plan');
+    stage.resize();
+    dirty = true;
+  };
   const fieldBar = new FieldBar(shell.element, ix.dual, key, {
-    minutes: (m) => { stage.battleMinutes = m; dirty = true; },
+    minutes: (m) => { stage.battleMinutes = m; ground?.setMinutes(m); dirty = true; },
     leave: () => leaveField(),
     details: (id) => room?.go({ kind: 'battle', id }),
     touched,
+    view: (mode) => { if (mode === 'ground') openGround(); else closeGround(); },
   });
   const enterField = (id: string, time?: string): void => {
     const b = ix.battles.get(id);
@@ -71,14 +102,15 @@ function start(): void {
     stage.release();
     clock.scrubTo(ix.tOfDay(isoToJdn(b.date.start) + 0.5));
     const m = time ? Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5)) : undefined;
-    stage.setBattle(b, fieldBar.show(b, m));
+    closeGround();
+    stage.setBattle(b, fieldBar.show(b, m, grounds.some((g) => g.battleId === b.id)));
     shell.element.classList.add('cg-in-field');
     fitField();
     if (narrow.matches) room?.toggle(false);
     altimeter.set(stage.currentLevel, stage.following);
     dirty = true;
   };
-  const leaveField = (): void => { stage.setBattle(null); fieldBar.hide(); shell.element.classList.remove('cg-in-field'); stage.setFieldInset(0, 0); dirty = true; };
+  const leaveField = (): void => { closeGround(); stage.setBattle(null); fieldBar.hide(); shell.element.classList.remove('cg-in-field'); stage.setFieldInset(0, 0); dirty = true; };
   /* the plan takes the room the panel leaves: right of it on a wide screen, above it on a narrow one */
   const fitField = (): void => {
     if (!fieldBar.open) return;
@@ -92,6 +124,7 @@ function start(): void {
     level: (l) => { if (stage.battle) leaveField(); stage.setLevel(l); altimeter.set(l, stage.following); dirty = true; },
     follow: (t) => { if (stage.battle) leaveField(); stage.follow(t); altimeter.set(stage.currentLevel, stage.following); dirty = true; },
     touched,
+    ...(grounds.length ? { ground: () => { enterField(grounds[0]!.battleId); openGround(); } } : {}),
   });
 
   room = new Room(shell.element, shell.synchronyButton, ix, {
@@ -134,7 +167,7 @@ function start(): void {
     requestAnimationFrame(tick);
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
-    if (!stage.ready) return;
+    if (!stage.ready || ground) return;
     if (!dirty && !clock.busy && !stage.handActive && !stage.steering) return;
     dirty = false;
     const frame = clock.update(dt);
@@ -155,6 +188,10 @@ function start(): void {
     timeline.update(clock.frame, false);
     shell.ready();
     if (deep) room?.go(deep);
+    /* `#ground` (or `#ground-<battle>`): straight onto a measured battlefield */
+    const wantGround = /^#ground(?:-([\w-]+))?$/.exec(location.hash);
+    const g = wantGround ? grounds.find((x) => !wantGround[1] || x.battleId === wantGround[1]) : undefined;
+    if (g) { enterField(g.battleId); openGround(); }
     dirty = true;
   }).catch((e: unknown) => {
     console.error(e);
@@ -164,7 +201,8 @@ function start(): void {
   requestAnimationFrame(tick);
 
   /* for the measuring tools and for a curious console */
-  window.__chrono = { ix, clock, stage, room, seek: (t: number): void => { clock.scrubTo(t); for (let i = 0; i < 200; i++) clock.update(0.05); dirty = true; }, field: enterField, leaveField };
+  window.__chrono = { ix, clock, stage, room, seek: (t: number): void => { clock.scrubTo(t); for (let i = 0; i < 200; i++) clock.update(0.05); dirty = true; }, field: enterField, leaveField,
+    ground: () => ground, openGround, closeGround, minutes: (m: number) => fieldBar.setMinutes(m) };
 }
 
 /* `#bench`: the test bench of the soldiers' engine, in place of the film */
