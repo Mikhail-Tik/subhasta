@@ -58,6 +58,8 @@ def apply(T, p):
 
 
 def main():
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
     path = sys.argv[1]
     model = sys.argv[sys.argv.index('--model') + 1] if '--model' in sys.argv else 'similarity'
     doc = json.load(open(path, encoding='utf-8'))
