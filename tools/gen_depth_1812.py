@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""tools/gen_depth_1812.py — the depth of the 1812 cartridge (schema 2.1): people, forces, arms, weapons, uniforms, battles, chronicle.
+"""tools/gen_depth_1812.py — the depth of the 1812 cartridge (schemas 2.1–2.2): people, forces, arms, weapons, uniforms, battles, chronicle,
+and (2.2) the air of a battle by the hour from the v43 register (data/research/v43/weather_borodino.json).
 
     python3 -I tools/gen_depth_1812.py
 
@@ -35,7 +36,7 @@ CHAPTER_OF_BATTLE = {'borodino': 'borodino', 'shevardino': 'borodino', 'smolensk
 SOURCE_TYPES = {'memoir', 'archival_doc', 'academic_monograph', 'fipi_codifier', 'museum_catalog', 'literary_work', 'state_standard', 'map_dataset'}
 BANNED = ('wikipedia', 'wikimedia', 'wikisource', 'wikidata', 'wikiquote', 'wikiwand', 'ruwiki', 'fandom', 'dic.academic', 'livejournal', 'dzen')
 FACSIMILE = ('archive.org', 'gallica.bnf.fr', 'hathitrust.org', 'books.google', 'runivers.ru', 'prlib.ru', 'rusneb.ru')
-MUSEUM = ('1812panorama.ru', 'borodino.ru', 'hermitagemuseum.org', 'shm.ru', 'rusmuseum', 'artillery-museum.ru', 'musee-armee.fr', 'tretyakov', 'kreml.ru')
+MUSEUM = ('tolstoy.ru', '1812panorama.ru', 'borodino.ru', 'hermitagemuseum.org', 'shm.ru', 'rusmuseum', 'artillery-museum.ru', 'musee-armee.fr', 'tretyakov', 'kreml.ru')
 LIBRARY = ('militera.lib.ru', 'booksite.ru', 'imwerden.de', 'az.lib.ru', 'docs.historyrussia.org')
 
 def load(name):
@@ -524,6 +525,53 @@ for b in B.get('battles', []):
            'method': 'Положения частей — по описаниям в источниках, переведённым на карту: это схема, а не топографическая съёмка. Как поставлена каждая часть, сказано в её записи.',
            'provenance': provs}
     battles.append(rec)
+
+# ───────── the air of a battle (schema 2.2) ─────────
+# The v43 register (data/research/v43/weather_borodino.json) says what the sources say of fog, haze, smoke and rain, with the
+# words and the page, and how sure we are (the owner's evidence rule of 2 December 2026). The editor's part is below: the hours a
+# span is at full strength as the sources give them, and how long it takes to come and to go — which the sources do not give, so
+# `timing` says so on the screen.
+V43 = os.path.join(ROOT, 'data', 'research', 'v43', 'weather_borodino.json')
+AIR_SPANS = {
+    'borodino': [
+        ('fog-morning-26', dict(kind='fog', where='valleys', date='1812-09-07', frm='04:00', to='06:00', rise=60, fall=60, strength=1.0,
+            text='Утренний туман в низинах и над Колочей; к шести часам он редеет и сходит.',
+            timing='С рассветом, около 4 часов (рапорт Кутузова), до шести утра (Ермолов: солнце скрывалось в тумане «до шести часов утра»). Как туман набирался до рассвета и сходил после шести — допущение: за час.')),
+        ('smoke-dims-sun', dict(kind='smoke', where='field', date='1812-09-07', frm='07:00', to='17:30', rise=60, fall=75, strength=0.35,
+            text='Пороховой дым над полем, местами застилавший солнце.',
+            timing='Днём, пока шёл бой. Густоту дыма по часам источники не дают: ровная дымка — допущение.')),
+        ('haze-evening-26', dict(kind='haze', where='field', date='1812-09-07', frm='18:45', to='21:00', rise=60, fall=180, strength=0.6,
+            text='Вечерняя мгла: туман и пороховой дым ложатся на поле.',
+            timing='С заходом солнца (около 18:43 по расчёту) и в темноте: туман окутал поле «вскоре» после взятия курганной батареи (Левенштерн), дым лёг «тяжелым туманом» с «мраком ночи» (Радожицкий). Часы — по расчёту захода.')),
+        ('rain-evening-26', dict(kind='rain', where='field', date='1812-09-07', frm='19:30', to='21:00', rise=20, fall=30, strength=0.25,
+            text='Вечером накрапывает дождь — так у Толстого; очевидцев пока нет.',
+            timing='Вечер после боя (гл. XXXIX); час в романе не назван — допущение.')),
+        ('rain-night-24-25', dict(kind='rain', where='field', date='1812-09-06', frm='00:00', to='01:00', rise=20, fall=30, strength=0.3,
+            text='Дождь в ночь после Шевардинского боя.',
+            timing='«Около 12 часов» ночи после боя 24 августа (Маевский); как долго шёл — допущение.')),
+    ],
+}
+def air_of(battle_id):
+    if not os.path.exists(V43) or battle_id not in AIR_SPANS: return []
+    reg = json.load(open(V43, encoding='utf-8'))
+    eds, recs = reg['editions'], {r['id']: r for r in reg['records']}
+    out = []
+    for rid, sp in AIR_SPANS[battle_id]:
+        r = recs.get(rid)
+        if not r: log.append('air %s: not in the register' % rid); continue
+        provs = []
+        for q in r['sources']:
+            e = eds[q['edition']]
+            detail = '%s, с. %s: «%s»' % (q['item'], q['page'], q['quote_ru'].strip('«»'))
+            pr = cite({'source_type': e['source_type'], 'author_or_institution': e['author_or_institution'], 'title': e['title'],
+                       'read_url': e.get('read_url') or '', 'citation_detail': cut(detail, 300), 'flag': q.get('flag', 'S')})
+            if pr: provs.append(pr)
+        out.append({'id': rid, 'kind': sp['kind'], 'where': sp['where'], 'date': sp['date'], 'from': sp['frm'], 'to': sp['to'], 'rise': sp['rise'], 'fall': sp['fall'],
+                    'strength': sp['strength'], 'text': cut(sp['text'], 160), 'timing': cut(sp['timing'], 320), 'evidence': r['evidence'], 'provenance': provs})
+    return out
+for rec in battles:
+    air = air_of(rec['id'])
+    if air: rec['atmosphere'] = air
 
 for ev in chronicle:
     if any(b['id'] == ev['id'] for b in battles): ev['battleId'] = ev['id']

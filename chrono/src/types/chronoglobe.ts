@@ -40,6 +40,16 @@ export type Certainty =
   | 'S'   // по надёжной вторичной литературе или по тексту без пагинации издания
   | 'U';  // не проверено: видно только в рабочей сборке, в выпуск не попадает
 
+/**
+ * Метка достоверности (схема 2.2; решение автора проекта 2 декабря 2026 г.): насколько прочен сам факт. Стоит рядом с отметкой
+ * V/S/U, которая говорит другое — сверена ли ссылка. Деталь без полной уверенности остаётся на экране ради живой картины, но несёт
+ * метку, а карточка перечисляет, где именно она упомянута.
+ */
+export type Evidence =
+  | 'documented'      // документ эпохи, два независимых очевидца или вещественное свидетельство (рельеф, укрепления, расчёт)
+  | 'mentioned'       // один очевидец, поздний пересказ или художественный текст
+  | 'reconstruction'; // наше допущение, с основанием
+
 /* ───────────────────────────── Время ───────────────────────────── */
 
 /**
@@ -732,6 +742,8 @@ export interface TacticalBattle {
   losses: (StrengthFigure & { side: FactionId })[];
   /** Как поставлены части: «по описаниям в источниках; схема, не съёмка». */
   method: string;
+  /** 2.2 — воздух по часам */
+  atmosphere?: AtmosphereSpan[];
   provenance: Provenance[];
 }
 export interface FieldFeature {
@@ -741,10 +753,11 @@ export interface FieldFeature {
   point?: GeoCoordinate;
   line?: GeoCoordinate[];
   placed: string;                // как получены координаты: «справочник», «по описанию: …»
+  evidence?: Evidence;           // 2.2
   provenance: Provenance;
 }
 /** `time` places a moment on the battle's clock; `timeLabel`, when given, is how the source says it («рано утром», «около 7 ч»). */
-export interface BattlePhase { time: ClockTime; timeLabel?: string; date?: IsoDate; title: string; text: string; provenance: Provenance }
+export interface BattlePhase { time: ClockTime; timeLabel?: string; date?: IsoDate; title: string; text: string; evidence?: Evidence; provenance: Provenance }
 export interface BattleUnit {
   id: Id;
   side: FactionId;
@@ -753,10 +766,29 @@ export interface BattleUnit {
   level: 'army' | 'corps' | 'division' | 'brigade' | 'regiment' | 'detachment' | 'battery';
   arm: ArmOfService;
   commander?: string; commanderId?: Id;
-  positions: { time: ClockTime; timeLabel?: string; date?: IsoDate; coord: GeoCoordinate; state: 'deployed' | 'attacking' | 'defending' | 'reserve' | 'withdrawing'; placed: string; provenance: Provenance }[];
+  positions: { time: ClockTime; timeLabel?: string; date?: IsoDate; coord: GeoCoordinate; state: 'deployed' | 'attacking' | 'defending' | 'reserve' | 'withdrawing'; placed: string; evidence?: Evidence; provenance: Provenance }[];
   note?: string;
 }
-export interface BattleHq { personId?: Id; who: string; time: ClockTime; timeLabel?: string; date?: IsoDate; coord: GeoCoordinate; place: string; placed: string; provenance: Provenance }
+export interface BattleHq { personId?: Id; who: string; time: ClockTime; timeLabel?: string; date?: IsoDate; coord: GeoCoordinate; place: string; placed: string; evidence?: Evidence; provenance: Provenance }
+
+/**
+ * Воздух сражения по часам (схема 2.2): туман, мгла, дым, дождь — в какой день и час, где, насколько густо, по каким источникам.
+ * Часы `from`–`to` — когда источники застают его в полную силу; `rise` и `fall` — за сколько минут он набирается и сходит
+ * (обычно допущение, и `timing` так и говорит). Движок рисует воздух как функцию часа боя: перемотка даёт тот же кадр.
+ */
+export interface AtmosphereSpan {
+  id: Id;
+  kind: 'fog' | 'haze' | 'smoke' | 'rain';
+  where: 'valleys' | 'field';    // туман собирается в низинах; мгла, дым и дождь — над всем полем
+  date: IsoDate;                 // день по новому стилю
+  from: ClockTime; to: ClockTime;
+  rise: number; fall: number;    // минуты
+  strength: Unit01;              // густота в полную силу — чтение слов источника («густой», «сильный»)
+  text: string;                  // экранная строка, до 160 знаков
+  timing: string;                // как прочитаны часы, до 320 знаков
+  evidence: Evidence;
+  provenance: Provenance[];      // все, кто о нём говорит: документы, очевидцы, потом роман
+}
 
 /** Событие хроники эпохи: бой, приказ, шаг дипломатии — с датой, местом, участниками и источником. */
 export interface ChronicleEvent {
@@ -772,7 +804,8 @@ export interface ChronicleEvent {
 }
 
 export interface SynchronyCartridge {
-  schemaVersion: '2.0' | '2.1';  // меняется только вместе с миграцией картриджей; 2.1 добавляет глубину эпохи, ничего не отнимая
+  schemaVersion: '2.0' | '2.1' | '2.2';  // меняется только вместе с миграцией картриджей; 2.1 добавляет глубину эпохи, 2.2 — метку
+                                         // достоверности и воздух сражения; ни одна не отнимает прежнего
   eraId: string;
   title: string;
   curriculumStandard: string;    // «ФГОС ООО / СОО, Историко-культурный стандарт РФ»

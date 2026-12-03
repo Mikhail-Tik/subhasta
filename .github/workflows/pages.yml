@@ -25,7 +25,8 @@ jobs:
       # page becomes a small gate with its text sealed beside it, every other file is sealed in place, and a public service worker
       # (sw.js) decrypts them in the reader's browser once the password has been typed. The password is the repository secret
       # SITE_PASSWORD (Settings → Secrets and variables → Actions → Secrets). Without it the site is closed (fails closed).
-      # The repository keeps the plain files: keep the repository private.
+      # On GitHub Free, Pages publishes only from a public repository (docs.github.com, «What is GitHub Pages?»), so the plain files in
+      # this repository are public: the password guards the published site, not the source. A repository secret needs no paid plan.
       # A password saved under a near name is read too. A repository *variable* is never read: a variable's value is printed in
       # this public log; the step only says that one exists, so that the owner can move it to a secret.
       - name: Lock the pages behind the password

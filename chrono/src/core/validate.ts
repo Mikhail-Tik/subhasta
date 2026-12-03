@@ -20,6 +20,7 @@ const clock = z.custom<ClockTime>((v) => typeof v === 'string' && /^([01]\d|2[0-
 const hex = z.custom<HexColor>((v) => typeof v === 'string' && /^#[0-9A-Fa-f]{6}$/.test(v), 'цвет: #RRGGBB');
 const https = z.string().regex(/^https:\/\/\S+$/, 'адрес начинается с https://');
 const certainty = z.enum(['V', 'S', 'U']);
+const evidence = z.enum(['documented', 'mentioned', 'reconstruction']);
 const palette = z.enum(['obsidian', 'parchment', 'gold', 'vermilion', 'lazurite']);
 
 const geo = z.strictObject({ lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180), altitude: z.number().optional() });
@@ -191,15 +192,21 @@ const fieldKind = z.enum(['village', 'river', 'stream', 'road', 'wood', 'height'
 const sideFigure = figure.extend({ side: id });
 const battle = z.strictObject({
   id, name: text, chapterId: id, date: hdate, centre: geo, extentKm: z.number().min(1).max(80),
-  features: z.array(z.strictObject({ id, kind: fieldKind, name: text, point: geo.optional(), line: z.array(geo).min(2).optional(), placed: text, provenance })),
-  phases: z.array(z.strictObject({ time: clock, timeLabel: text.optional(), date: isoDate.optional(), title: z.string().min(1).max(90), text: z.string().min(1).max(320), provenance })),
+  features: z.array(z.strictObject({ id, kind: fieldKind, name: text, point: geo.optional(), line: z.array(geo).min(2).optional(), placed: text, evidence: evidence.optional(), provenance })),
+  phases: z.array(z.strictObject({ time: clock, timeLabel: text.optional(), date: isoDate.optional(), title: z.string().min(1).max(90), text: z.string().min(1).max(320), evidence: evidence.optional(), provenance })),
   units: z.array(z.strictObject({
     id, side: id, name: text, unitId: id.optional(), level: z.enum(['army', 'corps', 'division', 'brigade', 'regiment', 'detachment', 'battery']), arm,
     commander: text.optional(), commanderId: id.optional(), note: text.optional(),
-    positions: z.array(z.strictObject({ time: clock, timeLabel: text.optional(), date: isoDate.optional(), coord: geo, state: z.enum(['deployed', 'attacking', 'defending', 'reserve', 'withdrawing']), placed: text, provenance })).min(1),
+    positions: z.array(z.strictObject({ time: clock, timeLabel: text.optional(), date: isoDate.optional(), coord: geo, state: z.enum(['deployed', 'attacking', 'defending', 'reserve', 'withdrawing']), placed: text, evidence: evidence.optional(), provenance })).min(1),
   })),
-  hq: z.array(z.strictObject({ personId: id.optional(), who: text, time: clock, timeLabel: text.optional(), date: isoDate.optional(), coord: geo, place: text, placed: text, provenance })),
-  strengths: z.array(sideFigure), losses: z.array(sideFigure), method: text, provenance: z.array(provenance).min(1),
+  hq: z.array(z.strictObject({ personId: id.optional(), who: text, time: clock, timeLabel: text.optional(), date: isoDate.optional(), coord: geo, place: text, placed: text, evidence: evidence.optional(), provenance })),
+  strengths: z.array(sideFigure), losses: z.array(sideFigure), method: text,
+  atmosphere: z.array(z.strictObject({
+    id, kind: z.enum(['fog', 'haze', 'smoke', 'rain']), where: z.enum(['valleys', 'field']), date: isoDate, from: clock, to: clock,
+    rise: z.number().min(0).max(360), fall: z.number().min(0).max(720), strength: z.number().min(0).max(1),
+    text: z.string().min(1).max(160), timing: z.string().min(1).max(320), evidence, provenance: z.array(provenance),
+  })).optional(),
+  provenance: z.array(provenance).min(1),
 });
 const chronicle = z.strictObject({
   id, date: hdate, place: placeRef.optional(), kind: z.enum(['battle', 'combat', 'siege', 'movement', 'decision', 'diplomacy', 'people', 'culture']),
@@ -209,7 +216,7 @@ const chronicle = z.strictObject({
 });
 
 export const eraSchema = z.strictObject({
-  schemaVersion: z.enum(['2.0', '2.1']), eraId: id, title: text, curriculumStandard: text,
+  schemaVersion: z.enum(['2.0', '2.1', '2.2']), eraId: id, title: text, curriculumStandard: text,
   globalTimelineRange: z.strictObject({ startDate: isoDate, endDate: isoDate }),
   locale: z.literal('ru'), calendar: z.enum(['julian-gregorian', 'gregorian']),
   chapters: z.array(chapter).min(1), regions: z.array(region), synchrony: z.array(node), artworks: z.array(artwork),
@@ -464,7 +471,14 @@ export function checkEra(input: unknown, opts: { release?: boolean } = {}): Verd
     const at = `сражение «${x.id}»`;
     if (!chapterIds.has(x.chapterId)) err(`${at}: нет главы «${x.chapterId}»`);
     cite(at, [...x.provenance, ...x.features.map((f) => f.provenance), ...x.phases.map((f) => f.provenance), ...x.hq.map((f) => f.provenance),
-      ...x.units.flatMap((u) => u.positions.map((q) => q.provenance)), ...x.strengths.map((f) => f.provenance), ...x.losses.map((f) => f.provenance)]);
+      ...x.units.flatMap((u) => u.positions.map((q) => q.provenance)), ...x.strengths.map((f) => f.provenance), ...x.losses.map((f) => f.provenance),
+      ...(x.atmosphere ?? []).flatMap((a) => a.provenance)]);
+    uniq(`${at}, воздух`, (x.atmosphere ?? []).map((a) => a.id));
+    for (const a of x.atmosphere ?? []) {
+      /* a detail on the screen says where it was read: only our own reconstruction may stand on no source, and it says so */
+      if (a.evidence !== 'reconstruction' && !a.provenance.length) err(`${at}, воздух «${a.id}»: метка «${a.evidence}» без источника`);
+      if (a.from >= a.to) err(`${at}, воздух «${a.id}»: ${a.from}–${a.to} — конец раньше начала`);
+    }
     uniq(`${at}, части`, x.units.map((u) => u.id)); uniq(`${at}, поле`, x.features.map((f) => f.id));
     for (const f of x.features) if (!f.point && !f.line) err(`${at}: у «${f.id}» нет ни точки, ни линии`);
     for (const u of x.units) {

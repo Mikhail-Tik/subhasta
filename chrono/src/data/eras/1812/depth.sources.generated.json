@@ -269,6 +269,13 @@
   "host": "academic_edition"
  },
  {
+  "id": "glavnoe-arkhivnoe-upravlenie-d26fd6",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Главное архивное управление при Совете министров СССР; ЦГВИА СССР; Государственный Бородинский военно-исторический музей-заповедник",
+  "title": "Бородино. Документы, письма, воспоминания. М.: Советская Россия, 1962",
+  "year": 1962
+ },
+ {
   "id": "gosudarstvennyi-ermitazh-zap-111e9f",
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Государственный Эрмитаж (запись музея на платформе Google Arts & Culture)",
@@ -364,6 +371,15 @@
   "year": 2025,
   "url": "https://www.napoleon.org/histoire-des-2-empires/articles/la-garde-imperiale-un-outil-de-guerre-2/",
   "host": "academic_edition"
+ },
+ {
+  "id": "l-n-tolstoi-c728b8",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "Л. Н. Толстой",
+  "title": "Полное собрание сочинений. Т. 11: Война и мир, т. 3. М.: ГИХЛ, 1940",
+  "year": 1940,
+  "url": "https://www.tolstoy.ru/upload/iblock/337/11_tom.pdf",
+  "host": "museum"
  },
  {
   "id": "lieutenant-colonel-r-mi-scar-e5a826",

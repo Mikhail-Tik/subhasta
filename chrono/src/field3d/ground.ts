@@ -10,7 +10,9 @@
    the land dropping by d²/2R with the earth's curve. Between four grid points the ground is two triangles, the same in the
    mesh, in the figures' shader and in heightAt() — so a man's feet, a marker's foot and the surface drawn are one. */
 import * as THREE from 'three';
+import { poolFloor } from '../core/air';
 import { D2R } from '../core/math';
+import { AIR_GLSL } from './common';
 
 const R_EARTH = 6371008.8;
 
@@ -73,6 +75,9 @@ export class Ground {
   readonly heightTex: THREE.DataTexture;
   /** red: the heights are an estimate (modern cover taken off); green: the reservoir — filtered, for soft edges */
   readonly coverTex: THREE.DataTexture;
+  /** the floor the valley fog lies on (core/air.ts), above yRef, metres: on the CPU and as a filtered texture for the shaders */
+  readonly pool: Float32Array;
+  readonly poolTex: THREE.DataTexture;
   readonly grid: THREE.Vector4;
   private readonly kx: number; private readonly kz: number;
 
@@ -98,6 +103,21 @@ export class Ground {
     this.coverTex = new THREE.DataTexture(rg, cols, rows, THREE.RGFormat, THREE.UnsignedByteType);
     this.coverTex.magFilter = THREE.LinearFilter; this.coverTex.minFilter = THREE.LinearFilter;
     this.coverTex.needsUpdate = true;
+    this.pool = poolFloor(this.h, cols, rows, this.dx, this.dz);
+    /* half floats filter on every WebGL 2 device (full floats need an extension); a few centimetres of rounding do not show */
+    const half = new Uint16Array(cols * rows);
+    for (let k = 0; k < cols * rows; k++) half[k] = THREE.DataUtils.toHalfFloat(this.pool[k]!);
+    this.poolTex = new THREE.DataTexture(half, cols, rows, THREE.RedFormat, THREE.HalfFloatType);
+    this.poolTex.magFilter = THREE.LinearFilter; this.poolTex.minFilter = THREE.LinearFilter;
+    this.poolTex.needsUpdate = true;
+  }
+
+  /** the fog's floor under a point of the field, metres above yRef (bilinear between grid points) */
+  poolAt(x: number, z: number): number {
+    const gx = Math.min(this.cols - 1.001, Math.max(0, (x - this.x0) / this.dx)), gz = Math.min(this.rows - 1.001, Math.max(0, (z - this.z0) / this.dz));
+    const i = Math.floor(gx), j = Math.floor(gz), fx = gx - i, fz = gz - j, c = this.cols, p = this.pool;
+    const a = p[j * c + i]! + (p[j * c + i + 1]! - p[j * c + i]!) * fx, b = p[(j + 1) * c + i]! + (p[(j + 1) * c + i + 1]! - p[(j + 1) * c + i]!) * fx;
+    return a + (b - a) * fz;
   }
 
   /** a place on the field, in the field's frame */
@@ -225,7 +245,7 @@ export class Ground {
     return out;
   }
 
-  dispose(): void { this.heightTex.dispose(); this.coverTex.dispose(); }
+  dispose(): void { this.heightTex.dispose(); this.coverTex.dispose(); this.poolTex.dispose(); }
 }
 
 /* ───────── the land's own shadows: for every grid point, can it see the sun over the land between? ───────── */
@@ -299,6 +319,7 @@ void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vN = norma
 
 export const TERRAIN_FS = /* glsl */ `
 uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
+${AIR_GLSL}
 uniform sampler2D uShadeMap; uniform sampler2D uCover; uniform vec4 uGrid; uniform float uYRef; uniform float uCurveK;
 uniform float uShowCover; uniform float uContours;
 uniform vec4 uRing; uniform vec3 uRingColour;
@@ -359,6 +380,6 @@ void main() {
     vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
     col = base * (amb * 0.85 + uSunColour * rel * 0.55);
   }
-  col = mix(col, uFog, clamp(1.0 - exp(-uFogDensity * uFogDensity * d * d), 0.0, 1.0));
+  col = inAir(col, vW, d);
   gl_FragColor = vec4(col, 1.0);
 }`;

@@ -11,6 +11,7 @@
    — the plan's block, at last on the ground. Colours come from the unit's palette row; a colour the source does not name is
    drawn as an uncoloured engraving, hatched, never guessed. */
 import * as THREE from 'three';
+import { AIR_GLSL, airUniforms } from './common';
 import { B, type Headgear, P, PARTS, gun, horseAndRider, infantryman } from './geometry';
 
 export type Formation = 'line' | 'column' | 'square' | 'open' | 'march' | 'crew';
@@ -341,6 +342,7 @@ uniform vec3 uGround;
 uniform vec3 uFog;
 uniform float uFogDensity;
 uniform vec3 uEye;
+${AIR_GLSL}
 uniform sampler2D uShade;
 uniform vec4 uHRect;
 uniform float uShadeOn;
@@ -373,7 +375,7 @@ void main() {
   vec3 col = base * (amb * 1.05 + uSunColour * sun * 0.95 * sunlit(vW.xz));
   if (vPart > ${P.flash - 0.5} && vPart < ${P.flash + 0.5}) col = vec3(1.0, 0.78, 0.38) * 1.6;
   float d = length(vW - uEye);
-  col = mix(col, uFog, clamp(1.0 - exp(-uFogDensity * uFogDensity * d * d), 0.0, 1.0));
+  col = inAir(col, vW, d);
   gl_FragColor = vec4(col, 1.0);
 }`;
 
@@ -437,6 +439,7 @@ uniform sampler2D uPalette;
 uniform vec3 uFog;
 uniform float uFogDensity;
 uniform vec3 uEye;
+${AIR_GLSL}
 varying vec2 vLocal;
 varying vec4 vDims;
 varying float vRowId;
@@ -448,7 +451,7 @@ void main() {
   float lines = 0.75 + 0.25 * step(0.5, r);
   vec3 col = c * lines;
   float dd = length(vW - uEye);
-  col = mix(col, uFog, clamp(1.0 - exp(-uFogDensity * uFogDensity * dd * dd), 0.0, 1.0));
+  col = inAir(col, vW, dd);
   gl_FragColor = vec4(col, 0.92);
 }`;
 
@@ -491,6 +494,7 @@ export class Crowd {
       uPalette: { value: this.palTex }, uSun: { value: new THREE.Vector3(0.6, 0.4, 0.5).normalize() }, uSunColour: { value: new THREE.Color(1.0, 0.93, 0.82) },
       uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
       uFogDensity: { value: 0.00022 }, uEye: { value: new THREE.Vector3() }, uSize: { value: 0.55 }, uOpacity: { value: 0.32 },
+      ...airUniforms(),
     };
     const mat = (vs: string): THREE.ShaderMaterial => new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: FIGURE_FS, uniforms: this.uniforms, side: THREE.DoubleSide });
     this.materials = { foot: mat(FOOT_VS), horse: mat(HORSE_VS), gun: mat(GUN_VS) };

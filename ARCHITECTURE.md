@@ -1113,3 +1113,39 @@ ground and counts its calls from every view.
 of the units (the order of battle, M3); the places of villages and works are still reference points (±1 km); the weather of the
 day is not in the records (the sky is a clear default). The schema is untouched: the ground's manifest lies beside the cartridge
 (`GROUNDS` in `chrono/src/data/eras/index.ts`) until the owner decides on schema 2.2.
+
+## 35. v43: ChronoGlobe — schema 2.2: the evidence label and the air of the battle (2 December 2026)
+
+The owner set the evidence rule (CLAUDE.md, decisions of 2 December): a detail without full certainty stays on the screen, with a
+label — documented, mentioned, or our reconstruction — and the list of places it is read. Schema 2.2 carries it and the first
+thing that needs it: the air of a battle by the hour.
+
+**Schema 2.2** (`chrono/src/types/chronoglobe.ts`, mirrored in `core/validate.ts`; the 1812 cartridge is 2.2; 2.0 and 2.1 still
+load). `Evidence = 'documented' | 'mentioned' | 'reconstruction'`, optional on a field feature, a phase, a unit's position and a
+headquarters record, and required on `AtmosphereSpan`: a kind (fog, haze, smoke, rain), where (the valleys or the whole field),
+a day and the hours the sources find it at full strength, the minutes it takes to come and to go (`timing` says on the screen how
+the hours were read and what is assumed), how thick, a line of text, and every source that speaks of it. The check refuses a
+label other than «reconstruction» without a source, and a span that ends before it begins.
+
+**The register** (`data/research/v43/weather_borodino.json`) is what was read: the morning fog of 26 August is in Kutuzov's report
+of 27 August («пользуясь туманом, в 4 часа с рассветом», «Бородино. Документы, письма, воспоминания», 1962, № 89, p. 101), in the
+army's official news (№ 99, p. 112) and in Ermolov's and Löwenstern's memoirs (pp. 352, 361) — documented; the evening mist of fog
+and powder smoke in Löwenstern and Radozhitsky (pp. 368, 388) — documented; the smoke that hid the sun in Radozhitsky and Tolstoy
+— mentioned; rain on the evening of the 26th only in Tolstoy (PSS t. 11, p. 263) — mentioned; rain in the night after Shevardino
+in Maevsky (p. 370) — mentioned; wind in no source — calm, as a reconstruction. Every quotation was checked against the page
+image of the scan. `tools/gen_depth_1812.py` turns the register and the editor's hours into the battle's `atmosphere`.
+
+**The air on the ground** (`core/air.ts`, `field3d/common.ts` `AIR_GLSL`). `airAt(battle, minute)` — a pure function of the clock:
+each span at full strength between its hours, rising and falling on a smooth curve. A radiation fog pools in the valleys and
+leaves the heights: its floor under every point is the lowest ground within 1.1 km, smoothed (`poolFloor`, a half-float texture
+and a CPU copy); the fog is even up to 12 m over that floor and thins above its top within a few metres, so a man on a kurgan
+stands above it; the evening haze and the day's smoke thin exponentially with height over the field's lowest ground. One shader
+chunk gives the optical depth between the eye and a point in closed form (no ray marching, one texture read) and is used by the
+land, the figures, the far blocks and the lines, so a man, the ground under him and the brook beside him sink into the same fog.
+Its colour is the hour's horizon lightened (before sunrise grey-blue), with the low sun glowing through it on the sun's side; the
+sky goes to the fog's white when the eye stands in it. The card's «Воздух этого часа» lists what is in the air, each with its
+label and, opened, the hours as read and the sources with their words and page («Подтверждений нет, кроме: …» for a mention).
+
+**Budgets.** No draw call added (the ground stays at 8 with the shadow pass); one texture read per pixel; the floor is computed
+once on opening (about a tenth of a second).
+

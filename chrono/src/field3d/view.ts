@@ -10,12 +10,13 @@
      of the battle), which can be set down anywhere, formed in line, column or square, and marched.
    It draws with the globe's renderer (one WebGL context for the page) while the globe waits. */
 import * as THREE from 'three';
+import { airAt, type AirNow } from '../core/air';
 import { battleClock, unitsAt, type UnitAt } from '../core/battle';
 import type { EraIndex } from '../core/era';
 import { D2R } from '../core/math';
 import { PALETTE } from '../globe/tokens';
-import type { BattleUnit, FieldFeature, TacticalBattle } from '../types/chronoglobe';
-import { airOf, dayOfYear, localSun, MATERIAL, skyDome } from './common';
+import type { AtmosphereSpan, BattleUnit, Evidence, FieldFeature, TacticalBattle } from '../types/chronoglobe';
+import { AIR_GLSL, airOf, dayOfYear, localSun, MATERIAL, skyDome } from './common';
 import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from './crowd';
 import { Ground, groundBytes, type GroundManifest, ShadowMap, type Stream, TERRAIN_FS, TERRAIN_VS } from './ground';
 import './view.css';
@@ -71,6 +72,8 @@ export class FieldView {
   private units: UnitAt[] = [];
   private picked: Pick | null = null;
   private sunNow = new THREE.Vector3(0, 1, 0);
+  /** the air of the hour: the sources' fog, haze, smoke and rain (core/air.ts) */
+  private airNow: AirNow | null = null;
   /* the camera: what is wanted (rig), and where it is (pos, look), brought together on a damped spring */
   private rig = { mode: 'orbit' as 'orbit' | 'walk', tx: 0, tz: 0, dist: 6000, pitch: 34, bearing: 290, wx: 0, wz: 0, wb: 0, wt: -2 };
   private readonly pos = new THREE.Vector3(0, 4000, 6000);
@@ -133,8 +136,15 @@ export class FieldView {
 
     /* the land */
     const u = crowd.uniforms;
+    /* the air lies on the field's own valleys: the fog's floor (core/air.ts) on the grid of the heights */
+    u.uPool!.value = g.poolTex; (u.uPoolGrid!.value as THREE.Vector4).copy(g.grid); u.uCurveAir!.value = g.curve;
+    let low = Infinity;
+    for (const v of g.pool) if (v < low) low = v;
+    (u.uHaze!.value as THREE.Vector4).set(0.0011, 55, 0, low);
+    (u.uMist!.value as THREE.Vector4).set(0.045, 12, 0, low);
     const terrainUniforms = {
       uSun: u.uSun!, uSunColour: u.uSunColour!, uSky: u.uSky!, uGround: u.uGround!, uFog: u.uFog!, uFogDensity: u.uFogDensity!, uEye: u.uEye!,
+      ...airOfCrowd(u),
       uShadeMap: { value: this.shadow.target.texture }, uCover: { value: g.coverTex }, uGrid: { value: g.grid }, uYRef: { value: g.yRef }, uCurveK: { value: g.curve },
       uShowCover: { value: 0 }, uContours: { value: 1 }, uRing: { value: new THREE.Vector4(0, 0, 0, 0) }, uRingColour: { value: new THREE.Color('#7a2418') }, uSide: { value: 0 },
     };
@@ -186,6 +196,17 @@ export class FieldView {
     (crowd.uniforms.uSunColour!.value as THREE.Color).copy(air.sunColour);
     this.sky.set(air);
     this.scene.background = air.horizon;
+    /* the air of the hour, coloured by this hour's light: before sunrise the fog is the grey-blue of the sky, after it the low sun
+       lights it and glows through it on the sun's side */
+    this.airNow = airAt(b, m);
+    const cu = crowd.uniforms, up = Math.max(0, this.sunNow.y), dawn = Math.min(1, Math.max(0, (this.sunNow.y + 0.12) / 0.3));
+    (cu.uMist!.value as THREE.Vector4).z = this.airNow.fog;
+    (cu.uHaze!.value as THREE.Vector4).z = Math.max(this.airNow.haze, this.airNow.smoke * 0.55);
+    (cu.uMistColour!.value as THREE.Color).copy(air.horizon).lerp(PALE_MIST, 0.5).multiplyScalar(0.72 + 0.38 * dawn);
+    (cu.uHazeColour!.value as THREE.Color).copy(air.horizon).lerp(SMOKE, 0.45).multiplyScalar(0.72 + 0.3 * dawn);
+    (cu.uMistGlow!.value as THREE.Color).copy(air.sunColour).multiplyScalar(0.6 * Math.min(1, up * 10));
+    (cu.uSunAir!.value as THREE.Vector3).copy(this.sunNow);
+    this.drawAir();
     this.units = unitsAt(b, m).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
     /* the roads the units came by (dashed) and where they are going (an arrow), laid on the ground */
     const lines: Line[] = [];
@@ -238,6 +259,16 @@ export class FieldView {
     this.camera.near = Math.min(150, Math.max(0.25, above * 0.2));
     this.camera.updateProjectionMatrix();
     (crowd.uniforms.uEye!.value as THREE.Vector3).copy(this.camera.position);
+    {
+      /* the fog's floor under the eye, and how deep in the fog (or the evening haze) the eye stands: the sky goes to their white */
+      const cp = this.camera.position, mist = crowd.uniforms.uMist!.value as THREE.Vector4, haze = crowd.uniforms.uHaze!.value as THREE.Vector4;
+      mist.w = g.poolAt(cp.x, cp.z);
+      const flat = cp.y + g.curve * (cp.x * cp.x + cp.z * cp.z);
+      const over = flat - mist.w - mist.y;                      // metres above the fog's top (negative: inside it)
+      const inside = mist.z * mist.x * (over <= 0 ? 1 : Math.exp(-over / 3)) * 400
+        + haze.z * haze.x * Math.exp(-Math.max(-3, (flat - haze.w) / haze.y)) * 1500;
+      this.sky.veil(1 - Math.exp(-inside), (mist.z >= haze.z ? crowd.uniforms.uMistColour!.value : crowd.uniforms.uHazeColour!.value) as THREE.Color);
+    }
     crowd.uniforms.uFogDensity!.value = 0.00012 * (1 - 0.7 * Math.min(1, Math.max(0, (above - 200) / 3500)));
     crowd.set(this.batRow, this.battalion());
     crowd.update(this.camera, this.drill);
@@ -397,7 +428,7 @@ export class FieldView {
   private lineMaterial(): THREE.ShaderMaterial {
     const u = this.crowd!.uniforms;
     return new THREE.ShaderMaterial({
-      uniforms: { uFog: u.uFog!, uFogDensity: u.uFogDensity!, uEye: u.uEye! },
+      uniforms: { uFog: u.uFog!, uFogDensity: u.uFogDensity!, uEye: u.uEye!, ...airOfCrowd(u) },
       vertexShader: `attribute vec3 color; attribute float aAlong; attribute vec2 aOff; uniform vec3 uEye;
         varying vec3 vC; varying float vA; varying vec3 vW; varying float vD;
         void main(){
@@ -411,8 +442,9 @@ export class FieldView {
       /* aAlong: the distance along a dashed road; -2 an arrow; -1 a watercourse. Roads and arrows are the map's signs: they fade
          away under the eye (a man on the field sees the field), watercourses only right at his feet */
       fragmentShader: `varying vec3 vC; varying float vA; varying vec3 vW; varying float vD; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
+        ${AIR_GLSL}
         void main(){ if (vA >= 0.0 && fract(vA / max(34.0, vD * 0.012)) > 0.55) discard;
-          vec3 c = mix(vC, uFog, clamp(1.0 - exp(-uFogDensity * uFogDensity * vD * vD), 0.0, 1.0));
+          vec3 c = inAir(vC, vW, vD);
           bool sign = vA >= 0.0 || vA < -1.5;
           float a = sign ? smoothstep(90.0, 320.0, vD) : smoothstep(8.0, 40.0, vD);
           gl_FragColor = vec4(c, 0.88 * a); }`,
@@ -539,6 +571,51 @@ export class FieldView {
     el.hidden = false;
   }
 
+  /** The air of this hour in the card: what is in the air, how sure we are of it, and where it is read — the owner's evidence
+   *  rule: a detail without full certainty stays, with its label and the list of places it is mentioned in. */
+  private drawAir(): void {
+    const el = this.card.querySelector('.cg-g-air') as HTMLElement | null;
+    if (!el || !this.airNow) return;
+    const spans = this.airNow.spans.filter((x) => x.k > 0.04).map((x) => x.span);
+    const key = spans.map((x) => x.id).join(' ');
+    if (el.dataset.key === key && el.childElementCount) return;
+    el.dataset.key = key;
+    el.replaceChildren();
+    const head = document.createElement('p');
+    head.className = 'cg-g-kick'; head.textContent = 'Воздух этого часа';
+    el.append(head);
+    if (!spans.length) {
+      const p = document.createElement('p');
+      p.className = 'cg-g-air-none'; p.textContent = 'На этот час записи не дают ни тумана, ни дыма, ни дождя.';
+      el.append(p);
+      return;
+    }
+    for (const sp of spans) el.append(this.airRow(sp));
+  }
+
+  private airRow(sp: AtmosphereSpan): HTMLElement {
+    const d = document.createElement('details');
+    d.className = 'cg-g-air-row';
+    const s = document.createElement('summary');
+    const label = document.createElement('span');
+    label.className = `cg-g-ev cg-g-ev-${sp.evidence}`; label.textContent = EVIDENCE_RU[sp.evidence];
+    s.append(document.createTextNode(`${AIR_KIND_RU[sp.kind]} `), label);
+    const t = document.createElement('p'); t.textContent = sp.text;
+    const tm = document.createElement('p'); tm.className = 'cg-g-src'; tm.textContent = `Часы: ${sp.timing}`;
+    const lead = document.createElement('p'); lead.className = 'cg-g-src';
+    lead.textContent = sp.evidence === 'mentioned' ? 'Подтверждений нет, кроме:' : sp.evidence === 'documented' ? 'Источники:' : 'Допущение; опора:';
+    const ol = document.createElement('ol'); ol.className = 'cg-g-srcs';
+    for (const pr of sp.provenance) {
+      const src = this.o.ix.provenance(pr), li = document.createElement('li');
+      /* the document and its words first, then the edition; a compilers' list of institutions is left to the source panel */
+      const who = src.author_or_institution && src.author_or_institution.length <= 40 && !src.author_or_institution.includes(';') ? `${src.author_or_institution}. ` : '';
+      li.textContent = `${src.citation_detail} — ${who}${src.title} · ${src.certainty}`;
+      ol.append(li);
+    }
+    d.append(s, t, tm, lead, ol);
+    return d;
+  }
+
   /* ───────── the panel ───────── */
   private buildCard(): void {
     const o = this.o, c = this.card;
@@ -553,6 +630,7 @@ export class FieldView {
         <label><input type="checkbox" data-t="bat" checked> мерка: батальон 500 чел.</label>
         <span><button type="button" data-f="line" aria-pressed="true">линия</button><button type="button" data-f="column" aria-pressed="false">колонна</button><button type="button" data-f="square" aria-pressed="false">каре</button><button type="button" data-a="march" aria-pressed="false">шагом</button><button type="button" data-a="place">поставить…</button><button type="button" data-a="near">встать рядом</button></span>
       </div>
+      <div class="cg-g-air" aria-live="polite"></div>
       <details class="cg-g-how"><summary>Что здесь точно, а что — нет</summary></details>`;
     (c.querySelector('h3') as HTMLElement).textContent = o.ground.name;
     /* on a phone the card folds to its name and views, so the field keeps the screen */
@@ -571,7 +649,7 @@ export class FieldView {
       'Синие линии — водотоки, найденные по стоку воды с рельефа, а не ручьи с карты 1812 года. Заштриховано — Можайское водохранилище (1960); долина под ним неизвестна.',
       'Знаки частей стоят там, куда их ставят записи плана, между записями — по прямой. Знак — не строй и не численность: их записи пока не дают.',
       'Мерка — 500 человек в три шеренги, фронт ≈ 103 м: чтобы видеть размеры поля. Это не часть из источника; цвета сукна не раскрашены (штриховка).',
-      'Солнце — расчёт на этот час по местному солнечному времени; погода дня в записях пакета нет, небо условно ясное.',
+      'Солнце — расчёт на этот час по местному солнечному времени. Туман, мгла, дым и дождь — по записям пакета: у каждого метка достоверности и источники со страницей (блок «Воздух этого часа»). Как густо и как долго — чтение слов источника, не измерение; ветра записи не дают — штиль.',
       `${m.source.notice}. ${m.source.disclaimer}.`,
     ];
     for (const t of items) { const p = document.createElement('p'); p.textContent = t; how.append(p); }
@@ -741,4 +819,17 @@ export class FieldView {
     this.drawPick();
   }
 
+}
+
+/* the evidence labels as the screen says them (схема 2.2, решение автора проекта 2 декабря 2026 г.) */
+const EVIDENCE_RU: Record<Evidence, string> = { documented: 'подтверждено', mentioned: 'упоминается', reconstruction: 'реконструкция' };
+const AIR_KIND_RU: Record<AtmosphereSpan['kind'], string> = { fog: 'Туман', haze: 'Мгла', smoke: 'Пороховой дым', rain: 'Дождь' };
+/* the fog's own pale grey and the smoke's brown-grey, mixed into the hour's horizon */
+const PALE_MIST = new THREE.Color(0.9, 0.91, 0.92);
+const SMOKE = new THREE.Color(0.5, 0.47, 0.43);
+/** the air's uniforms of the figures' engine, shared by every material on the field */
+function airOfCrowd(u: Record<string, THREE.IUniform>): Record<string, THREE.IUniform> {
+  const out: Record<string, THREE.IUniform> = {};
+  for (const k of ['uPool', 'uPoolGrid', 'uMist', 'uHaze', 'uMistColour', 'uHazeColour', 'uMistGlow', 'uSunAir', 'uCurveAir']) out[k] = u[k]!;
+  return out;
 }
