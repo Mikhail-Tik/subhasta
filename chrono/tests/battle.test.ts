@@ -1,6 +1,6 @@
 /* A battle's clock: the plan and the ground read units by the same rule. */
 import { describe, expect, it } from 'vitest';
-import { battleClock, STALE_MINUTES, unitsAt } from '../src/core/battle';
+import { battleClock, paceAlong, STALE_MINUTES, unitsAt } from '../src/core/battle';
 import type { TacticalBattle } from '../src/types/chronoglobe';
 
 const prov = { sourceId: 's', citationDetail: 'p. 1', certainty: 'S' as const };
@@ -26,11 +26,24 @@ describe('battle clock', () => {
   });
   it('shows a unit from its first record, in a straight line between records, then where it was last', () => {
     expect(unitsAt(b, 7 * 60).map((x) => x.u.id)).toEqual(['e']);
-    const mid = unitsAt(b, 9 * 60).find((x) => x.u.id === 'a')!;
-    expect(mid.lat).toBeCloseTo(55.51, 9); expect(mid.lng).toBeCloseTo(35.82, 9);
-    expect(mid.moving).toBe(true); expect(mid.next).toEqual({ lat: 55.52, lng: 35.84 });
+    /* 3.35 km to go in two hours: it waits, marches at the ordinary step, runs the last 120 m and arrives at 10:00 */
+    const wait = unitsAt(b, 9 * 60).find((x) => x.u.id === 'a')!;
+    expect(wait.lat).toBe(55.5); expect(wait.pace).toBe('stand');
+    expect(wait.moving).toBe(true); expect(wait.next).toEqual({ lat: 55.52, lng: 35.84 });
+    const march = unitsAt(b, 9.5 * 60).find((x) => x.u.id === 'a')!;
+    expect(march.pace).toBe('march'); expect(march.speed).toBeCloseTo(1.05, 6);
+    /* still on the straight line between the two records */
+    expect((march.lat - 55.5) / 0.02).toBeCloseTo((march.lng - 35.8) / 0.04, 9);
+    const run = unitsAt(b, 10 * 60 - 0.5).find((x) => x.u.id === 'a')!;
+    expect(run.pace).toBe('run'); expect(run.speed).toBe(3);
     const after = unitsAt(b, 11 * 60).find((x) => x.u.id === 'a')!;
-    expect(after.lat).toBe(55.52); expect(after.next).toBeNull(); expect(after.state).toBe('attacking');
+    expect(after.lat).toBe(55.52); expect(after.next).toBeNull(); expect(after.state).toBe('attacking'); expect(after.pace).toBe('stand');
+  });
+  it('goes at the even pace the records ask when the drill\'s pace would be late', () => {
+    const p = paceAlong(1000, 300, 150, true, false);
+    expect(p.f).toBeCloseTo(0.5, 9); expect(p.pace).toBe('run');
+    expect(paceAlong(1000, 3000, 0, false, false)).toEqual({ f: 0, speed: 0, pace: 'stand' });
+    expect(paceAlong(1000, 3000, 100, false, false).pace).toBe('march');
   });
   it('pales a unit no record has placed for half a day', () => {
     const e = unitsAt(b, 8 * 60).find((x) => x.u.id === 'e')!;

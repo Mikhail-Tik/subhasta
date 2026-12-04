@@ -1,0 +1,200 @@
+/* field3d/cover.ts — what grew on the field in 1812, as a reconstruction from the relief.
+
+   No map of 1812 is tied to the relief yet (plan milestone M1: the plans of Labaume, 1814, and Neelov, 1839). Until it is, the
+   land is drawn by rules a student can read in the card, and every one of them is labelled «реконструкция»:
+     · woods — where the radar survey finds a canopy today, in patches of a hectare and more, but never at the works, nor in the
+       villages (the battle was fought on open ground there; the villages had gardens, not woods);
+     · meadows — on the valley floors, where the fog of the morning pools (the floor of core/air.ts), and along the brooks;
+     · shrub — on the steep sides of the ravines and along the brooks;
+     · yards — round the villages;
+     · arable — everything else: the village's three fields in strips (painted by the land's shader, not stored here).
+   One RGBA byte texel per height point: R wood, G meadow, B shrub, A yard, each 0..255 with soft edges; arable is the rest.
+   Deterministic: the same heights give the same cover, cell for cell. */
+import * as THREE from 'three';
+import type { Ground } from './ground';
+
+export interface CoverPlace { x: number; z: number; r: number }
+export interface CoverInput { villages: CoverPlace[]; works: CoverPlace[] }
+
+export class Cover {
+  readonly tex: THREE.DataTexture;
+  /** wood, meadow, shrub, yard, 0..1, one value a grid point */
+  readonly wood: Float32Array; readonly meadow: Float32Array; readonly shrub: Float32Array; readonly yard: Float32Array;
+  /** the share of the land drawn as wood, meadow, shrub and yard (for the card) */
+  readonly shares: { wood: number; meadow: number; shrub: number; yard: number };
+
+  constructor(private readonly g: Ground, input: CoverInput) {
+    const { cols, rows } = g, n = cols * rows, mk = g.marks, h = g.h, pool = g.pool;
+    const wood0 = new Uint8Array(n), meadow = new Float32Array(n), shrub = new Float32Array(n), yard = new Float32Array(n);
+    const near = (list: CoverPlace[], x: number, z: number, pad: number): number => {
+      let best = 0;
+      for (const p of list) { const d = Math.hypot(x - p.x, z - p.z); best = Math.max(best, 1 - smooth(p.r + pad * 0.5, p.r + pad, d)); }
+      return best;
+    };
+    /* 1. today's canopy, cleared at the works and in the villages; 2. the slope and the valley floor */
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const k = j * cols + i, x = g.x0 + i * g.dx, z = g.z0 + j * g.dz, m = mk[k]!;
+      const village = near(input.villages, x, z, 60), work = near(input.works, x, z, 120);
+      if (m & 1 && !(m & 4) && village < 0.5 && work < 0.5) wood0[k] = 1;
+      yard[k] = village;
+      const gx = (h[j * cols + Math.min(cols - 1, i + 1)]! - h[j * cols + Math.max(0, i - 1)]!) / (2 * g.dx);
+      const gz = (h[Math.min(rows - 1, j + 1) * cols + i]! - h[Math.max(0, j - 1) * cols + i]!) / (2 * g.dz);
+      const slope = Math.hypot(gx, gz);
+      const depth = h[k]! - pool[k]!;
+      const brook = m & 8 ? Math.min(1, (m >> 4) / 6) : 0;
+      meadow[k] = Math.max(1 - smooth(1.2, 5.5, depth), brook, m & 4 ? 1 : 0) * (1 - work);
+      shrub[k] = Math.max(smooth(0.11, 0.2, slope) * (1 - work * 0.8), brook * 0.55);
+    }
+    /* drop lines of trees and lone clumps: a wood is a patch that survives being thinned by one point and grown back */
+    const thin = new Uint8Array(n);
+    for (let j = 1; j < rows - 1; j++) for (let i = 1; i < cols - 1; i++) {
+      const k = j * cols + i;
+      thin[k] = wood0[k]! & wood0[k - 1]! & wood0[k + 1]! & wood0[k - cols]! & wood0[k + cols]!;
+    }
+    const wood = new Float32Array(n);
+    for (let j = 1; j < rows - 1; j++) for (let i = 1; i < cols - 1; i++) {
+      const k = j * cols + i;
+      wood[k] = thin[k]! | thin[k - 1]! | thin[k + 1]! | thin[k - cols]! | thin[k + cols]! ? 1 : 0;
+    }
+    /* soft edges: one pass of a 3×3 mean */
+    this.wood = blur(wood, cols, rows); this.meadow = blur(meadow, cols, rows); this.shrub = blur(shrub, cols, rows); this.yard = blur(yard, cols, rows);
+    const px = new Uint8Array(n * 4);
+    const sh = { wood: 0, meadow: 0, shrub: 0, yard: 0 };
+    for (let k = 0; k < n; k++) {
+      const w = this.wood[k]!, me = this.meadow[k]! * (1 - w), s = this.shrub[k]! * (1 - w), y = this.yard[k]!;
+      px[k * 4] = Math.round(w * 255); px[k * 4 + 1] = Math.round(me * 255); px[k * 4 + 2] = Math.round(s * 255); px[k * 4 + 3] = Math.round(y * 255);
+      if (mk[k]! & 4) continue;
+      sh.wood += w > 0.5 ? 1 : 0; sh.yard += y > 0.5 && w <= 0.5 ? 1 : 0;
+      sh.meadow += me > 0.5 && y <= 0.5 ? 1 : 0; sh.shrub += s > 0.5 && me <= 0.5 && y <= 0.5 ? 1 : 0;
+    }
+    let land = 0;
+    for (let k = 0; k < n; k++) if (!(mk[k]! & 4)) land++;
+    this.shares = { wood: sh.wood / land, meadow: sh.meadow / land, shrub: sh.shrub / land, yard: sh.yard / land };
+    this.tex = new THREE.DataTexture(px, cols, rows, THREE.RGBAFormat, THREE.UnsignedByteType);
+    this.tex.magFilter = THREE.LinearFilter; this.tex.minFilter = THREE.LinearFilter;
+    this.tex.needsUpdate = true;
+  }
+
+  /** a channel under a point (bilinear between grid points) */
+  at(ch: Float32Array, x: number, z: number): number {
+    const g = this.g;
+    const gx = Math.min(g.cols - 1.001, Math.max(0, (x - g.x0) / g.dx)), gz = Math.min(g.rows - 1.001, Math.max(0, (z - g.z0) / g.dz));
+    const i = Math.floor(gx), j = Math.floor(gz), fx = gx - i, fz = gz - j, c = g.cols;
+    const a = ch[j * c + i]! + (ch[j * c + i + 1]! - ch[j * c + i]!) * fx, b = ch[(j + 1) * c + i]! + (ch[(j + 1) * c + i + 1]! - ch[(j + 1) * c + i]!) * fx;
+    return a + (b - a) * fz;
+  }
+
+  dispose(): void { this.tex.dispose(); }
+}
+
+const smooth = (a: number, b: number, x: number): number => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+function blur(src: Float32Array, cols: number, rows: number): Float32Array {
+  const out = new Float32Array(src.length);
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    let s = 0, c = 0;
+    for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) {
+      const ii = i + a, jj = j + b;
+      if (ii < 0 || jj < 0 || ii >= cols || jj >= rows) continue;
+      s += src[jj * cols + ii]!; c++;
+    }
+    out[j * cols + i] = s / c;
+  }
+  return out;
+}
+
+/* ───────── the shader's side ───────── */
+/** GLSL, safe in a vertex shader too: which of the three fields a point lies in, and its strip. Needs h1 (a hash). */
+export const STRIP_GLSL = /* glsl */ `
+uniform sampler2D uLand;
+/* a field of the village: blocks of about 400 m (jittered cells), each one of the three fields; edge = metres to its balk */
+vec2 fieldBlock(vec2 p0, out float edge) {
+  /* the field's edges wander with the land (a warped grid), they are not drawn with a ruler */
+  vec2 p = p0 + 110.0 * vec2(n2(p0 * 0.0031) - 0.5, n2(p0 * 0.0031 + 7.1) - 0.5) + 25.0 * vec2(n2(p0 * 0.017) - 0.5, n2(p0 * 0.017 + 3.3) - 0.5);
+  vec2 g = floor(p / 420.0), bid = g;
+  float b1 = 1e9, b2 = 1e9;
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+    vec2 c = g + vec2(float(i), float(j));
+    vec2 o = (c + 0.15 + 0.7 * vec2(h1(c), h1(c + 17.3))) * 420.0;
+    float dd = length(p - o);
+    if (dd < b1) { b2 = b1; b1 = dd; bid = c; } else if (dd < b2) { b2 = dd; }
+  }
+  edge = (b2 - b1) * 0.5;
+  return bid;
+}
+/* use: 0 rye stubble, 1 the winter field ploughed and sown, 2 oats; hs: the strip's own number 0..1; s/w: across the strips;
+   along: along them */
+struct Strip { float use; float hs; float s; float w; float along; float edge; vec2 bid; };
+Strip stripAt(vec2 p) {
+  Strip st;
+  st.bid = fieldBlock(p, st.edge);
+  float u = h1(st.bid + 5.7);
+  st.use = u < 0.38 ? 0.0 : u < 0.72 ? 1.0 : 2.0;
+  float th = h1(st.bid * 3.1 + 1.3) * 3.14159;
+  vec2 ax = vec2(cos(th), sin(th));
+  st.s = dot(p, ax); st.along = dot(p, vec2(-ax.y, ax.x));
+  st.w = 6.5 + 7.0 * h1(st.bid + 2.2);
+  st.hs = h1(vec2(floor(st.s / st.w), st.bid.x * 7.0 + st.bid.y));
+  return st;
+}
+/* the land's use under a point, from the cover texture and a noise that roughens its edges: wood, meadow, shrub, yard */
+vec4 landUse(vec2 p, vec2 uv) {
+  vec4 lc = textureLod(uLand, uv, 0.0);
+  float en = n2(p * 0.045) * 0.5 + n2(p * 0.19) * 0.3 + n2(p * 0.8) * 0.2 - 0.5;
+  return vec4(smoothstep(0.42, 0.58, lc.r + en * 0.35), smoothstep(0.38, 0.62, lc.g + en * 0.4),
+              smoothstep(0.40, 0.62, lc.b + en * 0.5), smoothstep(0.40, 0.60, lc.a + en * 0.3));
+}`;
+
+/** GLSL for the land's fragment shader: the paint of the land of 1812 at a point. Needs h1/n2 and STRIP_GLSL before it. */
+export const LAND_GLSL = /* glsl */ `
+/* arable in late August (old style): rye reaped (stubble), the winter field ploughed and sown, oats being cut; a balk (межа)
+   between strips, a wider one between fields */
+vec3 arable(vec2 p, float d) {
+  Strip st = stripAt(p);
+  float hs = st.hs, fs = fract(st.s / st.w);
+  vec3 c;
+  float h2 = h1(vec2(hs * 91.0, st.bid.y));
+  if (st.use < 0.5) {        /* rye stubble, straw grey-gold, each household's strip its own shade; some gone green with weeds */
+    c = mix(vec3(0.71, 0.64, 0.45), vec3(0.54, 0.49, 0.35), hs);
+    c = mix(c, vec3(0.47, 0.51, 0.32), step(0.8, h2) * 0.75);
+  } else if (st.use < 1.5) { /* the winter field: ploughed, the new rye a green haze on brown */
+    c = mix(vec3(0.35, 0.28, 0.21), vec3(0.48, 0.41, 0.30), hs);
+    c = mix(c, vec3(0.39, 0.45, 0.26), smoothstep(0.45, 1.0, h2) * 0.65);
+  } else {                   /* oats: standing gold, or cut */
+    c = hs < 0.55 ? mix(vec3(0.77, 0.68, 0.41), vec3(0.68, 0.60, 0.36), h2) : mix(vec3(0.66, 0.61, 0.44), vec3(0.58, 0.55, 0.40), h2);
+  }
+  /* the rows of the stubble and the furrows, close by: along the strip, fading before they could shimmer */
+  float rowF = 1.0 - smoothstep(0.08, 0.3, fwidth(st.along / 0.22));
+  c *= 1.0 + rowF * 0.07 * sin(st.along / 0.22 * 6.2831853);
+  /* balks: a strip of grass between neighbours (0.4 m), a wider one between the fields (2 m) */
+  float fw = fwidth(st.s / st.w) * st.w;
+  float balk = 1.0 - smoothstep(0.35, 0.35 + fw * 1.5, min(fs, 1.0 - fs) * st.w);
+  float field = 1.0 - smoothstep(1.6, 1.6 + fw * 2.0, st.edge);
+  float g = max(balk * (1.0 - smoothstep(0.6, 3.0, fw)), field);
+  return mix(c, vec3(0.46, 0.50, 0.32), g * 0.85);
+}
+/* the land's mix at a point: returns the colour, and how much of it is wood (for the canopy's light) */
+vec3 landPaint(vec2 p, vec2 uv, float d, float canopy, out float woodK) {
+  vec4 lu = landUse(p, uv);
+  vec3 c = arable(p, d);
+  /* meadows: the aftergrass of late summer, greener by the brooks */
+  vec3 me = mix(vec3(0.47, 0.52, 0.31), vec3(0.38, 0.48, 0.29), n2(p * 0.03)) * (0.92 + 0.16 * n2(p * 0.6));
+  c = mix(c, me, lu.y);
+  /* shrub: hazel and willow, dark and mottled */
+  vec3 sh = mix(vec3(0.27, 0.33, 0.20), vec3(0.36, 0.40, 0.24), n2(p * 0.35)) * (0.8 + 0.3 * n2(p * 1.7));
+  c = mix(c, sh, lu.z * 0.85);
+  /* yards: trodden ground, kitchen gardens */
+  vec3 yd = mix(vec3(0.47, 0.44, 0.33), vec3(0.36, 0.31, 0.23), step(0.6, n2(floor(p / 9.0) * 3.3)) * 0.8);
+  c = mix(c, yd, lu.w);
+  /* the wood: its floor close by (the trees stand there as trees), its canopy from afar — spruce dark, birch and aspen lighter,
+     a yellowing birch here and there (early September) */
+  float crowns = n2(p * 0.16) * 0.6 + n2(p * 0.5) * 0.4;
+  float kind = n2(p * 0.011 + 3.0);
+  vec3 can = mix(vec3(0.16, 0.22, 0.15), vec3(0.29, 0.36, 0.19), smoothstep(0.35, 0.65, kind));
+  can = mix(can, vec3(0.55, 0.50, 0.22), step(0.9, h1(floor(p / 7.0))) * 0.6);
+  can *= 0.62 + 0.55 * crowns;
+  vec3 floor_ = vec3(0.24, 0.24, 0.17) * (0.85 + 0.3 * n2(p * 0.9));
+  c = mix(c, mix(floor_, can, clamp(canopy / 10.0, 0.0, 1.0)), lu.x);
+  woodK = lu.x;
+  return c;
+}`;

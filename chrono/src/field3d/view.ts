@@ -2,10 +2,13 @@
 
    It opens from the plan, under the same panel and the same hours: the bar that moves the plan's units moves these, by the
    same rule (core/battle.ts), and the sun with them. What stands on the ground is what the cartridge knows and no more:
-   - the land: measured (a radar model of the surface, the modern woods taken off by estimate), in one neutral colour,
-     because what grew on it in 1812 is not yet drawn from an old map;
-   - places and units: signs on poles where the records put them, and the road each came by; the sign is not a formation
-     and not a strength — the records give neither yet;
+   - the land: measured (a radar model of the surface, the modern woods taken off by estimate); what grew on it in 1812 is a
+     labelled reconstruction from the relief (field3d/cover.ts) until an old map is tied: strips of the three fields, meadows,
+     shrub, yards, woods with their trees near the eye and grass at its feet (field3d/trees.ts);
+   - places and units: signs on poles where the records put them, and the road each came by;
+   - the armies: every unit of the records as battalions, squadrons and batteries on the ground (field3d/army.ts), marching in
+     step between its records, running the last stretch of an attack, firing when the enemy is near, with the smoke of every
+     volley; the strength is the unit's own record where the package has one, a stated scheme where it has not;
    - the figures: one battalion of five hundred men to measure the field by, said to be what it is (a scale, not a unit
      of the battle), which can be set down anywhere, formed in line, column or square, and marched.
    It draws with the globe's renderer (one WebGL context for the page) while the globe waits. */
@@ -18,7 +21,14 @@ import { PALETTE } from '../globe/tokens';
 import type { AtmosphereSpan, BattleUnit, Evidence, FieldFeature, TacticalBattle } from '../types/chronoglobe';
 import { AIR_GLSL, airOf, dayOfYear, localSun, MATERIAL, skyDome } from './common';
 import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from './crowd';
+import { Army } from './army';
+import { Cover } from './cover';
 import { Ground, groundBytes, type GroundManifest, ShadowMap, type Stream, TERRAIN_FS, TERRAIN_VS } from './ground';
+import { Narrator, type Voice } from './narrator';
+import { Post } from './post';
+import { Smoke } from './smoke';
+import { Grass, Trees } from './trees';
+import { buildWorks, worksMaterial, type Work } from './works';
 import './view.css';
 
 export interface FieldViewOptions {
@@ -31,6 +41,10 @@ export interface FieldViewOptions {
   /** where the page's relief files are */
   textures: string;
   minutes: number;
+  /** told when the view's own clock (played in real time) reaches a new minute, so the page's bar can follow */
+  onMinute?: (m: number) => void;
+  /** where the narrator's recordings are (tools/narrate.py writes them), when the page has them */
+  audio?: string;
   /** the room the panels take: the view centres itself in the rest */
   inset(): { left: number; bottom: number };
 }
@@ -61,6 +75,16 @@ export class FieldView {
   private ground: Ground | null = null;
   private shadow: ShadowMap | null = null;
   private crowd: Crowd | null = null;
+  private cover: Cover | null = null;
+  private trees: Trees | null = null;
+  private grass: Grass | null = null;
+  private readonly post = new Post();
+  private army: Army | null = null;
+  private smoke: Smoke | null = null;
+  /** the battle's time in seconds: everything on the ground is a function of it; it runs at `rate` × real time when live */
+  private sec = 0;
+  private rate = 1;
+  private readonly narrator: Narrator | null;
   private sky = skyDome();
   private terrainMat: THREE.ShaderMaterial | null = null;
   private trailMesh: THREE.Mesh | null = null;
@@ -83,7 +107,7 @@ export class FieldView {
   private readonly pointers = new Map<number, { x: number; y: number }>();
   /* the scale battalion */
   private drill = 0;
-  private bat = { on: true, x: 0, z: 0, yaw: -Math.PI / 2, form: 'line' as Formation, from: 'line' as Formation, since: -99, march: -1, placing: false };
+  private bat = { on: false, x: 0, z: 0, yaw: -Math.PI / 2, form: 'line' as Formation, from: 'line' as Formation, since: -99, march: -1, placing: false };
   private batRow = 0;
   private readonly batSpec: UnitSpec = { id: 'scale', name: 'Мерка', kind: 'foot', men: 500, files: 167, ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: 36, headgear: 'kiver', palette: 0, stride: 0.7 };
   private readonly size = new THREE.Vector2();
@@ -93,6 +117,8 @@ export class FieldView {
   constructor(o: FieldViewOptions) {
     this.o = o;
     this.minutes = o.minutes;
+    this.sec = o.minutes * 60;
+    this.narrator = o.audio ? new Narrator(o.audio, o.battle) : null;
     this.layer.className = 'cg-g';
     this.marks.setAttribute('class', 'cg-g-marks');
     this.marks.setAttribute('aria-hidden', 'true');
@@ -105,6 +131,7 @@ export class FieldView {
     const loading = document.createElement('p');
     loading.className = 'cg-g-loading'; loading.textContent = 'Поднимается рельеф поля…';
     this.layer.append(this.card, this.pickCard, credit, loading);
+    if (this.narrator) this.layer.append(this.narrator.caption);
     o.host.append(this.layer);
     this.scene.add(this.sky.mesh);
     this.listen();
@@ -126,13 +153,39 @@ export class FieldView {
     this.owned.push(this.shadow);
 
     /* the figures' engine, standing on these heights, in these shadows */
-    const crowd = new Crowd(g.heightTex, g.grid, 8, 4);
+    const crowd = new Crowd(g.heightTex, g.grid, 1024, 16);
     crowd.terrain(this.shadow.target.texture, g.curve);
     crowd.palette(0, { ...MATERIAL });
     this.crowd = crowd;
     this.owned.push(crowd);
     this.scene.add(crowd.group);
     this.batRow = crowd.add(this.batSpec);
+    /* the earthworks where the cartridge places them, turned to the enemy (field3d/works.ts) */
+    const works: Work[] = this.o.battle.features.filter((f) => f.point && (f.kind === 'fleche' || f.kind === 'battery' || f.kind === 'redoubt')).map((f) => {
+      const q = g.toLocal(f.point!.lat, f.point!.lng);
+      return { kind: f.kind === 'fleche' ? 'fleche' : f.kind === 'battery' ? 'lunette' : 'redoubt', x: q.x, z: q.z, yaw: this.facing(q.x, q.z) };
+    });
+    /* the armies of the records, and the smoke of their fire */
+    this.army = new Army(this.o.battle, g, crowd, this.o.ix, 1, works);
+    this.smoke = new Smoke(crowd.uniforms, 14000);
+    this.scene.add(this.smoke.mesh);
+    this.owned.push(this.smoke);
+
+    /* what grew on it: the reconstruction (cover.ts), cleared at the works and round the villages */
+    const local = (f: FieldFeature): { x: number; z: number } => g.toLocal(f.point!.lat, f.point!.lng);
+    const placed = this.o.battle.features.filter((f) => f.point);
+    const cover = new Cover(g, {
+      villages: placed.filter((f) => f.kind === 'village' || f.kind === 'town').map((f) => ({ ...local(f), r: 200 })),
+      works: placed.filter((f) => ['fleche', 'redoubt', 'battery', 'height'].includes(f.kind)).map((f) => ({ ...local(f), r: 260 })),
+    });
+    this.cover = cover;
+    this.owned.push(cover);
+    {
+      const how = this.card.querySelector('.cg-g-how'), sh = this.cover.shares, pc = (v: number): string => `${Math.round(v * 100)} %`;
+      const p = document.createElement('p');
+      p.textContent = `Доли этой реконструкции на измеренной суше: лес ${pc(sh.wood)}, луга ${pc(sh.meadow)}, кусты ${pc(sh.shrub)}, дворы ${pc(sh.yard)}, остальное — пашня.`;
+      how?.append(p);
+    }
 
     /* the land */
     const u = crowd.uniforms;
@@ -146,7 +199,8 @@ export class FieldView {
       uSun: u.uSun!, uSunColour: u.uSunColour!, uSky: u.uSky!, uGround: u.uGround!, uFog: u.uFog!, uFogDensity: u.uFogDensity!, uEye: u.uEye!,
       ...airOfCrowd(u),
       uShadeMap: { value: this.shadow.target.texture }, uCover: { value: g.coverTex }, uGrid: { value: g.grid }, uYRef: { value: g.yRef }, uCurveK: { value: g.curve },
-      uShowCover: { value: 0 }, uContours: { value: 1 }, uRing: { value: new THREE.Vector4(0, 0, 0, 0) }, uRingColour: { value: new THREE.Color('#7a2418') }, uSide: { value: 0 },
+      uLand: { value: cover.tex }, uTreeR: { value: 1100 },
+      uShowCover: { value: 0 }, uContours: { value: 0 }, uRing: { value: new THREE.Vector4(0, 0, 0, 0) }, uRingColour: { value: new THREE.Color('#7a2418') }, uSide: { value: 0 },
     };
     this.terrainMat = new THREE.ShaderMaterial({ uniforms: terrainUniforms, vertexShader: TERRAIN_VS, fragmentShader: TERRAIN_FS });
     const sideMat = new THREE.ShaderMaterial({ uniforms: { ...terrainUniforms, uSide: { value: 1 } }, vertexShader: TERRAIN_VS, fragmentShader: TERRAIN_FS, side: THREE.DoubleSide });
@@ -154,6 +208,20 @@ export class FieldView {
     const sides = new THREE.Mesh(g.sides(40), sideMat);
     this.scene.add(land, sides);
     this.owned.push(land.geometry, sides.geometry, this.terrainMat, sideMat);
+    /* the woods near the eye, tree by tree, and the grass at its feet */
+    const lightShared = {
+      uHeight: u.uHeight!, uHRect: u.uHRect!, uCurve: u.uCurve!, uSun: u.uSun!, uSunColour: u.uSunColour!, uSky: u.uSky!, uGround: u.uGround!,
+      uFog: u.uFog!, uFogDensity: u.uFogDensity!, uEye: u.uEye!, uShade: u.uShade!, uShadeOn: u.uShadeOn!, uTime: u.uTime!, ...airOfCrowd(u),
+    };
+    this.trees = new Trees(g, cover, lightShared, 1100);
+    this.grass = new Grass(lightShared, cover.tex, g.grid);
+    this.scene.add(this.trees.mesh, this.grass.mesh);
+    {
+      const wg = buildWorks(g, works, []), wm = worksMaterial(lightShared);
+      this.scene.add(new THREE.Mesh(wg, wm));
+      this.owned.push(wg, wm);
+    }
+    this.owned.push(this.trees, this.grass, this.post);
 
     /* the watercourses the land gathers water in; the roads and arrows of the units (rebuilt with the hour) */
     const lineMat = this.lineMaterial();
@@ -170,12 +238,19 @@ export class FieldView {
 
     /* the scale battalion stands behind the work nearest the battle's centre (or at the centre), facing the other side */
     const c0 = g.toLocal(this.o.battle.centre.lat, this.o.battle.centre.lng);
-    const works = this.o.battle.features.filter((x) => x.point && (x.kind === 'fleche' || x.kind === 'redoubt' || x.kind === 'battery'))
-      .map((x) => g.toLocal(x.point!.lat, x.point!.lng)).sort((a, b) => Math.hypot(a.x - c0.x, a.z - c0.z) - Math.hypot(b.x - c0.x, b.z - c0.z));
-    const at = works[0] ?? c0;
+    const byCentre = [...works].sort((a, b) => Math.hypot(a.x - c0.x, a.z - c0.z) - Math.hypot(b.x - c0.x, b.z - c0.z));
+    const at = byCentre[0] ?? c0;
     const face = this.facing(at.x, at.z);
     this.bat.x = at.x + Math.sin(face) * -90; this.bat.z = at.z - Math.cos(face) * -90; this.bat.yaw = face;
 
+    if (this.narrator) void this.narrator.load().then((ok) => {
+      if (!ok || this.dead) return;
+      const box = this.card.querySelector('.cg-g-voice') as HTMLElement | null;
+      if (box) box.hidden = false;
+      const how = this.card.querySelector('.cg-g-how'), p = document.createElement('p');
+      p.textContent = this.narrator!.credit();
+      how?.append(p);
+    });
     this.setMinutes(this.minutes);
     this.fillViews();
     this.preset(0, true);
@@ -185,6 +260,8 @@ export class FieldView {
 
   /** The hour on the battle's clock: the sun, the units, their roads. */
   setMinutes(m: number): void {
+    /* a minute told from outside that is not the clock's own: the clock jumps to it */
+    if (Math.floor(this.sec / 60) !== Math.floor(m)) this.sec = m * 60;
     this.minutes = m;
     const g = this.ground, crowd = this.crowd;
     if (!g || !crowd) return;
@@ -207,7 +284,7 @@ export class FieldView {
     (cu.uMistGlow!.value as THREE.Color).copy(air.sunColour).multiplyScalar(0.6 * Math.min(1, up * 10));
     (cu.uSunAir!.value as THREE.Vector3).copy(this.sunNow);
     this.drawAir();
-    this.units = unitsAt(b, m).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
+    this.units = unitsAt(b, this.sec / 60).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
     /* the roads the units came by (dashed) and where they are going (an arrow), laid on the ground */
     const lines: Line[] = [];
     for (const x of this.units) {
@@ -235,6 +312,9 @@ export class FieldView {
   dispose(): void {
     this.dead = true;
     cancelAnimationFrame(this.raf);
+    this.o.renderer.info.autoReset = true;
+    this.narrator?.dispose();
+    this.o.host.classList.remove('cg-g-cine');
     removeEventListener('keydown', this.onKeyDown, true); removeEventListener('keyup', this.onKeyUp); removeEventListener('blur', this.onBlur);
     if (this.trailMesh) this.trailMesh.geometry.dispose();
     for (const d of this.owned) d.dispose();
@@ -249,7 +329,16 @@ export class FieldView {
     const dt = Math.min(0.1, (now - this.last) / 1000);
     this.last = now;
     this.drill += dt;
+    /* the battle's clock, played: a new minute moves the page's bar (which tells this view, see setMinutes) */
+    if (this.rate > 0 && this.ground) {
+      const before = Math.floor(this.sec / 60);
+      this.sec += dt * this.rate;
+      const after = Math.floor(this.sec / 60);
+      if (after !== before) { if (this.o.onMinute) this.o.onMinute(after); else this.setMinutes(after); }
+    }
     const g = this.ground!, r = this.o.renderer, crowd = this.crowd!;
+    /* the frame is several passes (scene, glow, print): count its draw calls together */
+    r.info.autoReset = false; r.info.reset();
     const size = r.getSize(this.size);
     const w = Math.max(1, size.x), h = Math.max(1, size.y), inset = this.o.inset();
     this.camera.aspect = w / h;
@@ -259,6 +348,7 @@ export class FieldView {
     this.camera.near = Math.min(150, Math.max(0.25, above * 0.2));
     this.camera.updateProjectionMatrix();
     (crowd.uniforms.uEye!.value as THREE.Vector3).copy(this.camera.position);
+    (crowd.uniforms.uView!.value as THREE.Vector4).x = h / (2 * Math.tan((this.camera.fov * D2R) / 2));
     {
       /* the fog's floor under the eye, and how deep in the fog (or the evening haze) the eye stands: the sky goes to their white */
       const cp = this.camera.position, mist = crowd.uniforms.uMist!.value as THREE.Vector4, haze = crowd.uniforms.uHaze!.value as THREE.Vector4;
@@ -271,10 +361,17 @@ export class FieldView {
     }
     crowd.uniforms.uFogDensity!.value = 0.00012 * (1 - 0.7 * Math.min(1, Math.max(0, (above - 200) / 3500)));
     crowd.set(this.batRow, this.battalion());
-    crowd.update(this.camera, this.drill);
+    const smokeNow = this.army!.update(this.sec, this.camera.position);
+    this.smoke!.update(this.sec, smokeNow);
+    this.units = unitsAt(this.o.battle, this.sec / 60).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
+    crowd.update(this.camera, this.sec);
+    this.trees!.update(this.camera.position);
+    this.grass!.update(this.camera.position, above);
     this.shadow!.bake(r, this.sunNow);
     this.sky.mesh.position.copy(this.camera.position);
-    r.render(this.scene, this.camera);
+    this.post.cost(dt * 1000);
+    this.post.render(r, this.scene, this.camera, this.sec);
+    this.narrator?.update(this.sec / 60, this.rate);
     this.draw(w, h, above);
   };
 
@@ -320,7 +417,9 @@ export class FieldView {
     for (const f of b.features) {
       if (!f.point || !(f.kind === 'fleche' || f.kind === 'battery' || f.kind === 'redoubt')) continue;
       const p = g.toLocal(f.point.lat, f.point.lng);
-      out.push({ name: short(f.name), go: () => this.walkTo(p.x, p.z, this.facing(p.x, p.z) / D2R) });
+      /* a few dozen paces behind the work, over its guns, looking where they look */
+      const face = this.facing(p.x, p.z);
+      out.push({ name: short(f.name), go: () => this.walkTo(p.x - Math.sin(face) * 45, p.z + Math.cos(face) * 45, face / D2R) });
     }
     const seen = new Set<string>();
     for (const q of b.hq) {
@@ -548,6 +647,12 @@ export class FieldView {
     /* the readout: where the eye looks, how high the ground is there */
     const ll = g.toLatLng(this.look.x, this.look.z);
     const alt = g.altitude(this.look.x, this.look.z);
+    const clock = this.card.querySelector('.cg-g-clock');
+    if (clock) {
+      const t = ((Math.floor(this.sec) % 86400) + 86400) % 86400, hh = Math.floor(t / 3600), mm = Math.floor((t % 3600) / 60), ss = t % 60;
+      const txt = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+      if (clock.textContent !== txt) clock.textContent = txt;
+    }
     this.readout.textContent = `${ll.lat.toFixed(4)}° с. ш. · ${ll.lng.toFixed(4)}° в. д. · земля ${alt.toFixed(0)} м над морем · глаз ${Math.max(0, above).toFixed(0)} м над землёй`;
     this.drawPick();
   }
@@ -567,6 +672,20 @@ export class FieldView {
     (el.querySelector('h3') as HTMLElement).textContent = title;
     (el.querySelector('.cg-g-placed') as HTMLElement).textContent = placed;
     (el.querySelector('.cg-g-src') as HTMLElement).textContent = src ? `${src.author_or_institution ? `${src.author_or_institution}. ` : ''}${src.title}. ${src.citation_detail} · ${src.certainty}` : '';
+    const au = p.kind === 'unit' ? this.army?.of(p.x.u.id) : undefined;
+    if (au) {
+      const men = document.createElement('p');
+      men.className = 'cg-g-men';
+      const n = au.men.toLocaleString('ru-RU');
+      men.textContent = au.source
+        ? `На земле ${n} фигур — по записи части: ${au.source.men.toLocaleString('ru-RU')} (${au.source.what}; ${au.source.cite}).`
+        : `На земле ${n} фигур — условная схема: численности этой части в пакете нет.`;
+      if (au.guns) men.textContent += ` С нею ${au.guns} орудий и ${au.gunners} человек прислуги — схема (артиллерия части в пакете не расписана).`;
+      const dress = document.createElement('p');
+      dress.className = 'cg-g-men';
+      dress.textContent = au.plate ? `Форма — образец: «${au.plate.name}» (${au.plate.army}), не форма именно этой части.` : 'Форма не раскрашена: образца в альбоме пакета нет.';
+      el.querySelector('.cg-g-src')!.before(men, dress);
+    }
     el.querySelector('.cg-g-x')!.addEventListener('click', () => { this.picked = null; this.ring(); this.drawPick(); });
     el.hidden = false;
   }
@@ -622,12 +741,14 @@ export class FieldView {
     c.className = 'cg-g-card';
     c.innerHTML = `<p class="cg-g-kick">Земля 1:1 · рельеф по радарной съёмке</p><h3></h3>
       <div class="cg-g-views" role="group" aria-label="Виды"></div>
+      <div class="cg-g-live" role="group" aria-label="Время боя"><span class="cg-g-clock"></span><button type="button" data-r="0" aria-pressed="false">пауза</button><button type="button" data-r="1" aria-pressed="true">×1</button><button type="button" data-r="10" aria-pressed="false">×10</button><button type="button" data-r="60" aria-pressed="false">×60</button><button type="button" data-a="cine" aria-pressed="false" title="Кадр без панелей (клавиша H)">кадр</button></div>
+      <div class="cg-g-live cg-g-voice" role="group" aria-label="Голос рассказчика" hidden><span class="cg-g-vlabel">голос</span><button type="button" data-v="off" aria-pressed="true">выкл</button><button type="button" data-v="ru" aria-pressed="false">рус</button><button type="button" data-v="en" aria-pressed="false">англ</button></div>
       <div class="cg-g-toggles">
-        <label><input type="checkbox" data-t="contours" checked> горизонтали через 2,5 м</label>
+        <label><input type="checkbox" data-t="contours"> горизонтали через 2,5 м</label>
         <label><input type="checkbox" data-t="cover"> где высота земли — оценка</label>
       </div>
       <div class="cg-g-bat" role="group" aria-label="Мерка">
-        <label><input type="checkbox" data-t="bat" checked> мерка: батальон 500 чел.</label>
+        <label><input type="checkbox" data-t="bat"> мерка: батальон 500 чел.</label>
         <span><button type="button" data-f="line" aria-pressed="true">линия</button><button type="button" data-f="column" aria-pressed="false">колонна</button><button type="button" data-f="square" aria-pressed="false">каре</button><button type="button" data-a="march" aria-pressed="false">шагом</button><button type="button" data-a="place">поставить…</button><button type="button" data-a="near">встать рядом</button></span>
       </div>
       <div class="cg-g-air" aria-live="polite"></div>
@@ -645,9 +766,10 @@ export class FieldView {
     const items = [
       `Рельеф измерен: ${m.source.title} — ${m.source.what}. Точки через ≈${m.grid.cellMetres[0].toFixed(0)}×${m.grid.cellMetres[1].toFixed(0)} м.`,
       `Современный лес, сады и постройки сняты оценкой (${Math.round(m.stats.coverShare * 100)} % суши): высота крон измерена на опушках (медиана ${m.stats.stepMedian ?? '—'} м) и вычтена; под большим лесом земля известна с точностью до нескольких метров — включите «где высота — оценка».`,
-      'Покров 1812 года не нарисован: где были поля, луга, лес и деревни, покажет старая карта. Цвет земли — условный, один на всё поле.',
+      'Покров 1812 года — реконструкция, пока к рельефу не привязаны планы 1812 г. (Лабом, 1814; Неелов, 1839). Правила: лес — где радарная съёмка видит полог сегодня (участки от гектара), но не у укреплений и не в деревнях; луга — на днищах долин, куда стекает утренний туман, и вдоль ручьёв; кусты — на крутых склонах оврагов; у деревень — дворы и огороды; остальное — пашня трёх полей полосами: рожь сжата (жнивьё), озимое поле вспахано и засеяно, овёс убирают (конец августа по старому стилю). Деревья в лесу — ель, берёза, сосна, осина, дуб в долях смешанного леса; трава и жнивьё у ног. Всё это — допущение, не съёмка 1812 года.',
       'Синие линии — водотоки, найденные по стоку воды с рельефа, а не ручьи с карты 1812 года. Заштриховано — Можайское водохранилище (1960); долина под ним неизвестна.',
-      'Знаки частей стоят там, куда их ставят записи плана, между записями — по прямой. Знак — не строй и не численность: их записи пока не дают.',
+      'Знаки частей стоят там, куда их ставят записи плана, между записями — по прямой. Шаг между записями — уставной, а не средний (реконструкция): в атаку часть выходит так, чтобы прийти ко времени записи, идёт обыкновенным шагом и последние 120 м бежит (конница — 200 м галопом); любое другое движение — сразу, шагом.',
+      'Войска на земле: каждая часть записей — батальоны по две линии (конница — эскадроны, казаки — сотни врассыпную) и батареи впереди. Численность — по записи части в пакете на день сражения, с источником; где её нет, — условная схема по уровню (корпус — 16 батальонов по 500, дивизия — 8), и карточка части это говорит. Строй и огонь — реконструкция по уставу: в атаку — колоннами, в обороне первая линия развёрнута; первая линия стоящей части даёт залп каждые 24 с, пока противник ближе километра; батареи — выстрел каждые 40 с; у каждого залпа и выстрела свой дым. Форма — образец того же рода войск той же стороны из альбома пакета; где образца нет, сукно не раскрашено (штриховка).',
       'Мерка — 500 человек в три шеренги, фронт ≈ 103 м: чтобы видеть размеры поля. Это не часть из источника; цвета сукна не раскрашены (штриховка).',
       'Солнце — расчёт на этот час по местному солнечному времени. Туман, мгла, дым и дождь — по записям пакета: у каждого метка достоверности и источники со страницей (блок «Воздух этого часа»). Как густо и как долго — чтение слов источника, не измерение; ветра записи не дают — штиль.',
       `${m.source.notice}. ${m.source.disclaimer}.`,
@@ -660,6 +782,15 @@ export class FieldView {
       if (t === 'contours' && u) u.uContours!.value = i.checked ? 1 : 0;
       if (t === 'cover' && u) u.uShowCover!.value = i.checked ? 1 : 0;
       if (t === 'bat') this.bat.on = i.checked;
+    });
+    c.querySelector('[data-a="cine"]')!.addEventListener('click', () => this.cine());
+    for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-v]')) btn.addEventListener('click', () => {
+      this.narrator?.set(btn.dataset.v as Voice);
+      for (const o2 of c.querySelectorAll('[data-v]')) o2.setAttribute('aria-pressed', String(o2 === btn));
+    });
+    for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-r]')) btn.addEventListener('click', () => {
+      this.rate = Number(btn.dataset.r);
+      for (const o2 of c.querySelectorAll('[data-r]')) o2.setAttribute('aria-pressed', String(o2 === btn));
     });
     for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-f]')) btn.addEventListener('click', () => {
       this.form(btn.dataset.f as Formation);
@@ -679,6 +810,11 @@ export class FieldView {
       const ex = p.x + rx * (half + 7) + fx * 14, ez = p.z + rz * (half + 7) + fz * 14;
       Object.assign(this.rig, { mode: 'walk', wx: ex, wz: ez, wb: Math.atan2(p.x + fx * 2 - ex, -(p.z + fz * 2 - ez)) / D2R, wt: -4 });
     });
+  }
+  /** The frame without the panels: only the field, the clock and a way back (H, Esc, or a tap on the clock). */
+  private cine(on = !this.o.host.classList.contains('cg-g-cine')): void {
+    this.o.host.classList.toggle('cg-g-cine', on);
+    this.card.querySelector('[data-a="cine"]')?.setAttribute('aria-pressed', String(on));
   }
   private fillViews(): void {
     const box = this.card.querySelector('.cg-g-views') as HTMLElement;
@@ -700,6 +836,7 @@ export class FieldView {
        its own use of them */
     if (k === ' ' || k === 'home' || k === 'end') { e.stopPropagation(); if (!control) e.preventDefault(); return; }
     if ((e.target as HTMLElement)?.closest?.('input,textarea,select')) return;
+    if (k === 'h' || (k === 'escape' && this.o.host.classList.contains('cg-g-cine'))) { this.cine(k === 'h' ? undefined : false); e.preventDefault(); return; }
     if (!['w', 'a', 's', 'd', 'q', 'e', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift'].includes(k)) return;
     if (this.rig.mode === 'walk') { this.keys.add(k); e.preventDefault(); return; }
     const rig = this.rig, b = rig.bearing * D2R, s = rig.dist * 0.06;

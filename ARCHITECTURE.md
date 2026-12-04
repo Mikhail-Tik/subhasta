@@ -1149,3 +1149,55 @@ label and, opened, the hours as read and the sources with their words and page (
 **Budgets.** No draw call added (the ground stays at 8 with the shadow pass); one texture read per pixel; the floor is computed
 once on opening (about a tenth of a second).
 
+
+## 36. v44: ChronoGlobe — the living field of Borodino (4 December 2026)
+
+The owner looked at the ground at a man's height and found it empty: a beige plain, flags on poles, nobody moving, no smoke. This
+round makes the ground a place to stand in, and keeps every invented detail labelled.
+
+**The frame** (`field3d/post.ts`). The scene is drawn into a half-float target (MSAA ×4), a bright pass and two blurs give the glow
+above white (flashes, the low sun in smoke), the last pass takes the field's display values back to linear light, exposes them
+through a filmic curve (ACES, Narkowicz's fit), warms highlights and cools shadows a little, darkens the corners and lays a grain
+seeded by the battle's time (a still is the same frame each time). The resolution follows the frame's cost (0.6–1 of the screen).
+Draw calls are now counted across the passes (`renderer.info.autoReset` off during the ground's frame).
+
+**The land of 1812, a labelled reconstruction** (`field3d/cover.ts`, terrain shader in `ground.ts`). Until the plans of Labaume
+(1814) and Neelov (1839) are tied to the relief (milestone M1), the cover is drawn by rules the card states: woods where the radar
+survey finds a canopy today, in patches of a hectare or more, never at the works or in the villages; meadows on the valley floors
+(where the morning fog pools, `core/air.ts`) and along the brooks; shrub on the ravines' steep sides; yards round the villages;
+arable elsewhere — the three fields in strips (rye reaped to stubble, the winter field ploughed and sown, oats being cut), with balks
+between strips and wider ones between fields, field edges wandering (a warped cell pattern). Shares on the measured land are printed
+in the card. Contour lines are off by default. Far woods raise their canopy (18 m) in the land's vertex shader; near the eye the
+trees stand as trees.
+
+**Woods and grass** (`field3d/trees.ts`). Trees within 1.1 km of the eye: one quad each turned to the eye, the crown drawn in the
+fragment shader by kind (spruce, pine, birch, aspen, oak, bush; shares of a mixed wood of the Moscow–Smolensk border, yellowing birches
+of early September), placed from each grid cell's own number so a tree never moves. Grass: a square of stalks round the eye snapped
+to the land's grid (stubble, standing oats to the knee, aftergrass, a few shoots on the ploughed field, long grass on the balks),
+swaying with the battle's time. Two draw calls.
+
+**The armies** (`field3d/army.ts`; pace in `core/battle.ts`). Every unit of the records stands as battalions in two lines (cavalry
+squadrons, cossack sotnias in open order) with batteries ahead (a defending unit's batteries go into the earthwork within 600 m). The
+strength is the unit's own record in `forces` at the battle (date within three days; the research links battle units to their force
+records by `unitId`, already in the schema); where there is none, a stated scheme by level (corps 16 battalions of 500, division 8).
+The pace between records is now the drill's, in both the plan and the ground: an attack waits, marches at 1.05 m/s and runs the last
+120 m (cavalry 1.8 m/s, the last 200 m at the gallop), arriving at the record's time; other moves set off at once and halt. Engaged
+first lines fire by battalion every 24 s, batteries every 40 s; each volley and shot leaves its smoke (calm air: the records give no
+wind). The uniform is the cartridge's plate of the same side and arm as a sample (named in the unit's card); where there is no
+plate, the cloth stays uncoloured. Figures: four kinds of detail with budgets a frame (full ≤110 m, simplified ≤320 m, a sprite —
+one quad drawn in the fragment shader, never under 1.5 px — to 2.8 km, the unit's block beyond).
+
+**Earthworks** (`field3d/works.ts`): the flèches (three), the lunette of the Kurgan battery and the Shevardino redoubt at the
+cartridge's points, turned to the enemy; rampart 2.2 m, ditch before it; outlines after the field-fortification drill, said so.
+Houses and the church are written but not drawn: the cartridge has no field for buildings, and Semenovskoye was dismantled before the
+battle (mentioned, «Бородино» 1962, p. 370) — drawing houses would contradict it. Proposed for the owner: a schema field for what
+stood in a village.
+
+**Clock and narrator.** The ground runs its own clock in seconds at ×1 (or ×10, ×60, paused); a new minute moves the page's bar.
+`field3d/narrator.ts` reads each phase aloud when the clock reaches it, with a caption; recordings by `tools/narrate.py`: Russian —
+the cartridge's phase text read by RHVoice «Aleksandr HQ» (CC BY-SA 4.0), English — the editors' translation
+(`data/research/v44/narration_borodino.json`) read by Kokoro-82M «bm_george» (Apache-2.0). `docs/audio/borodino/` with its
+LICENSE.txt; the page finds them through `window.__CHRONO_AUDIO`. «Кадр» (key H) hides the panels and keeps the clock.
+
+Checks: 58 tests; ground at 1:1 16 draw calls, 1.6 M triangles in its heaviest preset view (up to ~3 M in a dense close view);
+page 1944 KB.

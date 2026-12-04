@@ -1,0 +1,283 @@
+/* field3d/trees.ts — the woods near the eye, tree by tree; and the grass and stubble at a man's feet.
+
+   Trees. Where the cover (field3d/cover.ts) has wood, each grid cell gets its trees at places and of kinds drawn from the cell's
+   own number, so a tree stands in the same place whichever way the eye came. Spruce, birch, pine, aspen and oak in the shares
+   of a mixed wood of the Moscow–Smolensk border; bushes on the ravines' sides, willows and birches by yards and brooks; heights
+   by kind. All of it «реконструкция»: no forest survey of 1812 is used. Each tree is one quad turned to the eye, its shape and
+   its light made in the fragment shader (crown by kind, clumps of leaves, a birch's white bark, the low sun through the edge).
+   Only trees within `radius` of the eye are listed; beyond it the land raises the wood's canopy (TERRAIN_VS). One draw call.
+
+   Grass. A square of tufts round the eye, snapped to a fixed grid of the land, so a tuft does not swim as the eye moves. What a
+   tuft is depends on the ground under it: stubble on the reaped rye, standing oats to the knee, aftergrass in the meadows, a few
+   shoots on the ploughed field, long grass on the balks. It sways with the battle's time. One draw call. */
+import * as THREE from 'three';
+import { AIR_GLSL } from './common';
+import { STRIP_GLSL, type Cover } from './cover';
+import type { Ground } from './ground';
+
+export const GROUND_GLSL = /* glsl */ `
+uniform sampler2D uHeight; uniform vec4 uHRect; uniform float uCurve;
+float hAt(ivec2 c) { return texelFetch(uHeight, c, 0).r; }
+float ground(vec2 xz) {
+  vec2 size = vec2(textureSize(uHeight, 0));
+  vec2 g = clamp((xz - uHRect.xy) / uHRect.zw, vec2(0.0), size - 1.001);
+  vec2 i = floor(g), f = g - i;
+  ivec2 c = ivec2(i);
+  float h00 = hAt(c), h10 = hAt(c + ivec2(1, 0)), h01 = hAt(c + ivec2(0, 1)), h11 = hAt(c + ivec2(1, 1));
+  float h = f.x + f.y < 1.0 ? h00 + (h10 - h00) * f.x + (h01 - h00) * f.y : h11 + (h01 - h11) * (1.0 - f.x) + (h10 - h11) * (1.0 - f.y);
+  return h - uCurve * dot(xz, xz);
+}`;
+
+const LIGHT_GLSL = /* glsl */ `
+uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
+uniform sampler2D uShade; uniform float uShadeOn;
+${AIR_GLSL}
+float sunlit(vec2 xz) {
+  if (uShadeOn < 0.5) return 1.0;
+  vec2 size = vec2(textureSize(uShade, 0));
+  return texture(uShade, ((xz - uHRect.xy) / uHRect.zw + 0.5) / size).r;
+}`;
+
+/* kinds: 0 spruce, 1 pine, 2 birch, 3 aspen, 4 oak, 5 bush/willow */
+const TREE_VS = /* glsl */ `
+${GROUND_GLSL}
+uniform vec3 uEye; uniform float uTreeR;
+attribute vec4 aTree;
+varying vec2 vUv; varying float vKind; varying float vSeed; varying vec3 vW; varying vec3 vRight; varying vec3 vUp; varying vec3 vTo;
+void main() {
+  float kind = floor(aTree.w), seed = fract(aTree.w);
+  vec2 xz = aTree.xy;
+  float H = aTree.z * (1.0 - smoothstep(uTreeR * 0.86, uTreeR, length(xz - uEye.xz)));
+  float W = H * (kind < 0.5 ? 0.36 : kind < 1.5 ? 0.46 : kind < 2.5 ? 0.52 : kind < 3.5 ? 0.42 : kind < 4.5 ? 0.78 : 1.15);
+  vec3 base = vec3(xz.x, ground(xz) - 0.25, xz.y);
+  vec3 to = uEye - base;
+  float L = max(length(to), 1.0);
+  vec3 f = to / L;
+  vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), f) + vec3(1e-5, 0.0, 0.0));
+  vec3 upB = normalize(cross(f, right));
+  /* turned round its trunk to the eye; seen from high above, leaning back so it still shows its crown */
+  vec3 up = normalize(mix(vec3(0.0, 1.0, 0.0), upB, smoothstep(0.35, 0.9, f.y)));
+  vec3 p = base + right * position.x * W + up * position.y * H;
+  vUv = vec2(position.x, position.y);
+  vKind = kind; vSeed = seed; vW = p; vRight = right; vUp = up; vTo = f;
+  gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
+}`;
+
+const TREE_FS = /* glsl */ `
+uniform vec4 uHRect;
+${LIGHT_GLSL}
+varying vec2 vUv; varying float vKind; varying float vSeed; varying vec3 vW; varying vec3 vRight; varying vec3 vUp; varying vec3 vTo;
+float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
+void main() {
+  float x = vUv.x, y = vUv.y, k = vKind, s = vSeed;
+  /* the crown: its half-width at this height, as a share of the quad's half-width, by kind */
+  float lo, hw, cy;
+  if (k < 0.5) {            /* spruce: a cone of drooping tiers down to the ground */
+    lo = 0.06; float t = clamp((y - lo) / (1.0 - lo), 0.0, 1.0);
+    hw = pow(1.0 - t, 0.95) * (0.78 + 0.22 * fract(y * (11.0 + s * 4.0) + s)); cy = 0.4;
+  } else if (k < 1.5) {     /* pine: a tall bare trunk, a flat, broken crown */
+    lo = 0.55 + s * 0.1; float t = clamp((y - lo) / (1.0 - lo), 0.0, 1.0);
+    hw = sqrt(max(0.0, 1.0 - pow(2.0 * t - 1.0, 2.0))) * (0.75 + 0.25 * n2(vec2(y * 9.0, s * 9.0))); cy = 0.8;
+  } else if (k < 2.5) {     /* birch: an ovoid crown, narrow at the top, drooping twigs */
+    lo = 0.28 + s * 0.1; float t = clamp((y - lo) / (1.0 - lo), 0.0, 1.0);
+    hw = sqrt(max(0.0, 1.0 - pow(2.0 * t - 1.0, 2.0))) * (1.0 - t * 0.35); cy = 0.65;
+  } else if (k < 3.5) {     /* aspen: a narrow crown */
+    lo = 0.35; float t = clamp((y - lo) / (1.0 - lo), 0.0, 1.0);
+    hw = sqrt(max(0.0, 1.0 - pow(2.0 * t - 1.0, 2.0))) * 0.8; cy = 0.68;
+  } else if (k < 4.5) {     /* oak: broad and round */
+    lo = 0.22; float t = clamp((y - lo) / (0.97 - lo), 0.0, 1.0);
+    hw = sqrt(max(0.0, 1.0 - pow(2.0 * t - 1.0, 2.0))); cy = 0.6;
+  } else {                  /* a bush */
+    lo = 0.0; float t = clamp(y / 0.95, 0.0, 1.0);
+    hw = sqrt(max(0.0, 1.0 - pow(1.6 * t - 0.6, 2.0))); cy = 0.45;
+  }
+  float r = abs(x) / 0.5;
+  /* no two crowns alike: lobes along the height, clumps of leaves that fray the outline, gaps where the sky shows through */
+  hw *= 0.8 + 0.34 * n2(vec2(y * 5.0 + s * 13.0, s * 7.0 + (x > 0.0 ? 3.0 : 0.0)));
+  vec2 q = vec2(x * 7.0, y * (k < 0.5 ? 14.0 : 9.0)) + s * 31.0;
+  float clump = n2(q) * 0.5 + n2(q * 2.3) * 0.3 + n2(q * 5.1) * 0.2;
+  float edge = hw * (0.6 + 0.55 * clump);
+  float crown = y > lo - 0.02 ? 1.0 - smoothstep(edge - 0.05, edge + 0.02, r) : 0.0;
+  if (k > 1.5 && k < 4.5 && r < hw * 0.8 && n2(q * 1.6 + 7.0) < 0.22) crown *= 0.0;
+  /* the trunk */
+  float tw = k < 4.5 ? (k < 1.5 ? 0.05 : 0.045) : 0.0;
+  float trunk = (1.0 - smoothstep(tw * 0.7, tw, abs(x))) * step(y, k < 0.5 ? 0.25 : cy);
+  float a = max(crown, trunk);
+  if (a < 0.4) discard;
+  /* the crown's own shape for its light: a sphere-ish normal from the quad */
+  float nx = clamp(x / max(hw * 0.5, 0.05), -1.0, 1.0);
+  float ny = clamp((y - cy) / 0.45, -1.0, 1.0);
+  vec3 n = normalize(vRight * nx * 0.9 + vUp * ny * 0.55 + vTo * sqrt(max(0.05, 1.0 - nx * nx * 0.8)));
+  vec3 leaf = k < 0.5 ? vec3(0.11, 0.18, 0.12) : k < 1.5 ? vec3(0.19, 0.26, 0.15) : k < 2.5 ? vec3(0.32, 0.41, 0.18)
+            : k < 3.5 ? vec3(0.29, 0.37, 0.17) : k < 4.5 ? vec3(0.22, 0.30, 0.14) : vec3(0.26, 0.33, 0.17);
+  /* early September: some birches and aspens turning */
+  if (k > 1.5 && k < 3.5) leaf = mix(leaf, vec3(0.62, 0.55, 0.20), step(0.78, h1(vec2(s, 3.0))) * (0.5 + 0.5 * n2(q * 0.7)));
+  leaf *= 0.5 + 0.75 * clump * clump;
+  vec3 bark = k > 1.5 && k < 2.5 ? mix(vec3(0.86, 0.85, 0.80), vec3(0.12, 0.11, 0.10), step(0.72, n2(vec2(x * 40.0, y * 70.0 + s * 9.0))))
+            : k > 0.5 && k < 1.5 ? mix(vec3(0.33, 0.24, 0.17), vec3(0.62, 0.38, 0.22), smoothstep(0.3, 0.55, y)) : vec3(0.27, 0.24, 0.21);
+  vec3 base = crown > 0.5 ? leaf : bark;
+  float lit = sunlit(vW.xz);
+  float sun = max(dot(n, uSun), 0.0);
+  /* the low sun through the crown's edge, when the eye looks towards it */
+  float through = pow(max(dot(-vTo, uSun), 0.0), 4.0) * (1.0 - clump) * crown * 0.8;
+  float inner = mix(0.55, 1.0, smoothstep(0.0, 0.9, r)) ;
+  vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
+  vec3 col = base * (amb * 0.9 * inner + uSunColour * (sun * 0.85 + through) * lit);
+  col = inAir(col, vW, length(vW - uEye));
+  gl_FragColor = vec4(col, smoothstep(0.4, 0.7, a));
+}`;
+
+/** A deterministic hash of two integers to 0..1 */
+const hash = (a: number, b: number): number => { const s = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return s - Math.floor(s); };
+
+export class Trees {
+  readonly mesh: THREE.Mesh;
+  private readonly geometry = new THREE.InstancedBufferGeometry();
+  private attr: THREE.InstancedBufferAttribute;
+  private readonly at = new THREE.Vector2(1e9, 1e9);
+  readonly uniforms: Record<string, THREE.IUniform>;
+  count = 0;
+
+  constructor(private readonly g: Ground, private readonly cover: Cover, shared: Record<string, THREE.IUniform>, readonly radius = 1100) {
+    this.geometry.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0, 0, 0.5, 0, 0, 0.5, 1, 0, -0.5, 1, 0], 3));
+    this.geometry.setIndex([0, 1, 2, 0, 2, 3]);
+    this.attr = new THREE.InstancedBufferAttribute(new Float32Array(4 * 4096), 4);
+    this.geometry.setAttribute('aTree', this.attr);
+    this.geometry.instanceCount = 0;
+    this.uniforms = { ...shared, uTreeR: { value: radius } };
+    this.mesh = new THREE.Mesh(this.geometry, new THREE.ShaderMaterial({
+      vertexShader: TREE_VS, fragmentShader: TREE_FS, uniforms: this.uniforms, side: THREE.DoubleSide, alphaToCoverage: true,
+    }));
+    this.mesh.frustumCulled = false;
+  }
+
+  /** Lists the trees round the eye again when it has moved far enough. */
+  update(eye: THREE.Vector3): void {
+    const g = this.g, c = this.cover, R = this.radius + 120;
+    if (Math.hypot(eye.x - this.at.x, eye.z - this.at.y) < 140) return;
+    this.at.set(eye.x, eye.z);
+    const out: number[] = [];
+    const i0 = Math.max(1, Math.floor((eye.x - R - g.x0) / g.dx)), i1 = Math.min(g.cols - 2, Math.ceil((eye.x + R - g.x0) / g.dx));
+    const j0 = Math.max(1, Math.floor((eye.z - R - g.z0) / g.dz)), j1 = Math.min(g.rows - 2, Math.ceil((eye.z + R - g.z0) / g.dz));
+    const cell = g.dx * g.dz;
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const k = j * g.cols + i, cx = g.x0 + i * g.dx, cz = g.z0 + j * g.dz;
+      if (Math.hypot(cx - eye.x, cz - eye.z) > R) continue;
+      const w = c.wood[k]!, sh = c.shrub[k]! * (1 - w), y = c.yard[k]!, m = c.meadow[k]! * (1 - w);
+      /* trees in a wood about 6.5 m apart; bushes on the slopes; a few trees by the yards and the brooks */
+      const nWood = w > 0.3 ? Math.round(Math.min(1, (w - 0.3) / 0.5) * (cell / 42)) : 0;
+      const nBush = Math.round(sh * sh * 5);
+      const nYard = hash(i, j * 3.1) < y * 0.45 ? 1 : 0;
+      const nBrook = hash(i * 1.7, j) < m * 0.06 ? 1 : 0;
+      const total = nWood + nBush + nYard + nBrook;
+      if (!total) continue;
+      const side = Math.ceil(Math.sqrt(Math.max(nWood, 1)));
+      for (let t = 0; t < total; t++) {
+        const r1 = hash(k, t * 1.31), r2 = hash(t * 2.17, k), r3 = hash(k * 0.37, t + 7.7);
+        let x: number, z: number;
+        if (t < nWood) { const a = t % side, b = Math.floor(t / side); x = cx + ((a + 0.15 + r1 * 0.7) / side - 0.5) * g.dx; z = cz + ((b + 0.15 + r2 * 0.7) / side - 0.5) * g.dz; }
+        else { x = cx + (r1 - 0.5) * g.dx; z = cz + (r2 - 0.5) * g.dz; }
+        let kind: number, height: number;
+        if (t < nWood) {
+          kind = r3 < 0.34 ? 0 : r3 < 0.46 ? 1 : r3 < 0.8 ? 2 : r3 < 0.9 ? 3 : 4;
+          height = [22, 24, 19, 21, 17][kind]! * (0.72 + 0.5 * hash(t, k * 0.11));
+        } else if (t < nWood + nBush) { kind = 5; height = 2.4 + 2.8 * r3; }
+        else { kind = r3 < 0.6 ? 2 : 5; height = kind === 2 ? 12 + 8 * r3 : 5 + 4 * r3; }
+        out.push(x, z, height, kind + 0.01 + hash(k * 3.3, t) * 0.98);
+      }
+    }
+    const n = out.length / 4;
+    if (this.attr.array.length < out.length) {
+      this.attr = new THREE.InstancedBufferAttribute(new Float32Array(Math.ceil(n * 1.3) * 4), 4);
+      this.geometry.setAttribute('aTree', this.attr);
+    }
+    (this.attr.array as Float32Array).set(out);
+    this.attr.needsUpdate = true;
+    this.geometry.instanceCount = n;
+    this.count = n;
+  }
+
+  dispose(): void { this.geometry.dispose(); (this.mesh.material as THREE.Material).dispose(); }
+}
+
+/* ───────── grass ───────── */
+const GRASS_VS = /* glsl */ `
+${GROUND_GLSL}
+uniform vec3 uEye; uniform float uTime; uniform vec2 uOrigin; uniform float uSpacing; uniform float uN; uniform vec4 uGrid;
+attribute float aBlade;
+varying vec3 vW; varying vec3 vC; varying float vT;
+float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
+${STRIP_GLSL}
+void main() {
+  float id = float(gl_InstanceID);
+  vec2 cellIx = vec2(mod(id, uN), floor(id / uN));
+  vec2 cellW = floor(uOrigin / uSpacing) + cellIx - floor(uN * 0.5);
+  vec2 xz = (cellW + 0.15 + 0.7 * vec2(h1(cellW), h1(cellW + 3.7))) * uSpacing;
+  float dist = length(xz - uEye.xz);
+  vec2 size = vec2(textureSize(uLand, 0));
+  vec4 lu = landUse(xz, ((xz - uGrid.xy) / uGrid.zw + 0.5) / size);
+  Strip st = stripAt(xz);
+  float fs = fract(st.s / st.w);
+  bool balk = min(fs, 1.0 - fs) * st.w < 0.45 || st.edge < 1.7;
+  /* what grows here: height (m), stiffness, colour */
+  float h; vec3 c; float stiff;
+  if (balk) { h = 0.38; c = vec3(0.42, 0.47, 0.27); stiff = 0.3; }
+  else if (st.use < 0.5) { h = 0.16; c = vec3(0.74, 0.66, 0.44); stiff = 1.0; }
+  else if (st.use < 1.5) { h = st.hs > 0.55 ? 0.07 : 0.0; c = vec3(0.38, 0.45, 0.24); stiff = 0.5; }
+  else { h = st.hs < 0.55 ? 0.85 : 0.15; c = vec3(0.78, 0.69, 0.42); stiff = st.hs < 0.55 ? 0.15 : 1.0; }
+  h = mix(h, 0.3, lu.y); c = mix(c, vec3(0.40, 0.48, 0.26), lu.y); stiff = mix(stiff, 0.3, lu.y);
+  h = mix(h, 0.32, lu.x); c = mix(c, vec3(0.24, 0.32, 0.17), lu.x);
+  h = mix(h, 0.08, lu.w); c = mix(c, vec3(0.42, 0.45, 0.28), lu.w);
+  h *= (0.7 + 0.6 * h1(cellW * 1.3)) * (1.0 - smoothstep(uN * uSpacing * 0.28, uN * uSpacing * 0.48, dist));
+  /* the cell's stalks: each at its own place in the cell, upright, a little bent; the wind bends them with the battle's time */
+  float b = aBlade;
+  vec2 at = xz + (vec2(h1(cellW + b * 1.7), h1(cellW * 1.3 + b)) - 0.5) * uSpacing;
+  float ang = h1(cellW * 2.1 + b) * 6.2831;
+  vec2 dir = vec2(cos(ang), sin(ang));
+  vec3 p = position;                                   /* x across the blade, y up 0..1 */
+  float hb = h * (0.6 + 0.8 * h1(at));
+  float wide = (stiff > 0.8 ? 0.0035 : 0.009) * (1.0 - p.y * 0.85) * (1.0 + 0.004 * dist);
+  float sway = (sin(uTime * 1.6 + dot(at, vec2(0.21, 0.13))) * 0.6 + n2(at * 0.15 + uTime * 0.3) * 0.8 - 0.4) * (1.0 - stiff * 0.85);
+  vec3 off = vec3(dir.x, 0.0, dir.y) * p.y * p.y * hb * (stiff > 0.8 ? 0.08 : 0.3);
+  off.x += sway * p.y * p.y * hb * 0.3;
+  vec3 w = vec3(at.x, ground(at), at.y) + vec3(-dir.y * p.x * wide, p.y * hb, dir.x * p.x * wide) + off;
+  vW = w; vC = c * (0.72 + 0.5 * h1(cellW + b)); vT = p.y;
+  gl_Position = h < 0.02 ? vec4(2.0, 2.0, 2.0, 1.0) : projectionMatrix * viewMatrix * vec4(w, 1.0);
+}`;
+const GRASS_FS = /* glsl */ `
+uniform vec4 uHRect;
+${LIGHT_GLSL}
+varying vec3 vW; varying vec3 vC; varying float vT;
+void main() {
+  float lit = sunlit(vW.xz);
+  vec3 col = vC * (mix(uGround, uSky, 0.6) * (0.55 + 0.45 * vT) + uSunColour * (0.35 + 0.45 * vT) * lit);
+  col = inAir(col, vW, length(vW - uEye));
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+export class Grass {
+  readonly mesh: THREE.Mesh;
+  private readonly geometry = new THREE.InstancedBufferGeometry();
+  readonly uniforms: Record<string, THREE.IUniform>;
+
+  constructor(shared: Record<string, THREE.IUniform>, land: THREE.Texture, grid: THREE.Vector4, readonly n = 190, readonly spacing = 0.36) {
+    const pos: number[] = [], blade: number[] = [];
+    for (let b = 0; b < 6; b++) { pos.push(-1, 0, 0, 1, 0, 0, 0, 1, 0); blade.push(b, b, b); }
+    this.geometry.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    this.geometry.setAttribute('aBlade', new THREE.Float32BufferAttribute(blade, 1));
+    this.geometry.instanceCount = n * n;
+    this.uniforms = { ...shared, uLand: { value: land }, uGrid: { value: grid }, uOrigin: { value: new THREE.Vector2() }, uSpacing: { value: spacing }, uN: { value: n } };
+    this.mesh = new THREE.Mesh(this.geometry, new THREE.ShaderMaterial({ vertexShader: GRASS_VS, fragmentShader: GRASS_FS, uniforms: this.uniforms, side: THREE.DoubleSide }));
+    this.mesh.frustumCulled = false;
+  }
+
+  /** Follows the eye; drawn only near the ground (above ~60 m the tufts are smaller than a pixel). */
+  update(eye: THREE.Vector3, above: number): void {
+    (this.uniforms.uOrigin!.value as THREE.Vector2).set(eye.x, eye.z);
+    this.mesh.visible = above < 60;
+  }
+
+  dispose(): void { this.geometry.dispose(); (this.mesh.material as THREE.Material).dispose(); }
+}

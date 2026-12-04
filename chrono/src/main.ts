@@ -25,7 +25,7 @@ import { ScrollTrack } from './ui/scroll';
 import { Shell } from './ui/shell';
 import { Timeline } from './ui/timeline';
 
-declare global { interface Window { __CHRONO_TEX?: string; __CHRONO_ERA?: string; __chrono?: unknown } }
+declare global { interface Window { __CHRONO_TEX?: string; __CHRONO_AUDIO?: string; __CHRONO_ERA?: string; __chrono?: unknown } }
 
 function start(): void {
   const host = document.getElementById('chrono');
@@ -70,6 +70,7 @@ function start(): void {
     if (!b || !m || ground) return;
     ground = new FieldView({
       renderer: stage.renderer, host: shell.element, ix, battle: b, ground: m, textures: window.__CHRONO_TEX ?? 'tex/', minutes: fieldBar.value,
+      onMinute: (mm) => fieldBar.setMinutes(mm), audio: window.__CHRONO_AUDIO ?? 'audio/',
       inset: () => {
         if (!fieldBar.open) return { left: 0, bottom: 0 };
         const r = fieldBar.element.getBoundingClientRect();

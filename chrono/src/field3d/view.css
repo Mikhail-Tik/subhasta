@@ -37,11 +37,11 @@
 .cg-g-kick{font:500 max(.58rem,8.5px)/1.3 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .cg-g-card h3,.cg-g-pick h3{font:500 max(1.45rem,19px)/1.05 var(--serif);text-wrap:balance}
 .cg-g-views{display:flex;flex-wrap:wrap;gap:.35rem}
-.cg-g-views button,.cg-g-bat button{appearance:none;-webkit-appearance:none;background:rgba(7,9,13,.5);color:var(--parchment);border:1px solid var(--hair);border-radius:1px;
+.cg-g-views button,.cg-g-bat button,.cg-g-live button{appearance:none;-webkit-appearance:none;background:rgba(7,9,13,.5);color:var(--parchment);border:1px solid var(--hair);border-radius:1px;
   padding:.38rem .6rem;font:500 max(.72rem,10.5px)/1.2 var(--sans);cursor:pointer}
-.cg-g-views button:hover,.cg-g-bat button:hover{border-color:rgba(212,175,55,.7)}
-.cg-g-views button:focus-visible,.cg-g-bat button:focus-visible,.cg-g-card input:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
-.cg-g-bat button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.cg-g-views button:hover,.cg-g-bat button:hover,.cg-g-live button:hover{border-color:rgba(212,175,55,.7)}
+.cg-g-views button:focus-visible,.cg-g-bat button:focus-visible,.cg-g-live button:focus-visible,.cg-g-card input:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+.cg-g-bat button[aria-pressed="true"],.cg-g-live button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
 .cg-g-toggles,.cg-g-bat{display:grid;gap:.4rem;font:400 max(.8rem,11.5px)/1.3 var(--sans);color:rgba(242,236,225,.85)}
 .cg-g-bat>span{display:flex;flex-wrap:wrap;gap:.3rem}
 .cg-g-card label{display:flex;align-items:center;gap:.5rem;cursor:pointer}
@@ -91,3 +91,22 @@
   .cg-g-pick{left:.6rem;right:.6rem;width:auto;top:auto;bottom:calc(40vh + .6rem);max-height:24vh}
   .cg-g-credit{top:auto;bottom:calc(40vh + .2rem);left:.6rem;right:.6rem;max-width:none;text-align:left}
 }
+
+/* the battle's own clock, played in real time on the ground */
+.cg-g-live{display:flex;align-items:center;gap:.35rem;margin:.55rem 0 .1rem;flex-wrap:wrap}
+.cg-g-clock{font-family:var(--mono,'JetBrains Mono Variable',ui-monospace,monospace);font-size:.92rem;letter-spacing:.04em;color:var(--gold);min-width:5.6em}
+.cg-g-men{font-size:.78rem;line-height:1.35;color:rgba(242,236,225,.78);margin:.35rem 0 0}
+
+/* the frame without panels: the field alone; the clock stays, a tap on it brings the panels back */
+.cg-g-cine .cg-fb,.cg-g-cine .cg-g-pick,.cg-g-cine .cg-g-credit,.cg-g-cine .cg-top,.cg-g-cine .cg-g-marks{opacity:0;pointer-events:none;transition:opacity .4s}
+.cg-g-cine .cg-g-card{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.cg-g-cine .cg-g-card>*:not(.cg-g-live){display:none}
+.cg-g-cine .cg-g-voice{display:none}
+.cg-g-cine .cg-g-live button:not([data-a="cine"]){display:none}
+
+/* the narrator's caption: a subtitle over the lower third, readable over sky and smoke */
+.cg-g-voice{margin-top:.2rem}
+.cg-g-vlabel{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(242,236,225,.6);min-width:5.6em}
+.cg-g-caption{position:absolute;left:50%;bottom:clamp(4.5rem,11vh,7rem);transform:translateX(-50%);max-width:min(60ch,calc(100% - 2rem));margin:0;
+  padding:.45rem .8rem;font-size:clamp(.92rem,1.6vw,1.08rem);line-height:1.45;color:#f2ece1;text-align:center;text-wrap:balance;
+  background:rgba(7,9,13,.42);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:none}

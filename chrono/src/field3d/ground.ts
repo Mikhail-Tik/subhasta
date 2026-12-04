@@ -2,9 +2,9 @@
    the hour with the land's own shadows.
 
    The heights come from a surface model with the modern cover taken off (tools/terrain_borodino.py says how): the shape of
-   the land is measured, the cover of 1812 is not, so the ground is drawn in one even, neutral colour, with the lines of equal
-   height and the watercourses the land itself gathers water in. Where the heights are an estimate (under today's woods) the
-   page can tint them; the reservoir of 1960 is hatched.
+   the land is measured, the cover of 1812 is not yet tied from an old map: until it is, the land is painted by the labelled
+   reconstruction of field3d/cover.ts (strips of the three fields, meadows, shrub, yards, woods). The lines of equal height and
+   the estimate's tint are there when asked; the reservoir of 1960 is hatched.
 
    One frame for everything on the field: x east, z south, y up, in metres from the field's centre (the manifest's origin),
    the land dropping by d²/2R with the earth's curve. Between four grid points the ground is two triangles, the same in the
@@ -13,6 +13,7 @@ import * as THREE from 'three';
 import { poolFloor } from '../core/air';
 import { D2R } from '../core/math';
 import { AIR_GLSL } from './common';
+import { LAND_GLSL, STRIP_GLSL } from './cover';
 
 const R_EARTH = 6371008.8;
 
@@ -313,9 +314,21 @@ export class ShadowMap {
 }
 
 /* ───────── how the land is painted ───────── */
+/* The canopy of a wood far from the eye is raised to the height of its trees, so woods stand on the horizon as woods; within
+   uTreeR of the eye the trees themselves stand there (field3d/trees.ts) and the land under them is the wood's floor. */
 export const TERRAIN_VS = /* glsl */ `
-varying vec3 vW; varying vec3 vN;
-void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vN = normal; gl_Position = projectionMatrix * viewMatrix * w; }`;
+uniform sampler2D uLand; uniform vec4 uGrid; uniform vec3 uEye; uniform float uTreeR; uniform float uSide;
+varying vec3 vW; varying vec3 vN; varying float vCan;
+void main() {
+  vec4 w = modelMatrix * vec4(position, 1.0);
+  vec2 size = vec2(textureSize(uLand, 0));
+  float wood = textureLod(uLand, ((w.xz - uGrid.xy) / uGrid.zw + 0.5) / size, 0.0).r;
+  float d = length(w.xyz - uEye);
+  float can = uSide > 0.5 ? 0.0 : smoothstep(0.4, 0.85, wood) * 18.0 * smoothstep(uTreeR * 0.78, uTreeR * 1.02, d);
+  w.y += can;
+  vCan = can; vW = w.xyz; vN = normal;
+  gl_Position = projectionMatrix * viewMatrix * w;
+}`;
 
 export const TERRAIN_FS = /* glsl */ `
 uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
@@ -324,9 +337,11 @@ uniform sampler2D uShadeMap; uniform sampler2D uCover; uniform vec4 uGrid; unifo
 uniform float uShowCover; uniform float uContours;
 uniform vec4 uRing; uniform vec3 uRingColour;
 uniform float uSide;
-varying vec3 vW; varying vec3 vN;
+varying vec3 vW; varying vec3 vN; varying float vCan;
 float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
+${STRIP_GLSL}
+${LAND_GLSL}
 float line(float v, float stepv, float w) { float fw = max(fwidth(v), 1e-4); float d = abs(fract(v / stepv + 0.5) - 0.5) * stepv; return 1.0 - smoothstep(w * fw, (w + 1.2) * fw, d); }
 void main() {
   vec2 size = vec2(textureSize(uCover, 0));
@@ -340,24 +355,25 @@ void main() {
   } else {
     vec2 mk = texture(uCover, uv).rg;
     float lit = texture(uShadeMap, uv).r;
-    /* one even, neutral ground: what grew on it in 1812 is not drawn until an old map says */
     vec2 p = vW.xz;
     float far_ = smoothstep(60.0, 900.0, d);
-    float broad = n2(p * 0.0025) * 0.55 + n2(p * 0.011) * 0.3 + n2(p * 0.05) * 0.15;
-    vec3 base = mix(vec3(0.55, 0.55, 0.45), vec3(0.63, 0.62, 0.50), broad);
-    /* a fine grain near the eye, so distance and size read at a man's height (it fades before it could shimmer) */
-    float nearGrain = 1.0 - smoothstep(25.0, 260.0, d);
-    base *= 0.95 + 0.05 * n2(p * 0.18) + 0.18 * nearGrain * (n2(p * 0.37) * 0.35 + n2(p * 1.3) * 0.4 + n2(p * 4.7) * 0.25 - 0.5);
-    base *= 1.0 - clamp((1.0 - n.y) * 2.2, 0.0, 0.25);
-    /* lines of equal height: thin every 2.5 m, firmer every 10 m; they fade where they would crowd */
-    float hAbs = vW.y + uYRef + uCurveK * dot(vW.xz, vW.xz);
+    /* the land of 1812, reconstructed (field3d/cover.ts) */
+    float woodK;
+    vec3 base = landPaint(p, uv, d, vCan, woodK);
+    /* the ground's own grain close by, so distance and size read at a man's height (it fades before it could shimmer) */
+    float nearGrain = 1.0 - smoothstep(20.0, 220.0, d);
+    base *= 0.96 + 0.08 * n2(p * 0.07) + 0.2 * nearGrain * (n2(p * 0.37) * 0.3 + n2(p * 1.3) * 0.35 + n2(p * 4.7) * 0.2 + n2(p * 13.0) * 0.15 - 0.5);
+    /* steep banks show their earth */
+    base = mix(base, vec3(0.45, 0.38, 0.28), clamp((1.0 - n.y) * 3.0 - 0.25, 0.0, 0.45) * (1.0 - woodK));
+    /* lines of equal height (off unless asked): thin every 2.5 m, firmer every 10 m; they fade where they would crowd */
+    float hAbs = vW.y - vCan + uYRef + uCurveK * dot(vW.xz, vW.xz);
     float fade = 1.0 - smoothstep(0.35, 0.9, fwidth(hAbs) / 2.5);
-    float c = (line(hAbs, 2.5, 0.35) * 0.10 + line(hAbs, 10.0, 0.6) * 0.20) * fade * uContours;
-    base = mix(base, vec3(0.30, 0.26, 0.20), c);
+    float c = (line(hAbs, 2.5, 0.35) * 0.14 + line(hAbs, 10.0, 0.6) * 0.26) * fade * uContours;
+    base = mix(base, vec3(0.22, 0.18, 0.12), c);
     /* where the heights are an estimate (under today's woods and villages), when asked */
     float est = mk.r * uShowCover;
     float hatch = 1.0 - smoothstep(0.42, 0.5, abs(fract((p.x - p.y) / 18.0) - 0.5));
-    base = mix(base, mix(vec3(0.55, 0.60, 0.47), vec3(0.42, 0.48, 0.36), hatch * (1.0 - far_)), est * 0.55);
+    base = mix(base, mix(vec3(0.62, 0.66, 0.52), vec3(0.42, 0.48, 0.36), hatch * (1.0 - far_)), est * 0.55);
     /* the reservoir of 1960: hatched, the valley under it unknown */
     if (mk.g > 0.5) {
       float hw = 1.0 - smoothstep(0.30, 0.42, abs(fract((p.x + p.y) / 22.0) - 0.5));
@@ -373,12 +389,13 @@ void main() {
       base = mix(base, uRingColour, ring * dash * 0.85);
       base = mix(base, uRingColour, (1.0 - smoothstep(uRing.z - w, uRing.z, r)) * 0.08);
     }
-    /* the sun's light measured against what it gives flat open ground at this hour: the eye adapts to the low sun, the
-       relief keeps its light and shade (a slope to the sun brighter, one away and the land's shadows darker) */
+    /* the sun's light measured against what it gives flat open ground at this hour: the eye adapts to the low sun, the relief
+       keeps its light and shade; a canopy shades its own floor, and its crowns catch the light unevenly */
     float direct = max(dot(n, uSun), 0.0) * lit;
     float rel = min(direct / max(uSun.y, 0.08), 2.2);
+    float under = woodK * (1.0 - clamp(vCan / 10.0, 0.0, 1.0));
     vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
-    col = base * (amb * 0.85 + uSunColour * rel * 0.55);
+    col = base * (amb * (0.85 - 0.35 * under) + uSunColour * rel * 0.55 * (1.0 - 0.75 * under));
   }
   col = inAir(col, vW, d);
   gl_FragColor = vec4(col, 1.0);

@@ -1,0 +1,5 @@
+Narration of the Borodino phases (ChronoGlobe).
+
+ru/*.m4a — synthesised with RHVoice (LGPL-2.1+) and the voice "Aleksandr HQ" by Artem Plaksin, licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). These recordings are shared under CC BY-SA 4.0 as well.
+en/*.m4a — synthesised with Kokoro-82M v1.0 (Apache-2.0, hexgrad) through kokoro-onnx (MIT), voice bm_george.
+Texts: the cartridge's phase texts (Russian) and the editors' translation (English).

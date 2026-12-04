@@ -64,7 +64,11 @@ export interface UnitPose {
 }
 
 const COLS = 8;
-const NEAR = 330, MID = 1800;
+/* four kinds of detail by distance: the full figure, the simplified one, a flat figure turned to the eye (a sprite: one quad,
+   drawn in the fragment shader, never smaller than about a pixel and a half), and the unit's block. Each has a budget of figures
+   a frame, nearest units first; a unit over budget drops to the next kind. */
+const NEAR = 110, MID = 320, FAR = 2800;
+const NEAR_BUDGET = 2500, MID_BUDGET = 8000, FAR_BUDGET = 160000;
 
 /* ───────── the shared GLSL: a unit's row, a man's place in it, the ground under him ───────── */
 const COMMON = /* glsl */ `
@@ -98,13 +102,13 @@ vec4 slot(float form, float n, float seed, vec4 g, vec4 h) {
   float j1 = hash11(seed * 91.7) - 0.5, j2 = hash11(seed * 37.3) - 0.5;
   if (form < 0.5) {
     float f = mod(n, files), r = floor(n / files);
-    return vec4((f - (files - 1.0) * 0.5) * sf + j1 * 0.05, r * sr + j2 * 0.05, 0.0, r);
+    return vec4((f - (files - 1.0) * 0.5) * sf + j1 * 0.12, r * sr + j2 * 0.1, 0.0, r);
   }
   if (form < 1.5 || (form > 3.5 && form < 4.5)) {
     float cf = form < 1.5 ? max(h.x, 1.0) : 4.0;
     float f = mod(n, cf), r = floor(n / cf);
     float rows = ceil(h.z / cf);
-    return vec4((f - (cf - 1.0) * 0.5) * sf + j1 * 0.08, (r - (rows - 1.0) * 0.5) * sr + j2 * 0.08, 0.0, r);
+    return vec4((f - (cf - 1.0) * 0.5) * sf + j1 * 0.15, (r - (rows - 1.0) * 0.5) * sr + j2 * 0.15, 0.0, r);
   }
   if (form < 2.5) {
     float per = ceil(h.z / 4.0);
@@ -168,7 +172,8 @@ void main() {
   vec4 u2 = U(2, row), u3 = U(3, row);
   float gait = u2.x, seed = aSlot.z;
   int b = int(bone + 0.5);
-  vec3 p = position, n = normal;
+  /* men are not of one height */
+  vec3 p = position * (0.95 + 0.09 * hash11(seed * 23.7)), n = normal;
 
   /* the legs keep step: the phase is the unit's distance walked over the pace, the same for every man */
   float amp = gait < 0.5 ? 0.0 : gait < 1.5 ? 0.36 : gait < 2.5 ? 0.46 : gait < 3.5 ? 0.8 : 0.0;
@@ -409,6 +414,99 @@ void main() {
   gl_FragColor = vec4(0.05, 0.05, 0.04, uOpacity * (0.35 + 0.65 * lit) * (1.0 - smoothstep(0.35, 1.0, r)));
 }`;
 
+/* ───────── the far figure: one quad turned to the eye, the man (horse, gun) drawn by the fragment shader ───────── */
+const SPRITE_VS = /* glsl */ `
+${COMMON}
+attribute vec4 aSlot;
+uniform vec3 uEye;
+uniform vec4 uView;          // x: pixels per unit of tan (the screen's height over 2·tan(fov/2))
+varying vec2 vUv; varying float vKind; varying float vRow; varying vec3 vW; varying float vCov; varying float vSide; varying float vPhase; varying float vGait; varying float vFlash;
+void main() {
+  vec3 at; float yaw; float rank;
+  if (!place(aSlot, at, yaw, rank)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  int row = int(aSlot.x + 0.5);
+  vec4 u2 = U(2, row), u3 = U(3, row);
+  float kind = aSlot.w;
+  vec2 size = kind < 0.5 ? vec2(0.72, 1.98) : kind < 1.5 ? vec2(2.6, 2.6) : vec2(3.2, 1.5);
+  size *= 0.96 + 0.08 * hash11(aSlot.z * 17.0);
+  vec3 to = uEye - at; float d = max(length(to), 1.0);
+  vec3 f = to / d;
+  vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), f) + vec3(1e-5, 0.0, 0.0));
+  /* never under ~1.5 pixels tall: the quad grows, and covers less of itself in step */
+  float px = size.y * uView.x / d;
+  float grow = max(1.0, 1.5 / max(px, 1e-3));
+  vec3 p = at + right * position.x * size.x * grow + vec3(0.0, 1.0, 0.0) * position.y * size.y * grow;
+  vCov = 1.0 / grow;
+  vSide = abs(sin(atan(-f.x, f.z) - yaw));
+  vGait = u2.x;
+  vPhase = u2.y / max(u2.z, 0.3) + hash11(aSlot.z * 5.3) * 0.04;
+  float tau = uTime - u3.w - hash11(aSlot.z * 3.1) * 0.35;
+  vFlash = u2.x > 3.5 && u2.x < 4.5 ? smoothstep(1.2, 1.24, tau) * (1.0 - smoothstep(1.24, 1.5, tau)) : 0.0;
+  vUv = position.xy; vKind = kind; vRow = u2.w; vW = p;
+  gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
+}`;
+const SPRITE_FS = /* glsl */ `
+uniform sampler2D uPalette;
+uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
+${AIR_GLSL}
+uniform sampler2D uShade; uniform vec4 uHRect; uniform float uShadeOn;
+varying vec2 vUv; varying float vKind; varying float vRow; varying vec3 vW; varying float vCov; varying float vSide; varying float vPhase; varying float vGait; varying float vFlash;
+vec3 pal(int part, vec3 none) { vec4 c = texelFetch(uPalette, ivec2(part, int(vRow + 0.5)), 0); return c.a < 0.5 ? none : c.rgb; }
+float box(vec2 p, vec2 c, vec2 h) { vec2 q = abs(p - c) - h; return max(q.x, q.y); }
+void main() {
+  vec2 p = vec2(vUv.x, vUv.y);
+  float d = 1.0; vec3 col = vec3(0.0);
+  vec3 grey = vec3(0.62, 0.6, 0.57);
+  if (vKind < 0.5) {
+    /* a man, 1.98 m to the top of his headgear: legs (in step when he walks), coat, arms, head, headgear, musket */
+    float walk = vGait > 0.5 && vGait < 3.5 ? sin(6.2831853 * vPhase) * 0.05 : 0.0;
+    float legL = box(p, vec2(-0.08 - walk, 0.22), vec2(0.06, 0.22)), legR = box(p, vec2(0.08 + walk, 0.22), vec2(0.06, 0.22));
+    float body = box(p, vec2(0.0, 0.6), vec2(0.17, 0.17));
+    float arms = box(p, vec2(0.0, 0.6), vec2(0.23, 0.14));
+    float head = length((p - vec2(0.0, 0.835)) * vec2(1.0, 1.25)) - 0.075;
+    float hat = box(p, vec2(0.0, 0.92), vec2(0.085, 0.055));
+    float musket = box(p, vec2(-0.21, 0.72), vec2(0.018, 0.33));
+    d = min(min(min(legL, legR), min(body, arms)), min(min(head, hat), musket));
+    col = pal(4, grey);                                     /* trousers */
+    if (p.y < 0.07) col = pal(10, vec3(0.1));               /* boots */
+    if (min(body, arms) < 0.0) col = pal(0, grey * 0.8);    /* coat */
+    if (abs(abs(p.x) - (0.62 - p.y) * 0.45) < 0.03 && body < 0.0) col = pal(8, vec3(0.85, 0.83, 0.78)); /* crossbelts */
+    if (head < 0.0) col = pal(7, vec3(0.78, 0.62, 0.51));
+    if (hat < 0.0) col = pal(5, vec3(0.12));
+    if (musket < 0.0) col = p.y > 0.95 ? pal(13, vec3(0.6)) : pal(12, vec3(0.4, 0.29, 0.18));
+    if (vFlash > 0.0 && length(p - vec2(-0.21, 1.05)) < 0.15) col = vec3(1.0, 0.8, 0.4) * 2.0;
+  } else if (vKind < 1.5) {
+    /* a horse and its rider: the horse long when seen from the side, narrow from the front */
+    float w = mix(0.12, 0.42, vSide);
+    float gallop = vGait > 2.5 ? 0.04 * sin(6.2831853 * vPhase) : 0.0;
+    float horse = length((p - vec2(0.0, 0.5 + gallop)) / vec2(w, 0.11)) - 1.0;
+    float neck = box(p, vec2(w * 0.85, 0.62 + gallop), vec2(0.06, 0.11));
+    float legs = min(box(p, vec2(-w * 0.7, 0.2), vec2(0.03, 0.2)), box(p, vec2(w * 0.7, 0.2), vec2(0.03, 0.2)));
+    float rider = box(p, vec2(0.0, 0.72 + gallop), vec2(0.07, 0.13));
+    float rhead = length(p - vec2(0.0, 0.9 + gallop)) - 0.045;
+    d = min(min(horse * 0.1, neck), min(min(legs, rider), rhead));
+    col = vec3(0.24, 0.17, 0.12);                           /* a bay: horses' colours are not in the sources here */
+    if (rider < 0.0) col = pal(0, grey * 0.8);
+    if (rhead < 0.0) col = pal(5, vec3(0.15));
+  } else {
+    /* a gun: the barrel on its carriage, two wheels */
+    float wheel = length(p - vec2(0.0, 0.42)) - 0.38 * mix(0.3, 1.0, vSide) - 0.02;
+    float barrel = box(p, vec2(0.0, 0.55), vec2(mix(0.06, 0.45, vSide), 0.07));
+    d = min(wheel * 0.5, barrel);
+    col = barrel < 0.0 ? vec3(0.42, 0.36, 0.22) : pal(12, vec3(0.38, 0.32, 0.22));
+    if (vFlash > 0.0 && length(p - vec2(0.5 * vSide, 0.55)) < 0.3) col = vec3(1.0, 0.8, 0.4) * 2.2;
+  }
+  if (d > 0.0) discard;
+  float lit = 1.0;
+  if (uShadeOn > 0.5) { vec2 size = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((vW.xz - uHRect.xy) / uHRect.zw + 0.5) / size).r; }
+  vec3 amb = mix(uGround, uSky, 0.6);
+  vec3 n = normalize(uEye - vW);
+  float sun = 0.45 + 0.55 * max(dot(n, uSun), 0.0);
+  vec3 c = col * (amb * 0.95 + uSunColour * sun * 0.8 * lit);
+  c = inAir(c, vW, length(vW - uEye));
+  gl_FragColor = vec4(c, clamp(vCov, 0.0, 1.0));
+}`;
+
 /* ───────── the far block: the unit as one shape on the ground, rows of men as stripes ───────── */
 const BLOCK_VS = /* glsl */ `
 ${COMMON}
@@ -455,8 +553,8 @@ void main() {
   gl_FragColor = vec4(col, 0.92);
 }`;
 
-type Model = 'foot' | 'horse' | 'gun';
-interface Bucket { key: string; model: Model; lod: 0 | 1; geometry: THREE.InstancedBufferGeometry; slots: THREE.InstancedBufferAttribute; mesh: THREE.Mesh; blob?: THREE.Mesh; blobSlots?: THREE.InstancedBufferAttribute }
+type Model = 'foot' | 'horse' | 'gun' | 'sprite';
+interface Bucket { key: string; model: Model; lod: 0 | 1 | 2; geometry: THREE.InstancedBufferGeometry; slots: THREE.InstancedBufferAttribute; mesh: THREE.Mesh; blob?: THREE.Mesh; blobSlots?: THREE.InstancedBufferAttribute }
 
 const hex = (c: string): [number, number, number] => { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
 
@@ -469,15 +567,18 @@ export class Crowd {
   private readonly pal: Uint8Array;
   private readonly palTex: THREE.DataTexture;
   private readonly buckets = new Map<string, Bucket>();
-  private readonly lodOf: (0 | 1 | 2)[] = [];
+  private readonly lodOf: (0 | 1 | 2 | 3)[] = [];
+  private readonly shown: boolean[] = [];
+  private readonly dist: number[] = [];
   private readonly materials: Record<Model, THREE.ShaderMaterial>;
+  private readonly spriteGeometry: THREE.InstancedBufferGeometry;
   private readonly blobMaterial: THREE.ShaderMaterial;
   private readonly blockMesh: THREE.Mesh;
   private readonly blockRows: THREE.InstancedBufferAttribute;
   private dirty = true;
   readonly uniforms: Record<string, THREE.IUniform>;
   /** figures drawn in the last frame, by detail: near, simplified, as blocks */
-  readonly drawn = { near: 0, mid: 0, blocks: 0 };
+  readonly drawn = { near: 0, mid: 0, far: 0, blocks: 0 };
 
   /** `height`: a float texture of heights (red), read point by point; `heightRect`: x, z of its first point and the spacing of
    *  its points in metres (columns run east, rows south). */
@@ -493,11 +594,15 @@ export class Crowd {
       uShade: { value: null }, uShadeOn: { value: 0 },
       uPalette: { value: this.palTex }, uSun: { value: new THREE.Vector3(0.6, 0.4, 0.5).normalize() }, uSunColour: { value: new THREE.Color(1.0, 0.93, 0.82) },
       uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
-      uFogDensity: { value: 0.00022 }, uEye: { value: new THREE.Vector3() }, uSize: { value: 0.55 }, uOpacity: { value: 0.32 },
+      uFogDensity: { value: 0.00022 }, uEye: { value: new THREE.Vector3() }, uSize: { value: 0.55 }, uOpacity: { value: 0.32 }, uView: { value: new THREE.Vector4(800, 0, 0, 0) },
       ...airUniforms(),
     };
     const mat = (vs: string): THREE.ShaderMaterial => new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: FIGURE_FS, uniforms: this.uniforms, side: THREE.DoubleSide });
-    this.materials = { foot: mat(FOOT_VS), horse: mat(HORSE_VS), gun: mat(GUN_VS) };
+    this.materials = { foot: mat(FOOT_VS), horse: mat(HORSE_VS), gun: mat(GUN_VS),
+      sprite: new THREE.ShaderMaterial({ vertexShader: SPRITE_VS, fragmentShader: SPRITE_FS, uniforms: this.uniforms, side: THREE.DoubleSide, alphaToCoverage: true }) };
+    this.spriteGeometry = new THREE.InstancedBufferGeometry();
+    this.spriteGeometry.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0, 0, 0.5, 0, 0, 0.5, 1, 0, -0.5, 1, 0], 3));
+    this.spriteGeometry.setIndex([0, 1, 2, 0, 2, 3]);
     this.blobMaterial = new THREE.ShaderMaterial({ vertexShader: BLOB_VS, fragmentShader: BLOB_FS, uniforms: this.uniforms, transparent: true, depthWrite: false });
     /* the far blocks */
     const quad = new THREE.InstancedBufferGeometry();
@@ -527,7 +632,9 @@ export class Crowd {
     if (row >= this.capacity) throw new Error('crowd: no room for another unit');
     this.units.push(spec);
     this.poses.push({ x: 0, z: 0, yaw: 0, form: spec.kind === 'gun' ? 'line' : 'line', gait: 'halt', odometer: 0, alive: 1 });
-    this.lodOf.push(2);
+    this.lodOf.push(3);
+    this.shown.push(true);
+    this.dist.push(0);
     this.dirty = true;
     return row;
   }
@@ -539,12 +646,13 @@ export class Crowd {
     return spec.kind === 'gun' ? `gun:${spec.calibre ?? 'heavy'}` : spec.kind === 'horse' ? `horse:${spec.headgear}:${spec.cuirass ? 1 : 0}:${spec.lance ? 1 : 0}` : `foot:${spec.headgear}`;
   }
 
-  private bucket(key: string, lod: 0 | 1, spec: UnitSpec): Bucket {
-    const k = `${key}|${lod}`;
+  private bucket(key: string, lod: 0 | 1 | 2, spec: UnitSpec): Bucket {
+    const k = lod === 2 ? 'sprite' : `${key}|${lod}`;
     let bk = this.buckets.get(k);
     if (bk) return bk;
-    const model: Model = spec.kind === 'gun' ? 'gun' : spec.kind === 'horse' ? 'horse' : 'foot';
-    const geometry = model === 'gun' ? gun(spec.calibre ?? 'heavy') : model === 'horse' ? horseAndRider(lod, spec.headgear, { cuirass: spec.cuirass, lance: spec.lance }) : infantryman(lod, spec.headgear);
+    const model: Model = lod === 2 ? 'sprite' : spec.kind === 'gun' ? 'gun' : spec.kind === 'horse' ? 'horse' : 'foot';
+    const geometry = model === 'sprite' ? this.spriteGeometry.clone() as THREE.InstancedBufferGeometry
+      : model === 'gun' ? gun(spec.calibre ?? 'heavy') : model === 'horse' ? horseAndRider(lod as 0 | 1, spec.headgear, { cuirass: spec.cuirass, lance: spec.lance }) : infantryman(lod as 0 | 1, spec.headgear);
     const slots = new THREE.InstancedBufferAttribute(new Float32Array(4 * 1024), 4);
     slots.setUsage(THREE.DynamicDrawUsage);
     geometry.setAttribute('aSlot', slots);
@@ -553,7 +661,7 @@ export class Crowd {
     mesh.frustumCulled = false;
     this.group.add(mesh);
     bk = { key: k, model, lod, geometry, slots, mesh };
-    if (model !== 'gun') {
+    if (model === 'foot' || model === 'horse') {
       const g = new THREE.InstancedBufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3));
       g.setIndex([0, 2, 1, 0, 3, 2]);
@@ -582,10 +690,20 @@ export class Crowd {
       d[o + 8] = GAIT[p.gait]; d[o + 9] = p.odometer; d[o + 10] = p.stride ?? s.stride; d[o + 11] = s.palette;
       d[o + 12] = FORM[p.formTo ?? p.form]; d[o + 13] = p.blend ?? 0; d[o + 14] = p.alive; d[o + 15] = p.volley ?? -1e6;
       d[o + 16] = s.columnFiles; d[o + 17] = s.crewPerGun ?? 8; d[o + 18] = s.men; d[o + 19] = 0;
-      /* detail by distance, with a margin so a unit at the edge does not flicker between two */
-      const dist = Math.hypot(camera.position.x - p.x, camera.position.y, camera.position.z - p.z);
-      const was = this.lodOf[r]!;
-      const lod: 0 | 1 | 2 = dist < NEAR + (was === 0 ? 25 : -25) ? 0 : dist < MID + (was <= 1 ? 60 : -60) ? 1 : 2;
+      this.dist[r] = Math.hypot(camera.position.x - p.x, camera.position.y, camera.position.z - p.z);
+      const on = p.alive > 0;
+      if (on !== this.shown[r]) { this.shown[r] = on; this.dirty = true; }
+    }
+    /* detail by distance, with a margin so a unit at the edge does not flicker between two, within the budgets: nearest first */
+    const order = this.units.map((_, r) => r).filter((r) => this.shown[r]).sort((a, b) => this.dist[a]! - this.dist[b]!);
+    let near = 0, mid = 0, far = 0;
+    for (const r of order) {
+      const was = this.lodOf[r]!, dist = this.dist[r]!, men = this.units[r]!.men;
+      let lod: 0 | 1 | 2 | 3 = dist < NEAR + (was === 0 ? 15 : -15) ? 0 : dist < MID + (was <= 1 ? 30 : -30) ? 1 : dist < FAR + (was <= 2 ? 80 : -80) ? 2 : 3;
+      if (lod === 0 && near + men > NEAR_BUDGET) lod = 1;
+      if (lod === 1 && mid + men > MID_BUDGET) lod = 2;
+      if (lod === 2 && far + men > FAR_BUDGET) lod = 3;
+      if (lod === 0) near += men; else if (lod === 1) mid += men; else if (lod === 2) far += men;
       if (lod !== was) { this.lodOf[r] = lod; this.dirty = true; }
     }
     this.tex.needsUpdate = true;
@@ -599,14 +717,15 @@ export class Crowd {
     const blocks: number[] = [];
     for (let r = 0; r < this.units.length; r++) {
       const s = this.units[r]!, lod = this.lodOf[r]!;
-      if (lod === 2) { blocks.push(r); continue; }
-      const useLod: 0 | 1 = s.kind === 'gun' ? 0 : lod;
+      if (!this.shown[r]) continue;
+      if (lod === 3) { blocks.push(r); continue; }
+      const useLod: 0 | 1 | 2 = s.kind === 'gun' && lod < 2 ? 0 : lod;
       const bk = this.bucket(this.model(s), useLod, s);
       const l = lists.get(bk.key) ?? { spec: s, rows: [] };
       l.spec = s; l.rows.push(r);
       lists.set(bk.key, l);
     }
-    this.drawn.near = 0; this.drawn.mid = 0;
+    this.drawn.near = 0; this.drawn.mid = 0; this.drawn.far = 0;
     for (const bk of this.buckets.values()) {
       const rows = lists.get(bk.key)?.rows ?? [];
       const total = rows.reduce((n, r) => n + this.units[r]!.men, 0);
@@ -620,11 +739,11 @@ export class Crowd {
       }
       let i = 0;
       for (const r of rows) {
-        const men = this.units[r]!.men;
+        const sp = this.units[r]!, men = sp.men, kind = sp.kind === 'horse' ? 1 : sp.kind === 'gun' ? 2 : 0;
         for (let m = 0; m < men; m++) {
           /* each man's seed: also the order in which a unit's men fall out as it loses strength */
           const seed = seedOf(r, m);
-          arr[i * 4] = r; arr[i * 4 + 1] = m; arr[i * 4 + 2] = seed; arr[i * 4 + 3] = 0;
+          arr[i * 4] = r; arr[i * 4 + 1] = m; arr[i * 4 + 2] = seed; arr[i * 4 + 3] = kind;
           i++;
         }
       }
@@ -635,7 +754,7 @@ export class Crowd {
         bk.blobSlots.needsUpdate = true;
         (bk.blob.geometry as THREE.InstancedBufferGeometry).instanceCount = bk.lod === 0 ? i : 0;
       }
-      if (bk.lod === 0) this.drawn.near += i; else this.drawn.mid += i;
+      if (bk.lod === 0) this.drawn.near += i; else if (bk.lod === 1) this.drawn.mid += i; else this.drawn.far += i;
     }
     const br = this.blockRows.array as Float32Array;
     blocks.forEach((r, k) => { br[k] = r; });
@@ -663,7 +782,7 @@ export class Crowd {
   dispose(): void {
     for (const bk of this.buckets.values()) { bk.geometry.dispose(); bk.blob?.geometry.dispose(); }
     for (const m of Object.values(this.materials)) m.dispose();
-    this.blobMaterial.dispose(); this.blockMesh.geometry.dispose(); (this.blockMesh.material as THREE.Material).dispose();
+    this.blobMaterial.dispose(); this.blockMesh.geometry.dispose(); this.spriteGeometry.dispose(); (this.blockMesh.material as THREE.Material).dispose();
     this.tex.dispose(); this.palTex.dispose();
   }
 }

@@ -30,6 +30,8 @@ varying vec2 vUv;
 varying float vAlpha;
 varying float vSeed;
 varying vec3 vW;
+varying vec3 vSunV;
+uniform vec3 uSun;
 float h(float p) { p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }
 void main() {
   float age = uTime - aOrigin.w, life = aPuff.z;
@@ -47,6 +49,7 @@ void main() {
   vAlpha = min(1.0, age * 6.0) * pow(1.0 - age / life, 1.6) * (0.55 + 0.3 * h(seed * 17.0));
   vSeed = seed;
   vW = c;
+  vSunV = normalize((viewMatrix * vec4(uSun, 0.0)).xyz);
   gl_Position = projectionMatrix * mv;
 }`;
 const FS = /* glsl */ `
@@ -54,7 +57,10 @@ varying vec2 vUv;
 varying float vAlpha;
 varying float vSeed;
 varying vec3 vW;
+varying vec3 vSunV;
 uniform vec3 uSun;
+uniform vec3 uSunColour;
+uniform vec3 uSky;
 uniform vec3 uFog;
 uniform float uFogDensity;
 uniform vec3 uEye;
@@ -67,9 +73,12 @@ void main() {
   float billow = n2(vUv * 2.2 + vSeed * 17.0) * 0.6 + n2(vUv * 4.7 - vSeed * 9.0) * 0.4;
   float a = vAlpha * (1.0 - smoothstep(0.35, 1.0, r + (billow - 0.5) * 0.55));
   if (a < 0.01) discard;
-  /* lit from the sun's side, grey in its own shade */
-  float lit = clamp(0.55 + 0.45 * dot(normalize(vec3(vUv, 0.6)), normalize(vec3(uSun.x, uSun.y, 0.4))), 0.0, 1.0);
-  vec3 col = mix(vec3(0.52, 0.52, 0.53), vec3(0.93, 0.92, 0.9), lit * (0.7 + 0.3 * billow));
+  /* a ball of smoke lit from the sun's side, grey-blue in its own shade; against the sun it glows at its thin edge */
+  vec3 n = normalize(vec3(vUv * 1.1, sqrt(max(0.05, 1.0 - r * r))));
+  float lit = clamp(0.5 + 0.5 * dot(n, vSunV), 0.0, 1.0) * (0.75 + 0.25 * billow);
+  float glow = pow(max(-vSunV.z, 0.0), 3.0) * (1.0 - a) * 1.4;
+  vec3 shade = uSky * 0.55 + vec3(0.18);
+  vec3 col = mix(shade, vec3(0.92, 0.91, 0.89) * (0.55 + 0.45 * uSunColour), lit) + uSunColour * glow * 0.6;
   float d = length(vW - uEye);
   col = mix(col, uFog, clamp(1.0 - exp(-uFogDensity * uFogDensity * d * d), 0.0, 1.0));
   gl_FragColor = vec4(col, a);
@@ -93,7 +102,8 @@ export class Smoke {
     this.dir = new THREE.InstancedBufferAttribute(new Float32Array(max * 2), 2);
     g.setAttribute('aOrigin', this.origin); g.setAttribute('aPuff', this.puff); g.setAttribute('aDir', this.dir);
     g.instanceCount = 0;
-    this.uniforms = { uTime: shared.uTime!, uSun: shared.uSun!, uFog: shared.uFog!, uFogDensity: shared.uFogDensity!, uEye: shared.uEye!, uWind: { value: new THREE.Vector2(1.2, -0.4) } };
+    /* calm air: the records give no wind for the day, so the smoke rises and spreads where it was made */
+    this.uniforms = { uTime: shared.uTime!, uSun: shared.uSun!, uSunColour: shared.uSunColour!, uSky: shared.uSky!, uFog: shared.uFog!, uFogDensity: shared.uFogDensity!, uEye: shared.uEye!, uWind: { value: new THREE.Vector2(0, 0) } };
     this.mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: this.uniforms, transparent: true, depthWrite: false }));
     this.mesh.frustumCulled = false;
     this.mesh.renderOrder = 5;

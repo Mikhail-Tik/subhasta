@@ -6,7 +6,7 @@
      dist-artifact/tex/…            the relief files it is published with
    and copies the licences of what is built into the page to licenses/ (the page itself carries the library's notice, as its
    licence asks). Run by `npm run pack`. */
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -36,11 +36,11 @@ for (const [name, from] of LICENCES) copyFileSync(join(modules, from), join(root
 const mit = readFileSync(join(modules, 'three', 'LICENSE'), 'utf8').trim().replace(/--+/g, '—');
 const notices = `<!--\nBuilt into this page:\nthree.js — ${mit}\n\nCormorant Garamond, Manrope, JetBrains Mono — SIL Open Font License 1.1 (the copyright and licence are in the fonts themselves; texts in chrono/licenses/).\nRelief and rivers — Natural Earth, public domain.\nRelief of the battlefields (files beside the page, field/) — produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30 (licence: chrono/licenses/copernicus-worlddem-30.txt).\n-->`;
 
-const body = (tex) => `<div id="chrono"></div>\n<script>window.__CHRONO_TEX=${JSON.stringify(tex)};</script>\n<script type="module">${script}</script>`;
+const body = (tex, audio) => `<div id="chrono"></div>\n<script>window.__CHRONO_TEX=${JSON.stringify(tex)};window.__CHRONO_AUDIO=${JSON.stringify(audio)};</script>\n<script type="module">${script}</script>`;
 
 /* the website */
 const site = `<!doctype html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n` +
-  `<meta name="robots" content="noindex,nofollow">\n<link rel="icon" href="data:,">\n<title>${title}</title>\n${notices}\n<style>${style}</style>\n</head>\n<body>\n${body('../img/relief/')}\n</body>\n</html>\n`;
+  `<meta name="robots" content="noindex,nofollow">\n<link rel="icon" href="data:,">\n<title>${title}</title>\n${notices}\n<style>${style}</style>\n</head>\n<body>\n${body('../img/relief/', '../audio/')}\n</body>\n</html>\n`;
 mkdirSync(join(root, '..', 'docs', 'chrono'), { recursive: true });
 writeFileSync(join(root, '..', 'docs', 'chrono', 'index.html'), site);
 
@@ -49,7 +49,7 @@ const out = join(root, 'dist-artifact');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'tex', 'hd'), { recursive: true });
 mkdirSync(join(out, 'tex', 'field'), { recursive: true });
-writeFileSync(join(out, 'index.html'), `<title>${title}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n${notices}\n<style>${style}</style>\n${body('tex/')}\n`);
+writeFileSync(join(out, 'index.html'), `<title>${title}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n${notices}\n<style>${style}</style>\n${body('tex/', 'audio/')}\n`);
 /* the close tiles of the relief the cartridges' cameras ever look at (22.5° tiles, as globe/earth.ts cuts the theatre) */
 const eras = join(root, 'src', 'data', 'eras');
 const want = new Set();
@@ -70,5 +70,8 @@ const tiles = [...want].sort();
 const field = existsSync(join(relief, 'field')) ? readdirSync(join(relief, 'field')).sort().map((f) => `field/${f}`) : [];
 const files = ['relief-4k.jpg', 'ink-4k.jpg', ...tiles.map((t) => `hd/${t}.jpg`), ...field];
 for (const f of files) copyFileSync(join(relief, f), join(out, 'tex', f));
+/* the narrator's recordings (tools/narrate.py), fetched one phase at a time when the voice is on */
+const audioDir = join(root, '..', 'docs', 'audio');
+if (existsSync(audioDir)) cpSync(audioDir, join(out, 'audio'), { recursive: true });
 const kb = (s) => `${(Buffer.byteLength(s) / 1024).toFixed(0)} KB`;
 console.log(`packed: page ${kb(site)} (script ${kb(script)}, styles ${kb(style)}); artifact files: ${files.join(', ')}`);

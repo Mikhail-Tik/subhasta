@@ -1,0 +1,181 @@
+{
+ "about": "Текст рассказчика для «Земли 1:1» Бородина: русский — текст фаз пакета (battles.generated.json), прочитанный вслух с раскрытыми сокращениями; английский — перевод редакции. Голоса и лицензии — в tools/narrate.py.",
+ "battle": "borodino",
+ "translator_en": "перевод редакции",
+ "phases": [
+  {
+   "date": "1812-09-05",
+   "time": "13:00",
+   "title": "Шевардинский бой",
+   "en": "Marshal Davout's 1st Corps, about thirty-seven thousand men with sixty-one guns, and Murat's vanguard, about thirty-five thousand men with a hundred and eighty-six guns, attack the unfinished Shevardino redoubt. Gorchakov's troops, about twelve thousand men with forty-six guns, beat off the attack, and in the evening, on Kutuzov's order, fall back to Semyonovskoye."
+  },
+  {
+   "date": "1812-09-05",
+   "time": "16:00",
+   "title": "Шевардино по 18-му бюллетеню",
+   "en": "According to the 18th Bulletin of the Grande Armée, on the 5th of September at four in the afternoon the attack begins on a fortified hill between two woods on the Russian left; within the hour the redoubt and its guns are taken."
+  },
+  {
+   "date": "",
+   "time": "02:00",
+   "title": "Воззвание Наполеона",
+   "en": "At two in the morning of the 7th of September, Napoleon dictates his famous proclamation to the army; it is read to the troops at about six."
+  },
+  {
+   "date": "",
+   "time": "05:30",
+   "title": "Начало боя: канонада и село Бородино",
+   "en": "Early in the morning of the 26th of August — the 7th of September by the new style — the battle opens with an artillery duel; Eugène de Beauharnais's 4th Corps takes the village of Borodino."
+  },
+  {
+   "date": "",
+   "time": "06:00",
+   "title": "Первый выстрел",
+   "en": "At about six in the morning, local time, the first shot of the battle is fired; by this hour the divisions of Ney's 3rd Corps have drawn together towards the centre. At dawn Napoleon leaves the foot of the Shevardino redoubt."
+  },
+  {
+   "date": "",
+   "time": "06:30",
+   "title": "Бой за село Бородино (хроника Фонда Наполеона)",
+   "en": "At half past six the French strike the right wing of the Russian army at the village of Borodino; after a short counter-attack, at about seven, the village falls."
+  },
+  {
+   "date": "",
+   "time": "07:00",
+   "title": "Поляки выходят к Утице",
+   "en": "Only at about seven do the Poles of Poniatowski's 5th Corps, marching along the Old Smolensk Road, reach the edge of the wood and begin to form for the attack; Russian skirmishers already harass them."
+  },
+  {
+   "date": "",
+   "time": "07:00",
+   "title": "Бой у Утицы",
+   "en": "Poniatowski's 5th, Polish, Corps takes Utitsa and tries to turn the Russian left; Tuchkov's 3rd Corps, reinforced by Baggovut's 2nd Corps, stops the turning movement."
+  },
+  {
+   "date": "",
+   "time": "07:00",
+   "title": "Первые атаки на батарею Раевского",
+   "en": "Beauharnais's attacks on Raevsky's battery on the Kurgan Height are at first beaten off; then the French briefly take the battery, but a Russian counter-attack throws them out."
+  },
+  {
+   "date": "",
+   "time": "07:30",
+   "title": "Корпус Нея у Каменки",
+   "en": "Probably at about half past seven, Ney's formations come out near the Kamenka, a brook running along the Utitsa wood."
+  },
+  {
+   "date": "",
+   "time": "07:30",
+   "title": "Вестфальцы Жюно идут в бой",
+   "en": "Between half past seven and eight, Junot's Westphalian 8th Corps — about eight thousand five hundred men with thirty guns — moves onto the field."
+  },
+  {
+   "date": "",
+   "time": "08:00",
+   "title": "Дивизия Разу врывается на северную флешь",
+   "en": "At about eight, Razout's division of Ney's corps bursts into the northern flèche, and is at once thrown out."
+  },
+  {
+   "date": "",
+   "time": "08:00",
+   "title": "Официальная французская версия утра",
+   "en": "The 18th Bulletin claims that by eight in the morning of the 7th of September the enemy's positions and redoubts were taken, and the French artillery crowned the heights."
+  },
+  {
+   "date": "",
+   "time": "09:00",
+   "title": "Атаки на Семёновские (Багратионовы) флеши",
+   "en": "Davout's 1st and Ney's 3rd Corps, supported by Murat's cavalry, attack the flèches; the first attacks are beaten off. Bagration is gravely wounded — at nine in the morning, by the account of Vasiliev and Ivchenko. By noon the French hold the flèches; Konovnitsyn, who has taken over from Bagration, draws back the 2nd Army."
+  },
+  {
+   "date": "",
+   "time": "09:00",
+   "title": "Утица взята; Багговут идёт к Тучкову",
+   "en": "At nine a report that Utitsa is taken is sent to Napoleon. Only at nine does Baggovut set off with four regiments of the 17th Division to help Tuchkov. At about eleven Poniatowski orders his infantry to attack."
+  },
+  {
+   "date": "",
+   "time": "10:00",
+   "title": "Дивизия Морана атакует Большой редут",
+   "en": "At ten, Morand's division of Beauharnais's troops attacks the Great Redoubt — the Kurgan battery."
+  },
+  {
+   "date": "",
+   "time": "10:00",
+   "title": "Флеши в руках французов",
+   "en": "At about ten the Bagration flèches pass for good into French hands, but the attackers' strength is spent."
+  },
+  {
+   "date": "",
+   "time": "10:00",
+   "title": "Бой за Семёновское",
+   "en": "At ten, or at half past, French infantry and cavalry advance on Semyonovskoye; about half an hour after the attack begins, the village is in French hands. The Russian Guard infantry stands in squares behind the Semyonovsky ravine."
+  },
+  {
+   "date": "",
+   "time": "10:00",
+   "title": "Флеши переходят из рук в руки (хроника Фонда Наполеона)",
+   "en": "For three hours, until ten in the morning, the flèches change hands; by noon the French beat off the Russian counter-attacks and hold the position."
+  },
+  {
+   "date": "",
+   "time": "12:00",
+   "title": "Рейд Уварова и Платова",
+   "en": "Uvarov's 1st Cavalry Corps and Platov's Cossacks strike the French left; the storm of the Kurgan Height is delayed by about two hours."
+  },
+  {
+   "date": "",
+   "time": "13:00",
+   "title": "Тревога на левом фланге французов: Уваров и Платов",
+   "en": "At about one, Platov's Cossacks and Uvarov's cavalry break through to the baggage trains; Delzons's infantry and Ornano's cavalry throw them back. Napoleon stops Mortier's Young Guard from being sent forward."
+  },
+  {
+   "date": "",
+   "time": "14:00",
+   "title": "Ней посылает 1-й, 3-й и 8-й корпуса за Семёновский овраг",
+   "en": "Between two and the start of three o'clock, Marshal Ney orders the troops of the 1st, 3rd and 8th Corps to advance."
+  },
+  {
+   "date": "",
+   "time": "14:30",
+   "title": "Кавалерийский штурм Большого редута",
+   "en": "At about half past two General Montbrun, commander of the 2nd Cavalry Corps, is killed; at about three, General Auguste de Caulaincourt leads Wathier's cuirassiers and Defrance's carabiniers to storm the Great Redoubt."
+  },
+  {
+   "date": "",
+   "time": "15:00",
+   "title": "Южный фланг и центр оставлены",
+   "en": "By three in the afternoon the Russians have left all the fortifications of the southern flank and the centre."
+  },
+  {
+   "date": "",
+   "time": "16:00",
+   "title": "Падение Курганной батареи",
+   "en": "After taking the flèches, Napoleon masses up to forty-five thousand men and four hundred guns against the Kurgan Height. At four the French take the height but cannot break the Russian centre; Napoleon does not commit his Guard, nineteen thousand strong."
+  },
+  {
+   "date": "",
+   "time": "16:00",
+   "title": "Бой у Семёновского до вечера",
+   "en": "At four a Russian bullet pierces General Friant's thigh, and his division passes to Dufour. At about five, Friant's division takes the hill before the village of Semyonovskoye."
+  },
+  {
+   "date": "",
+   "time": "18:00",
+   "title": "Канонада стихает",
+   "en": "At about six in the evening the cannon fire stops, and both sides draw back to their headquarters."
+  },
+  {
+   "date": "",
+   "time": "19:30",
+   "title": "Конец боя",
+   "en": "As darkness falls the fighting dies down; the French troops withdraw. At first Kutuzov means to continue the battle the next day."
+  },
+  {
+   "date": "1812-09-08",
+   "time": "01:00",
+   "title": "Ночной отход русской армии",
+   "en": "Learning the size of the losses, Kutuzov, on the night of the 26th to the 27th of August — the 8th of September by the new style — orders the retreat to Mozhaisk and on towards Moscow."
+  }
+ ]
+}
