@@ -28,7 +28,8 @@ import { Narrator, type Voice } from './narrator';
 import { Post } from './post';
 import { Smoke } from './smoke';
 import { Grass, Trees } from './trees';
-import { buildWorks, worksMaterial, type Work } from './works';
+import { readPlan, type PlanLayer } from './plan1812';
+import { buildRoads, buildWorks, roadMaterial, type Village, worksMaterial, type Work } from './works';
 import './view.css';
 
 export interface FieldViewOptions {
@@ -76,6 +77,7 @@ export class FieldView {
   private shadow: ShadowMap | null = null;
   private crowd: Crowd | null = null;
   private cover: Cover | null = null;
+  private plan: PlanLayer | null = null;
   private trees: Trees | null = null;
   private grass: Grass | null = null;
   private readonly post = new Post();
@@ -140,9 +142,12 @@ export class FieldView {
   /** Reads the files, builds the land, and starts drawing. */
   async load(): Promise<void> {
     const base = this.o.textures, f = this.o.ground.files;
-    const [raw, s] = await Promise.all([
+    /* the plan of the time tied to this ground, when tools/plans_1812.py made one (named after the ground's file) */
+    const planFile = f.ground.replace(/-ground\.json$/, '-plan1812.json');
+    const [raw, s, planRaw] = await Promise.all([
       fetch(base + f.ground).then((r) => { if (!r.ok) throw new Error(f.ground); return r.json(); }),
       fetch(base + f.streams).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      planFile !== f.ground ? fetch(base + planFile).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null),
     ]);
     if (this.dead) return;
     const { heights, marks } = groundBytes(raw);
@@ -174,17 +179,34 @@ export class FieldView {
     /* what grew on it: the reconstruction (cover.ts), cleared at the works and round the villages */
     const local = (f: FieldFeature): { x: number; z: number } => g.toLocal(f.point!.lat, f.point!.lng);
     const placed = this.o.battle.features.filter((f) => f.point);
+    const plan: PlanLayer | null = planRaw ? readPlan(planRaw, g) : null;
+    this.plan = plan;
+    /* villages: where the plan puts them, else where the cartridge does */
+    const villagePts = [
+      ...(plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, r: 200 })),
+      ...placed.filter((f) => (f.kind === 'village' || f.kind === 'town') && !plan?.villages.some((v) => v.id === f.id)).map((f) => ({ ...local(f), r: 200 })),
+    ];
     const cover = new Cover(g, {
-      villages: placed.filter((f) => f.kind === 'village' || f.kind === 'town').map((f) => ({ ...local(f), r: 200 })),
+      villages: villagePts,
       works: placed.filter((f) => ['fleche', 'redoubt', 'battery', 'height'].includes(f.kind)).map((f) => ({ ...local(f), r: 260 })),
-    });
+    }, plan);
     this.cover = cover;
     this.owned.push(cover);
     {
       const how = this.card.querySelector('.cg-g-how'), sh = this.cover.shares, pc = (v: number): string => `${Math.round(v * 100)} %`;
       const p = document.createElement('p');
-      p.textContent = `Доли этой реконструкции на измеренной суше: лес ${pc(sh.wood)}, луга ${pc(sh.meadow)}, кусты ${pc(sh.shrub)}, дворы ${pc(sh.yard)}, остальное — пашня.`;
+      p.textContent = `Доли на всей измеренной суше: лес ${pc(sh.wood)}, луга ${pc(sh.meadow)}, кусты ${pc(sh.shrub)}, дворы ${pc(sh.yard)}, остальное — пашня.`;
       how?.append(p);
+      if (plan && this.cover.planShares) {
+        const m = plan.meta, ps = this.cover.planShares, q = document.createElement('p');
+        q.textContent = `Документ: «${m.title}», ${m.author}, ${m.year} (${m.in}); скан экземпляра Библиотеки Конгресса — ${m.scan.read_url}. `
+          + `Привязка к рельефу: ${m.tie.method}; ${m.tie.pairs} пар, ошибка ±${m.tie.rmsMetres} м (проверка по газетирной точке села Бородино — ${Math.round(m.tie.checkMetres)} м). `
+          + `С плана взяты лес (знаки крон), Новая и Старая Смоленские дороги, места сёл Бородино (с церковью), Горки, Утица. `
+          + `На земле, которую покрывает план: строевой лес ${pc(ps.wood)}, кустарник и подрост ${pc(ps.shrub)}, луга ${pc(ps.meadow)}, дворы ${pc(ps.yard)}. `
+          + 'Для сверки — французская съёмка 1812 г. по разбору А. А. Парамоновой и А. Л. Александровского (2023, с. 97–98): строевой лес 5,5 %, прочий лес и кустарник 35,4 %, луга 15,7 %, сёла с огородами 1,6 %, пашня 41,7 %. '
+          + 'Кустарник и подрост — реконструкция: где сегодня полог, а на плане леса нет. Дома — схема (число дворов не сверено), церковь — по знаку плана, облик условный.';
+        how?.append(q);
+      }
     }
 
     /* the land */
@@ -217,9 +239,27 @@ export class FieldView {
     this.grass = new Grass(lightShared, cover.tex, g.grid);
     this.scene.add(this.trees.mesh, this.grass.mesh);
     {
-      const wg = buildWorks(g, works, []), wm = worksMaterial(lightShared);
+      /* the villages the plan draws: the church where it marks one; the houses in two rows along the road (their number a scheme) */
+      const roadsNear = (x: number, z: number): number | undefined => {
+        let best = 300, yaw: number | undefined;
+        for (const r of this.plan?.roads ?? []) for (let k = 0; k < r.pts.length - 1; k++) {
+          const a = r.pts[k]!, b = r.pts[k + 1]!, vx = b.x - a.x, vz = b.z - a.z, L2 = vx * vx + vz * vz || 1;
+          const t = Math.max(0, Math.min(1, ((x - a.x) * vx + (z - a.z) * vz) / L2)), d = Math.hypot(a.x + vx * t - x, a.z + vz * t - z);
+          if (d < best) { best = d; yaw = Math.atan2(vx, -vz); }
+        }
+        return yaw;
+      };
+      const villages: Village[] = (this.plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, houses: 14, church: v.church, yaw: roadsNear(v.x, v.z) }));
+      const wg = buildWorks(g, works, villages), wm = worksMaterial(lightShared);
       this.scene.add(new THREE.Mesh(wg, wm));
       this.owned.push(wg, wm);
+      if (this.plan?.roads.length) {
+        const rg = buildRoads(g, this.plan.roads.map((r) => ({ pts: r.pts, width: r.id.startsWith('new') ? 12 : 8 }))), rm = roadMaterial(lightShared);
+        const roads = new THREE.Mesh(rg, rm);
+        roads.renderOrder = 1;
+        this.scene.add(roads);
+        this.owned.push(rg, rm);
+      }
     }
     this.owned.push(this.trees, this.grass, this.post);
 

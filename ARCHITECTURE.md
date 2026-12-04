@@ -1201,3 +1201,31 @@ LICENSE.txt; the page finds them through `window.__CHRONO_AUDIO`. «Кадр» (
 
 Checks: 58 tests; ground at 1:1 16 draw calls, 1.6 M triangles in its heaviest preset view (up to ~3 M in a dense close view);
 page 1944 KB.
+
+## 37. v45: ChronoGlobe — the plan of 1839 on the relief: woods, roads, villages of Borodino (4 December 2026)
+
+Milestone M1 begun with the more exact of the two plans: N. D. Neelov, «План Бородинскаго сраженія» (1839), the Library of
+Congress copy on archive.org (sheet 0143; address and SHA-256 in `data/research/v44/neelov_1839.json`; the scan stays out of git).
+
+**The tie** (`tools/plans_1812.py`, record in the research file). The cartridge's places are «справочное значение» (±1 km) and
+cannot tie a plan. The plan's hilltops can: its hachures run radially from each top, so a structure-tensor score finds the
+tops on the sheet (60), and they are matched to the measured ground's local maxima (378). Hilltops alone admit several fits;
+the plan's own north (up) and scale bar (1 verst = 263.5 px → 4.03 m/px) choose one: scale 3.97 m/px, turn 0.9°, 11 pairs,
+RMS 68 m; the church of Borodino on the plan falls 68 m from the gazetteer point of the village. The streams of the relief
+overlaid on the sheet follow the plan's Kolocha and its brooks.
+
+**What is read off the sheet.** Woods: dense, curly ink (the engraved crowns) — not the parallel hachures, not text — kept where
+the patch is blobby; 2.6 % of the land the plan covers (the French survey of 1812, by Paramonova and Aleksandrovsky 2023,
+pp. 97–98: timber 5.5 %, other wood and shrub 35.4 %). Roads: the New and Old Smolensk roads, traced on a 100 px grid. Villages:
+Borodino with its church, Gorki, Utitsa. Output: `docs/img/relief/field/borodino-plan1812.json` (30 KB: map frame and holes in
+latitude/longitude, woods as sparse grid cells, roads, villages, tie).
+
+**On the ground** (`field3d/plan1812.ts`, `cover.ts`, `works.ts`). Inside the plan's frame its woods are the tall woods; what
+today's canopy covers besides is drawn as shrub and young growth (thickets of birch and aspen), floodplains excepted; outside the
+frame the earlier reconstruction stays. Roads are packed earth with ruts; Borodino's church stands at the plan's sign, apse to the
+east; houses in two rows along the road (their number a scheme). Fields are now long furlongs that follow the land, not cells.
+Shares on the plan's land: tall wood 2.4 %, shrub and young growth 43 %, meadows 3 % (under the survey's 15.7 %: the plan's meadow
+signs are not read yet), yards 0.8 %. The card names the plan, the copy, the tie and its error.
+
+Open: Labaume's plan (1814) tied the same way for a second document (woods on both → «подтверждено»); the plan's meadows; the
+works' and the units' places from the plan (the plan draws the dispositions of 25 August).

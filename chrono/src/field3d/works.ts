@@ -14,7 +14,7 @@ import { AIR_GLSL } from './common';
 import type { Ground } from './ground';
 
 export interface Work { kind: 'fleche' | 'lunette' | 'redoubt'; x: number; z: number; yaw: number }
-export interface Village { x: number; z: number; houses: number; church: boolean }
+export interface Village { x: number; z: number; houses: number; church: boolean; /** the street's direction (radians from north), when a road gives it */ yaw?: number }
 
 const EARTH: [number, number, number] = [0.52, 0.42, 0.3], DITCH: [number, number, number] = [0.3, 0.25, 0.19];
 const LOGS: [number, number, number] = [0.4, 0.34, 0.27], THATCH: [number, number, number] = [0.5, 0.44, 0.31];
@@ -120,18 +120,21 @@ export function buildWorks(g: Ground, works: Work[], villages: Village[]): THREE
   for (const v of villages) {
     /* the street follows the contour: across the slope's fall */
     const e = 12, gx = g.heightAt(v.x + e, v.z) - g.heightAt(v.x - e, v.z), gz = g.heightAt(v.x, v.z + e) - g.heightAt(v.x, v.z - e);
-    const yaw = Math.hypot(gx, gz) > 1e-3 ? Math.atan2(gx, -gz) : 0.3;
-    const sx = Math.cos(yaw), sz = Math.sin(yaw);
+    /* the street runs along the road through the village when there is one, else along the slope's contour */
+    const yaw = v.yaw ?? (Math.hypot(gx, gz) > 1e-3 ? Math.atan2(gx, -gz) : 0.3) + Math.PI / 2;
+    const sx = Math.sin(yaw), sz = -Math.cos(yaw);
     const per = Math.ceil(v.houses / 2);
     for (let k = 0; k < v.houses; k++) {
       const side = k < per ? -1 : 1, i = k < per ? k : k - per;
       const h1 = Math.sin(k * 12.9898 + v.x) * 43758.5453, r = h1 - Math.floor(h1);
-      const along = (i - (per - 1) / 2) * 24 + (r - 0.5) * 6;
+      /* the houses start beyond the church's ground, when the village has one */
+      const along = (i - (per - 1) / 2) * 24 + (r - 0.5) * 6 + (v.church ? Math.sign(i - (per - 1) / 2 || 1) * 45 : 0);
       const across = side * (13 + r * 3);
       const x = v.x + sx * along - sz * across, z = v.z + sz * along + sx * across;
       house(x, z, yaw + Math.PI / 2 + (r - 0.5) * 0.12, 7 + r * 1.5, 5.4, 2.6);
     }
-    if (v.church) church(v.x + sx * (per * 12 + 40), v.z + sz * (per * 12 + 40), yaw);
+    /* an Orthodox church stands with its altar (the apse) to the east */
+    if (v.church) church(v.x, v.z, 0);
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(m.pos, 3));
@@ -166,6 +169,64 @@ export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
         vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
         vec3 col = c * (amb * 0.9 + uSunColour * sun * 0.85 * lit);
         gl_FragColor = vec4(inAir(col, vW, d), 1.0);
+      }`,
+  });
+}
+
+/* ───────── roads: packed earth with the ruts of the carts, laid on the ground ───────── */
+export function buildRoads(g: Ground, roads: { pts: { x: number; z: number }[]; width: number }[]): THREE.BufferGeometry {
+  const pos: number[] = [], side: number[] = [];
+  for (const r of roads) {
+    const pts: { x: number; z: number }[] = [];
+    for (let k = 0; k < r.pts.length - 1; k++) {
+      const a = r.pts[k]!, b = r.pts[k + 1]!, n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 6));
+      for (let q = 0; q < n; q++) pts.push({ x: a.x + ((b.x - a.x) * q) / n, z: a.z + ((b.z - a.z) * q) / n });
+    }
+    pts.push(r.pts[r.pts.length - 1]!);
+    /* smooth the corners a little (the road was drawn by hand on the plan) */
+    for (let pass = 0; pass < 2; pass++) for (let k = 1; k < pts.length - 1; k++) {
+      pts[k] = { x: (pts[k - 1]!.x + 2 * pts[k]!.x + pts[k + 1]!.x) / 4, z: (pts[k - 1]!.z + 2 * pts[k]!.z + pts[k + 1]!.z) / 4 };
+    }
+    const w = r.width / 2;
+    for (let k = 0; k < pts.length - 1; k++) {
+      const a = pts[k]!, b = pts[k + 1]!, len = Math.hypot(b.x - a.x, b.z - a.z) || 1, nx = -(b.z - a.z) / len, nz = (b.x - a.x) / len;
+      const v = (p: { x: number; z: number }, s: number): [number, number, number] => { const x = p.x + nx * w * s, z = p.z + nz * w * s; return [x, g.heightAt(x, z) + 0.14, z]; };
+      const quad: [number, number, number, number][] = [];
+      for (const [p, s] of [[a, -1], [b, -1], [b, 1], [a, -1], [b, 1], [a, 1]] as [{ x: number; z: number }, number][]) { const q = v(p, s); quad.push([q[0], q[1], q[2], s]); }
+      for (const q of quad) { pos.push(q[0], q[1], q[2]); side.push(q[3]); }
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('aSide', new THREE.Float32BufferAttribute(side, 1));
+  geo.computeBoundingSphere();
+  return geo;
+}
+
+export function roadMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    uniforms: shared, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+    vertexShader: /* glsl */ `attribute float aSide; varying float vS; varying vec3 vW;
+      void main() { vS = aSide; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
+      uniform sampler2D uShade; uniform float uShadeOn; uniform vec4 uHRect;
+      ${AIR_GLSL}
+      varying float vS; varying vec3 vW;
+      float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
+      void main() {
+        float s = abs(vS), d = length(vW - uEye), near_ = 1.0 - smoothstep(20.0, 300.0, d);
+        vec3 c = vec3(0.47, 0.41, 0.31) * (0.85 + 0.25 * n2(vW.xz * 0.6));
+        /* the carts' ruts, darker and damp; grass on the crown of the road between them */
+        float rut = 1.0 - smoothstep(0.05, 0.12, abs(s - 0.32));
+        c = mix(c, vec3(0.32, 0.27, 0.21), rut * 0.6 * near_ + rut * 0.25);
+        c = mix(c, vec3(0.44, 0.47, 0.30), (1.0 - smoothstep(0.0, 0.14, s)) * 0.35);
+        float a = 1.0 - smoothstep(0.7, 1.0, s + (n2(vW.xz * 0.35) - 0.5) * 0.25);
+        float lit = 1.0;
+        if (uShadeOn > 0.5) { vec2 sz = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((vW.xz - uHRect.xy) / uHRect.zw + 0.5) / sz).r; }
+        vec3 col = c * (mix(uGround, uSky, 0.75) * 0.85 + uSunColour * max(uSun.y, 0.0) * 0.6 * lit / max(uSun.y, 0.08) * 0.55);
+        gl_FragColor = vec4(inAir(col, vW, d), a * 0.92);
       }`,
   });
 }
