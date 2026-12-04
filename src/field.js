@@ -28,7 +28,12 @@ function fldXY(ll,b){const c=b.field.center;return [(ll[0]-c[0])*111320*Math.cos
 function fldProj(p,W,H){if(FLD.view==='top'){const k=Math.min(W,H)/7200*FLD.zoom;return [W/2+p[0]*k,H*.54-p[1]*k,1,k];}
   const th=FLD.head*Math.PI/180,f=[Math.sin(th),Math.cos(th)],r=[Math.cos(th),-Math.sin(th)];const back=4600/FLD.zoom;const cx=-f[0]*back,cy=-f[1]*back;
   const dx=p[0]-cx,dy=p[1]-cy;const v=dx*f[0]+dy*f[1],u=dx*r[0]+dy*r[1];if(v<120)return null;const F=W*.95,camH=1100/FLD.zoom,hor=H*.30;const s=F/v;return [W/2+u*s,hor+camH*s,v,s];}
-function fldOpen(id,opt){const b=FLDX.battles&&FLDX.battles[id];if(!b)return false;opt=opt||{};FLD.on=true;FLD.id=id;FLD.b=b;FLD.sel=null;FLD.zoom=1.3;FLD.view=opt.view||'ground';FLD.now=false;FLD.head=b.head!=null?b.head:255;
+/* v46: a battle that ChronoGlobe (chrono/) has on its measured ground opens there — the relief, the plan of the time tied to it, the
+   corps battalion by battalion, the smoke, the narrator. This canvas scheme stays for the battles ChronoGlobe has not reached yet, and
+   inside an artifact, where the chrono/ folder is not published beside the page. */
+const FLD_CHRONO={borodino:'chrono/#ground-borodino'};
+const fldChrono=id=>FLD_CHRONO[id]&&!inArtifact()?FLD_CHRONO[id]:null;
+function fldOpen(id,opt){const cg=fldChrono(id);if(cg&&!(opt&&opt.scheme)){location.href=cg;return true;}const b=FLDX.battles&&FLDX.battles[id];if(!b)return false;opt=opt||{};FLD.on=true;FLD.id=id;FLD.b=b;FLD.sel=null;FLD.zoom=1.3;FLD.view=opt.view||'ground';FLD.now=false;FLD.head=b.head!=null?b.head:255;
   FLD.min=fldHM(opt.h)||fldM((b.hours||[])[0])||6*60;FLD.smoke=[];
   const W=(FLDX.weather||[]).filter(w=>w.date===b.date||(b.days||[]).includes(w.date));b.wx=W;b.fogUntil=W.some(w=>/fog/.test(w.sky||''))?fldHM(b.fog_until)||9*60:0;
   let el=document.querySelector('.tm');if(!el){el=document.createElement('div');el.className='tm';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el);}
@@ -180,5 +185,5 @@ function fldGlyph(c,kind,x,y,sc,ground,lit){const ink=ground?'rgba(40,34,26,.95)
   else if(kind==='monument'){c.fillStyle='rgba(200,196,186,.95)';c.beginPath();c.moveTo(-3,0);c.lineTo(-1.6,-22);c.lineTo(1.6,-22);c.lineTo(3,0);c.closePath();c.fill();c.fillStyle='rgba(201,164,65,.95)';c.fillRect(-1,-26,2,4);}
   else{c.fillStyle=ink;c.beginPath();c.arc(0,-3,3,0,Math.PI*2);c.fill();}
   c.restore();}
-window.__FIELD={open:(id,o)=>fldOpen(id,o),close:fldClose,has:fldHas,soldiers:fldSoldiers,svg:(id)=>fldSoldierSVG(fldUni(id)),state:()=>({on:FLD.on,id:FLD.id,min:FLD.min,view:FLD.view,hits:FLD.hits.length}),data:()=>FLDX,
+window.__FIELD={open:(id,o)=>fldOpen(id,o),chrono:fldChrono,close:fldClose,has:fldHas,soldiers:fldSoldiers,svg:(id)=>fldSoldierSVG(fldUni(id)),state:()=>({on:FLD.on,id:FLD.id,min:FLD.min,view:FLD.view,hits:FLD.hits.length}),data:()=>FLDX,
   set:(o)=>{if(o.min!=null){FLD.min=o.min;fldHour();}if(o.view)FLD.view=o.view;if(o.head!=null)FLD.head=o.head;if(o.zoom)FLD.zoom=o.zoom;if(o.now!=null)FLD.now=!!o.now;},select:(id)=>{const u=FLD.b&&(FLD.b.units||[]).find(x=>x.id===id);if(u)fldSelect({k:'unit',o:u});return !!u;}};

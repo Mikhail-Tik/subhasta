@@ -1251,3 +1251,14 @@ works' and the units' places from the plan (the plan draws the dispositions of 2
 - Open: the flèches, the Shevardino redoubt and Semenovskoye are still reference values (±1 km) — Neelov's sheet does not draw the
   flèches, so they wait for Labaume's plan; the plan's sparse tree tufts are not read yet (its woods are under-counted).
 
+## 39. v46.1: the terminal hands Borodino to ChronoGlobe; the lock's service worker hardened (4 December 2026)
+
+- `src/field.js`: `FLD_CHRONO` names the battles ChronoGlobe has on measured ground (`borodino → chrono/#ground-borodino`);
+  `fldOpen` goes there unless `{scheme:true}` or inside an artifact (no `chrono/` beside the page). `src/russia.js` labels the
+  time-machine chips «земля 1:1» or «схема». `test.js` opens the scheme explicitly and checks the handoff.
+- ChronoGlobe on the site (`…/chrono/`): «← Subhasta» in the top bar, in place of the word «Эпоха» (the titles budget holds).
+- `tools/lock_site.js` → `sw.js`: the key stays in the worker until it expires (`?lock` and a failed page clear it); an IndexedDB
+  read is given up after 2.5 s, retried after `indexedDB.databases()`, then asked of an open page (each opened page carries a
+  small answering script); files are fetched whole by their own address (not by replaying the page's request); a range request
+  (audio, video) is answered with 206 from the opened file, the last six such files kept opened.
+

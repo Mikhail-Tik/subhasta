@@ -69,7 +69,8 @@ const TYPES = { html: 'text/html; charset=utf-8', htm: 'text/html; charset=utf-8
   xml: 'application/xml', csv: 'text/csv; charset=utf-8', md: 'text/markdown; charset=utf-8', map: 'application/json', jpg: 'image/jpeg', jpeg: 'image/jpeg',
   png: 'image/png', webp: 'image/webp', gif: 'image/gif', avif: 'image/avif', ico: 'image/x-icon', woff2: 'font/woff2', woff: 'font/woff', ttf: 'font/ttf',
   otf: 'font/otf', mp3: 'audio/mpeg', ogg: 'audio/ogg', mp4: 'video/mp4', webm: 'video/webm', pdf: 'application/pdf', wasm: 'application/wasm' };
-let held = null, heldAt = 0;
+let held = null;
+const plainKept = new Map();          // a few decrypted media files, for the range requests a player makes one after another
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 function store(mode, act) {
@@ -84,14 +85,29 @@ function store(mode, act) {
     };
   });
 }
+const within = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
+/* the key, from this worker's memory, else from IndexedDB (a read that hangs — as it can in a restarted worker in Safari — is given
+   up after 2.5 s and tried once more after listing the databases, which releases it), else from an open page of the site */
+async function fromPage() {
+  const wins = await self.clients.matchAll({ type: 'window' });
+  for (const w of wins) {
+    const rec = await within(new Promise((res) => { const ch = new MessageChannel(); ch.port1.onmessage = (e) => res(e.data); w.postMessage({ sbh: 'key?' }, [ch.port2]); }), 2500).catch(() => null);
+    if (rec && rec.key) return rec;
+  }
+  return null;
+}
 async function key() {
-  if (held && Date.now() - heldAt < 30000 && held.exp > Date.now()) return held;
+  if (held && held.exp > Date.now()) return held;
   let rec = null;
-  try { rec = await store('readonly', (s) => s.get('site')); } catch (e) { rec = null; }
-  held = rec && rec.key && rec.exp > Date.now() ? rec : null; heldAt = Date.now();
+  for (let i = 0; i < 2 && !rec; i++) {
+    try { rec = await within(store('readonly', (s) => s.get('site')), 2500); }
+    catch (e) { try { if (indexedDB.databases) await within(indexedDB.databases(), 1000); } catch (e2) { /* nothing to release */ } }
+  }
+  if (!rec) rec = await fromPage().catch(() => null);
+  held = rec && rec.key && rec.exp > Date.now() ? rec : null;
   return held;
 }
-async function forget() { held = null; try { await store('readwrite', (s) => s.delete('site')); } catch (e) { /* nothing to forget */ } }
+async function forget() { held = null; plainKept.clear(); try { await within(store('readwrite', (s) => s.delete('site')), 2500); } catch (e) { /* nothing to forget */ } }
 const sealed = (u) => u.length > 33 && MAGIC.every((b, i) => u[i] === b);
 async function open(rec, buf) {
   const u = new Uint8Array(buf);
@@ -101,6 +117,8 @@ async function open(rec, buf) {
   return new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 }
 const typeOf = (p) => TYPES[(p.split('/').pop().split('.').pop() || '').toLowerCase()] || 'application/octet-stream';
+/* each opened page answers the worker's call for the key from its own IndexedDB (the page's own reads do not hang) */
+const ANSWER = new TextEncoder().encode('\\n<script>(function(){var s=navigator.serviceWorker;if(!s)return;s.addEventListener("message",function(e){var p=e.ports&&e.ports[0];if(!e.data||e.data.sbh!=="key?"||!p)return;try{var o=indexedDB.open("' + DB + '",1);o.onerror=function(){p.postMessage(null);};o.onsuccess=function(){try{var q=o.result.transaction("k").objectStore("k").get("site");q.onsuccess=function(){p.postMessage(q.result||null);o.result.close();};q.onerror=function(){p.postMessage(null);};}catch(x){p.postMessage(null);}};}catch(x){p.postMessage(null);}});if(s.startMessages)s.startMessages();})();</script>\\n');
 async function page(req, url) {
   const rec = await key();
   if (!rec) return fetch(req);
@@ -114,22 +132,40 @@ async function page(req, url) {
     if (!r.ok) return fetch(req);
     const plain = await open(rec, await r.arrayBuffer());
     if (!plain) return fetch(req);
-    return new Response(plain, { headers: { 'Content-Type': TYPES.html, 'Cache-Control': 'no-store' } });
+    return new Response(new Blob([plain, ANSWER]), { headers: { 'Content-Type': TYPES.html, 'Cache-Control': 'no-store' } });
   } catch (e) {
     await forget();                     // a key from an old password: back to the gate
     return fetch(req);
   }
 }
+const locked = () => new Response('Locked', { status: 401, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+/* a file: fetched whole by its own address (not by replaying the page's request, whose mode and range are the browser's own), opened,
+   and handed back whole — or, for a player's range request, the part it asked for, cut from the opened file */
 async function file(req, url) {
-  const r = await fetch(req);
-  if (!r.ok || r.status === 206) return r;
-  const buf = await r.arrayBuffer();
-  const plainHeaders = { 'Content-Type': typeOf(url.pathname), 'Cache-Control': 'no-store' };
-  if (!sealed(new Uint8Array(buf))) return new Response(buf, { status: r.status, headers: plainHeaders });
-  const rec = await key();
-  if (!rec) return new Response('Locked', { status: 401, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
-  try { return new Response(await open(rec, buf), { headers: plainHeaders }); }
-  catch (e) { return new Response('Locked', { status: 401, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }); }
+  const range = req.headers.get('range');
+  let body = range ? plainKept.get(url.href) : null;
+  const plainHeaders = { 'Content-Type': typeOf(url.pathname), 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes' };
+  if (!body) {
+    let r;
+    try { r = await within(fetch(url.href, { credentials: 'same-origin', cache: 'no-cache' }), 60000); }
+    catch (e) { return fetch(req); }
+    if (!r.ok) return r;
+    const buf = await r.arrayBuffer();
+    if (!sealed(new Uint8Array(buf))) body = buf;
+    else {
+      const rec = await key();
+      if (!rec) return locked();
+      try { body = await open(rec, buf); } catch (e) { return locked(); }
+    }
+    if (range) { plainKept.set(url.href, body); while (plainKept.size > 6) plainKept.delete(plainKept.keys().next().value); }
+  }
+  if (!range) return new Response(body, { headers: plainHeaders });
+  const n = body.byteLength, m = /bytes=(\\d*)-(\\d*)/.exec(range);
+  let a = 0, b = n - 1;
+  if (m && m[1] !== '') { a = +m[1]; if (m[2] !== '') b = Math.min(n - 1, +m[2]); }
+  else if (m && m[2] !== '') a = Math.max(0, n - +m[2]);
+  if (a > b || a >= n) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + n } });
+  return new Response(body.slice(a, b + 1), { status: 206, headers: { ...plainHeaders, 'Content-Range': 'bytes ' + a + '-' + b + '/' + n, 'Content-Length': String(b - a + 1) } });
 }
 self.addEventListener('fetch', (e) => {
   const req = e.request;

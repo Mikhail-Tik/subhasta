@@ -62,7 +62,15 @@ export class Shell {
     this.canvas.setAttribute('aria-label', 'Глобус: ход кампании на карте');
     this.title.append(this.kick, this.h1, this.sub);
     const top = h('nav', 'cg-top');
-    top.append(h('span', 'cg-era', `Эпоха · ${ix.pkg.title}`), h('i', ''), this.synchronyButton, this.sourcesButton);
+    /* on the site (…/chrono/), a way back to the terminal and its atlas, in place of the word «Эпоха» (the bar keeps its length);
+       a single-page preview has no site to go back to */
+    const onSite = /\/chrono\/(?:index\.html)?$/.test(location.pathname);
+    top.append(h('span', 'cg-era', onSite ? ix.pkg.title : `Эпоха · ${ix.pkg.title}`), h('i', ''), this.synchronyButton, this.sourcesButton);
+    if (onSite) {
+      const home = h('a', 'cg-link cg-home', 'Subhasta') as HTMLAnchorElement;
+      home.href = '../'; home.title = 'Терминал и атлас Subhasta';
+      top.prepend(home, h('i', ''));
+    }
     this.sourcesButton.type = 'button'; this.synchronyButton.type = 'button';
     this.quote.type = 'button'; this.quote.hidden = true;
     this.quote.append(this.quoteText, this.quoteBy);
