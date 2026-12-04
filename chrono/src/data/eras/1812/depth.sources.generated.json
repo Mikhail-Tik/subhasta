@@ -1,5 +1,14 @@
 [
  {
+  "id": "a-v-viskovatov-e1832d",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "А. В. Висковатов",
+  "title": "Историческое описание одежды и вооружения российских войск. Изд. 2-е. Ч. 10. СПб.: тип. В. С. Балашева, 1900 (по скану на archive.org)",
+  "year": 1900,
+  "url": "https://archive.org/details/istoricheskoeopisanieodezhdyivooruzhenij12",
+  "host": "facsimile"
+ },
+ {
   "id": "bolshaya-rossiiskaya-entsikl-2fb8d1",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Большая российская энциклопедия (научное издательство «Большая российская энциклопедия»)",
@@ -825,6 +834,15 @@
   "year": 2011,
   "url": "https://www.1812panorama.ru/virtual/borodino1812.html",
   "host": "museum"
+ },
+ {
+  "id": "n-d-neelov-ekzemplyar-biblio-605d82",
+  "sourceType": "map_dataset",
+  "authorOrInstitution": "Н. Д. Неелов; экземпляр Библиотеки Конгресса (скан на archive.org)",
+  "title": "План Бородинскаго сраженія // Неелов Н. Д. Опыт описания Бородинского сражения. М., 1839; вклейка",
+  "year": 1839,
+  "url": "https://archive.org/details/opytopisaniiabor00neel",
+  "host": "facsimile"
  },
  {
   "id": "n-n-troshin-gosudarstvennyi-6042f3",

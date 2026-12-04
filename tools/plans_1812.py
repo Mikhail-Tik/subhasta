@@ -169,7 +169,16 @@ def main():
         found = [to_local(u, v) for u, v in stars(g)]
         near = sum(1 for p in found if np.hypot(*(tops - p).T).min() < 130)
         print('check: %d of %d hilltops of the plan fall within 130 m of a measured hilltop (the record pairs %d)' % (near, len(found), len(T['pairs'])))
-    wood = woods(g).astype(np.float32)
+    wood = woods(g)
+    # a hilltop's hachures meet from every side: dense ink without a grain, which the wood test takes for crowns. The
+    # works stood on those tops (the Kurgan battery's outline is drawn there), so no wood is read within 40 px (≈ 160 m) of one.
+    H_, W_ = wood.shape
+    yy, xx = np.mgrid[0:H_, 0:W_]
+    tops = stars(g)
+    for u, v in tops:
+        y0, y1, x0_, x1_ = max(0, v - 41), min(H_, v + 42), max(0, u - 41), min(W_, u + 42)
+        wood[y0:y1, x0_:x1_] &= np.hypot(yy[y0:y1, x0_:x1_] - v, xx[y0:y1, x0_:x1_] - u) > 40
+    wood = wood.astype(np.float32)
     soft = box(wood, 4)                                               # the share of a grid cell's footprint (≈ 30 m)
     cols, rows = gr['cols'], gr['rows']
     W8 = np.zeros((rows, cols), np.uint8)

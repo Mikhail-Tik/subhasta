@@ -100,7 +100,7 @@ export class Army {
   /** the cartridge's plate of the unit's side and arm: a sample of the uniform, never a claim about this unit's own */
   private plateFor(u: BattleUnit, plates: UniformPlate[]): UniformPlate | null {
     const mine = plates.filter((p) => p.side === u.side);
-    if (u.arm === 'infantry') return mine.find((p) => p.arm === 'infantry' && p.drawing.weapon === 'musket') ?? null;
+    if (u.arm === 'infantry') return mine.find((p) => (p.arm === 'infantry' || p.arm === 'grenadiers') && p.drawing.weapon === 'musket') ?? null;
     if (u.arm === 'guard') return mine.find((p) => p.arm === 'guard' && p.drawing.weapon === 'musket') ?? null;
     if (u.arm === 'cavalry') return mine.find((p) => p.arm === 'heavy-cavalry') ?? mine.find((p) => p.arm === 'light-cavalry') ?? null;
     return null;
@@ -166,9 +166,13 @@ export class Army {
         let best = 600;
         for (const w of this.works) { const d = Math.hypot(w.x - c.x, w.z - c.z); if (d < best) { best = d; work = w; } }
       }
+      /* a unit whose place is the work itself stands behind the parapet, not across it: its foot 140 m back, its horse 260 m
+         (a scheme: the sources name the work, not the ground behind it) */
+      const behind = work && Math.hypot(work.x - c.x, work.z - c.z) < 150;
       let gunAt = 0;
       for (const p of a.parts) {
         let x = c.x + rx * p.ox - fx * p.oz, z = c.z + rz * p.ox - fz * p.oz;
+        if (behind && (p.kind === 'foot' || p.kind === 'horse')) { const s = p.kind === 'foot' ? 140 : 260; x -= fx * s; z -= fz * s; }
         if (work && (p.kind === 'gun' || p.kind === 'crew')) {
           /* behind the work's parapet, the batteries side by side along it */
           const k = p.kind === 'gun' ? gunAt++ : gunAt - 1, wr = [Math.cos(work.yaw), Math.sin(work.yaw)], wf = [Math.sin(work.yaw), -Math.cos(work.yaw)];

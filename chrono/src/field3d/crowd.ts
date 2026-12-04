@@ -68,7 +68,7 @@ const COLS = 8;
    drawn in the fragment shader, never smaller than about a pixel and a half), and the unit's block. Each has a budget of figures
    a frame, nearest units first; a unit over budget drops to the next kind. */
 const NEAR = 110, MID = 320, FAR = 2800;
-const NEAR_BUDGET = 2500, MID_BUDGET = 8000, FAR_BUDGET = 160000;
+/* the defaults: a computer with a graphics card (the page lowers them for lighter devices, see Crowd.budget) */
 
 /* ───────── the shared GLSL: a unit's row, a man's place in it, the ground under him ───────── */
 const COMMON = /* glsl */ `
@@ -579,6 +579,8 @@ export class Crowd {
   readonly uniforms: Record<string, THREE.IUniform>;
   /** figures drawn in the last frame, by detail: near, simplified, as blocks */
   readonly drawn = { near: 0, mid: 0, far: 0, blocks: 0 };
+  /** the most figures a frame in full, simplified and flat detail */
+  readonly budget = { near: 2500, mid: 8000, far: 160000 };
 
   /** `height`: a float texture of heights (red), read point by point; `heightRect`: x, z of its first point and the spacing of
    *  its points in metres (columns run east, rows south). */
@@ -700,9 +702,9 @@ export class Crowd {
     for (const r of order) {
       const was = this.lodOf[r]!, dist = this.dist[r]!, men = this.units[r]!.men;
       let lod: 0 | 1 | 2 | 3 = dist < NEAR + (was === 0 ? 15 : -15) ? 0 : dist < MID + (was <= 1 ? 30 : -30) ? 1 : dist < FAR + (was <= 2 ? 80 : -80) ? 2 : 3;
-      if (lod === 0 && near + men > NEAR_BUDGET) lod = 1;
-      if (lod === 1 && mid + men > MID_BUDGET) lod = 2;
-      if (lod === 2 && far + men > FAR_BUDGET) lod = 3;
+      if (lod === 0 && near + men > this.budget.near) lod = 1;
+      if (lod === 1 && mid + men > this.budget.mid) lod = 2;
+      if (lod === 2 && far + men > this.budget.far) lod = 3;
       if (lod === 0) near += men; else if (lod === 1) mid += men; else if (lod === 2) far += men;
       if (lod !== was) { this.lodOf[r] = lod; this.dirty = true; }
     }

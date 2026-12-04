@@ -873,5 +873,98 @@
    "citationDetail": "альбом Кирасирского Его Величества полка, листы 12–13, с. 87–88",
    "certainty": "S"
   }
+ },
+ {
+  "id": "ru-grenadier-1807",
+  "side": "russia",
+  "army": "Русская армия",
+  "arm": "grenadiers",
+  "rank": "рядовой",
+  "name": "Армейская тяжёлая пехота: гренадерский полк (по описанию 1802 г. и указу 1 ноября 1807 г.)",
+  "year": "1807–1812",
+  "parts": [
+   {
+    "part": "coat",
+    "text": "Двубортный мундир тёмно-зелёного сукна на красной каразейной подкладке, пуговицы медные (описание 1802 г., гренадерские полки): «Мундиръ полагался двубортный, изъ темнозеленаго сукна, съ стоячимъ воротникомъ… съ красною, каразейною подкладкою, съ мѣдными пуговицами».",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 196",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "collar",
+    "text": "Указ 1 ноября 1807 г.: «во всѣхъ Армейскихъ полкахъ тяжелой инфантеріи, воротники и обшлага мундировъ… повелѣно имѣть изъ краснаго сукна» — красный воротник.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 209",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "cuffs",
+    "text": "Тот же указ 1 ноября 1807 г.: обшлага — «изъ краснаго сукна», красные.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 209",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "shoulder-straps",
+    "text": "Тот же указ: «погоны по полкамъ: въ первыхъ полкахъ каждой дивизіи — красные, во вторыхъ — бѣлые, въ третьихъ — желтые, въ четвертыхъ — темнозеленые съ красною выпушкою, въ пятыхъ — голубые». На образце — первый полк дивизии: красные погоны.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 209",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "trousers",
+    "text": "«Панталоны, изъ бѣлаго сукна, а лѣтомъ изъ фламскаго полотна» — белые суконные, летом полотняные.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 197",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "headgear",
+    "text": "Кивер; «бывшіе у гренадерскихъ киверовъ банты или кокарды замѣнены: въ Гренадерскихъ ротахъ — мѣдною гренадою о трехъ огняхъ» (1808). Цвет кивера в прочитанном тексте не назван.",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 211",
+     "certainty": "V"
+    }
+   },
+   {
+    "part": "buttons",
+    "text": "Пуговицы медные («съ мѣдными пуговицами»).",
+    "provenance": {
+     "sourceId": "a-v-viskovatov-e1832d",
+     "citationDetail": "с. 196",
+     "certainty": "V"
+    }
+   }
+  ],
+  "drawing": {
+   "basis": "reconstruction",
+   "body": "coatee",
+   "headgear": "kiver",
+   "coat": "#1f3a2b",
+   "facing": "#b22b2b",
+   "trousers": "#ece7da",
+   "belts": "unknown",
+   "headgearColour": "unknown",
+   "metal": "gold",
+   "weapon": "musket",
+   "collar": "#b22b2b",
+   "cuffs": "#b22b2b"
+  },
+  "provenance": {
+   "sourceId": "a-v-viskovatov-e1832d",
+   "citationDetail": "с. 196–211",
+   "certainty": "V"
+  }
  }
 ]

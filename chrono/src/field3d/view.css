@@ -102,6 +102,7 @@
 .cg-g-cine .cg-g-card{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .cg-g-cine .cg-g-card>*:not(.cg-g-live){display:none}
 .cg-g-cine .cg-g-voice{display:none}
+.cg-g-cine .cg-g-quality{display:none}
 .cg-g-cine .cg-g-live button:not([data-a="cine"]){display:none}
 
 /* the narrator's caption: a subtitle over the lower third, readable over sky and smoke */

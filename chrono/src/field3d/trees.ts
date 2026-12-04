@@ -139,7 +139,7 @@ export class Trees {
   readonly uniforms: Record<string, THREE.IUniform>;
   count = 0;
 
-  constructor(private readonly g: Ground, private readonly cover: Cover, shared: Record<string, THREE.IUniform>, readonly radius = 1100) {
+  constructor(private readonly g: Ground, private readonly cover: Cover, shared: Record<string, THREE.IUniform>, public radius = 1100) {
     this.geometry.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0, 0, 0.5, 0, 0, 0.5, 1, 0, -0.5, 1, 0], 3));
     this.geometry.setIndex([0, 1, 2, 0, 2, 3]);
     this.attr = new THREE.InstancedBufferAttribute(new Float32Array(4 * 4096), 4);
@@ -151,6 +151,9 @@ export class Trees {
     }));
     this.mesh.frustumCulled = false;
   }
+
+  /** Sets how far from the eye trees stand as trees (the land raises the canopy beyond); lists them again. */
+  setRadius(r: number): void { this.radius = r; this.uniforms.uTreeR!.value = r; this.at.set(1e9, 1e9); }
 
   /** Lists the trees round the eye again when it has moved far enough. */
   update(eye: THREE.Vector3): void {
@@ -277,10 +280,18 @@ export class Grass {
     this.mesh.frustumCulled = false;
   }
 
+  /** the share of the square drawn (1 all, 0 none): lighter devices draw a smaller square */
+  share = 1;
+  setShare(k: number): void {
+    this.share = k;
+    const n = Math.max(2, Math.round(this.n * Math.sqrt(Math.max(0, k))));
+    this.uniforms.uN!.value = n; this.geometry.instanceCount = n * n;
+  }
+
   /** Follows the eye; drawn only near the ground (above ~60 m the tufts are smaller than a pixel). */
   update(eye: THREE.Vector3, above: number): void {
     (this.uniforms.uOrigin!.value as THREE.Vector2).set(eye.x, eye.z);
-    this.mesh.visible = above < 60;
+    this.mesh.visible = above < 60 && this.share > 0;
   }
 
   dispose(): void { this.geometry.dispose(); (this.mesh.material as THREE.Material).dispose(); }

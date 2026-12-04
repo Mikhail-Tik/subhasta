@@ -25,7 +25,7 @@ import { Army } from './army';
 import { Cover } from './cover';
 import { Ground, groundBytes, type GroundManifest, ShadowMap, type Stream, TERRAIN_FS, TERRAIN_VS } from './ground';
 import { Narrator, type Voice } from './narrator';
-import { Post } from './post';
+import { Post, type Quality } from './post';
 import { Smoke } from './smoke';
 import { Grass, Trees } from './trees';
 import { readPlan, type PlanLayer } from './plan1812';
@@ -238,6 +238,9 @@ export class FieldView {
     this.trees = new Trees(g, cover, lightShared, 1100);
     this.grass = new Grass(lightShared, cover.tex, g.grid);
     this.scene.add(this.trees.mesh, this.grass.mesh);
+    let q: Quality = 'auto';
+    try { const v = localStorage.getItem('cg-ground-quality'); if (v === 'high' || v === 'mid' || v === 'low') q = v; } catch { /* no storage */ }
+    this.setQuality(q);
     {
       /* the villages the plan draws: the church where it marks one; the houses in two rows along the road (their number a scheme) */
       const roadsNear = (x: number, z: number): number | undefined => {
@@ -782,6 +785,7 @@ export class FieldView {
     c.innerHTML = `<p class="cg-g-kick">Земля 1:1 · рельеф по радарной съёмке</p><h3></h3>
       <div class="cg-g-views" role="group" aria-label="Виды"></div>
       <div class="cg-g-live" role="group" aria-label="Время боя"><span class="cg-g-clock"></span><button type="button" data-r="0" aria-pressed="false">пауза</button><button type="button" data-r="1" aria-pressed="true">×1</button><button type="button" data-r="10" aria-pressed="false">×10</button><button type="button" data-r="60" aria-pressed="false">×60</button><button type="button" data-a="cine" aria-pressed="false" title="Кадр без панелей (клавиша H)">кадр</button></div>
+      <div class="cg-g-live cg-g-quality" role="group" aria-label="Качество картинки"><span class="cg-g-vlabel">качество</span><button type="button" data-q="auto" aria-pressed="true" title="По устройству; разрешение подстраивается под скорость кадра">авто</button><button type="button" data-q="high" aria-pressed="false" title="Компьютер учителя с видеокартой, проектор">высокое</button><button type="button" data-q="mid" aria-pressed="false" title="Ноутбук без видеокарты">среднее</button><button type="button" data-q="low" aria-pressed="false" title="Планшет, телефон, старый компьютер">лёгкое</button></div>
       <div class="cg-g-live cg-g-voice" role="group" aria-label="Голос рассказчика" hidden><span class="cg-g-vlabel">голос</span><button type="button" data-v="off" aria-pressed="true">выкл</button><button type="button" data-v="ru" aria-pressed="false">рус</button><button type="button" data-v="en" aria-pressed="false">англ</button></div>
       <div class="cg-g-toggles">
         <label><input type="checkbox" data-t="contours"> горизонтали через 2,5 м</label>
@@ -824,6 +828,7 @@ export class FieldView {
       if (t === 'bat') this.bat.on = i.checked;
     });
     c.querySelector('[data-a="cine"]')!.addEventListener('click', () => this.cine());
+    for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-q]')) btn.addEventListener('click', () => this.setQuality(btn.dataset.q as Quality));
     for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-v]')) btn.addEventListener('click', () => {
       this.narrator?.set(btn.dataset.v as Voice);
       for (const o2 of c.querySelectorAll('[data-v]')) o2.setAttribute('aria-pressed', String(o2 === btn));
@@ -851,6 +856,23 @@ export class FieldView {
       Object.assign(this.rig, { mode: 'walk', wx: ex, wz: ez, wb: Math.atan2(p.x + fx * 2 - ex, -(p.z + fz * 2 - ez)) / D2R, wt: -4 });
     });
   }
+  /** How much the frame draws: 'auto' picks by the device (touch screens light, others high, the resolution following the
+   *  frame's cost); a teacher's computer with a projector may hold 'high'. Kept for this viewer in the browser. */
+  setQuality(q: Quality): void {
+    try { localStorage.setItem('cg-ground-quality', q); } catch { /* private window: the choice lasts this visit */ }
+    for (const b of this.card.querySelectorAll('[data-q]')) b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.q === q));
+    const touch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+    const tier = q === 'auto' ? (touch ? 'low' : 'high') : q;
+    this.post.quality = q === 'auto' ? 'auto' : q;
+    if (q === 'auto') this.post.scale = touch ? 0.7 : 1;
+    const t = { high: { near: 2500, mid: 8000, far: 160000, trees: 1100, grass: 1 }, mid: { near: 1200, mid: 4000, far: 80000, trees: 800, grass: 0.5 },
+      low: { near: 400, mid: 1500, far: 30000, trees: 500, grass: 0 } }[tier];
+    if (this.crowd) Object.assign(this.crowd.budget, { near: t.near, mid: t.mid, far: t.far });
+    this.trees?.setRadius(t.trees);
+    if (this.terrainMat) this.terrainMat.uniforms.uTreeR!.value = t.trees;
+    this.grass?.setShare(t.grass);
+  }
+
   /** The frame without the panels: only the field, the clock and a way back (H, Esc, or a tap on the clock). */
   private cine(on = !this.o.host.classList.contains('cg-g-cine')): void {
     this.o.host.classList.toggle('cg-g-cine', on);

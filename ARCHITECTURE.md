@@ -1229,3 +1229,25 @@ signs are not read yet), yards 0.8 %. The card names the plan, the copy, the tie
 
 Open: Labaume's plan (1814) tied the same way for a second document (woods on both → «подтверждено»); the plan's meadows; the
 works' and the units' places from the plan (the plan draws the dispositions of 25 August).
+
+## 38. v46: ChronoGlobe — the Russian infantry's colours, the Kurgan and Utitsa from the plan, quality tiers (4 December 2026)
+
+- **Colours.** Plate `ru-grenadier-1807` (`data/research/v40/raw/material_ru.json`) from Viskovatov, *Историческое описание одежды и
+  вооружения российских войск*, 2nd ed., part 10 (1900), archive.org `istoricheskoeopisanieodezhdyivooruzhenij12`, flag V: dark-green
+  coat with red lining and brass buttons (p. 196), white cloth trousers, Flemish linen in summer (p. 197), red collars and cuffs by the
+  decree of 1 Nov 1807 (p. 209), brass grenade on the kiver (p. 211). The kiver's colour is not named there and stays unknown.
+  `army.ts` dresses all Russian foot in it (the only Russian infantry plate); the unit card already says the plate is a pattern, not
+  that unit's own dress.
+- **Places from the plan.** `kurgan-battery` → the hilltop the tie matched on Neelov's plan (moved 402 m), `utitsa` → the plan's
+  village (770 m); 15 units anchored on them move with them, their `coord_source` now «по плану Неелова 1839 г., ±68 м».
+- **Plan reading.** A hilltop's hachures meet from all sides — dense ink without a grain, which the wood test took for crowns (41 grid
+  cells of «wood» on the Kurgan). `tools/plans_1812.py` now reads no wood within 40 px (≈ 160 m) of a hilltop found by the star
+  detector; wood on the covered land 2.65 % → 2.4 %.
+- **Units at works.** A defending unit whose place is the work itself stands behind the parapet (foot 140 m, horse 260 m back), not
+  across it (`army.ts`, a scheme).
+- **Quality.** `crowd.budget` (near/mid/far LOD budgets), `Trees.setRadius`, `Grass.setShare`, `FieldView.setQuality`: «авто» (high on
+  a desk, light on a touch screen), «высокое», «среднее», «лёгкое»; kept in `localStorage` (`cg-ground-quality`), hidden in the frame
+  mode. The projector in a classroom is the teacher's computer (high); pupils' tablets take «лёгкое».
+- Open: the flèches, the Shevardino redoubt and Semenovskoye are still reference values (±1 km) — Neelov's sheet does not draw the
+  flèches, so they wait for Labaume's plan; the plan's sparse tree tufts are not read yet (its woods are under-counted).
+
