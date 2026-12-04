@@ -5,6 +5,9 @@
      · a flèche — an arrow of two earthen faces opening to the rear; a lunette — a front and two flanks, open at the gorge; a
        redoubt — closed all round; the rampart about 2.2 m high and 7 m at the foot, the ditch before it, fresh-dug earth
        (thrown up in the days before the battle); the outline after the field-fortification drill of the time, not a survey;
+     · the lunette of the Kurgan battery by its measures on the French plan of 1812 (Presse, Chevrier, Regnault) as read by
+       A. A. Paramonova and A. L. Aleksandrovsky (2023, p. 132): two faces of 72 m, two flanks of 19 m, the gorge closed by a
+       double log palisade, 18 guns; the angle at its salient (120°) is the reconstruction;
      · a village — log houses (izbas) with thatched roofs in two rows along a street that follows the slope's contour; the
        number of houses is a scheme, not a count from a source; a village the records call dismantled has no houses;
      · a stone church with its bell tower, where the cartridge marks one.
@@ -70,7 +73,22 @@ export function buildWorks(g: Ground, works: Work[], villages: Village[]): THREE
         rampart([[-34 + dx, -14 + dz], [dx, 16 + dz], [34 + dx, -14 + dz]], false, w.x, w.z, w.yaw);
       }
     } else if (w.kind === 'lunette') {
-      rampart([[-55, -28], [-38, 12], [38, 12], [55, -28]], false, w.x, w.z, w.yaw);
+      /* faces 72 m meeting at 120°, flanks 19 m back from the shoulders; across the gorge a double palisade of logs */
+      const sx = 72 * Math.sin(Math.PI / 3), sb = 72 * Math.cos(Math.PI / 3);
+      rampart([[-sx, -sb - 19 + 24], [-sx, -sb + 24], [0, 24], [sx, -sb + 24], [sx, -sb - 19 + 24]], false, w.x, w.z, w.yaw);
+      const r = [Math.cos(w.yaw), Math.sin(w.yaw)], f = [Math.sin(w.yaw), -Math.cos(w.yaw)], back = -sb - 19 + 24;
+      for (const row of [back - 1.2, back - 2.6]) {
+        const n = Math.ceil((2 * sx) / 4);
+        for (let k = 0; k < n; k++) {
+          const a0 = -sx + (2 * sx * k) / n, a1 = -sx + (2 * sx * (k + 1)) / n;
+          const P = (a: number, off: number, h: number): THREE.Vector3 => {
+            const x = w.x + r[0]! * a + f[0]! * (row + off), z = w.z + r[1]! * a + f[1]! * (row + off);
+            return V(x, g.heightAt(x, z) + h, z);
+          };
+          for (const off of [-0.15, 0.15]) m.quad(P(a0, off, -0.2), P(a1, off, -0.2), P(a1, off, 2.6), P(a0, off, 2.6), LOGS, 1);
+          m.quad(P(a0, -0.15, 2.6), P(a1, -0.15, 2.6), P(a1, 0.15, 2.6), P(a0, 0.15, 2.6), LOGS, 1);
+        }
+      }
     } else {
       const pts: [number, number][] = [];
       for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; pts.push([Math.sin(a) * 26, Math.cos(a) * 26]); }

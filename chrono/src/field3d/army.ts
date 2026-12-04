@@ -48,7 +48,7 @@ export class Army {
 
   /** `works`: the earthworks' places — a defending unit within 600 m sets its batteries in the nearest */
   constructor(private readonly b: TacticalBattle, private readonly g: Ground, private readonly crowd: Crowd, ix: EraIndex, firstRow: number,
-    private readonly works: { x: number; z: number; yaw: number }[] = []) {
+    private readonly works: { x: number; z: number; yaw: number; kind?: string }[] = []) {
     const plates = [...ix.uniforms.values()];
     const day0 = isoToJdn(b.date.start), day1 = isoToJdn(b.date.end ?? b.date.start);
     const rows = new Map<string, number>();
@@ -73,7 +73,9 @@ export class Army {
       const parts: Part[] = [];
       const a: ArmyUnit = { u, men: 0, source, plate, parts, guns: 0, gunners: 0 };
       if (u.arm === 'artillery') {
-        this.battery(a, 12, 0, -60, palette, head);
+        /* a battery that stands in a work keeps its guns close behind the parapet (5.5 m a gun); in the open, 18 m */
+        const inWork = u.positions.some((q) => q.state === 'defending' && this.works.some((w) => { const l = g.toLocal(q.coord.lat, q.coord.lng); return Math.hypot(w.x - l.x, w.z - l.z) < 600; }));
+        this.battery(a, 12, 0, -60, palette, head, inWork ? 5.5 : 18);
       } else if (horse) {
         const per = u.arm === 'cossacks' ? 100 : 125;
         const n = source ? Math.max(2, Math.min(48, Math.round(source.men / per))) : SCHEME_SQUADRONS[u.level];
@@ -124,13 +126,13 @@ export class Army {
     }
   }
 
-  private battery(a: ArmyUnit, guns: number, ox: number, oz: number, palette: number, head: Headgear): void {
+  private battery(a: ArmyUnit, guns: number, ox: number, oz: number, palette: number, head: Headgear, spacing = 18): void {
     const k = a.parts.length;
-    const gunRow = this.add({ kind: 'gun', men: guns, files: guns, ranks: 1, fileSpacing: 18, rankSpacing: 1, columnFiles: 2, headgear: 'none', palette, stride: 1, calibre: 'light' }, a, k);
-    const crewRow = this.add({ kind: 'foot', men: guns * 8, files: guns, ranks: 1, fileSpacing: 18, rankSpacing: 1, columnFiles: 4, crewPerGun: 8, headgear: head, palette, stride: 0.7 }, a, k + 1);
+    const gunRow = this.add({ kind: 'gun', men: guns, files: guns, ranks: 1, fileSpacing: spacing, rankSpacing: 1, columnFiles: 2, headgear: 'none', palette, stride: 1, calibre: 'light' }, a, k);
+    const crewRow = this.add({ kind: 'foot', men: guns * 8, files: guns, ranks: 1, fileSpacing: spacing, rankSpacing: 1, columnFiles: 4, crewPerGun: 8, headgear: head, palette, stride: 0.7 }, a, k + 1);
     const seed = hash11(gunRow * 3.7 + 0.25);
-    a.parts.push({ row: gunRow, kind: 'gun', ox, oz, men: guns, first: true, seed, front: guns * 18 });
-    a.parts.push({ row: crewRow, kind: 'crew', ox, oz, men: guns * 8, first: true, seed, front: guns * 18 });
+    a.parts.push({ row: gunRow, kind: 'gun', ox, oz, men: guns, first: true, seed, front: guns * spacing });
+    a.parts.push({ row: crewRow, kind: 'crew', ox, oz, men: guns * 8, first: true, seed, front: guns * spacing });
   }
 
   /** Sets every part's pose for the battle's second `sec`; returns the smoke of the volleys and shots still in the air near
@@ -161,7 +163,7 @@ export class Army {
       const engaged = at.pace === 'stand' && (at.state === 'attacking' || at.state === 'defending') && enemy < 1000 && !at.stale;
       const fx = Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = Math.sin(yaw);
       const near = Math.hypot(c.x - eye.x, c.z - eye.z) < reach + 1500;
-      let work: { x: number; z: number; yaw: number } | null = null;
+      let work: { x: number; z: number; yaw: number; kind?: string } | null = null;
       if (at.state === 'defending' && at.pace === 'stand') {
         let best = 600;
         for (const w of this.works) { const d = Math.hypot(w.x - c.x, w.z - c.z); if (d < best) { best = d; work = w; } }
@@ -176,10 +178,15 @@ export class Army {
         if (work && (p.kind === 'gun' || p.kind === 'crew')) {
           /* behind the work's parapet, the batteries side by side along it */
           const k = p.kind === 'gun' ? gunAt++ : gunAt - 1, wr = [Math.cos(work.yaw), Math.sin(work.yaw)], wf = [Math.sin(work.yaw), -Math.cos(work.yaw)];
-          x = work.x + wr[0]! * (k - 0.5) * 120 - wf[0]! * 6; z = work.z + wr[1]! * (k - 0.5) * 120 - wf[1]! * 6;
+          if (work.kind === 'lunette') {
+            /* a lunette: the batteries along its two faces (left, right), 6 m inside, each turned square to its face */
+            const side = k % 2 === 0 ? -1 : 1, a = side * 28.2, b = 0.8;
+            x = work.x + wr[0]! * a + wf[0]! * b; z = work.z + wr[1]! * a + wf[1]! * b;
+          } else { x = work.x + wr[0]! * (k - 0.5) * 120 - wf[0]! * 6; z = work.z + wr[1]! * (k - 0.5) * 120 - wf[1]! * 6; }
         }
         const pose = this.pose(a, at, p, sec, engaged);
-        this.crowd.set(p.row, { x, z, yaw: work && (p.kind === 'gun' || p.kind === 'crew') ? work.yaw : yaw, odometer: odometer + p.seed * 0.37, alive: at.stale ? 0.85 : 1, ...pose });
+        const gunYaw = work && (p.kind === 'gun' || p.kind === 'crew') ? work.yaw + (work.kind === 'lunette' ? (((gunAt - 1) % 2 === 0 ? -1 : 1) * Math.PI) / 6 : 0) : null;
+        this.crowd.set(p.row, { x, z, yaw: gunYaw ?? yaw, odometer: odometer + p.seed * 0.37, alive: at.stale ? 0.85 : 1, ...pose });
         /* the smoke of this part's volleys and shots that are still in the air */
         if (!near || pose.volley === undefined || !(pose.gait === 'fire')) continue;
         if (Math.hypot(x - eye.x, z - eye.z) > reach) continue;

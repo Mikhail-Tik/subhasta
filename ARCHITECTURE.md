@@ -1262,3 +1262,12 @@ works' and the units' places from the plan (the plan draws the dispositions of 2
   small answering script); files are fetched whole by their own address (not by replaying the page's request); a range request
   (audio, video) is answered with 206 from the opened file, the last six such files kept opened.
 
+## 40. v47: the Kurgan lunette to its documented measures (4 December 2026)
+
+- `field3d/works.ts`: the lunette (the `battery` kind) — faces 72 m meeting at 120° (reconstruction), flanks 19 m, a double log
+  palisade across the gorge (two rows, 2.6 m), after Paramonova & Aleksandrovsky 2023, p. 132.
+- `field3d/army.ts`: a battery that stands in a work at the battle (defending within 600 m of one) keeps 5.5 m a gun; in a lunette
+  the batteries take its two faces, 6 m inside, each turned square to its face (±30° from the work's front).
+- The ground's card: a line on the works (what is documented, what is the scheme) and the cover note brought up to date (Neelov
+  tied; Labaume not yet).
+
