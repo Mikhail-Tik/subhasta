@@ -10,7 +10,7 @@ What reads it (both synthesised here, offline, nothing sent anywhere):
             CC BY-SA: the recordings are credited and shared under the same licence.
   English — Kokoro-82M v1.0 (Apache-2.0) through kokoro-onnx 0.4.9 (MIT), voice «bm_george», int8 model
             (github.com/thewh1teagle/kokoro-onnx, release model-files-v1.0).
-Writes docs/audio/<battle>/{ru,en}/NN.m4a (AAC, mono) and docs/audio/<battle>/narration.json (the texts, the voices, the
+Writes docs/audio/<battle>/{ru,en}/NN.mp4 (AAC in MP4, mono: a type every browser plays and the artifacts serve) and docs/audio/<battle>/narration.json (the texts, the voices, the
 licences, the files), read by the ground view (chrono/src/field3d/narrator.ts).
 
   python3 -I tools/narrate.py <kokoro-python> <kokoro-model-dir>
@@ -68,10 +68,10 @@ def speech_ru(t):
     return t[:1].upper() + t[1:]
 
 
-def encode(wav, m4a):
+def encode(wav, out):
     subprocess.run([FFMPEG, '-v', 'error', '-y', '-i', wav, '-af', 'loudnorm=I=-18:TP=-2', '-ac', '1', '-ar', '24000',
-                    '-c:a', 'aac', '-b:a', '40k', m4a], check=True)
-    return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', m4a],
+                    '-c:a', 'aac', '-b:a', '40k', '-f', 'mp4', out], check=True)
+    return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out],
                                 check=True, capture_output=True, text=True).stdout.strip())
 
 
@@ -105,7 +105,7 @@ def main():
         subprocess.run(['RHVoice-test', '-p', 'aleksandr-hq', '-o', wav], input=ru, text=True, check=True, capture_output=True)
         rec = {'date': p.get('date', ''), 'time': p['time'], 'title': p['title']}
         for lang, src, text in (('ru', wav, ru), ('en', os.path.join(tmp, 'en-%02d.wav' % i), t['en'])):
-            f = '%s/%02d.m4a' % (lang, i)
+            f = '%s/%02d.mp4' % (lang, i)
             dur = encode(src, os.path.join(OUT, f))
             rec[lang] = {'file': f, 'seconds': round(dur, 2), 'text': text, 'sha256': hashlib.sha256(open(os.path.join(OUT, f), 'rb').read()).hexdigest()}
         phases.append(rec)
@@ -116,9 +116,9 @@ def main():
     lic = os.path.join(OUT, 'LICENSE.txt')
     open(lic, 'w', encoding='utf-8').write(
         'Narration of the Borodino phases (ChronoGlobe).\n\n'
-        'ru/*.m4a — synthesised with RHVoice (LGPL-2.1+) and the voice "Aleksandr HQ" by Artem Plaksin, licensed CC BY-SA 4.0 '
+        'ru/*.mp4 — synthesised with RHVoice (LGPL-2.1+) and the voice "Aleksandr HQ" by Artem Plaksin, licensed CC BY-SA 4.0 '
         '(https://creativecommons.org/licenses/by-sa/4.0/). These recordings are shared under CC BY-SA 4.0 as well.\n'
-        'en/*.m4a — synthesised with Kokoro-82M v1.0 (Apache-2.0, hexgrad) through kokoro-onnx (MIT), voice bm_george.\n'
+        'en/*.mp4 — synthesised with Kokoro-82M v1.0 (Apache-2.0, hexgrad) through kokoro-onnx (MIT), voice bm_george.\n'
         'Texts: the cartridge\'s phase texts (Russian) and the editors\' translation (English).\n')
 
 

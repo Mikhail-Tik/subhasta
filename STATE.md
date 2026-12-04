@@ -18,7 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   earthworks at the flèches, the Kurgan battery and Shevardino; a live clock at ×1/×10/×60; «кадр» hides the panels; a synthetic
   narrator per phase (RU: RHVoice Aleksandr HQ, CC BY-SA 4.0, the cartridge's text; EN: Kokoro bm_george, Apache-2.0, editors'
   translation) — tools/narrate.py, docs/audio/borodino/. Not drawn yet: houses and church (no schema field; Semenovskoye was
-  dismantled), Russian line infantry colours (needs Viskovatov's page from a whitelisted edition). ARCHITECTURE.md §36, AUDIT §12.
+  dismantled), Russian line infantry colours (needs Viskovatov's page from a whitelisted edition). ARCHITECTURE.md §36, AUDIT §12. Recordings are AAC in .mp4 (artifacts serve .mp4, not .m4a).
 - **v43 (2 Dec 2026, night): schema 2.2 — the evidence label and the air of Borodino.** Preview: https://claude.ai/artifact/4gYtiZkQFWSGhNx6RHtP2R
   (Version 5). The owner's evidence rule is in the schema (`Evidence`: documented / mentioned / reconstruction; required on the new
   `TacticalBattle.atmosphere`, optional on features, phases, positions, headquarters) and in CLAUDE.md (decisions of 2 December, with
