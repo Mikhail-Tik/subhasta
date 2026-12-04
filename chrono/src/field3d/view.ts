@@ -168,7 +168,8 @@ export class FieldView {
     /* the earthworks where the cartridge places them, turned to the enemy (field3d/works.ts) */
     const works: Work[] = this.o.battle.features.filter((f) => f.point && (f.kind === 'fleche' || f.kind === 'battery' || f.kind === 'redoubt')).map((f) => {
       const q = g.toLocal(f.point!.lat, f.point!.lng);
-      return { kind: f.kind === 'fleche' ? 'fleche' : f.kind === 'battery' ? 'lunette' : 'redoubt', x: q.x, z: q.z, yaw: this.facing(q.x, q.z) };
+      const trace = f.line && f.line.length >= 2 ? f.line.map((p) => g.toLocal(p.lat, p.lng)) : undefined;
+      return { kind: f.kind === 'fleche' ? 'fleche' : f.kind === 'battery' ? 'lunette' : 'redoubt', x: q.x, z: q.z, yaw: this.facing(q.x, q.z), trace, palisade: /палисад/i.test(f.placed) };
     });
     /* the armies of the records, and the smoke of their fire */
     this.army = new Army(this.o.battle, g, crowd, this.o.ix, 1, works);
@@ -206,6 +207,14 @@ export class FieldView {
           + 'Для сверки — французская съёмка 1812 г. по разбору А. А. Парамоновой и А. Л. Александровского (2023, с. 97–98): строевой лес 5,5 %, прочий лес и кустарник 35,4 %, луга 15,7 %, сёла с огородами 1,6 %, пашня 41,7 %. '
           + 'Кустарник и подрост — реконструкция: где сегодня полог, а на плане леса нет. Дома — схема (число дворов не сверено), церковь — по знаку плана, облик условный.';
         how?.append(q);
+        const ev = this.cover.woodEvidence, sm = plan.survey?.meta;
+        if (ev && sm) {
+          const r = document.createElement('p'), ha = (x: number): string => `${Math.round(x).toLocaleString('ru-RU')} га`;
+          r.textContent = `Второй документ лесов — ${sm.plan} (${sm.author}, ${sm.year}; ${sm.in}); рисунок привязан к рельефу: ${sm.tie.method}, ±${sm.tie.rmsMetres} м. `
+            + `Где оба документа видят землю, лес на обоих — подтверждено: ${ha(ev.both)}; только у французов 1812 г. — упоминается: ${ha(ev.surveyOnly)}; только у Неелова 1839 г. — упоминается: ${ha(ev.planOnly)}. `
+            + 'На земле лес стоит там, где его рисует хоть один документ. Набросок Лабома (5–6 сентября 1812 г.) искажён и к рельефу не привязан: он сверяет крупные массивы, но не контуры.';
+          how?.append(r);
+        }
       }
     }
 
@@ -715,6 +724,12 @@ export class FieldView {
     (el.querySelector('h3') as HTMLElement).textContent = title;
     (el.querySelector('.cg-g-placed') as HTMLElement).textContent = placed;
     (el.querySelector('.cg-g-src') as HTMLElement).textContent = src ? `${src.author_or_institution ? `${src.author_or_institution}. ` : ''}${src.title}. ${src.citation_detail} · ${src.certainty}` : '';
+    if (p.kind === 'place' && p.f.evidence) {
+      const ev = document.createElement('p');
+      ev.className = 'cg-g-men';
+      ev.textContent = `Достоверность места: ${EVIDENCE_RU[p.f.evidence]}.`;
+      el.querySelector('.cg-g-src')!.before(ev);
+    }
     const au = p.kind === 'unit' ? this.army?.of(p.x.u.id) : undefined;
     if (au) {
       const men = document.createElement('p');

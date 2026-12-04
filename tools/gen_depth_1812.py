@@ -457,6 +457,7 @@ for b in B.get('battles', []):
         rec = {'id': f['id'], 'kind': f['kind'], 'name': cut(f.get('name_ru') or f['id'], 60), 'placed': cut(placed_ru(f.get('coord_source') or 'по источнику'), 200), 'provenance': fp}
         if isinstance(f.get('point'), list) and len(f['point']) == 2: rec['point'] = {'lat': f['point'][0], 'lng': f['point'][1]}
         if isinstance(f.get('line'), list) and len(f['line']) >= 2: rec['line'] = [{'lat': q[0], 'lng': q[1]} for q in f['line'] if isinstance(q, list) and len(q) == 2]
+        if f.get('evidence') in ('documented', 'mentioned', 'reconstruction'): rec['evidence'] = f['evidence']
         if rec.get('point') or len(rec.get('line', [])) >= 2: feats.append(rec)
     phases = []
     for ph in b.get('phases', []):

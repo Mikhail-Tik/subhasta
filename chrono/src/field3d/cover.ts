@@ -27,6 +27,8 @@ export class Cover {
   readonly shares: { wood: number; meadow: number; shrub: number; yard: number };
   /** the same shares on the land the plan covers (null without a plan) */
   readonly planShares: { wood: number; meadow: number; shrub: number; yard: number } | null = null;
+  /** woods where both documents reach, hectares: on both (подтверждено), on one only (упоминается) */
+  readonly woodEvidence: { both: number; planOnly: number; surveyOnly: number } | null = null;
 
   constructor(private readonly g: Ground, input: CoverInput, plan: PlanLayer | null = null) {
     const { cols, rows } = g, n = cols * rows, mk = g.marks, h = g.h, pool = g.pool;
@@ -70,13 +72,18 @@ export class Cover {
       const k = j * cols + i;
       wood[k] = thin[k]! | thin[k - 1]! | thin[k + 1]! | thin[k - cols]! | thin[k + cols]! ? 1 : 0;
     }
-    /* the plan's woods where the plan reaches; today's canopy there besides them is shrub and young growth */
+    /* the woods of the documents where they reach (the plan of 1839 and the French survey of 1812): wood where either draws it;
+       today's canopy there besides them is shrub and young growth. Where both reach, each wood cell is counted by how many draw it */
+    const ev = { both: 0, planOnly: 0, surveyOnly: 0 }, sv = plan?.survey ?? null;
     if (plan) for (let k = 0; k < n; k++) {
-      if (!plan.covered[k]) continue;
-      const tall = plan.wood[k]!;
+      const a = plan.covered[k] ? plan.wood[k]! : -1, b = sv && sv.covered[k] ? sv.wood[k]! : -1;
+      if (a < 0 && b < 0) continue;
+      const tall = Math.max(a, b, 0);
       shrub[k] = Math.max(shrub[k]!, wood[k]! * (1 - tall) * 0.9 * (1 - smooth(0.5, 0.9, meadow[k]!)));
       wood[k] = tall;
+      if (a >= 0 && b >= 0 && !(mk[k]! & 4)) { if (a > 0.5 && b > 0.5) ev.both++; else if (a > 0.5) ev.planOnly++; else if (b > 0.5) ev.surveyOnly++; }
     }
+    if (sv) { const ha = (g.dx * g.dz) / 1e4; this.woodEvidence = { both: ev.both * ha, planOnly: ev.planOnly * ha, surveyOnly: ev.surveyOnly * ha }; }
     /* soft edges: one pass of a 3×3 mean */
     this.wood = blur(wood, cols, rows); this.meadow = blur(meadow, cols, rows); this.shrub = blur(shrub, cols, rows); this.yard = blur(yard, cols, rows);
     const px = new Uint8Array(n * 4);

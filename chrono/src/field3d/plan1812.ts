@@ -11,8 +11,16 @@ export interface PlanMeta {
   tie: { method: string; scaleMetresPerPx: number; turnDeg: number; pairs: number; rmsMetres: number; checkMetres: number };
   woodShare: number; coveredShare: number; evidence: string; certainty: string;
 }
+/** the woods of the French survey of 1812 as the 2023 study maps them (tools/survey_1812.py), on the same grid */
+export interface SurveyLayer {
+  meta: { plan: string; title: string; author: string; year: number; in: string; read_url: string; tie: { method: string; pairs: number; rmsMetres: number } };
+  covered: Uint8Array;
+  wood: Float32Array;
+}
 export interface PlanLayer {
   meta: PlanMeta;
+  /** the second document of the same ground, when the file carries it */
+  survey: SurveyLayer | null;
   /** 1 where the plan's map covers the grid point */
   covered: Uint8Array;
   /** the share of the point's cell the plan draws as wood, 0..1 */
@@ -43,11 +51,21 @@ export function readPlan(raw: unknown, g: Ground): PlanLayer | null {
     const x = g.x0 + i * g.dx, z = g.z0 + j * g.dz;
     if (inside(x, z, frame) && !holes.some((h) => inside(x, z, h))) covered[j * g.cols + i] = 1;
   }
-  const ib = bytes(r.woodIndex as string), vb = bytes(r.woodShareOfCell as string);
-  const idx = new DataView(ib.buffer);
-  for (let k = 0; k < vb.length; k++) { const i = idx.getUint32(k * 4, true); if (i < n) wood[i] = vb[k]! / 255; }
+  const cells = (iB64: string, vB64: string, into: Float32Array): void => {
+    const ib = bytes(iB64), vb = bytes(vB64), idx = new DataView(ib.buffer);
+    for (let k = 0; k < vb.length; k++) { const i = idx.getUint32(k * 4, true); if (i < n) into[i] = vb[k]! / 255; }
+  };
+  cells(r.woodIndex as string, r.woodShareOfCell as string, wood);
+  let survey: SurveyLayer | null = null;
+  const sv = r.survey as Record<string, unknown> | undefined;
+  if (sv && typeof sv.woodIndex === 'string' && Array.isArray(sv.frame)) {
+    const sf = (sv.frame as number[][]).map(L), sc = new Uint8Array(n), sw = new Float32Array(n);
+    for (let j = 0; j < g.rows; j++) for (let i = 0; i < g.cols; i++) if (inside(g.x0 + i * g.dx, g.z0 + j * g.dz, sf)) sc[j * g.cols + i] = 1;
+    cells(sv.woodIndex as string, sv.woodShareOfCell as string, sw);
+    survey = { meta: sv as unknown as SurveyLayer['meta'], covered: sc, wood: sw };
+  }
   return {
-    meta: r as unknown as PlanMeta, covered, wood,
+    meta: r as unknown as PlanMeta, survey, covered, wood,
     roads: (r.roads as { id: string; name: string; line: number[][] }[]).map((x) => ({ id: x.id, name: x.name, pts: x.line.map(L) })),
     villages: (r.villages as { id: string; name: string; at: number[]; church: boolean }[]).map((v) => ({ id: v.id, name: v.name, church: v.church, ...L(v.at) })),
   };

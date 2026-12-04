@@ -1271,3 +1271,15 @@ works' and the units' places from the plan (the plan draws the dispositions of 2
 - The ground's card: a line on the works (what is documented, what is the scheme) and the cover note brought up to date (Neelov
   tied; Labaume not yet).
 
+## 41. v48: works from their records' outlines; the French survey's woods (4 December 2026)
+
+- Cartridge: a work's outline is its `FieldFeature.line` (no schema change); `placed` (≤ 200 characters) says its measures and
+  what is reconstruction; `evidence` now reaches the generated feature (`tools/gen_depth_1812.py`) and the place card.
+- `field3d/works.ts`: `Work.trace` / `Work.palisade`; `raise()` builds the rampart along the outline with mitred corners, an
+  11-point section (rounded crest, ditch band) and closed ends; a palisade across an open work's gorge when `placed` says
+  «палисад». The default shapes stay for works without an outline.
+- `field3d/army.ts`: `faceOf()` seats the k-th battery of a work at the middle of its k-th longest face, 6 m inside, square to it.
+- `tools/survey_1812.py`: fig. 90 of the 2023 study (rendered from the book's PDF, kept out of the repository) → its woods on the
+  ground's grid (`survey` in borodino-plan1812.json; `tools/plans_1812.py` keeps it). `field3d/plan1812.ts` reads it;
+  `field3d/cover.ts` takes wood where either document draws it and counts the woods on both, on one (`Cover.woodEvidence`).
+

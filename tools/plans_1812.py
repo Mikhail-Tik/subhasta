@@ -219,6 +219,9 @@ def main():
         'villages': [{'id': v['id'], 'name': v['name'], 'at': to_ll(*v['px']), 'church': v['church']} for v in rec['villages']],
         'evidence': rec['evidence'], 'certainty': rec['flag'],
     }
+    if os.path.exists(OUT):                     # the French survey's woods (tools/survey_1812.py) live in the same file
+        old = json.load(open(OUT, encoding='utf-8'))
+        if 'survey' in old: out['survey'] = old['survey']
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('wrote %s: covered %.1f %% of the ground, wood %.1f %% of the covered land; Borodino check %.0f m'
           % (os.path.relpath(OUT, ROOT), covered.mean() * 100, share * 100, out['tie']['checkMetres']))

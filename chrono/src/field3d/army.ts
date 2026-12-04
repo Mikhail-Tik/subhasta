@@ -40,6 +40,22 @@ const SCHEME_SQUADRONS: Record<BattleUnit['level'], number> = { army: 32, corps:
 const VOLLEY = 24, SHOT = 40;
 const HEADGEAR: Record<string, Headgear> = { shako: 'shako', kiver: 'kiver', bearskin: 'bearskin', 'helmet-crest': 'helmet', bicorne: 'bicorne' };
 
+/** a work the batteries may stand in: its place, its front, and the outline its record carries */
+export interface Seat { x: number; z: number; yaw: number; kind?: string; trace?: { x: number; z: number }[] }
+/* the k-th battery in a work with an outline: along its longest faces in turn, the middle of the face, 6 m inside, turned square to it */
+function faceOf(w: Seat, k: number): { x: number; z: number; yaw: number } | null {
+  const T = w.trace;
+  if (!T || T.length < 3) return null;
+  const cx = T.reduce((q, p) => q + p.x, 0) / T.length, cz = T.reduce((q, p) => q + p.z, 0) / T.length;
+  const segs = T.slice(1).map((b, i) => ({ a: T[i]!, b, len: Math.hypot(b.x - T[i]!.x, b.z - T[i]!.z) })).sort((p, q) => q.len - p.len).slice(0, 2);
+  const s = segs[k % segs.length]!;
+  const ux = (s.b.x - s.a.x) / (s.len || 1), uz = (s.b.z - s.a.z) / (s.len || 1);
+  const mx = (s.a.x + s.b.x) / 2, mz = (s.a.z + s.b.z) / 2;
+  let nx = -uz, nz = ux;
+  if (nx * (mx - cx) + nz * (mz - cz) < 0) { nx = -nx; nz = -nz; }
+  return { x: mx - nx * 6, z: mz - nz * 6, yaw: Math.atan2(nx, -nz) };
+}
+
 export class Army {
   readonly units: ArmyUnit[] = [];
   private readonly byId = new Map<string, ArmyUnit>();
@@ -48,7 +64,7 @@ export class Army {
 
   /** `works`: the earthworks' places — a defending unit within 600 m sets its batteries in the nearest */
   constructor(private readonly b: TacticalBattle, private readonly g: Ground, private readonly crowd: Crowd, ix: EraIndex, firstRow: number,
-    private readonly works: { x: number; z: number; yaw: number; kind?: string }[] = []) {
+    private readonly works: Seat[] = []) {
     const plates = [...ix.uniforms.values()];
     const day0 = isoToJdn(b.date.start), day1 = isoToJdn(b.date.end ?? b.date.start);
     const rows = new Map<string, number>();
@@ -163,7 +179,7 @@ export class Army {
       const engaged = at.pace === 'stand' && (at.state === 'attacking' || at.state === 'defending') && enemy < 1000 && !at.stale;
       const fx = Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = Math.sin(yaw);
       const near = Math.hypot(c.x - eye.x, c.z - eye.z) < reach + 1500;
-      let work: { x: number; z: number; yaw: number; kind?: string } | null = null;
+      let work: Seat | null = null;
       if (at.state === 'defending' && at.pace === 'stand') {
         let best = 600;
         for (const w of this.works) { const d = Math.hypot(w.x - c.x, w.z - c.z); if (d < best) { best = d; work = w; } }
@@ -178,14 +194,12 @@ export class Army {
         if (work && (p.kind === 'gun' || p.kind === 'crew')) {
           /* behind the work's parapet, the batteries side by side along it */
           const k = p.kind === 'gun' ? gunAt++ : gunAt - 1, wr = [Math.cos(work.yaw), Math.sin(work.yaw)], wf = [Math.sin(work.yaw), -Math.cos(work.yaw)];
-          if (work.kind === 'lunette') {
-            /* a lunette: the batteries along its two faces (left, right), 6 m inside, each turned square to its face */
-            const side = k % 2 === 0 ? -1 : 1, a = side * 28.2, b = 0.8;
-            x = work.x + wr[0]! * a + wf[0]! * b; z = work.z + wr[1]! * a + wf[1]! * b;
-          } else { x = work.x + wr[0]! * (k - 0.5) * 120 - wf[0]! * 6; z = work.z + wr[1]! * (k - 0.5) * 120 - wf[1]! * 6; }
+          const face = faceOf(work, k);
+          if (face) { x = face.x; z = face.z; }
+          else { x = work.x + wr[0]! * (k - 0.5) * 120 - wf[0]! * 6; z = work.z + wr[1]! * (k - 0.5) * 120 - wf[1]! * 6; }
         }
         const pose = this.pose(a, at, p, sec, engaged);
-        const gunYaw = work && (p.kind === 'gun' || p.kind === 'crew') ? work.yaw + (work.kind === 'lunette' ? (((gunAt - 1) % 2 === 0 ? -1 : 1) * Math.PI) / 6 : 0) : null;
+        const gunYaw = work && (p.kind === 'gun' || p.kind === 'crew') ? faceOf(work, gunAt - 1)?.yaw ?? work.yaw : null;
         this.crowd.set(p.row, { x, z, yaw: gunYaw ?? yaw, odometer: odometer + p.seed * 0.37, alive: at.stale ? 0.85 : 1, ...pose });
         /* the smoke of this part's volleys and shots that are still in the air */
         if (!near || pose.volley === undefined || !(pose.gait === 'fire')) continue;
