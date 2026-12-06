@@ -1,0 +1,215 @@
+{
+ "lessons": [
+  {
+   "id": "borodino-ground",
+   "kind": "ground",
+   "title": "Что видно с земли",
+   "battleId": "borodino",
+   "minute": "10:00",
+   "perspectives": [
+    {
+     "id": "soldier",
+     "label": "Пехотинец у флешей",
+     "featureId": "fleches",
+     "back": 140,
+     "eye": 1.6,
+     "placed": "в 140 м за северным люнетом флешей — место люнета по рис. 90 разбора 2023 г. (±80 м); точка, где стоит глаз, — наша",
+     "evidence": "reconstruction"
+    },
+    {
+     "id": "kutuzov",
+     "label": "Кутузов · Горки",
+     "who": "Кутузов",
+     "eye": 1.7,
+     "placed": "Верхняя Горкинская батарея — наблюдательный пункт в начале сражения (разбор 2023 г., с. 134; рис. 90, ±80 м); где Кутузов был позже — источники пакета не говорят",
+     "evidence": "mentioned"
+    },
+    {
+     "id": "napoleon",
+     "label": "Наполеон · Шевардино",
+     "who": "Наполеон",
+     "eye": 1.7,
+     "placed": "наблюдательный пункт у Шевардинского редута — по Лежёну в разборе Ж. Бенуа (napoleon.org)",
+     "evidence": "mentioned"
+    }
+   ],
+   "questions": {
+    "middle": "Найдите на плане место, которое рельеф скрывает от пехотинца у флешей. Что его закрывает: холм, овраг или лес?",
+    "senior": "Что Кутузов мог видеть с Горок в 10:00 и о чём он мог узнать только из донесения? Сравните с тем, что видел Наполеон у Шевардина."
+   },
+   "archive": [
+    "loc-shevardino-1911",
+    "loc-gorki-1911"
+   ]
+  },
+  {
+   "id": "moscow-volkonsky",
+   "kind": "route",
+   "title": "Москва глазами Д. М. Волконского",
+   "steps": [
+    {
+     "nodeId": "volkonsky-diary-moscow-26-aug",
+     "title": "Город пустеет",
+     "note": "Семья и соседи: из Москвы уезжают ещё в день Бородина."
+    },
+    {
+     "nodeId": "volkonsky-diary-fili-1-sept",
+     "title": "Фили: решение",
+     "note": "Он узнаёт о совете вечером, по рассказам — не видит его сам."
+    },
+    {
+     "nodeId": "volkonsky-diary-moscow-2-sept",
+     "title": "Город без полиции",
+     "note": "Кабаки и лавки разбиты: удар по торговле — ещё до большого пожара."
+    },
+    {
+     "fireId": "volkonsky-glow-4-sept",
+     "title": "Зарево из Кулакова",
+     "note": "Он видит огонь за десятки вёрст; где очаг — запись не говорит."
+    },
+    {
+     "fireId": "moscow-fire-tally",
+     "title": "Итог: что сгорело",
+     "note": "Оценка после пожара — не то же, что увиденное в один вечер."
+    }
+   ],
+   "questions": {
+    "middle": "Где стоял Волконский 4 (16) сентября и почему он мог видеть пожар, не будучи в Москве?",
+    "senior": "Что дневник говорит о конкретном вечере и что добавляет план, составленный уже после пожара?"
+   },
+   "map": {
+    "title": "Генеральный план столичного города Москвы с показанием сгоревших мест (1813)",
+    "copies": [
+     {
+      "holder": "музейный экземпляр (портал «Культура.РФ», раздел AR-музея)",
+      "url": "https://ar.culture.ru/en/subject/generalnyy-plan-stolichnogo-goroda-moskvy-s",
+      "note": "описание экземпляра; права на цифровую копию — по правилам музея"
+     },
+     {
+      "holder": "Российская государственная библиотека, [1814]",
+      "callNumber": "Ко 1/VII-72",
+      "url": "https://knpam.rusneb.ru/kp/item104353",
+      "note": "запись в каталоге книжных памятников НЭБ"
+     }
+    ],
+    "status": "Изображение плана в сборку ещё не получено: из этой среды сайты НЭБ и «Культуры.РФ» недоступны. Нужна копия высокого разрешения от владельца экземпляра — тогда легенда и кварталы откроются здесь же, без сети.",
+    "legendTasks": [
+     "Найдите условный знак сгоревших мест и сохранившихся домов.",
+     "Найдите Кремль и Китай-город: что уцелело рядом с ними?",
+     "Найдите выезд на Рязанскую дорогу: в какую сторону от города стоял Волконский 4 (16) сентября?"
+    ]
+   }
+  }
+ ],
+ "fires": [
+  {
+   "id": "volkonsky-glow-4-sept",
+   "kind": "observation",
+   "place": {
+    "name": "Москва — очаг в записи не назван",
+    "coord": {
+     "lat": 55.7558,
+     "lng": 37.6173
+    }
+   },
+   "localisation": "city",
+   "when": {
+    "calendar": "julian",
+    "start": "1812-09-04",
+    "label": "4 сентября 1812 г. (ст. ст.): днём и «паче… ночью»"
+   },
+   "date": {
+    "start": "1812-09-16",
+    "precision": "day"
+   },
+   "observed": "«пылающие колонны огненные даже видны от нас»; зарево «ежечасно перед нашими глазами, а паче страшно видеть ночью»",
+   "evidence": "mentioned",
+   "provenance": {
+    "sourceId": "dnevniki-1990-volkonsky",
+    "citationDetail": "запись 4 сентября, с. 144",
+    "certainty": "S"
+   },
+   "observer": {
+    "name": "Д. М. Волконский, с Главной квартирой",
+    "coord": {
+     "lat": 55.53,
+     "lng": 38.06
+    },
+    "placed": "деревня Кулаково на Рязанской дороге — по записи дневника; точка деревни — по справочнику пакета"
+   }
+  },
+  {
+   "id": "moscow-fire-tally",
+   "kind": "damage-tally",
+   "place": {
+    "name": "Москва",
+    "coord": {
+     "lat": 55.7558,
+     "lng": 37.6173
+    }
+   },
+   "localisation": "city",
+   "when": {
+    "calendar": "julian",
+    "start": "1812-09-02",
+    "end": "1812-09-08",
+    "label": "со 2 по 8 сентября 1812 г. (ст. ст.)"
+   },
+   "date": {
+    "start": "1812-09-14",
+    "precision": "day",
+    "end": "1812-09-20"
+   },
+   "observed": "пожары с вечера 2 (14) по 8 (20) сентября уничтожили больше двух третей строений (итоговая оценка, не наблюдение)",
+   "evidence": "mentioned",
+   "provenance": {
+    "sourceId": "bre-1812",
+    "citationDetail": "статья «Отечественная война 1812»",
+    "certainty": "S"
+   },
+   "note": "Поквартальный учёт — на послепожарном плане 1813 г.; его изображение в сборку ещё не получено."
+  }
+ ],
+ "archive": [
+  {
+   "id": "loc-shevardino-1911",
+   "title": "Шевардинский редут. Бородино",
+   "titleOriginal": "Shevardinskīĭ redut. Borodino",
+   "creator": "С. М. Прокудин-Горский",
+   "date": "1911",
+   "shot": "Снято в 1911 г., через 99 лет после сражения: вид места, а не боя.",
+   "institution": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+   "callNumber": "LC-P87- 3021",
+   "itemUrl": "https://www.loc.gov/item/2018679980/",
+   "rights": "No known restrictions on publication.",
+   "rightsUrl": "https://hdl.loc.gov/loc.pnp/res.237.prok",
+   "file": "archive/loc-ppem-02237.jpg",
+   "provenance": {
+    "sourceId": "loc-cp873021-shevardino",
+    "citationDetail": "карточка предмета: LC-P87- 3021",
+    "certainty": "V"
+   },
+   "featureId": "shevardino-redoubt"
+  },
+  {
+   "id": "loc-gorki-1911",
+   "title": "Осень. Этюд у деревни Горки. Бородино",
+   "titleOriginal": "Osenʹ. Ėti︠u︡d u der. Gorki. Borodino",
+   "creator": "С. М. Прокудин-Горский",
+   "date": "1911",
+   "shot": "Снято в 1911 г.: стога и поле у Горок, где в 1812 г. стояла ставка Кутузова; вид места век спустя.",
+   "institution": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+   "callNumber": "LC-P87- 3020",
+   "itemUrl": "https://www.loc.gov/pictures/item/2018679979/",
+   "rights": "No known restrictions on publication.",
+   "rightsUrl": "https://hdl.loc.gov/loc.pnp/res.237.prok",
+   "file": "archive/loc-ppem-01456.jpg",
+   "provenance": {
+    "sourceId": "loc-cp873020-gorki",
+    "citationDetail": "карточка предмета: LC-P87- 3020",
+    "certainty": "V"
+   },
+   "place": "Горки"
+  }
+ ]
+}

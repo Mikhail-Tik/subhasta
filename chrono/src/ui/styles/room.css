@@ -159,3 +159,18 @@
 .cg-r-book{font-family:var(--serif);font-size:max(1.12rem,15px)}
 .cg-r-take{font-family:var(--serif);font-size:max(1.08rem,15px);border-left:1px solid var(--gold);padding-left:.9rem}
 .cg-r-cta-link{font:500 max(.66rem,10px)/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+
+/* 2.3 — the lessons shelf */
+.cg-r-lesson .cg-r-acts{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.cg-r-lq{border-left:1px solid var(--gold);padding:.2rem 0 .2rem .8rem;margin:.6rem 0}
+.cg-r-lq p{margin:.25rem 0;font:500 1rem/1.35 var(--serif)}
+.cg-r-steps{margin:.8rem 0;padding-left:1.2rem;display:grid;gap:.9rem}
+.cg-r-steps li{display:grid;gap:.25rem}
+.cg-r-steps q{font-style:italic}
+.cg-r-note{margin:.2rem 0 0;color:var(--gold);font-size:.86rem}
+.cg-r-map{margin-top:1rem;padding:.8rem 1rem;border:1px solid var(--hair)}
+.cg-r-map h3{margin:0 0 .5rem;font:500 1.05rem/1.25 var(--serif)}
+.cg-r-sheet{margin:1rem 0 0;display:grid;gap:.4rem}
+.cg-r-sheet img{width:100%;height:auto;border:1px solid var(--hair)}
+.cg-r-sheet figcaption{display:grid;gap:.2rem}
+.cg-r-lesson .cg-r-acts{gap:.45rem 1.3rem}

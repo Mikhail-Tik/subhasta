@@ -18,7 +18,7 @@ import type {
 } from '../types/chronoglobe';
 import { uniformSvg, weaponSvg } from './drawings';
 
-type IndexKind = 'home' | 'people' | 'forces' | 'weapons' | 'uniforms' | 'docs' | 'battles' | 'chronicle' | 'sources' | 'textbook' | 'articles' | 'archive';
+type IndexKind = 'home' | 'people' | 'forces' | 'weapons' | 'uniforms' | 'docs' | 'battles' | 'chronicle' | 'sources' | 'textbook' | 'articles' | 'archive' | 'lessons';
 export type Route =
   | { kind: 'day'; region?: string; lens?: Lens | 'all' } | { kind: 'doc'; id: string } | { kind: 'person'; id: string } | { kind: 'unit'; id: string }
   | { kind: 'weapon'; id: string; with?: string } | { kind: 'uniform'; id: string; with?: string } | { kind: 'battle'; id: string }
@@ -37,6 +37,10 @@ export interface RoomActions {
   route(points: { lat: number; lng: number }[] | null): void;
   /** Down onto a battlefield at an hour. */
   battle(id: string, time?: string): void;
+  /** 2.3 — a lesson on the ground: the battle, the hour, whose eyes */
+  ground?(battleId: string, time: string, eyes: string): void;
+  /** where the page's archive copies are */
+  textures?: string;
 }
 
 const LENSES: readonly Lens[] = ['geopolitics', 'literature', 'arts', 'everyday'];
@@ -75,11 +79,11 @@ const PART_NAME: Record<UniformPartName, string> = {
 };
 /* five shelves, one row: what is happening now, the school's textbook and programme, the scholars, the archive, the atlas of everything */
 const SECTIONS: [IndexKind | 'day', string][] = [
-  ['day', 'Сейчас'], ['textbook', 'Учебник'], ['articles', 'Статьи'], ['archive', 'Архив'], ['home', 'Атлас'],
+  ['day', 'Сейчас'], ['lessons', 'Уроки'], ['textbook', 'Учебник'], ['articles', 'Статьи'], ['archive', 'Архив'], ['home', 'Атлас'],
 ];
 const SHELF_NAME: Partial<Record<IndexKind, string>> = {
   home: 'Атлас', people: 'Люди', forces: 'Войска', weapons: 'Оружие', uniforms: 'Мундиры', battles: 'Сражения', chronicle: 'Хроника',
-  docs: 'Документы', sources: 'Источники', textbook: 'Учебник', articles: 'Статьи', archive: 'Архив',
+  docs: 'Документы', sources: 'Источники', textbook: 'Учебник', articles: 'Статьи', archive: 'Архив', lessons: 'Уроки',
 };
 const MAX_TABS = 6;
 const TABS_KEY = 'cg-room-tabs';
@@ -95,6 +99,7 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text?: stri
 export function sentences(...parts: string[]): string {
   return parts.map((p) => p.trim()).filter(Boolean).map((p) => p.charAt(0).toUpperCase() + p.slice(1)).map((p) => (/[.!?…]$/.test(p) ? p : `${p}.`)).join(' ');
 }
+const LOC_NAME: Record<string, string> = { point: 'точка', quarter: 'квартал', district: 'часть города', city: 'город целиком', unknown: 'неизвестно' };
 const thousands = (n: number): string => n.toLocaleString('ru-RU').replace(/ /g, ' ');
 
 /* a page's address: one letter and the id, the only kind of fragment an artifact keeps */
@@ -911,6 +916,7 @@ export class Room {
         });
         return;
       }
+      case 'lessons': { this.pageLessons(); return; }
       case 'archive': {
         this.head('Архив', 'Документы, свидетели, карты, образы', 'Подлинные тексты эпохи — с изданием и страницей; карты и планы, по которым поставлено поле; полотна и гравюры с музейным титром.');
         const kinds: [EvidenceKind, string][] = [['official', 'Документы эпохи: приказы, донесения, манифесты'], ['witness', 'Свидетели: письма, дневники, воспоминания'], ['reflection', 'Отклики: стихи, проза, гравюры']];
@@ -1060,6 +1066,75 @@ export class Room {
     }
   }
   /** A book, an article or a museum's record, as one line of a shelf: who, what, how often the screen leans on it, and the way to it. */
+  /* ───────── 2.3: lessons ───────── */
+  private pageLessons(): void {
+    const pkg = this.ix.pkg, sheets = pkg.archive ?? [], fires = pkg.fires ?? [];
+    this.head('Уроки', 'Урок за три минуты', 'Вид с земли → другой взгляд в тот же час → оригинал → вывод учеников. Каждая строка — с изданием и страницей.');
+    for (const l of pkg.lessons ?? []) {
+      const s = this.section(l.title, 'cg-r-lesson');
+      const q = el('div', 'cg-r-lq');
+      q.append(el('p', '', `Средняя школа: ${l.questions.middle}`), el('p', '', `Старшие классы: ${l.questions.senior}`));
+      if (l.kind === 'ground' && l.battleId) {
+        const time = l.minute ?? '10:00';
+        s.append(el('p', 'cg-r-sub', `Бородино, ${time}: встаньте на землю и смените взгляд — час останется тем же.`));
+        const row = el('div', 'cg-r-acts');
+        for (const p of l.perspectives ?? []) row.append(this.action(p.label, () => this.act.ground?.(l.battleId!, time, p.id)));
+        s.append(row, q);
+      } else {
+        s.append(q);
+        const pts: { lat: number; lng: number }[] = [];
+        const ol = el('ol', 'cg-r-steps');
+        for (const st of l.steps ?? []) {
+          const li = el('li');
+          const node = st.nodeId ? pkg.synchrony.find((n) => n.id === st.nodeId) : undefined;
+          const f = st.fireId ? fires.find((x) => x.id === st.fireId) : undefined;
+          if (node) {
+            li.append(el('span', 'cg-r-meta', `${this.dateText(node.date)} · ${node.place?.name ?? ''}`), el('b', 'cg-r-hl', st.title));
+            if (node.excerpt) li.append(el('q', 'cg-r-lede', node.excerpt.text));
+            const src = this.ix.provenance(node.provenance);
+            li.append(el('span', 'cg-r-by', `${node.excerpt?.speaker ?? ''} · ${src.title}, ${src.citation_detail} · ${src.certainty}`));
+            if (node.place?.coord) pts.push(node.place.coord);
+            const go = this.link('Открыть запись', { kind: 'doc', id: node.id }); li.append(go);
+          } else if (f) {
+            li.append(el('span', 'cg-r-meta', `${f.when.label} · ${f.kind === 'observation' ? 'наблюдение огня' : 'итоговый учёт'} · локализация: ${LOC_NAME[f.localisation]}`), el('b', 'cg-r-hl', st.title));
+            li.append(el('q', 'cg-r-lede', f.observed));
+            if (f.observer) { li.append(el('span', 'cg-r-by', `Откуда видел: ${f.observer.name}; ${f.observer.placed}`)); pts.push(f.observer.coord); }
+            if (f.note) li.append(el('span', 'cg-r-by', f.note));
+            const src = this.ix.provenance(f.provenance);
+            li.append(el('span', 'cg-r-by', `${src.author_or_institution ? `${src.author_or_institution}. ` : ''}${src.title}, ${src.citation_detail} · ${src.certainty}`));
+          }
+          if (st.note) li.append(el('p', 'cg-r-note', st.note));
+          ol.append(li);
+        }
+        if (pts.length > 1) s.append(this.action('Показать путь на глобусе', () => this.act.route(pts)));
+        s.append(ol);
+        if (l.map) {
+          const m = el('div', 'cg-r-map');
+          m.append(el('h3', '', `Оригинал: ${l.map.title}`));
+          for (const c of l.map.copies) {
+            const a = el('a', 'cg-a', `${c.holder}${c.callNumber ? `, шифр ${c.callNumber}` : ''}`) as HTMLAnchorElement;
+            a.href = c.url; a.target = '_blank'; a.rel = 'noopener';
+            const p = el('p', ''); p.append(a, el('span', 'cg-r-by', ` — ${c.note}`)); m.append(p);
+          }
+          if (l.map.status) m.append(el('p', 'cg-r-note', l.map.status));
+          const tasks = el('ol', ''); for (const t of l.map.legendTasks) tasks.append(el('li', '', t));
+          m.append(el('p', 'cg-r-meta', 'Чтение легенды'), tasks);
+          s.append(m);
+        }
+      }
+      for (const id of l.archive ?? []) {
+        const a = sheets.find((x) => x.id === id);
+        if (!a) continue;
+        const fig = el('figure', 'cg-r-sheet');
+        const img = el('img') as HTMLImageElement; img.src = `${this.act.textures ?? 'tex/'}${a.file}`; img.alt = `${a.title}, ${a.date}`; img.loading = 'lazy';
+        const cap = el('figcaption');
+        const card = el('a', 'cg-a', 'Карточка предмета') as HTMLAnchorElement; card.href = a.itemUrl; card.target = '_blank'; card.rel = 'noopener';
+        cap.append(el('b', '', a.title), el('span', 'cg-r-meta', a.shot), el('span', 'cg-r-by', `${a.creator}, ${a.date} · ${a.institution} · ${a.callNumber} · ${a.rights}`), card);
+        fig.append(img, cap); s.append(fig);
+      }
+    }
+  }
+
   private sourceRow(x: (typeof this.ix.pkg.sources)[number], refs: number): HTMLElement {
     const p = el('p', 'cg-card-src cg-r-srcrow');
     p.append(el('b', '', x.authorOrInstitution), document.createTextNode(` ${sentences(x.title)}${refs ? ` Ссылок на экране: ${refs}.` : ''}`));
@@ -1088,7 +1163,7 @@ function sectionOf(r: Route): IndexKind | 'day' | null {
   switch (r.kind) {
     case 'person': case 'unit': case 'weapon': case 'uniform': case 'battle': case 'event': return 'home';
     case 'doc': return 'archive'; case 'exam': return 'textbook'; case 'day': return 'day';
-    case 'index': return r.what === 'docs' ? 'archive' : r.what === 'sources' ? 'articles' : r.what === 'textbook' || r.what === 'articles' || r.what === 'archive' ? r.what : 'home';
+    case 'index': return r.what === 'docs' ? 'archive' : r.what === 'sources' ? 'articles' : r.what === 'textbook' || r.what === 'articles' || r.what === 'archive' || r.what === 'lessons' ? r.what : 'home';
   }
 }
 const FAMILY: Record<EquipmentItem['kind'], string> = {

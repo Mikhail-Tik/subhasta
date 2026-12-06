@@ -65,6 +65,16 @@ function start(): void {
   const key = ix.pkg.factions.filter((f) => onFields.has(f.id)).map((f) => ({ name: f.label, colour: `#${PALETTE[f.color].toString(16).padStart(6, '0')}` }));
   /* the ground at 1:1: the same panel and hours, the globe waits while it draws */
   let ground: FieldView | null = null;
+  /* 2.3 — the permanent link to a moment and its eyes on the ground: #ground-<battle>-<HHMM>-<eyes> (letters, digits and hyphens
+     only, so it survives an artifact's link as well as the site's) */
+  let eyes = '';
+  const groundLink = (): void => {
+    const b = stage.battle;
+    if (!ground || !b) return;
+    const t = ((Math.floor(fieldBar.value) % 1440) + 1440) % 1440;
+    const h = `#ground-${b.id}-${String(Math.floor(t / 60)).padStart(2, '0')}${String(t % 60).padStart(2, '0')}${eyes ? `-${eyes}` : ''}`;
+    if (location.hash !== h) { try { history.replaceState(null, '', h); } catch { /* a frame that refuses: the link stays as it was */ } }
+  };
   const openGround = (): void => {
     const b = stage.battle, m = b ? grounds.find((g) => g.battleId === b.id) : undefined;
     if (!b || !m || ground) return;
@@ -73,6 +83,8 @@ function start(): void {
       onMinute: (mm) => fieldBar.setMinutes(mm), audio: window.__CHRONO_AUDIO ?? 'audio/',
       lesson: (on) => setLesson(on),
       phase: (dir) => stepPhase(dir),
+      perspective: eyes || undefined,
+      onPerspective: (id) => { eyes = id; groundLink(); },
       inset: () => {
         if (!fieldBar.open) return { left: 0, bottom: 0 };
         const r = fieldBar.element.getBoundingClientRect();
@@ -94,7 +106,7 @@ function start(): void {
     dirty = true;
   };
   const fieldBar = new FieldBar(shell.element, ix.dual, key, {
-    minutes: (m) => { stage.battleMinutes = m; ground?.setMinutes(m); dirty = true; },
+    minutes: (m) => { stage.battleMinutes = m; ground?.setMinutes(m); groundLink(); dirty = true; },
     leave: () => leaveField(),
     details: (id) => room?.go({ kind: 'battle', id }),
     touched,
@@ -147,6 +159,14 @@ function start(): void {
     follow: (t) => { if (stage.battle) leaveField(); stage.follow(t); altimeter.set(stage.currentLevel, stage.following); if (narrow.matches) room?.toggle(false); dirty = true; },
     route: (pts) => { stage.setRoute(pts); dirty = true; },
     battle: (id, time) => enterField(id, time),
+    /* 2.3 — a lesson on the ground: the battle at its hour, through the chosen eyes (the room closes, the ground opens) */
+    ground: (id, time, who) => {
+      closeGround(); room?.toggle(false);
+      enterField(id);
+      fieldBar.setMinutes(Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5)));
+      eyes = who; openGround();
+    },
+    textures: window.__CHRONO_TEX ?? 'tex/',
   });
   shell.sourcesButton.addEventListener('click', () => room?.toggle(true, shell.sourcesButton, { kind: 'index', what: 'textbook' }));
   /* the lesson: one switch for the film and the ground (H, the button, Esc to leave) */
@@ -221,9 +241,15 @@ function start(): void {
     shell.ready();
     if (deep) room?.go(deep);
     /* `#ground` (or `#ground-<battle>`): straight onto a measured battlefield */
-    const wantGround = /^#ground(?:-([\w-]+))?$/.exec(location.hash);
+    const wantGround = /^#ground(?:-([a-z][a-z0-9]*))?(?:-(\d{4}))?(?:-([a-z]+))?$/.exec(location.hash);
     const g = wantGround ? grounds.find((x) => !wantGround[1] || x.battleId === wantGround[1]) : undefined;
-    if (g) { enterField(g.battleId); openGround(); }
+    if (g) {
+      enterField(g.battleId);
+      const hm = wantGround![2];
+      if (hm) fieldBar.setMinutes(Number(hm.slice(0, 2)) * 60 + Number(hm.slice(2)));
+      eyes = wantGround![3] ?? '';
+      openGround();
+    }
     dirty = true;
   }).catch((e: unknown) => {
     console.error(e);

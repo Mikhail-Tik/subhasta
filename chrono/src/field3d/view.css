@@ -147,3 +147,56 @@
 .cg-lesson .cg-g-l-verse b::after{content:none}
 .cg-lesson .cg-g-l-verse span{font-style:italic;display:block}
 @media (max-width:760px){.cg-g-verse{left:var(--side);right:var(--side);max-width:none;bottom:auto;top:calc(var(--top) + 3rem)}.cg-g-verse .cg-g-verse-why{display:none}}
+
+/* 2.3 — the lesson on the ground: a museum panel at the left, under the battle's hours; readable from a projector */
+.cg-gls{position:absolute;right:var(--side);top:clamp(5rem,10vh,7.5rem);z-index:5;width:min(28rem,34vw);max-height:calc(100% - clamp(5rem,10vh,7.5rem) - var(--bottom));overflow-y:auto;overscroll-behavior:contain;
+  padding:1rem 1.15rem 1.1rem;background:rgba(9,12,18,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--hair);
+  font:400 max(.92rem,14px)/1.42 var(--sans);color:var(--parchment)}
+.cg-gls h3{margin:.15rem 0 .6rem;font:500 max(1.35rem,20px)/1.1 var(--serif)}
+.cg-gls h4{margin:.85rem 0 .3rem;font:500 .66rem/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.cg-gls h5{margin:0 0 .35rem;font:600 .8rem/1.2 var(--sans)}
+.cg-gls-kick{margin:0;font:500 .64rem/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(242,236,225,.7)}
+.cg-gls button,.cg-gls a{appearance:none;font:500 .82rem/1.2 var(--sans);color:var(--parchment);background:transparent;border:1px solid var(--hair);padding:.42rem .62rem;cursor:pointer;text-decoration:none}
+.cg-gls button:hover,.cg-gls a:hover{border-color:var(--gold);color:var(--gold)}
+.cg-gls button:focus-visible,.cg-gls a:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+.cg-gls .cg-gls-on{border-color:var(--gold);color:var(--gold);background:rgba(212,175,55,.08)}
+.cg-gls-eyes{display:flex;flex-wrap:wrap;gap:.35rem}
+.cg-gls-placed,.cg-gls-note{margin:.45rem 0 0;font-size:.76rem;line-height:1.35;color:rgba(242,236,225,.66)}
+.cg-gls-list ul{list-style:none;margin:0;padding:0;display:grid;gap:.2rem}
+.cg-gls-list li{display:flex;justify-content:space-between;gap:.8rem;border-bottom:1px solid rgba(255,255,255,.07);padding:.18rem 0}
+.cg-gls-list li b{font-weight:600}
+.cg-gls-list li span{color:rgba(242,236,225,.72);text-align:right;font-variant-numeric:tabular-nums}
+.cg-gls-empty{margin:0;color:rgba(242,236,225,.6);font-size:.8rem}
+.cg-gls-sheet{margin:1rem 0 0;display:grid;gap:.5rem}
+.cg-gls-sheet img{width:100%;height:auto;display:block;border:1px solid var(--hair)}
+.cg-gls-sheet figcaption{display:grid;gap:.25rem}
+.cg-gls-sheet figcaption b{font:500 1rem/1.2 var(--serif)}
+.cg-gls-date{color:var(--gold);font-size:.8rem}
+.cg-gls-sheet small{font-size:.7rem;color:rgba(242,236,225,.6)}
+.cg-gls-act,.cg-gls-keep{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.cg-gls-keep input,.cg-gls textarea{flex:1 1 12rem;min-width:0;font:inherit;font-size:.84rem;color:var(--parchment);background:rgba(255,255,255,.04);border:1px solid var(--hair);padding:.4rem .5rem}
+.cg-gls textarea{width:100%;box-sizing:border-box;resize:vertical;margin-top:.4rem}
+.cg-gls-game{margin-top:1rem;padding-top:.6rem;border-top:1px solid var(--hair)}
+.cg-gls-qhead{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.cg-gls-qhead h4{margin:0 auto 0 0}
+.cg-gls-q{margin:.5rem 0;font:500 max(1.05rem,16px)/1.3 var(--serif)}
+.cg-gls-teams{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.cg-gls-team{min-width:0}
+.cg-gls-chips{display:flex;flex-wrap:wrap;gap:.25rem}
+.cg-gls-chips button{font-size:.72rem;padding:.3rem .45rem;text-align:left}
+.cg-gls-reveal{margin-top:.6rem}
+.cg-gls-answer{margin-top:.5rem;padding:.55rem .7rem;border-left:1px solid var(--gold);background:rgba(212,175,55,.06)}
+.cg-gls-answer p{margin:.2rem 0}
+.cg-gls-coll{margin-top:1rem}
+.cg-gls-coll ul{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.5rem}
+.cg-gls-coll li{display:grid;gap:.15rem;padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.cg-gls-coll small{color:rgba(242,236,225,.6);font-size:.7rem}
+.cg-gls-rm{justify-self:start;font-size:.7rem!important;padding:.2rem .4rem!important}
+.cg-lesson .cg-gls{display:none}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  .cg-gls{left:0;right:0;width:auto;top:calc(var(--top) + 2.6rem);bottom:auto;max-height:30vh;border-left:0;border-right:0}
+  .cg-gls-teams{grid-template-columns:1fr}
+}
+.cg-chip.cg-chip-gl{top:auto;bottom:var(--bottom)}
+/* with a lesson on the ground the stanza moves left, beside the hours, out of the lesson's way */
+.cg-g-has-lesson .cg-g-verse{right:auto;left:calc(var(--side) + min(25rem,33vw) + 1.5rem)}
