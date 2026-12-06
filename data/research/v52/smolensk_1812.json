@@ -1,0 +1,3294 @@
+{
+ "asof": "2026-12-06",
+ "what": "Смоленское сражение 4–6 (16–18) августа 1812 г.: части по часам, ставки, фазы, силы и потери, крепость и её стена — для поля 1:1. Каждая запись — с изданием, страницей, отметкой V/S/U и меткой достоверности.",
+ "rules": "Места частей читаются с планов Вороновского (1912), составленных по тексту; часть на плане не подписана — её называет текст (страница в записи). Пиксели — плана 5 августа (план 4 августа переведён в его кадр сдвигом). Широта и долгота — через привязку `tie`; пока она предварительная (±1 км), уточнится по рельефу.",
+ "editions": {
+  "bogdanovich-1859-1": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "М. И. Богданович",
+   "title": "История Отечественной войны 1812 года, по достоверным источникам. Т. 1. СПб., 1859",
+   "read_url": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo66"
+  },
+  "buturlin-1837-1": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Д. П. Бутурлин",
+   "title": "История нашествия императора Наполеона на Россию в 1812 году. Ч. 1. СПб., 1837",
+   "read_url": "https://archive.org/details/IstorijanashestvijaimperatoraNapoleonana71"
+  },
+  "voronovsky-1912": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "В. М. Вороновский",
+   "title": "Отечественная война 1812 г. в пределах Смоленской губернии. СПб., 1912",
+   "read_url": "https://archive.org/details/otechestvennajavojna1812gvpredelahsmole96"
+  },
+  "orlovsky-1902": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "И. И. Орловский",
+   "title": "Смоленск и его стены: краткая история Смоленска и его крепости (к 300-летнему юбилею городской стены). Смоленск, 1902",
+   "read_url": "https://archive.org/details/orlovskijiismolenskiegostenykratkajai44"
+  },
+  "grachev-1911": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Опись 1844 г.; изд. В. И. Грачёв",
+   "title": "Опись Смоленской древней крепостной стены с башнями, означенными на генеральном плане под литерами A–Y. Смоленск, [1911]",
+   "read_url": "https://archive.org/details/grachevviopissmolenskojdrevnejkrepost78"
+  },
+  "psz-plan-1779": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Полное собрание законов Российской империи (Собрание первое). Книга чертежей и рисунков. Планы городов; экземпляр Библиотеки Конгресса",
+   "title": "План губернскому городу Смоленску, конфирмован 16 ноября 1779 г. (литография изд. 1839 г.; LOC 2018759698)",
+   "read_url": "https://www.loc.gov/item/2018759698/"
+  }
+ },
+ "plans": {
+  "voronovsky-5aug": {
+   "title": "План сражения при Смоленске 5 августа",
+   "in": "Вороновский 1912, с. 125 (картогр. заведение, СПб.)",
+   "edition": "voronovsky-1912",
+   "scan": {
+    "item": "otechestvennajavojna1812gvpredelahsmole96",
+    "leaf": 168,
+    "file": "otechestvennajavojna1812gvpredelahsmole96_0168.jp2",
+    "sha256": "75dc3c6308a8f66c5b4b0b83dd6c3057f8f92fff36d3b74b073225168d4d6dc7",
+    "size": [
+     2154,
+     3188
+    ]
+   },
+   "scale_m_per_px": 4.39,
+   "scale_note": "линейный масштаб плана: 1000 саженей (2133,6 м) = 486 пикселей скана",
+   "north": "вверх — стрелы на плане нет; Днепр и дороги лежат как на картах того времени; до привязки к рельефу это допущение",
+   "legend": "синие — русские войска, красные — французские; части на плане не подписаны, их называет текст книги",
+   "frame_px": [
+    176,
+    706,
+    1996,
+    2614
+   ]
+  },
+  "voronovsky-4aug": {
+   "title": "План сражения при Смоленске 4 августа",
+   "in": "Вороновский 1912, вклейка между с. 110 и 111",
+   "edition": "voronovsky-1912",
+   "scan": {
+    "item": "otechestvennajavojna1812gvpredelahsmole96",
+    "leaf": 148,
+    "file": "otechestvennajavojna1812gvpredelahsmole96_0148.jp2",
+    "sha256": "952ce6e25e6b690bfd8b128a8f2922c7310604a0fa2844d9caeb36f52fc186a9",
+    "size": [
+     2154,
+     3188
+    ]
+   },
+   "same_base_as": "voronovsky-5aug",
+   "to_base_px": [
+    34,
+    30
+   ],
+   "note": "та же гравировка основы, что на плане 5 августа: сдвиг скана (+34, +30) пикселей по четырём участкам (корреляция 0,91–0,95)"
+  },
+  "psz-1779": {
+   "title": "План губернскому городу Смоленску (1779)",
+   "edition": "psz-plan-1779",
+   "scan": {
+    "url": "https://tile.loc.gov/storage-services/public/gdc/2018759698/0321.jp2",
+    "size": [
+     3785,
+     2930
+    ],
+    "sha256": "a3367c0e49be0761c590c2aea840152bc6777046a4bf9b54c43dddce334133b7"
+   },
+   "north": "вниз (юг сверху: Днепр под крепостью, Петербургское предместье внизу листа)",
+   "scale": "в 1 английском дюйме 250 саженей; линейный масштаб 0–500 саженей",
+   "shows": "стена крепости с башнями и воротами (A), цитадель — Королевский бастион (B), кронверк на правом берегу (C), мост, монастыри и соборы по легенде",
+   "use": "трасса стены и места башен до 1812 г. — читается после привязки к рельефу (план не привязан)"
+  },
+  "psz-1817": {
+   "title": "План губернскому городу Смоленску (1817)",
+   "edition": null,
+   "scan": {
+    "url": "https://tile.loc.gov/storage-services/public/gdc/2018759697/0320.jp2",
+    "size": [
+     3785,
+     2930
+    ],
+    "sha256": "63c341911939c099cf3130465aca26186e8f7674463cc68424598325fb6fac5f"
+   },
+   "item": "https://www.loc.gov/item/2018759697/",
+   "note": "конфирмован 4 января 1817 г.: город после пожара 1812 г.; для сверки утрат"
+  }
+ },
+ "tie": {
+  "plan": "voronovsky-5aug",
+  "kind": "provisional",
+  "anchor_px": [
+   975,
+   2000
+  ],
+  "anchor_ll": [
+   54.7818,
+   32.0401
+  ],
+  "scale_m_per_px": 4.39,
+  "turn_deg": 0.0,
+  "error_km": 1,
+  "how": "середина крепости на плане — справочная точка города в пакете (не из газетира); масштаб и север — плана",
+  "placed": "по плану Вороновского 1912 г.; привязка к местности — по справочной точке города, погрешность до ~1 км (уточнится по рельефу Copernicus)",
+  "next": "по рельефу тайла N54 E032: вершины и бровки плана (штрихи) ↔ вершины рельефа, русло Днепра ↔ самый низкий путь (tools/terrain_smolensk.py), как план Неелова для Бородина"
+ },
+ "battle": {
+  "id": "smolensk",
+  "name": "Смоленское сражение",
+  "date_ns": "1812-08-16",
+  "date_os": "1812-08-04",
+  "date_end_ns": "1812-08-18",
+  "date_end_os": "1812-08-06",
+  "features": [
+   {
+    "id": "smolensk-wall",
+    "kind": "town",
+    "name": "Крепостная стена (1595–1602)",
+    "line_px": [
+     [
+      905,
+      1880
+     ],
+     [
+      1105,
+      1879
+     ],
+     [
+      1138,
+      1887
+     ],
+     [
+      1150,
+      1955
+     ],
+     [
+      1162,
+      2038
+     ],
+     [
+      1140,
+      2070
+     ],
+     [
+      1120,
+      2095
+     ],
+     [
+      1060,
+      2125
+     ],
+     [
+      950,
+      2158
+     ],
+     [
+      850,
+      2130
+     ],
+     [
+      830,
+      2105
+     ],
+     [
+      812,
+      2050
+     ],
+     [
+      805,
+      1920
+     ],
+     [
+      870,
+      1897
+     ],
+     [
+      905,
+      1880
+     ]
+    ],
+    "placed_extra": "очертание стены по плану 1912 г., ±10 пикселей (±45 м)",
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "orlovsky-1902",
+      "page": "16",
+      "flag": "S",
+      "quote": "стѣна сплошнымъ кольцомъ окружала Смоленскъ на протяженіи цѣлыхъ 6 верстъ"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "251",
+      "flag": "S",
+      "note": "стена «простирается слишкомъ на пять верстъ»; высота 25–40 футов, толщина 10–18 футов"
+     }
+    ],
+    "note": "вещественное свидетельство: стена стоит доныне — в 1902 г. сохранялись 19 башен, из них 16 годуновских (Орловский, с. 48)"
+   },
+   {
+    "id": "royal-bastion",
+    "kind": "redoubt",
+    "name": "Королевский бастион",
+    "px": [
+     782,
+     2078
+    ],
+    "line_px": [
+     [
+      812,
+      2046
+     ],
+     [
+      770,
+      2048
+     ],
+     [
+      748,
+      2078
+     ],
+     [
+      768,
+      2110
+     ],
+     [
+      812,
+      2108
+     ],
+     [
+      812,
+      2046
+     ]
+    ],
+    "placed_extra": "земляное пятиугольное укрепление 1611 г. (три бастиона в поле, два к городу)",
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "252",
+      "flag": "S",
+      "quote": "земляное пятиугольное укрѣпленіе небольшаго пространства (такъ называемый — Королевскій бастіонъ)"
+     },
+     {
+      "edition": "orlovsky-1902",
+      "page": "43",
+      "flag": "S",
+      "note": "№ 12–13: две башни разобраны поляками при устройстве бастиона"
+     }
+    ]
+   },
+   {
+    "id": "malakhov-gate",
+    "kind": "bridge",
+    "name": "Малаховские (Молоховские) ворота",
+    "px": [
+     950,
+     2158
+    ],
+    "placed_extra": "ворота (знак переезда: вида «ворота» в схеме нет) на соединении дорог из Красного, Мстиславля и Рославля; терраса ворот — пост Дохтурова 5 августа",
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "252",
+      "flag": "S",
+      "quote": "на соединеніи дорогъ, ведущихъ изъ Краснаго, Мстиславля и Рославля"
+     },
+     {
+      "edition": "orlovsky-1902",
+      "page": "45",
+      "flag": "S",
+      "note": "№ 20: «Укрѣплены были землянымъ бастіономъ съ мостомъ черезъ ровъ. Взорваны 1812 г.»"
+     }
+    ]
+   },
+   {
+    "id": "nikolsky-gate",
+    "kind": "bridge",
+    "name": "Никольские ворота",
+    "px": [
+     1128,
+     2062
+    ],
+    "evidence": "documented",
+    "placed_extra": "восточные ворота (знак переезда); сообщение с Никольским предместьем",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "252",
+      "flag": "S"
+     },
+     {
+      "edition": "orlovsky-1902",
+      "page": "46",
+      "flag": "S",
+      "note": "№ 25: Еленские или Никольские ворота"
+     }
+    ]
+   },
+   {
+    "id": "dnieper-gate",
+    "kind": "bridge",
+    "name": "Днепровские ворота",
+    "px": [
+     915,
+     1878
+    ],
+    "evidence": "documented",
+    "placed_extra": "ворота к реке (знак переезда), с часовней образа Смоленской Богоматери",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "253",
+      "flag": "S"
+     },
+     {
+      "edition": "orlovsky-1902",
+      "page": "41",
+      "flag": "S",
+      "note": "№ 1: Днепровская башня с проезжими воротами, 13 саж. в высоту"
+     }
+    ]
+   },
+   {
+    "id": "smolensk-bridge",
+    "kind": "bridge",
+    "name": "Мост на Днепре",
+    "px": [
+     916,
+     1838
+    ],
+    "line_px": [
+     [
+      915,
+      1818
+     ],
+     [
+      917,
+      1858
+     ]
+    ],
+    "evidence": "documented",
+    "placed_extra": "постоянный деревянный мост; 5 августа рядом ещё два понтонных (места на плане не показаны)",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "253",
+      "flag": "S",
+      "note": "кронверк «въ видѣ прикрытія деревяннаго моста»"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "260",
+      "flag": "S",
+      "note": "«кромѣ постояннаго моста, еще два понтонныхъ»"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "272",
+      "flag": "S",
+      "note": "в 4 часа утра 6 августа плавучие мосты разведены, постоянный зажжён"
+     }
+    ]
+   },
+   {
+    "id": "crownwork",
+    "kind": "redoubt",
+    "name": "Кронверк Петра I (правый берег)",
+    "px": [
+     950,
+     1770
+    ],
+    "evidence": "documented",
+    "placed_extra": "земляной кронверк, прикрытие моста; 6 августа его занимали егеря 17-й дивизии",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "253",
+      "flag": "S",
+      "quote": "по повелѣнію Петра Великаго, довольно правильный земляный кронверкъ"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "273",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "id": "krasninskoe-suburb",
+    "kind": "village",
+    "name": "Красненское предместье",
+    "px": [
+     700,
+     1862
+    ],
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "253",
+      "flag": "S"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "264",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "id": "mstislavl-suburb",
+    "kind": "village",
+    "name": "Мстиславльское предместье",
+    "px": [
+     795,
+     2185
+    ],
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "252",
+      "flag": "S"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "264",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "id": "roslavl-suburb",
+    "kind": "village",
+    "name": "Рославльское предместье",
+    "px": [
+     1010,
+     2300
+    ],
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "252",
+      "flag": "S"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "264",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "id": "nikolskoe-suburb",
+    "kind": "village",
+    "name": "Никольское предместье",
+    "px": [
+     1050,
+     2232
+    ],
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "252",
+      "flag": "S"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "264",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "id": "rachevka-suburb",
+    "kind": "village",
+    "name": "Рачевка",
+    "px": [
+     1245,
+     1800
+    ],
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "252",
+      "flag": "S"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "264",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "id": "petersburg-suburb",
+    "kind": "village",
+    "name": "Петербургское предместье",
+    "px": [
+     880,
+     1700
+    ],
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "251",
+      "flag": "S"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "273",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "id": "shein-ostrog",
+    "kind": "village",
+    "name": "Шеин-острог",
+    "px": [
+     1965,
+     1537
+    ],
+    "evidence": "mentioned",
+    "placed_extra": "деревня на дороге к Прудищеву, в 4 верстах от города; отсюда Наполеон около полудня 5 августа увидел отход 2-й армии",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "252",
+      "flag": "S"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "262",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "id": "chernushki",
+    "kind": "village",
+    "name": "Чернушки",
+    "px": [
+     567,
+     2079
+    ],
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "orlovsky-1902",
+      "page": "31",
+      "flag": "S",
+      "note": "Ней ставит батареи «возлѣ д. Чернушекъ»"
+     }
+    ]
+   },
+   {
+    "id": "dnieper-smolensk",
+    "kind": "river",
+    "name": "Днепр",
+    "evidence": "documented",
+    "line_px": [
+     [
+      176,
+      1700
+     ],
+     [
+      330,
+      1760
+     ],
+     [
+      480,
+      1795
+     ],
+     [
+      640,
+      1815
+     ],
+     [
+      800,
+      1830
+     ],
+     [
+      915,
+      1838
+     ],
+     [
+      1050,
+      1810
+     ],
+     [
+      1180,
+      1745
+     ],
+     [
+      1300,
+      1690
+     ],
+     [
+      1450,
+      1640
+     ],
+     [
+      1600,
+      1600
+     ],
+     [
+      1750,
+      1555
+     ],
+     [
+      1900,
+      1520
+     ],
+     [
+      1996,
+      1505
+     ]
+    ],
+    "placed_extra": "ось русла по плану 1912 г.",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "251",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "id": "krasny-road",
+    "kind": "road",
+    "name": "Дорога из Красного",
+    "evidence": "mentioned",
+    "line_px": [
+     [
+      176,
+      2345
+     ],
+     [
+      450,
+      2330
+     ],
+     [
+      700,
+      2290
+     ],
+     [
+      880,
+      2215
+     ],
+     [
+      950,
+      2158
+     ]
+    ],
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "252",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "id": "mstislavl-road",
+    "kind": "road",
+    "name": "Мстиславльская дорога",
+    "evidence": "mentioned",
+    "line_px": [
+     [
+      895,
+      2614
+     ],
+     [
+      895,
+      2400
+     ],
+     [
+      905,
+      2250
+     ],
+     [
+      950,
+      2158
+     ]
+    ],
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "252",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "id": "moscow-road",
+    "kind": "road",
+    "name": "Московская дорога (правый берег)",
+    "evidence": "mentioned",
+    "line_px": [
+     [
+      1000,
+      1720
+     ],
+     [
+      1250,
+      1640
+     ],
+     [
+      1500,
+      1560
+     ],
+     [
+      1750,
+      1500
+     ],
+     [
+      1996,
+      1450
+     ]
+    ],
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "256",
+      "flag": "S"
+     }
+    ]
+   }
+  ],
+  "units": [
+   {
+    "id": "smol-ru-26-krasninskoe",
+    "side": "ru",
+    "name": "26-я пехотная дивизия: Ладожский, Нижегородский, Орловский полки",
+    "level": "brigade",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-16",
+      "time": "08:00",
+      "px": [
+       730,
+       1984
+      ],
+      "plan": "voronovsky-4aug",
+      "state": "defending",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "253",
+        "flag": "S"
+       }
+      ]
+     }
+    ],
+    "commander": "И. Ф. Паскевич",
+    "unit_id": "ru-c7",
+    "note": "в Красненском предместье и в прикрытом пути правее Королевского бастиона; два орудия у входа в предместье"
+   },
+   {
+    "id": "smol-ru-26-bastion",
+    "side": "ru",
+    "name": "Полтавский, 5-й и 42-й егерские полки, 18 орудий",
+    "level": "brigade",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-16",
+      "time": "08:00",
+      "px": [
+       786,
+       2086
+      ],
+      "plan": "voronovsky-4aug",
+      "state": "defending",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "253",
+        "flag": "S"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "254",
+        "flag": "S"
+       }
+      ]
+     },
+     {
+      "date_ns": "1812-08-16",
+      "time": "17:30",
+      "px": [
+       786,
+       2086
+      ],
+      "plan": "voronovsky-4aug",
+      "state": "defending",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "255",
+        "flag": "S"
+       }
+      ],
+      "time_label": "к вечеру: атака Нея с 46-м линейным полком отбита батальоном Орловского полка"
+     }
+    ],
+    "commander": "И. Ф. Паскевич",
+    "unit_id": "ru-c7"
+   },
+   {
+    "id": "smol-ru-12-mstislavl",
+    "side": "ru",
+    "name": "12-я пехотная дивизия: Нарвский, Смоленский, Новоингерманландский, Алексопольский полки, 24 орудия",
+    "level": "division",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-16",
+      "time": "08:00",
+      "px": [
+       814,
+       2188
+      ],
+      "plan": "voronovsky-4aug",
+      "state": "defending",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "254",
+        "flag": "S"
+       }
+      ]
+     }
+    ],
+    "commander": "П. М. Колюбакин",
+    "unit_id": "ru-c7"
+   },
+   {
+    "id": "smol-ru-27-roslavl",
+    "side": "ru",
+    "name": "27-я дивизия: Одесский и Тарнопольский полки, 24 орудия",
+    "level": "brigade",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-16",
+      "time": "08:00",
+      "px": [
+       957,
+       2237
+      ],
+      "plan": "voronovsky-4aug",
+      "state": "defending",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "254",
+        "flag": "S"
+       }
+      ]
+     }
+    ],
+    "commander": "Д. П. Неверовский",
+    "unit_id": "ru-27div",
+    "note": "в Рославльском предместье и на кладбище впереди"
+   },
+   {
+    "id": "smol-ru-6jaeger",
+    "side": "ru",
+    "name": "6-й егерский полк, 4 орудия",
+    "level": "regiment",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-16",
+      "time": "08:00",
+      "px": [
+       1095,
+       2180
+      ],
+      "plan": "voronovsky-4aug",
+      "state": "defending",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "254",
+        "flag": "S"
+       }
+      ]
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "05:00",
+      "px": [
+       1112,
+       2151
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "259",
+        "flag": "S"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "260",
+        "flag": "S"
+       }
+      ],
+      "time_label": "остаётся в Смоленске на 5 августа"
+     }
+    ],
+    "unit_id": "ru-c7"
+   },
+   {
+    "id": "smol-ru-bridge",
+    "side": "ru",
+    "name": "Симбирский и 41-й егерский полки, 4 орудия",
+    "level": "brigade",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-16",
+      "time": "08:00",
+      "px": [
+       992,
+       1868
+      ],
+      "plan": "voronovsky-4aug",
+      "state": "defending",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "254",
+        "flag": "S"
+       }
+      ]
+     }
+    ],
+    "unit_id": "ru-27div",
+    "note": "у моста на Днепре"
+   },
+   {
+    "id": "smol-ru-cav-left",
+    "side": "ru",
+    "name": "Новороссийский драгунский и Литовский уланский полки, 4 казачьих полка",
+    "level": "brigade",
+    "arm": "cavalry",
+    "positions": [
+     {
+      "date_ns": "1812-08-16",
+      "time": "08:00",
+      "px": [
+       1256,
+       1770
+      ],
+      "plan": "voronovsky-4aug",
+      "state": "deployed",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "254",
+        "flag": "S"
+       }
+      ],
+      "note": "наблюдение на левом фланге, близ московской дороги"
+     }
+    ],
+    "commander": "В. А. Сысоев (казаки)",
+    "unit_id": "ru-cav-4"
+   },
+   {
+    "id": "smol-ru-2cuir",
+    "side": "ru",
+    "name": "2-я кирасирская дивизия",
+    "level": "division",
+    "arm": "cavalry",
+    "positions": [
+     {
+      "date_ns": "1812-08-16",
+      "time": "13:00",
+      "px": [
+       1373,
+       1631
+      ],
+      "plan": "voronovsky-4aug",
+      "state": "reserve",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "255",
+        "flag": "S"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "256",
+        "flag": "S"
+       }
+      ],
+      "time_label": "вскоре по полудни, на высотах за Петербургским предместьем"
+     }
+    ],
+    "unit_id": "ru-2-cuir2",
+    "note": "Раевский оставил кирасир на правом берегу"
+   },
+   {
+    "id": "smol-ru-2gren",
+    "side": "ru",
+    "name": "2-я гренадерская дивизия (четыре полка)",
+    "level": "division",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-16",
+      "time": "19:00",
+      "px": [
+       990,
+       1920
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "255",
+        "flag": "S"
+       }
+      ],
+      "time_label": "в семь часов пополудни",
+      "note": "в резерве в городе; место на плане не показано — середина крепости"
+     }
+    ],
+    "unit_id": "ru-c8"
+   },
+   {
+    "id": "smol-fr-ney",
+    "side": "fr",
+    "name": "3-й корпус",
+    "level": "corps",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-16",
+      "time": "08:00",
+      "px": [
+       328,
+       2050
+      ],
+      "plan": "voronovsky-4aug",
+      "state": "deployed",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "254",
+        "flag": "S"
+       },
+       {
+        "edition": "buturlin-1837-1",
+        "page": "212",
+        "flag": "S"
+       }
+      ],
+      "time_label": "в восемь часов утра, вне пушечного выстрела"
+     },
+     {
+      "date_ns": "1812-08-16",
+      "time": "09:00",
+      "px": [
+       630,
+       2324
+      ],
+      "plan": "voronovsky-4aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "254",
+        "flag": "S"
+       },
+       {
+        "edition": "orlovsky-1902",
+        "page": "31",
+        "flag": "S"
+       }
+      ],
+      "time_label": "против Красненского и Мстиславльского предместий"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "05:00",
+      "px": [
+       487,
+       1917
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "deployed",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "261",
+        "flag": "S"
+       },
+       {
+        "edition": "voronovsky-1912",
+        "page": "111",
+        "flag": "S"
+       }
+      ],
+      "time_label": "утро 5 августа: три дивизии против Красненского предместья, левым флангом к Днепру"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "15:00",
+      "px": [
+       538,
+       2092
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "264",
+        "flag": "S"
+       }
+      ],
+      "time_label": "овладевает Красненским предместьем; дивизия Маршана против Королевского бастиона"
+     }
+    ],
+    "commander": "М. Ней",
+    "note": "дивизии Разу, Ледрю и вюртембергская Маршана (Вороновский, с. 111)"
+   },
+   {
+    "id": "smol-fr-cav",
+    "side": "fr",
+    "name": "Резервная кавалерия Мюрата (конница Груши)",
+    "level": "corps",
+    "arm": "cavalry",
+    "positions": [
+     {
+      "date_ns": "1812-08-16",
+      "time": "09:00",
+      "px": [
+       1606,
+       2008
+      ],
+      "plan": "voronovsky-4aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "254",
+        "flag": "S"
+       }
+      ],
+      "time_label": "правее пехоты; теснит русскую конницу в Никольское предместье"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "05:00",
+      "px": [
+       1842,
+       2085
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "deployed",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "261",
+        "flag": "S"
+       }
+      ],
+      "time_label": "утро 5 августа: три кавалерийских корпуса на крайнем правом фланге"
+     }
+    ],
+    "commander": "И. Мюрат",
+    "unit_id": "ga-cav"
+   },
+   {
+    "id": "smol-fr-davout",
+    "side": "fr",
+    "name": "1-й корпус (пять дивизий)",
+    "level": "corps",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-16",
+      "time": "09:00",
+      "px": [
+       1020,
+       2472
+      ],
+      "plan": "voronovsky-4aug",
+      "state": "deployed",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "254",
+        "flag": "S"
+       }
+      ],
+      "time_label": "с девяти часов подходят войска Даву"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "05:00",
+      "px": [
+       868,
+       2352
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "deployed",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "261",
+        "flag": "S"
+       },
+       {
+        "edition": "voronovsky-1912",
+        "page": "111",
+        "flag": "S"
+       }
+      ],
+      "time_label": "в центре, против Мстиславльского и Никольского предместий"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "15:00",
+      "px": [
+       900,
+       2230
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "264",
+        "flag": "S"
+       },
+       {
+        "edition": "buturlin-1837-1",
+        "page": "216",
+        "flag": "S"
+       }
+      ],
+      "time_label": "дивизии Морана, Гюдена и Фриана — на Мстиславльское и Рославльское предместья"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "17:00",
+      "px": [
+       935,
+       2175
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "265",
+        "flag": "S"
+       },
+       {
+        "edition": "buturlin-1837-1",
+        "page": "218",
+        "flag": "S"
+       }
+      ],
+      "time_label": "в пять часов пополудни — штурм Малаховских ворот"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "19:00",
+      "px": [
+       900,
+       2230
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "267",
+        "flag": "S"
+       }
+      ],
+      "time_label": "в семь часов — новый штурм, отбит"
+     }
+    ],
+    "commander": "Л. Н. Даву",
+    "unit_id": "ga-1"
+   },
+   {
+    "id": "smol-fr-poniatowski",
+    "side": "fr",
+    "name": "5-й (польский) корпус",
+    "level": "corps",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-17",
+      "time": "05:00",
+      "px": [
+       1452,
+       1800
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "deployed",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "261",
+        "flag": "S"
+       }
+      ],
+      "time_label": "утро 5 августа: против Рачевки"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "15:00",
+      "px": [
+       1200,
+       2000
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "264",
+        "flag": "S"
+       }
+      ],
+      "time_label": "против Никольского предместья и Рачевки; батарея в 60 орудий у берега"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "18:00",
+      "px": [
+       1130,
+       2070
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "264",
+        "flag": "S"
+       }
+      ],
+      "time_label": "у подошвы стен; без лестниц отбиты"
+     }
+    ],
+    "commander": "Ю. Понятовский",
+    "unit_id": "ga-5",
+    "note": "генерал Грабовский заколот в Рачевке; Заончек ранен (Богданович, с. 264)"
+   },
+   {
+    "id": "smol-fr-guard",
+    "side": "fr",
+    "name": "Императорская гвардия (резерв центра)",
+    "level": "corps",
+    "arm": "guard",
+    "positions": [
+     {
+      "date_ns": "1812-08-17",
+      "time": "05:00",
+      "px": [
+       886,
+       2565
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "261",
+        "flag": "S"
+       },
+       {
+        "edition": "voronovsky-1912",
+        "page": "111",
+        "flag": "S"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "smol-ru-24",
+    "side": "ru",
+    "name": "24-я пехотная дивизия",
+    "level": "division",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-17",
+      "time": "04:00",
+      "px": [
+       756,
+       1932
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "260",
+        "flag": "S"
+       },
+       {
+        "edition": "buturlin-1837-1",
+        "page": "215",
+        "flag": "S"
+       }
+      ],
+      "time_label": "до рассвета, правое крыло: Красненское предместье и Королевский бастион"
+     }
+    ],
+    "commander": "П. Г. Лихачёв",
+    "unit_id": "ru-c6"
+   },
+   {
+    "id": "smol-ru-24-bastion",
+    "side": "ru",
+    "name": "Бригада 24-й дивизии с батарейной ротой",
+    "level": "brigade",
+    "arm": "artillery",
+    "positions": [
+     {
+      "date_ns": "1812-08-17",
+      "time": "04:00",
+      "px": [
+       803,
+       2080
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "buturlin-1837-1",
+        "page": "215",
+        "flag": "S"
+       }
+      ],
+      "time_label": "в Королевском бастионе"
+     }
+    ],
+    "unit_id": "ru-c6"
+   },
+   {
+    "id": "smol-ru-7",
+    "side": "ru",
+    "name": "7-я пехотная дивизия",
+    "level": "division",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-17",
+      "time": "04:00",
+      "px": [
+       888,
+       2226
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "260",
+        "flag": "S"
+       }
+      ],
+      "time_label": "центр: Мстиславльское и Рославльское предместья"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "16:00",
+      "px": [
+       930,
+       2140
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "264",
+        "flag": "S"
+       }
+      ],
+      "time_label": "отходит в город за стену"
+     }
+    ],
+    "commander": "П. М. Капцевич",
+    "unit_id": "ru-c6"
+   },
+   {
+    "id": "smol-ru-27",
+    "side": "ru",
+    "name": "27-я пехотная дивизия и 6-й егерский полк",
+    "level": "division",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-17",
+      "time": "04:00",
+      "px": [
+       1183,
+       1900
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "260",
+        "flag": "S"
+       }
+      ],
+      "time_label": "левое крыло: Никольское предместье и Рачевка"
+     }
+    ],
+    "commander": "Д. П. Неверовский",
+    "unit_id": "ru-27div"
+   },
+   {
+    "id": "smol-ru-skalon",
+    "side": "ru",
+    "name": "Иркутский, Сибирский и Оренбургский драгунские полки",
+    "level": "brigade",
+    "arm": "cavalry",
+    "positions": [
+     {
+      "date_ns": "1812-08-17",
+      "time": "04:00",
+      "px": [
+       1228,
+       1784
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "deployed",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "260",
+        "flag": "S"
+       }
+      ],
+      "time_label": "впереди левого фланга, у Днепра"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "15:05",
+      "px": [
+       950,
+       2158
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "263",
+        "flag": "S"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "264",
+        "flag": "S"
+       }
+      ],
+      "time_label": "опрокинуты атакой Брюйера, уходят в город Малаховскими воротами; Скалон убит"
+     }
+    ],
+    "commander": "А. А. Скалон"
+   },
+   {
+    "id": "smol-ru-3",
+    "side": "ru",
+    "name": "3-я пехотная дивизия",
+    "level": "division",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-17",
+      "time": "04:00",
+      "px": [
+       928,
+       2187
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "260",
+        "flag": "S"
+       },
+       {
+        "edition": "buturlin-1837-1",
+        "page": "215",
+        "flag": "S"
+       }
+      ],
+      "time_label": "в резерве у Малаховских ворот"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "17:15",
+      "px": [
+       945,
+       2170
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "266",
+        "flag": "S"
+       }
+      ],
+      "time_label": "вместе с егерями принца Евгения опрокидывает штурмующих у ворот"
+     }
+    ],
+    "commander": "П. П. Коновницын",
+    "unit_id": "ru-c3"
+   },
+   {
+    "id": "smol-ru-4",
+    "side": "ru",
+    "name": "4-я пехотная дивизия",
+    "level": "division",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-17",
+      "time": "16:30",
+      "px": [
+       916,
+       1790
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "265",
+        "flag": "S"
+       }
+      ],
+      "time_label": "послана Барклаем через мост",
+      "note": "на мосту — допущение по тексту"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "17:15",
+      "px": [
+       945,
+       2165
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "266",
+        "flag": "S"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "267",
+        "flag": "S"
+       }
+      ],
+      "time_label": "4-й егерский полк из Малаховских ворот в прикрытый путь; батальон майора Гейдекена выбивает французов штыками"
+     }
+    ],
+    "commander": "принц Евгений Вюртембергский",
+    "unit_id": "ru-c2",
+    "note": "Тобольский и Волынский полки — к Рачевке, Кременчугский и Минский — на правый фланг (Богданович, с. 266)"
+   },
+   {
+    "id": "smol-ru-17-jaegers",
+    "side": "ru",
+    "name": "30-й и 48-й егерские полки 17-й дивизии",
+    "level": "brigade",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-17",
+      "time": "19:00",
+      "px": [
+       720,
+       1905
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "267",
+        "flag": "S"
+       }
+      ],
+      "time_label": "выбивают французов из Красненского предместья"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "05:00",
+      "px": [
+       950,
+       1770
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "273",
+        "flag": "S"
+       }
+      ],
+      "time_label": "6 августа: в кронверке и предместье; выбиты в поле вброд перешедшими вюртембержцами"
+     }
+    ],
+    "unit_id": "ru-c2"
+   },
+   {
+    "id": "smol-ru-battery-left",
+    "side": "ru",
+    "name": "Батарея подполковника Нилуса (правый берег)",
+    "level": "battery",
+    "arm": "artillery",
+    "positions": [
+     {
+      "date_ns": "1812-08-17",
+      "time": "15:00",
+      "px": [
+       1253,
+       1650
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "264",
+        "flag": "S"
+       }
+      ],
+      "time_label": "бьёт с правого берега по батарее Понятовского"
+     }
+    ],
+    "commander": "И. Г. Нилус"
+   },
+   {
+    "id": "smol-ru-battery-right",
+    "side": "ru",
+    "name": "Батареи правого берега выше города",
+    "level": "battery",
+    "arm": "artillery",
+    "positions": [
+     {
+      "date_ns": "1812-08-17",
+      "time": "05:00",
+      "px": [
+       625,
+       1679
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "261",
+        "flag": "S"
+       }
+      ],
+      "time_label": "по приказу Барклая: фланговый огонь по западной стороне города"
+     }
+    ]
+   },
+   {
+    "id": "smol-ru-1army",
+    "side": "ru",
+    "name": "1-я Западная армия (главные силы)",
+    "level": "army",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-16",
+      "time": "23:00",
+      "px": [
+       790,
+       1062
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "deployed",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "256",
+        "flag": "S"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "257",
+        "flag": "S"
+       }
+      ],
+      "time_label": "прибыла ночью форсированным маршем, на правом берегу"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "00:00",
+      "px": [
+       790,
+       1062
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "272",
+        "flag": "S"
+       }
+      ],
+      "time_label": "в полночь отходит на позицию по обе стороны Пореченской дороги"
+     }
+    ],
+    "commander": "М. Б. Барклай-де-Толли",
+    "unit_id": "ru-1",
+    "note": "два синих блока к северу от Петербургского предместья на плане 5 августа"
+   },
+   {
+    "id": "smol-ru-2army",
+    "side": "ru",
+    "name": "2-я Западная армия",
+    "level": "army",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-17",
+      "time": "04:00",
+      "px": [
+       1800,
+       1470
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "259",
+        "flag": "S"
+       }
+      ],
+      "time_label": "в 4 часа утра уходит по московской дороге",
+      "note": "место по направлению дороги; на плане армии нет"
+     }
+    ],
+    "commander": "П. И. Багратион",
+    "unit_id": "ru-2"
+   },
+   {
+    "id": "smol-ru-korf",
+    "side": "ru",
+    "name": "Арьергард Корфа: 14 егерских батальонов, Сумский и Мариупольский гусарские полки",
+    "level": "detachment",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-18",
+      "time": "07:00",
+      "px": [
+       880,
+       1700
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "273",
+        "flag": "S"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "274",
+        "flag": "S"
+       }
+      ],
+      "time_label": "занимает Петербургское предместье; перестрелка до ночи"
+     }
+    ],
+    "commander": "Ф. К. Корф"
+   },
+   {
+    "id": "smol-fr-wurttemberg",
+    "side": "fr",
+    "name": "Вюртембергский батальон и две португальские роты; затем ещё 4 вюртембергских батальона",
+    "level": "detachment",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-18",
+      "time": "06:00",
+      "px": [
+       930,
+       1790
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "273",
+        "flag": "S"
+       }
+      ],
+      "time_label": "переходят Днепр вброд и выбивают егерей из кронверка; отброшены штыками Коновницына и Толя"
+     }
+    ]
+   }
+  ],
+  "phases": [
+   {
+    "date_ns": "1812-08-16",
+    "time": "08:00",
+    "time_label": null,
+    "title": "Ней и Мюрат у Смоленска",
+    "text": "Корпус Нея и конница Мюрата подходят по Красненской дороге и встают вне выстрела. Город держат 13 тысяч солдат Раевского.",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "254",
+      "flag": "S"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "257",
+      "flag": "S"
+     },
+     {
+      "edition": "buturlin-1837-1",
+      "page": "212",
+      "flag": "S"
+     }
+    ],
+    "evidence": "mentioned"
+   },
+   {
+    "date_ns": "1812-08-16",
+    "time": "09:00",
+    "time_label": null,
+    "title": "Наполеон у корпуса Нея",
+    "text": "Наполеон, ночевавший на архиерейской даче Новый Двор, прибывает к войскам Нея; подходят полки Даву.",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "254",
+      "flag": "S"
+     },
+     {
+      "edition": "buturlin-1837-1",
+      "page": "212",
+      "flag": "S"
+     }
+    ],
+    "evidence": "mentioned"
+   },
+   {
+    "date_ns": "1812-08-16",
+    "time": "09:30",
+    "time_label": "в самом начале сражения",
+    "title": "«Держись. Бог тебе помощник!»",
+    "text": "Раевский получает записку Багратиона: «Я не иду, а бегу; желал бы иметь крылья…»",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "255",
+      "flag": "S",
+      "quote": "Другъ мой! я не иду, а бѣгу; желалъ бы имѣть крылья, чтобы скорѣе соединиться съ тобою. Держись. Богъ тебѣ помощникъ!"
+     }
+    ],
+    "evidence": "mentioned"
+   },
+   {
+    "date_ns": "1812-08-16",
+    "time": "13:00",
+    "time_label": "вскоре по полудни",
+    "title": "Кирасиры на правом берегу",
+    "text": "На высотах за Петербургским предместьем показывается 2-я кирасирская дивизия — голова 2-й армии.",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "256",
+      "flag": "S"
+     }
+    ],
+    "evidence": "mentioned"
+   },
+   {
+    "date_ns": "1812-08-16",
+    "time": "17:30",
+    "time_label": "день склонялся к вечеру",
+    "title": "Атака на Королевский бастион",
+    "text": "Ней с 46-м линейным полком идёт на Королевский бастион; батальон Орловского полка под началом Паскевича его отбивает.",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "255",
+      "flag": "S"
+     }
+    ],
+    "evidence": "mentioned"
+   },
+   {
+    "date_ns": "1812-08-16",
+    "time": "19:00",
+    "time_label": null,
+    "title": "Подходят гренадеры",
+    "text": "Четыре полка 2-й гренадерской дивизии встают в резерв; к ночи пальба смолкает, неприятель отходит вне выстрела.",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "255",
+      "flag": "S"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "256",
+      "flag": "S"
+     }
+    ],
+    "evidence": "mentioned"
+   },
+   {
+    "date_ns": "1812-08-17",
+    "time": "04:00",
+    "time_label": "до рассвета",
+    "title": "Дохтуров сменяет Раевского",
+    "text": "Корпус Дохтурова, дивизии Неверовского и Коновницына занимают предместья. 2-я армия уходит по московской дороге.",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "259",
+      "flag": "S"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "260",
+      "flag": "S"
+     }
+    ],
+    "evidence": "mentioned"
+   },
+   {
+    "date_ns": "1812-08-17",
+    "time": "08:00",
+    "time_label": null,
+    "title": "Вылазка из города",
+    "text": "Дохтуров вылазкой выбивает французских стрелков из предместий в поле. Наполеон ждёт, что русские выйдут на генеральное сражение.",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "261",
+      "flag": "S"
+     }
+    ],
+    "evidence": "mentioned"
+   },
+   {
+    "date_ns": "1812-08-17",
+    "time": "10:00",
+    "time_label": null,
+    "title": "Барклай на Малаховских воротах",
+    "text": "Около часа Барклай-де-Толли с Дохтуровым на террасе ворот, откуда видна вся окрестность.",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "261",
+      "flag": "S"
+     }
+    ],
+    "evidence": "mentioned"
+   },
+   {
+    "date_ns": "1812-08-17",
+    "time": "12:00",
+    "time_label": "около полудня",
+    "title": "Наполеон у Шеина-острога",
+    "text": "Наполеон лично видит отход Багратиона по московской дороге: генерального сражения не будет. Остаётся штурм.",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "262",
+      "flag": "S"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "263",
+      "flag": "S"
+     }
+    ],
+    "evidence": "mentioned"
+   },
+   {
+    "date_ns": "1812-08-17",
+    "time": "15:00",
+    "time_label": "около трёх часов",
+    "title": "Ракеты — и общий штурм",
+    "text": "Три ракеты, около двухсот ядер и гранат в город. Конница Брюйера опрокидывает драгун Скалона; Понятовский поджигает Рачевку.",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "263",
+      "flag": "S"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "264",
+      "flag": "S"
+     },
+     {
+      "edition": "buturlin-1837-1",
+      "page": "216",
+      "flag": "S"
+     }
+    ],
+    "evidence": "mentioned"
+   },
+   {
+    "date_ns": "1812-08-17",
+    "time": "16:00",
+    "time_label": null,
+    "title": "Стены против полутораста орудий",
+    "text": "Больше 150 орудий бьют по стене — без бреши; гранаты поджигают город. Капцевич и Коновницын уходят из предместий за стену.",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "264",
+      "flag": "S"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "265",
+      "flag": "S"
+     }
+    ],
+    "evidence": "mentioned"
+   },
+   {
+    "date_ns": "1812-08-17",
+    "time": "17:00",
+    "time_label": null,
+    "title": "Штурм Малаховских ворот",
+    "text": "Французы едва не берут ворота. Подоспевший принц Евгений Вюртембергский и Коновницын опрокидывают их; орудия у ворот четырежды меняют прислугу.",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "265",
+      "flag": "S"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "266",
+      "flag": "S"
+     },
+     {
+      "edition": "buturlin-1837-1",
+      "page": "218",
+      "flag": "S"
+     },
+     {
+      "edition": "voronovsky-1912",
+      "page": "120",
+      "flag": "S"
+     }
+    ],
+    "evidence": "mentioned"
+   },
+   {
+    "date_ns": "1812-08-17",
+    "time": "19:00",
+    "time_label": null,
+    "title": "Последний штурм отбит",
+    "text": "Новый приступ отбит; 30-й и 48-й егерские полки выбивают французов из Красненского предместья.",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "267",
+      "flag": "S"
+     },
+     {
+      "edition": "voronovsky-1912",
+      "page": "128",
+      "flag": "S"
+     }
+    ],
+    "evidence": "mentioned"
+   },
+   {
+    "date_ns": "1812-08-17",
+    "time": "21:00",
+    "time_label": "в девять часов",
+    "title": "Канонада смолкает",
+    "text": "Огонь стихает; войска за стеной, цепи в прикрытом пути. В сумерки из города выносят образ Смоленской Богоматери.",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "267",
+      "flag": "S"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "268",
+      "flag": "S"
+     }
+    ],
+    "evidence": "mentioned"
+   },
+   {
+    "date_ns": "1812-08-18",
+    "time": "01:00",
+    "time_label": "ночь на 6 (18) августа",
+    "title": "Приказ оставить город",
+    "text": "Барклай приказывает Дохтурову очистить Смоленск. При полном безветрии пламя стоит столбом.",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "268",
+      "flag": "S"
+     },
+     {
+      "edition": "voronovsky-1912",
+      "page": "133",
+      "flag": "S"
+     }
+    ],
+    "evidence": "mentioned"
+   },
+   {
+    "date_ns": "1812-08-18",
+    "time": "04:00",
+    "time_label": null,
+    "title": "Мосты сожжены",
+    "text": "Последние защитники под началом принца Вюртембергского переходят Днепр; плавучие мосты разведены, постоянный зажжён.",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "272",
+      "flag": "S"
+     },
+     {
+      "edition": "voronovsky-1912",
+      "page": "134",
+      "flag": "S"
+     }
+    ],
+    "evidence": "mentioned"
+   },
+   {
+    "date_ns": "1812-08-18",
+    "time": "06:00",
+    "time_label": "утром",
+    "title": "Бой за Петербургское предместье",
+    "text": "Вюртембержцы Нея переходят Днепр вброд; Коновницын и Толь штыками отбрасывают их. Предместье держит арьергард Корфа.",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "273",
+      "flag": "S"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "274",
+      "flag": "S"
+     }
+    ],
+    "evidence": "mentioned"
+   },
+   {
+    "date_ns": "1812-08-18",
+    "time": "08:00",
+    "time_label": "около 8 часов утра",
+    "title": "Наполеон в Смоленске",
+    "text": "Наполеон въезжает в разорённый город: из 2250 домов уцелели 350.",
+    "sources": [
+     {
+      "edition": "voronovsky-1912",
+      "page": "137",
+      "flag": "S"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "272",
+      "flag": "S"
+     }
+    ],
+    "evidence": "mentioned"
+   }
+  ],
+  "hq": [
+   {
+    "who": "Наполеон",
+    "person_id": "napoleon",
+    "date_ns": "1812-08-16",
+    "time": "09:00",
+    "px": [
+     600,
+     2240
+    ],
+    "plan": "voronovsky-5aug",
+    "place": "у корпуса Нея",
+    "evidence": "mentioned",
+    "placed_note": "место у войск Нея — допущение по тексту",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "254",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "who": "Наполеон",
+    "person_id": "napoleon",
+    "date_ns": "1812-08-17",
+    "time": "12:00",
+    "px": [
+     1965,
+     1537
+    ],
+    "plan": "voronovsky-5aug",
+    "place": "у деревни Шеин-острог",
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "262",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "who": "Н. Н. Раевский",
+    "person_id": "raevsky",
+    "date_ns": "1812-08-16",
+    "time": "17:30",
+    "px": [
+     950,
+     2175
+    ],
+    "plan": "voronovsky-5aug",
+    "place": "впереди Малаховских ворот",
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "voronovsky-1912",
+      "page": "108",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "who": "Д. С. Дохтуров",
+    "person_id": "dokhturov",
+    "date_ns": "1812-08-17",
+    "time": "05:00",
+    "px": [
+     950,
+     2158
+    ],
+    "plan": "voronovsky-5aug",
+    "place": "терраса Малаховских ворот",
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "261",
+      "flag": "S"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "263",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "who": "М. Б. Барклай-де-Толли",
+    "person_id": "barclay",
+    "date_ns": "1812-08-17",
+    "time": "10:00",
+    "px": [
+     950,
+     2158
+    ],
+    "plan": "voronovsky-5aug",
+    "place": "терраса Малаховских ворот (около часа)",
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "261",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "who": "М. Б. Барклай-де-Толли",
+    "person_id": "barclay",
+    "date_ns": "1812-08-17",
+    "time": "11:00",
+    "px": [
+     880,
+     1660
+    ],
+    "plan": "voronovsky-5aug",
+    "place": "правый берег Днепра",
+    "evidence": "mentioned",
+    "placed_note": "точка на правом берегу — допущение: книга говорит лишь «на правой стороне реки»",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "265",
+      "flag": "S"
+     }
+    ]
+   }
+  ],
+  "strengths": [
+   {
+    "side": "ru",
+    "men": 13000,
+    "what": "русские войска в Смоленске в начале боя 4 августа",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "257",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "side": "ru",
+    "men": 20000,
+    "what": "войска Дохтурова 5 августа в начале боя",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "259",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "side": "ru",
+    "men": 30000,
+    "what": "корпус Дохтурова со всеми подкреплениями 5 августа, «не более»",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "269",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "side": "fr",
+    "men": 140000,
+    "what": "войска Наполеона под Смоленском вечером 4 августа",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "261",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "side": "fr",
+    "men": 40000,
+    "what": "корпуса вице-короля и Жюно на подходе",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "261",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "side": "fr",
+    "men": 45000,
+    "what": "введено в бой 5 августа, «по свидетельству самих французов, не менее»",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "260",
+      "flag": "S"
+     }
+    ]
+   }
+  ],
+  "losses": [
+   {
+    "side": "ru",
+    "men": 4000,
+    "what": "убитыми и ранеными — по донесению Барклая-де-Толли государю",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "269",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "side": "ru",
+    "men": 6000,
+    "what": "урон 5 августа — по Бутурлину и Толю",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "269",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "side": "fr",
+    "men": 7000,
+    "what": "верхняя оценка Сегюра, Ларрея и Тьера (6–7 тысяч)",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "269",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "side": "fr",
+    "men": 12000,
+    "what": "оценка Шамбре",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "269",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "side": "fr",
+    "men": 14000,
+    "what": "по бумагам, отбитым у неприятеля, «более 14 тысяч»",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "269",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "side": "fr",
+    "men": 20000,
+    "what": "оценка Бутурлина: выбыло из строя около 20 тысяч",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "269",
+      "flag": "S"
+     }
+    ]
+   }
+  ],
+  "air": [
+   {
+    "id": "smolensk-fire-17",
+    "kind": "smoke",
+    "where": "field",
+    "date": "1812-08-17",
+    "from": "17:00",
+    "to": "23:59",
+    "rise": 60,
+    "fall": 120,
+    "strength": 0.55,
+    "text": "Город горит: гранаты поджигают дома, дым ложится на предместья.",
+    "timing": "Пожары — с вечера 5 августа (Богданович, с. 265, 267); густота по часам источниками не дана — допущение.",
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "265",
+      "flag": "S"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "267",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "id": "smolensk-calm-night",
+    "kind": "smoke",
+    "where": "field",
+    "date": "1812-08-18",
+    "from": "00:00",
+    "to": "04:00",
+    "rise": 30,
+    "fall": 90,
+    "strength": 0.6,
+    "text": "Полное безветрие: пламя поднимается столбом, над ним тучи дыма.",
+    "timing": "Ночь на 6 августа (Богданович, с. 268: «при совершенномъ безвѣтріи»); слова Наполеона о Везувии — в пересказе той же книги.",
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "268",
+      "flag": "S",
+      "quote": "При совершенномъ безвѣтріи, пламя подымалось высокимъ столбомъ"
+     }
+    ]
+   }
+  ],
+  "method": "Положения частей — по планам В. М. Вороновского (1912), составленным по тексту, и по страницам М. И. Богдановича (1859) и Д. П. Бутурлина (1837): схема, не съёмка; часть на плане не подписана — её называет текст. Привязка плана к местности пока предварительная (±1 км). Земля 1:1 ждёт тайла рельефа Copernicus N54 E032: tools/terrain_smolensk.py готов.",
+  "chapter": "smolensk"
+ },
+ "wall": {
+  "built": {
+   "value": "1595–1602 гг.",
+   "sources": [
+    {
+     "edition": "orlovsky-1902",
+     "page": "15",
+     "flag": "S",
+     "note": "в 1596 г. Борис Годунов заложил крепость"
+    },
+    {
+     "edition": "orlovsky-1902",
+     "page": "16",
+     "flag": "S",
+     "note": "«въ 1602 году стѣна была окончена»"
+    }
+   ]
+  },
+  "length": [
+   {
+    "value": "6 верст",
+    "sources": [
+     {
+      "edition": "orlovsky-1902",
+      "page": "16",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "value": "«слишком на пять верст»",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "251",
+      "flag": "S"
+     }
+    ]
+   }
+  ],
+  "height": [
+   {
+    "value": "до 7 саженей (≈14,9 м)",
+    "sources": [
+     {
+      "edition": "orlovsky-1902",
+      "page": "16",
+      "flag": "S",
+      "quote": "имѣла до 7 саженъ въ высоту и до 3 въ толщину"
+     }
+    ]
+   },
+   {
+    "value": "от 25 до 40 футов (≈7,6–12,2 м)",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "251",
+      "flag": "S"
+     }
+    ]
+   }
+  ],
+  "thickness": [
+   {
+    "value": "до 3 саженей (≈6,4 м)",
+    "sources": [
+     {
+      "edition": "orlovsky-1902",
+      "page": "16",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "value": "от 10 до 18 футов (≈3,0–5,5 м)",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "251",
+      "flag": "S"
+     }
+    ]
+   }
+  ],
+  "towers": [
+   {
+    "value": "38 башен, девять проезжих ворот",
+    "sources": [
+     {
+      "edition": "orlovsky-1902",
+      "page": "17",
+      "flag": "S"
+     },
+     {
+      "edition": "orlovsky-1902",
+      "page": "18",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "value": "36 башен, из которых в 1812 г. «в целости» оставалось 17",
+    "sources": [
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "252",
+      "flag": "S"
+     }
+    ]
+   }
+  ],
+  "blown_1812": [
+   {
+    "value": "в ночь на 5 ноября 1812 г. взорвано 9 башен",
+    "sources": [
+     {
+      "edition": "orlovsky-1902",
+      "page": "37",
+      "flag": "S"
+     }
+    ]
+   }
+  ],
+  "tower_heights_1844": {
+   "value": "от земли до крыши — от 6 саженей до 9 саженей с аршином (≈12,8–19,9 м) по описи 1844 г.; числа прочитаны по распознанному тексту и ждут сверки со страницами",
+   "sources": [
+    {
+     "edition": "grachev-1911",
+     "page": "1–5",
+     "flag": "S"
+    }
+   ]
+  }
+ },
+ "towers": [
+  {
+   "n": 1,
+   "name": "Днепровская (Фроловские, Царские ворота)",
+   "shape": "с проезжими воротами",
+   "fate": "стояла; надвратная церковь 1795–1811 гг.",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "41",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 2,
+   "name": "Городецкая (Воскресенские водяные ворота)",
+   "shape": "круглая",
+   "fate": "по Орловскому, взорвана в 1722 г.",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "41",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 3,
+   "name": "Воскресенская",
+   "shape": "4-угольная",
+   "fate": "взорвана в 1812 г., восстановлена в 1816 г.",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "42",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 4,
+   "name": "Иворовская",
+   "shape": "круглая",
+   "fate": "взорвана в 1812 г.",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "42",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 5,
+   "name": "Пятницкие ворота",
+   "shape": "4-угольная",
+   "fate": "разобрана в 1803 г.",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "42",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 6,
+   "name": "Микулинская",
+   "shape": "круглая",
+   "fate": "взорвана в 1812 г.",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "42",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 7,
+   "name": "Богословская",
+   "shape": "—",
+   "fate": "судьба одинакова с Микулинской",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "43",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 8,
+   "name": "Безымянная",
+   "shape": "4-угольная",
+   "fate": "взорвана в 1812 г.",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "43",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 9,
+   "name": "Коломинская (Шеинова)",
+   "shape": "круглая",
+   "fate": "разобрана в 1830 г.",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "43",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 10,
+   "name": "Гуркина",
+   "shape": "4-угольная",
+   "fate": "стоит",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "43",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 11,
+   "name": "Грановитая",
+   "shape": "—",
+   "fate": "взорвана поляками 21 ноября 1610 г.",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "43",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 12,
+   "name": "Четырёхугольная",
+   "shape": "4-угольная",
+   "fate": "разобрана поляками при устройстве бастиона",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "43",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 13,
+   "name": "Круглая",
+   "shape": "круглая",
+   "fate": "разобрана с предыдущей (бастион)",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "44",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 14,
+   "name": "Копытенские ворота",
+   "shape": "—",
+   "fate": "стоит (губернский архив)",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "44",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 15,
+   "name": "Бублейка",
+   "shape": "малая 4-угольная",
+   "fate": "стоит",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "44",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 16,
+   "name": "Громовая (Тупинская)",
+   "shape": "круглая",
+   "fate": "стоит",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "44",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 17,
+   "name": "Донец",
+   "shape": "4-угольная",
+   "fate": "стоит",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "44",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 18,
+   "name": "Кассандаловская",
+   "shape": "круглая",
+   "fate": "взорвана в 1812 г.",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "44",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 19,
+   "name": "Малая четырёхугольная",
+   "shape": "4-угольная",
+   "fate": "взорвана в 1812 г.",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "45",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 20,
+   "name": "Молоховские ворота",
+   "shape": "с земляным бастионом",
+   "fate": "взорваны в 1812 г.",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "45",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 21,
+   "name": "Моховая",
+   "shape": "4-угольная",
+   "fate": "стоит",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "45",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 22,
+   "name": "Грановитая",
+   "shape": "—",
+   "fate": "взорвана Шеиным в 1633 г. (Шеинов бастион)",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "45",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 23,
+   "name": "Антифоновская",
+   "shape": "круглая",
+   "fate": "разбита до половины в 1633 г.; проезд с 1819 г.",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "45",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 24,
+   "name": "Евстафьевская (Брикарева)",
+   "shape": "круглая",
+   "fate": "стоит",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "46",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 25,
+   "name": "Еленские (Никольские) ворота",
+   "shape": "—",
+   "fate": "пострадали в 1812 г.",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "46",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 26,
+   "name": "Зимбулка",
+   "shape": "малая 4-угольная",
+   "fate": "стоит",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "46",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 27,
+   "name": "Долгочевская (Шембелева)",
+   "shape": "круглая",
+   "fate": "стоит",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "46",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 28,
+   "name": "Воронина",
+   "shape": "малая 4-угольная",
+   "fate": "стоит",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "46",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 29,
+   "name": "Заалтарная",
+   "shape": "круглая",
+   "fate": "стоит",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "46",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 30,
+   "name": "Авраамиевские ворота",
+   "shape": "—",
+   "fate": "заложены кирпичом",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "47",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 31,
+   "name": "Орёл",
+   "shape": "круглая",
+   "fate": "стоит",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "47",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 32,
+   "name": "Познякова (Роговка)",
+   "shape": "малая 4-угольная",
+   "fate": "стоит",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "47",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 33,
+   "name": "Веселуха (Лучинская)",
+   "shape": "—",
+   "fate": "стоит",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "47",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 34,
+   "name": "(имя в скане неразборчиво)",
+   "shape": "4-угольная",
+   "fate": "взорвана в 1812 г.",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "48",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 35,
+   "name": "Крылошевские ворота",
+   "shape": "с земляным равелином",
+   "fate": "взорвана в 1611 г., разобрана в 1782 г.",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "48",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 36,
+   "name": "Кастыревская",
+   "shape": "круглая",
+   "fate": "разобрана в 1833 г.",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "48",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 37,
+   "name": "Лазаревские ворота",
+   "shape": "4-угольная",
+   "fate": "взорвана в 1812 г.",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "48",
+    "flag": "S"
+   }
+  },
+  {
+   "n": 38,
+   "name": "Семёновская (Волкова)",
+   "shape": "—",
+   "fate": "разобрана около 1836 г., восстановлена в 1877 г.",
+   "source": {
+    "edition": "orlovsky-1902",
+    "page": "48",
+    "flag": "S"
+   }
+  }
+ ],
+ "discrepancies": [
+  "Начало боя 4 августа: «с зарёй» и «с 6 часов утра» (Орловский, с. 31; Вороновский, с. 105) — против «в восемь часов утра» (Богданович, с. 254; Бутурлин, с. 212).",
+  "Первая атака на Королевский бастион 4 августа: сразу по прибытии Наполеона, около 9 часов (Бутурлин, с. 212), — против «день склонялся к вечеру» (Богданович, с. 255).",
+  "Общий штурм 5 августа: в 2 часа пополудни (Бутурлин, с. 216) — против «около трёх часов» (Богданович, с. 263; Орловский, с. 33).",
+  "Конец канонады 5 августа: в 9 часов вечера (Богданович, с. 267) — против «около десяти часов» (Вороновский, с. 128).",
+  "Кто против какого предместья 5 августа: Понятовский против Рачевки, Мюрат правее у Днепра (Богданович, с. 261) — против «Понятовский против Никольских, конница Мюрата против Рачевки» (Орловский, с. 32).",
+  "Орудия французов: «более полутораста» (Богданович, с. 265; Бутурлин, с. 218) — против 250 (Орловский, с. 33).",
+  "Высота и толщина стены: до 7 и до 3 саженей (Орловский, с. 16) — против 25–40 и 10–18 футов (Богданович, с. 251).",
+  "Число башен: 38 (Орловский, с. 17) — против 36, из них 17 «в целости» к 1812 г. (Богданович, с. 252); взорвано французами 9 башен (Орловский, с. 37), а в его же перечне «взорвана в 1812 г.» отмечено у десяти.",
+  "Всенощная в горящем городе вечером 5 августа: у Богдановича (с. 268) — событие; Вороновский (с. 127) называет её «красивым поэтическим вымыслом» и знает лишь молебны о. Никифора Мурзакевича.",
+  "Потери французов: от 6–7 до 20 тысяч (Богданович, с. 269, сводит Сегюра, Ларрея, Тьера, Шамбре, принца Вюртембергского, отбитые бумаги и Бутурлина); русских — 4 тысячи по донесению Барклая и до 6 тысяч за 5 августа по Бутурлину и Толю."
+ ]
+}

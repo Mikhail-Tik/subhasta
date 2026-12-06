@@ -820,8 +820,8 @@ export interface ChronicleEvent {
 }
 
 export interface SynchronyCartridge {
-  schemaVersion: '2.0' | '2.1' | '2.2';  // меняется только вместе с миграцией картриджей; 2.1 добавляет глубину эпохи, 2.2 — метку
-                                         // достоверности и воздух сражения; ни одна не отнимает прежнего
+  schemaVersion: '2.0' | '2.1' | '2.2' | '2.3';  // меняется только вместе с миграцией картриджей; 2.1 добавляет глубину эпохи, 2.2 — метку
+                                         // достоверности и воздух сражения, 2.3 — уроки, пожары и архивные листы; ни одна не отнимает прежнего
   eraId: string;
   title: string;
   curriculumStandard: string;    // «ФГОС ООО / СОО, Историко-культурный стандарт РФ»
@@ -852,6 +852,10 @@ export interface SynchronyCartridge {
   uniforms?: UniformPlate[];
   battles?: TacticalBattle[];
   chronicle?: ChronicleEvent[];
+  /* 2.3 (решения автора проекта 6 декабря 2026 г.): все три поля необязательны, прежние картриджи читаются как были */
+  lessons?: Lesson[];
+  fires?: FireRecord[];
+  archive?: ArchiveSheet[];
 }
 
 /** Прежнее имя типа: пакет эпохи. */
@@ -908,3 +912,52 @@ export interface PersonalAtlas {
  *  8. У сцены может быть кинетическая цитата: выдержка узла синхронии на главном экране (pullQuoteNodeId).
  *  9. Личный атлас ссылается на узел сетки (`node`) вместо карточки главы; версия его схемы — 2.0.
  */
+
+/* ───────── 2.3: уроки, пожары, архивные листы ───────── */
+
+/** Урок: на земле (перспективы с одной даты и часа) или маршрут по записям одного очевидца. */
+export interface Lesson {
+  id: Id;
+  kind: 'ground' | 'route';
+  title: string;
+  battleId?: Id;
+  minute?: ClockTime;            // час, с которого урок открывается
+  perspectives?: LessonPerspective[];
+  steps?: LessonStep[];
+  questions: { middle: string; senior: string };
+  archive?: Id[];                // листы `archive`, которые урок кладёт рядом с реконструкцией
+  map?: LessonMap;
+}
+/** Чьими глазами: место по записи (ставка `who` или укрепление `featureId`), высота глаза, как получено место. */
+export interface LessonPerspective { id: Id; label: string; who?: string; featureId?: Id; back?: number; eye: number; placed: string; evidence: Evidence }
+export interface LessonStep { nodeId?: Id; fireId?: Id; title: string; note?: string }
+/** Оригинал карты: экземпляры у держателей, что из него читать; пока изображения нет в сборке — `status` так и говорит. */
+export interface LessonMap { title: string; copies: { holder: string; callNumber?: string; url: string; note: string }[]; status?: string; legendTasks: string[] }
+
+/** Пожар: наблюдение огня в названный день (откуда и что видели) отдельно от итогового учёта ущерба. */
+export interface FireRecord {
+  id: Id;
+  kind: 'observation' | 'damage-tally';
+  place: { name: string; coord?: GeoCoordinate; area?: GeoCoordinate[] };
+  /** насколько точно источник локализует огонь: точка, квартал, часть города, город, неизвестно */
+  localisation: 'point' | 'quarter' | 'district' | 'city' | 'unknown';
+  /** дата так, как её пишет источник, в названном календаре */
+  when: { calendar: 'julian' | 'gregorian'; start: IsoDate; end?: IsoDate; label: string };
+  date: HistoricalDate;          // то же по новому стилю — для движка
+  observed: string;              // что именно видели или сосчитали
+  observer?: { name: string; coord: GeoCoordinate; placed: string };
+  evidence: Evidence;
+  note?: string;
+  provenance: Provenance;
+}
+
+/** Архивный лист рядом с реконструкцией: карточка предмета, автор, шифр, дата оригинала, условия цифровой копии. */
+export interface ArchiveSheet {
+  id: Id; title: string; titleOriginal: string; creator: string;
+  date: string;                  // дата оригинала (съёмки, издания)
+  shot: string;                  // что этот лист показывает и чего не показывает: позднейший вид места подписан датой
+  institution: string; callNumber: string; itemUrl: string; rights: string; rightsUrl: string;
+  file: string;                  // копия в сборке, от папки текстур
+  featureId?: Id; place?: string;
+  provenance: Provenance;
+}

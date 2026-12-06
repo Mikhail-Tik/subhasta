@@ -19,10 +19,13 @@ import type { EraIndex } from '../core/era';
 import { D2R } from '../core/math';
 import { PALETTE } from '../globe/tokens';
 import { foldable } from '../ui/fold';
-import type { AtmosphereSpan, BattleUnit, Evidence, FieldFeature, LiteraryLine, TacticalBattle } from '../types/chronoglobe';
+import type { ArchiveSheet, AtmosphereSpan, BattleUnit, Evidence, FieldFeature, Lesson, LessonPerspective, LiteraryLine, TacticalBattle } from '../types/chronoglobe';
+import { GroundLesson, type Seen } from './lesson';
+import { sight } from './sight';
 import { AIR_GLSL, airOf, dayOfYear, localSun, MATERIAL, skyDome } from './common';
 import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from './crowd';
 import { Army } from './army';
+import { Director } from './director';
 import { Cover } from './cover';
 import { Ground, groundBytes, type GroundManifest, ShadowMap, type Stream, TERRAIN_FS, TERRAIN_VS } from './ground';
 import { Narrator, type Voice } from './narrator';
@@ -54,6 +57,12 @@ export interface FieldViewOptions {
   lesson?(on?: boolean): void;
   /** to the next or the previous phase the sources name (a presenter's remote: PageDown, PageUp) */
   phase?(dir: 1 | -1): void;
+  /** 2.3 — the lesson on the ground opens with these eyes (a perspective's id from the permanent link) */
+  perspective?: string;
+  /** the eyes changed: the page writes the permanent link to this moment */
+  onPerspective?(id: string): void;
+  /** the film paused: the synchrony of the minute's day («В это же время») */
+  sameTime?(m: number): void;
 }
 
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -108,7 +117,22 @@ export class FieldView {
   /** the air of the hour: the sources' fog, haze, smoke and rain (core/air.ts) */
   private airNow: AirNow | null = null;
   /* the camera: what is wanted (rig), and where it is (pos, look), brought together on a damped spring */
-  private rig = { mode: 'orbit' as 'orbit' | 'walk', tx: 0, tz: 0, dist: 6000, pitch: 34, bearing: 290, wx: 0, wz: 0, wb: 0, wt: -2 };
+  private rig = { mode: 'orbit' as 'orbit' | 'walk', tx: 0, tz: 0, dist: 6000, pitch: 34, bearing: 290, wx: 0, wz: 0, wb: 0, wt: -2, eye: 1.7 };
+  /** 2.3 — the lesson on the ground, where the cartridge has one for this battle */
+  private groundLesson: GroundLesson | null = null;
+  /** the film of the battle (field3d/director.ts): while it directs, its camera stands over the rig and its pace over the clock */
+  private film: Director | null = null;
+  private villages: Village[] = [];
+  private cardFold: { set(folded: boolean): void } | null = null;
+  private readonly cleanButton = document.createElement('button');
+  private clean = false;
+  private setClean(on: boolean): void {
+    this.clean = on;
+    this.o.host.classList.toggle('cg-clean', on);
+    this.cleanButton.textContent = on ? 'Показать панели' : 'Только поле';
+    this.cleanButton.setAttribute('aria-pressed', String(on));
+    this.cleanButton.title = on ? 'Вернуть панели и подписи (Esc)' : 'Убрать все панели и подписи: только земля и картина (Esc — вернуть)';
+  }
   private readonly pos = new THREE.Vector3(0, 4000, 6000);
   private readonly look = new THREE.Vector3();
   private readonly keys = new Set<string>();
@@ -150,10 +174,15 @@ export class FieldView {
     this.lessonBox.className = 'cg-g-lesson';
     this.lessonBox.setAttribute('aria-live', 'polite');
     this.verse.className = 'cg-g-verse'; this.verse.hidden = true;
+    /* «Только поле»: every panel, name and caption away — the land and the picture alone; the same button (or Esc) brings them back */
+    this.cleanButton.type = 'button'; this.cleanButton.className = 'cg-g-clean';
+    this.cleanButton.addEventListener('click', () => this.setClean(!this.clean));
+    this.setClean(false);
+    this.layer.append(this.cleanButton);
     this.layer.append(this.card, this.pickCard, credit, loading, this.lessonBox, this.verse);
     if (this.narrator) this.layer.append(this.narrator.caption);
     o.host.append(this.layer);
-    foldable(this.card, { key: 'card', label: 'Вид и слои', host: this.layer, edge: 'right' });
+    this.cardFold = foldable(this.card, { key: 'card', label: 'Вид и слои', host: this.layer, edge: 'right' });
     this.scene.add(this.sky.mesh);
     this.listen();
   }
@@ -285,6 +314,7 @@ export class FieldView {
         return yaw;
       };
       const villages: Village[] = (this.plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, houses: 14, church: v.church, yaw: roadsNear(v.x, v.z) }));
+      this.villages = villages;
       const wg = buildWorks(g, works, villages), wm = worksMaterial(lightShared);
       this.scene.add(new THREE.Mesh(wg, wm));
       this.owned.push(wg, wm);
@@ -329,6 +359,7 @@ export class FieldView {
     this.setMinutes(this.minutes);
     this.fillViews();
     this.preset(0, true);
+    this.openLesson();
     this.layer.classList.add('cg-g-ready');
     this.raf = requestAnimationFrame(this.frame);
   }
@@ -385,6 +416,8 @@ export class FieldView {
   }
 
   dispose(): void {
+    this.film?.dispose();
+    this.o.host.classList.remove('cg-clean');
     this.dead = true;
     cancelAnimationFrame(this.raf);
     this.o.renderer.info.autoReset = true;
@@ -455,6 +488,16 @@ export class FieldView {
   private steer(dt: number): void {
     const g = this.ground!, rig = this.rig;
     const want = this.want, at = this.at;
+    /* the film: the director's camera over the rig and its pace over the clock, while it holds the camera */
+    if (this.film) {
+      this.film.frame(this.sec, this.rate);
+      if (this.film.directing) {
+        if (this.rate > 0) this.rate = this.film.rate(this.sec / 60);
+        this.film.place(this.camera, this.sec, dt);
+        this.pos.copy(this.camera.position); this.look.copy(this.film.look);
+        return;
+      }
+    }
     if (rig.mode === 'walk') {
       for (const k of this.keys) {
         const run = this.keys.has('shift') ? 5 : 1.6, b = rig.wb * D2R;
@@ -467,7 +510,7 @@ export class FieldView {
         if (k === 'arrowright' || k === 'e') rig.wb += 50 * dt;
       }
       const b = rig.wb * D2R, t = rig.wt * D2R;
-      want.set(rig.wx, g.heightAt(rig.wx, rig.wz) + 1.7, rig.wz);
+      want.set(rig.wx, g.heightAt(rig.wx, rig.wz) + rig.eye, rig.wz);
       at.set(want.x + Math.sin(b) * Math.cos(t) * 60, want.y + Math.sin(t) * 60, want.z - Math.cos(b) * Math.cos(t) * 60);
     } else {
       const b = rig.bearing * D2R, e = rig.pitch * D2R;
@@ -482,6 +525,89 @@ export class FieldView {
     if (this.pos.y < floor) this.pos.y = floor;
     this.camera.position.copy(this.pos);
     this.camera.lookAt(this.look);
+  }
+
+  /** 2.3 — the lesson on the ground: whose eyes, what they see at this hour, the archive beside the reconstruction. */
+  private openLesson(): void {
+    const pkg = this.o.ix.pkg, b = this.o.battle;
+    const lesson: Lesson | undefined = (pkg.lessons ?? []).find((l) => l.kind === 'ground' && l.battleId === b.id);
+    if (!lesson?.perspectives?.length) return;
+    const sheets: ArchiveSheet[] = pkg.archive ?? [];
+    const g = this.ground!, at = battleClock(b);
+    const featurePoint = (id?: string): FieldFeature | undefined => b.features.find((f) => f.id === id && f.point);
+    this.groundLesson = new GroundLesson(lesson, sheets, {
+      stand: (p: LessonPerspective) => {
+        if (p.who) {
+          const recs = b.hq.filter((q) => q.who === p.who).sort((x, y) => at(x.time, x.date) - at(y.time, y.date));
+          const q = [...recs].reverse().find((r) => at(r.time, r.date) <= this.minutes) ?? recs[0];
+          if (!q) return null;
+          let l = g.toLocal(q.coord.lat, q.coord.lng);
+          /* an observation post stands on the top of its rise: the highest ground within the record's circle of error (100 m) */
+          let best = g.heightAt(l.x, l.z), top = l;
+          for (let dz = -100; dz <= 100; dz += 10) for (let dx = -100; dx <= 100; dx += 10) {
+            if (dx * dx + dz * dz > 10000) continue;
+            const hh = g.heightAt(l.x + dx, l.z + dz);
+            if (hh > best + 0.3) { best = hh; top = { x: l.x + dx, z: l.z + dz }; }
+          }
+          const moved = Math.round(Math.hypot(top.x - l.x, top.z - l.z));
+          l = top;
+          const side = q.personId ? this.o.ix.people.get(q.personId)?.side : undefined;
+          this.walkTo(l.x, l.z, this.facing(l.x, l.z, side) / D2R, p.eye);
+          return moved > 5 ? `${p.placed}; глаз — на вершине подъёма в ${moved} м от точки записи` : p.placed;
+        }
+        const f = featurePoint(p.featureId);
+        if (!f) return null;
+        const l = g.toLocal(f.point!.lat, f.point!.lng), face = this.facing(l.x, l.z), back = p.back ?? 0;
+        this.walkTo(l.x - Math.sin(face) * back, l.z + Math.cos(face) * back, face / D2R, p.eye);
+        return p.placed;
+      },
+      look: (eye: number): Seen[] => {
+        if (this.rig.mode !== 'walk') return [];
+        const ex = this.rig.wx, ez = this.rig.wz, c = this.cover, pl = this.plan, sv = pl?.survey ?? null;
+        /* the woods of 1812 where a document of the time covers the point (Neelov 1839, the French survey of 1812); elsewhere the
+           reconstruction. Today's canopy never hides anything a document leaves open */
+        const wood = c ? (x: number, z: number): number => {
+          const i = Math.round((x - g.x0) / g.dx), j = Math.round((z - g.z0) / g.dz);
+          if (i < 0 || j < 0 || i >= g.cols || j >= g.rows) return 0;
+          const k = j * g.cols + i;
+          const onPlan = !!pl?.covered[k], onSurvey = !!sv?.covered[k];
+          /* where both documents reach and disagree, the wood is uncertain and does not hide the view */
+          if (onPlan && onSurvey) return Math.min(pl!.wood[k] ?? 0, sv!.wood[k] ?? 0);
+          if (onPlan || onSurvey) return onPlan ? pl!.wood[k] ?? 0 : sv!.wood[k] ?? 0;
+          return c.wood[k] ?? 0;
+        } : null;
+        const out: Seen[] = [];
+        for (const f of b.features) {
+          if (!f.point || f.kind === 'road' || f.kind === 'river' || f.kind === 'stream') continue;
+          const l = g.toLocal(f.point.lat, f.point.lng);
+          if (Math.hypot(l.x - ex, l.z - ez) < 40) continue;
+          const lift = f.kind === 'village' || f.kind === 'town' ? 8 : f.kind === 'height' ? 1 : 2.5;
+          out.push({ name: f.name, kind: 'place', sight: sight(g, wood, ex, ez, eye, l.x, l.z, lift) });
+        }
+        for (const u of this.units) {
+          if (u.stale) continue;
+          const l = g.toLocal(u.lat, u.lng);
+          out.push({ name: u.u.name, kind: 'unit', engaged: u.state === 'attacking' || u.moving, sight: sight(g, wood, ex, ez, eye, l.x, l.z, u.u.arm === 'cavalry' || u.u.arm === 'cossacks' ? 3 : 2.2) });
+        }
+        return out;
+      },
+      hhmm: () => { const t = ((Math.floor(this.minutes) % 1440) + 1440) % 1440; return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; },
+      visit: (a: ArchiveSheet) => {
+        const f = featurePoint(a.featureId);
+        if (!f) return;
+        const l = g.toLocal(f.point!.lat, f.point!.lng), face = this.facing(l.x, l.z);
+        /* 260 m in front of the place, looking at it: where the photographer stood is not known */
+        const x = l.x + Math.sin(face) * 260, z = l.z - Math.cos(face) * 260;
+        this.walkTo(x, z, (Math.atan2(l.x - x, -(l.z - z)) / D2R + 360) % 360, 1.6);
+      },
+      texture: (path: string) => this.o.textures + path,
+      link: (id: string) => this.o.onPerspective?.(id),
+    }, this.layer, this.o.perspective);
+    /* the lesson takes the right side: the view's own card waits in its tab, a click away */
+    this.cardFold?.set(true);
+    this.layer.classList.add('cg-g-has-lesson');
+    this.groundLesson.choose(this.groundLesson.perspective);
+    this.steer(10);
   }
 
   /** A view: 0 the whole field from above; then the works on the ground, then the headquarters, at a man's height. */
@@ -511,7 +637,7 @@ export class FieldView {
     this.presets()[i]?.go();
     if (snap) { this.steer(10); }
   }
-  private walkTo(x: number, z: number, bearing: number): void { Object.assign(this.rig, { mode: 'walk', wx: x, wz: z, wb: bearing, wt: -1.5 }); }
+  private walkTo(x: number, z: number, bearing: number, eye = 1.7): void { Object.assign(this.rig, { mode: 'walk', wx: x, wz: z, wb: bearing, wt: -1.5, eye }); }
   /** The side a point belongs to: the side of the record that stands nearest it. */
   private sideAt(x: number, z: number): string {
     const g = this.ground!;
@@ -734,6 +860,7 @@ export class FieldView {
     this.marks.innerHTML = out.join('') + labels.join('');
     if (lesson) this.drawLesson();
     this.drawVerse(lesson);
+    this.groundLesson?.update(this.rig.mode === 'walk' ? `${Math.round(this.rig.wx / 15)},${Math.round(this.rig.wz / 15)}` : 'air');
     /* the readout: where the eye looks, how high the ground is there */
     const ll = g.toLatLng(this.look.x, this.look.z);
     const alt = g.altitude(this.look.x, this.look.z);
@@ -900,7 +1027,7 @@ export class FieldView {
     const o = this.o, c = this.card;
     c.className = 'cg-g-card';
     c.innerHTML = `<p class="cg-g-kick">Земля 1:1 · рельеф по радарной съёмке</p><h3></h3>
-      <div class="cg-g-live" role="group" aria-label="Время боя"><span class="cg-g-clock"></span><button type="button" data-r="0" aria-pressed="false">пауза</button><button type="button" data-r="0.25" aria-pressed="false" title="Замедленно: полёт ядра и рикошеты">×¼</button><button type="button" data-r="1" aria-pressed="true">×1</button><button type="button" data-r="10" aria-pressed="false">×10</button><button type="button" data-r="60" aria-pressed="false">×60</button><button type="button" data-a="cine" aria-pressed="false" title="Урок: только поле, время и одна строка — читается с задней парты (клавиша H)">урок</button></div>
+      <div class="cg-g-live" role="group" aria-label="Время боя"><span class="cg-g-clock"></span><button type="button" data-r="0" aria-pressed="false">пауза</button><button type="button" data-r="0.25" aria-pressed="false" title="Замедленно: полёт ядра и рикошеты">×¼</button><button type="button" data-r="1" aria-pressed="true">×1</button><button type="button" data-r="10" aria-pressed="false">×10</button><button type="button" data-r="60" aria-pressed="false">×60</button><button type="button" data-a="film" class="cg-g-film" aria-pressed="false" title="Фильм боя: планы по фазам пакета — общий план места, с высоты глаз у части, за колонной или конницей, со ставки; время идёт с ускорением, в кульминации медленнее">фильм</button><button type="button" data-a="cine" aria-pressed="false" title="Урок: только поле, время и одна строка — читается с задней парты (клавиша H)">урок</button></div>
       <details class="cg-g-menu" open><summary>Куда смотреть</summary><div class="cg-g-views" role="group" aria-label="Виды"></div></details>
       <details class="cg-g-menu"><summary>Слои</summary>
         <div class="cg-g-toggles">
@@ -950,6 +1077,7 @@ export class FieldView {
       if (t === 'bat') this.bat.on = i.checked;
     });
     c.querySelector('[data-a="cine"]')!.addEventListener('click', () => { if (this.o.lesson) this.o.lesson(); else this.setLesson(!this.lessonOn); });
+    c.querySelector('[data-a="film"]')!.addEventListener('click', () => this.setFilm(!this.film));
     for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-q]')) btn.addEventListener('click', () => this.setQuality(btn.dataset.q as Quality));
     for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-v]')) btn.addEventListener('click', () => {
       this.narrator?.set(btn.dataset.v as Voice);
@@ -992,6 +1120,45 @@ export class FieldView {
     this.grass?.setShare(t.grass);
   }
 
+  /** The film of the battle (field3d/director.ts): «фильм» hands the camera and the pace of the clock to the director, who plays
+   *  the battle shot by shot by its phases; again, or «Выйти из фильма», hands them back where the film stood. `from: 'start'`
+   *  begins at the film's first minute; without it the film goes on from the hour on the clock. */
+  setFilm(on: boolean, from?: 'start'): void {
+    if (!on) {
+      if (!this.film) return;
+      this.film.dispose(); this.film = null;
+      this.camera.fov = 45;
+      this.rigFrom(this.camera.position, this.look);
+      this.card.querySelector('[data-a="film"]')?.setAttribute('aria-pressed', 'false');
+      return;
+    }
+    const g = this.ground, army = this.army, crowd = this.crowd;
+    if (this.film || !g || !army || !crowd) return;
+    this.film = new Director({
+      host: this.o.host, layer: this.layer, ground: g, battle: this.o.battle, ix: this.o.ix, camera: this.camera, army, crowd,
+      villages: this.villages, narrator: this.narrator, cover: this.cover,
+      seek: (m) => { this.sec = m * 60; if (this.o.onMinute) this.o.onMinute(Math.floor(m)); else this.setMinutes(m); },
+      pause: () => this.setRate(0), play: () => this.setRate(1),
+      free: () => this.rigFrom(this.camera.position, this.look),
+      exit: () => this.setFilm(false),
+      ...(this.o.sameTime ? { sameTime: this.o.sameTime } : {}),
+    });
+    this.card.querySelector('[data-a="film"]')?.setAttribute('aria-pressed', 'true');
+    if (from === 'start') this.film.seek(this.film.cut.start);
+    this.setRate(1);
+  }
+  /** The ground's own hand takes the camera where it stands: at a man's height it walks, above it orbits what it looks at. */
+  private rigFrom(eye: THREE.Vector3, at: THREE.Vector3): void {
+    const g = this.ground;
+    if (!g) return;
+    const dx = at.x - eye.x, dz = at.z - eye.z, flat = Math.hypot(dx, dz) || 1, bearing = (Math.atan2(dx, -dz) / D2R + 360) % 360;
+    const above = eye.y - g.heightAt(eye.x, eye.z);
+    if (above < 6) { Object.assign(this.rig, { mode: 'walk', wx: eye.x, wz: eye.z, wb: bearing, wt: Math.min(40, Math.max(-60, Math.atan2(at.y - eye.y, flat) / D2R)), eye: Math.max(1.2, above) }); return; }
+    const d = Math.max(8, eye.distanceTo(at));
+    Object.assign(this.rig, { mode: 'orbit', tx: at.x, tz: at.z, dist: d, pitch: Math.min(88, Math.max(1, Math.asin(Math.min(1, (eye.y - at.y) / d)) / D2R)), bearing });
+    this.clamp();
+  }
+
   /** The lesson: the page has put the panels away; the view keeps at most five names and writes the hour and the phase large. */
   setLesson(on: boolean): void {
     this.lessonOn = on;
@@ -1026,6 +1193,7 @@ export class FieldView {
     if (k === ' ' && !control) { e.stopPropagation(); e.preventDefault(); this.setRate(this.rate > 0 ? 0 : this.lastRate); return; }
     if (k === ' ' || k === 'home' || k === 'end') { e.stopPropagation(); if (!control) e.preventDefault(); return; }
     if ((e.target as HTMLElement)?.closest?.('input,textarea,select')) return;
+    if (k === 'escape' && this.clean) { e.stopPropagation(); e.preventDefault(); this.setClean(false); return; }
     if (k === 'h' || k === 'р' || (k === 'escape' && this.lessonOn)) {
       e.stopPropagation(); e.preventDefault();
       if (this.o.lesson) this.o.lesson(k === 'escape' ? false : undefined); else this.setLesson(k === 'escape' ? false : !this.lessonOn);

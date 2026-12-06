@@ -1,0 +1,41 @@
+{
+ "asof": "2026-12-06",
+ "what": "Листы архива для уроков на земле: карточка предмета, автор, шифр, дата оригинала, условия использования цифровой копии. Позднейший вид места подписан датой съёмки.",
+ "items": [
+  {
+   "id": "loc-shevardino-1911",
+   "file": "loc-ppem-02237.jpg",
+   "title": "Шевардинский редут. Бородино",
+   "titleOriginal": "Shevardinskīĭ redut. Borodino",
+   "creator": "С. М. Прокудин-Горский",
+   "date": "1911",
+   "shot": "Снято в 1911 г., через 99 лет после сражения: вид места, а не боя.",
+   "institution": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+   "callNumber": "LC-P87- 3021",
+   "itemUrl": "https://www.loc.gov/item/2018679980/",
+   "rights": "No known restrictions on publication.",
+   "rightsUrl": "https://hdl.loc.gov/loc.pnp/res.237.prok",
+   "featureId": "shevardino-redoubt",
+   "flag": "V",
+   "check": "Карточка LOC (JSON) 6 декабря 2026 г.: заглавие, дата 1911, шифр LC-P87- 3021, rights_advisory."
+  },
+  {
+   "id": "loc-gorki-1911",
+   "file": "loc-ppem-01456.jpg",
+   "title": "Осень. Этюд у деревни Горки. Бородино",
+   "titleOriginal": "Osenʹ. Ėti︠u︡d u der. Gorki. Borodino",
+   "creator": "С. М. Прокудин-Горский",
+   "date": "1911",
+   "shot": "Снято в 1911 г.: стога и поле у Горок, где в 1812 г. стояла ставка Кутузова; вид места век спустя.",
+   "institution": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+   "callNumber": "LC-P87- 3020",
+   "itemUrl": "https://www.loc.gov/pictures/item/2018679979/",
+   "rights": "No known restrictions on publication.",
+   "rightsUrl": "https://hdl.loc.gov/loc.pnp/res.237.prok",
+   "featureId": null,
+   "place": "Горки",
+   "flag": "V",
+   "check": "Карточка LOC (JSON) 6 декабря 2026 г.: заглавие, дата 1911, шифр LC-P87- 3020, rights_advisory."
+  }
+ ]
+}

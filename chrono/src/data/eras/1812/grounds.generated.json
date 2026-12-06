@@ -1,5 +1,5 @@
 {
- "_generated": "by tools/terrain_borodino.py from the Copernicus DEM GLO-30 tile; do not edit",
+ "_generated": "by tools/terrain_borodino.py and tools/terrain_<ground>.py from the Copernicus DEM GLO-30; do not edit",
  "grounds": [
   {
    "battleId": "borodino",

@@ -1,0 +1,38 @@
+[
+ {
+  "id": "loc-cp873021-shevardino",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+  "title": "С. М. Прокудин-Горский. Shevardinskīĭ redut. Borodino, 1911 (LC-P87- 3021)",
+  "year": 1911,
+  "url": "https://www.loc.gov/item/2018679980/",
+  "host": "library"
+ },
+ {
+  "id": "loc-cp873020-gorki",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+  "title": "С. М. Прокудин-Горский. Osenʹ. Ėti︠u︡d u der. Gorki. Borodino, 1911 (LC-P87- 3020)",
+  "year": 1911,
+  "url": "https://www.loc.gov/pictures/item/2018679979/",
+  "host": "library"
+ },
+ {
+  "id": "labaume-1814",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Э. Лабом (Eugène Labaume), капитан-географ штаба 4-го корпуса",
+  "title": "Relation circonstanciée de la campagne de Russie. Paris: Panckoucke, 1814",
+  "year": 1814,
+  "url": "https://archive.org/details/relationcircons00laba",
+  "host": "facsimile"
+ },
+ {
+  "id": "bogdanovich-1859-2",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "М. И. Богданович",
+  "title": "История Отечественной войны 1812 года, по достоверным источникам. Т. 2. СПб., 1859",
+  "year": 1859,
+  "url": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo72",
+  "host": "facsimile"
+ }
+]

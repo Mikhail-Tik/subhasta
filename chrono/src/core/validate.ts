@@ -219,8 +219,29 @@ const chronicle = z.strictObject({
   personIds: z.array(id).optional(), unitIds: z.array(id).optional(), battleId: id.optional(), provenance,
 });
 
+/* 2.3 — lessons, fires, archive sheets */
+const lesson = z.strictObject({
+  id, kind: z.enum(['ground', 'route']), title: text, battleId: id.optional(), minute: clock.optional(),
+  perspectives: z.array(z.strictObject({ id, label: text, who: text.optional(), featureId: id.optional(), back: z.number().min(0).max(2000).optional(), eye: z.number().min(0.5).max(30), placed: z.string().min(1).max(300), evidence })).optional(),
+  steps: z.array(z.strictObject({ nodeId: id.optional(), fireId: id.optional(), title: z.string().min(1).max(90), note: z.string().max(240).optional() })).optional(),
+  questions: z.strictObject({ middle: z.string().min(1).max(300), senior: z.string().min(1).max(300) }),
+  archive: z.array(id).optional(),
+  map: z.strictObject({ title: text, copies: z.array(z.strictObject({ holder: text, callNumber: text.optional(), url: z.string().url(), note: text })).min(1), status: text.optional(), legendTasks: z.array(text) }).optional(),
+});
+const fire = z.strictObject({
+  id, kind: z.enum(['observation', 'damage-tally']), place: z.strictObject({ name: text, coord: geo.optional(), area: z.array(geo).min(3).optional() }),
+  localisation: z.enum(['point', 'quarter', 'district', 'city', 'unknown']),
+  when: z.strictObject({ calendar: z.enum(['julian', 'gregorian']), start: isoDate, end: isoDate.optional(), label: text }), date: hdate,
+  observed: z.string().min(1).max(400), observer: z.strictObject({ name: text, coord: geo, placed: z.string().min(1).max(300) }).optional(),
+  evidence, note: z.string().max(300).optional(), provenance,
+});
+const archiveSheet = z.strictObject({
+  id, title: text, titleOriginal: text, creator: text, date: text, shot: z.string().min(1).max(300), institution: text, callNumber: text,
+  itemUrl: z.string().url(), rights: text, rightsUrl: z.string().url(), file: text, featureId: id.optional(), place: text.optional(), provenance,
+});
+
 export const eraSchema = z.strictObject({
-  schemaVersion: z.enum(['2.0', '2.1', '2.2']), eraId: id, title: text, curriculumStandard: text,
+  schemaVersion: z.enum(['2.0', '2.1', '2.2', '2.3']), eraId: id, title: text, curriculumStandard: text,
   globalTimelineRange: z.strictObject({ startDate: isoDate, endDate: isoDate }),
   locale: z.literal('ru'), calendar: z.enum(['julian-gregorian', 'gregorian']),
   chapters: z.array(chapter).min(1), regions: z.array(region), synchrony: z.array(node), artworks: z.array(artwork),
@@ -236,6 +257,7 @@ export const eraSchema = z.strictObject({
   })).optional(),
   people: z.array(person).optional(), forces: z.array(force).optional(), arms: z.array(armRecord).optional(), equipment: z.array(equipment).optional(),
   uniforms: z.array(uniform).optional(), battles: z.array(battle).optional(), chronicle: z.array(chronicle).optional(),
+  lessons: z.array(lesson).optional(), fires: z.array(fire).optional(), archive: z.array(archiveSheet).optional(),
 });
 
 /* the mirror must not drift from the types: what the check lets through is a cartridge the engine's types accept */
@@ -471,6 +493,19 @@ export function checkEra(input: unknown, opts: { release?: boolean } = {}): Verd
     sideOk(at, x.side);
     cite(at, [x.provenance, ...x.parts.map((q) => q.provenance)]);
   }
+  /* 2.3: every lesson, fire and archive sheet says where it was read; a lesson names only what the package holds */
+  const sheets = new Set((pkg.archive ?? []).map((a) => a.id)), fireIds = new Set((pkg.fires ?? []).map((f) => f.id));
+  cite('пожары', (pkg.fires ?? []).map((f) => f.provenance)); cite('архив', (pkg.archive ?? []).map((a) => a.provenance));
+  uniq('уроки', (pkg.lessons ?? []).map((l) => l.id)); uniq('пожары', [...fireIds]); uniq('архив', [...sheets]);
+  for (const l of pkg.lessons ?? []) {
+    for (const a of l.archive ?? []) if (!sheets.has(a)) err(`урок «${l.id}»: нет архивного листа «${a}»`);
+    for (const s of l.steps ?? []) {
+      if (s.fireId && !fireIds.has(s.fireId)) err(`урок «${l.id}»: нет записи пожара «${s.fireId}»`);
+      if (s.nodeId && !pkg.synchrony.some((n) => n.id === s.nodeId)) err(`урок «${l.id}»: нет записи синхронии «${s.nodeId}»`);
+    }
+    if (l.kind === 'ground' && !(pkg.battles ?? []).some((b) => b.id === l.battleId)) err(`урок «${l.id}»: нет сражения «${l.battleId}»`);
+  }
+  for (const f of pkg.fires ?? []) if (f.kind === 'observation' && !f.observer && f.localisation === 'unknown') err(`пожар «${f.id}»: наблюдение без наблюдателя и без места`);
   for (const x of pkg.battles ?? []) {
     const at = `сражение «${x.id}»`;
     if (!chapterIds.has(x.chapterId)) err(`${at}: нет главы «${x.chapterId}»`);

@@ -68,7 +68,10 @@ for (const era of readdirSync(eras, { withFileTypes: true }).filter((d) => d.isD
 const tiles = [...want].sort();
 /* the measured battlefields (tools/terrain_*.py): read only when a field is opened at 1:1 */
 const field = existsSync(join(relief, 'field')) ? readdirSync(join(relief, 'field')).sort().map((f) => `field/${f}`) : [];
-const files = ['relief-4k.jpg', 'ink-4k.jpg', ...tiles.map((t) => `hd/${t}.jpg`), ...field];
+/* archive sheets beside the reconstructions (tools/gen_lessons_*.py): each with its item card and terms in the cartridge */
+const archive = existsSync(join(relief, 'archive')) ? readdirSync(join(relief, 'archive')).sort().map((f) => `archive/${f}`) : [];
+if (archive.length) mkdirSync(join(out, 'tex', 'archive'), { recursive: true });
+const files = ['relief-4k.jpg', 'ink-4k.jpg', ...tiles.map((t) => `hd/${t}.jpg`), ...field, ...archive];
 for (const f of files) copyFileSync(join(relief, f), join(out, 'tex', f));
 /* the narrator's recordings (tools/narrate.py), fetched one phase at a time when the voice is on */
 const audioDir = join(root, '..', 'docs', 'audio');
