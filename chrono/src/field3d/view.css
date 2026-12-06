@@ -97,17 +97,39 @@
 .cg-g-clock{font-family:var(--mono,'JetBrains Mono Variable',ui-monospace,monospace);font-size:.92rem;letter-spacing:.04em;color:var(--gold);min-width:5.6em}
 .cg-g-men{font-size:.78rem;line-height:1.35;color:rgba(242,236,225,.78);margin:.35rem 0 0}
 
-/* the frame without panels: the field alone; the clock stays, a tap on it brings the panels back */
-.cg-g-cine .cg-fb,.cg-g-cine .cg-g-pick,.cg-g-cine .cg-g-credit,.cg-g-cine .cg-top,.cg-g-cine .cg-g-marks{opacity:0;pointer-events:none;transition:opacity .4s}
-.cg-g-cine .cg-g-card{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-.cg-g-cine .cg-g-card>*:not(.cg-g-live){display:none}
-.cg-g-cine .cg-g-voice{display:none}
-.cg-g-cine .cg-g-quality{display:none}
-.cg-g-cine .cg-g-live button:not([data-a="cine"]){display:none}
-
 /* the narrator's caption: a subtitle over the lower third, readable over sky and smoke */
 .cg-g-voice{margin-top:.2rem}
 .cg-g-vlabel{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(242,236,225,.6);min-width:5.6em}
 .cg-g-caption{position:absolute;left:50%;bottom:clamp(4.5rem,11vh,7rem);transform:translateX(-50%);max-width:min(60ch,calc(100% - 2rem));margin:0;
   padding:.45rem .8rem;font-size:clamp(.92rem,1.6vw,1.08rem);line-height:1.45;color:#f2ece1;text-align:center;text-wrap:balance;
   background:rgba(7,9,13,.42);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:none}
+
+/* the card's menus: what to look at, the layers, the settings — folded until asked for */
+.cg-g-menu{border-top:1px solid var(--hair);padding-top:.5rem}
+.cg-g-menu>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  font:500 max(.66rem,10px)/1.2 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(242,236,225,.82);padding:.2rem 0}
+.cg-g-menu>summary::-webkit-details-marker{display:none}
+.cg-g-menu>summary::after{content:"+";font:300 1.1rem/1 var(--sans);color:var(--gold)}
+.cg-g-menu[open]>summary::after{content:"−"}
+.cg-g-menu>summary:hover{color:var(--gold)}
+.cg-g-menu>summary:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+.cg-g-menu>*:not(summary){margin-top:.55rem}
+.cg-g-menu .cg-g-live{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.cg-g-card>.cg-x{top:.5rem;right:.5rem}
+.cg-g-card h3{padding-right:2rem}
+
+/* the lesson on the ground: no panels; the hour and the phase written large at the foot of the field; five names at most */
+.cg-g-lesson{display:none}
+.cg-lesson .cg-g-lesson{display:grid;position:absolute;left:var(--side);right:var(--side);bottom:calc(var(--bottom) + .6rem);gap:.5rem;pointer-events:none;
+  text-shadow:0 1px 3px rgba(7,9,13,.9),0 0 26px rgba(7,9,13,.7)}
+.cg-g-l-time{margin:0;font:500 max(5.2vh,38px)/1 var(--mono);letter-spacing:.04em;color:var(--gold);font-variant-numeric:tabular-nums}
+.cg-g-l-line{margin:0;max-width:min(70rem,86vw);font:500 max(3.1vh,23px)/1.22 var(--serif);color:var(--parchment);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cg-g-l-line b{font-weight:600;margin-right:.6rem}
+.cg-g-l-line b::after{content:" ·"}
+.cg-lesson .cg-fb,.cg-lesson .cg-g-card,.cg-lesson .cg-g-credit,.cg-lesson .cg-top,.cg-lesson .cg-g-pick{display:none!important}
+.cg-lesson .cg-g-marks text{font-size:max(2.5vh,17px)}
+.cg-lesson .cg-g-marks text.cg-g-uname{font-size:max(2.5vh,17px)}
+.cg-lesson .cg-g-marks text.cg-g-who{font-size:max(2.8vh,19px)}
+
+.cg-lesson .cg-g-caption{bottom:calc(var(--bottom) + max(15vh,9rem));font-size:max(2.6vh,19px)}

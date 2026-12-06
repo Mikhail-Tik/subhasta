@@ -18,6 +18,7 @@ import { battleClock, unitsAt, type UnitAt } from '../core/battle';
 import type { EraIndex } from '../core/era';
 import { D2R } from '../core/math';
 import { PALETTE } from '../globe/tokens';
+import { foldable } from '../ui/fold';
 import type { AtmosphereSpan, BattleUnit, Evidence, FieldFeature, TacticalBattle } from '../types/chronoglobe';
 import { AIR_GLSL, airOf, dayOfYear, localSun, MATERIAL, skyDome } from './common';
 import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from './crowd';
@@ -48,6 +49,10 @@ export interface FieldViewOptions {
   audio?: string;
   /** the room the panels take: the view centres itself in the rest */
   inset(): { left: number; bottom: number };
+  /** the lesson (H): the page puts every panel away; without an argument it toggles */
+  lesson?(on?: boolean): void;
+  /** to the next or the previous phase the sources name (a presenter's remote: PageDown, PageUp) */
+  phase?(dir: 1 | -1): void;
 }
 
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -115,6 +120,11 @@ export class FieldView {
   private readonly size = new THREE.Vector2();
   private readonly want = new THREE.Vector3();
   private readonly at = new THREE.Vector3();
+  /* the lesson: only the field, the hour and one line; at most five names on the ground */
+  private lessonOn = false;
+  private readonly lessonBox = document.createElement('div');
+  private lessonKey = '';
+  private lastRate = 1;
 
   constructor(o: FieldViewOptions) {
     this.o = o;
@@ -132,9 +142,12 @@ export class FieldView {
     credit.textContent = `Рельеф: ${o.ground.source.notice}`;
     const loading = document.createElement('p');
     loading.className = 'cg-g-loading'; loading.textContent = 'Поднимается рельеф поля…';
-    this.layer.append(this.card, this.pickCard, credit, loading);
+    this.lessonBox.className = 'cg-g-lesson';
+    this.lessonBox.setAttribute('aria-live', 'polite');
+    this.layer.append(this.card, this.pickCard, credit, loading, this.lessonBox);
     if (this.narrator) this.layer.append(this.narrator.caption);
     o.host.append(this.layer);
+    foldable(this.card, { key: 'card', label: 'Вид и слои', host: this.layer, edge: 'right' });
     this.scene.add(this.sky.mesh);
     this.listen();
   }
@@ -366,7 +379,7 @@ export class FieldView {
     cancelAnimationFrame(this.raf);
     this.o.renderer.info.autoReset = true;
     this.narrator?.dispose();
-    this.o.host.classList.remove('cg-g-cine');
+    if (!this.o.lesson) this.o.host.classList.remove('cg-lesson');
     removeEventListener('keydown', this.onKeyDown, true); removeEventListener('keyup', this.onKeyUp); removeEventListener('blur', this.onBlur);
     if (this.trailMesh) this.trailMesh.geometry.dispose();
     for (const d of this.owned) d.dispose();
@@ -645,6 +658,11 @@ export class FieldView {
     };
     const out: string[] = [];
     const labels: string[] = [];
+    /* the lesson keeps at most five names: the commanders-in-chief, then the parts that are attacking at this hour, nearest
+       the middle of the screen; no village and no work is named unless it is picked */
+    const lesson = this.lessonOn;
+    const attackers: { d: number; svg: string; box: { x: number; y: number; w: number; h: number } }[] = [];
+    const fs = Math.max(17, h * 0.025);        // the lesson's type: 2.5 % of the screen's height
     const pickedId = this.picked?.kind === 'unit' ? this.picked.x.u.id : this.picked?.kind === 'place' ? this.picked.f.id : this.picked?.kind === 'hq' ? `hq:${this.picked.who}` : '';
     /* places */
     for (const f of b.features) {
@@ -658,7 +676,7 @@ export class FieldView {
       out.push(`<g class="${cls}" data-k="place:${esc(f.id)}">${work ? `<rect x="${(s[0] - 4).toFixed(1)}" y="${(s[1] - 4).toFixed(1)}" width="8" height="8"/>` : `<circle cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="3.2"/>`}`);
       const name = short(f.name), tw = name.length * (work ? 6.6 : 7.4) + 6;
       const box = { x: s[0] + 8, y: s[1] - 20, w: tw, h: 17 };
-      if (on || free(box)) labels.push(`<text class="${cls}" data-k="place:${esc(f.id)}" x="${(s[0] + 9).toFixed(1)}" y="${(s[1] - 9).toFixed(1)}">${esc(name)}</text>`);
+      if (on || (!lesson && free(box))) labels.push(`<text class="${cls}" data-k="place:${esc(f.id)}" x="${(s[0] + 9).toFixed(1)}" y="${(s[1] - 9).toFixed(1)}">${esc(name)}</text>`);
       out.push('</g>');
     }
     /* units: a sign on a pole over the spot the record puts them at; the signs are reserved first, so no name covers one */
@@ -682,7 +700,12 @@ export class FieldView {
         + `<rect x="${(s[0] - 11).toFixed(1)}" y="${(top - 6).toFixed(1)}" width="22" height="12" fill="${col}"/>${sign}</g>`);
       const name = short(x.u.name), tw = name.length * 6.2 + 6;
       const box = { x: s[0] + 14, y: top - 9, w: tw, h: 15 };
-      if (on || (!behind && free(box))) labels.push(`<text class="cg-g-uname${x.stale ? ' cg-g-stale' : ''}${on ? ' cg-g-on' : ''}" data-k="unit:${esc(x.u.id)}" x="${(s[0] + 15).toFixed(1)}" y="${(top + 0.5).toFixed(1)}">${esc(name)}</text>`);
+      const svg = `<text class="cg-g-uname${x.stale ? ' cg-g-stale' : ''}${on ? ' cg-g-on' : ''}" data-k="unit:${esc(x.u.id)}" x="${(s[0] + 15).toFixed(1)}" y="${(top + 0.5).toFixed(1)}">${esc(name)}</text>`;
+      if (lesson) {
+        if (on) labels.push(svg);
+        else if (x.state === 'attacking' && !behind) attackers.push({ d: Math.hypot(s[0] - w / 2, s[1] - h / 2), svg, box: { x: s[0] + 14, y: top - fs * 0.7, w: name.length * fs * 0.62 + 8, h: fs * 1.4 } });
+      }
+      else if (on || (!behind && free(box))) labels.push(svg);
     }
     /* headquarters: who stood where, by the latest record up to this hour */
     const at = battleClock(b);
@@ -693,9 +716,12 @@ export class FieldView {
       if (!s) continue;
       const on = pickedId === `hq:${who}`;
       out.push(`<g class="cg-g-hq${on ? ' cg-g-on' : ''}" data-k="hq:${esc(who)}"><line x1="${s[0].toFixed(1)}" y1="${s[1].toFixed(1)}" x2="${s[0].toFixed(1)}" y2="${(s[1] - 46).toFixed(1)}"/><path d="M${s[0].toFixed(1)} ${(s[1] - 46).toFixed(1)} l15 5 l-15 5z"/></g>`);
-      if (on || free({ x: s[0] + 18, y: s[1] - 52, w: who.length * 8 + 8, h: 17 })) labels.push(`<text class="cg-g-who" data-k="hq:${esc(who)}" x="${(s[0] + 19).toFixed(1)}" y="${(s[1] - 39).toFixed(1)}">${esc(who)}</text>`);
+      const chief = /Кутузов|Наполеон/.test(who);
+      if (on || ((!lesson || chief) && free({ x: s[0] + 18, y: s[1] - 52, w: who.length * 8 + 8, h: 17 }))) labels.push(`<text class="cg-g-who" data-k="hq:${esc(who)}" x="${(s[0] + 19).toFixed(1)}" y="${(s[1] - 39).toFixed(1)}">${esc(who)}</text>`);
     }
+    if (lesson) for (const a of attackers.sort((p, q) => p.d - q.d)) { if (labels.length >= 5) break; if (free(a.box)) labels.push(a.svg); }
     this.marks.innerHTML = out.join('') + labels.join('');
+    if (lesson) this.drawLesson();
     /* the readout: where the eye looks, how high the ground is there */
     const ll = g.toLatLng(this.look.x, this.look.z);
     const alt = g.altitude(this.look.x, this.look.z);
@@ -707,6 +733,27 @@ export class FieldView {
     }
     this.readout.textContent = `${ll.lat.toFixed(4)}° с. ш. · ${ll.lng.toFixed(4)}° в. д. · земля ${alt.toFixed(0)} м над морем · глаз ${Math.max(0, above).toFixed(0)} м над землёй`;
     this.drawPick();
+  }
+
+  /** The lesson's one line: the hour, large, and the phase the sources put at it. */
+  private drawLesson(): void {
+    const b = this.o.battle, at = battleClock(b);
+    let cur: TacticalBattle['phases'][number] | null = null, curM = -Infinity;
+    for (const p of b.phases) { const m = at(p.time, p.date); if (m <= this.minutes && m >= curM) { cur = p; curM = m; } }
+    const t = ((Math.floor(this.minutes) % 1440) + 1440) % 1440;
+    const hhmm = `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+    const key = `${hhmm}|${cur?.title ?? ''}`;
+    if (key === this.lessonKey) return;
+    this.lessonKey = key;
+    this.lessonBox.replaceChildren();
+    const time = document.createElement('p'); time.className = 'cg-g-l-time'; time.textContent = hhmm;
+    const line = document.createElement('p'); line.className = 'cg-g-l-line';
+    if (cur) {
+      const head = document.createElement('b'); head.textContent = cur.title;
+      const text = document.createElement('span'); text.textContent = cur.text;
+      line.append(head, text);
+    }
+    this.lessonBox.append(time, line);
   }
 
   private drawPick(): void {
@@ -798,18 +845,22 @@ export class FieldView {
     const o = this.o, c = this.card;
     c.className = 'cg-g-card';
     c.innerHTML = `<p class="cg-g-kick">Земля 1:1 · рельеф по радарной съёмке</p><h3></h3>
-      <div class="cg-g-views" role="group" aria-label="Виды"></div>
-      <div class="cg-g-live" role="group" aria-label="Время боя"><span class="cg-g-clock"></span><button type="button" data-r="0" aria-pressed="false">пауза</button><button type="button" data-r="1" aria-pressed="true">×1</button><button type="button" data-r="10" aria-pressed="false">×10</button><button type="button" data-r="60" aria-pressed="false">×60</button><button type="button" data-a="cine" aria-pressed="false" title="Кадр без панелей (клавиша H)">кадр</button></div>
-      <div class="cg-g-live cg-g-quality" role="group" aria-label="Качество картинки"><span class="cg-g-vlabel">качество</span><button type="button" data-q="auto" aria-pressed="true" title="По устройству; разрешение подстраивается под скорость кадра">авто</button><button type="button" data-q="high" aria-pressed="false" title="Компьютер учителя с видеокартой, проектор">высокое</button><button type="button" data-q="mid" aria-pressed="false" title="Ноутбук без видеокарты">среднее</button><button type="button" data-q="low" aria-pressed="false" title="Планшет, телефон, старый компьютер">лёгкое</button></div>
-      <div class="cg-g-live cg-g-voice" role="group" aria-label="Голос рассказчика" hidden><span class="cg-g-vlabel">голос</span><button type="button" data-v="off" aria-pressed="true">выкл</button><button type="button" data-v="ru" aria-pressed="false">рус</button><button type="button" data-v="en" aria-pressed="false">англ</button></div>
-      <div class="cg-g-toggles">
-        <label><input type="checkbox" data-t="contours"> горизонтали через 2,5 м</label>
-        <label><input type="checkbox" data-t="cover"> где высота земли — оценка</label>
-      </div>
-      <div class="cg-g-bat" role="group" aria-label="Мерка">
-        <label><input type="checkbox" data-t="bat"> мерка: батальон 500 чел.</label>
-        <span><button type="button" data-f="line" aria-pressed="true">линия</button><button type="button" data-f="column" aria-pressed="false">колонна</button><button type="button" data-f="square" aria-pressed="false">каре</button><button type="button" data-a="march" aria-pressed="false">шагом</button><button type="button" data-a="place">поставить…</button><button type="button" data-a="near">встать рядом</button></span>
-      </div>
+      <div class="cg-g-live" role="group" aria-label="Время боя"><span class="cg-g-clock"></span><button type="button" data-r="0" aria-pressed="false">пауза</button><button type="button" data-r="1" aria-pressed="true">×1</button><button type="button" data-r="10" aria-pressed="false">×10</button><button type="button" data-r="60" aria-pressed="false">×60</button><button type="button" data-a="cine" aria-pressed="false" title="Урок: только поле, время и одна строка — читается с задней парты (клавиша H)">урок</button></div>
+      <details class="cg-g-menu" open><summary>Куда смотреть</summary><div class="cg-g-views" role="group" aria-label="Виды"></div></details>
+      <details class="cg-g-menu"><summary>Слои</summary>
+        <div class="cg-g-toggles">
+          <label><input type="checkbox" data-t="contours"> горизонтали через 2,5 м</label>
+          <label><input type="checkbox" data-t="cover"> где высота земли — оценка</label>
+        </div>
+        <div class="cg-g-bat" role="group" aria-label="Мерка">
+          <label><input type="checkbox" data-t="bat"> мерка: батальон 500 чел.</label>
+          <span><button type="button" data-f="line" aria-pressed="true">линия</button><button type="button" data-f="column" aria-pressed="false">колонна</button><button type="button" data-f="square" aria-pressed="false">каре</button><button type="button" data-a="march" aria-pressed="false">шагом</button><button type="button" data-a="place">поставить…</button><button type="button" data-a="near">встать рядом</button></span>
+        </div>
+      </details>
+      <details class="cg-g-menu"><summary>Настройки</summary>
+        <div class="cg-g-live cg-g-quality" role="group" aria-label="Качество картинки"><span class="cg-g-vlabel">качество</span><button type="button" data-q="auto" aria-pressed="true" title="По устройству; разрешение подстраивается под скорость кадра">авто</button><button type="button" data-q="high" aria-pressed="false" title="Компьютер учителя с видеокартой, проектор">высокое</button><button type="button" data-q="mid" aria-pressed="false" title="Ноутбук без видеокарты">среднее</button><button type="button" data-q="low" aria-pressed="false" title="Планшет, телефон, старый компьютер">лёгкое</button></div>
+        <div class="cg-g-live cg-g-voice" role="group" aria-label="Голос рассказчика" hidden><span class="cg-g-vlabel">голос</span><button type="button" data-v="off" aria-pressed="true">выкл</button><button type="button" data-v="ru" aria-pressed="false">рус</button><button type="button" data-v="en" aria-pressed="false">англ</button></div>
+      </details>
       <div class="cg-g-air" aria-live="polite"></div>
       <details class="cg-g-how"><summary>Что здесь точно, а что — нет</summary></details>`;
     (c.querySelector('h3') as HTMLElement).textContent = o.ground.name;
@@ -843,16 +894,13 @@ export class FieldView {
       if (t === 'cover' && u) u.uShowCover!.value = i.checked ? 1 : 0;
       if (t === 'bat') this.bat.on = i.checked;
     });
-    c.querySelector('[data-a="cine"]')!.addEventListener('click', () => this.cine());
+    c.querySelector('[data-a="cine"]')!.addEventListener('click', () => { if (this.o.lesson) this.o.lesson(); else this.setLesson(!this.lessonOn); });
     for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-q]')) btn.addEventListener('click', () => this.setQuality(btn.dataset.q as Quality));
     for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-v]')) btn.addEventListener('click', () => {
       this.narrator?.set(btn.dataset.v as Voice);
       for (const o2 of c.querySelectorAll('[data-v]')) o2.setAttribute('aria-pressed', String(o2 === btn));
     });
-    for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-r]')) btn.addEventListener('click', () => {
-      this.rate = Number(btn.dataset.r);
-      for (const o2 of c.querySelectorAll('[data-r]')) o2.setAttribute('aria-pressed', String(o2 === btn));
-    });
+    for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-r]')) btn.addEventListener('click', () => this.setRate(Number(btn.dataset.r)));
     for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-f]')) btn.addEventListener('click', () => {
       this.form(btn.dataset.f as Formation);
       for (const o2 of c.querySelectorAll('[data-f]')) o2.setAttribute('aria-pressed', String(o2 === btn));
@@ -889,10 +937,18 @@ export class FieldView {
     this.grass?.setShare(t.grass);
   }
 
-  /** The frame without the panels: only the field, the clock and a way back (H, Esc, or a tap on the clock). */
-  private cine(on = !this.o.host.classList.contains('cg-g-cine')): void {
-    this.o.host.classList.toggle('cg-g-cine', on);
+  /** The lesson: the page has put the panels away; the view keeps at most five names and writes the hour and the phase large. */
+  setLesson(on: boolean): void {
+    this.lessonOn = on;
+    this.lessonKey = '';
+    if (!this.o.lesson) this.o.host.classList.toggle('cg-lesson', on);
     this.card.querySelector('[data-a="cine"]')?.setAttribute('aria-pressed', String(on));
+  }
+  /** The speed of the battle's clock: 0 holds it. */
+  private setRate(r: number): void {
+    this.rate = r;
+    if (r > 0) this.lastRate = r;
+    for (const o2 of this.card.querySelectorAll('[data-r]')) o2.setAttribute('aria-pressed', String(Number((o2 as HTMLElement).dataset.r) === r));
   }
   private fillViews(): void {
     const box = this.card.querySelector('.cg-g-views') as HTMLElement;
@@ -912,9 +968,15 @@ export class FieldView {
     const control = (e.target as HTMLElement)?.closest?.('input,textarea,select,button,summary');
     /* the film's own keys (space, Home, End: play and jump the film) wait while the ground is open; a focused control keeps
        its own use of them */
+    if (k === ' ' && !control) { e.stopPropagation(); e.preventDefault(); this.setRate(this.rate > 0 ? 0 : this.lastRate); return; }
     if (k === ' ' || k === 'home' || k === 'end') { e.stopPropagation(); if (!control) e.preventDefault(); return; }
     if ((e.target as HTMLElement)?.closest?.('input,textarea,select')) return;
-    if (k === 'h' || (k === 'escape' && this.o.host.classList.contains('cg-g-cine'))) { this.cine(k === 'h' ? undefined : false); e.preventDefault(); return; }
+    if (k === 'h' || k === 'р' || (k === 'escape' && this.lessonOn)) {
+      e.stopPropagation(); e.preventDefault();
+      if (this.o.lesson) this.o.lesson(k === 'escape' ? false : undefined); else this.setLesson(k === 'escape' ? false : !this.lessonOn);
+      return;
+    }
+    if (k === 'pagedown' || k === 'pageup') { e.stopPropagation(); e.preventDefault(); this.o.phase?.(k === 'pagedown' ? 1 : -1); return; }
     if (!['w', 'a', 's', 'd', 'q', 'e', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift'].includes(k)) return;
     if (this.rig.mode === 'walk') { this.keys.add(k); e.preventDefault(); return; }
     const rig = this.rig, b = rig.bearing * D2R, s = rig.dist * 0.06;

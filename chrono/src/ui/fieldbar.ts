@@ -5,6 +5,7 @@
    and the hour: the plate above it draws every unit where the sources put it at that hour. */
 import { formatDual, isoToJdn, jdnToIso } from '../core/calendar';
 import type { TacticalBattle } from '../types/chronoglobe';
+import { foldable, type Fold } from './fold';
 
 export interface FieldBarActions {
   minutes(m: number): void;
@@ -13,6 +14,8 @@ export interface FieldBarActions {
   touched(): void;
   /** the picture over the same hours: the plan on the globe, or the ground at 1:1 (where the battle has one) */
   view?(mode: 'plan' | 'ground'): void;
+  /** the panel was put away or brought back: the picture takes or gives back its room */
+  folded?(): void;
 }
 
 const clock = (m: number): string => { const d = ((m % 1440) + 1440) % 1440; return `${String(Math.floor(d / 60)).padStart(2, '0')}:${String(Math.round(d % 60)).padStart(2, '0')}`; };
@@ -30,6 +33,7 @@ export class FieldBar {
   private battle: TacticalBattle | null = null;
   private stamps: { m: number; label: string; title: string; text: string }[] = [];
   private timer = 0;
+  private readonly fold: Fold;
   value = 0;
 
   /** `key`: the sides as the plan colours them. */
@@ -90,9 +94,21 @@ export class FieldBar {
     links.append(more, up);
     e.append(head, this.views, row, this.phase, legend, note, links);
     host.append(e);
+    this.fold = foldable(e, { key: 'fb', label: 'Часы боя', host, edge: 'left', chipClass: 'cg-chip-fb', onChange: () => { this.act.folded?.(); this.act.touched(); } });
   }
 
-  get open(): boolean { return !this.element.hidden; }
+  /** On the screen and taking room: shown for a battle and not put away. */
+  get open(): boolean { return !this.element.hidden && !this.fold.folded; }
+  /** The hours of the phases the sources name, in order: for «next» and «back» from the keys or a presenter's remote. */
+  get phaseMinutes(): number[] { return this.stamps.map((s) => s.m); }
+  /** The phase in force at this minute: its hour as the source says it, its title and its text. */
+  phaseAt(m: number): { label: string; title: string; text: string } | null {
+    let cur: (typeof this.stamps)[number] | null = null;
+    for (const s of this.stamps) if (s.m <= m) cur = s;
+    return cur;
+  }
+  /** Plays or stops the hours, as the ▶ does. */
+  toggle(): void { if (this.timer) this.stop(); else this.start(); }
 
   /** Which picture the buttons show as chosen. */
   setView(mode: 'plan' | 'ground'): void { for (const b of this.views.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.view === mode)); }

@@ -1,7 +1,7 @@
 [
  {
   "id": "col-ga-1-1",
-  "label": "1-й армейский корпус · маршал",
+  "label": "1-й армейский корпус · Даву",
   "faction": "coalition",
   "style": "solid-advance",
   "scale": "operational",
@@ -42,7 +42,7 @@
  },
  {
   "id": "col-ga-1-2",
-  "label": "1-й армейский корпус · маршал",
+  "label": "1-й армейский корпус · Даву",
   "faction": "coalition",
   "style": "retreat-dashed",
   "scale": "operational",
@@ -77,7 +77,7 @@
  },
  {
   "id": "col-ga-cav-1",
-  "label": "Авангард Великой армии (резервная кавалерия) под…",
+  "label": "Авангард Великой армии · Мюрат",
   "faction": "coalition",
   "style": "solid-advance",
   "scale": "operational",
@@ -200,7 +200,7 @@
  },
  {
   "id": "col-ga-4-2",
-  "label": "4-й армейский корпус (итальянский) · Италии",
+  "label": "4-й армейский корпус (итальянский) · Богарне",
   "faction": "coalition",
   "style": "retreat-dashed",
   "scale": "operational",
@@ -247,7 +247,7 @@
  },
  {
   "id": "col-ru-1-1",
-  "label": "1-я Западная армия · инфантерии",
+  "label": "1-я Западная армия · Барклай-де-Толли",
   "faction": "russia",
   "style": "retreat-dashed",
   "scale": "operational",
@@ -288,7 +288,7 @@
  },
  {
   "id": "col-ru-2-1",
-  "label": "2-я Западная армия · инфантерии",
+  "label": "2-я Западная армия · Багратион",
   "faction": "russia",
   "style": "retreat-dashed",
   "scale": "operational",
@@ -323,7 +323,7 @@
  },
  {
   "id": "col-ru-3-1",
-  "label": "3-я Резервная обсервационная армия · кавалерии",
+  "label": "3-я Резервная обсервационная армия · Тормасов",
   "faction": "russia",
   "style": "retreat-dashed",
   "scale": "operational",
@@ -376,7 +376,7 @@
  },
  {
   "id": "col-ru-main-1",
-  "label": "Главная (соединённая) армия под командованием М. И.…",
+  "label": "Главная армия · Кутузов",
   "faction": "russia",
   "style": "retreat-dashed",
   "scale": "operational",
@@ -453,7 +453,7 @@
  },
  {
   "id": "col-ru-main-2",
-  "label": "Главная (соединённая) армия под командованием М. И.…",
+  "label": "Главная армия · Кутузов",
   "faction": "russia",
   "style": "solid-advance",
   "scale": "operational",
@@ -482,7 +482,7 @@
  },
  {
   "id": "col-ru-rearguard-1",
-  "label": "Арьергард главной армии (М. А. Милорадович) · Милорадович",
+  "label": "Арьергард главной армии · Милорадович",
   "faction": "russia",
   "style": "retreat-dashed",
   "scale": "operational",
@@ -599,7 +599,7 @@
  },
  {
   "id": "col-ga-2-1",
-  "label": "2-й армейский корпус · маршал",
+  "label": "2-й армейский корпус · Удино",
   "faction": "coalition",
   "style": "solid-advance",
   "scale": "operational",
@@ -640,7 +640,7 @@
  },
  {
   "id": "col-ga-2-2",
-  "label": "2-й армейский корпус · маршал",
+  "label": "2-й армейский корпус · Удино",
   "faction": "coalition",
   "style": "retreat-dashed",
   "scale": "operational",
@@ -681,7 +681,7 @@
  },
  {
   "id": "col-ga-9-2",
-  "label": "9-й армейский корпус · маршал",
+  "label": "9-й армейский корпус · Виктор",
   "faction": "coalition",
   "style": "retreat-dashed",
   "scale": "operational",
@@ -716,7 +716,7 @@
  },
  {
   "id": "col-ru-c1-1",
-  "label": "1-й пехотный корпус (отдельный корпус на петербургском…",
+  "label": "1-й пехотный корпус · Витгенштейн",
   "faction": "russia",
   "style": "retreat-dashed",
   "scale": "operational",
@@ -763,7 +763,7 @@
  },
  {
   "id": "col-ru-c1-2",
-  "label": "1-й пехотный корпус (отдельный корпус на петербургском…",
+  "label": "1-й пехотный корпус · Витгенштейн",
   "faction": "russia",
   "style": "solid-advance",
   "scale": "operational",
@@ -822,7 +822,7 @@
  },
  {
   "id": "col-ru-danube-2",
-  "label": "Дунайская (Молдавская) армия; с 21 сентября (3 октября) —…",
+  "label": "Дунайская армия · Чичагов",
   "faction": "russia",
   "style": "solid-advance",
   "scale": "operational",
@@ -904,7 +904,7 @@
  },
  {
   "id": "col-ga-austria-1",
-  "label": "Австрийский вспомогательный (обсервационный) корпус ·…",
+  "label": "Австрийский вспомогательный корпус · Шварценберг",
   "faction": "coalition",
   "style": "solid-advance",
   "scale": "operational",
@@ -939,7 +939,7 @@
  },
  {
   "id": "col-ru-27div-1",
-  "label": "Отряд Д. П. Неверовского (27-я пехотная дивизия с…",
+  "label": "Отряд Д. П. Неверовского",
   "faction": "russia",
   "style": "retreat-dashed",
   "scale": "operational",
@@ -968,7 +968,7 @@
  },
  {
   "id": "col-ru-vanguard-2",
-  "label": "Авангард главной армии в преследовании (М. А. Милорадович)…",
+  "label": "Авангард главной армии в преследовании · Милорадович",
   "faction": "russia",
   "style": "solid-advance",
   "scale": "operational",
@@ -997,7 +997,7 @@
  },
  {
   "id": "col-ga-2",
-  "label": "Великая армия · I",
+  "label": "Великая армия · Наполеон I",
   "faction": "coalition",
   "style": "retreat-dashed",
   "scale": "operational",
@@ -1026,7 +1026,7 @@
  },
  {
   "id": "col-ru-militia-spb-2",
-  "label": "Петербургское ополчение (при корпусе Витгенштейна)",
+  "label": "Петербургское ополчение",
   "faction": "russia",
   "style": "solid-advance",
   "scale": "operational",
@@ -1131,7 +1131,7 @@
  },
  {
   "id": "col-ru-c6-1",
-  "label": "6-й пехотный корпус · инфантерии",
+  "label": "6-й пехотный корпус · Дохтуров",
   "faction": "russia",
   "style": "retreat-dashed",
   "scale": "operational",

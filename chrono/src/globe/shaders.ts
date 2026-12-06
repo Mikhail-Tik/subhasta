@@ -17,20 +17,48 @@ uniform vec4 rect;            /* where this piece lies on the whole earth: u0, v
 varying vec2 vUv;
 float lum(vec3 c){ return dot(c, vec3(.299, .587, .114)); }
 float wm(vec2 u){ vec3 c = texture2D(map, u).rgb; return smoothstep(.012, .075, c.b - max(c.r, c.g)); }
+/* how much a colour looks like a painted river against the land round it: darker, and bluer than that land */
+float th(vec3 q, vec3 avg){ return smoothstep(.03, .11, avg.r - q.r) * smoothstep(0.0, .05, (q.b - q.r) - (avg.b - avg.r)); }
 void main(){
   vec3 c = texture2D(map, vUv).rgb;
-  float sr = texture2D(shade, mix(rect.xy, rect.zw, vUv)).r;
-  float l = lum(c);
+  /* the shade (hillshade, 4k for the whole earth) is soft-sampled: read through the sharp theatre tiles its texels drew river
+     valleys as stepped grooves */
+  vec2 su = mix(rect.xy, rect.zw, vUv);
+  float sr = 0.0;
+  for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) sr += texture2D(shade, su + vec2(float(i) / 4096.0, float(j) / 2048.0) * 1.3).r;
+  sr /= 9.0;
   float wa = 0.0;
-  for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) wa += wm(vUv + vec2(float(i), float(j)) * texel * 2.2);
-  wa /= 25.0;
+  vec3 avg = vec3(0.0);
+  for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) {
+    vec2 u = vUv + vec2(float(i), float(j)) * texel * 2.2;
+    wa += wm(u); avg += texture2D(map, u).rgb;
+  }
+  wa /= 25.0; avg /= 25.0;
+  /* a river painted into the map is a thin thread darker and bluer than the land round it: it takes the land's colour here, because
+     the rivers are drawn as smooth lines over the globe (linework.ts) and the painted copy, a few kilometres off, read as an
+     embossed frontier beside them. The land's colour is the mean of the neighbours that are not darker than the neighbourhood. */
+  vec3 la = vec3(0.0); float ls = 0.0;
+  for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) {
+    vec3 q = texture2D(map, vUv + vec2(float(i), float(j)) * texel * 2.2).rgb;
+    float w = step(avg.r - .03, q.r);
+    la += q * w; ls += w;
+  }
+  /* a pixel of the thread, or one beside it (the painted line is two or three pixels wide with soft edges) */
+  float thread = th(c, avg);
+  for (int k = 0; k < 4; k++) {
+    vec2 d = k == 0 ? vec2(1., 0.) : k == 1 ? vec2(-1., 0.) : k == 2 ? vec2(0., 1.) : vec2(0., -1.);
+    thread = max(thread, .85 * th(texture2D(map, vUv + d * texel).rgb, avg) * step(.015, avg.r - c.r));
+  }
+  thread *= 1.0 - smoothstep(.22, .42, wa);
+  c = mix(c, ls > .5 ? la / ls : avg, thread);
+  float l = lum(c);
   float water = smoothstep(.34, .66, wa);
   vec3 land = mix(vec3(.034, .044, .060), vec3(.56, .52, .42), pow(l, 1.5));
   land += (c - l) * .34;
-  land *= mix(.5, 1.32, smoothstep(.25, .95, sr));
+  land *= mix(.56, 1.28, smoothstep(.25, .95, sr));
   vec3 sea = mix(vec3(.012, .022, .040), vec3(.03, .05, .085), sr);
   vec3 col = mix(land, sea, water);
-  float coast = smoothstep(.22, .5, wa) * (1.0 - smoothstep(.5, .78, wa));
+  float coast = smoothstep(.36, .5, wa) * (1.0 - smoothstep(.5, .78, wa));
   col += vec3(.10, .14, .19) * coast;
   gl_FragColor = vec4(col, water);
 }`;

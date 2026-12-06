@@ -277,3 +277,41 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
   .cg-quote-text{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){.cg-gl,.cg-labels,.cg-load,.cg-hint,.cg-quote-text span,.cg-quote-by,.cg-top,.cg-tl,.cg-film,.cg-pin{transition:none}}
+
+/* ───────── panels that put themselves away (ui/fold.ts) ───────── */
+.cg-foldable{position:absolute}
+.cg-x{position:absolute;top:.35rem;right:.35rem;z-index:2;width:2.1rem;height:2.1rem;display:grid;place-items:center;padding:0;margin:0;appearance:none;background:none;border:0;
+  font:300 1.45rem/1 var(--sans);color:rgba(242,236,225,.55);cursor:pointer;transition:color .2s}
+.cg-x:hover{color:var(--gold)}
+.cg-x:focus-visible{outline:1px solid var(--gold);outline-offset:-2px}
+.cg-folded-away{display:none!important}
+.cg-chip{position:absolute;top:clamp(5rem,10vh,7.5rem);z-index:5;appearance:none;margin:0;padding:.62rem .85rem .58rem;min-height:36px;cursor:pointer;
+  font:500 max(.66rem,10px)/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--parchment);
+  background:rgba(7,9,13,.58);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--hair);transition:color .2s,border-color .2s}
+.cg-chip:hover,.cg-chip:focus-visible{color:var(--gold);border-color:rgba(212,175,55,.6);outline:0}
+.cg-chip-left{left:var(--side)}
+.cg-chip-left::after{content:"  ›";white-space:pre;color:var(--gold)}
+.cg-chip-right{right:var(--side)}
+.cg-chip-right::before{content:"‹  ";white-space:pre;color:var(--gold)}
+.cg-chip-alt{top:auto;bottom:calc(var(--bottom) + 15.5rem)}
+.cg:not(.cg-in-field) .cg-chip-fb,.cg-in-field .cg-chip-alt,.cg-lesson .cg-chip{display:none}
+.cg-alt>.cg-x{top:-2.4rem;right:-.35rem}
+.cg-fb>.cg-x{top:.4rem;right:.4rem}
+
+/* ───────── the lesson (H): the picture, the date, one line of story, the line of time ───────── */
+.cg-link-lesson[aria-pressed="true"]{color:var(--gold)}
+.cg-lesson-exit{display:none}
+.cg-lesson .cg-lesson-exit{display:block;position:absolute;right:var(--side);top:calc(var(--top) - .35rem);z-index:6;appearance:none;margin:0;cursor:pointer;
+  padding:.55rem .8rem;font:500 max(.72rem,11px)/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(242,236,225,.7);
+  background:rgba(7,9,13,.45);border:1px solid var(--hair)}
+.cg-lesson .cg-lesson-exit:hover{color:var(--gold)}
+.cg-lesson .cg-top,.cg-lesson .cg-triad,.cg-lesson .cg-air,.cg-lesson .cg-hint,.cg-lesson .cg-alt,.cg-lesson .cg-quote,.cg-lesson .cg-title .cg-kick,.cg-lesson .cg-room{display:none!important}
+.cg-lesson .cg-h1{font-size:max(8vh,44px);margin:.2rem 0 .7rem}
+.cg-lesson .cg-sub{font:500 max(3.1vh,22px)/1.2 var(--sans);color:var(--parchment)}
+.cg-lesson .cg-film{bottom:calc(var(--bottom) + 5.2rem)}
+.cg-lesson .cg-cap{max-width:min(64rem,72vw);font-size:max(3.6vh,26px);line-height:1.18;margin:0;text-shadow:0 1px 18px rgba(7,9,13,.85)}
+.cg-lesson .cg-lab-name{font-size:max(2.5vh,17px)}
+.cg-lesson .cg-fig-person{font-size:max(2.6vh,18px)}
+.cg-lesson .cg-fig-person i{width:max(1.1vh,.78rem);height:max(1.1vh,.78rem)}
+/* with the reading room open, the bar keeps only its switches: the way home and the era's name give way to the chapter's title */
+.cg-open-panel .cg-top .cg-era,.cg-open-panel .cg-top .cg-home,.cg-open-panel .cg-top>i{display:none}

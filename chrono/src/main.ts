@@ -71,6 +71,8 @@ function start(): void {
     ground = new FieldView({
       renderer: stage.renderer, host: shell.element, ix, battle: b, ground: m, textures: window.__CHRONO_TEX ?? 'tex/', minutes: fieldBar.value,
       onMinute: (mm) => fieldBar.setMinutes(mm), audio: window.__CHRONO_AUDIO ?? 'audio/',
+      lesson: (on) => setLesson(on),
+      phase: (dir) => stepPhase(dir),
       inset: () => {
         if (!fieldBar.open) return { left: 0, bottom: 0 };
         const r = fieldBar.element.getBoundingClientRect();
@@ -78,6 +80,7 @@ function start(): void {
       },
     });
     shell.element.classList.add('cg-on-ground');
+    ground.setLesson(lesson);
     fieldBar.setView('ground');
     ground.load().catch((e: unknown) => { console.error(e); closeGround(); shell.stale(); });
   };
@@ -96,7 +99,14 @@ function start(): void {
     details: (id) => room?.go({ kind: 'battle', id }),
     touched,
     view: (mode) => { if (mode === 'ground') openGround(); else closeGround(); },
+    folded: () => fitField(),
   });
+  /* the next or the previous phase the sources name: the keys and a presenter's remote on a battlefield */
+  const stepPhase = (dir: 1 | -1): void => {
+    const ms = fieldBar.phaseMinutes, now = fieldBar.value;
+    const to = dir > 0 ? ms.find((m) => m > now) : [...ms].reverse().find((m) => m < now);
+    if (to !== undefined) { fieldBar.setMinutes(to); touched(); }
+  };
   const enterField = (id: string, time?: string): void => {
     const b = ix.battles.get(id);
     if (!b) return;
@@ -114,7 +124,7 @@ function start(): void {
   const leaveField = (): void => { closeGround(); stage.setBattle(null); fieldBar.hide(); shell.element.classList.remove('cg-in-field'); stage.setFieldInset(0, 0); dirty = true; };
   /* the plan takes the room the panel leaves: right of it on a wide screen, above it on a narrow one */
   const fitField = (): void => {
-    if (!fieldBar.open) return;
+    if (!fieldBar.open) { stage.setFieldInset(0, 0); dirty = true; return; }
     const r = fieldBar.element.getBoundingClientRect();
     if (narrow.matches) stage.setFieldInset(0, Math.max(0, innerHeight - r.top));
     else stage.setFieldInset(r.right + 12, 0);
@@ -138,7 +148,28 @@ function start(): void {
     route: (pts) => { stage.setRoute(pts); dirty = true; },
     battle: (id, time) => enterField(id, time),
   });
-  shell.sourcesButton.addEventListener('click', () => room?.toggle(true, shell.sourcesButton, { kind: 'index', what: 'home' }));
+  shell.sourcesButton.addEventListener('click', () => room?.toggle(true, shell.sourcesButton, { kind: 'index', what: 'textbook' }));
+  /* the lesson: one switch for the film and the ground (H, the button, Esc to leave) */
+  let lesson = false;
+  function setLesson(on: boolean = !lesson): void {
+    lesson = on;
+    shell.element.classList.toggle('cg-lesson', on);
+    shell.lessonButton.setAttribute('aria-pressed', String(on));
+    stage.lesson = on;
+    stage.measureLabels(); /* the names change size with the lesson: their boxes are measured again */
+    if (on && room?.open) room.toggle(false);
+    ground?.setLesson(on);
+    shell.stale(); touched();
+  }
+  shell.lessonButton.addEventListener('click', () => setLesson());
+  shell.lessonExit.addEventListener('click', () => setLesson(false));
+  addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement | null)?.closest?.('input,textarea,select')) return;
+    const k = e.key.toLowerCase();
+    if (k === 'h' || k === 'р') { setLesson(); e.preventDefault(); }
+    else if (k === 'escape' && lesson) { setLesson(false); e.preventDefault(); }
+    else if ((k === 'pagedown' || k === 'pageup') && stage.battle && !ground) { stepPhase(k === 'pagedown' ? 1 : -1); e.preventDefault(); }
+  });
   shell.onQuote = (nodeId) => room?.openNode(nodeId);
   shell.extraKeep = () => {
     const boxes = [];

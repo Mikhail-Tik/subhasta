@@ -49,7 +49,7 @@ export class Figures {
   }
 
   /** Places the marks of this frame. `near` is 0 from far and 1 at the ground. Returns the room the marks take. */
-  update(frame: Frame, camera: THREE.PerspectiveCamera, width: number, height: number, distanceKm: number, keep: Box[], hide: boolean): Box[] {
+  update(frame: Frame, camera: THREE.PerspectiveCamera, width: number, height: number, distanceKm: number, keep: Box[], hide: boolean, cap = Infinity): Box[] {
     const want: { m: Mark; lat: number; lng: number }[] = [];
     const near = distanceKm < 1600, ground = distanceKm < 700;
     if (!hide) {
@@ -88,6 +88,9 @@ export class Figures {
     want.sort((a, b) => a.m.rank - b.m.rank);
     const taken: Box[] = [], on = new Set<string>();
     for (const { m, lat, lng } of want) {
+      if (on.size >= cap) break;
+      /* the lesson names only the commanders-in-chief: a town's skirmish and a column's name are read close up, not from the back row */
+      if (cap < Infinity && m.rank > 0) continue;
       const u = llToVec(lat, lng);
       this.v.set(u[0], u[1], u[2]).multiplyScalar(1.0015);
       this.toCam.copy(camera.position).sub(this.v).normalize();

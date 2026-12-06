@@ -318,8 +318,10 @@ function depthOf(pkg: HistoricalEraPackage): Pick<EraIndex, 'people' | 'forces' 
       const x = r[i]!, y = r[i + 1];
       if (day < x.b) return { at: { lat: x.s.place.coord.lat, lng: x.s.place.coord.lng }, stop: x.s, next: y?.s ?? null, moving: false };
       if (y && day < y.a) {
-        /* on the road: along the great circle, by the days, if the two stops are a few days apart; otherwise still at the last one */
-        if (y.a - x.b > 8) return { at: { lat: x.s.place.coord.lat, lng: x.s.place.coord.lng }, stop: x.s, next: y.s, moving: false };
+        /* on the road: along the great circle, by the days, if the two stops are a few days apart. Further apart, the record does not
+           say where he was: he stays at the last stop three days, as after the last of all, and then is not shown until the next
+           (a commander wounded on the field is not left standing on it for a month) */
+        if (y.a - x.b > 8) return day < x.b + 3 ? { at: { lat: x.s.place.coord.lat, lng: x.s.place.coord.lng }, stop: x.s, next: y.s, moving: false } : null;
         const w = clamp((day - x.b) / Math.max(0.5, y.a - x.b));
         const v = slerp(llToVec(x.s.place.coord.lat, x.s.place.coord.lng), llToVec(y.s.place.coord.lat, y.s.place.coord.lng), w);
         return { at: vecToLl(v), stop: x.s, next: y.s, moving: true };

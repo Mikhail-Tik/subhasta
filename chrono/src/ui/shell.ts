@@ -21,8 +21,11 @@ export class Shell {
   readonly canvas = h('canvas', 'cg-gl');
   readonly labels = h('div', 'cg-labels');
   readonly timeline = h('footer', 'cg-tl');
-  readonly sourcesButton = h('button', 'cg-link', 'Атлас эпохи');
+  readonly sourcesButton = h('button', 'cg-link', 'Библиотека');
   readonly synchronyButton = h('button', 'cg-link cg-link-sync', 'В это же время');
+  /** The lesson (H): only the picture, the date, one line of story and the line of time — what the back rows can read. */
+  readonly lessonButton = h('button', 'cg-link cg-link-lesson', 'Урок');
+  readonly lessonExit = h('button', 'cg-lesson-exit', 'Урок · H — выйти');
   /** The words on the main stage were touched: the reading room opens at their document. */
   onQuote: (nodeId: string) => void = () => {};
   /** Other boxes the names on the globe must keep clear of (an open panel). */
@@ -65,7 +68,9 @@ export class Shell {
     /* on the site (…/chrono/), a way back to the terminal and its atlas, in place of the word «Эпоха» (the bar keeps its length);
        a single-page preview has no site to go back to */
     const onSite = /\/chrono\/(?:index\.html)?$/.test(location.pathname);
-    top.append(h('span', 'cg-era', onSite ? ix.pkg.title : `Эпоха · ${ix.pkg.title}`), h('i', ''), this.synchronyButton, this.sourcesButton);
+    top.append(h('span', 'cg-era', onSite ? ix.pkg.title : `Эпоха · ${ix.pkg.title}`), h('i', ''), this.synchronyButton, this.sourcesButton, this.lessonButton);
+    this.lessonButton.type = 'button'; this.lessonButton.title = 'Урок: крупно и без панелей (клавиша H)'; this.lessonButton.setAttribute('aria-pressed', 'false');
+    this.lessonExit.type = 'button';
     if (onSite) {
       const home = h('a', 'cg-link cg-home', 'Subhasta') as HTMLAnchorElement;
       home.href = '../'; home.title = 'Терминал и атлас Subhasta';
@@ -90,7 +95,7 @@ export class Shell {
     this.loader.append(loadTitle);
     this.hint.textContent = matchMedia('(pointer: coarse)').matches ? 'Листайте вверх · линия времени внизу' : 'Крутите колесо или тяните линию времени · пробел — пуск';
 
-    this.root.append(this.canvas, h('div', 'cg-grade'), h('div', 'cg-grain'), this.labels, this.title, top, this.quote, this.film, this.hint, this.timeline, this.loader);
+    this.root.append(this.canvas, h('div', 'cg-grade'), h('div', 'cg-grain'), this.labels, this.title, top, this.quote, this.film, this.hint, this.timeline, this.lessonExit, this.loader);
     host.append(this.root);
     addEventListener('resize', () => { this.rectsStale = true; });
   }

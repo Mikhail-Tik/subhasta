@@ -72,8 +72,9 @@ export class Timeline {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
       if (tag === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') this.act.step(1);
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') this.act.step(-1);
+      /* a presenter's remote sends PageDown and PageUp for «next» and «back» */
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') this.act.step(1);
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') this.act.step(-1);
       else if (e.key === 'Home') this.act.fly(0);
       else if (e.key === 'End') this.act.fly(1);
       else if (e.key === ' ' || e.key === 'k' || e.key === 'л') this.act.toggle();

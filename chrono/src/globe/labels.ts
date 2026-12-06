@@ -53,7 +53,7 @@ export class Labels {
     for (const it of this.items) { const r = it.el.getBoundingClientRect(); it.w = r.width; it.h = r.height; }
   }
 
-  update(camera: THREE.PerspectiveCamera, width: number, height: number, distanceKm: number, chapter: number, keyPlaceId: string, keep: Box[]): void {
+  update(camera: THREE.PerspectiveCamera, width: number, height: number, distanceKm: number, chapter: number, keyPlaceId: string, keep: Box[], cap = Infinity): void {
     if (keyPlaceId !== this.keyId) {
       this.keyId = keyPlaceId;
       for (const it of this.items) it.el.classList.toggle('cg-lab-key', it.place.id === keyPlaceId);
@@ -61,12 +61,13 @@ export class Labels {
       this.rank();
     }
     const taken: Box[] = keep.slice();
+    let named = 0;
     for (const it of this.order) {
       const isKey = it.place.id === keyPlaceId;
       /* a great town is on the map from the first frame; any other place waits for the chapter that names it, and the place a
          chapter was played at stays on the map from then on */
       const known = it.since <= chapter || (it.place.rank === 1 && it.place.kind === 'city');
-      let show = known && (isKey || it.place.rank === 1 || it.place.emphasis === true || (it.place.rank === 2 && distanceKm < 2500) || (it.place.rank === 3 && distanceKm < 1050));
+      let show = named < cap && known && (isKey || it.place.rank === 1 || it.place.emphasis === true || (it.place.rank === 2 && distanceKm < 2500) || (it.place.rank === 3 && distanceKm < 1050));
       let x = 0, y = 0;
       if (show) {
         this.toCam.copy(camera.position).sub(it.v).normalize();
@@ -89,6 +90,7 @@ export class Labels {
           taken.push(box);
           it.el.classList.toggle('cg-lab-left', it.left);
           it.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+          named++;
         } else show = false;
       }
       if (show !== it.shown) { it.shown = show; it.el.classList.toggle('cg-lab-on', show); }

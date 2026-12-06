@@ -230,6 +230,23 @@ for rec in forces:
 for rec in people:
     for q in rec.get('posts', []): pass
 
+def map_label(unit):
+    """A name for the map, short enough to read beside a moving column: the unit's name without its brackets and clauses, and
+    its first commander's surname unless the name already holds it («Отряд Д. П. Неверовского»)."""
+    nm = re.split(r';| под командованием | — ', unit['name'])[0]
+    nm = re.sub(r'\s*\((?![А-яЁё]+ский\))[^()]*\)', '', nm).strip(' ,')   # «(польский)» stays: it says whose the corps is
+    if not unit['commanders']: return nm
+    sn = surname(unit['commanders'][0])
+    stem = sn.split()[-1][:5]
+    return nm if stem and stem in nm else '%s · %s' % (nm, sn)
+
+def surname(c):
+    """The commander as the screen names him: the person's own short form without initials («Барклай-де-Толли»), else the
+    record's name before its comma with the initials dropped («Ожеро»). Never the rank («маршал», «генерал от инфантерии»)."""
+    p = next((x for x in people if x['id'] == c.get('personId')), None) if c.get('personId') else None
+    nm = (p or {}).get('short') or c['name'].split(',')[0]
+    toks = [t for t in nm.split() if not re.fullmatch(r'(?:[А-ЯЁA-Z]\.-?)+', t)]
+    return ' '.join(toks) or nm.strip()
 # the columns of single units: a line by dates, split where the side turned (the retreat of the Grande Armée from Moscow; the
 # Russian army's turn from retreat to pursuit after Tarutino)
 TURN = {'coalition': '1812-10-19', 'russia': '1812-10-18'}
@@ -244,7 +261,7 @@ for m in F.get('movements', []):
     pts.sort(key=lambda x: x[0])
     if len(pts) < 2 or not unit: log.append('column %s: %s' % (uid, 'fewer than two dated places' if unit else 'no such unit')); continue
     side = unit['side']
-    label = unit['name'] if not unit['commanders'] else '%s · %s' % (unit['name'], unit['commanders'][0]['name'].split(' ')[-1])
+    label = map_label(unit)
     turn = TURN[side] if side in TURN else '9999-12-31'
     parts = [[p for p in pts if p[0] < turn], [p for p in pts if p[0] >= turn]]
     if parts[0] and parts[1]: parts[1].insert(0, parts[0][-1])

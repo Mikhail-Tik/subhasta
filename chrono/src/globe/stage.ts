@@ -73,6 +73,8 @@ export class Stage {
   private route: THREE.Line<THREE.BufferGeometry, THREE.LineDashedMaterial> | null = null;
   private cam: Pose | null = null;
   battleMinutes = 0;
+  /** the lesson: at most five names on the globe */
+  lesson = false;
   private fieldOpacity = 0;
   private settled = false;
   /** The camera's distance in kilometres in the last frame, for the altimeter. */
@@ -242,9 +244,10 @@ export class Stage {
     const named = this.places.get(frame.where.name) ?? '';
     const place = named || (frame.key.chapter.places?.find((p) => p.emphasis)?.id ?? '');
     const all: Box[] = onField ? [{ x: 0, y: 0, w: this.width, h: this.height }] : keep;
-    const flags = this.pins.update(this.camera, this.width, this.height, onField ? 0 : frame.titles, keep);
-    const marks = this.figures.update(frame, this.camera, this.width, this.height, pose.distance, flags.length ? keep.concat(flags) : keep, onField);
-    this.labels.update(this.camera, this.width, this.height, pose.distance, frame.chapterIndex, place, all.concat(flags, marks));
+    /* the lesson keeps five names at most: no pins, the two commanders-in-chief, the scene's place and the great towns */
+    const flags = this.pins.update(this.camera, this.width, this.height, onField || this.lesson ? 0 : frame.titles, keep);
+    const marks = this.figures.update(frame, this.camera, this.width, this.height, pose.distance, flags.length ? keep.concat(flags) : keep, onField, this.lesson ? 2 : Infinity);
+    this.labels.update(this.camera, this.width, this.height, pose.distance, frame.chapterIndex, place, all.concat(flags, marks), this.lesson ? Math.max(1, 5 - marks.length) : Infinity);
     this.pace(dt);
   }
 

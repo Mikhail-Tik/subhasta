@@ -5,6 +5,7 @@
    at any height: the camera keeps him in view day by day as the film runs. The camera's height is read out in kilometres. */
 import type { EraIndex } from '../core/era';
 import type { FollowTarget, Level } from '../globe/stage';
+import { foldable } from './fold';
 
 const STEPS: [Level, string][] = [['globe', 'Глобус'], ['theatre', 'Театр войны'], ['ground', 'Земля']];
 
@@ -44,7 +45,7 @@ export class Altimeter {
     const cap = document.createElement('span');
     cap.textContent = 'Следовать';
     this.select.setAttribute('aria-label', 'Следовать за');
-    const none = new Option('ни за кем', '');
+    const none = new Option('камера свободна', '');
     this.select.append(none);
     const people = [...ix.people.values()].filter((p) => p.stops && p.stops.length > 1);
     if (people.length) {
@@ -65,17 +66,15 @@ export class Altimeter {
       this.act.touched();
     });
     follow.append(cap, this.select);
-    /* the soldiers' engine on its test bench, at 1:1 */
-    const bench = document.createElement('a');
-    bench.className = 'cg-alt-bench'; bench.href = '#bench'; bench.textContent = 'Солдаты 1:1 — стенд';
-    bench.addEventListener('click', (e) => { e.preventDefault(); location.hash = 'bench'; location.reload(); });
+    /* the soldiers' engine on its test bench stays at its address (#bench) for the makers; it is not offered on the screen */
     /* the measured battlefield, at 1:1, where the cartridge has one */
     const field = document.createElement('a');
     field.className = 'cg-alt-bench'; field.href = '#ground'; field.textContent = 'Поле боя 1:1 — рельеф';
     field.hidden = !act.ground;
     field.addEventListener('click', (e) => { e.preventDefault(); act.ground?.(); });
-    this.element.append(scale, this.km, follow, field, bench);
+    this.element.append(scale, this.km, follow, field);
     host.append(this.element);
+    foldable(this.element, { key: 'alt', label: 'Камера', host, edge: 'right', chipClass: 'cg-chip-alt', onChange: () => act.touched() });
     this.set('globe', null);
   }
 
