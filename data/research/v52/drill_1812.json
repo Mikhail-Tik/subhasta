@@ -1,0 +1,175 @@
+{
+ "asof": "2026-12-06",
+ "about": "Строй и шаг 1812 года для движка «живой армии» (chrono/src/core/battle.ts, chrono/src/field3d/drill.ts, army.ts, losses.ts): что дают уставы эпохи, по изданиям из белого списка (archive.org), со страницей и отметкой; чего уставы не дают — реконструкция, и код так и подписан. Флаг V — фраза прочитана в издании на этой странице (текстовый слой archive.org и, где отмечено, изображение страницы); S — по надёжной вторичной литературе; U — не проверено. Перевод цитат — редакции. Википедия и пересказы ИИ не использованы.",
+ "editions": {
+  "fr-1791": {
+   "source_type": "state_standard",
+   "author_or_institution": "Франция, Военное министерство",
+   "title": "Réglement concernant l'exercice et les manœuvres de l'infanterie. Du 1.er Août 1791. [T.] 1",
+   "imprint": "1791; оцифровка Google, копия в Internet Archive",
+   "read_url": "https://archive.org/details/bub_gb_oVAf_0KIv-gC",
+   "note": "Нумерация страниц сверена по колонтитулам соседних листов (лист n22 = с. 22 и т. д.); с. 22 сверена и по изображению страницы. Другие издания того же устава в Internet Archive: 1810 (bub_gb_45ZokiR6XfwC), 1813 (bub_gb_qNRlSd47S2oC) — не сличались."
+  },
+  "fr-cav-1788": {
+   "source_type": "state_standard",
+   "author_or_institution": "Франция, Военное министерство",
+   "title": "Ordonnance provisoire concernant l'exercice et les manœuvres des troupes à cheval. Du 20 Mai 1788. Avec les changemens faits à ladite Ordonnance en 1789",
+   "imprint": "Paris: Magimel, 1798; оцифровка Google, копия в Internet Archive",
+   "read_url": "https://archive.org/details/bub_gb_g8HxJG8X2coC",
+   "note": "В 1812 г. французская конница жила по временному уставу 1 вандемьера XIII г. (1804); его издание в белом списке отсюда не найдено. Скорости аллюров 1788–1789 гг. взяты как ближайшие документированные; это помечено в коде."
+  },
+  "ru-inf-1797": {
+   "source_type": "state_standard",
+   "author_or_institution": "Российская империя",
+   "title": "Его императорскаго величества Воинский устав о полевой пехотной службе",
+   "imprint": "Москва: Сенатская типография, 1797",
+   "read_url": "https://archive.org/details/egoimperatorskagovelichestvavoinskijusta45",
+   "note": "Устав 1796 г. (Павел I). Был ли он в 1812 г. в силе для строевого шага и в какой части, — вопрос к автору проекта: «Воинский устав о пехотной службе» 1811 г. в белом списке отсюда не найден. Страницы 32 и 78 сверены по изображению."
+  },
+  "ru-cav-1797": {
+   "source_type": "state_standard",
+   "author_or_institution": "Российская империя",
+   "title": "Его императорскаго величества Воинский устав о полевой кавалерийской службе",
+   "imprint": "Санктпетербург: При Государственной военной коллегии, 1797",
+   "read_url": "https://archive.org/details/egoimperatorskagovelichestvavoinskijusta8",
+   "note": "Страница 40 сверена по изображению."
+  }
+ },
+ "records": [
+  {
+   "id": "fr-pace",
+   "what": "длина шага пехоты",
+   "value": 0.65, "unit": "м",
+   "text": "«La longueur du pas ordinaire sera de deux pieds, à compter d'un talon à l'autre, et sa vitesse de 76 par minute»",
+   "translation": "Длина обыкновенного шага — два фута, от пятки до пятки, скорость — 76 в минуту.",
+   "edition": "fr-1791", "page": "22", "article": "École du soldat, I partie, art. 20",
+   "conversion": "1 pied du roi = 0,3248 м → 0,65 м",
+   "flag": "V", "check": "изображение страницы n22 и текстовый слой", "used_in": "chrono/src/core/battle.ts DRILL.pace; шаг ног в field3d/crowd.ts"
+  },
+  {
+   "id": "fr-ordinary",
+   "what": "обыкновенный шаг, шагов в минуту",
+   "value": 76, "unit": "шаг/мин",
+   "edition": "fr-1791", "page": "22", "article": "art. 20",
+   "flag": "V", "check": "та же фраза", "used_in": "DRILL.ordinary (для сведения)"
+  },
+  {
+   "id": "fr-quick",
+   "what": "скорый шаг (pas accéléré)",
+   "value": 100, "unit": "шаг/мин",
+   "text": "«La longueur de ce pas sera la même que celle du pas ordinaire, mais sa vitesse sera de cent par minute»",
+   "translation": "Длина этого шага та же, что у обыкновенного, но скорость — сто в минуту.",
+   "edition": "fr-1791", "page": "65", "article": "École du soldat, III partie, art. 206",
+   "flag": "V", "check": "текстовый слой листа n65, номер страницы по колонтитулам соседних листов", "used_in": "QUICK_SPEED = 0,65 × 100 / 60 = 1,083 м/с — подход колонны к атаке"
+  },
+  {
+   "id": "fr-route",
+   "what": "походный шаг колонны по дороге",
+   "value": "85–90", "unit": "шаг/мин",
+   "text": "«L'allure ordinaire d'une colonne qui fait route dans de beaux chemins et dans un pays uni, doit être de quatre-vingt-cinq à quatre-vingt-dix pas par minute … dans les terres labourées … d'environ soixante-seize par minute … de quatre-vingt-dix à cent pas lorsqu'il sera nécessaire»",
+   "translation": "Обычный ход колонны на хорошей дороге и ровной местности — 85–90 шагов в минуту; по пашне, песку, в горах — около 76; полк или бригада при нужде — 90–100.",
+   "edition": "fr-1791", "page": "189–190", "article": "École de bataillon, III partie, art. 174; также с. 130, art. 251",
+   "flag": "V", "check": "текстовый слой листов n189–n190 и n130", "used_in": "ROUTE_SPEED = 0,65 × 87,5 / 60 = 0,948 м/с — перемещение между записями"
+  },
+  {
+   "id": "fr-route-free",
+   "what": "на походе солдаты идут не в ногу, шеренги размыкаются до ~3 футов",
+   "text": "«les deux derniers prendront en marchant environ trois pieds de distance du rang qui les précède … les soldats porteront l'arme à volonté … et ne seront plus tenus à marcher du même pas»",
+   "translation": "Две задние шеренги на ходу берут около трёх футов дистанции от передней; солдаты несут ружьё как удобно и уже не обязаны идти в ногу.",
+   "edition": "fr-1791", "page": "129", "article": "École de peloton, VI leçon, art. 243–244",
+   "flag": "V", "check": "текстовый слой листа n129 (окончание фразы на следующем листе)", "used_in": "походная колонна: свой шаг у каждого и разные способы нести ружьё (field3d/crowd.ts); разомкнутые шеренги (slot 'march')"
+  },
+  {
+   "id": "fr-ranks",
+   "what": "три шеренги; дистанция между шеренгами",
+   "value": 0.32, "unit": "м (от груди до спины переднего)",
+   "text": "«La distance d'un rang à l'autre sera d'un pied, lequel sera mesuré de la poitrine des hommes du second et du troisième rang au dos de l'homme qui les précède … ou à son havresac»",
+   "translation": "Расстояние от шеренги до шеренги — один фут, от груди человека второй и третьей шеренги до спины (или ранца) стоящего впереди.",
+   "edition": "fr-1791", "page": "7", "article": "Formation d'un régiment en ordre de bataille",
+   "flag": "V", "check": "текстовый слой листа n7", "used_in": "rankSpacing 0,66 м = фут + глубина человека с ранцем (глубина — реконструкция)"
+  },
+  {
+   "id": "fr-column-gap",
+   "what": "в колонне по дивизиям — три шага между дивизиями",
+   "value": 1.95, "unit": "м",
+   "text": "«… afin que, la colonne étant formée, les divisions soient séparées entre elles par un intervalle de trois pas»",
+   "edition": "fr-1791", "page": "169", "article": "École de bataillon, II partie, art. 83",
+   "flag": "V", "check": "текстовый слой листа n169", "used_in": "slot 'column' (DIVISION_GAP)"
+  },
+  {
+   "id": "fr-battalion-interval",
+   "what": "интервал между развёрнутыми батальонами",
+   "value": 15.6, "unit": "м (8 туазов)",
+   "text": "«… en observant de laisser un intervalle de huit toises entre lui et le flanc du bataillon voisin»",
+   "edition": "fr-1791", "page": "330", "article": "Évolutions de ligne, IV partie, art. 129; также с. 356, 359",
+   "conversion": "1 toise = 1,949 м",
+   "flag": "V", "check": "текстовый слой листов n330, n356, n359", "used_in": "BATTALION_INTERVAL (field3d/drill.ts)"
+  },
+  {
+   "id": "fr-cav-gaits",
+   "what": "скорости аллюров конницы",
+   "value": { "walk": "50–55", "trot": "100–110", "gallop": "160–170" }, "unit": "туазов в минуту",
+   "text": "«La vitesse de ces deux allures sera réglée de manière à faire de cinquante à cinquante-cinq toises par minute au pas, et de cent à cent dix toises au trot. Quant à la vitesse du galop, elle sera de cent soixante à cent soixante-dix toises par minute»",
+   "translation": "Шагом — 50–55 туазов в минуту, рысью — 100–110, галопом — 160–170.",
+   "edition": "fr-cav-1788", "page": "120", "article": "Titre III, «Régler la vitesse des allures»",
+   "conversion": "середины диапазонов: шаг 1,70 м/с, рысь 3,41 м/с, галоп 5,36 м/с",
+   "flag": "V", "check": "изображение страницы n121 (с. 120)", "used_in": "DRILL.walk/trot/gallop"
+  },
+  {
+   "id": "ru-cav-attack",
+   "what": "порядок аллюров в атаке",
+   "text": "«весь полкъ рысью впередъ! маршъ! … изъ малой рыси переходить въ большую не торопясь … Ежели шаговъ пять сотъ или шесть сотъ впередъ отъѣдутъ, то сдѣлать Шефу чрезъ трубачей къ галопу сигналъ; послѣ чего и ѣхать, сперва въ курцъ, а потомъ уже и въ большой галопъ … Шагахъ же въ осьмидесяти или во сто отъ мѣста, гдѣ врубиться … должно … коммандовать: маршъ! маршъ! тогда поднявъ шпаги скакать во всю конскую прыть»",
+   "edition": "ru-cav-1797", "page": "40", "article": "статьи IV–VI",
+   "conversion": "шаг как мера длины принят равным аршину, 0,711 м (реконструкция): галоп после 391 м рыси, «марш-марш» за 64 м",
+   "flag": "V", "check": "изображение страницы n46 (с. 40)", "used_in": "DRILL.gallopFrom, DRILL.chargeFrom; порядок аллюров"
+  },
+  {
+   "id": "ru-pace",
+   "what": "длина шага русской пехоты",
+   "value": 0.533, "unit": "м (не более ¾ аршина)",
+   "text": "«маршировать вытянутыми колѣнами, шагъ дѣлать не болѣе трехъ четвертей аршина»",
+   "edition": "ru-inf-1797", "page": "32", "article": "часть III, гл. 1, ст. II",
+   "flag": "V", "check": "изображение страницы n44 (с. 32)", "used_in": "не используется движком (один устав для обеих армий; сказано в карточке поля)"
+  },
+  {
+   "id": "ru-cadence",
+   "what": "темп марша",
+   "value": 75, "unit": "шаг/мин",
+   "text": "«Всѣмъ взводамъ имѣть одинакой шагъ, маршируя ни очень тихо ни скоро … предписывается дѣлать по 75 шаговъ въ минуту»",
+   "edition": "ru-inf-1797", "page": "78", "article": "ст. V (церемониальный марш)",
+   "flag": "V", "check": "изображение страницы n90 (с. 78)", "used_in": "не используется движком (см. ru-pace)"
+  },
+  {
+   "id": "ru-rank-distance-march",
+   "what": "дистанция между шеренгами на марше",
+   "text": "«Маршируя держать равную дистанцiю между шеренгъ, плутонговъ или дивизiоновъ, и разстоянiю шеренги отъ шеренги не быть болѣе двухъ шаговъ»",
+   "edition": "ru-inf-1797", "page": "78", "article": "ст. VI",
+   "flag": "V", "check": "изображение страницы n90 (с. 78)", "used_in": "для сведения"
+  },
+  {
+   "id": "ru-three-ranks",
+   "what": "рота в три шеренги",
+   "text": "«построить оную въ три шеренги»",
+   "edition": "ru-inf-1797", "page": "10", "article": "часть I, гл. 3",
+   "flag": "V", "check": "текстовый слой листа n22; страница по колонтитулам (лист n44 = с. 32)", "used_in": "три шеренги для обеих армий"
+  }
+ ],
+ "reconstruction": [
+  "Ширина ряда 0,62 м (устав требует лишь «tact des coudes», числа не даёт).",
+  "Последние 120 м атаки бегом, 3 м/с; длина шага на бегу 1,05 м.",
+  "Колонна к атаке строится в 600 м от цели; любое перестроение — 2,5 минуты; дорога короче 100 м не стоит построения походной колонны.",
+  "Восемь человек в ряд в походной колонне.",
+  "Рысь начинается в 600 м от цели; карьер — 8 м/с; шаг кавалерийского устава как мера длины — аршин.",
+  "Длина конского шага на каждом аллюре (1,7 / 2,6 / 3,6 / 4,6 м) и доля шага, когда копыто на земле.",
+  "Вторая линия в 230 м за первой; эскадроны через 75 м.",
+  "Стрелки: шестая часть батальонов первой линии, в 150 м впереди, парами в 9 м, выстрел каждые 35–50 с; стрелки выходят, когда противник ближе 1200 м.",
+  "Залп батальона каждые 24 с ближе 600 м; выстрел орудия каждые 40 с ближе 1000 м (дальность — карточка Музея армии, с. 2).",
+  "Потери: распределение по часам и частям — допущение (field3d/losses.ts); общий потолок — документированные цифры сторон из пакета.",
+  "Один устав (французский 1791 г.) для темпа обеих армий."
+ ],
+ "not_found": [
+  "Ordonnance provisoire sur l'exercice et les manœuvres de la cavalerie, 1 vendémiaire an XIII (1804) — в Internet Archive по заглавию не найдена; Gallica и HathiTrust отсюда недоступны.",
+  "Русский «Воинский устав о пехотной службе» 1811 г. и наставления для егерей — в Internet Archive не найдены; НЭБ и Президентская библиотека отсюда недоступны.",
+  "Pas de charge (шаг в атаку) в уставе 1791 г. не определён числом."
+ ]
+}

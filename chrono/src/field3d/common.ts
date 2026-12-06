@@ -22,14 +22,17 @@ export function dayOfYear(iso: string): number {
 
 /* ───────── the colours of the plates ───────── */
 export type Palette = Partial<Record<keyof typeof P, string | null>>;
-export const MATERIAL: Palette = { skin: '#c79f82', boots: '#1d1b19', wood: '#6b4a2e', steel: '#8b9096', flash: '#ffd27a' };
+/* the colours that are not the dress's: skin, leather, wood, steel, the flash; and a horse's coat — a bay, each horse a shade
+   darker or lighter (field3d/crowd.ts): the plates do not give horses' colours, and a horse is not a uniform */
+export const MATERIAL: Palette = { skin: '#c79f82', boots: '#1d1b19', wood: '#6b4a2e', steel: '#8b9096', flash: '#ffd27a', hide: '#5e3f29' };
 const first = (c?: string): string | null => (!c || c === 'unknown' ? null : c.split('/')[0] ?? null);
 /** A unit's palette from its uniform plate: only the colours the plate's source names; the rest stay unknown (hatched). */
 export function fromPlate(d: UniformDrawing | undefined): Palette {
   if (!d) return { ...MATERIAL };
   return {
     ...MATERIAL,
-    coat: first(d.coat), collar: first(d.collar ?? d.facing), cuffs: first(d.cuffs ?? d.facing), lapels: first(d.lapels),
+    /* the breast: the lapels' colour where the coat has lapels; a coat without them shows its own cloth there */
+    coat: first(d.coat), collar: first(d.collar ?? d.facing), cuffs: first(d.cuffs ?? d.facing), lapels: d.body === 'lapelled-coat' ? first(d.lapels) : first(d.coat),
     trousers: first(d.trousers), headgear: first(d.headgearColour), plume: first(d.plume), belts: first(d.belts),
     metal: d.metal === 'silver' ? '#c9ccd0' : '#c9a227',
     armour: d.armour === 'cuirass-black' ? '#1f1f22' : d.armour === 'cuirass-brass' ? '#b8923a' : d.armour === 'cuirass-steel' ? '#9ea4aa' : null,
