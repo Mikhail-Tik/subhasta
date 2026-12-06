@@ -84,6 +84,19 @@ describe('the cartridge standard', () => {
     ((d.chapters as { narrativeBeats: Record<string, unknown>[] }[])[0]!.narrativeBeats[0]!).provenance = [];
     expect(checkEra(d).errors.length).toBeGreaterThan(0);
   });
+  it('accepts a Commons file page for a credited reproduction with independent historical provenance', () => {
+    const cartridge = tiny();
+    const filePage = 'https://commons.wikimedia.org/wiki/File:1813_moscow-pozar.jpg';
+    const image = { src: 'archive/Moscow-fire-plan-1813.jpg', width: 9200, height: 7533,
+      licence: 'PD', credit: 'Wikimedia Commons, Public Domain Mark', sourceUrl: filePage };
+    cartridge.artworks = [{ id: 'damage-plan', kind: 'map', provenance: P('doc'), image,
+      label: { maker: 'Чертёжник неизвестен', title: 'План Москвы', dateLabel: '1813', medium: 'Гравюра', collection: 'Цифровая копия' } }];
+    expect(checkEra(cartridge).errors).toEqual([]);
+    expect(judgeHost(filePage)).toBe('banned');
+    expect(judgeHost('https://parismuseescollections.paris.fr/en/node/123310')).toBe('trusted');
+    image.sourceUrl = 'https://commons.wikimedia.org/wiki/Category:Maps';
+    expect(checkEra(cartridge).errors.join(' ')).toContain('изображение взято с запрещённого адреса');
+  });
   it('refuses a crowd-written source, by its address or by its name', () => {
     expect(judgeHost('https://ru.wikipedia.org/wiki/1812')).toBe('banned');
     expect(judgeHost('https://feb-web.ru/feb/zhukovsky/')).toBe('trusted');
