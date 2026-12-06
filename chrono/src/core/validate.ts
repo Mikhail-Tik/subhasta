@@ -9,7 +9,7 @@ import { z } from 'zod';
 import type { ClockTime, HexColor, IsoDate, Provenance, SynchronyCartridge, Trajectory } from '../types/chronoglobe';
 import { formatDual, formatMonths, isoToJdn, jdnToIso } from './calendar';
 import { dayOfDate, indexEra } from './era';
-import { judgeHost, namesBannedSource } from './whitelist';
+import { judgeHost, namesBannedSource, permitsArtworkImageSource } from './whitelist';
 
 const unit = z.number().min(0).max(1);
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'идентификатор: латиница, цифры, дефис');
@@ -420,7 +420,7 @@ export function checkEra(input: unknown, opts: { release?: boolean } = {}): Verd
     const at = `полотно «${a.id}»`;
     cite(at, [a.provenance, ...(a.focusPoints ?? []).map((f) => f.provenance)]);
     if (a.image && !a.image.permission) open(`${at}: изображение без записи о разрешении собрания (permission)`);
-    if (a.image && judgeHost(a.image.sourceUrl) === 'banned') err(`${at}: изображение взято с запрещённого адреса`);
+    if (a.image && !permitsArtworkImageSource(a.image.sourceUrl)) err(`${at}: изображение взято с запрещённого адреса`);
   }
   const span = new Map(chapters.map((c) => [c.id, { from: Math.min(...c.narrativeBeats.map((b) => dayOfDate(b.date ?? c.date))), to: Math.max(...c.narrativeBeats.map((b) => dayOfDate(b.date ?? c.date)), isoToJdn(c.date.end ?? c.date.start)) }]));
   for (const n of pkg.synchrony) {

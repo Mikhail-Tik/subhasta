@@ -69,6 +69,7 @@ export const TRUSTED_HOSTS: readonly string[] = [
   /* open collections (решение автора проекта 6 декабря 2026 г.): each image keeps its item card, call number and the terms of its copy */
   'loc.gov',                    // Library of Congress (США): Prints and Photographs, Geography and Map Division
   'rijksmuseum.nl',             // Rijksmuseum (Амстердам): открытый доступ
+  'parismuseescollections.paris.fr', // Paris Musées: каталог коллекций, включая Musée Carnavalet
   'nga.gov',                    // National Gallery of Art (Вашингтон): открытый доступ
   'metmuseum.org',              // The Metropolitan Museum of Art: Open Access
   'culture.ru',                 // «Культура.РФ», портал Министерства культуры: музейные предметы
@@ -86,6 +87,20 @@ export function judgeHost(url: string): HostVerdict {
   const host = hostOf(url);
   if (!host || under(host, BANNED_HOSTS)) return 'banned';
   return under(host, TRUSTED_HOSTS) ? 'trusted' : 'unknown';
+}
+
+/** A Commons file description can document the licence of a reproduced image.
+ * Historical provenance still goes through judgeHost. */
+export function permitsArtworkImageSource(url: string): boolean {
+  if (judgeHost(url) !== 'banned') return true;
+  try {
+    const page = new URL(url);
+    if (page.origin !== 'https://commons.wikimedia.org') return false;
+    if (page.pathname === '/w/index.php') return /^File:.+$/i.test(page.searchParams.get('title') ?? '');
+    return /^\/wiki\/File:.+$/i.test(decodeURIComponent(page.pathname));
+  } catch {
+    return false;
+  }
 }
 
 /** A banned source named in words: «по Википедии», "Wikipedia (en)". */

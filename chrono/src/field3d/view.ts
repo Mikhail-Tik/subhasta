@@ -1160,7 +1160,7 @@ export class FieldView {
     /* in the capture phase: the ground's keys are taken before the film's (they check defaultPrevented) */
     addEventListener('keydown', this.onKeyDown, true); addEventListener('keyup', this.onKeyUp); addEventListener('blur', this.onBlur);
     L.addEventListener('pointerdown', (e) => {
-      if ((e.target as Element).closest('.cg-g-card,.cg-g-pick,.cg-g-credit')) return;
+      if ((e.target as Element).closest('button,a,.cg-g-card,.cg-g-pick,.cg-g-credit')) return;
       const k = (e.target as Element).closest('[data-k]')?.getAttribute('data-k');
       if (k) { this.select(k); return; }
       L.setPointerCapture(e.pointerId);

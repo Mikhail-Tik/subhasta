@@ -1,0 +1,264 @@
+{
+  "title": "Материалы для наземного маршрута Subhasta по кампании 1812 года",
+  "checked": "2026-12-06",
+  "objects": [
+    {
+      "id": "moscow-damage-plan",
+      "title_ru": "Генеральный план столичного города Москвы с обозначением сгоревших и оставшихся домов",
+      "creator": "Чертёжник не установлен. Музей указывает отдельно состав и историю издания.",
+      "dates": {
+        "subject": "Последствия московского пожара 1812 года",
+        "work": "Первое издание плана в апреле 1813 года. Карточка Викисклада датирует изображение 1813 годом."
+      },
+      "repository_and_provenance": "Цифровая копия с Викисклада. Учреждение и шифр именно этого снимка не установлены.",
+      "source_page": "https://commons.wikimedia.org/wiki/File:1813_moscow-pozar.jpg",
+      "catalog_cross_checks": [
+        {
+          "url": "https://ar.culture.ru/en/subject/generalnyy-plan-stolichnogo-goroda-moskvy-s",
+          "note": "ГИМ, Музей Отечественной войны 1812 года. Описание издания и знаков карты."
+        },
+        {
+          "url": "https://kp.rusneb.ru/item/material/generalnyj-plan-stolichnago-goroda-moskvy-s-naznacheniem-sgorevshih-domov-pod-tushyu-a-nyne-sushestvuyushih-pod-punktirovkoyu-142-000-104353",
+          "note": "Другой экземпляр, РГБ, Ко 1/VII-72. Филигрань бумаги 1814 года. Шифр относится к листу РГБ."
+        }
+      ],
+      "rights": {
+        "label": "Public domain, Public Domain Mark 1.0 на карточке Викисклада",
+        "rights_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "evidence": "https://commons.wikimedia.org/wiki/File:1813_moscow-pozar.jpg"
+      },
+      "credit_ru": "Генеральный план Москвы с обозначением сгоревших домов. Первое издание 1813 года. Цифровая копия — Wikimedia Commons, Public Domain Mark.",
+      "reading": "Сверяй по подписи самого листа. Условная заливка или штриховка обозначает сгоревшее, точечное заполнение — сохранившееся. Показан общий итог. По этому листу нельзя вывести час или последовательность улиц, охваченных огнём.",
+      "detail_windows": [
+        {
+          "label": "Заглавие, условные обозначения и число оставшихся домов по частям города",
+          "xyxy_px": [
+            80,
+            1160,
+            2280,
+            3850
+          ]
+        },
+        {
+          "label": "Названия и номера главных улиц, включая Новую и Старую Басманные",
+          "xyxy_px": [
+            5990,
+            4400,
+            9120,
+            7390
+          ]
+        }
+      ],
+      "images": [
+        {
+          "file": "Moscow-fire-plan-1813.jpg",
+          "download_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/1813_moscow-pozar.jpg",
+          "width_px": 9200,
+          "height_px": 7533,
+          "bytes": 11079014,
+          "sha256": "d3a16b25ecf99a7154d8abc55fc26efba629388f25e3298bfdef40d1b13ff55d",
+          "modifications": "Без обрезки и перекодирования. Изменено только имя файла."
+        }
+      ],
+      "display_images": [
+        {
+          "file": "Moscow-fire-plan-1813-overview.jpg",
+          "label": "Обзор карты для первого открытия",
+          "derived_from": "Moscow-fire-plan-1813.jpg",
+          "crop_xyxy_px": null,
+          "width_px": 1440,
+          "height_px": 1179,
+          "bytes": 733613,
+          "sha256": "f114b47e1683148ddd46dadf2981f2abddf0f5139e11d08f00a97be465d9af16",
+          "modifications": "Уменьшенная копия листа целиком."
+        },
+        {
+          "file": "Moscow-fire-plan-1813-legend.jpg",
+          "label": "Заглавие, условные обозначения и число оставшихся домов по частям города",
+          "derived_from": "Moscow-fire-plan-1813.jpg",
+          "crop_xyxy_px": [
+            80,
+            1160,
+            2280,
+            3850
+          ],
+          "width_px": 1374,
+          "height_px": 1680,
+          "bytes": 508178,
+          "sha256": "cf0e0a0a9bda211c5a1c4db9e68a9574c07b1b4eb95770676aac95799bd59959",
+          "modifications": "Кадрирование и уменьшение до экранного размера."
+        },
+        {
+          "file": "Moscow-fire-plan-1813-streets.jpg",
+          "label": "Названия и номера главных улиц, включая Новую и Старую Басманные",
+          "derived_from": "Moscow-fire-plan-1813.jpg",
+          "crop_xyxy_px": [
+            5990,
+            4400,
+            9120,
+            7390
+          ],
+          "width_px": 1680,
+          "height_px": 1605,
+          "bytes": 551848,
+          "sha256": "6471dccaffab750762b81820e9e8057a37081f391842ddac54b4d945323b04ff",
+          "modifications": "Кадрирование и уменьшение до экранного размера."
+        }
+      ]
+    },
+    {
+      "id": "carnavalet-fire-etching",
+      "title": "Incendie de Moscou",
+      "title_ru": "Пожар Москвы",
+      "creator": "Louis-François Couché (Couché fils)",
+      "type": "Офорт",
+      "dates": {
+        "subject": "Московский пожар 1812 года",
+        "work": "После 1812 года, по карточке музея"
+      },
+      "holding_institution": "Musée Carnavalet – Histoire de Paris, Paris Musées",
+      "inventory": "G.33727",
+      "source_page": "https://parismuseescollections.paris.fr/ru/node/366841",
+      "iiif_manifest": "https://apicollections.parismusees.paris.fr/iiif/320184427/manifest",
+      "rights": {
+        "label": "CC0 1.0",
+        "rights_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "evidence": "https://parismuseescollections.paris.fr/ru/node/366841"
+      },
+      "credit": "CC0 Paris Musées / Musée Carnavalet – Histoire de Paris",
+      "reading": "Можно изучать выбор ракурса, людей на переднем плане и город в дыму на дальнем. Видовая гравюра создана позднее события. Нужен самостоятельный источник, чтобы связать её с определённой улицей или минутой.",
+      "images": [
+        {
+          "file": "Moscow-fire-Couche-G33727.jpg",
+          "download_url": "https://apicollections.parismusees.paris.fr/sites/default/files/styles/4k/collections/atoms/images/CAR/aze_carg033727_001.jpg?itok=f1jMISYJ",
+          "width_px": 2654,
+          "height_px": 1760,
+          "bytes": 890327,
+          "sha256": "8ab0b41bf1fead5710eec9f16d96b99e119f5a43a9265e5d1f8adff244f6523f",
+          "modifications": "Без обрезки и перекодирования. Изменено только имя файла.",
+          "image_id": "AZE_CARG033727_001"
+        }
+      ]
+    },
+    {
+      "id": "carnavalet-nd2885",
+      "title": "Bataille de la Moskova et entrée à Moscou, 7 et 14 septembre 1812",
+      "creator": [
+        "Romain Vincent Jeuffroy",
+        "Henri-François Brandt"
+      ],
+      "type": "Медаль",
+      "dates": {
+        "subject": "Бородинское сражение и вступление в Москву 7 и 14 сентября 1812 года нового стиля",
+        "work": "Около 1812 года, по карточке музея"
+      },
+      "holding_institution": "Musée Carnavalet – Histoire de Paris, Paris Musées",
+      "inventory": "ND2885",
+      "diameter_mm": 41,
+      "weight_g": 33.92,
+      "source_page": "https://parismuseescollections.paris.fr/en/node/123310",
+      "iiif_manifest": "https://apicollections.parismusees.paris.fr/iiif/320050954/manifest",
+      "rights": {
+        "label": "CC0 1.0 для обеих фотографий",
+        "rights_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "evidence": "https://parismuseescollections.paris.fr/en/node/123310"
+      },
+      "credit": "CC0 Paris Musées / Musée Carnavalet – Histoire de Paris",
+      "reading": "Сопоставьте изображения Бородина и Москвы на двух сторонах. Как медаль предлагает их запомнить? Чего об опыте москвичей она не показывает?",
+      "images": [
+        {
+          "file": "ND2885-obverse-hussar.jpg",
+          "download_url": "https://apicollections.parismusees.paris.fr/sites/default/files/styles/4k/collections/atoms/images/CAR/lpdp_61205-11.jpg?itok=9gkqzLd-",
+          "width_px": 2889,
+          "height_px": 2160,
+          "bytes": 977317,
+          "sha256": "870afb59e0b2d99777a747f85268fd53fed81c3190965bedaa2c0a76f7fb4539",
+          "modifications": "Без обрезки и перекодирования. Изменено только имя файла.",
+          "image_id": "LPDP_61205-11",
+          "side": "Аверс",
+          "description": "Гусар верхом и надпись о сражении."
+        },
+        {
+          "file": "ND2885-reverse-kremlin.jpg",
+          "download_url": "https://apicollections.parismusees.paris.fr/sites/default/files/styles/4k/collections/atoms/images/CAR/lpdp_61205-10.jpg?itok=Hb9OcEzw",
+          "width_px": 2942,
+          "height_px": 2160,
+          "bytes": 992288,
+          "sha256": "70a78a7f25871d7d872cb8d449f0a377fd6b8cdfdc7be70b92a67ac7bfc59b9f",
+          "modifications": "Без обрезки и перекодирования. Изменено только имя файла.",
+          "image_id": "LPDP_61205-10",
+          "side": "Реверс",
+          "description": "Вид Кремля и надпись о вступлении в Москву."
+        }
+      ]
+    },
+    {
+      "id": "faber-berezina",
+      "title": "Uebergang über die Beresina, den 28. Nov. 1812",
+      "title_ru": "Переправа через Березину, 28 ноября 1812 года",
+      "creator": "Christian Wilhelm von Faber du Faur (1780–1857)",
+      "dates": {
+        "subject": "28 ноября 1812 года по подписи",
+        "work": "Между 1831 и 1834 годами по карточке этого изображения на Викискладе"
+      },
+      "repository_and_provenance": "Цифровая копия с Викисклада. На странице указана галерея проекта Museum.ru. Экземпляр Тюбингенского альбома служит для сопоставления.",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Faber_du_Faur_Crossing_of_the_Beresina.jpg",
+      "source_listed_by_commons": "http://www.museum.ru/1812/Painting/Fore/part06.html",
+      "album_for_comparison": "https://opendigi.ub.uni-tuebingen.de/opendigi/Dd48_fol-TAF",
+      "rights": {
+        "label": "Public domain, PD-Art, Public Domain Mark",
+        "rights_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "evidence": "https://commons.wikimedia.org/wiki/File:Faber_du_Faur_Crossing_of_the_Beresina.jpg"
+      },
+      "credit_ru": "Х. В. фон Фабер дю Фор. Переправа через Березину, 28 ноября 1812 года. Репродукция — Wikimedia Commons, Public Domain Mark.",
+      "reading": "Сравните фигуры и обоз на переднем плане с рассказом другого участника. Поздний лист художника-участника. Этой копии размером 760 × 537 достаточно для разбора композиции. Для разбора мелких деталей подберите более крупный открытый лист.",
+      "images": [
+        {
+          "file": "Berezina-Faber-du-Faur.jpg",
+          "download_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Faber_du_Faur_Crossing_of_the_Beresina.jpg",
+          "width_px": 760,
+          "height_px": 537,
+          "bytes": 112354,
+          "sha256": "526715a7908d19a3e7b9b2fdaa032e373a91726992126f7f1d1c410a9b2e2753",
+          "modifications": "Без обрезки и перекодирования. Изменено только имя файла."
+        }
+      ]
+    }
+  ],
+  "reading_references_without_embedded_copies": [
+    {
+      "topic": "Москва, огонь из окна Вотчинного департамента",
+      "author": "А. Д. Бестужев-Рюмин",
+      "work": "Краткое описание происшествиям в столице Москве в 1812 году",
+      "locator": "Запись за 2 сентября старого стиля, заключительная часть о наступлении сумерек и Москательном ряде.",
+      "collection": "Москва в 1812 году. Письма, дневники, записки, воспоминания современников, 2012.",
+      "url": "https://export.militera.org/books/pdf/db/sb_moskva-v-1812.pdf#page=196",
+      "alternate": "https://ru.djvu.online/file/dpw8AZNDUvEWJ"
+    },
+    {
+      "topic": "Москва, семья в огороде и огонь у церкви",
+      "author": "А. Д. Бестужев-Рюмин",
+      "work": "Донесение министру юстиции И. И. Дмитриеву",
+      "locator": "Запись «5 сентября» старого стиля. Огород, пруд, церковь Спаса в Спасском. Далее — уход в поле между Троицкой заставой и Сокольниками.",
+      "collection": "Москва в 1812 году. Письма, дневники, записки, воспоминания современников, 2012. После «Краткого описания» и сведений о сочинителе.",
+      "url": "https://ru.djvu.online/file/dpw8AZNDUvEWJ",
+      "use": "Близость к месту события и цель автора при обращении к начальнику обсуждаются отдельно. Различайте запись за 5 сентября в донесении и запись за 2 сентября в «Кратком описании»."
+    },
+    {
+      "topic": "РНБ, план позиции при селе Бородине",
+      "url": "https://kp.rusneb.ru/item/material/plan-pozicii-pri-sele-borodine-bliz-gor-mozhayska-1812-g-avgusta-25",
+      "use": "Сверьте дату из заглавия со временем, которое конкретный знак или положение войск показывает на листе."
+    },
+    {
+      "topic": "РГБ, карты Толя",
+      "url": "https://search.rsl.ru/ru/record/01005375291",
+      "use": "Два листа, восемь карт. Составлены в 1814 году, издание Военно-топографического депо 1838 года. Указывайте номер выбранной карты."
+    },
+    {
+      "topic": "Фабер дю Фор, у стен Смоленска, 18 августа в пять часов вечера",
+      "url": "https://digitalcollections.nypl.org/items/510d47df-83cf-a3d9-e040-e00a18064a99",
+      "alternate": "https://opendigi.ub.uni-tuebingen.de/opendigi/Dd48_fol-TAF",
+      "use": "Искать лист по заглавию «An den Mauern von Smolensk den 18 August 1812 abends 5 uhr»."
+    }
+  ]
+}
