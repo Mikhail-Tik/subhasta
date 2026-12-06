@@ -114,6 +114,15 @@
   "host": "museum"
  },
  {
+  "id": "d-p-buturlin-be46f6",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Д. П. Бутурлин",
+  "title": "История нашествия императора Наполеона на Россию в 1812 году. Ч. 1. СПб., 1837",
+  "year": 1837,
+  "url": "https://archive.org/details/IstorijanashestvijaimperatoraNapoleonana71",
+  "host": "facsimile"
+ },
+ {
   "id": "e-p-petrova-sostavitel-i-khr-fa03c4",
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Е. П. Петрова, составитель и хранитель коллекции «Оружие» (Государственный Владимиро-Суздальский музей-заповедник)",
@@ -320,6 +329,15 @@
   "host": "academic_edition"
  },
  {
+  "id": "i-i-orlovskii-f1e844",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "И. И. Орловский",
+  "title": "Смоленск и его стены: краткая история Смоленска и его крепости (к 300-летнему юбилею городской стены). Смоленск, 1902",
+  "year": 1902,
+  "url": "https://archive.org/details/orlovskijiismolenskiegostenykratkajai44",
+  "host": "facsimile"
+ },
+ {
   "id": "j-r-mie-beno-t-fondation-nap-446074",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Jérémie Benoît; Fondation Napoléon (napoleon.org)",
@@ -416,6 +434,15 @@
   "year": 1812,
   "url": "https://publications.hse.ru/pubs/share/direct/861500288.pdf",
   "host": "academic_edition"
+ },
+ {
+  "id": "m-i-bogdanovich-8a2ec2",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "М. И. Богданович",
+  "title": "История Отечественной войны 1812 года, по достоверным источникам. Т. 1. СПб., 1859",
+  "year": 1859,
+  "url": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo66",
+  "host": "facsimile"
  },
  {
   "id": "marc-all-gret-fondation-napo-b76106",
@@ -1047,6 +1074,15 @@
   "year": 1812,
   "url": "https://www.borodino.ru/wp-content/uploads/2017/08/9_Bessonov.pdf",
   "host": "museum"
+ },
+ {
+  "id": "v-m-voronovskii-1b51c0",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "В. М. Вороновский",
+  "title": "Отечественная война 1812 г. в пределах Смоленской губернии. СПб., 1912",
+  "year": 1912,
+  "url": "https://archive.org/details/otechestvennajavojna1812gvpredelahsmole96",
+  "host": "facsimile"
  },
  {
   "id": "v-n-zemtsov-a-i-popov-e5740a",
