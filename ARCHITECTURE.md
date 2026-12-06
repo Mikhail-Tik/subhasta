@@ -1300,3 +1300,59 @@ works' and the units' places from the plan (the plan draws the dispositions of 2
 - Schema 2.2, `TacticalBattle.literature: LiteraryLine[]` (`from`, `to`, `text` as printed, `author`, `work`, `year`, `timing`,
   `provenance`): built by `tools/gen_depth_1812.py` from `data/research/v49/literature_borodino.json` (V and S only); the ground draws
   the stanza in force as a captioned figure (opacity by the minute: five minutes in and out) and, in the lesson, as the lesson's line.
+
+
+## 43. v52: one terrain library for every ground; Smolensk from its plans; Moscow's fire by the day (6 December 2026)
+
+- `tools/terrain_dem.py`: `read_geotiff()` — TIFF/BigTIFF, either byte order, strips or tiles, none/LZW/deflate, predictors 1–3,
+  float or integer samples; the grid's points from ModelPixelScale, ModelTiepoint and the raster type (pixel-is-area moved half a step);
+  `cut_box()` by BBOX; `build(cfg)` runs `terrain_borodino.py`'s own `water`, `cover`, `take_off`, `streams`, `trace` (loaded from the
+  file), a through-river as the least-cost way between two edges (`river_way`, `river_band`), writes `<id>-ground.json`,
+  `<id>-streams.json` and merges its manifest entry (Borodino first; `terrain_borodino.py` merges too). Checked on the N55 E035 tile:
+  the whole tile and cut-outs in four TIFF flavours give Borodino's sha256 for heights, marks and files.
+- `tools/gen_depth_1812.py`: a v52 register with `plans`, `tie` and `battle` (features, units, phases, hq, strengths, losses, air in plan
+  pixels with sources) becomes a `TacticalBattle` through the tie and replaces the v40 record of the same id.
+- `tools/gen_lessons_1812.py`: reads `v52/moscow_1812.json` (fire records, their editions, a route lesson) after v51.
+- `globe/field.ts`: a `town` feature drawn by its outline is a wall (dark line with crenellation dashes).
+
+## 44. The battle's film on the ground and the doors into the film (6 December 2026)
+
+The owner, 6 December: «Непонятно, где у нас дремлет весь наш функционал… где всё наше кино… мы сначала попадаем на улицы,
+смотрим, что там происходит в этот конкретный момент.» The ground at 1:1 now plays its battle as a film, and the globe says on
+its first screen that the page is a film.
+
+- `field3d/cut.ts` — the cutting list, made once from the package: a scene for every phase of `battle.phases`, in the order of
+  their hours. A phase's place is the heaviest cluster of what it names (a place or a commander in its title weighs most; a
+  place early in its text more than one named in passing; a headquarters only while it stands; else the units recorded at its
+  hour). Names are matched in any case by `namePattern` (a stem and an ending that begins with a vowel: «Утица» finds «Утицу»,
+  not «Утицкого»). An attack a record ends in (`paceAlong` of core/battle.ts) goes to the phase that names its unit or a place
+  by its end, at or before its arrival; that scene opens ten minutes before the arrival. Shots: the wide view of the place
+  (the invader crossing the frame left to right: the axis from the two armies' middles), a man's eye at the unit the attack
+  comes at (inside its work behind the face that looks at the enemy, over its guns' crews; else behind its first line), the
+  track behind one column of the first line or beside a squadron (`slots`: the parts' `ox` from army.ts), the headquarters
+  (the post on the top of its rise, out of the trees by it, at the lowest of 6/14/22/32 m that sees the place over the relief
+  and the drawn trees — a post that sees nothing gives no shot). Two nights between phases (5–7 September, 20:30–00:45) are
+  crossed in the dark (3.6 s). Seconds a scene: the reading of its title and text at ~16 characters a second (6.5–15 s), a
+  track 12–13 s, a flight's own time added where it is long. The pace is a table of seconds a minute (0.1 min), smoothed in
+  the log where shots meet; the night runs 1/0.3 faster (the sun 12° under the horizon); a track spends 70 % of its seconds
+  on the last run or the charge (×6–×12 there, ×100–×700 over quiet hours). Flights: `damp` (the critically damped step with
+  a cubic that lands it at rest), the eye on a Bézier that rises with the distance; 1.8–5 s. The eye is kept over the ground
+  by a soft floor: 1.2 m, 3.7 m within 10 m of a rampart's trace, 8.5 m over a village's street, 30 m by a church, over the
+  heads of any body of men (`bodiesOf`: the crowd's rows as boxes by formation).
+- `field3d/director.ts` — the runtime: «фильм» in the ground's bar of time (`.cg-g-film`) or `FieldView.setFilm(true, 'start')`;
+  `steer()` takes the director's pose while it directs and `rate(m)` while the clock runs (pause, space, the remote work as
+  before). A jump of the clock is eased in over 0.9 s, then the frame is the minute's own. A drag, the wheel or the walking keys
+  take the camera (the film waits, paused; ▶ gives it back). Two black bands, the hour and the shot in the corner, one line of
+  the story (the phase's title and text, its hour as the source says it, the source), the run of the film with a tick a
+  phase. The narrator reads the scene on the screen (`Narrator.film`). Paused: «В это же время» on the battle's day.
+- Globe: `ui/entry.ts` — «Смотреть фильм» under the chapter's title at the film's beginning and end (flies to t = 0 and plays);
+  in a chapter whose battle has a measured ground, «На землю 1:1 — фильм боя» (`#film-<battle>` does the same from a link).
+  `tools/measure.mjs` counts the doors in the titles' share.
+- The room's day follows the battle's clock (main.ts `syncDay`); `Room` reads the date as the day's whole part (it read the
+  next date for afternoon hours) and redraws the day page when the date changes. `Trees` lists its trees by 140 m squares of
+  the eye's place, not by where the eye last stopped. The permanent link is rewritten at most twice a second.
+- Checks: 68 tests (6 new: the cut covers every phase in order, the camera is a function of the minute, never under the floor,
+  no jump frame by frame at the film's pace, the damped curve at rest at both ends). Page 2078 KB; ground frames in the film
+  16–24 draw calls. Open: a frame reached by a jump can differ in a few pixels from the played one where a battalion sits at
+  the crowd's level-of-detail threshold (crowd.ts keeps the detail a unit had on the way in).
+

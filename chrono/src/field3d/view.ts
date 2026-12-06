@@ -25,6 +25,7 @@ import { sight } from './sight';
 import { AIR_GLSL, airOf, dayOfYear, localSun, MATERIAL, skyDome } from './common';
 import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from './crowd';
 import { ARMY_NOTES, Army } from './army';
+import { Director } from './director';
 import { Cover } from './cover';
 import { Ground, groundBytes, type GroundManifest, ShadowMap, type Stream, TERRAIN_FS, TERRAIN_VS } from './ground';
 import { Narrator, type Voice } from './narrator';
@@ -60,6 +61,8 @@ export interface FieldViewOptions {
   perspective?: string;
   /** the eyes changed: the page writes the permanent link to this moment */
   onPerspective?(id: string): void;
+  /** the film paused: the synchrony of the minute's day («В это же время») */
+  sameTime?(m: number): void;
 }
 
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -117,6 +120,9 @@ export class FieldView {
   private rig = { mode: 'orbit' as 'orbit' | 'walk', tx: 0, tz: 0, dist: 6000, pitch: 34, bearing: 290, wx: 0, wz: 0, wb: 0, wt: -2, eye: 1.7 };
   /** 2.3 — the lesson on the ground, where the cartridge has one for this battle */
   private groundLesson: GroundLesson | null = null;
+  /** the film of the battle (field3d/director.ts): while it directs, its camera stands over the rig and its pace over the clock */
+  private film: Director | null = null;
+  private villages: Village[] = [];
   private cardFold: { set(folded: boolean): void } | null = null;
   private readonly cleanButton = document.createElement('button');
   private clean = false;
@@ -309,6 +315,7 @@ export class FieldView {
         return yaw;
       };
       const villages: Village[] = (this.plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, houses: 14, church: v.church, yaw: roadsNear(v.x, v.z) }));
+      this.villages = villages;
       const wg = buildWorks(g, works, villages), wm = worksMaterial(lightShared);
       this.scene.add(new THREE.Mesh(wg, wm));
       this.owned.push(wg, wm);
@@ -411,6 +418,7 @@ export class FieldView {
   }
 
   dispose(): void {
+    this.film?.dispose();
     this.o.host.classList.remove('cg-clean');
     this.dead = true;
     cancelAnimationFrame(this.raf);
@@ -482,6 +490,16 @@ export class FieldView {
   private steer(dt: number): void {
     const g = this.ground!, rig = this.rig;
     const want = this.want, at = this.at;
+    /* the film: the director's camera over the rig and its pace over the clock, while it holds the camera */
+    if (this.film) {
+      this.film.frame(this.sec, this.rate);
+      if (this.film.directing) {
+        if (this.rate > 0) this.rate = this.film.rate(this.sec / 60);
+        this.film.place(this.camera, this.sec, dt);
+        this.pos.copy(this.camera.position); this.look.copy(this.film.look);
+        return;
+      }
+    }
     if (rig.mode === 'walk') {
       for (const k of this.keys) {
         const run = this.keys.has('shift') ? 5 : 1.6, b = rig.wb * D2R;
@@ -1011,7 +1029,7 @@ export class FieldView {
     const o = this.o, c = this.card;
     c.className = 'cg-g-card';
     c.innerHTML = `<p class="cg-g-kick">Земля 1:1 · рельеф по радарной съёмке</p><h3></h3>
-      <div class="cg-g-live" role="group" aria-label="Время боя"><span class="cg-g-clock"></span><button type="button" data-r="0" aria-pressed="false">пауза</button><button type="button" data-r="0.25" aria-pressed="false" title="Замедленно: полёт ядра и рикошеты">×¼</button><button type="button" data-r="1" aria-pressed="true">×1</button><button type="button" data-r="10" aria-pressed="false">×10</button><button type="button" data-r="60" aria-pressed="false">×60</button><button type="button" data-a="cine" aria-pressed="false" title="Урок: только поле, время и одна строка — читается с задней парты (клавиша H)">урок</button></div>
+      <div class="cg-g-live" role="group" aria-label="Время боя"><span class="cg-g-clock"></span><button type="button" data-r="0" aria-pressed="false">пауза</button><button type="button" data-r="0.25" aria-pressed="false" title="Замедленно: полёт ядра и рикошеты">×¼</button><button type="button" data-r="1" aria-pressed="true">×1</button><button type="button" data-r="10" aria-pressed="false">×10</button><button type="button" data-r="60" aria-pressed="false">×60</button><button type="button" data-a="film" class="cg-g-film" aria-pressed="false" title="Фильм боя: планы по фазам пакета — общий план места, с высоты глаз у части, за колонной или конницей, со ставки; время идёт с ускорением, в кульминации медленнее">фильм</button><button type="button" data-a="cine" aria-pressed="false" title="Урок: только поле, время и одна строка — читается с задней парты (клавиша H)">урок</button></div>
       <details class="cg-g-menu" open><summary>Куда смотреть</summary><div class="cg-g-views" role="group" aria-label="Виды"></div></details>
       <details class="cg-g-menu"><summary>Слои</summary>
         <div class="cg-g-toggles">
@@ -1061,6 +1079,7 @@ export class FieldView {
       if (t === 'bat') this.bat.on = i.checked;
     });
     c.querySelector('[data-a="cine"]')!.addEventListener('click', () => { if (this.o.lesson) this.o.lesson(); else this.setLesson(!this.lessonOn); });
+    c.querySelector('[data-a="film"]')!.addEventListener('click', () => this.setFilm(!this.film));
     for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-q]')) btn.addEventListener('click', () => this.setQuality(btn.dataset.q as Quality));
     for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-v]')) btn.addEventListener('click', () => {
       this.narrator?.set(btn.dataset.v as Voice);
@@ -1101,6 +1120,45 @@ export class FieldView {
     this.trees?.setRadius(t.trees);
     if (this.terrainMat) this.terrainMat.uniforms.uTreeR!.value = t.trees;
     this.grass?.setShare(t.grass);
+  }
+
+  /** The film of the battle (field3d/director.ts): «фильм» hands the camera and the pace of the clock to the director, who plays
+   *  the battle shot by shot by its phases; again, or «Выйти из фильма», hands them back where the film stood. `from: 'start'`
+   *  begins at the film's first minute; without it the film goes on from the hour on the clock. */
+  setFilm(on: boolean, from?: 'start'): void {
+    if (!on) {
+      if (!this.film) return;
+      this.film.dispose(); this.film = null;
+      this.camera.fov = 45;
+      this.rigFrom(this.camera.position, this.look);
+      this.card.querySelector('[data-a="film"]')?.setAttribute('aria-pressed', 'false');
+      return;
+    }
+    const g = this.ground, army = this.army, crowd = this.crowd;
+    if (this.film || !g || !army || !crowd) return;
+    this.film = new Director({
+      host: this.o.host, layer: this.layer, ground: g, battle: this.o.battle, ix: this.o.ix, camera: this.camera, army, crowd,
+      villages: this.villages, narrator: this.narrator, cover: this.cover,
+      seek: (m) => { this.sec = m * 60; if (this.o.onMinute) this.o.onMinute(Math.floor(m)); else this.setMinutes(m); },
+      pause: () => this.setRate(0), play: () => this.setRate(1),
+      free: () => this.rigFrom(this.camera.position, this.look),
+      exit: () => this.setFilm(false),
+      ...(this.o.sameTime ? { sameTime: this.o.sameTime } : {}),
+    });
+    this.card.querySelector('[data-a="film"]')?.setAttribute('aria-pressed', 'true');
+    if (from === 'start') this.film.seek(this.film.cut.start);
+    this.setRate(1);
+  }
+  /** The ground's own hand takes the camera where it stands: at a man's height it walks, above it orbits what it looks at. */
+  private rigFrom(eye: THREE.Vector3, at: THREE.Vector3): void {
+    const g = this.ground;
+    if (!g) return;
+    const dx = at.x - eye.x, dz = at.z - eye.z, flat = Math.hypot(dx, dz) || 1, bearing = (Math.atan2(dx, -dz) / D2R + 360) % 360;
+    const above = eye.y - g.heightAt(eye.x, eye.z);
+    if (above < 6) { Object.assign(this.rig, { mode: 'walk', wx: eye.x, wz: eye.z, wb: bearing, wt: Math.min(40, Math.max(-60, Math.atan2(at.y - eye.y, flat) / D2R)), eye: Math.max(1.2, above) }); return; }
+    const d = Math.max(8, eye.distanceTo(at));
+    Object.assign(this.rig, { mode: 'orbit', tx: at.x, tz: at.z, dist: d, pitch: Math.min(88, Math.max(1, Math.asin(Math.min(1, (eye.y - at.y) / d)) / D2R)), bearing });
+    this.clamp();
   }
 
   /** The lesson: the page has put the panels away; the view keeps at most five names and writes the hour and the phase large. */

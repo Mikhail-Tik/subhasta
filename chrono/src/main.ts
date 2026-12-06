@@ -10,6 +10,7 @@ import './ui/styles/room.css';
 import './ui/styles/depth.css';
 import { isoToJdn } from './core/calendar';
 import { Clock } from './core/clock';
+import { sampleFrame } from './core/frame';
 import { loadEra } from './core/load';
 import { CARTRIDGES, DEFAULT_CARTRIDGE, GROUNDS } from './data/eras';
 import rivers from './data/geo/rivers.json';
@@ -19,6 +20,7 @@ import { FieldView } from './field3d/view';
 import { Stage } from './globe/stage';
 import { PALETTE } from './globe/tokens';
 import { Altimeter } from './ui/altimeter';
+import { FilmEntry } from './ui/entry';
 import { FieldBar } from './ui/fieldbar';
 import { Room, routeOfHash } from './ui/room';
 import { ScrollTrack } from './ui/scroll';
@@ -68,14 +70,41 @@ function start(): void {
   /* 2.3 — the permanent link to a moment and its eyes on the ground: #ground-<battle>-<HHMM>-<eyes> (letters, digits and hyphens
      only, so it survives an artifact's link as well as the site's) */
   let eyes = '';
+  /* the permanent link follows the minute at most twice a second: a film at a high pace turns the minute every frame, and a
+     browser stops a page that rewrites its address too often */
+  let linkAt = 0, linkLater = 0;
   const groundLink = (): void => {
     const b = stage.battle;
     if (!ground || !b) return;
+    const now = performance.now();
+    if (now - linkAt < 500) { if (!linkLater) linkLater = window.setTimeout(() => { linkLater = 0; groundLink(); }, 520 - (now - linkAt)); return; }
+    linkAt = now;
     const t = ((Math.floor(fieldBar.value) % 1440) + 1440) % 1440;
     const h = `#ground-${b.id}-${String(Math.floor(t / 60)).padStart(2, '0')}${String(t % 60).padStart(2, '0')}${eyes ? `-${eyes}` : ''}`;
     if (location.hash !== h) { try { history.replaceState(null, '', h); } catch { /* a frame that refuses: the link stays as it was */ } }
   };
-  const openGround = (): void => {
+  /* the reading room's day follows the battle's: «В это же время» opens on the day the battle's clock stands on (a fight two
+     days before, a retreat in the night after) — the film's own day for that date, its chapter and its scene */
+  let roomDay = Number.NaN;
+  const battleDay = (m: number): number => {
+    const b = stage.battle;
+    return b ? isoToJdn(b.date.start) + Math.floor(m / 1440) + (((m % 1440) + 1440) % 1440) / 1440 : Number.NaN;
+  };
+  const syncDay = (m: number): void => {
+    const day = battleDay(m);
+    if (Number.isNaN(day) || Math.floor(day) === Math.floor(roomDay)) return;
+    roomDay = day;
+    const t = ix.tOfDay(day);
+    clock.scrubTo(t);
+    room?.update(sampleFrame(ix, t));
+  };
+  const openSameTime = (m: number): void => {
+    roomDay = Number.NaN;
+    syncDay(m);
+    room?.toggle(true, shell.synchronyButton, { kind: 'day' });
+  };
+  /** The ground at 1:1; `film`: the battle's film from its first phase once the ground is up. */
+  const openGround = (film = false): void => {
     const b = stage.battle, m = b ? grounds.find((g) => g.battleId === b.id) : undefined;
     if (!b || !m || ground) return;
     ground = new FieldView({
@@ -85,6 +114,7 @@ function start(): void {
       phase: (dir) => stepPhase(dir),
       perspective: eyes || undefined,
       onPerspective: (id) => { eyes = id; groundLink(); },
+      sameTime: (mm) => openSameTime(mm),
       inset: () => {
         if (!fieldBar.open) return { left: 0, bottom: 0 };
         const r = fieldBar.element.getBoundingClientRect();
@@ -94,7 +124,8 @@ function start(): void {
     shell.element.classList.add('cg-on-ground');
     ground.setLesson(lesson);
     fieldBar.setView('ground');
-    ground.load().catch((e: unknown) => { console.error(e); closeGround(); shell.stale(); });
+    const g = ground;
+    g.load().then(() => { if (film && ground === g) g.setFilm(true, 'start'); }).catch((e: unknown) => { console.error(e); closeGround(); shell.stale(); });
   };
   const closeGround = (): void => {
     if (!ground) return;
@@ -106,7 +137,7 @@ function start(): void {
     dirty = true;
   };
   const fieldBar = new FieldBar(shell.element, ix.dual, key, {
-    minutes: (m) => { stage.battleMinutes = m; ground?.setMinutes(m); groundLink(); dirty = true; },
+    minutes: (m) => { stage.battleMinutes = m; ground?.setMinutes(m); groundLink(); syncDay(m); dirty = true; },
     leave: () => leaveField(),
     details: (id) => room?.go({ kind: 'battle', id }),
     touched,
@@ -127,13 +158,14 @@ function start(): void {
     const m = time ? Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5)) : undefined;
     closeGround();
     stage.setBattle(b, fieldBar.show(b, m, grounds.some((g) => g.battleId === b.id)));
+    roomDay = Number.NaN; syncDay(fieldBar.value);
     shell.element.classList.add('cg-in-field');
     fitField();
     if (narrow.matches) room?.toggle(false);
     altimeter.set(stage.currentLevel, stage.following);
     dirty = true;
   };
-  const leaveField = (): void => { closeGround(); stage.setBattle(null); fieldBar.hide(); shell.element.classList.remove('cg-in-field'); stage.setFieldInset(0, 0); dirty = true; };
+  const leaveField = (): void => { closeGround(); stage.setBattle(null); fieldBar.hide(); shell.element.classList.remove('cg-in-field'); stage.setFieldInset(0, 0); roomDay = Number.NaN; dirty = true; };
   /* the plan takes the room the panel leaves: right of it on a wide screen, above it on a narrow one */
   const fitField = (): void => {
     if (!fieldBar.open) { stage.setFieldInset(0, 0); dirty = true; return; }
@@ -210,6 +242,25 @@ function start(): void {
     toggle: () => { stage.release(); clock.toggle(); },
     touched,
   });
+  /* the doors into the film: «Смотреть фильм» from the beginning; in a chapter with a measured battlefield, down onto it and
+     into the battle's own film */
+  let wantPlay = false;
+  const entry = new FilmEntry(shell.element, ix, new Set(grounds.map((g) => g.battleId)), {
+    watch: () => {
+      if (stage.battle) leaveField();
+      room?.toggle(false);
+      stage.release();
+      wantPlay = true;
+      clock.flyTo(0);
+      touched();
+    },
+    ground: (id) => {
+      clock.pause(); room?.toggle(false);
+      enterField(id);
+      openGround(true);
+      touched();
+    },
+  });
   shell.canvas.addEventListener('pointerdown', touched);
   addEventListener('resize', () => { stage.resize(); fitField(); dirty = true; });
   shell.canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); shell.fail('Графика была сброшена системой. Обновите страницу.'); });
@@ -220,10 +271,13 @@ function start(): void {
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     if (!stage.ready || ground) return;
+    /* «Смотреть фильм»: the flight back to the beginning first, then the film plays */
+    if (wantPlay && !clock.busy) { wantPlay = false; clock.play(); dirty = true; }
     if (!dirty && !clock.busy && !stage.handActive && !stage.steering) return;
     dirty = false;
     const frame = clock.update(dt);
     shell.update(frame);
+    entry.update(frame, clock.playing || wantPlay);
     room?.update(frame);
     timeline.update(frame, clock.playing);
     stage.draw(frame, dt, shell.keep());
@@ -238,8 +292,13 @@ function start(): void {
     shell.update(clock.frame);
     room?.update(clock.frame);
     timeline.update(clock.frame, false);
+    entry.update(clock.frame, false);
     shell.ready();
     if (deep) room?.go(deep);
+    /* `#film-<battle>` (or `#film`): straight into a battle's film on its measured ground, from its first phase */
+    const wantFilm = /^#film(?:-([a-z][a-z0-9]*))?$/.exec(location.hash);
+    const f = wantFilm ? grounds.find((x) => !wantFilm[1] || x.battleId === wantFilm[1]) : undefined;
+    if (f) { enterField(f.battleId); openGround(true); }
     /* `#ground` (or `#ground-<battle>`): straight onto a measured battlefield */
     const wantGround = /^#ground(?:-([a-z][a-z0-9]*))?(?:-(\d{4}))?(?:-([a-z]+))?$/.exec(location.hash);
     const g = wantGround ? grounds.find((x) => !wantGround[1] || x.battleId === wantGround[1]) : undefined;
@@ -260,7 +319,7 @@ function start(): void {
 
   /* for the measuring tools and for a curious console */
   window.__chrono = { ix, clock, stage, room, seek: (t: number): void => { clock.scrubTo(t); for (let i = 0; i < 200; i++) clock.update(0.05); dirty = true; }, field: enterField, leaveField,
-    ground: () => ground, openGround, closeGround, minutes: (m: number) => fieldBar.setMinutes(m) };
+    ground: () => ground, openGround, closeGround, minutes: (m: number) => fieldBar.setMinutes(m), sameTime: openSameTime };
 }
 
 /* `#bench`: the test bench of the soldiers' engine, in place of the film */

@@ -274,6 +274,12 @@ export class Field {
         return `<path d="${t.join('')}" stroke="${INK}" stroke-opacity=".45" stroke-width="1"/>`;
       }
       case 'village': case 'town': {
+        /* a town drawn by its outline is its wall (Smolensk, 1595–1602): a dark rampart line with the teeth of its crenellation */
+        if (f.kind === 'town' && line.length >= 3) {
+          const wd = Math.max(2.2, km * 0.022);
+          return `<path d="${d}" fill="${INK}" fill-opacity=".06" stroke="${INK}" stroke-width="${f1(wd * 1.7)}" stroke-linejoin="round"/>`
+            + `<path d="${d}" fill="none" stroke="${PAPER}" stroke-width="${f1(wd * 0.6)}" stroke-dasharray="${f1(wd * 0.9)} ${f1(wd * 0.9)}" stroke-linejoin="round"/>`;
+        }
         if (!at) return '';
         let seed = [...f.name].reduce((s, ch) => (s * 31 + ch.charCodeAt(0)) % 2147483647, 11) || 3;
         const rnd = (): number => (seed = (seed * 16807) % 2147483647) / 2147483647;

@@ -5,8 +5,10 @@
 
    Walks the film in 40 steps and reports the heaviest frame by draw calls and triangles, the room the titles take on the screen
    at their largest, and the page's weight; on the ground at 1:1, its draw calls from every view and whether a second of the
-   battle draws the same frame when the clock jumps to it as when it plays up to it (five seconds, hashes of the pixels). The titles are measured twice: by what covers the globe (every visible line of text,
-   and the whole strip of the timeline) — that figure has the budget — and by the boxes of their blocks, for the record. The budgets are the constitution's (CLAUDE.md, sections 3 and 10): a failing budget
+   battle draws the same frame when the clock jumps to it as when it plays up to it (five seconds, hashes of the pixels). The
+   titles are measured twice: by what covers the globe (every visible line of text, the doors into the film among them, and the
+   whole strip of the timeline) — that figure has the budget — and by the boxes of their blocks, for the record. The budgets are
+   the constitution's (CLAUDE.md, sections 3 and 10): a failing budget
    exits with 1. The frame time is printed too, but it is only true on real hardware: here the browser draws in software.
    Without a browser the weight is still checked and the other rows say that they were not measured. */
 import { createServer } from 'node:http';
@@ -105,10 +107,10 @@ if (!browser) {
       /* the titles are measured once their fades have settled: a block on its way out is not counted as standing there */
       await new Promise((r) => setTimeout(r, 700));
       let area = box(document.querySelector('.cg-tl'));
-      for (const el of document.querySelectorAll('.cg-title, .cg-top, .cg-film, .cg-hint, .cg-quote')) area += ink(el);
+      for (const el of document.querySelectorAll('.cg-title, .cg-top, .cg-film, .cg-hint, .cg-quote, .cg-entry')) area += ink(el);
       if (area / screen > titles) { titles = area / screen; widest = i / 40; }
       let sum = 0;
-      for (const el of document.querySelectorAll('.cg-title .cg-kick, .cg-h1, .cg-sub, .cg-cap, .cg-air, .cg-triad, .cg-tl, .cg-top, .cg-hint, .cg-quote')) sum += box(el);
+      for (const el of document.querySelectorAll('.cg-title .cg-kick, .cg-h1, .cg-sub, .cg-cap, .cg-air, .cg-triad, .cg-tl, .cg-top, .cg-hint, .cg-quote, .cg-entry')) sum += box(el);
       blocks = Math.max(blocks, sum / screen);
     }
     times.sort((a, b) => a - b);
