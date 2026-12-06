@@ -277,7 +277,10 @@ export class Room {
 
   /** Follows the film: another chapter brings another day's page; the day moves the mark of «now». */
   update(frame: Frame): void {
+    /* the day's page follows the date (a day is its Julian number with the hour as a fraction: the date is its whole part) */
+    const date = Math.floor(frame.day) !== Math.floor(this.day);
     this.day = frame.day;
+    if (date && this.open && this.route.kind === 'day' && frame.chapterIndex === this.chapter && frame.key.index === this.key) this.render();
     if (frame.chapterIndex !== this.chapter) {
       this.chapter = frame.chapterIndex; this.key = -1;
       const n = this.ix.nodesOf(this.chapter).length;
@@ -398,7 +401,7 @@ export class Room {
   private pageDay(regionId: string | undefined, lens: Lens | 'all'): void {
     const chapter = this.ix.chapters[this.chapter];
     if (!chapter) return;
-    const iso = jdnToIso(Math.floor(this.day + 0.5)), beat = this.ix.beats[Math.max(0, this.key)];
+    const iso = jdnToIso(Math.floor(this.day)), beat = this.ix.beats[Math.max(0, this.key)];
     const weekday = WEEKDAY[new Date(`${iso}T12:00:00Z`).getUTCDay()]!;
     this.head('В это же время', formatDual(iso, undefined, ' г.', this.ix.dual), `${beat?.what ?? chapter.title} · ${weekday}`);
     /* who was where on this day, what was fought, and the field to go down onto */
@@ -414,7 +417,7 @@ export class Room {
       }
       here.append(ul);
     }
-    const d = Math.floor(this.day + 0.5);
+    const d = Math.floor(this.day);
     const fights = this.ix.chronicle.filter((e) => (e.kind === 'battle' || e.kind === 'combat' || e.kind === 'siege') && isoToJdn(e.date.start) <= d && isoToJdn(e.date.end ?? e.date.start) >= d - 1);
     if (fights.length) {
       here.append(el('h2', '', 'Бои этих дней'));
@@ -457,7 +460,7 @@ export class Room {
   /** One line of the day's page: date, kind, headline, the first words, who to whom. Opens the document. */
   private item(n: SynchronyNode): HTMLElement {
     const a = this.link('', { kind: 'doc', id: n.id }, `cg-r-item cg-r-item-${n.kind}`);
-    const now = Math.floor(this.day + 0.5), from = isoToJdn(n.date.start), to = isoToJdn(n.date.end ?? n.date.start);
+    const now = Math.floor(this.day), from = isoToJdn(n.date.start), to = isoToJdn(n.date.end ?? n.date.start);
     if (!n.later && now >= from - 1 && now <= to + 1) a.classList.add('cg-r-now-item');
     a.append(el('span', 'cg-r-meta', `${this.whenOf(n)} · ${KIND_NAME[n.kind]} · ${FORM_NAME[n.form]}`), el('b', 'cg-r-hl', n.headline));
     const words = n.excerpt ? (n.excerpt.translation?.text ?? n.excerpt.text) : n.context;
@@ -533,7 +536,7 @@ export class Room {
     const fix = this.ix.personAt(p.id, this.day);
     const acts = el('div', 'cg-r-acts');
     if (fix) {
-      this.body.append(el('p', 'cg-r-nowline', `${formatDual(jdnToIso(Math.floor(this.day + 0.5)), undefined, '', this.ix.dual)}: ${fix.moving ? `в пути — ${fix.stop.place.name} → ${fix.next?.place.name ?? ''}` : `${fix.stop.place.name}, ${fix.stop.what}`}`));
+      this.body.append(el('p', 'cg-r-nowline', `${formatDual(jdnToIso(Math.floor(this.day)), undefined, '', this.ix.dual)}: ${fix.moving ? `в пути — ${fix.stop.place.name} → ${fix.next?.place.name ?? ''}` : `${fix.stop.place.name}, ${fix.stop.what}`}`));
     }
     if (p.stops?.length) {
       acts.append(this.action('Следовать за ним', () => this.act.follow({ kind: 'person', id: p.id }), 'cg-r-cta'));

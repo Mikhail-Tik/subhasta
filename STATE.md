@@ -21,6 +21,14 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   until the relief. Moscow (`moscow_1812.json`): ten fire records by the day (Labaume 1814, Bogdanovich t. 2) and a route lesson
   «Пожар Москвы по дням»; walls by Bartenev 1912; the LOC plan of 1830 found (not the 1813 burnt-areas plan, still not available).
   Austerlitz (`austerlitz_1805.json`): the day by the hour (Mikhailovsky-Danilevsky 1844, Stutterheim 1807) and a prologue proposal.
+- **The battle's film (6 Dec 2026, branch `chrono/battle-film`, draft PR into `chrono/ground-lesson-1812` — merge is the owner's).**
+  After the owner's «где всё наше кино»: «фильм» on the ground plays Borodino as shots by its 29 phases (`field3d/cut.ts`,
+  `field3d/director.ts`): the place from the air, a man's eye at the unit attacked (inside the flèche, over the Raevsky
+  battery's guns), the camera behind Ney's column and beside Murat's cuirassiers in their last run (×6–×12), the view from a
+  headquarters' post where it sees the place; one line of the story with its source; ~7.5 min; the camera and the pace are
+  functions of the minute (a rewound frame is the played one). Paused, «В это же время» opens the room on the battle's day.
+  Globe: «Смотреть фильм» on the first screen, «На землю 1:1 — фильм боя» in the Borodino chapter, `#film-borodino`.
+  ARCHITECTURE.md §44.
 - **v51 (6 Dec 2026, branch `chrono/ground-lesson-1812`, draft PR — merge is the owner's): the lesson on the ground; schema 2.3.**
   Owner's decisions of 6 Dec: `fires` (observation vs damage tally, named calendar, localisation, observer), the open collections
   (LOC, Rijksmuseum, NGA, Met; culture.ru) in the whitelist, a two-team game at one screen. Schema 2.3 (optional, back-compatible):
