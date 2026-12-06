@@ -19,7 +19,7 @@ import type { EraIndex } from '../core/era';
 import { D2R } from '../core/math';
 import { PALETTE } from '../globe/tokens';
 import { foldable } from '../ui/fold';
-import type { AtmosphereSpan, BattleUnit, Evidence, FieldFeature, TacticalBattle } from '../types/chronoglobe';
+import type { AtmosphereSpan, BattleUnit, Evidence, FieldFeature, LiteraryLine, TacticalBattle } from '../types/chronoglobe';
 import { AIR_GLSL, airOf, dayOfYear, localSun, MATERIAL, skyDome } from './common';
 import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from './crowd';
 import { Army } from './army';
@@ -28,6 +28,7 @@ import { Ground, groundBytes, type GroundManifest, ShadowMap, type Stream, TERRA
 import { Narrator, type Voice } from './narrator';
 import { Post, type Quality } from './post';
 import { Smoke } from './smoke';
+import { Fire } from './fire';
 import { Grass, Trees } from './trees';
 import { readPlan, type PlanLayer } from './plan1812';
 import { buildRoads, buildWorks, roadMaterial, type Village, worksMaterial, type Work } from './works';
@@ -88,6 +89,7 @@ export class FieldView {
   private readonly post = new Post();
   private army: Army | null = null;
   private smoke: Smoke | null = null;
+  private fire: Fire | null = null;
   /** the battle's time in seconds: everything on the ground is a function of it; it runs at `rate` × real time when live */
   private sec = 0;
   private rate = 1;
@@ -124,6 +126,9 @@ export class FieldView {
   private lessonOn = false;
   private readonly lessonBox = document.createElement('div');
   private lessonKey = '';
+  /** 2.2 — the literary track: a poem's lines on the battle's clock, with the edition and the page under them */
+  private readonly verse = document.createElement('figure');
+  private verseKey = '';
   private lastRate = 1;
 
   constructor(o: FieldViewOptions) {
@@ -144,7 +149,8 @@ export class FieldView {
     loading.className = 'cg-g-loading'; loading.textContent = 'Поднимается рельеф поля…';
     this.lessonBox.className = 'cg-g-lesson';
     this.lessonBox.setAttribute('aria-live', 'polite');
-    this.layer.append(this.card, this.pickCard, credit, loading, this.lessonBox);
+    this.verse.className = 'cg-g-verse'; this.verse.hidden = true;
+    this.layer.append(this.card, this.pickCard, credit, loading, this.lessonBox, this.verse);
     if (this.narrator) this.layer.append(this.narrator.caption);
     o.host.append(this.layer);
     foldable(this.card, { key: 'card', label: 'Вид и слои', host: this.layer, edge: 'right' });
@@ -189,6 +195,10 @@ export class FieldView {
     this.smoke = new Smoke(crowd.uniforms, 14000);
     this.scene.add(this.smoke.mesh);
     this.owned.push(this.smoke);
+    /* the shot in the air: roundshot, its ricochets and the earth it throws up; canister close in */
+    this.fire = new Fire(g, crowd.uniforms);
+    this.scene.add(this.fire.group);
+    this.owned.push(this.fire);
 
     /* what grew on it: the reconstruction (cover.ts), cleared at the works and round the villages */
     const local = (f: FieldFeature): { x: number; z: number } => g.toLocal(f.point!.lat, f.point!.lng);
@@ -428,6 +438,7 @@ export class FieldView {
     crowd.set(this.batRow, this.battalion());
     const smokeNow = this.army!.update(this.sec, this.camera.position);
     this.smoke!.update(this.sec, smokeNow);
+    this.fire!.update(this.sec, this.army!.shots, h / (2 * Math.tan((this.camera.fov * D2R) / 2)));
     this.units = unitsAt(this.o.battle, this.sec / 60).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
     crowd.update(this.camera, this.sec);
     this.trees!.update(this.camera.position);
@@ -722,6 +733,7 @@ export class FieldView {
     if (lesson) for (const a of attackers.sort((p, q) => p.d - q.d)) { if (labels.length >= 5) break; if (free(a.box)) labels.push(a.svg); }
     this.marks.innerHTML = out.join('') + labels.join('');
     if (lesson) this.drawLesson();
+    this.drawVerse(lesson);
     /* the readout: where the eye looks, how high the ground is there */
     const ll = g.toLatLng(this.look.x, this.look.z);
     const alt = g.altitude(this.look.x, this.look.z);
@@ -742,18 +754,61 @@ export class FieldView {
     for (const p of b.phases) { const m = at(p.time, p.date); if (m <= this.minutes && m >= curM) { cur = p; curM = m; } }
     const t = ((Math.floor(this.minutes) % 1440) + 1440) % 1440;
     const hhmm = `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
-    const key = `${hhmm}|${cur?.title ?? ''}`;
+    const v = this.verseNow();
+    const key = `${hhmm}|${v ? `v:${v.l.id}` : cur?.title ?? ''}`;
     if (key === this.lessonKey) return;
     this.lessonKey = key;
     this.lessonBox.replaceChildren();
     const time = document.createElement('p'); time.className = 'cg-g-l-time'; time.textContent = hhmm;
     const line = document.createElement('p'); line.className = 'cg-g-l-line';
-    if (cur) {
+    if (v) {
+      /* the poem has the line while its stanza lasts: the word of the time, not a witness, and the head says whose it is */
+      line.classList.add('cg-g-l-verse');
+      const head = document.createElement('b'); head.textContent = `${v.l.author}, ${v.l.work}`;
+      const text = document.createElement('span');
+      v.l.text.split('\n').forEach((x, i) => { if (i) text.append(document.createElement('br')); text.append(x); });
+      line.append(head, text);
+    } else if (cur) {
       const head = document.createElement('b'); head.textContent = cur.title;
       const text = document.createElement('span'); text.textContent = cur.text;
       line.append(head, text);
     }
     this.lessonBox.append(time, line);
+  }
+
+  /** The stanza on the clock now, and how far it has faded in: five minutes in and out, a function of the hour alone. */
+  private verseNow(): { l: LiteraryLine; o: number } | null {
+    const b = this.o.battle, at = battleClock(b);
+    for (const l of b.literature ?? []) {
+      const a = at(l.from, l.date), z = at(l.to, l.date);
+      if (this.minutes >= a && this.minutes < z) return { l, o: Math.max(0, Math.min(1, (this.minutes - a) / 5, (z - this.minutes) / 5)) };
+    }
+    return null;
+  }
+
+  private drawVerse(lesson: boolean): void {
+    const v = lesson ? null : this.verseNow(), el = this.verse;
+    if (!v) { if (!el.hidden) { el.hidden = true; this.verseKey = ''; } return; }
+    if (this.verseKey !== v.l.id) {
+      this.verseKey = v.l.id;
+      const src = this.o.ix.provenance(v.l.provenance);
+      const q = document.createElement('blockquote');
+      v.l.text.split('\n').forEach((x, i) => { if (i) q.append(document.createElement('br')); q.append(x); });
+      const cap = document.createElement('figcaption');
+      const who = document.createElement('span'); who.textContent = `${v.l.author}, ${v.l.work}, ${v.l.year}`;
+      const ed = document.createElement('small');
+      /* the edition by its own title up to the first long dash, then the place in it and the mark of the reading */
+      ed.textContent = src ? `${src.title.split(' — ')[0]}. ${src.citation_detail} · ${src.certainty}` : '';
+      const why = document.createElement('small'); why.className = 'cg-g-verse-why';
+      why.textContent = 'Литературный отклик, не свидетельство: час — по ходу стихотворения';
+      el.title = v.l.timing;
+      cap.append(who, ed, why);
+      el.replaceChildren(q, cap);
+      el.lang = 'ru';
+      el.hidden = false;
+    }
+    const o = v.o.toFixed(2);
+    if (el.style.opacity !== o) el.style.opacity = o;
   }
 
   private drawPick(): void {
@@ -845,7 +900,7 @@ export class FieldView {
     const o = this.o, c = this.card;
     c.className = 'cg-g-card';
     c.innerHTML = `<p class="cg-g-kick">Земля 1:1 · рельеф по радарной съёмке</p><h3></h3>
-      <div class="cg-g-live" role="group" aria-label="Время боя"><span class="cg-g-clock"></span><button type="button" data-r="0" aria-pressed="false">пауза</button><button type="button" data-r="1" aria-pressed="true">×1</button><button type="button" data-r="10" aria-pressed="false">×10</button><button type="button" data-r="60" aria-pressed="false">×60</button><button type="button" data-a="cine" aria-pressed="false" title="Урок: только поле, время и одна строка — читается с задней парты (клавиша H)">урок</button></div>
+      <div class="cg-g-live" role="group" aria-label="Время боя"><span class="cg-g-clock"></span><button type="button" data-r="0" aria-pressed="false">пауза</button><button type="button" data-r="0.25" aria-pressed="false" title="Замедленно: полёт ядра и рикошеты">×¼</button><button type="button" data-r="1" aria-pressed="true">×1</button><button type="button" data-r="10" aria-pressed="false">×10</button><button type="button" data-r="60" aria-pressed="false">×60</button><button type="button" data-a="cine" aria-pressed="false" title="Урок: только поле, время и одна строка — читается с задней парты (клавиша H)">урок</button></div>
       <details class="cg-g-menu" open><summary>Куда смотреть</summary><div class="cg-g-views" role="group" aria-label="Виды"></div></details>
       <details class="cg-g-menu"><summary>Слои</summary>
         <div class="cg-g-toggles">
@@ -880,7 +935,7 @@ export class FieldView {
       'Покров 1812 года в рамке плана Неелова (1839) — леса, дороги и сёла с плана (привязка ±68 м); вне рамки и под ней — реконструкция. План Лабома (1814) — полевой набросок 5–6 сентября; к рельефу пока не привязан. Правила реконструкции: лес — где радарная съёмка видит полог сегодня (участки от гектара), но не у укреплений и не в деревнях; луга — на днищах долин, куда стекает утренний туман, и вдоль ручьёв; кусты — на крутых склонах оврагов; у деревень — дворы и огороды; остальное — пашня трёх полей полосами: рожь сжата (жнивьё), озимое поле вспахано и засеяно, овёс убирают (конец августа по старому стилю). Деревья в лесу — ель, берёза, сосна, осина, дуб в долях смешанного леса; трава и жнивьё у ног. Всё это — допущение, не съёмка 1812 года.',
       'Синие линии — водотоки, найденные по стоку воды с рельефа, а не ручьи с карты 1812 года. Заштриховано — Можайское водохранилище (1960); долина под ним неизвестна.',
       'Знаки частей стоят там, куда их ставят записи плана, между записями — по прямой. Шаг между записями — уставной, а не средний (реконструкция): в атаку часть выходит так, чтобы прийти ко времени записи, идёт обыкновенным шагом и последние 120 м бежит (конница — 200 м галопом); любое другое движение — сразу, шагом.',
-      'Войска на земле: каждая часть записей — батальоны по две линии (конница — эскадроны, казаки — сотни врассыпную) и батареи впереди. Численность — по записи части в пакете на день сражения, с источником; где её нет, — условная схема по уровню (корпус — 16 батальонов по 500, дивизия — 8), и карточка части это говорит. Строй и огонь — реконструкция по уставу: в атаку — колоннами, в обороне первая линия развёрнута; первая линия стоящей части даёт залп каждые 24 с, пока противник ближе километра; батареи — выстрел каждые 40 с; у каждого залпа и выстрела свой дым. Форма — образец того же рода войск той же стороны из альбома пакета; где образца нет, сукно не раскрашено (штриховка).',
+      'Войска на земле: каждая часть записей — батальоны по две линии (конница — эскадроны, казаки — сотни врассыпную) и батареи впереди. Численность — по записи части в пакете на день сражения, с источником; где её нет, — условная схема по уровню (корпус — 16 батальонов по 500, дивизия — 8), и карточка части это говорит. Строй и огонь — реконструкция по уставу: в атаку — колоннами, в обороне первая линия развёрнута; первая линия стоящей части даёт залп каждые 24 с, пока противник ближе километра; батареи — выстрел каждые 40 с, орудие за орудием (0–3 с между соседями); у каждого залпа и выстрела свой дым. Ядро летит по дуге, касается земли и рикошетит: там, где оно бьёт, взлетают комья и пыль; ближе 350 м орудие бьёт картечью веером. Темп «один-два выстрела в минуту» и полезная дальность «около 1000 м» — по карточке Музея армии (Париж), с. 2; скорость ядра у дула (400 м/с), сопротивление воздуха и потеря скорости на рикошете — реконструкция: таблиц стрельбы эпохи в пакете пока нет. Конница в атаку идёт шагом, с 600 м — рысью, с 250 м — галопом, последние 60 м — карьером; порядок аллюров — по строю эпохи, скорости — реконструкция. Кнопка «×¼» замедляет время боя: полёт ядра виден целиком. Форма — образец того же рода войск той же стороны из альбома пакета; где образца нет, сукно не раскрашено (штриховка).',
       'Мерка — 500 человек в три шеренги, фронт ≈ 103 м: чтобы видеть размеры поля. Это не часть из источника; цвета сукна не раскрашены (штриховка).',
       'Солнце — расчёт на этот час по местному солнечному времени. Туман, мгла, дым и дождь — по записям пакета: у каждого метка достоверности и источники со страницей (блок «Воздух этого часа»). Как густо и как долго — чтение слов источника, не измерение; ветра записи не дают — штиль.',
       `${m.source.notice}. ${m.source.disclaimer}.`,

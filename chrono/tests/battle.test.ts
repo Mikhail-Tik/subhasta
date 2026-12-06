@@ -45,6 +45,21 @@ describe('battle clock', () => {
     expect(paceAlong(1000, 3000, 0, false, false)).toEqual({ f: 0, speed: 0, pace: 'stand' });
     expect(paceAlong(1000, 3000, 100, false, false).pace).toBe('march');
   });
+  it('takes cavalry into an attack through the walk, the trot, the gallop and the charge, arriving on time', () => {
+    const D = 1000, T = 900, seen: string[] = [];
+    let last = -1;
+    for (let t = 0; t <= T; t += 1) {
+      const p = paceAlong(D, T, t, true, true);
+      if (p.gait && seen[seen.length - 1] !== p.gait) seen.push(p.gait);
+      expect(p.f).toBeGreaterThanOrEqual(last - 1e-9); last = p.f;
+    }
+    expect(seen).toEqual(['walk', 'trot', 'gallop', 'charge']);
+    expect(paceAlong(D, T, T - 1, true, true).speed).toBe(8);
+    expect(paceAlong(D, T, T, true, true).f).toBe(1);
+    /* a short dash starts at the gallop: no walk and no trot it has no room for */
+    expect(paceAlong(200, 600, 600 - 5, true, true).gait).toBe('charge');
+    expect(paceAlong(200, 600, 600 - 20, true, true).gait).toBe('gallop');
+  });
   it('pales a unit no record has placed for half a day', () => {
     const e = unitsAt(b, 8 * 60).find((x) => x.u.id === 'e')!;
     expect(e.stale).toBe(8 * 60 - (-2 * 1440 + 780) > STALE_MINUTES);

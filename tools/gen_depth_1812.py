@@ -591,6 +591,24 @@ for rec in battles:
     air = air_of(rec['id'])
     if air: rec['atmosphere'] = air
 
+# 2.2 — the literary track: lines of a poem or a novel on a battle's clock, from the v49 register. Literature is not a witness:
+# the hour is the editors' choice by the course of the story in the work, and each line says why. Only V and S lines go in.
+V49 = os.path.join(ROOT, 'data', 'research', 'v49', 'literature_borodino.json')
+def literature_of(battle_id):
+    if not os.path.exists(V49): return []
+    reg = json.load(open(V49, encoding='utf-8'))
+    ed, out = reg['edition'], []
+    for r in reg['records']:
+        if r['battle'] != battle_id: continue
+        if r.get('flag') not in ('V', 'S'): log.append('literature %s: flag %s, left out' % (r['id'], r.get('flag'))); continue
+        out.append({'id': r['id'], 'date': r['date'], 'from': r['from'], 'to': r['to'], 'text': r['text'], 'author': ed['author'],
+                    'work': ed['work'], 'year': ed['year'], 'timing': cut(r['timing'], 320),
+                    'provenance': {'sourceId': ed['sourceId'], 'citationDetail': '%s, с. %s' % (ed['item'], r['page']), 'certainty': r['flag']}})
+    return out
+for rec in battles:
+    lit = literature_of(rec['id'])
+    if lit: rec['literature'] = lit
+
 for ev in chronicle:
     if any(b['id'] == ev['id'] for b in battles): ev['battleId'] = ev['id']
 

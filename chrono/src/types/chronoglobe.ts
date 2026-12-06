@@ -744,7 +744,23 @@ export interface TacticalBattle {
   method: string;
   /** 2.2 — воздух по часам */
   atmosphere?: AtmosphereSpan[];
+  /** 2.2 — дорожка романа и стихов: строки литературного отклика по часам боя */
+  literature?: LiteraryLine[];
   provenance: Provenance[];
+}
+/** Строки романа или стихотворения на часах сражения. Литература — не свидетельство: час выбирает редакция по ходу рассказа в
+    произведении, и `timing` говорит, почему этот. Текст — как напечатано в издании, строки через \n; полного текста в пакете нет. */
+export interface LiteraryLine {
+  id: Id;
+  date?: IsoDate;
+  from: ClockTime;
+  to: ClockTime;
+  text: string;
+  author: string;                // «М. Ю. Лермонтов»
+  work: string;                  // «Бородино»
+  year: number;                  // год первой публикации
+  timing: string;
+  provenance: Provenance;        // издание и страница
 }
 export interface FieldFeature {
   id: Id;

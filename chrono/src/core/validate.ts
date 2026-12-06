@@ -206,6 +206,10 @@ const battle = z.strictObject({
     rise: z.number().min(0).max(360), fall: z.number().min(0).max(720), strength: z.number().min(0).max(1),
     text: z.string().min(1).max(160), timing: z.string().min(1).max(320), evidence, provenance: z.array(provenance),
   })).optional(),
+  literature: z.array(z.strictObject({
+    id, date: isoDate.optional(), from: clock, to: clock, text: z.string().min(1).max(320), author: text, work: text,
+    year: z.number().int().min(800).max(2022), timing: z.string().min(1).max(320), provenance,
+  })).optional(),
   provenance: z.array(provenance).min(1),
 });
 const chronicle = z.strictObject({
@@ -472,8 +476,10 @@ export function checkEra(input: unknown, opts: { release?: boolean } = {}): Verd
     if (!chapterIds.has(x.chapterId)) err(`${at}: нет главы «${x.chapterId}»`);
     cite(at, [...x.provenance, ...x.features.map((f) => f.provenance), ...x.phases.map((f) => f.provenance), ...x.hq.map((f) => f.provenance),
       ...x.units.flatMap((u) => u.positions.map((q) => q.provenance)), ...x.strengths.map((f) => f.provenance), ...x.losses.map((f) => f.provenance),
-      ...(x.atmosphere ?? []).flatMap((a) => a.provenance)]);
+      ...(x.atmosphere ?? []).flatMap((a) => a.provenance), ...(x.literature ?? []).map((l) => l.provenance)]);
     uniq(`${at}, воздух`, (x.atmosphere ?? []).map((a) => a.id));
+    uniq(`${at}, строки`, (x.literature ?? []).map((l) => l.id));
+    for (const l of x.literature ?? []) if (l.from >= l.to) err(`${at}, строки «${l.id}»: ${l.from}–${l.to} — конец раньше начала`);
     for (const a of x.atmosphere ?? []) {
       /* a detail on the screen says where it was read: only our own reconstruction may stand on no source, and it says so */
       if (a.evidence !== 'reconstruction' && !a.provenance.length) err(`${at}, воздух «${a.id}»: метка «${a.evidence}» без источника`);

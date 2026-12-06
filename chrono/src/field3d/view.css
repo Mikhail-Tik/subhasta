@@ -133,3 +133,17 @@
 .cg-lesson .cg-g-marks text.cg-g-who{font-size:max(2.8vh,19px)}
 
 .cg-lesson .cg-g-caption{bottom:calc(var(--bottom) + max(15vh,9rem));font-size:max(2.6vh,19px)}
+
+/* 2.2 — the literary track: a stanza on the battle's clock, a museum caption in the corner the panels leave free */
+.cg-g-verse{position:absolute;right:var(--side);bottom:clamp(3.4rem,7vh,5rem);z-index:3;margin:0;max-width:min(27rem,38vw);padding:.1rem 0 .1rem 1rem;
+  border-left:1px solid rgba(212,175,55,.55);pointer-events:none;transition:opacity .25s linear}
+.cg-g-verse blockquote{margin:0;font:italic 400 clamp(1.05rem,1.55vw,1.4rem)/1.32 var(--serif);color:var(--parchment);text-shadow:0 1px 14px rgba(7,9,13,.9),0 0 2px rgba(7,9,13,.8)}
+.cg-g-verse figcaption{margin-top:.55rem;display:grid;gap:.2rem;font:500 .66rem/1.35 var(--mono);letter-spacing:.08em;color:rgba(242,236,225,.78);text-shadow:0 1px 8px rgba(7,9,13,.9)}
+.cg-g-verse figcaption span{color:var(--gold);text-transform:uppercase}
+.cg-g-verse small{font:inherit;letter-spacing:.02em;text-transform:none}
+.cg-g-verse .cg-g-verse-why{color:rgba(242,236,225,.6);max-width:24rem}
+.cg-lesson .cg-g-l-verse{display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible;max-height:none}
+.cg-lesson .cg-g-l-verse b{display:block;font:500 max(1.9vh,15px)/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 .35rem}
+.cg-lesson .cg-g-l-verse b::after{content:none}
+.cg-lesson .cg-g-l-verse span{font-style:italic;display:block}
+@media (max-width:760px){.cg-g-verse{left:var(--side);right:var(--side);max-width:none;bottom:auto;top:calc(var(--top) + 3rem)}.cg-g-verse .cg-g-verse-why{display:none}}

@@ -17,13 +17,14 @@ import type { EraIndex } from '../core/era';
 import { isoToJdn } from '../core/calendar';
 import type { BattleUnit, TacticalBattle, UniformPlate } from '../types/chronoglobe';
 import { fromPlate, MATERIAL } from './common';
-import { type Crowd, type Formation, type Gait, hash11, type UnitSpec } from './crowd';
+import { type Crowd, type Formation, type Gait, hash11, seedOf, type UnitSpec } from './crowd';
+import { SHOT_LIFE, type Shot } from './fire';
 import type { Headgear } from './geometry';
 import type { Ground } from './ground';
 import type { Emission } from './smoke';
 
 type Kind = 'foot' | 'horse' | 'gun' | 'crew';
-interface Part { row: number; kind: Kind; ox: number; oz: number; men: number; first: boolean; seed: number; front: number }
+interface Part { row: number; kind: Kind; ox: number; oz: number; men: number; first: boolean; seed: number; front: number; spacing?: number }
 export interface ArmyUnit {
   u: BattleUnit;
   men: number;
@@ -58,6 +59,8 @@ function faceOf(w: Seat, k: number): { x: number; z: number; yaw: number } | nul
 
 export class Army {
   readonly units: ArmyUnit[] = [];
+  /** the guns' shots of the last update still followed in the air (field3d/fire.ts) */
+  readonly shots: Shot[] = [];
   private readonly byId = new Map<string, ArmyUnit>();
   /** figures on the field (for the card) */
   readonly total: number;
@@ -147,7 +150,7 @@ export class Army {
     const gunRow = this.add({ kind: 'gun', men: guns, files: guns, ranks: 1, fileSpacing: spacing, rankSpacing: 1, columnFiles: 2, headgear: 'none', palette, stride: 1, calibre: 'light' }, a, k);
     const crewRow = this.add({ kind: 'foot', men: guns * 8, files: guns, ranks: 1, fileSpacing: spacing, rankSpacing: 1, columnFiles: 4, crewPerGun: 8, headgear: head, palette, stride: 0.7 }, a, k + 1);
     const seed = hash11(gunRow * 3.7 + 0.25);
-    a.parts.push({ row: gunRow, kind: 'gun', ox, oz, men: guns, first: true, seed, front: guns * spacing });
+    a.parts.push({ row: gunRow, kind: 'gun', ox, oz, men: guns, first: true, seed, front: guns * spacing, spacing });
     a.parts.push({ row: crewRow, kind: 'crew', ox, oz, men: guns * 8, first: true, seed, front: guns * spacing });
   }
 
@@ -159,6 +162,7 @@ export class Army {
     const here = new Map(now.map((x) => [x.u.id, x]));
     const pts = now.map((x) => ({ x, p: g.toLocal(x.lat, x.lng) }));
     const out: Emission[] = [];
+    this.shots.length = 0;
     for (const a of this.units) {
       const at = here.get(a.u.id);
       if (!at) { for (const p of a.parts) this.crowd.set(p.row, { x: 0, z: 0, yaw: 0, form: 'line', gait: 'halt', odometer: 0, alive: 0 }); continue; }
@@ -204,16 +208,35 @@ export class Army {
         /* the smoke of this part's volleys and shots that are still in the air */
         if (!near || pose.volley === undefined || !(pose.gait === 'fire')) continue;
         if (Math.hypot(x - eye.x, z - eye.z) > reach) continue;
-        const every = p.kind === 'gun' ? SHOT : VOLLEY, life = p.kind === 'gun' ? 85 : 48;
-        const y = g.heightAt(x, z) + (p.kind === 'gun' ? 1.1 : 1.5);
-        for (let t = pose.volley; t > sec - life && t > pose.volley - life - every; t -= every) {
-          out.push(p.kind === 'gun'
-            ? { t, x: x + fx * 3, y, z: z + fz * 3, yaw, width: p.front, count: Math.min(24, p.men * 2), size: 8, life, push: 22 }
-            : { t, x: x + fx * 1.5, y, z: z + fz * 1.5, yaw, width: p.front, count: 14, size: 4.5, life, push: 2.5 });
-        }
+        if (p.kind === 'gun') { this.guns(p, x, z, gunYaw ?? yaw, pose.volley, sec, Math.max(120, enemy - Math.abs(p.oz)), out); continue; }
+        /* the battalion's volley: one cloud along its front */
+        const life = 48, y = g.heightAt(x, z) + 1.5;
+        for (let t = pose.volley; t > sec - life && t > pose.volley - life - VOLLEY; t -= VOLLEY)
+          out.push({ t, x: x + fx * 1.5, y, z: z + fz * 1.5, yaw, width: p.front, count: 14, size: 4.5, life, push: 2.5 });
       }
     }
     return out;
+  }
+
+  /** A battery's guns one by one: each fires on the battery's beat and 0–3 s after it (the very offset its flash takes in the
+   *  crowd's shader), from its own muzzle, with its own cloud of smoke; the shots still in the air go to field3d/fire.ts. */
+  private guns(p: Part, x: number, z: number, yaw: number, volley: number, sec: number, range: number, out: Emission[]): void {
+    const g = this.g, n = p.men, sp = p.spacing ?? 18, c = Math.cos(yaw), s = Math.sin(yaw), life = 85;
+    for (let m = 0; m < n; m++) {
+      /* the slot's own numbers, as the GPU reads them (a 32-bit float) */
+      const sd = Math.fround(seedOf(p.row, m));
+      const off = hash11(sd * 2.3) * 3.0, j1 = hash11(sd * 91.7) - 0.5, j2 = hash11(sd * 37.3) - 0.5;
+      const ox = (m - (n - 1) / 2) * sp + j1 * 0.12, oz = j2 * 0.1;
+      const gx = x + c * ox - s * oz, gz = z + s * ox + c * oz;
+      const yw = yaw + (hash11(sd * 13.1) - 0.5) * 0.05;
+      const mx = gx + Math.sin(yw) * 1.55, mz = gz - Math.cos(yw) * 1.55, my = g.heightAt(gx, gz) + 1.05;
+      let t = volley + off;
+      if (t > sec) t -= SHOT;
+      for (; t > sec - life; t -= SHOT) {
+        out.push({ t, x: mx, y: my, z: mz, yaw: yw, width: 1.5, count: 2, size: 8, life, push: 22 });
+        if (sec - t <= SHOT_LIFE) this.shots.push({ t, x: mx, y: my, z: mz, yaw: yw, range, seed: sd + t * 0.001 });
+      }
+    }
   }
 
   private pose(a: ArmyUnit, at: UnitAt, p: Part, sec: number, engaged: boolean): { form: Formation; gait: Gait; volley?: number; stride?: number } {
@@ -225,6 +248,9 @@ export class Army {
     if (p.kind === 'gun') return { form: 'line', gait: fires ? 'fire' : 'halt', volley };
     if (p.kind === 'crew') return { form: 'crew', gait: fires ? 'crew' : 'order', volley };
     if (at.pace !== 'stand') {
+      /* a charge goes through its gaits (core/battle.ts): the legs and the stride follow them — trot, gallop, the charge */
+      if (horse && at.gait) return at.gait === 'walk' ? { form: 'line', gait: 'march', stride: 1.75 } : at.gait === 'trot' ? { form: 'line', gait: 'quick', stride: 2.9 }
+        : { form: 'line', gait: 'charge', stride: at.gait === 'gallop' ? 5.2 : 6.6 };
       if (horse) return { form: 'line', gait: at.pace === 'run' ? 'charge' : 'march', stride: at.pace === 'run' ? 5.2 : 1.75 };
       return { form: 'column', gait: at.pace === 'run' ? 'charge' : 'march' };
     }
