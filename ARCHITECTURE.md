@@ -1283,3 +1283,20 @@ works' and the units' places from the plan (the plan draws the dispositions of 2
   ground's grid (`survey` in borodino-plan1812.json; `tools/plans_1812.py` keeps it). `field3d/plan1812.ts` reads it;
   `field3d/cover.ts` takes wood where either document draws it and counts the woods on both, on one (`Cover.woodEvidence`).
 
+
+## 42. v49–v50: the classroom screen, live fire, the cavalry's gaits, the literary track (6 December 2026)
+
+- `ui/fold.ts` — `foldable(panel, {key, label, host, edge})`: a × folds a panel into an edge tab; the choice is kept in
+  localStorage under `cg-fold-<key>` inside try/catch (a private window simply starts open). The film's lesson (`setLesson` in
+  `main.ts`) toggles `.cg-lesson` on the shell, caps the globe's names (figures: rank 0 only, at most two; labels: five less the
+  figures), re-measures their boxes, and tells the ground (`FieldView.setLesson`).
+- `field3d/fire.ts` — `Fire.update(sec, shots, pxPerUnit)`: `Army.update` fills `army.shots` gun by gun (seed `seedOf(row, m)` as a
+  32-bit float, offset `hash11(seed·2.3)·3 s`, the muzzle 1.55 m ahead and 1.05 m up as in the gun's model); a path (arcs between
+  grazes) is computed once per shot and kept while the shot is followed (7 s). One LineSegments (the streaks) and one Points (clods,
+  spray, dust; size in metres over distance, fogged like the smoke) — two draw calls. The smoke of a gun is now emitted per gun at
+  its own moment.
+- `core/battle.ts` — `paceAlong(…, horse, attack)` splits the run-in into walk/trot/gallop/charge legs; `UnitAt.gait` carries the
+  horse's gait to `army.ts`, which sets the crowd's gait (`march`/`quick`/`charge`) and stride.
+- Schema 2.2, `TacticalBattle.literature: LiteraryLine[]` (`from`, `to`, `text` as printed, `author`, `work`, `year`, `timing`,
+  `provenance`): built by `tools/gen_depth_1812.py` from `data/research/v49/literature_borodino.json` (V and S only); the ground draws
+  the stanza in force as a captioned figure (opacity by the minute: five minutes in and out) and, in the lesson, as the lesson's line.
