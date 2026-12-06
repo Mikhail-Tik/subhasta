@@ -132,6 +132,20 @@ if (!browser) {
     }
     return { calls, triangles, views };
   });
+  if (ground && !ground.failed) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const toggle = page.locator('.cg-g-clean');
+    let mobileToggle = false;
+    try {
+      await toggle.click({ timeout: 10000 });
+      const entered = await toggle.getAttribute('aria-pressed') === 'true';
+      await page.keyboard.press('Escape');
+      mobileToggle = entered && await toggle.getAttribute('aria-pressed') === 'false';
+    } catch (error) {
+      console.log('Mobile field-only control:', error.message.split('\n')[0]);
+    }
+    rows.push(['mobile field-only control, 390 × 844', mobileToggle ? 'opened and restored' : 'failed', 'reachable', mobileToggle]);
+  }
   await browser.close();
   server?.close();
   rows.push(
