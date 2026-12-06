@@ -20,7 +20,7 @@ import { fromPlate, MATERIAL } from './common';
 import { type Crowd, type Fallen, type Formation, type Gait, hash11, seedOf, type UnitPose, type UnitSpec } from './crowd';
 import { BATTALION_INTERVAL, depthOf, slotOf } from './drill';
 import { SHOT_LIFE, type Shot } from './fire';
-import type { Headgear } from './geometry';
+import { type Cut, cutOf, type Headgear } from './geometry';
 import type { Ground } from './ground';
 import { ceilings, countBy, cumulate, type Exposure, fallTimes, type SideLedger } from './losses';
 import type { Emission } from './smoke';
@@ -134,6 +134,7 @@ export class Army {
       const plate = this.plateFor(u, plates);
       const head: Headgear = plate ? HEADGEAR[plate.drawing.headgear] ?? 'none' : u.arm === 'militia' || u.arm === 'cossacks' ? 'none' : u.side === 'russia' ? 'kiver' : 'shako';
       const palette = rowOf(plate);
+      const cut = cutOf(plate?.drawing);
       const parts: Part[] = [];
       const a: ArmyUnit = { u, men: 0, source, plate, parts, guns: 0, gunners: 0 };
       if (u.arm === 'artillery') {
@@ -144,11 +145,11 @@ export class Army {
         const per = u.arm === 'cossacks' ? 100 : 125;
         const n = source ? Math.max(2, Math.min(48, Math.round(source.men / per))) : SCHEME_SQUADRONS[u.level];
         const men = source ? Math.round(source.men / n) : per;
-        this.lines(a, n, men, 'horse', 160, palette, head, !!plate?.drawing.armour, u.arm === 'cossacks');
+        this.lines(a, n, men, 'horse', 160, palette, head, !!plate?.drawing.armour, u.arm === 'cossacks', false, cut);
       } else {
         const n = source ? Math.max(1, Math.min(40, Math.round(source.men / 520))) : SCHEME_BATTALIONS[u.level];
         const men = source ? Math.round(source.men / n) : 500;
-        this.lines(a, n, men, 'foot', 230, palette, head, false, false, u.arm === 'infantry' || u.arm === 'guard');
+        this.lines(a, n, men, 'foot', 230, palette, head, false, false, u.arm === 'infantry' || u.arm === 'guard', cut);
         /* the unit's guns: a battery ahead of a division, two ahead of a corps (a scheme: the order of battle is not in the package) */
         const guns = u.level === 'corps' || u.level === 'army' ? 2 : u.level === 'division' ? 1 : 0;
         for (let k = 0; k < guns; k++) this.battery(a, 12, (k - (guns - 1) / 2) * 260, -110, rowOf(null), u.side === 'russia' ? 'kiver' : 'shako');
@@ -183,7 +184,7 @@ export class Army {
 
   /** n battalions (squadrons) of `men` in two lines, eight toises apart along the front, `depth` between the lines; a company
    *  of skirmishers from each first-line battalion where `skirmish` */
-  private lines(a: ArmyUnit, n: number, men: number, kind: 'foot' | 'horse', depth: number, palette: number, head: Headgear, cuirass: boolean, lance: boolean, skirmish = false): void {
+  private lines(a: ArmyUnit, n: number, men: number, kind: 'foot' | 'horse', depth: number, palette: number, head: Headgear, cuirass: boolean, lance: boolean, skirmish = false, cut?: Cut): void {
     const n1 = Math.ceil(n / 2);
     const ranks = kind === 'foot' ? 3 : 2, fs = kind === 'foot' ? 0.62 : 1.0;
     for (let k = 0; k < n; k++) {
@@ -193,13 +194,13 @@ export class Army {
       const gap = kind === 'foot' ? front + BATTALION_INTERVAL : a.u.arm === 'cossacks' ? 85 : 75;
       const ox = (at - (inLine - 1) / 2) * gap, oz = first ? 0 : depth;
       const spec: Omit<UnitSpec, 'id' | 'name'> = kind === 'foot'
-        ? { kind: 'foot', men: own, files: Math.ceil(own / 3), ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: Math.max(12, Math.ceil(own / 9)), headgear: head, palette, stride: DRILL.pace }
-        : { kind: 'horse', men: own, files: Math.ceil(own / 2), ranks: 2, fileSpacing: 1.0, rankSpacing: 3.2, columnFiles: 12, headgear: head, palette, stride: HORSE_STRIDE.walk, cuirass, lance };
+        ? { kind: 'foot', men: own, files: Math.ceil(own / 3), ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: Math.max(12, Math.ceil(own / 9)), headgear: head, palette, stride: DRILL.pace, ...(cut ? { cut } : {}) }
+        : { kind: 'horse', men: own, files: Math.ceil(own / 2), ranks: 2, fileSpacing: 1.0, rankSpacing: 3.2, columnFiles: 12, headgear: head, palette, stride: HORSE_STRIDE.walk, cuirass, lance, ...(cut ? { cut } : {}) };
       const { row, spec: full } = this.add(spec, a, a.parts.length);
       const part: Part = { row, kind, ox, oz, men: own, first, seed: hash11(row * 7.31 + 0.5), front, spec: full, weight: own * (first ? 1.4 : 0.6), falls: [] };
       a.parts.push(part);
       if (sk > 0) {
-        const s = this.add({ kind: 'foot', men: sk, files: Math.ceil(sk / 3), ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: 8, headgear: head, palette, stride: DRILL.pace }, a, a.parts.length);
+        const s = this.add({ kind: 'foot', men: sk, files: Math.ceil(sk / 3), ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: 8, headgear: head, palette, stride: DRILL.pace, ...(cut ? { cut } : {}) }, a, a.parts.length);
         a.parts.push({ row: s.row, kind: 'skirm', ox, oz, men: sk, first: true, seed: hash11(s.row * 7.31 + 0.5), front: 8 * 0.62, spec: s.spec, bat: part, weight: sk * 1.8, falls: [] });
       }
     }

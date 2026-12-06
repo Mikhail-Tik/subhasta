@@ -1114,8 +1114,9 @@ export class FieldView {
     const tier = q === 'auto' ? (touch ? 'low' : 'high') : q;
     this.post.quality = q === 'auto' ? 'auto' : q;
     if (q === 'auto') this.post.scale = touch ? 0.7 : 1;
-    const t = { high: { near: 2500, mid: 8000, far: 160000, trees: 1100, grass: 1 }, mid: { near: 1200, mid: 4000, far: 80000, trees: 800, grass: 0.5 },
-      low: { near: 400, mid: 1500, far: 30000, trees: 500, grass: 0 } }[tier];
+    /* the figures in full (about 1300 triangles a man) and simplified (about 300): field3d/crowd.ts */
+    const t = { high: { near: 1600, mid: 6000, far: 160000, trees: 1100, grass: 1 }, mid: { near: 700, mid: 2500, far: 80000, trees: 800, grass: 0.5 },
+      low: { near: 200, mid: 900, far: 30000, trees: 500, grass: 0 } }[tier];
     if (this.crowd) Object.assign(this.crowd.budget, { near: t.near, mid: t.mid, far: t.far });
     this.trees?.setRadius(t.trees);
     if (this.terrainMat) this.terrainMat.uniforms.uTreeR!.value = t.trees;

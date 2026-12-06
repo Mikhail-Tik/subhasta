@@ -27,7 +27,7 @@
    not name is drawn as an uncoloured engraving, hatched, never guessed. */
 import * as THREE from 'three';
 import { AIR_GLSL, airUniforms } from './common';
-import { B, type Headgear, HORSE, JOINT, P, PARTS, gun, horseAndRider, infantryman } from './geometry';
+import { B, type Cut, cutKey, type Headgear, HORSE, JOINT, P, PARTS, PLAIN, gun, horseAndRider, infantryman } from './geometry';
 
 export type Formation = 'line' | 'column' | 'square' | 'open' | 'march' | 'crew';
 export type Gait = 'halt' | 'march' | 'quick' | 'charge' | 'fire' | 'crew' | 'order' | 'skirmish';
@@ -54,6 +54,8 @@ export interface UnitSpec {
   cuirass?: boolean;
   lance?: boolean;
   calibre?: 'heavy' | 'light';
+  /** the cut of the coat by the plate (lapels, epaulettes, a plume): drawn by the hero figure */
+  cut?: Cut;
   /** a man's step in metres (a horse's: its whole stride, all four feet) */
   stride: number;
 }
@@ -96,6 +98,8 @@ const COLS = 8;
    drawn in the fragment shader, never smaller than about a pixel and a half), and the unit's block. Each has a budget of figures
    a frame, nearest units first; a unit over budget drops to the next kind. */
 const NEAR = 110, MID = 260, FAR = 2800;
+/* the hero: the few men nearest the eye, within HERO metres of their unit's middle, in the most detail (a budget of its own) */
+const HERO = 40;
 /* the fallen are drawn near the eye only: in full to NEAR, simplified to FALLEN_FAR */
 const FALLEN_FAR = 300;
 
@@ -372,6 +376,12 @@ void main() {
       else { a = 0.08; t = vec3(0.3, 0.5, 0.06); r = -0.06; }
       p = rz(rx(p, a), r) + t; n = rz(rx(n, a), r);
     }
+  }
+  /* the rammer: in the hands of the first man of each crew, working with the loading; nobody else carries one */
+  if (b == ${B.rammer}) {
+    float crewN = max(U(4, row).y, 1.0);
+    if (!(gait > 4.5 && gait < 5.5) || mod(aSlot.y, crewN) > 0.5) p *= 0.0;
+    else { float a = 0.25 + 0.35 * max(0.0, work); p = rx(p, -a) + vec3(0.34, 0.15, -0.05); n = rx(n, -a); }
   }
   /* the coat's tails swing with the stride */
   if (b == ${B.tails}) limb(p, n, vec3(0.0, 0.98, 0.1), 0.1 * swing + (run ? 0.25 : 0.0));
@@ -833,7 +843,8 @@ void main() {
 }`;
 
 type Model = 'foot' | 'horse' | 'gun' | 'sprite';
-interface Bucket { key: string; model: Model; lod: 0 | 1 | 2; geometry: THREE.InstancedBufferGeometry; slots: THREE.InstancedBufferAttribute; mesh: THREE.Mesh; blob?: THREE.Mesh; blobSlots?: THREE.InstancedBufferAttribute }
+type Lod = -1 | 0 | 1 | 2 | 3;
+interface Bucket { key: string; model: Model; lod: -1 | 0 | 1 | 2; geometry: THREE.InstancedBufferGeometry; slots: THREE.InstancedBufferAttribute; mesh: THREE.Mesh; blob?: THREE.Mesh; blobSlots?: THREE.InstancedBufferAttribute }
 interface FallenBucket { key: string; geometry: THREE.InstancedBufferGeometry; body: THREE.InstancedBufferAttribute; who: THREE.InstancedBufferAttribute; mesh: THREE.Mesh }
 
 const hex = (c: string): [number, number, number] => { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
@@ -847,7 +858,7 @@ export class Crowd {
   private readonly pal: Uint8Array;
   private readonly palTex: THREE.DataTexture;
   private readonly buckets = new Map<string, Bucket>();
-  private readonly lodOf: (0 | 1 | 2 | 3)[] = [];
+  private readonly lodOf: Lod[] = [];
   private readonly shown: boolean[] = [];
   private readonly alive: number[] = [];
   private readonly dist: number[] = [];
@@ -864,10 +875,10 @@ export class Crowd {
   private readonly fallenBuckets = new Map<string, FallenBucket>();
   private fallenKey = '';
   readonly uniforms: Record<string, THREE.IUniform>;
-  /** figures drawn in the last frame, by detail: near, simplified, as blocks; and the fallen near the eye */
-  readonly drawn = { near: 0, mid: 0, far: 0, blocks: 0, fallen: 0 };
-  /** the most figures a frame in full, simplified and flat detail */
-  readonly budget = { near: 1600, mid: 6000, far: 160000 };
+  /** figures drawn in the last frame, by detail: the nearest in most detail, near, simplified, as blocks; and the fallen near the eye */
+  readonly drawn = { hero: 0, near: 0, mid: 0, far: 0, blocks: 0, fallen: 0 };
+  /** the most figures a frame in the hero's, full, simplified and flat detail */
+  readonly budget = { hero: 450, near: 1600, mid: 6000, far: 160000 };
 
   /** `height`: a float texture of heights (red), read point by point; `heightRect`: x, z of its first point and the spacing of
    *  its points in metres (columns run east, rows south). */
@@ -945,18 +956,21 @@ export class Crowd {
   }
 
   private model(spec: UnitSpec): string {
-    return spec.kind === 'gun' ? `gun:${spec.calibre ?? 'heavy'}` : spec.kind === 'horse' ? `horse:${spec.headgear}:${spec.cuirass ? 1 : 0}:${spec.lance ? 1 : 0}` : `foot:${spec.headgear}`;
+    const cut = cutKey(spec.cut ?? PLAIN);
+    return spec.kind === 'gun' ? `gun:${spec.calibre ?? 'heavy'}` : spec.kind === 'horse' ? `horse:${spec.headgear}:${spec.cuirass ? 1 : 0}:${spec.lance ? 1 : 0}:${cut}` : `foot:${spec.headgear}:${cut}:${spec.crewPerGun ? 1 : 0}`;
   }
-  private geometryOf(spec: UnitSpec, lod: 0 | 1): THREE.InstancedBufferGeometry {
-    return spec.kind === 'gun' ? gun(spec.calibre ?? 'heavy') : spec.kind === 'horse' ? horseAndRider(lod, spec.headgear, { cuirass: spec.cuirass, lance: spec.lance }) : infantryman(lod, spec.headgear);
+  private geometryOf(spec: UnitSpec, lod: -1 | 0 | 1): THREE.InstancedBufferGeometry {
+    const d = lod === -1 ? 'hero' : lod === 0 ? 'near' : 'far', cut = spec.cut ?? PLAIN;
+    return spec.kind === 'gun' ? gun(spec.calibre ?? 'heavy') : spec.kind === 'horse' ? horseAndRider(d, spec.headgear, { cuirass: spec.cuirass, lance: spec.lance, cut })
+      : infantryman(d, spec.headgear, { cut, crew: !!spec.crewPerGun });
   }
 
-  private bucket(key: string, lod: 0 | 1 | 2, spec: UnitSpec): Bucket {
+  private bucket(key: string, lod: -1 | 0 | 1 | 2, spec: UnitSpec): Bucket {
     const k = lod === 2 ? 'sprite' : `${key}|${lod}`;
     let bk = this.buckets.get(k);
     if (bk) return bk;
     const model: Model = lod === 2 ? 'sprite' : spec.kind === 'gun' ? 'gun' : spec.kind === 'horse' ? 'horse' : 'foot';
-    const geometry = model === 'sprite' ? this.spriteGeometry.clone() as THREE.InstancedBufferGeometry : this.geometryOf(spec, lod as 0 | 1);
+    const geometry = model === 'sprite' ? this.spriteGeometry.clone() as THREE.InstancedBufferGeometry : this.geometryOf(spec, lod as -1 | 0 | 1);
     const slots = new THREE.InstancedBufferAttribute(new Float32Array(4 * 1024), 4);
     slots.setUsage(THREE.DynamicDrawUsage);
     geometry.setAttribute('aSlot', slots);
@@ -1022,14 +1036,15 @@ export class Crowd {
     /* detail by distance within the budgets, nearest first — from this frame's distances alone (no memory of the last frame's
        choice: the same eye at the same second draws the same figures, however the clock got there) */
     const order = this.units.map((_, r) => r).filter((r) => this.shown[r]).sort((a, b) => this.dist[a]! - this.dist[b]! || a - b);
-    let near = 0, mid = 0, far = 0;
+    let hero = 0, near = 0, mid = 0, far = 0;
     for (const r of order) {
       const was = this.lodOf[r]!, dist = this.dist[r]!, men = this.units[r]!.men;
-      let lod: 0 | 1 | 2 | 3 = dist < NEAR ? 0 : dist < MID ? 1 : dist < FAR ? 2 : 3;
+      let lod: Lod = dist < HERO ? -1 : dist < NEAR ? 0 : dist < MID ? 1 : dist < FAR ? 2 : 3;
+      if (lod === -1 && (hero + men > this.budget.hero || this.units[r]!.kind === 'gun')) lod = 0;
       if (lod === 0 && near + men > this.budget.near) lod = 1;
       if (lod === 1 && mid + men > this.budget.mid) lod = 2;
       if (lod === 2 && far + men > this.budget.far) lod = 3;
-      if (lod === 0) near += men; else if (lod === 1) mid += men; else if (lod === 2) far += men;
+      if (lod === -1) hero += men; else if (lod === 0) near += men; else if (lod === 1) mid += men; else if (lod === 2) far += men;
       if (lod !== was) { this.lodOf[r] = lod; this.dirty = true; }
     }
     this.tex.needsUpdate = true;
@@ -1046,13 +1061,13 @@ export class Crowd {
       const s = this.units[r]!, lod = this.lodOf[r]!;
       if (!this.shown[r]) continue;
       if (lod === 3) { blocks.push(r); continue; }
-      const useLod: 0 | 1 | 2 = s.kind === 'gun' && lod < 2 ? 0 : lod;
+      const useLod: -1 | 0 | 1 | 2 = s.kind === 'gun' && lod < 2 ? 0 : lod;
       const bk = this.bucket(this.model(s), useLod, s);
       const l = lists.get(bk.key) ?? { spec: s, rows: [] };
       l.spec = s; l.rows.push(r);
       lists.set(bk.key, l);
     }
-    this.drawn.near = 0; this.drawn.mid = 0; this.drawn.far = 0;
+    this.drawn.hero = 0; this.drawn.near = 0; this.drawn.mid = 0; this.drawn.far = 0;
     for (const bk of this.buckets.values()) {
       const rows = lists.get(bk.key)?.rows ?? [];
       const total = rows.reduce((n, r) => n + this.units[r]!.men, 0);
@@ -1079,9 +1094,9 @@ export class Crowd {
       if (bk.blob && bk.blobSlots) {
         (bk.blobSlots.array as Float32Array).set(arr.subarray(0, i * 4));
         bk.blobSlots.needsUpdate = true;
-        (bk.blob.geometry as THREE.InstancedBufferGeometry).instanceCount = bk.lod === 0 ? i : 0;
+        (bk.blob.geometry as THREE.InstancedBufferGeometry).instanceCount = bk.lod <= 0 ? i : 0;
       }
-      if (bk.lod === 0) this.drawn.near += i; else if (bk.lod === 1) this.drawn.mid += i; else this.drawn.far += i;
+      if (bk.lod === -1) this.drawn.hero += i; else if (bk.lod === 0) this.drawn.near += i; else if (bk.lod === 1) this.drawn.mid += i; else this.drawn.far += i;
     }
     const br = this.blockRows.array as Float32Array;
     blocks.forEach((r, k) => { br[k] = r; });

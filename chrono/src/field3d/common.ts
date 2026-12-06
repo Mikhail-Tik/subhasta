@@ -34,7 +34,7 @@ export function fromPlate(d: UniformDrawing | undefined): Palette {
     /* the breast: the lapels' colour where the coat has lapels; a coat without them shows its own cloth there */
     coat: first(d.coat), collar: first(d.collar ?? d.facing), cuffs: first(d.cuffs ?? d.facing), lapels: d.body === 'lapelled-coat' ? first(d.lapels) : first(d.coat),
     trousers: first(d.trousers), headgear: first(d.headgearColour), plume: first(d.plume), belts: first(d.belts),
-    metal: d.metal === 'silver' ? '#c9ccd0' : '#c9a227',
+    metal: d.metal === 'silver' ? '#c9ccd0' : '#c9a227', epaulettes: d.epaulettes ? first(d.epaulettesColour) : null,
     armour: d.armour === 'cuirass-black' ? '#1f1f22' : d.armour === 'cuirass-brass' ? '#b8923a' : d.armour === 'cuirass-steel' ? '#9ea4aa' : null,
   };
 }
