@@ -457,6 +457,13 @@ def main():
                        'streams': hashlib.sha256((streams_json + '\n').encode()).hexdigest()},
         }],
     }
+    # the manifest holds every measured ground (tools/terrain_dem.py writes the others): Borodino's entry is replaced in its
+    # place and the rest are kept
+    if OUT_JSON.exists():
+        old = json.loads(OUT_JSON.read_text(encoding='utf-8')).get('grounds', [])
+        k = next((i for i, x in enumerate(old) if x.get('battleId') == 'borodino'), None)
+        manifest['grounds'] = old[:k] + manifest['grounds'] + old[k + 1:] if k is not None else manifest['grounds'] + old
+    manifest['_generated'] = 'by tools/terrain_borodino.py and tools/terrain_<ground>.py from the Copernicus DEM GLO-30; do not edit'
     OUT_JSON.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
     print(f'ground {W}×{H}, {g.min():.1f}–{g.max():.1f} m; cover {m[land].mean():.1%} of land, water {wet.mean():.1%}; '
           f'crown step median {np.median(steps):.1f} m from {len(steps)} edge samples; '

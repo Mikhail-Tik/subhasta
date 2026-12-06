@@ -1300,3 +1300,17 @@ works' and the units' places from the plan (the plan draws the dispositions of 2
 - Schema 2.2, `TacticalBattle.literature: LiteraryLine[]` (`from`, `to`, `text` as printed, `author`, `work`, `year`, `timing`,
   `provenance`): built by `tools/gen_depth_1812.py` from `data/research/v49/literature_borodino.json` (V and S only); the ground draws
   the stanza in force as a captioned figure (opacity by the minute: five minutes in and out) and, in the lesson, as the lesson's line.
+
+
+## 43. v52: one terrain library for every ground; Smolensk from its plans; Moscow's fire by the day (6 December 2026)
+
+- `tools/terrain_dem.py`: `read_geotiff()` — TIFF/BigTIFF, either byte order, strips or tiles, none/LZW/deflate, predictors 1–3,
+  float or integer samples; the grid's points from ModelPixelScale, ModelTiepoint and the raster type (pixel-is-area moved half a step);
+  `cut_box()` by BBOX; `build(cfg)` runs `terrain_borodino.py`'s own `water`, `cover`, `take_off`, `streams`, `trace` (loaded from the
+  file), a through-river as the least-cost way between two edges (`river_way`, `river_band`), writes `<id>-ground.json`,
+  `<id>-streams.json` and merges its manifest entry (Borodino first; `terrain_borodino.py` merges too). Checked on the N55 E035 tile:
+  the whole tile and cut-outs in four TIFF flavours give Borodino's sha256 for heights, marks and files.
+- `tools/gen_depth_1812.py`: a v52 register with `plans`, `tie` and `battle` (features, units, phases, hq, strengths, losses, air in plan
+  pixels with sources) becomes a `TacticalBattle` through the tie and replaces the v40 record of the same id.
+- `tools/gen_lessons_1812.py`: reads `v52/moscow_1812.json` (fire records, their editions, a route lesson) after v51.
+- `globe/field.ts`: a `town` feature drawn by its outline is a wall (dark line with crenellation dashes).

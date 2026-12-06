@@ -609,6 +609,94 @@ for rec in battles:
     lit = literature_of(rec['id'])
     if lit: rec['literature'] = lit
 
+# ───────── v52: battles read off a plan of the time (Smolensk, Moscow) ─────────
+# A register in data/research/v52 holds a battle whose places are pixels of a named plan, and the tie of that plan to the ground
+# (`tie`: an anchor, the plan's scale and turn). Every record keeps its sources (edition, page, flag) and its evidence label. The
+# battle replaces the thinner one of the v40 reading with the same id. While the tie is provisional, every placed text says how far
+# a point may be off («погрешность до ~1 км»), and the field draws that circle.
+V52 = os.path.join(ROOT, 'data', 'research', 'v52')
+def v52_battle(reg):
+    import math
+    eds, T, b = reg['editions'], reg['tie'], reg['battle']
+    R = 6371008.8 * math.pi / 180
+    lat0, lng0 = T['anchor_ll']; ax, ay = T['anchor_px']; s = T['scale_m_per_px']; th = math.radians(T.get('turn_deg', 0.0))
+    def ll(px):
+        dx, dy = (px[0] - ax) * s, (px[1] - ay) * s            # metres east and south on the plan
+        e, n = dx * math.cos(th) + dy * math.sin(th), dx * math.sin(th) - dy * math.cos(th)
+        return {'lat': round(lat0 + n / R, 6), 'lng': round(lng0 + e / (R * math.cos(math.radians(lat0))), 6)}
+    def prov(sources):
+        """the first source is the record's; the others are named in its citation"""
+        first, rest = sources[0], sources[1:]
+        e = eds[first['edition']]
+        detail = 'с. %s' % first['page'] + (': «%s»' % first['quote'] if first.get('quote') else '') + ('; %s' % first['note'] if first.get('note') else '')
+        if rest:
+            detail += '; также: ' + '; '.join('%s, с. %s' % (eds[r['edition']]['author_or_institution'], r['page']) for r in rest)
+        return cite({'source_type': e['source_type'], 'author_or_institution': e['author_or_institution'], 'title': e['title'],
+                     'read_url': e.get('read_url', ''), 'citation_detail': cut(detail, 300), 'flag': first.get('flag', 'S')})
+    plan_of = lambda key: reg['plans'][key]
+    def placed(extra=None, read_from=None):
+        p = plan_of(read_from or T['plan'])
+        head = '%s (%s)' % (p['title'], p['in']) if p.get('in') else p['title']
+        return cut('%s%s; %s' % (head, (': ' + extra) if extra else '', T['placed']), 220)
+    feats = []
+    for f in b['features']:
+        r = {'id': f['id'], 'kind': f['kind'], 'name': cut(f['name'], 60), 'placed': placed(f.get('placed_extra')), 'provenance': prov(f['sources'])}
+        if f.get('px'): r['point'] = ll(f['px'])
+        if f.get('line_px'): r['line'] = [ll(q) for q in f['line_px']]
+        if f.get('evidence'): r['evidence'] = f['evidence']
+        feats.append(r)
+    day0 = b['date_ns']
+    phases = []
+    for ph in b['phases']:
+        r = {'time': ph['time'], 'title': cut(ph['title'], 90), 'text': cut(ph['text'], 320), 'evidence': ph.get('evidence', 'mentioned'), 'provenance': prov(ph['sources'])}
+        if ph.get('time_label'): r['timeLabel'] = cut(ph['time_label'], 80)
+        if ph['date_ns'] != day0: r['date'] = ph['date_ns']
+        phases.append(r)
+    phases.sort(key=lambda r: (r.get('date', day0), r['time']))
+    units = []
+    for u in b['units']:
+        pos = []
+        for q in u['positions']:
+            r = {'time': q['time'], 'coord': ll(q['px']), 'state': q['state'], 'placed': placed(q.get('note'), q.get('plan')), 'evidence': q.get('evidence', 'mentioned'), 'provenance': prov(q['sources'])}
+            if q.get('time_label'): r['timeLabel'] = cut(q['time_label'], 80)
+            if q['date_ns'] != day0: r['date'] = q['date_ns']
+            pos.append(r)
+        pos.sort(key=lambda r: (r.get('date', day0), r['time']))
+        rec = {'id': u['id'], 'side': SIDE.get(u['side'], 'russia'), 'name': cut(u['name'], 60), 'level': u['level'], 'arm': u['arm'], 'positions': pos}
+        if u.get('commander'): rec['commander'] = cut(u['commander'], 80)
+        if u.get('unit_id') in unit_ids: rec['unitId'] = u['unit_id']
+        if u.get('note'): rec['note'] = cut(u['note'], 240)
+        units.append(rec)
+    hq = []
+    for h in b.get('hq', []):
+        r = {'who': h['who'], 'time': h['time'], 'coord': ll(h['px']), 'place': cut(h['place'], 80), 'placed': placed(h.get('placed_note')),
+             'evidence': h.get('evidence', 'mentioned'), 'provenance': prov(h['sources'])}
+        if h.get('person_id') in ids: r['personId'] = h['person_id']
+        if h['date_ns'] != day0: r['date'] = h['date_ns']
+        hq.append(r)
+    figs = lambda lst: [{'side': SIDE.get(x['side'], 'russia'), 'men': int(x['men']), 'what': cut(x['what'], 160), 'provenance': prov(x['sources'])} for x in lst]
+    air = [{'id': a['id'], 'kind': a['kind'], 'where': a['where'], 'date': a['date'], 'from': a['from'], 'to': a['to'], 'rise': a['rise'], 'fall': a['fall'],
+            'strength': a['strength'], 'text': cut(a['text'], 160), 'timing': cut(a['timing'], 320), 'evidence': a['evidence'],
+            'provenance': [prov([q]) for q in a['sources']]} for a in b.get('air', [])]
+    pts = [q['coord'] for u in units for q in u['positions']] + [f['point'] for f in feats if f.get('point')]
+    c = {'lat': round((min(p['lat'] for p in pts) + max(p['lat'] for p in pts)) / 2, 6), 'lng': round((min(p['lng'] for p in pts) + max(p['lng'] for p in pts)) / 2, 6)}
+    k = math.cos(math.radians(c['lat']))
+    reach = max([abs(p['lat'] - c['lat']) * 110.6 for p in pts] + [abs(p['lng'] - c['lng']) * 111.3 * k for p in pts] + [2.5])
+    rec = {'id': b['id'], 'name': b['name'], 'chapterId': b.get('chapter', b['id']), 'date': {'start': day0, 'precision': 'day', **({'end': b['date_end_ns']} if b.get('date_end_ns') else {})},
+           'centre': c, 'extentKm': round(min(30, max(6, reach * 2 + 1.2)), 1), 'features': feats, 'phases': phases, 'units': units, 'hq': hq,
+           'strengths': figs(b.get('strengths', [])), 'losses': figs(b.get('losses', [])), 'method': cut(b.get('method') or reg['rules'], 600),
+           'provenance': [phases[0]['provenance']]}
+    if air: rec['atmosphere'] = air
+    return rec
+if os.path.isdir(V52):
+    for name in sorted(os.listdir(V52)):
+        if not name.endswith('.json'): continue
+        reg = json.load(open(os.path.join(V52, name), encoding='utf-8'))
+        if 'battle' not in reg or 'tie' not in reg: continue
+        rec = v52_battle(reg)
+        battles = [x for x in battles if x['id'] != rec['id']] + [rec]
+        log.append('v52 %s: %d units, %d phases, %d features from %s' % (rec['id'], len(rec['units']), len(rec['phases']), len(rec['features']), name))
+
 for ev in chronicle:
     if any(b['id'] == ev['id'] for b in battles): ev['battleId'] = ev['id']
 
