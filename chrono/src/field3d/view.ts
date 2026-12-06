@@ -118,6 +118,15 @@ export class FieldView {
   /** 2.3 — the lesson on the ground, where the cartridge has one for this battle */
   private groundLesson: GroundLesson | null = null;
   private cardFold: { set(folded: boolean): void } | null = null;
+  private readonly cleanButton = document.createElement('button');
+  private clean = false;
+  private setClean(on: boolean): void {
+    this.clean = on;
+    this.o.host.classList.toggle('cg-clean', on);
+    this.cleanButton.textContent = on ? 'Показать панели' : 'Только поле';
+    this.cleanButton.setAttribute('aria-pressed', String(on));
+    this.cleanButton.title = on ? 'Вернуть панели и подписи (Esc)' : 'Убрать все панели и подписи: только земля и картина (Esc — вернуть)';
+  }
   private readonly pos = new THREE.Vector3(0, 4000, 6000);
   private readonly look = new THREE.Vector3();
   private readonly keys = new Set<string>();
@@ -159,6 +168,11 @@ export class FieldView {
     this.lessonBox.className = 'cg-g-lesson';
     this.lessonBox.setAttribute('aria-live', 'polite');
     this.verse.className = 'cg-g-verse'; this.verse.hidden = true;
+    /* «Только поле»: every panel, name and caption away — the land and the picture alone; the same button (or Esc) brings them back */
+    this.cleanButton.type = 'button'; this.cleanButton.className = 'cg-g-clean';
+    this.cleanButton.addEventListener('click', () => this.setClean(!this.clean));
+    this.setClean(false);
+    this.layer.append(this.cleanButton);
     this.layer.append(this.card, this.pickCard, credit, loading, this.lessonBox, this.verse);
     if (this.narrator) this.layer.append(this.narrator.caption);
     o.host.append(this.layer);
@@ -395,6 +409,7 @@ export class FieldView {
   }
 
   dispose(): void {
+    this.o.host.classList.remove('cg-clean');
     this.dead = true;
     cancelAnimationFrame(this.raf);
     this.o.renderer.info.autoReset = true;
@@ -1120,6 +1135,7 @@ export class FieldView {
     if (k === ' ' && !control) { e.stopPropagation(); e.preventDefault(); this.setRate(this.rate > 0 ? 0 : this.lastRate); return; }
     if (k === ' ' || k === 'home' || k === 'end') { e.stopPropagation(); if (!control) e.preventDefault(); return; }
     if ((e.target as HTMLElement)?.closest?.('input,textarea,select')) return;
+    if (k === 'escape' && this.clean) { e.stopPropagation(); e.preventDefault(); this.setClean(false); return; }
     if (k === 'h' || k === 'р' || (k === 'escape' && this.lessonOn)) {
       e.stopPropagation(); e.preventDefault();
       if (this.o.lesson) this.o.lesson(k === 'escape' ? false : undefined); else this.setLesson(k === 'escape' ? false : !this.lessonOn);

@@ -200,3 +200,16 @@
 .cg-chip.cg-chip-gl{top:auto;bottom:var(--bottom)}
 /* with a lesson on the ground the stanza moves left, beside the hours, out of the lesson's way */
 .cg-g-has-lesson .cg-g-verse{right:auto;left:calc(var(--side) + min(25rem,33vw) + 1.5rem)}
+/* «Только поле»: the land and the picture alone */
+.cg-g-clean{position:absolute;left:var(--side);top:calc(var(--top) - .35rem);z-index:7;appearance:none;margin:0;cursor:pointer;
+  font:500 .68rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--parchment);
+  background:rgba(9,12,18,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--hair);padding:.62rem .8rem .58rem}
+.cg-g-clean:hover,.cg-g-clean[aria-pressed="true"]{color:var(--gold);border-color:rgba(212,175,55,.6)}
+.cg-g-clean:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+.cg-lesson .cg-g-clean{display:none}
+.cg-clean .cg-top,.cg-clean .cg-fb,.cg-clean .cg-g-card,.cg-clean .cg-gls,.cg-clean .cg-chip,.cg-clean .cg-g-verse,.cg-clean .cg-g-marks,
+.cg-clean .cg-g-pick,.cg-clean .cg-g-caption,.cg-clean .cg-room,.cg-clean .cg-g-lesson,.cg-clean .cg-lesson-exit{display:none!important}
+.cg-clean .cg-g-credit{opacity:.45}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  .cg-chip.cg-chip-gl{top:calc(var(--top) + 2.8rem);bottom:auto}
+}

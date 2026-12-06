@@ -33,6 +33,8 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''):
 
 export class GroundLesson {
   readonly element = el('section', 'cg-gls');
+  /* the panel's own content: redrawn whole, while the × that folds the panel stays where fold.ts put it */
+  private readonly body = el('div', 'cg-gls-body');
   private who: LessonPerspective;
   private key = '';
   private level: 'middle' | 'senior' = 'senior';
@@ -47,6 +49,7 @@ export class GroundLesson {
     const ps = lesson.perspectives ?? [];
     this.who = ps.find((p) => p.id === start) ?? ps[0]!;
     this.element.setAttribute('aria-label', `Урок: ${lesson.title}`);
+    this.element.append(this.body);
     parent.append(this.element);
     foldable(this.element, { key: 'ground-lesson', label: 'Урок на земле', host: parent, edge: 'left', chipClass: 'cg-chip-gl' });
   }
@@ -74,8 +77,8 @@ export class GroundLesson {
   }
 
   private draw(): void {
-    const root = this.element;
-    const keepScroll = root.scrollTop;
+    const root = this.body;
+    const keepScroll = this.element.scrollTop;
     root.replaceChildren();
     root.append(el('p', 'cg-gls-kick', `Урок на земле · ${this.host.hhmm()}`), el('h3', '', this.lesson.title));
     /* whose eyes: the hour stays when they change */
@@ -88,6 +91,16 @@ export class GroundLesson {
     }
     root.append(eyes, el('p', 'cg-gls-placed', `${this.placed} · глаз ${this.who.eye.toFixed(1).replace('.', ',')} м над землёй · ${EV[this.who.evidence]}`));
 
+    if (!this.seen.length) {
+      /* the camera is up in the air (the view's own presets, a drag): nothing is seen «from here» — say so, offer the ground */
+      const back = el('button', 'cg-gls-on', `Встать на землю: ${this.who.label}`) as HTMLButtonElement; back.type = 'button';
+      back.addEventListener('click', () => this.choose(this.who.id));
+      root.append(el('p', 'cg-gls-empty', 'Сейчас камера над полем, а не на земле: видимость считается с высоты глаз человека.'), back);
+      for (const s of this.lesson.archive ?? []) { const sheet = this.sheets.find((x) => x.id === s); if (sheet) root.append(this.sheet(sheet)); }
+      root.append(this.collection());
+      this.element.scrollTop = keepScroll;
+      return;
+    }
     const places = this.seen.filter((s) => s.kind === 'place');
     const shown = places.filter((s) => s.sight.visible).sort((a, b) => a.sight.distance - b.sight.distance).slice(0, 6);
     const hidden = places.filter((s) => !s.sight.visible).sort((a, b) => a.sight.distance - b.sight.distance).slice(0, 5);
@@ -104,7 +117,7 @@ export class GroundLesson {
       if (sheet) root.append(this.sheet(sheet));
     }
     root.append(this.game(shown, hidden, reports), this.collection());
-    root.scrollTop = keepScroll;
+    this.element.scrollTop = keepScroll;
   }
 
   private list(title: string, items: Seen[], line: (s: Seen) => string, empty = '—'): HTMLElement {
