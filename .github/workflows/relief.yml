@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: GDAL
         run: sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin > /dev/null
-      - name: Cut the three areas (BBOX of tools/terrain_*.py plus 0.01 degree on each side)
+      - name: Cut the western strip of the Smolensk area out of the neighbouring tile N54 E031
         run: |
           set -euo pipefail
           mkdir -p crops
@@ -26,14 +26,12 @@ jobs:
             gdal_translate -q -projwin "$5" "$4" "$6" "$3" -co COMPRESS=DEFLATE -co PREDICTOR=3 "$src" "crops/$1-$2.tif"
             gdalinfo "crops/$1-$2.tif" | sed -n '1,12p;/Origin/p;/Pixel Size/p;/Corner/,/Center/p'
           }
-          cut smolensk   Copernicus_DSM_COG_10_N54_00_E032_00_DEM 54.705 54.860 31.925 32.170
-          cut moscow     Copernicus_DSM_COG_10_N55_00_E037_00_DEM 55.665 55.840 37.475 37.760
-          cut austerlitz Copernicus_DSM_COG_10_N49_00_E016_00_DEM 49.065 49.205 16.655 16.905
+          cut smolensk-west Copernicus_DSM_COG_10_N54_00_E031_00_DEM 54.705 54.860 31.925 32.000
           ls -l crops && sha256sum crops/*.tif
       - name: Commit the cut-outs to this branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add crops
-          git commit -q -m "Copernicus DEM GLO-30 cut-outs: Smolensk, Moscow, Austerlitz"
+          git commit -q -m "Copernicus DEM GLO-30 cut-outs: the western strip of Smolensk (N54 E031)"
           git push -q origin HEAD:relief-fetch
