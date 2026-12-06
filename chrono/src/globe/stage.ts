@@ -60,6 +60,8 @@ export class Stage {
   private hand = { bearing: 0, pitch: 0, zoom: 1, held: false, idle: 0 };
   /* a glance at another place of the same moment, and the room an open panel takes from the picture */
   private look = { lat: 0, lng: 0, on: false, w: 0 };
+  private readonly projected = new THREE.Vector3();
+  private pan: { from: ReturnType<typeof llToVec>; to: ReturnType<typeof llToVec>; elapsed: number; duration: number } | null = null;
   private inset = { right: 0, bottom: 0, toRight: 0, toBottom: 0 };
   /* the battlefield's own panel: at the left on a wide screen, at the foot on a narrow one */
   private fieldInset = { left: 0, bottom: 0 };
@@ -190,7 +192,23 @@ export class Stage {
   /** The regions that speak in this chapter, and the one the reading room is open at. */
   setPins(specs: PinSpec[], active: string | null): void { this.pins.set(specs, active); }
   /** Turns the camera to another place of the same moment; the film's own line waits until the hand lets go. */
-  glance(lat: number, lng: number): void { this.look.lat = lat; this.look.lng = lng; this.look.on = true; }
+  glance(lat: number, lng: number): void { this.pan = null; this.look.lat = lat; this.look.lng = lng; this.look.on = true; }
+  /** Where a geographic point appears in the current frame. The far side of the globe has no screen label. */
+  projectPlace(lat: number, lng: number): { x: number; y: number } | null {
+    const v = this.projected.set(...llToVec(lat, lng));
+    if (this.camera.position.dot(v) <= 1) return null;
+    v.multiplyScalar(1.00002).project(this.camera);
+    if (Math.abs(v.x) > 1 || Math.abs(v.y) > 1 || v.z > 1) return null;
+    return { x: (v.x + 1) * this.width / 2, y: (1 - v.y) * this.height / 2 };
+  }
+  /** A camera transition between readings of a place. This line traces the camera, never a historical journey. */
+  visit(lat: number, lng: number): void {
+    if (!this.look.on) { this.glance(lat, lng); return; }
+    const from = llToVec(this.look.lat, this.look.lng), to = llToVec(lat, lng);
+    const angle = angleBetween(from, to);
+    if (angle < 1e-6) { this.glance(lat, lng); return; }
+    this.pan = { from, to, elapsed: 0, duration: Math.min(3.2, 1 + angle * 1.5) };
+  }
   /** An open panel covers this much of the picture: the scene moves aside so that its place stays in view. */
   setInset(right: number, bottom: number): void { this.inset.toRight = right; this.inset.toBottom = bottom; }
   /** The battlefield's panel covers this much of the picture, from the left or from the foot. */
@@ -208,7 +226,7 @@ export class Stage {
   /** True while the viewer's hand has the camera off the film's line: the page keeps drawing until it is back. */
   get handActive(): boolean {
     const h = this.hand, i = this.inset;
-    return h.held || Math.abs(h.bearing) > 0.02 || Math.abs(h.pitch) > 0.02 || Math.abs(h.zoom - 1) > 0.002 || this.look.on !== (this.look.w > 0.999)
+    return !!this.pan || h.held || Math.abs(h.bearing) > 0.02 || Math.abs(h.pitch) > 0.02 || Math.abs(h.zoom - 1) > 0.002 || this.look.on !== (this.look.w > 0.999)
       || (this.look.w > 0.001 && this.look.w < 0.999) || Math.abs(i.right - i.toRight) > 0.5 || Math.abs(i.bottom - i.toBottom) > 0.5;
   }
 
@@ -341,8 +359,15 @@ export class Stage {
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
   }
   /** Lets go of a turned or zoomed camera and of a glance: after a breath it eases back to the film's line. */
-  release(): void { this.hand.idle = 9; this.look.on = false; }
+  release(): void { this.pan = null; this.hand.idle = 9; this.look.on = false; }
   private easeHand(dt: number): void {
+    if (this.pan) {
+      const p = this.pan;
+      p.elapsed += dt;
+      const at = vecToLl(slerp(p.from, p.to, smoother(clamp(p.elapsed / p.duration))));
+      this.look.lat = at.lat; this.look.lng = at.lng;
+      if (p.elapsed >= p.duration) this.pan = null;
+    }
     const h = this.hand, k2 = 1 - Math.exp(-dt / 0.16);
     this.look.w = clamp(this.look.w + (this.look.on ? 1 : -1) * dt / 0.9);
     this.inset.right = lerp(this.inset.right, this.inset.toRight, k2); this.inset.bottom = lerp(this.inset.bottom, this.inset.toBottom, k2);

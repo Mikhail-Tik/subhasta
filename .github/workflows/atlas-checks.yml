@@ -1,0 +1,29 @@
+name: Atlas checks
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            chrono/package-lock.json
+      - run: npm ci && npm ci --prefix chrono
+      - run: npm run check
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Check the educational atlas and rebuild its artifact
+        run: npm --prefix chrono run check
+        env:
+          CHRONO_REQUIRE_BROWSER: '1'
+      - name: Verify that both checked-in pages match their sources
+        run: git diff --exit-code --stat -- docs/index.html docs/chrono/index.html

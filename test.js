@@ -15,7 +15,7 @@ function run(){try{const d=w.document;const q=s=>d.querySelector(s),qa=s=>Array.
   const G=expr=>w.eval(expr); /* the data files are script-level consts: not window properties, but visible to an indirect eval */
   /* v23: the page opens on the World; without a canvas (jsdom) the lead, the modes, the legend and the card still work */
   {assert(q('#v-world').classList.contains('on')&&w.location.hash==='#world','the page opens on the World (v29.1: the globe is the landing again)');w.__S.go('floor');assert(q('#v-floor').classList.contains('on')&&q('#tdEye .td-game'),'Today opens with the Eye’s card');w.__S.go('world');assert(q('#v-world').classList.contains('on')&&w.location.hash==='#world','the World opens');
-   const WM=w.__WORLD;if(WM&&WM.mode){WM.mode('net');WM.open();assert(q('.wd-card .wd-cor')&&/customs corridors/i.test(q('.wd-card').textContent)&&qa('.wd-card .wd-cort tr.tr').length>=10&&/\(US reporting\)|\(GB reporting\)/.test(q('.wd-card').textContent),'the Net’s card opens with the customs corridors (HS 97) and names the reporter');assert(qa('#wdNet [data-layer="trade"]').length===1,'the Trade layer has its button');WM.mode('eye');assert(qa('.wd-mode').some(b=>b.dataset.wmode==='eye'&&b.classList.contains('on'))&&q('.wd-card [data-eye-go]'),'the Eye is a mode of the globe: its card chooses the game');WM.mode('now');}
+   const WM=w.__WORLD;if(WM&&WM.mode){WM.mode('net');WM.open();assert(q('.wd-card .wd-cor')&&/customs corridors/i.test(q('.wd-card').textContent)&&qa('.wd-card .wd-cort tr.tr').length>=10&&/Exports reported by United States/.test(q('.wd-card').textContent)&&/Imports reported by Hong Kong/.test(q('.wd-card').textContent),'the Net’s card opens with the customs corridors (HS 97) and names the reporter');assert(qa('#wdNet [data-layer="trade"]').length===1,'the Trade layer has its button');WM.mode('eye');assert(qa('.wd-mode').some(b=>b.dataset.wmode==='eye'&&b.classList.contains('on'))&&q('.wd-card [data-eye-go]'),'the Eye is a mode of the globe: its card chooses the game');WM.mode('now');}
    assert(/sold in|sales, on the globe/.test(q('#v-world .wd-h1').textContent),`the World’s lead reads the season (${q('#v-world .wd-h1').textContent})`);
    assert(qa('#v-world .wd-mode').length===6&&q('#v-world .wd-mode.on').dataset.wmode==='now','six modes (the Eye since v29.1), Now first');
    const W=w.__WORLD;assert(W&&W.state().events>20&&W.state().pins>=5,`the World stacks the season’s events by city (${W&&W.state().events} events, ${W&&W.state().pins} cities)`);
@@ -146,6 +146,22 @@ function run(){try{const d=w.document;const q=s=>d.querySelector(s),qa=s=>Array.
    /* v32: Moscow has its arcs and its corridors story; the collectibles beyond painting; the landmarks */
    assert(G('NET_TRADE.flows').filter(f=>f.from==='RU'||f.to==='RU').length>=5,'the Eurasian corridors give Moscow its arcs');
    w.__WORLD.netCity('Moscow');assert(q('.wd-ch').textContent==='Moscow'&&[...qa('.wd-card .wd-sec .label')].some(l=>/customs corridors/.test(l.textContent))&&[...qa('.wd-card details.wd-more summary')].some(x=>/corridors since 2022/.test(x.textContent)),'Moscow’s dossier lists its corridors and the corridors story');
+   // Rows carry their own reporter, even when both partners report the same year's flow.
+   const openTradeReport=(city,route,reporter)=>{
+     w.__WORLD.netCity(city);
+     const record=qa('.wd-card [data-trade]').find(b=>b.querySelector('b').textContent.startsWith(route+' ·')&&b.querySelector('span').textContent.includes(reporter));
+     assert(!!record,'city card lists '+route+' reported by '+reporter);
+     if(!record)return [];
+     record.click();
+     assert(q('.wd-card .wd-ch').textContent.startsWith(route+':')&&q('.wd-card').textContent.includes('The record gives no city-level value.'),'customs details show the economies and explain the map anchors');
+     return qa('.wd-card .wd-cort tbody tr').map(row=>Array.from(row.cells,c=>c.textContent));
+   };
+   const dubaiImports=openTradeReport('Moscow','Russia → United Arab Emirates','Imports reported by United Arab Emirates');
+   assert(dubaiImports[0]?.[1]==='2024'&&dubaiImports[0]?.[3]==='Imports reported by United Arab Emirates','UAE is the importer reporting the 2024 Russian art flow');
+   const russianImports=openTradeReport('Moscow','Switzerland → Russia','Imports reported by Russia');
+   assert(russianImports[0]?.[1]==='2021'&&russianImports[0]?.[3]==='Imports reported by Russia','Russia is the importer reporting the Swiss art flow');
+   const ukExports=openTradeReport('London','United Kingdom → United States','Exports reported by United Kingdom');
+   assert(ukExports[0]?.[2]==='$1.44bn'&&ukExports[0]?.[3]==='Exports reported by United Kingdom'&&ukExports[1]?.[2]==='$1.63bn'&&ukExports[1]?.[3]==='Imports reported by United States'&&ukExports[1]?.[1]==='2025','opening the selected UK export preserves its identity and compares its same-year US mirror');
    assert(w.__WORLD.cats()>=12,'the categories beyond painting are on the Net');w.__WORLD.category('watches');assert(/Watches/.test(q('.wd-ch').textContent)&&qa('.wd-card .wd-ev.player').length>=2&&qa('.wd-card [data-wcity]').length>=1,'a category opens with its players and its rooms');
    w.__WORLD.netCity('Tokyo');assert(qa('.wd-card [data-cat]').length>=1&&[...qa('.wd-card .wd-sec .label')].some(l=>/Beyond painting/.test(l.textContent)),'a city lists the categories traded there');
    const LM=G('LANDMARKS');assert(Object.keys(LM).length>=12&&Object.keys(LM).every(c=>G('CITY_LL')[c]&&LM[c].p.length>=1&&LM[c].p.every(p=>p.length>=4)),'every landmark stands on a known city');

@@ -34,6 +34,14 @@ export class Clock {
   pause(): void { this.playing = false; }
   toggle(): void { if (this.playing) this.pause(); else this.play(); }
 
+  /** Open a bookmarked frame immediately, including while another date was playing or being sought. */
+  restore(t: number): void {
+    this.playing = false;
+    this.flight = null; this.glide = null; this.settle = null;
+    this.t = this.target = clamp(t);
+    this.last = sampleFrame(this.ix, this.t);
+  }
+
   /** A hand on the timeline. */
   scrubTo(t: number): void {
     if (this.flight) { this.settle = { from: this.last.pose, w: 0 }; this.flight = null; }

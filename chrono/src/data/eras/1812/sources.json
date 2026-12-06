@@ -31,5 +31,91 @@
     "title": "Natural Earth II: рельеф; реки 1:10 000 000 (общественное достояние)",
     "url": "https://github.com/nvkelso/natural-earth-vector",
     "host": "library"
+  },
+  {
+    "id": "moscow-tolycheva-witnesses",
+    "sourceType": "memoir",
+    "authorOrInstitution": "Т. Толычева (Е. В. Новосильцева), собирательница; Российская государственная библиотека",
+    "title": "Рассказы очевидцев о двенадцатом годе, 2-е изд. Москва, 1912. Главы 7–8",
+    "url": "https://www.prlib.ru/item/441828",
+    "host": "library",
+    "note": "В оглавлении названы купчиха Анна Круглова и бывший крепостной Василий Ермолаевич. До читателя их воспоминания дошли через собирательницу и позднейшее издание.",
+    "year": 1912
+  },
+  {
+    "id": "moscow-fili-hut-exhibition",
+    "sourceType": "museum_catalog",
+    "authorOrInstitution": "Музей-панорама «Бородинская битва»",
+    "title": "Вехи истории «Кутузовской избы»",
+    "url": "https://1812panorama.ru/node/298",
+    "host": "museum",
+    "note": "Эскиз Саврасова показывает избу до пожара 1868 года. Музей сопоставляет его с открытками, на которых запечатлено здание, восстановленное в 1887 году."
+  },
+  {
+    "id": "paris-couche-moscow-fire",
+    "sourceType": "museum_catalog",
+    "authorOrInstitution": "Луи-Франсуа Куше; Musée Carnavalet, Paris Musées",
+    "title": "Incendie de Moscou. Офорт, после 1812 года, инв. G.33727",
+    "url": "https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/incendie-de-moscou",
+    "host": "museum",
+    "note": "Лист серии «Année 1812». Музей датирует саму гравюру шире, чем изображённое событие. Электронное изображение имеет отметку CC0 Paris Musées / Musée Carnavalet."
+  },
+  {
+    "id": "london-sutherland-moscow-fire",
+    "sourceType": "museum_catalog",
+    "authorOrInstitution": "Т. Сазерленд по работе У. Хита; National Army Museum, Лондон",
+    "title": "The burning of Moscow, September 1812. Акватинта, инв. 1971-02-33-532-28",
+    "url": "https://collection.nam.ac.uk/detail.php?acc=1971-02-33-532-28",
+    "host": "museum",
+    "note": "Дж. Дженкинс издал лист 1 марта 1815 года. На странице музея для предмета указано «Out of Copyright».",
+    "year": 1815
+  },
+  {
+    "id": "cadiz-constitution-1812",
+    "sourceType": "archival_doc",
+    "authorOrInstitution": "Кадисские кортесы; Congreso de los Diputados",
+    "title": "Constitución política de la Monarquía española. Кадис, 19 марта 1812 года, ст. 1–5",
+    "url": "https://www.congreso.es/constitucion/ficheros/historicas/cons_1812.pdf#page=1",
+    "host": "official_site",
+    "note": "Парламент Испании публикует текст. Статьи 1 и 3 говорят об обоих полушариях и о суверенитете нации. Статья 5 определяет, кого конституция признаёт испанцем.",
+    "year": 1812
+  },
+  {
+    "id": "nara-us-declaration-1812",
+    "sourceType": "archival_doc",
+    "authorOrInstitution": "Конгресс США; National Archives and Records Administration",
+    "title": "Declaration of War with Great Britain, 18 июня 1812 года, NAID 299950",
+    "url": "https://www.archives.gov/legislative/resources/education/1812",
+    "host": "state_archive",
+    "note": "На странице учебной подборки откройте документ от 18 июня (№ 299950). Он относится к англо-американской войне.",
+    "year": 1812
+  },
+  {
+    "id": "illinois-edwards-election-1812",
+    "sourceType": "archival_doc",
+    "authorOrInstitution": "Ниниан Эдвардс; Illinois State Historical Library",
+    "title": "The Territorial Records of Illinois. Под ред. Э. Дж. Джеймса. Спрингфилд, 1901. Executive Register, с. 26–27",
+    "url": "https://libsysdigi.library.illinois.edu/oca/Books2008-10/territorialrecor00jame/territorialrecor00jame.pdf#page=39",
+    "host": "facsimile",
+    "note": "Распоряжение от 14 сентября 1812 года указывает места голосования и число представителей от пяти округов. По ссылке открывается скан печатного издания 1901 года.",
+    "year": 1901
+  },
+  {
+    "id": "usgs-old-kaskaskia",
+    "sourceType": "map_dataset",
+    "authorOrInstitution": "Геологическая служба США (USGS)",
+    "title": "Geographic Names Information System. Old Kaskaskia, Иллинойс, № 423036",
+    "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D423036&outFields=gaz_name%2Cgaz_id&outSR=4326&f=pjson",
+    "host": "official_site",
+    "note": "Точка в государственном справочнике обозначает историческое поселение. Точное место подписания распоряжения неизвестно."
+  },
+  {
+    "id": "illinois-dnr-old-kaskaskia",
+    "sourceType": "museum_catalog",
+    "authorOrInstitution": "Illinois Department of Natural Resources",
+    "title": "Fort Kaskaskia State Historic Site. Путеводитель, с. 1",
+    "url": "https://dnrhistoric.illinois.gov/content/dam/soi/en/web/dnrhistoric/documents/fortkaskaskiaselfguidedtour.pdf#page=1",
+    "host": "official_site",
+    "note": "В апреле 1881 года Миссисипи прорвала перешеек. Течение размыло значительную часть старого поселения. В 1890-х годах жители перенесли посёлок."
   }
 ]

@@ -1,0 +1,13 @@
+.cg-comparison{border-block:1px solid var(--hair);padding-block:1rem;margin-block:1.3rem;line-height:1.45}
+.cg-comparison h3,.cg-comparison h4{margin:0 0 .4rem;font-family:var(--serif);font-weight:500}
+.cg-comparison h3{font-size:1.4rem}
+.cg-comparison h4{font-size:1.18rem}
+.cg-comparison p{margin:.4rem 0 .7rem}
+.cg-comparison-views{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0}
+.cg-comparison-views button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.cg-comparison-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.55rem}
+.cg-comparison-cards article{padding:.75rem;border:1px solid var(--hair)}
+.cg-comparison-cards small{display:block;color:var(--gold);margin-bottom:.3rem}
+.cg-comparison-credit{font-size:.83rem;overflow-wrap:anywhere}
+.cg-comparison details{margin-top:.7rem}
+.cg-comparison summary{cursor:pointer}

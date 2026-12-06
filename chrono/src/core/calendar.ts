@@ -4,6 +4,8 @@
    both: «26 августа (7 сентября) 1812 г.» — old style first, new style in brackets. The line is built here from the machine date,
    so the two can never disagree. */
 
+import type { HistoricalDate } from '../types/chronoglobe';
+
 export interface Ymd { y: number; m: number; d: number }
 
 const GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
@@ -35,6 +37,21 @@ export function jdnToJulian(j: number): Ymd {
 export const isoToJdn = (iso: string): number => gregorianToJdn(parseIso(iso));
 export const jdnToIso = (j: number): string => toIso(jdnToGregorian(j));
 export const oldStyle = (iso: string): Ymd => jdnToJulian(isoToJdn(iso));
+
+/** Coarser dates carry a representative day for sorting. Only day/hour precision can place evidence on a day. */
+export const hasDocumentedDay = (date: HistoricalDate): boolean => date.precision === 'day' || date.precision === 'hour';
+
+export function includesDocumentedDay(date: HistoricalDate, frameDay: number): boolean {
+  const day = Math.floor(frameDay);
+  return hasDocumentedDay(date) && isoToJdn(date.start) <= day && day <= isoToJdn(date.end ?? date.start);
+}
+
+/** Compare both ends of documented intervals. A month or year cannot establish proximity in days. */
+export function withinDocumentedDays(a: HistoricalDate, b: HistoricalDate, days: number): boolean {
+  return hasDocumentedDay(a) && hasDocumentedDay(b)
+    && isoToJdn(a.start) <= isoToJdn(b.end ?? b.start) + days
+    && isoToJdn(b.start) <= isoToJdn(a.end ?? a.start) + days;
+}
 
 export function dayOfYear(iso: string): number {
   const v = parseIso(iso);

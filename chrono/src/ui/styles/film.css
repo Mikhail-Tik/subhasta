@@ -95,9 +95,9 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
 .cg-head::before{content:"";position:absolute;left:50%;top:50%;width:.58rem;height:.58rem;margin:-.29rem 0 0 -.29rem;background:var(--gold);transform:rotate(45deg);transition:transform .2s ease}
 .cg-held .cg-head::before{transform:rotate(45deg) scale(1.55)}
 .cg-spans{display:flex}
-.cg-span{appearance:none;background:none;border:0;margin:0;padding:.35rem .6rem 0 0;min-width:0;text-align:left;color:inherit;cursor:pointer;overflow:hidden}
+.cg-span{appearance:none;background:none;border:0;margin:0;padding:.2rem .6rem 0 0;min-width:0;text-align:left;color:inherit;cursor:pointer;overflow:hidden}
 .cg-span b{display:block;font:600 max(.66rem,9px)/1.15 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(242,236,225,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
-.cg-span small{display:block;margin-top:.42rem;font:400 max(.58rem,8.5px)/1 var(--mono);letter-spacing:.04em;color:rgba(242,236,225,.42);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cg-span small{display:block;margin-top:.25rem;font:400 max(.58rem,8.5px)/1 var(--mono);letter-spacing:.04em;color:rgba(242,236,225,.42);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cg-span:hover b{color:var(--parchment)}
 .cg-past b{color:rgba(242,236,225,.82)}
 .cg-here b,.cg-here:hover b{color:var(--gold)}

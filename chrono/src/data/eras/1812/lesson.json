@@ -1,0 +1,52 @@
+{
+  "id": "september-1812",
+  "title": { "ru": "Как дошла весть о Бородине", "en": "How word of Borodino travelled" },
+  "stops": [
+    {
+      "nodeId": "kutuzov-report-borodino",
+      "personStop": { "personId": "kutuzov", "date": "1812-09-07" },
+      "place": { "ru": "Бородино", "en": "Borodino" },
+      "voice": { "ru": "Главнокомандующий", "en": "The commander" },
+      "text": { "ru": "7 сентября Кутузов находится у Бородина. На следующий день он пишет Александру I, что батареи переходили из рук в руки и обе стороны понесли большие потери.", "en": "On 7 September Kutuzov was at Borodino. The next day he told Alexander I that batteries had changed hands and both sides had suffered heavy losses." },
+      "reading": { "ru": "Метка указывает на поле сражения. Донесение датировано следующим днём. Как мог повлиять на рассказ тот факт, что его читателем был император?", "en": "The pin locates the battle. The report is dated the following day. How might writing for the emperor have shaped Kutuzov’s account?" }
+    },
+    {
+      "nodeId": "volkonsky-diary-moscow-26-aug",
+      "place": { "ru": "Москва", "en": "Moscow" },
+      "voice": { "ru": "Город в дневнике", "en": "The city in a diary" },
+      "text": { "ru": "В тот же день Дмитрий Волконский обедает у отца в Москве. В дневнике он замечает, как многие выезжают из города. Чем отличается его поле зрения от того, что видел Кутузов?", "en": "That same day Dmitry Volkonsky dined with his father in Moscow. He noticed many people leaving the city. What could he see from here that Kutuzov could not see from the field?" },
+      "reading": { "ru": "Выезд людей — наблюдение автора. Сколько человек уехало и почему, из одной записи узнать нельзя.", "en": "The departures are an observation. This entry gives neither a count nor the reasons each person left." }
+    },
+    {
+      "nodeId": "volkonsky-diary-fili-1-sept",
+      "place": { "ru": "Фили", "en": "Fili" },
+      "voice": { "ru": "С чужих слов", "en": "A second-hand account" },
+      "text": { "ru": "Вечером Волконский приехал в Фили и услышал о совете у Кутузова. Повествуя о том, что предлагали генералы, он написал «узнал».", "en": "Volkonsky reached Fili that evening and heard about Kutuzov’s council. His account of what the generals proposed begins with the words “I learned” (editorial translation)." },
+      "reading": { "ru": "Автор был в Филях, но в совете не участвовал. Одна дневниковая запись может сочетать личное наблюдение и рассказ других людей.", "en": "He witnessed his own arrival. His description of the council came from others. A single diary entry can contain different kinds of evidence." }
+    },
+    {
+      "nodeId": "volkonsky-diary-moscow-2-sept",
+      "place": { "ru": "Москва", "en": "Moscow" },
+      "voice": { "ru": "Улицы города", "en": "In the streets" },
+      "text": { "ru": "На следующий день Волконский записал, что на улицах Москвы грабят лавки. Его путь в этот день прошёл через Арбат и Самотёку.", "en": "The next day Volkonsky recorded shops being looted in Moscow. His movements that day took him through the Arbat and Samotyoka districts." },
+      "reading": { "ru": "Его маршрут помогает оценить границы свидетельства. Можем ли мы по нему судить о каждом квартале Москвы?", "en": "His route helps us judge the reach of the account. Could it tell us what happened in every Moscow neighbourhood?" }
+    },
+    {
+      "record": { "sourceId": "illinois-edwards-election-1812", "citation": "Executive Register, 14 September 1812, pp. 26–27.", "date": "1812-09-14", "lat": 37.949, "lng": -89.922, "coordinateSourceId": "usgs-old-kaskaskia" },
+      "place": { "ru": "Старая Каскаския", "en": "Old Kaskaskia" },
+      "voice": { "ru": "По другую сторону Атлантики", "en": "Across the Atlantic" },
+      "text": { "ru": "В тот же день в Каскаскии губернатор территории Иллинойс Ниниан Эдвардс распределил места в палате представителей между пятью округами и назначил места голосования.", "en": "On that same day at Kaskaskia, Illinois Territory governor Ninian Edwards assigned seats in the House of Representatives to five counties and designated polling places." },
+      "reading": { "ru": "Общая дата связывает две записи на карте. Одна рассказывает о городской улице, другая — о том, как власть распорядилась провести выборы. Что ещё нужно узнать, чтобы доказать связь между событиями?", "en": "The date connects two records on our map. One describes a city street, the other sets rules for an election. What additional evidence would you need to claim the events influenced each other?" },
+      "thenNow": {
+        "sourceId": "illinois-dnr-old-kaskaskia",
+        "text": { "ru": "Точка отмечает старое поселение. В 1881 году Миссисипи прорезала перешеек. Берег размывало, и в 1890-х годах посёлок перенесли. Путеводитель штата показывает сохранившуюся местность.", "en": "The pin marks the old settlement. In 1881 the Mississippi cut through the isthmus. Erosion consumed much of the town, and the village moved in the 1890s. The state’s illustrated guide shows the surviving site." }
+      }
+    }
+  ],
+  "question": { "ru": "Ученик пишет: «Волконский лично слышал, что предлагали на совете в Филях». Что позволяет утверждать дневник?", "en": "A student writes, “Volkonsky heard the proposals at the council of Fili himself.” Which conclusion does the diary support?" },
+  "answers": [
+    { "text": { "ru": "Он был в Филях в день совета, значит слышал обсуждение.", "en": "Being at Fili on the day of the council means he heard the discussion." }, "feedback": { "ru": "Дата и место подтверждают его приезд. Перечитайте слово «узнал»: каким путём к нему пришли сведения?", "en": "The date and location support his arrival. Look again at “I learned”. How did the news reach him?" } },
+    { "correct": true, "text": { "ru": "Он описал свой приезд в Фили и пересказал услышанное о совете.", "en": "He described his arrival at Fili and relayed what he heard about the council." }, "feedback": { "ru": "Верно. Запись за 1 (13) сентября, с. 143, различает то, где был сам Волконский, и то, что ему рассказали о совете.", "en": "Correct. On page 143 the entry for 1 September Old Style (13 September Gregorian) distinguishes his own arrival from what he was told." } },
+    { "text": { "ru": "Донесение Кутузова о Бородине подтверждает участие Волконского в совете.", "en": "Kutuzov’s report about Borodino confirms Volkonsky attended the council." }, "feedback": { "ru": "Донесение посвящено Бородину и написано до совета. Источник должен говорить именно о проверяемом событии.", "en": "The report concerns Borodino and predates the council. Look for a source that addresses the particular event." } }
+  ]
+}

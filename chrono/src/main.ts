@@ -11,7 +11,7 @@ import './ui/styles/depth.css';
 import { isoToJdn } from './core/calendar';
 import { Clock } from './core/clock';
 import { loadEra } from './core/load';
-import { CARTRIDGES, DEFAULT_CARTRIDGE, GROUNDS } from './data/eras';
+import { CARTRIDGES, DEFAULT_CARTRIDGE, GROUNDS, LESSONS, LESSON_INSERTS } from './data/eras';
 import rivers from './data/geo/rivers.json';
 import { startBench } from './field3d/bench';
 import { readGrounds } from './field3d/ground';
@@ -19,8 +19,9 @@ import { FieldView } from './field3d/view';
 import { Stage } from './globe/stage';
 import { PALETTE } from './globe/tokens';
 import { Altimeter } from './ui/altimeter';
+import { GuidedReading } from './ui/lesson';
 import { FieldBar } from './ui/fieldbar';
-import { Room, routeOfHash } from './ui/room';
+import { Room, routeOfHash, sharedDayTime } from './ui/room';
 import { ScrollTrack } from './ui/scroll';
 import { Shell } from './ui/shell';
 import { Timeline } from './ui/timeline';
@@ -38,15 +39,26 @@ function start(): void {
   /* a link may name a chapter (…#borodino) or a page of the room (…#p-kutuzov) */
   const named = ix.chapters.find((c) => `#${c.id}` === location.hash);
   const deep = routeOfHash(location.hash);
-  const clock = new Clock(ix, named ? named.timelineStart : 0);
+  const clock = new Clock(ix, sharedDayTime(ix, deep) ?? named?.timelineStart ?? 0);
 
   let stage: Stage;
   let room: Room | null = null, scroll: ScrollTrack | null = null;
   let dirty = true;
+  const textures = window.__CHRONO_TEX ?? 'tex/';
+  const reading = LESSONS[era];
+  const lesson = reading ? new GuidedReading(shell.element, ix, reading, textures + 'relief-4k.jpg', LESSON_INSERTS[era]) : null;
+  if (lesson) {
+    shell.sourcesButton.after(lesson.launcher());
+    if (location.hash === lesson.hash) lesson.show();
+  }
+  const fail = (message: string): void => {
+    lesson?.connect(null);
+    shell.fail(message, lesson?.launcher());
+  };
   const touched = (): void => { shell.touched(); dirty = true; };
   try {
     stage = new Stage(shell.canvas, ix, {
-      textures: window.__CHRONO_TEX ?? 'tex/', rivers, labels: shell.labels,
+      textures, rivers, labels: shell.labels,
       pick: (regionId) => room?.openAt(regionId),
       swipe: (dy) => scroll?.drag(dy),
       swipeEnd: (velocity) => scroll?.dragEnd(velocity),
@@ -55,7 +67,7 @@ function start(): void {
     });
   } catch (e) {
     console.error(e);
-    shell.fail('Браузер не дал трёхмерную графику (WebGL). Откройте страницу в другом браузере или включите аппаратное ускорение.');
+    fail('Браузер не дал трёхмерную графику (WebGL). Откройте страницу в другом браузере или включите аппаратное ускорение.');
     return;
   }
 
@@ -161,7 +173,7 @@ function start(): void {
   });
   shell.canvas.addEventListener('pointerdown', touched);
   addEventListener('resize', () => { stage.resize(); fitField(); dirty = true; });
-  shell.canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); shell.fail('Графика была сброшена системой. Обновите страницу.'); });
+  shell.canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); fail('Графика была сброшена системой. Обновите страницу.'); });
 
   let chapter = -1, last = performance.now();
   const tick = (now: number): void => {
@@ -176,10 +188,11 @@ function start(): void {
     room?.update(frame);
     timeline.update(frame, clock.playing);
     stage.draw(frame, dt, shell.keep());
+    lesson?.positionMarker();
     altimeter.height(stage.distanceKm);
     if (frame.chapterIndex !== chapter) {
       chapter = frame.chapterIndex;
-      if (!room?.open) try { history.replaceState(null, '', `#${ix.chapters[chapter]!.id}`); } catch { /* a page that may not touch its address still plays */ }
+      if (!room?.open && !lesson?.open) try { history.replaceState(null, '', `#${ix.chapters[chapter]!.id}`); } catch { /* a page that may not touch its address still plays */ }
     }
   };
 
@@ -188,7 +201,41 @@ function start(): void {
     room?.update(clock.frame);
     timeline.update(clock.frame, false);
     shell.ready();
-    if (deep) room?.go(deep);
+    lesson?.connect({
+      project: (stop) => stage.projectPlace(stop.lat, stop.lng),
+      visit: (stop) => {
+        if (room?.open) room.toggle(false);
+        if (stage.battle) leaveField();
+        stage.setLevel('globe');
+        altimeter.set(stage.currentLevel, stage.following);
+        clock.pause();
+        clock.flyTo(ix.tOfDay(isoToJdn(stop.date) + 0.5));
+        stage.visit(stop.lat, stop.lng);
+        dirty = true;
+      },
+      inset: (right, bottom) => { stage.setInset(right, bottom); dirty = true; },
+      leave: () => {
+        stage.release(); stage.setInset(0, 0); dirty = true;
+        return ix.chapters.find((item) => clock.aim < item.timelineEnd)?.id ?? ix.chapters[ix.chapters.length - 1]!.id;
+      },
+    });
+    const openAddress = (): void => {
+      const route = routeOfHash(location.hash);
+      const chapter = ix.chapters.find((c) => location.hash === `#${c.id}`);
+      if (!route && !chapter) return;
+      const time = sharedDayTime(ix, route) ?? chapter?.timelineStart;
+      if (time !== undefined) {
+        if (stage.battle) leaveField();
+        stage.release();
+        clock.restore(time);
+        room?.update(clock.frame);
+        dirty = true;
+      }
+      if (route) room?.go(route, false);
+      else if (room?.open) room.toggle(false);
+    };
+    openAddress();
+    addEventListener('hashchange', openAddress);
     /* `#ground` (or `#ground-<battle>`): straight onto a measured battlefield */
     const wantGround = /^#ground(?:-([\w-]+))?$/.exec(location.hash);
     const g = wantGround ? grounds.find((x) => !wantGround[1] || x.battleId === wantGround[1]) : undefined;
@@ -196,7 +243,7 @@ function start(): void {
     dirty = true;
   }).catch((e: unknown) => {
     console.error(e);
-    shell.fail('Рельеф не загрузился. Проверьте соединение и обновите страницу.');
+    fail('Рельеф не загрузился. Проверьте соединение и обновите страницу.');
   });
   void document.fonts.ready.then(() => { stage.measureLabels(); dirty = true; });
   requestAnimationFrame(tick);
