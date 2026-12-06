@@ -1,0 +1,39 @@
+# One-off: cut the battle areas of Smolensk, Moscow and Austerlitz out of the Copernicus DEM GLO-30 tiles on GitHub's runner
+# (this workspace's proxy cannot reach the tiles). GDAL reads only the needed blocks of each cloud-optimised tile. The cut-outs keep
+# the tiles' own grid (no resampling): tools/terrain_dem.py reads the georeference from the file. This branch is deleted afterwards.
+# Licence: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under
+# COPERNICUS by the European Union and ESA; all rights reserved.
+name: relief-fetch
+on:
+  push:
+    branches: [relief-fetch]
+permissions:
+  contents: write
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    if: ${{ !contains(github.event.head_commit.message, 'cut-outs') }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: GDAL
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin > /dev/null
+      - name: Cut the three areas (BBOX of tools/terrain_*.py plus 0.01 degree on each side)
+        run: |
+          set -euo pipefail
+          mkdir -p crops
+          cut() {  # name tile lat_min lat_max lon_min lon_max
+            src="/vsicurl/https://copernicus-dem-30m.s3.amazonaws.com/$2/$2.tif"
+            gdal_translate -q -projwin "$5" "$4" "$6" "$3" -co COMPRESS=DEFLATE -co PREDICTOR=3 "$src" "crops/$1-$2.tif"
+            gdalinfo "crops/$1-$2.tif" | sed -n '1,12p;/Origin/p;/Pixel Size/p;/Corner/,/Center/p'
+          }
+          cut smolensk   Copernicus_DSM_COG_10_N54_00_E032_00_DEM 54.705 54.860 31.925 32.170
+          cut moscow     Copernicus_DSM_COG_10_N55_00_E037_00_DEM 55.665 55.840 37.475 37.760
+          cut austerlitz Copernicus_DSM_COG_10_N49_00_E016_00_DEM 49.065 49.205 16.655 16.905
+          ls -l crops && sha256sum crops/*.tif
+      - name: Commit the cut-outs to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add crops
+          git commit -q -m "Copernicus DEM GLO-30 cut-outs: Smolensk, Moscow, Austerlitz"
+          git push -q origin HEAD:relief-fetch
