@@ -8,6 +8,7 @@
    place, follow a person or a column, go down onto a field, go to a day of the film. A page has its own address (#p-kutuzov), so
    a link to it can be sent. On a wide screen the room stands at the right and the globe keeps answering at the left; on a phone
    it takes the screen. Nothing is typed here that is not read from the cartridge. */
+import { FIELD_ATLAS } from '../brand';
 import { formatDual, formatMonths, isoToJdn, jdnToIso } from '../core/calendar';
 import type { EraIndex } from '../core/era';
 import type { Frame } from '../core/frame';
@@ -847,6 +848,10 @@ export class Room {
     switch (what) {
       case 'textbook': {
         this.head('Учебник и программа', 'Что из этого проходят в школе', 'Номер класса, учебник из федерального перечня, пункты программы и кодификаторов ФИПИ. Формулировки учебника — только после сверки со страницей.');
+        const eras = this.section('Уроки других эпох');
+        const fieldAtlas = el('a', 'cg-a', FIELD_ATLAS.title);
+        fieldAtlas.href = FIELD_ATLAS.href;
+        eras.append(fieldAtlas);
         /* the textbooks the chapters name, once each, with the chapters that lean on them */
         const books = new Map<string, { grade: number; verified: boolean; where: string[]; chapters: string[] }>();
         for (const ch of this.ix.chapters) for (const r of ch.fgosMarker.textbookRefs) {

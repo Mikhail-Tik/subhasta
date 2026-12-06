@@ -58,6 +58,7 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
 .cg-link:hover{border-color:var(--gold);color:var(--gold)}
 .cg-home{text-decoration:none;display:inline-flex;align-items:center}
 .cg-home::before{content:'← ';white-space:pre}
+.cg-field-atlas{text-decoration:none;display:inline-flex;align-items:center}
 .cg-link:focus-visible,.cg-track:focus-visible,.cg-play:focus-visible,.cg-span:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 
 /* the line of story and the three answers */
@@ -113,6 +114,9 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
 .cg-load-bar i{display:block;height:1px;background:var(--gold);transform-origin:0 50%;transform:scaleX(.04);transition:transform .5s ease}
 .cg-load p{margin:1.1rem 0 0;font:500 max(.62rem,9px)/1.6 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(242,236,225,.5)}
 .cg-failed p{letter-spacing:.04em;text-transform:none;color:#F0937C}
+.cg-load:not(.cg-failed) .cg-field-atlas{display:none}
+.cg:has(>.cg-failed)>:not(.cg-load){visibility:hidden}
+.cg-failed .cg-field-atlas{margin-top:1rem;color:var(--gold);font:500 max(.85rem,13px)/1.2 var(--sans)}
 
 /* the sources */
 .cg-sources{position:absolute;top:0;right:0;bottom:0;z-index:4;width:min(36rem,100%);overflow:auto;-webkit-overflow-scrolling:touch;
@@ -263,6 +267,11 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
   .cg-quote{left:var(--side);right:var(--side);top:calc(var(--top) + 12rem);width:auto;text-align:left}
   .cg-quote-text{font-size:17px;line-height:1.28}
   .cg-quote-by{margin-top:.6rem}
+}
+@media (max-width:460px){
+  .cg-top{gap:.65rem;letter-spacing:.09em}
+  .cg-top .cg-home{font-size:0;min-width:24px;justify-content:center}
+  .cg-top .cg-home::before{content:'←';font-size:16px}
 }
 /* a phone on its side */
 @media (max-height:520px) and (min-aspect-ratio:4/5){

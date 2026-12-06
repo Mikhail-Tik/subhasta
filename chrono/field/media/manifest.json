@@ -1,0 +1,185 @@
+[
+  {
+    "theme": "crusades",
+    "scenes": [
+      "jerusalem-1099"
+    ],
+    "file": "jerusalem-76-f-5.jpg",
+    "title": "Иерусалим глазами монаха из Сен-Бертена",
+    "credit": "Сен-Бертен, конец XII века · Национальная библиотека Нидерландов, Гаага · MS 76 F 5, л. 1r",
+    "license": "Public Domain Mark · KB, коллекция ByvanckB",
+    "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Jerusalem_1000_1400_Every_People_Under_Heaven.pdf#page=226",
+    "reading": "Проследите, как улицы образуют крест внутри круглой стены. Святыни определяют форму города в представлении художника. Для обмера стен и расстановки отрядов в 1099 году у этого листа нет масштаба.",
+    "rightsUrl": "https://www.kb.nl/en/research-find/datasets/middeleeuwse-verluchte-handschriften-dataset"
+  },
+  {
+    "theme": "crusades",
+    "scenes": [
+      "ascalon-1100"
+    ],
+    "file": "ascalon-rey-1871.jpg",
+    "title": "Аскалон. Город между валом и морем",
+    "credit": "Эмманюэль Гийом Рей · Париж, Imprimerie nationale, 1871 · таблица XIX · экземпляр Getty Research Institute",
+    "license": "Общественное достояние",
+    "url": "https://archive.org/download/etudesurlesmonum00reye/etudesurlesmonum00reye.pdf#page=343",
+    "reading": "Найдите стрелку севера справа. Берег образует одну сторону города, остатки укреплений очерчивают полукруг с суши. Рей зарисовал руины спустя почти восемь столетий после письма общины.",
+    "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "theme": "crusades",
+    "scenes": [
+      "hattin-1187"
+    ],
+    "file": "hattin-pef-1880.jpg",
+    "title": "Хаттин, Рога Хаттина и берег озера",
+    "credit": "К. Р. Кондер и Г. Г. Китченер · Palestine Exploration Fund, лист VI, 1880 · фрагмент Palestine Open Maps",
+    "license": "Общественное достояние · фрагмент съёмочной карты",
+    "url": "https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~240972~5512348:Sheet-VI--Palestine-Exploration-Map",
+    "reading": "Отыщите деревню Hattin и гряду к югу от неё, затем проследите спуск к Тивериаде на озере. Штриховка передаёт склоны, снятые в XIX веке. Расположение войск 4 июля 1187 года на листе отсутствует.",
+    "rightsUrl": "https://palopenmaps.org/en/about"
+  },
+  {
+    "theme": "vikings",
+    "scenes": [
+      "birka"
+    ],
+    "file": "birka-silver.jpg",
+    "title": "Серебряный браслет из «Чёрной земли»",
+    "credit": "Thomas Eriksson · Historiska museet/SHM · фото 2025 · 112479_HST, находка 1872 года",
+    "license": "CC BY 4.0 · уменьшенная копия",
+    "url": "https://samlingar.shm.se/object/6104BD4F-D9AB-4AB3-B798-ED6D0A0CD6DE",
+    "reading": "Рассмотрите концы серебряного обруча. Музей указывает вес 20 г и место находки на Бьёркё. Ни имени владельца, ни цены одной покупки этот предмет сам по себе не сообщает.",
+    "rightsUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "theme": "vikings",
+    "scenes": [
+      "lanse-aux-meadows"
+    ],
+    "file": "vinland-excavations.jpg",
+    "title": "Как связаны три датированных находки и постройка D",
+    "credit": "М. Кёйтемс и соавторы, по Б. Уоллес · Nature, 2021 онлайн · Extended Data Fig. 2",
+    "license": "CC BY 4.0 · уменьшенная копия",
+    "url": "https://www.nature.com/articles/s41586-021-03972-8/figures/4",
+    "reading": "Найдите три оранжевые точки рядом с D и сравните с отдельной точкой севернее. Эти отметки фиксируют места обнаружения дерева. Было ли дерево срублено у самой постройки, по плану определить нельзя.",
+    "rightsUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "theme": "vikings",
+    "scenes": [
+      "lanse-aux-meadows"
+    ],
+    "file": "vinland-wood.jpg",
+    "title": "Четыре фрагмента дерева и три точные датировки",
+    "credit": "Фото Margot Kuitems · Kuitems и соавторы, Nature, 2021 онлайн · Extended Data Fig. 5",
+    "license": "CC BY 4.0 · уменьшенная копия",
+    "url": "https://www.nature.com/articles/s41586-021-03972-8",
+    "reading": "Белые крестики показывают места отбора проб. Для трёх разных деревьев исследователи установили год рубки — 1021. У четвёртого фрагмента справа внизу сохранилось слишком мало колец для такой датировки.",
+    "rightsUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "theme": "silk-roads",
+    "scenes": [
+      "dunhuang-letters"
+    ],
+    "file": "dunhuang-watchtower.jpg",
+    "title": "Башня T.XII.a и её пристройки",
+    "credit": "Аурель Стейн и Наик Рам Сингх · Serindia, т. III, 1921, план 39 · скан IGNCA",
+    "license": "Общественное достояние · фрагмент листа",
+    "url": "https://archive.org/download/in.gov.ignca.12210/12210.pdf#page=628",
+    "reading": "На чертеже слева заштрихована сплошная кладка башни, справа видны комнаты. Подпись T.XII.a связывает раскоп с каталогом писем. Точное место каждого письма внутри комнат план не указывает.",
+    "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "theme": "silk-roads",
+    "scenes": [
+      "mogao-scroll"
+    ],
+    "file": "diamond-sutra.jpg",
+    "title": "Первый лист «Алмазной сутры»",
+    "credit": "Неизвестные печатники эпохи Тан · Британская библиотека, Or.8210/P.2 · 868 год · кадрирование OpenStax",
+    "license": "Общественное достояние · фрагмент",
+    "url": "https://idp.bl.uk/collection/51FDAEAFB4A24E2E9981692A98130BC8/",
+    "reading": "Вглядитесь в линии фигур слушателей и столбцы знаков. Этот оттиск открывает свиток. Дата печати и имя заказчика стоят в другой его части, в заключительной записи.",
+    "rightsUrl": "https://raw.githubusercontent.com/openstax/osbooks-world-history/main/modules/m00153/index.cnxml"
+  },
+  {
+    "theme": "silk-roads",
+    "scenes": [
+      "mogao-scroll"
+    ],
+    "file": "mogao-stein-plan.jpg",
+    "title": "Могао. От прохода к замурованной часовне",
+    "credit": "Аурель Стейн и Рам Сингх · обмер 1907 года · Serindia, т. III, 1921, план 43 · скан IGNCA",
+    "license": "Общественное достояние · фрагмент листа",
+    "url": "https://archive.org/download/in.gov.ignca.12210/12210.pdf#page=636",
+    "reading": "Справа от большого зала найдите маленькую комнату с подписью «Walled-up chapel». Сегодня это пещера 17. Обмер показывает, где хранили свитки, а время, когда вход заложили, по этим линиям определить нельзя.",
+    "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "theme": "crusades",
+    "scenes": [
+      "acre-1184"
+    ],
+    "file": "acre-tanner-190.jpg",
+    "title": "Акра между морем и стеной",
+    "credit": "Венецианская карта, около 1321–1324 · Bodleian Libraries, University of Oxford · MS Tanner 190, л. 207r",
+    "license": "CC BY 4.0 · цифровая копия Бодлианской библиотеки",
+    "url": "https://digital.bodleian.ox.ac.uk/objects/d7c9a794-10bc-4ecb-a0cd-ee12a550e5f4/",
+    "rightsUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "mediaRecord": "https://commons.wikimedia.org/wiki/File:Bodleian_Libraries,_Map_of_Acre.jpg",
+    "reading": "Проследите границу между водой и застройкой. Картограф обозначил улицы и городские кварталы уже после падения крестоносной Акры. Путь путешественника Ибн Джубайра в 1184 году по этому листу восстановить нельзя."
+  },
+  {
+    "theme": "vikings",
+    "scenes": [
+      "lindisfarne"
+    ],
+    "file": "lindisfarne-stone.jpg",
+    "title": "Вооружённые фигуры на камне из Линдисфарна",
+    "credit": "Камень из Линдисфарна · фото Elizabeth Trueman, 2026 · NorseMap, NM-01281-IMG001",
+    "license": "CC BY-SA 4.0 · уменьшенная копия под той же лицензией",
+    "url": "https://norsemap.eu/s/main/media/4036",
+    "rightsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "reading": "Проследите силуэты людей с поднятым оружием. На другой стороне камня вырезан христианский образ Суда. Сцена допускает память о набегах, но ни год, ни имена нападавших на ней не высечены."
+  },
+  {
+    "theme": "vikings",
+    "scenes": [
+      "coppergate"
+    ],
+    "file": "coppergate-1978.jpg",
+    "title": "Коппергейт во время раскопок",
+    "credit": "Sandy Gerrard · «Archaeological Excavation at Jorvik» · июль 1978 · Geograph, 6747833",
+    "license": "CC BY-SA 2.0",
+    "url": "https://www.geograph.org.uk/photo/6747833",
+    "rightsUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "reading": "Фотограф смотрел на запад-юго-запад. Видны глубина раскопа, перемычки земли и метки археологов. Чтобы соотнести эти уровни с мастерскими и кожаной обувью, нужен полевой отчёт с датировками."
+  },
+  {
+    "theme": "silk-roads",
+    "scenes": [
+      "afrasiab-envoys"
+    ],
+    "file": "afrasiab-wall.jpg",
+    "title": "Посольства на западной стене зала Афрасиаба",
+    "credit": "Роспись середины VII века · Музей Афрасиаба, Самарканд · фото Richard Mortel, 6 июля 2023",
+    "license": "CC BY 2.0 · уменьшенная копия",
+    "url": "https://www.flickr.com/photos/prof_richard/53191158131/",
+    "rightsUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "reading": "Сравните одежды фигур в нижнем ряду и верхние фрагменты на синем фоне. Светлые промежутки разделяют уцелевшие участки росписи. Приписать каждому человеку имя по одним лишь одеждам невозможно."
+  },
+  {
+    "theme": "vikings",
+    "scenes": [
+      "stamford-bridge"
+    ],
+    "file": "stamford-barrett.jpg",
+    "title": "Где мог быть мост в 1066 году?",
+    "credit": "Чарльз Р. Б. Барретт · Battles and Battlefields in England, 1896, с. 8 · экземпляр Университета Торонто",
+    "license": "Общественное достояние · фрагмент страницы",
+    "url": "https://archive.org/download/battlesbattlefie00barruoft/battlesbattlefie00barruoft.pdf#page=38",
+    "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "reading": "Буквой B Барретт обозначил предполагаемую переправу через Деруэнт. Внизу он нанёс железную дорогу своего времени. Буквы A–D передают версию автора о ходе боя, написанную спустя восемь столетий."
+  }
+]

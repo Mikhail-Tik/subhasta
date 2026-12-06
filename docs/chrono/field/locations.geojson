@@ -1,0 +1,257 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "jerusalem-1099",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.2317,
+          31.7778
+        ]
+      },
+      "properties": {
+        "theme": "crusades",
+        "title": "Когда пал Иерусалим",
+        "place": "Иерусалим",
+        "dateLabel": "15 июля 1099 года",
+        "startYear": 1099,
+        "endYear": 1099,
+        "precision": "15 июля — день взятия города в принятой исторической датировке. Метка на глобусе обозначает Старый город. Письмо из Аскалона составлено следующим летом, а круговой план создан в конце XII века.",
+        "href": "index.html#scene=jerusalem-1099"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ascalon-1100",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.5461,
+          31.6667
+        ]
+      },
+      "properties": {
+        "theme": "crusades",
+        "title": "Письмо о выкупе",
+        "place": "Аскалон",
+        "dateLabel": "Лето 1100 года",
+        "startYear": 1100,
+        "endYear": 1100,
+        "precision": "Лето 1100 года — научная датировка письма. Точка обозначает древний город на территории нынешнего археологического парка. Точные адреса составителей и выкупленных людей неизвестны.",
+        "href": "index.html#scene=ascalon-1100"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "acre-1184",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.0689,
+          32.9217
+        ]
+      },
+      "properties": {
+        "theme": "crusades",
+        "title": "Караван у ворот Акры",
+        "place": "Акра",
+        "dateLabel": "Сентябрь 1184 года",
+        "startYear": 1184,
+        "endYear": 1184,
+        "precision": "Сцена привязана к визиту в сентябре 1184 года. В переводе Р. Бродхёрста прибытие отнесено к 18 сентября. Глобус указывает Старую Акру, а средневековый план Санудо создан примерно через 140 лет после визита.",
+        "href": "index.html#scene=acre-1184"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "hattin-1187",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.459,
+          32.798
+        ]
+      },
+      "properties": {
+        "theme": "crusades",
+        "title": "Хаттин. Где была вода?",
+        "place": "Хаттин",
+        "dateLabel": "3–4 июля 1187 года",
+        "startYear": 1187,
+        "endYear": 1187,
+        "precision": "3 июля — переход и ночёвка, 4 июля — решающий бой в принятой датировке. Положение метки соответствует району двух вершин. Рисунок не задаёт позиций отрядов или времени отдельных действий.",
+        "href": "index.html#scene=hattin-1187"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lindisfarne",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.801,
+          55.67
+        ]
+      },
+      "properties": {
+        "theme": "vikings",
+        "title": "После набега на Линдисфарн",
+        "place": "Линдисфарн, Нортумбрия",
+        "dateLabel": "793 год",
+        "startYear": 793,
+        "endYear": 793,
+        "precision": "793 год относится к нападению. Резьба датируется IX веком. На глобусе отмечен район монастыря. Место высадки и расположение алтаря в 793 году неизвестны.",
+        "href": "index.html#scene=lindisfarne"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "birka",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.543,
+          59.335
+        ]
+      },
+      "properties": {
+        "theme": "vikings",
+        "title": "Серебро в порту Бирки",
+        "place": "Бирка, остров Бьёркё",
+        "dateLabel": "IX–X века",
+        "startYear": 801,
+        "endYear": 975,
+        "precision": "Клады и украшения относятся к разным десятилетиям IX–X веков. Диапазон охватывает материалы урока. Метка обозначает поселение на Бьёркё; место большого клада 1872 года внутри слоя «Чёрной земли» известно лишь приблизительно.",
+        "href": "index.html#scene=birka"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coppergate",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.0804,
+          53.9578
+        ]
+      },
+      "properties": {
+        "theme": "vikings",
+        "title": "По следам сапожника",
+        "place": "Коппергейт, Йорк",
+        "dateLabel": "Около 930–975 годов",
+        "startYear": 930,
+        "endYear": 975,
+        "precision": "Это археологическая фаза 4B, начавшаяся около 930–935 и завершившаяся около 975 года. Метка указывает раскоп 16–22 Coppergate. У жильцов этого участка могли быть разные языки и семейное происхождение.",
+        "href": "index.html#scene=coppergate"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lanse-aux-meadows",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -55.55,
+          51.585
+        ]
+      },
+      "properties": {
+        "theme": "vikings",
+        "title": "Год, записанный в древесине",
+        "place": "Л’Анс-о-Медоуз, Ньюфаундленд",
+        "dateLabel": "1021 год",
+        "startYear": 1021,
+        "endYear": 1021,
+        "precision": "1021 — календарный год рубки трёх деревьев. У построек собственные, более широкие датировки. Точка на глобусе обозначает памятник ЮНЕСКО на современной береговой линии.",
+        "href": "index.html#scene=lanse-aux-meadows"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "stamford-bridge",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9026,
+          53.9872
+        ]
+      },
+      "properties": {
+        "theme": "vikings",
+        "title": "Чей рассказ остался у моста?",
+        "place": "Стамфорд-Бридж, Йоркшир",
+        "dateLabel": "25 сентября 1066 года",
+        "startYear": 1066,
+        "endYear": 1066,
+        "precision": "25 сентября — дата по принятой для средневековой Англии юлианской хронологии. Точка глобуса указывает район зарегистрированного поля вдали от конкретного воина. Известный сегодня мост позднее сражения.",
+        "href": "index.html#scene=stamford-bridge"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "dunhuang-letters",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          93.8639,
+          40.3536
+        ]
+      },
+      "properties": {
+        "theme": "silk-roads",
+        "title": "Письма у пограничной башни",
+        "place": "Юймэньгуань, к западу от Дуньхуана",
+        "dateLabel": "Около 313–314 годов",
+        "startYear": 313,
+        "endYear": 314,
+        "precision": "313–314 годы — датировка писем в каталоге, основанная в том числе на упомянутых событиях. Когда они попали в проход, неизвестно. Метка глобуса относится к комплексу Юймэньгуань по реестру ЮНЕСКО, положение башни внутри района передано приблизительно.",
+        "href": "index.html#scene=dunhuang-letters"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "afrasiab-envoys",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          66.9833,
+          39.6667
+        ]
+      },
+      "properties": {
+        "theme": "silk-roads",
+        "title": "Послы на стенах Самарканда",
+        "place": "Афрасиаб, Самарканд",
+        "dateLabel": "Середина VII века, около 660 года",
+        "startYear": 640,
+        "endYear": 670,
+        "precision": "«Около 660 года» относится к росписи. Для шкалы принят приблизительный интервал 640–670 годов. День приёма посольства неизвестен. Метка показывает городище Афрасиаб по реестру ЮНЕСКО.",
+        "href": "index.html#scene=afrasiab-envoys"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mogao-scroll",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          94.8167,
+          40.1333
+        ]
+      },
+      "properties": {
+        "theme": "silk-roads",
+        "title": "Книга с датой и местом находки",
+        "place": "Пещеры Могао, Дуньхуан",
+        "dateLabel": "11 мая 868 года — дата на свитке",
+        "startYear": 868,
+        "endYear": 868,
+        "precision": "11 мая 868 года — пересчёт календарной даты в приписке по International Dunhuang Programme. Когда свиток попал в пещеру, неизвестно. На глобусе отмечен комплекс Могао, на плане — место его поздней находки.",
+        "href": "index.html#scene=mogao-scroll"
+      }
+    }
+  ]
+}

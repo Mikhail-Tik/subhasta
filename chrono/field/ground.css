@@ -1,0 +1,8 @@
+.stage-ground{position:relative;display:grid;align-items:center;overflow:hidden;background:#bec3ac}
+.stage-ground .gd-art{display:block;width:100%;height:auto;min-width:0}
+.gd-nav{position:absolute;right:12px;bottom:11px;display:flex;align-items:center;gap:3px;padding:1px 3px;background:#f6f0dcf0;border:1px solid #665e446b;border-radius:4px;color:#3e4536;box-shadow:0 2px 8px #38382925}
+.gd-arrow{display:grid;place-items:center;background:none;border:0;border-radius:2px;color:inherit;min-width:34px;min-height:34px;padding:5px;cursor:pointer}
+.gd-arrow:hover,.gd-arrow:focus-visible{background:#d8d7bb;outline:1px solid #756e4d}
+.gd-counter{font:600 10px/1.15 system-ui,sans-serif;letter-spacing:.12em;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.gd-nav{right:7px;bottom:7px}.gd-arrow{min-width:36px;min-height:32px}.stage-ground .gd-art{width:118%;max-width:none;justify-self:center}}
+@media print{.gd-nav{display:none}}
