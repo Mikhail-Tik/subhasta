@@ -40,6 +40,10 @@ export class Altimeter {
       scale.append(b);
     }
     this.km.className = 'cg-alt-km';
+    /* the hand on the globe: the camera turns and comes nearer where it is drawn, and comes back to the film when let go */
+    const tip = document.createElement('p');
+    tip.className = 'cg-alt-tip';
+    tip.textContent = matchMedia('(pointer: coarse)').matches ? 'облёт: пальцем вбок, щипок' : 'облёт: тяните глобус · Ctrl + колесо';
     const follow = document.createElement('label');
     follow.className = 'cg-alt-follow';
     const cap = document.createElement('span');
@@ -72,7 +76,7 @@ export class Altimeter {
     field.className = 'cg-alt-bench'; field.href = '#ground'; field.textContent = 'Поле боя 1:1 — рельеф';
     field.hidden = !act.ground;
     field.addEventListener('click', (e) => { e.preventDefault(); act.ground?.(); });
-    this.element.append(scale, this.km, follow, field);
+    this.element.append(scale, this.km, tip, follow, field);
     host.append(this.element);
     foldable(this.element, { key: 'alt', label: 'Камера', host, edge: 'right', chipClass: 'cg-chip-alt', onChange: () => act.touched() });
     this.set('globe', null);

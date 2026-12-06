@@ -18,7 +18,6 @@ import { battleClock, unitsAt, type UnitAt } from '../core/battle';
 import type { EraIndex } from '../core/era';
 import { D2R } from '../core/math';
 import { PALETTE } from '../globe/tokens';
-import { foldable } from '../ui/fold';
 import type { ArchiveSheet, AtmosphereSpan, BattleUnit, Evidence, FieldFeature, Lesson, LessonPerspective, LiteraryLine, TacticalBattle } from '../types/chronoglobe';
 import { GroundLesson, type Seen } from './lesson';
 import { sight } from './sight';
@@ -50,8 +49,8 @@ export interface FieldViewOptions {
   onMinute?: (m: number) => void;
   /** where the narrator's recordings are (tools/narrate.py writes them), when the page has them */
   audio?: string;
-  /** the room the panels take: the view centres itself in the rest */
-  inset(): { left: number; bottom: number };
+  /** the room the sheet and the strips take: the view centres itself in the rest (the picture still fills the screen) */
+  inset(): { left: number; bottom: number; right?: number };
   /** the lesson (H): the page puts every panel away; without an argument it toggles */
   lesson?(on?: boolean): void;
   /** to the next or the previous phase the sources name (a presenter's remote: PageDown, PageUp) */
@@ -60,6 +59,19 @@ export interface FieldViewOptions {
   perspective?: string;
   /** the eyes changed: the page writes the permanent link to this moment */
   onPerspective?(id: string): void;
+  /* the main window (ui/dock.ts): the view's controls live in the page's strips, its panels in the page's one sheet */
+  /** the time strip's place for the clock's speed and the way down and up */
+  strip?: HTMLElement;
+  /** where the live clock's seconds are written */
+  seconds?: HTMLElement;
+  /** the top strip's switches: «Только поле» goes there */
+  tools?: HTMLElement;
+  /** the clock runs or holds (▶ on the strip shows which) */
+  playing?(on: boolean): void;
+  /** a picked record opens (true) or its sheet is put away (false) */
+  sheet?(open: boolean): void;
+  /** «Только поле» turned on or off: the page puts its sheet away */
+  onClean?(on: boolean): void;
 }
 
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -117,16 +129,24 @@ export class FieldView {
   private rig = { mode: 'orbit' as 'orbit' | 'walk', tx: 0, tz: 0, dist: 6000, pitch: 34, bearing: 290, wx: 0, wz: 0, wb: 0, wt: -2, eye: 1.7 };
   /** 2.3 — the lesson on the ground, where the cartridge has one for this battle */
   private groundLesson: GroundLesson | null = null;
-  private cardFold: { set(folded: boolean): void } | null = null;
   private readonly cleanButton = document.createElement('button');
   private clean = false;
   private setClean(on: boolean): void {
     this.clean = on;
     this.o.host.classList.toggle('cg-clean', on);
-    this.cleanButton.textContent = on ? 'Показать панели' : 'Только поле';
+    this.cleanButton.textContent = on ? 'Показать всё' : 'Только поле';
     this.cleanButton.setAttribute('aria-pressed', String(on));
-    this.cleanButton.title = on ? 'Вернуть панели и подписи (Esc)' : 'Убрать все панели и подписи: только земля и картина (Esc — вернуть)';
+    this.cleanButton.title = on ? 'Вернуть вкладки, время и подписи (Esc)' : 'Убрать вкладки, время и подписи: только земля и картина (Esc — вернуть)';
+    this.o.onClean?.(on);
   }
+  /* the controls the view puts in the page's time strip: the clock's speed, and the way down to a man's height and back up */
+  private readonly live = document.createElement('div');
+  private readonly standButton = document.createElement('button');
+  private standMode = '';
+  /* the room the sheet takes, eased: the picture's centre glides aside rather than jumps */
+  private readonly insetNow = { x: 0, y: 0 };
+  /* a double tap: two taps within a third of a second, close together */
+  private lastTap = { t: -1e9, x: 0, y: 0 };
   private readonly pos = new THREE.Vector3(0, 4000, 6000);
   private readonly look = new THREE.Vector3();
   private readonly keys = new Set<string>();
@@ -168,15 +188,18 @@ export class FieldView {
     this.lessonBox.className = 'cg-g-lesson';
     this.lessonBox.setAttribute('aria-live', 'polite');
     this.verse.className = 'cg-g-verse'; this.verse.hidden = true;
-    /* «Только поле»: every panel, name and caption away — the land and the picture alone; the same button (or Esc) brings them back */
-    this.cleanButton.type = 'button'; this.cleanButton.className = 'cg-g-clean';
+    /* «Только поле»: every tab, strip, name and caption away — the land and the picture alone; the same button (or Esc) brings
+       them back. It stands among the top strip's switches (in the layer when the page gives no strip). */
+    this.cleanButton.type = 'button'; this.cleanButton.className = 'cg-g-clean cg-tool';
     this.cleanButton.addEventListener('click', () => this.setClean(!this.clean));
     this.setClean(false);
-    this.layer.append(this.cleanButton);
-    this.layer.append(this.card, this.pickCard, credit, loading, this.lessonBox, this.verse);
+    (o.tools ?? this.layer).append(this.cleanButton);
+    /* the card («Вид и слои») and a picked record are the page's sheets (ui/dock.ts): the page frames them; here they wait */
+    this.layer.append(credit, loading, this.lessonBox, this.verse);
     if (this.narrator) this.layer.append(this.narrator.caption);
     o.host.append(this.layer);
-    this.cardFold = foldable(this.card, { key: 'card', label: 'Вид и слои', host: this.layer, edge: 'right' });
+    this.buildLive();
+    (o.strip ?? this.card).append(this.live);
     this.scene.add(this.sky.mesh);
     this.listen();
   }
@@ -420,6 +443,8 @@ export class FieldView {
     for (const d of this.owned) d.dispose();
     this.sky.dispose();
     this.layer.remove();
+    /* the controls lent to the page's strips go with the view; its sheets the page takes away itself */
+    this.live.remove(); this.cleanButton.remove();
   }
 
   /* ───────── the frame ───────── */
@@ -441,8 +466,12 @@ export class FieldView {
     r.info.autoReset = false; r.info.reset();
     const size = r.getSize(this.size);
     const w = Math.max(1, size.x), h = Math.max(1, size.y), inset = this.o.inset();
+    /* the sheet and the strips cover part of the picture: its centre glides into the rest */
+    const ease = 1 - Math.exp(-dt / 0.22);
+    this.insetNow.x += (((inset.right ?? 0) - inset.left) / 2 - this.insetNow.x) * ease;
+    this.insetNow.y += (inset.bottom / 2 - this.insetNow.y) * ease;
     this.camera.aspect = w / h;
-    this.camera.setViewOffset(w, h, -inset.left / 2, inset.bottom / 2, w, h);
+    this.camera.setViewOffset(w, h, this.insetNow.x, this.insetNow.y, w, h);
     this.steer(dt);
     const above = this.camera.position.y - g.heightAt(this.camera.position.x, this.camera.position.z);
     this.camera.near = Math.min(150, Math.max(0.25, above * 0.2));
@@ -584,9 +613,7 @@ export class FieldView {
       },
       texture: (path: string) => this.o.textures + path,
       link: (id: string) => this.o.onPerspective?.(id),
-    }, this.layer, this.o.perspective);
-    /* the lesson takes the right side: the view's own card waits in its tab, a click away */
-    this.cardFold?.set(true);
+    }, this.o.sheet ? null : this.layer, this.o.perspective);
     this.layer.classList.add('cg-g-has-lesson');
     this.groundLesson.choose(this.groundLesson.perspective);
     this.steer(10);
@@ -846,12 +873,12 @@ export class FieldView {
     /* the readout: where the eye looks, how high the ground is there */
     const ll = g.toLatLng(this.look.x, this.look.z);
     const alt = g.altitude(this.look.x, this.look.z);
-    const clock = this.card.querySelector('.cg-g-clock');
-    if (clock) {
-      const t = ((Math.floor(this.sec) % 86400) + 86400) % 86400, hh = Math.floor(t / 3600), mm = Math.floor((t % 3600) / 60), ss = t % 60;
-      const txt = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
-      if (clock.textContent !== txt) clock.textContent = txt;
+    /* the live clock's seconds, beside the hour on the page's strip */
+    if (this.o.seconds) {
+      const txt = `:${String(((Math.floor(this.sec) % 60) + 60) % 60).padStart(2, '0')}`;
+      if (this.o.seconds.textContent !== txt) this.o.seconds.textContent = txt;
     }
+    this.labelStand();
     this.readout.textContent = `${ll.lat.toFixed(4)}° с. ш. · ${ll.lng.toFixed(4)}° в. д. · земля ${alt.toFixed(0)} м над морем · глаз ${Math.max(0, above).toFixed(0)} м над землёй`;
     this.drawPick();
   }
@@ -922,7 +949,7 @@ export class FieldView {
 
   private drawPick(): void {
     const p = this.picked, el = this.pickCard;
-    if (!p) { el.hidden = true; return; }
+    if (!p) { if (!el.hidden) { el.hidden = true; el.dataset.key = ''; this.o.sheet?.(false); } return; }
     const prov = p.kind === 'place' ? p.f.provenance : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.provenance : p.prov;
     const src = prov ? this.o.ix.provenance(prov) : null;
     const key = p.kind === 'place' ? `p${p.f.id}` : p.kind === 'unit' ? `u${p.x.u.id}${p.x.record}` : `h${p.who}`;
@@ -931,7 +958,7 @@ export class FieldView {
     const title = p.kind === 'place' ? p.f.name : p.kind === 'unit' ? p.x.u.name : p.who;
     const placed = p.kind === 'place' ? p.f.placed : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.placed ?? '' : `${p.place}. ${p.placed}`;
     const km = p.kind === 'place' ? roughKm(p.f.placed) : p.kind === 'unit' ? roughKm(placed) : roughKm(p.placed);
-    el.innerHTML = `<button type="button" class="cg-g-x" aria-label="Закрыть">×</button><p class="cg-g-kick">${p.kind === 'unit' ? 'Часть по записи' : p.kind === 'hq' ? 'Ставка по записи' : 'Место по записи'}</p><h3></h3><p class="cg-g-placed"></p>${km ? `<p class="cg-g-km">Место приблизительно: круг на земле — ${km.toLocaleString('ru-RU')} км.</p>` : ''}<p class="cg-g-src"></p>`;
+    el.innerHTML = `<p class="cg-g-kick">${p.kind === 'unit' ? 'Часть по записи' : p.kind === 'hq' ? 'Ставка по записи' : 'Место по записи'}</p><h3></h3><p class="cg-g-placed"></p>${km ? `<p class="cg-g-km">Место приблизительно: круг на земле — ${km.toLocaleString('ru-RU')} км.</p>` : ''}<p class="cg-g-src"></p>`;
     (el.querySelector('h3') as HTMLElement).textContent = title;
     (el.querySelector('.cg-g-placed') as HTMLElement).textContent = placed;
     (el.querySelector('.cg-g-src') as HTMLElement).textContent = src ? `${src.author_or_institution ? `${src.author_or_institution}. ` : ''}${src.title}. ${src.citation_detail} · ${src.certainty}` : '';
@@ -955,8 +982,10 @@ export class FieldView {
       dress.textContent = au.plate ? `Форма — образец: «${au.plate.name}» (${au.plate.army}), не форма именно этой части.` : 'Форма не раскрашена: образца в альбоме пакета нет.';
       el.querySelector('.cg-g-src')!.before(men, dress);
     }
-    el.querySelector('.cg-g-x')!.addEventListener('click', () => { this.picked = null; this.ring(); this.drawPick(); });
+    el.setAttribute('aria-label', title);
     el.hidden = false;
+    /* the record is the page's one sheet while it is open: × or Esc there puts it away and unpicks it */
+    this.o.sheet?.(true);
   }
 
   /** The air of this hour in the card: what is in the air, how sure we are of it, and where it is read — the owner's evidence
@@ -1009,7 +1038,6 @@ export class FieldView {
     const o = this.o, c = this.card;
     c.className = 'cg-g-card';
     c.innerHTML = `<p class="cg-g-kick">Земля 1:1 · рельеф по радарной съёмке</p><h3></h3>
-      <div class="cg-g-live" role="group" aria-label="Время боя"><span class="cg-g-clock"></span><button type="button" data-r="0" aria-pressed="false">пауза</button><button type="button" data-r="0.25" aria-pressed="false" title="Замедленно: полёт ядра и рикошеты">×¼</button><button type="button" data-r="1" aria-pressed="true">×1</button><button type="button" data-r="10" aria-pressed="false">×10</button><button type="button" data-r="60" aria-pressed="false">×60</button><button type="button" data-a="cine" aria-pressed="false" title="Урок: только поле, время и одна строка — читается с задней парты (клавиша H)">урок</button></div>
       <details class="cg-g-menu" open><summary>Куда смотреть</summary><div class="cg-g-views" role="group" aria-label="Виды"></div></details>
       <details class="cg-g-menu"><summary>Слои</summary>
         <div class="cg-g-toggles">
@@ -1028,13 +1056,7 @@ export class FieldView {
       <div class="cg-g-air" aria-live="polite"></div>
       <details class="cg-g-how"><summary>Что здесь точно, а что — нет</summary></details>`;
     (c.querySelector('h3') as HTMLElement).textContent = o.ground.name;
-    /* on a phone the card folds to its name and views, so the field keeps the screen */
-    const more = document.createElement('button');
-    more.type = 'button'; more.className = 'cg-g-more'; more.textContent = 'ещё';
-    const fold = (on: boolean): void => { c.classList.toggle('cg-g-folded', on); more.setAttribute('aria-expanded', String(!on)); };
-    more.addEventListener('click', () => fold(!c.classList.contains('cg-g-folded')));
-    c.append(more);
-    fold(matchMedia('(max-width:760px),(max-aspect-ratio:4/5)').matches);
+    c.setAttribute('aria-label', 'Вид и слои');
     const how = c.querySelector('.cg-g-how') as HTMLElement;
     const m = o.ground;
     const items = [
@@ -1058,13 +1080,11 @@ export class FieldView {
       if (t === 'cover' && u) u.uShowCover!.value = i.checked ? 1 : 0;
       if (t === 'bat') this.bat.on = i.checked;
     });
-    c.querySelector('[data-a="cine"]')!.addEventListener('click', () => { if (this.o.lesson) this.o.lesson(); else this.setLesson(!this.lessonOn); });
     for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-q]')) btn.addEventListener('click', () => this.setQuality(btn.dataset.q as Quality));
     for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-v]')) btn.addEventListener('click', () => {
       this.narrator?.set(btn.dataset.v as Voice);
       for (const o2 of c.querySelectorAll('[data-v]')) o2.setAttribute('aria-pressed', String(o2 === btn));
     });
-    for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-r]')) btn.addEventListener('click', () => this.setRate(Number(btn.dataset.r)));
     for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-f]')) btn.addEventListener('click', () => {
       this.form(btn.dataset.f as Formation);
       for (const o2 of c.querySelectorAll('[data-f]')) o2.setAttribute('aria-pressed', String(o2 === btn));
@@ -1106,13 +1126,74 @@ export class FieldView {
     this.lessonOn = on;
     this.lessonKey = '';
     if (!this.o.lesson) this.o.host.classList.toggle('cg-lesson', on);
-    this.card.querySelector('[data-a="cine"]')?.setAttribute('aria-pressed', String(on));
   }
-  /** The speed of the battle's clock: 0 holds it. */
+  /** The speed of the battle's clock: 0 holds it. The speed chosen stays pressed while the clock holds; ▶ says whether it runs. */
   private setRate(r: number): void {
     this.rate = r;
     if (r > 0) this.lastRate = r;
-    for (const o2 of this.card.querySelectorAll('[data-r]')) o2.setAttribute('aria-pressed', String(Number((o2 as HTMLElement).dataset.r) === r));
+    for (const o2 of this.live.querySelectorAll('[data-r]')) o2.setAttribute('aria-pressed', String(Number((o2 as HTMLElement).dataset.r) === this.lastRate));
+    const one = this.live.querySelector('.cg-ts-rate');
+    if (one) { one.textContent = RATE_NAME[this.lastRate] ?? `×${this.lastRate}`; one.setAttribute('aria-label', `Скорость часов боя: ${RATE_HINT[this.lastRate] ?? ''}. Нажмите, чтобы сменить`); }
+    this.o.playing?.(r > 0);
+  }
+  /** ▶ on the page's strip, or the space bar: the clock holds, or runs on at the speed last chosen. */
+  toggleLive(): void { this.setRate(this.rate > 0 ? 0 : this.lastRate); }
+  /** The record's sheet was put away by the page (× or Esc): nothing is picked. */
+  unpick(): void { this.picked = null; this.ring(); this.drawPick(); }
+  /** The view's sheets, for the page to frame (ui/dock.ts): the card «Вид и слои», a picked record, the lesson on the ground. */
+  get panels(): { card: HTMLElement; pick: HTMLElement; lesson: HTMLElement | null } {
+    return { card: this.card, pick: this.pickCard, lesson: this.groundLesson?.element ?? null };
+  }
+
+  /** The strip's own controls: the clock's speed (one button that steps through them on a phone) and the way down and up. */
+  private buildLive(): void {
+    const L = this.live;
+    L.className = 'cg-ts-ground';
+    const rates = document.createElement('span');
+    rates.className = 'cg-ts-rates'; rates.setAttribute('role', 'group'); rates.setAttribute('aria-label', 'Скорость часов боя');
+    for (const r of RATES) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.r = String(r); b.textContent = RATE_NAME[r]!; b.title = RATE_HINT[r]!;
+      b.addEventListener('click', () => this.setRate(r));
+      rates.append(b);
+    }
+    const one = document.createElement('button');
+    one.type = 'button'; one.className = 'cg-ts-rate';
+    one.addEventListener('click', () => { const i = RATES.indexOf(this.lastRate); this.setRate(RATES[(i + 1) % RATES.length]!); });
+    this.standButton.type = 'button'; this.standButton.className = 'cg-ts-stand';
+    this.standButton.addEventListener('click', () => this.stand());
+    L.append(rates, one, this.standButton);
+    this.setRate(this.rate);
+  }
+  /** The button says what it will do: down to a man's height, or back up. */
+  private labelStand(): void {
+    const m = this.rig.mode;
+    if (m === this.standMode) return;
+    this.standMode = m;
+    const walk = m === 'walk', b = this.standButton;
+    b.replaceChildren();
+    const long = document.createElement('span'), short = document.createElement('span');
+    long.className = 'cg-long'; short.className = 'cg-short';
+    long.textContent = walk ? 'Подняться' : 'Встать на землю';
+    short.textContent = walk ? 'Вверх' : 'Встать';
+    b.append(long, short);
+    b.title = walk ? 'Подняться над полем (или колесо назад, щипок)' : 'Встать на землю на высоте глаз там, куда смотрит камера (или двойное касание по земле)';
+    b.classList.toggle('cg-ts-stand-up', walk);
+  }
+  /** Down to a man's height where the camera looks, keeping the direction of the look; or up over the same spot. */
+  private stand(): void {
+    const rig = this.rig;
+    if (rig.mode === 'walk') {
+      const b = rig.wb * D2R;
+      Object.assign(rig, { mode: 'orbit', tx: rig.wx + Math.sin(b) * 120, tz: rig.wz - Math.cos(b) * 120, dist: 520, pitch: 28, bearing: rig.wb });
+      this.clamp();
+    } else this.walkTo(rig.tx, rig.tz, rig.bearing, 1.7);
+  }
+  /** A double tap on the ground: stand there, at the eye's height, looking on the way the camera looked. */
+  private standAt(p: THREE.Vector3): void {
+    const c = this.camera.position;
+    const bearing = (Math.atan2(p.x - c.x, -(p.z - c.z)) / D2R + 360) % 360;
+    this.walkTo(p.x, p.z, bearing, this.rig.mode === 'walk' ? this.rig.eye : 1.7);
   }
   private fillViews(): void {
     const box = this.card.querySelector('.cg-g-views') as HTMLElement;
@@ -1172,9 +1253,15 @@ export class FieldView {
       if (!d || !this.pointers.has(e.pointerId)) return;
       const was = this.pointers.get(e.pointerId)!;
       if (this.pointers.size === 2) {
+        /* two fingers: apart or together = nearer or farther; moved together over the field = the field slides (from above) */
         const other = [...this.pointers.entries()].find(([id]) => id !== e.pointerId)![1];
         const before = Math.hypot(was.x - other.x, was.y - other.y), after = Math.hypot(e.clientX - other.x, e.clientY - other.y);
         this.zoom(before / Math.max(1, after));
+        if (this.rig.mode === 'orbit') {
+          const rig = this.rig, b = rig.bearing * D2R, s = rig.dist / 650, mx = (e.clientX - was.x) / 2, my = (e.clientY - was.y) / 2;
+          rig.tx += (-Math.cos(b) * mx - Math.sin(b) * my) * s; rig.tz += (-Math.sin(b) * mx + Math.cos(b) * my) * s;
+          this.clamp();
+        }
         this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
         d.moved += 10;
         return;
@@ -1193,23 +1280,33 @@ export class FieldView {
     const end = (e: PointerEvent): void => {
       const d = this.drag;
       this.pointers.delete(e.pointerId);
-      if (this.pointers.size) return;
+      if (this.pointers.size) {
+        /* one finger of two lifted: the other goes on from where it is, not from where the second came down */
+        const [rest] = [...this.pointers.values()];
+        if (d && rest) { d.x = rest.x; d.y = rest.y; d.moved += 10; }
+        return;
+      }
       this.drag = null;
-      if (d && d.moved < 6 && this.bat.placing) {
+      if (!d || d.moved >= 6 || e.type === 'pointercancel') return;
+      if (this.bat.placing) {
         const hit = this.hit(e);
         if (hit) { this.bat.x = hit.x; this.bat.z = hit.z; this.bat.yaw = this.facing(hit.x, hit.z); if (this.bat.march >= 0) this.bat.march = this.drill; }
         this.bat.placing = false; this.layer.classList.remove('cg-g-placing');
+        return;
       }
+      /* a double tap (or a double click) on the ground: stand there at the eye's height */
+      if (d.pan) return;
+      const t = this.lastTap;
+      if (e.timeStamp - t.t < 320 && Math.hypot(e.clientX - t.x, e.clientY - t.y) < 30) {
+        this.lastTap = { t: -1e9, x: 0, y: 0 };
+        const hit = this.hit(e);
+        if (hit) this.standAt(hit);
+      } else this.lastTap = { t: e.timeStamp, x: e.clientX, y: e.clientY };
     };
     L.addEventListener('pointerup', end); L.addEventListener('pointercancel', end);
     L.addEventListener('contextmenu', (e) => e.preventDefault());
-    L.addEventListener('dblclick', (e) => {
-      const hit = this.hit(e);
-      if (!hit) return;
-      const rig = this.rig;
-      if (rig.mode === 'walk') { rig.wx = hit.x; rig.wz = hit.z; return; }
-      rig.tx = hit.x; rig.tz = hit.z; rig.dist = Math.max(60, rig.dist * 0.55);
-    });
+    /* Safari's own pinch would zoom the page: the field takes the fingers */
+    L.addEventListener('gesturestart', (e) => e.preventDefault());
     L.addEventListener('wheel', (e) => {
       e.stopPropagation();                       /* the film's scroll does not see a wheel over the ground */
       if ((e.target as Element).closest('.cg-g-card,.cg-g-pick')) return;
@@ -1225,7 +1322,12 @@ export class FieldView {
   }
   private zoom(f: number): void {
     const rig = this.rig;
-    if (rig.mode === 'walk') { if (f > 1.02) this.leaveWalk(); return; }
+    if (rig.mode === 'walk') {
+      if (f > 1.02) { this.leaveWalk(); return; }
+      /* fingers apart at a man's height: a few steps on, the way he looks */
+      if (f < 1) { const b = rig.wb * D2R, go = Math.min(8, (1 / f - 1) * 60); rig.wx += Math.sin(b) * go; rig.wz -= Math.cos(b) * go; }
+      return;
+    }
     rig.dist = Math.min(16000, Math.max(8, rig.dist * f));
   }
   /** From a man's height back up to the orbit, over the same spot. */
@@ -1263,6 +1365,10 @@ export class FieldView {
 
 }
 
+/* the speeds of the battle's clock on the strip */
+const RATES = [0.25, 1, 10, 60];
+const RATE_NAME: Record<number, string> = { 0.25: '×¼', 1: '×1', 10: '×10', 60: '×60' };
+const RATE_HINT: Record<number, string> = { 0.25: 'замедленно: виден полёт ядра и рикошеты', 1: 'как на самом деле: минута боя за минуту', 10: 'минута боя за шесть секунд', 60: 'час боя за минуту' };
 /* the evidence labels as the screen says them (схема 2.2, решение автора проекта 2 декабря 2026 г.) */
 const EVIDENCE_RU: Record<Evidence, string> = { documented: 'подтверждено', mentioned: 'упоминается', reconstruction: 'реконструкция' };
 const AIR_KIND_RU: Record<AtmosphereSpan['kind'], string> = { fog: 'Туман', haze: 'Мгла', smoke: 'Пороховой дым', rain: 'Дождь' };

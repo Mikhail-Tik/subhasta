@@ -10,7 +10,11 @@ import { clamp } from '../core/math';
 const WHEEL_PER_SCENE = 360;        // pixels of wheel travel for one scene: three to four notches
 const REST_AFTER_MS = 240;
 
-export interface ScrollActions { touched(): void; release(): void; zoom(deltaY: number): void }
+export interface ScrollActions {
+  touched(): void; release(): void; zoom(deltaY: number): void;
+  /** on a battle's plan the film stands on its day: the wheel brings the plan nearer instead */
+  field?(): boolean;
+}
 
 export class ScrollTrack {
   private u = 0;
@@ -20,9 +24,10 @@ export class ScrollTrack {
 
   constructor(root: HTMLElement, private readonly ix: EraIndex, private readonly clock: Clock, private readonly act: ScrollActions) {
     root.addEventListener('wheel', (e) => {
-      if ((e.target as Element | null)?.closest('.cg-panel')) return;
+      /* a sheet scrolls itself (Track B); the strips of the main window are not the picture */
+      if ((e.target as Element | null)?.closest('.cg-panel,.cg-top,.cg-ts')) return;
       e.preventDefault();
-      if (e.ctrlKey) { act.zoom(e.deltaY); return; }
+      if (e.ctrlKey || act.field?.()) { act.zoom(e.deltaY); return; }
       const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
       this.push(dy / WHEEL_PER_SCENE);
     }, { passive: false });

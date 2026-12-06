@@ -345,3 +345,19 @@ html.tm-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.tm *{transition:none!important}}
 .tm-go{background:#1c1a17;color:#f2dc9a;border-color:#1c1a17}.tm-go:hover{background:#2a2620}
 .tm-chip b{color:var(--gilt)}
+/* v52: the time machine — every place of the war with its best view; «земля 1:1 — в работе» where the measured ground is not made yet */
+.tm-lead{margin:2px 0 10px}
+.tm-list{display:grid;border-top:1px solid var(--rule)}
+.tm-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.tm-what{display:grid;gap:3px;min-width:0}
+.tm-what b{font-size:14.5px;line-height:1.3}
+.tm-what .kk{font-size:11.5px}
+.tm-st{font-size:12.5px;line-height:1.45;color:var(--ink2)}
+.tm-st em{font-style:normal;font-weight:600;color:var(--ink)}
+.tm-acts{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.tm-btn{font:inherit;font-size:12.5px;line-height:1.2;white-space:nowrap;padding:7px 12px;border:1px solid var(--rule2);border-radius:2px;background:transparent;color:var(--ink);cursor:pointer;text-align:center}
+.tm-btn:hover{border-color:var(--gilt);color:var(--gilt)}
+.tm-btn.on{background:#1c1a17;color:#f2dc9a;border-color:#1c1a17}.tm-btn.on:hover{background:#2a2620;color:#f2dc9a}
+.tm-foot{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.tm-tag.tm-ground{border-color:currentColor;color:var(--ink);font-weight:600}
+@media (max-width:560px){.tm-item{grid-template-columns:1fr}.tm-acts{flex-direction:row;flex-wrap:wrap}}

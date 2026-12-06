@@ -21,11 +21,16 @@ export class Shell {
   readonly canvas = h('canvas', 'cg-gl');
   readonly labels = h('div', 'cg-labels');
   readonly timeline = h('footer', 'cg-tl');
-  readonly sourcesButton = h('button', 'cg-link', 'Библиотека');
-  readonly synchronyButton = h('button', 'cg-link cg-link-sync', 'В это же время');
-  /** The lesson (H): only the picture, the date, one line of story and the line of time — what the back rows can read. */
-  readonly lessonButton = h('button', 'cg-link cg-link-lesson', 'Урок');
-  readonly lessonExit = h('button', 'cg-lesson-exit', 'Урок · H — выйти');
+  /** The main window's strip (ui/dock.ts): where the eye is, the tabs of the sheets, and the switches that clear the screen. */
+  readonly top = h('nav', 'cg-top');
+  readonly path = h('div', 'cg-path');
+  readonly tabs = h('div', 'cg-dtabs');
+  readonly tools = h('div', 'cg-tools');
+  /** On the site, the way back to the terminal and its atlas; a single-page preview has no site to go back to. */
+  readonly home: HTMLAnchorElement | null;
+  /** The projector (H): only the picture, the date, one line of story and the line of time — what the back rows can read. */
+  readonly lessonButton = h('button', 'cg-tool cg-link-lesson', 'Проектор');
+  readonly lessonExit = h('button', 'cg-lesson-exit', 'Проектор · H — выйти');
   /** The words on the main stage were touched: the reading room opens at their document. */
   onQuote: (nodeId: string) => void = () => {};
   /** Other boxes the names on the globe must keep clear of (an open panel). */
@@ -64,19 +69,18 @@ export class Shell {
     this.root = h('div', 'cg');
     this.canvas.setAttribute('aria-label', 'Глобус: ход кампании на карте');
     this.title.append(this.kick, this.h1, this.sub);
-    const top = h('nav', 'cg-top');
-    /* on the site (…/chrono/), a way back to the terminal and its atlas, in place of the word «Эпоха» (the bar keeps its length);
-       a single-page preview has no site to go back to */
+    const top = this.top;
+    top.setAttribute('aria-label', 'Главное окно');
     const onSite = /\/chrono\/(?:index\.html)?$/.test(location.pathname);
-    top.append(h('span', 'cg-era', onSite ? ix.pkg.title : `Эпоха · ${ix.pkg.title}`), h('i', ''), this.synchronyButton, this.sourcesButton, this.lessonButton);
-    this.lessonButton.type = 'button'; this.lessonButton.title = 'Урок: крупно и без панелей (клавиша H)'; this.lessonButton.setAttribute('aria-pressed', 'false');
-    this.lessonExit.type = 'button';
     if (onSite) {
-      const home = h('a', 'cg-link cg-home', 'Subhasta') as HTMLAnchorElement;
+      const home = h('a', 'cg-crumb cg-home', 'Subhasta') as HTMLAnchorElement;
       home.href = '../'; home.title = 'Терминал и атлас Subhasta';
-      top.prepend(home, h('i', ''));
-    }
-    this.sourcesButton.type = 'button'; this.synchronyButton.type = 'button';
+      this.home = home;
+    } else this.home = null;
+    this.tools.append(this.lessonButton);
+    top.append(this.path, this.tabs, this.tools);
+    this.lessonButton.type = 'button'; this.lessonButton.title = 'Проектор: крупно и без вкладок — только картина, время и одна строка (клавиша H)'; this.lessonButton.setAttribute('aria-pressed', 'false');
+    this.lessonExit.type = 'button';
     this.quote.type = 'button'; this.quote.hidden = true;
     this.quote.append(this.quoteText, this.quoteBy);
     this.quote.addEventListener('click', () => { if (this.quoteNode) this.onQuote(this.quoteNode.id); });
@@ -93,7 +97,8 @@ export class Shell {
     const track = h('div', 'cg-load-bar'); track.append(this.bar);
     loadTitle.append(h('div', 'cg-kick', PRODUCT_NAME), h('div', 'cg-load-name', ix.pkg.title), track, this.loadNote);
     this.loader.append(loadTitle);
-    this.hint.textContent = matchMedia('(pointer: coarse)').matches ? 'Листайте вверх · линия времени внизу' : 'Крутите колесо или тяните линию времени · пробел — пуск';
+    /* the hand on the globe: a turn of the camera (it comes back to the film when let go) and the film itself */
+    this.hint.textContent = matchMedia('(pointer: coarse)').matches ? 'Вбок — облёт · вверх — по фильму' : 'Тяните глобус — облёт · колесо — по фильму · пробел — пуск';
 
     this.root.append(this.canvas, h('div', 'cg-grade'), h('div', 'cg-grain'), this.labels, this.title, top, this.quote, this.film, this.hint, this.timeline, this.lessonExit, this.loader);
     host.append(this.root);
@@ -202,7 +207,7 @@ export class Shell {
     /* on a narrow screen the scene's words stand under the chapter's title, however many lines the title takes */
     this.quote.style.top = this.narrow.matches ? `${Math.round(this.title.getBoundingClientRect().bottom + 12)}px` : '';
     const out: Box[] = [];
-    for (const el of [this.kick, this.h1, this.sub, this.cap, this.air, this.film.lastElementChild as HTMLElement, this.timeline, this.sourcesButton.parentElement as HTMLElement, this.quote]) {
+    for (const el of [this.kick, this.h1, this.sub, this.cap, this.air, this.film.lastElementChild as HTMLElement, this.timeline, this.top, this.quote]) {
       /* a block the open room has put away keeps nothing: the globe has that room back */
       if (!el || (el as HTMLElement).hidden || getComputedStyle(el).visibility === 'hidden') continue;
       const r = el.getBoundingClientRect();

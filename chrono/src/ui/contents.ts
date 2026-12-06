@@ -1,0 +1,145 @@
+/* ui/contents.ts — «Что посмотреть»: what the cartridge lets the viewer see, in one sheet.
+
+   The film's chapters in order, each to be flown to; the battles the sources allow to be drawn by the hour, and which of them can
+   be walked on at 1:1; the lessons; and how the hand moves the camera on the globe and on the ground. Nothing is typed here that
+   the cartridge does not hold: a battle without its measured ground says so. */
+import { formatDual } from '../core/calendar';
+import type { EraIndex } from '../core/era';
+import { roman } from './format';
+
+export interface ContentsActions {
+  /** the film to the start of a chapter */
+  chapter(index: number): void;
+  /** down onto a battle's plan, at its hours */
+  plan(battleId: string): void;
+  /** onto its ground at 1:1 — through a lesson's eyes, at the lesson's hour, when a lesson is named */
+  ground(battleId: string, eyes?: string, time?: string): void;
+  /** the lessons' shelf in the library */
+  lessons(): void;
+}
+export interface ContentsAt { chapter: number; battle: string | null; ground: boolean }
+
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text?: string): HTMLElementTagNameMap[K] => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+};
+/** «7 глав», «1 сражение», «5 сражений» */
+const plural = (n: number, one: string, few: string, many: string): string => {
+  const a = n % 100, b = n % 10;
+  return `${n} ${a > 10 && a < 20 ? many : b === 1 ? one : b >= 2 && b <= 4 ? few : many}`;
+};
+
+export class Contents {
+  readonly element = el('section', 'cg-contents');
+
+  constructor(private readonly ix: EraIndex, private readonly grounds: readonly { battleId: string; name: string }[], private readonly act: ContentsActions) {
+    this.element.setAttribute('aria-label', 'Что посмотреть');
+  }
+
+  /** Drawn on opening: where the viewer is now is marked. */
+  render(at: ContentsAt): void {
+    const ix = this.ix, root = this.element, battles = [...ix.battles.values()];
+    root.replaceChildren();
+    const head = el('header', 'cg-c-head');
+    const onGround = this.grounds.filter((g) => ix.battles.has(g.battleId)).map((g) => g.name);
+    head.append(el('h2', '', ix.pkg.title),
+      el('p', 'cg-c-sum', `Фильм на глобусе — ${plural(ix.chapters.length, 'глава', 'главы', 'глав')}. Поле по часам — ${plural(battles.length, 'сражение', 'сражения', 'сражений')}; `
+        + `${onGround.length ? `по земле 1:1 можно пройти — ${onGround.join(', ')}` : 'земли 1:1 пока нет'}${battles.length > onGround.length ? '; у остальных земля 1:1 в работе' : ''}.`));
+    root.append(head);
+
+    /* the film */
+    const film = this.section('Фильм', 'Главы по порядку: нажмите — фильм перенесёт туда.');
+    const ol = el('ol', 'cg-c-list');
+    ix.chapters.forEach((c, i) => {
+      const li = el('li'), b = el('button', `cg-c-row${i === at.chapter && !at.battle ? ' cg-c-here' : ''}`);
+      b.type = 'button';
+      const t = el('span', 'cg-c-t');
+      t.append(el('b', '', c.title), el('small', '', `${c.dateDisplay} · ${c.subtitle}`));
+      b.append(el('span', 'cg-c-n', roman(c.order)), t);
+      if (i === at.chapter && !at.battle) { b.append(el('span', 'cg-c-now', 'сейчас')); b.setAttribute('aria-current', 'true'); }
+      b.addEventListener('click', () => this.act.chapter(i));
+      li.append(b); ol.append(li);
+    });
+    film.append(ol);
+
+    /* the battles by the hour */
+    if (battles.length) {
+      const field = this.section('Поле боя', 'План по часам — части там, где их ставят источники; земля 1:1 — измеренный рельеф, по которому можно пройти.');
+      const list = el('ul', 'cg-c-list');
+      for (const b of [...battles].sort((x, y) => x.date.start.localeCompare(y.date.start))) {
+        const li = el('li', `cg-c-battle${b.id === at.battle ? ' cg-c-here' : ''}`);
+        const t = el('span', 'cg-c-t');
+        const chapter = ix.chapters.find((c) => c.id === b.chapterId);
+        t.append(el('b', '', b.name), el('small', '', `${formatDual(b.date.start, b.date.end, ' г.', ix.dual)}${chapter ? ` · глава «${chapter.title}»` : ''}`));
+        const acts = el('span', 'cg-c-acts');
+        const has = this.grounds.some((g) => g.battleId === b.id);
+        if (has) acts.append(this.button('Земля 1:1', () => this.act.ground(b.id), 'cg-c-go'));
+        acts.append(this.button('План по часам', () => this.act.plan(b.id)));
+        if (!has) acts.append(el('span', 'cg-c-wip', 'земля 1:1 — в работе'));
+        li.append(t, acts);
+        list.append(li);
+      }
+      field.append(list);
+    }
+
+    /* the lessons */
+    const lessons = ix.pkg.lessons ?? [];
+    if (lessons.length) {
+      const s = this.section('Уроки', 'Урок за три минуты: вид с земли, другой взгляд в тот же час, оригинал, вывод учеников.');
+      const list = el('ul', 'cg-c-list');
+      for (const l of lessons) {
+        const li = el('li', 'cg-c-battle');
+        const t = el('span', 'cg-c-t');
+        t.append(el('b', '', l.title), el('small', '', l.kind === 'ground' ? `на земле 1:1${l.minute ? `, с ${l.minute}` : ''} — чьими глазами смотреть:` : 'по документам и на глобусе'));
+        const acts = el('span', 'cg-c-acts');
+        if (l.kind === 'ground' && l.battleId && this.grounds.some((g) => g.battleId === l.battleId)) {
+          for (const p of l.perspectives ?? []) acts.append(this.button(p.label, () => this.act.ground(l.battleId!, p.id, l.minute)));
+        } else acts.append(this.button('Открыть урок', () => this.act.lessons()));
+        li.append(t, acts);
+        list.append(li);
+      }
+      s.append(list);
+    }
+
+    /* the hand */
+    const how = this.section('Как смотреть');
+    const coarse = matchMedia('(pointer: coarse)').matches;
+    how.append(this.keys('На глобусе', [
+      ['Осмотреться', coarse ? 'проведите пальцем вбок; отпустите — камера вернётся к фильму' : 'тяните глобус; отпустите — камера вернётся к фильму'],
+      ['Ближе, дальше', coarse ? 'щипок двумя пальцами' : 'Ctrl + колесо или щипок на трекпаде'],
+      ['По фильму', coarse ? 'проведите пальцем вверх или вниз; линия времени внизу' : 'колесо или линия времени внизу; пробел — пуск и пауза'],
+      ['Камера', 'справа: глобус, театр войны или земля; следовать за полководцем или колонной'],
+    ]), this.keys('На земле 1:1', [
+      ['Осмотреться', coarse ? 'ведите пальцем по картине' : 'тяните мышью по картине'],
+      ['Ближе, дальше', coarse ? 'щипок; двумя пальцами сверху — сдвинуть поле' : 'колесо; правой кнопкой или с Shift — сдвинуть поле'],
+      ['Встать здесь', `${coarse ? 'двойное касание' : 'двойной щелчок'} по земле — встать в эту точку на высоте глаз; кнопка «Встать на землю» внизу; «Подняться» — обратно вверх`],
+      ...(coarse ? [] : [['Идти', 'W A S D или стрелки; Q и E — повернуться; Shift — бегом'] as [string, string]]),
+      ['Время', `${coarse ? '' : 'пробел — пуск и пауза; '}×¼ … ×60 — скорость часов боя; ‹ › — фазы боя${coarse ? '' : ' (PageUp, PageDown)'}`],
+      ['Экран', `${coarse ? '' : 'Esc — закрыть лист; '}«Только поле» — убрать всё, кроме земли${coarse ? '' : '; H — проектор: крупно, для класса'}`],
+    ]));
+  }
+
+  private section(title: string, note?: string): HTMLElement {
+    const s = el('section', 'cg-c-sect');
+    s.append(el('h3', '', title));
+    if (note) s.append(el('p', 'cg-c-note', note));
+    this.element.append(s);
+    return s;
+  }
+  private button(text: string, fn: () => void, cls = ''): HTMLButtonElement {
+    const b = el('button', `cg-c-btn${cls ? ` ${cls}` : ''}`, text);
+    b.type = 'button';
+    b.addEventListener('click', fn);
+    return b;
+  }
+  private keys(title: string, rows: [string, string][]): HTMLElement {
+    const box = el('div', 'cg-c-keys');
+    box.append(el('h4', '', title));
+    const dl = el('dl');
+    for (const [k, v] of rows) dl.append(el('dt', '', k), el('dd', '', v));
+    box.append(dl);
+    return box;
+  }
+}
