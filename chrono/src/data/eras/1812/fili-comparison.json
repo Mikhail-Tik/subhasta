@@ -1,0 +1,27 @@
+{
+  "title": {"en":"Fili. Which hut are we looking at?","ru":"Фили. Какую избу мы видим?"},
+  "prompt": {"en":"Open the two views. Compare the roofline and the windows, then look at what stands around the house. Which details does each picture let you check?","ru":"Откройте оба вида. Сравните контур крыши, окна и то, что окружает дом. Какие детали можно проверить по каждому изображению?"},
+  "views": [
+    {
+      "label": {"en":"1860s","ru":"1860-е"},
+      "title": {"en":"The original hut","ru":"Изба, в которой проходил совет"},
+      "description": {"en":"Alexei Savrasov painted this oil study on cardboard by 1867. The Tretyakov Gallery identifies the building as the original hut, still standing decades after the council.","ru":"Алексей Саврасов написал этот этюд маслом на картоне не позднее 1867 года. Третьяковская галерея указывает, что художник застал подлинную избу спустя десятилетия после совета."},
+      "link": {"en":"View Savrasov’s study · inv. 15100","ru":"Открыть этюд Саврасова · инв. 15100"},
+      "url": "https://my.tretyakov.ru/app/masterpiece/144120",
+      "caption": {"en":"State Tretyakov Gallery. The upright study shows the house from one end.","ru":"Государственная Третьяковская галерея. На вертикальном этюде изба показана с торца."}
+    },
+    {
+      "label": {"en":"4 May 2012","ru":"4 мая 2012"},
+      "title": {"en":"The memorial museum","ru":"Мемориальный музей"},
+      "description": {"en":"The museum’s exterior photograph shows the reconstructed hut. On page 1 of the museum leaflet, find the lower photograph in the left column. The camera looks along the wall as well as across the front.","ru":"На фотографии музея видна воссозданная изба. На первой странице музейной справки найдите нижнюю фотографию в левой колонке. С этого ракурса видны фасад и боковая стена."},
+      "link": {"en":"View the museum photograph · PDF, p. 1","ru":"Открыть фотографию музея · PDF, с. 1"},
+      "url": "https://1812panorama.ru/sites/default/files/about.pdf#page=1",
+      "caption": {"en":"Borodino Battle Panorama Museum. The camera date comes from the corresponding original in the museum’s press photographs.","ru":"Музей-панорама «Бородинская битва». Дата съёмки указана в метаданных соответствующего файла музейной пресс-подборки."}
+    }
+  ],
+  "answer": {"en":"The council met in 1812. Savrasov saw the original building, which burned in 1868. A reconstruction opened in 1887. The 2012 photograph records the memorial at that later date. Both pictures can help compare visible architecture; neither depicts the meeting inside.","ru":"Совет состоялся в 1812 году. Саврасов видел подлинную избу, которая сгорела в 1868 году. В 1887 году открылась воссозданная изба. На снимке 2012 года виден мемориальный дом на дату съёмки. По двум изображениям можно сравнить видимые черты здания. Оба показывают его снаружи."},
+  "history": "https://1812panorama.ru/node/298",
+  "press": "https://1812panorama.ru/museum/press-center",
+  "rights": "https://www.tretyakovgallery.ru/about/copirith/",
+  "photographLocator": "Кутузовская изба → Фотографии → 1_Кутузовская изба.jpg · DateTimeOriginal: 2012-05-04 12:51:44"
+}

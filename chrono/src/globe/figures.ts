@@ -73,7 +73,7 @@ export class Figures {
           want.push({ m, lat: h.at.lat, lng: h.at.lng });
         }
       }
-      const day = Math.floor(frame.day + 0.5);
+      const day = Math.floor(frame.day);
       for (const e of this.ix.chronicle) {
         if (!e.place || (e.kind !== 'battle' && e.kind !== 'combat' && e.kind !== 'siege')) continue;
         const from = isoToJdn(e.date.start), to = isoToJdn(e.date.end ?? e.date.start);

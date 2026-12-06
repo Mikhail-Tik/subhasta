@@ -44,6 +44,7 @@ def load(name):
     if not os.path.exists(p): return {}
     with open(p, encoding='utf-8') as f: return json.load(f)
 ed = runpy.run_path(EDITORIAL) if os.path.exists(EDITORIAL) else {}
+PUBLICATION_YEARS = ed.get('PUBLICATION_YEARS', {})
 DROP = ed.get('DROP', {})
 STUBS = ed.get('UNIT_STUBS', {})
 UNIFORM = ed.get('UNIFORM', {})
@@ -111,8 +112,8 @@ def cite(p, fallback=''):
     if key not in keyed:
         sid = '%s-%s' % (slug(who), hashlib.sha1(('%s|%s' % key).encode()).hexdigest()[:6])
         rec = {'id': sid, 'sourceType': st, 'authorOrInstitution': who, 'title': title}
-        years = re.findall(r'\b(1[6-9]\d\d|20[0-2]\d)\b', title)
-        if years: rec['year'] = int(years[-1])
+        if sid in PUBLICATION_YEARS:
+            rec['year'] = PUBLICATION_YEARS[sid]
         if url.startswith('https://'):
             rec['url'] = url
             h = host_of(url)

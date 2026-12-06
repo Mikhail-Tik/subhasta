@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dayOfYear, formatDual, formatDualDay, formatMonths, isoToJdn, jdnToIso, oldStyle } from '../src/core/calendar';
+import { dayOfYear, formatDual, formatDualDay, formatMonths, includesDocumentedDay, isoToJdn, jdnToIso, oldStyle, withinDocumentedDays } from '../src/core/calendar';
 import { declination, sunAltitude, sunriseSunset } from '../src/core/sun';
 import { distanceKm, lerpAngle, llToVec, slerp, vecToLl } from '../src/core/math';
 
@@ -24,6 +24,22 @@ describe('the calendar', () => {
     expect(formatDual('1812-09-13', '1812-09-14')).toBe('1–2 (13–14) сентября 1812 г.');
     expect(formatDual('1812-09-10', '1812-09-14')).toBe('29 августа — 2 сентября (10–14 сентября) 1812 г.');
     expect(formatMonths('1812-09-14', '1812-10-18')).toBe('сентябрь — октябрь 1812 г.');
+  });
+  it('uses documented days for film links and same-day evidence', () => {
+    const first = '1812-07-01', jdn = isoToJdn(first);
+    const day = { start: first, precision: 'day' } as const;
+    const range = { ...day, end: '1812-07-04' } as const;
+    for (const precision of ['month', 'season', 'year'] as const) {
+      const approximate = { start: first, precision } as const;
+      expect(includesDocumentedDay(approximate, jdn)).toBe(false);
+      expect(withinDocumentedDays(day, approximate, 2)).toBe(false);
+      expect(withinDocumentedDays(approximate, day, 2)).toBe(false);
+    }
+    expect(includesDocumentedDay(day, jdn + 0.99)).toBe(true);
+    expect(includesDocumentedDay(day, jdn + 1)).toBe(false);
+    expect(includesDocumentedDay(range, jdn + 3.75)).toBe(true);
+    expect(withinDocumentedDays(range, { start: '1812-07-06', precision: 'hour' }, 2)).toBe(true);
+    expect(withinDocumentedDays(range, { start: '1812-07-07', precision: 'day' }, 2)).toBe(false);
   });
   it('counts the days of a year', () => {
     expect(dayOfYear('1812-01-01')).toBe(1);

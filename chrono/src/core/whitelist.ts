@@ -32,6 +32,9 @@ export const TRUSTED_HOSTS: readonly string[] = [
   'rvb.ru',                     // Русская виртуальная библиотека: академические издания
   'pushkinskijdom.ru',          // Пушкинский Дом (ИРЛИ РАН)
   /* libraries and archives */
+  'archives.gov',  // National Archives and Records Administration, США
+  'libsysdigi.library.illinois.edu',   // University of Illinois Library: оцифрованные издания
+  'congreso.es',                      // Congreso de los Diputados: исторические конституции Испании
   'prlib.ru',                   // Президентская библиотека
   'runivers.ru',                // Руниверс: факсимиле изданий
   'rusneb.ru',                  // Национальная электронная библиотека
@@ -53,6 +56,9 @@ export const TRUSTED_HOSTS: readonly string[] = [
   'napoleon.org',               // Fondation Napoléon (Париж): документы эпохи
   'institutcoppet.org',         // Institut Coppet (Париж): электронные издания классических текстов
   /* museums */
+  'collection.nam.ac.uk',          // National Army Museum, Лондон: каталог предметов
+  'parismuseescollections.paris.fr', // Paris Musées: каталог городских музеев Парижа
+  'dnrhistoric.illinois.gov',       // Illinois DNR: официальные путеводители исторических памятников
   'hermitagemuseum.org',        // Государственный Эрмитаж
   'tretyakovgallery.ru',        // Государственная Третьяковская галерея
   'rusmuseum.ru', 'rusmuseumvrm.ru',       // Государственный Русский музей
@@ -68,6 +74,7 @@ export const TRUSTED_HOSTS: readonly string[] = [
   'alabin.ru',                  // Самарский областной историко-краеведческий музей им. П. В. Алабина: издания музея
   /* maps and data named as such */
   'naturalearthdata.com', 'github.com', 'raw.githubusercontent.com', 'cran.r-project.org',
+  'carto.nationalmap.gov',      // USGS: координаты исторических поселений (GNIS)
   'geonames.nga.mil',           // GEOnet Names Server, National Geospatial-Intelligence Agency (США): государственный газетир
 ];
 

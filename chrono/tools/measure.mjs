@@ -59,7 +59,7 @@ if (existsSync(fieldDir)) {
 
 const browser = await launch();
 if (!browser) {
-  rows.push(['draw calls, titles, requests, errors', 'not measured', 'no browser here', true]);
+  rows.push(['draw calls, titles, requests, errors', 'not measured', 'no browser here', process.env.CHRONO_REQUIRE_BROWSER !== '1']);
 } else {
   const server = process.argv[2] ? null : await serve(docs);
   const url = process.argv[2] ?? `http://127.0.0.1:${server.address().port}/chrono/index.html`;

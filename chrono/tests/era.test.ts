@@ -32,6 +32,12 @@ describe('the 1812 package', () => {
     expect(pkg.sources.every((s) => s.authorOrInstitution && s.title)).toBe(true);
     expect(verdict.marks.V + verdict.marks.S + verdict.marks.U).toBeGreaterThan(40);
   });
+  it('dates works by their edition rather than a year in their title', () => {
+    const byId = indexEra(verdict.pkg!).source;
+    expect(byId('bolshaya-rossiiskaya-entsikl-2fb8d1')).not.toHaveProperty('year');
+    expect(byId('v-n-zemtsov-a-i-popov-e5740a')?.year).toBe(2009);
+    expect(byId('glavnaya-kvartira-velikoi-ar-99a120')?.year).toBe(1812);
+  });
   it('ships no layout proof: every voice in the grid is a real one', () => {
     const all = JSON.stringify(era1812);
     expect(all).not.toMatch(/"dev-|ПРОБА|Проба вёрстки/);

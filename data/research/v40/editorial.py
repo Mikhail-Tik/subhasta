@@ -3,6 +3,34 @@
 # UNIFORM: a uniform plate where the words alone do not settle it. Every colour is one the source's own words name (quoted in the
 # comment); a part whose colour the source does not name is 'unknown' and the plate leaves it uncoloured (hatched). Cut and headgear
 # follow the source too; where a plate needs a convention the source does not give (the weapon of an arm), the comment says so.
+# Publication years transcribed from the imprint or dated document in these citations.
+# Leave an undated record blank. Titles also contain event dates, lifespans and museum accession dates.
+PUBLICATION_YEARS = {
+    'a-a-paramonova-a-l-aleksandr-b41100': 2023,
+    'a-v-viskovatov-e1832d': 1900,
+    'e-p-petrova-sostavitel-i-khr-fa03c4': 2015,
+    'fondation-napol-on-napoleon-1460af': 2015,
+    'fondation-napol-on-sost-ir-n-07180b': 2012,
+    'glavnaya-kvartira-velikoi-ar-99a120': 1812,
+    'glavnoe-arkhivnoe-upravlenie-d26fd6': 1962,
+    'hamish-davey-wright-trad-e-p-b50b7b': 2012,
+    'j-r-mie-beno-t-fondation-nap-446074': 2004,
+    'jean-fran-ois-brun-fondation-fc6a8d': 2025,
+    'jean-fran-ois-brun-universit-02c666': 2025,
+    'jean-fran-ois-brun-universit-494143': 2025,
+    'jean-fran-ois-brun-universit-d7494c': 2025,
+    'jean-fran-ois-brun-universit-e0f030': 2025,
+    'l-n-tolstoi-c728b8': 1940,
+    'n-d-neelov-ekzemplyar-biblio-605d82': 1839,
+    'n-v-aleksandrov-n-a-kosterev-876032': 2014,
+    'paul-gani-re-fondation-napol-42b756': 1987,
+    'russkii-biograficheskii-slov-2b0994': 1900,
+    's-d-lunyashin-muzei-moskovsk-3b48c7': 2022,
+    's-d-lunyashin-muzei-moskovsk-6bc361': 2022,
+    'v-n-zemtsov-a-i-popov-e5740a': 2009,
+    'v-v-koltsov-i-v-kramareva-so-94216d': 2011,
+    'v-v-koltsov-i-v-kramareva-so-efe993': 2011,
+}
 DROP = {}
 # A unit that has a column (a dated road) but no record of its own: named by its commander's command, as his dossier sources it.
 # The Guard's road (ga-guard) is not stubbed: its places are where Napoleon's headquarters stood — that is his own route.

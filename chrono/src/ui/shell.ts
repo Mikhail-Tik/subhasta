@@ -100,8 +100,13 @@ export class Shell {
   stale(): void { this.rectsStale = true; }
 
   progress(done: number): void { this.bar.style.transform = `scaleX(${Math.min(1, Math.max(0.04, done)).toFixed(3)})`; }
-  ready(): void { this.root.classList.add('cg-ready'); setTimeout(() => this.loader.remove(), 900); this.rectsStale = true; }
-  fail(message: string): void { this.loader.classList.add('cg-failed'); this.loadNote.textContent = message; }
+  ready(): void { this.root.classList.add('cg-ready'); setTimeout(() => { if (!this.loader.classList.contains('cg-failed')) this.loader.remove(); }, 900); this.rectsStale = true; }
+  fail(message: string, alternative?: HTMLButtonElement): void {
+    this.loader.classList.add('cg-failed'); this.loadNote.textContent = message;
+    if (alternative) this.loadNote.append(document.createElement('br'), alternative);
+    if (!this.loader.isConnected) this.root.append(this.loader);
+    this.root.classList.remove('cg-ready');
+  }
   touched(): void { this.hint.classList.add('cg-off'); }
 
   private set(el: HTMLElement, text: string): void {

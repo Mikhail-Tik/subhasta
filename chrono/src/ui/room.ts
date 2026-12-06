@@ -8,7 +8,7 @@
    place, follow a person or a column, go down onto a field, go to a day of the film. A page has its own address (#p-kutuzov), so
    a link to it can be sent. On a wide screen the room stands at the right and the globe keeps answering at the left; on a phone
    it takes the screen. Nothing is typed here that is not read from the cartridge. */
-import { formatDual, formatMonths, isoToJdn, jdnToIso } from '../core/calendar';
+import { formatDual, formatMonths, hasDocumentedDay, includesDocumentedDay, isoToJdn, jdnToIso, withinDocumentedDays } from '../core/calendar';
 import type { EraIndex } from '../core/era';
 import type { Frame } from '../core/frame';
 import type { PinSpec } from '../globe/pins';
@@ -17,10 +17,11 @@ import type {
   StrengthFigure, SynchronyNode, TacticalBattle, UniformPlate, UniformPartName,
 } from '../types/chronoglobe';
 import { uniformSvg, weaponSvg } from './drawings';
+import { ARCHIVE_GUIDES } from '../data/archive-guides';
 
 type IndexKind = 'home' | 'people' | 'forces' | 'weapons' | 'uniforms' | 'docs' | 'battles' | 'chronicle' | 'sources';
 export type Route =
-  | { kind: 'day'; region?: string; lens?: Lens | 'all' } | { kind: 'doc'; id: string } | { kind: 'person'; id: string } | { kind: 'unit'; id: string }
+  | { kind: 'day'; date?: string; region?: string; lens?: Lens | 'all' } | { kind: 'doc'; id: string } | { kind: 'person'; id: string } | { kind: 'unit'; id: string }
   | { kind: 'weapon'; id: string; with?: string } | { kind: 'uniform'; id: string; with?: string } | { kind: 'battle'; id: string }
   | { kind: 'event'; id: string } | { kind: 'index'; what: IndexKind } | { kind: 'exam' };
 /** What the room may ask of the globe and the film. */
@@ -92,16 +93,28 @@ export function sentences(...parts: string[]): string {
 const thousands = (n: number): string => n.toLocaleString('ru-RU').replace(/ /g, ' ');
 
 /* a page's address: one letter and the id, the only kind of fragment an artifact keeps */
-function hashOf(r: Route): string {
+export function hashOf(r: Route): string {
   switch (r.kind) {
-    case 'day': return 'v'; case 'exam': return 'x'; case 'doc': return `n-${r.id}`; case 'person': return `p-${r.id}`; case 'unit': return `u-${r.id}`;
+    case 'day': {
+      const q = new URLSearchParams();
+      if (r.date) q.set('date', r.date);
+      if (r.region) q.set('region', r.region);
+      if (r.lens && r.lens !== 'all') q.set('lens', r.lens);
+      return q.size ? `v?${q}` : 'v';
+    }
+    case 'exam': return 'x'; case 'doc': return `n-${r.id}`; case 'person': return `p-${r.id}`; case 'unit': return `u-${r.id}`;
     case 'weapon': return `w-${r.id}`; case 'uniform': return `f-${r.id}`; case 'battle': return `b-${r.id}`; case 'event': return `e-${r.id}`;
     case 'index': return `i-${r.what}`;
   }
 }
 export function routeOfHash(hash: string): Route | null {
   const h = hash.replace(/^#/, '');
-  if (h === 'v') return { kind: 'day' };
+  if (h === 'v' || h.startsWith('v?')) {
+    const q = new URLSearchParams(h.slice(2)), date = q.get('date'), region = q.get('region');
+    const lens = LENSES.find((l) => l === q.get('lens'));
+    const validDate = date && /^\d{4}-\d{2}-\d{2}$/.test(date) && jdnToIso(isoToJdn(date)) === date;
+    return { kind: 'day', ...(validDate ? { date } : {}), ...(region ? { region } : {}), ...(lens ? { lens } : {}) };
+  }
   if (h === 'x') return { kind: 'exam' };
   const m = /^([nupwfbei])-(.+)$/.exec(h);
   if (!m) return null;
@@ -112,6 +125,14 @@ export function routeOfHash(hash: string): Route | null {
     case 'i': return { kind: 'index', what: id as IndexKind };
   }
   return null;
+}
+
+/** A teaching link names a civil day. Noon is unambiguous even when the timeline has several scenes on that day. */
+export function sharedDayTime(ix: EraIndex, route: Route | null): number | undefined {
+  if (route?.kind !== 'day' || !route.date) return undefined;
+  const day = isoToJdn(route.date);
+  if (day < Math.floor(ix.dayOfT(0)) || day > Math.floor(ix.dayOfT(1))) return undefined;
+  return ix.tOfDay(day + 0.5);
 }
 
 export class Room {
@@ -145,7 +166,7 @@ export class Room {
     /* a link inside the room: the address changes, the page is drawn here */
     this.panel.addEventListener('click', (e) => {
       const a = (e.target as HTMLElement).closest('a[data-r]');
-      if (!a) return;
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       const r = routeOfHash(a.getAttribute('href') ?? '');
       if (r) this.go(r);
@@ -191,24 +212,25 @@ export class Room {
 
   /** Follows the film: another chapter brings another day's page; the day moves the mark of «now». */
   update(frame: Frame): void {
+    const chapterChanged = frame.chapterIndex !== this.chapter;
+    const dayChanged = Math.floor(frame.day) !== Math.floor(this.day);
+    const keyChanged = frame.key.index !== this.key;
     this.day = frame.day;
-    if (frame.chapterIndex !== this.chapter) {
-      this.chapter = frame.chapterIndex; this.key = -1;
+    this.key = frame.key.index;
+    if (chapterChanged) {
+      this.chapter = frame.chapterIndex;
       const n = this.ix.nodesOf(this.chapter).length;
       this.count.textContent = n ? String(n) : '';
       this.button.classList.toggle('cg-link-empty', n === 0);
       this.sendPins();
-      if (this.open && this.route.kind === 'day') this.render();
     }
-    if (frame.key.index !== this.key) {
-      this.key = frame.key.index;
-      if (this.open && this.route.kind === 'day') this.render();
-    }
+    if (this.open && this.route.kind === 'day' && (dayChanged || keyChanged || chapterChanged)) this.render(true);
   }
 
   private setHash(r: Route | null): void {
     const chapter = this.ix.chapters[this.chapter];
-    const h = r ? `#${hashOf(r)}` : chapter ? `#${chapter.id}` : '';
+    const h = r ? `#${this.address(r)}` : chapter ? `#${chapter.id}` : '';
+    if (location.hash === h) return;
     try { history.replaceState(null, '', h || location.pathname); } catch { /* a page that may not touch its address still works */ }
   }
 
@@ -233,7 +255,13 @@ export class Room {
   }
 
   /* ───────── drawing a page ───────── */
-  private render(): void {
+  private address(r: Route): string {
+    return r.kind === 'day' && this.chapter >= 0 ? hashOf({ ...r, date: jdnToIso(Math.floor(this.day)) }) : hashOf(r);
+  }
+
+  private render(advance = false): void {
+    const scroll = advance ? this.body.scrollTop : 0;
+    const active = advance && this.panel.contains(document.activeElement) ? document.activeElement : null;
     const r = this.route;
     this.backBtn.hidden = !this.history.length;
     this.nav.replaceChildren();
@@ -248,7 +276,7 @@ export class Room {
     this.body.scrollTop = 0;
     this.act.route(null);
     switch (r.kind) {
-      case 'day': this.pageDay(r.region, r.lens ?? 'all'); break;
+      case 'day': this.pageDay(r.region, r.lens ?? 'all', !advance); break;
       case 'doc': this.pageDoc(r.id); break;
       case 'person': this.pagePerson(r.id); break;
       case 'unit': this.pageUnit(r.id); break;
@@ -259,6 +287,14 @@ export class Room {
       case 'exam': this.pageExam(); break;
       case 'index': this.pageIndex(r.what); break;
     }
+    if (advance) {
+      this.body.scrollTop = scroll;
+      if (active && !active.isConnected) {
+        const controls = Array.from(this.panel.querySelectorAll<HTMLElement>('a,button'));
+        const same = controls.find((el) => el.tagName === active.tagName && el.textContent === active.textContent);
+        (same ?? this.body).focus({ preventScroll: true });
+      }
+    }
     this.setHash(r);
     this.button.classList.toggle('cg-link-on', r.kind === 'day');
     this.sendPins();
@@ -266,7 +302,7 @@ export class Room {
 
   private link(text: string, r: Route, cls = 'cg-a'): HTMLAnchorElement {
     const a = el('a', cls, text);
-    a.href = `#${hashOf(r)}`; a.dataset.r = '';
+    a.href = `#${this.address(r)}`; a.dataset.r = '';
     return a;
   }
   private action(text: string, fn: () => void, cls = 'cg-r-act'): HTMLButtonElement {
@@ -307,10 +343,10 @@ export class Room {
   private seekTo(iso: string): void { this.act.seekDay(isoToJdn(iso) + 0.5); }
 
   /* ───────── the day ───────── */
-  private pageDay(regionId: string | undefined, lens: Lens | 'all'): void {
+  private pageDay(regionId: string | undefined, lens: Lens | 'all', scrollToRegion: boolean): void {
     const chapter = this.ix.chapters[this.chapter];
     if (!chapter) return;
-    const iso = jdnToIso(Math.floor(this.day + 0.5)), beat = this.ix.beats[Math.max(0, this.key)];
+    const iso = jdnToIso(Math.floor(this.day)), beat = this.ix.beats[Math.max(0, this.key)];
     const weekday = WEEKDAY[new Date(`${iso}T12:00:00Z`).getUTCDay()]!;
     this.head('В это же время', formatDual(iso, undefined, ' г.', this.ix.dual), `${beat?.what ?? chapter.title} · ${weekday}`);
     /* who was where on this day, what was fought, and the field to go down onto */
@@ -326,7 +362,7 @@ export class Room {
       }
       here.append(ul);
     }
-    const d = Math.floor(this.day + 0.5);
+    const d = Math.floor(this.day);
     const fights = this.ix.chronicle.filter((e) => (e.kind === 'battle' || e.kind === 'combat' || e.kind === 'siege') && isoToJdn(e.date.start) <= d && isoToJdn(e.date.end ?? e.date.start) >= d - 1);
     if (fights.length) {
       here.append(el('h2', '', 'Бои этих дней'));
@@ -354,23 +390,36 @@ export class Room {
     let focus: HTMLElement | null = null;
     for (const r of this.ix.regions) {
       const items = shown.filter((n) => n.regionId === r.id);
-      if (!items.length) continue;
+      if (!items.length && r.id !== regionId) continue;
       const place = this.ix.regionPlace(r.id, this.chapter);
       const s = this.section(place && place.name !== r.name ? `${r.name} · ${place.name}` : r.name, 'cg-r-region');
       if (r.id === regionId) { s.classList.add('cg-r-region-on'); focus = s; }
-      for (const n of items) s.append(this.item(n));
+      if (!items.length) {
+        s.append(el('p', 'cg-r-note', 'В этом регионе для выбранной темы пока нет источников в главе.'));
+        continue;
+      }
+      const sameDay = (n: SynchronyNode): boolean => !n.later && includesDocumentedDay(n.date, d);
+      const periods: [string, SynchronyNode[]][] = [
+        ['В этот день', items.filter(sameDay)],
+        ['Контекст главы', items.filter((n) => !n.later && !sameDay(n))],
+        ['Записано или создано позже', items.filter((n) => n.later)],
+      ];
+      for (const [label, nodes] of periods) {
+        if (!nodes.length) continue;
+        s.append(el('h3', 'cg-r-evidence-period', label));
+        for (const n of nodes) s.append(this.item(n));
+      }
     }
     if (!shown.length) this.body.append(el('p', 'cg-r-empty', 'Здесь пока ничего нет. В сетку попадает только то, что прочитано дважды по изданию: пустое место честнее пересказа.'));
     const foot = el('p', 'cg-r-foot');
     foot.append(this.link('Экзамен по главе: даты, имена, понятия', { kind: 'exam' }));
     this.body.append(foot);
-    if (focus) requestAnimationFrame(() => focus!.scrollIntoView({ block: 'start' }));
+    if (focus && scrollToRegion) requestAnimationFrame(() => focus!.scrollIntoView({ block: 'start' }));
   }
   /** One line of the day's page: date, kind, headline, the first words, who to whom. Opens the document. */
   private item(n: SynchronyNode): HTMLElement {
     const a = this.link('', { kind: 'doc', id: n.id }, `cg-r-item cg-r-item-${n.kind}`);
-    const now = Math.floor(this.day + 0.5), from = isoToJdn(n.date.start), to = isoToJdn(n.date.end ?? n.date.start);
-    if (!n.later && now >= from - 1 && now <= to + 1) a.classList.add('cg-r-now-item');
+    if (!n.later && includesDocumentedDay(n.date, this.day)) a.classList.add('cg-r-now-item');
     a.append(el('span', 'cg-r-meta', `${this.whenOf(n)} · ${KIND_NAME[n.kind]} · ${FORM_NAME[n.form]}`), el('b', 'cg-r-hl', n.headline));
     const words = n.excerpt ? (n.excerpt.translation?.text ?? n.excerpt.text) : n.context;
     a.append(el('span', 'cg-r-lede', words.length > 150 ? `${words.slice(0, 148).replace(/\s+\S*$/, '')}…` : words));
@@ -414,12 +463,15 @@ export class Room {
     const acts = el('div', 'cg-r-acts');
     const place = n.place ?? this.ix.regionPlace(n.regionId, this.ix.chapters.findIndex((c) => c.id === n.chapterId));
     if (place) acts.append(this.action(`Показать на глобусе: ${place.name}`, () => this.act.glance(place.coord.lat, place.coord.lng)));
-    if (!n.later) acts.append(this.action('Фильм — к этому дню', () => this.seekTo(n.date.start)));
+    if (!n.later && hasDocumentedDay(n.date)) {
+      const label = n.date.end && n.date.end !== n.date.start ? 'Фильм — к началу периода' : 'Фильм — к этому дню';
+      acts.append(this.action(label, () => this.seekTo(n.date.start)));
+    }
     this.body.append(acts);
     const same = this.ix.pkg.synchrony.filter((x) => x.id !== n.id && x.provenance.sourceId === n.provenance.sourceId);
     if (same.length) { const s = this.section('Из того же издания'); for (const x of same.slice(0, 12)) s.append(this.item(x)); }
-    const d = isoToJdn(n.date.start);
-    const near = this.ix.pkg.synchrony.filter((x) => x.id !== n.id && !x.later && !n.later && Math.abs(isoToJdn(x.date.start) - d) <= 2 && x.provenance.sourceId !== n.provenance.sourceId);
+    const near = this.ix.pkg.synchrony.filter((x) => x.id !== n.id && !x.later && !n.later
+      && withinDocumentedDays(x.date, n.date, 2) && x.provenance.sourceId !== n.provenance.sourceId);
     if (near.length) { const s = this.section('В те же дни'); for (const x of near.slice(0, 12)) s.append(this.item(x)); }
   }
   private peopleOf(n: SynchronyNode): Person[] {
@@ -445,7 +497,7 @@ export class Room {
     const fix = this.ix.personAt(p.id, this.day);
     const acts = el('div', 'cg-r-acts');
     if (fix) {
-      this.body.append(el('p', 'cg-r-nowline', `${formatDual(jdnToIso(Math.floor(this.day + 0.5)), undefined, '', this.ix.dual)}: ${fix.moving ? `в пути — ${fix.stop.place.name} → ${fix.next?.place.name ?? ''}` : `${fix.stop.place.name}, ${fix.stop.what}`}`));
+      this.body.append(el('p', 'cg-r-nowline', `${formatDual(jdnToIso(Math.floor(this.day)), undefined, '', this.ix.dual)}: ${fix.moving ? `в пути — ${fix.stop.place.name} → ${fix.next?.place.name ?? ''}` : `${fix.stop.place.name}, ${fix.stop.what}`}`));
     }
     if (p.stops?.length) {
       acts.append(this.action('Следовать за ним', () => this.act.follow({ kind: 'person', id: p.id }), 'cg-r-cta'));
@@ -855,6 +907,27 @@ export class Room {
       }
       case 'sources': {
         this.head('Атлас эпохи', 'Источники', 'Всё на экране ссылается на эти издания — с томом, страницей или инвентарным номером.');
+        const guide = ARCHIVE_GUIDES[pkg.eraId];
+        if (guide) {
+          const shelf = this.section('Архивная мастерская');
+          for (const group of guide) {
+            const details = el('details', 'cg-archive-group');
+            const summary = el('summary', '', group.title);
+            details.append(summary);
+            for (const entry of group.readings) {
+              const source = this.ix.source(entry.sourceId);
+              if (!source?.url) continue;
+              const card = el('article', 'cg-archive-item');
+              const link = el('a', 'cg-a', source.title);
+              link.href = source.url; link.target = '_blank'; link.rel = 'noopener';
+              card.append(el('b', '', entry.label), link, el('p', 'cg-r-note', source.authorOrInstitution));
+              if (source.note) card.append(el('p', 'cg-r-note', source.note));
+              card.append(el('p', 'cg-r-text', entry.question));
+              details.append(card);
+            }
+            shelf.append(details);
+          }
+        }
         const refs = this.references();
         const marks = { V: 0, S: 0, U: 0 };
         for (const m of JSON.stringify(pkg).matchAll(/"certainty":"([VSU])"/g)) marks[m[1] as Certainty]++;

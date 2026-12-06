@@ -69,9 +69,10 @@ export class Timeline {
     this.track.addEventListener('pointerup', up);
     this.track.addEventListener('pointercancel', () => { down = null; this.track.classList.remove('cg-held'); });
     const keys = (e: KeyboardEvent): void => {
-      const tag = (e.target as HTMLElement | null)?.tagName;
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (tag === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+      // Leave the keyboard to links, forms and scrollable reading panels when they have focus.
+      if (e.target !== document.body && e.target !== document && e.target !== this.track
+        && !(e.target instanceof HTMLCanvasElement && e.target.classList.contains('cg-gl'))) return;
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') this.act.step(1);
       else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') this.act.step(-1);
       else if (e.key === 'Home') this.act.fly(0);
