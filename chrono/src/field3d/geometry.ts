@@ -40,8 +40,10 @@ export const P = {
   pack: 11, wood: 12, steel: 13, flash: 14, armour: 15,
   /* the saddle cloth (its colour is not on the plates: uncoloured), and a horse's own coat (a natural colour, not a uniform) */
   cloth: 16, hide: 17, epaulettes: 18,
+  /* an officer's sash: the plates give the rank and file only, so its colour is never set — drawn uncoloured */
+  sash: 19,
 } as const;
-export const PARTS = 19;
+export const PARTS = 20;
 
 type V3 = [number, number, number];
 /* the man's joints in his rest pose (the shader turns each bone about its joint) */
@@ -336,8 +338,8 @@ export function manLegs(b: Builder, detail: Detail): void {
 
 /** The coat and the kit on it: trunk, collar, breast (lapels or the coat's own front, with its buttons), tails, epaulettes,
  *  waist and cross belts, cartridge box, knapsack with the greatcoat rolled on it. */
-export function manTrunk(b: Builder, detail: Detail, cut: Cut = PLAIN, opts: { pack?: boolean } = {}): void {
-  const near = detail !== 'far', hero = detail === 'hero';
+export function manTrunk(b: Builder, detail: Detail, cut: Cut = PLAIN, opts: { pack?: boolean; officer?: boolean } = {}): void {
+  const near = detail !== 'far', hero = detail === 'hero', officer = !!opts.officer;
   if (near) b.lathe([[0.86, 0.165, 0.115, 0.0], [0.97, 0.152, 0.105, -0.004], [1.12, 0.168, 0.118, -0.01], [1.26, 0.182, 0.125, -0.008], [1.38, 0.2, 0.112, 0.0], [1.45, 0.12, 0.075, 0.0]], 0, B.torso, P.coat, hero ? 14 : 9);
   else b.lathe([[0.84, 0.165, 0.115], [1.12, 0.165, 0.118], [1.38, 0.2, 0.112], [1.46, 0.1, 0.07]], 0, B.torso, P.coat, 5);
   if (near) {
@@ -357,15 +359,28 @@ export function manTrunk(b: Builder, detail: Detail, cut: Cut = PLAIN, opts: { p
       b.box(0.13, 0.4, 0.025, [s * 0.072, 0.78, 0.115], B.tails, P.coat, [1.25, 1], 0.12);
       if (hero) b.box(0.03, 0.36, 0.028, [s * 0.11, 0.79, 0.118], B.tails, P.lapels, [1.2, 1], 0.12);      // the turnbacks' edge
     }
-    b.lathe([[0.9, 0.17, 0.122], [0.96, 0.168, 0.12]], 0, B.root, P.belts, hero ? 14 : 9, false, false);    // the waist belt
-    /* the cross belts: cartridge box from the left shoulder, bayonet from the right */
-    for (const s of [-1, 1]) b.box(0.055, 0.6, 0.012, [0, 1.17, -0.132], B.torso, P.belts, [1, 1], 0, 0, s * 0.52);
-    b.box(0.22, 0.15, 0.075, [0.06, 0.95, 0.16], B.root, P.boots, [1, 1], 0.1);                           // the cartridge box
-    if (hero) {
-      b.box(0.23, 0.07, 0.08, [0.06, 1.0, 0.165], B.root, P.boots, [1, 1], 0.1);                          // its flap
-      b.box(0.045, 0.32, 0.03, [-0.17, 0.78, 0.06], B.root, P.boots, [1, 0.8], 0.15);                     // the bayonet's scabbard
+    if (officer) {
+      /* an officer: no cross belts and no cartridge box; a sash round the waist, its ends at the left hip; the sword's
+         scabbard; epaulettes in the metal of the buttons (a reconstruction: the plates draw the rank and file) */
+      b.lathe([[0.9, 0.172, 0.125], [0.935, 0.178, 0.13], [0.975, 0.172, 0.124]], 0, B.root, P.sash, hero ? 14 : 9, false, false);
+      for (const dx of [0, 0.035]) b.cap([-0.165 - dx, 0.9, 0.02 + dx], [-0.175 - dx, 0.68, 0.03 + dx], 0.016, 0.024, B.root, P.sash, 6, 1);
+      b.cap([-0.19, 0.9, -0.03], [-0.23, 0.2, 0.2], 0.017, 0.011, B.root, P.boots, hero ? 7 : 5, 1, [1, 0.6]);
+      if (hero) b.cap([-0.229, 0.22, 0.195], [-0.233, 0.15, 0.213], 0.013, 0.008, B.root, P.metal, 6, 1, [1, 0.6]);
+      for (const s of [-1, 1]) {
+        b.ell([s * 0.19, 1.43, 0.0], [0.065, 0.02, 0.058], B.torso, P.metal, hero ? 8 : 6, 3);
+        if (hero) b.lathe([[1.355, 0.072, 0.062], [1.43, 0.056, 0.05]], s * 0.207, B.torso, P.metal, 8, false, false);
+      }
+    } else {
+      b.lathe([[0.9, 0.17, 0.122], [0.96, 0.168, 0.12]], 0, B.root, P.belts, hero ? 14 : 9, false, false);    // the waist belt
+      /* the cross belts: cartridge box from the left shoulder, bayonet from the right */
+      for (const s of [-1, 1]) b.box(0.055, 0.6, 0.012, [0, 1.17, -0.132], B.torso, P.belts, [1, 1], 0, 0, s * 0.52);
+      b.box(0.22, 0.15, 0.075, [0.06, 0.95, 0.16], B.root, P.boots, [1, 1], 0.1);                           // the cartridge box
+      if (hero) {
+        b.box(0.23, 0.07, 0.08, [0.06, 1.0, 0.165], B.root, P.boots, [1, 1], 0.1);                          // its flap
+        b.box(0.045, 0.32, 0.03, [-0.17, 0.78, 0.06], B.root, P.boots, [1, 0.8], 0.15);                     // the bayonet's scabbard
+      }
     }
-    if (cut.epaulettes) for (const s of [-1, 1]) {
+    if (cut.epaulettes && !officer) for (const s of [-1, 1]) {
       b.ell([s * 0.19, 1.43, 0.0], [0.06, 0.018, 0.055], B.torso, P.epaulettes, hero ? 8 : 6, 3);
       if (hero) b.lathe([[1.36, 0.07, 0.06], [1.43, 0.055, 0.05]], s * 0.205, B.torso, P.epaulettes, 8, false, false);   // the fringe
     }
@@ -441,6 +456,30 @@ export function musket(b: Builder, detail: Detail): void {
 export function rammer(b: Builder): void {
   b.cap([0, 0.02, 0], [0, 2.85, 0], 0.016, 0.016, B.rammer, P.wood, 5, 0);
   b.cap([0, 2.85, 0], [0, 3.05, 0], 0.045, 0.045, B.rammer, P.pack, 6, 1);
+}
+
+/** A sword, modelled upright with the grip at the origin of its bone: grip, pommel, a guard with its knuckle bow, the blade
+ *  (0.82 m). The shader puts it in the right hand: at the carry against the shoulder, or pointed forward at the charge. */
+export function sword(b: Builder, detail: Detail, bone: number = B.musket): void {
+  const hero = detail === 'hero';
+  b.cap([0, -0.05, 0], [0, 0.07, 0], 0.014, 0.013, bone, P.boots, hero ? 7 : 5, 1);                          // the grip
+  b.ell([0, -0.075, 0], [0.018, 0.018, 0.018], bone, P.metal, 6, 3);                                        // the pommel
+  b.ell([0, 0.085, 0], [0.02, 0.01, 0.05], bone, P.metal, hero ? 8 : 6, 3);                                 // the guard
+  if (hero) b.cap([0, 0.08, -0.045], [0, -0.07, -0.02], 0.005, 0.005, bone, P.metal, 4, 0);                 // the knuckle bow
+  b.cap([0, 0.09, 0], [0, 0.9, 0], 0.006, 0.0025, bone, P.steel, hero ? 6 : 4, 0, [1, 2.4]);                 // the blade
+}
+
+/** An officer on foot: the regiment's coat without the knapsack, the cross belts and the musket; a sash, epaulettes, the sword
+ *  in his hand (bone `musket`: the shader carries it), its scabbard at the left hip. */
+export function officer(detail: Detail | 0 | 1, hat: Headgear, opts: { cut?: Cut } = {}): THREE.InstancedBufferGeometry {
+  const b = new Builder(), d = D(detail), cut = opts.cut ?? PLAIN;
+  manLegs(b, d);
+  manTrunk(b, d, cut, { pack: false, officer: true });
+  manArms(b, d);
+  manHead(b, d);
+  headgear(b, hat, 1.695, d, B.head, 0, cut);
+  sword(b, d);
+  return b.geometry();
 }
 
 /** The foot soldier. `detail` 'near' (0) is the near figure, 'far' (1) the far one, 'hero' the few nearest the eye with the cut
