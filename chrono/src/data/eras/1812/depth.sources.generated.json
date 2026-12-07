@@ -436,6 +436,15 @@
   "host": "academic_edition"
  },
  {
+  "id": "m-i-bogdanovich-3cb636",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "М. И. Богданович",
+  "title": "История Отечественной войны 1812 года, по достоверным источникам. Т. 2. СПб., 1859",
+  "year": 1859,
+  "url": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo72",
+  "host": "facsimile"
+ },
+ {
   "id": "m-i-bogdanovich-8a2ec2",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "М. И. Богданович",
@@ -1065,6 +1074,15 @@
   "title": "Численность и потери русской армии в Бородинском сражении (PDF доклада на сайте музея-заповедника; выходные данные сборника в файле не показаны)",
   "url": "https://www.borodino.ru/wp-content/uploads/2017/08/8_shvedov.pdf",
   "host": "museum"
+ },
+ {
+  "id": "the-annual-register-4c4ab7",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Annual Register",
+  "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1812. London, 1813",
+  "year": 1813,
+  "url": "https://archive.org/details/s25id13211900",
+  "host": "facsimile"
  },
  {
   "id": "v-a-bessonov-gosudarstvennyi-b86da3",

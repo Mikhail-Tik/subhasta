@@ -176,6 +176,36 @@ for it in P.get('itineraries', []):
         out.append(st)
     out.sort(key=lambda s: s['from'])
     stops_of[it['person_id']] = out
+# ───────── v53: sovereigns of the synchrony and where they were ─────────
+# data/research/v53/persons_figures.json: people the v40 reading did not have (the heads of the other states of 1812), their
+# stops by the day, and further stops of people already here. Every line keeps its edition, page and flag.
+V53 = os.path.join(ROOT, 'data', 'research', 'v53', 'persons_figures.json')
+R53 = json.load(open(V53, encoding='utf-8')) if os.path.exists(V53) else {}
+def cite53(sources):
+    """the first source is the record's; the others are named in its citation"""
+    eds, first, rest = R53['editions'], sources[0], sources[1:]
+    e = eds[first['edition']]
+    detail = ('с. %s' % first['page'] if re.match(r'^[\d*–-]+$', first['page']) else first['page']) + (': «%s»' % first['quote'] if first.get('quote') else '') + ('; %s' % first['note'] if first.get('note') else '')
+    if rest: detail += '; также: ' + '; '.join('%s, %s' % (eds[r['edition']]['author_or_institution'].split(' (')[0], ('с. %s' % r['page']) if re.match(r'^[\d*–-]+$', r['page']) else r['page']) for r in rest)
+    return cite({'source_type': e['source_type'], 'author_or_institution': e['author_or_institution'], 'title': e['title'], 'read_url': e.get('read_url', ''),
+                 'citation_detail': cut(detail, 420), 'flag': first.get('flag', 'S')})
+def stops53(lst):
+    out = []
+    for q in lst:
+        pl = place(q['place_ru'], q['lat'], q['lng'])
+        st = {'from': q['from_ns'], 'place': pl, 'what': cut(q['what_ru'], 120), 'provenance': cite53(q['sources'])}
+        if iso(q.get('to_ns')): st['to'] = q['to_ns']
+        out.append(st)
+    return out
+for x in R53.get('persons', []):
+    if x['id'] in ids: log.append('v53 person already here: %s' % x['id']); continue
+    rp = cite53(x['role_sources'])
+    rec = {'id': x['id'], 'name': x['name_ru'], 'short': x['short_ru'], 'side': x['side'] if x['side'] == 'civil' else SIDE.get(x['side'], 'civil'), 'nameOriginal': x['name_orig'],
+           'rank': x['rank_ru'], 'role': cut(x['role_ru'], 450), 'roleProvenance': rp, 'provenance': [rp]}
+    people.append(rec); ids.add(rec['id'])
+    if x.get('stops'): stops_of[x['id']] = stops53(x['stops'])
+for x in R53.get('extra_stops', []):
+    stops_of[x['person_id']] = sorted(stops_of.get(x['person_id'], []) + stops53(x['stops']), key=lambda q: q['from'])
 for rec in people:
     if stops_of.get(rec['id']): rec['stops'] = stops_of[rec['id']]
 for pid in stops_of:

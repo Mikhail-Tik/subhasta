@@ -1,0 +1,973 @@
+{
+ "asof": "2026-12-07",
+ "what": "Облик правителей и полководцев 1812 г. и остановки государей: каждая деталь — с изданием, страницей, отметкой V/S и меткой достоверности.",
+ "rules": "Страницы — печатные, прочитаны по текстовому слою скана (archive.org); V — прочитано по изданию; S — по позднему изданию-сборнику или по пересказу страницы музея. Цвет рисунка даётся только там, где его называет источник; иначе unknown (штриховка). Цитаты на русском даны в современной орфографии.",
+ "editions": {
+  "constant-1830-2": {
+   "source_type": "memoir",
+   "author_or_institution": "Констан (Louis Constant Wairy), первый камердинер Наполеона",
+   "title": "Mémoires de Constant, premier valet de chambre de l'empereur, sur la vie privée de Napoléon, sa famille et sa cour. T. 2. Paris: Ladvocat, 1830",
+   "read_url": "https://archive.org/details/mmoiresdeconst02wairuoft"
+  },
+  "constant-1830-5": {
+   "source_type": "memoir",
+   "author_or_institution": "Констан (Louis Constant Wairy), первый камердинер Наполеона",
+   "title": "Mémoires de Constant, premier valet de chambre de l'empereur, sur la vie privée de Napoléon, sa famille et sa cour. T. 5. Paris: Ladvocat, 1830",
+   "read_url": "https://archive.org/details/mmoiresdeconst05wairuoft"
+  },
+  "segur-1826-1": {
+   "source_type": "memoir",
+   "author_or_institution": "Ф.-П. де Сегюр (Philippe-Paul de Ségur), генерал, состоял при императорской квартире",
+   "title": "Histoire de Napoléon et de la Grande-Armée pendant l'année 1812. T. 1. Paris: Baudouin, 1826",
+   "read_url": "https://archive.org/details/histoiredenapol01sg"
+  },
+  "maze-sencier-1893": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "A. Maze-Sencier",
+   "title": "Les fournisseurs de Napoléon Ier et des deux impératrices, d'après des documents inédits tirés des Archives nationales. Paris: H. Laurens, 1893",
+   "read_url": "https://archive.org/details/lesfournisseursd00mazeuoft"
+  },
+  "musee-armee-chapeau": {
+   "source_type": "museum_catalog",
+   "author_or_institution": "Musée de l'Armée (Париж)",
+   "title": "Fiche objet (enseignants), département Louis XIV à Napoléon: chapeau (inv. 2809 PO) et habit (inv. 4893 DEP) de Napoléon Ier",
+   "read_url": "https://www.musee-armee.fr/fileadmin/user_upload/Ressources_pedagogiques/2026/FicheObjet_Chapeau_Habit_veste.pdf"
+  },
+  "md-1846-3": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "А. И. Михайловский-Данилевский",
+   "title": "Император Александр I и его сподвижники в 1812, 1813, 1814, 1815 годах: Военная галерея Зимнего дворца. Т. 3. СПб., 1846",
+   "read_url": "https://archive.org/details/mihajlovskijdanilevskijaiimperatorale43"
+  },
+  "md-1845-1": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "А. И. Михайловский-Данилевский",
+   "title": "Император Александр I и его сподвижники в 1812, 1813, 1814, 1815 годах: Военная галерея Зимнего дворца. Т. 1. СПб., 1845",
+   "read_url": "https://archive.org/details/mihajlovskijdanilevskijaiimperatorale54"
+  },
+  "kutuzov-1942": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "М. А. Булатов, Н. М. Коробков (сост.)",
+   "title": "Кутузов в 1812 году по воспоминаниям современников. М., 1942",
+   "read_url": "https://archive.org/details/kutuzovv1812godu34"
+  },
+  "bogdanovich-1859-2": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "М. И. Богданович",
+   "title": "История Отечественной войны 1812 года, по достоверным источникам. Т. 2. СПб., 1859",
+   "read_url": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo72"
+  },
+  "annual-register-1812": {
+   "source_type": "archival_doc",
+   "author_or_institution": "The Annual Register",
+   "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1812. London, 1813",
+   "read_url": "https://archive.org/details/s25id13211900"
+  },
+  "fn-chrono-1812": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon; сост. Irène Delage",
+   "title": "Chronologie de la Correspondance générale de Napoléon Bonaparte, tome 12 : La campagne de Russie. 1812 (napoleon.org, septembre 2012; по изд.: Correspondance générale, t. 12, Paris, Fayard, 2012)",
+   "read_url": "https://www.napoleon.org/histoire-des-2-empires/chronologies/chronologie-de-la-correspondance-generale-de-napoleon-bonaparte-tome-12-la-campagne-de-russie-1812"
+  }
+ },
+ "figures": [
+  {
+   "person_id": "napoleon",
+   "drawing": {
+    "basis": "reconstruction",
+    "body": "surtout",
+    "headgear": "bicorne",
+    "coat": "#2f5d3a",
+    "facing": "#b3261e",
+    "collar": "#b3261e",
+    "trousers": "#f2f0ea",
+    "metal": "gold",
+    "headgearColour": "unknown",
+    "epaulettes": true,
+    "epaulettesColour": "#c9a227",
+    "weapon": "none"
+   },
+   "over": {
+    "kind": "redingote",
+    "colour": "#8b8e90"
+   },
+   "stars": 1,
+   "hair": {
+    "colour": "#5a4632",
+    "style": "thin"
+   },
+   "build": {
+    "heightCm": 169,
+    "girth": "stout"
+   },
+   "horse": {
+    "coat": "серая (в конюшенной описи — «gris» всех оттенков)",
+    "colour": "#a9aaa6"
+   },
+   "parts": [
+    {
+     "part": "coat",
+     "evidence": "documented",
+     "text": "В будни — мундир конных егерей гвардии: зелёный, на алой подкладке, воротник, отвороты фалд и выпушки «того же цвета»; счета портного называют «habits verts de chasseur à cheval».",
+     "sources": [
+      {
+       "edition": "maze-sencier-1893",
+       "page": "21",
+       "flag": "V",
+       "quote": "il portait le costume des chasseurs à cheval de la garde, habit vert doublé de drap écarlate, avec collet, retroussis et passe-poils de même couleur"
+      },
+      {
+       "edition": "maze-sencier-1893",
+       "page": "24",
+       "flag": "V",
+       "quote": "Neuf habits verts, de chasseur à cheval"
+      },
+      {
+       "edition": "constant-1830-2",
+       "page": "68",
+       "flag": "V",
+       "quote": "soit un habit de chasseur, soit un habit de grenadier, mais plus souvent le premier"
+      }
+     ]
+    },
+    {
+     "part": "waistcoat",
+     "evidence": "documented",
+     "text": "Жилет и короткие штаны — всегда из белого казимира; панталон при Империи камердинер на нём не видел.",
+     "sources": [
+      {
+       "edition": "constant-1830-2",
+       "page": "92",
+       "flag": "V",
+       "quote": "Les vestes et les culottes de l'empereur étaient toujours de casimir blanc"
+      },
+      {
+       "edition": "constant-1830-2",
+       "page": "93",
+       "flag": "V",
+       "quote": "Jamais sous l'empire je ne lui ai vu porter de pantalons"
+      },
+      {
+       "edition": "maze-sencier-1893",
+       "page": "23",
+       "flag": "V",
+       "quote": "Soixante-six vestes et soixante-six culottes de casimir blanc"
+      }
+     ]
+    },
+    {
+     "part": "headgear",
+     "evidence": "documented",
+     "text": "Шляпа из тонкого лёгкого кастора, без кистей, шнуров и перьев: только узкая шёлковая петлица, которая держит маленькую трёхцветную кокарду. В Музее армии хранится шляпа, которую он носил в Русском походе (инв. 2809 PO): фетр и шёлк, чёрная шёлковая петлица, кокарда — от середины белый, синий, красный.",
+     "sources": [
+      {
+       "edition": "constant-1830-2",
+       "page": "96",
+       "flag": "V",
+       "quote": "Il n'y portait ni glands, ni torsades, ni plumes, mais simplement une ganse étroite de soie plate qui soutenait une petite cocarde tricolore"
+      },
+      {
+       "edition": "musee-armee-chapeau",
+       "page": "inv. 2809 PO",
+       "flag": "S",
+       "quote": "Chapeau porté par Napoléon Ier pendant la Campagne de Russie",
+       "note": "карточка прочитана в пересказе страницы; цвет самой шляпы в прочитанном не назван"
+      }
+     ]
+    },
+    {
+     "part": "overcoat",
+     "evidence": "reconstruction",
+     "text": "Серый редингот из лувьеского сукна он надевал в холод и дождь поверх мундира с эполетами. В Москве 4 (16) сентября редингот на нём обгорел. Что он был в нём утром 26 августа (7 сентября), источники пакета не говорят: допущение — утро было холодным, а император в лихорадке.",
+     "sources": [
+      {
+       "edition": "maze-sencier-1893",
+       "page": "23",
+       "flag": "V",
+       "quote": "L'Empereur ne la mettait que par les temps froids ou pluvieux. Les entournures en étaient fort larges parce qu'il gardait toujours ses épaulettes"
+      },
+      {
+       "edition": "constant-1830-5",
+       "page": "90",
+       "flag": "V",
+       "quote": "L'empereur eut sa redingote grise brûlée en plusieurs endroits, de même que ses cheveux"
+      },
+      {
+       "edition": "constant-1830-2",
+       "page": "90",
+       "flag": "V",
+       "quote": "la redingote grise si fameuse, étaient des plus beaux draps de Louviers"
+      },
+      {
+       "edition": "segur-1826-1",
+       "page": "378",
+       "flag": "V",
+       "quote": "le refroidissement de l'atmosphère l'a saisi ; une fièvre d'irritation, une toux sèche"
+      }
+     ]
+    },
+    {
+     "part": "orders",
+     "evidence": "mentioned",
+     "text": "На мундире — одна звезда и два креста: Почётного легиона и Железной короны; красная лента — под мундиром, по жилету.",
+     "sources": [
+      {
+       "edition": "constant-1830-2",
+       "page": "95",
+       "flag": "V",
+       "quote": "Il ne portait à ses habits qu'un crachat et deux croix, celle de la Légion-d'Honneur et celle de la Couronne-de-Fer"
+      }
+     ]
+    },
+    {
+     "part": "hair",
+     "evidence": "mentioned",
+     "text": "Волосы каштановые, тонкие и мягкие, редкие, особенно на висках; лоб высокий и открытый; глаза голубые.",
+     "sources": [
+      {
+       "edition": "constant-1830-2",
+       "page": "52",
+       "flag": "V",
+       "quote": "il avait peu de cheveux, surtout sur les tempes ; mais ils étaient très-fins et très-doux. Il les avait châtains, et les yeux d'un beau bleu"
+      }
+     ]
+    },
+    {
+     "part": "build",
+     "evidence": "mentioned",
+     "text": "Рост — пять футов два дюйма три линии (французских; около 1,69 м); шея коротковата, грудь широкая; при Империи сильно располнел.",
+     "sources": [
+      {
+       "edition": "constant-1830-2",
+       "page": "53",
+       "flag": "V",
+       "quote": "Sa taille était de cinq pieds deux pouces trois lignes ; il avait le cou un peu court, les épaules effacées, la poitrine large… Plus tard il engraissa beaucoup"
+      }
+     ]
+    },
+    {
+     "part": "horse",
+     "evidence": "documented",
+     "text": "Верховых коней для императора выбирали среди серых — всех оттенков; белых в описи конюшен нет. Несколько серых коней (Жаспе, Эпименид, Букар, Гектор) пали на обратном пути из Москвы. Какой конь был под ним у Шевардина, опись не говорит; чепрак не описан.",
+     "sources": [
+      {
+       "edition": "maze-sencier-1893",
+       "page": "92",
+       "flag": "V",
+       "quote": "L'Empereur montait des chevaux gris, de toutes nuances… c'est parmi les chevaux gris qu'étaient choisis ceux que Napoléon devait monter",
+       "note": "по реестру Arch. nat. O² 79"
+      },
+      {
+       "edition": "maze-sencier-1893",
+       "page": "93–94",
+       "flag": "V",
+       "quote": "l'Hector, gris blanc, mort au retour de Moscou, le 6 décembre 1812"
+      }
+     ]
+    }
+   ],
+   "postures": [
+    {
+     "battle": "borodino",
+     "frm": "05:30",
+     "to": "17:00",
+     "pose": "standing",
+     "evidence": "mentioned",
+     "text": "В половине шестого утра приехал к редуту, взятому 5 сентября, и ждал рассвета; весь день оставался «на том же месте», больной; в седло сел с трудом лишь к концу дня.",
+     "sources": [
+      {
+       "edition": "segur-1826-1",
+       "page": "380",
+       "flag": "V",
+       "quote": "Il était cinq heures et demie du matin quand Napoléon arriva près de la redoute conquise le 5 septembre. Là il attendit les premières lueurs du jour"
+      },
+      {
+       "edition": "segur-1826-1",
+       "page": "392",
+       "flag": "V",
+       "quote": "il l'a, dit-il, trouvé à la même place, l'air souffrant et abattu"
+      },
+      {
+       "edition": "segur-1826-1",
+       "page": "401",
+       "flag": "V",
+       "quote": "Il monta à cheval avec effort, et se dirigea lentement sur les hauteurs de Semenowska"
+      }
+     ]
+    },
+    {
+     "battle": "borodino",
+     "frm": "17:00",
+     "to": "20:00",
+     "pose": "mounted",
+     "evidence": "mentioned",
+     "text": "К концу дня с трудом сел на коня и медленно поехал к высотам у Семёновского.",
+     "sources": [
+      {
+       "edition": "segur-1826-1",
+       "page": "401",
+       "flag": "V",
+       "quote": "Il monta à cheval avec effort, et se dirigea lentement sur les hauteurs de Semenowska"
+      }
+     ]
+    }
+   ],
+   "suite": [
+    {
+     "battle": "borodino",
+     "frm": "05:30",
+     "to": "11:00",
+     "name": "офицеры при императоре",
+     "count": 3,
+     "evidence": "mentioned",
+     "text": "На рассвете он показал солнце «своим офицерам»; кто именно стоял рядом, Сегюр не называет.",
+     "sources": [
+      {
+       "edition": "segur-1826-1",
+       "page": "380",
+       "flag": "V",
+       "quote": "L'empereur, le montrant à ses officiers, s'écria : « Voilà le soleil d'Austerlitz. »"
+      }
+     ]
+    },
+    {
+     "battle": "borodino",
+     "frm": "11:00",
+     "to": "17:00",
+     "name": "Л.-А. Бертье",
+     "evidence": "mentioned",
+     "text": "Начальник главного штаба; в разгар боя побуждал Дарю просить императора двинуть гвардию.",
+     "sources": [
+      {
+       "edition": "segur-1826-1",
+       "page": "393",
+       "flag": "V",
+       "quote": "Daru, poussé par Dumas et sur-tout par Berthier, dit à voix basse à l'empereur"
+      }
+     ]
+    },
+    {
+     "battle": "borodino",
+     "frm": "11:00",
+     "to": "17:00",
+     "name": "П. Дарю",
+     "evidence": "mentioned",
+     "text": "Министр — государственный секретарь; вполголоса сказал императору, что настал миг двинуть гвардию.",
+     "sources": [
+      {
+       "edition": "segur-1826-1",
+       "page": "393",
+       "flag": "V",
+       "quote": "Daru… dit à voix basse à l'empereur que, de toutes parts, on s'écriait « que l'instant de faire donner la garde était venu. »"
+      }
+     ]
+    },
+    {
+     "battle": "borodino",
+     "frm": "11:00",
+     "to": "17:00",
+     "name": "М. Дюма",
+     "evidence": "mentioned",
+     "text": "Генерал-интендант армии; вместе с Бертье побуждал Дарю говорить с императором.",
+     "sources": [
+      {
+       "edition": "segur-1826-1",
+       "page": "393",
+       "flag": "V",
+       "quote": "Daru, poussé par Dumas et sur-tout par Berthier"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "person_id": "kutuzov",
+   "drawing": {
+    "basis": "reconstruction",
+    "body": "surtout",
+    "headgear": "forage-cap",
+    "coat": "unknown",
+    "facing": "unknown",
+    "trousers": "unknown",
+    "metal": "gold",
+    "headgearColour": "#f2f0ea",
+    "epaulettes": false,
+    "weapon": "none"
+   },
+   "sash": {
+    "colour": "unknown",
+    "worn": "shoulder"
+   },
+   "carried": "nagaika",
+   "hair": {
+    "colour": "unknown",
+    "style": "short"
+   },
+   "build": {
+    "girth": "stout"
+   },
+   "horse": {
+    "coat": "белая",
+    "colour": "#e9e7e0",
+    "bridle": "snaffle"
+   },
+   "parts": [
+    {
+     "part": "coat",
+     "evidence": "documented",
+     "text": "Сюртук без эполет: так его видели К. Ф. Толь при приезде к армии 17 (29) августа и артиллерист Н. Е. Митаревский 24 августа (5 сентября) у Бородина; «обыкновенно был он в сюртуке» (Михайловский-Данилевский). Цвет сюртука очевидцы не называют.",
+     "sources": [
+      {
+       "edition": "kutuzov-1942",
+       "page": "20",
+       "flag": "S",
+       "quote": "в сюртуке без эполет, в белой фуражке без козырька, в шарфе через плечо и с нагайкой в руке",
+       "note": "по: Из записок К. Ф. Толя // Русский инвалид. 1899. № 162"
+      },
+      {
+       "edition": "kutuzov-1942",
+       "page": "25",
+       "flag": "S",
+       "quote": "Сидел он склонивши голову, в сюртуке без эполет, в фуражке, с казачьей нагайкой через плечо",
+       "note": "по: Н. Е. Митаревский. Воспоминания о войне 1812 года. М., 1871"
+      },
+      {
+       "edition": "md-1846-3",
+       "page": "45",
+       "flag": "V",
+       "quote": "Обыкновенно был он в сюртуке, нося через плечо нагайку и портупею"
+      }
+     ]
+    },
+    {
+     "part": "headgear",
+     "evidence": "mentioned",
+     "text": "Белая фуражка без козырька (Толь); Митаревский говорит просто «в фуражке».",
+     "sources": [
+      {
+       "edition": "kutuzov-1942",
+       "page": "20",
+       "flag": "S",
+       "quote": "в белой фуражке без козырька",
+       "note": "по: Из записок К. Ф. Толя // Русский инвалид. 1899. № 162"
+      },
+      {
+       "edition": "kutuzov-1942",
+       "page": "25",
+       "flag": "S",
+       "quote": "в фуражке",
+       "note": "по: Н. Е. Митаревский, 1871"
+      }
+     ]
+    },
+    {
+     "part": "sash",
+     "evidence": "mentioned",
+     "text": "Шарф через плечо (Толь); цвет не назван.",
+     "sources": [
+      {
+       "edition": "kutuzov-1942",
+       "page": "20",
+       "flag": "S",
+       "quote": "в шарфе через плечо",
+       "note": "по: Из записок К. Ф. Толя // Русский инвалид. 1899. № 162"
+      }
+     ]
+    },
+    {
+     "part": "other",
+     "evidence": "documented",
+     "text": "Казачья нагайка — в руке или через плечо: три свидетеля.",
+     "sources": [
+      {
+       "edition": "md-1846-3",
+       "page": "45",
+       "flag": "V",
+       "quote": "нося через плечо нагайку и портупею"
+      },
+      {
+       "edition": "kutuzov-1942",
+       "page": "25",
+       "flag": "S",
+       "quote": "с казачьей нагайкой через плечо",
+       "note": "по: Н. Е. Митаревский, 1871"
+      },
+      {
+       "edition": "kutuzov-1942",
+       "page": "20",
+       "flag": "S",
+       "quote": "с нагайкой в руке",
+       "note": "по: Из записок К. Ф. Толя"
+      }
+     ]
+    },
+    {
+     "part": "horse",
+     "evidence": "mentioned",
+     "text": "17 (29) августа объезжал войска на белой лошади, взнузданной одним трензелем (Толь). Митаревский же замечает, что офицеры его роты никогда не видали фельдмаршала верхом.",
+     "sources": [
+      {
+       "edition": "kutuzov-1942",
+       "page": "20",
+       "flag": "S",
+       "quote": "Кутузов был на белой лошади, взнузданной одним трензелем",
+       "note": "по: Из записок К. Ф. Толя // Русский инвалид. 1899. № 162"
+      },
+      {
+       "edition": "kutuzov-1942",
+       "page": "95",
+       "flag": "S",
+       "quote": "никогда не видали его верхом на лошади",
+       "note": "по: Н. Е. Митаревский, 1871, с. 157"
+      }
+     ]
+    }
+   ],
+   "postures": [
+    {
+     "battle": "borodino",
+     "frm": "04:30",
+     "to": "07:00",
+     "pose": "mounted",
+     "evidence": "mentioned",
+     "text": "Перед зарёй 26 августа сел верхом и поехал на батарею за деревней Горками; остановясь на возвышении, обозревал поле.",
+     "sources": [
+      {
+       "edition": "md-1846-3",
+       "page": "39",
+       "flag": "V",
+       "quote": "Кутузов, не предупредив никого в своей главной квартире, сел верхом на лошадь и поехал на батарею, за деревнею Горками. Остановясь на возвышении, он обозревал… бранное поле"
+      }
+     ]
+    },
+    {
+     "battle": "borodino",
+     "frm": "07:00",
+     "to": "20:00",
+     "pose": "seated",
+     "evidence": "reconstruction",
+     "text": "Как он провёл остальные часы у Горок, источники пакета не говорят. Допущение — сидит на складном стуле, склонив голову: так его видели за два дня до того, 24 августа, между 7-й и 24-й дивизиями (Митаревский).",
+     "sources": [
+      {
+       "edition": "kutuzov-1942",
+       "page": "25",
+       "flag": "S",
+       "quote": "расположился на складных креслах… Сидел он склонивши голову",
+       "note": "по: Н. Е. Митаревский, 1871; запись о 24 августа"
+      }
+     ]
+    }
+   ],
+   "suite": [
+    {
+     "battle": "borodino",
+     "frm": "04:30",
+     "to": "20:00",
+     "name": "адъютанты и офицеры штаба",
+     "count": 4,
+     "evidence": "mentioned",
+     "text": "Вскоре вокруг него собрались адъютанты, офицеры штаба и несколько генералов, начальствовавших войсками близ Горок; поимённо источник их не называет.",
+     "sources": [
+      {
+       "edition": "md-1846-3",
+       "page": "39",
+       "flag": "V",
+       "quote": "Вскоре собрались вокруг него адъютанты, офицеры его штаба и несколько генералов, начальствовавших войсками, стоявшими близ Горок"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "person_id": "alexander-i",
+   "drawing": {
+    "basis": "reconstruction",
+    "body": "coatee",
+    "headgear": "none",
+    "coat": "unknown",
+    "facing": "unknown",
+    "trousers": "unknown",
+    "metal": "gold",
+    "weapon": "none"
+   },
+   "build": {
+    "girth": "average",
+    "tall": true
+   },
+   "parts": [
+    {
+     "part": "build",
+     "evidence": "mentioned",
+     "text": "Высокого роста, прекрасен в юности, величествен в летах мужества. Во что он был одет в 1812 году, прочитанные источники не говорят: фигура не раскрашена.",
+     "sources": [
+      {
+       "edition": "md-1845-1",
+       "page": "23",
+       "flag": "V",
+       "quote": "Император Александр был высокого роста, прекрасен в юности, величествен в летах мужества"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "persons": [
+  {
+   "id": "francis-i",
+   "name_ru": "Франц I",
+   "short_ru": "Франц I",
+   "name_orig": "Franz I.",
+   "side": "coalition",
+   "rank_ru": "император австрийский",
+   "realm": {
+    "title": "император австрийский",
+    "realm": "Австрийская империя",
+    "seat": {
+     "place_ru": "Вена",
+     "lat": 48.2082,
+     "lng": 16.3738
+    }
+   },
+   "role_ru": "Император Австрии, союзник Наполеона по договору 14 марта 1812 г. В мае приехал к нему в Дрезден, где Наполеон принимал императора и императрицу австрийских, короля прусского и государей Рейнского союза.",
+   "role_sources": [
+    {
+     "edition": "annual-register-1812",
+     "page": "232",
+     "flag": "V",
+     "quote": "At Dresden, Napoleon had an interview with the emperor and empress of Austria, the king of Prussia"
+    },
+    {
+     "edition": "annual-register-1812",
+     "page": "326*",
+     "flag": "V",
+     "quote": "Treaty of Alliance of the 14th of March, between their Majesties the Emperor and King, and the Emperor of Austria"
+    }
+   ],
+   "stops": [
+    {
+     "from_ns": "1812-05-18",
+     "place_ru": "Дрезден",
+     "lat": 51.0504,
+     "lng": 13.7373,
+     "what_ru": "приезжает к Наполеону в Дрезден (съезд союзников 16–29 мая)",
+     "sources": [
+      {
+       "edition": "fn-chrono-1812",
+       "page": "18 mai",
+       "flag": "S",
+       "quote": "L'Empereur d'Autriche François Ier rejoint Napoléon à Dresde"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frederick-william-iii",
+   "name_ru": "Фридрих Вильгельм III",
+   "short_ru": "Фридрих Вильгельм III",
+   "name_orig": "Friedrich Wilhelm III.",
+   "side": "coalition",
+   "rank_ru": "король прусский",
+   "realm": {
+    "title": "король прусский",
+    "realm": "Королевство Пруссия",
+    "seat": {
+     "place_ru": "Берлин",
+     "lat": 52.52,
+     "lng": 13.405
+    }
+   },
+   "role_ru": "Король Пруссии. Союзный договор с Наполеоном подписан 24 февраля 1812 г. и ратифицирован в Берлине 5 марта. В мае был у Наполеона в Дрездене.",
+   "role_sources": [
+    {
+     "edition": "annual-register-1812",
+     "page": "*325",
+     "flag": "V",
+     "quote": "Treaty of Alliance concluded the 24th February, between his Majesty the King of Prussia and his Majesty the Emperor of the French… and ratified at Berlin the 5th of March, 1812"
+    },
+    {
+     "edition": "annual-register-1812",
+     "page": "232",
+     "flag": "V",
+     "quote": "At Dresden, Napoleon had an interview with the emperor and empress of Austria, the king of Prussia"
+    }
+   ],
+   "stops": []
+  },
+  {
+   "id": "charles-xiii",
+   "name_ru": "Карл XIII",
+   "short_ru": "Карл XIII",
+   "name_orig": "Karl XIII",
+   "side": "civil",
+   "rank_ru": "король шведский",
+   "realm": {
+    "title": "король шведский",
+    "realm": "Королевство Швеция",
+    "seat": {
+     "place_ru": "Стокгольм",
+     "lat": 59.3293,
+     "lng": 18.0686
+    }
+   },
+   "role_ru": "Король Швеции. Узнав от наследного принца о желании Александра I лично с ним познакомиться, тотчас согласился на свидание, которое состоялось в Або в августе 1812 г.",
+   "role_sources": [
+    {
+     "edition": "bogdanovich-1859-2",
+     "page": "27",
+     "flag": "V",
+     "quote": "Король шведский, получив о том сведение от самого принца, тотчас согласился на предложение нашего Государя"
+    }
+   ],
+   "stops": []
+  },
+  {
+   "id": "karl-johan",
+   "name_ru": "Карл Юхан (Жан-Батист Бернадот)",
+   "short_ru": "Карл Юхан",
+   "name_orig": "Karl Johan (Jean-Baptiste Bernadotte)",
+   "side": "civil",
+   "rank_ru": "наследный принц шведский",
+   "realm": {
+    "title": "наследный принц шведский",
+    "realm": "Королевство Швеция",
+    "seat": {
+     "place_ru": "Стокгольм",
+     "lat": 59.3293,
+     "lng": 18.0686
+    }
+   },
+   "role_ru": "Наследный принц Швеции, в прошлом маршал Франции. 15 (27) августа 1812 г. прибыл на фрегате в Або на свидание с Александром I; 18 (30) августа там подписана конвенция о русском вспомогательном корпусе для Швеции.",
+   "role_sources": [
+    {
+     "edition": "bogdanovich-1859-2",
+     "page": "28",
+     "flag": "V",
+     "quote": "15-го (27-го) августа, прибыл туда на фрегате… наследный принц шведский"
+    }
+   ],
+   "stops": [
+    {
+     "from_ns": "1812-08-27",
+     "to_ns": "1812-08-30",
+     "place_ru": "Або",
+     "lat": 60.4518,
+     "lng": 22.2666,
+     "what_ru": "свидание с Александром I; 18 (30) августа подписана конвенция",
+     "sources": [
+      {
+       "edition": "bogdanovich-1859-2",
+       "page": "28",
+       "flag": "V",
+       "quote": "15-го (27-го) августа, прибыл туда на фрегате… наследный принц шведский… 18-го (30-го) августа, уполномоченные обеих Держав… подписали конвенцию"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mahmud-ii",
+   "name_ru": "Махмуд II",
+   "short_ru": "Махмуд II",
+   "name_orig": "Mahmud II",
+   "side": "civil",
+   "rank_ru": "султан Османской империи",
+   "realm": {
+    "title": "султан",
+    "realm": "Османская империя",
+    "seat": {
+     "place_ru": "Константинополь",
+     "lat": 41.0082,
+     "lng": 28.9784
+    }
+   },
+   "role_ru": "Султан. Мир с Россией подписан в Бухаресте 16 (28) мая 1812 г.; султан сперва отказывал в ратификации и дал её 14 июля (н. ст.).",
+   "role_sources": [
+    {
+     "edition": "annual-register-1812",
+     "page": "245",
+     "flag": "V",
+     "quote": "Some difficulties however occurred in procuring the sultan's ratification of the treaty… At length, however, on the 14th of July, the representations and persuasions of the English and Austrian ministers prevailed"
+    },
+    {
+     "edition": "fn-chrono-1812",
+     "page": "28 mai",
+     "flag": "S",
+     "quote": "Paix signée à Bucarest entre la Russie et la Sublime Porte"
+    }
+   ],
+   "stops": [
+    {
+     "from_ns": "1812-07-14",
+     "place_ru": "Константинополь",
+     "lat": 41.0082,
+     "lng": 28.9784,
+     "what_ru": "ратифицирует Бухарестский мир с Россией",
+     "sources": [
+      {
+       "edition": "annual-register-1812",
+       "page": "245",
+       "flag": "V",
+       "quote": "although the French ambassador Andreossi had not yet arrived at Constantinople… At length, however, on the 14th of July… the Porte"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prince-regent",
+   "name_ru": "Георг, принц-регент",
+   "short_ru": "принц-регент Георг",
+   "name_orig": "George, Prince Regent",
+   "side": "civil",
+   "rank_ru": "принц-регент Соединённого королевства",
+   "realm": {
+    "title": "принц-регент",
+    "realm": "Соединённое королевство Великобритании и Ирландии",
+    "seat": {
+     "place_ru": "Лондон",
+     "lat": 51.5074,
+     "lng": -0.1278
+    }
+   },
+   "role_ru": "Принц-регент Соединённого королевства. 4 августа 1812 г. подписал ратификацию мирного договора со Швецией.",
+   "role_sources": [
+    {
+     "edition": "annual-register-1812",
+     "page": "*325",
+     "flag": "V",
+     "quote": "the ratifications, signed by the prince regent on the 4th of August, and by his Swedish majesty on the 17th of August"
+    }
+   ],
+   "stops": []
+  },
+  {
+   "id": "madison",
+   "name_ru": "Джеймс Мэдисон",
+   "short_ru": "Дж. Мэдисон",
+   "name_orig": "James Madison",
+   "side": "civil",
+   "rank_ru": "президент Соединённых Штатов",
+   "realm": {
+    "title": "президент",
+    "realm": "Соединённые Штаты Америки",
+    "seat": {
+     "place_ru": "Вашингтон",
+     "lat": 38.8951,
+     "lng": -77.0364
+    }
+   },
+   "role_ru": "Президент Соединённых Штатов. 1 июня 1812 г. направил обеим палатам Конгресса послание с перечнем враждебных действий Великобритании; 18 июня Конгресс проголосовал за войну с ней.",
+   "role_sources": [
+    {
+     "edition": "annual-register-1812",
+     "page": "152",
+     "flag": "V",
+     "quote": "On the 1st of June Mr. Madison sent a message to the two houses of Congress"
+    },
+    {
+     "edition": "fn-chrono-1812",
+     "page": "18 juin",
+     "flag": "S",
+     "quote": "Le Congrès des États-Unis vote l'entrée en guerre contre l'Angleterre"
+    }
+   ],
+   "stops": [
+    {
+     "from_ns": "1812-06-01",
+     "place_ru": "Вашингтон",
+     "lat": 38.8951,
+     "lng": -77.0364,
+     "what_ru": "послание Конгрессу о враждебных действиях Великобритании",
+     "sources": [
+      {
+       "edition": "annual-register-1812",
+       "page": "152",
+       "flag": "V",
+       "quote": "On the 1st of June Mr. Madison sent a message to the two houses of Congress"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "realms": [
+  {
+   "person_id": "napoleon",
+   "title": "император французов",
+   "realm": "Французская империя",
+   "seat": {
+    "place_ru": "Париж",
+    "lat": 48.8566,
+    "lng": 2.3522
+   },
+   "sources": [
+    {
+     "edition": "maze-sencier-1893",
+     "page": "21",
+     "flag": "V",
+     "quote": "Napoléon était le plus souvent en tenue militaire"
+    }
+   ]
+  },
+  {
+   "person_id": "alexander-i",
+   "title": "император всероссийский",
+   "realm": "Российская империя",
+   "seat": {
+    "place_ru": "Санкт-Петербург",
+    "lat": 59.9386,
+    "lng": 30.3141
+   },
+   "sources": [
+    {
+     "edition": "md-1845-1",
+     "page": "23",
+     "flag": "V",
+     "quote": "Император Александр был высокого роста"
+    }
+   ]
+  }
+ ],
+ "extra_stops": [
+  {
+   "person_id": "alexander-i",
+   "stops": [
+    {
+     "from_ns": "1812-08-24",
+     "to_ns": "1812-08-30",
+     "place_ru": "Або",
+     "lat": 60.4518,
+     "lng": 22.2666,
+     "what_ru": "свидание с наследным принцем шведским; 18 (30) августа — конвенция",
+     "sources": [
+      {
+       "edition": "bogdanovich-1859-2",
+       "page": "27",
+       "flag": "V",
+       "quote": "Государь, прибыв в сей город 12-го (24-го) августа"
+      },
+      {
+       "edition": "annual-register-1812",
+       "page": "256",
+       "flag": "V",
+       "quote": "on the 27th of August had an interview with the crown prince of Sweden at Abo"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "not_found": [
+  "Наполеон: цвет шляпы (в прочитанной карточке музея не назван), чепрак и имя коня у Шевардина; был ли он в рединготе утром 26 августа (7 сентября).",
+  "Кутузов: цвет сюртука, фуражки (кроме «белой» у Толя) и шарфа; где и как он был у Горок после начала боя; имена бывших при нём.",
+  "Александр I: одежда в 1812 г.; Багратион, Барклай-де-Толли, Мюрат, Ней, Даву, Богарне, Понятовский, Раевский, Ермолов, Платов, Милорадович — описаний облика с изданием и страницей в доступных отсюда собраниях не прочитано (фигуры нейтральные).",
+  "Государи: где были 7 сентября 1812 г. Франц I, Фридрих Вильгельм III, Карл XIII, принц-регент и Мэдисон — записей нет; медальон стоит у столицы с пометкой.",
+  "Записки Толя и Митаревского прочитаны по сборнику 1942 г.; первые издания (Русский инвалид, 1899, № 162; М., 1871) не найдены."
+ ],
+ "discrepancies": [
+  "Наполеон, воротник егерского мундира: у Маз-Сансье (с. 21) «collet, retroussis et passe-poils de même couleur» читается как алый, по подкладке; сохранившийся мундир (Музей армии, инв. 4893 DEP) в прочитанном описан только как «изначально зелёный». Рисуем алый воротник по тексту; нужна сверка с карточкой музея.",
+  "Кутузов верхом: Толь видит его 17 (29) августа на белой лошади, Михайловский-Данилевский — верхом перед зарёй 26 августа; Митаревский: «никогда не видали его верхом».",
+  "Рост Наполеона: 5 футов 2 дюйма 3 линии у Констана — французские меры (≈ 1,69 м), не английские."
+ ]
+}

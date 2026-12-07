@@ -2647,6 +2647,23 @@
     "to": "1812-07-19"
    },
    {
+    "from": "1812-08-24",
+    "place": {
+     "name": "Або",
+     "coord": {
+      "lat": 60.4518,
+      "lng": 22.2666
+     }
+    },
+    "what": "свидание с наследным принцем шведским; 18 (30) августа — конвенция",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-3cb636",
+     "citationDetail": "с. 27: «Государь, прибыв в сей город 12-го (24-го) августа»; также: The Annual Register, с. 256",
+     "certainty": "V"
+    },
+    "to": "1812-08-30"
+   },
+   {
     "from": "1812-12-23",
     "place": {
      "name": "Вильна",
@@ -2700,6 +2717,226 @@
     "sourceId": "fondation-napol-on-8e3e8d",
     "citationDetail": "«le général Miloradovich arrivait avec des renforts»; «réussit à obtenir une trêve d'une journée afin d'évacuer l'armée»",
     "certainty": "S"
+   }
+  ]
+ },
+ {
+  "id": "francis-i",
+  "name": "Франц I",
+  "short": "Франц I",
+  "side": "coalition",
+  "nameOriginal": "Franz I.",
+  "rank": "император австрийский",
+  "role": "Император Австрии, союзник Наполеона по договору 14 марта 1812 г. В мае приехал к нему в Дрезден, где Наполеон принимал императора и императрицу австрийских, короля прусского и государей Рейнского союза.",
+  "roleProvenance": {
+   "sourceId": "the-annual-register-4c4ab7",
+   "citationDetail": "с. 232: «At Dresden, Napoleon had an interview with the emperor and empress of Austria, the king of Prussia»; также: The Annual Register, с. 326*",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "the-annual-register-4c4ab7",
+    "citationDetail": "с. 232: «At Dresden, Napoleon had an interview with the emperor and empress of Austria, the king of Prussia»; также: The Annual Register, с. 326*",
+    "certainty": "V"
+   }
+  ],
+  "stops": [
+   {
+    "from": "1812-05-18",
+    "place": {
+     "name": "Дрезден",
+     "coord": {
+      "lat": 51.0504,
+      "lng": 13.7373
+     }
+    },
+    "what": "приезжает к Наполеону в Дрезден (съезд союзников 16–29 мая)",
+    "provenance": {
+     "sourceId": "fondation-napol-on-sost-ir-n-07180b",
+     "citationDetail": "18 mai: «L'Empereur d'Autriche François Ier rejoint Napoléon à Dresde»",
+     "certainty": "S"
+    }
+   }
+  ]
+ },
+ {
+  "id": "frederick-william-iii",
+  "name": "Фридрих Вильгельм III",
+  "short": "Фридрих Вильгельм III",
+  "side": "coalition",
+  "nameOriginal": "Friedrich Wilhelm III.",
+  "rank": "король прусский",
+  "role": "Король Пруссии. Союзный договор с Наполеоном подписан 24 февраля 1812 г. и ратифицирован в Берлине 5 марта. В мае был у Наполеона в Дрездене.",
+  "roleProvenance": {
+   "sourceId": "the-annual-register-4c4ab7",
+   "citationDetail": "с. *325: «Treaty of Alliance concluded the 24th February, between his Majesty the King of Prussia and his Majesty the Emperor of the French… and ratified at Berlin the 5th of March, 1812»; также: The Annual Register, с. 232",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "the-annual-register-4c4ab7",
+    "citationDetail": "с. *325: «Treaty of Alliance concluded the 24th February, between his Majesty the King of Prussia and his Majesty the Emperor of the French… and ratified at Berlin the 5th of March, 1812»; также: The Annual Register, с. 232",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "charles-xiii",
+  "name": "Карл XIII",
+  "short": "Карл XIII",
+  "side": "civil",
+  "nameOriginal": "Karl XIII",
+  "rank": "король шведский",
+  "role": "Король Швеции. Узнав от наследного принца о желании Александра I лично с ним познакомиться, тотчас согласился на свидание, которое состоялось в Або в августе 1812 г.",
+  "roleProvenance": {
+   "sourceId": "m-i-bogdanovich-3cb636",
+   "citationDetail": "с. 27: «Король шведский, получив о том сведение от самого принца, тотчас согласился на предложение нашего Государя»",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "m-i-bogdanovich-3cb636",
+    "citationDetail": "с. 27: «Король шведский, получив о том сведение от самого принца, тотчас согласился на предложение нашего Государя»",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "karl-johan",
+  "name": "Карл Юхан (Жан-Батист Бернадот)",
+  "short": "Карл Юхан",
+  "side": "civil",
+  "nameOriginal": "Karl Johan (Jean-Baptiste Bernadotte)",
+  "rank": "наследный принц шведский",
+  "role": "Наследный принц Швеции, в прошлом маршал Франции. 15 (27) августа 1812 г. прибыл на фрегате в Або на свидание с Александром I; 18 (30) августа там подписана конвенция о русском вспомогательном корпусе для Швеции.",
+  "roleProvenance": {
+   "sourceId": "m-i-bogdanovich-3cb636",
+   "citationDetail": "с. 28: «15-го (27-го) августа, прибыл туда на фрегате… наследный принц шведский»",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "m-i-bogdanovich-3cb636",
+    "citationDetail": "с. 28: «15-го (27-го) августа, прибыл туда на фрегате… наследный принц шведский»",
+    "certainty": "V"
+   }
+  ],
+  "stops": [
+   {
+    "from": "1812-08-27",
+    "place": {
+     "name": "Або",
+     "coord": {
+      "lat": 60.4518,
+      "lng": 22.2666
+     }
+    },
+    "what": "свидание с Александром I; 18 (30) августа подписана конвенция",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-3cb636",
+     "citationDetail": "с. 28: «15-го (27-го) августа, прибыл туда на фрегате… наследный принц шведский… 18-го (30-го) августа, уполномоченные обеих Держав… подписали конвенцию»",
+     "certainty": "V"
+    },
+    "to": "1812-08-30"
+   }
+  ]
+ },
+ {
+  "id": "mahmud-ii",
+  "name": "Махмуд II",
+  "short": "Махмуд II",
+  "side": "civil",
+  "nameOriginal": "Mahmud II",
+  "rank": "султан Османской империи",
+  "role": "Султан. Мир с Россией подписан в Бухаресте 16 (28) мая 1812 г.; султан сперва отказывал в ратификации и дал её 14 июля (н. ст.).",
+  "roleProvenance": {
+   "sourceId": "the-annual-register-4c4ab7",
+   "citationDetail": "с. 245: «Some difficulties however occurred in procuring the sultan's ratification of the treaty… At length, however, on the 14th of July, the representations and persuasions of the English and Austrian ministers prevailed»; также: Fondation Napoléon; сост. Irène Delage, 28 mai",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "the-annual-register-4c4ab7",
+    "citationDetail": "с. 245: «Some difficulties however occurred in procuring the sultan's ratification of the treaty… At length, however, on the 14th of July, the representations and persuasions of the English and Austrian ministers prevailed»; также: Fondation Napoléon; сост. Irène Delage, 28 mai",
+    "certainty": "V"
+   }
+  ],
+  "stops": [
+   {
+    "from": "1812-07-14",
+    "place": {
+     "name": "Константинополь",
+     "coord": {
+      "lat": 41.0082,
+      "lng": 28.9784
+     }
+    },
+    "what": "ратифицирует Бухарестский мир с Россией",
+    "provenance": {
+     "sourceId": "the-annual-register-4c4ab7",
+     "citationDetail": "с. 245: «although the French ambassador Andreossi had not yet arrived at Constantinople… At length, however, on the 14th of July… the Porte»",
+     "certainty": "V"
+    }
+   }
+  ]
+ },
+ {
+  "id": "prince-regent",
+  "name": "Георг, принц-регент",
+  "short": "принц-регент Георг",
+  "side": "civil",
+  "nameOriginal": "George, Prince Regent",
+  "rank": "принц-регент Соединённого королевства",
+  "role": "Принц-регент Соединённого королевства. 4 августа 1812 г. подписал ратификацию мирного договора со Швецией.",
+  "roleProvenance": {
+   "sourceId": "the-annual-register-4c4ab7",
+   "citationDetail": "с. *325: «the ratifications, signed by the prince regent on the 4th of August, and by his Swedish majesty on the 17th of August»",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "the-annual-register-4c4ab7",
+    "citationDetail": "с. *325: «the ratifications, signed by the prince regent on the 4th of August, and by his Swedish majesty on the 17th of August»",
+    "certainty": "V"
+   }
+  ]
+ },
+ {
+  "id": "madison",
+  "name": "Джеймс Мэдисон",
+  "short": "Дж. Мэдисон",
+  "side": "civil",
+  "nameOriginal": "James Madison",
+  "rank": "президент Соединённых Штатов",
+  "role": "Президент Соединённых Штатов. 1 июня 1812 г. направил обеим палатам Конгресса послание с перечнем враждебных действий Великобритании; 18 июня Конгресс проголосовал за войну с ней.",
+  "roleProvenance": {
+   "sourceId": "the-annual-register-4c4ab7",
+   "citationDetail": "с. 152: «On the 1st of June Mr. Madison sent a message to the two houses of Congress»; также: Fondation Napoléon; сост. Irène Delage, 18 juin",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "the-annual-register-4c4ab7",
+    "citationDetail": "с. 152: «On the 1st of June Mr. Madison sent a message to the two houses of Congress»; также: Fondation Napoléon; сост. Irène Delage, 18 juin",
+    "certainty": "V"
+   }
+  ],
+  "stops": [
+   {
+    "from": "1812-06-01",
+    "place": {
+     "name": "Вашингтон",
+     "coord": {
+      "lat": 38.8951,
+      "lng": -77.0364
+     }
+    },
+    "what": "послание Конгрессу о враждебных действиях Великобритании",
+    "provenance": {
+     "sourceId": "the-annual-register-4c4ab7",
+     "citationDetail": "с. 152: «On the 1st of June Mr. Madison sent a message to the two houses of Congress»",
+     "certainty": "V"
+    }
    }
   ]
  }
