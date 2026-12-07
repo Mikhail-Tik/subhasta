@@ -144,7 +144,8 @@ function nameIs(given: string, own: string | undefined): boolean {
 /** The family name as a record writes it: the last word before any bracket or numeral («Н. А. Тучков 1-й» → «Тучков»). */
 const surname = (s: string): string => flat(s).replace(/\s*\(.*$/, '').split(/\s+/).filter((w) => /^\p{Lu}\p{Ll}/u.test(w)).pop() ?? '';
 export function fnv(s: string): number { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-const firstSentence = (s: string, max = 150): string => { const m = /^.*?[.!?…](?=\s|$)/.exec(s); const t = (m ? m[0] : s).trim(); return t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t; };
+/** The first sentence of a record's text: it ends after a whole word, a figure or a closing quote — not after an initial or «г.». */
+const firstSentence = (s: string, max = 150): string => { const m = /^.*?(?:(?:\p{Ll}{3}|[\d»)])\.|[!?…])(?=\s+[\p{Lu}«]|\s*$)/u.exec(s); const t = (m ? m[0] : s).trim(); return t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t; };
 
 const cache = new WeakMap<object, LinkGraph>();
 
