@@ -208,6 +208,30 @@ for x in R53.get('extra_stops', []):
     stops_of[x['person_id']] = sorted(stops_of.get(x['person_id'], []) + stops53(x['stops']), key=lambda q: q['from'])
 for rec in people:
     if stops_of.get(rec['id']): rec['stops'] = stops_of[rec['id']]
+# schema 2.4 (a proposal): the look of a person and the state he heads, from the same register
+def look53(f):
+    out = {'basis': 'reconstruction', 'drawing': f['drawing']}
+    for k in ('over', 'sash', 'stars', 'carried', 'hair', 'build', 'horse'):
+        if f.get(k) is not None: out[k] = f[k]
+    span = lambda q: {'battleId': q['battle'], 'from': q['frm'], 'to': q['to']}
+    if f.get('postures'): out['postures'] = [{**span(q), 'pose': q['pose'], 'text': cut(q['text'], 320), 'evidence': q['evidence'], 'provenance': cite53(q['sources'])} for q in f['postures']]
+    if f.get('suite'):
+        out['suite'] = []
+        for q in f['suite']:
+            c = {**span(q), 'name': q['name'], 'text': cut(q['text'], 320), 'evidence': q['evidence'], 'provenance': cite53(q['sources'])}
+            if q.get('person_id') in ids: c['personId'] = q['person_id']
+            if q.get('count'): c['count'] = q['count']
+            out['suite'].append(c)
+    out['parts'] = [{'part': q['part'], 'text': cut(q['text'], 600), 'evidence': q['evidence'], 'provenance': cite53(q['sources'])} for q in f['parts']]
+    out['provenance'] = [out['parts'][0]['provenance']]
+    return out
+by_id = {r['id']: r for r in people}
+for f in R53.get('figures', []):
+    if f['person_id'] in by_id: by_id[f['person_id']]['figure'] = look53(f)
+    else: log.append('v53 figure for an unknown person: %s' % f['person_id'])
+for x in R53.get('persons', []) + R53.get('realms', []):
+    r, pid = (x['realm'] if isinstance(x.get('realm'), dict) else x), x.get('id') or x.get('person_id')
+    if pid in by_id: by_id[pid]['realm'] = {'title': r['title'], 'realm': r['realm'], 'seat': place(r['seat']['place_ru'], r['seat']['lat'], r['seat']['lng']), 'provenance': cite53(x.get('sources') or x['role_sources'])}
 for pid in stops_of:
     if pid not in ids: log.append('a route for an unknown person: %s' % pid)
 

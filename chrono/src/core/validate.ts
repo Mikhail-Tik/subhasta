@@ -150,12 +150,39 @@ const quizType = z.enum(['geo-sniper', 'commander-choice', 'archive-detective', 
 /* 2.1 — the depth of the epoch */
 const arm = z.enum(['infantry', 'light-infantry', 'grenadiers', 'guard', 'cavalry', 'heavy-cavalry', 'light-cavalry', 'cossacks', 'artillery', 'horse-artillery', 'engineers', 'militia', 'staff']);
 const figure = z.strictObject({ date: isoDate.optional(), men: z.number().int().min(0).optional(), guns: z.number().int().min(0).optional(), what: text, provenance });
+const colour = z.string().regex(/^(#[0-9a-f]{6}(\/#[0-9a-f]{6})?|unknown)$/, 'цвет рисунка: #rrggbb, «#rrggbb/#rrggbb» или unknown');
+const uniformDrawing = z.strictObject({
+    basis: z.literal('reconstruction'), body: z.enum(['coatee', 'lapelled-coat', 'kolet', 'dolman', 'kaftan', 'surtout']),
+    headgear: z.enum(['shako', 'kiver', 'bicorne', 'bearskin', 'helmet-crest', 'czapka', 'busby', 'colpack', 'cossack-cap', 'forage-cap', 'militia-cap', 'none']),
+    coat: colour, facing: colour, collar: colour.optional(), cuffs: colour.optional(), lapels: colour.optional(), piping: colour.optional(),
+    trousers: colour, metal: z.enum(['gold', 'silver']), headgearColour: colour.optional(), plume: colour.optional(), belts: colour.optional(),
+    armour: z.enum(['cuirass-steel', 'cuirass-brass', 'cuirass-black']).optional(), weapon: z.enum(['musket', 'rifle', 'sabre', 'lance', 'sword', 'rammer', 'none']).optional(),
+    epaulettes: z.boolean().optional(), epaulettesColour: colour.optional(), frogging: colour.optional(), pelisse: colour.optional(),
+  });
+const uniformPartName = ['coat', 'collar', 'cuffs', 'lapels', 'turnbacks', 'piping', 'shoulder-straps', 'epaulettes', 'buttons', 'waistcoat', 'trousers', 'headgear', 'plume', 'cords', 'plate', 'belts', 'cartridge-box', 'footwear', 'rank-marks', 'armour', 'other'] as const;
+/* 2.4 (proposal) — a person's look: the drawing, what is worn over it, the horse, the build; who stood by him and how he was, by the hour */
+const hours = { battleId: id, from: clock, to: clock };
+const personFigure = z.strictObject({
+  basis: z.literal('reconstruction'), drawing: uniformDrawing,
+  over: z.strictObject({ kind: z.enum(['redingote', 'surtout', 'greatcoat', 'cloak']), colour }).optional(),
+  sash: z.strictObject({ colour, worn: z.enum(['waist', 'shoulder']) }).optional(),
+  stars: z.number().int().min(1).max(6).optional(), carried: z.enum(['nagaika', 'telescope', 'cane']).optional(),
+  hair: z.strictObject({ colour, style: z.enum(['short', 'thin', 'bald', 'long']) }).optional(),
+  build: z.strictObject({ heightCm: z.number().min(140).max(210).optional(), tall: z.boolean().optional(), girth: z.enum(['slender', 'average', 'stout']).optional() }).optional(),
+  horse: z.strictObject({ coat: text, colour, name: text.optional(), marks: text.optional(), bridle: z.enum(['snaffle', 'curb']).optional(), saddlecloth: colour.optional() }).optional(),
+  postures: z.array(z.strictObject({ ...hours, pose: z.enum(['mounted', 'standing', 'seated']), text: z.string().min(1).max(320), evidence, provenance })).optional(),
+  suite: z.array(z.strictObject({ ...hours, name: text, personId: id.optional(), count: z.number().int().min(1).max(8).optional(), text: z.string().min(1).max(320), evidence, provenance })).optional(),
+  parts: z.array(z.strictObject({ part: z.enum([...uniformPartName, 'overcoat', 'sash', 'orders', 'hair', 'face', 'build', 'horse', 'saddlecloth']), text: z.string().min(1).max(600), evidence, provenance })).min(1),
+  provenance: z.array(provenance).min(1),
+});
+const personRealm = z.strictObject({ title: text, realm: text, seat: placeRef, provenance });
 const person = z.strictObject({
   id, name: text, short: text, nameOriginal: text.optional(), side: id, born: text.optional(), died: text.optional(), rank: text.optional(),
   role: z.string().min(1).max(450), roleProvenance: provenance,
   posts: z.array(z.strictObject({ from: isoDate.optional(), to: isoDate.optional(), post: text, unitId: id.optional(), provenance })).optional(),
   stops: z.array(z.strictObject({ from: isoDate, to: isoDate.optional(), place: placeRef, what: z.string().min(1).max(120), provenance })).optional(),
   portrait: z.strictObject({ maker: text, title: text, date: text.optional(), collection: text, inventory: text.optional(), url: https.optional(), provenance }).optional(),
+  figure: personFigure.optional(), realm: personRealm.optional(),
   provenance: z.array(provenance).min(1),
 });
 const force = z.strictObject({
@@ -174,18 +201,10 @@ const equipment = z.strictObject({
   drawing: z.strictObject({ barrelCalibres: z.number().positive().optional(), calibreMm: z.number().positive().optional(), lengthMm: z.number().positive().optional(), bladeMm: z.number().positive().optional(), curve: z.number().min(0).max(1).optional() }).optional(),
   provenance,
 });
-const colour = z.string().regex(/^(#[0-9a-f]{6}(\/#[0-9a-f]{6})?|unknown)$/, 'цвет рисунка: #rrggbb, «#rrggbb/#rrggbb» или unknown');
 const uniform = z.strictObject({
   id, side: id, army: text, arm, rank: text, name: text, year: text,
   parts: z.array(z.strictObject({ part: z.enum(['coat', 'collar', 'cuffs', 'lapels', 'turnbacks', 'piping', 'shoulder-straps', 'epaulettes', 'buttons', 'waistcoat', 'trousers', 'headgear', 'plume', 'cords', 'plate', 'belts', 'cartridge-box', 'footwear', 'rank-marks', 'armour', 'other']), text, provenance })).min(1),
-  drawing: z.strictObject({
-    basis: z.literal('reconstruction'), body: z.enum(['coatee', 'lapelled-coat', 'kolet', 'dolman', 'kaftan', 'surtout']),
-    headgear: z.enum(['shako', 'kiver', 'bicorne', 'bearskin', 'helmet-crest', 'czapka', 'busby', 'colpack', 'cossack-cap', 'forage-cap', 'militia-cap', 'none']),
-    coat: colour, facing: colour, collar: colour.optional(), cuffs: colour.optional(), lapels: colour.optional(), piping: colour.optional(),
-    trousers: colour, metal: z.enum(['gold', 'silver']), headgearColour: colour.optional(), plume: colour.optional(), belts: colour.optional(),
-    armour: z.enum(['cuirass-steel', 'cuirass-brass', 'cuirass-black']).optional(), weapon: z.enum(['musket', 'rifle', 'sabre', 'lance', 'sword', 'rammer', 'none']).optional(),
-    epaulettes: z.boolean().optional(), epaulettesColour: colour.optional(), frogging: colour.optional(), pelisse: colour.optional(),
-  }),
+  drawing: uniformDrawing,
   provenance,
 });
 const fieldKind = z.enum(['village', 'river', 'stream', 'road', 'wood', 'height', 'redoubt', 'fleche', 'battery', 'bridge', 'ravine', 'town']);
@@ -241,7 +260,7 @@ const archiveSheet = z.strictObject({
 });
 
 export const eraSchema = z.strictObject({
-  schemaVersion: z.enum(['2.0', '2.1', '2.2', '2.3']), eraId: id, title: text, curriculumStandard: text,
+  schemaVersion: z.enum(['2.0', '2.1', '2.2', '2.3', '2.4']), eraId: id, title: text, curriculumStandard: text,
   globalTimelineRange: z.strictObject({ startDate: isoDate, endDate: isoDate }),
   locale: z.literal('ru'), calendar: z.enum(['julian-gregorian', 'gregorian']),
   chapters: z.array(chapter).min(1), regions: z.array(region), synchrony: z.array(node), artworks: z.array(artwork),
@@ -471,6 +490,31 @@ export function checkEra(input: unknown, opts: { release?: boolean } = {}): Verd
       if (i && isoToJdn(q.from) < isoToJdn(all[i - 1]!.from)) err(`${at}: остановки маршрута идут не по датам (${q.from})`);
     });
     if (x.portrait?.url && judgeHost(x.portrait.url) === 'banned') err(`${at}: портрет со запрещённого адреса`);
+    if (x.realm) cite(`${at}, держава`, [x.realm.provenance]);
+    const f = x.figure;
+    if (f) {
+      /* 2.4 — the look: every reference in the library; a colour only where a part gives the source's words for it */
+      cite(`${at}, облик`, [...f.provenance, ...f.parts.map((q) => q.provenance), ...(f.postures ?? []).map((q) => q.provenance), ...(f.suite ?? []).map((q) => q.provenance)]);
+      const has = (...names: string[]): boolean => f.parts.some((q) => names.includes(q.part));
+      const named = (c?: string): boolean => !!c && c !== 'unknown';
+      const need = (ok: boolean, what: string, part: string): void => { if (!ok) err(`${at}, облик: ${what} без слов источника (нет части «${part}»)`); };
+      const d = f.drawing;
+      need(!named(d.coat) || has('coat'), 'цвет мундира', 'coat');
+      need(!named(d.trousers) || has('trousers', 'waistcoat'), 'цвет панталон', 'trousers');
+      need(!named(d.headgearColour) || has('headgear'), 'цвет головного убора', 'headgear');
+      need(!f.over || has('overcoat', 'coat'), 'верхнее платье', 'overcoat');
+      need(!f.sash || has('sash'), 'шарф', 'sash');
+      need(!f.stars || has('orders'), 'звёзды', 'orders');
+      need(!f.hair || !named(f.hair.colour) || has('hair'), 'цвет волос', 'hair');
+      need(!f.build || has('build') || !(f.build.heightCm || f.build.tall), 'рост', 'build');
+      need(!f.horse || has('horse'), 'конь', 'horse');
+      for (const q of [...(f.postures ?? []), ...(f.suite ?? [])]) {
+        if (!battles.has(q.battleId)) err(`${at}, облик: нет сражения «${q.battleId}»`);
+        if (q.to <= q.from) err(`${at}, облик: часы ${q.from}–${q.to} — конец не позже начала`);
+      }
+      for (const q of f.suite ?? []) if (q.personId && !people.has(q.personId)) err(`${at}, свита: нет человека «${q.personId}»`);
+      if ((f.postures ?? []).some((q) => q.pose === 'mounted') && !f.horse) err(`${at}, облик: верхом, а конь не описан`);
+    }
   }
   for (const x of pkg.forces ?? []) {
     const at = `соединение «${x.id}»`;
