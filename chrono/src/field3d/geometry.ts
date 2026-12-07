@@ -243,6 +243,18 @@ export class Builder {
     return this;
   }
 
+  /** Another builder's figure put into this one: turned by `yaw` about y, moved to `at`, all its vertices on one bone. */
+  merge(o: Builder, at: V3, yaw: number, bone: number): this {
+    const base = this.pos.length / 3, c = Math.cos(yaw), s = Math.sin(yaw);
+    for (let i = 0; i < o.pos.length / 3; i++) {
+      const x = o.pos[i * 3]!, y = o.pos[i * 3 + 1]!, z = o.pos[i * 3 + 2]!, nx = o.nrm[i * 3]!, ny = o.nrm[i * 3 + 1]!, nz = o.nrm[i * 3 + 2]!;
+      this.pos.push(c * x - s * z + at[0], y + at[1], s * x + c * z + at[2]); this.nrm.push(c * nx - s * nz, ny, s * nx + c * nz);
+      this.bone.push(bone); this.part.push(o.part[i]!);
+    }
+    for (const k of o.idx) this.idx.push(base + k);
+    return this;
+  }
+
   geometry(): THREE.InstancedBufferGeometry {
     const g = new THREE.InstancedBufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
@@ -337,8 +349,8 @@ export function manTrunk(b: Builder, detail: Detail, cut: Cut = PLAIN, opts: { p
         for (let i = 0; i < 6; i++) b.ell([s * 0.085, 1.1 + i * 0.055, -0.135], [0.008, 0.008, 0.006], B.torso, P.metal, 5, 3);
       }
     } else {
-      b.box(0.2, 0.36, 0.02, [0, 1.25, -0.123], B.torso, P.lapels, [1.15, 1]);                            // the breast
-      if (hero) for (let i = 0; i < 8; i++) b.ell([0, 1.0 + i * 0.055, -0.128 - (i > 3 ? 0.002 : 0)], [0.008, 0.008, 0.006], B.torso, P.metal, 5, 3);
+      /* the breast: the plates' drawings do not say single- or double-breasted, so no row of buttons is guessed */
+      b.box(0.2, 0.36, 0.02, [0, 1.25, -0.123], B.torso, P.lapels, [1.15, 1]);
     }
     /* the tails behind, from the waist to the middle of the thigh */
     if (cut.tails) for (const s of [-1, 1]) {
@@ -556,6 +568,19 @@ export function gun(calibre: 'heavy' | 'light'): THREE.InstancedBufferGeometry {
     b.wheel(0.13, 0.22, [0.72 * s, 0.7, 0], B.wheel, P.wood, 8);
     for (let i = 0; i < 6; i++) b.box(0.04, 1.3, 0.04, [0.72 * s, 0.7, 0], B.wheel, P.wood, [1, 1], (i / 6) * Math.PI);
   }
+  /* the limber behind it, turned away from the enemy: two wheels, the axle, the ammunition chest, the pole, and its team of
+     four horses in two pairs standing in harness (the limber and the team are a scheme: the package does not describe them) */
+  const lz = 7.5;
+  for (const s of [-1, 1]) {
+    b.wheel(0.62, 0.09, [0.68 * s, 0.62, lz], B.carriage, P.wood, 16, false).wheel(0.55, 0.09, [0.68 * s, 0.62, lz], B.carriage, P.wood, 16, false);
+    for (let i = 0; i < 5; i++) b.box(0.035, 1.12, 0.035, [0.68 * s, 0.62, lz], B.carriage, P.wood, [1, 1], (i / 5) * Math.PI);
+  }
+  b.box(1.36, 0.07, 0.07, [0, 0.62, lz], B.carriage, P.steel);
+  b.box(0.9, 0.42, 0.55, [0, 1.0, lz], B.carriage, P.wood, [0.96, 0.96]);
+  b.box(0.07, 0.07, 3.6, [0, 0.72, lz + 2.1], B.carriage, P.wood, [1, 1], -0.03);
+  const team = new Builder();
+  horseBody(team, 'far');
+  for (const [x, z] of [[-0.55, lz + 2.2], [0.55, lz + 2.2], [-0.55, lz + 5.0], [0.55, lz + 5.0]] as const) b.merge(team, [x, 0, z], Math.PI, B.carriage);
   /* the flash and the first rush of smoke at the muzzle */
   b.box(0.7, 0.7, 0.9, [0, 1.05, -2.0], B.barrel, P.flash);
   return b.geometry();

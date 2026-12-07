@@ -110,7 +110,7 @@ export class Army {
   private readonly clock: (time: string, date?: string) => number;
 
   /** `works`: the earthworks' places — a defending unit within 600 m sets its batteries in the nearest */
-  constructor(private readonly b: TacticalBattle, private readonly g: Ground, private readonly crowd: Crowd, ix: EraIndex, firstRow: number,
+  constructor(private readonly b: TacticalBattle, private readonly g: Ground, private readonly crowd: Crowd, private readonly ix: EraIndex, firstRow: number,
     private readonly works: Seat[] = []) {
     const plates = [...ix.uniforms.values()];
     const day0 = isoToJdn(b.date.start), day1 = isoToJdn(b.date.end ?? b.date.start);
@@ -577,4 +577,50 @@ export class Army {
   }
 
   of(id: string): ArmyUnit | undefined { return this.byId.get(id); }
+
+  /** The figure a ray from the eye meets first (men within 250 m of the eye), and what the paused field's card says of it: the
+   *  unit, its strength and the source, the plate its dress is drawn from (a sample of its arm, not the unit's own) with the
+   *  edition, the weapon's record, the men it has lost by this second (a reconstruction under the documented losses). */
+  inspect(origin: THREE.Vector3, dir: THREE.Vector3, sec: number): { title: string; lines: { label: string; text: string }[] } | null {
+    const d2 = dir.x * dir.x + dir.z * dir.z;
+    if (d2 < 1e-9) return null;
+    let best: { t: number; a: ArmyUnit; part: Part; man: number } | null = null;
+    for (const a of this.units) for (const part of a.parts) {
+      const pose = this.crowd.pose(part.row), spec = part.spec;
+      if (!(pose.alive > 0) || Math.hypot(pose.x - origin.x, pose.z - origin.z) > 250 + part.front) continue;
+      const alive = Math.max(1, Math.round(pose.alive * part.men)), late = (pose.blend ?? 0) > 0.5 && !!pose.formTo;
+      const form = late ? pose.formTo! : pose.form, yaw = late && pose.yawTo !== undefined ? pose.yawTo : pose.yaw;
+      const ox = late ? pose.toX ?? 0 : 0, oz = late ? pose.toZ ?? 0 : 0, c = Math.cos(yaw), sn = Math.sin(yaw);
+      const r = spec.kind === 'horse' ? 0.75 : spec.kind === 'gun' ? 1.2 : 0.35, h = spec.kind === 'horse' ? 2.6 : spec.kind === 'gun' ? 1.6 : 1.85;
+      const lines = { ...spec, crewPerGun: spec.crewPerGun ?? 8 };
+      for (let m = 0; m < alive; m++) {
+        const sl = form === 'line' && spec.kind === 'gun' ? { x: (m - (alive - 1) / 2) * spec.fileSpacing, z: 0 } : slotOf(form, m, seedOf(part.row, m), alive, lines);
+        const x = pose.x + ox + c * sl.x - sn * sl.z, z = pose.z + oz + sn * sl.x + c * sl.z;
+        const t = ((x - origin.x) * dir.x + (z - origin.z) * dir.z) / d2;
+        if (t <= 0 || (best && t >= best.t)) continue;
+        const px = origin.x + dir.x * t, pz = origin.z + dir.z * t, py = origin.y + dir.y * t, y = this.g.heightAt(x, z);
+        if (Math.hypot(px - x, pz - z) < r && py > y - 0.1 && py < y + h) best = { t, a, part, man: m };
+      }
+    }
+    if (!best) return null;
+    const { a, part } = best, u = a.u, ix = this.ix;
+    const what = part.kind === 'gun' ? 'орудие батареи' : part.kind === 'crew' ? 'прислуга батареи' : part.kind === 'skirm' ? 'стрелок' : part.kind === 'horse' ? (u.arm === 'cossacks' ? 'казак' : 'всадник') : 'пехотинец';
+    const cite = (p: { sourceId: string; citationDetail: string; certainty: string }): string => {
+      const src = ix.source(p.sourceId);
+      return `${src ? `${src.authorOrInstitution}. ${src.title}` : p.sourceId}, ${p.citationDetail} (${p.certainty})`;
+    };
+    const lines: { label: string; text: string }[] = [];
+    lines.push({ label: 'Кто', text: `${what}; ${a.parts.indexOf(part) + 1}-я из ${a.parts.length} частей на земле` });
+    lines.push({ label: 'Численность', text: a.source ? `${a.source.men.toLocaleString('ru-RU')} — ${a.source.what} (${a.source.cite})` : `${a.men.toLocaleString('ru-RU')} — условная схема по уровню части: записи численности в пакете нет` });
+    const plate = a.plate;
+    if (plate && part.kind !== 'gun' && part.kind !== 'crew') {
+      const dress = plate.parts.filter((x) => ['coat', 'collar', 'cuffs', 'lapels', 'trousers', 'headgear'].includes(x.part)).map((x) => x.text).slice(0, 4).join('; ');
+      lines.push({ label: 'Мундир', text: `образец «${plate.name}» (${plate.army}, ${plate.year}) — не форма именно этой части${dress ? `: ${dress}` : ''}. Источник: ${cite(plate.provenance)}` });
+    } else lines.push({ label: 'Мундир', text: 'не раскрашен: образца для этой части в альбоме пакета нет (штриховка — цвет не установлен)' });
+    const kinds = part.kind === 'gun' || part.kind === 'crew' ? ['cannon', 'unicorn'] : part.kind === 'horse' ? (plate?.drawing.weapon === 'lance' ? ['lance'] : ['sword', 'sabre']) : ['musket'];
+    const arm = [...ix.equipment.values()].find((e) => kinds.includes(e.kind) && e.sides.includes(u.side));
+    lines.push({ label: 'Оружие', text: arm ? `«${arm.name}»${arm.year ? `, ${arm.year}` : ''}. Источник: ${cite(arm.provenance)}` : 'записи об оружии этой стороны и рода войск в пакете нет' });
+    lines.push({ label: 'Выбыло к этой минуте', text: `${this.fallenBy(u.id, sec).toLocaleString('ru-RU')} из ${(a.men + a.gunners).toLocaleString('ru-RU')} — реконструкция под документированными потерями стороны` });
+    return { title: u.name, lines };
+  }
 }

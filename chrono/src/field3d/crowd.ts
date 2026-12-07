@@ -522,14 +522,15 @@ void main() {
   if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) p = vec3(0.0, 1.05, -1.55) + (p - vec3(0.0, 1.05, -1.55)) * flash * 1.6;
   /* the wheels roll with the way the gun has gone, and back with the recoil */
   if (b == ${B.wheel}) { float a = (back - (u2.x > 0.5 && u2.x < 3.5 ? u2.y : 0.0) - own) / 0.7; vec3 c = vec3(p.x < 0.0 ? -0.72 : 0.72, 0.7, 0.0); vec3 q = p - c; p = c + vec3(q.x, cos(a) * q.y - sin(a) * q.z, sin(a) * q.y + cos(a) * q.z); n = vec3(n.x, cos(a) * n.y - sin(a) * n.z, sin(a) * n.y + cos(a) * n.z); }
-  p.z += back;
+  /* the recoil moves the gun, not its limber and team standing behind it */
+  if (position.z < 4.5) p.z += back;
   vec3 w = ry(p, yaw) + at;
   vN = ry(n, yaw);
   vW = w;
   vPart = part;
   vRow = u2.w;
   vFlash = flash;
-  vTone = 1.0;
+  vTone = position.z > 8.5 ? 0.8 + 0.3 * hash11(aSlot.z * 31.7 + floor(position.z)) : 1.0;
   gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
 }`;
 

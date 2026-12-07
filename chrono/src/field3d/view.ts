@@ -85,6 +85,8 @@ export class FieldView {
   private readonly marks = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   private readonly card = document.createElement('section');
   private readonly pickCard = document.createElement('aside');
+  /** on the paused field, a figure touched: its unit, dress, weapon (field3d/army.ts, inspect) */
+  private readonly inspectBox = document.createElement('aside');
   private readonly readout = document.createElement('p');
   private readonly scene = new THREE.Scene();
   private readonly camera = new THREE.PerspectiveCamera(45, 1, 0.3, 70000);
@@ -166,6 +168,7 @@ export class FieldView {
     this.layer.append(this.marks);
     this.buildCard();
     this.pickCard.className = 'cg-g-pick'; this.pickCard.hidden = true;
+    this.inspectBox.className = 'cg-g-inspect'; this.inspectBox.hidden = true; this.layer.append(this.inspectBox);
     const credit = document.createElement('p');
     credit.className = 'cg-g-credit';
     credit.textContent = `Рельеф: ${o.ground.source.notice}`;
@@ -1172,6 +1175,7 @@ export class FieldView {
   /** The speed of the battle's clock: 0 holds it. */
   private setRate(r: number): void {
     this.rate = r;
+    if (r > 0) this.inspectBox.hidden = true;
     if (r > 0) this.lastRate = r;
     for (const o2 of this.card.querySelectorAll('[data-r]')) o2.setAttribute('aria-pressed', String(Number((o2 as HTMLElement).dataset.r) === r));
   }
@@ -1260,7 +1264,7 @@ export class FieldView {
         const hit = this.hit(e);
         if (hit) { this.bat.x = hit.x; this.bat.z = hit.z; this.bat.yaw = this.facing(hit.x, hit.z); if (this.bat.march >= 0) this.bat.march = this.drill; }
         this.bat.placing = false; this.layer.classList.remove('cg-g-placing');
-      }
+      } else if (d && d.moved < 6 && this.rate === 0) this.inspect(e);
     };
     L.addEventListener('pointerup', end); L.addEventListener('pointercancel', end);
     L.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -1299,6 +1303,21 @@ export class FieldView {
     if (!g) return;
     const [w0, n0, e0, s0] = g.bounds;
     this.rig.tx = Math.min(e0, Math.max(w0, this.rig.tx)); this.rig.tz = Math.min(s0, Math.max(n0, this.rig.tz));
+  }
+  /* the figure under the pointer on the paused field: a card with what the package says of it (or nothing, and the card goes) */
+  private inspect(e: MouseEvent): void {
+    const r = this.layer.getBoundingClientRect(), ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), this.camera);
+    const card = this.army?.inspect(ray.ray.origin, ray.ray.direction, this.sec) ?? null, box = this.inspectBox;
+    box.hidden = !card;
+    box.replaceChildren();
+    if (!card) return;
+    const h = document.createElement('h4'), x = document.createElement('button');
+    h.textContent = card.title; x.type = 'button'; x.className = 'cg-g-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Закрыть');
+    x.addEventListener('click', () => { box.hidden = true; });
+    const dl = document.createElement('dl');
+    for (const l of card.lines) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.label; dd.textContent = l.text; dl.append(dt, dd); }
+    box.append(x, h, dl);
   }
   private hit(e: MouseEvent): THREE.Vector3 | null {
     const g = this.ground;
