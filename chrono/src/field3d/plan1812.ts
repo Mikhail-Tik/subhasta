@@ -10,6 +10,16 @@ export interface PlanMeta {
   scan: { item: string; read_url: string };
   tie: { method: string; scaleMetresPerPx: number; turnDeg: number; pairs: number; rmsMetres: number; checkMetres: number };
   woodShare: number; coveredShare: number; evidence: string; certainty: string;
+  /** what the radar's cover on this ground is today: a city's roofs are not drawn as shrub or wood inside the plan's frame */
+  todayCover?: 'city';
+  /** the card's words on this plan, when the file brings its own (a ground other than Borodino) */
+  note?: string;
+}
+/** stone walls and towers the file lays on the ground (a fortress, a kremlin): the wall's trace, its drawn height and thickness;
+    a tower's place, shape and height. The file says with each where it comes from and what is reconstruction. */
+export interface Masonry {
+  walls: { id: string; name: string; pts: { x: number; z: number }[]; height: number; thickness: number }[];
+  towers: { name: string; x: number; z: number; shape: 'round' | 'square'; height: number; gate: boolean }[];
 }
 /** the woods of the French survey of 1812 as the 2023 study maps them (tools/survey_1812.py), on the same grid */
 export interface SurveyLayer {
@@ -26,7 +36,8 @@ export interface PlanLayer {
   /** the share of the point's cell the plan draws as wood, 0..1 */
   wood: Float32Array;
   roads: { id: string; name: string; pts: { x: number; z: number }[] }[];
-  villages: { id: string; name: string; x: number; z: number; church: boolean }[];
+  villages: { id: string; name: string; x: number; z: number; church: boolean; houses?: number }[];
+  masonry: Masonry | null;
 }
 
 const bytes = (b64: string): Uint8Array => { const s = atob(b64), out = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i); return out; };
@@ -67,6 +78,16 @@ export function readPlan(raw: unknown, g: Ground): PlanLayer | null {
   return {
     meta: r as unknown as PlanMeta, survey, covered, wood,
     roads: (r.roads as { id: string; name: string; line: number[][] }[]).map((x) => ({ id: x.id, name: x.name, pts: x.line.map(L) })),
-    villages: (r.villages as { id: string; name: string; at: number[]; church: boolean }[]).map((v) => ({ id: v.id, name: v.name, church: v.church, ...L(v.at) })),
+    villages: (r.villages as { id: string; name: string; at: number[]; church: boolean; houses?: number }[]).map((v) => ({ id: v.id, name: v.name, church: v.church, houses: v.houses, ...L(v.at) })),
+    masonry: readMasonry(r.masonry, L),
+  };
+}
+
+function readMasonry(raw: unknown, L: (p: number[]) => { x: number; z: number }): Masonry | null {
+  const m = raw as { walls?: { id: string; name: string; line: number[][]; height: number; thickness: number }[]; towers?: { name: string; at: number[]; shape: string; height: number; gate?: boolean }[] } | undefined;
+  if (!m || !Array.isArray(m.walls)) return null;
+  return {
+    walls: m.walls.map((w) => ({ id: w.id, name: w.name, pts: w.line.map(L), height: w.height, thickness: w.thickness })),
+    towers: (m.towers ?? []).map((t) => ({ name: t.name, ...L(t.at), shape: t.shape === 'round' ? 'round' : 'square', height: t.height, gate: !!t.gate })),
   };
 }

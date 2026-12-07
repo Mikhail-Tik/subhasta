@@ -79,7 +79,8 @@ export class Cover {
       const a = plan.covered[k] ? plan.wood[k]! : -1, b = sv && sv.covered[k] ? sv.wood[k]! : -1;
       if (a < 0 && b < 0) continue;
       const tall = Math.max(a, b, 0);
-      shrub[k] = Math.max(shrub[k]!, wood[k]! * (1 - tall) * 0.9 * (1 - smooth(0.5, 0.9, meadow[k]!)));
+      /* (a city's roofs are not young growth: the plan's file says when today's cover is a city) */
+      if (plan.meta.todayCover !== 'city') shrub[k] = Math.max(shrub[k]!, wood[k]! * (1 - tall) * 0.9 * (1 - smooth(0.5, 0.9, meadow[k]!)));
       wood[k] = tall;
       if (a >= 0 && b >= 0 && !(mk[k]! & 4)) { if (a > 0.5 && b > 0.5) ev.both++; else if (a > 0.5) ev.planOnly++; else if (b > 0.5) ev.surveyOnly++; }
     }
