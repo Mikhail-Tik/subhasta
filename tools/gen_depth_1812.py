@@ -697,6 +697,34 @@ if os.path.isdir(V52):
         battles = [x for x in battles if x['id'] != rec['id']] + [rec]
         log.append('v52 %s: %d units, %d phases, %d features from %s' % (rec['id'], len(rec['units']), len(rec['phases']), len(rec['features']), name))
 
+# ───────── v53: the battles read off the plans of Bogdanovich's history; the sides' plans and the outcomes ─────────
+# data/research/v53/<battle>_1812.json has the v52 shape (plans, tie, battle): the places are pixels of the plan bound into the
+# volume, tied for now by the package's reference point of the place (±1 km, said in every record). plans_1812.json adds to
+# battles already in the package the phases «Замысел …» and «Итог …» that «Тактика сверху» (chrono/src/core/tactics.ts) reads —
+# each an ordinary phase with its edition, page, flag and evidence label.
+V53 = os.path.join(ROOT, 'data', 'research', 'v53')
+if os.path.isdir(V53):
+    for name in sorted(os.listdir(V53)):
+        if not name.endswith('.json'): continue
+        reg = json.load(open(os.path.join(V53, name), encoding='utf-8'))
+        if 'battle' in reg and 'tie' in reg:
+            rec = v52_battle(reg)
+            battles = [x for x in battles if x['id'] != rec['id']] + [rec]
+            log.append('v53 %s: %d units, %d phases, %d features from %s' % (rec['id'], len(rec['units']), len(rec['phases']), len(rec['features']), name))
+    for name in sorted(os.listdir(V53)):
+        reg = json.load(open(os.path.join(V53, name), encoding='utf-8')) if name.endswith('.json') else {}
+        for ph in reg.get('phases', []):
+            b = next((x for x in battles if x['id'] == ph['battle']), None)
+            if not b: log.append('v53 phase for an unknown battle: %s' % ph['battle']); continue
+            first, e = ph['sources'][0], reg['editions'][ph['sources'][0]['edition']]
+            detail = 'с. %s' % first['page'] + (': «%s»' % first['quote'] if first.get('quote') else '') + ('; %s' % first['note'] if first.get('note') else '')
+            if ph['sources'][1:]: detail += '; также: ' + '; '.join('%s, с. %s' % (reg['editions'][r['edition']]['author_or_institution'], r['page']) for r in ph['sources'][1:])
+            r = {'time': ph['time'], 'title': cut(ph['title'], 90), 'text': cut(ph['text'], 320), 'evidence': ph.get('evidence', 'mentioned'),
+                 'provenance': cite({'source_type': e['source_type'], 'author_or_institution': e['author_or_institution'], 'title': e['title'], 'read_url': e.get('read_url', ''), 'citation_detail': cut(detail, 300), 'flag': first.get('flag', 'S')})}
+            if ph.get('time_label'): r['timeLabel'] = cut(ph['time_label'], 80)
+            if ph['date_ns'] != b['date']['start']: r['date'] = ph['date_ns']
+            b['phases'] = sorted([x for x in b['phases'] if x['title'] != r['title']] + [r], key=lambda x: (x.get('date', b['date']['start']), x['time']))
+
 for ev in chronicle:
     if any(b['id'] == ev['id'] for b in battles): ev['battleId'] = ev['id']
 

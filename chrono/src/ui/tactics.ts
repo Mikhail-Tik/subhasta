@@ -138,7 +138,11 @@ export function mountTactics(host: HTMLElement, ix: EraIndex, hooks: TacticsHook
       t.phases.forEach((p, k) => {
         const li = el('li'), head = el('button', 'cg-tc-phase');
         head.type = 'button'; head.dataset.phase = String(k);
-        head.append(el('time', '', p.phase.timeLabel ?? hhmm(p.minute)), el('span', '', p.phase.title));
+        /* the hour as the source says it, where its words are short; else the clock's (the words stand under the title once picked) */
+        const said = p.phase.timeLabel && p.phase.timeLabel.length <= 11 ? p.phase.timeLabel : hhmm(p.minute);
+        const time = el('time', '', said);
+        if (p.phase.timeLabel) time.title = p.phase.timeLabel;
+        head.append(time, el('span', '', p.phase.title));
         if (p.moves.length) head.append(el('i', '', p.moves.map((m) => m.order).join(' · ')));
         li.append(head);
         if (k === picked) {

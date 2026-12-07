@@ -69,7 +69,7 @@ const TERMS: { id: TermId; label: string; kind: Term['kind']; re: RegExp }[] = [
   { id: 'column', label: 'колонны', kind: 'formation', re: new RegExp(`(?<![${L}])колонн|colonnes?`, 'i') },
   { id: 'line', label: 'линия', kind: 'formation', re: /разв[её]рнут[а-яё]* (?:фронт|лини|стро)|в (?:одну|две|три|дв[ѣе]) лини|в линию|линиею|en ligne|en bataille/i },
   { id: 'square', label: 'каре', kind: 'formation', re: new RegExp(`(?<![${L}])каре(?![${L}])|carr[ée]s?(?![a-zé])`, 'i') },
-  { id: 'skirmish', label: 'рассыпной строй', kind: 'formation', re: new RegExp(`рассыпн|застрельщик|цеп[ьи]ю? стрелк|(?<![${L}])стрелк(?:и|ов|ами)(?![${L}])|tirailleur`, 'i') },
+  { id: 'skirmish', label: 'рассыпной строй', kind: 'formation', re: new RegExp(`рассыпн|застр[еѣ]льщи|цеп[ьи]ю? стрелк|(?<![${L}])стрелк(?:и|ов|ами)(?![${L}])|tirailleur`, 'i') },
   { id: 'grand-battery', label: 'большая батарея', kind: 'technique', re: /больш[а-яё]+ батаре|grande batterie|батаре[а-яё]+ (?:из|в) \d+ оруд/i },
   { id: 'mass-charge', label: 'атака конницы массой', kind: 'technique', re: /масс(?:ой|ою|ами|ы) (?:конниц|кавалер)|(?:конниц|кавалер)[а-яё]* масс|en masse/i },
   { id: 'turning', label: 'обход', kind: 'technique', re: new RegExp(`(?<![${L}])обход|(?<![${L}])обойти|(?<![${L}])обош[её]л`, 'i') },
