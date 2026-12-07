@@ -1,11 +1,11 @@
 {
   "id": "tarutino",
-  "order": 5,
+  "order": 10,
   "title": "Тарутино",
   "subtitle": "Марш-манёвр и народная война",
   "dateDisplay": "сентябрь — октябрь 1812 г.",
-  "timelineStart": 0.507,
-  "timelineEnd": 0.616,
+  "timelineStart": 0.575385,
+  "timelineEnd": 0.618462,
   "mood": "autumn-maneuver",
   "sensorySummary": {
     "weather": "",

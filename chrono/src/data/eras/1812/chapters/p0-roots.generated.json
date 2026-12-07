@@ -1,0 +1,194 @@
+{
+  "id": "roots",
+  "order": 1,
+  "title": "Корни",
+  "subtitle": "Пролог. Революция и восхождение Наполеона",
+  "dateDisplay": "24 июля (4 августа) 1789 г. — 20 ноября (2 декабря) 1804 г.",
+  "timelineStart": 0,
+  "timelineEnd": 0.052308,
+  "mood": "autumn-maneuver",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#F2ECE1",
+      "#D4AF37"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 48.86,
+      "lng": 2.35
+    },
+    "distance": 1500,
+    "pitch": 52,
+    "bearing": 70,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0.0,
+      "caption": "1789 год, Париж. Революция ломает старый порядок: 4 августа отменены сословные привилегии. С неё начинается путь офицера Бонапарта.",
+      "what": "Французская революция",
+      "where": {
+        "name": "Париж",
+        "coord": {
+          "lat": 48.8566,
+          "lng": 2.3522
+        }
+      },
+      "date": {
+        "start": "1789-08-04",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 48.86,
+          "lng": 2.35
+        },
+        "distance": 1500,
+        "pitch": 52,
+        "bearing": 70,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "fondation-napoleon-timeline",
+          "citationDetail": "раздел «1789 – Napoleon and the French Revolution»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.4706,
+      "caption": "9 ноября 1799 года переворот делает Бонапарта первым консулом. 2 декабря 1804 года в соборе Парижской Богоматери он коронован: император французов.",
+      "what": "Коронация Наполеона",
+      "where": {
+        "name": "Париж, собор Парижской Богоматери",
+        "coord": {
+          "lat": 48.853,
+          "lng": 2.3499
+        }
+      },
+      "date": {
+        "start": "1804-12-02",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 48.85,
+          "lng": 2.35
+        },
+        "distance": 820,
+        "pitch": 58,
+        "bearing": 75,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "fondation-napoleon-timeline",
+          "citationDetail": "разделы «The coup d’État of 18 Brumaire Year VIII» и «1804 – A year of contrasts»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "bogdanovich-alexander-t1",
+          "citationDetail": "с. 350 по счёту копии: «первым консулом, принявшим сан императора французов»",
+          "certainty": "S"
+        }
+      ]
+    }
+  ],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "1789 г. — начало революции во Франции",
+      "1799 г. — Наполеон Бонапарт — первый консул",
+      "1804 г. — Наполеон — император французов"
+    ],
+    "keyFigures": [
+      "Наполеон I"
+    ],
+    "terms": [
+      "революция",
+      "консульство",
+      "империя"
+    ],
+    "examTakeaway": "Революция 1789 года и приход Наполеона к власти (1799, 1804) открыли эпоху войн, в которые Россия вступила в составе антифранцузских коалиций.",
+    "textbookRefs": [
+      {
+        "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
+        "grade": 8,
+        "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "fondation-napoleon-timeline",
+        "citationDetail": "хронология: 1789, 1799, 1804",
+        "certainty": "S"
+      }
+    ],
+    "curriculumRefs": [
+      {
+        "subject": "история",
+        "wording": "Поход армии Наполеона в Россию и крушение Французской империи.",
+        "provenance": {
+          "sourceId": "frp-history",
+          "citationDetail": "8 класс, всеобщая история, раздел «Начало революционной эпохи»",
+          "certainty": "V"
+        }
+      }
+    ]
+  },
+  "quizzes": [],
+  "date": {
+    "start": "1789-08-04",
+    "precision": "day",
+    "end": "1804-12-02"
+  },
+  "place": {
+    "name": "Париж",
+    "coord": {
+      "lat": 48.8566,
+      "lng": 2.3522
+    }
+  },
+  "places": [
+    {
+      "id": "paris",
+      "name": "Париж",
+      "coord": {
+        "lat": 48.8566,
+        "lng": 2.3522
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "london",
+      "name": "Лондон",
+      "coord": {
+        "lat": 51.5074,
+        "lng": -0.1278
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "vienna",
+      "name": "Вена",
+      "coord": {
+        "lat": 48.2082,
+        "lng": 16.3738
+      },
+      "kind": "city",
+      "rank": 1
+    }
+  ]
+}

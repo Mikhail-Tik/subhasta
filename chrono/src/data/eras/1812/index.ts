@@ -1,7 +1,7 @@
 /* The 1812 cartridge, assembled. The facts are JSON; this file only puts the pieces side by side:
 
      era.json                 the cartridge's own lines: title, calendar, sides, moods, the counter, the notes on the map
-     chapters/*.json          chronology_spine — the seven chapters and their scenes
+     chapters/0*.json         chronology_spine — the seven chapters of 1812 and their scenes
      sources.json             the library the film's own lines point into: Minard's chart and its tables, the manifesto, the relief
      vectors.json             the Russian armies' lines, written by hand
      vectors.generated.json   the Grande Armée's ribbons: written by tools/gen_era_1812.py from Minard's tables
@@ -14,6 +14,9 @@
      people · forces · arms · equipment · uniforms · battles · chronicle · columns .generated.json, and depth.sources.generated.json
    and, written by tools/apply_claims_1812.py from the check of every caption against an authority:
      sources.authorities.generated.json   the encyclopaedias, museums, libraries and state documents the captions rest on
+   and, written by tools/gen_frame_1812.py from the research of data/research/v54/ (the frame: what led to 1812 and what came of it):
+     chapters/p*.generated.json, chapters/e*.generated.json   the prologue (1789–1812) and the epilogue (1813–1815)
+     sources.frame.generated.json · chronicle.frame.generated.json   their library records; one chronicle event a scene, naming people by id
    A generated file is never edited by hand. */
 import era from './era.json';
 import sources from './sources.json';
@@ -35,6 +38,17 @@ import generated from './vectors.generated.json';
 import authored from './vectors.json';
 import lessonPack from './lessons.generated.json';
 import lessonSources from './lessons.sources.generated.json';
+import frameSources from './sources.frame.generated.json';
+import frameChronicle from './chronicle.frame.generated.json';
+import p0 from './chapters/p0-roots.generated.json';
+import p1 from './chapters/p1-austerlitz.generated.json';
+import p2 from './chapters/p2-tilsit.generated.json';
+import p3 from './chapters/p3-finland.generated.json';
+import p4 from './chapters/p4-eve.generated.json';
+import e1 from './chapters/e1-campaign-1813.generated.json';
+import e2 from './chapters/e2-leipzig.generated.json';
+import e3 from './chapters/e3-paris.generated.json';
+import e4 from './chapters/e4-vienna.generated.json';
 import c1 from './chapters/01-neman.json';
 import c2 from './chapters/02-smolensk.json';
 import c3 from './chapters/03-borodino.json';
@@ -45,8 +59,8 @@ import c7 from './chapters/07-berezina.json';
 
 /** Untyped on purpose: JSON becomes a SynchronyCartridge only by passing through the loader. */
 export const era1812: unknown = {
-  ...era, schemaVersion: '2.3', sources: [...sources, ...authorities, ...gridSources, ...depthSources, ...lessonSources], regions, synchrony, artworks,
-  vectors: [...generated, ...authored, ...columns], chapters: [c1, c2, c3, c4, c5, c6, c7],
-  people, forces, arms, equipment, uniforms, battles, chronicle,
+  ...era, schemaVersion: '2.3', sources: [...sources, ...authorities, ...gridSources, ...depthSources, ...lessonSources, ...frameSources], regions, synchrony, artworks,
+  vectors: [...generated, ...authored, ...columns], chapters: [p0, p1, p2, p3, p4, c1, c2, c3, c4, c5, c6, c7, e1, e2, e3, e4],
+  people, forces, arms, equipment, uniforms, battles, chronicle: [...chronicle, ...frameChronicle],
   lessons: lessonPack.lessons, fires: lessonPack.fires, archive: lessonPack.archive,
 };

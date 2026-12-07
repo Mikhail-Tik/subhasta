@@ -1,0 +1,244 @@
+{
+  "id": "finland",
+  "order": 4,
+  "title": "Эрфурт. Финляндия",
+  "subtitle": "Пролог. Союз с Наполеоном и война со Швецией",
+  "dateDisplay": "30 сентября (12 октября) 1808 г. — 5 (17) сентября 1809 г.",
+  "timelineStart": 0.169231,
+  "timelineEnd": 0.252308,
+  "mood": "northern-ice",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#F2ECE1",
+      "#D4AF37"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 51.0,
+      "lng": 11.2
+    },
+    "distance": 760,
+    "pitch": 58,
+    "bearing": 60,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0.0,
+      "caption": "Эрфурт, осень 1808 года. Александр I и Наполеон встречаются снова; 30 сентября (12 октября) союз скреплён конвенцией. А на севере Россия уже воюет со Швецией.",
+      "what": "Свидание в Эрфурте",
+      "where": {
+        "name": "Эрфурт",
+        "coord": {
+          "lat": 50.978,
+          "lng": 11.029
+        }
+      },
+      "date": {
+        "start": "1808-10-12",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 20,
+      "camera": {
+        "target": {
+          "lat": 51.0,
+          "lng": 11.2
+        },
+        "distance": 760,
+        "pitch": 58,
+        "bearing": 60,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t2",
+          "citationDetail": "«Свидание в Эрфурте (1808 г.)»: конвенция «30-го сентября (12-го октября)»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.3704,
+      "caption": "Зима 1809 года. 26 февраля (10 марта) корпус Багратиона выходит из окрестностей Або на лёд Ботнического залива — к Аландам, к шведскому берегу.",
+      "what": "Ледовый поход",
+      "where": {
+        "name": "Аландские острова",
+        "coord": {
+          "lat": 60.26,
+          "lng": 20.78
+        }
+      },
+      "date": {
+        "start": "1809-03-10",
+        "precision": "day",
+        "time": "09:00"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 60.3,
+          "lng": 21.3
+        },
+        "distance": 520,
+        "pitch": 60,
+        "bearing": 265,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t2",
+          "citationDetail": "«Фридрихсгамский мир (1809 г.)»: «26-го февраля (10-го марта) корпус князя Багратиона выступил из окрестностей Або… по ледяной пустыне»; переход через Кваркен",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.6667,
+      "caption": "Фридрихсгамский мир 1809 года завершает войну. Финляндия, объявленная российской ещё манифестом 1808 года, остаётся за Россией.",
+      "what": "Фридрихсгамский мир",
+      "where": {
+        "name": "Фридрихсгам",
+        "coord": {
+          "lat": 60.569,
+          "lng": 27.198
+        },
+        "modernName": "Хамина"
+      },
+      "date": {
+        "start": "1809-09-17",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 60.9,
+          "lng": 25.5
+        },
+        "distance": 900,
+        "pitch": 56,
+        "bearing": 100,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t2",
+          "citationDetail": "«Фридрихсгамский мир (1809 г.)»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "md-1841-finland",
+          "citationDetail": "с. 66: манифест «о признании шведской Финляндии российскою областью»",
+          "certainty": "S"
+        }
+      ]
+    }
+  ],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "1808 г. — свидание Александра I и Наполеона в Эрфурте",
+      "1808–1809 гг. — русско-шведская война",
+      "1809 г. — Фридрихсгамский мир: Финляндия в составе России"
+    ],
+    "keyFigures": [
+      "Александр I",
+      "П. И. Багратион",
+      "М. Б. Барклай-де-Толли"
+    ],
+    "terms": [
+      "Эрфуртская конвенция",
+      "Фридрихсгамский мир"
+    ],
+    "examTakeaway": "Союз с Наполеоном дал России свободу рук на севере: по итогам войны со Швецией 1808–1809 гг. к России отошла Финляндия.",
+    "textbookRefs": [
+      {
+        "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
+        "grade": 8,
+        "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "bogdanovich-alexander-t2",
+        "citationDetail": "по оглавлению тома",
+        "certainty": "S"
+      }
+    ],
+    "curriculumRefs": [
+      {
+        "subject": "история",
+        "wording": "Участие России в 3-й и 4-й антинаполеоновских коалициях.",
+        "provenance": {
+          "sourceId": "frp-history",
+          "citationDetail": "8 класс, раздел «Политика правительства Александра I»",
+          "certainty": "V"
+        }
+      }
+    ]
+  },
+  "quizzes": [],
+  "date": {
+    "start": "1808-10-12",
+    "precision": "day",
+    "end": "1809-09-17"
+  },
+  "place": {
+    "name": "Або",
+    "coord": {
+      "lat": 60.4518,
+      "lng": 22.2666
+    },
+    "modernName": "Турку"
+  },
+  "places": [
+    {
+      "id": "erfurt",
+      "name": "Эрфурт",
+      "coord": {
+        "lat": 50.978,
+        "lng": 11.029
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "abo",
+      "name": "Або",
+      "coord": {
+        "lat": 60.4518,
+        "lng": 22.2666
+      },
+      "kind": "city",
+      "rank": 1,
+      "modernName": "Турку",
+      "emphasis": true
+    },
+    {
+      "id": "stockholm",
+      "name": "Стокгольм",
+      "coord": {
+        "lat": 59.3293,
+        "lng": 18.0686
+      },
+      "kind": "city",
+      "rank": 2
+    },
+    {
+      "id": "fredrikshamn",
+      "name": "Фридрихсгам",
+      "coord": {
+        "lat": 60.569,
+        "lng": 27.198
+      },
+      "kind": "city",
+      "rank": 2,
+      "modernName": "Хамина"
+    }
+  ]
+}

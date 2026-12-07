@@ -1,0 +1,264 @@
+{
+  "id": "campaign-1813",
+  "order": 13,
+  "title": "За Неман",
+  "subtitle": "Эпилог. Заграничный поход: 1813 год",
+  "dateDisplay": "1 января — 9 мая (13 января — 21 мая) 1813 г.",
+  "timelineStart": 0.769231,
+  "timelineEnd": 0.84,
+  "mood": "spring-light",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#F2ECE1",
+      "#D4AF37"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 54.2,
+      "lng": 24.0
+    },
+    "distance": 620,
+    "pitch": 60,
+    "bearing": 255,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0.0,
+      "caption": "1 (13) января 1813 года русская армия с главной квартирой переходит Неман у Мереча. Теперь река — начало похода на запад.",
+      "what": "Переход через Неман",
+      "where": {
+        "name": "Мереч",
+        "coord": {
+          "lat": 54.163,
+          "lng": 24.185
+        },
+        "modernName": "Меркине"
+      },
+      "date": {
+        "start": "1813-01-13",
+        "precision": "day",
+        "time": "10:00"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 54.2,
+          "lng": 24.0
+        },
+        "distance": 620,
+        "pitch": 60,
+        "bearing": 255,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t4",
+          "citationDetail": "с. 5: «войска Тормасова, перейдя через Неман у Мереча, 1 (13) января, прибыли вместе с главною квартирою…»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.3478,
+      "caption": "16 (28) февраля 1813 года в Калише Россия и Пруссия заключают союзный трактат против Наполеона.",
+      "what": "Калишский союз",
+      "where": {
+        "name": "Калиш",
+        "coord": {
+          "lat": 51.762,
+          "lng": 18.091
+        }
+      },
+      "date": {
+        "start": "1813-02-28",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 51.8,
+          "lng": 18.0
+        },
+        "distance": 700,
+        "pitch": 58,
+        "bearing": 260,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t4",
+          "citationDetail": "с. 10–14; прим. 5: «союзный трактат, заключённый в Бреславле и Калише, 15 (27) и 16 (28) февраля 1813 года»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.6957,
+      "caption": "Весной 1813 года Наполеон с новой армией наступает: 20 апреля (2 мая) — сражение при Люцене, 8 (20) мая союзники стоят на позиции у Бауцена.",
+      "what": "Люцен и Бауцен",
+      "where": {
+        "name": "Бауцен",
+        "coord": {
+          "lat": 51.181,
+          "lng": 14.424
+        }
+      },
+      "date": {
+        "start": "1813-05-21",
+        "precision": "day",
+        "time": "15:00"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 51.2,
+          "lng": 13.4
+        },
+        "distance": 560,
+        "pitch": 60,
+        "bearing": 270,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t4",
+          "citationDetail": "«Сражения при Люцене и Бауцене», с. 45, 61–75",
+          "certainty": "S"
+        }
+      ]
+    }
+  ],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "1 (13) января 1813 г. — русская армия переходит Неман",
+      "16 (28) февраля 1813 г. — Калишский союзный договор с Пруссией"
+    ],
+    "keyFigures": [
+      "М. И. Кутузов",
+      "Александр I",
+      "П. Х. Витгенштейн"
+    ],
+    "terms": [
+      "Заграничные походы русской армии",
+      "шестая антифранцузская коалиция"
+    ],
+    "examTakeaway": "Изгнав неприятеля, русская армия в январе 1813 года перешла Неман. К России присоединилась Пруссия: началось освобождение Германии.",
+    "textbookRefs": [
+      {
+        "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
+        "grade": 8,
+        "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "bogdanovich-alexander-t4",
+        "citationDetail": "по оглавлению тома",
+        "certainty": "S"
+      }
+    ],
+    "curriculumRefs": [
+      {
+        "subject": "история",
+        "wording": "Заграничные походы Русской армии в 1813–1814 гг.",
+        "provenance": {
+          "sourceId": "frp-history",
+          "citationDetail": "8 класс, раздел «Политика правительства Александра I»",
+          "certainty": "V"
+        }
+      },
+      {
+        "subject": "история",
+        "wording": "Заграничные походы русской армии. Венский конгресс",
+        "provenance": {
+          "sourceId": "frp-history",
+          "citationDetail": "8 класс, поурочное планирование, урок 96",
+          "certainty": "V"
+        }
+      },
+      {
+        "subject": "история",
+        "wording": "1813 – 1814 гг. – Заграничные походы русской армии",
+        "provenance": {
+          "sourceId": "iks-2014",
+          "citationDetail": "раздел IV, «События/даты»; даты стандарта — по старому стилю",
+          "certainty": "V"
+        }
+      }
+    ]
+  },
+  "quizzes": [],
+  "date": {
+    "start": "1813-01-13",
+    "precision": "day",
+    "end": "1813-05-21"
+  },
+  "place": {
+    "name": "Калиш",
+    "coord": {
+      "lat": 51.762,
+      "lng": 18.091
+    }
+  },
+  "places": [
+    {
+      "id": "merech",
+      "name": "Мереч",
+      "coord": {
+        "lat": 54.163,
+        "lng": 24.185
+      },
+      "kind": "village",
+      "rank": 2,
+      "modernName": "Меркине"
+    },
+    {
+      "id": "kalisz",
+      "name": "Калиш",
+      "coord": {
+        "lat": 51.762,
+        "lng": 18.091
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "lutzen",
+      "name": "Люцен",
+      "coord": {
+        "lat": 51.258,
+        "lng": 12.139
+      },
+      "kind": "field",
+      "rank": 2
+    },
+    {
+      "id": "bautzen",
+      "name": "Бауцен",
+      "coord": {
+        "lat": 51.181,
+        "lng": 14.424
+      },
+      "kind": "field",
+      "rank": 2
+    },
+    {
+      "id": "berlin",
+      "name": "Берлин",
+      "coord": {
+        "lat": 52.52,
+        "lng": 13.405
+      },
+      "kind": "city",
+      "rank": 2
+    }
+  ]
+}

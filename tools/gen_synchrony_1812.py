@@ -21,7 +21,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'data', 'research', 'v39', 'synchrony_1812.json')
 ERA = os.path.join(ROOT, 'chrono', 'src', 'data', 'eras', '1812')
 
-CHAPTERS = ['neman', 'smolensk', 'borodino', 'moscow', 'tarutino', 'maloyaroslavets', 'berezina']
+FRAME = os.path.join(ROOT, 'data', 'research', 'v54', 'frame_1812.json')
+# the chapters in the film's own order: the seven of 1812 and, round them, the prologue and the epilogue (tools/gen_frame_1812.py)
+import glob
+CHAPTERS = [c['id'] for c in sorted((json.load(open(f, encoding='utf-8')) for f in glob.glob(os.path.join(ERA, 'chapters', '*.json'))), key=lambda c: c['order'])]
 def P(name, lat, lng, modern=None):
     p = {'name': name, 'coord': {'lat': lat, 'lng': lng}}
     if modern: p['modernName'] = modern
@@ -32,7 +35,14 @@ REGIONS = [
     {'id': 'army', 'name': 'Армия', 'kind': 'front', 'place': P('Бородино', 55.5258, 35.8211),
      'stands': {'neman': P('Вильна', 54.687, 25.28, 'Вильнюс'), 'smolensk': P('Смоленск', 54.7818, 32.0401), 'borodino': P('Бородино', 55.5258, 35.8211),
                 'moscow': P('Фили', 55.7467, 37.5131), 'tarutino': P('Тарутино', 55.1636, 36.9686), 'maloyaroslavets': P('Малоярославец', 55.0167, 36.4667),
-                'berezina': P('Студянка', 54.3264, 28.3547)}},
+                'berezina': P('Студянка', 54.3264, 28.3547),
+                'austerlitz': P('Аустерлиц', 49.153, 16.876, 'Славков-у-Брна'), 'tilsit': P('Тильзит', 55.081, 21.888, 'Советск'),
+                'finland': P('Або', 60.4518, 22.2666, 'Турку'), 'eve': P('Бухарест', 44.4268, 26.1025), 'campaign-1813': P('Калиш', 51.762, 18.091),
+                'leipzig': P('Лейпциг', 51.34, 12.375), 'paris': P('Париж', 48.8566, 2.3522)}},
+    # the capitals as places of action of their own (the frame of v54): each is active only where the grid has a voice from it
+    {'id': 'paris', 'name': 'Париж', 'kind': 'capital', 'place': P('Париж', 48.8566, 2.3522), 'stands': {}},
+    {'id': 'vienna', 'name': 'Вена', 'kind': 'capital', 'place': P('Вена', 48.2082, 16.3738), 'stands': {}},
+    {'id': 'london', 'name': 'Лондон', 'kind': 'capital', 'place': P('Лондон', 51.5074, -0.1278), 'stands': {}},
     {'id': 'petersburg', 'name': 'Петербург', 'kind': 'capital', 'place': P('Петербург', 59.94, 30.31, 'Санкт-Петербург'), 'stands': {}},
     {'id': 'moscow', 'name': 'Москва', 'kind': 'city', 'place': P('Москва', 55.752, 37.6175), 'stands': {}},
     {'id': 'province', 'name': 'Провинция', 'kind': 'province', 'place': P('Калуга', 54.5138, 36.2612),
@@ -50,7 +60,13 @@ data = json.load(open(SRC, encoding='utf-8'))
 nodes, sources, artworks, skipped = [], {}, [], []
 # a record the cartridge's own library already holds (the manifesto of 25 December, cited by a scene too) is not written twice
 OWN = {s['id'] for s in json.load(open(os.path.join(ERA, 'sources.json'), encoding='utf-8'))}
-for r in data['records']:
+# the frame's records (v54): a record names its edition by the register's id; an edition a scene already cites is not written twice
+frame = json.load(open(FRAME, encoding='utf-8')) if os.path.exists(FRAME) else {'nodes': [], 'editions': {}}
+FRAME_LIB = os.path.join(ERA, 'sources.frame.generated.json')
+if os.path.exists(FRAME_LIB): OWN |= {s['id'] for s in json.load(open(FRAME_LIB, encoding='utf-8'))}
+for r in frame['nodes']:
+    if isinstance(r['source'], str): r['source'] = dict(frame['editions'][r['source']], id=r['source'])
+for r in data['records'] + frame['nodes']:
     if r.get('check', {}).get('status') != 'confirmed':
         skipped.append((r['id'], r.get('check', {}).get('status', 'unchecked'))); continue
     s = r['source']
@@ -77,6 +93,7 @@ for r in data['records']:
     n['provenance'] = {'sourceId': s['id'], 'citationDetail': r['citation_detail'], 'certainty': r['flag']}
     if r.get('place'): n['place'] = P(r['place']['name'], r['place']['lat'], r['place']['lng'], r['place'].get('modern'))
     if r.get('later'): n['later'] = True
+    if r.get('people'): n['people'] = r['people']
     if r.get('artwork'):
         a = r['artwork']
         label = {'maker': a['maker'], 'title': a['title'], 'dateLabel': a['date'], 'medium': a['medium'], 'collection': a['collection']}
