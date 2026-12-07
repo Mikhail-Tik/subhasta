@@ -6,12 +6,14 @@
    of war, to the ground, onto a battlefield — and follow a leader or a column. When nothing moves the page stops drawing.
 
    The main window (ui/dock.ts): the scene — the globe, a battle's plan, its ground at 1:1 — keeps the whole screen; everything
-   else is a tab in one strip at the top and opens one sheet over the scene; the battle's time is one strip at the foot. */
+   else is a tab in one strip at the top and opens one sheet over the scene; the battle's time is one strip at the foot. «Облёт»
+   hands the globe's camera to the viewer (globe/stage.ts): the places with something to see are marked, and a touch opens a
+   small card there. */
 import './ui/styles/fonts.css';
 import './ui/styles/film.css';
 import './ui/styles/room.css';
 import './ui/styles/depth.css';
-import { isoToJdn } from './core/calendar';
+import { formatDual, isoToJdn } from './core/calendar';
 import { Clock } from './core/clock';
 import { loadEra } from './core/load';
 import { CARTRIDGES, DEFAULT_CARTRIDGE, GROUNDS } from './data/eras';
@@ -19,12 +21,14 @@ import rivers from './data/geo/rivers.json';
 import { startBench } from './field3d/bench';
 import { readGrounds } from './field3d/ground';
 import { FieldView } from './field3d/view';
+import type { Spot } from './globe/spots';
 import { Stage } from './globe/stage';
 import { PALETTE } from './globe/tokens';
 import { Altimeter } from './ui/altimeter';
 import { Contents } from './ui/contents';
 import { Dock, type PathStep } from './ui/dock';
 import { FieldBar } from './ui/fieldbar';
+import { roman } from './ui/format';
 import { Room, routeOfHash, type Route } from './ui/room';
 import { ScrollTrack } from './ui/scroll';
 import { Shell } from './ui/shell';
@@ -61,6 +65,8 @@ function start(): void {
       swipeEnd: (velocity) => scroll?.dragEnd(velocity),
       pickFigure: (p) => room?.go(p.kind === 'person' ? { kind: 'person', id: p.id } : p.kind === 'unit' ? { kind: 'unit', id: p.id } : { kind: 'event', id: p.id }),
       pickBattleUnit: (u, b) => room?.go(u.unitId && ix.forces.has(u.unitId) ? { kind: 'unit', id: u.unitId } : { kind: 'battle', id: b.id }),
+      spot: (s) => openSpot(s),
+      tap: () => closeSpot(),
     });
   } catch (e) {
     console.error(e);
@@ -138,7 +144,7 @@ function start(): void {
       if (ground !== g) return;
       /* its sheets, framed by the dock while the ground is open; none of them opens by itself */
       const p = g.panels;
-      dock.add({ id: 'view', label: 'Вид и слои', order: 40, panel: p.card, shown: () => !!ground, hint: 'Куда смотреть, слои, мерка, качество картинки, воздух этого часа' });
+      dock.add({ id: 'view', label: 'Вид и слои', short: 'Вид', order: 40, panel: p.card, shown: () => !!ground, hint: 'Куда смотреть, слои, мерка, качество картинки, воздух этого часа' });
       dock.add({ id: 'pick', label: 'Запись', order: 70, panel: p.pick, transient: true, close: () => ground?.unpick() });
       if (p.lesson) dock.add({ id: 'ground-lesson', label: 'Урок', order: 20, panel: p.lesson, shown: () => !!ground, hint: 'Урок на земле: чьими глазами, что видно отсюда, что скрыто, что знали только из донесений' });
       refresh();
@@ -200,19 +206,19 @@ function start(): void {
     ground: (id, who, time) => { enterField(id, time); eyes = who ?? ''; openGround(); touched(); },
     lessons: () => dock.open('lessons'),
   });
-  dock.add({ id: 'contents', label: 'Что посмотреть', order: 10, panel: contents.element, hint: 'Главы фильма, поля по часам, земля 1:1, уроки — и как управлять камерой',
+  dock.add({ id: 'contents', label: 'Что посмотреть', short: 'Обзор', order: 10, more: () => !!stage.battle, panel: contents.element, hint: 'Главы фильма, поля по часам, земля 1:1, уроки — и как управлять камерой',
     open: () => contents.render({ chapter: clock.frame.chapterIndex, battle: stage.battle?.id ?? null, ground: !!ground }) });
   /* the reading room is one sheet with three doors: the lessons' shelf, the moment's documents, the library */
   const roomSheet = (id: string, route: Route): (() => void) => () => room?.toggle(true, dock.button(id) ?? undefined, route);
   dock.add({ id: 'lessons', label: 'Урок', order: 20, panel: () => room?.element, room: true, shown: () => !ground?.panels.lesson,
     hint: 'Уроки за три минуты: вид с земли, другой взгляд в тот же час, оригинал, вывод учеников',
     open: roomSheet('lessons', { kind: 'index', what: 'lessons' }), close: () => room?.toggle(false) });
-  dock.add({ id: 'hours', label: 'Часы боя', order: 30, panel: fieldBar.element, shown: () => fieldBar.active, hint: 'Фаза этого часа, все фазы по часам, ключ плана',
+  dock.add({ id: 'hours', label: 'Часы боя', short: 'Часы', order: 30, panel: fieldBar.element, shown: () => fieldBar.active, hint: 'Фаза этого часа, все фазы по часам, ключ плана',
     open: () => requestAnimationFrame(() => fieldBar.reveal()) });
-  dock.add({ id: 'sync', label: 'В это же время', order: 50, panel: () => room?.element, room: true,
+  dock.add({ id: 'sync', label: 'В это же время', short: 'Сейчас', order: 50, more: () => !!stage.battle, panel: () => room?.element, room: true,
     hint: 'Что ещё происходило в этот момент: документы, свидетели, отклики со всех мест (клавиша S)',
     open: roomSheet('sync', { kind: 'day' }), close: () => room?.toggle(false) });
-  dock.add({ id: 'library', label: 'Библиотека', order: 60, panel: () => room?.element, room: true,
+  dock.add({ id: 'library', label: 'Библиотека', order: 60, more: () => true, panel: () => room?.element, room: true,
     hint: 'Читальный зал: учебник, статьи, архив, атлас эпохи',
     open: roomSheet('library', { kind: 'index', what: 'textbook' }), close: () => room?.toggle(false) });
 
@@ -250,12 +256,97 @@ function start(): void {
     shell.stale(); touched();
   }
   shell.lessonButton.addEventListener('click', () => setLesson());
+  /* a phone keeps the strip's switches under «Ещё»: the way to Subhasta, «Только поле» on the ground, the projector */
+  dock.extras = () => {
+    const out: { label: string; run(): void; pressed?: boolean; href?: string }[] = [];
+    const clean = shell.tools.querySelector<HTMLButtonElement>('.cg-g-clean');
+    if (clean) out.push({ label: 'Только поле', run: () => clean.click() });
+    out.push({ label: 'Проектор (крупно, для класса)', run: () => setLesson(true) });
+    if (shell.home) out.push({ label: '← Subhasta', run: () => {}, href: shell.home.href });
+    return out;
+  };
+
+  /* ───────── «Облёт»: the free camera, and a place's card ───────── */
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const freeButton = document.createElement('button');
+  freeButton.type = 'button'; freeButton.className = 'cg-tool cg-free-btn';
+  const labelFree = (on: boolean): void => {
+    freeButton.textContent = on ? '↺ К фильму' : 'Облёт';
+    freeButton.setAttribute('aria-pressed', String(on));
+    freeButton.title = on ? 'Вернуть камеру фильма (Esc)' : 'Свободная камера: тяните Землю, колесом или щипком — ближе, двойным касанием — перелёт; камера остаётся там, где её оставили';
+  };
+  labelFree(false);
+  freeButton.addEventListener('click', () => { if (stage.freeFlight) stage.leaveFree(); else stage.enterFree(); touched(); });
+  shell.tools.prepend(freeButton);
+  const freeHint = document.createElement('p');
+  freeHint.className = 'cg-free-hint'; freeHint.setAttribute('aria-live', 'polite');
+  freeHint.textContent = coarse ? 'Облёт: ведите — вращать Землю · щипок — ближе · двумя пальцами — повернуть и наклонить · двойное касание — перелёт'
+    : 'Облёт: тяните — вращать Землю · колесо — ближе · правой кнопкой — повернуть и наклонить · двойной щелчок — перелёт · Esc — к фильму';
+  shell.element.append(freeHint);
+  let hintTimer = 0;
+  const spotCard = document.createElement('section');
+  spotCard.className = 'cg-spotcard'; spotCard.hidden = true; spotCard.setAttribute('role', 'dialog');
+  shell.element.append(spotCard);
+  let spotNow: Spot | null = null;
+  function closeSpot(): void {
+    if (!spotNow) return;
+    spotNow = null; stage.spots.active = null; spotCard.hidden = true; dirty = true;
+  }
+  /* a place touched in free flight: the camera flies there, and the card says what there is — only what the cartridge holds */
+  function openSpot(sp: Spot): void {
+    spotNow = sp; stage.spots.active = sp.id;
+    const b = sp.battleId ? ix.battles.get(sp.battleId) : undefined, c = sp.chapter !== undefined ? ix.chapters[sp.chapter] : undefined;
+    stage.flyFree(sp.lat, sp.lng, b ? Math.max(60, b.extentKm * 12) : 180, 40);
+    const title = b?.name ?? c?.title ?? sp.name;
+    const kick = document.createElement('p'); kick.className = 'cg-spotcard-kick';
+    kick.textContent = [c ? `Глава ${roman(c.order)} «${c.title}»` : '', b ? formatDual(b.date.start, b.date.end, ' г.', ix.dual) : c?.dateDisplay ?? ''].filter(Boolean).join(' · ');
+    const h = document.createElement('h3'); h.textContent = title;
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'cg-spotcard-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Закрыть карточку');
+    x.addEventListener('click', () => closeSpot());
+    const acts = document.createElement('div'); acts.className = 'cg-spotcard-acts';
+    const act = (label: string, fn: () => void, main = false): void => {
+      const a = document.createElement('button'); a.type = 'button'; a.textContent = label; if (main) a.className = 'cg-spotcard-go';
+      a.addEventListener('click', () => { fn(); touched(); }); acts.append(a);
+    };
+    if (b && hasGround(b.id)) act('Земля 1:1', () => { closeSpot(); enterField(b.id); openGround(); }, true);
+    if (b) act('План по часам', () => { closeSpot(); enterField(b.id); });
+    act('В это же время', () => { stage.release(); clock.flyTo(b ? ix.tOfDay(isoToJdn(b.date.start) + 0.5) : c!.timelineStart); dock.open('sync'); });
+    if (c) act('Глава фильма', () => { closeSpot(); stage.leaveFree(); clock.flyTo(c.timelineStart); });
+    const note = document.createElement('p'); note.className = 'cg-spotcard-note';
+    note.textContent = b && !hasGround(b.id) ? 'Земля 1:1 — в работе.' : '';
+    note.hidden = !note.textContent;
+    spotCard.replaceChildren(x, kick, h, acts, note);
+    spotCard.setAttribute('aria-label', title);
+    spotCard.hidden = false; spotCard.style.visibility = 'hidden';
+    dirty = true;
+  }
+  /** The card stands over its place, inside the screen and clear of the strip. */
+  const placeCard = (): void => {
+    if (!spotNow) return;
+    const a = stage.spots.anchor(spotNow.id);
+    if (!a) { spotCard.style.visibility = 'hidden'; return; }
+    const w = spotCard.offsetWidth, h = spotCard.offsetHeight, top = shell.top.getBoundingClientRect().bottom + 10;
+    const x = Math.min(innerWidth - w - 10, Math.max(10, a.x - w / 2));
+    let y = a.y - h - 26;
+    if (y < top) y = a.y + 26;
+    spotCard.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+    spotCard.style.visibility = 'visible';
+  };
+  stage.onFree = (on) => {
+    shell.element.classList.toggle('cg-free', on);
+    labelFree(on);
+    if (on) { freeHint.classList.add('cg-on'); clearTimeout(hintTimer); hintTimer = window.setTimeout(() => freeHint.classList.remove('cg-on'), 7000); }
+    else { closeSpot(); freeHint.classList.remove('cg-on'); }
+    altimeter.set(stage.currentLevel, stage.following);
+    shell.stale(); dirty = true;
+  };
   shell.lessonExit.addEventListener('click', () => setLesson(false));
   addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement | null)?.closest?.('input,textarea,select')) return;
     const k = e.key.toLowerCase();
     if (k === 'h' || k === 'р') { setLesson(); e.preventDefault(); }
     else if (k === 'escape' && lesson) { setLesson(false); e.preventDefault(); }
+    else if (k === 'escape' && stage.freeFlight) { if (spotNow) closeSpot(); else stage.leaveFree(); e.preventDefault(); touched(); }
     else if ((k === 'pagedown' || k === 'pageup') && stage.battle && !ground) { stepPhase(k === 'pagedown' ? 1 : -1); e.preventDefault(); }
   });
   shell.onQuote = (nodeId) => room?.openNode(nodeId);
@@ -271,9 +362,9 @@ function start(): void {
     return boxes;
   };
   scroll = new ScrollTrack(shell.element, ix, clock, {
-    touched, release: () => stage.release(), zoom: (dy) => { stage.zoomBy(dy); dirty = true; },
-    /* over a battle's plan the wheel brings the plan nearer: the film stands on the battle's day */
-    field: () => !!stage.battle,
+    touched, release: () => stage.release(), zoom: (dy, x, y) => { stage.zoomBy(dy, x, y); dirty = true; },
+    /* over a battle's plan, and in free flight, the wheel brings the picture nearer: the film keeps its time */
+    field: () => !!stage.battle || stage.freeFlight,
   });
   const timeline = new Timeline(shell.timeline, ix, {
     scrub: (t) => { stage.release(); clock.scrubTo(t); },
@@ -299,6 +390,7 @@ function start(): void {
     room?.update(frame);
     timeline.update(frame, clock.playing);
     stage.draw(frame, dt, shell.keep());
+    placeCard();
     altimeter.height(stage.distanceKm);
     if (frame.chapterIndex !== chapter) {
       chapter = frame.chapterIndex;
@@ -332,7 +424,7 @@ function start(): void {
   requestAnimationFrame(tick);
 
   /* for the measuring tools and for a curious console */
-  window.__chrono = { ix, clock, stage, room, dock, seek: (t: number): void => { clock.scrubTo(t); for (let i = 0; i < 200; i++) clock.update(0.05); dirty = true; }, field: enterField, leaveField,
+  window.__chrono = { ix, clock, stage, room, dock, openSpot, closeSpot, seek: (t: number): void => { clock.scrubTo(t); for (let i = 0; i < 200; i++) clock.update(0.05); dirty = true; }, field: enterField, leaveField,
     ground: () => ground, openGround, closeGround, minutes: (m: number) => fieldBar.setMinutes(m) };
 }
 

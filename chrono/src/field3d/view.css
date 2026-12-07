@@ -72,14 +72,22 @@
 
 /* the data's notice, as its licence asks: just above the strip of time, out of the sheet's way */
 .cg-g-credit{position:absolute;right:var(--side);bottom:calc(var(--bottom) + var(--ts-h) + .45rem);max-width:min(44rem,60vw);margin:0;text-align:right;
-  font:400 max(.56rem,8.5px)/1.35 var(--mono);color:rgba(242,236,225,.78);text-shadow:0 0 .2rem rgba(7,9,13,.95),0 0 .6rem rgba(7,9,13,.8);pointer-events:none;
+  font:400 max(.56rem,8.5px)/1.35 var(--mono);color:rgba(242,236,225,.78);text-shadow:0 0 .2rem rgba(7,9,13,.95),0 0 .6rem rgba(7,9,13,.8);cursor:pointer;
   transition:right .3s ease,bottom .3s ease}
+.cg-g-credit:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+/* the whole notice on a wide screen; the disclaimer too, once asked for */
+.cg-g-credit-short,.cg-g-credit-more{display:none}
+.cg-g-credit-open .cg-g-credit-more{display:inline}
 .cg-open-panel .cg-g-credit{right:calc(var(--panel) + 1rem)}
 
 @media (max-width:760px),(max-aspect-ratio:4/5){
   .cg-g-card h3{font-size:19px}
   .cg-g-toggles{grid-template-columns:1fr 1fr}
+  /* a phone: one line; a touch opens the whole notice and its disclaimer */
   .cg-g-credit{bottom:calc(var(--bottom) + var(--ts-h) + 4px);left:12px;right:12px;max-width:none;text-align:left}
+  .cg-g-credit:not(.cg-g-credit-open) .cg-g-credit-short{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cg-g-credit:not(.cg-g-credit-open) .cg-g-credit-full{display:none}
+  .cg-g-credit-open{padding:.45rem .55rem;background:rgba(9,12,18,.82);border:1px solid var(--hair)}
   .cg-open-sheet .cg-g-credit{bottom:calc(var(--sheet-h) + var(--ts-h) + 14px);right:12px}
 }
 

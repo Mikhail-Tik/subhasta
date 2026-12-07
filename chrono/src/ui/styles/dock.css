@@ -38,6 +38,7 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
 .cg-dt-on,.cg-dt-on:hover{color:var(--gold);background:rgba(212,175,55,.12)}
 .cg-dt-on::before{content:"";position:absolute;left:-1px;right:0;top:-1px;height:2px;background:var(--gold)}
 .cg-dt b{font:500 .86em/1 var(--mono);color:var(--gold)}
+.cg-dt-s,.cg-dt[data-sheet="more"]{display:none}
 .cg-dt-empty b{display:none}
 .cg-dt-transient{font-style:italic}
 /* on a battlefield the tabs of the place come first; the contents of the whole film go to the end */
@@ -111,6 +112,48 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
 .cg-short{display:none}
 .cg-ts button:focus-visible{outline:1px solid var(--gold);outline-offset:-2px}
 
+/* «Ещё» on a phone: the tabs that wait there and the strip's switches, one under another */
+.cg-more{display:grid;gap:.45rem}
+.cg-more-it{appearance:none;margin:0;padding:.85rem 1rem;text-align:left;cursor:pointer;text-decoration:none;font:500 15px/1.2 var(--sans);color:var(--parchment);
+  background:rgba(7,9,13,.35);border:1px solid var(--hair)}
+.cg-more-it:hover,.cg-more-it[aria-pressed="true"]{color:var(--gold);border-color:rgba(212,175,55,.6)}
+
+/* ───────── «Облёт»: the free camera ───────── */
+.cg-free-btn{color:var(--gold);border-color:rgba(212,175,55,.5);background:rgba(212,175,55,.07)}
+.cg-free-btn[aria-pressed="true"]{color:var(--obsidian);background:var(--gold);border-color:var(--gold)}
+.cg-free-btn[aria-pressed="true"]:hover{color:var(--obsidian);background:#e2c25a}
+.cg-in-field .cg-free-btn,.cg-lesson .cg-free-btn{display:none}
+/* the film's titles step aside while the viewer flies: the chapter's line and the line of time stay */
+.cg-free .cg-film,.cg-free .cg-quote,.cg-free .cg-hint,.cg-free .cg-h1,.cg-free .cg-sub{visibility:hidden}
+.cg-free-hint{position:absolute;z-index:4;left:50%;bottom:calc(var(--bottom) + 4.6rem);translate:-50% 0;max-width:min(52rem,calc(100% - 2*var(--side)));margin:0;padding:.55rem .9rem;
+  font:500 max(.72rem,11px)/1.4 var(--sans);color:var(--parchment);text-align:center;text-wrap:balance;background:rgba(9,12,18,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border:1px solid var(--hair);opacity:0;pointer-events:none;transition:opacity .5s ease}
+.cg-free-hint.cg-on{opacity:1}
+/* a place with something to see: a gold mark and its name; pressed while its card is open */
+.cg-spot{position:absolute;left:0;top:0;translate:-.42rem -50%;appearance:none;margin:0;padding:.25rem .55rem .25rem 0;display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;
+  background:none;border:0;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s ease;will-change:transform,opacity;
+  font:600 italic max(.95rem,13px)/1 var(--serif);color:var(--parchment);text-shadow:0 0 .2rem rgba(7,9,13,.95),0 0 .6rem rgba(7,9,13,.85)}
+.cg-spot-on{opacity:1;pointer-events:auto}
+.cg-spot i{flex:none;width:.85rem;height:.85rem;border:1.5px solid var(--gold);background:rgba(212,175,55,.3);transform:rotate(45deg);box-shadow:0 0 0 .3rem rgba(212,175,55,.12)}
+.cg-spot:hover span,.cg-spot-active span{color:var(--gold)}
+.cg-spot-active i{background:var(--gold)}
+.cg-spot:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+/* the card of a place: what there is to see there */
+.cg-spotcard{position:absolute;left:0;top:0;z-index:6;width:min(21rem,calc(100vw - 20px));margin:0;padding:.85rem 1rem .95rem;display:grid;gap:.5rem;
+  background:rgba(9,12,18,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--hair);border-top:2px solid var(--gold);color:var(--parchment)}
+.cg-spotcard h3{margin:0;padding-right:1.8rem;font:500 max(1.3rem,18px)/1.1 var(--serif);text-wrap:balance}
+.cg-spotcard-kick{margin:0;padding-right:1.8rem;font:500 max(.6rem,9.5px)/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.cg-spotcard-x{position:absolute;top:.25rem;right:.3rem;appearance:none;width:2.2rem;height:2.2rem;padding:0;margin:0;background:none;border:0;cursor:pointer;font:300 1.35rem/1 var(--sans);color:rgba(242,236,225,.62)}
+.cg-spotcard-x:hover{color:var(--gold)}
+.cg-spotcard-acts{display:flex;flex-wrap:wrap;gap:.35rem}
+.cg-spotcard-acts button{appearance:none;margin:0;padding:.45rem .7rem;cursor:pointer;font:500 max(.8rem,12px)/1.2 var(--sans);color:var(--parchment);background:rgba(7,9,13,.4);border:1px solid var(--hair)}
+.cg-spotcard-acts button:hover{color:var(--gold);border-color:rgba(212,175,55,.6)}
+.cg-spotcard-acts .cg-spotcard-go{color:var(--obsidian);background:var(--gold);border-color:var(--gold)}
+.cg-spotcard-acts .cg-spotcard-go:hover{color:var(--obsidian);background:#e2c25a}
+.cg-spotcard-note{margin:0;font:400 max(.74rem,11px)/1.4 var(--sans);color:rgba(242,236,225,.6)}
+.cg-spotcard button:focus-visible{outline:1px solid var(--gold);outline-offset:-2px}
+.cg-lesson .cg-spotcard,.cg-lesson .cg-spot,.cg-lesson .cg-free-hint{display:none!important}
+
 /* the projector and «Только поле» keep the picture alone */
 .cg-lesson .cg-ts,.cg-lesson .cg-sheet{display:none!important}
 
@@ -156,13 +199,19 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
 /* ───────── a phone held upright, a narrow window ───────── */
 @media (max-width:760px),(max-aspect-ratio:4/5){
   .cg{--strip-t:max(8px,calc(env(safe-area-inset-top,0px) + 4px));--strip-h:40px;--ts-h:46px}
-  /* one row: the way back, the tabs and the switches slide sideways under the thumb */
-  .cg-top,.cg-in-field .cg-top{left:0;right:0;max-width:none;gap:.45rem;padding:0 var(--side);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 18px),transparent)}
+  /* one row, the whole width: the way back, the tabs under short names, «Ещё» for the rest; nothing slides out of sight */
+  .cg-top,.cg-in-field .cg-top{left:0;right:0;max-width:none;gap:.4rem;padding:0 8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
   .cg-top::-webkit-scrollbar{display:none}
-  .cg-in-field .cg-dtabs{margin-left:0}
+  .cg-in-field .cg-dtabs{margin-left:auto}
+  .cg-dtabs{margin-left:auto}
   .cg-path{flex:none}
-  .cg-path>:not(.cg-keep),.cg-in-field .cg-path .cg-home{display:none}
+  .cg-path>:not(.cg-keep),.cg-path .cg-home{display:none}
+  .cg-dt-l,.cg-dt[data-more="1"]{display:none}
+  .cg-dt-s{display:inline}
+  .cg-dt[data-sheet="more"]{display:inline-flex}
+  .cg-dt[data-sheet="more"][hidden]{display:none}
+  .cg-tools .cg-link-lesson,.cg-tools .cg-g-clean{display:none}
+  .cg-clean .cg-tools .cg-g-clean{display:block}
   .cg-path .cg-crumb-sep{display:none}
   /* the switch keeps only the other view: «Земля 1:1» from the plan, «План» from the ground */
   .cg-crumb-switch [aria-pressed="true"]{display:none}
@@ -170,8 +219,10 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
   .cg-path button.cg-crumb.cg-keep::before{content:"‹ ";color:var(--gold)}
   .cg-crumb-switch .cg-crumb{padding:0 .7rem}
   .cg-crumb-switch .cg-crumb-wip{display:none}
-  .cg-dt{padding:0 .8rem}
-  .cg-tool{padding:0 .75rem}
+  .cg-dt{padding:0 .68rem}
+  .cg-tool{padding:0 .7rem}
+  .cg-free-hint{bottom:calc(var(--bottom) + 92px);font-size:12px}
+  .cg-spot{font-size:14px}
   .cg-title{top:calc(var(--strip-b) + 14px)}
   .cg-sheet,.cg-sheet-room{left:0;right:0;top:auto;bottom:0;width:auto;height:52%;border-left:0;transition:transform .3s cubic-bezier(.2,.75,.25,1)}
   .cg-sheet-room{height:60%}
@@ -199,6 +250,47 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
   .cg-c-keys dd{margin-bottom:.35rem}
 }
 @media (pointer:coarse){
-  .cg-dt,.cg-tool,.cg-crumb-switch .cg-crumb{min-height:40px}
+  .cg-dt,.cg-tool,.cg-crumb-switch .cg-crumb{min-height:34px}
+}
+
+/* ───────── soft shapes (the owner, 6 December: «срезаем углы… плавно и приятно для глаза») ─────────
+   Corners by rank, not one radius for all: a bar or a sheet 10 px, the pill inside a bar 7 px, a button 6 px; the strip of time,
+   the switches and the hint are capsules. Hair rules and matte glass stay; no shadows but a hair ring of gold for what is open. */
+.cg{--r-box:10px;--r-in:7px;--r-btn:6px;--sheet-w:min(27rem,36vw)}
+.cg-dtabs,.cg-crumb-switch{border-left:1px solid var(--hair);border-radius:var(--r-box);padding:3px;gap:2px}
+.cg-dt,.cg-crumb-switch .cg-crumb{border-left:0;border-radius:var(--r-in)}
+.cg-crumb-switch .cg-crumb+.cg-crumb{border-left:0}
+.cg-dt-on::before{content:none}
+.cg-dt-on,.cg-dt-on:hover,.cg-crumb-switch [aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(212,175,55,.5)}
+.cg-tool,.cg-lesson-exit{border-radius:999px}
+.cg-sheet{width:var(--sheet-w);border-radius:var(--r-box) 0 0 0}
+.cg-sheet-room{width:clamp(30rem,38%,46rem)}
+.cg-sheet-x{border-radius:var(--r-btn)}
+.cg-sheet-x:hover{background:rgba(242,236,225,.06)}
+.cg-ts{border-radius:999px;padding:0 .45rem 0 .3rem}
+.cg-ts-rates{border-radius:999px;overflow:hidden}
+.cg-ts-rate,.cg-ts-stand{border-radius:999px}
+.cg-ts-time,.cg-ts-step{border-radius:var(--r-btn)}
+.cg-spotcard{border-radius:var(--r-box)}
+.cg-free-hint{border-radius:999px;padding:.55rem 1.15rem}
+.cg-spotcard-acts button,.cg-c-btn,.cg-more-it,.cg-c-row,.cg-fb-stop,.cg-g-views button,.cg-g-bat button,.cg-g-live button,.cg-gls button,.cg-gls a,
+.cg-r-cta,.cg-r-tab,.cg-gls textarea,.cg-gls-keep input,.cg-alt-follow select{border-radius:var(--r-btn)}
+.cg-r-now,.cg-r-map,.cg-g-caption,.cg-g-credit-open{border-radius:8px}
+.cg-gls-sheet img,.cg-r-sheet img{border-radius:var(--r-btn)}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  .cg-sheet,.cg-sheet-room{width:auto;border-radius:var(--r-box) var(--r-box) 0 0}
+}
+
+/* ───────── cards the engines put up by themselves — a figure looked at on the pause (.cg-g-inspect), a person (.cg-person-card) —
+   take the sheet's place and look: at the right on a wide screen, from the foot on a phone; the dock gives them × and Esc ───────── */
+.cg .cg-g-inspect,.cg .cg-person-card{position:absolute;z-index:6;left:auto;right:0;top:calc(var(--strip-b) + .75rem);bottom:0;width:var(--sheet-w);max-width:none;height:auto;max-height:none;
+  margin:0;padding:2.9rem 1.3rem 1.6rem;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;pointer-events:auto;user-select:text;-webkit-user-select:text;
+  transform:none;translate:none;background:rgba(9,12,18,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--hair);border-right:0;border-bottom:0;
+  border-radius:var(--r-box) 0 0 0;box-shadow:none;color:var(--parchment);font-family:var(--sans);visibility:visible;opacity:1}
+.cg .cg-g-inspect>.cg-sheet-x,.cg .cg-person-card>.cg-sheet-x,.cg .cg-g-inspect>.cg-x,.cg .cg-person-card>.cg-x{position:absolute;top:.35rem;right:.35rem;z-index:2}
+.cg-lesson .cg-g-inspect,.cg-lesson .cg-person-card,.cg-clean .cg-g-inspect,.cg-clean .cg-person-card{display:none!important}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  .cg .cg-g-inspect,.cg .cg-person-card{left:0;right:0;top:auto;width:auto;height:52%;border-left:0;border-radius:var(--r-box) var(--r-box) 0 0;
+    padding:2.6rem var(--side) calc(var(--bottom) + 1rem)}
 }
 @media (prefers-reduced-motion:reduce){.cg-sheet,.cg-sheet-shut,.cg-ts,.cg-top{transition:none}}

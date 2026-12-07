@@ -4,12 +4,23 @@
    at the top, as the tabs of a window are: a tab opens one sheet over the scene (at the right on a wide screen; from the foot on
    a phone, with a handle to pull it down), × or Esc puts it away, and another tab takes its place — never two at once. The strip
    also says where the eye is (the globe, a battle, its ground: each a step back) and carries the switches that clear the screen.
-   The dock only frames what its owners give it; nothing opens by itself. */
+   On a phone every tab fits the width: short names, and the rarer ones under «Ещё», a sheet of its own. The dock only frames what
+   its owners give it; nothing opens by itself.
+
+   A card that another part of the page puts up by itself — a figure looked at on the pause (`.cg-g-inspect`), a person
+   (`.cg-person-card`) — is a sheet too: it takes the sheet's place and look (dock.css), gets a × when it has none, Esc puts it
+   away, and it and the dock's own sheet are never open together. Putting it away clicks its own × when it has one, else hides
+   it; either way it hears `cg-close`. */
+const OUTSIDE = '.cg-g-inspect, .cg-person-card';
 
 export interface Sheet {
   id: string;
   /** the tab's name in the strip */
   label: string;
+  /** its name on a phone, where the strip has room for short ones */
+  short?: string;
+  /** on a phone the tab waits under «Ещё» (asked again on every refresh) */
+  more?(): boolean;
   /** a line under the pointer */
   hint?: string;
   /** what the sheet shows; a function when its owner is made later (the reading room) */
@@ -27,6 +38,9 @@ export interface Sheet {
   /** where its tab stands in the strip (smaller first), so the tabs keep their places as the views change */
   order?: number;
 }
+
+/** A switch the strip carries that a phone keeps under «Ещё»: its name and what it does. */
+export interface Extra { label: string; run(): void; pressed?: boolean; href?: string }
 
 export interface PathStep {
   label: string;
@@ -56,6 +70,10 @@ export class Dock {
   private readonly grip = el('div', 'cg-sheet-grip');
   private readonly sheets = new Map<string, { s: Sheet; tab: HTMLButtonElement | null }>();
   private cur: string | null = null;
+  /* «Ещё»: on a phone, the tabs that wait there and the strip's switches, as one list */
+  private readonly moreList = el('nav', 'cg-more');
+  /** the switches a phone keeps under «Ещё» (the page's: «Только поле», «Проектор», the way to Subhasta) */
+  extras: () => Extra[] = () => [];
   /* while the dock itself opens or closes an owner's sheet, the owner's own news of it is not news */
   private quiet = false;
   private readonly narrow = matchMedia('(max-width:760px),(max-aspect-ratio:4/5)');
@@ -78,23 +96,39 @@ export class Dock {
     root.append(this.frame);
     this.tabs.setAttribute('role', 'group'); this.tabs.setAttribute('aria-label', 'Вкладки');
     this.pull();
-    /* Esc puts the sheet away before anything else hears it (the ground's own Esc brings back the panels it cleared) */
+    this.moreList.setAttribute('aria-label', 'Ещё');
+    this.add({ id: 'more', label: 'Ещё', order: 95, panel: this.moreList, hint: 'Остальные вкладки и переключатели',
+      shown: () => this.narrow.matches && this.moreItems().length > 0, open: () => this.drawMore() });
+    /* Esc puts the sheet away before anything else hears it (the ground's own Esc brings back the panels it cleared); a card put
+       up from outside goes first, being the newer */
     addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape' || !this.cur || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key !== 'Escape' || e.metaKey || e.ctrlKey || e.altKey) return;
+      const out = this.outsideShown();
+      if (!out.length && !this.cur) return;
       e.preventDefault(); e.stopImmediatePropagation();
-      this.close();
+      if (out.length) this.closeOutside(out[out.length - 1]!); else this.close();
     }, true);
+    /* the cards from outside: watched as they come and go (the ground's marks, redrawn every frame, are not looked into) */
+    new MutationObserver((ms) => {
+      for (const m of ms) {
+        const t = m.target as Element;
+        const hit = m.type === 'attributes' ? !!t.matches?.(OUTSIDE)
+          : !t.closest?.('.cg-g-marks') && (!!t.closest?.(OUTSIDE) || [...m.addedNodes, ...m.removedNodes].some((n) => n instanceof Element && (n.matches(OUTSIDE) || !!n.querySelector(OUTSIDE))));
+        if (hit) { this.outsideChanged(); return; }
+      }
+    }).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
     addEventListener('resize', () => this.layout());
-    this.narrow.addEventListener?.('change', () => this.layout());
+    this.narrow.addEventListener?.('change', () => { this.refresh(); this.layout(); });
   }
 
   /** The sheet open now, or null. */
   get current(): string | null { return this.cur; }
   /** The box the sheet takes, or null. */
   get rect(): DOMRect | null { return this.cur ? this.frame.getBoundingClientRect() : null; }
-  /** The sheet's size as laid out (not where its slide has it this instant), or null when none is open. */
+  /** The sheet's size as laid out (not where its slide has it this instant) — the dock's own or a card from outside — or null. */
   get size(): { w: number; h: number; side: boolean } | null {
-    return this.cur ? { w: this.frame.offsetWidth, h: this.frame.offsetHeight, side: !this.narrow.matches } : null;
+    const e = this.cur ? this.frame : this.outsideShown()[0];
+    return e ? { w: e.offsetWidth, h: e.offsetHeight, side: !this.narrow.matches } : null;
   }
   /** A tab's own button (the reading room writes its count into it). */
   button(id: string): HTMLButtonElement | null { return this.sheets.get(id)?.tab ?? null; }
@@ -103,7 +137,7 @@ export class Dock {
     this.remove(s.id);
     const tab = el('button', `cg-dt${s.transient ? ' cg-dt-transient' : ''}`);
     tab.type = 'button'; tab.dataset.sheet = s.id; tab.dataset.order = String(s.order ?? 100);
-    tab.append(el('span', '', s.label));
+    tab.append(el('span', 'cg-dt-l', s.label), el('span', 'cg-dt-s', s.short ?? s.label));
     if (s.hint) tab.title = s.hint;
     tab.setAttribute('aria-controls', 'cg-sheet'); tab.setAttribute('aria-expanded', 'false');
     tab.addEventListener('click', () => { if (this.cur === s.id) this.close(); else this.open(s.id); });
@@ -131,6 +165,8 @@ export class Dock {
     const panel = this.panelOf(e.s);
     if (!panel) return;
     const prev = this.cur ? this.sheets.get(this.cur) : null;
+    /* one sheet at a time: a card put up from outside gives way */
+    for (const o of this.outsideShown()) this.closeOutside(o);
     this.calm(() => {
       /* the reading room keeps itself open when only its tab changes; any other sheet is put away */
       if (prev && this.panelOf(prev.s) !== panel) prev.s.close?.();
@@ -177,11 +213,35 @@ export class Dock {
   /** Asks every tab whether it is offered now; a sheet no longer offered is put away. */
   refresh(): void {
     for (const [id, { s, tab }] of this.sheets) {
+      if (id === 'more') continue;
       const on = s.transient ? this.cur === id : (s.shown?.() ?? true);
-      if (tab) tab.hidden = !on;
+      if (tab) { tab.hidden = !on; tab.dataset.more = s.more?.() ? '1' : ''; }
       if (!on && this.cur === id && !s.transient) this.close();
     }
+    /* «Ещё» last: it is offered while something waits under it */
+    const more = this.sheets.get('more');
+    if (more?.tab) { const on = more.s.shown?.() ?? false; more.tab.hidden = !on; if (!on && this.cur === 'more') this.close(); }
+    if (this.cur === 'more') this.drawMore();
     this.sync();
+  }
+  /** What waits under «Ещё» on a phone: the tabs that go there now, then the page's switches. */
+  private moreItems(): { label: string; run(): void; on?: boolean; href?: string }[] {
+    const out: { label: string; run(): void; on?: boolean; href?: string }[] = [];
+    for (const [id, { s }] of this.sheets) {
+      if (id === 'more' || s.transient || !(s.shown?.() ?? true) || !s.more?.()) continue;
+      out.push({ label: s.label, run: () => this.open(id), on: this.cur === id });
+    }
+    for (const x of this.extras()) out.push({ label: x.label, run: () => { this.close(); x.run(); }, on: !!x.pressed, ...(x.href ? { href: x.href } : {}) });
+    return out;
+  }
+  private drawMore(): void {
+    this.moreList.replaceChildren();
+    for (const it of this.moreItems()) {
+      const b = it.href ? el('a', 'cg-more-it', it.label) as HTMLAnchorElement : el('button', 'cg-more-it', it.label);
+      if (b instanceof HTMLAnchorElement) b.href = it.href!; else { b.type = 'button'; b.addEventListener('click', () => it.run()); }
+      if (it.on) b.setAttribute('aria-pressed', 'true');
+      this.moreList.append(b);
+    }
   }
 
   /** Where the eye is, as steps back: Subhasta · Глобус › Бородинское сражение › План | Земля 1:1. */
@@ -236,21 +296,50 @@ export class Dock {
   }
   private after(): void { this.refresh(); this.layout(); }
   private sync(): void {
+    /* a tab that waits under «Ещё» on a phone lights «Ещё» while its sheet is open */
+    const under = !!this.cur && this.cur !== 'more' && !!this.sheets.get(this.cur)?.s.more?.();
     for (const [id, { tab }] of this.sheets) {
       if (!tab) continue;
+      const on = this.cur === id || (id === 'more' && under && this.narrow.matches);
       tab.setAttribute('aria-expanded', String(this.cur === id));
-      tab.classList.toggle('cg-dt-on', this.cur === id);
+      tab.classList.toggle('cg-dt-on', on);
     }
   }
-  /** The room the sheet takes, told to the page (the scene moves aside) and to the styles (the time strip makes way). */
+  /** The room the sheet takes — the dock's own or a card from outside — told to the page (the scene moves aside) and to the
+   *  styles (the time strip makes way). */
   private layout(): void {
-    const r = this.root, open = !!this.cur, narrow = this.narrow.matches;
-    r.classList.toggle('cg-open-panel', open && !narrow);
-    r.classList.toggle('cg-open-sheet', open && narrow);
-    if (!open) { r.style.removeProperty('--panel'); r.style.removeProperty('--sheet-h'); this.onLayout(); return; }
-    r.style.setProperty('--panel', narrow ? '0px' : `${this.frame.offsetWidth}px`);
-    r.style.setProperty('--sheet-h', narrow ? `${this.frame.offsetHeight}px` : '0px');
+    const r = this.root, e = this.cur ? this.frame : this.outsideShown()[0], narrow = this.narrow.matches;
+    r.classList.toggle('cg-open-panel', !!e && !narrow);
+    r.classList.toggle('cg-open-sheet', !!e && narrow);
+    if (!e) { r.style.removeProperty('--panel'); r.style.removeProperty('--sheet-h'); this.onLayout(); return; }
+    r.style.setProperty('--panel', narrow ? '0px' : `${e.offsetWidth}px`);
+    r.style.setProperty('--sheet-h', narrow ? `${e.offsetHeight}px` : '0px');
     this.onLayout();
+  }
+  /* ───────── cards from outside ───────── */
+  private outsideShown(): HTMLElement[] {
+    return [...this.root.querySelectorAll<HTMLElement>(OUTSIDE)].filter((e) => !e.hidden && !e.closest('[hidden]') && getComputedStyle(e).display !== 'none');
+  }
+  private outsideChanged(): void {
+    const shown = this.outsideShown();
+    for (const e of shown) {
+      if (e.querySelector(':scope > .cg-x, :scope > .cg-sheet-x, :scope > [data-close]')) continue;
+      const x = el('button', 'cg-sheet-x cg-outside-x', '×');
+      x.type = 'button'; x.setAttribute('aria-label', 'Закрыть (Esc)'); x.title = 'Закрыть (Esc)';
+      x.addEventListener('click', () => this.closeOutside(e));
+      e.prepend(x);
+    }
+    /* one sheet at a time: the dock's own gives way to a card that has just come up */
+    if (shown.length && this.cur) this.close();
+    this.layout();
+  }
+  /** Puts a card from outside away: its own × when it has one, else hidden; it hears `cg-close` either way. */
+  private closeOutside(e: HTMLElement): void {
+    const own = e.querySelector<HTMLElement>(':scope .cg-x:not(.cg-outside-x), :scope [data-close]');
+    if (own) own.click();
+    if (this.outsideShown().includes(e)) e.hidden = true;
+    e.dispatchEvent(new CustomEvent('cg-close', { bubbles: true }));
+    this.layout();
   }
   /** On a phone the sheet is pulled down by its handle (or its top edge) and goes away past a quarter of its height. */
   private pull(): void {

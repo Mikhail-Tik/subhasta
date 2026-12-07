@@ -2,8 +2,14 @@
 
    A frame says where the camera is, where the sun stands, what the air is like and how far each line has come; the stage sets
    those and renders. It keeps no story of its own. The only thing it adds is the viewer's own hand: a drag turns the camera a
-   little, a pinch brings it nearer, a glance goes to another region of the same moment — and when the hand lets go the camera
-   eases back to where the film has it. A finger drawn up or down the picture is not the stage's: it scrolls the film. */
+   little, a glance goes to another region of the same moment — and when the hand lets go the camera eases back to where the
+   film has it. A finger drawn up or down the picture is not the stage's: it scrolls the film.
+
+   «Облёт», the free camera: a pinch, a double tap, a long drag or the button hand the camera to the viewer for good. A drag
+   turns the Earth under it (the point under the finger stays under the finger), the wheel and a pinch bring it from orbit down to
+   a few kilometres, two fingers turn and tilt it, a double tap flies to the point. Flights go on a damped spring and rise over a
+   long way; nothing eases back by itself — «К фильму» brings the film's camera back on the same spring. Time is still the
+   film's: everything drawn is a function of t, only the camera is the viewer's. */
 import * as THREE from 'three';
 import type { EraIndex } from '../core/era';
 import { headAt } from '../core/era';
@@ -20,6 +26,7 @@ import { Labels, type Box } from './labels';
 import { Linework, type RiverData } from './linework';
 import { Pins, type PinSpec } from './pins';
 import { Ribbons } from './ribbons';
+import { Spots, spotsOf, type Spot } from './spots';
 import { EARTH_RADIUS_KM, PALETTE } from './tokens';
 
 export interface StageOptions {
@@ -32,7 +39,14 @@ export interface StageOptions {
   /** A leader, a column or a fight was touched on the globe; a unit on a battlefield. */
   pickFigure(p: FigurePick): void;
   pickBattleUnit(u: BattleUnit, battle: TacticalBattle): void;
+  /** In free flight a place with something to see was touched. */
+  spot?(s: Spot): void;
+  /** A single tap on the picture (the page puts a place's card away). */
+  tap?(): void;
 }
+
+/* the free camera's reach: from orbit down to a few kilometres over the ground */
+const FREE_MIN_KM = 3, FREE_MAX_KM = 30000;
 
 /** How near the ground the camera is: the whole theatre of the war, a front, or the road an army walks. */
 export type Level = 'globe' | 'theatre' | 'ground';
@@ -56,6 +70,8 @@ export class Stage {
   private width = 1; private height = 1;
   private basePixelRatio = 1; private renderScale = 1;
   private slow = 0; private fast = 0;
+  /* a change of the drawing's size clears the canvas: one more frame is owed, or a resting page would stay blank */
+  private owed = false;
   /* the viewer's hand on the globe */
   private hand = { bearing: 0, pitch: 0, zoom: 1, held: false, idle: 0 };
   /* a glance at another place of the same moment, and the room an open panel takes from the picture */
@@ -72,6 +88,20 @@ export class Stage {
   private readonly figures: Figures;
   private route: THREE.Line<THREE.BufferGeometry, THREE.LineDashedMaterial> | null = null;
   private cam: Pose | null = null;
+  /* «Облёт»: the viewer's own pose (want) and the one drawn (now), brought together on a spring; `rise` for a flight to a place */
+  private free: { want: Pose; now: Pose; tau: number; rise: boolean } | null = null;
+  /** the pose of the last frame before the screen's own allowances (a tall screen's wider lens): where free flight starts */
+  private lastRaw: Pose | null = null;
+  private readonly probe = new THREE.PerspectiveCamera(35, 1, 0.004, 400);
+  private readonly ray = new THREE.Raycaster();
+  private readonly q = new THREE.Quaternion();
+  /** the point of the Earth a free drag holds, and whether the drag turns the camera instead (right button, Shift, off the Earth) */
+  private grab: THREE.Vector3 | null = null;
+  private spin = false;
+  /** the places with something to see, marked while the viewer flies free */
+  readonly spots: Spots;
+  /** Told when free flight begins (true) or ends (false). */
+  onFree: (on: boolean) => void = () => {};
   battleMinutes = 0;
   /** the lesson: at most five names on the globe */
   lesson = false;
@@ -96,6 +126,7 @@ export class Stage {
     this.glow = new Glow();
     this.field = new Field(opts.labels, ix, opts.pickBattleUnit);
     this.figures = new Figures(opts.labels, ix, opts.pickFigure);
+    this.spots = new Spots(opts.labels, spotsOf(ix), (s) => opts.spot?.(s));
     this.scene.add(this.earth.mesh, this.air.group, this.rivers.group, this.glow.sprite, this.ribbons.group);
     this.resize();
     this.bindHand();
@@ -105,11 +136,12 @@ export class Stage {
   get following(): FollowTarget | null { return this.followed; }
   get battle(): TacticalBattle | null { return this.field.battle; }
   /** How near the ground: the camera flies there along an arc and stays until another level is chosen. */
-  setLevel(level: Level): void { this.level = level; if (level === 'globe') this.followed = null; this.hand.idle = 9; }
+  setLevel(level: Level): void { this.leaveFree(); this.level = level; if (level === 'globe') this.followed = null; this.hand.idle = 9; }
   /** The camera follows a leader or a column through the film's days (from near the ground, unless a level is chosen). */
-  follow(target: FollowTarget | null): void { this.followed = target; if (target && this.level === 'globe') this.level = 'ground'; this.hand.idle = 9; }
+  follow(target: FollowTarget | null): void { this.leaveFree(); this.followed = target; if (target && this.level === 'globe') this.level = 'ground'; this.hand.idle = 9; }
   /** Down onto a battlefield, at an hour (minutes since midnight of its first day); null goes back up. */
   setBattle(battle: TacticalBattle | null, minutes?: number): void {
+    if (battle) this.leaveFree();
     this.field.set(battle);
     if (battle) this.battleMinutes = minutes ?? 0;
     this.hand.idle = 9;
@@ -187,17 +219,118 @@ export class Stage {
     this.ready = true;
   }
 
-  measureLabels(): void { this.labels.measure(); this.pins.measure(); this.figures.measure(); }
+  measureLabels(): void { this.labels.measure(); this.pins.measure(); this.figures.measure(); this.spots.measure(); }
 
   /** The regions that speak in this chapter, and the one the reading room is open at. */
   setPins(specs: PinSpec[], active: string | null): void { this.pins.set(specs, active); }
-  /** Turns the camera to another place of the same moment; the film's own line waits until the hand lets go. */
-  glance(lat: number, lng: number): void { this.look.lat = lat; this.look.lng = lng; this.look.on = true; }
+  /** Turns the camera to another place of the same moment; the film's own line waits until the hand lets go. In free flight the
+   *  camera flies there and stays. */
+  glance(lat: number, lng: number): void {
+    if (this.free) { this.flyFree(lat, lng); return; }
+    this.look.lat = lat; this.look.lng = lng; this.look.on = true;
+  }
   /** An open panel covers this much of the picture: the scene moves aside so that its place stays in view. */
   setInset(right: number, bottom: number): void { this.inset.toRight = right; this.inset.toBottom = bottom; }
   /** The battlefield's panel covers this much of the picture, from the left or from the foot. */
   setFieldInset(left: number, bottom: number): void { this.fieldInset.left = left; this.fieldInset.bottom = bottom; }
-  zoomBy(deltaY: number): void { this.hand.zoom = clamp(this.hand.zoom * Math.exp(deltaY * 0.0022), 0.45, 2.2); this.hand.idle = 0; }
+  /** A wheel turned (or a trackpad pinched) over the picture: over a battle's plan a nudge of its scale; anywhere else the free
+   *  camera, which comes nearer the point under the pointer. */
+  zoomBy(deltaY: number, x?: number, y?: number): void {
+    if (this.field.battle) { this.hand.zoom = clamp(this.hand.zoom * Math.exp(deltaY * 0.0022), 0.45, 2.2); this.hand.idle = 0; return; }
+    this.zoomAt(x ?? this.width / 2, y ?? this.height / 2, Math.exp(deltaY * 0.0022), false);
+  }
+
+  /* ───────── «Облёт»: the free camera ───────── */
+  get freeFlight(): boolean { return this.free !== null; }
+  /** The camera becomes the viewer's, from exactly where it is (the nudge of the hand and a glance included). */
+  enterFree(): void {
+    if (this.free || this.field.battle) return;
+    const p: Pose = this.lastRaw ? { ...this.lastRaw } : { lat: 54.5, lng: 33, distance: 6000, pitch: 20, bearing: 0, fov: 35 };
+    this.free = { want: { ...p }, now: { ...p }, tau: 0.12, rise: false };
+    Object.assign(this.hand, { bearing: 0, pitch: 0, zoom: 1, idle: 0 });
+    this.look.on = false; this.look.w = 0;
+    this.level = 'globe'; this.followed = null; this.cam = null;
+    this.onFree(true);
+  }
+  /** «К фильму»: the film's camera comes back on the spring every flight takes, from where the viewer left it. */
+  leaveFree(): void {
+    if (!this.free) return;
+    this.cam = { ...this.free.now };
+    this.free = null; this.grab = null;
+    this.hand.idle = 9;
+    this.onFree(false);
+  }
+  /** A flight to a point: a damped spring that rises over a long way and comes down to the place. */
+  flyFree(lat: number, lng: number, distance?: number, pitch?: number): void {
+    this.enterFree();
+    const f = this.free;
+    if (!f) return;
+    Object.assign(f.want, { lat, lng, distance: clamp(distance ?? f.want.distance, FREE_MIN_KM, FREE_MAX_KM), pitch: pitch ?? f.want.pitch });
+    f.want.pitch = Math.min(f.want.pitch, this.maxPitch(f.want.distance));
+    f.tau = 0.55; f.rise = true;
+  }
+  /** Nearer or farther about a point of the screen: the point of the Earth under it stays under it. */
+  zoomAt(x: number, y: number, factor: number, direct = true): void {
+    this.enterFree();
+    const f = this.free;
+    if (!f) return;
+    const before = this.hitAt(x, y, f.want);
+    f.want.distance = clamp(f.want.distance * factor, FREE_MIN_KM, FREE_MAX_KM);
+    f.want.pitch = Math.min(f.want.pitch, this.maxPitch(f.want.distance));
+    if (before) { const after = this.hitAt(x, y, f.want); if (after) this.turnPose(f.want, after, before); }
+    f.rise = false; f.tau = 0.12;
+    if (direct) Object.assign(f.now, f.want);
+  }
+  /** The pose the viewer wants in free flight (null outside it). */
+  private freePose(): Pose | null { return this.free?.want ?? null; }
+  /** High over the Earth the camera looks down; near the ground it may look along it. */
+  private maxPitch(distanceKm: number): number { return distanceKm < 1500 ? 80 : distanceKm < 5000 ? 66 : 52; }
+  /** The free camera on its spring: direct gestures set both poses at once, a flight eases. */
+  private stepFree(dt: number): Pose {
+    const f = this.free!, c = f.now, g = f.want;
+    /* at rest the pose is left exactly as it is: no drift, nothing eases back */
+    if (!this.freeMoving) { f.rise = false; return c; }
+    const k = 1 - Math.exp(-Math.min(0.1, dt) / f.tau);
+    const from = llToVec(c.lat, c.lng), to = llToVec(g.lat, g.lng), gap = angleBetween(from, to) * EARTH_KM;
+    const at = vecToLl(slerp(from, to, k));
+    c.lat = at.lat; c.lng = at.lng;
+    const aim = f.rise && gap > 5 ? Math.max(g.distance, g.distance + gap * 0.9) : g.distance;
+    c.distance = Math.exp(lerp(Math.log(c.distance), Math.log(aim), k));
+    c.pitch = lerp(c.pitch, g.pitch, k); c.bearing = lerpAngle(c.bearing, g.bearing, k); c.fov = lerp(c.fov, g.fov, k);
+    if (gap < 0.002 && Math.abs(Math.log(c.distance / g.distance)) < 0.0005) f.rise = false;
+    return c;
+  }
+  private get freeMoving(): boolean {
+    const f = this.free;
+    if (!f) return false;
+    const c = f.now, g = f.want;
+    return angleBetween(llToVec(c.lat, c.lng), llToVec(g.lat, g.lng)) * EARTH_KM > 0.001 || Math.abs(Math.log(c.distance / g.distance)) > 0.0005
+      || Math.abs(c.pitch - g.pitch) > 0.01 || Math.abs(((c.bearing - g.bearing + 540) % 360) - 180) > 0.01;
+  }
+  /** Turns a pose as one rigid piece so that the direction `from` (a point of the Earth) comes to where `to` is: the camera and
+   *  its heading turn with the Earth, so the point a finger holds stays under the finger. */
+  private turnPose(p: Pose, from: THREE.Vector3, to: THREE.Vector3): void {
+    this.q.setFromUnitVectors(from, to);
+    const t = new THREE.Vector3(...llToVec(p.lat, p.lng));
+    const north = new THREE.Vector3(0, 1, 0).addScaledVector(t, -t.y).normalize(), east = new THREE.Vector3().crossVectors(north, t).normalize();
+    const b = p.bearing * D2R, head = north.clone().multiplyScalar(Math.cos(b)).addScaledVector(east, Math.sin(b));
+    t.applyQuaternion(this.q); head.applyQuaternion(this.q);
+    const ll = vecToLl([t.x, t.y, t.z]);
+    p.lat = ll.lat; p.lng = ll.lng;
+    north.set(0, 1, 0).addScaledVector(t, -t.y).normalize(); east.crossVectors(north, t).normalize();
+    p.bearing = Math.atan2(head.dot(east), head.dot(north)) * R2D;
+  }
+  /** The point of the Earth under a point of the screen, seen from a pose (the one drawn, when none is given); null in the sky. */
+  private hitAt(x: number, y: number, pose?: Pose): THREE.Vector3 | null {
+    const r = this.canvas.getBoundingClientRect();
+    const cam = pose ? this.aim(this.probe, pose).camera : this.camera;
+    this.ray.setFromCamera(new THREE.Vector2(((x - r.left) / this.width) * 2 - 1, -((y - r.top) / this.height) * 2 + 1), cam);
+    const o = this.ray.ray.origin, d = this.ray.ray.direction;
+    const b = o.dot(d), disc = b * b - (o.lengthSq() - 1);
+    if (disc < 0) return null;
+    const t = -b - Math.sqrt(disc);
+    return t > 0 ? o.clone().addScaledVector(d, t).normalize() : null;
+  }
 
   resize(): void {
     const w = Math.max(1, this.canvas.clientWidth), h = Math.max(1, this.canvas.clientHeight);
@@ -207,16 +340,18 @@ export class Stage {
     this.renderer.setSize(w, h, false);
   }
 
-  /** True while the viewer's hand has the camera off the film's line: the page keeps drawing until it is back. */
+  /** True while the viewer's hand has the camera off the film's line, or the free camera is still on its way: the page keeps
+   *  drawing until it rests. */
   get handActive(): boolean {
     const h = this.hand, i = this.inset;
     return h.held || Math.abs(h.bearing) > 0.02 || Math.abs(h.pitch) > 0.02 || Math.abs(h.zoom - 1) > 0.002 || this.look.on !== (this.look.w > 0.999)
-      || (this.look.w > 0.001 && this.look.w < 0.999) || Math.abs(i.right - i.toRight) > 0.5 || Math.abs(i.bottom - i.toBottom) > 0.5;
+      || (this.look.w > 0.001 && this.look.w < 0.999) || Math.abs(i.right - i.toRight) > 0.5 || Math.abs(i.bottom - i.toBottom) > 0.5 || this.freeMoving || this.owed;
   }
 
   draw(frame: Frame, dt: number, keep: Box[]): void {
+    this.owed = false;
     this.easeHand(dt);
-    const pose = this.place(this.steer(frame, dt));
+    const pose = this.place(this.free && !this.field.battle ? this.stepFree(dt) : this.steer(frame, dt));
     this.distanceKm = pose.distance;
     /* a battlefield's plate comes up as the camera comes down to it; the rest of the map steps back */
     const b = this.field.battle;
@@ -244,34 +379,43 @@ export class Stage {
     const named = this.places.get(frame.where.name) ?? '';
     const place = named || (frame.key.chapter.places?.find((p) => p.emphasis)?.id ?? '');
     const all: Box[] = onField ? [{ x: 0, y: 0, w: this.width, h: this.height }] : keep;
+    /* in free flight the places with something to see are marked; no name is set under a mark */
+    const spots = this.spots.update(this.camera, this.width, this.height, !!this.free && !onField, keep);
     /* the lesson keeps five names at most: no pins, the two commanders-in-chief, the scene's place and the great towns */
-    const flags = this.pins.update(this.camera, this.width, this.height, onField || this.lesson ? 0 : frame.titles, keep);
-    const marks = this.figures.update(frame, this.camera, this.width, this.height, pose.distance, flags.length ? keep.concat(flags) : keep, onField, this.lesson ? 2 : Infinity);
-    this.labels.update(this.camera, this.width, this.height, pose.distance, frame.chapterIndex, place, all.concat(flags, marks), this.lesson ? Math.max(1, 5 - marks.length) : Infinity);
+    const flags = this.pins.update(this.camera, this.width, this.height, onField || this.lesson ? 0 : frame.titles, keep.concat(spots));
+    const marks = this.figures.update(frame, this.camera, this.width, this.height, pose.distance, keep.concat(flags, spots), onField, this.lesson ? 2 : Infinity);
+    this.labels.update(this.camera, this.width, this.height, pose.distance, frame.chapterIndex, place, all.concat(flags, marks, spots), this.lesson ? Math.max(1, 5 - marks.length) : Infinity);
     this.pace(dt);
   }
 
-  /** Sets the camera from a pose. On a tall screen the same ground must fit a narrow frame, so the lens widens and the camera
-      steps back; the scene itself is not changed. */
+  /** The pose of the frame, with the viewer's hand on it: the nudge and a glance on the film's camera; the free camera as it is. */
   private place(p: Pose): Pose {
+    let raw: Pose;
+    if (this.free && !this.field.battle) raw = p;
+    else {
+      const h = this.hand;
+      /* a glance: the target goes to the other place along the great circle, and the camera steps back by the length of the hop */
+      let lat = p.lat, lng = p.lng, back = 1;
+      if (this.look.w > 0.001) {
+        const from = llToVec(p.lat, p.lng), to = llToVec(this.look.lat, this.look.lng), w = smoother(this.look.w);
+        const at = vecToLl(slerp(from, to, w));
+        lat = at.lat; lng = at.lng;
+        back = 1 + 0.75 * w * clamp(angleBetween(from, to) * EARTH_KM / Math.max(300, p.distance * 1.6));
+      }
+      const near = this.cam !== null || this.field.battle !== null;
+      raw = { lat, lng, fov: p.fov, distance: p.distance * h.zoom * back, pitch: clamp(p.pitch + h.pitch, 4, near ? 80 : 76), bearing: p.bearing + h.bearing };
+    }
+    this.lastRaw = raw;
+    return this.aim(this.camera, raw).pose;
+  }
+  /** Sets a camera from a pose. On a tall screen the same ground must fit a narrow frame, so the lens widens and the camera
+      steps back; the scene itself is not changed. The same for the picture's camera and for the one that finds a point under a
+      finger, so that the two agree. */
+  private aim(cam: THREE.PerspectiveCamera, raw: Pose): { camera: THREE.PerspectiveCamera; pose: Pose } {
     const aspect = this.width / this.height;
     const tall = clamp((1.3 - aspect) / (1.3 - 0.45));
-    const h = this.hand;
-    /* a glance: the target goes to the other place along the great circle, and the camera steps back by the length of the hop */
-    let lat = p.lat, lng = p.lng, back = 1;
-    if (this.look.w > 0.001) {
-      const from = llToVec(p.lat, p.lng), to = llToVec(this.look.lat, this.look.lng), w = smoother(this.look.w);
-      const at = vecToLl(slerp(from, to, w));
-      lat = at.lat; lng = at.lng;
-      back = 1 + 0.75 * w * clamp(angleBetween(from, to) * EARTH_KM / Math.max(300, p.distance * 1.6));
-    }
-    const near = this.cam !== null || this.field.battle !== null;
-    const pose: Pose = {
-      lat, lng, fov: p.fov + 15 * tall,
-      /* a battlefield's plan is square: on a tall screen it needs no stepping back */
-      distance: p.distance * (1 + 0.85 * tall * (this.field.battle ? 0.12 : 1)) * h.zoom * back,
-      pitch: clamp(p.pitch + h.pitch, 4, near ? 80 : 76), bearing: p.bearing + h.bearing,
-    };
+    /* a battlefield's plan is square: on a tall screen it needs no stepping back */
+    const pose: Pose = { ...raw, fov: raw.fov + 15 * tall, distance: raw.distance * (1 + 0.85 * tall * (this.field.battle ? 0.12 : 1)) };
     const la = pose.lat * D2R, lo = pose.lng * D2R, c = Math.cos(la);
     this.target.set(c * Math.cos(lo), Math.sin(la), -c * Math.sin(lo));
     this.up.copy(this.target);
@@ -279,40 +423,54 @@ export class Stage {
     this.east.crossVectors(this.north, this.up).normalize();
     const b = pose.bearing * D2R, pt = pose.pitch * D2R, d = pose.distance / EARTH_RADIUS_KM;
     this.head.copy(this.north).multiplyScalar(Math.cos(b)).addScaledVector(this.east, Math.sin(b));
-    this.camera.position.copy(this.target).addScaledVector(this.up, d * Math.cos(pt)).addScaledVector(this.head, -d * Math.sin(pt));
-    this.camera.up.copy(this.up);
-    this.camera.lookAt(this.target);
-    this.camera.fov = pose.fov; this.camera.aspect = aspect;
+    cam.position.copy(this.target).addScaledVector(this.up, d * Math.cos(pt)).addScaledVector(this.head, -d * Math.sin(pt));
+    cam.up.copy(this.up);
+    cam.lookAt(this.target);
+    cam.fov = pose.fov; cam.aspect = aspect;
     /* near the ground the near plane comes in with the camera, or the ground itself would be cut away */
-    this.camera.near = clamp(d * 0.2, 0.00004, 0.004);
+    cam.near = clamp(d * 0.2, 0.00004, 0.004);
     /* on a tall screen the titles sit above and the timeline below: the place of the scene goes a little above the middle;
        an open panel moves the scene aside by half its own size */
     const fi = this.field.battle ? this.fieldInset : { left: 0, bottom: 0 };
     const dx = (this.inset.right - fi.left) / 2, dy = Math.max(this.height * 0.07 * tall, this.inset.bottom / 2, fi.bottom / 2);
-    if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) this.camera.setViewOffset(this.width, this.height, dx, dy, this.width, this.height);
-    else this.camera.clearViewOffset();
-    this.camera.updateProjectionMatrix(); this.camera.updateMatrixWorld();
-    return pose;
+    if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) cam.setViewOffset(this.width, this.height, dx, dy, this.width, this.height);
+    else cam.clearViewOffset();
+    cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    return { camera: cam, pose };
   }
 
   /* ---- the viewer's hand ---- */
   private bindHand(): void {
     const el = this.canvas, touches = new Map<number, { x: number; y: number }>();
-    let pinch = 0;
+    /* two fingers: how far apart, at what angle, where their middle is — the pinch, the twist and the tilt of the free camera */
+    let pinch = 0, angle = 0, mid = { x: 0, y: 0 };
     /* one finger on a touch screen: drawn up or down it scrolls the film, drawn sideways it turns the camera. The first few
-       pixels decide which. A mouse always turns the camera: it has a wheel for the film. */
-    let axis: 'none' | 'film' | 'turn' = 'none', travel = { x: 0, y: 0 }, speed = 0, stamp = 0;
+       pixels decide which. A mouse always turns the camera: it has a wheel for the film. In free flight one finger turns the Earth
+       whichever way it is drawn. */
+    let axis: 'none' | 'film' | 'turn' = 'none', travel = { x: 0, y: 0 }, speed = 0, stamp = 0, path = 0, began = 0, moved = 0;
+    let lastTap = { t: -1e9, x: 0, y: 0 };
+    const pair = (): [{ x: number; y: number }, { x: number; y: number }] => [...touches.values()] as [{ x: number; y: number }, { x: number; y: number }];
     el.addEventListener('pointerdown', (e) => {
       touches.set(e.pointerId, { x: e.clientX, y: e.clientY }); el.setPointerCapture(e.pointerId);
       this.hand.held = true; pinch = 0;
-      axis = e.pointerType === 'touch' ? 'none' : 'turn'; travel = { x: 0, y: 0 }; speed = 0; stamp = e.timeStamp;
+      if (touches.size === 1) {
+        axis = this.free || e.pointerType !== 'touch' ? 'turn' : 'none'; travel = { x: 0, y: 0 }; speed = 0; stamp = e.timeStamp; path = 0; began = e.timeStamp; moved = 0;
+        this.spin = e.button === 2 || e.shiftKey || e.ctrlKey;
+        this.grab = this.free && !this.spin ? this.hitAt(e.clientX, e.clientY, this.free.want) : null;
+      } else {
+        const [a, b] = pair();
+        pinch = Math.hypot(a.x - b.x, a.y - b.y); angle = Math.atan2(b.y - a.y, b.x - a.x); mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        this.grab = null; moved += 10;
+      }
     });
     el.addEventListener('pointermove', (e) => {
       const was = touches.get(e.pointerId);
       if (!was) return;
       const now = { x: e.clientX, y: e.clientY };
       touches.set(e.pointerId, now);
+      moved += Math.abs(now.x - was.x) + Math.abs(now.y - was.y);
       if (touches.size === 1) {
+        if (this.free) { this.dragFree(was, now); return; }
         if (axis === 'none') {
           travel.x += now.x - was.x; travel.y += now.y - was.y;
           if (Math.hypot(travel.x, travel.y) < 9) return;
@@ -324,24 +482,67 @@ export class Stage {
           this.opts.swipe(now.y - was.y);
           return;
         }
+        /* a long drag is more than a nudge: the camera becomes the viewer's, and the same drag goes on turning the Earth */
+        path += Math.hypot(now.x - was.x, now.y - was.y);
+        if (!this.field.battle && (path > Math.min(this.width, this.height) * 0.45 || Math.abs(this.hand.bearing) >= 69.5)) {
+          this.enterFree();
+          const f = this.freePose();
+          this.grab = f && !this.spin ? this.hitAt(now.x, now.y, f) : null;
+          return;
+        }
         this.hand.bearing = clamp(this.hand.bearing - (now.x - was.x) * 0.22, -70, 70);
         this.hand.pitch = clamp(this.hand.pitch - (now.y - was.y) * 0.14, -24, 18);
       } else if (touches.size === 2) {
         axis = 'turn';
-        const [a, b] = [...touches.values()] as [{ x: number; y: number }, { x: number; y: number }];
-        const d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (pinch) this.hand.zoom = clamp(this.hand.zoom * (pinch / d), 0.45, 2.2);
-        pinch = d;
+        const [a, b] = pair();
+        const d = Math.hypot(a.x - b.x, a.y - b.y), ang = Math.atan2(b.y - a.y, b.x - a.x), m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        if (this.field.battle) {
+          /* over a battle's plan two fingers only bring it nearer */
+          if (pinch) this.hand.zoom = clamp(this.hand.zoom * (pinch / d), 0.45, 2.2);
+        } else if (pinch) {
+          /* a pinch is more than a nudge: apart = nearer about the fingers' middle; a twist turns; both up tilt to the horizon */
+          this.zoomAt(m.x, m.y, pinch / Math.max(1, d));
+          const f = this.free;
+          if (f) {
+            f.want.bearing -= ((((ang - angle) * R2D) + 540) % 360) - 180;
+            f.want.pitch = clamp(f.want.pitch - (m.y - mid.y) * 0.25, 0, this.maxPitch(f.want.distance));
+            Object.assign(f.now, f.want);
+          }
+        }
+        pinch = d; angle = ang; mid = m;
       }
     });
     const end = (e: PointerEvent): void => {
+      const tap = touches.size === 1 && moved < 8 && e.timeStamp - began < 450 && e.type === 'pointerup';
       touches.delete(e.pointerId); pinch = 0;
       if (touches.size) return;
-      this.hand.held = false; this.hand.idle = 0;
+      this.hand.held = false; this.hand.idle = 0; this.grab = null;
       if (axis === 'film') this.opts.swipeEnd(e.timeStamp - stamp < 90 ? speed : 0);
       axis = 'none';
+      if (!tap || this.field.battle) return;
+      /* a double tap (or a double click): the free camera flies to the point, nearer */
+      if (e.timeStamp - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) {
+        lastTap = { t: -1e9, x: 0, y: 0 };
+        const p = this.hitAt(e.clientX, e.clientY);
+        if (p) { const ll = vecToLl([p.x, p.y, p.z]); this.flyFree(ll.lat, ll.lng, (this.free?.want.distance ?? this.lastRaw?.distance ?? 3000) * 0.4); }
+      } else { lastTap = { t: e.timeStamp, x: e.clientX, y: e.clientY }; this.opts.tap?.(); }
     };
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    /* the right button turns and tilts the free camera: no menu over the picture */
+    el.addEventListener('contextmenu', (e) => { if (this.free) e.preventDefault(); });
+  }
+  /** One finger in free flight: the Earth turns under it; off the Earth, or with the right button or Shift, the camera turns about
+   *  its point and tilts. */
+  private dragFree(was: { x: number; y: number }, now: { x: number; y: number }): void {
+    const f = this.free!;
+    f.rise = false;
+    if (this.grab && !this.spin) {
+      const c = this.hitAt(now.x, now.y, f.want);
+      if (c) { this.turnPose(f.want, c, this.grab); Object.assign(f.now, f.want); return; }
+    }
+    f.want.bearing -= (now.x - was.x) * 0.25;
+    f.want.pitch = clamp(f.want.pitch - (now.y - was.y) * 0.2, 0, this.maxPitch(f.want.distance));
+    Object.assign(f.now, f.want);
   }
   /** Lets go of a turned or zoomed camera and of a glance: after a breath it eases back to the film's line. */
   release(): void { this.hand.idle = 9; this.look.on = false; }
@@ -360,8 +561,8 @@ export class Stage {
   private pace(dt: number): void {
     if (dt <= 0 || dt > 0.25) return;
     if (dt > 1 / 42) { this.slow++; this.fast = 0; } else if (dt < 1 / 57) { this.fast++; this.slow = Math.max(0, this.slow - 1); }
-    if (this.slow > 24 && this.renderScale > 0.55) { this.renderScale = Math.max(0.55, this.renderScale - 0.12); this.slow = 0; this.resize(); }
-    else if (this.fast > 420 && this.renderScale < 1) { this.renderScale = Math.min(1, this.renderScale + 0.06); this.fast = 0; this.resize(); }
+    if (this.slow > 24 && this.renderScale > 0.55) { this.renderScale = Math.max(0.55, this.renderScale - 0.12); this.slow = 0; this.resize(); this.owed = true; }
+    else if (this.fast > 420 && this.renderScale < 1) { this.renderScale = Math.min(1, this.renderScale + 0.06); this.fast = 0; this.resize(); this.owed = true; }
   }
 
   get stats(): { scale: number; calls: number; triangles: number } {
@@ -370,7 +571,7 @@ export class Stage {
 
   dispose(): void {
     this.earth.dispose(); this.air.dispose(); this.rivers.dispose(); this.ribbons.dispose(); this.labels.dispose(); this.pins.dispose(); this.glow.dispose();
-    this.field.dispose(); this.figures.dispose(); this.setRoute(null);
+    this.field.dispose(); this.figures.dispose(); this.spots.dispose(); this.setRoute(null);
     this.renderer.dispose();
   }
 }

@@ -180,9 +180,21 @@ export class FieldView {
     this.layer.append(this.marks);
     this.buildCard();
     this.pickCard.className = 'cg-g-pick'; this.pickCard.hidden = true;
+    /* the relief's notice, as its licence asks. On a phone one line; a touch opens the whole text (notice and disclaimer) */
     const credit = document.createElement('p');
     credit.className = 'cg-g-credit';
-    credit.textContent = `Рельеф: ${o.ground.source.notice}`;
+    const shortNote = document.createElement('span'), fullNote = document.createElement('span'), more = document.createElement('span');
+    shortNote.className = 'cg-g-credit-short'; fullNote.className = 'cg-g-credit-full'; more.className = 'cg-g-credit-more';
+    shortNote.textContent = `Рельеф: Copernicus WorldDEM-30 © DLR e.V., © Airbus Defence and Space GmbH`;
+    fullNote.textContent = `Рельеф: ${o.ground.source.notice}.`;
+    more.textContent = ` ${o.ground.source.disclaimer}.`;
+    fullNote.append(more);
+    credit.append(shortNote, fullNote);
+    credit.tabIndex = 0; credit.setAttribute('role', 'button'); credit.setAttribute('aria-expanded', 'false');
+    credit.title = 'Полный текст условий лицензии рельефа';
+    const openCredit = (): void => { const on = credit.classList.toggle('cg-g-credit-open'); credit.setAttribute('aria-expanded', String(on)); };
+    credit.addEventListener('click', openCredit);
+    credit.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openCredit(); } });
     const loading = document.createElement('p');
     loading.className = 'cg-g-loading'; loading.textContent = 'Поднимается рельеф поля…';
     this.lessonBox.className = 'cg-g-lesson';
@@ -1241,7 +1253,7 @@ export class FieldView {
     /* in the capture phase: the ground's keys are taken before the film's (they check defaultPrevented) */
     addEventListener('keydown', this.onKeyDown, true); addEventListener('keyup', this.onKeyUp); addEventListener('blur', this.onBlur);
     L.addEventListener('pointerdown', (e) => {
-      if ((e.target as Element).closest('.cg-g-card,.cg-g-pick,.cg-g-credit')) return;
+      if ((e.target as Element).closest('.cg-g-card,.cg-g-pick,.cg-g-credit,.cg-g-inspect,.cg-person-card')) return;
       const k = (e.target as Element).closest('[data-k]')?.getAttribute('data-k');
       if (k) { this.select(k); return; }
       L.setPointerCapture(e.pointerId);
@@ -1309,7 +1321,7 @@ export class FieldView {
     L.addEventListener('gesturestart', (e) => e.preventDefault());
     L.addEventListener('wheel', (e) => {
       e.stopPropagation();                       /* the film's scroll does not see a wheel over the ground */
-      if ((e.target as Element).closest('.cg-g-card,.cg-g-pick')) return;
+      if ((e.target as Element).closest('.cg-g-card,.cg-g-pick,.cg-g-inspect,.cg-person-card')) return;
       e.preventDefault();
       if (this.rig.mode === 'walk') {
         if (e.deltaY > 0 && this.rig.wt > -50) { this.leaveWalk(); return; }
