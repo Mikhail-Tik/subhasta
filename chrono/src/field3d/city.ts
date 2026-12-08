@@ -77,6 +77,8 @@ class Frame {
 /* ───────── what one bumps into and what a touch finds ───────── */
 interface Solid { poly: number[] | null; cx: number; cz: number; r: number; top: number; card: number; pad: number }
 const CELL = 24;
+/* the near detail: tiles of 120 m, shown within 150 m of the eye */
+const TILE = 120, NEAR = 150;
 
 export class City {
   readonly group = new THREE.Group();
@@ -90,6 +92,62 @@ export class City {
   private readonly cards: CityCard[] = [];
   private readonly owned: { dispose(): void }[] = [];
 
+  /** the near detail (window frames and reveals, sills, drainpipes, quoins, rustication, shutters, yards' wells, woodpiles and
+   *  carts, the shops' awnings): drawn per 120 m tile, only the tiles within 150 m of the eye (one draw call each) */
+  private readonly jobs = new Map<number, { x0: number; z0: number; list: ((geo: Geo) => void)[] }>();
+  private readonly tiles = new Map<number, THREE.Mesh>();
+  private job(x: number, z: number, f: (geo: Geo) => void): void {
+    const i = Math.floor(x / TILE), j = Math.floor(z / TILE), key = i * 100003 + j;
+    let t = this.jobs.get(key);
+    if (!t) { t = { x0: i * TILE, z0: j * TILE, list: [] }; this.jobs.set(key, t); }
+    t.list.push(f);
+  }
+  /** The eye's place: the near tiles are built (once, kept) and shown, the others hidden — the frame is a function of the eye. */
+  near3d(eye: THREE.Vector3): void {
+    for (const [key, t] of this.jobs) {
+      const dx = Math.max(t.x0 - eye.x, 0, eye.x - (t.x0 + TILE)), dz = Math.max(t.z0 - eye.z, 0, eye.z - (t.z0 + TILE));
+      const want = Math.hypot(dx, dz) < NEAR && eye.y - this.g.heightAt(eye.x, eye.z) < 260;
+      let m = this.tiles.get(key);
+      if (want && !m) {
+        const geo = new Geo();
+        for (const f of t.list) f(geo);
+        if (!geo.pos.length) continue;
+        m = new THREE.Mesh(geo.build(), this.material);
+        m.frustumCulled = true;
+        this.tiles.set(key, m); this.group.add(m); this.owned.push(m.geometry);
+      }
+      if (m) m.visible = want;
+    }
+  }
+  /** The middle of a named street where houses stand on both hands: an eye on its axis and the way along it. */
+  streetEye(id: string): { x: number; z: number; bearing: number } | null {
+    const s = this.c.streets.find((q) => q.id === id);
+    if (!s) return null;
+    let best: { x: number; z: number; bearing: number } | null = null, top = -1;
+    for (let k = 0; k < s.line.length - 1; k++) {
+      const a = s.line[k]!, b = s.line[k + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z), ux = (b.x - a.x) / L, uz = (b.z - a.z) / L;
+      for (let t = 4; t < L - 4; t += 6) {
+        const x = a.x + ux * t, z = a.z + uz * t;
+        if (this.solidAt(x, z)) continue;
+        /* how close the houses stand on either hand, and how long the free way ahead is */
+        let sides = 0;
+        for (const sg of [-1, 1]) for (let d = 2; d <= s.width / 2 + 9; d += 1.5) if (this.solidAt(x - uz * d * sg, z + ux * d * sg)) { sides += 1 + (s.width / 2 + 9 - d) * 0.05; break; }
+        let run = 0;
+        for (let d = 2; d < 120; d += 3) { if (this.solidAt(x + ux * d, z + uz * d)) break; run = d; }
+        const score = sides * 10 + run * 0.1;
+        if (score > top) { top = score; best = { x, z, bearing: (Math.atan2(ux, -uz) * 180) / Math.PI }; }
+      }
+    }
+    return best;
+  }
+  private solidAt(x: number, z: number): boolean {
+    for (const id of this.near(x, z)) {
+      const q = this.solids[id]!;
+      if (q.pad < 0) continue;
+      if (q.poly ? insideArr(x, z, q.poly) : q.r > 0 && Math.hypot(x - q.cx, z - q.cz) < q.r) return true;
+    }
+    return false;
+  }
   /** the town's own material: the works' light and surfaces, and the fire by the minute (uMinute) */
   readonly material: THREE.ShaderMaterial;
   private readonly seats: readonly BlazeSeat[];
@@ -329,6 +387,7 @@ export class City {
       geo.ctx = [this.burnAt(mx, mz), y0, kind === 'wood' ? 8 : 14, kind === 'wood' ? 1 : 0];
       if (kind === 'wood') {
         woodHouse(geo, F, w, D, seed, near);
+        { const ctx = geo.ctx; this.job(mx, mz, (q) => { q.ctx = ctx; woodDetail(q, F, w, D, seed, near); }); }
         this.addBox(F, w, D, 8 + w * 0.42, cards.wood);
         this.stats.wooden++;
         /* its gate and fence on the rest of the lot */
@@ -338,6 +397,7 @@ export class City {
         t = t1;
       } else if (kind === 'manor') {
         manor(geo, F, w, seed, near);
+        { const ctx = geo.ctx; this.job(mx, mz, (q) => { q.ctx = ctx; manorDetail(q, F, w, seed, near); }); }
         this.manors.push({ x: ox + ux * w / 2 + nx * 8, z: oz + uz * w / 2 + nz * 8, ux, uz, nx, nz });
         const fm = F.shift(w / 2 - Math.min(w - 16, 30) / 2, 14);
         this.addBox(F, 10, 12, 12, cards.manor); this.addBox(F.shift(w - 10, 0), 10, 12, 12, cards.manor); this.addBox(fm, Math.min(w - 16, 30), 16, 16, cards.manor);
@@ -346,12 +406,15 @@ export class City {
         t += w + 1;
       } else if (kind === 'shop') {
         arcadeBlock(geo, F, w, D, 8.2, WALLS[Math.floor(seed * 3)]!, ROOFS[Math.floor(seed * 7) % ROOFS.length]!, near);
+        if (near) { const ctx = geo.ctx; this.job(mx, mz, (q) => { q.ctx = ctx; awning(q, F, w, seed); }); }
         this.addBox(F, w, D, 11, cards.shop);
         this.stats.stone++;
         t += w;
       } else {
         const storeys = blk.kg || seed > 0.6 ? 3 : 2;
-        stoneHouse(geo, F, w, D, Math.min(storeys, w < 16 ? 2 : 3), seed, near);
+        const st = Math.min(storeys, w < 16 ? 2 : 3);
+        stoneHouse(geo, F, w, D, st, seed, near);
+        { const ctx = geo.ctx; this.job(mx, mz, (q) => { q.ctx = ctx; stoneDetail(q, F, w, D, st, seed, near); }); }
         this.addBox(F, w, D, 0.9 + storeys * 3.7 + 3, cards.stone);
         this.stats.stone++;
         t += w + (blk.kg ? 0 : rnd(bi, k, lot + 0.2) < 0.5 ? 0 : 2 + rnd(bi, k, lot + 0.3) * 5);
@@ -601,11 +664,25 @@ function arch(geo: Geo, F: Frame, ac: number, w: number, hs: number, rgb: RGB, b
   for (let i = 1; i < pts.length - 1; i++) geo.face([pts[0]!, pts[i]!, pts[i + 1]!], rgb, 4, null, out);
 }
 
+/** The layout of a stone house's front by the sheets of the «Собрание фасадов» (1809, part I; data/research/v58/moscow_houses.json):
+    'long' — two storeys, risalits of three windows at the ends (sheet № 2); 'gate' — two storeys, an arched way into the yard in the
+    middle of a rusticated ground floor (p. 15 of the file); 'small' — two storeys of five windows, rusticated corners, an arched
+    door (sheet № 36); 'pediment' — one storey on a high plinth, seven windows, the middle three under a pediment (p. 29); else the
+    plain town house. The choice by the lot's width and its seed is ours. */
+function layout(L: number, st: number, seed: number): { v: 'long' | 'gate' | 'small' | 'pediment' | 'plain'; n: number; st: number; door: number } {
+  if (L >= 30 && st >= 2) return { v: 'long', n: Math.max(9, Math.min(15, Math.floor((L - 1.4) / 2.6))), st: 2, door: -1 };
+  if (L >= 22 && seed < 0.45) return { v: 'gate', n: Math.max(7, Math.floor((L - 1.4) / 2.6) | 1), st: 2, door: -2 };
+  if (L < 17 && seed < 0.6) return { v: 'small', n: 5, st: 2, door: 2 };
+  if (L >= 17 && L < 24 && seed > 0.72) return { v: 'pediment', n: 7, st: 1, door: 3 };
+  const n = Math.max(2, Math.floor((L - 1.4) / 2.9));
+  return { v: 'plain', n, st, door: Math.floor(seed * 97) % n };
+}
 /** A stone town house: plinth, plastered walls, quoins, bands, windows with surrounds, a cornice, a hipped iron roof, chimneys. */
-function stoneHouse(geo: Geo, F: Frame, L: number, D: number, st: number, seed: number, full: boolean): void {
+function stoneHouse(geo: Geo, F: Frame, L: number, D: number, st0: number, seed: number, full: boolean): void {
+  const lay = layout(L, st0, seed), st = lay.st;
   const wall = WALLS[Math.floor(seed * WALLS.length)]!, roof = ROOFS[Math.floor(seed * 13) % ROOFS.length]!;
   const brick = seed > 0.86;   /* now and then an older house of bare brick with white details (палаты) */
-  const H = 0.9 + st * 3.7;
+  const plinth = lay.v === 'pediment' ? 1.7 : 0.9, H = plinth + st * 3.7;
   if (!full) {
     box(geo, F, 0, L, 0, D, -1.6, H, brick ? BRICK : wall, brick ? 5 : 3, false);
     hipRoof(geo, F, -0.35, L + 0.35, -0.3, D + 0.35, H, roof, 0.28);
@@ -613,15 +690,32 @@ function stoneHouse(geo: Geo, F: Frame, L: number, D: number, st: number, seed: 
     for (let s = 0; s < st; s++) onFront(geo, F, 0.8, L - 0.8, 0.9 + s * 3.7 + 0.9, 0.9 + s * 3.7 + 2.6, -0.02, GLASS, 4);
     return;
   }
-  box(geo, F, 0, L, 0, D, -1.6, 0.9, PLINTH, 3, false);
-  box(geo, F, 0.02, L - 0.02, 0.12, D, 0.9, H, brick ? BRICK : wall, brick ? 5 : 3, false);
+  box(geo, F, 0, L, 0, D, -1.6, plinth, PLINTH, 3, false);
+  box(geo, F, 0.02, L - 0.02, 0.12, D, plinth, H, brick ? BRICK : wall, brick ? 5 : 3, false);
   box(geo, F, -0.25, L + 0.25, -0.15, D + 0.25, H, H + 0.42, TRIM, 3);
   hipRoof(geo, F, -0.45, L + 0.45, -0.35, D + 0.45, H + 0.42, roof, 0.28);
-  box(geo, F, 0, 0.6, 0.04, 0.75, 0.9, H, TRIM, 3, false); box(geo, F, L - 0.6, L, 0.04, 0.75, 0.9, H, TRIM, 3, false);
-  for (let s = 1; s < st; s++) box(geo, F, 0.6, L - 0.6, 0.02, 0.2, 0.9 + s * 3.7 - 0.12, 0.9 + s * 3.7 + 0.12, TRIM, 3);
-  const n = Math.max(2, Math.floor((L - 1.4) / 2.9)), door = Math.floor(seed * 97) % n;
+  box(geo, F, 0, 0.6, 0.04, 0.75, plinth, H, TRIM, 3, false); box(geo, F, L - 0.6, L, 0.04, 0.75, plinth, H, TRIM, 3, false);
+  for (let s = 1; s < st; s++) box(geo, F, 0.6, L - 0.6, 0.02, 0.2, plinth + s * 3.7 - 0.12, plinth + s * 3.7 + 0.12, TRIM, 3);
+  const n = lay.n, door = lay.door, step = (L - 1.4) / n, mid = Math.floor(n / 2);
+  /* the risalits of 'long' (three windows at each end) and the pediment of 'pediment' (the middle three) stand a little proud */
+  if (lay.v === 'long') for (const [a0, a1] of [[0.4, 0.7 + 3 * step + 0.3], [L - 0.7 - 3 * step - 0.3, L - 0.4]] as const) box(geo, F, a0, a1, -0.22, 0.15, plinth, H, brick ? BRICK : wall, brick ? 5 : 3, false);
+  if (lay.v === 'pediment') {
+    const a0 = 0.7 + (mid - 1) * step - 0.2, a1 = 0.7 + (mid + 2) * step + 0.2;
+    box(geo, F, a0, a1, -0.22, 0.15, plinth, H, wall, 3, false);
+    const pc = F.P((a0 + a1) / 2, 0, H + 1);
+    geo.face([F.P(a0 - 0.2, -0.3, H + 0.42), F.P(a1 + 0.2, -0.3, H + 0.42), F.P((a0 + a1) / 2, -0.3, H + 0.42 + (a1 - a0) * 0.22)], TRIM, 3, pc);
+  }
+  if (lay.v === 'gate') {
+    /* the way into the yard: a deep arched opening in the middle of the ground floor */
+    arch(geo, F, L / 2, 3.4, plinth + 1.8, DARK, -0.02);
+  }
   for (let s = 0; s < st; s++) for (let i = 0; i < n; i++) {
-    const ac = 0.7 + (i + 0.5) * ((L - 1.4) / n);
+    const ac = 0.7 + (i + 0.5) * step;
+    const hb0 = plinth + s * 3.7;
+    if (lay.v === 'gate' && s === 0 && Math.abs(ac - L / 2) < 2.4) continue;
+    if (s === 0 && i === door && lay.v === 'small') { arch(geo, F, ac, 1.5, 2.3, DOOR, 0.06); continue; }
+    if (lay.v === 'pediment' && s === 0) { windowAt(geo, F, ac, hb0 + 0.65, 1.05, 2.05, 0.12, true); continue; }
+    void hb0;
     if (s === 0 && i === door) {
       onFront(geo, F, ac - 0.75, ac + 0.75, 0.3, 2.9, 0.1, TRIM, 3); onFront(geo, F, ac - 0.6, ac + 0.6, 0.3, 2.75, 0.07, DOOR, 1);
       box(geo, F, ac - 1.1, ac + 1.1, -0.9, 0.12, 3.05, 3.2, roof, 4);
@@ -692,6 +786,7 @@ function manor(geo: Geo, F: Frame, L: number, seed: number, full: boolean): void
 /** A log house, its gable to the street: brick plinth, log walls with white corner boards, carved window frames, a plank roof. */
 function woodHouse(geo: Geo, F: Frame, L: number, D: number, seed: number, full: boolean): void {
   const logs = seed > 0.5 ? LOG : LOG_OLD, Hw = 3.55, R = Hw + L * 0.45;
+  if (L >= 10.5 && seed > 0.62) { mezzanineHouse(geo, F, L, D, seed, full); return; }
   if (full) { box(geo, F, 0, L, 0.3, D, -1.4, 0.7, seed > 0.3 ? BRICK : PLINTH, seed > 0.3 ? 5 : 3); box(geo, F, 0.05, L - 0.05, 0.35, D - 0.05, 0.7, Hw, logs, 1, false); }
   else box(geo, F, 0.05, L - 0.05, 0.35, D - 0.05, -1.4, Hw, logs, 1, false);
   const c = F.P(L / 2, D / 2, Hw - 1);
@@ -713,6 +808,144 @@ function woodHouse(geo: Geo, F: Frame, L: number, D: number, seed: number, full:
     const out = F.dir(0, -1);
     geo.face([F.P(ac - 0.62, 0.29, 2.95), F.P(ac + 0.62, 0.29, 2.95), F.P(ac, 0.29, 3.32)], TRIM, 3, null, out);
   }
+}
+
+/** A wooden house on a stone plinth, its long side to the street, a mezzanine of three windows under a pediment in the middle of
+    its roof (reconstruction: no sheet of a wooden house is read; data/research/v58/moscow_houses.json). */
+function mezzanineHouse(geo: Geo, F: Frame, L: number, D: number, seed: number, full: boolean): void {
+  const wall = seed > 0.8 ? WALLS[1]! : seed > 0.7 ? LOG_OLD : LOG, k = wall === LOG || wall === LOG_OLD ? 1 : 3, Hw = 4.1, roof = seed > 0.75 ? ROOFS[0]! : TES;
+  box(geo, F, 0, L, 0.3, D, -1.4, 1.1, PLINTH, 3);
+  box(geo, F, 0.05, L - 0.05, 0.35, D - 0.05, 1.1, Hw, wall, k, false);
+  /* the roof: two slopes to the street and the yard, the gables at the ends */
+  const R = Hw + D * 0.32, c = F.P(L / 2, D / 2, Hw - 1);
+  geo.face([F.P(-0.45, -0.15, Hw - 0.2), F.P(L + 0.45, -0.15, Hw - 0.2), F.P(L + 0.45, D / 2, R), F.P(-0.45, D / 2, R)], roof, roof === TES ? 1 : 4, c);
+  geo.face([F.P(-0.45, D + 0.45, Hw - 0.2), F.P(L + 0.45, D + 0.45, Hw - 0.2), F.P(L + 0.45, D / 2, R), F.P(-0.45, D / 2, R)], roof, roof === TES ? 1 : 4, c);
+  for (const a of [0.05, L - 0.05]) geo.face([F.P(a, 0.35, Hw), F.P(a, D - 0.05, Hw), F.P(a, D / 2, R - 0.1)], wall, k, c);
+  /* the mezzanine: a box over the middle, its pediment and little roof to the street */
+  const m0 = L / 2 - 2.3, m1 = L / 2 + 2.3, mb = 0.6, Hm = Hw + 2.7;
+  box(geo, F, m0, m1, mb, D * 0.55, Hw - 0.3, Hm, wall, k, false);
+  const mc = F.P(L / 2, D * 0.3, Hm);
+  geo.face([F.P(m0 - 0.2, mb - 0.1, Hm), F.P(m1 + 0.2, mb - 0.1, Hm), F.P(L / 2, mb - 0.1, Hm + 1.3)], TRIM, 3, mc);
+  geo.face([F.P(m0 - 0.3, mb - 0.2, Hm), F.P(L / 2, mb - 0.2, Hm + 1.3), F.P(L / 2, D * 0.55 + 0.2, Hm + 1.3), F.P(m0 - 0.3, D * 0.55 + 0.2, Hm)], roof, roof === TES ? 1 : 4, mc);
+  geo.face([F.P(m1 + 0.3, mb - 0.2, Hm), F.P(L / 2, mb - 0.2, Hm + 1.3), F.P(L / 2, D * 0.55 + 0.2, Hm + 1.3), F.P(m1 + 0.3, D * 0.55 + 0.2, Hm)], roof, roof === TES ? 1 : 4, mc);
+  if (!full) { onFront(geo, F, 0.8, L - 0.8, 1.7, 3.1, 0.3, GLASS, 4); return; }
+  onFront(geo, F, 0, 0.28, 1.1, Hw, 0.3, TRIM, 3); onFront(geo, F, L - 0.28, L, 1.1, Hw, 0.3, TRIM, 3);
+  const n = Math.max(3, Math.floor((L - 1.2) / 2.1));
+  for (let i = 0; i < n; i++) windowAt(geo, F, 0.6 + (i + 0.5) * ((L - 1.2) / n), 1.75, 0.85, 1.4, 0.33, true);
+  for (let i = 0; i < 3; i++) windowAt(geo, F, m0 + 0.75 + i * 1.4, Hw + 0.6, 0.7, 1.2, mb - 0.02, false);
+}
+
+/* ───────── the near detail (drawn per tile within 150 m of the eye) ───────── */
+const SHUTTER: RGB[] = [[0.24, 0.36, 0.3], [0.45, 0.24, 0.18], [0.3, 0.34, 0.42], [0.42, 0.36, 0.28]];
+/** a window's depth: jambs and head proud of the wall (the reveal's shadow falls in), a sill, the frame's cross on the glass */
+function frameAt(geo: Geo, F: Frame, ac: number, hb: number, w: number, h: number, b: number): void {
+  box(geo, F, ac - w / 2 - 0.2, ac - w / 2 - 0.02, b - 0.16, b, hb - 0.15, hb + h + 0.15, TRIM, 3);
+  box(geo, F, ac + w / 2 + 0.02, ac + w / 2 + 0.2, b - 0.16, b, hb - 0.15, hb + h + 0.15, TRIM, 3);
+  box(geo, F, ac - w / 2 - 0.2, ac + w / 2 + 0.2, b - 0.16, b, hb + h + 0.02, hb + h + 0.2, TRIM, 3);
+  box(geo, F, ac - w / 2 - 0.32, ac + w / 2 + 0.32, b - 0.26, b, hb - 0.24, hb - 0.08, TRIM, 3);
+  /* the frame: the middle bar and the transom, thin and white, a hand's breadth inside */
+  box(geo, F, ac - 0.035, ac + 0.035, b - 0.08, b - 0.04, hb, hb + h, TRIM, 3, false);
+  box(geo, F, ac - w / 2, ac + w / 2, b - 0.08, b - 0.04, hb + h * 0.64 - 0.035, hb + h * 0.64 + 0.035, TRIM, 3, false);
+}
+/** a drainpipe from the eaves to the ground: its funnel, its pipe, its outlet */
+function drainpipe(geo: Geo, F: Frame, a: number, H: number, b: number): void {
+  box(geo, F, a - 0.22, a + 0.22, b - 0.4, b - 0.05, H - 0.45, H - 0.05, IRON, 4);
+  box(geo, F, a - 0.07, a + 0.07, b - 0.3, b - 0.16, 0.25, H - 0.45, IRON, 4, false);
+  box(geo, F, a - 0.1, a + 0.1, b - 0.55, b - 0.16, 0.05, 0.3, IRON, 4);
+}
+/** The near detail of a stone house: its windows' depth, rustication of the ground floor, rusticated corners, pediments over the
+    risalits' windows, drainpipes, the cornice's blocks — on the same layout as the house itself. */
+function stoneDetail(geo: Geo, F: Frame, L: number, D: number, st0: number, seed: number, full = true): void {
+  void D;
+  if (!full) {
+    /* a house drawn plain (far from the old centre): near the eye its bands of windows give way to a front of windows */
+    const wall = WALLS[Math.floor(seed * WALLS.length)]!, brick = seed > 0.86, H = 0.9 + st0 * 3.7, n = Math.max(2, Math.floor((L - 1.4) / 2.9));
+    onFront(geo, F, 0.6, L - 0.6, 1.3, H - 0.5, -0.05, brick ? BRICK : wall, brick ? 5 : 3);
+    for (let s = 1; s < st0; s++) onFront(geo, F, 0.6, L - 0.6, 0.9 + s * 3.7 - 0.12, 0.9 + s * 3.7 + 0.12, -0.08, TRIM, 3);
+    for (let s = 0; s < st0; s++) for (let i = 0; i < n; i++) {
+      const ac = 0.7 + (i + 0.5) * ((L - 1.4) / n), hb = 0.9 + s * 3.7 + (s === 0 ? 0.8 : 0.65), h = s === 1 ? 2.0 : 1.7;
+      windowAt(geo, F, ac, hb, 1.02, h, -0.06, s >= 1); frameAt(geo, F, ac, hb, 1.02, h, -0.06);
+    }
+    drainpipe(geo, F, 0.32, H, -0.05); drainpipe(geo, F, L - 0.32, H, -0.05);
+    return;
+  }
+  const lay = layout(L, st0, seed), st = lay.st, plinth = lay.v === 'pediment' ? 1.7 : 0.9, H = plinth + st * 3.7, n = lay.n, step = (L - 1.4) / n;
+  for (let s = 0; s < st; s++) for (let i = 0; i < n; i++) {
+    const ac = 0.7 + (i + 0.5) * step;
+    if (lay.v === 'gate' && s === 0 && Math.abs(ac - L / 2) < 2.4) continue;
+    if (s === 0 && i === lay.door) continue;
+    const hb = lay.v === 'pediment' ? plinth + 0.65 : plinth + s * 3.7 + (s === 0 ? 0.8 : 0.65), w = lay.v === 'pediment' ? 1.05 : 1.02, h = lay.v === 'pediment' ? 2.05 : s === 1 ? 2.0 : 1.7;
+    const risalit = lay.v === 'long' && (i < 3 || i >= n - 3);
+    const b = risalit || (lay.v === 'pediment' && Math.abs(i - Math.floor(n / 2)) <= 1) ? -0.22 : 0.12;
+    frameAt(geo, F, ac, hb, w, h, b);
+    /* a triangular pediment over the upper windows of the risalits (sheet № 2) */
+    if (risalit && s === 1) { const c = F.P(ac, b, hb + h); geo.face([F.P(ac - w / 2 - 0.35, b - 0.24, hb + h + 0.28), F.P(ac + w / 2 + 0.35, b - 0.24, hb + h + 0.28), F.P(ac, b - 0.24, hb + h + 0.85)], TRIM, 3, c); }
+  }
+  /* the rustication of the ground floor ('long', 'gate'): its joints every 0.55 m */
+  if (lay.v === 'long' || lay.v === 'gate') for (let y = plinth + 0.55; y < plinth + 3.6; y += 0.55) onFront(geo, F, 0.6, L - 0.6, y - 0.035, y + 0.035, 0.115, [0.55, 0.52, 0.47], 3);
+  /* rusticated corners ('small'): blocks long and short in turn */
+  if (lay.v === 'small') for (const a of [0, L]) for (let y = plinth, k = 0; y < H - 0.3; y += 0.6, k++) { const wq = k % 2 ? 0.55 : 0.95, a0 = a === 0 ? 0 : L - wq; box(geo, F, a0, a0 + wq, -0.06, 0.2, y + 0.04, y + 0.56, TRIM, 3, false); }
+  drainpipe(geo, F, 0.32, H, 0.12); drainpipe(geo, F, L - 0.32, H, 0.12);
+  for (let a = 0.5; a < L - 0.4; a += 0.55) box(geo, F, a - 0.08, a + 0.08, -0.12, 0.12, H - 0.18, H, TRIM, 3, false);
+}
+/** The near detail of a log house: shutters at its windows, and in some yards a woodpile against the side wall, a well with its
+    roof, a cart (reconstruction). */
+function woodDetail(geo: Geo, F: Frame, L: number, D: number, seed: number, full = true): void {
+  const sh = SHUTTER[Math.floor(seed * 37) % SHUTTER.length]!;
+  if (!full) {
+    /* drawn plain far from the centre: near the eye the band of glass gives way to windows in their frames */
+    const logs = seed > 0.5 ? LOG : LOG_OLD;
+    if (L >= 10.5 && seed > 0.62) onFront(geo, F, 0.6, L - 0.6, 1.5, 3.3, 0.27, logs, 1);
+    else onFront(geo, F, 0.6, L - 0.6, 1.4, 2.9, 0.27, logs, 1);
+    const n = L >= 10.5 && seed > 0.62 ? Math.max(3, Math.floor((L - 1.2) / 2.1)) : Math.max(2, Math.min(4, Math.floor(L / 2.4)));
+    for (let i = 0; i < n; i++) windowAt(geo, F, 0.6 + (i + 0.5) * ((L - 1.2) / n), L >= 10.5 && seed > 0.62 ? 1.75 : 1.55, 0.82, 1.2, 0.25, false);
+  }
+  if (L >= 10.5 && seed > 0.62) {
+    const n = Math.max(3, Math.floor((L - 1.2) / 2.1));
+    for (let i = 0; i < n; i++) { const ac = 0.6 + (i + 0.5) * ((L - 1.2) / n); box(geo, F, ac - 0.95, ac - 0.6, 0.22, 0.3, 1.7, 3.2, sh, 1); box(geo, F, ac + 0.6, ac + 0.95, 0.22, 0.3, 1.7, 3.2, sh, 1); }
+  } else {
+    const n = Math.max(2, Math.min(4, Math.floor(L / 2.4)));
+    for (let i = 0; i < n; i++) { const ac = 0.6 + (i + 0.5) * ((L - 1.2) / n); box(geo, F, ac - 0.95, ac - 0.58, 0.22, 0.3, 1.5, 2.8, sh, 1); box(geo, F, ac + 0.58, ac + 0.95, 0.22, 0.3, 1.5, 2.8, sh, 1); }
+  }
+  /* the woodpile: billets stacked along the side wall, their ends to the lane */
+  if (seed > 0.25) { box(geo, F, L + 0.15, L + 1.0, 1.2, Math.max(2, D - 1.2), -0.2, 1.45, LOG_OLD, 1); box(geo, F, L + 0.1, L + 1.05, 1.1, Math.max(2.1, D - 1.1), 1.45, 1.6, TES, 1); }
+  /* the well: a log frame, two posts, a little roof */
+  if (seed < 0.35) {
+    const W = F.shift(L / 2, D + 3);
+    box(geo, W, -0.65, 0.65, -0.65, 0.65, -0.2, 0.85, LOG, 1);
+    box(geo, W, -0.75, -0.6, -0.08, 0.08, 0.85, 2.3, LOG, 1); box(geo, W, 0.6, 0.75, -0.08, 0.08, 0.85, 2.3, LOG, 1);
+    const c = W.P(0, 0, 2);
+    geo.face([W.P(-0.95, -0.8, 2.25), W.P(0.95, -0.8, 2.25), W.P(0.95, 0, 2.75), W.P(-0.95, 0, 2.75)], TES, 1, c);
+    geo.face([W.P(-0.95, 0.8, 2.25), W.P(0.95, 0.8, 2.25), W.P(0.95, 0, 2.75), W.P(-0.95, 0, 2.75)], TES, 1, c);
+  }
+  /* a cart in the yard, its shafts on the ground */
+  if (seed > 0.8) {
+    const C = F.shift(L + 2.2, D + 1.5);
+    box(geo, C, -0.6, 0.6, -1.1, 1.1, 0.55, 0.95, FENCE, 1);
+    for (const sx of [-0.68, 0.62]) for (const sz of [-0.7, 0.7]) box(geo, C, sx, sx + 0.06, sz - 0.42, sz + 0.42, 0.05, 0.89, LOG, 1);
+    box(geo, C, -0.45, -0.38, -3.2, -1.1, 0.05, 0.55, LOG_OLD, 1); box(geo, C, 0.38, 0.45, -3.2, -1.1, 0.05, 0.55, LOG_OLD, 1);
+  }
+}
+/** The near detail of a manor's main house: its windows' depth, drainpipes, the steps of its portico. */
+function manorDetail(geo: Geo, F: Frame, L: number, seed: number, full = true): void {
+  /* the two wings on the red line are stone houses of their own */
+  const ws = (seed * 7.3) % 1;
+  stoneDetail(geo, F, 10, 12, 2, ws, full); stoneDetail(geo, F.shift(L - 10, 0), 10, 12, 2, ws, full);
+  const Lm = Math.min(L - 16, 30), M = F.shift(L / 2 - Lm / 2, 14), H = 0.9 + 2 * 3.9, n = Math.max(4, Math.floor((Lm - 2) / 3));
+  for (let s = 0; s < 2; s++) for (let i = 0; i < n; i++) {
+    const ac = 1 + (i + 0.5) * ((Lm - 2) / n);
+    if (Math.abs(ac - Lm / 2) < 6) continue;
+    frameAt(geo, M, ac, 0.9 + s * 3.9 + 0.7, 1.1, s === 1 ? 2.1 : 1.8, 0.1);
+  }
+  drainpipe(geo, M, 0.35, H, 0.1); drainpipe(geo, M, Lm - 0.35, H, 0.1);
+  const cols = Lm > 24 ? 6 : 4, span = (cols - 1) * 2.6, a0 = Lm / 2 - span / 2;
+  for (let k = 0; k < 4; k++) box(geo, M, a0 - 0.6 + k * 0.1, a0 + span + 0.6 - k * 0.1, -4.6 + k * 0.32, -3.6, -0.6, 0.9 - (3 - k) * 0.38, PLINTH, 3);
+}
+/** A shop's awning: a plank roof on posts over the way before its arcade (reconstruction). */
+function awning(geo: Geo, F: Frame, L: number, seed: number): void {
+  const c = F.P(L / 2, -1, 2), nb = Math.max(2, Math.floor(L / 3.8));
+  for (let i = 0; i <= nb; i++) box(geo, F, i * (L / nb) - 0.08, i * (L / nb) + 0.08, -2.3, -2.14, 0, 2.95, LOG, 1, false);
+  geo.face([F.P(-0.2, -2.6, 2.95), F.P(L + 0.2, -2.6, 2.95), F.P(L + 0.2, 0, 3.6), F.P(-0.2, 0, 3.6)], seed > 0.5 ? TES : ROOFS[0]!, 1, c);
 }
 
 /** Two storeys of shops: an arcade below (arches on piers), windows above, a cornice and an iron roof; arcades on the back too. */

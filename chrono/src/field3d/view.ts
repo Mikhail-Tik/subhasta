@@ -662,6 +662,7 @@ export class FieldView {
     this.blaze?.update(this.sec, h / (2 * Math.tan((this.camera.fov * D2R) / 2)), this.sunNow.y, anim);
     this.rain.update(this.camera.position, anim, this.airNow?.rain ?? 0, this.lightNow?.sky ?? this.tmpC);
     this.city?.setMinute(this.sec / 60);
+    this.city?.near3d(this.camera.position);
     this.units = unitsAt(this.o.battle, this.sec / 60).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
     crowd.update(this.camera, this.sec);
     this.trees!.update(this.camera.position);

@@ -48,6 +48,10 @@ export class Blaze {
           else if (aA.x < 1.5) { float t = fract(uAnim / (2.2 + fract(aA.y) * 1.6) + aA.y); vLife = t; p.y += t * (14.0 + 22.0 * fract(aA.y * 3.7)) * (0.6 + aA.w); p.x += sin(uAnim * 1.7 + aA.y * 40.0) * 1.5; size = (16.0 + 16.0 * fract(aA.y * 5.1)) * (1.0 - 0.6 * t); }
           else { float t = fract(uAnim / (60.0 + fract(aA.y) * 50.0) + aA.y); vLife = t; float up = t * (260.0 + 240.0 * fract(aA.y * 2.3)); p.y += 12.0 + up; p.xz += aB.zw * t * (60.0 + fract(aA.y) * 50.0) + vec2(sin(aA.y * 50.0), cos(aA.y * 31.0)) * t * 40.0; size = 40.0 + 260.0 * t; }
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          /* the seat's wide glow is a light seen from outside: it fades as the eye walks into the burning quarter */
+          if (aA.x < 0.5) vOn *= smoothstep(aA.z * 0.8, aA.z * 3.0, -mv.z);
+          /* a flame or a puff at the lens would fill the frame: they fade within a few tens of metres of the eye */
+          else vOn *= smoothstep(aA.x < 1.5 ? 6.0 : 15.0, aA.x < 1.5 ? 30.0 : 60.0, -mv.z);
           gl_Position = projectionMatrix * mv;
           gl_PointSize = on <= 0.001 ? 0.0 : min(1400.0, size * uPx / max(1.0, -mv.z));
         }`,
