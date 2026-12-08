@@ -38,6 +38,7 @@ import { Fire } from './fire';
 import { Blaze } from './blaze';
 import { Grass, Trees } from './trees';
 import { City, type CityCard } from './city';
+import { buildLandmarks, landmarkNote } from './landmarks';
 import { readPlan, type CityView, type PlanLayer } from './plan1812';
 import { evidenceRu, Persons } from './persons';
 import { buildRoads, buildWorks, roadMaterial, type Village, worksMaterial, type Work } from './works';
@@ -160,6 +161,7 @@ export class FieldView {
   private villages: Village[] = [];
   /** what the works drew (walls, towers, houses): a town's film finds its streets and walls' walks in it */
   private worksGeo: THREE.BufferGeometry | null = null;
+  private heroGeo: THREE.BufferGeometry | null = null;
   /** «Тактика сверху» (field3d/tactics.ts): while it is on, the camera stands straight over the field, north up */
   private tactics: GroundTactics | null = null;
   private rigBefore: typeof this.rig | null = null;
@@ -403,6 +405,17 @@ export class FieldView {
       const wg = buildWorks(g, works, villages, this.plan?.masonry ?? null), wm = worksMaterial(lightShared);
       this.worksGeo = wg;
       this.scene.add(new THREE.Mesh(wg, wm));
+      /* the town's heroes in high detail (field3d/landmarks.ts): one more mesh in the works' material */
+      const heroes = this.plan?.masonry ? buildLandmarks(g, this.plan.masonry) : null;
+      if (heroes) {
+        const hm = new THREE.Mesh(heroes.geometry, wm);
+        this.scene.add(hm);
+        this.heroGeo = heroes.geometry;
+        this.owned.push(heroes.geometry);
+        const how = this.card.querySelector('.cg-g-how'), q = document.createElement('p');
+        q.textContent = `В большей подробности (${heroes.names.length}): ${heroes.names.join(', ')}. Место, имя и размеры — по файлу плана; ярусы, пропорции, узоры и цвета — реконструкция; касание здания открывает карточку с тем, что о нём известно.`;
+        how?.append(q);
+      }
       this.owned.push(wg, wm);
       /* a town one walks in: its houses along the plan's quarters, its paving, its river (field3d/city.ts) */
       if (this.plan?.city) {
@@ -851,7 +864,10 @@ export class FieldView {
     h.textContent = c.title; x.type = 'button'; x.className = 'cg-g-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Закрыть');
     x.addEventListener('click', () => { box.hidden = true; });
     const dl = document.createElement('dl');
-    for (const l of c.lines) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.head; dd.textContent = l.text; dl.append(dt, dd); }
+    /* a landmark drawn in high detail: what of its look is reconstruction, what a source says changed after 1812 */
+    const look = landmarkNote(c.title);
+    const lines = look ? [...c.lines.filter((l) => l.head !== 'Облик'), { head: 'Облик в 1812 г.', text: look }] : c.lines;
+    for (const l of lines) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.head; dd.textContent = l.text; dl.append(dt, dd); }
     const ev = document.createElement('p'); ev.className = `cg-g-men cg-ev cg-ev-${c.evidence}`; ev.textContent = `Достоверность: ${EVIDENCE_RU[c.evidence]} (${c.evidenceText}).`;
     box.append(x, k, h, dl, ev);
   }
@@ -1385,13 +1401,19 @@ export class FieldView {
     if (from === 'start') this.film.seek(this.film.cut.start);
     this.setRate(1);
   }
+  /** What stands on the ground for the town's film: the works and the landmarks together (the taller wins in a cell). */
+  private builtAll(g: Ground, pos: ArrayLike<number>, idx: ArrayLike<number> | null): ReturnType<typeof builtFrom> {
+    const b = builtFrom(pos, idx, g), hp = this.heroGeo?.getAttribute('position');
+    if (hp) { const h = builtFrom(hp.array, null, g); for (let k = 0; k < b.h.length; k++) b.h[k] = Math.max(b.h[k]!, h.h[k]!); }
+    return b;
+  }
   /** The town's cutting list: its walls and towers from the plan, its streets from what the works drew, its fire's seats. */
   private townCut(g: Ground, army: Army, crowd: Crowd): CityCut {
     const geo = this.worksGeo, pos = geo?.getAttribute('position'), idx = geo?.getIndex();
     const cover = this.cover;
     return new CityCut({
       ground: g, battle: this.o.battle, ix: this.o.ix, masonry: this.plan?.masonry ?? null, blazes: this.plan?.blazes ?? [],
-      built: pos ? builtFrom(pos.array, idx ? idx.array : null, g) : null,
+      built: pos ? this.builtAll(g, pos.array, idx ? idx.array : null) : null,
       wood: cover ? (x, z) => {
         const i = Math.round((x - g.x0) / g.dx), j = Math.round((z - g.z0) / g.dz);
         if (i < 0 || j < 0 || i >= g.cols || j >= g.rows) return 0;
