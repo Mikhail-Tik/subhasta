@@ -14,12 +14,13 @@
 import type { ChronicleEvent, GlobeQuizChallenge, PersonStop, Provenance, QuizOption, QuizType, SynchronyNode } from '../types/chronoglobe';
 import { formatDual, formatDualDay, isoToJdn, jdnToIso } from './calendar';
 import { type EraIndex, TRAVEL_SHARE } from './era';
-import { type EntityRef, PLACE_KM, fnv } from './links';
+import { type EntityRef, PLACE_KM, entityOf, fnv, linksOf } from './links';
 import { distanceKm } from './math';
 
-export type PauseKind = 'who-where' | 'whose-words' | 'on-the-map' | 'which-first';
+export type PauseKind = 'who-where' | 'whose-words' | 'on-the-map' | 'which-first' | 'which-stop' | 'on-the-field' | 'whose-eyes';
 export const PAUSE_NAME: Record<PauseKind, string> = {
   'who-where': 'Кто где был', 'whose-words': 'Чьи это слова', 'on-the-map': 'Покажи на карте', 'which-first': 'Что было раньше',
+  'which-stop': 'Что было раньше', 'on-the-field': 'Найди на поле', 'whose-eyes': 'Чьими глазами',
 };
 /** The mechanics' names on the screen when the cartridge gives none (the schema's defaults). */
 export const QUIZ_NAME: Record<QuizType, string> = {
@@ -37,6 +38,8 @@ export interface Pause {
   /** Where on the timeline it comes up: the moment the film leaves the scene. */
   t: number;
   quiz: GlobeQuizChallenge;
+  /** A question of a battlefield (core/fieldpauses.ts): the battle, and its place in that field's own order. */
+  field?: string; order?: number;
   /** A verbatim excerpt the question shows (whose-words). */
   quote?: string;
   /** What really happened, as the record says it, and the record's sources: shown after any answer. */
@@ -75,7 +78,7 @@ export function pausesOf(ix: EraIndex): Pause[] {
   const pkg = ix.pkg, out: Pause[] = [];
   const mechanic = (type: QuizType): string => pkg.quizLabels?.[type] ?? QUIZ_NAME[type];
   const used = new Set<string>();
-  const KINDS: PauseKind[] = ['who-where', 'whose-words', 'on-the-map', 'which-first'];
+  const KINDS: PauseKind[] = ['who-where', 'whose-words', 'on-the-map', 'which-first', 'which-stop'];
   const stops = [...ix.people.values()].flatMap((p) => (p.stops ?? []).map((s) => ({ p, s })));
   const placeNames = [...new Map(stops.map((x) => [flat(x.s.place.name), x.s.place])).values()];
   const speakers = [...new Set(pkg.synchrony.map((n) => (n.excerpt?.speaker ? speakerName(n.excerpt.speaker) : '')).filter((s) => PERSONAL.test(s)))];
@@ -87,7 +90,7 @@ export function pausesOf(ix: EraIndex): Pause[] {
     const day = Math.floor(beat.day), iso = jdnToIso(day), id = `pause-${beat.chapter.id}-${beat.beatInChapter + 1}`;
     const base = { id, timeLimitSec: 20, points: 1000 };
 
-    const make: Record<PauseKind, (rnd: () => number) => Omit<Pause, 'id' | 'mechanic' | 'afterBeat' | 'chapterEnd' | 't'> | null> = {
+    const make: Partial<Record<PauseKind, (rnd: () => number) => Omit<Pause, 'id' | 'mechanic' | 'afterBeat' | 'chapterEnd' | 't'> | null>> & Record<'who-where' | 'whose-words' | 'on-the-map' | 'which-first', (rnd: () => number) => Omit<Pause, 'id' | 'mechanic' | 'afterBeat' | 'chapterEnd' | 't'> | null> = {
       'who-where': (rnd) => {
         /* the day lies inside the stop's own dates: not on the road, not in the days a record leaves blank */
         const here = stops.filter(({ p, s }) => !used.has(`p:${p.id}`) && isoToJdn(s.from) <= day && day <= isoToJdn(s.to ?? s.from) && s.provenance.certainty !== 'U');
@@ -171,10 +174,34 @@ export function pausesOf(ix: EraIndex): Pause[] {
       },
     };
 
+    /* «что было раньше» по связям: two dated stops of one person's route, both already passed (the ties `stayed` of core/links.ts) */
+    const whichStop = (rnd: () => number): Omit<Pause, 'id' | 'mechanic' | 'afterBeat' | 'chapterEnd' | 't'> | null => {
+      const people = [...ix.people.values()].filter((p) => !used.has(`s:${p.id}`));
+      const fit = people.map((p) => ({ p, ties: linksOf(ix, { kind: 'person', id: p.id }, { only: ['stayed'] }).flatMap((l) => [l.basis, ...l.more].map((b) => ({ b, to: l.to })))
+        .filter((x) => x.b.from !== undefined && (x.b.to ?? x.b.from) <= day && x.b.provenance[0]!.certainty !== 'U') })).filter((x) => x.ties.length >= 2);
+      if (!fit.length) return null;
+      const { p, ties } = pick(fit, rnd);
+      const a = pick(ties, rnd), others = ties.filter((x) => x.to.id !== a.to.id && Math.abs(x.b.from! - a.b.from!) >= 2);
+      if (!others.length) return null;
+      const b = pick(others, rnd), [first, second] = a.b.from! < b.b.from! ? [a, b] : [b, a];
+      const name = (x: typeof a): string => entityOf(ix, x.to)?.title ?? x.to.id;
+      const when = (x: typeof a): string => formatDual(jdnToIso(x.b.from!), x.b.to !== undefined && x.b.to !== x.b.from ? jdnToIso(x.b.to) : undefined, ' г.', ix.dual);
+      if (name(first) === name(second)) return null;
+      const truth = `${p.short}. Сначала — ${name(first)}: ${when(first)} ${first.b.note ?? ''}. Потом — ${name(second)}: ${when(second)} ${second.b.note ?? ''}.`.replace(/\s+\./g, '.').replace(/\.\.+/g, '.');
+      used.add(`s:${p.id}`);
+      return {
+        kind: 'which-stop', about: { kind: 'person', id: p.id }, answer: { text: truth, provenance: [first.b.provenance[0]!, second.b.provenance[0]!] },
+        quiz: {
+          ...base, type: 'blitz-duel', timeLimitSec: 15, question: `${p.short}: какая остановка в пути была раньше?`, options: options(name(first), [name(second)], truth, rnd, id), explanation: truth,
+          curiosityFact: `Записи маршрута: ${first.b.record}, ${second.b.record}`, provenance: [first.b.provenance[0]!, second.b.provenance[0]!],
+        },
+      };
+    };
+    make['which-stop'] = whichStop;
     /* the kinds take turns scene by scene; a kind with nothing to ask at this moment gives its turn to the next */
     for (let k = 0; k < KINDS.length; k++) {
       const kind = KINDS[(i + k) % KINDS.length]!;
-      const made = make[kind](dice(fnv(`${pkg.eraId}:${id}:${kind}`)));
+      const made = make[kind]!(dice(fnv(`${pkg.eraId}:${id}:${kind}`)));
       if (!made) continue;
       out.push({ id, mechanic: mechanic(made.quiz.type), afterBeat: i, chapterEnd: next.chapterIndex !== beat.chapterIndex, t: next.t - (next.t - beat.t) * TRAVEL_SHARE, ...made });
       break;

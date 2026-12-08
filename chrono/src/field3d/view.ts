@@ -1285,6 +1285,23 @@ export class FieldView {
   toggleLive(): void { this.setRate(this.rate > 0 ? 0 : this.lastRate); }
   /** The record's sheet was put away by the page (× or Esc): nothing is picked. */
   unpick(): void { this.picked = null; this.ring(); this.drawPick(); }
+  /** Hook for «Находки» and the questions on the ground (ui/finds.ts, ui/pause.ts): the ground's scene and camera for a layer another
+      module owns and disposes, a place of the map in the ground's metres (on its surface), and the measured relief itself. */
+  get world(): { scene: THREE.Scene; camera: THREE.Camera; relief: Ground | null; local(lat: number, lng: number): { x: number; y: number; z: number } | null; touch(clientX: number, clientY: number): { lat: number; lng: number } | null } {
+    return { scene: this.scene, camera: this.camera, relief: this.ground, touch: (cx, cy) => {
+      /* the place of the land under a point of the screen (a touch as an answer) */
+      const g = this.ground, r = this.o.renderer.domElement.getBoundingClientRect();
+      if (!g || !r.width) return null;
+      const o = this.camera.getWorldPosition(new THREE.Vector3());
+      const d = new THREE.Vector3(((cx - r.left) / r.width) * 2 - 1, -(((cy - r.top) / r.height) * 2 - 1), 0.5).unproject(this.camera).sub(o).normalize();
+      const p = g.pick(o, d), u = g.toLocal(g.m.origin.lat + 0.01, g.m.origin.lng + 0.01);
+      return p ? { lat: g.m.origin.lat + (p.z * 0.01) / u.z, lng: g.m.origin.lng + (p.x * 0.01) / u.x } : null;
+    }, local: (lat, lng) => {
+      const g = this.ground; if (!g) return null;
+      const q = g.toLocal(lat, lng);
+      return g.contains(q.x, q.z) ? { x: q.x, y: g.heightAt(q.x, q.z), z: q.z } : null;
+    } };
+  }
   /** The view's sheets, for the page to frame (ui/dock.ts): the card «Вид и слои», a picked record, the lesson on the ground. */
   get panels(): { card: HTMLElement; pick: HTMLElement; lesson: HTMLElement | null } {
     return { card: this.card, pick: this.pickCard, lesson: this.groundLesson?.element ?? null };

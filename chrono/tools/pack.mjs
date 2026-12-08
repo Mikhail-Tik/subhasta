@@ -79,6 +79,8 @@ const tiles = [...want].sort();
 /* the cartridges' heavy shelves, read by the page beside the relief (src/data/eras/page.ts) */
 mkdirSync(join(relief, 'field'), { recursive: true });
 writeFileSync(join(relief, 'field', '1812-battles.json'), JSON.stringify(JSON.parse(readFileSync(join(eras, '1812', 'battles.generated.json'), 'utf8'))));
+/* «Находки» (tools/gen_finds_1812.py): read by the page when the film is up (src/data/eras/page.ts, FINDS) */
+writeFileSync(join(relief, 'field', '1812-finds.json'), JSON.stringify(JSON.parse(readFileSync(join(eras, '1812', 'finds.generated.json'), 'utf8'))));
 /* the measured battlefields (tools/terrain_*.py): read only when a field is opened at 1:1 */
 const field = existsSync(join(relief, 'field')) ? readdirSync(join(relief, 'field')).sort().map((f) => `field/${f}`) : [];
 /* archive sheets beside the reconstructions (tools/gen_lessons_*.py): each with its item card and terms in the cartridge */

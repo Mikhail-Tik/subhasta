@@ -1,0 +1,182 @@
+/* ui/finds.ts — «Находки»: the marks, the card and the quiet count.
+
+   A hair ring on the globe, on a battle's plan (a small mark of the page, laid over the picture where the place is) and on the
+   ground at 1:1 (a ring in the ground's own scene, which the land can hide) marks a detail the cartridge holds for this place and
+   this moment (core/finds.ts). A touch opens a narrow label: one phrase, the source, the evidence label, and one way on — the
+   most telling tie of «Связи». What a viewer has opened is kept on his device (localStorage) and counted in «Что посмотреть»:
+   «найдено N из M». No prize, no sound, no banner: the count is a bookmark. */
+import './styles/finds.css';
+import * as THREE from 'three';
+import { formatDual } from '../core/calendar';
+import type { EraIndex } from '../core/era';
+import { type Find, type Moment, EVIDENCE_NAME, findsAt, nextOf } from '../core/finds';
+import { type EntityRef, type Link, entityOf } from '../core/links';
+import { llToVec } from '../core/math';
+import { type Mark, FindMarks, markUnder } from '../globe/findmarks';
+
+/** The ground's own world, as field3d/view.ts hands it out: its scene and camera, and a place of the map in its metres. */
+export interface GroundWorld { scene: THREE.Scene; camera: THREE.Camera; local(lat: number, lng: number): { x: number; y: number; z: number } | null }
+export interface FindsActions {
+  /** the globe's camera and the canvas both views draw on */
+  camera: THREE.Camera;
+  canvas: HTMLElement;
+  /** the globe's camera height above the ground, km, and whether a battle's plan is open */
+  heightKm(): number;
+  /** «Куда дальше»: the page opens «Связи» there */
+  next(to: EntityRef, link: Link): void;
+  /** something changed that the page must draw */
+  dirty(): void;
+  /** a touch that belongs to someone else now (a question waits for an answer on the map) */
+  busy(): boolean;
+}
+export interface FindsLayer {
+  readonly card: HTMLElement;
+  /** «найдено N из M»: the page puts it into «Что посмотреть» */
+  readonly counter: HTMLElement;
+  readonly found: number; readonly total: number;
+  readonly shown: Find[];
+  /** after each drawn frame of the globe: the rings follow the camera */
+  frame(): void;
+  /** the film's moment: which finds can be met now */
+  moment(m: Moment): void;
+  /** the ground at 1:1 opened (its world) or closed (null) */
+  ground(w: GroundWorld | null): void;
+  open(id: string): void;
+  close(): void;
+}
+
+function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
+
+export function mountFinds(host: HTMLElement, ix: EraIndex, finds: Find[], act: FindsActions): FindsLayer {
+  const KEY = `chrono.finds.${ix.pkg.eraId}`;
+  const byId = new Map(finds.map((f) => [f.id, f]));
+  const found = new Set<string>();
+  try { for (const id of JSON.parse(localStorage.getItem(KEY) ?? '[]') as unknown[]) if (typeof id === 'string' && byId.has(id)) found.add(id); } catch { /* a page without storage counts from nought */ }
+  const save = (): void => { try { localStorage.setItem(KEY, JSON.stringify([...found])); } catch { /* the count lasts the session */ } };
+
+  /* the globe and the plan: the rings are the page's own marks, placed each frame where their places are on the screen */
+  const rings = el('div', 'cg-find-rings');
+  host.append(rings);
+  const ringOf = new Map<string, HTMLButtonElement>();
+  const v = new THREE.Vector3(), eye = new THREE.Vector3();
+  let world: GroundWorld | null = null, land: FindMarks | null = null;
+  let now: Moment = { chapterId: ix.chapters[0]?.id ?? '' }, shown: Find[] = [];
+
+  const card = el('aside', 'cg-find'); card.hidden = true; card.setAttribute('aria-live', 'polite');
+  const counter = el('p', 'cg-finds-count');
+  host.append(card);
+  let openId: string | null = null, primed = false;
+
+  const count = (): void => {
+    const here = now.battleId ? finds.filter((f) => f.battleId === now.battleId) : [];
+    counter.textContent = `Находки: найдено ${found.size} из ${finds.length}${here.length ? ` · на этом поле ${here.filter((f) => found.has(f.id)).length} из ${here.length}` : ''}. Тонкое кольцо на карте и на земле — деталь из источника; оно видно вблизи.`;
+  };
+  const place = (): void => {
+    const l: Mark[] = [];
+    if (world) for (const f of shown) { const p = world.local(f.at.lat, f.at.lng); if (p) l.push({ id: f.id, x: p.x, y: p.y + 7, z: p.z, found: found.has(f.id) }); }
+    const want = new Set(world ? [] : shown.map((f) => f.id));
+    for (const [id, b] of ringOf) if (!want.has(id)) { b.remove(); ringOf.delete(id); }
+    for (const f of shown) {
+      if (world) break;
+      let b = ringOf.get(f.id);
+      if (!b) {
+        b = el('button', 'cg-find-ring'); b.type = 'button'; b.setAttribute('aria-label', `Находка: ${f.label}`);
+        b.addEventListener('click', (e) => { e.stopPropagation(); if (!act.busy()) open(f.id); });
+        ringOf.set(f.id, b); rings.append(b);
+      }
+      b.classList.toggle('cg-find-ring-seen', found.has(f.id));
+    }
+    if (land) land.set(l);
+    frame(); act.dirty();
+  };
+  const refresh = (): void => { shown = findsAt(ix, finds, now); place(); };
+
+  /** Where each ring is on the screen now; from far it is a speck, and it opens as the camera comes down. */
+  function frame(): void {
+    if (world || !ringOf.size) return;
+    const rect = act.canvas.getBoundingClientRect(), km = act.heightKm();
+    const near = 1 - Math.min(1, Math.max(0, (km - 300) / 1500));
+    rings.style.setProperty('--find-size', `${(9 + 11 * near).toFixed(1)}px`);
+    rings.style.setProperty('--find-ink', (0.22 + 0.73 * near).toFixed(2));
+    act.camera.getWorldPosition(eye);
+    for (const f of shown) {
+      const b = ringOf.get(f.id);
+      if (!b) continue;
+      const p = llToVec(f.at.lat, f.at.lng);
+      const front = p[0] * eye.x + p[1] * eye.y + p[2] * eye.z > 1;
+      v.set(p[0], p[1], p[2]).project(act.camera);
+      const on = front && v.z > -1 && v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1;
+      b.hidden = !on;
+      if (on) b.style.transform = `translate(${((v.x * 0.5 + 0.5) * rect.width).toFixed(1)}px,${((-v.y * 0.5 + 0.5) * rect.height).toFixed(1)}px)`;
+    }
+  }
+  function close(): void { if (card.hidden) return; card.hidden = true; card.replaceChildren(); openId = null; host.classList.remove('cg-find-on'); }
+  function open(id: string): void {
+    const f = byId.get(id);
+    if (!f) return;
+    openId = id;
+    if (!found.has(id)) { found.add(id); save(); count(); place(); }
+    const src = ix.provenance(f.provenance), next = nextOf(ix, f);
+    card.replaceChildren();
+    const shut = el('button', 'cg-find-close', '×'); shut.type = 'button'; shut.setAttribute('aria-label', 'Закрыть находку');
+    shut.addEventListener('click', close);
+    const when = formatDual(f.day as `${number}-${number}-${number}`, f.dayEnd as `${number}-${number}-${number}` | undefined, ' г.', ix.dual);
+    card.append(el('p', 'cg-find-kick', `Находка · ${f.label}`), shut, el('p', 'cg-find-text', f.text),
+      el('p', 'cg-find-src', `${when} ${[src.author_or_institution, src.title].filter(Boolean).join('. ')}, ${src.citation_detail} [${src.certainty}]`));
+    const foot = el('div', 'cg-find-foot');
+    foot.append(el('span', `cg-find-mark cg-find-${f.evidence}`, EVIDENCE_NAME[f.evidence]));
+    if (next) {
+      const to = entityOf(ix, next.to), b = el('button', 'cg-find-next', `Куда дальше · ${next.label}: ${to?.title ?? ''}`);
+      b.type = 'button';
+      b.addEventListener('click', () => { close(); act.next(next.to, next); });
+      foot.append(b);
+    }
+    foot.append(el('span', 'cg-find-n', `${found.size} из ${finds.length}`));
+    card.append(foot);
+    card.hidden = false; host.classList.add('cg-find-on');
+    act.dirty();
+  }
+
+  /* a touch on the picture: a ring within reach opens its card; a drag is the camera's */
+  let downX = 0, downY = 0;
+  host.addEventListener('pointerdown', (e) => { downX = e.clientX; downY = e.clientY; }, true);
+  host.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement | null;
+    if (!t || act.busy() || Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+    if (t !== act.canvas && !t.classList.contains('cg-g') && !t.classList.contains('cg-labels')) return;
+    const rect = act.canvas.getBoundingClientRect();
+    const hit = world && land ? markUnder(land.marks, world.camera, rect, e.clientX, e.clientY, 24) : null;
+    if (hit) open(hit.id); else if (openId) close();
+  });
+  card.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); e.stopPropagation(); } });
+  card.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+  count();
+
+  return {
+    card, counter,
+    get found() { return found.size; },
+    get total() { return finds.length; },
+    get shown() { return shown; },
+    frame,
+    moment(m: Moment): void {
+      /* the list changes with the chapter, the field and — on a field — every five minutes of its clock */
+      if (primed && m.chapterId === now.chapterId && (m.battleId ?? null) === (now.battleId ?? null) && Math.floor((m.minute ?? 0) / 5) === Math.floor((now.minute ?? 0) / 5)) return;
+      const field = (m.battleId ?? null) !== (now.battleId ?? null);
+      now = { ...m }; primed = true;
+      refresh();
+      if (field) count();
+      if (openId && !shown.some((f) => f.id === openId)) close();
+    },
+    ground(w: GroundWorld | null): void {
+      land?.dispose(); land = null; world = w;
+      if (w) { land = new FindMarks(46, 0.95); w.scene.add(land.group); }
+      place();
+    },
+    open, close,
+  };
+}
