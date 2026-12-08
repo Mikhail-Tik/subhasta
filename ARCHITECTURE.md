@@ -1468,3 +1468,18 @@ its first screen that the page is a film.
   square. `buildWater(g, shared)`: the river as one sheet (5 × 5 under each cell of the grid). Tests: `tests/city.test.ts`.
 - `field3d/view.ts`: the walk is held by `City.collide` (an eye over 4 m — a belfry — is not); a single touch on the town opens its card
   after 330 ms unless a second touch makes it a double; `visitView()` stands at an archive sheet's point and shows `.cg-g-then`.
+
+## 48. v58: the landmarks and the sun's shadows (8 December 2026)
+
+- `field3d/landmarks.ts` — `Builder` (position, smooth normal, colour, kind — the works' attributes): `lathe` (smooth round its
+  axis, each band its own slope, a paint by face and band for the heads' patterns), `box`, `onion`, `helm`, `tent` (ribs,
+  dormers), `arches`, `kokoshniks`, `zakomaras`, `pilasters`, `windows`, `clocks`, `cross`, `finial`. `HEROES` by name;
+  `isLandmark` (works.ts skips them), `landmarkNote` (the card's «Облик в 1812 г.», view.ts showCityCard), `buildLandmarks(g,
+  masonry)` (one geometry; view.ts adds it with the works' material, layer 1). `PETERSBURG` names two models.
+- `field3d/sunshadow.ts` — `SunShadow`: a 2048² depth target, an orthographic camera along the sun over a square (75 m at a man's
+  height ahead of him, up to 700 m round the look point from the air), snapped to texels; during the pass the eye uniform stands
+  on the sun's side (the trees turn to it, their fade radius lifted) and the shadow sampler reads a 1×1 stand-in. AIR_GLSL:
+  `uSunShadow`, `uSunShadowMat`, `uSunShadowK`, `sunShadow(p)`; used in `matt()`, the trees, the grass, the figures, and the
+  land (`#define landMaterial(...) landMaterialLit(..., lit)` in LAND_MATERIAL_GLSL). `contactTexture(built)` — footprints
+  blurred into an R8 texture, `uContact*` on the land. `builtFrom` now spans the drawn box only.
+

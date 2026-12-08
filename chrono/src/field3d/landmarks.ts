@@ -24,7 +24,7 @@ type Paint = RGB | ((i: number, q: number) => RGB);
 const BRICK: RGB = [0.6, 0.3, 0.22], BRICK2: RGB = [0.5, 0.24, 0.18], WHITE: RGB = [0.92, 0.89, 0.82], CREAM: RGB = [0.94, 0.9, 0.78];
 const GOLD: RGB = [0.86, 0.68, 0.24], GREEN: RGB = [0.18, 0.4, 0.3], GREEN2: RGB = [0.28, 0.52, 0.36], RED: RGB = [0.74, 0.22, 0.16];
 const BLUE: RGB = [0.36, 0.5, 0.7], YELLOW: RGB = [0.88, 0.74, 0.34], DARK: RGB = [0.07, 0.065, 0.07], SILVER: RGB = [0.68, 0.7, 0.72];
-const CLOCK: RGB = [0.12, 0.17, 0.34];
+const CLOCK: RGB = [0.12, 0.17, 0.34], IRONROOF: RGB = [0.3, 0.4, 0.34];
 /* the works' kinds (works.ts): 3 plaster and white stone, 4 metal and glaze, 5 brick */
 const K_WHITE = 3, K_METAL = 4, K_BRICK = 5;
 
@@ -424,6 +424,56 @@ const HEROES: Hero[] = [
       for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) B.onion(a * (l / 2 + 1.6), b * (w / 2 + 1.6), h * 0.36, w * 0.06, h * 0.18, GOLD);
     },
   },
+  {
+    match: /^Петропавловский собор/,
+    note: `${RECON.replace('XVI–XVII', 'XVIII')} Модель для Петербурга: зал с лопатками и окнами, купол на барабане над восточной частью, с запада — колокольня ярусами под золочёным шпилем. Место и размеры — по плану, который кладёт агент городов; без них — пропорции редакции.`,
+    build(B, s) {
+      const l = s.l > 30 ? s.l : 60, w = s.w > 20 ? s.w : 27, h = s.h > 12 ? s.h : 20, OCHRE: RGB = [0.9, 0.78, 0.56];
+      B.box(-l / 2, l / 2, -w / 2, w / 2, 0, h, OCHRE, K_WHITE, GREEN);
+      B.pilasters(l, w, h, 7, 3, WHITE);
+      B.windows(l, w, 7, 3, h * 0.25, h * 0.8, 0.9);
+      B.box(-l / 2 - 0.4, l / 2 + 0.4, -w / 2 - 0.4, w / 2 + 0.4, h - 1.2, h, WHITE, K_WHITE, GREEN);
+      /* the cupola over the east part */
+      B.lathe(l * 0.22, 0, h, [[w * 0.2, 0], [w * 0.2, h * 0.5], [w * 0.22, h * 0.5], [w * 0.22, h * 0.55]], 16, OCHRE, K_WHITE);
+      B.lathe(l * 0.22, 0, h * 1.55, [[w * 0.21, 0], [w * 0.2, w * 0.1], [w * 0.13, w * 0.2], [w * 0.04, w * 0.26], [0, w * 0.27]], 16, GREEN, K_METAL);
+      B.lathe(l * 0.22, 0, h * 1.55 + w * 0.26, [[w * 0.05, 0], [w * 0.05, w * 0.12], [w * 0.08, w * 0.18], [0, w * 0.32]], 12, GOLD, K_METAL);
+      /* the bell tower in tiers at the west end, the gilt spire over it */
+      const t = -l / 2 - w * 0.25, q = w * 0.42;
+      B.box(t - q, t + q, -q, q, 0, h * 1.5, OCHRE, K_WHITE, null);
+      B.pilasters(q * 2, q * 2, h * 1.5, 3, 3, WHITE);
+      B.box(t - q * 0.8, t + q * 0.8, -q * 0.8, q * 0.8, h * 1.5, h * 2.2, OCHRE, K_WHITE, null);
+      B.arches(t, 0, h * 1.6, h * 2.1, q * 0.8 * 1.414, 4, 0.4, Math.PI / 4);
+      B.box(t - q * 0.62, t + q * 0.62, -q * 0.62, q * 0.62, h * 2.2, h * 2.8, OCHRE, K_WHITE, null);
+      B.arches(t, 0, h * 2.28, h * 2.72, q * 0.62 * 1.414, 4, 0.4, Math.PI / 4);
+      B.lathe(t, 0, h * 2.8, [[q * 0.56, 0], [q * 0.56, h * 0.25], [q * 0.4, h * 0.45], [q * 0.18, h * 0.55]], 8, GOLD, K_METAL);
+      B.lathe(t, 0, h * 3.35, [[q * 0.18, 0], [q * 0.06, h * 1.6], [q * 0.02, h * 2.2], [0, h * 2.25]], 8, GOLD, K_METAL);
+      B.finial(t, 0, h * 5.55, 1.3);
+    },
+  },
+  {
+    match: /^Адмиралтейство/,
+    note: `${RECON.replace('XVI–XVII', 'XVIII — начала XIX')} Модель для Петербурга: башня над аркой проезда, ярус колоннады, купол и золочёный шпиль; по сторонам — корпуса. Место и размеры — по плану, который кладёт агент городов; без них — пропорции редакции.`,
+    build(B, s) {
+      const L = s.l > 30 ? s.l : 0, hw = s.h > 12 ? s.h : 16, YEL: RGB = [0.93, 0.83, 0.55];
+      /* the wings along the façade, when the plan gives their length */
+      if (L > 0) { B.box(-L / 2, L / 2, -8, 8, 0, hw, YEL, K_WHITE, IRONROOF); B.windows(L, 16, Math.max(3, Math.round(L / 9)), 2, hw * 0.2, hw * 0.75, 0.8); }
+      const q = 12.5, H = hw * 1.35;
+      B.box(-q, q, -q, q, 0, H, YEL, K_WHITE, null);
+      B.box(-q - 0.4, q + 0.4, -q - 0.4, q + 0.4, H - 1.4, H, WHITE, K_WHITE);
+      B.arches(0, 0, 0.2, H * 0.62, q * 1.414, 4, 0.55, Math.PI / 4);
+      /* the colonnade tier: columns round a square core, an attic over them */
+      const c = q * 0.78;
+      B.box(-c * 0.8, c * 0.8, -c * 0.8, c * 0.8, H, H + 9, YEL, K_WHITE, null);
+      for (let i = 0; i < 28; i++) {
+        const side = Math.floor(i / 7), u = -c + ((i % 7) + 0.5) * ((2 * c) / 7), a = side === 0 ? u : side === 1 ? c : side === 2 ? -u : -c, b = side === 0 ? -c : side === 1 ? u : side === 2 ? c : -u;
+        B.lathe(a, b, H, [[0.45, 0], [0.42, 8.2], [0.6, 8.4], [0.6, 9]], 8, WHITE, K_WHITE);
+      }
+      B.box(-c - 0.6, c + 0.6, -c - 0.6, c + 0.6, H + 9, H + 11, WHITE, K_WHITE);
+      B.lathe(0, 0, H + 11, [[c * 0.62, 0], [c * 0.6, 2.2], [c * 0.4, 4.6], [c * 0.16, 6]], 16, GOLD, K_METAL);
+      B.lathe(0, 0, H + 17, [[c * 0.16, 0], [c * 0.05, 22], [c * 0.015, 30], [0, 31]], 8, GOLD, K_METAL);
+      B.finial(0, 0, H + 47, 1.2);
+    },
+  },
 ];
 
 /** The landmark of a name in the plan's file, or none. */
@@ -432,6 +482,10 @@ function heroOf(name: string): Hero | null { return HEROES.find((h) => h.match.t
 export function isLandmark(name: string): boolean { return heroOf(name) !== null; }
 /** The card's words on a landmark's look (what is reconstruction, what a source says changed after 1812). */
 export function landmarkNote(name: string): string | null { return heroOf(name)?.note ?? null; }
+
+/** Petersburg's two landmarks by their names in a plan's file: a building named so in its masonry is drawn here (works.ts leaves
+ *  it), at the file's place, turn and size. */
+export const PETERSBURG = ['Петропавловский собор', 'Адмиралтейство'] as const;
 
 /** Every landmark of a town's masonry in one geometry (the works' material draws it). */
 export function buildLandmarks(g: Ground, m: Masonry): { geometry: THREE.BufferGeometry; names: string[] } | null {
