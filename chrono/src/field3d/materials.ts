@@ -1,0 +1,112 @@
+/* field3d/materials.ts — what the ground and what stands on it are made of, as light sees it: no new texture in the page, only
+   soft procedural variation in the shaders, so nothing reads as plastic.
+
+   · The land: the valley floors (where the morning fog pools, core/air.ts) lusher and a shade darker, the crests drier and
+     paler; broad soft patches of hue over hundreds of metres, as a painter's ground is never one flat colour.
+   · The water of a river of the time (Moscow's Moskva, Smolensk's Dnieper — the ground's manifest marks their surface): smooth,
+     a mirror of the hour's sky (the sun's side warm, the other cool, a town's fire glowing in it at night) by the angle of the
+     eye (Fresnel), a slow ripple close by that dies away into a still mirror far off, the sun's glint where it is not in the
+     land's shadow. A modern reservoir (Borodino's, 1960) stays hatched: the valley under it is unknown.
+   · Walls and roofs (field3d/works.ts): masonry weathered in vertical streaks and darkened at its foot by the splash of the
+     ground, boards and thatch with their grain; light that wraps a little round a form (a matt surface, not a glossy one).
+   Every chunk is a pure function of the place and the hour: a frame is the same frame however it was reached. */
+
+/** GLSL: a value noise of its own (the chunks do not lean on the host shader's helpers). */
+const NOISE = /* glsl */ `
+float mh1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float mn2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(mh1(i), mh1(i + vec2(1, 0)), f.x), mix(mh1(i + vec2(0, 1)), mh1(i + vec2(1, 1)), f.x), f.y); }`;
+
+/** GLSL for the land's fragment shader, after AIR_GLSL (it reads the fog's floor): `landMaterial(base, p, h, n, woodK, d)` —
+ *  `p` the point's x, z; `h` its height on the flat (the earth's curve added back); `n` the normal; `woodK` how much of it is a
+ *  wood's floor. And `riverWater(w, d, lit)` — the colour of a river's surface at a point. Needs uSun, uSunColour, uSky, uEye. */
+export const LAND_MATERIAL_GLSL = /* glsl */ `
+${NOISE}
+uniform float uRiver;      // 1: the marked water is a river of the time (drawn as water); 0: a modern reservoir (hatched)
+uniform vec3 uSkyTop; uniform vec3 uSkyHor; uniform vec3 uSkyAnti; uniform float uWaterTime;
+vec3 landMaterial(vec3 base, vec2 p, float h, vec3 n, float woodK, float d) {
+  /* the moisture of the land: how high a point stands over the valley's floor */
+  float wet = 1.0 - smoothstep(1.5, 16.0, h - airFloor(p));
+  float open = 1.0 - woodK;
+  base = mix(base, base * vec3(0.84, 0.95, 0.8), wet * 0.32 * open);
+  base = mix(base, base * vec3(1.08, 1.03, 0.9), (1.0 - wet) * smoothstep(0.9, 0.99, n.y) * 0.14 * open);
+  /* broad soft patches of hue and of value: a painter's ground, never one flat colour */
+  float m1 = mn2(p * 0.0042), m2 = mn2(p * 0.017 + 7.3), m3 = mn2(p * 0.06 - 3.1);
+  base *= mix(vec3(0.95, 0.98, 1.03), vec3(1.05, 1.01, 0.93), m1);
+  base *= 0.93 + 0.12 * m2 + 0.06 * (m3 - 0.5) * (1.0 - smoothstep(200.0, 1500.0, d));
+  return base;
+}
+/* the hour's sky in a direction, as the dome draws it (common.ts skyDome), with a town's fire on the low sky */
+vec3 skyIn(vec3 r, vec2 from) {
+  float up = max(r.y, 0.0);
+  vec2 dh = normalize(r.xz + vec2(1e-5)), sh = normalize(uSun.xz + vec2(1e-5));
+  float side = dot(dh, sh) * 0.5 + 0.5, low = 1.0 - smoothstep(0.1, 0.6, uSun.y);
+  vec3 hor = mix(uSkyAnti, uSkyHor, mix(0.55 + 0.25 * side, side * side * (3.0 - 2.0 * side), low));
+  vec3 c = mix(hor, uSkyTop, pow(up, 0.55));
+  if (uFire.w > 0.0) {
+    vec2 to = uFire.xy - from; float L = length(to);
+    float t = dot(dh, to / max(L, 1.0)) * 0.5 + 0.5;
+    c += uFireAir * uFire.w * pow(t, 4.0) * exp(-up * 4.0) * (0.5 + 0.5 * exp(-max(0.0, L - uFire.z) / 2500.0));
+  }
+  return c;
+}
+vec3 riverWater(vec3 w, float d, float lit) {
+  vec2 q = w.xz;
+  /* a slow ripple close by, dying away into a still mirror far off */
+  float near = 1.0 - smoothstep(30.0, 700.0, d);
+  float t = uWaterTime;
+  vec2 g = vec2(mn2(q * 0.31 + vec2(t * 0.045, t * 0.02)) + 0.5 * mn2(q * 1.13 - vec2(t * 0.07, -t * 0.05)),
+                mn2(q * 0.29 + vec2(13.7 - t * 0.03, t * 0.04)) + 0.5 * mn2(q * 1.07 + vec2(5.1 + t * 0.06, t * 0.05))) - 0.75;
+  vec3 n = normalize(vec3(g.x * (0.012 + 0.09 * near), 1.0, g.y * (0.012 + 0.09 * near)));
+  vec3 v = normalize(w - uEye);
+  vec3 r = reflect(v, n); r.y = abs(r.y);
+  /* Fresnel, a little stronger than glass-smooth water's: a river seen from a height reads as a band of the sky's light */
+  float cosi = max(dot(-v, n), 0.0), F = 0.05 + 0.95 * pow(1.0 - cosi, 3.5);
+  /* the river's own body: dark, a little green-brown, lit by the sky above it */
+  vec3 body = vec3(0.12, 0.15, 0.14) * (uSky * 1.1 + uSunColour * 0.25 * max(uSun.y, 0.0));
+  float s = max(dot(r, uSun), 0.0);
+  vec3 c = mix(body, skyIn(r, q) * 0.95, F) + uSunColour * lit * (pow(s, 900.0) * 5.0 + pow(s, 60.0) * 0.18) * (0.3 + 0.7 * near);
+  return c;
+}`;
+
+/** GLSL for the works' fragment shader (walls, towers, houses, roofs), after its own declarations of uHRect and AIR_GLSL:
+ *  `weathered(c, n, w, kind, d)` — the surface's age on top of its kind's own grain; `matt(c, n, w, lit)` — the light on a
+ *  matt surface (wrapped a little round the form, the foot of a wall in the ground's shade). */
+export const SURFACE_GLSL = /* glsl */ `
+${NOISE}
+uniform sampler2D uHeight; uniform float uCurve;
+float groundUnder(vec2 xz) {
+  vec2 size = vec2(textureSize(uHeight, 0));
+  vec2 g = clamp((xz - uHRect.xy) / uHRect.zw, vec2(0.0), size - 1.001);
+  vec2 i = floor(g), f = g - i; ivec2 c = ivec2(i);
+  float h00 = texelFetch(uHeight, c, 0).r, h10 = texelFetch(uHeight, c + ivec2(1, 0), 0).r, h01 = texelFetch(uHeight, c + ivec2(0, 1), 0).r, h11 = texelFetch(uHeight, c + ivec2(1, 1), 0).r;
+  float h = f.x + f.y < 1.0 ? h00 + (h10 - h00) * f.x + (h01 - h00) * f.y : h11 + (h01 - h11) * (1.0 - f.x) + (h10 - h11) * (1.0 - f.y);
+  return h - uCurve * dot(xz, xz);
+}
+vec3 weathered(vec3 c, vec3 n, vec3 w, float kind, float d) {
+  float near = 1.0 - smoothstep(40.0, 700.0, d);
+  float up = w.y - groundUnder(w.xz);
+  float wall = 1.0 - smoothstep(0.55, 0.85, abs(n.y));
+  /* masonry and limewash (kinds 3 and 5 up): the rain's streaks down the face, the splash of the ground at its foot */
+  if (kind > 2.5 && (kind < 3.5 || kind > 4.5)) {
+    float streak = mn2(vec2((w.x + w.z) * 1.9, w.y * 0.07)) * mn2(vec2((w.x - w.z) * 0.6, w.y * 0.02 + 3.0));
+    c *= 1.0 - wall * (0.16 * streak * (0.4 + 0.6 * near));
+    c = mix(c, c * vec3(0.72, 0.68, 0.62), wall * (1.0 - smoothstep(0.0, 1.6, up)) * 0.55);
+  }
+  /* boards and logs, thatch (kinds 1 and 2): grey with weather in patches, darker where the rain runs off */
+  if (kind > 0.5 && kind < 2.5) {
+    float g = mn2(w.xz * 0.9 + w.y * 0.4);
+    c = mix(c, c * vec3(0.86, 0.86, 0.88) + vec3(0.03), smoothstep(0.45, 0.85, g) * 0.5);
+    c *= 0.9 + 0.12 * mn2(vec2(w.x * 3.1 - w.z * 2.3, w.y * 9.0)) * near;
+  }
+  /* every surface: a breath of variation over the building, so two walls of one kind are not one paint */
+  c *= 0.95 + 0.1 * mn2(w.xz * 0.045 + kind);
+  return c;
+}
+vec3 matt(vec3 c, vec3 n, vec3 w, float lit) {
+  float up = w.y - groundUnder(w.xz);
+  float sun = clamp((dot(n, uSun) + 0.18) / 1.18, 0.0, 1.0);
+  /* the foot of a wall sees less sky: the ground's own shade, half a metre to two */
+  float ao = mix(0.72, 1.0, smoothstep(0.0, 2.2, up));
+  vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5) * ao;
+  return c * (amb * 0.92 + uSunColour * sun * 0.88 * lit);
+}`;

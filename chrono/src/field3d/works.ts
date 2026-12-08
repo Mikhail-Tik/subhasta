@@ -14,6 +14,7 @@
    The land under each vertex is the measured ground (Ground.heightAt), so the works sit on the relief. */
 import * as THREE from 'three';
 import { AIR_GLSL } from './common';
+import { SURFACE_GLSL } from './materials';
 import type { Ground } from './ground';
 import type { Masonry } from './plan1812';
 
@@ -368,6 +369,7 @@ export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
       uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
       uniform sampler2D uShade; uniform float uShadeOn; uniform vec4 uHRect;
       ${AIR_GLSL}
+      ${SURFACE_GLSL}
       varying vec3 vC; varying vec3 vN; varying vec3 vW; varying float vK;
       float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
@@ -384,11 +386,10 @@ export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
           c *= 1.0 - 0.22 * near_ * smoothstep(0.4, 0.5, abs(fract(vW.y / 0.32) - 0.5));
           c = mix(c, vec3(0.62, 0.6, 0.54), 0.35 * smoothstep(0.55, 0.8, n2(vW.xz * 0.05 + vW.y * 0.11)));     /* lime wash left in patches */
         }
+        c = weathered(c, n, vW, vK, d);
         float lit = 1.0;
         if (uShadeOn > 0.5) { vec2 s = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((vW.xz - uHRect.xy) / uHRect.zw + 0.5) / s).r; }
-        float sun = max(dot(n, uSun), 0.0);
-        vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
-        vec3 col = c * (amb * 0.9 + uSunColour * sun * 0.85 * lit);
+        vec3 col = matt(c, n, vW, lit);
         gl_FragColor = vec4(inAir(col, vW, d), 1.0);
       }`,
   });

@@ -14,6 +14,7 @@ import { poolFloor } from '../core/air';
 import { D2R } from '../core/math';
 import { AIR_GLSL } from './common';
 import { LAND_GLSL, STRIP_GLSL } from './cover';
+import { LAND_MATERIAL_GLSL } from './materials';
 
 const R_EARTH = 6371008.8;
 
@@ -346,6 +347,7 @@ float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
 ${STRIP_GLSL}
 ${LAND_GLSL}
+${LAND_MATERIAL_GLSL}
 float line(float v, float stepv, float w) { float fw = max(fwidth(v), 1e-4); float d = abs(fract(v / stepv + 0.5) - 0.5) * stepv; return 1.0 - smoothstep(w * fw, (w + 1.2) * fw, d); }
 void main() {
   vec2 size = vec2(textureSize(uCover, 0));
@@ -369,6 +371,7 @@ void main() {
     base *= 0.96 + 0.08 * n2(p * 0.07) + 0.2 * nearGrain * (n2(p * 0.37) * 0.3 + n2(p * 1.3) * 0.35 + n2(p * 4.7) * 0.2 + n2(p * 13.0) * 0.15 - 0.5);
     /* steep banks show their earth */
     base = mix(base, vec3(0.45, 0.38, 0.28), clamp((1.0 - n.y) * 3.0 - 0.25, 0.0, 0.45) * (1.0 - woodK));
+    base = landMaterial(base, p, vW.y - vCan + uCurveK * dot(vW.xz, vW.xz), n, woodK, d);
     /* lines of equal height (off unless asked): thin every 2.5 m, firmer every 10 m; they fade where they would crowd */
     float hAbs = vW.y - vCan + uYRef + uCurveK * dot(vW.xz, vW.xz);
     float fade = 1.0 - smoothstep(0.35, 0.9, fwidth(hAbs) / 2.5);
@@ -379,7 +382,7 @@ void main() {
     float hatch = 1.0 - smoothstep(0.42, 0.5, abs(fract((p.x - p.y) / 18.0) - 0.5));
     base = mix(base, mix(vec3(0.62, 0.66, 0.52), vec3(0.42, 0.48, 0.36), hatch * (1.0 - far_)), est * 0.55);
     /* the reservoir of 1960: hatched, the valley under it unknown */
-    if (mk.g > 0.5) {
+    if (mk.g > 0.5 && uRiver < 0.5) {
       float hw = 1.0 - smoothstep(0.30, 0.42, abs(fract((p.x + p.y) / 22.0) - 0.5));
       base = mix(vec3(0.70, 0.72, 0.72), vec3(0.47, 0.53, 0.58), hw * (1.0 - far_ * 0.7));
       lit = 1.0;
@@ -400,6 +403,8 @@ void main() {
     float under = woodK * (1.0 - clamp(vCan / 10.0, 0.0, 1.0));
     vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
     col = base * (amb * (0.85 - 0.35 * under) + uSunColour * rel * 0.55 * (1.0 - 0.75 * under));
+    /* a river of the time: water, a mirror of the hour's sky (field3d/materials.ts) */
+    if (uRiver > 0.5 && mk.g > 0.05) col = mix(col, riverWater(vW, d, lit), smoothstep(0.3, 0.7, mk.g));
   }
   col = inAir(col, vW, d);
   gl_FragColor = vec4(col, 1.0);

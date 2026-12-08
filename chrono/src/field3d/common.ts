@@ -41,49 +41,97 @@ export function fromPlate(d: UniformDrawing | undefined): Palette {
 
 /* ───────── the air of the hour ───────── */
 /** Light by the sun's height. The numbers are the screen's own (the field's shaders light in display values, as the figures'
- *  palettes are): `sky` and `bounce` are the light from above and from the ground, `top` and `horizon` the sky drawn. */
-export interface Air { sun: THREE.Vector3; sunColour: THREE.Color; sky: THREE.Color; bounce: THREE.Color; top: THREE.Color; horizon: THREE.Color; fog: THREE.Color }
+ *  palettes are): `sky` and `bounce` are the light from above and from the ground, `top` and `horizon` the sky drawn — `horizon`
+ *  on the sun's side, `anti` opposite it; `fog` the near air on the sun's side and `far` the far air away from it (the far
+ *  planes go colder and lighter, the air towards a low sun warm); `night` 0 by day to 1 in the dark. */
+export interface Air {
+  sun: THREE.Vector3; sunColour: THREE.Color; sky: THREE.Color; bounce: THREE.Color; top: THREE.Color; horizon: THREE.Color; anti: THREE.Color;
+  fog: THREE.Color; far: THREE.Color; night: number;
+}
+/** What the cartridge's air of the hour does to the light (core/air.ts, the town's fire records): all 0..1. */
+export interface Weather { smoke: number; haze: number; rain: number; fire: number }
 const step = (a: number, b: number, x: number): number => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const rgb = (r: number, g: number, b: number): THREE.Color => new THREE.Color(r, g, b);
-/** A clear day, warm and low at sunrise, white by mid-morning, dark after sunset. A clear sky is the engine's default, not a
- *  record of the weather: where the cartridge has no weather for the day, the page says so. */
-export function airOf(sun: THREE.Vector3): Air {
+/** a colour by the sun's height: keys in degrees, colours between them eased */
+function ramp(elev: number, keys: [number, THREE.Color][]): THREE.Color {
+  if (elev <= keys[0]![0]) return keys[0]![1].clone();
+  for (let i = 1; i < keys.length; i++) {
+    const [e1, c1] = keys[i]!, [e0, c0] = keys[i - 1]!;
+    if (elev <= e1) return c0.clone().lerp(c1, step(e0, e1, elev));
+  }
+  return keys[keys.length - 1]![1].clone();
+}
+/* the day's light by the sun's height: the night (obsidian, #07090D in the print), the blue hour, the golden hour, the day */
+const SUN_KEYS: [number, THREE.Color][] = [[-2, rgb(0.9, 0.34, 0.14)], [0.5, rgb(1.0, 0.46, 0.2)], [4, rgb(1.0, 0.62, 0.34)], [10, rgb(1.0, 0.8, 0.58)], [22, rgb(1.0, 0.92, 0.8)], [40, rgb(1.0, 0.96, 0.9)]];
+const SKY_KEYS: [number, THREE.Color][] = [[-14, rgb(0.05, 0.06, 0.1)], [-6, rgb(0.12, 0.14, 0.24)], [0, rgb(0.3, 0.33, 0.46)], [6, rgb(0.42, 0.47, 0.6)], [20, rgb(0.56, 0.63, 0.73)], [40, rgb(0.6, 0.66, 0.74)]];
+const BOUNCE_KEYS: [number, THREE.Color][] = [[-14, rgb(0.03, 0.03, 0.04)], [-4, rgb(0.08, 0.07, 0.08)], [2, rgb(0.3, 0.24, 0.19)], [20, rgb(0.44, 0.4, 0.33)], [40, rgb(0.46, 0.42, 0.35)]];
+const TOP_KEYS: [number, THREE.Color][] = [[-14, rgb(0.018, 0.024, 0.04)], [-7, rgb(0.05, 0.07, 0.14)], [-2, rgb(0.14, 0.19, 0.33)], [5, rgb(0.27, 0.37, 0.55)], [20, rgb(0.38, 0.53, 0.74)], [40, rgb(0.42, 0.57, 0.76)]];
+/* the horizon towards the sun: an ember band at dusk, gold at the golden hour, a pale haze by day */
+const HOR_KEYS: [number, THREE.Color][] = [[-14, rgb(0.05, 0.055, 0.08)], [-7, rgb(0.26, 0.15, 0.14)], [-2, rgb(0.78, 0.38, 0.2)], [2, rgb(0.98, 0.6, 0.32)], [8, rgb(0.96, 0.78, 0.55)], [20, rgb(0.84, 0.84, 0.82)], [40, rgb(0.8, 0.84, 0.86)]];
+/* the horizon away from the sun: the earth's shadow, blue-violet at dusk, lazurite by day */
+const ANTI_KEYS: [number, THREE.Color][] = [[-14, rgb(0.04, 0.05, 0.075)], [-6, rgb(0.11, 0.12, 0.2)], [-1, rgb(0.3, 0.3, 0.42)], [4, rgb(0.52, 0.55, 0.66)], [20, rgb(0.7, 0.76, 0.84)], [40, rgb(0.74, 0.8, 0.87)]];
+const GREY = rgb(0.6, 0.61, 0.62);
+const SMOKE_SKY = rgb(0.42, 0.37, 0.33);
+const FIRE_SKY = rgb(0.62, 0.2, 0.06);
+/** The light of the hour. A clear sky is the engine's default, not a record of the weather: where the cartridge's air of the hour
+ *  has smoke, haze or rain, the sun dims and reddens through the smoke and the sky greys under the rain; a town on fire lights
+ *  the smoke over it from below, and the night takes that glow. Without the cartridge's air the page says the sky is a default. */
+export function airOf(sun: THREE.Vector3, w: Weather = { smoke: 0, haze: 0, rain: 0, fire: 0 }): Air {
   const elev = Math.asin(Math.max(-1, Math.min(1, sun.y))) / D2R;
-  const day = step(-1, 25, elev), lit = step(-3, 2, elev), dark = 1 - step(-9, 0, elev);
-  const night = (c: THREE.Color, to: THREE.Color): THREE.Color => c.lerp(to, dark);
-  const sunColour = rgb(1.0, 0.7, 0.45).lerp(rgb(1.0, 0.95, 0.88), step(0, 25, elev)).multiplyScalar(lit);
-  const sky = night(rgb(0.44, 0.47, 0.56).lerp(rgb(0.6, 0.66, 0.74), day), rgb(0.08, 0.09, 0.13));
-  const bounce = night(rgb(0.33, 0.28, 0.23).lerp(rgb(0.45, 0.41, 0.34), day), rgb(0.05, 0.05, 0.06));
-  const top = night(rgb(0.33, 0.4, 0.53).lerp(rgb(0.42, 0.57, 0.76), day), rgb(0.03, 0.04, 0.07));
-  const horizon = night(rgb(0.93, 0.75, 0.57).lerp(rgb(0.82, 0.84, 0.84), step(2, 20, elev)), rgb(0.1, 0.11, 0.15));
-  return { sun, sunColour, sky, bounce, top, horizon, fog: horizon.clone() };
+  const lit = step(-2.5, 1.5, elev), night = 1 - step(-12, -1, elev), day = step(0, 20, elev);
+  const sunColour = ramp(elev, SUN_KEYS).multiplyScalar(lit);
+  const sky = ramp(elev, SKY_KEYS), bounce = ramp(elev, BOUNCE_KEYS), top = ramp(elev, TOP_KEYS);
+  const horizon = ramp(elev, HOR_KEYS), anti = ramp(elev, ANTI_KEYS);
+  /* the smoke of the day: the sun through it goes red and dim, the sky brown-grey; the rain: an overcast, grey and soft */
+  const smoke = Math.min(1, w.smoke * 0.9 + w.haze * 0.35), rain = Math.min(1, w.rain);
+  sunColour.multiply(rgb(1, 1 - 0.38 * smoke, 1 - 0.62 * smoke)).multiplyScalar((1 - 0.5 * smoke) * (1 - 0.82 * rain));
+  const grey = GREY.clone().multiplyScalar(0.25 + 0.75 * step(-6, 15, elev));
+  for (const c of [sky, top, horizon, anti]) c.lerp(grey, rain * 0.75).lerp(SMOKE_SKY.clone().multiplyScalar(0.2 + 0.8 * day), smoke * 0.25);
+  /* a town on fire at night: the smoke over it glows, and that glow comes down as light from above */
+  if (w.fire > 0) {
+    const f = w.fire * (0.25 + 0.75 * night);
+    sky.add(FIRE_SKY.clone().multiplyScalar(0.14 * f)); bounce.add(FIRE_SKY.clone().multiplyScalar(0.07 * f));
+    horizon.lerp(FIRE_SKY, 0.1 * f);
+  }
+  const fog = horizon.clone().lerp(anti, 0.25);
+  const far = anti.clone().lerp(top, 0.18).lerp(rgb(0.8, 0.84, 0.9), 0.12 * day);
+  return { sun, sunColour, sky, bounce, top, horizon, anti, fog, far, night };
 }
 
-/** The sky: deeper overhead, pale at the horizon, a glow round the sun. */
-export function skyDome(): { mesh: THREE.Mesh; set(air: Air): void; veil(k: number, colour: THREE.Color): void; dispose(): void } {
+/** The sky: deeper overhead, the horizon warm on the sun's side and cool opposite (the earth's shadow at dusk), a glow round the
+ *  sun, and a town's fire on the low sky in its direction. */
+export function skyDome(): { mesh: THREE.Mesh; u: Record<string, THREE.IUniform>; set(air: Air): void; veil(k: number, colour: THREE.Color): void; fire(dir: THREE.Vector3, k: number): void; dispose(): void } {
   const uniforms = {
-    uSun: { value: new THREE.Vector3(0, 1, 0) }, uTop: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uGlow: { value: new THREE.Color() },
-    uVeil: { value: 0 }, uVeilColour: { value: new THREE.Color() },
+    uSun: { value: new THREE.Vector3(0, 1, 0) }, uTop: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uAnti: { value: new THREE.Color() }, uGlow: { value: new THREE.Color() },
+    uVeil: { value: 0 }, uVeilColour: { value: new THREE.Color() }, uFireDir: { value: new THREE.Vector4(1, 0, 0, 0) }, uFireSky: { value: FIRE_SKY.clone() },
   };
   const material = new THREE.ShaderMaterial({
     uniforms,
     vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w; }',
     /* uVeil: how far the eye stands inside the morning fog — the sky goes to the fog's own white, most at the horizon, and the
        sun's disc dims to a pale glow through it */
-    fragmentShader: `varying vec3 vD; uniform vec3 uSun; uniform vec3 uTop; uniform vec3 uHor; uniform vec3 uGlow; uniform float uVeil; uniform vec3 uVeilColour;
-      void main(){ vec3 d = normalize(vD); float k = pow(max(d.y, 0.0), 0.55); vec3 c = mix(uHor, uTop, k);
+    fragmentShader: `varying vec3 vD; uniform vec3 uSun; uniform vec3 uTop; uniform vec3 uHor; uniform vec3 uAnti; uniform vec3 uGlow; uniform float uVeil; uniform vec3 uVeilColour;
+      uniform vec4 uFireDir; uniform vec3 uFireSky;
+      void main(){ vec3 d = normalize(vD); float up = max(d.y, 0.0), k = pow(up, 0.55);
+        vec2 dh = normalize(d.xz + vec2(1e-5)), sh = normalize(uSun.xz + vec2(1e-5));
+        float low = 1.0 - smoothstep(0.1, 0.6, uSun.y), side = dot(dh, sh) * 0.5 + 0.5;
+        /* the horizon's colour by the azimuth: the band towards a low sun is narrow and warm, away from it the cool shadow */
+        vec3 hor = mix(uAnti, uHor, mix(0.55 + 0.25 * side, side * side * (3.0 - 2.0 * side), low));
+        vec3 c = mix(hor, uTop, pow(up, mix(0.55, 0.38, low * (1.0 - side))));
         float g = max(dot(d, uSun), 0.0);
         c = mix(c, uVeilColour, uVeil * (1.0 - 0.55 * k));
-        c += uGlow * (pow(g, 10.0) * 0.32 * (1.0 + uVeil) + pow(g, 1400.0) * 1.4 * (1.0 - 0.85 * uVeil));
+        c += uGlow * (pow(g, 10.0) * 0.32 * (1.0 + uVeil) + pow(g, 3.0) * 0.16 * low * (1.0 - up) + pow(g, 1400.0) * 1.4 * (1.0 - 0.85 * uVeil));
+        if (uFireDir.w > 0.0) { float t = dot(dh, normalize(uFireDir.xz + vec2(1e-5))) * 0.5 + 0.5; c += uFireSky * uFireDir.w * pow(t, 4.0) * exp(-up * 5.0); }
         gl_FragColor = vec4(c, 1.0); }`,
     side: THREE.BackSide, depthWrite: false,
   });
   const mesh = new THREE.Mesh(new THREE.SphereGeometry(30000, 32, 16), material);
   mesh.renderOrder = -1;
   return {
-    mesh,
-    set(air) { uniforms.uSun.value.copy(air.sun); uniforms.uTop.value.copy(air.top); uniforms.uHor.value.copy(air.horizon); uniforms.uGlow.value.copy(air.sunColour); },
+    mesh, u: uniforms,
+    set(air) { uniforms.uSun.value.copy(air.sun); uniforms.uTop.value.copy(air.top); uniforms.uHor.value.copy(air.horizon); uniforms.uAnti.value.copy(air.anti); uniforms.uGlow.value.copy(air.sunColour); },
     veil(k, colour) { uniforms.uVeil.value = k; uniforms.uVeilColour.value.copy(colour); },
+    fire(dir, k) { uniforms.uFireDir.value.set(dir.x, 0, dir.z, k); },
     dispose() { mesh.geometry.dispose(); material.dispose(); },
   };
 }
@@ -101,6 +149,9 @@ uniform sampler2D uPool; uniform vec4 uPoolGrid;
 uniform vec4 uMist;        // x density inside the fog (1/m), y its depth above the floor (m), z strength 0..1, w the floor under the eye
 uniform vec4 uHaze;        // x density at the base (1/m), y scale height (m), z strength 0..1, w the base height
 uniform vec3 uMistColour; uniform vec3 uHazeColour; uniform vec3 uMistGlow; uniform vec3 uSunAir; uniform float uCurveAir;
+uniform vec3 uFarAir;      // the far air away from the sun: colder and lighter than uFog, the air on the sun's side
+uniform vec4 uFire;        // a town on fire: xy its glow's centre (x, z), z the glow's radius (m), w how strong (0: no fire)
+uniform vec3 uFireAir;     // the colour the fire gives the smoke and the haze over it
 float airFloor(vec2 xz) {
   vec2 s = vec2(textureSize(uPool, 0));
   return texture(uPool, ((xz - uPoolGrid.xy) / uPoolGrid.zw + 0.5) / s).r;
@@ -120,11 +171,23 @@ float airFog(float d0, float T, float u0, float u1, float L) {
   float f = (T - lo) / max(hi - lo, 1e-4);          // the share of the way spent under the top
   return d0 * L * f + airExp(d0, FOG_EDGE, 0.0, hi - T, L * (1.0 - f));
 }
+/* the glow of a town on fire seen along the way from the eye to a point: the smoke over the fire lit from below, most where the
+   way passes nearest the fire's centre and the more air it crosses */
+vec3 fireAir(vec3 p, float d) {
+  vec2 a = uEye.xz, ab = p.xz - a;
+  float t = clamp(dot(uFire.xy - a, ab) / max(dot(ab, ab), 1.0), 0.0, 1.0);
+  float r = length(a + ab * t - uFire.xy) / uFire.z, rp = length(p.xz - uFire.xy) / uFire.z;
+  return uFireAir * uFire.w * (exp(-r * r * 2.0) * (1.0 - exp(-d / 900.0)) * 0.16 + exp(-rp * rp * 3.0) * 0.045);
+}
 vec3 inAir(vec3 col, vec3 p, float d) {
-  col = mix(col, uFog, clamp(1.0 - exp(-uFogDensity * uFogDensity * d * d), 0.0, 1.0));
+  vec3 v = (p - uEye) / max(d, 1e-3);
+  /* the distance's own air (aerial perspective): towards the sun it takes the warm horizon, away from it the cold, lighter far
+     air — the far planes go cool and pale, the near keep their colour */
+  float x = uFogDensity * d, side = dot(normalize(v.xz + vec2(1e-5)), normalize(uSunAir.xz + vec2(1e-5))) * 0.5 + 0.5;
+  col = mix(col, mix(uFarAir, uFog, side * side), clamp(1.0 - exp(-(0.3 * x + x * x)), 0.0, 1.0));
+  if (uFire.w > 0.0) col += fireAir(p, d);
   if (uMist.z + uHaze.z <= 0.0) return col;
   float hp = p.y + uCurveAir * dot(p.xz, p.xz), he = uEye.y + uCurveAir * dot(uEye.xz, uEye.xz);
-  vec3 v = (p - uEye) / max(d, 1e-3);
   float glow = pow(max(dot(v, uSunAir), 0.0), 6.0);
   if (uHaze.z > 0.0) {
     float t = uHaze.z * airExp(uHaze.x, uHaze.y, he - uHaze.w, hp - uHaze.w, d);
@@ -146,5 +209,6 @@ export function airUniforms(): Record<string, THREE.IUniform> {
     uMist: { value: new THREE.Vector4(0.045, 12, 0, -1000) }, uHaze: { value: new THREE.Vector4(0.002, 60, 0, -1000) },
     uMistColour: { value: new THREE.Color(0.8, 0.82, 0.84) }, uHazeColour: { value: new THREE.Color(0.6, 0.58, 0.55) },
     uMistGlow: { value: new THREE.Color(0, 0, 0) }, uSunAir: { value: new THREE.Vector3(0, 1, 0) }, uCurveAir: { value: 0 },
+    uFarAir: { value: new THREE.Color(0.74, 0.8, 0.87) }, uFire: { value: new THREE.Vector4(0, 0, 1000, 0) }, uFireAir: { value: new THREE.Color(1.0, 0.42, 0.14) },
   };
 }

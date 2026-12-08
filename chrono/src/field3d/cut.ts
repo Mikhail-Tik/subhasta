@@ -24,7 +24,7 @@
 import { battleClock, paceAlong, unitsAt, type UnitAt } from '../core/battle';
 import type { EraIndex } from '../core/era';
 import { clamp, D2R, smoothstep } from '../core/math';
-import type { BattlePhase, BattleUnit, TacticalBattle } from '../types/chronoglobe';
+import type { AtmosphereSpan, BattlePhase, BattleUnit, TacticalBattle } from '../types/chronoglobe';
 import { dayOfYear, localSun } from './common';
 import type { Formation, UnitPose, UnitSpec } from './crowd';
 import type { Ground } from './ground';
@@ -35,7 +35,7 @@ export interface Pose { eye: Vec; at: Vec; fov: number }
 /** A body of men (or a battery) on the ground: its centre, its turn (cos, sin of the facing), its box in its own frame (x to
  *  the right, z behind the front) and how tall it stands. */
 export interface Body { x: number; z: number; c: number; s: number; x0: number; x1: number; z0: number; z1: number; top: number; kind: 'foot' | 'horse' | 'gun' | 'crew' }
-export type ShotKind = 'wide' | 'eye' | 'track' | 'hq' | 'dark';
+export type ShotKind = 'wide' | 'eye' | 'track' | 'hq' | 'dark' | 'street' | 'wall' | 'panorama';
 
 export interface CutShot {
   kind: ShotKind;
@@ -52,8 +52,10 @@ export interface CutShot {
   pose(m: number, u: number): Pose;
 }
 export interface CutScene {
-  /** the phase's index in battle.phases; −1 for the passage of a night */
+  /** the phase's index in battle.phases; −1 for the passage of a night (or a scene of the air alone, below) */
   phase: number;
+  /** a scene the air of the hour carries (a town's film: the rain): its span's own line and sources go on the screen */
+  air?: AtmosphereSpan;
   a: number; b: number;
   shots: CutShot[];
   place: { x: number; z: number };
@@ -207,16 +209,169 @@ interface Plan {
 interface Work { x: number; z: number; trace: { x: number; z: number }[] | null }
 interface Yard { x: number; z: number; ax: number; az: number; along: number; across: number; church: boolean }
 
-export class Cut {
+/** What every cutting list shares — a battle's (Cut, below) and a town's (field3d/citycut.ts): the shots in order, the pace of
+ *  the clock over them, the film's own seconds, and the camera at a minute. A subclass lists its scenes and shots, says how high
+ *  the eye must keep over a place, and calls finish(). */
+export abstract class Reel {
   readonly scenes: CutScene[] = [];
   readonly shots: CutShot[] = [];
   /** the film's first and last minute */
-  readonly start: number;
-  readonly end: number;
+  start = 0;
+  end = 0;
   /** its length on the screen, seconds */
-  readonly seconds: number;
-  private readonly g: Ground;
-  private readonly b: TacticalBattle;
+  seconds = 0;
+  protected readonly g: Ground;
+  protected readonly b: TacticalBattle;
+  /* the pace: seconds of the screen a minute of the battle, and their running sum, a value every STEP minutes from `start` */
+  protected density = new Float64Array(0);
+  protected clock = new Float64Array(0);
+  /** the longest flight between two shots, seconds (a town's film crosses from the far bank to a street) */
+  protected flightMax = 5;
+  constructor(g: Ground, b: TacticalBattle) { this.g = g; this.b = b; }
+  /** How high above the ground the eye must keep at a place. */
+  abstract clearance(x: number, z: number, bodies: Body[] | null): number;
+
+  /** Once the shots are listed: a dark passage holds the next shot's first pose, each shot gets the seconds of its flight,
+   *  the pace is laid, and each flight's end is found. */
+  protected finish(): void {
+    for (const s of this.scenes) this.shots.push(...s.shots);
+    /* a dark passage holds the pose the next shot opens with: the camera crosses while the screen is black */
+    this.shots.forEach((s, k) => {
+      if (s.kind !== 'dark') return;
+      const next = this.shots[k + 1] ?? this.shots[k - 1]!;
+      const held = next.pose(next.a, 0);
+      s.pose = () => held;
+    });
+    /* the flights: each shot opens with the camera's flight from the shot before, as long as the way is far (two seconds
+       across a work, five across the field); a shot gets the seconds its flight takes over its own */
+    const flights = this.shots.map((s, k) => {
+      const prev = this.shots[k - 1];
+      if (!prev || prev.kind === 'dark' || s.kind === 'dark') return 0;
+      const p0 = prev.pose(s.a, 1), p1 = s.pose(s.a, 0);
+      const fly = clamp(1.6 + Math.hypot(p1.eye.x - p0.eye.x, p1.eye.y - p0.eye.y, p1.eye.z - p0.eye.z) * 0.0007, 1.8, this.flightMax);
+      s.seconds += Math.max(0, fly - 0.6 * s.seconds);
+      return fly;
+    });
+    /* the pace, then where each flight ends */
+    this.pace();
+    this.seconds = this.timeAt(this.end);
+    this.shots.forEach((s, k) => {
+      if (k === 0 || this.shots[k - 1]!.kind === 'dark') { s.lead = s.a; return; }
+      if (s.kind === 'dark') { s.lead = this.minuteAt(this.timeAt(s.a) + 0.55 * (this.timeAt(s.b) - this.timeAt(s.a))); return; }
+      s.lead = this.minuteAt(this.timeAt(s.a) + Math.min(flights[k]!, 0.75 * (this.timeAt(s.b) - this.timeAt(s.a))));
+    });
+  }
+
+  /* ───────── the pace and the clock of the screen ───────── */
+  private pace(): void {
+    const n = Math.max(2, Math.ceil((this.end - this.start) / STEP) + 1);
+    const dens = new Float64Array(n), b = this.b, g = this.g;
+    const doy = dayOfYear(b.date.start), lat = g.m.origin.lat, lng = g.m.origin.lng;
+    /* the night: the sun more than 12° under the horizon passes NIGHT times faster; dusk and dawn between */
+    const night = (m: number): number => {
+      const day = doy + Math.floor(m / 1440), hour = (((m % 1440) + 1440) % 1440) / 60;
+      const alt = Math.asin(clamp(localSun(lat, lng, day, hour).y, -1, 1)) / D2R;
+      return NIGHT + (1 - NIGHT) * smoothstep(-12, -3, alt);
+    };
+    for (const s of this.shots) {
+      const i0 = Math.max(0, Math.floor((s.a - this.start) / STEP)), i1 = Math.min(n - 1, Math.ceil((s.b - this.start) / STEP));
+      if (s.kind === 'dark') { for (let i = i0; i <= i1; i++) dens[i] = s.seconds / Math.max(1e-6, s.b - s.a); continue; }
+      const w = new Float64Array(i1 - i0 + 1);
+      let W = 0;
+      for (let i = i0; i <= i1; i++) {
+        const m = this.start + i * STEP;
+        let x = s.kind === 'track' ? 1 : night(m);
+        if (s.focus && m >= s.focus[0] && m <= s.focus[1]) x = Math.max(0.05, (((s.b - s.a) - (s.focus[1] - s.focus[0])) / Math.max(1e-6, s.focus[1] - s.focus[0])) * (0.7 / 0.3));
+        w[i - i0] = x; W += x;
+      }
+      const per = s.seconds / Math.max(1e-6, W * STEP);
+      for (let i = i0; i <= i1; i++) dens[i] = w[i - i0]! * per;
+    }
+    /* smoothed in the log where two shots meet: the clock never lurches */
+    const log = Array.from(dens, (d) => Math.log(Math.max(1e-7, d))), sm = new Float64Array(n), K = 2;
+    for (let i = 0; i < n; i++) {
+      let s = 0, w = 0;
+      for (let k = -K; k <= K; k++) { const j = i + k; if (j < 0 || j >= n) continue; const q = K + 1 - Math.abs(k); s += log[j]! * q; w += q; }
+      sm[i] = Math.exp(s / w);
+    }
+    const clock = new Float64Array(n);
+    for (let i = 1; i < n; i++) clock[i] = clock[i - 1]! + ((sm[i - 1]! + sm[i]!) / 2) * STEP;
+    this.density = sm; this.clock = clock;
+  }
+  /** seconds of the screen a minute of the battle takes here */
+  private densityAt(m: number): number {
+    const f = clamp((m - this.start) / STEP, 0, this.density.length - 1), i = Math.min(this.density.length - 2, Math.floor(f)), t = f - i;
+    return Math.exp(Math.log(this.density[i]!) * (1 - t) + Math.log(this.density[i + 1]!) * t);
+  }
+  /** The pace of the battle's clock at a minute: battle seconds a second of the screen (0 from the film's end on). */
+  rate(m: number): number { return m >= this.end - 1e-6 ? 0 : 60 / this.densityAt(m); }
+  /** Seconds of the film from its beginning to the minute. */
+  timeAt(m: number): number {
+    const f = clamp((m - this.start) / STEP, 0, this.clock.length - 1), i = Math.min(this.clock.length - 2, Math.floor(f)), t = f - i;
+    return this.clock[i]! + (this.clock[i + 1]! - this.clock[i]!) * t;
+  }
+  /** The minute the film reaches after so many seconds. */
+  minuteAt(sec: number): number {
+    const c = this.clock;
+    if (sec <= 0) return this.start;
+    if (sec >= c[c.length - 1]!) return this.end;
+    let lo = 0, hi = c.length - 1;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (c[mid]! <= sec) lo = mid; else hi = mid; }
+    const t = (sec - c[lo]!) / Math.max(1e-9, c[hi]! - c[lo]!);
+    return Math.min(this.end, this.start + (lo + t) * STEP);
+  }
+
+  /* ───────── a minute's frame ───────── */
+  /** The shot on the screen at a minute, and how far through its seconds. */
+  shotAt(m: number): { shot: CutShot; index: number; u: number } {
+    const S = this.shots;
+    let lo = 0, hi = S.length - 1;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (S[mid]!.a <= m) lo = mid; else hi = mid - 1; }
+    const shot = S[lo]!, t0 = this.timeAt(shot.a), t1 = this.timeAt(shot.b);
+    return { shot, index: lo, u: (this.timeAt(m) - t0) / Math.max(1e-6, t1 - t0) };
+  }
+  sceneAt(m: number): CutScene {
+    let s = this.scenes[0]!;
+    for (const x of this.scenes) if (x.a <= m) s = x; else break;
+    return s;
+  }
+  /** The camera at a minute: the shot's own pose, or the flight into it from the shot before; kept off the ground, the works,
+   *  the roofs and the men. */
+  pose(m: number, bodies: Body[] | null = null): Pose {
+    const { shot, index, u } = this.shotAt(m);
+    let p = shot.pose(m, u);
+    const prev = this.shots[index - 1];
+    if (prev && shot.kind === 'dark') {
+      /* a dark passage: the camera holds while the screen goes black, crosses while it is black, and stands still before the
+         next shot fades in (the cut is never seen) */
+      const t0 = this.timeAt(shot.a), T = Math.max(1e-6, this.timeAt(shot.b) - t0);
+      p = fly(prev.pose(shot.a, 1), p, damp(clamp((this.timeAt(m) - t0 - 0.24 * T) / (0.52 * T))));
+    } else if (prev && m < shot.lead && shot.lead > shot.a) {
+      const t0 = this.timeAt(shot.a), w = (this.timeAt(m) - t0) / Math.max(1e-6, this.timeAt(shot.lead) - t0);
+      const q = prev.pose(m, 1 + (this.timeAt(m) - t0) / Math.max(1e-6, t0 - this.timeAt(prev.a)));
+      p = fly(q, p, damp(w));
+    }
+    return this.keep(p, bodies);
+  }
+  /** The eye lifted where it must not be lower (a soft floor, so the camera rides over and never knocks). */
+  keep(p: Pose, bodies: Body[] | null): Pose {
+    const e = p.eye, floor = this.g.heightAt(e.x, e.z) + this.clearance(e.x, e.z, bodies);
+    return { eye: V(e.x, smax(e.y, floor, 0.8), e.z), at: p.at, fov: p.fov };
+  }
+  /** How dark the screen is at a minute: the film fades in and out, and a night between two phases is crossed in the dark. */
+  dark(m: number): number {
+    const t = this.timeAt(m);
+    let d = Math.max(1 - smoothstep(0, 1.4, t), smoothstep(this.seconds - 1.6, this.seconds, t));
+    for (const s of this.shots) {
+      if (s.kind !== 'dark' || m < s.a || m > s.b) continue;
+      const u = (t - this.timeAt(s.a)) / Math.max(1e-6, this.timeAt(s.b) - this.timeAt(s.a));
+      d = Math.max(d, smoothstep(0, 0.32, u) * (1 - smoothstep(0.68, 1, u)));
+    }
+    return d;
+  }
+}
+
+export class Cut extends Reel {
   private readonly ix: EraIndex;
   /** what the cut asks of the ground's men while it chooses its places (the army set for a second) */
   private readonly bodies: ((sec: number) => Body[]) | null;
@@ -227,13 +382,11 @@ export class Cut {
   private readonly wood: ((x: number, z: number) => number) | null;
   /** the home army's side and the middles of the two armies' records */
   private sides = { home: '', ours: { x: 0, z: 0 }, theirs: { x: 0, z: 0 } };
-  /* the pace: seconds of the screen a minute of the battle, and their running sum, a value every STEP minutes from `start` */
-  private density = new Float64Array(0);
-  private clock = new Float64Array(0);
   private memo = { m: Number.NaN, units: [] as UnitAt[] };
 
   constructor(o: CutOptions) {
-    const g = (this.g = o.ground), b = (this.b = o.battle), ix = (this.ix = o.ix);
+    super(o.ground, o.battle);
+    const g = this.g, b = this.b, ix = (this.ix = o.ix);
     this.bodies = o.bodies ?? null;
     this.slots = o.slots ?? (() => [0]);
     this.at = battleClock(b);
@@ -350,33 +503,7 @@ export class Cut {
         this.scenes.push(pass);
       }
     }
-    for (const s of this.scenes) this.shots.push(...s.shots);
-    /* a dark passage holds the pose the next shot opens with: the camera crosses while the screen is black */
-    this.shots.forEach((s, k) => {
-      if (s.kind !== 'dark') return;
-      const next = this.shots[k + 1] ?? this.shots[k - 1]!;
-      const held = next.pose(next.a, 0);
-      s.pose = () => held;
-    });
-
-    /* the flights: each shot opens with the camera's flight from the shot before, as long as the way is far (two seconds
-       across a work, five across the field); a shot gets the seconds its flight takes over its own */
-    const flights = this.shots.map((s, k) => {
-      const prev = this.shots[k - 1];
-      if (!prev || prev.kind === 'dark' || s.kind === 'dark') return 0;
-      const p0 = prev.pose(s.a, 1), p1 = s.pose(s.a, 0);
-      const fly = clamp(1.6 + Math.hypot(p1.eye.x - p0.eye.x, p1.eye.y - p0.eye.y, p1.eye.z - p0.eye.z) * 0.0007, 1.8, 5);
-      s.seconds += Math.max(0, fly - 0.6 * s.seconds);
-      return fly;
-    });
-    /* the pace, then where each flight ends */
-    this.pace();
-    this.seconds = this.timeAt(this.end);
-    this.shots.forEach((s, k) => {
-      if (k === 0 || this.shots[k - 1]!.kind === 'dark') { s.lead = s.a; return; }
-      if (s.kind === 'dark') { s.lead = this.minuteAt(this.timeAt(s.a) + 0.55 * (this.timeAt(s.b) - this.timeAt(s.a))); return; }
-      s.lead = this.minuteAt(this.timeAt(s.a) + Math.min(flights[k]!, 0.75 * (this.timeAt(s.b) - this.timeAt(s.a))));
-    });
+    this.finish();
   }
 
   /* ───────── where a phase happens ───────── */
@@ -675,108 +802,6 @@ export class Cut {
     return need;
   }
 
-  /* ───────── the pace and the clock of the screen ───────── */
-  private pace(): void {
-    const n = Math.max(2, Math.ceil((this.end - this.start) / STEP) + 1);
-    const dens = new Float64Array(n), b = this.b, g = this.g;
-    const doy = dayOfYear(b.date.start), lat = g.m.origin.lat, lng = g.m.origin.lng;
-    /* the night: the sun more than 12° under the horizon passes NIGHT times faster; dusk and dawn between */
-    const night = (m: number): number => {
-      const day = doy + Math.floor(m / 1440), hour = (((m % 1440) + 1440) % 1440) / 60;
-      const alt = Math.asin(clamp(localSun(lat, lng, day, hour).y, -1, 1)) / D2R;
-      return NIGHT + (1 - NIGHT) * smoothstep(-12, -3, alt);
-    };
-    for (const s of this.shots) {
-      const i0 = Math.max(0, Math.floor((s.a - this.start) / STEP)), i1 = Math.min(n - 1, Math.ceil((s.b - this.start) / STEP));
-      if (s.kind === 'dark') { for (let i = i0; i <= i1; i++) dens[i] = s.seconds / Math.max(1e-6, s.b - s.a); continue; }
-      const w = new Float64Array(i1 - i0 + 1);
-      let W = 0;
-      for (let i = i0; i <= i1; i++) {
-        const m = this.start + i * STEP;
-        let x = s.kind === 'track' ? 1 : night(m);
-        if (s.focus && m >= s.focus[0] && m <= s.focus[1]) x = Math.max(0.05, (((s.b - s.a) - (s.focus[1] - s.focus[0])) / Math.max(1e-6, s.focus[1] - s.focus[0])) * (0.7 / 0.3));
-        w[i - i0] = x; W += x;
-      }
-      const per = s.seconds / Math.max(1e-6, W * STEP);
-      for (let i = i0; i <= i1; i++) dens[i] = w[i - i0]! * per;
-    }
-    /* smoothed in the log where two shots meet: the clock never lurches */
-    const log = Array.from(dens, (d) => Math.log(Math.max(1e-7, d))), sm = new Float64Array(n), K = 2;
-    for (let i = 0; i < n; i++) {
-      let s = 0, w = 0;
-      for (let k = -K; k <= K; k++) { const j = i + k; if (j < 0 || j >= n) continue; const q = K + 1 - Math.abs(k); s += log[j]! * q; w += q; }
-      sm[i] = Math.exp(s / w);
-    }
-    const clock = new Float64Array(n);
-    for (let i = 1; i < n; i++) clock[i] = clock[i - 1]! + ((sm[i - 1]! + sm[i]!) / 2) * STEP;
-    this.density = sm; this.clock = clock;
-  }
-  /** seconds of the screen a minute of the battle takes here */
-  private densityAt(m: number): number {
-    const f = clamp((m - this.start) / STEP, 0, this.density.length - 1), i = Math.min(this.density.length - 2, Math.floor(f)), t = f - i;
-    return Math.exp(Math.log(this.density[i]!) * (1 - t) + Math.log(this.density[i + 1]!) * t);
-  }
-  /** The pace of the battle's clock at a minute: battle seconds a second of the screen (0 from the film's end on). */
-  rate(m: number): number { return m >= this.end - 1e-6 ? 0 : 60 / this.densityAt(m); }
-  /** Seconds of the film from its beginning to the minute. */
-  timeAt(m: number): number {
-    const f = clamp((m - this.start) / STEP, 0, this.clock.length - 1), i = Math.min(this.clock.length - 2, Math.floor(f)), t = f - i;
-    return this.clock[i]! + (this.clock[i + 1]! - this.clock[i]!) * t;
-  }
-  /** The minute the film reaches after so many seconds. */
-  minuteAt(sec: number): number {
-    const c = this.clock;
-    if (sec <= 0) return this.start;
-    if (sec >= c[c.length - 1]!) return this.end;
-    let lo = 0, hi = c.length - 1;
-    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (c[mid]! <= sec) lo = mid; else hi = mid; }
-    const t = (sec - c[lo]!) / Math.max(1e-9, c[hi]! - c[lo]!);
-    return Math.min(this.end, this.start + (lo + t) * STEP);
-  }
-
-  /* ───────── a minute's frame ───────── */
-  /** The shot on the screen at a minute, and how far through its seconds. */
-  shotAt(m: number): { shot: CutShot; index: number; u: number } {
-    const S = this.shots;
-    let lo = 0, hi = S.length - 1;
-    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (S[mid]!.a <= m) lo = mid; else hi = mid - 1; }
-    const shot = S[lo]!, t0 = this.timeAt(shot.a), t1 = this.timeAt(shot.b);
-    return { shot, index: lo, u: (this.timeAt(m) - t0) / Math.max(1e-6, t1 - t0) };
-  }
-  sceneAt(m: number): CutScene {
-    let s = this.scenes[0]!;
-    for (const x of this.scenes) if (x.a <= m) s = x; else break;
-    return s;
-  }
-  /** The camera at a minute: the shot's own pose, or the flight into it from the shot before; kept off the ground, the works,
-   *  the roofs and the men. */
-  pose(m: number, bodies: Body[] | null = null): Pose {
-    const { shot, index, u } = this.shotAt(m);
-    let p = shot.pose(m, u);
-    const prev = this.shots[index - 1];
-    if (prev && m < shot.lead && shot.lead > shot.a) {
-      const t0 = this.timeAt(shot.a), w = (this.timeAt(m) - t0) / Math.max(1e-6, this.timeAt(shot.lead) - t0);
-      const q = prev.pose(m, 1 + (this.timeAt(m) - t0) / Math.max(1e-6, t0 - this.timeAt(prev.a)));
-      p = fly(q, p, damp(w));
-    }
-    return this.keep(p, bodies);
-  }
-  /** The eye lifted where it must not be lower (a soft floor, so the camera rides over and never knocks). */
-  keep(p: Pose, bodies: Body[] | null): Pose {
-    const e = p.eye, floor = this.g.heightAt(e.x, e.z) + this.clearance(e.x, e.z, bodies);
-    return { eye: V(e.x, smax(e.y, floor, 0.8), e.z), at: p.at, fov: p.fov };
-  }
-  /** How dark the screen is at a minute: the film fades in and out, and a night between two phases is crossed in the dark. */
-  dark(m: number): number {
-    const t = this.timeAt(m);
-    let d = Math.max(1 - smoothstep(0, 1.4, t), smoothstep(this.seconds - 1.6, this.seconds, t));
-    for (const s of this.shots) {
-      if (s.kind !== 'dark' || m < s.a || m > s.b) continue;
-      const u = (t - this.timeAt(s.a)) / Math.max(1e-6, this.timeAt(s.b) - this.timeAt(s.a));
-      d = Math.max(d, smoothstep(0, 0.32, u) * (1 - smoothstep(0.68, 1, u)));
-    }
-    return d;
-  }
 }
 
 /** A flight between two poses: the eye on a curve that rises with the distance it crosses, the aim and the lens eased. */
