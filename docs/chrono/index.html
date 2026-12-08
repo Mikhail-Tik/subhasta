@@ -5431,8 +5431,8 @@ void main() {
           float on = smoothstep(aB.x - 900.0, aB.x + 900.0, uSec) * (1.0 - smoothstep(aB.y - 900.0, aB.y + 900.0, uSec)) * aA.w;
           vKind = aA.x; vOn = on; vSeed = fract(aA.y);
           vec3 p = position; float size = 1.0; vLife = 0.0;
-          if (aA.x < 0.5) { p.y += 30.0 + aA.z * 0.3; size = aA.z * (3.0 + 9.0 * uNight); }
-          else if (aA.x < 1.5) { float t = fract(uSec / (2.2 + fract(aA.y) * 1.6) + aA.y); vLife = t; p.y += t * (14.0 + 22.0 * fract(aA.y * 3.7)) * (0.6 + aA.w); p.x += sin(uSec * 1.7 + aA.y * 40.0) * 1.5; size = (9.0 + 9.0 * fract(aA.y * 5.1)) * (1.0 - 0.6 * t); }
+          if (aA.x < 0.5) { p.y += 30.0 + aA.z * 0.3; size = aA.z * (2.4 + 2.6 * uNight); }
+          else if (aA.x < 1.5) { float t = fract(uSec / (2.2 + fract(aA.y) * 1.6) + aA.y); vLife = t; p.y += t * (14.0 + 22.0 * fract(aA.y * 3.7)) * (0.6 + aA.w); p.x += sin(uSec * 1.7 + aA.y * 40.0) * 1.5; size = (16.0 + 16.0 * fract(aA.y * 5.1)) * (1.0 - 0.6 * t); }
           else { float t = fract(uSec / (60.0 + fract(aA.y) * 50.0) + aA.y); vLife = t; float up = t * (260.0 + 240.0 * fract(aA.y * 2.3)); p.y += 12.0 + up; p.xz += aB.zw * t * (60.0 + fract(aA.y) * 50.0) + vec2(sin(aA.y * 50.0), cos(aA.y * 31.0)) * t * 40.0; size = 40.0 + 260.0 * t; }
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
           gl_Position = projectionMatrix * mv;
@@ -5443,7 +5443,7 @@ void main() {
           vec2 q = gl_PointCoord * 2.0 - 1.0; float d = dot(q, q);
           if (d > 1.0) discard;
           float soft = (1.0 - d) * (1.0 - d);
-          if (vKind < 0.5) { gl_FragColor = vec4(vec3(1.0, 0.36, 0.1) * soft * vOn * (0.05 + 0.5 * uNight), 0.0); return; }
+          if (vKind < 0.5) { gl_FragColor = vec4(vec3(1.0, 0.36, 0.1) * soft * vOn * (0.03 + 0.11 * uNight), 0.0); return; }
           if (vKind < 1.5) { vec3 c = mix(vec3(1.6, 1.1, 0.4), vec3(1.2, 0.22, 0.05), vLife); gl_FragColor = vec4(c * soft * vOn * (1.0 - vLife * 0.7) * (0.75 + 0.6 * uNight), 0.0); return; }
           float a = soft * vOn * 0.34 * (1.0 - vLife) * smoothstep(0.0, 0.08, vLife);
           vec3 smoke = mix(vec3(0.16, 0.13, 0.12), vec3(0.42, 0.4, 0.38), vLife) * (1.0 - 0.75 * uNight) + vec3(0.55, 0.16, 0.04) * uNight * (1.0 - vLife) * 0.6;

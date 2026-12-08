@@ -903,9 +903,9 @@
   }
  },
  "houses": {
-  "lattice_px": 60,
+  "lattice_px": 46,
   "reach_px": 640,
-  "per_quarter": 12,
+  "per_quarter": 14,
   "stone_share": 0.3,
   "stone_share_kitay": 0.65,
   "note": "Кварталы — схема: дома по сетке, доля каменных условная (источника с долей у пакета нет); улиц плана пока нет."
