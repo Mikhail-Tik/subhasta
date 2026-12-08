@@ -1,46 +1,290 @@
 {
-  "asof": "2026-12-08",
-  "what": "Жизнь улиц Москвы в 1812 г. на земле 1:1: что было на улицах по датам и кто там бывал (типаж), с изданием и страницей или листом. Даты — по старому стилю, в скобках — по новому.",
-  "rules": "Плотность и состав улицы — функция даты по записям ниже; чего нет в источнике — нет на улице. Запах, звук и вкус — только из источника; иначе basis «reconstruction» с меткой. Облик типажа — по листу альбома (общественное достояние); цвет, если лист его не называет, — реконструкция.",
-  "editions": {
-    "bakhrushin-1913": { "title": "С. В. Бахрушин. Москва в 1812 году. М.: Изд. Имп. Общества истории и древностей российских при Московском университете, 1913", "url": "https://archive.org/details/bahrushinsvmoskvav1812godum191355", "note": "страницы — по печатным номерам; печатная = страница файла PDF − 6 (сверено по с. 13 и 17)", "flag": "V" },
-    "atkinson-walker-1": { "title": "J. A. Atkinson, J. Walker. A Picturesque Representation of the Manners, Customs, and Amusements of the Russians. Vol. I. London, 1803", "url": "https://archive.org/details/atkinsonjapicturesquerepresentationofth80", "licence": "издание 1803 г., общественное достояние", "flag": "V" },
-    "atkinson-walker-2": { "title": "Там же. Vol. II. London, 1804", "url": "https://archive.org/details/atkinsonjapicturesquerepresentationofth16", "flag": "V" },
-    "atkinson-walker-3": { "title": "Там же. Vol. III. London, 1804", "url": "https://archive.org/details/atkinsonjapicturesquerepresentationofth30", "flag": "V" },
-    "labaume-1814": { "title": "Э. Лабом. Relation circonstanciée de la campagne de Russie. Paris, 1814 (в пакете)", "flag": "S" }
+ "asof": "2026-12-08",
+ "what": "Жизнь улиц Москвы в 1812 г. на земле 1:1: что было на улицах по датам и кто там бывал (типаж), с изданием и страницей или листом. Даты — по старому стилю, в скобках — по новому.",
+ "rules": "Плотность и состав улицы — функция даты по записям ниже; чего нет в источнике — нет на улице. Запах, звук и вкус — только из источника; иначе basis «reconstruction» с меткой. Облик типажа — по листу альбома (общественное достояние); цвет, если лист его не называет, — реконструкция.",
+ "editions": {
+  "bakhrushin-1913": {
+   "title": "С. В. Бахрушин. Москва в 1812 году. М.: Изд. Имп. Общества истории и древностей российских при Московском университете, 1913",
+   "url": "https://archive.org/details/bahrushinsvmoskvav1812godum191355",
+   "note": "страницы — по печатным номерам; печатная = страница файла PDF − 6 (сверено по с. 13 и 17); места цитат найдены по текстовому слою PDF",
+   "flag": "V"
   },
-  "timeline": [
-    { "from": "1812-08-01", "to": "1812-08-26", "phase": "city", "says": "накануне нашествия в Москве более 280 000 жителей; город спокоен, пока армии стоят у Смоленска", "source": "bakhrushin-1913, с. 3; с. 5", "flag": "V", "evidence": "documented", "street": "обычная жизнь: разносчики, извозчики, ломовые телеги, будочники; экипажи у дворянских домов" },
-    { "from": "1812-08-27", "to": "1812-09-12", "phase": "exodus", "says": "«решительно выезды и отправки начались с 15 августа»; «ежедневно тысячи карет выезжают во все заставы» — в Рязань, Нижний, Ярославль (М. А. Волкова у Бахрушина); не хватало лошадей", "source": "bakhrushin-1913, с. 13", "flag": "V", "evidence": "documented", "street": "к заставам — кареты, кибитки, телеги с поклажей; обычная жизнь редеет" },
-    { "from": "1812-09-13", "to": "1812-09-14T11:59", "phase": "last-exodus", "says": "остаток населения спешит из города: телеги с перинами, плач детей, крик, перекличка — «картина ужасная»; за быстрым выходом армии наступила тишина", "source": "bakhrushin-1913, с. 23", "flag": "V", "evidence": "documented", "street": "последние повозки беглецов, потом пусто" },
-    { "from": "1812-09-14T12:00", "to": "1812-09-14T23:59", "phase": "entry", "says": "по пятам за русскими войсками вступали передовые колонны французов при звуках музыки; около полудня — в оставленный город", "source": "bakhrushin-1913, с. 24; labaume-1814, с. 182 (в пакете)", "flag": "V", "evidence": "documented", "street": "колонны войск по главным улицам, остальное пусто" },
-    { "from": "1812-09-15", "to": "1812-10-19", "phase": "occupation", "says": "в городе несколько десятков тысяч французских солдат-грабителей и русских бродяг; немногие оставшиеся жители, грабёж «по десяти и более раз» (5 сентября)", "source": "bakhrushin-1913, с. 24; с. 26–28", "flag": "V", "evidence": "documented", "street": "солдаты разных частей, мародёры с узлами, редкие жители; после пожара — пепелища" }
-  ],
-  "types": [
-    { "type": "izvozchik", "name": "Извозчик на дрожках", "source": "atkinson-walker-1, лист «The Droshka»", "flag": "V", "dress": "на спине между лопатками — жестяная бляха с номером", "does": "дрожки летом служат наёмным экипажем; лошади без шор, кнутом почти не правят — движением руки; разъезжаются вправо", "when": ["city", "exodus"], "evidence": "documented" },
-    { "type": "kibitka", "name": "Кибитка", "source": "atkinson-walker-1, лист «Summer Kibitka, with a Courier»", "flag": "V", "does": "обычный дорожный экипаж России; коренник в оглоблях, все упряжные лошади тянут хомутом", "when": ["exodus", "last-exodus"], "evidence": "documented" },
-    { "type": "cart-carrier", "name": "Ломовая телега (обоз)", "source": "atkinson-walker-1, лист «Summer Carriers. Tjaliagi»", "flag": "V", "does": "четыре колеса с цельными ободьями, длинные ступицы, деревянные оси; 20–25 пудов на лошадь; один возчик на четыре воза", "when": ["city", "exodus", "last-exodus"], "evidence": "documented" },
-    { "type": "telega", "name": "Телега", "source": "atkinson-walker-3, лист «Smolenski Carts»", "flag": "V", "does": "русская телега со съёмным кузовом-плетёнкой (смоленская — меньше, с дощатыми бортами)", "when": ["city", "exodus", "last-exodus"], "evidence": "documented" },
-    { "type": "peasant", "name": "Крестьянин, работник", "source": "atkinson-walker-1, лист «The Russian Peasant or Boor»", "flag": "V", "dress": "длинный кафтан до икр, в сборку у пояса, запахнут на груди; кушак (за ним рукавицы, кнут или топор); рубаха белая или в клетку; шея открыта; широкие холщовые порты", "colour": "рубаха белая или клетчатая — по листу; кафтан — реконструкция", "when": ["city", "exodus", "last-exodus"], "evidence": "documented" },
-    { "type": "merchant", "name": "Купец", "source": "atkinson-walker-2, лист «Russ Merchant»", "flag": "V", "dress": "кафтан длиннее, чем у других сословий, в частую сборку у пояса; люди получше — без кушака; борода", "when": ["city", "exodus"], "evidence": "documented" },
-    { "type": "merchant-wife", "name": "Купчиха", "source": "atkinson-walker-2, лист «A Merchant's Wife»", "flag": "V", "dress": "по праздникам — парча и золотое кружево, жемчуг; замужнюю отличает клетчатый платок, пристёгнутый к головному убору и низко спадающий сзади", "when": ["city"], "evidence": "documented" },
-    { "type": "baba", "name": "Мещанка, крестьянка", "source": "atkinson-walker-2, лист «Female Peasant»", "flag": "V", "dress": "замужняя прячет волосы под кокошник или шапочку", "when": ["city", "exodus", "last-exodus", "occupation"], "evidence": "documented" },
-    { "type": "dvornik", "name": "Дворник", "source": "atkinson-walker-3, лист «Dvornick»", "flag": "V", "does": "носит воду, колет дрова, топит, сторожит ворота, метёт двор и улицу, зажигает фонари; записан в полиции для помощи при пожаре", "when": ["city", "exodus"], "evidence": "documented" },
-    { "type": "budochnik", "name": "Будочник", "source": "atkinson-walker-2, лист «Boutoushniki, or Watchmen»", "flag": "V", "dress": "полицейский страж с алебардой", "does": "стоит в круглой будке на углу каждой главной улицы день и ночь", "sound": "ночью каждые полчаса бьёт в доску или железный треугольник", "sound_flag": "V", "when": ["city", "exodus"], "evidence": "documented" },
-    { "type": "kalachnik", "name": "Калачник", "source": "atkinson-walker-3, лист «Kalatchnicks»", "flag": "V", "does": "разносит калачи из лучшей «московской» муки; цена и вес не установлены; едят между завтраком и обедом", "taste": "калач из лучшей муки — по листу", "when": ["city"], "evidence": "documented" },
-    { "type": "sbitenshchik", "name": "Сбитенщик", "source": "atkinson-walker-2, лист «Zbitenshik»", "flag": "V", "does": "сбитень — вода, мёд, перец и пряности; продают на улицах в сильные морозы, народ пьёт его вместо чая", "when": [], "evidence": "documented", "note": "по листу — зимний промысел: на сентябрьских улицах не показывается" },
-    { "type": "monk", "name": "Монах", "source": "atkinson-walker-2, лист «Monks»", "flag": "V", "when": ["city"], "evidence": "documented" },
-    { "type": "french-soldier", "name": "Французский солдат", "source": "bakhrushin-1913, с. 24, 26–28 (присутствие и грабёж); облик — листы мундиров пакета (uniforms)", "flag": "V", "does": "солдаты разных частей на постое и в грабеже; узлы с добром", "when": ["entry", "occupation"], "evidence": "documented" }
-  ],
-  "senses": [
-    { "what": "ночной стук будочника в доску каждые полчаса", "source": "atkinson-walker-2, лист «Boutoushniki, or Watchmen»", "flag": "V", "evidence": "documented" },
-    { "what": "крик, плач детей, перекличка у выезжающих телег", "source": "bakhrushin-1913, с. 23", "flag": "V", "evidence": "documented" },
-    { "what": "музыка вступающих французских колонн", "source": "bakhrushin-1913, с. 24", "flag": "V", "evidence": "documented" },
-    { "what": "запах дыма печей и конского навоза на улице", "basis": "reconstruction", "evidence": "reconstruction" }
-  ],
-  "not_found": [
-    "Гейслер, «Sitten, Gebräuche und Kleidung der Russen» — на archive.org в этой сессии не найден.",
-    "Сколько жителей осталось в Москве после 2 (14) сентября — числа в прочитанных страницах Бахрушина нет; на улице их немного, без числа.",
-    "Листы Аткинсона и Уокера взяты по тексту пояснений (тома I–III на archive.org); изображения листов в сборку не взяты."
-  ]
+  "atkinson-walker-1": {
+   "title": "J. A. Atkinson, J. Walker. A Picturesque Representation of the Manners, Customs, and Amusements of the Russians. Vol. I. London, 1803",
+   "url": "https://archive.org/details/atkinsonjapicturesquerepresentationofth80",
+   "licence": "издание 1803 г., общественное достояние",
+   "flag": "V"
+  },
+  "atkinson-walker-2": {
+   "title": "Там же. Vol. II. London, 1804",
+   "url": "https://archive.org/details/atkinsonjapicturesquerepresentationofth16",
+   "flag": "V"
+  },
+  "atkinson-walker-3": {
+   "title": "Там же. Vol. III. London, 1804",
+   "url": "https://archive.org/details/atkinsonjapicturesquerepresentationofth30",
+   "flag": "V"
+  },
+  "labaume-1814": {
+   "title": "Э. Лабом. Relation circonstanciée de la campagne de Russie. Paris, 1814 (в пакете)",
+   "flag": "S"
+  }
+ },
+ "timeline": [
+  {
+   "from": "1812-08-01",
+   "to": "1812-08-26",
+   "phase": "city",
+   "says": "накануне нашествия в Москве более 280 000 жителей; город спокоен, пока армии стоят у Смоленска",
+   "source": "bakhrushin-1913, с. 3; с. 12",
+   "flag": "V",
+   "evidence": "documented",
+   "street": "обычная жизнь: разносчики, извозчики, ломовые телеги, будочники; экипажи у дворянских домов"
+  },
+  {
+   "from": "1812-08-27",
+   "to": "1812-09-12",
+   "phase": "exodus",
+   "says": "«решительно выезды и отправки начались с 15 августа»; «ежедневно тысячи карет выезжают во все заставы» — в Рязань, Нижний, Ярославль (М. А. Волкова у Бахрушина); не хватало лошадей",
+   "source": "bakhrushin-1913, с. 13",
+   "flag": "V",
+   "evidence": "documented",
+   "street": "к заставам — кареты, кибитки, телеги с поклажей; обычная жизнь редеет"
+  },
+  {
+   "from": "1812-09-13",
+   "to": "1812-09-14T11:59",
+   "phase": "last-exodus",
+   "says": "остаток населения спешит из города: телеги с перинами, плач детей, крик, перекличка — «картина ужасная»; за быстрым выходом армии наступила тишина",
+   "source": "bakhrushin-1913, с. 23",
+   "flag": "V",
+   "evidence": "documented",
+   "street": "последние повозки беглецов, потом пусто"
+  },
+  {
+   "from": "1812-09-14T12:00",
+   "to": "1812-09-14T23:59",
+   "phase": "entry",
+   "says": "по пятам за русскими войсками вступали передовые колонны французов при звуках музыки; около полудня — в оставленный город",
+   "source": "bakhrushin-1913, с. 24; labaume-1814, с. 182 (в пакете)",
+   "flag": "V",
+   "evidence": "documented",
+   "street": "колонны войск по главным улицам, остальное пусто"
+  },
+  {
+   "from": "1812-09-15",
+   "to": "1812-10-19",
+   "phase": "occupation",
+   "says": "в городе несколько десятков тысяч французских солдат-грабителей и русских бродяг (с. 24); немногие оставшиеся жители, которых грабили «по десяти и более раз» (донесение о 5 сентября, с. 28)",
+   "source": "bakhrushin-1913, с. 24; с. 28",
+   "flag": "V",
+   "evidence": "documented",
+   "street": "солдаты разных частей, мародёры с узлами, редкие жители; после пожара — пепелища"
+  }
+ ],
+ "types": [
+  {
+   "type": "izvozchik",
+   "name": "Извозчик на дрожках",
+   "source": "atkinson-walker-1, лист «The Droshka»",
+   "flag": "V",
+   "dress": "на спине между лопатками — жестяная бляха с номером",
+   "does": "дрожки летом служат наёмным экипажем; лошади без шор, кнутом почти не правят — движением руки; разъезжаются вправо",
+   "when": [
+    "city",
+    "exodus"
+   ],
+   "evidence": "documented"
+  },
+  {
+   "type": "kibitka",
+   "name": "Кибитка",
+   "source": "atkinson-walker-1, лист «Summer Kibitka, with a Courier»",
+   "flag": "V",
+   "does": "обычный дорожный экипаж России; коренник в оглоблях, все упряжные лошади тянут хомутом",
+   "when": [
+    "exodus",
+    "last-exodus"
+   ],
+   "evidence": "documented"
+  },
+  {
+   "type": "cart-carrier",
+   "name": "Ломовая телега (обоз)",
+   "source": "atkinson-walker-1, лист «Summer Carriers. Tjaliagi»",
+   "flag": "V",
+   "does": "четыре колеса с цельными ободьями, длинные ступицы, деревянные оси; 20–25 пудов на лошадь; один возчик на четыре воза",
+   "when": [
+    "city",
+    "exodus",
+    "last-exodus"
+   ],
+   "evidence": "documented"
+  },
+  {
+   "type": "telega",
+   "name": "Телега",
+   "source": "atkinson-walker-3, лист «Smolenski Carts»",
+   "flag": "V",
+   "does": "русская телега со съёмным кузовом-плетёнкой (смоленская — меньше, с дощатыми бортами)",
+   "when": [
+    "city",
+    "exodus",
+    "last-exodus"
+   ],
+   "evidence": "documented"
+  },
+  {
+   "type": "peasant",
+   "name": "Крестьянин, работник",
+   "source": "atkinson-walker-1, лист «The Russian Peasant or Boor»",
+   "flag": "V",
+   "dress": "длинный кафтан до икр, в сборку у пояса, запахнут на груди; кушак (за ним рукавицы, кнут или топор); рубаха белая или в клетку; шея открыта; широкие холщовые порты",
+   "colour": "рубаха белая или клетчатая — по листу; кафтан — реконструкция",
+   "when": [
+    "city",
+    "exodus",
+    "last-exodus"
+   ],
+   "evidence": "documented"
+  },
+  {
+   "type": "merchant",
+   "name": "Купец",
+   "source": "atkinson-walker-2, лист «Russ Merchant»",
+   "flag": "V",
+   "dress": "кафтан длиннее, чем у других сословий, в частую сборку у пояса; люди получше — без кушака; борода",
+   "when": [
+    "city",
+    "exodus"
+   ],
+   "evidence": "documented"
+  },
+  {
+   "type": "merchant-wife",
+   "name": "Купчиха",
+   "source": "atkinson-walker-2, лист «A Merchant's Wife»",
+   "flag": "V",
+   "dress": "по праздникам — парча и золотое кружево, жемчуг; замужнюю отличает клетчатый платок, пристёгнутый к головному убору и низко спадающий сзади",
+   "when": [
+    "city"
+   ],
+   "evidence": "documented"
+  },
+  {
+   "type": "baba",
+   "name": "Мещанка, крестьянка",
+   "source": "atkinson-walker-2, лист «Female Peasant»",
+   "flag": "V",
+   "dress": "замужняя прячет волосы под кокошник или шапочку",
+   "when": [
+    "city",
+    "exodus",
+    "last-exodus",
+    "occupation"
+   ],
+   "evidence": "documented"
+  },
+  {
+   "type": "dvornik",
+   "name": "Дворник",
+   "source": "atkinson-walker-3, лист «Dvornick»",
+   "flag": "V",
+   "does": "носит воду, колет дрова, топит, сторожит ворота, метёт двор и улицу, зажигает фонари; записан в полиции для помощи при пожаре",
+   "when": [
+    "city",
+    "exodus"
+   ],
+   "evidence": "documented"
+  },
+  {
+   "type": "budochnik",
+   "name": "Будочник",
+   "source": "atkinson-walker-2, лист «Boutoushniki, or Watchmen»",
+   "flag": "V",
+   "dress": "полицейский страж с алебардой",
+   "does": "стоит в круглой будке на углу каждой главной улицы день и ночь",
+   "sound": "ночью каждые полчаса бьёт в доску или железный треугольник",
+   "sound_flag": "V",
+   "when": [
+    "city",
+    "exodus"
+   ],
+   "evidence": "documented"
+  },
+  {
+   "type": "kalachnik",
+   "name": "Калачник",
+   "source": "atkinson-walker-3, лист «Kalatchnicks»",
+   "flag": "V",
+   "does": "разносит калачи из лучшей «московской» муки; цена и вес не установлены; едят между завтраком и обедом",
+   "taste": "калач из лучшей муки — по листу",
+   "when": [
+    "city"
+   ],
+   "evidence": "documented"
+  },
+  {
+   "type": "sbitenshchik",
+   "name": "Сбитенщик",
+   "source": "atkinson-walker-2, лист «Zbitenshik»",
+   "flag": "V",
+   "does": "сбитень — вода, мёд, перец и пряности; продают на улицах в сильные морозы, народ пьёт его вместо чая",
+   "when": [],
+   "evidence": "documented",
+   "note": "по листу — зимний промысел: на сентябрьских улицах не показывается"
+  },
+  {
+   "type": "monk",
+   "name": "Монах",
+   "source": "atkinson-walker-2, лист «Monks»",
+   "flag": "V",
+   "when": [
+    "city"
+   ],
+   "evidence": "documented"
+  },
+  {
+   "type": "french-soldier",
+   "name": "Французский солдат",
+   "source": "bakhrushin-1913, с. 24, 28 (присутствие и грабёж); облик — листы мундиров пакета (uniforms)",
+   "flag": "V",
+   "does": "солдаты разных частей на постое и в грабеже; узлы с добром",
+   "when": [
+    "entry",
+    "occupation"
+   ],
+   "evidence": "documented"
+  }
+ ],
+ "senses": [
+  {
+   "what": "ночной стук будочника в доску каждые полчаса",
+   "source": "atkinson-walker-2, лист «Boutoushniki, or Watchmen»",
+   "flag": "V",
+   "evidence": "documented"
+  },
+  {
+   "what": "крик, плач детей, перекличка у выезжающих телег",
+   "source": "bakhrushin-1913, с. 23",
+   "flag": "V",
+   "evidence": "documented"
+  },
+  {
+   "what": "музыка вступающих французских колонн",
+   "source": "bakhrushin-1913, с. 24",
+   "flag": "V",
+   "evidence": "documented"
+  },
+  {
+   "what": "запах дыма печей и конского навоза на улице",
+   "basis": "reconstruction",
+   "evidence": "reconstruction"
+  }
+ ],
+ "not_found": [
+  "Гейслер, «Sitten, Gebräuche und Kleidung der Russen» — на archive.org в этой сессии не найден.",
+  "Сколько жителей осталось в Москве после 2 (14) сентября — числа в прочитанных страницах Бахрушина нет; на улице их немного, без числа.",
+  "Листы Аткинсона и Уокера взяты по тексту пояснений (тома I–III на archive.org); изображения листов в сборку не взяты."
+ ]
 }
