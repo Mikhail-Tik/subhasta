@@ -1,0 +1,204 @@
+{
+  "id": "leipzig",
+  "order": 14,
+  "title": "Лейпциг",
+  "subtitle": "Эпилог. «Битва народов»",
+  "dateDisplay": "17 августа — 7 октября (29 августа — 19 октября) 1813 г.",
+  "timelineStart": 0.84,
+  "timelineEnd": 0.886154,
+  "mood": "autumn-sleet",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#F2ECE1",
+      "#D4AF37"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 50.75,
+      "lng": 13.9
+    },
+    "distance": 420,
+    "pitch": 62,
+    "bearing": 200,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0.0,
+      "caption": "17 (29) августа 1813 года у Кульма гвардия графа Остермана-Толстого с восьмого часа утра держит позицию против корпуса Вандама.",
+      "what": "Сражение при Кульме",
+      "where": {
+        "name": "Кульм",
+        "coord": {
+          "lat": 50.699,
+          "lng": 13.939
+        },
+        "modernName": "Хлумец"
+      },
+      "date": {
+        "start": "1813-08-29",
+        "precision": "day",
+        "time": "08:00"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 50.75,
+          "lng": 13.9
+        },
+        "distance": 420,
+        "pitch": 62,
+        "bearing": 200,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t4",
+          "citationDetail": "с. 187–194: «Дело при Кульме, 17 (29) августа»; «в 8-м часу утра»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.4667,
+      "caption": "Октябрь 1813 года, Лейпциг — «Битва народов». Союзники атакуют 4 (16) октября; 7 (19) октября город взят.",
+      "what": "Битва народов",
+      "where": {
+        "name": "Лейпциг",
+        "coord": {
+          "lat": 51.34,
+          "lng": 12.375
+        }
+      },
+      "date": {
+        "start": "1813-10-19",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 51.3,
+          "lng": 12.5
+        },
+        "distance": 460,
+        "pitch": 62,
+        "bearing": 280,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t4",
+          "citationDetail": "с. 262–304: атака назначена на 4 (16) октября; «в „битве народов“ 1813 года»; взятие Лейпцига 7 (19) октября",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fondation-napoleon-timeline",
+          "citationDetail": "раздел «1813 – The Battle of Leipzig»",
+          "certainty": "S"
+        }
+      ]
+    }
+  ],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "17 (29) августа 1813 г. — сражение при Кульме",
+      "4–7 (16–19) октября 1813 г. — битва при Лейпциге («Битва народов»)"
+    ],
+    "keyFigures": [
+      "Александр I",
+      "М. Б. Барклай-де-Толли",
+      "А. И. Остерман-Толстой"
+    ],
+    "terms": [
+      "«Битва народов»"
+    ],
+    "examTakeaway": "Осенью 1813 года армии коалиции разбили Наполеона под Лейпцигом; Германия была освобождена, война перешла во Францию.",
+    "textbookRefs": [
+      {
+        "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
+        "grade": 8,
+        "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "bogdanovich-alexander-t4",
+        "citationDetail": "по оглавлению тома",
+        "certainty": "S"
+      }
+    ],
+    "curriculumRefs": [
+      {
+        "subject": "история",
+        "wording": "Заграничные походы Русской армии в 1813–1814 гг.",
+        "provenance": {
+          "sourceId": "frp-history",
+          "citationDetail": "8 класс, раздел «Политика правительства Александра I»",
+          "certainty": "V"
+        }
+      },
+      {
+        "subject": "история",
+        "wording": "4-7 октября 1813 г. – битва при Лейпциге",
+        "provenance": {
+          "sourceId": "iks-2014",
+          "citationDetail": "раздел IV, «События/даты»; даты стандарта — по старому стилю",
+          "certainty": "V"
+        }
+      }
+    ]
+  },
+  "quizzes": [],
+  "date": {
+    "start": "1813-08-29",
+    "precision": "day",
+    "end": "1813-10-19"
+  },
+  "place": {
+    "name": "Лейпциг",
+    "coord": {
+      "lat": 51.34,
+      "lng": 12.375
+    }
+  },
+  "places": [
+    {
+      "id": "kulm",
+      "name": "Кульм",
+      "coord": {
+        "lat": 50.699,
+        "lng": 13.939
+      },
+      "kind": "field",
+      "rank": 2,
+      "modernName": "Хлумец"
+    },
+    {
+      "id": "leipzig",
+      "name": "Лейпциг",
+      "coord": {
+        "lat": 51.34,
+        "lng": 12.375
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    },
+    {
+      "id": "dresden",
+      "name": "Дрезден",
+      "coord": {
+        "lat": 51.05,
+        "lng": 13.74
+      },
+      "kind": "city",
+      "rank": 2
+    }
+  ]
+}

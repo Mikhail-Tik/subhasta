@@ -1,0 +1,208 @@
+{
+  "id": "eve",
+  "order": 5,
+  "title": "Канун",
+  "subtitle": "Пролог. Разрыв с Наполеоном и два мира на флангах",
+  "dateDisplay": "19 (31) декабря 1810 г. — 16 (28) мая 1812 г.",
+  "timelineStart": 0.252308,
+  "timelineEnd": 0.344615,
+  "mood": "spring-light",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#F2ECE1",
+      "#D4AF37"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 58.5,
+      "lng": 29.0
+    },
+    "distance": 1200,
+    "pitch": 54,
+    "bearing": 250,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0.0,
+      "caption": "1810 год. Континентальная система тяготит Россию. Её новый тариф вызывает неудовольствие Наполеона; он начинает готовиться к войне.",
+      "what": "Тариф 1810 года",
+      "where": {
+        "name": "Петербург",
+        "coord": {
+          "lat": 59.94,
+          "lng": 30.31
+        },
+        "modernName": "Санкт-Петербург"
+      },
+      "date": {
+        "start": "1810-12-31",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 20,
+      "camera": {
+        "target": {
+          "lat": 58.5,
+          "lng": 29.0
+        },
+        "distance": 1200,
+        "pitch": 54,
+        "bearing": 250,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t3",
+          "citationDetail": "с. 102–108: «Континентальная система и переговоры о ней. Неудовольствие Наполеона по поводу тарифа 1810 года. Приготовления его к войне»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.3333,
+      "caption": "24 марта (5 апреля) 1812 года подписан союзный трактат России со Швецией — за три месяца до вторжения.",
+      "what": "Союз со Швецией",
+      "where": {
+        "name": "Петербург",
+        "coord": {
+          "lat": 59.94,
+          "lng": 30.31
+        },
+        "modernName": "Санкт-Петербург"
+      },
+      "date": {
+        "start": "1812-04-05",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 20,
+      "camera": {
+        "target": {
+          "lat": 59.9,
+          "lng": 27.5
+        },
+        "distance": 820,
+        "pitch": 58,
+        "bearing": 275,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t3",
+          "citationDetail": "с. 155–161: «Союз России с Швецией»; прим. 11: союзный трактат 24-го марта (5-го апреля) за подписью графа Румянцева и графа Левенгельма",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.6667,
+      "caption": "16 (28) мая 1812 года в Бухаресте подписан мир с Турцией: Россия получает Бессарабию. До вторжения Наполеона — 27 дней.",
+      "what": "Бухарестский мир",
+      "where": {
+        "name": "Бухарест",
+        "coord": {
+          "lat": 44.4268,
+          "lng": 26.1025
+        }
+      },
+      "date": {
+        "start": "1812-05-28",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 20,
+      "camera": {
+        "target": {
+          "lat": 45.0,
+          "lng": 26.5
+        },
+        "distance": 760,
+        "pitch": 58,
+        "bearing": 330,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t3",
+          "citationDetail": "с. 161–164: «по условиям трактата, подписанного 16-го (28-го) мая, в Бухаресте, Россия получила Бессарабию»",
+          "certainty": "S"
+        }
+      ]
+    }
+  ],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "1810 г. — новый таможенный тариф России",
+      "24 марта (5 апреля) 1812 г. — союз со Швецией",
+      "16 (28) мая 1812 г. — Бухарестский мир с Турцией"
+    ],
+    "keyFigures": [
+      "М. И. Кутузов",
+      "Александр I"
+    ],
+    "terms": [
+      "континентальная блокада",
+      "Бухарестский мир",
+      "Бессарабия"
+    ],
+    "examTakeaway": "К лету 1812 года союз с Францией распался. Россия успела обезопасить фланги: союз со Швецией и Бухарестский мир с Турцией.",
+    "textbookRefs": [
+      {
+        "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
+        "grade": 8,
+        "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "bogdanovich-alexander-t3",
+        "citationDetail": "по оглавлению тома",
+        "certainty": "S"
+      }
+    ],
+    "curriculumRefs": [
+      {
+        "subject": "история",
+        "wording": "Участие России в 3-й и 4-й антинаполеоновских коалициях.",
+        "provenance": {
+          "sourceId": "frp-history",
+          "citationDetail": "8 класс, раздел «Политика правительства Александра I»",
+          "certainty": "V"
+        }
+      }
+    ]
+  },
+  "quizzes": [],
+  "date": {
+    "start": "1810-12-31",
+    "precision": "day",
+    "end": "1812-05-28"
+  },
+  "place": {
+    "name": "Петербург",
+    "coord": {
+      "lat": 59.94,
+      "lng": 30.31
+    },
+    "modernName": "Санкт-Петербург"
+  },
+  "places": [
+    {
+      "id": "bucharest",
+      "name": "Бухарест",
+      "coord": {
+        "lat": 44.4268,
+        "lng": 26.1025
+      },
+      "kind": "city",
+      "rank": 1,
+      "emphasis": true
+    }
+  ]
+}

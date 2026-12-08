@@ -1,11 +1,11 @@
 {
   "id": "moscow",
-  "order": 4,
+  "order": 9,
   "title": "Фили. Москва",
   "subtitle": "Военный совет и оставление Москвы",
   "dateDisplay": "1–2 (13–14) сентября 1812 г.",
-  "timelineStart": 0.39,
-  "timelineEnd": 0.507,
+  "timelineStart": 0.529231,
+  "timelineEnd": 0.575385,
   "mood": "fire-ash",
   "sensorySummary": {
     "weather": "",

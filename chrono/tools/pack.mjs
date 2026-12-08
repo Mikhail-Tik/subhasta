@@ -61,9 +61,19 @@ for (const era of readdirSync(eras, { withFileTypes: true }).filter((d) => d.isD
   }
   if (!targets.length) continue;
   const lng = targets.map((p) => p.lng), lat = targets.map((p) => p.lat);
-  const c0 = Math.floor((Math.min(...lng) - 6 + 180) / 22.5), c1 = Math.floor((Math.max(...lng) + 6 + 180) / 22.5);
-  const r0 = Math.floor((90 - (Math.max(...lat) + 6)) / 22.5), r1 = Math.floor((90 - (Math.min(...lat) - 6)) / 22.5);
-  for (let c = c0; c <= Math.min(c1, c0 + 1); c++) for (let r = r0; r <= Math.min(r1, r0 + 1); r++) want.add(`${c}_${r}`);
+  const west = Math.min(...lng) - 6, east = Math.max(...lng) + 6, south = Math.min(...lat) - 6, north = Math.max(...lat) + 6;
+  const col = (v) => Math.min(15, Math.max(0, Math.floor((v + 180) / 22.5))), row = (v) => Math.min(7, Math.max(0, Math.floor((90 - v) / 22.5)));
+  /* the same choice as closeTiles() in globe/earth.ts: of the tiles the theatre touches, the two columns and rows covering most of it */
+  const pick = (from, to, a, b, span) => {
+    if (to - from <= 1) return [from, to];
+    const cover = (k) => { const [x0, x1] = span(k); return Math.max(0, Math.min(x1, b) - Math.max(x0, a)); };
+    let best = from;
+    for (let i = from + 1; i < to; i++) if (cover(i) + cover(i + 1) > cover(best) + cover(best + 1) + 1e-9) best = i;
+    return [best, best + 1];
+  };
+  const [c0, c1] = pick(col(west), col(east), west, east, (k) => [k * 22.5 - 180, (k + 1) * 22.5 - 180]);
+  const [r0, r1] = pick(row(north), row(south), south, north, (k) => [90 - (k + 1) * 22.5, 90 - k * 22.5]);
+  for (let c = c0; c <= c1; c++) for (let r = r0; r <= r1; r++) want.add(`${c}_${r}`);
 }
 const tiles = [...want].sort();
 /* the measured battlefields (tools/terrain_*.py): read only when a field is opened at 1:1 */

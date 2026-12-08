@@ -160,6 +160,16 @@
   "host": "academic_edition"
  },
  {
+  "id": "paris-capitulation-1814",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "М. Ф. Орлов; маршалы Мармон и Мортье",
+  "title": "Условия конвенции о сдаче Парижа, ночь на 19 (31) марта 1814 г., ст. 1–2 — по М. И. Богдановичу (История царствования императора Александра I. Т. 4. СПб., 1869)",
+  "year": 1814,
+  "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand60",
+  "host": "facsimile",
+  "note": "Текст условий приведён так, как его даёт Богданович; орфография осовременена."
+ },
+ {
   "id": "pushchin-zapiski",
   "sourceType": "memoir",
   "authorOrInstitution": "И. И. Пущин",
@@ -234,6 +244,16 @@
   "url": "https://feb-web.ru/feb/irl/il0/il5/il523152.htm?cmd=p",
   "host": "academic_edition",
   "note": "Журнал прочитан в цитате академической «Истории русской литературы», а не в самом номере."
+ },
+ {
+  "id": "tilsit-treaty-1807",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Россия и Франция",
+  "title": "Тильзитский мирный трактат 25 июня (7 июля) 1807 г., ст. IV — в русском изложении М. И. Богдановича (История царствования императора Александра I. Т. 2. СПб., 1869)",
+  "year": 1807,
+  "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand2",
+  "host": "facsimile",
+  "note": "Текст статьи приведён так, как его даёт Богданович; орфография осовременена."
  },
  {
   "id": "zhukovsky-ss4",

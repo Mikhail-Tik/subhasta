@@ -1,0 +1,168 @@
+{
+  "id": "vienna",
+  "order": 16,
+  "title": "Вена",
+  "subtitle": "Эпилог. Венский конгресс и Священный союз",
+  "dateDisplay": "28 мая — 14 сентября (9 июня — 26 сентября) 1815 г.",
+  "timelineStart": 0.941538,
+  "timelineEnd": 1,
+  "mood": "autumn-maneuver",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#F2ECE1",
+      "#D4AF37"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 48.3,
+      "lng": 16.2
+    },
+    "distance": 820,
+    "pitch": 58,
+    "bearing": 80,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0.0,
+      "caption": "Вена. Державы-победительницы делят Европу заново: 28 мая (9 июня) 1815 года подписан главный акт конгресса. Через девять дней — Ватерлоо.",
+      "what": "Венский конгресс",
+      "where": {
+        "name": "Вена",
+        "coord": {
+          "lat": 48.2082,
+          "lng": 16.3738
+        }
+      },
+      "date": {
+        "start": "1815-06-09",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 20,
+      "camera": {
+        "target": {
+          "lat": 48.3,
+          "lng": 16.2
+        },
+        "distance": 820,
+        "pitch": 58,
+        "bearing": 80,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t5",
+          "citationDetail": "с. 42: «28 мая (9 июня), главный акт конгресса»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fondation-napoleon-timeline",
+          "citationDetail": "раздел «1815 – A year like no other»: поражение 18 июня",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.5263,
+      "caption": "Перед отъездом из Парижа, 14 (26) сентября 1815 года, Александр I, император австрийский и король прусский заключают акт Священного союза.",
+      "what": "Священный союз",
+      "where": {
+        "name": "Париж",
+        "coord": {
+          "lat": 48.8566,
+          "lng": 2.3522
+        }
+      },
+      "date": {
+        "start": "1815-09-26",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 48.9,
+          "lng": 4.5
+        },
+        "distance": 1300,
+        "pitch": 52,
+        "bearing": 75,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t5",
+          "citationDetail": "с. 94: «При отбытии из Парижа, император Александр с императором австрийским и королём прусским заключили акт, известный под именем „Священного союза“»; с. 389: «акт 14 (26) сентября»",
+          "certainty": "S"
+        }
+      ]
+    }
+  ],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "1814–1815 гг. — Венский конгресс",
+      "14 (26) сентября 1815 г. — акт Священного союза"
+    ],
+    "keyFigures": [
+      "Александр I"
+    ],
+    "terms": [
+      "Венский конгресс",
+      "Священный союз"
+    ],
+    "examTakeaway": "Венский конгресс закрепил новый порядок в Европе; по почину Александра I монархи России, Австрии и Пруссии заключили Священный союз.",
+    "textbookRefs": [
+      {
+        "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
+        "grade": 8,
+        "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "bogdanovich-alexander-t5",
+        "citationDetail": "по оглавлению тома",
+        "certainty": "S"
+      }
+    ],
+    "curriculumRefs": [
+      {
+        "subject": "история",
+        "wording": "Заграничные походы русской армии. Венский конгресс",
+        "provenance": {
+          "sourceId": "frp-history",
+          "citationDetail": "8 класс, поурочное планирование, урок 96",
+          "certainty": "V"
+        }
+      },
+      {
+        "subject": "история",
+        "wording": "1815 г. – Венский конгресс",
+        "provenance": {
+          "sourceId": "iks-2014",
+          "citationDetail": "раздел IV, «События/даты»; даты стандарта — по старому стилю",
+          "certainty": "V"
+        }
+      }
+    ]
+  },
+  "quizzes": [],
+  "date": {
+    "start": "1815-06-09",
+    "precision": "day",
+    "end": "1815-09-26"
+  },
+  "place": {
+    "name": "Вена",
+    "coord": {
+      "lat": 48.2082,
+      "lng": 16.3738
+    }
+  }
+}

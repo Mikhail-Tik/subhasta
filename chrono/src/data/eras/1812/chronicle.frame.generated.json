@@ -1,0 +1,613 @@
+[
+ {
+  "id": "frame-roots-1",
+  "date": {
+   "start": "1789-08-04",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Париж",
+   "coord": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   }
+  },
+  "kind": "people",
+  "title": "Французская революция",
+  "text": "1789 год, Париж. Революция ломает старый порядок: 4 августа отменены сословные привилегии. С неё начинается путь офицера Бонапарта.",
+  "provenance": {
+   "sourceId": "fondation-napoleon-timeline",
+   "citationDetail": "раздел «1789 – Napoleon and the French Revolution»",
+   "certainty": "S"
+  },
+  "personIds": [
+   "napoleon"
+  ]
+ },
+ {
+  "id": "frame-roots-2",
+  "date": {
+   "start": "1804-12-02",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Париж, собор Парижской Богоматери",
+   "coord": {
+    "lat": 48.853,
+    "lng": 2.3499
+   }
+  },
+  "kind": "decision",
+  "title": "Коронация Наполеона",
+  "text": "9 ноября 1799 года переворот делает Бонапарта первым консулом. 2 декабря 1804 года он коронован в соборе Парижской Богоматери: император французов.",
+  "provenance": {
+   "sourceId": "fondation-napoleon-timeline",
+   "citationDetail": "разделы «The coup d’État of 18 Brumaire Year VIII» и «1804 – A year of contrasts»",
+   "certainty": "S"
+  },
+  "personIds": [
+   "napoleon"
+  ]
+ },
+ {
+  "id": "frame-austerlitz-1",
+  "date": {
+   "start": "1805-12-02",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Праценские высоты",
+   "coord": {
+    "lat": 49.128,
+    "lng": 16.762
+   }
+  },
+  "kind": "battle",
+  "title": "Аустерлицкое сражение",
+  "text": "Год спустя — 20 ноября (2 декабря) 1805 года, Моравия. Перед зарёй туман. Русские и австрийцы сходят с Праценских высот навстречу Наполеону.",
+  "provenance": {
+   "sourceId": "bogdanovich-alexander-t2",
+   "citationDetail": "«Сражение при Аустерлице»: «на рассвете 20-го ноября (2-го декабря)»",
+   "certainty": "S"
+  },
+  "personIds": [
+   "napoleon",
+   "alexander-i",
+   "kutuzov",
+   "miloradovich"
+  ]
+ },
+ {
+  "id": "frame-austerlitz-2",
+  "date": {
+   "start": "1805-12-02",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Аугест",
+   "coord": {
+    "lat": 49.105,
+    "lng": 16.757
+   },
+   "modernName": "Уезд-у-Брна"
+  },
+  "kind": "battle",
+  "title": "Поражение союзников",
+  "text": "К вечеру союзники разбиты; отступающих теснят на узкую плотину между озёрами. 14 (26) декабря Австрия подписывает Пресбургский мир.",
+  "provenance": {
+   "sourceId": "bogdanovich-alexander-t2",
+   "citationDetail": "отступление «на узкую плотину» между озёрами; Пресбургский трактат, 14 (26) декабря",
+   "certainty": "S"
+  },
+  "personIds": [
+   "napoleon",
+   "kutuzov",
+   "bagration"
+  ]
+ },
+ {
+  "id": "frame-tilsit-1",
+  "date": {
+   "start": "1807-06-14",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Фридланд",
+   "coord": {
+    "lat": 54.443,
+    "lng": 21.013
+   },
+   "modernName": "Правдинск"
+  },
+  "kind": "battle",
+  "title": "Сражение при Фридланде",
+  "text": "2 (14) июня 1807 года, Восточная Пруссия. Под Фридландом Наполеон разбивает армию Беннигсена. Война четвёртой коалиции проиграна.",
+  "provenance": {
+   "sourceId": "bogdanovich-alexander-t2",
+   "citationDetail": "«Сражение при Фридланде»: «на рассвете 2 (14) июня»",
+   "certainty": "S"
+  },
+  "personIds": [
+   "napoleon",
+   "bennigsen",
+   "bagration"
+  ]
+ },
+ {
+  "id": "frame-tilsit-2",
+  "date": {
+   "start": "1807-06-25",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Тильзит",
+   "coord": {
+    "lat": 55.081,
+    "lng": 21.888
+   },
+   "modernName": "Советск"
+  },
+  "kind": "diplomacy",
+  "title": "Свидание на Немане",
+  "text": "После перемирия два императора встречаются на Немане у Тильзита. Через пять лет эта река станет рубежом вторжения.",
+  "provenance": {
+   "sourceId": "bogdanovich-alexander-t2",
+   "citationDetail": "«Тильзитский мир»: свидание императора Александра с Наполеоном на Немане; прим.: конвенция о перемирии 13 (25) июня",
+   "certainty": "S"
+  },
+  "personIds": [
+   "napoleon",
+   "alexander-i"
+  ]
+ },
+ {
+  "id": "frame-tilsit-3",
+  "date": {
+   "start": "1807-07-07",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Тильзит",
+   "coord": {
+    "lat": 55.081,
+    "lng": 21.888
+   },
+   "modernName": "Советск"
+  },
+  "kind": "diplomacy",
+  "title": "Тильзитский мир",
+  "text": "25 июня (7 июля) 1807 года подписан Тильзитский мир. Из польских земель Пруссии создано герцогство Варшавское; Россия входит в континентальную систему.",
+  "provenance": {
+   "sourceId": "bogdanovich-alexander-t2",
+   "citationDetail": "с. 300: трактат, «подписанный 25-го (7-го) и ратификованный 27-го июня (9-го июля)»; герцогство Варшавское; континентальная система",
+   "certainty": "S"
+  },
+  "personIds": [
+   "napoleon",
+   "alexander-i"
+  ]
+ },
+ {
+  "id": "frame-finland-1",
+  "date": {
+   "start": "1808-10-12",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Эрфурт",
+   "coord": {
+    "lat": 50.978,
+    "lng": 11.029
+   }
+  },
+  "kind": "diplomacy",
+  "title": "Свидание в Эрфурте",
+  "text": "Эрфурт, осень 1808 года. Александр I и Наполеон встречаются снова: 30 сентября (12 октября) союз скреплён конвенцией.",
+  "provenance": {
+   "sourceId": "bogdanovich-alexander-t2",
+   "citationDetail": "«Свидание в Эрфурте (1808 г.)»: конвенция «30-го сентября (12-го октября)»",
+   "certainty": "S"
+  },
+  "personIds": [
+   "napoleon",
+   "alexander-i"
+  ]
+ },
+ {
+  "id": "frame-finland-2",
+  "date": {
+   "start": "1809-03-10",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Аландские острова",
+   "coord": {
+    "lat": 60.26,
+    "lng": 20.78
+   }
+  },
+  "kind": "movement",
+  "title": "Ледовый поход",
+  "text": "Зима 1809 года. 26 февраля (10 марта) корпус Багратиона выходит из окрестностей Або на лёд Ботнического залива — к Аландам, к шведскому берегу.",
+  "provenance": {
+   "sourceId": "bogdanovich-alexander-t2",
+   "citationDetail": "«Фридрихсгамский мир (1809 г.)»: «26-го февраля (10-го марта) корпус князя Багратиона выступил из окрестностей Або… по ледяной пустыне»; переход через Кваркен",
+   "certainty": "S"
+  },
+  "personIds": [
+   "bagration",
+   "barclay"
+  ]
+ },
+ {
+  "id": "frame-finland-3",
+  "date": {
+   "start": "1809-09-17",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Фридрихсгам",
+   "coord": {
+    "lat": 60.569,
+    "lng": 27.198
+   },
+   "modernName": "Хамина"
+  },
+  "kind": "diplomacy",
+  "title": "Фридрихсгамский мир",
+  "text": "Фридрихсгамский мир 1809 года завершает войну. Финляндия, объявленная российской ещё манифестом 1808 года, остаётся за Россией.",
+  "provenance": {
+   "sourceId": "bogdanovich-alexander-t2",
+   "citationDetail": "«Фридрихсгамский мир (1809 г.)»",
+   "certainty": "S"
+  },
+  "personIds": [
+   "alexander-i"
+  ]
+ },
+ {
+  "id": "frame-eve-1",
+  "date": {
+   "start": "1810-12-31",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Петербург",
+   "coord": {
+    "lat": 59.94,
+    "lng": 30.31
+   },
+   "modernName": "Санкт-Петербург"
+  },
+  "kind": "decision",
+  "title": "Тариф 1810 года",
+  "text": "1810 год. Континентальная система тяготит Россию. Её новый тариф вызывает неудовольствие Наполеона; он начинает готовиться к войне.",
+  "provenance": {
+   "sourceId": "bogdanovich-alexander-t3",
+   "citationDetail": "с. 102–108: «Континентальная система и переговоры о ней. Неудовольствие Наполеона по поводу тарифа 1810 года. Приготовления его к войне»",
+   "certainty": "S"
+  },
+  "personIds": [
+   "alexander-i",
+   "napoleon"
+  ]
+ },
+ {
+  "id": "frame-eve-2",
+  "date": {
+   "start": "1812-04-05",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Петербург",
+   "coord": {
+    "lat": 59.94,
+    "lng": 30.31
+   },
+   "modernName": "Санкт-Петербург"
+  },
+  "kind": "diplomacy",
+  "title": "Союз со Швецией",
+  "text": "24 марта (5 апреля) 1812 года подписан союзный трактат России со Швецией — за три месяца до вторжения.",
+  "provenance": {
+   "sourceId": "bogdanovich-alexander-t3",
+   "citationDetail": "с. 155–161: «Союз России с Швецией»; прим. 11: союзный трактат 24-го марта (5-го апреля) за подписью графа Румянцева и графа Левенгельма",
+   "certainty": "S"
+  },
+  "personIds": [
+   "alexander-i"
+  ]
+ },
+ {
+  "id": "frame-eve-3",
+  "date": {
+   "start": "1812-05-28",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Бухарест",
+   "coord": {
+    "lat": 44.4268,
+    "lng": 26.1025
+   }
+  },
+  "kind": "diplomacy",
+  "title": "Бухарестский мир",
+  "text": "16 (28) мая 1812 года в Бухаресте подписан мир с Турцией: Россия получает Бессарабию. До вторжения Наполеона — 27 дней.",
+  "provenance": {
+   "sourceId": "bogdanovich-alexander-t3",
+   "citationDetail": "с. 161–164: «по условиям трактата, подписанного 16-го (28-го) мая, в Бухаресте, Россия получила Бессарабию»",
+   "certainty": "S"
+  },
+  "personIds": [
+   "kutuzov",
+   "chichagov"
+  ]
+ },
+ {
+  "id": "frame-campaign-1813-1",
+  "date": {
+   "start": "1813-01-13",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Мереч",
+   "coord": {
+    "lat": 54.163,
+    "lng": 24.185
+   },
+   "modernName": "Меркине"
+  },
+  "kind": "movement",
+  "title": "Переход через Неман",
+  "text": "1 (13) января 1813 года русская армия с главной квартирой переходит Неман у Мереча. Теперь река — начало похода на запад.",
+  "provenance": {
+   "sourceId": "bogdanovich-alexander-t4",
+   "citationDetail": "с. 5: «войска Тормасова, перейдя через Неман у Мереча, 1 (13) января, прибыли вместе с главною квартирою…»",
+   "certainty": "S"
+  },
+  "personIds": [
+   "kutuzov",
+   "alexander-i",
+   "tormasov"
+  ]
+ },
+ {
+  "id": "frame-campaign-1813-2",
+  "date": {
+   "start": "1813-02-28",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Калиш",
+   "coord": {
+    "lat": 51.762,
+    "lng": 18.091
+   }
+  },
+  "kind": "diplomacy",
+  "title": "Калишский союз",
+  "text": "16 (28) февраля 1813 года в Калише Россия и Пруссия заключают союзный трактат против Наполеона.",
+  "provenance": {
+   "sourceId": "bogdanovich-alexander-t4",
+   "citationDetail": "с. 10–14; прим. 5: «союзный трактат, заключённый в Бреславле и Калише, 15 (27) и 16 (28) февраля 1813 года»",
+   "certainty": "S"
+  },
+  "personIds": [
+   "kutuzov",
+   "alexander-i"
+  ]
+ },
+ {
+  "id": "frame-campaign-1813-3",
+  "date": {
+   "start": "1813-05-21",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Бауцен",
+   "coord": {
+    "lat": 51.181,
+    "lng": 14.424
+   }
+  },
+  "kind": "battle",
+  "title": "Люцен и Бауцен",
+  "text": "Весной 1813 года Наполеон с новой армией наступает: 20 апреля (2 мая) — сражение при Люцене, 8 (20) мая союзники стоят на позиции у Бауцена.",
+  "provenance": {
+   "sourceId": "bogdanovich-alexander-t4",
+   "citationDetail": "«Сражения при Люцене и Бауцене», с. 45, 61–75",
+   "certainty": "S"
+  },
+  "personIds": [
+   "napoleon",
+   "wittgenstein",
+   "miloradovich"
+  ]
+ },
+ {
+  "id": "frame-leipzig-1",
+  "date": {
+   "start": "1813-08-29",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Кульм",
+   "coord": {
+    "lat": 50.699,
+    "lng": 13.939
+   },
+   "modernName": "Хлумец"
+  },
+  "kind": "battle",
+  "title": "Сражение при Кульме",
+  "text": "17 (29) августа 1813 года у Кульма гвардия графа Остермана-Толстого с восьмого часа утра держит позицию против корпуса Вандама.",
+  "provenance": {
+   "sourceId": "bogdanovich-alexander-t4",
+   "citationDetail": "с. 187–194: «Дело при Кульме, 17 (29) августа»; «в 8-м часу утра»",
+   "certainty": "S"
+  },
+  "personIds": [
+   "osterman",
+   "napoleon"
+  ]
+ },
+ {
+  "id": "frame-leipzig-2",
+  "date": {
+   "start": "1813-10-19",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Лейпциг",
+   "coord": {
+    "lat": 51.34,
+    "lng": 12.375
+   }
+  },
+  "kind": "battle",
+  "title": "Битва народов",
+  "text": "Октябрь 1813 года, Лейпциг — «Битва народов». Союзники атакуют 4 (16) октября; 7 (19) октября город взят.",
+  "provenance": {
+   "sourceId": "bogdanovich-alexander-t4",
+   "citationDetail": "с. 262–304: атака назначена на 4 (16) октября; «в „битве народов“ 1813 года»; взятие Лейпцига 7 (19) октября",
+   "certainty": "S"
+  },
+  "personIds": [
+   "napoleon",
+   "alexander-i",
+   "schwarzenberg",
+   "barclay",
+   "bennigsen"
+  ]
+ },
+ {
+  "id": "frame-paris-1",
+  "date": {
+   "start": "1814-03-31",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Париж",
+   "coord": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   }
+  },
+  "kind": "movement",
+  "title": "Вступление в Париж",
+  "text": "19 (31) марта 1814 года. В семь утра французские войска оставляют Париж; в девять русские у его предместий. Александр I вступает в город.",
+  "provenance": {
+   "sourceId": "bogdanovich-alexander-t4",
+   "citationDetail": "с. 501–502: условия сдачи — войска маршалов выступят из Парижа 19 (31) марта в семь часов утра",
+   "certainty": "S"
+  },
+  "personIds": [
+   "alexander-i",
+   "barclay",
+   "schwarzenberg"
+  ]
+ },
+ {
+  "id": "frame-paris-2",
+  "date": {
+   "start": "1814-04-06",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Фонтенбло",
+   "coord": {
+    "lat": 48.402,
+    "lng": 2.7
+   }
+  },
+  "kind": "decision",
+  "title": "Отречение Наполеона",
+  "text": "Через шесть дней в Фонтенбло Наполеон отрекается от престола. Его ждёт остров Эльба.",
+  "provenance": {
+   "sourceId": "fondation-napoleon-timeline",
+   "citationDetail": "раздел «1814 – The French campaign»: отречение в Фонтенбло, безусловное к 6 апреля; ссылка на Эльбу",
+   "certainty": "S"
+  },
+  "personIds": [
+   "napoleon"
+  ]
+ },
+ {
+  "id": "frame-vienna-1",
+  "date": {
+   "start": "1815-06-09",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Вена",
+   "coord": {
+    "lat": 48.2082,
+    "lng": 16.3738
+   }
+  },
+  "kind": "diplomacy",
+  "title": "Венский конгресс",
+  "text": "Вена. Державы-победительницы делят Европу заново: 28 мая (9 июня) 1815 года подписан главный акт конгресса. Через девять дней — Ватерлоо.",
+  "provenance": {
+   "sourceId": "bogdanovich-alexander-t5",
+   "citationDetail": "с. 42: «28 мая (9 июня), главный акт конгресса»",
+   "certainty": "S"
+  },
+  "personIds": [
+   "alexander-i",
+   "napoleon"
+  ]
+ },
+ {
+  "id": "frame-vienna-2",
+  "date": {
+   "start": "1815-09-26",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Париж",
+   "coord": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   }
+  },
+  "kind": "diplomacy",
+  "title": "Священный союз",
+  "text": "Перед отъездом из Парижа, 14 (26) сентября 1815 года, Александр I, император австрийский и король прусский заключают акт Священного союза.",
+  "provenance": {
+   "sourceId": "bogdanovich-alexander-t5",
+   "citationDetail": "с. 94: «При отбытии из Парижа, император Александр с императором австрийским и королём прусским заключили акт, известный под именем „Священного союза“»; с. 389: «акт 14 (26) сентября»",
+   "certainty": "S"
+  },
+  "personIds": [
+   "alexander-i"
+  ]
+ },
+ {
+  "id": "frame-smolensk-3",
+  "date": {
+   "start": "1812-08-28",
+   "precision": "day"
+  },
+  "place": {
+   "name": "Або",
+   "coord": {
+    "lat": 60.4518,
+    "lng": 22.2666
+   },
+   "modernName": "Турку"
+  },
+  "kind": "diplomacy",
+  "title": "Свидание в Або",
+  "text": "В эти же дни, 15–18 (27–30) августа, Александр I в Або встречается с наследным принцем Швеции. Союз подтверждён конвенцией 18 (30) августа.",
+  "provenance": {
+   "sourceId": "bogdanovich-alexander-t3",
+   "citationDetail": "с. 269–276: «Свидание государя с принцем в Або. Конвенция 18-го (30-го) августа»",
+   "certainty": "S"
+  },
+  "personIds": [
+   "alexander-i"
+  ]
+ }
+]
