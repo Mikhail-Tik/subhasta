@@ -1,11 +1,11 @@
 {
   "id": "berezina",
-  "order": 7,
+  "order": 12,
   "title": "Березина",
   "subtitle": "Переправа и изгнание неприятеля",
   "dateDisplay": "14–17 (26–29) ноября 1812 г.",
-  "timelineStart": 0.725,
-  "timelineEnd": 1.0,
+  "timelineStart": 0.661538,
+  "timelineEnd": 0.769231,
   "mood": "frost-blizzard",
   "sensorySummary": {
     "weather": "На шкале температур Минара 28 ноября — 20° мороза по Реомюру: −25 °C.",

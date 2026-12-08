@@ -1,11 +1,11 @@
 {
   "id": "smolensk",
-  "order": 2,
+  "order": 7,
   "title": "Смоленск",
   "subtitle": "Соединение армий и сражение за город",
   "dateDisplay": "4–6 (16–18) августа 1812 г.",
-  "timelineStart": 0.109,
-  "timelineEnd": 0.218,
+  "timelineStart": 0.387692,
+  "timelineEnd": 0.461538,
   "mood": "heat-smoke",
   "sensorySummary": {
     "weather": "",
@@ -29,7 +29,7 @@
   "vectors": [],
   "narrativeBeats": [
     {
-      "timeOffset": 0,
+      "timeOffset": 0.0,
       "caption": "Русские армии отходят порознь: 1-я — через Витебск, 2-я — через Бобруйск. У Смоленска они соединяются.",
       "what": "Отход к Смоленску",
       "where": {
@@ -60,7 +60,7 @@
       "pullQuoteNodeId": "shishkov-manifest-opolchenie"
     },
     {
-      "timeOffset": 0.5,
+      "timeOffset": 0.2917,
       "caption": "4–6 (16–18) августа — сражение за Смоленск. Город горит. Армия отходит по Московской дороге.",
       "what": "Смоленское сражение",
       "where": {
@@ -104,6 +104,42 @@
         }
       ],
       "pullQuoteNodeId": "volkonsky-diary-smolensk-news-11-aug"
+    },
+    {
+      "timeOffset": 0.5833,
+      "caption": "В эти же дни, 15–18 (27–30) августа, Александр I в Або встречается с наследным принцем Швеции. Союз подтверждён конвенцией 18 (30) августа.",
+      "what": "Свидание в Або",
+      "where": {
+        "name": "Або",
+        "coord": {
+          "lat": 60.4518,
+          "lng": 22.2666
+        },
+        "modernName": "Турку"
+      },
+      "date": {
+        "start": "1812-08-28",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 20,
+      "camera": {
+        "target": {
+          "lat": 60.2,
+          "lng": 23.5
+        },
+        "distance": 760,
+        "pitch": 58,
+        "bearing": 300,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t3",
+          "citationDetail": "с. 269–276: «Свидание государя с принцем в Або. Конвенция 18-го (30-го) августа»",
+          "certainty": "S"
+        }
+      ]
     }
   ],
   "fgosMarker": {

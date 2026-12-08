@@ -6,6 +6,16 @@ const TILE_DEG = 22.5;          // the close tiles of the atlas: 16 columns by 8
 
 export interface Theatre { west: number; east: number; south: number; north: number }
 
+/** Of the tiles `from`–`to` that a theatre's span `a`–`b` (degrees) touches, the run of at most two that covers most of it (the
+    first such run on a tie). tools/pack.mjs ships the same tiles beside the artifact's page. */
+export function closeTiles(from: number, to: number, a: number, b: number, span: (k: number) => [number, number]): [number, number] {
+  if (to - from <= 1) return [from, to];
+  const cover = (k: number): number => { const [x0, x1] = span(k); return Math.max(0, Math.min(x1, b) - Math.max(x0, a)); };
+  let best = from;
+  for (let i = from + 1; i < to; i++) if (cover(i) + cover(i + 1) > cover(best) + cover(best + 1) + 1e-9) best = i;
+  return [best, best + 1];
+}
+
 function load(url: string): Promise<THREE.Texture> {
   return new THREE.TextureLoader().loadAsync(url).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; });
 }
@@ -78,11 +88,13 @@ export class Earth {
     return target;
   }
 
-  /** The close tiles that cover the era's theatre, at most two by two, joined and baked in the same look. */
+  /** The close tiles that cover the era's theatre, at most two by two, joined and baked in the same look. A theatre wider than two
+      tiles (a cartridge whose frame runs from Paris to Moscow) gets the two columns and the two rows that cover most of it. */
   private async bakeTheatre(renderer: THREE.WebGLRenderer, base: string, ink: THREE.Texture, t: Theatre): Promise<{ target: THREE.WebGLRenderTarget; rect: THREE.Vector4 }> {
     const col = (lng: number): number => Math.min(15, Math.max(0, Math.floor((lng + 180) / TILE_DEG)));
     const row = (lat: number): number => Math.min(7, Math.max(0, Math.floor((90 - lat) / TILE_DEG)));
-    const c0 = col(t.west), c1 = Math.min(col(t.east), c0 + 1), r0 = row(t.north), r1 = Math.min(row(t.south), r0 + 1);
+    const [c0, c1] = closeTiles(col(t.west), col(t.east), t.west, t.east, (k) => [k * TILE_DEG - 180, (k + 1) * TILE_DEG - 180]);
+    const [r0, r1] = closeTiles(row(t.north), row(t.south), t.south, t.north, (k) => [90 - (k + 1) * TILE_DEG, 90 - k * TILE_DEG]);
     const cols = c1 - c0 + 1, rows = r1 - r0 + 1;
     const jobs: Promise<{ img: HTMLImageElement; x: number; y: number }>[] = [];
     for (let c = c0; c <= c1; c++) for (let r = r0; r <= r1; r++) jobs.push(loadImage(`${base}hd/${c}_${r}.jpg`).then((img) => ({ img, x: (c - c0) * 1024, y: (r - r0) * 1024 })));
