@@ -1356,3 +1356,19 @@ its first screen that the page is a film.
   16–24 draw calls. Open: a frame reached by a jump can differ in a few pixels from the played one where a battalion sits at
   the crowd's level-of-detail threshold (crowd.ts keeps the detail a unit had on the way in).
 
+## 45. v53: the live army — drill stages, walked formations, rounded figures, the fallen (6–7 December 2026)
+
+- `chrono/src/core/battle.ts` — `DRILL`, `legPlan`, `paceAlong`: a leg between two records is cut into stages; `unitsAt` gives the
+  stage, the metres walked and the gait. Arrival at a record's minute is unchanged.
+- `chrono/src/field3d/crowd.ts` — one float-texture row a unit (8 texels), one instance a man. The vertex shaders find each man's
+  place (`slot`, an officer's `oslot`), walk him from the old formation to the new, solve his legs (`ik2`, `foot`), carry the
+  musket or the sword, move the horse by its gait. Detail by distance to the unit's nearest man, within budgets (hero 450, near
+  1600, mid 6000, sprites 160 000, then blocks), chosen afresh every frame. `roomFor()` works round three.js caching an instanced
+  geometry's largest count.
+- `chrono/src/field3d/drill.ts` — the same places on the CPU (`slotOf`), for the fallen and for inspection. Keep it in step with `slot()`.
+- `chrono/src/field3d/losses.ts` — exposure by the minute → fall times per part, under the side's ceiling.
+- `chrono/src/field3d/army.ts` — plans, poses by stage, skirmishers, volleys and guns, `ARMY_NOTES`, `ledgerNotes()`, `inspect()`.
+- `chrono/src/field3d/geometry.ts` — `Builder` and the exported part builders (`manLegs`, `manTrunk`, `manArms`, `manHead`,
+  `headgear`, `musket`, `sword`, `officer`, `horseBody`, `rider`, `gun`); palette parts `P` (20 columns).
+- `chrono/src/field3d/view.ts` — hooks only: the card's notes, trails by the minute, quality budgets, `.cg-g-inspect` on pause.
+- `chrono/tools/measure.mjs` — the row «the ground: a second jumped to = played to».

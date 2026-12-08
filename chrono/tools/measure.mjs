@@ -4,9 +4,11 @@
      node tools/measure.mjs <url>      measures a page that is already being served
 
    Walks the film in 40 steps and reports the heaviest frame by draw calls and triangles, the room the titles take on the screen
-   at their largest, and the page's weight. The titles are measured twice: by what covers the globe (every visible line of text,
-   the doors into the film among them, and the whole strip of the timeline) — that figure has the budget — and by the boxes of
-   their blocks, for the record. The budgets are the constitution's (CLAUDE.md, sections 3 and 10): a failing budget
+   at their largest, and the page's weight; on the ground at 1:1, its draw calls from every view and whether a second of the
+   battle draws the same frame when the clock jumps to it as when it plays up to it (five seconds, hashes of the pixels). The
+   titles are measured twice: by what covers the globe (every visible line of text, the doors into the film among them, and the
+   whole strip of the timeline) — that figure has the budget — and by the boxes of their blocks, for the record. The budgets are
+   the constitution's (CLAUDE.md, sections 3 and 10): a failing budget
    exits with 1. The frame time is printed too, but it is only true on real hardware: here the browser draws in software.
    Without a browser the weight is still checked and the other rows say that they were not measured. */
 import { createServer } from 'node:http';
@@ -133,6 +135,43 @@ if (!browser) {
     }
     return { calls, triangles, views };
   });
+  /* determinism on the ground (CLAUDE.md, section 10): the frame at a second is the same whether the clock jumped to it or played
+     up to it — five seconds of the battle, each drawn twice from the same eye: once straight after a jump, once after the clock has
+     stepped through the two and a half minutes before it frame by frame (the minutes told to the view as the page's clock tells
+     them); the two frames are compared by a hash of their pixels */
+  let same = null;
+  if (ground && !ground.failed) {
+    const { createHash } = await import('node:crypto');
+    await page.setViewportSize({ width: 960, height: 540 });
+    const moments = [
+      { t: 7 * 3600 + 31 * 60 + 10, rig: { mode: 'orbit', tx: 1250, tz: 60, dist: 140, pitch: 9, bearing: 255 } },
+      { t: 9 * 3600 + 47 * 60 + 20, rig: { mode: 'orbit', tx: 760, tz: -1880, dist: 220, pitch: 10, bearing: 200 } },
+      { t: 10 * 3600 + 2 * 60 + 40, rig: { mode: 'walk', wx: 1300, wz: 30, wb: 258, wt: -1.5, eye: 1.7 } },
+      { t: 15 * 3600 + 59 * 60 + 42, rig: { mode: 'orbit', tx: 1000, tz: -1000, dist: 400, pitch: 12, bearing: 20 } },
+      { t: 17 * 3600 + 30 * 60 + 5, rig: { mode: 'orbit', tx: 900, tz: -300, dist: 3000, pitch: 30, bearing: 300 } },
+    ];
+    const shot = async () => createHash('sha1').update(await page.screenshot()).digest('hex');
+    const pose = (m, played) => page.evaluate(async ({ m, played }) => {
+      const g = window.__chrono.ground(), frame = () => new Promise((r) => requestAnimationFrame(() => r()));
+      g.setClean(true); g.setQuality('high'); g.setRate(0);
+      if (played) {
+        g.setMinutes(Math.floor((m.t - 150) / 60)); g.sec = m.t - 150;
+        for (let s = m.t - 150; s < m.t; s += 9.7) {
+          if (Math.floor(s / 60) !== Math.floor(g.sec / 60)) g.setMinutes(Math.floor(s / 60));
+          g.sec = s; await frame();
+        }
+      } else { g.setMinutes(Math.floor(m.t / 60) - 200); g.sec = m.t - 12000; await frame(); }
+      g.setMinutes(Math.floor(m.t / 60)); g.sec = m.t;
+      Object.assign(g.rig, m.rig); g.steer(100);
+      for (let i = 0; i < 3; i++) await frame();
+    }, { m, played });
+    same = [];
+    for (const m of moments) {
+      await pose(m, false); const a = await shot();
+      await pose(m, true); const b = await shot();
+      same.push(a === b);
+    }
+  }
   await browser.close();
   server?.close();
   rows.push(
@@ -144,6 +183,7 @@ if (!browser) {
     ['page errors', errors.length, '0', errors.length === 0],
     ['frame, median (software rendering here)', `${result.medianMs.toFixed(1)} ms`, 'measure on the device', true],
   );
+  if (same) rows.push(['the ground: a second jumped to = played to', `${same.filter(Boolean).length} of ${same.length} frames alike`, 'all', same.every(Boolean)]);
   if (ground?.failed) rows.push(['draw calls, the ground at 1:1', 'did not open', `≤ ${BUDGET.calls}`, false]);
   else if (ground) rows.push(
     ['draw calls, the ground at 1:1', `${ground.calls} (${ground.views} views)`, `≤ ${BUDGET.calls}`, ground.calls <= BUDGET.calls],

@@ -159,15 +159,17 @@ function box(s: UnitSpec, form: Formation): [number, number, number, number] {
   switch (form) {
     case 'line': { const w = ((files - 1) / 2) * sf; return [-w, w, 0, (ranks - 1) * sr]; }
     case 'column': case 'march': {
-      const cf = form === 'column' ? Math.max(1, s.columnFiles) : 4, rows = Math.ceil(s.men / cf);
-      const w = ((cf - 1) / 2) * sf, d = ((rows - 1) / 2) * sr;
-      return [-w, w, -d, d];
+      /* the attack column from its head back, three paces between divisions; the column of route eight abreast, the ranks opened */
+      const cf = form === 'column' ? Math.max(1, s.columnFiles) : 8, rows = Math.ceil(s.men / cf);
+      const w = form === 'column' ? ((cf - 1) / 2) * sf : 3.5 * Math.max(sf, 0.7) + 0.3;
+      const d = form === 'column' ? rows * sr + Math.floor(rows / ranks) * 1.95 : rows * Math.max(sr * 2, 1.3);
+      return [-w, w, 0, d];
     }
     case 'square': {
       const per = Math.ceil(s.men / 4), deep = Math.max(ranks, 2), along = Math.ceil(per / deep), h = (along * sf) / 2 + deep * sr;
       return [-h, h, -h, h];
     }
-    case 'open': { const w = ((files - 1) / 2) * sf * 4 + 3; return [-w, w, -4, (ranks - 1) * 9 + 4]; }
+    case 'open': { const k = sf / 0.62, w = ((Math.ceil(s.men / 2) - 1) / 2) * 9 * k + 3 * k; return [-w, w, -3 * k, 9 * k]; }
     case 'crew': { const w = ((files - 1) / 2) * sf + 2; return [-w, w, -3, 10]; }
   }
 }
