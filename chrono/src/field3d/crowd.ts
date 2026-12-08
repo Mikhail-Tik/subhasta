@@ -674,7 +674,7 @@ void main() {
   vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
   /* sky light all round, the low sun on one side, a little light back from the ground on the shaded side; a soft dark at the
      feet, where the ground and the man's own body shade him */
-  vec3 col = base * (amb * 1.05 + uSunColour * sun * 0.95 * sunlit(vW.xz));
+  vec3 col = base * (amb * 1.05 + uSunColour * sun * 0.95 * sunlit(vW.xz) * sunShadow(vW + vN * 0.08));
   if (vPart > ${P.flash - 0.5} && vPart < ${P.flash + 0.5}) col = vec3(1.0, 0.78, 0.38) * 1.6;
   float d = length(vW - uEye);
   col = inAir(col, vW, d);

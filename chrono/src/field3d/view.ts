@@ -39,6 +39,7 @@ import { Blaze } from './blaze';
 import { Grass, Trees } from './trees';
 import { City, type CityCard } from './city';
 import { buildLandmarks, landmarkNote } from './landmarks';
+import { CASTS, contactTexture, SunShadow } from './sunshadow';
 import { readPlan, type CityView, type PlanLayer } from './plan1812';
 import { evidenceRu, Persons } from './persons';
 import { buildRoads, buildWorks, roadMaterial, type Village, worksMaterial, type Work } from './works';
@@ -162,6 +163,8 @@ export class FieldView {
   /** what the works drew (walls, towers, houses): a town's film finds its streets and walls' walks in it */
   private worksGeo: THREE.BufferGeometry | null = null;
   private heroGeo: THREE.BufferGeometry | null = null;
+  /** the sun's shadow map of buildings and trees (field3d/sunshadow.ts): the top tier only */
+  private sunShadow: SunShadow | null = null;
   /** «Тактика сверху» (field3d/tactics.ts): while it is on, the camera stands straight over the field, north up */
   private tactics: GroundTactics | null = null;
   private rigBefore: typeof this.rig | null = null;
@@ -367,6 +370,7 @@ export class FieldView {
       /* the marked water: a river of the time is drawn as water; a modern reservoir (the manifest says «водохранилище») stays hatched */
       uRiver: { value: this.o.ground.method.some((t) => /водохранил/i.test(t)) ? 0 : 1 },
       uSkyTop: this.sky.u.uTop!, uSkyHor: this.sky.u.uHor!, uSkyAnti: this.sky.u.uAnti!, uWaterTime: u.uTime!,
+      uContact: { value: u.uPool!.value }, uContactRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uContactK: { value: 0 },
     };
     this.terrainMat = new THREE.ShaderMaterial({ uniforms: terrainUniforms, vertexShader: TERRAIN_VS, fragmentShader: TERRAIN_FS });
     const sideMat = new THREE.ShaderMaterial({ uniforms: { ...terrainUniforms, uSide: { value: 1 } }, vertexShader: TERRAIN_VS, fragmentShader: TERRAIN_FS, side: THREE.DoubleSide });
@@ -382,6 +386,7 @@ export class FieldView {
     this.trees = new Trees(g, cover, lightShared, 1100);
     this.grass = new Grass(lightShared, cover.tex, g.grid);
     this.scene.add(this.trees.mesh, this.grass.mesh);
+    this.trees.mesh.layers.enable(CASTS);
     this.persons = new Persons({ battle: this.o.battle, ix: this.o.ix, heightAt: (x, z) => g.heightAt(x, z), toLocal: (la, ln) => g.toLocal(la, ln), facing: (x, z, side) => this.facing(x, z, side), shared: lightShared });
     this.scene.add(this.persons.group);
     this.owned.push(this.persons);
@@ -404,11 +409,14 @@ export class FieldView {
       /* a fortress wall and its towers, where the plan's file lays them on this ground (Smolensk, the Kremlin) */
       const wg = buildWorks(g, works, villages, this.plan?.masonry ?? null), wm = worksMaterial(lightShared);
       this.worksGeo = wg;
-      this.scene.add(new THREE.Mesh(wg, wm));
+      const worksMesh = new THREE.Mesh(wg, wm);
+      worksMesh.layers.enable(CASTS);
+      this.scene.add(worksMesh);
       /* the town's heroes in high detail (field3d/landmarks.ts): one more mesh in the works' material */
       const heroes = this.plan?.masonry ? buildLandmarks(g, this.plan.masonry) : null;
       if (heroes) {
         const hm = new THREE.Mesh(heroes.geometry, wm);
+        hm.layers.enable(CASTS);
         this.scene.add(hm);
         this.heroGeo = heroes.geometry;
         this.owned.push(heroes.geometry);
@@ -422,6 +430,9 @@ export class FieldView {
         const city = new City(g, this.plan.city, this.plan.masonry, wm, lightShared);
         this.city = city;
         this.scene.add(city.group);
+        /* the houses cast (the river does not) */
+        const houses = city.group.children[0];
+        if (houses) houses.layers.enable(CASTS);
         /* no grass through the cobbles: the town's ground is its paving and its trodden yards */
         this.grass?.setShare(0);
         this.owned.push(city);
@@ -446,6 +457,23 @@ export class FieldView {
       }
     }
     this.owned.push(this.trees, this.grass, this.post);
+    {
+      /* the contact shadow round what stands on the land: the works, the landmarks and the town's houses, blurred once */
+      const parts: ArrayLike<number>[] = [];
+      for (const geo of [this.worksGeo, this.heroGeo, (this.city?.group.children[0] as THREE.Mesh | undefined)?.geometry ?? null]) {
+        if (!geo) continue;
+        const ix = geo.getIndex(), p = geo.getAttribute('position').array;
+        if (!ix) { parts.push(p); continue; }
+        const flat = new Float32Array(ix.count * 3);
+        for (let k = 0; k < ix.count; k++) { const v = ix.array[k]! * 3; flat[k * 3] = p[v]!; flat[k * 3 + 1] = p[v + 1]!; flat[k * 3 + 2] = p[v + 2]!; }
+        parts.push(flat);
+      }
+      const n = parts.reduce((a, b) => a + b.length, 0), all = new Float32Array(n);
+      let o = 0;
+      for (const p of parts) { all.set(p as ArrayLike<number>, o); o += p.length; }
+      const ct = n ? contactTexture(builtFrom(all, null, g, 2)) : null, tu = this.terrainMat!.uniforms;
+      if (ct) { tu.uContact!.value = ct.tex; (tu.uContactRect!.value as THREE.Vector4).copy(ct.rect); tu.uContactK!.value = 0.32; this.owned.push(ct.tex); }
+    }
 
     /* the watercourses the land gathers water in; the roads and arrows of the units (rebuilt with the hour) */
     const lineMat = this.lineMaterial();
@@ -554,6 +582,7 @@ export class FieldView {
     removeEventListener('keydown', this.onKeyDown, true); removeEventListener('keyup', this.onKeyUp); removeEventListener('blur', this.onBlur);
     if (this.trailMesh) this.trailMesh.geometry.dispose();
     for (const d of this.owned) d.dispose();
+    this.sunShadow?.dispose();
     this.sky.dispose();
     this.layer.remove();
     /* the controls lent to the page's strips go with the view; its sheets the page takes away itself */
@@ -625,12 +654,34 @@ export class FieldView {
     this.shadow!.bake(r, this.sunNow);
     this.sky.mesh.position.copy(this.camera.position);
     this.post.cost(dt * 1000);
+    this.castShadows(r, above);
     this.printLight();
     this.post.render(r, this.scene, this.camera, this.sec);
     this.narrator?.update(this.sec / 60, this.rate);
     this.draw(w, h, above);
     this.tactics?.draw(this.camera, w, h, this.sec / 60);
   };
+
+  /** The sun's shadows of what stands on the land (the top tier): a square round where the eye looks, wider the higher it is. */
+  private castShadows(r: THREE.WebGLRenderer, above: number): void {
+    const sh = this.sunShadow, crowd = this.crowd, sun = this.sunNow;
+    if (!sh || !crowd || !this.ground) return;
+    const now = this.airNow, k = Math.min(1, Math.max(0, (sun.y + 0.005) / 0.04)) * (1 - 0.85 * (now?.rain ?? 0)) * (1 - 0.5 * (now?.smoke ?? 0)) * 0.92;
+    /* at a man's height the square lies ahead of him; from the air it lies round what the camera looks at */
+    const cp = this.camera.position, c = this.tmpV;
+    let R: number;
+    if (above < 25) {
+      R = Math.max(75, above * 0.9 + 60);
+      const d = this.camera.getWorldDirection(this.tmpW), L = Math.hypot(d.x, d.z) || 1;
+      c.set(cp.x + (d.x / L) * R * 0.6, 0, cp.z + (d.z / L) * R * 0.6);
+    } else {
+      R = Math.min(700, Math.max(120, cp.distanceTo(this.look) * 0.6));
+      c.set(this.look.x, 0, this.look.z);
+    }
+    c.y = this.ground.heightAt(c.x, c.z);
+    const tu = this.trees?.uniforms.uTreeR, keep = tu?.value as number;
+    sh.update(r, this.scene, sun, c, R, crowd.uniforms, k, () => { if (tu) tu.value = 1e7; }, () => { if (tu) tu.value = keep; });
+  }
 
   /** The print's light this frame: the exposure by the hour (the night lifted a little, so the eye reads it) and the rays of a
    *  low sun through what the air holds — the sun's place on the screen, a function of the camera and the hour alone. */
@@ -1358,6 +1409,9 @@ export class FieldView {
     for (const b of this.card.querySelectorAll('[data-q]')) b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.q === q));
     const touch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
     const tier = q === 'auto' ? (touch ? 'low' : 'high') : q;
+    /* the sun's shadows of buildings and trees: a depth pass on the top tier only */
+    if (tier === 'high' && !this.sunShadow) this.sunShadow = new SunShadow(2048);
+    if (tier !== 'high' && this.sunShadow) { this.sunShadow.dispose(); this.sunShadow = null; if (this.crowd) (this.crowd.uniforms.uSunShadowK!.value as THREE.Vector4).x = 0; }
     this.post.quality = q === 'auto' ? 'auto' : q;
     /* the heavy part of the print (the rays through the smoke) only on the top tier */
     this.post.raysOn = tier === 'high';
@@ -1403,8 +1457,12 @@ export class FieldView {
   }
   /** What stands on the ground for the town's film: the works and the landmarks together (the taller wins in a cell). */
   private builtAll(g: Ground, pos: ArrayLike<number>, idx: ArrayLike<number> | null): ReturnType<typeof builtFrom> {
-    const b = builtFrom(pos, idx, g), hp = this.heroGeo?.getAttribute('position');
-    if (hp) { const h = builtFrom(hp.array, null, g); for (let k = 0; k < b.h.length; k++) b.h[k] = Math.max(b.h[k]!, h.h[k]!); }
+    /* one box over the works and the landmarks: the two grids line up cell for cell */
+    const hp = this.heroGeo?.getAttribute('position');
+    let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
+    for (const a of hp ? [pos, hp.array] : [pos]) for (let k = 0; k + 2 < a.length; k += 3) { const x = a[k]!, z = a[k + 2]!; if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z; }
+    const box = { x0, z0, x1, z1 }, b = builtFrom(pos, idx, g, 3, box);
+    if (hp) { const h = builtFrom(hp.array, null, g, 3, box); for (let k = 0; k < b.h.length; k++) b.h[k] = Math.max(b.h[k]!, h.h[k]!); }
     return b;
   }
   /** The town's cutting list: its walls and towers from the plan, its streets from what the works drew, its fire's seats. */
@@ -1760,6 +1818,6 @@ const SMOKE = new THREE.Color(0.5, 0.47, 0.43);
 /** the air's uniforms of the figures' engine, shared by every material on the field */
 function airOfCrowd(u: Record<string, THREE.IUniform>): Record<string, THREE.IUniform> {
   const out: Record<string, THREE.IUniform> = {};
-  for (const k of ['uPool', 'uPoolGrid', 'uMist', 'uHaze', 'uMistColour', 'uHazeColour', 'uMistGlow', 'uSunAir', 'uCurveAir', 'uFarAir', 'uFire', 'uFireAir']) out[k] = u[k]!;
+  for (const k of ['uPool', 'uPoolGrid', 'uMist', 'uHaze', 'uMistColour', 'uHazeColour', 'uMistGlow', 'uSunAir', 'uCurveAir', 'uFarAir', 'uFire', 'uFireAir', 'uSunShadow', 'uSunShadowMat', 'uSunShadowK']) out[k] = u[k]!;
   return out;
 }

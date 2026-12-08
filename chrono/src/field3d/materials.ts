@@ -23,7 +23,20 @@ export const LAND_MATERIAL_GLSL = /* glsl */ `
 ${NOISE}
 uniform float uRiver;      // 1: the marked water is a river of the time (drawn as water); 0: a modern reservoir (hatched)
 uniform vec3 uSkyTop; uniform vec3 uSkyHor; uniform vec3 uSkyAnti; uniform float uWaterTime;
-vec3 landMaterial(vec3 base, vec2 p, float h, vec3 n, float woodK, float d) {
+uniform sampler2D uContact; uniform vec4 uContactRect; uniform float uContactK;
+/* the land's material is called where the land's own shade (\`lit\`) is already read: the call also takes the sun's shadow of what
+   stands on the land into that shade (field3d/sunshadow.ts), and the contact shadow round the buildings' feet into the paint */
+#define landMaterial(base, p, h, n, woodK, d) landMaterialLit(base, p, h, n, woodK, d, lit)
+vec3 landMaterialF(vec3 base, vec2 p, float h, vec3 n, float woodK, float d);
+vec3 landMaterialLit(vec3 base, vec2 p, float h, vec3 n, float woodK, float d, inout float lit) {
+  lit *= sunShadow(vec3(p.x, vW.y, p.y) + n * 0.3);
+  if (uContactK > 0.0) {
+    vec2 u = (p - uContactRect.xy) / uContactRect.zw;
+    if (u.x > 0.0 && u.y > 0.0 && u.x < 1.0 && u.y < 1.0) base *= 1.0 - uContactK * texture(uContact, u).r;
+  }
+  return landMaterialF(base, p, h, n, woodK, d);
+}
+vec3 landMaterialF(vec3 base, vec2 p, float h, vec3 n, float woodK, float d) {
   /* the moisture of the land: how high a point stands over the valley's floor */
   float wet = 1.0 - smoothstep(1.5, 16.0, h - airFloor(p));
   float open = 1.0 - woodK;
@@ -103,6 +116,7 @@ vec3 weathered(vec3 c, vec3 n, vec3 w, float kind, float d) {
   return c;
 }
 vec3 matt(vec3 c, vec3 n, vec3 w, float lit) {
+  lit *= sunShadow(w + n * 0.25);
   float up = w.y - groundUnder(w.xz);
   float sun = clamp((dot(n, uSun) + 0.18) / 1.18, 0.0, 1.0);
   /* the foot of a wall sees less sky: the ground's own shade, half a metre to two */

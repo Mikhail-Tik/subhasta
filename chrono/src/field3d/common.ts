@@ -152,6 +152,22 @@ uniform vec3 uMistColour; uniform vec3 uHazeColour; uniform vec3 uMistGlow; unif
 uniform vec3 uFarAir;      // the far air away from the sun: colder and lighter than uFog, the air on the sun's side
 uniform vec4 uFire;        // a town on fire: xy its glow's centre (x, z), z the glow's radius (m), w how strong (0: no fire)
 uniform vec3 uFireAir;     // the colour the fire gives the smoke and the haze over it
+uniform sampler2D uSunShadow; uniform mat4 uSunShadowMat;
+uniform vec4 uSunShadowK;  // x how dark a full shadow is (0: no map), y the depth bias, z a texel (uv), w unused
+/* the share of the sun's direct light that reaches a point past what casts (field3d/sunshadow.ts): 1 in the sun, 1 − x in a
+   building's or a tree's shadow; five taps, soft towards the edge of the mapped square */
+float sunShadow(vec3 p) {
+  if (uSunShadowK.x <= 0.0) return 1.0;
+  vec4 q = uSunShadowMat * vec4(p, 1.0);
+  vec3 s = q.xyz / q.w * 0.5 + 0.5;
+  if (s.x <= 0.0 || s.y <= 0.0 || s.x >= 1.0 || s.y >= 1.0 || s.z >= 1.0) return 1.0;
+  float z = s.z - uSunShadowK.y, t = uSunShadowK.z * 1.5, o = 0.0;
+  o += step(texture(uSunShadow, s.xy).r, z);
+  o += step(texture(uSunShadow, s.xy + vec2(t, 0.0)).r, z); o += step(texture(uSunShadow, s.xy - vec2(t, 0.0)).r, z);
+  o += step(texture(uSunShadow, s.xy + vec2(0.0, t)).r, z); o += step(texture(uSunShadow, s.xy - vec2(0.0, t)).r, z);
+  float edge = 1.0 - smoothstep(0.4, 0.49, max(abs(s.x - 0.5), abs(s.y - 0.5)));
+  return 1.0 - uSunShadowK.x * (o / 5.0) * edge;
+}
 float airFloor(vec2 xz) {
   vec2 s = vec2(textureSize(uPool, 0));
   return texture(uPool, ((xz - uPoolGrid.xy) / uPoolGrid.zw + 0.5) / s).r;
@@ -210,5 +226,6 @@ export function airUniforms(): Record<string, THREE.IUniform> {
     uMistColour: { value: new THREE.Color(0.8, 0.82, 0.84) }, uHazeColour: { value: new THREE.Color(0.6, 0.58, 0.55) },
     uMistGlow: { value: new THREE.Color(0, 0, 0) }, uSunAir: { value: new THREE.Vector3(0, 1, 0) }, uCurveAir: { value: 0 },
     uFarAir: { value: new THREE.Color(0.74, 0.8, 0.87) }, uFire: { value: new THREE.Vector4(0, 0, 1000, 0) }, uFireAir: { value: new THREE.Color(1.0, 0.42, 0.14) },
+    uSunShadow: { value: none }, uSunShadowMat: { value: new THREE.Matrix4() }, uSunShadowK: { value: new THREE.Vector4(0, 0, 0, 0) },
   };
 }

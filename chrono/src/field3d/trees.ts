@@ -117,7 +117,7 @@ void main() {
   vec3 bark = k > 1.5 && k < 2.5 ? mix(vec3(0.86, 0.85, 0.80), vec3(0.12, 0.11, 0.10), step(0.72, n2(vec2(x * 40.0, y * 70.0 + s * 9.0))))
             : k > 0.5 && k < 1.5 ? mix(vec3(0.33, 0.24, 0.17), vec3(0.62, 0.38, 0.22), smoothstep(0.3, 0.55, y)) : vec3(0.27, 0.24, 0.21);
   vec3 base = crown > 0.5 ? leaf : bark;
-  float lit = sunlit(vW.xz);
+  float lit = sunlit(vW.xz) * sunShadow(vW + uSun * 2.5);
   float sun = max(dot(n, uSun), 0.0);
   /* the low sun through the crown's edge, when the eye looks towards it */
   float through = pow(max(dot(-vTo, uSun), 0.0), 4.0) * (1.0 - clump) * crown * 0.8;
@@ -261,7 +261,7 @@ uniform vec4 uHRect;
 ${LIGHT_GLSL}
 varying vec3 vW; varying vec3 vC; varying float vT;
 void main() {
-  float lit = sunlit(vW.xz);
+  float lit = sunlit(vW.xz) * sunShadow(vW + vec3(0.0, 0.2, 0.0));
   /* no two tufts one paint: a little of each blade's own hue and value */
   float hb = fract(sin(dot(floor(vW.xz * 2.7), vec2(41.3, 289.1))) * 43758.5453);
   vec3 c = vC * mix(vec3(0.92, 0.97, 0.88), vec3(1.07, 1.02, 0.9), hb) * (0.9 + 0.2 * fract(hb * 7.1));
