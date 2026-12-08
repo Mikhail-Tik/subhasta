@@ -27,6 +27,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   rhythm of the pauses (how often a question stops the film), the merge of PR #7 itself. Optional and absent:
   `audio/smolensk/narration.json` (the ground's film asks for it and goes on silent).
   Screens: `/home/claude/wt/ui-shots/out/final/` (not in git).
+- **v54 (8 Dec 2026, branch `chrono/cities`, draft PR into `chrono/assemble-v54`): Moscow of 1812 as a town; Smolensk's churches.**
+  - Tie: the 1830 plan (LOC 2018759395) laid on the measured water of the Moskva (scale by the sheet's bar, turn −7°): 84 % of the river's axis in water, ±50 m (nine points in ten), worst 86 m. `tools/terrain_dem.py` got `channel` (water by level) and `voice` (no narrator file → no request).
+  - Register `data/research/v54/moscow_city.json` → `tools/plan_moscow.py` → `moscow-plan1812.json`: 20 towers on the plan's signs (13 named by Bartenev's pages), cathedrals, Ivan the Great, Arsenal, Senate, palace, Pokrovsky cathedral, rows, two bridges; each with source and evidence label. Heights, tents, shapes — reconstruction (no numbers in checked sources). Houses — a scheme on a lattice; no source for the share of wooden houses; streets of the plan are not drawn yet.
+  - Engine (no schema change): `works.ts` buildings (cathedral, belltower, tentchurch, hall by polygon, rotunda, bridge, tented towers), `blaze.ts` — fire seats as a function of time (flame, smoke carried by the wind, glow at night), seats from the fire records; «four ends of the town» are spread evenly and said so in the note.
+  - Smolensk: four churches by the plan's cross signs (unnamed: no page names the cathedral) and the Dnieper bridge; towers stay at equal shares between the gates (no allowed source of coordinates: OpenStreetMap is not in the whitelist, the NGA gazetteer is unreachable).
+  - Film door to the Moscow ground is on: titles 14.3 %. Check passes: page 2309 KB, ground 20 draw calls.
 - **v53 (6–7 Dec 2026, branch `chrono/live-army`, draft PR into `chrono/ground-lesson-1812`): the live army on the ground at 1:1.**
   The owner: «реальная 1 к 1 анимация… с реальным перемещением солдат… вместо коробок и квадратов»; 7 Dec: «черновик карандашом →
   полотно маслом». Between two records a unit now goes through the drill's stages (`core/battle.ts`: wait, form, route, regroup,

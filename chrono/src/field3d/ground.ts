@@ -30,6 +30,8 @@ export interface GroundManifest {
   source: { title: string; author: string; kind: string; url: string; licence: string; sha256: string; notice: string; disclaimer: string; what: string };
   method: string[];
   sha256: Record<string, string>;
+  /** false: no narrator's recordings for this ground */
+  voice?: boolean;
   /** false: the film's titles offer no door onto this ground (a city, not a battle); it opens from its plan and by its link */
   door?: boolean;
 }
