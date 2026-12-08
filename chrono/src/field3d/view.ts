@@ -24,7 +24,7 @@ import { GroundLesson, type Seen } from './lesson';
 import { sight } from './sight';
 import { AIR_GLSL, airOf, dayOfYear, localSun, MATERIAL, skyDome } from './common';
 import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from './crowd';
-import { Army } from './army';
+import { ARMY_NOTES, Army } from './army';
 import { Director } from './director';
 import { Cover } from './cover';
 import { Ground, groundBytes, type GroundManifest, ShadowMap, type Stream, TERRAIN_FS, TERRAIN_VS } from './ground';
@@ -85,6 +85,8 @@ export class FieldView {
   private readonly marks = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   private readonly card = document.createElement('section');
   private readonly pickCard = document.createElement('aside');
+  /** on the paused field, a figure touched: its unit, dress, weapon (field3d/army.ts, inspect) */
+  private readonly inspectBox = document.createElement('aside');
   private readonly readout = document.createElement('p');
   private readonly scene = new THREE.Scene();
   private readonly camera = new THREE.PerspectiveCamera(45, 1, 0.3, 70000);
@@ -166,6 +168,7 @@ export class FieldView {
     this.layer.append(this.marks);
     this.buildCard();
     this.pickCard.className = 'cg-g-pick'; this.pickCard.hidden = true;
+    this.inspectBox.className = 'cg-g-inspect'; this.inspectBox.hidden = true; this.layer.append(this.inspectBox);
     const credit = document.createElement('p');
     credit.className = 'cg-g-credit';
     credit.textContent = `Рельеф: ${o.ground.source.notice}`;
@@ -221,6 +224,7 @@ export class FieldView {
     });
     /* the armies of the records, and the smoke of their fire */
     this.army = new Army(this.o.battle, g, crowd, this.o.ix, 1, works);
+    for (const t of this.army.ledgerNotes()) { const p = document.createElement('p'); p.textContent = t; this.card.querySelector('.cg-g-how')?.append(p); }
     this.smoke = new Smoke(crowd.uniforms, 14000);
     this.scene.add(this.smoke.mesh);
     this.owned.push(this.smoke);
@@ -390,8 +394,9 @@ export class FieldView {
     (cu.uMistGlow!.value as THREE.Color).copy(air.sunColour).multiplyScalar(0.6 * Math.min(1, up * 10));
     (cu.uSunAir!.value as THREE.Vector3).copy(this.sunNow);
     this.drawAir();
-    this.units = unitsAt(b, this.sec / 60).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
-    /* the roads the units came by (dashed) and where they are going (an arrow), laid on the ground */
+    /* the roads the units came by (dashed) and where they are going (an arrow), laid on the ground — as of the minute, so the
+       lines are the same whether the clock jumped to it or played into it */
+    this.units = unitsAt(b, Math.floor(this.sec / 60)).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
     const lines: Line[] = [];
     for (const x of this.units) {
       const col = new THREE.Color(this.colourOf(x.u.side));
@@ -1061,8 +1066,8 @@ export class FieldView {
       'Укрепления: батарея Раевского — люнет по размерам французского плана 1812 г. в разборе А. А. Парамоновой и А. Л. Александровского (2023, с. 132): фасы по 72 м, фланки по 19 м, горжа закрыта двойным бревенчатым палисадом, 18 орудий; угол на исходящем — реконструкция. Флеши и Шевардинский редут — пока схема в справочной точке (±1 км).',
       'Покров 1812 года в рамке плана Неелова (1839) — леса, дороги и сёла с плана (привязка ±68 м); вне рамки и под ней — реконструкция. План Лабома (1814) — полевой набросок 5–6 сентября; к рельефу пока не привязан. Правила реконструкции: лес — где радарная съёмка видит полог сегодня (участки от гектара), но не у укреплений и не в деревнях; луга — на днищах долин, куда стекает утренний туман, и вдоль ручьёв; кусты — на крутых склонах оврагов; у деревень — дворы и огороды; остальное — пашня трёх полей полосами: рожь сжата (жнивьё), озимое поле вспахано и засеяно, овёс убирают (конец августа по старому стилю). Деревья в лесу — ель, берёза, сосна, осина, дуб в долях смешанного леса; трава и жнивьё у ног. Всё это — допущение, не съёмка 1812 года.',
       'Синие линии — водотоки, найденные по стоку воды с рельефа, а не ручьи с карты 1812 года. Заштриховано — Можайское водохранилище (1960); долина под ним неизвестна.',
-      'Знаки частей стоят там, куда их ставят записи плана, между записями — по прямой. Шаг между записями — уставной, а не средний (реконструкция): в атаку часть выходит так, чтобы прийти ко времени записи, идёт обыкновенным шагом и последние 120 м бежит (конница — 200 м галопом); любое другое движение — сразу, шагом.',
-      'Войска на земле: каждая часть записей — батальоны по две линии (конница — эскадроны, казаки — сотни врассыпную) и батареи впереди. Численность — по записи части в пакете на день сражения, с источником; где её нет, — условная схема по уровню (корпус — 16 батальонов по 500, дивизия — 8), и карточка части это говорит. Строй и огонь — реконструкция по уставу: в атаку — колоннами, в обороне первая линия развёрнута; первая линия стоящей части даёт залп каждые 24 с, пока противник ближе километра; батареи — выстрел каждые 40 с, орудие за орудием (0–3 с между соседями); у каждого залпа и выстрела свой дым. Ядро летит по дуге, касается земли и рикошетит: там, где оно бьёт, взлетают комья и пыль; ближе 350 м орудие бьёт картечью веером. Темп «один-два выстрела в минуту» и полезная дальность «около 1000 м» — по карточке Музея армии (Париж), с. 2; скорость ядра у дула (400 м/с), сопротивление воздуха и потеря скорости на рикошете — реконструкция: таблиц стрельбы эпохи в пакете пока нет. Конница в атаку идёт шагом, с 600 м — рысью, с 250 м — галопом, последние 60 м — карьером; порядок аллюров — по строю эпохи, скорости — реконструкция. Кнопка «×¼» замедляет время боя: полёт ядра виден целиком. Форма — образец того же рода войск той же стороны из альбома пакета; где образца нет, сукно не раскрашено (штриховка).',
+      ...ARMY_NOTES,
+      'Войска на земле: каждая часть записей — батальоны по две линии (конница — эскадроны, казаки — сотни врассыпную) и батареи впереди. Численность — по записи части в пакете на день сражения, с источником; где её нет, — условная схема по уровню (корпус — 16 батальонов по 500, дивизия — 8), и карточка части это говорит. У каждого залпа и выстрела свой дым; орудия батареи стреляют одно за другим (0–3 с между соседями). Ядро летит по дуге, касается земли и рикошетит: там, где оно бьёт, взлетают комья и пыль; ближе 350 м орудие бьёт картечью веером. Темп «один-два выстрела в минуту» и полезная дальность «около 1000 м» — по карточке Музея армии (Париж), с. 2; скорость ядра у дула (400 м/с), сопротивление воздуха и потеря скорости на рикошете — реконструкция: таблиц стрельбы эпохи в пакете пока нет. Кнопка «×¼» замедляет время боя: полёт ядра виден целиком. Форма — образец того же рода войск той же стороны из альбома пакета; где образца нет, сукно не раскрашено (штриховка); масть коней в источниках не названа — кони гнедые разных оттенков.',
       'Мерка — 500 человек в три шеренги, фронт ≈ 103 м: чтобы видеть размеры поля. Это не часть из источника; цвета сукна не раскрашены (штриховка).',
       'Солнце — расчёт на этот час по местному солнечному времени. Туман, мгла, дым и дождь — по записям пакета: у каждого метка достоверности и источники со страницей (блок «Воздух этого часа»). Как густо и как долго — чтение слов источника, не измерение; ветра записи не дают — штиль.',
       `${m.source.notice}. ${m.source.disclaimer}.`,
@@ -1112,8 +1117,9 @@ export class FieldView {
     const tier = q === 'auto' ? (touch ? 'low' : 'high') : q;
     this.post.quality = q === 'auto' ? 'auto' : q;
     if (q === 'auto') this.post.scale = touch ? 0.7 : 1;
-    const t = { high: { near: 2500, mid: 8000, far: 160000, trees: 1100, grass: 1 }, mid: { near: 1200, mid: 4000, far: 80000, trees: 800, grass: 0.5 },
-      low: { near: 400, mid: 1500, far: 30000, trees: 500, grass: 0 } }[tier];
+    /* the figures in full (about 1300 triangles a man) and simplified (about 300): field3d/crowd.ts */
+    const t = { high: { near: 1600, mid: 6000, far: 160000, trees: 1100, grass: 1 }, mid: { near: 700, mid: 2500, far: 80000, trees: 800, grass: 0.5 },
+      low: { near: 200, mid: 900, far: 30000, trees: 500, grass: 0 } }[tier];
     if (this.crowd) Object.assign(this.crowd.budget, { near: t.near, mid: t.mid, far: t.far });
     this.trees?.setRadius(t.trees);
     if (this.terrainMat) this.terrainMat.uniforms.uTreeR!.value = t.trees;
@@ -1169,6 +1175,7 @@ export class FieldView {
   /** The speed of the battle's clock: 0 holds it. */
   private setRate(r: number): void {
     this.rate = r;
+    if (r > 0) this.inspectBox.hidden = true;
     if (r > 0) this.lastRate = r;
     for (const o2 of this.card.querySelectorAll('[data-r]')) o2.setAttribute('aria-pressed', String(Number((o2 as HTMLElement).dataset.r) === r));
   }
@@ -1257,7 +1264,7 @@ export class FieldView {
         const hit = this.hit(e);
         if (hit) { this.bat.x = hit.x; this.bat.z = hit.z; this.bat.yaw = this.facing(hit.x, hit.z); if (this.bat.march >= 0) this.bat.march = this.drill; }
         this.bat.placing = false; this.layer.classList.remove('cg-g-placing');
-      }
+      } else if (d && d.moved < 6 && this.rate === 0) this.inspect(e);
     };
     L.addEventListener('pointerup', end); L.addEventListener('pointercancel', end);
     L.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -1296,6 +1303,21 @@ export class FieldView {
     if (!g) return;
     const [w0, n0, e0, s0] = g.bounds;
     this.rig.tx = Math.min(e0, Math.max(w0, this.rig.tx)); this.rig.tz = Math.min(s0, Math.max(n0, this.rig.tz));
+  }
+  /* the figure under the pointer on the paused field: a card with what the package says of it (or nothing, and the card goes) */
+  private inspect(e: MouseEvent): void {
+    const r = this.layer.getBoundingClientRect(), ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), this.camera);
+    const card = this.army?.inspect(ray.ray.origin, ray.ray.direction, this.sec) ?? null, box = this.inspectBox;
+    box.hidden = !card;
+    box.replaceChildren();
+    if (!card) return;
+    const h = document.createElement('h4'), x = document.createElement('button');
+    h.textContent = card.title; x.type = 'button'; x.className = 'cg-g-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Закрыть');
+    x.addEventListener('click', () => { box.hidden = true; });
+    const dl = document.createElement('dl');
+    for (const l of card.lines) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.label; dd.textContent = l.text; dl.append(dt, dd); }
+    box.append(x, h, dl);
   }
   private hit(e: MouseEvent): THREE.Vector3 | null {
     const g = this.ground;
