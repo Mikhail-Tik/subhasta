@@ -120,6 +120,9 @@ out = {
         'walls': [{'id': 'smolensk-wall', 'name': 'Крепостная стена 1595–1602 гг.', 'line': [ll(q) for q in wall_px], 'height': 12.0, 'thickness': 5.0,
                    'measures': [{'value': x['value'], 'source': x['sources'][0]} for x in W['height'] + W['thickness']]}],
         'towers': towers,
+        # churches by the plan's cross signs and the bridge (the register's `buildings`): places from the sheet, shapes a reconstruction
+        'buildings': [{**{k: b[k] for k in ('kind', 'name', 'w', 'l', 'h', 'evidence', 'placed') if k in b}, 'at': ll(b['px']), 'yaw': b.get('yaw', 0),
+                       **({'to': ll(b['to_px'])} if 'to_px' in b else {})} for b in reg.get('buildings', [])],
     },
 }
 path = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'smolensk-plan1812.json')
