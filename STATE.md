@@ -12,7 +12,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 - **«Связи», the era template, questions between the scenes (7 Dec 2026, branch `chrono/links`, draft PR #10 into
   `chrono/ground-lesson-1812` — merge is the owner's).** After the owner's «увидеть взаимосвязанность всех мест, людей, идей и
   событий». `chrono/src/core/links.ts`: `linksOf(era, {kind, id})` — the graph read from the cartridge's own records (1 212 ties of
-  29 relations among 536 things of 1812: 789 without the «source ↔ what cites it» ties), each with its basis: the record's path,
+  29 relations among some 540 things of 1812: 789 without the «source ↔ what cites it» ties), each with its basis: the record's path,
   how it was read (id · name · place · date) and its provenance; nothing added to the cartridge, no schema change. `ui/links.ts`
   (`cg-links`, `mountLinks`): the panel — the day's line, the eight most telling ties, the rest under «ещё», a touch goes there;
   `globe/arcs.ts`: at most eight hair lines. `core/pauses.ts` + `ui/pause.ts`: 17 questions of four kinds generated from stops,
