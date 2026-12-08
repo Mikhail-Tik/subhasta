@@ -8,6 +8,8 @@
    With the lesson on, two teams at one screen answer in turn (the same two teams as the lesson on the ground): no network. */
 import './styles/links.css';
 import type { EraIndex } from '../core/era';
+import { type See, eyesPausesOf, fieldPausesOf } from '../core/fieldpauses';
+import type { BattleHq } from '../types/chronoglobe';
 import type { Frame } from '../core/frame';
 import type { EntityRef } from '../core/links';
 import type { LatLng } from '../core/math';
@@ -37,6 +39,9 @@ export interface PausePanel {
   /** Each turn of the page's loop: the frame and whether the film is playing. */
   update(frame: Frame, playing: boolean): void;
   show(p: Pause): void;
+  /** A question about what is on the screen now: on a battle — «найди на поле» and, where the relief is measured, «чьими глазами»;
+      on the globe — the film's question nearest behind its moment. */
+  next(here: { t: number; battleId?: string | null; see?: See | null; eyeAbove?: (h: BattleHq) => number }): Pause | null;
   hide(resume?: boolean): void;
 }
 
@@ -62,6 +67,7 @@ export function mountPauses(host: HTMLElement, ix: EraIndex, act: PauseActions):
   let open: Pause | null = null, lastT = Number.NaN, wasPlaying = false, resumeTo = false;
   let timer = 0, answered = false, startedAt = 0, shownT = Number.NaN;
   let solo: Score = newScore(1), teams: Score = newScore(2);
+  const asked = new Set<string>();
 
   const stop = (): void => { if (timer) { clearTimeout(timer); timer = 0; } };
   function hide(resume = false): void {
@@ -127,11 +133,12 @@ export function mountPauses(host: HTMLElement, ix: EraIndex, act: PauseActions):
       }
       root.append(box);
     } else if (q.type === 'geo-sniper') {
-      root.append(el('p', 'cg-pause-hint', 'Коснитесь глобуса в этом месте.'));
+      root.append(el('p', 'cg-pause-hint', p.field ? 'Коснитесь этого места на поле — на плане или на земле.' : 'Коснитесь глобуса в этом месте.'));
       act.pickOnGlobe((at) => {
         const j = judgeTouch(q, at), target = { lat: q.targetCoord.lat, lng: q.targetCoord.lng };
         act.pickOnGlobe(null); act.mark(at, target); act.glance(target.lat, target.lng);
-        reveal(p, j.right, j.right ? `Верно: ${men(j.km)} км от места` : `Мимо на ${men(j.km)} км. На самом деле`);
+        const far = j.km < 3 ? `${men(Math.round(j.km * 100) * 10)} м` : `${men(j.km)} км`;
+        reveal(p, j.right, j.right ? `Верно: ${far} от места` : `Мимо на ${far}. На самом деле`);
       });
     }
     root.hidden = false;
@@ -162,6 +169,16 @@ export function mountPauses(host: HTMLElement, ix: EraIndex, act: PauseActions):
       lastT = frame.t; wasPlaying = playing;
     },
     show(p: Pause): void { resumeTo = false; show(p); },
+    next(here): Pause | null {
+      const pool = here.battleId ? [...fieldPausesOf(ix, here.battleId), ...(here.see ? eyesPausesOf(ix, here.battleId, here.see, here.eyeAbove) : [])] : list.filter((x) => x.t <= here.t + 1e-6);
+      if (!pool.length) return null;
+      /* on a field the two kinds take turns; on the globe — the question nearest behind the film's moment; none twice until all are asked */
+      const order = here.battleId ? [...pool].sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || a.kind.localeCompare(b.kind)) : [...pool].reverse();
+      if (order.every((x) => asked.has(x.id))) for (const x of order) asked.delete(x.id);
+      const p = order.find((x) => !asked.has(x.id))!;
+      asked.add(p.id); resumeTo = false; show(p);
+      return p;
+    },
     hide,
   };
 }
