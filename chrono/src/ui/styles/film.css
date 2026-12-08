@@ -44,7 +44,7 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
 .cg-lab-river{translate:-50% -50%;font:500 italic max(1.15rem,13px)/1 var(--serif);letter-spacing:.06em;color:rgba(127,166,201,.86);text-shadow:0 0 .14rem rgba(7,9,13,.95),0 0 .34rem rgba(7,9,13,.9),0 0 .9rem rgba(7,9,13,.85)}
 
 /* the chapter's title */
-.cg-title{position:absolute;left:var(--side);top:var(--top);max-width:min(46rem,calc(100% - 2*var(--side)));pointer-events:none}
+.cg-title{position:absolute;left:var(--side);top:var(--top);max-width:min(46rem,calc(100% - 2*var(--side)));pointer-events:none;translate:0 calc((1 - var(--cg-in,1)) * .45rem)}
 .cg-kick{font:500 max(.72rem,9.5px)/1.4 var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:1rem}
 .cg-title .cg-kick::after{content:"";flex:0 0 5rem;height:1px;background:var(--hair)}
 .cg-h1{font:500 min(6.6rem,11.5vw)/.94 var(--serif);letter-spacing:-.01em;margin:1.2rem 0 1.1rem;color:var(--parchment)}
@@ -57,7 +57,7 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
 
 /* the line of story and the three answers */
 .cg-film{position:absolute;left:var(--side);right:var(--side);bottom:calc(var(--bottom) + 5.6rem);pointer-events:none}
-.cg-cap{max-width:38rem;margin:0 0 1.1rem;font:500 max(1.76rem,19px)/1.22 var(--serif);letter-spacing:.005em;text-wrap:balance}
+.cg-cap{max-width:38rem;margin:0 0 1.1rem;font:500 max(1.76rem,19px)/1.22 var(--serif);letter-spacing:.005em;text-wrap:balance;translate:0 calc((1 - var(--cg-in,1)) * .5rem)}
 .cg-air{max-width:46rem;margin:0 0 2rem;font:400 max(.9rem,12px)/1.5 var(--sans);color:rgba(242,236,225,.66)}
 .cg-air b{font:500 max(.64rem,9px)/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--lazurite);margin-right:.9rem}
 .cg-triad{display:flex;flex-wrap:wrap;gap:1.1rem 0;margin:0}
@@ -263,7 +263,7 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
   .cg-quote{top:calc(var(--top) + 3.2rem)}
   .cg-quote-text{font-size:16px}
 }
-@media (prefers-reduced-motion:reduce){.cg-gl,.cg-labels,.cg-load,.cg-hint,.cg-quote-text span,.cg-quote-by,.cg-tl,.cg-film,.cg-pin{transition:none}}
+@media (prefers-reduced-motion:reduce){.cg-title,.cg-cap{translate:none}.cg-gl,.cg-labels,.cg-load,.cg-hint,.cg-quote-text span,.cg-quote-by,.cg-tl,.cg-film,.cg-pin{transition:none}}
 
 /* ───────── panels that put themselves away (ui/fold.ts) ───────── */
 .cg-foldable{position:absolute}

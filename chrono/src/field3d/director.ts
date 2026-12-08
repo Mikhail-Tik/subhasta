@@ -21,7 +21,7 @@ import type { TacticalBattle } from '../types/chronoglobe';
 import type { Army } from './army';
 import type { Cover } from './cover';
 import type { Crowd } from './crowd';
-import { bodiesOf, Cut, damp, fly, type Pose, type ShotKind } from './cut';
+import { bodiesOf, Cut, damp, fly, type CutScene, type Pose, Reel, type ShotKind } from './cut';
 import type { Ground } from './ground';
 import type { Narrator } from './narrator';
 import './director.css';
@@ -52,9 +52,13 @@ export interface DirectorOptions {
   exit(): void;
   /** paused: the synchrony of the minute's day */
   sameTime?(m: number): void;
+  /** a cutting list made by the ground (a town's film, field3d/citycut.ts); without it the battle's own (cut.ts) */
+  cut?: Reel;
+  /** the film's name on the screen: «Фильм боя» unless told */
+  title?: string;
 }
 
-const KIND_CLASS: Record<ShotKind, string> = { wide: 'cg-fm-wide', eye: 'cg-fm-eye', track: 'cg-fm-track', hq: 'cg-fm-hq', dark: 'cg-fm-dark-shot' };
+const KIND_CLASS: Record<ShotKind, string> = { wide: 'cg-fm-wide', eye: 'cg-fm-eye', track: 'cg-fm-track', hq: 'cg-fm-hq', dark: 'cg-fm-dark-shot', street: 'cg-fm-eye', wall: 'cg-fm-hq', panorama: 'cg-fm-wide' };
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text?: string): HTMLElementTagNameMap[K] => {
   const e = document.createElement(tag);
   e.className = cls;
@@ -70,7 +74,7 @@ function pace(r: number): string {
 }
 
 export class Director {
-  readonly cut: Cut;
+  readonly cut: Reel;
   /** the director holds the camera (false: the viewer took it, the film waits) */
   directing = true;
   /** where the camera looks (the ground hands it on to its own hand) */
@@ -106,7 +110,7 @@ export class Director {
     this.o = o;
     const army = o.army, crowd = o.crowd, eye = this.eye;
     const g = o.ground, cover = o.cover;
-    this.cut = new Cut({
+    this.cut = o.cut ?? new Cut({
       ground: g, battle: o.battle, ix: o.ix, villages: o.villages,
       /* where the ground draws trees (trees.ts): a wood, the trees of a yard, a thicket of young growth */
       wood: cover ? (x, z) => {
@@ -148,7 +152,7 @@ export class Director {
       sh.kind = shot.kind;
     }
     if (index !== sh.shot) { sh.shot = index; this.kick.textContent = shot.label; }
-    if (cut.scenes.indexOf(scene) !== sh.scene) { sh.scene = cut.scenes.indexOf(scene); this.caption(scene.phase); }
+    if (cut.scenes.indexOf(scene) !== sh.scene) { sh.scene = cut.scenes.indexOf(scene); this.caption(scene); }
     /* the battle's clock and its day in both styles; the pace of the film beside it */
     const t = ((Math.floor(sec) % 86400) + 86400) % 86400, hhmm = `${two(Math.floor(t / 3600))}:${two(Math.floor((t % 3600) / 60))}`;
     if (hhmm !== sh.hhmm) { sh.hhmm = hhmm; this.time.textContent = hhmm; }
@@ -221,10 +225,24 @@ export class Director {
   }
 
   /* ───────── the titles ───────── */
-  private caption(k: number): void {
-    const b = this.o.battle, p = k >= 0 ? b.phases[k] : undefined;
+  private caption(scene: CutScene): void {
+    const b = this.o.battle, k = scene.phase, p = k >= 0 ? b.phases[k] : undefined, air = scene.air;
     this.line.replaceChildren();
-    this.line.hidden = !p;
+    this.line.hidden = !p && !air;
+    if (air && !p) {
+      /* a scene of the air: the span's own words, how its hours were read, its first source */
+      const text = el('p', '');
+      text.append(el('b', '', air.text), el('span', '', air.timing ?? ''));
+      const src = this.o.ix.provenance(air.provenance[0]!);
+      const cap = el('figcaption', '');
+      const who = src.author_or_institution && src.author_or_institution.length <= 60 ? `${src.author_or_institution}. ` : '';
+      cap.append(el('span', 'cg-fm-when', air.evidence === 'documented' ? 'подтверждено' : air.evidence === 'mentioned' ? 'упоминается' : 'реконструкция'),
+        document.createTextNode(` · ${who}${src.title.split(' — ')[0]!.replace(/\s*[(;].*$/, '')} · ${air.provenance[0]!.citationDetail}`));
+      cap.title = `${src.title}. ${src.citation_detail}`;
+      this.line.append(text, cap);
+      this.line.lang = 'ru';
+      return;
+    }
     if (!p) return;
     const text = el('p', '');
     const head = el('b', '', p.title);
@@ -242,14 +260,15 @@ export class Director {
 
   private build(): void {
     const o = this.o, r = this.root, cut = this.cut;
-    r.setAttribute('aria-label', 'Фильм боя');
+    const name = o.title ?? 'Фильм боя';
+    r.setAttribute('aria-label', name);
     const bars = el('div', 'cg-fm-bars');
     bars.setAttribute('aria-hidden', 'true');
     bars.append(el('i', ''), el('i', ''));
     this.dark.setAttribute('aria-hidden', 'true');
     const head = el('header', 'cg-fm-head');
     const kick = el('p', 'cg-fm-kick');
-    kick.append(el('span', 'cg-fm-name', 'Фильм боя'), this.kick);
+    kick.append(el('span', 'cg-fm-name', name), this.kick);
     const note = el('p', 'cg-fm-note', 'Планы выбраны редакцией по фазам пакета; текст и источник — пакета. Камеру можно взять мышью — фильм подождёт.');
     head.append(kick, this.time, this.date, note);
     this.line.setAttribute('aria-live', 'polite');
@@ -264,11 +283,11 @@ export class Director {
     const line = el('div', 'cg-fm-rail');
     line.append(this.done);
     for (const s of cut.scenes) {
-      if (s.phase < 0) continue;
-      const p = o.battle.phases[s.phase]!, tick = el('button', 'cg-fm-tick');
+      if (s.phase < 0 && !s.air) continue;
+      const p = s.phase >= 0 ? o.battle.phases[s.phase]! : null, tick = el('button', 'cg-fm-tick');
       tick.type = 'button';
       tick.style.left = `${((cut.timeAt(s.a) / cut.seconds) * 100).toFixed(3)}%`;
-      tick.title = `${p.timeLabel ?? p.time} — ${p.title}`; tick.setAttribute('aria-label', tick.title);
+      tick.title = p ? `${p.timeLabel ?? p.time} — ${p.title}` : s.air!.text; tick.setAttribute('aria-label', tick.title);
       tick.addEventListener('click', (e) => { e.stopPropagation(); this.seek(s.a); });
       line.append(tick);
     }
@@ -292,7 +311,7 @@ export class Director {
     this.sync.addEventListener('click', () => { if (!Number.isNaN(this.now)) o.sameTime?.(this.now); });
     this.exit.type = 'button';
     this.exit.addEventListener('click', () => o.exit());
-    this.bar.setAttribute('aria-label', 'Фильм боя');
+    this.bar.setAttribute('aria-label', name);
     this.bar.append(this.play, this.track, this.left, this.sync, this.exit);
     r.append(bars, this.dark, head, this.line, this.bar);
     /* the film's controls keep the hand to themselves: the ground under them does not start a drag */

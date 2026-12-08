@@ -157,9 +157,13 @@ export class Shell {
       this.rectsStale = true;
     }
     this.revealQuote(frame);
-    this.title.style.opacity = frame.chapterTitles.toFixed(3);
-    this.cap.style.opacity = this.what.style.opacity = this.whereName.style.opacity = frame.titles.toFixed(3);
-    this.air.style.opacity = frame.titles.toFixed(3);
+    /* the titles come up calmly: slow at first, a few pixels' rise as they settle (a function of the frame, like the rest) */
+    const calm = (v: number): string => (v * v * (3 - 2 * v)).toFixed(3);
+    this.title.style.opacity = calm(frame.chapterTitles);
+    this.title.style.setProperty('--cg-in', calm(frame.chapterTitles));
+    this.cap.style.opacity = this.what.style.opacity = this.whereName.style.opacity = calm(frame.titles);
+    this.cap.style.setProperty('--cg-in', calm(frame.titles));
+    this.air.style.opacity = calm(frame.titles);
     this.set(this.whereAt, coords(frame.at.lat, frame.at.lng));
     this.set(this.when, frame.when);
     this.set(this.hour, frame.hour ?? '');

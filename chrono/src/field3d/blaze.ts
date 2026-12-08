@@ -34,19 +34,19 @@ export class Blaze {
     geo.setAttribute('aA', new THREE.BufferAttribute(a, 4));
     geo.setAttribute('aB', new THREE.BufferAttribute(b, 4));
     geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
-    this.u = { uSec: { value: 0 }, uPx: { value: 800 }, uNight: { value: 0 } };
+    this.u = { uSec: { value: 0 }, uAnim: { value: 0 }, uPx: { value: 800 }, uNight: { value: 0 } };
     const mat = new THREE.ShaderMaterial({
       uniforms: this.u, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
       vertexShader: /* glsl */ `
-        attribute vec4 aA; attribute vec4 aB; uniform float uSec; uniform float uPx; uniform float uNight;
+        attribute vec4 aA; attribute vec4 aB; uniform float uSec; uniform float uAnim; uniform float uPx; uniform float uNight;
         varying float vKind; varying float vLife; varying float vOn; varying float vSeed;
         void main() {
           float on = smoothstep(aB.x - 900.0, aB.x + 900.0, uSec) * (1.0 - smoothstep(aB.y - 900.0, aB.y + 900.0, uSec)) * aA.w;
           vKind = aA.x; vOn = on; vSeed = fract(aA.y);
           vec3 p = position; float size = 1.0; vLife = 0.0;
           if (aA.x < 0.5) { p.y += 30.0 + aA.z * 0.3; size = aA.z * (2.4 + 2.6 * uNight); }
-          else if (aA.x < 1.5) { float t = fract(uSec / (2.2 + fract(aA.y) * 1.6) + aA.y); vLife = t; p.y += t * (14.0 + 22.0 * fract(aA.y * 3.7)) * (0.6 + aA.w); p.x += sin(uSec * 1.7 + aA.y * 40.0) * 1.5; size = (16.0 + 16.0 * fract(aA.y * 5.1)) * (1.0 - 0.6 * t); }
-          else { float t = fract(uSec / (60.0 + fract(aA.y) * 50.0) + aA.y); vLife = t; float up = t * (260.0 + 240.0 * fract(aA.y * 2.3)); p.y += 12.0 + up; p.xz += aB.zw * t * (60.0 + fract(aA.y) * 50.0) + vec2(sin(aA.y * 50.0), cos(aA.y * 31.0)) * t * 40.0; size = 40.0 + 260.0 * t; }
+          else if (aA.x < 1.5) { float t = fract(uAnim / (2.2 + fract(aA.y) * 1.6) + aA.y); vLife = t; p.y += t * (14.0 + 22.0 * fract(aA.y * 3.7)) * (0.6 + aA.w); p.x += sin(uAnim * 1.7 + aA.y * 40.0) * 1.5; size = (16.0 + 16.0 * fract(aA.y * 5.1)) * (1.0 - 0.6 * t); }
+          else { float t = fract(uAnim / (60.0 + fract(aA.y) * 50.0) + aA.y); vLife = t; float up = t * (260.0 + 240.0 * fract(aA.y * 2.3)); p.y += 12.0 + up; p.xz += aB.zw * t * (60.0 + fract(aA.y) * 50.0) + vec2(sin(aA.y * 50.0), cos(aA.y * 31.0)) * t * 40.0; size = 40.0 + 260.0 * t; }
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
           gl_Position = projectionMatrix * mv;
           gl_PointSize = on <= 0.001 ? 0.0 : min(1400.0, size * uPx / max(1.0, -mv.z));
@@ -67,9 +67,11 @@ export class Blaze {
     this.mesh = new THREE.Points(geo, mat);
     this.mesh.frustumCulled = false; this.mesh.renderOrder = 6;
   }
-  /** the battle's second, pixels a metre at a metre's distance, the sun's height (its direction's y) */
-  update(sec: number, pxPerUnit: number, sunY: number): void {
-    this.u.uSec!.value = sec; this.u.uPx!.value = pxPerUnit;
+  /** the battle's second, pixels a metre at a metre's distance, the sun's height (its direction's y); `anim` the clock the
+   *  flames flicker and the smoke rises by — the battle's own seconds, or in a film the film's seconds on the screen (a pure
+   *  function of the minute too), so the fire does not boil into noise when the film runs the clock three hundred times over */
+  update(sec: number, pxPerUnit: number, sunY: number, anim = sec): void {
+    this.u.uSec!.value = sec; this.u.uAnim!.value = anim; this.u.uPx!.value = pxPerUnit;
     this.u.uNight!.value = Math.min(1, Math.max(0, (0.1 - sunY) / 0.25));
   }
   dispose(): void { this.mesh.geometry.dispose(); (this.mesh.material as THREE.Material).dispose(); }

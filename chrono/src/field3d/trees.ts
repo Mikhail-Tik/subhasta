@@ -262,7 +262,13 @@ ${LIGHT_GLSL}
 varying vec3 vW; varying vec3 vC; varying float vT;
 void main() {
   float lit = sunlit(vW.xz);
-  vec3 col = vC * (mix(uGround, uSky, 0.6) * (0.55 + 0.45 * vT) + uSunColour * (0.35 + 0.45 * vT) * lit);
+  /* no two tufts one paint: a little of each blade's own hue and value */
+  float hb = fract(sin(dot(floor(vW.xz * 2.7), vec2(41.3, 289.1))) * 43758.5453);
+  vec3 c = vC * mix(vec3(0.92, 0.97, 0.88), vec3(1.07, 1.02, 0.9), hb) * (0.9 + 0.2 * fract(hb * 7.1));
+  vec3 col = c * (mix(uGround, uSky, 0.6) * (0.55 + 0.45 * vT) + uSunColour * (0.35 + 0.45 * vT) * lit);
+  /* against a low sun the blades' tips glow: light through the leaf */
+  float back = pow(max(dot(normalize(vW - uEye), uSun), 0.0), 4.0) * vT * vT;
+  col += c * uSunColour * back * 0.9 * lit;
   col = inAir(col, vW, length(vW - uEye));
   gl_FragColor = vec4(col, 1.0);
 }`;

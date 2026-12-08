@@ -22,14 +22,17 @@ import type { ArchiveSheet, AtmosphereSpan, BattleUnit, Evidence, FieldFeature, 
 import { GroundLesson, type Seen } from './lesson';
 import { GroundTactics } from './tactics';
 import { sight } from './sight';
-import { AIR_GLSL, airOf, dayOfYear, localSun, MATERIAL, skyDome } from './common';
+import { AIR_GLSL, type Air, airOf, dayOfYear, localSun, MATERIAL, skyDome } from './common';
 import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from './crowd';
 import { ARMY_NOTES, Army } from './army';
+import { builtFrom, CityCut, fireGlow } from './citycut';
+import { bodiesOf } from './cut';
 import { Director } from './director';
 import { Cover } from './cover';
 import { Ground, groundBytes, type GroundManifest, ShadowMap, type Stream, TERRAIN_FS, TERRAIN_VS } from './ground';
 import { Narrator, type Voice } from './narrator';
 import { Post, type Quality } from './post';
+import { Rain } from './rain';
 import { Smoke } from './smoke';
 import { Fire } from './fire';
 import { Blaze } from './blaze';
@@ -118,6 +121,8 @@ export class FieldView {
   private fire: Fire | null = null;
   /** a town's fire by its records (the plan's file brings the seats) */
   private blaze: Blaze | null = null;
+  /** the rain of the air of the hour (core/air.ts), round the eye */
+  private readonly rain = new Rain();
   /** the commanders themselves where the records put their headquarters, and those beside them (field3d/persons.ts) */
   private persons: Persons | null = null;
   /** the battle's time in seconds: everything on the ground is a function of it; it runs at `rate` × real time when live */
@@ -137,6 +142,9 @@ export class FieldView {
   private sunNow = new THREE.Vector3(0, 1, 0);
   /** the air of the hour: the sources' fog, haze, smoke and rain (core/air.ts) */
   private airNow: AirNow | null = null;
+  /** the light of the hour (common.ts airOf), and the town's fire as one glow: its centre, radius and strength (0..1) */
+  private lightNow: Air | null = null;
+  private fireNow = { x: 0, z: 0, r: 1000, k: 0 };
   /* the camera: what is wanted (rig), and where it is (pos, look), brought together on a damped spring */
   private rig = { mode: 'orbit' as 'orbit' | 'walk', tx: 0, tz: 0, dist: 6000, pitch: 34, bearing: 290, wx: 0, wz: 0, wb: 0, wt: -2, eye: 1.7 };
   /** 2.3 — the lesson on the ground, where the cartridge has one for this battle */
@@ -144,6 +152,8 @@ export class FieldView {
   /** the film of the battle (field3d/director.ts): while it directs, its camera stands over the rig and its pace over the clock */
   private film: Director | null = null;
   private villages: Village[] = [];
+  /** what the works drew (walls, towers, houses): a town's film finds its streets and walls' walks in it */
+  private worksGeo: THREE.BufferGeometry | null = null;
   /** «Тактика сверху» (field3d/tactics.ts): while it is on, the camera stands straight over the field, north up */
   private tactics: GroundTactics | null = null;
   private rigBefore: typeof this.rig | null = null;
@@ -176,6 +186,9 @@ export class FieldView {
   private batRow = 0;
   private readonly batSpec: UnitSpec = { id: 'scale', name: 'Мерка', kind: 'foot', men: 500, files: 167, ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: 36, headgear: 'kiver', palette: 0, stride: 0.7 };
   private readonly size = new THREE.Vector2();
+  private readonly tmpV = new THREE.Vector3();
+  private readonly tmpW = new THREE.Vector3();
+  private readonly tmpC = new THREE.Color(0.6, 0.62, 0.65);
   private readonly want = new THREE.Vector3();
   private readonly at = new THREE.Vector3();
   /* the lesson: only the field, the hour and one line; at most five names on the ground */
@@ -232,7 +245,8 @@ export class FieldView {
     o.host.append(this.layer);
     this.buildLive();
     (o.strip ?? this.card).append(this.live);
-    this.scene.add(this.sky.mesh);
+    this.scene.add(this.sky.mesh, this.rain.mesh);
+    this.owned.push(this.rain);
     this.listen();
   }
 
@@ -340,6 +354,9 @@ export class FieldView {
       uShadeMap: { value: this.shadow.target.texture }, uCover: { value: g.coverTex }, uGrid: { value: g.grid }, uYRef: { value: g.yRef }, uCurveK: { value: g.curve },
       uLand: { value: cover.tex }, uTreeR: { value: 1100 },
       uShowCover: { value: 0 }, uContours: { value: 0 }, uRing: { value: new THREE.Vector4(0, 0, 0, 0) }, uRingColour: { value: new THREE.Color('#7a2418') }, uSide: { value: 0 },
+      /* the marked water: a river of the time is drawn as water; a modern reservoir (the manifest says «водохранилище») stays hatched */
+      uRiver: { value: this.o.ground.method.some((t) => /водохранил/i.test(t)) ? 0 : 1 },
+      uSkyTop: this.sky.u.uTop!, uSkyHor: this.sky.u.uHor!, uSkyAnti: this.sky.u.uAnti!, uWaterTime: u.uTime!,
     };
     this.terrainMat = new THREE.ShaderMaterial({ uniforms: terrainUniforms, vertexShader: TERRAIN_VS, fragmentShader: TERRAIN_FS });
     const sideMat = new THREE.ShaderMaterial({ uniforms: { ...terrainUniforms, uSide: { value: 1 } }, vertexShader: TERRAIN_VS, fragmentShader: TERRAIN_FS, side: THREE.DoubleSide });
@@ -376,6 +393,7 @@ export class FieldView {
       this.villages = villages;
       /* a fortress wall and its towers, where the plan's file lays them on this ground (Smolensk, the Kremlin) */
       const wg = buildWorks(g, works, villages, this.plan?.masonry ?? null), wm = worksMaterial(lightShared);
+      this.worksGeo = wg;
       this.scene.add(new THREE.Mesh(wg, wm));
       this.owned.push(wg, wm);
       if (this.plan?.roads.length) {
@@ -434,19 +452,25 @@ export class FieldView {
     const b = this.o.battle;
     const day = dayOfYear(b.date.start) + Math.floor(m / 1440), hour = (((m % 1440) + 1440) % 1440) / 60;
     this.sunNow = localSun(g.m.origin.lat, g.m.origin.lng, day, hour);
-    const air = airOf(this.sunNow);
+    /* the air of the hour (the cartridge's spans) and the town's fire (its records) colour the light itself: the sun dims and
+       reddens through the smoke, the sky greys under the rain, the night over a burning town glows */
+    this.airNow = airAt(b, m);
+    this.fireNow = fireGlow(this.plan?.blazes ?? [], m);
+    const air = airOf(this.sunNow, { smoke: this.airNow.smoke, haze: this.airNow.haze, rain: this.airNow.rain, fire: this.fireNow.k });
+    this.lightNow = air;
     crowd.light(this.sunNow, air.sky, air.bounce, air.fog, 0.00011);
     (crowd.uniforms.uSunColour!.value as THREE.Color).copy(air.sunColour);
+    (crowd.uniforms.uFarAir!.value as THREE.Color).copy(air.far);
+    (crowd.uniforms.uFire!.value as THREE.Vector4).set(this.fireNow.x, this.fireNow.z, this.fireNow.r, this.fireNow.k * (0.3 + 0.7 * air.night));
     this.sky.set(air);
     this.scene.background = air.horizon;
-    /* the air of the hour, coloured by this hour's light: before sunrise the fog is the grey-blue of the sky, after it the low sun
-       lights it and glows through it on the sun's side */
-    this.airNow = airAt(b, m);
+    /* before sunrise the fog is the grey-blue of the sky, after it the low sun lights it and glows through it on the sun's side */
     const cu = crowd.uniforms, up = Math.max(0, this.sunNow.y), dawn = Math.min(1, Math.max(0, (this.sunNow.y + 0.12) / 0.3));
     (cu.uMist!.value as THREE.Vector4).z = this.airNow.fog;
     (cu.uHaze!.value as THREE.Vector4).z = Math.max(this.airNow.haze, this.airNow.smoke * 0.55);
     (cu.uMistColour!.value as THREE.Color).copy(air.horizon).lerp(PALE_MIST, 0.5).multiplyScalar(0.72 + 0.38 * dawn);
-    (cu.uHazeColour!.value as THREE.Color).copy(air.horizon).lerp(SMOKE, 0.45).multiplyScalar(0.72 + 0.3 * dawn);
+    /* the haze and the smoke take the cool side of the sky (the warm side comes in as the glow towards the sun, uMistGlow) */
+    (cu.uHazeColour!.value as THREE.Color).copy(air.anti).lerp(air.horizon, 0.3).lerp(SMOKE, 0.35).multiplyScalar(0.72 + 0.3 * dawn);
     (cu.uMistGlow!.value as THREE.Color).copy(air.sunColour).multiplyScalar(0.6 * Math.min(1, up * 10));
     (cu.uSunAir!.value as THREE.Vector3).copy(this.sunNow);
     this.drawAir();
@@ -538,12 +562,20 @@ export class FieldView {
         + haze.z * haze.x * Math.exp(-Math.max(-3, (flat - haze.w) / haze.y)) * 1500;
       this.sky.veil(1 - Math.exp(-inside), (mist.z >= haze.z ? crowd.uniforms.uMistColour!.value : crowd.uniforms.uHazeColour!.value) as THREE.Color);
     }
-    crowd.uniforms.uFogDensity!.value = 0.00012 * (1 - 0.7 * Math.min(1, Math.max(0, (above - 200) / 3500)));
+    crowd.uniforms.uFogDensity!.value = 0.00012 * (1 + 2.2 * (this.airNow?.rain ?? 0)) * (1 - 0.7 * Math.min(1, Math.max(0, (above - 200) / 3500)));
+    {
+      /* the town's fire on the low sky, in its direction from the eye; fainter from far off and by day */
+      const f = this.fireNow, cp = this.camera.position, dx = f.x - cp.x, dz = f.z - cp.z, dd = Math.hypot(dx, dz) || 1;
+      const night = this.lightNow?.night ?? 0;
+      this.sky.fire(this.tmpV.set(dx / dd, 0, dz / dd), f.k * (0.15 + 0.85 * night) * (0.35 + 0.65 * Math.exp(-Math.max(0, dd - f.r) / 6000)));
+    }
     crowd.set(this.batRow, this.battalion());
     const smokeNow = this.army!.update(this.sec, this.camera.position);
     this.smoke!.update(this.sec, smokeNow);
     this.fire!.update(this.sec, this.army!.shots, h / (2 * Math.tan((this.camera.fov * D2R) / 2)));
-    this.blaze?.update(this.sec, h / (2 * Math.tan((this.camera.fov * D2R) / 2)), this.sunNow.y);
+    const anim = this.film ? this.film.cut.timeAt(this.sec / 60) : this.sec;
+    this.blaze?.update(this.sec, h / (2 * Math.tan((this.camera.fov * D2R) / 2)), this.sunNow.y, anim);
+    this.rain.update(this.camera.position, anim, this.airNow?.rain ?? 0, this.lightNow?.sky ?? this.tmpC);
     this.units = unitsAt(this.o.battle, this.sec / 60).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
     crowd.update(this.camera, this.sec);
     this.trees!.update(this.camera.position);
@@ -551,11 +583,29 @@ export class FieldView {
     this.shadow!.bake(r, this.sunNow);
     this.sky.mesh.position.copy(this.camera.position);
     this.post.cost(dt * 1000);
+    this.printLight();
     this.post.render(r, this.scene, this.camera, this.sec);
     this.narrator?.update(this.sec / 60, this.rate);
     this.draw(w, h, above);
     this.tactics?.draw(this.camera, w, h, this.sec / 60);
   };
+
+  /** The print's light this frame: the exposure by the hour (the night lifted a little, so the eye reads it) and the rays of a
+   *  low sun through what the air holds — the sun's place on the screen, a function of the camera and the hour alone. */
+  private printLight(): void {
+    const air = this.lightNow, now = this.airNow, sun = this.sunNow, post = this.post;
+    post.exposure = 0.82 * (1 + 0.7 * (air?.night ?? 0));
+    if (!air || !now || sun.y < -0.02) { post.sun.k = 0; return; }
+    const v = this.tmpV.copy(sun).multiplyScalar(20000).add(this.camera.position).project(this.camera);
+    const front = this.camera.getWorldDirection(this.tmpW).dot(sun);
+    const off = Math.max(Math.abs(v.x), Math.abs(v.y));
+    const elev = Math.asin(Math.min(1, sun.y)) / D2R;
+    const k = (0.3 + 0.9 * Math.min(1, now.haze + now.smoke + now.fog * 0.8)) * (1 - Math.min(1, Math.max(0, (elev - 8) / 30)))
+      * Math.min(1, Math.max(0, (1.7 - off) / 0.8)) * Math.min(1, Math.max(0, front * 3)) * (1 - 0.85 * now.rain);
+    post.sun.uv.set(v.x * 0.5 + 0.5, v.y * 0.5 + 0.5);
+    post.sun.colour.copy(air.sunColour);
+    post.sun.k = 0.55 * k;
+  }
 
   /* ───────── the camera ───────── */
   private steer(dt: number): void {
@@ -1198,6 +1248,8 @@ export class FieldView {
     const touch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
     const tier = q === 'auto' ? (touch ? 'low' : 'high') : q;
     this.post.quality = q === 'auto' ? 'auto' : q;
+    /* the heavy part of the print (the rays through the smoke) only on the top tier */
+    this.post.raysOn = tier === 'high';
     if (q === 'auto') this.post.scale = touch ? 0.7 : 1;
     /* the figures in full (about 1300 triangles a man) and simplified (about 300): field3d/crowd.ts */
     const t = { high: { near: 1600, mid: 6000, far: 160000, trees: 1100, grass: 1 }, mid: { near: 700, mid: 2500, far: 80000, trees: 800, grass: 0.5 },
@@ -1222,7 +1274,10 @@ export class FieldView {
     }
     const g = this.ground, army = this.army, crowd = this.crowd;
     if (this.film || !g || !army || !crowd) return;
+    /* a walled town (its plan lays walls and towers): the town's film (field3d/citycut.ts) — Moscow, Smolensk */
+    const town = this.plan?.masonry ? this.townCut(g, army, crowd) : null;
     this.film = new Director({
+      ...(town ? { cut: town, title: 'Фильм города' } : {}),
       host: this.o.host, layer: this.layer, ground: g, battle: this.o.battle, ix: this.o.ix, camera: this.camera, army, crowd,
       villages: this.villages, narrator: this.narrator, cover: this.cover,
       seek: (m) => { this.sec = m * 60; if (this.o.onMinute) this.o.onMinute(Math.floor(m)); else this.setMinutes(m); },
@@ -1234,6 +1289,22 @@ export class FieldView {
     this.live.querySelector('[data-a="film"]')?.setAttribute('aria-pressed', 'true');
     if (from === 'start') this.film.seek(this.film.cut.start);
     this.setRate(1);
+  }
+  /** The town's cutting list: its walls and towers from the plan, its streets from what the works drew, its fire's seats. */
+  private townCut(g: Ground, army: Army, crowd: Crowd): CityCut {
+    const geo = this.worksGeo, pos = geo?.getAttribute('position'), idx = geo?.getIndex();
+    const cover = this.cover;
+    return new CityCut({
+      ground: g, battle: this.o.battle, ix: this.o.ix, masonry: this.plan?.masonry ?? null, blazes: this.plan?.blazes ?? [],
+      built: pos ? builtFrom(pos.array, idx ? idx.array : null, g) : null,
+      wood: cover ? (x, z) => {
+        const i = Math.round((x - g.x0) / g.dx), j = Math.round((z - g.z0) / g.dz);
+        if (i < 0 || j < 0 || i >= g.cols || j >= g.rows) return 0;
+        const k = j * g.cols + i;
+        return cover.wood[k]! > 0.3 ? 1 : cover.yard[k]! > 0.5 ? 0.8 : cover.shrub[k]! > 0.6 ? 0.6 : 0;
+      } : null,
+      bodies: (sec) => { army.update(sec, this.camera.position); return bodiesOf(crowd.units, (r) => crowd.pose(r)); },
+    });
   }
   /** The ground's own hand takes the camera where it stands: at a man's height it walks, above it orbits what it looks at. */
   private rigFrom(eye: THREE.Vector3, at: THREE.Vector3): void {
@@ -1562,6 +1633,6 @@ const SMOKE = new THREE.Color(0.5, 0.47, 0.43);
 /** the air's uniforms of the figures' engine, shared by every material on the field */
 function airOfCrowd(u: Record<string, THREE.IUniform>): Record<string, THREE.IUniform> {
   const out: Record<string, THREE.IUniform> = {};
-  for (const k of ['uPool', 'uPoolGrid', 'uMist', 'uHaze', 'uMistColour', 'uHazeColour', 'uMistGlow', 'uSunAir', 'uCurveAir']) out[k] = u[k]!;
+  for (const k of ['uPool', 'uPoolGrid', 'uMist', 'uHaze', 'uMistColour', 'uHazeColour', 'uMistGlow', 'uSunAir', 'uCurveAir', 'uFarAir', 'uFire', 'uFireAir']) out[k] = u[k]!;
   return out;
 }

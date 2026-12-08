@@ -372,7 +372,7 @@ export class Stage {
     (au.rim!.value as THREE.Vector3).set(...frame.air.rim);
     eu.snow!.value = frame.air.snow; eu.saturation!.value = frame.air.saturation;
     /* close to the ground the relief's dark print is lifted: the same texture, more light on it (no new data) */
-    eu.exposure!.value = frame.air.exposure * (1 + 0.75 * smoothstep(500, 60, pose.distance));
+    eu.exposure!.value = frame.air.exposure * (1 + 1.05 * smoothstep(900, 60, pose.distance));
     this.rivers.update(pose.distance, frame.air.snow);
     this.ribbons.update(frame, pose.distance);
     if (this.route) { const sc = clamp(pose.distance / 1500, 0.06, 1.4); this.route.material.dashSize = 0.0035 * sc; this.route.material.gapSize = 0.0022 * sc; }
