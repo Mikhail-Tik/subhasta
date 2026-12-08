@@ -210,3 +210,22 @@
 .cg-person-card .cg-ev { font-style: normal; font: 500 10px/1 'JetBrains Mono', monospace; letter-spacing: 0.04em; text-transform: uppercase; padding: 1px 0 1px 6px; }
 .cg-person-card .cg-ev-documented { color: #d4af37; } .cg-person-card .cg-ev-mentioned { color: #7fa6c9; } .cg-person-card .cg-ev-reconstruction { color: #c9c2b4; opacity: 0.8; }
 .cg-g-suite { font-style: italic; }
+
+/* ───────── «тогда»: an archive photograph beside the reconstruction from the same point (field3d/view.ts, showThen) ───────── */
+.cg-g-then{position:absolute;z-index:5;left:max(16px,1.2rem);bottom:calc(var(--strip-b,0px) + 4.2rem);width:min(28vw,330px);max-height:calc(100% - var(--strip-b,0px) - 9rem);overflow:auto;margin:0;padding:.55rem .55rem .6rem;
+  background:rgba(12,14,18,.58);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);border-radius:3px;
+  color:var(--parchment,#F2ECE1);display:grid;gap:.45rem;box-shadow:none}
+.cg-g-then[hidden]{display:none}
+.cg-g-then img{width:100%;height:auto;max-height:38vh;object-fit:contain;display:block;border:1px solid rgba(242,236,225,.22);cursor:zoom-in;filter:sepia(.08) contrast(1.02)}
+.cg-g-then figcaption{display:grid;gap:.22rem}
+.cg-g-then figcaption b{font:500 max(.98rem,13px)/1.15 var(--serif);letter-spacing:.01em}
+.cg-g-then figcaption span{font:500 max(.62rem,9.5px)/1.35 var(--mono);letter-spacing:.06em;color:rgba(242,236,225,.78)}
+.cg-g-then figcaption small{font-size:max(.66rem,10px);line-height:1.35;color:rgba(242,236,225,.62)}
+.cg-g-then figcaption a{font:500 max(.66rem,10px)/1 var(--sans);color:var(--gold,#D4AF37);text-decoration:none;border-bottom:1px solid rgba(212,175,55,.4);justify-self:start;padding-bottom:1px}
+.cg-g-then>.cg-g-x{position:absolute;top:.2rem;right:.25rem;z-index:2}
+/* laid over the view: the photograph at full width, the reconstruction faintly through it */
+.cg-g-then.cg-g-then-over{left:0;right:0;top:0;bottom:0;width:auto;max-height:none;overflow:visible;padding:0;background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
+.cg-g-then.cg-g-then-over img{width:100%;height:100%;max-height:none;object-fit:cover;opacity:.82;border:0;pointer-events:auto;cursor:zoom-out}
+.cg-g-then.cg-g-then-over figcaption,.cg-g-then.cg-g-then-over>.cg-g-x{display:none}
+.cg-clean .cg-g-then,.cg-lesson .cg-g-then{display:none}
+@media (max-width:640px){.cg-g-then{width:auto;right:max(16px,1.2rem);bottom:calc(var(--strip-b,0px) + 3.6rem)}.cg-g-then figcaption small{display:none}}

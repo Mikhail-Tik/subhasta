@@ -1429,3 +1429,17 @@ its first screen that the page is a film.
   «Только поле» it snaps to zero, so the frame stays a function of time alone (the determinism row of `tools/measure.mjs`).
 - **Near the ground on the globe.** Ribbons: `scale = clamp(distanceKm / 1500, 0.006, 1.4)`; exposure × `1 + 0.75·smoothstep(500, 60, km)`.
 
+
+## 45. v57: a town one walks in; «тогда» at its places (8 December 2026)
+
+- `tools/blocks_moscow.py <scan>` / `tools/blocks_smolensk.py <scan>`: the plan's quarters (outline in scan pixels, the edges that face
+  a street as a string of 0/1), the streets' paper (one-bit PNG of the scan's window), the hatched rows (Moscow), the streets as lines
+  (Smolensk). Each checks the scan's sha256 against the register. `tools/plan_*.py` lay them through the tie into the plan file's
+  `city` (`blocks`, `rows`, `lanes`, `town`, `streets`, `squares`, `views`, `editions`, `paving` {file, rect}) and write the paving
+  raster in the ground's own frame (r street, g square, b inside a quarter).
+- `field3d/city.ts` — `City(g, plan.city, plan.masonry, worksMaterial, shared)`: one indexed mesh (bytes for normals and colours, the
+  works material's kinds), houses by `rnd(quarter, edge, lot)`; `collide(x, z, r)` against a 24-m grid of footprints, circles and wall
+  strips (no strip within 11 m of a gate tower); `pick(origin, dir)` marches the ray 0.8 m at a time; `place(x, z)` names a street or
+  square. `buildWater(g, shared)`: the river as one sheet (5 × 5 under each cell of the grid). Tests: `tests/city.test.ts`.
+- `field3d/view.ts`: the walk is held by `City.collide` (an eye over 4 m — a belfry — is not); a single touch on the town opens its card
+  after 330 ms unless a second touch makes it a double; `visitView()` stands at an archive sheet's point and shows `.cg-g-then`.

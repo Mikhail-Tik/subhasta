@@ -250,6 +250,13 @@ export class Ground {
     return out;
   }
 
+  /** A town that draws its own river (field3d/city.ts, buildWater): the relief's water is not hatched as a reservoir. */
+  plainWater(): void {
+    const d = this.coverTex.image.data as Uint8Array;
+    for (let k = 0; k < this.cols * this.rows; k++) d[k * 2 + 1] = 0;
+    this.coverTex.needsUpdate = true;
+  }
+
   dispose(): void { this.heightTex.dispose(); this.coverTex.dispose(); this.poolTex.dispose(); }
 }
 
@@ -341,6 +348,8 @@ uniform sampler2D uShadeMap; uniform sampler2D uCover; uniform vec4 uGrid; unifo
 uniform float uShowCover; uniform float uContours;
 uniform vec4 uRing; uniform vec3 uRingColour;
 uniform float uSide;
+/* a town's paving (field3d/city.ts): r the plan's streets, g its squares, b inside a quarter; over the rectangle uCityRect */
+uniform sampler2D uCity; uniform vec4 uCityRect; uniform float uCityOn;
 varying vec3 vW; varying vec3 vN; varying float vCan;
 float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
@@ -367,6 +376,34 @@ void main() {
     /* the ground's own grain close by, so distance and size read at a man's height (it fades before it could shimmer) */
     float nearGrain = 1.0 - smoothstep(20.0, 220.0, d);
     base *= 0.96 + 0.08 * n2(p * 0.07) + 0.2 * nearGrain * (n2(p * 0.37) * 0.3 + n2(p * 1.3) * 0.35 + n2(p * 4.7) * 0.2 + n2(p * 13.0) * 0.15 - 0.5);
+    /* a town: cobbles on the plan's streets and squares, trodden earth at a street's edge and in the yards (reconstruction) */
+    if (uCityOn > 0.5) {
+      vec2 cuv = (p - uCityRect.xy) / (uCityRect.zw - uCityRect.xy);
+      if (cuv.x > 0.0 && cuv.y > 0.0 && cuv.x < 1.0 && cuv.y < 1.0) {
+        vec3 m = texture(uCity, cuv).rgb;
+        /* cobbles: rounded stones of ≈ 22 cm, each its own shade, the joints dark with sand; near the eye only (they would shimmer
+           farther), the stone's average colour beyond */
+        float nearC = 1.0 - smoothstep(10.0, 60.0, d);
+        vec3 cob = vec3(0.5, 0.47, 0.42) * (0.92 + 0.1 * n2(p * 0.9)) * (0.94 + 0.12 * n2(p * 0.13));
+        if (nearC > 0.0) {
+          vec2 q = p * 4.4, ci = floor(q), cf = fract(q);
+          float f1 = 9.0, f2 = 9.0, idn = 0.0;
+          for (int jj = -1; jj <= 1; jj++) for (int ii = -1; ii <= 1; ii++) {
+            vec2 o = vec2(float(ii), float(jj)), r = o + 0.15 + 0.7 * vec2(h1(ci + o), h1(ci + o + 17.3)) - cf;
+            float dd = dot(r, r);
+            if (dd < f1) { f2 = f1; f1 = dd; idn = h1(ci + o + 3.1); } else if (dd < f2) f2 = dd;
+          }
+          float joint = 1.0 - smoothstep(0.03, 0.14, sqrt(f2) - sqrt(f1));
+          vec3 st = cob * (0.86 + 0.26 * idn) + vec3(0.03, 0.02, 0.0) * (1.0 - sqrt(f1) * 2.0);
+          cob = mix(cob, mix(st, cob * 0.62, joint * 0.8), nearC);
+        }
+        vec3 earth = vec3(0.47, 0.41, 0.32) * (0.88 + 0.2 * n2(p * 0.45) + 0.06 * n2(p * 3.1));
+        float street = smoothstep(0.3, 0.6, m.r), sq = smoothstep(0.3, 0.6, m.g);
+        base = mix(base, mix(earth, cob, smoothstep(0.55, 0.95, m.r)), street * 0.96);
+        base = mix(base, cob * vec3(1.02, 1.0, 0.97), sq);
+        base = mix(base, mix(base, earth * 1.04, 0.5), smoothstep(0.4, 0.75, m.b) * (1.0 - street) * (1.0 - sq));
+      }
+    }
     /* steep banks show their earth */
     base = mix(base, vec3(0.45, 0.38, 0.28), clamp((1.0 - n.y) * 3.0 - 0.25, 0.0, 0.45) * (1.0 - woodK));
     /* lines of equal height (off unless asked): thin every 2.5 m, firmer every 10 m; they fade where they would crowd */

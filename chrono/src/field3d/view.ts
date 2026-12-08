@@ -34,7 +34,8 @@ import { Smoke } from './smoke';
 import { Fire } from './fire';
 import { Blaze } from './blaze';
 import { Grass, Trees } from './trees';
-import { readPlan, type PlanLayer } from './plan1812';
+import { City, type CityCard } from './city';
+import { readPlan, type CityView, type PlanLayer } from './plan1812';
 import { evidenceRu, Persons } from './persons';
 import { buildRoads, buildWorks, roadMaterial, type Village, worksMaterial, type Work } from './works';
 import './view.css';
@@ -118,6 +119,11 @@ export class FieldView {
   private fire: Fire | null = null;
   /** a town's fire by its records (the plan's file brings the seats) */
   private blaze: Blaze | null = null;
+  /** the town one walks in (field3d/city.ts), where the plan's file brings one */
+  private city: City | null = null;
+  /** «тогда»: an archive sheet beside the reconstruction from the same point */
+  private readonly thenBox = document.createElement('figure');
+  private tapTimer = 0;
   /** the commanders themselves where the records put their headquarters, and those beside them (field3d/persons.ts) */
   private persons: Persons | null = null;
   /** the battle's time in seconds: everything on the ground is a function of it; it runs at `rate` × real time when live */
@@ -293,6 +299,7 @@ export class FieldView {
     const cover = new Cover(g, {
       villages: villagePts,
       works: placed.filter((f) => ['fleche', 'redoubt', 'battery', 'height'].includes(f.kind)).map((f) => ({ ...local(f), r: 260 })),
+      clear: plan?.city?.paving?.rect,
     }, plan);
     this.cover = cover;
     this.owned.push(cover);
@@ -339,6 +346,7 @@ export class FieldView {
       ...airOfCrowd(u),
       uShadeMap: { value: this.shadow.target.texture }, uCover: { value: g.coverTex }, uGrid: { value: g.grid }, uYRef: { value: g.yRef }, uCurveK: { value: g.curve },
       uLand: { value: cover.tex }, uTreeR: { value: 1100 },
+      uCity: { value: CITY_NONE }, uCityRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uCityOn: { value: 0 },
       uShowCover: { value: 0 }, uContours: { value: 0 }, uRing: { value: new THREE.Vector4(0, 0, 0, 0) }, uRingColour: { value: new THREE.Color('#7a2418') }, uSide: { value: 0 },
     };
     this.terrainMat = new THREE.ShaderMaterial({ uniforms: terrainUniforms, vertexShader: TERRAIN_VS, fragmentShader: TERRAIN_FS });
@@ -378,6 +386,25 @@ export class FieldView {
       const wg = buildWorks(g, works, villages, this.plan?.masonry ?? null), wm = worksMaterial(lightShared);
       this.scene.add(new THREE.Mesh(wg, wm));
       this.owned.push(wg, wm);
+      /* a town one walks in: its houses along the plan's quarters, its paving, its river (field3d/city.ts) */
+      if (this.plan?.city) {
+        const city = new City(g, this.plan.city, this.plan.masonry, wm, lightShared);
+        this.city = city;
+        this.scene.add(city.group);
+        /* no grass through the cobbles: the town's ground is its paving and its trodden yards */
+        this.grass?.setShare(0);
+        this.owned.push(city);
+        g.plainWater();
+        const how = this.card.querySelector('.cg-g-how'), q = document.createElement('p');
+        q.textContent = city.note; how?.append(q);
+        const pv = this.plan.city.paving, tu = this.terrainMat!.uniforms;
+        if (pv) {
+          const tex = new THREE.TextureLoader().load(this.o.textures + pv.file, () => { if (!this.dead) tu.uCityOn!.value = 1; });
+          tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.flipY = false; tex.generateMipmaps = true;
+          tu.uCity!.value = tex; (tu.uCityRect!.value as THREE.Vector4).set(pv.rect[0], pv.rect[1], pv.rect[2], pv.rect[3]);
+          this.owned.push(tex);
+        }
+      }
       if (this.plan?.roads.length) {
         const rg = buildRoads(g, this.plan.roads.map((r) => ({ pts: r.pts, width: r.id.startsWith('new') ? 12 : 8 }))), rm = roadMaterial(lightShared);
         const roads = new THREE.Mesh(rg, rm);
@@ -477,6 +504,7 @@ export class FieldView {
   }
 
   dispose(): void {
+    clearTimeout(this.tapTimer);
     this.film?.dispose();
     this.tactics?.dispose();
     this.o.host.classList.remove('cg-clean');
@@ -583,6 +611,8 @@ export class FieldView {
         if (k === 'arrowleft' || k === 'q') rig.wb -= 50 * dt;
         if (k === 'arrowright' || k === 'e') rig.wb += 50 * dt;
       }
+      /* the town's houses and walls: one does not walk through them (a raised eye — a belfry, a bridge — is not held) */
+      if (this.city && rig.eye < 4) { const q = this.city.collide(rig.wx, rig.wz, 0.45); rig.wx = q.x; rig.wz = q.z; }
       const b = rig.wb * D2R, t = rig.wt * D2R;
       want.set(rig.wx, g.heightAt(rig.wx, rig.wz) + rig.eye, rig.wz);
       at.set(want.x + Math.sin(b) * Math.cos(t) * 60, want.y + Math.sin(t) * 60, want.z - Math.cos(b) * Math.cos(t) * 60);
@@ -667,6 +697,8 @@ export class FieldView {
       },
       hhmm: () => { const t = ((Math.floor(this.minutes) % 1440) + 1440) % 1440; return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; },
       visit: (a: ArchiveSheet) => {
+        const v = this.plan?.city?.views.find((x) => x.sheet === a.id);
+        if (v) { this.visitView(v, a); return; }
         const f = featurePoint(a.featureId);
         if (!f) return;
         const l = g.toLocal(f.point!.lat, f.point!.lng), face = this.facing(l.x, l.z);
@@ -703,6 +735,11 @@ export class FieldView {
       const side = q.personId ? this.o.ix.people.get(q.personId)?.side : undefined;
       out.push({ name: `${q.who}: ставка`, go: () => this.walkTo(p.x, p.z, this.facing(p.x, p.z, side) / D2R) });
     }
+    /* «тогда»: where the archive's photographs of this town were taken from */
+    for (const v of this.plan?.city?.views ?? []) {
+      const a = (this.o.ix.pkg.archive ?? []).find((x) => x.id === v.sheet);
+      if (a) out.push({ name: `Тогда: ${a.title} (${a.date})`, go: () => this.visitView(v, a) });
+    }
     return out;
   }
   private preset(i: number, snap = false): void {
@@ -710,6 +747,63 @@ export class FieldView {
     if (snap) { this.steer(10); }
   }
   private walkTo(x: number, z: number, bearing: number, eye = 1.7): void { Object.assign(this.rig, { mode: 'walk', wx: x, wz: z, wb: bearing, wt: -1.5, eye }); }
+  /** Stand where an archive photograph was taken from, looking where it looks, and show the sheet beside the reconstruction. */
+  private visitView(v: CityView, a: ArchiveSheet): void {
+    const g = this.ground!;
+    const bearing = (Math.atan2(v.look.x - v.from.x, -(v.look.z - v.from.z)) / D2R + 360) % 360;
+    const dist = Math.hypot(v.look.x - v.from.x, v.look.z - v.from.z) || 1;
+    /* the eye aims at the middle height of what the photograph looks at: the plan's building or tower there, else a man's height */
+    let tall = 6;
+    for (const b of this.plan?.masonry?.buildings ?? []) if (Math.hypot(b.x - v.look.x, b.z - v.look.z) < 30) tall = Math.max(tall, b.h * (b.kind === 'belltower' ? 0.42 : 0.7));
+    for (const t of this.plan?.masonry?.towers ?? []) if (Math.hypot(t.x - v.look.x, t.z - v.look.z) < 30) tall = Math.max(tall, (t.height + (t.tent ?? 0)) * 0.5);
+    const tilt = Math.atan2(g.heightAt(v.look.x, v.look.z) + tall - (g.heightAt(v.from.x, v.from.z) + v.eye), dist) / D2R;
+    this.walkTo(v.from.x, v.from.z, bearing, v.eye);
+    this.rig.wt = Math.max(-30, Math.min(24, tilt));
+    this.showThen(v, a);
+  }
+  private showThen(v: CityView, a: ArchiveSheet): void {
+    const f = this.thenBox;
+    f.className = 'cg-g-then'; f.hidden = false; f.classList.remove('cg-g-then-over');
+    f.replaceChildren();
+    const img = document.createElement('img');
+    img.src = this.o.textures + a.file; img.alt = `${a.title}. ${a.creator}, ${a.date}`; img.decoding = 'async';
+    img.title = 'Наложить на вид реконструкции или вернуть в угол';
+    img.addEventListener('click', () => f.classList.toggle('cg-g-then-over'));
+    const cap = document.createElement('figcaption');
+    const b = document.createElement('b'); b.textContent = `Тогда: ${a.title}`;
+    const when = document.createElement('span'); when.textContent = a.shot;
+    const where = document.createElement('small'); where.textContent = `Точка съёмки: ${v.placed}. Вокруг — реконструкция 1812 г. с той же точки.`;
+    const src = document.createElement('small'); src.textContent = `${a.creator}, ${a.date} · ${a.institution} · ${a.callNumber} · ${a.rights}`;
+    const card = document.createElement('a'); card.href = a.itemUrl; card.target = '_blank'; card.rel = 'noopener'; card.textContent = 'Карточка предмета';
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'cg-g-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Убрать лист');
+    x.addEventListener('click', () => { f.hidden = true; });
+    cap.append(b, when, where, src, card);
+    f.append(x, img, cap);
+    if (!f.isConnected) this.layer.append(f);
+  }
+  /** A touch on the town: the house, the plan's building, the street or the square under it — its card, or nothing. */
+  private cityPick(cx: number, cy: number): void {
+    const box = this.inspectBox;
+    if (!this.city || (!box.hidden && box.dataset.kind === 'figure')) return;
+    const r = this.layer.getBoundingClientRect(), ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1), this.camera);
+    const card = this.city.pick(ray.ray.origin, ray.ray.direction);
+    if (!card) return;
+    this.showCityCard(card);
+  }
+  private showCityCard(c: CityCard): void {
+    const box = this.inspectBox;
+    box.hidden = false; box.dataset.kind = 'city';
+    box.replaceChildren();
+    const k = document.createElement('p'); k.className = 'cg-g-kick'; k.textContent = c.kick;
+    const h = document.createElement('h4'), x = document.createElement('button');
+    h.textContent = c.title; x.type = 'button'; x.className = 'cg-g-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Закрыть');
+    x.addEventListener('click', () => { box.hidden = true; });
+    const dl = document.createElement('dl');
+    for (const l of c.lines) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.head; dd.textContent = l.text; dl.append(dt, dd); }
+    const ev = document.createElement('p'); ev.className = `cg-g-men cg-ev cg-ev-${c.evidence}`; ev.textContent = `Достоверность: ${EVIDENCE_RU[c.evidence]} (${c.evidenceText}).`;
+    box.append(x, k, h, dl, ev);
+  }
   /** The side a point belongs to: the side of the record that stands nearest it. */
   private sideAt(x: number, z: number): string {
     const g = this.ground!;
@@ -1205,7 +1299,7 @@ export class FieldView {
     if (this.crowd) Object.assign(this.crowd.budget, { near: t.near, mid: t.mid, far: t.far });
     this.trees?.setRadius(t.trees);
     if (this.terrainMat) this.terrainMat.uniforms.uTreeR!.value = t.trees;
-    this.grass?.setShare(t.grass);
+    this.grass?.setShare(this.city ? 0 : t.grass);
   }
 
   /** The film of the battle (field3d/director.ts): «фильм» hands the camera and the pace of the clock to the director, who plays
@@ -1408,7 +1502,7 @@ export class FieldView {
     /* in the capture phase: the ground's keys are taken before the film's (they check defaultPrevented) */
     addEventListener('keydown', this.onKeyDown, true); addEventListener('keyup', this.onKeyUp); addEventListener('blur', this.onBlur);
     L.addEventListener('pointerdown', (e) => {
-      if ((e.target as Element).closest('.cg-g-card,.cg-g-pick,.cg-g-credit,.cg-g-inspect,.cg-person-card')) return;
+      if ((e.target as Element).closest('.cg-g-card,.cg-g-pick,.cg-g-credit,.cg-g-inspect,.cg-person-card,.cg-g-then')) return;
       const k = (e.target as Element).closest('[data-k]')?.getAttribute('data-k');
       if (k) { this.select(k); return; }
       L.setPointerCapture(e.pointerId);
@@ -1468,9 +1562,14 @@ export class FieldView {
       const t = this.lastTap;
       if (e.timeStamp - t.t < 320 && Math.hypot(e.clientX - t.x, e.clientY - t.y) < 30) {
         this.lastTap = { t: -1e9, x: 0, y: 0 };
+        clearTimeout(this.tapTimer);
         const hit = this.hit(e);
         if (hit) this.standAt(hit);
-      } else this.lastTap = { t: e.timeStamp, x: e.clientX, y: e.clientY };
+      } else {
+        this.lastTap = { t: e.timeStamp, x: e.clientX, y: e.clientY };
+        /* one touch on the town (not two): what is there */
+        if (this.city) { const cx = e.clientX, cy = e.clientY; clearTimeout(this.tapTimer); this.tapTimer = window.setTimeout(() => this.cityPick(cx, cy), 330); }
+      }
     };
     L.addEventListener('pointerup', end); L.addEventListener('pointercancel', end);
     L.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -1515,9 +1614,11 @@ export class FieldView {
     const r = this.layer.getBoundingClientRect(), ray = new THREE.Raycaster();
     ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), this.camera);
     const card = this.army?.inspect(ray.ray.origin, ray.ray.direction, this.sec) ?? null, box = this.inspectBox;
+    if (!card && box.dataset.kind === 'city') return;
     box.hidden = !card;
     box.replaceChildren();
     if (!card) return;
+    box.dataset.kind = 'figure';
     const h = document.createElement('h4'), x = document.createElement('button');
     h.textContent = card.title; x.type = 'button'; x.className = 'cg-g-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Закрыть');
     x.addEventListener('click', () => { box.hidden = true; });
@@ -1549,6 +1650,9 @@ export class FieldView {
 
 }
 
+/** the town's paving texture before it loads (or on a ground without a town): one empty texel */
+const CITY_NONE = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THREE.RGBAFormat);
+CITY_NONE.needsUpdate = true;
 /* the speeds of the battle's clock on the strip */
 const RATES = [0.25, 1, 10, 60];
 const RATE_NAME: Record<number, string> = { 0.25: '×¼', 1: '×1', 10: '×10', 60: '×60' };

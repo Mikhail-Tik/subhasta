@@ -18,6 +18,87 @@
   "host": "library"
  },
  {
+  "id": "src-loc-iversky-gate-1890s",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Library of Congress, Prints and Photographs Division, Photochrom Print Collection",
+  "title": "Detroit Publishing Co. (фотохром). [The Gate of Notre Dame d'Iberia, Moscow, Russia], между ок. 1890 и ок. 1900 (LOT 13419, no. 061 [P&P]; LC-DIG-ppmsc-03846)",
+  "year": 1890,
+  "url": "https://www.loc.gov/item/2001697454/",
+  "host": "library"
+ },
+ {
+  "id": "src-loc-ilyinsky-square-1890s",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Library of Congress, Prints and Photographs Division, Photochrom Print Collection",
+  "title": "Detroit Publishing Co. (фотохром). [The Place Iljinka, (i.e., Il'inka), Moscow, Russia], между ок. 1890 и ок. 1900 (LOT 13419, no. 063 [P&P]; LC-DIG-ppmsc-03848)",
+  "year": 1890,
+  "url": "https://www.loc.gov/item/2001697456/",
+  "host": "library"
+ },
+ {
+  "id": "src-loc-kremlin-moskvoretsky-1890s",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Library of Congress, Prints and Photographs Division, Photochrom Print Collection",
+  "title": "Photoglob Co., Цюрих (фотохром). Moscou. Le Kremlin, ок. 1890–1906 (LOT 14184, no. 462 [P&P]; LC-DIG-ppmsca-52725)",
+  "year": 1890,
+  "url": "https://www.loc.gov/item/2017660312/",
+  "host": "library"
+ },
+ {
+  "id": "src-loc-kremlin-river-1890s",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Library of Congress, Prints and Photographs Division, Photochrom Print Collection",
+  "title": "Detroit Publishing Co. (фотохром). Moscou. Le Kremlin, между ок. 1890 и ок. 1900 (LOT 13419, no. 058 [P&P]; LC-DIG-ppmsc-03843)",
+  "year": 1890,
+  "url": "https://www.loc.gov/item/2001697451/",
+  "host": "library"
+ },
+ {
+  "id": "src-loc-ivan-veliky-1890s",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Library of Congress, Prints and Photographs Division, Photochrom Print Collection",
+  "title": "Photoglob Co., Цюрих (фотохром). Moscou. Le Tour Iwan Weliky et la Cathédrale de l'Archange, ок. 1890–1906 (LOT 14184, no. 472 [P&P]; LC-DIG-ppmsca-52735)",
+  "year": 1890,
+  "url": "https://www.loc.gov/item/2017660344/",
+  "host": "library"
+ },
+ {
+  "id": "src-loc-spassky-gate-1890s",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Library of Congress, Prints and Photographs Division, Photochrom Print Collection",
+  "title": "Photochrom Print Collection (издатель на карточке не назван). Sacred Gate of the Redeemer, ок. 1890–1906 (LOT 14184, no. 647 [P&P]; LC-DIG-ppmsca-52890)",
+  "year": 1890,
+  "url": "https://www.loc.gov/item/2017660945/",
+  "host": "library"
+ },
+ {
+  "id": "src-loc-smolensk-nikolsky-1912",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+  "title": "С. М. Прокудин-Горский. Smolensk. Nikolʹskīi︠a︡ vorota, 1912 (LC-P87- 22x; LC-DIG-ppem-01278)",
+  "year": 1912,
+  "url": "https://www.loc.gov/item/2018680024/",
+  "host": "library"
+ },
+ {
+  "id": "src-loc-smolensk-cathedral-1912",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+  "title": "С. М. Прокудин-Горский. Kaḟedralʹnyĭ Uspenskīĭ sobor s Kazanskoĭ gory. Smolensk, 1912 (LC-P87- 3060; LC-DIG-ppem-01470)",
+  "year": 1912,
+  "url": "https://www.loc.gov/item/2018680017/",
+  "host": "library"
+ },
+ {
+  "id": "src-loc-smolensk-north-1912",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+  "title": "С. М. Прокудин-Горский. Obshchīĭ vid si︠e︡vernoĭ chasti s kolokolʹni Uspenskago sobora. g. Smolenska, 1912 (LC-P87- 3058; LC-DIG-ppem-02246)",
+  "year": 1912,
+  "url": "https://www.loc.gov/item/2018680015/",
+  "host": "library"
+ },
+ {
   "id": "labaume-1814",
   "sourceType": "memoir",
   "authorOrInstitution": "Э. Лабом (Eugène Labaume), капитан-географ штаба 4-го корпуса",

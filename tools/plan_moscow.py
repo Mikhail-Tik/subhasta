@@ -89,14 +89,43 @@ K, KG = F['kremlin']['line_px'], F['kitay-gorod']['line_px'] + F['kremlin']['lin
 SQUARE = [[3331, 2862], [3422, 2962], [3475, 3000], [3447, 2908], [3398, 2850]]      # Red Square: no houses on it
 H = C['houses']
 keep = [b['px'] for b in C['buildings']]
-quarters = []
-for v in range(v0 - H['reach_px'], v0 + H['reach_px'] + 1, H['lattice_px']):
-    for u in range(u0 - H['reach_px'], u0 + H['reach_px'] + 1, H['lattice_px']):
-        if math.hypot(u - u0, v - v0) > H['reach_px'] or inside((u, v), K) or inside((u, v), SQUARE) or float(np.hypot(*(riv - np.array([u, v], float)).T).min()) < 45: continue
-        if min(math.hypot(u - q[0], v - q[1]) for q in keep) < 50: continue
-        kg = inside((u, v), KG)
-        quarters.append({'id': 'quarter-%d' % (len(quarters) + 1), 'name': 'Квартал', 'at': ll((u, v)), 'church': False, 'houses': H['per_quarter'], 'town': True,
-                         'stone': H['stone_share_kitay'] if kg else H['stone_share'], '_px': [u, v]})
+# v56: the quarters of the plan itself (tools/blocks_moscow.py), not a lattice: each quarter's outline and the edges of it that face a
+# street. Left out: the Kremlin's inside, Red Square, the river and the canal (a quarter mostly on the measured water), strips too
+# thin to hold a house. Each quarter's middle stays a «village» of no houses: the land's yards (field3d/cover.ts) and the fire's seats.
+V56 = os.path.join(ROOT, 'data', 'research', 'v56')
+BL = json.load(open(os.path.join(V56, 'moscow_blocks.json'), encoding='utf-8'))
+ST = json.load(open(os.path.join(V56, 'moscow_streets.json'), encoding='utf-8'))
+AR = json.load(open(os.path.join(V56, 'archive_cities.json'), encoding='utf-8'))
+def loc_of(px):
+    la, ln = ll(px)
+    return np.array([(ln - o['lng']) * kx, (o['lat'] - la) * kz])
+wtree_cell = 40.0
+wgrid = {}
+for q in water:
+    wgrid.setdefault((int(q[0] // wtree_cell), int(q[1] // wtree_cell)), []).append(q)
+def wet(pt, r=22.0):
+    i, j = int(pt[0] // wtree_cell), int(pt[1] // wtree_cell)
+    for a in (i - 1, i, i + 1):
+        for b in (j - 1, j, j + 1):
+            for q in wgrid.get((a, b), ()):
+                if (q[0] - pt[0]) ** 2 + (q[1] - pt[1]) ** 2 < r * r: return True
+    return False
+quarters, blocks, kept_px, dropped = [], [], [], {'kremlin': 0, 'square': 0, 'water': 0, 'thin': 0}
+for b in BL['blocks']:
+    BP = b['px']
+    cu, cv = sum(x for x, _ in BP) / len(BP), sum(y for _, y in BP) / len(BP)
+    if inside((cu, cv), K): dropped['kremlin'] += 1; continue
+    if inside((cu, cv), SQUARE) or sum(inside(q, SQUARE) for q in BP) > len(BP) // 2: dropped['square'] += 1; continue
+    if b['rect_px'][1] < 9 or (b['rect_px'][1] < 16 and b['rect_px'][0] / b['rect_px'][1] > 6): dropped['thin'] += 1; continue
+    probe = [loc_of((cu, cv))] + [loc_of(q) for q in BP[:: max(1, len(BP) // 8)]]
+    if sum(wet(q) for q in probe) > 0.4 * len(probe): dropped['water'] += 1; continue
+    kg = inside((cu, cv), KG)
+    blocks.append({'p': [ll(q) for q in BP], 'f': b['front'], **({'kg': 1} if kg else {})})
+    kept_px.append(BP)
+    quarters.append({'id': 'quarter-%d' % (len(quarters) + 1), 'name': 'Квартал', 'at': ll((cu, cv)), 'church': False, 'houses': 0, 'town': True,
+                     'stone': H['stone_share_kitay'] if kg else H['stone_share']})
+rows = [{'p': [ll(q) for q in r_['px']]} for r_ in BL['rows'] if not inside(r_['px'][0], K)]
+print('quarters of the plan: %d laid, %d rows; left out %s' % (len(blocks), len(rows), dropped))
 import datetime
 T0 = datetime.datetime(1812, 9, 14)
 mins = lambda iso: int((datetime.datetime.fromisoformat(iso) - T0).total_seconds() // 60)
@@ -106,12 +135,11 @@ step = max(1, len(quarters) // cb['count'])
 for i, q in enumerate(quarters[step // 2::step][:cb['count']]):
     # each seat takes fire at its own hour of the first day of the wind (by its number, not by a source) and burns to the rain
     blazes.append({'at': q['at'], 'r': cb['r'], 'from': mins(cb['from']) + (i * 37) % 600, 'to': mins(cb['to']) - (i * 53) % 480, 'strength': cb['strength'], 'drift': cb['drift'], 'record': cb['record'], 'spread': True})
-for q in quarters: del q['_px']
 towers = [{'name': t['name'], 'at': ll(t['px']), 'shape': t['shape'], 'height': t['height'], 'gate': t['gate'], 'tent': t['tent'], 'evidence': t['evidence'], 'placed': t['placed'],
            'sources': ['%s, с. %s' % (x['edition'], x['page']) for x in t['sources']]} for t in C['towers']]
 buildings = []
 for b_ in C['buildings']:
-    d = {k: b_[k] for k in ('kind', 'name', 'w', 'l', 'h', 'evidence', 'placed') if k in b_}
+    d = {k: b_[k] for k in ('kind', 'name', 'w', 'l', 'h', 'evidence', 'placed', 'note') if k in b_}
     d['at'] = ll(b_['px']); d['yaw'] = b_.get('yaw', 0) + tie['turn_deg']
     if 'poly_px' in b_: d['poly'] = [ll(q) for q in b_['poly_px']]
     if 'to_px' in b_: d['to'] = ll(b_['to_px'])
@@ -127,13 +155,102 @@ out = {'format': 'chronoglobe plan of the time on the ground grid, v1', 'battle'
        'evidence': 'documented', 'certainty': 'S',
        'note': ('Документ: «%s» — %s; экземпляр Библиотеки Конгресса (2018759395). План привязан к рельефу по Москве-реке: масштаб — по линейке плана, поворот и сдвиг — так, чтобы ось реки с листа легла в измеренную воду (%d %% точек оси в воде); ошибка привязки — ±%d м (девять точек из десяти), худшая точка — %d м. '
                 'Стены Кремля и Китай-города — по следу на плане; высота и толщина — в пределах таблицы С. П. Бартенева (1912, с. 41). Башни стоят на знаках плана; имя дано только тем, чьё описание у Бартенева сверено по странице. Высоты башен, шатры и облик соборов — реконструкция: чисел в сверенных источниках пакета нет. '
-                'Храмы Соборной площади названы по взаимному положению знаков: на плане они не подписаны. Дома — схема: кварталы по сетке, доля каменных условная, улиц плана нет. Очаги пожара: названные источником места стоят на своих местах; «четыре конца города» разложены по застройке равномерно — это не места из источника. '
+                'Храмы Соборной площади названы по взаимному положению знаков: на плане они не подписаны. Кварталы — по плану 1830 г., прочитаны со скана машинно (tools/blocks_moscow.py); дома вдоль красных линий кварталов — реконструкция: их число, тип и облик, доля каменных условная (источника с долей у пакета нет). Улицы и площади — бумага плана между кварталами; мощение — реконструкция, кроме Красной площади (камень с 1804 г.: Бартенев 1912, с. 78). Лавки вдоль кремлёвской стены — по Бартеневу (с. 78), их длина и облик — реконструкция. Очаги пожара: названные источником места стоят на своих местах; «четыре конца города» разложены по застройке равномерно — это не места из источника. '
                 'План составлен в 1830 г., после восстановления взорванного в октябре 1812 г.; рельеф под городом — оценка (сегодняшняя застройка снята), вода и набережные — сегодняшние.')
                % (P['title'], P['date'].split(';')[0], round(inwater * 100), err, round(float(dist.max()))),
        'blazes': blazes,
        'masonry': {'walls': [
            {'id': 'kremlin', 'name': 'Стена Кремля', 'line': [ll(q) for q in F['kremlin']['line_px']], 'height': 13.0, 'thickness': 4.0},
            {'id': 'kitay-gorod', 'name': 'Стена Китай-города', 'line': [ll(q) for q in F['kitay-gorod']['line_px']], 'height': round(21 * FT, 1), 'thickness': round(20 * FT, 1)}], 'towers': towers, 'buildings': buildings}}
+# the shops along the Kremlin wall on Red Square (Bartenev 1912, p. 78): two runs, from the Nikolskaya tower to the Senate tower and
+# on to the Spasskaya, 14–30 m off the wall on the filled moat, broken at the towers
+SH = ST['shops_on_red_square']
+TW = {t['name']: t['px'] for t in C['towers']}
+a_, m_, b_ = np.array(TW['Никольская башня'], float), np.array(TW['Сенатская башня'], float), np.array(TW['Спасская башня'], float)
+off0, off1 = SH['off_wall_m'][0] / tie['scale_m_per_px'], SH['off_wall_m'][1] / tie['scale_m_per_px']
+sq_mid = np.mean(np.array(SQUARE, float), 0)
+for p0, p1 in ((a_, m_), (m_, b_)):
+    d_ = (p1 - p0) / np.linalg.norm(p1 - p0)
+    nrm = np.array([-d_[1], d_[0]])
+    if np.dot(sq_mid - (p0 + p1) / 2, nrm) < 0: nrm = -nrm
+    gap = 12 / tie['scale_m_per_px']
+    q0, q1 = p0 + d_ * gap, p1 - d_ * gap
+    poly = [q0 + nrm * off0, q1 + nrm * off0, q1 + nrm * off1, q0 + nrm * off1]
+    buildings.append({'kind': 'rows', 'name': SH['name'], 'h': SH['h'], 'evidence': SH['evidence'], 'placed': SH['placed'], 'at': ll(tuple((q0 + q1) / 2 + nrm * (off0 + off1) / 2)),
+                      'yaw': 0, 'poly': [ll(tuple(q)) for q in poly], 'arcade': True, 'note': SH['mentioned_only'],
+                      'sources': ['%s, с. %s' % (x['edition'], x['page']) for x in SH['sources']]})
+for b_ in buildings:
+    if b_['name'] == 'Торговые ряды': b_['arcade'] = True
+# the paving: the streets' paper of the plan (moscow_blocks_streets.png), the squares, the quarters, laid on the ground's own frame
+from PIL import Image, ImageDraw
+Image.MAX_IMAGE_PIXELS = None
+spx = np.asarray(Image.open(os.path.join(V56, 'moscow_blocks_streets.png')).convert('L')) > 127
+# specks of paper inside a garden's or a building's hatching are not streets: a street is one wide band, kept when it is bigger than
+# 400 pixels of the scan (≈ 2 000 m²)
+from scipy import ndimage
+lab_, nlab_ = ndimage.label(spx)
+size_ = ndimage.sum(spx, lab_, np.arange(1, nlab_ + 1))
+spx = np.isin(lab_, 1 + np.nonzero(size_ >= 400)[0])
+ox_, oy_ = BL['anchor_px'][0] - BL['reach_px'], BL['anchor_px'][1] - BL['reach_px']
+ca = loc_of((u0, v0))
+N, HALF = 2048, 2400.0
+rect = [round(float(ca[0] - HALF), 1), round(float(ca[1] - HALF), 1), round(float(ca[0] + HALF), 1), round(float(ca[1] + HALF), 1)]
+gx = rect[0] + (np.arange(N) + 0.5) * (2 * HALF / N)
+gz = rect[1] + (np.arange(N) + 0.5) * (2 * HALF / N)
+XX, ZZ = np.meshgrid(gx, gz)
+lat_a0, lng_a0 = tie['anchor_ll']
+e_ = (XX - ((lng_a0 - o['lng']) * kx)) * math.cos(math.radians(lat_a0)) / math.cos(math.radians(o['lat']))
+n_ = -(ZZ - ((o['lat'] - lat_a0) * kz))
+ex_, ey_ = e_ * math.cos(gth) + n_ * math.sin(gth), e_ * math.sin(gth) - n_ * math.cos(gth)
+PU, PV = u0 + ex_ / tie['scale_m_per_px'], v0 + ey_ / tie['scale_m_per_px']
+iu, iv = np.round(PU - ox_).astype(int), np.round(PV - oy_).astype(int)
+okp = (iu >= 0) & (iv >= 0) & (iu < spx.shape[1]) & (iv < spx.shape[0])
+street = np.zeros((N, N), bool)
+street[okp] = spx[iv[okp], iu[okp]]
+def raster(polys_px):
+    im = Image.new('L', (spx.shape[1], spx.shape[0]), 0)
+    dr = ImageDraw.Draw(im)
+    for PP in polys_px: dr.polygon([(x - ox_, y - oy_) for x, y in PP], fill=255)
+    a = np.asarray(im) > 127
+    out_ = np.zeros((N, N), bool); out_[okp] = a[iv[okp], iu[okp]]
+    return out_
+kremlin_in = raster([K])
+square = raster([SQUARE]) | kremlin_in
+inq = raster(kept_px) & ~kremlin_in & ~square
+street &= ~kremlin_in
+# the measured water is not paved (the river's band of paper on the plan lies under the water)
+wmask = np.zeros((N, N), bool)
+wi_ = np.round((water[:, 0] - rect[0]) / (2 * HALF / N)).astype(int); wj_ = np.round((water[:, 1] - rect[1]) / (2 * HALF / N)).astype(int)
+ok_ = (wi_ >= 0) & (wj_ >= 0) & (wi_ < N) & (wj_ < N)
+for di in range(-6, 7):
+    for dj in range(-6, 7):
+        a_i, a_j = np.clip(wi_[ok_] + di, 0, N - 1), np.clip(wj_[ok_] + dj, 0, N - 1)
+        wmask[a_j, a_i] = True
+street &= ~wmask
+rgb = np.stack([street, square & ~wmask, inq & ~street], -1).astype(np.uint8) * 255
+mask_path = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'moscow-city1830.png')
+Image.fromarray(rgb, 'RGB').save(mask_path, optimize=True)
+print('paving: %d × %d texels over %.0f m; streets %.1f %%, squares %.1f %%, quarters %.1f %%; %d KB' % (N, N, 2 * HALF, street.mean() * 100, square.mean() * 100, inq.mean() * 100, os.path.getsize(mask_path) // 1024))
+ED = {**reg['editions_battle'], **ST['editions']}
+ED_TXT = {k: '%s. %s' % (v.get('author_or_institution', ''), v['title']) for k, v in ED.items()}
+def cites(lst): return [{'cite': '%s, с. %s' % (ED_TXT.get(x['edition'], x['edition']), x['page']), 'flag': x['flag'], 'says': x.get('says', '')} for x in lst]
+city = {
+    'blocks': blocks, 'rows': rows,
+    'blocksNote': BL['what'] + ' ' + BL['limits'],
+    'paving': {'file': 'field/moscow-city1830.png', 'rect': rect, 'note': ST['paving_streets']['note']},
+    'streets': [{'id': t['id'], 'name': t['name'], 'line': [ll(q) for q in t['px']], 'width': t['width_m'], 'named': t['named'],
+                 'label': t.get('plan_label', ''), 'in1812': cites(t.get('in_1812', [])), 'after': cites([t['after']]) if t.get('after') else []} for t in ST['streets']],
+    'squares': [{'id': q['id'], 'name': q['name'], **({'poly': [ll(x) for x in q['px']]} if 'px' in q else {}), **({'at': ll(q['label_px'])} if 'label_px' in q else {}),
+                 **({'kremlin': [ll(x) for x in K]} if q.get('kremlin') else {}), 'placed': q['placed'], 'evidence': q['evidence'], 'sources': cites(q['sources']),
+                 'note': q.get('mentioned_only', '')} for q in ST['squares']],
+    'views': [{'sheet': it['id'], 'from': ll(it['view']['from_px']), 'look': ll(it['view']['look_px']), 'eye': it['view']['eye'], 'placed': it['view']['placed']}
+              for it in AR['items'] if it['ground'] == 'moscow' and it.get('flag') in ('V', 'S')],
+    'editions': ED_TXT,
+    'planDate': '1830',
+}
+out['city'] = city
+out['villages'] = quarters
+out['masonry']['buildings'] = buildings
 path = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'moscow-plan1812.json')
 json.dump(out, open(path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print('tie written; wrote', os.path.relpath(path, ROOT), 'Kremlin at', tie['anchor_ll'])
+print('tie written; wrote', os.path.relpath(path, ROOT), 'Kremlin at', tie['anchor_ll'], '%d KB' % (os.path.getsize(path) // 1024))

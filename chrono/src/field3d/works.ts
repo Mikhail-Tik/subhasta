@@ -283,17 +283,53 @@ export function buildWorks(g: Ground, works: Work[], villages: Village[], masonr
     for (const b of masonry.buildings) {
       const y0 = g.heightAt(b.x, b.z) - 0.6;
       if (b.kind === 'cathedral') {
-        /* a cross-in-square church: the white cube, three apses to the east, five gilt domes */
+        /* a cross-in-square church: the white cube divided by pilasters into three bays a side, each bay crowned by a rounded gable
+           (zakomara), a slit window in each bay; three apses to the east; five gilt domes on drums */
         boxOn(b.x, b.z, b.yaw, -b.l / 2, b.l / 2, -b.w / 2, b.w / 2, y0, 0, b.h, WHITE, 3);
         const c = Math.cos(b.yaw), sn = Math.sin(b.yaw), at = (a: number, d: number): [number, number] => [b.x + c * a - sn * d, b.z + sn * a + c * d];
-        for (const d of [-b.w * 0.3, 0, b.w * 0.3]) { const [ax, az] = at(b.l / 2, d); lathe(ax, az, y0, [[b.w * 0.16, 0], [b.w * 0.16, b.h * 0.8], [0, b.h * 0.95]], 10, WHITE, 3); }
+        const P3 = (a: number, d: number, h: number): THREE.Vector3 => { const [x, z] = at(a, d); return V(x, y0 + h, z); };
+        /* each façade: [its middle along a or d, its half-length, which axis it runs along, its outward sign] */
+        for (const [axis, half, side] of [['a', b.l / 2, -1], ['a', b.l / 2, 1], ['d', b.w / 2, -1], ['d', b.w / 2, 1]] as const) {
+          const span = axis === 'a' ? b.l : b.w, off = axis === 'a' ? b.w / 2 : b.l / 2, bay = span / 3;
+          const F = (u: number, h: number, out = 0): THREE.Vector3 => axis === 'a' ? P3(u, side * (off + out), h) : P3(side * (off + out), u, h);
+          const quad = (p0: THREE.Vector3, p1: THREE.Vector3, p2: THREE.Vector3, p3: THREE.Vector3, rgb: [number, number, number], k: number): void => { m.quad(p0, p1, p2, p3, rgb, k); m.quad(p3, p2, p1, p0, rgb, k); };
+          for (let i = 0; i < 3; i++) {
+            const u0 = -span / 2 + i * bay, u1 = u0 + bay, uc = (u0 + u1) / 2, r = bay / 2;
+            /* the zakomara: a half-disc over the bay, its rim a little proud of the wall */
+            const ring: THREE.Vector3[] = [];
+            for (let q = 0; q <= 10; q++) { const t = Math.PI - (q / 10) * Math.PI; ring.push(F(uc + Math.cos(t) * r, b.h + Math.sin(t) * r * 0.9, 0.05)); }
+            for (let q = 0; q < 10; q++) m.tri(F(uc, b.h, 0.05), ring[q]!, ring[q + 1]!, WHITE, 3), m.tri(F(uc, b.h, 0.05), ring[q + 1]!, ring[q]!, WHITE, 3);
+            /* the rim's lead roof over the zakomara, from the rim back to the drum */
+            for (let q = 0; q < 10; q++) quad(ring[q]!, ring[q + 1]!, P3(0, 0, b.h + r * 0.55), P3(0, 0, b.h + r * 0.55), [0.7, 0.62, 0.36], 4);
+            /* the slit window, dark, at two thirds of the height */
+            quad(F(uc - 0.45, b.h * 0.52, 0.06), F(uc + 0.45, b.h * 0.52, 0.06), F(uc + 0.45, b.h * 0.76, 0.06), F(uc - 0.45, b.h * 0.76, 0.06), [0.1, 0.09, 0.09], 4);
+            /* the pilaster at the bay's edge */
+            if (i > 0) quad(F(u0 - 0.6, 0, 0.12), F(u0 + 0.6, 0, 0.12), F(u0 + 0.6, b.h, 0.12), F(u0 - 0.6, b.h, 0.12), [0.95, 0.93, 0.87], 3);
+          }
+          void half;
+        }
+        for (const d of [-b.w * 0.3, 0, b.w * 0.3]) { const [ax, az] = at(b.l / 2, d); lathe(ax, az, y0, [[b.w * 0.16, 0], [b.w * 0.16, b.h * 0.8], [b.w * 0.12, b.h * 0.86], [0, b.h * 0.95]], 12, WHITE, 3); }
         const r = b.w * 0.14;
-        { const [ax, az] = at(0, 0); dome(ax, az, y0 + b.h, r * 1.35, GOLD, r * 2.6); }
-        for (const [a, d] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) { const [ax, az] = at(a * b.l * 0.3, d * b.w * 0.3); dome(ax, az, y0 + b.h, r, GOLD, r * 1.7); }
+        { const [ax, az] = at(0, 0); dome(ax, az, y0 + b.h + r * 0.4, r * 1.35, GOLD, r * 2.6); }
+        for (const [a, d] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) { const [ax, az] = at(a * b.l * 0.3, d * b.w * 0.3); dome(ax, az, y0 + b.h + r * 0.3, r, GOLD, r * 1.7); }
       } else if (b.kind === 'belltower') {
-        /* a pillar of eight-sided tiers narrowing upward under one gilt dome (b.h — the whole height) */
+        /* a pillar of eight-sided tiers narrowing upward under one gilt dome (b.h — the whole height); the two upper tiers are the
+           belfries, open in an arch on each of their eight faces */
         const r = b.w / 2, H = b.h;
         lathe(b.x, b.z, y0, [[r, 0], [r * 0.94, H * 0.45], [r * 0.78, H * 0.46], [r * 0.72, H * 0.66], [r * 0.58, H * 0.67], [r * 0.52, H * 0.8]], 8, WHITE, 3, Math.PI / 8);
+        for (const [h0, h1, rr] of [[H * 0.36, H * 0.44, r * 0.95], [H * 0.56, H * 0.645, r * 0.74], [H * 0.71, H * 0.775, r * 0.57]] as const) {
+          for (let i = 0; i < 8; i++) {
+            const a = (i / 8) * Math.PI * 2, nx = Math.cos(a), nz = Math.sin(a), tx = -nz, tz = nx, half = rr * 0.26;
+            const ap = (u: number, h: number): THREE.Vector3 => V(b.x + nx * (rr * 0.93 + 0.08) + tx * u, y0 + h, b.z + nz * (rr * 0.93 + 0.08) + tz * u);
+            const top = h1 - half;
+            const D: [number, number, number] = [0.08, 0.07, 0.07];
+            m.quad(ap(-half, h0), ap(half, h0), ap(half, top), ap(-half, top), D, 4); m.quad(ap(-half, top), ap(half, top), ap(half, h0), ap(-half, h0), D, 4);
+            for (let q = 0; q < 6; q++) {
+              const t0 = Math.PI - (q / 6) * Math.PI, t1 = Math.PI - ((q + 1) / 6) * Math.PI, A = ap(0, top), B = ap(Math.cos(t0) * half, top + Math.sin(t0) * half), C = ap(Math.cos(t1) * half, top + Math.sin(t1) * half);
+              m.tri(A, B, C, D, 4); m.tri(A, C, B, D, 4);
+            }
+          }
+        }
         dome(b.x, b.z, y0 + H * 0.8, r * 0.5, GOLD, H * 0.07);
       } else if (b.kind === 'tentchurch') {
         /* a tall tent over the middle and eight chapels round it, each under its own coloured dome */
@@ -305,8 +341,22 @@ export function buildWorks(g: Ground, works: Work[], villages: Village[], masonr
           lathe(cx, cz, y0, [[r * 0.17, 0], [r * 0.17, hh]], 8, RED, 5);
           dome(cx, cz, y0 + hh, r * 0.15, [GOLD, BLUE, TILE, RED][i % 4]!, r * 0.2);
         }
+      } else if (b.kind === 'rotunda' && b.h < 4) {
+        /* a low round stone platform (Лобное место): its wall, a parapet round the top with a gap for the steps, the flight down */
+        const r = b.w / 2;
+        lathe(b.x, b.z, y0, [[r, 0], [r, b.h + 0.6], [r - 0.6, b.h + 0.6], [0, b.h + 0.6]], 24, WHITE, 3);
+        for (let i = 0; i < 24; i++) {
+          if (i >= 22) continue;
+          const a0 = (i / 24) * Math.PI * 2 + b.yaw, a1 = ((i + 1) / 24) * Math.PI * 2 + b.yaw, P = (a: number, rr: number, h: number): THREE.Vector3 => V(b.x + Math.cos(a) * rr, y0 + h, b.z + Math.sin(a) * rr);
+          for (const [r0, r1] of [[r, r], [r - 0.45, r - 0.45]] as const) { m.quad(P(a1, r1, b.h + 0.6), P(a0, r0, b.h + 0.6), P(a0, r0, b.h + 1.6), P(a1, r1, b.h + 1.6), WHITE, 3); m.quad(P(a0, r0, b.h + 0.6), P(a1, r1, b.h + 0.6), P(a1, r1, b.h + 1.6), P(a0, r0, b.h + 1.6), WHITE, 3); }
+          m.quad(P(a0, r, b.h + 1.6), P(a1, r, b.h + 1.6), P(a1, r - 0.45, b.h + 1.6), P(a0, r - 0.45, b.h + 1.6), WHITE, 3);
+        }
+        const a = (23 / 24) * Math.PI * 2 + b.yaw, ca = Math.cos(a), sa = Math.sin(a);
+        for (let k = 0; k < 6; k++) boxOn(b.x + ca * (r + 0.5 + k * 0.45), b.z + sa * (r + 0.5 + k * 0.45), a, -0.25, 0.25, -1.4, 1.4, y0, 0, b.h + 0.6 - k * (b.h + 0.6) / 6, WHITE, 3);
       } else if (b.kind === 'rotunda') {
         lathe(b.x, b.z, y0, [[b.w / 2, 0], [b.w / 2, b.h], [b.w * 0.46, b.h * 1.05], [b.w * 0.3, b.h * 1.3], [0, b.h * 1.42]], 16, WHITE, 3);
+      } else if (b.arcade) {
+        /* trading rows with an arcade: field3d/city.ts draws them with the town */
       } else if (b.kind === 'bridge' && b.to) {
         /* a deck from bank to bank on piers every ≈ 28 m (the number of spans is a scheme) */
         const dxx = b.to.x - b.x, dzz = b.to.z - b.z, len = Math.hypot(dxx, dzz) || 1, yaw = Math.atan2(dzz, dxx), n = Math.max(2, Math.round(len / 28));
@@ -328,6 +378,20 @@ export function buildWorks(g: Ground, works: Work[], villages: Village[], masonr
         }
       } else {
         boxOn(b.x, b.z, b.yaw, -b.l / 2, b.l / 2, -b.w / 2, b.w / 2, y0, 0, b.h, b.kind === 'rows' ? WHITE : [0.87, 0.8, 0.62], 3, IRON);
+        /* the windows of a hall: rows of tall dark windows in white surrounds, a storey every ≈ 5 m (a scheme: the plan gives
+           the footprint, not the façade) */
+        const c = Math.cos(b.yaw), sn = Math.sin(b.yaw), storeys = Math.max(1, Math.floor(b.h / 5));
+        const P = (a: number, d: number, h: number): THREE.Vector3 => V(b.x + c * a - sn * d, y0 + h, b.z + sn * a + c * d);
+        const both = (p0: THREE.Vector3, p1: THREE.Vector3, p2: THREE.Vector3, p3: THREE.Vector3, rgb: [number, number, number], k: number): void => { m.quad(p0, p1, p2, p3, rgb, k); m.quad(p3, p2, p1, p0, rgb, k); };
+        for (const [along, half, off] of [[true, b.l / 2, b.w / 2], [false, b.w / 2, b.l / 2]] as const) for (const sd of [-1, 1]) {
+          const n = Math.floor((half * 2 - 4) / 4.2);
+          for (let i = 0; i < n; i++) for (let st = 0; st < storeys; st++) {
+            const u = -half + 2 + (i + 0.5) * ((half * 2 - 4) / n), h0 = 1.6 + st * 5 + (b.h - storeys * 5) / 2, h1 = h0 + 2.6;
+            const Q = (uu: number, hh: number, o: number): THREE.Vector3 => along ? P(uu, sd * (off + o), hh) : P(sd * (off + o), uu, hh);
+            both(Q(u - 0.85, h0 - 0.2, 0.06), Q(u + 0.85, h0 - 0.2, 0.06), Q(u + 0.85, h1 + 0.25, 0.06), Q(u - 0.85, h1 + 0.25, 0.06), WHITE, 3);
+            both(Q(u - 0.6, h0, 0.09), Q(u + 0.6, h0, 0.09), Q(u + 0.6, h1, 0.09), Q(u - 0.6, h1, 0.09), [0.1, 0.11, 0.13], 4);
+          }
+        }
       }
     }
     for (const t of masonry.towers) {
