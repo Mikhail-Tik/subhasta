@@ -11,7 +11,8 @@
    (`.cg-person-card`) — is a sheet too: it takes the sheet's place and look (dock.css), gets a × when it has none, Esc puts it
    away, and it and the dock's own sheet are never open together. Putting it away clicks its own × when it has one, else hides
    it; either way it hears `cg-close`. */
-const OUTSIDE = '.cg-g-inspect, .cg-person-card';
+const OUTSIDE = '.cg-g-inspect, .cg-person-card:not(.cg-sheet .cg-person-card)';
+const OWN_X = '.cg-x:not(.cg-outside-x), .cg-g-x, .cg-pc-x, [data-close]';
 
 export interface Sheet {
   id: string;
@@ -323,7 +324,7 @@ export class Dock {
   private outsideChanged(): void {
     const shown = this.outsideShown();
     for (const e of shown) {
-      if (e.querySelector(':scope > .cg-x, :scope > .cg-sheet-x, :scope > [data-close]')) continue;
+      if (e.querySelector(`.cg-sheet-x, ${OWN_X}`)) continue;
       const x = el('button', 'cg-sheet-x cg-outside-x', '×');
       x.type = 'button'; x.setAttribute('aria-label', 'Закрыть (Esc)'); x.title = 'Закрыть (Esc)';
       x.addEventListener('click', () => this.closeOutside(e));
@@ -335,7 +336,7 @@ export class Dock {
   }
   /** Puts a card from outside away: its own × when it has one, else hidden; it hears `cg-close` either way. */
   private closeOutside(e: HTMLElement): void {
-    const own = e.querySelector<HTMLElement>(':scope .cg-x:not(.cg-outside-x), :scope [data-close]');
+    const own = e.querySelector<HTMLElement>(OWN_X);
     if (own) own.click();
     if (this.outsideShown().includes(e)) e.hidden = true;
     e.dispatchEvent(new CustomEvent('cg-close', { bubbles: true }));

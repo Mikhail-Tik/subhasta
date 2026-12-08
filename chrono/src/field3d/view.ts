@@ -20,10 +20,12 @@ import { D2R } from '../core/math';
 import { PALETTE } from '../globe/tokens';
 import type { ArchiveSheet, AtmosphereSpan, BattleUnit, Evidence, FieldFeature, Lesson, LessonPerspective, LiteraryLine, TacticalBattle } from '../types/chronoglobe';
 import { GroundLesson, type Seen } from './lesson';
+import { GroundTactics } from './tactics';
 import { sight } from './sight';
 import { AIR_GLSL, airOf, dayOfYear, localSun, MATERIAL, skyDome } from './common';
 import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from './crowd';
-import { Army } from './army';
+import { ARMY_NOTES, Army } from './army';
+import { Director } from './director';
 import { Cover } from './cover';
 import { Ground, groundBytes, type GroundManifest, ShadowMap, type Stream, TERRAIN_FS, TERRAIN_VS } from './ground';
 import { Narrator, type Voice } from './narrator';
@@ -32,6 +34,7 @@ import { Smoke } from './smoke';
 import { Fire } from './fire';
 import { Grass, Trees } from './trees';
 import { readPlan, type PlanLayer } from './plan1812';
+import { evidenceRu, Persons } from './persons';
 import { buildRoads, buildWorks, roadMaterial, type Village, worksMaterial, type Work } from './works';
 import './view.css';
 
@@ -72,6 +75,8 @@ export interface FieldViewOptions {
   sheet?(open: boolean): void;
   /** «Только поле» turned on or off: the page puts its sheet away */
   onClean?(on: boolean): void;
+  /** the film paused: the synchrony of the minute's day («В это же время») */
+  sameTime?(m: number): void;
 }
 
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -94,6 +99,8 @@ export class FieldView {
   private readonly marks = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   private readonly card = document.createElement('section');
   private readonly pickCard = document.createElement('aside');
+  /** on the paused field, a figure touched: its unit, dress, weapon (field3d/army.ts, inspect) */
+  private readonly inspectBox = document.createElement('aside');
   private readonly readout = document.createElement('p');
   private readonly scene = new THREE.Scene();
   private readonly camera = new THREE.PerspectiveCamera(45, 1, 0.3, 70000);
@@ -108,6 +115,8 @@ export class FieldView {
   private army: Army | null = null;
   private smoke: Smoke | null = null;
   private fire: Fire | null = null;
+  /** the commanders themselves where the records put their headquarters, and those beside them (field3d/persons.ts) */
+  private persons: Persons | null = null;
   /** the battle's time in seconds: everything on the ground is a function of it; it runs at `rate` × real time when live */
   private sec = 0;
   private rate = 1;
@@ -129,6 +138,12 @@ export class FieldView {
   private rig = { mode: 'orbit' as 'orbit' | 'walk', tx: 0, tz: 0, dist: 6000, pitch: 34, bearing: 290, wx: 0, wz: 0, wb: 0, wt: -2, eye: 1.7 };
   /** 2.3 — the lesson on the ground, where the cartridge has one for this battle */
   private groundLesson: GroundLesson | null = null;
+  /** the film of the battle (field3d/director.ts): while it directs, its camera stands over the rig and its pace over the clock */
+  private film: Director | null = null;
+  private villages: Village[] = [];
+  /** «Тактика сверху» (field3d/tactics.ts): while it is on, the camera stands straight over the field, north up */
+  private tactics: GroundTactics | null = null;
+  private rigBefore: typeof this.rig | null = null;
   private readonly cleanButton = document.createElement('button');
   private clean = false;
   private setClean(on: boolean): void {
@@ -180,6 +195,7 @@ export class FieldView {
     this.layer.append(this.marks);
     this.buildCard();
     this.pickCard.className = 'cg-g-pick'; this.pickCard.hidden = true;
+    this.inspectBox.className = 'cg-g-inspect'; this.inspectBox.hidden = true; this.layer.append(this.inspectBox);
     /* the relief's notice, as its licence asks. On a phone one line; a touch opens the whole text (notice and disclaimer) */
     const credit = document.createElement('p');
     credit.className = 'cg-g-credit';
@@ -250,6 +266,7 @@ export class FieldView {
     });
     /* the armies of the records, and the smoke of their fire */
     this.army = new Army(this.o.battle, g, crowd, this.o.ix, 1, works);
+    for (const t of this.army.ledgerNotes()) { const p = document.createElement('p'); p.textContent = t; this.card.querySelector('.cg-g-how')?.append(p); }
     this.smoke = new Smoke(crowd.uniforms, 14000);
     this.scene.add(this.smoke.mesh);
     this.owned.push(this.smoke);
@@ -279,7 +296,12 @@ export class FieldView {
       const p = document.createElement('p');
       p.textContent = `Доли на всей измеренной суше: лес ${pc(sh.wood)}, луга ${pc(sh.meadow)}, кусты ${pc(sh.shrub)}, дворы ${pc(sh.yard)}, остальное — пашня.`;
       how?.append(p);
-      if (plan && this.cover.planShares) {
+      if (plan?.meta.note) {
+        /* a ground whose plan file brings its own words (what was tied, how well, what is reconstruction) */
+        const q = document.createElement('p');
+        q.textContent = plan.meta.note;
+        how?.append(q);
+      } else if (plan && this.cover.planShares) {
         const m = plan.meta, ps = this.cover.planShares, q = document.createElement('p');
         q.textContent = `Документ: «${m.title}», ${m.author}, ${m.year} (${m.in}); скан экземпляра Библиотеки Конгресса — ${m.scan.read_url}. `
           + `Привязка к рельефу: ${m.tie.method}; ${m.tie.pairs} пар, ошибка ±${m.tie.rmsMetres} м (проверка по газетирной точке села Бородино — ${Math.round(m.tie.checkMetres)} м). `
@@ -328,6 +350,9 @@ export class FieldView {
     this.trees = new Trees(g, cover, lightShared, 1100);
     this.grass = new Grass(lightShared, cover.tex, g.grid);
     this.scene.add(this.trees.mesh, this.grass.mesh);
+    this.persons = new Persons({ battle: this.o.battle, ix: this.o.ix, heightAt: (x, z) => g.heightAt(x, z), toLocal: (la, ln) => g.toLocal(la, ln), facing: (x, z, side) => this.facing(x, z, side), shared: lightShared });
+    this.scene.add(this.persons.group);
+    this.owned.push(this.persons);
     let q: Quality = 'auto';
     try { const v = localStorage.getItem('cg-ground-quality'); if (v === 'high' || v === 'mid' || v === 'low') q = v; } catch { /* no storage */ }
     this.setQuality(q);
@@ -342,8 +367,10 @@ export class FieldView {
         }
         return yaw;
       };
-      const villages: Village[] = (this.plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, houses: 14, church: v.church, yaw: roadsNear(v.x, v.z) }));
-      const wg = buildWorks(g, works, villages), wm = worksMaterial(lightShared);
+      const villages: Village[] = (this.plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, houses: v.houses ?? 14, church: v.church, yaw: roadsNear(v.x, v.z) }));
+      this.villages = villages;
+      /* a fortress wall and its towers, where the plan's file lays them on this ground (Smolensk, the Kremlin) */
+      const wg = buildWorks(g, works, villages, this.plan?.masonry ?? null), wm = worksMaterial(lightShared);
       this.scene.add(new THREE.Mesh(wg, wm));
       this.owned.push(wg, wm);
       if (this.plan?.roads.length) {
@@ -418,8 +445,9 @@ export class FieldView {
     (cu.uMistGlow!.value as THREE.Color).copy(air.sunColour).multiplyScalar(0.6 * Math.min(1, up * 10));
     (cu.uSunAir!.value as THREE.Vector3).copy(this.sunNow);
     this.drawAir();
-    this.units = unitsAt(b, this.sec / 60).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
-    /* the roads the units came by (dashed) and where they are going (an arrow), laid on the ground */
+    /* the roads the units came by (dashed) and where they are going (an arrow), laid on the ground — as of the minute, so the
+       lines are the same whether the clock jumped to it or played into it */
+    this.units = unitsAt(b, Math.floor(this.sec / 60)).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
     const lines: Line[] = [];
     for (const x of this.units) {
       const col = new THREE.Color(this.colourOf(x.u.side));
@@ -444,6 +472,8 @@ export class FieldView {
   }
 
   dispose(): void {
+    this.film?.dispose();
+    this.tactics?.dispose();
     this.o.host.classList.remove('cg-clean');
     this.dead = true;
     cancelAnimationFrame(this.raf);
@@ -515,12 +545,24 @@ export class FieldView {
     this.post.render(r, this.scene, this.camera, this.sec);
     this.narrator?.update(this.sec / 60, this.rate);
     this.draw(w, h, above);
+    this.tactics?.draw(this.camera, w, h, this.sec / 60);
   };
 
   /* ───────── the camera ───────── */
   private steer(dt: number): void {
     const g = this.ground!, rig = this.rig;
     const want = this.want, at = this.at;
+    /* the film: the director's camera over the rig and its pace over the clock, while it holds the camera */
+    if (this.film) {
+      this.film.frame(this.sec, this.rate);
+      if (this.film.directing) {
+        if (this.rate > 0) this.rate = this.film.rate(this.sec / 60);
+        this.film.place(this.camera, this.sec, dt);
+        this.pos.copy(this.camera.position); this.look.copy(this.film.look);
+        return;
+      }
+    }
+    if (this.tactics) Object.assign(rig, { mode: 'orbit', pitch: 89.6, bearing: 0 });
     if (rig.mode === 'walk') {
       for (const k of this.keys) {
         const run = this.keys.has('shift') ? 5 : 1.6, b = rig.wb * D2R;
@@ -877,6 +919,12 @@ export class FieldView {
       const chief = /Кутузов|Наполеон/.test(who);
       if (on || ((!lesson || chief) && free({ x: s[0] + 18, y: s[1] - 52, w: who.length * 8 + 8, h: 17 }))) labels.push(`<text class="cg-g-who" data-k="hq:${esc(who)}" x="${(s[0] + 19).toFixed(1)}" y="${(s[1] - 39).toFixed(1)}">${esc(who)}</text>`);
     }
+    /* those the sources name beside a commander: their names from near by (field3d/persons.ts) */
+    if (!lesson && this.persons) for (const a of this.persons.at(this.sec / 60)) {
+      if (a.chief || Math.hypot(a.x - cam.position.x, a.z - cam.position.z) > 120) continue;
+      const s = project(a.x, a.y + a.tall + 0.25, a.z);
+      if (s && free({ x: s[0] - a.name.length * 3.4, y: s[1] - 14, w: a.name.length * 6.8, h: 15 })) labels.push(`<text class="cg-g-uname cg-g-suite" text-anchor="middle" data-k="hq:${esc(a.who)}" x="${s[0].toFixed(1)}" y="${(s[1] - 3).toFixed(1)}">${esc(a.name)}</text>`);
+    }
     if (lesson) for (const a of attackers.sort((p, q) => p.d - q.d)) { if (labels.length >= 5) break; if (free(a.box)) labels.push(a.svg); }
     this.marks.innerHTML = out.join('') + labels.join('');
     if (lesson) this.drawLesson();
@@ -964,7 +1012,7 @@ export class FieldView {
     if (!p) { if (!el.hidden) { el.hidden = true; el.dataset.key = ''; this.o.sheet?.(false); } return; }
     const prov = p.kind === 'place' ? p.f.provenance : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.provenance : p.prov;
     const src = prov ? this.o.ix.provenance(prov) : null;
-    const key = p.kind === 'place' ? `p${p.f.id}` : p.kind === 'unit' ? `u${p.x.u.id}${p.x.record}` : `h${p.who}`;
+    const key = p.kind === 'place' ? `p${p.f.id}` : p.kind === 'unit' ? `u${p.x.u.id}${p.x.record}` : `h${p.who}${this.persons?.at(this.sec / 60).filter((a) => a.who === p.who).map((a) => a.from).join('.') ?? ''}`;
     if (el.dataset.key === key && !el.hidden) return;
     el.dataset.key = key;
     const title = p.kind === 'place' ? p.f.name : p.kind === 'unit' ? p.x.u.name : p.who;
@@ -995,6 +1043,23 @@ export class FieldView {
       el.querySelector('.cg-g-src')!.before(men, dress);
     }
     el.setAttribute('aria-label', title);
+    const sum = p.kind === 'hq' ? this.persons?.summary(p.who, this.sec / 60) : null;
+    if (sum) {
+      /* the man himself: how he stands at this hour, what he wears part by part, who is beside him — each with its label and source */
+      const box = document.createElement('section');
+      box.className = 'cg-person-card';
+      const h = document.createElement('h4'); h.textContent = sum.rank ? `${sum.title} — ${sum.rank}` : sum.title;
+      box.append(h);
+      for (const l of sum.lines) {
+        const row = document.createElement('p'); row.className = 'cg-g-men';
+        const b = document.createElement('b'); b.textContent = `${l.head}. `;
+        row.append(b, l.text);
+        if (l.evidence) { const e = document.createElement('i'); e.className = `cg-ev cg-ev-${l.evidence}`; e.textContent = ` ${evidenceRu(l.evidence)}`; row.append(e); }
+        if (l.source) { const c = document.createElement('small'); c.textContent = ` ${l.source}`; row.append(c); }
+        box.append(row);
+      }
+      el.querySelector('.cg-g-src')!.after(box);
+    }
     el.hidden = false;
     /* the record is the page's one sheet while it is open: × or Esc there puts it away and unpicks it */
     this.o.sheet?.(true);
@@ -1077,8 +1142,8 @@ export class FieldView {
       'Укрепления: батарея Раевского — люнет по размерам французского плана 1812 г. в разборе А. А. Парамоновой и А. Л. Александровского (2023, с. 132): фасы по 72 м, фланки по 19 м, горжа закрыта двойным бревенчатым палисадом, 18 орудий; угол на исходящем — реконструкция. Флеши и Шевардинский редут — пока схема в справочной точке (±1 км).',
       'Покров 1812 года в рамке плана Неелова (1839) — леса, дороги и сёла с плана (привязка ±68 м); вне рамки и под ней — реконструкция. План Лабома (1814) — полевой набросок 5–6 сентября; к рельефу пока не привязан. Правила реконструкции: лес — где радарная съёмка видит полог сегодня (участки от гектара), но не у укреплений и не в деревнях; луга — на днищах долин, куда стекает утренний туман, и вдоль ручьёв; кусты — на крутых склонах оврагов; у деревень — дворы и огороды; остальное — пашня трёх полей полосами: рожь сжата (жнивьё), озимое поле вспахано и засеяно, овёс убирают (конец августа по старому стилю). Деревья в лесу — ель, берёза, сосна, осина, дуб в долях смешанного леса; трава и жнивьё у ног. Всё это — допущение, не съёмка 1812 года.',
       'Синие линии — водотоки, найденные по стоку воды с рельефа, а не ручьи с карты 1812 года. Заштриховано — Можайское водохранилище (1960); долина под ним неизвестна.',
-      'Знаки частей стоят там, куда их ставят записи плана, между записями — по прямой. Шаг между записями — уставной, а не средний (реконструкция): в атаку часть выходит так, чтобы прийти ко времени записи, идёт обыкновенным шагом и последние 120 м бежит (конница — 200 м галопом); любое другое движение — сразу, шагом.',
-      'Войска на земле: каждая часть записей — батальоны по две линии (конница — эскадроны, казаки — сотни врассыпную) и батареи впереди. Численность — по записи части в пакете на день сражения, с источником; где её нет, — условная схема по уровню (корпус — 16 батальонов по 500, дивизия — 8), и карточка части это говорит. Строй и огонь — реконструкция по уставу: в атаку — колоннами, в обороне первая линия развёрнута; первая линия стоящей части даёт залп каждые 24 с, пока противник ближе километра; батареи — выстрел каждые 40 с, орудие за орудием (0–3 с между соседями); у каждого залпа и выстрела свой дым. Ядро летит по дуге, касается земли и рикошетит: там, где оно бьёт, взлетают комья и пыль; ближе 350 м орудие бьёт картечью веером. Темп «один-два выстрела в минуту» и полезная дальность «около 1000 м» — по карточке Музея армии (Париж), с. 2; скорость ядра у дула (400 м/с), сопротивление воздуха и потеря скорости на рикошете — реконструкция: таблиц стрельбы эпохи в пакете пока нет. Конница в атаку идёт шагом, с 600 м — рысью, с 250 м — галопом, последние 60 м — карьером; порядок аллюров — по строю эпохи, скорости — реконструкция. Кнопка «×¼» замедляет время боя: полёт ядра виден целиком. Форма — образец того же рода войск той же стороны из альбома пакета; где образца нет, сукно не раскрашено (штриховка).',
+      ...ARMY_NOTES,
+      'Войска на земле: каждая часть записей — батальоны по две линии (конница — эскадроны, казаки — сотни врассыпную) и батареи впереди. Численность — по записи части в пакете на день сражения, с источником; где её нет, — условная схема по уровню (корпус — 16 батальонов по 500, дивизия — 8), и карточка части это говорит. У каждого залпа и выстрела свой дым; орудия батареи стреляют одно за другим (0–3 с между соседями). Ядро летит по дуге, касается земли и рикошетит: там, где оно бьёт, взлетают комья и пыль; ближе 350 м орудие бьёт картечью веером. Темп «один-два выстрела в минуту» и полезная дальность «около 1000 м» — по карточке Музея армии (Париж), с. 2; скорость ядра у дула (400 м/с), сопротивление воздуха и потеря скорости на рикошете — реконструкция: таблиц стрельбы эпохи в пакете пока нет. Кнопка «×¼» замедляет время боя: полёт ядра виден целиком. Форма — образец того же рода войск той же стороны из альбома пакета; где образца нет, сукно не раскрашено (штриховка); масть коней в источниках не названа — кони гнедые разных оттенков.',
       'Мерка — 500 человек в три шеренги, фронт ≈ 103 м: чтобы видеть размеры поля. Это не часть из источника; цвета сукна не раскрашены (штриховка).',
       'Солнце — расчёт на этот час по местному солнечному времени. Туман, мгла, дым и дождь — по записям пакета: у каждого метка достоверности и источники со страницей (блок «Воздух этого часа»). Как густо и как долго — чтение слов источника, не измерение; ветра записи не дают — штиль.',
       `${m.source.notice}. ${m.source.disclaimer}.`,
@@ -1125,12 +1190,70 @@ export class FieldView {
     const tier = q === 'auto' ? (touch ? 'low' : 'high') : q;
     this.post.quality = q === 'auto' ? 'auto' : q;
     if (q === 'auto') this.post.scale = touch ? 0.7 : 1;
-    const t = { high: { near: 2500, mid: 8000, far: 160000, trees: 1100, grass: 1 }, mid: { near: 1200, mid: 4000, far: 80000, trees: 800, grass: 0.5 },
-      low: { near: 400, mid: 1500, far: 30000, trees: 500, grass: 0 } }[tier];
+    /* the figures in full (about 1300 triangles a man) and simplified (about 300): field3d/crowd.ts */
+    const t = { high: { near: 1600, mid: 6000, far: 160000, trees: 1100, grass: 1 }, mid: { near: 700, mid: 2500, far: 80000, trees: 800, grass: 0.5 },
+      low: { near: 200, mid: 900, far: 30000, trees: 500, grass: 0 } }[tier];
     if (this.crowd) Object.assign(this.crowd.budget, { near: t.near, mid: t.mid, far: t.far });
     this.trees?.setRadius(t.trees);
     if (this.terrainMat) this.terrainMat.uniforms.uTreeR!.value = t.trees;
     this.grass?.setShare(t.grass);
+  }
+
+  /** The film of the battle (field3d/director.ts): «фильм» hands the camera and the pace of the clock to the director, who plays
+   *  the battle shot by shot by its phases; again, or «Выйти из фильма», hands them back where the film stood. `from: 'start'`
+   *  begins at the film's first minute; without it the film goes on from the hour on the clock. */
+  setFilm(on: boolean, from?: 'start'): void {
+    if (!on) {
+      if (!this.film) return;
+      this.film.dispose(); this.film = null;
+      this.camera.fov = 45;
+      this.rigFrom(this.camera.position, this.look);
+      this.live.querySelector('[data-a="film"]')?.setAttribute('aria-pressed', 'false');
+      return;
+    }
+    const g = this.ground, army = this.army, crowd = this.crowd;
+    if (this.film || !g || !army || !crowd) return;
+    this.film = new Director({
+      host: this.o.host, layer: this.layer, ground: g, battle: this.o.battle, ix: this.o.ix, camera: this.camera, army, crowd,
+      villages: this.villages, narrator: this.narrator, cover: this.cover,
+      seek: (m) => { this.sec = m * 60; if (this.o.onMinute) this.o.onMinute(Math.floor(m)); else this.setMinutes(m); },
+      pause: () => this.setRate(0), play: () => this.setRate(1),
+      free: () => this.rigFrom(this.camera.position, this.look),
+      exit: () => this.setFilm(false),
+      ...(this.o.sameTime ? { sameTime: this.o.sameTime } : {}),
+    });
+    this.live.querySelector('[data-a="film"]')?.setAttribute('aria-pressed', 'true');
+    if (from === 'start') this.film.seek(this.film.cut.start);
+    this.setRate(1);
+  }
+  /** The ground's own hand takes the camera where it stands: at a man's height it walks, above it orbits what it looks at. */
+  private rigFrom(eye: THREE.Vector3, at: THREE.Vector3): void {
+    const g = this.ground;
+    if (!g) return;
+    const dx = at.x - eye.x, dz = at.z - eye.z, flat = Math.hypot(dx, dz) || 1, bearing = (Math.atan2(dx, -dz) / D2R + 360) % 360;
+    const above = eye.y - g.heightAt(eye.x, eye.z);
+    if (above < 6) { Object.assign(this.rig, { mode: 'walk', wx: eye.x, wz: eye.z, wb: bearing, wt: Math.min(40, Math.max(-60, Math.atan2(at.y - eye.y, flat) / D2R)), eye: Math.max(1.2, above) }); return; }
+    const d = Math.max(8, eye.distanceTo(at));
+    Object.assign(this.rig, { mode: 'orbit', tx: at.x, tz: at.z, dist: d, pitch: Math.min(88, Math.max(1, Math.asin(Math.min(1, (eye.y - at.y) / d)) / D2R)), bearing });
+    this.clamp();
+  }
+
+  /** «Тактика сверху»: on — the film stops, the eye goes straight up over the field's middle and looks down (a drag moves the
+   *  sheet, the wheel comes nearer); off — the camera goes back where it was. */
+  setTactics(on: boolean): void {
+    const g = this.ground;
+    if (on === !!this.tactics || !g) return;
+    if (!on) {
+      this.tactics!.dispose(); this.tactics = null;
+      if (this.rigBefore) Object.assign(this.rig, this.rigBefore);
+      this.rigBefore = null;
+      return;
+    }
+    this.setFilm(false);
+    this.rigBefore = { ...this.rig };
+    const b = this.o.battle, c = g.toLocal(b.centre.lat, b.centre.lng);
+    Object.assign(this.rig, { mode: 'orbit', tx: c.x, tz: c.z, dist: GroundTactics.height(b), pitch: 89.6, bearing: 0 });
+    this.tactics = new GroundTactics(this.layer, b, this.o.ix, g, (side) => this.colourOf(side));
   }
 
   /** The lesson: the page has put the panels away; the view keeps at most five names and writes the hour and the phase large. */
@@ -1142,6 +1265,7 @@ export class FieldView {
   /** The speed of the battle's clock: 0 holds it. The speed chosen stays pressed while the clock holds; ▶ says whether it runs. */
   private setRate(r: number): void {
     this.rate = r;
+    if (r > 0) this.inspectBox.hidden = true;
     if (r > 0) this.lastRate = r;
     for (const o2 of this.live.querySelectorAll('[data-r]')) o2.setAttribute('aria-pressed', String(Number((o2 as HTMLElement).dataset.r) === this.lastRate));
     const one = this.live.querySelector('.cg-ts-rate');
@@ -1174,7 +1298,12 @@ export class FieldView {
     one.addEventListener('click', () => { const i = RATES.indexOf(this.lastRate); this.setRate(RATES[(i + 1) % RATES.length]!); });
     this.standButton.type = 'button'; this.standButton.className = 'cg-ts-stand';
     this.standButton.addEventListener('click', () => this.stand());
-    L.append(rates, one, this.standButton);
+    /* «Фильм»: the battle told in shots (field3d/director.ts) */
+    const film = document.createElement('button');
+    film.type = 'button'; film.className = 'cg-g-film cg-ts-film'; film.dataset.a = 'film'; film.textContent = 'Фильм'; film.setAttribute('aria-pressed', 'false');
+    film.title = 'Фильм боя: камера ведёт по фазам сражения';
+    film.addEventListener('click', () => this.setFilm(!this.film));
+    L.append(rates, one, film, this.standButton);
     this.setRate(this.rate);
   }
   /** The button says what it will do: down to a man's height, or back up. */
@@ -1258,7 +1387,7 @@ export class FieldView {
       if (k) { this.select(k); return; }
       L.setPointerCapture(e.pointerId);
       this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      this.drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey, moved: 0 };
+      this.drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey || !!this.tactics, moved: 0 };
     });
     L.addEventListener('pointermove', (e) => {
       const d = this.drag;
@@ -1306,6 +1435,8 @@ export class FieldView {
         this.bat.placing = false; this.layer.classList.remove('cg-g-placing');
         return;
       }
+      /* the clock held: a touch looks at the figure under it (field3d/army.ts) */
+      if (this.rate === 0) this.inspect(e);
       /* a double tap (or a double click) on the ground: stand there at the eye's height */
       if (d.pan) return;
       const t = this.lastTap;
@@ -1352,6 +1483,21 @@ export class FieldView {
     if (!g) return;
     const [w0, n0, e0, s0] = g.bounds;
     this.rig.tx = Math.min(e0, Math.max(w0, this.rig.tx)); this.rig.tz = Math.min(s0, Math.max(n0, this.rig.tz));
+  }
+  /* the figure under the pointer on the paused field: a card with what the package says of it (or nothing, and the card goes) */
+  private inspect(e: MouseEvent): void {
+    const r = this.layer.getBoundingClientRect(), ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), this.camera);
+    const card = this.army?.inspect(ray.ray.origin, ray.ray.direction, this.sec) ?? null, box = this.inspectBox;
+    box.hidden = !card;
+    box.replaceChildren();
+    if (!card) return;
+    const h = document.createElement('h4'), x = document.createElement('button');
+    h.textContent = card.title; x.type = 'button'; x.className = 'cg-g-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Закрыть');
+    x.addEventListener('click', () => { box.hidden = true; });
+    const dl = document.createElement('dl');
+    for (const l of card.lines) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.label; dd.textContent = l.text; dl.append(dt, dd); }
+    box.append(x, h, dl);
   }
   private hit(e: MouseEvent): THREE.Vector3 | null {
     const g = this.ground;

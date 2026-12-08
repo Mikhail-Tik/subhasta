@@ -146,6 +146,8 @@ export class Stage {
     if (battle) this.battleMinutes = minutes ?? 0;
     this.hand.idle = 9;
   }
+  /** Hook for «Связи» (globe/arcs.ts, mounted by main.ts): a layer another module owns and disposes; the stage only holds it in the scene. */
+  addLayer(layer: THREE.Object3D): void { this.scene.add(layer); }
   /** A person's road, drawn on the globe as a dashed line through his stops; null takes it away. */
   setRoute(points: { lat: number; lng: number }[] | null): void {
     if (this.route) { this.scene.remove(this.route); this.route.geometry.dispose(); this.route.material.dispose(); this.route = null; }

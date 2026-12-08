@@ -9,6 +9,33 @@
   "host": "facsimile"
  },
  {
+  "id": "a-i-mikhailovskii-danilevski-6d665c",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "А. И. Михайловский-Данилевский",
+  "title": "Император Александр I и его сподвижники в 1812, 1813, 1814, 1815 годах: Военная галерея Зимнего дворца. Т. 1. СПб., 1845",
+  "year": 1845,
+  "url": "https://archive.org/details/mihajlovskijdanilevskijaiimperatorale54",
+  "host": "facsimile"
+ },
+ {
+  "id": "a-i-mikhailovskii-danilevski-ac86e4",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "А. И. Михайловский-Данилевский",
+  "title": "Император Александр I и его сподвижники в 1812, 1813, 1814, 1815 годах: Военная галерея Зимнего дворца. Т. 3. СПб., 1846",
+  "year": 1846,
+  "url": "https://archive.org/details/mihajlovskijdanilevskijaiimperatorale43",
+  "host": "facsimile"
+ },
+ {
+  "id": "a-maze-sencier-6ddac4",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "A. Maze-Sencier",
+  "title": "Les fournisseurs de Napoléon Ier et des deux impératrices, d'après des documents inédits tirés des Archives nationales. Paris: H. Laurens, 1893",
+  "year": 1893,
+  "url": "https://archive.org/details/lesfournisseursd00mazeuoft",
+  "host": "facsimile"
+ },
+ {
   "id": "a-v-viskovatov-e1832d",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "А. В. Висковатов",
@@ -114,6 +141,33 @@
   "host": "museum"
  },
  {
+  "id": "d-p-buturlin-913140",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Д. П. Бутурлин",
+  "title": "История нашествия императора Наполеона на Россию в 1812 году. Ч. 1. Изд. 2-е. СПб., 1837",
+  "year": 1837,
+  "url": "https://archive.org/details/IstorijanashestvijaimperatoraNapoleonana71",
+  "host": "facsimile"
+ },
+ {
+  "id": "d-p-buturlin-be46f6",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Д. П. Бутурлин",
+  "title": "История нашествия императора Наполеона на Россию в 1812 году. Ч. 1. СПб., 1837",
+  "year": 1837,
+  "url": "https://archive.org/details/IstorijanashestvijaimperatoraNapoleonana71",
+  "host": "facsimile"
+ },
+ {
+  "id": "e-labom-eug-ne-labaume-kapit-c190df",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Э. Лабом (Eugène Labaume), капитан-географ штаба 4-го корпуса",
+  "title": "Relation circonstanciée de la campagne de Russie. Paris: Panckoucke, 1814",
+  "year": 1814,
+  "url": "https://archive.org/details/relationcircons00laba",
+  "host": "facsimile"
+ },
+ {
   "id": "e-p-petrova-sostavitel-i-khr-fa03c4",
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Е. П. Петрова, составитель и хранитель коллекции «Оружие» (Государственный Владимиро-Суздальский музей-заповедник)",
@@ -121,6 +175,15 @@
   "year": 2015,
   "url": "https://vladmuseum.ru/upload/iblock/e95/87.%20%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B5%20%D1%82%D0%B5%D1%81%D0%B0%D0%BA%D0%B8%20XVIII%E2%80%93XIX%20%D0%B2%D0%B5%D0%BA%D0%BE%D0%B2%20%D0%B2%20%D1%81%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D0%B8%D0%B8%20%D0%BE%D1%80%D1%83%D0%B6%D0%B8%D1%8F%20%D0%93%D0%92%D0%A1%D0%9C%D0%97.pdf",
   "host": "academic_edition"
+ },
+ {
+  "id": "f-p-de-segyur-philippe-paul-07d0ec",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Ф.-П. де Сегюр (Philippe-Paul de Ségur), генерал, состоял при императорской квартире",
+  "title": "Histoire de Napoléon et de la Grande-Armée pendant l'année 1812. T. 1. Paris: Baudouin, 1826",
+  "year": 1826,
+  "url": "https://archive.org/details/histoiredenapol01sg",
+  "host": "facsimile"
  },
  {
   "id": "fernand-beaucour-revue-du-so-6863b6",
@@ -320,6 +383,15 @@
   "host": "academic_edition"
  },
  {
+  "id": "i-i-orlovskii-f1e844",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "И. И. Орловский",
+  "title": "Смоленск и его стены: краткая история Смоленска и его крепости (к 300-летнему юбилею городской стены). Смоленск, 1902",
+  "year": 1902,
+  "url": "https://archive.org/details/orlovskijiismolenskiegostenykratkajai44",
+  "host": "facsimile"
+ },
+ {
   "id": "j-r-mie-beno-t-fondation-nap-446074",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Jérémie Benoît; Fondation Napoléon (napoleon.org)",
@@ -391,6 +463,15 @@
   "host": "academic_edition"
  },
  {
+  "id": "konstan-louis-constant-wairy-ad6bf3",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Констан (Louis Constant Wairy), первый камердинер Наполеона",
+  "title": "Mémoires de Constant, premier valet de chambre de l'empereur, sur la vie privée de Napoléon, sa famille et sa cour. T. 2. Paris: Ladvocat, 1830",
+  "year": 1830,
+  "url": "https://archive.org/details/mmoiresdeconst02wairuoft",
+  "host": "facsimile"
+ },
+ {
   "id": "l-n-tolstoi-c728b8",
   "sourceType": "literary_work",
   "authorOrInstitution": "Л. Н. Толстой",
@@ -409,6 +490,15 @@
   "host": "academic_edition"
  },
  {
+  "id": "m-a-bulatov-n-m-korobkov-sos-6c31e0",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "М. А. Булатов, Н. М. Коробков (сост.)",
+  "title": "Кутузов в 1812 году по воспоминаниям современников. М., 1942",
+  "year": 1942,
+  "url": "https://archive.org/details/kutuzovv1812godu34",
+  "host": "facsimile"
+ },
+ {
   "id": "m-belan-oksfordskii-universi-78dafc",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "М. Белан (Оксфордский университет); И. Ю. Лапина (РГПУ им. А. И. Герцена); Большая российская энциклопедия",
@@ -416,6 +506,24 @@
   "year": 1812,
   "url": "https://publications.hse.ru/pubs/share/direct/861500288.pdf",
   "host": "academic_edition"
+ },
+ {
+  "id": "m-i-bogdanovich-3cb636",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "М. И. Богданович",
+  "title": "История Отечественной войны 1812 года, по достоверным источникам. Т. 2. СПб., 1859",
+  "year": 1859,
+  "url": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo72",
+  "host": "facsimile"
+ },
+ {
+  "id": "m-i-bogdanovich-8a2ec2",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "М. И. Богданович",
+  "title": "История Отечественной войны 1812 года, по достоверным источникам. Т. 1. СПб., 1859",
+  "year": 1859,
+  "url": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo66",
+  "host": "facsimile"
  },
  {
   "id": "marc-all-gret-fondation-napo-b76106",
@@ -889,6 +997,15 @@
   "host": "academic_edition"
  },
  {
+  "id": "polnoe-sobranie-zakonov-ross-18e11f",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Полное собрание законов Российской империи (Собрание первое). Книга чертежей и рисунков. Планы городов; экземпляр Библиотеки Конгресса",
+  "title": "План столичному городу Москве (подлинный доставлен 4 января 1830 г.; LOC 2018759395)",
+  "year": 1830,
+  "url": "https://www.loc.gov/item/2018759395/",
+  "host": "academic_edition"
+ },
+ {
   "id": "prezidentskaya-biblioteka-im-3d5895",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Президентская библиотека имени Б. Н. Ельцина",
@@ -1023,6 +1140,15 @@
   "host": "museum"
  },
  {
+  "id": "s-p-bartenev-7c059e",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "С. П. Бартенев",
+  "title": "Московский Кремль в старину и теперь. [Ч. 1. Исторический очерк кремлёвских укреплений]. М., 1912",
+  "year": 1912,
+  "url": "https://archive.org/details/moskovskijkremlvstarinuiteperch1is32",
+  "host": "facsimile"
+ },
+ {
   "id": "s-v-potrashkov-gosudarstvenn-9ca2f4",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "С. В. Потрашков; Государственный Бородинский военно-исторический музей-заповедник (borodino.ru)",
@@ -1040,6 +1166,15 @@
   "host": "museum"
  },
  {
+  "id": "the-annual-register-4c4ab7",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "The Annual Register",
+  "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1812. London, 1813",
+  "year": 1813,
+  "url": "https://archive.org/details/s25id13211900",
+  "host": "facsimile"
+ },
+ {
   "id": "v-a-bessonov-gosudarstvennyi-b86da3",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "В. А. Бессонов; Государственный Бородинский военно-исторический музей-заповедник (borodino.ru)",
@@ -1047,6 +1182,15 @@
   "year": 1812,
   "url": "https://www.borodino.ru/wp-content/uploads/2017/08/9_Bessonov.pdf",
   "host": "museum"
+ },
+ {
+  "id": "v-m-voronovskii-1b51c0",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "В. М. Вороновский",
+  "title": "Отечественная война 1812 г. в пределах Смоленской губернии. СПб., 1912",
+  "year": 1912,
+  "url": "https://archive.org/details/otechestvennajavojna1812gvpredelahsmole96",
+  "host": "facsimile"
  },
  {
   "id": "v-n-zemtsov-a-i-popov-e5740a",

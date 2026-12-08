@@ -31,13 +31,13 @@ function fldProj(p,W,H){if(FLD.view==='top'){const k=Math.min(W,H)/7200*FLD.zoom
 /* v46: a battle that ChronoGlobe (chrono/) has on its measured ground opens there — the relief, the plan of the time tied to it, the
    corps battalion by battalion, the smoke, the narrator. This canvas scheme stays for the battles ChronoGlobe has not reached yet, and
    inside an artifact, where the chrono/ folder is not published beside the page. */
-const FLD_CHRONO={borodino:'chrono/#ground-borodino'};
+const FLD_CHRONO={borodino:'chrono/#ground-borodino',smolensk:'chrono/#ground-smolensk'};   /* v54: Smolensk has its measured ground too */
 const fldChrono=id=>FLD_CHRONO[id]&&!inArtifact()?FLD_CHRONO[id]:null;
 /* v52: the best view the time machine has of each battle, so that none is a dead end. ChronoGlobe's ground at 1:1 first (Borodino, and
    Shevardino, whose redoubt stands on the same measured field); while the ground of the others is in the works: ChronoGlobe's plan by the
    hours (the battles of its cartridge — Красный is `krasnoi` here, `krasnoe` there) or the chapter of its film; then the scheme of v37;
    then the battle's card on the globe. Inside an artifact the chrono/ folder is not beside the page: the scheme or the globe. */
-const FLD_CHRONO_VIEW={shevardino:['ground','chrono/#ground-borodino'],smolensk:['plan','chrono/#plan-smolensk'],maloyaroslavets:['plan','chrono/#plan-maloyaroslavets'],krasnoi:['plan','chrono/#plan-krasnoe'],berezina:['plan','chrono/#plan-berezina'],tarutino:['film','chrono/#tarutino']};
+const FLD_CHRONO_VIEW={shevardino:['ground','chrono/#ground-borodino'],maloyaroslavets:['plan','chrono/#plan-maloyaroslavets'],krasnoi:['plan','chrono/#plan-krasnoe'],berezina:['plan','chrono/#plan-berezina'],tarutino:['film','chrono/#tarutino']};
 const FLD_VIEW_NAME={ground:['the ground 1:1','земля 1:1'],plan:['the plan by the hour','план по часам'],film:['a chapter of the film','глава фильма'],scheme:['a scheme','схема'],globe:['on the globe','на глобусе']};
 function fldView(id){const g=fldChrono(id);if(g)return {k:'ground',href:g};const v=FLD_CHRONO_VIEW[id];if(v&&!inArtifact())return {k:v[0],href:v[1]};if(fldHas(id))return {k:'scheme',href:null};return {k:'globe',href:null};}
 const fldViewName=k=>{const n=FLD_VIEW_NAME[k]||[k,k];return typeof ruL==='function'&&ruL()==='ru'?n[1]:n[0];};

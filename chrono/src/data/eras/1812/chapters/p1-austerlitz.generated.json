@@ -1,0 +1,190 @@
+{
+  "id": "austerlitz",
+  "order": 2,
+  "title": "Аустерлиц",
+  "subtitle": "Пролог. Россия в третьей коалиции",
+  "dateDisplay": "20 ноября (2 декабря) 1805 г.",
+  "timelineStart": 0.052308,
+  "timelineEnd": 0.101538,
+  "mood": "winter-fog",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#F2ECE1",
+      "#D4AF37"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 49.2,
+      "lng": 16.9
+    },
+    "distance": 700,
+    "pitch": 60,
+    "bearing": 60,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0.0,
+      "caption": "Год спустя — 20 ноября (2 декабря) 1805 года, Моравия. Перед зарёй туман. Русские и австрийцы сходят с Праценских высот навстречу Наполеону.",
+      "what": "Аустерлицкое сражение",
+      "where": {
+        "name": "Праценские высоты",
+        "coord": {
+          "lat": 49.128,
+          "lng": 16.762
+        }
+      },
+      "date": {
+        "start": "1805-12-02",
+        "precision": "day",
+        "time": "07:30"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 49.2,
+          "lng": 16.9
+        },
+        "distance": 700,
+        "pitch": 60,
+        "bearing": 60,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t2",
+          "citationDetail": "«Сражение при Аустерлице»: «на рассвете 20-го ноября (2-го декабря)»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "md-1844-1805",
+          "citationDetail": "с. 175, 177: туман перед зарёй; колонны сходят с высот",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.5,
+      "caption": "К вечеру союзники разбиты; отступающих теснят на узкую плотину между озёрами. 14 (26) декабря Австрия подписывает Пресбургский мир.",
+      "what": "Поражение союзников",
+      "where": {
+        "name": "Аугест",
+        "coord": {
+          "lat": 49.105,
+          "lng": 16.757
+        },
+        "modernName": "Уезд-у-Брна"
+      },
+      "date": {
+        "start": "1805-12-02",
+        "precision": "day",
+        "time": "16:30"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 49.0,
+          "lng": 16.9
+        },
+        "distance": 560,
+        "pitch": 62,
+        "bearing": 40,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t2",
+          "citationDetail": "отступление «на узкую плотину» между озёрами; Пресбургский трактат, 14 (26) декабря",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fondation-napoleon-timeline",
+          "citationDetail": "раздел «1805 – Victory at Austerlitz»",
+          "certainty": "S"
+        }
+      ]
+    }
+  ],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "20 ноября (2 декабря) 1805 г. — сражение при Аустерлице"
+    ],
+    "keyFigures": [
+      "Александр I",
+      "М. И. Кутузов",
+      "Наполеон I"
+    ],
+    "terms": [
+      "третья антифранцузская коалиция"
+    ],
+    "examTakeaway": "В 1805 году Россия воевала с Францией в составе третьей коалиции. Поражение союзников при Аустерлице вывело из войны Австрию.",
+    "textbookRefs": [
+      {
+        "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
+        "grade": 8,
+        "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "bogdanovich-alexander-t2",
+        "citationDetail": "по оглавлению тома",
+        "certainty": "S"
+      }
+    ],
+    "curriculumRefs": [
+      {
+        "subject": "история",
+        "wording": "Участие России в 3-й и 4-й антинаполеоновских коалициях.",
+        "provenance": {
+          "sourceId": "frp-history",
+          "citationDetail": "8 класс, раздел «Политика правительства Александра I»",
+          "certainty": "V"
+        }
+      }
+    ]
+  },
+  "quizzes": [],
+  "date": {
+    "start": "1805-12-02",
+    "precision": "day"
+  },
+  "place": {
+    "name": "Аустерлиц",
+    "coord": {
+      "lat": 49.153,
+      "lng": 16.876
+    },
+    "modernName": "Славков-у-Брна"
+  },
+  "places": [
+    {
+      "id": "austerlitz",
+      "name": "Аустерлиц",
+      "coord": {
+        "lat": 49.153,
+        "lng": 16.876
+      },
+      "kind": "field",
+      "rank": 1,
+      "modernName": "Славков-у-Брна",
+      "emphasis": true
+    },
+    {
+      "id": "pressburg",
+      "name": "Пресбург",
+      "coord": {
+        "lat": 48.1486,
+        "lng": 17.1077
+      },
+      "kind": "city",
+      "rank": 2,
+      "modernName": "Братислава"
+    }
+  ]
+}

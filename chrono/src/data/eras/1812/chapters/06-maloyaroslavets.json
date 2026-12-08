@@ -1,11 +1,11 @@
 {
   "id": "maloyaroslavets",
-  "order": 6,
+  "order": 11,
   "title": "Малоярославец",
   "subtitle": "Путь на юг закрыт",
   "dateDisplay": "12 (24) октября 1812 г.",
-  "timelineStart": 0.616,
-  "timelineEnd": 0.725,
+  "timelineStart": 0.618462,
+  "timelineEnd": 0.661538,
   "mood": "autumn-sleet",
   "sensorySummary": {
     "weather": "На шкале температур Минара 24 октября — ноль градусов.",

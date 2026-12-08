@@ -1,0 +1,191 @@
+{
+  "id": "paris",
+  "order": 15,
+  "title": "Париж",
+  "subtitle": "Эпилог. Вступление союзников в Париж",
+  "dateDisplay": "19–25 марта (31 марта — 6 апреля) 1814 г.",
+  "timelineStart": 0.886154,
+  "timelineEnd": 0.941538,
+  "mood": "spring-light",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#F2ECE1",
+      "#D4AF37"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 48.9,
+      "lng": 2.5
+    },
+    "distance": 420,
+    "pitch": 62,
+    "bearing": 250,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0.0,
+      "caption": "19 (31) марта 1814 года. В семь утра французские войска оставляют Париж; в девять русские у его предместий. Александр I вступает в город.",
+      "what": "Вступление в Париж",
+      "where": {
+        "name": "Париж",
+        "coord": {
+          "lat": 48.8566,
+          "lng": 2.3522
+        }
+      },
+      "date": {
+        "start": "1814-03-31",
+        "precision": "day",
+        "time": "09:00"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 48.9,
+          "lng": 2.5
+        },
+        "distance": 420,
+        "pitch": 62,
+        "bearing": 250,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t4",
+          "citationDetail": "с. 501–502: условия сдачи — войска маршалов выступят из Парижа 19 (31) марта в семь часов утра",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "md-zapiski-1814-1815",
+          "citationDetail": "«Утро 19-го марта», с. 35: «В девять часов утра мы прибыли к предместиям Парижа»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fondation-napoleon-timeline",
+          "citationDetail": "раздел «1814 – The French campaign»: вступление коалиции в Париж 31 марта 1814 г.",
+          "certainty": "S"
+        }
+      ],
+      "pullQuoteNodeId": "md-paris-19-march-1814"
+    },
+    {
+      "timeOffset": 0.5,
+      "caption": "Через шесть дней в Фонтенбло Наполеон отрекается от престола. Его ждёт остров Эльба.",
+      "what": "Отречение Наполеона",
+      "where": {
+        "name": "Фонтенбло",
+        "coord": {
+          "lat": 48.402,
+          "lng": 2.7
+        }
+      },
+      "date": {
+        "start": "1814-04-06",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 18,
+      "camera": {
+        "target": {
+          "lat": 48.5,
+          "lng": 2.7
+        },
+        "distance": 560,
+        "pitch": 60,
+        "bearing": 200,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "fondation-napoleon-timeline",
+          "citationDetail": "раздел «1814 – The French campaign»: отречение в Фонтенбло, безусловное к 6 апреля; ссылка на Эльбу",
+          "certainty": "S"
+        }
+      ]
+    }
+  ],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "18–19 (30–31) марта 1814 г. — капитуляция Парижа и вступление союзных войск",
+      "1814 г. — отречение Наполеона"
+    ],
+    "keyFigures": [
+      "Александр I",
+      "Наполеон I"
+    ],
+    "terms": [
+      "Заграничные походы русской армии"
+    ],
+    "examTakeaway": "В марте 1814 года русская армия с союзниками вступила в Париж; Наполеон отрёкся от престола.",
+    "textbookRefs": [
+      {
+        "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
+        "grade": 8,
+        "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "bogdanovich-alexander-t4",
+        "citationDetail": "по оглавлению тома",
+        "certainty": "S"
+      },
+      {
+        "sourceId": "fondation-napoleon-timeline",
+        "citationDetail": "1814",
+        "certainty": "S"
+      }
+    ],
+    "curriculumRefs": [
+      {
+        "subject": "история",
+        "wording": "Заграничные походы Русской армии в 1813–1814 гг.",
+        "provenance": {
+          "sourceId": "frp-history",
+          "citationDetail": "8 класс, раздел «Политика правительства Александра I»",
+          "certainty": "V"
+        }
+      },
+      {
+        "subject": "история",
+        "wording": "1813 – 1814 гг. – Заграничные походы русской армии",
+        "provenance": {
+          "sourceId": "iks-2014",
+          "citationDetail": "раздел IV, «События/даты»; даты стандарта — по старому стилю",
+          "certainty": "V"
+        }
+      }
+    ]
+  },
+  "quizzes": [],
+  "date": {
+    "start": "1814-03-31",
+    "precision": "day",
+    "end": "1814-04-06"
+  },
+  "place": {
+    "name": "Париж",
+    "coord": {
+      "lat": 48.8566,
+      "lng": 2.3522
+    }
+  },
+  "places": [
+    {
+      "id": "fontainebleau",
+      "name": "Фонтенбло",
+      "coord": {
+        "lat": 48.402,
+        "lng": 2.7
+      },
+      "kind": "city",
+      "rank": 2
+    }
+  ]
+}

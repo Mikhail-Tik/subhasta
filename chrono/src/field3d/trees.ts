@@ -155,18 +155,21 @@ export class Trees {
   /** Sets how far from the eye trees stand as trees (the land raises the canopy beyond); lists them again. */
   setRadius(r: number): void { this.radius = r; this.uniforms.uTreeR!.value = r; this.at.set(1e9, 1e9); }
 
-  /** Lists the trees round the eye again when it has moved far enough. */
+  /** Lists the trees round the eye again when it crosses into another square of 140 m: the list is the square's, so the same
+   *  place of the eye always stands among the same trees, however the camera came there (a film rewound shows the same frame). */
   update(eye: THREE.Vector3): void {
     const g = this.g, c = this.cover, R = this.radius + 120;
-    if (Math.hypot(eye.x - this.at.x, eye.z - this.at.y) < 140) return;
-    this.at.set(eye.x, eye.z);
+    const ax = Math.round(eye.x / 140) * 140, az = Math.round(eye.z / 140) * 140;
+    if (ax === this.at.x && az === this.at.y) return;
+    this.at.set(ax, az);
+    const at = { x: ax, z: az };
     const out: number[] = [];
-    const i0 = Math.max(1, Math.floor((eye.x - R - g.x0) / g.dx)), i1 = Math.min(g.cols - 2, Math.ceil((eye.x + R - g.x0) / g.dx));
-    const j0 = Math.max(1, Math.floor((eye.z - R - g.z0) / g.dz)), j1 = Math.min(g.rows - 2, Math.ceil((eye.z + R - g.z0) / g.dz));
+    const i0 = Math.max(1, Math.floor((at.x - R - g.x0) / g.dx)), i1 = Math.min(g.cols - 2, Math.ceil((at.x + R - g.x0) / g.dx));
+    const j0 = Math.max(1, Math.floor((at.z - R - g.z0) / g.dz)), j1 = Math.min(g.rows - 2, Math.ceil((at.z + R - g.z0) / g.dz));
     const cell = g.dx * g.dz;
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
       const k = j * g.cols + i, cx = g.x0 + i * g.dx, cz = g.z0 + j * g.dz;
-      if (Math.hypot(cx - eye.x, cz - eye.z) > R) continue;
+      if (Math.hypot(cx - at.x, cz - at.z) > R) continue;
       const w = c.wood[k]!, sh = c.shrub[k]! * (1 - w), y = c.yard[k]!, m = c.meadow[k]! * (1 - w);
       /* trees in a wood about 6.5 m apart; bushes on the slopes; a few trees by the yards and the brooks */
       const nWood = w > 0.3 ? Math.round(Math.min(1, (w - 0.3) / 0.5) * (cell / 42)) : 0;

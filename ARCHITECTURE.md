@@ -1300,3 +1300,119 @@ works' and the units' places from the plan (the plan draws the dispositions of 2
 - Schema 2.2, `TacticalBattle.literature: LiteraryLine[]` (`from`, `to`, `text` as printed, `author`, `work`, `year`, `timing`,
   `provenance`): built by `tools/gen_depth_1812.py` from `data/research/v49/literature_borodino.json` (V and S only); the ground draws
   the stanza in force as a captioned figure (opacity by the minute: five minutes in and out) and, in the lesson, as the lesson's line.
+
+
+## 43. v52: one terrain library for every ground; Smolensk from its plans; Moscow's fire by the day (6 December 2026)
+
+- `tools/terrain_dem.py`: `read_geotiff()` — TIFF/BigTIFF, either byte order, strips or tiles, none/LZW/deflate, predictors 1–3,
+  float or integer samples; the grid's points from ModelPixelScale, ModelTiepoint and the raster type (pixel-is-area moved half a step);
+  `cut_box()` by BBOX; `build(cfg)` runs `terrain_borodino.py`'s own `water`, `cover`, `take_off`, `streams`, `trace` (loaded from the
+  file), a through-river as the least-cost way between two edges (`river_way`, `river_band`), writes `<id>-ground.json`,
+  `<id>-streams.json` and merges its manifest entry (Borodino first; `terrain_borodino.py` merges too). Checked on the N55 E035 tile:
+  the whole tile and cut-outs in four TIFF flavours give Borodino's sha256 for heights, marks and files.
+- `tools/gen_depth_1812.py`: a v52 register with `plans`, `tie` and `battle` (features, units, phases, hq, strengths, losses, air in plan
+  pixels with sources) becomes a `TacticalBattle` through the tie and replaces the v40 record of the same id.
+- `tools/gen_lessons_1812.py`: reads `v52/moscow_1812.json` (fire records, their editions, a route lesson) after v51.
+- `globe/field.ts`: a `town` feature drawn by its outline is a wall (dark line with crenellation dashes).
+
+## 44. The battle's film on the ground and the doors into the film (6 December 2026)
+
+The owner, 6 December: «Непонятно, где у нас дремлет весь наш функционал… где всё наше кино… мы сначала попадаем на улицы,
+смотрим, что там происходит в этот конкретный момент.» The ground at 1:1 now plays its battle as a film, and the globe says on
+its first screen that the page is a film.
+
+- `field3d/cut.ts` — the cutting list, made once from the package: a scene for every phase of `battle.phases`, in the order of
+  their hours. A phase's place is the heaviest cluster of what it names (a place or a commander in its title weighs most; a
+  place early in its text more than one named in passing; a headquarters only while it stands; else the units recorded at its
+  hour). Names are matched in any case by `namePattern` (a stem and an ending that begins with a vowel: «Утица» finds «Утицу»,
+  not «Утицкого»). An attack a record ends in (`paceAlong` of core/battle.ts) goes to the phase that names its unit or a place
+  by its end, at or before its arrival; that scene opens ten minutes before the arrival. Shots: the wide view of the place
+  (the invader crossing the frame left to right: the axis from the two armies' middles), a man's eye at the unit the attack
+  comes at (inside its work behind the face that looks at the enemy, over its guns' crews; else behind its first line), the
+  track behind one column of the first line or beside a squadron (`slots`: the parts' `ox` from army.ts), the headquarters
+  (the post on the top of its rise, out of the trees by it, at the lowest of 6/14/22/32 m that sees the place over the relief
+  and the drawn trees — a post that sees nothing gives no shot). Two nights between phases (5–7 September, 20:30–00:45) are
+  crossed in the dark (3.6 s). Seconds a scene: the reading of its title and text at ~16 characters a second (6.5–15 s), a
+  track 12–13 s, a flight's own time added where it is long. The pace is a table of seconds a minute (0.1 min), smoothed in
+  the log where shots meet; the night runs 1/0.3 faster (the sun 12° under the horizon); a track spends 70 % of its seconds
+  on the last run or the charge (×6–×12 there, ×100–×700 over quiet hours). Flights: `damp` (the critically damped step with
+  a cubic that lands it at rest), the eye on a Bézier that rises with the distance; 1.8–5 s. The eye is kept over the ground
+  by a soft floor: 1.2 m, 3.7 m within 10 m of a rampart's trace, 8.5 m over a village's street, 30 m by a church, over the
+  heads of any body of men (`bodiesOf`: the crowd's rows as boxes by formation).
+- `field3d/director.ts` — the runtime: «фильм» in the ground's bar of time (`.cg-g-film`) or `FieldView.setFilm(true, 'start')`;
+  `steer()` takes the director's pose while it directs and `rate(m)` while the clock runs (pause, space, the remote work as
+  before). A jump of the clock is eased in over 0.9 s, then the frame is the minute's own. A drag, the wheel or the walking keys
+  take the camera (the film waits, paused; ▶ gives it back). Two black bands, the hour and the shot in the corner, one line of
+  the story (the phase's title and text, its hour as the source says it, the source), the run of the film with a tick a
+  phase. The narrator reads the scene on the screen (`Narrator.film`). Paused: «В это же время» on the battle's day.
+- Globe: `ui/entry.ts` — «Смотреть фильм» under the chapter's title at the film's beginning and end (flies to t = 0 and plays);
+  in a chapter whose battle has a measured ground, «На землю 1:1 — фильм боя» (`#film-<battle>` does the same from a link).
+  `tools/measure.mjs` counts the doors in the titles' share.
+- The room's day follows the battle's clock (main.ts `syncDay`); `Room` reads the date as the day's whole part (it read the
+  next date for afternoon hours) and redraws the day page when the date changes. `Trees` lists its trees by 140 m squares of
+  the eye's place, not by where the eye last stopped. The permanent link is rewritten at most twice a second.
+- Checks: 68 tests (6 new: the cut covers every phase in order, the camera is a function of the minute, never under the floor,
+  no jump frame by frame at the film's pace, the damped curve at rest at both ends). Page 2078 KB; ground frames in the film
+  16–24 draw calls. Open: a frame reached by a jump can differ in a few pixels from the played one where a battalion sits at
+  the crowd's level-of-detail threshold (crowd.ts keeps the detail a unit had on the way in).
+
+## 45. v53: the live army — drill stages, walked formations, rounded figures, the fallen (6–7 December 2026)
+
+- `chrono/src/core/battle.ts` — `DRILL`, `legPlan`, `paceAlong`: a leg between two records is cut into stages; `unitsAt` gives the
+  stage, the metres walked and the gait. Arrival at a record's minute is unchanged.
+- `chrono/src/field3d/crowd.ts` — one float-texture row a unit (8 texels), one instance a man. The vertex shaders find each man's
+  place (`slot`, an officer's `oslot`), walk him from the old formation to the new, solve his legs (`ik2`, `foot`), carry the
+  musket or the sword, move the horse by its gait. Detail by distance to the unit's nearest man, within budgets (hero 450, near
+  1600, mid 6000, sprites 160 000, then blocks), chosen afresh every frame. `roomFor()` works round three.js caching an instanced
+  geometry's largest count.
+- `chrono/src/field3d/drill.ts` — the same places on the CPU (`slotOf`), for the fallen and for inspection. Keep it in step with `slot()`.
+- `chrono/src/field3d/losses.ts` — exposure by the minute → fall times per part, under the side's ceiling.
+- `chrono/src/field3d/army.ts` — plans, poses by stage, skirmishers, volleys and guns, `ARMY_NOTES`, `ledgerNotes()`, `inspect()`.
+- `chrono/src/field3d/geometry.ts` — `Builder` and the exported part builders (`manLegs`, `manTrunk`, `manArms`, `manHead`,
+  `headgear`, `musket`, `sword`, `officer`, `horseBody`, `rider`, `gun`); palette parts `P` (20 columns).
+- `chrono/src/field3d/view.ts` — hooks only: the card's notes, trails by the minute, quality budgets, `.cg-g-inspect` on pause.
+- `chrono/tools/measure.mjs` — the row «the ground: a second jumped to = played to».
+
+## 45. v53: the men themselves — looks from the sources, figures at the headquarters, medallions and the person's card (7 December 2026)
+
+- Register `data/research/v53/persons_figures.json` → `tools/gen_depth_1812.py` (`cite53`, `stops53`, `look53`): new people, further stops,
+  `figure` and `realm`. The first source of a line is its provenance; the others are named in its citation.
+- Schema 2.4, a proposal: `Person.figure` (`drawing: UniformDrawing`, `over`, `sash`, `stars`, `carried`, `hair`, `build`, `horse`,
+  `postures[]` and `suite[]` by a battle's hours, `parts[]` with evidence and provenance) and `Person.realm` (title, realm, seat).
+  `core/validate.ts`: a colour needs a part with the source's words, a mounted posture a described horse, hours and battle must exist.
+- `field3d/persons.ts`: `lookOf()` maps a figure to colours by part (null → hatched, as uniforms without a plate); `manOnFoot()` and
+  `horseAndMan()` put a figure together from geometry.ts's exported pieces (legs, arms, the hero horse, the rider) and their own
+  (trunk without kit, redingote, bicorne en bataille with cockade, forage cap, sash, star, nagaika, stool, a head of rounded pieces);
+  poses are baked per bone on the CPU; every figure's hours are a vertex attribute and the shader folds away those not there; a head's
+  turn, a horse's nod and tail are functions of `uTime`. `Persons.at(minutes)`, `Persons.summary(who, minutes)`. Hook in `view.ts`:
+  construction after the trees, names of the suite within 120 m, the summary in the headquarters' pick card.
+- `globe/figures.ts` + `globe/personcard.ts`: a person with `realm` is marked from any height by a cameo drawn from his `figure`
+  (`cameo()`), scaled by the camera's distance, at his stop of the day or at the seat (class `cg-fig-seat`); a person's mark opens
+  `PersonCard` (today by record, the chronicle and headquarters of the day, role, look part by part, portrait record), which follows
+  the film's day and opens the room's page.
+
+## 45. v53: «Тактика сверху» — the tactics of a battle read off its records (7 December 2026)
+
+- `core/tactics.ts` — `readTactics(battle, ix)`: pure, no state. `moves` (unit, kind, from/to, start/end minute, the record, its
+  number in the order of the hours, its phase, the terms a source names), `stands` (a formation named for a unit that stands),
+  `lines` (each side's first places up to an hour after the first attack, and the last records of units recorded later; joined
+  along the front, broken where two neighbours are over 3 km apart), `sides` (chiefs from the headquarters' records, plans, moves,
+  terms, strengths, losses), `phases` (without plans and outcome), `outcome`. A move's phase is the one naming its commander
+  while it moves, else the last begun by its arrival. Terms come from a fixed list of words (columns, line, square, skirmishers,
+  grand battery, cavalry in mass, turning move, flank, bayonet; old orthography included) searched only inside the quotation of
+  the record's citation or the text of the phase that names the commander. No schema change: plans and outcome are `BattlePhase`
+  records titled «Замысел …» / «Итог …»; whose plan it is, is read from the commander named in the title.
+- `globe/tactics.ts` — `tacticsSvg(tactics, {project, colour, minutes, focus})`: one drawing for any projection. The plan
+  (`globe/field.ts`) draws it when `planTactics.on`, and then leaves out each unit's own trail, next-step arrow and name.
+  `field3d/tactics.ts` — `GroundTactics` projects the same marks from the relief through the ground's camera;
+  `FieldView.setTactics(on)` stops the film, keeps the rig at pitch 89.6°, bearing 0 over the field's middle (a drag pans),
+  and gives the camera back on closing.
+- `ui/tactics.ts` — `mountTactics(host, ix, {layer, focus, seek})` → `{element, open, available, set, toggle, update, sheet,
+  dispose}`. One page at a time: the summary (who, when, where, strengths, the outcome with its source), then «Замысел», «Ход»
+  (a phase picked moves the battle's clock and lights its arrows), «Сравнение» (formation, technique, strengths, losses side by
+  side, each line with edition, page and flag). `sheet()` returns the object a `Dock.add()` takes and puts the panel's own
+  button away.
+- Data: `tools/reg_v53.py` (the vocabulary) and `tools/reg_v53_<battle>.py` write `data/research/v53/*.json` in the v52 shape;
+  `tools/gen_depth_1812.py` reads v53 after v52 and merges `plans_1812.json`'s phases into battles already in the package.
+- Checks: 73 tests (5 new in `tests/tactics.test.ts`); page 2.3 MB of 2.5.
+

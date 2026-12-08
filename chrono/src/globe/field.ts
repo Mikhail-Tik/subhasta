@@ -13,8 +13,13 @@ import * as THREE from 'three';
 import type { EraIndex } from '../core/era';
 import { battleClock, unitsAt } from '../core/battle';
 import { llToVec } from '../core/math';
+import { readTactics, type Tactics } from '../core/tactics';
 import type { BattleUnit, FieldFeature, TacticalBattle } from '../types/chronoglobe';
+import { tacticsSvg } from './tactics';
 import { PALETTE } from './tokens';
+
+/** «Тактика сверху» on the plan: one switch for the page (ui/tactics.ts turns it); `focus` is the phase picked in its panel, -1 for none. */
+export const planTactics = { on: false, focus: -1 };
 
 const KM_LAT = 110.57;
 const hex = (n: number): string => `#${n.toString(16).padStart(6, '0')}`;
@@ -39,6 +44,7 @@ export class Field {
   battle: TacticalBattle | null = null;
   private readonly v = new THREE.Vector3();
   private shown = '';
+  private tactics: Tactics | null = null;
   private facing: Pt = [-1, 0];
   private faceAngle = Math.PI;
 
@@ -60,6 +66,7 @@ export class Field {
   set(battle: TacticalBattle | null): void {
     if (this.battle?.id === battle?.id) return;
     this.battle = battle;
+    this.tactics = null;
     this.shown = '';
     this.element.replaceChildren();
     if (!battle) return;
@@ -156,6 +163,8 @@ export class Field {
     const colourOf = (side: string): string => hex(PALETTE[this.ix.pkg.factions.find((s) => s.id === side)?.color ?? 'parchment']);
     for (const x of units) {
       const col = colourOf(x.u.side);
+      /* under «Тактика сверху» the layer's own numbered arrows stand in for the road and the next step of each unit */
+      if (planTactics.on) continue;
       if (x.trail.length) out.push(`<path class="cg-f-trail" d="${path([...x.trail, x.p])}" stroke="${col}"/>`);
       if (x.next && Math.hypot(x.next[0] - x.p[0], x.next[1] - x.p[1]) > 14) out.push(this.arrow(x.p, x.next, col, x.back));
     }
@@ -210,7 +219,8 @@ export class Field {
     /* the names of the units: beside the block where there is room, the biggest first; a name with no room is left to the touch */
     const labels: string[] = [];
     const room = [...taken, ...busy, ...blocks];
-    for (const [i, x] of units.entries()) {
+    /* under «Тактика сверху» the names step back (a touch still names a block): the sheet says one thing at a time */
+    for (const [i, x] of planTactics.on ? [] : units.entries()) {
       const r = blocks[i]!, text = x.u.name.length > 42 ? `${x.u.name.slice(0, 41)}…` : x.u.name, tw = text.length * 6.45 + 6, th = 13;
       const my = r.y + r.h / 2, mx = r.x + r.w / 2;
       const tries: [number, number, 'start' | 'end' | 'middle'][] = [[r.x + r.w + 5, my, 'start'], [r.x - 5, my, 'end'], [mx, r.y + r.h + 9, 'middle'], [mx, r.y - 8, 'middle']];
@@ -234,7 +244,8 @@ export class Field {
       out.push(`<path class="cg-f-north" d="M${f1(n0[0] - Math.sin(a) * 5)} ${f1(n0[1] + Math.cos(a) * 5)}L${f1(tip[0])} ${f1(tip[1])}L${f1(n0[0] + Math.sin(a) * 5)} ${f1(n0[1] - Math.cos(a) * 5)}Z"/>`
         + `<text class="cg-f-km" x="${f1(tip[0] + Math.cos(a) * 9)}" y="${f1(tip[1] + Math.sin(a) * 9 + 4)}" text-anchor="middle">С</text>`);
     }
-    const svg = out.join('') + marks.join('') + names.join('') + labels.join('') + flags.join('');
+    const tac = planTactics.on ? tacticsSvg(this.tactics ??= readTactics(b, this.ix), { project: ll, colour: colourOf, minutes, focus: planTactics.focus }) : '';
+    const svg = out.join('') + marks.join('') + tac + names.join('') + labels.join('') + flags.join('');
     if (svg !== this.shown) { this.element.innerHTML = svg; this.shown = svg; }
     this.element.style.opacity = opacity.toFixed(3);
   }
@@ -274,6 +285,12 @@ export class Field {
         return `<path d="${t.join('')}" stroke="${INK}" stroke-opacity=".45" stroke-width="1"/>`;
       }
       case 'village': case 'town': {
+        /* a town drawn by its outline is its wall (Smolensk, 1595–1602): a dark rampart line with the teeth of its crenellation */
+        if (f.kind === 'town' && line.length >= 3) {
+          const wd = Math.max(2.2, km * 0.022);
+          return `<path d="${d}" fill="${INK}" fill-opacity=".06" stroke="${INK}" stroke-width="${f1(wd * 1.7)}" stroke-linejoin="round"/>`
+            + `<path d="${d}" fill="none" stroke="${PAPER}" stroke-width="${f1(wd * 0.6)}" stroke-dasharray="${f1(wd * 0.9)} ${f1(wd * 0.9)}" stroke-linejoin="round"/>`;
+        }
         if (!at) return '';
         let seed = [...f.name].reduce((s, ch) => (s * 31 + ch.charCodeAt(0)) % 2147483647, 11) || 3;
         const rnd = (): number => (seed = (seed * 16807) % 2147483647) / 2147483647;

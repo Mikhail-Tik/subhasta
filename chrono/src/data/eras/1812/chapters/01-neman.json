@@ -1,11 +1,11 @@
 {
   "id": "neman",
-  "order": 1,
+  "order": 6,
   "title": "Неман",
   "subtitle": "Вторжение Великой армии",
   "dateDisplay": "12 (24) июня 1812 г.",
-  "timelineStart": 0,
-  "timelineEnd": 0.109,
+  "timelineStart": 0.344615,
+  "timelineEnd": 0.387692,
   "mood": "dawn-invasion",
   "sensorySummary": {
     "weather": "",

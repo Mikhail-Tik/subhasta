@@ -1,0 +1,57 @@
+/* field3d/drill.ts — the formations of the drill, on the CPU: the same places the crowd's shader gives each man (slot() in
+   field3d/crowd.ts), so that where a man falls is where he stood. Keep the two in step.
+
+   What is the regulations' and what is ours (data/research/v52/drill_1812.json):
+     · three ranks; one pied (0.32 m) from a man's chest to the back (or the knapsack) of the man before him — Règlement du
+       1er août 1791, p. 7; with the man's own depth that is 0.66 m from rank to rank (the depth is ours);
+     · the attack column: divisions of three ranks, three paces between divisions — 1791, p. 169;
+     · the column of route: the ranks opened to about three pieds — 1791, p. 129; eight abreast is ours;
+     · eight toises (15.6 m) between battalions deployed in line — 1791, p. 330;
+     · the width of a file (0.62 m, elbow to elbow: the regulation asks for «le tact des coudes» and gives no figure) is ours, and so are open
+       order (pairs 9 m apart, every other pair 6 m back) and the crews' places round a gun. */
+import type { Formation } from './crowd';
+import { hash11 } from './crowd';
+
+/** metres between battalions deployed side by side (eight toises, 1791, p. 330) */
+export const BATTALION_INTERVAL = 8 * 1.949;
+/** a division's gap in the attack column: three paces of two pieds (1791, p. 169) */
+export const DIVISION_GAP = 3 * 0.65;
+
+export interface Lines { files: number; ranks: number; fileSpacing: number; rankSpacing: number; columnFiles: number; crewPerGun: number; men: number }
+
+/** A man's place in his unit: x to the right of its centre, z behind its front, his own turn, his rank (see slot() in crowd.ts). */
+export function slotOf(form: Formation, n: number, seed: number, alive: number, g: Lines): { x: number; z: number; turn: number; rank: number } {
+  const R = Math.max(g.ranks, 1), sf = g.fileSpacing, sr = g.rankSpacing;
+  const j1 = hash11(seed * 91.7) - 0.5, j2 = hash11(seed * 37.3) - 0.5;
+  if (form === 'line') {
+    const F = Math.ceil(alive / R), f = Math.floor(n / R), r = n % R;
+    return { x: (f - (F - 1) * 0.5) * sf + j1 * 0.1, z: r * sr + j2 * 0.08, turn: 0, rank: r };
+  }
+  if (form === 'column') {
+    const cf = Math.max(g.columnFiles, 1), f = n % cf, r = Math.floor(n / cf);
+    return { x: (f - (cf - 1) * 0.5) * sf + j1 * 0.12, z: r * sr + Math.floor(r / R) * DIVISION_GAP + j2 * 0.1, turn: 0, rank: r % R };
+  }
+  if (form === 'open') {
+    const k = sf / 0.62, pr = Math.floor(n / 2), m = n % 2, Pn = Math.ceil(alive / 2);
+    return { x: (pr - (Pn - 1) * 0.5) * 9 * k + (m - 0.5) * 1.3 * k + j1 * 2.5 * k, z: (pr % 2) * 6 * k + j2 * 3 * k, turn: j1 * 0.4, rank: m };
+  }
+  if (form === 'march') {
+    const f = n % 8, r = Math.floor(n / 8);
+    return { x: (f - 3.5) * Math.max(sf, 0.7) + j1 * 0.22, z: r * Math.max(sr * 2, 1.3) + j2 * 0.3, turn: j1 * 0.12, rank: r };
+  }
+  if (form === 'crew') {
+    const crew = Math.max(g.crewPerGun, 1), gi = Math.floor(n / crew), m = n % crew, gx = (gi - (g.files - 1) * 0.5) * sf;
+    const o = [[-0.85, -2.3], [0.85, -2.3], [-1.15, 0.3], [1.15, 0.3], [0, 3.3], [-1.3, 3.1], [1.3, 3.1]][m] ?? [(m - 7) * 1.2 - 0.6, 6.5 + m * 0.4];
+    return { x: gx + o[0]! + j1 * 0.2, z: o[1]! + j2 * 0.2, turn: 0, rank: 0 };
+  }
+  /* the square is not used by the armies on the field */
+  return { x: 0, z: 0, turn: 0, rank: 0 };
+}
+
+/** The depth of a formation behind its front, m (for the far block and for placing a second line). */
+export function depthOf(form: Formation, alive: number, g: Lines): number {
+  if (form === 'line') return Math.max(g.ranks, 1) * g.rankSpacing;
+  if (form === 'column') { const rows = Math.ceil(alive / Math.max(g.columnFiles, 1)); return rows * g.rankSpacing + Math.floor(rows / Math.max(g.ranks, 1)) * DIVISION_GAP; }
+  if (form === 'march') return Math.ceil(alive / 8) * Math.max(g.rankSpacing * 2, 1.3);
+  return 8;
+}

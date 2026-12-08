@@ -1,0 +1,238 @@
+{
+  "id": "tilsit",
+  "order": 3,
+  "title": "Тильзит",
+  "subtitle": "Пролог. Четвёртая коалиция и мир с Наполеоном",
+  "dateDisplay": "2–25 июня (14 июня — 7 июля) 1807 г.",
+  "timelineStart": 0.101538,
+  "timelineEnd": 0.169231,
+  "mood": "spring-light",
+  "sensorySummary": {
+    "weather": "",
+    "smellAndSound": "",
+    "colorPaletteHex": [
+      "#07090D",
+      "#F2ECE1",
+      "#D4AF37"
+    ]
+  },
+  "camera": {
+    "target": {
+      "lat": 54.5,
+      "lng": 21.2
+    },
+    "distance": 620,
+    "pitch": 60,
+    "bearing": 70,
+    "transitionMs": 3500
+  },
+  "vectors": [],
+  "narrativeBeats": [
+    {
+      "timeOffset": 0.0,
+      "caption": "2 (14) июня 1807 года, Восточная Пруссия. Под Фридландом Наполеон разбивает армию Беннигсена. Война четвёртой коалиции проиграна.",
+      "what": "Сражение при Фридланде",
+      "where": {
+        "name": "Фридланд",
+        "coord": {
+          "lat": 54.443,
+          "lng": 21.013
+        },
+        "modernName": "Правдинск"
+      },
+      "date": {
+        "start": "1807-06-14",
+        "precision": "day",
+        "time": "17:00"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 54.5,
+          "lng": 21.2
+        },
+        "distance": 620,
+        "pitch": 60,
+        "bearing": 70,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t2",
+          "citationDetail": "«Сражение при Фридланде»: «на рассвете 2 (14) июня»",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "fondation-napoleon-timeline",
+          "citationDetail": "«victory over Russia at Friedland on 14 June 1807»",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.3182,
+      "caption": "После перемирия два императора встречаются на Немане у Тильзита. Через пять лет эта река станет рубежом вторжения.",
+      "what": "Свидание на Немане",
+      "where": {
+        "name": "Тильзит",
+        "coord": {
+          "lat": 55.081,
+          "lng": 21.888
+        },
+        "modernName": "Советск"
+      },
+      "date": {
+        "start": "1807-06-25",
+        "precision": "day",
+        "time": "13:00"
+      },
+      "durationSec": 14,
+      "camera": {
+        "target": {
+          "lat": 55.08,
+          "lng": 21.9
+        },
+        "distance": 420,
+        "pitch": 62,
+        "bearing": 80,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t2",
+          "citationDetail": "«Тильзитский мир»: свидание императора Александра с Наполеоном на Немане; прим.: конвенция о перемирии 13 (25) июня",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "timeOffset": 0.6364,
+      "caption": "25 июня (7 июля) 1807 года подписан Тильзитский мир. Из польских земель Пруссии создано герцогство Варшавское; Россия входит в континентальную систему.",
+      "what": "Тильзитский мир",
+      "where": {
+        "name": "Тильзит",
+        "coord": {
+          "lat": 55.081,
+          "lng": 21.888
+        },
+        "modernName": "Советск"
+      },
+      "date": {
+        "start": "1807-07-07",
+        "precision": "day",
+        "time": "12:00"
+      },
+      "durationSec": 16,
+      "camera": {
+        "target": {
+          "lat": 54.6,
+          "lng": 21.5
+        },
+        "distance": 900,
+        "pitch": 56,
+        "bearing": 95,
+        "transitionMs": 3500
+      },
+      "provenance": [
+        {
+          "sourceId": "bogdanovich-alexander-t2",
+          "citationDetail": "с. 300: трактат, «подписанный 25-го (7-го) и ратификованный 27-го июня (9-го июля)»; герцогство Варшавское; континентальная система",
+          "certainty": "S"
+        }
+      ]
+    }
+  ],
+  "fgosMarker": {
+    "datesToMemorize": [
+      "2 (14) июня 1807 г. — сражение при Фридланде",
+      "25 июня (7 июля) 1807 г. — Тильзитский мир"
+    ],
+    "keyFigures": [
+      "Александр I",
+      "Наполеон I",
+      "Л. Л. Беннигсен"
+    ],
+    "terms": [
+      "четвёртая антифранцузская коалиция",
+      "Тильзитский мир",
+      "континентальная блокада",
+      "герцогство Варшавское"
+    ],
+    "examTakeaway": "После поражения при Фридланде Россия заключила Тильзитский мир и союз с Францией и была втянута в континентальную блокаду Англии.",
+    "textbookRefs": [
+      {
+        "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
+        "grade": 8,
+        "verified": false
+      }
+    ],
+    "provenance": [
+      {
+        "sourceId": "bogdanovich-alexander-t2",
+        "citationDetail": "по оглавлению тома",
+        "certainty": "S"
+      }
+    ],
+    "curriculumRefs": [
+      {
+        "subject": "история",
+        "wording": "Участие России в 3-й и 4-й антинаполеоновских коалициях.",
+        "provenance": {
+          "sourceId": "frp-history",
+          "citationDetail": "8 класс, раздел «Политика правительства Александра I»",
+          "certainty": "V"
+        }
+      }
+    ]
+  },
+  "quizzes": [],
+  "date": {
+    "start": "1807-06-14",
+    "precision": "day",
+    "end": "1807-07-07"
+  },
+  "place": {
+    "name": "Тильзит",
+    "coord": {
+      "lat": 55.081,
+      "lng": 21.888
+    },
+    "modernName": "Советск"
+  },
+  "places": [
+    {
+      "id": "tilsit",
+      "name": "Тильзит",
+      "coord": {
+        "lat": 55.081,
+        "lng": 21.888
+      },
+      "kind": "city",
+      "rank": 1,
+      "modernName": "Советск",
+      "emphasis": true
+    },
+    {
+      "id": "friedland",
+      "name": "Фридланд",
+      "coord": {
+        "lat": 54.443,
+        "lng": 21.013
+      },
+      "kind": "field",
+      "rank": 2,
+      "modernName": "Правдинск"
+    },
+    {
+      "id": "konigsberg",
+      "name": "Кёнигсберг",
+      "coord": {
+        "lat": 54.71,
+        "lng": 20.51
+      },
+      "kind": "city",
+      "rank": 2,
+      "modernName": "Калининград"
+    }
+  ]
+}

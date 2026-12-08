@@ -1,0 +1,86 @@
+/* field3d/director.css — the film of the battle on the ground: the screen goes to the picture.
+   Two black bands (the frame of a film), the hour and the shot in the upper corner as museum titles, one line of the story with
+   its source over the lower band, the run of the film on the band itself. Everything else waits in its tabs while the film
+   plays: the hours' panel, the ground's card, the lesson's panel, the picked record. */
+.cg-filming{--band:clamp(2.6rem,8vh,5.6rem)}
+.cg-fm{position:absolute;inset:0;z-index:6;pointer-events:none;color:var(--parchment)}
+.cg-fm-bars i{position:absolute;left:0;right:0;height:var(--band);background:var(--obsidian);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.cg-fm-bars i:first-child{top:0;transform:translateY(-100%)}
+.cg-fm-bars i:last-child{bottom:0;transform:translateY(100%)}
+.cg-fm-on .cg-fm-bars i{transform:none}
+.cg-fm-dark{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+
+/* the hour and the shot: the upper corner, under the band */
+.cg-fm-head{position:absolute;left:var(--side);top:calc(var(--band) + 1.1rem);margin:0;display:grid;gap:.3rem;max-width:min(34rem,60vw);
+  text-shadow:0 1px 3px rgba(7,9,13,.85),0 0 22px rgba(7,9,13,.6);opacity:0;transition:opacity .8s ease .3s}
+.cg-fm-on .cg-fm-head{opacity:1}
+.cg-fm-kick{margin:0;display:flex;flex-wrap:wrap;gap:.15rem .9rem;align-items:baseline;font:500 max(.64rem,9.5px)/1.35 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(242,236,225,.86)}
+.cg-fm-name{color:var(--gold)}
+.cg-fm-time{margin:.15rem 0 0;font:500 clamp(2.1rem,5.2vh,3.6rem)/1 var(--mono);letter-spacing:.03em;color:var(--gold);font-variant-numeric:tabular-nums}
+.cg-fm-date{margin:0;font:400 max(.82rem,12px)/1.35 var(--sans);color:rgba(242,236,225,.82)}
+
+/* the line of the story: the phase as the package words it, its hour as the source says it, the source */
+.cg-fm-line{position:absolute;left:50%;bottom:calc(var(--band) + 1.1rem);transform:translateX(-50%);margin:0;width:max-content;max-width:min(62rem,calc(100% - 2 * var(--side)));
+  padding:.6rem 1rem .55rem;background:rgba(7,9,13,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--hair);
+  pointer-events:auto;text-align:center;opacity:0;transition:opacity .8s ease .3s}
+.cg-fm-on .cg-fm-line{opacity:1}
+.cg-fm-line p{margin:0;font:400 max(.9rem,13px)/1.45 var(--sans);color:rgba(242,236,225,.9);text-wrap:balance}
+.cg-fm-line b{display:block;margin-bottom:.2rem;font:500 clamp(1.15rem,2.1vh,1.6rem)/1.2 var(--serif);color:var(--parchment)}
+.cg-fm-line figcaption{margin-top:.4rem;font:400 max(.62rem,9.5px)/1.4 var(--mono);letter-spacing:.04em;color:rgba(242,236,225,.6)}
+.cg-fm-when{color:var(--gold)}
+
+/* the run of the film, on the lower band */
+.cg-fm-bar{position:absolute;left:var(--side);right:calc(var(--side) + min(27rem,34vw));bottom:calc((var(--band) - 2.4rem) / 2);height:2.4rem;
+  display:flex;align-items:center;gap:.9rem;pointer-events:auto;opacity:0;transition:opacity .8s ease .4s}
+.cg-fm-on .cg-fm-bar{opacity:1}
+.cg-fm-play{flex:0 0 auto;width:2.4rem;height:2.4rem;display:grid;place-items:center;padding:0;margin:0;border:1px solid var(--hair);border-radius:50%;
+  background:rgba(7,9,13,.4);color:var(--parchment);cursor:pointer;transition:border-color .2s,color .2s}
+.cg-fm-play:hover{border-color:var(--gold);color:var(--gold)}
+.cg-fm-play i{display:block;width:0;height:0;margin-left:.16rem;border-style:solid;border-width:.38rem 0 .38rem .64rem;border-color:transparent transparent transparent currentColor}
+.cg-fm-playing i{width:.6rem;height:.72rem;margin:0;border:0;border-left:.19rem solid currentColor;border-right:.19rem solid currentColor}
+.cg-fm-free .cg-fm-play{border-color:rgba(212,175,55,.75);color:var(--gold)}
+.cg-fm-run{position:relative;flex:1 1 auto;min-width:4rem;height:100%;cursor:pointer;touch-action:none}
+.cg-fm-rail{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--hair)}
+.cg-fm-done{position:absolute;left:0;top:0;width:100%;height:1px;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+.cg-fm-tick{position:absolute;top:-.45rem;width:.9rem;height:.9rem;margin-left:-.45rem;padding:0;border:0;background:none;cursor:pointer}
+.cg-fm-tick::after{content:"";position:absolute;left:50%;top:.15rem;width:1px;height:.6rem;background:rgba(242,236,225,.45)}
+.cg-fm-tick:hover::after{background:var(--gold);height:.75rem}
+.cg-fm-at{position:absolute;top:-.3rem;width:.6rem;height:.6rem;margin-left:-.3rem;border:1px solid var(--gold);background:var(--obsidian);transform:rotate(45deg);pointer-events:none}
+.cg-fm-left{flex:0 0 auto;font:500 max(.66rem,10px)/1 var(--mono);color:rgba(242,236,225,.7);font-variant-numeric:tabular-nums}
+.cg-fm-sync,.cg-fm-exit{flex:0 0 auto;appearance:none;margin:0;padding:.5rem .7rem .45rem;background:none;border:1px solid var(--hair);cursor:pointer;
+  font:500 max(.6rem,9.5px)/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--parchment);white-space:nowrap}
+.cg-fm-sync{border-color:rgba(212,175,55,.6);color:var(--gold)}
+.cg-fm-sync:hover,.cg-fm-exit:hover{border-color:var(--gold);color:var(--gold)}
+.cg-fm-play:focus-visible,.cg-fm-run:focus-visible,.cg-fm-tick:focus-visible,.cg-fm-sync:focus-visible,.cg-fm-exit:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.cg-fm-note{margin:.35rem 0 0;max-width:min(24rem,40vw);font:400 max(.6rem,9px)/1.45 var(--mono);color:rgba(242,236,225,.58)}
+
+/* the film has the screen: the panels wait in their tabs, the names on the ground give way to the picture at a man's height */
+.cg-filming .cg-fb,.cg-filming .cg-g-card,.cg-filming .cg-gls,.cg-filming .cg-g-pick,.cg-filming .cg-chip,.cg-filming .cg-g-clean,
+.cg-filming .cg-g-caption,.cg-filming .cg-g-lesson{display:none!important}
+.cg-filming .cg-g-marks text{display:none}
+.cg-fm-eye .cg-g-marks,.cg-fm-track .cg-g-marks,.cg-fm-hq .cg-g-marks,.cg-fm-dark-shot .cg-g-marks{display:none}
+.cg-filming .cg-g-credit{z-index:7;bottom:calc((var(--band) - 2.2rem) / 2);max-width:min(27rem,34vw);color:rgba(242,236,225,.62);text-shadow:none}
+.cg-filming .cg-g-verse{top:calc(var(--band) + 1.4rem);bottom:auto}
+.cg-filming .cg-g-has-lesson .cg-g-verse,.cg-filming.cg-g-has-lesson .cg-g-verse{left:auto;right:var(--side)}
+/* «Только поле» in the film: the titles go too, the bands and the picture stay */
+.cg-clean .cg-fm-head,.cg-clean .cg-fm-line,.cg-clean .cg-fm-bar,.cg-clean .cg-fm-note{display:none}
+/* the lesson in the film: the line of the story large enough for the back rows */
+.cg-lesson .cg-fm-line b{font-size:max(3.1vh,23px)}
+.cg-lesson .cg-fm-line p{font-size:max(2.2vh,16px)}
+.cg-lesson .cg-fm-note{display:none}
+
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  .cg-filming{--band:clamp(2.6rem,7vh,3.4rem)}
+  .cg-fm-head{left:.8rem;top:calc(var(--band) + .6rem);max-width:calc(100% - 1.6rem)}
+  .cg-fm-time{font-size:1.9rem}
+  .cg-fm-line{left:.6rem;right:.6rem;width:auto;max-width:none;transform:none;bottom:calc(var(--band) + 5.6rem);padding:.5rem .7rem}
+  .cg-fm-line p{font-size:12.5px}
+  .cg-fm-line b{font-size:16px}
+  .cg-fm-bar{left:.6rem;right:.6rem;gap:.5rem}
+  .cg-fm-exit{padding:.45rem .5rem}
+  /* on a phone, from the bottom up: the bar on the band, the relief's credit, the day's synchrony when paused, the line */
+  .cg-fm-sync{position:absolute;right:0;bottom:calc(100% + var(--band) / 2 + 1.9rem);background:rgba(7,9,13,.7)}
+  .cg-fm-note{display:none}
+  .cg-filming .cg-g-credit{left:.6rem;right:.6rem;max-width:none;bottom:calc(var(--band) + .35rem);text-align:right;font-size:8px;line-height:1.3}
+}
+@media (prefers-reduced-motion:reduce){.cg-fm-bars i,.cg-fm-head,.cg-fm-line,.cg-fm-bar{transition:none}}

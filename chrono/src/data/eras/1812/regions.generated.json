@@ -11,6 +11,7 @@
    }
   },
   "activeIn": [
+   "tilsit",
    "neman",
    "smolensk",
    "borodino",
@@ -90,7 +91,33 @@
       "lng": 28.3547
      }
     }
+   },
+   {
+    "chapterId": "tilsit",
+    "place": {
+     "name": "Тильзит",
+     "coord": {
+      "lat": 55.081,
+      "lng": 21.888
+     },
+     "modernName": "Советск"
+    }
    }
+  ]
+ },
+ {
+  "id": "paris",
+  "name": "Париж",
+  "kind": "capital",
+  "place": {
+   "name": "Париж",
+   "coord": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   }
+  },
+  "activeIn": [
+   "paris"
   ]
  },
  {
