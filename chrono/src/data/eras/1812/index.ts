@@ -18,49 +18,8 @@
      chapters/p*.generated.json, chapters/e*.generated.json   the prologue (1789–1812) and the epilogue (1813–1815)
      sources.frame.generated.json · chronicle.frame.generated.json   their library records; one chronicle event a scene, naming people by id
    A generated file is never edited by hand. */
-import era from './era.json';
-import sources from './sources.json';
-import gridSources from './sources.generated.json';
-import authorities from './sources.authorities.generated.json';
-import depthSources from './depth.sources.generated.json';
-import people from './people.generated.json';
-import forces from './forces.generated.json';
-import arms from './arms.generated.json';
-import equipment from './equipment.generated.json';
-import uniforms from './uniforms.generated.json';
 import battles from './battles.generated.json';
-import chronicle from './chronicle.generated.json';
-import columns from './columns.generated.json';
-import regions from './regions.generated.json';
-import synchrony from './synchrony.generated.json';
-import artworks from './artworks.generated.json';
-import generated from './vectors.generated.json';
-import authored from './vectors.json';
-import lessonPack from './lessons.generated.json';
-import lessonSources from './lessons.sources.generated.json';
-import frameSources from './sources.frame.generated.json';
-import frameChronicle from './chronicle.frame.generated.json';
-import p0 from './chapters/p0-roots.generated.json';
-import p1 from './chapters/p1-austerlitz.generated.json';
-import p2 from './chapters/p2-tilsit.generated.json';
-import p3 from './chapters/p3-finland.generated.json';
-import p4 from './chapters/p4-eve.generated.json';
-import e1 from './chapters/e1-campaign-1813.generated.json';
-import e2 from './chapters/e2-leipzig.generated.json';
-import e3 from './chapters/e3-paris.generated.json';
-import e4 from './chapters/e4-vienna.generated.json';
-import c1 from './chapters/01-neman.json';
-import c2 from './chapters/02-smolensk.json';
-import c3 from './chapters/03-borodino.json';
-import c4 from './chapters/04-moscow.json';
-import c5 from './chapters/05-tarutino.json';
-import c6 from './chapters/06-maloyaroslavets.json';
-import c7 from './chapters/07-berezina.json';
+import { era1812Base } from './base';
 
 /** Untyped on purpose: JSON becomes a SynchronyCartridge only by passing through the loader. */
-export const era1812: unknown = {
-  ...era, schemaVersion: '2.4', sources: [...sources, ...authorities, ...gridSources, ...depthSources, ...lessonSources, ...frameSources], regions, synchrony, artworks,
-  vectors: [...generated, ...authored, ...columns], chapters: [p0, p1, p2, p3, p4, c1, c2, c3, c4, c5, c6, c7, e1, e2, e3, e4],
-  people, forces, arms, equipment, uniforms, battles, chronicle: [...chronicle, ...frameChronicle],
-  lessons: lessonPack.lessons, fires: lessonPack.fires, archive: lessonPack.archive,
-};
+export const era1812: unknown = { ...era1812Base, battles };

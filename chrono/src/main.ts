@@ -17,7 +17,7 @@ import { formatDual, isoToJdn } from './core/calendar';
 import { Clock } from './core/clock';
 import { sampleFrame } from './core/frame';
 import { loadEra } from './core/load';
-import { CARTRIDGES, DEFAULT_CARTRIDGE, GROUNDS } from './data/eras';
+import { DEFAULT_CARTRIDGE, GROUNDS, PAGE_CARTRIDGES } from './data/eras/page';
 import rivers from './data/geo/rivers.json';
 import type { EntityRef } from './core/links';
 import type { LatLng } from './core/math';
@@ -48,11 +48,10 @@ declare global { interface Window { __CHRONO_TEX?: string; __CHRONO_AUDIO?: stri
 
 const minutesOf = (hhmm: string): number => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(-2));
 
-function start(): void {
+function start(cartridge: unknown, era: string): void {
   const host = document.getElementById('chrono');
   if (!host) return;
-  const era = window.__CHRONO_ERA && CARTRIDGES[window.__CHRONO_ERA] ? window.__CHRONO_ERA : DEFAULT_CARTRIDGE;
-  const ix = loadEra(CARTRIDGES[era]);
+  const ix = loadEra(cartridge);
   const grounds = readGrounds(GROUNDS[era]);
   const shell = new Shell(host, ix);
   const dock = new Dock(shell.element, shell.path, shell.tabs);
@@ -597,5 +596,11 @@ function start(): void {
 
 /* `#bench`: the test bench of the soldiers' engine, in place of the film */
 const host = document.getElementById('chrono');
-if (location.hash === '#bench' && host) startBench(host);
-else start();
+if (host) {
+  /* the cartridge's heavy shelves (the battles' plans by the hour) are read from files beside the page, like the relief */
+  const era = window.__CHRONO_ERA && PAGE_CARTRIDGES[window.__CHRONO_ERA] ? window.__CHRONO_ERA : DEFAULT_CARTRIDGE;
+  const c = PAGE_CARTRIDGES[era]!, tex = window.__CHRONO_TEX ?? 'tex/';
+  Promise.all(Object.entries(c.rest).map(async ([k, f]) => { const r = await fetch(tex + f); if (!r.ok) throw new Error(f); return [k, await r.json()] as const; }))
+    .then((rest) => { const whole = { ...c.base, ...Object.fromEntries(rest) }; if (location.hash === '#bench') startBench(host, whole); else start(whole, era); })
+    .catch((e: unknown) => { console.error(e); host.textContent = 'Данные эпохи не загрузились. Проверьте соединение и обновите страницу.'; });
+}
