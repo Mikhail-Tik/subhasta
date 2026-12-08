@@ -6,7 +6,9 @@ Reads the v51 registers (data/research/v51/):
   fires_moscow.json  — fire records: an observation of fire on a named day (where from, what was seen) kept apart from a damage
                        tally after the fact; a seat of fire is not placed where the source does not place it;
   ../v52/moscow_1812.json — more of them, day by day (Labaume 1814, Bogdanovich 1859), with their editions;
-  archive_loc.json   — archive sheets: the item's card, its author, call number, the original's date, the terms of the digital copy.
+  archive_loc.json   — archive sheets: the item's card, its author, call number, the original's date, the terms of the digital copy;
+  ../v56/archive_cities.json — more sheets at the places of Moscow and Smolensk («тогда»), each named in its ground's lesson when
+                       the ground has one (where it was taken from goes to the plan files: tools/plan_moscow.py, tools/plan_smolensk.py).
 Writes chrono/src/data/eras/1812/lessons.generated.json and lessons.sources.generated.json. Only V and S records go in.
 Run: python3 tools/gen_lessons_1812.py
 """
@@ -19,12 +21,15 @@ load = lambda n: json.load(open(os.path.join(V51, n), encoding='utf-8'))
 geo = lambda p: {'lat': p[0], 'lng': p[1]}
 
 sources, archive = [], []
-for it in load('archive_loc.json')['items']:
+V56 = os.path.join(ROOT, 'data', 'research', 'v56', 'archive_cities.json')
+cities = json.load(open(V56, encoding='utf-8'))['items'] if os.path.exists(V56) else []
+for it in load('archive_loc.json')['items'] + cities:
     if it.get('flag') not in ('V', 'S'): continue
     sid = 'loc-' + it['callNumber'].lower().replace(' ', '').replace('-', '')[-8:] + '-' + it['id'].split('-')[1]
+    if it in cities: sid = 'src-' + it['id']
     sources.append({'id': sid, 'sourceType': 'museum_catalog', 'authorOrInstitution': it['institution'],
                     'title': '%s. %s, %s (%s)' % (it['creator'], it['titleOriginal'], it['date'], it['callNumber']),
-                    'year': int(it['date'][:4]), 'url': it['itemUrl'], 'host': 'library'})
+                    'year': int(next(w for w in it['date'].replace('–', ' ').split() if w[:4].isdigit())[:4]), 'url': it['itemUrl'], 'host': 'library'})
     rec = {'id': it['id'], 'title': it['title'], 'titleOriginal': it['titleOriginal'], 'creator': it['creator'], 'date': it['date'],
            'shot': it['shot'], 'institution': it['institution'], 'callNumber': it['callNumber'], 'itemUrl': it['itemUrl'],
            'rights': it['rights'], 'rightsUrl': it['rightsUrl'], 'file': 'archive/' + it['file'],
@@ -55,6 +60,11 @@ for r in load('fires_moscow.json')['records'] + extra:
     fires.append(f)
 
 lessons = load('lessons_1812.json')['lessons'] + (reg52.get('lessons', []) if extra else [])
+# the city sheets go into their ground's lesson, after the lesson's own
+for l in lessons:
+    if l.get('kind') != 'ground': continue
+    mine = [it['id'] for it in cities if it.get('ground') == l.get('battleId') and it.get('flag') in ('V', 'S')]
+    if mine: l['archive'] = list(l.get('archive') or []) + [a for a in mine if a not in (l.get('archive') or [])]
 ids = {a['id'] for a in archive} | {f['id'] for f in fires}
 for l in lessons:
     for a in l.get('archive', []):

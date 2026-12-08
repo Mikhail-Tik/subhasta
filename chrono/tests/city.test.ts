@@ -1,0 +1,81 @@
+/* The town one walks in (field3d/city.ts): built from the plan's file the same way every time, within the frame's budget; one does
+   not walk through its houses and walls; a touch finds a house, a building of the plan, a street; every card carries its label. */
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import * as THREE from 'three';
+import { describe, expect, it } from 'vitest';
+import { GROUNDS } from '../src/data/eras';
+import { City } from '../src/field3d/city';
+import { Ground, groundBytes, readGrounds } from '../src/field3d/ground';
+import { readPlan } from '../src/field3d/plan1812';
+
+const dir = join(__dirname, '..', '..', 'docs', 'img', 'relief');
+const read = (f: string): unknown => JSON.parse(new TextDecoder().decode(readFileSync(join(dir, f)))) as unknown;
+
+for (const id of ['moscow', 'smolensk']) {
+  describe(`the town of ${id}`, () => {
+    const m = readGrounds(GROUNDS['war-1812']).find((x) => x.battleId === id)!;
+    const { heights, marks } = groundBytes(read(m.files.ground));
+    const g = new Ground(m, heights, marks);
+    const plan = readPlan(read(m.files.ground.replace(/-ground\.json$/, '-plan1812.json')), g)!;
+    const shared = { uTime: { value: 0 } } as Record<string, THREE.IUniform>;
+    const t0 = Date.now();
+    const city = new City(g, plan.city!, plan.masonry, new THREE.MeshBasicMaterial(), shared);
+    const ms = Date.now() - t0;
+    const mesh = city.group.children[0] as THREE.Mesh;
+    it('stands on the plan and is built within the budget', () => {
+      expect(plan.city).toBeTruthy();
+      expect(city.stats.houses).toBeGreaterThan(id === 'moscow' ? 2000 : 150);
+      expect(city.stats.tris).toBeLessThan(950_000);
+      expect(ms).toBeLessThan(15000);
+      expect(city.group.children.length).toBeLessThanOrEqual(2);   /* the town and the water: two draw calls */
+    });
+    it('is the same town on every load', () => {
+      const again = new City(g, plan.city!, plan.masonry, new THREE.MeshBasicMaterial(), shared);
+      const h = (c: City): string => createHash('sha256').update(new Uint8Array(((c.group.children[0] as THREE.Mesh).geometry.getAttribute('position').array as Float32Array).buffer)).digest('hex');
+      expect(h(again)).toBe(h(city));
+      again.dispose();
+    });
+    it('does not let one walk through a house', () => {
+      const pos = mesh.geometry.getAttribute('position');
+      let tried = 0, held = 0;
+      /* the middles of houses: points a few metres into the quarter from a house's front */
+      for (const b of plan.city!.blocks.slice(0, 200)) {
+        const P = b.p;
+        for (let k = 0; k < P.length && tried < 60; k++) {
+          if (b.f[k] !== '1') continue;
+          const A = P[k]!, B = P[(k + 1) % P.length]!, L = Math.hypot(B.x - A.x, B.z - A.z);
+          if (L < 30) continue;
+          let area = 0;
+          for (let i = 0; i < P.length; i++) { const a = P[i]!, c = P[(i + 1) % P.length]!; area += a.x * c.z - c.x * a.z; }
+          const s = area > 0 ? 1 : -1, ux = (B.x - A.x) / L, uz = (B.z - A.z) / L, x = A.x + ux * 8 - uz * s * 4, z = A.z + uz * 8 + ux * s * 4;
+          const card = city.pick(new THREE.Vector3(x, g.heightAt(x, z) + 60, z), new THREE.Vector3(0, -1, 0), 80);
+          if (!card || card.kick.startsWith('Улица') || card.kick === 'Площадь') continue;
+          tried++;
+          const q = city.collide(x, z);
+          if (Math.hypot(q.x - x, q.z - z) > 0.3) held++;
+        }
+      }
+      expect(pos.count).toBeGreaterThan(1000);
+      expect(tried).toBeGreaterThan(10);
+      expect(held / tried).toBeGreaterThan(0.9);
+    });
+    it('answers a touch with a card that carries its label and its source', () => {
+      const w = plan.masonry!.walls[0]!.pts, a = w[0]!, b = w[1]!;
+      const card = city.pick(new THREE.Vector3((a.x + b.x) / 2, g.heightAt((a.x + b.x) / 2, (a.z + b.z) / 2) + 80, (a.z + b.z) / 2), new THREE.Vector3(0, -1, 0), 120);
+      expect(card?.title).toBeTruthy();
+      expect(['documented', 'mentioned', 'reconstruction']).toContain(card!.evidence);
+      for (const s of plan.city!.streets.slice(0, 3)) {
+        const q = s.line[1] ?? s.line[0]!, c = city.place(q.x, q.z);
+        if (c?.kick.startsWith('Улица')) expect(c.lines.some((l) => /с\. \d/.test(l.text))).toBe(true);
+      }
+    });
+    it('knows where each of its archive sheets was taken from', () => {
+      for (const v of plan.city!.views) {
+        expect(g.contains(v.from.x, v.from.z)).toBe(true);
+        expect(v.placed).toMatch(/реконструкция/);
+      }
+    });
+  });
+}

@@ -202,7 +202,15 @@
    "questions": {
     "middle": "Из лагеря у Петровского дворца Кремль виден или его закрывает рельеф? А зарево ночью — почему его видно всё равно?",
     "senior": "Лабом пишет о первом огне со слов солдат, а в Биржу входит сам. Какие из записей о пожаре — взгляд очевидца, а какие — пересказ, и как это меняет доверие к часу и месту?"
-   }
+   },
+   "archive": [
+    "loc-iversky-gate-1890s",
+    "loc-ilyinsky-square-1890s",
+    "loc-kremlin-moskvoretsky-1890s",
+    "loc-kremlin-river-1890s",
+    "loc-ivan-veliky-1890s",
+    "loc-spassky-gate-1890s"
+   ]
   }
  ],
  "fires": [
@@ -635,6 +643,186 @@
     "certainty": "V"
    },
    "place": "Горки"
+  },
+  {
+   "id": "loc-iversky-gate-1890s",
+   "title": "Воскресенские (Иверские) ворота Китай-города",
+   "titleOriginal": "[The Gate of Notre Dame d'Iberia, Moscow, Russia]",
+   "creator": "Detroit Publishing Co. (фотохром)",
+   "date": "между ок. 1890 и ок. 1900",
+   "shot": "Снято между ок. 1890 и ок. 1900 (датировка — по карточке LOC), почти через 80–90 лет после пожара Москвы 2–6 (14–18) сентября 1812 г.: это вид места, а не 1812 год. Что на снимке построено после пожара, лист не говорит.",
+   "institution": "Library of Congress, Prints and Photographs Division, Photochrom Print Collection",
+   "callNumber": "LOT 13419, no. 061 [P&P]; LC-DIG-ppmsc-03846",
+   "itemUrl": "https://www.loc.gov/item/2001697454/",
+   "rights": "No known restrictions on reproduction.",
+   "rightsUrl": "https://www.loc.gov/rr/print/res/244_phot.html",
+   "file": "archive/loc-ppmsc-03846.jpg",
+   "provenance": {
+    "sourceId": "src-loc-iversky-gate-1890s",
+    "citationDetail": "карточка предмета: LOT 13419, no. 061 [P&P]; LC-DIG-ppmsc-03846",
+    "certainty": "V"
+   },
+   "featureId": "kitay-gorod"
+  },
+  {
+   "id": "loc-ilyinsky-square-1890s",
+   "title": "Ильинская площадь и Ильинские ворота Китай-города",
+   "titleOriginal": "[The Place Iljinka, (i.e., Il'inka), Moscow, Russia]",
+   "creator": "Detroit Publishing Co. (фотохром)",
+   "date": "между ок. 1890 и ок. 1900",
+   "shot": "Снято между ок. 1890 и ок. 1900 (датировка — по карточке LOC), почти через 80–90 лет после пожара Москвы 2–6 (14–18) сентября 1812 г.: это вид места, а не 1812 год. Что на снимке построено после пожара, лист не говорит.",
+   "institution": "Library of Congress, Prints and Photographs Division, Photochrom Print Collection",
+   "callNumber": "LOT 13419, no. 063 [P&P]; LC-DIG-ppmsc-03848",
+   "itemUrl": "https://www.loc.gov/item/2001697456/",
+   "rights": "No known restrictions on reproduction.",
+   "rightsUrl": "https://www.loc.gov/rr/print/res/244_phot.html",
+   "file": "archive/loc-ppmsc-03848.jpg",
+   "provenance": {
+    "sourceId": "src-loc-ilyinsky-square-1890s",
+    "citationDetail": "карточка предмета: LOT 13419, no. 063 [P&P]; LC-DIG-ppmsc-03848",
+    "certainty": "V"
+   },
+   "featureId": "kitay-gorod"
+  },
+  {
+   "id": "loc-kremlin-moskvoretsky-1890s",
+   "title": "Кремль от Москворецкого моста",
+   "titleOriginal": "Moscou. Le Kremlin",
+   "creator": "Photoglob Co., Цюрих (фотохром)",
+   "date": "ок. 1890–1906",
+   "shot": "Снято ок. 1890–1906 (датировка — по карточке LOC), почти через 80–90 лет после пожара Москвы 2–6 (14–18) сентября 1812 г.: это вид места, а не 1812 год. Что на снимке построено после пожара, лист не говорит.",
+   "institution": "Library of Congress, Prints and Photographs Division, Photochrom Print Collection",
+   "callNumber": "LOT 14184, no. 462 [P&P]; LC-DIG-ppmsca-52725",
+   "itemUrl": "https://www.loc.gov/item/2017660312/",
+   "rights": "No known restrictions on publication.",
+   "rightsUrl": "https://www.loc.gov/rr/print/res/244_phot.html",
+   "file": "archive/loc-ppmsca-52725.jpg",
+   "provenance": {
+    "sourceId": "src-loc-kremlin-moskvoretsky-1890s",
+    "citationDetail": "карточка предмета: LOT 14184, no. 462 [P&P]; LC-DIG-ppmsca-52725",
+    "certainty": "V"
+   },
+   "featureId": "moskvoretsky-bridge"
+  },
+  {
+   "id": "loc-kremlin-river-1890s",
+   "title": "Кремль и Водовзводная башня с реки",
+   "titleOriginal": "Moscou. Le Kremlin",
+   "creator": "Detroit Publishing Co. (фотохром)",
+   "date": "между ок. 1890 и ок. 1900",
+   "shot": "Снято между ок. 1890 и ок. 1900 (датировка — по карточке LOC), почти через 80–90 лет после пожара Москвы 2–6 (14–18) сентября 1812 г.: это вид места, а не 1812 год. Что на снимке построено после пожара, лист не говорит.",
+   "institution": "Library of Congress, Prints and Photographs Division, Photochrom Print Collection",
+   "callNumber": "LOT 13419, no. 058 [P&P]; LC-DIG-ppmsc-03843",
+   "itemUrl": "https://www.loc.gov/item/2001697451/",
+   "rights": "No known restrictions on reproduction.",
+   "rightsUrl": "https://www.loc.gov/rr/print/res/244_phot.html",
+   "file": "archive/loc-ppmsc-03843.jpg",
+   "provenance": {
+    "sourceId": "src-loc-kremlin-river-1890s",
+    "citationDetail": "карточка предмета: LOT 13419, no. 058 [P&P]; LC-DIG-ppmsc-03843",
+    "certainty": "V"
+   },
+   "featureId": "moskva-river"
+  },
+  {
+   "id": "loc-ivan-veliky-1890s",
+   "title": "Колокольня Ивана Великого и Архангельский собор",
+   "titleOriginal": "Moscou. Le Tour Iwan Weliky et la Cathédrale de l'Archange",
+   "creator": "Photoglob Co., Цюрих (фотохром)",
+   "date": "ок. 1890–1906",
+   "shot": "Снято ок. 1890–1906 (датировка — по карточке LOC), почти через 80–90 лет после пожара Москвы 2–6 (14–18) сентября 1812 г.: это вид места, а не 1812 год. Что на снимке построено после пожара, лист не говорит.",
+   "institution": "Library of Congress, Prints and Photographs Division, Photochrom Print Collection",
+   "callNumber": "LOT 14184, no. 472 [P&P]; LC-DIG-ppmsca-52735",
+   "itemUrl": "https://www.loc.gov/item/2017660344/",
+   "rights": "No known restrictions on publication.",
+   "rightsUrl": "https://www.loc.gov/rr/print/res/244_phot.html",
+   "file": "archive/loc-ppmsca-52735.jpg",
+   "provenance": {
+    "sourceId": "src-loc-ivan-veliky-1890s",
+    "citationDetail": "карточка предмета: LOT 14184, no. 472 [P&P]; LC-DIG-ppmsca-52735",
+    "certainty": "V"
+   },
+   "featureId": "kremlin"
+  },
+  {
+   "id": "loc-spassky-gate-1890s",
+   "title": "Спасская башня с Красной площади",
+   "titleOriginal": "Sacred Gate of the Redeemer",
+   "creator": "Photochrom Print Collection (издатель на карточке не назван)",
+   "date": "ок. 1890–1906",
+   "shot": "Снято ок. 1890–1906 (датировка — по карточке LOC), почти через 80–90 лет после пожара Москвы 2–6 (14–18) сентября 1812 г.: это вид места, а не 1812 год. Что на снимке построено после пожара, лист не говорит.",
+   "institution": "Library of Congress, Prints and Photographs Division, Photochrom Print Collection",
+   "callNumber": "LOT 14184, no. 647 [P&P]; LC-DIG-ppmsca-52890",
+   "itemUrl": "https://www.loc.gov/item/2017660945/",
+   "rights": "No known restrictions on publication.",
+   "rightsUrl": "https://www.loc.gov/rr/print/res/244_phot.html",
+   "file": "archive/loc-ppmsca-52890.jpg",
+   "provenance": {
+    "sourceId": "src-loc-spassky-gate-1890s",
+    "citationDetail": "карточка предмета: LOT 14184, no. 647 [P&P]; LC-DIG-ppmsca-52890",
+    "certainty": "V"
+   },
+   "featureId": "kremlin"
+  },
+  {
+   "id": "loc-smolensk-nikolsky-1912",
+   "title": "Смоленск. Никольские ворота",
+   "titleOriginal": "Smolensk. Nikolʹskīi︠a︡ vorota",
+   "creator": "С. М. Прокудин-Горский",
+   "date": "1912",
+   "shot": "Снято в 1912 г., через 100 лет после боя за Смоленск 4–6 (16–18) августа 1812 г.: это вид места, а не бой.",
+   "institution": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+   "callNumber": "LC-P87- 22x; LC-DIG-ppem-01278",
+   "itemUrl": "https://www.loc.gov/item/2018680024/",
+   "rights": "No known restrictions on publication.",
+   "rightsUrl": "https://hdl.loc.gov/loc.pnp/res.237.prok",
+   "file": "archive/loc-ppem-01278.jpg",
+   "provenance": {
+    "sourceId": "src-loc-smolensk-nikolsky-1912",
+    "citationDetail": "карточка предмета: LC-P87- 22x; LC-DIG-ppem-01278",
+    "certainty": "V"
+   },
+   "featureId": "nikolsky-gate"
+  },
+  {
+   "id": "loc-smolensk-cathedral-1912",
+   "title": "Смоленск. Успенский собор с Казанской горы",
+   "titleOriginal": "Kaḟedralʹnyĭ Uspenskīĭ sobor s Kazanskoĭ gory. Smolensk",
+   "creator": "С. М. Прокудин-Горский",
+   "date": "1912",
+   "shot": "Снято в 1912 г., через 100 лет после боя за Смоленск 4–6 (16–18) августа 1812 г.: это вид места, а не бой.",
+   "institution": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+   "callNumber": "LC-P87- 3060; LC-DIG-ppem-01470",
+   "itemUrl": "https://www.loc.gov/item/2018680017/",
+   "rights": "No known restrictions on publication.",
+   "rightsUrl": "https://hdl.loc.gov/loc.pnp/res.237.prok",
+   "file": "archive/loc-ppem-01470.jpg",
+   "provenance": {
+    "sourceId": "src-loc-smolensk-cathedral-1912",
+    "citationDetail": "карточка предмета: LC-P87- 3060; LC-DIG-ppem-01470",
+    "certainty": "V"
+   },
+   "featureId": "smolensk-wall"
+  },
+  {
+   "id": "loc-smolensk-north-1912",
+   "title": "Смоленск. Северная часть города с колокольни Успенского собора",
+   "titleOriginal": "Obshchīĭ vid si︠e︡vernoĭ chasti s kolokolʹni Uspenskago sobora. g. Smolenska",
+   "creator": "С. М. Прокудин-Горский",
+   "date": "1912",
+   "shot": "Снято в 1912 г., через 100 лет после боя за Смоленск 4–6 (16–18) августа 1812 г.: это вид места, а не бой.",
+   "institution": "Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection",
+   "callNumber": "LC-P87- 3058; LC-DIG-ppem-02246",
+   "itemUrl": "https://www.loc.gov/item/2018680015/",
+   "rights": "No known restrictions on publication.",
+   "rightsUrl": "https://hdl.loc.gov/loc.pnp/res.237.prok",
+   "file": "archive/loc-ppem-02246.jpg",
+   "provenance": {
+    "sourceId": "src-loc-smolensk-north-1912",
+    "citationDetail": "карточка предмета: LC-P87- 3058; LC-DIG-ppem-02246",
+    "certainty": "V"
+   },
+   "featureId": "smolensk-wall"
   }
  ]
 }

@@ -92,6 +92,78 @@ for v in range(int(min(ys)) + 30, int(max(ys)), 50):
     for u in range(int(min(xs)) + 30, int(max(xs)), 50):
         if inside((u, v), wall_px) and all(inside((u + a, v + b), wall_px) for a, b in ((25, 0), (-25, 0), (0, 25), (0, -25))):
             quarters.append({'id': 'quarter-%d' % (len(quarters) + 1), 'name': 'Квартал в стенах', 'at': ll((u, v)), 'church': False, 'houses': 18})
+# v56: the town one walks in — the quarters inside the wall and its streets as lines, read off the same scan (tools/blocks_smolensk.py);
+# the lattice above stays only as the yards' places (no houses of its own)
+for q in quarters: q['houses'] = 0
+import numpy as np, base64
+from PIL import Image, ImageDraw
+V56 = os.path.join(ROOT, 'data', 'research', 'v56')
+BS = json.load(open(os.path.join(V56, 'smolensk_blocks.json'), encoding='utf-8'))
+AR = json.load(open(os.path.join(V56, 'archive_cities.json'), encoding='utf-8'))
+gr, o = man['grid'], man['origin']
+kx, kz = R * math.cos(math.radians(o['lat'])), R
+gj = json.load(open(os.path.join(ROOT, 'docs', 'img', 'relief', man['files']['ground']), encoding='utf-8'))
+hgt = np.frombuffer(base64.b64decode(gj['heights']), '<u2').reshape(gr['rows'], gr['cols']) * man['heights']['unit'] + man['heights']['base']
+def local(la_ln): return ((la_ln[1] - o['lng']) * kx, (o['lat'] - la_ln[0]) * kz)
+x0g, z0g = (gr['west'] - o['lng']) * kx, (o['lat'] - gr['north']) * kz
+dxg, dzg = gr['stepLng'] * kx, gr['stepLat'] * kz
+def height(x, z):
+    gx, gz = (x - x0g) / dxg, (z - z0g) / dzg
+    i, j = int(gx), int(gz); fx, fz = gx - i, gz - j
+    return float(hgt[j, i] * (1 - fx) * (1 - fz) + hgt[j, i + 1] * fx * (1 - fz) + hgt[j + 1, i] * (1 - fx) * fz + hgt[j + 1, i + 1] * fx * fz)
+def back(x, z): return [round(o['lat'] - z / kz, 6), round(o['lng'] + x / kx, 6)]
+TW = {t['name']: local(t['at']) for t in towers}
+BLD = {b['name']: local(ll(b['px'])) for b in reg.get('buildings', [])}
+wc = np.mean(np.array([local(ll(q)) for q in wall_px]), 0)
+views = []
+for it in AR['items']:
+    if it['ground'] != 'smolensk' or it.get('flag') not in ('V', 'S'): continue
+    v = it['view']
+    if 'tower' in v:
+        tx, tz = TW[v['tower']]
+        d = np.array([tx - wc[0], tz - wc[1]]); d /= np.linalg.norm(d)
+        fr, lk = (tx + d[0] * v['out_m'], tz + d[1] * v['out_m']), (tx, tz)
+    elif 'high_ring_m' in v:
+        bx, bz = BLD[v['building']]
+        best = None
+        for r_ in range(v['high_ring_m'][0], v['high_ring_m'][1] + 1, 25):
+            for a_ in range(0, 360, 6):
+                x, z = bx + r_ * math.sin(math.radians(a_)), bz - r_ * math.cos(math.radians(a_))
+                hh = height(x, z)
+                if best is None or hh > best[0]: best = (hh, x, z)
+        fr, lk = (best[1], best[2]), (bx, bz)
+    else:
+        bx, bz = BLD[v['building']]
+        b_ = math.radians(v['bearing'])
+        fr, lk = (bx, bz), (bx + 500 * math.sin(b_), bz - 500 * math.cos(b_))
+    views.append({'sheet': it['id'], 'from': back(*fr), 'look': back(*lk), 'eye': v['eye'], 'placed': v['placed']})
+town_blocks = [b for b in BS['blocks'] if b.get('town')]
+# the paving: the paper between the quarters inside the wall, on the ground's frame (2.0 m a texel)
+spx = np.asarray(Image.open(os.path.join(V56, 'smolensk_blocks_streets.png')).convert('L')) > 127
+WX0, WY0 = BS['window_px'][0], BS['window_px'][1]
+N, HALF = 1024, 1024.0
+rect = [round(float(wc[0] - HALF), 1), round(float(wc[1] - HALF), 1), round(float(wc[0] + HALF), 1), round(float(wc[1] + HALF), 1)]
+gxs = rect[0] + (np.arange(N) + 0.5) * (2 * HALF / N); gzs = rect[1] + (np.arange(N) + 0.5) * (2 * HALF / N)
+XX, ZZ = np.meshgrid(gxs, gzs)
+e_ = (XX - (lng0 - o['lng']) * kx) * math.cos(math.radians(lat0)) / math.cos(math.radians(o['lat']))
+n_ = -(ZZ - (o['lat'] - lat0) * kz)
+PU, PV = ax + (e_ * math.cos(th) + n_ * math.sin(th)) / s, ay + (e_ * math.sin(th) - n_ * math.cos(th)) / s
+iu, iv = np.round(PU - WX0).astype(int), np.round(PV - WY0).astype(int)
+okp = (iu >= 0) & (iv >= 0) & (iu < spx.shape[1]) & (iv < spx.shape[0])
+street = np.zeros((N, N), bool); street[okp] = spx[iv[okp], iu[okp]]
+im_ = Image.new('L', (spx.shape[1], spx.shape[0]), 0); dr = ImageDraw.Draw(im_)
+for b in town_blocks: dr.polygon([(x - WX0, y - WY0) for x, y in b['px']], fill=255)
+qa = np.asarray(im_) > 127; inq = np.zeros((N, N), bool); inq[okp] = qa[iv[okp], iu[okp]]
+mask_path = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'smolensk-city1912.png')
+Image.fromarray(np.stack([street, np.zeros_like(street), inq & ~street], -1).astype(np.uint8) * 255, 'RGB').save(mask_path, optimize=True)
+city = {
+    'blocks': [{'p': [ll(q) for q in b['px']], 'f': b['front']} for b in town_blocks], 'rows': [],
+    'lanes': [[ll(q) for q in l] for l in BS['streets']], 'town': [ll(q) for q in wall_px],
+    'blocksNote': BS['what'] + ' ' + BS['limits'],
+    'paving': {'file': 'field/smolensk-city1912.png', 'rect': rect, 'note': 'Улицы внутри стены — бумага плана между кварталами; мощение — реконструкция: чем были мощены улицы Смоленска в 1812 г., источники пакета не говорят.'},
+    'streets': [], 'squares': [], 'views': views, 'editions': {}, 'planDate': '1912', 'stone': [0.2, 0.2],
+    'planName': 'плану Вороновского (1912, с. 125; основа — карта около 1912 г., привязка ±59 м)',
+}
 W = reg['wall']
 out = {
     'format': 'chronoglobe plan of the time on the ground grid, v1', 'battle': 'smolensk', 'plan': T['plan'],
@@ -113,9 +185,10 @@ out = {
              'Стена нарисована высотой 12 м и толщиной 5 м: источники расходятся — до 7 саженей и до 3 в толщину (Орловский, 1902, с. 16), '
              '25–40 и 10–18 футов (Богданович, 1859, т. 1, с. 251), 49 и 14 футов (Бартенев, 1912, с. 41). Башен на земле %d из 38 перечня Орловского '
              '(утраченные до 1812 г. не стоят); место башни между названными воротами — равные доли трассы, это реконструкция. '
-             'Дома в стенах и в предместьях — схема (кварталы по сетке, число домов условное): из 2250 обывательских домов после пожара уцелело 350 (Богданович, т. 1, с. 272).')
+             'Кварталы и улицы в стенах — с того же плана, прочитаны машинно (tools/blocks_smolensk.py); дома вдоль них — реконструкция: тип, этажность, облик и число; дома в предместьях — схема (число условное): из 2250 обывательских домов после пожара уцелело 350 (Богданович, т. 1, с. 272).')
             % (P['title'], P['in'], P['scan']['leaf'], T['river_fit']['points'], round(T['river_fit']['rms_m']), round(T['river_fit']['p90_m']),
                ('%.2f' % T['scale_m_per_px']).replace('.', ','), ('%.2f' % T['scale_bar_m_per_px']).replace('.', ','), len(towers)),
+    'city': city,
     'masonry': {
         'walls': [{'id': 'smolensk-wall', 'name': 'Крепостная стена 1595–1602 гг.', 'line': [ll(q) for q in wall_px], 'height': 12.0, 'thickness': 5.0,
                    'measures': [{'value': x['value'], 'source': x['sources'][0]} for x in W['height'] + W['thickness']]}],
@@ -127,4 +200,5 @@ out = {
 }
 path = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'smolensk-plan1812.json')
 json.dump(out, open(path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print('town: %d quarters inside the wall, %d streets as lines, %d views; paving %d KB' % (len(town_blocks), len(BS['streets']), len(views), os.path.getsize(mask_path) // 1024))
 print('wrote %s: wall %d points, %d towers standing in 1812 of 38, %d suburbs, %d roads' % (os.path.relpath(path, ROOT), len(wall_px), len(towers), len(out['villages']), len(out['roads'])))

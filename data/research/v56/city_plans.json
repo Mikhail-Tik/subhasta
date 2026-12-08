@@ -1,0 +1,50 @@
+{
+ "asof": "2026-12-08",
+ "what": "Подготовка Петербурга и Парижа: планы эпохи в общественном достоянии с проверенной карточкой прав, их шифры и что каждый годится взять; рамка рельефа и тайлы Copernicus DEM GLO-30. Землю не строим (решение автора проекта 8 декабря 2026 г.: только подготовка).",
+ "rules": "Берутся только экземпляры, чья карточка в учреждении из белого списка (chrono/src/core/whitelist.ts) говорит, что копия свободна для использования; лицензии с «NC» (некоммерческая) не подходят — продукт может продаваться. Карточка прочитана в JSON 8 декабря 2026 г.",
+ "plans": [
+  {"city": "petersburg", "id": "loc-77695833", "title": "Новой план столичнаго города и крепости Санктпетербурга. Nouveau plan de la ville et de la forteresse de St. Pétersbourg", "date": "1776",
+   "creator": "Christoph Melchior Roth (ум. 1798)", "made_from": "«Оригинальной чертёж сего плана находится в архиве главной Полиции» (надпись на листе, по карточке)", "scale": "ок. 1:20 000 (по карточке)",
+   "institution": "Library of Congress, Geography and Map Division", "callNumber": "G7064.S2 1776 .R6", "lccn": "77695833", "itemUrl": "https://www.loc.gov/item/77695833/",
+   "scan": {"file": "ct001468.jp2", "size": [8770, 6162]},
+   "rights": "The content of the Library of Congress Geography and Map Division digitized collections is free to use and reuse unless a Rights Advisory statement is present that indicates otherwise; Rights Advisory у предмета нет.",
+   "rightsUrl": "https://www.loc.gov/item/77695833/", "flag": "V",
+   "use": "кварталы, улицы и каналы центра (Адмиралтейская часть, Васильевский остров) — на 36 лет раньше 1812 г.; привязка — по Неве и Фонтанке (как Москва по Москве-реке)",
+   "limits": "план 1776 г.: что построено между 1776 и 1812 гг., на нём нет; такие постройки — только по источнику с местом в издании"},
+  {"city": "petersburg", "id": "loc-14002124", "title": "План столичнаго города Санктпетербурга с изображением знатнейших оного проспектов", "date": "1753",
+   "creator": "Императорская Академия наук и художеств; И. Ф. Мичурин, М. И. Махаев, Дж. Валериани и др. (по карточке)", "scale": "атлас: план на листах и перспективы улиц",
+   "institution": "Library of Congress, Geography and Map Division", "callNumber": "G2114.L4 A3 1753", "lccn": "14002124", "itemUrl": "https://www.loc.gov/item/14002124/",
+   "scan": {"file": "ca000001.jp2", "size": [11376, 7510]},
+   "rights": "The content of the Library of Congress Geography and Map Division digitized collections is free to use and reuse unless a Rights Advisory statement is present that indicates otherwise; Rights Advisory у предмета нет.",
+   "rightsUrl": "https://www.loc.gov/item/14002124/", "flag": "V",
+   "use": "перспективы Махаева — виды улиц и набережных середины XVIII в. для «тогда»; план — для сверки трассы каналов",
+   "limits": "на 59 лет раньше 1812 г.; как вид — только с датой 1753 г. рядом"},
+  {"city": "paris", "id": "loc-2004626169", "title": "Plan der Stadt Paris mit ihren umliegenden Gegenden = Plan de la ville de Paris avec ses environs", "date": "1805",
+   "creator": "Jos. Lantz; гравёр Joh. Spiegl (1776–1823); [Вена: Artaria] (по карточке)", "scale": "рельеф штрихами (по карточке)",
+   "institution": "Library of Congress, Geography and Map Division", "callNumber": "G5834.P3 1805 .L2", "lccn": "2004626169", "itemUrl": "https://www.loc.gov/item/2004626169/",
+   "scan": {"file": "ct001516.jp2", "size": [7168, 5520]},
+   "rights": "The content of the Library of Congress Geography and Map Division digitized collections is free to use and reuse unless a Rights Advisory statement is present that indicates otherwise; Rights Advisory у предмета нет.",
+   "rightsUrl": "https://www.loc.gov/item/2004626169/", "flag": "V",
+   "use": "Париж и окрестности за семь лет до 1812 г.: улицы, заставы, Сена и мосты; привязка — по Сене",
+   "limits": "мелкий масштаб для кварталов центра; кварталы — с плана 1823 г."},
+  {"city": "paris", "id": "loc-2012586604", "title": "Plan routier de la ville de Paris et de ses faubourgs, divisé en 12 arrondissements ou mairies et 48 quartiers…", "date": "1823",
+   "creator": "E. Collin, гравёр; À Paris: Chez Ledoyen, 1823 (по карточке)", "scale": "с указателями (по карточке)",
+   "institution": "Library of Congress, Geography and Map Division", "callNumber": "G5834.P3 1823 .C6", "lccn": "2012586604", "itemUrl": "https://www.loc.gov/item/2012586604/",
+   "scan": {"file": "ct003571.jp2", "size": [14427, 8798]},
+   "rights": "The content of the Library of Congress Geography and Map Division digitized collections is free to use and reuse unless a Rights Advisory statement is present that indicates otherwise; Rights Advisory у предмета нет.",
+   "rightsUrl": "https://www.loc.gov/item/2012586604/", "flag": "V",
+   "use": "кварталы и улицы Парижа по 12 округам и 48 кварталам — как план Москвы 1830 г.: прочитать кварталы машинно (tools/blocks_moscow.py), привязать по Сене",
+   "limits": "через 11 лет после 1812 г.; «изменения и проекты украшения» на листе отделить от того, что стояло"}
+ ],
+ "rejected": [
+  {"what": "Атлас Верникé (Atlas du plan général de la ville de Paris, 1795) и «Nouveau plan routier de la ville de Paris» (1811) — копии David Rumsey на archive.org", "why": "лицензия CC BY-NC-SA 3.0: некоммерческая, правилами проекта не допускается"},
+  {"what": "«Plan von St. Petersburg» (Мейер, 1844) — копия David Rumsey на archive.org", "why": "CC BY-NC-SA 3.0 и 1844 г."},
+  {"what": "Gallica (BnF): планы Парижа 1800–1815", "why": "из этой среды узел gallica.bnf.fr недоступен (8 декабря 2026 г.); проверить экземпляры и карточки прав — в следующей сессии"},
+  {"what": "План Петербурга из атласа ПСЗ «Книга чертежей и рисунков. Планы городов» (как московский 2018759395)", "why": "поиск loc.gov по атласу не нашёл листа Петербурга; проверить по оглавлению атласа"}
+ ],
+ "terrain": {
+  "petersburg": {"bbox": [59.895, 59.995, 30.215, 30.425], "bbox_order": "south, north, west, east", "tiles": ["Copernicus_DSM_COG_10_N59_00_E030_00_DEM"], "note": "центр от Смольного до Галерной гавани и от Обводного канала до Петроградской стороны; один тайл 59–60° с. ш., 30–31° в. д."},
+  "paris": {"bbox": [48.815, 48.905, 2.225, 2.425], "bbox_order": "south, north, west, east", "tiles": ["Copernicus_DSM_COG_10_N48_00_E002_00_DEM"], "note": "в пределах таможенной стены (стены откупщиков) с запасом; один тайл 48–49° с. ш., 2–3° в. д."},
+  "source": "Copernicus DEM GLO-30 (tools/terrain_dem.py читает тайлы COG так же, как для Москвы и Смоленска)"
+ }
+}

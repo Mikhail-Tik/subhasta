@@ -28,6 +28,35 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   200 and 50 km), the relief lighter near, titles rise calmly. Shots before/after: `/home/claude/wt/film-shots/out/v57/` (not in
   git). Weak: the houses are still white boxes (the cities' agent); the panorama's city is small at 6 km; no sun shadows from
   buildings or trees (the land shades itself only).
+
+- **v57 (8 Dec 2026, branch `chrono/walk-cities`, draft PR into `chrono/assemble-v54` — merge is the owner's): Moscow and Smolensk one
+  walks in; «тогда» at their places; Petersburg and Paris prepared.** The owner, 8 Dec: «по ним можно было ходить, видеть дома… и
+  смотреть фотки тогда и сейчас. Наращивай эстетику и синема.»
+  - Quarters from the plans themselves, read off the scans: `tools/blocks_moscow.py` (LOC 2018759395, 1830: 662 quarters, the edges
+    that face a street, the hatched rows of Kitay-gorod, the streets' paper) and `tools/blocks_smolensk.py` (Voronovsky 1912, p. 125:
+    the quarters inside the wall and the streets as lines). Registers `data/research/v56/` (`moscow_blocks.json`, `smolensk_blocks.json`,
+    `moscow_streets.json` — seven named streets and three squares with edition and page, `archive_cities.json` — nine sheets,
+    `city_plans.json`). `tools/plan_moscow.py` and `tools/plan_smolensk.py` lay them on the ground (`city` in the plan files) and
+    write the paving rasters `field/moscow-city1830.png`, `field/smolensk-city1912.png`.
+  - Engine `field3d/city.ts` (no schema change, no dependency): houses lot by lot along each red line by a fixed seed — stone town
+    houses (plinth, quoins, bands, window surrounds, cornice, hipped iron roof, chimneys), manors with a portico behind a court and a
+    fence, log houses gable to the street with carved frames, gates and plank fences; the rows with arcades; lanterns on the named
+    streets; drawn whole within 1.15 km of the centre, plainer beyond (by the house's place, not the eye's). One mesh + the smooth river
+    (`buildWater`: the relief's stepped water replaced by a sheet at the local median level, edge faded) — two draw calls. Walking:
+    `City.collide` (houses, fences, walls with gaps at the gates, towers, the plan's buildings). A touch: `City.pick`/`place` → a
+    card (house, building, tower, wall, named street, square) with its source and evidence label (`.cg-g-inspect`).
+  - Ground: cobbles on the plan's streets and squares, trodden earth in the yards (`TERRAIN_FS`, `uCity*`; reconstruction except Red
+    Square: stone since 1804, Bartenev 1912, p. 78); `Ground.plainWater()`; no wood, shrub or grass over the town (`Cover.clear`).
+    Works: cathedrals with zakomaras, pilasters and slit windows; Ivan the Great's belfries open in arches; Lobnoye mesto a round
+    platform with a parapet and steps; shops along the Kremlin wall on Red Square (Bartenev, pp. 78, 81).
+  - «Тогда»: six LOC photochroms of Moscow (c. 1890–1906) and three Prokudin-Gorsky plates of Smolensk (1912), each ≤ 200 KB beside the
+    page, with the item card, call number and «No known restrictions»; the shot's date beside the event's; where it was taken from
+    (`city.views`, a reconstruction from what the picture shows). «Встать у этого места» (the lesson's sheet, or «Тогда: …» among the
+    views) stands there and shows the sheet beside the reconstruction (`.cg-g-then`; a touch on the photo lays it over the view).
+    «Сейчас»: nothing found under CC0 / CC BY / CC BY-SA at a whitelisted institution (loc.gov after 1960: parades and press only).
+  - Not done / weak: street names are reconstructions with a basis (the plan does not letter its streets; «Ильинская площ.» is the only
+    label used); Smolensk's quarters are those of a map of about 1912; the houses' share of stone is a scheme; the cathedrals of the
+    Kremlin keep simple shapes; the shops along the wall hide the Spasskaya tower from the photograph's point.
 - **«Находки», the field's questions, «Связи» on the plan and the ground (8 Dec 2026, branch `chrono/finds`, draft PR #18 into
   `chrono/assemble-v54` — merge is the owner's).** After the owner's «оставляем много деталей, пасхалок и потенциальных уроков».
   `tools/gen_finds_1812.py` → `finds.generated.json` → `field/1812-finds.json` beside the page: 69 finds read from the cartridge's

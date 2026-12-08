@@ -288,6 +288,31 @@
    "record": "synchrony/vyazemsky-journal-gorodechna-31-july"
   },
   {
+   "id": "s-loc-smolensk-nikolsky-1912",
+   "kind": "sheet",
+   "label": "Архивный лист · 1912",
+   "text": "Смоленск. Никольские ворота. Снято в 1912 г., через 100 лет после боя за Смоленск 4–6 (16–18) августа 1812 г.: это вид места, а не бой.",
+   "at": {
+    "lat": 54.783116,
+    "lng": 32.063172
+   },
+   "chapterId": "smolensk",
+   "day": "1812-08-16",
+   "evidence": "documented",
+   "provenance": {
+    "sourceId": "src-loc-smolensk-nikolsky-1912",
+    "citationDetail": "карточка предмета: LC-P87- 22x; LC-DIG-ppem-01278",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "sheet",
+    "id": "loc-smolensk-nikolsky-1912"
+   },
+   "record": "archive/loc-smolensk-nikolsky-1912",
+   "dayEnd": "1812-08-18",
+   "battleId": "smolensk"
+  },
+  {
    "id": "h-smolensk-0",
    "kind": "post",
    "label": "Кто здесь стоял · 09:00",
@@ -957,6 +982,131 @@
     "id": "moscow-fire-tally"
    },
    "record": "fires/moscow-fire-tally",
+   "dayEnd": "1812-09-20",
+   "battleId": "moscow"
+  },
+  {
+   "id": "s-loc-ilyinsky-square-1890s",
+   "kind": "sheet",
+   "label": "Архивный лист · между ок. 1890 и ок. 1900",
+   "text": "Ильинская площадь и Ильинские ворота Китай-города. Снято между ок. 1890 и ок. 1900 (датировка — по карточке LOC), почти через 80–90 лет после пожара Москвы 2–6 (14–18) сентября 1812 г.: это вид места, а не…",
+   "at": {
+    "lat": 55.753645,
+    "lng": 37.6256
+   },
+   "chapterId": "moscow",
+   "day": "1812-09-14",
+   "evidence": "documented",
+   "provenance": {
+    "sourceId": "src-loc-ilyinsky-square-1890s",
+    "citationDetail": "карточка предмета: LOT 13419, no. 063 [P&P]; LC-DIG-ppmsc-03848",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "sheet",
+    "id": "loc-ilyinsky-square-1890s"
+   },
+   "record": "archive/loc-ilyinsky-square-1890s",
+   "dayEnd": "1812-09-20",
+   "battleId": "moscow"
+  },
+  {
+   "id": "s-loc-ivan-veliky-1890s",
+   "kind": "sheet",
+   "label": "Архивный лист · ок. 1890–1906",
+   "text": "Колокольня Ивана Великого и Архангельский собор. Снято ок. 1890–1906 (датировка — по карточке LOC), почти через 80–90 лет после пожара Москвы 2–6 (14–18) сентября 1812 г.: это вид места, а не 1812 год. Что на…",
+   "at": {
+    "lat": 55.750725,
+    "lng": 37.618065
+   },
+   "chapterId": "moscow",
+   "day": "1812-09-14",
+   "evidence": "documented",
+   "provenance": {
+    "sourceId": "src-loc-ivan-veliky-1890s",
+    "citationDetail": "карточка предмета: LOT 14184, no. 472 [P&P]; LC-DIG-ppmsca-52735",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "sheet",
+    "id": "loc-ivan-veliky-1890s"
+   },
+   "record": "archive/loc-ivan-veliky-1890s",
+   "dayEnd": "1812-09-20",
+   "battleId": "moscow"
+  },
+  {
+   "id": "s-loc-iversky-gate-1890s",
+   "kind": "sheet",
+   "label": "Архивный лист · между ок. 1890 и ок. 1900",
+   "text": "Воскресенские (Иверские) ворота Китай-города. Снято между ок. 1890 и ок. 1900 (датировка — по карточке LOC), почти через 80–90 лет после пожара Москвы 2–6 (14–18) сентября 1812 г.: это вид места, а не 1812…",
+   "at": {
+    "lat": 55.753645,
+    "lng": 37.6256
+   },
+   "chapterId": "moscow",
+   "day": "1812-09-14",
+   "evidence": "documented",
+   "provenance": {
+    "sourceId": "src-loc-iversky-gate-1890s",
+    "citationDetail": "карточка предмета: LOT 13419, no. 061 [P&P]; LC-DIG-ppmsc-03846",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "sheet",
+    "id": "loc-iversky-gate-1890s"
+   },
+   "record": "archive/loc-iversky-gate-1890s",
+   "dayEnd": "1812-09-20",
+   "battleId": "moscow"
+  },
+  {
+   "id": "s-loc-kremlin-moskvoretsky-1890s",
+   "kind": "sheet",
+   "label": "Архивный лист · ок. 1890–1906",
+   "text": "Кремль от Москворецкого моста. Снято ок. 1890–1906 (датировка — по карточке LOC), почти через 80–90 лет после пожара Москвы 2–6 (14–18) сентября 1812 г.: это вид места, а не 1812 год. Что на снимке построено…",
+   "at": {
+    "lat": 55.748883,
+    "lng": 37.624685
+   },
+   "chapterId": "moscow",
+   "day": "1812-09-14",
+   "evidence": "documented",
+   "provenance": {
+    "sourceId": "src-loc-kremlin-moskvoretsky-1890s",
+    "citationDetail": "карточка предмета: LOT 14184, no. 462 [P&P]; LC-DIG-ppmsca-52725",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "sheet",
+    "id": "loc-kremlin-moskvoretsky-1890s"
+   },
+   "record": "archive/loc-kremlin-moskvoretsky-1890s",
+   "dayEnd": "1812-09-20",
+   "battleId": "moscow"
+  },
+  {
+   "id": "s-loc-spassky-gate-1890s",
+   "kind": "sheet",
+   "label": "Архивный лист · ок. 1890–1906",
+   "text": "Спасская башня с Красной площади. Снято ок. 1890–1906 (датировка — по карточке LOC), почти через 80–90 лет после пожара Москвы 2–6 (14–18) сентября 1812 г.: это вид места, а не 1812 год. Что на снимке…",
+   "at": {
+    "lat": 55.750725,
+    "lng": 37.618065
+   },
+   "chapterId": "moscow",
+   "day": "1812-09-14",
+   "evidence": "documented",
+   "provenance": {
+    "sourceId": "src-loc-spassky-gate-1890s",
+    "citationDetail": "карточка предмета: LOT 14184, no. 647 [P&P]; LC-DIG-ppmsca-52890",
+    "certainty": "V"
+   },
+   "about": {
+    "kind": "sheet",
+    "id": "loc-spassky-gate-1890s"
+   },
+   "record": "archive/loc-spassky-gate-1890s",
    "dayEnd": "1812-09-20",
    "battleId": "moscow"
   },

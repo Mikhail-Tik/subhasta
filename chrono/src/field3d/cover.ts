@@ -17,7 +17,7 @@ import type { Ground } from './ground';
 import type { PlanLayer } from './plan1812';
 
 export interface CoverPlace { x: number; z: number; r: number }
-export interface CoverInput { villages: CoverPlace[]; works: CoverPlace[] }
+export interface CoverInput { villages: CoverPlace[]; works: CoverPlace[]; /** a town's rectangle (west, north, east, south): no wood, shrub or village yards there (the town paints its own streets and yards; its gardens are not in the sources) */ clear?: [number, number, number, number] }
 
 export class Cover {
   readonly tex: THREE.DataTexture;
@@ -85,6 +85,12 @@ export class Cover {
       if (a >= 0 && b >= 0 && !(mk[k]! & 4)) { if (a > 0.5 && b > 0.5) ev.both++; else if (a > 0.5) ev.planOnly++; else if (b > 0.5) ev.surveyOnly++; }
     }
     if (sv) { const ha = (g.dx * g.dz) / 1e4; this.woodEvidence = { both: ev.both * ha, planOnly: ev.planOnly * ha, surveyOnly: ev.surveyOnly * ha }; }
+    /* a town one walks in: no wood and no shrub over its streets and quarters (field3d/city.ts) */
+    const cl = input.clear;
+    if (cl) for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const x = g.x0 + i * g.dx, z = g.z0 + j * g.dz;
+      if (x > cl[0] && x < cl[2] && z > cl[1] && z < cl[3]) { const k = j * cols + i; wood[k] = 0; shrub[k] = 0; yard[k] = 0; meadow[k] = 1; }
+    }
     /* soft edges: one pass of a 3×3 mean */
     this.wood = blur(wood, cols, rows); this.meadow = blur(meadow, cols, rows); this.shrub = blur(shrub, cols, rows); this.yard = blur(yard, cols, rows);
     const px = new Uint8Array(n * 4);
