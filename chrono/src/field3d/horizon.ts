@@ -201,7 +201,8 @@ void main() {
   c = mix(c, wood, smoothstep(0.15, 0.75, vClass.x));
   c = mix(c, edge, seamK);
   float woodK = mix(smoothstep(0.15, 0.75, vClass.x), woodE, seamK);
-  c = landMaterial(c, p, vW.y + uCurveAir * dot(vW.xz, vW.xz), n, woodK, d);
+  /* no shadow map out here: the material without the land shade (landMaterialF) */
+  c = landMaterialF(c, p, vW.y + uCurveAir * dot(vW.xz, vW.xz), n, woodK, d);
   /* light: the sun on the slope as the square has it (no shadow map out here) */
   float rel = min(max(dot(n, uSun), 0.0) / max(uSun.y, 0.08), 2.2);
   vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
