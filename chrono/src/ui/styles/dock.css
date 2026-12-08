@@ -327,3 +327,5 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
   border:1px solid var(--hair);border-radius:999px}
 .cg-ts-film:hover,.cg-ts-film[aria-pressed="true"]{color:var(--gold);border-color:rgba(212,175,55,.6)}
 @media (max-width:760px),(max-aspect-ratio:4/5){.cg-ts-film{padding:0 .55rem;font-size:13px;height:34px}}
+/* a question between the scenes stands clear of the film's strip on a narrow screen */
+@media (max-width:760px),(max-aspect-ratio:4/5){.cg .cg-pause{bottom:calc(var(--bottom) + 7.3rem + 22px)}}
