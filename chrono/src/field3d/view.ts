@@ -21,6 +21,7 @@ import { PALETTE } from '../globe/tokens';
 import { foldable } from '../ui/fold';
 import type { ArchiveSheet, AtmosphereSpan, BattleUnit, Evidence, FieldFeature, Lesson, LessonPerspective, LiteraryLine, TacticalBattle } from '../types/chronoglobe';
 import { GroundLesson, type Seen } from './lesson';
+import { GroundTactics } from './tactics';
 import { sight } from './sight';
 import { AIR_GLSL, airOf, dayOfYear, localSun, MATERIAL, skyDome } from './common';
 import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from './crowd';
@@ -123,6 +124,9 @@ export class FieldView {
   /** the film of the battle (field3d/director.ts): while it directs, its camera stands over the rig and its pace over the clock */
   private film: Director | null = null;
   private villages: Village[] = [];
+  /** «Тактика сверху» (field3d/tactics.ts): while it is on, the camera stands straight over the field, north up */
+  private tactics: GroundTactics | null = null;
+  private rigBefore: typeof this.rig | null = null;
   private cardFold: { set(folded: boolean): void } | null = null;
   private readonly cleanButton = document.createElement('button');
   private clean = false;
@@ -417,6 +421,7 @@ export class FieldView {
 
   dispose(): void {
     this.film?.dispose();
+    this.tactics?.dispose();
     this.o.host.classList.remove('cg-clean');
     this.dead = true;
     cancelAnimationFrame(this.raf);
@@ -482,6 +487,7 @@ export class FieldView {
     this.post.render(r, this.scene, this.camera, this.sec);
     this.narrator?.update(this.sec / 60, this.rate);
     this.draw(w, h, above);
+    this.tactics?.draw(this.camera, w, h, this.sec / 60);
   };
 
   /* ───────── the camera ───────── */
@@ -498,6 +504,7 @@ export class FieldView {
         return;
       }
     }
+    if (this.tactics) Object.assign(rig, { mode: 'orbit', pitch: 89.6, bearing: 0 });
     if (rig.mode === 'walk') {
       for (const k of this.keys) {
         const run = this.keys.has('shift') ? 5 : 1.6, b = rig.wb * D2R;
@@ -1159,6 +1166,24 @@ export class FieldView {
     this.clamp();
   }
 
+  /** «Тактика сверху»: on — the film stops, the eye goes straight up over the field's middle and looks down (a drag moves the
+   *  sheet, the wheel comes nearer); off — the camera goes back where it was. */
+  setTactics(on: boolean): void {
+    const g = this.ground;
+    if (on === !!this.tactics || !g) return;
+    if (!on) {
+      this.tactics!.dispose(); this.tactics = null;
+      if (this.rigBefore) Object.assign(this.rig, this.rigBefore);
+      this.rigBefore = null;
+      return;
+    }
+    this.setFilm(false);
+    this.rigBefore = { ...this.rig };
+    const b = this.o.battle, c = g.toLocal(b.centre.lat, b.centre.lng);
+    Object.assign(this.rig, { mode: 'orbit', tx: c.x, tz: c.z, dist: GroundTactics.height(b), pitch: 89.6, bearing: 0 });
+    this.tactics = new GroundTactics(this.layer, b, this.o.ix, g, (side) => this.colourOf(side));
+  }
+
   /** The lesson: the page has put the panels away; the view keeps at most five names and writes the hour and the phase large. */
   setLesson(on: boolean): void {
     this.lessonOn = on;
@@ -1223,7 +1248,7 @@ export class FieldView {
       if (k) { this.select(k); return; }
       L.setPointerCapture(e.pointerId);
       this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      this.drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey, moved: 0 };
+      this.drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey || !!this.tactics, moved: 0 };
     });
     L.addEventListener('pointermove', (e) => {
       const d = this.drag;

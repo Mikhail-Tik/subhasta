@@ -114,6 +114,15 @@
   "host": "museum"
  },
  {
+  "id": "d-p-buturlin-913140",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Д. П. Бутурлин",
+  "title": "История нашествия императора Наполеона на Россию в 1812 году. Ч. 1. Изд. 2-е. СПб., 1837",
+  "year": 1837,
+  "url": "https://archive.org/details/IstorijanashestvijaimperatoraNapoleonana71",
+  "host": "facsimile"
+ },
+ {
   "id": "d-p-buturlin-be46f6",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Д. П. Бутурлин",
@@ -434,6 +443,15 @@
   "year": 1812,
   "url": "https://publications.hse.ru/pubs/share/direct/861500288.pdf",
   "host": "academic_edition"
+ },
+ {
+  "id": "m-i-bogdanovich-3cb636",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "М. И. Богданович",
+  "title": "История Отечественной войны 1812 года, по достоверным источникам. Т. 2. СПб., 1859",
+  "year": 1859,
+  "url": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo72",
+  "host": "facsimile"
  },
  {
   "id": "m-i-bogdanovich-8a2ec2",
