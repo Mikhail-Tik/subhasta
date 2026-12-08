@@ -1496,3 +1496,16 @@ its first screen that the page is a film.
   same shape as Moscow's. `works.ts` kinds: `spire` (square shaft in tiers, cupola, gilt needle to `h`), `domed` (body, drum, low dome,
   lantern).
 
+## 49. v59: the houses by the sheets, the near detail, the fire on the houses (8 December 2026)
+
+- `city.ts` `layout(L, st, seed)` — a stone front by the «Собрание фасадов» (1809): 'long', 'gate', 'small', 'pediment', 'plain';
+  `stoneHouse` and `stoneDetail` share it. `mezzanineHouse` — a wooden house with a mezzanine (reconstruction).
+- The near detail: `City.job(x, z, f)` files a house's detail builder in its 120 m tile; `City.near3d(eye)` builds a tile once when
+  the eye comes within 150 m (and the eye is under 260 m up) and shows only those tiles. Builders: `frameAt`, `drainpipe`,
+  `stoneDetail` (frames, risalits' pediments, rustication, quoins, cornice blocks; for a plain far house a front of windows),
+  `woodDetail` (shutters, woodpile, well, cart), `manorDetail`, `awning`.
+- The fire: `Geo.ctx` → attribute `aBurn` (catch minute, floor, height, wood); `cityMaterial` (the works' surfaces and light from
+  materials.ts, double-sided) sags and chars wood, soots stone, drops roofs, glows embers by `uMinute` (`City.setMinute`). The
+  minute a house catches: `burnAt` over the plan's blaze seats. blaze.ts fades its glow and flames near the eye.
+- `City.streetEye(id)` — the point on a street's line with houses nearest on both hands and the longest free way ahead.
+
