@@ -107,6 +107,23 @@ total = sum(sum(b.get('durationSec', 14) for b in c['narrativeBeats']) for _, c 
 for n, (path, c) in enumerate(every, 1):
     sec = sum(b.get('durationSec', 14) for b in c['narrativeBeats'])
     c['order'] = n; c['timelineStart'] = 0 if n == 1 else round(at / total, 6); at += sec; c['timelineEnd'] = 1 if n == len(every) else round(at / total, 6)
+# the standard (data/research/v55/standards_1812.json): every chapter's lines of the federal programme and of the Historical-Cultural
+# Standard, word for word with the page of the document, and its paragraph of the textbook by the table of contents (never verified
+# here: the paragraph's own page has not been read)
+STD = os.path.join(ROOT, 'data', 'research', 'v55', 'standards_1812.json')
+if os.path.exists(STD):
+    std = json.load(open(STD, encoding='utf-8'))
+    for _, c in every:
+        g = c['fgosMarker']; par = std['paragraphs'].get(c['id'])
+        g['textbookRefs'] = [{'textbook': std['textbook'], 'grade': 8, **({'paragraph': par[0], 'pages': par[1]} if par else {}), 'verified': False}]
+        have = g.setdefault('curriculumRefs', [])
+        mine = {(r['sourceId'], r['wording']) for r in ([] if False else [dict(sourceId=x['provenance']['sourceId'], wording=x['wording']) for x in have])}
+        for sid, wording, cite in std['refs'].get(c['id'], []):
+            if (sid, wording) in mine: 
+                for x in have:
+                    if x['provenance']['sourceId'] == sid and x['wording'] == wording: x['provenance'] = {'sourceId': sid, 'citationDetail': cite, 'certainty': 'V'}
+                continue
+            have.append({'subject': 'история', 'wording': wording, 'provenance': {'sourceId': sid, 'citationDetail': cite, 'certainty': 'V'}})
 def save(path, value, indent=2):
     with open(path, 'w', encoding='utf-8') as f: json.dump(value, f, ensure_ascii=False, indent=indent); f.write('\n')
 names = []
