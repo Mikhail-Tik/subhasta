@@ -31,8 +31,14 @@ export interface Built { cell: number; x0: number; z0: number; cols: number; row
 
 /** The drawn town's height map, from the works' own triangles (field3d/works.ts): every triangle sampled every half cell, each
  *  sample marking its cell with the triangle's height over the ground. Made once, when the film starts. */
-export function builtFrom(pos: ArrayLike<number>, index: ArrayLike<number> | null, g: Ground, cell = 3): Built {
-  const x0 = g.x0, z0 = g.z0, cols = Math.ceil((g.cols * g.dx) / cell) + 1, rows = Math.ceil((g.rows * g.dz) / cell) + 1;
+export function builtFrom(pos: ArrayLike<number>, index: ArrayLike<number> | null, g: Ground, cell = 3, box?: { x0: number; z0: number; x1: number; z1: number }): Built {
+  /* the grid covers only what is drawn (a whole ground at 3 m would be tens of millions of cells), or the box it is told */
+  let bx0 = Infinity, bz0 = Infinity, bx1 = -Infinity, bz1 = -Infinity;
+  if (box) ({ x0: bx0, z0: bz0, x1: bx1, z1: bz1 } = box);
+  else for (let k = 0; k + 2 < pos.length; k += 3) { const x = pos[k]!, z = pos[k + 2]!; if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (z < bz0) bz0 = z; if (z > bz1) bz1 = z; }
+  if (!(bx1 > bx0)) { bx0 = g.x0; bz0 = g.z0; bx1 = g.x0 + cell; bz1 = g.z0 + cell; }
+  const x0 = Math.floor(bx0 / cell) * cell - cell * 4, z0 = Math.floor(bz0 / cell) * cell - cell * 4;
+  const cols = Math.ceil((bx1 - x0) / cell) + 5, rows = Math.ceil((bz1 - z0) / cell) + 5;
   const h = new Float32Array(cols * rows);
   const n = index ? index.length : pos.length / 3;
   const v = (k: number): number => (index ? index[k]! : k);

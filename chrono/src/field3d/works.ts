@@ -15,6 +15,7 @@
 import * as THREE from 'three';
 import { AIR_GLSL } from './common';
 import { SURFACE_GLSL } from './materials';
+import { isLandmark } from './landmarks';
 import type { Ground } from './ground';
 import type { Masonry } from './plan1812';
 
@@ -282,6 +283,8 @@ export function buildWorks(g: Ground, works: Work[], villages: Village[], masonr
       else { two(Q[1]!, Q[2]!, r1, r0); two(Q[3]!, Q[0]!, r0, r1); two(Q[0]!, Q[1]!, r0); two(Q[2]!, Q[3]!, r1); }
     };
     for (const b of masonry.buildings) {
+      /* a landmark in high detail (field3d/landmarks.ts, drawn there): nothing of its own here */
+      if (isLandmark(b.name)) continue;
       const y0 = g.heightAt(b.x, b.z) - 0.6;
       if (b.kind === 'cathedral') {
         /* a cross-in-square church: the white cube divided by pilasters into three bays a side, each bay crowned by a rounded gable
@@ -396,6 +399,8 @@ export function buildWorks(g: Ground, works: Work[], villages: Village[], masonr
       }
     }
     for (const t of masonry.towers) {
+      /* a landmark tower (field3d/landmarks.ts): drawn there */
+      if (isLandmark(t.name)) continue;
       if (t.tent !== undefined) {
         /* a tower under its 17th-century top: the shaft, a narrower tier, a tiled tent; a tent of 0 — a low round barbican */
         const y0 = g.heightAt(t.x, t.z) - 1.5, n = t.shape === 'round' ? 16 : 4, turn = t.shape === 'round' ? 0 : Math.PI / 4, r = (t.gate ? 8.5 : 6) * (t.shape === 'round' ? 1 : 1.414);
