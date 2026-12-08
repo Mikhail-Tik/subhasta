@@ -18,9 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   Panel `ui/tactics.ts` (`cg-tactics`, T / × / Esc): Сводка · Замысел · Ход · Сравнение; `sheet()` for the dock's tab.
   New battles with a plan by the hour (`data/research/v53/`, written by `tools/reg_v53_<battle>.py`, pixels of the plans bound
   into Bogdanovich vol. 1, archive.org `istorijaotechestvennojvojny1812godapodo66`, leaves 238, 216, 394; quotations checked on
-  the page images): Saltanovka 11 (23) July, Ostrovno 13–14 (25–26) July, Klyastitsy 18–20 July. Plans and outcome added to
+  the page images): Saltanovka 11 (23) July, Ostrovno 13–14 (25–26) July, Klyastitsy 18–20 July, Valutina Gora (Lubino) 7 (19) August (leaf 324; its
+  quotations are from the OCR layer, not checked on the images; pp. 293–297 not read). Plans and outcome added to
   Borodino and Smolensk. Ties are provisional (the package's reference points, ±1–3 km). Found, not yet read into registers:
-  Bogdanovich's plans of Lubino/Valutina Gora (leaf 324), Gorodechna (364), Kobrin (404), Golovchitsy (408), the Svolna (424),
+  Bogdanovich's plans of Gorodechna (364), Kobrin (404), Golovchitsy (408), the Svolna (424),
   Polotsk I (436); vol. 2 leaves 120, 150, 256, 457, 668–669 and vol. 3 (`…podo42`) leaves 64, 92, 132, 216, 230, 288 are plans too
   (not yet looked at: Borodino, Tarutino, Maloyaroslavets, Vyazma, Krasny, the Berezina are expected there). No gazetteer is
   reachable from this workspace (NGA, GeoNames, OSM, the Wayback Machine all refused).
