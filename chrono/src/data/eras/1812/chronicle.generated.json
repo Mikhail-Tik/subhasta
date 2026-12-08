@@ -176,7 +176,8 @@
      "Л. Н. Даву (1-й корпус)"
     ]
    }
-  ]
+  ],
+  "battleId": "saltanovka"
  },
  {
   "id": "ostrovno",
@@ -214,7 +215,8 @@
      "И. Мюрат"
     ]
    }
-  ]
+  ],
+  "battleId": "ostrovno"
  },
  {
   "id": "smolensk",
@@ -360,7 +362,8 @@
    {
     "side": "coalition"
    }
-  ]
+  ],
+  "battleId": "valutina-gora"
  },
  {
   "id": "shevardino",
@@ -1610,7 +1613,8 @@
      }
     ]
    }
-  ]
+  ],
+  "battleId": "klyastitsy"
  },
  {
   "id": "mozhaysk",

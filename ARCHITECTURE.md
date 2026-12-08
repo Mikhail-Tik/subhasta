@@ -1391,3 +1391,28 @@ its first screen that the page is a film.
   `PersonCard` (today by record, the chronicle and headquarters of the day, role, look part by part, portrait record), which follows
   the film's day and opens the room's page.
 
+## 45. v53: «Тактика сверху» — the tactics of a battle read off its records (7 December 2026)
+
+- `core/tactics.ts` — `readTactics(battle, ix)`: pure, no state. `moves` (unit, kind, from/to, start/end minute, the record, its
+  number in the order of the hours, its phase, the terms a source names), `stands` (a formation named for a unit that stands),
+  `lines` (each side's first places up to an hour after the first attack, and the last records of units recorded later; joined
+  along the front, broken where two neighbours are over 3 km apart), `sides` (chiefs from the headquarters' records, plans, moves,
+  terms, strengths, losses), `phases` (without plans and outcome), `outcome`. A move's phase is the one naming its commander
+  while it moves, else the last begun by its arrival. Terms come from a fixed list of words (columns, line, square, skirmishers,
+  grand battery, cavalry in mass, turning move, flank, bayonet; old orthography included) searched only inside the quotation of
+  the record's citation or the text of the phase that names the commander. No schema change: plans and outcome are `BattlePhase`
+  records titled «Замысел …» / «Итог …»; whose plan it is, is read from the commander named in the title.
+- `globe/tactics.ts` — `tacticsSvg(tactics, {project, colour, minutes, focus})`: one drawing for any projection. The plan
+  (`globe/field.ts`) draws it when `planTactics.on`, and then leaves out each unit's own trail, next-step arrow and name.
+  `field3d/tactics.ts` — `GroundTactics` projects the same marks from the relief through the ground's camera;
+  `FieldView.setTactics(on)` stops the film, keeps the rig at pitch 89.6°, bearing 0 over the field's middle (a drag pans),
+  and gives the camera back on closing.
+- `ui/tactics.ts` — `mountTactics(host, ix, {layer, focus, seek})` → `{element, open, available, set, toggle, update, sheet,
+  dispose}`. One page at a time: the summary (who, when, where, strengths, the outcome with its source), then «Замысел», «Ход»
+  (a phase picked moves the battle's clock and lights its arrows), «Сравнение» (formation, technique, strengths, losses side by
+  side, each line with edition, page and flag). `sheet()` returns the object a `Dock.add()` takes and puts the panel's own
+  button away.
+- Data: `tools/reg_v53.py` (the vocabulary) and `tools/reg_v53_<battle>.py` write `data/research/v53/*.json` in the v52 shape;
+  `tools/gen_depth_1812.py` reads v53 after v52 and merges `plans_1812.json`'s phases into battles already in the package.
+- Checks: 73 tests (5 new in `tests/tactics.test.ts`); page 2.3 MB of 2.5.
+

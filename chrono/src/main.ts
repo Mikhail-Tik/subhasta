@@ -17,6 +17,7 @@ import rivers from './data/geo/rivers.json';
 import { startBench } from './field3d/bench';
 import { readGrounds } from './field3d/ground';
 import { FieldView } from './field3d/view';
+import { planTactics } from './globe/field';
 import { Stage } from './globe/stage';
 import { PALETTE } from './globe/tokens';
 import { Altimeter } from './ui/altimeter';
@@ -25,6 +26,7 @@ import { FieldBar } from './ui/fieldbar';
 import { Room, routeOfHash } from './ui/room';
 import { ScrollTrack } from './ui/scroll';
 import { Shell } from './ui/shell';
+import { mountTactics } from './ui/tactics';
 import { Timeline } from './ui/timeline';
 
 declare global { interface Window { __CHRONO_TEX?: string; __CHRONO_AUDIO?: string; __CHRONO_ERA?: string; __chrono?: unknown } }
@@ -118,14 +120,16 @@ function start(): void {
       inset: () => {
         if (!fieldBar.open) return { left: 0, bottom: 0 };
         const r = fieldBar.element.getBoundingClientRect();
-        return narrow.matches ? { left: 0, bottom: Math.max(0, innerHeight - r.top) } : { left: r.right + 12, bottom: 0 };
+        /* under «Тактика сверху» the field stands between the two panels */
+        const t = tactics.open && !narrow.matches ? innerWidth - tactics.element.getBoundingClientRect().left + 12 : 0;
+        return narrow.matches ? { left: 0, bottom: Math.max(0, innerHeight - r.top) } : { left: r.right + 12 - t, bottom: 0 };
       },
     });
     shell.element.classList.add('cg-on-ground');
     ground.setLesson(lesson);
     fieldBar.setView('ground');
     const g = ground;
-    g.load().then(() => { if (film && ground === g) g.setFilm(true, 'start'); }).catch((e: unknown) => { console.error(e); closeGround(); shell.stale(); });
+    g.load().then(() => { if (ground !== g) return; if (tactics.open) g.setTactics(true); else if (film) g.setFilm(true, 'start'); }).catch((e: unknown) => { console.error(e); closeGround(); shell.stale(); });
   };
   const closeGround = (): void => {
     if (!ground) return;
@@ -137,12 +141,25 @@ function start(): void {
     dirty = true;
   };
   const fieldBar = new FieldBar(shell.element, ix.dual, key, {
-    minutes: (m) => { stage.battleMinutes = m; ground?.setMinutes(m); groundLink(); syncDay(m); dirty = true; },
+    minutes: (m) => { stage.battleMinutes = m; ground?.setMinutes(m); tactics.update(m); groundLink(); syncDay(m); dirty = true; },
     leave: () => leaveField(),
     details: (id) => room?.go({ kind: 'battle', id }),
     touched,
     view: (mode) => { if (mode === 'ground') openGround(); else closeGround(); },
     folded: () => fitField(),
+  });
+  /* «Тактика сверху»: one layer for the plan and the ground, opened and closed by its own button (T, ×, Esc); a window with a
+     strip of tabs takes `tactics.sheet()` instead */
+  const tactics = mountTactics(shell.element, ix, {
+    layer: (on) => {
+      planTactics.on = on; ground?.setTactics(on);
+      /* the plan keeps clear of the panel: beside it on a wide screen, above it on a narrow one */
+      const r = on ? tactics.element.getBoundingClientRect() : null;
+      if (!r) stage.setInset(0, 0); else if (narrow.matches) stage.setInset(0, Math.max(0, innerHeight - r.top)); else stage.setInset(Math.max(0, innerWidth - r.left + 12), 0);
+      touched();
+    },
+    focus: (phase) => { planTactics.focus = phase; touched(); },
+    seek: (m) => { fieldBar.setMinutes(m); touched(); },
   });
   /* the next or the previous phase the sources name: the keys and a presenter's remote on a battlefield */
   const stepPhase = (dir: 1 | -1): void => {
@@ -159,13 +176,14 @@ function start(): void {
     closeGround();
     stage.setBattle(b, fieldBar.show(b, m, grounds.some((g) => g.battleId === b.id)));
     roomDay = Number.NaN; syncDay(fieldBar.value);
+    tactics.set(b); tactics.update(fieldBar.value);
     shell.element.classList.add('cg-in-field');
     fitField();
     if (narrow.matches) room?.toggle(false);
     altimeter.set(stage.currentLevel, stage.following);
     dirty = true;
   };
-  const leaveField = (): void => { closeGround(); stage.setBattle(null); fieldBar.hide(); shell.element.classList.remove('cg-in-field'); stage.setFieldInset(0, 0); roomDay = Number.NaN; dirty = true; };
+  const leaveField = (): void => { tactics.set(null); closeGround(); stage.setBattle(null); fieldBar.hide(); shell.element.classList.remove('cg-in-field'); stage.setFieldInset(0, 0); roomDay = Number.NaN; dirty = true; };
   /* the plan takes the room the panel leaves: right of it on a wide screen, above it on a narrow one */
   const fitField = (): void => {
     if (!fieldBar.open) { stage.setFieldInset(0, 0); dirty = true; return; }
@@ -319,7 +337,7 @@ function start(): void {
 
   /* for the measuring tools and for a curious console */
   window.__chrono = { ix, clock, stage, room, seek: (t: number): void => { clock.scrubTo(t); for (let i = 0; i < 200; i++) clock.update(0.05); dirty = true; }, field: enterField, leaveField,
-    ground: () => ground, openGround, closeGround, minutes: (m: number) => fieldBar.setMinutes(m), sameTime: openSameTime };
+    ground: () => ground, openGround, closeGround, tactics, minutes: (m: number) => fieldBar.setMinutes(m), sameTime: openSameTime };
 }
 
 /* `#bench`: the test bench of the soldiers' engine, in place of the film */
