@@ -14,14 +14,19 @@ import { sampleFrame } from './core/frame';
 import { loadEra } from './core/load';
 import { CARTRIDGES, DEFAULT_CARTRIDGE, GROUNDS } from './data/eras';
 import rivers from './data/geo/rivers.json';
+import type { EntityRef } from './core/links';
+import type { LatLng } from './core/math';
 import { startBench } from './field3d/bench';
 import { readGrounds } from './field3d/ground';
 import { FieldView } from './field3d/view';
+import { Arcs, pointUnder } from './globe/arcs';
 import { Stage } from './globe/stage';
 import { PALETTE } from './globe/tokens';
 import { Altimeter } from './ui/altimeter';
 import { FilmEntry } from './ui/entry';
 import { FieldBar } from './ui/fieldbar';
+import { mountLinks } from './ui/links';
+import { mountPauses } from './ui/pause';
 import { Room, routeOfHash } from './ui/room';
 import { ScrollTrack } from './ui/scroll';
 import { Shell } from './ui/shell';
@@ -157,6 +162,7 @@ function start(): void {
     clock.scrubTo(ix.tOfDay(isoToJdn(b.date.start) + 0.5));
     const m = time ? Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5)) : undefined;
     closeGround();
+    links.hide(); pauses.hide();   /* «Связи»: the plan's own panel takes the left edge */
     stage.setBattle(b, fieldBar.show(b, m, grounds.some((g) => g.battleId === b.id)));
     roomDay = Number.NaN; syncDay(fieldBar.value);
     shell.element.classList.add('cg-in-field');
@@ -180,6 +186,61 @@ function start(): void {
     follow: (t) => { if (stage.battle) leaveField(); stage.follow(t); altimeter.set(stage.currentLevel, stage.following); dirty = true; },
     touched,
     ...(grounds.length ? { ground: () => { enterField(grounds[0]!.battleId); openGround(); } } : {}),
+  });
+
+  /* ───── «Связи» and the questions between the scenes (ui/links.ts, ui/pause.ts, globe/arcs.ts): everything they need of the page
+     is here — the tab in the dock is the coordinator's to wire (links.show / links.toggle / pauses.enabled) ───── */
+  const arcs = new Arcs();
+  stage.addLayer(arcs.group);
+  const sideColour = (side?: string) => ix.pkg.factions.find((f) => f.id === side)?.color ?? 'parchment';
+  /* to the other end of a tie, by the page's own transitions; `false`: the page took the screen, the panel closes */
+  const seekDay = (day: number | undefined): void => {
+    if (day === undefined || !Number.isFinite(day) || Math.floor(day) === Math.floor(clock.frame.day)) return;
+    if (stage.battle) leaveField();
+    stage.release(); clock.flyTo(ix.tOfDay(Math.floor(day) + 0.5)); dirty = true;
+  };
+  const links = mountLinks(shell.element, ix, {
+    go: (to, link, e) => {
+      const day = link.basis.from !== undefined && Number.isFinite(link.basis.from) ? link.basis.from : e.from;
+      switch (to.kind) {
+        case 'chapter': { const c = ix.chapters.find((x) => x.id === to.id); if (c) { if (stage.battle) leaveField(); stage.release(); clock.flyTo(c.timelineStart); dirty = true; } return true; }
+        case 'battle': enterField(to.id); return false;
+        case 'line': { const b = link.relation === 'line-of' ? ix.battles.get(link.basis.record.split('/')[1] ?? '') : undefined; if (b) { enterField(b.id, link.basis.note?.slice(0, 5)); return false; } return true; }
+        case 'lesson': { const l = ix.pkg.lessons?.find((x) => x.id === to.id); if (l?.kind === 'ground' && l.battleId && grounds.some((g) => g.battleId === l.battleId)) { enterField(l.battleId, l.minute); openGround(); return false; } return true; }
+        case 'person': { seekDay(day); const at = ix.personAt(to.id, day ?? clock.frame.day)?.at; if (at) stage.glance(at.lat, at.lng); dirty = true; return true; }
+        case 'place': case 'node': case 'event': case 'fire': case 'region': seekDay(day); if (e.at) stage.glance(e.at.lat, e.at.lng); dirty = true; return true;
+        default: return true;
+      }
+    },
+    arcs: (from, list) => { arcs.set(from, list.map((a) => ({ lat: a.at.lat, lng: a.at.lng, color: a.to.kind === 'person' || a.to.kind === 'unit' ? sideColour(a.side) : a.to.kind === 'place' ? 'gold' : 'parchment' }))); dirty = true; },
+    read: (ref) => { const r = ref.kind === 'node' ? { kind: 'doc' as const, id: ref.id } : ref.kind === 'person' || ref.kind === 'unit' || ref.kind === 'battle' || ref.kind === 'event' ? { kind: ref.kind, id: ref.id } : null; if (r) room?.go(r); },
+    touched,
+  }, {
+    /* the thing of the moment: the leader the camera follows, the battle of this day, the scene's place, the chapter */
+    subject: () => {
+      const f = clock.frame, day = Math.floor(f.day);
+      if (stage.following?.kind === 'person') return { kind: 'person', id: stage.following.id };
+      const b = [...ix.battles.values()].find((x) => isoToJdn(x.date.start) <= day && day <= isoToJdn(x.date.end ?? x.date.start));
+      if (b) return { kind: 'battle', id: b.id };
+      return { kind: 'chapter', id: f.key.chapter.id };
+    },
+  });
+  /* a touch on the globe as an answer: the point under the pointer on the unit sphere */
+  let takeTouch: ((at: LatLng) => void) | null = null;
+  shell.canvas.addEventListener('click', (ev) => {
+    if (!takeTouch) return;
+    const at = pointUnder(stage.camera, shell.canvas, ev.clientX, ev.clientY);
+    if (at) takeTouch(at);
+  });
+  const pauses = mountPauses(shell.element, ix, {
+    pause: () => { clock.pause(); dirty = true; },
+    play: () => { clock.play(); dirty = true; },
+    pickOnGlobe: (take) => { takeTouch = take; shell.element.classList.toggle('cg-pause-pick', !!take); },
+    glance: (lat, lng) => { stage.glance(lat, lng); dirty = true; },
+    mark: (from, to) => { arcs.set(from ?? to, to ? [{ lat: to.lat, lng: to.lng, color: 'gold' }] : []); dirty = true; },
+    links: (ref) => links.show(ref),
+    lesson: () => lesson,
+    touched,
   });
 
   room = new Room(shell.element, shell.synchronyButton, ix, {
@@ -219,6 +280,7 @@ function start(): void {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement | null)?.closest?.('input,textarea,select')) return;
     const k = e.key.toLowerCase();
     if (k === 'h' || k === 'р') { setLesson(); e.preventDefault(); }
+    else if ((k === 'l' || k === 'д') && !stage.battle) { links.toggle(); e.preventDefault(); }
     else if (k === 'escape' && lesson) { setLesson(false); e.preventDefault(); }
     else if ((k === 'pagedown' || k === 'pageup') && stage.battle && !ground) { stepPhase(k === 'pagedown' ? 1 : -1); e.preventDefault(); }
   });
@@ -227,7 +289,7 @@ function start(): void {
     const boxes = [];
     const r = room?.rect;
     if (r) boxes.push({ x: r.left, y: r.top, w: r.width, h: r.height });
-    for (const el of [altimeter.element, fieldBar.element]) {
+    for (const el of [altimeter.element, fieldBar.element, links.element, pauses.element]) {
       if (el.hidden) continue;
       const b = el.getBoundingClientRect();
       if (b.width) boxes.push({ x: b.left - 8, y: b.top - 6, w: b.width + 16, h: b.height + 12 });
@@ -279,6 +341,7 @@ function start(): void {
     shell.update(frame);
     entry.update(frame, clock.playing || wantPlay);
     room?.update(frame);
+    links.update(frame.day); pauses.update(frame, clock.playing);
     timeline.update(frame, clock.playing);
     stage.draw(frame, dt, shell.keep());
     altimeter.height(stage.distanceKm);
@@ -295,6 +358,9 @@ function start(): void {
     entry.update(clock.frame, false);
     shell.ready();
     if (deep) room?.go(deep);
+    /* `#links-<kind>-<id>`: «Связи» of a thing of the cartridge */
+    const wantLinks = /^#links-([a-z]+)-([a-z0-9-]+)$/.exec(location.hash);
+    if (wantLinks) links.show({ kind: wantLinks[1], id: wantLinks[2] } as EntityRef);
     /* `#film-<battle>` (or `#film`): straight into a battle's film on its measured ground, from its first phase */
     const wantFilm = /^#film(?:-([a-z][a-z0-9]*))?$/.exec(location.hash);
     const f = wantFilm ? grounds.find((x) => !wantFilm[1] || x.battleId === wantFilm[1]) : undefined;
@@ -319,7 +385,7 @@ function start(): void {
 
   /* for the measuring tools and for a curious console */
   window.__chrono = { ix, clock, stage, room, seek: (t: number): void => { clock.scrubTo(t); for (let i = 0; i < 200; i++) clock.update(0.05); dirty = true; }, field: enterField, leaveField,
-    ground: () => ground, openGround, closeGround, minutes: (m: number) => fieldBar.setMinutes(m), sameTime: openSameTime };
+    links, pauses, arcs, ground: () => ground, openGround, closeGround, minutes: (m: number) => fieldBar.setMinutes(m), sameTime: openSameTime };
 }
 
 /* `#bench`: the test bench of the soldiers' engine, in place of the film */
