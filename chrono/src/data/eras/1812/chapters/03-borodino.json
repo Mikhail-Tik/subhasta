@@ -1,11 +1,11 @@
 {
   "id": "borodino",
-  "order": 3,
+  "order": 8,
   "title": "Бородино",
   "subtitle": "Генеральное сражение",
   "dateDisplay": "26 августа (7 сентября) 1812 г.",
-  "timelineStart": 0.218,
-  "timelineEnd": 0.39,
+  "timelineStart": 0.461538,
+  "timelineEnd": 0.529231,
   "mood": "heat-smoke",
   "sensorySummary": {
     "weather": "",

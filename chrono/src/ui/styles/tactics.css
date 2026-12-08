@@ -1,0 +1,99 @@
+/* tactics.css — «Тактика сверху»: the layer's marks on the plan and on the ground, its button and its panel. The same matte
+   glass, hair rules and three families as the rest of the page. */
+
+/* the marks: lines of deployment, numbered arrows, the formations the sources name */
+.cg-t-line path{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.cg-t-end path{stroke-dasharray:2 6}
+.cg-t-end circle{opacity:.55}
+.cg-t-line text{font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;paint-order:stroke;stroke:rgba(239,231,214,.95);stroke-width:3px;stroke-linejoin:round}
+.cg-t-move{pointer-events:stroke;transition:opacity .3s ease}
+.cg-t-shaft{fill:none;stroke-width:4.2;stroke-linecap:round}
+.cg-t-withdrawal .cg-t-shaft{stroke-dasharray:8 6;stroke-width:3.2}
+.cg-t-open{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cg-t-term{font:700 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;fill:#2a241c;paint-order:stroke;stroke:rgba(239,231,214,.96);stroke-width:3.2px;stroke-linejoin:round}
+.cg-t-stand{pointer-events:auto}
+.cg-t-badge circle{fill:#efe7d6;stroke-width:1.8}
+.cg-t-badge text{font:700 9.5px/1 var(--mono);fill:#2a241c;text-anchor:middle;dominant-baseline:central}
+.cg-t-ahead{opacity:.34}
+.cg-t-live .cg-t-shaft{stroke-width:5.6}
+.cg-t-off{opacity:.16}
+.cg-t-on{opacity:1}
+.cg-t-on .cg-t-shaft{stroke-width:5.6}
+.cg-t-badge.cg-t-on circle{fill:#d4af37}
+/* on the ground: the same marks over the land, seen straight down; the ground's own poles and names step back */
+.cg-g-tac{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.cg-g-tactics .cg-g-marks{opacity:.5}
+.cg-tactics-on .cg-g-card,.cg-tactics-on .cg-g-pick,.cg-tactics-on .cg-gls{display:none}
+
+/* the button that opens and closes the layer */
+.cg-tactics-open{position:absolute;left:50%;top:calc(var(--top) - .45rem);translate:-50% 0;z-index:5;display:inline-flex;align-items:center;gap:.6rem;appearance:none;margin:0;
+  padding:.55rem .95rem;background:rgba(9,12,18,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--hair);border-radius:1px;cursor:pointer;
+  font:500 max(.66rem,10px)/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--parchment);transition:color .2s,border-color .2s}
+.cg-tactics-open svg{width:1.5rem;height:.82rem}
+.cg-tactics-open:hover,.cg-tactics-open[aria-pressed="true"]{color:var(--gold);border-color:rgba(212,175,55,.6)}
+.cg-tactics-open:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.cg-lesson .cg-tactics-open,.cg-clean .cg-tactics-open{display:none}
+
+/* the panel */
+.cg-tactics{position:absolute;right:var(--side);top:clamp(5rem,10vh,7.5rem);width:min(27rem,34vw);max-height:calc(100% - clamp(5rem,10vh,7.5rem) - var(--bottom));z-index:6;display:grid;grid-template-rows:auto auto minmax(0,1fr);
+  background:rgba(9,12,18,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--hair);color:var(--parchment)}
+.cg-tactics[hidden]{display:none}
+.cg-tc-head{position:relative;padding:1.1rem 3rem .7rem 1.3rem}
+.cg-tc-kick{margin:0 0 .35rem;font:500 max(.58rem,8.5px)/1.3 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.cg-tc-head h2{margin:0;font:500 max(1.55rem,20px)/1.05 var(--serif)}
+.cg-tc-x{position:absolute;right:.5rem;top:.5rem;width:2.2rem;height:2.2rem;appearance:none;background:none;border:0;color:rgba(242,236,225,.7);font:300 1.5rem/1 var(--sans);cursor:pointer}
+.cg-tc-x:hover{color:var(--gold)}
+.cg-tc-x:focus-visible,.cg-tc-tabs button:focus-visible,.cg-tc-phase:focus-visible{outline:1px solid var(--gold);outline-offset:-2px}
+.cg-tc-tabs{display:flex;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.cg-tc-tabs button{flex:1 1 0;appearance:none;background:none;border:0;padding:.6rem .2rem;color:rgba(242,236,225,.7);font:500 max(.62rem,9.5px)/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.cg-tc-tabs button+button{border-left:1px solid var(--hair)}
+.cg-tc-tabs button[aria-pressed="true"]{color:var(--gold);background:rgba(212,175,55,.12)}
+.cg-tc-body{overflow-y:auto;overscroll-behavior:contain;padding:1rem 1.3rem 1.2rem;display:grid;align-content:start;gap:.8rem;font:400 max(.86rem,12.5px)/1.5 var(--sans)}
+.cg-tc-body p,.cg-tc-body h3,.cg-tc-body h4,.cg-tc-body dl,.cg-tc-body ol,.cg-tc-body ul{margin:0}
+.cg-tc-who{font:500 max(1.2rem,16px)/1.25 var(--serif)}
+.cg-tc-who span{border-bottom:2px solid var(--side)}
+.cg-tc-who i{font:italic 400 max(.9rem,13px)/1 var(--serif);color:rgba(242,236,225,.6)}
+.cg-tc-facts{display:grid;grid-template-columns:max-content 1fr;gap:.3rem .9rem}
+.cg-tc-facts dt{font:500 max(.6rem,9px)/1.9 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(242,236,225,.55)}
+.cg-tc-facts dd{margin:0}
+.cg-tc-text{display:grid;gap:.3rem}
+.cg-tc-text h4,.cg-tc-row{font:500 max(.6rem,9px)/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.cg-tc-row{padding-top:.6rem;border-top:1px solid var(--hair)}
+.cg-tc-src{display:block;font:400 max(.68rem,10px)/1.4 var(--sans);color:rgba(242,236,225,.5)}
+.cg-tc-src b{font-weight:600;color:rgba(242,236,225,.72)}
+.cg-tc-ev{margin-left:.5rem;padding:0 .35rem;border:1px solid var(--hair);font:500 max(.56rem,8.5px)/1.5 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase}
+.cg-tc-documented{color:var(--gold)}
+.cg-tc-reconstruction{color:var(--lazurite)}
+.cg-tc-none,.cg-tc-more{font-size:max(.74rem,11px);color:rgba(242,236,225,.5)}
+.cg-tc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:.9rem 1.1rem}
+.cg-tc-col{display:grid;align-content:start;gap:.55rem;min-width:0}
+.cg-tc-side{display:grid;gap:.1rem;padding-bottom:.3rem;border-bottom:2px solid var(--side);font:500 max(.6rem,9px)/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.cg-tc-side em{font:500 max(.95rem,13px)/1.2 var(--serif);font-style:normal;letter-spacing:0;text-transform:none}
+.cg-tc-bare .cg-tc-side{display:none}
+.cg-tc-fig,.cg-tc-term{display:grid;gap:.1rem}
+.cg-tc-fig b{font:500 max(1.05rem,14px)/1.1 var(--mono);font-variant-numeric:tabular-nums}
+.cg-tc-term b{font:600 max(.62rem,9.5px)/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.cg-tc-term q{font:italic 400 max(.86rem,12.5px)/1.4 var(--serif);color:rgba(242,236,225,.82);quotes:"«" "»"}
+.cg-tc-phases{list-style:none;padding:0;display:grid}
+.cg-tc-phases>li{border-top:1px solid var(--hair);display:grid;gap:.5rem}
+.cg-tc-phases>li.cg-tc-picked{padding-bottom:.8rem}
+.cg-tc-phase{display:grid;grid-template-columns:5.2rem 1fr auto;gap:.6rem;align-items:baseline;width:100%;appearance:none;background:none;border:0;padding:.5rem 0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.cg-tc-phase time{font:500 max(.66rem,10px)/1.3 var(--mono);color:rgba(242,236,225,.6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cg-tc-phase span{font:500 max(.95rem,13px)/1.25 var(--serif)}
+.cg-tc-phase i{font:600 max(.6rem,9px)/1.3 var(--mono);font-style:normal;color:var(--gold);white-space:nowrap}
+.cg-tc-phase:hover span,.cg-tc-picked .cg-tc-phase span{color:var(--gold)}
+.cg-tc-now time{color:var(--gold)}
+.cg-tc-now time::before{content:"";display:inline-block;width:.42rem;height:.42rem;margin-right:.4rem;background:var(--gold);transform:rotate(45deg)}
+.cg-tc-moves{list-style:none;padding:0;display:grid;gap:.3rem}
+.cg-tc-move{display:grid;grid-template-columns:1.5rem 1fr;gap:.5rem;font-size:max(.78rem,11.5px);line-height:1.4}
+.cg-tc-move b{display:grid;place-items:center;width:1.35rem;height:1.35rem;border:1.5px solid var(--side);border-radius:50%;font:700 max(.56rem,8.5px)/1 var(--mono)}
+.cg-tc-key{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem;font:500 max(.6rem,9px)/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(242,236,225,.62)}
+.cg-tc-key svg{width:1.7rem;height:.6rem;margin-left:.5rem}
+.cg-lesson .cg-tactics,.cg-clean .cg-tactics{display:none}
+
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  .cg-tactics{left:0;right:0;top:auto;bottom:0;width:auto;max-height:58vh;border-left:0;border-right:0;border-bottom:0}
+  .cg-tc-body{padding:.8rem var(--side) calc(var(--bottom) + .4rem)}
+  .cg-tc-head{padding:.8rem 3rem .5rem var(--side)}
+  .cg-tactics-on .cg-fb{display:none}
+}

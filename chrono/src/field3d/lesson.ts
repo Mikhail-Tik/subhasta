@@ -6,7 +6,6 @@
    Changing eyes keeps the hour. The lists are recomputed from the relief and the records for the minute shown, so they are a
    function of the place and the time, like the picture. */
 import type { ArchiveSheet, Lesson, LessonPerspective } from '../types/chronoglobe';
-import { foldable } from '../ui/fold';
 import { where, type Sight } from './sight';
 
 export interface Seen { name: string; sight: Sight; kind: 'place' | 'unit'; engaged?: boolean }
@@ -33,7 +32,7 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''):
 
 export class GroundLesson {
   readonly element = el('section', 'cg-gls');
-  /* the panel's own content: redrawn whole, while the × that folds the panel stays where fold.ts put it */
+  /* the panel's own content, redrawn whole */
   private readonly body = el('div', 'cg-gls-body');
   private who: LessonPerspective;
   private key = '';
@@ -45,13 +44,13 @@ export class GroundLesson {
   private kept: Kept[] = readKept();
   private showKept = false;
 
-  constructor(private readonly lesson: Lesson, private readonly sheets: ArchiveSheet[], private readonly host: LessonHost, parent: HTMLElement, start?: string) {
+  /** `parent`: where the panel waits; none when the page frames it as a sheet of its own (ui/dock.ts). */
+  constructor(private readonly lesson: Lesson, private readonly sheets: ArchiveSheet[], private readonly host: LessonHost, parent: HTMLElement | null, start?: string) {
     const ps = lesson.perspectives ?? [];
     this.who = ps.find((p) => p.id === start) ?? ps[0]!;
     this.element.setAttribute('aria-label', `Урок: ${lesson.title}`);
     this.element.append(this.body);
-    parent.append(this.element);
-    foldable(this.element, { key: 'ground-lesson', label: 'Урок на земле', host: parent, edge: 'left', chipClass: 'cg-chip-gl' });
+    parent?.append(this.element);
   }
 
   get perspective(): string { return this.who.id; }
@@ -78,7 +77,9 @@ export class GroundLesson {
 
   private draw(): void {
     const root = this.body;
-    const keepScroll = this.element.scrollTop;
+    /* the sheet scrolls, not the panel: a redraw on the minute keeps the reader where he was */
+    const scroller = (this.element.closest('.cg-sheet-body') as HTMLElement | null) ?? this.element;
+    const keepScroll = scroller.scrollTop;
     root.replaceChildren();
     root.append(el('p', 'cg-gls-kick', `Урок на земле · ${this.host.hhmm()}`), el('h3', '', this.lesson.title));
     /* whose eyes: the hour stays when they change */
@@ -98,7 +99,7 @@ export class GroundLesson {
       root.append(el('p', 'cg-gls-empty', 'Сейчас камера над полем, а не на земле: видимость считается с высоты глаз человека.'), back);
       for (const s of this.lesson.archive ?? []) { const sheet = this.sheets.find((x) => x.id === s); if (sheet) root.append(this.sheet(sheet)); }
       root.append(this.collection());
-      this.element.scrollTop = keepScroll;
+      scroller.scrollTop = keepScroll;
       return;
     }
     const places = this.seen.filter((s) => s.kind === 'place');
@@ -117,7 +118,7 @@ export class GroundLesson {
       if (sheet) root.append(this.sheet(sheet));
     }
     root.append(this.game(shown, hidden, reports), this.collection());
-    this.element.scrollTop = keepScroll;
+    scroller.scrollTop = keepScroll;
   }
 
   private list(title: string, items: Seen[], line: (s: Seen) => string, empty = '—'): HTMLElement {

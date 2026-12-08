@@ -1,0 +1,329 @@
+/* dock.css — the main window (ui/dock.ts): one thin strip of tabs at the top, one sheet at a time over the scene, the strip of the
+   battle's time at the foot. The scene keeps the screen; the chrome is a museum's label rail: hair rules, matte glass and type,
+   no shadows; gold marks what is open and what is now. */
+.cg{--strip-t:max(.75rem,calc(env(safe-area-inset-top,0px) + 6px));--strip-h:2.35rem;--strip-b:calc(var(--strip-t) + var(--strip-h));--ts-h:3.1rem;
+  touch-action:manipulation}
+/* a long press on the picture is a look round, not a menu (iOS) */
+.cg-gl,.cg-g{-webkit-touch-callout:none}
+
+/* ───────── the strip: where the eye is · the tabs · the switches ───────── */
+.cg-top{position:absolute;z-index:7;top:var(--strip-t);right:var(--side);display:flex;align-items:center;gap:.9rem;max-width:calc(100% - 2*var(--side));
+  height:var(--strip-h);opacity:0;transition:opacity 1s ease .6s}
+.cg-ready .cg-top{opacity:1}
+.cg-in-field .cg-top{left:var(--side)}
+.cg-in-field .cg-dtabs{margin-left:auto}
+.cg-path{display:flex;align-items:center;gap:.55rem;min-width:0;height:100%;font:500 max(.8rem,12px)/1 var(--sans);color:rgba(242,236,225,.66);
+  text-shadow:0 0 .3rem rgba(7,9,13,.9),0 0 .9rem rgba(7,9,13,.7)}
+.cg-crumb{appearance:none;background:none;border:0;margin:0;padding:.5rem 0;font:inherit;color:inherit;cursor:pointer;white-space:nowrap;text-decoration:none;text-shadow:inherit}
+a.cg-crumb,button.cg-crumb{transition:color .2s}
+a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
+.cg-home::before{content:"← ";white-space:pre;color:var(--gold)}
+.cg-crumb-here{color:var(--parchment);cursor:default;overflow:hidden;text-overflow:ellipsis}
+.cg-crumb-sep{font-style:normal;color:rgba(212,175,55,.75)}
+/* two views of one battle: a switch */
+.cg-crumb-switch{display:inline-flex;align-items:stretch;height:100%;border:1px solid var(--hair);background:rgba(9,12,18,.58);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);text-shadow:none}
+.cg-crumb-switch .cg-crumb{padding:0 .9rem;color:rgba(242,236,225,.8)}
+.cg-crumb-switch .cg-crumb+.cg-crumb{border-left:1px solid var(--hair)}
+.cg-crumb-switch [aria-pressed="true"]{color:var(--gold);background:rgba(212,175,55,.13);cursor:default}
+.cg-crumb-switch .cg-crumb-wip{color:rgba(242,236,225,.42);cursor:not-allowed}
+.cg-crumb-wip small{font:inherit;font-size:.92em}
+
+/* the tabs: one hairline bar, one tab per sheet; the open one carries a gold rule on its top edge */
+.cg-dtabs{display:flex;align-items:stretch;height:100%;flex:none;border:1px solid var(--hair);border-left:0;background:rgba(9,12,18,.58);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.cg-dt{position:relative;appearance:none;margin:0;padding:0 1rem;display:inline-flex;align-items:center;gap:.45em;background:none;border:0;border-left:1px solid var(--hair);
+  font:500 max(.8rem,12px)/1 var(--sans);color:rgba(242,236,225,.84);white-space:nowrap;cursor:pointer;transition:color .2s,background .2s}
+.cg-dt:hover{color:var(--parchment);background:rgba(242,236,225,.05)}
+.cg-dt-on,.cg-dt-on:hover{color:var(--gold);background:rgba(212,175,55,.12)}
+.cg-dt-on::before{content:"";position:absolute;left:-1px;right:0;top:-1px;height:2px;background:var(--gold)}
+.cg-dt b{font:500 .86em/1 var(--mono);color:var(--gold)}
+.cg-dt-s,.cg-dt[data-sheet="more"]{display:none}
+.cg-dt-empty b{display:none}
+.cg-dt-transient{font-style:italic}
+/* on a battlefield the tabs of the place come first; the contents of the whole film go to the end */
+.cg-in-field .cg-dt[data-sheet="contents"]{order:9}
+.cg-dt:focus-visible,.cg-crumb:focus-visible,.cg-tool:focus-visible,.cg-sheet-x:focus-visible{outline:1px solid var(--gold);outline-offset:-3px}
+/* the switches that clear the screen */
+.cg-tools{display:flex;align-items:stretch;gap:.45rem;height:100%;flex:none}
+.cg-tool{appearance:none;margin:0;padding:0 .9rem;cursor:pointer;font:500 max(.8rem,12px)/1 var(--sans);color:rgba(242,236,225,.72);white-space:nowrap;
+  background:rgba(9,12,18,.4);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--hair);transition:color .2s,border-color .2s}
+.cg-tool:hover{color:var(--parchment);border-color:rgba(242,236,225,.32)}
+.cg-tool[aria-pressed="true"]{color:var(--gold);border-color:rgba(212,175,55,.6)}
+
+/* ───────── the one sheet ───────── */
+.cg-sheet{position:absolute;z-index:6;right:0;top:calc(var(--strip-b) + .75rem);bottom:0;width:min(27rem,36vw);display:flex;flex-direction:column;
+  background:rgba(9,12,18,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-left:1px solid var(--hair);border-top:1px solid var(--hair);
+  color:var(--parchment);transition:transform .3s cubic-bezier(.2,.75,.25,1)}
+.cg-sheet-room{width:clamp(30rem,38%,46rem)}
+.cg-sheet-shut{transform:translateX(calc(100% + 2px));visibility:hidden;transition:transform .22s ease-in,visibility 0s linear .22s}
+.cg-sheet-drag{transition:none}
+.cg-sheet-grip{display:none}
+.cg-sheet-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.2rem .35rem .2rem 1.3rem;border-bottom:1px solid var(--hair)}
+.cg-sheet-name{margin:0;font:500 max(.62rem,9.5px)/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.cg-sheet-x{appearance:none;margin:0;padding:0;width:2.5rem;height:2.5rem;display:grid;place-items:center;background:none;border:0;cursor:pointer;
+  font:300 1.5rem/1 var(--sans);color:rgba(242,236,225,.62);transition:color .2s}
+.cg-sheet-x:hover{color:var(--gold)}
+/* the reading room keeps its shelves and its page tabs; its own «Закрыть» gives way to the sheet's × */
+.cg-sheet .cg-room .cg-close{display:none}
+.cg-sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:1.1rem 1.3rem 1.6rem;
+  scrollbar-width:thin;scrollbar-color:rgba(242,236,225,.2) transparent}
+.cg-sheet-body>:not(.cg-sheet-on){display:none!important}
+.cg-sheet-room .cg-sheet-body{padding:0;overflow:hidden;display:flex;flex-direction:column}
+
+/* what the sheet frames loses its own frame: one glass, one hair rule, one ×, whatever is inside */
+.cg .cg-sheet-body>.cg-fb,.cg .cg-sheet-body>.cg-g-card,.cg .cg-sheet-body>.cg-gls,.cg .cg-sheet-body>.cg-g-pick,.cg .cg-sheet-body>.cg-contents{
+  position:static;inset:auto;width:auto;max-height:none;overflow:visible;margin:0;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;z-index:auto}
+.cg .cg-sheet-body>.cg-room{position:relative;inset:auto;flex:1 1 auto;width:auto;min-height:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;z-index:auto}
+.cg .cg-sheet-body .cg-g-how,.cg .cg-sheet-body .cg-g-readout{display:block}
+.cg .cg-sheet-body .cg-g-views{flex-wrap:wrap;overflow:visible}
+.cg-sheet .cg-r-head{padding:.8rem max(1.6rem,env(safe-area-inset-right,0px)) .7rem 1.6rem}
+.cg-sheet .cg-r-body{padding:1.5rem max(1.6rem,env(safe-area-inset-right,0px)) calc(var(--bottom) + 2rem) 1.6rem}
+
+/* ───────── the strip of the battle's time ───────── */
+.cg-ts{position:absolute;z-index:6;left:var(--side);right:var(--side);bottom:var(--bottom);height:var(--ts-h);display:flex;align-items:center;gap:.55rem;
+  padding:0 .5rem 0 .35rem;background:rgba(9,12,18,.64);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--hair);
+  transition:right .3s ease,bottom .3s ease}
+.cg-open-panel .cg-ts{right:calc(var(--panel) + 1rem)}
+.cg-ts>*{flex:none}
+.cg-ts .cg-ts-play{width:2.3rem;height:2.3rem;margin:0}
+.cg-ts-step{appearance:none;margin:0;padding:0 0 .15rem;width:1.8rem;height:2.3rem;background:none;border:0;cursor:pointer;font:500 1.7rem/1 var(--serif);color:rgba(242,236,225,.7)}
+.cg-ts-step:hover{color:var(--gold)}
+.cg-ts-time{appearance:none;margin:0;padding:.35rem .25rem;display:inline-flex;align-items:baseline;gap:.45rem;background:none;border:0;cursor:pointer;white-space:nowrap;
+  font:500 max(1.12rem,15px)/1 var(--mono);color:var(--parchment);font-variant-numeric:tabular-nums}
+.cg-ts-time:hover b{color:var(--gold)}
+.cg-ts-time b{font-weight:500}
+.cg-ts-day{font:500 max(.72rem,11px)/1 var(--sans);color:rgba(242,236,225,.7)}
+.cg-ts-sec{min-width:1.8em;font-size:.68em;color:rgba(242,236,225,.5)}
+.cg-ts-sec:empty{display:none}
+.cg .cg-ts-track{flex:1 1 auto;min-width:4rem;height:2.3rem;margin:0 .35rem}
+.cg-ts-slot{display:flex;align-items:center;gap:.5rem}
+.cg-ts-slot:empty{display:none}
+.cg-ts-ground{display:flex;align-items:center;gap:.5rem}
+.cg-ts-rates{display:flex;height:2.1rem;border:1px solid var(--hair)}
+.cg-ts-rates button,.cg-ts-rate{appearance:none;margin:0;padding:0 .55rem;background:none;border:0;cursor:pointer;font:500 max(.74rem,11px)/1 var(--mono);color:rgba(242,236,225,.7)}
+.cg-ts-rates button+button{border-left:1px solid var(--hair)}
+.cg-ts-rates button:hover{color:var(--parchment)}
+.cg-ts-rates [aria-pressed="true"]{color:var(--gold);background:rgba(212,175,55,.12)}
+.cg-ts-rate{display:none;height:2.1rem;min-width:2.4rem;border:1px solid var(--hair);color:var(--gold)}
+.cg-ts-stand{appearance:none;margin:0;height:2.1rem;padding:0 .85rem;cursor:pointer;white-space:nowrap;font:500 max(.8rem,12px)/1 var(--sans);color:var(--gold);
+  background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.55);transition:background .2s}
+.cg-ts-stand:hover{background:rgba(212,175,55,.18)}
+.cg-short{display:none}
+.cg-ts button:focus-visible{outline:1px solid var(--gold);outline-offset:-2px}
+
+/* «Ещё» on a phone: the tabs that wait there and the strip's switches, one under another */
+.cg-more{display:grid;gap:.45rem}
+.cg-more-it{appearance:none;margin:0;padding:.85rem 1rem;text-align:left;cursor:pointer;text-decoration:none;font:500 15px/1.2 var(--sans);color:var(--parchment);
+  background:rgba(7,9,13,.35);border:1px solid var(--hair)}
+.cg-more-it:hover,.cg-more-it[aria-pressed="true"]{color:var(--gold);border-color:rgba(212,175,55,.6)}
+
+/* ───────── «Облёт»: the free camera ───────── */
+.cg-free-btn{color:var(--gold);border-color:rgba(212,175,55,.5);background:rgba(212,175,55,.07)}
+.cg-free-btn[aria-pressed="true"]{color:var(--obsidian);background:var(--gold);border-color:var(--gold)}
+.cg-free-btn[aria-pressed="true"]:hover{color:var(--obsidian);background:#e2c25a}
+.cg-in-field .cg-free-btn,.cg-lesson .cg-free-btn{display:none}
+/* the film's titles step aside while the viewer flies: the chapter's line and the line of time stay */
+.cg-free .cg-film,.cg-free .cg-quote,.cg-free .cg-hint,.cg-free .cg-h1,.cg-free .cg-sub{visibility:hidden}
+.cg-free-hint{position:absolute;z-index:4;left:50%;bottom:calc(var(--bottom) + 4.6rem);translate:-50% 0;max-width:min(52rem,calc(100% - 2*var(--side)));margin:0;padding:.55rem .9rem;
+  font:500 max(.72rem,11px)/1.4 var(--sans);color:var(--parchment);text-align:center;text-wrap:balance;background:rgba(9,12,18,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border:1px solid var(--hair);opacity:0;pointer-events:none;transition:opacity .5s ease}
+.cg-free-hint.cg-on{opacity:1}
+/* a place with something to see: a gold mark and its name; pressed while its card is open */
+.cg-spot{position:absolute;left:0;top:0;translate:-.42rem -50%;appearance:none;margin:0;padding:.25rem .55rem .25rem 0;display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;
+  background:none;border:0;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s ease;will-change:transform,opacity;
+  font:600 italic max(.95rem,13px)/1 var(--serif);color:var(--parchment);text-shadow:0 0 .2rem rgba(7,9,13,.95),0 0 .6rem rgba(7,9,13,.85)}
+.cg-spot-on{opacity:1;pointer-events:auto}
+.cg-spot i{flex:none;width:.85rem;height:.85rem;border:1.5px solid var(--gold);background:rgba(212,175,55,.3);transform:rotate(45deg);box-shadow:0 0 0 .3rem rgba(212,175,55,.12)}
+.cg-spot:hover span,.cg-spot-active span{color:var(--gold)}
+.cg-spot-active i{background:var(--gold)}
+.cg-spot:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+/* the card of a place: what there is to see there */
+.cg-spotcard{position:absolute;left:0;top:0;z-index:6;width:min(21rem,calc(100vw - 20px));margin:0;padding:.85rem 1rem .95rem;display:grid;gap:.5rem;
+  background:rgba(9,12,18,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--hair);border-top:2px solid var(--gold);color:var(--parchment)}
+.cg-spotcard h3{margin:0;padding-right:1.8rem;font:500 max(1.3rem,18px)/1.1 var(--serif);text-wrap:balance}
+.cg-spotcard-kick{margin:0;padding-right:1.8rem;font:500 max(.6rem,9.5px)/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.cg-spotcard-x{position:absolute;top:.25rem;right:.3rem;appearance:none;width:2.2rem;height:2.2rem;padding:0;margin:0;background:none;border:0;cursor:pointer;font:300 1.35rem/1 var(--sans);color:rgba(242,236,225,.62)}
+.cg-spotcard-x:hover{color:var(--gold)}
+.cg-spotcard-acts{display:flex;flex-wrap:wrap;gap:.35rem}
+.cg-spotcard-acts button{appearance:none;margin:0;padding:.45rem .7rem;cursor:pointer;font:500 max(.8rem,12px)/1.2 var(--sans);color:var(--parchment);background:rgba(7,9,13,.4);border:1px solid var(--hair)}
+.cg-spotcard-acts button:hover{color:var(--gold);border-color:rgba(212,175,55,.6)}
+.cg-spotcard-acts .cg-spotcard-go{color:var(--obsidian);background:var(--gold);border-color:var(--gold)}
+.cg-spotcard-acts .cg-spotcard-go:hover{color:var(--obsidian);background:#e2c25a}
+.cg-spotcard-note{margin:0;font:400 max(.74rem,11px)/1.4 var(--sans);color:rgba(242,236,225,.6)}
+.cg-spotcard button:focus-visible{outline:1px solid var(--gold);outline-offset:-2px}
+.cg-lesson .cg-spotcard,.cg-lesson .cg-spot,.cg-lesson .cg-free-hint{display:none!important}
+
+/* the projector and «Только поле» keep the picture alone */
+.cg-lesson .cg-ts,.cg-lesson .cg-sheet{display:none!important}
+
+/* ───────── «Что посмотреть» ───────── */
+.cg-contents{display:grid;gap:1.1rem}
+.cg-c-head h2{margin:.5rem 0 .45rem;font:500 max(1.7rem,22px)/1.05 var(--serif);text-wrap:balance}
+.cg-c-sum{margin:0;font:400 max(.9rem,13px)/1.5 var(--sans);color:rgba(242,236,225,.78)}
+.cg-c-sect{border-top:1px solid var(--hair);padding-top:.85rem}
+.cg-c-sect h3{margin:0;font:500 max(.62rem,9.5px)/1.3 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(242,236,225,.66)}
+.cg-c-note{margin:.4rem 0 .55rem;font:400 max(.78rem,11.5px)/1.45 var(--sans);color:rgba(242,236,225,.55)}
+.cg-c-list{list-style:none;margin:0;padding:0;display:grid}
+.cg-c-row{appearance:none;margin:0;width:100%;display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;gap:.2rem .7rem;align-items:baseline;padding:.6rem .2rem .6rem 0;
+  background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;cursor:pointer;color:var(--parchment)}
+.cg-c-row:hover{background:rgba(212,175,55,.06)}
+.cg-c-row:hover b{color:var(--gold)}
+.cg-c-row:focus-visible,.cg-c-btn:focus-visible{outline:1px solid var(--gold);outline-offset:-1px}
+.cg-c-n{font:500 max(1rem,14px)/1 var(--serif);color:rgba(212,175,55,.85);text-align:right}
+.cg-c-t{display:grid;gap:.25rem;min-width:0}
+.cg-c-t b{font:500 max(1.12rem,15px)/1.2 var(--serif);transition:color .15s}
+.cg-c-t small{font:400 max(.74rem,11px)/1.4 var(--sans);color:rgba(242,236,225,.6)}
+.cg-c-now{font:500 max(.6rem,9px)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.cg-c-here .cg-c-t b{color:var(--gold)}
+.cg-c-battle{display:grid;gap:.5rem;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.cg-c-acts{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.cg-c-btn{appearance:none;margin:0;padding:.45rem .7rem;cursor:pointer;font:500 max(.78rem,11.5px)/1.2 var(--sans);color:var(--parchment);background:rgba(7,9,13,.4);
+  border:1px solid var(--hair);transition:color .2s,border-color .2s}
+.cg-c-btn:hover{color:var(--gold);border-color:rgba(212,175,55,.6)}
+.cg-c-go{color:var(--gold);border-color:rgba(212,175,55,.6);background:rgba(212,175,55,.08)}
+.cg-c-wip{font:500 max(.7rem,10.5px)/1.2 var(--sans);color:rgba(242,236,225,.5);font-style:italic}
+.cg-c-keys{margin-top:.7rem}
+.cg-c-keys h4{margin:0 0 .4rem;font:500 max(1rem,14px)/1.2 var(--serif);color:var(--parchment)}
+.cg-c-keys dl{margin:0;display:grid;grid-template-columns:minmax(6.5rem,max-content) minmax(0,1fr);gap:.35rem .9rem}
+.cg-c-keys dt{font:500 max(.74rem,11px)/1.4 var(--sans);color:var(--gold)}
+.cg-c-keys dd{margin:0;font:400 max(.78rem,11.5px)/1.45 var(--sans);color:rgba(242,236,225,.78)}
+
+/* ───────── a laptop or a tablet on its side: the path keeps the way back and the switch; a strip too long slides sideways ───────── */
+@media (max-width:1280px) and (min-aspect-ratio:4/5){
+  .cg-in-field .cg-path .cg-home,.cg-in-field .cg-path .cg-home+.cg-crumb-sep,.cg-in-field .cg-path .cg-crumb-here,.cg-in-field .cg-path .cg-crumb-here+.cg-crumb-sep{display:none}
+  .cg-in-field .cg-path{flex:none}
+  .cg-top{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  .cg-top::-webkit-scrollbar{display:none}
+}
+/* ───────── a phone held upright, a narrow window ───────── */
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  .cg{--strip-t:max(8px,calc(env(safe-area-inset-top,0px) + 4px));--strip-h:40px;--ts-h:46px}
+  /* one row, the whole width: the way back, the tabs under short names, «Ещё» for the rest; nothing slides out of sight */
+  .cg-top,.cg-in-field .cg-top{left:0;right:0;max-width:none;gap:.4rem;padding:0 8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  .cg-top::-webkit-scrollbar{display:none}
+  .cg-in-field .cg-dtabs{margin-left:auto}
+  .cg-dtabs{margin-left:auto}
+  .cg-path{flex:none}
+  .cg-path>:not(.cg-keep),.cg-path .cg-home{display:none}
+  .cg-dt-l,.cg-dt[data-more="1"]{display:none}
+  .cg-dt-s{display:inline}
+  .cg-dt[data-sheet="more"]{display:inline-flex}
+  .cg-dt[data-sheet="more"][hidden]{display:none}
+  .cg-tools .cg-link-lesson,.cg-tools .cg-g-clean{display:none}
+  .cg-clean .cg-tools .cg-g-clean{display:block}
+  .cg-path .cg-crumb-sep{display:none}
+  /* the switch keeps only the other view: «Земля 1:1» from the plan, «План» from the ground */
+  .cg-crumb-switch [aria-pressed="true"]{display:none}
+  .cg-crumb-switch .cg-crumb+.cg-crumb{border-left:0}
+  .cg-path button.cg-crumb.cg-keep::before{content:"‹ ";color:var(--gold)}
+  .cg-crumb-switch .cg-crumb{padding:0 .7rem}
+  .cg-crumb-switch .cg-crumb-wip{display:none}
+  .cg-dt{padding:0 .68rem}
+  .cg-tool{padding:0 .7rem}
+  .cg-free-hint{bottom:calc(var(--bottom) + 92px);font-size:12px}
+  .cg-spot{font-size:14px}
+  .cg-title{top:calc(var(--strip-b) + 14px)}
+  .cg-sheet,.cg-sheet-room{left:0;right:0;top:auto;bottom:0;width:auto;height:52%;border-left:0;transition:transform .3s cubic-bezier(.2,.75,.25,1)}
+  .cg-sheet-room{height:60%}
+  .cg-sheet-shut{transform:translateY(calc(100% + 2px));transition:transform .22s ease-in,visibility 0s linear .22s}
+  .cg-sheet-grip{flex:0 0 auto;display:flex;justify-content:center;align-items:center;height:20px;touch-action:none;cursor:grab}
+  .cg-sheet-grip i{display:block;width:40px;height:3px;background:rgba(242,236,225,.42)}
+  .cg-sheet-head{padding:0 .25rem 0 var(--side)}
+  .cg-sheet-body{padding:.9rem var(--side) calc(var(--bottom) + 1rem)}
+  .cg-sheet .cg-r-head{padding:.4rem var(--side) .6rem}
+  .cg-sheet .cg-r-body{padding:1.1rem var(--side) calc(var(--bottom) + 1.5rem)}
+  /* the strip of time: one row — play, the hour, the line, the speed, down or up */
+  .cg-ts{left:8px;right:8px;gap:.3rem;padding:0 .3rem}
+  .cg-open-sheet .cg-ts{bottom:calc(var(--sheet-h) + 8px)}
+  .cg-ts .cg-ts-play{width:36px;height:36px}
+  .cg-ts-step,.cg-ts-day,.cg-ts-rates{display:none}
+  .cg-ts-time{font-size:15px;padding:.3rem .1rem}
+  .cg-ts-sec{display:none}
+  .cg .cg-ts-track{min-width:3rem;margin:0 .2rem}
+  .cg-ts-rate{display:block;font-size:12px}
+  .cg-ts-stand{padding:0 .6rem;font-size:13px;height:34px}
+  .cg-long{display:none}
+  .cg-short{display:inline}
+  .cg-c-row{grid-template-columns:1.8rem minmax(0,1fr) auto}
+  .cg-c-keys dl{grid-template-columns:1fr}
+  .cg-c-keys dd{margin-bottom:.35rem}
+}
+@media (pointer:coarse){
+  .cg-dt,.cg-tool,.cg-crumb-switch .cg-crumb{min-height:34px}
+}
+
+/* ───────── soft shapes (the owner, 6 December: «срезаем углы… плавно и приятно для глаза») ─────────
+   Corners by rank, not one radius for all: a bar or a sheet 10 px, the pill inside a bar 7 px, a button 6 px; the strip of time,
+   the switches and the hint are capsules. Hair rules and matte glass stay; no shadows but a hair ring of gold for what is open. */
+.cg{--r-box:10px;--r-in:7px;--r-btn:6px;--sheet-w:min(27rem,36vw)}
+.cg-dtabs,.cg-crumb-switch{border-left:1px solid var(--hair);border-radius:var(--r-box);padding:3px;gap:2px}
+.cg-dt,.cg-crumb-switch .cg-crumb{border-left:0;border-radius:var(--r-in)}
+.cg-crumb-switch .cg-crumb+.cg-crumb{border-left:0}
+.cg-dt-on::before{content:none}
+.cg-dt-on,.cg-dt-on:hover,.cg-crumb-switch [aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(212,175,55,.5)}
+.cg-tool,.cg-lesson-exit{border-radius:999px}
+.cg-sheet{width:var(--sheet-w);border-radius:var(--r-box) 0 0 0}
+.cg-sheet-room{width:clamp(30rem,38%,46rem)}
+.cg-sheet-x{border-radius:var(--r-btn)}
+.cg-sheet-x:hover{background:rgba(242,236,225,.06)}
+.cg-ts{border-radius:999px;padding:0 .45rem 0 .3rem}
+.cg-ts-rates{border-radius:999px;overflow:hidden}
+.cg-ts-rate,.cg-ts-stand{border-radius:999px}
+.cg-ts-time,.cg-ts-step{border-radius:var(--r-btn)}
+.cg-spotcard{border-radius:var(--r-box)}
+.cg-free-hint{border-radius:999px;padding:.55rem 1.15rem}
+.cg-spotcard-acts button,.cg-c-btn,.cg-more-it,.cg-c-row,.cg-fb-stop,.cg-g-views button,.cg-g-bat button,.cg-g-live button,.cg-gls button,.cg-gls a,
+.cg-r-cta,.cg-r-tab,.cg-gls textarea,.cg-gls-keep input,.cg-alt-follow select{border-radius:var(--r-btn)}
+.cg-r-now,.cg-r-map,.cg-g-caption,.cg-g-credit-open{border-radius:8px}
+.cg-gls-sheet img,.cg-r-sheet img{border-radius:var(--r-btn)}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  .cg-sheet,.cg-sheet-room{width:auto;border-radius:var(--r-box) var(--r-box) 0 0}
+}
+
+/* ───────── the scene first: one line; depth by steps (Подробнее → Источники) ───────── */
+.cg-brief .cg-triad,.cg-brief .cg-air,.cg-brief .cg-quote{display:none!important}
+.cg-depth{display:flex;gap:.45rem;margin:0 0 1.2rem;pointer-events:auto}
+.cg-brief .cg-depth{margin-bottom:0}
+.cg-depth-btn{appearance:none;margin:0;padding:.42rem .85rem;cursor:pointer;font:500 max(.74rem,11.5px)/1 var(--sans);color:rgba(242,236,225,.8);background:rgba(9,12,18,.45);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--hair);border-radius:999px;transition:color .2s,border-color .2s}
+.cg-depth-btn:hover{color:var(--gold);border-color:rgba(212,175,55,.6)}
+.cg-depth-btn:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+.cg-brief .cg-cap{margin-bottom:.8rem}
+.cg-lesson .cg-depth,.cg-in-field .cg-depth{display:none}
+.cg-follow-chip{color:var(--gold);border-color:rgba(212,175,55,.6)}
+.cg-in-field .cg-follow-chip{display:none}
+/* the navigator of «Что посмотреть» */
+.cg-c-nav{position:sticky;top:-1.1rem;z-index:1;display:flex;flex-wrap:wrap;gap:.35rem;margin:0 -.2rem;padding:.55rem .2rem;background:rgba(9,12,18,.94)}
+.cg-c-nav .cg-c-btn{border-radius:999px;padding:.38rem .75rem}
+.cg-c-chips{margin:.3rem 0 0;display:flex;flex-wrap:wrap;gap:.35rem}
+
+/* ───────── cards the engines put up by themselves — a figure looked at on the pause (.cg-g-inspect), a person (.cg-person-card) —
+   take the sheet's place and look: at the right on a wide screen, from the foot on a phone; the dock gives them × and Esc ───────── */
+.cg .cg-g-inspect,.cg .cg-person-card:not(.cg-sheet .cg-person-card){position:absolute;z-index:6;left:auto;right:0;top:calc(var(--strip-b) + .75rem);bottom:0;width:var(--sheet-w);max-width:none;height:auto;max-height:none;
+  margin:0;padding:2.9rem 1.3rem 1.6rem;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;pointer-events:auto;user-select:text;-webkit-user-select:text;
+  transform:none!important;translate:none;background:rgba(9,12,18,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--hair);border-right:0;border-bottom:0;
+  border-radius:var(--r-box) 0 0 0;box-shadow:none;color:var(--parchment);font-family:var(--sans);visibility:visible;opacity:1}
+.cg .cg-g-inspect>.cg-sheet-x,.cg .cg-person-card>.cg-sheet-x,.cg .cg-g-inspect>.cg-x,.cg .cg-person-card>.cg-x{position:absolute;top:.35rem;right:.35rem;z-index:2}
+.cg-lesson .cg-g-inspect,.cg-lesson .cg-person-card,.cg-clean .cg-g-inspect,.cg-clean .cg-person-card{display:none!important}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  .cg .cg-g-inspect,.cg .cg-person-card:not(.cg-sheet .cg-person-card){left:0;right:0;top:auto;width:auto;height:52%;border-left:0;border-radius:var(--r-box) var(--r-box) 0 0;
+    padding:2.6rem var(--side) calc(var(--bottom) + 1rem)}
+}
+@media (prefers-reduced-motion:reduce){.cg-sheet,.cg-sheet-shut,.cg-ts,.cg-top{transition:none}}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  .cg-following .cg-free-btn{display:none}
+  .cg-follow-chip{max-width:9.5rem;overflow:hidden;text-overflow:ellipsis}
+  .cg-c-nav{top:-.9rem}
+}
+
+/* v54: the panels of «Тактика» and «Связи» are the dock's sheets: one frame, one × */
+.cg .cg-sheet-body>:not(.cg-room){position:static;inset:auto;width:auto;max-width:none;max-height:none;height:auto;overflow:visible;margin:0;padding:0;background:none;border:0;
+  -webkit-backdrop-filter:none;backdrop-filter:none;z-index:auto;transform:none;translate:none;box-shadow:none}
+.cg-sheet .cg-links-close{display:none}
+.cg .cg-g-inspect .cg-g-x,.cg .cg-person-card:not(.cg-sheet .cg-person-card) .cg-pc-x{position:absolute;top:.4rem;right:.4rem;z-index:2;appearance:none;width:2.4rem;height:2.4rem;background:none;border:0;
+  cursor:pointer;font:300 1.5rem/1 var(--sans);color:rgba(242,236,225,.62);border-radius:var(--r-btn)}
+.cg-ts-film{appearance:none;margin:0;height:2.1rem;padding:0 .8rem;cursor:pointer;white-space:nowrap;font:500 max(.8rem,12px)/1 var(--sans);color:var(--parchment);background:rgba(7,9,13,.3);
+  border:1px solid var(--hair);border-radius:999px}
+.cg-ts-film:hover,.cg-ts-film[aria-pressed="true"]{color:var(--gold);border-color:rgba(212,175,55,.6)}
+@media (max-width:760px),(max-aspect-ratio:4/5){.cg-ts-film{padding:0 .55rem;font-size:13px;height:34px}}

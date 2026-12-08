@@ -15,6 +15,7 @@
 import * as THREE from 'three';
 import { AIR_GLSL } from './common';
 import type { Ground } from './ground';
+import type { Masonry } from './plan1812';
 
 export interface Work {
   kind: 'fleche' | 'lunette' | 'redoubt'; x: number; z: number; yaw: number;
@@ -28,10 +29,11 @@ export interface Village { x: number; z: number; houses: number; church: boolean
 const EARTH: [number, number, number] = [0.52, 0.42, 0.3], DITCH: [number, number, number] = [0.3, 0.25, 0.19];
 const LOGS: [number, number, number] = [0.4, 0.34, 0.27], THATCH: [number, number, number] = [0.5, 0.44, 0.31];
 const PLASTER: [number, number, number] = [0.86, 0.85, 0.8], ROOF: [number, number, number] = [0.28, 0.36, 0.3];
+const BRICK: [number, number, number] = [0.58, 0.33, 0.25], PLANK: [number, number, number] = [0.33, 0.27, 0.21];
 
 class Mesh {
   readonly pos: number[] = []; readonly nor: number[] = []; readonly col: number[] = []; readonly kind: number[] = [];
-  /* kind: 0 earth, 1 logs, 2 thatch, 3 plaster, 4 metal roof */
+  /* kind: 0 earth, 1 logs, 2 thatch, 3 plaster, 4 metal roof, 5 brick */
   tri(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, rgb: [number, number, number], k: number): void {
     const n = new THREE.Vector3().subVectors(b, a).cross(new THREE.Vector3().subVectors(c, a)).normalize();
     for (const p of [a, b, c]) { this.pos.push(p.x, p.y, p.z); this.nor.push(n.x, n.y, n.z); this.col.push(...rgb); this.kind.push(k); }
@@ -39,7 +41,7 @@ class Mesh {
   quad(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3, rgb: [number, number, number], k: number): void { this.tri(a, b, c, rgb, k); this.tri(a, c, d, rgb, k); }
 }
 
-export function buildWorks(g: Ground, works: Work[], villages: Village[]): THREE.BufferGeometry {
+export function buildWorks(g: Ground, works: Work[], villages: Village[], masonry: Masonry | null = null): THREE.BufferGeometry {
   const m = new Mesh();
   const V = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
   /* a rampart along a polyline: a trapezoid in section, its outer side to the front, the ditch a dark band before it */
@@ -198,6 +200,54 @@ export function buildWorks(g: Ground, works: Work[], villages: Village[]): THREE
     /* an Orthodox church stands with its altar (the apse) to the east */
     if (v.church) church(v.x, v.z, 0);
   }
+  /* stone: a fortress wall along its trace and the towers on it (the plan's file: field3d/plan1812.ts). The wall stands on the
+     measured ground point by point, its top stepping with the slope; a walk behind the teeth, the teeth every 2.4 m (a scheme);
+     a tower is a round or a four-sided shaft with a plank tent roof. Heights and thickness are the file's. */
+  if (masonry) {
+    for (const w of masonry.walls) {
+      const pts: { x: number; z: number }[] = [];
+      for (let k = 0; k < w.pts.length - 1; k++) {
+        const a = w.pts[k]!, b = w.pts[k + 1]!, n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 12));
+        for (let i = 0; i < n; i++) pts.push({ x: a.x + ((b.x - a.x) * i) / n, z: a.z + ((b.z - a.z) * i) / n });
+      }
+      pts.push(w.pts[w.pts.length - 1]!);
+      let cx = 0, cz = 0;
+      for (const q of w.pts) { cx += q.x / w.pts.length; cz += q.z / w.pts.length; }
+      const half = w.thickness / 2, H = w.height, tooth = 1.6;
+      const side = (k: number): { ox: number; oz: number } => {
+        const a = pts[Math.max(0, k - 1)]!, b = pts[Math.min(pts.length - 1, k + 1)]!, len = Math.hypot(b.x - a.x, b.z - a.z) || 1;
+        let ox = -(b.z - a.z) / len, oz = (b.x - a.x) / len;
+        if (ox * (pts[k]!.x - cx) + oz * (pts[k]!.z - cz) < 0) { ox = -ox; oz = -oz; }
+        return { ox, oz };
+      };
+      for (let k = 0; k < pts.length - 1; k++) {
+        const a = pts[k]!, b = pts[k + 1]!, sa = side(k), sb = side(k + 1);
+        const ya = g.heightAt(a.x, a.z), yb = g.heightAt(b.x, b.z), top = Math.max(ya, yb) + H;
+        const o0 = V(a.x + sa.ox * half, ya - 1, a.z + sa.oz * half), o1 = V(b.x + sb.ox * half, yb - 1, b.z + sb.oz * half);
+        const i0 = V(a.x - sa.ox * half, ya - 1, a.z - sa.oz * half), i1 = V(b.x - sb.ox * half, yb - 1, b.z - sb.oz * half);
+        const O0 = V(o0.x, top, o0.z), O1 = V(o1.x, top, o1.z), I0 = V(i0.x, top, i0.z), I1 = V(i1.x, top, i1.z);
+        m.quad(o1, o0, O0, O1, BRICK, 5); m.quad(i0, i1, I1, I0, BRICK, 5); m.quad(O0, I0, I1, O1, BRICK, 5);
+        /* the teeth on the outer edge: every other stretch of the segment */
+        if (k % 2 === 0) {
+          const t0 = V(o0.x - sa.ox * 0.9, top, o0.z - sa.oz * 0.9), t1 = V(o1.x - sb.ox * 0.9, top, o1.z - sb.oz * 0.9);
+          const up = (q: THREE.Vector3): THREE.Vector3 => V(q.x, q.y + tooth, q.z);
+          m.quad(O1, O0, up(O0), up(O1), BRICK, 5); m.quad(t0, t1, up(t1), up(t0), BRICK, 5); m.quad(up(O0), up(t0), up(t1), up(O1), BRICK, 5);
+          m.quad(O0, t0, up(t0), up(O0), BRICK, 5); m.quad(t1, O1, up(O1), up(t1), BRICK, 5);
+        }
+      }
+    }
+    for (const t of masonry.towers) {
+      const y0 = g.heightAt(t.x, t.z) - 1.5, r = t.shape === 'round' ? 6.5 : 5.5, n = t.shape === 'round' ? 16 : 4, turn = t.shape === 'round' ? 0 : Math.PI / 4;
+      const ring = (h: number, rr: number): THREE.Vector3[] => Array.from({ length: n }, (_, i) => { const a = turn + (i / n) * Math.PI * 2; return V(t.x + Math.cos(a) * rr, y0 + h, t.z + Math.sin(a) * rr); });
+      const R0 = ring(0, r * (t.shape === 'round' ? 1 : 1.414)), R1 = ring(t.height, r * (t.shape === 'round' ? 1 : 1.414)), R2 = ring(t.height, r * (t.shape === 'round' ? 1.12 : 1.58));
+      const apex = V(t.x, y0 + t.height + r * 1.25, t.z);
+      for (let i = 0; i < n; i++) {
+        const j = (i + 1) % n;
+        m.quad(R0[j]!, R0[i]!, R1[i]!, R1[j]!, BRICK, 5);
+        m.tri(R2[j]!, R2[i]!, apex, PLANK, 1);
+      }
+    }
+  }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(m.pos, 3));
   geo.setAttribute('normal', new THREE.Float32BufferAttribute(m.nor, 3));
@@ -225,6 +275,11 @@ export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
         if (vK < 0.5) c *= 0.85 + 0.3 * n2(vW.xz * 0.7) * near_ + 0.1 * n2(vW.xz * 0.08);                  /* clods of earth */
         else if (vK < 1.5) c *= 1.0 - 0.28 * near_ * smoothstep(0.35, 0.5, abs(fract(vW.y / 0.24) - 0.5));  /* log courses */
         else if (vK < 2.5) c *= 0.82 + 0.3 * n2(vec2(vW.x + vW.z, vW.y * 6.0) * 3.0) * near_;                /* thatch */
+        else if (vK > 4.5) {                                                                                 /* brick: courses, stains of three centuries */
+          c *= 0.8 + 0.25 * n2(vec2(vW.x + vW.z, vW.y) * 0.35) + 0.12 * n2(vec2(vW.x - vW.z, vW.y * 3.0) * 2.0) * near_;
+          c *= 1.0 - 0.22 * near_ * smoothstep(0.4, 0.5, abs(fract(vW.y / 0.32) - 0.5));
+          c = mix(c, vec3(0.62, 0.6, 0.54), 0.35 * smoothstep(0.55, 0.8, n2(vW.xz * 0.05 + vW.y * 0.11)));     /* lime wash left in patches */
+        }
         float lit = 1.0;
         if (uShadeOn > 0.5) { vec2 s = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((vW.xz - uHRect.xy) / uHRect.zw + 0.5) / s).r; }
         float sun = max(dot(n, uSun), 0.0);

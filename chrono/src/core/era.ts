@@ -338,13 +338,20 @@ function depthOf(pkg: HistoricalEraPackage): Pick<EraIndex, 'people' | 'forces' 
 }
 
 /** The strength of the side the cartridge's counter names, as the sources count it at a moment: every body once, at the head of
-    the line that carries it now. */
+    the line that carries it now. The count stands while those lines are on the map: from the day the first of them sets out to the
+    end of the chapter in which the last of them ends. A cartridge's frame may be wider than its counted war (a prologue years
+    before, an epilogue after): there the counter is not shown, rather than showing a count from another year. */
 export function strengthAt(ix: EraIndex, t: number): { total: number; main: number } | null {
   const side = ix.pkg.strengthCounter?.factionId;
-  const lines = side ? ix.tracks.filter((k) => k.strength && k.faction?.id === side) : [];
+  const lines = side ? ix.tracks.filter((k) => k.strength && k.faction?.id === side && k.keys.length) : [];
   if (!lines.length) return null;
   const carried = new Set(lines.map((k) => k.next).filter(Boolean));
   const day = ix.dayOfT(t);
+  const opens = Math.min(...lines.map((k) => k.keys[0]!.day)), closes = Math.max(...lines.map((k) => k.keys[k.keys.length - 1]!.day));
+  let at = 0;
+  while (at < ix.beats.length - 1 && ix.beats[at + 1]!.t <= t) at++;
+  const chapterOpens = ix.beats.find((b) => b.chapterIndex === ix.beats[at]?.chapterIndex)?.day ?? day;
+  if (day < opens || chapterOpens > closes) return null;
   let total = 0, main = 0, mainStart = -1;
   for (const first of lines) {
     if (carried.has(first)) continue;                 // not the first line of its body

@@ -76,6 +76,277 @@
     "ground": "bbda5d8f7434b2d49cc66b4ec471d667f71fb9e6cc89f4c9b4864441548b2e94",
     "streams": "3ee268ea6d76c04a568d0245e2ab9001ebbaf8d549e5b1710f8ef2d5d96c9b8d"
    }
+  },
+  {
+   "battleId": "smolensk",
+   "name": "Смоленск и его предместья",
+   "files": {
+    "ground": "field/smolensk-ground.json",
+    "streams": "field/smolensk-streams.json"
+   },
+   "grid": {
+    "cols": 541,
+    "rows": 487,
+    "north": 54.85,
+    "west": 31.935,
+    "stepLat": 0.0002777777777777778,
+    "stepLng": 0.00041666666666666664,
+    "pixel": "point",
+    "cellMetres": [
+     26.719,
+     30.888
+    ]
+   },
+   "origin": {
+    "lat": 54.782,
+    "lng": 32.048
+   },
+   "bbox": [
+    54.715,
+    54.85,
+    31.935,
+    32.16
+   ],
+   "bboxWanted": [
+    54.715,
+    54.85,
+    31.935,
+    32.16
+   ],
+   "heights": {
+    "base": 150.0,
+    "unit": 0.01,
+    "encoding": "uint16 little-endian, rows from north to south",
+    "min": 163.0,
+    "max": 264.02,
+    "datum": "над уровнем моря, по геоиду модели Copernicus DEM"
+   },
+   "marks": {
+    "1": "современный покров снят оценкой (город, сады, лес)",
+    "2": "полоса края покрова, заполнена с обеих сторон",
+    "4": "вода: Днепр и пруды сегодня (русло и берега 1812 г. — по планам, не по этой модели)",
+    "8": "водоток по рельефу (расчёт стока), не по плану 1812 г.",
+    "16-240": "класс водотока: log2 площади водосбора"
+   },
+   "stats": {
+    "coverShare": 0.464,
+    "waterShare": 0.01,
+    "stepMedian": 6.9,
+    "stepIQR": [
+     2.0,
+     14.8
+    ],
+    "stepSamples": 6203,
+    "streamKm2": 0.4
+   },
+   "source": {
+    "title": "Copernicus DEM GLO-30 (Copernicus WorldDEM-30), тайлы N54 E031 и N54 E032",
+    "author": "DLR e.V., Airbus Defence and Space GmbH; Европейский союз и ЕКА (программа Copernicus)",
+    "kind": "набор картографических данных",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N54_00_E032_00_DEM/Copernicus_DSM_COG_10_N54_00_E032_00_DEM.tif",
+    "urls": [
+     "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N54_00_E031_00_DEM/Copernicus_DSM_COG_10_N54_00_E031_00_DEM.tif",
+     "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N54_00_E032_00_DEM/Copernicus_DSM_COG_10_N54_00_E032_00_DEM.tif"
+    ],
+    "licence": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "sha256": "764ef5a1b7cfcbe900362b586c8b2287b8e70f62bf5877a6b62adbaaf67b7bf2,69739a76cc6190f2a574fa4212c15383f6eec8429b4e70829df8334ef96fdfd9",
+    "file": "вырезка тайла той же сетки (без пересчёта)",
+    "notice": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+    "what": "цифровая модель поверхности (радар TanDEM-X, съёмка 2010–2015 гг.): в лесах и городе — верх крон и крыш"
+   },
+   "method": [
+    "Квадрат 14 × 14 км вокруг середины крепости 1595–1602 гг.: город в стенах, предместья, высоты левого и правого берега.",
+    "Точки модели через 1,5″ по долготе и 1″ по широте (≈27 × 31 м) — те, что дала съёмка, без пересчёта.",
+    "Современный город, сады и лес найдены по шероховатости и подъёму поверхности; высота покрова измерена на его краях и снята; в плотной застройке высота земли — оценка, точность — несколько метров.",
+    "Днепр — самый низкий путь через квадрат с запада на восток; его поверхность отмечена как вода сегодняшнего русла.",
+    "Водотоки — по стоку с рельефа (понижения залиты, сток к круче из 8 соседей, водосбор от 0,4 км²).",
+    "Насыпи железных дорог и улиц XIX–XX вв. остались в высотах.",
+    "Квадрат лежит на двух тайлах (N54 E031 и N54 E032); шов по 32-му меридиану проверен: столбцы идут подряд, перепад через шов (медиана 0,7 м, 95 % — 3,4 м) не больше, чем между соседними столбцами рядом (0,7 и 4,1 м), средней ступеньки нет (±0,3 м)."
+   ],
+   "sha256": {
+    "heights": "5d2d38076d35373d6ae33cb639a06711e2b411237e11dddc32b0520440c4c7cd",
+    "marks": "40393c81bb63a197ec0985c7ac3ca0b571a631c44d35fb7e608274a4f7d13b6c",
+    "ground": "adc3422b381f0fd0348d495c2baab86aaad7ed0ef5ec9767d9455c87deb6b485",
+    "streams": "a9354d5eb5b0ebb292d4b72d9b0d97b5753f7fe6ada1973be7ac37586633c758"
+   }
+  },
+  {
+   "battleId": "moscow",
+   "name": "Москва: Кремль, Китай-город и посады",
+   "files": {
+    "ground": "field/moscow-ground.json",
+    "streams": "field/moscow-streams.json"
+   },
+   "grid": {
+    "cols": 637,
+    "rows": 559,
+    "north": 55.83,
+    "west": 37.485,
+    "stepLat": 0.0002777777777777778,
+    "stepLng": 0.00041666666666666664,
+    "pixel": "point",
+    "cellMetres": [
+     26.075,
+     30.888
+    ]
+   },
+   "origin": {
+    "lat": 55.751,
+    "lng": 37.618
+   },
+   "bbox": [
+    55.675,
+    55.83,
+    37.485,
+    37.75
+   ],
+   "bboxWanted": [
+    55.675,
+    55.83,
+    37.485,
+    37.75
+   ],
+   "heights": {
+    "base": 110.0,
+    "unit": 0.01,
+    "encoding": "uint16 little-endian, rows from north to south",
+    "min": 118.0,
+    "max": 204.41,
+    "datum": "над уровнем моря, по геоиду модели Copernicus DEM"
+   },
+   "marks": {
+    "1": "современный покров снят оценкой (город, парки)",
+    "2": "полоса края покрова, заполнена с обеих сторон",
+    "4": "вода: Москва-река, каналы и пруды сегодня (уровень и набережные XX в., не 1812 г.)",
+    "8": "водоток по рельефу (расчёт стока), не по плану 1812 г.",
+    "16-240": "класс водотока: log2 площади водосбора"
+   },
+   "stats": {
+    "coverShare": 0.667,
+    "waterShare": 0.028,
+    "stepMedian": 7.8,
+    "stepIQR": [
+     4.3,
+     12.1
+    ],
+    "stepSamples": 6648,
+    "streamKm2": 0.4
+   },
+   "source": {
+    "title": "Copernicus DEM GLO-30 (Copernicus WorldDEM-30), тайл N55 E037",
+    "author": "DLR e.V., Airbus Defence and Space GmbH; Европейский союз и ЕКА (программа Copernicus)",
+    "kind": "набор картографических данных",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N55_00_E037_00_DEM/Copernicus_DSM_COG_10_N55_00_E037_00_DEM.tif",
+    "licence": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "sha256": "b61ad2b5c855643935c1a2f9ac952c8e23d8aeb299dffba0075bf3fb9a125d7a",
+    "file": "вырезка тайла той же сетки (без пересчёта)",
+    "notice": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+    "what": "цифровая модель поверхности (радар TanDEM-X, съёмка 2010–2015 гг.): в лесах и городе — верх крон и крыш"
+   },
+   "method": [
+    "Квадрат 16 × 16 км вокруг Кремля: город в пределах Камер-Коллежского вала, Петровский дворец, Воробьёвы горы и Поклонная гора на горизонте.",
+    "Точки модели через 1,5″ по долготе и 1″ по широте (≈26 × 31 м) — те, что дала съёмка, без пересчёта.",
+    "Сегодняшний город снят оценкой: высота застройки измерена на её краях и снята; узкие кварталы и башни заполнены по земле вокруг; в центре высота земли — оценка с точностью до нескольких метров.",
+    "Москва-река — самый низкий путь через квадрат с запада на юг; её вода — сегодняшняя (уровень и набережные XX в.).",
+    "Водотоки — по стоку с рельефа (понижения залиты, сток к круче из 8 соседей, водосбор от 0,4 км²); убранные в трубы речки 1812 г. рельеф помнит лишь долинами."
+   ],
+   "door": false,
+   "sha256": {
+    "heights": "fcee7e403e76248811fe3cd77aca1f23480cdfd97f88bb25a62abdbd8d1d2f0a",
+    "marks": "6601785bf4d836206a1eb7a33d1d20800595928067d2b72ffb548710589a2f24",
+    "ground": "92373927d8c5966cd91b8a0b9c68d1a1fb11bbd86703bdcb7b805ea0c8ab5a52",
+    "streams": "67312202d7a869ea86b56f0466152744aaa126f9cbf081f2d26f9c1f57af1cfb"
+   }
+  },
+  {
+   "battleId": "austerlitz",
+   "name": "Аустерлиц: Праценские высоты",
+   "files": {
+    "ground": "field/austerlitz-ground.json",
+    "streams": "field/austerlitz-streams.json"
+   },
+   "grid": {
+    "cols": 829,
+    "rows": 433,
+    "north": 49.195,
+    "west": 16.665,
+    "stepLat": 0.0002777777777777778,
+    "stepLng": 0.0002777777777777778,
+    "pixel": "point",
+    "cellMetres": [
+     20.21,
+     30.888
+    ]
+   },
+   "origin": {
+    "lat": 49.133,
+    "lng": 16.775
+   },
+   "bbox": [
+    49.075,
+    49.195,
+    16.665,
+    16.895
+   ],
+   "bboxWanted": [
+    49.075,
+    49.195,
+    16.665,
+    16.895
+   ],
+   "heights": {
+    "base": 170.0,
+    "unit": 0.01,
+    "encoding": "uint16 little-endian, rows from north to south",
+    "min": 179.6,
+    "max": 369.72,
+    "datum": "над уровнем моря, по геоиду модели Copernicus DEM"
+   },
+   "marks": {
+    "1": "современный покров снят оценкой (посёлки, сады, лес)",
+    "2": "полоса края покрова, заполнена с обеих сторон",
+    "4": "стоячая вода сегодня (пруды 1805 г. — по плану, не по этой модели)",
+    "8": "водоток по рельефу (расчёт стока), не по плану 1805 г.",
+    "16-240": "класс водотока: log2 площади водосбора"
+   },
+   "stats": {
+    "coverShare": 0.081,
+    "waterShare": 0.0,
+    "stepMedian": 7.5,
+    "stepIQR": [
+     2.8,
+     13.8
+    ],
+    "stepSamples": 5113,
+    "streamKm2": 0.4
+   },
+   "source": {
+    "title": "Copernicus DEM GLO-30 (Copernicus WorldDEM-30), тайл N49 E016",
+    "author": "DLR e.V., Airbus Defence and Space GmbH; Европейский союз и ЕКА (программа Copernicus)",
+    "kind": "набор картографических данных",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N49_00_E016_00_DEM/Copernicus_DSM_COG_10_N49_00_E016_00_DEM.tif",
+    "licence": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "sha256": "4b0c4bc8e415386bc2de7fb681bc0ba0c8e3e07688865bd4c8bea0ededfb9bea",
+    "file": "вырезка тайла той же сетки (без пересчёта)",
+    "notice": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+    "what": "цифровая модель поверхности (радар TanDEM-X, съёмка 2010–2015 гг.): в лесах и городе — верх крон и крыш"
+   },
+   "method": [
+    "Прямоугольник ≈ 16,8 × 13,3 км вокруг Праценских высот: ручей Гольдбах, Сокольниц и Тельниц, низина прудов, Сантон, Журань, Аустерлиц.",
+    "Точки модели через 1″ по долготе и широте (≈20 × 31 м) — те, что дала съёмка, без пересчёта.",
+    "Современные посёлки, сады и лес сняты оценкой; высота покрова измерена на его краях и снята.",
+    "Водотоки — по стоку с рельефа (понижения залиты, сток к круче из 8 соседей, водосбор от 0,4 км²).",
+    "Насыпи шоссе и железной дороги остались в высотах."
+   ],
+   "sha256": {
+    "heights": "04e9ab631716a799b135f543aa8a728f036655a5abe7a42fe7fe7c5a156158dc",
+    "marks": "5c9c582566c242f7e3af22a0ab7bd857e63ba9c989d62badb15fc0a184f6fc7c",
+    "ground": "45ada10f7e56fe9c5733da87f23f684c967978cfcda193b3e57ae72ceaa4bd5b",
+    "streams": "7f17107eb5df90b15acb4fc543fab5cfbd6cbaba0d74376ef641d9d3da441463"
+   }
   }
  ]
 }

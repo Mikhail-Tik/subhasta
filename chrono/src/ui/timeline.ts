@@ -29,11 +29,15 @@ export class Timeline {
     const end = document.createElement('i'); end.className = 'cg-tick cg-tick-ch'; end.style.left = '100%'; line.append(end);
     line.append(this.head);
     const names = document.createElement('div'); names.className = 'cg-spans';
-    ix.chapters.forEach((c) => {
+    /* a cartridge that runs through several years names the year where it changes: «1807 · 2–25 июня (14 июня — 7 июля)» */
+    const years = ix.chapters.map((c) => [c.date.start.slice(0, 4), (c.date.end ?? c.date.start).slice(0, 4)] as const);
+    const oneYear = new Set(years.flat()).size === 1;
+    ix.chapters.forEach((c, i) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'cg-span'; b.style.flex = `${(c.timelineEnd - c.timelineStart).toFixed(4)} 1 0`;
       const name = document.createElement('b'); name.textContent = c.title;
-      const date = document.createElement('small'); date.textContent = c.dateDisplay.replace(/\s*\d{4}\s*г\.$/, '');
+      const date = document.createElement('small'); const bare = c.dateDisplay.replace(/\s*\d{4}\s*г\.$/, '');
+      date.textContent = oneYear || (i > 0 && years[i - 1]![1] === years[i]![0]) || bare === c.dateDisplay ? bare : `${years[i]![0]} · ${bare}`;
       b.append(name, date);
       b.addEventListener('pointerdown', (e) => e.stopPropagation());
       b.addEventListener('click', () => { act.touched(); act.fly(c.timelineStart); });

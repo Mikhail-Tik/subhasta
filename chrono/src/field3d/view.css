@@ -1,6 +1,5 @@
 /* field3d/view.css — the battlefield at 1:1: a layer over the picture (it takes the hand), signs over the ground, one card. */
 .cg-on-ground .cg-labels,.cg-on-ground .cg-field{visibility:hidden}
-.cg-on-ground .cg-top{z-index:4}
 .cg-g{position:absolute;inset:0;z-index:3;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;opacity:0;transition:opacity .6s ease}
 .cg-g.cg-g-ready{opacity:1}
 .cg-g:active{cursor:grabbing}
@@ -71,25 +70,25 @@
 .cg-g-km{font:500 max(.7rem,10.5px)/1.35 var(--mono);color:#e2a291}
 .cg-g-src{font:400 max(.7rem,10.5px)/1.45 var(--sans);color:rgba(242,236,225,.55)}
 
-/* the data's notice, as its licence asks */
-.cg-g-credit{position:absolute;right:var(--side);bottom:calc(var(--bottom) * .35);max-width:min(44rem,60vw);margin:0;text-align:right;
-  font:400 max(.56rem,8.5px)/1.35 var(--mono);color:rgba(242,236,225,.78);text-shadow:0 0 .2rem rgba(7,9,13,.95),0 0 .6rem rgba(7,9,13,.8);pointer-events:none}
-
-.cg-g-more{display:none}
+/* the data's notice, as its licence asks: just above the strip of time, out of the sheet's way */
+.cg-g-credit{position:absolute;right:var(--side);bottom:calc(var(--bottom) + var(--ts-h) + .45rem);max-width:min(44rem,60vw);margin:0;text-align:right;
+  font:400 max(.56rem,8.5px)/1.35 var(--mono);color:rgba(242,236,225,.78);text-shadow:0 0 .2rem rgba(7,9,13,.95),0 0 .6rem rgba(7,9,13,.8);cursor:pointer;
+  transition:right .3s ease,bottom .3s ease}
+.cg-g-credit:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+/* the whole notice on a wide screen; the disclaimer too, once asked for */
+.cg-g-credit-short,.cg-g-credit-more{display:none}
+.cg-g-credit-open .cg-g-credit-more{display:inline}
+.cg-open-panel .cg-g-credit{right:calc(var(--panel) + 1rem)}
 
 @media (max-width:760px),(max-aspect-ratio:4/5){
-  .cg-on-ground .cg-fb{max-height:40vh}
-  .cg-g-more{display:block;position:absolute;right:.5rem;top:.45rem;appearance:none;background:none;border:1px solid var(--hair);color:var(--gold);
-    padding:.3rem .55rem;font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-  .cg-g-folded .cg-g-toggles,.cg-g-folded .cg-g-bat,.cg-g-folded .cg-g-air{display:none}
-  .cg-g-card{left:.6rem;right:.6rem;top:calc(var(--top) + 1.3rem);width:auto;max-height:38vh;padding:.7rem .8rem;gap:.45rem}
-  .cg-g-card h3{font-size:17px}
+  .cg-g-card h3{font-size:19px}
   .cg-g-toggles{grid-template-columns:1fr 1fr}
-  .cg-g-how,.cg-g-readout{display:none}
-  .cg-g-views{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  .cg-g-views button{flex:none}
-  .cg-g-pick{left:.6rem;right:.6rem;width:auto;top:auto;bottom:calc(40vh + .6rem);max-height:24vh}
-  .cg-g-credit{top:auto;bottom:calc(40vh + .2rem);left:.6rem;right:.6rem;max-width:none;text-align:left}
+  /* a phone: one line; a touch opens the whole notice and its disclaimer */
+  .cg-g-credit{bottom:calc(var(--bottom) + var(--ts-h) + 4px);left:12px;right:12px;max-width:none;text-align:left}
+  .cg-g-credit:not(.cg-g-credit-open) .cg-g-credit-short{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cg-g-credit:not(.cg-g-credit-open) .cg-g-credit-full{display:none}
+  .cg-g-credit-open{padding:.45rem .55rem;background:rgba(9,12,18,.82);border:1px solid var(--hair)}
+  .cg-open-sheet .cg-g-credit{bottom:calc(var(--sheet-h) + var(--ts-h) + 14px);right:12px}
 }
 
 /* the battle's own clock, played in real time on the ground */
@@ -100,7 +99,7 @@
 /* the narrator's caption: a subtitle over the lower third, readable over sky and smoke */
 .cg-g-voice{margin-top:.2rem}
 .cg-g-vlabel{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(242,236,225,.6);min-width:5.6em}
-.cg-g-caption{position:absolute;left:50%;bottom:clamp(4.5rem,11vh,7rem);transform:translateX(-50%);max-width:min(60ch,calc(100% - 2rem));margin:0;
+.cg-g-caption{position:absolute;left:50%;bottom:calc(var(--bottom) + var(--ts-h) + 3.6rem);transform:translateX(-50%);max-width:min(60ch,calc(100% - 2rem));margin:0;
   padding:.45rem .8rem;font-size:clamp(.92rem,1.6vw,1.08rem);line-height:1.45;color:#f2ece1;text-align:center;text-wrap:balance;
   background:rgba(7,9,13,.42);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:none}
 
@@ -127,7 +126,7 @@
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cg-g-l-line b{font-weight:600;margin-right:.6rem}
 .cg-g-l-line b::after{content:" ·"}
-.cg-lesson .cg-fb,.cg-lesson .cg-g-card,.cg-lesson .cg-g-credit,.cg-lesson .cg-top,.cg-lesson .cg-g-pick{display:none!important}
+.cg-lesson .cg-g-credit{display:none!important}
 .cg-lesson .cg-g-marks text{font-size:max(2.5vh,17px)}
 .cg-lesson .cg-g-marks text.cg-g-uname{font-size:max(2.5vh,17px)}
 .cg-lesson .cg-g-marks text.cg-g-who{font-size:max(2.8vh,19px)}
@@ -135,8 +134,9 @@
 .cg-lesson .cg-g-caption{bottom:calc(var(--bottom) + max(15vh,9rem));font-size:max(2.6vh,19px)}
 
 /* 2.2 — the literary track: a stanza on the battle's clock, a museum caption in the corner the panels leave free */
-.cg-g-verse{position:absolute;right:var(--side);bottom:clamp(3.4rem,7vh,5rem);z-index:3;margin:0;max-width:min(27rem,38vw);padding:.1rem 0 .1rem 1rem;
-  border-left:1px solid rgba(212,175,55,.55);pointer-events:none;transition:opacity .25s linear}
+.cg-g-verse{position:absolute;right:var(--side);bottom:calc(var(--bottom) + var(--ts-h) + 3.4rem);z-index:3;transition:right .3s ease,opacity .25s linear;margin:0;max-width:min(27rem,38vw);padding:.1rem 0 .1rem 1rem;
+  border-left:1px solid rgba(212,175,55,.55);pointer-events:none}
+.cg-open-panel .cg-g-verse{right:calc(var(--panel) + 1.6rem)}
 .cg-g-verse blockquote{margin:0;font:italic 400 clamp(1.05rem,1.55vw,1.4rem)/1.32 var(--serif);color:var(--parchment);text-shadow:0 1px 14px rgba(7,9,13,.9),0 0 2px rgba(7,9,13,.8)}
 .cg-g-verse figcaption{margin-top:.55rem;display:grid;gap:.2rem;font:500 .66rem/1.35 var(--mono);letter-spacing:.08em;color:rgba(242,236,225,.78);text-shadow:0 1px 8px rgba(7,9,13,.9)}
 .cg-g-verse figcaption span{color:var(--gold);text-transform:uppercase}
@@ -146,7 +146,7 @@
 .cg-lesson .cg-g-l-verse b{display:block;font:500 max(1.9vh,15px)/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 .35rem}
 .cg-lesson .cg-g-l-verse b::after{content:none}
 .cg-lesson .cg-g-l-verse span{font-style:italic;display:block}
-@media (max-width:760px){.cg-g-verse{left:var(--side);right:var(--side);max-width:none;bottom:auto;top:calc(var(--top) + 3rem)}.cg-g-verse .cg-g-verse-why{display:none}}
+@media (max-width:760px){.cg-g-verse{left:var(--side);right:var(--side);max-width:none;bottom:auto;top:calc(var(--strip-b) + .9rem)}.cg-g-verse .cg-g-verse-why{display:none}}
 
 /* 2.3 — the lesson on the ground: a museum panel at the left, under the battle's hours; readable from a projector */
 .cg-gls{position:absolute;right:var(--side);top:clamp(5rem,10vh,7.5rem);z-index:5;width:min(28rem,34vw);max-height:calc(100% - clamp(5rem,10vh,7.5rem) - var(--bottom));overflow-y:auto;overscroll-behavior:contain;
@@ -194,22 +194,19 @@
 .cg-gls-rm{justify-self:start;font-size:.7rem!important;padding:.2rem .4rem!important}
 .cg-lesson .cg-gls{display:none}
 @media (max-width:760px),(max-aspect-ratio:4/5){
-  .cg-gls{left:0;right:0;width:auto;top:calc(var(--top) + 2.6rem);bottom:auto;max-height:30vh;border-left:0;border-right:0}
   .cg-gls-teams{grid-template-columns:1fr}
 }
-.cg-chip.cg-chip-gl{top:auto;bottom:var(--bottom)}
-/* with a lesson on the ground the stanza moves left, beside the hours, out of the lesson's way */
-.cg-g-has-lesson .cg-g-verse{right:auto;left:calc(var(--side) + min(25rem,33vw) + 1.5rem)}
-/* «Только поле»: the land and the picture alone */
-.cg-g-clean{position:absolute;left:var(--side);top:calc(var(--top) - .35rem);z-index:7;appearance:none;margin:0;cursor:pointer;
-  font:500 .68rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--parchment);
-  background:rgba(9,12,18,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--hair);padding:.62rem .8rem .58rem}
-.cg-g-clean:hover,.cg-g-clean[aria-pressed="true"]{color:var(--gold);border-color:rgba(212,175,55,.6)}
-.cg-g-clean:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+/* «Только поле»: the land and the picture alone — the switch itself stays in the strip to bring the rest back (or Esc) */
 .cg-lesson .cg-g-clean{display:none}
-.cg-clean .cg-top,.cg-clean .cg-fb,.cg-clean .cg-g-card,.cg-clean .cg-gls,.cg-clean .cg-chip,.cg-clean .cg-g-verse,.cg-clean .cg-g-marks,
-.cg-clean .cg-g-pick,.cg-clean .cg-g-caption,.cg-clean .cg-room,.cg-clean .cg-g-lesson,.cg-clean .cg-lesson-exit{display:none!important}
-.cg-clean .cg-g-credit{opacity:.45}
-@media (max-width:760px),(max-aspect-ratio:4/5){
-  .cg-chip.cg-chip-gl{top:calc(var(--top) + 2.8rem);bottom:auto}
-}
+.cg-clean .cg-path,.cg-clean .cg-dtabs,.cg-clean .cg-tools>:not(.cg-g-clean),.cg-clean .cg-ts,.cg-clean .cg-sheet,.cg-clean .cg-chip,.cg-clean .cg-g-verse,.cg-clean .cg-g-marks,
+.cg-clean .cg-g-caption,.cg-clean .cg-g-lesson,.cg-clean .cg-lesson-exit{display:none!important}
+.cg-clean .cg-g-credit{opacity:.45;bottom:calc(var(--bottom) * .4)}
+
+/* the man of a headquarters: how he stands, what he wears, who is beside him — each line with its label and its source */
+.cg-person-card { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.cg-person-card h4 { margin: 0 0 6px; font: 600 15px/1.25 'Cormorant Garamond', serif; color: #f2ece1; }
+.cg-person-card p { margin: 0 0 6px; }
+.cg-person-card small { display: block; opacity: 0.62; font-size: 11px; line-height: 1.35; }
+.cg-person-card .cg-ev { font-style: normal; font: 500 10px/1 'JetBrains Mono', monospace; letter-spacing: 0.04em; text-transform: uppercase; padding: 1px 0 1px 6px; }
+.cg-person-card .cg-ev-documented { color: #d4af37; } .cg-person-card .cg-ev-mentioned { color: #7fa6c9; } .cg-person-card .cg-ev-reconstruction { color: #c9c2b4; opacity: 0.8; }
+.cg-g-suite { font-style: italic; }

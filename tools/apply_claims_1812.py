@@ -127,6 +127,9 @@ changed = 0
 for path in sorted(glob.glob(os.path.join(ERA, 'chapters', '*.json'))):
     ch = json.load(open(path, encoding='utf-8'))
     for i, beat in enumerate(ch['narrativeBeats'], 1):
+        # a scene the v39 check never read (the frame of v54: prologue, epilogue, a scene inserted by tools/gen_frame_1812.py) keeps
+        # the provenance its own generator gave it
+        if '%s-%d' % (ch['id'], i) not in by and beat.get('provenance') and not any(p['sourceId'] in LIBRARY for p in beat['provenance']): continue
         new = provenance('%s-%d' % (ch['id'], i), beat.get('provenance', []))
         if not any(p['sourceId'] in LIBRARY for p in new): sys.exit('%s-%d: no authority confirmed this scene' % (ch['id'], i))
         if new != beat.get('provenance'): beat['provenance'] = new; changed += 1

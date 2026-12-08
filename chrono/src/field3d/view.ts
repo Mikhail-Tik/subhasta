@@ -18,13 +18,13 @@ import { battleClock, unitsAt, type UnitAt } from '../core/battle';
 import type { EraIndex } from '../core/era';
 import { D2R } from '../core/math';
 import { PALETTE } from '../globe/tokens';
-import { foldable } from '../ui/fold';
 import type { ArchiveSheet, AtmosphereSpan, BattleUnit, Evidence, FieldFeature, Lesson, LessonPerspective, LiteraryLine, TacticalBattle } from '../types/chronoglobe';
 import { GroundLesson, type Seen } from './lesson';
+import { GroundTactics } from './tactics';
 import { sight } from './sight';
 import { AIR_GLSL, airOf, dayOfYear, localSun, MATERIAL, skyDome } from './common';
 import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from './crowd';
-import { Army } from './army';
+import { ARMY_NOTES, Army } from './army';
 import { Director } from './director';
 import { Cover } from './cover';
 import { Ground, groundBytes, type GroundManifest, ShadowMap, type Stream, TERRAIN_FS, TERRAIN_VS } from './ground';
@@ -34,6 +34,7 @@ import { Smoke } from './smoke';
 import { Fire } from './fire';
 import { Grass, Trees } from './trees';
 import { readPlan, type PlanLayer } from './plan1812';
+import { evidenceRu, Persons } from './persons';
 import { buildRoads, buildWorks, roadMaterial, type Village, worksMaterial, type Work } from './works';
 import './view.css';
 
@@ -51,8 +52,8 @@ export interface FieldViewOptions {
   onMinute?: (m: number) => void;
   /** where the narrator's recordings are (tools/narrate.py writes them), when the page has them */
   audio?: string;
-  /** the room the panels take: the view centres itself in the rest */
-  inset(): { left: number; bottom: number };
+  /** the room the sheet and the strips take: the view centres itself in the rest (the picture still fills the screen) */
+  inset(): { left: number; bottom: number; right?: number };
   /** the lesson (H): the page puts every panel away; without an argument it toggles */
   lesson?(on?: boolean): void;
   /** to the next or the previous phase the sources name (a presenter's remote: PageDown, PageUp) */
@@ -61,6 +62,19 @@ export interface FieldViewOptions {
   perspective?: string;
   /** the eyes changed: the page writes the permanent link to this moment */
   onPerspective?(id: string): void;
+  /* the main window (ui/dock.ts): the view's controls live in the page's strips, its panels in the page's one sheet */
+  /** the time strip's place for the clock's speed and the way down and up */
+  strip?: HTMLElement;
+  /** where the live clock's seconds are written */
+  seconds?: HTMLElement;
+  /** the top strip's switches: «Только поле» goes there */
+  tools?: HTMLElement;
+  /** the clock runs or holds (▶ on the strip shows which) */
+  playing?(on: boolean): void;
+  /** a picked record opens (true) or its sheet is put away (false) */
+  sheet?(open: boolean): void;
+  /** «Только поле» turned on or off: the page puts its sheet away */
+  onClean?(on: boolean): void;
   /** the film paused: the synchrony of the minute's day («В это же время») */
   sameTime?(m: number): void;
 }
@@ -85,6 +99,8 @@ export class FieldView {
   private readonly marks = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   private readonly card = document.createElement('section');
   private readonly pickCard = document.createElement('aside');
+  /** on the paused field, a figure touched: its unit, dress, weapon (field3d/army.ts, inspect) */
+  private readonly inspectBox = document.createElement('aside');
   private readonly readout = document.createElement('p');
   private readonly scene = new THREE.Scene();
   private readonly camera = new THREE.PerspectiveCamera(45, 1, 0.3, 70000);
@@ -99,6 +115,8 @@ export class FieldView {
   private army: Army | null = null;
   private smoke: Smoke | null = null;
   private fire: Fire | null = null;
+  /** the commanders themselves where the records put their headquarters, and those beside them (field3d/persons.ts) */
+  private persons: Persons | null = null;
   /** the battle's time in seconds: everything on the ground is a function of it; it runs at `rate` × real time when live */
   private sec = 0;
   private rate = 1;
@@ -123,16 +141,27 @@ export class FieldView {
   /** the film of the battle (field3d/director.ts): while it directs, its camera stands over the rig and its pace over the clock */
   private film: Director | null = null;
   private villages: Village[] = [];
-  private cardFold: { set(folded: boolean): void } | null = null;
+  /** «Тактика сверху» (field3d/tactics.ts): while it is on, the camera stands straight over the field, north up */
+  private tactics: GroundTactics | null = null;
+  private rigBefore: typeof this.rig | null = null;
   private readonly cleanButton = document.createElement('button');
   private clean = false;
   private setClean(on: boolean): void {
     this.clean = on;
     this.o.host.classList.toggle('cg-clean', on);
-    this.cleanButton.textContent = on ? 'Показать панели' : 'Только поле';
+    this.cleanButton.textContent = on ? 'Показать всё' : 'Только поле';
     this.cleanButton.setAttribute('aria-pressed', String(on));
-    this.cleanButton.title = on ? 'Вернуть панели и подписи (Esc)' : 'Убрать все панели и подписи: только земля и картина (Esc — вернуть)';
+    this.cleanButton.title = on ? 'Вернуть вкладки, время и подписи (Esc)' : 'Убрать вкладки, время и подписи: только земля и картина (Esc — вернуть)';
+    this.o.onClean?.(on);
   }
+  /* the controls the view puts in the page's time strip: the clock's speed, and the way down to a man's height and back up */
+  private readonly live = document.createElement('div');
+  private readonly standButton = document.createElement('button');
+  private standMode = '';
+  /* the room the sheet takes, eased: the picture's centre glides aside rather than jumps */
+  private readonly insetNow = { x: 0, y: 0 };
+  /* a double tap: two taps within a third of a second, close together */
+  private lastTap = { t: -1e9, x: 0, y: 0 };
   private readonly pos = new THREE.Vector3(0, 4000, 6000);
   private readonly look = new THREE.Vector3();
   private readonly keys = new Set<string>();
@@ -166,23 +195,39 @@ export class FieldView {
     this.layer.append(this.marks);
     this.buildCard();
     this.pickCard.className = 'cg-g-pick'; this.pickCard.hidden = true;
+    this.inspectBox.className = 'cg-g-inspect'; this.inspectBox.hidden = true; this.layer.append(this.inspectBox);
+    /* the relief's notice, as its licence asks. On a phone one line; a touch opens the whole text (notice and disclaimer) */
     const credit = document.createElement('p');
     credit.className = 'cg-g-credit';
-    credit.textContent = `Рельеф: ${o.ground.source.notice}`;
+    const shortNote = document.createElement('span'), fullNote = document.createElement('span'), more = document.createElement('span');
+    shortNote.className = 'cg-g-credit-short'; fullNote.className = 'cg-g-credit-full'; more.className = 'cg-g-credit-more';
+    shortNote.textContent = `Рельеф: Copernicus WorldDEM-30 © DLR e.V., © Airbus Defence and Space GmbH`;
+    fullNote.textContent = `Рельеф: ${o.ground.source.notice}.`;
+    more.textContent = ` ${o.ground.source.disclaimer}.`;
+    fullNote.append(more);
+    credit.append(shortNote, fullNote);
+    credit.tabIndex = 0; credit.setAttribute('role', 'button'); credit.setAttribute('aria-expanded', 'false');
+    credit.title = 'Полный текст условий лицензии рельефа';
+    const openCredit = (): void => { const on = credit.classList.toggle('cg-g-credit-open'); credit.setAttribute('aria-expanded', String(on)); };
+    credit.addEventListener('click', openCredit);
+    credit.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openCredit(); } });
     const loading = document.createElement('p');
     loading.className = 'cg-g-loading'; loading.textContent = 'Поднимается рельеф поля…';
     this.lessonBox.className = 'cg-g-lesson';
     this.lessonBox.setAttribute('aria-live', 'polite');
     this.verse.className = 'cg-g-verse'; this.verse.hidden = true;
-    /* «Только поле»: every panel, name and caption away — the land and the picture alone; the same button (or Esc) brings them back */
-    this.cleanButton.type = 'button'; this.cleanButton.className = 'cg-g-clean';
+    /* «Только поле»: every tab, strip, name and caption away — the land and the picture alone; the same button (or Esc) brings
+       them back. It stands among the top strip's switches (in the layer when the page gives no strip). */
+    this.cleanButton.type = 'button'; this.cleanButton.className = 'cg-g-clean cg-tool';
     this.cleanButton.addEventListener('click', () => this.setClean(!this.clean));
     this.setClean(false);
-    this.layer.append(this.cleanButton);
-    this.layer.append(this.card, this.pickCard, credit, loading, this.lessonBox, this.verse);
+    (o.tools ?? this.layer).append(this.cleanButton);
+    /* the card («Вид и слои») and a picked record are the page's sheets (ui/dock.ts): the page frames them; here they wait */
+    this.layer.append(credit, loading, this.lessonBox, this.verse);
     if (this.narrator) this.layer.append(this.narrator.caption);
     o.host.append(this.layer);
-    this.cardFold = foldable(this.card, { key: 'card', label: 'Вид и слои', host: this.layer, edge: 'right' });
+    this.buildLive();
+    (o.strip ?? this.card).append(this.live);
     this.scene.add(this.sky.mesh);
     this.listen();
   }
@@ -221,6 +266,7 @@ export class FieldView {
     });
     /* the armies of the records, and the smoke of their fire */
     this.army = new Army(this.o.battle, g, crowd, this.o.ix, 1, works);
+    for (const t of this.army.ledgerNotes()) { const p = document.createElement('p'); p.textContent = t; this.card.querySelector('.cg-g-how')?.append(p); }
     this.smoke = new Smoke(crowd.uniforms, 14000);
     this.scene.add(this.smoke.mesh);
     this.owned.push(this.smoke);
@@ -250,7 +296,12 @@ export class FieldView {
       const p = document.createElement('p');
       p.textContent = `Доли на всей измеренной суше: лес ${pc(sh.wood)}, луга ${pc(sh.meadow)}, кусты ${pc(sh.shrub)}, дворы ${pc(sh.yard)}, остальное — пашня.`;
       how?.append(p);
-      if (plan && this.cover.planShares) {
+      if (plan?.meta.note) {
+        /* a ground whose plan file brings its own words (what was tied, how well, what is reconstruction) */
+        const q = document.createElement('p');
+        q.textContent = plan.meta.note;
+        how?.append(q);
+      } else if (plan && this.cover.planShares) {
         const m = plan.meta, ps = this.cover.planShares, q = document.createElement('p');
         q.textContent = `Документ: «${m.title}», ${m.author}, ${m.year} (${m.in}); скан экземпляра Библиотеки Конгресса — ${m.scan.read_url}. `
           + `Привязка к рельефу: ${m.tie.method}; ${m.tie.pairs} пар, ошибка ±${m.tie.rmsMetres} м (проверка по газетирной точке села Бородино — ${Math.round(m.tie.checkMetres)} м). `
@@ -299,6 +350,9 @@ export class FieldView {
     this.trees = new Trees(g, cover, lightShared, 1100);
     this.grass = new Grass(lightShared, cover.tex, g.grid);
     this.scene.add(this.trees.mesh, this.grass.mesh);
+    this.persons = new Persons({ battle: this.o.battle, ix: this.o.ix, heightAt: (x, z) => g.heightAt(x, z), toLocal: (la, ln) => g.toLocal(la, ln), facing: (x, z, side) => this.facing(x, z, side), shared: lightShared });
+    this.scene.add(this.persons.group);
+    this.owned.push(this.persons);
     let q: Quality = 'auto';
     try { const v = localStorage.getItem('cg-ground-quality'); if (v === 'high' || v === 'mid' || v === 'low') q = v; } catch { /* no storage */ }
     this.setQuality(q);
@@ -313,9 +367,10 @@ export class FieldView {
         }
         return yaw;
       };
-      const villages: Village[] = (this.plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, houses: 14, church: v.church, yaw: roadsNear(v.x, v.z) }));
+      const villages: Village[] = (this.plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, houses: v.houses ?? 14, church: v.church, yaw: roadsNear(v.x, v.z) }));
       this.villages = villages;
-      const wg = buildWorks(g, works, villages), wm = worksMaterial(lightShared);
+      /* a fortress wall and its towers, where the plan's file lays them on this ground (Smolensk, the Kremlin) */
+      const wg = buildWorks(g, works, villages, this.plan?.masonry ?? null), wm = worksMaterial(lightShared);
       this.scene.add(new THREE.Mesh(wg, wm));
       this.owned.push(wg, wm);
       if (this.plan?.roads.length) {
@@ -390,8 +445,9 @@ export class FieldView {
     (cu.uMistGlow!.value as THREE.Color).copy(air.sunColour).multiplyScalar(0.6 * Math.min(1, up * 10));
     (cu.uSunAir!.value as THREE.Vector3).copy(this.sunNow);
     this.drawAir();
-    this.units = unitsAt(b, this.sec / 60).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
-    /* the roads the units came by (dashed) and where they are going (an arrow), laid on the ground */
+    /* the roads the units came by (dashed) and where they are going (an arrow), laid on the ground — as of the minute, so the
+       lines are the same whether the clock jumped to it or played into it */
+    this.units = unitsAt(b, Math.floor(this.sec / 60)).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
     const lines: Line[] = [];
     for (const x of this.units) {
       const col = new THREE.Color(this.colourOf(x.u.side));
@@ -417,6 +473,7 @@ export class FieldView {
 
   dispose(): void {
     this.film?.dispose();
+    this.tactics?.dispose();
     this.o.host.classList.remove('cg-clean');
     this.dead = true;
     cancelAnimationFrame(this.raf);
@@ -428,6 +485,8 @@ export class FieldView {
     for (const d of this.owned) d.dispose();
     this.sky.dispose();
     this.layer.remove();
+    /* the controls lent to the page's strips go with the view; its sheets the page takes away itself */
+    this.live.remove(); this.cleanButton.remove();
   }
 
   /* ───────── the frame ───────── */
@@ -449,8 +508,15 @@ export class FieldView {
     r.info.autoReset = false; r.info.reset();
     const size = r.getSize(this.size);
     const w = Math.max(1, size.x), h = Math.max(1, size.y), inset = this.o.inset();
+    /* the sheet and the strips cover part of the picture: its centre glides into the rest */
+    if (this.clean) { this.insetNow.x = 0; this.insetNow.y = 0; }   /* «Только поле»: nothing covers it, and nothing glides */
+    else {
+      const ease = 1 - Math.exp(-dt / 0.22);
+      this.insetNow.x += (((inset.right ?? 0) - inset.left) / 2 - this.insetNow.x) * ease;
+      this.insetNow.y += (inset.bottom / 2 - this.insetNow.y) * ease;
+    }
     this.camera.aspect = w / h;
-    this.camera.setViewOffset(w, h, -inset.left / 2, inset.bottom / 2, w, h);
+    this.camera.setViewOffset(w, h, this.insetNow.x, this.insetNow.y, w, h);
     this.steer(dt);
     const above = this.camera.position.y - g.heightAt(this.camera.position.x, this.camera.position.z);
     this.camera.near = Math.min(150, Math.max(0.25, above * 0.2));
@@ -482,6 +548,7 @@ export class FieldView {
     this.post.render(r, this.scene, this.camera, this.sec);
     this.narrator?.update(this.sec / 60, this.rate);
     this.draw(w, h, above);
+    this.tactics?.draw(this.camera, w, h, this.sec / 60);
   };
 
   /* ───────── the camera ───────── */
@@ -498,6 +565,7 @@ export class FieldView {
         return;
       }
     }
+    if (this.tactics) Object.assign(rig, { mode: 'orbit', pitch: 89.6, bearing: 0 });
     if (rig.mode === 'walk') {
       for (const k of this.keys) {
         const run = this.keys.has('shift') ? 5 : 1.6, b = rig.wb * D2R;
@@ -602,9 +670,7 @@ export class FieldView {
       },
       texture: (path: string) => this.o.textures + path,
       link: (id: string) => this.o.onPerspective?.(id),
-    }, this.layer, this.o.perspective);
-    /* the lesson takes the right side: the view's own card waits in its tab, a click away */
-    this.cardFold?.set(true);
+    }, this.o.sheet ? null : this.layer, this.o.perspective);
     this.layer.classList.add('cg-g-has-lesson');
     this.groundLesson.choose(this.groundLesson.perspective);
     this.steer(10);
@@ -856,6 +922,12 @@ export class FieldView {
       const chief = /Кутузов|Наполеон/.test(who);
       if (on || ((!lesson || chief) && free({ x: s[0] + 18, y: s[1] - 52, w: who.length * 8 + 8, h: 17 }))) labels.push(`<text class="cg-g-who" data-k="hq:${esc(who)}" x="${(s[0] + 19).toFixed(1)}" y="${(s[1] - 39).toFixed(1)}">${esc(who)}</text>`);
     }
+    /* those the sources name beside a commander: their names from near by (field3d/persons.ts) */
+    if (!lesson && this.persons) for (const a of this.persons.at(this.sec / 60)) {
+      if (a.chief || Math.hypot(a.x - cam.position.x, a.z - cam.position.z) > 120) continue;
+      const s = project(a.x, a.y + a.tall + 0.25, a.z);
+      if (s && free({ x: s[0] - a.name.length * 3.4, y: s[1] - 14, w: a.name.length * 6.8, h: 15 })) labels.push(`<text class="cg-g-uname cg-g-suite" text-anchor="middle" data-k="hq:${esc(a.who)}" x="${s[0].toFixed(1)}" y="${(s[1] - 3).toFixed(1)}">${esc(a.name)}</text>`);
+    }
     if (lesson) for (const a of attackers.sort((p, q) => p.d - q.d)) { if (labels.length >= 5) break; if (free(a.box)) labels.push(a.svg); }
     this.marks.innerHTML = out.join('') + labels.join('');
     if (lesson) this.drawLesson();
@@ -864,12 +936,12 @@ export class FieldView {
     /* the readout: where the eye looks, how high the ground is there */
     const ll = g.toLatLng(this.look.x, this.look.z);
     const alt = g.altitude(this.look.x, this.look.z);
-    const clock = this.card.querySelector('.cg-g-clock');
-    if (clock) {
-      const t = ((Math.floor(this.sec) % 86400) + 86400) % 86400, hh = Math.floor(t / 3600), mm = Math.floor((t % 3600) / 60), ss = t % 60;
-      const txt = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
-      if (clock.textContent !== txt) clock.textContent = txt;
+    /* the live clock's seconds, beside the hour on the page's strip */
+    if (this.o.seconds) {
+      const txt = `:${String(((Math.floor(this.sec) % 60) + 60) % 60).padStart(2, '0')}`;
+      if (this.o.seconds.textContent !== txt) this.o.seconds.textContent = txt;
     }
+    this.labelStand();
     this.readout.textContent = `${ll.lat.toFixed(4)}° с. ш. · ${ll.lng.toFixed(4)}° в. д. · земля ${alt.toFixed(0)} м над морем · глаз ${Math.max(0, above).toFixed(0)} м над землёй`;
     this.drawPick();
   }
@@ -940,16 +1012,16 @@ export class FieldView {
 
   private drawPick(): void {
     const p = this.picked, el = this.pickCard;
-    if (!p) { el.hidden = true; return; }
+    if (!p) { if (!el.hidden) { el.hidden = true; el.dataset.key = ''; this.o.sheet?.(false); } return; }
     const prov = p.kind === 'place' ? p.f.provenance : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.provenance : p.prov;
     const src = prov ? this.o.ix.provenance(prov) : null;
-    const key = p.kind === 'place' ? `p${p.f.id}` : p.kind === 'unit' ? `u${p.x.u.id}${p.x.record}` : `h${p.who}`;
+    const key = p.kind === 'place' ? `p${p.f.id}` : p.kind === 'unit' ? `u${p.x.u.id}${p.x.record}` : `h${p.who}${this.persons?.at(this.sec / 60).filter((a) => a.who === p.who).map((a) => a.from).join('.') ?? ''}`;
     if (el.dataset.key === key && !el.hidden) return;
     el.dataset.key = key;
     const title = p.kind === 'place' ? p.f.name : p.kind === 'unit' ? p.x.u.name : p.who;
     const placed = p.kind === 'place' ? p.f.placed : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.placed ?? '' : `${p.place}. ${p.placed}`;
     const km = p.kind === 'place' ? roughKm(p.f.placed) : p.kind === 'unit' ? roughKm(placed) : roughKm(p.placed);
-    el.innerHTML = `<button type="button" class="cg-g-x" aria-label="Закрыть">×</button><p class="cg-g-kick">${p.kind === 'unit' ? 'Часть по записи' : p.kind === 'hq' ? 'Ставка по записи' : 'Место по записи'}</p><h3></h3><p class="cg-g-placed"></p>${km ? `<p class="cg-g-km">Место приблизительно: круг на земле — ${km.toLocaleString('ru-RU')} км.</p>` : ''}<p class="cg-g-src"></p>`;
+    el.innerHTML = `<p class="cg-g-kick">${p.kind === 'unit' ? 'Часть по записи' : p.kind === 'hq' ? 'Ставка по записи' : 'Место по записи'}</p><h3></h3><p class="cg-g-placed"></p>${km ? `<p class="cg-g-km">Место приблизительно: круг на земле — ${km.toLocaleString('ru-RU')} км.</p>` : ''}<p class="cg-g-src"></p>`;
     (el.querySelector('h3') as HTMLElement).textContent = title;
     (el.querySelector('.cg-g-placed') as HTMLElement).textContent = placed;
     (el.querySelector('.cg-g-src') as HTMLElement).textContent = src ? `${src.author_or_institution ? `${src.author_or_institution}. ` : ''}${src.title}. ${src.citation_detail} · ${src.certainty}` : '';
@@ -973,8 +1045,27 @@ export class FieldView {
       dress.textContent = au.plate ? `Форма — образец: «${au.plate.name}» (${au.plate.army}), не форма именно этой части.` : 'Форма не раскрашена: образца в альбоме пакета нет.';
       el.querySelector('.cg-g-src')!.before(men, dress);
     }
-    el.querySelector('.cg-g-x')!.addEventListener('click', () => { this.picked = null; this.ring(); this.drawPick(); });
+    el.setAttribute('aria-label', title);
+    const sum = p.kind === 'hq' ? this.persons?.summary(p.who, this.sec / 60) : null;
+    if (sum) {
+      /* the man himself: how he stands at this hour, what he wears part by part, who is beside him — each with its label and source */
+      const box = document.createElement('section');
+      box.className = 'cg-person-card';
+      const h = document.createElement('h4'); h.textContent = sum.rank ? `${sum.title} — ${sum.rank}` : sum.title;
+      box.append(h);
+      for (const l of sum.lines) {
+        const row = document.createElement('p'); row.className = 'cg-g-men';
+        const b = document.createElement('b'); b.textContent = `${l.head}. `;
+        row.append(b, l.text);
+        if (l.evidence) { const e = document.createElement('i'); e.className = `cg-ev cg-ev-${l.evidence}`; e.textContent = ` ${evidenceRu(l.evidence)}`; row.append(e); }
+        if (l.source) { const c = document.createElement('small'); c.textContent = ` ${l.source}`; row.append(c); }
+        box.append(row);
+      }
+      el.querySelector('.cg-g-src')!.after(box);
+    }
     el.hidden = false;
+    /* the record is the page's one sheet while it is open: × or Esc there puts it away and unpicks it */
+    this.o.sheet?.(true);
   }
 
   /** The air of this hour in the card: what is in the air, how sure we are of it, and where it is read — the owner's evidence
@@ -1027,7 +1118,6 @@ export class FieldView {
     const o = this.o, c = this.card;
     c.className = 'cg-g-card';
     c.innerHTML = `<p class="cg-g-kick">Земля 1:1 · рельеф по радарной съёмке</p><h3></h3>
-      <div class="cg-g-live" role="group" aria-label="Время боя"><span class="cg-g-clock"></span><button type="button" data-r="0" aria-pressed="false">пауза</button><button type="button" data-r="0.25" aria-pressed="false" title="Замедленно: полёт ядра и рикошеты">×¼</button><button type="button" data-r="1" aria-pressed="true">×1</button><button type="button" data-r="10" aria-pressed="false">×10</button><button type="button" data-r="60" aria-pressed="false">×60</button><button type="button" data-a="film" class="cg-g-film" aria-pressed="false" title="Фильм боя: планы по фазам пакета — общий план места, с высоты глаз у части, за колонной или конницей, со ставки; время идёт с ускорением, в кульминации медленнее">фильм</button><button type="button" data-a="cine" aria-pressed="false" title="Урок: только поле, время и одна строка — читается с задней парты (клавиша H)">урок</button></div>
       <details class="cg-g-menu" open><summary>Куда смотреть</summary><div class="cg-g-views" role="group" aria-label="Виды"></div></details>
       <details class="cg-g-menu"><summary>Слои</summary>
         <div class="cg-g-toggles">
@@ -1046,13 +1136,7 @@ export class FieldView {
       <div class="cg-g-air" aria-live="polite"></div>
       <details class="cg-g-how"><summary>Что здесь точно, а что — нет</summary></details>`;
     (c.querySelector('h3') as HTMLElement).textContent = o.ground.name;
-    /* on a phone the card folds to its name and views, so the field keeps the screen */
-    const more = document.createElement('button');
-    more.type = 'button'; more.className = 'cg-g-more'; more.textContent = 'ещё';
-    const fold = (on: boolean): void => { c.classList.toggle('cg-g-folded', on); more.setAttribute('aria-expanded', String(!on)); };
-    more.addEventListener('click', () => fold(!c.classList.contains('cg-g-folded')));
-    c.append(more);
-    fold(matchMedia('(max-width:760px),(max-aspect-ratio:4/5)').matches);
+    c.setAttribute('aria-label', 'Вид и слои');
     const how = c.querySelector('.cg-g-how') as HTMLElement;
     const m = o.ground;
     const items = [
@@ -1061,8 +1145,8 @@ export class FieldView {
       'Укрепления: батарея Раевского — люнет по размерам французского плана 1812 г. в разборе А. А. Парамоновой и А. Л. Александровского (2023, с. 132): фасы по 72 м, фланки по 19 м, горжа закрыта двойным бревенчатым палисадом, 18 орудий; угол на исходящем — реконструкция. Флеши и Шевардинский редут — пока схема в справочной точке (±1 км).',
       'Покров 1812 года в рамке плана Неелова (1839) — леса, дороги и сёла с плана (привязка ±68 м); вне рамки и под ней — реконструкция. План Лабома (1814) — полевой набросок 5–6 сентября; к рельефу пока не привязан. Правила реконструкции: лес — где радарная съёмка видит полог сегодня (участки от гектара), но не у укреплений и не в деревнях; луга — на днищах долин, куда стекает утренний туман, и вдоль ручьёв; кусты — на крутых склонах оврагов; у деревень — дворы и огороды; остальное — пашня трёх полей полосами: рожь сжата (жнивьё), озимое поле вспахано и засеяно, овёс убирают (конец августа по старому стилю). Деревья в лесу — ель, берёза, сосна, осина, дуб в долях смешанного леса; трава и жнивьё у ног. Всё это — допущение, не съёмка 1812 года.',
       'Синие линии — водотоки, найденные по стоку воды с рельефа, а не ручьи с карты 1812 года. Заштриховано — Можайское водохранилище (1960); долина под ним неизвестна.',
-      'Знаки частей стоят там, куда их ставят записи плана, между записями — по прямой. Шаг между записями — уставной, а не средний (реконструкция): в атаку часть выходит так, чтобы прийти ко времени записи, идёт обыкновенным шагом и последние 120 м бежит (конница — 200 м галопом); любое другое движение — сразу, шагом.',
-      'Войска на земле: каждая часть записей — батальоны по две линии (конница — эскадроны, казаки — сотни врассыпную) и батареи впереди. Численность — по записи части в пакете на день сражения, с источником; где её нет, — условная схема по уровню (корпус — 16 батальонов по 500, дивизия — 8), и карточка части это говорит. Строй и огонь — реконструкция по уставу: в атаку — колоннами, в обороне первая линия развёрнута; первая линия стоящей части даёт залп каждые 24 с, пока противник ближе километра; батареи — выстрел каждые 40 с, орудие за орудием (0–3 с между соседями); у каждого залпа и выстрела свой дым. Ядро летит по дуге, касается земли и рикошетит: там, где оно бьёт, взлетают комья и пыль; ближе 350 м орудие бьёт картечью веером. Темп «один-два выстрела в минуту» и полезная дальность «около 1000 м» — по карточке Музея армии (Париж), с. 2; скорость ядра у дула (400 м/с), сопротивление воздуха и потеря скорости на рикошете — реконструкция: таблиц стрельбы эпохи в пакете пока нет. Конница в атаку идёт шагом, с 600 м — рысью, с 250 м — галопом, последние 60 м — карьером; порядок аллюров — по строю эпохи, скорости — реконструкция. Кнопка «×¼» замедляет время боя: полёт ядра виден целиком. Форма — образец того же рода войск той же стороны из альбома пакета; где образца нет, сукно не раскрашено (штриховка).',
+      ...ARMY_NOTES,
+      'Войска на земле: каждая часть записей — батальоны по две линии (конница — эскадроны, казаки — сотни врассыпную) и батареи впереди. Численность — по записи части в пакете на день сражения, с источником; где её нет, — условная схема по уровню (корпус — 16 батальонов по 500, дивизия — 8), и карточка части это говорит. У каждого залпа и выстрела свой дым; орудия батареи стреляют одно за другим (0–3 с между соседями). Ядро летит по дуге, касается земли и рикошетит: там, где оно бьёт, взлетают комья и пыль; ближе 350 м орудие бьёт картечью веером. Темп «один-два выстрела в минуту» и полезная дальность «около 1000 м» — по карточке Музея армии (Париж), с. 2; скорость ядра у дула (400 м/с), сопротивление воздуха и потеря скорости на рикошете — реконструкция: таблиц стрельбы эпохи в пакете пока нет. Кнопка «×¼» замедляет время боя: полёт ядра виден целиком. Форма — образец того же рода войск той же стороны из альбома пакета; где образца нет, сукно не раскрашено (штриховка); масть коней в источниках не названа — кони гнедые разных оттенков.',
       'Мерка — 500 человек в три шеренги, фронт ≈ 103 м: чтобы видеть размеры поля. Это не часть из источника; цвета сукна не раскрашены (штриховка).',
       'Солнце — расчёт на этот час по местному солнечному времени. Туман, мгла, дым и дождь — по записям пакета: у каждого метка достоверности и источники со страницей (блок «Воздух этого часа»). Как густо и как долго — чтение слов источника, не измерение; ветра записи не дают — штиль.',
       `${m.source.notice}. ${m.source.disclaimer}.`,
@@ -1076,14 +1160,11 @@ export class FieldView {
       if (t === 'cover' && u) u.uShowCover!.value = i.checked ? 1 : 0;
       if (t === 'bat') this.bat.on = i.checked;
     });
-    c.querySelector('[data-a="cine"]')!.addEventListener('click', () => { if (this.o.lesson) this.o.lesson(); else this.setLesson(!this.lessonOn); });
-    c.querySelector('[data-a="film"]')!.addEventListener('click', () => this.setFilm(!this.film));
     for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-q]')) btn.addEventListener('click', () => this.setQuality(btn.dataset.q as Quality));
     for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-v]')) btn.addEventListener('click', () => {
       this.narrator?.set(btn.dataset.v as Voice);
       for (const o2 of c.querySelectorAll('[data-v]')) o2.setAttribute('aria-pressed', String(o2 === btn));
     });
-    for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-r]')) btn.addEventListener('click', () => this.setRate(Number(btn.dataset.r)));
     for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-f]')) btn.addEventListener('click', () => {
       this.form(btn.dataset.f as Formation);
       for (const o2 of c.querySelectorAll('[data-f]')) o2.setAttribute('aria-pressed', String(o2 === btn));
@@ -1112,8 +1193,9 @@ export class FieldView {
     const tier = q === 'auto' ? (touch ? 'low' : 'high') : q;
     this.post.quality = q === 'auto' ? 'auto' : q;
     if (q === 'auto') this.post.scale = touch ? 0.7 : 1;
-    const t = { high: { near: 2500, mid: 8000, far: 160000, trees: 1100, grass: 1 }, mid: { near: 1200, mid: 4000, far: 80000, trees: 800, grass: 0.5 },
-      low: { near: 400, mid: 1500, far: 30000, trees: 500, grass: 0 } }[tier];
+    /* the figures in full (about 1300 triangles a man) and simplified (about 300): field3d/crowd.ts */
+    const t = { high: { near: 1600, mid: 6000, far: 160000, trees: 1100, grass: 1 }, mid: { near: 700, mid: 2500, far: 80000, trees: 800, grass: 0.5 },
+      low: { near: 200, mid: 900, far: 30000, trees: 500, grass: 0 } }[tier];
     if (this.crowd) Object.assign(this.crowd.budget, { near: t.near, mid: t.mid, far: t.far });
     this.trees?.setRadius(t.trees);
     if (this.terrainMat) this.terrainMat.uniforms.uTreeR!.value = t.trees;
@@ -1129,7 +1211,7 @@ export class FieldView {
       this.film.dispose(); this.film = null;
       this.camera.fov = 45;
       this.rigFrom(this.camera.position, this.look);
-      this.card.querySelector('[data-a="film"]')?.setAttribute('aria-pressed', 'false');
+      this.live.querySelector('[data-a="film"]')?.setAttribute('aria-pressed', 'false');
       return;
     }
     const g = this.ground, army = this.army, crowd = this.crowd;
@@ -1143,7 +1225,7 @@ export class FieldView {
       exit: () => this.setFilm(false),
       ...(this.o.sameTime ? { sameTime: this.o.sameTime } : {}),
     });
-    this.card.querySelector('[data-a="film"]')?.setAttribute('aria-pressed', 'true');
+    this.live.querySelector('[data-a="film"]')?.setAttribute('aria-pressed', 'true');
     if (from === 'start') this.film.seek(this.film.cut.start);
     this.setRate(1);
   }
@@ -1159,18 +1241,103 @@ export class FieldView {
     this.clamp();
   }
 
+  /** «Тактика сверху»: on — the film stops, the eye goes straight up over the field's middle and looks down (a drag moves the
+   *  sheet, the wheel comes nearer); off — the camera goes back where it was. */
+  setTactics(on: boolean): void {
+    const g = this.ground;
+    if (on === !!this.tactics || !g) return;
+    if (!on) {
+      this.tactics!.dispose(); this.tactics = null;
+      if (this.rigBefore) Object.assign(this.rig, this.rigBefore);
+      this.rigBefore = null;
+      return;
+    }
+    this.setFilm(false);
+    this.rigBefore = { ...this.rig };
+    const b = this.o.battle, c = g.toLocal(b.centre.lat, b.centre.lng);
+    Object.assign(this.rig, { mode: 'orbit', tx: c.x, tz: c.z, dist: GroundTactics.height(b), pitch: 89.6, bearing: 0 });
+    this.tactics = new GroundTactics(this.layer, b, this.o.ix, g, (side) => this.colourOf(side));
+  }
+
   /** The lesson: the page has put the panels away; the view keeps at most five names and writes the hour and the phase large. */
   setLesson(on: boolean): void {
     this.lessonOn = on;
     this.lessonKey = '';
     if (!this.o.lesson) this.o.host.classList.toggle('cg-lesson', on);
-    this.card.querySelector('[data-a="cine"]')?.setAttribute('aria-pressed', String(on));
   }
-  /** The speed of the battle's clock: 0 holds it. */
+  /** The speed of the battle's clock: 0 holds it. The speed chosen stays pressed while the clock holds; ▶ says whether it runs. */
   private setRate(r: number): void {
     this.rate = r;
+    if (r > 0) this.inspectBox.hidden = true;
     if (r > 0) this.lastRate = r;
-    for (const o2 of this.card.querySelectorAll('[data-r]')) o2.setAttribute('aria-pressed', String(Number((o2 as HTMLElement).dataset.r) === r));
+    for (const o2 of this.live.querySelectorAll('[data-r]')) o2.setAttribute('aria-pressed', String(Number((o2 as HTMLElement).dataset.r) === this.lastRate));
+    const one = this.live.querySelector('.cg-ts-rate');
+    if (one) { one.textContent = RATE_NAME[this.lastRate] ?? `×${this.lastRate}`; one.setAttribute('aria-label', `Скорость часов боя: ${RATE_HINT[this.lastRate] ?? ''}. Нажмите, чтобы сменить`); }
+    this.o.playing?.(r > 0);
+  }
+  /** ▶ on the page's strip, or the space bar: the clock holds, or runs on at the speed last chosen. */
+  toggleLive(): void { this.setRate(this.rate > 0 ? 0 : this.lastRate); }
+  /** The record's sheet was put away by the page (× or Esc): nothing is picked. */
+  unpick(): void { this.picked = null; this.ring(); this.drawPick(); }
+  /** The view's sheets, for the page to frame (ui/dock.ts): the card «Вид и слои», a picked record, the lesson on the ground. */
+  get panels(): { card: HTMLElement; pick: HTMLElement; lesson: HTMLElement | null } {
+    return { card: this.card, pick: this.pickCard, lesson: this.groundLesson?.element ?? null };
+  }
+
+  /** The strip's own controls: the clock's speed (one button that steps through them on a phone) and the way down and up. */
+  private buildLive(): void {
+    const L = this.live;
+    L.className = 'cg-ts-ground';
+    const rates = document.createElement('span');
+    rates.className = 'cg-ts-rates'; rates.setAttribute('role', 'group'); rates.setAttribute('aria-label', 'Скорость часов боя');
+    for (const r of RATES) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.r = String(r); b.textContent = RATE_NAME[r]!; b.title = RATE_HINT[r]!;
+      b.addEventListener('click', () => this.setRate(r));
+      rates.append(b);
+    }
+    const one = document.createElement('button');
+    one.type = 'button'; one.className = 'cg-ts-rate';
+    one.addEventListener('click', () => { const i = RATES.indexOf(this.lastRate); this.setRate(RATES[(i + 1) % RATES.length]!); });
+    this.standButton.type = 'button'; this.standButton.className = 'cg-ts-stand';
+    this.standButton.addEventListener('click', () => this.stand());
+    /* «Фильм»: the battle told in shots (field3d/director.ts) */
+    const film = document.createElement('button');
+    film.type = 'button'; film.className = 'cg-g-film cg-ts-film'; film.dataset.a = 'film'; film.textContent = 'Фильм'; film.setAttribute('aria-pressed', 'false');
+    film.title = 'Фильм боя: камера ведёт по фазам сражения';
+    film.addEventListener('click', () => this.setFilm(!this.film));
+    L.append(rates, one, film, this.standButton);
+    this.setRate(this.rate);
+  }
+  /** The button says what it will do: down to a man's height, or back up. */
+  private labelStand(): void {
+    const m = this.rig.mode;
+    if (m === this.standMode) return;
+    this.standMode = m;
+    const walk = m === 'walk', b = this.standButton;
+    b.replaceChildren();
+    const long = document.createElement('span'), short = document.createElement('span');
+    long.className = 'cg-long'; short.className = 'cg-short';
+    long.textContent = walk ? 'Подняться' : 'Встать на землю';
+    short.textContent = walk ? 'Вверх' : 'Встать';
+    b.append(long, short);
+    b.title = walk ? 'Подняться над полем (или колесо назад, щипок)' : 'Встать на землю на высоте глаз там, куда смотрит камера (или двойное касание по земле)';
+    b.classList.toggle('cg-ts-stand-up', walk);
+  }
+  /** Down to a man's height where the camera looks, keeping the direction of the look; or up over the same spot. */
+  private stand(): void {
+    const rig = this.rig;
+    if (rig.mode === 'walk') {
+      const b = rig.wb * D2R;
+      Object.assign(rig, { mode: 'orbit', tx: rig.wx + Math.sin(b) * 120, tz: rig.wz - Math.cos(b) * 120, dist: 520, pitch: 28, bearing: rig.wb });
+      this.clamp();
+    } else this.walkTo(rig.tx, rig.tz, rig.bearing, 1.7);
+  }
+  /** A double tap on the ground: stand there, at the eye's height, looking on the way the camera looked. */
+  private standAt(p: THREE.Vector3): void {
+    const c = this.camera.position;
+    const bearing = (Math.atan2(p.x - c.x, -(p.z - c.z)) / D2R + 360) % 360;
+    this.walkTo(p.x, p.z, bearing, this.rig.mode === 'walk' ? this.rig.eye : 1.7);
   }
   private fillViews(): void {
     const box = this.card.querySelector('.cg-g-views') as HTMLElement;
@@ -1218,21 +1385,27 @@ export class FieldView {
     /* in the capture phase: the ground's keys are taken before the film's (they check defaultPrevented) */
     addEventListener('keydown', this.onKeyDown, true); addEventListener('keyup', this.onKeyUp); addEventListener('blur', this.onBlur);
     L.addEventListener('pointerdown', (e) => {
-      if ((e.target as Element).closest('.cg-g-card,.cg-g-pick,.cg-g-credit')) return;
+      if ((e.target as Element).closest('.cg-g-card,.cg-g-pick,.cg-g-credit,.cg-g-inspect,.cg-person-card')) return;
       const k = (e.target as Element).closest('[data-k]')?.getAttribute('data-k');
       if (k) { this.select(k); return; }
       L.setPointerCapture(e.pointerId);
       this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      this.drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey, moved: 0 };
+      this.drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey || !!this.tactics, moved: 0 };
     });
     L.addEventListener('pointermove', (e) => {
       const d = this.drag;
       if (!d || !this.pointers.has(e.pointerId)) return;
       const was = this.pointers.get(e.pointerId)!;
       if (this.pointers.size === 2) {
+        /* two fingers: apart or together = nearer or farther; moved together over the field = the field slides (from above) */
         const other = [...this.pointers.entries()].find(([id]) => id !== e.pointerId)![1];
         const before = Math.hypot(was.x - other.x, was.y - other.y), after = Math.hypot(e.clientX - other.x, e.clientY - other.y);
         this.zoom(before / Math.max(1, after));
+        if (this.rig.mode === 'orbit') {
+          const rig = this.rig, b = rig.bearing * D2R, s = rig.dist / 650, mx = (e.clientX - was.x) / 2, my = (e.clientY - was.y) / 2;
+          rig.tx += (-Math.cos(b) * mx - Math.sin(b) * my) * s; rig.tz += (-Math.sin(b) * mx + Math.cos(b) * my) * s;
+          this.clamp();
+        }
         this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
         d.moved += 10;
         return;
@@ -1251,26 +1424,38 @@ export class FieldView {
     const end = (e: PointerEvent): void => {
       const d = this.drag;
       this.pointers.delete(e.pointerId);
-      if (this.pointers.size) return;
+      if (this.pointers.size) {
+        /* one finger of two lifted: the other goes on from where it is, not from where the second came down */
+        const [rest] = [...this.pointers.values()];
+        if (d && rest) { d.x = rest.x; d.y = rest.y; d.moved += 10; }
+        return;
+      }
       this.drag = null;
-      if (d && d.moved < 6 && this.bat.placing) {
+      if (!d || d.moved >= 6 || e.type === 'pointercancel') return;
+      if (this.bat.placing) {
         const hit = this.hit(e);
         if (hit) { this.bat.x = hit.x; this.bat.z = hit.z; this.bat.yaw = this.facing(hit.x, hit.z); if (this.bat.march >= 0) this.bat.march = this.drill; }
         this.bat.placing = false; this.layer.classList.remove('cg-g-placing');
+        return;
       }
+      /* the clock held: a touch looks at the figure under it (field3d/army.ts) */
+      if (this.rate === 0) this.inspect(e);
+      /* a double tap (or a double click) on the ground: stand there at the eye's height */
+      if (d.pan) return;
+      const t = this.lastTap;
+      if (e.timeStamp - t.t < 320 && Math.hypot(e.clientX - t.x, e.clientY - t.y) < 30) {
+        this.lastTap = { t: -1e9, x: 0, y: 0 };
+        const hit = this.hit(e);
+        if (hit) this.standAt(hit);
+      } else this.lastTap = { t: e.timeStamp, x: e.clientX, y: e.clientY };
     };
     L.addEventListener('pointerup', end); L.addEventListener('pointercancel', end);
     L.addEventListener('contextmenu', (e) => e.preventDefault());
-    L.addEventListener('dblclick', (e) => {
-      const hit = this.hit(e);
-      if (!hit) return;
-      const rig = this.rig;
-      if (rig.mode === 'walk') { rig.wx = hit.x; rig.wz = hit.z; return; }
-      rig.tx = hit.x; rig.tz = hit.z; rig.dist = Math.max(60, rig.dist * 0.55);
-    });
+    /* Safari's own pinch would zoom the page: the field takes the fingers */
+    L.addEventListener('gesturestart', (e) => e.preventDefault());
     L.addEventListener('wheel', (e) => {
       e.stopPropagation();                       /* the film's scroll does not see a wheel over the ground */
-      if ((e.target as Element).closest('.cg-g-card,.cg-g-pick')) return;
+      if ((e.target as Element).closest('.cg-g-card,.cg-g-pick,.cg-g-inspect,.cg-person-card')) return;
       e.preventDefault();
       if (this.rig.mode === 'walk') {
         if (e.deltaY > 0 && this.rig.wt > -50) { this.leaveWalk(); return; }
@@ -1283,7 +1468,12 @@ export class FieldView {
   }
   private zoom(f: number): void {
     const rig = this.rig;
-    if (rig.mode === 'walk') { if (f > 1.02) this.leaveWalk(); return; }
+    if (rig.mode === 'walk') {
+      if (f > 1.02) { this.leaveWalk(); return; }
+      /* fingers apart at a man's height: a few steps on, the way he looks */
+      if (f < 1) { const b = rig.wb * D2R, go = Math.min(8, (1 / f - 1) * 60); rig.wx += Math.sin(b) * go; rig.wz -= Math.cos(b) * go; }
+      return;
+    }
     rig.dist = Math.min(16000, Math.max(8, rig.dist * f));
   }
   /** From a man's height back up to the orbit, over the same spot. */
@@ -1296,6 +1486,21 @@ export class FieldView {
     if (!g) return;
     const [w0, n0, e0, s0] = g.bounds;
     this.rig.tx = Math.min(e0, Math.max(w0, this.rig.tx)); this.rig.tz = Math.min(s0, Math.max(n0, this.rig.tz));
+  }
+  /* the figure under the pointer on the paused field: a card with what the package says of it (or nothing, and the card goes) */
+  private inspect(e: MouseEvent): void {
+    const r = this.layer.getBoundingClientRect(), ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), this.camera);
+    const card = this.army?.inspect(ray.ray.origin, ray.ray.direction, this.sec) ?? null, box = this.inspectBox;
+    box.hidden = !card;
+    box.replaceChildren();
+    if (!card) return;
+    const h = document.createElement('h4'), x = document.createElement('button');
+    h.textContent = card.title; x.type = 'button'; x.className = 'cg-g-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Закрыть');
+    x.addEventListener('click', () => { box.hidden = true; });
+    const dl = document.createElement('dl');
+    for (const l of card.lines) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.label; dd.textContent = l.text; dl.append(dt, dd); }
+    box.append(x, h, dl);
   }
   private hit(e: MouseEvent): THREE.Vector3 | null {
     const g = this.ground;
@@ -1321,6 +1526,10 @@ export class FieldView {
 
 }
 
+/* the speeds of the battle's clock on the strip */
+const RATES = [0.25, 1, 10, 60];
+const RATE_NAME: Record<number, string> = { 0.25: '×¼', 1: '×1', 10: '×10', 60: '×60' };
+const RATE_HINT: Record<number, string> = { 0.25: 'замедленно: виден полёт ядра и рикошеты', 1: 'как на самом деле: минута боя за минуту', 10: 'минута боя за шесть секунд', 60: 'час боя за минуту' };
 /* the evidence labels as the screen says them (схема 2.2, решение автора проекта 2 декабря 2026 г.) */
 const EVIDENCE_RU: Record<Evidence, string> = { documented: 'подтверждено', mentioned: 'упоминается', reconstruction: 'реконструкция' };
 const AIR_KIND_RU: Record<AtmosphereSpan['kind'], string> = { fog: 'Туман', haze: 'Мгла', smoke: 'Пороховой дым', rain: 'Дождь' };

@@ -139,11 +139,13 @@ export class Room {
   private cur = 0;
   private readonly strip = el('div', 'cg-r-tabs');
   private chapter = -1; private key = -1; private day = 0;
-  private opener: HTMLElement | null = null;
   private refs: Map<string, number> | null = null;
-  private readonly narrow = matchMedia('(max-width:760px),(max-aspect-ratio:4/5)');
+  /** Told whenever the room opens, closes or turns to another page: the main window's strip marks its tab (ui/dock.ts). */
+  onState: (open: boolean, route: Route) => void = () => {};
 
-  constructor(private readonly host: HTMLElement, private readonly button: HTMLButtonElement, private readonly ix: EraIndex, private readonly act: RoomActions) {
+  /** `button`: the tab «В это же время», which carries the count of the moment's documents. The main window opens and closes
+   *  the room (its tabs and its one sheet, ui/dock.ts); the room frames nothing itself. */
+  constructor(host: HTMLElement, private readonly button: HTMLButtonElement, private readonly ix: EraIndex, private readonly act: RoomActions) {
     this.panel.hidden = true;
     this.panel.setAttribute('role', 'complementary'); this.panel.setAttribute('aria-label', 'Читальный зал эпохи');
     this.backBtn.type = 'button'; this.close.type = 'button';
@@ -156,8 +158,6 @@ export class Room {
     this.panel.append(head, this.body);
     host.append(this.panel);
     button.append(this.count);
-    button.setAttribute('aria-expanded', 'false');
-    button.addEventListener('click', () => this.toggle(undefined, button, { kind: 'day' }));
     this.close.addEventListener('click', () => this.toggle(false));
     this.backBtn.addEventListener('click', () => this.back());
     /* a link inside the room: the address changes, the page is drawn here */
@@ -174,24 +174,22 @@ export class Room {
       else if (e.key === 'Backspace' && this.open && this.history.length) { this.back(); e.preventDefault(); }
       else if (e.key === 's' || e.key === 'S' || e.key === 'ы' || e.key === 'Ы') { this.toggle(undefined, button, { kind: 'day' }); e.preventDefault(); }
     });
-    addEventListener('resize', () => this.sizeChanged());
   }
 
   get open(): boolean { return !this.panel.hidden; }
+  /** The room's own panel, for the main window to frame as its sheet. */
+  get element(): HTMLElement { return this.panel; }
   /** The room's box, for the names on the globe to keep clear of. */
   get rect(): DOMRect | null { return this.open ? this.panel.getBoundingClientRect() : null; }
 
-  toggle(on: boolean = !this.open, opener?: HTMLElement, route?: Route): void {
-    if (opener) this.opener = opener;
+  /** Opens or closes the room; `opener` stays in the signature for the callers that name the door they came by. */
+  toggle(on: boolean = !this.open, _opener?: HTMLElement, route?: Route): void {
     if (on && route && (!this.open || hashOf(route) !== hashOf(this.route))) { this.history = []; this.place(route); }
     if (on === this.open) { if (on) this.render(); return; }
     this.panel.hidden = !on;
-    this.button.setAttribute('aria-expanded', String(on));
-    this.button.classList.toggle('cg-link-on', on && this.route.kind === 'day');
     this.act.touched();
-    if (on) { this.render(); this.close.focus({ preventScroll: true }); }
-    else { this.history = []; this.act.route(null); this.opener?.focus({ preventScroll: true }); this.setHash(null); }
-    this.sizeChanged();
+    if (on) this.render();
+    else { this.history = []; this.act.route(null); this.setHash(null); this.onState(false, this.route); }
     this.sendPins();
   }
   /** Opens a page, remembering the one it came from. */
@@ -285,7 +283,7 @@ export class Room {
       this.chapter = frame.chapterIndex; this.key = -1;
       const n = this.ix.nodesOf(this.chapter).length;
       this.count.textContent = n ? String(n) : '';
-      this.button.classList.toggle('cg-link-empty', n === 0);
+      this.button.classList.toggle('cg-dt-empty', n === 0);
       this.sendPins();
       if (this.open && this.route.kind === 'day') this.render();
     }
@@ -310,15 +308,6 @@ export class Room {
       if (count && place) specs.push({ id: r.id, name: r.name, count, lat: place.coord.lat, lng: place.coord.lng });
     }
     this.act.pins(specs, this.open && this.route.kind === 'day' ? this.route.region ?? null : null);
-  }
-
-  private sizeChanged(): void {
-    if (!this.open) { this.host.classList.remove('cg-open-panel', 'cg-open-sheet'); this.host.style.removeProperty('--panel'); this.act.inset(0, 0); return; }
-    this.host.classList.toggle('cg-open-panel', !this.narrow.matches);
-    this.host.classList.toggle('cg-open-sheet', this.narrow.matches);
-    const r = this.panel.getBoundingClientRect();
-    this.host.style.setProperty('--panel', this.narrow.matches ? '0px' : `${r.width.toFixed(0)}px`);
-    if (this.narrow.matches) this.act.inset(0, r.height); else this.act.inset(r.width, 0);
   }
 
   /* ───────── drawing a page ───────── */
@@ -351,8 +340,8 @@ export class Room {
       case 'index': this.pageIndex(r.what); break;
     }
     this.setHash(r);
-    this.button.classList.toggle('cg-link-on', r.kind === 'day');
     this.sendPins();
+    this.onState(true, r);
   }
 
   private link(text: string, r: Route, cls = 'cg-a'): HTMLAnchorElement {

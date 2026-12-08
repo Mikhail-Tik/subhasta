@@ -187,7 +187,142 @@
      "certainty": "S"
     }
    }
-  ]
+  ],
+  "figure": {
+   "basis": "reconstruction",
+   "drawing": {
+    "basis": "reconstruction",
+    "body": "surtout",
+    "headgear": "forage-cap",
+    "coat": "unknown",
+    "facing": "unknown",
+    "trousers": "unknown",
+    "metal": "gold",
+    "headgearColour": "#f2f0ea",
+    "epaulettes": false,
+    "weapon": "none"
+   },
+   "sash": {
+    "colour": "unknown",
+    "worn": "shoulder"
+   },
+   "carried": "nagaika",
+   "hair": {
+    "colour": "unknown",
+    "style": "short"
+   },
+   "build": {
+    "girth": "stout"
+   },
+   "horse": {
+    "coat": "белая",
+    "colour": "#e9e7e0",
+    "bridle": "snaffle"
+   },
+   "postures": [
+    {
+     "battleId": "borodino",
+     "from": "04:30",
+     "to": "07:00",
+     "pose": "mounted",
+     "text": "Перед зарёй 26 августа сел верхом и поехал на батарею за деревней Горками; остановясь на возвышении, обозревал поле.",
+     "evidence": "mentioned",
+     "provenance": {
+      "sourceId": "a-i-mikhailovskii-danilevski-ac86e4",
+      "citationDetail": "с. 39: «Кутузов, не предупредив никого в своей главной квартире, сел верхом на лошадь и поехал на батарею, за деревнею Горками. Остановясь на возвышении, он обозревал… бранное поле»",
+      "certainty": "V"
+     }
+    },
+    {
+     "battleId": "borodino",
+     "from": "07:00",
+     "to": "20:00",
+     "pose": "seated",
+     "text": "Как он провёл остальные часы у Горок, источники пакета не говорят. Допущение — сидит на складном стуле, склонив голову: так его видели за два дня до того, 24 августа, между 7-й и 24-й дивизиями (Митаревский).",
+     "evidence": "reconstruction",
+     "provenance": {
+      "sourceId": "m-a-bulatov-n-m-korobkov-sos-6c31e0",
+      "citationDetail": "с. 25: «расположился на складных креслах… Сидел он склонивши голову»; по: Н. Е. Митаревский, 1871; запись о 24 августа",
+      "certainty": "S"
+     }
+    }
+   ],
+   "suite": [
+    {
+     "battleId": "borodino",
+     "from": "04:30",
+     "to": "20:00",
+     "name": "адъютанты и офицеры штаба",
+     "text": "Вскоре вокруг него собрались адъютанты, офицеры штаба и несколько генералов, начальствовавших войсками близ Горок; поимённо источник их не называет.",
+     "evidence": "mentioned",
+     "provenance": {
+      "sourceId": "a-i-mikhailovskii-danilevski-ac86e4",
+      "citationDetail": "с. 39: «Вскоре собрались вокруг него адъютанты, офицеры его штаба и несколько генералов, начальствовавших войсками, стоявшими близ Горок»",
+      "certainty": "V"
+     },
+     "count": 4
+    }
+   ],
+   "parts": [
+    {
+     "part": "coat",
+     "text": "Сюртук без эполет: так его видели К. Ф. Толь при приезде к армии 17 (29) августа и артиллерист Н. Е. Митаревский 24 августа (5 сентября) у Бородина; «обыкновенно был он в сюртуке» (Михайловский-Данилевский). Цвет сюртука очевидцы не называют.",
+     "evidence": "documented",
+     "provenance": {
+      "sourceId": "m-a-bulatov-n-m-korobkov-sos-6c31e0",
+      "citationDetail": "с. 20: «в сюртуке без эполет, в белой фуражке без козырька, в шарфе через плечо и с нагайкой в руке»; по: Из записок К. Ф. Толя // Русский инвалид. 1899. № 162; также: М. А. Булатов, Н. М. Коробков, с. 25; А. И. Михайловский-Данилевский, с. 45",
+      "certainty": "S"
+     }
+    },
+    {
+     "part": "headgear",
+     "text": "Белая фуражка без козырька (Толь); Митаревский говорит просто «в фуражке».",
+     "evidence": "mentioned",
+     "provenance": {
+      "sourceId": "m-a-bulatov-n-m-korobkov-sos-6c31e0",
+      "citationDetail": "с. 20: «в белой фуражке без козырька»; по: Из записок К. Ф. Толя // Русский инвалид. 1899. № 162; также: М. А. Булатов, Н. М. Коробков, с. 25",
+      "certainty": "S"
+     }
+    },
+    {
+     "part": "sash",
+     "text": "Шарф через плечо (Толь); цвет не назван.",
+     "evidence": "mentioned",
+     "provenance": {
+      "sourceId": "m-a-bulatov-n-m-korobkov-sos-6c31e0",
+      "citationDetail": "с. 20: «в шарфе через плечо»; по: Из записок К. Ф. Толя // Русский инвалид. 1899. № 162",
+      "certainty": "S"
+     }
+    },
+    {
+     "part": "other",
+     "text": "Казачья нагайка — в руке или через плечо: три свидетеля.",
+     "evidence": "documented",
+     "provenance": {
+      "sourceId": "a-i-mikhailovskii-danilevski-ac86e4",
+      "citationDetail": "с. 45: «нося через плечо нагайку и портупею»; также: М. А. Булатов, Н. М. Коробков, с. 25; М. А. Булатов, Н. М. Коробков, с. 20",
+      "certainty": "V"
+     }
+    },
+    {
+     "part": "horse",
+     "text": "17 (29) августа объезжал войска на белой лошади, взнузданной одним трензелем (Толь). Митаревский же замечает, что офицеры его роты никогда не видали фельдмаршала верхом.",
+     "evidence": "mentioned",
+     "provenance": {
+      "sourceId": "m-a-bulatov-n-m-korobkov-sos-6c31e0",
+      "citationDetail": "с. 20: «Кутузов был на белой лошади, взнузданной одним трензелем»; по: Из записок К. Ф. Толя // Русский инвалид. 1899. № 162; также: М. А. Булатов, Н. М. Коробков, с. 95",
+      "certainty": "S"
+     }
+    }
+   ],
+   "provenance": [
+    {
+     "sourceId": "m-a-bulatov-n-m-korobkov-sos-6c31e0",
+     "citationDetail": "с. 20: «в сюртуке без эполет, в белой фуражке без козырька, в шарфе через плечо и с нагайкой в руке»; по: Из записок К. Ф. Толя // Русский инвалид. 1899. № 162; также: М. А. Булатов, Н. М. Коробков, с. 25; А. И. Михайловский-Данилевский, с. 45",
+     "certainty": "S"
+    }
+   ]
+  }
  },
  {
   "id": "bagration",
@@ -2589,7 +2724,229 @@
      "certainty": "S"
     }
    }
-  ]
+  ],
+  "figure": {
+   "basis": "reconstruction",
+   "drawing": {
+    "basis": "reconstruction",
+    "body": "surtout",
+    "headgear": "bicorne",
+    "coat": "#2f5d3a",
+    "facing": "#b3261e",
+    "collar": "#b3261e",
+    "trousers": "#f2f0ea",
+    "metal": "gold",
+    "headgearColour": "unknown",
+    "epaulettes": true,
+    "epaulettesColour": "#c9a227",
+    "weapon": "none"
+   },
+   "over": {
+    "kind": "redingote",
+    "colour": "#8b8e90"
+   },
+   "stars": 1,
+   "hair": {
+    "colour": "#5a4632",
+    "style": "thin"
+   },
+   "build": {
+    "heightCm": 169,
+    "girth": "stout"
+   },
+   "horse": {
+    "coat": "серая (в конюшенной описи — «gris» всех оттенков)",
+    "colour": "#a9aaa6"
+   },
+   "postures": [
+    {
+     "battleId": "borodino",
+     "from": "05:30",
+     "to": "17:00",
+     "pose": "standing",
+     "text": "В половине шестого утра приехал к редуту, взятому 5 сентября, и ждал рассвета; весь день оставался «на том же месте», больной; в седло сел с трудом лишь к концу дня.",
+     "evidence": "mentioned",
+     "provenance": {
+      "sourceId": "f-p-de-segyur-philippe-paul-07d0ec",
+      "citationDetail": "с. 380: «Il était cinq heures et demie du matin quand Napoléon arriva près de la redoute conquise le 5 septembre. Là il attendit les premières lueurs du jour»; также: Ф.-П. де Сегюр, с. 392; Ф.-П. де Сегюр, с. 401",
+      "certainty": "V"
+     }
+    },
+    {
+     "battleId": "borodino",
+     "from": "17:00",
+     "to": "20:00",
+     "pose": "mounted",
+     "text": "К концу дня с трудом сел на коня и медленно поехал к высотам у Семёновского.",
+     "evidence": "mentioned",
+     "provenance": {
+      "sourceId": "f-p-de-segyur-philippe-paul-07d0ec",
+      "citationDetail": "с. 401: «Il monta à cheval avec effort, et se dirigea lentement sur les hauteurs de Semenowska»",
+      "certainty": "V"
+     }
+    }
+   ],
+   "suite": [
+    {
+     "battleId": "borodino",
+     "from": "05:30",
+     "to": "11:00",
+     "name": "офицеры при императоре",
+     "text": "На рассвете он показал солнце «своим офицерам»; кто именно стоял рядом, Сегюр не называет.",
+     "evidence": "mentioned",
+     "provenance": {
+      "sourceId": "f-p-de-segyur-philippe-paul-07d0ec",
+      "citationDetail": "с. 380: «L'empereur, le montrant à ses officiers, s'écria : « Voilà le soleil d'Austerlitz. »»",
+      "certainty": "V"
+     },
+     "count": 3
+    },
+    {
+     "battleId": "borodino",
+     "from": "11:00",
+     "to": "17:00",
+     "name": "Л.-А. Бертье",
+     "text": "Начальник главного штаба; в разгар боя побуждал Дарю просить императора двинуть гвардию.",
+     "evidence": "mentioned",
+     "provenance": {
+      "sourceId": "f-p-de-segyur-philippe-paul-07d0ec",
+      "citationDetail": "с. 393: «Daru, poussé par Dumas et sur-tout par Berthier, dit à voix basse à l'empereur»",
+      "certainty": "V"
+     }
+    },
+    {
+     "battleId": "borodino",
+     "from": "11:00",
+     "to": "17:00",
+     "name": "П. Дарю",
+     "text": "Министр — государственный секретарь; вполголоса сказал императору, что настал миг двинуть гвардию.",
+     "evidence": "mentioned",
+     "provenance": {
+      "sourceId": "f-p-de-segyur-philippe-paul-07d0ec",
+      "citationDetail": "с. 393: «Daru… dit à voix basse à l'empereur que, de toutes parts, on s'écriait « que l'instant de faire donner la garde était venu. »»",
+      "certainty": "V"
+     }
+    },
+    {
+     "battleId": "borodino",
+     "from": "11:00",
+     "to": "17:00",
+     "name": "М. Дюма",
+     "text": "Генерал-интендант армии; вместе с Бертье побуждал Дарю говорить с императором.",
+     "evidence": "mentioned",
+     "provenance": {
+      "sourceId": "f-p-de-segyur-philippe-paul-07d0ec",
+      "citationDetail": "с. 393: «Daru, poussé par Dumas et sur-tout par Berthier»",
+      "certainty": "V"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "part": "coat",
+     "text": "В будни — мундир конных егерей гвардии: зелёный, на алой подкладке, воротник, отвороты фалд и выпушки «того же цвета»; счета портного называют «habits verts de chasseur à cheval».",
+     "evidence": "documented",
+     "provenance": {
+      "sourceId": "a-maze-sencier-6ddac4",
+      "citationDetail": "с. 21: «il portait le costume des chasseurs à cheval de la garde, habit vert doublé de drap écarlate, avec collet, retroussis et passe-poils de même couleur»; также: A. Maze-Sencier, с. 24; Констан, с. 68",
+      "certainty": "V"
+     }
+    },
+    {
+     "part": "waistcoat",
+     "text": "Жилет и короткие штаны — всегда из белого казимира; панталон при Империи камердинер на нём не видел.",
+     "evidence": "documented",
+     "provenance": {
+      "sourceId": "konstan-louis-constant-wairy-ad6bf3",
+      "citationDetail": "с. 92: «Les vestes et les culottes de l'empereur étaient toujours de casimir blanc»; также: Констан, с. 93; A. Maze-Sencier, с. 23",
+      "certainty": "V"
+     }
+    },
+    {
+     "part": "headgear",
+     "text": "Шляпа из тонкого лёгкого кастора, без кистей, шнуров и перьев: только узкая шёлковая петлица, которая держит маленькую трёхцветную кокарду. В Музее армии хранится шляпа, которую он носил в Русском походе (инв. 2809 PO): фетр и шёлк, чёрная шёлковая петлица, кокарда — от середины белый, синий, красный.",
+     "evidence": "documented",
+     "provenance": {
+      "sourceId": "konstan-louis-constant-wairy-ad6bf3",
+      "citationDetail": "с. 96: «Il n'y portait ni glands, ni torsades, ni plumes, mais simplement une ganse étroite de soie plate qui soutenait une petite cocarde tricolore»; также: Musée de l'Armée, inv. 2809 PO",
+      "certainty": "V"
+     }
+    },
+    {
+     "part": "overcoat",
+     "text": "Серый редингот из лувьеского сукна он надевал в холод и дождь поверх мундира с эполетами. В Москве 4 (16) сентября редингот на нём обгорел. Что он был в нём утром 26 августа (7 сентября), источники пакета не говорят: допущение — утро было холодным, а император в лихорадке.",
+     "evidence": "reconstruction",
+     "provenance": {
+      "sourceId": "a-maze-sencier-6ddac4",
+      "citationDetail": "с. 23: «L'Empereur ne la mettait que par les temps froids ou pluvieux. Les entournures en étaient fort larges parce qu'il gardait toujours ses épaulettes»; также: Констан, с. 90; Констан, с. 90; Ф.-П. де Сегюр, с. 378",
+      "certainty": "V"
+     }
+    },
+    {
+     "part": "orders",
+     "text": "На мундире — одна звезда и два креста: Почётного легиона и Железной короны; красная лента — под мундиром, по жилету.",
+     "evidence": "mentioned",
+     "provenance": {
+      "sourceId": "konstan-louis-constant-wairy-ad6bf3",
+      "citationDetail": "с. 95: «Il ne portait à ses habits qu'un crachat et deux croix, celle de la Légion-d'Honneur et celle de la Couronne-de-Fer»",
+      "certainty": "V"
+     }
+    },
+    {
+     "part": "hair",
+     "text": "Волосы каштановые, тонкие и мягкие, редкие, особенно на висках; лоб высокий и открытый; глаза голубые.",
+     "evidence": "mentioned",
+     "provenance": {
+      "sourceId": "konstan-louis-constant-wairy-ad6bf3",
+      "citationDetail": "с. 52: «il avait peu de cheveux, surtout sur les tempes ; mais ils étaient très-fins et très-doux. Il les avait châtains, et les yeux d'un beau bleu»",
+      "certainty": "V"
+     }
+    },
+    {
+     "part": "build",
+     "text": "Рост — пять футов два дюйма три линии (французских; около 1,69 м); шея коротковата, грудь широкая; при Империи сильно располнел.",
+     "evidence": "mentioned",
+     "provenance": {
+      "sourceId": "konstan-louis-constant-wairy-ad6bf3",
+      "citationDetail": "с. 53: «Sa taille était de cinq pieds deux pouces trois lignes ; il avait le cou un peu court, les épaules effacées, la poitrine large… Plus tard il engraissa beaucoup»",
+      "certainty": "V"
+     }
+    },
+    {
+     "part": "horse",
+     "text": "Верховых коней для императора выбирали среди серых — всех оттенков; белых в описи конюшен нет. Несколько серых коней (Жаспе, Эпименид, Букар, Гектор) пали на обратном пути из Москвы. Какой конь был под ним у Шевардина, опись не говорит; чепрак не описан.",
+     "evidence": "documented",
+     "provenance": {
+      "sourceId": "a-maze-sencier-6ddac4",
+      "citationDetail": "с. 92: «L'Empereur montait des chevaux gris, de toutes nuances… c'est parmi les chevaux gris qu'étaient choisis ceux que Napoléon devait monter»; по реестру Arch. nat. O² 79; также: A. Maze-Sencier, с. 93–94",
+      "certainty": "V"
+     }
+    }
+   ],
+   "provenance": [
+    {
+     "sourceId": "a-maze-sencier-6ddac4",
+     "citationDetail": "с. 21: «il portait le costume des chasseurs à cheval de la garde, habit vert doublé de drap écarlate, avec collet, retroussis et passe-poils de même couleur»; также: A. Maze-Sencier, с. 24; Констан, с. 68",
+     "certainty": "V"
+    }
+   ]
+  },
+  "realm": {
+   "title": "император французов",
+   "realm": "Французская империя",
+   "seat": {
+    "name": "Париж",
+    "coord": {
+     "lat": 48.8566,
+     "lng": 2.3522
+    }
+   },
+   "provenance": {
+    "sourceId": "a-maze-sencier-6ddac4",
+    "citationDetail": "с. 21: «Napoléon était le plus souvent en tenue militaire»",
+    "certainty": "V"
+   }
+  }
  },
  {
   "id": "alexander-i",
@@ -2647,6 +3004,23 @@
     "to": "1812-07-19"
    },
    {
+    "from": "1812-08-24",
+    "place": {
+     "name": "Або",
+     "coord": {
+      "lat": 60.4518,
+      "lng": 22.2666
+     }
+    },
+    "what": "свидание с наследным принцем шведским; 18 (30) августа — конвенция",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-3cb636",
+     "citationDetail": "с. 27: «Государь, прибыв в сей город 12-го (24-го) августа»; также: The Annual Register, с. 256",
+     "certainty": "V"
+    },
+    "to": "1812-08-30"
+   },
+   {
     "from": "1812-12-23",
     "place": {
      "name": "Вильна",
@@ -2662,7 +3036,59 @@
      "certainty": "S"
     }
    }
-  ]
+  ],
+  "figure": {
+   "basis": "reconstruction",
+   "drawing": {
+    "basis": "reconstruction",
+    "body": "coatee",
+    "headgear": "none",
+    "coat": "unknown",
+    "facing": "unknown",
+    "trousers": "unknown",
+    "metal": "gold",
+    "weapon": "none"
+   },
+   "build": {
+    "girth": "average",
+    "tall": true
+   },
+   "parts": [
+    {
+     "part": "build",
+     "text": "Высокого роста, прекрасен в юности, величествен в летах мужества. Во что он был одет в 1812 году, прочитанные источники не говорят: фигура не раскрашена.",
+     "evidence": "mentioned",
+     "provenance": {
+      "sourceId": "a-i-mikhailovskii-danilevski-6d665c",
+      "citationDetail": "с. 23: «Император Александр был высокого роста, прекрасен в юности, величествен в летах мужества»",
+      "certainty": "V"
+     }
+    }
+   ],
+   "provenance": [
+    {
+     "sourceId": "a-i-mikhailovskii-danilevski-6d665c",
+     "citationDetail": "с. 23: «Император Александр был высокого роста, прекрасен в юности, величествен в летах мужества»",
+     "certainty": "V"
+    }
+   ]
+  },
+  "realm": {
+   "title": "император всероссийский",
+   "realm": "Российская империя",
+   "seat": {
+    "name": "Санкт-Петербург",
+    "coord": {
+     "lat": 59.9386,
+     "lng": 30.3141
+    }
+   },
+   "provenance": {
+    "sourceId": "a-i-mikhailovskii-danilevski-6d665c",
+    "citationDetail": "с. 23: «Император Александр был высокого роста»",
+    "certainty": "V"
+   }
+  }
  },
  {
   "id": "bennigsen",
@@ -2702,5 +3128,337 @@
     "certainty": "S"
    }
   ]
+ },
+ {
+  "id": "francis-i",
+  "name": "Франц I",
+  "short": "Франц I",
+  "side": "coalition",
+  "nameOriginal": "Franz I.",
+  "rank": "император австрийский",
+  "role": "Император Австрии, союзник Наполеона по договору 14 марта 1812 г. В мае приехал к нему в Дрезден, где Наполеон принимал императора и императрицу австрийских, короля прусского и государей Рейнского союза.",
+  "roleProvenance": {
+   "sourceId": "the-annual-register-4c4ab7",
+   "citationDetail": "с. 232: «At Dresden, Napoleon had an interview with the emperor and empress of Austria, the king of Prussia»; также: The Annual Register, с. 326*",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "the-annual-register-4c4ab7",
+    "citationDetail": "с. 232: «At Dresden, Napoleon had an interview with the emperor and empress of Austria, the king of Prussia»; также: The Annual Register, с. 326*",
+    "certainty": "V"
+   }
+  ],
+  "stops": [
+   {
+    "from": "1812-05-18",
+    "place": {
+     "name": "Дрезден",
+     "coord": {
+      "lat": 51.0504,
+      "lng": 13.7373
+     }
+    },
+    "what": "приезжает к Наполеону в Дрезден (съезд союзников 16–29 мая)",
+    "provenance": {
+     "sourceId": "fondation-napol-on-sost-ir-n-07180b",
+     "citationDetail": "18 mai: «L'Empereur d'Autriche François Ier rejoint Napoléon à Dresde»",
+     "certainty": "S"
+    }
+   }
+  ],
+  "realm": {
+   "title": "император австрийский",
+   "realm": "Австрийская империя",
+   "seat": {
+    "name": "Вена",
+    "coord": {
+     "lat": 48.2082,
+     "lng": 16.3738
+    }
+   },
+   "provenance": {
+    "sourceId": "the-annual-register-4c4ab7",
+    "citationDetail": "с. 232: «At Dresden, Napoleon had an interview with the emperor and empress of Austria, the king of Prussia»; также: The Annual Register, с. 326*",
+    "certainty": "V"
+   }
+  }
+ },
+ {
+  "id": "frederick-william-iii",
+  "name": "Фридрих Вильгельм III",
+  "short": "Фридрих Вильгельм III",
+  "side": "coalition",
+  "nameOriginal": "Friedrich Wilhelm III.",
+  "rank": "король прусский",
+  "role": "Король Пруссии. Союзный договор с Наполеоном подписан 24 февраля 1812 г. и ратифицирован в Берлине 5 марта. В мае был у Наполеона в Дрездене.",
+  "roleProvenance": {
+   "sourceId": "the-annual-register-4c4ab7",
+   "citationDetail": "с. *325: «Treaty of Alliance concluded the 24th February, between his Majesty the King of Prussia and his Majesty the Emperor of the French… and ratified at Berlin the 5th of March, 1812»; также: The Annual Register, с. 232",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "the-annual-register-4c4ab7",
+    "citationDetail": "с. *325: «Treaty of Alliance concluded the 24th February, between his Majesty the King of Prussia and his Majesty the Emperor of the French… and ratified at Berlin the 5th of March, 1812»; также: The Annual Register, с. 232",
+    "certainty": "V"
+   }
+  ],
+  "realm": {
+   "title": "король прусский",
+   "realm": "Королевство Пруссия",
+   "seat": {
+    "name": "Берлин",
+    "coord": {
+     "lat": 52.52,
+     "lng": 13.405
+    }
+   },
+   "provenance": {
+    "sourceId": "the-annual-register-4c4ab7",
+    "citationDetail": "с. *325: «Treaty of Alliance concluded the 24th February, between his Majesty the King of Prussia and his Majesty the Emperor of the French… and ratified at Berlin the 5th of March, 1812»; также: The Annual Register, с. 232",
+    "certainty": "V"
+   }
+  }
+ },
+ {
+  "id": "charles-xiii",
+  "name": "Карл XIII",
+  "short": "Карл XIII",
+  "side": "civil",
+  "nameOriginal": "Karl XIII",
+  "rank": "король шведский",
+  "role": "Король Швеции. Узнав от наследного принца о желании Александра I лично с ним познакомиться, тотчас согласился на свидание, которое состоялось в Або в августе 1812 г.",
+  "roleProvenance": {
+   "sourceId": "m-i-bogdanovich-3cb636",
+   "citationDetail": "с. 27: «Король шведский, получив о том сведение от самого принца, тотчас согласился на предложение нашего Государя»",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "m-i-bogdanovich-3cb636",
+    "citationDetail": "с. 27: «Король шведский, получив о том сведение от самого принца, тотчас согласился на предложение нашего Государя»",
+    "certainty": "V"
+   }
+  ],
+  "realm": {
+   "title": "король шведский",
+   "realm": "Королевство Швеция",
+   "seat": {
+    "name": "Стокгольм",
+    "coord": {
+     "lat": 59.3293,
+     "lng": 18.0686
+    }
+   },
+   "provenance": {
+    "sourceId": "m-i-bogdanovich-3cb636",
+    "citationDetail": "с. 27: «Король шведский, получив о том сведение от самого принца, тотчас согласился на предложение нашего Государя»",
+    "certainty": "V"
+   }
+  }
+ },
+ {
+  "id": "karl-johan",
+  "name": "Карл Юхан (Жан-Батист Бернадот)",
+  "short": "Карл Юхан",
+  "side": "civil",
+  "nameOriginal": "Karl Johan (Jean-Baptiste Bernadotte)",
+  "rank": "наследный принц шведский",
+  "role": "Наследный принц Швеции, в прошлом маршал Франции. 15 (27) августа 1812 г. прибыл на фрегате в Або на свидание с Александром I; 18 (30) августа там подписана конвенция о русском вспомогательном корпусе для Швеции.",
+  "roleProvenance": {
+   "sourceId": "m-i-bogdanovich-3cb636",
+   "citationDetail": "с. 28: «15-го (27-го) августа, прибыл туда на фрегате… наследный принц шведский»",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "m-i-bogdanovich-3cb636",
+    "citationDetail": "с. 28: «15-го (27-го) августа, прибыл туда на фрегате… наследный принц шведский»",
+    "certainty": "V"
+   }
+  ],
+  "stops": [
+   {
+    "from": "1812-08-27",
+    "place": {
+     "name": "Або",
+     "coord": {
+      "lat": 60.4518,
+      "lng": 22.2666
+     }
+    },
+    "what": "свидание с Александром I; 18 (30) августа подписана конвенция",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-3cb636",
+     "citationDetail": "с. 28: «15-го (27-го) августа, прибыл туда на фрегате… наследный принц шведский… 18-го (30-го) августа, уполномоченные обеих Держав… подписали конвенцию»",
+     "certainty": "V"
+    },
+    "to": "1812-08-30"
+   }
+  ],
+  "realm": {
+   "title": "наследный принц шведский",
+   "realm": "Королевство Швеция",
+   "seat": {
+    "name": "Стокгольм",
+    "coord": {
+     "lat": 59.3293,
+     "lng": 18.0686
+    }
+   },
+   "provenance": {
+    "sourceId": "m-i-bogdanovich-3cb636",
+    "citationDetail": "с. 28: «15-го (27-го) августа, прибыл туда на фрегате… наследный принц шведский»",
+    "certainty": "V"
+   }
+  }
+ },
+ {
+  "id": "mahmud-ii",
+  "name": "Махмуд II",
+  "short": "Махмуд II",
+  "side": "civil",
+  "nameOriginal": "Mahmud II",
+  "rank": "султан Османской империи",
+  "role": "Султан. Мир с Россией подписан в Бухаресте 16 (28) мая 1812 г.; султан сперва отказывал в ратификации и дал её 14 июля (н. ст.).",
+  "roleProvenance": {
+   "sourceId": "the-annual-register-4c4ab7",
+   "citationDetail": "с. 245: «Some difficulties however occurred in procuring the sultan's ratification of the treaty… At length, however, on the 14th of July, the representations and persuasions of the English and Austrian ministers prevailed»; также: Fondation Napoléon; сост. Irène Delage, 28 mai",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "the-annual-register-4c4ab7",
+    "citationDetail": "с. 245: «Some difficulties however occurred in procuring the sultan's ratification of the treaty… At length, however, on the 14th of July, the representations and persuasions of the English and Austrian ministers prevailed»; также: Fondation Napoléon; сост. Irène Delage, 28 mai",
+    "certainty": "V"
+   }
+  ],
+  "stops": [
+   {
+    "from": "1812-07-14",
+    "place": {
+     "name": "Константинополь",
+     "coord": {
+      "lat": 41.0082,
+      "lng": 28.9784
+     }
+    },
+    "what": "ратифицирует Бухарестский мир с Россией",
+    "provenance": {
+     "sourceId": "the-annual-register-4c4ab7",
+     "citationDetail": "с. 245: «although the French ambassador Andreossi had not yet arrived at Constantinople… At length, however, on the 14th of July… the Porte»",
+     "certainty": "V"
+    }
+   }
+  ],
+  "realm": {
+   "title": "султан",
+   "realm": "Османская империя",
+   "seat": {
+    "name": "Константинополь",
+    "coord": {
+     "lat": 41.0082,
+     "lng": 28.9784
+    }
+   },
+   "provenance": {
+    "sourceId": "the-annual-register-4c4ab7",
+    "citationDetail": "с. 245: «Some difficulties however occurred in procuring the sultan's ratification of the treaty… At length, however, on the 14th of July, the representations and persuasions of the English and Austrian ministers prevailed»; также: Fondation Napoléon; сост. Irène Delage, 28 mai",
+    "certainty": "V"
+   }
+  }
+ },
+ {
+  "id": "prince-regent",
+  "name": "Георг, принц-регент",
+  "short": "принц-регент Георг",
+  "side": "civil",
+  "nameOriginal": "George, Prince Regent",
+  "rank": "принц-регент Соединённого королевства",
+  "role": "Принц-регент Соединённого королевства. 4 августа 1812 г. подписал ратификацию мирного договора со Швецией.",
+  "roleProvenance": {
+   "sourceId": "the-annual-register-4c4ab7",
+   "citationDetail": "с. *325: «the ratifications, signed by the prince regent on the 4th of August, and by his Swedish majesty on the 17th of August»",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "the-annual-register-4c4ab7",
+    "citationDetail": "с. *325: «the ratifications, signed by the prince regent on the 4th of August, and by his Swedish majesty on the 17th of August»",
+    "certainty": "V"
+   }
+  ],
+  "realm": {
+   "title": "принц-регент",
+   "realm": "Соединённое королевство Великобритании и Ирландии",
+   "seat": {
+    "name": "Лондон",
+    "coord": {
+     "lat": 51.5074,
+     "lng": -0.1278
+    }
+   },
+   "provenance": {
+    "sourceId": "the-annual-register-4c4ab7",
+    "citationDetail": "с. *325: «the ratifications, signed by the prince regent on the 4th of August, and by his Swedish majesty on the 17th of August»",
+    "certainty": "V"
+   }
+  }
+ },
+ {
+  "id": "madison",
+  "name": "Джеймс Мэдисон",
+  "short": "Дж. Мэдисон",
+  "side": "civil",
+  "nameOriginal": "James Madison",
+  "rank": "президент Соединённых Штатов",
+  "role": "Президент Соединённых Штатов. 1 июня 1812 г. направил обеим палатам Конгресса послание с перечнем враждебных действий Великобритании; 18 июня Конгресс проголосовал за войну с ней.",
+  "roleProvenance": {
+   "sourceId": "the-annual-register-4c4ab7",
+   "citationDetail": "с. 152: «On the 1st of June Mr. Madison sent a message to the two houses of Congress»; также: Fondation Napoléon; сост. Irène Delage, 18 juin",
+   "certainty": "V"
+  },
+  "provenance": [
+   {
+    "sourceId": "the-annual-register-4c4ab7",
+    "citationDetail": "с. 152: «On the 1st of June Mr. Madison sent a message to the two houses of Congress»; также: Fondation Napoléon; сост. Irène Delage, 18 juin",
+    "certainty": "V"
+   }
+  ],
+  "stops": [
+   {
+    "from": "1812-06-01",
+    "place": {
+     "name": "Вашингтон",
+     "coord": {
+      "lat": 38.8951,
+      "lng": -77.0364
+     }
+    },
+    "what": "послание Конгрессу о враждебных действиях Великобритании",
+    "provenance": {
+     "sourceId": "the-annual-register-4c4ab7",
+     "citationDetail": "с. 152: «On the 1st of June Mr. Madison sent a message to the two houses of Congress»",
+     "certainty": "V"
+    }
+   }
+  ],
+  "realm": {
+   "title": "президент",
+   "realm": "Соединённые Штаты Америки",
+   "seat": {
+    "name": "Вашингтон",
+    "coord": {
+     "lat": 38.8951,
+     "lng": -77.0364
+    }
+   },
+   "provenance": {
+    "sourceId": "the-annual-register-4c4ab7",
+    "citationDetail": "с. 152: «On the 1st of June Mr. Madison sent a message to the two houses of Congress»; также: Fondation Napoléon; сост. Irène Delage, 18 juin",
+    "certainty": "V"
+   }
+  }
  }
 ]

@@ -1,0 +1,46 @@
+/* field3d/tactics.ts — «Тактика сверху» on the ground at 1:1: the same arrows, lines and names as on the plan (globe/tactics.ts),
+   laid on the measured relief point by point and seen straight down, north up. The view (field3d/view.ts) holds its camera
+   over the field while this layer is on; the layer itself only draws — a function of the battle, the minute and the camera. */
+import * as THREE from 'three';
+import type { EraIndex } from '../core/era';
+import { readTactics, type Tactics } from '../core/tactics';
+import { planTactics } from '../globe/field';
+import { tacticsSvg } from '../globe/tactics';
+import type { TacticalBattle } from '../types/chronoglobe';
+import type { Ground } from './ground';
+
+export class GroundTactics {
+  readonly element = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  private readonly tactics: Tactics;
+  private readonly v = new THREE.Vector3();
+  private shown = '';
+
+  constructor(private readonly host: HTMLElement, battle: TacticalBattle, ix: EraIndex, private readonly ground: Ground, private readonly colour: (side: string) => string) {
+    this.tactics = readTactics(battle, ix);
+    this.element.setAttribute('class', 'cg-g-tac');
+    this.element.setAttribute('aria-hidden', 'true');
+    host.prepend(this.element);
+    host.classList.add('cg-g-tactics');
+  }
+
+  /** How far above the field's middle the eye must stand to see the whole sheet (a 45° lens). */
+  static height(battle: TacticalBattle): number { return Math.min(16000, battle.extentKm * 1270); }
+
+  draw(camera: THREE.Camera, w: number, h: number, minutes: number): void {
+    const g = this.ground;
+    const svg = tacticsSvg(this.tactics, {
+      project: (lat, lng) => {
+        const q = g.toLocal(lat, lng);
+        this.v.set(q.x, g.heightAt(q.x, q.z) + 1, q.z).project(camera);
+        return this.v.z > 1 || this.v.z < -1 ? null : [(this.v.x * 0.5 + 0.5) * w, (-this.v.y * 0.5 + 0.5) * h];
+      },
+      colour: this.colour, minutes, focus: planTactics.focus,
+    });
+    if (svg === this.shown) return;
+    this.shown = svg;
+    this.element.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    this.element.innerHTML = svg;
+  }
+
+  dispose(): void { this.element.remove(); this.host.classList.remove('cg-g-tactics'); }
+}

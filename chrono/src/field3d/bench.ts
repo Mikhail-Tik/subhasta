@@ -11,7 +11,6 @@ import * as THREE from 'three';
 import './styles.css';
 import { loadEra } from '../core/load';
 import { D2R } from '../core/math';
-import { CARTRIDGES, DEFAULT_CARTRIDGE } from '../data/eras';
 import type { UniformDrawing } from '../types/chronoglobe';
 import { fromPlate, localSun, MATERIAL } from './common';
 import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec, hash11, seedOf } from './crowd';
@@ -40,8 +39,9 @@ const smooth = (a: number, b: number, t: number): number => { const x = Math.min
 
 interface BenchUnit { row: number; spec: UnitSpec; note: string; pose: (t: number) => UnitPose; volleys?: (t: number) => number[] }
 
-export function startBench(host: HTMLElement): void {
-  const ix = loadEra(CARTRIDGES[DEFAULT_CARTRIDGE]!);
+/** `cartridge`: the whole cartridge, as the page has read it (its heavy shelves come from files beside the page). */
+export function startBench(host: HTMLElement, cartridge: unknown): void {
+  const ix = loadEra(cartridge);
   host.classList.add('fb-host');
   const canvas = document.createElement('canvas');
   canvas.className = 'fb-canvas';

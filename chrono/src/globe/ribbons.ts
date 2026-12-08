@@ -103,7 +103,8 @@ export class Ribbons {
   /** Draws every line up to the share of its path the frame names. `distanceKm` is the camera's, so a ribbon keeps a readable
       width from far and from near; the proportion between ribbons is never touched. */
   update(frame: Frame, distanceKm: number): void {
-    const scale = clamp(distanceKm / 1500, 0.12, 1.4);
+    /* from near the ribbons go on thinning with the camera's height, down to hair lines (they stopped at 180 km and stood coarse) */
+    const scale = clamp(distanceKm / 1500, 0.006, 1.4);
     /* near the ground the columns of single units come up and the whole army's ribbon steps back behind them */
     const near = clamp((1800 - distanceKm) / 900);
     this.lines.forEach((line, i) => {

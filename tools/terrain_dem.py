@@ -194,6 +194,66 @@ def cut_box(z, geo, bbox):
     return part, geo['lat0'] - r0 * geo['dlat'], geo['lng0'] + c0 * geo['dlng']
 
 
+def mosaic(paths, min_valid):
+    """several files of one grid (neighbouring tiles or their cut-outs) as one: (heights, georeference, valid mask, sha256 list).
+    A point is valid where a file has it and it reads above `min_valid` metres (a cut-out made past its tile's edge reads 0 there)."""
+    parts = [read_geotiff(p) for p in paths]
+    g0 = parts[0][1]
+    mosaic.tiles = sorted({tile_name(g['lat0'] - (g['rows'] - 1) * g['dlat'] / 2, g['lng0'] + (g['cols'] - 1) * g['dlng'] / 2 - 1e-9)[1]
+                           for _, g, _ in parts})
+    for _, g, _ in parts[1:]:
+        if abs(g['dlat'] - g0['dlat']) > 1e-12 or abs(g['dlng'] - g0['dlng']) > 1e-12:
+            raise SystemExit('the files are not on one grid')
+    north = max(g['lat0'] for _, g, _ in parts)
+    west = min(g['lng0'] for _, g, _ in parts)
+    south = min(g['lat0'] - (g['rows'] - 1) * g['dlat'] for _, g, _ in parts)
+    east = max(g['lng0'] + (g['cols'] - 1) * g['dlng'] for _, g, _ in parts)
+    H = int(round((north - south) / g0['dlat'])) + 1
+    W = int(round((east - west) / g0['dlng'])) + 1
+    z = np.zeros((H, W)); ok = np.zeros((H, W), bool)
+    for zz, g, _ in parts:
+        r0 = int(round((north - g['lat0']) / g0['dlat'])); c0 = int(round((g['lng0'] - west) / g0['dlng']))
+        good = zz > min_valid
+        if g['nodata'] is not None:
+            good &= zz != g['nodata']
+        blk_z, blk_ok = z[r0:r0 + g['rows'], c0:c0 + g['cols']], ok[r0:r0 + g['rows'], c0:c0 + g['cols']]
+        take = good & ~blk_ok
+        blk_z[take] = zz[take]; blk_ok |= take
+    geo = {'lat0': north, 'lng0': west, 'dlat': g0['dlat'], 'dlng': g0['dlng'], 'cols': W, 'rows': H, 'nodata': None, 'pixel': g0['pixel']}
+    return z, geo, ok, [sha for _, _, sha in parts]
+
+
+def covered_box(ok, geo, bbox):
+    """the wanted box, less whole edge rows and columns that hold no data (a strip of a neighbouring tile not supplied)"""
+    lat_min, lat_max, lon_min, lon_max = bbox
+    r0 = int(math.ceil((geo['lat0'] - lat_max) / geo['dlat'] - 1e-9)); r1 = int(math.floor((geo['lat0'] - lat_min) / geo['dlat'] + 1e-9))
+    c0 = int(math.ceil((lon_min - geo['lng0']) / geo['dlng'] - 1e-9)); c1 = int(math.floor((lon_max - geo['lng0']) / geo['dlng'] + 1e-9))
+    r0, c0 = max(r0, 0), max(c0, 0); r1, c1 = min(r1, geo['rows'] - 1), min(c1, geo['cols'] - 1)
+    while c0 < c1 and not ok[r0:r1 + 1, c0].all(): c0 += 1
+    while c1 > c0 and not ok[r0:r1 + 1, c1].all(): c1 -= 1
+    while r0 < r1 and not ok[r0, c0:c1 + 1].all(): r0 += 1
+    while r1 > r0 and not ok[r1, c0:c1 + 1].all(): r1 -= 1
+    if not ok[r0:r1 + 1, c0:c1 + 1].all():
+        raise SystemExit('the box holds points without data inside it')
+    eps = 1e-9
+    return (geo['lat0'] - r1 * geo['dlat'] - eps, geo['lat0'] - r0 * geo['dlat'] + eps, geo['lng0'] + c0 * geo['dlng'] - eps, geo['lng0'] + c1 * geo['dlng'] + eps)
+
+
+def urban_ground(g, m, wet, r):
+    """a dense city: blocks of houses with no open ground between them are not caught by the forest test (the surface fitted to the
+    'open' ground runs over the roofs). A morphological opening of the ground (the lowest point within r points, then the highest of
+    those) takes off what is narrower than the window — houses and blocks — and keeps the hills and the valleys; where it lowers the
+    ground by more than a metre the point is marked as an estimate (cover taken off)"""
+    T = borodino_tools()
+    opened = T.shift_or_max(-T.shift_or_max(-g, r), r)
+    drop = g - opened
+    hit = (drop > 1.0) & ~wet
+    g2 = np.where(hit, opened, g)
+    soft, _ = T.spread(g2, (~wet).astype(float), 1.0)
+    g2 = np.where(hit | m, np.where(wet, g2, soft), g2)
+    return g2, m | hit
+
+
 # ───────── a river through the box ─────────
 def river_way(g, start, stop):
     """the lowest way over the ground between two grid points (row, col): Dijkstra with the cost of a step the height of the
@@ -266,14 +326,20 @@ def river_band(dsm, way, rise=0.6, reach=6):
 
 
 # ───────── the whole ground ─────────
-def build(cfg, path, debug=None, out_bin=None, manifest=None):
+def build(cfg, path, debug=None, out_bin=None, manifest=None):  # path: one file or a list of files of one grid
     """cfg: id, battleId, name, bbox, origin (lat, lng), tileTitle, marks (texts), method (lines), river (optional: way in and out
     as (lat, lng), and its name), base (optional: metres the heights are stored above; else ten metres under the lowest point).
     Writes the ground's two files and its entry of the manifest (out_bin and manifest only for tests)."""
     out_bin = pathlib.Path(out_bin) if out_bin else OUT_BIN
     T = borodino_tools()
-    z, geo, sha = read_geotiff(path)
-    dsm, north, west = cut_box(z, geo, cfg['bbox'])
+    paths = [path] if isinstance(path, (str, pathlib.Path)) else list(path)
+    z, geo, ok, shas = mosaic(paths, cfg.get('min_valid', -1e9))
+    sha = shas[0] if len(shas) == 1 else ','.join(shas)
+    box = covered_box(ok, geo, cfg['bbox'])
+    short = [round(a - b, 4) for a, b in zip(box, cfg['bbox'])]
+    if any(abs(v) > 0.0005 for v in short):
+        print('warning: the files cover only %s of the wanted box %s' % (tuple(round(v, 5) for v in box), cfg['bbox']))
+    dsm, north, west = cut_box(z, geo, box)
     lat0 = cfg['origin'][0]
     dy = R_EARTH * math.pi / 180 * geo['dlat']
     dx = R_EARTH * math.pi / 180 * geo['dlng'] * math.cos(math.radians(lat0))
@@ -290,6 +356,8 @@ def build(cfg, path, debug=None, out_bin=None, manifest=None):
         wet |= river_band(dsm, way, rv.get('rise', 0.6), rv.get('reach', 6))
     m, rough = T.cover(dsm, wet)
     g, c, band, steps, where = T.take_off(dsm, m, wet, dx, dy)
+    if cfg.get('urban'):
+        g, m = urban_ground(g, m, wet, cfg['urban'])
     line, size, km2, down = T.streams(g, wet, dx * dy)
     courses = T.trace(line, size, down, wet)
     H, W = g.shape
@@ -312,6 +380,7 @@ def build(cfg, path, debug=None, out_bin=None, manifest=None):
     (out_bin / ('%s-streams.json' % gid)).write_text(streams_json + '\n')
     land = ~wet
     tile, url = tile_name(*cfg['origin'])
+    urls = getattr(mosaic, 'tiles', [url])
     entry = {
         'battleId': cfg['battleId'],
         'name': cfg['name'],
@@ -319,7 +388,7 @@ def build(cfg, path, debug=None, out_bin=None, manifest=None):
         'grid': {'cols': W, 'rows': H, 'north': round(north, 9), 'west': round(west, 9), 'stepLat': geo['dlat'], 'stepLng': geo['dlng'],
                  'pixel': 'point', 'cellMetres': [round(dx, 3), round(dy, 3)]},
         'origin': {'lat': cfg['origin'][0], 'lng': cfg['origin'][1]},
-        'bbox': list(cfg['bbox']),
+        'bbox': [round(v, 6) for v in box], 'bboxWanted': list(cfg['bbox']),
         'heights': {'base': base, 'unit': 0.01, 'encoding': 'uint16 little-endian, rows from north to south',
                     'min': round(float(g.min()), 2), 'max': round(float(g.max()), 2), 'datum': 'над уровнем моря, по геоиду модели Copernicus DEM'},
         'marks': cfg['marks'],
@@ -332,12 +401,14 @@ def build(cfg, path, debug=None, out_bin=None, manifest=None):
         'source': {
             'title': 'Copernicus DEM GLO-30 (Copernicus WorldDEM-30), %s' % cfg['tileTitle'],
             'author': 'DLR e.V., Airbus Defence and Space GmbH; Европейский союз и ЕКА (программа Copernicus)',
-            'kind': 'набор картографических данных', 'url': url, 'licence': LICENCE_URL, 'sha256': sha,
-            'file': 'тайл целиком' if geo['cols'] >= 1200 and geo['rows'] >= 3600 else 'вырезка тайла той же сетки (без пересчёта)',
+            'kind': 'набор картографических данных', 'url': url, **({'urls': urls} if len(urls) > 1 else {}), 'licence': LICENCE_URL, 'sha256': sha,
+            'file': ('тайл целиком' if geo['cols'] >= 1200 and geo['rows'] >= 3600 else 'вырезка тайла той же сетки (без пересчёта)')
+                    + ('' if all(abs(v) <= 0.0005 for v in short) else '; часть рамки — в соседнем тайле, его данных нет: поле обрезано по краю тайла'),
             'notice': NOTICE, 'disclaimer': DISCLAIMER,
             'what': 'цифровая модель поверхности (радар TanDEM-X, съёмка 2010–2015 гг.): в лесах и городе — верх крон и крыш',
         },
         'method': cfg['method'],
+        **({'door': False} if cfg.get('door') is False else {}),   # no door from the film's titles onto this ground (it opens from its plan and by its link)
         'sha256': {'heights': hashlib.sha256(ground.tobytes()).hexdigest(), 'marks': hashlib.sha256(marks.astype(np.uint8).tobytes()).hexdigest(),
                    'ground': hashlib.sha256((ground_json + '\n').encode()).hexdigest(),
                    'streams': hashlib.sha256((streams_json + '\n').encode()).hexdigest()},
@@ -373,4 +444,5 @@ def main(cfg, argv):
         raise SystemExit('usage: python3 -I tools/terrain_%s.py <%s.tif or a cut-out of it covering BBOX %s> [--debug DIR]\n'
                          'the tile: %s' % (cfg['id'], tile, cfg['bbox'], url))
     debug = argv[argv.index('--debug') + 1] if '--debug' in argv else None
-    build(cfg, argv[0], debug)
+    files = [a for i, a in enumerate(argv) if not a.startswith('--') and not (i and argv[i - 1] == '--debug')]
+    build(cfg, files, debug)

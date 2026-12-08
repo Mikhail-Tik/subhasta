@@ -3,10 +3,12 @@
 
     python3 -I tools/terrain_smolensk.py <file> [--debug DIR]
 
-<file> is the Copernicus DEM GLO-30 tile N54 E032 (2400 × 3600 points, 1.5″ × 1″):
+<file>… are the Copernicus DEM GLO-30 tiles N54 E031 and N54 E032 (the box crosses the 32nd meridian), whole or as cut-outs on
+the same grid (not resampled):
     https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N54_00_E032_00_DEM/Copernicus_DSM_COG_10_N54_00_E032_00_DEM.tif
-or a cut-out of it that covers BBOX on the same grid (not resampled). Its georeference is read from the file itself
-(tools/terrain_dem.py), so either is taken. The file is not kept in the repository; its sha256 goes into the manifest.
+    https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N54_00_E031_00_DEM/Copernicus_DSM_COG_10_N54_00_E031_00_DEM.tif
+Their georeference is read from the files (tools/terrain_dem.py) and they are joined on one grid; a cut-out made past its tile's edge
+reads 0 there and is not taken. The files are not kept in the repository; their sha256 go into the manifest.
 
 The box: the walled city of 1595–1602 in the middle; the suburbs the French stormed on 5 (17) August (Krasninskoe, Mstislavskoe,
 Roslavlskoe, Nikolskoe, Rachevka); the heights south of the city where their batteries stood; the right bank of the Dnieper with
@@ -25,7 +27,9 @@ ORIGIN = (54.782, 32.048)                 # the frame's centre: the middle of th
 
 CFG = {
     'id': 'smolensk', 'battleId': 'smolensk', 'name': 'Смоленск и его предместья',
-    'bbox': BBOX, 'origin': ORIGIN, 'tileTitle': 'тайл N54 E032',
+    'bbox': BBOX, 'origin': ORIGIN, 'min_valid': 50.0, 'urban': 3,   # the city's blocks: an opening over 3 points (≈ 90 m)
+      # a cut-out past its tile's edge reads 0 there: no data
+    'tileTitle': 'тайлы N54 E031 и N54 E032',
     'river': {'name': 'Днепр', 'in': 'west', 'out': 'east', 'rise': 0.6, 'reach': 6},
     'marks': {'1': 'современный покров снят оценкой (город, сады, лес)', '2': 'полоса края покрова, заполнена с обеих сторон',
               '4': 'вода: Днепр и пруды сегодня (русло и берега 1812 г. — по планам, не по этой модели)',
@@ -38,6 +42,8 @@ CFG = {
         'Днепр — самый низкий путь через квадрат с запада на восток; его поверхность отмечена как вода сегодняшнего русла.',
         'Водотоки — по стоку с рельефа (понижения залиты, сток к круче из 8 соседей, водосбор от 0,4 км²).',
         'Насыпи железных дорог и улиц XIX–XX вв. остались в высотах.',
+        'Квадрат лежит на двух тайлах (N54 E031 и N54 E032); шов по 32-му меридиану проверен: столбцы идут подряд, перепад через шов '
+        '(медиана 0,7 м, 95 % — 3,4 м) не больше, чем между соседними столбцами рядом (0,7 и 4,1 м), средней ступеньки нет (±0,3 м).',
     ],
 }
 

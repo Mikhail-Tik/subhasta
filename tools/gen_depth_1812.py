@@ -176,8 +176,62 @@ for it in P.get('itineraries', []):
         out.append(st)
     out.sort(key=lambda s: s['from'])
     stops_of[it['person_id']] = out
+# ───────── v53: sovereigns of the synchrony and where they were ─────────
+# data/research/v53/persons_figures.json: people the v40 reading did not have (the heads of the other states of 1812), their
+# stops by the day, and further stops of people already here. Every line keeps its edition, page and flag.
+V53 = os.path.join(ROOT, 'data', 'research', 'v53', 'persons_figures.json')
+R53 = json.load(open(V53, encoding='utf-8')) if os.path.exists(V53) else {}
+def cite53(sources):
+    """the first source is the record's; the others are named in its citation"""
+    eds, first, rest = R53['editions'], sources[0], sources[1:]
+    e = eds[first['edition']]
+    detail = ('с. %s' % first['page'] if re.match(r'^[\d*–-]+$', first['page']) else first['page']) + (': «%s»' % first['quote'] if first.get('quote') else '') + ('; %s' % first['note'] if first.get('note') else '')
+    if rest: detail += '; также: ' + '; '.join('%s, %s' % (eds[r['edition']]['author_or_institution'].split(' (')[0], ('с. %s' % r['page']) if re.match(r'^[\d*–-]+$', r['page']) else r['page']) for r in rest)
+    return cite({'source_type': e['source_type'], 'author_or_institution': e['author_or_institution'], 'title': e['title'], 'read_url': e.get('read_url', ''),
+                 'citation_detail': cut(detail, 420), 'flag': first.get('flag', 'S')})
+def stops53(lst):
+    out = []
+    for q in lst:
+        pl = place(q['place_ru'], q['lat'], q['lng'])
+        st = {'from': q['from_ns'], 'place': pl, 'what': cut(q['what_ru'], 120), 'provenance': cite53(q['sources'])}
+        if iso(q.get('to_ns')): st['to'] = q['to_ns']
+        out.append(st)
+    return out
+for x in R53.get('persons', []):
+    if x['id'] in ids: log.append('v53 person already here: %s' % x['id']); continue
+    rp = cite53(x['role_sources'])
+    rec = {'id': x['id'], 'name': x['name_ru'], 'short': x['short_ru'], 'side': x['side'] if x['side'] == 'civil' else SIDE.get(x['side'], 'civil'), 'nameOriginal': x['name_orig'],
+           'rank': x['rank_ru'], 'role': cut(x['role_ru'], 450), 'roleProvenance': rp, 'provenance': [rp]}
+    people.append(rec); ids.add(rec['id'])
+    if x.get('stops'): stops_of[x['id']] = stops53(x['stops'])
+for x in R53.get('extra_stops', []):
+    stops_of[x['person_id']] = sorted(stops_of.get(x['person_id'], []) + stops53(x['stops']), key=lambda q: q['from'])
 for rec in people:
     if stops_of.get(rec['id']): rec['stops'] = stops_of[rec['id']]
+# schema 2.4 (a proposal): the look of a person and the state he heads, from the same register
+def look53(f):
+    out = {'basis': 'reconstruction', 'drawing': f['drawing']}
+    for k in ('over', 'sash', 'stars', 'carried', 'hair', 'build', 'horse'):
+        if f.get(k) is not None: out[k] = f[k]
+    span = lambda q: {'battleId': q['battle'], 'from': q['frm'], 'to': q['to']}
+    if f.get('postures'): out['postures'] = [{**span(q), 'pose': q['pose'], 'text': cut(q['text'], 320), 'evidence': q['evidence'], 'provenance': cite53(q['sources'])} for q in f['postures']]
+    if f.get('suite'):
+        out['suite'] = []
+        for q in f['suite']:
+            c = {**span(q), 'name': q['name'], 'text': cut(q['text'], 320), 'evidence': q['evidence'], 'provenance': cite53(q['sources'])}
+            if q.get('person_id') in ids: c['personId'] = q['person_id']
+            if q.get('count'): c['count'] = q['count']
+            out['suite'].append(c)
+    out['parts'] = [{'part': q['part'], 'text': cut(q['text'], 600), 'evidence': q['evidence'], 'provenance': cite53(q['sources'])} for q in f['parts']]
+    out['provenance'] = [out['parts'][0]['provenance']]
+    return out
+by_id = {r['id']: r for r in people}
+for f in R53.get('figures', []):
+    if f['person_id'] in by_id: by_id[f['person_id']]['figure'] = look53(f)
+    else: log.append('v53 figure for an unknown person: %s' % f['person_id'])
+for x in R53.get('persons', []) + R53.get('realms', []):
+    r, pid = (x['realm'] if isinstance(x.get('realm'), dict) else x), x.get('id') or x.get('person_id')
+    if pid in by_id: by_id[pid]['realm'] = {'title': r['title'], 'realm': r['realm'], 'seat': place(r['seat']['place_ru'], r['seat']['lat'], r['seat']['lng']), 'provenance': cite53(x.get('sources') or x['role_sources'])}
 for pid in stops_of:
     if pid not in ids: log.append('a route for an unknown person: %s' % pid)
 
@@ -617,7 +671,7 @@ for rec in battles:
 V52 = os.path.join(ROOT, 'data', 'research', 'v52')
 def v52_battle(reg):
     import math
-    eds, T, b = reg['editions'], reg['tie'], reg['battle']
+    eds, T, b = reg.get('editions_battle') or reg['editions'], reg['tie'], reg['battle']
     R = 6371008.8 * math.pi / 180
     lat0, lng0 = T['anchor_ll']; ax, ay = T['anchor_px']; s = T['scale_m_per_px']; th = math.radians(T.get('turn_deg', 0.0))
     def ll(px):
@@ -634,14 +688,17 @@ def v52_battle(reg):
         return cite({'source_type': e['source_type'], 'author_or_institution': e['author_or_institution'], 'title': e['title'],
                      'read_url': e.get('read_url', ''), 'citation_detail': cut(detail, 300), 'flag': first.get('flag', 'S')})
     plan_of = lambda key: reg['plans'][key]
+    # a record placed off the plan carries its own point (`ll`) and says how it was placed (`placed`)
+    pt = lambda q: ll(q['px']) if q.get('px') else {'lat': q['ll'][0], 'lng': q['ll'][1]}
+    how = lambda q, extra, read_from=None: cut(q['placed'], 220) if q.get('placed') else placed(extra, read_from)
     def placed(extra=None, read_from=None):
         p = plan_of(read_from or T['plan'])
         head = '%s (%s)' % (p['title'], p['in']) if p.get('in') else p['title']
         return cut('%s%s; %s' % (head, (': ' + extra) if extra else '', T['placed']), 220)
     feats = []
     for f in b['features']:
-        r = {'id': f['id'], 'kind': f['kind'], 'name': cut(f['name'], 60), 'placed': placed(f.get('placed_extra')), 'provenance': prov(f['sources'])}
-        if f.get('px'): r['point'] = ll(f['px'])
+        r = {'id': f['id'], 'kind': f['kind'], 'name': cut(f['name'], 60), 'placed': how(f, f.get('placed_extra')), 'provenance': prov(f['sources'])}
+        if f.get('px') or f.get('ll'): r['point'] = pt(f)
         if f.get('line_px'): r['line'] = [ll(q) for q in f['line_px']]
         if f.get('evidence'): r['evidence'] = f['evidence']
         feats.append(r)
@@ -657,7 +714,7 @@ def v52_battle(reg):
     for u in b['units']:
         pos = []
         for q in u['positions']:
-            r = {'time': q['time'], 'coord': ll(q['px']), 'state': q['state'], 'placed': placed(q.get('note'), q.get('plan')), 'evidence': q.get('evidence', 'mentioned'), 'provenance': prov(q['sources'])}
+            r = {'time': q['time'], 'coord': pt(q), 'state': q['state'], 'placed': how(q, q.get('note'), q.get('plan')), 'evidence': q.get('evidence', 'mentioned'), 'provenance': prov(q['sources'])}
             if q.get('time_label'): r['timeLabel'] = cut(q['time_label'], 80)
             if q['date_ns'] != day0: r['date'] = q['date_ns']
             pos.append(r)
@@ -669,7 +726,7 @@ def v52_battle(reg):
         units.append(rec)
     hq = []
     for h in b.get('hq', []):
-        r = {'who': h['who'], 'time': h['time'], 'coord': ll(h['px']), 'place': cut(h['place'], 80), 'placed': placed(h.get('placed_note')),
+        r = {'who': h['who'], 'time': h['time'], 'coord': pt(h), 'place': cut(h['place'], 80), 'placed': how(h, h.get('placed_note')),
              'evidence': h.get('evidence', 'mentioned'), 'provenance': prov(h['sources'])}
         if h.get('person_id') in ids: r['personId'] = h['person_id']
         if h['date_ns'] != day0: r['date'] = h['date_ns']
@@ -696,6 +753,34 @@ if os.path.isdir(V52):
         rec = v52_battle(reg)
         battles = [x for x in battles if x['id'] != rec['id']] + [rec]
         log.append('v52 %s: %d units, %d phases, %d features from %s' % (rec['id'], len(rec['units']), len(rec['phases']), len(rec['features']), name))
+
+# ───────── v53: the battles read off the plans of Bogdanovich's history; the sides' plans and the outcomes ─────────
+# data/research/v53/<battle>_1812.json has the v52 shape (plans, tie, battle): the places are pixels of the plan bound into the
+# volume, tied for now by the package's reference point of the place (±1 km, said in every record). plans_1812.json adds to
+# battles already in the package the phases «Замысел …» and «Итог …» that «Тактика сверху» (chrono/src/core/tactics.ts) reads —
+# each an ordinary phase with its edition, page, flag and evidence label.
+V53 = os.path.join(ROOT, 'data', 'research', 'v53')
+if os.path.isdir(V53):
+    for name in sorted(os.listdir(V53)):
+        if not name.endswith('.json'): continue
+        reg = json.load(open(os.path.join(V53, name), encoding='utf-8'))
+        if 'battle' in reg and 'tie' in reg:
+            rec = v52_battle(reg)
+            battles = [x for x in battles if x['id'] != rec['id']] + [rec]
+            log.append('v53 %s: %d units, %d phases, %d features from %s' % (rec['id'], len(rec['units']), len(rec['phases']), len(rec['features']), name))
+    for name in sorted(os.listdir(V53)):
+        reg = json.load(open(os.path.join(V53, name), encoding='utf-8')) if name.endswith('.json') else {}
+        for ph in reg.get('phases', []):
+            b = next((x for x in battles if x['id'] == ph['battle']), None)
+            if not b: log.append('v53 phase for an unknown battle: %s' % ph['battle']); continue
+            first, e = ph['sources'][0], reg['editions'][ph['sources'][0]['edition']]
+            detail = 'с. %s' % first['page'] + (': «%s»' % first['quote'] if first.get('quote') else '') + ('; %s' % first['note'] if first.get('note') else '')
+            if ph['sources'][1:]: detail += '; также: ' + '; '.join('%s, с. %s' % (reg['editions'][r['edition']]['author_or_institution'], r['page']) for r in ph['sources'][1:])
+            r = {'time': ph['time'], 'title': cut(ph['title'], 90), 'text': cut(ph['text'], 320), 'evidence': ph.get('evidence', 'mentioned'),
+                 'provenance': cite({'source_type': e['source_type'], 'author_or_institution': e['author_or_institution'], 'title': e['title'], 'read_url': e.get('read_url', ''), 'citation_detail': cut(detail, 300), 'flag': first.get('flag', 'S')})}
+            if ph.get('time_label'): r['timeLabel'] = cut(ph['time_label'], 80)
+            if ph['date_ns'] != b['date']['start']: r['date'] = ph['date_ns']
+            b['phases'] = sorted([x for x in b['phases'] if x['title'] != r['title']] + [r], key=lambda x: (x.get('date', b['date']['start']), x['time']))
 
 for ev in chronicle:
     if any(b['id'] == ev['id'] for b in battles): ev['battleId'] = ev['id']

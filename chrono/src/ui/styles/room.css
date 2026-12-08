@@ -130,7 +130,7 @@
   .cg-r-pair{grid-template-columns:minmax(0,1fr)}
   .cg-r-line{grid-template-columns:minmax(0,1fr) auto}
   .cg-r-line .cg-r-date{grid-column:1 / -1}
-  .cg-open-sheet .cg-top,.cg-open-sheet .cg-title,.cg-open-sheet .cg-quote{visibility:hidden}
+  .cg-open-sheet .cg-title,.cg-open-sheet .cg-quote{visibility:hidden}
 }
 
 /* ───────── the open pages as tabs; the five shelves ───────── */

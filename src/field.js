@@ -31,8 +31,18 @@ function fldProj(p,W,H){if(FLD.view==='top'){const k=Math.min(W,H)/7200*FLD.zoom
 /* v46: a battle that ChronoGlobe (chrono/) has on its measured ground opens there — the relief, the plan of the time tied to it, the
    corps battalion by battalion, the smoke, the narrator. This canvas scheme stays for the battles ChronoGlobe has not reached yet, and
    inside an artifact, where the chrono/ folder is not published beside the page. */
-const FLD_CHRONO={borodino:'chrono/#ground-borodino'};
+const FLD_CHRONO={borodino:'chrono/#ground-borodino',smolensk:'chrono/#ground-smolensk'};   /* v54: Smolensk has its measured ground too */
 const fldChrono=id=>FLD_CHRONO[id]&&!inArtifact()?FLD_CHRONO[id]:null;
+/* v52: the best view the time machine has of each battle, so that none is a dead end. ChronoGlobe's ground at 1:1 first (Borodino, and
+   Shevardino, whose redoubt stands on the same measured field); while the ground of the others is in the works: ChronoGlobe's plan by the
+   hours (the battles of its cartridge — Красный is `krasnoi` here, `krasnoe` there) or the chapter of its film; then the scheme of v37;
+   then the battle's card on the globe. Inside an artifact the chrono/ folder is not beside the page: the scheme or the globe. */
+const FLD_CHRONO_VIEW={shevardino:['ground','chrono/#ground-borodino'],maloyaroslavets:['plan','chrono/#plan-maloyaroslavets'],krasnoi:['plan','chrono/#plan-krasnoe'],berezina:['plan','chrono/#plan-berezina'],tarutino:['film','chrono/#tarutino']};
+const FLD_VIEW_NAME={ground:['the ground 1:1','земля 1:1'],plan:['the plan by the hour','план по часам'],film:['a chapter of the film','глава фильма'],scheme:['a scheme','схема'],globe:['on the globe','на глобусе']};
+function fldView(id){const g=fldChrono(id);if(g)return {k:'ground',href:g};const v=FLD_CHRONO_VIEW[id];if(v&&!inArtifact())return {k:v[0],href:v[1]};if(fldHas(id))return {k:'scheme',href:null};return {k:'globe',href:null};}
+const fldViewName=k=>{const n=FLD_VIEW_NAME[k]||[k,k];return typeof ruL==='function'&&ruL()==='ru'?n[1]:n[0];};
+/* the battle's best view, opened: ChronoGlobe by its link, else the scheme, else the battle's card on the globe */
+function fldGo(id){const v=fldView(id);if(v.href){location.href=v.href;return true;}if(v.k==='scheme')return fldOpen(id,{scheme:true});if(typeof ru12Battle==='function'){ru12Battle(id);return true;}return false;}
 function fldOpen(id,opt){const cg=fldChrono(id);if(cg&&!(opt&&opt.scheme)){location.href=cg;return true;}const b=FLDX.battles&&FLDX.battles[id];if(!b)return false;opt=opt||{};FLD.on=true;FLD.id=id;FLD.b=b;FLD.sel=null;FLD.zoom=1.3;FLD.view=opt.view||'ground';FLD.now=false;FLD.head=b.head!=null?b.head:255;
   FLD.min=fldHM(opt.h)||fldM((b.hours||[])[0])||6*60;FLD.smoke=[];
   const W=(FLDX.weather||[]).filter(w=>w.date===b.date||(b.days||[]).includes(w.date));b.wx=W;b.fogUntil=W.some(w=>/fog/.test(w.sky||''))?fldHM(b.fog_until)||9*60:0;
@@ -185,5 +195,5 @@ function fldGlyph(c,kind,x,y,sc,ground,lit){const ink=ground?'rgba(40,34,26,.95)
   else if(kind==='monument'){c.fillStyle='rgba(200,196,186,.95)';c.beginPath();c.moveTo(-3,0);c.lineTo(-1.6,-22);c.lineTo(1.6,-22);c.lineTo(3,0);c.closePath();c.fill();c.fillStyle='rgba(201,164,65,.95)';c.fillRect(-1,-26,2,4);}
   else{c.fillStyle=ink;c.beginPath();c.arc(0,-3,3,0,Math.PI*2);c.fill();}
   c.restore();}
-window.__FIELD={open:(id,o)=>fldOpen(id,o),chrono:fldChrono,close:fldClose,has:fldHas,soldiers:fldSoldiers,svg:(id)=>fldSoldierSVG(fldUni(id)),state:()=>({on:FLD.on,id:FLD.id,min:FLD.min,view:FLD.view,hits:FLD.hits.length}),data:()=>FLDX,
+window.__FIELD={open:(id,o)=>fldOpen(id,o),chrono:fldChrono,view:fldView,go:fldGo,close:fldClose,has:fldHas,soldiers:fldSoldiers,svg:(id)=>fldSoldierSVG(fldUni(id)),state:()=>({on:FLD.on,id:FLD.id,min:FLD.min,view:FLD.view,hits:FLD.hits.length}),data:()=>FLDX,
   set:(o)=>{if(o.min!=null){FLD.min=o.min;fldHour();}if(o.view)FLD.view=o.view;if(o.head!=null)FLD.head=o.head;if(o.zoom)FLD.zoom=o.zoom;if(o.now!=null)FLD.now=!!o.now;},select:(id)=>{const u=FLD.b&&(FLD.b.units||[]).find(x=>x.id===id);if(u)fldSelect({k:'unit',o:u});return !!u;}};
