@@ -302,7 +302,7 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
    take the sheet's place and look: at the right on a wide screen, from the foot on a phone; the dock gives them × and Esc ───────── */
 .cg .cg-g-inspect,.cg .cg-person-card:not(.cg-sheet .cg-person-card){position:absolute;z-index:6;left:auto;right:0;top:calc(var(--strip-b) + .75rem);bottom:0;width:var(--sheet-w);max-width:none;height:auto;max-height:none;
   margin:0;padding:2.9rem 1.3rem 1.6rem;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;pointer-events:auto;user-select:text;-webkit-user-select:text;
-  transform:none;translate:none;background:rgba(9,12,18,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--hair);border-right:0;border-bottom:0;
+  transform:none!important;translate:none;background:rgba(9,12,18,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--hair);border-right:0;border-bottom:0;
   border-radius:var(--r-box) 0 0 0;box-shadow:none;color:var(--parchment);font-family:var(--sans);visibility:visible;opacity:1}
 .cg .cg-g-inspect>.cg-sheet-x,.cg .cg-person-card>.cg-sheet-x,.cg .cg-g-inspect>.cg-x,.cg .cg-person-card>.cg-x{position:absolute;top:.35rem;right:.35rem;z-index:2}
 .cg-lesson .cg-g-inspect,.cg-lesson .cg-person-card,.cg-clean .cg-g-inspect,.cg-clean .cg-person-card{display:none!important}

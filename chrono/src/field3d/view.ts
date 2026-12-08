@@ -509,9 +509,12 @@ export class FieldView {
     const size = r.getSize(this.size);
     const w = Math.max(1, size.x), h = Math.max(1, size.y), inset = this.o.inset();
     /* the sheet and the strips cover part of the picture: its centre glides into the rest */
-    const ease = 1 - Math.exp(-dt / 0.22);
-    this.insetNow.x += (((inset.right ?? 0) - inset.left) / 2 - this.insetNow.x) * ease;
-    this.insetNow.y += (inset.bottom / 2 - this.insetNow.y) * ease;
+    if (this.clean) { this.insetNow.x = 0; this.insetNow.y = 0; }   /* «Только поле»: nothing covers it, and nothing glides */
+    else {
+      const ease = 1 - Math.exp(-dt / 0.22);
+      this.insetNow.x += (((inset.right ?? 0) - inset.left) / 2 - this.insetNow.x) * ease;
+      this.insetNow.y += (inset.bottom / 2 - this.insetNow.y) * ease;
+    }
     this.camera.aspect = w / h;
     this.camera.setViewOffset(w, h, this.insetNow.x, this.insetNow.y, w, h);
     this.steer(dt);

@@ -183,7 +183,7 @@ function start(cartridge: unknown, era: string): void {
       dock.add({ id: 'view', label: 'Вид и слои', short: 'Вид', order: 40, panel: p.card, shown: () => !!ground, hint: 'Куда смотреть, слои, мерка, качество картинки, воздух этого часа' });
       dock.add({ id: 'pick', label: 'Запись', order: 70, panel: p.pick, transient: true, close: () => ground?.unpick() });
       if (p.lesson) dock.add({ id: 'ground-lesson', label: 'Урок', order: 20, panel: p.lesson, shown: () => !!ground, hint: 'Урок на земле: чьими глазами, что видно отсюда, что скрыто, что знали только из донесений' });
-      refresh();
+      refresh(); groundLink();
       if (tactics.open) g.setTactics(true); else if (film) g.setFilm(true, 'start');
     }).catch((e: unknown) => { console.error(e); closeGround(); shell.stale(); });
   };
