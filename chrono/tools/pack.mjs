@@ -6,7 +6,7 @@
      dist-artifact/tex/…            the relief files it is published with
    and copies the licences of what is built into the page to licenses/ (the page itself carries the library's notice, as its
    licence asks). Run by `npm run pack`. */
-import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -19,7 +19,9 @@ const js = assets.filter((f) => f.endsWith('.js'));
 const css = assets.filter((f) => f.endsWith('.css'));
 if (js.length !== 1 || css.length !== 1) throw new Error(`expected one script and one stylesheet, found ${js.length} and ${css.length}`);
 const script = readFileSync(join(dist, 'assets', js[0]), 'utf8').replace(/<\/script/gi, '<\\/script');
-const style = readFileSync(join(dist, 'assets', css[0]), 'utf8').replace(/<\/style/gi, '<\\/style');
+/* the fonts are files beside the page (assets/), each with its family's licence: the styles folded into the page point there */
+const fonts = assets.filter((f) => f.endsWith('.woff2'));
+const style = readFileSync(join(dist, 'assets', css[0]), 'utf8').replace(/<\/style/gi, '<\\/style').replace(/url\(\.\/([^)]+\.woff2)\)/g, 'url(assets/$1)');
 const title = (html.match(/<title>([^<]*)<\/title>/) ?? [])[1] ?? 'ChronoGlobe';
 const relief = join(root, '..', 'docs', 'img', 'relief');
 
@@ -33,8 +35,16 @@ const LICENCES = [
 ];
 mkdirSync(join(root, 'licenses'), { recursive: true });
 for (const [name, from] of LICENCES) copyFileSync(join(modules, from), join(root, 'licenses', name));
+/* the fonts and their licences, beside a page: `assets/` next to it */
+const OFL = LICENCES.filter(([name]) => name.endsWith('-OFL.txt')).map(([name]) => name);
+const besides = (dir) => {
+  rmSync(join(dir, 'assets'), { recursive: true, force: true });
+  mkdirSync(join(dir, 'assets'), { recursive: true });
+  for (const f of fonts) copyFileSync(join(dist, 'assets', f), join(dir, 'assets', f));
+  for (const name of OFL) copyFileSync(join(root, 'licenses', name), join(dir, 'assets', name));
+};
 const mit = readFileSync(join(modules, 'three', 'LICENSE'), 'utf8').trim().replace(/--+/g, '—');
-const notices = `<!--\nBuilt into this page:\nthree.js — ${mit}\n\nCormorant Garamond, Manrope, JetBrains Mono — SIL Open Font License 1.1 (the copyright and licence are in the fonts themselves; texts in chrono/licenses/).\nRelief and rivers — Natural Earth, public domain.\nRelief of the battlefields (files beside the page, field/) — produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30 (licence: chrono/licenses/copernicus-worlddem-30.txt).\n-->`;
+const notices = `<!--\nBuilt into this page:\nthree.js — ${mit}\n\nBeside this page (assets/): Cormorant Garamond, Manrope, JetBrains Mono — SIL Open Font License 1.1 (the copyright and licence are in the fonts themselves; the licence texts lie next to them).\nRelief and rivers — Natural Earth, public domain.\nRelief of the battlefields (files beside the page, field/) — produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30 (licence: chrono/licenses/copernicus-worlddem-30.txt).\n-->`;
 
 const body = (tex, audio) => `<div id="chrono"></div>\n<script>window.__CHRONO_TEX=${JSON.stringify(tex)};window.__CHRONO_AUDIO=${JSON.stringify(audio)};</script>\n<script type="module">${script}</script>`;
 
@@ -43,12 +53,14 @@ const site = `<!doctype html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\
   `<meta name="robots" content="noindex,nofollow">\n<link rel="icon" href="data:,">\n<title>${title}</title>\n${notices}\n<style>${style}</style>\n</head>\n<body>\n${body('../img/relief/', '../audio/')}\n</body>\n</html>\n`;
 mkdirSync(join(root, '..', 'docs', 'chrono'), { recursive: true });
 writeFileSync(join(root, '..', 'docs', 'chrono', 'index.html'), site);
+besides(join(root, '..', 'docs', 'chrono'));
 
 /* the artifact: its page and the relief beside it */
 const out = join(root, 'dist-artifact');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'tex', 'hd'), { recursive: true });
 mkdirSync(join(out, 'tex', 'field'), { recursive: true });
+besides(out);
 writeFileSync(join(out, 'index.html'), `<title>${title}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n${notices}\n<style>${style}</style>\n${body('tex/', 'audio/')}\n`);
 /* the close tiles of the relief the cartridges' cameras ever look at (22.5° tiles, as globe/earth.ts cuts the theatre) */
 const eras = join(root, 'src', 'data', 'eras');
@@ -92,4 +104,5 @@ for (const f of files) copyFileSync(join(relief, f), join(out, 'tex', f));
 const audioDir = join(root, '..', 'docs', 'audio');
 if (existsSync(audioDir)) cpSync(audioDir, join(out, 'audio'), { recursive: true });
 const kb = (s) => `${(Buffer.byteLength(s) / 1024).toFixed(0)} KB`;
-console.log(`packed: page ${kb(site)} (script ${kb(script)}, styles ${kb(style)}); artifact files: ${files.join(', ')}`);
+const fontKb = fonts.reduce((n, f) => n + statSync(join(dist, 'assets', f)).size, 0) / 1024;
+console.log(`packed: page ${kb(site)} (script ${kb(script)}, styles ${kb(style)}); fonts beside it ${fonts.length} files, ${fontKb.toFixed(0)} KB; artifact files: ${files.join(', ')}`);

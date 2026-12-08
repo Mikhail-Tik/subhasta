@@ -1,7 +1,8 @@
 /* tools/build-fonts.mjs — writes src/ui/styles/fonts.css.
 
    The three families of the project's constitution, Cyrillic and Latin only, WOFF2 only, read from the @fontsource packages
-   (SIL Open Font License 1.1; see LICENSES.md). Vite inlines the files, so the page asks the network for nothing.
+   (SIL Open Font License 1.1; see LICENSES.md). The build keeps them as files beside the page (assets/, with the licence texts):
+   the browser reads only the faces a screen uses, and from the page's own folder.
    Run after changing the list below:  npm run fonts */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
