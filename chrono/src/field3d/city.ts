@@ -110,7 +110,7 @@ export class City {
     if (!m) return;
     const g = this.g, gates = m.towers.filter((t) => t.gate);
     for (const w of m.walls) {
-      const card = this.card({ kick: 'Стена по плану', title: w.name, lines: [{ head: 'Что это', text: `Крепостная стена по следу плана; высота ${w.height} м, толщина ${w.thickness} м — по файлу плана (источник — в «Вид и слои»).` }], evidence: 'documented', evidenceText: 'след стены — по плану; высота и толщина — по таблице источника' });
+      const card = this.card({ kick: 'Стена по плану', title: w.name, lines: [{ head: 'Что это', text: `Крепостная стена по следу плана; высота ${w.height} м, толщина ${w.thickness} м — по файлу плана (источник — в «Вид и слои»).` }], evidence: 'documented', evidenceText: 'след стены — по плану; высота и толщина — по файлу плана, там же сказано, откуда они' });
       for (let k = 0; k < w.pts.length - 1; k++) {
         const a = w.pts[k]!, b = w.pts[k + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z), n = Math.max(1, Math.ceil(L / 8));
         for (let i = 0; i < n; i++) {
@@ -145,7 +145,7 @@ export class City {
       }
       this.add(null, t.x, t.z, t.shape === 'round' ? 6.6 : 7.4, top, card);
     }
-    const KIND: Record<string, string> = { cathedral: 'Собор', belltower: 'Колокольня', hall: 'Здание', tentchurch: 'Собор', rows: 'Торговые ряды', bridge: 'Мост', rotunda: 'Постройка' };
+    const KIND: Record<string, string> = { cathedral: 'Собор', belltower: 'Колокольня', hall: 'Здание', tentchurch: 'Собор', rows: 'Торговые ряды', bridge: 'Мост', rotunda: 'Постройка', spire: 'Башня со шпилем', domed: 'Церковь' };
     for (const b of m.buildings) {
       if (b.kind === 'bridge') continue;
       const lines = [{ head: 'Что это', text: `${KIND[b.kind] ?? 'Постройка'} по плану` }, { head: 'Где', text: b.placed ?? 'по знаку плана' }];

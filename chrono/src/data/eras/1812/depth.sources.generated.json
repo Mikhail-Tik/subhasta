@@ -463,6 +463,15 @@
   "host": "academic_edition"
  },
  {
+  "id": "kh-m-rot-christoph-melchior-c67a33",
+  "sourceType": "map_dataset",
+  "authorOrInstitution": "Х. М. Рот (Christoph Melchior Roth); экземпляр Библиотеки Конгресса",
+  "title": "Новой план столичнаго города и крепости Санктпетербурга. Nouveau plan de la ville et de la forteresse de St. Pétersbourg. 1776 (LOC 77695833)",
+  "year": 1776,
+  "url": "https://www.loc.gov/item/77695833/",
+  "host": "academic_edition"
+ },
+ {
   "id": "konstan-louis-constant-wairy-ad6bf3",
   "sourceType": "memoir",
   "authorOrInstitution": "Констан (Louis Constant Wairy), первый камердинер Наполеона",
@@ -514,6 +523,15 @@
   "title": "История Отечественной войны 1812 года, по достоверным источникам. Т. 2. СПб., 1859",
   "year": 1859,
   "url": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo72",
+  "host": "facsimile"
+ },
+ {
+  "id": "m-i-bogdanovich-6643dd",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "М. И. Богданович",
+  "title": "История царствования императора Александра I и России в его время. Т. 3. СПб., 1869",
+  "year": 1869,
+  "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand75",
   "host": "facsimile"
  },
  {
@@ -1258,5 +1276,13 @@
   "year": 1812,
   "url": "https://www.borodino.ru/wp-content/uploads/2017/08/10_zhmodikov.pdf",
   "host": "museum"
+ },
+ {
+  "id": "zhermena-de-stal-25ce28",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Жермена де Сталь",
+  "title": "Dix années d’exil. Seconde partie, chap. XX. Электронное издание Institut Coppet (Париж)",
+  "url": "https://editions.institutcoppet.org/EL/Stael-Dix-annees.pdf",
+  "host": "academic_edition"
  }
 ]

@@ -782,6 +782,19 @@ if os.path.isdir(V53):
             if ph['date_ns'] != b['date']['start']: r['date'] = ph['date_ns']
             b['phases'] = sorted([x for x in b['phases'] if x['title'] != r['title']] + [r], key=lambda x: (x.get('date', b['date']['start']), x['time']))
 
+# ───────── v57: the capitals on the ground — Petersburg by the plan of 1776 tied to the relief (tools/tie_petersburg.py) ─────────
+# data/research/v57/<city>_1812.json has the v52 shape (plans, tie, battle): a city at the eve of the war, not a battle; its places
+# are the plan's legend, its phases the cartridge's sourced records of the city.
+V57 = os.path.join(ROOT, 'data', 'research', 'v57')
+if os.path.isdir(V57):
+    for name in sorted(os.listdir(V57)):
+        if not name.endswith('_1812.json'): continue
+        reg = json.load(open(os.path.join(V57, name), encoding='utf-8'))
+        if not reg.get('battle') or not reg.get('tie'): continue
+        rec = v52_battle(reg)
+        battles = [x for x in battles if x['id'] != rec['id']] + [rec]
+        log.append('v57 %s: %d phases, %d features from %s' % (rec['id'], len(rec['phases']), len(rec['features']), name))
+
 for ev in chronicle:
     if any(b['id'] == ev['id'] for b in battles): ev['battleId'] = ev['id']
 

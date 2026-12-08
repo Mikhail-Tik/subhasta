@@ -403,7 +403,12 @@ void main() {
         float street = smoothstep(0.3, 0.6, m.r), sq = smoothstep(0.3, 0.6, m.g);
         base = mix(base, mix(earth, cob, smoothstep(0.55, 0.95, m.r)), street * 0.96);
         base = mix(base, cob * vec3(1.02, 1.0, 0.97), sq);
-        base = mix(base, mix(base, earth * 1.04, 0.5), smoothstep(0.4, 0.75, m.b) * (1.0 - street) * (1.0 - sq));
+        /* the town's open land that is neither street, square nor quarter (a bank, a waste, a garden's edge): grass, not fields */
+        vec3 grass = mix(vec3(0.47, 0.52, 0.31), vec3(0.4, 0.47, 0.29), n2(p * 0.03)) * (0.92 + 0.16 * n2(p * 0.6));
+        /* inside a quarter: trodden yards and kitchen gardens, patchy — not the furrows of a field */
+        vec3 yard = mix(earth * 1.04, grass * 0.95, smoothstep(0.35, 0.75, n2(p * 0.045) * 0.7 + n2(p * 0.21) * 0.3));
+        base = mix(base, yard, 0.92 * smoothstep(0.4, 0.75, m.b) * (1.0 - street) * (1.0 - sq));
+        base = mix(base, grass, (1.0 - smoothstep(0.3, 0.7, m.b)) * (1.0 - street) * (1.0 - sq));
       }
     }
     /* steep banks show their earth */

@@ -349,6 +349,95 @@
     "ground": "45ada10f7e56fe9c5733da87f23f684c967978cfcda193b3e57ae72ceaa4bd5b",
     "streams": "7f17107eb5df90b15acb4fc543fab5cfbd6cbaba0d74376ef641d9d3da441463"
    }
+  },
+  {
+   "battleId": "petersburg",
+   "name": "Петербург: Адмиралтейство, Нева и острова",
+   "files": {
+    "ground": "field/petersburg-ground.json",
+    "streams": "field/petersburg-streams.json"
+   },
+   "grid": {
+    "cols": 505,
+    "rows": 361,
+    "north": 59.995,
+    "west": 30.215,
+    "stepLat": 0.0002777777777777778,
+    "stepLng": 0.00041666666666666664,
+    "pixel": "point",
+    "cellMetres": [
+     23.209,
+     30.888
+    ]
+   },
+   "origin": {
+    "lat": 59.9375,
+    "lng": 30.3086
+   },
+   "bbox": [
+    59.895,
+    59.995,
+    30.215,
+    30.425
+   ],
+   "bboxWanted": [
+    59.895,
+    59.995,
+    30.215,
+    30.425
+   ],
+   "heights": {
+    "base": -20.0,
+    "unit": 0.01,
+    "encoding": "uint16 little-endian, rows from north to south",
+    "min": -5.45,
+    "max": 31.17,
+    "datum": "над уровнем моря, по геоиду модели Copernicus DEM"
+   },
+   "marks": {
+    "1": "современный покров снят оценкой (город, парки)",
+    "2": "полоса края покрова, заполнена с обеих сторон",
+    "4": "вода: Нева, её рукава, каналы и залив сегодня (уровень и набережные XIX–XX вв., не 1812 г.)",
+    "8": "водоток по рельефу (расчёт стока), не по плану 1812 г.",
+    "16-240": "класс водотока: log2 площади водосбора"
+   },
+   "stats": {
+    "coverShare": 0.572,
+    "waterShare": 0.129,
+    "stepMedian": 10.2,
+    "stepIQR": [
+     5.1,
+     13.3
+    ],
+    "stepSamples": 3307,
+    "streamKm2": 0.4
+   },
+   "source": {
+    "title": "Copernicus DEM GLO-30 (Copernicus WorldDEM-30), тайл N59 E030",
+    "author": "DLR e.V., Airbus Defence and Space GmbH; Европейский союз и ЕКА (программа Copernicus)",
+    "kind": "набор картографических данных",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N59_00_E030_00_DEM/Copernicus_DSM_COG_10_N59_00_E030_00_DEM.tif",
+    "licence": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "sha256": "3d04fc0c068275dcccd9930ac825ea3442d61676b61fbbe9bb057b4896f23510",
+    "file": "вырезка тайла той же сетки (без пересчёта)",
+    "notice": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+    "what": "цифровая модель поверхности (радар TanDEM-X, съёмка 2010–2015 гг.): в лесах и городе — верх крон и крыш"
+   },
+   "method": [
+    "Квадрат ≈ 11,7 × 11,1 км вокруг Адмиралтейства: от Смольного до Галерной гавани, от Обводного канала до Петербургской стороны.",
+    "Точки модели через 1,5″ по долготе и 1″ по широте (≈ 23 × 31 м) — те, что дала съёмка, без пересчёта.",
+    "Сегодняшний город снят оценкой: высота застройки измерена на её краях и снята; в центре высота земли — оценка с точностью до нескольких метров.",
+    "Вода — сегодняшняя: Нева, её рукава, каналы и залив по ровной воде модели и по её уровню (в пределах 1 м); намывные берега XX в. на западе в 1812 г. были водой — это не исправлено.",
+    "Водотоки — по стоку с рельефа (понижения залиты, сток к круче из 8 соседей, водосбор от 0,4 км²)."
+   ],
+   "voice": false,
+   "sha256": {
+    "heights": "8a82ff828cacbe310fa2878ba4a934114bca950ff4d6c6106aaf247cc794e757",
+    "marks": "d4f15ce537ac2eda774352613a8f1494ab1b62ccd69c7719fa3f4820faf5aea2",
+    "ground": "83e71b115c764b1714689f718d93df682ee2ed8adcd9096ae85576d05e30de00",
+    "streams": "89c6d46f68c9ba030c9987b08cc0daedc1db13e5de0031c4dda64d228663cb0b"
+   }
   }
  ]
 }

@@ -40,6 +40,7 @@ import { Grass, Trees } from './trees';
 import { City, type CityCard } from './city';
 import { buildLandmarks, landmarkNote } from './landmarks';
 import { CASTS, contactTexture, SunShadow } from './sunshadow';
+import { Horizon, readFar } from './horizon';
 import { readPlan, type CityView, type PlanLayer } from './plan1812';
 import { evidenceRu, Persons } from './persons';
 import { buildRoads, buildWorks, roadMaterial, type Village, worksMaterial, type Work } from './works';
@@ -266,6 +267,9 @@ export class FieldView {
     const base = this.o.textures, f = this.o.ground.files;
     /* the plan of the time tied to this ground, when tools/plans_1812.py made one (named after the ground's file) */
     const planFile = f.ground.replace(/-ground\.json$/, '-plan1812.json');
+    /* the land beyond the square, to the horizon (tools/horizon.py, field3d/horizon.ts) */
+    const farFile = f.ground.replace(/-ground\.json$/, '-far.json');
+    const farRaw = farFile !== f.ground ? fetch(base + farFile).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null);
     const [raw, s, planRaw] = await Promise.all([
       fetch(base + f.ground).then((r) => { if (!r.ok) throw new Error(f.ground); return r.json(); }),
       fetch(base + f.streams).then((r) => (r.ok ? r.json() : null)).catch(() => null),
@@ -375,9 +379,19 @@ export class FieldView {
     this.terrainMat = new THREE.ShaderMaterial({ uniforms: terrainUniforms, vertexShader: TERRAIN_VS, fragmentShader: TERRAIN_FS });
     const sideMat = new THREE.ShaderMaterial({ uniforms: { ...terrainUniforms, uSide: { value: 1 } }, vertexShader: TERRAIN_VS, fragmentShader: TERRAIN_FS, side: THREE.DoubleSide });
     const land = new THREE.Mesh(g.surface(), this.terrainMat);
-    const sides = new THREE.Mesh(g.sides(40), sideMat);
-    this.scene.add(land, sides);
-    this.owned.push(land.geometry, sides.geometry, this.terrainMat, sideMat);
+    /* the land to the horizon round the square; where there is none, the square's cut sides, as on a museum's relief model */
+    const far = readFar(await farRaw);
+    if (this.dead) return;
+    if (far) {
+      const hz = new Horizon(g, far, terrainUniforms);
+      this.scene.add(land, hz.mesh);
+      this.owned.push(land.geometry, this.terrainMat, sideMat, hz);
+      const q = document.createElement('p'); q.textContent = far.note; this.card.querySelector('.cg-g-how')?.append(q);
+    } else {
+      const sides = new THREE.Mesh(g.sides(40), sideMat);
+      this.scene.add(land, sides);
+      this.owned.push(land.geometry, sides.geometry, this.terrainMat, sideMat);
+    }
     /* the woods near the eye, tree by tree, and the grass at its feet */
     const lightShared = {
       uHeight: u.uHeight!, uHRect: u.uHRect!, uCurve: u.uCurve!, uSun: u.uSun!, uSunColour: u.uSunColour!, uSky: u.uSky!, uGround: u.uGround!,

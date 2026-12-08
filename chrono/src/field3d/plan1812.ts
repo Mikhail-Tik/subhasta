@@ -26,7 +26,8 @@ export interface Masonry {
   buildings: Building[];
 }
 export interface Building {
-  kind: 'cathedral' | 'belltower' | 'hall' | 'tentchurch' | 'rows' | 'bridge' | 'rotunda';
+  /** 'spire' — a tower under a gilt needle; 'domed' — a classical church under one dome (Petersburg) */
+  kind: 'cathedral' | 'belltower' | 'hall' | 'tentchurch' | 'rows' | 'bridge' | 'rotunda' | 'spire' | 'domed';
   name: string; x: number; z: number; yaw: number; w: number; l: number; h: number;
   poly?: { x: number; z: number }[];
   /** a bridge's other end */

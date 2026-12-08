@@ -9277,5 +9277,309 @@
     "certainty": "S"
    }
   ]
+ },
+ {
+  "id": "petersburg",
+  "name": "Петербург",
+  "chapterId": "eve",
+  "date": {
+   "start": "1810-12-31",
+   "precision": "day",
+   "end": "1812-08-01"
+  },
+  "centre": {
+   "lat": 59.941757,
+   "lng": 30.317165
+  },
+  "extentKm": 6.2,
+  "features": [
+   {
+    "id": "peter-paul-fortress",
+    "kind": "town",
+    "name": "Петропавловская крепость",
+    "placed": "Новой план столичнаго города и крепости Санктпетербурга. Nouveau plan de la ville et de la forteresse de St. Pétersbourg (Library of Congress, Geography and Map Division, G7064.S2 1776 .R6): красная линия крепости на…",
+    "provenance": {
+     "sourceId": "kh-m-rot-christoph-melchior-c67a33",
+     "citationDetail": "с. лист плана; «Le principaux Batimens», список на левом поле листа, № 1: «La Forteresse ou le Fort de St. Pierre»",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 59.949903,
+     "lng": 30.317115
+    },
+    "line": [
+     {
+      "lat": 59.950142,
+      "lng": 30.311428
+     },
+     {
+      "lat": 59.950547,
+      "lng": 30.31484
+     },
+     {
+      "lat": 59.951814,
+      "lng": 30.315273
+     },
+     {
+      "lat": 59.951844,
+      "lng": 30.317757
+     },
+     {
+      "lat": 59.951995,
+      "lng": 30.321049
+     },
+     {
+      "lat": 59.952115,
+      "lng": 30.321857
+     },
+     {
+      "lat": 59.950818,
+      "lng": 30.322591
+     },
+     {
+      "lat": 59.950249,
+      "lng": 30.324687
+     },
+     {
+      "lat": 59.949664,
+      "lng": 30.322802
+     },
+     {
+      "lat": 59.949357,
+      "lng": 30.32153
+     },
+     {
+      "lat": 59.948398,
+      "lng": 30.320543
+     },
+     {
+      "lat": 59.9483,
+      "lng": 30.318403
+     },
+     {
+      "lat": 59.948209,
+      "lng": 30.316428
+     },
+     {
+      "lat": 59.947632,
+      "lng": 30.312882
+     },
+     {
+      "lat": 59.947489,
+      "lng": 30.31158
+     },
+     {
+      "lat": 59.947916,
+      "lng": 30.310008
+     },
+     {
+      "lat": 59.949257,
+      "lng": 30.310262
+     },
+     {
+      "lat": 59.949632,
+      "lng": 30.309363
+     },
+     {
+      "lat": 59.950142,
+      "lng": 30.311428
+     }
+    ],
+    "evidence": "documented"
+   },
+   {
+    "id": "peter-paul-cathedral",
+    "kind": "town",
+    "name": "Петропавловский собор",
+    "placed": "Новой план столичнаго города и крепости Санктпетербурга. Nouveau plan de la ville et de la forteresse de St. Pétersbourg (Library of Congress, Geography and Map Division, G7064.S2 1776 .R6); по плану Петербурга 1776…",
+    "provenance": {
+     "sourceId": "kh-m-rot-christoph-melchior-c67a33",
+     "citationDetail": "с. лист плана; «Le principaux Batimens», список на левом поле листа, № 2: «Eglise Cathédrale de St. Pierre & St. Paul ou est la sepulture des Empereurs & Impératrices de Russie»",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 59.94984,
+     "lng": 30.317923
+    },
+    "evidence": "documented"
+   },
+   {
+    "id": "admiralty",
+    "kind": "town",
+    "name": "Адмиралтейство",
+    "placed": "Новой план столичнаго города и крепости Санктпетербурга. Nouveau plan de la ville et de la forteresse de St. Pétersbourg (Library of Congress, Geography and Map Division, G7064.S2 1776 .R6); по плану Петербурга 1776…",
+    "provenance": {
+     "sourceId": "kh-m-rot-christoph-melchior-c67a33",
+     "citationDetail": "с. лист плана; «Le principaux Batimens», список на левом поле листа, № 4: «College de l'Amirauté & chantier pour la Construction des vaisseaux de Guerre & des Fregattes»",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 59.937657,
+     "lng": 30.309222
+    },
+    "evidence": "documented"
+   },
+   {
+    "id": "winter-palace",
+    "kind": "town",
+    "name": "Зимний дворец",
+    "placed": "Новой план столичнаго города и крепости Санктпетербурга. Nouveau plan de la ville et de la forteresse de St. Pétersbourg (Library of Congress, Geography and Map Division, G7064.S2 1776 .R6); по плану Петербурга 1776…",
+    "provenance": {
+     "sourceId": "kh-m-rot-christoph-melchior-c67a33",
+     "citationDetail": "с. лист плана; «Le principaux Batimens», список на левом поле листа, № 5: «Le Nouveau Palais d'Hiver de S. M. Imperiale»",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 59.940413,
+     "lng": 30.314961
+    },
+    "evidence": "documented"
+   },
+   {
+    "id": "senate",
+    "kind": "town",
+    "name": "Сенат",
+    "placed": "Новой план столичнаго города и крепости Санктпетербурга. Nouveau plan de la ville et de la forteresse de St. Pétersbourg (Library of Congress, Geography and Map Division, G7064.S2 1776 .R6); по плану Петербурга 1776…",
+    "provenance": {
+     "sourceId": "kh-m-rot-christoph-melchior-c67a33",
+     "citationDetail": "с. лист плана; «Le principaux Batimens», список на левом поле листа, № 8: «Le Senat»",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 59.936145,
+     "lng": 30.300867
+    },
+    "evidence": "documented"
+   },
+   {
+    "id": "peter-monument-square",
+    "kind": "town",
+    "name": "Площадь для конной статуи Петра I",
+    "placed": "Новой план столичнаго города и крепости Санктпетербурга. Nouveau plan de la ville et de la forteresse de St. Pétersbourg (Library of Congress, Geography and Map Division, G7064.S2 1776 .R6): в 1776 г. площадь только…",
+    "provenance": {
+     "sourceId": "kh-m-rot-christoph-melchior-c67a33",
+     "citationDetail": "с. лист плана; «Le principaux Batimens», список на левом поле листа, № 9: «Place, destinée à y placer la Statue Equestre de PIERRE le grand sur un Rochér transporté de Lachta 12 Verstes de Petersbourg»",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 59.936959,
+     "lng": 30.303042
+    },
+    "evidence": "documented"
+   },
+   {
+    "id": "isaac-church",
+    "kind": "town",
+    "name": "Исаакиевская церковь",
+    "placed": "Новой план столичнаго города и крепости Санктпетербурга. Nouveau plan de la ville et de la forteresse de St. Pétersbourg (Library of Congress, Geography and Map Division, G7064.S2 1776 .R6): в 1776 г. церковь строится…",
+    "provenance": {
+     "sourceId": "kh-m-rot-christoph-melchior-c67a33",
+     "citationDetail": "с. лист плана; «Le principaux Batimens», список на левом поле листа, № 10: «Nouvelles Eglise d'Isaac que fait bâtir l'Imperatrice»",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 59.934117,
+     "lng": 30.307046
+    },
+    "evidence": "documented"
+   },
+   {
+    "id": "kazan-church",
+    "kind": "town",
+    "name": "Церковь Казанской Божией Матери",
+    "placed": "Новой план столичнаго города и крепости Санктпетербурга. Nouveau plan de la ville et de la forteresse de St. Pétersbourg (Library of Congress, Geography and Map Division, G7064.S2 1776 .R6): место — по плану 1776 г.…",
+    "provenance": {
+     "sourceId": "kh-m-rot-christoph-melchior-c67a33",
+     "citationDetail": "с. лист плана; «Le principaux Batimens», список на левом поле листа, № 19: «Eglise Grecque de la St. Vierge Marie de Kasan»; также: Жермена де Сталь, с. 265 электронного издания",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 59.934625,
+     "lng": 30.326174
+    },
+    "evidence": "documented"
+   },
+   {
+    "id": "stone-shops",
+    "kind": "town",
+    "name": "Новые каменные лавки для купцов",
+    "placed": "Новой план столичнаго города и крепости Санктпетербурга. Nouveau plan de la ville et de la forteresse de St. Pétersbourg (Library of Congress, Geography and Map Division, G7064.S2 1776 .R6); по плану Петербурга 1776…",
+    "provenance": {
+     "sourceId": "kh-m-rot-christoph-melchior-c67a33",
+     "citationDetail": "с. лист плана; «Le principaux Batimens», список на левом поле листа, № 23: «Nouvelles Boutiques de pierre pour les Marchands»",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 59.933612,
+     "lng": 30.333462
+    },
+    "evidence": "documented"
+   }
+  ],
+  "phases": [
+   {
+    "time": "12:00",
+    "title": "Тариф 1810 года",
+    "text": "Континентальная система тяготит Россию. Её новый тариф вызывает неудовольствие Наполеона; он начинает готовиться к войне.",
+    "evidence": "documented",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-6643dd",
+     "citationDetail": "с. 102–108: «Континентальная система и переговоры о ней. Неудовольствие Наполеона по поводу тарифа 1810 года. Приготовления его к войне»",
+     "certainty": "S"
+    },
+    "timeLabel": "конец 1810 г.; день и час не названы"
+   },
+   {
+    "time": "12:00",
+    "title": "Союз со Швецией",
+    "text": "Подписан союзный трактат России со Швецией — за три месяца до вторжения. Подписи — графа Румянцева и графа Левенгельма.",
+    "evidence": "documented",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-6643dd",
+     "citationDetail": "с. 155–161, прим. 11; союзный трактат 24-го марта (5-го апреля) за подписью графа Румянцева и графа Левенгельма",
+     "certainty": "S"
+    },
+    "timeLabel": "24 марта (5 апреля) 1812 г.; час не назван",
+    "date": "1812-04-05"
+   },
+   {
+    "time": "11:00",
+    "title": "Госпожа де Сталь у Кутузова",
+    "text": "Жермена де Сталь навещает Кутузова накануне его отъезда к армии: «старец с изящными манерами и живым лицом». «Не знаю, обнимала ли я победителя или мученика» (перевод редакции).",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "zhermena-de-stal-25ce28",
+     "citationDetail": "с. 264–265 электронного издания: «J’allai le voir la veille de son départ»",
+     "certainty": "S"
+    },
+    "timeLabel": "август 1812 г., накануне отъезда Кутузова к армии; дня Сталь не называет",
+    "date": "1812-08-01"
+   },
+   {
+    "time": "12:00",
+    "title": "Кутузов молится в Казанской церкви",
+    "text": "Перед отъездом Кутузов идёт молиться в церковь Казанской Божией Матери, и весь народ, идущий следом, кричит ему, чтобы он спас Россию (перевод редакции).",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "zhermena-de-stal-25ce28",
+     "citationDetail": "с. 265 электронного издания: «Avant de partir, le général Kutusow alla faire sa prière dans l’église de Notre-Dame de Kazan»",
+     "certainty": "S"
+    },
+    "timeLabel": "август 1812 г., перед отъездом Кутузова к армии; дня Сталь не называет",
+    "date": "1812-08-01"
+   }
+  ],
+  "units": [],
+  "hq": [],
+  "strengths": [],
+  "losses": [],
+  "method": "Это не сражение, а столица накануне войны: что решалось и что видели в Петербурге — по Богдановичу (1869) и запискам госпожи де Сталь. Главные здания — по списку и знакам плана 1776 г., привязанного к рельефу по воде Невы (±150 м); их облик и дома вдоль улиц — реконструкция. Что построено между 1776 и 1812 гг., план не показывает.",
+  "provenance": [
+   {
+    "sourceId": "m-i-bogdanovich-6643dd",
+    "citationDetail": "с. 102–108: «Континентальная система и переговоры о ней. Неудовольствие Наполеона по поводу тарифа 1810 года. Приготовления его к войне»",
+    "certainty": "S"
+   }
+  ]
  }
 ]

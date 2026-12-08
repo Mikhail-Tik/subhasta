@@ -1483,3 +1483,16 @@ its first screen that the page is a film.
   land (`#define landMaterial(...) landMaterialLit(..., lit)` in LAND_MATERIAL_GLSL). `contactTexture(built)` — footprints
   blurred into an R8 texture, `uContact*` on the land. `builtFrom` now spans the drawn box only.
 
+## 48. v58: the horizon and Petersburg (8 December 2026)
+
+- `tools/horizon.py` → `field/<id>-far.json` beside each ground: `{near, far}` grids (rows × cols, north/west/step in degrees), `base`,
+  packed uint16 (14 bits height in 0.5 m over `base`, 2 bits class: 0 land, 1 wood, 2 water, 3 town), `source`, `classes`, `note`.
+  `field3d/horizon.ts`: `readFar(raw)`, `sample(f, lat, lng)` (near grid first, then far), `new Horizon(ground, far, terrainUniforms)`
+  — one mesh (`aSeam` = offset from the square, fade; `aClass` = wood, water, town) with its own shader that reuses LAND_GLSL,
+  LAND_MATERIAL_GLSL and AIR_GLSL; `view.ts` loads it with the ground and falls back to `g.sides()` when the file is missing.
+- Petersburg: `tools/terrain_petersburg.py` → `tools/tie_petersburg.py <jp2> --write` (tie in the register) →
+  `tools/blocks_petersburg.py <jp2> --write` → `tools/plan_petersburg.py` → `tools/gen_depth_1812.py` (reads `data/research/v57/*_1812.json`
+  like v52). The register's `buildings` take `from_px`/`to_px` (a hall along its axis) or `px` + `yaw_from_px`; the plan file is the
+  same shape as Moscow's. `works.ts` kinds: `spire` (square shaft in tiers, cupola, gilt needle to `h`), `domed` (body, drum, low dome,
+  lantern).
+
