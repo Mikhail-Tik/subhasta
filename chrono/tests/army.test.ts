@@ -42,6 +42,35 @@ describe('the armies of Borodino on the ground', () => {
     expect(b2).toEqual(a);
     expect(a.length).toBeGreaterThan(0);                               // somebody is firing at 08:05
     const p = crowd.pose(army.of('ru-7-corps')!.parts[0]!.row);
-    expect(p.alive).toBe(1);
+    expect(p.alive).toBeGreaterThan(0.4); expect(p.alive).toBeLessThanOrEqual(1);
+  });
+  it('lays no more men on the ground than the documented losses, and keeps them where they fell', () => {
+    const { army } = build();
+    expect(army.ledger.length).toBe(2);
+    for (const l of army.ledger) {
+      /* the lowest whole-battle figure of the side: not the bulletin's partial counts */
+      const whole = b.losses.filter((x) => x.side === l.side && x.men! >= 0.15 * Math.min(...b.strengths.filter((s) => s.side === l.side).map((s) => s.men!)));
+      expect(l.figure).toBe(Math.min(...whole.map((x) => x.men!)));
+      expect(l.ceiling).toBeLessThanOrEqual(l.figure);
+      expect(l.fallen).toBeLessThanOrEqual(l.ceiling);
+      expect(l.fallen).toBeGreaterThan(0);
+    }
+    /* the fallen of a unit only grow with the hour */
+    let last = 0;
+    for (let h = 5; h <= 20; h++) { const n = army.fallenBy('ru-7-corps', h * 3600); expect(n).toBeGreaterThanOrEqual(last); last = n; }
+    expect(last).toBeLessThanOrEqual(Math.ceil(army.of('ru-7-corps')!.men * 0.6) + army.of('ru-7-corps')!.gunners);
+  });
+  it('poses every part the same at a second whether the clock jumped there or played up to it', () => {
+    const { army, crowd } = build();
+    const eye = new THREE.Vector3(1100, 2, -200);
+    const snap = (): string => JSON.stringify(army.units.flatMap((a) => a.parts.map((p) => crowd.pose(p.row))), (_, v) => (typeof v === 'number' ? Math.round(v * 1e6) / 1e6 : v));
+    for (const t of [7.5 * 3600, 9.75 * 3600 + 37, 10.5 * 3600 + 11, 15.98 * 3600, 17.2 * 3600]) {
+      army.update(t, eye);
+      const jumped = snap();
+      army.update(4 * 3600, eye);
+      for (let s = t - 90; s < t; s += 7.3) army.update(s, eye);
+      army.update(t, eye);
+      expect(snap()).toBe(jumped);
+    }
   });
 });

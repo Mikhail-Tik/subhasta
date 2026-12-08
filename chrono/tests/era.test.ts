@@ -100,4 +100,26 @@ describe('the 1812 package', () => {
     typo.chapters[0].titel = 'Неман';
     expect(checkEra(typo).errors.length).toBeGreaterThan(0);
   });
+  /* schema 2.4 (a proposal): the look of a person */
+  it('draws a person only from the sources: a colour needs the words for it, a rider a horse, a suite its battle', () => {
+    const pkg = verdict.pkg!;
+    const nap = pkg.people!.find((p) => p.id === 'napoleon')!, kut = pkg.people!.find((p) => p.id === 'kutuzov')!;
+    expect(nap.figure?.drawing.headgear).toBe('bicorne');
+    expect(kut.figure?.drawing.coat).toBe('unknown');           // no witness names the colour of his frock coat
+    for (const p of pkg.people!) for (const q of p.figure?.parts ?? []) expect(['documented', 'mentioned', 'reconstruction']).toContain(q.evidence);
+    for (const id of ['francis-i', 'frederick-william-iii', 'charles-xiii', 'karl-johan', 'mahmud-ii', 'prince-regent', 'madison']) expect(pkg.people!.find((p) => p.id === id)?.realm, id).toBeTruthy();
+    const edit = (f: (p: Record<string, any>) => void): string => { const c = JSON.parse(JSON.stringify(era1812)); f(c.people.find((p: { id: string }) => p.id === 'kutuzov')); return checkEra(c).errors.join(' '); };
+    expect(edit((p) => { p.figure.drawing.coat = '#1f3d2b'; p.figure.parts = p.figure.parts.filter((q: { part: string }) => q.part !== 'coat'); })).toMatch(/цвет мундира без слов источника/);
+    expect(edit((p) => { delete p.figure.horse; })).toMatch(/верхом, а конь не описан/);
+    expect(edit((p) => { p.figure.suite[0].battleId = 'nowhere'; })).toMatch(/нет сражения «nowhere»/);
+    expect(edit((p) => { p.figure.postures[0].to = '04:00'; })).toMatch(/конец не позже начала/);
+    expect(edit((p) => { p.figure.parts[0].provenance.sourceId = 'no-such-book'; })).not.toBe('');
+  });
+  it('still reads a cartridge of 2.3 without a look', () => {
+    const c = JSON.parse(JSON.stringify(era1812));
+    c.schemaVersion = '2.3';
+    for (const p of c.people) { delete p.figure; delete p.realm; }
+    expect(checkEra(c).errors).toEqual([]);
+    expect(loadEra(c).people.size).toBe(c.people.length);
+  });
 });

@@ -213,3 +213,13 @@
 @media (max-width:760px),(max-aspect-ratio:4/5){
   .cg-chip.cg-chip-gl{top:calc(var(--top) + 2.8rem);bottom:auto}
 }
+
+/* the man of a headquarters: how he stands, what he wears, who is beside him — each line with its label and its source */
+.cg-g-pick:has(.cg-person-card) { max-height: min(72vh, 640px); overflow-y: auto; width: min(420px, 92vw); }
+.cg-person-card { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.cg-person-card h4 { margin: 0 0 6px; font: 600 15px/1.25 'Cormorant Garamond', serif; color: #f2ece1; }
+.cg-person-card p { margin: 0 0 6px; }
+.cg-person-card small { display: block; opacity: 0.62; font-size: 11px; line-height: 1.35; }
+.cg-person-card .cg-ev { font-style: normal; font: 500 10px/1 'JetBrains Mono', monospace; letter-spacing: 0.04em; text-transform: uppercase; padding: 1px 0 1px 6px; }
+.cg-person-card .cg-ev-documented { color: #d4af37; } .cg-person-card .cg-ev-mentioned { color: #7fa6c9; } .cg-person-card .cg-ev-reconstruction { color: #c9c2b4; opacity: 0.8; }
+.cg-g-suite { font-style: italic; }

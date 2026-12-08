@@ -24,7 +24,7 @@ import { GroundLesson, type Seen } from './lesson';
 import { sight } from './sight';
 import { AIR_GLSL, airOf, dayOfYear, localSun, MATERIAL, skyDome } from './common';
 import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from './crowd';
-import { Army } from './army';
+import { ARMY_NOTES, Army } from './army';
 import { Director } from './director';
 import { Cover } from './cover';
 import { Ground, groundBytes, type GroundManifest, ShadowMap, type Stream, TERRAIN_FS, TERRAIN_VS } from './ground';
@@ -34,6 +34,7 @@ import { Smoke } from './smoke';
 import { Fire } from './fire';
 import { Grass, Trees } from './trees';
 import { readPlan, type PlanLayer } from './plan1812';
+import { evidenceRu, Persons } from './persons';
 import { buildRoads, buildWorks, roadMaterial, type Village, worksMaterial, type Work } from './works';
 import './view.css';
 
@@ -99,6 +100,8 @@ export class FieldView {
   private army: Army | null = null;
   private smoke: Smoke | null = null;
   private fire: Fire | null = null;
+  /** the commanders themselves where the records put their headquarters, and those beside them (field3d/persons.ts) */
+  private persons: Persons | null = null;
   /** the battle's time in seconds: everything on the ground is a function of it; it runs at `rate` × real time when live */
   private sec = 0;
   private rate = 1;
@@ -221,6 +224,7 @@ export class FieldView {
     });
     /* the armies of the records, and the smoke of their fire */
     this.army = new Army(this.o.battle, g, crowd, this.o.ix, 1, works);
+    for (const t of this.army.ledgerNotes()) { const p = document.createElement('p'); p.textContent = t; this.card.querySelector('.cg-g-how')?.append(p); }
     this.smoke = new Smoke(crowd.uniforms, 14000);
     this.scene.add(this.smoke.mesh);
     this.owned.push(this.smoke);
@@ -299,6 +303,9 @@ export class FieldView {
     this.trees = new Trees(g, cover, lightShared, 1100);
     this.grass = new Grass(lightShared, cover.tex, g.grid);
     this.scene.add(this.trees.mesh, this.grass.mesh);
+    this.persons = new Persons({ battle: this.o.battle, ix: this.o.ix, heightAt: (x, z) => g.heightAt(x, z), toLocal: (la, ln) => g.toLocal(la, ln), facing: (x, z, side) => this.facing(x, z, side), shared: lightShared });
+    this.scene.add(this.persons.group);
+    this.owned.push(this.persons);
     let q: Quality = 'auto';
     try { const v = localStorage.getItem('cg-ground-quality'); if (v === 'high' || v === 'mid' || v === 'low') q = v; } catch { /* no storage */ }
     this.setQuality(q);
@@ -390,8 +397,9 @@ export class FieldView {
     (cu.uMistGlow!.value as THREE.Color).copy(air.sunColour).multiplyScalar(0.6 * Math.min(1, up * 10));
     (cu.uSunAir!.value as THREE.Vector3).copy(this.sunNow);
     this.drawAir();
-    this.units = unitsAt(b, this.sec / 60).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
-    /* the roads the units came by (dashed) and where they are going (an arrow), laid on the ground */
+    /* the roads the units came by (dashed) and where they are going (an arrow), laid on the ground — as of the minute, so the
+       lines are the same whether the clock jumped to it or played into it */
+    this.units = unitsAt(b, Math.floor(this.sec / 60)).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
     const lines: Line[] = [];
     for (const x of this.units) {
       const col = new THREE.Color(this.colourOf(x.u.side));
@@ -856,6 +864,12 @@ export class FieldView {
       const chief = /Кутузов|Наполеон/.test(who);
       if (on || ((!lesson || chief) && free({ x: s[0] + 18, y: s[1] - 52, w: who.length * 8 + 8, h: 17 }))) labels.push(`<text class="cg-g-who" data-k="hq:${esc(who)}" x="${(s[0] + 19).toFixed(1)}" y="${(s[1] - 39).toFixed(1)}">${esc(who)}</text>`);
     }
+    /* those the sources name beside a commander: their names from near by (field3d/persons.ts) */
+    if (!lesson && this.persons) for (const a of this.persons.at(this.sec / 60)) {
+      if (a.chief || Math.hypot(a.x - cam.position.x, a.z - cam.position.z) > 120) continue;
+      const s = project(a.x, a.y + a.tall + 0.25, a.z);
+      if (s && free({ x: s[0] - a.name.length * 3.4, y: s[1] - 14, w: a.name.length * 6.8, h: 15 })) labels.push(`<text class="cg-g-uname cg-g-suite" text-anchor="middle" data-k="hq:${esc(a.who)}" x="${s[0].toFixed(1)}" y="${(s[1] - 3).toFixed(1)}">${esc(a.name)}</text>`);
+    }
     if (lesson) for (const a of attackers.sort((p, q) => p.d - q.d)) { if (labels.length >= 5) break; if (free(a.box)) labels.push(a.svg); }
     this.marks.innerHTML = out.join('') + labels.join('');
     if (lesson) this.drawLesson();
@@ -943,7 +957,7 @@ export class FieldView {
     if (!p) { el.hidden = true; return; }
     const prov = p.kind === 'place' ? p.f.provenance : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.provenance : p.prov;
     const src = prov ? this.o.ix.provenance(prov) : null;
-    const key = p.kind === 'place' ? `p${p.f.id}` : p.kind === 'unit' ? `u${p.x.u.id}${p.x.record}` : `h${p.who}`;
+    const key = p.kind === 'place' ? `p${p.f.id}` : p.kind === 'unit' ? `u${p.x.u.id}${p.x.record}` : `h${p.who}${this.persons?.at(this.sec / 60).filter((a) => a.who === p.who).map((a) => a.from).join('.') ?? ''}`;
     if (el.dataset.key === key && !el.hidden) return;
     el.dataset.key = key;
     const title = p.kind === 'place' ? p.f.name : p.kind === 'unit' ? p.x.u.name : p.who;
@@ -972,6 +986,23 @@ export class FieldView {
       dress.className = 'cg-g-men';
       dress.textContent = au.plate ? `Форма — образец: «${au.plate.name}» (${au.plate.army}), не форма именно этой части.` : 'Форма не раскрашена: образца в альбоме пакета нет.';
       el.querySelector('.cg-g-src')!.before(men, dress);
+    }
+    const sum = p.kind === 'hq' ? this.persons?.summary(p.who, this.sec / 60) : null;
+    if (sum) {
+      /* the man himself: how he stands at this hour, what he wears part by part, who is beside him — each with its label and source */
+      const box = document.createElement('section');
+      box.className = 'cg-person-card';
+      const h = document.createElement('h4'); h.textContent = sum.rank ? `${sum.title} — ${sum.rank}` : sum.title;
+      box.append(h);
+      for (const l of sum.lines) {
+        const row = document.createElement('p'); row.className = 'cg-g-men';
+        const b = document.createElement('b'); b.textContent = `${l.head}. `;
+        row.append(b, l.text);
+        if (l.evidence) { const e = document.createElement('i'); e.className = `cg-ev cg-ev-${l.evidence}`; e.textContent = ` ${evidenceRu(l.evidence)}`; row.append(e); }
+        if (l.source) { const c = document.createElement('small'); c.textContent = ` ${l.source}`; row.append(c); }
+        box.append(row);
+      }
+      el.querySelector('.cg-g-src')!.after(box);
     }
     el.querySelector('.cg-g-x')!.addEventListener('click', () => { this.picked = null; this.ring(); this.drawPick(); });
     el.hidden = false;
@@ -1061,8 +1092,8 @@ export class FieldView {
       'Укрепления: батарея Раевского — люнет по размерам французского плана 1812 г. в разборе А. А. Парамоновой и А. Л. Александровского (2023, с. 132): фасы по 72 м, фланки по 19 м, горжа закрыта двойным бревенчатым палисадом, 18 орудий; угол на исходящем — реконструкция. Флеши и Шевардинский редут — пока схема в справочной точке (±1 км).',
       'Покров 1812 года в рамке плана Неелова (1839) — леса, дороги и сёла с плана (привязка ±68 м); вне рамки и под ней — реконструкция. План Лабома (1814) — полевой набросок 5–6 сентября; к рельефу пока не привязан. Правила реконструкции: лес — где радарная съёмка видит полог сегодня (участки от гектара), но не у укреплений и не в деревнях; луга — на днищах долин, куда стекает утренний туман, и вдоль ручьёв; кусты — на крутых склонах оврагов; у деревень — дворы и огороды; остальное — пашня трёх полей полосами: рожь сжата (жнивьё), озимое поле вспахано и засеяно, овёс убирают (конец августа по старому стилю). Деревья в лесу — ель, берёза, сосна, осина, дуб в долях смешанного леса; трава и жнивьё у ног. Всё это — допущение, не съёмка 1812 года.',
       'Синие линии — водотоки, найденные по стоку воды с рельефа, а не ручьи с карты 1812 года. Заштриховано — Можайское водохранилище (1960); долина под ним неизвестна.',
-      'Знаки частей стоят там, куда их ставят записи плана, между записями — по прямой. Шаг между записями — уставной, а не средний (реконструкция): в атаку часть выходит так, чтобы прийти ко времени записи, идёт обыкновенным шагом и последние 120 м бежит (конница — 200 м галопом); любое другое движение — сразу, шагом.',
-      'Войска на земле: каждая часть записей — батальоны по две линии (конница — эскадроны, казаки — сотни врассыпную) и батареи впереди. Численность — по записи части в пакете на день сражения, с источником; где её нет, — условная схема по уровню (корпус — 16 батальонов по 500, дивизия — 8), и карточка части это говорит. Строй и огонь — реконструкция по уставу: в атаку — колоннами, в обороне первая линия развёрнута; первая линия стоящей части даёт залп каждые 24 с, пока противник ближе километра; батареи — выстрел каждые 40 с, орудие за орудием (0–3 с между соседями); у каждого залпа и выстрела свой дым. Ядро летит по дуге, касается земли и рикошетит: там, где оно бьёт, взлетают комья и пыль; ближе 350 м орудие бьёт картечью веером. Темп «один-два выстрела в минуту» и полезная дальность «около 1000 м» — по карточке Музея армии (Париж), с. 2; скорость ядра у дула (400 м/с), сопротивление воздуха и потеря скорости на рикошете — реконструкция: таблиц стрельбы эпохи в пакете пока нет. Конница в атаку идёт шагом, с 600 м — рысью, с 250 м — галопом, последние 60 м — карьером; порядок аллюров — по строю эпохи, скорости — реконструкция. Кнопка «×¼» замедляет время боя: полёт ядра виден целиком. Форма — образец того же рода войск той же стороны из альбома пакета; где образца нет, сукно не раскрашено (штриховка).',
+      ...ARMY_NOTES,
+      'Войска на земле: каждая часть записей — батальоны по две линии (конница — эскадроны, казаки — сотни врассыпную) и батареи впереди. Численность — по записи части в пакете на день сражения, с источником; где её нет, — условная схема по уровню (корпус — 16 батальонов по 500, дивизия — 8), и карточка части это говорит. У каждого залпа и выстрела свой дым; орудия батареи стреляют одно за другим (0–3 с между соседями). Ядро летит по дуге, касается земли и рикошетит: там, где оно бьёт, взлетают комья и пыль; ближе 350 м орудие бьёт картечью веером. Темп «один-два выстрела в минуту» и полезная дальность «около 1000 м» — по карточке Музея армии (Париж), с. 2; скорость ядра у дула (400 м/с), сопротивление воздуха и потеря скорости на рикошете — реконструкция: таблиц стрельбы эпохи в пакете пока нет. Кнопка «×¼» замедляет время боя: полёт ядра виден целиком. Форма — образец того же рода войск той же стороны из альбома пакета; где образца нет, сукно не раскрашено (штриховка); масть коней в источниках не названа — кони гнедые разных оттенков.',
       'Мерка — 500 человек в три шеренги, фронт ≈ 103 м: чтобы видеть размеры поля. Это не часть из источника; цвета сукна не раскрашены (штриховка).',
       'Солнце — расчёт на этот час по местному солнечному времени. Туман, мгла, дым и дождь — по записям пакета: у каждого метка достоверности и источники со страницей (блок «Воздух этого часа»). Как густо и как долго — чтение слов источника, не измерение; ветра записи не дают — штиль.',
       `${m.source.notice}. ${m.source.disclaimer}.`,
@@ -1112,8 +1143,9 @@ export class FieldView {
     const tier = q === 'auto' ? (touch ? 'low' : 'high') : q;
     this.post.quality = q === 'auto' ? 'auto' : q;
     if (q === 'auto') this.post.scale = touch ? 0.7 : 1;
-    const t = { high: { near: 2500, mid: 8000, far: 160000, trees: 1100, grass: 1 }, mid: { near: 1200, mid: 4000, far: 80000, trees: 800, grass: 0.5 },
-      low: { near: 400, mid: 1500, far: 30000, trees: 500, grass: 0 } }[tier];
+    /* the figures in full (about 1300 triangles a man) and simplified (about 300): field3d/crowd.ts */
+    const t = { high: { near: 1600, mid: 6000, far: 160000, trees: 1100, grass: 1 }, mid: { near: 700, mid: 2500, far: 80000, trees: 800, grass: 0.5 },
+      low: { near: 200, mid: 900, far: 30000, trees: 500, grass: 0 } }[tier];
     if (this.crowd) Object.assign(this.crowd.budget, { near: t.near, mid: t.mid, far: t.far });
     this.trees?.setRadius(t.trees);
     if (this.terrainMat) this.terrainMat.uniforms.uTreeR!.value = t.trees;
