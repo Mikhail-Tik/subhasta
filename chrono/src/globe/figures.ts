@@ -12,9 +12,10 @@ import type { Frame } from '../core/frame';
 import { isoToJdn } from '../core/calendar';
 import { llToVec } from '../core/math';
 import type { Box } from './labels';
+import { cameo, PersonCard } from './personcard';
 
 export interface FigurePick { kind: 'person' | 'unit' | 'event'; id: string }
-interface Mark { key: string; pick: FigurePick; el: HTMLButtonElement; rank: number; w: number; h: number; shown: boolean }
+interface Mark { key: string; pick: FigurePick; el: HTMLButtonElement; rank: number; w: number; h: number; shown: boolean; x: number; y: number; scale: number }
 
 /* the leaders who are always marked, and those marked only from near */
 const FIRST = new Set(['napoleon', 'alexander-i', 'kutuzov']);
@@ -24,25 +25,40 @@ export class Figures {
   private readonly v = new THREE.Vector3();
   private readonly toCam = new THREE.Vector3();
   private readonly lines: Track[];
+  /** a person's card: who he is, where he is on the film's day, what the sources say of his look */
+  private readonly card: PersonCard;
+  private day = 0;
+  private size = { w: 0, h: 0 };
 
   constructor(private readonly root: HTMLElement, private readonly ix: EraIndex, private readonly pick: (p: FigurePick) => void) {
     this.lines = ix.tracks.filter((k) => k.operational);
+    this.card = new PersonCard(root, ix, (id) => this.pick({ kind: 'person', id }));
+    addEventListener('keydown', this.onKey);
   }
 
-  private mark(key: string, pick: FigurePick, cls: string, label: string, rank: number): Mark {
+  private readonly onKey = (e: KeyboardEvent): void => { if (e.key === 'Escape') this.card.hide(); };
+
+  private mark(key: string, pick: FigurePick, cls: string, label: string, rank: number, medal?: string): Mark {
     let m = this.marks.get(key);
     if (!m) {
       const el = document.createElement('button');
       el.type = 'button'; el.className = `cg-fig ${cls}`;
       const dot = document.createElement('i'), name = document.createElement('span');
       name.textContent = label;
-      el.append(dot, name);
+      if (medal) el.insertAdjacentHTML('afterbegin', medal); else el.append(dot);
+      el.append(name);
       el.setAttribute('aria-label', label);
-      el.addEventListener('click', (e) => { e.stopPropagation(); this.pick(pick); });
+      /* a person answers with his card (and the card opens his page); a column and a fight open their records */
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const mk = this.marks.get(key);
+        if (pick.kind === 'person' && mk) { if (this.card.open === pick.id) this.card.hide(); else this.card.show(pick.id, this.day, mk.x, mk.y, this.size.w, this.size.h); }
+        else this.pick(pick);
+      });
       el.addEventListener('pointerdown', (e) => e.stopPropagation());
       this.root.append(el);
       const r = el.getBoundingClientRect();
-      m = { key, pick, el, rank, w: r.width || 80, h: r.height || 20, shown: false };
+      m = { key, pick, el, rank, w: r.width || 80, h: r.height || 20, shown: false, x: 0, y: 0, scale: 1 };
       this.marks.set(key, m);
     }
     return m;
@@ -51,15 +67,25 @@ export class Figures {
   /** Places the marks of this frame. `near` is 0 from far and 1 at the ground. Returns the room the marks take. */
   update(frame: Frame, camera: THREE.PerspectiveCamera, width: number, height: number, distanceKm: number, keep: Box[], hide: boolean, cap = Infinity): Box[] {
     const want: { m: Mark; lat: number; lng: number }[] = [];
+    this.day = frame.day; this.size = { w: width, h: height };
+    this.card.fill(frame.day);
+    if (hide) this.card.hide();
     const near = distanceKm < 1600, ground = distanceKm < 700;
     if (!hide) {
+      /* a head of state is marked from any height with his medallion, larger as the eye comes down: where his record puts him on
+         this day, else at the seat of his court (a broken ring: the court's place, not his own) */
+      const grow = 1 + 0.75 * Math.min(1, Math.max(0, (4200 - distanceKm) / 3400));
       for (const p of this.ix.people.values()) {
-        if (!near && !FIRST.has(p.id)) continue;
+        const head = !!p.realm;
+        if (!near && !FIRST.has(p.id) && !head) continue;
         const fix = this.ix.personAt(p.id, frame.day);
-        if (!fix) continue;
+        if (!fix && !head) continue;
         const side = this.ix.pkg.factions.find((f) => f.id === p.side);
-        const m = this.mark(`p:${p.id}`, { kind: 'person', id: p.id }, `cg-fig-person cg-fig-${side?.color ?? 'parchment'}`, p.short.split(' ').pop() ?? p.short, FIRST.has(p.id) ? 0 : 2);
-        want.push({ m, lat: fix.at.lat, lng: fix.at.lng });
+        const m = this.mark(`p:${p.id}`, { kind: 'person', id: p.id }, `cg-fig-person cg-fig-${side?.color ?? 'parchment'}${head ? ' cg-fig-medal' : ''}`,
+          head ? p.short : p.short.split(' ').pop() ?? p.short, FIRST.has(p.id) ? 0 : head ? 1 : 2, head ? cameo(p, p.id) : undefined);
+        if (head) { m.el.classList.toggle('cg-fig-seat', !fix); if (m.scale !== grow) { m.scale = grow; m.el.style.setProperty('--m', grow.toFixed(2)); } }
+        const at = fix ? fix.at : p.realm!.seat.coord;
+        want.push({ m, lat: at.lat, lng: at.lng });
       }
       if (near) {
         for (const k of this.lines) {
@@ -98,10 +124,10 @@ export class Figures {
       const p = this.v.clone().project(camera);
       const x = (p.x + 1) / 2 * width, y = (1 - p.y) / 2 * height;
       if (p.z > 1 || x < 8 || x > width - 8 || y < 8 || y > height - 8) continue;
-      const box: Box = { x: x - 6, y: y - m.h / 2, w: m.w + 10, h: m.h };
+      const k = m.scale, box: Box = { x: x - 6, y: y - (m.h * k) / 2, w: m.w + 10 + (k - 1) * 26, h: m.h * k };
       const hit = (k: Box): boolean => box.x < k.x + k.w && box.x + box.w > k.x && box.y < k.y + k.h && box.y + box.h > k.y;
       if (keep.some(hit) || taken.some(hit)) continue;
-      taken.push(box); on.add(m.key);
+      taken.push(box); on.add(m.key); m.x = x; m.y = y;
       m.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
     }
     for (const m of this.marks.values()) {
@@ -112,5 +138,5 @@ export class Figures {
   }
 
   measure(): void { for (const m of this.marks.values()) { const r = m.el.getBoundingClientRect(); if (r.width) { m.w = r.width; m.h = r.height; } } }
-  dispose(): void { for (const m of this.marks.values()) m.el.remove(); this.marks.clear(); }
+  dispose(): void { for (const m of this.marks.values()) m.el.remove(); this.marks.clear(); this.card.dispose(); removeEventListener('keydown', this.onKey); }
 }

@@ -620,7 +620,39 @@ export interface Person {
   posts?: PersonPost[];          // должности и командования с датами
   stops?: PersonStop[];          // маршрут: где он был (ставка, ночлег), по датам
   portrait?: PortraitRecord;     // портрет эпохи в музее: запись, а не картинка
+  /** 2.4 (предложение) — облик: во что одет, конь, телосложение; чего источник не называет, то не раскрашено */
+  figure?: PersonFigure;
+  /** 2.4 (предложение) — глава державы: титул, держава, столица двора */
+  realm?: PersonRealm;
   provenance: Provenance[];      // общая опора записи
+}
+/** Глава державы в эпоху. `seat` — столица двора (справочная точка): где сам государь был в названный день, говорят `stops`. */
+export interface PersonRealm { title: string; realm: string; seat: PlaceRef; provenance: Provenance }
+
+/* ───────── 2.4 (предложение, 7 декабря 2026 г.): облик человека ─────────
+   Рисунок фигуры — реконструкция по словам источников, как рисунок мундира в альбоме. Цвет стоит только там, где его называет
+   источник; иначе 'unknown' — часть рисуется нераскрашенной. Слова источников лежат рядом по частям (`parts`), каждая деталь —
+   со своей меткой достоверности и ссылкой. */
+export type FigurePartName = UniformPartName | 'overcoat' | 'sash' | 'orders' | 'hair' | 'face' | 'build' | 'horse' | 'saddlecloth';
+export interface FigurePart { part: FigurePartName; text: string; evidence: Evidence; provenance: Provenance }
+/** Как он был в названные часы сражения: верхом, стоя или сидя — по записи; `text` — экранная строка, до 320 знаков. */
+export interface FigurePosture { battleId: Id; from: ClockTime; to: ClockTime; pose: 'mounted' | 'standing' | 'seated'; text: string; evidence: Evidence; provenance: Provenance }
+/** Кто был при нём в эти часы: названный источником человек (`personId`, если он есть в пакете) или безымянные офицеры (`count`). */
+export interface FigureCompanion { battleId: Id; from: ClockTime; to: ClockTime; name: string; personId?: Id; count?: number; text: string; evidence: Evidence; provenance: Provenance }
+export interface PersonFigure {
+  basis: 'reconstruction';
+  drawing: UniformDrawing;       // мундир под верхним платьем: покрой и цвета по словам источников
+  over?: { kind: 'redingote' | 'surtout' | 'greatcoat' | 'cloak'; colour: string };   // верхнее платье и его цвет
+  sash?: { colour: string; worn: 'waist' | 'shoulder' };                              // шарф
+  stars?: number;                // звёзды орденов на груди
+  carried?: 'nagaika' | 'telescope' | 'cane';
+  hair?: { colour: string; style: 'short' | 'thin' | 'bald' | 'long' };
+  build?: { heightCm?: number; tall?: boolean; girth?: 'slender' | 'average' | 'stout' };
+  horse?: { coat: string; colour: string; name?: string; marks?: string; bridle?: 'snaffle' | 'curb'; saddlecloth?: string };
+  postures?: FigurePosture[];
+  suite?: FigureCompanion[];
+  parts: FigurePart[];           // слова источников по частям
+  provenance: Provenance[];
 }
 export interface PersonPost {
   from?: IsoDate; to?: IsoDate;
@@ -820,7 +852,7 @@ export interface ChronicleEvent {
 }
 
 export interface SynchronyCartridge {
-  schemaVersion: '2.0' | '2.1' | '2.2' | '2.3';  // меняется только вместе с миграцией картриджей; 2.1 добавляет глубину эпохи, 2.2 — метку
+  schemaVersion: '2.0' | '2.1' | '2.2' | '2.3' | '2.4';  // 2.4 — облик человека и глава державы (предложение); меняется только вместе с миграцией картриджей; 2.1 добавляет глубину эпохи, 2.2 — метку
                                          // достоверности и воздух сражения, 2.3 — уроки, пожары и архивные листы; ни одна не отнимает прежнего
   eraId: string;
   title: string;

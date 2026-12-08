@@ -176,8 +176,62 @@ for it in P.get('itineraries', []):
         out.append(st)
     out.sort(key=lambda s: s['from'])
     stops_of[it['person_id']] = out
+# ───────── v53: sovereigns of the synchrony and where they were ─────────
+# data/research/v53/persons_figures.json: people the v40 reading did not have (the heads of the other states of 1812), their
+# stops by the day, and further stops of people already here. Every line keeps its edition, page and flag.
+V53 = os.path.join(ROOT, 'data', 'research', 'v53', 'persons_figures.json')
+R53 = json.load(open(V53, encoding='utf-8')) if os.path.exists(V53) else {}
+def cite53(sources):
+    """the first source is the record's; the others are named in its citation"""
+    eds, first, rest = R53['editions'], sources[0], sources[1:]
+    e = eds[first['edition']]
+    detail = ('с. %s' % first['page'] if re.match(r'^[\d*–-]+$', first['page']) else first['page']) + (': «%s»' % first['quote'] if first.get('quote') else '') + ('; %s' % first['note'] if first.get('note') else '')
+    if rest: detail += '; также: ' + '; '.join('%s, %s' % (eds[r['edition']]['author_or_institution'].split(' (')[0], ('с. %s' % r['page']) if re.match(r'^[\d*–-]+$', r['page']) else r['page']) for r in rest)
+    return cite({'source_type': e['source_type'], 'author_or_institution': e['author_or_institution'], 'title': e['title'], 'read_url': e.get('read_url', ''),
+                 'citation_detail': cut(detail, 420), 'flag': first.get('flag', 'S')})
+def stops53(lst):
+    out = []
+    for q in lst:
+        pl = place(q['place_ru'], q['lat'], q['lng'])
+        st = {'from': q['from_ns'], 'place': pl, 'what': cut(q['what_ru'], 120), 'provenance': cite53(q['sources'])}
+        if iso(q.get('to_ns')): st['to'] = q['to_ns']
+        out.append(st)
+    return out
+for x in R53.get('persons', []):
+    if x['id'] in ids: log.append('v53 person already here: %s' % x['id']); continue
+    rp = cite53(x['role_sources'])
+    rec = {'id': x['id'], 'name': x['name_ru'], 'short': x['short_ru'], 'side': x['side'] if x['side'] == 'civil' else SIDE.get(x['side'], 'civil'), 'nameOriginal': x['name_orig'],
+           'rank': x['rank_ru'], 'role': cut(x['role_ru'], 450), 'roleProvenance': rp, 'provenance': [rp]}
+    people.append(rec); ids.add(rec['id'])
+    if x.get('stops'): stops_of[x['id']] = stops53(x['stops'])
+for x in R53.get('extra_stops', []):
+    stops_of[x['person_id']] = sorted(stops_of.get(x['person_id'], []) + stops53(x['stops']), key=lambda q: q['from'])
 for rec in people:
     if stops_of.get(rec['id']): rec['stops'] = stops_of[rec['id']]
+# schema 2.4 (a proposal): the look of a person and the state he heads, from the same register
+def look53(f):
+    out = {'basis': 'reconstruction', 'drawing': f['drawing']}
+    for k in ('over', 'sash', 'stars', 'carried', 'hair', 'build', 'horse'):
+        if f.get(k) is not None: out[k] = f[k]
+    span = lambda q: {'battleId': q['battle'], 'from': q['frm'], 'to': q['to']}
+    if f.get('postures'): out['postures'] = [{**span(q), 'pose': q['pose'], 'text': cut(q['text'], 320), 'evidence': q['evidence'], 'provenance': cite53(q['sources'])} for q in f['postures']]
+    if f.get('suite'):
+        out['suite'] = []
+        for q in f['suite']:
+            c = {**span(q), 'name': q['name'], 'text': cut(q['text'], 320), 'evidence': q['evidence'], 'provenance': cite53(q['sources'])}
+            if q.get('person_id') in ids: c['personId'] = q['person_id']
+            if q.get('count'): c['count'] = q['count']
+            out['suite'].append(c)
+    out['parts'] = [{'part': q['part'], 'text': cut(q['text'], 600), 'evidence': q['evidence'], 'provenance': cite53(q['sources'])} for q in f['parts']]
+    out['provenance'] = [out['parts'][0]['provenance']]
+    return out
+by_id = {r['id']: r for r in people}
+for f in R53.get('figures', []):
+    if f['person_id'] in by_id: by_id[f['person_id']]['figure'] = look53(f)
+    else: log.append('v53 figure for an unknown person: %s' % f['person_id'])
+for x in R53.get('persons', []) + R53.get('realms', []):
+    r, pid = (x['realm'] if isinstance(x.get('realm'), dict) else x), x.get('id') or x.get('person_id')
+    if pid in by_id: by_id[pid]['realm'] = {'title': r['title'], 'realm': r['realm'], 'seat': place(r['seat']['place_ru'], r['seat']['lat'], r['seat']['lng']), 'provenance': cite53(x.get('sources') or x['role_sources'])}
 for pid in stops_of:
     if pid not in ids: log.append('a route for an unknown person: %s' % pid)
 

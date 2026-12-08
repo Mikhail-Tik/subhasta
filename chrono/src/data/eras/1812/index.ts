@@ -45,7 +45,7 @@ import c7 from './chapters/07-berezina.json';
 
 /** Untyped on purpose: JSON becomes a SynchronyCartridge only by passing through the loader. */
 export const era1812: unknown = {
-  ...era, schemaVersion: '2.3', sources: [...sources, ...authorities, ...gridSources, ...depthSources, ...lessonSources], regions, synchrony, artworks,
+  ...era, schemaVersion: '2.4', sources: [...sources, ...authorities, ...gridSources, ...depthSources, ...lessonSources], regions, synchrony, artworks,
   vectors: [...generated, ...authored, ...columns], chapters: [c1, c2, c3, c4, c5, c6, c7],
   people, forces, arms, equipment, uniforms, battles, chronicle,
   lessons: lessonPack.lessons, fires: lessonPack.fires, archive: lessonPack.archive,

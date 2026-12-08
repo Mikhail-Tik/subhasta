@@ -1372,3 +1372,22 @@ its first screen that the page is a film.
   `headgear`, `musket`, `sword`, `officer`, `horseBody`, `rider`, `gun`); palette parts `P` (20 columns).
 - `chrono/src/field3d/view.ts` — hooks only: the card's notes, trails by the minute, quality budgets, `.cg-g-inspect` on pause.
 - `chrono/tools/measure.mjs` — the row «the ground: a second jumped to = played to».
+
+## 45. v53: the men themselves — looks from the sources, figures at the headquarters, medallions and the person's card (7 December 2026)
+
+- Register `data/research/v53/persons_figures.json` → `tools/gen_depth_1812.py` (`cite53`, `stops53`, `look53`): new people, further stops,
+  `figure` and `realm`. The first source of a line is its provenance; the others are named in its citation.
+- Schema 2.4, a proposal: `Person.figure` (`drawing: UniformDrawing`, `over`, `sash`, `stars`, `carried`, `hair`, `build`, `horse`,
+  `postures[]` and `suite[]` by a battle's hours, `parts[]` with evidence and provenance) and `Person.realm` (title, realm, seat).
+  `core/validate.ts`: a colour needs a part with the source's words, a mounted posture a described horse, hours and battle must exist.
+- `field3d/persons.ts`: `lookOf()` maps a figure to colours by part (null → hatched, as uniforms without a plate); `manOnFoot()` and
+  `horseAndMan()` put a figure together from geometry.ts's exported pieces (legs, arms, the hero horse, the rider) and their own
+  (trunk without kit, redingote, bicorne en bataille with cockade, forage cap, sash, star, nagaika, stool, a head of rounded pieces);
+  poses are baked per bone on the CPU; every figure's hours are a vertex attribute and the shader folds away those not there; a head's
+  turn, a horse's nod and tail are functions of `uTime`. `Persons.at(minutes)`, `Persons.summary(who, minutes)`. Hook in `view.ts`:
+  construction after the trees, names of the suite within 120 m, the summary in the headquarters' pick card.
+- `globe/figures.ts` + `globe/personcard.ts`: a person with `realm` is marked from any height by a cameo drawn from his `figure`
+  (`cameo()`), scaled by the camera's distance, at his stop of the day or at the seat (class `cg-fig-seat`); a person's mark opens
+  `PersonCard` (today by record, the chronicle and headquarters of the day, role, look part by part, portrait record), which follows
+  the film's day and opens the room's page.
+
