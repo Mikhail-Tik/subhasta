@@ -12,6 +12,7 @@
   },
   "activeIn": [
    "tilsit",
+   "eve",
    "neman",
    "smolensk",
    "borodino",
@@ -102,6 +103,16 @@
      },
      "modernName": "Советск"
     }
+   },
+   {
+    "chapterId": "eve",
+    "place": {
+     "name": "Бухарест",
+     "coord": {
+      "lat": 44.4268,
+      "lng": 26.1025
+     }
+    }
    }
   ]
  },
@@ -117,7 +128,23 @@
    }
   },
   "activeIn": [
-   "paris"
+   "paris",
+   "vienna"
+  ]
+ },
+ {
+  "id": "vienna",
+  "name": "Вена",
+  "kind": "capital",
+  "place": {
+   "name": "Вена",
+   "coord": {
+    "lat": 48.2082,
+    "lng": 16.3738
+   }
+  },
+  "activeIn": [
+   "vienna"
   ]
  },
  {

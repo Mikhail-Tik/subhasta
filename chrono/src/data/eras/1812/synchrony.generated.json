@@ -35,6 +35,76 @@
   ]
  },
  {
+  "id": "pushkin-napoleon-tilsit",
+  "chapterId": "tilsit",
+  "date": {
+   "start": "1821-07-01",
+   "precision": "year"
+  },
+  "regionId": "army",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "poem",
+  "headline": "«Тильзит — при звуке сем обидном…»",
+  "context": "Стихотворение Пушкина «Наполеон», написанное на смерть императора: Тильзит как последняя слава «надменного героя» и обида, которую Россия смыла 1812 годом.",
+  "excerpt": {
+   "text": "Тильзит — при звуке сем обидном\nТеперь не побледнеет росс —\nТильзит надменного героя\nПоследней славою венчал",
+   "lang": "ru",
+   "speaker": "А. С. Пушкин"
+  },
+  "provenance": {
+   "sourceId": "pushkin-soch-1903-t1",
+   "citationDetail": "«Наполеон», с. 416",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Тильзит",
+   "coord": {
+    "lat": 55.081,
+    "lng": 21.888
+   },
+   "modernName": "Советск"
+  },
+  "later": true,
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
+  "id": "bucharest-treaty-1812",
+  "chapterId": "eve",
+  "date": {
+   "start": "1812-05-28",
+   "precision": "day"
+  },
+  "regionId": "army",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "«Учинено в Бухаресте мая 16 дня 1812 года»",
+  "context": "Заключительные строки мирного трактата с Турцией и начало его ратификации Александром I — по Полному собранию законов. Через 27 дней Великая армия перейдёт Неман.",
+  "excerpt": {
+   "text": "Учинено в Бухаресте Маия 16 дня 1812 года. Ратификация. Того ради Наше Императорское Величество, по довольном рассмотрении вышепрописанного договора вечного мира, подтвердили и ратификовали оный",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "psz-1-t32",
+   "citationDetail": "т. 32, с. 322",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Бухарест",
+   "coord": {
+    "lat": 44.4268,
+    "lng": 26.1025
+   }
+  },
+  "people": [
+   "alexander-i",
+   "kutuzov"
+  ]
+ },
+ {
   "id": "barclay-order-troops-june-1812",
   "chapterId": "neman",
   "date": {
@@ -2977,5 +3047,107 @@
     "lng": 2.3522
    }
   }
+ },
+ {
+  "id": "pushkin-v-parizhe-ross",
+  "chapterId": "paris",
+  "date": {
+   "start": "1814-07-01",
+   "precision": "year"
+  },
+  "regionId": "paris",
+  "lens": "literature",
+  "kind": "reflection",
+  "form": "poem",
+  "headline": "«В Париже росс!» — лицеист Пушкин, 1814",
+  "context": "«Воспоминания в Царском Селе»: пятнадцатилетний Пушкин пишет о пожаре Москвы и о русских в Париже. «Герой с улыбкой примиренья» — Александр I.",
+  "excerpt": {
+   "text": "В Париже росс! Где факел мщенья?\nПоникни, Галлия, главой!\nНо что я зрю? Герой с улыбкой примиренья\nГрядет с оливою златой.",
+   "lang": "ru",
+   "speaker": "А. С. Пушкин"
+  },
+  "provenance": {
+   "sourceId": "pushkin-soch-1903-t1",
+   "citationDetail": "«Воспоминания в Царском Селе», с. 84",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Царское Село",
+   "coord": {
+    "lat": 59.7163,
+    "lng": 30.3956
+   }
+  },
+  "people": [
+   "alexander-i"
+  ]
+ },
+ {
+  "id": "md-vienna-etiquette",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-06-09",
+   "precision": "day"
+  },
+  "regionId": "vienna",
+  "lens": "everyday",
+  "kind": "witness",
+  "form": "memoir",
+  "headline": "Конгресс: монархи садятся по старшинству лет",
+  "context": "Михайловский-Данилевский был в Вене при Александре I. Один очевидец: как государь решил спор об этикете при открытии конгресса. Записки изданы в 1832 году.",
+  "excerpt": {
+   "text": "Когда, при открытии Конгресса, дошло до Его сведения, что рассуждаемо было об этикете […], то Он, будучи летами моложе всех из них, предложил […]: чтобы Монархи занимали места по летам своим",
+   "lang": "ru",
+   "speaker": "А. И. Михайловский-Данилевский"
+  },
+  "provenance": {
+   "sourceId": "md-zapiski-1814-1815",
+   "citationDetail": "с. 150",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вена",
+   "coord": {
+    "lat": 48.2082,
+    "lng": 16.3738
+   }
+  },
+  "later": true,
+  "people": [
+   "alexander-i"
+  ]
+ },
+ {
+  "id": "holy-alliance-art-2",
+  "chapterId": "vienna",
+  "date": {
+   "start": "1815-09-26",
+   "precision": "day"
+  },
+  "regionId": "paris",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Акт Священного союза: статья II",
+  "context": "Акт трёх монархов — Франца I, Фридриха-Вильгельма III и Александра I, — подписанный в Париже; русский текст по Полному собранию законов.",
+  "excerpt": {
+   "text": "Их Величества с нежнейшим попечением убеждают Своих подданных, со дня на день утверждаться в правилах и деятельном исполнении обязанностей, в которых наставил человеков Божественный Спаситель",
+   "lang": "ru"
+  },
+  "provenance": {
+   "sourceId": "psz-1-t33",
+   "citationDetail": "т. 33, с. 280 (ст. II)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Париж",
+   "coord": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   }
+  },
+  "people": [
+   "alexander-i"
+  ]
  }
 ]
