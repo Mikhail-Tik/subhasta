@@ -15,8 +15,9 @@
 import * as THREE from 'three';
 import type { Evidence } from '../types/chronoglobe';
 import { AIR_GLSL } from './common';
+import { SURFACE_GLSL } from './materials';
 import type { Ground } from './ground';
-import type { CityLayer, Masonry } from './plan1812';
+import type { BlazeSeat, CityLayer, Masonry } from './plan1812';
 
 export interface CityCard { kick: string; title: string; lines: { head: string; text: string }[]; evidence: Evidence; evidenceText: string }
 type RGB = [number, number, number];
@@ -35,7 +36,9 @@ const rnd = (a: number, b: number, c = 0): number => { const h = Math.sin(a * 12
 /** One indexed mesh: positions, normals (bytes), colours (bytes), the material's kind of surface (works.ts: 1 logs, 3 plaster,
     4 metal and glass, 5 brick). Faces are turned away from a given point (the body's middle), so they show from outside. */
 class Geo {
-  pos: number[] = []; nor: number[] = []; col: number[] = []; kind: number[] = []; idx: number[] = [];
+  pos: number[] = []; nor: number[] = []; col: number[] = []; kind: number[] = []; idx: number[] = []; burn: number[] = [];
+  /** the house being drawn: the minute it catches fire (1e9: never), its floor, its height, wood (1) or stone (0) */
+  ctx: [number, number, number, number] = [1e9, 0, 10, 0];
   private readonly e1 = new THREE.Vector3(); private readonly e2 = new THREE.Vector3(); private readonly n = new THREE.Vector3();
   face(p: THREE.Vector3[], rgb: RGB, k: number, away: THREE.Vector3 | null, out?: THREE.Vector3): void {
     this.e1.subVectors(p[1]!, p[0]!); this.e2.subVectors(p[2]!, p[0]!); this.n.crossVectors(this.e1, this.e2);
@@ -46,7 +49,7 @@ class Geo {
     if (flip) this.n.negate();
     this.n.normalize();
     const base = this.pos.length / 3;
-    for (const q of p) { this.pos.push(q.x, q.y, q.z); this.nor.push(this.n.x * 127, this.n.y * 127, this.n.z * 127); this.col.push(rgb[0] * 255, rgb[1] * 255, rgb[2] * 255); this.kind.push(k); }
+    for (const q of p) { this.pos.push(q.x, q.y, q.z); this.nor.push(this.n.x * 127, this.n.y * 127, this.n.z * 127); this.col.push(rgb[0] * 255, rgb[1] * 255, rgb[2] * 255); this.kind.push(k); this.burn.push(...this.ctx); }
     for (let i = 1; i < p.length - 1; i++) { if (flip) this.idx.push(base, base + i + 1, base + i); else this.idx.push(base, base + i, base + i + 1); }
   }
   get tris(): number { return this.idx.length / 3; }
@@ -56,6 +59,7 @@ class Geo {
     g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(this.nor.map(Math.round)), 3, true));
     g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(this.col.map(Math.round)), 3, true));
     g.setAttribute('aKind', new THREE.BufferAttribute(new Uint8Array(this.kind), 1, false));
+    g.setAttribute('aBurn', new THREE.Float32BufferAttribute(this.burn, 4));
     g.setIndex(this.pos.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(this.idx, 1) : new THREE.Uint16BufferAttribute(this.idx, 1));
     g.computeBoundingSphere();
     return g;
@@ -79,13 +83,20 @@ export class City {
   /** what the card «Вид и слои» says of the town */
   readonly note: string;
   readonly stats = { houses: 0, stone: 0, manors: 0, wooden: 0, rows: 0, lanterns: 0, tris: 0 };
+  /** where the manors stand (the court's middle and the way into it): for a look at one up close */
+  readonly manors: { x: number; z: number; ux: number; uz: number; nx: number; nz: number }[] = [];
   private readonly solids: Solid[] = [];
   private readonly grid = new Map<number, number[]>();
   private readonly cards: CityCard[] = [];
   private readonly owned: { dispose(): void }[] = [];
 
-  constructor(private readonly g: Ground, private readonly c: CityLayer, private readonly masonry: Masonry | null, material: THREE.Material, waterShared: Record<string, THREE.IUniform>) {
+  /** the town's own material: the works' light and surfaces, and the fire by the minute (uMinute) */
+  readonly material: THREE.ShaderMaterial;
+  private readonly seats: readonly BlazeSeat[];
+  constructor(private readonly g: Ground, private readonly c: CityLayer, private readonly masonry: Masonry | null, _material: THREE.Material, waterShared: Record<string, THREE.IUniform>, seats: readonly BlazeSeat[] = []) {
     const geo = new Geo();
+    this.seats = seats;
+    const material = (this.material = cityMaterial(waterShared));
     const centre = c.paving ? { x: (c.paving.rect[0] + c.paving.rect[2]) / 2, z: (c.paving.rect[1] + c.paving.rect[3]) / 2 } : { x: 0, z: 0 };
     this.collideMasonry(geo);
     this.buildRows(geo);
@@ -93,6 +104,7 @@ export class City {
     this.buildLanterns(geo);
     this.stats.tris = geo.tris;
     const bg = geo.build(), mesh = new THREE.Mesh(bg, material);
+    this.owned.push(material);
     this.group.add(mesh);
     this.owned.push(bg);
     const water = buildWater(g, waterShared);
@@ -177,6 +189,7 @@ export class City {
   /* ───────── trading rows ───────── */
   /** The rows the plan hatches in Kitay-gorod: lines of two-storey arcades 12 m deep with 7 m lanes between, across the field. */
   private buildRows(geo: Geo): void {
+    geo.ctx = [1e9, 0, 9, 0];
     const card = this.card({ kick: 'Ряды по плану', title: 'Торговые ряды Китай-города', lines: [
       { head: 'Где', text: `Поле, густо заштрихованное на плане ${this.c.planDate} г. внутри стены Китай-города: план так рисует ряды лавок.` },
       { head: 'Облик', text: 'Линии двухэтажных лавок с аркадой — реконструкция: число линий, проходы и облик источником не даны.' }], evidence: 'reconstruction', evidenceText: 'место — по штриховке плана; облик — допущение' });
@@ -313,6 +326,7 @@ export class City {
       const y0 = this.floor(mx, mz, Math.max(w, D) / 2);
       const F = new Frame(ox, oz, ux, uz, nx, nz, y0);
       const seed = rnd(bi * 3.1, k * 1.7, lot);
+      geo.ctx = [this.burnAt(mx, mz), y0, kind === 'wood' ? 8 : 14, kind === 'wood' ? 1 : 0];
       if (kind === 'wood') {
         woodHouse(geo, F, w, D, seed, near);
         this.addBox(F, w, D, 8 + w * 0.42, cards.wood);
@@ -324,6 +338,7 @@ export class City {
         t = t1;
       } else if (kind === 'manor') {
         manor(geo, F, w, seed, near);
+        this.manors.push({ x: ox + ux * w / 2 + nx * 8, z: oz + uz * w / 2 + nz * 8, ux, uz, nx, nz });
         const fm = F.shift(w / 2 - Math.min(w - 16, 30) / 2, 14);
         this.addBox(F, 10, 12, 12, cards.manor); this.addBox(F.shift(w - 10, 0), 10, 12, 12, cards.manor); this.addBox(fm, Math.min(w - 16, 30), 16, 16, cards.manor);
         this.addBox(F.shift(10, -0.2), w - 20, 0.6, 3, cards.manor);
@@ -351,6 +366,8 @@ export class City {
     const ox = A.x + ux * t0 + nx * 0.4, oz = A.z + uz * t0 + nz * 0.4;
     const F = new Frame(ox, oz, ux, uz, nx, nz, this.floor(ox + ux * L / 2, oz + uz * L / 2, L / 2));
     const hgt = 2.1 + rnd(seed, t0) * 0.3;
+    const keep = geo.ctx;
+    geo.ctx = [this.burnAt(ox + ux * L / 2, oz + uz * L / 2), F.y0, 3, 1];
     const gw = gate && L > 5 ? 3.4 : 0, g0 = (L - gw) / 2;
     const run = (a0: number, a1: number): void => {
       if (a1 - a0 < 0.3) return;
@@ -366,11 +383,13 @@ export class City {
       geo.face([F.P(g0 - 0.5, -0.6, 3.05), F.P(g0 + gw + 0.5, -0.6, 3.05), F.P(g0 + gw + 0.5, 0, 3.55), F.P(g0 - 0.5, 0, 3.55)], TES, 1, c);
       geo.face([F.P(g0 - 0.5, 0.6, 3.05), F.P(g0 + gw + 0.5, 0.6, 3.05), F.P(g0 + gw + 0.5, 0, 3.55), F.P(g0 - 0.5, 0, 3.55)], TES, 1, c);
     } else run(0, L);
+    geo.ctx = keep;
     this.addBox(F.shift(0, -0.15), L, 0.3, hgt, card);
   }
 
   /* ───────── the named streets' lanterns: a post and a glazed box every ≈ 40 m, the two sides in turn (reconstruction) ───────── */
   private buildLanterns(geo: Geo): void {
+    geo.ctx = [1e9, 0, 4, 0];
     for (const s of this.c.streets) {
       if (s.id.includes('embankment')) continue;
       let acc = 12, side = 1;
@@ -402,6 +421,18 @@ export class City {
     return y - 0.15;
   }
   private card(c: CityCard): number { this.cards.push(c); return this.cards.length - 1; }
+  /** The minute a house at a place catches fire: the earliest seat of the records' fire that reaches it, the flame spreading
+   *  from the seat's middle to its edge over three quarters of an hour (an assumption; the seats are the records'). Never: 1e9. */
+  private burnAt(x: number, z: number): number {
+    let m = 1e9;
+    for (const q of this.seats) {
+      const d = Math.hypot(x - q.x, z - q.z);
+      if (d < q.r * 1.1) m = Math.min(m, q.from + (d / Math.max(1, q.r)) * 45 + rnd(x, z) * 20);
+    }
+    return m;
+  }
+  /** The town's minute: the houses burn by it. */
+  setMinute(m: number): void { this.material.uniforms.uMinute!.value = m; }
   private cite(s: string): string {
     const [ed, ...rest] = s.split(', с. ');
     return this.c.editions[ed!] ? `${this.c.editions[ed!]}${rest.length ? `, с. ${rest.join(', с. ')}` : ''}` : s;
@@ -769,6 +800,55 @@ function polysTouch(A: number[], B: number[]): boolean {
 /** The relief's water (marks bit 4) is stepped by its 30-m grid. The sheet: a finer mesh (5 × 5 under each cell of the grid) where
     the water's blurred share is over a third, its level the local median of the water's own heights (so the river's slope stays,
     the steps go), lifted 0.3 m; the edge fades by the share. */
+/** The town's material: the works' surfaces and light (field3d/materials.ts), and the fire of the records by the minute — a wooden
+    house chars and sags as it burns and glows at night while it burns; a stone house keeps its walls, sooted, and loses its roof.
+    Everything is a function of the minute (uMinute) and of the house's own minute of catching (aBurn.x). */
+function cityMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    uniforms: { ...shared, uMinute: { value: 0 } },
+    side: THREE.DoubleSide,
+    vertexShader: /* glsl */ `attribute vec3 color; attribute float aKind; attribute vec4 aBurn; uniform float uMinute;
+      varying vec3 vC; varying vec3 vN; varying vec3 vW; varying float vK; varying float vB; varying float vWood; varying float vRoof; varying float vUp;
+      void main() {
+        vC = color; vN = normal; vK = aKind;
+        float b = clamp((uMinute - aBurn.x) / 90.0, 0.0, 1.0);
+        vec3 p = position;
+        float up = max(0.0, p.y - aBurn.y);
+        /* a wooden house sags as it burns down to a heap of logs a third of its height */
+        if (aBurn.w > 0.5) p.y = aBurn.y + up * (1.0 - 0.66 * smoothstep(0.3, 1.0, b));
+        vB = b; vWood = aBurn.w; vUp = up / max(1.0, aBurn.z);
+        vRoof = (aKind > 3.5 && aKind < 4.5 && normal.y > 0.25) || (aBurn.w > 0.5 && normal.y > 0.3) ? 1.0 : 0.0;
+        vec4 w = modelMatrix * vec4(p, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
+      uniform sampler2D uShade; uniform float uShadeOn; uniform vec4 uHRect; uniform float uMinute;
+      ${AIR_GLSL}
+      ${SURFACE_GLSL}
+      varying vec3 vC; varying vec3 vN; varying vec3 vW; varying float vK; varying float vB; varying float vWood; varying float vRoof; varying float vUp;
+      void main() {
+        /* a stone house's roof falls in; a burnt wooden roof is gone */
+        if (vRoof > 0.5 && vB > (vWood > 0.5 ? 0.45 : 0.55) + 0.1 * mn2(vW.xz * 0.3)) discard;
+        vec3 n = normalize(vN), c = vC;
+        if (!gl_FrontFacing) n = -n;
+        float d = length(vW - uEye);
+        c = weathered(c, n, vW, vK, d);
+        /* soot and char: the wood goes black, the stone sooted from the windows up */
+        float charK = vWood > 0.5 ? smoothstep(0.08, 0.6, vB) : 0.7 * smoothstep(0.15, 0.8, vB) * (0.45 + 0.55 * smoothstep(0.2, 0.9, vUp));
+        c = mix(c, vec3(0.05, 0.045, 0.04) * (0.8 + 0.4 * mn2(vW.xz * 2.1 + vW.y)), charK);
+        float lit = 1.0;
+        if (uShadeOn > 0.5) { vec2 s = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((vW.xz - uHRect.xy) / uHRect.zw + 0.5) / s).r; }
+        vec3 col = matt(c, n, vW, lit);
+        /* the embers while it burns: flickering by the minute, strongest low down; brighter at night (the print lifts it) */
+        float burning = smoothstep(0.05, 0.25, vB) * (1.0 - smoothstep(0.75, 1.0, vB));
+        if (burning > 0.0) {
+          float fl = 0.6 + 0.4 * mn2(vec2(vW.x + vW.z, vW.y) * 0.8 + uMinute * 0.9);
+          col += vec3(1.0, 0.36, 0.08) * burning * fl * (vWood > 0.5 ? 0.9 : 0.35) * (1.0 - 0.6 * vUp);
+        }
+        gl_FragColor = vec4(inAir(col, vW, d), 1.0);
+      }`,
+  });
+}
+
 export function buildWater(g: Ground, shared: Record<string, THREE.IUniform>): THREE.Mesh | null {
   const { cols, rows } = g, n = cols * rows, wet = new Float32Array(n), lev = new Float32Array(n).fill(NaN);
   let any = 0;
