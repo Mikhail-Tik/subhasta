@@ -356,6 +356,21 @@ export function buildWorks(g: Ground, works: Work[], villages: Village[], masonr
         for (let k = 0; k < 6; k++) boxOn(b.x + ca * (r + 0.5 + k * 0.45), b.z + sa * (r + 0.5 + k * 0.45), a, -0.25, 0.25, -1.4, 1.4, y0, 0, b.h + 0.6 - k * (b.h + 0.6) / 6, WHITE, 3);
       } else if (b.kind === 'rotunda') {
         lathe(b.x, b.z, y0, [[b.w / 2, 0], [b.w / 2, b.h], [b.w * 0.46, b.h * 1.05], [b.w * 0.3, b.h * 1.3], [0, b.h * 1.42]], 16, WHITE, 3);
+      } else if (b.kind === 'spire') {
+        /* a Petersburg tower under a gilt needle: a square shaft in three narrowing tiers, a small cupola, the needle to b.h
+           (a reconstruction: the plan gives the place, not the height) */
+        const r = (b.w / 2) * Math.SQRT2, H = b.h, t = b.yaw + Math.PI / 4, OCH: [number, number, number] = [0.86, 0.76, 0.55];
+        lathe(b.x, b.z, y0, [[r, 0], [r, H * 0.2], [r * 0.82, H * 0.2], [r * 0.82, H * 0.3], [r * 0.62, H * 0.3], [r * 0.62, H * 0.38]], 4, OCH, 3, t);
+        lathe(b.x, b.z, y0 + H * 0.38, [[r * 0.5, 0], [r * 0.42, H * 0.03], [r * 0.24, H * 0.06]], 8, IRON, 4, t);
+        lathe(b.x, b.z, y0 + H * 0.44, [[r * 0.24, 0], [r * 0.2, H * 0.08], [r * 0.05, H * 0.5], [0, H * 0.56]], 8, GOLD, 4, t);
+      } else if (b.kind === 'domed') {
+        /* a classical church: a plastered body under an iron roof, a drum and a low dome over its middle, a gilt lantern
+           (a reconstruction: the plan gives the place and the size of the sign, not the building of 1812) */
+        boxOn(b.x, b.z, b.yaw, -b.l / 2, b.l / 2, -b.w / 2, b.w / 2, y0, 0, b.h, WHITE, 3, IRON);
+        const R = b.w * 0.28, yd = y0 + b.h, top = yd + b.w * 0.12 + R * 1.1, COP: [number, number, number] = [0.36, 0.45, 0.42];
+        lathe(b.x, b.z, yd, [[R, 0], [R, top - yd]], 16, WHITE, 3);
+        lathe(b.x, b.z, top, [[R * 1.04, 0], [R, R * 0.35], [R * 0.85, R * 0.68], [R * 0.55, R * 0.9], [R * 0.2, R], [0, R * 1.02]], 16, COP, 4);
+        lathe(b.x, b.z, top + R * 0.98, [[R * 0.13, 0], [R * 0.13, R * 0.35], [0, R * 0.75]], 8, GOLD, 4);
       } else if (b.arcade) {
         /* trading rows with an arcade: field3d/city.ts draws them with the town */
       } else if (b.kind === 'bridge' && b.to) {
