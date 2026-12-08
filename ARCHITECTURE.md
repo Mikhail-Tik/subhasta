@@ -1416,3 +1416,16 @@ its first screen that the page is a film.
   `tools/gen_depth_1812.py` reads v53 after v52 and merges `plans_1812.json`'s phases into battles already in the package.
 - Checks: 73 tests (5 new in `tests/tactics.test.ts`); page 2.3 MB of 2.5.
 
+## 46. v54: the assembly on the dock; the battles beside the page (7 December 2026)
+
+- **One frame for every panel.** `chrono/src/ui/dock.ts` owns the strip of tabs and the single sheet. A feature hands it a `Sheet`
+  (`id, label, short, panel, shown(), more(), order, transient`) and never positions itself: «Тактика» (`tactics.sheet()`), «Связи»
+  (`mountLinks(..., { launcher: false })`), the ground's «Вид и слои», «Урок», the picked record. Cards that live outside the sheet
+  (`.cg-g-inspect`, `.cg-person-card`) are dressed and closed by the dock as sheets (`OUTSIDE` selector, `cg-close` event).
+- **The page's cartridge is split.** `data/eras/page.ts` lists `PAGE_CARTRIDGES`: the cartridge without its heavy part plus
+  `rest: { battles: 'field/1812-battles.json' }`. `main.ts` fetches the rest beside the page, then starts; `tools/pack.mjs` writes
+  the file. No request leaves the build (section 9). Tests and tools import the whole cartridge from `data/eras/1812/index.ts`.
+- **The picture's centre.** The ground's camera offsets its view by what the sheet and strips cover (`inset()`), gliding; in
+  «Только поле» it snaps to zero, so the frame stays a function of time alone (the determinism row of `tools/measure.mjs`).
+- **Near the ground on the globe.** Ribbons: `scale = clamp(distanceKm / 1500, 0.006, 1.4)`; exposure × `1 + 0.75·smoothstep(500, 60, km)`.
+
