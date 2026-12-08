@@ -26,6 +26,17 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   compares a second jumped to with the same second played to (5 of 5). Not found: the French cavalry ordinance of 1804, the Russian
   infantry regulation of 1811 — one drill serves both armies. The record of the cavalry on the Kurgan battery says 16:00 while the
   phase says 14:30–15:00: for the owner. Shots: `/home/claude/wt/army-shots/out/{before,after}/` (not in the repository).
+
+- **v53 (7 Dec 2026, branch `chrono/new-grounds-2`, draft PR #11 into `chrono/ground-lesson-1812`): Smolensk and Moscow on the ground at 1:1.**
+  Relief built from the Copernicus cut-outs (`/home/claude/terrain-src/`, not in git): Smolensk (two tiles; the seam at 32°E checked),
+  Moscow, Austerlitz. Smolensk: `tools/tie_smolensk.py` ties Voronovsky's plan by the Dnieper (rivers apart RMS 36 m, 90 % within 59 m;
+  the hachure check gave nothing), `tools/plan_smolensk.py` lays the wall (drawn 12 × 5 m; three readings on the card), 31 of 38 towers
+  (places between named gates are a reconstruction), suburbs and a scheme of houses; `#ground-smolensk`. Moscow: `tools/plan_moscow.py`
+  ties the LOC plan of 1830 by the Moskva with the plan's bar scale — a WEAK tie (49 % of the axis in the measured water, up to 200 m:
+  the radar model hardly tells the main channel from the canal at the Kremlin; needs a gazetteer point); walls of the Kremlin and
+  Kitay-gorod by Bartenev's measures, no towers or cathedrals (no sourced places), houses a scheme; the city record `moscow` (phases,
+  Napoleon's quarters, smoke and rain by the day), ground lesson «Пожар: кто что мог видеть» (lines of sight); `#ground-moscow`, no door
+  from the film's titles (`door: false` in the manifest — the titles budget). Austerlitz: relief only (no battle record yet).
 - **v52 (6 Dec 2026, branch `chrono/new-grounds`, draft PR into `chrono/ground-lesson-1812`): new grounds — Smolensk, Moscow, Austerlitz.**
   The owner: «всё должна быть земля 1 к 1… сначала попадаем на его улицы». The relief cannot be fetched here: the Copernicus bucket
   is refused by this workspace's proxy and the owner's computer was not connected. Ready for the tiles: `tools/terrain_dem.py` (reads

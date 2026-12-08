@@ -25,7 +25,9 @@ ORIGIN = (55.751, 37.618)                 # the frame's centre: the Kremlin
 
 CFG = {
     'id': 'moscow', 'battleId': 'moscow', 'name': 'Москва: Кремль, Китай-город и посады',
-    'bbox': BBOX, 'origin': ORIGIN, 'tileTitle': 'тайл N55 E037',
+    'bbox': BBOX, 'origin': ORIGIN, 'door': False, 'min_valid': 50.0, 'urban': 3,   # the city's blocks: an opening over 3 points (≈ 90 m)
+      # a cut-out past its tile's edge reads 0 there: no data
+    'tileTitle': 'тайл N55 E037',
     'river': {'name': 'Москва-река', 'in': 'west', 'out': 'south', 'rise': 0.6, 'reach': 8},
     'marks': {'1': 'современный покров снят оценкой (город, парки)', '2': 'полоса края покрова, заполнена с обеих сторон',
               '4': 'вода: Москва-река, каналы и пруды сегодня (уровень и набережные XX в., не 1812 г.)',
