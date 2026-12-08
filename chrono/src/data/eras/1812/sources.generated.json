@@ -170,6 +170,26 @@
   "note": "Текст условий приведён так, как его даёт Богданович; орфография осовременена."
  },
  {
+  "id": "psz-1-t32",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Российская империя",
+  "title": "Полное собрание законов Российской империи, с 1649 года. Т. 32. 1812–1814. СПб., 1830",
+  "year": 1830,
+  "url": "https://archive.org/details/polnoesobraniezakonovrossijskojimperiis40",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница сверена по изображению, орфография осовременена."
+ },
+ {
+  "id": "psz-1-t33",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Российская империя",
+  "title": "Полное собрание законов Российской империи, с 1649 года. Т. 33. 1815–1816. СПб., 1830",
+  "year": 1830,
+  "url": "https://archive.org/details/PolnoesobraniezakonovRossijskojimperiis88",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница сверена по изображению, орфография осовременена."
+ },
+ {
   "id": "pushchin-zapiski",
   "sourceType": "memoir",
   "authorOrInstitution": "И. И. Пущин",
@@ -177,6 +197,16 @@
   "year": 1998,
   "url": "https://feb-web.ru/feb/pushkin/critics/vs1/vs1-060-.htm?cmd=p",
   "host": "academic_edition"
+ },
+ {
+  "id": "pushkin-soch-1903-t1",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "А. С. Пушкин",
+  "title": "Сочинения А. С. Пушкина. Т. 1. Лирические стихотворения (1812–1824). 1903 — экземпляр в Internet Archive",
+  "year": 1903,
+  "url": "https://archive.org/details/sochinenijaaspushkinat1liricheskies0",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; строки сверены по изображению страницы, орфография осовременена. Редактор издания по копии не установлен."
  },
  {
   "id": "pushkin-ss10",

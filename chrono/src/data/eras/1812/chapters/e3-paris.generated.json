@@ -72,7 +72,7 @@
           "certainty": "S"
         }
       ],
-      "pullQuoteNodeId": "md-paris-19-march-1814"
+      "pullQuoteNodeId": "pushkin-v-parizhe-ross"
     },
     {
       "timeOffset": 0.5,
@@ -158,6 +158,17 @@
         "provenance": {
           "sourceId": "iks-2014",
           "citationDetail": "раздел IV, «События/даты»; даты стандарта — по старому стилю",
+          "certainty": "V"
+        }
+      },
+      {
+        "exam": "ОГЭ",
+        "subject": "история",
+        "code": "4.2",
+        "wording": "Внешняя политика России. Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в. Россия – великая мировая держава",
+        "provenance": {
+          "sourceId": "fipi-oge-2026-history",
+          "citationDetail": "элемент содержания 4.2; прочитан повторно 8 декабря 2026 г.",
           "certainty": "V"
         }
       }
