@@ -1468,3 +1468,17 @@ its first screen that the page is a film.
   square. `buildWater(g, shared)`: the river as one sheet (5 × 5 under each cell of the grid). Tests: `tests/city.test.ts`.
 - `field3d/view.ts`: the walk is held by `City.collide` (an eye over 4 m — a belfry — is not); a single touch on the town opens its card
   after 330 ms unless a second touch makes it a double; `visitView()` stands at an archive sheet's point and shows `.cg-g-then`.
+
+## 48. v58: the horizon and Petersburg (8 December 2026)
+
+- `tools/horizon.py` → `field/<id>-far.json` beside each ground: `{near, far}` grids (rows × cols, north/west/step in degrees), `base`,
+  packed uint16 (14 bits height in 0.5 m over `base`, 2 bits class: 0 land, 1 wood, 2 water, 3 town), `source`, `classes`, `note`.
+  `field3d/horizon.ts`: `readFar(raw)`, `sample(f, lat, lng)` (near grid first, then far), `new Horizon(ground, far, terrainUniforms)`
+  — one mesh (`aSeam` = offset from the square, fade; `aClass` = wood, water, town) with its own shader that reuses LAND_GLSL,
+  LAND_MATERIAL_GLSL and AIR_GLSL; `view.ts` loads it with the ground and falls back to `g.sides()` when the file is missing.
+- Petersburg: `tools/terrain_petersburg.py` → `tools/tie_petersburg.py <jp2> --write` (tie in the register) →
+  `tools/blocks_petersburg.py <jp2> --write` → `tools/plan_petersburg.py` → `tools/gen_depth_1812.py` (reads `data/research/v57/*_1812.json`
+  like v52). The register's `buildings` take `from_px`/`to_px` (a hall along its axis) or `px` + `yaw_from_px`; the plan file is the
+  same shape as Moscow's. `works.ts` kinds: `spire` (square shaft in tiers, cupola, gilt needle to `h`), `domed` (body, drum, low dome,
+  lantern).
+
