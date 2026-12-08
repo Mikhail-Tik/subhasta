@@ -344,6 +344,13 @@ def build(cfg, path, debug=None, out_bin=None, manifest=None):  # path: one file
     dy = R_EARTH * math.pi / 180 * geo['dlat']
     dx = R_EARTH * math.pi / 180 * geo['dlng'] * math.cos(math.radians(lat0))
     wet = T.water(dsm)                                   # still water: lakes, reservoirs, ponds of 300 points and more
+    if cfg.get('channel'):
+        # a river between embankments: bridges and quays break the dead-flat test, so the channel is also taken by its level —
+        # surface within `channel` metres of the flat water's median level, in bodies of 300 points and more (the canal comes with it)
+        level = float(np.median(dsm[wet])) if wet.any() else float(dsm.min())
+        low = dsm < level + cfg['channel']
+        lab, sizes = T.components(low)
+        wet |= (sizes >= 300)[lab] & low
     way = []
     if cfg.get('river'):
         rv = cfg['river']
@@ -408,6 +415,7 @@ def build(cfg, path, debug=None, out_bin=None, manifest=None):  # path: one file
             'what': 'цифровая модель поверхности (радар TanDEM-X, съёмка 2010–2015 гг.): в лесах и городе — верх крон и крыш',
         },
         'method': cfg['method'],
+        'voice': bool(cfg.get('voice', False)),   # no narrator's recordings for this ground unless its script says so
         **({'door': False} if cfg.get('door') is False else {}),   # no door from the film's titles onto this ground (it opens from its plan and by its link)
         'sha256': {'heights': hashlib.sha256(ground.tobytes()).hexdigest(), 'marks': hashlib.sha256(marks.astype(np.uint8).tobytes()).hexdigest(),
                    'ground': hashlib.sha256((ground_json + '\n').encode()).hexdigest(),

@@ -32,6 +32,7 @@ import { Narrator, type Voice } from './narrator';
 import { Post, type Quality } from './post';
 import { Smoke } from './smoke';
 import { Fire } from './fire';
+import { Blaze } from './blaze';
 import { Grass, Trees } from './trees';
 import { readPlan, type PlanLayer } from './plan1812';
 import { evidenceRu, Persons } from './persons';
@@ -115,6 +116,8 @@ export class FieldView {
   private army: Army | null = null;
   private smoke: Smoke | null = null;
   private fire: Fire | null = null;
+  /** a town's fire by its records (the plan's file brings the seats) */
+  private blaze: Blaze | null = null;
   /** the commanders themselves where the records put their headquarters, and those beside them (field3d/persons.ts) */
   private persons: Persons | null = null;
   /** the battle's time in seconds: everything on the ground is a function of it; it runs at `rate` × real time when live */
@@ -188,7 +191,8 @@ export class FieldView {
     this.o = o;
     this.minutes = o.minutes;
     this.sec = o.minutes * 60;
-    this.narrator = o.audio ? new Narrator(o.audio, o.battle) : null;
+    /* a ground whose manifest says it has no recorded voice asks for none (no request for a file that is not there) */
+    this.narrator = o.audio && o.ground.voice !== false ? new Narrator(o.audio, o.battle) : null;
     this.layer.className = 'cg-g';
     this.marks.setAttribute('class', 'cg-g-marks');
     this.marks.setAttribute('aria-hidden', 'true');
@@ -280,6 +284,7 @@ export class FieldView {
     const placed = this.o.battle.features.filter((f) => f.point);
     const plan: PlanLayer | null = planRaw ? readPlan(planRaw, g) : null;
     this.plan = plan;
+    if (plan?.blazes.length) { this.blaze = new Blaze(g, plan.blazes); this.scene.add(this.blaze.mesh); this.owned.push(this.blaze); }
     /* villages: where the plan puts them, else where the cartridge does */
     const villagePts = [
       ...(plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, r: 200 })),
@@ -367,7 +372,7 @@ export class FieldView {
         }
         return yaw;
       };
-      const villages: Village[] = (this.plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, houses: v.houses ?? 14, church: v.church, yaw: roadsNear(v.x, v.z) }));
+      const villages: Village[] = (this.plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, houses: v.houses ?? 14, church: v.church, stone: v.stone, town: v.town, yaw: roadsNear(v.x, v.z) }));
       this.villages = villages;
       /* a fortress wall and its towers, where the plan's file lays them on this ground (Smolensk, the Kremlin) */
       const wg = buildWorks(g, works, villages, this.plan?.masonry ?? null), wm = worksMaterial(lightShared);
@@ -538,6 +543,7 @@ export class FieldView {
     const smokeNow = this.army!.update(this.sec, this.camera.position);
     this.smoke!.update(this.sec, smokeNow);
     this.fire!.update(this.sec, this.army!.shots, h / (2 * Math.tan((this.camera.fov * D2R) / 2)));
+    this.blaze?.update(this.sec, h / (2 * Math.tan((this.camera.fov * D2R) / 2)), this.sunNow.y);
     this.units = unitsAt(this.o.battle, this.sec / 60).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
     crowd.update(this.camera, this.sec);
     this.trees!.update(this.camera.position);

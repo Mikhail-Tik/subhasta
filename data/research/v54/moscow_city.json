@@ -1,0 +1,913 @@
+{
+ "asof": "2026-12-08",
+ "what": "Москва 1812 г. на земле: башни и здания Кремля и Красной площади, мосты, очаги пожара — места в пикселях плана 1830 г. (LOC 2018759395), источник и метка достоверности у каждой записи.",
+ "rules": "Место — знак или номер на плане 1830 г. (план после восстановления 1812 г.; дата оговаривается). Имя — только там, где у пакета есть страница или легенда плана. Облик и высоты — реконструкция: числа высот в сверенных источниках пакета нет.",
+ "towers": [
+  {
+   "name": "Водовзводная башня",
+   "px": [
+    3196,
+    3154
+   ],
+   "shape": "round",
+   "gate": false,
+   "height": 28,
+   "tent": 24,
+   "evidence": "documented",
+   "placed": "знак башни на стене — по плану 1830 г., ±8 пикселей (≈ 18 м)",
+   "height_basis": "reconstruction",
+   "sources": [
+    {
+     "edition": "bartenev-1912",
+     "page": "204",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "name": "Башня (знак на плане 1830 г.)",
+   "px": [
+    3226,
+    3133
+   ],
+   "shape": "square",
+   "gate": false,
+   "height": 18,
+   "tent": 14,
+   "evidence": "mentioned",
+   "placed": "знак башни на стене — по плану 1830 г., ±8 пикселей (≈ 18 м); имя башни не подписано: страницы её описания у пакета нет",
+   "height_basis": "reconstruction",
+   "sources": [
+    {
+     "edition": "psz-moscow-1830",
+     "page": "лист плана",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "name": "Тайницкая башня",
+   "px": [
+    3313,
+    3113
+   ],
+   "shape": "square",
+   "gate": true,
+   "height": 30,
+   "tent": 32,
+   "evidence": "documented",
+   "placed": "знак башни на стене — по плану 1830 г., ±8 пикселей (≈ 18 м)",
+   "height_basis": "reconstruction",
+   "sources": [
+    {
+     "edition": "bartenev-1912",
+     "page": "191",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "name": "Башня (знак на плане 1830 г.)",
+   "px": [
+    3350,
+    3108
+   ],
+   "shape": "square",
+   "gate": false,
+   "height": 18,
+   "tent": 14,
+   "evidence": "mentioned",
+   "placed": "знак башни на стене — по плану 1830 г., ±8 пикселей (≈ 18 м); имя башни не подписано: страницы её описания у пакета нет",
+   "height_basis": "reconstruction",
+   "sources": [
+    {
+     "edition": "psz-moscow-1830",
+     "page": "лист плана",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "name": "Башня (знак на плане 1830 г.)",
+   "px": [
+    3388,
+    3103
+   ],
+   "shape": "square",
+   "gate": false,
+   "height": 18,
+   "tent": 14,
+   "evidence": "mentioned",
+   "placed": "знак башни на стене — по плану 1830 г., ±8 пикселей (≈ 18 м); имя башни не подписано: страницы её описания у пакета нет",
+   "height_basis": "reconstruction",
+   "sources": [
+    {
+     "edition": "psz-moscow-1830",
+     "page": "лист плана",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "name": "Петровская башня",
+   "px": [
+    3425,
+    3099
+   ],
+   "shape": "square",
+   "gate": false,
+   "height": 18,
+   "tent": 14,
+   "evidence": "documented",
+   "placed": "знак башни на стене — по плану 1830 г., ±8 пикселей (≈ 18 м)",
+   "height_basis": "reconstruction",
+   "sources": [
+    {
+     "edition": "bartenev-1912",
+     "page": "244",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "name": "Беклемишевская башня",
+   "px": [
+    3456,
+    3097
+   ],
+   "shape": "round",
+   "gate": false,
+   "height": 28,
+   "tent": 24,
+   "evidence": "documented",
+   "placed": "знак башни на стене — по плану 1830 г., ±8 пикселей (≈ 18 м)",
+   "height_basis": "reconstruction",
+   "sources": [
+    {
+     "edition": "bartenev-1912",
+     "page": "200",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "name": "Константино-Еленинская башня",
+   "px": [
+    3447,
+    3055
+   ],
+   "shape": "square",
+   "gate": true,
+   "height": 30,
+   "tent": 32,
+   "evidence": "documented",
+   "placed": "знак башни на стене — по плану 1830 г., ±8 пикселей (≈ 18 м)",
+   "height_basis": "reconstruction",
+   "sources": [
+    {
+     "edition": "bartenev-1912",
+     "page": "219",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "name": "Набатная башня",
+   "px": [
+    3440,
+    3020
+   ],
+   "shape": "square",
+   "gate": false,
+   "height": 18,
+   "tent": 14,
+   "evidence": "documented",
+   "placed": "знак башни на стене — по плану 1830 г., ±8 пикселей (≈ 18 м)",
+   "height_basis": "reconstruction",
+   "sources": [
+    {
+     "edition": "bartenev-1912",
+     "page": "221",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "name": "Башня (знак на плане 1830 г.)",
+   "px": [
+    3432,
+    2990
+   ],
+   "shape": "square",
+   "gate": false,
+   "height": 18,
+   "tent": 14,
+   "evidence": "mentioned",
+   "placed": "знак башни на стене — по плану 1830 г., ±8 пикселей (≈ 18 м); имя башни не подписано: страницы её описания у пакета нет",
+   "height_basis": "reconstruction",
+   "sources": [
+    {
+     "edition": "psz-moscow-1830",
+     "page": "лист плана",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "name": "Спасская башня",
+   "px": [
+    3422,
+    2962
+   ],
+   "shape": "square",
+   "gate": true,
+   "height": 30,
+   "tent": 32,
+   "evidence": "documented",
+   "placed": "знак башни на стене — по плану 1830 г., ±8 пикселей (≈ 18 м)",
+   "height_basis": "reconstruction",
+   "sources": [
+    {
+     "edition": "bartenev-1912",
+     "page": "131",
+     "flag": "S",
+     "note": "глава «Спасская башня»: «самая высокая и красивѣйшая башня Московскаго Кремля»"
+    }
+   ]
+  },
+  {
+   "name": "Сенатская башня",
+   "px": [
+    3373,
+    2907
+   ],
+   "shape": "square",
+   "gate": false,
+   "height": 18,
+   "tent": 14,
+   "evidence": "documented",
+   "placed": "знак башни на стене — по плану 1830 г., ±8 пикселей (≈ 18 м)",
+   "height_basis": "reconstruction",
+   "sources": [
+    {
+     "edition": "bartenev-1912",
+     "page": "98",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "name": "Никольская башня",
+   "px": [
+    3331,
+    2862
+   ],
+   "shape": "square",
+   "gate": true,
+   "height": 30,
+   "tent": 32,
+   "evidence": "documented",
+   "placed": "знак башни на стене — по плану 1830 г., ±8 пикселей (≈ 18 м)",
+   "height_basis": "reconstruction",
+   "sources": [
+    {
+     "edition": "bartenev-1912",
+     "page": "167",
+     "flag": "S"
+    },
+    {
+     "edition": "bartenev-1912",
+     "page": "173",
+     "flag": "S",
+     "note": "высокая надстройка — XIX в.; верх взорван в 1812 г."
+    }
+   ]
+  },
+  {
+   "name": "Угловая Арсенальная (Собакина) башня",
+   "px": [
+    3292,
+    2822
+   ],
+   "shape": "round",
+   "gate": false,
+   "height": 28,
+   "tent": 24,
+   "evidence": "documented",
+   "placed": "знак башни на стене — по плану 1830 г., ±8 пикселей (≈ 18 м)",
+   "height_basis": "reconstruction",
+   "sources": [
+    {
+     "edition": "bartenev-1912",
+     "page": "210",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "name": "Башня (знак на плане 1830 г.)",
+   "px": [
+    3262,
+    2885
+   ],
+   "shape": "square",
+   "gate": false,
+   "height": 18,
+   "tent": 14,
+   "evidence": "mentioned",
+   "placed": "знак башни на стене — по плану 1830 г., ±8 пикселей (≈ 18 м); имя башни не подписано: страницы её описания у пакета нет",
+   "height_basis": "reconstruction",
+   "sources": [
+    {
+     "edition": "psz-moscow-1830",
+     "page": "лист плана",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "name": "Троицкая башня",
+   "px": [
+    3232,
+    2955
+   ],
+   "shape": "square",
+   "gate": true,
+   "height": 30,
+   "tent": 32,
+   "evidence": "documented",
+   "placed": "знак башни на стене — по плану 1830 г., ±8 пикселей (≈ 18 м)",
+   "height_basis": "reconstruction",
+   "sources": [
+    {
+     "edition": "bartenev-1912",
+     "page": "153",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "name": "Башня (знак на плане 1830 г.)",
+   "px": [
+    3218,
+    2995
+   ],
+   "shape": "square",
+   "gate": false,
+   "height": 18,
+   "tent": 14,
+   "evidence": "mentioned",
+   "placed": "знак башни на стене — по плану 1830 г., ±8 пикселей (≈ 18 м); имя башни не подписано: страницы её описания у пакета нет",
+   "height_basis": "reconstruction",
+   "sources": [
+    {
+     "edition": "psz-moscow-1830",
+     "page": "лист плана",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "name": "Оружейная (Конюшенная) башня",
+   "px": [
+    3205,
+    3040
+   ],
+   "shape": "square",
+   "gate": false,
+   "height": 18,
+   "tent": 14,
+   "evidence": "documented",
+   "placed": "знак башни на стене — по плану 1830 г., ±8 пикселей (≈ 18 м)",
+   "height_basis": "reconstruction",
+   "sources": [
+    {
+     "edition": "bartenev-1912",
+     "page": "233",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "name": "Боровицкая башня",
+   "px": [
+    3192,
+    3100
+   ],
+   "shape": "square",
+   "gate": true,
+   "height": 30,
+   "tent": 32,
+   "evidence": "documented",
+   "placed": "знак башни на стене — по плану 1830 г., ±8 пикселей (≈ 18 м)",
+   "height_basis": "reconstruction",
+   "sources": [
+    {
+     "edition": "bartenev-1912",
+     "page": "179",
+     "flag": "S"
+    }
+   ]
+  },
+  {
+   "name": "Отводная башня у Троицкого моста (знак на плане)",
+   "px": [
+    3187,
+    2940
+   ],
+   "shape": "round",
+   "gate": false,
+   "height": 13,
+   "tent": 0,
+   "evidence": "mentioned",
+   "placed": "знак башни на стене — по плану 1830 г., ±8 пикселей (≈ 18 м); имя башни не подписано: страницы её описания у пакета нет",
+   "height_basis": "reconstruction",
+   "sources": [
+    {
+     "edition": "psz-moscow-1830",
+     "page": "лист плана",
+     "flag": "S"
+    },
+    {
+     "edition": "bartenev-1912",
+     "page": "161",
+     "flag": "S",
+     "note": "«Троицкая проѣздная стрѣльница съ каменнымъ мостомъ»"
+    }
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "kind": "belltower",
+   "name": "Колокольня Ивана Великого",
+   "px": [
+    3317,
+    3030
+   ],
+   "evidence": "documented",
+   "sources": [
+    {
+     "edition": "psz-moscow-1830",
+     "page": "легенда, № 3: «Іоанновская колокольня»",
+     "flag": "S"
+    },
+    {
+     "edition": "bartenev-1912",
+     "page": "108",
+     "flag": "S"
+    }
+   ],
+   "placed": "номер 3 на плане 1830 г.; какой из двух соседних знаков — колокольня, читается неуверенно (±25 пикселей)",
+   "shape_basis": "reconstruction",
+   "w": 17,
+   "h": 78,
+   "yaw": 0
+  },
+  {
+   "kind": "cathedral",
+   "name": "Успенский собор",
+   "px": [
+    3293,
+    3030
+   ],
+   "evidence": "mentioned",
+   "sources": [
+    {
+     "edition": "bartenev-1912",
+     "page": "173",
+     "flag": "S",
+     "note": "освящение возобновлённого собора 30 августа 1813 г."
+    }
+   ],
+   "placed": "знак храма на плане 1830 г.; имя — по взаимному положению храмов, знак не подписан",
+   "shape_basis": "reconstruction",
+   "w": 25,
+   "l": 36,
+   "h": 27,
+   "yaw": 0
+  },
+  {
+   "kind": "cathedral",
+   "name": "Архангельский собор",
+   "px": [
+    3305,
+    3072
+   ],
+   "evidence": "mentioned",
+   "sources": [
+    {
+     "edition": "labaume-1814",
+     "page": "207",
+     "flag": "S",
+     "note": "«l'église de Saint-Michel, destinée à la sépulture des empereurs»"
+    }
+   ],
+   "placed": "знак храма на плане 1830 г.; имя — по взаимному положению храмов, знак не подписан",
+   "shape_basis": "reconstruction",
+   "w": 22,
+   "l": 30,
+   "h": 21,
+   "yaw": 0
+  },
+  {
+   "kind": "cathedral",
+   "name": "Храм у дворца (знак на плане)",
+   "px": [
+    3287,
+    3067
+   ],
+   "evidence": "mentioned",
+   "sources": [
+    {
+     "edition": "psz-moscow-1830",
+     "page": "лист плана",
+     "flag": "S"
+    }
+   ],
+   "placed": "знак храма на плане 1830 г.; имя не подписано",
+   "shape_basis": "reconstruction",
+   "w": 15,
+   "l": 17,
+   "h": 15,
+   "yaw": 0
+  },
+  {
+   "kind": "hall",
+   "name": "Кремлёвский дворец",
+   "px": [
+    3262,
+    3052
+   ],
+   "evidence": "documented",
+   "sources": [
+    {
+     "edition": "psz-moscow-1830",
+     "page": "легенда, № 1: «Кремлевской дворецъ»",
+     "flag": "S"
+    },
+    {
+     "edition": "bogdanovich-1859-2",
+     "page": "304",
+     "flag": "S",
+     "note": "покои дворца, обращённые к Москве-реке"
+    }
+   ],
+   "placed": "номер 1 на плане 1830 г.",
+   "shape_basis": "reconstruction",
+   "w": 60,
+   "l": 160,
+   "h": 16,
+   "yaw": 90
+  },
+  {
+   "kind": "hall",
+   "name": "Оружейная палата",
+   "px": [
+    3272,
+    2982
+   ],
+   "evidence": "documented",
+   "sources": [
+    {
+     "edition": "psz-moscow-1830",
+     "page": "легенда, № 7: «Оружейная палата»",
+     "flag": "S"
+    }
+   ],
+   "placed": "номер 7 на плане 1830 г.",
+   "shape_basis": "reconstruction",
+   "w": 30,
+   "l": 120,
+   "h": 14,
+   "yaw": 0
+  },
+  {
+   "kind": "hall",
+   "name": "Арсенал",
+   "px": [
+    3285,
+    2893
+   ],
+   "evidence": "documented",
+   "sources": [
+    {
+     "edition": "psz-moscow-1830",
+     "page": "легенда, № 10: «Арсеналъ»",
+     "flag": "S"
+    },
+    {
+     "edition": "bogdanovich-1859-2",
+     "page": "305",
+     "flag": "S",
+     "note": "загорелась «арсенальная башня»"
+    }
+   ],
+   "placed": "номер 10 на плане 1830 г.; очертание — по листу",
+   "shape_basis": "reconstruction",
+   "h": 16,
+   "poly_px": [
+    [
+     3302,
+     2842
+    ],
+    [
+     3312,
+     2850
+    ],
+    [
+     3272,
+     2945
+    ],
+    [
+     3258,
+     2940
+    ]
+   ]
+  },
+  {
+   "kind": "hall",
+   "name": "Сенат",
+   "px": [
+    3342,
+    2914
+   ],
+   "evidence": "documented",
+   "sources": [
+    {
+     "edition": "psz-moscow-1830",
+     "page": "легенда, № 11: «Правительствующій Сенатъ…»",
+     "flag": "S"
+    }
+   ],
+   "placed": "номер 11 на плане 1830 г.; треугольное очертание — по листу",
+   "shape_basis": "reconstruction",
+   "h": 18,
+   "poly_px": [
+    [
+     3318,
+     2882
+    ],
+    [
+     3385,
+     2914
+    ],
+    [
+     3322,
+     2946
+    ]
+   ]
+  },
+  {
+   "kind": "rotunda",
+   "name": "Купол Сената",
+   "px": [
+    3366,
+    2914
+   ],
+   "evidence": "reconstruction",
+   "sources": [
+    {
+     "edition": "psz-moscow-1830",
+     "page": "лист плана",
+     "flag": "S"
+    }
+   ],
+   "placed": "место купола в вершине треугольника — допущение",
+   "shape_basis": "reconstruction",
+   "w": 22,
+   "h": 24
+  },
+  {
+   "kind": "tentchurch",
+   "name": "Покровский собор",
+   "px": [
+    3461,
+    2975
+   ],
+   "evidence": "mentioned",
+   "sources": [
+    {
+     "edition": "bartenev-1912",
+     "page": "148",
+     "flag": "S",
+     "note": "староста «Покровскаго» собора"
+    }
+   ],
+   "placed": "крестообразный знак храма у Спасской башни на плане 1830 г.; имя знаком не подписано",
+   "shape_basis": "reconstruction",
+   "w": 40,
+   "h": 58,
+   "yaw": 0
+  },
+  {
+   "kind": "rotunda",
+   "name": "Лобное место",
+   "px": [
+    3447,
+    2937
+   ],
+   "evidence": "mentioned",
+   "sources": [
+    {
+     "edition": "bartenev-1912",
+     "page": "103",
+     "flag": "S"
+    },
+    {
+     "edition": "bartenev-1912",
+     "page": "136",
+     "flag": "S"
+    }
+   ],
+   "placed": "круг на Красной площади на плане 1830 г. (при нём № 19)",
+   "shape_basis": "reconstruction",
+   "w": 13,
+   "h": 2
+  },
+  {
+   "kind": "rows",
+   "name": "Торговые ряды",
+   "px": [
+    3443,
+    2862
+   ],
+   "evidence": "mentioned",
+   "sources": [
+    {
+     "edition": "labaume-1814",
+     "page": "193",
+     "flag": "S"
+    },
+    {
+     "edition": "bogdanovich-1859-2",
+     "page": "304",
+     "flag": "S"
+    }
+   ],
+   "placed": "кварталы рядов у Красной площади — по плану 1830 г. (после перестройки); очертание общее",
+   "shape_basis": "reconstruction",
+   "h": 9,
+   "poly_px": [
+    [
+     3398,
+     2850
+    ],
+    [
+     3440,
+     2815
+    ],
+    [
+     3488,
+     2872
+    ],
+    [
+     3447,
+     2908
+    ]
+   ]
+  },
+  {
+   "kind": "bridge",
+   "name": "Москворецкий мост",
+   "px": [
+    3502,
+    3118
+   ],
+   "evidence": "documented",
+   "sources": [
+    {
+     "edition": "psz-moscow-1830",
+     "page": "подпись на листе",
+     "flag": "S"
+    }
+   ],
+   "placed": "подписан на плане 1830 г.; деревянный настил и число пролётов — схема",
+   "shape_basis": "reconstruction",
+   "w": 12,
+   "h": 0,
+   "to_px": [
+    3507,
+    3160
+   ]
+  },
+  {
+   "kind": "bridge",
+   "name": "Каменный мост",
+   "px": [
+    3118,
+    3182
+   ],
+   "evidence": "mentioned",
+   "sources": [
+    {
+     "edition": "bartenev-1912",
+     "page": "140",
+     "flag": "S",
+     "note": "«съ Каменнаго мосту»"
+    }
+   ],
+   "placed": "мост ниже Водовзводной башни на плане 1830 г., ±40 пикселей; число пролётов — схема",
+   "shape_basis": "reconstruction",
+   "w": 14,
+   "h": 1,
+   "to_px": [
+    3146,
+    3230
+   ]
+  }
+ ],
+ "blazes": {
+  "seats": [
+   {
+    "id": "rows",
+    "px": [
+     3443,
+     2862
+    ],
+    "r": 90,
+    "from": "1812-09-14T17:00",
+    "to": "1812-09-15T23:59",
+    "strength": 0.85,
+    "drift": [
+     0,
+     0
+    ],
+    "record": "moscow-fire-first-14",
+    "note": "торговые ряды («Биржа»): с пяти часов вечера 14-го; 15-го Лабом внутри горящего здания; конец — допущение"
+   },
+   {
+    "id": "balchug",
+    "px": [
+     3505,
+     3215
+    ],
+    "r": 80,
+    "from": "1812-09-14T19:00",
+    "to": "1812-09-15T12:00",
+    "strength": 0.6,
+    "drift": [
+     0,
+     0
+    ],
+    "record": "moscow-fire-first-14",
+    "note": "Балчуг — «потом» после рядов (Богданович, т. 2, с. 304); час и конец — допущение"
+   },
+   {
+    "id": "kremlin-stables",
+    "px": [
+     3195,
+     3103
+    ],
+    "r": 40,
+    "from": "1812-09-16T12:00",
+    "to": "1812-09-16T20:00",
+    "strength": 0.6,
+    "drift": [
+     0,
+     6
+    ],
+    "record": "moscow-kremlin-16-noon",
+    "note": "конюшни у дворца (№ 5 плана) — в полдень 16-го; конец — допущение"
+   },
+   {
+    "id": "arsenal-tower",
+    "px": [
+     3292,
+     2822
+    ],
+    "r": 30,
+    "from": "1812-09-16T12:00",
+    "to": "1812-09-16T20:00",
+    "strength": 0.6,
+    "drift": [
+     0,
+     6
+    ],
+    "record": "moscow-kremlin-16-noon",
+    "note": "«арсенальная башня» — какая из двух, книга не говорит: поставлена Угловая"
+   }
+  ],
+  "city": {
+   "record": "moscow-wind-16-dawn",
+   "from": "1812-09-16T05:30",
+   "to": "1812-09-18T06:00",
+   "strength": 0.9,
+   "drift": [
+    0,
+    6
+   ],
+   "count": 64,
+   "r": 110,
+   "note": "Запись говорит «на четырёх концах города» и не называет мест: очаги разложены по застроенной земле вокруг Кремля равномерно, по номеру очага — это не места из источника. Ветер — «с севера на юг» (Лабом, с. 210); скорость сноса дыма — допущение. Конец — дождь к 6 (18) сентября (Богданович, т. 2, с. 307)."
+  }
+ },
+ "houses": {
+  "lattice_px": 60,
+  "reach_px": 640,
+  "per_quarter": 12,
+  "stone_share": 0.3,
+  "stone_share_kitay": 0.65,
+  "note": "Кварталы — схема: дома по сетке, доля каменных условная (источника с долей у пакета нет); улиц плана пока нет."
+ }
+}

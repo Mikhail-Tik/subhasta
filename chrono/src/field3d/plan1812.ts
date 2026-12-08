@@ -19,8 +19,21 @@ export interface PlanMeta {
     a tower's place, shape and height. The file says with each where it comes from and what is reconstruction. */
 export interface Masonry {
   walls: { id: string; name: string; pts: { x: number; z: number }[]; height: number; thickness: number }[];
-  towers: { name: string; x: number; z: number; shape: 'round' | 'square'; height: number; gate: boolean }[];
+  towers: { name: string; x: number; z: number; shape: 'round' | 'square'; height: number; gate: boolean; /** a tent roof on a narrower upper tier, metres (the 17th-century tops of the Kremlin's towers) */ tent?: number }[];
+  /** what stood inside and beside the walls: each a simple, rounded shape of its kind at its place, turned by `yaw` (radians from
+      north), `w` across and `l` along, `h` to the eaves; `poly` — a footprint from the plan instead of a rectangle */
+  buildings: Building[];
 }
+export interface Building {
+  kind: 'cathedral' | 'belltower' | 'hall' | 'tentchurch' | 'rows' | 'bridge' | 'rotunda';
+  name: string; x: number; z: number; yaw: number; w: number; l: number; h: number;
+  poly?: { x: number; z: number }[];
+  /** a bridge's other end */
+  to?: { x: number; z: number };
+}
+/** a seat of fire from the cartridge's fire records: where (as closely as the record says), how wide, from and to (the battle's
+    minutes), how strong, and where the wind carries its smoke (metres a second east and south) */
+export interface BlazeSeat { x: number; z: number; r: number; from: number; to: number; strength: number; drift: [number, number] }
 /** the woods of the French survey of 1812 as the 2023 study maps them (tools/survey_1812.py), on the same grid */
 export interface SurveyLayer {
   meta: { plan: string; title: string; author: string; year: number; in: string; read_url: string; tie: { method: string; pairs: number; rmsMetres: number } };
@@ -36,8 +49,9 @@ export interface PlanLayer {
   /** the share of the point's cell the plan draws as wood, 0..1 */
   wood: Float32Array;
   roads: { id: string; name: string; pts: { x: number; z: number }[] }[];
-  villages: { id: string; name: string; x: number; z: number; church: boolean; houses?: number }[];
+  villages: { id: string; name: string; x: number; z: number; church: boolean; houses?: number; stone?: number; town?: boolean }[];
   masonry: Masonry | null;
+  blazes: BlazeSeat[];
 }
 
 const bytes = (b64: string): Uint8Array => { const s = atob(b64), out = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i); return out; };
@@ -78,16 +92,19 @@ export function readPlan(raw: unknown, g: Ground): PlanLayer | null {
   return {
     meta: r as unknown as PlanMeta, survey, covered, wood,
     roads: (r.roads as { id: string; name: string; line: number[][] }[]).map((x) => ({ id: x.id, name: x.name, pts: x.line.map(L) })),
-    villages: (r.villages as { id: string; name: string; at: number[]; church: boolean; houses?: number }[]).map((v) => ({ id: v.id, name: v.name, church: v.church, houses: v.houses, ...L(v.at) })),
+    villages: (r.villages as { id: string; name: string; at: number[]; church: boolean; houses?: number; stone?: number; town?: boolean }[]).map((v) => ({ id: v.id, name: v.name, church: v.church, houses: v.houses, stone: v.stone, town: v.town, ...L(v.at) })),
     masonry: readMasonry(r.masonry, L),
+    blazes: ((r.blazes as { at: number[]; r: number; from: number; to: number; strength: number; drift?: [number, number] }[] | undefined) ?? []).map((b) => ({ ...L(b.at), r: b.r, from: b.from, to: b.to, strength: b.strength, drift: b.drift ?? [0, 0] })),
   };
 }
 
 function readMasonry(raw: unknown, L: (p: number[]) => { x: number; z: number }): Masonry | null {
-  const m = raw as { walls?: { id: string; name: string; line: number[][]; height: number; thickness: number }[]; towers?: { name: string; at: number[]; shape: string; height: number; gate?: boolean }[] } | undefined;
+  type RawB = { kind: Building['kind']; name: string; at: number[]; yaw?: number; w?: number; l?: number; h?: number; poly?: number[][]; to?: number[] };
+  const m = raw as { walls?: { id: string; name: string; line: number[][]; height: number; thickness: number }[]; towers?: { name: string; at: number[]; shape: string; height: number; gate?: boolean; tent?: number }[]; buildings?: RawB[] } | undefined;
   if (!m || !Array.isArray(m.walls)) return null;
   return {
     walls: m.walls.map((w) => ({ id: w.id, name: w.name, pts: w.line.map(L), height: w.height, thickness: w.thickness })),
-    towers: (m.towers ?? []).map((t) => ({ name: t.name, ...L(t.at), shape: t.shape === 'round' ? 'round' : 'square', height: t.height, gate: !!t.gate })),
+    towers: (m.towers ?? []).map((t) => ({ name: t.name, ...L(t.at), shape: t.shape === 'round' ? 'round' : 'square', height: t.height, gate: !!t.gate, tent: t.tent })),
+    buildings: (m.buildings ?? []).map((b) => ({ kind: b.kind, name: b.name, ...L(b.at), yaw: ((b.yaw ?? 0) * Math.PI) / 180, w: b.w ?? 20, l: b.l ?? 30, h: b.h ?? 12, poly: b.poly?.map(L), to: b.to ? L(b.to) : undefined })),
   };
 }
