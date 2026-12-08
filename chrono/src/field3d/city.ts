@@ -9,7 +9,7 @@
        and carved window frames, its gate and plank fence. Their share, height and look are not counted from a source;
      · the rows — where the plan hatches the trading rows, lines of two-storey arcades;
      · the water — today's river, its level smoothed (the relief's water is stepped at 30 m).
-   Near the old centre each house is drawn whole; farther out it is a plainer body with the same roof (the detail is a function of
+   Within 1.15 km of the old centre each house is drawn whole; farther out it is a plainer body with the same roof (the detail is a function of
    the house's place, not of the eye's, so the frame never depends on how one came to it). One mesh for the town (one draw call),
    one for the water. */
 import * as THREE from 'three';
@@ -241,7 +241,7 @@ export class City {
       for (let k = 0; k < n; k++) { const a = P[k]!, b = P[(k + 1) % n]!; area2 += a.x * b.z - b.x * a.z; }
       const sgn = area2 > 0 ? 1 : -1;
       let cx = 0, cz = 0; for (const q of P) { cx += q.x / n; cz += q.z / n; }
-      const near = Math.hypot(cx - centre.x, cz - centre.z) < 700;
+      const near = Math.hypot(cx - centre.x, cz - centre.z) < 1150;
       for (let k = 0; k < n; k++) {
         if (blk.f[k] !== '1') continue;
         const A = P[k]!, B = P[(k + 1) % n]!, L = Math.hypot(B.x - A.x, B.z - A.z);
@@ -355,7 +355,7 @@ export class City {
     const run = (a0: number, a1: number): void => {
       if (a1 - a0 < 0.3) return;
       slab(geo, F, a0, a1, -0.04, 0.04, -0.3, hgt, FENCE, 1);
-      if (near) for (let a = a0; a <= a1 + 0.01; a += 2.8) box(geo, F, a - 0.09, a + 0.09, -0.12, 0.12, -0.3, hgt + 0.15, FENCE, 1);
+      if (near) for (let a = a0; a <= a1 + 0.01; a += 3.2) box(geo, F, a - 0.09, a + 0.09, -0.12, 0.12, -0.3, hgt + 0.15, FENCE, 1, false);
     };
     if (gw && near) {
       run(0, g0); run(g0 + gw, L);
@@ -513,7 +513,7 @@ export class City {
     }
     if (!st) return null;
     return { kick: `Улица на плане ${this.c.planDate} г.`, title: st.name, lines: [
-      { head: 'Где', text: `Полоса между кварталами на плане ${this.c.planDate} г. (после пожара 1812 г. и восстановления); ось прочитана с листа, ±35 м.` },
+      { head: 'Где', text: `Полоса между кварталами на плане ${this.c.planDate} г. (после пожара 1812 г. и восстановления); ось — путь по бумаге улицы между концами, прочитанными с листа; привязка плана ±50 м.` },
       { head: 'Почему это имя', text: `${st.named[0]!.toUpperCase()}${st.named.slice(1)}${st.label ? `; ${st.label}` : ''}. Имя у полосы на плане не подписано — это реконструкция с основанием.` },
       ...st.in1812.map((s) => ({ head: `В рассказе о 1812 г. · ${s.flag}`, text: `${s.cite}: ${s.says}` })),
       ...st.after.map((s) => ({ head: `После 1812 г. · ${s.flag}`, text: `${s.cite}: ${s.says}` })),
@@ -555,7 +555,11 @@ function hipRoof(geo: Geo, F: Frame, a0: number, a1: number, b0: number, b1: num
 function windowAt(geo: Geo, F: Frame, ac: number, hb: number, w: number, h: number, b: number, sandrik: boolean, out?: THREE.Vector3): void {
   onFront(geo, F, ac - w / 2 - 0.17, ac + w / 2 + 0.17, hb - 0.17, hb + h + 0.17, b - 0.025, TRIM, 3, out);
   onFront(geo, F, ac - w / 2, ac + w / 2, hb, hb + h, b - 0.05, GLASS, 4, out);
-  if (sandrik) box(geo, F, ac - w / 2 - 0.32, ac + w / 2 + 0.32, b - 0.2, b, hb + h + 0.22, hb + h + 0.38, TRIM, 3);
+  if (sandrik) {
+    /* the little cornice over the window: its face and its top (its ends and underside are too small to see) */
+    onFront(geo, F, ac - w / 2 - 0.32, ac + w / 2 + 0.32, hb + h + 0.22, hb + h + 0.38, b - 0.2, TRIM, 3, out);
+    geo.face([F.P(ac - w / 2 - 0.32, b - 0.2, hb + h + 0.38), F.P(ac + w / 2 + 0.32, b - 0.2, hb + h + 0.38), F.P(ac + w / 2 + 0.32, b, hb + h + 0.38), F.P(ac - w / 2 - 0.32, b, hb + h + 0.38)], TRIM, 3, null, new THREE.Vector3(0, 1, 0));
+  }
 }
 /** a dark arched opening on a facade at depth b: width w, springing at hs, the half-disc above it */
 function arch(geo: Geo, F: Frame, ac: number, w: number, hs: number, rgb: RGB, b: number): void {
@@ -578,7 +582,7 @@ function stoneHouse(geo: Geo, F: Frame, L: number, D: number, st: number, seed: 
     for (let s = 0; s < st; s++) onFront(geo, F, 0.8, L - 0.8, 0.9 + s * 3.7 + 0.9, 0.9 + s * 3.7 + 2.6, -0.02, GLASS, 4);
     return;
   }
-  box(geo, F, 0, L, 0, D, -1.6, 0.9, PLINTH, 3);
+  box(geo, F, 0, L, 0, D, -1.6, 0.9, PLINTH, 3, false);
   box(geo, F, 0.02, L - 0.02, 0.12, D, 0.9, H, brick ? BRICK : wall, brick ? 5 : 3, false);
   box(geo, F, -0.25, L + 0.25, -0.15, D + 0.25, H, H + 0.42, TRIM, 3);
   hipRoof(geo, F, -0.45, L + 0.45, -0.35, D + 0.45, H + 0.42, roof, 0.28);
@@ -603,7 +607,8 @@ function stoneHouse(geo: Geo, F: Frame, L: number, D: number, st: number, seed: 
     geo.face([F.P(a + sgn * 0.05, bc - 0.5, hb), F.P(a + sgn * 0.05, bc + 0.5, hb), F.P(a + sgn * 0.05, bc + 0.5, hb + 1.75), F.P(a + sgn * 0.05, bc - 0.5, hb + 1.75)], GLASS, 4, null, out);
   }
   /* chimneys */
-  for (const f of [0.28, 0.72]) box(geo, F, L * f - 0.35, L * f + 0.35, D * 0.6 - 0.35, D * 0.6 + 0.35, H + 0.4, H + 0.42 + Math.min(L, D) * 0.3 + 1.1, brick ? BRICK : TRIM, 3);
+  const f = seed > 0.5 ? 0.3 : 0.7;
+  box(geo, F, L * f - 0.35, L * f + 0.35, D * 0.6 - 0.35, D * 0.6 + 0.35, H + 0.4, H + 0.42 + Math.min(L, D) * 0.3 + 1.1, brick ? BRICK : TRIM, 3);
 }
 
 /** A town manor: two wings on the red line, a fence with a gate between them, and in the depth of the court the main house with a
@@ -666,8 +671,8 @@ function woodHouse(geo: Geo, F: Frame, L: number, D: number, seed: number, full:
   geo.face([F.P(L + 0.5, -0.1, Hw - 0.3), F.P(L / 2, -0.1, R), F.P(L / 2, D + 0.5, R), F.P(L + 0.5, D + 0.5, Hw - 0.3)], TES, 1, c);
   if (!full) { onFront(geo, F, 0.8, L - 0.8, 1.55, 2.75, 0.3, GLASS, 4); return; }
   /* corner boards and the gable's planked face with its little window */
-  box(geo, F, 0, 0.25, 0.25, 0.5, 0.7, Hw, TRIM, 3, false); box(geo, F, L - 0.25, L, 0.25, 0.5, 0.7, Hw, TRIM, 3, false);
-  box(geo, F, -0.1, L + 0.1, 0.2, 0.42, Hw - 0.15, Hw + 0.05, TRIM, 3);
+  onFront(geo, F, 0, 0.28, 0.7, Hw, 0.3, TRIM, 3); onFront(geo, F, L - 0.28, L, 0.7, Hw, 0.3, TRIM, 3);
+  onFront(geo, F, -0.1, L + 0.1, Hw - 0.18, Hw + 0.05, 0.27, TRIM, 3);
   windowAt(geo, F, L / 2, Hw + 0.55, 0.6, 0.75, 0.33, false);
   const n = Math.max(2, Math.min(4, Math.floor(L / 2.4)));
   for (let i = 0; i < n; i++) {

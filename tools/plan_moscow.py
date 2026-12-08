@@ -231,6 +231,34 @@ rgb = np.stack([street, square & ~wmask, inq & ~street], -1).astype(np.uint8) * 
 mask_path = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'moscow-city1830.png')
 Image.fromarray(rgb, 'RGB').save(mask_path, optimize=True)
 print('paving: %d × %d texels over %.0f m; streets %.1f %%, squares %.1f %%, quarters %.1f %%; %d KB' % (N, N, 2 * HALF, street.mean() * 100, square.mean() * 100, inq.mean() * 100, os.path.getsize(mask_path) // 1024))
+# the streets' axes read by eye (±15 px) are drawn to the middle of the plan's own street paper: each point and the points every
+# 6 px between them go to the farthest-from-the-quarters paper within 18 px (the street's middle), so a walker on the named street
+# stands on its paper, not in a quarter
+from scipy import ndimage as ndi_
+from skimage.graph import route_through_array
+import cv2
+mid_ = ndi_.distance_transform_edt(spx)
+def snap(px):
+    """the street's way along the plan's own paper between the two ends read by eye: the cheapest path through the streets' paper,
+    cheaper in the middle of a street and near the line read by eye (so it keeps to that street), simplified to 3 px"""
+    P = np.array(px, float) - [ox_, oy_]
+    x0_, y0_ = int(max(0, P[:, 0].min() - 60)), int(max(0, P[:, 1].min() - 60))
+    x1_, y1_ = int(min(spx.shape[1], P[:, 0].max() + 60)), int(min(spx.shape[0], P[:, 1].max() + 60))
+    line_ = np.zeros((y1_ - y0_, x1_ - x0_), np.uint8)
+    cv2.polylines(line_, [np.round(P - [x0_, y0_]).astype(np.int32)], False, 1, 1)
+    dl = ndi_.distance_transform_edt(1 - line_)
+    m_ = mid_[y0_:y1_, x0_:x1_]
+    cost = np.where(m_ > 0, 1.0 + 3.0 / (1.0 + m_) + dl / 12.0, 400.0)
+    def near_paper(q):
+        u, v = int(round(q[0] - x0_)), int(round(q[1] - y0_))
+        ys, xs = np.nonzero(m_[max(0, v - 25):v + 26, max(0, u - 25):u + 26] > 0)
+        if not len(xs): return (min(max(v, 0), m_.shape[0] - 1), min(max(u, 0), m_.shape[1] - 1))
+        k_ = int(np.argmin((xs + max(0, u - 25) - u) ** 2 + (ys + max(0, v - 25) - v) ** 2))
+        return (int(ys[k_] + max(0, v - 25)), int(xs[k_] + max(0, u - 25)))
+    path, _ = route_through_array(cost, near_paper(P[0]), near_paper(P[-1]), fully_connected=True, geometric=True)
+    pts = np.array([[c + x0_ + ox_, r + y0_ + oy_] for r, c in path], np.float32)
+    q = cv2.approxPolyDP(pts.reshape(-1, 1, 2), 3.0, False)[:, 0, :]
+    return [[float(a), float(b)] for a, b in q]
 ED = {**reg['editions_battle'], **ST['editions']}
 ED_TXT = {k: '%s. %s' % (v.get('author_or_institution', ''), v['title']) for k, v in ED.items()}
 def cites(lst): return [{'cite': '%s, с. %s' % (ED_TXT.get(x['edition'], x['edition']), x['page']), 'flag': x['flag'], 'says': x.get('says', '')} for x in lst]
@@ -238,7 +266,7 @@ city = {
     'blocks': blocks, 'rows': rows,
     'blocksNote': BL['what'] + ' ' + BL['limits'],
     'paving': {'file': 'field/moscow-city1830.png', 'rect': rect, 'note': ST['paving_streets']['note']},
-    'streets': [{'id': t['id'], 'name': t['name'], 'line': [ll(q) for q in t['px']], 'width': t['width_m'], 'named': t['named'],
+    'streets': [{'id': t['id'], 'name': t['name'], 'line': [ll(q) for q in snap(t['px'])], 'width': t['width_m'], 'named': t['named'],
                  'label': t.get('plan_label', ''), 'in1812': cites(t.get('in_1812', [])), 'after': cites([t['after']]) if t.get('after') else []} for t in ST['streets']],
     'squares': [{'id': q['id'], 'name': q['name'], **({'poly': [ll(x) for x in q['px']]} if 'px' in q else {}), **({'at': ll(q['label_px'])} if 'label_px' in q else {}),
                  **({'kremlin': [ll(x) for x in K]} if q.get('kremlin') else {}), 'placed': q['placed'], 'evidence': q['evidence'], 'sources': cites(q['sources']),

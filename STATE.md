@@ -21,7 +21,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   - Engine `field3d/city.ts` (no schema change, no dependency): houses lot by lot along each red line by a fixed seed — stone town
     houses (plinth, quoins, bands, window surrounds, cornice, hipped iron roof, chimneys), manors with a portico behind a court and a
     fence, log houses gable to the street with carved frames, gates and plank fences; the rows with arcades; lanterns on the named
-    streets; drawn whole within 700 m of the centre, plainer beyond (by the house's place, not the eye's). One mesh + the smooth river
+    streets; drawn whole within 1.15 km of the centre, plainer beyond (by the house's place, not the eye's). One mesh + the smooth river
     (`buildWater`: the relief's stepped water replaced by a sheet at the local median level, edge faded) — two draw calls. Walking:
     `City.collide` (houses, fences, walls with gaps at the gates, towers, the plan's buildings). A touch: `City.pick`/`place` → a
     card (house, building, tower, wall, named street, square) with its source and evidence label (`.cg-g-inspect`).

@@ -27,7 +27,7 @@ for (const id of ['moscow', 'smolensk']) {
     it('stands on the plan and is built within the budget', () => {
       expect(plan.city).toBeTruthy();
       expect(city.stats.houses).toBeGreaterThan(id === 'moscow' ? 2000 : 150);
-      expect(city.stats.tris).toBeLessThan(900_000);
+      expect(city.stats.tris).toBeLessThan(950_000);
       expect(ms).toBeLessThan(15000);
       expect(city.group.children.length).toBeLessThanOrEqual(2);   /* the town and the water: two draw calls */
     });

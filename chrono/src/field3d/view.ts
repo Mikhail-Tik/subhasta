@@ -400,7 +400,8 @@ export class FieldView {
         const pv = this.plan.city.paving, tu = this.terrainMat!.uniforms;
         if (pv) {
           const tex = new THREE.TextureLoader().load(this.o.textures + pv.file, () => { if (!this.dead) tu.uCityOn!.value = 1; });
-          tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.flipY = false; tex.generateMipmaps = true;
+          /* no mipmaps: seen along the ground a street of three texels would melt into the quarters' average */
+          tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearFilter; tex.flipY = false; tex.generateMipmaps = false;
           tu.uCity!.value = tex; (tu.uCityRect!.value as THREE.Vector4).set(pv.rect[0], pv.rect[1], pv.rect[2], pv.rect[3]);
           this.owned.push(tex);
         }
