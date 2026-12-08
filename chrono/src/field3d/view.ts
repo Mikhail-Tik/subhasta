@@ -250,7 +250,12 @@ export class FieldView {
       const p = document.createElement('p');
       p.textContent = `Доли на всей измеренной суше: лес ${pc(sh.wood)}, луга ${pc(sh.meadow)}, кусты ${pc(sh.shrub)}, дворы ${pc(sh.yard)}, остальное — пашня.`;
       how?.append(p);
-      if (plan && this.cover.planShares) {
+      if (plan?.meta.note) {
+        /* a ground whose plan file brings its own words (what was tied, how well, what is reconstruction) */
+        const q = document.createElement('p');
+        q.textContent = plan.meta.note;
+        how?.append(q);
+      } else if (plan && this.cover.planShares) {
         const m = plan.meta, ps = this.cover.planShares, q = document.createElement('p');
         q.textContent = `Документ: «${m.title}», ${m.author}, ${m.year} (${m.in}); скан экземпляра Библиотеки Конгресса — ${m.scan.read_url}. `
           + `Привязка к рельефу: ${m.tie.method}; ${m.tie.pairs} пар, ошибка ±${m.tie.rmsMetres} м (проверка по газетирной точке села Бородино — ${Math.round(m.tie.checkMetres)} м). `
@@ -313,9 +318,10 @@ export class FieldView {
         }
         return yaw;
       };
-      const villages: Village[] = (this.plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, houses: 14, church: v.church, yaw: roadsNear(v.x, v.z) }));
+      const villages: Village[] = (this.plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, houses: v.houses ?? 14, church: v.church, yaw: roadsNear(v.x, v.z) }));
       this.villages = villages;
-      const wg = buildWorks(g, works, villages), wm = worksMaterial(lightShared);
+      /* a fortress wall and its towers, where the plan's file lays them on this ground (Smolensk, the Kremlin) */
+      const wg = buildWorks(g, works, villages, this.plan?.masonry ?? null), wm = worksMaterial(lightShared);
       this.scene.add(new THREE.Mesh(wg, wm));
       this.owned.push(wg, wm);
       if (this.plan?.roads.length) {

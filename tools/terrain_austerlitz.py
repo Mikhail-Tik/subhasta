@@ -18,7 +18,8 @@ ORIGIN = (49.133, 16.775)                 # the frame's centre: the Pratzen plat
 
 CFG = {
     'id': 'austerlitz', 'battleId': 'austerlitz', 'name': 'Аустерлиц: Праценские высоты',
-    'bbox': BBOX, 'origin': ORIGIN, 'tileTitle': 'тайл N49 E016',
+    'bbox': BBOX, 'origin': ORIGIN, 'min_valid': 50.0,   # a cut-out past its tile's edge reads 0 there: no data
+    'tileTitle': 'тайл N49 E016',
     'marks': {'1': 'современный покров снят оценкой (посёлки, сады, лес)', '2': 'полоса края покрова, заполнена с обеих сторон',
               '4': 'стоячая вода сегодня (пруды 1805 г. — по плану, не по этой модели)',
               '8': 'водоток по рельефу (расчёт стока), не по плану 1805 г.', '16-240': 'класс водотока: log2 площади водосбора'},
