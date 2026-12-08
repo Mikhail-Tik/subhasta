@@ -78,7 +78,7 @@ export class Altimeter {
     field.addEventListener('click', (e) => { e.preventDefault(); act.ground?.(); });
     this.element.append(scale, this.km, tip, follow, field);
     host.append(this.element);
-    foldable(this.element, { key: 'alt', label: 'Камера', host, edge: 'right', chipClass: 'cg-chip-alt', onChange: () => act.touched() });
+    foldable(this.element, { key: 'alt', label: 'Камера', host, edge: 'right', chipClass: 'cg-chip-alt', startFolded: true, onChange: () => act.touched() });
     this.set('globe', null);
   }
 

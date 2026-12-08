@@ -31,6 +31,8 @@ export class Shell {
   /** The projector (H): only the picture, the date, one line of story and the line of time — what the back rows can read. */
   readonly lessonButton = h('button', 'cg-tool cg-link-lesson', 'Проектор');
   readonly lessonExit = h('button', 'cg-lesson-exit', 'Проектор · H — выйти');
+  /** «Источники»: the third step of depth — the moment's documents. */
+  onSources: () => void = () => {};
   /** The words on the main stage were touched: the reading room opens at their document. */
   onQuote: (nodeId: string) => void = () => {};
   /** Other boxes the names on the globe must keep clear of (an open panel). */
@@ -91,7 +93,20 @@ export class Shell {
     const whenDd = h('dd', ''); whenDd.append(this.when, this.hour);
     this.armyCell.append(h('dt', ''), this.army);
     triad.append(cell('Что', this.what), cell('Где', whereDd), cell('Когда', whenDd), this.armyCell);
-    this.film.append(this.cap, this.air, triad);
+    /* depth by steps: the scene and one line first; «Подробнее» adds the three answers, the weather and the scene's own words;
+       «Источники» opens the moment's documents */
+    const depth = h('div', 'cg-depth');
+    const more = h('button', 'cg-depth-btn', 'Подробнее'), src = h('button', 'cg-depth-btn', 'Источники');
+    more.type = 'button'; src.type = 'button'; more.setAttribute('aria-expanded', 'false');
+    more.addEventListener('click', () => {
+      const brief = this.root.classList.toggle('cg-brief');
+      more.textContent = brief ? 'Подробнее' : 'Кратко'; more.setAttribute('aria-expanded', String(!brief));
+      this.rectsStale = true; this.touched();
+    });
+    src.addEventListener('click', () => this.onSources());
+    depth.append(more, src);
+    this.root.classList.add('cg-brief');
+    this.film.append(this.cap, depth, this.air, triad);
 
     const loadTitle = h('div', 'cg-load-in');
     const track = h('div', 'cg-load-bar'); track.append(this.bar);

@@ -11,9 +11,9 @@ export interface Fold {
 }
 
 const KEY = (k: string): string => `cg-fold-${k}`;
-const read = (k: string): boolean => { try { return localStorage.getItem(KEY(k)) === '1'; } catch { return false; } };
+const read = (k: string, dflt = false): boolean => { try { const v = localStorage.getItem(KEY(k)); return v === null ? dflt : v === '1'; } catch { return dflt; } };
 const write = (k: string, on: boolean): void => {
-  try { if (on) localStorage.setItem(KEY(k), '1'); else localStorage.removeItem(KEY(k)); } catch { /* nothing is kept: it lasts this visit */ }
+  try { localStorage.setItem(KEY(k), on ? '1' : '0'); } catch { /* nothing is kept: it lasts this visit */ }
 };
 
 export interface FoldOptions {
@@ -27,6 +27,8 @@ export interface FoldOptions {
   /** extra class for the tab, so a mode can hide it with its panel */
   chipClass?: string;
   onChange?: (folded: boolean) => void;
+  /** put away until asked for, where the viewer has made no choice yet (the scene first) */
+  startFolded?: boolean;
 }
 
 export function foldable(panel: HTMLElement, o: FoldOptions): Fold {
@@ -53,6 +55,6 @@ export function foldable(panel: HTMLElement, o: FoldOptions): Fold {
   x.addEventListener('click', (e) => { e.stopPropagation(); set(true); chip.focus({ preventScroll: true }); });
   chip.addEventListener('click', (e) => { e.stopPropagation(); set(false); x.focus({ preventScroll: true }); });
   chip.addEventListener('pointerdown', (e) => e.stopPropagation());
-  if (read(o.key)) set(true);
+  if (read(o.key, !!o.startFolded)) { folded = true; panel.classList.add('cg-folded-away'); chip.hidden = false; }
   return { get folded() { return folded; }, set, chip };
 }

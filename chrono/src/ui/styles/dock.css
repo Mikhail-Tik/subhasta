@@ -281,6 +281,23 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
   .cg-sheet,.cg-sheet-room{width:auto;border-radius:var(--r-box) var(--r-box) 0 0}
 }
 
+/* ───────── the scene first: one line; depth by steps (Подробнее → Источники) ───────── */
+.cg-brief .cg-triad,.cg-brief .cg-air,.cg-brief .cg-quote{display:none!important}
+.cg-depth{display:flex;gap:.45rem;margin:0 0 1.2rem;pointer-events:auto}
+.cg-brief .cg-depth{margin-bottom:0}
+.cg-depth-btn{appearance:none;margin:0;padding:.42rem .85rem;cursor:pointer;font:500 max(.74rem,11.5px)/1 var(--sans);color:rgba(242,236,225,.8);background:rgba(9,12,18,.45);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--hair);border-radius:999px;transition:color .2s,border-color .2s}
+.cg-depth-btn:hover{color:var(--gold);border-color:rgba(212,175,55,.6)}
+.cg-depth-btn:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+.cg-brief .cg-cap{margin-bottom:.8rem}
+.cg-lesson .cg-depth,.cg-in-field .cg-depth{display:none}
+.cg-follow-chip{color:var(--gold);border-color:rgba(212,175,55,.6)}
+.cg-in-field .cg-follow-chip{display:none}
+/* the navigator of «Что посмотреть» */
+.cg-c-nav{position:sticky;top:-1.1rem;z-index:1;display:flex;flex-wrap:wrap;gap:.35rem;margin:0 -.2rem;padding:.55rem .2rem;background:rgba(9,12,18,.94)}
+.cg-c-nav .cg-c-btn{border-radius:999px;padding:.38rem .75rem}
+.cg-c-chips{margin:.3rem 0 0;display:flex;flex-wrap:wrap;gap:.35rem}
+
 /* ───────── cards the engines put up by themselves — a figure looked at on the pause (.cg-g-inspect), a person (.cg-person-card) —
    take the sheet's place and look: at the right on a wide screen, from the foot on a phone; the dock gives them × and Esc ───────── */
 .cg .cg-g-inspect,.cg .cg-person-card{position:absolute;z-index:6;left:auto;right:0;top:calc(var(--strip-b) + .75rem);bottom:0;width:var(--sheet-w);max-width:none;height:auto;max-height:none;
@@ -294,3 +311,8 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
     padding:2.6rem var(--side) calc(var(--bottom) + 1rem)}
 }
 @media (prefers-reduced-motion:reduce){.cg-sheet,.cg-sheet-shut,.cg-ts,.cg-top{transition:none}}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  .cg-following .cg-free-btn{display:none}
+  .cg-follow-chip{max-width:9.5rem;overflow:hidden;text-overflow:ellipsis}
+  .cg-c-nav{top:-.9rem}
+}

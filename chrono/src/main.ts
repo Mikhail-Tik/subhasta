@@ -205,9 +205,12 @@ function start(): void {
     plan: (id) => { enterField(id); touched(); },
     ground: (id, who, time) => { enterField(id, time); eyes = who ?? ''; openGround(); touched(); },
     lessons: () => dock.open('lessons'),
+    follow: (id) => { if (stage.battle) leaveField(); if (narrow.matches) dock.close(); stage.follow({ kind: 'person', id }); altimeter.set(stage.currentLevel, stage.following); touched(); },
+    person: (id) => room?.go({ kind: 'person', id }),
+    place: (lat, lng) => { if (stage.battle) leaveField(); if (narrow.matches) dock.close(); stage.flyFree(lat, lng, 220, 38); touched(); },
   });
   dock.add({ id: 'contents', label: 'Что посмотреть', short: 'Обзор', order: 10, more: () => !!stage.battle, panel: contents.element, hint: 'Главы фильма, поля по часам, земля 1:1, уроки — и как управлять камерой',
-    open: () => contents.render({ chapter: clock.frame.chapterIndex, battle: stage.battle?.id ?? null, ground: !!ground }) });
+    open: () => contents.render({ chapter: clock.frame.chapterIndex, battle: stage.battle?.id ?? null, ground: !!ground, following: stage.following?.kind === 'person' ? stage.following.id : null }) });
   /* the reading room is one sheet with three doors: the lessons' shelf, the moment's documents, the library */
   const roomSheet = (id: string, route: Route): (() => void) => () => room?.toggle(true, dock.button(id) ?? undefined, route);
   dock.add({ id: 'lessons', label: 'Урок', order: 20, panel: () => room?.element, room: true, shown: () => !ground?.panels.lesson,
@@ -350,6 +353,25 @@ function start(): void {
     else if ((k === 'pagedown' || k === 'pageup') && stage.battle && !ground) { stepPhase(k === 'pagedown' ? 1 : -1); e.preventDefault(); }
   });
   shell.onQuote = (nodeId) => room?.openNode(nodeId);
+  shell.onSources = () => dock.open('sync');
+  /* «Следовать»: whom the camera follows stands in the strip; a touch lets him go */
+  const followChip = document.createElement('button');
+  followChip.type = 'button'; followChip.className = 'cg-tool cg-follow-chip'; followChip.hidden = true;
+  followChip.addEventListener('click', () => { stage.setLevel('globe'); altimeter.set(stage.currentLevel, stage.following); touched(); });
+  shell.tools.prepend(followChip);
+  let followKey = '';
+  const showFollow = (): void => {
+    const f = stage.following, k = f ? `${f.kind}:${f.id}` : '';
+    if (k === followKey) return;
+    followKey = k;
+    const name = !f ? '' : f.kind === 'person' ? ix.people.get(f.id)?.short ?? '' : ix.tracks.find((t) => t.id === f.id)?.label ?? '';
+    followChip.hidden = !name;
+    const pre = document.createElement('span'); pre.className = 'cg-long'; pre.textContent = 'Следую: ';
+    followChip.replaceChildren(pre, `${name} ×`);
+    followChip.title = 'Камера ведёт его по дням фильма, по записям пакета. Нажмите — отпустить камеру';
+    shell.element.classList.toggle('cg-following', !!name);
+    if (dock.current === 'contents') dock.open('contents');
+  };
   shell.extraKeep = () => {
     const boxes = [];
     const r = dock.rect;
@@ -390,6 +412,7 @@ function start(): void {
     room?.update(frame);
     timeline.update(frame, clock.playing);
     stage.draw(frame, dt, shell.keep());
+    showFollow();
     placeCard();
     altimeter.height(stage.distanceKm);
     if (frame.chapterIndex !== chapter) {

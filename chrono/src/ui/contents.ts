@@ -16,8 +16,14 @@ export interface ContentsActions {
   ground(battleId: string, eyes?: string, time?: string): void;
   /** the lessons' shelf in the library */
   lessons(): void;
+  /** the camera follows a person through the film's days, by the stops the package records for him */
+  follow(personId: string): void;
+  /** a person's page in the library */
+  person(personId: string): void;
+  /** the free camera flies to a place of the map */
+  place(lat: number, lng: number): void;
 }
-export interface ContentsAt { chapter: number; battle: string | null; ground: boolean }
+export interface ContentsAt { chapter: number; battle: string | null; ground: boolean; following?: string | null }
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text?: string): HTMLElementTagNameMap[K] => {
   const e = document.createElement(tag);
@@ -48,9 +54,21 @@ export class Contents {
       el('p', 'cg-c-sum', `Фильм на глобусе — ${plural(ix.chapters.length, 'глава', 'главы', 'глав')}. Поле по часам — ${plural(battles.length, 'сражение', 'сражения', 'сражений')}; `
         + `${onGround.length ? `по земле 1:1 можно пройти — ${onGround.join(', ')}` : 'земли 1:1 пока нет'}${battles.length > onGround.length ? '; у остальных земля 1:1 в работе' : ''}.`));
     root.append(head);
+    /* the navigator: one step to any part of the sheet, and from there one step to the thing itself */
+    const nav = el('nav', 'cg-c-nav');
+    nav.setAttribute('aria-label', 'Навигатор');
+    const jump = (name: string, to: () => HTMLElement | null): void => {
+      const b = this.button(name, () => {
+        const t = to(), sc = root.closest<HTMLElement>('.cg-sheet-body');
+        if (t && sc) sc.scrollTop = Math.max(0, t.offsetTop - sc.offsetTop - 8);
+      });
+      nav.append(b);
+    };
+    root.append(nav);
 
     /* the film */
     const film = this.section('Фильм', 'Главы по порядку: нажмите — фильм перенесёт туда.');
+    jump('Главы', () => film);
     const ol = el('ol', 'cg-c-list');
     ix.chapters.forEach((c, i) => {
       const li = el('li'), b = el('button', `cg-c-row${i === at.chapter && !at.battle ? ' cg-c-here' : ''}`);
@@ -82,6 +100,41 @@ export class Contents {
         list.append(li);
       }
       field.append(list);
+      jump('Сражения', () => field);
+    }
+
+    /* the people: those whose road the package records day by day can be followed; every one has a page */
+    const people = [...ix.people.values()];
+    const led = people.filter((p) => (p.stops?.length ?? 0) > 1);
+    if (led.length) {
+      const s = this.section('Люди', 'Следовать: камера ведёт человека по дням фильма — только по записям о том, где он был. Линия времени работает как всегда.');
+      const list = el('ul', 'cg-c-list');
+      for (const p of led) {
+        const li = el('li', `cg-c-battle${at.following === p.id ? ' cg-c-here' : ''}`);
+        const t = el('span', 'cg-c-t');
+        t.append(el('b', '', p.short), el('small', '', `${p.rank ? `${p.rank} · ` : ''}записей о пути: ${p.stops!.length}`));
+        const acts = el('span', 'cg-c-acts');
+        acts.append(this.button(at.following === p.id ? 'Следую' : 'Следовать', () => this.act.follow(p.id), 'cg-c-go'), this.button('Кто это', () => this.act.person(p.id)));
+        li.append(t, acts); list.append(li);
+      }
+      s.append(list);
+      const rest = people.filter((p) => !led.includes(p));
+      if (rest.length) {
+        const more = el('p', 'cg-c-chips');
+        for (const p of rest) more.append(this.button(p.short, () => this.act.person(p.id)));
+        s.append(el('p', 'cg-c-note', 'Ещё в пакете (страница в библиотеке):'), more);
+      }
+      jump('Люди', () => s);
+    }
+
+    /* the places the film names: the free camera flies there */
+    const places = ix.places.filter((p) => p.kind !== 'river' && p.kind !== 'region');
+    if (places.length) {
+      const s = this.section('Места', 'Нажмите — камера перелетит туда («Облёт»); время остаётся тем же.');
+      const chips = el('p', 'cg-c-chips');
+      for (const p of places) chips.append(this.button(p.name, () => this.act.place(p.coord.lat, p.coord.lng), p.emphasis ? 'cg-c-go' : ''));
+      s.append(chips);
+      jump('Места', () => s);
     }
 
     /* the lessons */
@@ -101,10 +154,12 @@ export class Contents {
         list.append(li);
       }
       s.append(list);
+      jump('Уроки', () => s);
     }
 
     /* the hand */
     const how = this.section('Как смотреть');
+    jump('Как смотреть', () => how);
     const coarse = matchMedia('(pointer: coarse)').matches;
     how.append(this.keys('На глобусе', [
       ['Осмотреться', coarse ? 'проведите пальцем вбок; отпустите — камера вернётся к фильму' : 'тяните глобус; отпустите — камера вернётся к фильму'],
