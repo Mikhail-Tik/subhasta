@@ -1,0 +1,25 @@
+/* the bones of a person's card and of a head of state's medallion; the sheet's look belongs to the interface's styles */
+.cg-person-card{position:absolute;left:0;top:0;z-index:6;width:min(380px,calc(100vw - 24px));max-height:min(70vh,620px);display:flex;flex-direction:column;pointer-events:auto;
+  color:var(--parchment,#f2ece1);background:rgba(10,13,18,.82);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.cg-person-card[hidden]{display:none}
+.cg-pc-head{display:flex;gap:.7rem;align-items:center;padding:.75rem .8rem .6rem;border-bottom:1px solid rgba(255,255,255,.14)}
+.cg-pc-head h3{margin:0;font:600 1.12rem/1.15 var(--serif,'Cormorant Garamond',serif)}
+.cg-pc-rank{margin:.15rem 0 0;font:500 .62rem/1.3 var(--mono,'JetBrains Mono',monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.72}
+.cg-pc-medal{flex:0 0 auto;width:2.9rem;height:2.9rem;border-radius:50%;border:1px solid rgba(255,255,255,.28)}
+.cg-pc-medal svg{display:block;width:100%;height:100%}
+.cg-pc-x{margin-left:auto;align-self:flex-start;appearance:none;background:none;border:0;color:inherit;font:400 1.2rem/1 var(--sans,'Manrope',sans-serif);cursor:pointer;opacity:.7}
+.cg-pc-body{overflow-y:auto;padding:.6rem .8rem;font:400 .8rem/1.42 var(--sans,'Manrope',sans-serif)}
+.cg-pc-kick{margin:.1rem 0 .3rem;font:500 .6rem/1.2 var(--mono,'JetBrains Mono',monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--gold,#d4af37)}
+.cg-pc-line{margin:0 0 .5rem}
+.cg-pc-src{display:block;opacity:.6;font:400 .66rem/1.35 var(--sans,'Manrope',sans-serif)}
+.cg-pc-today,.cg-pc-look{margin-bottom:.5rem;padding-bottom:.1rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.cg-pc-look{border-bottom:0;border-top:1px solid rgba(255,255,255,.1);padding-top:.5rem}
+.cg-person-card .cg-ev{font:500 .56rem/1 var(--mono,'JetBrains Mono',monospace);font-style:normal;letter-spacing:.06em;text-transform:uppercase;margin-left:.35rem}
+.cg-ev-documented{color:var(--gold,#d4af37)}.cg-ev-mentioned{color:var(--lazurite,#7fa6c9)}.cg-ev-reconstruction{color:#c9c2b4;opacity:.8}
+.cg-pc-more{appearance:none;margin:0;padding:.6rem .8rem;text-align:left;background:none;border:0;border-top:1px solid rgba(255,255,255,.14);color:var(--gold,#d4af37);font:500 .64rem/1 var(--mono,'JetBrains Mono',monospace);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+/* the medallion on the globe: larger as the eye comes down (--m), a broken ring where only the court's seat is known */
+.cg-fig-medal{--m:1;padding-left:.15rem}
+.cg-fig-medal svg{flex:0 0 auto;width:calc(1.55rem*var(--m));height:calc(1.55rem*var(--m));border-radius:50%;border:1.5px solid var(--parchment,#f2ece1);box-sizing:border-box}
+.cg-fig-medal.cg-fig-gold svg{border-color:var(--gold,#d4af37)}.cg-fig-medal.cg-fig-vermilion svg{border-color:var(--vermilion,#c83e2b)}
+.cg-fig-medal.cg-fig-seat svg{border-style:dashed;opacity:.86}
+.cg-fig-medal.cg-fig-seat span{opacity:.78}

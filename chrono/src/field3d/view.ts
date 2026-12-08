@@ -34,6 +34,7 @@ import { Smoke } from './smoke';
 import { Fire } from './fire';
 import { Grass, Trees } from './trees';
 import { readPlan, type PlanLayer } from './plan1812';
+import { evidenceRu, Persons } from './persons';
 import { buildRoads, buildWorks, roadMaterial, type Village, worksMaterial, type Work } from './works';
 import './view.css';
 
@@ -99,6 +100,8 @@ export class FieldView {
   private army: Army | null = null;
   private smoke: Smoke | null = null;
   private fire: Fire | null = null;
+  /** the commanders themselves where the records put their headquarters, and those beside them (field3d/persons.ts) */
+  private persons: Persons | null = null;
   /** the battle's time in seconds: everything on the ground is a function of it; it runs at `rate` × real time when live */
   private sec = 0;
   private rate = 1;
@@ -300,6 +303,9 @@ export class FieldView {
     this.trees = new Trees(g, cover, lightShared, 1100);
     this.grass = new Grass(lightShared, cover.tex, g.grid);
     this.scene.add(this.trees.mesh, this.grass.mesh);
+    this.persons = new Persons({ battle: this.o.battle, ix: this.o.ix, heightAt: (x, z) => g.heightAt(x, z), toLocal: (la, ln) => g.toLocal(la, ln), facing: (x, z, side) => this.facing(x, z, side), shared: lightShared });
+    this.scene.add(this.persons.group);
+    this.owned.push(this.persons);
     let q: Quality = 'auto';
     try { const v = localStorage.getItem('cg-ground-quality'); if (v === 'high' || v === 'mid' || v === 'low') q = v; } catch { /* no storage */ }
     this.setQuality(q);
@@ -858,6 +864,12 @@ export class FieldView {
       const chief = /Кутузов|Наполеон/.test(who);
       if (on || ((!lesson || chief) && free({ x: s[0] + 18, y: s[1] - 52, w: who.length * 8 + 8, h: 17 }))) labels.push(`<text class="cg-g-who" data-k="hq:${esc(who)}" x="${(s[0] + 19).toFixed(1)}" y="${(s[1] - 39).toFixed(1)}">${esc(who)}</text>`);
     }
+    /* those the sources name beside a commander: their names from near by (field3d/persons.ts) */
+    if (!lesson && this.persons) for (const a of this.persons.at(this.sec / 60)) {
+      if (a.chief || Math.hypot(a.x - cam.position.x, a.z - cam.position.z) > 120) continue;
+      const s = project(a.x, a.y + a.tall + 0.25, a.z);
+      if (s && free({ x: s[0] - a.name.length * 3.4, y: s[1] - 14, w: a.name.length * 6.8, h: 15 })) labels.push(`<text class="cg-g-uname cg-g-suite" text-anchor="middle" data-k="hq:${esc(a.who)}" x="${s[0].toFixed(1)}" y="${(s[1] - 3).toFixed(1)}">${esc(a.name)}</text>`);
+    }
     if (lesson) for (const a of attackers.sort((p, q) => p.d - q.d)) { if (labels.length >= 5) break; if (free(a.box)) labels.push(a.svg); }
     this.marks.innerHTML = out.join('') + labels.join('');
     if (lesson) this.drawLesson();
@@ -945,7 +957,7 @@ export class FieldView {
     if (!p) { el.hidden = true; return; }
     const prov = p.kind === 'place' ? p.f.provenance : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.provenance : p.prov;
     const src = prov ? this.o.ix.provenance(prov) : null;
-    const key = p.kind === 'place' ? `p${p.f.id}` : p.kind === 'unit' ? `u${p.x.u.id}${p.x.record}` : `h${p.who}`;
+    const key = p.kind === 'place' ? `p${p.f.id}` : p.kind === 'unit' ? `u${p.x.u.id}${p.x.record}` : `h${p.who}${this.persons?.at(this.sec / 60).filter((a) => a.who === p.who).map((a) => a.from).join('.') ?? ''}`;
     if (el.dataset.key === key && !el.hidden) return;
     el.dataset.key = key;
     const title = p.kind === 'place' ? p.f.name : p.kind === 'unit' ? p.x.u.name : p.who;
@@ -974,6 +986,23 @@ export class FieldView {
       dress.className = 'cg-g-men';
       dress.textContent = au.plate ? `Форма — образец: «${au.plate.name}» (${au.plate.army}), не форма именно этой части.` : 'Форма не раскрашена: образца в альбоме пакета нет.';
       el.querySelector('.cg-g-src')!.before(men, dress);
+    }
+    const sum = p.kind === 'hq' ? this.persons?.summary(p.who, this.sec / 60) : null;
+    if (sum) {
+      /* the man himself: how he stands at this hour, what he wears part by part, who is beside him — each with its label and source */
+      const box = document.createElement('section');
+      box.className = 'cg-person-card';
+      const h = document.createElement('h4'); h.textContent = sum.rank ? `${sum.title} — ${sum.rank}` : sum.title;
+      box.append(h);
+      for (const l of sum.lines) {
+        const row = document.createElement('p'); row.className = 'cg-g-men';
+        const b = document.createElement('b'); b.textContent = `${l.head}. `;
+        row.append(b, l.text);
+        if (l.evidence) { const e = document.createElement('i'); e.className = `cg-ev cg-ev-${l.evidence}`; e.textContent = ` ${evidenceRu(l.evidence)}`; row.append(e); }
+        if (l.source) { const c = document.createElement('small'); c.textContent = ` ${l.source}`; row.append(c); }
+        box.append(row);
+      }
+      el.querySelector('.cg-g-src')!.after(box);
     }
     el.querySelector('.cg-g-x')!.addEventListener('click', () => { this.picked = null; this.ring(); this.drawPick(); });
     el.hidden = false;
