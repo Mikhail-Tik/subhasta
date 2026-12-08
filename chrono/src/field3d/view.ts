@@ -1285,6 +1285,15 @@ export class FieldView {
   toggleLive(): void { this.setRate(this.rate > 0 ? 0 : this.lastRate); }
   /** The record's sheet was put away by the page (× or Esc): nothing is picked. */
   unpick(): void { this.picked = null; this.ring(); this.drawPick(); }
+  /** Hook for «Находки» and the questions on the ground (ui/finds.ts, ui/pause.ts): the ground's scene and camera for a layer another
+      module owns and disposes, a place of the map in the ground's metres (on its surface), and the measured relief itself. */
+  get world(): { scene: THREE.Scene; camera: THREE.Camera; relief: Ground | null; local(lat: number, lng: number): { x: number; y: number; z: number } | null } {
+    return { scene: this.scene, camera: this.camera, relief: this.ground, local: (lat, lng) => {
+      const g = this.ground; if (!g) return null;
+      const q = g.toLocal(lat, lng);
+      return g.contains(q.x, q.z) ? { x: q.x, y: g.heightAt(q.x, q.z), z: q.z } : null;
+    } };
+  }
   /** The view's sheets, for the page to frame (ui/dock.ts): the card «Вид и слои», a picked record, the lesson on the ground. */
   get panels(): { card: HTMLElement; pick: HTMLElement; lesson: HTMLElement | null } {
     return { card: this.card, pick: this.pickCard, lesson: this.groundLesson?.element ?? null };
