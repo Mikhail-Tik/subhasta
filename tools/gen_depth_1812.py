@@ -617,7 +617,7 @@ for rec in battles:
 V52 = os.path.join(ROOT, 'data', 'research', 'v52')
 def v52_battle(reg):
     import math
-    eds, T, b = reg['editions'], reg['tie'], reg['battle']
+    eds, T, b = reg.get('editions_battle') or reg['editions'], reg['tie'], reg['battle']
     R = 6371008.8 * math.pi / 180
     lat0, lng0 = T['anchor_ll']; ax, ay = T['anchor_px']; s = T['scale_m_per_px']; th = math.radians(T.get('turn_deg', 0.0))
     def ll(px):
@@ -634,14 +634,17 @@ def v52_battle(reg):
         return cite({'source_type': e['source_type'], 'author_or_institution': e['author_or_institution'], 'title': e['title'],
                      'read_url': e.get('read_url', ''), 'citation_detail': cut(detail, 300), 'flag': first.get('flag', 'S')})
     plan_of = lambda key: reg['plans'][key]
+    # a record placed off the plan carries its own point (`ll`) and says how it was placed (`placed`)
+    pt = lambda q: ll(q['px']) if q.get('px') else {'lat': q['ll'][0], 'lng': q['ll'][1]}
+    how = lambda q, extra, read_from=None: cut(q['placed'], 220) if q.get('placed') else placed(extra, read_from)
     def placed(extra=None, read_from=None):
         p = plan_of(read_from or T['plan'])
         head = '%s (%s)' % (p['title'], p['in']) if p.get('in') else p['title']
         return cut('%s%s; %s' % (head, (': ' + extra) if extra else '', T['placed']), 220)
     feats = []
     for f in b['features']:
-        r = {'id': f['id'], 'kind': f['kind'], 'name': cut(f['name'], 60), 'placed': placed(f.get('placed_extra')), 'provenance': prov(f['sources'])}
-        if f.get('px'): r['point'] = ll(f['px'])
+        r = {'id': f['id'], 'kind': f['kind'], 'name': cut(f['name'], 60), 'placed': how(f, f.get('placed_extra')), 'provenance': prov(f['sources'])}
+        if f.get('px') or f.get('ll'): r['point'] = pt(f)
         if f.get('line_px'): r['line'] = [ll(q) for q in f['line_px']]
         if f.get('evidence'): r['evidence'] = f['evidence']
         feats.append(r)
@@ -657,7 +660,7 @@ def v52_battle(reg):
     for u in b['units']:
         pos = []
         for q in u['positions']:
-            r = {'time': q['time'], 'coord': ll(q['px']), 'state': q['state'], 'placed': placed(q.get('note'), q.get('plan')), 'evidence': q.get('evidence', 'mentioned'), 'provenance': prov(q['sources'])}
+            r = {'time': q['time'], 'coord': pt(q), 'state': q['state'], 'placed': how(q, q.get('note'), q.get('plan')), 'evidence': q.get('evidence', 'mentioned'), 'provenance': prov(q['sources'])}
             if q.get('time_label'): r['timeLabel'] = cut(q['time_label'], 80)
             if q['date_ns'] != day0: r['date'] = q['date_ns']
             pos.append(r)
@@ -669,7 +672,7 @@ def v52_battle(reg):
         units.append(rec)
     hq = []
     for h in b.get('hq', []):
-        r = {'who': h['who'], 'time': h['time'], 'coord': ll(h['px']), 'place': cut(h['place'], 80), 'placed': placed(h.get('placed_note')),
+        r = {'who': h['who'], 'time': h['time'], 'coord': pt(h), 'place': cut(h['place'], 80), 'placed': how(h, h.get('placed_note')),
              'evidence': h.get('evidence', 'mentioned'), 'provenance': prov(h['sources'])}
         if h.get('person_id') in ids: r['personId'] = h['person_id']
         if h['date_ns'] != day0: r['date'] = h['date_ns']

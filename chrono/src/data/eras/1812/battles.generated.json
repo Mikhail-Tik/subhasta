@@ -2680,6 +2680,758 @@
   ]
  },
  {
+  "id": "moscow",
+  "name": "Пожар Москвы",
+  "chapterId": "moscow",
+  "date": {
+   "start": "1812-09-14",
+   "precision": "day",
+   "end": "1812-09-20"
+  },
+  "centre": {
+   "lat": 55.769558,
+   "lng": 37.58551
+  },
+  "extentKm": 6.7,
+  "features": [
+   {
+    "id": "kremlin",
+    "kind": "town",
+    "name": "Кремль",
+    "placed": "План столичному городу Москве (ПСЗ, Книга чертежей и рисунков; экземпляр Библиотеки Конгресса): стена Кремля — по плану 1830 г., ±15 пикселей; по плану Москвы 1830 г., привязанному к рельефу Copernicus по руслу…",
+    "provenance": {
+     "sourceId": "s-p-bartenev-7c059e",
+     "citationDetail": "с. 41; таблица мер: стена Московского Кремля 33–54 фута в высоту, 11–15 футов в толщину; также: Полное собрание законов Российской империи (Собрание первое). Книга чертежей и рисунков. Планы городов; экземпляр Библиотеки Конгресса, с. лист плана",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 55.748563,
+     "lng": 37.618963
+    },
+    "line": [
+     {
+      "lat": 55.745891,
+      "lng": 37.614365
+     },
+     {
+      "lat": 55.746828,
+      "lng": 37.623658
+     },
+     {
+      "lat": 55.74978,
+      "lng": 37.622239
+     },
+     {
+      "lat": 55.752265,
+      "lng": 37.617321
+     },
+     {
+      "lat": 55.750286,
+      "lng": 37.61568
+     },
+     {
+      "lat": 55.748885,
+      "lng": 37.615132
+     },
+     {
+      "lat": 55.746892,
+      "lng": 37.614761
+     },
+     {
+      "lat": 55.745891,
+      "lng": 37.614365
+     }
+    ],
+    "evidence": "documented"
+   },
+   {
+    "id": "kitay-gorod",
+    "kind": "town",
+    "name": "Китай-город",
+    "placed": "План столичному городу Москве (ПСЗ, Книга чертежей и рисунков; экземпляр Библиотеки Конгресса): стена Китай-города — по плану 1830 г., ±25 пикселей; по плану Москвы 1830 г., привязанному к рельефу Copernicus по руслу…",
+    "provenance": {
+     "sourceId": "s-p-bartenev-7c059e",
+     "citationDetail": "с. 45; ров с 20 мая 1534 г., стены заложены 16 мая 1535 г., окончены в 1538 г.; также: С. П. Бартенев, с. 41; Полное собрание законов Российской империи (Собрание первое). Книга чертежей и рисунков. Планы городов; экземпляр Библиотеки Конгресса, с. лист плана",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 55.751103,
+     "lng": 37.626921
+    },
+    "line": [
+     {
+      "lat": 55.752609,
+      "lng": 37.617653
+     },
+     {
+      "lat": 55.753663,
+      "lng": 37.620763
+     },
+     {
+      "lat": 55.755265,
+      "lng": 37.626486
+     },
+     {
+      "lat": 55.754999,
+      "lng": 37.628091
+     },
+     {
+      "lat": 55.751525,
+      "lng": 37.633246
+     },
+     {
+      "lat": 55.75014,
+      "lng": 37.633509
+     },
+     {
+      "lat": 55.749021,
+      "lng": 37.632167
+     },
+     {
+      "lat": 55.74674,
+      "lng": 37.632308
+     },
+     {
+      "lat": 55.746828,
+      "lng": 37.623658
+     }
+    ],
+    "evidence": "documented"
+   },
+   {
+    "id": "trading-rows",
+    "kind": "village",
+    "name": "Торговые ряды («Биржа» у Лабома)",
+    "placed": "План столичному городу Москве (ПСЗ, Книга чертежей и рисунков; экземпляр Библиотеки Конгресса): кварталы рядов в Китай-городе — по плану 1830 г.; какое здание Лабом зовёт Биржей, он не уточняет; по плану Москвы 1830…",
+    "provenance": {
+     "sourceId": "e-labom-eug-ne-labaume-kapit-c190df",
+     "citationDetail": "с. 193: «un vaste bâtiment rempli de marchandises, appelé la Bourse»; также: М. И. Богданович, с. 304",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 55.750289,
+     "lng": 37.625913
+    },
+    "evidence": "mentioned"
+   },
+   {
+    "id": "balchug",
+    "kind": "village",
+    "name": "Балчуг",
+    "placed": "План столичному городу Москве (ПСЗ, Книга чертежей и рисунков; экземпляр Библиотеки Конгресса): за Москворецким мостом — по плану 1830 г.; по плану Москвы 1830 г., привязанному к рельефу Copernicus по руслу…",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-3cb636",
+     "citationDetail": "с. 304: «потомъ вспыхнуло пламя на Балчугѣ»",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 55.744816,
+     "lng": 37.62537
+    },
+    "evidence": "mentioned"
+   },
+   {
+    "id": "moskvoretsky-bridge",
+    "kind": "bridge",
+    "name": "Москворецкий мост",
+    "placed": "План столичному городу Москве (ПСЗ, Книга чертежей и рисунков; экземпляр Библиотеки Конгресса): подписан на плане 1830 г.; по плану Москвы 1830 г., привязанному к рельефу Copernicus по руслу Москвы-реки: ±200 м",
+    "provenance": {
+     "sourceId": "polnoe-sobranie-zakonov-ross-18e11f",
+     "citationDetail": "с. лист плана",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 55.746403,
+     "lng": 37.625272
+    },
+    "evidence": "documented"
+   },
+   {
+    "id": "petrovsky-palace",
+    "kind": "village",
+    "name": "Петровский дворец",
+    "placed": "справочное значение пакета, не сверено с газетиром; погрешность до ~1 км",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-3cb636",
+     "citationDetail": "с. 306; в шесть часов вечера 4 (16) сентября — «къ Петровскому дворцу»; также: Э. Лабом (Eugène Labaume), капитан-географ штаба 4-го корпуса, с. 190",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 55.7943,
+     "lng": 37.5441
+    },
+    "evidence": "mentioned"
+   },
+   {
+    "id": "moskva-river",
+    "kind": "river",
+    "name": "Москва-река",
+    "placed": "План столичному городу Москве (ПСЗ, Книга чертежей и рисунков; экземпляр Библиотеки Конгресса): ось русла по плану 1830 г.; по плану Москвы 1830 г., привязанному к рельефу Copernicus по руслу Москвы-реки: ±200 м",
+    "provenance": {
+     "sourceId": "polnoe-sobranie-zakonov-ross-18e11f",
+     "citationDetail": "с. лист плана",
+     "certainty": "S"
+    },
+    "line": [
+     {
+      "lat": 55.733093,
+      "lng": 37.599809
+     },
+     {
+      "lat": 55.734742,
+      "lng": 37.602882
+     },
+     {
+      "lat": 55.736392,
+      "lng": 37.605956
+     },
+     {
+      "lat": 55.738406,
+      "lng": 37.607419
+     },
+     {
+      "lat": 55.7404,
+      "lng": 37.607824
+     },
+     {
+      "lat": 55.742196,
+      "lng": 37.608242
+     },
+     {
+      "lat": 55.744012,
+      "lng": 37.609718
+     },
+     {
+      "lat": 55.745251,
+      "lng": 37.612111
+     },
+     {
+      "lat": 55.745597,
+      "lng": 37.614559
+     },
+     {
+      "lat": 55.745964,
+      "lng": 37.618065
+     },
+     {
+      "lat": 55.746331,
+      "lng": 37.621571
+     },
+     {
+      "lat": 55.746471,
+      "lng": 37.62368
+     },
+     {
+      "lat": 55.746499,
+      "lng": 37.625089
+     },
+     {
+      "lat": 55.746172,
+      "lng": 37.628638
+     },
+     {
+      "lat": 55.745646,
+      "lng": 37.6322
+     },
+     {
+      "lat": 55.745021,
+      "lng": 37.635767
+     },
+     {
+      "lat": 55.744396,
+      "lng": 37.639335
+     },
+     {
+      "lat": 55.744041,
+      "lng": 37.641474
+     },
+     {
+      "lat": 55.741893,
+      "lng": 37.643371
+     },
+     {
+      "lat": 55.73953,
+      "lng": 37.6444
+     },
+     {
+      "lat": 55.736562,
+      "lng": 37.644937
+     },
+     {
+      "lat": 55.733587,
+      "lng": 37.645122
+     },
+     {
+      "lat": 55.731599,
+      "lng": 37.645069
+     }
+    ],
+    "evidence": "documented"
+   }
+  ],
+  "phases": [
+   {
+    "time": "12:00",
+    "title": "Великая армия входит в Москву",
+    "text": "Около полудня головные войска входят в оставленный город — так говорят Лабому москвич и гвардейцы. Наполеон ночует в Дорогомиловском предместье.",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "e-labom-eug-ne-labaume-kapit-c190df",
+     "citationDetail": "с. 182; также: Э. Лабом (Eugène Labaume), капитан-географ штаба 4-го корпуса, с. 193; М. И. Богданович, с. 304",
+     "certainty": "S"
+    },
+    "timeLabel": "около полудня"
+   },
+   {
+    "time": "14:00",
+    "title": "Москва с холма",
+    "text": "Штаб 4-го корпуса видит город с высокого холма: «тысяча колоколен», позолота на солнце, погода ясная.",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "e-labom-eug-ne-labaume-kapit-c190df",
+     "citationDetail": "с. 180: «par un temps superbe, un millier de clochers dorés»",
+     "certainty": "S"
+    },
+    "timeLabel": "около двух часов"
+   },
+   {
+    "time": "17:00",
+    "title": "Первый огонь",
+    "text": "Загораются торговые ряды в Китай-городе — «Биржа»; затем Балчуг и Каретный ряд.",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "e-labom-eug-ne-labaume-kapit-c190df",
+     "citationDetail": "с. 193; также: М. И. Богданович, с. 304",
+     "certainty": "S"
+    },
+    "timeLabel": "в пять часов вечера"
+   },
+   {
+    "time": "19:00",
+    "title": "Срок договора Милорадовича",
+    "text": "По договору с французским авангардом обозы и отставшие выходят из города до семи часов вечера.",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "d-p-buturlin-be46f6",
+     "citationDetail": "с. 302",
+     "certainty": "S"
+    },
+    "timeLabel": "до семи часов вечера"
+   },
+   {
+    "time": "06:00",
+    "title": "Наполеон в Кремле",
+    "text": "Главная квартира переходит в Кремль, в покои дворца окнами на Москву-реку.",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-3cb636",
+     "citationDetail": "с. 304",
+     "certainty": "S"
+    },
+    "timeLabel": "в шесть часов утра",
+    "date": "1812-09-15"
+   },
+   {
+    "time": "20:00",
+    "title": "Тихий вечер",
+    "text": "Ветра нет; в штабе 4-го корпуса надеются, что сгорит одна Биржа.",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "e-labom-eug-ne-labaume-kapit-c190df",
+     "citationDetail": "с. 203",
+     "certainty": "S"
+    },
+    "timeLabel": "вечер",
+    "date": "1812-09-15"
+   },
+   {
+    "time": "05:30",
+    "title": "Ветер",
+    "text": "Огонь «на четырёх концах города», ветер несёт горящие головни. Ночью пламя охватило большую часть столицы.",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "e-labom-eug-ne-labaume-kapit-c190df",
+     "citationDetail": "с. 203; также: М. И. Богданович, с. 305",
+     "certainty": "S"
+    },
+    "timeLabel": "на рассвете",
+    "date": "1812-09-16"
+   },
+   {
+    "time": "12:00",
+    "title": "Огонь у Кремля",
+    "text": "Горят конюшни у дворца и Арсенальная башня; головни падают во двор с зарядными ящиками гвардейской артиллерии.",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-3cb636",
+     "citationDetail": "с. 305",
+     "certainty": "S"
+    },
+    "timeLabel": "в полдень",
+    "date": "1812-09-16"
+   },
+   {
+    "time": "18:00",
+    "title": "Наполеон у Петровского дворца",
+    "text": "Наполеон выходит из Кремля пешком к реке и едет через горящий город; проводник сбивается среди развалин.",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-3cb636",
+     "citationDetail": "с. 306; также: Э. Лабом (Eugène Labaume), капитан-географ штаба 4-го корпуса, с. 206",
+     "certainty": "S"
+    },
+    "timeLabel": "в шесть часов вечера",
+    "date": "1812-09-16"
+   },
+   {
+    "time": "02:00",
+    "title": "Квартал штаба в огне",
+    "text": "Зарево будит Лабома: искры падают на деревянные крыши; пламя тянется с севера на юг.",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "e-labom-eug-ne-labaume-kapit-c190df",
+     "citationDetail": "с. 210; также: Э. Лабом (Eugène Labaume), капитан-географ штаба 4-го корпуса, с. 211",
+     "certainty": "S"
+    },
+    "timeLabel": "ночью",
+    "date": "1812-09-17"
+   },
+   {
+    "time": "12:00",
+    "title": "Возвращение в Кремль",
+    "text": "Огонь стихает — от проливного дождя и оттого, что гореть больше нечему. Кремль цел; Наполеон возвращается.",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-3cb636",
+     "citationDetail": "с. 307",
+     "certainty": "S"
+    },
+    "timeLabel": "в полдень 6 (18) сентября",
+    "date": "1812-09-18"
+   }
+  ],
+  "units": [
+   {
+    "id": "mos-fr-guard",
+    "side": "coalition",
+    "name": "Императорская гвардия",
+    "level": "corps",
+    "arm": "guard",
+    "positions": [
+     {
+      "time": "06:00",
+      "coord": {
+       "lat": 55.747749,
+       "lng": 37.617955
+      },
+      "state": "deployed",
+      "placed": "План столичному городу Москве (ПСЗ, Книга чертежей и рисунков; экземпляр Библиотеки Конгресса): место в Кремле — допущение; по плану Москвы 1830 г., привязанному к рельефу Copernicus по руслу Москвы-реки: ±200 м",
+      "evidence": "mentioned",
+      "provenance": {
+       "sourceId": "m-i-bogdanovich-3cb636",
+       "citationDetail": "с. 304",
+       "certainty": "S"
+      },
+      "timeLabel": "в шесть часов утра 3 (15) сентября — с главной квартирой в Кремль",
+      "date": "1812-09-15"
+     },
+     {
+      "time": "18:00",
+      "coord": {
+       "lat": 55.7943,
+       "lng": 37.5441
+      },
+      "state": "withdrawing",
+      "placed": "справочное значение пакета, не сверено с газетиром; погрешность до ~1 км",
+      "evidence": "mentioned",
+      "provenance": {
+       "sourceId": "m-i-bogdanovich-3cb636",
+       "citationDetail": "с. 306; «За нимъ слѣдовала гвардія, кромѣ одного баталіона»",
+       "certainty": "S"
+      },
+      "timeLabel": "за Наполеоном к Петровскому дворцу",
+      "date": "1812-09-16"
+     },
+     {
+      "time": "12:00",
+      "coord": {
+       "lat": 55.747749,
+       "lng": 37.617955
+      },
+      "state": "deployed",
+      "placed": "План столичному городу Москве (ПСЗ, Книга чертежей и рисунков; экземпляр Библиотеки Конгресса): о возвращении гвардии книга прямо не говорит: с Наполеоном — допущение; по плану Москвы 1830 г., привязанному к рельефу…",
+      "evidence": "reconstruction",
+      "provenance": {
+       "sourceId": "m-i-bogdanovich-3cb636",
+       "citationDetail": "с. 307",
+       "certainty": "S"
+      },
+      "timeLabel": "возвращение в Кремль 6 (18) сентября",
+      "date": "1812-09-18"
+     }
+    ]
+   },
+   {
+    "id": "mos-fr-guard-battalion",
+    "side": "coalition",
+    "name": "Батальон гвардии, оставленный в Кремле",
+    "level": "regiment",
+    "arm": "guard",
+    "positions": [
+     {
+      "time": "14:00",
+      "coord": {
+       "lat": 55.748967,
+       "lng": 37.61929
+      },
+      "state": "defending",
+      "placed": "План столичному городу Москве (ПСЗ, Книга чертежей и рисунков; экземпляр Библиотеки Конгресса): место в Кремле — допущение; по плану Москвы 1830 г., привязанному к рельефу Copernicus по руслу Москвы-реки: ±200 м",
+      "evidence": "mentioned",
+      "provenance": {
+       "sourceId": "m-i-bogdanovich-3cb636",
+       "citationDetail": "с. 306: «кромѣ одного баталіона оставленнаго для охраненія Кремля»",
+       "certainty": "S"
+      },
+      "date": "1812-09-16"
+     }
+    ]
+   },
+   {
+    "id": "mos-fr-4corps",
+    "side": "coalition",
+    "name": "4-й корпус: 13-я и 15-я дивизии",
+    "level": "corps",
+    "arm": "infantry",
+    "positions": [
+     {
+      "time": "12:00",
+      "coord": {
+       "lat": 55.7943,
+       "lng": 37.5441
+      },
+      "state": "deployed",
+      "placed": "справочное значение пакета, не сверено с газетиром; погрешность до ~1 км",
+      "evidence": "mentioned",
+      "provenance": {
+       "sourceId": "e-labom-eug-ne-labaume-kapit-c190df",
+       "citationDetail": "с. 190: «la treizième et la quinzième divisions campèrent autour du château de Péterskoé»",
+       "certainty": "S"
+      },
+      "timeLabel": "лагерь вокруг Петровского дворца",
+      "date": "1812-09-15"
+     }
+    ],
+    "commander": "Евгений Богарне",
+    "unitId": "ga-4",
+    "note": "14-я дивизия — в селе между Москвой и дворцом, баварская лёгкая конница — на льё впереди (Лабом, с. 190); час в книге не назван"
+   }
+  ],
+  "hq": [
+   {
+    "who": "Наполеон",
+    "time": "06:00",
+    "coord": {
+     "lat": 55.747243,
+     "lng": 37.617457
+    },
+    "place": "Кремль, дворец",
+    "placed": "План столичному городу Москве (ПСЗ, Книга чертежей и рисунков; экземпляр Библиотеки Конгресса): место дворца в Кремле — допущение; по плану Москвы 1830 г., привязанному к рельефу Copernicus по руслу Москвы-реки: ±200 м",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-3cb636",
+     "citationDetail": "с. 304",
+     "certainty": "S"
+    },
+    "personId": "napoleon",
+    "date": "1812-09-15"
+   },
+   {
+    "who": "Наполеон",
+    "time": "18:00",
+    "coord": {
+     "lat": 55.7943,
+     "lng": 37.5441
+    },
+    "place": "Петровский дворец",
+    "placed": "справочное значение пакета, не сверено с газетиром; погрешность до ~1 км",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-3cb636",
+     "citationDetail": "с. 306",
+     "certainty": "S"
+    },
+    "personId": "napoleon",
+    "date": "1812-09-16"
+   },
+   {
+    "who": "Наполеон",
+    "time": "12:00",
+    "coord": {
+     "lat": 55.747243,
+     "lng": 37.617457
+    },
+    "place": "Кремль, дворец",
+    "placed": "План столичному городу Москве (ПСЗ, Книга чертежей и рисунков; экземпляр Библиотеки Конгресса): место дворца в Кремле — допущение; по плану Москвы 1830 г., привязанному к рельефу Copernicus по руслу Москвы-реки: ±200 м",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-3cb636",
+     "citationDetail": "с. 307",
+     "certainty": "S"
+    },
+    "personId": "napoleon",
+    "date": "1812-09-18"
+   }
+  ],
+  "strengths": [],
+  "losses": [],
+  "method": "Это не сражение, а город в дни вступления и пожара: кто где стоял и что видел — по Лабому (1814) и Богдановичу (1859). Стены и река — по плану Москвы 1830 г., привязанному к рельефу; очаги огня показаны только там, где их называет источник.",
+  "provenance": [
+   {
+    "sourceId": "e-labom-eug-ne-labaume-kapit-c190df",
+    "citationDetail": "с. 182; также: Э. Лабом (Eugène Labaume), капитан-географ штаба 4-го корпуса, с. 193; М. И. Богданович, с. 304",
+    "certainty": "S"
+   }
+  ],
+  "atmosphere": [
+   {
+    "id": "moscow-smoke-14",
+    "kind": "smoke",
+    "where": "field",
+    "date": "1812-09-14",
+    "from": "17:00",
+    "to": "23:59",
+    "rise": 60,
+    "fall": 120,
+    "strength": 0.2,
+    "text": "Дым над Китай-городом: горят торговые ряды.",
+    "timing": "С пяти часов вечера 14 сентября (Лабом, с. 193). Густота — допущение.",
+    "evidence": "mentioned",
+    "provenance": [
+     {
+      "sourceId": "e-labom-eug-ne-labaume-kapit-c190df",
+      "citationDetail": "с. 193",
+      "certainty": "S"
+     }
+    ]
+   },
+   {
+    "id": "moscow-smoke-15",
+    "kind": "smoke",
+    "where": "field",
+    "date": "1812-09-15",
+    "from": "00:00",
+    "to": "23:59",
+    "rise": 1,
+    "fall": 1,
+    "strength": 0.25,
+    "text": "Биржа догорает; вечер тих, без ветра.",
+    "timing": "Весь день 15 сентября (Лабом, с. 193–194, 203). Густота — допущение.",
+    "evidence": "mentioned",
+    "provenance": [
+     {
+      "sourceId": "e-labom-eug-ne-labaume-kapit-c190df",
+      "citationDetail": "с. 194",
+      "certainty": "S"
+     },
+     {
+      "sourceId": "e-labom-eug-ne-labaume-kapit-c190df",
+      "citationDetail": "с. 203",
+      "certainty": "S"
+     }
+    ]
+   },
+   {
+    "id": "moscow-smoke-16",
+    "kind": "smoke",
+    "where": "field",
+    "date": "1812-09-16",
+    "from": "05:30",
+    "to": "23:59",
+    "rise": 120,
+    "fall": 1,
+    "strength": 0.85,
+    "text": "Город в огне, ветер несёт дым и головни.",
+    "timing": "С рассвета 16 сентября (Лабом, с. 203; Богданович, т. 2, с. 305). Густота по часам — допущение.",
+    "evidence": "mentioned",
+    "provenance": [
+     {
+      "sourceId": "e-labom-eug-ne-labaume-kapit-c190df",
+      "citationDetail": "с. 203",
+      "certainty": "S"
+     },
+     {
+      "sourceId": "m-i-bogdanovich-3cb636",
+      "citationDetail": "с. 305",
+      "certainty": "S"
+     }
+    ]
+   },
+   {
+    "id": "moscow-smoke-17",
+    "kind": "smoke",
+    "where": "field",
+    "date": "1812-09-17",
+    "from": "00:00",
+    "to": "23:59",
+    "rise": 1,
+    "fall": 1,
+    "strength": 0.85,
+    "text": "Вторые сутки большого пожара.",
+    "timing": "«Въ продолженіе двухъ сутокъ огонь по прежнему свирѣпствовалъ» (Богданович, т. 2, с. 307). Густота — допущение.",
+    "evidence": "mentioned",
+    "provenance": [
+     {
+      "sourceId": "m-i-bogdanovich-3cb636",
+      "citationDetail": "с. 307",
+      "certainty": "S"
+     }
+    ]
+   },
+   {
+    "id": "moscow-smoke-18",
+    "kind": "smoke",
+    "where": "field",
+    "date": "1812-09-18",
+    "from": "00:00",
+    "to": "12:00",
+    "rise": 1,
+    "fall": 240,
+    "strength": 0.45,
+    "text": "Огонь стихает.",
+    "timing": "К полудню 6 (18) сентября (Богданович, т. 2, с. 307). Густота — допущение.",
+    "evidence": "mentioned",
+    "provenance": [
+     {
+      "sourceId": "m-i-bogdanovich-3cb636",
+      "citationDetail": "с. 307",
+      "certainty": "S"
+     }
+    ]
+   },
+   {
+    "id": "moscow-rain-18",
+    "kind": "rain",
+    "where": "field",
+    "date": "1812-09-18",
+    "from": "02:00",
+    "to": "10:00",
+    "rise": 60,
+    "fall": 120,
+    "strength": 0.5,
+    "text": "Проливной дождь.",
+    "timing": "Богданович (т. 2, с. 307) называет дождь причиной затухания, но не день и не час: ночь на 6 (18) сентября — допущение.",
+    "evidence": "mentioned",
+    "provenance": [
+     {
+      "sourceId": "m-i-bogdanovich-3cb636",
+      "citationDetail": "с. 307: «частью отъ проливнаго дождя»",
+      "certainty": "S"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "smolensk",
   "name": "Смоленское сражение",
   "chapterId": "smolensk",

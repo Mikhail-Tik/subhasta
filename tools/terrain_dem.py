@@ -408,6 +408,7 @@ def build(cfg, path, debug=None, out_bin=None, manifest=None):  # path: one file
             'what': 'цифровая модель поверхности (радар TanDEM-X, съёмка 2010–2015 гг.): в лесах и городе — верх крон и крыш',
         },
         'method': cfg['method'],
+        **({'door': False} if cfg.get('door') is False else {}),   # no door from the film's titles onto this ground (it opens from its plan and by its link)
         'sha256': {'heights': hashlib.sha256(ground.tobytes()).hexdigest(), 'marks': hashlib.sha256(marks.astype(np.uint8).tobytes()).hexdigest(),
                    'ground': hashlib.sha256((ground_json + '\n').encode()).hexdigest(),
                    'streams': hashlib.sha256((streams_json + '\n').encode()).hexdigest()},

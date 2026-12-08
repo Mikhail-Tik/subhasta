@@ -245,7 +245,7 @@ function start(): void {
   /* the doors into the film: «Смотреть фильм» from the beginning; in a chapter with a measured battlefield, down onto it and
      into the battle's own film */
   let wantPlay = false;
-  const entry = new FilmEntry(shell.element, ix, new Set(grounds.map((g) => g.battleId)), {
+  const entry = new FilmEntry(shell.element, ix, new Set(grounds.filter((g) => g.door !== false).map((g) => g.battleId)), {
     watch: () => {
       if (stage.battle) leaveField();
       room?.toggle(false);
