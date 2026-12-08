@@ -62,9 +62,11 @@ export function mountTactics(host: HTMLElement, ix: EraIndex, hooks: TacticsHook
   let battle: TacticalBattle | null = null, tactics: Tactics | null = null;
   let open = false, docked = false, page: PageId = 'summary', picked = -1, now = 0, current = -2;
 
-  const cite = (p: Provenance, evidence?: Evidence): HTMLElement => {
+  /* `brief`: the place in the edition without the quotation (the words stand beside it already) */
+  const cite = (p: Provenance, evidence?: Evidence, brief = false): HTMLElement => {
     const s = ix.provenance(p), line = el('small', 'cg-tc-src');
-    line.textContent = `${s.author_or_institution ? `${s.author_or_institution}. ` : ''}${s.title}. ${s.citation_detail}`;
+    const detail = brief ? s.citation_detail.split(/[:;]?\s*[«“"]/)[0]! : s.citation_detail;
+    line.textContent = `${s.author_or_institution ? `${s.author_or_institution}. ` : ''}${s.title}. ${detail}`;
     line.append(el('b', '', ` · ${s.certainty}`));
     if (evidence) line.append(el('i', `cg-tc-ev cg-tc-${evidence}`, EVIDENCE[evidence]));
     return line;
@@ -96,7 +98,7 @@ export function mountTactics(host: HTMLElement, ix: EraIndex, hooks: TacticsHook
   }) : [none(empty)];
   const termRows = (terms: Term[], kind: Term['kind'], empty: string): HTMLElement[] => {
     const list = terms.filter((x) => x.kind === kind);
-    return list.length ? list.map((x) => { const row = el('div', 'cg-tc-term'); row.append(el('b', '', x.label), el('q', '', x.words), cite(x.source)); return row; }) : [none(empty)];
+    return list.length ? list.map((x) => { const row = el('div', 'cg-tc-term'); row.append(el('b', '', x.label), el('q', '', x.words), cite(x.source, undefined, true)); return row; }) : [none(empty)];
   };
   const moveLine = (m: Move): HTMLElement => {
     const li = el('li', `cg-tc-move cg-tc-${m.kind}`);
