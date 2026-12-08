@@ -41,7 +41,7 @@ vec3 skyIn(vec3 r, vec2 from) {
   vec2 dh = normalize(r.xz + vec2(1e-5)), sh = normalize(uSun.xz + vec2(1e-5));
   float side = dot(dh, sh) * 0.5 + 0.5, low = 1.0 - smoothstep(0.1, 0.6, uSun.y);
   vec3 hor = mix(uSkyAnti, uSkyHor, mix(0.55 + 0.25 * side, side * side * (3.0 - 2.0 * side), low));
-  vec3 c = mix(hor, uSkyTop, pow(up, 0.55));
+  vec3 c = mix(hor, uSkyTop, pow(up, 0.42));
   if (uFire.w > 0.0) {
     vec2 to = uFire.xy - from; float L = length(to);
     float t = dot(dh, to / max(L, 1.0)) * 0.5 + 0.5;

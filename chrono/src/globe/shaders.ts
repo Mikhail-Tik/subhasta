@@ -91,13 +91,14 @@ void main(){
   land = mix(land, snowc, snow);
   vec3 col = mix(land, b.rgb, water);
   float nd = dot(n, sun);
-  float day = smoothstep(-.10, .30, nd);
-  vec3 warm = mix(vec3(1., .62, .36), vec3(1., .96, .9), smoothstep(0., .5, nd));
-  col = col * (.26 + 1.15 * day * warm) + col * vec3(.05, .08, .16) * (1. - day);
+  /* a soft terminator: the dusk band wide, warm towards the day and lazurite into the night */
+  float day = smoothstep(-.22, .42, nd);
+  vec3 warm = mix(vec3(1., .66, .42), vec3(1., .96, .9), smoothstep(-.05, .55, nd));
+  col = col * (.3 + 1.1 * day * warm) + col * vec3(.08, .11, .19) * (1. - day);
   vec3 v = normalize(camP - vP);
-  float fr = pow(1. - max(dot(n, v), 0.), 3.2);
-  vec3 hz = haze * (.25 + .9 * smoothstep(-.2, .35, nd));
-  col = mix(col, hz, clamp(fr * 1.05, 0., .9));
+  float fr = pow(1. - max(dot(n, v), 0.), 3.6);
+  vec3 hz = haze * (.25 + .85 * smoothstep(-.35, .5, nd));
+  col = mix(col, hz, clamp(fr * .95, 0., .82));
   gl_FragColor = vec4(col * exposure, 1.0);
 }`;
 
@@ -115,10 +116,11 @@ void main(){
   vec3 n = normalize(vP);
   vec3 v = normalize(vP - camP);
   float d = length(cross(camP, v));
-  float a = pow(clamp((shell - d) / (shell - 1.0), 0., 1.), 1.7);
-  float s = smoothstep(-.35, .45, dot(n, sun));
-  vec3 c = mix(vec3(.10, .2, .42), rim, s);
-  gl_FragColor = vec4(c * a * (.22 + 1.0 * s), 1.0);
+  /* a softer limb: the glow falls off gently outwards, the day side's rim not a hard band, the night side a faint lazurite */
+  float a = pow(clamp((shell - d) / (shell - 1.0), 0., 1.), 2.3);
+  float s = smoothstep(-.5, .6, dot(n, sun));
+  vec3 c = mix(vec3(.1, .17, .3), rim * .9, s);
+  gl_FragColor = vec4(c * a * (.2 + .82 * s), 1.0);
 }`;
 
 /* a line on the map as a ribbon: its width is a number from the source, its length grows with the clock */

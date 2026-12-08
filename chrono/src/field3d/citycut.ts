@@ -88,7 +88,7 @@ interface Plan {
 }
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z });
 const norm = (s: string): string => s.replace(/ё/g, 'е').replace(/Ё/g, 'Е');
-const FIRE_WORDS = /огон|огн|пожар|плам|гор[яи]т|загора|зарев|искр|головн|дым/i;
+const FIRE_WORDS = /огон|огн|пожар|плам|гор[яи]т|горящ|загора|зарев|искр|головн|дым/i;
 const HILL_WORDS = /с холма|с высот|с горы|видна вся окрестность/i;
 const GAP = 240;
 
@@ -240,24 +240,25 @@ export class CityCut extends Reel {
         pose: (_m, u) => {
           const s = smoothstep(0, 1, clamp(u, 0, 1.25)), side = (s - 0.5) * 70 * turn;
           /* a crane up from the bank's brow, a slow truck along it; the long lens on the town */
-          return { eye: V(q.x + sx * side, q.y + 22 + 26 * s, q.z + sz * side), at: V(ax + (c.x - ax) * 0.4, ay + 40, az + (c.z - az) * 0.4), fov: 30 };
+          return { eye: V(q.x + sx * side, q.y + 22 + 26 * s, q.z + sz * side), at: V(ax + (c.x - ax) * 0.4, ay + 30, az + (c.z - az) * 0.4), fov: 19 - 3 * s };
         } };
     }
     if (kind === 'wall') {
-      const w = this.wallPoint(c);
+      /* looking out at the fire when the words speak of it: the strongest seat burning outside the walls, from the stretch of
+         the wall that faces it; else the stretch nearest the place */
+      const seat = p.fire ? this.seatOutside((a + b) / 2) : null;
+      const w = this.wallPoint(seat ?? c, !!seat);
       if (!w) return null;
-      const fire = fireGlow(this.o.blazes, (a + b) / 2), burning = fire.k > 0.2 && p.fire;
-      const inside = w.inside && !burning;
-      /* out at the place (or at the fire, when the words speak of it), or along the wall to the next tower when the place is
-         inside it */
-      const look = burning ? { x: fire.x, z: fire.z } : inside ? { x: w.x + w.tx * 160, z: w.z + w.tz * 160 } : c;
+      const inside = w.inside && !seat;
+      /* out at the place (or the fire), or along the wall to the next tower when the place is inside it */
+      const look = seat ?? (inside ? { x: w.x + w.tx * 160, z: w.z + w.tz * 160 } : c);
       const lookY = inside ? w.y + 6 : g.heightAt(look.x, look.z) + 25;
       const ox = w.tx * 4 * turn, oz = w.tz * 4 * turn;
       return { kind, a, b, seconds, label: w.label, lead: a,
         pose: (_m, u) => {
           const s = smoothstep(0, 1, clamp(u, 0, 1.25)), pan = (s - 0.5) * 10 * turn * D2R;
           const dx = look.x - w.x, dz = look.z - w.z, cs = Math.cos(pan), sn = Math.sin(pan);
-          return { eye: V(w.x + ox * (s - 0.5), w.y, w.z + oz * (s - 0.5)), at: V(w.x + dx * cs - dz * sn, lookY, w.z + dx * sn + dz * cs), fov: 50 };
+          return { eye: V(w.x + ox * (s - 0.5), w.y + 1.3, w.z + oz * (s - 0.5)), at: V(w.x + dx * cs - dz * sn, lookY, w.z + dx * sn + dz * cs), fov: 50 };
         } };
     }
     if (kind === 'street') {
@@ -292,10 +293,22 @@ export class CityCut extends Reel {
     return last;
   }
 
+  /** The strongest seat of the town's fire burning at a minute outside every closed wall (what one sees from a wall's walk). */
+  private seatOutside(m: number): { x: number; z: number } | null {
+    let best: { x: number; z: number } | null = null, top = 0;
+    for (const q of this.o.blazes) {
+      const on = smoothstep(q.from - 15, q.from + 15, m) * (1 - smoothstep(q.to - 15, q.to + 15, m)) * q.strength * q.r * q.r;
+      if (on <= top || this.walls.some((w) => w.closed && this.inPoly(q, w.pts))) continue;
+      top = on; best = { x: q.x, z: q.z };
+    }
+    return best;
+  }
+
   /** A place on the walk of the wall nearest the target (within 1.4 km), clear of the towers: where the eye stands, the wall's
-   *  direction there, and whether the target is inside that wall. */
-  private wallPoint(c: { x: number; z: number }): { x: number; z: number; y: number; tx: number; tz: number; inside: boolean; label: string } | null {
-    let best: { x: number; z: number; y: number; tx: number; tz: number; inside: boolean; label: string } | null = null, low = 1400;
+   *  direction there, and whether the target is inside that wall. `facing`: the target is out beyond the wall and the eye
+   *  takes the stretch that faces it (the nearest stretch from outside, not one across the walled ground). */
+  private wallPoint(c: { x: number; z: number }, facing = false): { x: number; z: number; y: number; tx: number; tz: number; inside: boolean; label: string } | null {
+    let best: { x: number; z: number; y: number; tx: number; tz: number; inside: boolean; label: string } | null = null, low = facing ? 6000 : 1400;
     for (const w of this.walls) {
       const inside = w.closed && this.inPoly(c, w.pts);
       for (let k = 0; k < w.pts.length - 1; k++) {
@@ -349,9 +362,16 @@ export class CityCut extends Reel {
     const g = this.g, bodies = this.o.bodies?.(((a + b) / 2) * 60) ?? null;
     let best: { x: number; z: number; ux: number; uz: number; rise: number; sides: number } | null = null, top = -Infinity;
     const free = (x: number, z: number): boolean => this.builtAt(x, z) < 0.6 && !this.water(x, z) && g.contains(x, z, 60);
+    /* no tree at the eye's face: a crown a few metres off fills the frame */
+    const clear = (x: number, z: number): boolean => {
+      const w = this.o.wood;
+      if (!w) return true;
+      for (const dx of [-12, 0, 12]) for (const dz of [-12, 0, 12]) if (w(x + dx, z + dz) > 0.3) return false;
+      return true;
+    };
     for (const r of [140, 220, 320, 460, 640]) for (let k = 0; k < 28; k++) {
       const ang = (k / 28) * Math.PI * 2 + r * 0.01, x = c.x + Math.sin(ang) * r, z = c.z - Math.cos(ang) * r;
-      if (!free(x, z)) continue;
+      if (!free(x, z) || !clear(x, z)) continue;
       if (bodies && bodies.some((q) => bodyDistance(q, x, z) < 8)) continue;
       const ux = (c.x - x) / r, uz = (c.z - z) / r;
       /* the free way ahead, and the walls of houses on either hand */
@@ -359,7 +379,13 @@ export class CityCut extends Reel {
       for (let s = 3; s <= 180; s += 3) { if (!free(x + ux * s, z + uz * s)) break; run = s; }
       if (run < 18) continue;
       let sides = 0;
-      for (const sgn of [-1, 1]) for (let s = 4; s <= 28; s += 3) if (this.builtAt(x - uz * s * sgn, z + ux * s * sgn) >= 2.5) { sides++; break; }
+      /* houses on either hand, not at the eye's elbow (a wall a step away fills the frame) */
+      let close = false;
+      for (const sgn of [-1, 1]) {
+        for (let s = 3; s <= 6; s += 3) if (this.builtAt(x - uz * s * sgn, z + ux * s * sgn) >= 1.2) close = true;
+        for (let s = 8; s <= 30; s += 3) if (this.builtAt(x - uz * s * sgn, z + ux * s * sgn) >= 2.5) { sides++; break; }
+      }
+      if (close) continue;
       const vis = sight(g, this.o.wood ?? null, x, z, 1.7, c.x, c.z, 25).visible;
       const score = Math.min(run, 150) + sides * 45 + (vis ? 30 : 0) - r * 0.05 + (this.o.wood?.(x, z) ?? 0) * -60;
       if (score > top) { top = score; best = { x, z, ux, uz, sides, rise: clamp((g.heightAt(c.x, c.z) + 25 - g.heightAt(x, z) - 1.7) / r, -0.05, 0.12) }; }

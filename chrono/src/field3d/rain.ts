@@ -42,7 +42,7 @@ export class Rain {
         }`,
       fragmentShader: /* glsl */ `
         uniform vec3 uColour; varying float vA;
-        void main() { gl_FragColor = vec4(uColour, vA * 0.32); }`,
+        void main() { gl_FragColor = vec4(uColour, vA * 0.5); }`,
     });
     this.mesh = new THREE.LineSegments(geo, mat);
     this.mesh.frustumCulled = false; this.mesh.renderOrder = 8; this.mesh.visible = false;
@@ -53,7 +53,7 @@ export class Rain {
     this.mesh.visible = k > 0.02;
     if (!this.mesh.visible) return;
     (this.u.uEye!.value as THREE.Vector3).copy(eye);
-    this.u.uT!.value = t; this.u.uK!.value = Math.min(1, k);
+    this.u.uT!.value = t; this.u.uK!.value = Math.min(1, k * 1.6);
     (this.u.uColour!.value as THREE.Color).copy(light).multiplyScalar(1.25);
   }
 

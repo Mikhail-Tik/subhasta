@@ -63,8 +63,8 @@ function ramp(elev: number, keys: [number, THREE.Color][]): THREE.Color {
 }
 /* the day's light by the sun's height: the night (obsidian, #07090D in the print), the blue hour, the golden hour, the day */
 const SUN_KEYS: [number, THREE.Color][] = [[-2, rgb(0.9, 0.34, 0.14)], [0.5, rgb(1.0, 0.46, 0.2)], [4, rgb(1.0, 0.62, 0.34)], [10, rgb(1.0, 0.8, 0.58)], [22, rgb(1.0, 0.92, 0.8)], [40, rgb(1.0, 0.96, 0.9)]];
-const SKY_KEYS: [number, THREE.Color][] = [[-14, rgb(0.05, 0.06, 0.1)], [-6, rgb(0.12, 0.14, 0.24)], [0, rgb(0.3, 0.33, 0.46)], [6, rgb(0.42, 0.47, 0.6)], [20, rgb(0.56, 0.63, 0.73)], [40, rgb(0.6, 0.66, 0.74)]];
-const BOUNCE_KEYS: [number, THREE.Color][] = [[-14, rgb(0.03, 0.03, 0.04)], [-4, rgb(0.08, 0.07, 0.08)], [2, rgb(0.3, 0.24, 0.19)], [20, rgb(0.44, 0.4, 0.33)], [40, rgb(0.46, 0.42, 0.35)]];
+const SKY_KEYS: [number, THREE.Color][] = [[-14, rgb(0.085, 0.1, 0.16)], [-6, rgb(0.12, 0.14, 0.24)], [0, rgb(0.3, 0.33, 0.46)], [6, rgb(0.42, 0.47, 0.6)], [20, rgb(0.56, 0.63, 0.73)], [40, rgb(0.6, 0.66, 0.74)]];
+const BOUNCE_KEYS: [number, THREE.Color][] = [[-14, rgb(0.04, 0.045, 0.06)], [-4, rgb(0.08, 0.07, 0.08)], [2, rgb(0.3, 0.24, 0.19)], [20, rgb(0.44, 0.4, 0.33)], [40, rgb(0.46, 0.42, 0.35)]];
 const TOP_KEYS: [number, THREE.Color][] = [[-14, rgb(0.018, 0.024, 0.04)], [-7, rgb(0.05, 0.07, 0.14)], [-2, rgb(0.14, 0.19, 0.33)], [5, rgb(0.27, 0.37, 0.55)], [20, rgb(0.38, 0.53, 0.74)], [40, rgb(0.42, 0.57, 0.76)]];
 /* the horizon towards the sun: an ember band at dusk, gold at the golden hour, a pale haze by day */
 const HOR_KEYS: [number, THREE.Color][] = [[-14, rgb(0.05, 0.055, 0.08)], [-7, rgb(0.26, 0.15, 0.14)], [-2, rgb(0.78, 0.38, 0.2)], [2, rgb(0.98, 0.6, 0.32)], [8, rgb(0.96, 0.78, 0.55)], [20, rgb(0.84, 0.84, 0.82)], [40, rgb(0.8, 0.84, 0.86)]];
@@ -84,9 +84,9 @@ export function airOf(sun: THREE.Vector3, w: Weather = { smoke: 0, haze: 0, rain
   const horizon = ramp(elev, HOR_KEYS), anti = ramp(elev, ANTI_KEYS);
   /* the smoke of the day: the sun through it goes red and dim, the sky brown-grey; the rain: an overcast, grey and soft */
   const smoke = Math.min(1, w.smoke * 0.9 + w.haze * 0.35), rain = Math.min(1, w.rain);
-  sunColour.multiply(rgb(1, 1 - 0.38 * smoke, 1 - 0.62 * smoke)).multiplyScalar((1 - 0.5 * smoke) * (1 - 0.82 * rain));
+  sunColour.multiply(rgb(1, 1 - 0.38 * smoke, 1 - 0.62 * smoke)).multiplyScalar((1 - 0.5 * smoke) * Math.max(0.06, 1 - 1.7 * rain));
   const grey = GREY.clone().multiplyScalar(0.25 + 0.75 * step(-6, 15, elev));
-  for (const c of [sky, top, horizon, anti]) c.lerp(grey, rain * 0.75).lerp(SMOKE_SKY.clone().multiplyScalar(0.2 + 0.8 * day), smoke * 0.25);
+  for (const c of [sky, top, horizon, anti]) c.lerp(grey, Math.min(0.92, rain * 1.5)).lerp(SMOKE_SKY.clone().multiplyScalar(0.2 + 0.8 * day), smoke * 0.25);
   /* a town on fire at night: the smoke over it glows, and that glow comes down as light from above */
   if (w.fire > 0) {
     const f = w.fire * (0.25 + 0.75 * night);
@@ -117,7 +117,7 @@ export function skyDome(): { mesh: THREE.Mesh; u: Record<string, THREE.IUniform>
         float low = 1.0 - smoothstep(0.1, 0.6, uSun.y), side = dot(dh, sh) * 0.5 + 0.5;
         /* the horizon's colour by the azimuth: the band towards a low sun is narrow and warm, away from it the cool shadow */
         vec3 hor = mix(uAnti, uHor, mix(0.55 + 0.25 * side, side * side * (3.0 - 2.0 * side), low));
-        vec3 c = mix(hor, uTop, pow(up, mix(0.55, 0.38, low * (1.0 - side))));
+        vec3 c = mix(hor, uTop, pow(up, mix(0.42, 0.32, low * (1.0 - side))));
         float g = max(dot(d, uSun), 0.0);
         c = mix(c, uVeilColour, uVeil * (1.0 - 0.55 * k));
         c += uGlow * (pow(g, 10.0) * 0.32 * (1.0 + uVeil) + pow(g, 3.0) * 0.16 * low * (1.0 - up) + pow(g, 1400.0) * 1.4 * (1.0 - 0.85 * uVeil));
@@ -184,7 +184,7 @@ vec3 inAir(vec3 col, vec3 p, float d) {
   /* the distance's own air (aerial perspective): towards the sun it takes the warm horizon, away from it the cold, lighter far
      air — the far planes go cool and pale, the near keep their colour */
   float x = uFogDensity * d, side = dot(normalize(v.xz + vec2(1e-5)), normalize(uSunAir.xz + vec2(1e-5))) * 0.5 + 0.5;
-  col = mix(col, mix(uFarAir, uFog, side * side), clamp(1.0 - exp(-(0.3 * x + x * x)), 0.0, 1.0));
+  col = mix(col, mix(uFarAir, uFog, side * side), clamp(1.0 - exp(-(0.18 * x + 0.8 * x * x)), 0.0, 1.0));
   if (uFire.w > 0.0) col += fireAir(p, d);
   if (uMist.z + uHaze.z <= 0.0) return col;
   float hp = p.y + uCurveAir * dot(p.xz, p.xz), he = uEye.y + uCurveAir * dot(uEye.xz, uEye.xz);

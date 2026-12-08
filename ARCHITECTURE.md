@@ -1429,3 +1429,28 @@ its first screen that the page is a film.
   «Только поле» it snaps to zero, so the frame stays a function of time alone (the determinism row of `tools/measure.mjs`).
 - **Near the ground on the globe.** Ribbons: `scale = clamp(distanceKm / 1500, 0.006, 1.4)`; exposure × `1 + 0.75·smoothstep(500, 60, km)`.
 
+## 47. v57: the light, the air, the materials and the town's film (8 December 2026)
+
+- `field3d/common.ts` — `airOf(sun, weather)`: colour ramps by the sun's height (keys in degrees, eased): the sun, the sky's and
+  the ground's light, the dome's top, the horizon towards the sun (`horizon`) and away from it (`anti`), the near air (`fog`) and
+  the far air (`far`), `night`. `Weather` — smoke, haze, rain from `core/air.ts`, `fire` from the town's seats. The dome mixes
+  `anti`→`horizon` by azimuth (narrow and warm towards a low sun) and draws a fire's glow on the low sky in its direction.
+  `AIR_GLSL` adds `uFarAir`, `uFire` (x, z, radius, strength), `uFireAir`: the distance's air goes to `far` away from the sun and
+  `fog` towards it (`0.18x + 0.8x²`, x = density × distance); `fireAir` adds the glow of the smoke over a fire along the ray.
+- `field3d/post.ts` — the print: soft contrast, chroma over 0.25 compressed by half, a lazurite/gold split tone, blacks lifted to
+  #07090D after the vignette; `exposure` set by the view (night ×1.7); the rays (`RAYS_FS`, 32 taps towards the sun's screen
+  place at a quarter of the resolution, only when `raysOn` — the top tier — and the view's `sun.k` > 0).
+- `field3d/materials.ts` — `LAND_MATERIAL_GLSL` (`landMaterial`, `skyIn`, `riverWater`; `uRiver` from the manifest's method),
+  `SURFACE_GLSL` (`weathered`, `matt`): hooked into `ground.ts` and `works.ts` by a line each.
+- `field3d/rain.ts` — 5 200 streaks in a 90 m tile round the eye, one draw call, drawn while `airNow.rain` > 0.02.
+- `field3d/cut.ts` — `Reel`: scenes, shots, `finish()` (dark holds, flights, pace, leads), `pace`, `rate`, `timeAt`, `minuteAt`,
+  `shotAt`, `sceneAt`, `pose`, `keep`, `dark`; `flightMax`; a dark passage crosses between 24 % and 76 % of its seconds.
+  `CutScene.air` — a scene carried by a span of the air (the director shows the span's text, timing and first source).
+- `field3d/citycut.ts` — `CityCut extends Reel`; `builtFrom()` — the works' triangles to a 3 m height grid (streets are where
+  nothing over 0.6 m stands; the eye keeps over roofs and walls' walks); `fireGlow()`; shots `wide`, `street`, `wall`,
+  `panorama`; a phase naming a far place first opens there (`alt`); words of a height («с холма») take the panorama unnamed.
+  `FieldView.setFilm` builds it where the plan lays masonry; `Director` takes `cut` and `title`.
+- Globe: `EARTH_FRAG` terminator `smoothstep(-.22, .42)`, `AIR_FRAG` limb `pow(…, 2.3)`; `ribbons.ts` `hair` factor
+  (1 → 0.05 from 700 to 120 km) with a sub-pixel `uPad`; relief exposure lift ×2.05 under 60 km (from 900 km); `shell.ts` titles'
+  opacity eased and `--cg-in` lifting `.cg-title`/`.cg-cap` by up to half a rem.
+

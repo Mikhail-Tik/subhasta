@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { type EraIndex, type Track, styleWidthKm } from '../core/era';
 import type { Frame } from '../core/frame';
-import { angleBetween, clamp, cross, lerp, normalize, type Vec3 } from '../core/math';
+import { angleBetween, clamp, cross, lerp, normalize, smoothstep, type Vec3 } from '../core/math';
 import { EMBER_FRAG, EMBER_VERT, RIBBON_FRAG, RIBBON_VERT } from './shaders';
 import { EARTH_RADIUS_KM, PALETTE } from './tokens';
 
@@ -103,8 +103,13 @@ export class Ribbons {
   /** Draws every line up to the share of its path the frame names. `distanceKm` is the camera's, so a ribbon keeps a readable
       width from far and from near; the proportion between ribbons is never touched. */
   update(frame: Frame, distanceKm: number): void {
-    /* from near the ribbons go on thinning with the camera's height, down to hair lines (they stopped at 180 km and stood coarse) */
-    const scale = clamp(distanceKm / 1500, 0.006, 1.4);
+    /* from near the ribbons go on thinning with the camera's height, and under ~700 km they narrow further to hair lines (at
+       200 km and nearer a line of a pixel or two, never gone: `pad` keeps under a pixel of width); the proportion between
+       ribbons stays. The dashes keep the length of the height alone. */
+    const dashScale = clamp(distanceKm / 1500, 0.006, 1.4);
+    const hair = 1 - 0.95 * smoothstep(700, 120, distanceKm);
+    const scale = clamp(distanceKm / 1500, 0.0004, 1.4) * hair;
+    const px = ((distanceKm / 6371) * 0.00091) * 0.8;
     /* near the ground the columns of single units come up and the whole army's ribbon steps back behind them */
     const near = clamp((1800 - distanceKm) / 900);
     this.lines.forEach((line, i) => {
@@ -126,7 +131,8 @@ export class Ribbons {
         const u = m.material.uniforms;
         u.uProgress!.value = progress; u.uScale!.value = scale; (u.uColor!.value as THREE.Color).copy(color);
       }
-      if (line.dashKm) line.body.material.uniforms.uDash!.value = line.dashKm * scale;
+      if (line.dashKm) line.body.material.uniforms.uDash!.value = line.dashKm * dashScale;
+      line.body.material.uniforms.uPad!.value = hair < 0.999 ? px : 0;
       line.glow.material.uniforms.uPad!.value = 16 * KM * scale;
       /* a line that has handed its body on to the next one steps back: the eye goes to what is moving now */
       const past = progress >= 0.9995 && !line.terminal;

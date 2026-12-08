@@ -594,7 +594,7 @@ export class FieldView {
    *  low sun through what the air holds — the sun's place on the screen, a function of the camera and the hour alone. */
   private printLight(): void {
     const air = this.lightNow, now = this.airNow, sun = this.sunNow, post = this.post;
-    post.exposure = 0.82 * (1 + 0.45 * (air?.night ?? 0));
+    post.exposure = 0.82 * (1 + 0.7 * (air?.night ?? 0));
     if (!air || !now || sun.y < -0.02) { post.sun.k = 0; return; }
     const v = this.tmpV.copy(sun).multiplyScalar(20000).add(this.camera.position).project(this.camera);
     const front = this.camera.getWorldDirection(this.tmpW).dot(sun);
@@ -1301,7 +1301,7 @@ export class FieldView {
         const i = Math.round((x - g.x0) / g.dx), j = Math.round((z - g.z0) / g.dz);
         if (i < 0 || j < 0 || i >= g.cols || j >= g.rows) return 0;
         const k = j * g.cols + i;
-        return cover.wood[k]! > 0.3 ? 1 : cover.shrub[k]! > 0.6 ? 0.6 : 0;
+        return cover.wood[k]! > 0.3 ? 1 : cover.yard[k]! > 0.5 ? 0.8 : cover.shrub[k]! > 0.6 ? 0.6 : 0;
       } : null,
       bodies: (sec) => { army.update(sec, this.camera.position); return bodiesOf(crowd.units, (r) => crowd.pose(r)); },
     });
