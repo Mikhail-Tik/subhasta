@@ -17,21 +17,35 @@ jobs:
       - uses: actions/checkout@v4
       - name: GDAL
         run: sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin > /dev/null
-      - name: Cut the western strip of the Smolensk area out of the neighbouring tile N54 E031
+      - name: Cut the city areas (1 arc-second) and the wide horizon rings (3 arc-seconds, averaged) of all six fields
         run: |
           set -euo pipefail
           mkdir -p crops
-          cut() {  # name tile lat_min lat_max lon_min lon_max
-            src="/vsicurl/https://copernicus-dem-30m.s3.amazonaws.com/$2/$2.tif"
-            gdal_translate -q -projwin "$5" "$4" "$6" "$3" -co COMPRESS=DEFLATE -co PREDICTOR=3 "$src" "crops/$1-$2.tif"
-            gdalinfo "crops/$1-$2.tif" | sed -n '1,12p;/Origin/p;/Pixel Size/p;/Corner/,/Center/p'
+          U=https://copernicus-dem-30m.s3.amazonaws.com
+          tile() { printf 'Copernicus_DSM_COG_10_N%02d_00_E%03d_00_DEM' "$1" "$2"; }
+          cut() {  # name tile lat_min lat_max lon_min lon_max (native grid, no resampling)
+            gdal_translate -q -projwin "$5" "$4" "$6" "$3" -co COMPRESS=DEFLATE -co PREDICTOR=3 "/vsicurl/$U/$2/$2.tif" "crops/$1-$2.tif"
           }
-          cut smolensk-west Copernicus_DSM_COG_10_N54_00_E031_00_DEM 54.705 54.860 31.925 32.000
+          wide() {  # name lat_min lat_max lon_min lon_max: a mosaic of every tile it touches, averaged to 3 arc-seconds
+            srcs=""
+            for la in $(seq "${2%.*}" "${3%.*}"); do for lo in $(seq "${4%.*}" "${5%.*}"); do n=$(tile "$la" "$lo"); srcs="$srcs /vsicurl/$U/$n/$n.tif"; done; done
+            gdalbuildvrt -q "w-$1.vrt" $srcs
+            gdal_translate -q -projwin "$4" "$3" "$5" "$2" -tr 0.000833333333 0.000833333333 -r average -co COMPRESS=DEFLATE -co PREDICTOR=3 "w-$1.vrt" "crops/wide-$1-3arcsec.tif"
+          }
+          cut petersburg Copernicus_DSM_COG_10_N59_00_E030_00_DEM 59.885 60.005 30.205 30.435
+          cut paris      Copernicus_DSM_COG_10_N48_00_E002_00_DEM 48.805 48.915 2.215 2.435
+          wide borodino   55.12 55.92 35.17 36.47
+          wide smolensk   54.38 55.18 31.40 32.70
+          wide moscow     55.35 56.15 36.97 38.27
+          wide austerlitz 48.73 49.53 16.13 17.43
+          wide petersburg 59.54 60.34 29.66 30.96
+          wide paris      48.46 49.26 1.68 2.98
+          for f in crops/petersburg-* crops/paris-* crops/wide-*; do echo "== $f"; gdalinfo "$f" | sed -n '/^Size/p;/Origin/p;/Pixel Size/p'; done
           ls -l crops && sha256sum crops/*.tif
       - name: Commit the cut-outs to this branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add crops
-          git commit -q -m "Copernicus DEM GLO-30 cut-outs: the western strip of Smolensk (N54 E031)"
+          git commit -q -m "Copernicus DEM GLO-30 cut-outs: Petersburg, Paris and the wide horizon rings of six fields"
           git push -q origin HEAD:relief-fetch
