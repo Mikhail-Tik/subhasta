@@ -317,7 +317,7 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
   .cg-title{top:calc(var(--strip-b,3rem) + 6px)}
   .cg-title .cg-kick,.cg-hint,.cg-entry-how,.cg-entry-kick{display:none}
   .cg-h1{margin-top:0}
-  .cg-entry{top:calc(var(--strip-b,3rem) + 10px)!important;left:auto;right:var(--side);justify-items:end}
+  .cg .cg-entry{top:calc(var(--strip-b,3rem) + 10px)!important;left:auto;right:var(--side);justify-items:end}
   .cg-entry-go{font-size:13px;padding:.45rem .85rem .45rem .45rem}
   .cg-entry-go i{width:1.7rem;height:1.7rem}
   .cg-chip-alt{top:calc(var(--strip-b,3rem) + 64px);bottom:auto;min-height:28px;padding:.42rem .7rem .4rem}

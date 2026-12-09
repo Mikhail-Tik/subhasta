@@ -65,6 +65,9 @@ const HEADGEAR: Record<string, Headgear> = { shako: 'shako', kiver: 'kiver', bea
 /** What the card «Что здесь точно, а что — нет» says of the armies (the engine's own account, kept with the engine). */
 /* men to a company, for the count of officers drawn (three to a company): ours — a round figure between the establishments */
 const COMPANY = 120;
+/** a plate's name without its sheet numbers and album notes: «Кирасирский Его Величества полк (лист 12 …)» → «Кирасирский Его Величества полк» */
+const workName = (n: string): string => n.replace(/\s*\([^()]*(?:\([^()]*\)[^()]*)*\)\s*$/, '').trim() || n;
+
 /** What a touch on a figure shows: short lines for the screen, the sources and the editors' notes for «Источник». */
 export interface FigureCard { title: string; lines: { label: string; text: string }[]; provenance: Provenance[]; note: string }
 
@@ -652,7 +655,10 @@ export class Army {
     const plate = a.plate;
     if (plate && part.kind !== 'gun' && part.kind !== 'crew' && part.kind !== 'team') {
       const dress = plate.parts.filter((x) => ['coat', 'collar', 'cuffs', 'lapels', 'trousers', 'headgear'].includes(x.part)).map((x) => x.text).slice(0, 4).join('; ');
-      lines.push({ label: 'Мундир', text: `по листу «${plate.name}» (${plate.year})${dress ? `: ${dress}` : ''}` });
+      /* on the card the plate's name and the first of what it says, in one breath; the whole reading under «Источник» */
+      const short = dress.length > 110 ? `${dress.slice(0, dress.lastIndexOf(' ', 108))}…` : dress;
+      lines.push({ label: 'Мундир', text: `по листу «${workName(plate.name)}»${short ? `: ${short}` : ''}` });
+      if (dress.length > 110) notes.push(`Мундир по листу: ${dress}.`);
       provenance.push(plate.provenance);
       notes.push(`Мундир: лист «${plate.name}» (${plate.army}, ${plate.year}) — образец рода войск, не форма именно этой части. Чего лист не называет (ранец, чепрак, этишкет, шарф офицера), — нейтральный тон: реконструкция.`);
     } else notes.push('Мундир: образца для этой части в альбоме пакета нет — сукно, кожа и металл даны нейтральными тонами (реконструкция).');
