@@ -119,3 +119,22 @@ describe('the town of Paris', async () => {
   });
   it('is the same town on every load', () => expect(twice(g, plan)).toBe(true));
 });
+
+/* Paris near the frame of its plan: the houses thin into gardens instead of ending in the frame's ruled line (reconstruction) */
+describe('the edge of Paris', async () => {
+  const m = readGrounds(GROUNDS['war-1812']).find((x) => x.battleId === 'paris')!;
+  const { heights, marks } = await groundOf(m);
+  const g = new Ground(m, heights, marks);
+  const plan = readPlan(read(planOf(m.files.ground)), g, '1814-03-30')!;
+  it('leaves gardens near the frame, says so, and keeps the middle built', () => {
+    const r = plan.city!.paving!.rect;
+    /* the quarters that touch the band along the frame, built twice: the open lots are the same both times */
+    const edge = plan.city!.blocks.filter((b) => b.p.some((q) => Math.min(q.x - r[0], r[2] - q.x, q.z - r[1], r[3] - q.z) < 200)).slice(0, 60);
+    const part = { ...plan.city!, blocks: edge };
+    const a = new City(g, part, null, new THREE.MeshBasicMaterial(), { uTime: { value: 0 } }), b = new City(g, part, null, new THREE.MeshBasicMaterial(), { uTime: { value: 0 } });
+    expect(a.stats.gardens).toBeGreaterThan(10);
+    expect(b.stats.gardens).toBe(a.stats.gardens);
+    expect(a.note).toMatch(/реконструкция: какие участки стояли открытыми/);
+    a.dispose(); b.dispose();
+  });
+});
