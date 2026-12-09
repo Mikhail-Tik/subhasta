@@ -33,6 +33,28 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   (Règlement 1791, pp. 8–9; `data/research/v52/drill_1812.json`). Not done: drummers and colours (the regulation names their places,
   pp. 9–10, but the package has no drawing of a flag or a drum); view.ts card line «цвета сукна не раскрашены (штриховка)» is
   now out of date (the interface's text). Shots: `/home/claude/wt/army-shots/out/etalon-{before,after}/` (not in the repository).
+
+- **v60 «Сцены по картинам» (8–9 Dec 2026, branch `chrono/scenes`, draft PR into `chrono/assemble-v54`).** The owner: the main
+  scenes of a person are marked on the globe and in time; a famous painting or print of the time is set up as a scene one can walk
+  round, with «Открыть картину» and «Что верно, а что — нет». Register `data/research/v60/scenes_1812.json` (`build_scenes.py`):
+  seven sheets in open collections, each an archive sheet of the cartridge (schema unchanged) — Faber du Faur from the 1895
+  Flammarion edition (Internet Archive scan, Public Domain Mark): Smolensk 16 Aug, Semenovskoye 7 Sep, Moscow 24 Sep, the Berezina
+  28 Nov; Prieur and Berthault's taking of the Bastille (Getty Research Institute copy, not in copyright); Danois's Tilsit after
+  Gosse and Cholet's Austerlitz after Carle Vernet (Library of Congress, no known restrictions). `tools/gen_scenes_1812.py` lays `field/scenes-war-1812.json` beside the page
+  (in the order of the days; every reference resolved to a record of the package or an edition of the register with its page;
+  «перевод редакции» under a quoted original). Engine: `core/scenes.ts` (read after the first frame), `field3d/scene.ts`
+  (`SceneStage`: the sheet's groups on the measured ground — posed with geometry.ts builders, the package's plates or hatching —
+  three draw calls, a function of its record and the ground's clock, its people only within 30 min of its minute), `ui/scene.ts`;
+  `field3d/view.ts` gains `lookFrom`, `orbitAt`, `lens`, `hold`. Marks: a diamond on the globe on the scene's day, a diamond on the
+  line of time, «Сцены по картинам» in «Что посмотреть», `#scene-<id>`; on `.cg-person-card` «Главные сцены»: his painted scenes,
+  then the film's moments where the chronicle names him or lists him among a side's commanders (the rule of the data agent's
+  `data/research/v60/key_scenes.md`), a touch flies the film there. On a ground: Smolensk (Chernushki, 16 Aug 11:00), Borodino
+  (south lunette, 7 Sep 12:00), Moscow (Ilyinka, 18 Sep 12:00 — its clock ends there, said so); painting and analysis only:
+  Austerlitz, Tilsit, the Berezina, the Bastille (waits for the Paris ground). Not taken: Albrecht Adam's album (an Internet
+  Archive copy from a Russian collection, no rights statement); Paris Musées (Carnavalet), Rijksmuseum, the Met, NGA, AIC, the Anne
+  S. K. Brown collection — their hosts are closed to this workspace; no open eyewitness sheet of Moscow burning (Faber's ruins of
+  24 Sep instead); the coronation print (LOC, Basset) is undated; the raft at Tilsit (LOC, 1853: rights not evaluated) and a French
+  print of the allies entering Paris (LOC: no digital file). `vite.config.ts`: `testTimeout` 30 s (a town is built whole in one test).
 - **«Мир по требованию», part 2 (8 Dec 2026, branch `chrono/on-demand-2`, draft PR #26 into `chrono/assemble-v54`).** (1) The
   globe's relief is a pyramid of tiles (`tools/globe_tiles.py` → `docs/img/relief/globe/`, read by `chrono/src/globe/earth.ts`):
   level 0, the whole earth in one 265 KB picture, is the only relief before the first frame; level 1 (32 tiles of 45°) is read for

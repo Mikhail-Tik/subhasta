@@ -13,8 +13,9 @@ import { isoToJdn } from '../core/calendar';
 import { llToVec } from '../core/math';
 import type { Box } from './labels';
 import { cameo, PersonCard } from './personcard';
+import { scenesRead, type SceneFile } from '../core/scenes';
 
-export interface FigurePick { kind: 'person' | 'unit' | 'event'; id: string }
+export interface FigurePick { kind: 'person' | 'unit' | 'event' | 'scene' | 'moment'; id: string }
 interface Mark { key: string; pick: FigurePick; el: HTMLButtonElement; rank: number; w: number; h: number; shown: boolean; x: number; y: number; scale: number }
 
 /* the leaders who are always marked, and those marked only from near */
@@ -27,12 +28,15 @@ export class Figures {
   private readonly lines: Track[];
   /** a person's card: who he is, where he is on the film's day, what the sources say of his look */
   private readonly card: PersonCard;
+  private scenes: SceneFile | null = null;
   private day = 0;
   private size = { w: 0, h: 0 };
 
   constructor(private readonly root: HTMLElement, private readonly ix: EraIndex, private readonly pick: (p: FigurePick) => void) {
     this.lines = ix.tracks.filter((k) => k.operational);
-    this.card = new PersonCard(root, ix, (id) => this.pick({ kind: 'person', id }));
+    this.card = new PersonCard(root, ix, (id) => this.pick({ kind: 'person', id }), (id) => { this.card.hide(); this.pick({ kind: 'scene', id }); }, (id) => this.pick({ kind: 'moment', id }));
+    /* scenes after paintings (core/scenes.ts): a mark at the scene's place on its day */
+    void scenesRead(ix.pkg.eraId).then((f) => { this.scenes = f; });
     addEventListener('keydown', this.onKey);
   }
 
@@ -66,7 +70,7 @@ export class Figures {
 
   /** Places the marks of this frame. `near` is 0 from far and 1 at the ground. Returns the room the marks take. */
   update(frame: Frame, camera: THREE.PerspectiveCamera, width: number, height: number, distanceKm: number, keep: Box[], hide: boolean, cap = Infinity): Box[] {
-    const want: { m: Mark; lat: number; lng: number }[] = [];
+    const want: { m: Mark; lat: number; lng: number; dy?: number }[] = [];
     this.day = frame.day; this.size = { w: width, h: height };
     this.card.fill(frame.day);
     if (hide) this.card.hide();
@@ -98,6 +102,14 @@ export class Figures {
         }
       }
       const day = Math.floor(frame.day + 0.5);
+      /* a scene after a painting on its day (and the day after), where it stands — a little below the place, so the day's fight
+         there keeps its own mark: a touch flies there and sets the scene up */
+      for (const sc of this.scenes?.scenes ?? []) {
+        const d = isoToJdn(sc.date);
+        if (day < d || day > d + 1) continue;
+        const m = this.mark(`s:${sc.id}`, { kind: 'scene', id: sc.id }, 'cg-fig-scene', sc.title, 1);
+        want.push({ m, lat: sc.place.lat, lng: sc.place.lng, dy: 24 });
+      }
       for (const e of this.ix.events) {
         if (!e.place || (e.kind !== 'battle' && e.kind !== 'combat' && e.kind !== 'siege')) continue;
         const from = isoToJdn(e.date.start), to = isoToJdn(e.date.end ?? e.date.start);
@@ -111,7 +123,7 @@ export class Figures {
     }
     want.sort((a, b) => a.m.rank - b.m.rank);
     const taken: Box[] = [], on = new Set<string>();
-    for (const { m, lat, lng } of want) {
+    for (const { m, lat, lng, dy } of want) {
       if (on.size >= cap) break;
       /* the lesson names only the commanders-in-chief: a town's skirmish and a column's name are read close up, not from the back row */
       if (cap < Infinity && m.rank > 0) continue;
@@ -120,7 +132,7 @@ export class Figures {
       this.toCam.copy(camera.position).sub(this.v).normalize();
       if (this.toCam.dot(this.v.clone().normalize()) < 0.1) continue;
       const p = this.v.clone().project(camera);
-      const x = (p.x + 1) / 2 * width, y = (1 - p.y) / 2 * height;
+      const x = (p.x + 1) / 2 * width, y = (1 - p.y) / 2 * height + (dy ?? 0);
       if (p.z > 1 || x < 8 || x > width - 8 || y < 8 || y > height - 8) continue;
       const k = m.scale, box: Box = { x: x - 6, y: y - (m.h * k) / 2, w: m.w + 10 + (k - 1) * 26, h: m.h * k };
       const hit = (k: Box): boolean => box.x < k.x + k.w && box.x + box.w > k.x && box.y < k.y + k.h && box.y + box.h > k.y;

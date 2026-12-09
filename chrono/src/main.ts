@@ -15,7 +15,7 @@ import './ui/styles/depth.css';
 import { formatDual, isoToJdn } from './core/calendar';
 import { Clock } from './core/clock';
 import { type Frame, sampleFrame } from './core/frame';
-import type { EraIndex } from './core/era';
+import { dayOfDate, type EraIndex } from './core/era';
 import { openEra } from './core/load';
 import { type EraCore, SHELF_NAMES, type Shelf, type ShelfName } from './core/shelves';
 import { FINDS } from './data/eras/page';
@@ -34,6 +34,9 @@ import { PALETTE } from './globe/tokens';
 import { type RiverData, riversOf } from './globe/riverpack';
 import { Altimeter } from './ui/altimeter';
 import type { Contents } from './ui/contents';
+import { loadScenes, type SceneRecord } from './core/scenes';
+import type { SceneStage } from './field3d/scene';
+import type { ScenePanel } from './ui/scene';
 import { Dock, type PathStep } from './ui/dock';
 import { FilmEntry } from './ui/entry';
 import { FieldBar } from './ui/fieldbar';
@@ -81,7 +84,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       pick: (regionId) => withRoom((r) => r.openAt(regionId)),
       swipe: (dy) => scroll?.drag(dy),
       swipeEnd: (velocity) => scroll?.dragEnd(velocity),
-      pickFigure: (p) => withRoom((r) => r.go(p.kind === 'person' ? { kind: 'person', id: p.id } : p.kind === 'unit' ? { kind: 'unit', id: p.id } : { kind: 'event', id: p.id })),
+      pickFigure: (p) => { if (p.kind === 'scene') { openScene(p.id); return; } if (p.kind === 'moment') { const e = ix.chronicle.find((x) => x.id === p.id); if (e) seekDay(dayOfDate(e.date)); return; } withRoom((r) => r.go(p.kind === 'person' ? { kind: 'person', id: p.id } : p.kind === 'unit' ? { kind: 'unit', id: p.id } : { kind: 'event', id: p.id })); },
       pickBattleUnit: (u, b) => { ix.need('army').then(() => withRoom((r) => r.go(u.unitId && ix.forces.has(u.unitId) ? { kind: 'unit', id: u.unitId } : { kind: 'battle', id: b.id })), () => {}); },
       spot: (s) => openSpot(s),
       tap: () => closeSpot(),
@@ -207,10 +210,65 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       if (p.lesson) dock.add({ id: 'ground-lesson', label: 'Урок', order: 20, panel: p.lesson, shown: () => !!ground, hint: 'Урок на земле: чьими глазами, что видно отсюда, что скрыто, что знали только из донесений' });
       refresh(); groundLink();
       if (tactics?.open) g.setTactics(true); else if (film) g.setFilm(true, 'start');
+      if (sceneWant && sceneWant.ground === stage.battle?.id) startScene();   /* a scene after a painting asked for this ground */
     }).catch((e: unknown) => { console.error(e); closeGround(); shell.stale(); });
+  };
+  /* ───────── scenes after paintings (core/scenes.ts, field3d/scene.ts, ui/scene.ts): the painting set up on its ground ───────── */
+  const tex = window.__CHRONO_TEX ?? 'tex/';
+  let sceneWant: SceneRecord | null = null, sceneNow: { rec: SceneRecord; stage: SceneStage | null; panel: ScenePanel } | null = null;
+  const closeScene = (): void => {
+    if (!sceneNow) return;
+    sceneNow.stage?.dispose(); sceneNow.panel.dispose();
+    if (sceneNow.stage) ground?.lens(45);
+    sceneNow = null; dirty = true;
+  };
+  const scenePerson = (id: string): void => { withRoom((r) => r.go({ kind: 'person', id })); };
+  const startScene = (): void => {
+    const rec = sceneWant, g = ground;
+    if (!rec || !g) return;
+    sceneWant = null;
+    if (rec.minute !== undefined) fieldBar.setMinutes(rec.minute);
+    g.hold();
+    Promise.all([import('./field3d/scene'), import('./ui/scene')]).then(([{ SceneStage: Stage3 }, { ScenePanel: Panel }]) => {
+      const w = g.world;
+      if (ground !== g || !w.relief || !w.shared) return;
+      const plates = new Map((ix.pkg.uniforms ?? []).map((u) => [u.id, u.drawing]));
+      const st = new Stage3({ scene: w.scene, relief: w.relief, shared: w.shared, street: w.street, solid: w.solid }, rec, plates);
+      const artist = (): void => { g.lookFrom(st.eye.x, st.eye.z, st.eye.bearing, st.eye.tilt, st.eye.eye, st.eye.fov); touched(); };
+      const orbit = (): void => { g.orbitAt(st.focus.x, st.focus.z, rec.orbit?.dist ?? 50, rec.orbit?.pitch ?? 18, (st.eye.bearing + 150) % 360); touched(); };
+      sceneNow = { rec, stage: st, panel: new Panel(shell.element, rec, tex, ix.dual, { artist, orbit, close: closeScene, person: scenePerson }, { onGround: true, notes: st.notes }) };
+      st.at(fieldBar.value);
+      artist();
+    }, (e: unknown) => { console.error(e); });
+  };
+  /** A scene: onto its ground, the clock at its minute, the eye where the artist stood; without a ground, its painting over the globe. */
+  const openScene = (id: string): void => {
+    void loadScenes(tex, ix.pkg.eraId).then((file) => {
+      const rec = file?.scenes.find((x) => x.id === id);
+      if (!rec) return;
+      closeScene();
+      try { history.replaceState(null, '', `#scene-${id}`); } catch { /* a frame that refuses keeps its link */ }
+      if (rec.ground && grounds.some((x) => x.battleId === rec.ground) && ix.fields.has(rec.ground)) {
+        sceneWant = rec;
+        if (ground && stage.battle?.id === rec.ground) startScene();
+        else enterField(rec.ground, undefined, { ground: true });
+        return;
+      }
+      if (stage.battle) leaveField();
+      /* the film's day goes to the scene's day where the film reaches it; the free camera flies to its place, high enough to read
+         the country round it */
+      const d = isoToJdn(rec.date) + 0.5;
+      if (d >= ix.dayOfT(0) && d <= ix.dayOfT(1) && Math.floor(d) !== Math.floor(clock.frame.day)) { stage.release(); clock.flyTo(ix.tOfDay(d)); }
+      stage.flyFree(rec.place.lat, rec.place.lng, 900, 35);
+      void import('./ui/scene').then(({ ScenePanel: Panel }) => {
+        sceneNow = { rec, stage: null, panel: new Panel(shell.element, rec, tex, ix.dual, { artist: () => undefined, orbit: () => undefined, close: closeScene, person: scenePerson }, { onGround: false, notes: [] }) };
+        sceneNow.panel.showPainting(); dirty = true;
+      });
+    });
   };
   const closeGround = (): void => {
     groundAsk++; shell.wait(null);
+    closeScene();
     if (!ground) return;
     for (const id of ['view', 'pick', 'ground-lesson']) dock.remove(id);
     fieldBar.setLive(null);
@@ -224,7 +282,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     dirty = true;
   };
   const fieldBar = new FieldBar(shell.element, ix.dual, key, {
-    minutes: (m) => { stage.battleMinutes = m; ground?.setMinutes(m); tactics?.update(m); groundLink(); syncDay(m); findsMoment(); dirty = true; },
+    minutes: (m) => { stage.battleMinutes = m; ground?.setMinutes(m); sceneNow?.stage?.at(m); tactics?.update(m); groundLink(); syncDay(m); findsMoment(); dirty = true; },
     details: (id) => withRoom((r) => r.go({ kind: 'battle', id })),
     touched,
     phases: () => dock.open('hours'),
@@ -425,6 +483,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     follow: (id) => { if (stage.battle) leaveField(); if (narrow.matches) dock.close(); stage.follow({ kind: 'person', id }); altimeter.set(stage.currentLevel, stage.following); touched(); },
     person: (id) => withRoom((r) => r.go({ kind: 'person', id })),
     place: (lat, lng) => { if (stage.battle) leaveField(); if (narrow.matches) dock.close(); stage.flyFree(lat, lng, 220, 38); touched(); },
+    scene: (id) => { dock.close(); openScene(id); touched(); },
   })), (e: unknown) => { contentsAsk = null; throw e; }));
   dock.add({ id: 'contents', label: 'Что посмотреть', short: 'Обзор', order: 10, more: () => !!stage.battle, panel: () => contents?.element ?? contentsWait, hint: 'Главы фильма, поля по часам, земля 1:1, уроки — и как управлять камерой',
     open: () => {
@@ -469,7 +528,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /* after the first frame, when the browser rests, the scripts of the navigator and the room come in; they are built on first use */
   const warm = (): void => {
     const idle = window.requestIdleCallback ?? ((f: () => void): number => window.setTimeout(f, 1500));
-    idle(() => { import('./ui/contents').catch(() => {}); import('./ui/room').catch(() => {}); });
+    idle(() => { import('./ui/contents').catch(() => {}); import('./ui/room').catch(() => {}); void loadScenes(tex, ix.pkg.eraId).then(() => { dirty = true; }); });   /* the scenes' marks come after the first frame */
   };
   /** Something asks the room for a page: at once when it is in, when it comes otherwise. */
   function withRoom(fn: (r: Room) => void): void {
@@ -656,6 +715,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     step: (dir) => { stage.release(); clock.step(dir); },
     toggle: () => { stage.release(); clock.toggle(); },
     touched,
+    scene: (id) => openScene(id),
   });
   /* the doors into the film: «Смотреть фильм» from the beginning; in a chapter with a measured battlefield, down onto it and
      into the battle's own film */
@@ -729,6 +789,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     const wantPlan = /^#plan-([a-z][a-z0-9]*)(?:-(\d{4}))?$/.exec(location.hash);
     const g = wantGround ? grounds.find((x) => !wantGround[1] || x.battleId === wantGround[1]) : undefined;
     if (g) enterField(g.battleId, wantGround![2], { ground: true, eyes: wantGround![3] ?? '' });
+    /* `#scene-<id>`: a scene after a painting */
+    const wantScene = /^#scene-([a-z0-9-]+)$/.exec(location.hash);
+    if (wantScene) openScene(wantScene[1]!);
     else if (wantPlan && ix.fields.has(wantPlan[1]!)) enterField(wantPlan[1]!, wantPlan[2]);
     dirty = true;
   }).catch((e: unknown) => {
@@ -741,7 +804,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /* for the measuring tools and for a curious console */
   window.__chrono = { ix, clock, stage, get room() { return room; }, readyRoom, dock, openSpot, closeSpot, seek: (t: number): void => { clock.scrubTo(t); for (let i = 0; i < 200; i++) clock.update(0.05); dirty = true; }, field: enterField, leaveField,
     get links() { return links; }, get pauses() { return pauses; }, get tactics() { return tactics; }, get firstFrame() { return firstFrame; }, readyLinks, readyPauses, need: ix.need,
-    arcs, finds: () => finds, ask, sameTime: openSameTime, ground: () => ground, openGround, closeGround, minutes: (m: number) => fieldBar.setMinutes(m) };
+    arcs, finds: () => finds, ask, sameTime: openSameTime, ground: () => ground, openGround, closeGround, minutes: (m: number) => fieldBar.setMinutes(m), openScene, get scene() { return sceneNow; } };
 }
 
 /* `#bench`: the test bench of the soldiers' engine, in place of the film */

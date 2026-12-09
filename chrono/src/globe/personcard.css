@@ -12,7 +12,11 @@
 .cg-pc-kick{margin:.1rem 0 .3rem;font:500 .6rem/1.2 var(--mono,'JetBrains Mono',monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--gold,#d4af37)}
 .cg-pc-line{margin:0 0 .5rem}
 .cg-pc-wait{margin:0;padding:.9rem .9rem;font:500 max(.64rem,9.5px)/1.4 var(--mono,'JetBrains Mono',monospace);letter-spacing:.18em;text-transform:uppercase;color:#d4af37}
-.cg-pc-src{display:block;opacity:.6;font:400 .66rem/1.35 var(--sans,'Manrope',sans-serif)}
+.cg-pc-src{display:block;margin:.08rem 0 0}
+.cg-pc-src summary{cursor:pointer;list-style:none;font:500 .54rem/1.5 var(--mono,'JetBrains Mono',monospace);letter-spacing:.1em;text-transform:uppercase;opacity:.5}
+.cg-pc-src summary::-webkit-details-marker{display:none}
+.cg-pc-src summary::before{content:'▸ '}.cg-pc-src[open] summary::before{content:'▾ '}
+.cg-pc-src small{display:block;opacity:.62;font:400 .66rem/1.35 var(--sans,'Manrope',sans-serif)}
 .cg-pc-today,.cg-pc-look{margin-bottom:.5rem;padding-bottom:.1rem;border-bottom:1px solid rgba(255,255,255,.1)}
 .cg-pc-look{border-bottom:0;border-top:1px solid rgba(255,255,255,.1);padding-top:.5rem}
 .cg-person-card .cg-ev{font:500 .56rem/1 var(--mono,'JetBrains Mono',monospace);font-style:normal;letter-spacing:.06em;text-transform:uppercase;margin-left:.35rem}
@@ -24,3 +28,29 @@
 .cg-fig-medal.cg-fig-gold svg{border-color:var(--gold,#d4af37)}.cg-fig-medal.cg-fig-vermilion svg{border-color:var(--vermilion,#c83e2b)}
 .cg-fig-medal.cg-fig-seat svg{border-style:dashed;opacity:.86}
 .cg-fig-medal.cg-fig-seat span{opacity:.78}
+/* scenes after paintings (core/scenes.ts): his «главные сцены» on the card, their mark on the globe and on the line of time —
+   here, with the globe, because the scene's own sheet (ui/styles/scene.css) comes only with the scene */
+.cg-fig-scene{font:italic 600 max(.86rem,12px)/1 var(--serif,'Cormorant Garamond',serif);color:var(--parchment,#f2ece1)}
+.cg-fig-scene i{border-radius:1px;transform:rotate(45deg);border-color:var(--gold,#d4af37);background:rgba(212,175,55,.3)}
+.cg-scene-tick{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;padding:0;transform:rotate(45deg);appearance:none;cursor:pointer;
+  background:rgba(7,9,13,.8);border:1px solid var(--gold,#d4af37);z-index:2}
+.cg-scene-tick:hover,.cg-scene-tick:focus-visible{background:var(--gold,#d4af37);outline:none}
+.cg-pc-scenes{margin:.2rem 0 .5rem;padding-top:.5rem;border-top:1px solid rgba(255,255,255,.1)}
+.cg-pc-scene{display:block;width:100%;appearance:none;margin:0 0 .3rem;padding:.4rem .5rem .42rem 1.4rem;position:relative;text-align:left;background:none;color:inherit;
+  border:1px solid rgba(255,255,255,.14);border-radius:2px;cursor:pointer}
+.cg-pc-scene::before{content:'';position:absolute;left:.55rem;top:.72rem;width:.38rem;height:.38rem;transform:rotate(45deg);border:1px solid var(--gold,#d4af37)}
+.cg-pc-scene b{display:block;font:600 .9rem/1.2 var(--serif,'Cormorant Garamond',serif)}
+.cg-pc-scene span{display:block;margin-top:.12rem;font:500 .6rem/1.3 var(--mono,'JetBrains Mono',monospace);letter-spacing:.06em;opacity:.72}
+.cg-pc-scene:hover,.cg-pc-scene:focus-visible{border-color:var(--gold,#d4af37);outline:none}
+.cg-pc-sub{margin:.45rem 0 .2rem;font:500 .56rem/1.2 var(--mono,'JetBrains Mono',monospace);letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.cg-pc-moments{list-style:none;margin:0;padding:0;border-left:1px solid rgba(255,255,255,.14)}
+.cg-pc-moments li{margin:0}
+.cg-pc-moment{display:grid;grid-template-columns:2.6rem 1fr;column-gap:.45rem;width:100%;appearance:none;margin:0;padding:.22rem .3rem .22rem .5rem;text-align:left;background:none;border:0;color:inherit;cursor:pointer}
+.cg-person-card .cg-pc-moment span{grid-row:1/3;font:500 .62rem/1.5 var(--mono,'JetBrains Mono',monospace);opacity:.66}
+.cg-person-card .cg-pc-moment b{display:block;font:500 .8rem/1.25 var(--sans,'Manrope',sans-serif)}
+.cg-person-card .cg-pc-moment small{display:block;font:400 .64rem/1.3 var(--sans,'Manrope',sans-serif);opacity:.6}
+.cg-pc-moment:hover b,.cg-pc-moment:focus-visible b{color:var(--gold,#d4af37)}
+.cg-pc-moment:focus-visible{outline:1px solid var(--gold,#d4af37);outline-offset:-1px}
+.cg-pc-now .cg-pc-moment{box-shadow:inset 2px 0 0 var(--gold,#d4af37)}
+.cg-pc-now .cg-pc-moment span{color:var(--gold,#d4af37);opacity:1}
+.cg-pc-all{appearance:none;margin:.2rem 0 0;padding:.2rem .5rem;background:none;border:0;color:var(--gold,#d4af37);font:500 .6rem/1.2 var(--mono,'JetBrains Mono',monospace);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
