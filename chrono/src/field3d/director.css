@@ -11,7 +11,7 @@
 .cg-fm-dark{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
 
 /* the hour and the shot: the upper corner, under the band */
-.cg-fm-head{position:absolute;left:var(--side);top:calc(max(var(--band),var(--strip-b,0px)) + 1.1rem);margin:0;display:grid;gap:.3rem;max-width:min(34rem,60vw);
+.cg-fm-head{position:absolute;left:var(--side);top:calc(max(var(--band),var(--strip-b,0px)) + 1.1rem);margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.3rem;max-width:min(34rem,60vw);
   text-shadow:0 1px 3px rgba(7,9,13,.85),0 0 22px rgba(7,9,13,.6);opacity:0;transition:opacity .8s ease .3s}
 .cg-fm-on .cg-fm-head{opacity:1}
 .cg-fm-kick{margin:0;display:flex;flex-wrap:wrap;gap:.15rem .9rem;align-items:baseline;font:500 max(.64rem,9.5px)/1.35 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(242,236,225,.86)}

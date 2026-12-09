@@ -25,7 +25,11 @@ describe('the same day elsewhere', () => {
 
   it('says only what the cartridge says: a headline, an event\'s title, a head of state', () => {
     for (const l of lines) {
-      if (l.open.kind === 'doc') expect(ix.nodes.get(l.open.id)?.headline).toBe(l.text);
+      if (l.open.kind === 'doc') {
+        /* a headline that opens with its own place loses that opening beside the place, and nothing else */
+        const h = ix.nodes.get(l.open.id)!.headline;
+        expect(h === l.text || h.toLowerCase().endsWith(l.text.toLowerCase())).toBe(true);
+      }
       else if (l.open.kind === 'event') expect(ix.events.find((e) => e.id === l.open.id)?.title).toBe(l.text);
       else {
         /* a head of state: where his road puts him, or his realm and its capital — his name either way, never a stay unrecorded */
@@ -38,6 +42,15 @@ describe('the same day elsewhere', () => {
 
   it('is a function of the moment', () => {
     expect(sameTimeOf(ix, day, borodino.centre, chapterOf(borodino.date.start))).toEqual(lines);
+  });
+
+  it('fills a day without its own documents from the chapter\'s grid of these days, each line with its date', () => {
+    const krasnoe = ix.battles.get('krasnoe')!, ch = ix.chapters.findIndex((c) => c.id === krasnoe.chapterId);
+    const d = isoToJdn(krasnoe.date.start), got = sameTimeOf(ix, d, krasnoe.centre, ch);
+    for (const l of got.filter((x) => x.open.kind === 'doc')) {
+      const n = ix.nodes.get(l.open.id)!, a = isoToJdn(n.date.start), z = n.date.end ? isoToJdn(n.date.end) : a;
+      if (d < a || d > z) expect(l.when).toBeTruthy();
+    }
   });
 
   it('asks for at most as many lines as it is given room for', () => {

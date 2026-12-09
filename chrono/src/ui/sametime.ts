@@ -53,9 +53,11 @@ export class SameTimeRibbon {
       b.type = 'button';
       if (l.person?.figure) { const m = el('span', 'cg-st-medal'); m.innerHTML = cameo(l.person, `st-${l.person.id}`); b.append(m); }
       const words = el('span', 'cg-st-words');
-      words.append(el('b', '', l.place), el('span', '', l.text));
+      words.append(el('b', '', l.place));
+      if (l.when) words.append(el('i', 'cg-st-when', l.when));
+      words.append(el('span', '', l.text));
       b.append(words);
-      b.title = `${l.place}: ${l.text}`;
+      b.title = `${l.place}${l.when ? `, ${l.when}` : ''}: ${l.text}`;
       b.addEventListener('click', (ev) => { ev.stopPropagation(); this.act.go(l); });
       li.append(b); this.list.append(li);
     }

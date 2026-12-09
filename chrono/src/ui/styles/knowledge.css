@@ -78,7 +78,8 @@
 .cg-in-field .cg-st-globe,.cg-free .cg-st-globe,.cg-lesson .cg-st-globe,.cg-open-sheet .cg-st-globe{display:none}
 
 /* in a film: the titles' corner, under the day; it comes up after the scene's line */
-.cg-st-film{margin-top:.75rem;max-width:min(30rem,100%);opacity:0;transition:opacity .6s ease}
+.cg-st-film{margin-top:.75rem;min-width:0;max-width:min(30rem,100%);opacity:0;transition:opacity .6s ease}
+.cg-st-list li{min-width:0;max-width:100%}
 .cg-st-film.cg-st-on{opacity:1;transition:opacity .9s ease 1.5s}
 .cg-st-film .cg-st-line{font-size:max(.78rem,11.5px)}
 
@@ -88,3 +89,4 @@
   .cg-st-list li:nth-child(n+3){display:none}
   .cg-st-film{margin-top:.55rem}
 }
+.cg-st-when{font:500 max(.6rem,9px)/1 var(--mono);font-style:normal;letter-spacing:.06em;color:var(--gold);margin-right:.5em;opacity:.9}

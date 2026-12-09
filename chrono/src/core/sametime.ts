@@ -2,13 +2,14 @@
 
    The film shows one place at a time; the strongest answer to «and meanwhile?» is a line or two from somewhere else on the very same
    day. The lines are read from what the cartridge already holds, in this order: the synchrony grid's documents of the day from the
-   other regions of the chapter (their headlines; once the grid's shelf is read), the chronicle's events of the day elsewhere, and
+   other regions of the chapter (their headlines; once the grid's shelf is read), the chronicle's events of the day elsewhere, the
+   chapter's grid of these days (three weeks either side, nearest first, each line with its own date), and
    the heads of state — where their road puts them that day, else their realm and its capital, never a stay no record gives (with
    the medallion where the cartridge draws one). A place within 60 km of the scene's own is not «elsewhere» (Moscow is, for the
    field of Borodino); one place gives one line. Nothing is invented: a line is a headline, a title or a name as the cartridge
    words it. Whatever a new cartridge or a fuller world brings (Cadiz, Washington, London, Vienna, Stockholm,
    Constantinople) comes into the lines by the same rule. A function of the day, the place and the chapter. */
-import { isoToJdn } from './calendar';
+import { formatDual, formatMonths, isoToJdn, jdnToIso } from './calendar';
 import type { EraIndex } from './era';
 import type { LatLng } from './math';
 import type { PersonEntry } from './shelves';
@@ -23,6 +24,8 @@ export interface SameLine {
   text: string;
   /** where the globe looks when the line is touched */
   at: LatLng | null;
+  /** the line's own day, when it is not the scene's («6 (18) июня»): the grid's documents of these days */
+  when?: string;
   /** the room's page of the line */
   open: { kind: 'doc' | 'event' | 'person'; id: string };
   /** a head of state: his medallion */
@@ -31,6 +34,8 @@ export interface SameLine {
 
 /** Further than this from the scene's place a line is «elsewhere» (km). */
 export const ELSEWHERE_KM = 60;
+/** A document of the chapter's grid at most this many days from the scene's day still stands for «these days», with its date. */
+export const NEAR_DAYS = 21;
 
 const R = 6371;
 function km(a: LatLng, b: LatLng): number {
@@ -44,32 +49,50 @@ function covers(d: HistoricalDate, day: number): boolean {
   const a = isoToJdn(d.start), z = d.end ? isoToJdn(d.end) : a;
   return day >= a && day <= z;
 }
+/** How many days a record stands from the day: 0 when it covers it; a month counts from its whole span; a year is too far. */
+function apart(d: HistoricalDate, day: number): number {
+  if (d.precision === 'year' || d.precision === 'season') return Infinity;
+  const a = isoToJdn(d.start), z = d.end ? isoToJdn(d.end) : d.precision === 'month' ? a + 30 : a;
+  return day < a ? a - day : day > z ? day - z : 0;
+}
+/** A record's day as the ribbon says it beside its words: the day in both styles without the year (the scene's own year), a month by name. */
+function dayLabel(d: HistoricalDate, dual: boolean, year: string): string {
+  const t = d.precision === 'month' ? formatMonths(d.start, d.end, ' г.', dual) : formatDual(d.start, d.end, ' г.', dual);
+  return t.replace(new RegExp(`\\s*${year}\\s*г\\.$`), '');
+}
 /** A place's name as a line can carry it: before its first comma or bracket. */
 const short = (name: string): string => name.split(/[,(]/)[0]!.trim();
+/** A headline that opens with its own place («Лондон: принц-регент…», «Париж, 23 октября: …») loses that opening beside the place. */
+function unplaced(headline: string, place: string): string {
+  if (!place || !headline.startsWith(place)) return headline;
+  const m = /^[^:«]{0,40}:\s*/.exec(headline);
+  const rest = m ? headline.slice(m[0].length) : '';
+  return rest ? rest[0]!.toUpperCase() + rest.slice(1) : headline;
+}
 
 export function sameTimeOf(ix: EraIndex, day: number, here: LatLng | null, chapterIndex: number, max = 3): SameLine[] {
-  const d = Math.floor(day), out: SameLine[] = [], places = new Set<string>();
+  const d = Math.floor(day), out: SameLine[] = [], places = new Set<string>(), year = jdnToIso(d).slice(0, 4);
   const elsewhere = (p: LatLng | null | undefined): boolean => !!p && (!here || km(p, here) > ELSEWHERE_KM);
   const push = (l: SameLine): void => {
     if (out.length >= max || places.has(l.place) || !elsewhere(l.at)) return;
     places.add(l.place); out.push(l);
   };
-  /* the grid's documents of the day from the other regions: their headlines (the grid's shelf holds them) */
-  if (ix.has('synchrony')) {
-    for (const e of ix.gridOf(chapterIndex)) {
-      if (!covers(e.date, d)) continue;
-      const n = ix.nodes.get(e.id);
-      if (!n) continue;
-      const region = ix.regions.find((r) => r.id === n.regionId);
-      const at = n.place?.coord ?? ix.regionPlace(n.regionId, chapterIndex)?.coord ?? null;
-      push({ key: `n:${n.id}`, place: short(n.place?.name ?? region?.name ?? ''), text: n.headline, at, open: { kind: 'doc', id: n.id } });
-    }
-  }
-  /* the chronicle's events of the day elsewhere */
+  /* the grid's documents (their headlines: the grid's shelf holds them) and the chronicle's events of the very day, elsewhere */
+  const grid = ix.has('synchrony') ? ix.gridOf(chapterIndex).map((e) => ix.nodes.get(e.id)).filter((n) => !!n) : [];
+  const node = (n: (typeof grid)[number], when?: string): SameLine => {
+    const region = ix.regions.find((r) => r.id === n.regionId);
+    const at = n.place?.coord ?? ix.regionPlace(n.regionId, chapterIndex)?.coord ?? null;
+    const place = short(n.place?.name ?? region?.name ?? '');
+    return { key: `n:${n.id}`, place, text: unplaced(n.headline, place), at, open: { kind: 'doc', id: n.id }, ...(when ? { when } : {}) };
+  };
+  for (const n of grid) if (covers(n.date, d)) push(node(n));
   for (const e of ix.events) {
     if (!e.place || !covers(e.date, d)) continue;
     push({ key: `e:${e.id}`, place: short(e.place.name), text: e.title, at: e.place.coord, open: { kind: 'event', id: e.id } });
   }
+  /* then the chapter's grid of these days, nearest first, each with its own date: what the other places wrote and said then */
+  const near = grid.map((n, i) => ({ n, i, k: apart(n.date, d) })).filter((x) => x.k > 0 && x.k <= NEAR_DAYS).sort((a, b) => a.k - b.k || a.i - b.i);
+  for (const { n } of near) push(node(n, dayLabel(n.date, ix.dual, year)));
   /* the heads of state: where his road puts him that day; where no record does, his realm and its capital — never a stay the
      records do not give (a different head leads each day) */
   const heads = [...ix.roster.values()].filter((p) => p.realm);
