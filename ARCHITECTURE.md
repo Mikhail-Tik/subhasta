@@ -1509,3 +1509,20 @@ its first screen that the page is a film.
   minute a house catches: `burnAt` over the plan's blaze seats. blaze.ts fades its glow and flames near the eye.
 - `City.streetEye(id)` — the point on a street's line with houses nearest on both hands and the longest free way ahead.
 
+## 50. v60: the world on demand — a light first screen, the rest beside the page (8 December 2026)
+
+- **The page is the engine.** `docs/chrono/index.html` (2 KB) names one script and one stylesheet in `assets/`; Rolldown's
+  `codeSplitting` puts every module the first screen runs into that script, and `import()` brings the rest with its own styles
+  (`cssCodeSplit`): `field3d/view` (the ground's engine), `ui/tactics`, `ui/links`, `ui/pause`, `ui/finds` (after the first frame),
+  `field3d/bench`. `readGrounds` lives in `field3d/manifest.ts` so the first screen does not import the ground's engine.
+- **The cartridge in a core and shelves.** `core/shelves.ts` (`cutCartridge`, `inventoryOf`, `putShelf`) is the one definition of
+  the cut; `vite.config.ts` runs it through Vite's module runner at build and writes `era/<id>/core|<shelf>.<hash>.json`; the page
+  learns the files from `virtual:chrono-eras`. `core/load.ts` `openEra(core, read)` gives an index whose maps are filled in place
+  when `need(…)` brings a shelf; the inventory (`roster`, `events`, `fields`, `gridOf`) is whole from the core. A view that reads
+  records asks for its shelves first and shows one line meanwhile (`shell.wait`, `.cg-r-wait`, `.cg-c-wait`, `.cg-pc-wait`).
+- **The world's own layers** are files too: `world/rivers.<hash>.json` (`globe/riverpack.ts`).
+- **Grids of a ground** are PNG grid files: rows = byte planes of the layers, header in iTXt; heights as zig-zagged planar
+  differences. `field3d/gridfile.ts` inflates with `DecompressionStream`; integers only, so the land and every frame are unchanged.
+- **The budgets** (`tools/measure.mjs`): the first screen (page + whatever is asked for before `__chrono.firstFrame`, pictures of
+  the relief apart) ≤ 1500 KB, each part ≤ 1000 KB, the preview ≤ 200 files; the Moscow ground view is printed for the record.
+
