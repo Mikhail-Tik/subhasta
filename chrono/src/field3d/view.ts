@@ -457,7 +457,7 @@ export class FieldView {
         /* the streets' life: a file beside the page, read when the town is up (none — the streets stay as they are) */
         void fetch(this.o.textures + f.ground.replace(/-ground\.(json|png)$/, '-life.json')).then((r) => (r.ok ? r.json() : null)).then((raw: unknown) => {
           if (!raw || this.dead || !this.plan?.city) return;
-          const life = new Life(g, this.plan.city, raw as LifeFile, lightShared, this.o.battle.date.start, city.chimneys, (x, z) => city.solidAt(x, z));
+          const life = new Life(g, this.plan.city, raw as LifeFile, lightShared, this.o.battle.date.start, city.chimneys, (x, z) => city.solidAt(x, z), city.manors);
           this.life = life; this.scene.add(life.group); this.owned.push(life);
         }).catch(() => undefined);
         g.plainWater();
@@ -677,6 +677,7 @@ export class FieldView {
       const film = this.film, wind = (this.plan?.blazes.find((q) => q.drift[0] || q.drift[1])?.drift ?? [0, 0]) as [number, number];
       this.life.update(this.sec / 60, anim, film ? (t: number) => film.cut.minuteAt(t) : (t: number) => t / 60, this.camera.position, this.lightNow?.night ?? 0,
         h / (2 * Math.tan((this.camera.fov * D2R) / 2)), wind);
+      if (this.city) this.city.material.uniforms.uWinLit!.value = this.life.windows(this.sec / 60, this.lightNow?.night ?? 0);
     }
     this.units = unitsAt(this.o.battle, this.sec / 60).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
     crowd.update(this.camera, this.sec);

@@ -35,6 +35,7 @@ COLOURS = {
     'monk': [['#151515', '#151515', '#101010']],
     'izvozchik': [['#2f3a4a', '#2a2a2a', '#1e1e1e']],
     'french-soldier': [['#27408b', '#e8e4dc', '#1d1d1d'], ['#2b3f80', '#d8d4cc', '#202020']],
+    'dog': [['#3a2e24', '#3a2e24', '#2a2018'], ['#6a5440', '#6a5440', '#4a3a2c'], ['#8a7a68', '#8a7a68', '#5a4a3a']],
 }
 CARRIES = {
     'telega': ['мешки', 'сено', 'бочонки', 'дрова'], 'cart-carrier': ['тюки товара', 'мешки с мукой'],
@@ -48,6 +49,7 @@ for t in reg['types']:
         'colour': t.get('colour', 'цвет — реконструкция'), 'when': t.get('when', []), 'note': t.get('note', ''),
         'colours': COLOURS.get(t['type'], []), 'carries': CARRIES.get(t['type'], []),
     }
+    if t.get('quote'): types[t['type']]['quote'] = f"{t['quote']['ru']} ({t['quote']['translation']}; в оригинале: «{t['quote']['original']}»)"
 types['carriage'] = {'name': 'Карета', 'source': cite('bakhrushin-1913, с. 13'), 'flag': 'V', 'evidence': 'documented',
                      'dress': '', 'does': '«ежедневно тысячи карет выезжают во все заставы» — в Рязань, Нижний, Ярославль', 'sound': '', 'taste': '',
                      'colour': 'облик и цвет — реконструкция', 'when': ['exodus'], 'note': '', 'colours': [['#2a2622', '#1d1b19', '#6b4a2e']], 'carries': CARRIES['carriage']}

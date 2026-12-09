@@ -1130,7 +1130,7 @@ function cityMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMater
           col += vec3(1.0, 0.36, 0.08) * burning * fl * (vWood > 0.5 ? 0.9 : 0.35) * (1.0 - 0.6 * vUp);
         }
         /* a candle in a window at night, where the street's record leaves people in the houses (field3d/life.ts, windows) */
-        if (uWinLit > 0.001 && vK > 3.5 && vK < 4.5 && abs(n.y) < 0.3 && dot(vC, vec3(1.0)) < 0.5 && vB < 0.05) {
+        if (uWinLit > 0.001 && vK > 3.5 && vK < 4.5 && abs(n.y) < 0.3 && vC.b > vC.r + 0.025 && dot(vC, vec3(1.0)) < 0.45 && vB < 0.05) {
           vec2 t2 = normalize(vec2(-n.z, n.x) + 1e-5); float up2 = vW.y - groundUnder(vW.xz);
           float h = fract(sin(dot(floor(vec2(dot(vW.xz, t2) / 1.7, up2 / 3.7)) + floor(vW.xz / 30.0) * 0.37, vec2(127.1, 311.7))) * 43758.5453);
           if (h < uWinLit) col += vec3(1.0, 0.64, 0.28) * (0.4 + 0.06 * sin(uMinute * 3.0 + h * 50.0));

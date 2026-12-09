@@ -26,7 +26,7 @@ import type { CityLayer } from './plan1812';
 export interface LifeType {
   name: string; source: string; flag: string; evidence: 'documented' | 'mentioned' | 'reconstruction';
   dress: string; does: string; sound: string; taste: string; colour: string; when: string[]; note: string;
-  colours: string[][]; carries: string[];
+  colours: string[][]; carries: string[]; quote?: string;
 }
 export interface LifeFile {
   phases: { from: string; to: string; phase: string; says: string; street: string; source: string; evidence: string }[];
@@ -38,8 +38,8 @@ export interface LifeFile {
 export interface LifeCard { kick: string; title: string; line: string; lines: { head: string; text: string }[]; evidence: 'documented' | 'mentioned' | 'reconstruction'; evidenceText: string }
 
 /* ───────── models ───────── */
-type Model = 'man' | 'woman' | 'soldier' | 'monk' | 'horse' | 'telega' | 'kibitka' | 'droshky' | 'carriage';
-const MODELS: Model[] = ['man', 'woman', 'soldier', 'monk', 'horse', 'telega', 'kibitka', 'droshky', 'carriage'];
+type Model = 'man' | 'woman' | 'soldier' | 'monk' | 'horse' | 'dog' | 'telega' | 'kibitka' | 'droshky' | 'carriage';
+const MODELS: Model[] = ['man', 'woman', 'soldier', 'monk', 'horse', 'dog', 'telega', 'kibitka', 'droshky', 'carriage'];
 const CIVIL = { ...PLAIN, tails: true };
 
 function figure(kind: 'man' | 'woman' | 'soldier' | 'monk'): THREE.InstancedBufferGeometry {
@@ -47,7 +47,7 @@ function figure(kind: 'man' | 'woman' | 'soldier' | 'monk'): THREE.InstancedBuff
   manLegs(b, 'near');
   manTrunk(b, 'near', soldier ? PLAIN : CIVIL, { pack: soldier });
   manArms(b, 'near');
-  manHead(b, 'near');
+  manHead(b, 'hero');
   if (kind === 'woman') {
     /* a skirt from the waist to the ankles over the legs, a kerchief over the head (the married woman's hair hidden: Atkinson,
        «Female Peasant») */
@@ -68,6 +68,18 @@ function figure(kind: 'man' | 'woman' | 'soldier' | 'monk'): THREE.InstancedBuff
   return b.geometry();
 }
 function horse(): THREE.InstancedBufferGeometry { const b = new Builder(); horseBody(b, 'near'); return b.geometry(); }
+/** a yard dog sitting by the gate (Labaume, p. 210: chained at the gates, «selon l'usage de Moscou»); its look is ours */
+function dog(): THREE.InstancedBufferGeometry {
+  const b = new Builder(), R = B.root;
+  b.ell([0, 0.4, 0.1], [0.15, 0.24, 0.2], R, P.hide, 9, 6).ell([0, 0.66, -0.08], [0.1, 0.11, 0.11], R, P.hide, 8, 5);
+  b.ell([0, 0.63, -0.2], [0.045, 0.045, 0.08], R, P.hide, 6, 4).ell([0, 0.64, -0.27], [0.022, 0.02, 0.02], R, P.boots, 5, 3);
+  for (const s of [-1, 1]) {
+    b.box(0.035, 0.08, 0.025, [s * 0.06, 0.77, -0.06], R, P.hide, [1, 0.3], 0, 0, s * 0.3);
+    b.box(0.05, 0.34, 0.05, [s * 0.07, 0.17, -0.06], R, P.hide).ell([s * 0.11, 0.12, 0.16], [0.07, 0.11, 0.14], R, P.hide, 6, 4);
+  }
+  b.box(0.03, 0.03, 0.26, [0.05, 0.06, 0.34], R, P.hide, [1, 1], -0.2, 0.3);
+  return b.geometry();
+}
 /** a four-wheeled cart, its front to −z: bed, wheels with whole fellies, shafts; the load on it */
 function vehicle(kind: 'telega' | 'kibitka' | 'droshky' | 'carriage'): THREE.InstancedBufferGeometry {
   const b = new Builder(), W = B.carriage, WH = B.wheel;
@@ -252,12 +264,13 @@ export class Life {
   phaseNow = '';
 
   constructor(private readonly g: Ground, city: CityLayer, private readonly data: LifeFile, shared: Record<string, THREE.IUniform>, dateStart: string,
-    chimneys: { x: number; z: number; y: number; burn: number }[], private readonly solid: (x: number, z: number) => boolean = () => false) {
+    chimneys: { x: number; z: number; y: number; burn: number }[], private readonly solid: (x: number, z: number) => boolean = () => false,
+    private readonly manors: readonly { x: number; z: number; ux: number; uz: number; nx: number; nz: number }[] = []) {
     this.day0 = Date.parse(`${dateStart}T00:00:00Z`) / 60000;
     this.chimneys = chimneys;
     for (const m of MODELS) {
-      const geo = m === 'man' || m === 'woman' || m === 'soldier' || m === 'monk' ? figure(m) : m === 'horse' ? horse() : vehicle(m);
-      const cap = m === 'man' ? 520 : m === 'woman' ? 320 : m === 'soldier' ? 520 : m === 'monk' ? 40 : m === 'horse' ? 160 : 80;
+      const geo = m === 'man' || m === 'woman' || m === 'soldier' || m === 'monk' ? figure(m) : m === 'horse' ? horse() : m === 'dog' ? dog() : vehicle(m);
+      const cap = m === 'man' ? 520 : m === 'woman' ? 320 : m === 'soldier' ? 520 : m === 'monk' ? 40 : m === 'horse' ? 200 : m === 'dog' ? 60 : 110;
       const mk = (n: number): THREE.InstancedBufferAttribute => { const a = new THREE.InstancedBufferAttribute(new Float32Array(cap * n), n); a.setUsage(THREE.DynamicDrawUsage); return a; };
       const at = mk(4), doo = mk(4), c0 = mk(3), c1 = mk(3), c2 = mk(3);
       geo.setAttribute('aAt', at); geo.setAttribute('aDo', doo); geo.setAttribute('aC0', c0); geo.setAttribute('aC1', c1); geo.setAttribute('aC2', c2);
@@ -392,6 +405,16 @@ export class Life {
     this.group.add(this.smoke);
   }
 
+  /** The share of windows lit at a minute (the town's shader draws a candle in that share): the evening of the inhabited town,
+   *  fewer in the exodus, almost none once the inhabitants have gone (Bakhrushin, pp. 23, 27: those left hid) — reconstruction
+   *  of the share by the record's phases; none by day. */
+  windows(m: number, night: number): number {
+    const ph = this.phaseAt(m)?.phase ?? 'occupation', hr = (((m % 1440) + 1440) % 1440) / 60;
+    const k = ph === 'city' ? 0.3 : ph === 'exodus' ? 0.18 : ph === 'last-exodus' ? 0.05 : 0.015;
+    const late = hr >= 23 || hr < 5 ? 0.3 : 1;
+    return k * late * Math.min(1, Math.max(0, (night - 0.3) / 0.4));
+  }
+
   /** The phase of the street at a minute of the town's clock. */
   phaseAt(m: number): LifeFile['phases'][number] | null {
     const t = this.day0 + m;
@@ -465,6 +488,11 @@ export class Life {
               const model: Model = j === 0 ? dq.carts[Math.floor(seed * dq.carts.length)]! : 'telega';
               const type = model === 'droshky' ? 'izvozchik' : model === 'carriage' ? 'carriage' : model === 'kibitka' ? 'kibitka' : q === 'city' && seed > 0.6 ? 'cart-carrier' : 'telega';
               this.cart(out, model, type, w.x, w.z, w.yaw, anim * sv + j * 3.1, q, h1(seed, j), false, true, along(L, sj + 2.9));
+              /* the last morning: «дорога была заставлена в несколько рядов обозами» (Bakhrushin, p. 23) — a second row abreast */
+              if (q === 'last-exodus' && sj > 6 && h1(seed, j, 77) < 0.7) {
+                const v2 = along(L, sj - 4), hv = along(L, sj - 4 + 2.9), lx = v2.fz * 2.7, lz = -v2.fx * 2.7;
+                if (!this.solid(v2.x + lx, v2.z + lz)) this.cart(out, 'telega', 'telega', v2.x + lx, v2.z + lz, v2.yaw, anim * sv + j * 2.3 + 1, q, h1(seed, j, 79), false, true, { x: hv.x + lx, z: hv.z + lz, yaw: hv.yaw });
+              }
             }
           } else if (cls === 'soldier') {
             /* the entry: a column, three files, 8–24 ranks, in step; otherwise one to three soldiers together */
@@ -512,6 +540,14 @@ export class Life {
       if (Math.hypot(a.x - eye.x, a.z - eye.z) > REACH) continue;
       const t = this.data.types.budochnik;
       out.push({ model: 'man', type: 'budochnik', x: a.x, z: a.z, yaw: h1(L.id, 31) * 6.28, ph: 0, walk: 0, sit: 0, col: (t?.colours[0] ?? ['#3e4a3a', '#2e2e2e', '#2a2a2a']).map(hex), carry: '', r: 0.5 });
+    }
+    for (let i = 0; i < this.manors.length; i++) {
+      const M = this.manors[i]!;
+      if (h1(i, 91) > 0.5 || Math.hypot(M.x - eye.x, M.z - eye.z) > REACH) continue;
+      const x = M.x - M.nx * 13.5 + M.ux * 2.3, z = M.z - M.nz * 13.5 + M.uz * 2.3;
+      if (this.solid(x, z)) continue;
+      const t = this.data.types.dog, col = (t?.colours[Math.floor(h1(i, 93) * (t?.colours.length ?? 1))] ?? ['#3a2e24', '#3a2e24', '#2a2018']).map(hex);
+      out.push({ model: 'dog', type: 'dog', x, z, yaw: Math.atan2(-M.nx, M.nz), ph: 0, walk: 0, sit: 0, col, carry: '', r: 0.45 });
     }
     this.agents = out;
     this.fill(eye);
@@ -587,11 +623,12 @@ export class Life {
     if (t.sound) lines.push({ head: 'Звук', text: `${t.sound} — по листу` });
     if (t.taste) lines.push({ head: 'Вкус', text: `${t.taste}` });
     lines.push({ head: 'Запах', text: 'дым печей, дёготь колёс, конский пот — реконструкция: источник запахов не называет' });
+    if (t.quote) lines.push({ head: 'Свидетельство', text: t.quote });
     lines.push({ head: 'Источник', text: t.source });
     const ph = this.data.phases.find((p) => p.phase === this.phaseNow);
     if (ph) lines.push({ head: 'Улица в этот день', text: `${ph.says} (${ph.source})` });
     const line = t.does ? `${t.name}: ${t.does.split(';')[0]}.` : `${t.name}.`;
-    return { kick: 'На улице 1812 г.', title: t.name, line, lines, evidence: t.evidence, evidenceText: 'тип — по листу или странице; место и путь — реконструкция' };
+    return { kick: 'На улице 1812 г.', title: t.name, line, lines, evidence: t.evidence, evidenceText: t.evidence === 'mentioned' && t.note ? t.note : 'тип — по листу или странице; место и путь — реконструкция' };
   }
 
   dispose(): void {
