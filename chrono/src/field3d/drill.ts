@@ -10,8 +10,11 @@
      · the width of a file (0.62 m, elbow to elbow: the regulation asks for «le tact des coudes» and gives no figure) is ours, and so are open
        order (pairs 9 m apart, every other pair 6 m back) and the crews' places round a gun. */
 import type { Formation } from './crowd';
-import { hash11 } from './crowd';
 import { LIMBER, TEAM } from './geometry';
+
+const frac = (x: number): number => x - Math.floor(x);
+/** The shaders' hash (COMMON's hash11), on the CPU. */
+export const hash11 = (q: number): number => { let p = frac(q * 0.1031); p *= p + 33.33; p *= p + p; return frac(p); };
 
 /** metres between battalions deployed side by side (eight toises, 1791, p. 330) */
 export const BATTALION_INTERVAL = 8 * 1.949;
@@ -52,6 +55,28 @@ export function slotOf(form: Formation, n: number, seed: number, alive: number, 
   }
   /* the square is not used by the armies on the field */
   return { x: 0, z: 0, turn: 0, rank: 0 };
+}
+
+/** The place of a company's officer or sergeant k of K (six to a company), as oslot() in crowd.ts gives it; null where the
+ *  formation shows none (Règlement 1791, p. 8; the column's file closers p. 168; on the road, ours). */
+export function oslotOf(form: Formation, k: number, K: number, alive: number, g: Lines): { x: number; z: number; turn: number; rank: number } | null {
+  const R = Math.max(g.ranks, 1), sf = g.fileSpacing, sr = g.rankSpacing;
+  const C = Math.max(1, Math.floor(K / 6 + 0.01)), c = Math.min(Math.floor(k / 6), C - 1), role = k - 6 * Math.floor(k / 6);
+  const along = [0, 0.75, 0.25, 0.5, 1, 0.5][role]!, inward = role < 3 ? 0 : role === 3 ? 0.5 : -0.5;
+  if (form === 'line') {
+    const W = Math.ceil(alive / R) * sf, Wc = W / C, xr = W * 0.5 - c * Wc;
+    return role === 0 ? { x: xr - 0.5 * sf, z: -0.62, turn: 0, rank: 0 } : { x: xr - along * Wc - inward * sf, z: (R - 1) * sr + 1.3, turn: 0, rank: R };
+  }
+  if (form === 'column') {
+    const cf = Math.max(g.columnFiles, 1), W = cf * sf, rows = Math.ceil(alive / cf), divs = Math.max(1, Math.ceil(rows / R));
+    const dv = Math.min(Math.floor(c / 2), divs - 1), halfc = c % 2, z0 = dv * (R * sr + DIVISION_GAP), xr = W * 0.5 - halfc * W * 0.5;
+    return role === 0 ? { x: xr + (halfc === 0 ? 0.75 : -0.5 * sf), z: halfc === 0 ? z0 : z0 - 0.62, turn: 0, rank: 0 } : { x: xr - along * W * 0.5 - inward * sf, z: z0 + (R - 1) * sr + 0.65, turn: 0, rank: R };
+  }
+  if (form === 'march') {
+    const rows = Math.ceil(alive / 8), dz = Math.max(sr * 2, 1.3), len = (rows * dz) / C;
+    return { x: (role === 0 || role === 3 ? 1 : -1) * (3.5 * Math.max(sf, 0.7) + 1.1), z: c * len + (role === 0 ? 0.4 : (role / 6) * len), turn: 0, rank: 0 };
+  }
+  return null;
 }
 
 /** The depth of a formation behind its front, m (for the far block and for placing a second line). */

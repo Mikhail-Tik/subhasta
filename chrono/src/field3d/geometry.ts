@@ -523,8 +523,8 @@ export function horseBody(b: Builder, detail: Detail, opts: { tack?: 'cavalry' |
   const sg = hero ? 16 : near ? 11 : 6;
   /* the barrel: chest, belly, flank, quarters (sections along z: half-width, half-height, height of the centre) */
   b.loft(near
-    ? [[-0.9, 0.07, 0.08, 1.24], [-0.84, 0.2, 0.22, 1.2], [-0.66, 0.235, 0.285, 1.2], [-0.3, 0.245, 0.3, 1.23], [0.05, 0.255, 0.3, 1.23],
-      [0.4, 0.25, 0.29, 1.25], [0.62, 0.235, 0.275, 1.27], [0.78, 0.18, 0.22, 1.27], [0.88, 0.07, 0.09, 1.24]]
+    ? [[-0.9, 0.08, 0.09, 1.24], [-0.84, 0.215, 0.235, 1.2], [-0.66, 0.25, 0.3, 1.2], [-0.3, 0.265, 0.32, 1.22], [0.05, 0.272, 0.322, 1.22],
+      [0.4, 0.265, 0.31, 1.245], [0.62, 0.25, 0.29, 1.265], [0.78, 0.195, 0.23, 1.27], [0.88, 0.08, 0.1, 1.24]]
     : [[-0.86, 0.1, 0.12, 1.22], [-0.62, 0.22, 0.28, 1.2], [0.05, 0.25, 0.3, 1.23], [0.62, 0.23, 0.27, 1.27], [0.86, 0.1, 0.12, 1.24]], B.body, P.hide, sg);
   /* the neck: from the withers and the breast up to the poll, the crest convex, the throat rising to the jaw */
   b.loft(near
@@ -561,9 +561,9 @@ export function horseBody(b: Builder, detail: Detail, opts: { tack?: 'cavalry' |
   const legs = [[-1, 'fore', B.legFL, B.legFLlow, B.hoofFL], [1, 'fore', B.legFR, B.legFRlow, B.hoofFR], [-1, 'hind', B.legHL, B.legHLlow, B.hoofHL], [1, 'hind', B.legHR, B.legHRlow, B.hoofHR]] as const;
   for (const [s, kind, up, low, hoof] of legs) {
     const L = kind === 'fore' ? H.fore : H.hind, x = L.x * s, back = kind === 'hind' ? H.hind.hockBack : 0, ls = hero ? 10 : near ? 7 : 4;
-    if (kind === 'fore') b.cap([x, L.top + 0.16, L.z - 0.05], [x, L.knee, L.z], 0.11, 0.05, up, P.hide, ls, cp, [1, 0.82]);
-    else b.cap([x, L.top + 0.12, L.z - 0.1], [x, L.knee, L.z + back], 0.12, 0.05, up, P.hide, ls, cp, [1, 0.75]);
-    b.cap([x, L.knee, L.z + back], [x, L.fetlock + 0.02, L.z + back * 0.3], 0.042, 0.034, low, P.hide, ls, cp);
+    if (kind === 'fore') b.cap([x, L.top + 0.18, L.z - 0.05], [x, L.knee, L.z], 0.125, 0.052, up, P.hide, ls, cp, [1, 0.85]);
+    else b.cap([x, L.top + 0.14, L.z - 0.1], [x, L.knee, L.z + back], 0.14, 0.054, up, P.hide, ls, cp, [1, 0.78]);
+    b.cap([x, L.knee, L.z + back], [x, L.fetlock + 0.02, L.z + back * 0.3], 0.046, 0.036, low, P.hide, ls, cp, [1, 1.12]);
     if (near) {
       b.ell([x, L.knee, L.z + back * (kind === 'hind' ? 1.25 : 1) + 0.008], [0.048, 0.06, 0.055], low, P.hide, ls, 4);              // the knee or the hock
       b.ell([x, L.fetlock, L.z + back * 0.3 + 0.006], [0.042, 0.048, 0.05], low, P.hide, ls, 4);                                 // the fetlock
@@ -612,7 +612,7 @@ export function rider(b: Builder, detail: Detail, hat: Headgear, cut: Cut = PLAI
   const near = detail !== 'far', hero = detail === 'hero', cp = near ? 1 : 0, sg = hero ? 9 : near ? 6 : 4, legs = opts.seat ?? B.body;
   for (const s of [-1, 1]) {
     b.cap([s * 0.15, 1.72, 0.08], [s * 0.27, 1.52, -0.28], 0.075, 0.06, legs, P.trousers, sg, cp);
-    b.cap([s * 0.27, 1.52, -0.28], [s * 0.28, 1.08, -0.18], 0.058, 0.05, legs, P.boots, sg, cp);
+    b.cap([s * 0.262, 1.548, -0.25], [s * 0.28, 1.08, -0.18], 0.068, 0.05, legs, P.boots, sg, cp);   // the boot, over the knee
     if (near) b.ell([s * 0.28, 1.05, -0.24], [0.045, 0.04, 0.12], legs, P.boots, 5, 3);
   }
   if (near) {
