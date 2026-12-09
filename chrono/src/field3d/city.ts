@@ -87,6 +87,8 @@ export class City {
   readonly stats = { houses: 0, stone: 0, manors: 0, wooden: 0, rows: 0, lanterns: 0, tris: 0 };
   /** where the manors stand (the court's middle and the way into it): for a look at one up close */
   readonly manors: { x: number; z: number; ux: number; uz: number; nx: number; nz: number }[] = [];
+  /** the stone houses' chimneys: where the street's smoke rises (field3d/life.ts), and the minute the house burns */
+  readonly chimneys: { x: number; z: number; y: number; burn: number }[] = [];
   private readonly solids: Solid[] = [];
   private readonly grid = new Map<number, number[]>();
   private readonly cards: CityCard[] = [];
@@ -140,7 +142,8 @@ export class City {
     }
     return best;
   }
-  private solidAt(x: number, z: number): boolean {
+  /** a house, a church, a wall or a tower stands at a point */
+  solidAt(x: number, z: number): boolean {
     for (const id of this.near(x, z)) {
       const q = this.solids[id]!;
       if (q.pad < 0) continue;
@@ -414,6 +417,7 @@ export class City {
         const storeys = blk.kg || seed > 0.6 ? 3 : 2;
         const st = Math.min(storeys, w < 16 ? 2 : 3);
         stoneHouse(geo, F, w, D, st, seed, near);
+        { const c = F.P(w * (seed > 0.5 ? 0.3 : 0.7), D * 0.6, 0.9 + st * 3.7 + 1.5 + Math.min(w, D) * 0.3); this.chimneys.push({ x: c.x, z: c.z, y: c.y, burn: geo.ctx[0] }); }
         { const ctx = geo.ctx; this.job(mx, mz, (q) => { q.ctx = ctx; stoneDetail(q, F, w, D, st, seed, near); }); }
         this.addBox(F, w, D, 0.9 + storeys * 3.7 + 3, cards.stone);
         this.stats.stone++;
