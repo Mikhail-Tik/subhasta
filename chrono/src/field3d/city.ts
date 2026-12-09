@@ -76,6 +76,8 @@ class Frame {
 
 /* ───────── what one bumps into and what a touch finds ───────── */
 interface Solid { poly: number[] | null; cx: number; cz: number; r: number; top: number; card: number; pad: number }
+/** a lot along a red line, kept for its yard: the yards are laid after all the houses, so a yard never takes a house's place */
+interface YardLot { A: XZ; ux: number; uz: number; nx: number; nz: number; t0: number; t1: number; D: number; kind: 'stone' | 'manor' | 'wood' | 'shop'; kg: boolean; bi: number; k: number; lot: number; near: boolean; contains: (x: number, z: number) => boolean; poly?: XZ[] }
 const CELL = 24;
 /* the near detail: tiles of 120 m, shown within 150 m of the eye */
 const TILE = 120, NEAR = 150;
@@ -84,7 +86,11 @@ export class City {
   readonly group = new THREE.Group();
   /** what the card «Вид и слои» says of the town */
   readonly note: string;
-  readonly stats = { houses: 0, stone: 0, manors: 0, wooden: 0, rows: 0, lanterns: 0, tris: 0 };
+  readonly stats = { houses: 0, stone: 0, manors: 0, wooden: 0, rows: 0, lanterns: 0, tris: 0, yards: 0 };
+  /** the yards behind the houses, on the paving's rectangle, one RGBA texel ≈ 2–5 m: r a trodden yard, g a kitchen garden's beds,
+   *  b an orchard (trees stand there, field3d/trees.ts), a the lot's direction along its street (0..π), for the beds' rows */
+  yardMask: { data: Uint8Array; n: number; rect: [number, number, number, number] } | null = null;
+  private readonly yardLots: YardLot[] = [];
   /** where the manors stand (the court's middle and the way into it): for a look at one up close */
   readonly manors: { x: number; z: number; ux: number; uz: number; nx: number; nz: number }[] = [];
   /** the stone houses' chimneys: where the street's smoke rises (field3d/life.ts), and the minute the house burns */
@@ -162,6 +168,7 @@ export class City {
     this.collideMasonry(geo);
     this.buildRows(geo);
     this.buildQuarters(geo, centre);
+    this.buildYards(geo);
     this.buildLanterns(geo);
     this.stats.tris = geo.tris;
     const bg = geo.build(), mesh = new THREE.Mesh(bg, material);
@@ -173,7 +180,7 @@ export class City {
     const st = this.stats;
     this.note = `Город на земле. Кварталы — по плану ${c.planDate} г. (${c.blocks.length} кварталов прочитаны со скана; где квартал 1812 г. был иным, план этого не говорит). `
       + `Дома вдоль красных линий кварталов — реконструкция: ${st.houses.toLocaleString('ru-RU')} домов (каменных ${st.stone.toLocaleString('ru-RU')}, усадеб с портиком ${st.manors}, деревянных ${st.wooden.toLocaleString('ru-RU')}), их число, тип, этажность и облик — допущение; доля каменных условная. `
-      + `Торговые ряды — где план их штрихует (${st.rows} рядов); фонари на названных улицах (${st.lanterns}) — реконструкция. ${c.paving?.note ?? ''} Вода — сегодняшняя река, уровень сглажен. `
+      + `Дворы — реконструкция (${st.yards.toLocaleString('ru-RU')} построек): флигели, службы, сараи и заборы участков, огороды и сады; план показывает квартал, но не двор. Торговые ряды — где план их штрихует (${st.rows} рядов); фонари на названных улицах (${st.lanterns}) — реконструкция. ${c.paving?.note ?? ''} Вода — сегодняшняя река, уровень сглажен. `
       + 'Сквозь дома и стены не пройти; касание дома, улицы или площади открывает карточку: что это, откуда известно, метка достоверности.';
   }
 
@@ -324,7 +331,7 @@ export class City {
         if (L < 9) continue;
         const ux = (B.x - A.x) / L, uz = (B.z - A.z) / L;
         /* inward: with a counter-clockwise ring in x-z (area > 0), the inside is on the left of A→B */
-        this.lots(geo, A, ux, uz, -uz * sgn, ux * sgn, L, bi, k, blk.kg, near, (x, z) => inside(x, z, P), cards, [stoneOut, stoneIn]);
+        this.lots(geo, A, ux, uz, -uz * sgn, ux * sgn, L, bi, k, blk.kg, near, (x, z) => inside(x, z, P), cards, [stoneOut, stoneIn], P);
       }
     });
     /* streets read as lines (a plan too small to read its quarters whole): houses on both sides, inside the town's wall, not onto
@@ -360,7 +367,7 @@ export class City {
   }
   /** Lots along one red line from A (along u, into the quarter along n), lot by lot by a fixed seed: a house, its gate and fence. */
   private lots(geo: Geo, A: XZ, ux: number, uz: number, nx: number, nz: number, L: number, bi: number, k: number, kg: boolean, near: boolean,
-    contains: (x: number, z: number) => boolean, cards: Record<'stone' | 'manor' | 'wood' | 'shop' | 'fence' | 'onStone' | 'mezz', number>, share: [number, number]): void {
+    contains: (x: number, z: number) => boolean, cards: Record<'stone' | 'manor' | 'wood' | 'shop' | 'fence' | 'onStone' | 'mezz', number>, share: [number, number], poly?: XZ[]): void {
     const [stoneOut, stoneIn] = share;
     const blk = { kg };
     let t = 1.2;
@@ -406,6 +413,7 @@ export class City {
         const gap = 3 + rnd(bi, k, lot + 0.9) * 6;
         const t1 = Math.min(L - 1.2, t + w + gap);
         this.fence(geo, A, ux, uz, nx, nz, t + w, t1, bi + lot, cards.fence, true, near);
+        this.yardLots.push({ A, ux, uz, nx, nz, t0: t, t1, D, kind: 'wood', kg: blk.kg, bi, k, lot, near, contains, poly });
         t = t1;
       } else if (kind === 'manor') {
         manor(geo, F, w, seed, near);
@@ -415,12 +423,14 @@ export class City {
         this.addBox(F, 10, 12, 12, cards.manor); this.addBox(F.shift(w - 10, 0), 10, 12, 12, cards.manor); this.addBox(fm, Math.min(w - 16, 30), 16, 16, cards.manor);
         this.addBox(F.shift(10, -0.2), w - 20, 0.6, 3, cards.manor);
         this.stats.manors++;
+        this.yardLots.push({ A, ux, uz, nx, nz, t0: t, t1: t + w, D: 31, kind: 'manor', kg: blk.kg, bi, k, lot, near, contains, poly });
         t += w + 1;
       } else if (kind === 'shop') {
         arcadeBlock(geo, F, w, D, 8.2, WALLS[Math.floor(seed * 3)]!, ROOFS[Math.floor(seed * 7) % ROOFS.length]!, near);
         if (near) { const ctx = geo.ctx; this.job(mx, mz, (q) => { q.ctx = ctx; awning(q, F, w, seed); }); }
         this.addBox(F, w, D, 11, cards.shop);
         this.stats.stone++;
+        this.yardLots.push({ A, ux, uz, nx, nz, t0: t, t1: t + w, D, kind: 'shop', kg: blk.kg, bi, k, lot, near, contains, poly });
         t += w;
       } else {
         const storeys = blk.kg || seed > 0.6 ? 3 : 2;
@@ -433,7 +443,9 @@ export class City {
         { const ctx = geo.ctx; this.job(mx, mz, (q) => { q.ctx = ctx; stoneDetail(q, F, w, D, st, seed, near); }); }
         this.addBox(F, w, D, 0.9 + storeys * 3.7 + 3, mezz ? cards.mezz : cards.stone);
         this.stats.stone++;
-        t += w + (blk.kg ? 0 : rnd(bi, k, lot + 0.2) < 0.5 ? 0 : 2 + rnd(bi, k, lot + 0.3) * 5);
+        const adv = w + (blk.kg ? 0 : rnd(bi, k, lot + 0.2) < 0.5 ? 0 : 2 + rnd(bi, k, lot + 0.3) * 5);
+        this.yardLots.push({ A, ux, uz, nx, nz, t0: t, t1: t + adv, D, kind: 'stone', kg: blk.kg, bi, k, lot, near, contains, poly });
+        t += adv;
       }
       this.stats.houses++;
     }
@@ -464,6 +476,224 @@ export class City {
     } else run(0, L);
     geo.ctx = keep;
     this.addBox(F.shift(0, -0.15), L, 0.3, hgt, card);
+  }
+
+  /* ───────── the yards behind the houses (reconstruction) ─────────
+     A lot runs from its house on the red line into the quarter, to the quarter's middle (no deeper than 60 m; a manor's 90). In it,
+     by the lot's kind and a fixed seed: behind a stone house a wing of two storeys along one side of the yard and the services (a
+     stable, a coach house) across its back; behind a wooden house a log shed and, now and then, a bathhouse; behind the shops a
+     stone storehouse; behind a manor its two service wings and its garden. Plank fences part the lots and close their backs. What
+     is not built on is a trodden yard next to the house, then the kitchen garden's beds (a wooden lot) or an orchard (a stone lot,
+     a manor, the quarter's deep middle) — painted on the ground (yardMask, field3d/ground.ts), the orchard's trees by the cover
+     (field3d/trees.ts). The plan shows the quarter, not the yard: all of it is labelled a reconstruction. */
+  private buildYards(geo: Geo): void {
+    const plan = this.c.planName ?? `плану ${this.c.planDate} г.`;
+    const why = `Квартал и красная линия — по ${plan}; двор за домом — реконструкция: план показывает квартал, но не двор. Флигели, службы, сараи, заборы, огороды и сады — по обычному устройству городского участка; место, число, размер и облик — допущение.`;
+    const card = (title: string, what: string): number => this.card({ kick: 'Двор — реконструкция', title, lines: [{ head: 'Что это', text: what }, { head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'место, размер и облик — допущение' });
+    const cards = {
+      wing: card('Дворовый флигель', 'Каменный флигель в глубине двора: жильё, кухня, людская.'),
+      services: card('Службы', 'Одноэтажные службы в глубине двора: конюшня, каретный сарай, погреб.'),
+      shed: card('Сарай', 'Рубленый сарай или хлев под тесовой кровлей.'),
+      bath: card('Баня', 'Рубленая баня в углу огорода.'),
+      store: card('Амбар', 'Каменный амбар за лавками.'),
+      fence: card('Забор между участками', 'Тесовый забор по границе участка.'),
+    };
+    /* the mask: on the paving's rectangle (the quarters' town), 1024 texels a side */
+    const pv = this.c.paving, N = 1024;
+    const mask = pv ? new Uint8Array(N * N * 4) : null;
+    const rc = pv ? pv.rect : [0, 0, 1, 1];
+    const tx = N / (rc[2]! - rc[0]!), tz = N / (rc[3]! - rc[1]!);
+    const paint = (L: YardLot, a0: number, a1: number, b0: number, b1: number, ch: number): void => {
+      if (!mask || a1 <= a0 || b1 <= b0) return;
+      const P = (a: number, b: number): XZ => ({ x: L.A.x + L.ux * a + L.nx * b, z: L.A.z + L.uz * a + L.nz * b });
+      const q = [P(a0, b0), P(a1, b0), P(a1, b1), P(a0, b1)];
+      const i0 = Math.max(0, Math.floor((Math.min(...q.map((v) => v.x)) - rc[0]!) * tx)), i1 = Math.min(N - 1, Math.ceil((Math.max(...q.map((v) => v.x)) - rc[0]!) * tx));
+      const j0 = Math.max(0, Math.floor((Math.min(...q.map((v) => v.z)) - rc[1]!) * tz)), j1 = Math.min(N - 1, Math.ceil((Math.max(...q.map((v) => v.z)) - rc[1]!) * tz));
+      let th = Math.atan2(L.uz, L.ux); if (th < 0) th += Math.PI; if (th >= Math.PI) th -= Math.PI;
+      const ang = Math.round((th / Math.PI) * 255);
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+        const x = rc[0]! + (i + 0.5) / tx - L.A.x, z = rc[1]! + (j + 0.5) / tz - L.A.z;
+        const a = x * L.ux + z * L.uz, b = x * L.nx + z * L.nz;
+        if (a < a0 || a > a1 || b < b0 || b > b1) continue;
+        const o = (j * N + i) * 4;
+        if (mask[o]! + mask[o + 1]! + mask[o + 2]! > 0 && ch !== 0) continue;   /* the first lot to claim a texel keeps it */
+        mask[o] = 0; mask[o + 1] = 0; mask[o + 2] = 0; mask[o + ch] = 255; mask[o + 3] = ang;
+      }
+    };
+    for (const L of this.yardLots) {
+      const { A, ux, uz, nx, nz, t0, t1, D, kind, kg, bi, k, lot, near, contains, poly } = L;
+      const W = t1 - t0;
+      if (W < 5) continue;
+      const P = (a: number, b: number): XZ => ({ x: A.x + ux * a + nx * b, z: A.z + uz * a + nz * b });
+      const inQ = (a: number, b: number): boolean => { const p = P(a, b); return contains(p.x, p.z); };
+      /* the quarter behind the lot: how deep it goes before the far side (sampled at both ends of the lot and in its middle) */
+      const Ymax = kind === 'manor' ? 90 : 60;
+      let qd = D;
+      if (poly) {
+        /* the quarter's far side: the nearest crossing of its outline straight in from three points behind the house */
+        qd = 2 * Ymax;
+        for (const a of [t0 + 0.8, (t0 + t1) / 2, t1 - 0.8]) {
+          const o = P(a, D);
+          for (let m = 0; m < poly.length; m++) {
+            const p0 = poly[m]!, p1 = poly[(m + 1) % poly.length]!, ex = p1.x - p0.x, ez = p1.z - p0.z, den = nx * ez - nz * ex;
+            if (Math.abs(den) < 1e-9) continue;
+            const wx = p0.x - o.x, wz = p0.z - o.z, sAlong = (wx * ez - wz * ex) / den, tE = (wx * nz - wz * nx) / den;
+            if (sAlong > 0.05 && tE >= 0 && tE <= 1) qd = Math.min(qd, D + sAlong);
+          }
+        }
+      } else while (qd < 2 * Ymax && inQ((t0 + t1) / 2, qd + 2) && inQ(t0 + 0.8, qd + 2) && inQ(t1 - 0.8, qd + 2)) qd += 2;
+      const Y = Math.min(Ymax, qd / 2 + 1);
+      if (Y - D < 4) continue;
+      const r = (s: number): number => rnd(bi * 1.93 + 3.1, k * 0.71 + s, lot);
+      /* what a yard has: a trodden yard behind the house, the rest a kitchen garden or an orchard */
+      const yardEnd = Math.min(Y, D + (kind === 'wood' ? 9 + r(1) * 5 : 14 + r(1) * 8));
+      paint(L, t0 + 0.3, t1 - 0.3, D - 1, yardEnd, 0);
+      paint(L, t0 + 0.3, t1 - 0.3, yardEnd, Y, kind === 'wood' && r(2) < 0.8 ? 1 : 2);
+      /* fences: the lot's far side, and its back (one of two lots that meet back to back draws it) */
+      const back = Y < qd / 2 + 0.5 ? (nx > 1e-6 || (Math.abs(nx) <= 1e-6 && nz > 0)) : true;
+      this.yardFence(geo, P(t1, D + 0.3), nx, nz, -ux, -uz, Y - D - 0.3, bi * 7 + k + lot, cards.fence);
+      if (back) this.yardFence(geo, P(t0, Y), ux, uz, -nx, -nz, W, bi * 5 + k * 3 + lot, cards.fence);
+      /* the buildings */
+      const put = (a0: number, a1: number, b0: number, b1: number, h: number, wood: boolean, draw: (F: Frame, Lw: number, Dw: number) => void, crd: number): boolean => {
+        if (a1 - a0 < 3 || b1 - b0 < 3) return false;
+        const foot = rect(P(a0, b0).x, P(a0, b0).z, ux, uz, nx, nz, a1 - a0, b1 - b0, 0.4);
+        const mid = P((a0 + a1) / 2, (b0 + b1) / 2);
+        if (!inQ(a0 + 0.5, b1 - 0.5) || !inQ(a1 - 0.5, b1 - 0.5) || this.hits(foot, mid.x, mid.z)) return false;
+        const y0 = this.floor(mid.x, mid.z, Math.max(a1 - a0, b1 - b0) / 2);
+        const F = new Frame(P(a0, b0).x, P(a0, b0).z, ux, uz, nx, nz, y0);
+        geo.ctx = [this.burnAt(mid.x, mid.z), y0, h, wood ? 1 : 0];
+        draw(F, a1 - a0, b1 - b0);
+        this.add(foot, mid.x, mid.z, 0, y0 + h + 3, crd);
+        this.stats.yards++;
+        return true;
+      };
+      const room = Y - D - 2;
+      if (kind === 'wood') {
+        /* a log shed at the back, at the side away from the gate's half; a bathhouse in the other corner now and then */
+        const sw = Math.min(W - 1.6, 5 + r(3) * 3), sd = Math.min(room - 1, 4 + r(4) * 2.5), left = r(5) < 0.5;
+        const a0 = left ? t0 + 0.8 : t1 - 0.8 - sw;
+        put(a0, a0 + sw, Y - 0.8 - sd, Y - 0.8, 3.2, true, (F, Lw, Dw) => outbuilding(geo, F, Lw, Dw, 2.9, r(6) > 0.5 ? LOG : LOG_OLD, 1, TES, 1), cards.shed);
+        if (W > 12 && room > 9 && r(7) < 0.4) {
+          const bw = 3.6 + r(8) * 1.2, b0 = left ? t1 - 0.8 - bw : t0 + 0.8;
+          put(b0, b0 + bw, Y - 0.8 - bw, Y - 0.8, 2.6, true, (F, Lw, Dw) => outbuilding(geo, F, Lw, Dw, 2.4, LOG_OLD, 1, TES, 1), cards.bath);
+        }
+      } else if (kind === 'stone') {
+        /* a wing along one side of the yard; the services across its back */
+        const wall = WALLS[Math.floor(r(9) * 7.3) % WALLS.length]!, roof = ROOFS[Math.floor(r(10) * 9.1) % ROOFS.length]!;
+        const ww = 7 + r(11) * 2.5, wl = Math.min(room - (room > 24 ? 8 : 0), 11 + r(12) * 14), st = kg ? (r(13) < 0.55 ? 2 : 3) : (r(13) < 0.5 ? 1 : 2);
+        const side = r(14) < 0.5;
+        let wing = false;
+        if (W >= 10 && wl >= 8 && r(15) < (kg ? 0.9 : 0.75)) {
+          const a0 = side ? t0 + 0.4 : t1 - 0.4 - ww;
+          wing = put(a0, a0 + ww, D + 1.2, D + 1.2 + wl, 0.9 + st * 3.6 + 2, false, (F, Lw, Dw) => yardWing(geo, F, Lw, Dw, st, wall, roof), cards.wing);
+          if (wing && near) {
+            const m = P(a0 + ww / 2, D + 1.2 + wl / 2), Fw = new Frame(P(a0, D + 1.2).x, P(a0, D + 1.2).z, ux, uz, nx, nz, this.floor(m.x, m.z, Math.max(ww, wl) / 2)), ctx = geo.ctx;
+            this.job(m.x, m.z, (q) => { q.ctx = ctx; wingWindows(q, Fw, ww, wl, st, side); });
+          }
+          /* a dense town's yard closed on both sides */
+          if (kg && W >= 22 && r(16) < 0.45) {
+            const b0 = side ? t1 - 0.4 - ww : t0 + 0.4;
+            put(b0, b0 + ww, D + 1.2, D + 1.2 + wl, 0.9 + st * 3.6 + 2, false, (F, Lw, Dw) => yardWing(geo, F, Lw, Dw, st, wall, roof), cards.wing);
+          }
+        }
+        if (W >= 12 && room > 18 && r(17) < 0.6) {
+          const sd = 6 + r(18) * 1.5;
+          put(t0 + 0.6, t1 - 0.6, Y - 0.8 - sd, Y - 0.8, 4.4, false, (F, Lw, Dw) => outbuilding(geo, F, Lw, Dw, 3.4, r(19) < 0.6 ? WALLS[Math.floor(r(20) * 7.3) % WALLS.length]! : BRICK, r(19) < 0.6 ? 3 : 5, r(21) < 0.5 ? TES : roof, r(21) < 0.5 ? 1 : 4), cards.services);
+        }
+      } else if (kind === 'manor') {
+        /* the services along both sides of the court behind the main house */
+        const sl = Math.min(room - 30, 30 + r(22) * 12);
+        if (sl > 10) for (const s of [0, 1]) {
+          const a0 = s ? t1 - 0.6 - 8 : t0 + 0.6;
+          put(a0, a0 + 8, 33, 33 + sl, 4.4, false, (F, Lw, Dw) => outbuilding(geo, F, Lw, Dw, 3.6, WALLS[Math.floor(r(23 + s) * 7.3) % WALLS.length]!, 3, ROOFS[Math.floor(r(25) * 9.1) % ROOFS.length]!, 4), cards.services);
+        }
+      } else if (room > 10 && r(26) < 0.7) {
+        /* a storehouse behind the shops */
+        put(t0 + 0.6, t1 - 0.6, D + 2.5, D + 2.5 + Math.min(room - 3, 8 + r(27) * 4), 5, false, (F, Lw, Dw) => outbuilding(geo, F, Lw, Dw, 4.2, WALLS[4]!, 3, ROOFS[2]!, 4), cards.store);
+      }
+    }
+    /* a stone quarter's deep middle (the plan washes the quarter as stone, or it is Kitay-gorod): courtyard blocks in rows along its
+       longest side, 14 m and more off its edges — the quarter built up in stone, its yards between them (reconstruction) */
+    const court = card('Дворовый корпус', 'Каменный корпус в глубине квартала: квартал на плане каменный, застройка его двора — допущение.');
+    this.c.blocks.forEach((blk, bi) => {
+      if (!blk.kg) return;
+      const P = blk.p, n = P.length;
+      let best = 0, ux = 1, uz = 0;
+      for (let m = 0; m < n; m++) { const a = P[m]!, b = P[(m + 1) % n]!, L = Math.hypot(b.x - a.x, b.z - a.z); if (L > best) { best = L; ux = (b.x - a.x) / L; uz = (b.z - a.z) / L; } }
+      const nx = -uz, nz = ux;
+      let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+      for (const q of P) { const a = q.x * ux + q.z * uz, b = q.x * nx + q.z * nz; a0 = Math.min(a0, a); a1 = Math.max(a1, a); b0 = Math.min(b0, b); b1 = Math.max(b1, b); }
+      if (a1 - a0 < 60 || b1 - b0 < 60) return;
+      const edgeD = (x: number, z: number): number => {
+        let d = Infinity;
+        for (let m = 0; m < n; m++) {
+          const a = P[m]!, b = P[(m + 1) % n]!, vx = b.x - a.x, vz = b.z - a.z, L2 = vx * vx + vz * vz || 1;
+          const t = Math.max(0, Math.min(1, ((x - a.x) * vx + (z - a.z) * vz) / L2));
+          d = Math.min(d, Math.hypot(a.x + vx * t - x, a.z + vz * t - z));
+        }
+        return d;
+      };
+      let row = 0;
+      for (let b = b0 + 24; b < b1 - 24; b += 24 + rnd(bi, row, 0.5) * 9, row++) for (let a = a0 + 22 + rnd(bi, row, 0.9) * 16; a < a1 - 22; a += 30 + rnd(bi * 1.3, row, a) * 16) {
+        const r = (s: number): number => rnd(bi * 2.7 + s, a * 0.013, b * 0.017);
+        if (r(6) < 0.22) continue;   /* an open yard */
+        const L = 16 + r(1) * 18, D = 9 + r(2) * 5, st = r(3) < 0.6 ? 2 : 3, jb = (r(7) - 0.5) * 6;
+        const ox = ux * (a - L / 2) + nx * (b + jb - D / 2), oz = uz * (a - L / 2) + nz * (b + jb - D / 2);
+        const corners = [[0, 0], [L, 0], [L, D], [0, D]].map(([p, q]) => ({ x: ox + ux * p! + nx * q!, z: oz + uz * p! + nz * q! }));
+        const mx = ox + ux * L / 2 + nx * D / 2, mz = oz + uz * L / 2 + nz * D / 2;
+        if (!corners.every((c) => inside(c.x, c.z, P) && edgeD(c.x, c.z) > 12)) continue;
+        const foot = rect(ox, oz, ux, uz, nx, nz, L, D, 0.4);
+        if (this.hits(foot, mx, mz)) continue;
+        const y0 = this.floor(mx, mz, L / 2), F = new Frame(ox, oz, ux, uz, nx, nz, y0);
+        geo.ctx = [this.burnAt(mx, mz), y0, 0.9 + st * 3.6 + 2, 0];
+        yardWing(geo, F, L, D, st, WALLS[Math.floor(r(4) * 7.3) % WALLS.length]!, ROOFS[Math.floor(r(5) * 9.1) % ROOFS.length]!);
+        this.add(foot, mx, mz, 0, y0 + 0.9 + st * 3.6 + 4, court);
+        this.stats.yards++;
+      }
+    });
+    /* the quarters' deep middles no lot reaches: orchards (a quarter's own trees, field3d/trees.ts); a stone quarter's — yards */
+    if (mask) {
+      this.c.blocks.forEach((blk) => {
+        const P = blk.p;
+        let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+        for (const q of P) { x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); z0 = Math.min(z0, q.z); z1 = Math.max(z1, q.z); }
+        const i0 = Math.max(0, Math.floor((x0 - rc[0]!) * tx)), i1 = Math.min(N - 1, Math.ceil((x1 - rc[0]!) * tx));
+        const j0 = Math.max(0, Math.floor((z0 - rc[1]!) * tz)), j1 = Math.min(N - 1, Math.ceil((z1 - rc[1]!) * tz));
+        for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+          const o = (j * N + i) * 4;
+          if (mask[o]! + mask[o + 1]! + mask[o + 2]! > 0) continue;
+          const x = rc[0]! + (i + 0.5) / tx, z = rc[1]! + (j + 0.5) / tz;
+          if (!inside(x, z, P)) continue;
+          /* not within 16 m of the quarter's edge: the red line's houses stand there */
+          let near = false;
+          for (let m = 0; m < P.length && !near; m++) {
+            const a = P[m]!, b = P[(m + 1) % P.length]!, vx = b.x - a.x, vz = b.z - a.z, L2 = vx * vx + vz * vz || 1;
+            const t = Math.max(0, Math.min(1, ((x - a.x) * vx + (z - a.z) * vz) / L2));
+            if (Math.hypot(a.x + vx * t - x, a.z + vz * t - z) < 16) near = true;
+          }
+          if (!near) mask[o + (blk.kg ? 0 : 2)] = 255;
+        }
+      });
+      this.yardMask = { data: mask, n: N, rect: [rc[0]!, rc[1]!, rc[2]!, rc[3]!] };
+    }
+  }
+  /** A plank fence from P along (dx, dz) for L metres, its inside towards (ix, iz): no posts (the street's fences have them). */
+  private yardFence(geo: Geo, P: XZ, dx: number, dz: number, ix: number, iz: number, L: number, seed: number, card: number): void {
+    if (L < 2) return;
+    const mid = { x: P.x + dx * L / 2, z: P.z + dz * L / 2 };
+    const foot = thick(P, { x: P.x + dx * L, z: P.z + dz * L }, 0.15);
+    if (this.hits(foot, mid.x, mid.z)) {
+      /* where it meets a building: its first half, or none */
+      const l = L / 2;
+      if (l < 2 || this.hits(thick(P, { x: P.x + dx * l, z: P.z + dz * l }, 0.15), P.x + dx * l / 2, P.z + dz * l / 2)) return;
+      L = l;
+    }
+    const F = new Frame(P.x, P.z, dx, dz, ix, iz, this.floor(mid.x, mid.z, L / 2));
+    const keep = geo.ctx;
+    geo.ctx = [this.burnAt(mid.x, mid.z), F.y0, 3, 1];
+    slab(geo, F, 0, L, -0.04, 0.04, -0.3, 2 + rnd(seed, L) * 0.3, FENCE, 1);
+    geo.ctx = keep;
+    this.addBox(F.shift(0, -0.15), L, 0.3, 2.3, card);
   }
 
   /* ───────── the named streets' lanterns: a post and a glazed box every ≈ 40 m, the two sides in turn (reconstruction) ───────── */
@@ -660,6 +890,35 @@ function hipRoof(geo: Geo, F: Frame, a0: number, a1: number, b0: number, b1: num
   const r0 = along ? F.P(a0 + hw, (b0 + b1) / 2, R) : F.P((a0 + a1) / 2, b0 + hw, R), r1 = along ? F.P(a1 - hw, (b0 + b1) / 2, R) : F.P((a0 + a1) / 2, b1 - hw, R);
   if (along) { geo.face([Q[0]!, Q[1]!, r1, r0], rgb, 4, c); geo.face([Q[2]!, Q[3]!, r0, r1], rgb, 4, c); geo.face([Q[1]!, Q[2]!, r1], rgb, 4, c); geo.face([Q[3]!, Q[0]!, r0], rgb, 4, c); }
   else { geo.face([Q[1]!, Q[2]!, r1, r0], rgb, 4, c); geo.face([Q[3]!, Q[0]!, r0, r1], rgb, 4, c); geo.face([Q[0]!, Q[1]!, r0], rgb, 4, c); geo.face([Q[2]!, Q[3]!, r1], rgb, 4, c); }
+}
+/** An outbuilding: walls (logs, plaster or brick) to the eaves at H and a gable roof along its longer side. */
+function outbuilding(geo: Geo, F: Frame, L: number, D: number, H: number, wall: RGB, kWall: number, roof: RGB, kRoof: number): void {
+  box(geo, F, 0, L, 0, D, -1.2, H, wall, kWall, false);
+  const c = F.P(L / 2, D / 2, H - 1), along = L >= D, R = H + Math.min(L, D) * 0.34;
+  if (along) {
+    geo.face([F.P(-0.3, -0.35, H - 0.15), F.P(L + 0.3, -0.35, H - 0.15), F.P(L + 0.3, D / 2, R), F.P(-0.3, D / 2, R)], roof, kRoof, c);
+    geo.face([F.P(-0.3, D + 0.35, H - 0.15), F.P(L + 0.3, D + 0.35, H - 0.15), F.P(L + 0.3, D / 2, R), F.P(-0.3, D / 2, R)], roof, kRoof, c);
+    for (const a of [0, L]) geo.face([F.P(a, 0, H), F.P(a, D, H), F.P(a, D / 2, R)], wall, kWall, c);
+  } else {
+    geo.face([F.P(-0.35, -0.3, H - 0.15), F.P(-0.35, D + 0.3, H - 0.15), F.P(L / 2, D + 0.3, R), F.P(L / 2, -0.3, R)], roof, kRoof, c);
+    geo.face([F.P(L + 0.35, -0.3, H - 0.15), F.P(L + 0.35, D + 0.3, H - 0.15), F.P(L / 2, D + 0.3, R), F.P(L / 2, -0.3, R)], roof, kRoof, c);
+    for (const b of [0, D]) geo.face([F.P(0, b, H), F.P(L, b, H), F.P(L / 2, b, R)], wall, kWall, c);
+  }
+}
+/** A yard wing: a plastered body of `st` storeys on a plinth under a hipped iron roof (its windows are near detail, wingWindows). */
+function yardWing(geo: Geo, F: Frame, L: number, D: number, st: number, wall: RGB, roof: RGB): void {
+  const H = 0.9 + st * 3.6;
+  box(geo, F, 0, L, 0, D, -1.2, H, wall, 3, false);
+  hipRoof(geo, F, -0.25, L + 0.25, -0.25, D + 0.25, H, roof, 0.26);
+}
+/** The wing's windows on its long side facing the yard (near detail). */
+function wingWindows(geo: Geo, F: Frame, L: number, D: number, st: number, onLeft: boolean): void {
+  /* the long side runs along b (into the quarter); the yard is on the side away from the lot's edge */
+  const a = onLeft ? L + 0.04 : -0.04, out = F.dir(onLeft ? 1 : -1, 0), n = Math.max(2, Math.floor((D - 1.5) / 2.9));
+  for (let s = 0; s < st; s++) for (let i = 0; i < n; i++) {
+    const bc = 0.75 + (i + 0.5) * ((D - 1.5) / n), h0 = 1.5 + s * 3.6;
+    geo.face([F.P(a, bc - 0.5, h0), F.P(a, bc + 0.5, h0), F.P(a, bc + 0.5, h0 + 1.6), F.P(a, bc - 0.5, h0 + 1.6)], GLASS, 4, null, out);
+  }
 }
 /** a window in a facade: its white surround, the dark glass, and (upper storeys) a little cornice over it */
 function windowAt(geo: Geo, F: Frame, ac: number, hb: number, w: number, h: number, b: number, sandrik: boolean, out?: THREE.Vector3): void {

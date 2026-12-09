@@ -23,6 +23,8 @@ export class Cover {
   readonly tex: THREE.DataTexture;
   /** wood, meadow, shrub, yard, 0..1, one value a grid point */
   readonly wood: Float32Array; readonly meadow: Float32Array; readonly shrub: Float32Array; readonly yard: Float32Array;
+  /** a town's orchards behind its houses (City.yardMask, b), 0..1 a grid point, or null: field3d/trees.ts plants fruit trees there */
+  garden: Float32Array | null = null;
   /** the share of the land drawn as wood, meadow, shrub and yard (for the card) */
   readonly shares: { wood: number; meadow: number; shrub: number; yard: number };
   /** the same shares on the land the plan covers (null without a plan) */
@@ -131,6 +133,26 @@ export class Cover {
     return a + (b - a) * fz;
   }
 
+  /** The town's orchards (the b of a yards' mask over its rectangle): a grid point in an orchard gets its fruit trees. */
+  setGardens(mask: Uint8Array, n: number, rect: [number, number, number, number]): void {
+    const g = this.g, out = new Float32Array(g.cols * g.rows);
+    for (let j = 0; j < g.rows; j++) for (let i = 0; i < g.cols; i++) {
+      const x = g.x0 + i * g.dx, z = g.z0 + j * g.dz;
+      const u = Math.floor(((x - rect[0]) / (rect[2] - rect[0])) * n), v = Math.floor(((z - rect[1]) / (rect[3] - rect[1])) * n);
+      if (u < 0 || v < 0 || u >= n || v >= n) continue;
+      out[j * g.cols + i] = mask[(v * n + u) * 4 + 2]! / 255;
+    }
+    this.garden = out;
+    this.orchards = { mask, n, rect };
+  }
+  private orchards: { mask: Uint8Array; n: number; rect: [number, number, number, number] } | null = null;
+  /** whether a point is in a town's orchard (a tree's own place, finer than the grid) */
+  inOrchard(x: number, z: number): boolean {
+    const o = this.orchards;
+    if (!o) return false;
+    const u = Math.floor(((x - o.rect[0]) / (o.rect[2] - o.rect[0])) * o.n), v = Math.floor(((z - o.rect[1]) / (o.rect[3] - o.rect[1])) * o.n);
+    return u >= 0 && v >= 0 && u < o.n && v < o.n && o.mask[(v * o.n + u) * 4 + 2]! > 128;
+  }
   dispose(): void { this.tex.dispose(); }
 }
 

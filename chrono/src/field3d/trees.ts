@@ -179,7 +179,9 @@ export class Trees {
       const nYoung = sh > 0.55 && thicket > 0.78 && y < 0.3 ? Math.round((thicket - 0.7) * 14 * sh) : 0;
       const nYard = hash(i, j * 3.1) < y * 0.45 ? 1 : 0;
       const nBrook = hash(i * 1.7, j) < m * 0.06 ? 1 : 0;
-      const total = nWood + nBush + nYoung + nYard + nBrook;
+      /* a town's orchard behind its houses (City.yardMask): two to four fruit trees a cell, low and round */
+      const gd = c.garden ? c.garden[k]! : 0, nGarden = gd > 0.5 ? 2 + Math.floor(hash(i * 2.3, j * 1.13) * 3) : 0;
+      const total = nWood + nBush + nYoung + nYard + nBrook + nGarden;
       if (!total) continue;
       const side = Math.ceil(Math.sqrt(Math.max(nWood, 1)));
       for (let t = 0; t < total; t++) {
@@ -193,6 +195,7 @@ export class Trees {
           height = [22, 24, 19, 21, 17][kind]! * (0.72 + 0.5 * hash(t, k * 0.11));
         } else if (t < nWood + nBush) { kind = 5; height = 2.4 + 2.8 * r3; }
         else if (t < nWood + nBush + nYoung) { kind = r3 < 0.65 ? 2 : 3; height = 6 + 5 * r3; }
+        else if (t >= total - nGarden) { if (!c.inOrchard(x, z)) continue; kind = 4; height = 5 + 3 * r3; }
         else { kind = r3 < 0.6 ? 2 : 5; height = kind === 2 ? 12 + 8 * r3 : 5 + 4 * r3; }
         out.push(x, z, height, kind + 0.01 + hash(k * 3.3, t) * 0.98);
       }

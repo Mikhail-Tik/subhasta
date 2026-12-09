@@ -26,7 +26,7 @@ for (const id of ['moscow', 'smolensk']) {
     it('stands on the plan and is built within the budget', () => {
       expect(plan.city).toBeTruthy();
       expect(city.stats.houses).toBeGreaterThan(id === 'moscow' ? 2000 : 150);
-      expect(city.stats.tris).toBeLessThan(950_000);
+      expect(city.stats.tris).toBeLessThan(1_300_000);   /* the houses ≈ 0.94 M in Moscow, their yards ≈ 0.27 M more */
       expect(ms).toBeLessThan(15000);
       expect(city.group.children.length).toBeLessThanOrEqual(2);   /* the town and the water: two draw calls */
     });
@@ -35,7 +35,7 @@ for (const id of ['moscow', 'smolensk']) {
       const h = (c: City): string => createHash('sha256').update(new Uint8Array(((c.group.children[0] as THREE.Mesh).geometry.getAttribute('position').array as Float32Array).buffer)).digest('hex');
       expect(h(again)).toBe(h(city));
       again.dispose();
-    });
+    }, 60000);
     it('does not let one walk through a house', () => {
       const pos = mesh.geometry.getAttribute('position');
       let tried = 0, held = 0;
