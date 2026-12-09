@@ -307,6 +307,8 @@ export class City {
       manor: this.card({ kick: 'Дом — реконструкция', title: 'Городская усадьба', lines: [{ head: 'Что это', text: 'Главный дом с колоннами в глубине парадного двора, два флигеля на красной линии, ограда с воротами.' }, { head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'облик и место дома — допущение' }),
       wood: this.card({ kick: 'Дом — реконструкция', title: 'Деревянный дом', lines: [{ head: 'Что это', text: 'Рубленый дом на кирпичном цоколе, фронтоном на улицу, тесовая кровля, резные наличники; рядом ворота и забор.' }, { head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'облик и место дома — допущение' }),
       shop: this.card({ kick: 'Дом — реконструкция', title: 'Лавки', lines: [{ head: 'Что это', text: 'Двухэтажный каменный корпус лавок с аркадой внизу.' }, { head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'облик и место — допущение' }),
+      onStone: this.card({ kick: 'Дом — реконструкция', title: 'Деревянный дом на каменном этаже', lines: [{ head: 'Что это', text: 'Нижний этаж каменный, оштукатуренный, верх рубленый — по образцу альбома.' }, { head: 'Образец', text: '«Собрание фасадов, Его Императорским Величеством высочайше апробованных для частных строений в городах Российской Империи». Ч. III. [СПб.], 1812, с. 24 файла PDF (archive.org): «…деревянного дому на каменном этаже…»' }, { head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'образец — лист альбома; дом на этом месте — допущение' }),
+      mezz: this.card({ kick: 'Дом — реконструкция', title: 'Каменный дом с мезонином', lines: [{ head: 'Что это', text: 'Каменный дом с мезонином над серединой — по образцу альбома.' }, { head: 'Образец', text: '«Собрание фасадов…». Ч. II. [СПб.], 1809, с. 26–28, 36–39 файла PDF (archive.org)' }, { head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'образец — лист альбома; дом на этом месте — допущение' }),
       fence: this.card({ kick: 'Забор — реконструкция', title: 'Забор и ворота', lines: [{ head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'допущение' }),
     };
     this.c.blocks.forEach((blk, bi) => {
@@ -358,7 +360,7 @@ export class City {
   }
   /** Lots along one red line from A (along u, into the quarter along n), lot by lot by a fixed seed: a house, its gate and fence. */
   private lots(geo: Geo, A: XZ, ux: number, uz: number, nx: number, nz: number, L: number, bi: number, k: number, kg: boolean, near: boolean,
-    contains: (x: number, z: number) => boolean, cards: Record<'stone' | 'manor' | 'wood' | 'shop' | 'fence', number>, share: [number, number]): void {
+    contains: (x: number, z: number) => boolean, cards: Record<'stone' | 'manor' | 'wood' | 'shop' | 'fence' | 'onStone' | 'mezz', number>, share: [number, number]): void {
     const [stoneOut, stoneIn] = share;
     const blk = { kg };
     let t = 1.2;
@@ -389,9 +391,16 @@ export class City {
       const seed = rnd(bi * 3.1, k * 1.7, lot);
       geo.ctx = [this.burnAt(mx, mz), y0, kind === 'wood' ? 8 : 14, kind === 'wood' ? 1 : 0];
       if (kind === 'wood') {
-        woodHouse(geo, F, w, D, seed, near);
-        { const ctx = geo.ctx; this.job(mx, mz, (q) => { q.ctx = ctx; woodDetail(q, F, w, D, seed, near); }); }
-        this.addBox(F, w, D, 8 + w * 0.42, cards.wood);
+        /* now and then a wooden house on a stone storey (the album, part III, 1812, p. 24 of the PDF) */
+        const onStone = rnd(bi, k, lot + 0.77) < 0.18, Fw = onStone ? new Frame(ox, oz, ux, uz, nx, nz, y0 + 3.4) : F;
+        if (onStone) {
+          geo.ctx = [geo.ctx[0], y0, 14, 0];
+          stoneStorey(geo, F, w, D, seed);
+          geo.ctx = [geo.ctx[0], y0 + 3.4, 8, 1];
+        }
+        woodHouse(geo, Fw, w, D, seed, near);
+        { const ctx = geo.ctx; this.job(mx, mz, (q) => { q.ctx = ctx; woodDetail(q, Fw, w, D, seed, near); }); }
+        this.addBox(F, w, D, 8 + w * 0.42 + (onStone ? 3.4 : 0), onStone ? cards.onStone : cards.wood);
         this.stats.wooden++;
         /* its gate and fence on the rest of the lot */
         const gap = 3 + rnd(bi, k, lot + 0.9) * 6;
@@ -415,11 +424,14 @@ export class City {
         t += w;
       } else {
         const storeys = blk.kg || seed > 0.6 ? 3 : 2;
-        const st = Math.min(storeys, w < 16 ? 2 : 3);
+        /* now and then one storey with a mezzanine over the middle (the album, part II, 1809, pp. 26–28, 36–39 of the PDF) */
+        const mezz = !blk.kg && w >= 13 && w <= 22 && rnd(bi, k, lot + 0.61) < 0.25;
+        const st = mezz ? 1 : Math.min(storeys, w < 16 ? 2 : 3);
         stoneHouse(geo, F, w, D, st, seed, near);
+        if (mezz) mezzanine(geo, F, w, D, st, seed);
         { const c = F.P(w * (seed > 0.5 ? 0.3 : 0.7), D * 0.6, 0.9 + st * 3.7 + 1.5 + Math.min(w, D) * 0.3); this.chimneys.push({ x: c.x, z: c.z, y: c.y, burn: geo.ctx[0] }); }
         { const ctx = geo.ctx; this.job(mx, mz, (q) => { q.ctx = ctx; stoneDetail(q, F, w, D, st, seed, near); }); }
-        this.addBox(F, w, D, 0.9 + storeys * 3.7 + 3, cards.stone);
+        this.addBox(F, w, D, 0.9 + storeys * 3.7 + 3, mezz ? cards.mezz : cards.stone);
         this.stats.stone++;
         t += w + (blk.kg ? 0 : rnd(bi, k, lot + 0.2) < 0.5 ? 0 : 2 + rnd(bi, k, lot + 0.3) * 5);
       }
@@ -680,6 +692,21 @@ function layout(L: number, st: number, seed: number): { v: 'long' | 'gate' | 'sm
   if (L >= 17 && L < 24 && seed > 0.72) return { v: 'pediment', n: 7, st: 1, door: 3 };
   const n = Math.max(2, Math.floor((L - 1.4) / 2.9));
   return { v: 'plain', n, st, door: Math.floor(seed * 97) % n };
+}
+/** The stone storey under a wooden house: plastered, its windows, a band at the top for the logs to stand on. */
+function stoneStorey(geo: Geo, F: Frame, L: number, D: number, seed: number): void {
+  box(geo, F, 0, L, 0, D, -1.6, 3.4, WALLS[Math.floor(seed * 7.3) % WALLS.length]!, 3, false);
+  box(geo, F, -0.1, L + 0.1, -0.1, D + 0.1, 3.25, 3.4, TRIM, 3);
+  const n = Math.max(2, Math.floor((L - 1) / 2.6));
+  for (let i = 0; i < n; i++) { const c = (L * (i + 0.5)) / n; onFront(geo, F, c - 0.5, c + 0.5, 1.05, 2.55, -0.02, GLASS, 4); }
+}
+/** A mezzanine over the middle of a house's roof: its own walls, three windows and a hipped roof. */
+function mezzanine(geo: Geo, F: Frame, L: number, D: number, st0: number, seed: number): void {
+  const lay = layout(L, st0, seed), H = (lay.v === 'pediment' ? 1.7 : 0.9) + lay.st * 3.7 + 0.42, mw = Math.min(7.5, L * 0.42), a = L / 2 - mw / 2;
+  const wall = WALLS[Math.floor(seed * WALLS.length)]!, roof = ROOFS[Math.floor(seed * 13) % ROOFS.length]!;
+  box(geo, F, a, a + mw, 0.5, D * 0.55, H - 0.6, H + 3.0, wall, 3, false);
+  for (let i = 0; i < 3; i++) { const c = a + (mw * (i + 0.5)) / 3; onFront(geo, F, c - 0.42, c + 0.42, H + 0.7, H + 2.2, 0.48, GLASS, 4); }
+  hipRoof(geo, F, a - 0.3, a + mw + 0.3, 0.2, D * 0.55 + 0.3, H + 3.0, roof, 0.35);
 }
 /** A stone town house: plinth, plastered walls, quoins, bands, windows with surrounds, a cornice, a hipped iron roof, chimneys. */
 function stoneHouse(geo: Geo, F: Frame, L: number, D: number, st0: number, seed: number, full: boolean): void {
