@@ -38,6 +38,7 @@ import { Fire } from './fire';
 import { Blaze } from './blaze';
 import { Grass, Trees } from './trees';
 import { City, type CityCard } from './city';
+import { Life, type LifeCard, type LifeFile } from './life';
 import { buildLandmarks, landmarkNote } from './landmarks';
 import { CASTS, contactTexture, SunShadow } from './sunshadow';
 import { Horizon, readFar } from './horizon';
@@ -129,6 +130,8 @@ export class FieldView {
   private readonly rain = new Rain();
   /** the town one walks in (field3d/city.ts), where the plan's file brings one */
   private city: City | null = null;
+  /** the life of its streets by the date (field3d/life.ts), from the file beside the page */
+  private life: Life | null = null;
   /** «тогда»: an archive sheet beside the reconstruction from the same point */
   private readonly thenBox = document.createElement('figure');
   private tapTimer = 0;
@@ -451,6 +454,12 @@ export class FieldView {
         /* no grass through the cobbles: the town's ground is its paving and its trodden yards */
         this.grass?.setShare(0);
         this.owned.push(city);
+        /* the streets' life: a file beside the page, read when the town is up (none — the streets stay as they are) */
+        void fetch(this.o.textures + f.ground.replace(/-ground\.(json|png)$/, '-life.json')).then((r) => (r.ok ? r.json() : null)).then((raw: unknown) => {
+          if (!raw || this.dead || !this.plan?.city) return;
+          const life = new Life(g, this.plan.city, raw as LifeFile, lightShared, this.o.battle.date.start, city.chimneys, (x, z) => city.solidAt(x, z));
+          this.life = life; this.scene.add(life.group); this.owned.push(life);
+        }).catch(() => undefined);
         g.plainWater();
         const how = this.card.querySelector('.cg-g-how'), q = document.createElement('p');
         q.textContent = city.note; how?.append(q);
@@ -664,6 +673,11 @@ export class FieldView {
     this.rain.update(this.camera.position, anim, this.airNow?.rain ?? 0, this.lightNow?.sky ?? this.tmpC);
     this.city?.setMinute(this.sec / 60);
     this.city?.near3d(this.camera.position);
+    if (this.life) {
+      const film = this.film, wind = (this.plan?.blazes.find((q) => q.drift[0] || q.drift[1])?.drift ?? [0, 0]) as [number, number];
+      this.life.update(this.sec / 60, anim, film ? (t: number) => film.cut.minuteAt(t) : (t: number) => t / 60, this.camera.position, this.lightNow?.night ?? 0,
+        h / (2 * Math.tan((this.camera.fov * D2R) / 2)), wind);
+    }
     this.units = unitsAt(this.o.battle, this.sec / 60).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
     crowd.update(this.camera, this.sec);
     this.trees!.update(this.camera.position);
@@ -919,6 +933,9 @@ export class FieldView {
     if (!this.city || (!box.hidden && box.dataset.kind === 'figure')) return;
     const r = this.layer.getBoundingClientRect(), ray = new THREE.Raycaster();
     ray.setFromCamera(new THREE.Vector2(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1), this.camera);
+    /* a figure or a cart of the street's life first, then the town itself */
+    const lc = this.life?.pick(ray.ray.origin, ray.ray.direction);
+    if (lc) { this.showLifeCard(lc); return; }
     const card = this.city.pick(ray.ray.origin, ray.ray.direction);
     if (!card) return;
     this.showCityCard(card);
@@ -938,6 +955,23 @@ export class FieldView {
     for (const l of lines) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.head; dd.textContent = l.text; dl.append(dt, dd); }
     const ev = document.createElement('p'); ev.className = `cg-g-men cg-ev cg-ev-${c.evidence}`; ev.textContent = `Достоверность: ${EVIDENCE_RU[c.evidence]} (${c.evidenceText}).`;
     box.append(x, k, h, dl, ev);
+  }
+  /** A figure or a cart of the street (field3d/life.ts): one phrase to read in a few seconds, the rest under «подробнее». */
+  private showLifeCard(c: LifeCard): void {
+    const box = this.inspectBox;
+    box.hidden = false; box.dataset.kind = 'city';
+    box.replaceChildren();
+    const k = document.createElement('p'); k.className = 'cg-g-kick'; k.textContent = c.kick;
+    const h = document.createElement('h4'), x = document.createElement('button'), one = document.createElement('p');
+    h.textContent = c.title; x.type = 'button'; x.className = 'cg-g-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Закрыть');
+    x.addEventListener('click', () => { box.hidden = true; });
+    one.textContent = c.line;
+    const more = document.createElement('details'), sum = document.createElement('summary'), dl = document.createElement('dl');
+    sum.textContent = 'подробнее';
+    for (const l of c.lines) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.head; dd.textContent = l.text; dl.append(dt, dd); }
+    more.append(sum, dl);
+    const ev = document.createElement('p'); ev.className = `cg-g-men cg-ev cg-ev-${c.evidence}`; ev.textContent = `Достоверность: ${EVIDENCE_RU[c.evidence]} (${c.evidenceText}).`;
+    box.append(x, k, h, one, more, ev);
   }
   /** The side a point belongs to: the side of the record that stands nearest it. */
   private sideAt(x: number, z: number): string {

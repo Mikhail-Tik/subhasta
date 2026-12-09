@@ -2,6 +2,20 @@ import { createHash } from 'node:crypto';
 import { type Plugin, runnerImport } from 'vite';
 import { defineConfig } from 'vitest/config';
 
+/* The shaders' prose stays in the source and leaves the page: in every template string tagged /* glsl *\/ the comments are cut and
+   the runs of spaces folded (line breaks are kept: the preprocessor's lines need them). Nothing else is touched. */
+const glslTrim = {
+  name: 'glsl-trim',
+  enforce: 'pre' as const,
+  transform(code: string, id: string) {
+    if (!id.endsWith('.ts') || !code.includes('/* glsl */')) return null;
+    return code.replace(/\/\* glsl \*\/ `([^`]*)`/g, (_m, body: string) => {
+      const out = body.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/[^\n]*/g, '$1').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n');
+      return `/* glsl */ \`${out}\``;
+    });
+  },
+};
+
 /* One page and the files beside it. The script is the engine; the fonts (WOFF2, as the packages ship them) are files next to it,
    read by the browser only for the faces a screen uses; every cartridge is cut into its core and its shelves (core/shelves.ts),
    files under era/<cartridge>/, read by the page when it needs them. Nothing is fetched from elsewhere.
@@ -61,7 +75,7 @@ function eras(): Plugin {
 
 export default defineConfig({
   base: './',
-  plugins: [eras()],
+  plugins: [glslTrim, eras()],
   build: {
     target: 'es2022',
     outDir: 'dist',
