@@ -263,9 +263,7 @@
        "flag": "S"
       }
      ],
-     "people": [
-      "napoleon"
-     ],
+     "people": [],
      "kind": "people"
     },
     {
@@ -458,11 +456,7 @@
        "flag": "S"
       }
      ],
-     "people": [
-      "napoleon",
-      "kutuzov",
-      "bagration"
-     ],
+     "people": [],
      "kind": "battle"
     }
    ],
@@ -838,8 +832,7 @@
       }
      ],
      "people": [
-      "bagration",
-      "barclay"
+      "bagration"
      ],
      "kind": "movement"
     },
@@ -879,9 +872,7 @@
        "flag": "S"
       }
      ],
-     "people": [
-      "alexander-i"
-     ],
+     "people": [],
      "kind": "diplomacy"
     }
    ],
@@ -989,8 +980,7 @@
       }
      ],
      "people": [
-      "alexander-i",
-      "napoleon"
+      "alexander-i"
      ],
      "kind": "decision"
     },
@@ -1061,8 +1051,7 @@
       }
      ],
      "people": [
-      "kutuzov",
-      "chichagov"
+      "kutuzov"
      ],
      "kind": "diplomacy"
     }
@@ -1204,7 +1193,6 @@
      ],
      "people": [
       "kutuzov",
-      "alexander-i",
       "tormasov"
      ],
      "kind": "movement"
@@ -1420,8 +1408,7 @@
       }
      ],
      "people": [
-      "osterman",
-      "napoleon"
+      "osterman"
      ],
      "kind": "battle"
     },
@@ -1738,8 +1725,7 @@
       }
      ],
      "people": [
-      "alexander-i",
-      "napoleon"
+      "alexander-i"
      ],
      "kind": "diplomacy"
     },
@@ -1774,7 +1760,9 @@
       }
      ],
      "people": [
-      "alexander-i"
+      "alexander-i",
+      "francis-i",
+      "frederick-william-iii"
      ],
      "kind": "diplomacy"
     }
@@ -1867,7 +1855,8 @@
      }
     ],
     "people": [
-     "alexander-i"
+     "alexander-i",
+     "karl-johan"
     ],
     "kind": "diplomacy"
    }
@@ -2532,5 +2521,8 @@
   "Номера глав в томах Богдановича по распознанному оглавлению читаются ненадёжно: ссылки названы по заголовкам глав и страницам.",
   "День свидания на Немане (13 (25) июня 1807 г.) на странице не прочитан; час («в час пополудни») и плот прочитаны (Богданович, т. 2). Второй день Бауцена, 9 (21) мая, прочитан (т. 4, с. 66–67).",
   "Узлы столиц Петербург, Москва, Лондон (и Берлин, Стокгольм, Константинополь) для пролога и эпилога не собраны: в доступных копиях не найдено текстов, которые можно сверить по странице. Вена — один очевидец; Париж закрыт по правилу трёх в главе «Париж»."
+ ],
+ "notes": [
+  "Люди сцены (`people`) — те, кто был на её месте в её день: из них строятся personIds событий хроники и остановки людей. Названный в титре, но отсутствующий (Наполеон в сцене «Тариф 1810 года») в список не входит."
  ]
 }
