@@ -71,7 +71,7 @@
 .cg-st-medal svg{width:100%;height:100%;display:block}
 
 /* on the globe: at the right, level with the caption, on a wide screen; over the caption on a phone (main.ts sets its foot) */
-.cg-st-globe{position:absolute;z-index:4;right:var(--side);bottom:calc(var(--bottom) + 5.6rem);width:min(25rem,30vw);text-align:right;transition:right .32s ease}
+.cg-st-globe{position:absolute;z-index:4;right:var(--side);bottom:calc(var(--bottom) + 5.6rem);width:min(26rem,30vw);text-align:right;transition:right .32s ease}
 .cg-st-globe .cg-st-kick,.cg-st-globe .cg-st-line{justify-content:flex-end}
 .cg-st-globe.cg-st-quiet{pointer-events:none}
 .cg-open-panel .cg-st-globe{right:calc(var(--side) + var(--panel))}

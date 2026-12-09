@@ -253,7 +253,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       playing: (on) => { fieldBar.showPlaying(on); filmRibbon.paused(!on); },
       sheet: (open) => { if (open) dock.open('pick'); else if (dock.current === 'pick') dock.close(); },
       onClean: (on) => { if (on) dock.close(); remeasure(); },
-      onFilm: (on) => { filming = on; filmSame(on); refresh(); },
+      onFilm: (on) => { filming = on; finds?.filming(on); filmSame(on); refresh(); },
     });
     shell.element.classList.add('cg-on-ground');
     ground.setLesson(lesson);
@@ -278,7 +278,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     fieldBar.setLive(null);
     finds?.ground(null);
     ground.dispose();
-    ground = null; filming = false;
+    ground = null; filming = false; finds?.filming(false);
     shell.element.classList.remove('cg-on-ground');
     if (stage.battle) relink(`#plan-${stage.battle.id}`);
     stage.resize();
@@ -422,7 +422,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         camera: stage.camera, canvas: shell.canvas, heightKm: () => (stage.battle ? 0 : stage.distanceKm),
         next: (to) => showLinks(to), dirty: () => { dirty = true; }, busy: () => !!takeTouch || !!pauses?.open,
       });
-      findsMoment(); if (ground) finds.ground(ground.world);
+      findsMoment(); finds.filming(filming); if (ground) finds.ground(ground.world);
     }).catch(() => { /* no finds: nothing else depends on them */ });
   };
   /* a touch on the globe as an answer: the point under the pointer on the unit sphere */

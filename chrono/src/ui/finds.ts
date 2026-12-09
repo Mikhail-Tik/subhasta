@@ -43,6 +43,8 @@ export interface FindsLayer {
   moment(m: Moment): void;
   /** the ground at 1:1 opened (its world) or closed (null) */
   ground(w: GroundWorld | null): void;
+  /** a film plays on the ground: its frames carry no rings (they come back when it ends) */
+  filming(on: boolean): void;
   open(id: string): void;
   close(): void;
 }
@@ -66,7 +68,7 @@ export function mountFinds(host: HTMLElement, ix: EraIndex, finds: Find[], act: 
   host.append(rings);
   const ringOf = new Map<string, HTMLButtonElement>();
   const v = new THREE.Vector3(), eye = new THREE.Vector3();
-  let world: GroundWorld | null = null, land: FindMarks | null = null;
+  let world: GroundWorld | null = null, land: FindMarks | null = null, film = false;
   let now: Moment = { chapterId: ix.chapters[0]?.id ?? '' }, shown: Find[] = [];
 
   const card = el('aside', 'cg-find'); card.hidden = true; card.setAttribute('aria-live', 'polite');
@@ -185,9 +187,10 @@ export function mountFinds(host: HTMLElement, ix: EraIndex, finds: Find[], act: 
     },
     ground(w: GroundWorld | null): void {
       land?.dispose(); land = null; world = w;
-      if (w) { land = new FindMarks(46, 0.95); w.scene.add(land.group); }
+      if (w) { land = new FindMarks(46, 0.95); land.group.visible = !film; w.scene.add(land.group); }
       place();
     },
+    filming(on: boolean): void { film = on; if (land) land.group.visible = !on; },
     open, close,
   };
 }
