@@ -5,10 +5,13 @@
 
    The weight by parts (the page is a first screen and parts read when they are needed, chrono/WORLD_STREAMING.md): the first
    screen — the page and everything asked for before its first frame is drawn (the script, the styles, the fonts, the cartridge's
-   core, the world's rivers), the globe's relief pictures counted apart for the record; the heaviest single part (a script part,
+   core, the world's rivers) — and the same with the globe's relief pictures read before that frame (level 0 of their pyramid,
+   globe/earth.ts); the heaviest single part (a script part,
    a shelf of a cartridge, a grid of a ground); what opening the ground of Moscow reads, for the record; and the number of files
    the preview artifact is published with. Then it walks the film in 40 steps and reports the heaviest frame by draw calls and
-   triangles, the room the titles take on the screen at their largest; on the ground at 1:1, its draw calls from every view and whether a second of the
+   triangles, the room the titles take on the screen at their largest, and whether five moments of the film draw the same globe
+   when the clock jumps to them as when it plays up to them, once the relief's tiles they want are in (the picture alone, at a
+   held resolution, hashes of the pixels); on the ground at 1:1, its draw calls from every view and whether a second of the
    battle draws the same frame when the clock jumps to it as when it plays up to it (five seconds, hashes of the pixels). The
    titles are measured twice: by what covers the globe (every visible line of text, the doors into the film among them, and the
    whole strip of the timeline) — that figure has the budget — and by the boxes of their blocks, for the record. The budgets are
@@ -25,7 +28,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const docs = join(here, '..', '..', 'docs');
 const pageFile = join(docs, 'chrono', 'index.html');
 /* the first screen ≤ 1500 KB replaces the one page ≤ 2500 KB of before (CLAUDE.md, section 10: budgets only tighten) */
-const BUDGET = { calls: 120, firstKb: 1500, partKb: 1000, previewFiles: 200, titlesShare: 0.15 };
+const BUDGET = { calls: 120, firstKb: 1500, firstWithReliefKb: 1800, partKb: 1000, previewFiles: 200, titlesShare: 0.15 };
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'audio/mp4', '.txt': 'text/plain; charset=utf-8' };
 
 function serve(root) {
@@ -105,7 +108,7 @@ if (!browser) {
   const firstKb = before.filter((g) => !picture(g)).reduce((n, g) => n + g.kb, 0), reliefKb = before.filter(picture).reduce((n, g) => n + g.kb, 0);
   rows.push(
     ['first screen: page, code, data, fonts', `${firstKb.toFixed(0)} KB (${before.filter((g) => !picture(g)).length} files)`, `≤ ${BUDGET.firstKb} KB`, firstKb <= BUDGET.firstKb],
-    ['first screen: the globe\'s relief pictures', `${reliefKb.toFixed(0)} KB`, 'for the record', true],
+    ['first screen with the relief pictures', `${(firstKb + reliefKb).toFixed(0)} KB (relief ${reliefKb.toFixed(0)})`, `≤ ${BUDGET.firstWithReliefKb} KB`, firstKb + reliefKb <= BUDGET.firstWithReliefKb],
   );
   console.log(`first screen: ${before.filter((g) => !picture(g)).map((g) => `${g.url.split('/').pop().replace(/[-.][\w-]{8,10}\.(js|css|json|woff2)$/, '.$1')} ${g.kb.toFixed(0)}`).join(', ')}`);
   const result = await page.evaluate(async () => {
@@ -148,6 +151,45 @@ if (!browser) {
     times.sort((a, b) => a - b);
     return { calls, triangles, heaviest, titles, widest, blocks, medianMs: times[times.length >> 1], scale: c.stage.stats.scale };
   });
+  /* determinism on the globe (CLAUDE.md, section 10): a moment of the film, its relief's tiles in, is the same picture whether the
+     clock jumped to it or played up to it through the moments before (other tiles read, faded and put away on the way). The
+     picture alone (the canvas; the labels are the page's), at a held resolution — the device's pace moves it otherwise */
+  let globeSame = null;
+  {
+    await page.setViewportSize({ width: 960, height: 540 });
+    await page.evaluate(() => window.__chrono.stage.holdScale(1));
+    const { createHash } = await import('node:crypto');
+    const settle = () => page.evaluate(async () => {
+      const c = window.__chrono, frame = () => new Promise((r) => requestAnimationFrame(() => r()));
+      const t0 = performance.now();
+      for (;;) {
+        await frame();
+        if (!c.stage.tilesPending && !c.stage.refining && !c.clock.busy && !c.stage.steering && performance.now() - t0 > 300) return true;
+        if (performance.now() - t0 > 90000) return false;
+      }
+    });
+    const shot = async () => {
+      const style = await page.addStyleTag({ content: 'body *{visibility:hidden!important} canvas{visibility:visible!important}' });
+      const png = await page.screenshot();
+      await style.evaluate((n) => n.remove());
+      return createHash('sha1').update(png).digest('hex');
+    };
+    globeSame = [];
+    for (const t of [0.12, 0.33, 0.47, 0.62, 0.86]) {
+      await page.evaluate((t) => window.__chrono.seek(t), t);
+      const okA = await settle(); const a = await shot();
+      await page.evaluate((t) => window.__chrono.seek(t - 0.04), t);
+      await settle();
+      await page.evaluate(async (t) => {
+        const c = window.__chrono, frame = () => new Promise((r) => requestAnimationFrame(() => r()));
+        for (let k = 1; k <= 16; k++) { c.clock.scrubTo(t - 0.04 + 0.04 * k / 16); await frame(); await frame(); }
+      }, t);
+      const okB = await settle(); const b = await shot();
+      globeSame.push(okA && okB && a === b);
+    }
+    await page.evaluate(() => window.__chrono.stage.holdScale(null));
+    await page.setViewportSize({ width: 1920, height: 1080 });
+  }
   /* the measured battlefield at 1:1, where the cartridge has one: its frames from every view it offers */
   const ground = await page.evaluate(async () => {
     const link = document.querySelector('.cg-alt a[href="#ground"]');
@@ -225,6 +267,7 @@ if (!browser) {
     ['page errors', errors.length, '0', errors.length === 0],
     ['frame, median (software rendering here)', `${result.medianMs.toFixed(1)} ms`, 'measure on the device', true],
   );
+  if (globeSame) rows.push(['the globe, its tiles in: jumped to = played to', `${globeSame.filter(Boolean).length} of ${globeSame.length} frames alike`, 'all', globeSame.every(Boolean)]);
   if (same) rows.push(['the ground: a second jumped to = played to', `${same.filter(Boolean).length} of ${same.length} frames alike`, 'all', same.every(Boolean)]);
   if (ground?.failed) rows.push(['draw calls, the ground at 1:1', 'did not open', `≤ ${BUDGET.calls}`, false]);
   else if (ground) rows.push(

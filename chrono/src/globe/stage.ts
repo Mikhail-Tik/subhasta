@@ -110,6 +110,7 @@ export class Stage {
   /** The camera's distance in kilometres in the last frame, for the altimeter. */
   distanceKm = 0;
   ready = false;
+  private frameInfo = { calls: 0, triangles: 0 };
 
   constructor(private readonly canvas: HTMLCanvasElement, private readonly ix: EraIndex, private readonly opts: StageOptions) {
     this.light = matchMedia('(pointer: coarse)').matches || ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 4;
@@ -215,6 +216,10 @@ export class Stage {
   }
   /** True while the director's camera is still on its way. */
   get steering(): boolean { return this.cam !== null && !this.settled; }
+  /** True while a tile of the relief came in or is fading: the page keeps drawing until the picture rests. */
+  get refining(): boolean { return this.earth.refining; }
+  /** True while a tile the frame wants is still on its way (the tools wait for it before a picture is compared). */
+  get tilesPending(): boolean { return this.earth.pending; }
 
   async load(onStep: (done: number) => void): Promise<void> {
     await this.earth.build(this.renderer, this.opts.textures, this.theatre, this.light, onStep);
@@ -355,6 +360,8 @@ export class Stage {
     this.easeHand(dt);
     const pose = this.place(this.free && !this.field.battle ? this.stepFree(dt) : this.steer(frame, dt));
     this.distanceKm = pose.distance;
+    /* the relief's tiles this camera wants: read, faded in, the others faded out (globe/earth.ts) */
+    this.earth.update(this.camera, pose.distance);
     /* a battlefield's plate comes up as the camera comes down to it; the rest of the map steps back */
     const b = this.field.battle;
     this.fieldOpacity = b ? smoothstep(b.extentKm * 9, b.extentKm * 4.2, pose.distance) : 0;
@@ -389,6 +396,7 @@ export class Stage {
     const flags = this.pins.update(this.camera, this.width, this.height, onField || this.lesson ? 0 : frame.titles, keep.concat(spots));
     const marks = this.figures.update(frame, this.camera, this.width, this.height, pose.distance, keep.concat(flags, spots), onField, this.lesson ? 2 : Infinity);
     this.labels.update(this.camera, this.width, this.height, pose.distance, frame.chapterIndex, place, all.concat(flags, marks, spots), this.lesson ? Math.max(1, 5 - marks.length) : Infinity);
+    this.frameInfo = { calls: this.renderer.info.render.calls, triangles: this.renderer.info.render.triangles };
     this.pace(dt);
   }
 
@@ -562,16 +570,22 @@ export class Stage {
   }
 
   /* ---- sixty frames a second: if a device cannot hold them, it draws fewer pixels, not fewer frames ---- */
+  /** Holds the picture's resolution (a measurement compares two frames: the resolution that follows the device's pace must not
+   *  move between them); null lets it follow again. */
+  holdScale(scale: number | null): void {
+    this.held = scale;
+    if (scale !== null && scale !== this.renderScale) { this.renderScale = scale; this.resize(); this.owed = true; }
+  }
+  private held: number | null = null;
   private pace(dt: number): void {
-    if (dt <= 0 || dt > 0.25) return;
+    if (dt <= 0 || dt > 0.25 || this.held !== null) return;
     if (dt > 1 / 42) { this.slow++; this.fast = 0; } else if (dt < 1 / 57) { this.fast++; this.slow = Math.max(0, this.slow - 1); }
     if (this.slow > 24 && this.renderScale > 0.55) { this.renderScale = Math.max(0.55, this.renderScale - 0.12); this.slow = 0; this.resize(); this.owed = true; }
     else if (this.fast > 420 && this.renderScale < 1) { this.renderScale = Math.min(1, this.renderScale + 0.06); this.fast = 0; this.resize(); this.owed = true; }
   }
 
-  get stats(): { scale: number; calls: number; triangles: number } {
-    return { scale: this.renderScale, calls: this.renderer.info.render.calls, triangles: this.renderer.info.render.triangles };
-  }
+  /** The last frame's draw calls and triangles (a tile of the relief baked between two frames is not the frame's). */
+  get stats(): { scale: number; calls: number; triangles: number } { return { scale: this.renderScale, ...this.frameInfo }; }
 
   dispose(): void {
     this.earth.dispose(); this.air.dispose(); this.rivers.dispose(); this.ribbons.dispose(); this.labels.dispose(); this.pins.dispose(); this.glow.dispose();

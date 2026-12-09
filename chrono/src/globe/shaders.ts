@@ -8,29 +8,37 @@ export const QUAD_VERT = /* glsl */ `
 varying vec2 vUv;
 void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 
-/* rgb: the land and the sea in the map's grade, unlit; a: how much of the pixel is water */
+/* rgb: the land and the sea in the map's grade, unlit; a: how much of the pixel is water. A piece of the earth at a time (a tile of the
+   relief's pyramid, globe/earth.ts): `mapRect` of the relief's picture is baked onto the piece, which is `rect` of the whole earth;
+   the hillshade is `shadeTex` of its own picture and covers `shadeWorld` of the earth (a tile's margins round its piece, so that
+   every pixel reads its neighbours as a bake of the whole would) */
 export const BAKE_FRAG = /* glsl */ `
 precision highp float;
 uniform sampler2D map, shade;
-uniform vec2 texel;
+uniform vec2 texel;           /* a pixel of the relief's picture, in its uv */
+uniform float spread;         /* the step of the water's and the rivers' look-round, in those pixels: 2.2 at 4096 px the earth, as many 4k pixels at any level */
 uniform vec4 rect;            /* where this piece lies on the whole earth: u0, v0, u1, v1 */
+uniform vec4 mapRect, shadeWorld, shadeTex;
 varying vec2 vUv;
 float lum(vec3 c){ return dot(c, vec3(.299, .587, .114)); }
 float wm(vec2 u){ vec3 c = texture2D(map, u).rgb; return smoothstep(.012, .075, c.b - max(c.r, c.g)); }
 /* how much a colour looks like a painted river against the land round it: darker, and bluer than that land */
 float th(vec3 q, vec3 avg){ return smoothstep(.03, .11, avg.r - q.r) * smoothstep(0.0, .05, (q.b - q.r) - (avg.b - avg.r)); }
 void main(){
-  vec3 c = texture2D(map, vUv).rgb;
+  vec2 mu = mix(mapRect.xy, mapRect.zw, vUv);
+  vec3 c = texture2D(map, mu).rgb;
   /* the shade (hillshade, 4k for the whole earth) is soft-sampled: read through the sharp theatre tiles its texels drew river
      valleys as stepped grooves */
   vec2 su = mix(rect.xy, rect.zw, vUv);
+  vec2 sk = (shadeTex.zw - shadeTex.xy) / (shadeWorld.zw - shadeWorld.xy);
+  vec2 sp = shadeTex.xy + (su - shadeWorld.xy) * sk;
   float sr = 0.0;
-  for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) sr += texture2D(shade, su + vec2(float(i) / 4096.0, float(j) / 2048.0) * 1.3).r;
+  for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) sr += texture2D(shade, sp + vec2(float(i) / 4096.0, float(j) / 2048.0) * 1.3 * sk).r;
   sr /= 9.0;
   float wa = 0.0;
   vec3 avg = vec3(0.0);
   for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) {
-    vec2 u = vUv + vec2(float(i), float(j)) * texel * 2.2;
+    vec2 u = mu + vec2(float(i), float(j)) * texel * spread;
     wa += wm(u); avg += texture2D(map, u).rgb;
   }
   wa /= 25.0; avg /= 25.0;
@@ -39,7 +47,7 @@ void main(){
      embossed frontier beside them. The land's colour is the mean of the neighbours that are not darker than the neighbourhood. */
   vec3 la = vec3(0.0); float ls = 0.0;
   for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) {
-    vec3 q = texture2D(map, vUv + vec2(float(i), float(j)) * texel * 2.2).rgb;
+    vec3 q = texture2D(map, mu + vec2(float(i), float(j)) * texel * spread).rgb;
     float w = step(avg.r - .03, q.r);
     la += q * w; ls += w;
   }
@@ -47,7 +55,7 @@ void main(){
   float thread = th(c, avg);
   for (int k = 0; k < 4; k++) {
     vec2 d = k == 0 ? vec2(1., 0.) : k == 1 ? vec2(-1., 0.) : k == 2 ? vec2(0., 1.) : vec2(0., -1.);
-    thread = max(thread, .85 * th(texture2D(map, vUv + d * texel).rgb, avg) * step(.015, avg.r - c.r));
+    thread = max(thread, .85 * th(texture2D(map, mu + d * texel).rgb, avg) * step(.015, avg.r - c.r));
   }
   thread *= 1.0 - smoothstep(.22, .42, wa);
   c = mix(c, ls > .5 ? la / ls : avg, thread);
@@ -63,15 +71,23 @@ void main(){
   gl_FragColor = vec4(col, water);
 }`;
 
+/* a tile's place in its level's picture, emptied when no frame wants it */
+export const CLEAR_FRAG = /* glsl */ `
+precision highp float;
+void main(){ gl_FragColor = vec4(0.0); }`;
+
 export const EARTH_VERT = /* glsl */ `
 varying vec2 vUv; varying vec3 vP;
 void main(){ vUv = uv; vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 
+/* the relief's pyramid (globe/earth.ts): level 0 everywhere; level 1 over it, a tile at a time as it fades in (`fadeHigh`, one
+   texel a 45° tile); level 2 over the era's theatre, the same (`fadeNear`, one texel a 22.5° tile of its window). Every level is
+   read on every pixel, so that the screen's derivatives — the pictures' sharpness — are the same wherever a tile ends */
 export const EARTH_FRAG = /* glsl */ `
 precision highp float;
-uniform sampler2D baked, bakedNear;
+uniform sampler2D baked, bakedHigh, fadeHigh, bakedNear, fadeNear;
 uniform vec4 nearRect;        /* the theatre of the era, kept sharper: u0, v0, u1, v1 */
-uniform float nearOn;
+uniform float nearOn, highOn;
 uniform vec3 sun, camP, haze, tint;
 uniform float snow, saturation, exposure;
 varying vec2 vUv; varying vec3 vP;
@@ -79,11 +95,12 @@ float lum(vec3 c){ return dot(c, vec3(.299, .587, .114)); }
 void main(){
   vec3 n = normalize(vP);
   vec4 b = texture2D(baked, vUv);
+  b = mix(b, texture2D(bakedHigh, vUv), highOn * texture2D(fadeHigh, vUv).r);
   vec2 p = (vUv - nearRect.xy) / (nearRect.zw - nearRect.xy);
-  if (nearOn > .5 && p.x > 0. && p.x < 1. && p.y > 0. && p.y < 1.) {
-    float e = smoothstep(0., .04, p.x) * smoothstep(1., .96, p.x) * smoothstep(0., .04, p.y) * smoothstep(1., .96, p.y);
-    b = mix(b, texture2D(bakedNear, p), e);
-  }
+  vec2 pc = clamp(p, 0., 1.);
+  float inside = step(0., p.x) * step(p.x, 1.) * step(0., p.y) * step(p.y, 1.);
+  float e = smoothstep(0., .04, p.x) * smoothstep(1., .96, p.x) * smoothstep(0., .04, p.y) * smoothstep(1., .96, p.y);
+  b = mix(b, texture2D(bakedNear, pc), nearOn * inside * e * texture2D(fadeNear, pc).r);
   float water = b.a;
   float l = lum(b.rgb);
   vec3 land = mix(vec3(l), b.rgb, saturation) * mix(vec3(1.0), tint / vec3(.56, .52, .42), .5);

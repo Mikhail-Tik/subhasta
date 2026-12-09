@@ -637,7 +637,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (!stage.ready || ground) return;
     /* «Смотреть фильм»: the flight back to the beginning first, then the film plays */
     if (wantPlay && !clock.busy) { wantPlay = false; clock.play(); dirty = true; }
-    if (!dirty && !clock.busy && !stage.handActive && !stage.steering) return;
+    if (!dirty && !clock.busy && !stage.handActive && !stage.steering && !stage.refining) return;
     dirty = false;
     const frame = clock.update(dt);
     shell.update(frame);
