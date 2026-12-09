@@ -17,11 +17,10 @@ const twice = (g: Ground, plan: NonNullable<ReturnType<typeof readPlan>>): boole
   const part = { ...plan.city!, blocks: plan.city!.blocks.slice(0, 120) };
   const hash = (): string => {
     const c = new City(g, part, plan.masonry, new THREE.MeshBasicMaterial(), { uTime: { value: 0 } });
-    const geo = (c.group.children[0] as THREE.Mesh).geometry, h = createHash('sha256');
-    for (const name of ['position', 'color', 'aBurn']) { const a = geo.getAttribute(name).array as ArrayLike<number> & { buffer: ArrayBuffer; byteOffset: number; byteLength: number }; h.update(new Uint8Array(a.buffer, a.byteOffset, a.byteLength)); }
-    h.update(new Uint8Array((geo.index!.array as Uint32Array).buffer));
+    const geo = (c.group.children[0] as THREE.Mesh).geometry;
+    const arrays = [...['position', 'color', 'aBurn'].map((name) => geo.getAttribute(name).array), geo.index!.array] as unknown as Uint8Array[];
     c.dispose();
-    return h.digest('hex');
+    return arrays.map((a) => createHash('sha256').update(new Uint8Array(a.buffer, a.byteOffset, a.byteLength)).digest('hex')).join();
   };
   return hash() === hash();
 };
