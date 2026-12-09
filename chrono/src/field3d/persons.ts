@@ -395,7 +395,9 @@ export class Persons {
       body.pos.push(...world(p)); body.nrm.push(...dir([b.nrm[i * 3]!, b.nrm[i * 3 + 1]!, b.nrm[i * 3 + 2]!]));
       top = Math.max(top, p[1] * k);
       const c = look.colours.get(part);
-      if (c) { const col = new THREE.Color(c); body.col.push(col.r, col.g, col.b); body.hatch.push(0); } else { body.col.push(0.6, 0.58, 0.55); body.hatch.push(1); }
+      /* a colour no source names takes the neutral tone of the army's figures without a plate (crowd.ts), not a hatching:
+         the card says it is a reconstruction (the owner's decision of 8 December 2026 — nothing on the screen reads as unfinished) */
+      if (c) { const col = new THREE.Color(c); body.col.push(col.r, col.g, col.b); body.hatch.push(0); } else { const n = new THREE.Color('#6f6b64'); body.col.push(n.r, n.g, n.b); body.hatch.push(0); }
       body.win.push(from, to);
       if (bone === B.head) { body.pivot.push(...world(neck)); body.axis.push(0, 1, 0); body.wave.push(how === 'seated' ? 0.14 : 0.42, 0.37, seed); }
       else if (horse && (bone === B.neck || bone === B.hhead)) { body.pivot.push(...world([0, 1.38, -0.62])); body.axis.push(...dir([1, 0, 0])); body.wave.push(0.07, 0.9, seed * 1.9); }

@@ -3,8 +3,8 @@
    «Фильм» on the ground's bar of time hands the camera and the pace of the clock to the director, who plays the battle shot by
    shot by the phases of the package (field3d/cut.ts, the cutting list): the wide shot of the phase's place, a man's eye at a
    unit that attacks or holds, the camera behind a column or beside the cavalry in the last run of an attack, the view from the
-   headquarters. Each shot carries one line of the story — the phase as the package words it, with its hour as the source says
-   it and the source itself — and the battle's time on the clock.
+   headquarters. Each shot carries one line of the story — the phase as the package words it — and the battle's time on the clock;
+   its hour as the source says it, the source itself and its marks are one touch away («Источник», ui/source.ts).
 
    The camera and the pace are functions of the battle's minute: rewound to 08:01 the film shows the frame it showed when it
    played through 08:01. A jump of the clock (a phase's tick, the bar dragged, the presenter's remote) is eased in on a damped
@@ -25,6 +25,7 @@ import type { Crowd } from './crowd';
 import { bodiesOf, Cut, damp, fly, type CutScene, type Pose, Reel, type ShotKind } from './cut';
 import type { Ground } from './ground';
 import type { Narrator } from './narrator';
+import { bare, sourceButton } from '../ui/source';
 import './director.css';
 
 export interface DirectorOptions {
@@ -67,12 +68,6 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text?: s
   return e;
 };
 const two = (n: number): string => String(n).padStart(2, '0');
-/** «×17», «×1 300»: the pace in two figures */
-function pace(r: number): string {
-  if (!(r > 0)) return '';
-  const p = 10 ** Math.max(0, Math.floor(Math.log10(r)) - 1), v = Math.round(r / p) * p;
-  return `×${v.toLocaleString('ru-RU')}`;
-}
 
 export class Director {
   readonly cut: Reel;
@@ -95,6 +90,8 @@ export class Director {
   private readonly left = el('span', 'cg-fm-left');
   private readonly sync = el('button', 'cg-fm-sync');
   private readonly exit = el('button', 'cg-fm-exit', 'Выйти из фильма');
+  /** the titles' corner under the day: the page puts its ribbon «В это же время» here (ui/sametime.ts) */
+  readonly same = el('div', 'cg-fm-same');
   private readonly eye = new THREE.Vector3();
   private last: Pose | null = null;
   private lastM = Number.NaN;
@@ -109,7 +106,7 @@ export class Director {
     if (next && next.kind !== 'dark') out.push(next.pose(next.a, 0).eye);
     return out;
   }
-  private shown = { scene: -2, shot: -1, day: '', hhmm: '', pace: '', left: '', paused: false, dark: '', kind: '' as ShotKind | '' };
+  private shown = { scene: -2, shot: -1, day: '', hhmm: '', left: '', paused: false, dark: '', kind: '' as ShotKind | '' };
   private paused = false;
   private down: { x: number; y: number } | null = null;
   private readonly day0: number;
@@ -162,18 +159,19 @@ export class Director {
     }
     if (index !== sh.shot) { sh.shot = index; this.kick.textContent = shot.label; }
     if (cut.scenes.indexOf(scene) !== sh.scene) { sh.scene = cut.scenes.indexOf(scene); this.caption(scene); }
-    /* the battle's clock and its day in both styles; the pace of the film beside it */
-    /* only what the record knows (field3d/when.ts): a scene whose source names no day shows its month and year, one that names
-       no hour shows no clock */
+    /* the battle's clock: only what the record knows (field3d/when.ts) — a scene whose source names no day shows its month and
+       year, one that names no hour shows no clock */
     const ph = scene.phase >= 0 ? this.o.battle.phases[scene.phase] : undefined, known = ph ? knownOf(ph) : 'hour';
     const t = ((Math.floor(sec) % 86400) + 86400) % 86400, hhmm = known === 'hour' ? `${two(Math.floor(t / 3600))}:${two(Math.floor((t % 3600) / 60))}` : '';
     if (hhmm !== sh.hhmm) { sh.hhmm = hhmm; this.time.textContent = hhmm; }
-    const iso = jdnToIso(this.day0 + Math.floor(m / 1440)), p = this.paused ? 'пауза' : this.directing ? `время ${pace(cut.rate(m))}` : `время ×${rate}`;
+    /* the day in both styles, or the month and the year where the record names no day; the pace of the film is the layer of
+       knowledge's («О проекте и источниках»), not the picture's */
+    const iso = jdnToIso(this.day0 + Math.floor(m / 1440));
     const dayText = known === 'month' && ph ? monthText(ph, `${['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'][Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)} г.`) : formatDualDay(iso, ' г.', this.o.ix.dual);
-    if (dayText !== sh.day || p !== sh.pace) {
-      sh.pace = p;
-      if (dayText !== sh.day) { sh.day = dayText; this.sync.textContent = `В это же время · ${dayText}`; }
-      this.date.textContent = `${dayText} · ${p}`;
+    if (dayText !== sh.day) {
+      sh.day = dayText;
+      this.sync.textContent = `В это же время · ${dayText}`;
+      this.date.textContent = dayText;
     }
     /* the run of the film: done, where, and how long is left */
     const done = cut.timeAt(m), f = done / Math.max(1e-6, cut.seconds);
@@ -242,31 +240,23 @@ export class Director {
     const b = this.o.battle, k = scene.phase, p = k >= 0 ? b.phases[k] : undefined, air = scene.air;
     this.line.replaceChildren();
     this.line.hidden = !p && !air;
+    /* on the screen the story alone — the title and the words; the edition, the page, the marks and how the hour was read are
+       one touch away («Источник», the layer of knowledge) */
     if (air && !p) {
-      /* a scene of the air: the span's own words, how its hours were read, its first source */
       const text = el('p', '');
-      text.append(el('b', '', air.text), el('span', '', air.timing ?? ''));
-      const src = this.o.ix.provenance(air.provenance[0]!);
+      text.append(el('b', '', air.text));
       const cap = el('figcaption', '');
-      const who = src.author_or_institution && src.author_or_institution.length <= 60 ? `${src.author_or_institution}. ` : '';
-      cap.append(el('span', 'cg-fm-when', air.evidence === 'documented' ? 'подтверждено' : air.evidence === 'mentioned' ? 'упоминается' : 'реконструкция'),
-        document.createTextNode(` · ${who}${src.title.split(' — ')[0]!.replace(/\s*[(;].*$/, '')} · ${air.provenance[0]!.citationDetail}`));
-      cap.title = `${src.title}. ${src.citation_detail}`;
+      cap.append(sourceButton(this.o.ix, { about: air.text, provenance: air.provenance, evidence: air.evidence, ...(air.timing ? { timing: air.timing } : {}) }));
       this.line.append(text, cap);
       this.line.lang = 'ru';
       return;
     }
     if (!p) return;
+    const words = bare(p.text);
     const text = el('p', '');
-    const head = el('b', '', p.title);
-    text.append(head, el('span', '', p.text));
-    const src = this.o.ix.provenance(p.provenance);
+    text.append(el('b', '', p.title), el('span', '', words.text));
     const cap = el('figcaption', '');
-    const who = src.author_or_institution && src.author_or_institution.length <= 60 ? `${src.author_or_institution}. ` : '';
-    /* the source by its author and its title up to the notes in brackets; the place in it under the pointer */
-    const title = src.title.split(' — ')[0]!.replace(/\s*[(;].*$/, '');
-    cap.append(el('span', 'cg-fm-when', p.timeLabel ?? p.time), document.createTextNode(` · ${who}${title} · ${src.certainty}`));
-    cap.title = `${src.title}. ${src.citation_detail}`;
+    cap.append(sourceButton(this.o.ix, { about: p.title, provenance: [p.provenance], timing: p.timeLabel ?? p.time, translated: words.translated, ...(p.evidence ? { evidence: p.evidence } : {}) }));
     this.line.append(text, cap);
     this.line.lang = 'ru';
   }
@@ -282,8 +272,8 @@ export class Director {
     const head = el('header', 'cg-fm-head');
     const kick = el('p', 'cg-fm-kick');
     kick.append(el('span', 'cg-fm-name', name), this.kick);
-    const note = el('p', 'cg-fm-note', 'Планы выбраны редакцией по фазам пакета; текст и источник — пакета. Камеру можно взять мышью — фильм подождёт.');
-    head.append(kick, this.time, this.date, note);
+    /* how the film is made (the shots chosen by the editors, the pace of its time) is said in «О проекте и источниках» */
+    head.append(kick, this.time, this.date, this.same);
     this.line.setAttribute('aria-live', 'polite');
     /* the bar: play, the run of the film with a tick a phase, the time left, the day's synchrony when paused, the way out */
     this.play.type = 'button'; this.play.append(el('i', ''));

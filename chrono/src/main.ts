@@ -24,6 +24,7 @@ import type { See } from './core/fieldpauses';
 import type { FindsLayer } from './ui/finds';
 import type { EntityRef } from './core/links';
 import type { LatLng } from './core/math';
+import { sameTimeOf } from './core/sametime';
 import { readGrounds } from './field3d/manifest';
 import type { FieldView } from './field3d/view';
 import type { Spot } from './globe/spots';
@@ -33,6 +34,7 @@ import { Stage } from './globe/stage';
 import { PALETTE } from './globe/tokens';
 import { type RiverData, riversOf } from './globe/riverpack';
 import { Altimeter } from './ui/altimeter';
+import { About } from './ui/about';
 import type { Contents } from './ui/contents';
 import { loadScenes, type SceneRecord } from './core/scenes';
 import type { SceneStage } from './field3d/scene';
@@ -45,11 +47,14 @@ import type { LinksPanel } from './ui/links';
 import type { PausePanel } from './ui/pause';
 import type { Room } from './ui/room';
 import { pinsOf, routeOfHash, type Route } from './ui/roomdoor';
+import { SameTimeRibbon } from './ui/sametime';
 import { ScrollTrack } from './ui/scroll';
+import { SOURCE_EVENT, type SourceNote, SourceSheet } from './ui/source';
 import { Shell } from './ui/shell';
 import type { TacticsPanel } from './ui/tactics';
 import { Timeline } from './ui/timeline';
 import './ui/styles/dock.css';
+import './ui/styles/knowledge.css';
 
 declare global { interface Window { __CHRONO_TEX?: string; __CHRONO_AUDIO?: string; __CHRONO_ERA?: string; __chrono?: unknown } }
 
@@ -101,6 +106,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   const key = ix.pkg.factions.filter((f) => onFields.has(f.id)).map((f) => ({ name: f.label, colour: `#${PALETTE[f.color].toString(16).padStart(6, '0')}` }));
   /* the ground at 1:1: the same strip of hours, the globe waits while it draws */
   let ground: FieldView | null = null;
+  /* the film of a battle or a town plays on the ground: one strip, the film's own (the hours and the view wait) */
+  let filming = false;
   const hasGround = (id: string): boolean => grounds.some((g) => g.battleId === id);
   /* 2.3 — the permanent link to a moment and its eyes on the ground: #ground-<battle>-<HHMM>-<eyes> (letters, digits and hyphens
      only, so it survives an artifact's link as well as the site's); a battle's plan: #plan-<battle> */
@@ -164,6 +171,60 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     syncDay(m);
     dock.open('sync');
   };
+
+  /* «В это же время» in every scene of a film (core/sametime.ts, ui/sametime.ts): on the globe beside the caption; in a battle's or
+     a town's film in its titles' corner, under the day. A touch on a line: the globe looks at its place; in a film, its page in the
+     reading room. Paused, the ribbon offers the whole day — the sheet «В это же время». */
+  const globeRibbon = new SameTimeRibbon('globe', {
+    go: (l) => { if (l.at) { stage.glance(l.at.lat, l.at.lng); touched(); } else withRoom((r) => r.go(l.open as Route)); },
+    all: () => dock.open('sync'),
+  });
+  shell.element.append(globeRibbon.element);
+  const filmRibbon = new SameTimeRibbon('film', {
+    go: (l) => withRoom((r) => r.go(l.open as Route)),
+    all: () => openSameTime(fieldBar.value),
+  });
+  let globeSameKey = '';
+  const globeSame = (frame: Frame): void => {
+    const key = `${Math.floor(frame.day)}|${frame.key.index}|${ix.has('synchrony') ? 1 : 0}`;
+    if (key !== globeSameKey) {
+      globeSameKey = key; shell.stale();
+      /* two lines over the globe (it keeps its room: CLAUDE.md, раздел 3), up to three in a film's titles' corner */
+      globeRibbon.set(sameTimeOf(ix, frame.day, frame.where.coord ?? frame.at, frame.chapterIndex, 2), key);
+    }
+    /* it comes up once the scene's own line is in, and leaves with it (a function of the frame, as the titles are) */
+    const o = Math.max(0, Math.min(1, (frame.titles - 0.55) / 0.45)), op = (o * o * (3 - 2 * o)).toFixed(3);
+    if (globeRibbon.element.style.opacity !== op) { globeRibbon.element.style.opacity = op; globeRibbon.element.classList.toggle('cg-st-quiet', o < 0.5); }
+    globeRibbon.paused(!clock.playing);
+  };
+  /** On a phone the ribbon stands over the caption and over the camera's chip; on a wide screen the styles place it. Asked whenever
+   *  the titles' room is measured again (a new scene, «Подробнее», a panel, a turn of the phone). */
+  const placeGlobeSame = (): void => {
+    const e = globeRibbon.element;
+    if (!narrow.matches) { e.style.removeProperty('bottom'); return; }
+    let top = innerHeight;
+    for (const sel of ['.cg-film', '.cg-chip-alt']) {
+      const x = shell.element.querySelector<HTMLElement>(sel);
+      if (!x || x.hidden || getComputedStyle(x).display === 'none') continue;
+      const r = x.getBoundingClientRect();
+      if (r.height && r.top < top) top = r.top;
+    }
+    e.style.bottom = `${Math.round(innerHeight - top + 10)}px`;
+  };
+  const filmSame = (on: boolean): void => {
+    if (!on) { filmRibbon.element.remove(); filmRibbon.clear(); return; }
+    const slot = ground?.filmSlot;
+    if (slot) { slot.append(filmRibbon.element); filmSameAt(fieldBar.value); }
+    /* the grid's headlines: a film opened by its link may come before the page has rested */
+    ix.need('synchrony').catch(() => {});
+  };
+  const filmSameAt = (m: number): void => {
+    const b = stage.battle, day = battleDay(m);
+    if (!b || Number.isNaN(day)) return;
+    filmRibbon.set(sameTimeOf(ix, day, b.centre, sampleFrame(ix, ix.tOfDay(day)).chapterIndex), `${Math.floor(day)}|${b.id}|${ix.has('synchrony') ? 1 : 0}`);
+  };
+  /* the grid's headlines come with its shelf: the ribbons read the moment again */
+  ix.onShelf((shelf) => { if (shelf !== 'synchrony') return; globeSameKey = ''; if (filming) filmSameAt(fieldBar.value); });
   /** The ground at 1:1; `film`: the battle's film from its first phase once the ground is up. */
   let groundAsk = 0, fieldEngine: typeof import('./field3d/view') | null = null;
   const openGround = (film = false): void => {
@@ -192,9 +253,10 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       sameTime: (mm) => openSameTime(mm),
       inset: () => insets,
       strip: fieldBar.slot, seconds: fieldBar.seconds, tools: shell.tools,
-      playing: (on) => fieldBar.showPlaying(on),
+      playing: (on) => { fieldBar.showPlaying(on); filmRibbon.paused(!on); },
       sheet: (open) => { if (open) dock.open('pick'); else if (dock.current === 'pick') dock.close(); },
       onClean: (on) => { if (on) dock.close(); remeasure(); },
+      onFilm: (on) => { filming = on; finds?.filming(on); filmSame(on); refresh(); },
     });
     shell.element.classList.add('cg-on-ground');
     ground.setLesson(lesson);
@@ -205,7 +267,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       if (ground !== g) return;
       /* its sheets, framed by the dock while the ground is open; none of them opens by itself */
       const p = g.panels;
-      dock.add({ id: 'view', label: 'Вид и слои', short: 'Вид', order: 40, panel: p.card, shown: () => !!ground, hint: 'Куда смотреть, слои, мерка, качество картинки, воздух этого часа' });
+      dock.add({ id: 'view', label: 'Вид и слои', short: 'Вид', order: 40, panel: p.card, shown: () => !!ground && !filming, hint: 'Куда смотреть, слои, мерка, качество картинки, воздух этого часа' });
       dock.add({ id: 'pick', label: 'Запись', order: 70, panel: p.pick, transient: true, close: () => ground?.unpick() });
       if (p.lesson) dock.add({ id: 'ground-lesson', label: 'Урок', order: 20, panel: p.lesson, shown: () => !!ground, hint: 'Урок на земле: чьими глазами, что видно отсюда, что скрыто, что знали только из донесений' });
       refresh(); groundLink();
@@ -274,7 +336,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     fieldBar.setLive(null);
     finds?.ground(null);
     ground.dispose();
-    ground = null;
+    ground = null; filming = false; finds?.filming(false);
     shell.element.classList.remove('cg-on-ground');
     if (stage.battle) relink(`#plan-${stage.battle.id}`);
     stage.resize();
@@ -282,7 +344,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     dirty = true;
   };
   const fieldBar = new FieldBar(shell.element, ix.dual, key, {
-    minutes: (m) => { stage.battleMinutes = m; ground?.setMinutes(m); sceneNow?.stage?.at(m); tactics?.update(m); groundLink(); syncDay(m); findsMoment(); dirty = true; },
+    minutes: (m) => { stage.battleMinutes = m; ground?.setMinutes(m); sceneNow?.stage?.at(m); tactics?.update(m); groundLink(); syncDay(m); findsMoment(); if (filming) filmSameAt(m); dirty = true; },
     details: (id) => withRoom((r) => r.go({ kind: 'battle', id })),
     touched,
     phases: () => dock.open('hours'),
@@ -418,7 +480,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         camera: stage.camera, canvas: shell.canvas, heightKm: () => (stage.battle ? 0 : stage.distanceKm),
         next: (to) => showLinks(to), dirty: () => { dirty = true; }, busy: () => !!takeTouch || !!pauses?.open,
       });
-      findsMoment(); if (ground) finds.ground(ground.world);
+      findsMoment(); finds.filming(filming); if (ground) finds.ground(ground.world);
     }).catch(() => { /* no finds: nothing else depends on them */ });
   };
   /* a touch on the globe as an answer: the point under the pointer on the unit sphere */
@@ -495,12 +557,20 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     open: () => { readyLinks().then((l) => { if (dock.current === 'links' && !l.current) l.toggle(); }, () => { linksWait.textContent = 'Связи не загрузились: проверьте соединение'; }); },
     close: () => links?.hide() });
   /* the reading room is one sheet with three doors: the lessons' shelf, the moment's documents, the library */
+  /* the layer of knowledge (решение автора проекта 8 декабря 2026 г.): «Источник» under a line over the picture opens its sheet;
+     «О проекте и источниках» holds what the screen no longer says — the marks, how the film is made, the licences in full */
+  const sourceSheet = new SourceSheet(ix);
+  dock.add({ id: 'source', label: 'Источник', order: 97, transient: true, panel: sourceSheet.element });
+  document.addEventListener(SOURCE_EVENT, (e) => { sourceSheet.show((e as CustomEvent<SourceNote>).detail); dock.open('source'); });
+  const about = new About(ix, grounds);
+  dock.add({ id: 'about', label: 'О проекте', title: 'О проекте и источниках', order: 99, more: () => true, panel: about.element,
+    hint: 'Как читать источники, как сделан фильм, откуда карта и рельеф, лицензии', open: () => about.draw() });
   const roomWait = waitLine();
   const roomSheet = (id: string, route: Route): (() => void) => () => withRoom((r) => { if (dock.current === id) dock.renew(id); r.toggle(true, dock.button(id) ?? undefined, route); });
   dock.add({ id: 'lessons', label: 'Урок', order: 20, panel: () => room?.element ?? roomWait, room: true, shown: () => !ground?.panels.lesson,
     hint: 'Уроки за три минуты: вид с земли, другой взгляд в тот же час, оригинал, вывод учеников',
     open: roomSheet('lessons', { kind: 'index', what: 'lessons' }), close: () => room?.toggle(false) });
-  dock.add({ id: 'hours', label: 'Часы боя', short: 'Часы', order: 30, panel: fieldBar.element, shown: () => fieldBar.active, hint: 'Фаза этого часа, все фазы по часам, ключ плана',
+  dock.add({ id: 'hours', label: 'Часы боя', short: 'Часы', order: 30, panel: fieldBar.element, shown: () => fieldBar.active && !filming, hint: 'Фаза этого часа, все фазы по часам, ключ плана',
     open: () => requestAnimationFrame(() => fieldBar.reveal()) });
   dock.add({ id: 'sync', label: 'В это же время', short: 'Сейчас', order: 50, more: () => !!stage.battle, panel: () => room?.element ?? roomWait, room: true,
     hint: 'Что ещё происходило в этот момент: документы, свидетели, отклики со всех мест (клавиша S)',
@@ -527,8 +597,10 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   }
   /* after the first frame, when the browser rests, the scripts of the navigator and the room come in; they are built on first use */
   const warm = (): void => {
-    const idle = window.requestIdleCallback ?? ((f: () => void): number => window.setTimeout(f, 1500));
-    idle(() => { import('./ui/contents').catch(() => {}); import('./ui/room').catch(() => {}); void loadScenes(tex, ix.pkg.eraId).then(() => { dirty = true; }); });   /* the scenes' marks come after the first frame */
+    /* the browser's rest, but no later than three seconds: a page that draws without pause has no rest to give */
+    const idle = (f: () => void): number => (window.requestIdleCallback ? window.requestIdleCallback(f, { timeout: 3000 }) : window.setTimeout(f, 1500));
+    /* and the synchrony grid's shelf: the ribbon «В это же время» reads its headlines */
+    idle(() => { import('./ui/contents').catch(() => {}); import('./ui/room').catch(() => {}); ix.need('synchrony').catch(() => {}); void loadScenes(tex, ix.pkg.eraId).then(() => { dirty = true; }); });   /* the scenes' marks come after the first frame */
   };
   /** Something asks the room for a page: at once when it is in, when it comes otherwise. */
   function withRoom(fn: (r: Room) => void): void {
@@ -694,10 +766,11 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (dock.current === 'contents') dock.open('contents');
   };
   shell.extraKeep = () => {
+    placeGlobeSame();
     const boxes = [];
     const r = dock.rect;
     if (r) boxes.push({ x: r.left, y: r.top, w: r.width, h: r.height });
-    for (const el of [altimeter.element, fieldBar.strip, links?.element, pauses?.element]) {
+    for (const el of [altimeter.element, fieldBar.strip, links?.element, pauses?.element, globeRibbon.shown ? globeRibbon.element : null]) {
       if (!el || el.hidden) continue;
       const b = el.getBoundingClientRect();
       if (b.width) boxes.push({ x: b.left - 8, y: b.top - 6, w: b.width + 16, h: b.height + 12 });
@@ -751,6 +824,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     dirty = false;
     const frame = clock.update(dt);
     shell.update(frame);
+    globeSame(frame);
     entry.update(frame, clock.playing || wantPlay);
     roomFollows(frame);
     links?.update(frame.day); pauses?.update(frame, clock.playing); findsMoment();
