@@ -15,6 +15,18 @@ import { scenesOf, scenesRead, type SceneFile } from '../core/scenes';
 import './personcard.css';
 
 const EV: Record<Evidence, string> = { documented: 'подтверждено', mentioned: 'упоминается', reconstruction: 'реконструкция' };
+/** the kinds of the chronicle's events that make a man's main scenes: fights, treaties, decisions */
+const MOMENT = new Set(['battle', 'combat', 'siege', 'diplomacy', 'decision']);
+const LETTER = 'A-Za-zА-Яа-яЁё';
+/** How a side's list of commanders names a person: a sovereign by his name and number («Наполеон I»), anyone else by his surname
+    («Раевский» in «Н. Н. Раевский (7-й корпус)»), with the initials where two of the roster share it (the Tuchkovs). */
+function namer(short: string, roster: Iterable<{ short: string }>): RegExp {
+  const surname = (x: string): string => (x.split(' ').filter((w) => !w.endsWith('.')).find((w) => /^[А-ЯЁA-Z]/.test(w)) ?? x).split('-')[0]!;
+  const regnal = /\s[IVX]+$/.test(short);
+  const twins = !regnal && [...roster].filter((q) => surname(q.short) === surname(short)).length > 1;
+  const key = regnal || twins ? short : surname(short);
+  return new RegExp(`(?<![${LETTER}])${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![${LETTER}])`, 'u');
+}
 const PART: Record<string, string> = { coat: 'Мундир', waistcoat: 'Жилет и штаны', trousers: 'Панталоны', headgear: 'Головной убор', overcoat: 'Верхнее платье', sash: 'Шарф', orders: 'Ордена', hair: 'Волосы', build: 'Рост и сложение', horse: 'Конь', face: 'Лицо', other: 'При нём' };
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 const col = (c?: string): string | null => (!c || c === 'unknown' ? null : c.split('/')[0] ?? null);
@@ -47,7 +59,7 @@ export class PersonCard {
   /** the scenes after paintings (core/scenes.ts): a person's «главные сцены» on his card */
   private scenes: SceneFile | null = null;
 
-  constructor(root: HTMLElement, private readonly ix: EraIndex, private readonly page: (id: string) => void, private readonly scene: (id: string) => void = () => undefined) {
+  constructor(root: HTMLElement, private readonly ix: EraIndex, private readonly page: (id: string) => void, private readonly scene: (id: string) => void = () => undefined, private readonly moment: (id: string) => void = () => undefined) {
     void scenesRead(ix.pkg.eraId).then((f) => { this.scenes = f; if (f?.scenes.length && !this.el.hidden) { this.dayKey = -1; this.fill(this.lastDay); } });
     this.el.hidden = true;
     this.el.setAttribute('role', 'dialog');
@@ -123,6 +135,43 @@ export class PersonCard {
       for (const h of b.hq) if (h.personId === p.id) today.append(line(`${b.name}, ${h.timeLabel ?? h.time}.`, h.place, h.provenance, h.evidence));
     }
     body.append(today, line('Роль.', p.role, p.roleProvenance));
+    /* his main scenes: first where a painting of the time shows him, or the men he leads, or the town he was in that day (a scene
+       set up after the sheet); then the film's moments where the chronicle names him — a touch takes the film there */
+    const mine = scenesOf(this.scenes, p.id);
+    const named = namer(p.short, ix.roster.values());
+    const moments = ix.chronicle.filter((e) => MOMENT.has(e.kind) && ((e.personIds ?? []).includes(p.id) || (e.sides ?? []).some((sd) => (sd.commanders ?? []).some((c) => named.test(c)))));
+    if (mine.length || moments.length) {
+      const sc = el('section', 'cg-pc-scenes');
+      sc.append(el('p', 'cg-pc-kick', 'Главные сцены'));
+      for (const { scene, role } of mine) {
+        const b = el('button', 'cg-pc-scene'); b.type = 'button';
+        b.append(el('b', '', scene.title), el('span', '', `по картине · ${formatDualDay(scene.date, ' г.', dual)} · ${role}`));
+        b.addEventListener('click', () => this.scene(scene.id));
+        sc.append(b);
+      }
+      if (moments.length) {
+        const ol = el('ol', 'cg-pc-moments');
+        /* in the order of the days; the one of the film's day lit; past eight, the rest behind one touch */
+        const SHOW = 8;
+        moments.forEach((e, i) => {
+          const a = isoToJdn(e.date.start), z = isoToJdn(e.date.end ?? e.date.start);
+          const li = el('li', key >= a && key <= z ? 'cg-pc-now' : '');
+          const b = el('button', 'cg-pc-moment'); b.type = 'button';
+          b.append(el('span', '', e.date.start.slice(0, 4)), el('b', '', e.title), el('small', '', e.place?.name ?? ''));
+          b.title = `${formatDualDay(e.date.start, ' г.', dual)}${e.place ? ` · ${e.place.name}` : ''}`;
+          b.addEventListener('click', () => this.moment(e.id));
+          if (i >= SHOW) li.hidden = true;
+          li.append(b); ol.append(li);
+        });
+        sc.append(el('p', 'cg-pc-sub', 'В фильме'), ol);
+        if (moments.length > SHOW) {
+          const all = el('button', 'cg-pc-all', `Ещё ${moments.length - SHOW}`); all.type = 'button';
+          all.addEventListener('click', () => { for (const li of ol.children) (li as HTMLElement).hidden = false; all.remove(); });
+          sc.append(all);
+        }
+      }
+      body.append(sc);
+    }
     const f = p.figure;
     if (f) {
       const look = el('section', 'cg-pc-look');
@@ -131,19 +180,6 @@ export class PersonCard {
       body.append(look);
     } else body.append(line('Облик.', 'Описания с изданием и страницей в пакете нет: знак не раскрашен.', undefined, 'reconstruction'));
     if (p.portrait) body.append(line('Портрет (запись музея).', `${p.portrait.maker}. ${p.portrait.title}${p.portrait.date ? `, ${p.portrait.date}` : ''}. ${p.portrait.collection}${p.portrait.inventory ? `, ${p.portrait.inventory}` : ''}.`, p.portrait.provenance));
-    /* his main scenes: where a painting of the time shows him, or the men he leads, or the town he was in that day */
-    const mine = scenesOf(this.scenes, p.id);
-    if (mine.length) {
-      const sc = el('section', 'cg-pc-scenes');
-      sc.append(el('p', 'cg-pc-kick', 'Главные сцены'));
-      for (const { scene, role } of mine) {
-        const b = el('button', 'cg-pc-scene'); b.type = 'button';
-        b.append(el('b', '', scene.title), el('span', '', `${formatDualDay(scene.date, ' г.', dual)} · ${role}`));
-        b.addEventListener('click', () => this.scene(scene.id));
-        sc.append(b);
-      }
-      body.append(sc);
-    }
     const more = el('button', 'cg-pc-more', 'Вся страница: путь, должности, документы'); more.type = 'button';
     more.addEventListener('click', () => { this.hide(); this.page(p.id); });
     this.el.replaceChildren(head, body, more);

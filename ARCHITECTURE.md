@@ -1526,3 +1526,26 @@ its first screen that the page is a film.
 - **The budgets** (`tools/measure.mjs`): the first screen (page + whatever is asked for before `__chrono.firstFrame`, pictures of
   the relief apart) ≤ 1500 KB, each part ≤ 1000 KB, the preview ≤ 200 files; the Moscow ground view is printed for the record.
 
+## 51. v60: scenes after paintings (8–9 December 2026)
+
+- **The layer, not the schema.** A scene is a record of `field/scenes-<eraId>.json` beside the page (`core/scenes.ts`), written by
+  `tools/gen_scenes_1812.py` from the register `data/research/v60/scenes_1812.json`; its painting is an archive sheet of the
+  cartridge (schema 2.3), so the cartridge's schema is unchanged. The generator resolves every reference — `pkg` (a battle's
+  feature, unit, phase or headquarters, a fire record, a chronicle event) to the package's own provenance, `ed` to an edition of the
+  register with its page — and stops on a missing record, a missing file or a file over 300 KB.
+- **The stage.** `field3d/scene.ts` `SceneStage` places the sheet's groups in metres east and north of an anchor (a feature's point,
+  or a street's best eye with the street ahead), at deterministic places in each group's ellipse, pushed out of the houses; figures
+  are posed from the army's builders (`geometry.ts`) by bone matrices, coloured from the package's plates or hatched where no source
+  names the colour; one mesh of figures, one of shadows, one of instanced smoke — three draw calls. Motion (a head, a horse's nod, the
+  charge's bob, the smoke) reads the ground's clock (`uTime`); `at(minute)` shows the people within 30 minutes of the scene's minute,
+  so a frame stays a function of the clock.
+- **The view.** `FieldView.lookFrom` (the artist's eye, bearing, tilt and lens through the walk rig's easing), `orbitAt`, `lens`, `hold`
+  (the clock held at the painting's minute). A scene without a ground opens its painting over the globe; the film goes to the scene's
+  day where the film reaches it, the free camera to its place.
+- **The sheet** (`ui/scene.ts`): presentation first — title, day, two lines, the people, four doors; the painting with author, year,
+  collection and terms; «Что верно, а что — нет» with a verdict (как в документах / расходится / только у художника / наше
+  допущение), the evidence label and who says so; the edition, the page, the call number and the marks under «Источник».
+- **Main scenes of a person** (`globe/personcard.ts`): the painted scenes, then the film's moments — chronicle events of a fight, a
+  treaty or a decision whose `personIds` name him or whose sides' commanders do (a sovereign by name and number, anyone else by
+  surname, with initials where two share it).
+

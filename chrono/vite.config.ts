@@ -95,5 +95,7 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
+    /* a town or a ground is built whole in one test: on a shared two-core machine 5 s is not enough under load */
+    testTimeout: 30000,
   },
 });

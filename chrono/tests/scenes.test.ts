@@ -78,8 +78,16 @@ describe('the layer of scenes after paintings', () => {
   });
 });
 
+/* Borodino on a flat stand-in of its ground (the stage asks the relief only for heights and the local frame): the test is about
+   the stage, and the measured grid is weighed by the ground's own tests */
+const flat = (): { g: Ground; city: null } => {
+  const m = grounds.find((x) => x.battleId === 'borodino')!, k = 6371008.8 * Math.PI / 180;
+  const [lat0, lng0] = [55.51, 35.82];
+  const g = { heightAt: () => 0, toLocal: (lat: number, lng: number) => ({ x: (lng - lng0) * k * Math.cos(lat0 * Math.PI / 180), z: -(lat - lat0) * k }), m } as unknown as Ground;
+  return { g, city: null };
+};
 describe('a scene set up on its ground', async () => {
-  const boro = await world('borodino'), mos = await world('moscow');
+  const boro = flat(), mos = await world('moscow');
   it('is a function of its record alone: built twice, the same buffers', () => {
     for (const [w, id] of [[boro, 'borodino-semenovskoye'], [mos, 'moscow-after-fire']] as const) {
       const a = stage(w.g, w.city, scene(id)), b = stage(w.g, w.city, scene(id));

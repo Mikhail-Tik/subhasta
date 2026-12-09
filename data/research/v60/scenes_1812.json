@@ -80,6 +80,38 @@
    "flag": "V"
   },
   {
+   "id": "faber-1812-08-16-smolensk",
+   "title": "Перед Смоленском, 16 августа 1812 г.",
+   "titleOriginal": "Devant Smolensk, le 16 août 1812 (Blätter…, лист XXXI)",
+   "creator": "Христиан Вильгельм фон Фабер дю Фор (1780–1857)",
+   "date": "рисунок с натуры, 1812; литография 1831–1843; это воспроизведение — 1895",
+   "shot": "Лист очевидца: Фабер дю Фор был с вюртембержцами на левом крыле корпуса Нея. Монохромное воспроизведение 1895 г., цвета подлинника не видны.",
+   "institution": "Internet Archive: скан Google Books (библиотека-владелец в карточке не названа)",
+   "callNumber": "archive.org: bub_gb_3-YAAAAAMAAJ, лист перед с. 83 (n139)",
+   "itemUrl": "https://archive.org/details/bub_gb_3-YAAAAAMAAJ",
+   "rights": "Public Domain Mark 1.0",
+   "rightsShort": "Общественное достояние (Public Domain Mark 1.0)",
+   "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "file": "faber-1812-08-16-smolensk.jpg",
+   "flag": "V"
+  },
+  {
+   "id": "faber-1812-11-28-berezina",
+   "title": "Переправа через Березину, 28 ноября 1812 г.",
+   "titleOriginal": "Passage de la Bérésina, le 28 novembre 1812 (Blätter…, лист LXXXIX)",
+   "creator": "Христиан Вильгельм фон Фабер дю Фор (1780–1857)",
+   "date": "рисунок с натуры, 1812; литография 1831–1843; это воспроизведение — 1895",
+   "shot": "Лист участника похода: давка у моста на левом берегу в последний день переправы. Монохромное воспроизведение 1895 г.",
+   "institution": "Internet Archive: скан Google Books (библиотека-владелец в карточке не названа)",
+   "callNumber": "archive.org: bub_gb_3-YAAAAAMAAJ, лист перед с. 281 (n336)",
+   "itemUrl": "https://archive.org/details/bub_gb_3-YAAAAAMAAJ",
+   "rights": "Public Domain Mark 1.0",
+   "rightsShort": "Общественное достояние (Public Domain Mark 1.0)",
+   "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "file": "faber-1812-11-28-berezina.jpg",
+   "flag": "V"
+  },
+  {
    "id": "prieur-berthault-bastille",
    "title": "Взятие Бастилии, 14 июля 1789 г.",
    "titleOriginal": "Prise de la Bastille, le 14 juillet 1789 (Tableaux historiques, № 16)",
@@ -113,6 +145,287 @@
   }
  ],
  "scenes": [
+  {
+   "id": "smolensk-1812-08-16",
+   "sheet": "faber-1812-08-16-smolensk",
+   "ground": "smolensk",
+   "date": "1812-08-16",
+   "time": "11:00",
+   "title": "Перед Смоленском",
+   "lead": "Утро 16 августа. Великая армия обкладывает город; с холмов видны купола собора, а вдали, в тучах пыли, к Смоленску спешат армии Барклая и Багратиона.",
+   "place": {
+    "name": "Перед Смоленском, у Чернушек",
+    "lat": 54.781794,
+    "lng": 32.02509
+   },
+   "anchor": {
+    "feature": "chernushki",
+    "placed": "У деревни Чернушки к западу от города (±300 м): на левом крыле, где стоял корпус Нея. Где именно сидел художник, лист не говорит — место выбрано по его тексту: собор над лесистыми холмами справа, Днепр и холмы правого берега впереди."
+   },
+   "artist": {
+    "e": 0,
+    "n": 0,
+    "eye": 1.7,
+    "bearing": 62,
+    "tilt": 1,
+    "fov": 54,
+    "placed": "Лицом на северо-восток, к городу: так собор оказывается справа, у горизонта, как на листе. Реконструкция по композиции и тексту."
+   },
+   "orbit": {
+    "dist": 70,
+    "pitch": 16
+   },
+   "groups": [
+    {
+     "kind": "horse",
+     "n": 1,
+     "at": [
+      16,
+      8
+     ],
+     "facing": 152,
+     "gait": "stand",
+     "coat": "#e8e4da",
+     "note": "Всадник на белом коне со свитой — как на листе; кто он, художник не пишет."
+    },
+    {
+     "kind": "horse",
+     "n": 5,
+     "at": [
+      23,
+      5
+     ],
+     "spread": [
+      5,
+      3
+     ],
+     "facing": 152,
+     "gait": "stand"
+    },
+    {
+     "kind": "foot",
+     "n": 8,
+     "at": [
+      8,
+      15
+     ],
+     "spread": [
+      5,
+      2
+     ],
+     "facing": 110,
+     "pose": "stand",
+     "hat": "shako",
+     "note": "Офицеры вюртембергской 25-й дивизии смотрят на проезжающих. Мундиры не раскрашены: цвет их формы наши источники не описывают."
+    },
+    {
+     "kind": "foot",
+     "n": 3,
+     "at": [
+      1,
+      16
+     ],
+     "spread": [
+      2,
+      1.5
+     ],
+     "facing": 150,
+     "pose": "kneel",
+     "hat": "shako",
+     "note": "Солдаты отдыхают у повозки под деревьями — как слева на листе."
+    },
+    {
+     "kind": "foot",
+     "n": 36,
+     "at": [
+      150,
+      72
+     ],
+     "spread": [
+      55,
+      26
+     ],
+     "facing": 62,
+     "pose": "stand",
+     "hat": "shako",
+     "note": "Пехота в линиях на равнине — «обложение» города с левого берега."
+    },
+    {
+     "kind": "foot",
+     "n": 28,
+     "at": [
+      205,
+      40
+     ],
+     "spread": [
+      45,
+      20
+     ],
+     "facing": 62,
+     "pose": "stand",
+     "hat": "shako"
+    },
+    {
+     "kind": "smoke",
+     "n": 5,
+     "at": [
+      1100,
+      1050
+     ],
+     "spread": [
+      220,
+      120
+     ],
+     "size": 70,
+     "height": 28,
+     "note": "Пыль над колоннами русских армий на холмах правого берега."
+    }
+   ],
+   "people": [
+    {
+     "id": "ney",
+     "role": "его корпус",
+     "text": "Левое крыло у города — 3-й корпус Нея; вюртембергская 25-я дивизия — на самом краю, к Днепру.",
+     "refs": [
+      {
+       "ed": "faber-1895",
+       "flag": "V",
+       "page": "84",
+       "quote": "l'aile gauche était formée par le 3e corps sous les ordres de Ney"
+      }
+     ]
+    },
+    {
+     "id": "murat",
+     "role": "правое крыло",
+     "text": "Колонны Мюрата и Понятовского упирались правым крылом в Днепр.",
+     "refs": [
+      {
+       "ed": "faber-1895",
+       "flag": "V",
+       "page": "84",
+       "quote": "Les colonnes de Murat et de Poniatowski s'appuyaient à droite au Borysthène"
+      }
+     ]
+    },
+    {
+     "id": "barclay",
+     "role": "его армия подходит",
+     "text": "Колонны на дальних холмах — армия Барклая, спешащая к городу.",
+     "refs": [
+      {
+       "ed": "faber-1895",
+       "flag": "V",
+       "page": "85",
+       "quote": "C'étaient Barklay et Bagration avec leurs troupes"
+      }
+     ]
+    },
+    {
+     "id": "bagration",
+     "role": "его армия подходит",
+     "text": "Вместе с Барклаем к Смоленску идёт и армия Багратиона.",
+     "refs": [
+      {
+       "ed": "faber-1895",
+       "flag": "V",
+       "page": "85",
+       "quote": "C'étaient Barklay et Bagration avec leurs troupes"
+      }
+     ]
+    },
+    {
+     "id": "raevsky",
+     "role": "держит город",
+     "text": "Город в этот день обороняет 7-й корпус Раевского.",
+     "refs": [
+      {
+       "pkg": "chronicle:smolensk"
+      },
+      {
+       "pkg": "battle:smolensk/hq:Н. Н. Раевский"
+      }
+     ]
+    },
+    {
+     "id": "napoleon",
+     "role": "у корпуса Нея",
+     "text": "Утром Наполеон приезжал к корпусу Нея.",
+     "refs": [
+      {
+       "pkg": "battle:smolensk/hq:Наполеон"
+      }
+     ]
+    }
+   ],
+   "claims": [
+    {
+     "verdict": "follows",
+     "evidence": "documented",
+     "text": "16 августа до полудня Великая армия подошла к Смоленску и стала обкладывать его с левого берега: справа Мюрат и Понятовский, в центре Даву, слева корпус Нея.",
+     "refs": [
+      {
+       "ed": "faber-1895",
+       "flag": "V",
+       "page": "84",
+       "quote": "La grande armée… s'approcha de la ville le 16 août avant midi sur la rive gauche, et commença à l'investir de ce côté"
+      },
+      {
+       "pkg": "chronicle:smolensk"
+      }
+     ]
+    },
+    {
+     "verdict": "follows",
+     "evidence": "mentioned",
+     "text": "Тёмные колонны в тучах пыли на дальних холмах — армии Барклая и Багратиона, спешившие на выручку городу: так пишет художник; оба командующих — в росписи сражения.",
+     "refs": [
+      {
+       "ed": "faber-1895",
+       "flag": "V",
+       "page": "85",
+       "quote": "On apercevait de longues colonnes noires soulevant au loin des tourbillons de poussière… C'étaient Barklay et Bagration avec leurs troupes"
+      },
+      {
+       "pkg": "chronicle:smolensk"
+      }
+     ]
+    },
+    {
+     "verdict": "artist",
+     "evidence": "mentioned",
+     "text": "С позиции вюртембержцев за лесистыми холмами были видны только купола собора, часть Днепра и холмы правого берега — так художник описывает свой вид.",
+     "refs": [
+      {
+       "ed": "faber-1895",
+       "flag": "V",
+       "page": "84",
+       "quote": "c'étaient les coupoles de la cathédrale de la vieille ville, une partie du Borysthène, et la suite de collines situées à l'opposite"
+      }
+     ]
+    },
+    {
+     "verdict": "ours",
+     "evidence": "reconstruction",
+     "text": "Кто этот всадник на белом коне со свитой, Фабер дю Фор не пишет, и мы его не называем; по записи ставки утром у корпуса Нея был Наполеон.",
+     "refs": [
+      {
+       "pkg": "battle:smolensk/hq:Наполеон"
+      }
+     ]
+    },
+    {
+     "verdict": "follows",
+     "evidence": "documented",
+     "text": "Итог по документам: в ночь на 6 (18) августа русские оставили город, но замысел Наполеона дать здесь генеральное сражение был сорван.",
+     "refs": [
+      {
+       "pkg": "chronicle:smolensk"
+      }
+     ]
+    }
+   ]
+  },
   {
    "id": "borodino-semenovskoye",
    "sheet": "faber-1812-09-07-semenovskoye",
@@ -648,6 +961,164 @@
      "refs": [
       {
        "pkg": "fire:moscow-fire-first-14"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "berezina-1812-11-28",
+   "sheet": "faber-1812-11-28-berezina",
+   "ground": null,
+   "date": "1812-11-28",
+   "time": null,
+   "title": "Переправа через Березину",
+   "lead": "Последний день переправы у Студёнки. Мост для повозок рухнул, к единственному уцелевшему рвётся толпа; с высот по ней бьют русские пушки.",
+   "place": {
+    "name": "Березина у Студёнки",
+    "lat": 54.32,
+    "lng": 28.35
+   },
+   "people": [
+    {
+     "id": "wittgenstein",
+     "role": "его войска",
+     "text": "На левом берегу на мосты с рассвета наступает Витгенштейн.",
+     "refs": [
+      {
+       "ed": "faber-1895",
+       "flag": "V",
+       "page": "282",
+       "quote": "sur la gauche, Wittgenstein enfilant la route de Borisow"
+      }
+     ]
+    },
+    {
+     "id": "chichagov",
+     "role": "его войска",
+     "text": "На правом берегу к мостам идёт армия Чичагова.",
+     "refs": [
+      {
+       "ed": "faber-1895",
+       "flag": "V",
+       "page": "282",
+       "quote": "sur la droite, Tschitschagow… marchaient contre les entrées des ponts"
+      }
+     ]
+    },
+    {
+     "id": "ney",
+     "role": "на правом берегу",
+     "text": "Удино, Ней и Домбровский отбрасывают Чичагова к Стахову.",
+     "refs": [
+      {
+       "ed": "faber-1895",
+       "flag": "V",
+       "page": "282",
+       "quote": "Oudinot, Ney et Dombrowski… refoulèrent Tschitschagow sur Stachowa"
+      }
+     ]
+    },
+    {
+     "id": "napoleon",
+     "role": "на правом берегу",
+     "text": "Императорская квартира перешла реку накануне и стоит у Занивок.",
+     "refs": [
+      {
+       "ed": "faber-1895",
+       "flag": "V",
+       "page": "277",
+       "quote": "Déjà s'y étaient rassemblés tout le quartier général impérial"
+      }
+     ]
+    },
+    {
+     "id": "kutuzov",
+     "role": "командует",
+     "text": "Главными силами русской армии командует Кутузов.",
+     "refs": [
+      {
+       "pkg": "chronicle:berezina"
+      }
+     ]
+    }
+   ],
+   "claims": [
+    {
+     "verdict": "follows",
+     "evidence": "documented",
+     "text": "28 ноября с рассвета к мостам наступали с двух сторон: Витгенштейн по левому берегу, Чичагов по правому — так у художника и в хронике сражения.",
+     "refs": [
+      {
+       "ed": "faber-1895",
+       "flag": "V",
+       "page": "282",
+       "quote": "le 28, dès la pointe du jour, le canon annonça par son tonnerre sur les deux rives que, sur la gauche, Wittgenstein… et, sur la droite, Tschitschagow… marchaient contre les entrées des ponts"
+      },
+      {
+       "pkg": "chronicle:berezina"
+      }
+     ]
+    },
+    {
+     "verdict": "follows",
+     "evidence": "mentioned",
+     "text": "Мост для повозок рухнул под тяжестью толпы, и все кинулись к единственному уцелевшему: давка на листе — об этом.",
+     "refs": [
+      {
+       "ed": "faber-1895",
+       "flag": "V",
+       "page": "282",
+       "quote": "celui de gauche, destiné pour les voitures, finit par rompre pour la troisième fois sous le poids de la masse"
+      }
+     ]
+    },
+    {
+     "verdict": "follows",
+     "evidence": "mentioned",
+     "text": "Русские пушки били по толпе у мостов и по самому мосту; лишь ночью корпус Виктора пробился на правый берег.",
+     "refs": [
+      {
+       "ed": "faber-1895",
+       "flag": "V",
+       "page": "282–283",
+       "quote": "diriger le feu meurtrier de son artillerie… sur ce groupe épais d'hommes sans défense… et même sur le pont"
+      }
+     ]
+    },
+    {
+     "verdict": "follows",
+     "evidence": "mentioned",
+     "text": "Утром 29 ноября, в половине девятого, мосты подожгли: кто не успел перейти ночью, остался на левом берегу.",
+     "refs": [
+      {
+       "ed": "faber-1895",
+       "flag": "V",
+       "page": "283",
+       "quote": "à huit heures et demie le feu fut mis aux ponts"
+      }
+     ]
+    },
+    {
+     "verdict": "artist",
+     "evidence": "mentioned",
+     "text": "Сам Фабер дю Фор перешёл Березину накануне, 27 ноября, и ночевал на правом берегу, у Занивок, где стояла и императорская квартира.",
+     "refs": [
+      {
+       "ed": "faber-1895",
+       "flag": "V",
+       "page": "277",
+       "quote": "nous nous retirâmes vers le hameau de Zaniwki… Déjà s'y étaient rassemblés tout le quartier général impérial"
+      }
+     ]
+    },
+    {
+     "verdict": "follows",
+     "evidence": "documented",
+     "text": "Итог по документам: окружить и разбить французскую армию не удалось, но она понесла большие потери.",
+     "refs": [
+      {
+       "pkg": "chronicle:berezina"
       }
      ]
     }

@@ -15,7 +15,7 @@ import './ui/styles/depth.css';
 import { formatDual, isoToJdn } from './core/calendar';
 import { Clock } from './core/clock';
 import { type Frame, sampleFrame } from './core/frame';
-import type { EraIndex } from './core/era';
+import { dayOfDate, type EraIndex } from './core/era';
 import { openEra } from './core/load';
 import { type EraCore, SHELF_NAMES, type Shelf, type ShelfName } from './core/shelves';
 import { FINDS } from './data/eras/page';
@@ -84,7 +84,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       pick: (regionId) => withRoom((r) => r.openAt(regionId)),
       swipe: (dy) => scroll?.drag(dy),
       swipeEnd: (velocity) => scroll?.dragEnd(velocity),
-      pickFigure: (p) => { if (p.kind === 'scene') { openScene(p.id); return; } withRoom((r) => r.go(p.kind === 'person' ? { kind: 'person', id: p.id } : p.kind === 'unit' ? { kind: 'unit', id: p.id } : { kind: 'event', id: p.id })); },
+      pickFigure: (p) => { if (p.kind === 'scene') { openScene(p.id); return; } if (p.kind === 'moment') { const e = ix.chronicle.find((x) => x.id === p.id); if (e) seekDay(dayOfDate(e.date)); return; } withRoom((r) => r.go(p.kind === 'person' ? { kind: 'person', id: p.id } : p.kind === 'unit' ? { kind: 'unit', id: p.id } : { kind: 'event', id: p.id })); },
       pickBattleUnit: (u, b) => { ix.need('army').then(() => withRoom((r) => r.go(u.unitId && ix.forces.has(u.unitId) ? { kind: 'unit', id: u.unitId } : { kind: 'battle', id: b.id })), () => {}); },
       spot: (s) => openSpot(s),
       tap: () => closeSpot(),
@@ -255,7 +255,11 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         return;
       }
       if (stage.battle) leaveField();
-      stage.flyFree(rec.place.lat, rec.place.lng, 90, 40);
+      /* the film's day goes to the scene's day where the film reaches it; the free camera flies to its place, high enough to read
+         the country round it */
+      const d = isoToJdn(rec.date) + 0.5;
+      if (d >= ix.dayOfT(0) && d <= ix.dayOfT(1) && Math.floor(d) !== Math.floor(clock.frame.day)) { stage.release(); clock.flyTo(ix.tOfDay(d)); }
+      stage.flyFree(rec.place.lat, rec.place.lng, 900, 35);
       void import('./ui/scene').then(({ ScenePanel: Panel }) => {
         sceneNow = { rec, stage: null, panel: new Panel(shell.element, rec, tex, ix.dual, { artist: () => undefined, orbit: () => undefined, close: closeScene, person: scenePerson }, { onGround: false, notes: [] }) };
         sceneNow.panel.showPainting(); dirty = true;

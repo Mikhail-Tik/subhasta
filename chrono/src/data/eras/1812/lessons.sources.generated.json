@@ -117,6 +117,24 @@
   "host": "facsimile"
  },
  {
+  "id": "src-faber-1812-08-16-smolensk",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Internet Archive: скан Google Books (библиотека-владелец в карточке не названа)",
+  "title": "Христиан Вильгельм фон Фабер дю Фор (1780–1857). Devant Smolensk, le 16 août 1812 (Blätter…, лист XXXI), рисунок с натуры, 1812; литография 1831–1843; это воспроизведение — 1895 (archive.org: bub_gb_3-YAAAAAMAAJ, лист перед с. 83 (n139))",
+  "year": 1812,
+  "url": "https://archive.org/details/bub_gb_3-YAAAAAMAAJ",
+  "host": "facsimile"
+ },
+ {
+  "id": "src-faber-1812-11-28-berezina",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Internet Archive: скан Google Books (библиотека-владелец в карточке не названа)",
+  "title": "Христиан Вильгельм фон Фабер дю Фор (1780–1857). Passage de la Bérésina, le 28 novembre 1812 (Blätter…, лист LXXXIX), рисунок с натуры, 1812; литография 1831–1843; это воспроизведение — 1895 (archive.org: bub_gb_3-YAAAAAMAAJ, лист перед с. 281 (n336))",
+  "year": 1812,
+  "url": "https://archive.org/details/bub_gb_3-YAAAAAMAAJ",
+  "host": "facsimile"
+ },
+ {
   "id": "src-prieur-berthault-bastille",
   "sourceType": "museum_catalog",
   "authorOrInstitution": "Getty Research Institute (скан на Internet Archive)",

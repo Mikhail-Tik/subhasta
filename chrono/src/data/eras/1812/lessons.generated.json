@@ -863,6 +863,44 @@
    }
   },
   {
+   "id": "faber-1812-08-16-smolensk",
+   "title": "Перед Смоленском, 16 августа 1812 г.",
+   "titleOriginal": "Devant Smolensk, le 16 août 1812 (Blätter…, лист XXXI)",
+   "creator": "Христиан Вильгельм фон Фабер дю Фор (1780–1857)",
+   "date": "рисунок с натуры, 1812; литография 1831–1843; это воспроизведение — 1895",
+   "shot": "Лист очевидца: Фабер дю Фор был с вюртембержцами на левом крыле корпуса Нея. Монохромное воспроизведение 1895 г., цвета подлинника не видны.",
+   "institution": "Internet Archive: скан Google Books (библиотека-владелец в карточке не названа)",
+   "callNumber": "archive.org: bub_gb_3-YAAAAAMAAJ, лист перед с. 83 (n139)",
+   "itemUrl": "https://archive.org/details/bub_gb_3-YAAAAAMAAJ",
+   "rights": "Public Domain Mark 1.0",
+   "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "file": "archive/faber-1812-08-16-smolensk.jpg",
+   "provenance": {
+    "sourceId": "src-faber-1812-08-16-smolensk",
+    "citationDetail": "карточка предмета: archive.org: bub_gb_3-YAAAAAMAAJ, лист перед с. 83 (n139)",
+    "certainty": "V"
+   }
+  },
+  {
+   "id": "faber-1812-11-28-berezina",
+   "title": "Переправа через Березину, 28 ноября 1812 г.",
+   "titleOriginal": "Passage de la Bérésina, le 28 novembre 1812 (Blätter…, лист LXXXIX)",
+   "creator": "Христиан Вильгельм фон Фабер дю Фор (1780–1857)",
+   "date": "рисунок с натуры, 1812; литография 1831–1843; это воспроизведение — 1895",
+   "shot": "Лист участника похода: давка у моста на левом берегу в последний день переправы. Монохромное воспроизведение 1895 г.",
+   "institution": "Internet Archive: скан Google Books (библиотека-владелец в карточке не названа)",
+   "callNumber": "archive.org: bub_gb_3-YAAAAAMAAJ, лист перед с. 281 (n336)",
+   "itemUrl": "https://archive.org/details/bub_gb_3-YAAAAAMAAJ",
+   "rights": "Public Domain Mark 1.0",
+   "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "file": "archive/faber-1812-11-28-berezina.jpg",
+   "provenance": {
+    "sourceId": "src-faber-1812-11-28-berezina",
+    "citationDetail": "карточка предмета: archive.org: bub_gb_3-YAAAAAMAAJ, лист перед с. 281 (n336)",
+    "certainty": "V"
+   }
+  },
+  {
    "id": "prieur-berthault-bastille",
    "title": "Взятие Бастилии, 14 июля 1789 г.",
    "titleOriginal": "Prise de la Bastille, le 14 juillet 1789 (Tableaux historiques, № 16)",

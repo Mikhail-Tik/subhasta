@@ -40,7 +40,8 @@ errors = []
 
 def short_who(s): return re.split(r' \(|, офицер|, генерал|; ', s)[0].strip()
 def work_of(title):
-    t = title.split(' — ')[0].split(' // ')[0]
+    """the work's name for the screen: no imprint, no series, no notes in brackets (they stay in the line under «Источник»)"""
+    t = re.split(r' \(| \[', title.split(' — ')[0].split(' // ')[0])[0].strip()
     head = t.split('. ')[0]
     return head if len(head) >= 12 else t
 def from_pkg(ref):
@@ -129,5 +130,6 @@ if errors:
     for e in errors: print('  ·', e)
     sys.exit('gen_scenes_1812: %d errors' % len(errors))
 with open(OUT, 'w', encoding='utf-8') as fh:
+    out.sort(key=lambda r: r['date'])   # in the order of their days: «Что посмотреть» lists them so
     json.dump({'_generated': 'tools/gen_scenes_1812.py from data/research/v60/scenes_1812.json', 'scenes': out}, fh, ensure_ascii=False, separators=(',', ':')); fh.write('\n')
 print('scenes %d (on a ground: %s) → %s, %d KB' % (len(out), ', '.join(s['id'] for s in out if s.get('ground')), os.path.relpath(OUT, ROOT), os.path.getsize(OUT) // 1024))

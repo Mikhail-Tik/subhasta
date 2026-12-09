@@ -15,7 +15,7 @@ import type { Box } from './labels';
 import { cameo, PersonCard } from './personcard';
 import { scenesRead, type SceneFile } from '../core/scenes';
 
-export interface FigurePick { kind: 'person' | 'unit' | 'event' | 'scene'; id: string }
+export interface FigurePick { kind: 'person' | 'unit' | 'event' | 'scene' | 'moment'; id: string }
 interface Mark { key: string; pick: FigurePick; el: HTMLButtonElement; rank: number; w: number; h: number; shown: boolean; x: number; y: number; scale: number }
 
 /* the leaders who are always marked, and those marked only from near */
@@ -34,7 +34,7 @@ export class Figures {
 
   constructor(private readonly root: HTMLElement, private readonly ix: EraIndex, private readonly pick: (p: FigurePick) => void) {
     this.lines = ix.tracks.filter((k) => k.operational);
-    this.card = new PersonCard(root, ix, (id) => this.pick({ kind: 'person', id }), (id) => { this.card.hide(); this.pick({ kind: 'scene', id }); });
+    this.card = new PersonCard(root, ix, (id) => this.pick({ kind: 'person', id }), (id) => { this.card.hide(); this.pick({ kind: 'scene', id }); }, (id) => this.pick({ kind: 'moment', id }));
     /* scenes after paintings (core/scenes.ts): a mark at the scene's place on its day */
     void scenesRead(ix.pkg.eraId).then((f) => { this.scenes = f; });
     addEventListener('keydown', this.onKey);
