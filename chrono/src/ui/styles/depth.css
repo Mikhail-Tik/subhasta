@@ -55,7 +55,7 @@
 .cg-fb-list .cg-fb-day{padding:.8rem 0 .35rem;border-bottom:0;font:500 max(.64rem,9.5px)/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .cg-fb-stop{appearance:none;background:none;border:0;margin:0;width:100%;display:grid;grid-template-columns:6.6rem minmax(0,1fr);gap:.2rem .9rem;align-items:baseline;
   padding:.5rem .3rem .5rem 0;text-align:left;cursor:pointer;color:rgba(242,236,225,.86);font:400 max(.86rem,12.5px)/1.35 var(--sans)}
-.cg-fb-at{font:500 max(.7rem,10.5px)/1.35 var(--mono);color:rgba(242,236,225,.6);overflow-wrap:anywhere}
+.cg-fb-at{font:500 max(.7rem,10.5px)/1.35 var(--mono);color:rgba(242,236,225,.6);overflow-wrap:break-word;hyphens:auto}
 .cg-fb-stop:hover{background:rgba(212,175,55,.06)}
 .cg-fb-stop:hover .cg-fb-what{color:var(--gold)}
 .cg-fb-stop:focus-visible{outline:1px solid var(--gold);outline-offset:-1px}
@@ -108,6 +108,8 @@
 .cg-in-field .cg-title,.cg-in-field .cg-film,.cg-in-field .cg-tl,.cg-in-field .cg-quote,.cg-in-field .cg-hint,.cg-in-field .cg-alt{visibility:hidden}
 
 @media (max-width:760px),(max-aspect-ratio:4/5){
+  /* «Часы боя» on a phone: the hour as the source says it over its phase, never broken inside a word */
+  .cg-fb-stop{grid-template-columns:minmax(0,1fr);gap:.12rem}
   .cg-alt{right:var(--side);bottom:calc(var(--bottom) + 24.5rem);gap:.4rem}
   .cg-alt-step span{display:none}
   .cg-alt-step[aria-pressed="true"] span{display:inline}

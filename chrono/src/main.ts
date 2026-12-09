@@ -212,6 +212,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (!on) { filmRibbon.element.remove(); filmRibbon.clear(); return; }
     const slot = ground?.filmSlot;
     if (slot) { slot.append(filmRibbon.element); filmSameAt(fieldBar.value); }
+    /* the grid's headlines: a film opened by its link may come before the page has rested */
+    ix.need('synchrony').catch(() => {});
   };
   const filmSameAt = (m: number): void => {
     const b = stage.battle, day = battleDay(m);
@@ -536,7 +538,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   }
   /* after the first frame, when the browser rests, the scripts of the navigator and the room come in; they are built on first use */
   const warm = (): void => {
-    const idle = window.requestIdleCallback ?? ((f: () => void): number => window.setTimeout(f, 1500));
+    /* the browser's rest, but no later than three seconds: a page that draws without pause has no rest to give */
+    const idle = (f: () => void): number => (window.requestIdleCallback ? window.requestIdleCallback(f, { timeout: 3000 }) : window.setTimeout(f, 1500));
     /* and the synchrony grid's shelf: the ribbon «В это же время» reads its headlines */
     idle(() => { import('./ui/contents').catch(() => {}); import('./ui/room').catch(() => {}); ix.need('synchrony').catch(() => {}); });
   };

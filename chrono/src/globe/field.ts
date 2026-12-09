@@ -142,10 +142,12 @@ export class Field {
       const water = f.kind === 'river' || f.kind === 'stream', work = f.kind === 'redoubt' || f.kind === 'fleche' || f.kind === 'battery';
       const size = f.kind === 'town' ? 16 : work ? 10 : 13.5;
       const tw = f.name.length * size * (work ? 0.62 : 0.46), dx = work ? km * 0.13 + 4 : km * 0.2 + 5;
-      const box = { x: p[0] + dx, y: p[1] - size * 0.6, w: tw, h: size * 1.2 };
-      if (taken.some((r) => hits(r, box))) continue;
+      /* a name that would run off the right edge stands to the left of its place; one that fits neither way is not written */
+      const left = p[0] + dx + tw > w - 4;
+      const box = { x: left ? p[0] - dx - tw : p[0] + dx, y: p[1] - size * 0.6, w: tw, h: size * 1.2 };
+      if (box.x < 4 || box.x + box.w > w - 4 || taken.some((r) => hits(r, box))) continue;
       taken.push(box);
-      names.push(`<text class="cg-f-name ${water ? 'cg-f-water' : work ? 'cg-f-work' : ''}" x="${f1(p[0] + dx)}" y="${f1(p[1])}" style="font-size:${size}px">${esc(f.name)}</text>`);
+      names.push(`<text class="cg-f-name ${water ? 'cg-f-water' : work ? 'cg-f-work' : ''}"${left ? ' text-anchor="end"' : ''} x="${f1(left ? p[0] - dx : p[0] + dx)}" y="${f1(p[1])}" style="font-size:${size}px">${esc(f.name)}</text>`);
     }
 
     /* the units at this hour: where the sources put them, the road they came by, an arrow to the next place */
