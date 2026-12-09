@@ -14,7 +14,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   kitchen gardens and orchards behind each house; court blocks in stone quarters; all reconstruction. (2) Paris on one ground, two
   moments by date (`readPlan(…, on)`, `since`/`until`): `#ground-bastille` (14 July 1789, door from «Корни») and `#ground-paris`
   (30–31 March 1814, door from «Париж»). Plan: de Fer 1705 (LOC 2001620493), tied by the Seine ±70 m (`tools/tie_paris.py`);
-  471 quarters read off the engraving (`tools/blocks_paris.py`); Paris houses (`style: 'paris'`). The Bastille by Brossais Du
+  472 quarters read off the engraving (`tools/blocks_paris.py`); Paris houses (`style: 'paris'`). The Bastille by Brossais Du
   Perray's plan and text of 1789 (Newberry copy, archive.org `case_frc_15446`): eight towers, courts, dry moat 25 ft, outer wall
   60 ft, bastion with garden, raised bridge — until 14 July 1789; tower height 24 m is ours. 1814: the Louvre, the Tuileries,
   Notre-Dame, the Vendôme column (Mikhailovsky-Danilevsky, p. 58), the heights and batteries of Montmartre and Belleville

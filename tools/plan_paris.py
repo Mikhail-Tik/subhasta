@@ -151,9 +151,22 @@ pc = Image.new('L', (N, N), 0); dpc = ImageDraw.Draw(pc)
 for poly in (castle['moat'], castle['bastion']):
     dpc.polygon([((x - rect[0]) / (rect[2] - rect[0]) * N, (z - rect[1]) / (rect[3] - rect[1]) * N) for x, z in (local(q) for q in poly)], fill=255)
 reach = int(round(40 / ((rect[2] - rect[0]) / N))) * 2 + 1
-street |= np.asarray(pc.filter(ImageFilter.MaxFilter(reach))) > 127
+paved = np.asarray(pc.filter(ImageFilter.MaxFilter(reach))) > 127
+# the two streets the register reads off the sheet to the castle (rue Saint-Antoine, the street of the faubourg): paved 20 m wide
+# where a name engraved across them hid them from the reading
+pr = Image.new('L', (N, N), 0); dpr = ImageDraw.Draw(pr)
+tpx = N / (rect[2] - rect[0])
+for f in R89['battle']['features']:
+    if f['kind'] != 'road': continue
+    dpr.line([((x - rect[0]) * tpx, (z - rect[1]) * tpx) for x, z in (local(ll(q)) for q in f['line_px'])], fill=255, width=max(1, int(round(20 * tpx))))
+paved |= np.asarray(pr) > 127
 mask_path = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'paris-city1705.png')
-Image.fromarray(np.stack([street & ~inq, np.zeros_like(street), inq], -1).astype(np.uint8) * 255, 'RGB').save(mask_path, optimize=True)
+# open ground within 15 m of a quarter is street too (a street whose paper a name or a sign hid from the reading, a place before the
+# houses); farther from the houses — gardens and fields — it stays unpaved
+band = int(round(15 * tpx)) * 2 + 1
+near = np.asarray(Image.fromarray(inq.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(band))) > 127
+# the castle's ring and the two streets are paved even where the reading put a quarter over them (the plan draws the castle there)
+Image.fromarray(np.stack([((street | near) & ~inq) | paved, np.zeros_like(street), inq & ~paved], -1).astype(np.uint8) * 255, 'RGB').save(mask_path, optimize=True)
 city = {
     'blocks': blocks, 'rows': [],
     'blocksNote': BS['what'] + ' ' + BS['limits'],

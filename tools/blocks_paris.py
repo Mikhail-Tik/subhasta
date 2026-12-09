@@ -10,7 +10,7 @@ paper is where fewer than 4 % of the pixels within 2 pixels are ink, its specks 
 it is long and narrow (longer than 60 pixels and three times longer than wide), or large (over 4 000 pixels); of these, only the
 connected net of the town's streets (pieces over 15 000 pixels) is kept — a garden's alleys apart from it are not streets. What is not
 street is quarter, less today's water (the ground's marks, laid on the sheet through the tie of tools/tie_paris.py), the Bastille's
-moat and bastion (the plan of 1789 laid on this sheet as tools/plan_paris.py lays it) and three open grounds the sheet draws as
+moat and bastion with 30 pixels round them (the plan of 1789 laid on this sheet as tools/plan_paris.py lays it) and three open grounds the sheet draws as
 gardens and a court (OPEN). The quarters are opened by a disc of 3 pixels (their ragged edge and thin bridges go), then a disc of 3
 pixels is rolled through them — where it does not pass, they are parted; each quarter is its outer outline (the courts and gardens
 inside it are its own), a polygon within 4 pixels of it. A quarter a box of the sheet cuts (its title, its tables) is not read
@@ -75,7 +75,8 @@ def keepout(shape, reg, cv2):
     castle = np.zeros(shape, np.uint8)
     for poly in (C['moat_outer_px'], C['bastion_px']):
         cv2.fillPoly(castle, [np.array([cpt(p) - [X0, Y0] for p in poly]).round().astype(np.int32)], 1)
-    castle = cv2.dilate(castle, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))).astype(bool)
+    # and its forecourts: 30 pixels (≈ 30 m) round the moat and the bastion (tools/plan_paris.py paves 40 m round them)
+    castle = cv2.dilate(castle, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61, 61))).astype(bool)
     return water, castle
 
 
@@ -211,7 +212,7 @@ def main() -> None:
         'method': ('краска — пиксель темнее бумаги вокруг (медиана 25 пикселей) больше чем на %d уровней серого; надписи улиц (пятна краски 19–%d пикселей, не длиннее %d) '
                    'сняты; бумага — где краски в окне 5×5 меньше %d %%; улица — длинный узкий кусок бумаги (длиннее 60 пикселей и втрое длиннее ширины) или большой '
                    '(больше 4 000), и только связная сеть улиц города (куски больше %d пикселей). Остальное — кварталы, кроме сегодняшней воды (метки рельефа, положенные на лист '
-                   'через привязку), рва и бастиона Бастилии (план 1789 г., положенный на лист) и трёх открытых мест, которые лист рисует садами и двором (сад Тюильри, '
+                   'через привязку), рва и бастиона Бастилии с 30 пикселями вокруг (план 1789 г., положенный на лист) и трёх открытых мест, которые лист рисует садами и двором (сад Тюильри, '
                    'Квадратный двор Лувра, Люксембургский сад). Кварталы открыты диском радиусом %d пикселя (рваный край и тонкие перемычки уходят), по ним прокатан диск '
                    'радиусом %d пикселя; квартал — его внешний контур (дворы и сады внутри — его), многоугольник в пределах %d пикселей от контура. Не берутся кварталы, '
                    'срезанные рамками заглавия и таблиц листа (там город кончается своими контурами), кварталы '

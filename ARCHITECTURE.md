@@ -1570,9 +1570,10 @@ its first screen that the page is a film.
   fences; the yards in the Paris palette. `CityLayer.heart` + `nearRadius`: where the houses are drawn whole (the Bastille, 600 m).
 - Paris tools: `tools/terrain_paris.py` → `tools/tie_paris.py` (de Fer 1705, LOC 2001620493, by the Seine: 0.995 m/px, turn −27.9°,
   ±70 m) → `tools/blocks_paris.py <jp2> --write` (the engraving's quarters: stipple and hatch inside outlines, streets as the sheet's
-  clean paper with the names lifted off; today's water, the castle's moat and three open grounds kept out; quarters cut by a box of the sheet dropped; 471 quarters) →
+  clean paper with the names lifted off; today's water, the castle's moat and bastion with 30 m round them and three open grounds kept out; quarters cut by a box of the sheet dropped; 472 quarters) →
   `tools/plan_paris.py` (the castle from the plan of 1789 laid on the sheet of 1705, buildings with `since`/`until`, the town, the
-  paving `paris-city1705.png`, the anchors of the scene «Взятие Бастилии» in the manifest entry `bastille`) → `tools/gen_depth_1812.py`
+  paving `paris-city1705.png` — the streets' paper, open ground within 15 m of a quarter, 40 m round the castle and the register's two
+  streets to it, the anchors of the scene «Взятие Бастилии» in the manifest entry `bastille`) → `tools/gen_depth_1812.py`
   (reads `data/research/v63/*.json`). The manifest's `anchors` (entry `bastille`: the castle; entry `paris`: the places of 1814)
   are written by `plan_paris.py`; `terrain_dem.merge_manifest` keeps them (and `files.life`) when a ground is surveyed again.
 - **A ground's life by its manifest**: `GroundManifest.files.life` (optional) names the streets' life file (`tools/gen_life_1812.py`
