@@ -10,6 +10,7 @@
    it takes the screen. Nothing is typed here that is not read from the cartridge. */
 import { formatDual, formatMonths, isoToJdn, jdnToIso } from '../core/calendar';
 import type { EraIndex } from '../core/era';
+import { SHELF_NAMES, type ShelfName } from '../core/shelves';
 import type { Frame } from '../core/frame';
 import type { PinSpec } from '../globe/pins';
 import type {
@@ -281,7 +282,7 @@ export class Room {
     if (date && this.open && this.route.kind === 'day' && frame.chapterIndex === this.chapter && frame.key.index === this.key) this.render();
     if (frame.chapterIndex !== this.chapter) {
       this.chapter = frame.chapterIndex; this.key = -1;
-      const n = this.ix.nodesOf(this.chapter).length;
+      const n = this.ix.gridOf(this.chapter).length;
       this.count.textContent = n ? String(n) : '';
       this.button.classList.toggle('cg-dt-empty', n === 0);
       this.sendPins();
@@ -301,7 +302,7 @@ export class Room {
 
   private sendPins(): void {
     const by = new Map<string, number>();
-    for (const n of this.ix.nodesOf(this.chapter)) by.set(n.regionId, (by.get(n.regionId) ?? 0) + 1);
+    for (const n of this.ix.gridOf(this.chapter)) by.set(n.regionId, (by.get(n.regionId) ?? 0) + 1);
     const specs: PinSpec[] = [];
     for (const r of this.ix.regions) {
       const count = by.get(r.id), place = this.ix.regionPlace(r.id, this.chapter);
@@ -313,6 +314,15 @@ export class Room {
   /* ───────── drawing a page ───────── */
   private render(): void {
     const r = this.route;
+    /* the records of a page stand on the cartridge's shelves (core/shelves.ts): the shelves its page and its open tabs need are read
+       first, with one line in the page meanwhile */
+    const want = [...new Set([r, ...this.tabs].flatMap(shelvesOf))];
+    if (!this.ix.has(...want)) {
+      this.body.replaceChildren(el('p', 'cg-r-wait', 'Загружается…'));
+      this.ix.need(...want).then(() => { if (this.route === r && this.open) this.render(); })
+        .catch(() => { if (this.route === r) this.body.replaceChildren(el('p', 'cg-r-wait', 'Страница не загрузилась: проверьте соединение и откройте её снова.')); });
+      return;
+    }
     this.backBtn.hidden = !this.history.length;
     this.nav.replaceChildren();
     this.drawTabs();
@@ -414,7 +424,7 @@ export class Room {
       for (const e of fights) { const li = el('li', ''); li.append(this.link(e.title, { kind: 'event', id: e.id }), el('span', '', e.place?.name ?? '')); ul.append(li); }
       here.append(ul);
     }
-    const field = [...this.ix.battles.values()].find((b) => b.chapterId === chapter.id);
+    const field = [...this.ix.fields.values()].find((b) => b.chapterId === chapter.id);
     if (field) here.append(this.action(`Спуститься на поле: ${field.name}`, () => this.act.battle(field.id), 'cg-r-cta'));
     if (here.childElementCount) this.body.append(here);
 
@@ -1151,6 +1161,10 @@ export class Room {
 }
 
 /** Which of the five shelves a page belongs to. */
+/** The shelves a page reads: the day and a document — the grid and the people; any other page may name anything. */
+function shelvesOf(r: Route): ShelfName[] {
+  return r.kind === 'day' || r.kind === 'doc' ? ['synchrony', 'people'] : SHELF_NAMES;
+}
 function sectionOf(r: Route): IndexKind | 'day' | null {
   switch (r.kind) {
     case 'person': case 'unit': case 'weapon': case 'uniform': case 'battle': case 'event': return 'home';

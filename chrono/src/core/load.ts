@@ -1,15 +1,34 @@
 /* core/load.ts — the door a cartridge comes in by.
 
    The full check (shapes, ranges, dates in two styles, a provenance behind every node, the white list of sources, the rule of three)
-   runs before a build: `npm run check:era`. At run time the page only makes sure it was handed a cartridge of the version it
-   understands. */
+   runs before a build, on the whole cartridge: `npm run check:era`. At run time the page only makes sure it was handed a cartridge
+   of the version it understands. The page opens a cartridge by its core and reads the shelves when they are asked for (openEra);
+   the tests and the tools open it whole (loadEra). */
 import type { SynchronyCartridge } from '../types/chronoglobe';
 import { type EraIndex, indexEra } from './era';
+import type { EraCore, Shelf, ShelfName } from './shelves';
 
-export function loadEra(input: unknown): EraIndex {
+const VERSIONS = new Set(['2.0', '2.1', '2.2', '2.3', '2.4']);
+
+function checked(input: unknown): SynchronyCartridge {
   const pkg = input as SynchronyCartridge;
-  if (!pkg || (pkg.schemaVersion !== '2.0' && pkg.schemaVersion !== '2.1' && pkg.schemaVersion !== '2.2' && pkg.schemaVersion !== '2.3' && pkg.schemaVersion !== '2.4') || !Array.isArray(pkg.chapters) || !pkg.chapters.length || !Array.isArray(pkg.sources)) {
+  if (!pkg || !VERSIONS.has(pkg.schemaVersion) || !Array.isArray(pkg.chapters) || !pkg.chapters.length || !Array.isArray(pkg.sources)) {
     throw new Error('Картридж не прочитан: ожидается схема 2.0–2.4 с главами и библиотекой источников.');
   }
-  return indexEra(pkg);
+  return pkg;
+}
+
+/** A whole cartridge: every shelf in from the start. */
+export function loadEra(input: unknown): EraIndex {
+  return indexEra(checked(input));
+}
+
+/** A cartridge by its core; `read` brings a shelf (a file beside the page) when something first asks for it. */
+export function openEra(core: EraCore, read: (name: ShelfName) => Promise<Shelf>): EraIndex {
+  if (!core || typeof core !== 'object' || !core.cartridge || !core.inventory || !Array.isArray(core.library)) throw new Error('Ядро картриджа не прочитано.');
+  const pkg = checked(core.cartridge);
+  /* the grid and its pictures stand on a shelf; until it is read they are empty lists, as the schema has them */
+  pkg.synchrony ??= [];
+  pkg.artworks ??= [];
+  return indexEra(pkg, { core, read });
 }

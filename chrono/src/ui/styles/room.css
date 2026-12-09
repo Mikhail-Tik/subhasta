@@ -24,6 +24,8 @@
 .cg-r-text{margin:0 0 .9rem;max-width:44rem;font:400 max(.98rem,13.5px)/1.6 var(--sans);color:rgba(242,236,225,.88)}
 .cg-r-note{margin:.4rem 0 1rem;font:400 max(.76rem,11px)/1.5 var(--sans);color:rgba(242,236,225,.5)}
 .cg-r-empty{margin:1.6rem 0;font:400 max(.92rem,13px)/1.55 var(--sans);color:rgba(242,236,225,.62)}
+/* a page whose records are being read (core/shelves.ts): one line where the page will stand */
+.cg-r-wait{margin:1.6rem 0;font:500 max(.66rem,9.5px)/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 .cg-r-strong{font-weight:600;color:var(--parchment)}
 
 /* links and actions */

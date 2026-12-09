@@ -16,8 +16,11 @@ import './ui/styles/depth.css';
 import { formatDual, isoToJdn } from './core/calendar';
 import { Clock } from './core/clock';
 import { sampleFrame } from './core/frame';
-import { loadEra } from './core/load';
-import { DEFAULT_CARTRIDGE, FINDS, GROUNDS, PAGE_CARTRIDGES } from './data/eras/page';
+import type { EraIndex } from './core/era';
+import { openEra } from './core/load';
+import { type EraCore, SHELF_NAMES, type Shelf, type ShelfName } from './core/shelves';
+import { FINDS } from './data/eras/page';
+import ERAS from 'virtual:chrono-eras';
 import { readFinds } from './core/finds';
 import type { See } from './core/fieldpauses';
 import { sight, where } from './field3d/sight';
@@ -39,12 +42,12 @@ import { Dock, type PathStep } from './ui/dock';
 import { FilmEntry } from './ui/entry';
 import { FieldBar } from './ui/fieldbar';
 import { roman } from './ui/format';
-import { mountLinks } from './ui/links';
-import { mountPauses } from './ui/pause';
+import { type LinksPanel, mountLinks } from './ui/links';
+import { type PausePanel, mountPauses } from './ui/pause';
 import { Room, routeOfHash, type Route } from './ui/room';
 import { ScrollTrack } from './ui/scroll';
 import { Shell } from './ui/shell';
-import { mountTactics } from './ui/tactics';
+import { type TacticsPanel, mountTactics } from './ui/tactics';
 import { Timeline } from './ui/timeline';
 import './ui/styles/dock.css';
 
@@ -52,11 +55,17 @@ declare global { interface Window { __CHRONO_TEX?: string; __CHRONO_AUDIO?: stri
 
 const minutesOf = (hhmm: string): number => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(-2));
 
-function start(cartridge: unknown, era: string): void {
+/* What each view reads of the cartridge's shelves (core/shelves.ts) before it is drawn: a battle's plan its records by the hour and
+   the people at its headquarters; the ground at 1:1 everything its figures wear and carry and its lessons; the questions between
+   the scenes the roads and the documents. The film on the globe reads none: its core and inventory are in from the first frame. */
+const FIELD_SHELVES: ShelfName[] = ['battles', 'people'];
+const GROUND_SHELVES: ShelfName[] = ['battles', 'people', 'army', 'lessons'];
+const PAUSE_SHELVES: ShelfName[] = ['people', 'synchrony'];
+
+function start(ix: EraIndex, core: EraCore, era: string): void {
   const host = document.getElementById('chrono');
   if (!host) return;
-  const ix = loadEra(cartridge);
-  const grounds = readGrounds(GROUNDS[era]);
+  const grounds = readGrounds(core.grounds);
   const shell = new Shell(host, ix);
   const dock = new Dock(shell.element, shell.path, shell.tabs);
 
@@ -76,7 +85,7 @@ function start(cartridge: unknown, era: string): void {
       swipe: (dy) => scroll?.drag(dy),
       swipeEnd: (velocity) => scroll?.dragEnd(velocity),
       pickFigure: (p) => room?.go(p.kind === 'person' ? { kind: 'person', id: p.id } : p.kind === 'unit' ? { kind: 'unit', id: p.id } : { kind: 'event', id: p.id }),
-      pickBattleUnit: (u, b) => room?.go(u.unitId && ix.forces.has(u.unitId) ? { kind: 'unit', id: u.unitId } : { kind: 'battle', id: b.id }),
+      pickBattleUnit: (u, b) => { ix.need('army').then(() => room?.go(u.unitId && ix.forces.has(u.unitId) ? { kind: 'unit', id: u.unitId } : { kind: 'battle', id: b.id }), () => {}); },
       spot: (s) => openSpot(s),
       tap: () => closeSpot(),
     });
@@ -88,7 +97,7 @@ function start(cartridge: unknown, era: string): void {
 
   /* the battlefield: the film stands on the battle's day, the strip at the foot runs its hours */
   const narrow = matchMedia('(max-width:760px),(max-aspect-ratio:4/5)');
-  const onFields = new Set([...ix.battles.values()].flatMap((b) => b.units.map((u) => u.side)));
+  const onFields = new Set([...ix.fields.values()].flatMap((b) => b.sides));
   const key = ix.pkg.factions.filter((f) => onFields.has(f.id)).map((f) => ({ name: f.label, colour: `#${PALETTE[f.color].toString(16).padStart(6, '0')}` }));
   /* the ground at 1:1: the same strip of hours, the globe waits while it draws */
   let ground: FieldView | null = null;
@@ -156,9 +165,18 @@ function start(cartridge: unknown, era: string): void {
     dock.open('sync');
   };
   /** The ground at 1:1; `film`: the battle's film from its first phase once the ground is up. */
+  let groundAsk = 0;
   const openGround = (film = false): void => {
     const b = stage.battle, m = b ? grounds.find((g) => g.battleId === b.id) : undefined;
     if (!b || !m || ground) return;
+    /* what the ground reads comes in first; the plan stays on the screen, with one line, until it is in */
+    if (!ix.has(...GROUND_SHELVES)) {
+      const want = ++groundAsk;
+      shell.wait('Поднимается земля 1:1…');
+      ix.need(...GROUND_SHELVES).then(() => { if (want === groundAsk && stage.battle === b) { shell.wait(null); openGround(film); } },
+        () => { if (want === groundAsk) shell.wait('Земля не загрузилась: проверьте соединение'); });
+      return;
+    }
     dock.close();
     /* ▶ on the strip plays the ground's own clock (it runs in real time from the start) */
     fieldBar.setLive({ toggle: () => ground?.toggleLive() });
@@ -189,10 +207,11 @@ function start(cartridge: unknown, era: string): void {
       dock.add({ id: 'pick', label: 'Запись', order: 70, panel: p.pick, transient: true, close: () => ground?.unpick() });
       if (p.lesson) dock.add({ id: 'ground-lesson', label: 'Урок', order: 20, panel: p.lesson, shown: () => !!ground, hint: 'Урок на земле: чьими глазами, что видно отсюда, что скрыто, что знали только из донесений' });
       refresh(); groundLink();
-      if (tactics.open) g.setTactics(true); else if (film) g.setFilm(true, 'start');
+      if (tactics?.open) g.setTactics(true); else if (film) g.setFilm(true, 'start');
     }).catch((e: unknown) => { console.error(e); closeGround(); shell.stale(); });
   };
   const closeGround = (): void => {
+    groundAsk++; shell.wait(null);
     if (!ground) return;
     for (const id of ['view', 'pick', 'ground-lesson']) dock.remove(id);
     fieldBar.setLive(null);
@@ -206,22 +225,44 @@ function start(cartridge: unknown, era: string): void {
     dirty = true;
   };
   const fieldBar = new FieldBar(shell.element, ix.dual, key, {
-    minutes: (m) => { stage.battleMinutes = m; ground?.setMinutes(m); tactics.update(m); groundLink(); syncDay(m); findsMoment(); dirty = true; },
+    minutes: (m) => { stage.battleMinutes = m; ground?.setMinutes(m); tactics?.update(m); groundLink(); syncDay(m); findsMoment(); dirty = true; },
     details: (id) => room?.go({ kind: 'battle', id }),
     touched,
     phases: () => dock.open('hours'),
   });
   /* «Тактика сверху»: one layer for the plan and the ground, opened and closed by its own button (T, ×, Esc); a window with a
      strip of tabs takes `tactics.sheet()` instead */
-  const tactics = mountTactics(shell.element, ix, {
-    /* the dock frames the panel and moves the scene aside (measure) */
-    layer: (on) => { planTactics.on = on; ground?.setTactics(on); touched(); },
-    focus: (phase) => { planTactics.focus = phase; touched(); },
-    seek: (m) => { fieldBar.setMinutes(m); touched(); },
-  });
+  let tactics: TacticsPanel | null = null;
+  const mountTacticsNow = (): void => {
+    if (tactics) return;
+    tactics = mountTactics(shell.element, ix, {
+      /* the dock frames the panel and moves the scene aside (measure) */
+      layer: (on) => { planTactics.on = on; ground?.setTactics(on); touched(); },
+      focus: (phase) => { planTactics.focus = phase; touched(); },
+      seek: (m) => { fieldBar.setMinutes(m); touched(); },
+    });
+    dock.add({ ...tactics.sheet(), order: 45, more: () => true });
+  };
   /* the next or the previous phase the sources name: the keys and a presenter's remote on a battlefield */
   const stepPhase = (dir: 1 | -1): void => { fieldBar.step(dir); touched(); };
-  const enterField = (id: string, time?: string): void => {
+  /** Onto a battle's plan — and, when asked, onto its ground at 1:1, through someone's eyes, or into its film: what the plan reads
+   *  comes in first (one line meanwhile), then the scene changes at once. */
+  let fieldAsk = 0, fieldWaiting = false;
+  const enterField = (id: string, time?: string, onto?: { ground?: boolean; film?: boolean; eyes?: string }): void => {
+    const go = (): void => {
+      mountTacticsNow();
+      fieldNow(id, time);
+      if (onto?.eyes !== undefined) eyes = onto.eyes;
+      if ((onto?.ground || onto?.film) && stage.battle?.id === id) openGround(!!onto.film);
+    };
+    const want = ++fieldAsk;
+    if (ix.has(...FIELD_SHELVES)) { go(); return; }
+    shell.wait('Загружается план сражения…');
+    fieldWaiting = true;
+    ix.need(...FIELD_SHELVES).then(() => { if (want === fieldAsk) { fieldWaiting = false; shell.wait(null); go(); } },
+      () => { if (want === fieldAsk) { fieldWaiting = false; shell.wait('План не загрузился: проверьте соединение'); } });
+  };
+  const fieldNow = (id: string, time?: string): void => {
     const b = ix.battles.get(id);
     if (!b) return;
     stage.release();
@@ -232,9 +273,9 @@ function start(cartridge: unknown, era: string): void {
     stage.setBattle(b, fieldBar.show(b, time ? minutesOf(time) : undefined));
     findsMoment();
     /* «Связи» stay on a plan and on the ground — the list and its transitions, without the globe's arcs */
-    pauses.hide(); arcs.set(null, []);
+    pauses?.hide(); arcs.set(null, []);
     roomDay = Number.NaN; syncDay(fieldBar.value);
-    tactics.set(b); tactics.update(fieldBar.value);
+    tactics?.set(b); tactics?.update(fieldBar.value);
     shell.element.classList.add('cg-in-field');
     altimeter.set(stage.currentLevel, stage.following);
     relink(`#plan-${b.id}`);
@@ -242,11 +283,12 @@ function start(cartridge: unknown, era: string): void {
     dirty = true;
   };
   const leaveField = (): void => {
-    tactics.set(null); roomDay = Number.NaN;
+    fieldAsk++; fieldWaiting = false; shell.wait(null);
+    tactics?.set(null); roomDay = Number.NaN;
     closeGround(); stage.setBattle(null); fieldBar.hide(); shell.element.classList.remove('cg-in-field');
     const c = ix.chapters[clock.frame.chapterIndex];
     if (c) relink(`#${c.id}`);
-    if (links.current) links.show(links.current, true);   /* back on the globe: the arcs of «Связи» come back */
+    if (links?.current) links.show(links.current, true);   /* back on the globe: the arcs of «Связи» come back */
     refresh(); dirty = true;
   };
 
@@ -254,7 +296,7 @@ function start(cartridge: unknown, era: string): void {
     level: (l) => { if (stage.battle) leaveField(); stage.setLevel(l); altimeter.set(l, stage.following); dirty = true; },
     follow: (t) => { if (stage.battle) leaveField(); stage.follow(t); altimeter.set(stage.currentLevel, stage.following); dirty = true; },
     touched,
-    ...(grounds.length ? { ground: () => { enterField(grounds[0]!.battleId); openGround(); } } : {}),
+    ...(grounds.length ? { ground: () => enterField(grounds[0]!.battleId, undefined, { ground: true }) } : {}),
   });
 
   /* ───── «Связи» and the questions between the scenes (ui/links.ts, ui/pause.ts, globe/arcs.ts): everything they need of the page
@@ -268,35 +310,45 @@ function start(cartridge: unknown, era: string): void {
     if (stage.battle) leaveField();
     stage.release(); clock.flyTo(ix.tOfDay(Math.floor(day) + 0.5)); dirty = true;
   };
-  const links = mountLinks(shell.element, ix, {
-    go: (to, link, e) => {
-      const day = link.basis.from !== undefined && Number.isFinite(link.basis.from) ? link.basis.from : e.from;
-      switch (to.kind) {
-        case 'chapter': { const c = ix.chapters.find((x) => x.id === to.id); if (c) { if (stage.battle) leaveField(); stage.release(); clock.flyTo(c.timelineStart); dirty = true; } return true; }
-        case 'battle': if (stage.battle?.id !== to.id) enterField(to.id); return true;
-        case 'line': { const b = link.relation === 'line-of' ? ix.battles.get(link.basis.record.split('/')[1] ?? '') : undefined; if (b) { if (stage.battle?.id === b.id) fieldBar.setMinutes(Number(link.basis.note!.slice(0, 2)) * 60 + Number(link.basis.note!.slice(3, 5))); else enterField(b.id, link.basis.note?.slice(0, 5)); } return true; }
-        case 'lesson': { const l = ix.pkg.lessons?.find((x) => x.id === to.id); if (l?.kind === 'ground' && l.battleId && grounds.some((g) => g.battleId === l.battleId)) { if (stage.battle?.id !== l.battleId) enterField(l.battleId, l.minute); openGround(); } return true; }
-        case 'person': { seekDay(day); const at = ix.personAt(to.id, day ?? clock.frame.day)?.at; if (at) stage.glance(at.lat, at.lng); dirty = true; return true; }
-        case 'place': case 'node': case 'event': case 'fire': case 'region': seekDay(day); if (e.at) stage.glance(e.at.lat, e.at.lng); dirty = true; return true;
-        default: return true;
-      }
-    },
-    arcs: (from, list) => { arcs.set(stage.battle ? null : from, list.map((a) => ({ lat: a.at.lat, lng: a.at.lng, color: a.to.kind === 'person' || a.to.kind === 'unit' ? sideColour(a.side) : a.to.kind === 'place' ? 'gold' : 'parchment' }))); dirty = true; },
-    read: (ref) => { const r = ref.kind === 'node' ? { kind: 'doc' as const, id: ref.id } : ref.kind === 'person' || ref.kind === 'unit' || ref.kind === 'battle' || ref.kind === 'event' ? { kind: ref.kind, id: ref.id } : null; if (r) room?.go(r); },
-    touched,
-  }, {
-    /* the thing of the moment: the leader the camera follows, the battle of this day, the scene's place, the chapter */
-    subject: () => {
-      if (stage.battle) return { kind: 'battle', id: stage.battle.id };
-      const f = clock.frame, day = Math.floor(f.day);
-      if (stage.following?.kind === 'person') return { kind: 'person', id: stage.following.id };
-      const b = [...ix.battles.values()].find((x) => isoToJdn(x.date.start) <= day && day <= isoToJdn(x.date.end ?? x.date.start));
-      if (b) return { kind: 'battle', id: b.id };
-      return { kind: 'chapter', id: f.key.chapter.id };
-    },
-    launcher: false,
-  });
-  const showLinks = (ref: EntityRef): void => { links.show(ref); if (links.current) dock.open('links'); };
+  /* «Связи» reads every shelf — its ties run through everything the cartridge knows — and is put together on its first opening */
+  let links: LinksPanel | null = null, linksAsk: Promise<LinksPanel> | null = null;
+  const linksWait = document.createElement('p');
+  linksWait.className = 'cg-sheet-wait'; linksWait.textContent = 'Загружается…';
+  const readyLinks = (): Promise<LinksPanel> => (linksAsk ??= ix.need(...SHELF_NAMES).then(() => {
+    const l = mountLinks(shell.element, ix, {
+      go: (to, link, e) => {
+        const day = link.basis.from !== undefined && Number.isFinite(link.basis.from) ? link.basis.from : e.from;
+        switch (to.kind) {
+          case 'chapter': { const c = ix.chapters.find((x) => x.id === to.id); if (c) { if (stage.battle) leaveField(); stage.release(); clock.flyTo(c.timelineStart); dirty = true; } return true; }
+          case 'battle': if (stage.battle?.id !== to.id) enterField(to.id); return true;
+          case 'line': { const b = link.relation === 'line-of' ? ix.battles.get(link.basis.record.split('/')[1] ?? '') : undefined; if (b) { if (stage.battle?.id === b.id) fieldBar.setMinutes(Number(link.basis.note!.slice(0, 2)) * 60 + Number(link.basis.note!.slice(3, 5))); else enterField(b.id, link.basis.note?.slice(0, 5)); } return true; }
+          case 'lesson': { const l = ix.pkg.lessons?.find((x) => x.id === to.id); if (l?.kind === 'ground' && l.battleId && grounds.some((g) => g.battleId === l.battleId)) { if (stage.battle?.id !== l.battleId) enterField(l.battleId, l.minute, { ground: true }); else openGround(); } return true; }
+          case 'person': { seekDay(day); const at = ix.personAt(to.id, day ?? clock.frame.day)?.at; if (at) stage.glance(at.lat, at.lng); dirty = true; return true; }
+          case 'place': case 'node': case 'event': case 'fire': case 'region': seekDay(day); if (e.at) stage.glance(e.at.lat, e.at.lng); dirty = true; return true;
+          default: return true;
+        }
+      },
+      arcs: (from, list) => { arcs.set(stage.battle ? null : from, list.map((a) => ({ lat: a.at.lat, lng: a.at.lng, color: a.to.kind === 'person' || a.to.kind === 'unit' ? sideColour(a.side) : a.to.kind === 'place' ? 'gold' : 'parchment' }))); dirty = true; },
+      read: (ref) => { const r = ref.kind === 'node' ? { kind: 'doc' as const, id: ref.id } : ref.kind === 'person' || ref.kind === 'unit' || ref.kind === 'battle' || ref.kind === 'event' ? { kind: ref.kind, id: ref.id } : null; if (r) room?.go(r); },
+      touched,
+    }, {
+      /* the thing of the moment: the leader the camera follows, the battle of this day, the scene's place, the chapter */
+      subject: () => {
+        if (stage.battle) return { kind: 'battle', id: stage.battle.id };
+        const f = clock.frame, day = Math.floor(f.day);
+        if (stage.following?.kind === 'person') return { kind: 'person', id: stage.following.id };
+        const b = [...ix.fields.values()].find((x) => isoToJdn(x.date.start) <= day && day <= isoToJdn(x.date.end ?? x.date.start));
+        if (b) return { kind: 'battle', id: b.id };
+        return { kind: 'chapter', id: f.key.chapter.id };
+      },
+      launcher: false,
+    });
+    l.element.querySelector('.cg-links-close')?.addEventListener('click', () => { if (dock.current === 'links') dock.close(); });
+    links = l;
+    dock.renew('links');
+    return l;
+  }, (e: unknown) => { linksAsk = null; throw e; }));
+  const showLinks = (ref: EntityRef): void => { readyLinks().then((l) => { l.show(ref); if (l.current) dock.open('links'); }, () => {}); };
   /* ───── «Находки» (ui/finds.ts): the list is read from a file beside the page; without it the film plays as it did ───── */
   let finds: FindsLayer | null = null;
   const findsMoment = (): void => finds?.moment({ chapterId: clock.frame.key.chapter.id, battleId: stage.battle?.id ?? null, minute: stage.battle ? fieldBar.value : 0 });
@@ -306,7 +358,7 @@ function start(cartridge: unknown, era: string): void {
       if (!list.length) return;
       finds = mountFinds(shell.element, ix, list, {
         camera: stage.camera, canvas: shell.canvas, heightKm: () => (stage.battle ? 0 : stage.distanceKm),
-        next: (to) => showLinks(to), dirty: () => { dirty = true; }, busy: () => !!takeTouch || !!pauses.open,
+        next: (to) => showLinks(to), dirty: () => { dirty = true; }, busy: () => !!takeTouch || !!pauses?.open,
       });
       findsMoment(); if (ground) finds.ground(ground.world);
     }).catch(() => { /* no finds: nothing else depends on them */ });
@@ -332,11 +384,16 @@ function start(cartridge: unknown, era: string): void {
     };
   };
   const ask = (): void => {
-    const b = stage.battle, eyeOf = new Map((ix.pkg.lessons ?? []).filter((l) => l.battleId === b?.id).flatMap((l) => (l.perspectives ?? []).filter((p) => p.who).map((p) => [p.who!, p.eye] as const)));
-    pauses.next({ t: clock.t, battleId: b?.id ?? null, see: lookOver(), eyeAbove: (h) => eyeOf.get(h.who) ?? 1.7 });
-    touched();
+    Promise.all([readyPauses(), ix.need('lessons')]).then(([p]) => {
+      const b = stage.battle, eyeOf = new Map((ix.pkg.lessons ?? []).filter((l) => l.battleId === b?.id).flatMap((l) => (l.perspectives ?? []).filter((q) => q.who).map((q) => [q.who!, q.eye] as const)));
+      p.next({ t: clock.t, battleId: b?.id ?? null, see: lookOver(), eyeAbove: (h) => eyeOf.get(h.who) ?? 1.7 });
+      touched();
+    }, () => {});
   };
-  const pauses = mountPauses(shell.element, ix, {
+  /* the questions between the scenes: put together when the film first plays (or a question is asked), from the roads and the
+     documents; until then the film plays as it did */
+  let pauses: PausePanel | null = null, pausesAsk: Promise<PausePanel> | null = null;
+  const readyPauses = (): Promise<PausePanel> => (pausesAsk ??= ix.need(...PAUSE_SHELVES).then(() => (pauses = mountPauses(shell.element, ix, {
     pause: () => { clock.pause(); dirty = true; },
     play: () => { clock.play(); dirty = true; },
     pickOnGlobe: (take) => { takeTouch = take; shell.element.classList.toggle('cg-pause-pick', !!take); },
@@ -345,13 +402,13 @@ function start(cartridge: unknown, era: string): void {
     links: (ref) => showLinks(ref),
     lesson: () => lesson,
     touched,
-  });
+  }))));
 
   /* ───────── the tabs of the main window ───────── */
   const contents = new Contents(ix, grounds.map((g) => ({ battleId: g.battleId, name: g.name })), {
     chapter: (i) => { dock.close(); if (stage.battle) leaveField(); stage.release(); clock.flyTo(ix.chapters[i]!.timelineStart); touched(); },
     plan: (id) => { enterField(id); touched(); },
-    ground: (id, who, time) => { enterField(id, time); eyes = who ?? ''; openGround(); touched(); },
+    ground: (id, who, time) => { enterField(id, time, { ground: true, eyes: who ?? '' }); touched(); },
     lessons: () => dock.open('lessons'),
     follow: (id) => { if (stage.battle) leaveField(); if (narrow.matches) dock.close(); stage.follow({ kind: 'person', id }); altimeter.set(stage.currentLevel, stage.following); touched(); },
     person: (id) => room?.go({ kind: 'person', id }),
@@ -360,10 +417,9 @@ function start(cartridge: unknown, era: string): void {
   dock.add({ id: 'contents', label: 'Что посмотреть', short: 'Обзор', order: 10, more: () => !!stage.battle, panel: contents.element, hint: 'Главы фильма, поля по часам, земля 1:1, уроки — и как управлять камерой',
     open: () => { contents.render({ chapter: clock.frame.chapterIndex, battle: stage.battle?.id ?? null, ground: !!ground, following: stage.following?.kind === 'person' ? stage.following.id : null }); if (finds) contents.element.append(finds.counter); } });
   /* «Тактика» (ui/tactics.ts) and «Связи» (ui/links.ts): their panels are the dock's sheets */
-  dock.add({ ...tactics.sheet(), order: 45, more: () => true });
-  dock.add({ id: 'links', label: 'Связи', order: 47, more: () => true, panel: links.element, hint: 'С чем связано то, что на экране: люди, места, документы, сражения',
-    open: () => { if (!links.current) links.toggle(); }, close: () => links.hide() });
-  links.element.querySelector('.cg-links-close')?.addEventListener('click', () => { if (dock.current === 'links') dock.close(); });
+  dock.add({ id: 'links', label: 'Связи', order: 47, more: () => true, panel: () => links?.element ?? linksWait, hint: 'С чем связано то, что на экране: люди, места, документы, сражения',
+    open: () => { readyLinks().then((l) => { if (dock.current === 'links' && !l.current) l.toggle(); }, () => { linksWait.textContent = 'Связи не загрузились: проверьте соединение'; }); },
+    close: () => links?.hide() });
   /* the reading room is one sheet with three doors: the lessons' shelf, the moment's documents, the library */
   const roomSheet = (id: string, route: Route): (() => void) => () => room?.toggle(true, dock.button(id) ?? undefined, route);
   dock.add({ id: 'lessons', label: 'Урок', order: 20, panel: () => room?.element, room: true, shown: () => !ground?.panels.lesson,
@@ -390,8 +446,7 @@ function start(cartridge: unknown, era: string): void {
     /* 2.3 — a lesson on the ground: the battle at its hour, through the chosen eyes (the room closes, the ground opens) */
     ground: (id, time, who) => {
       closeGround(); dock.close();
-      enterField(id, time);
-      eyes = who; openGround();
+      enterField(id, time, { ground: true, eyes: who });
     },
     textures: window.__CHRONO_TEX ?? 'tex/',
   });
@@ -451,7 +506,7 @@ function start(cartridge: unknown, era: string): void {
   /* a place touched in free flight: the camera flies there, and the card says what there is — only what the cartridge holds */
   function openSpot(sp: Spot): void {
     spotNow = sp; stage.spots.active = sp.id;
-    const b = sp.battleId ? ix.battles.get(sp.battleId) : undefined, c = sp.chapter !== undefined ? ix.chapters[sp.chapter] : undefined;
+    const b = sp.battleId ? ix.fields.get(sp.battleId) : undefined, c = sp.chapter !== undefined ? ix.chapters[sp.chapter] : undefined;
     stage.flyFree(sp.lat, sp.lng, b ? Math.max(60, b.extentKm * 12) : 180, 40);
     const title = b?.name ?? c?.title ?? sp.name;
     const kick = document.createElement('p'); kick.className = 'cg-spotcard-kick';
@@ -464,7 +519,7 @@ function start(cartridge: unknown, era: string): void {
       const a = document.createElement('button'); a.type = 'button'; a.textContent = label; if (main) a.className = 'cg-spotcard-go';
       a.addEventListener('click', () => { fn(); touched(); }); acts.append(a);
     };
-    if (b && hasGround(b.id)) act('Земля 1:1', () => { closeSpot(); enterField(b.id); openGround(); }, true);
+    if (b && hasGround(b.id)) act('Земля 1:1', () => { closeSpot(); enterField(b.id, undefined, { ground: true }); }, true);
     if (b) act('План по часам', () => { closeSpot(); enterField(b.id); });
     act('В это же время', () => { stage.release(); clock.flyTo(b ? ix.tOfDay(isoToJdn(b.date.start) + 0.5) : c!.timelineStart); dock.open('sync'); });
     if (c) act('Глава фильма', () => { closeSpot(); stage.leaveFree(); clock.flyTo(c.timelineStart); });
@@ -501,8 +556,8 @@ function start(cartridge: unknown, era: string): void {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement | null)?.closest?.('input,textarea,select')) return;
     const k = e.key.toLowerCase();
     if (k === 'h' || k === 'р') { setLesson(); e.preventDefault(); }
-    else if ((k === 'l' || k === 'д') && !ground) { links.toggle(); e.preventDefault(); }
-    else if (e.key === '?' || e.key === ',') { if (pauses.open) pauses.hide(); else ask(); e.preventDefault(); }
+    else if ((k === 'l' || k === 'д') && !ground) { readyLinks().then((l) => l.toggle(), () => {}); e.preventDefault(); }
+    else if (e.key === '?' || e.key === ',') { if (pauses?.open) pauses.hide(); else ask(); e.preventDefault(); }
     else if (k === 'escape' && lesson) { setLesson(false); e.preventDefault(); }
     else if (k === 'escape' && stage.freeFlight) { if (spotNow) closeSpot(); else stage.leaveFree(); e.preventDefault(); touched(); }
     else if ((k === 'pagedown' || k === 'pageup') && stage.battle && !ground) { stepPhase(k === 'pagedown' ? 1 : -1); e.preventDefault(); }
@@ -519,7 +574,7 @@ function start(cartridge: unknown, era: string): void {
     const f = stage.following, k = f ? `${f.kind}:${f.id}` : '';
     if (k === followKey) return;
     followKey = k;
-    const name = !f ? '' : f.kind === 'person' ? ix.people.get(f.id)?.short ?? '' : ix.tracks.find((t) => t.id === f.id)?.label ?? '';
+    const name = !f ? '' : f.kind === 'person' ? ix.roster.get(f.id)?.short ?? '' : ix.tracks.find((t) => t.id === f.id)?.label ?? '';
     followChip.hidden = !name;
     const pre = document.createElement('span'); pre.className = 'cg-long'; pre.textContent = 'Следую: ';
     followChip.replaceChildren(pre, `${name} ×`);
@@ -531,8 +586,8 @@ function start(cartridge: unknown, era: string): void {
     const boxes = [];
     const r = dock.rect;
     if (r) boxes.push({ x: r.left, y: r.top, w: r.width, h: r.height });
-    for (const el of [altimeter.element, fieldBar.strip, links.element, pauses.element]) {
-      if (el.hidden) continue;
+    for (const el of [altimeter.element, fieldBar.strip, links?.element, pauses?.element]) {
+      if (!el || el.hidden) continue;
       const b = el.getBoundingClientRect();
       if (b.width) boxes.push({ x: b.left - 8, y: b.top - 6, w: b.width + 16, h: b.height + 12 });
     }
@@ -564,8 +619,7 @@ function start(cartridge: unknown, era: string): void {
     },
     ground: (id) => {
       clock.pause(); room?.toggle(false);
-      enterField(id);
-      openGround(true);
+      enterField(id, undefined, { film: true });
       touched();
     },
   });
@@ -587,7 +641,8 @@ function start(cartridge: unknown, era: string): void {
     shell.update(frame);
     entry.update(frame, clock.playing || wantPlay);
     room?.update(frame);
-    links.update(frame.day); pauses.update(frame, clock.playing); findsMoment();
+    links?.update(frame.day); pauses?.update(frame, clock.playing); findsMoment();
+    if (!pausesAsk && clock.playing) readyPauses().catch(() => {});
     timeline.update(frame, clock.playing);
     stage.draw(frame, dt, shell.keep());
     showFollow();
@@ -596,7 +651,7 @@ function start(cartridge: unknown, era: string): void {
     finds?.frame();
     if (frame.chapterIndex !== chapter) {
       chapter = frame.chapterIndex;
-      if (!room?.open && !stage.battle) relink(`#${ix.chapters[chapter]!.id}`);
+      if (!room?.open && !stage.battle && !fieldWaiting) relink(`#${ix.chapters[chapter]!.id}`);
     }
   };
 
@@ -614,17 +669,13 @@ function start(cartridge: unknown, era: string): void {
     /* `#film-<battle>` (or `#film`): straight into a battle's film on its measured ground, from its first phase */
     const wantFilm = /^#film(?:-([a-z][a-z0-9]*))?$/.exec(location.hash);
     const f = wantFilm ? grounds.find((x) => !wantFilm[1] || x.battleId === wantFilm[1]) : undefined;
-    if (f) { enterField(f.battleId); openGround(true); }
+    if (f) enterField(f.battleId, undefined, { film: true });
     /* `#ground` (or `#ground-<battle>-<HHMM>-<eyes>`): straight onto a measured battlefield; `#plan-<battle>`: onto its plan */
     const wantGround = /^#ground(?:-([a-z][a-z0-9]*))?(?:-(\d{4}))?(?:-([a-z]+))?$/.exec(location.hash);
     const wantPlan = /^#plan-([a-z][a-z0-9]*)(?:-(\d{4}))?$/.exec(location.hash);
     const g = wantGround ? grounds.find((x) => !wantGround[1] || x.battleId === wantGround[1]) : undefined;
-    if (g) {
-      const hm = wantGround![2];
-      enterField(g.battleId, hm);
-      eyes = wantGround![3] ?? '';
-      openGround();
-    } else if (wantPlan && ix.battles.has(wantPlan[1]!)) enterField(wantPlan[1]!, wantPlan[2]);
+    if (g) enterField(g.battleId, wantGround![2], { ground: true, eyes: wantGround![3] ?? '' });
+    else if (wantPlan && ix.fields.has(wantPlan[1]!)) enterField(wantPlan[1]!, wantPlan[2]);
     dirty = true;
   }).catch((e: unknown) => {
     console.error(e);
@@ -635,16 +686,21 @@ function start(cartridge: unknown, era: string): void {
 
   /* for the measuring tools and for a curious console */
   window.__chrono = { ix, clock, stage, room, dock, openSpot, closeSpot, seek: (t: number): void => { clock.scrubTo(t); for (let i = 0; i < 200; i++) clock.update(0.05); dirty = true; }, field: enterField, leaveField,
-    links, pauses, arcs, tactics, finds: () => finds, ask, sameTime: openSameTime, ground: () => ground, openGround, closeGround, minutes: (m: number) => fieldBar.setMinutes(m) };
+    get links() { return links; }, get pauses() { return pauses; }, get tactics() { return tactics; }, readyLinks, readyPauses, need: ix.need,
+    arcs, finds: () => finds, ask, sameTime: openSameTime, ground: () => ground, openGround, closeGround, minutes: (m: number) => fieldBar.setMinutes(m) };
 }
 
 /* `#bench`: the test bench of the soldiers' engine, in place of the film */
 const host = document.getElementById('chrono');
 if (host) {
-  /* the cartridge's heavy shelves (the battles' plans by the hour) are read from files beside the page, like the relief */
-  const era = window.__CHRONO_ERA && PAGE_CARTRIDGES[window.__CHRONO_ERA] ? window.__CHRONO_ERA : DEFAULT_CARTRIDGE;
-  const c = PAGE_CARTRIDGES[era]!, tex = window.__CHRONO_TEX ?? 'tex/';
-  Promise.all(Object.entries(c.rest).map(async ([k, f]) => { const r = await fetch(tex + f); if (!r.ok) throw new Error(f); return [k, await r.json()] as const; }))
-    .then((rest) => { const whole = { ...c.base, ...Object.fromEntries(rest) }; if (location.hash === '#bench') startBench(host, whole); else start(whole, era); })
-    .catch((e: unknown) => { console.error(e); host.textContent = 'Данные эпохи не загрузились. Проверьте соединение и обновите страницу.'; });
+  /* the cartridge: its core first — the film is drawn from it — and its shelves when something asks for them, files beside the page */
+  const era = window.__CHRONO_ERA && ERAS.eras[window.__CHRONO_ERA] ? window.__CHRONO_ERA : ERAS.default;
+  const files = ERAS.eras[era]!;
+  const json = <T>(path: string): Promise<T> => fetch(path).then((r) => { if (!r.ok) throw new Error(path); return r.json() as Promise<T>; });
+  json<EraCore>(files.core).then((core) => {
+    const ix = openEra(core, (name) => { const f = files.shelves[name]; return f ? json<Shelf>(f) : Promise.resolve({}); });
+    if (location.hash === '#bench') return ix.need(...SHELF_NAMES).then(() => startBench(host, ix.pkg));
+    start(ix, core, era);
+    return undefined;
+  }).catch((e: unknown) => { console.error(e); host.textContent = 'Данные эпохи не загрузились. Проверьте соединение и обновите страницу.'; });
 }

@@ -75,7 +75,7 @@ export class Figures {
       /* a head of state is marked from any height with his medallion, larger as the eye comes down: where his record puts him on
          this day, else at the seat of his court (a broken ring: the court's place, not his own) */
       const grow = 1 + 0.75 * Math.min(1, Math.max(0, (4200 - distanceKm) / 3400));
-      for (const p of this.ix.people.values()) {
+      for (const p of this.ix.roster.values()) {
         const head = !!p.realm;
         if (!near && !FIRST.has(p.id) && !head) continue;
         const fix = this.ix.personAt(p.id, frame.day);
@@ -93,14 +93,12 @@ export class Figures {
           if (!h || !k.unitId) continue;
           const last = k.keys[k.keys.length - 1];
           if (last && frame.day > last.day + 2) continue;
-          const unit = this.ix.forces.get(k.unitId);
           const m = this.mark(`u:${k.id}`, { kind: 'unit', id: k.unitId }, `cg-fig-unit cg-fig-${k.color}`, k.label, 3);
-          void unit;
           want.push({ m, lat: h.at.lat, lng: h.at.lng });
         }
       }
       const day = Math.floor(frame.day + 0.5);
-      for (const e of this.ix.chronicle) {
+      for (const e of this.ix.events) {
         if (!e.place || (e.kind !== 'battle' && e.kind !== 'combat' && e.kind !== 'siege')) continue;
         const from = isoToJdn(e.date.start), to = isoToJdn(e.date.end ?? e.date.start);
         if (day < from) continue;

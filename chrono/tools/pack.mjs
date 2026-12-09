@@ -37,11 +37,14 @@ mkdirSync(join(root, 'licenses'), { recursive: true });
 for (const [name, from] of LICENCES) copyFileSync(join(modules, from), join(root, 'licenses', name));
 /* the fonts and their licences, beside a page: `assets/` next to it */
 const OFL = LICENCES.filter(([name]) => name.endsWith('-OFL.txt')).map(([name]) => name);
+/* …and the cartridges cut into their cores and shelves (vite.config.ts, core/shelves.ts): `era/` next to it */
 const besides = (dir) => {
   rmSync(join(dir, 'assets'), { recursive: true, force: true });
   mkdirSync(join(dir, 'assets'), { recursive: true });
   for (const f of fonts) copyFileSync(join(dist, 'assets', f), join(dir, 'assets', f));
   for (const name of OFL) copyFileSync(join(root, 'licenses', name), join(dir, 'assets', name));
+  rmSync(join(dir, 'era'), { recursive: true, force: true });
+  cpSync(join(dist, 'era'), join(dir, 'era'), { recursive: true });
 };
 const mit = readFileSync(join(modules, 'three', 'LICENSE'), 'utf8').trim().replace(/--+/g, '—');
 const notices = `<!--\nBuilt into this page:\nthree.js — ${mit}\n\nBeside this page (assets/): Cormorant Garamond, Manrope, JetBrains Mono — SIL Open Font License 1.1 (the copyright and licence are in the fonts themselves; the licence texts lie next to them).\nRelief and rivers — Natural Earth, public domain.\nRelief of the battlefields (files beside the page, field/) — produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30 (licence: chrono/licenses/copernicus-worlddem-30.txt).\n-->`;
@@ -88,9 +91,7 @@ for (const era of readdirSync(eras, { withFileTypes: true }).filter((d) => d.isD
   for (let c = c0; c <= c1; c++) for (let r = r0; r <= r1; r++) want.add(`${c}_${r}`);
 }
 const tiles = [...want].sort();
-/* the cartridges' heavy shelves, read by the page beside the relief (src/data/eras/page.ts) */
 mkdirSync(join(relief, 'field'), { recursive: true });
-writeFileSync(join(relief, 'field', '1812-battles.json'), JSON.stringify(JSON.parse(readFileSync(join(eras, '1812', 'battles.generated.json'), 'utf8'))));
 /* «Находки» (tools/gen_finds_1812.py): read by the page when the film is up (src/data/eras/page.ts, FINDS) */
 writeFileSync(join(relief, 'field', '1812-finds.json'), JSON.stringify(JSON.parse(readFileSync(join(eras, '1812', 'finds.generated.json'), 'utf8'))));
 /* the measured battlefields (tools/terrain_*.py): read only when a field is opened at 1:1 */

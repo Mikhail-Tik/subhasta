@@ -10,7 +10,7 @@
    the coat's colour where a source names it, hatching where none does. It is a sign, not a likeness. */
 import type { EraIndex } from '../core/era';
 import { formatDualDay, isoToJdn, jdnToIso } from '../core/calendar';
-import type { Evidence, Person, Provenance } from '../types/chronoglobe';
+import type { Evidence, PersonFigure, Provenance } from '../types/chronoglobe';
 import './personcard.css';
 
 const EV: Record<Evidence, string> = { documented: 'подтверждено', mentioned: 'упоминается', reconstruction: 'реконструкция' };
@@ -19,7 +19,7 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''):
 const col = (c?: string): string | null => (!c || c === 'unknown' ? null : c.split('/')[0] ?? null);
 
 /** The cameo of a person: bust, hat and coat by his record; `id` keeps the hatching's pattern apart from other medallions'. */
-export function cameo(p: Person, id: string): string {
+export function cameo(p: { figure?: Pick<PersonFigure, 'drawing' | 'over' | 'hair' | 'stars'> }, id: string): string {
   const f = p.figure, d = f?.drawing;
   const hatch = `url(#h-${id})`;
   const coat = col(f?.over?.colour) ?? col(d?.coat) ?? hatch, hatC = col(d?.headgearColour) ?? hatch, collar = col(d?.collar ?? d?.facing);
@@ -40,6 +40,7 @@ export class PersonCard {
   readonly el = el('section', 'cg-person-card');
   private id = '';
   private dayKey = -1;
+  private waiting = '';
 
   constructor(root: HTMLElement, private readonly ix: EraIndex, private readonly page: (id: string) => void) {
     this.el.hidden = true;
@@ -69,7 +70,18 @@ export class PersonCard {
     if (key === this.dayKey) return;
     this.dayKey = key;
     const p = this.ix.people.get(this.id);
-    if (!p) { this.hide(); return; }
+    if (!p) {
+      /* his record stands on the people's shelf: one line while it is read, the card when it is in */
+      const entry = this.ix.roster.get(this.id), id = this.id;
+      if (!entry) { this.hide(); return; }
+      this.dayKey = -1;
+      if (this.waiting === id) return;
+      this.waiting = id;
+      this.el.replaceChildren(el('p', 'cg-pc-wait', `${entry.short} — запись загружается…`));
+      this.ix.need('people', 'battles').then(() => { if (this.waiting === id) { this.waiting = ''; this.fill(day); } })
+        .catch(() => { if (this.waiting === id) { this.waiting = ''; this.el.replaceChildren(el('p', 'cg-pc-wait', 'Запись не загрузилась: проверьте соединение и откройте карточку снова.')); } });
+      return;
+    }
     const ix = this.ix, iso = jdnToIso(key), dual = ix.dual;
     const src = (pv: Provenance): HTMLElement => { const s = ix.provenance(pv); return el('small', 'cg-pc-src', `${s.author_or_institution ? `${s.author_or_institution}. ` : ''}${s.title.split(' — ')[0]}. ${s.citation_detail} · ${s.certainty}`); };
     const line = (head: string, text: string, pv?: Provenance, ev?: Evidence): HTMLElement => {
@@ -90,7 +102,7 @@ export class PersonCard {
     const fix = ix.personAt(p.id, day);
     const today = el('section', 'cg-pc-today');
     today.append(el('p', 'cg-pc-kick', `Сегодня · ${formatDualDay(iso, ' г.', dual)}`));
-    if (fix) today.append(line(fix.moving ? 'В пути:' : `${fix.stop.place.name}.`, fix.moving ? `${fix.stop.place.name} → ${fix.next?.place.name ?? '…'}` : fix.stop.what, fix.stop.provenance));
+    if (fix) today.append(line(fix.moving ? 'В пути:' : `${fix.stop.place.name}.`, fix.moving ? `${fix.stop.place.name} → ${fix.next?.place.name ?? '…'}` : fix.stop.what ?? '', fix.stop.provenance));
     else if (p.realm) today.append(line(`${p.realm.seat.name}.`, 'Столица двора. Где был он сам в этот день, записи пакета не говорят.', undefined, 'reconstruction'));
     else today.append(line('', 'На этот день записи пакета о нём молчат.'));
     for (const e of ix.chronicle) {
