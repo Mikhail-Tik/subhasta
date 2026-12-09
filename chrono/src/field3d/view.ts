@@ -703,8 +703,8 @@ export class FieldView {
     this.printLight();
     this.post.render(r, this.scene, this.camera, this.sec);
     this.narrator?.update(this.sec / 60, this.rate);
-    this.draw(w, h, above);
-    this.tactics?.draw(this.camera, w, h, this.sec / 60);
+    /* «Тактика сверху» first: its texts take their room, the names of the ground set themselves around them */
+    this.draw(w, h, above, this.tactics?.draw(this.camera, w, h, this.sec / 60) ?? []);
   };
 
   /** The sun's shadows of what stands on the land (the top tier): a square round where the eye looks, wider the higher it is. */
@@ -1134,7 +1134,7 @@ export class FieldView {
   }
 
   /* ───────── the signs over the ground: places, units, headquarters ───────── */
-  private draw(w: number, h: number, above: number): void {
+  private draw(w: number, h: number, above: number, keep: readonly { x: number; y: number; w: number; h: number }[] = []): void {
     const g = this.ground!, b = this.o.battle, cam = this.camera;
     this.marks.setAttribute('viewBox', `0 0 ${w} ${h}`);
     const v = new THREE.Vector3();
@@ -1150,7 +1150,7 @@ export class FieldView {
       const hit = g.pick(cam.position, to.normalize(), d);
       return !!hit && hit.distanceTo(cam.position) < d - 25;
     };
-    const taken: { x: number; y: number; w: number; h: number }[] = [];
+    const taken: { x: number; y: number; w: number; h: number }[] = [...keep];
     const free = (r: { x: number; y: number; w: number; h: number }): boolean => {
       if (taken.some((t) => r.x < t.x + t.w && t.x < r.x + r.w && r.y < t.y + t.h && t.y < r.y + r.h)) return false;
       taken.push(r);
