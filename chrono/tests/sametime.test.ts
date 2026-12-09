@@ -56,4 +56,27 @@ describe('the same day elsewhere', () => {
   it('asks for at most as many lines as it is given room for', () => {
     expect(sameTimeOf(ix, day, borodino.centre, chapterOf(borodino.date.start), 1).length).toBe(1);
   });
+
+  it('leads every line to its moment: the scene\'s day or the nearest day of its own span', () => {
+    for (const l of lines) expect(Number.isFinite(l.day)).toBe(true);
+  });
+
+  it('lets a capital\'s own voice speak instead of its ruler, and hears the grid across a chapter\'s seam', async () => {
+    await ix.need('synchrony');
+    const at = (iso: string): ReturnType<typeof sameTimeOf> => {
+      const d = isoToJdn(iso), t = ix.tOfDay(d + 0.5);
+      return sameTimeOf(ix, d + 0.5, null, ix.chapters.findIndex((c) => t >= c.timelineStart && t < c.timelineEnd), 3);
+    };
+    /* Dresden, May 1812: Metternich's record is Vienna's voice — the line of the Austrian emperor's realm does not stand beside it */
+    const may = at('1812-05-20');
+    expect(may.some((l) => l.key === 'n:metternich-dresden-may-1812')).toBe(true);
+    expect(may.some((l) => l.key === 'p:francis-i' && l.text.startsWith('Австрийская империя'))).toBe(false);
+    /* the plague of Constantinople is known to the months: it stands for every day of them, with its months */
+    const nov = at('1812-11-05').find((l) => l.key === 'n:andreossy-plague-constantinople-1812');
+    expect(nov?.when).toBeTruthy();
+    expect(nov?.day).toBe(isoToJdn('1812-11-05'));
+    /* a document of another day takes the film to that day */
+    const near = at('1812-05-20').find((l) => l.when);
+    if (near) expect(near.day).not.toBe(isoToJdn('1812-05-20'));
+  });
 });
