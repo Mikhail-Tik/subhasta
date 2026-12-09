@@ -9,9 +9,13 @@ export interface SceneRef { who: string; work: string; place: string; mark: stri
 export interface SceneGroup {
   kind: 'foot' | 'horse' | 'fallen' | 'gun' | 'smoke' | 'debris' | 'civil';
   n?: number; at: [number, number]; spread?: [number, number]; facing?: number; lift?: number;
-  pose?: 'fire' | 'ready' | 'swing' | 'stand' | 'walk' | 'carry' | 'climb' | 'kneel'; gait?: 'charge' | 'rear' | 'stand' | 'fall';
+  pose?: 'fire' | 'ready' | 'swing' | 'stand' | 'walk' | 'carry' | 'climb' | 'kneel' | 'push'; gait?: 'charge' | 'rear' | 'stand' | 'fall';
   hat?: 'shako' | 'kiver' | 'bearskin' | 'bicorne' | 'helmet' | 'none'; plate?: string; coat?: string; person?: string; plume?: boolean; horses?: number;
   size?: number; height?: number; mix?: ('man' | 'woman' | 'child')[]; note?: string;
+  /** what townspeople carry, in turn (a crowd of 1789: pikes, muskets, axes): none — empty hands */
+  arms?: ('pike' | 'musket' | 'axe' | 'none')[];
+  /** townspeople's dress: the European coat of the sheets of Paris (default), or Moscow's kaftan (the streets' life, field3d/life.ts) */
+  dress?: 'european' | 'russian';
   /** the bearing of the spread's first axis (degrees from north; east when none): a line across the view */
   angle?: number;
 }
@@ -20,9 +24,14 @@ export interface SceneRecord {
   id: string; title: string; lead: string; date: string; time?: string; place: { name: string; lat: number; lng: number };
   painting: { id: string; title: string; titleOriginal: string; creator: string; date: string; shot: string; institution: string; callNumber: string; itemUrl: string; rights: string; rightsUrl: string; file: string; rightsLabel?: string };
   ground: string | null; groundWanted?: string; groundDate?: string; groundTime?: string; minute?: number;
-  anchor?: { lat: number; lng: number; placed: string; feature?: string; street?: string };
-  artist?: { e: number; n: number; eye: number; bearing: number | null; tilt: number; fov: number; placed: string };
-  orbit?: { dist: number; pitch: number; at?: [number, number] };
+  anchor?: { lat: number; lng: number; placed: string; feature?: string; street?: string; groundAnchor?: string };
+  artist?: { e: number; n: number; eye: number; bearing: number | null; turn?: number; tilt: number; fov: number; placed: string };
+  orbit?: { dist: number; pitch: number; at?: [number, number]; bearing?: number };
+  /** the painting's eye: the sheet's aspect (width / height), its horizon line (a share of its height from the top) and the
+      horizontal field of view the artist's place gives; `artist.fov` and `artist.tilt` are written from them by the generator */
+  frame?: { aspect: number; horizon: number; hfov: number; how: string;
+    /** where the artist's eye was found from: places of the ground's manifest and their x on the sheet (a share of its width) */
+    marks?: { anchor: string; name: string; lat: number; lng: number; x: number }[] };
   groups?: SceneGroup[];
   people: { id: string; name: string; role: string; text: string; refs: SceneRef[] }[];
   claims: { verdict: Verdict; evidence: 'documented' | 'mentioned' | 'reconstruction'; text: string; refs: SceneRef[] }[];

@@ -37,6 +37,7 @@ import { Altimeter } from './ui/altimeter';
 import { About } from './ui/about';
 import type { Contents } from './ui/contents';
 import { loadScenes, type SceneRecord } from './core/scenes';
+import { SHOT, artistPose, lensFor, orbitPose, poseAt, sheetAt, sheetRect, type Pose } from './field3d/sceneshot';
 import type { SceneStage } from './field3d/scene';
 import type { ScenePanel } from './ui/scene';
 import { Dock, type PathStep } from './ui/dock';
@@ -278,8 +279,41 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /* ───────── scenes after paintings (core/scenes.ts, field3d/scene.ts, ui/scene.ts): the painting set up on its ground ───────── */
   const tex = window.__CHRONO_TEX ?? 'tex/';
   let sceneWant: SceneRecord | null = null, sceneNow: { rec: SceneRecord; stage: SceneStage | null; panel: ScenePanel } | null = null;
+  /* «Глаз картины» (field3d/sceneshot.ts): the scene opens from the sheet itself, over the ground's view in the same frame; the sheet
+     fades into the scene, the eye holds at the artist's place, then rises into the free orbit. All of it a function of the shot's
+     clock u: its ends (the artist's eye, the free view) are fixed when it starts, so a jump to u draws the frame playing draws. */
+  let shot: { u: number; target: number; artist: () => Pose; free: Pose; sheet: HTMLElement | null; aspect: number } | null = null;
+  const shotAt = (u: number): void => {
+    if (!shot || !ground) return;
+    shot.u = Math.max(0, Math.min(1, u));
+    const free = shot.u >= 1 && shot.target >= 1;
+    if (free) ground.shoot(shot.free, true); else ground.shoot(poseAt(shot.u, shot.artist(), shot.free));
+    const a = sheetAt(shot.u), el = shot.sheet;
+    if (el) {
+      const r = stage.renderer.domElement.getBoundingClientRect(), q = sheetRect(shot.aspect, r.width, r.height);
+      Object.assign(el.style, { left: `${r.left + q.x}px`, top: `${r.top + q.y}px`, width: `${q.w}px`, height: `${q.h}px`, opacity: a.toFixed(3) });
+      el.hidden = a <= 0.001;
+      el.classList.toggle('cg-sc-sheet-full', a > 0.98);
+    }
+    sceneNow?.panel.sheetShown(a > 0.5);
+  };
+  const shotTick = (dt: number): void => {
+    if (!shot) return;
+    const step = dt / SHOT.seconds;
+    if (shot.u !== shot.target) shotAt(shot.u < shot.target ? Math.min(shot.target, shot.u + step) : Math.max(shot.target, shot.u - step));
+    else if (shot.target < 1) shotAt(shot.u);   /* held: the sheet and the lens follow a turned phone or a resized window */
+  };
+  /** Runs the shot towards `target` (0 the sheet, SHOT.hold the artist's eye, 1 the free view). From the free view back, the curve's
+      far end is the camera as the viewer left it. */
+  const shotTo = (target: number): void => {
+    if (!shot || !ground) return;
+    if (shot.u >= 1 && target < 1) { shot.free = ground.pose; }
+    shot.target = target;
+    if (shot.u >= 1 && target < 1) shotAt(1 - 1e-6);
+  };
   const closeScene = (): void => {
     if (!sceneNow) return;
+    if (shot) { ground?.shoot(null); shot.sheet?.remove(); shot = null; }
     sceneNow.stage?.dispose(); sceneNow.panel.dispose();
     if (sceneNow.stage) ground?.lens(45);
     sceneNow = null; dirty = true;
@@ -294,13 +328,30 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     Promise.all([import('./field3d/scene'), import('./ui/scene')]).then(([{ SceneStage: Stage3 }, { ScenePanel: Panel }]) => {
       const w = g.world;
       if (ground !== g || !w.relief || !w.shared) return;
+      const relief = w.relief;
       const plates = new Map((ix.pkg.uniforms ?? []).map((u) => [u.id, u.drawing]));
-      const st = new Stage3({ scene: w.scene, relief: w.relief, shared: w.shared, street: w.street, solid: w.solid }, rec, plates);
-      const artist = (): void => { g.lookFrom(st.eye.x, st.eye.z, st.eye.bearing, st.eye.tilt, st.eye.eye, st.eye.fov); touched(); };
-      const orbit = (): void => { g.orbitAt(st.focus.x, st.focus.z, rec.orbit?.dist ?? 50, rec.orbit?.pitch ?? 18, (st.eye.bearing + 150) % 360); touched(); };
-      sceneNow = { rec, stage: st, panel: new Panel(shell.element, rec, tex, ix.dual, { artist, orbit, close: closeScene, person: scenePerson }, { onGround: true, notes: st.notes }) };
+      const st = new Stage3({ scene: w.scene, relief, shared: w.shared, street: w.street, solid: w.solid }, rec, plates);
+      const e = st.eye, fr = rec.frame;
+      const artist = (): Pose => artistPose(e.x, relief.heightAt(e.x, e.z), e.z, e.eye, e.bearing, e.tilt, fr ? lensFor(e.fov, fr.aspect, g.aspect) : e.fov);
+      const free = orbitPose(st.focus.x, relief.heightAt(st.focus.x, st.focus.z), st.focus.z, rec.orbit?.dist ?? 50, rec.orbit?.pitch ?? 18, rec.orbit?.bearing ?? (e.bearing + 35) % 360);
+      /* the sheet over the view: the same picture as «Открыть картину», laid in the camera's frame */
+      let sheet: HTMLElement | null = null;
+      if (fr) {
+        sheet = document.createElement('div'); sheet.className = 'cg-sc-sheet'; sheet.setAttribute('aria-hidden', 'true');
+        const img = document.createElement('img'); img.src = tex + rec.painting.file; img.alt = ''; img.decoding = 'async';
+        sheet.append(img); shell.element.append(sheet);
+      }
+      shot = { u: 0, target: 1, artist, free, sheet, aspect: fr?.aspect ?? 1.5 };
+      const acts = {
+        artist: () => { shotTo(SHOT.hold); touched(); },
+        orbit: () => { shotTo(1); touched(); },
+        sheet: () => { if (fr) shotTo(0); touched(); return !!fr; },
+        close: closeScene, person: scenePerson,
+      };
+      sceneNow = { rec, stage: st, panel: new Panel(shell.element, rec, tex, ix.dual, acts, { onGround: true, notes: st.notes, live: !!fr }) };
       st.at(fieldBar.value);
-      artist();
+      if (fr) shotAt(0);
+      else { g.lookFrom(e.x, e.z, e.bearing, e.tilt, e.eye, e.fov); shot = null; }
     }, (e: unknown) => { console.error(e); });
   };
   /** A scene: onto its ground, the clock at its minute, the eye where the artist stood; without a ground, its painting over the globe. */
@@ -323,7 +374,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       if (d >= ix.dayOfT(0) && d <= ix.dayOfT(1) && Math.floor(d) !== Math.floor(clock.frame.day)) { stage.release(); clock.flyTo(ix.tOfDay(d)); }
       stage.flyFree(rec.place.lat, rec.place.lng, 900, 35);
       void import('./ui/scene').then(({ ScenePanel: Panel }) => {
-        sceneNow = { rec, stage: null, panel: new Panel(shell.element, rec, tex, ix.dual, { artist: () => undefined, orbit: () => undefined, close: closeScene, person: scenePerson }, { onGround: false, notes: [] }) };
+        sceneNow = { rec, stage: null, panel: new Panel(shell.element, rec, tex, ix.dual, { artist: () => undefined, orbit: () => undefined, sheet: () => false, close: closeScene, person: scenePerson }, { onGround: false, notes: [], live: false }) };
         sceneNow.panel.showPainting(); dirty = true;
       });
     });
@@ -817,6 +868,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     requestAnimationFrame(tick);
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
+    shotTick(dt);
     if (!stage.ready || ground) return;
     /* «Смотреть фильм»: the flight back to the beginning first, then the film plays */
     if (wantPlay && !clock.busy) { wantPlay = false; clock.play(); dirty = true; }
@@ -878,7 +930,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /* for the measuring tools and for a curious console */
   window.__chrono = { ix, clock, stage, get room() { return room; }, readyRoom, dock, openSpot, closeSpot, seek: (t: number): void => { clock.scrubTo(t); for (let i = 0; i < 200; i++) clock.update(0.05); dirty = true; }, field: enterField, leaveField,
     get links() { return links; }, get pauses() { return pauses; }, get tactics() { return tactics; }, get firstFrame() { return firstFrame; }, readyLinks, readyPauses, need: ix.need,
-    arcs, finds: () => finds, ask, sameTime: openSameTime, ground: () => ground, openGround, closeGround, minutes: (m: number) => fieldBar.setMinutes(m), openScene, get scene() { return sceneNow; } };
+    arcs, finds: () => finds, ask, sameTime: openSameTime, ground: () => ground, openGround, closeGround, minutes: (m: number) => fieldBar.setMinutes(m), openScene, get scene() { return sceneNow; }, sceneAt: (u: number) => { if (shot) { shot.target = u; shotAt(u); } }, get shot() { return shot ? { u: shot.u, target: shot.target } : null; } };
 }
 
 /* `#bench`: the test bench of the soldiers' engine, in place of the film */

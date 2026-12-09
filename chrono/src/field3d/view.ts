@@ -12,6 +12,7 @@
    - the figures: one battalion of five hundred men to measure the field by, said to be what it is (a scale, not a unit
      of the battle), which can be set down anywhere, formed in line, column or square, and marched.
    It draws with the globe's renderer (one WebGL context for the page) while the globe waits. */
+import type { Pose } from './sceneshot';
 import * as THREE from 'three';
 import { airAt, type AirNow } from '../core/air';
 import { battleClock, unitsAt, type UnitAt } from '../core/battle';
@@ -177,6 +178,8 @@ export class FieldView {
   /** «Тактика сверху» (field3d/tactics.ts): while it is on, the camera stands straight over the field, north up */
   private tactics: GroundTactics | null = null;
   private rigBefore: typeof this.rig | null = null;
+  /** «Глаз картины» (field3d/sceneshot.ts): while a scene after a painting opens, its curve holds the camera — a function of its clock */
+  private shotPose: Pose | null = null;
   private readonly cleanButton = document.createElement('button');
   private clean = false;
   private setClean(on: boolean): void {
@@ -749,6 +752,13 @@ export class FieldView {
   private steer(dt: number): void {
     const g = this.ground!, rig = this.rig;
     const want = this.want, at = this.at;
+    /* a scene after a painting opening: the shot's pose is the camera, exactly (it is already a smooth curve of its clock) */
+    const sp = this.shotPose;
+    if (sp) {
+      this.pos.set(sp.x, sp.y, sp.z); this.look.set(sp.lx, sp.ly, sp.lz);
+      this.camera.position.copy(this.pos); this.camera.lookAt(this.look);
+      return;
+    }
     /* the film: the director's camera over the rig and its pace over the clock, while it holds the camera */
     if (this.film) {
       this.film.frame(this.sec, this.rate);
@@ -1623,6 +1633,24 @@ export class FieldView {
     Object.assign(this.rig, { mode: 'orbit', tx: x, tz: z, dist, pitch, bearing }); this.lens(45);
   }
   lens(fov: number): void { this.camera.fov = fov; this.camera.updateProjectionMatrix(); }
+  /** «Глаз картины»: the camera at a pose of the scene's opening (field3d/sceneshot.ts), or — null — given back to the ground's own
+      hand where it stands, so the free orbit goes on from the curve's last pose without a jump. */
+  shoot(p: Pose | null, release = false): void {
+    if (p && release) { this.pos.set(p.x, p.y, p.z); this.look.set(p.lx, p.ly, p.lz); this.shotPose = p; p = null; }
+    if (p) {
+      if (this.film) this.setFilm(false);
+      this.shotPose = p;
+      if (Math.abs(this.camera.fov - p.fov) > 1e-3) this.lens(p.fov);
+      return;
+    }
+    if (!this.shotPose) return;
+    this.shotPose = null;
+    this.rigFrom(this.pos, this.look);
+  }
+  /** the camera's own: where it stands, what it looks at, its lens (a scene's opening run back to the sheet starts from it) */
+  get pose(): Pose { return { x: this.pos.x, y: this.pos.y, z: this.pos.z, lx: this.look.x, ly: this.look.y, lz: this.look.z, fov: this.camera.fov }; }
+  /** the screen's width over its height, as the camera sees it */
+  get aspect(): number { return this.camera.aspect; }
   hold(): void { this.setRate(0); }
   /** The record's sheet was put away by the page (× or Esc): nothing is picked. */
   unpick(): void { this.picked = null; this.ring(); this.drawPick(); }
