@@ -19,10 +19,7 @@
    "sourceId": "fondation-napoleon-timeline",
    "citationDetail": "раздел «1789 – Napoleon and the French Revolution»",
    "certainty": "S"
-  },
-  "personIds": [
-   "napoleon"
-  ]
+  }
  },
  {
   "id": "frame-roots-2",
@@ -98,12 +95,7 @@
    "sourceId": "bogdanovich-alexander-t2",
    "citationDetail": "отступление «на узкую плотину» между озёрами; Пресбургский трактат, 14 (26) декабря",
    "certainty": "S"
-  },
-  "personIds": [
-   "napoleon",
-   "kutuzov",
-   "bagration"
-  ]
+  }
  },
  {
   "id": "frame-tilsit-1",
@@ -235,8 +227,7 @@
    "certainty": "S"
   },
   "personIds": [
-   "bagration",
-   "barclay"
+   "bagration"
   ]
  },
  {
@@ -260,10 +251,7 @@
    "sourceId": "bogdanovich-alexander-t2",
    "citationDetail": "«Фридрихсгамский мир (1809 г.)»",
    "certainty": "S"
-  },
-  "personIds": [
-   "alexander-i"
-  ]
+  }
  },
  {
   "id": "frame-eve-1",
@@ -288,8 +276,7 @@
    "certainty": "S"
   },
   "personIds": [
-   "alexander-i",
-   "napoleon"
+   "alexander-i"
   ]
  },
  {
@@ -340,8 +327,7 @@
    "certainty": "S"
   },
   "personIds": [
-   "kutuzov",
-   "chichagov"
+   "kutuzov"
   ]
  },
  {
@@ -368,7 +354,6 @@
   },
   "personIds": [
    "kutuzov",
-   "alexander-i",
    "tormasov"
   ]
  },
@@ -448,8 +433,7 @@
    "certainty": "S"
   },
   "personIds": [
-   "osterman",
-   "napoleon"
+   "osterman"
   ]
  },
  {
@@ -555,8 +539,7 @@
    "certainty": "S"
   },
   "personIds": [
-   "alexander-i",
-   "napoleon"
+   "alexander-i"
   ]
  },
  {
@@ -581,7 +564,9 @@
    "certainty": "S"
   },
   "personIds": [
-   "alexander-i"
+   "alexander-i",
+   "francis-i",
+   "frederick-william-iii"
   ]
  },
  {
@@ -607,7 +592,8 @@
    "certainty": "S"
   },
   "personIds": [
-   "alexander-i"
+   "alexander-i",
+   "karl-johan"
   ]
  }
 ]
