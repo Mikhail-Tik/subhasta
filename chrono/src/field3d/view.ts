@@ -662,7 +662,7 @@ export class FieldView {
     this.blaze?.update(this.sec, h / (2 * Math.tan((this.camera.fov * D2R) / 2)), this.sunNow.y, anim);
     this.rain.update(this.camera.position, anim, this.airNow?.rain ?? 0, this.lightNow?.sky ?? this.tmpC);
     this.city?.setMinute(this.sec / 60);
-    this.city?.near3d(this.camera.position);
+    this.city?.near3d(this.camera.position, this.film ? this.film.eyesAhead() : []);
     if (this.life) {
       const film = this.film, wind = (this.plan?.blazes.find((q) => q.drift[0] || q.drift[1])?.drift ?? [0, 0]) as [number, number];
       this.life.update(this.sec / 60, anim, film ? (t: number) => film.cut.minuteAt(t) : (t: number) => t / 60, this.camera.position, this.lightNow?.night ?? 0,
@@ -1537,6 +1537,7 @@ export class FieldView {
         return cover.wood[k]! > 0.3 ? 1 : cover.yard[k]! > 0.5 ? 0.8 : cover.shrub[k]! > 0.6 ? 0.6 : 0;
       } : null,
       bodies: (sec) => { army.update(sec, this.camera.position); return bodiesOf(crowd.units, (r) => crowd.pose(r)); },
+      solid: this.city ? (x, z) => this.city!.solidAt(x, z) : null,
     });
   }
   /** The ground's own hand takes the camera where it stands: at a man's height it walks, above it orbits what it looks at. */

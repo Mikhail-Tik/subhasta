@@ -46,6 +46,14 @@ vec3 landMaterialF(vec3 base, vec2 p, float h, vec3 n, float woodK, float d) {
   float m1 = mn2(p * 0.0042), m2 = mn2(p * 0.017 + 7.3), m3 = mn2(p * 0.06 - 3.1);
   base *= mix(vec3(0.95, 0.98, 1.03), vec3(1.05, 1.01, 0.93), m1);
   base *= 0.93 + 0.12 * m2 + 0.06 * (m3 - 0.5) * (1.0 - smoothstep(200.0, 1500.0, d));
+  /* near the eye, the grain of the ground itself — tufts, trodden patches, small stones — so a street's earth or a yard is
+     never a flat fill at a man's height (reconstruction of texture, not of any record) */
+  float nearK = 1.0 - smoothstep(25.0, 220.0, d);
+  if (nearK > 0.0) {
+    float m4 = mn2(p * 0.55 + 1.7), m5 = mn2(p * 2.4 - 4.1), m6 = mn2(p * 7.5 + 2.2);
+    base *= 1.0 + nearK * (0.13 * (m4 - 0.5) + 0.09 * (m5 - 0.5) + 0.06 * (m6 - 0.5));
+    base = mix(base, base * vec3(0.86, 0.82, 0.76), nearK * smoothstep(0.6, 0.78, m4) * 0.35);
+  }
   return base;
 }
 /* the hour's sky in a direction, as the dome draws it (common.ts skyDome), with a town's fire on the low sky */

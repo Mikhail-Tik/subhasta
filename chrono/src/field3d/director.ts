@@ -16,6 +16,7 @@
    names. The choice of shots is the editors', and the card says so. */
 import * as THREE from 'three';
 import { formatDualDay, isoToJdn, jdnToIso } from '../core/calendar';
+import { knownOf, monthText } from './when';
 import type { EraIndex } from '../core/era';
 import type { TacticalBattle } from '../types/chronoglobe';
 import type { Army } from './army';
@@ -97,6 +98,14 @@ export class Director {
   /** the minute on the clock at the last frame, whoever holds the camera */
   private now = Number.NaN;
   private settle: { from: Pose; w: number } | null = null;
+  /** Where the eye will stand in this shot and at the start of the next: the town keeps its near detail ready there. */
+  eyesAhead(): { x: number; y: number; z: number }[] {
+    const cut = this.cut, { shot, index } = cut.shotAt(this.now), out: { x: number; y: number; z: number }[] = [];
+    if (shot.kind !== 'dark') out.push(shot.pose(shot.a, 0).eye, shot.pose(shot.b, 1).eye);
+    const next = cut.shots[index + 1];
+    if (next && next.kind !== 'dark') out.push(next.pose(next.a, 0).eye);
+    return out;
+  }
   private shown = { scene: -2, shot: -1, day: '', hhmm: '', left: '', paused: false, dark: '', kind: '' as ShotKind | '' };
   private paused = false;
   private down: { x: number; y: number } | null = null;
@@ -150,15 +159,19 @@ export class Director {
     }
     if (index !== sh.shot) { sh.shot = index; this.kick.textContent = shot.label; }
     if (cut.scenes.indexOf(scene) !== sh.scene) { sh.scene = cut.scenes.indexOf(scene); this.caption(scene); }
-    /* the battle's clock and its day in both styles; the pace of the film beside it */
-    const t = ((Math.floor(sec) % 86400) + 86400) % 86400, hhmm = `${two(Math.floor(t / 3600))}:${two(Math.floor((t % 3600) / 60))}`;
+    /* the battle's clock: only what the record knows (field3d/when.ts) — a scene whose source names no day shows its month and
+       year, one that names no hour shows no clock */
+    const ph = scene.phase >= 0 ? this.o.battle.phases[scene.phase] : undefined, known = ph ? knownOf(ph) : 'hour';
+    const t = ((Math.floor(sec) % 86400) + 86400) % 86400, hhmm = known === 'hour' ? `${two(Math.floor(t / 3600))}:${two(Math.floor((t % 3600) / 60))}` : '';
     if (hhmm !== sh.hhmm) { sh.hhmm = hhmm; this.time.textContent = hhmm; }
-    /* the day in both styles; the pace of the film is the layer of knowledge's («О проекте и источниках»), not the picture's */
+    /* the day in both styles, or the month and the year where the record names no day; the pace of the film is the layer of
+       knowledge's («О проекте и источниках»), not the picture's */
     const iso = jdnToIso(this.day0 + Math.floor(m / 1440));
-    if (iso !== sh.day) {
-      sh.day = iso;
-      this.sync.textContent = `В это же время · ${formatDualDay(iso, ' г.', this.o.ix.dual)}`;
-      this.date.textContent = formatDualDay(iso, ' г.', this.o.ix.dual);
+    const dayText = known === 'month' && ph ? monthText(ph, `${['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'][Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)} г.`) : formatDualDay(iso, ' г.', this.o.ix.dual);
+    if (dayText !== sh.day) {
+      sh.day = dayText;
+      this.sync.textContent = `В это же время · ${dayText}`;
+      this.date.textContent = dayText;
     }
     /* the run of the film: done, where, and how long is left */
     const done = cut.timeAt(m), f = done / Math.max(1e-6, cut.seconds);
