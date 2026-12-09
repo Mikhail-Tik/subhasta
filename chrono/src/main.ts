@@ -101,6 +101,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   const key = ix.pkg.factions.filter((f) => onFields.has(f.id)).map((f) => ({ name: f.label, colour: `#${PALETTE[f.color].toString(16).padStart(6, '0')}` }));
   /* the ground at 1:1: the same strip of hours, the globe waits while it draws */
   let ground: FieldView | null = null;
+  /* the film of a battle or a town plays on the ground: one strip, the film's own (the hours and the view wait) */
+  let filming = false;
   const hasGround = (id: string): boolean => grounds.some((g) => g.battleId === id);
   /* 2.3 — the permanent link to a moment and its eyes on the ground: #ground-<battle>-<HHMM>-<eyes> (letters, digits and hyphens
      only, so it survives an artifact's link as well as the site's); a battle's plan: #plan-<battle> */
@@ -195,6 +197,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       playing: (on) => fieldBar.showPlaying(on),
       sheet: (open) => { if (open) dock.open('pick'); else if (dock.current === 'pick') dock.close(); },
       onClean: (on) => { if (on) dock.close(); remeasure(); },
+      onFilm: (on) => { filming = on; refresh(); },
     });
     shell.element.classList.add('cg-on-ground');
     ground.setLesson(lesson);
@@ -205,7 +208,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       if (ground !== g) return;
       /* its sheets, framed by the dock while the ground is open; none of them opens by itself */
       const p = g.panels;
-      dock.add({ id: 'view', label: 'Вид и слои', short: 'Вид', order: 40, panel: p.card, shown: () => !!ground, hint: 'Куда смотреть, слои, мерка, качество картинки, воздух этого часа' });
+      dock.add({ id: 'view', label: 'Вид и слои', short: 'Вид', order: 40, panel: p.card, shown: () => !!ground && !filming, hint: 'Куда смотреть, слои, мерка, качество картинки, воздух этого часа' });
       dock.add({ id: 'pick', label: 'Запись', order: 70, panel: p.pick, transient: true, close: () => ground?.unpick() });
       if (p.lesson) dock.add({ id: 'ground-lesson', label: 'Урок', order: 20, panel: p.lesson, shown: () => !!ground, hint: 'Урок на земле: чьими глазами, что видно отсюда, что скрыто, что знали только из донесений' });
       refresh(); groundLink();
@@ -219,7 +222,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     fieldBar.setLive(null);
     finds?.ground(null);
     ground.dispose();
-    ground = null;
+    ground = null; filming = false;
     shell.element.classList.remove('cg-on-ground');
     if (stage.battle) relink(`#plan-${stage.battle.id}`);
     stage.resize();
@@ -452,7 +455,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   dock.add({ id: 'lessons', label: 'Урок', order: 20, panel: () => room?.element ?? roomWait, room: true, shown: () => !ground?.panels.lesson,
     hint: 'Уроки за три минуты: вид с земли, другой взгляд в тот же час, оригинал, вывод учеников',
     open: roomSheet('lessons', { kind: 'index', what: 'lessons' }), close: () => room?.toggle(false) });
-  dock.add({ id: 'hours', label: 'Часы боя', short: 'Часы', order: 30, panel: fieldBar.element, shown: () => fieldBar.active, hint: 'Фаза этого часа, все фазы по часам, ключ плана',
+  dock.add({ id: 'hours', label: 'Часы боя', short: 'Часы', order: 30, panel: fieldBar.element, shown: () => fieldBar.active && !filming, hint: 'Фаза этого часа, все фазы по часам, ключ плана',
     open: () => requestAnimationFrame(() => fieldBar.reveal()) });
   dock.add({ id: 'sync', label: 'В это же время', short: 'Сейчас', order: 50, more: () => !!stage.battle, panel: () => room?.element ?? roomWait, room: true,
     hint: 'Что ещё происходило в этот момент: документы, свидетели, отклики со всех мест (клавиша S)',

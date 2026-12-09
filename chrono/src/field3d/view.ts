@@ -87,6 +87,8 @@ export interface FieldViewOptions {
   onClean?(on: boolean): void;
   /** the film paused: the synchrony of the minute's day («В это же время») */
   sameTime?(m: number): void;
+  /** the film began (true) or ended (false): the page's hours strip and tabs give way to the film's own bar */
+  onFilm?(on: boolean): void;
 }
 
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -1486,6 +1488,7 @@ export class FieldView {
       this.camera.fov = 45;
       this.rigFrom(this.camera.position, this.look);
       this.live.querySelector('[data-a="film"]')?.setAttribute('aria-pressed', 'false');
+      this.o.onFilm?.(false);
       return;
     }
     const g = this.ground, army = this.army, crowd = this.crowd;
@@ -1503,6 +1506,7 @@ export class FieldView {
       ...(this.o.sameTime ? { sameTime: this.o.sameTime } : {}),
     });
     this.live.querySelector('[data-a="film"]')?.setAttribute('aria-pressed', 'true');
+    this.o.onFilm?.(true);
     if (from === 'start') this.film.seek(this.film.cut.start);
     this.setRate(1);
   }
