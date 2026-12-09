@@ -105,7 +105,8 @@ export class Figures {
       /* a scene after a painting on its day (and the day after), where it stands — a little below the place, so the day's fight
          there keeps its own mark: a touch flies there and sets the scene up */
       for (const sc of this.scenes?.scenes ?? []) {
-        const d = isoToJdn(sc.date);
+        /* a scene before the film's first day (the Bastille, 1789) is marked on the film's first days: its place is still its own */
+        const d = Math.max(isoToJdn(sc.date), Math.floor(this.ix.dayOfT(0) + 0.5));
         if (day < d || day > d + 1) continue;
         const m = this.mark(`s:${sc.id}`, { kind: 'scene', id: sc.id }, 'cg-fig-scene', sc.title, 1);
         want.push({ m, lat: sc.place.lat, lng: sc.place.lng, dy: 24 });

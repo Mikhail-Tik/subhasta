@@ -35,7 +35,8 @@ library = {}
 for f in glob.glob(os.path.join(ERA, '*sources*.json')):
     for s in json.load(open(f, encoding='utf-8')): library[s['id']] = s
 people = {p['id']: p for p in load('people.generated.json')}
-grounds = {g['battleId'] for g in load('grounds.generated.json')['grounds']}
+manifest = {g['battleId']: g for g in load('grounds.generated.json')['grounds']}
+grounds = set(manifest)
 errors = []
 
 def short_who(s): return re.split(r' \(|, офицер|, генерал|; ', s)[0].strip()
@@ -102,6 +103,11 @@ for sc in reg['scenes']:
             f = next((f for f in battles[g]['features'] if f['id'] == a['feature']), None) if battles.get(g) else None
             if not f or not f.get('point'): errors.append('%s: no feature %s' % (at, a['feature'])); continue
             anchor.update(lat=f['point']['lat'], lng=f['point']['lng'], feature=a['feature'])
+        elif a.get('ground_anchor'):
+            pts = {p['id']: p for p in (manifest.get(g, {}).get('anchors') or {}).get('points', [])}
+            q = pts.get(a['ground_anchor'])
+            if not q: errors.append('%s: no anchor %s in the manifest of %s' % (at, a['ground_anchor'], g)); continue
+            anchor.update(lat=q['at'][0], lng=q['at'][1], groundAnchor=a['ground_anchor'])
         elif a.get('street'):
             plan = json.load(open(PLAN % g, encoding='utf-8'))
             st = next((s for s in plan['city']['streets'] if s['id'] == a['street']), None)
@@ -110,7 +116,24 @@ for sc in reg['scenes']:
             anchor.update(lat=mid[0], lng=mid[1], street=a['street'])
         else: anchor.update(lat=a['point'][0], lng=a['point'][1])
         rec['anchor'] = anchor
-        rec['artist'] = sc['artist']; rec['orbit'] = sc['orbit']
+        art = dict(sc['artist'])
+        fr = sc.get('frame')
+        if fr:
+            # the painting's eye: the sheet's own frame (its aspect), its horizon line (a share of the height from the top) and its
+            # horizontal field of view give the camera's vertical lens and its tilt: the horizon falls where the sheet has it
+            from PIL import Image
+            w, h = Image.open(path).size
+            hf = math.radians(fr['hfov']); vf = 2 * math.atan(math.tan(hf / 2) * h / w)
+            art['fov'] = round(math.degrees(vf), 2)
+            art['tilt'] = round(math.degrees(math.atan((2 * fr['horizon'] - 1) * math.tan(vf / 2))), 2)
+            rec['frame'] = {'aspect': round(w / h, 4), 'horizon': fr['horizon'], 'hfov': fr['hfov'], 'how': fr['how']}
+            if fr.get('marks'):
+                # the places on the sheet the artist's eye was found by: an anchor of the ground's manifest and its x on the sheet
+                pts = {p['id']: p for p in (manifest.get(g, {}).get('anchors') or {}).get('points', [])}
+                for mk in fr['marks']:
+                    if mk['anchor'] not in pts: errors.append('%s: frame mark %s not in the manifest' % (at, mk['anchor']))
+                rec['frame']['marks'] = [{'anchor': mk['anchor'], 'name': pts.get(mk['anchor'], {}).get('name', ''), 'lat': pts.get(mk['anchor'], {}).get('at', [0, 0])[0], 'lng': pts.get(mk['anchor'], {}).get('at', [0, 0])[1], 'x': round(mk['x'] / w, 4)} for mk in fr['marks']]
+        rec['artist'] = art; rec['orbit'] = sc['orbit']
         groups = []
         for gr in sc.get('groups', []):
             q = dict(gr)

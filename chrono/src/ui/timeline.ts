@@ -4,7 +4,7 @@ import type { EraIndex } from '../core/era';
 import type { Frame } from '../core/frame';
 import { roman } from './format';
 import { scenesRead } from '../core/scenes';
-import { isoToJdn } from '../core/calendar';
+import { formatDualDay, isoToJdn } from '../core/calendar';
 
 export interface TimelineActions {
   scrub(t: number): void; fly(t: number): void; step(dir: 1 | -1): void; toggle(): void; touched(): void;
@@ -39,10 +39,11 @@ export class Timeline {
       void scenesRead(ix.pkg.eraId).then((f) => {
         for (const sc of f?.scenes ?? []) {
           const d = isoToJdn(sc.date) + 0.5, a = ix.dayOfT(0), z = ix.dayOfT(1);
-          if (d < a || d > z) continue;
+          /* a scene before the film's first day or after its last stands at that end of the line, its date in its name */
+          const out = d < a ? 0 : d > z ? 1 : null;
           const b = document.createElement('button');
-          b.type = 'button'; b.className = 'cg-scene-tick'; b.style.left = `${(ix.tOfDay(d) * 100).toFixed(3)}%`;
-          b.title = `Сцена по картине: ${sc.title}`; b.setAttribute('aria-label', b.title);
+          b.type = 'button'; b.className = out === null ? 'cg-scene-tick' : 'cg-scene-tick cg-scene-tick-out'; b.style.left = `${((out ?? ix.tOfDay(d)) * 100).toFixed(3)}%`;
+          b.title = `Сцена по картине: ${sc.title}${out === null ? '' : ` — ${formatDualDay(sc.date, ' г.', ix.dual)}, ${out === 0 ? 'до начала' : 'после конца'} фильма`}`; b.setAttribute('aria-label', b.title);
           b.addEventListener('pointerdown', (e) => e.stopPropagation());
           b.addEventListener('click', () => { act.touched(); act.scene?.(sc.id); });
           line.append(b);

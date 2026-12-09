@@ -9,7 +9,8 @@ import { formatDualDay } from '../core/calendar';
 import { VERDICT, type SceneRecord, type SceneRef } from '../core/scenes';
 import './styles/scene.css';
 
-export interface ScenePanelActions { artist(): void; orbit(): void; close(): void; person(id: string): void }
+/** `sheet()` lays the painting over the scene in the camera's frame (field3d/sceneshot.ts) and says whether it could */
+export interface ScenePanelActions { artist(): void; orbit(): void; sheet(): boolean; close(): void; person(id: string): void }
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text?: string): HTMLElementTagNameMap[K] => {
   const e = document.createElement(tag);
@@ -35,8 +36,12 @@ export class ScenePanel {
   readonly element = el('section', 'cg-scene');
   private readonly painting = el('figure', 'cg-sc-painting');
   private readonly truth = el('section', 'cg-sc-truth');
+  /** the painting's credit while it lies over the scene: author, year, collection, terms; the rest under «Источник» */
+  private readonly credit = el('div', 'cg-sc-credit');
+  private sheetButton: HTMLButtonElement | null = null;
+  private sheetOn = false;
 
-  constructor(host: HTMLElement, private readonly rec: SceneRecord, textures: string, dual: boolean, act: ScenePanelActions, opts: { onGround: boolean; notes: string[] }) {
+  constructor(host: HTMLElement, private readonly rec: SceneRecord, textures: string, dual: boolean, act: ScenePanelActions, opts: { onGround: boolean; notes: string[]; live: boolean }) {
     const s = this.element;
     s.setAttribute('aria-label', `Сцена по картине: ${rec.title}`);
     for (const t of ['pointerdown', 'wheel', 'click'] as const) s.addEventListener(t, (e) => e.stopPropagation());
@@ -45,7 +50,12 @@ export class ScenePanel {
     s.append(x, el('p', 'cg-sc-kick', 'Сцена по картине'), el('h2', 'cg-sc-title', rec.title), el('p', 'cg-sc-when', when), el('p', 'cg-sc-lead', rec.lead));
     const acts = el('div', 'cg-sc-acts');
     if (opts.onGround) acts.append(button('cg-sc-act', 'С точки художника', act.artist), button('cg-sc-act', 'Обойти сцену', act.orbit));
-    acts.append(button('cg-sc-act cg-sc-main', 'Открыть картину', () => this.showPainting()), button('cg-sc-act', 'Что верно, а что — нет', () => this.showTruth()));
+    if (opts.live) {
+      /* the painting comes alive: «Открыть картину» lays the sheet over the scene in the same frame, and takes it off again */
+      this.sheetButton = button('cg-sc-act cg-sc-main', 'Открыть картину', () => { if (this.sheetOn) act.orbit(); else act.sheet(); });
+      acts.append(this.sheetButton);
+    } else acts.append(button('cg-sc-act cg-sc-main', 'Открыть картину', () => this.showPainting()));
+    acts.append(button('cg-sc-act', 'Что верно, а что — нет', () => this.showTruth()));
     s.append(acts);
     if (!opts.onGround) s.append(el('p', 'cg-sc-note', rec.groundWanted ? 'Объёмная сцена этого места ещё готовится: пока — сама картина и разбор.' : 'Здесь — сама картина и разбор: объёмной сцены для неё нет.'));
     if (rec.people.length) {
@@ -81,6 +91,18 @@ export class ScenePanel {
     cap.append(source([`${rec.painting.titleOriginal}`, ...(coll !== rec.painting.institution ? [rec.painting.institution] : []), ...(rec.painting.shot ? [rec.painting.shot] : []), `Шифр: ${rec.painting.callNumber}`, t, card]));
     const px = button('cg-sc-x', '×', () => { this.painting.hidden = true; }); px.setAttribute('aria-label', 'Закрыть картину');
     this.painting.append(px, img, cap);
+    if (opts.live) {
+      /* the credit under the sheet over the scene: one line on the screen, the call number and terms one touch away */
+      const p0 = rec.painting;
+      this.credit.append(el('b', '', p0.title), el('span', '', `${p0.creator.split(';')[0]!.replace(/\s*\(.*?\)/g, '')} · ${p0.date.split(';')[0]}`), el('span', '', `${p0.institution} · ${p0.rightsLabel ?? p0.rights}`));
+      const big = button('cg-sc-link', 'Лист крупно', () => this.showPainting());
+      const t2 = el('p'); const terms2 = el('a', '', p0.rights); terms2.href = p0.rightsUrl; terms2.target = '_blank'; terms2.rel = 'noopener'; t2.append('Права: ', terms2);
+      const card2 = el('a', '', 'Карточка предмета'); card2.href = p0.itemUrl; card2.target = '_blank'; card2.rel = 'noopener';
+      const how = rec.frame ? [`Глаз картины: ${rec.frame.how}`] : [];
+      this.credit.append(big, source([p0.creator, p0.titleOriginal, `Шифр: ${p0.callNumber}`, t2, card2, ...how]));
+      this.credit.hidden = true;
+      s.append(this.credit);
+    }
     this.painting.hidden = true;
     for (const ev of ['pointerdown', 'wheel', 'click'] as const) this.painting.addEventListener(ev, (e) => e.stopPropagation());
     /* what is true: each claim of the picture against the package's records — who says so on the screen, where under «Источник» */
@@ -103,6 +125,14 @@ export class ScenePanel {
   }
 
   showPainting(): void { this.truth.hidden = true; this.painting.hidden = false; }
+  /** The page says whether the sheet lies over the scene: the button turns into the way back, the credit shows. */
+  sheetShown(on: boolean): void {
+    if (on === this.sheetOn) return;
+    this.sheetOn = on;
+    this.credit.hidden = !on;
+    this.element.classList.toggle('cg-sc-sheet-on', on);
+    if (this.sheetButton) { this.sheetButton.textContent = on ? 'Вернуться в сцену' : 'Открыть картину'; this.sheetButton.setAttribute('aria-pressed', String(on)); }
+  }
   showTruth(): void { this.painting.hidden = true; this.truth.hidden = false; }
   get id(): string { return this.rec.id; }
   dispose(): void { this.element.remove(); this.painting.remove(); this.truth.remove(); }

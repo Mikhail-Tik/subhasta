@@ -54,3 +54,4 @@
 .cg-pc-now .cg-pc-moment{box-shadow:inset 2px 0 0 var(--gold,#d4af37)}
 .cg-pc-now .cg-pc-moment span{color:var(--gold,#d4af37);opacity:1}
 .cg-pc-all{appearance:none;margin:.2rem 0 0;padding:.2rem .5rem;background:none;border:0;color:var(--gold,#d4af37);font:500 .6rem/1.2 var(--mono,'JetBrains Mono',monospace);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.cg-scene-tick-out{border-style:dashed}

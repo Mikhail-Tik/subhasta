@@ -65,3 +65,16 @@
   .cg-sc-painting figcaption{text-align:left;align-self:center;max-height:100%;overflow-y:auto}
 }
 .cg-sc-x{min-width:44px;min-height:44px;top:0;right:0}
+/* «Глаз картины»: the sheet laid over the scene in the camera's own frame; it fades into the ground and back (its opacity is the
+   page's function of the shot's clock, never a CSS transition) */
+.cg-sc-sheet{position:fixed;z-index:5;pointer-events:none;background:#f2ece1}
+.cg-sc-sheet[hidden]{display:none}
+.cg-sc-sheet img{display:block;width:100%;height:100%;object-fit:fill}
+.cg-sc-sheet-full{box-shadow:0 0 0 1px rgba(242,236,225,.22)}
+.cg-sc-credit{margin:.1rem 0 .6rem;padding:.5rem 0 0;border-top:1px solid rgba(255,255,255,.1);font-size:.76rem;line-height:1.4}
+.cg-sc-credit[hidden]{display:none}
+.cg-sc-credit b{display:block;font:600 1rem/1.2 var(--serif,'Cormorant Garamond',serif)}
+.cg-sc-credit span{display:block;color:rgba(242,236,225,.78)}
+.cg-sc-link{appearance:none;margin:.3rem 0 0;padding:0;background:none;border:0;border-bottom:1px solid rgba(212,175,55,.45);color:var(--gold,#d4af37);cursor:pointer;font:500 .6rem/1.4 var(--mono,'JetBrains Mono',monospace);letter-spacing:.1em;text-transform:uppercase}
+/* on a phone, while the sheet lies over the scene, the panel keeps its title, its doors and the sheet's credit */
+@media (max-width:640px){.cg-sc-sheet-on .cg-sc-lead,.cg-sc-sheet-on .cg-sc-people,.cg-sc-sheet-on .cg-sc-notes,.cg-sc-sheet-on .cg-sc-when{display:none}}
