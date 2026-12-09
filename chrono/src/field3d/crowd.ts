@@ -318,6 +318,9 @@ varying float vFadeMode;
 void fadeOf(vec4 s, vec3 at) {
   float code = slotCode(s);
   vFade = 0.0; vFadeMode = 0.0;
+  /* a figure the eye stands in (a camera walking through the ranks) dissolves instead of filling the screen */
+  float close = length(at + vec3(0.0, 1.0, 0.0) - uEye);
+  if (close < 1.6 && code < 0.5) { vFade = 1.0 - smoothstep(0.7, 1.6, close); vFadeMode = 1.0; return; }
   if (code < 0.5) return;
   bool hero = code < 2.5;
   float T = hero ? uCuts.x : uCuts.z, W = hero ? uCuts.y : uCuts.w;
