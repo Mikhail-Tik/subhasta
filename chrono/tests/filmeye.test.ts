@@ -61,7 +61,8 @@ for (const id of ['moscow', 'smolensk']) {
       for (const s of cut.shots.filter((q) => q.kind === 'street' && q.label.startsWith('На улице'))) {
         const p = s.pose(s.a, 0), dx = p.at.x - p.eye.x, dz = p.at.z - p.eye.z, L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L;
         let sides = 0;
-        for (const sg of [-1, 1]) for (let d = 5; d <= 30; d += 1.5) if (city.solidAt(p.eye.x - uz * d * sg, p.eye.z + ux * d * sg)) { sides++; break; }
+        /* every half metre: a plank fence on the red line between two houses is a few decimetres thick */
+        for (const sg of [-1, 1]) for (let d = 5; d <= 30; d += 0.5) if (city.solidAt(p.eye.x - uz * d * sg, p.eye.z + ux * d * sg)) { sides++; break; }
         expect(sides, s.label).toBe(2);
       }
     });
