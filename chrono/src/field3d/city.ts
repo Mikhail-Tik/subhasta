@@ -55,15 +55,16 @@ class Geo {
     if (flip) this.n.negate();
     this.n.normalize();
     const base = this.pos.length / 3;
-    for (const q of p) { this.pos.push(q.x, q.y, q.z); this.nor.push(this.n.x * 127, this.n.y * 127, this.n.z * 127); this.col.push(rgb[0] * 255, rgb[1] * 255, rgb[2] * 255); this.kind.push(k); this.burn.push(...this.ctx); }
+    const c = this.ctx, nx = Math.round(this.n.x * 127), ny = Math.round(this.n.y * 127), nz = Math.round(this.n.z * 127), r = Math.round(rgb[0] * 255), gr = Math.round(rgb[1] * 255), bl = Math.round(rgb[2] * 255);
+    for (const q of p) { this.pos.push(q.x, q.y, q.z); this.nor.push(nx, ny, nz); this.col.push(r, gr, bl); this.kind.push(k); this.burn.push(c[0], c[1], c[2], c[3]); }
     for (let i = 1; i < p.length - 1; i++) { if (flip) this.idx.push(base, base + i + 1, base + i); else this.idx.push(base, base + i, base + i + 1); }
   }
   get tris(): number { return this.idx.length / 3; }
   build(): THREE.BufferGeometry {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
-    g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(this.nor.map(Math.round)), 3, true));
-    g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(this.col.map(Math.round)), 3, true));
+    g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(this.nor), 3, true));
+    g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(this.col), 3, true));
     g.setAttribute('aKind', new THREE.BufferAttribute(new Uint8Array(this.kind), 1, false));
     g.setAttribute('aBurn', new THREE.Float32BufferAttribute(this.burn, 4));
     g.setIndex(this.pos.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(this.idx, 1) : new THREE.Uint16BufferAttribute(this.idx, 1));
@@ -85,6 +86,8 @@ interface Solid { poly: number[] | null; cx: number; cz: number; r: number; top:
 /** a lot along a red line, kept for its yard: the yards are laid after all the houses, so a yard never takes a house's place */
 interface YardLot { A: XZ; ux: number; uz: number; nx: number; nz: number; t0: number; t1: number; D: number; kind: 'stone' | 'manor' | 'wood' | 'shop'; kg: boolean; bi: number; k: number; lot: number; near: boolean; contains: (x: number, z: number) => boolean; poly?: XZ[] }
 const CELL = 24;
+/* Paris: the band along the plan's frame where the houses thin into gardens (City.fringe), metres */
+export const FRINGE = 420;
 /* the near detail: tiles of 120 m, shown within 150 m of the eye */
 const TILE = 120, NEAR = 150;
 
@@ -92,11 +95,13 @@ export class City {
   readonly group = new THREE.Group();
   /** what the card «Вид и слои» says of the town */
   readonly note: string;
-  readonly stats = { houses: 0, stone: 0, manors: 0, wooden: 0, rows: 0, lanterns: 0, tris: 0, yards: 0 };
+  readonly stats = { houses: 0, stone: 0, manors: 0, wooden: 0, rows: 0, lanterns: 0, tris: 0, yards: 0, gardens: 0 };
   /** the yards behind the houses, on the paving's rectangle, one RGBA texel ≈ 2–5 m: r a trodden yard, g a kitchen garden's beds,
    *  b an orchard (trees stand there, field3d/trees.ts), a the lot's direction along its street (0..π), for the beds' rows */
   yardMask: { data: Uint8Array; n: number; rect: [number, number, number, number] } | null = null;
   private readonly yardLots: YardLot[] = [];
+  /** Paris's lots left open near the edge of the plan's sheet (City.fringe): gardens and kitchen gardens, painted with the yards */
+  private readonly gardens: { A: XZ; ux: number; uz: number; nx: number; nz: number; t0: number; t1: number; beds: boolean }[] = [];
   /** where the manors stand (the court's middle and the way into it): for a look at one up close */
   readonly manors: { x: number; z: number; ux: number; uz: number; nx: number; nz: number }[] = [];
   /** the stone houses' chimneys: where the street's smoke rises (field3d/life.ts), and the minute the house burns */
@@ -192,7 +197,7 @@ export class City {
     this.note = this.paris
       ? `Город на земле. Кварталы — по плану ${c.planDate} г. (${c.blocks.length} кварталов прочитаны со скана; чего на плане ещё нет, он не показывает). `
         + `Дома вдоль улиц плана — реконструкция: ${st.houses.toLocaleString('ru-RU')} каменных домов в два–пять этажей стена к стене; их число, этажность и облик — допущение. `
-        + `Дворы — реконструкция (${st.yards.toLocaleString('ru-RU')} построек): дворовые корпуса, службы и каменные стены участков, сады в глубине кварталов; план показывает квартал, но не двор. ${c.paving?.note ?? ''} Вода — сегодняшняя река, уровень сглажен. `
+        + `Дворы — реконструкция (${st.yards.toLocaleString('ru-RU')} построек): дворовые корпуса, службы и каменные стены участков, сады в глубине кварталов; план показывает квартал, но не двор. К краю листа плана дома редеют и ниже: ${st.gardens.toLocaleString('ru-RU')} участков — сады и огороды за каменными стенами, дальше поля (реконструкция: какие участки стояли открытыми, источники пакета не говорят; лист 1705 г. за своей рамкой ничего не показывает). ${c.paving?.note ?? ''} Вода — сегодняшняя река, уровень сглажен. `
         + 'Сквозь дома и стены не пройти; касание дома или улицы открывает карточку: что это, откуда известно, метка достоверности.'
       : `Город на земле. Кварталы — по плану ${c.planDate} г. (${c.blocks.length} кварталов прочитаны со скана; где квартал 1812 г. был иным, план этого не говорит). `
       + `Дома вдоль красных линий кварталов — реконструкция: ${st.houses.toLocaleString('ru-RU')} домов (каменных ${st.stone.toLocaleString('ru-RU')}, усадеб с портиком ${st.manors}, деревянных ${st.wooden.toLocaleString('ru-RU')}), их число, тип, этажность и облик — допущение; доля каменных условная. `
@@ -201,6 +206,19 @@ export class City {
   }
   /** Paris: its own houses and walls (CityLayer.style) */
   private get paris(): boolean { return this.c.style === 'paris'; }
+  /** the band along the plan's frame where the town melts into the fields (metres; 0 where the plan is not cut by its frame) */
+  get fringeMetres(): number { return this.paris && this.c.paving ? FRINGE : 0; }
+  /** How far into the plan's sheet a point of Paris lies, 0 at the sheet's edge to 1 from FRINGE metres in. The plan of 1705 stops
+   *  at its frame, and a town drawn to the frame ends in a ruled line (seen from Montmartre): near the frame its houses thin out
+   *  into gardens and kitchen gardens — the marais of the faubourgs — and the fields beyond. Reconstruction: which lots stood
+   *  open, and where, no source of the package says; the thinning is ours, by a fixed seed of the place. */
+  private fringe(x: number, z: number): number {
+    const r = this.c.paving?.rect;
+    if (!this.paris || !r) return 1;
+    const d = Math.min(x - r[0], r[2] - x, z - r[1], r[3] - z);
+    const t = Math.min(1, Math.max(0, (d - 30) / (FRINGE - 30)));
+    return t * t * (3 - 2 * t);
+  }
   /** a wall's and a roof's colour by a seed: the town's own palette */
   private wallC(r: number): RGB { return this.paris ? P_WALLS[Math.floor(r * 5.3) % P_WALLS.length]! : WALLS[Math.floor(r * 7.3) % WALLS.length]!; }
   private roofC(r: number): RGB { return this.paris ? P_ROOFS[Math.floor(r * 9.1) % P_ROOFS.length]! : ROOFS[Math.floor(r * 9.1) % ROOFS.length]!; }
@@ -211,7 +229,7 @@ export class City {
     if (!m) return;
     const g = this.g, gates = m.towers.filter((t) => t.gate);
     for (const w of m.walls) {
-      const card = this.card({ kick: 'Стена по плану', title: w.name, lines: [{ head: 'Что это', text: `Крепостная стена по следу плана; высота ${w.height} м, толщина ${w.thickness} м — по файлу плана (источник — в «Вид и слои»).` }], evidence: 'documented', evidenceText: 'след стены — по плану; высота и толщина — по файлу плана, там же сказано, откуда они' });
+      const card = this.card({ kick: 'Стена по плану', title: w.name, lines: [{ head: 'Что это', text: `Крепостная стена: высота ${w.height} м, толщина ${w.thickness} м.` }, { head: 'Откуда', text: 'След стены — по плану; высота и толщина — по файлу плана, где назван их источник.' }], evidence: 'documented', evidenceText: 'след стены — по плану; высота и толщина — по файлу плана, там же сказано, откуда они' });
       for (let k = 0; k < w.pts.length - 1; k++) {
         const a = w.pts[k]!, b = w.pts[k + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z), n = Math.max(1, Math.ceil(L / 8));
         for (let i = 0; i < n; i++) {
@@ -472,9 +490,17 @@ export class City {
         this.stats.stone++;
         this.yardLots.push({ A, ux, uz, nx, nz, t0: t, t1: t + w, D, kind: 'shop', kg: blk.kg, bi, k, lot, near, contains, poly });
         t += w;
+      } else if (paris && rnd(mx * 0.013, mz * 0.017, 9.1) > 0.12 + 0.88 * this.fringe(mx, mz)) {
+        /* near the plan's frame: a garden behind a stone wall instead of a house (reconstruction, City.fringe) */
+        this.fence(geo, A, ux, uz, nx, nz, t, Math.min(L - 1.2, t + w), bi + lot, cards.fence, rnd(bi, k, lot + 0.9) < 0.3, near);
+        this.gardens.push({ A, ux, uz, nx, nz, t0: t, t1: Math.min(L - 1.2, t + w), beds: rnd(bi, k, lot + 0.45) < 0.6 });
+        this.stats.gardens++;
+        t += w;
       } else if (paris) {
-        /* close-built quarters four and five storeys, the quarters of gardens two to four (reconstruction) */
-        const st = blk.kg ? (seed > 0.45 ? 5 : 4) : seed > 0.65 ? 4 : seed > 0.25 ? 3 : 2, H = parisH(st);
+        /* close-built quarters four and five storeys, the quarters of gardens two to four (reconstruction); towards the plan's frame
+           lower (City.fringe) */
+        const f = this.fringe(mx, mz);
+        const st0 = blk.kg ? (seed > 0.45 ? 5 : 4) : seed > 0.65 ? 4 : seed > 0.25 ? 3 : 2, st = Math.max(2, st0 - (f < 0.5 ? 2 : f < 0.85 ? 1 : 0)), H = parisH(st);
         geo.ctx = [geo.ctx[0], y0, H, 0];
         parisHouse(geo, F, w, D, st, seed, near);
         { const c = F.P(seed > 0.5 ? 0.25 : w - 0.25, D * 0.5, H + 4.4); this.chimneys.push({ x: c.x, z: c.z, y: c.y, burn: geo.ctx[0] }); }
@@ -564,7 +590,7 @@ export class City {
     const mask = pv ? new Uint8Array(N * N * 4) : null;
     const rc = pv ? pv.rect : [0, 0, 1, 1];
     const tx = N / (rc[2]! - rc[0]!), tz = N / (rc[3]! - rc[1]!);
-    const paint = (L: YardLot, a0: number, a1: number, b0: number, b1: number, ch: number): void => {
+    const paint = (L: Pick<YardLot, 'A' | 'ux' | 'uz' | 'nx' | 'nz'>, a0: number, a1: number, b0: number, b1: number, ch: number): void => {
       if (!mask || a1 <= a0 || b1 <= b0) return;
       const P = (a: number, b: number): XZ => ({ x: L.A.x + L.ux * a + L.nx * b, z: L.A.z + L.uz * a + L.nz * b });
       const q = [P(a0, b0), P(a1, b0), P(a1, b1), P(a0, b1)];
@@ -581,6 +607,8 @@ export class City {
         mask[o] = 0; mask[o + 1] = 0; mask[o + 2] = 0; mask[o + ch] = 255; mask[o + 3] = ang;
       }
     };
+    /* the open lots near Paris's frame: a kitchen garden's beds or an orchard from the street wall 22 m into the quarter */
+    for (const G of this.gardens) paint({ A: G.A, ux: G.ux, uz: G.uz, nx: G.nx, nz: G.nz }, G.t0 + 0.3, G.t1 - 0.3, 0.6, 22, G.beds ? 1 : 2);
     for (const L of this.yardLots) {
       const { A, ux, uz, nx, nz, t0, t1, D, kind, kg, bi, k, lot, near, contains, poly } = L;
       const W = t1 - t0;
@@ -730,8 +758,8 @@ export class City {
           let near = false;
           for (let m = 0; m < P.length && !near; m++) {
             const a = P[m]!, b = P[(m + 1) % P.length]!, vx = b.x - a.x, vz = b.z - a.z, L2 = vx * vx + vz * vz || 1;
-            const t = Math.max(0, Math.min(1, ((x - a.x) * vx + (z - a.z) * vz) / L2));
-            if (Math.hypot(a.x + vx * t - x, a.z + vz * t - z) < 16) near = true;
+            const t = Math.max(0, Math.min(1, ((x - a.x) * vx + (z - a.z) * vz) / L2)), ex = a.x + vx * t - x, ez = a.z + vz * t - z;
+            if (ex * ex + ez * ez < 256) near = true;
           }
           if (!near) mask[o + (blk.kg ? 0 : 2)] = 255;
         }
@@ -910,7 +938,7 @@ export class City {
     for (const q of this.c.squares) {
       const poly = q.poly ?? q.kremlin;
       if (!(poly && inside(x, z, poly)) && !(q.at && Math.hypot(q.at.x - x, q.at.z - z) < 70)) continue;
-      return { kick: 'Площадь', title: q.name, lines: [{ head: 'Где', text: q.placed }, ...q.sources.map((s) => ({ head: `Источник · ${s.flag}`, text: `${s.cite}: ${s.says}` })), ...(q.note ? [{ head: 'Достоверность', text: q.note }] : [])], evidence: q.evidence, evidenceText: 'мощение и место' };
+      return { kick: 'Площадь', title: q.name, lines: [{ head: 'Где', text: q.placed }, ...q.sources.map((s) => ({ head: 'В источнике', text: s.says })), ...q.sources.map((s) => ({ head: `Источник · ${s.flag}`, text: `${s.cite}: ${s.says}` })), ...(q.note ? [{ head: 'Достоверность', text: q.note }] : [])], evidence: q.evidence, evidenceText: 'мощение и место' };
     }
     let best = 40, st: CityLayer['streets'][number] | null = null;
     for (const s of this.c.streets) for (let k = 0; k < s.line.length - 1; k++) {
@@ -920,10 +948,12 @@ export class City {
     }
     if (!st) return null;
     return { kick: `Улица на плане ${this.c.planDate} г.`, title: st.name, lines: [
-      { head: 'Где', text: `Полоса между кварталами на плане ${this.c.planDate} г. (после пожара 1812 г. и восстановления); ось — путь по бумаге улицы между концами, прочитанными с листа; привязка плана ±50 м.` },
+      { head: 'Где', text: `Улица между кварталами на плане ${this.c.planDate} г.` },
+      { head: 'Привязка', text: `Полоса между кварталами на плане ${this.c.planDate} г. (после пожара 1812 г. и восстановления); ось — путь по бумаге улицы между концами, прочитанными с листа; привязка плана ±50 м.` },
       { head: 'Почему это имя', text: `${st.named[0]!.toUpperCase()}${st.named.slice(1)}${st.label ? `; ${st.label}` : ''}. Имя у полосы на плане не подписано — это реконструкция с основанием.` },
-      ...st.in1812.map((s) => ({ head: `В рассказе о 1812 г. · ${s.flag}`, text: `${s.cite}: ${s.says}` })),
-      ...st.after.map((s) => ({ head: `После 1812 г. · ${s.flag}`, text: `${s.cite}: ${s.says}` })),
+      ...st.in1812.map((s) => ({ head: 'В рассказе о 1812 г.', text: s.says })),
+      ...st.after.map((s) => ({ head: 'После 1812 г.', text: s.says })),
+      ...[...st.in1812, ...st.after].map((s) => ({ head: `Источник · ${s.flag}`, text: `${s.cite}: ${s.says}` })),
       { head: 'Мостовая', text: this.c.paving?.note ?? 'реконструкция' }], evidence: 'reconstruction', evidenceText: 'место — по плану; имя и мостовая — реконструкция с основанием' };
   }
 
@@ -1583,11 +1613,14 @@ export function buildWater(g: Ground, shared: Record<string, THREE.IUniform>): T
   }
   const at = (arr: Float32Array, gx: number, gz: number): number => {
     const i = Math.min(cols - 2, Math.max(0, Math.floor(gx))), j = Math.min(rows - 2, Math.max(0, Math.floor(gz))), fx = gx - i, fz = gz - j;
+    /* the four corners in a fixed order, without an array a call (this runs for every vertex of the water) */
     let s = 0, w = 0;
-    for (const [di, dj, ww] of [[0, 0, (1 - fx) * (1 - fz)], [1, 0, fx * (1 - fz)], [0, 1, (1 - fx) * fz], [1, 1, fx * fz]] as const) {
-      const v = arr[(j + dj) * cols + i + di]!;
-      if (!Number.isNaN(v)) { s += v * ww; w += ww; }
-    }
+    const o = j * cols + i, v00 = arr[o]!, v10 = arr[o + 1]!, v01 = arr[o + cols]!, v11 = arr[o + cols + 1]!;
+    const w00 = (1 - fx) * (1 - fz), w10 = fx * (1 - fz), w01 = (1 - fx) * fz, w11 = fx * fz;
+    if (!Number.isNaN(v00)) { s += v00 * w00; w += w00; }
+    if (!Number.isNaN(v10)) { s += v10 * w10; w += w10; }
+    if (!Number.isNaN(v01)) { s += v01 * w01; w += w01; }
+    if (!Number.isNaN(v11)) { s += v11 * w11; w += w11; }
     return w > 0 ? s / w : NaN;
   };
   const pos: number[] = [], shr: number[] = [], idx: number[] = [];

@@ -174,3 +174,6 @@
 .cg-r-sheet img{width:100%;height:auto;border:1px solid var(--hair)}
 .cg-r-sheet figcaption{display:grid;gap:.2rem}
 .cg-r-lesson .cg-r-acts{gap:.45rem 1.3rem}
+/* the reading's mark (V/S/U) stays in the page's «Источники» and behind «Источник»: not beside each line (решение автора проекта 8 декабря 2026 г.) */
+.cg-r-body .cg-mark{display:none}
+.cg-r-body .cg-card-src .cg-mark,.cg-r-body .cg-src .cg-mark{display:inline-block}

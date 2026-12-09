@@ -37,7 +37,7 @@ import { Smoke } from './smoke';
 import { Fire } from './fire';
 import { Blaze } from './blaze';
 import { Grass, Trees } from './trees';
-import { City, type CityCard } from './city';
+import { City, type CityCard, FRINGE } from './city';
 import { Life, type LifeCard, type LifeFile } from './life';
 import { buildLandmarks, landmarkNote } from './landmarks';
 import { CASTS, contactTexture, SunShadow } from './sunshadow';
@@ -320,6 +320,7 @@ export class FieldView {
       villages: villagePts,
       works: placed.filter((f) => ['fleche', 'redoubt', 'battery', 'height'].includes(f.kind)).map((f) => ({ ...local(f), r: 260 })),
       clear: plan?.city?.paving?.rect,
+      ...(plan?.city?.style === 'paris' ? { fade: FRINGE } : {}),
     }, plan);
     this.cover = cover;
     this.owned.push(cover);
@@ -366,7 +367,7 @@ export class FieldView {
       ...airOfCrowd(u),
       uShadeMap: { value: this.shadow.target.texture }, uCover: { value: g.coverTex }, uGrid: { value: g.grid }, uYRef: { value: g.yRef }, uCurveK: { value: g.curve },
       uLand: { value: cover.tex }, uTreeR: { value: 1100 },
-      uCity: { value: CITY_NONE }, uCityRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uCityOn: { value: 0 }, uYard: { value: CITY_NONE }, uYardOn: { value: 0 }, uCut: { value: CITY_NONE }, uCutRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uCutOn: { value: 0 },
+      uCity: { value: CITY_NONE }, uCityRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uCityOn: { value: 0 }, uCityFade: { value: 0 }, uYard: { value: CITY_NONE }, uYardOn: { value: 0 }, uCut: { value: CITY_NONE }, uCutRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uCutOn: { value: 0 },
       uShowCover: { value: 0 }, uContours: { value: 0 }, uRing: { value: new THREE.Vector4(0, 0, 0, 0) }, uRingColour: { value: new THREE.Color('#7a2418') }, uSide: { value: 0 },
       /* the marked water: a river of the time is drawn as water; a modern reservoir (the manifest says «водохранилище») stays hatched */
       uRiver: { value: this.o.ground.method.some((t) => /водохранил/i.test(t)) ? 0 : 1 },
@@ -472,6 +473,7 @@ export class FieldView {
           /* no mipmaps: seen along the ground a street of three texels would melt into the quarters' average */
           tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearFilter; tex.flipY = false; tex.generateMipmaps = false;
           tu.uCity!.value = tex; (tu.uCityRect!.value as THREE.Vector4).set(pv.rect[0], pv.rect[1], pv.rect[2], pv.rect[3]);
+          tu.uCityFade!.value = city.fringeMetres;
           this.owned.push(tex);
         }
         /* the yards behind the houses: their earth, beds and orchards on the ground, the orchards' trees by the cover */
@@ -703,8 +705,8 @@ export class FieldView {
     this.printLight();
     this.post.render(r, this.scene, this.camera, this.sec);
     this.narrator?.update(this.sec / 60, this.rate);
-    this.draw(w, h, above);
-    this.tactics?.draw(this.camera, w, h, this.sec / 60);
+    /* «Тактика сверху» first: its texts take their room, the names of the ground set themselves around them */
+    this.draw(w, h, above, this.tactics?.draw(this.camera, w, h, this.sec / 60) ?? []);
   };
 
   /** The sun's shadows of what stands on the land (the top tier): a square round where the eye looks, wider the higher it is. */
@@ -732,7 +734,7 @@ export class FieldView {
    *  low sun through what the air holds — the sun's place on the screen, a function of the camera and the hour alone. */
   private printLight(): void {
     const air = this.lightNow, now = this.airNow, sun = this.sunNow, post = this.post;
-    post.exposure = 0.82 * (1 + 0.7 * (air?.night ?? 0));
+    post.exposure = exposureOf(air);
     if (!air || !now || sun.y < -0.02) { post.sun.k = 0; return; }
     const v = this.tmpV.copy(sun).multiplyScalar(20000).add(this.camera.position).project(this.camera);
     const front = this.camera.getWorldDirection(this.tmpW).dot(sun);
@@ -931,13 +933,18 @@ export class FieldView {
     img.addEventListener('click', () => f.classList.toggle('cg-g-then-over'));
     const cap = document.createElement('figcaption');
     const b = document.createElement('b'); b.textContent = `Тогда: ${a.title}`;
-    const when = document.createElement('span'); when.textContent = a.shot;
-    const where = document.createElement('small'); where.textContent = `Точка съёмки: ${v.placed}. Вокруг — реконструкция 1812 г. с той же точки.`;
-    const src = document.createElement('small'); src.textContent = `${a.creator}, ${a.date} · ${a.institution} · ${a.callNumber} · ${a.rights}`;
+    /* on the screen: the sheet, when it was taken, who took it and under what terms (CLAUDE.md, section 9); how it was dated, where
+       it was taken from, its call number and card — under «Источник» (решение автора проекта 8 декабря 2026 г.) */
+    const when = document.createElement('span'); when.textContent = a.shot.replace(/\s*\([^()]*(?:карточк|датировк)[^()]*\)/g, '');
+    const credit = document.createElement('small'); credit.textContent = `${a.creator}, ${a.date} · ${a.institution.replace(/\s*\([^()]*\)/g, '')} · ${a.rights}`;
+    const fold = document.createElement('details'), sum = document.createElement('summary');
+    fold.className = 'cg-src-fold'; sum.className = 'cg-src-btn'; sum.textContent = 'Источник';
+    const more = (t: string): HTMLElement => { const q = document.createElement('p'); q.textContent = t; return q; };
     const card = document.createElement('a'); card.href = a.itemUrl; card.target = '_blank'; card.rel = 'noopener'; card.textContent = 'Карточка предмета';
+    fold.append(sum, more(a.shot), more(`Точка съёмки: ${v.placed}. Вокруг — реконструкция 1812 г. с той же точки.`), more(`${a.creator}, ${a.date} · ${a.institution} · ${a.callNumber} · ${a.rights}`), card);
     const x = document.createElement('button'); x.type = 'button'; x.className = 'cg-g-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Убрать лист');
     x.addEventListener('click', () => { f.hidden = true; });
-    cap.append(b, when, where, src, card);
+    cap.append(b, when, credit, fold);
     f.append(x, img, cap);
     if (!f.isConnected) this.layer.append(f);
   }
@@ -966,8 +973,9 @@ export class FieldView {
     /* a landmark drawn in high detail: what of its look is reconstruction, what a source says changed after 1812 */
     const look = landmarkNote(c.title);
     const lines = look ? [...c.lines.filter((l) => l.head !== 'Облик'), { head: 'Облик в 1812 г.', text: look }] : c.lines;
-    for (const l of lines) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.head; dd.textContent = l.text; dl.append(dt, dd); }
-    box.append(x, k, h, dl, this.evidenceFold(c.evidence, c.evidenceText));
+    const { story, more } = knowledge(lines);
+    for (const l of story) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.head; dd.textContent = l.text; dl.append(dt, dd); }
+    box.append(x, k, h, dl, this.evidenceFold(c.evidence, c.evidenceText, more));
   }
   /** A figure or a cart of the street (field3d/life.ts): one phrase to read in a few seconds, the rest under «подробнее». */
   private showLifeCard(c: LifeCard): void {
@@ -981,16 +989,23 @@ export class FieldView {
     one.textContent = c.line;
     const more = document.createElement('details'), sum = document.createElement('summary'), dl = document.createElement('dl');
     sum.textContent = 'подробнее';
-    for (const l of c.lines) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.head; dd.textContent = l.text; dl.append(dt, dd); }
+    const split = knowledge(c.lines);
+    for (const l of split.story) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.head; dd.textContent = l.text; dl.append(dt, dd); }
     more.append(sum, dl);
-    box.append(x, k, h, one, more, this.evidenceFold(c.evidence, c.evidenceText));
+    box.append(x, k, h, one, more, this.evidenceFold(c.evidence, c.evidenceText, split.more));
   }
   /** How firm a card's facts are: the layer of knowledge, folded under «Источник» (решение автора проекта 8 декабря 2026 г.). */
-  private evidenceFold(evidence: Evidence, text: string): HTMLElement {
+  private evidenceFold(evidence: Evidence, text: string, more: { head: string; text: string }[] = []): HTMLElement {
     const d = document.createElement('details'), sum = document.createElement('summary'), p = document.createElement('p');
     d.className = 'cg-src-fold'; sum.className = 'cg-src-btn'; sum.textContent = 'Источник';
     p.className = `cg-g-men cg-ev cg-ev-${evidence}`; p.textContent = `Достоверность: ${EVIDENCE_RU[evidence]} (${text}).`;
-    d.append(sum, p);
+    d.append(sum);
+    if (more.length) {
+      const dl = document.createElement('dl');
+      for (const l of more) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.head; dd.textContent = l.text; dl.append(dt, dd); }
+      d.append(dl);
+    }
+    d.append(p);
     return d;
   }
   /** The side a point belongs to: the side of the record that stands nearest it. */
@@ -1126,7 +1141,7 @@ export class FieldView {
   }
 
   /* ───────── the signs over the ground: places, units, headquarters ───────── */
-  private draw(w: number, h: number, above: number): void {
+  private draw(w: number, h: number, above: number, keep: readonly { x: number; y: number; w: number; h: number }[] = []): void {
     const g = this.ground!, b = this.o.battle, cam = this.camera;
     this.marks.setAttribute('viewBox', `0 0 ${w} ${h}`);
     const v = new THREE.Vector3();
@@ -1142,7 +1157,7 @@ export class FieldView {
       const hit = g.pick(cam.position, to.normalize(), d);
       return !!hit && hit.distanceTo(cam.position) < d - 25;
     };
-    const taken: { x: number; y: number; w: number; h: number }[] = [];
+    const taken: { x: number; y: number; w: number; h: number }[] = [...keep];
     const free = (r: { x: number; y: number; w: number; h: number }): boolean => {
       if (taken.some((t) => r.x < t.x + t.w && t.x < r.x + r.w && r.y < t.y + t.h && t.y < r.y + r.h)) return false;
       taken.push(r);
@@ -1314,26 +1329,32 @@ export class FieldView {
     const title = p.kind === 'place' ? p.f.name : p.kind === 'unit' ? p.x.u.name : p.who;
     const placed = p.kind === 'place' ? p.f.placed : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.placed ?? '' : `${p.place}. ${p.placed}`;
     const km = p.kind === 'place' ? roughKm(p.f.placed) : p.kind === 'unit' ? roughKm(placed) : roughKm(p.placed);
-    el.innerHTML = `<p class="cg-g-kick">${p.kind === 'unit' ? 'Часть по записи' : p.kind === 'hq' ? 'Ставка по записи' : 'Место по записи'}</p><h3></h3><p class="cg-g-placed"></p>${km ? `<p class="cg-g-km">Место приблизительно: круг на земле — ${km.toLocaleString('ru-RU')} км.</p>` : ''}<p class="cg-g-src"></p>`;
+    el.innerHTML = `<p class="cg-g-kick">${p.kind === 'unit' ? 'Часть по записи' : p.kind === 'hq' ? 'Ставка по записи' : 'Место по записи'}</p><h3></h3><p class="cg-g-placed"></p><p class="cg-g-src"></p>`;
     (el.querySelector('h3') as HTMLElement).textContent = title;
-    (el.querySelector('.cg-g-placed') as HTMLElement).textContent = placed;
-    /* the record's edition, page, marks and how firm its place is: one touch, unfolding in the sheet */
+    /* how the place was found (a figure of a study, a relief, a circle of error) is the layer of knowledge; on the screen only the
+       words of the record, where it has them */
+    const said = /«([^»]{8,})»/.exec(placed)?.[1];
+    (el.querySelector('.cg-g-placed') as HTMLElement).textContent = said ? `«${said}»` : p.kind === 'place' ? FEATURE_RU[p.f.kind] ?? '' : '';
+    /* the record's edition, page, marks, how firm its place is, the circle of its error and how its figures are drawn: one touch,
+       unfolding in the sheet (решение автора проекта 8 декабря 2026 г.) */
     const ev = p.kind === 'place' ? p.f.evidence : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.evidence : undefined;
     const au = p.kind === 'unit' ? this.army?.of(p.x.u.id) : undefined;
-    if (prov) (el.querySelector('.cg-g-src') as HTMLElement).append(sourceButton(this.o.ix, { about: title, provenance: [prov], ...(ev ? { evidence: ev } : {}),
-      ...(au?.source ? { note: `Численность — ${au.source.what}: ${au.source.cite}.` } : {}) }));
+    const notes: string[] = [`Как поставлено на землю: ${placed}`];
+    if (km) notes.push(`Место приблизительно: круг на земле — ${km.toLocaleString('ru-RU')} км.`);
     if (au) {
+      const n = au.men.toLocaleString('ru-RU');
+      notes.push(au.source ? `На земле ${n} фигур — по записи части: ${au.source.men.toLocaleString('ru-RU')} (${au.source.what}).` : `На земле ${n} фигур — условная схема: численности этой части в пакете нет.`);
+      if (au.guns) notes.push(`С нею ${au.guns} орудий и ${au.gunners} человек прислуги — схема (артиллерия части в пакете не расписана).`);
+      notes.push(au.plate ? `Форма — образец: «${au.plate.name}» (${au.plate.army}), не форма именно этой части.` : 'Форма не раскрашена: образца в альбоме пакета нет.');
+    }
+    const provs = [...(prov ? [prov] : []), ...(au?.source ? [au.source.provenance] : [])];
+    if (provs.length) (el.querySelector('.cg-g-src') as HTMLElement).append(sourceButton(this.o.ix, { about: title, provenance: provs, ...(ev ? { evidence: ev } : {}), ...(notes.length ? { note: notes.join(' ') } : {}) }));
+    if (au) {
+      /* on the screen: how many men, in a line */
       const men = document.createElement('p');
       men.className = 'cg-g-men';
-      const n = au.men.toLocaleString('ru-RU');
-      men.textContent = au.source
-        ? `На земле ${n} фигур — по записи части: ${au.source.men.toLocaleString('ru-RU')} (${au.source.what}).`
-        : `На земле ${n} фигур — условная схема: численности этой части в пакете нет.`;
-      if (au.guns) men.textContent += ` С нею ${au.guns} орудий и ${au.gunners} человек прислуги — схема (артиллерия части в пакете не расписана).`;
-      const dress = document.createElement('p');
-      dress.className = 'cg-g-men';
-      dress.textContent = au.plate ? `Форма — образец: «${au.plate.name}» (${au.plate.army}), не форма именно этой части.` : 'Форма не раскрашена: образца в альбоме пакета нет.';
-      el.querySelector('.cg-g-src')!.before(men, dress);
+      men.textContent = `${(au.source?.men ?? au.men).toLocaleString('ru-RU')} человек${au.guns ? `, ${au.guns} орудий` : ''}`;
+      el.querySelector('.cg-g-src')!.before(men);
     }
     el.setAttribute('aria-label', title);
     const sum = p.kind === 'hq' ? this.persons?.summary(p.who, this.sec / 60) : null;
@@ -1416,7 +1437,7 @@ export class FieldView {
   private buildCard(): void {
     const o = this.o, c = this.card;
     c.className = 'cg-g-card';
-    c.innerHTML = `<p class="cg-g-kick">Земля 1:1 · рельеф по радарной съёмке</p><h3></h3>
+    c.innerHTML = `<p class="cg-g-kick">Земля 1:1</p><h3></h3>
       <details class="cg-g-menu" open><summary>Куда смотреть</summary><div class="cg-g-views" role="group" aria-label="Виды"></div></details>
       <details class="cg-g-menu"><summary>Слои</summary>
         <div class="cg-g-toggles">
@@ -1451,8 +1472,9 @@ export class FieldView {
       `${m.source.notice}. ${m.source.disclaimer}.`,
     ];
     for (const t of items) { const p = document.createElement('p'); p.textContent = t; how.append(p); }
+    /* where the eye looks in degrees and metres: the layer of knowledge, inside «Что здесь точно, а что — нет» */
     this.readout.className = 'cg-g-readout';
-    c.append(this.readout);
+    how.append(this.readout);
     for (const i of c.querySelectorAll<HTMLInputElement>('input[data-t]')) i.addEventListener('change', () => {
       const t = i.dataset.t, u = this.terrainMat?.uniforms;
       if (t === 'contours' && u) u.uContours!.value = i.checked ? 1 : 0;
@@ -1876,7 +1898,10 @@ export class FieldView {
     x.addEventListener('click', () => { box.hidden = true; });
     const dl = document.createElement('dl');
     for (const l of card.lines) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.label; dd.textContent = l.text; dl.append(dt, dd); }
-    box.append(x, h, dl);
+    /* the editions, pages, marks and what of the figure is ours: one touch away, under its lines */
+    const src = document.createElement('p'); src.className = 'cg-g-src';
+    src.append(sourceButton(this.o.ix, { about: card.title, provenance: card.provenance, note: card.note }));
+    box.append(x, h, dl, src);
   }
   private hit(e: MouseEvent): THREE.Vector3 | null {
     const g = this.ground;
@@ -1902,6 +1927,27 @@ export class FieldView {
 
 }
 
+/** The print's exposure by the light of the hour, as a cinematographer opens the lens at dusk: the less light falls from the sky
+ *  and the sun, the more the print is opened — by a fixed curve of the hour's light, so a frame is the same however it was reached.
+ *  The light itself stays the hour's (its colour and the ratio of sky to sun are untouched): the street at 18:30 in September reads
+ *  as the blue hour, not as a black frame. By day the print is as before (0.82); at full night it is opened as before (×1.7), the
+ *  fires' glow not burnt; in the hour between, up to about ×2.1. */
+export function exposureOf(air: Air | null | undefined): number {
+  if (!air) return 0.82;
+  const lum = (c: THREE.Color): number => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+  const light = lum(air.sky) + lum(air.bounce) + 0.6 * lum(air.sunColour), DAY = 1.6;
+  const open = Math.sqrt(DAY / Math.max(0.05, light));
+  return 0.82 * Math.min(1.7 + 0.45 * (1 - air.night), Math.max(1 + 0.7 * air.night, open));
+}
+const FEATURE_RU: Record<FieldFeature['kind'], string> = { village: 'Деревня', river: 'Река', stream: 'Ручей', road: 'Дорога', wood: 'Лес', height: 'Высота', redoubt: 'Редут', fleche: 'Флеши', battery: 'Батарея', bridge: 'Мост', ravine: 'Овраг', town: 'Город' };
+/** A card's lines parted into the story (on the screen) and the layer of knowledge (under «Источник», решение автора проекта
+    8 декабря 2026 г.): where a line was read, how firm it is, what of it is ours, how the plan was tied. */
+const KNOWLEDGE = /^(Откуда|Образец|Источник|Достоверность|Облик|Почему это имя|Мостовая|Привязка)/;
+function knowledge(lines: readonly { head: string; text: string }[]): { story: { head: string; text: string }[]; more: { head: string; text: string }[] } {
+  const story: { head: string; text: string }[] = [], more: { head: string; text: string }[] = [];
+  for (const l of lines) (KNOWLEDGE.test(l.head) || / · [VSU]$/.test(l.head) ? more : story).push(l);
+  return { story, more };
+}
 /** the town's paving texture before it loads (or on a ground without a town): one empty texel */
 const CITY_NONE = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THREE.RGBAFormat);
 CITY_NONE.needsUpdate = true;

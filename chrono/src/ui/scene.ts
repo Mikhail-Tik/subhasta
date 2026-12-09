@@ -71,12 +71,14 @@ export class ScenePanel {
     const img = el('img');
     img.src = textures + rec.painting.file; img.alt = `${rec.painting.title}. ${rec.painting.creator}`; img.decoding = 'async';
     const cap = el('figcaption');
-    cap.append(el('b', '', rec.painting.title), el('span', '', `${rec.painting.creator} · ${rec.painting.date}`), el('span', 'cg-sc-coll', rec.painting.institution),
-      el('span', 'cg-sc-rights', rec.painting.rightsLabel ?? rec.painting.rights), el('small', '', rec.painting.shot));
+    /* the collection by its name; how the copy was made (a scan, its library, its colours) is under «Источник» */
+    const coll = rec.painting.institution.replace(/\s*\([^()]*\)/g, '').replace(/:\s*скан.*$/, '').trim();
+    cap.append(el('b', '', rec.painting.title), el('span', '', `${rec.painting.creator} · ${rec.painting.date}`), el('span', 'cg-sc-coll', coll),
+      el('span', 'cg-sc-rights', rec.painting.rightsLabel ?? rec.painting.rights));
     const card = el('a', '', 'Карточка предмета'); card.href = rec.painting.itemUrl; card.target = '_blank'; card.rel = 'noopener';
     const terms = el('a', '', rec.painting.rights); terms.href = rec.painting.rightsUrl; terms.target = '_blank'; terms.rel = 'noopener';
     const t = el('p'); t.append('Права: ', terms);
-    cap.append(source([`${rec.painting.titleOriginal}`, `Шифр: ${rec.painting.callNumber}`, t, card]));
+    cap.append(source([`${rec.painting.titleOriginal}`, ...(coll !== rec.painting.institution ? [rec.painting.institution] : []), ...(rec.painting.shot ? [rec.painting.shot] : []), `Шифр: ${rec.painting.callNumber}`, t, card]));
     const px = button('cg-sc-x', '×', () => { this.painting.hidden = true; }); px.setAttribute('aria-label', 'Закрыть картину');
     this.painting.append(px, img, cap);
     this.painting.hidden = true;

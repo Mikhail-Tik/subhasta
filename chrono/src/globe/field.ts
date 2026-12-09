@@ -133,6 +133,10 @@ export class Field {
     const taken: Rect[] = [];
     if (s0 && s2) taken.push({ x: Math.min(s0[0], s2[0]) - 6, y: Math.min(s0[1], s2[1]) - 20, w: Math.abs(s2[0] - s0[0]) + 40, h: 26 });
     if (n0) taken.push({ x: n0[0] - 16, y: n0[1] - 44, w: 32, h: 52 });
+    /* «Тактика сверху» takes its room before the names of the ground: while it is on, its texts come first */
+    const colourOf = (side: string): string => hex(PALETTE[this.ix.pkg.factions.find((s) => s.id === side)?.color ?? 'parchment']);
+    const tac = planTactics.on ? tacticsSvg(this.tactics ??= readTactics(b, this.ix), { project: ll, colour: colourOf, minutes, focus: planTactics.focus }, taken) : null;
+    if (tac) taken.push(...tac.boxes);
     const names: string[] = [];
     for (const f of features) out.push(this.feature(f, ll, km));
     for (const f of features) {
@@ -161,7 +165,6 @@ export class Field {
       units.push({ u: x.u, p, trail, next: x.next ? ll(x.next.lat, x.next.lng) : null, back: x.back, state: x.state, stale: x.stale });
     }
     units.sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
-    const colourOf = (side: string): string => hex(PALETTE[this.ix.pkg.factions.find((s) => s.id === side)?.color ?? 'parchment']);
     for (const x of units) {
       const col = colourOf(x.u.side);
       /* under «Тактика сверху» the layer's own numbered arrows stand in for the road and the next step of each unit */
@@ -245,8 +248,7 @@ export class Field {
       out.push(`<path class="cg-f-north" d="M${f1(n0[0] - Math.sin(a) * 5)} ${f1(n0[1] + Math.cos(a) * 5)}L${f1(tip[0])} ${f1(tip[1])}L${f1(n0[0] + Math.sin(a) * 5)} ${f1(n0[1] - Math.cos(a) * 5)}Z"/>`
         + `<text class="cg-f-km" x="${f1(tip[0] + Math.cos(a) * 9)}" y="${f1(tip[1] + Math.sin(a) * 9 + 4)}" text-anchor="middle">С</text>`);
     }
-    const tac = planTactics.on ? tacticsSvg(this.tactics ??= readTactics(b, this.ix), { project: ll, colour: colourOf, minutes, focus: planTactics.focus }) : '';
-    const svg = out.join('') + marks.join('') + tac + names.join('') + labels.join('') + flags.join('');
+    const svg = out.join('') + marks.join('') + (tac?.svg ?? '') + names.join('') + labels.join('') + flags.join('');
     if (svg !== this.shown) { this.element.innerHTML = svg; this.shown = svg; }
     this.element.style.opacity = opacity.toFixed(3);
   }

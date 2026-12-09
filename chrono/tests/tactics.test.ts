@@ -69,3 +69,25 @@ describe('tactics from the records', () => {
     expect(nameRe('Раевский')!.test('у Раевского')).toBe(true);
   });
 });
+
+/* the drawing's texts give way to one another and to what the caller keeps, by a fixed order: one moment, one picture */
+import { tacticsSvg } from '../src/globe/tactics';
+describe('tactics drawn over the names', () => {
+  it('sets no text of the layer over another or over a kept box, and draws the same picture every time', () => {
+    for (const b of ix.battles.values()) {
+      const t = readTactics(b, ix);
+      const lat0 = b.units[0]?.positions[0]?.coord.lat ?? 0, lng0 = b.units[0]?.positions[0]?.coord.lng ?? 0;
+      /* a sheet of 390 × 700 px over the battle's few kilometres, north up */
+      const project = (lat: number, lng: number): [number, number] => [195 + (lng - lng0) * 4000, 350 - (lat - lat0) * 6500];
+      const keep = [{ x: 0, y: 0, w: 390, h: 40 }];
+      const o = { project, colour: () => '#000', minutes: 12 * 60, focus: -1 };
+      const a = tacticsSvg(t, o, keep), again = tacticsSvg(t, o, keep);
+      expect(again.svg).toBe(a.svg);
+      const texts = a.boxes.filter((q) => q.w !== 19 || q.h !== 19);
+      for (const [i, p] of texts.entries()) {
+        for (const q of texts.slice(i + 1)) expect(p.x < q.x + q.w && q.x < p.x + p.w && p.y < q.y + q.h && q.y < p.y + p.h).toBe(false);
+        expect(p.y >= 40 || p.y + p.h <= 0 || p.x >= 390 || p.x + p.w <= 0).toBe(true);
+      }
+    }
+  });
+});

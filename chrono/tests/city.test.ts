@@ -10,6 +10,20 @@ import { readPlan } from '../src/field3d/plan1812';
 import { groundOf, planOf, relief } from './relief';
 
 const read = (f: string): unknown => relief(f);
+/* the same town on every load: the builder is a pure function of the plan, so two builds of a part of the plan — its first quarters,
+   all its streets, walls and buildings — are the same bytes (every vertex, colour and fire minute). A part, not the whole town: the
+   whole is built once above for its budget, and building it twice more made this file the slowest of the run */
+const twice = (g: Ground, plan: NonNullable<ReturnType<typeof readPlan>>): boolean => {
+  const part = { ...plan.city!, blocks: plan.city!.blocks.slice(0, 120) };
+  const hash = (): string => {
+    const c = new City(g, part, plan.masonry, new THREE.MeshBasicMaterial(), { uTime: { value: 0 } });
+    const geo = (c.group.children[0] as THREE.Mesh).geometry;
+    const arrays = [...['position', 'color', 'aBurn'].map((name) => geo.getAttribute(name).array), geo.index!.array] as unknown as Uint8Array[];
+    c.dispose();
+    return arrays.map((a) => createHash('sha256').update(new Uint8Array(a.buffer, a.byteOffset, a.byteLength)).digest('hex')).join();
+  };
+  return hash() === hash();
+};
 const lands = new Map(await Promise.all(['moscow', 'smolensk'].map(async (id) => [id, await groundOf(readGrounds(GROUNDS['war-1812']).find((x) => x.battleId === id)!)] as const)));
 
 for (const id of ['moscow', 'smolensk']) {
@@ -30,12 +44,7 @@ for (const id of ['moscow', 'smolensk']) {
       expect(ms).toBeLessThan(15000);
       expect(city.group.children.length).toBeLessThanOrEqual(2);   /* the town and the water: two draw calls */
     });
-    it('is the same town on every load', () => {
-      const again = new City(g, plan.city!, plan.masonry, new THREE.MeshBasicMaterial(), shared);
-      const h = (c: City): string => createHash('sha256').update(new Uint8Array(((c.group.children[0] as THREE.Mesh).geometry.getAttribute('position').array as Float32Array).buffer)).digest('hex');
-      expect(h(again)).toBe(h(city));
-      again.dispose();
-    }, 60000);
+    it('is the same town on every load', () => expect(twice(g, plan)).toBe(true));
     it('does not let one walk through a house', () => {
       const pos = mesh.geometry.getAttribute('position');
       let tried = 0, held = 0;
@@ -88,7 +97,6 @@ describe('the town of Paris', async () => {
   const plan = readPlan(raw, g, '1789-07-14')!, later = readPlan(raw, g, '1814-03-30')!;
   const shared = { uTime: { value: 0 } } as Record<string, THREE.IUniform>;
   const city = new City(g, plan.city!, plan.masonry, new THREE.MeshBasicMaterial(), shared);
-  const hash = (c: City): string => createHash('sha256').update(new Uint8Array(((c.group.children[0] as THREE.Mesh).geometry.getAttribute('position').array as Float32Array).buffer)).digest('hex');
   it('is Paris: stone houses wall to wall, within the budget', () => {
     expect(plan.city!.style).toBe('paris');
     expect(city.stats.houses).toBeGreaterThan(10000);
@@ -109,9 +117,24 @@ describe('the town of Paris', async () => {
     expect(Math.hypot(q.x - mid.x, q.z - mid.z)).toBeGreaterThan(1);
     expect(city.pick(new THREE.Vector3(mid.x, g.heightAt(mid.x, mid.z) + 80, mid.z), new THREE.Vector3(0, -1, 0), 120)?.title).toBe('Бастилия');
   });
-  it('is the same town on every load', () => {
-    const again = new City(g, plan.city!, plan.masonry, new THREE.MeshBasicMaterial(), shared);
-    expect(hash(again)).toBe(hash(city));
-    again.dispose();
-  }, 60000);
+  it('is the same town on every load', () => expect(twice(g, plan)).toBe(true));
+});
+
+/* Paris near the frame of its plan: the houses thin into gardens instead of ending in the frame's ruled line (reconstruction) */
+describe('the edge of Paris', async () => {
+  const m = readGrounds(GROUNDS['war-1812']).find((x) => x.battleId === 'paris')!;
+  const { heights, marks } = await groundOf(m);
+  const g = new Ground(m, heights, marks);
+  const plan = readPlan(read(planOf(m.files.ground)), g, '1814-03-30')!;
+  it('leaves gardens near the frame, says so, and keeps the middle built', () => {
+    const r = plan.city!.paving!.rect;
+    /* the quarters that touch the band along the frame, built twice: the open lots are the same both times */
+    const edge = plan.city!.blocks.filter((b) => b.p.some((q) => Math.min(q.x - r[0], r[2] - q.x, q.z - r[1], r[3] - q.z) < 200)).slice(0, 60);
+    const part = { ...plan.city!, blocks: edge };
+    const a = new City(g, part, null, new THREE.MeshBasicMaterial(), { uTime: { value: 0 } }), b = new City(g, part, null, new THREE.MeshBasicMaterial(), { uTime: { value: 0 } });
+    expect(a.stats.gardens).toBeGreaterThan(10);
+    expect(b.stats.gardens).toBe(a.stats.gardens);
+    expect(a.note).toMatch(/реконструкция: какие участки стояли открытыми/);
+    a.dispose(); b.dispose();
+  });
 });

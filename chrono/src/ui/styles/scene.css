@@ -51,4 +51,17 @@
 .cg-sc-ours .cg-sc-verdict{color:rgba(242,236,225,.6)}
 .cg-sc-who{font-size:.74rem;color:rgba(242,236,225,.66)}
 /* the scene's mark on the globe and on the line of time */
-@media (max-width:640px){.cg-scene{left:8px;right:8px;width:auto;bottom:84px;max-height:46vh}.cg-sc-truth{left:8px;right:8px;width:auto;top:56px;bottom:84px}.cg-sc-painting{inset:56px 8px 84px}}
+/* a phone: the sheet, the reading and the painting stand between the top strip and the clock's bar, clear of the notch and the
+   home bar; the painting is opaque (nothing of the sheet shows through it) and its × is a finger wide */
+@media (max-width:640px){
+  .cg-scene{left:8px;right:8px;width:auto;bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 64px);max-height:46vh}
+  .cg-sc-truth{left:8px;right:8px;width:auto;top:calc(var(--strip-b,56px) + 8px);bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 64px)}
+  .cg-sc-painting{inset:calc(env(safe-area-inset-top,0px) + 8px) 8px calc(max(16px,env(safe-area-inset-bottom,0px)) + 64px);background:rgba(7,9,13,.97)}
+}
+/* a phone on its side: the painting takes the height between the notch's sides and the bar */
+@media (max-height:520px) and (min-aspect-ratio:4/5){
+  .cg-sc-painting{inset:8px max(8px,env(safe-area-inset-right,0px)) calc(max(16px,env(safe-area-inset-bottom,0px)) + 60px) max(8px,env(safe-area-inset-left,0px));flex-direction:row;padding:1rem 2.6rem 1rem 1rem;background:rgba(7,9,13,.97)}
+  .cg-sc-painting img{max-width:62%;max-height:100%}
+  .cg-sc-painting figcaption{text-align:left;align-self:center;max-height:100%;overflow-y:auto}
+}
+.cg-sc-x{min-width:44px;min-height:44px;top:0;right:0}

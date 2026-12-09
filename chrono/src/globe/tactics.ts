@@ -23,9 +23,35 @@ export interface TacticsDraw {
   cite?(t: Term): string;
 }
 
-/** The whole layer as SVG. */
-export function tacticsSvg(t: Tactics, o: TacticsDraw): string {
-  const out: string[] = [], badges: string[] = [];
+/** A box on the screen a text of the layer takes, or one it must keep off. */
+export interface Box { x: number; y: number; w: number; h: number }
+const hits = (a: Box, b: Box): boolean => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+/* the layer's type (ui/styles/tactics.css): 9.5 px mono in capitals, letter-spaced — a letter is about 6.9 px wide */
+const CH = 6.9, LH = 12;
+/** the box of a text of n letters centred on (x, y), turned by deg about its centre */
+const turned = (x: number, y: number, n: number, deg: number): Box => {
+  const a = (deg * Math.PI) / 180, w = n * CH + 4, c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a));
+  const W = c * w + s * LH, H = s * w + c * LH;
+  return { x: x - W / 2, y: y - H / 2, w: W, h: H };
+};
+
+/** The whole layer as SVG, and the boxes its texts take on the screen.
+
+    The texts give way by a fixed order, never by what was drawn a frame before, so one moment is always the same picture: first
+    the numbered badges (they are the arrows' names, always drawn), then the formations named on the arrows in the records'
+    order, then the formations of the units that stand, then «начало» and «конец» of the lines; a text that would fall on one
+    already set, or on a box the caller keeps (`keep`: the sheet's scale and north), is left to the badge's and the arrow's
+    title. The caller sets its own names after these, around the returned boxes: while the layer is on, tactics come first. */
+export function tacticsSvg(t: Tactics, o: TacticsDraw, keep: readonly Box[] = []): { svg: string; boxes: Box[] } {
+  const out: string[] = [], badges: string[] = [], texts: string[] = [];
+  const taken: Box[] = [...keep], mine: Box[] = [];
+  const set = (b: Box, force = false): boolean => {
+    if (!force && taken.some((q) => hits(q, b))) return false;
+    taken.push(b); mine.push(b);
+    return true;
+  };
+  type Wanted = { prio: number; order: number; box: Box; svg: string };
+  const wanted: Wanted[] = [];
   /* the lines of deployment: the start solid, the end dashed; a tick at each record */
   for (const l of t.lines) {
     const col = o.colour(l.side);
@@ -33,8 +59,9 @@ export function tacticsSvg(t: Tactics, o: TacticsDraw): string {
       const pts = run.map((p) => o.project(p.lat, p.lng)).filter((p): p is Pt => !!p);
       if (pts.length < 2) continue;
       const d = pts.map((p, i) => `${i ? 'L' : 'M'}${f1(p[0])} ${f1(p[1])}`).join('');
-      out.push(`<g class="cg-t-line cg-t-${l.when}"><path d="${d}" stroke="${col}"/>${pts.map((p) => `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="2.6" fill="${col}"/>`).join('')}`
-        + `<text x="${f1(pts[0]![0])}" y="${f1(pts[0]![1] - 9)}" fill="${col}">${l.when === 'start' ? 'начало' : 'конец'}</text></g>`);
+      out.push(`<g class="cg-t-line cg-t-${l.when}"><path d="${d}" stroke="${col}"/>${pts.map((p) => `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="2.6" fill="${col}"/>`).join('')}</g>`);
+      const word = l.when === 'start' ? 'начало' : 'конец', x = pts[0]![0], y = pts[0]![1] - 9;
+      wanted.push({ prio: 3, order: wanted.length, box: { x: x - 2, y: y - 9, w: word.length * 7 + 4, h: LH }, svg: `<g class="cg-t-line cg-t-${l.when}"><text x="${f1(x)}" y="${f1(y)}" fill="${col}">${word}</text></g>` });
     }
   }
   const centre = new Map<string, Pt>();
@@ -64,7 +91,10 @@ export function tacticsSvg(t: Tactics, o: TacticsDraw): string {
       if (m.terms.length) {
         const mid: Pt = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2];
         let deg = (a * 180) / Math.PI; if (deg > 90 || deg < -90) deg += 180;
-        body += `<text class="cg-t-term" transform="translate(${f1(mid[0])} ${f1(mid[1])}) rotate(${f1(deg)})" y="-7" text-anchor="middle">${esc(m.terms.map((x) => x.label).join(' · '))}</text>`;
+        const word = m.terms.map((x) => x.label).join(' · '), r = (deg * Math.PI) / 180;
+        /* the text's baseline stands 7 px off the shaft on the side its own «up» points to; its middle 3.5 px further */
+        const cx = mid[0] + Math.sin(r) * 10.5, cy = mid[1] - Math.cos(r) * 10.5;
+        wanted.push({ prio: 1, order: m.order, box: turned(cx, cy, word.length, deg), svg: `<g class="cg-t-move cg-t-${m.kind} ${state(m)}"><text class="cg-t-term" transform="translate(${f1(mid[0])} ${f1(mid[1])}) rotate(${f1(deg)})" y="-7" text-anchor="middle">${esc(word)}</text></g>` });
       }
     } else {
       /* one record: chevrons at its place, pointing away from the side's own first places */
@@ -75,10 +105,14 @@ export function tacticsSvg(t: Tactics, o: TacticsDraw): string {
       };
       body = `<path class="cg-t-open" d="${chev(-13)}${chev(-6)}" stroke="${col}"/>`;
       at = [to[0] - Math.cos(a) * 9, to[1] - Math.sin(a) * 9];
-      if (m.terms.length) body += `<text class="cg-t-term" x="${f1(to[0])}" y="${f1(to[1] + 22)}" text-anchor="middle">${esc(m.terms.map((x) => x.label).join(' · '))}</text>`;
+      if (m.terms.length) {
+        const word = m.terms.map((x) => x.label).join(' · ');
+        wanted.push({ prio: 1, order: m.order, box: turned(to[0], to[1] + 19, word.length, 0), svg: `<g class="cg-t-move cg-t-${m.kind} ${state(m)}"><text class="cg-t-term" x="${f1(to[0])}" y="${f1(to[1] + 22)}" text-anchor="middle">${esc(word)}</text></g>` });
+      }
     }
     out.push(`<g class="cg-t-move cg-t-${m.kind} ${state(m)}" data-move="${esc(m.id)}">${title}${body}</g>`);
     badges.push(`<g class="cg-t-badge ${state(m)}"><circle cx="${f1(at[0])}" cy="${f1(at[1])}" r="8.5" stroke="${col}"/><text x="${f1(at[0])}" y="${f1(at[1])}">${m.order}</text></g>`);
+    set({ x: at[0] - 9.5, y: at[1] - 9.5, w: 19, h: 19 }, true);
   }
   /* a formation a source names for a unit that stands */
   const said = new Set<string>();
@@ -89,7 +123,10 @@ export function tacticsSvg(t: Tactics, o: TacticsDraw): string {
     const key = `${Math.round(p[0] / 40)}:${Math.round(p[1] / 16)}:${s.terms.map((x) => x.id).join()}`;
     if (said.has(key)) continue;
     said.add(key);
-    out.push(`<text class="cg-t-term cg-t-stand" x="${f1(p[0])}" y="${f1(p[1] + 21)}" text-anchor="middle"><title>${esc(`${s.unit.name}: ${s.terms.map((x) => `${x.label} — ${o.cite ? o.cite(x) : x.words}`).join('; ')}`)}</title>${esc(s.terms.map((x) => x.label).join(' · '))}</text>`);
+    const word = s.terms.map((x) => x.label).join(' · ');
+    wanted.push({ prio: 2, order: wanted.length, box: turned(p[0], p[1] + 18, word.length, 0), svg: `<text class="cg-t-term cg-t-stand" x="${f1(p[0])}" y="${f1(p[1] + 21)}" text-anchor="middle"><title>${esc(`${s.unit.name}: ${s.terms.map((x) => `${x.label} — ${o.cite ? o.cite(x) : x.words}`).join('; ')}`)}</title>${esc(word)}</text>` });
   }
-  return `<g class="cg-t">${out.join('')}${badges.join('')}</g>`;
+  wanted.sort((a, b) => a.prio - b.prio || a.order - b.order);
+  for (const q of wanted) if (set(q.box)) texts.push(q.svg);
+  return { svg: `<g class="cg-t">${out.join('')}${texts.join('')}${badges.join('')}</g>`, boxes: mine };
 }

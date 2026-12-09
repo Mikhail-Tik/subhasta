@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import type { EraIndex } from '../core/era';
 import { readTactics, type Tactics } from '../core/tactics';
 import { planTactics } from '../globe/plantactics';
-import { tacticsSvg } from '../globe/tactics';
+import { type Box, tacticsSvg } from '../globe/tactics';
 import type { TacticalBattle } from '../types/chronoglobe';
 import type { Ground } from './ground';
 
@@ -26,9 +26,10 @@ export class GroundTactics {
   /** How far above the field's middle the eye must stand to see the whole sheet (a 45° lens). */
   static height(battle: TacticalBattle): number { return Math.min(16000, battle.extentKm * 1270); }
 
-  draw(camera: THREE.Camera, w: number, h: number, minutes: number): void {
+  /** Draws the layer and gives back the boxes its texts take: the view sets its names around them. */
+  draw(camera: THREE.Camera, w: number, h: number, minutes: number): Box[] {
     const g = this.ground;
-    const svg = tacticsSvg(this.tactics, {
+    const { svg, boxes } = tacticsSvg(this.tactics, {
       project: (lat, lng) => {
         const q = g.toLocal(lat, lng);
         this.v.set(q.x, g.heightAt(q.x, q.z) + 1, q.z).project(camera);
@@ -36,10 +37,12 @@ export class GroundTactics {
       },
       colour: this.colour, minutes, focus: planTactics.focus,
     });
-    if (svg === this.shown) return;
-    this.shown = svg;
-    this.element.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    this.element.innerHTML = svg;
+    if (svg !== this.shown) {
+      this.shown = svg;
+      this.element.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      this.element.innerHTML = svg;
+    }
+    return boxes;
   }
 
   dispose(): void { this.element.remove(); this.host.classList.remove('cg-g-tactics'); }

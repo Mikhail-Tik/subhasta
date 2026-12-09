@@ -325,6 +325,9 @@ uniform vec4 uRing; uniform vec3 uRingColour;
 uniform float uSide;
 /* a town's paving (field3d/city.ts): r the plan's streets, g its squares, b inside a quarter; over the rectangle uCityRect */
 uniform sampler2D uCity; uniform vec4 uCityRect; uniform float uCityOn;
+/* a plan that stops at its sheet's frame (Paris, 1705): over this many metres in from the frame its streets and squares melt into
+   the fields along a ragged line (0: no melting) — reconstruction, field3d/city.ts City.fringe */
+uniform float uCityFade;
 /* the yards behind the houses (City.yardMask): r a trodden yard, g a kitchen garden's beds, b an orchard, a the lot's direction */
 uniform sampler2D uYard; uniform float uYardOn;
 /* a castle's dry moat (field3d/works.ts draws it under the street): the land is cut away where uCut's r is set, over uCutRect */
@@ -383,13 +386,20 @@ void main() {
         }
         vec3 earth = vec3(0.47, 0.41, 0.32) * (0.88 + 0.2 * n2(p * 0.45) + 0.06 * n2(p * 3.1));
         float street = smoothstep(0.3, 0.6, m.r), sq = smoothstep(0.3, 0.6, m.g);
+        float edgeK = 1.0;
+        if (uCityFade > 0.0) {
+          vec2 dd = min(p - uCityRect.xy, uCityRect.zw - p);
+          float de = min(dd.x, dd.y) + (n2(p * 0.004) - 0.5) * 220.0 + (n2(p * 0.021) - 0.5) * 70.0;
+          edgeK = smoothstep(10.0, uCityFade, de);
+          street *= edgeK; sq *= edgeK;
+        }
         base = mix(base, mix(earth, cob, smoothstep(0.55, 0.95, m.r)), street * 0.96);
         base = mix(base, cob * vec3(1.02, 1.0, 0.97), sq);
         /* the town's open land that is neither street, square nor quarter (a bank, a waste, a garden's edge): grass, not fields */
         vec3 grass = mix(vec3(0.47, 0.52, 0.31), vec3(0.4, 0.47, 0.29), n2(p * 0.03)) * (0.92 + 0.16 * n2(p * 0.6));
         /* inside a quarter: trodden yards and kitchen gardens, patchy — not the furrows of a field */
         vec3 yard = mix(earth * 1.04, grass * 0.95, smoothstep(0.35, 0.75, n2(p * 0.045) * 0.7 + n2(p * 0.21) * 0.3));
-        base = mix(base, yard, 0.92 * smoothstep(0.4, 0.75, m.b) * (1.0 - street) * (1.0 - sq));
+        base = mix(base, yard, 0.92 * smoothstep(0.4, 0.75, m.b) * (1.0 - street) * (1.0 - sq) * mix(0.35, 1.0, edgeK));
         if (uYardOn > 0.5) {
           vec4 y4 = texture(uYard, cuv);
           float inQ = smoothstep(0.4, 0.75, m.b) * (1.0 - street) * (1.0 - sq);
