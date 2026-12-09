@@ -12,6 +12,8 @@ export interface SceneGroup {
   pose?: 'fire' | 'ready' | 'swing' | 'stand' | 'walk' | 'carry' | 'climb' | 'kneel'; gait?: 'charge' | 'rear' | 'stand' | 'fall';
   hat?: 'shako' | 'kiver' | 'bearskin' | 'bicorne' | 'helmet' | 'none'; plate?: string; coat?: string; person?: string; plume?: boolean; horses?: number;
   size?: number; height?: number; mix?: ('man' | 'woman' | 'child')[]; note?: string;
+  /** the bearing of the spread's first axis (degrees from north; east when none): a line across the view */
+  angle?: number;
 }
 export type Verdict = 'follows' | 'differs' | 'artist' | 'ours';
 export interface SceneRecord {
@@ -20,7 +22,7 @@ export interface SceneRecord {
   ground: string | null; groundWanted?: string; groundDate?: string; groundTime?: string; minute?: number;
   anchor?: { lat: number; lng: number; placed: string; feature?: string; street?: string };
   artist?: { e: number; n: number; eye: number; bearing: number | null; tilt: number; fov: number; placed: string };
-  orbit?: { dist: number; pitch: number };
+  orbit?: { dist: number; pitch: number; at?: [number, number] };
   groups?: SceneGroup[];
   people: { id: string; name: string; role: string; text: string; refs: SceneRef[] }[];
   claims: { verdict: Verdict; evidence: 'documented' | 'mentioned' | 'reconstruction'; text: string; refs: SceneRef[] }[];

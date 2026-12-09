@@ -128,10 +128,12 @@ function horseman(b: Builder, gait: NonNullable<SceneGroup['gait']>, hat: Headge
     leg(B.legFL, B.legFLlow, B.hoofFL, -F.x, F.z, F.top, F.knee, -1.35, 1.6); leg(B.legFR, B.legFRlow, B.hoofFR, F.x, F.z, F.top, F.knee, -1.1, 1.9);
     m.set(B.neck, turn([0, 1.38, -0.62], 'x', -0.25)); m.set(B.hhead, m.get(B.neck)!);
   }
-  /* the sabre raised in the right hand */
-  const ur = turn([0.2, 2.15, 0.05], 'x', -2.6).multiply(turn([0.2, 2.15, 0.05], 'z', 0.3));
-  m.set(B.upperArmR, ur); m.set(B.foreArmR, ur.clone().multiply(turn([0.22, 1.88, 0.05], 'x', -0.3)));
-  m.set(B.musket, ur.clone().multiply(turn([0.22, 1.88, 0.05], 'x', -0.3)).multiply(move(0.22, 1.62, 0.05)).multiply(new THREE.Matrix4().makeRotationX(Math.PI)));
+  /* the sabre raised in the right hand — in the charge and when the horse rears; a rider at a walk or standing keeps it down */
+  if (gait === 'charge' || gait === 'rear') {
+    const ur = turn([0.2, 2.15, 0.05], 'x', -2.6).multiply(turn([0.2, 2.15, 0.05], 'z', 0.3));
+    m.set(B.upperArmR, ur); m.set(B.foreArmR, ur.clone().multiply(turn([0.22, 1.88, 0.05], 'x', -0.3)));
+    m.set(B.musket, ur.clone().multiply(turn([0.22, 1.88, 0.05], 'x', -0.3)).multiply(move(0.22, 1.62, 0.05)).multiply(new THREE.Matrix4().makeRotationX(Math.PI)));
+  } else m.set(B.musket, new THREE.Matrix4().makeScale(0, 0, 0).setPosition(0.22, 1.5, 0.05));   /* sheathed: not drawn */
   const all = gait === 'rear' ? turn([0, 0, H.z], 'x', -0.5 - seed * 0.1)
     : gait === 'fall' ? move(0, 0.42, 0).multiply(new THREE.Matrix4().makeRotationZ((seed < 0.5 ? 1 : -1) * 1.35)) : undefined;
   bake(b, start, m, all);
@@ -262,7 +264,9 @@ export class SceneStage {
         const h1 = hash(gi + 1, k + 1), h2 = hash(k + 3, gi + 7), h3 = hash(gi * 3 + k, 11);
         /* a place in the group's ellipse, the same every time */
         const r = n > 1 ? Math.sqrt(h1) : 0, t = h2 * Math.PI * 2;
-        let p = place(gr.at[0] + Math.cos(t) * r * rx, gr.at[1] + Math.sin(t) * r * rz);
+        /* the ellipse's first axis along `angle` (a bearing; east when none), so a line of men can stand across the view */
+        const ex = Math.cos(t) * r * rx, ez = Math.sin(t) * r * rz, ang = ((gr.angle ?? 90) - 90) * D2R;
+        let p = place(gr.at[0] + ex * Math.cos(ang) + ez * Math.sin(ang), gr.at[1] - ex * Math.sin(ang) + ez * Math.cos(ang));
         if (w.solid) for (let i = 0; i < 6 && w.solid(p.x, p.z); i++) p = { x: p.x + (this.eye.x - p.x) * 0.25, z: p.z + (this.eye.z - p.z) * 0.25 };
         const yaw = ((gr.facing ?? 0) + axisBearing + (h3 - 0.5) * 14) * D2R;
         if (gr.kind === 'smoke') {
@@ -302,7 +306,7 @@ export class SceneStage {
         sx += p.x; sz += p.z; count++;
       }
     });
-    this.focus = count ? { x: sx / count, z: sz / count } : { x: ax, z: az };
+    this.focus = rec.orbit?.at ? place(rec.orbit.at[0], rec.orbit.at[1]) : count ? { x: sx / count, z: sz / count } : { x: ax, z: az };
     const geo = (s: Sink): THREE.BufferGeometry => {
       const q = new THREE.BufferGeometry();
       q.setAttribute('position', new THREE.Float32BufferAttribute(s.pos, 3)); q.setAttribute('normal', new THREE.Float32BufferAttribute(s.nrm, 3));

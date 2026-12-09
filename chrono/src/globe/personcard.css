@@ -12,7 +12,11 @@
 .cg-pc-kick{margin:.1rem 0 .3rem;font:500 .6rem/1.2 var(--mono,'JetBrains Mono',monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--gold,#d4af37)}
 .cg-pc-line{margin:0 0 .5rem}
 .cg-pc-wait{margin:0;padding:.9rem .9rem;font:500 max(.64rem,9.5px)/1.4 var(--mono,'JetBrains Mono',monospace);letter-spacing:.18em;text-transform:uppercase;color:#d4af37}
-.cg-pc-src{display:block;opacity:.6;font:400 .66rem/1.35 var(--sans,'Manrope',sans-serif)}
+.cg-pc-src{display:block;margin:.08rem 0 0}
+.cg-pc-src summary{cursor:pointer;list-style:none;font:500 .54rem/1.5 var(--mono,'JetBrains Mono',monospace);letter-spacing:.1em;text-transform:uppercase;opacity:.5}
+.cg-pc-src summary::-webkit-details-marker{display:none}
+.cg-pc-src summary::before{content:'▸ '}.cg-pc-src[open] summary::before{content:'▾ '}
+.cg-pc-src small{display:block;opacity:.62;font:400 .66rem/1.35 var(--sans,'Manrope',sans-serif)}
 .cg-pc-today,.cg-pc-look{margin-bottom:.5rem;padding-bottom:.1rem;border-bottom:1px solid rgba(255,255,255,.1)}
 .cg-pc-look{border-bottom:0;border-top:1px solid rgba(255,255,255,.1);padding-top:.5rem}
 .cg-person-card .cg-ev{font:500 .56rem/1 var(--mono,'JetBrains Mono',monospace);font-style:normal;letter-spacing:.06em;text-transform:uppercase;margin-left:.35rem}
@@ -42,9 +46,9 @@
 .cg-pc-moments{list-style:none;margin:0;padding:0;border-left:1px solid rgba(255,255,255,.14)}
 .cg-pc-moments li{margin:0}
 .cg-pc-moment{display:grid;grid-template-columns:2.6rem 1fr;column-gap:.45rem;width:100%;appearance:none;margin:0;padding:.22rem .3rem .22rem .5rem;text-align:left;background:none;border:0;color:inherit;cursor:pointer}
-.cg-pc-moment span{grid-row:1/3;font:500 .62rem/1.5 var(--mono,'JetBrains Mono',monospace);opacity:.66}
-.cg-pc-moment b{font:500 .8rem/1.25 var(--sans,'Manrope',sans-serif)}
-.cg-pc-moment small{font:400 .66rem/1.3 var(--sans,'Manrope',sans-serif);opacity:.62}
+.cg-person-card .cg-pc-moment span{grid-row:1/3;font:500 .62rem/1.5 var(--mono,'JetBrains Mono',monospace);opacity:.66}
+.cg-person-card .cg-pc-moment b{display:block;font:500 .8rem/1.25 var(--sans,'Manrope',sans-serif)}
+.cg-person-card .cg-pc-moment small{display:block;font:400 .64rem/1.3 var(--sans,'Manrope',sans-serif);opacity:.6}
 .cg-pc-moment:hover b,.cg-pc-moment:focus-visible b{color:var(--gold,#d4af37)}
 .cg-pc-moment:focus-visible{outline:1px solid var(--gold,#d4af37);outline-offset:-1px}
 .cg-pc-now .cg-pc-moment{box-shadow:inset 2px 0 0 var(--gold,#d4af37)}

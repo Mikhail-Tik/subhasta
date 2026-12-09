@@ -102,7 +102,12 @@ export class PersonCard {
       return;
     }
     const ix = this.ix, iso = jdnToIso(key), dual = ix.dual;
-    const src = (pv: Provenance): HTMLElement => { const s = ix.provenance(pv); return el('small', 'cg-pc-src', `${s.author_or_institution ? `${s.author_or_institution}. ` : ''}${s.title.split(' — ')[0]}. ${s.citation_detail} · ${s.certainty}`); };
+    /* the source of a line in the layer of knowledge, one touch away (the owner's decision of 8 December 2026) */
+    const src = (pv: Provenance): HTMLElement => {
+      const s = ix.provenance(pv), d = el('details', 'cg-pc-src');
+      d.append(el('summary', '', 'Источник'), el('small', '', `${s.author_or_institution ? `${s.author_or_institution}. ` : ''}${s.title.split(' — ')[0]}. ${s.citation_detail} · ${s.certainty}`));
+      return d;
+    };
     const line = (head: string, text: string, pv?: Provenance, ev?: Evidence): HTMLElement => {
       const row = el('p', 'cg-pc-line');
       row.append(el('b', '', `${head} `), text);
