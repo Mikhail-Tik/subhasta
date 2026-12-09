@@ -7,6 +7,7 @@ Reads the v51 registers (data/research/v51/):
                        tally after the fact; a seat of fire is not placed where the source does not place it;
   ../v52/moscow_1812.json — more of them, day by day (Labaume 1814, Bogdanovich 1859), with their editions;
   archive_loc.json   — archive sheets: the item's card, its author, call number, the original's date, the terms of the digital copy;
+  ../v60/scenes_1812.json — the sheets of the scenes after paintings (tools/gen_scenes_1812.py lays the scenes beside the page);
   ../v56/archive_cities.json — more sheets at the places of Moscow and Smolensk («тогда»), each named in its ground's lesson when
                        the ground has one (where it was taken from goes to the plan files: tools/plan_moscow.py, tools/plan_smolensk.py).
 Writes chrono/src/data/eras/1812/lessons.generated.json and lessons.sources.generated.json. Only V and S records go in.
@@ -37,6 +38,21 @@ for it in load('archive_loc.json')['items'] + cities:
     if it.get('featureId'): rec['featureId'] = it['featureId']
     if it.get('place'): rec['place'] = it['place']
     archive.append(rec)
+
+# v60 (8 Dec 2026): the paintings and prints of the scenes after paintings (data/research/v60/scenes_1812.json) — sheets like the
+# others: the item's card, its call number, the original's date, the terms of the copy; the scene itself is a layer beside the page
+V60 = os.path.join(ROOT, 'data', 'research', 'v60', 'scenes_1812.json')
+for it in (json.load(open(V60, encoding='utf-8'))['sheets'] if os.path.exists(V60) else []):
+    if it.get('flag') not in ('V', 'S'): continue
+    sid = 'src-' + it['id']
+    sources.append({'id': sid, 'sourceType': 'museum_catalog', 'authorOrInstitution': it['institution'],
+                    'title': '%s. %s, %s (%s)' % (it['creator'], it['titleOriginal'], it['date'], it['callNumber']),
+                    'year': int(next(w for w in it['date'].replace('–', ' ').replace(',', ' ').replace(';', ' ').split() if w[:4].isdigit())[:4]),
+                    'url': it['itemUrl'], 'host': 'facsimile' if 'archive.org' in it['itemUrl'] else 'library'})
+    archive.append({'id': it['id'], 'title': it['title'], 'titleOriginal': it['titleOriginal'], 'creator': it['creator'], 'date': it['date'],
+                    'shot': it['shot'], 'institution': it['institution'], 'callNumber': it['callNumber'], 'itemUrl': it['itemUrl'],
+                    'rights': it['rights'], 'rightsUrl': it['rightsUrl'], 'file': 'archive/' + it['file'],
+                    'provenance': {'sourceId': sid, 'citationDetail': 'карточка предмета: %s' % it['callNumber'], 'certainty': it['flag']}})
 
 fires = []
 # v52 (6 Dec 2026): the Moscow fire by the day — more observations from the same kind of register, with their editions

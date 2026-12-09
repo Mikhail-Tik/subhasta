@@ -823,6 +823,82 @@
     "certainty": "V"
    },
    "featureId": "smolensk-wall"
+  },
+  {
+   "id": "faber-1812-09-07-semenovskoye",
+   "title": "На поле Бородинского сражения перед Семёновским, 7 сентября 1812 г.",
+   "titleOriginal": "Sur le champ de bataille de la Moskowa devant Séménowskoï, le 7 septembre 1812 (Blätter…, лист LIV)",
+   "creator": "Христиан Вильгельм фон Фабер дю Фор (1780–1857)",
+   "date": "рисунок с натуры, 1812; литография 1831–1843; это воспроизведение — 1895",
+   "shot": "Лист очевидца: Фабер дю Фор рисовал в походе, в корпусе Нея. Монохромное воспроизведение 1895 г., цвета подлинника не видны.",
+   "institution": "Internet Archive: скан Google Books (библиотека-владелец в карточке не названа)",
+   "callNumber": "archive.org: bub_gb_3-YAAAAAMAAJ, лист между с. 156 и 157",
+   "itemUrl": "https://archive.org/details/bub_gb_3-YAAAAAMAAJ",
+   "rights": "Public Domain Mark 1.0",
+   "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "file": "archive/faber-1812-09-07-semenovskoye.jpg",
+   "provenance": {
+    "sourceId": "src-faber-1812-09-07-semenovskoye",
+    "citationDetail": "карточка предмета: archive.org: bub_gb_3-YAAAAAMAAJ, лист между с. 156 и 157",
+    "certainty": "V"
+   }
+  },
+  {
+   "id": "faber-1812-09-24-moscou",
+   "title": "Москва, 24 сентября 1812 г.",
+   "titleOriginal": "Moscou, le 24 septembre 1812 (Blätter…, лист LXIV)",
+   "creator": "Христиан Вильгельм фон Фабер дю Фор (1780–1857)",
+   "date": "рисунок с натуры, 1812; литография 1831–1843; это воспроизведение — 1895",
+   "shot": "Лист очевидца: улица выгоревшей Москвы через четыре дня после того, как пожар утих. Монохромное воспроизведение 1895 г.",
+   "institution": "Internet Archive: скан Google Books (библиотека-владелец в карточке не названа)",
+   "callNumber": "archive.org: bub_gb_3-YAAAAAMAAJ, лист между с. 190 и 191",
+   "itemUrl": "https://archive.org/details/bub_gb_3-YAAAAAMAAJ",
+   "rights": "Public Domain Mark 1.0",
+   "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "file": "archive/faber-1812-09-24-moscou.jpg",
+   "provenance": {
+    "sourceId": "src-faber-1812-09-24-moscou",
+    "citationDetail": "карточка предмета: archive.org: bub_gb_3-YAAAAAMAAJ, лист между с. 190 и 191",
+    "certainty": "V"
+   }
+  },
+  {
+   "id": "prieur-berthault-bastille",
+   "title": "Взятие Бастилии, 14 июля 1789 г.",
+   "titleOriginal": "Prise de la Bastille, le 14 juillet 1789 (Tableaux historiques, № 16)",
+   "creator": "Жан-Луи Приёр (Jean-Louis Prieur, 1759–1795), рисунок; Пьер-Габриэль Берто (Pierre-Gabriel Berthault, 1748–1819), офорт",
+   "date": "рисунок около 1789–1792; офорт; издание 1804",
+   "shot": "Офорт по рисунку Приёра из «Исторических картин Французской революции». Приёр жил в Париже в 1789 г.; был ли он у Бастилии 14 июля, издание не говорит.",
+   "institution": "Getty Research Institute (скан на Internet Archive)",
+   "callNumber": "GRI 9927083330001551, т. 1, № 16; archive.org: gri_33125012239030, лист n161",
+   "itemUrl": "https://archive.org/details/gri_33125012239030",
+   "rights": "Not in copyright (карточка Internet Archive: NOT_IN_COPYRIGHT)",
+   "rightsUrl": "https://archive.org/details/gri_33125012239030",
+   "file": "archive/prieur-berthault-1789-07-14-bastille.jpg",
+   "provenance": {
+    "sourceId": "src-prieur-berthault-bastille",
+    "citationDetail": "карточка предмета: GRI 9927083330001551, т. 1, № 16; archive.org: gri_33125012239030, лист n161",
+    "certainty": "V"
+   }
+  },
+  {
+   "id": "loc-pga-05874-tilsit",
+   "title": "Наполеон принимает королеву Пруссии в Тильзите, 6 июля 1807 г.",
+   "titleOriginal": "Napoléon reçoit la reine de Prusse à Tilsitt 6 Juillet 1807",
+   "creator": "Адриен-Шарль Дануа (Adrien Charles Danois, род. 1797), гравюра; рисунок Сандоза — по картине Исторической галереи Версаля",
+   "date": "1838–1841",
+   "shot": "Гравюра 1838–1841 гг. по картине из Версаля: через тридцать лет после события, не свидетельство очевидца.",
+   "institution": "Library of Congress, Prints and Photographs Division (Popular Graphic Arts)",
+   "callNumber": "PGA - Danois--Napoleon reçoit ... (B size); LC-DIG-pga-05874",
+   "itemUrl": "https://www.loc.gov/pictures/item/2017648284/",
+   "rights": "No known restrictions on publication.",
+   "rightsUrl": "https://www.loc.gov/rr/print/res/rights.html",
+   "file": "archive/loc-pga-05874-tilsit.jpg",
+   "provenance": {
+    "sourceId": "src-loc-pga-05874-tilsit",
+    "citationDetail": "карточка предмета: PGA - Danois--Napoleon reçoit ... (B size); LC-DIG-pga-05874",
+    "certainty": "V"
+   }
   }
  ]
 }
