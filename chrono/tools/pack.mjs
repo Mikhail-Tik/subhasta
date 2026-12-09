@@ -66,36 +66,14 @@ besides(join(root, '..', 'docs', 'chrono'));
 /* the artifact: its page and the relief beside it */
 const out = join(root, 'dist-artifact');
 rmSync(out, { recursive: true, force: true });
-mkdirSync(join(out, 'tex', 'hd'), { recursive: true });
 mkdirSync(join(out, 'tex', 'field'), { recursive: true });
 besides(out);
 writeFileSync(join(out, 'index.html'), `<title>${title}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n${notices}\n${style}\n${body('tex/', 'audio/')}\n`);
-/* the close tiles of the relief the cartridges' cameras ever look at (22.5° tiles, as globe/earth.ts cuts the theatre) */
+/* the relief of the globe as its pyramid (tools/globe_tiles.py: level 0 for the first frame, level 1's 45° tiles of the whole earth,
+   level 2's tiles of the cartridges' theatre), read by globe/earth.ts as the camera wants them */
 const eras = join(root, 'src', 'data', 'eras');
-const want = new Set();
-for (const era of readdirSync(eras, { withFileTypes: true }).filter((d) => d.isDirectory())) {
-  const targets = [];
-  for (const f of readdirSync(join(eras, era.name, 'chapters')).filter((n) => n.endsWith('.json'))) {
-    const c = JSON.parse(readFileSync(join(eras, era.name, 'chapters', f), 'utf8'));
-    targets.push(c.camera.target, ...c.narrativeBeats.filter((b) => b.camera).map((b) => b.camera.target));
-  }
-  if (!targets.length) continue;
-  const lng = targets.map((p) => p.lng), lat = targets.map((p) => p.lat);
-  const west = Math.min(...lng) - 6, east = Math.max(...lng) + 6, south = Math.min(...lat) - 6, north = Math.max(...lat) + 6;
-  const col = (v) => Math.min(15, Math.max(0, Math.floor((v + 180) / 22.5))), row = (v) => Math.min(7, Math.max(0, Math.floor((90 - v) / 22.5)));
-  /* the same choice as closeTiles() in globe/earth.ts: of the tiles the theatre touches, the two columns and rows covering most of it */
-  const pick = (from, to, a, b, span) => {
-    if (to - from <= 1) return [from, to];
-    const cover = (k) => { const [x0, x1] = span(k); return Math.max(0, Math.min(x1, b) - Math.max(x0, a)); };
-    let best = from;
-    for (let i = from + 1; i < to; i++) if (cover(i) + cover(i + 1) > cover(best) + cover(best + 1) + 1e-9) best = i;
-    return [best, best + 1];
-  };
-  const [c0, c1] = pick(col(west), col(east), west, east, (k) => [k * 22.5 - 180, (k + 1) * 22.5 - 180]);
-  const [r0, r1] = pick(row(north), row(south), south, north, (k) => [90 - (k + 1) * 22.5, 90 - k * 22.5]);
-  for (let c = c0; c <= c1; c++) for (let r = r0; r <= r1; r++) want.add(`${c}_${r}`);
-}
-const tiles = [...want].sort();
+const globe = readdirSync(join(relief, 'globe'), { recursive: true }).map(String).filter((f) => f.endsWith('.jpg')).sort().map((f) => `globe/${f}`);
+for (const sub of ['1', '2']) mkdirSync(join(out, 'tex', 'globe', sub), { recursive: true });
 mkdirSync(join(relief, 'field'), { recursive: true });
 /* «Находки» (tools/gen_finds_1812.py): read by the page when the film is up (src/data/eras/page.ts, FINDS) */
 writeFileSync(join(relief, 'field', '1812-finds.json'), JSON.stringify(JSON.parse(readFileSync(join(eras, '1812', 'finds.generated.json'), 'utf8'))));
@@ -104,7 +82,7 @@ const field = existsSync(join(relief, 'field')) ? readdirSync(join(relief, 'fiel
 /* archive sheets beside the reconstructions (tools/gen_lessons_*.py): each with its item card and terms in the cartridge */
 const archive = existsSync(join(relief, 'archive')) ? readdirSync(join(relief, 'archive')).sort().map((f) => `archive/${f}`) : [];
 if (archive.length) mkdirSync(join(out, 'tex', 'archive'), { recursive: true });
-const files = ['relief-4k.jpg', 'ink-4k.jpg', ...tiles.map((t) => `hd/${t}.jpg`), ...field, ...archive];
+const files = [...globe, ...field, ...archive];
 for (const f of files) copyFileSync(join(relief, f), join(out, 'tex', f));
 /* the narrator's recordings (tools/narrate.py), fetched one phase at a time when the voice is on */
 const audioDir = join(root, '..', 'docs', 'audio');
@@ -117,4 +95,4 @@ const count = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true }
 const styles = assets.filter((f) => f.endsWith('.css')).map((f) => `${f === css ? '*' : ''}${f.replace(/-[\w-]{8}\.css$/, '')} ${kb(size(join(dist, 'assets'), f))}`);
 console.log(`packed: page ${kb(Buffer.byteLength(site) / 1024)}; script parts (* the first screen's): ${parts.join(', ')}; styles ${styles.join(', ')}; `
   + `fonts ${fonts.length} files, ${kb(fonts.reduce((n, f) => n + size(join(dist, 'assets'), f), 0))}; data: ${dataFiles.map((f) => `${f.replace(/\.\w{10}\.json$/, '')} ${kb(size(dist, f))}`).join(', ')}; `
-  + `artifact: ${count(out)} files; relief beside it: ${files.join(', ')}`);
+  + `artifact: ${count(out)} files; relief beside it: ${files.length} files (globe ${globe.length})`);

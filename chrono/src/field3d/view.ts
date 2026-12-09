@@ -1145,6 +1145,9 @@ export class FieldView {
       if (!s) continue;
       const work = f.kind === 'fleche' || f.kind === 'battery' || f.kind === 'redoubt';
       const behind = hidden(q.x, y, q.z), on = pickedId === f.id;
+      /* in a town at the height of the eye the houses stand between the eye and a far place (the relief's own test does not see
+         them): a place more than 700 m off is not signed over the street unless it is picked */
+      if (!on && this.plan?.city && above < 60 && Math.hypot(q.x - cam.position.x, q.z - cam.position.z) > 700) continue;
       const cls = `cg-g-place${work ? ' cg-g-work' : ''}${behind ? ' cg-g-behind' : ''}${on ? ' cg-g-on' : ''}`;
       out.push(`<g class="${cls}" data-k="place:${esc(f.id)}">${work ? `<rect x="${(s[0] - 4).toFixed(1)}" y="${(s[1] - 4).toFixed(1)}" width="8" height="8"/>` : `<circle cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="3.2"/>`}`);
       const name = short(f.name), tw = name.length * (work ? 6.6 : 7.4) + 6;

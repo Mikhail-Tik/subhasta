@@ -16,7 +16,7 @@ import { headAt } from '../core/era';
 import type { Frame, Pose } from '../core/frame';
 import { D2R, EARTH_KM, R2D, angleBetween, clamp, lerp, lerpAngle, llToVec, slerp, smoother, smoothstep, vecToLl } from '../core/math';
 import type { BattleUnit, TacticalBattle } from '../types/chronoglobe';
-import { Field } from './field';
+import type { Field } from './field';
 import { Figures, type FigurePick } from './figures';
 import { sunDirection } from '../core/sun';
 import { Air } from './air';
@@ -84,7 +84,10 @@ export class Stage {
   /* the viewer's choice of how near and whom to follow, the battlefield, and the camera's own pose while it is not the film's */
   private level: Level = 'globe';
   private followed: FollowTarget | null = null;
-  private readonly field: Field;
+  /* the plan of a battlefield: a part of its own, read on the way down to a field (readyField); its place among the titles is kept */
+  private field: Field | null = null;
+  private fieldAsk: Promise<void> | null = null;
+  private readonly fieldSlot: Comment;
   private readonly figures: Figures;
   private route: THREE.Line<THREE.BufferGeometry, THREE.LineDashedMaterial> | null = null;
   private cam: Pose | null = null;
@@ -110,6 +113,7 @@ export class Stage {
   /** The camera's distance in kilometres in the last frame, for the altimeter. */
   distanceKm = 0;
   ready = false;
+  private frameInfo = { calls: 0, triangles: 0 };
 
   constructor(private readonly canvas: HTMLCanvasElement, private readonly ix: EraIndex, private readonly opts: StageOptions) {
     this.light = matchMedia('(pointer: coarse)').matches || ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 4;
@@ -124,7 +128,7 @@ export class Stage {
     this.pins = new Pins(opts.labels, opts.pick);
     this.places = new Map(ix.places.map((p) => [p.name, p.id]));
     this.glow = new Glow();
-    this.field = new Field(opts.labels, ix, opts.pickBattleUnit);
+    this.fieldSlot = opts.labels.appendChild(document.createComment('the plan of a battlefield'));
     this.figures = new Figures(opts.labels, ix, opts.pickFigure);
     this.spots = new Spots(opts.labels, spotsOf(ix), (s) => opts.spot?.(s));
     this.scene.add(this.earth.mesh, this.air.group, this.rivers.group, this.glow.sprite, this.ribbons.group);
@@ -134,7 +138,13 @@ export class Stage {
 
   get currentLevel(): Level { return this.level; }
   get following(): FollowTarget | null { return this.followed; }
-  get battle(): TacticalBattle | null { return this.field.battle; }
+  get battle(): TacticalBattle | null { return this.field?.battle ?? null; }
+  /** The plan's code is in (enterField waits for readyField before it goes down). */
+  get fieldIn(): boolean { return this.field !== null; }
+  readyField(): Promise<void> {
+    return (this.fieldAsk ??= import('./field').then(({ Field }) => { this.field ??= new Field(this.fieldSlot, this.ix, this.opts.pickBattleUnit); },
+      (e: unknown) => { this.fieldAsk = null; throw e; }));
+  }
   /** How near the ground: the camera flies there along an arc and stays until another level is chosen. */
   setLevel(level: Level): void { this.leaveFree(); this.level = level; if (level === 'globe') this.followed = null; this.hand.idle = 9; }
   /** The camera follows a leader or a column through the film's days (from near the ground, unless a level is chosen). */
@@ -142,7 +152,8 @@ export class Stage {
   /** Down onto a battlefield, at an hour (minutes since midnight of its first day); null goes back up. */
   setBattle(battle: TacticalBattle | null, minutes?: number): void {
     if (battle) this.leaveFree();
-    this.field.set(battle);
+    if (battle && !this.field) throw new Error('the plan is not in yet: readyField() first');
+    this.field?.set(battle);
     if (battle) this.battleMinutes = minutes ?? 0;
     this.hand.idle = 9;
   }
@@ -181,7 +192,7 @@ export class Stage {
   }
   /** The pose the viewer's choice asks for, or null: then the film has the camera. */
   private director(frame: Frame): Pose | null {
-    const film = frame.pose, b = this.field.battle;
+    const film = frame.pose, b = this.battle;
     /* the battlefield is seen almost from above, like the plan on a table, a little tilted so that the ground keeps its depth */
     if (b) return { lat: b.centre.lat - b.extentKm * 0.0006, lng: b.centre.lng, distance: b.extentKm * 2.15, pitch: 22, bearing: 0, fov: 35 };
     if (this.level === 'globe' && !this.followed) return null;
@@ -215,6 +226,10 @@ export class Stage {
   }
   /** True while the director's camera is still on its way. */
   get steering(): boolean { return this.cam !== null && !this.settled; }
+  /** True while a tile of the relief came in or is fading: the page keeps drawing until the picture rests. */
+  get refining(): boolean { return this.earth.refining; }
+  /** True while a tile the frame wants is still on its way (the tools wait for it before a picture is compared). */
+  get tilesPending(): boolean { return this.earth.pending; }
 
   async load(onStep: (done: number) => void): Promise<void> {
     await this.earth.build(this.renderer, this.opts.textures, this.theatre, this.light, onStep);
@@ -238,7 +253,7 @@ export class Stage {
   /** A wheel turned (or a trackpad pinched) over the picture: over a battle's plan a nudge of its scale; anywhere else the free
    *  camera, which comes nearer the point under the pointer. */
   zoomBy(deltaY: number, x?: number, y?: number): void {
-    if (this.field.battle) { this.hand.zoom = clamp(this.hand.zoom * Math.exp(deltaY * 0.0022), 0.45, 2.2); this.hand.idle = 0; return; }
+    if (this.battle) { this.hand.zoom = clamp(this.hand.zoom * Math.exp(deltaY * 0.0022), 0.45, 2.2); this.hand.idle = 0; return; }
     this.zoomAt(x ?? this.width / 2, y ?? this.height / 2, Math.exp(deltaY * 0.0022), false);
   }
 
@@ -246,7 +261,7 @@ export class Stage {
   get freeFlight(): boolean { return this.free !== null; }
   /** The camera becomes the viewer's, from exactly where it is (the nudge of the hand and a glance included). */
   enterFree(): void {
-    if (this.free || this.field.battle) return;
+    if (this.free || this.battle) return;
     const p: Pose = this.lastRaw ? { ...this.lastRaw } : { lat: 54.5, lng: 33, distance: 6000, pitch: 20, bearing: 0, fov: 35 };
     this.free = { want: { ...p }, now: { ...p }, tau: 0.12, rise: false };
     Object.assign(this.hand, { bearing: 0, pitch: 0, zoom: 1, idle: 0 });
@@ -353,10 +368,12 @@ export class Stage {
   draw(frame: Frame, dt: number, keep: Box[]): void {
     this.owed = false;
     this.easeHand(dt);
-    const pose = this.place(this.free && !this.field.battle ? this.stepFree(dt) : this.steer(frame, dt));
+    const pose = this.place(this.free && !this.battle ? this.stepFree(dt) : this.steer(frame, dt));
     this.distanceKm = pose.distance;
+    /* the relief's tiles this camera wants: read, faded in, the others faded out (globe/earth.ts) */
+    this.earth.update(this.camera, pose.distance);
     /* a battlefield's plate comes up as the camera comes down to it; the rest of the map steps back */
-    const b = this.field.battle;
+    const b = this.battle;
     this.fieldOpacity = b ? smoothstep(b.extentKm * 9, b.extentKm * 4.2, pose.distance) : 0;
     const onField = this.fieldOpacity > 0.5;
     this.rivers.group.visible = !onField; this.ribbons.group.visible = !onField;
@@ -378,7 +395,7 @@ export class Stage {
     if (this.route) { const sc = clamp(pose.distance / 1500, 0.06, 1.4); this.route.material.dashSize = 0.0035 * sc; this.route.material.gapSize = 0.0022 * sc; }
     this.glow.update(frame, pose.distance);
     this.renderer.render(this.scene, this.camera);
-    this.field.draw(this.camera, this.width, this.height, this.battleMinutes, this.fieldOpacity);
+    this.field?.draw(this.camera, this.width, this.height, this.battleMinutes, this.fieldOpacity);
     /* the name of the scene's own place is the one in gold; if the scene's place has no label, the chapter's */
     const named = this.places.get(frame.where.name) ?? '';
     const place = named || (frame.key.chapter.places?.find((p) => p.emphasis)?.id ?? '');
@@ -389,13 +406,14 @@ export class Stage {
     const flags = this.pins.update(this.camera, this.width, this.height, onField || this.lesson ? 0 : frame.titles, keep.concat(spots));
     const marks = this.figures.update(frame, this.camera, this.width, this.height, pose.distance, keep.concat(flags, spots), onField, this.lesson ? 2 : Infinity);
     this.labels.update(this.camera, this.width, this.height, pose.distance, frame.chapterIndex, place, all.concat(flags, marks, spots), this.lesson ? Math.max(1, 5 - marks.length) : Infinity);
+    this.frameInfo = { calls: this.renderer.info.render.calls, triangles: this.renderer.info.render.triangles };
     this.pace(dt);
   }
 
   /** The pose of the frame, with the viewer's hand on it: the nudge and a glance on the film's camera; the free camera as it is. */
   private place(p: Pose): Pose {
     let raw: Pose;
-    if (this.free && !this.field.battle) raw = p;
+    if (this.free && !this.battle) raw = p;
     else {
       const h = this.hand;
       /* a glance: the target goes to the other place along the great circle, and the camera steps back by the length of the hop */
@@ -406,7 +424,7 @@ export class Stage {
         lat = at.lat; lng = at.lng;
         back = 1 + 0.75 * w * clamp(angleBetween(from, to) * EARTH_KM / Math.max(300, p.distance * 1.6));
       }
-      const near = this.cam !== null || this.field.battle !== null;
+      const near = this.cam !== null || this.battle !== null;
       raw = { lat, lng, fov: p.fov, distance: p.distance * h.zoom * back, pitch: clamp(p.pitch + h.pitch, 4, near ? 80 : 76), bearing: p.bearing + h.bearing };
     }
     this.lastRaw = raw;
@@ -419,7 +437,7 @@ export class Stage {
     const aspect = this.width / this.height;
     const tall = clamp((1.3 - aspect) / (1.3 - 0.45));
     /* a battlefield's plan is square: on a tall screen it needs no stepping back */
-    const pose: Pose = { ...raw, fov: raw.fov + 15 * tall, distance: raw.distance * (1 + 0.85 * tall * (this.field.battle ? 0.12 : 1)) };
+    const pose: Pose = { ...raw, fov: raw.fov + 15 * tall, distance: raw.distance * (1 + 0.85 * tall * (this.battle ? 0.12 : 1)) };
     const la = pose.lat * D2R, lo = pose.lng * D2R, c = Math.cos(la);
     this.target.set(c * Math.cos(lo), Math.sin(la), -c * Math.sin(lo));
     this.up.copy(this.target);
@@ -435,7 +453,7 @@ export class Stage {
     cam.near = clamp(d * 0.2, 0.00004, 0.004);
     /* on a tall screen the titles sit above and the timeline below: the place of the scene goes a little above the middle;
        an open panel moves the scene aside by half its own size */
-    const fi = this.field.battle ? this.fieldInset : { left: 0, bottom: 0 };
+    const fi = this.battle ? this.fieldInset : { left: 0, bottom: 0 };
     const dx = (this.inset.right - fi.left) / 2, dy = Math.max(this.height * 0.07 * tall, this.inset.bottom / 2, fi.bottom / 2);
     if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) cam.setViewOffset(this.width, this.height, dx, dy, this.width, this.height);
     else cam.clearViewOffset();
@@ -488,7 +506,7 @@ export class Stage {
         }
         /* a long drag is more than a nudge: the camera becomes the viewer's, and the same drag goes on turning the Earth */
         path += Math.hypot(now.x - was.x, now.y - was.y);
-        if (!this.field.battle && (path > Math.min(this.width, this.height) * 0.45 || Math.abs(this.hand.bearing) >= 69.5)) {
+        if (!this.battle && (path > Math.min(this.width, this.height) * 0.45 || Math.abs(this.hand.bearing) >= 69.5)) {
           this.enterFree();
           const f = this.freePose();
           this.grab = f && !this.spin ? this.hitAt(now.x, now.y, f) : null;
@@ -500,7 +518,7 @@ export class Stage {
         axis = 'turn';
         const [a, b] = pair();
         const d = Math.hypot(a.x - b.x, a.y - b.y), ang = Math.atan2(b.y - a.y, b.x - a.x), m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-        if (this.field.battle) {
+        if (this.battle) {
           /* over a battle's plan two fingers only bring it nearer */
           if (pinch) this.hand.zoom = clamp(this.hand.zoom * (pinch / d), 0.45, 2.2);
         } else if (pinch) {
@@ -523,7 +541,7 @@ export class Stage {
       this.hand.held = false; this.hand.idle = 0; this.grab = null;
       if (axis === 'film') this.opts.swipeEnd(e.timeStamp - stamp < 90 ? speed : 0);
       axis = 'none';
-      if (!tap || this.field.battle) return;
+      if (!tap || this.battle) return;
       /* a double tap (or a double click): the free camera flies to the point, nearer */
       if (e.timeStamp - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) {
         lastTap = { t: -1e9, x: 0, y: 0 };
@@ -562,20 +580,26 @@ export class Stage {
   }
 
   /* ---- sixty frames a second: if a device cannot hold them, it draws fewer pixels, not fewer frames ---- */
+  /** Holds the picture's resolution (a measurement compares two frames: the resolution that follows the device's pace must not
+   *  move between them); null lets it follow again. */
+  holdScale(scale: number | null): void {
+    this.held = scale;
+    if (scale !== null && scale !== this.renderScale) { this.renderScale = scale; this.resize(); this.owed = true; }
+  }
+  private held: number | null = null;
   private pace(dt: number): void {
-    if (dt <= 0 || dt > 0.25) return;
+    if (dt <= 0 || dt > 0.25 || this.held !== null) return;
     if (dt > 1 / 42) { this.slow++; this.fast = 0; } else if (dt < 1 / 57) { this.fast++; this.slow = Math.max(0, this.slow - 1); }
     if (this.slow > 24 && this.renderScale > 0.55) { this.renderScale = Math.max(0.55, this.renderScale - 0.12); this.slow = 0; this.resize(); this.owed = true; }
     else if (this.fast > 420 && this.renderScale < 1) { this.renderScale = Math.min(1, this.renderScale + 0.06); this.fast = 0; this.resize(); this.owed = true; }
   }
 
-  get stats(): { scale: number; calls: number; triangles: number } {
-    return { scale: this.renderScale, calls: this.renderer.info.render.calls, triangles: this.renderer.info.render.triangles };
-  }
+  /** The last frame's draw calls and triangles (a tile of the relief baked between two frames is not the frame's). */
+  get stats(): { scale: number; calls: number; triangles: number } { return { scale: this.renderScale, ...this.frameInfo }; }
 
   dispose(): void {
     this.earth.dispose(); this.air.dispose(); this.rivers.dispose(); this.ribbons.dispose(); this.labels.dispose(); this.pins.dispose(); this.glow.dispose();
-    this.field.dispose(); this.figures.dispose(); this.spots.dispose(); this.setRoute(null);
+    this.field?.dispose(); this.fieldSlot.remove(); this.figures.dispose(); this.spots.dispose(); this.setRoute(null);
     this.renderer.dispose();
   }
 }

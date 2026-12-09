@@ -11,11 +11,10 @@
    small card there. */
 import './ui/styles/fonts.css';
 import './ui/styles/film.css';
-import './ui/styles/room.css';
 import './ui/styles/depth.css';
 import { formatDual, isoToJdn } from './core/calendar';
 import { Clock } from './core/clock';
-import { sampleFrame } from './core/frame';
+import { type Frame, sampleFrame } from './core/frame';
 import type { EraIndex } from './core/era';
 import { openEra } from './core/load';
 import { type EraCore, SHELF_NAMES, type Shelf, type ShelfName } from './core/shelves';
@@ -28,20 +27,21 @@ import type { LatLng } from './core/math';
 import { readGrounds } from './field3d/manifest';
 import type { FieldView } from './field3d/view';
 import type { Spot } from './globe/spots';
-import { planTactics } from './globe/field';
+import { planTactics } from './globe/plantactics';
 import { Arcs, pointUnder } from './globe/arcs';
 import { Stage } from './globe/stage';
 import { PALETTE } from './globe/tokens';
 import { type RiverData, riversOf } from './globe/riverpack';
 import { Altimeter } from './ui/altimeter';
-import { Contents } from './ui/contents';
+import type { Contents } from './ui/contents';
 import { Dock, type PathStep } from './ui/dock';
 import { FilmEntry } from './ui/entry';
 import { FieldBar } from './ui/fieldbar';
 import { roman } from './ui/format';
 import type { LinksPanel } from './ui/links';
 import type { PausePanel } from './ui/pause';
-import { Room, routeOfHash, type Route } from './ui/room';
+import type { Room } from './ui/room';
+import { pinsOf, routeOfHash, type Route } from './ui/roomdoor';
 import { ScrollTrack } from './ui/scroll';
 import { Shell } from './ui/shell';
 import type { TacticsPanel } from './ui/tactics';
@@ -78,11 +78,11 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   try {
     stage = new Stage(shell.canvas, ix, {
       textures: window.__CHRONO_TEX ?? 'tex/', rivers, labels: shell.labels,
-      pick: (regionId) => room?.openAt(regionId),
+      pick: (regionId) => withRoom((r) => r.openAt(regionId)),
       swipe: (dy) => scroll?.drag(dy),
       swipeEnd: (velocity) => scroll?.dragEnd(velocity),
-      pickFigure: (p) => room?.go(p.kind === 'person' ? { kind: 'person', id: p.id } : p.kind === 'unit' ? { kind: 'unit', id: p.id } : { kind: 'event', id: p.id }),
-      pickBattleUnit: (u, b) => { ix.need('army').then(() => room?.go(u.unitId && ix.forces.has(u.unitId) ? { kind: 'unit', id: u.unitId } : { kind: 'battle', id: b.id }), () => {}); },
+      pickFigure: (p) => withRoom((r) => r.go(p.kind === 'person' ? { kind: 'person', id: p.id } : p.kind === 'unit' ? { kind: 'unit', id: p.id } : { kind: 'event', id: p.id })),
+      pickBattleUnit: (u, b) => { ix.need('army').then(() => withRoom((r) => r.go(u.unitId && ix.forces.has(u.unitId) ? { kind: 'unit', id: u.unitId } : { kind: 'battle', id: b.id })), () => {}); },
       spot: (s) => openSpot(s),
       tap: () => closeSpot(),
     });
@@ -154,7 +154,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     roomDay = day;
     const t = ix.tOfDay(day);
     clock.scrubTo(t);
-    room?.update(sampleFrame(ix, t));
+    roomFollows(sampleFrame(ix, t));
   };
   const openSameTime = (m: number): void => {
     roomDay = Number.NaN;
@@ -225,7 +225,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   };
   const fieldBar = new FieldBar(shell.element, ix.dual, key, {
     minutes: (m) => { stage.battleMinutes = m; ground?.setMinutes(m); tactics?.update(m); groundLink(); syncDay(m); findsMoment(); dirty = true; },
-    details: (id) => room?.go({ kind: 'battle', id }),
+    details: (id) => withRoom((r) => r.go({ kind: 'battle', id })),
     touched,
     phases: () => dock.open('hours'),
   });
@@ -254,10 +254,10 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       if ((onto?.ground || onto?.film) && stage.battle?.id === id) openGround(!!onto.film);
     };
     const want = ++fieldAsk;
-    if (tactics && ix.has(...FIELD_SHELVES)) { go(); return; }
+    if (tactics && stage.fieldIn && ix.has(...FIELD_SHELVES)) { go(); return; }
     shell.wait('Загружается план сражения…');
     fieldWaiting = true;
-    Promise.all([ix.need(...FIELD_SHELVES), readyTactics()]).then(() => { if (want === fieldAsk) { fieldWaiting = false; shell.wait(null); go(); } },
+    Promise.all([ix.need(...FIELD_SHELVES), readyTactics(), stage.readyField()]).then(() => { if (want === fieldAsk) { fieldWaiting = false; shell.wait(null); go(); } },
       (e: unknown) => { console.error(e); if (want === fieldAsk) { fieldWaiting = false; shell.wait('План не загрузился: проверьте соединение'); } });
   };
   const fieldNow = (id: string, time?: string): void => {
@@ -327,7 +327,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         }
       },
       arcs: (from, list) => { arcs.set(stage.battle ? null : from, list.map((a) => ({ lat: a.at.lat, lng: a.at.lng, color: a.to.kind === 'person' || a.to.kind === 'unit' ? sideColour(a.side) : a.to.kind === 'place' ? 'gold' : 'parchment' }))); dirty = true; },
-      read: (ref) => { const r = ref.kind === 'node' ? { kind: 'doc' as const, id: ref.id } : ref.kind === 'person' || ref.kind === 'unit' || ref.kind === 'battle' || ref.kind === 'event' ? { kind: ref.kind, id: ref.id } : null; if (r) room?.go(r); },
+      read: (ref) => { const r = ref.kind === 'node' ? { kind: 'doc' as const, id: ref.id } : ref.kind === 'person' || ref.kind === 'unit' || ref.kind === 'battle' || ref.kind === 'event' ? { kind: ref.kind, id: ref.id } : null; if (r) withRoom((room) => room.go(r)); },
       touched,
     }, {
       /* the thing of the moment: the leader the camera follows, the battle of this day, the scene's place, the chapter */
@@ -407,36 +407,82 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   }))));
 
   /* ───────── the tabs of the main window ───────── */
-  const contents = new Contents(ix, grounds.map((g) => ({ battleId: g.battleId, name: g.name })), {
+  /* «Что посмотреть» (ui/contents.ts) and the reading room (ui/room.ts) are parts of the page read when first opened: until then
+     a sheet shows one line, and the strip's count of the moment's documents and the regions' pins are kept here, as the room
+     keeps them */
+  const waitLine = (): HTMLParagraphElement => { const p = document.createElement('p'); p.className = 'cg-sheet-wait'; p.textContent = 'Загружается…'; return p; };
+  let contents: Contents | null = null, contentsAsk: Promise<Contents> | null = null;
+  const contentsWait = waitLine();
+  const renderContents = (c: Contents): void => {
+    c.render({ chapter: clock.frame.chapterIndex, battle: stage.battle?.id ?? null, ground: !!ground, following: stage.following?.kind === 'person' ? stage.following.id : null });
+    if (finds) c.element.append(finds.counter);
+  };
+  const readyContents = (): Promise<Contents> => (contentsAsk ??= import('./ui/contents').then(({ Contents }) => (contents = new Contents(ix, grounds.map((g) => ({ battleId: g.battleId, name: g.name })), {
     chapter: (i) => { dock.close(); if (stage.battle) leaveField(); stage.release(); clock.flyTo(ix.chapters[i]!.timelineStart); touched(); },
     plan: (id) => { enterField(id); touched(); },
     ground: (id, who, time) => { enterField(id, time, { ground: true, eyes: who ?? '' }); touched(); },
     lessons: () => dock.open('lessons'),
     follow: (id) => { if (stage.battle) leaveField(); if (narrow.matches) dock.close(); stage.follow({ kind: 'person', id }); altimeter.set(stage.currentLevel, stage.following); touched(); },
-    person: (id) => room?.go({ kind: 'person', id }),
+    person: (id) => withRoom((r) => r.go({ kind: 'person', id })),
     place: (lat, lng) => { if (stage.battle) leaveField(); if (narrow.matches) dock.close(); stage.flyFree(lat, lng, 220, 38); touched(); },
-  });
-  dock.add({ id: 'contents', label: 'Что посмотреть', short: 'Обзор', order: 10, more: () => !!stage.battle, panel: contents.element, hint: 'Главы фильма, поля по часам, земля 1:1, уроки — и как управлять камерой',
-    open: () => { contents.render({ chapter: clock.frame.chapterIndex, battle: stage.battle?.id ?? null, ground: !!ground, following: stage.following?.kind === 'person' ? stage.following.id : null }); if (finds) contents.element.append(finds.counter); } });
+  })), (e: unknown) => { contentsAsk = null; throw e; }));
+  dock.add({ id: 'contents', label: 'Что посмотреть', short: 'Обзор', order: 10, more: () => !!stage.battle, panel: () => contents?.element ?? contentsWait, hint: 'Главы фильма, поля по часам, земля 1:1, уроки — и как управлять камерой',
+    open: () => {
+      if (contents) { renderContents(contents); return; }
+      readyContents().then((c) => { renderContents(c); if (dock.current === 'contents') dock.renew('contents'); }, () => { contentsWait.textContent = 'Не загрузилось: проверьте соединение'; });
+    } });
   /* «Тактика» (ui/tactics.ts) and «Связи» (ui/links.ts): their panels are the dock's sheets */
   dock.add({ id: 'links', label: 'Связи', order: 47, more: () => true, panel: () => links?.element ?? linksWait, hint: 'С чем связано то, что на экране: люди, места, документы, сражения',
     open: () => { readyLinks().then((l) => { if (dock.current === 'links' && !l.current) l.toggle(); }, () => { linksWait.textContent = 'Связи не загрузились: проверьте соединение'; }); },
     close: () => links?.hide() });
   /* the reading room is one sheet with three doors: the lessons' shelf, the moment's documents, the library */
-  const roomSheet = (id: string, route: Route): (() => void) => () => room?.toggle(true, dock.button(id) ?? undefined, route);
-  dock.add({ id: 'lessons', label: 'Урок', order: 20, panel: () => room?.element, room: true, shown: () => !ground?.panels.lesson,
+  const roomWait = waitLine();
+  const roomSheet = (id: string, route: Route): (() => void) => () => withRoom((r) => { if (dock.current === id) dock.renew(id); r.toggle(true, dock.button(id) ?? undefined, route); });
+  dock.add({ id: 'lessons', label: 'Урок', order: 20, panel: () => room?.element ?? roomWait, room: true, shown: () => !ground?.panels.lesson,
     hint: 'Уроки за три минуты: вид с земли, другой взгляд в тот же час, оригинал, вывод учеников',
     open: roomSheet('lessons', { kind: 'index', what: 'lessons' }), close: () => room?.toggle(false) });
   dock.add({ id: 'hours', label: 'Часы боя', short: 'Часы', order: 30, panel: fieldBar.element, shown: () => fieldBar.active, hint: 'Фаза этого часа, все фазы по часам, ключ плана',
     open: () => requestAnimationFrame(() => fieldBar.reveal()) });
-  dock.add({ id: 'sync', label: 'В это же время', short: 'Сейчас', order: 50, more: () => !!stage.battle, panel: () => room?.element, room: true,
+  dock.add({ id: 'sync', label: 'В это же время', short: 'Сейчас', order: 50, more: () => !!stage.battle, panel: () => room?.element ?? roomWait, room: true,
     hint: 'Что ещё происходило в этот момент: документы, свидетели, отклики со всех мест (клавиша S)',
     open: roomSheet('sync', { kind: 'day' }), close: () => room?.toggle(false) });
-  dock.add({ id: 'library', label: 'Библиотека', order: 60, more: () => true, panel: () => room?.element, room: true,
+  dock.add({ id: 'library', label: 'Библиотека', order: 60, more: () => true, panel: () => room?.element ?? roomWait, room: true,
     hint: 'Читальный зал: учебник, статьи, архив, атлас эпохи',
     open: roomSheet('library', { kind: 'index', what: 'textbook' }), close: () => room?.toggle(false) });
 
-  room = new Room(shell.element, dock.button('sync')!, ix, {
+  /* before the room is read: the count on «В это же время» and the regions' pins, as the room keeps them */
+  const preCount = document.createElement('b');
+  dock.button('sync')?.append(preCount);
+  let preChapter = -1, roomAsk: Promise<Room> | null = null;
+  function roomFollows(frame: Frame): void {
+    if (room) { room.update(frame); return; }
+    if (frame.chapterIndex === preChapter) return;
+    preChapter = frame.chapterIndex;
+    const n = ix.gridOf(preChapter).length;
+    preCount.textContent = n ? String(n) : '';
+    dock.button('sync')?.classList.toggle('cg-dt-empty', n === 0);
+    stage.setPins(pinsOf(ix, preChapter), null); stage.measureLabels();
+  }
+  function readyRoom(): Promise<Room> {
+    return (roomAsk ??= import('./ui/room').then(({ Room }) => { preCount.remove(); return makeRoom(Room); }, (e: unknown) => { roomAsk = null; throw e; }));
+  }
+  /* after the first frame, when the browser rests, the scripts of the navigator and the room come in; they are built on first use */
+  const warm = (): void => {
+    const idle = window.requestIdleCallback ?? ((f: () => void): number => window.setTimeout(f, 1500));
+    idle(() => { import('./ui/contents').catch(() => {}); import('./ui/room').catch(() => {}); });
+  };
+  /** Something asks the room for a page: at once when it is in, when it comes otherwise. */
+  function withRoom(fn: (r: Room) => void): void {
+    if (room) fn(room);
+    else readyRoom().then(fn, (e: unknown) => { console.error(e); roomWait.textContent = 'Читальный зал не загрузился: проверьте соединение'; });
+  }
+  /* «S» opens the moment's documents before the room is read; once it is, the room keeps its own keys */
+  addEventListener('keydown', (e) => {
+    if (room || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.target instanceof HTMLInputElement) return;
+    if (e.key === 's' || e.key === 'S' || e.key === 'ы' || e.key === 'Ы') { dock.open('sync'); e.preventDefault(); }
+  });
+  const makeRoom = (RoomClass: typeof Room): Room => {
+  const r = new RoomClass(shell.element, dock.button('sync')!, ix, {
     glance: (lat, lng) => stage.glance(lat, lng),
     inset: () => remeasure(),
     pins: (specs, active) => { stage.setPins(specs, active); stage.measureLabels(); },
@@ -453,7 +499,11 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     textures: window.__CHRONO_TEX ?? 'tex/',
   });
   /* the room opened by itself (a pin, a link, its key) or turned to another page: the strip marks the door it stands behind */
-  room.onState = (open, r) => dock.mark(!open ? null : r.kind === 'day' ? 'sync' : r.kind === 'index' && r.what === 'lessons' && !ground?.panels.lesson ? 'lessons' : 'library');
+  r.onState = (open, route) => dock.mark(!open ? null : route.kind === 'day' ? 'sync' : route.kind === 'index' && route.what === 'lessons' && !ground?.panels.lesson ? 'lessons' : 'library');
+  room = r;
+  r.update(clock.frame);
+  return r;
+  };
 
   /* the projector: one switch for the film and the ground (H, the button, Esc to leave) */
   let lesson = false;
@@ -564,7 +614,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     else if (k === 'escape' && stage.freeFlight) { if (spotNow) closeSpot(); else stage.leaveFree(); e.preventDefault(); touched(); }
     else if ((k === 'pagedown' || k === 'pageup') && stage.battle && !ground) { stepPhase(k === 'pagedown' ? 1 : -1); e.preventDefault(); }
   });
-  shell.onQuote = (nodeId) => room?.openNode(nodeId);
+  shell.onQuote = (nodeId) => withRoom((r) => r.openNode(nodeId));
   shell.onSources = () => dock.open('sync');
   /* «Следовать»: whom the camera follows stands in the strip; a touch lets him go */
   const followChip = document.createElement('button');
@@ -637,18 +687,18 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (!stage.ready || ground) return;
     /* «Смотреть фильм»: the flight back to the beginning first, then the film plays */
     if (wantPlay && !clock.busy) { wantPlay = false; clock.play(); dirty = true; }
-    if (!dirty && !clock.busy && !stage.handActive && !stage.steering) return;
+    if (!dirty && !clock.busy && !stage.handActive && !stage.steering && !stage.refining) return;
     dirty = false;
     const frame = clock.update(dt);
     shell.update(frame);
     entry.update(frame, clock.playing || wantPlay);
-    room?.update(frame);
+    roomFollows(frame);
     links?.update(frame.day); pauses?.update(frame, clock.playing); findsMoment();
     if (!pausesAsk && clock.playing) readyPauses().catch(() => {});
     timeline.update(frame, clock.playing);
     stage.draw(frame, dt, shell.keep());
     /* the first screen is drawn (tools/measure.mjs weighs what was asked for before it); the finds' rings come after it */
-    if (!firstFrame) { firstFrame = Date.now(); loadFinds(); }
+    if (!firstFrame) { firstFrame = Date.now(); loadFinds(); warm(); }
     showFollow();
     placeCard();
     altimeter.height(stage.distanceKm);
@@ -662,11 +712,11 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   setPath();
   stage.load((done) => shell.progress(done)).then(() => {
     shell.update(clock.frame);
-    room?.update(clock.frame);
+    roomFollows(clock.frame);
     timeline.update(clock.frame, false);
     entry.update(clock.frame, false);
     shell.ready();
-    if (deep) room?.go(deep);
+    if (deep) withRoom((r) => r.go(deep));
     /* `#links-<kind>-<id>`: «Связи» of a thing of the cartridge */
     const wantLinks = /^#links-([a-z]+)-([a-z0-9-]+)$/.exec(location.hash);
     if (wantLinks) showLinks({ kind: wantLinks[1], id: wantLinks[2] } as EntityRef);
@@ -689,7 +739,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   requestAnimationFrame(tick);
 
   /* for the measuring tools and for a curious console */
-  window.__chrono = { ix, clock, stage, room, dock, openSpot, closeSpot, seek: (t: number): void => { clock.scrubTo(t); for (let i = 0; i < 200; i++) clock.update(0.05); dirty = true; }, field: enterField, leaveField,
+  window.__chrono = { ix, clock, stage, get room() { return room; }, readyRoom, dock, openSpot, closeSpot, seek: (t: number): void => { clock.scrubTo(t); for (let i = 0; i < 200; i++) clock.update(0.05); dirty = true; }, field: enterField, leaveField,
     get links() { return links; }, get pauses() { return pauses; }, get tactics() { return tactics; }, get firstFrame() { return firstFrame; }, readyLinks, readyPauses, need: ix.need,
     arcs, finds: () => finds, ask, sameTime: openSameTime, ground: () => ground, openGround, closeGround, minutes: (m: number) => fieldBar.setMinutes(m) };
 }
