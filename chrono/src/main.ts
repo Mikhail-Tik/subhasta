@@ -133,7 +133,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     const strip = ts.height ? Math.max(0, innerHeight - ts.top) : 0;
     insets = !s ? { left: 0, right: 0, bottom: strip } : s.side ? { left: 0, right: s.w, bottom: strip } : { left: 0, right: 0, bottom: Math.max(strip, s.h) };
     stage.setFieldInset(0, strip);
-    stage.setInset(s?.side ? s.w : 0, s && !s.side ? s.h : 0);
+    const top = s && !s.side ? Math.max(0, shell.top.getBoundingClientRect().bottom) : 0;
+    stage.setInset(s?.side ? s.w : 0, s && !s.side ? Math.max(strip, s.h) : 0, top);
     shell.stale(); dirty = true;
   };
   const remeasure = (): void => { requestAnimationFrame(measure); };

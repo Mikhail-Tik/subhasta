@@ -931,13 +931,18 @@ export class FieldView {
     img.addEventListener('click', () => f.classList.toggle('cg-g-then-over'));
     const cap = document.createElement('figcaption');
     const b = document.createElement('b'); b.textContent = `Тогда: ${a.title}`;
-    const when = document.createElement('span'); when.textContent = a.shot;
-    const where = document.createElement('small'); where.textContent = `Точка съёмки: ${v.placed}. Вокруг — реконструкция 1812 г. с той же точки.`;
-    const src = document.createElement('small'); src.textContent = `${a.creator}, ${a.date} · ${a.institution} · ${a.callNumber} · ${a.rights}`;
+    /* on the screen: the sheet, when it was taken, who took it and under what terms (CLAUDE.md, section 9); how it was dated, where
+       it was taken from, its call number and card — under «Источник» (решение автора проекта 8 декабря 2026 г.) */
+    const when = document.createElement('span'); when.textContent = a.shot.replace(/\s*\([^()]*(?:карточк|датировк)[^()]*\)/g, '');
+    const credit = document.createElement('small'); credit.textContent = `${a.creator}, ${a.date} · ${a.institution.replace(/\s*\([^()]*\)/g, '')} · ${a.rights}`;
+    const fold = document.createElement('details'), sum = document.createElement('summary');
+    fold.className = 'cg-src-fold'; sum.className = 'cg-src-btn'; sum.textContent = 'Источник';
+    const more = (t: string): HTMLElement => { const q = document.createElement('p'); q.textContent = t; return q; };
     const card = document.createElement('a'); card.href = a.itemUrl; card.target = '_blank'; card.rel = 'noopener'; card.textContent = 'Карточка предмета';
+    fold.append(sum, more(a.shot), more(`Точка съёмки: ${v.placed}. Вокруг — реконструкция 1812 г. с той же точки.`), more(`${a.creator}, ${a.date} · ${a.institution} · ${a.callNumber} · ${a.rights}`), card);
     const x = document.createElement('button'); x.type = 'button'; x.className = 'cg-g-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Убрать лист');
     x.addEventListener('click', () => { f.hidden = true; });
-    cap.append(b, when, where, src, card);
+    cap.append(b, when, credit, fold);
     f.append(x, img, cap);
     if (!f.isConnected) this.layer.append(f);
   }
@@ -1430,7 +1435,7 @@ export class FieldView {
   private buildCard(): void {
     const o = this.o, c = this.card;
     c.className = 'cg-g-card';
-    c.innerHTML = `<p class="cg-g-kick">Земля 1:1 · рельеф по радарной съёмке</p><h3></h3>
+    c.innerHTML = `<p class="cg-g-kick">Земля 1:1</p><h3></h3>
       <details class="cg-g-menu" open><summary>Куда смотреть</summary><div class="cg-g-views" role="group" aria-label="Виды"></div></details>
       <details class="cg-g-menu"><summary>Слои</summary>
         <div class="cg-g-toggles">
@@ -1465,8 +1470,9 @@ export class FieldView {
       `${m.source.notice}. ${m.source.disclaimer}.`,
     ];
     for (const t of items) { const p = document.createElement('p'); p.textContent = t; how.append(p); }
+    /* where the eye looks in degrees and metres: the layer of knowledge, inside «Что здесь точно, а что — нет» */
     this.readout.className = 'cg-g-readout';
-    c.append(this.readout);
+    how.append(this.readout);
     for (const i of c.querySelectorAll<HTMLInputElement>('input[data-t]')) i.addEventListener('change', () => {
       const t = i.dataset.t, u = this.terrainMat?.uniforms;
       if (t === 'contours' && u) u.uContours!.value = i.checked ? 1 : 0;
@@ -1923,13 +1929,13 @@ export class FieldView {
  *  and the sun, the more the print is opened — by a fixed curve of the hour's light, so a frame is the same however it was reached.
  *  The light itself stays the hour's (its colour and the ratio of sky to sun are untouched): the street at 18:30 in September reads
  *  as the blue hour, not as a black frame. By day the print is as before (0.82); at full night it is opened as before (×1.7), the
- *  fires' glow not burnt; in the hour between, up to ×1.95. */
+ *  fires' glow not burnt; in the hour between, up to about ×2.1. */
 export function exposureOf(air: Air | null | undefined): number {
   if (!air) return 0.82;
   const lum = (c: THREE.Color): number => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
   const light = lum(air.sky) + lum(air.bounce) + 0.6 * lum(air.sunColour), DAY = 1.6;
-  const open = Math.pow(DAY / Math.max(0.05, light), 0.45);
-  return 0.82 * Math.min(1.7 + 0.25 * (1 - air.night), Math.max(1 + 0.7 * air.night, open));
+  const open = Math.sqrt(DAY / Math.max(0.05, light));
+  return 0.82 * Math.min(1.7 + 0.45 * (1 - air.night), Math.max(1 + 0.7 * air.night, open));
 }
 const FEATURE_RU: Record<FieldFeature['kind'], string> = { village: 'Деревня', river: 'Река', stream: 'Ручей', road: 'Дорога', wood: 'Лес', height: 'Высота', redoubt: 'Редут', fleche: 'Флеши', battery: 'Батарея', bridge: 'Мост', ravine: 'Овраг', town: 'Город' };
 /** A card's lines parted into the story (on the screen) and the layer of knowledge (under «Источник», решение автора проекта

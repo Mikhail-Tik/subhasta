@@ -76,7 +76,7 @@ export class Stage {
   private hand = { bearing: 0, pitch: 0, zoom: 1, held: false, idle: 0 };
   /* a glance at another place of the same moment, and the room an open panel takes from the picture */
   private look = { lat: 0, lng: 0, on: false, w: 0 };
-  private inset = { right: 0, bottom: 0, toRight: 0, toBottom: 0 };
+  private inset = { right: 0, bottom: 0, top: 0, toRight: 0, toBottom: 0, toTop: 0 };
   /* the battlefield's own panel: at the left on a wide screen, at the foot on a narrow one */
   private fieldInset = { left: 0, bottom: 0 };
   private readonly up = new THREE.Vector3(); private readonly north = new THREE.Vector3(); private readonly east = new THREE.Vector3();
@@ -247,7 +247,9 @@ export class Stage {
     this.look.lat = lat; this.look.lng = lng; this.look.on = true;
   }
   /** An open panel covers this much of the picture: the scene moves aside so that its place stays in view. */
-  setInset(right: number, bottom: number): void { this.inset.toRight = right; this.inset.toBottom = bottom; }
+  /** What an open sheet covers: at the right (a side sheet), at the bottom (a sheet from below, with the bar over it), and the top
+   *  strip above, which counts only while a sheet from below is open (the picture then lives in the band between them). */
+  setInset(right: number, bottom: number, top = 0): void { this.inset.toRight = right; this.inset.toBottom = bottom; this.inset.toTop = top; }
   /** The battlefield's panel covers this much of the picture, from the left or from the foot. */
   setFieldInset(left: number, bottom: number): void { this.fieldInset.left = left; this.fieldInset.bottom = bottom; }
   /** A wheel turned (or a trackpad pinched) over the picture: over a battle's plan a nudge of its scale; anywhere else the free
@@ -437,7 +439,11 @@ export class Stage {
     const aspect = this.width / this.height;
     const tall = clamp((1.3 - aspect) / (1.3 - 0.45));
     /* a battlefield's plan is square: on a tall screen it needs no stepping back */
-    const pose: Pose = { ...raw, fov: raw.fov + 15 * tall, distance: raw.distance * (1 + 0.85 * tall * (this.battle ? 0.12 : 1)) };
+    /* a battle's plan under a sheet from below: the eye steps back so the whole sheet of the plan fits the band between the top
+       strip and the sheet (on a phone its top went under the strip) */
+    const band = this.height - this.inset.bottom - this.inset.top;
+    const fit = this.battle && this.inset.bottom > 1 ? clamp(this.height / Math.max(120, band), 1, 2.4) : 1;
+    const pose: Pose = { ...raw, fov: raw.fov + 15 * tall, distance: raw.distance * (1 + 0.85 * tall * (this.battle ? 0.12 : 1)) * fit };
     const la = pose.lat * D2R, lo = pose.lng * D2R, c = Math.cos(la);
     this.target.set(c * Math.cos(lo), Math.sin(la), -c * Math.sin(lo));
     this.up.copy(this.target);
@@ -454,7 +460,7 @@ export class Stage {
     /* on a tall screen the titles sit above and the timeline below: the place of the scene goes a little above the middle;
        an open panel moves the scene aside by half its own size */
     const fi = this.battle ? this.fieldInset : { left: 0, bottom: 0 };
-    const dx = (this.inset.right - fi.left) / 2, dy = Math.max(this.height * 0.07 * tall, this.inset.bottom / 2, fi.bottom / 2);
+    const dx = (this.inset.right - fi.left) / 2, dy = Math.max(this.height * 0.07 * tall, (this.inset.bottom - this.inset.top) / 2, fi.bottom / 2);
     if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) cam.setViewOffset(this.width, this.height, dx, dy, this.width, this.height);
     else cam.clearViewOffset();
     cam.updateProjectionMatrix(); cam.updateMatrixWorld();
@@ -571,7 +577,7 @@ export class Stage {
   private easeHand(dt: number): void {
     const h = this.hand, k2 = 1 - Math.exp(-dt / 0.16);
     this.look.w = clamp(this.look.w + (this.look.on ? 1 : -1) * dt / 0.9);
-    this.inset.right = lerp(this.inset.right, this.inset.toRight, k2); this.inset.bottom = lerp(this.inset.bottom, this.inset.toBottom, k2);
+    this.inset.right = lerp(this.inset.right, this.inset.toRight, k2); this.inset.bottom = lerp(this.inset.bottom, this.inset.toBottom, k2); this.inset.top = lerp(this.inset.top, this.inset.toTop, k2);
     if (h.held) return;
     h.idle += dt;
     if (h.idle < 1.6) return;

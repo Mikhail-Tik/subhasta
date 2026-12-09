@@ -334,3 +334,13 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
 @media (max-width:760px),(max-aspect-ratio:4/5){.cg-ts-film{padding:0 .55rem;font-size:13px;height:34px}}
 /* a question between the scenes stands clear of the film's strip on a narrow screen */
 @media (max-width:760px),(max-aspect-ratio:4/5){.cg .cg-pause{bottom:calc(var(--bottom) + 7.3rem + 22px)}}
+
+/* a finger is 44 px: on a touch screen every small control answers a touch in a 44 × 44 px square round it, without growing on the
+   screen (an invisible hit area; the controls that are placed absolutely are their own frame) */
+@media (pointer:coarse){
+  .cg-tool,.cg-depth-btn,.cg-st-all,.cg-st-line,.cg-entry-go,.cg-src-btn,.cg-sc-act,.cg-sc-person{position:relative}
+  .cg-dt::after,.cg-tool::after,.cg-depth-btn::after,.cg-st-all::after,.cg-st-line::after,.cg-entry-go::after,.cg-src-btn::after,.cg-sc-act::after,.cg-sc-person::after,
+  .cg-x::after,.cg-g-x::after,.cg-sheet-x::after,.cg-chip-right::after{content:"";position:absolute;
+    top:min(0px,calc((100% - 44px) / 2));bottom:min(0px,calc((100% - 44px) / 2));left:min(0px,calc((100% - 44px) / 2));right:min(0px,calc((100% - 44px) / 2))}
+  .cg-chip-left{min-height:44px}
+}
