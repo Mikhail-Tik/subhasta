@@ -68,6 +68,9 @@ OWN = {s['id'] for s in json.load(open(os.path.join(ERA, 'sources.json'), encodi
 frame = json.load(open(FRAME, encoding='utf-8')) if os.path.exists(FRAME) else {'nodes': [], 'editions': {}}
 FRAME_LIB = os.path.join(ERA, 'sources.frame.generated.json')
 if os.path.exists(FRAME_LIB): OWN |= {s['id'] for s in json.load(open(FRAME_LIB, encoding='utf-8'))}
+# the battles' depth library (the Annual Register, Bogdanovich's history of 1812): a capital's record may cite the same edition
+DEPTH_LIB = os.path.join(ERA, 'depth.sources.generated.json')
+if os.path.exists(DEPTH_LIB): OWN |= {s['id'] for s in json.load(open(DEPTH_LIB, encoding='utf-8'))}
 for r in frame['nodes']:
     if isinstance(r['source'], str): r['source'] = dict(frame['editions'][r['source']], id=r['source'])
 for r in data['records'] + frame['nodes']:

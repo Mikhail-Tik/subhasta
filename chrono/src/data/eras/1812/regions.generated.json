@@ -11,6 +11,7 @@
    }
   },
   "activeIn": [
+   "austerlitz",
    "tilsit",
    "eve",
    "neman",
@@ -19,7 +20,8 @@
    "moscow",
    "tarutino",
    "maloyaroslavets",
-   "berezina"
+   "berezina",
+   "leipzig"
   ],
   "stands": [
    {
@@ -94,6 +96,17 @@
     }
    },
    {
+    "chapterId": "austerlitz",
+    "place": {
+     "name": "Аустерлиц",
+     "coord": {
+      "lat": 49.153,
+      "lng": 16.876
+     },
+     "modernName": "Славков-у-Брна"
+    }
+   },
+   {
     "chapterId": "tilsit",
     "place": {
      "name": "Тильзит",
@@ -111,6 +124,16 @@
      "coord": {
       "lat": 44.4268,
       "lng": 26.1025
+     }
+    }
+   },
+   {
+    "chapterId": "leipzig",
+    "place": {
+     "name": "Лейпциг",
+     "coord": {
+      "lat": 51.34,
+      "lng": 12.375
      }
     }
    }
@@ -144,7 +167,20 @@
    }
   },
   "activeIn": [
+   "eve",
    "vienna"
+  ],
+  "stands": [
+   {
+    "chapterId": "eve",
+    "place": {
+     "name": "Дрезден",
+     "coord": {
+      "lat": 51.0504,
+      "lng": 13.7373
+     }
+    }
+   }
   ]
  },
  {
@@ -159,8 +195,10 @@
    }
   },
   "activeIn": [
+   "tilsit",
    "eve",
-   "berezina"
+   "berezina",
+   "paris"
   ]
  },
  {
@@ -203,6 +241,38 @@
      }
     }
    }
+  ]
+ },
+ {
+  "id": "stockholm",
+  "name": "Стокгольм",
+  "kind": "capital",
+  "place": {
+   "name": "Стокгольм",
+   "coord": {
+    "lat": 59.3293,
+    "lng": 18.0686
+   }
+  },
+  "activeIn": [
+   "neman",
+   "smolensk"
+  ]
+ },
+ {
+  "id": "constantinople",
+  "name": "Константинополь",
+  "kind": "capital",
+  "place": {
+   "name": "Константинополь",
+   "coord": {
+    "lat": 41.0082,
+    "lng": 28.9784
+   },
+   "modernName": "Стамбул"
+  },
+  "activeIn": [
+   "maloyaroslavets"
   ]
  },
  {

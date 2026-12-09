@@ -302,5 +302,56 @@
    "citationDetail": "с. 129, 131–132",
    "certainty": "S"
   }
+ },
+ {
+  "id": "london-dinner-at-tilsit-1807",
+  "kind": "print",
+  "label": {
+   "maker": "Неизвестный художник; издатель Уокер (Walker), Лондон",
+   "title": "An imperial Bonne Bouche or the dinner at Tilsit («Императорское лакомство, или Обед в Тильзите»)",
+   "dateLabel": "июль 1807",
+   "medium": "Сатирический печатный лист",
+   "collection": "Библиотека Конгресса (США), отдел эстампов и фотографий",
+   "inventory": "PC 1 - 10751 (A size)"
+  },
+  "provenance": {
+   "sourceId": "loc-2006684701",
+   "citationDetail": "шифр PC 1 - 10751 (A size); выходные данные листа «Pubd. July 1807 by Walker, No. 7 Cornhill» — по записи",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "london-allies-entering-paris-1814",
+  "kind": "print",
+  "label": {
+   "maker": "Неизвестный художник; издатель С. У. Форс (S. W. Fores), Лондон",
+   "title": "The allies entering Paris and downfall of tyranney («Союзники входят в Париж, и тирания пала»)",
+   "dateLabel": "20 апреля 1814",
+   "medium": "Сатирический печатный лист",
+   "collection": "Библиотека Конгресса (США), отдел эстампов и фотографий",
+   "inventory": "PC 1 - 12228 (A size)"
+  },
+  "provenance": {
+   "sourceId": "loc-2006687884",
+   "citationDetail": "шифр PC 1 - 12228 (A size); выходные данные «Pub April 20 1814 by S W Fores, 50 Picadilli» — по записи",
+   "certainty": "S"
+  }
+ },
+ {
+  "id": "versailles-entrevue-austerlitz-1805",
+  "kind": "print",
+  "label": {
+   "maker": "Ф. Делануа (гравюра) по рисунку Жирарде",
+   "title": "Entrevue de Napoleon et de François II après la bataille d'Austerlitz (4 décembre 1805)",
+   "dateLabel": "1838–1841",
+   "medium": "Гравюра, лист «Galeries historiques de Versailles»",
+   "collection": "Библиотека Конгресса (США), отдел эстампов и фотографий",
+   "inventory": "LC-DIG-pga-08760"
+  },
+  "provenance": {
+   "sourceId": "loc-2003665068",
+   "citationDetail": "шифр PGA - Delannoy (F.)--Entrevue de Napoleon ... (B size); LC-DIG-pga-08760; надписи листа «Galrie. histque. de Versailles», «Dessiné par Girardet» — по записи",
+   "certainty": "S"
+  }
  }
 ]
