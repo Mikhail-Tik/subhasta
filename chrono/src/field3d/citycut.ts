@@ -409,7 +409,15 @@ export class CityCut extends Reel {
       const ay = g.heightAt(x, z) + 1.7 + rise * 400;
       if (![0, 4, 8].every((s) => this.clearView({ x: x + ux * s, y: g.heightAt(x + ux * s, z + uz * s) + 1.7, z: z + uz * s }, { x: x + ux * 400, y: ay, z: z + uz * 400 }))) continue;
       const vis = sight(g, this.o.wood ?? null, x, z, 1.7, c.x, c.z, 25).visible;
-      const score = Math.min(run, 150) + sides * 45 + homes * 40 + (homes === 2 ? 60 : 0) + (vis ? 30 : 0) - r * 0.05 + (this.o.wood?.(x, z) ?? 0) * -60;
+      /* the scene's event must be in the frame: the men of the record down the street's free way, near its axis, in sight —
+         else at least the place itself in sight */
+      let seen = 0;
+      if (bodies) for (const q of bodies) {
+        const dx = q.x - x, dz = q.z - z, d = Math.hypot(dx, dz);
+        if (d < 20 || d > Math.min(600, run + 60) || (dx * ux + dz * uz) / d < 0.92) continue;
+        if (sight(g, this.o.wood ?? null, x, z, 1.7, q.x, q.z, 1.5).visible) { seen = 1; break; }
+      }
+      const score = Math.min(run, 150) + sides * 45 + homes * 40 + (homes === 2 ? 60 : 0) + (vis ? 110 : 0) + seen * 160 - r * 0.05 + (this.o.wood?.(x, z) ?? 0) * -60;
       if (score > top) { top = score; best = { x, z, ux, uz, sides, homes, rise }; }
     }
     return best;
