@@ -7,7 +7,9 @@
    drawn to its dimensions beside its counterpart, a battle with its hours. Pages link to one another and to the globe: show a
    place, follow a person or a column, go down onto a field, go to a day of the film. A page has its own address (#p-kutuzov), so
    a link to it can be sent. On a wide screen the room stands at the right and the globe keeps answering at the left; on a phone
-   it takes the screen. Nothing is typed here that is not read from the cartridge. */
+   it takes the screen. Nothing is typed here that is not read from the cartridge. The room is a part of its own, with its styles:
+   the first frame does not wait for it (main.ts reads it on first use or when the browser is idle; roomdoor.ts answers the
+   address and the pins before it comes). */
 import { formatDual, formatMonths, isoToJdn, jdnToIso } from '../core/calendar';
 import type { EraIndex } from '../core/era';
 import { SHELF_NAMES, type ShelfName } from '../core/shelves';
@@ -18,12 +20,10 @@ import type {
   StrengthFigure, SynchronyNode, TacticalBattle, UniformPlate, UniformPartName,
 } from '../types/chronoglobe';
 import { uniformSvg, weaponSvg } from './drawings';
+import { type IndexKind, type Route, hashOf, pinsOf, routeOfHash } from './roomdoor';
+export type { Route } from './roomdoor';
+import './styles/room.css';
 
-type IndexKind = 'home' | 'people' | 'forces' | 'weapons' | 'uniforms' | 'docs' | 'battles' | 'chronicle' | 'sources' | 'textbook' | 'articles' | 'archive' | 'lessons';
-export type Route =
-  | { kind: 'day'; region?: string; lens?: Lens | 'all' } | { kind: 'doc'; id: string } | { kind: 'person'; id: string } | { kind: 'unit'; id: string }
-  | { kind: 'weapon'; id: string; with?: string } | { kind: 'uniform'; id: string; with?: string } | { kind: 'battle'; id: string }
-  | { kind: 'event'; id: string } | { kind: 'index'; what: IndexKind } | { kind: 'exam' };
 /** What the room may ask of the globe and the film. */
 export interface RoomActions {
   glance(lat: number, lng: number): void;
@@ -102,29 +102,6 @@ export function sentences(...parts: string[]): string {
 }
 const LOC_NAME: Record<string, string> = { point: 'точка', quarter: 'квартал', district: 'часть города', city: 'город целиком', unknown: 'неизвестно' };
 const thousands = (n: number): string => n.toLocaleString('ru-RU').replace(/ /g, ' ');
-
-/* a page's address: one letter and the id, the only kind of fragment an artifact keeps */
-function hashOf(r: Route): string {
-  switch (r.kind) {
-    case 'day': return 'v'; case 'exam': return 'x'; case 'doc': return `n-${r.id}`; case 'person': return `p-${r.id}`; case 'unit': return `u-${r.id}`;
-    case 'weapon': return `w-${r.id}`; case 'uniform': return `f-${r.id}`; case 'battle': return `b-${r.id}`; case 'event': return `e-${r.id}`;
-    case 'index': return `i-${r.what}`;
-  }
-}
-export function routeOfHash(hash: string): Route | null {
-  const h = hash.replace(/^#/, '');
-  if (h === 'v') return { kind: 'day' };
-  if (h === 'x') return { kind: 'exam' };
-  const m = /^([nupwfbei])-(.+)$/.exec(h);
-  if (!m) return null;
-  const id = m[2]!;
-  switch (m[1]) {
-    case 'n': return { kind: 'doc', id }; case 'p': return { kind: 'person', id }; case 'u': return { kind: 'unit', id }; case 'w': return { kind: 'weapon', id };
-    case 'f': return { kind: 'uniform', id }; case 'b': return { kind: 'battle', id }; case 'e': return { kind: 'event', id };
-    case 'i': return { kind: 'index', what: id as IndexKind };
-  }
-  return null;
-}
 
 export class Room {
   private readonly panel = el('aside', 'cg-panel cg-room');
@@ -301,14 +278,7 @@ export class Room {
   }
 
   private sendPins(): void {
-    const by = new Map<string, number>();
-    for (const n of this.ix.gridOf(this.chapter)) by.set(n.regionId, (by.get(n.regionId) ?? 0) + 1);
-    const specs: PinSpec[] = [];
-    for (const r of this.ix.regions) {
-      const count = by.get(r.id), place = this.ix.regionPlace(r.id, this.chapter);
-      if (count && place) specs.push({ id: r.id, name: r.name, count, lat: place.coord.lat, lng: place.coord.lng });
-    }
-    this.act.pins(specs, this.open && this.route.kind === 'day' ? this.route.region ?? null : null);
+    this.act.pins(pinsOf(this.ix, this.chapter), this.open && this.route.kind === 'day' ? this.route.region ?? null : null);
   }
 
   /* ───────── drawing a page ───────── */

@@ -15,11 +15,9 @@ import { battleClock, unitsAt } from '../core/battle';
 import { llToVec } from '../core/math';
 import { readTactics, type Tactics } from '../core/tactics';
 import type { BattleUnit, FieldFeature, TacticalBattle } from '../types/chronoglobe';
+import { planTactics } from './plantactics';
 import { tacticsSvg } from './tactics';
 import { PALETTE } from './tokens';
-
-/** «Тактика сверху» on the plan: one switch for the page (ui/tactics.ts turns it); `focus` is the phase picked in its panel, -1 for none. */
-export const planTactics = { on: false, focus: -1 };
 
 const KM_LAT = 110.57;
 const hex = (n: number): string => `#${n.toString(16).padStart(6, '0')}`;
@@ -48,7 +46,8 @@ export class Field {
   private facing: Pt = [-1, 0];
   private faceAngle = Math.PI;
 
-  constructor(host: HTMLElement, private readonly ix: EraIndex, private readonly pick: (u: BattleUnit, b: TacticalBattle) => void) {
+  /** `slot`: the place among the globe's titles the plan takes (the stage keeps it from the start, so the order of the layers holds). */
+  constructor(slot: ChildNode, private readonly ix: EraIndex, private readonly pick: (u: BattleUnit, b: TacticalBattle) => void) {
     const e = this.element;
     e.setAttribute('class', 'cg-field');
     e.setAttribute('aria-hidden', 'true');
@@ -59,7 +58,7 @@ export class Field {
       const u = b.units.find((x) => x.id === g.getAttribute('data-unit'));
       if (u) this.pick(u, b);
     });
-    host.append(e);
+    slot.replaceWith(e);
   }
 
   /** Lays the plan of a battle over the globe (or takes it away). */

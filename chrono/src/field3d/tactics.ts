@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import type { EraIndex } from '../core/era';
 import { readTactics, type Tactics } from '../core/tactics';
-import { planTactics } from '../globe/field';
+import { planTactics } from '../globe/plantactics';
 import { tacticsSvg } from '../globe/tactics';
 import type { TacticalBattle } from '../types/chronoglobe';
 import type { Ground } from './ground';

@@ -122,8 +122,7 @@
 .cg-r-tile small{font:400 max(.76rem,11px)/1.4 var(--sans);color:rgba(242,236,225,.55)}
 .cg-r-tile:hover span{color:var(--gold)}
 
-/* the room open: the film's furniture gives way */
-.cg-open-panel .cg-hint{visibility:hidden}
+/* the room on a narrow screen (the film's furniture gives way in film.css) */
 @media (max-width:760px),(max-aspect-ratio:4/5){
   .cg-room{top:0;left:0;width:auto;border-left:0}
   .cg-r-head{padding:max(.8rem,env(safe-area-inset-top,0px)) var(--side) .7rem;gap:.8rem}
@@ -132,7 +131,6 @@
   .cg-r-pair{grid-template-columns:minmax(0,1fr)}
   .cg-r-line{grid-template-columns:minmax(0,1fr) auto}
   .cg-r-line .cg-r-date{grid-column:1 / -1}
-  .cg-open-sheet .cg-title,.cg-open-sheet .cg-quote{visibility:hidden}
 }
 
 /* ───────── the open pages as tabs; the five shelves ───────── */

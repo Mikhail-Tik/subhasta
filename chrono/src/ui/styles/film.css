@@ -130,7 +130,7 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
 .cg{--panel:0px}
 .cg-tl,.cg-film{transition:right .32s ease}
 .cg-open-panel .cg-tl,.cg-open-panel .cg-film{right:calc(var(--side) + var(--panel))}
-.cg-open-panel .cg-quote,.cg-open-sheet .cg-quote{visibility:hidden}
+.cg-open-panel .cg-quote,.cg-open-sheet .cg-quote,.cg-open-panel .cg-hint{visibility:hidden}
 
 .cg-inspector{position:absolute;top:0;right:0;bottom:0;z-index:4;width:min(33rem,38%);display:flex;flex-direction:column;
   padding:var(--top) max(2.2rem,env(safe-area-inset-right,0px)) 0 2.2rem;
@@ -249,7 +249,7 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
   .cg-ins-when{font-size:15px;margin-top:.55rem}
   .cg-ins-lenses{gap:.1rem 1.1rem;padding-bottom:.6rem}
   .cg-ins-list{margin-right:0;padding-right:0}
-  .cg-open-sheet .cg-film,.cg-open-sheet .cg-tl,.cg-open-sheet .cg-h1,.cg-open-sheet .cg-sub{visibility:hidden}
+  .cg-open-sheet .cg-film,.cg-open-sheet .cg-tl,.cg-open-sheet .cg-h1,.cg-open-sheet .cg-sub,.cg-open-sheet .cg-title{visibility:hidden}
   .cg-quote{left:var(--side);right:var(--side);top:calc(var(--top) + 12rem);width:auto;text-align:left}
   .cg-quote-text{font-size:17px;line-height:1.28}
   .cg-quote-by{margin-top:.6rem}
