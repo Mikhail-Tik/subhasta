@@ -5,7 +5,7 @@
    "battleId": "borodino",
    "name": "Бородинское поле",
    "files": {
-    "ground": "field/borodino-ground.json",
+    "ground": "field/borodino-ground.png",
     "streams": "field/borodino-streams.json"
    },
    "grid": {
@@ -28,7 +28,7 @@
    "heights": {
     "base": 150.0,
     "unit": 0.01,
-    "encoding": "uint16 little-endian, rows from north to south",
+    "encoding": "uint16, centimetres above base, rows from north to south; in a grid file (tools/gridfile.py): planar differences, zig-zag, two byte planes, deflate",
     "min": 174.0,
     "max": 259.43,
     "datum": "над уровнем моря, по геоиду модели Copernicus DEM"
@@ -73,7 +73,7 @@
    "sha256": {
     "heights": "a23a71813186848f1f38deec6cbf425ba397c393c489274e37caf4e586d2a4e7",
     "marks": "35e332799cf6f3c7e32a7c17d2c67db0be26b22687c21211912e062055766633",
-    "ground": "bbda5d8f7434b2d49cc66b4ec471d667f71fb9e6cc89f4c9b4864441548b2e94",
+    "ground": "eff8e3339c41af91307afbb96831db195e1f70f820f5615fe1a7af8dc05d7565",
     "streams": "3ee268ea6d76c04a568d0245e2ab9001ebbaf8d549e5b1710f8ef2d5d96c9b8d"
    }
   },
@@ -81,7 +81,7 @@
    "battleId": "smolensk",
    "name": "Смоленск и его предместья",
    "files": {
-    "ground": "field/smolensk-ground.json",
+    "ground": "field/smolensk-ground.png",
     "streams": "field/smolensk-streams.json"
    },
    "grid": {
@@ -116,7 +116,7 @@
    "heights": {
     "base": 150.0,
     "unit": 0.01,
-    "encoding": "uint16 little-endian, rows from north to south",
+    "encoding": "uint16, centimetres above base, rows from north to south; in a grid file (tools/gridfile.py): planar differences, zig-zag, two byte planes, deflate",
     "min": 163.0,
     "max": 264.02,
     "datum": "над уровнем моря, по геоиду модели Copernicus DEM"
@@ -168,7 +168,7 @@
    "sha256": {
     "heights": "5d2d38076d35373d6ae33cb639a06711e2b411237e11dddc32b0520440c4c7cd",
     "marks": "40393c81bb63a197ec0985c7ac3ca0b571a631c44d35fb7e608274a4f7d13b6c",
-    "ground": "adc3422b381f0fd0348d495c2baab86aaad7ed0ef5ec9767d9455c87deb6b485",
+    "ground": "6af2d8b464ec28bd1bcce8a2e1c38d25886032cb1c74578af106f2855d32265c",
     "streams": "a9354d5eb5b0ebb292d4b72d9b0d97b5753f7fe6ada1973be7ac37586633c758"
    }
   },
@@ -176,7 +176,7 @@
    "battleId": "moscow",
    "name": "Москва: Кремль, Китай-город и посады",
    "files": {
-    "ground": "field/moscow-ground.json",
+    "ground": "field/moscow-ground.png",
     "streams": "field/moscow-streams.json"
    },
    "grid": {
@@ -211,7 +211,7 @@
    "heights": {
     "base": 100.0,
     "unit": 0.01,
-    "encoding": "uint16 little-endian, rows from north to south",
+    "encoding": "uint16, centimetres above base, rows from north to south; in a grid file (tools/gridfile.py): planar differences, zig-zag, two byte planes, deflate",
     "min": 111.51,
     "max": 204.41,
     "datum": "над уровнем моря, по геоиду модели Copernicus DEM"
@@ -257,7 +257,7 @@
    "sha256": {
     "heights": "a327d8c3fca5d2b418d6e7a65b9f447ee64019500338f26a09fba340a613c489",
     "marks": "5491ed0d70de9d7fc8547a42d69604680e988584cbb5eba9f7ef949133ef15b7",
-    "ground": "268fdc119578c8ce8e06c869e94b6e3fca2f1c8ee3e94cf49a91120ef8df5476",
+    "ground": "d4ca798c6878a2c2d643e757c92d148edb9aeb76d82dcbaac3cd19afa53214e7",
     "streams": "e64401e91ef071a3e344f5b073a29324690ea31d782a1c23b0119e38b47d216e"
    }
   },
@@ -265,7 +265,7 @@
    "battleId": "austerlitz",
    "name": "Аустерлиц: Праценские высоты",
    "files": {
-    "ground": "field/austerlitz-ground.json",
+    "ground": "field/austerlitz-ground.png",
     "streams": "field/austerlitz-streams.json"
    },
    "grid": {
@@ -300,7 +300,7 @@
    "heights": {
     "base": 170.0,
     "unit": 0.01,
-    "encoding": "uint16 little-endian, rows from north to south",
+    "encoding": "uint16, centimetres above base, rows from north to south; in a grid file (tools/gridfile.py): planar differences, zig-zag, two byte planes, deflate",
     "min": 179.6,
     "max": 369.72,
     "datum": "над уровнем моря, по геоиду модели Copernicus DEM"
@@ -346,7 +346,7 @@
    "sha256": {
     "heights": "04e9ab631716a799b135f543aa8a728f036655a5abe7a42fe7fe7c5a156158dc",
     "marks": "5c9c582566c242f7e3af22a0ab7bd857e63ba9c989d62badb15fc0a184f6fc7c",
-    "ground": "45ada10f7e56fe9c5733da87f23f684c967978cfcda193b3e57ae72ceaa4bd5b",
+    "ground": "b5d41987faed7753c1637d380789804d92793e0569c6eb61d9808d889592a64a",
     "streams": "7f17107eb5df90b15acb4fc543fab5cfbd6cbaba0d74376ef641d9d3da441463"
    }
   },
@@ -354,7 +354,7 @@
    "battleId": "petersburg",
    "name": "Петербург: Адмиралтейство, Нева и острова",
    "files": {
-    "ground": "field/petersburg-ground.json",
+    "ground": "field/petersburg-ground.png",
     "streams": "field/petersburg-streams.json"
    },
    "grid": {
@@ -389,7 +389,7 @@
    "heights": {
     "base": -20.0,
     "unit": 0.01,
-    "encoding": "uint16 little-endian, rows from north to south",
+    "encoding": "uint16, centimetres above base, rows from north to south; in a grid file (tools/gridfile.py): planar differences, zig-zag, two byte planes, deflate",
     "min": -5.45,
     "max": 31.17,
     "datum": "над уровнем моря, по геоиду модели Copernicus DEM"
@@ -435,7 +435,7 @@
    "sha256": {
     "heights": "8a82ff828cacbe310fa2878ba4a934114bca950ff4d6c6106aaf247cc794e757",
     "marks": "d4f15ce537ac2eda774352613a8f1494ab1b62ccd69c7719fa3f4820faf5aea2",
-    "ground": "83e71b115c764b1714689f718d93df682ee2ed8adcd9096ae85576d05e30de00",
+    "ground": "356497c60eb8ab343396fbd8a668f4019927a21d95017ec66ea097f6cd209c44",
     "streams": "89c6d46f68c9ba030c9987b08cc0daedc1db13e5de0031c4dda64d228663cb0b"
    }
   }

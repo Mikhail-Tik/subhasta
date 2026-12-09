@@ -13,6 +13,7 @@ import * as THREE from 'three';
 import { poolFloor } from '../core/air';
 import { D2R } from '../core/math';
 import { AIR_GLSL } from './common';
+import { isGridFile, readGridFile } from './gridfile';
 import { LAND_GLSL, STRIP_GLSL } from './cover';
 import { LAND_MATERIAL_GLSL } from './materials';
 
@@ -23,8 +24,14 @@ export { type GroundManifest, readGrounds } from './manifest';
 
 export interface Stream { cls: number; pts: THREE.Vector3[] }
 
-/** The bytes of the ground file: heights and marks, from base64. */
-export function groundBytes(raw: unknown): { heights: ArrayBuffer; marks: ArrayBuffer } {
+/** The bytes of the ground file: heights (uint16, centimetres above the base) and marks (a byte a point) — from its grid file
+ *  (field3d/gridfile.ts), or from the older JSON with both in base64. */
+export async function groundBytes(raw: unknown): Promise<{ heights: ArrayBuffer; marks: ArrayBuffer }> {
+  if (raw instanceof ArrayBuffer && isGridFile(raw)) {
+    const g = await readGridFile(raw), h = g.layers.get('heights'), m = g.layers.get('marks');
+    if (!h || !m || !(h.data instanceof Uint16Array)) throw new Error('ground file without heights or marks');
+    return { heights: h.data.buffer as ArrayBuffer, marks: m.data.buffer as ArrayBuffer };
+  }
   const r = raw as { heights?: unknown; marks?: unknown } | null;
   if (!r || typeof r.heights !== 'string' || typeof r.marks !== 'string') throw new Error('ground file without heights or marks');
   const bytes = (b64: string): ArrayBuffer => {

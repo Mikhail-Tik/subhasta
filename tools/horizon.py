@@ -6,8 +6,11 @@ square of the 1:1 relief is not read as a square.
 
 Reads /home/claude/terrain-src/wide-<id>-3arcsec.tif — Copernicus DEM GLO-30 cut out and averaged to 3″ (≈ 90 m), ±0.4° of latitude
 and ±0.65° of longitude round the field (made with gdal; the file's sha256 goes into the output) — and writes
-docs/img/relief/field/<id>-far.json beside the page: two grids of the same land, a near one at 6″ (≈ 185 m; ±0.12°, ±0.2°) and a far one at
-12″ (≈ 370 m; the whole file), each point a height and a class in 16 bits (14 bits: the height over `base` in half metres; 2 bits: the class).
+docs/img/relief/field/<id>-far.png beside the page, a grid file (tools/gridfile.py): two grids of the same land, a near one at 6″
+(≈ 185 m; ±0.12°, ±0.2°) and a far one at 12″ (≈ 370 m; the whole file), each a layer of heights (`near.h`, `far.h`: over `base` in
+half metres, 14 bits) and a layer of classes (`near.c`, `far.c`: a byte); the other lines (where the grids stand, the source, the
+note) are the file's header. `python3 -I tools/horizon.py --repack [id …]` writes it again from an older <id>-far.json (each point a
+height and a class in 16 bits, base64), checks the read-back and takes the JSON away.
 
 The classes are read off the surface model itself, there is no cover map for these distances in the package:
   2 water — where the model is flat as a mirror (3 × 3 points within 0.1 m) over at least 30 points (≈ 25 ha): today's rivers, lakes,
@@ -21,9 +24,12 @@ The height is the surface on wood (its canopy stands on the horizon), the ground
 smoothed), the water's own level on water. The Earth's
 curve is added on the page (field3d/horizon.ts), as for the square.
 """
-import base64, json, math, os, sys
+import base64, hashlib, importlib.util, json, math, os, sys
 import numpy as np
-from scipy import ndimage
+
+_gf = importlib.util.spec_from_file_location('gridfile', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gridfile.py'))
+GF = importlib.util.module_from_spec(_gf)
+_gf.loader.exec_module(GF)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -36,7 +42,59 @@ CITY_KM = {'moscow': 22.0, 'smolensk': 7.0, 'petersburg': 16.0, 'paris': 14.0}
 ORIGIN = {'petersburg': (59.945, 30.32), 'paris': (48.86, 2.325)}       # the grounds still to be built (tools/terrain_dem.py)
 
 
+def write_far(gid, out, grids):
+    """the far land's grid file: `out` without its data, the grids as layers of heights (14 bits) and of classes (a byte)"""
+    layers = []
+    for name in ('near', 'far'):
+        q = grids[name]
+        layers += [('%s.h' % name, (q & 16383).astype(np.uint16)), ('%s.c' % name, (q >> 14).astype(np.uint8))]
+    meta = {k: v for k, v in out.items() if k not in ('near', 'far')}
+    meta.update({name: {**{k: v for k, v in out[name].items() if k not in ('data', 'sha256')},
+                        'sha256': hashlib.sha256(grids[name].astype('<u2').tobytes()).hexdigest()} for name in ('near', 'far')})
+    meta['format'] = 'chronoglobe far land v2 (grid file)'
+    p = os.path.join(OUT, '%s-far.png' % gid)
+    GF.write(p, layers, meta)
+    _, back = GF.read(p)
+    for name in ('near', 'far'):
+        q = grids[name]
+        if not (np.array_equal(back['%s.h' % name], q & 16383) and np.array_equal(back['%s.c' % name], q >> 14)):
+            raise SystemExit('%s: the far grid file does not read back' % gid)
+    old = os.path.join(OUT, '%s-far.json' % gid)
+    if os.path.exists(old):
+        os.remove(old)
+    return p
+
+
+def repack(ids):
+    """older far files (JSON, base64) written again as grid files; a grid file already there is written again from itself
+    (its header gains what a newer writer puts in it: the hash of each grid's points)"""
+    for gid in ids or sorted({n.rsplit('-far.', 1)[0] for n in os.listdir(OUT) if n.endswith(('-far.json', '-far.png'))}):
+        src = os.path.join(OUT, '%s-far.json' % gid)
+        if not os.path.exists(src):
+            png = os.path.join(OUT, '%s-far.png' % gid)
+            if not os.path.exists(png):
+                print('%s: no far land, nothing to repack' % gid)
+                continue
+            meta, lay = GF.read(png)
+            grids = {name: lay['%s.h' % name] | (lay['%s.c' % name].astype(np.uint16) << 14) for name in ('near', 'far')}
+            meta['format'] = 'chronoglobe far land v1'
+            kb = os.path.getsize(png) // 1024
+            write_far(gid, meta, grids)
+            print('%s: grid file written again (%d KB → %d KB)' % (gid, kb, os.path.getsize(png) // 1024))
+            continue
+        out = json.load(open(src, encoding='utf-8'))
+        grids = {name: np.frombuffer(base64.b64decode(out[name]['data']), '<u2').reshape(out[name]['rows'], out[name]['cols']).astype(np.uint16)
+                 for name in ('near', 'far')}
+        kb = os.path.getsize(src) // 1024
+        p = write_far(gid, out, grids)
+        print('%s: %d KB of JSON → %d KB grid file' % (gid, kb, os.path.getsize(p) // 1024))
+
+
 def main() -> None:
+    if sys.argv[1:2] == ['--repack']:
+        repack(sys.argv[2:])
+        return
+    from scipy import ndimage
     man = {g['battleId']: g for g in json.load(open(os.path.join(ROOT, 'chrono', 'src', 'data', 'eras', '1812', 'grounds.generated.json'), encoding='utf-8'))['grounds']}
     ids = sys.argv[1:] or [n[5:-12] for n in sorted(os.listdir(SRC)) if n.startswith('wide-') and n.endswith('-3arcsec.tif')]
     for gid in ids:
@@ -88,8 +146,7 @@ def main() -> None:
             K[(counts[..., 2] * 3 >= step * step) & (K != 2)] = 2          # a third of the block water: water (rivers are narrow)
             q = np.clip(np.round((H - base) / 0.5), 0, 16383).astype(np.uint16) | (K << 14)
             return {'north': round(float(geo['lat0'] - (r0 + (step - 1) / 2) * geo['dlat']), 7), 'west': round(float(geo['lng0'] + (c0 + (step - 1) / 2) * geo['dlng']), 7),
-                    'stepLat': geo['dlat'] * step, 'stepLng': geo['dlng'] * step, 'rows': int(H.shape[0]), 'cols': int(H.shape[1]),
-                    'data': base64.b64encode(q.astype('<u2').tobytes()).decode('ascii')}
+                    'stepLat': geo['dlat'] * step, 'stepLng': geo['dlng'] * step, 'rows': int(H.shape[0]), 'cols': int(H.shape[1]), 'q': q}
         near = grid(2, 0.12, 0.2)
         far = grid(4, 0.4, 0.65)
         share = {k: round(float((cls == i).mean()), 3) for i, k in enumerate(['land', 'wood', 'water', 'built'])}
@@ -108,8 +165,8 @@ def main() -> None:
             'near': near, 'far': far,
         }
         os.makedirs(OUT, exist_ok=True)
-        p = os.path.join(OUT, '%s-far.json' % gid)
-        json.dump(out, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        grids = {name: out[name].pop('q') for name in ('near', 'far')}
+        p = write_far(gid, out, grids)
         print('%s: near %d×%d, far %d×%d; land %.0f %%, wood %.0f %%, water %.0f %%, built %.0f %%; %d KB' % (
             gid, near['cols'], near['rows'], far['cols'], far['rows'], share['land'] * 100, share['wood'] * 100, share['water'] * 100, share['built'] * 100, os.path.getsize(p) // 1024))
 

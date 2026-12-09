@@ -1,7 +1,5 @@
 /* The battle's film (field3d/cut.ts): its shots cover the phases the sources name, in their order; the camera and the pace are
    functions of the minute; the camera keeps off the ground, over the works and the roofs, and never jumps. */
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { battleClock } from '../src/core/battle';
@@ -11,13 +9,13 @@ import { era1812 } from '../src/data/eras/1812';
 import { Army } from '../src/field3d/army';
 import { Crowd } from '../src/field3d/crowd';
 import { bodiesOf, Cut, damp, namePattern } from '../src/field3d/cut';
-import { Ground, groundBytes, readGrounds } from '../src/field3d/ground';
+import { Ground, readGrounds } from '../src/field3d/ground';
+import { groundOf } from './relief';
 
 const ix = loadEra(era1812);
 const b = ix.battles.get('borodino')!;
 const [m] = readGrounds(GROUNDS['war-1812']);
-const raw = JSON.parse(new TextDecoder().decode(readFileSync(join(__dirname, '..', '..', 'docs', 'img', 'relief', m!.files.ground)))) as unknown;
-const { heights, marks } = groundBytes(raw);
+const { heights, marks } = await groundOf(m!);
 const g = new Ground(m!, heights, marks);
 const crowd = new Crowd(g.heightTex, g.grid, 1024, 16);
 const army = new Army(b, g, crowd, ix, 0, []);

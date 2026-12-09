@@ -266,17 +266,18 @@ export class FieldView {
   async load(): Promise<void> {
     const base = this.o.textures, f = this.o.ground.files;
     /* the plan of the time tied to this ground, when tools/plans_1812.py made one (named after the ground's file) */
-    const planFile = f.ground.replace(/-ground\.json$/, '-plan1812.json');
-    /* the land beyond the square, to the horizon (tools/horizon.py, field3d/horizon.ts) */
-    const farFile = f.ground.replace(/-ground\.json$/, '-far.json');
-    const farRaw = farFile !== f.ground ? fetch(base + farFile).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null);
+    const planFile = f.ground.replace(/-ground\.(json|png)$/, '-plan1812.json');
+    /* the land beyond the square, to the horizon (tools/horizon.py, field3d/horizon.ts); a grid in a PNG is read as bytes (gridfile.ts) */
+    const farFile = f.ground.replace(/-ground\.(json|png)$/, '-far.$1');
+    const body = (r: Response, file: string): Promise<unknown> => (file.endsWith('.png') ? r.arrayBuffer() : r.json());
+    const farRaw = farFile !== f.ground ? fetch(base + farFile).then((r) => (r.ok ? body(r, farFile) : null)).catch(() => null) : Promise.resolve(null);
     const [raw, s, planRaw] = await Promise.all([
-      fetch(base + f.ground).then((r) => { if (!r.ok) throw new Error(f.ground); return r.json(); }),
+      fetch(base + f.ground).then((r) => { if (!r.ok) throw new Error(f.ground); return body(r, f.ground); }),
       fetch(base + f.streams).then((r) => (r.ok ? r.json() : null)).catch(() => null),
       planFile !== f.ground ? fetch(base + planFile).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null),
     ]);
     if (this.dead) return;
-    const { heights, marks } = groundBytes(raw);
+    const { heights, marks } = await groundBytes(raw);
     const g = new Ground(this.o.ground, heights, marks);
     this.ground = g;
     this.owned.push(g);
@@ -380,7 +381,7 @@ export class FieldView {
     const sideMat = new THREE.ShaderMaterial({ uniforms: { ...terrainUniforms, uSide: { value: 1 } }, vertexShader: TERRAIN_VS, fragmentShader: TERRAIN_FS, side: THREE.DoubleSide });
     const land = new THREE.Mesh(g.surface(), this.terrainMat);
     /* the land to the horizon round the square; where there is none, the square's cut sides, as on a museum's relief model */
-    const far = readFar(await farRaw);
+    const far = await readFar(await farRaw);
     if (this.dead) return;
     if (far) {
       const hz = new Horizon(g, far, terrainUniforms);

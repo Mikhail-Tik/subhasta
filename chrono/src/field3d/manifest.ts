@@ -6,7 +6,7 @@
 export interface GroundManifest {
   battleId: string;
   name: string;
-  /** `ground`: JSON with the heights and the marks as base64 (uint16 little-endian, and one byte a point) */
+  /** `ground`: the grid file of the heights and the marks (field3d/gridfile.ts; an older JSON with both in base64 is read too) */
   files: { ground: string; streams: string };
   grid: { cols: number; rows: number; north: number; west: number; stepLat: number; stepLng: number; pixel: string; cellMetres: [number, number] };
   origin: { lat: number; lng: number };

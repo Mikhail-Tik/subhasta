@@ -15,20 +15,40 @@ import * as THREE from 'three';
 import { AIR_GLSL } from './common';
 import { LAND_GLSL, STRIP_GLSL } from './cover';
 import type { Ground } from './ground';
+import { isGridFile, readGridFile } from './gridfile';
 import { LAND_MATERIAL_GLSL } from './materials';
 
 interface FarGrid { north: number; west: number; stepLat: number; stepLng: number; rows: number; cols: number; q: Uint16Array }
 export interface FarLand { base: number; unit: number; near: FarGrid; far: FarGrid; note: string; notice: string }
 
-export function readFar(raw: unknown): FarLand | null {
-  const r = raw as { base?: number; unit?: number; near?: Record<string, unknown>; far?: Record<string, unknown>; note?: string; source?: { notice?: string } } | null;
-  if (!r || typeof r.base !== 'number' || !r.near || !r.far) return null;
-  const grid = (g: Record<string, unknown>): FarGrid => {
-    const s = atob(g.data as string), b = new Uint8Array(s.length);
+/** The far land's file: its grid file (field3d/gridfile.ts: the heights and the classes of each grid as layers, the rest in its
+ *  header), or the older JSON with each grid in base64. A point is a height and a class in 16 bits (14 and 2), as tools/horizon.py
+ *  computes it. */
+export async function readFar(raw: unknown): Promise<FarLand | null> {
+  let r = raw as { base?: number; unit?: number; near?: Record<string, unknown>; far?: Record<string, unknown>; note?: string; source?: { notice?: string } } | null;
+  let q: ((name: 'near' | 'far') => Uint16Array | null) = (name) => {
+    const s = atob(r![name]!.data as string), b = new Uint8Array(s.length);
     for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
-    return { north: g.north as number, west: g.west as number, stepLat: g.stepLat as number, stepLng: g.stepLng as number, rows: g.rows as number, cols: g.cols as number, q: new Uint16Array(b.buffer) };
+    return new Uint16Array(b.buffer);
   };
-  return { base: r.base, unit: r.unit ?? 0.5, near: grid(r.near), far: grid(r.far), note: r.note ?? '', notice: r.source?.notice ?? '' };
+  if (raw instanceof ArrayBuffer && isGridFile(raw)) {
+    const g = await readGridFile(raw);
+    r = g.meta as typeof r;
+    q = (name) => {
+      const h = g.layers.get(`${name}.h`)?.data, c = g.layers.get(`${name}.c`)?.data;
+      if (!h || !c || h.length !== c.length) return null;
+      const out = new Uint16Array(h.length);
+      for (let i = 0; i < h.length; i++) out[i] = (h[i]! & 16383) | (c[i]! << 14);
+      return out;
+    };
+  }
+  if (!r || typeof r.base !== 'number' || !r.near || !r.far) return null;
+  const grid = (name: 'near' | 'far'): FarGrid | null => {
+    const g = r![name]!, data = q(name);
+    return data ? { north: g.north as number, west: g.west as number, stepLat: g.stepLat as number, stepLng: g.stepLng as number, rows: g.rows as number, cols: g.cols as number, q: data } : null;
+  };
+  const near = grid('near'), far = grid('far');
+  return near && far ? { base: r.base, unit: r.unit ?? 0.5, near, far, note: r.note ?? '', notice: r.source?.notice ?? '' } : null;
 }
 
 /** the height (m above the sea) and the shares of wood, water and town at a place, bilinear on the finer grid that covers it */
