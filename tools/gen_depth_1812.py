@@ -555,7 +555,7 @@ for b in B.get('battles', []):
             pos.append(r)
         pos.sort(key=lambda r: (r.get('date', b['date_ns']), r['time']))
         if not pos: continue
-        rec = {'id': u['id'], 'side': SIDE.get(u.get('side'), 'russia'), 'name': cut(u.get('name_ru') or u['id'], 60), 'level': u.get('level') if u.get('level') in ULEVELS else 'division',
+        rec = {'id': u['id'], 'side': SIDE.get(u.get('side'), 'russia'), 'name': cut(u.get('name_ru') or u['id'], 100), 'level': u.get('level') if u.get('level') in ULEVELS else 'division',
                'arm': {'infantry': 'infantry', 'cavalry': 'cavalry', 'artillery': 'artillery', 'guard': 'guard', 'cossacks': 'cossacks', 'militia': 'militia'}.get(u.get('arm'), 'infantry'), 'positions': pos}
         if u.get('commander_ru'): rec['commander'] = cut(u['commander_ru'], 80)
         if u.get('unit_id') in unit_ids: rec['unitId'] = u['unit_id']
@@ -719,7 +719,7 @@ def v52_battle(reg):
             if q['date_ns'] != day0: r['date'] = q['date_ns']
             pos.append(r)
         pos.sort(key=lambda r: (r.get('date', day0), r['time']))
-        rec = {'id': u['id'], 'side': SIDE.get(u['side'], 'russia'), 'name': cut(u['name'], 60), 'level': u['level'], 'arm': u['arm'], 'positions': pos}
+        rec = {'id': u['id'], 'side': SIDE.get(u['side'], 'russia'), 'name': cut(u['name'], 100), 'level': u['level'], 'arm': u['arm'], 'positions': pos}
         if u.get('commander'): rec['commander'] = cut(u['commander'], 80)
         if u.get('unit_id') in unit_ids: rec['unitId'] = u['unit_id']
         if u.get('note'): rec['note'] = cut(u['note'], 240)
