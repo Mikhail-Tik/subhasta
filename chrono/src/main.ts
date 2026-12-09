@@ -770,7 +770,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     const boxes = [];
     const r = dock.rect;
     if (r) boxes.push({ x: r.left, y: r.top, w: r.width, h: r.height });
-    for (const el of [altimeter.element, fieldBar.strip, links?.element, pauses?.element, globeRibbon.shown ? globeRibbon.element : null]) {
+    /* the door into the film and the folded camera's tab are words over the globe too: no name or mark under them */
+    const door = shell.element.querySelector<HTMLElement>('.cg-entry'), camTab = shell.element.querySelector<HTMLElement>('.cg-chip-alt');
+    for (const el of [altimeter.element, fieldBar.strip, links?.element, pauses?.element, globeRibbon.shown ? globeRibbon.element : null, door, camTab]) {
       if (!el || el.hidden) continue;
       const b = el.getBoundingClientRect();
       if (b.width) boxes.push({ x: b.left - 8, y: b.top - 6, w: b.width + 16, h: b.height + 12 });

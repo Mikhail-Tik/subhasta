@@ -253,6 +253,8 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
   .cg-quote{left:var(--side);right:var(--side);top:calc(var(--top) + 12rem);width:auto;text-align:left}
   .cg-quote-text{font-size:17px;line-height:1.28}
   .cg-quote-by{margin-top:.6rem}
+  /* the folded camera's tab: on the row of the film's buttons, at its right end — never over the story's lines */
+  .cg-chip-alt{bottom:calc(var(--bottom) + 68px);min-height:44px}
 }
 /* a phone on its side */
 @media (max-height:520px) and (min-aspect-ratio:4/5){

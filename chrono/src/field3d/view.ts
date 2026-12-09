@@ -732,7 +732,7 @@ export class FieldView {
    *  low sun through what the air holds — the sun's place on the screen, a function of the camera and the hour alone. */
   private printLight(): void {
     const air = this.lightNow, now = this.airNow, sun = this.sunNow, post = this.post;
-    post.exposure = 0.82 * (1 + 0.7 * (air?.night ?? 0));
+    post.exposure = exposureOf(air);
     if (!air || !now || sun.y < -0.02) { post.sun.k = 0; return; }
     const v = this.tmpV.copy(sun).multiplyScalar(20000).add(this.camera.position).project(this.camera);
     const front = this.camera.getWorldDirection(this.tmpW).dot(sun);
@@ -1324,12 +1324,15 @@ export class FieldView {
     const km = p.kind === 'place' ? roughKm(p.f.placed) : p.kind === 'unit' ? roughKm(placed) : roughKm(p.placed);
     el.innerHTML = `<p class="cg-g-kick">${p.kind === 'unit' ? 'Часть по записи' : p.kind === 'hq' ? 'Ставка по записи' : 'Место по записи'}</p><h3></h3><p class="cg-g-placed"></p><p class="cg-g-src"></p>`;
     (el.querySelector('h3') as HTMLElement).textContent = title;
-    (el.querySelector('.cg-g-placed') as HTMLElement).textContent = placed;
+    /* how the place was found (a figure of a study, a relief, a circle of error) is the layer of knowledge; on the screen only the
+       words of the record, where it has them */
+    const said = /«([^»]{8,})»/.exec(placed)?.[1];
+    (el.querySelector('.cg-g-placed') as HTMLElement).textContent = said ? `«${said}»` : p.kind === 'place' ? FEATURE_RU[p.f.kind] ?? '' : '';
     /* the record's edition, page, marks, how firm its place is, the circle of its error and how its figures are drawn: one touch,
        unfolding in the sheet (решение автора проекта 8 декабря 2026 г.) */
     const ev = p.kind === 'place' ? p.f.evidence : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.evidence : undefined;
     const au = p.kind === 'unit' ? this.army?.of(p.x.u.id) : undefined;
-    const notes: string[] = [];
+    const notes: string[] = [`Как поставлено на землю: ${placed}`];
     if (km) notes.push(`Место приблизительно: круг на земле — ${km.toLocaleString('ru-RU')} км.`);
     if (au) {
       const n = au.men.toLocaleString('ru-RU');
@@ -1916,6 +1919,19 @@ export class FieldView {
 
 }
 
+/** The print's exposure by the light of the hour, as a cinematographer opens the lens at dusk: the less light falls from the sky
+ *  and the sun, the more the print is opened — by a fixed curve of the hour's light, so a frame is the same however it was reached.
+ *  The light itself stays the hour's (its colour and the ratio of sky to sun are untouched): the street at 18:30 in September reads
+ *  as the blue hour, not as a black frame. By day the print is as before (0.82); at full night it is opened as before (×1.7), the
+ *  fires' glow not burnt; in the hour between, up to ×1.95. */
+export function exposureOf(air: Air | null | undefined): number {
+  if (!air) return 0.82;
+  const lum = (c: THREE.Color): number => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+  const light = lum(air.sky) + lum(air.bounce) + 0.6 * lum(air.sunColour), DAY = 1.6;
+  const open = Math.pow(DAY / Math.max(0.05, light), 0.45);
+  return 0.82 * Math.min(1.7 + 0.25 * (1 - air.night), Math.max(1 + 0.7 * air.night, open));
+}
+const FEATURE_RU: Record<FieldFeature['kind'], string> = { village: 'Деревня', river: 'Река', stream: 'Ручей', road: 'Дорога', wood: 'Лес', height: 'Высота', redoubt: 'Редут', fleche: 'Флеши', battery: 'Батарея', bridge: 'Мост', ravine: 'Овраг', town: 'Город' };
 /** A card's lines parted into the story (on the screen) and the layer of knowledge (under «Источник», решение автора проекта
     8 декабря 2026 г.): where a line was read, how firm it is, what of it is ours, how the plan was tied. */
 const KNOWLEDGE = /^(Откуда|Образец|Источник|Достоверность|Облик|Почему это имя|Мостовая|Привязка)/;
