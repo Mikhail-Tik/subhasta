@@ -616,17 +616,20 @@ export class Life {
     const t = this.data.types[best.type];
     if (!t) return null;
     const lines: LifeCard['lines'] = [];
-    if (best.carry) lines.push({ head: best.r > 1 ? 'Что везёт' : 'Что несёт', text: `${best.carry}${best.carry === 'перины и поклажа' ? ' — так уезжали в последние дни: Бахрушин 1913, с. 23' : best.carry === 'узел с добром' ? ' — грабёж оставшихся жителей: Бахрушин 1913, с. 28; узел — реконструкция' : ' — реконструкция'}` });
+    if (best.carry) {
+      lines.push({ head: best.r > 1 ? 'Что везёт' : 'Что несёт', text: `${best.carry}${best.carry === 'перины и поклажа' ? ' — так уезжали в последние дни' : best.carry === 'узел с добром' ? ' — грабёж оставшихся жителей' : ''}` });
+      lines.push({ head: 'Откуда', text: best.carry === 'перины и поклажа' ? 'Поклажа: Бахрушин 1913, с. 23.' : best.carry === 'узел с добром' ? 'Грабёж: Бахрушин 1913, с. 28; узел — реконструкция.' : 'Поклажа — реконструкция.' });
+    }
     if (t.does) lines.push({ head: 'Что делает', text: t.does });
     if (t.dress) lines.push({ head: 'Одежда', text: t.dress });
     lines.push({ head: 'Цвет', text: t.colour });
-    if (t.sound) lines.push({ head: 'Звук', text: `${t.sound} — по листу` });
+    if (t.sound) lines.push({ head: 'Звук', text: t.sound });
     if (t.taste) lines.push({ head: 'Вкус', text: `${t.taste}` });
-    lines.push({ head: 'Запах', text: 'дым печей, дёготь колёс, конский пот — реконструкция: источник запахов не называет' });
+    lines.push({ head: 'Запах', text: 'дым печей, дёготь колёс, конский пот' }, { head: 'Откуда запах', text: 'Реконструкция: источник запахов не называет.' });
     if (t.quote) lines.push({ head: 'Свидетельство', text: t.quote });
     lines.push({ head: 'Источник', text: t.source });
     const ph = this.data.phases.find((p) => p.phase === this.phaseNow);
-    if (ph) lines.push({ head: 'Улица в этот день', text: `${ph.says} (${ph.source})` });
+    if (ph) lines.push({ head: 'Улица в этот день', text: ph.says }, { head: 'Источник дня', text: ph.source });
     const line = t.does ? `${t.name}: ${t.does.split(';')[0]}.` : `${t.name}.`;
     return { kick: 'На улице 1812 г.', title: t.name, line, lines, evidence: t.evidence, evidenceText: t.evidence === 'mentioned' && t.note ? t.note : 'тип — по листу или странице; место и путь — реконструкция' };
   }

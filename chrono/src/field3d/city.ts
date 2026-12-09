@@ -212,7 +212,7 @@ export class City {
     if (!m) return;
     const g = this.g, gates = m.towers.filter((t) => t.gate);
     for (const w of m.walls) {
-      const card = this.card({ kick: 'Стена по плану', title: w.name, lines: [{ head: 'Что это', text: `Крепостная стена по следу плана; высота ${w.height} м, толщина ${w.thickness} м — по файлу плана (источник — в «Вид и слои»).` }], evidence: 'documented', evidenceText: 'след стены — по плану; высота и толщина — по файлу плана, там же сказано, откуда они' });
+      const card = this.card({ kick: 'Стена по плану', title: w.name, lines: [{ head: 'Что это', text: `Крепостная стена: высота ${w.height} м, толщина ${w.thickness} м.` }, { head: 'Откуда', text: 'След стены — по плану; высота и толщина — по файлу плана, где назван их источник.' }], evidence: 'documented', evidenceText: 'след стены — по плану; высота и толщина — по файлу плана, там же сказано, откуда они' });
       for (let k = 0; k < w.pts.length - 1; k++) {
         const a = w.pts[k]!, b = w.pts[k + 1]!, L = Math.hypot(b.x - a.x, b.z - a.z), n = Math.max(1, Math.ceil(L / 8));
         for (let i = 0; i < n; i++) {
@@ -911,7 +911,7 @@ export class City {
     for (const q of this.c.squares) {
       const poly = q.poly ?? q.kremlin;
       if (!(poly && inside(x, z, poly)) && !(q.at && Math.hypot(q.at.x - x, q.at.z - z) < 70)) continue;
-      return { kick: 'Площадь', title: q.name, lines: [{ head: 'Где', text: q.placed }, ...q.sources.map((s) => ({ head: `Источник · ${s.flag}`, text: `${s.cite}: ${s.says}` })), ...(q.note ? [{ head: 'Достоверность', text: q.note }] : [])], evidence: q.evidence, evidenceText: 'мощение и место' };
+      return { kick: 'Площадь', title: q.name, lines: [{ head: 'Где', text: q.placed }, ...q.sources.map((s) => ({ head: 'В источнике', text: s.says })), ...q.sources.map((s) => ({ head: `Источник · ${s.flag}`, text: `${s.cite}: ${s.says}` })), ...(q.note ? [{ head: 'Достоверность', text: q.note }] : [])], evidence: q.evidence, evidenceText: 'мощение и место' };
     }
     let best = 40, st: CityLayer['streets'][number] | null = null;
     for (const s of this.c.streets) for (let k = 0; k < s.line.length - 1; k++) {
@@ -921,10 +921,12 @@ export class City {
     }
     if (!st) return null;
     return { kick: `Улица на плане ${this.c.planDate} г.`, title: st.name, lines: [
-      { head: 'Где', text: `Полоса между кварталами на плане ${this.c.planDate} г. (после пожара 1812 г. и восстановления); ось — путь по бумаге улицы между концами, прочитанными с листа; привязка плана ±50 м.` },
+      { head: 'Где', text: `Улица между кварталами на плане ${this.c.planDate} г.` },
+      { head: 'Привязка', text: `Полоса между кварталами на плане ${this.c.planDate} г. (после пожара 1812 г. и восстановления); ось — путь по бумаге улицы между концами, прочитанными с листа; привязка плана ±50 м.` },
       { head: 'Почему это имя', text: `${st.named[0]!.toUpperCase()}${st.named.slice(1)}${st.label ? `; ${st.label}` : ''}. Имя у полосы на плане не подписано — это реконструкция с основанием.` },
-      ...st.in1812.map((s) => ({ head: `В рассказе о 1812 г. · ${s.flag}`, text: `${s.cite}: ${s.says}` })),
-      ...st.after.map((s) => ({ head: `После 1812 г. · ${s.flag}`, text: `${s.cite}: ${s.says}` })),
+      ...st.in1812.map((s) => ({ head: 'В рассказе о 1812 г.', text: s.says })),
+      ...st.after.map((s) => ({ head: 'После 1812 г.', text: s.says })),
+      ...[...st.in1812, ...st.after].map((s) => ({ head: `Источник · ${s.flag}`, text: `${s.cite}: ${s.says}` })),
       { head: 'Мостовая', text: this.c.paving?.note ?? 'реконструкция' }], evidence: 'reconstruction', evidenceText: 'место — по плану; имя и мостовая — реконструкция с основанием' };
   }
 

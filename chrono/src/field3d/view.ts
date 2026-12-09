@@ -966,8 +966,9 @@ export class FieldView {
     /* a landmark drawn in high detail: what of its look is reconstruction, what a source says changed after 1812 */
     const look = landmarkNote(c.title);
     const lines = look ? [...c.lines.filter((l) => l.head !== 'Облик'), { head: 'Облик в 1812 г.', text: look }] : c.lines;
-    for (const l of lines) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.head; dd.textContent = l.text; dl.append(dt, dd); }
-    box.append(x, k, h, dl, this.evidenceFold(c.evidence, c.evidenceText));
+    const { story, more } = knowledge(lines);
+    for (const l of story) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.head; dd.textContent = l.text; dl.append(dt, dd); }
+    box.append(x, k, h, dl, this.evidenceFold(c.evidence, c.evidenceText, more));
   }
   /** A figure or a cart of the street (field3d/life.ts): one phrase to read in a few seconds, the rest under «подробнее». */
   private showLifeCard(c: LifeCard): void {
@@ -981,16 +982,23 @@ export class FieldView {
     one.textContent = c.line;
     const more = document.createElement('details'), sum = document.createElement('summary'), dl = document.createElement('dl');
     sum.textContent = 'подробнее';
-    for (const l of c.lines) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.head; dd.textContent = l.text; dl.append(dt, dd); }
+    const split = knowledge(c.lines);
+    for (const l of split.story) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.head; dd.textContent = l.text; dl.append(dt, dd); }
     more.append(sum, dl);
-    box.append(x, k, h, one, more, this.evidenceFold(c.evidence, c.evidenceText));
+    box.append(x, k, h, one, more, this.evidenceFold(c.evidence, c.evidenceText, split.more));
   }
   /** How firm a card's facts are: the layer of knowledge, folded under «Источник» (решение автора проекта 8 декабря 2026 г.). */
-  private evidenceFold(evidence: Evidence, text: string): HTMLElement {
+  private evidenceFold(evidence: Evidence, text: string, more: { head: string; text: string }[] = []): HTMLElement {
     const d = document.createElement('details'), sum = document.createElement('summary'), p = document.createElement('p');
     d.className = 'cg-src-fold'; sum.className = 'cg-src-btn'; sum.textContent = 'Источник';
     p.className = `cg-g-men cg-ev cg-ev-${evidence}`; p.textContent = `Достоверность: ${EVIDENCE_RU[evidence]} (${text}).`;
-    d.append(sum, p);
+    d.append(sum);
+    if (more.length) {
+      const dl = document.createElement('dl');
+      for (const l of more) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.head; dd.textContent = l.text; dl.append(dt, dd); }
+      d.append(dl);
+    }
+    d.append(p);
     return d;
   }
   /** The side a point belongs to: the side of the record that stands nearest it. */
@@ -1314,26 +1322,29 @@ export class FieldView {
     const title = p.kind === 'place' ? p.f.name : p.kind === 'unit' ? p.x.u.name : p.who;
     const placed = p.kind === 'place' ? p.f.placed : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.placed ?? '' : `${p.place}. ${p.placed}`;
     const km = p.kind === 'place' ? roughKm(p.f.placed) : p.kind === 'unit' ? roughKm(placed) : roughKm(p.placed);
-    el.innerHTML = `<p class="cg-g-kick">${p.kind === 'unit' ? 'Часть по записи' : p.kind === 'hq' ? 'Ставка по записи' : 'Место по записи'}</p><h3></h3><p class="cg-g-placed"></p>${km ? `<p class="cg-g-km">Место приблизительно: круг на земле — ${km.toLocaleString('ru-RU')} км.</p>` : ''}<p class="cg-g-src"></p>`;
+    el.innerHTML = `<p class="cg-g-kick">${p.kind === 'unit' ? 'Часть по записи' : p.kind === 'hq' ? 'Ставка по записи' : 'Место по записи'}</p><h3></h3><p class="cg-g-placed"></p><p class="cg-g-src"></p>`;
     (el.querySelector('h3') as HTMLElement).textContent = title;
     (el.querySelector('.cg-g-placed') as HTMLElement).textContent = placed;
-    /* the record's edition, page, marks and how firm its place is: one touch, unfolding in the sheet */
+    /* the record's edition, page, marks, how firm its place is, the circle of its error and how its figures are drawn: one touch,
+       unfolding in the sheet (решение автора проекта 8 декабря 2026 г.) */
     const ev = p.kind === 'place' ? p.f.evidence : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.evidence : undefined;
     const au = p.kind === 'unit' ? this.army?.of(p.x.u.id) : undefined;
-    if (prov) (el.querySelector('.cg-g-src') as HTMLElement).append(sourceButton(this.o.ix, { about: title, provenance: [prov], ...(ev ? { evidence: ev } : {}),
-      ...(au?.source ? { note: `Численность — ${au.source.what}: ${au.source.cite}.` } : {}) }));
+    const notes: string[] = [];
+    if (km) notes.push(`Место приблизительно: круг на земле — ${km.toLocaleString('ru-RU')} км.`);
     if (au) {
+      const n = au.men.toLocaleString('ru-RU');
+      notes.push(au.source ? `На земле ${n} фигур — по записи части: ${au.source.men.toLocaleString('ru-RU')} (${au.source.what}).` : `На земле ${n} фигур — условная схема: численности этой части в пакете нет.`);
+      if (au.guns) notes.push(`С нею ${au.guns} орудий и ${au.gunners} человек прислуги — схема (артиллерия части в пакете не расписана).`);
+      notes.push(au.plate ? `Форма — образец: «${au.plate.name}» (${au.plate.army}), не форма именно этой части.` : 'Форма не раскрашена: образца в альбоме пакета нет.');
+    }
+    const provs = [...(prov ? [prov] : []), ...(au?.source ? [au.source.provenance] : [])];
+    if (provs.length) (el.querySelector('.cg-g-src') as HTMLElement).append(sourceButton(this.o.ix, { about: title, provenance: provs, ...(ev ? { evidence: ev } : {}), ...(notes.length ? { note: notes.join(' ') } : {}) }));
+    if (au) {
+      /* on the screen: how many men, in a line */
       const men = document.createElement('p');
       men.className = 'cg-g-men';
-      const n = au.men.toLocaleString('ru-RU');
-      men.textContent = au.source
-        ? `На земле ${n} фигур — по записи части: ${au.source.men.toLocaleString('ru-RU')} (${au.source.what}).`
-        : `На земле ${n} фигур — условная схема: численности этой части в пакете нет.`;
-      if (au.guns) men.textContent += ` С нею ${au.guns} орудий и ${au.gunners} человек прислуги — схема (артиллерия части в пакете не расписана).`;
-      const dress = document.createElement('p');
-      dress.className = 'cg-g-men';
-      dress.textContent = au.plate ? `Форма — образец: «${au.plate.name}» (${au.plate.army}), не форма именно этой части.` : 'Форма не раскрашена: образца в альбоме пакета нет.';
-      el.querySelector('.cg-g-src')!.before(men, dress);
+      men.textContent = `${(au.source?.men ?? au.men).toLocaleString('ru-RU')} человек${au.guns ? `, ${au.guns} орудий` : ''}`;
+      el.querySelector('.cg-g-src')!.before(men);
     }
     el.setAttribute('aria-label', title);
     const sum = p.kind === 'hq' ? this.persons?.summary(p.who, this.sec / 60) : null;
@@ -1876,7 +1887,10 @@ export class FieldView {
     x.addEventListener('click', () => { box.hidden = true; });
     const dl = document.createElement('dl');
     for (const l of card.lines) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.label; dd.textContent = l.text; dl.append(dt, dd); }
-    box.append(x, h, dl);
+    /* the editions, pages, marks and what of the figure is ours: one touch away, under its lines */
+    const src = document.createElement('p'); src.className = 'cg-g-src';
+    src.append(sourceButton(this.o.ix, { about: card.title, provenance: card.provenance, note: card.note }));
+    box.append(x, h, dl, src);
   }
   private hit(e: MouseEvent): THREE.Vector3 | null {
     const g = this.ground;
@@ -1902,6 +1916,14 @@ export class FieldView {
 
 }
 
+/** A card's lines parted into the story (on the screen) and the layer of knowledge (under «Источник», решение автора проекта
+    8 декабря 2026 г.): where a line was read, how firm it is, what of it is ours, how the plan was tied. */
+const KNOWLEDGE = /^(Откуда|Образец|Источник|Достоверность|Облик|Почему это имя|Мостовая|Привязка)/;
+function knowledge(lines: readonly { head: string; text: string }[]): { story: { head: string; text: string }[]; more: { head: string; text: string }[] } {
+  const story: { head: string; text: string }[] = [], more: { head: string; text: string }[] = [];
+  for (const l of lines) (KNOWLEDGE.test(l.head) || / · [VSU]$/.test(l.head) ? more : story).push(l);
+  return { story, more };
+}
 /** the town's paving texture before it loads (or on a ground without a town): one empty texel */
 const CITY_NONE = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THREE.RGBAFormat);
 CITY_NONE.needsUpdate = true;

@@ -15,7 +15,7 @@ import * as THREE from 'three';
 import { DRILL, legPlan, metres, type Stage, unitsAt, type UnitAt } from '../core/battle';
 import type { EraIndex } from '../core/era';
 import { isoToJdn } from '../core/calendar';
-import type { BattleUnit, FactionId, TacticalBattle, UniformPlate } from '../types/chronoglobe';
+import type { BattleUnit, FactionId, TacticalBattle, Provenance, UniformPlate } from '../types/chronoglobe';
 import { fromPlate, MATERIAL } from './common';
 import { type Crowd, type Fallen, type Formation, type Gait, hash11, seedOf, type UnitPose, type UnitSpec } from './crowd';
 import { BATTALION_INTERVAL, depthOf, slotOf } from './drill';
@@ -39,7 +39,7 @@ export interface ArmyUnit {
   u: BattleUnit;
   men: number;
   /** the strength's source, or null when the figure is the scheme's */
-  source: { what: string; men: number; cite: string } | null;
+  source: { what: string; men: number; provenance: Provenance } | null;
   plate: UniformPlate | null;
   parts: Part[];
   /** the batteries drawn with it (a scheme): guns and their crews, not counted in `men` */
@@ -65,6 +65,9 @@ const HEADGEAR: Record<string, Headgear> = { shako: 'shako', kiver: 'kiver', bea
 /** What the card «Что здесь точно, а что — нет» says of the armies (the engine's own account, kept with the engine). */
 /* men to a company, for the count of officers drawn (three to a company): ours — a round figure between the establishments */
 const COMPANY = 120;
+/** What a touch on a figure shows: short lines for the screen, the sources and the editors' notes for «Источник». */
+export interface FigureCard { title: string; lines: { label: string; text: string }[]; provenance: Provenance[]; note: string }
+
 export const ARMY_NOTES: readonly string[] = [
   'Знаки частей стоят там, куда их ставят записи плана, между записями — по прямой, и к минуте записи часть всегда на месте. Шаг — по уставу, где устав называет число: шаг в два фута (0,65 м), походом по дороге 85–90 шагов в минуту, скорым шагом 100 (французский устав 1 августа 1791 г., с. 22, 65, 130, 189–190); конь шагом 50–55, рысью 100–110, галопом 160–170 туазов в минуту (французский устав конницы 1788 г., с. 120); в атаку — рысью, после 500–600 шагов галопом, за 80–100 шагов «марш! марш!» (русский устав кавалерии 1797 г., с. 40). Реконструкция: последние 120 м атаки бегом (3 м/с), колонна к атаке строится в 600 м от цели, перестроение — 2,5 минуты, рысь — с 600 м, карьер — 8 м/с; один устав для обеих армий (русский пехотный устав 1797 г. даёт шаг не более ¾ аршина и 75 шагов в минуту — для церемониального марша).',
   'Строй: три шеренги, фут от груди до спины переднего (1791, с. 7); в колонне к атаке — дивизии по три шеренги, три шага между ними (с. 169); в походной колонне шеренги разомкнуты до трёх футов (с. 129), и солдаты идут не в ногу; между развёрнутыми батальонами 8 туазов (с. 330). Реконструкция: ширина ряда 0,62 м, восемь человек в ряд на походе, вторая линия в 230 м за первой. Офицеры и унтер-офицеры — у своих рот: капитан на правом фланге у первой шеренги, поручики и трое сержантов — в двух шагах за третьей (с. 8–9); одна рота на 120 человек, шпага и шарф — реконструкция. Цвета, которых лист формы не называет (ранец, чепрак, этишкет), — нейтральный тон: реконструкция. Каждое перестроение проходит пешком: человек идёт со своего места на новое, поворачиваясь туда, куда идёт; нога ставится на землю и не скользит.',
@@ -139,7 +142,7 @@ export class Army {
       const f = u.unitId ? ix.forces.get(u.unitId) : undefined;
       const near = (f?.strength ?? []).filter((s) => s.men && s.date && isoToJdn(s.date) >= day0 - 3 && isoToJdn(s.date) <= day1)
         .sort((x, y) => (x.provenance.certainty === 'V' ? 0 : 1) - (y.provenance.certainty === 'V' ? 0 : 1));
-      if (near[0]) source = { what: near[0].what, men: near[0].men!, cite: near[0].provenance.citationDetail };
+      if (near[0]) source = { what: near[0].what, men: near[0].men!, provenance: near[0].provenance };
       const horse = u.arm === 'cavalry' || u.arm === 'cossacks';
       const plate = this.plateFor(u, plates);
       const head: Headgear = plate ? HEADGEAR[plate.drawing.headgear] ?? 'none' : u.arm === 'militia' || u.arm === 'cossacks' ? 'none' : u.side === 'russia' ? 'kiver' : 'shako';
@@ -611,7 +614,7 @@ export class Army {
   /** The figure a ray from the eye meets first (men within 250 m of the eye), and what the paused field's card says of it: the
    *  unit, its strength and the source, the plate its dress is drawn from (a sample of its arm, not the unit's own) with the
    *  edition, the weapon's record, the men it has lost by this second (a reconstruction under the documented losses). */
-  inspect(origin: THREE.Vector3, dir: THREE.Vector3, sec: number): { title: string; lines: { label: string; text: string }[] } | null {
+  inspect(origin: THREE.Vector3, dir: THREE.Vector3, sec: number): FigureCard | null {
     const d2 = dir.x * dir.x + dir.z * dir.z;
     if (d2 < 1e-9) return null;
     let best: { t: number; a: ArmyUnit; part: Part; man: number } | null = null;
@@ -634,24 +637,30 @@ export class Army {
     }
     if (!best) return null;
     const { a, part } = best, u = a.u, ix = this.ix;
-    const what = part.kind === 'gun' ? 'орудие батареи' : part.kind === 'crew' ? 'прислуга батареи' : part.kind === 'team' ? 'упряжка орудия (четыре лошади, ездовой на левой лошади каждой пары — реконструкция)' : part.kind === 'skirm' ? 'стрелок' : part.kind === 'horse' ? (u.arm === 'cossacks' ? 'казак' : 'всадник') : 'пехотинец';
-    const cite = (p: { sourceId: string; citationDetail: string; certainty: string }): string => {
-      const src = ix.source(p.sourceId);
-      return `${src ? `${src.authorOrInstitution}. ${src.title}` : p.sourceId}, ${p.citationDetail} (${p.certainty})`;
-    };
-    const lines: { label: string; text: string }[] = [];
-    lines.push({ label: 'Кто', text: `${what}; ${a.parts.indexOf(part) + 1}-я из ${a.parts.length} частей на земле` });
-    lines.push({ label: 'Численность', text: a.source ? `${a.source.men.toLocaleString('ru-RU')} — ${a.source.what} (${a.source.cite})` : `${a.men.toLocaleString('ru-RU')} — условная схема по уровню части: записи численности в пакете нет` });
-    if (part.kind === 'foot' && part.spec.officers) lines.push({ label: 'Офицеры и унтер-офицеры', text: `по ${part.spec.officers / 6 * 3} тех и других при батальоне, сверх числа солдат. В развёрнутом строю капитан — на правом фланге роты у первой шеренги; поручик и подпоручик — в двух шагах за третьей шеренгой, за серединой второго и первого отделения; фельдфебель (sergent-major) — за правым флангом второго отделения, второй и третий сержанты — за левым флангом второго и первого; сержанты держат ружьё в правой руке (французский устав 1 августа 1791 г., с. 8–9). Реконструкция: одна рота на ${COMPANY} человек; шпага, шарф и эполеты офицера; цвет шарфа таблицы мундиров не называют — он дан нейтральным тоном.` });
+    /* the card says the story in short lines; the editions, pages and marks, and what of it is ours, are behind «Источник»
+       (решение автора проекта 8 декабря 2026 г.) */
+    const what = part.kind === 'gun' ? 'орудие батареи' : part.kind === 'crew' ? 'прислуга батареи' : part.kind === 'team' ? 'упряжка орудия' : part.kind === 'skirm' ? 'стрелок' : part.kind === 'horse' ? (u.arm === 'cossacks' ? 'казак' : 'всадник') : 'пехотинец';
+    const lines: { label: string; text: string }[] = [], provenance: Provenance[] = [], notes: string[] = [];
+    lines.push({ label: 'Кто', text: `${what} · ${a.parts.indexOf(part) + 1}-я из ${a.parts.length} частей на земле` });
+    if (part.kind === 'team') notes.push('Упряжка: четыре лошади, ездовой на левой лошади каждой пары — реконструкция.');
+    if (a.source) { lines.push({ label: 'Численность', text: `${a.source.men.toLocaleString('ru-RU')} — ${a.source.what}` }); provenance.push(a.source.provenance); }
+    else { lines.push({ label: 'Численность', text: `около ${a.men.toLocaleString('ru-RU')} — по уровню части` }); notes.push('Численность: записи этой части в пакете нет — условная схема по уровню части (корпус — 16 батальонов по 500, дивизия — 8…).'); }
+    if (part.kind === 'foot' && part.spec.officers) {
+      lines.push({ label: 'Офицеры', text: `по ${part.spec.officers / 6 * 3} офицеров и унтер-офицеров при батальоне: капитан — на правом фланге роты, поручики и сержанты — за третьей шеренгой` });
+      notes.push(`Офицеры и унтер-офицеры: места в строю — по французскому уставу 1 августа 1791 г., с. 8–9 (поручик и подпоручик — в двух шагах за третьей шеренгой, фельдфебель — за правым флангом второго отделения, сержанты держат ружьё в правой руке). Реконструкция: одна рота на ${COMPANY} человек; шпага, шарф и эполеты офицера; цвет шарфа таблицы мундиров не называют — он дан нейтральным тоном.`);
+    }
     const plate = a.plate;
     if (plate && part.kind !== 'gun' && part.kind !== 'crew' && part.kind !== 'team') {
       const dress = plate.parts.filter((x) => ['coat', 'collar', 'cuffs', 'lapels', 'trousers', 'headgear'].includes(x.part)).map((x) => x.text).slice(0, 4).join('; ');
-      lines.push({ label: 'Мундир', text: `образец «${plate.name}» (${plate.army}, ${plate.year}) — не форма именно этой части${dress ? `: ${dress}` : ''}. Источник: ${cite(plate.provenance)}. Чего лист не называет (ранец, чепрак, этишкет, шарф офицера), — нейтральный тон: реконструкция.` });
-    } else lines.push({ label: 'Мундир', text: 'образца для этой части в альбоме пакета нет: сукно, кожа и металл — нейтральные тона, реконструкция' });
+      lines.push({ label: 'Мундир', text: `по листу «${plate.name}» (${plate.year})${dress ? `: ${dress}` : ''}` });
+      provenance.push(plate.provenance);
+      notes.push(`Мундир: лист «${plate.name}» (${plate.army}, ${plate.year}) — образец рода войск, не форма именно этой части. Чего лист не называет (ранец, чепрак, этишкет, шарф офицера), — нейтральный тон: реконструкция.`);
+    } else notes.push('Мундир: образца для этой части в альбоме пакета нет — сукно, кожа и металл даны нейтральными тонами (реконструкция).');
     const kinds = part.kind === 'gun' || part.kind === 'crew' || part.kind === 'team' ? ['cannon', 'unicorn'] : part.kind === 'horse' ? (plate?.drawing.weapon === 'lance' ? ['lance'] : ['sword', 'sabre']) : ['musket'];
     const arm = [...ix.equipment.values()].find((e) => kinds.includes(e.kind) && e.sides.includes(u.side));
-    lines.push({ label: 'Оружие', text: arm ? `«${arm.name}»${arm.year ? `, ${arm.year}` : ''}. Источник: ${cite(arm.provenance)}` : 'записи об оружии этой стороны и рода войск в пакете нет' });
-    lines.push({ label: 'Выбыло к этой минуте', text: `${this.fallenBy(u.id, sec).toLocaleString('ru-RU')} из ${(a.men + a.gunners).toLocaleString('ru-RU')} — реконструкция под документированными потерями стороны` });
-    return { title: u.name, lines };
+    if (arm) { lines.push({ label: 'Оружие', text: `«${arm.name}»${arm.year ? `, ${arm.year}` : ''}` }); provenance.push(arm.provenance); }
+    lines.push({ label: 'Выбыло к этой минуте', text: `${this.fallenBy(u.id, sec).toLocaleString('ru-RU')} из ${(a.men + a.gunners).toLocaleString('ru-RU')}` });
+    notes.push('Выбывшие — реконструкция под документированными потерями стороны: не больше нижней из цифр потерь за сражение.');
+    return { title: u.name, lines, provenance, note: notes.join(' ') };
   }
 }
