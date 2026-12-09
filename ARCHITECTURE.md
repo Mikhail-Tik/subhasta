@@ -1526,3 +1526,29 @@ its first screen that the page is a film.
 - **The budgets** (`tools/measure.mjs`): the first screen (page + whatever is asked for before `__chrono.firstFrame`, pictures of
   the relief apart) ≤ 1500 KB, each part ≤ 1000 KB, the preview ≤ 200 files; the Moscow ground view is printed for the record.
 
+
+## 51. v63: the yards; Paris on the ground, two moments on one file (9 December 2026)
+
+- **Yards** (`city.ts` `buildYards`, after every house): each lot (`YardLot`) runs from its house into the quarter to the quarter's middle
+  (ray-cast against the quarter's outline; no deeper than 60 m, a manor's 90). By the lot's kind and a fixed seed: a wing and services
+  behind a stone house, a shed (and a bath) behind a wooden one, a store behind shops, service wings behind a manor; fences on the lot's
+  side and back. A stone quarter's deep middle gets court blocks in jittered rows; other deep middles are orchards. `City.yardMask`
+  (RGBA 1024² over the paving's rectangle: r trodden yard, g beds, b orchard, a the lot's direction) → `uYard` in ground.ts;
+  `cover.setGardens` → fruit trees (trees.ts, kind 4) only inside orchards.
+- **Two moments on one file.** `readPlan(raw, g, on)` keeps only what stood on the ISO day `on` (`since`, `until` on walls, towers,
+  buildings, castles); view.ts passes the battle's date. Paris: the battle `bastille` (14 July 1789, chapter «Корни») and `paris`
+  (30–31 March 1814, chapter «Париж») share `paris-ground.png` and `paris-plan1812.json`.
+- **A castle** (`Masonry.castles`, works.ts): towers (lathes from the moat's floor), curtains to their height round open courts
+  (`ShapeUtils.triangulateShape`, the body set out so the courts lie inside), the dry moat (its floor; `castleCut` → `uCut*`: the land
+  is discarded over moat-less-body), the outer wall from the floor up past the street, the bastion with its garden, the drawbridge
+  (raised). city.ts adds the moat and the bastion as solids (no house, no walk) with the castle's card.
+- **Paris houses**: `CityLayer.style = 'paris'` — every lot a stone house 7.5–16 m wide, wall to wall in a close-built quarter, 4–5
+  storeys there and 2–4 in a quarter of gardens (`parisHouse`: shops or a carriage gate, tall windows, a balcony now and then, cornice,
+  `mansard` of slate or old tile with dormers, a stack on the party wall; far out the body, the mansard and dark bands); stone walls for
+  fences; the yards in the Paris palette. `CityLayer.heart` + `nearRadius`: where the houses are drawn whole (the Bastille, 600 m).
+- Paris tools: `tools/terrain_paris.py` → `tools/tie_paris.py` (de Fer 1705, LOC 2001620493, by the Seine: 0.995 m/px, turn −27.9°,
+  ±70 m) → `tools/blocks_paris.py <jp2> --write` (the engraving's quarters: stipple and hatch inside outlines, streets as the sheet's
+  clean paper with the names lifted off; today's water, the castle's moat and three open grounds kept out; 486 quarters) →
+  `tools/plan_paris.py` (the castle from the plan of 1789 laid on the sheet of 1705, buildings with `since`/`until`, the town, the
+  paving `paris-city1705.png`, the anchors of the scene «Взятие Бастилии» in the manifest entry `bastille`) → `tools/gen_depth_1812.py`
+  (reads `data/research/v63/*.json`). Run `plan_paris.py` after `terrain_paris.py`: the manifest's anchors are written by the former.

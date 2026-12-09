@@ -438,6 +438,381 @@
     "ground": "356497c60eb8ab343396fbd8a668f4019927a21d95017ec66ea097f6cd209c44",
     "streams": "89c6d46f68c9ba030c9987b08cc0daedc1db13e5de0031c4dda64d228663cb0b"
    }
+  },
+  {
+   "battleId": "paris",
+   "name": "Париж: Сена, Лувр и Тюильри, высоты Монмартра и Бельвиля",
+   "files": {
+    "ground": "field/paris-ground.png",
+    "streams": "field/paris-streams.json"
+   },
+   "grid": {
+    "cols": 721,
+    "rows": 325,
+    "north": 48.905,
+    "west": 2.225,
+    "stepLat": 0.0002777777777777778,
+    "stepLng": 0.0002777777777777778,
+    "pixel": "point",
+    "cellMetres": [
+     20.321,
+     30.888
+    ]
+   },
+   "origin": {
+    "lat": 48.86,
+    "lng": 2.325
+   },
+   "bbox": [
+    48.815,
+    48.905,
+    2.225,
+    2.425
+   ],
+   "bboxWanted": [
+    48.815,
+    48.905,
+    2.225,
+    2.425
+   ],
+   "heights": {
+    "base": 0.0,
+    "unit": 0.01,
+    "encoding": "uint16, centimetres above base, rows from north to south; in a grid file (tools/gridfile.py): planar differences, zig-zag, two byte planes, deflate",
+    "min": 14.86,
+    "max": 125.47,
+    "datum": "над уровнем моря, по геоиду модели Copernicus DEM"
+   },
+   "marks": {
+    "1": "современный покров снят оценкой (город, парки)",
+    "2": "полоса края покрова, заполнена с обеих сторон",
+    "4": "вода: Сена сегодня (набережные и уровень XIX–XX вв., не 1789 и не 1814 г.)",
+    "8": "водоток по рельефу (расчёт стока), не по плану эпохи",
+    "16-240": "класс водотока: log2 площади водосбора"
+   },
+   "stats": {
+    "coverShare": 0.881,
+    "waterShare": 0.028,
+    "stepMedian": 8.1,
+    "stepIQR": [
+     4.3,
+     12.5
+    ],
+    "stepSamples": 1919,
+    "streamKm2": 0.4
+   },
+   "source": {
+    "title": "Copernicus DEM GLO-30 (Copernicus WorldDEM-30), тайл N48 E002",
+    "author": "DLR e.V., Airbus Defence and Space GmbH; Европейский союз и ЕКА (программа Copernicus)",
+    "kind": "набор картографических данных",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N48_00_E002_00_DEM/Copernicus_DSM_COG_10_N48_00_E002_00_DEM.tif",
+    "licence": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "sha256": "ab7221e97ae847e58cac3a6be171d71ada234a493c4db20b9e7cf9bce1a44cd0",
+    "file": "вырезка тайла той же сетки (без пересчёта)",
+    "notice": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+    "what": "цифровая модель поверхности (радар TanDEM-X, съёмка 2010–2015 гг.): в лесах и городе — верх крон и крыш"
+   },
+   "method": [
+    "Квадрат ≈ 14,6 × 10,0 км вокруг Лувра: от Шайо до Венсенского леса, от Монпарнаса до Монмартра и Бельвиля.",
+    "Точки модели через 1″ по широте и долготе (≈ 31 × 20 м) — те, что дала съёмка, без пересчёта.",
+    "Сегодняшний город снят оценкой: высота застройки измерена на её краях и снята; в центре высота земли — оценка с точностью до нескольких метров.",
+    "Вода — сегодняшняя Сена по ровной воде модели и по её уровню (в пределах 1 м): острова и берега XVIII в. были иными (остров Лувье присоединён к берегу в XIX в.) — это не исправлено.",
+    "Водотоки — по стоку с рельефа (понижения залиты, сток к круче из 8 соседей, водосбор от 0,4 км²)."
+   ],
+   "voice": false,
+   "sha256": {
+    "heights": "381a3ed05b00670fb31eeefd327907c19601509978a5e008d598962fdef6b151",
+    "marks": "d14764c507446dc4755bda27f5bb2efb8f94085e35a80b98ffefc579eb988996",
+    "ground": "59ab16f117726486a61631dac3fbf4bcbdd92f7c5a7d8d58c52d14424b0bf55d",
+    "streams": "6bb41016c502e6b095afbb1da1dc9b548665bf0e2e8014dc86b2050849b47f08"
+   }
+  },
+  {
+   "battleId": "bastille",
+   "name": "Париж: Бастилия и Сент-Антуанское предместье, 14 июля 1789 г.",
+   "files": {
+    "ground": "field/paris-ground.png",
+    "streams": "field/paris-streams.json"
+   },
+   "grid": {
+    "cols": 721,
+    "rows": 325,
+    "north": 48.905,
+    "west": 2.225,
+    "stepLat": 0.0002777777777777778,
+    "stepLng": 0.0002777777777777778,
+    "pixel": "point",
+    "cellMetres": [
+     20.321,
+     30.888
+    ]
+   },
+   "origin": {
+    "lat": 48.86,
+    "lng": 2.325
+   },
+   "bbox": [
+    48.815,
+    48.905,
+    2.225,
+    2.425
+   ],
+   "bboxWanted": [
+    48.815,
+    48.905,
+    2.225,
+    2.425
+   ],
+   "heights": {
+    "base": 0.0,
+    "unit": 0.01,
+    "encoding": "uint16, centimetres above base, rows from north to south; in a grid file (tools/gridfile.py): planar differences, zig-zag, two byte planes, deflate",
+    "min": 14.86,
+    "max": 125.47,
+    "datum": "над уровнем моря, по геоиду модели Copernicus DEM"
+   },
+   "marks": {
+    "1": "современный покров снят оценкой (город, парки)",
+    "2": "полоса края покрова, заполнена с обеих сторон",
+    "4": "вода: Сена сегодня (набережные и уровень XIX–XX вв., не 1789 и не 1814 г.)",
+    "8": "водоток по рельефу (расчёт стока), не по плану эпохи",
+    "16-240": "класс водотока: log2 площади водосбора"
+   },
+   "stats": {
+    "coverShare": 0.881,
+    "waterShare": 0.028,
+    "stepMedian": 8.1,
+    "stepIQR": [
+     4.3,
+     12.5
+    ],
+    "stepSamples": 1919,
+    "streamKm2": 0.4
+   },
+   "source": {
+    "title": "Copernicus DEM GLO-30 (Copernicus WorldDEM-30), тайл N48 E002",
+    "author": "DLR e.V., Airbus Defence and Space GmbH; Европейский союз и ЕКА (программа Copernicus)",
+    "kind": "набор картографических данных",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N48_00_E002_00_DEM/Copernicus_DSM_COG_10_N48_00_E002_00_DEM.tif",
+    "licence": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "sha256": "ab7221e97ae847e58cac3a6be171d71ada234a493c4db20b9e7cf9bce1a44cd0",
+    "file": "вырезка тайла той же сетки (без пересчёта)",
+    "notice": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+    "what": "цифровая модель поверхности (радар TanDEM-X, съёмка 2010–2015 гг.): в лесах и городе — верх крон и крыш"
+   },
+   "method": [
+    "Квадрат ≈ 14,6 × 10,0 км вокруг Лувра: от Шайо до Венсенского леса, от Монпарнаса до Монмартра и Бельвиля.",
+    "Точки модели через 1″ по широте и долготе (≈ 31 × 20 м) — те, что дала съёмка, без пересчёта.",
+    "Сегодняшний город снят оценкой: высота застройки измерена на её краях и снята; в центре высота земли — оценка с точностью до нескольких метров.",
+    "Вода — сегодняшняя Сена по ровной воде модели и по её уровню (в пределах 1 м): острова и берега XVIII в. были иными (остров Лувье присоединён к берегу в XIX в.) — это не исправлено.",
+    "Водотоки — по стоку с рельефа (понижения залиты, сток к круче из 8 соседей, водосбор от 0,4 км²)."
+   ],
+   "voice": false,
+   "sha256": {
+    "heights": "381a3ed05b00670fb31eeefd327907c19601509978a5e008d598962fdef6b151",
+    "marks": "d14764c507446dc4755bda27f5bb2efb8f94085e35a80b98ffefc579eb988996",
+    "ground": "59ab16f117726486a61631dac3fbf4bcbdd92f7c5a7d8d58c52d14424b0bf55d",
+    "streams": "6bb41016c502e6b095afbb1da1dc9b548665bf0e2e8014dc86b2050849b47f08"
+   },
+   "anchors": {
+    "what": "опорные точки сцены «Взятие Бастилии»: ворота, мосты, башни, дворы, улица — для камеры художника; высота — над улицей, м",
+    "points": [
+     {
+      "id": "tower-1",
+      "name": "Tour du Puits (Колодезная)",
+      "kind": "tower",
+      "at": [
+       48.854188,
+       2.368732
+      ],
+      "height": 24,
+      "evidence": "documented",
+      "placed": "центр башни по плану 1789 г.; высота — реконструкция"
+     },
+     {
+      "id": "tower-2",
+      "name": "Tour de la Liberté (Свободы)",
+      "kind": "tower",
+      "at": [
+       48.853976,
+       2.368546
+      ],
+      "height": 24,
+      "evidence": "documented",
+      "placed": "центр башни по плану 1789 г.; высота — реконструкция"
+     },
+     {
+      "id": "tower-3",
+      "name": "Tour de la Bertaudière",
+      "kind": "tower",
+      "at": [
+       48.853754,
+       2.368361
+      ],
+      "height": 24,
+      "evidence": "documented",
+      "placed": "центр башни по плану 1789 г.; высота — реконструкция"
+     },
+     {
+      "id": "tower-4",
+      "name": "Tour de la Bazinière",
+      "kind": "tower",
+      "at": [
+       48.853545,
+       2.368178
+      ],
+      "height": 24,
+      "evidence": "documented",
+      "placed": "центр башни по плану 1789 г.; высота — реконструкция"
+     },
+     {
+      "id": "tower-5",
+      "name": "Tour de la Comté",
+      "kind": "tower",
+      "at": [
+       48.853399,
+       2.368585
+      ],
+      "height": 24,
+      "evidence": "documented",
+      "placed": "центр башни по плану 1789 г.; высота — реконструкция"
+     },
+     {
+      "id": "tower-6",
+      "name": "Tour du Trésor (Казны)",
+      "kind": "tower",
+      "at": [
+       48.853579,
+       2.368861
+      ],
+      "height": 24,
+      "evidence": "documented",
+      "placed": "центр башни по плану 1789 г.; высота — реконструкция"
+     },
+     {
+      "id": "tower-7",
+      "name": "Tour de la Chapelle (Часовни)",
+      "kind": "tower",
+      "at": [
+       48.853773,
+       2.36906
+      ],
+      "height": 24,
+      "evidence": "documented",
+      "placed": "центр башни по плану 1789 г.; высота — реконструкция"
+     },
+     {
+      "id": "tower-8",
+      "name": "Tour du Coin (Угловая)",
+      "kind": "tower",
+      "at": [
+       48.854038,
+       2.369148
+      ],
+      "height": 24,
+      "evidence": "documented",
+      "placed": "центр башни по плану 1789 г.; высота — реконструкция"
+     },
+     {
+      "id": "gate",
+      "name": "Ворота замка между башнями № 4 и № 5",
+      "kind": "gate",
+      "at": [
+       48.853431,
+       2.368384
+      ],
+      "height": 0,
+      "evidence": "documented",
+      "placed": "по плану 1789 г. (F) и тексту (с. 7)"
+     },
+     {
+      "id": "drawbridge",
+      "name": "Подъёмный мост через ров (внешний конец)",
+      "kind": "bridge",
+      "at": [
+       48.853326,
+       2.3683
+      ],
+      "height": 0,
+      "evidence": "documented",
+      "placed": "по плану 1789 г. (F, E)"
+     },
+     {
+      "id": "first-bridge",
+      "name": "Первый подъёмный мост (у двора коменданта)",
+      "kind": "bridge",
+      "at": [
+       48.853395,
+       2.367681
+      ],
+      "height": 0,
+      "evidence": "documented",
+      "placed": "по плану 1789 г. (B)"
+     },
+     {
+      "id": "governor-court",
+      "name": "Двор коменданта",
+      "kind": "court",
+      "at": [
+       48.853151,
+       2.368061
+      ],
+      "height": 0,
+      "evidence": "documented",
+      "placed": "по плану 1789 г. (D)"
+     },
+     {
+      "id": "great-court",
+      "name": "Большой двор",
+      "kind": "court",
+      "at": [
+       48.853678,
+       2.36867
+      ],
+      "height": 0,
+      "evidence": "documented",
+      "placed": "по плану 1789 г. (H) и тексту (с. 3)"
+     },
+     {
+      "id": "street-end",
+      "name": "Конец улицы Сент-Антуан у ворот замка",
+      "kind": "street",
+      "at": [
+       48.85369,
+       2.367603
+      ],
+      "height": 0,
+      "evidence": "documented",
+      "placed": "по плану 1789 г. (A) и плану 1705 г."
+     },
+     {
+      "id": "rue-saint-antoine",
+      "name": "Улица Сент-Антуан, в 150 м от замка",
+      "kind": "street",
+      "at": [
+       48.85465,
+       2.365625
+      ],
+      "height": 0,
+      "evidence": "documented",
+      "placed": "по плану 1705 г."
+     },
+     {
+      "id": "arsenal",
+      "name": "Арсенал",
+      "kind": "building",
+      "at": [
+       48.851911,
+       2.36773
+      ],
+      "height": 0,
+      "evidence": "documented",
+      "placed": "по плану 1705 г."
+     }
+    ]
+   }
   }
  ]
 }

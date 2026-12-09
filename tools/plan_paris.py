@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""tools/plan_paris.py — Paris on the measured ground: the Bastille of 14 July 1789 and the Paris of 30–31 March 1814 on one ground.
+
+    python3 -I tools/plan_paris.py
+
+Reads data/research/v63/paris_1789.json and paris_1814.json (the plan of 1705 tied by the Seine, tools/tie_paris.py; the plan of the
+castle of 1789 read off its sheet; the places of 1814) and writes docs/img/relief/field/paris-plan1812.json — the file
+field3d/plan1812.ts reads beside the ground (both moments read the same file; what stood only for a while carries `since` / `until`, ISO days):
+  masonry.castles  the Bastille (to 1789): eight round towers at the plan's circles, the curtains between them to the towers' height
+                   («élevés à la hauteur des tours», p. 4), the great court and the court of the well open to the sky, the dry moat
+                   25 feet deep (p. 3) round them inside an outer wall 60 feet high from the moat's floor (p. 19), the bastion with its
+                   garden toward the faubourg, the drawbridge before the gate between towers 4 and 5 (p. 7), raised — as in the siege;
+  masonry.buildings  the Hôtel du Gouvernement before the castle (1789); the Louvre's square court, its long gallery and the Tuileries,
+                   Notre-Dame (both moments); the column on the Place Vendôme (1814, by Mikhailovsky-Danilevsky, p. 58);
+  city             the town: the quarters of the plan of 1705 read off the scan (tools/blocks_paris.py), the edges that face a street,
+                   the streets' paper as the paving (paris-city1705.png beside the file), Paris houses (style 'paris'), drawn whole
+                   round the Bastille.
+The castle is laid by the plan of 1705: its west face at the end of the street of Saint-Antoine, its bastion toward the faubourg. Its
+size is the plan of 1789 scaled by the text (the great court «environ 120 pieds» by 80, p. 3). Heights of towers are not in the text:
+24 m above the street is ours. Every element carries its place and its sources; what is ours is labelled a reconstruction.
+It also writes the places a painter's camera is set by (gates, bridges, towers) into the ground's manifest entry `bastille` (`anchors`).
+"""
+import json, math, os
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+V63 = os.path.join(ROOT, 'data', 'research', 'v63')
+R89 = json.load(open(os.path.join(V63, 'paris_1789.json'), encoding='utf-8'))
+R14 = json.load(open(os.path.join(V63, 'paris_1814.json'), encoding='utf-8'))
+MAN = os.path.join(ROOT, 'chrono', 'src', 'data', 'eras', '1812', 'grounds.generated.json')
+man_all = json.load(open(MAN, encoding='utf-8'))
+man = next(g for g in man_all['grounds'] if g['battleId'] == 'paris')
+T, P = R89['tie'], R89['plans']['defer-1705']
+if T.get('kind') != 'relief': raise SystemExit('the plan is not tied to the relief yet: run tools/tie_paris.py --write')
+R = 6371008.8 * math.pi / 180
+lat0, lng0 = T['anchor_ll']; ax, ay = T['anchor_px']; s = T['scale_m_per_px']; th = math.radians(T['turn_deg'])
+gr, o = man['grid'], man['origin']
+kx, kz = R * math.cos(math.radians(o['lat'])), R
+
+
+def ll(px):
+    dx, dy = (px[0] - ax) * s, (px[1] - ay) * s
+    e, n = dx * math.cos(th) + dy * math.sin(th), dx * math.sin(th) - dy * math.cos(th)
+    return [round(lat0 + n / R, 6), round(lng0 + e / (R * math.cos(math.radians(lat0))), 6)]
+def local(la_ln): return ((la_ln[1] - o['lng']) * kx, (o['lat'] - la_ln[0]) * kz)
+def back(x, z): return [round(o['lat'] - z / kz, 6), round(o['lng'] + x / kx, 6)]
+
+
+# ── the castle: the sheet of 1789 in metres, turned so that its top (the faubourg) points where the plan of 1705 sends it ──
+C = R89['castle']
+m_px = C['foot_m'] / C['px_per_foot']
+wa, wb = local(ll(C['placed_on_defer']['west_face_mid_px'])), local(ll(C['placed_on_defer']['east_px']))
+ex, ez = wb[0] - wa[0], wb[1] - wa[1]; L = math.hypot(ex, ez); ex, ez = ex / L, ez / L      # east on the ground (the sheet's up)
+sx, sz = -ez, ex                                                                                  # south on the ground: the sheet's right
+x0p, y0p = C['west_face_mid_px']
+def cpt(px):
+    """a point of the castle's sheet → [lat, lng]: the sheet's right is south, its up is east, its west face middle on the plan's"""
+    a, b = (px[0] - x0p) * m_px, (y0p - px[1]) * m_px          # a: to the right (south), b: up (east)
+    return back(wa[0] + sx * a + ex * b, wa[1] + sz * a + ez * b)
+SRC89, SRC14 = R89['editions_battle'], R14['editions_battle']
+def cite(eds, ed, page, says=''):
+    e = eds[ed]
+    return '%s. %s, с. %s%s' % (e['author_or_institution'], e['title'], page, (': ' + says) if says else '')
+placed_castle = ('по плану замка 1789 г. (лист n54 копии Newberry Library), положенному на план Парижа 1705 г.: западный фасад — у конца улицы Сент-Антуан, '
+                 'бастион с садом — к предместью; привязка плана 1705 г. по Сене ±%d м, место замка на нём — ещё ±30 м' % T['error_m'])
+H = C['heights']
+TCX, TCY = sum(t['px'][0] for t in C['towers']) / len(C['towers']), sum(t['px'][1] for t in C['towers']) / len(C['towers'])
+def out40(p):
+    dx, dy = p[0] - TCX, p[1] - TCY; d = math.hypot(dx, dy)
+    return [p[0] + dx / d * 40, p[1] + dy / d * 40]
+castle = {
+    'id': 'bastille', 'name': 'Бастилия', 'until': '1789-07-14',
+    'towers': [{'name': t['name'], 'n': t['n'], 'at': cpt(t['px']), 'r': round(C['tower_r_px'] * m_px, 2)} for t in C['towers']],
+    # the curtains' outline: through the towers' middles, set out 40 px of the sheet (≈ 3.4 m) so the courts lie wholly inside it
+    'body': [cpt(out40(t['px'])) for t in C['towers']],
+    'courts': [[cpt(p) for p in C['courts']['great']], [cpt(p) for p in C['courts']['well']]],
+    'height': H['tower_m'], 'moatDepth': round(H['moat_depth_ft'] * C['foot_m'], 2), 'outerWall': round((H['outer_wall_ft'] - H['moat_depth_ft']) * C['foot_m'], 2),
+    'moat': [cpt(p) for p in C['moat_outer_px']],
+    'bastion': [cpt(p) for p in C['bastion_px']], 'garden': cpt(C['garden_px']),
+    'bridges': [{'a': cpt(C['gate_px']), 'b': cpt(C['bridge_outer_px']), 'width': 3.5, 'up': True}],
+    'evidence': 'documented', 'placed': placed_castle,
+    'sources': [cite(SRC89, 'brossais-1789-plan', '7', '«4 tours vers Paris, & 4 vers le Faux-Bourg»; вход между башнями № 4 и № 5'),
+                cite(SRC89, 'brossais-1789-plan', '3', 'сухой ров глубиной 25 футов; большой двор около 120 × 80 футов; два подъёмных моста'),
+                cite(SRC89, 'brossais-1789-plan', '4', 'стены толщиной 10 футов, «élevés à la hauteur des tours»'),
+                cite(SRC89, 'brossais-1789-plan', '19', 'ров обнесён стеной в 60 футов высотой с деревянной галереей для часовых («les Rondes»)')],
+    'note': 'Башни, их порядок и имена, дворы, ров, бастион с садом и мост — по плану и тексту 1789 г.; высота башен (24 м над улицей), зубцы и цвет камня — реконструкция. '
+            'Мост поднят, как во время осады; около пяти часов его опустили (Brossais Du Perray, «Remarques et anecdotes…», 1789, с. 79).',
+}
+SAZ = C['foot_m']
+buildings = []
+def hall(name, a_px, b_px, w, h, sources, placed, frm=None, to=None, kind='hall', ev='reconstruction'):
+    (xa, za), (xb, zb) = local(ll(a_px)), local(ll(b_px))
+    r = {'kind': kind, 'name': name, 'at': back((xa + xb) / 2, (za + zb) / 2), 'l': round(math.hypot(xb - xa, zb - za) + w, 1), 'w': w, 'h': h,
+         'yaw': round(math.degrees(math.atan2(zb - za, xb - xa)), 1), 'evidence': ev, 'placed': placed, 'sources': sources}
+    if frm: r['since'] = frm
+    if to: r['until'] = to
+    buildings.append(r)
+DF = lambda what: cite(SRC14, 'defer-1705', 'лист плана', 'надпись «%s»' % what)
+PL = 'по знаку плана Парижа 1705 г. (де Фер), привязанного по Сене ±%d м; высота и облик — реконструкция' % T['error_m']
+# the Hôtel du Gouvernement (1789), by the sheet of 1789 (C)
+gx, gz = local(cpt(C['governor_px']))
+buildings.append({'kind': 'hall', 'name': 'Дом коменданта (Hôtel du Gouvernement)', 'at': cpt(C['governor_px']), 'l': 46.0, 'w': 13.0, 'h': 10.0,
+                  'yaw': round(math.degrees(math.atan2(ez, ex)), 1), 'until': '1789-07-14', 'evidence': 'documented',
+                  'placed': 'по плану замка 1789 г. (буква C); облик — реконструкция', 'sources': [cite(SRC89, 'brossais-1789-plan', '8', '«C, Hôtel du Gouvernement»')]})
+# the Louvre's square court (four wings), its long gallery along the river, the Tuileries
+LV = [(2790, 2703), (2968, 2703), (2968, 2897), (2790, 2897)]
+for i in range(4):
+    hall('Лувр', LV[i], LV[(i + 1) % 4], 24, 22, [DF('Chateau du Louvre')], PL)
+hall('Большая галерея Лувра', (2306, 3025), (2790, 2925), 14, 18, [DF('Quay des Galleries du Louvre')], PL)
+hall('Дворец Тюильри', (2290, 2711), (2290, 3034), 26, 22, [DF('Palais des Tuilleries')], PL)
+# Notre-Dame: the nave from the west front to the apse; its two towers at the west front
+nd_w, nd_e = local(ll((4008, 3158))), local(ll((4142, 3150)))
+yaw_nd = math.degrees(math.atan2(nd_e[1] - nd_w[1], nd_e[0] - nd_w[0]))
+NDS = [DF('N. Dame'), cite(SRC14, 'fondation-napoleon-timeline', 'раздел «1804 – A year of contrasts»', 'коронация 2 декабря 1804 г. в соборе')]
+buildings.append({'kind': 'gothic', 'name': 'Собор Парижской Богоматери', 'at': back((nd_w[0] + nd_e[0]) / 2, (nd_w[1] + nd_e[1]) / 2),
+                  'l': round(math.hypot(nd_e[0] - nd_w[0], nd_e[1] - nd_w[1]), 1), 'w': 40.0, 'h': 33.0, 'yaw': round(yaw_nd, 1), 'evidence': 'documented',
+                  'placed': 'по знаку плана 1705 г.: от западного фасада до апсиды; облик (две башни, неф, без шпиля) — реконструкция', 'sources': NDS})
+# the column on the Place Vendôme (1814)
+buildings.append({'kind': 'column', 'name': 'Вандомская колонна', 'at': ll((1890, 2385)), 'w': 4.0, 'l': 4.0, 'h': 44.0, 'yaw': 0, 'since': '1814-03-30', 'evidence': 'mentioned',
+                  'placed': 'посреди Вандомской площади (площади Людовика Великого на плане 1705 г.); высота и облик — реконструкция',
+                  'sources': [cite(SRC14, 'md-zapiski-1814-1815', '58', '«на которой воздвигнута огромная колонна со статуею Наполеона»')]})
+F89 = {f['id']: f for f in R89['battle']['features']}
+# ── the town: the quarters of the plan of 1705 read off the scan (tools/blocks_paris.py), its streets' paper as the paving ──
+BS = json.load(open(os.path.join(V63, 'paris_blocks.json'), encoding='utf-8'))
+blocks, thin = [], 0
+for b in BS['blocks']:
+    if b['rect_px'][1] < 10: thin += 1; continue                      # thinner than ≈ 10 m: a strip, not a quarter
+    blocks.append({'p': [ll(q) for q in b['px']], 'f': b['front'], **({'kg': 1} if b['stone'] else {})})
+pts = [local(q) for b in blocks for q in b['p']]
+rect = [round(min(p[0] for p in pts) - 60, 1), round(min(p[1] for p in pts) - 60, 1), round(max(p[0] for p in pts) + 60, 1), round(max(p[1] for p in pts) + 60, 1)]
+N = 2048
+spx = np.asarray(Image.open(os.path.join(V63, 'paris_blocks_streets.png')).convert('L')) > 127
+WX0, WY0 = BS['streets_png']['origin_px']
+gxs = rect[0] + (np.arange(N) + 0.5) * ((rect[2] - rect[0]) / N); gzs = rect[1] + (np.arange(N) + 0.5) * ((rect[3] - rect[1]) / N)
+XX, ZZ = np.meshgrid(gxs, gzs)
+e_ = (XX - (lng0 - o['lng']) * kx) * math.cos(math.radians(lat0)) / math.cos(math.radians(o['lat']))
+n_ = -(ZZ - (o['lat'] - lat0) * kz)
+PU, PV = ax + (e_ * math.cos(th) + n_ * math.sin(th)) / s, ay + (e_ * math.sin(th) - n_ * math.cos(th)) / s
+iu, iv = np.floor(PU - WX0).astype(int), np.floor(PV - WY0).astype(int)
+okp = (iu >= 0) & (iv >= 0) & (iu < spx.shape[1]) & (iv < spx.shape[0])
+street = np.zeros((N, N), bool); street[okp] = spx[iv[okp], iu[okp]]
+im_ = Image.new('L', (spx.shape[1], spx.shape[0]), 0); dr = ImageDraw.Draw(im_)
+for b in BS['blocks']: dr.polygon([(x - WX0, y - WY0) for x, y in b['px']], fill=255)
+qa = np.asarray(im_) > 127; inq = np.zeros((N, N), bool); inq[okp] = qa[iv[okp], iu[okp]]
+# the Bastille's forecourts and the street round its moat (the plan of 1705 draws the castle there, not a street): paved, 40 m round
+# the moat and the bastion; in 1814 the site is left open (what stood on it then, the package's sources do not say)
+pc = Image.new('L', (N, N), 0); dpc = ImageDraw.Draw(pc)
+for poly in (castle['moat'], castle['bastion']):
+    dpc.polygon([((x - rect[0]) / (rect[2] - rect[0]) * N, (z - rect[1]) / (rect[3] - rect[1]) * N) for x, z in (local(q) for q in poly)], fill=255)
+reach = int(round(40 / ((rect[2] - rect[0]) / N))) * 2 + 1
+street |= np.asarray(pc.filter(ImageFilter.MaxFilter(reach))) > 127
+mask_path = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'paris-city1705.png')
+Image.fromarray(np.stack([street & ~inq, np.zeros_like(street), inq], -1).astype(np.uint8) * 255, 'RGB').save(mask_path, optimize=True)
+city = {
+    'blocks': blocks, 'rows': [],
+    'blocksNote': BS['what'] + ' ' + BS['limits'],
+    'paving': {'file': 'field/paris-city1705.png', 'rect': rect,
+               'note': 'Улицы — бумага плана 1705 г. между кварталами; мостовая — реконструкция: чем были мощены улицы Парижа в 1789 и 1814 гг., источники пакета не говорят.'},
+    'streets': [], 'squares': [], 'views': [], 'editions': {}, 'planDate': '1705',
+    'stone': [1.0, 1.0], 'style': 'paris',
+    # the town is drawn whole round the Bastille (the walk of 14 July 1789); farther out its houses are plainer bodies of the same shape
+    'heart': ll(F89['bastille']['px']),
+    'nearRadius': 600,
+    'planName': 'плану Парижа 1705 г. (Н. де Фер; привязка по Сене ±%d м)' % T['error_m'],
+}
+roads = []
+fx0, fy0, fx1, fy1 = 260, 240, 6880, 5600
+out = {
+    'format': 'chronoglobe plan of the time on the ground grid, v1', 'battle': 'paris', 'plan': T['plan'],
+    'title': P['title'], 'author': 'Н. де Фер (Nicolas de Fer)', 'year': 1705, 'in': P['in'],
+    'scan': {'item': '2001620493', 'read_url': P['item'], 'sha256': P['scan']['sha256']},
+    'tie': {'method': 'середина Сены и оконечности островов на плане сведены с измеренной водой (подобие: масштаб, поворот, сдвиг)', 'scaleMetresPerPx': T['scale_m_per_px'], 'turnDeg': T['turn_deg'],
+            'pairs': len(T['river_fit']['gcp']) + T['river_fit']['axis_points'], 'rmsMetres': round(math.sqrt(sum(v * v for v in T['river_fit']['gcp_residuals_m']) / len(T['river_fit']['gcp_residuals_m']))), 'checkMetres': T['error_m']},
+    'grid': {'cols': gr['cols'], 'rows': gr['rows']},
+    'woodShare': 0, 'coveredShare': 0, 'woodIndex': '', 'woodShareOfCell': '',
+    'frame': [ll([fx0, fy0]), ll([fx1, fy0]), ll([fx1, fy1]), ll([fx0, fy1])], 'holes': [], 'todayCover': 'city',
+    'roads': roads, 'villages': [],
+    'evidence': 'documented', 'certainty': 'S',
+    'note': ('Документ: «%s», %s. План привязан к рельефу по Сене: оконечности островов расходятся на %s м, середина реки — в измеренной воде (до %d м в стороне); '
+             'масштаб %s м в пикселе найден по реке — линейка плана (%s) с рисунком не сходится. План 1705 г. — за 84 года до 1789 г. и за 109 лет до 1814 г.: '
+             'чего на нём нет, ставится только по источнику. Бастилия — по плану и тексту 1789 г. (Brossais Du Perray), положенным на план 1705 г.; высота башен, зубцы и цвет камня — реконструкция. '
+             'В 1814 г. крепости нет: снос начат в 1789 г.; что стояло на площади в марте 1814 г., источники пакета не говорят. '
+             'Кварталы прочитаны со скана машинно (tools/blocks_paris.py): пунктир и штриховка в обводе — квартал, чистая бумага — улица; '
+             'дома, их этажность и облик, дворы и мостовая — реконструкция.')
+            % (P['title'], P['in'], ', '.join(str(v) for v in T['river_fit']['gcp_residuals_m']), max(T['river_fit']['axis_off_water_m']),
+               ('%.3f' % T['scale_m_per_px']).replace('.', ','), ('%.2f' % T['river_fit']['scale_bar_m_per_px']).replace('.', ',')),
+    'city': city,
+    'masonry': {'walls': [], 'towers': [], 'buildings': buildings, 'castles': [castle]},
+}
+path = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'paris-plan1812.json')
+json.dump(out, open(path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+# ── the places a painter's camera is set by (the scene «Взятие Бастилии»): in the manifest's entry `bastille` ──
+anchors = [{'id': 'tower-%d' % t['n'], 'name': t['name'], 'kind': 'tower', 'at': cpt(t['px']), 'height': H['tower_m'], 'evidence': 'documented',
+            'placed': 'центр башни по плану 1789 г.; высота — реконструкция'} for t in C['towers']]
+anchors += [
+    {'id': 'gate', 'name': 'Ворота замка между башнями № 4 и № 5', 'kind': 'gate', 'at': cpt(C['gate_px']), 'height': 0, 'evidence': 'documented', 'placed': 'по плану 1789 г. (F) и тексту (с. 7)'},
+    {'id': 'drawbridge', 'name': 'Подъёмный мост через ров (внешний конец)', 'kind': 'bridge', 'at': cpt(C['bridge_outer_px']), 'height': 0, 'evidence': 'documented', 'placed': 'по плану 1789 г. (F, E)'},
+    {'id': 'first-bridge', 'name': 'Первый подъёмный мост (у двора коменданта)', 'kind': 'bridge', 'at': cpt(C['first_bridge_px']), 'height': 0, 'evidence': 'documented', 'placed': 'по плану 1789 г. (B)'},
+    {'id': 'governor-court', 'name': 'Двор коменданта', 'kind': 'court', 'at': cpt([2000, 2550]), 'height': 0, 'evidence': 'documented', 'placed': 'по плану 1789 г. (D)'},
+    {'id': 'great-court', 'name': 'Большой двор', 'kind': 'court', 'at': cpt([1143, 2410]), 'height': 0, 'evidence': 'documented', 'placed': 'по плану 1789 г. (H) и тексту (с. 3)'},
+    {'id': 'street-end', 'name': 'Конец улицы Сент-Антуан у ворот замка', 'kind': 'street', 'at': cpt(C['street_px']), 'height': 0, 'evidence': 'documented', 'placed': 'по плану 1789 г. (A) и плану 1705 г.'},
+    {'id': 'rue-saint-antoine', 'name': 'Улица Сент-Антуан, в 150 м от замка', 'kind': 'street', 'at': ll(F89['rue-saint-antoine']['line_px'][2]), 'height': 0, 'evidence': 'documented', 'placed': 'по плану 1705 г.'},
+    {'id': 'arsenal', 'name': 'Арсенал', 'kind': 'building', 'at': ll(F89['arsenal']['px']), 'height': 0, 'evidence': 'documented', 'placed': 'по плану 1705 г.'},
+]
+for g in man_all['grounds']:
+    if g['battleId'] == 'bastille':
+        g['anchors'] = {'what': 'опорные точки сцены «Взятие Бастилии»: ворота, мосты, башни, дворы, улица — для камеры художника; высота — над улицей, м',
+                        'points': anchors}
+man_all['grounds'] = man_all['grounds']
+open(MAN, 'w', encoding='utf-8').write(json.dumps(man_all, ensure_ascii=False, indent=1) + '\n')
+print('town: %d quarters (built close %d) of %d read, %d strips dropped; paving %d KB over %.1f × %.1f km'
+      % (len(blocks), sum(1 for b in blocks if b.get('kg')), len(BS['blocks']), thin, os.path.getsize(mask_path) // 1024, (rect[2] - rect[0]) / 1000, (rect[3] - rect[1]) / 1000))
+print('wrote %s: castle of %d towers, %d buildings; %d anchors in the manifest' % (os.path.relpath(path, ROOT), len(castle['towers']), len(buildings), len(anchors)))

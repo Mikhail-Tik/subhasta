@@ -27,6 +27,15 @@
   "host": "facsimile"
  },
  {
+  "id": "a-i-mikhailovskii-danilevski-d31933",
+  "sourceType": "memoir",
+  "authorOrInstitution": "А. И. Михайловский-Данилевский",
+  "title": "Записки 1814 и 1815 годов. СПб., 1832",
+  "year": 1832,
+  "url": "https://archive.org/details/zapiski1814i1815godov29",
+  "host": "facsimile"
+ },
+ {
   "id": "a-maze-sencier-6ddac4",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "A. Maze-Sencier",
@@ -113,6 +122,15 @@
   "year": 1812,
   "url": "https://bigenc.ru/c/otechestvennaia-voina-1812-30a318",
   "host": "official_site"
+ },
+ {
+  "id": "brossais-du-perray-80c809",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Brossais Du Perray",
+  "title": "Remarques et anecdotes sur le château de la Bastille, suivies d’un détail historique du siège, de la prise & de la démolition de cette forteresse. Paris: Grange, 1789 (экземпляр Newberry Library, копия Internet Archive)",
+  "year": 1789,
+  "url": "https://archive.org/details/case_frc_15445",
+  "host": "facsimile"
  },
  {
   "id": "christophe-pommier-docteur-e-86b05d",
@@ -541,6 +559,15 @@
   "title": "История Отечественной войны 1812 года, по достоверным источникам. Т. 1. СПб., 1859",
   "year": 1859,
   "url": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo66",
+  "host": "facsimile"
+ },
+ {
+  "id": "m-i-bogdanovich-cd90f2",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "М. И. Богданович",
+  "title": "История царствования императора Александра I и России в его время. Т. 4. СПб., 1869",
+  "year": 1869,
+  "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand60",
   "host": "facsimile"
  },
  {
@@ -978,6 +1005,15 @@
   "year": 1839,
   "url": "https://archive.org/details/opytopisaniiabor00neel",
   "host": "facsimile"
+ },
+ {
+  "id": "n-de-fer-nicolas-de-fer-ekze-610fb2",
+  "sourceType": "map_dataset",
+  "authorOrInstitution": "Н. де Фер (Nicolas de Fer); экземпляр Библиотеки Конгресса",
+  "title": "Huitième plan de Paris divisé en ses vingt quartiers. Paris: J.-B. Cot, 1705 (LOC 2001620493)",
+  "year": 1705,
+  "url": "https://www.loc.gov/item/2001620493/",
+  "host": "academic_edition"
  },
  {
   "id": "n-n-troshin-gosudarstvennyi-6042f3",

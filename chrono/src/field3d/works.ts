@@ -374,6 +374,24 @@ export function buildWorks(g: Ground, works: Work[], villages: Village[], masonr
         lathe(b.x, b.z, yd, [[R, 0], [R, top - yd]], 16, WHITE, 3);
         lathe(b.x, b.z, top, [[R * 1.04, 0], [R, R * 0.35], [R * 0.85, R * 0.68], [R * 0.55, R * 0.9], [R * 0.2, R], [0, R * 1.02]], 16, COP, 4);
         lathe(b.x, b.z, top + R * 0.98, [[R * 0.13, 0], [R * 0.13, R * 0.35], [0, R * 0.75]], 8, GOLD, 4);
+      } else if (b.kind === 'gothic') {
+        /* a Gothic cathedral (reconstruction): a tall nave under a lead roof between lower aisles, a transept, a half-octagonal apse
+           to the east, two square towers at the west front (b.h the nave's eaves; the towers twice as high); no spire */
+        const STO: [number, number, number] = [0.8, 0.76, 0.67], LEAD: [number, number, number] = [0.42, 0.45, 0.47];
+        const nw = b.w * 0.36, H = b.h, L = b.l, tw = b.w * 0.42;
+        boxOn(b.x, b.z, b.yaw, -L / 2 + tw, L / 2 - b.w * 0.25, -nw / 2, nw / 2, y0, 0, H, STO, 3, LEAD);
+        for (const sd of [-1, 1]) boxOn(b.x, b.z, b.yaw, -L / 2 + tw, L / 2 - b.w * 0.25, sd > 0 ? nw / 2 : -b.w / 2, sd > 0 ? b.w / 2 : -nw / 2, y0, 0, H * 0.55, STO, 3, LEAD);
+        boxOn(b.x, b.z, b.yaw, L * 0.05 - b.w * 0.12, L * 0.05 + b.w * 0.12, -b.w * 0.62, b.w * 0.62, y0, 0, H * 0.95, STO, 3, LEAD);
+        { const c = Math.cos(b.yaw), sn = Math.sin(b.yaw), ax = b.x + c * (L / 2 - b.w * 0.25), az = b.z + sn * (L / 2 - b.w * 0.25);
+          lathe(ax, az, y0, [[b.w * 0.25, 0], [b.w * 0.25, H * 0.9], [0, H * 1.25]], 8, STO, 3, b.yaw); }
+        for (const sd of [-1, 1]) boxOn(b.x, b.z, b.yaw, -L / 2, -L / 2 + tw, sd > 0 ? 0.5 : -b.w / 2, sd > 0 ? b.w / 2 : -0.5, y0, 0, H * 2.05, STO, 3);
+        boxOn(b.x, b.z, b.yaw, -L / 2, -L / 2 + tw * 0.9, -0.6, 0.6, y0, 0, H * 1.45, STO, 3);
+      } else if (b.kind === 'column') {
+        /* a column on its pedestal, a statue on top (reconstruction: the source names the column and the statue, not their size) */
+        const BRONZE: [number, number, number] = [0.33, 0.3, 0.24], ped = 6;
+        boxOn(b.x, b.z, b.yaw, -3.2, 3.2, -3.2, 3.2, y0, 0, ped, [0.7, 0.68, 0.62], 3);
+        lathe(b.x, b.z, y0 + ped, [[2.1, 0], [1.85, (b.h - ped) * 0.85], [2.3, (b.h - ped) * 0.86], [2.3, (b.h - ped) * 0.9], [1.4, (b.h - ped) * 0.92]], 16, BRONZE, 4);
+        lathe(b.x, b.z, y0 + ped + (b.h - ped) * 0.92, [[0.9, 0], [0.75, 2.2], [0.55, 3.6], [0.3, 4.1], [0, 4.3]], 8, BRONZE, 4);
       } else if (b.arcade) {
         /* trading rows with an arcade: field3d/city.ts draws them with the town */
       } else if (b.kind === 'bridge' && b.to) {
@@ -413,6 +431,69 @@ export function buildWorks(g: Ground, works: Work[], villages: Village[], masonr
         }
       }
     }
+    /* a castle (the plan's file: field3d/plan1812.ts) — the Bastille: the dry moat under the street (the land is cut away over it, field3d/
+       ground.ts), the outer wall from the moat's floor up past the street, the towers and the curtains from the moat's floor to their
+       height round the open courts, a parapet of merlons on their terraces, the bastion's revetment and its garden, the drawbridge raised
+       before the gate. Outlines and heights are the file's; the stone's colour and the merlons are reconstruction. */
+    for (const c of masonry.castles ?? []) {
+      const n = c.body.length;
+      const cx = c.body.reduce((a, p) => a + p.x, 0) / n, cz = c.body.reduce((a, p) => a + p.z, 0) / n;
+      const street = g.heightAt(cx, cz), floor = street - c.moatDepth, top = street + c.height;
+      const STO: [number, number, number] = [0.74, 0.71, 0.63], STO_D: [number, number, number] = [0.6, 0.58, 0.53], GRASS: [number, number, number] = [0.36, 0.43, 0.24];
+      const both = (a: THREE.Vector3, b: THREE.Vector3, d: THREE.Vector3, e: THREE.Vector3, rgb: [number, number, number], k: number): void => { m.quad(a, b, d, e, rgb, k); m.quad(e, d, b, a, rgb, k); };
+      const flat = (outer: { x: number; z: number }[], holes: { x: number; z: number }[][], y: number, rgb: [number, number, number], k: number): void => {
+        const all = [...outer, ...holes.flat()];
+        for (const [i, j, q] of THREE.ShapeUtils.triangulateShape(outer.map((p) => new THREE.Vector2(p.x, p.z)), holes.map((h) => h.map((p) => new THREE.Vector2(p.x, p.z))))) {
+          const A = all[i]!, B = all[j]!, C = all[q]!;
+          m.tri(V(A.x, y, A.z), V(B.x, y, B.z), V(C.x, y, C.z), rgb, k); m.tri(V(C.x, y, C.z), V(B.x, y, B.z), V(A.x, y, A.z), rgb, k);
+        }
+      };
+      /* the moat's floor round the body, and the outer wall: its inner face from the floor, its top, its outer face from the street */
+      flat(c.moat, [c.body], floor, DITCH, 0);
+      for (let i = 0; i < c.moat.length; i++) {
+        const a = c.moat[i]!, b = c.moat[(i + 1) % c.moat.length]!, L = Math.hypot(b.x - a.x, b.z - a.z) || 1;
+        let ox = -(b.z - a.z) / L, oz = (b.x - a.x) / L;
+        if (ox * ((a.x + b.x) / 2 - cx) + oz * ((a.z + b.z) / 2 - cz) < 0) { ox = -ox; oz = -oz; }
+        const wt = street + c.outerWall, t = 1.8;
+        both(V(a.x, floor, a.z), V(b.x, floor, b.z), V(b.x, wt, b.z), V(a.x, wt, a.z), STO_D, 3);
+        both(V(a.x + ox * t, street - 0.5, a.z + oz * t), V(b.x + ox * t, street - 0.5, b.z + oz * t), V(b.x + ox * t, wt, b.z + oz * t), V(a.x + ox * t, wt, a.z + oz * t), STO_D, 3);
+        both(V(a.x, wt, a.z), V(b.x, wt, b.z), V(b.x + ox * t, wt, b.z + oz * t), V(a.x + ox * t, wt, a.z + oz * t), STO_D, 3);
+      }
+      /* the curtains from the moat's floor, the terrace round the courts, the courts' walls from the street */
+      for (let i = 0; i < n; i++) {
+        const a = c.body[i]!, b = c.body[(i + 1) % n]!;
+        both(V(a.x, floor, a.z), V(b.x, floor, b.z), V(b.x, top - 0.6, b.z), V(a.x, top - 0.6, a.z), STO, 3);
+      }
+      flat(c.body, c.courts, top - 0.6, STO_D, 3);
+      for (const q of c.courts) for (let i = 0; i < q.length; i++) {
+        const a = q[i]!, b = q[(i + 1) % q.length]!;
+        both(V(a.x, street - 0.3, a.z), V(b.x, street - 0.3, b.z), V(b.x, top - 0.6, b.z), V(a.x, top - 0.6, a.z), STO, 3);
+      }
+      /* the towers: a shaft from the moat's floor, a slight batter at its foot, a parapet of merlons round its terrace */
+      for (const t of c.towers) {
+        const H = top - floor;
+        lathe(t.x, t.z, floor, [[t.r * 1.06, 0], [t.r, H * 0.18], [t.r, H], [t.r * 0.86, H], [0, H]], 20, STO, 3);
+        for (let i = 0; i < 12; i++) {
+          const a0 = (i / 12) * Math.PI * 2, a1 = a0 + (Math.PI * 2) / 24, r0 = t.r * 0.86, r1 = t.r;
+          const P = (a: number, r: number, h: number): THREE.Vector3 => V(t.x + Math.cos(a) * r, top + h, t.z + Math.sin(a) * r);
+          both(P(a0, r1, 0), P(a1, r1, 0), P(a1, r1, 1.5), P(a0, r1, 1.5), STO, 3);
+          both(P(a0, r0, 0), P(a1, r0, 0), P(a1, r0, 1.5), P(a0, r0, 1.5), STO, 3);
+          both(P(a0, r0, 1.5), P(a1, r0, 1.5), P(a1, r1, 1.5), P(a0, r1, 1.5), STO, 3);
+        }
+      }
+      /* the bastion: its revetment from the moat's floor to two metres over the street, its garden on top */
+      for (let i = 0; i < c.bastion.length; i++) {
+        const a = c.bastion[i]!, b = c.bastion[(i + 1) % c.bastion.length]!;
+        both(V(a.x, floor, a.z), V(b.x, floor, b.z), V(b.x, street + 2, b.z), V(a.x, street + 2, a.z), STO_D, 3);
+      }
+      flat(c.bastion, [], street + 2, GRASS, 0);
+      /* the drawbridge before the gate, raised: its deck stands up against the gate */
+      for (const br of c.bridges) {
+        const dx = br.b.x - br.a.x, dz = br.b.z - br.a.z, L = Math.hypot(dx, dz) || 1, ux = dx / L, uz = dz / L, px = -uz * br.width / 2, pz = ux * br.width / 2;
+        if (br.up) both(V(br.a.x + px, street, br.a.z + pz), V(br.a.x - px, street, br.a.z - pz), V(br.a.x - px + ux * 0.4, street + L, br.a.z - pz + uz * 0.4), V(br.a.x + px + ux * 0.4, street + L, br.a.z + pz + uz * 0.4), PLANK, 1);
+        else both(V(br.a.x + px, street, br.a.z + pz), V(br.a.x - px, street, br.a.z - pz), V(br.b.x - px, street, br.b.z - pz), V(br.b.x + px, street, br.b.z + pz), PLANK, 1);
+      }
+    }
     for (const t of masonry.towers) {
       /* a landmark tower (field3d/landmarks.ts): drawn there */
       if (isLandmark(t.name)) continue;
@@ -442,6 +523,31 @@ export function buildWorks(g: Ground, works: Work[], villages: Village[], masonr
   geo.setAttribute('aKind', new THREE.Float32BufferAttribute(m.kind, 1));
   geo.computeBoundingSphere();
   return geo;
+}
+
+/** Where the land is cut away over a castle's dry moat (field3d/ground.ts discards it): the moat's outline less the castle's body and
+    towers, as a byte mask over their rectangle (256 texels a side). Null without a castle. */
+export function castleCut(masonry: Masonry | null): { data: Uint8Array; n: number; rect: [number, number, number, number] } | null {
+  const cs = masonry?.castles ?? [];
+  if (!cs.length) return null;
+  let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+  for (const c of cs) for (const p of c.moat) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); z0 = Math.min(z0, p.z); z1 = Math.max(z1, p.z); }
+  x0 -= 4; z0 -= 4; x1 += 4; z1 += 4;
+  const n = 256, data = new Uint8Array(n * n * 4);
+  const inside = (x: number, z: number, P: { x: number; z: number }[]): boolean => {
+    let on = false;
+    for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i]!, b = P[j]!; if ((a.z > z) !== (b.z > z) && x < ((b.x - a.x) * (z - a.z)) / (b.z - a.z) + a.x) on = !on; }
+    return on;
+  };
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const x = x0 + ((i + 0.5) / n) * (x1 - x0), z = z0 + ((j + 0.5) / n) * (z1 - z0);
+    for (const c of cs) {
+      if (!inside(x, z, c.moat) || inside(x, z, c.body)) continue;
+      if (c.towers.some((t) => Math.hypot(x - t.x, z - t.z) < t.r - 0.3)) continue;
+      data[(j * n + i) * 4] = 255; data[(j * n + i) * 4 + 3] = 255;
+    }
+  }
+  return { data, n, rect: [x0, z0, x1, z1] };
 }
 
 export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMaterial {

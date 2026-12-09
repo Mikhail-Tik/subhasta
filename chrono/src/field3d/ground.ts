@@ -327,6 +327,8 @@ uniform float uSide;
 uniform sampler2D uCity; uniform vec4 uCityRect; uniform float uCityOn;
 /* the yards behind the houses (City.yardMask): r a trodden yard, g a kitchen garden's beds, b an orchard, a the lot's direction */
 uniform sampler2D uYard; uniform float uYardOn;
+/* a castle's dry moat (field3d/works.ts draws it under the street): the land is cut away where uCut's r is set, over uCutRect */
+uniform sampler2D uCut; uniform vec4 uCutRect; uniform float uCutOn;
 varying vec3 vW; varying vec3 vN; varying float vCan;
 float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
@@ -344,6 +346,10 @@ void main() {
     /* the cut side of the block: plain, darker, so the edge of the measured land reads as an edge */
     col = vec3(0.42, 0.39, 0.33) * (0.55 + 0.45 * max(dot(n, uSun), 0.0));
   } else {
+    if (uCutOn > 0.5) {
+      vec2 cu = (vW.xz - uCutRect.xy) / (uCutRect.zw - uCutRect.xy);
+      if (cu.x > 0.0 && cu.y > 0.0 && cu.x < 1.0 && cu.y < 1.0 && texture(uCut, cu).r > 0.5) discard;
+    }
     vec2 mk = texture(uCover, uv).rg;
     float lit = texture(uShadeMap, uv).r;
     vec2 p = vW.xz;

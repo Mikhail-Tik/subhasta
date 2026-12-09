@@ -78,3 +78,40 @@ for (const id of ['moscow', 'smolensk']) {
     });
   });
 }
+
+/* Paris on the ground of 14 July 1789: the plan of 1705 read off the scan, Paris houses, the Bastille in its moat; the slices by date */
+describe('the town of Paris', async () => {
+  const m = readGrounds(GROUNDS['war-1812']).find((x) => x.battleId === 'bastille')!;
+  const { heights, marks } = await groundOf(m);
+  const g = new Ground(m, heights, marks);
+  const raw = read(planOf(m.files.ground));
+  const plan = readPlan(raw, g, '1789-07-14')!, later = readPlan(raw, g, '1814-03-30')!;
+  const shared = { uTime: { value: 0 } } as Record<string, THREE.IUniform>;
+  const city = new City(g, plan.city!, plan.masonry, new THREE.MeshBasicMaterial(), shared);
+  const hash = (c: City): string => createHash('sha256').update(new Uint8Array(((c.group.children[0] as THREE.Mesh).geometry.getAttribute('position').array as Float32Array).buffer)).digest('hex');
+  it('is Paris: stone houses wall to wall, within the budget', () => {
+    expect(plan.city!.style).toBe('paris');
+    expect(city.stats.houses).toBeGreaterThan(10000);
+    expect(city.stats.wooden + city.stats.manors).toBe(0);
+    expect(city.stats.tris).toBeLessThan(1_300_000);
+    expect(city.group.children.length).toBeLessThanOrEqual(2);
+  });
+  it('has the Bastille on 14 July 1789 and not in March 1814, the column on the Place Vendôme only in 1814', () => {
+    expect(plan.masonry!.castles!.map((c) => c.id)).toEqual(['bastille']);
+    expect(later.masonry!.castles!.length).toBe(0);
+    expect(plan.masonry!.buildings.some((b) => b.kind === 'column')).toBe(false);
+    expect(later.masonry!.buildings.some((b) => b.kind === 'column')).toBe(true);
+  });
+  it('lets no one into the moat and builds no house on it', () => {
+    const c = plan.masonry!.castles![0]!;
+    const mid = c.moat.reduce((s, q) => ({ x: s.x + q.x / c.moat.length, z: s.z + q.z / c.moat.length }), { x: 0, z: 0 });
+    const q = city.collide(mid.x, mid.z);
+    expect(Math.hypot(q.x - mid.x, q.z - mid.z)).toBeGreaterThan(1);
+    expect(city.pick(new THREE.Vector3(mid.x, g.heightAt(mid.x, mid.z) + 80, mid.z), new THREE.Vector3(0, -1, 0), 120)?.title).toBe('Бастилия');
+  });
+  it('is the same town on every load', () => {
+    const again = new City(g, plan.city!, plan.masonry, new THREE.MeshBasicMaterial(), shared);
+    expect(hash(again)).toBe(hash(city));
+    again.dispose();
+  }, 60000);
+});

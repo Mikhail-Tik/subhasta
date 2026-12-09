@@ -9581,5 +9581,491 @@
     "certainty": "S"
    }
   ]
+ },
+ {
+  "id": "bastille",
+  "name": "Взятие Бастилии",
+  "chapterId": "roots",
+  "date": {
+   "start": "1789-07-14",
+   "precision": "day"
+  },
+  "centre": {
+   "lat": 48.852857,
+   "lng": 2.368183
+  },
+  "extentKm": 6.2,
+  "features": [
+   {
+    "id": "bastille",
+    "kind": "town",
+    "name": "Бастилия",
+    "placed": "Huitième plan de Paris divisé en ses vingt quartiers (Н. де Фер, для «Traité de la police» Н. Деламара, с. 17) (Library of Congress, Geography and Map Division, G5834.P3 1705 .F4): место — по плану Парижа 1705 г.: у…",
+    "provenance": {
+     "sourceId": "n-de-fer-nicolas-de-fer-ekze-610fb2",
+     "citationDetail": "с. лист плана; надпись «Bastille»; также: Brossais Du Perray, с. 7; Brossais Du Perray, с. 3",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 48.853803,
+     "lng": 2.368637
+    },
+    "evidence": "documented"
+   },
+   {
+    "id": "rue-saint-antoine",
+    "kind": "road",
+    "name": "Улица Сент-Антуан",
+    "placed": "Huitième plan de Paris divisé en ses vingt quartiers (Н. де Фер, для «Traité de la police» Н. Деламара, с. 17) (Library of Congress, Geography and Map Division, G5834.P3 1705 .F4); по плану Парижа 1705 г. (де Фер)…",
+    "provenance": {
+     "sourceId": "n-de-fer-nicolas-de-fer-ekze-610fb2",
+     "citationDetail": "с. лист плана; надпись «R. St Antoine»",
+     "certainty": "S"
+    },
+    "line": [
+     {
+      "lat": 48.856638,
+      "lng": 2.359686
+     },
+     {
+      "lat": 48.855649,
+      "lng": 2.362583
+     },
+     {
+      "lat": 48.85465,
+      "lng": 2.365625
+     },
+     {
+      "lat": 48.853895,
+      "lng": 2.368372
+     }
+    ],
+    "evidence": "documented"
+   },
+   {
+    "id": "faubourg-saint-antoine",
+    "kind": "road",
+    "name": "Улица Сент-Антуанского предместья",
+    "placed": "Huitième plan de Paris divisé en ses vingt quartiers (Н. де Фер, для «Traité de la police» Н. Деламара, с. 17) (Library of Congress, Geography and Map Division, G5834.P3 1705 .F4); по плану Парижа 1705 г. (де Фер)…",
+    "provenance": {
+     "sourceId": "n-de-fer-nicolas-de-fer-ekze-610fb2",
+     "citationDetail": "с. лист плана; надпись «Rue du Faubourg St Antoine»",
+     "certainty": "S"
+    },
+    "line": [
+     {
+      "lat": 48.85406,
+      "lng": 2.371152
+     },
+     {
+      "lat": 48.853066,
+      "lng": 2.374353
+     },
+     {
+      "lat": 48.852031,
+      "lng": 2.378137
+     }
+    ],
+    "evidence": "documented"
+   },
+   {
+    "id": "arsenal",
+    "kind": "town",
+    "name": "Арсенал",
+    "placed": "Huitième plan de Paris divisé en ses vingt quartiers (Н. де Фер, для «Traité de la police» Н. Деламара, с. 17) (Library of Congress, Geography and Map Division, G5834.P3 1705 .F4); по плану Парижа 1705 г. (де Фер)…",
+    "provenance": {
+     "sourceId": "n-de-fer-nicolas-de-fer-ekze-610fb2",
+     "citationDetail": "с. лист плана; надпись «Arcenal»; также: Brossais Du Perray, с. 72",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 48.851911,
+     "lng": 2.36773
+    },
+    "evidence": "documented"
+   }
+  ],
+  "phases": [
+   {
+    "time": "14:00",
+    "title": "Гвардейцы выступают к Бастилии",
+    "text": "Около двух часов пополудни отряд французских гвардейцев с горожанами выступает к Бастилии с тремя пушками; по дороге к ним подходят ещё пять. Вести их берётся горожанин Юлен.",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "brossais-du-perray-80c809",
+     "citationDetail": "с. 71–72: «environ deux heures après midi»",
+     "certainty": "S"
+    },
+    "timeLabel": "около двух часов пополудни"
+   },
+   {
+    "time": "14:40",
+    "title": "Через дворы Арсенала",
+    "text": "Колонна идёт набережной к Арсеналу; инвалиды, стоящие там, не мешают — осаждающие проходят первый и второй дворы. Горожане без командиров собираются под стенами с улицы и из предместья.",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "brossais-du-perray-80c809",
+     "citationDetail": "с. 72–73",
+     "certainty": "S"
+    },
+    "timeLabel": "после двух часов; часа источник не называет"
+   },
+   {
+    "time": "15:30",
+    "title": "Пушка против моста",
+    "text": "Пушку ставят против подъёмного моста, чтобы перебить его цепи; подожжённый навоз застилает дымом то, что делают осаждающие. Из окон соседних домов стреляют по бойницам.",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "brossais-du-perray-80c809",
+     "citationDetail": "с. 76–77",
+     "certainty": "S"
+    },
+    "timeLabel": "во время осады; часа источник не называет"
+   },
+   {
+    "time": "16:30",
+    "title": "Белый флаг и записка",
+    "text": "На башне поднимают белый флаг; из щели подъёмного моста показывают записку: гарнизон грозит взорвать двадцать тысяч фунтов пороха вместе с кварталом (перевод редакции).",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "brossais-du-perray-80c809",
+     "citationDetail": "с. 77–78: «Nous avons vingt milliers de poudre»",
+     "certainty": "S"
+    },
+    "timeLabel": "к концу осады; часа источник не называет"
+   },
+   {
+    "time": "17:00",
+    "title": "Бастилия пала",
+    "text": "Опущен малый мост, затем большой. Первыми входят Эли, Юлен и Майяр; комендант де Лоне схвачен во дворе. Крепость пала после двух с половиной часов осады (перевод редакции).",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "brossais-du-perray-80c809",
+     "citationDetail": "с. 79–80: «après deux heures & demie de siège»",
+     "certainty": "S"
+    },
+    "timeLabel": "после двух с половиной часов осады"
+   }
+  ],
+  "units": [],
+  "hq": [],
+  "strengths": [],
+  "losses": [],
+  "method": "Не битва армий, а день 14 июля 1789 г. у одной крепости: как его описал парижский памфлет того же года (Brossais Du Perray). Место — по плану Парижа 1705 г., привязанному к рельефу по Сене; план и размеры замка — по плану и тексту 1789 г.; облик — реконструкция.",
+  "provenance": [
+   {
+    "sourceId": "brossais-du-perray-80c809",
+    "citationDetail": "с. 71–72: «environ deux heures après midi»",
+    "certainty": "S"
+   }
+  ]
+ },
+ {
+  "id": "paris",
+  "name": "Взятие Парижа",
+  "chapterId": "paris",
+  "date": {
+   "start": "1814-03-30",
+   "precision": "day",
+   "end": "1814-03-31"
+  },
+  "centre": {
+   "lat": 48.870055,
+   "lng": 2.363236
+  },
+  "extentKm": 6.3,
+  "features": [
+   {
+    "id": "montmartre",
+    "kind": "height",
+    "name": "Монмартр",
+    "placed": "вершина холма по рельефу Copernicus (высшая точка в 700 м вокруг)",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-cd90f2",
+     "citationDetail": "с. 499; Ланжерон взвёз на гребень Монмартра 84 орудия, обращённые жерлами к Парижу",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 48.887222,
+     "lng": 2.341389
+    },
+    "evidence": "documented"
+   },
+   {
+    "id": "montmartre-battery",
+    "kind": "battery",
+    "name": "Батарея Ланжерона на Монмартре (84 орудия)",
+    "placed": "на гребне у вершины по рельефу; точное место орудий источник не называет",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-cd90f2",
+     "citationDetail": "с. 499",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 48.886667,
+     "lng": 2.341389
+    },
+    "evidence": "mentioned"
+   },
+   {
+    "id": "belleville",
+    "kind": "height",
+    "name": "Бельвильская высота",
+    "placed": "высшая точка Бельвиля по рельефу Copernicus; где именно стояла батарея, источник не говорит",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-cd90f2",
+     "citationDetail": "с. 498; Император Александр сам расположил на бельвильской высоте 24-пушечную батарею",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 48.873889,
+     "lng": 2.398333
+    },
+    "evidence": "documented"
+   },
+   {
+    "id": "belleville-battery",
+    "kind": "battery",
+    "name": "24-пушечная батарея на Бельвильской высоте",
+    "placed": "у высшей точки Бельвиля по рельефу; место орудий — допущение",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-cd90f2",
+     "citationDetail": "с. 498",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 48.873611,
+     "lng": 2.397778
+    },
+    "evidence": "mentioned"
+   },
+   {
+    "id": "tuileries",
+    "kind": "town",
+    "name": "Дворец Тюильри",
+    "placed": "Huitième plan de Paris divisé en ses vingt quartiers (Н. де Фер, для «Traité de la police» Н. Деламара, с. 17) (Library of Congress, Geography and Map Division, G5834.P3 1705 .F4); по плану Парижа 1705 г. (де Фер)…",
+    "provenance": {
+     "sourceId": "n-de-fer-nicolas-de-fer-ekze-610fb2",
+     "citationDetail": "с. лист плана; надпись «Palais des Tuilleries»",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 48.86272,
+     "lng": 2.330525
+    },
+    "evidence": "documented"
+   },
+   {
+    "id": "louvre",
+    "kind": "town",
+    "name": "Лувр",
+    "placed": "Huitième plan de Paris divisé en ses vingt quartiers (Н. де Фер, для «Traité de la police» Н. Деламара, с. 17) (Library of Congress, Geography and Map Division, G5834.P3 1705 .F4); по плану Парижа 1705 г. (де Фер)…",
+    "provenance": {
+     "sourceId": "n-de-fer-nicolas-de-fer-ekze-610fb2",
+     "citationDetail": "с. лист плана; надпись «Chateau du Louvre»",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 48.860913,
+     "lng": 2.337134
+    },
+    "evidence": "documented"
+   },
+   {
+    "id": "notre-dame",
+    "kind": "town",
+    "name": "Собор Парижской Богоматери",
+    "placed": "Huitième plan de Paris divisé en ses vingt quartiers (Н. де Фер, для «Traité de la police» Н. Деламара, с. 17) (Library of Congress, Geography and Map Division, G5834.P3 1705 .F4); по плану Парижа 1705 г. (де Фер)…",
+    "provenance": {
+     "sourceId": "n-de-fer-nicolas-de-fer-ekze-610fb2",
+     "citationDetail": "с. лист плана; надпись «N. Dame»; также: Fondation Napoléon (Париж), с. раздел «1804 – A year of contrasts»",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 48.852887,
+     "lng": 2.349587
+    },
+    "evidence": "documented"
+   },
+   {
+    "id": "vendome-column",
+    "kind": "town",
+    "name": "Вандомская колонна",
+    "placed": "Huitième plan de Paris divisé en ses vingt quartiers (Н. де Фер, для «Traité de la police» Н. Деламара, с. 17) (Library of Congress, Geography and Map Division, G5834.P3 1705 .F4): посреди площади Людовика Великого…",
+    "provenance": {
+     "sourceId": "a-i-mikhailovskii-danilevski-d31933",
+     "citationDetail": "с. 58: «Проезжая по Вандомской площади, на которой воздвигнута огромная колонна со статуею Наполеона…»",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 48.868493,
+     "lng": 2.328139
+    },
+    "evidence": "documented"
+   },
+   {
+    "id": "bastille-site",
+    "kind": "town",
+    "name": "Место Бастилии",
+    "placed": "Huitième plan de Paris divisé en ses vingt quartiers (Н. де Фер, для «Traité de la police» Н. Деламара, с. 17) (Library of Congress, Geography and Map Division, G5834.P3 1705 .F4): место крепости — по плану 1705 г.…",
+    "provenance": {
+     "sourceId": "brossais-du-perray-80c809",
+     "citationDetail": "с. 94; «mille ouvriers y sont employés» — снос начат в 1789 г.",
+     "certainty": "S"
+    },
+    "point": {
+     "lat": 48.853803,
+     "lng": 2.368637
+    },
+    "evidence": "documented"
+   }
+  ],
+  "phases": [
+   {
+    "time": "06:00",
+    "title": "Канонада у Раевского",
+    "text": "На рассвете у Пантена и Роменвиля начинается бой: корпус Раевского против войск Мармона, вышедших к высотам Монтрёя и Роменвиля.",
+    "evidence": "documented",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-cd90f2",
+     "citationDetail": "с. 488",
+     "certainty": "S"
+    },
+    "timeLabel": "на рассвете 18 (30) марта"
+   },
+   {
+    "time": "12:00",
+    "title": "Силезская армия опаздывает",
+    "text": "Приказ Блюхеру — атаковать Монмартр в пять часов утра — запоздал: офицер сбился ночью с дороги, и Силезская армия не могла подойти к Монмартру прежде полудня.",
+    "evidence": "documented",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-cd90f2",
+     "citationDetail": "с. 487",
+     "certainty": "S"
+    },
+    "timeLabel": "к полудню"
+   },
+   {
+    "time": "16:30",
+    "title": "Мармон просит переговоров",
+    "text": "Мармон шлёт парламентёров с предложением сдать Париж. Флигель-адъютант Орлов скачет к нему под картечью: «Его Величество желает сохранить Париж для Франции и для всего света».",
+    "evidence": "documented",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-cd90f2",
+     "citationDetail": "с. 497–498: «Его Величество желает сохранить Париж для Франции и для всего света»",
+     "certainty": "S"
+    },
+    "timeLabel": "в пятом часу пополудни"
+   },
+   {
+    "time": "17:00",
+    "title": "Монмартр взят",
+    "text": "Полки генерала Рудзевича взбираются на вершину Монмартра. Ланжерон ставит на гребне 84 орудия, обращённые к Парижу; парижане толпятся у застав, махая белыми платками.",
+    "evidence": "documented",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-cd90f2",
+     "citationDetail": "с. 498–499",
+     "certainty": "S"
+    },
+    "timeLabel": "около пяти часов"
+   },
+   {
+    "time": "19:00",
+    "title": "Переговоры у заставы Ла-Виллет",
+    "text": "В Ла-Виллет, у заставы, в одной из гостиниц, уполномоченные союзников и маршалы спорят о сдаче Парижа.",
+    "evidence": "documented",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-cd90f2",
+     "citationDetail": "с. 500",
+     "certainty": "S"
+    },
+    "timeLabel": "в семь часов вечера"
+   },
+   {
+    "time": "02:00",
+    "title": "Капитуляция",
+    "text": "В два часа ночи приходит разрешение императора Александра. Орлов пишет проект конвенции: французские войска выйдут из Парижа 19 (31) марта в семь часов утра.",
+    "evidence": "documented",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-cd90f2",
+     "citationDetail": "с. 501",
+     "certainty": "S"
+    },
+    "timeLabel": "в два часа ночи",
+    "date": "1814-03-31"
+   },
+   {
+    "time": "09:00",
+    "title": "У предместий Парижа",
+    "text": "«В девять часов утра мы прибыли к предместиям Парижа».",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "a-i-mikhailovskii-danilevski-d31933",
+     "citationDetail": "с. 35: «В девять часов утра мы прибыли к предместиям Парижа»",
+     "certainty": "S"
+    },
+    "timeLabel": "в девять часов утра",
+    "date": "1814-03-31"
+   },
+   {
+    "time": "11:00",
+    "title": "По бульварам — к Елисейским полям",
+    "text": "Союзники проходят Монмартрское предместье и сворачивают на бульвары; у Елисейских полей император Александр смотрит войска, идущие церемониальным маршем.",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "a-i-mikhailovskii-danilevski-d31933",
+     "citationDetail": "с. 57–58",
+     "certainty": "S"
+    },
+    "timeLabel": "днём 19 (31) марта; часа автор не называет",
+    "date": "1814-03-31"
+   },
+   {
+    "time": "12:00",
+    "title": "У Вандомской колонны",
+    "text": "Проезжая Вандомскую площадь, где стоит колонна со статуей Наполеона, Александр I говорит: «Если б Я стоял так высоко, то боялся бы, что у Меня закружится голова».",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "a-i-mikhailovskii-danilevski-d31933",
+     "citationDetail": "с. 58: «Если б Я стоял так высоко, то боялся бы, что у Меня закружится голова»",
+     "certainty": "S"
+    },
+    "timeLabel": "днём; часа автор не называет",
+    "date": "1814-03-31"
+   }
+  ],
+  "units": [],
+  "hq": [],
+  "strengths": [],
+  "losses": [
+   {
+    "side": "russia",
+    "men": 8400,
+    "what": "союзники убитыми и ранеными (6000 русских, около 2000 пруссаков, до 200 баденцев и 180 вюртембержцев)",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-cd90f2",
+     "citationDetail": "с. 499–500",
+     "certainty": "S"
+    }
+   },
+   {
+    "side": "coalition",
+    "men": 4000,
+    "what": "французы убитыми и ранеными — «более 4000»",
+    "provenance": {
+     "sourceId": "m-i-bogdanovich-cd90f2",
+     "citationDetail": "с. 500",
+     "certainty": "S"
+    }
+   }
+  ],
+  "method": "Последний бой похода 1813–1814 гг. — за высоты Монмартра и Бельвиля 18 (30) марта — и вступление союзников в Париж 19 (31) марта: по Богдановичу (1869) и запискам Михайловского-Данилевского (1832). Высоты — по рельефу; здания — по плану Парижа 1705 г., привязанному по Сене; облик — реконструкция.",
+  "provenance": [
+   {
+    "sourceId": "m-i-bogdanovich-cd90f2",
+    "citationDetail": "с. 488",
+    "certainty": "S"
+   }
+  ]
  }
 ]

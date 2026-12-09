@@ -24,10 +24,24 @@ export interface Masonry {
   /** what stood inside and beside the walls: each a simple, rounded shape of its kind at its place, turned by `yaw` (radians from
       north), `w` across and `l` along, `h` to the eaves; `poly` — a footprint from the plan instead of a rectangle */
   buildings: Building[];
+  /** a castle of round towers and curtains to their height round open courts, in a dry moat inside an outer wall, a bastion
+      beside it (the Bastille): its pieces in the ground's frame */
+  castles?: Castle[];
+}
+export interface Castle {
+  id: string; name: string;
+  towers: { name: string; n: number; x: number; z: number; r: number }[];
+  /** the curtains' outline (through the towers' middles), the courts open to the sky inside it */
+  body: { x: number; z: number }[]; courts: { x: number; z: number }[][];
+  /** the towers' and curtains' height over the street, the moat's depth under it, the outer wall's height over the street */
+  height: number; moatDepth: number; outerWall: number;
+  moat: { x: number; z: number }[]; bastion: { x: number; z: number }[]; garden: { x: number; z: number };
+  bridges: { a: { x: number; z: number }; b: { x: number; z: number }; width: number; up: boolean }[];
+  evidence?: Evidence; placed?: string; sources?: string[]; note?: string;
 }
 export interface Building {
   /** 'spire' — a tower under a gilt needle; 'domed' — a classical church under one dome (Petersburg) */
-  kind: 'cathedral' | 'belltower' | 'hall' | 'tentchurch' | 'rows' | 'bridge' | 'rotunda' | 'spire' | 'domed';
+  kind: 'cathedral' | 'belltower' | 'hall' | 'tentchurch' | 'rows' | 'bridge' | 'rotunda' | 'spire' | 'domed' | 'gothic' | 'column';
   name: string; x: number; z: number; yaw: number; w: number; l: number; h: number;
   poly?: { x: number; z: number }[];
   /** a bridge's other end */
@@ -58,6 +72,13 @@ export interface CityLayer {
   town?: { x: number; z: number }[];
   /** how the cards name the plan the quarters come from */
   planName?: string;
+  /** the look of the houses: 'paris' — stone houses wall to wall, two to five storeys under slate and tile, stone walls between yards;
+      else the Russian town of the album (stone, wood, manors) */
+  style?: 'paris';
+  /** the middle of the town drawn whole (else the paving's middle), and how far round it its houses are drawn whole (metres;
+      1 150 when the file does not say) */
+  heart?: { x: number; z: number };
+  nearRadius?: number;
 }
 /** Where an archive sheet was taken from: the point, the point it looks at, the eye's height, and how that was found. */
 export interface CityView { sheet: string; from: { x: number; z: number }; look: { x: number; z: number }; eye: number; placed: string }
@@ -96,7 +117,8 @@ const inside = (x: number, z: number, poly: { x: number; z: number }[]): boolean
   return on;
 };
 
-export function readPlan(raw: unknown, g: Ground): PlanLayer | null {
+/** `on` (an ISO day): what the file says stood only for a while (`since`, `until`) is kept only if it stood that day. */
+export function readPlan(raw: unknown, g: Ground, on?: string): PlanLayer | null {
   const r = raw as Record<string, unknown> | null;
   if (!r || typeof r.woodIndex !== 'string' || !Array.isArray(r.frame)) return null;
   const grid = r.grid as { cols: number; rows: number };
@@ -125,21 +147,27 @@ export function readPlan(raw: unknown, g: Ground): PlanLayer | null {
     meta: r as unknown as PlanMeta, survey, covered, wood,
     roads: (r.roads as { id: string; name: string; line: number[][] }[]).map((x) => ({ id: x.id, name: x.name, pts: x.line.map(L) })),
     villages: (r.villages as { id: string; name: string; at: number[]; church: boolean; houses?: number; stone?: number; town?: boolean }[]).map((v) => ({ id: v.id, name: v.name, church: v.church, houses: v.houses, stone: v.stone, town: v.town, ...L(v.at) })),
-    masonry: readMasonry(r.masonry, L),
+    masonry: readMasonry(r.masonry, L, on),
     city: readCity(r.city, L),
     blazes: ((r.blazes as { at: number[]; r: number; from: number; to: number; strength: number; drift?: [number, number] }[] | undefined) ?? []).map((b) => ({ ...L(b.at), r: b.r, from: b.from, to: b.to, strength: b.strength, drift: b.drift ?? [0, 0] })),
   };
 }
 
-function readMasonry(raw: unknown, L: (p: number[]) => { x: number; z: number }): Masonry | null {
-  type Said = { evidence?: Evidence; placed?: string; sources?: string[] };
+function readMasonry(raw: unknown, L: (p: number[]) => { x: number; z: number }, on?: string): Masonry | null {
+  type Said = { evidence?: Evidence; placed?: string; sources?: string[]; since?: string; until?: string };
+  const stood = (q: Said): boolean => !on || ((!q.since || q.since <= on) && (!q.until || q.until >= on));
   type RawB = Said & { kind: Building['kind']; name: string; at: number[]; yaw?: number; w?: number; l?: number; h?: number; poly?: number[][]; to?: number[]; note?: string; arcade?: boolean };
-  const m = raw as { walls?: { id: string; name: string; line: number[][]; height: number; thickness: number }[]; towers?: (Said & { name: string; at: number[]; shape: string; height: number; gate?: boolean; tent?: number })[]; buildings?: RawB[] } | undefined;
+  type RawC = Said & { id: string; name: string; towers: { name: string; n: number; at: number[]; r: number }[]; body: number[][]; courts: number[][][]; height: number; moatDepth: number; outerWall: number;
+    moat: number[][]; bastion: number[][]; garden: number[]; bridges: { a: number[]; b: number[]; width: number; up: boolean }[]; note?: string };
+  const m = raw as { walls?: (Said & { id: string; name: string; line: number[][]; height: number; thickness: number })[]; towers?: (Said & { name: string; at: number[]; shape: string; height: number; gate?: boolean; tent?: number })[]; buildings?: RawB[]; castles?: RawC[] } | undefined;
   if (!m || !Array.isArray(m.walls)) return null;
   return {
-    walls: m.walls.map((w) => ({ id: w.id, name: w.name, pts: w.line.map(L), height: w.height, thickness: w.thickness })),
-    towers: (m.towers ?? []).map((t) => ({ name: t.name, ...L(t.at), shape: t.shape === 'round' ? 'round' : 'square', height: t.height, gate: !!t.gate, tent: t.tent, evidence: t.evidence, placed: t.placed, sources: t.sources })),
-    buildings: (m.buildings ?? []).map((b) => ({ kind: b.kind, name: b.name, ...L(b.at), yaw: ((b.yaw ?? 0) * Math.PI) / 180, w: b.w ?? 20, l: b.l ?? 30, h: b.h ?? 12, poly: b.poly?.map(L), to: b.to ? L(b.to) : undefined, evidence: b.evidence, placed: b.placed, sources: b.sources, note: b.note, arcade: !!b.arcade })),
+    walls: m.walls.filter(stood).map((w) => ({ id: w.id, name: w.name, pts: w.line.map(L), height: w.height, thickness: w.thickness })),
+    towers: (m.towers ?? []).filter(stood).map((t) => ({ name: t.name, ...L(t.at), shape: t.shape === 'round' ? 'round' : 'square', height: t.height, gate: !!t.gate, tent: t.tent, evidence: t.evidence, placed: t.placed, sources: t.sources })),
+    buildings: (m.buildings ?? []).filter(stood).map((b) => ({ kind: b.kind, name: b.name, ...L(b.at), yaw: ((b.yaw ?? 0) * Math.PI) / 180, w: b.w ?? 20, l: b.l ?? 30, h: b.h ?? 12, poly: b.poly?.map(L), to: b.to ? L(b.to) : undefined, evidence: b.evidence, placed: b.placed, sources: b.sources, note: b.note, arcade: !!b.arcade })),
+    castles: (m.castles ?? []).filter(stood).map((c) => ({ id: c.id, name: c.name, towers: c.towers.map((t) => ({ name: t.name, n: t.n, r: t.r, ...L(t.at) })), body: c.body.map(L), courts: c.courts.map((q) => q.map(L)),
+      height: c.height, moatDepth: c.moatDepth, outerWall: c.outerWall, moat: c.moat.map(L), bastion: c.bastion.map(L), garden: L(c.garden),
+      bridges: c.bridges.map((b) => ({ a: L(b.a), b: L(b.b), width: b.width, up: b.up })), evidence: c.evidence, placed: c.placed, sources: c.sources, note: c.note })),
   };
 }
 
@@ -150,7 +178,7 @@ function readCity(raw: unknown, L: (p: number[]) => { x: number; z: number }): C
     streets?: { id: string; name: string; line: number[][]; width: number; named: string; label?: string; in1812?: Cite[]; after?: Cite[] }[];
     squares?: RawSq[]; views?: { sheet: string; from: number[]; look: number[]; eye: number; placed: string }[];
     editions?: Record<string, string>; blocksNote?: string; planDate?: string; stone?: [number, number];
-    lanes?: number[][][]; town?: number[][]; planName?: string;
+    lanes?: number[][][]; town?: number[][]; planName?: string; style?: string; heart?: number[]; nearRadius?: number;
   } | undefined;
   if (!c || !Array.isArray(c.blocks)) return null;
   const r = c.paving?.rect;
@@ -163,5 +191,6 @@ function readCity(raw: unknown, L: (p: number[]) => { x: number; z: number }): C
     views: (c.views ?? []).map((v) => ({ sheet: v.sheet, from: L(v.from), look: L(v.look), eye: v.eye, placed: v.placed })),
     editions: c.editions ?? {}, blocksNote: c.blocksNote ?? '', planDate: c.planDate ?? '', stone: c.stone,
     lanes: c.lanes?.map((l) => l.map(L)), town: c.town?.map(L), planName: c.planName,
+    style: c.style === 'paris' ? 'paris' : undefined, heart: c.heart ? L(c.heart) : undefined, nearRadius: c.nearRadius,
   };
 }

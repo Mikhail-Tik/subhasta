@@ -44,7 +44,7 @@ import { CASTS, contactTexture, SunShadow } from './sunshadow';
 import { Horizon, readFar } from './horizon';
 import { readPlan, type CityView, type PlanLayer } from './plan1812';
 import { evidenceRu, Persons } from './persons';
-import { buildRoads, buildWorks, roadMaterial, type Village, worksMaterial, type Work } from './works';
+import { buildRoads, buildWorks, castleCut, roadMaterial, type Village, worksMaterial, type Work } from './works';
 import './view.css';
 
 export interface FieldViewOptions {
@@ -315,7 +315,8 @@ export class FieldView {
     /* what grew on it: the reconstruction (cover.ts), cleared at the works and round the villages */
     const local = (f: FieldFeature): { x: number; z: number } => g.toLocal(f.point!.lat, f.point!.lng);
     const placed = this.o.battle.features.filter((f) => f.point);
-    const plan: PlanLayer | null = planRaw ? readPlan(planRaw, g) : null;
+    /* both moments of one ground (Paris: 1789 and 1814) read one file: what stood only for a while is kept if it stood on the battle's day */
+    const plan: PlanLayer | null = planRaw ? readPlan(planRaw, g, this.o.battle.date.start) : null;
     this.plan = plan;
     if (plan?.blazes.length) { this.blaze = new Blaze(g, plan.blazes); this.scene.add(this.blaze.mesh); this.owned.push(this.blaze); }
     /* villages: where the plan puts them, else where the cartridge does */
@@ -373,7 +374,7 @@ export class FieldView {
       ...airOfCrowd(u),
       uShadeMap: { value: this.shadow.target.texture }, uCover: { value: g.coverTex }, uGrid: { value: g.grid }, uYRef: { value: g.yRef }, uCurveK: { value: g.curve },
       uLand: { value: cover.tex }, uTreeR: { value: 1100 },
-      uCity: { value: CITY_NONE }, uCityRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uCityOn: { value: 0 }, uYard: { value: CITY_NONE }, uYardOn: { value: 0 },
+      uCity: { value: CITY_NONE }, uCityRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uCityOn: { value: 0 }, uYard: { value: CITY_NONE }, uYardOn: { value: 0 }, uCut: { value: CITY_NONE }, uCutRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uCutOn: { value: 0 },
       uShowCover: { value: 0 }, uContours: { value: 0 }, uRing: { value: new THREE.Vector4(0, 0, 0, 0) }, uRingColour: { value: new THREE.Color('#7a2418') }, uSide: { value: 0 },
       /* the marked water: a river of the time is drawn as water; a modern reservoir (the manifest says «водохранилище») stays hatched */
       uRiver: { value: this.o.ground.method.some((t) => /водохранил/i.test(t)) ? 0 : 1 },
@@ -430,6 +431,14 @@ export class FieldView {
       const worksMesh = new THREE.Mesh(wg, wm);
       worksMesh.layers.enable(CASTS);
       this.scene.add(worksMesh);
+      /* a castle's dry moat: the land is cut away over it (field3d/ground.ts), the moat drawn below the street (field3d/works.ts) */
+      const cut = castleCut(this.plan?.masonry ?? null), tmu = this.terrainMat?.uniforms;
+      if (cut && tmu) {
+        const ct = new THREE.DataTexture(cut.data, cut.n, cut.n, THREE.RGBAFormat);
+        ct.magFilter = THREE.LinearFilter; ct.minFilter = THREE.LinearFilter; ct.generateMipmaps = false; ct.needsUpdate = true;
+        tmu.uCut!.value = ct; (tmu.uCutRect!.value as THREE.Vector4).set(cut.rect[0], cut.rect[1], cut.rect[2], cut.rect[3]); tmu.uCutOn!.value = 1;
+        this.owned.push(ct);
+      }
       /* the town's heroes in high detail (field3d/landmarks.ts): one more mesh in the works' material */
       const heroes = this.plan?.masonry ? buildLandmarks(g, this.plan.masonry) : null;
       if (heroes) {

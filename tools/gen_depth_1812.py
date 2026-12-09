@@ -795,6 +795,18 @@ if os.path.isdir(V57):
         battles = [x for x in battles if x['id'] != rec['id']] + [rec]
         log.append('v57 %s: %d phases, %d features from %s' % (rec['id'], len(rec['phases']), len(rec['features']), name))
 
+# ───────── v63: Paris on one ground at two moments — 14 July 1789 (the Bastille, the chapter «Корни») and 30–31 March 1814 (the chapter
+# «Париж»): data/research/v63/paris_<year>.json, the v52 shape, one plan of 1705 tied by the Seine (tools/tie_paris.py) ─────────
+V63 = os.path.join(ROOT, 'data', 'research', 'v63')
+if os.path.isdir(V63):
+    for name in sorted(os.listdir(V63)):
+        if not name.endswith('.json'): continue
+        reg = json.load(open(os.path.join(V63, name), encoding='utf-8'))
+        if not reg.get('battle') or not reg.get('tie'): continue
+        rec = v52_battle(reg)
+        battles = [x for x in battles if x['id'] != rec['id']] + [rec]
+        log.append('v63 %s: %d phases, %d features from %s' % (rec['id'], len(rec['phases']), len(rec['features']), name))
+
 for ev in chronicle:
     if any(b['id'] == ev['id'] for b in battles): ev['battleId'] = ev['id']
 
