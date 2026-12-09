@@ -25,7 +25,7 @@ import type { Ground } from './ground';
 import { ceilings, countBy, cumulate, type Exposure, fallTimes, type SideLedger } from './losses';
 import type { Emission } from './smoke';
 
-type Kind = 'foot' | 'horse' | 'gun' | 'crew' | 'skirm';
+type Kind = 'foot' | 'horse' | 'gun' | 'crew' | 'skirm' | 'team';
 type State = BattleUnit['positions'][number]['state'];
 interface Part {
   row: number; kind: Kind; ox: number; oz: number; men: number; first: boolean; seed: number; front: number; spacing?: number;
@@ -67,22 +67,26 @@ const HEADGEAR: Record<string, Headgear> = { shako: 'shako', kiver: 'kiver', bea
 const COMPANY = 120;
 export const ARMY_NOTES: readonly string[] = [
   'Знаки частей стоят там, куда их ставят записи плана, между записями — по прямой, и к минуте записи часть всегда на месте. Шаг — по уставу, где устав называет число: шаг в два фута (0,65 м), походом по дороге 85–90 шагов в минуту, скорым шагом 100 (французский устав 1 августа 1791 г., с. 22, 65, 130, 189–190); конь шагом 50–55, рысью 100–110, галопом 160–170 туазов в минуту (французский устав конницы 1788 г., с. 120); в атаку — рысью, после 500–600 шагов галопом, за 80–100 шагов «марш! марш!» (русский устав кавалерии 1797 г., с. 40). Реконструкция: последние 120 м атаки бегом (3 м/с), колонна к атаке строится в 600 м от цели, перестроение — 2,5 минуты, рысь — с 600 м, карьер — 8 м/с; один устав для обеих армий (русский пехотный устав 1797 г. даёт шаг не более ¾ аршина и 75 шагов в минуту — для церемониального марша).',
-  'Строй: три шеренги, фут от груди до спины переднего (1791, с. 7); в колонне к атаке — дивизии по три шеренги, три шага между ними (с. 169); в походной колонне шеренги разомкнуты до трёх футов (с. 129), и солдаты идут не в ногу; между развёрнутыми батальонами 8 туазов (с. 330). Реконструкция: ширина ряда 0,62 м, восемь человек в ряд на походе, вторая линия в 230 м за первой. Офицеры — у своих рот: капитан на правом фланге у первой шеренги, двое — в двух шагах за третьей (с. 8); их число (трое на роту в 120 человек), шпага и шарф — реконструкция. Каждое перестроение проходит пешком: человек идёт со своего места на новое, поворачиваясь туда, куда идёт; нога ставится на землю и не скользит.',
+  'Строй: три шеренги, фут от груди до спины переднего (1791, с. 7); в колонне к атаке — дивизии по три шеренги, три шага между ними (с. 169); в походной колонне шеренги разомкнуты до трёх футов (с. 129), и солдаты идут не в ногу; между развёрнутыми батальонами 8 туазов (с. 330). Реконструкция: ширина ряда 0,62 м, восемь человек в ряд на походе, вторая линия в 230 м за первой. Офицеры и унтер-офицеры — у своих рот: капитан на правом фланге у первой шеренги, поручики и трое сержантов — в двух шагах за третьей (с. 8–9); одна рота на 120 человек, шпага и шарф — реконструкция. Цвета, которых лист формы не называет (ранец, чепрак, этишкет), — нейтральный тон: реконструкция. Каждое перестроение проходит пешком: человек идёт со своего места на новое, поворачиваясь туда, куда идёт; нога ставится на землю и не скользит.',
   'Бой — реконструкция: батальон первой линии даёт залп каждые 24 с, пока противник ближе 600 м; орудие — выстрел каждые 40 с ближе 1000 м (дальность — по карточке Музея армии, с. 2); перед стоящей в бою пехотной частью — стрелки рассыпным строем, шестая часть батальонов первой линии, в 150 м впереди, каждый стреляет и заряжает в своём ритме и перебегает с места на место.',
   'Павшие — реконструкция под документом: лежат там, где упали, и остаются до конца дня; строй смыкается. Сколько — не больше нижней из документированных цифр потерь стороны за сражение, в доле нарисованных людей (цифры меньше 15 % численности — только убитые, только пленные, один день — не берутся). Когда и кто — наше допущение: потери идут, пока противник ближе 1,5 км, втрое чаще ближе 600 м, вшестеро — ближе 150 м; первая линия, стрелки и прислуга орудий теряют больше второй линии; часть не теряет больше 60 %.',
 ];
 
 /** a work the batteries may stand in: its place, its front, and the outline its record carries */
 export interface Seat { x: number; z: number; yaw: number; kind?: string; trace?: { x: number; z: number }[] }
-/* the k-th battery in a work with an outline: along its longest faces in turn, the middle of the face, 6 m inside, turned square to it */
+/* the k-th battery in a work with an outline: on its faces in turn, longest first, the middle of the face, 6 m inside, turned
+   square to it; a battery more than the faces stands beside the first on the same face. Each battery has its own k (Army.seats):
+   two never stand on one place. */
 function faceOf(w: Seat, k: number): { x: number; z: number; yaw: number } | null {
   const T = w.trace;
   if (!T || T.length < 3) return null;
   const cx = T.reduce((q, p) => q + p.x, 0) / T.length, cz = T.reduce((q, p) => q + p.z, 0) / T.length;
-  const segs = T.slice(1).map((b, i) => ({ a: T[i]!, b, len: Math.hypot(b.x - T[i]!.x, b.z - T[i]!.z) })).sort((p, q) => q.len - p.len).slice(0, 2);
-  const s = segs[k % segs.length]!;
+  const segs = T.slice(1).map((b, i) => ({ a: T[i]!, b, len: Math.hypot(b.x - T[i]!.x, b.z - T[i]!.z) })).filter((q) => q.len > 8).sort((p, q) => q.len - p.len);
+  if (!segs.length) return null;
+  const s = segs[k % segs.length]!, row = Math.floor(k / segs.length);
   const ux = (s.b.x - s.a.x) / (s.len || 1), uz = (s.b.z - s.a.z) / (s.len || 1);
-  const mx = (s.a.x + s.b.x) / 2, mz = (s.a.z + s.b.z) / 2;
+  const along = row === 0 ? 0 : (row % 2 ? 1 : -1) * Math.ceil(row / 2) * 75;
+  const mx = (s.a.x + s.b.x) / 2 + ux * along, mz = (s.a.z + s.b.z) / 2 + uz * along;
   let nx = -uz, nz = ux;
   if (nx * (mx - cx) + nz * (mz - cz) < 0) { nx = -nx; nz = -nz; }
   return { x: mx - nx * 6, z: mz - nz * 6, yaw: Math.atan2(nx, -nz) };
@@ -110,6 +114,10 @@ export class Army {
   private gridFrom = 0;
   private gridTo = -1;
   private readonly clock: (time: string, date?: string) => number;
+  /* the batteries seated in the works: `work index:unit:the unit's battery` → its own place k in that work. A battery goes into
+     a work when it is an artillery unit's within 600 m of it, or when its unit stands within 150 m of the work (it holds it);
+     a division's battery nearby stays before its division. */
+  private readonly seats = new Map<string, number>();
 
   /** `works`: the earthworks' places — a defending unit within 600 m sets its batteries in the nearest */
   constructor(private readonly b: TacticalBattle, private readonly g: Ground, private readonly crowd: Crowd, private readonly ix: EraIndex, firstRow: number,
@@ -167,6 +175,19 @@ export class Army {
       this.plans.set(u.id, this.plan(u));
     }
     this.total = total;
+    const taken = this.works.map(() => 0);
+    for (const a of this.units) {
+      const guns = a.parts.filter((p) => p.kind === 'gun').length;
+      if (!guns) continue;
+      for (const q of a.u.positions) {
+        if (q.state !== 'defending') continue;
+        const l = g.toLocal(q.coord.lat, q.coord.lng);
+        let wi = -1, best = 600;
+        this.works.forEach((w, k) => { const d = Math.hypot(w.x - l.x, w.z - l.z); if (d < best) { best = d; wi = k; } });
+        if (wi < 0 || !(a.u.arm === 'artillery' || best < 150)) continue;
+        for (let j = 0; j < guns; j++) { const key = `${wi}:${a.u.id}:${j}`; if (!this.seats.has(key)) this.seats.set(key, taken[wi]!++); }
+      }
+    }
     this.losses();
   }
 
@@ -196,7 +217,7 @@ export class Army {
       const gap = kind === 'foot' ? front + BATTALION_INTERVAL : a.u.arm === 'cossacks' ? 85 : 75;
       const ox = (at - (inLine - 1) / 2) * gap, oz = first ? 0 : depth;
       const spec: Omit<UnitSpec, 'id' | 'name'> = kind === 'foot'
-        ? { kind: 'foot', men: own, files: Math.ceil(own / 3), ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: Math.max(12, Math.ceil(own / 9)), headgear: head, palette, stride: DRILL.pace, officers: 3 * Math.max(1, Math.min(6, Math.round(own / COMPANY))), ...(cut ? { cut } : {}) }
+        ? { kind: 'foot', men: own, files: Math.ceil(own / 3), ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: Math.max(12, Math.ceil(own / 9)), headgear: head, palette, stride: DRILL.pace, officers: 6 * Math.max(1, Math.min(6, Math.round(own / COMPANY))), ...(cut ? { cut } : {}) }
         : { kind: 'horse', men: own, files: Math.ceil(own / 2), ranks: 2, fileSpacing: 1.0, rankSpacing: 3.2, columnFiles: 12, headgear: head, palette, stride: HORSE_STRIDE.walk, cuirass, lance, ...(cut ? { cut } : {}) };
       const { row, spec: full } = this.add(spec, a, a.parts.length);
       const part: Part = { row, kind, ox, oz, men: own, first, seed: hash11(row * 7.31 + 0.5), front, spec: full, weight: own * (first ? 1.4 : 0.6), falls: [] };
@@ -215,6 +236,9 @@ export class Army {
     const seed = hash11(g.row * 3.7 + 0.25);
     a.parts.push({ row: g.row, kind: 'gun', ox, oz, men: guns, first: true, seed, front: guns * spacing, spacing, spec: g.spec, weight: 0, falls: [] });
     a.parts.push({ row: c.row, kind: 'crew', ox, oz, men: guns * 8, first: true, seed, front: guns * spacing, spec: c.spec, weight: guns * 8 * 1.2, falls: [] });
+    /* the teams: four horses to a gun behind its limber, a driver on each near horse (a scheme: the package does not describe them) */
+    const t = this.add({ kind: 'horse', team: true, men: guns * 4, files: guns, ranks: 1, fileSpacing: spacing, rankSpacing: 1, columnFiles: 2, headgear: head, palette, stride: HORSE_STRIDE.walk }, a, k + 2);
+    a.parts.push({ row: t.row, kind: 'team', ox, oz, men: guns * 4, first: true, seed, front: guns * spacing, spec: t.spec, weight: 0, falls: [] });
   }
 
   /* ───────── the unit's records, its fronts and its legs ───────── */
@@ -288,10 +312,10 @@ export class Army {
     const fx = Math.sin(ylay), fz = -Math.cos(ylay), rx = Math.cos(ylay), rz = Math.sin(ylay);
     /* a work it holds: its batteries stand in it, its battalions behind the parapet (a scheme: the sources name the work, not
        the ground behind it) */
-    let work: Seat | null = null;
+    let work: Seat | null = null, workAt = -1;
     if (standing === 'defending' && !moving) {
       let best = 600;
-      for (const w of this.works) { const d = Math.hypot(w.x - c.x, w.z - c.z); if (d < best) { best = d; work = w; } }
+      for (let k = 0; k < this.works.length; k++) { const w = this.works[k]!, d = Math.hypot(w.x - c.x, w.z - c.z); if (d < best) { best = d; work = w; workAt = k; } }
     }
     const behind = work && Math.hypot(work.x - c.x, work.z - c.z) < 150;
     /* a horse or a gun that has just arrived turns from the road to its front */
@@ -305,11 +329,12 @@ export class Army {
       let x = c.x + rx * part.ox - fx * part.oz, z = c.z + rz * part.ox - fz * part.oz;
       if (behind && (part.kind === 'foot' || part.kind === 'horse' || part.kind === 'skirm')) { const s = part.kind === 'horse' ? 260 : 140; x -= fx * s; z -= fz * s; }
       let gunYaw: number | null = null;
-      if (work && (part.kind === 'gun' || part.kind === 'crew')) {
-        const k = part.kind === 'gun' ? gunAt++ : gunAt - 1, wr = [Math.cos(work.yaw), Math.sin(work.yaw)], wf = [Math.sin(work.yaw), -Math.cos(work.yaw)];
-        const face = faceOf(work, k);
+      const seat = part.kind === 'gun' || part.kind === 'crew' || part.kind === 'team' ? this.seats.get(`${workAt}:${a.u.id}:${part.kind === 'gun' ? gunAt++ : gunAt - 1}`) : undefined;
+      if (work && seat !== undefined) {
+        const w: Seat = work, k = seat, wr = [Math.cos(w.yaw), Math.sin(w.yaw)], wf = [Math.sin(w.yaw), -Math.cos(w.yaw)];
+        const face = faceOf(w, k);
         if (face) { x = face.x; z = face.z; gunYaw = face.yaw; }
-        else { x = work.x + wr[0]! * (k - 0.5) * 120 - wf[0]! * 6; z = work.z + wr[1]! * (k - 0.5) * 120 - wf[1]! * 6; gunYaw = work.yaw; }
+        else { x = w.x + wr[0]! * (k - 0.5) * 120 - wf[0]! * 6; z = w.z + wr[1]! * (k - 0.5) * 120 - wf[1]! * 6; gunYaw = w.yaw; }
       }
       const fallen = countBy(part.falls, sec);
       const alive = part.men > 0 ? (part.men - fallen) / part.men : 0;
@@ -320,14 +345,14 @@ export class Army {
       let engaged = false;
       if (part.kind === 'foot' || part.kind === 'crew' || part.kind === 'skirm') {
         const crew = part.kind === 'crew';
-        const movingForm: Formation = crew ? 'crew' : stage === 'route' || (stage === 'even' && !(leg?.attack)) ? 'march' : 'column';
-        const nextMove: Formation = crew ? 'crew' : (leg && leg.D > DRILL.formAt + DRILL.runLast && leg.attack) || (leg && !leg.attack) ? 'march' : 'column';
+        const movingForm: Formation = crew ? 'escort' : stage === 'route' || (stage === 'even' && !(leg?.attack)) ? 'march' : 'column';
+        const nextMove: Formation = crew ? 'escort' : (leg && leg.D > DRILL.formAt + DRILL.runLast && leg.attack) || (leg && !leg.attack) ? 'march' : 'column';
         const startForm: Formation = arrived || (i > 0 && p.recs[i]!.state === 'attacking' && since < DRILL.form) ? (crew ? 'crew' : 'column') : halted;
         const startYaw = arrived || (i > 0 && p.recs[i]!.state === 'attacking' && since < DRILL.form) ? arrivedYaw : p.facing[i]!;
         const toForm = at.toState ? this.halted(a, part, at.toState) : halted;
         if (stage === 'form') pose = { ...base, yaw: startYaw, form: startForm, formTo: nextMove, blend: sAt / Math.max(1, sLen), yawTo: travel, span: sLen, gait: 'halt' };
-        else if (stage === 'regroup') pose = { ...base, yaw: travel, form: 'march', formTo: crew ? 'crew' : 'column', blend: sAt / Math.max(1, sLen), span: sLen, gait: 'halt' };
-        else if (stage === 'deploy') pose = { ...base, yaw: travel, form: crew ? 'crew' : 'march', formTo: toForm, blend: sAt / Math.max(1, sLen), yawTo: gunYaw ?? (p.facing[i + 1] ?? ylay), span: sLen, gait: 'halt' };
+        else if (stage === 'regroup') pose = { ...base, yaw: travel, form: crew ? 'escort' : 'march', formTo: crew ? 'escort' : 'column', blend: sAt / Math.max(1, sLen), span: sLen, gait: 'halt' };
+        else if (stage === 'deploy') pose = { ...base, yaw: travel, form: crew ? 'escort' : 'march', formTo: toForm, blend: sAt / Math.max(1, sLen), yawTo: gunYaw ?? (p.facing[i + 1] ?? ylay), span: sLen, gait: 'halt' };
         else if (moving) {
           const gait: Gait = at.pace === 'run' ? 'charge' : stage === 'approach' ? 'quick' : 'march';
           pose = { ...base, yaw: travel, form: movingForm, gait, free: stage === 'route' || (stage === 'even' && gait === 'march' && !(leg?.attack)), stride: gait === 'charge' ? RUN_STEP : DRILL.pace };
@@ -339,16 +364,18 @@ export class Army {
           pose = { ...base, yaw: settledYaw, form: halted, gait: engaged ? (crew ? 'crew' : 'fire') : crew ? 'order' : 'order' };
         }
         if (part.kind === 'skirm' && part.bat) pose = this.skirmisher(part, pose, skirm, ylay, x, z);
-      } else if (part.kind === 'horse' || part.kind === 'gun') {
+      } else if (part.kind === 'horse' || part.kind === 'gun' || part.kind === 'team') {
         const form: Formation = halted;
+        /* a gun goes limbered, trail first: the team leads, then the limber, then the gun (its yaw turned about) */
+        const limbered = part.kind === 'gun' || part.kind === 'team' ? Math.PI : 0;
         if (moving) {
-          const gait: Gait = part.kind === 'gun' ? 'march' : at.gait === 'walk' || !at.gait ? 'march' : at.gait === 'trot' ? 'quick' : 'charge';
-          const stride = part.kind === 'gun' ? 1 : HORSE_STRIDE[at.gait ?? 'walk'];
+          const gait: Gait = part.kind === 'gun' || part.kind === 'team' ? 'march' : at.gait === 'walk' || !at.gait ? 'march' : at.gait === 'trot' ? 'quick' : 'charge';
+          const stride = part.kind === 'gun' ? 1 : part.kind === 'team' ? HORSE_STRIDE.walk : HORSE_STRIDE[at.gait ?? 'walk'];
           const t0 = leg ? sec - leg.move0 : 99;
-          pose = { ...base, yaw: travel, form: part.kind === 'gun' ? 'line' : form, gait, stride };
-          if (t0 < TURN) Object.assign(pose, { yaw: p.facing[i]!, formTo: pose.form, blend: t0 / TURN, yawTo: travel, span: TURN });
+          pose = { ...base, yaw: travel + limbered, form: part.kind === 'gun' ? 'line' : form, gait, stride, free: part.kind === 'gun' };
+          if (t0 < TURN) Object.assign(pose, { yaw: p.facing[i]!, formTo: pose.form, blend: t0 / TURN, yawTo: travel + limbered, span: TURN });
         } else if (turnIn !== null) {
-          pose = { ...base, yaw: turnIn.from, form, formTo: form, blend: turnIn.k, yawTo: settledYaw, span: TURN, gait: 'halt' };
+          pose = { ...base, yaw: turnIn.from + limbered, form, formTo: form, blend: turnIn.k, yawTo: settledYaw, span: TURN, gait: 'halt' };
         } else {
           engaged = part.kind === 'gun' && hot && enemy < GUN_RANGE;
           pose = { ...base, yaw: settledYaw, form, gait: engaged ? 'fire' : 'halt' };
@@ -363,6 +390,7 @@ export class Army {
   private halted(a: ArmyUnit, part: Part, state: State): Formation {
     if (part.kind === 'gun') return 'line';
     if (part.kind === 'crew') return 'crew';
+    if (part.kind === 'team') return 'team';
     if (part.kind === 'horse') return a.u.arm === 'cossacks' ? 'open' : 'line';
     if (state === 'reserve' || state === 'withdrawing') return 'column';
     return part.first ? 'line' : 'column';
@@ -606,7 +634,7 @@ export class Army {
     }
     if (!best) return null;
     const { a, part } = best, u = a.u, ix = this.ix;
-    const what = part.kind === 'gun' ? 'орудие батареи' : part.kind === 'crew' ? 'прислуга батареи' : part.kind === 'skirm' ? 'стрелок' : part.kind === 'horse' ? (u.arm === 'cossacks' ? 'казак' : 'всадник') : 'пехотинец';
+    const what = part.kind === 'gun' ? 'орудие батареи' : part.kind === 'crew' ? 'прислуга батареи' : part.kind === 'team' ? 'упряжка орудия (четыре лошади, ездовой на левой лошади каждой пары — реконструкция)' : part.kind === 'skirm' ? 'стрелок' : part.kind === 'horse' ? (u.arm === 'cossacks' ? 'казак' : 'всадник') : 'пехотинец';
     const cite = (p: { sourceId: string; citationDetail: string; certainty: string }): string => {
       const src = ix.source(p.sourceId);
       return `${src ? `${src.authorOrInstitution}. ${src.title}` : p.sourceId}, ${p.citationDetail} (${p.certainty})`;
@@ -614,13 +642,13 @@ export class Army {
     const lines: { label: string; text: string }[] = [];
     lines.push({ label: 'Кто', text: `${what}; ${a.parts.indexOf(part) + 1}-я из ${a.parts.length} частей на земле` });
     lines.push({ label: 'Численность', text: a.source ? `${a.source.men.toLocaleString('ru-RU')} — ${a.source.what} (${a.source.cite})` : `${a.men.toLocaleString('ru-RU')} — условная схема по уровню части: записи численности в пакете нет` });
-    if (part.kind === 'foot' && part.spec.officers) lines.push({ label: 'Офицеры', text: `${part.spec.officers} при батальоне, сверх числа солдат: капитан — на правом фланге роты у первой шеренги, поручик и подпоручик — в двух шагах за третьей шеренгой (французский устав 1 августа 1791 г., с. 8). Реконструкция: по три офицера на роту в ${COMPANY} человек, шпага, шарф и эполеты; цвет шарфа таблицы мундиров не называют — он оставлен без краски.` });
+    if (part.kind === 'foot' && part.spec.officers) lines.push({ label: 'Офицеры и унтер-офицеры', text: `по ${part.spec.officers / 6 * 3} тех и других при батальоне, сверх числа солдат. В развёрнутом строю капитан — на правом фланге роты у первой шеренги; поручик и подпоручик — в двух шагах за третьей шеренгой, за серединой второго и первого отделения; фельдфебель (sergent-major) — за правым флангом второго отделения, второй и третий сержанты — за левым флангом второго и первого; сержанты держат ружьё в правой руке (французский устав 1 августа 1791 г., с. 8–9). Реконструкция: одна рота на ${COMPANY} человек; шпага, шарф и эполеты офицера; цвет шарфа таблицы мундиров не называют — он дан нейтральным тоном.` });
     const plate = a.plate;
-    if (plate && part.kind !== 'gun' && part.kind !== 'crew') {
+    if (plate && part.kind !== 'gun' && part.kind !== 'crew' && part.kind !== 'team') {
       const dress = plate.parts.filter((x) => ['coat', 'collar', 'cuffs', 'lapels', 'trousers', 'headgear'].includes(x.part)).map((x) => x.text).slice(0, 4).join('; ');
-      lines.push({ label: 'Мундир', text: `образец «${plate.name}» (${plate.army}, ${plate.year}) — не форма именно этой части${dress ? `: ${dress}` : ''}. Источник: ${cite(plate.provenance)}` });
-    } else lines.push({ label: 'Мундир', text: 'не раскрашен: образца для этой части в альбоме пакета нет (штриховка — цвет не установлен)' });
-    const kinds = part.kind === 'gun' || part.kind === 'crew' ? ['cannon', 'unicorn'] : part.kind === 'horse' ? (plate?.drawing.weapon === 'lance' ? ['lance'] : ['sword', 'sabre']) : ['musket'];
+      lines.push({ label: 'Мундир', text: `образец «${plate.name}» (${plate.army}, ${plate.year}) — не форма именно этой части${dress ? `: ${dress}` : ''}. Источник: ${cite(plate.provenance)}. Чего лист не называет (ранец, чепрак, этишкет, шарф офицера), — нейтральный тон: реконструкция.` });
+    } else lines.push({ label: 'Мундир', text: 'образца для этой части в альбоме пакета нет: сукно, кожа и металл — нейтральные тона, реконструкция' });
+    const kinds = part.kind === 'gun' || part.kind === 'crew' || part.kind === 'team' ? ['cannon', 'unicorn'] : part.kind === 'horse' ? (plate?.drawing.weapon === 'lance' ? ['lance'] : ['sword', 'sabre']) : ['musket'];
     const arm = [...ix.equipment.values()].find((e) => kinds.includes(e.kind) && e.sides.includes(u.side));
     lines.push({ label: 'Оружие', text: arm ? `«${arm.name}»${arm.year ? `, ${arm.year}` : ''}. Источник: ${cite(arm.provenance)}` : 'записи об оружии этой стороны и рода войск в пакете нет' });
     lines.push({ label: 'Выбыло к этой минуте', text: `${this.fallenBy(u.id, sec).toLocaleString('ru-RU')} из ${(a.men + a.gunners).toLocaleString('ru-RU')} — реконструкция под документированными потерями стороны` });

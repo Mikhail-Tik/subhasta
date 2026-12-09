@@ -10,6 +10,7 @@ import { formatDual, formatDualDay, jdnToIso } from '../core/calendar';
 import type { EraIndex } from '../core/era';
 import { type Arc, type Entity, type EntityKind, type EntityRef, type Link, arcsOf, entityOf, keyOf, linksOf, shortList } from '../core/links';
 import type { LatLng } from '../core/math';
+import { sourceButton } from './source';
 
 export interface LinksActions {
   /** Go to the other end of a tie: the page decides how (a day, a place, a plan, the ground). `false`: the page took the screen. */
@@ -84,10 +85,11 @@ export function mountLinks(host: HTMLElement, ix: EraIndex, act: LinksActions, o
     }
     return [dates(e), e.summary].filter(Boolean).join(' · ');
   };
-  const sourceLine = (l: Link): string => {
-    const p = ix.provenance(l.basis.provenance[0]!);
+  /* what ties the two: the record and how, in words; the edition, the page and the marks are its «Источник» */
+  const sourceLine = (l: Link): void => {
     const n = l.more.length;
-    return `Основание: ${l.basis.record} — ${HOW_NAME[l.basis.how]}. ${[p.author_or_institution, p.title].filter(Boolean).join('. ')}, ${p.citation_detail} [${p.certainty}]${n ? ` · и ещё записей: ${n}` : ''}`;
+    basis.replaceChildren(`${HOW_NAME[l.basis.how][0]!.toUpperCase()}${HOW_NAME[l.basis.how].slice(1)}${n ? ` · и ещё записей: ${n}` : ''} · `,
+      sourceButton(ix, { about: l.label, provenance: l.basis.provenance, note: `Основание: ${l.basis.record}.` }));
   };
   const note = (l: Link, e: Entity): string => {
     const b = l.basis;
@@ -118,7 +120,7 @@ export function mountLinks(host: HTMLElement, ix: EraIndex, act: LinksActions, o
       const text = note(l, other);
       b.append(el('span', 'cg-links-rel', l.label), el('span', 'cg-links-name', other.title));
       if (text) b.append(el('span', 'cg-links-note', text));
-      const say = (): void => { basis.textContent = sourceLine(l); };
+      const say = (): void => { sourceLine(l); };
       b.addEventListener('pointerenter', say); b.addEventListener('focus', say);
       b.addEventListener('click', () => { act.touched(); if (act.go(l.to, l, other)) show(l.to, true); else hide(); });
       li.append(b); list.append(li);
@@ -126,7 +128,7 @@ export function mountLinks(host: HTMLElement, ix: EraIndex, act: LinksActions, o
     const rest = ties.length + cites.length - shown.length;
     more.hidden = !all && rest <= 0;
     more.textContent = all ? 'короче' : `ещё ${rest}`;
-    basis.textContent = shown[0] ? sourceLine(shown[0]) : 'В пакете нет записей, которые связывают это с другим.';
+    if (shown[0]) sourceLine(shown[0]); else basis.textContent = 'В пакете нет записей, которые связывают это с другим.';
     const from = anchor(current, e);
     const arcs = from ? arcsOf(ix, current, from, Number.isNaN(day) ? {} : { day }) : [];
     arcCount = arcs.length;

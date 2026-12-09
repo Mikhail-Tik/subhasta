@@ -25,6 +25,52 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   other grounds; `terrain_dem.merge_manifest` keeps `anchors` and `files.life` when a ground is surveyed again. Shots: `/home/claude/wt/grounds-shots/out/v63/` (not in git).
   Weak: the plan is 84 years older than 1789 (what was built after 1705 is missing); quarters read by machine (a narrow street full of
   its name can merge into a quarter); the castle's place on the 1705 sheet ±30 m beyond the tie.
+- **v63 (9 Dec 2026, branch `chrono/synchrony-world`, draft PR #28 into `chrono/assemble-v54`): the world of 1812 in the synchrony grid.**
+  Eleven nodes, each read twice on the page's image (V): London — Perceval shot (Hansard XXIII, col. 165), Byron «found myself
+  famous» (Moore 1830, p. 255), the Prince Regent on the Russian nation (Hansard XXIV, col. 13); Washington — Madison's war
+  proclamation (Richardson, p. 497); Spain — Wellington's Salamanca dispatch (IX, p. 301); Moscow — Rostopchin's afisha of 31 Aug
+  (No. XVI, p. 48: the Moscow chapter's Moscow closes the rule of three); Petersburg — J. Q. Adams's diary: the Niemen, the Te Deum
+  for Bucharest with Kutuzov, America's war, Moscow's silence, Leipzig. Regions Washington, Spain, Stockholm, Constantinople
+  (the last two without nodes). People: `tools/gen_stops_1812.py` gives 12 people without a road their stops from the battles and
+  the chronicle (31 stops); the frame's scenes name only those present. `data/research/v60/key_scenes.md` — scenes by person for the
+  scenes-after-paintings agent.
+
+- **Эталон 1812, the army near the eye (9 Dec 2026, branch `chrono/etalon-army`, draft PR #30 into `chrono/assemble-v54`).**
+  The owner's phone frames at the Royal Bastion, Smolensk, 09:34: horses like slabs on sticks, men with endless legs, kivers as grey
+  blocks, horses among the infantry. Causes: on a phone (tier 'low', near budget 200) a battalion at ten metres was drawn whole in
+  its far figure; a battery's team was four far horses merged into the gun; a colour no plate names was hatched grey; two batteries
+  (an artillery unit's and a nearby division's scheme battery) were seated on the same face of the work. Now: detail is chosen man
+  by man near the eye (hero ≤ 26 m, full ≤ 95 m, within the tier's budgets; at each boundary an ordered dither dissolves one figure
+  into the other; a figure the camera stands in dissolves); the horse is built to its profile (neck crest, head, eyes, nostrils,
+  ears, mane, tail, knees, hocks, fetlocks, hoofs; saddle, shabraque, breast strap, girth, bridle); teams are horses in harness
+  drawn by the crowd ('team' formation; drivers on the near horses), the gun goes limbered on the march; each battery in a work has
+  its own seat; colours not on a plate take a neutral tone (common.ts NEUTRAL, «реконструкция» on the card); the head is 1/7.5 of
+  the height, faces calm, the kiver has its cords; ranks breathe and stand a little off square; sergeants at their places
+  (Règlement 1791, pp. 8–9; `data/research/v52/drill_1812.json`). Not done: drummers and colours (the regulation names their places,
+  pp. 9–10, but the package has no drawing of a flag or a drum); view.ts card line «цвета сукна не раскрашены (штриховка)» is
+  now out of date (the interface's text). Shots: `/home/claude/wt/army-shots/out/etalon-{before,after}/` (not in the repository).
+
+- **v60 «Сцены по картинам» (8–9 Dec 2026, branch `chrono/scenes`, draft PR into `chrono/assemble-v54`).** The owner: the main
+  scenes of a person are marked on the globe and in time; a famous painting or print of the time is set up as a scene one can walk
+  round, with «Открыть картину» and «Что верно, а что — нет». Register `data/research/v60/scenes_1812.json` (`build_scenes.py`):
+  seven sheets in open collections, each an archive sheet of the cartridge (schema unchanged) — Faber du Faur from the 1895
+  Flammarion edition (Internet Archive scan, Public Domain Mark): Smolensk 16 Aug, Semenovskoye 7 Sep, Moscow 24 Sep, the Berezina
+  28 Nov; Prieur and Berthault's taking of the Bastille (Getty Research Institute copy, not in copyright); Danois's Tilsit after
+  Gosse and Cholet's Austerlitz after Carle Vernet (Library of Congress, no known restrictions). `tools/gen_scenes_1812.py` lays `field/scenes-war-1812.json` beside the page
+  (in the order of the days; every reference resolved to a record of the package or an edition of the register with its page;
+  «перевод редакции» under a quoted original). Engine: `core/scenes.ts` (read after the first frame), `field3d/scene.ts`
+  (`SceneStage`: the sheet's groups on the measured ground — posed with geometry.ts builders, the package's plates or hatching —
+  three draw calls, a function of its record and the ground's clock, its people only within 30 min of its minute), `ui/scene.ts`;
+  `field3d/view.ts` gains `lookFrom`, `orbitAt`, `lens`, `hold`. Marks: a diamond on the globe on the scene's day, a diamond on the
+  line of time, «Сцены по картинам» in «Что посмотреть», `#scene-<id>`; on `.cg-person-card` «Главные сцены»: his painted scenes,
+  then the film's moments where the chronicle names him or lists him among a side's commanders (the rule of the data agent's
+  `data/research/v60/key_scenes.md`), a touch flies the film there. On a ground: Smolensk (Chernushki, 16 Aug 11:00), Borodino
+  (south lunette, 7 Sep 12:00), Moscow (Ilyinka, 18 Sep 12:00 — its clock ends there, said so); painting and analysis only:
+  Austerlitz, Tilsit, the Berezina, the Bastille (waits for the Paris ground). Not taken: Albrecht Adam's album (an Internet
+  Archive copy from a Russian collection, no rights statement); Paris Musées (Carnavalet), Rijksmuseum, the Met, NGA, AIC, the Anne
+  S. K. Brown collection — their hosts are closed to this workspace; no open eyewitness sheet of Moscow burning (Faber's ruins of
+  24 Sep instead); the coronation print (LOC, Basset) is undated; the raft at Tilsit (LOC, 1853: rights not evaluated) and a French
+  print of the allies entering Paris (LOC: no digital file). `vite.config.ts`: `testTimeout` 30 s (a town is built whole in one test).
 - **«Мир по требованию», part 2 (8 Dec 2026, branch `chrono/on-demand-2`, draft PR #26 into `chrono/assemble-v54`).** (1) The
   globe's relief is a pyramid of tiles (`tools/globe_tiles.py` → `docs/img/relief/globe/`, read by `chrono/src/globe/earth.ts`):
   level 0, the whole earth in one 265 KB picture, is the only relief before the first frame; level 1 (32 tiles of 45°) is read for

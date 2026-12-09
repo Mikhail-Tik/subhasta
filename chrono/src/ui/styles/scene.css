@@ -1,0 +1,54 @@
+/* ui/styles/scene.css — the sheet of a scene after a painting, the painting itself and its reading: museum captions over the
+   picture, hairlines and frosted glass; the picture keeps the screen. */
+.cg-scene{position:absolute;left:max(16px,2.2vw);bottom:max(96px,13vh);z-index:7;width:min(400px,calc(100vw - 32px));max-height:min(62vh,560px);overflow-y:auto;
+  padding:.9rem 1rem .8rem;color:var(--parchment,#f2ece1);background:rgba(8,10,14,.72);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:400 .84rem/1.45 var(--sans,'Manrope',sans-serif)}
+.cg-sc-kick{margin:0 0 .35rem;font:500 .6rem/1.2 var(--mono,'JetBrains Mono',monospace);letter-spacing:.16em;text-transform:uppercase;color:var(--gold,#d4af37)}
+.cg-sc-title{margin:0;font:600 1.6rem/1.08 var(--serif,'Cormorant Garamond',serif);letter-spacing:.01em}
+.cg-sc-when{margin:.3rem 0 .55rem;font:500 .66rem/1.3 var(--mono,'JetBrains Mono',monospace);letter-spacing:.08em;color:rgba(242,236,225,.72)}
+.cg-sc-lead{margin:0 0 .75rem;font:italic 500 1.02rem/1.38 var(--serif,'Cormorant Garamond',serif);color:rgba(242,236,225,.94)}
+.cg-sc-acts{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.7rem}
+.cg-sc-act{appearance:none;margin:0;padding:.42rem .62rem;background:none;color:var(--parchment,#f2ece1);border:1px solid rgba(255,255,255,.2);cursor:pointer;
+  font:500 .62rem/1 var(--mono,'JetBrains Mono',monospace);letter-spacing:.1em;text-transform:uppercase}
+.cg-sc-act:hover,.cg-sc-act:focus-visible{border-color:var(--gold,#d4af37);color:var(--gold,#d4af37);outline:none}
+.cg-sc-main{border-color:rgba(212,175,55,.6);color:var(--gold,#d4af37)}
+.cg-sc-note{margin:0 0 .6rem;font-size:.76rem;color:rgba(242,236,225,.7)}
+.cg-sc-people{list-style:none;margin:0 0 .5rem;padding:.5rem 0 0;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:.3rem .9rem}
+.cg-sc-people li{display:flex;align-items:baseline;gap:.4rem}
+.cg-sc-person{appearance:none;margin:0;padding:0;background:none;border:0;color:var(--parchment,#f2ece1);cursor:pointer;font:600 .98rem/1.2 var(--serif,'Cormorant Garamond',serif);border-bottom:1px solid rgba(212,175,55,.45)}
+.cg-sc-person:hover{color:var(--gold,#d4af37)}
+.cg-sc-role{font:500 .56rem/1 var(--mono,'JetBrains Mono',monospace);letter-spacing:.1em;text-transform:uppercase;color:rgba(242,236,225,.55)}
+.cg-sc-notes,.cg-sc-src{margin:.35rem 0 0}
+.cg-sc-notes summary,.cg-sc-src summary{cursor:pointer;font:500 .58rem/1.4 var(--mono,'JetBrains Mono',monospace);letter-spacing:.12em;text-transform:uppercase;color:rgba(242,236,225,.55)}
+.cg-sc-notes p,.cg-sc-src p{margin:.3rem 0 0;font-size:.74rem;line-height:1.4;color:rgba(242,236,225,.78)}
+.cg-sc-placed{font-style:italic}
+.cg-sc-x{position:absolute;top:.35rem;right:.45rem;appearance:none;background:none;border:0;color:rgba(242,236,225,.7);cursor:pointer;font:400 1.3rem/1 var(--sans,'Manrope',sans-serif)}
+.cg-sc-x:hover{color:var(--gold,#d4af37)}
+/* the painting: as large as the screen allows, the caption under it like a museum label */
+.cg-sc-painting{position:absolute;inset:4vh 4vw 12vh;z-index:9;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;
+  background:rgba(7,9,13,.9);border:1px solid rgba(255,255,255,.14);padding:2.2rem 1.2rem 1rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cg-sc-painting[hidden],.cg-sc-truth[hidden]{display:none}
+.cg-sc-painting img{display:block;max-width:100%;min-height:0;flex:1 1 auto;object-fit:contain;box-shadow:0 0 0 1px rgba(242,236,225,.16)}
+.cg-sc-painting figcaption{max-width:min(820px,100%);text-align:center;color:var(--parchment,#f2ece1);font:400 .8rem/1.4 var(--sans,'Manrope',sans-serif)}
+.cg-sc-painting figcaption b{display:block;font:600 1.2rem/1.2 var(--serif,'Cormorant Garamond',serif)}
+.cg-sc-painting figcaption span{display:block;color:rgba(242,236,225,.8)}
+.cg-sc-painting figcaption .cg-sc-rights{font:500 .62rem/1.5 var(--mono,'JetBrains Mono',monospace);letter-spacing:.06em;color:rgba(242,236,225,.66)}
+.cg-sc-painting figcaption small{display:block;margin-top:.25rem;color:rgba(242,236,225,.6);font-size:.72rem}
+.cg-sc-painting .cg-sc-src{text-align:left;display:inline-block}
+.cg-sc-painting a{color:var(--gold,#d4af37)}
+/* the reading of the picture: each claim with its verdict */
+.cg-sc-truth{position:absolute;right:max(16px,2.2vw);top:max(72px,9vh);bottom:max(96px,13vh);z-index:8;width:min(460px,calc(100vw - 32px));overflow-y:auto;
+  padding:1rem 1.1rem;color:var(--parchment,#f2ece1);background:rgba(8,10,14,.8);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:400 .84rem/1.45 var(--sans,'Manrope',sans-serif)}
+.cg-sc-truth h3{margin:0 0 .6rem;font:600 1.15rem/1.2 var(--serif,'Cormorant Garamond',serif)}
+.cg-sc-claims{list-style:none;margin:0;padding:0}
+.cg-sc-claim{padding:.55rem 0 .6rem;border-top:1px solid rgba(255,255,255,.1)}
+.cg-sc-claim p{margin:.25rem 0 0}
+.cg-sc-verdict{font:500 .58rem/1 var(--mono,'JetBrains Mono',monospace);letter-spacing:.12em;text-transform:uppercase}
+.cg-sc-follows .cg-sc-verdict{color:var(--gold,#d4af37)}
+.cg-sc-differs .cg-sc-verdict{color:var(--vermilion,#c83e2b)}
+.cg-sc-artist .cg-sc-verdict{color:var(--lazurite,#7fa6c9)}
+.cg-sc-ours .cg-sc-verdict{color:rgba(242,236,225,.6)}
+.cg-sc-who{font-size:.74rem;color:rgba(242,236,225,.66)}
+/* the scene's mark on the globe and on the line of time */
+@media (max-width:640px){.cg-scene{left:8px;right:8px;width:auto;bottom:84px;max-height:46vh}.cg-sc-truth{left:8px;right:8px;width:auto;top:56px;bottom:84px}.cg-sc-painting{inset:56px 8px 84px}}

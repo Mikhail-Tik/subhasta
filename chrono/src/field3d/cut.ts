@@ -173,6 +173,9 @@ function box(s: UnitSpec, form: Formation): [number, number, number, number] {
     }
     case 'open': { const k = sf / 0.62, w = ((Math.ceil(s.men / 2) - 1) / 2) * 9 * k + 3 * k; return [-w, w, -3 * k, 9 * k]; }
     case 'crew': { const w = ((files - 1) / 2) * sf + 2; return [-w, w, -3, 10]; }
+    /* a battery's teams behind their limbers; its crews walking beside the limbered guns */
+    case 'team': { const w = ((files - 1) / 2) * sf + 1.5; return [-w, w, 8.5, 15]; }
+    case 'escort': { const w = ((files - 1) / 2) * sf + 2; return [-w, w, -7, 1]; }
   }
 }
 /** Every standing part of the crowd as a body (its row's spec and pose); the formation it is changing to counts too. */
@@ -230,11 +233,44 @@ export abstract class Reel {
   constructor(g: Ground, b: TacticalBattle) { this.g = g; this.b = b; }
   /** How high above the ground the eye must keep at a place. */
   abstract clearance(x: number, z: number, bodies: Body[] | null): number;
+  /** Whether something stands at a point (the ground itself, a house, a wall, a work): no eye is put there. */
+  protected blocked(x: number, y: number, z: number): boolean { return y < this.g.heightAt(x, z) + 1; }
+  /** shots whose eye had to be drawn back (for the tests and the record) */
+  secured = 0;
+  /** an eye that stands free and sees nothing nearer than eight metres along its axis */
+  protected clearView(e: Vec, at: Vec): boolean {
+    if (this.blocked(e.x, e.y, e.z)) return false;
+    const dx = at.x - e.x, dy = at.y - e.y, dz = at.z - e.z, L = Math.hypot(dx, dy, dz) || 1;
+    for (let s = 1; s <= 8; s++) if (this.blocked(e.x + (dx / L) * s, e.y + (dy / L) * s, e.z + (dz / L) * s)) return false;
+    return true;
+  }
+
+  /** No eye inside anything and none hard against it: every shot is tried at seven moments; where an eye stands in a house, a
+   *  wall, a work or the ground, or sees anything nearer than eight metres along its axis, the whole shot is drawn back along
+   *  its own axis and lifted by the first step of a fixed ladder that makes all its moments sound — the same step for the whole
+   *  shot, so it never jumps, and the same every time the film is built. */
+  private secureShots(): void {
+    const ladder = [0, 1, 2, 3, 4, 6, 8, 11, 15, 20];
+    const shift = (p: Pose, k: number): Pose => {
+      if (!k) return p;
+      const dx = p.at.x - p.eye.x, dy = p.at.y - p.eye.y, dz = p.at.z - p.eye.z, L = Math.hypot(dx, dy, dz) || 1;
+      return { eye: V(p.eye.x - (dx / L) * 6 * k, p.eye.y - (dy / L) * 6 * k + 2 * k, p.eye.z - (dz / L) * 6 * k), at: p.at, fov: p.fov };
+    };
+    const sound = (p: Pose): boolean => this.clearView(p.eye, p.at);
+    for (const sh of this.shots) {
+      if (sh.kind === 'dark') continue;
+      const pose = sh.pose.bind(sh), at = (u: number): Pose => pose(sh.a + (sh.b - sh.a) * Math.min(1, u), u);
+      const us = [0, 0.2, 0.4, 0.6, 0.8, 1, 1.2], poses = us.map(at);
+      const k = ladder.find((q) => poses.every((p) => sound(shift(p, q)))) ?? ladder[ladder.length - 1]!;
+      if (k) { this.secured++; sh.pose = (m, u) => shift(pose(m, u), k); }
+    }
+  }
 
   /** Once the shots are listed: a dark passage holds the next shot's first pose, each shot gets the seconds of its flight,
    *  the pace is laid, and each flight's end is found. */
   protected finish(): void {
     for (const s of this.scenes) this.shots.push(...s.shots);
+    this.secureShots();
     /* a dark passage holds the pose the next shot opens with: the camera crosses while the screen is black */
     this.shots.forEach((s, k) => {
       if (s.kind !== 'dark') return;
@@ -785,6 +821,18 @@ export class Cut extends Reel {
   }
 
   /** How high above the ground the eye must keep at a place: over a rampart, over the roofs, over the men's heads. */
+  /** the ground, a work's bank, a village house or its church */
+  protected override blocked(x: number, y: number, z: number): boolean {
+    const gy = this.g.heightAt(x, z);
+    if (y < gy + 1) return true;
+    for (const w of this.works) if (y < gy + 3.2 && this.workDistance(w, x, z) < 1.5) return true;
+    for (const q of this.yards) {
+      const dx = x - q.x, dz = z - q.z;
+      if (Math.abs(dx * q.ax + dz * q.az) < q.along && Math.abs(-dx * q.az + dz * q.ax) < q.across && y < gy + 8) return true;
+      if (q.church && Math.hypot(dx, dz) < 9 && y < gy + 28) return true;
+    }
+    return false;
+  }
   clearance(x: number, z: number, bodies: Body[] | null): number {
     let need = 1.2;
     for (const w of this.works) { const d = this.workDistance(w, x, z); if (d < 24) need = Math.max(need, 3.7 - 2.5 * smoothstep(10, 24, d)); }

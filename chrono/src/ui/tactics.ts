@@ -14,6 +14,7 @@ import type { EraIndex } from '../core/era';
 import { phaseAt, readTactics, type Move, type SideStory, type Tactics, type Term } from '../core/tactics';
 import type { BattlePhase, Evidence, Provenance, TacticalBattle } from '../types/chronoglobe';
 import { men } from './format';
+import { byline, sourceButton } from './source';
 
 export interface TacticsHooks {
   /** the layer goes on or off: the page draws it on the plan and, where the ground is open, turns the ground's eye straight down */
@@ -37,7 +38,6 @@ export interface TacticsPanel {
   dispose(): void;
 }
 
-const EVIDENCE: Record<Evidence, string> = { documented: 'подтверждено', mentioned: 'упоминается', reconstruction: 'реконструкция' };
 const PAGES = [['summary', 'Сводка'], ['plan', 'Замысел'], ['course', 'Ход'], ['compare', 'Сравнение']] as const;
 type PageId = (typeof PAGES)[number][0];
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text?: string): HTMLElementTagNameMap[K] => {
@@ -63,12 +63,10 @@ export function mountTactics(host: HTMLElement, ix: EraIndex, hooks: TacticsHook
   let open = false, docked = false, page: PageId = 'summary', picked = -1, now = 0, current = -2;
 
   /* `brief`: the place in the edition without the quotation (the words stand beside it already) */
-  const cite = (p: Provenance, evidence?: Evidence, brief = false): HTMLElement => {
-    const s = ix.provenance(p), line = el('small', 'cg-tc-src');
-    const detail = brief ? s.citation_detail.split(/[:;]?\s*[«“"]/)[0]! : s.citation_detail;
-    line.textContent = `${s.author_or_institution ? `${s.author_or_institution}. ` : ''}${s.title}. ${detail}`;
-    line.append(el('b', '', ` · ${s.certainty}`));
-    if (evidence) line.append(el('i', `cg-tc-ev cg-tc-${evidence}`, EVIDENCE[evidence]));
+  /* a line's source: who said it, in a few words; the edition, the page, the marks and the label are its «Источник» */
+  const cite = (p: Provenance, evidence?: Evidence, _brief = false): HTMLElement => {
+    const line = el('small', 'cg-tc-src', `${byline(ix, p)} · `);
+    line.append(sourceButton(ix, { provenance: [p], ...(evidence ? { evidence } : {}) }));
     return line;
   };
   const colour = (side: string): string => `var(--${ix.pkg.factions.find((f) => f.id === side)?.color ?? 'parchment'})`;

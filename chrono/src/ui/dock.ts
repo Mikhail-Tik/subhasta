@@ -18,6 +18,8 @@ export interface Sheet {
   id: string;
   /** the tab's name in the strip */
   label: string;
+  /** the sheet's own name in its head and under «Ещё», when the tab's is a short one («О проекте» — «О проекте и источниках») */
+  title?: string;
   /** its name on a phone, where the strip has room for short ones */
   short?: string;
   /** on a phone the tab waits under «Ещё» (asked again on every refresh) */
@@ -238,7 +240,7 @@ export class Dock {
     const out: { label: string; run(): void; on?: boolean; href?: string }[] = [];
     for (const [id, { s }] of this.sheets) {
       if (id === 'more' || s.transient || !(s.shown?.() ?? true) || !s.more?.()) continue;
-      out.push({ label: s.label, run: () => this.open(id), on: this.cur === id });
+      out.push({ label: s.title ?? s.label, run: () => this.open(id), on: this.cur === id });
     }
     for (const x of this.extras()) out.push({ label: x.label, run: () => { this.close(); x.run(); }, on: !!x.pressed, ...(x.href ? { href: x.href } : {}) });
     return out;
@@ -294,8 +296,8 @@ export class Dock {
     this.frame.classList.toggle('cg-sheet-room', !!s.room);
     this.frame.classList.remove('cg-sheet-shut');
     this.frame.setAttribute('aria-hidden', 'false');
-    this.frame.setAttribute('aria-label', s.label);
-    this.name.textContent = s.label;
+    this.frame.setAttribute('aria-label', s.title ?? s.label);
+    this.name.textContent = s.title ?? s.label;
     if (!s.room) this.body.scrollTop = 0;
   }
   private hide(): void {

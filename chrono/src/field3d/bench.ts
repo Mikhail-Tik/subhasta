@@ -5,7 +5,7 @@
    a squadron of cuirassiers at the walk, the trot and the gallop, a battery of twelve-pounders with its crews, and two divisions
    standing behind for the mass — some ten thousand figures, each one man. What is drilled here is not history: it is the
    machinery the battle will run on. The colours of the figures are those the cartridge's uniform plates take from their sources;
-   a colour no source names is left uncoloured (hatched), as on the plates. The light is the sun of 7 September 1812 at
+   a colour no source names takes a neutral tone of its material (a reconstruction). The light is the sun of 7 September 1812 at
    Borodino at seven in the morning, local solar time. */
 import * as THREE from 'three';
 import './styles.css';
@@ -166,6 +166,9 @@ export function startBench(host: HTMLElement, cartridge: unknown): void {
   add(foot({ id: 'fr-crew', name: 'Орудийная прислуга, по 8 человек', men: 48, files: 6, fileSpacing: 16, crewPerGun: 8, palette: palettes.frCrew }),
     'Мундир артиллеристов в собранных источниках не описан — фигуры не раскрашены.',
     (t) => { const v = gunVolleys(t); return { x: 165, z: -150, yaw: Math.PI, form: 'crew', gait: 'crew', odometer: 0, alive: 1, volley: v.at(-1) }; });
+  add({ id: 'fr-team', name: 'Упряжки батареи', kind: 'horse', team: true, men: 24, files: 6, ranks: 1, fileSpacing: 16, rankSpacing: 1, columnFiles: 2, headgear: 'shako', palette: palettes.frCrew, stride: 1.7 },
+    'По четыре лошади на орудие за передком, ездовой — на левой лошади каждой пары: реконструкция, источники пакета упряжек не описывают.',
+    () => ({ x: 165, z: -150, yaw: Math.PI, form: 'team', gait: 'halt', odometer: 0, alive: 1 }));
   /* 6. the mass behind: a division in two lines, and a division in columns opposite */
   for (let i = 0; i < 12; i++) {
     const x = -600 + (i % 6) * 235, z = i < 6 ? -320 : -430;
@@ -272,7 +275,7 @@ export function startBench(host: HTMLElement, cartridge: unknown): void {
     <header class="fb-head">
       <p class="fb-kick">Стенд движка · масштаб 1:1 · сетка 10 м</p>
       <h1>Солдаты на учебном плацу</h1>
-      <p class="fb-note">Это не Бородинское поле, а проверка движка: строи, шаг в ногу, каре, залпы, конница, орудия. Настоящий рельеф поля — в режиме «Земля 1:1» на панели Бородинского сражения. Каждая фигура — один человек. Цвета — только названные источниками; серые со штриховкой части — цвет не установлен. Свет — солнце над Бородином 7 сентября 1812 года в 7 часов утра по местному солнечному времени.</p>
+      <p class="fb-note">Это не Бородинское поле, а проверка движка: строи, шаг в ногу, каре, залпы, конница, орудия. Настоящий рельеф поля — в режиме «Земля 1:1» на панели Бородинского сражения. Каждая фигура — один человек. Цвета — только названные источниками; чего источник не называет, — нейтральный тон (реконструкция). Свет — солнце над Бородином 7 сентября 1812 года в 7 часов утра по местному солнечному времени.</p>
     </header>
     <p class="fb-stats" aria-live="polite"></p>
     <section class="fb-units" aria-label="Части на стенде"><h2><button type="button" class="fb-units-toggle" aria-expanded="true">Части на стенде</button></h2><ol></ol></section>

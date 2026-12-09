@@ -26,12 +26,15 @@
    fragment shader, the farthest an upright block of files. Colours come from the unit's palette row; a colour the source does
    not name is drawn as an uncoloured engraving, hatched, never guessed. */
 import * as THREE from 'three';
-import { AIR_GLSL, airUniforms } from './common';
-import { B, type Cut, cutKey, type Headgear, HORSE, JOINT, P, PARTS, PLAIN, gun, horseAndRider, infantryman, officer } from './geometry';
+import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
+import { B, type Cut, cutKey, type Headgear, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
+import { hash11, oslotOf, slotOf, type Lines } from './drill';
+/** The shader's hash, on the CPU (field3d/drill.ts): so the smoke of a gun leaves its muzzle at the instant the shader fires it. */
+export { hash11 };
 
-export type Formation = 'line' | 'column' | 'square' | 'open' | 'march' | 'crew';
+export type Formation = 'line' | 'column' | 'square' | 'open' | 'march' | 'crew' | 'team' | 'escort';
 export type Gait = 'halt' | 'march' | 'quick' | 'charge' | 'fire' | 'crew' | 'order' | 'skirmish';
-export const FORM: Record<Formation, number> = { line: 0, column: 1, square: 2, open: 3, march: 4, crew: 5 };
+export const FORM: Record<Formation, number> = { line: 0, column: 1, square: 2, open: 3, march: 4, crew: 5, team: 6, escort: 7 };
 export const GAIT: Record<Gait, number> = { halt: 0, march: 1, quick: 2, charge: 3, fire: 4, crew: 5, order: 6, skirmish: 7 };
 
 export interface UnitSpec {
@@ -56,6 +59,8 @@ export interface UnitSpec {
   calibre?: 'heavy' | 'light';
   /** the cut of the coat by the plate (lapels, epaulettes, a plume): drawn by the hero figure */
   cut?: Cut;
+  /** a gun's team: four horses to a gun in two pairs behind its limber, a driver on each near horse (`files` the guns) */
+  team?: boolean;
   /** officers on foot drawn with the unit in close order (three to a company: its captain and two file closers); they are
    *  figures over the count of `men` and are shown near the eye only */
   officers?: number;
@@ -101,8 +106,12 @@ const COLS = 8;
    drawn in the fragment shader, never smaller than about a pixel and a half), and the unit's block. Each has a budget of figures
    a frame, nearest units first; a unit over budget drops to the next kind. */
 const NEAR = 110, MID = 260, FAR = 2800;
-/* the hero: the few men nearest the eye, within HERO metres of their unit's middle, in the most detail (a budget of its own) */
-const HERO = 40;
+/* near the eye the detail is chosen man by man, not unit by unit: the nearest men in the hero's detail (within HERO_MAX m, as
+   many as the hero's budget allows), the next in the full figure (within NEAR_MAX m and the near budget), the rest of a near unit
+   simplified. At each boundary a man is drawn by both figures for a few metres, each keeping its share of the screen's pixels
+   by an ordered dither (BAND_* metres either side): the detail dissolves into the next instead of jumping. SLACK covers the
+   difference between where the CPU reckons a man and where the shader puts him. */
+const HERO_MAX = 26, NEAR_MAX = 95, BAND_H = 3, BAND_N = 8, SLACK = 2.5, SPLIT = NEAR_MAX + BAND_N + SLACK;
 /* the fallen are drawn near the eye only: in full to NEAR, simplified to FALLEN_FAR */
 const FALLEN_FAR = 300;
 
@@ -114,6 +123,10 @@ uniform vec4 uHRect;
 uniform float uCurve;
 uniform float uTime;
 vec4 U(int col, int row) { return texelFetch(uUnits, ivec2(col, row), 0); }
+/* an instance's fourth number: its kind (0 a man, 1 a horse, 2 a gun, 3 an officer, 4 a sergeant) and, in tens, its share in a
+   change of detail (0 none; 1 the hero fading out, 2 the near figure fading in; 3 the near fading out, 4 the simplified in) */
+float slotKind(vec4 s) { return mod(s.w + 0.01, 10.0) - 0.01; }
+float slotCode(vec4 s) { return floor(s.w / 10.0 + 0.01); }
 float hash11(float p) { p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }
 vec3 rx(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(v.x, c * v.y - s * v.z, s * v.y + c * v.z); }
 vec3 ry(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(c * v.x - s * v.z, v.y, s * v.x + c * v.z); }
@@ -144,12 +157,12 @@ vec4 slot(float form, float n, float seed, float alive, vec4 g, vec4 h) {
   if (form < 0.5) {
     /* the line, file by file from the right: the files close towards the centre as the line thins */
     float F = ceil(alive / R), f = floor(n / R), r = mod(n, R);
-    return vec4((f - (F - 1.0) * 0.5) * sf + j1 * 0.1, r * sr + j2 * 0.08, 0.0, r);
+    return vec4((f - (F - 1.0) * 0.5) * sf + j1 * 0.14, r * sr + j2 * 0.13, 0.0, r);
   }
   if (form < 1.5) {
     /* the attack column: ranks as wide as a division, three ranks to a division and three paces between divisions */
     float cf = max(h.x, 1.0), f = mod(n, cf), r = floor(n / cf);
-    return vec4((f - (cf - 1.0) * 0.5) * sf + j1 * 0.12, r * sr + floor(r / R) * 1.95 + j2 * 0.1, 0.0, mod(r, R));
+    return vec4((f - (cf - 1.0) * 0.5) * sf + j1 * 0.15, r * sr + floor(r / R) * 1.95 + j2 * 0.14, 0.0, mod(r, R));
   }
   if (form < 2.5) {
     float per = ceil(h.z / 4.0);
@@ -171,36 +184,51 @@ vec4 slot(float form, float n, float seed, float alive, vec4 g, vec4 h) {
     float f = mod(n, 8.0), r = floor(n / 8.0);
     return vec4((f - 3.5) * max(sf, 0.7) + j1 * 0.22, r * max(sr * 2.0, 1.3) + j2 * 0.3, j1 * 0.12, r);
   }
-  /* a gun's crew: the guns stand on a line, each crew round its gun */
+  if (form > 5.5 && form < 6.5) {
+    /* a gun's team: four horses to a gun, two pairs behind the limber, turned away from the gun (the near horse, with the
+       driver, on the pair's left) */
+    float gi = floor(n / 4.0), k = mod(n, 4.0), pr = floor(k / 2.0), sd = mod(k, 2.0);
+    float gx = (gi - (g.x - 1.0) * 0.5) * sf;
+    return vec4(gx + (sd < 0.5 ? 0.62 : -0.62) + j1 * 0.04, (pr < 0.5 ? ${TEAM[0].toFixed(2)} : ${TEAM[1].toFixed(2)}) + j2 * 0.06, PI + j1 * 0.04, 0.0);
+  }
   float crew = max(h.y, 1.0);
   float gi = floor(n / crew), m = mod(n, crew);
   float gx = (gi - (g.x - 1.0) * 0.5) * sf;
+  if (form > 6.5) {
+    /* the crew walking with its limbered gun: on both sides of the gun and the limber */
+    return vec4(gx + (mod(m, 2.0) < 0.5 ? -1.55 : 1.55) + j1 * 0.25, -0.6 - floor(m / 2.0) * 1.5 + j2 * 0.3, j1 * 0.1, 0.0);
+  }
+  /* a gun's crew round its gun; the ninth man and after by the limber */
   vec2 o = m < 0.5 ? vec2(-0.85, -2.3) : m < 1.5 ? vec2(0.85, -2.3) : m < 2.5 ? vec2(-1.15, 0.3) : m < 3.5 ? vec2(1.15, 0.3)
-         : m < 4.5 ? vec2(0.0, 3.3) : m < 5.5 ? vec2(-1.3, 3.1) : m < 6.5 ? vec2(1.3, 3.1) : vec2((m - 7.0) * 1.2 - 0.6, 6.5 + m * 0.4);
+         : m < 4.5 ? vec2(0.0, 3.3) : m < 5.5 ? vec2(-1.3, 3.1) : m < 6.5 ? vec2(1.3, 3.1) : vec2(mod(m, 2.0) < 0.5 ? -1.45 : 1.45, ${LIMBER.toFixed(2)} - 0.6 + floor((m - 7.0) / 2.0) * 0.9);
   return vec4(gx + o.x + j1 * 0.2, o.y + j2 * 0.2, 0.0, 0.0);
 }
 
-/* an officer's place (k of K, three to a company, the first company on the right): the captain at the right of his company by
-   the front rank (drawn a short step before it, not in a soldier's place), the lieutenant and the sub-lieutenant in the rank
-   of file closers, two paces behind the third rank, behind the middle of each section (Règlement 1791, p. 8); in the attack
-   column one pace behind their division (p. 168); on the road beside the column (ours). w < 0: not shown in this formation */
+/* the places of a company's officers and sergeants (k of K, six to a company, the first company on the right), by the
+   Règlement of 1791, p. 8: 0 the captain at the right of his company by the front rank (drawn a short step before it, not in a
+   soldier's place); in the rank of file closers, two paces behind the third rank: 1 the lieutenant behind the middle of the
+   second section, 2 the sub-lieutenant behind the middle of the first, 3 the sergeant-major behind the right of the second,
+   4 the second sergeant behind its left, 5 the third sergeant behind the left of the first. In the attack column the file
+   closers one pace behind their division (p. 168); on the road beside the column (ours). w < 0: not shown in this formation */
 vec4 oslot(float form, float k, float K, float alive, vec4 g, vec4 h) {
   float R = max(g.y, 1.0), sf = g.z, sr = g.w;
-  float C = max(1.0, floor(K / 3.0 + 0.01)), c = min(floor(k / 3.0), C - 1.0), role = k - 3.0 * floor(k / 3.0);
-  float along = role < 0.5 ? 0.0 : role < 1.5 ? 0.75 : 0.25;
+  float C = max(1.0, floor(K / 6.0 + 0.01)), c = min(floor(k / 6.0), C - 1.0), role = k - 6.0 * floor(k / 6.0);
+  /* along the company from its right edge, in its widths */
+  float along = role < 0.5 ? 0.0 : role < 1.5 ? 0.75 : role < 2.5 ? 0.25 : role < 3.5 ? 0.5 : role < 4.5 ? 1.0 : 0.5;
+  float inward = role < 2.5 ? 0.0 : role < 3.5 ? 0.5 : -0.5;
   if (form < 0.5) {
     float W = ceil(alive / R) * sf, Wc = W / C, xr = W * 0.5 - c * Wc;
-    return role < 0.5 ? vec4(xr - 0.5 * sf, -0.62, 0.0, 0.0) : vec4(xr - along * Wc, (R - 1.0) * sr + 1.3, 0.0, R);
+    return role < 0.5 ? vec4(xr - 0.5 * sf, -0.62, 0.0, 0.0) : vec4(xr - along * Wc - inward * sf, (R - 1.0) * sr + 1.3, 0.0, R);
   }
   if (form < 1.5) {
     float cf = max(h.x, 1.0), W = cf * sf, rows = ceil(alive / cf), divs = max(1.0, ceil(rows / R));
     float dv = min(floor(c / 2.0), divs - 1.0), halfc = c - 2.0 * floor(c / 2.0);
     float z0 = dv * (R * sr + 1.95), xr = W * 0.5 - halfc * W * 0.5;
-    return role < 0.5 ? vec4(xr + (halfc < 0.5 ? 0.75 : -0.5 * sf), halfc < 0.5 ? z0 : z0 - 0.62, 0.0, 0.0) : vec4(xr - along * W * 0.5, z0 + (R - 1.0) * sr + 0.65, 0.0, R);
+    return role < 0.5 ? vec4(xr + (halfc < 0.5 ? 0.75 : -0.5 * sf), halfc < 0.5 ? z0 : z0 - 0.62, 0.0, 0.0) : vec4(xr - along * W * 0.5 - inward * sf, z0 + (R - 1.0) * sr + 0.65, 0.0, R);
   }
   if (form > 3.5 && form < 4.5) {
     float rows = ceil(alive / 8.0), dz = max(sr * 2.0, 1.3), len = rows * dz / C;
-    return vec4((role < 0.5 ? 1.0 : -1.0) * (3.5 * max(sf, 0.7) + 1.1), c * len + (role < 0.5 ? 0.4 : along * len), 0.0, 0.0);
+    return vec4((role < 0.5 || role > 2.5 && role < 3.5 ? 1.0 : -1.0) * (3.5 * max(sf, 0.7) + 1.1), c * len + (role < 0.5 ? 0.4 : (role / 6.0) * len), 0.0, 0.0);
   }
   return vec4(0.0, 0.0, 0.0, -1.0);
 }
@@ -215,7 +243,7 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   vec4 u0 = U(0, row), u1 = U(1, row), u2 = U(2, row), u3 = U(3, row), u4 = U(4, row), u5 = U(5, row), u6 = U(6, row);
   float n = aSlot.y, seed = aSlot.z;
   own = 0.0; moving = 0.0;
-  bool off = aSlot.w > 2.5;
+  bool off = slotKind(aSlot) > 2.5;
   if (off ? -n - 1.0 > u6.y - 0.5 || u3.z < 0.5 : n > u3.z - 0.5) return false;
   vec4 a = off ? oslot(u0.w, -n - 1.0, u6.y, u3.z, u1, u4) : slot(u0.w, n, seed, u3.z, u1, u4);
   if (a.w < -0.5) return false;
@@ -280,9 +308,31 @@ vec2 foot(float s, float beta, float d, float lift) {
 }
 `;
 
+/* the share of a figure in a change of detail: f rises from 0 to 1 across the band about the boundary; mode 1 keeps the pixels
+   whose dither is at or over f (the nearer figure, fading out), mode 2 those under it (the farther, fading in) */
+const FADE = /* glsl */ `
+uniform vec3 uEye;
+uniform vec4 uCuts;
+varying float vFade;
+varying float vFadeMode;
+void fadeOf(vec4 s, vec3 at) {
+  float code = slotCode(s);
+  vFade = 0.0; vFadeMode = 0.0;
+  /* a figure the eye stands in (a camera walking through the ranks) dissolves instead of filling the screen */
+  float close = length(at + vec3(0.0, 1.0, 0.0) - uEye);
+  if (close < 1.6 && code < 0.5) { vFade = 1.0 - smoothstep(0.7, 1.6, close); vFadeMode = 1.0; return; }
+  if (code < 0.5) return;
+  bool hero = code < 2.5;
+  float T = hero ? uCuts.x : uCuts.z, W = hero ? uCuts.y : uCuts.w;
+  vFade = smoothstep(T - W, T + W, length(at - uEye));
+  vFadeMode = mod(code, 2.0) > 0.5 ? 1.0 : 2.0;
+}
+`;
+
 /* ───────── the foot soldier and the gunner ───────── */
 const FOOT_VS = /* glsl */ `
 ${COMMON}
+${FADE}
 attribute float bone;
 attribute float part;
 attribute vec4 aSlot;
@@ -334,7 +384,10 @@ void main() {
     hipY = ${JOINT.ankleL[1]} + (h > 8.0 ? reach * 0.995 : h);
   } else hipY = ${JOINT.ankleL[1]} + reach;
   float bob = hipY - ${JOINT.hipL[1]};
-  float lean = run ? 0.28 : goes ? 0.05 : 0.0;
+  /* the living rank: standing, no man is quite square to the front nor quite upright, and each breathes in his own rhythm */
+  float lean = run ? 0.28 : goes ? 0.05 : (hash11(seed * 29.1) - 0.5) * 0.06;
+  if (!goes) yaw += (hash11(seed * 41.3) - 0.5) * 0.1;
+  float breath = sin(uTime * (1.25 + 0.5 * hash11(seed * 17.7)) + seed * 31.0) * (goes ? 0.4 : 1.0);
 
   /* what the musket does: 0 shoulder, 1 levelled for the charge, 2 raised to fire, 3 loading, 4 ordered (butt on the ground),
      5 none (a gunner), 6 on the right shoulder (the route step), 7 slung at the trail */
@@ -356,6 +409,8 @@ void main() {
     else if (c < 20.0) { mp = 3.0; ram = sin(c * 3.4); }
     else mp = carry < 0.5 ? 0.0 : 6.0;
   }
+  /* a sergeant in the rank of file closers carries his musket in the right arm and does not fire (1791, p. 9) */
+  if (slotKind(aSlot) > 3.5 && !run) { mp = 6.0; flash = 0.0; ram = 0.0; }
   /* a gunner at work: arms forward, swinging with the loading */
   float work = gait > 4.5 && gait < 5.5 ? sin((uTime - u3.w) * 2.2 + seed * 6.0) : 0.0;
 
@@ -389,7 +444,7 @@ void main() {
   else { uL = 0.03 - swing * 0.05; fLa = 0.22; }
   /* an officer: the sword at the carry, its blade against the right shoulder; raised and pointed forward at the charge; the left
      hand by the scabbard (the carriage is ours: the plates and the regulation's pages we hold do not draw it) */
-  bool off = aSlot.w > 2.5;
+  bool off = slotKind(aSlot) > 2.5 && slotKind(aSlot) < 3.5;
   float sw = 0.36;
   if (off) {
     abR = 0.0; abL = 0.0; uL = 0.06 - swing * 0.15; fLa = 0.4;
@@ -411,7 +466,7 @@ void main() {
       bool fl = part > ${P.flash - 0.5} && part < ${P.flash + 0.5};
       if (fl) p = vec3(0.0, 1.5, -0.036) + (p - vec3(0.0, 1.5, -0.036)) * vec3(1.4, 2.6, 1.4) * flash;
       vec3 t; float a; float r = 0.0;
-      if (mp < 0.5) { a = 0.16; t = vec3(-0.25, 0.8, -0.04); r = -0.08; }
+      if (mp < 0.5) { a = 0.16 + (hash11(seed * 7.7) - 0.5) * 0.07; t = vec3(-0.25, 0.8, -0.04); r = -0.08 + (hash11(seed * 8.8) - 0.5) * 0.05; }
       else if (mp < 1.5) { a = -1.33; t = vec3(0.15, 1.0, 0.28); }
       else if (mp < 2.5) { a = -1.53; t = vec3(0.17, 1.42, 0.17); }
       else if (mp < 3.5) { a = -0.12; t = vec3(0.03, 0.02, -0.42); }
@@ -434,7 +489,12 @@ void main() {
   /* the upper body leans over the hips: forward at the run; it rides on the hips */
   bool upper = b == ${B.torso} || b == ${B.head} || b == ${B.tails} || (b >= ${B.upperArmL} && b <= ${B.musket});
   if (upper || b == ${B.root}) {
-    if (upper) { p = rx(p - vec3(0.0, 0.95, 0.0), -lean) + vec3(0.0, 0.95, 0.0); n = rx(n, -lean); }
+    if (upper) {
+      /* the breath: the chest fills and the shoulders rise a few millimetres */
+      if (b == ${B.torso} && p.y > 1.05) p.z *= 1.0 + 0.018 * breath * smoothstep(1.05, 1.3, p.y);
+      p.y += 0.0035 * breath * smoothstep(1.0, 1.4, p.y);
+      p = rx(p - vec3(0.0, 0.95, 0.0), -lean) + vec3(0.0, 0.95, 0.0); n = rx(n, -lean);
+    }
     p.y += bob;
     p.x += shift * 0.25 * (p.y > 0.8 ? 1.0 : 0.0);
   }
@@ -446,12 +506,14 @@ void main() {
   vRow = u2.w;
   vFlash = flash;
   vTone = 0.9 + 0.2 * hash11(seed * 31.7);
+  fadeOf(aSlot, at);
   gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
 }`;
 
 /* ───────── the horse and its rider ───────── */
 const HORSE_VS = /* glsl */ `
 ${COMMON}
+${FADE}
 attribute float bone;
 attribute float part;
 attribute vec4 aSlot;
@@ -470,6 +532,9 @@ void main() {
   float gait = u2.x, seed = aSlot.z;
   int b = int(bone + 0.5);
   vec3 p = position, n = normal;
+  /* a team's off horse (the right of a pair) carries no driver and no saddle */
+  bool team = abs(U(0, row).w - 6.0) < 0.5;
+  if (team && mod(aSlot.y, 2.0) > 0.5 && (b == ${B.seat} || b == ${B.torso} || b == ${B.head} || (b >= ${B.upperArmL} && b <= ${B.musket}))) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   /* the gait: walk (four beats), trot (diagonal pairs), gallop and charge (the hind pair, then the fore pair) — the share of
      the stride each hoof bears, the lift, and the order of the feet: fore left, fore right, hind left, hind right */
   bool goes = (gait > 0.5 && gait < 3.5) || walking > 0.5;
@@ -536,12 +601,15 @@ void main() {
   vRow = u2.w;
   vFlash = 0.0;
   vTone = 0.85 + 0.3 * hash11(seed * 31.7);
+  fadeOf(aSlot, at);
   gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
 }`;
 
 /* ───────── the gun ───────── */
 const GUN_VS = /* glsl */ `
 ${COMMON}
+varying float vFade;
+varying float vFadeMode;
 attribute float bone;
 attribute float part;
 attribute vec4 aSlot;
@@ -565,7 +633,10 @@ void main() {
   float back = firing * (tau < 0.5 ? 1.15 * (1.0 - exp(-tau * 14.0)) : 1.15 * (1.0 - smoothstep(6.0, 11.0, tau)));
   if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) p = vec3(0.0, 1.05, -1.55) + (p - vec3(0.0, 1.05, -1.55)) * flash * 1.6;
   /* the wheels roll with the way the gun has gone, and back with the recoil */
-  if (b == ${B.wheel}) { float a = (back - (u2.x > 0.5 && u2.x < 3.5 ? u2.y : 0.0) - own) / 0.7; vec3 c = vec3(p.x < 0.0 ? -0.72 : 0.72, 0.7, 0.0); vec3 q = p - c; p = c + vec3(q.x, cos(a) * q.y - sin(a) * q.z, sin(a) * q.y + cos(a) * q.z); n = vec3(n.x, cos(a) * n.y - sin(a) * n.z, sin(a) * n.y + cos(a) * n.z); }
+  /* limbered (trail first, the row's free flag): the wheels roll the other way */
+  float dir = U(4, row).w > 0.5 ? -1.0 : 1.0, went = (u2.x > 0.5 && u2.x < 3.5 ? u2.y : 0.0) + own;
+  if (b == ${B.lwheel}) { float a = -dir * went / 0.62; vec3 c = vec3(p.x < 0.0 ? -0.68 : 0.68, 0.62, ${LIMBER.toFixed(2)}); vec3 q = p - c; p = c + vec3(q.x, cos(a) * q.y - sin(a) * q.z, sin(a) * q.y + cos(a) * q.z); n = vec3(n.x, cos(a) * n.y - sin(a) * n.z, sin(a) * n.y + cos(a) * n.z); }
+  if (b == ${B.wheel}) { float a = (back - dir * went) / 0.7; vec3 c = vec3(p.x < 0.0 ? -0.72 : 0.72, 0.7, 0.0); vec3 q = p - c; p = c + vec3(q.x, cos(a) * q.y - sin(a) * q.z, sin(a) * q.y + cos(a) * q.z); n = vec3(n.x, cos(a) * n.y - sin(a) * n.z, sin(a) * n.y + cos(a) * n.z); }
   /* the recoil moves the gun, not its limber and team standing behind it */
   if (position.z < 4.5) p.z += back;
   vec3 w = ry(p, yaw) + at;
@@ -574,13 +645,16 @@ void main() {
   vPart = part;
   vRow = u2.w;
   vFlash = flash;
-  vTone = position.z > 8.5 ? 0.8 + 0.3 * hash11(aSlot.z * 31.7 + floor(position.z)) : 1.0;
+  vTone = 1.0;
+  vFade = 0.0; vFadeMode = 0.0;
   gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
 }`;
 
 /* ───────── the fallen: where each man went down, falling in under a second, then lying there ───────── */
 const FALLEN_VS = /* glsl */ `
 ${COMMON}
+varying float vFade;
+varying float vFadeMode;
 attribute float bone;
 attribute float part;
 attribute vec4 aBody;   // x, z, his facing as he fell, the second he fell
@@ -627,6 +701,7 @@ void main() {
   vRow = aWho.x;
   vFlash = 0.0;
   vTone = 0.82 + 0.15 * hash11(seed * 31.7);
+  vFade = 0.0; vFadeMode = 0.0;
   gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
 }`;
 
@@ -650,6 +725,14 @@ varying float vPart;
 varying float vRow;
 varying float vFlash;
 varying float vTone;
+varying float vFade;
+varying float vFadeMode;
+/* an ordered dither, 4 × 4 */
+float bayer4(vec2 p) {
+  int x = int(mod(p.x, 4.0)), y = int(mod(p.y, 4.0)), i = x + y * 4;
+  float m[16] = float[16](0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0);
+  return (m[i] + 0.5) / 16.0;
+}
 /* the sun on this spot: 1 in the open, 0 where the land between it and the sun hides it (the terrain's shadow map) */
 float sunlit(vec2 xz) {
   if (uShadeOn < 0.5) return 1.0;
@@ -657,16 +740,11 @@ float sunlit(vec2 xz) {
   return texture(uShade, ((xz - uHRect.xy) / uHRect.zw + 0.5) / size).r;
 }
 void main() {
+  if (vFadeMode > 0.5) { float th = bayer4(gl_FragCoord.xy); if (vFadeMode < 1.5 ? th < vFade : th >= vFade) discard; }
   vec4 pc = texelFetch(uPalette, ivec2(int(vPart + 0.5), int(vRow + 0.5)), 0);
   vec3 base = pc.rgb;
-  if (pc.a < 0.5) {
-    /* a colour the source does not name: an uncoloured engraving, its hatching fading to an even grey with distance */
-    float s = (vW.x + vW.z) * 16.0 + vW.y * 22.0;
-    float w = fwidth(s);
-    float line = smoothstep(0.4 - w, 0.4 + w, abs(fract(s) - 0.5));
-    float far_ = smoothstep(0.2, 0.6, w);
-    base = mix(vec3(0.7, 0.68, 0.64), vec3(0.42, 0.4, 0.37), line * (1.0 - far_) * 0.8 + far_ * 0.12);
-  }
+  /* a colour the source does not name came in as a neutral tone of its material (alpha 128): drawn as it is */
+  if (pc.a < 0.25) base = vec3(0.44, 0.42, 0.39);
   /* cloth is not new: a little wear and dust from man to man */
   base *= vTone;
   vec3 n = normalize(vN);
@@ -691,7 +769,9 @@ varying vec3 vW;
 void main() {
   vec3 at; float yaw; float rank; float own; float walking;
   if (!place(aSlot, at, yaw, rank, own, walking)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
-  bool horse = aSlot.w > 0.5 && aSlot.w < 2.5;
+  float cd = slotCode(aSlot);
+  if (cd > 1.5 && cd < 2.5 || cd > 3.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  bool horse = slotKind(aSlot) > 0.5 && slotKind(aSlot) < 2.5;
   float k = horse ? 2.4 : 1.0;
   vec3 p = vec3(position.x * uSize * (horse ? 1.1 : 1.0), 0.0, position.y * uSize * 1.4 * k);
   vec3 w = ry(p, yaw) + at + vec3(0.0, 0.04, 0.0);
@@ -725,7 +805,7 @@ void main() {
   if (!place(aSlot, at, yaw, rank, own, walking)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   int row = int(aSlot.x + 0.5);
   vec4 u2 = U(2, row), u3 = U(3, row);
-  float kind = aSlot.w;
+  float kind = slotKind(aSlot);
   vec2 size = kind < 0.5 ? vec2(0.72, 1.9) : kind < 1.5 ? vec2(2.7, 2.6) : vec2(3.2, 1.5);
   size *= 0.95 + 0.09 * hash11(aSlot.z * 23.7);
   vec3 to = uEye - at; float d = max(length(to), 1.0);
@@ -755,7 +835,7 @@ uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGro
 ${AIR_GLSL}
 uniform sampler2D uShade; uniform vec4 uHRect; uniform float uShadeOn;
 varying vec2 vUv; varying float vKind; varying float vRow; varying vec3 vW; varying float vCov; varying float vSide; varying float vPhase; varying float vGait; varying float vFlash; varying float vTone; varying float vPx;
-vec3 pal(int part, vec3 none) { vec4 c = texelFetch(uPalette, ivec2(part, int(vRow + 0.5)), 0); return c.a < 0.5 ? none : c.rgb; }
+vec3 pal(int part, vec3 none) { vec4 c = texelFetch(uPalette, ivec2(part, int(vRow + 0.5)), 0); return c.a < 0.25 ? none : c.rgb; }
 float box(vec2 p, vec2 c, vec2 h) { vec2 q = abs(p - c) - h; return max(q.x, q.y); }
 float seg(vec2 p, vec2 a, vec2 b, float r) { vec2 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0); return length(pa - ba * h) - r; }
 void main() {
@@ -870,7 +950,7 @@ varying vec3 vNl;
 float h1(float p) { p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }
 void main() {
   vec4 pc = texelFetch(uPalette, ivec2(${P.coat}, int(vRowId + 0.5)), 0);
-  vec3 c = pc.a < 0.5 ? vec3(0.5, 0.48, 0.45) : pc.rgb;
+  vec3 c = pc.a < 0.25 ? vec3(0.5, 0.48, 0.45) : pc.rgb;
   /* the files: each a column with a head on top, a little apart, not all of one height — a body of men, not a ribbon */
   float along = abs(vNl.x) > 0.5 ? vLocal.z : vLocal.x;
   float pitch = max(vDims.z, 0.5), f = floor(along / pitch), u = fract(along / pitch);
@@ -889,8 +969,9 @@ void main() {
 }`;
 
 type Model = 'foot' | 'horse' | 'gun' | 'sprite';
-type Lod = -1 | 0 | 1 | 2 | 3;
-interface Bucket { key: string; model: Model; lod: -1 | 0 | 1 | 2; geometry: THREE.InstancedBufferGeometry; slots: THREE.InstancedBufferAttribute; mesh: THREE.Mesh; blob?: THREE.Mesh; blobSlots?: THREE.InstancedBufferAttribute }
+/* −2: the unit is drawn man by man (split); 0 near (guns), 1 simplified, 2 flat, 3 a block */
+type Lod = -2 | 0 | 1 | 2 | 3;
+interface Bucket { key: string; model: Model; lod: -1 | 0 | 1 | 2; dyn: boolean; geometry: THREE.InstancedBufferGeometry; slots: THREE.InstancedBufferAttribute; mesh: THREE.Mesh; blob?: THREE.Mesh; blobSlots?: THREE.InstancedBufferAttribute }
 interface FallenBucket { key: string; geometry: THREE.InstancedBufferGeometry; body: THREE.InstancedBufferAttribute; who: THREE.InstancedBufferAttribute; mesh: THREE.Mesh }
 
 const hex = (c: string): [number, number, number] => { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
@@ -925,6 +1006,16 @@ export class Crowd {
   readonly drawn = { hero: 0, near: 0, mid: 0, far: 0, blocks: 0, fallen: 0 };
   /** the most figures a frame in the hero's, full, simplified and flat detail */
   readonly budget = { hero: 450, near: 1600, mid: 6000, far: 160000 };
+  private readonly drawnStatic = { near: 0, mid: 0, far: 0 };
+  private readonly drawnSplit = { hero: 0, near: 0, mid: 0 };
+  private hadSplit = false;
+  private sRow = new Int32Array(0);
+  private sNum = new Int32Array(0);
+  private sKind = new Int8Array(0);
+  private sDist = new Float32Array(0);
+  private readonly xz = new Float64Array(2);
+  /* men by distance, half a metre a bin, out to SPLIT */
+  private readonly bins = new Uint32Array(Math.ceil(SPLIT * 2) + 1);
 
   /** `height`: a float texture of heights (red), read point by point; `heightRect`: x, z of its first point and the spacing of
    *  its points in metres (columns run east, rows south). */
@@ -940,7 +1031,7 @@ export class Crowd {
       uShade: { value: null }, uShadeOn: { value: 0 },
       uPalette: { value: this.palTex }, uSun: { value: new THREE.Vector3(0.6, 0.4, 0.5).normalize() }, uSunColour: { value: new THREE.Color(1.0, 0.93, 0.82) },
       uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
-      uFogDensity: { value: 0.00022 }, uEye: { value: new THREE.Vector3() }, uSize: { value: 0.55 }, uOpacity: { value: 0.32 }, uView: { value: new THREE.Vector4(800, 0, 0, 0) },
+      uFogDensity: { value: 0.00022 }, uEye: { value: new THREE.Vector3() }, uCuts: { value: new THREE.Vector4(0, BAND_H, 0, BAND_N) }, uSize: { value: 0.55 }, uOpacity: { value: 0.32 }, uView: { value: new THREE.Vector4(800, 0, 0, 0) },
       ...airUniforms(),
     };
     const mat = (vs: string): THREE.ShaderMaterial => new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: FIGURE_FS, uniforms: this.uniforms, side: THREE.DoubleSide });
@@ -966,13 +1057,15 @@ export class Crowd {
     this.group.add(this.blockMesh);
   }
 
-  /** A palette row: one colour a part (P), or null where the source names no colour. */
+  /** A palette row: one colour a part (P), or null where the source names no colour — then the part takes a neutral tone of its
+   *  material (common.ts NEUTRAL; alpha 128 marks it a reconstruction). */
   palette(row: number, colours: Partial<Record<keyof typeof P, string | null>>): void {
     for (const [name, at] of Object.entries(P)) {
       const c = colours[name as keyof typeof P];
       const i = (row * PARTS + at) * 4;
+      const n = NEUTRAL[name as keyof typeof P] ?? '#6f6b64';
       if (c) { const [r, g, b] = hex(c); this.pal.set([r, g, b, 255], i); }
-      else this.pal.set([0, 0, 0, 0], i);
+      else { const [r, g, b] = hex(n); this.pal.set([r, g, b, 128], i); }
     }
     this.palTex.needsUpdate = true;
   }
@@ -1003,17 +1096,21 @@ export class Crowd {
 
   private model(spec: UnitSpec): string {
     const cut = cutKey(spec.cut ?? PLAIN);
+    if (spec.team) return `team:${spec.headgear}`;
     return spec.kind === 'gun' ? `gun:${spec.calibre ?? 'heavy'}` : spec.kind === 'horse' ? `horse:${spec.headgear}:${spec.cuirass ? 1 : 0}:${spec.lance ? 1 : 0}:${cut}` : `foot:${spec.headgear}:${cut}:${spec.crewPerGun ? 1 : 0}`;
   }
   private geometryOf(spec: UnitSpec, lod: -1 | 0 | 1, officers = false): THREE.InstancedBufferGeometry {
     const d = lod === -1 ? 'hero' : lod === 0 ? 'near' : 'far', cut = spec.cut ?? PLAIN;
     if (officers) return officer(d, spec.headgear, { cut });
+    if (spec.team) return teamHorse(d, spec.headgear);
     return spec.kind === 'gun' ? gun(spec.calibre ?? 'heavy') : spec.kind === 'horse' ? horseAndRider(d, spec.headgear, { cuirass: spec.cuirass, lance: spec.lance, cut })
       : infantryman(d, spec.headgear, { cut, crew: !!spec.crewPerGun });
   }
 
-  private bucket(key: string, lod: -1 | 0 | 1 | 2, spec: UnitSpec): Bucket {
-    const k = lod === 2 ? 'sprite' : `${key}|${lod}`;
+  /* a bucket: one model in one detail; `dyn` for the man-by-man figures near the eye (refilled every frame), else the units
+     drawn whole (refilled when their detail changes) */
+  private bucket(key: string, lod: -1 | 0 | 1 | 2, spec: UnitSpec, dyn = false): Bucket {
+    const k = lod === 2 ? 'sprite' : `${key}|${lod}${dyn ? '|d' : ''}`;
     let bk = this.buckets.get(k);
     if (bk) return bk;
     const model: Model = lod === 2 ? 'sprite' : spec.kind === 'gun' ? 'gun' : spec.kind === 'horse' ? 'horse' : 'foot';
@@ -1025,7 +1122,7 @@ export class Crowd {
     const mesh = new THREE.Mesh(geometry, this.materials[model]);
     mesh.frustumCulled = false;
     this.group.add(mesh);
-    bk = { key: k, model, lod, geometry, slots, mesh };
+    bk = { key: k, model, lod, dyn, geometry, slots, mesh };
     if (model === 'foot' || model === 'horse') {
       const g = new THREE.InstancedBufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3));
@@ -1060,11 +1157,51 @@ export class Crowd {
     return fb;
   }
 
+  /** The ground's height under a point, as the shaders' ground() finds it (the same two triangles a grid cell is cut into). */
+  private groundAt(x: number, z: number): number {
+    const tex = this.uniforms.uHeight!.value as THREE.DataTexture | null, rect = this.uniforms.uHRect!.value as THREE.Vector4;
+    const img = tex?.image as { data?: ArrayLike<number>; width: number; height: number } | undefined;
+    const curve = (this.uniforms.uCurve!.value as number) * (x * x + z * z);
+    if (!img?.data || !img.width) return -curve;
+    const W = img.width, H = img.height, h = img.data;
+    const gx = Math.min(Math.max((x - rect.x) / rect.z, 0), W - 1.001), gz = Math.min(Math.max((z - rect.y) / rect.w, 0), H - 1.001);
+    const i = Math.floor(gx), j = Math.floor(gz), fx = gx - i, fz = gz - j, o = j * W + i;
+    const h00 = h[o]!, h10 = h[o + 1]!, h01 = h[o + W]!, h11 = h[o + W + 1]!;
+    const y = fx + fz < 1 ? h00 + (h10 - h00) * fx + (h01 - h00) * fz : h11 + (h01 - h11) * (1 - fx) + (h10 - h11) * (1 - fz);
+    return y - curve;
+  }
+
+  /** Where a man of a unit stands now, on the CPU: the shader's place() without the skirmisher's round (n < 0: an officer or a
+   *  sergeant). False when the formation does not show him. */
+  private manAt(r: number, n: number, out: Float64Array): boolean {
+    const s = this.units[r]!, p = this.poses[r]!, alive = this.alive[r]!;
+    const g: Lines = { files: s.files, ranks: s.ranks, fileSpacing: s.fileSpacing, rankSpacing: s.rankSpacing, columnFiles: s.columnFiles, crewPerGun: s.crewPerGun ?? 8, men: s.men };
+    const seed = Math.fround(seedOf(r, n < 0 ? 7001 + (-1 - n) : n));
+    const at = (form: Formation): { x: number; z: number } | null => (n < 0 ? oslotOf(form, -1 - n, s.officers ?? 0, alive, g) : slotOf(form, n, seed, alive, g));
+    const a = at(p.form);
+    if (!a) return false;
+    const ca = Math.cos(p.yaw), sa = Math.sin(p.yaw);
+    let x = p.x + ca * a.x - sa * a.z, z = p.z + sa * a.x + ca * a.z;
+    const blend = p.formTo ? p.blend ?? 0 : 0;
+    if (blend > 0) {
+      const b = at(p.formTo!);
+      if (!b) return false;
+      const yb = p.yawTo ?? p.yaw, cb = Math.cos(yb), sb = Math.sin(yb);
+      const bx = p.x + (p.toX ?? 0) + cb * b.x - sb * b.z, bz = p.z + (p.toZ ?? 0) + sb * b.x + cb * b.z;
+      const L = Math.hypot(bx - x, bz - z), T = Math.max(p.span ?? 6, 1), tau = blend * T;
+      const delay = hash11(seed * 19.3) * Math.min(20, 0.25 * T), v = Math.max(0.85, L / Math.max(1, T - delay - 4));
+      const pr = L < 0.05 ? blend : Math.min(1, Math.max(0, ((tau - delay) * v) / L));
+      x += (bx - x) * pr; z += (bz - z) * pr;
+    }
+    out[0] = x; out[1] = z;
+    return true;
+  }
+
   /** The frame: writes every unit's row, sorts units by distance into the kinds of detail, refills what changed. */
   update(camera: THREE.Camera, time: number): void {
     this.uniforms.uTime!.value = time;
     (this.uniforms.uEye!.value as THREE.Vector3).copy(camera.position);
-    const d = this.data;
+    const d = this.data, eye = camera.position;
     for (let r = 0; r < this.units.length; r++) {
       const s = this.units[r]!, p = this.poses[r]!, o = r * COLS * 4;
       const alive = Math.max(0, Math.min(s.men, Math.round(p.alive * s.men)));
@@ -1076,94 +1213,160 @@ export class Crowd {
       d[o + 20] = p.yawTo ?? p.yaw; d[o + 21] = p.toX ?? 0; d[o + 22] = p.toZ ?? 0; d[o + 23] = p.span ?? 6;
       d[o + 24] = p.cycle ?? 0; d[o + 25] = s.officers ?? 0; d[o + 26] = 0; d[o + 27] = 0;
       /* the distance to the unit's nearest man, not to its middle: the eye at a battalion's flank is as near as the eye at its
-         centre (the half-width is the formation's own, so it depends on the second and on nothing else) */
+         centre (the half-width is the formation's own, so it depends on the second and on nothing else); the height over the
+         ground under the unit, not over the sea */
       const half = p.formTo ? 0 : p.form === 'line' ? Math.ceil(alive / Math.max(s.ranks, 1)) * s.fileSpacing * 0.5 : p.form === 'column' ? s.columnFiles * s.fileSpacing * 0.5 : 0;
-      const ex = camera.position.x - p.x, ez = camera.position.z - p.z, cy = Math.cos(p.yaw), sy = Math.sin(p.yaw);
+      const ex = eye.x - p.x, ez = eye.z - p.z, cy = Math.cos(p.yaw), sy = Math.sin(p.yaw);
       const along = Math.max(-half, Math.min(half, ex * cy + ez * sy));
-      this.dist[r] = Math.hypot(ex - cy * along, camera.position.y, ez - sy * along);
+      this.dist[r] = Math.hypot(ex - cy * along, eye.y - this.groundAt(p.x, p.z), ez - sy * along);
       const on = alive > 0;
       if (on !== this.shown[r]) { this.shown[r] = on; this.dirty = true; }
       this.alive[r] = alive;
     }
     /* detail by distance within the budgets, nearest first — from this frame's distances alone (no memory of the last frame's
-       choice: the same eye at the same second draws the same figures, however the clock got there) */
+       choice: the same eye at the same second draws the same figures, however the clock got there). Men and horses near the eye
+       are chosen man by man (split, below); guns by their unit */
     const order = this.units.map((_, r) => r).filter((r) => this.shown[r]).sort((a, b) => this.dist[a]! - this.dist[b]! || a - b);
-    let hero = 0, near = 0, mid = 0, far = 0;
+    let mid = 0, far = 0;
     for (const r of order) {
-      const was = this.lodOf[r]!, dist = this.dist[r]!, men = this.units[r]!.men;
-      let lod: Lod = dist < HERO ? -1 : dist < NEAR ? 0 : dist < MID ? 1 : dist < FAR ? 2 : 3;
-      if (lod === -1 && (hero + men > this.budget.hero || this.units[r]!.kind === 'gun')) lod = 0;
-      if (lod === 0 && near + men > this.budget.near) lod = 1;
+      const was = this.lodOf[r]!, dist = this.dist[r]!, s = this.units[r]!, men = s.men;
+      let lod: Lod = s.kind === 'gun' ? (dist < MID ? 0 : dist < FAR ? 2 : 3) : dist < SPLIT ? -2 : dist < MID ? 1 : dist < FAR ? 2 : 3;
       if (lod === 1 && mid + men > this.budget.mid) lod = 2;
       if (lod === 2 && far + men > this.budget.far) lod = 3;
-      if (lod === -1) hero += men; else if (lod === 0) near += men; else if (lod === 1) mid += men; else if (lod === 2) far += men;
+      if (lod === 1) mid += men; else if (lod === 2) far += men;
       if (lod !== was) { this.lodOf[r] = lod; this.dirty = true; }
     }
     this.tex.needsUpdate = true;
     if (this.dirty) this.refill();
+    this.split(eye);
+    this.drawn.hero = this.drawnSplit.hero; this.drawn.near = this.drawnSplit.near + this.drawnStatic.near;
+    this.drawn.mid = this.drawnSplit.mid + this.drawnStatic.mid; this.drawn.far = this.drawnStatic.far;
     this.gatherFallen(camera.position, time);
   }
 
+  /* the instances of one bucket: grown when they do not fit (three.js then must forget the old length, roomFor) */
+  private room(bk: Bucket, n: number): Float32Array {
+    let arr = bk.slots.array as Float32Array;
+    if (arr.length < n * 4) {
+      const old = arr;
+      arr = new Float32Array(Math.ceil(n * 1.5 + 16) * 4);
+      arr.set(old);
+      bk.slots = new THREE.InstancedBufferAttribute(arr, 4);
+      bk.slots.setUsage(THREE.DynamicDrawUsage);
+      bk.geometry.setAttribute('aSlot', bk.slots);
+      roomFor(bk.geometry);
+      if (bk.blob) { bk.blobSlots = new THREE.InstancedBufferAttribute(new Float32Array(arr.length), 4); bk.blobSlots.setUsage(THREE.DynamicDrawUsage); (bk.blob.geometry as THREE.InstancedBufferGeometry).setAttribute('aSlot', bk.blobSlots); roomFor(bk.blob.geometry as THREE.InstancedBufferGeometry); }
+    }
+    return arr;
+  }
+  private close(bk: Bucket, i: number): void {
+    bk.geometry.instanceCount = i;
+    bk.slots.needsUpdate = true;
+    if (bk.blob && bk.blobSlots) {
+      (bk.blobSlots.array as Float32Array).set((bk.slots.array as Float32Array).subarray(0, i * 4));
+      bk.blobSlots.needsUpdate = true;
+      (bk.blob.geometry as THREE.InstancedBufferGeometry).instanceCount = bk.lod <= 0 ? i : 0;
+    }
+  }
+
+  /* the units drawn whole: simplified figures (with their officers and sergeants), flat figures, guns, blocks */
   private refill(): void {
     this.dirty = false;
-    const lists = new Map<string, { spec: UnitSpec; rows: number[] }>();
-    for (const bk of this.buckets.values()) lists.set(bk.key, { spec: this.units[0]!, rows: [] });
+    const lists = new Map<Bucket, number[]>();
     const blocks: number[] = [];
     for (let r = 0; r < this.units.length; r++) {
       const s = this.units[r]!, lod = this.lodOf[r]!;
-      if (!this.shown[r]) continue;
+      if (!this.shown[r] || lod === -2) continue;
       if (lod === 3) { blocks.push(r); continue; }
-      const useLod: -1 | 0 | 1 | 2 = s.kind === 'gun' && lod < 2 ? 0 : lod;
-      const bk = this.bucket(this.model(s), useLod, s);
-      const l = lists.get(bk.key) ?? { spec: s, rows: [] };
-      l.spec = s; l.rows.push(r);
-      lists.set(bk.key, l);
-      /* its officers, where the unit is near enough to tell a sword from a musket */
-      if (s.kind === 'foot' && s.officers && lod <= 0) {
-        const ob = this.bucket(`officer:${s.headgear}:${cutKey(s.cut ?? PLAIN)}`, lod as -1 | 0, s);
-        const ol = lists.get(ob.key) ?? { spec: s, rows: [] };
-        ol.spec = s; ol.rows.push(r);
-        lists.set(ob.key, ol);
-      }
+      const bk = this.bucket(this.model(s), lod as 0 | 1 | 2, s);
+      let l = lists.get(bk); if (!l) lists.set(bk, (l = [])); l.push(r);
     }
-    this.drawn.hero = 0; this.drawn.near = 0; this.drawn.mid = 0; this.drawn.far = 0;
+    this.drawnStatic.near = 0; this.drawnStatic.mid = 0; this.drawnStatic.far = 0;
     for (const bk of this.buckets.values()) {
-      const rows = lists.get(bk.key)?.rows ?? [];
-      const officers = bk.key.startsWith('officer:');
-      const total = rows.reduce((n, r) => n + (officers ? this.units[r]!.officers ?? 0 : this.units[r]!.men), 0);
-      let arr = bk.slots.array as Float32Array;
-      if (arr.length < total * 4) {
-        arr = new Float32Array(Math.ceil(total * 1.5) * 4);
-        bk.slots = new THREE.InstancedBufferAttribute(arr, 4);
-        bk.slots.setUsage(THREE.DynamicDrawUsage);
-        bk.geometry.setAttribute('aSlot', bk.slots);
-        roomFor(bk.geometry);
-        if (bk.blob) { bk.blobSlots = new THREE.InstancedBufferAttribute(new Float32Array(arr.length), 4); (bk.blob.geometry as THREE.InstancedBufferGeometry).setAttribute('aSlot', bk.blobSlots); roomFor(bk.blob.geometry as THREE.InstancedBufferGeometry); }
-      }
+      if (bk.dyn) continue;
+      const rows = lists.get(bk) ?? [];
+      const company = bk.lod === 1 && bk.model === 'foot';
+      const arr = this.room(bk, rows.reduce((n, r) => n + this.units[r]!.men + (company ? this.units[r]!.officers ?? 0 : 0), 0));
       let i = 0;
       for (const r of rows) {
-        const sp = this.units[r]!, men = officers ? sp.officers ?? 0 : sp.men, kind = officers ? 3 : sp.kind === 'horse' ? 1 : sp.kind === 'gun' ? 2 : 0;
-        for (let m = 0; m < men; m++) {
-          /* each man's number and seed: the last numbers are the first places to empty as the unit loses men; an officer's
-             number is negative (−1 − k) */
-          arr[i * 4] = r; arr[i * 4 + 1] = officers ? -1 - m : m; arr[i * 4 + 2] = seedOf(r, officers ? 7001 + m : m); arr[i * 4 + 3] = kind;
-          i++;
-        }
+        const sp = this.units[r]!, kind = sp.kind === 'horse' ? 1 : sp.kind === 'gun' ? 2 : 0;
+        /* each man's number and seed: the last numbers are the first places to empty as the unit loses men */
+        for (let m = 0; m < sp.men; m++) { arr[i * 4] = r; arr[i * 4 + 1] = m; arr[i * 4 + 2] = seedOf(r, m); arr[i * 4 + 3] = kind; i++; }
+        /* the company's officers and sergeants (numbered −1 − k): in the simplified figure, a man's */
+        if (company) for (let k = 0; k < (sp.officers ?? 0); k++) { arr[i * 4] = r; arr[i * 4 + 1] = -1 - k; arr[i * 4 + 2] = seedOf(r, 7001 + k); arr[i * 4 + 3] = k % 6 < 3 ? 3 : 4; i++; }
       }
-      bk.geometry.instanceCount = i;
-      bk.slots.needsUpdate = true;
-      if (bk.blob && bk.blobSlots) {
-        (bk.blobSlots.array as Float32Array).set(arr.subarray(0, i * 4));
-        bk.blobSlots.needsUpdate = true;
-        (bk.blob.geometry as THREE.InstancedBufferGeometry).instanceCount = bk.lod <= 0 ? i : 0;
-      }
-      if (bk.lod === -1) this.drawn.hero += i; else if (bk.lod === 0) this.drawn.near += i; else if (bk.lod === 1) this.drawn.mid += i; else this.drawn.far += i;
+      this.close(bk, i);
+      if (bk.lod === 0) this.drawnStatic.near += i; else if (bk.lod === 1) this.drawnStatic.mid += i; else this.drawnStatic.far += i;
     }
     const br = this.blockRows.array as Float32Array;
     blocks.forEach((r, k) => { br[k] = r; });
     this.blockRows.needsUpdate = true;
     (this.blockMesh.geometry as THREE.InstancedBufferGeometry).instanceCount = blocks.length;
     this.drawn.blocks = blocks.reduce((n, r) => n + this.units[r]!.men, 0);
+  }
+
+  /* the units near the eye, man by man: each man's distance, the boundaries the budgets allow, and each man in his detail (in two
+     at a boundary, each copy dithered by its share). Every frame, from this frame's eye and second alone. */
+  private split(eye: THREE.Vector3): void {
+    const rows: number[] = [];
+    for (let r = 0; r < this.units.length; r++) if (this.shown[r] && this.lodOf[r] === -2) rows.push(r);
+    if (!rows.length && !this.hadSplit) return;
+    this.hadSplit = rows.length > 0;
+    /* who: row, number (negative: an officer or sergeant), kind; and how far */
+    let n = 0;
+    for (const r of rows) n += this.alive[r]! + (this.units[r]!.kind === 'foot' ? this.units[r]!.officers ?? 0 : 0);
+    if (this.sRow.length < n) { const m = Math.ceil(n * 1.5); this.sRow = new Int32Array(m); this.sNum = new Int32Array(m); this.sKind = new Int8Array(m); this.sDist = new Float32Array(m); }
+    const xz = this.xz, bins = this.bins;
+    bins.fill(0);
+    let c = 0;
+    for (const r of rows) {
+      const s = this.units[r]!, kind = s.kind === 'horse' ? 1 : 0, alive = this.alive[r]!, K = s.kind === 'foot' ? s.officers ?? 0 : 0;
+      for (let q = -K; q < alive; q++) {
+        const num = q < 0 ? -1 - (K + q) : q;
+        if (!this.manAt(r, num, xz)) continue;
+        const dd = Math.hypot(xz[0]! - eye.x, this.groundAt(xz[0]!, xz[1]!) - eye.y, xz[1]! - eye.z);
+        this.sRow[c] = r; this.sNum[c] = num; this.sKind[c] = num < 0 ? ((-1 - num) % 6 < 3 ? 3 : 4) : kind; this.sDist[c] = dd;
+        const bi = Math.floor(dd * 2); if (bi < bins.length) bins[bi]!++;
+        c++;
+      }
+    }
+    /* the boundaries: as far out as the budgets allow, never past HERO_MAX and NEAR_MAX */
+    const heroBudget = Math.min(this.budget.hero, Math.round(this.budget.near * 0.3));
+    let acc = 0, heroCut = 0;
+    for (let i = 0; i < bins.length; i++) { const edge = (i + 1) / 2; if (edge > HERO_MAX || acc + bins[i]! > heroBudget) break; acc += bins[i]!; heroCut = edge; }
+    if (heroCut < 2 * BAND_H + 1) heroCut = 0;
+    let nacc = 0, nearCut = heroCut;
+    for (let i = Math.floor(heroCut * 2); i < bins.length; i++) { const edge = (i + 1) / 2; if (edge > NEAR_MAX || nacc + bins[i]! > this.budget.near) break; nacc += bins[i]!; nearCut = edge; }
+    if (nearCut - heroCut < 2 * BAND_N + 1) nearCut = heroCut;
+    (this.uniforms.uCuts!.value as THREE.Vector4).set(heroCut, BAND_H, nearCut, BAND_N);
+    const h0 = heroCut - BAND_H - SLACK, h1 = heroCut + BAND_H + SLACK, n0 = nearCut - BAND_N - SLACK, n1 = nearCut + BAND_N + SLACK;
+    /* each man to his bucket(s) */
+    const fill = new Map<Bucket, number>();
+    for (const bk of this.buckets.values()) if (bk.dyn) fill.set(bk, 0);
+    const put = (bk: Bucket, i: number, code: number): void => {
+      const at = fill.get(bk) ?? 0, arr = this.room(bk, at + 1);
+      const r = this.sRow[i]!, num = this.sNum[i]!;
+      arr[at * 4] = r; arr[at * 4 + 1] = num; arr[at * 4 + 2] = seedOf(r, num < 0 ? 7001 + (-1 - num) : num); arr[at * 4 + 3] = this.sKind[i]! + 10 * code;
+      fill.set(bk, at + 1);
+    };
+    const keyOf = (r: number, kind: number, lod: -1 | 0 | 1): Bucket => {
+      const s = this.units[r]!;
+      if (kind === 3 && lod < 1) return this.bucket(`officer:${s.headgear}:${cutKey(s.cut ?? PLAIN)}`, lod, s, true);
+      return this.bucket(this.model(s), lod, s, true);
+    };
+    for (let i = 0; i < c; i++) {
+      const r = this.sRow[i]!, kind = this.sKind[i]!, dd = this.sDist[i]!;
+      if (heroCut > 0 && dd < h0) put(keyOf(r, kind, -1), i, 0);
+      else if (heroCut > 0 && dd <= h1) { put(keyOf(r, kind, -1), i, 1); put(keyOf(r, kind, 0), i, nearCut > heroCut ? 2 : 0); }
+      else if (nearCut > heroCut && dd < n0) put(keyOf(r, kind, 0), i, 0);
+      else if (nearCut > heroCut && dd <= n1) { put(keyOf(r, kind, 0), i, 3); put(keyOf(r, kind, 1), i, 4); }
+      else put(keyOf(r, kind, 1), i, 0);
+    }
+    this.drawnSplit.hero = 0; this.drawnSplit.near = 0; this.drawnSplit.mid = 0;
+    for (const [bk, k] of fill) {
+      this.close(bk, k);
+      if (bk.lod === -1) this.drawnSplit.hero += k; else if (bk.lod === 0) this.drawnSplit.near += k; else this.drawnSplit.mid += k;
+    }
   }
 
   /* the fallen near the eye, by detail; refilled when the eye has moved or the half-minute has turned (the shader shows each
@@ -1251,5 +1454,4 @@ const cellOf = (x: number, z: number): number => key2(Math.floor(x / CELL), Math
 const frac = (x: number): number => x - Math.floor(x);
 /** A man's seed, as the crowd gives it (the shader's own random numbers start from it). */
 export const seedOf = (row: number, man: number): number => frac(Math.sin((row * 7919 + man * 104729) * 0.0001) * 43758.5453);
-/** The shader's hash, on the CPU: so the smoke of a gun leaves its muzzle at the instant the shader fires it. */
-export const hash11 = (q: number): number => { let p = frac(q * 0.1031); p *= p + 33.33; p *= p + p; return frac(p); };
+

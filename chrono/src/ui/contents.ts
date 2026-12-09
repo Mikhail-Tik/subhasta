@@ -3,9 +3,10 @@
    The film's chapters in order, each to be flown to; the battles the sources allow to be drawn by the hour, and which of them can
    be walked on at 1:1; the lessons; and how the hand moves the camera on the globe and on the ground. Nothing is typed here that
    the cartridge does not hold: a battle without its measured ground says so. */
-import { formatDual } from '../core/calendar';
+import { formatDual, formatDualDay } from '../core/calendar';
 import type { EraIndex } from '../core/era';
 import { roman } from './format';
+import { loadScenes } from '../core/scenes';
 
 export interface ContentsActions {
   /** the film to the start of a chapter */
@@ -22,6 +23,8 @@ export interface ContentsActions {
   person(personId: string): void;
   /** the free camera flies to a place of the map */
   place(lat: number, lng: number): void;
+  /** a scene after a painting (core/scenes.ts): the flight there and the scene set up — optional, a page without scenes leaves it out */
+  scene?(id: string): void;
 }
 export interface ContentsAt { chapter: number; battle: string | null; ground: boolean; following?: string | null }
 
@@ -162,6 +165,30 @@ export class Contents {
       const wait = el('p', 'cg-c-wait', 'Загружается…');
       lessonBox.append(wait);
       ix.need('lessons').then(() => { wait.remove(); fillLessons(); }, () => { wait.textContent = 'Уроки не загрузились: проверьте соединение и откройте лист снова.'; });
+    }
+
+    /* scenes after paintings (core/scenes.ts, the layer beside the page): the section stands while its file is read,
+       and goes if the cartridge has none */
+    const act = this.act;
+    if (act.scene) {
+      const sceneBox = this.section('Сцены по картинам', 'Картина или гравюра того времени — сценой, которую можно обойти; рядом сама картина и разбор: где художник следует документам, а где нет.');
+      jump('Сцены', () => sceneBox);
+      const wait = el('p', 'cg-c-wait', 'Загружается…');
+      sceneBox.append(wait);
+      void loadScenes(window.__CHRONO_TEX ?? 'tex/', ix.pkg.eraId).then((f) => {
+        wait.remove();
+        if (!f?.scenes.length) { sceneBox.remove(); return; }
+        const list = el('ul', 'cg-c-list');
+        for (const sc of f.scenes) {
+          const li = el('li', 'cg-c-battle');
+          const t = el('span', 'cg-c-t');
+          t.append(el('b', '', sc.title), el('small', '', `${formatDualDay(sc.date, ' г.', ix.dual)} · по листу: ${sc.painting.creator}${sc.ground ? ' · на земле 1:1' : ''}`));
+          const acts = el('span', 'cg-c-acts');
+          acts.append(this.button('Открыть сцену', () => act.scene?.(sc.id), 'cg-c-go'));
+          li.append(t, acts); list.append(li);
+        }
+        sceneBox.append(list);
+      });
     }
 
     /* the hand */

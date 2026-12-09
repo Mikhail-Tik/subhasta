@@ -11,9 +11,23 @@
 import type { EraIndex } from '../core/era';
 import { formatDualDay, isoToJdn, jdnToIso } from '../core/calendar';
 import type { Evidence, PersonFigure, Provenance } from '../types/chronoglobe';
+import { scenesOf, scenesRead, type SceneFile } from '../core/scenes';
+import { sourceButton } from '../ui/source';
 import './personcard.css';
 
 const EV: Record<Evidence, string> = { documented: 'подтверждено', mentioned: 'упоминается', reconstruction: 'реконструкция' };
+/** the kinds of the chronicle's events that make a man's main scenes: fights, treaties, decisions */
+const MOMENT = new Set(['battle', 'combat', 'siege', 'diplomacy', 'decision']);
+const LETTER = 'A-Za-zА-Яа-яЁё';
+/** How a side's list of commanders names a person: a sovereign by his name and number («Наполеон I»), anyone else by his surname
+    («Раевский» in «Н. Н. Раевский (7-й корпус)»), with the initials where two of the roster share it (the Tuchkovs). */
+function namer(short: string, roster: Iterable<{ short: string }>): RegExp {
+  const surname = (x: string): string => (x.split(' ').filter((w) => !w.endsWith('.')).find((w) => /^[А-ЯЁA-Z]/.test(w)) ?? x).split('-')[0]!;
+  const regnal = /\s[IVX]+$/.test(short);
+  const twins = !regnal && [...roster].filter((q) => surname(q.short) === surname(short)).length > 1;
+  const key = regnal || twins ? short : surname(short);
+  return new RegExp(`(?<![${LETTER}])${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![${LETTER}])`, 'u');
+}
 const PART: Record<string, string> = { coat: 'Мундир', waistcoat: 'Жилет и штаны', trousers: 'Панталоны', headgear: 'Головной убор', overcoat: 'Верхнее платье', sash: 'Шарф', orders: 'Ордена', hair: 'Волосы', build: 'Рост и сложение', horse: 'Конь', face: 'Лицо', other: 'При нём' };
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 const col = (c?: string): string | null => (!c || c === 'unknown' ? null : c.split('/')[0] ?? null);
@@ -41,8 +55,13 @@ export class PersonCard {
   private id = '';
   private dayKey = -1;
   private waiting = '';
+  private lastDay = 0;
 
-  constructor(root: HTMLElement, private readonly ix: EraIndex, private readonly page: (id: string) => void) {
+  /** the scenes after paintings (core/scenes.ts): a person's «главные сцены» on his card */
+  private scenes: SceneFile | null = null;
+
+  constructor(root: HTMLElement, private readonly ix: EraIndex, private readonly page: (id: string) => void, private readonly scene: (id: string) => void = () => undefined, private readonly moment: (id: string) => void = () => undefined) {
+    void scenesRead(ix.pkg.eraId).then((f) => { this.scenes = f; if (f?.scenes.length && !this.el.hidden) { this.dayKey = -1; this.fill(this.lastDay); } });
     this.el.hidden = true;
     this.el.setAttribute('role', 'dialog');
     this.el.addEventListener('pointerdown', (e) => e.stopPropagation());
@@ -66,6 +85,7 @@ export class PersonCard {
   /** The card follows the film: a new day, a new «where he is today». */
   fill(day: number): void {
     if (this.el.hidden) return;
+    this.lastDay = day;
     const key = Math.floor(day + 0.5);
     if (key === this.dayKey) return;
     this.dayKey = key;
@@ -83,12 +103,12 @@ export class PersonCard {
       return;
     }
     const ix = this.ix, iso = jdnToIso(key), dual = ix.dual;
-    const src = (pv: Provenance): HTMLElement => { const s = ix.provenance(pv); return el('small', 'cg-pc-src', `${s.author_or_institution ? `${s.author_or_institution}. ` : ''}${s.title.split(' — ')[0]}. ${s.citation_detail} · ${s.certainty}`); };
+    /* a line is the story; its edition, page, marks and how firm it is unfold under it from a small «Источник» */
     const line = (head: string, text: string, pv?: Provenance, ev?: Evidence): HTMLElement => {
       const row = el('p', 'cg-pc-line');
       row.append(el('b', '', `${head} `), text);
-      if (ev) row.append(el('i', `cg-ev cg-ev-${ev}`, EV[ev]));
-      if (pv) row.append(src(pv));
+      if (pv) { row.append(' '); row.append(sourceButton(ix, { provenance: [pv], ...(ev ? { evidence: ev } : {}) })); }
+      else if (ev === 'reconstruction') row.append(el('i', `cg-ev cg-ev-${ev}`, EV[ev]));
       return row;
     };
     const x = el('button', 'cg-pc-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Закрыть'); x.addEventListener('click', () => this.hide());
@@ -116,6 +136,43 @@ export class PersonCard {
       for (const h of b.hq) if (h.personId === p.id) today.append(line(`${b.name}, ${h.timeLabel ?? h.time}.`, h.place, h.provenance, h.evidence));
     }
     body.append(today, line('Роль.', p.role, p.roleProvenance));
+    /* his main scenes: first where a painting of the time shows him, or the men he leads, or the town he was in that day (a scene
+       set up after the sheet); then the film's moments where the chronicle names him — a touch takes the film there */
+    const mine = scenesOf(this.scenes, p.id);
+    const named = namer(p.short, ix.roster.values());
+    const moments = ix.chronicle.filter((e) => MOMENT.has(e.kind) && ((e.personIds ?? []).includes(p.id) || (e.sides ?? []).some((sd) => (sd.commanders ?? []).some((c) => named.test(c)))));
+    if (mine.length || moments.length) {
+      const sc = el('section', 'cg-pc-scenes');
+      sc.append(el('p', 'cg-pc-kick', 'Главные сцены'));
+      for (const { scene, role } of mine) {
+        const b = el('button', 'cg-pc-scene'); b.type = 'button';
+        b.append(el('b', '', scene.title), el('span', '', `по картине · ${formatDualDay(scene.date, ' г.', dual)} · ${role}`));
+        b.addEventListener('click', () => this.scene(scene.id));
+        sc.append(b);
+      }
+      if (moments.length) {
+        const ol = el('ol', 'cg-pc-moments');
+        /* in the order of the days; the one of the film's day lit; past eight, the rest behind one touch */
+        const SHOW = 8;
+        moments.forEach((e, i) => {
+          const a = isoToJdn(e.date.start), z = isoToJdn(e.date.end ?? e.date.start);
+          const li = el('li', key >= a && key <= z ? 'cg-pc-now' : '');
+          const b = el('button', 'cg-pc-moment'); b.type = 'button';
+          b.append(el('span', '', e.date.start.slice(0, 4)), el('b', '', e.title), el('small', '', e.place?.name ?? ''));
+          b.title = `${formatDualDay(e.date.start, ' г.', dual)}${e.place ? ` · ${e.place.name}` : ''}`;
+          b.addEventListener('click', () => this.moment(e.id));
+          if (i >= SHOW) li.hidden = true;
+          li.append(b); ol.append(li);
+        });
+        sc.append(el('p', 'cg-pc-sub', 'В фильме'), ol);
+        if (moments.length > SHOW) {
+          const all = el('button', 'cg-pc-all', `Ещё ${moments.length - SHOW}`); all.type = 'button';
+          all.addEventListener('click', () => { for (const li of ol.children) (li as HTMLElement).hidden = false; all.remove(); });
+          sc.append(all);
+        }
+      }
+      body.append(sc);
+    }
     const f = p.figure;
     if (f) {
       const look = el('section', 'cg-pc-look');
