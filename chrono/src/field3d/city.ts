@@ -55,15 +55,16 @@ class Geo {
     if (flip) this.n.negate();
     this.n.normalize();
     const base = this.pos.length / 3;
-    for (const q of p) { this.pos.push(q.x, q.y, q.z); this.nor.push(this.n.x * 127, this.n.y * 127, this.n.z * 127); this.col.push(rgb[0] * 255, rgb[1] * 255, rgb[2] * 255); this.kind.push(k); this.burn.push(...this.ctx); }
+    const c = this.ctx, nx = Math.round(this.n.x * 127), ny = Math.round(this.n.y * 127), nz = Math.round(this.n.z * 127), r = Math.round(rgb[0] * 255), gr = Math.round(rgb[1] * 255), bl = Math.round(rgb[2] * 255);
+    for (const q of p) { this.pos.push(q.x, q.y, q.z); this.nor.push(nx, ny, nz); this.col.push(r, gr, bl); this.kind.push(k); this.burn.push(c[0], c[1], c[2], c[3]); }
     for (let i = 1; i < p.length - 1; i++) { if (flip) this.idx.push(base, base + i + 1, base + i); else this.idx.push(base, base + i, base + i + 1); }
   }
   get tris(): number { return this.idx.length / 3; }
   build(): THREE.BufferGeometry {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
-    g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(this.nor.map(Math.round)), 3, true));
-    g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(this.col.map(Math.round)), 3, true));
+    g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(this.nor), 3, true));
+    g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(this.col), 3, true));
     g.setAttribute('aKind', new THREE.BufferAttribute(new Uint8Array(this.kind), 1, false));
     g.setAttribute('aBurn', new THREE.Float32BufferAttribute(this.burn, 4));
     g.setIndex(this.pos.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(this.idx, 1) : new THREE.Uint16BufferAttribute(this.idx, 1));
@@ -730,8 +731,8 @@ export class City {
           let near = false;
           for (let m = 0; m < P.length && !near; m++) {
             const a = P[m]!, b = P[(m + 1) % P.length]!, vx = b.x - a.x, vz = b.z - a.z, L2 = vx * vx + vz * vz || 1;
-            const t = Math.max(0, Math.min(1, ((x - a.x) * vx + (z - a.z) * vz) / L2));
-            if (Math.hypot(a.x + vx * t - x, a.z + vz * t - z) < 16) near = true;
+            const t = Math.max(0, Math.min(1, ((x - a.x) * vx + (z - a.z) * vz) / L2)), ex = a.x + vx * t - x, ez = a.z + vz * t - z;
+            if (ex * ex + ez * ez < 256) near = true;
           }
           if (!near) mask[o + (blk.kg ? 0 : 2)] = 255;
         }
@@ -1583,11 +1584,14 @@ export function buildWater(g: Ground, shared: Record<string, THREE.IUniform>): T
   }
   const at = (arr: Float32Array, gx: number, gz: number): number => {
     const i = Math.min(cols - 2, Math.max(0, Math.floor(gx))), j = Math.min(rows - 2, Math.max(0, Math.floor(gz))), fx = gx - i, fz = gz - j;
+    /* the four corners in a fixed order, without an array a call (this runs for every vertex of the water) */
     let s = 0, w = 0;
-    for (const [di, dj, ww] of [[0, 0, (1 - fx) * (1 - fz)], [1, 0, fx * (1 - fz)], [0, 1, (1 - fx) * fz], [1, 1, fx * fz]] as const) {
-      const v = arr[(j + dj) * cols + i + di]!;
-      if (!Number.isNaN(v)) { s += v * ww; w += ww; }
-    }
+    const o = j * cols + i, v00 = arr[o]!, v10 = arr[o + 1]!, v01 = arr[o + cols]!, v11 = arr[o + cols + 1]!;
+    const w00 = (1 - fx) * (1 - fz), w10 = fx * (1 - fz), w01 = (1 - fx) * fz, w11 = fx * fz;
+    if (!Number.isNaN(v00)) { s += v00 * w00; w += w00; }
+    if (!Number.isNaN(v10)) { s += v10 * w10; w += w10; }
+    if (!Number.isNaN(v01)) { s += v01 * w01; w += w01; }
+    if (!Number.isNaN(v11)) { s += v11 * w11; w += w11; }
     return w > 0 ? s / w : NaN;
   };
   const pos: number[] = [], shr: number[] = [], idx: number[] = [];
