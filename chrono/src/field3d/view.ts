@@ -130,6 +130,8 @@ export class FieldView {
   private readonly rain = new Rain();
   /** the town one walks in (field3d/city.ts), where the plan's file brings one */
   private city: City | null = null;
+  /** the light, the air and the clock every figure on this ground is drawn with: kept for a layer another module adds (a scene) */
+  private light: Record<string, THREE.IUniform> | null = null;
   /** the life of its streets by the date (field3d/life.ts), from the file beside the page */
   private life: Life | null = null;
   /** «тогда»: an archive sheet beside the reconstruction from the same point */
@@ -401,6 +403,7 @@ export class FieldView {
       uHeight: u.uHeight!, uHRect: u.uHRect!, uCurve: u.uCurve!, uSun: u.uSun!, uSunColour: u.uSunColour!, uSky: u.uSky!, uGround: u.uGround!,
       uFog: u.uFog!, uFogDensity: u.uFogDensity!, uEye: u.uEye!, uShade: u.uShade!, uShadeOn: u.uShadeOn!, uTime: u.uTime!, ...airOfCrowd(u),
     };
+    this.light = lightShared;
     this.trees = new Trees(g, cover, lightShared, 1100);
     this.grass = new Grass(lightShared, cover.tex, g.grid);
     this.scene.add(this.trees.mesh, this.grass.mesh);
@@ -1584,12 +1587,26 @@ export class FieldView {
   }
   /** ▶ on the page's strip, or the space bar: the clock holds, or runs on at the speed last chosen. */
   toggleLive(): void { this.setRate(this.rate > 0 ? 0 : this.lastRate); }
+  /** A scene after a painting (ui/scene.ts): the eye where the artist stood, his lens; or round the scene's middle; the clock held. */
+  lookFrom(x: number, z: number, bearing: number, tilt: number, eye: number, fov: number): void {
+    if (this.film) this.setFilm(false);
+    this.walkTo(x, z, bearing, eye); this.rig.wt = tilt; this.lens(fov);
+  }
+  orbitAt(x: number, z: number, dist: number, pitch: number, bearing: number): void {
+    if (this.film) this.setFilm(false);
+    Object.assign(this.rig, { mode: 'orbit', tx: x, tz: z, dist, pitch, bearing }); this.lens(45);
+  }
+  lens(fov: number): void { this.camera.fov = fov; this.camera.updateProjectionMatrix(); }
+  hold(): void { this.setRate(0); }
   /** The record's sheet was put away by the page (× or Esc): nothing is picked. */
   unpick(): void { this.picked = null; this.ring(); this.drawPick(); }
   /** Hook for «Находки» and the questions on the ground (ui/finds.ts, ui/pause.ts): the ground's scene and camera for a layer another
       module owns and disposes, a place of the map in the ground's metres (on its surface), and the measured relief itself. */
-  get world(): { scene: THREE.Scene; camera: THREE.Camera; relief: Ground | null; local(lat: number, lng: number): { x: number; y: number; z: number } | null; touch(clientX: number, clientY: number): { lat: number; lng: number } | null } {
-    return { scene: this.scene, camera: this.camera, relief: this.ground, touch: (cx, cy) => {
+  get world(): { scene: THREE.Scene; camera: THREE.Camera; relief: Ground | null; local(lat: number, lng: number): { x: number; y: number; z: number } | null; touch(clientX: number, clientY: number): { lat: number; lng: number } | null;
+    /* a scene after a painting (field3d/scene.ts): the ground's light and clock for its figures, a town's street and houses to stand clear of */
+    shared: Record<string, THREE.IUniform> | null; street(id: string): { x: number; z: number; bearing: number } | null; solid(x: number, z: number): boolean } {
+    return { scene: this.scene, camera: this.camera, relief: this.ground, shared: this.light,
+      street: (id) => this.city?.streetEye(id) ?? null, solid: (x, z) => this.city?.solidAt(x, z) ?? false, touch: (cx, cy) => {
       /* the place of the land under a point of the screen (a touch as an answer) */
       const g = this.ground, r = this.o.renderer.domElement.getBoundingClientRect();
       if (!g || !r.width) return null;

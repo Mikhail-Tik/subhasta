@@ -1,0 +1,107 @@
+/* ui/scene.ts — the sheet of a scene after a painting: what it shows, the way to see it, the painting itself, and what in it is
+   true.
+
+   On the screen: the title, the day, two lines of the scene, the people of the package in it, and four doors — «С точки
+   художника», «Обойти сцену», «Открыть картину», «Что верно, а что — нет». The layer of knowledge (the owner's decision of 8
+   December 2026) is one touch away under «Источник»: the edition and the page, the call number and the terms of the copy, the
+   marks V/S. A scene whose ground is not built yet opens with its painting. */
+import { formatDualDay } from '../core/calendar';
+import { VERDICT, type SceneRecord, type SceneRef } from '../core/scenes';
+import './styles/scene.css';
+
+export interface ScenePanelActions { artist(): void; orbit(): void; close(): void; person(id: string): void }
+
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text?: string): HTMLElementTagNameMap[K] => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+};
+const button = (cls: string, text: string, go: () => void): HTMLButtonElement => {
+  const b = el('button', cls, text); b.type = 'button';
+  b.addEventListener('click', (e) => { e.stopPropagation(); go(); });
+  return b;
+};
+/** «Источник»: a fold of the layer of knowledge under a line of the screen. */
+const source = (lines: (string | HTMLElement)[]): HTMLElement => {
+  const d = el('details', 'cg-sc-src'), s = el('summary', '', 'Источник');
+  d.append(s);
+  for (const l of lines) d.append(typeof l === 'string' ? el('p', '', l) : l);
+  return d;
+};
+const who = (r: SceneRef): string => `${r.who}, «${r.work}»`;
+
+export class ScenePanel {
+  readonly element = el('section', 'cg-scene');
+  private readonly painting = el('figure', 'cg-sc-painting');
+  private readonly truth = el('section', 'cg-sc-truth');
+
+  constructor(host: HTMLElement, private readonly rec: SceneRecord, textures: string, dual: boolean, act: ScenePanelActions, opts: { onGround: boolean; notes: string[] }) {
+    const s = this.element;
+    s.setAttribute('aria-label', `Сцена по картине: ${rec.title}`);
+    for (const t of ['pointerdown', 'wheel', 'click'] as const) s.addEventListener(t, (e) => e.stopPropagation());
+    const x = button('cg-sc-x', '×', () => act.close()); x.setAttribute('aria-label', 'Закрыть сцену');
+    const when = `${formatDualDay(rec.date, ' г.', dual)}${rec.time ? `, около ${rec.time.replace(/^0/, '')}` : ''}`;
+    s.append(x, el('p', 'cg-sc-kick', 'Сцена по картине'), el('h2', 'cg-sc-title', rec.title), el('p', 'cg-sc-when', when), el('p', 'cg-sc-lead', rec.lead));
+    const acts = el('div', 'cg-sc-acts');
+    if (opts.onGround) acts.append(button('cg-sc-act', 'С точки художника', act.artist), button('cg-sc-act', 'Обойти сцену', act.orbit));
+    acts.append(button('cg-sc-act cg-sc-main', 'Открыть картину', () => this.showPainting()), button('cg-sc-act', 'Что верно, а что — нет', () => this.showTruth()));
+    s.append(acts);
+    if (!opts.onGround) s.append(el('p', 'cg-sc-note', rec.groundWanted ? 'Объёмная сцена этого места ещё готовится: пока — сама картина и разбор.' : 'Здесь — сама картина и разбор: объёмной сцены для неё нет.'));
+    if (rec.people.length) {
+      const ul = el('ul', 'cg-sc-people');
+      for (const p of rec.people) {
+        const li = el('li');
+        li.append(button('cg-sc-person', p.name, () => act.person(p.id)), el('span', 'cg-sc-role', p.role));
+        li.title = p.text;
+        ul.append(li);
+      }
+      s.append(ul);
+    }
+    if (opts.notes.length) {
+      const d = el('details', 'cg-sc-notes'), sum = el('summary', '', 'Что на листе и что у нас');
+      d.append(sum);
+      for (const n of opts.notes) d.append(el('p', '', n));
+      if (rec.artist) d.append(el('p', 'cg-sc-placed', rec.artist.placed));
+      if (rec.anchor) d.append(el('p', 'cg-sc-placed', rec.anchor.placed));
+      s.append(d);
+    }
+    /* the painting: the picture large, its maker, title, year, collection and terms (the owner's decision of 8 December 2026);
+       the call number, the original title and the item's card under «Источник» */
+    const img = el('img');
+    img.src = textures + rec.painting.file; img.alt = `${rec.painting.title}. ${rec.painting.creator}`; img.decoding = 'async';
+    const cap = el('figcaption');
+    cap.append(el('b', '', rec.painting.title), el('span', '', `${rec.painting.creator} · ${rec.painting.date}`), el('span', 'cg-sc-coll', rec.painting.institution),
+      el('span', 'cg-sc-rights', rec.painting.rightsLabel ?? rec.painting.rights), el('small', '', rec.painting.shot));
+    const card = el('a', '', 'Карточка предмета'); card.href = rec.painting.itemUrl; card.target = '_blank'; card.rel = 'noopener';
+    const terms = el('a', '', rec.painting.rights); terms.href = rec.painting.rightsUrl; terms.target = '_blank'; terms.rel = 'noopener';
+    const t = el('p'); t.append('Права: ', terms);
+    cap.append(source([`${rec.painting.titleOriginal}`, `Шифр: ${rec.painting.callNumber}`, t, card]));
+    const px = button('cg-sc-x', '×', () => { this.painting.hidden = true; }); px.setAttribute('aria-label', 'Закрыть картину');
+    this.painting.append(px, img, cap);
+    this.painting.hidden = true;
+    for (const ev of ['pointerdown', 'wheel', 'click'] as const) this.painting.addEventListener(ev, (e) => e.stopPropagation());
+    /* what is true: each claim of the picture against the package's records — who says so on the screen, where under «Источник» */
+    const tx = button('cg-sc-x', '×', () => { this.truth.hidden = true; }); tx.setAttribute('aria-label', 'Закрыть разбор');
+    this.truth.append(tx, el('p', 'cg-sc-kick', 'Что верно, а что — нет'), el('h3', '', rec.painting.title));
+    const ol = el('ol', 'cg-sc-claims');
+    for (const c of rec.claims) {
+      const li = el('li', `cg-sc-claim cg-sc-${c.verdict}`);
+      li.append(el('span', 'cg-sc-verdict', VERDICT[c.verdict]), el('p', '', c.text));
+      if (c.refs.length) {
+        li.append(el('p', 'cg-sc-who', c.refs.map(who).join('; ')));
+        li.append(source(c.refs.map((r) => `${r.place} · ${r.mark}`)));
+      }
+      ol.append(li);
+    }
+    this.truth.append(ol);
+    this.truth.hidden = true;
+    for (const ev of ['pointerdown', 'wheel', 'click'] as const) this.truth.addEventListener(ev, (e) => e.stopPropagation());
+    host.append(s, this.painting, this.truth);
+  }
+
+  showPainting(): void { this.truth.hidden = true; this.painting.hidden = false; }
+  showTruth(): void { this.painting.hidden = true; this.truth.hidden = false; }
+  get id(): string { return this.rec.id; }
+  dispose(): void { this.element.remove(); this.painting.remove(); this.truth.remove(); }
+}

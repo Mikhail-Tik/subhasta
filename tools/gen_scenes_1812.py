@@ -5,7 +5,7 @@
 
 Reads data/research/v60/scenes_1812.json (the register: the sheets, the scenes, where the artist stood, the groups as the sheet
 draws them, the people of the package, «что верно, а что — нет») and the 1812 cartridge (its battles, fires, chronicle and the
-library of sources), and writes docs/img/relief/field/scenes-1812.json — the file the page reads when a scene is asked for, like
+library of sources), and writes docs/img/relief/field/scenes-war-1812.json — the file the page reads when a scene is asked for, like
 the streets' life (moscow-life.json). The cartridge's schema is not touched: each painting is an archive sheet of the cartridge
 (tools/gen_lessons_1812.py), and this file only refers to it by id and repeats what the screen shows.
 
@@ -18,7 +18,7 @@ import glob, json, math, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REG = os.path.join(ROOT, 'data', 'research', 'v60', 'scenes_1812.json')
 ERA = os.path.join(ROOT, 'chrono', 'src', 'data', 'eras', '1812')
-OUT = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'scenes-1812.json')
+OUT = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'scenes-war-1812.json')   # field/scenes-<eraId>.json: the page finds it by the era's id
 ARCHIVE = os.path.join(ROOT, 'docs', 'img', 'relief', 'archive')
 PLAN = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', '%s-plan1812.json')
 
@@ -60,7 +60,8 @@ def from_pkg(ref):
 def resolve(ref, where):
     if 'ed' in ref:
         e = reg['editions'][ref['ed']]
-        place = 'с. %s' % ref['page'] + (': «%s»' % ref['quote'] if ref.get('quote') else '')
+        place = (ref['where'] if ref.get('where') else 'с. %s' % ref['page']) + (': «%s»' % ref['quote'] if ref.get('quote') else '')
+        if ref.get('quote') and e.get('lang', 'ru') != 'ru': place += ' (перевод на экране — редакции)'
         return {'who': short_who(e['author_or_institution']), 'work': work_of(e['title']), 'place': '%s. %s' % (e['title'], place), 'mark': ref.get('flag', 'S'), 'url': e.get('read_url', '')}
     pv = from_pkg(ref['pkg'])
     if not pv: errors.append('%s: no record %s in the cartridge' % (where, ref['pkg'])); return None
@@ -80,6 +81,8 @@ for sc in reg['scenes']:
     if os.path.getsize(path) > 300 * 1024: errors.append('%s: %s is over 300 KB' % (at, sh['file']))
     rec = {k: sc[k] for k in ('id', 'title', 'lead', 'date', 'time', 'place') if sc.get(k) is not None}
     rec['painting'] = {k: sh[k] for k in ('id', 'title', 'titleOriginal', 'creator', 'date', 'shot', 'institution', 'callNumber', 'itemUrl', 'rights', 'rightsUrl', 'file')}
+    reg_sheet = next((x for x in reg['sheets'] if x['id'] == sc['sheet']), {})
+    if reg_sheet.get('rightsShort'): rec['painting']['rightsLabel'] = reg_sheet['rightsShort']   # the caption's words for the terms
     g = sc.get('ground')
     rec['ground'] = g if g in grounds else None
     if g and g not in grounds: rec['groundWanted'] = g

@@ -11,6 +11,7 @@
 import type { EraIndex } from '../core/era';
 import { formatDualDay, isoToJdn, jdnToIso } from '../core/calendar';
 import type { Evidence, PersonFigure, Provenance } from '../types/chronoglobe';
+import { scenesOf, scenesRead, type SceneFile } from '../core/scenes';
 import './personcard.css';
 
 const EV: Record<Evidence, string> = { documented: 'подтверждено', mentioned: 'упоминается', reconstruction: 'реконструкция' };
@@ -41,8 +42,13 @@ export class PersonCard {
   private id = '';
   private dayKey = -1;
   private waiting = '';
+  private lastDay = 0;
 
-  constructor(root: HTMLElement, private readonly ix: EraIndex, private readonly page: (id: string) => void) {
+  /** the scenes after paintings (core/scenes.ts): a person's «главные сцены» on his card */
+  private scenes: SceneFile | null = null;
+
+  constructor(root: HTMLElement, private readonly ix: EraIndex, private readonly page: (id: string) => void, private readonly scene: (id: string) => void = () => undefined) {
+    void scenesRead(ix.pkg.eraId).then((f) => { this.scenes = f; if (f?.scenes.length && !this.el.hidden) { this.dayKey = -1; this.fill(this.lastDay); } });
     this.el.hidden = true;
     this.el.setAttribute('role', 'dialog');
     this.el.addEventListener('pointerdown', (e) => e.stopPropagation());
@@ -66,6 +72,7 @@ export class PersonCard {
   /** The card follows the film: a new day, a new «where he is today». */
   fill(day: number): void {
     if (this.el.hidden) return;
+    this.lastDay = day;
     const key = Math.floor(day + 0.5);
     if (key === this.dayKey) return;
     this.dayKey = key;
@@ -124,6 +131,19 @@ export class PersonCard {
       body.append(look);
     } else body.append(line('Облик.', 'Описания с изданием и страницей в пакете нет: знак не раскрашен.', undefined, 'reconstruction'));
     if (p.portrait) body.append(line('Портрет (запись музея).', `${p.portrait.maker}. ${p.portrait.title}${p.portrait.date ? `, ${p.portrait.date}` : ''}. ${p.portrait.collection}${p.portrait.inventory ? `, ${p.portrait.inventory}` : ''}.`, p.portrait.provenance));
+    /* his main scenes: where a painting of the time shows him, or the men he leads, or the town he was in that day */
+    const mine = scenesOf(this.scenes, p.id);
+    if (mine.length) {
+      const sc = el('section', 'cg-pc-scenes');
+      sc.append(el('p', 'cg-pc-kick', 'Главные сцены'));
+      for (const { scene, role } of mine) {
+        const b = el('button', 'cg-pc-scene'); b.type = 'button';
+        b.append(el('b', '', scene.title), el('span', '', `${formatDualDay(scene.date, ' г.', dual)} · ${role}`));
+        b.addEventListener('click', () => this.scene(scene.id));
+        sc.append(b);
+      }
+      body.append(sc);
+    }
     const more = el('button', 'cg-pc-more', 'Вся страница: путь, должности, документы'); more.type = 'button';
     more.addEventListener('click', () => { this.hide(); this.page(p.id); });
     this.el.replaceChildren(head, body, more);

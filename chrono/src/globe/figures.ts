@@ -13,8 +13,9 @@ import { isoToJdn } from '../core/calendar';
 import { llToVec } from '../core/math';
 import type { Box } from './labels';
 import { cameo, PersonCard } from './personcard';
+import { scenesRead, type SceneFile } from '../core/scenes';
 
-export interface FigurePick { kind: 'person' | 'unit' | 'event'; id: string }
+export interface FigurePick { kind: 'person' | 'unit' | 'event' | 'scene'; id: string }
 interface Mark { key: string; pick: FigurePick; el: HTMLButtonElement; rank: number; w: number; h: number; shown: boolean; x: number; y: number; scale: number }
 
 /* the leaders who are always marked, and those marked only from near */
@@ -27,12 +28,15 @@ export class Figures {
   private readonly lines: Track[];
   /** a person's card: who he is, where he is on the film's day, what the sources say of his look */
   private readonly card: PersonCard;
+  private scenes: SceneFile | null = null;
   private day = 0;
   private size = { w: 0, h: 0 };
 
   constructor(private readonly root: HTMLElement, private readonly ix: EraIndex, private readonly pick: (p: FigurePick) => void) {
     this.lines = ix.tracks.filter((k) => k.operational);
-    this.card = new PersonCard(root, ix, (id) => this.pick({ kind: 'person', id }));
+    this.card = new PersonCard(root, ix, (id) => this.pick({ kind: 'person', id }), (id) => { this.card.hide(); this.pick({ kind: 'scene', id }); });
+    /* scenes after paintings (core/scenes.ts): a mark at the scene's place on its day */
+    void scenesRead(ix.pkg.eraId).then((f) => { this.scenes = f; });
     addEventListener('keydown', this.onKey);
   }
 
@@ -107,6 +111,13 @@ export class Figures {
         const m = this.mark(`e:${e.id}`, { kind: 'event', id: e.id }, `cg-fig-event${day <= to ? ' cg-fig-live' : ''}`, e.place.name, day <= to ? 1 : 4);
         m.el.classList.toggle('cg-fig-live', day <= to);
         want.push({ m, lat: e.place.coord.lat, lng: e.place.coord.lng });
+      }
+      /* a scene after a painting on its day (and the day after), where it stands: a touch flies there and sets it up */
+      for (const sc of this.scenes?.scenes ?? []) {
+        const d = isoToJdn(sc.date);
+        if (day < d || day > d + 1) continue;
+        const m = this.mark(`s:${sc.id}`, { kind: 'scene', id: sc.id }, 'cg-fig-scene', sc.title, 1);
+        want.push({ m, lat: sc.place.lat, lng: sc.place.lng });
       }
     }
     want.sort((a, b) => a.m.rank - b.m.rank);
