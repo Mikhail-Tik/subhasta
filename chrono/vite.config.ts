@@ -7,32 +7,36 @@ import { defineConfig } from 'vitest/config';
    files under era/<cartridge>/, read by the page when it needs them. Nothing is fetched from elsewhere.
    tools/pack.mjs then lays the page and its files out for the website and for the artifact. */
 
-/** `virtual:chrono-eras`: the cartridges the page can open and the files of each; the files themselves are written beside the
- *  page, named by their content (a file that changes changes its name: a server may keep them for ever). The cartridges and the
- *  cut are read through Vite's own module runner, as the tests read them: one definition of each. */
+/** `virtual:chrono-eras`: the cartridges the page can open and the files of each, and the world's own layers (the rivers); the
+ *  files themselves are written beside the page, named by their content (a file that changes changes its name: a server may keep
+ *  them for ever). The cartridges and the cut are read through Vite's own module runner, as the tests read them: one definition. */
 function eras(): Plugin {
   type Cut = { files: Map<string, string>; manifest: string };
   let cut: Promise<Cut> | null = null;
   const src = (path: string): string => decodeURIComponent(new URL(path, import.meta.url).pathname);
   const make = async (): Promise<Cut> => {
     const quiet = { configFile: false as const, logLevel: 'silent' as const };
-    const [{ module: shelves }, { module: list }] = await Promise.all([
+    const [{ module: shelves }, { module: list }, { module: pack }, { module: rivers }] = await Promise.all([
       runnerImport<typeof import('./src/core/shelves')>(src('./src/core/shelves.ts'), quiet),
       runnerImport<typeof import('./src/data/eras/index')>(src('./src/data/eras/index.ts'), quiet),
+      runnerImport<typeof import('./src/globe/riverpack')>(src('./src/globe/riverpack.ts'), quiet),
+      runnerImport<{ default: { source: string; unit: number; rivers: { r: number; c: number[] }[] } }>(src('./src/data/geo/rivers.json'), quiet),
     ]);
     const files = new Map<string, string>(), eras: Record<string, { core: string; shelves: Record<string, string> }> = {};
+    const named = (stem: string, text: string): string => {
+      const path = `${stem}.${createHash('sha256').update(new TextEncoder().encode(text)).digest('hex').slice(0, 10)}.json`;
+      files.set(path, text);
+      return path;
+    };
+    /* the world's own layers: the rivers (tools/build-geo.mjs), packed by globe/riverpack.ts */
+    const world = { rivers: named('world/rivers', JSON.stringify(pack.packRivers(rivers.default))) };
     for (const [id, whole] of Object.entries(list.CARTRIDGES)) {
       const { core, shelves: parts } = shelves.cutCartridge(whole as Record<string, unknown>);
       core.grounds = list.GROUNDS[id];
-      const put = (name: string, data: unknown): string => {
-        const text = JSON.stringify(data);
-        const path = `era/${id}/${name}.${createHash('sha256').update(new TextEncoder().encode(text)).digest('hex').slice(0, 10)}.json`;
-        files.set(path, text);
-        return path;
-      };
+      const put = (name: string, data: unknown): string => named(`era/${id}/${name}`, JSON.stringify(data));
       eras[id] = { core: put('core', core), shelves: Object.fromEntries(Object.entries(parts).map(([n, s]) => [n, put(n, s)])) };
     }
-    return { files, manifest: JSON.stringify({ default: list.DEFAULT_CARTRIDGE, eras }) };
+    return { files, manifest: JSON.stringify({ default: list.DEFAULT_CARTRIDGE, eras, world }) };
   };
   const ready = (): Promise<Cut> => (cut ??= make());
   return {
@@ -43,7 +47,7 @@ function eras(): Plugin {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const path = String((req as { url?: string }).url ?? '').split('?')[0]!.replace(/^\/+/, '');
-        if (!path.startsWith('era/')) { next(); return; }
+        if (!path.startsWith('era/') && !path.startsWith('world/')) { next(); return; }
         ready().then(({ files }) => {
           const text = files.get(path);
           if (text === undefined) { next(); return; }
@@ -63,9 +67,16 @@ export default defineConfig({
     outDir: 'dist',
     emptyOutDir: true,
     assetsInlineLimit: (file: string) => !file.endsWith('.woff2'),
-    cssCodeSplit: false,
+    cssCodeSplit: true,
     modulePreload: false,
     chunkSizeWarningLimit: 4000,
+    rolldownOptions: {
+      output: {
+        /* everything the first screen runs in one script; a part read later (the ground, «Связи», the questions…) imports from it
+           and brings its own styles (cssCodeSplit) */
+        codeSplitting: { groups: [{ name: 'index', tags: ['$initial'] }] },
+      },
+    },
   },
   test: {
     include: ['tests/**/*.test.ts'],

@@ -21,33 +21,30 @@ import { openEra } from './core/load';
 import { type EraCore, SHELF_NAMES, type Shelf, type ShelfName } from './core/shelves';
 import { FINDS } from './data/eras/page';
 import ERAS from 'virtual:chrono-eras';
-import { readFinds } from './core/finds';
 import type { See } from './core/fieldpauses';
-import { sight, where } from './field3d/sight';
-import { type FindsLayer, mountFinds } from './ui/finds';
-import rivers from './data/geo/rivers.json';
+import type { FindsLayer } from './ui/finds';
 import type { EntityRef } from './core/links';
 import type { LatLng } from './core/math';
-import { startBench } from './field3d/bench';
-import { readGrounds } from './field3d/ground';
-import { FieldView } from './field3d/view';
+import { readGrounds } from './field3d/manifest';
+import type { FieldView } from './field3d/view';
 import type { Spot } from './globe/spots';
 import { planTactics } from './globe/field';
 import { Arcs, pointUnder } from './globe/arcs';
 import { Stage } from './globe/stage';
 import { PALETTE } from './globe/tokens';
+import { type RiverData, riversOf } from './globe/riverpack';
 import { Altimeter } from './ui/altimeter';
 import { Contents } from './ui/contents';
 import { Dock, type PathStep } from './ui/dock';
 import { FilmEntry } from './ui/entry';
 import { FieldBar } from './ui/fieldbar';
 import { roman } from './ui/format';
-import { type LinksPanel, mountLinks } from './ui/links';
-import { type PausePanel, mountPauses } from './ui/pause';
+import type { LinksPanel } from './ui/links';
+import type { PausePanel } from './ui/pause';
 import { Room, routeOfHash, type Route } from './ui/room';
 import { ScrollTrack } from './ui/scroll';
 import { Shell } from './ui/shell';
-import { type TacticsPanel, mountTactics } from './ui/tactics';
+import type { TacticsPanel } from './ui/tactics';
 import { Timeline } from './ui/timeline';
 import './ui/styles/dock.css';
 
@@ -62,7 +59,7 @@ const FIELD_SHELVES: ShelfName[] = ['battles', 'people'];
 const GROUND_SHELVES: ShelfName[] = ['battles', 'people', 'army', 'lessons'];
 const PAUSE_SHELVES: ShelfName[] = ['people', 'synchrony'];
 
-function start(ix: EraIndex, core: EraCore, era: string): void {
+function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): void {
   const host = document.getElementById('chrono');
   if (!host) return;
   const grounds = readGrounds(core.grounds);
@@ -165,22 +162,24 @@ function start(ix: EraIndex, core: EraCore, era: string): void {
     dock.open('sync');
   };
   /** The ground at 1:1; `film`: the battle's film from its first phase once the ground is up. */
-  let groundAsk = 0;
+  let groundAsk = 0, fieldEngine: typeof import('./field3d/view') | null = null;
   const openGround = (film = false): void => {
     const b = stage.battle, m = b ? grounds.find((g) => g.battleId === b.id) : undefined;
     if (!b || !m || ground) return;
-    /* what the ground reads comes in first; the plan stays on the screen, with one line, until it is in */
-    if (!ix.has(...GROUND_SHELVES)) {
+    /* what the ground reads — its shelves and its own engine, a part of the page beside it — comes in first; the plan stays on the
+       screen, with one line, until it is in */
+    if (!fieldEngine || !ix.has(...GROUND_SHELVES)) {
       const want = ++groundAsk;
       shell.wait('Поднимается земля 1:1…');
-      ix.need(...GROUND_SHELVES).then(() => { if (want === groundAsk && stage.battle === b) { shell.wait(null); openGround(film); } },
-        () => { if (want === groundAsk) shell.wait('Земля не загрузилась: проверьте соединение'); });
+      Promise.all([ix.need(...GROUND_SHELVES), import('./field3d/view').then((m) => { fieldEngine = m; })])
+        .then(() => { if (want === groundAsk && stage.battle === b) { shell.wait(null); openGround(film); } },
+          (e: unknown) => { console.error(e); if (want === groundAsk) shell.wait('Земля не загрузилась: проверьте соединение'); });
       return;
     }
     dock.close();
     /* ▶ on the strip plays the ground's own clock (it runs in real time from the start) */
     fieldBar.setLive({ toggle: () => ground?.toggleLive() });
-    ground = new FieldView({
+    ground = new fieldEngine.FieldView({
       renderer: stage.renderer, host: shell.element, ix, battle: b, ground: m, textures: window.__CHRONO_TEX ?? 'tex/', minutes: fieldBar.value,
       onMinute: (mm) => fieldBar.setMinutes(mm), audio: window.__CHRONO_AUDIO ?? 'audio/',
       lesson: (on) => setLesson(on),
@@ -232,17 +231,17 @@ function start(ix: EraIndex, core: EraCore, era: string): void {
   });
   /* «Тактика сверху»: one layer for the plan and the ground, opened and closed by its own button (T, ×, Esc); a window with a
      strip of tabs takes `tactics.sheet()` instead */
-  let tactics: TacticsPanel | null = null;
-  const mountTacticsNow = (): void => {
-    if (tactics) return;
-    tactics = mountTactics(shell.element, ix, {
+  let tactics: TacticsPanel | null = null, tacticsAsk: Promise<TacticsPanel> | null = null;
+  const readyTactics = (): Promise<TacticsPanel> => (tacticsAsk ??= import('./ui/tactics').then(({ mountTactics }) => {
+    const t = mountTactics(shell.element, ix, {
       /* the dock frames the panel and moves the scene aside (measure) */
       layer: (on) => { planTactics.on = on; ground?.setTactics(on); touched(); },
       focus: (phase) => { planTactics.focus = phase; touched(); },
       seek: (m) => { fieldBar.setMinutes(m); touched(); },
     });
-    dock.add({ ...tactics.sheet(), order: 45, more: () => true });
-  };
+    dock.add({ ...t.sheet(), order: 45, more: () => true });
+    return (tactics = t);
+  }, (e: unknown) => { tacticsAsk = null; throw e; }));
   /* the next or the previous phase the sources name: the keys and a presenter's remote on a battlefield */
   const stepPhase = (dir: 1 | -1): void => { fieldBar.step(dir); touched(); };
   /** Onto a battle's plan — and, when asked, onto its ground at 1:1, through someone's eyes, or into its film: what the plan reads
@@ -250,17 +249,16 @@ function start(ix: EraIndex, core: EraCore, era: string): void {
   let fieldAsk = 0, fieldWaiting = false;
   const enterField = (id: string, time?: string, onto?: { ground?: boolean; film?: boolean; eyes?: string }): void => {
     const go = (): void => {
-      mountTacticsNow();
       fieldNow(id, time);
       if (onto?.eyes !== undefined) eyes = onto.eyes;
       if ((onto?.ground || onto?.film) && stage.battle?.id === id) openGround(!!onto.film);
     };
     const want = ++fieldAsk;
-    if (ix.has(...FIELD_SHELVES)) { go(); return; }
+    if (tactics && ix.has(...FIELD_SHELVES)) { go(); return; }
     shell.wait('Загружается план сражения…');
     fieldWaiting = true;
-    ix.need(...FIELD_SHELVES).then(() => { if (want === fieldAsk) { fieldWaiting = false; shell.wait(null); go(); } },
-      () => { if (want === fieldAsk) { fieldWaiting = false; shell.wait('План не загрузился: проверьте соединение'); } });
+    Promise.all([ix.need(...FIELD_SHELVES), readyTactics()]).then(() => { if (want === fieldAsk) { fieldWaiting = false; shell.wait(null); go(); } },
+      (e: unknown) => { console.error(e); if (want === fieldAsk) { fieldWaiting = false; shell.wait('План не загрузился: проверьте соединение'); } });
   };
   const fieldNow = (id: string, time?: string): void => {
     const b = ix.battles.get(id);
@@ -314,7 +312,7 @@ function start(ix: EraIndex, core: EraCore, era: string): void {
   let links: LinksPanel | null = null, linksAsk: Promise<LinksPanel> | null = null;
   const linksWait = document.createElement('p');
   linksWait.className = 'cg-sheet-wait'; linksWait.textContent = 'Загружается…';
-  const readyLinks = (): Promise<LinksPanel> => (linksAsk ??= ix.need(...SHELF_NAMES).then(() => {
+  const readyLinks = (): Promise<LinksPanel> => (linksAsk ??= Promise.all([ix.need(...SHELF_NAMES), import('./ui/links')]).then(([, { mountLinks }]) => {
     const l = mountLinks(shell.element, ix, {
       go: (to, link, e) => {
         const day = link.basis.from !== undefined && Number.isFinite(link.basis.from) ? link.basis.from : e.from;
@@ -352,8 +350,10 @@ function start(ix: EraIndex, core: EraCore, era: string): void {
   /* ───── «Находки» (ui/finds.ts): the list is read from a file beside the page; without it the film plays as it did ───── */
   let finds: FindsLayer | null = null;
   const findsMoment = (): void => finds?.moment({ chapterId: clock.frame.key.chapter.id, battleId: stage.battle?.id ?? null, minute: stage.battle ? fieldBar.value : 0 });
-  if (FINDS[era]) {
-    fetch((window.__CHRONO_TEX ?? 'tex/') + FINDS[era]).then((r) => (r.ok ? r.json() : null)).then((raw: unknown) => {
+  /* read once the first frame is up: the rings are not part of it */
+  const loadFinds = (): void => {
+    if (!FINDS[era]) return;
+    Promise.all([fetch((window.__CHRONO_TEX ?? 'tex/') + FINDS[era]).then((r) => (r.ok ? r.json() : null)), import('./core/finds'), import('./ui/finds')]).then(([raw, { readFinds }, { mountFinds }]) => {
       const list = readFinds(raw);
       if (!list.length) return;
       finds = mountFinds(shell.element, ix, list, {
@@ -362,7 +362,7 @@ function start(ix: EraIndex, core: EraCore, era: string): void {
       });
       findsMoment(); if (ground) finds.ground(ground.world);
     }).catch(() => { /* no finds: nothing else depends on them */ });
-  }
+  };
   /* a touch on the globe as an answer: the point under the pointer on the unit sphere */
   let takeTouch: ((at: LatLng) => void) | null = null;
   /* …or on a battle's plan, or on the ground at 1:1 (the land under the pointer): the picture's own layers take the touch, a
@@ -373,9 +373,11 @@ function start(ix: EraIndex, core: EraCore, era: string): void {
     if (at) takeTouch(at);
   }, true);
   /* a question about what is on the screen (key «?»; `window.__chrono.ask()`): the film's on the globe, the field's on a battle */
+  let lineOfSight: typeof import('./field3d/sight') | null = null;
   const lookOver = (): See | null => {
     const g = ground?.world.relief;
-    if (!g) return null;
+    if (!g || !lineOfSight) return null;
+    const { sight, where } = lineOfSight;
     return (eye, target) => {
       const a = g.toLocal(eye.lat, eye.lng), b = g.toLocal(target.lat, target.lng);
       if (!g.contains(a.x, a.z) || !g.contains(b.x, b.z)) return null;
@@ -384,7 +386,7 @@ function start(ix: EraIndex, core: EraCore, era: string): void {
     };
   };
   const ask = (): void => {
-    Promise.all([readyPauses(), ix.need('lessons')]).then(([p]) => {
+    Promise.all([readyPauses(), ix.need('lessons'), ground ? import('./field3d/sight').then((m) => { lineOfSight = m; }) : null]).then(([p]) => {
       const b = stage.battle, eyeOf = new Map((ix.pkg.lessons ?? []).filter((l) => l.battleId === b?.id).flatMap((l) => (l.perspectives ?? []).filter((q) => q.who).map((q) => [q.who!, q.eye] as const)));
       p.next({ t: clock.t, battleId: b?.id ?? null, see: lookOver(), eyeAbove: (h) => eyeOf.get(h.who) ?? 1.7 });
       touched();
@@ -393,7 +395,7 @@ function start(ix: EraIndex, core: EraCore, era: string): void {
   /* the questions between the scenes: put together when the film first plays (or a question is asked), from the roads and the
      documents; until then the film plays as it did */
   let pauses: PausePanel | null = null, pausesAsk: Promise<PausePanel> | null = null;
-  const readyPauses = (): Promise<PausePanel> => (pausesAsk ??= ix.need(...PAUSE_SHELVES).then(() => (pauses = mountPauses(shell.element, ix, {
+  const readyPauses = (): Promise<PausePanel> => (pausesAsk ??= Promise.all([ix.need(...PAUSE_SHELVES), import('./ui/pause')]).then(([, { mountPauses }]) => (pauses = mountPauses(shell.element, ix, {
     pause: () => { clock.pause(); dirty = true; },
     play: () => { clock.play(); dirty = true; },
     pickOnGlobe: (take) => { takeTouch = take; shell.element.classList.toggle('cg-pause-pick', !!take); },
@@ -627,7 +629,7 @@ function start(ix: EraIndex, core: EraCore, era: string): void {
   addEventListener('resize', () => { stage.resize(); remeasure(); dirty = true; });
   shell.canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); shell.fail('Графика была сброшена системой. Обновите страницу.'); });
 
-  let chapter = -1, last = performance.now();
+  let chapter = -1, last = performance.now(), firstFrame = 0;
   const tick = (now: number): void => {
     requestAnimationFrame(tick);
     const dt = Math.min(0.1, (now - last) / 1000);
@@ -645,6 +647,7 @@ function start(ix: EraIndex, core: EraCore, era: string): void {
     if (!pausesAsk && clock.playing) readyPauses().catch(() => {});
     timeline.update(frame, clock.playing);
     stage.draw(frame, dt, shell.keep());
+    if (!firstFrame) firstFrame = Date.now();   /* the first screen is drawn: tools/measure.mjs weighs what was asked for before it */
     showFollow();
     placeCard();
     altimeter.height(stage.distanceKm);
@@ -657,6 +660,7 @@ function start(ix: EraIndex, core: EraCore, era: string): void {
 
   setPath();
   stage.load((done) => shell.progress(done)).then(() => {
+    loadFinds();
     shell.update(clock.frame);
     room?.update(clock.frame);
     timeline.update(clock.frame, false);
@@ -686,7 +690,7 @@ function start(ix: EraIndex, core: EraCore, era: string): void {
 
   /* for the measuring tools and for a curious console */
   window.__chrono = { ix, clock, stage, room, dock, openSpot, closeSpot, seek: (t: number): void => { clock.scrubTo(t); for (let i = 0; i < 200; i++) clock.update(0.05); dirty = true; }, field: enterField, leaveField,
-    get links() { return links; }, get pauses() { return pauses; }, get tactics() { return tactics; }, readyLinks, readyPauses, need: ix.need,
+    get links() { return links; }, get pauses() { return pauses; }, get tactics() { return tactics; }, get firstFrame() { return firstFrame; }, readyLinks, readyPauses, need: ix.need,
     arcs, finds: () => finds, ask, sameTime: openSameTime, ground: () => ground, openGround, closeGround, minutes: (m: number) => fieldBar.setMinutes(m) };
 }
 
@@ -697,10 +701,11 @@ if (host) {
   const era = window.__CHRONO_ERA && ERAS.eras[window.__CHRONO_ERA] ? window.__CHRONO_ERA : ERAS.default;
   const files = ERAS.eras[era]!;
   const json = <T>(path: string): Promise<T> => fetch(path).then((r) => { if (!r.ok) throw new Error(path); return r.json() as Promise<T>; });
-  json<EraCore>(files.core).then((core) => {
+  /* …and the world's own layers the first frame draws (the rivers), in the same breath */
+  Promise.all([json<EraCore>(files.core), json<unknown>(ERAS.world.rivers)]).then(([core, rivers]) => {
     const ix = openEra(core, (name) => { const f = files.shelves[name]; return f ? json<Shelf>(f) : Promise.resolve({}); });
-    if (location.hash === '#bench') return ix.need(...SHELF_NAMES).then(() => startBench(host, ix.pkg));
-    start(ix, core, era);
+    if (location.hash === '#bench') return Promise.all([ix.need(...SHELF_NAMES), import('./field3d/bench')]).then(([, { startBench }]) => startBench(host, ix.pkg));
+    start(ix, core, era, riversOf(rivers));
     return undefined;
   }).catch((e: unknown) => { console.error(e); host.textContent = 'Данные эпохи не загрузились. Проверьте соединение и обновите страницу.'; });
 }
