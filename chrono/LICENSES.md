@@ -8,12 +8,12 @@
 | Что | Версия | Лицензия | Где условие выполнено |
 | --- | --- | --- | --- |
 | three.js | 0.187.0 | MIT | текст лицензии — в начале собранной страницы и в `licenses/three-MIT.txt` |
-| Cormorant Garamond (через `@fontsource/cormorant-garamond`) | 5.3.0 | SIL OFL 1.1 | авторство и лицензия — в самих файлах шрифта; `licenses/cormorant-garamond-OFL.txt` |
-| Manrope (через `@fontsource-variable/manrope`) | 5.3.0 | SIL OFL 1.1 | то же; `licenses/manrope-OFL.txt` |
-| JetBrains Mono (через `@fontsource-variable/jetbrains-mono`) | 5.3.0 | SIL OFL 1.1 | то же; `licenses/jetbrains-mono-OFL.txt` |
+| Cormorant Garamond (через `@fontsource/cormorant-garamond`) | 5.3.0 | SIL OFL 1.1 | авторство и лицензия — в самих файлах шрифта; файлы WOFF2 и текст `cormorant-garamond-OFL.txt` лежат рядом со страницей (`assets/`); копия — `licenses/` |
+| Manrope (через `@fontsource-variable/manrope`) | 5.3.0 | SIL OFL 1.1 | то же; `assets/manrope-OFL.txt` |
+| JetBrains Mono (через `@fontsource-variable/jetbrains-mono`) | 5.3.0 | SIL OFL 1.1 | то же; `assets/jetbrains-mono-OFL.txt` |
 
-В страницу попадают только кириллические и латинские начертания, которые она использует; шрифты встроены, наружу страница
-не обращается.
+Рядом со страницей лежат только кириллические и латинские начертания, которые она использует; браузер читает файл начертания,
+когда экрану нужен его знак (`unicode-range`). Наружу страница не обращается.
 
 ## Данные и изображения
 

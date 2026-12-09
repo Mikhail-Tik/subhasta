@@ -183,6 +183,8 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
 .cg-c-btn:hover{color:var(--gold);border-color:rgba(212,175,55,.6)}
 .cg-c-go{color:var(--gold);border-color:rgba(212,175,55,.6);background:rgba(212,175,55,.08)}
 .cg-c-wip{font:500 max(.7rem,10.5px)/1.2 var(--sans);color:rgba(242,236,225,.5);font-style:italic}
+/* a part of a sheet whose records are being read (core/shelves.ts), and a sheet whose own code is on its way */
+.cg-c-wait,.cg-sheet-wait{margin:.6rem 0;font:500 max(.64rem,9.5px)/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 .cg-c-keys{margin-top:.7rem}
 .cg-c-keys h4{margin:0 0 .4rem;font:500 max(1rem,14px)/1.2 var(--serif);color:var(--parchment)}
 .cg-c-keys dl{margin:0;display:grid;grid-template-columns:minmax(6.5rem,max-content) minmax(0,1fr);gap:.35rem .9rem}

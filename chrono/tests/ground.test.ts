@@ -6,9 +6,11 @@ import { join } from 'node:path';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { GROUNDS } from '../src/data/eras';
-import { Ground, groundBytes, readGrounds } from '../src/field3d/ground';
+import { Ground, readGrounds } from '../src/field3d/ground';
+import { groundOf } from './relief';
 
 const dir = join(__dirname, '..', '..', 'docs', 'img', 'relief');
+const borodino = await groundOf(readGrounds(GROUNDS['war-1812'])[0]!);
 
 describe('measured ground', () => {
   const [m] = readGrounds(GROUNDS['war-1812']);
@@ -16,8 +18,7 @@ describe('measured ground', () => {
     expect(m?.battleId).toBe('borodino');
     expect(m!.source.notice).toMatch(/^produced using Copernicus WorldDEM-30 ©/);
   });
-  const raw = JSON.parse(new TextDecoder().decode(readFileSync(join(dir, m!.files.ground)))) as unknown;
-  const { heights, marks } = groundBytes(raw);
+  const { heights, marks } = borodino;
   it('ships the files the manifest describes, byte for byte', () => {
     for (const [k, f] of [['ground', m!.files.ground], ['streams', m!.files.streams]] as const) {
       expect(createHash('sha256').update(readFileSync(join(dir, f))).digest('hex')).toBe(m!.sha256[k]);

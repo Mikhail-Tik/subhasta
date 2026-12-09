@@ -51,7 +51,7 @@ export class Altimeter {
     this.select.setAttribute('aria-label', 'Следовать за');
     const none = new Option('камера свободна', '');
     this.select.append(none);
-    const people = [...ix.people.values()].filter((p) => p.stops && p.stops.length > 1);
+    const people = [...ix.roster.values()].filter((p) => p.stops && p.stops.length > 1);
     if (people.length) {
       const g = document.createElement('optgroup'); g.label = 'Люди';
       for (const p of people) g.append(new Option(p.short, `person:${p.id}`));

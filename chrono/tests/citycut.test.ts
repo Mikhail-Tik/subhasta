@@ -1,24 +1,23 @@
 /* A town's film (field3d/citycut.ts): Moscow's scenes cover the phases of the town's record in their order, with the rain of
    the record as a scene of its own; the camera is a function of the minute, keeps off the ground and the roofs, and never jumps;
    a street shot stands on open ground; the panorama is the high bank the ground's manifest names. */
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadEra } from '../src/core/load';
 import { GROUNDS } from '../src/data/eras';
 import { era1812 } from '../src/data/eras/1812';
 import { builtFrom, CityCut, fireGlow } from '../src/field3d/citycut';
-import { Ground, groundBytes, readGrounds } from '../src/field3d/ground';
+import { Ground, readGrounds } from '../src/field3d/ground';
+import { groundOf, planOf, relief } from './relief';
 import { readPlan } from '../src/field3d/plan1812';
 import { buildWorks } from '../src/field3d/works';
 
 const ix = loadEra(era1812);
 const b = ix.battles.get('moscow')!;
 const m = readGrounds(GROUNDS['war-1812']).find((x) => x.battleId === 'moscow')!;
-const file = (f: string): unknown => JSON.parse(new TextDecoder().decode(readFileSync(join(__dirname, '..', '..', 'docs', 'img', 'relief', f)))) as unknown;
-const { heights, marks } = groundBytes(file(m.files.ground));
+const file = relief;
+const { heights, marks } = await groundOf(m);
 const g = new Ground(m, heights, marks);
-const plan = readPlan(file(m.files.ground.replace(/-ground\.json$/, '-plan1812.json')), g)!;
+const plan = readPlan(file(planOf(m.files.ground)), g)!;
 const geo = buildWorks(g, [], plan.villages.map((v) => ({ x: v.x, z: v.z, houses: v.houses ?? 14, church: v.church, stone: v.stone, town: v.town })), plan.masonry);
 const built = builtFrom(geo.getAttribute('position').array, geo.getIndex()?.array ?? null, g);
 const cut = new CityCut({ ground: g, battle: b, ix, masonry: plan.masonry, blazes: plan.blazes, built });

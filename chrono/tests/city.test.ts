@@ -1,24 +1,23 @@
 /* The town one walks in (field3d/city.ts): built from the plan's file the same way every time, within the frame's budget; one does
    not walk through its houses and walls; a touch finds a house, a building of the plan, a street; every card carries its label. */
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { GROUNDS } from '../src/data/eras';
 import { City } from '../src/field3d/city';
-import { Ground, groundBytes, readGrounds } from '../src/field3d/ground';
+import { Ground, readGrounds } from '../src/field3d/ground';
 import { readPlan } from '../src/field3d/plan1812';
+import { groundOf, planOf, relief } from './relief';
 
-const dir = join(__dirname, '..', '..', 'docs', 'img', 'relief');
-const read = (f: string): unknown => JSON.parse(new TextDecoder().decode(readFileSync(join(dir, f)))) as unknown;
+const read = (f: string): unknown => relief(f);
+const lands = new Map(await Promise.all(['moscow', 'smolensk'].map(async (id) => [id, await groundOf(readGrounds(GROUNDS['war-1812']).find((x) => x.battleId === id)!)] as const)));
 
 for (const id of ['moscow', 'smolensk']) {
   describe(`the town of ${id}`, () => {
     const m = readGrounds(GROUNDS['war-1812']).find((x) => x.battleId === id)!;
-    const { heights, marks } = groundBytes(read(m.files.ground));
+    const { heights, marks } = lands.get(id)!;
     const g = new Ground(m, heights, marks);
-    const plan = readPlan(read(m.files.ground.replace(/-ground\.json$/, '-plan1812.json')), g)!;
+    const plan = readPlan(read(planOf(m.files.ground)), g)!;
     const shared = { uTime: { value: 0 } } as Record<string, THREE.IUniform>;
     const t0 = Date.now();
     const city = new City(g, plan.city!, plan.masonry, new THREE.MeshBasicMaterial(), shared);

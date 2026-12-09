@@ -18,11 +18,21 @@ reading of the file and the cut are new:
 
 The ground's own script names the box, the frame's origin, the river's way in and out, the texts of the marks and the method, and
 calls build(). Only numpy; the same file and the same box give the same bytes.
+
+The heights and the marks go out in one grid file a ground (tools/gridfile.py: a PNG the page reads itself, the heights as their
+planar differences — lossless, about a quarter of the older JSON). `python3 -I tools/terrain_dem.py --repack [id …]` writes the
+grid file again from a ground's older JSON (base64 in JSON), checks it against the manifest's hashes and puts it in the manifest.
 """
 import base64, hashlib, heapq, importlib.util, json, math, pathlib, struct, zlib
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+_gf = importlib.util.spec_from_file_location('gridfile', pathlib.Path(__file__).with_name('gridfile.py'))
+GF = importlib.util.module_from_spec(_gf)
+_gf.loader.exec_module(GF)
+GROUND_ENCODING = ('uint16, centimetres above base, rows from north to south; in a grid file (tools/gridfile.py): '
+                   'planar differences, zig-zag, two byte planes, deflate')
+GROUND_WHAT = 'heights: centimetres above base (uint16), rows north to south; marks: one byte a point (see the manifest)'
 OUT_BIN = ROOT / 'docs' / 'img' / 'relief' / 'field'
 MANIFEST = ROOT / 'chrono' / 'src' / 'data' / 'eras' / '1812' / 'grounds.generated.json'
 R_EARTH = 6371008.8
@@ -376,11 +386,9 @@ def build(cfg, path, debug=None, out_bin=None, manifest=None):  # path: one file
     marks = (m.astype(np.uint8) * 1) | (band.astype(np.uint8) * 2) | (wet.astype(np.uint8) * 4) | (line.astype(np.uint8) * 8) | (size << 4)
     out_bin.mkdir(parents=True, exist_ok=True)
     gid = cfg['id']
-    ground_json = json.dumps({'format': 'heights: base64 of uint16 little-endian (centimetres above base), rows north to south; '
-                                        'marks: base64 of one byte per point (see the manifest)',
-                              'heights': base64.b64encode(ground.tobytes()).decode(),
-                              'marks': base64.b64encode(marks.astype(np.uint8).tobytes()).decode()}, separators=(',', ':'))
-    (out_bin / ('%s-ground.json' % gid)).write_text(ground_json + '\n')
+    ground_png = GF.write(out_bin / ('%s-ground.png' % gid), [('heights', ground.reshape(H, W).astype(np.uint16)), ('marks', marks.astype(np.uint8))],
+                          {'what': GROUND_WHAT})
+    (out_bin / ('%s-ground.json' % gid)).unlink(missing_ok=True)
     streams_json = json.dumps({'unit': 'grid points (column, row)', 'lines': courses,
                                **({'river': {'name': cfg['river']['name'], 'p': [v for y, x in way for v in (int(x), int(y))]}} if way else {})},
                               separators=(',', ':'))
@@ -391,12 +399,12 @@ def build(cfg, path, debug=None, out_bin=None, manifest=None):  # path: one file
     entry = {
         'battleId': cfg['battleId'],
         'name': cfg['name'],
-        'files': {'ground': 'field/%s-ground.json' % gid, 'streams': 'field/%s-streams.json' % gid},
+        'files': {'ground': 'field/%s-ground.png' % gid, 'streams': 'field/%s-streams.json' % gid},
         'grid': {'cols': W, 'rows': H, 'north': round(north, 9), 'west': round(west, 9), 'stepLat': geo['dlat'], 'stepLng': geo['dlng'],
                  'pixel': 'point', 'cellMetres': [round(dx, 3), round(dy, 3)]},
         'origin': {'lat': cfg['origin'][0], 'lng': cfg['origin'][1]},
         'bbox': [round(v, 6) for v in box], 'bboxWanted': list(cfg['bbox']),
-        'heights': {'base': base, 'unit': 0.01, 'encoding': 'uint16 little-endian, rows from north to south',
+        'heights': {'base': base, 'unit': 0.01, 'encoding': GROUND_ENCODING,
                     'min': round(float(g.min()), 2), 'max': round(float(g.max()), 2), 'datum': 'над уровнем моря, по геоиду модели Copernicus DEM'},
         'marks': cfg['marks'],
         'stats': {
@@ -418,7 +426,7 @@ def build(cfg, path, debug=None, out_bin=None, manifest=None):  # path: one file
         'voice': bool(cfg.get('voice', False)),   # no narrator's recordings for this ground unless its script says so
         **({'door': False} if cfg.get('door') is False else {}),   # no door from the film's titles onto this ground (it opens from its plan and by its link)
         'sha256': {'heights': hashlib.sha256(ground.tobytes()).hexdigest(), 'marks': hashlib.sha256(marks.astype(np.uint8).tobytes()).hexdigest(),
-                   'ground': hashlib.sha256((ground_json + '\n').encode()).hexdigest(),
+                   'ground': hashlib.sha256(ground_png).hexdigest(),
                    'streams': hashlib.sha256((streams_json + '\n').encode()).hexdigest()},
     }
     merge_manifest(entry, manifest)
@@ -446,6 +454,37 @@ def merge_manifest(entry, path=None):
     path.write_text(json.dumps({'_generated': GENERATED, 'grounds': grounds}, ensure_ascii=False, indent=1) + '\n')
 
 
+def repack(gid, manifest=None, out_bin=None):
+    """a ground's older JSON (heights and marks in base64) written again as its grid file; the bytes are checked against the
+    manifest's hashes before the JSON goes, and the manifest's entry names the new file"""
+    path = pathlib.Path(manifest) if manifest else MANIFEST
+    out_bin = pathlib.Path(out_bin) if out_bin else OUT_BIN
+    man = json.loads(path.read_text(encoding='utf-8'))
+    entry = next(g for g in man['grounds'] if g['files']['ground'] in ('field/%s-ground.json' % gid, 'field/%s-ground.png' % gid))
+    old = out_bin / ('%s-ground.json' % gid)
+    if not old.exists():
+        print('%s: no older JSON, nothing to repack' % gid)
+        return entry
+    d = json.loads(old.read_text())
+    rows, cols = entry['grid']['rows'], entry['grid']['cols']
+    h, m = base64.b64decode(d['heights']), base64.b64decode(d['marks'])
+    if hashlib.sha256(h).hexdigest() != entry['sha256']['heights'] or hashlib.sha256(m).hexdigest() != entry['sha256']['marks']:
+        raise SystemExit('%s: the JSON does not match the manifest\'s hashes' % gid)
+    heights = np.frombuffer(h, '<u2').reshape(rows, cols).astype(np.uint16)
+    marks = np.frombuffer(m, np.uint8).reshape(rows, cols)
+    png = GF.write(out_bin / ('%s-ground.png' % gid), [('heights', heights), ('marks', marks)], {'what': GROUND_WHAT})
+    _, back = GF.read(out_bin / ('%s-ground.png' % gid))
+    if not (np.array_equal(back['heights'], heights) and np.array_equal(back['marks'], marks)):
+        raise SystemExit('%s: the grid file does not read back' % gid)
+    entry['files']['ground'] = 'field/%s-ground.png' % gid
+    entry['heights']['encoding'] = GROUND_ENCODING
+    entry['sha256']['ground'] = hashlib.sha256(png).hexdigest()
+    old.unlink()
+    merge_manifest(entry, path)
+    print('%s: %d KB of JSON → %d KB grid file' % (gid, len(json.dumps(d)) // 1024, len(png) // 1024))
+    return entry
+
+
 def main(cfg, argv):
     if not argv or argv[0].startswith('-'):
         tile, url = tile_name(*cfg['origin'])
@@ -454,3 +493,13 @@ def main(cfg, argv):
     debug = argv[argv.index('--debug') + 1] if '--debug' in argv else None
     files = [a for i, a in enumerate(argv) if not a.startswith('--') and not (i and argv[i - 1] == '--debug')]
     build(cfg, files, debug)
+
+
+if __name__ == '__main__':
+    import sys
+    args = sys.argv[1:]
+    if not args or args[0] != '--repack':
+        raise SystemExit('usage: python3 -I tools/terrain_dem.py --repack [id …]   (a ground is built by tools/terrain_<id>.py)')
+    ids = args[1:] or [g['files']['ground'].split('/')[-1].rsplit('-ground.', 1)[0] for g in json.loads(MANIFEST.read_text(encoding='utf-8'))['grounds']]
+    for gid in ids:
+        repack(gid)

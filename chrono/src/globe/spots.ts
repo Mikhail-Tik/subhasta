@@ -23,12 +23,12 @@ export function spotsOf(ix: EraIndex): Spot[] {
   const out: Spot[] = [], used = new Set<string>();
   ix.chapters.forEach((c, i) => {
     const at = { lat: c.place.coord.lat, lng: c.place.coord.lng };
-    const b = [...ix.battles.values()].filter((x) => !used.has(x.id) && x.chapterId === c.id && distanceKm(at, x.centre) < 25)
+    const b = [...ix.fields.values()].filter((x) => !used.has(x.id) && x.chapterId === c.id && distanceKm(at, x.centre) < 25)
       .sort((x, y) => distanceKm(at, x.centre) - distanceKm(at, y.centre))[0];
     if (b) used.add(b.id);
     out.push({ id: `c-${c.id}`, name: c.title, lat: b ? b.centre.lat : at.lat, lng: b ? b.centre.lng : at.lng, chapter: i, ...(b ? { battleId: b.id } : {}) });
   });
-  for (const b of ix.battles.values()) if (!used.has(b.id)) out.push({ id: `b-${b.id}`, name: b.name, lat: b.centre.lat, lng: b.centre.lng, battleId: b.id });
+  for (const b of ix.fields.values()) if (!used.has(b.id)) out.push({ id: `b-${b.id}`, name: b.name, lat: b.centre.lat, lng: b.centre.lng, battleId: b.id });
   return out;
 }
 

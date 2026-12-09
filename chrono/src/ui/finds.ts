@@ -9,6 +9,7 @@ import './styles/finds.css';
 import * as THREE from 'three';
 import { formatDual } from '../core/calendar';
 import type { EraIndex } from '../core/era';
+import { SHELF_NAMES } from '../core/shelves';
 import { type Find, type Moment, EVIDENCE_NAME, findsAt, nextOf } from '../core/finds';
 import { type EntityRef, type Link, entityOf } from '../core/links';
 import { llToVec } from '../core/math';
@@ -121,6 +122,14 @@ export function mountFinds(host: HTMLElement, ix: EraIndex, finds: Find[], act: 
     if (!f) return;
     openId = id;
     if (!found.has(id)) { found.add(id); save(); count(); place(); }
+    /* the card names the find's source and its next tie: the shelves they stand on are read first, the find's words meanwhile */
+    if (!ix.has(...SHELF_NAMES)) {
+      card.replaceChildren(el('p', 'cg-find-kick', `Находка · ${f.label}`), el('p', 'cg-find-text', f.text), el('p', 'cg-find-wait', 'Загружается…'));
+      card.hidden = false; host.classList.add('cg-find-on');
+      ix.need(...SHELF_NAMES).then(() => { if (openId === id) open(id); }, () => { if (openId === id) card.lastElementChild!.textContent = 'Источник не загрузился: проверьте соединение.'; });
+      act.dirty();
+      return;
+    }
     const src = ix.provenance(f.provenance), next = nextOf(ix, f);
     card.replaceChildren();
     const shut = el('button', 'cg-find-close', '×'); shut.type = 'button'; shut.setAttribute('aria-label', 'Закрыть находку');

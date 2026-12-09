@@ -11,6 +11,7 @@
 .cg-pc-body{overflow-y:auto;padding:.6rem .8rem;font:400 .8rem/1.42 var(--sans,'Manrope',sans-serif)}
 .cg-pc-kick{margin:.1rem 0 .3rem;font:500 .6rem/1.2 var(--mono,'JetBrains Mono',monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--gold,#d4af37)}
 .cg-pc-line{margin:0 0 .5rem}
+.cg-pc-wait{margin:0;padding:.9rem .9rem;font:500 max(.64rem,9.5px)/1.4 var(--mono,'JetBrains Mono',monospace);letter-spacing:.18em;text-transform:uppercase;color:#d4af37}
 .cg-pc-src{display:block;opacity:.6;font:400 .66rem/1.35 var(--sans,'Manrope',sans-serif)}
 .cg-pc-today,.cg-pc-look{margin-bottom:.5rem;padding-bottom:.1rem;border-bottom:1px solid rgba(255,255,255,.1)}
 .cg-pc-look{border-bottom:0;border-top:1px solid rgba(255,255,255,.1);padding-top:.5rem}

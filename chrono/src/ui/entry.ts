@@ -51,7 +51,7 @@ export class FilmEntry {
   update(frame: Frame, playing: boolean): void {
     const ix = this.ix, chapter = ix.chapters[frame.chapterIndex]!;
     const second = ix.beats[1]?.t ?? 0.05;
-    const field = [...ix.battles.values()].find((b) => b.chapterId === chapter.id && this.grounds.has(b.id));
+    const field = [...ix.fields.values()].find((b) => b.chapterId === chapter.id && this.grounds.has(b.id));
     const mode: FilmEntry['mode'] = !playing && (frame.t < second || frame.t >= 0.999) ? 'watch' : field ? 'ground' : '';
     if (mode !== this.mode || (field && field.id !== this.battle)) {
       this.mode = mode;
@@ -63,7 +63,7 @@ export class FilmEntry {
         this.how.textContent = 'Пробел — пауза, колесо — от сцены к сцене';
         this.go.title = 'Главы войны одна за другой: карта, люди, слова очевидцев';
       } else if (mode === 'ground' && field) {
-        const n = field.phases.length;
+        const n = field.phases;
         this.kick.textContent = `${field.name} · ${n} ${plural(n, 'фаза', 'фазы', 'фаз')} по источникам`;
         this.label.textContent = 'На землю 1:1 — фильм боя';
         this.how.textContent = 'Общий план, глазами частей, за колонной, со ставки';

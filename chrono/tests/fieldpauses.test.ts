@@ -1,19 +1,18 @@
 /* The questions of a battlefield: «найди на поле» from the features' own points, «чьими глазами» from the line of sight over
    the measured relief. */
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { type See, eyesPausesOf, fieldPausesOf } from '../src/core/fieldpauses';
 import { loadEra } from '../src/core/load';
 import { judgeTouch, pausesOf } from '../src/core/pauses';
 import { era1812 } from '../src/data/eras/1812';
 import { GROUNDS } from '../src/data/eras';
-import { Ground, groundBytes, readGrounds } from '../src/field3d/ground';
+import { Ground, readGrounds } from '../src/field3d/ground';
+import { groundOf } from './relief';
 import { sight, where } from '../src/field3d/sight';
 
 const ix = loadEra(era1812);
 const [m] = readGrounds(GROUNDS['war-1812']);
-const { heights, marks } = groundBytes(JSON.parse(new TextDecoder().decode(readFileSync(join(__dirname, '..', '..', 'docs', 'img', 'relief', m!.files.ground)))) as unknown);
+const { heights, marks } = await groundOf(m!);
 const g = new Ground(m!, heights, marks);
 const see: See = (eye, target) => {
   const a = g.toLocal(eye.lat, eye.lng), b = g.toLocal(target.lat, target.lng);

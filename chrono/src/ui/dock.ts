@@ -190,6 +190,14 @@ export class Dock {
     if (had && e?.tab && !e.tab.hidden) e.tab.focus({ preventScroll: true });
   }
   toggle(id: string): void { if (this.cur === id) this.close(); else this.open(id); }
+  /** A sheet's panel came in after the sheet was opened (its part of the page was read): the open sheet shows it in place of its
+   *  waiting line. */
+  renew(id: string): void {
+    const e = this.sheets.get(id), panel = e ? this.panelOf(e.s) : null;
+    if (!e || !panel || this.cur !== id) return;
+    this.show(panel, e.s);
+    this.after();
+  }
 
   /** The owner opened (or put away) its sheet by itself — the reading room from a pin on the globe, its own Esc or a link inside
    *  it: the strip follows. */

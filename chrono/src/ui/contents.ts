@@ -46,10 +46,10 @@ export class Contents {
 
   /** Drawn on opening: where the viewer is now is marked. */
   render(at: ContentsAt): void {
-    const ix = this.ix, root = this.element, battles = [...ix.battles.values()];
+    const ix = this.ix, root = this.element, battles = [...ix.fields.values()];
     root.replaceChildren();
     const head = el('header', 'cg-c-head');
-    const onGround = this.grounds.filter((g) => ix.battles.has(g.battleId)).map((g) => g.name);
+    const onGround = this.grounds.filter((g) => ix.fields.has(g.battleId)).map((g) => g.name);
     head.append(el('h2', '', ix.pkg.title),
       el('p', 'cg-c-sum', `Фильм на глобусе — ${plural(ix.chapters.length, 'глава', 'главы', 'глав')}. Поле по часам — ${plural(battles.length, 'сражение', 'сражения', 'сражений')}; `
         + `${onGround.length ? `по земле 1:1 можно пройти — ${onGround.join(', ')}` : 'земли 1:1 пока нет'}${battles.length > onGround.length ? '; у остальных земля 1:1 в работе' : ''}.`));
@@ -137,10 +137,12 @@ export class Contents {
       jump('Места', () => s);
     }
 
-    /* the lessons */
-    const lessons = ix.pkg.lessons ?? [];
-    if (lessons.length) {
-      const s = this.section('Уроки', 'Урок за три минуты: вид с земли, другой взгляд в тот же час, оригинал, вывод учеников.');
+    /* the lessons: their shelf is read on the first opening — the section stands from the start, its list comes in place of one line */
+    const lessonBox = this.section('Уроки', 'Урок за три минуты: вид с земли, другой взгляд в тот же час, оригинал, вывод учеников.');
+    jump('Уроки', () => lessonBox);
+    const fillLessons = (): void => {
+      const lessons = ix.pkg.lessons ?? [];
+      if (!lessons.length) { lessonBox.remove(); return; }
       const list = el('ul', 'cg-c-list');
       for (const l of lessons) {
         const li = el('li', 'cg-c-battle');
@@ -153,8 +155,13 @@ export class Contents {
         li.append(t, acts);
         list.append(li);
       }
-      s.append(list);
-      jump('Уроки', () => s);
+      lessonBox.append(list);
+    };
+    if (ix.has('lessons')) fillLessons();
+    else {
+      const wait = el('p', 'cg-c-wait', 'Загружается…');
+      lessonBox.append(wait);
+      ix.need('lessons').then(() => { wait.remove(); fillLessons(); }, () => { wait.textContent = 'Уроки не загрузились: проверьте соединение и откройте лист снова.'; });
     }
 
     /* the hand */

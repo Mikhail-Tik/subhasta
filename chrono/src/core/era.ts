@@ -2,14 +2,19 @@
 
    The cartridge says what happened, where and when. This file turns it into things a frame can be read from in a few lookups:
    every scene as a key on the timeline, the calendar as a function of the timeline and back, every line on the map as a dense
-   path with its own timetable, the synchrony grid by chapter and region, every provenance unfolded. Nothing here knows about 1812. */
+   path with its own timetable, the synchrony grid by chapter and region, every provenance unfolded. Nothing here knows about 1812.
+
+   The page opens a cartridge by its core (core/shelves.ts): the film, the lines on the map and the inventory of the rest are there
+   from the first frame; the records of a shelf come in when something asks for them (`need`), and every map and list below is
+   filled again in place — a reader that holds one keeps it. Opened whole (the tests, the tools), every shelf is in from the start. */
 import type {
   CameraKeyframe, ChronicleEvent, ChronoChapter, EquipmentItem, Faction, ForceUnit, HistoricalDate, HistoricalEraPackage, MoodPreset, NarrativeBeat,
-  PaletteToken, Person, PersonStop, PlaceLabel, PlaceRef, Provenance, RegionNode, SourceProvenance, SourceRecord, SynchronyNode, TacticalBattle,
+  PaletteToken, Person, PlaceLabel, PlaceRef, Provenance, RegionNode, SourceProvenance, SourceRecord, SynchronyNode, TacticalBattle,
   Trajectory, TrajectoryStyle, UniformPlate,
 } from '../types/chronoglobe';
 import { hoursOf, isoToJdn } from './calendar';
 import { type LatLng, type Vec3, EARTH_KM, angleBetween, clamp, lerp, llToVec, normalize, slerp, vecToLl } from './math';
+import { type BattleEntry, type EraCore, type EventEntry, type NodeEntry, type PersonEntry, type Shelf, type ShelfName, type StopEntry, SHELF_NAMES, inventoryOf, putShelf } from './shelves';
 
 /** A scene on the timeline. */
 export interface BeatKey {
@@ -85,10 +90,33 @@ export interface EraIndex {
   personAt(personId: string, day: number): PersonFix | null;
   /** The synchrony nodes a person wrote, received or is the subject of. */
   nodesOfPerson(personId: string): SynchronyNode[];
+
+  /* the inventory (core/shelves.ts): whole from the first frame, whatever shelves are read */
+  /** the people: a name, a side, a road */
+  roster: Map<string, PersonEntry>;
+  /** the chronicle's events, in the order of their dates: what, when, where */
+  events: EventEntry[];
+  /** the battles drawn by the hour: a name, a day, a place, the sides */
+  fields: Map<string, BattleEntry>;
+  /** the documents of a chapter's grid, in the grid's order: which region, which day */
+  gridOf(chapterIndex: number): NodeEntry[];
+
+  /* the shelves */
+  /** whether these shelves are read */
+  has(...shelves: ShelfName[]): boolean;
+  /** reads the shelves not read yet; resolves when all of them are in (at once for a cartridge opened whole) */
+  need(...shelves: ShelfName[]): Promise<void>;
+  /** the shelves, not read yet, that carry these sources */
+  shelvesOf(sourceIds: Iterable<string>): ShelfName[];
+  /** a shelf came in; returns the way to stop listening */
+  onShelf(listener: (shelf: ShelfName) => void): () => void;
 }
 
-/** A person's place on a day: at a stop, or on the road between two. */
-export interface PersonFix { at: LatLng; stop: PersonStop; next: PersonStop | null; moving: boolean }
+/** A person's place on a day: at a stop, or on the road between two. The stop says what he did there once his shelf is read. */
+export interface PersonFix { at: LatLng; stop: StopEntry; next: StopEntry | null; moving: boolean }
+
+/** Where the page reads the shelves its core does not hold (core/load.ts: openEra). */
+export interface ShelfSupply { core: EraCore; read(name: ShelfName): Promise<Shelf> }
 
 /** How much of the way from one scene to the next is flight; the rest is the scene itself, held. */
 export const TRAVEL_SHARE = 0.46;
@@ -263,7 +291,11 @@ export function menAt(track: Track, along: number): number {
 }
 export const styleWidthKm = (style: TrajectoryStyle): number => STYLE_WIDTH[style];
 
-export function indexEra(pkg: HistoricalEraPackage): EraIndex {
+/** The grid's order: the later responses last, then by date, then by id. */
+const gridOrder = (a: NodeEntry, b: NodeEntry): number =>
+  Number(a.later ?? false) - Number(b.later ?? false) || isoToJdn(a.date.start) - isoToJdn(b.date.start) || a.id.localeCompare(b.id);
+
+export function indexEra(pkg: HistoricalEraPackage, supply?: ShelfSupply): EraIndex {
   const chapters = [...pkg.chapters].sort((a, b) => a.order - b.order);
   const beats = beatsOf(chapters);
   const tOfDay = calendarInverse(beats), dayOfT = calendar(beats);
@@ -278,9 +310,8 @@ export function indexEra(pkg: HistoricalEraPackage): EraIndex {
   const placeChapter = new Map<string, number>(), places: PlaceLabel[] = [];
   chapters.forEach((c, i) => { for (const p of c.places ?? []) if (!placeChapter.has(p.id)) { placeChapter.set(p.id, i); places.push(p); } });
   const moods = new Map<string, MoodPreset>((pkg.moods ?? []).map((m) => [m.id, m]));
-  const sources = new Map(pkg.sources.map((s) => [s.id, s]));
-  const grid = chapters.map((c) => pkg.synchrony.filter((n) => n.chapterId === c.id)
-    .sort((a, b) => Number(a.later ?? false) - Number(b.later ?? false) || isoToJdn(a.date.start) - isoToJdn(b.date.start) || a.id.localeCompare(b.id)));
+  const sources = new Map<string, SourceRecord>(), nodes = new Map<string, SynchronyNode>();
+  let grid: SynchronyNode[][] = [];
   const regionPlace = (regionId: string, chapterIndex: number): PlaceRef | null => {
     const r = pkg.regions.find((x) => x.id === regionId), chapterId = chapters[chapterIndex]?.id;
     return r ? r.stands?.find((s) => s.chapterId === chapterId)?.place ?? r.place : null;
@@ -292,25 +323,61 @@ export function indexEra(pkg: HistoricalEraPackage): EraIndex {
       citation_detail: p.citationDetail, certainty: p.certainty, ...(s?.url ? { url: s.url } : {}),
     };
   };
-  return {
-    pkg, chapters, beats, tracks, places, placeChapter, seconds: beats.reduce((s, b) => s + b.seconds, 0), moods, tOfDay, dayOfT,
-    dual: pkg.calendar === 'julian-gregorian', regions: pkg.regions, nodes: new Map(pkg.synchrony.map((n) => [n.id, n])),
-    nodesOf: (i) => grid[i] ?? [], regionPlace, source: (id) => sources.get(id), provenance,
-    ...depthOf(pkg),
-  };
-}
+  /* the inventory, whole from the start */
+  const inv = supply?.core.inventory ?? inventoryOf(pkg);
+  const byDate = (a: EventEntry, b: EventEntry): number => isoToJdn(a.date.start) - isoToJdn(b.date.start) || a.id.localeCompare(b.id);
+  const roster = new Map(inv.people.map((p) => [p.id, p])), events = [...inv.events].sort(byDate), fields = new Map(inv.battles.map((b) => [b.id, b]));
+  const gridEntries = chapters.map((c) => inv.nodes.filter((n) => n.chapterId === c.id).sort(gridOrder));
 
-/** The people, forces and things of the epoch, ready for lookups. */
-function depthOf(pkg: HistoricalEraPackage): Pick<EraIndex, 'people' | 'forces' | 'equipment' | 'uniforms' | 'battles' | 'chronicle' | 'childrenOf' | 'personAt' | 'nodesOfPerson'> {
-  const people = new Map((pkg.people ?? []).map((p) => [p.id, p]));
-  const forces = new Map((pkg.forces ?? []).map((u) => [u.id, u]));
-  const children = new Map<string, ForceUnit[]>();
-  for (const u of pkg.forces ?? []) if (u.parentId) { const list = children.get(u.parentId) ?? []; list.push(u); children.set(u.parentId, list); }
-  const chronicle = [...(pkg.chronicle ?? [])].sort((a, b) => isoToJdn(a.date.start) - isoToJdn(b.date.start) || a.id.localeCompare(b.id));
-  /* a stop lasts from its first day to the end of its last (or of its first, if no last is given) */
-  const routes = new Map((pkg.people ?? []).map((p) => [p.id, (p.stops ?? []).map((s) => ({ s, a: isoToJdn(s.from), b: isoToJdn(s.to ?? s.from) + 1 }))]));
-  const byPerson = new Map<string, SynchronyNode[]>();
-  for (const n of pkg.synchrony) for (const pid of n.people ?? []) { const list = byPerson.get(pid) ?? []; list.push(n); byPerson.set(pid, list); }
+  /* the records, filled again in place whenever a shelf comes in */
+  const people = new Map<string, Person>(), forces = new Map<string, ForceUnit>(), equipment = new Map<string, EquipmentItem>();
+  const uniforms = new Map<string, UniformPlate>(), battles = new Map<string, TacticalBattle>(), children = new Map<string, ForceUnit[]>();
+  const chronicle: ChronicleEvent[] = [], byPerson = new Map<string, SynchronyNode[]>();
+  let routes = new Map<string, { s: StopEntry; a: number; b: number }[]>();
+  const loaded = new Set<ShelfName>(supply ? [] : SHELF_NAMES);
+  const refill = <K, V>(m: Map<K, V>, items: Iterable<[K, V]>): void => { m.clear(); for (const [k, v] of items) m.set(k, v); };
+  const fill = (): void => {
+    refill(sources, pkg.sources.map((s) => [s.id, s]));
+    refill(nodes, pkg.synchrony.map((n) => [n.id, n]));
+    grid = chapters.map((c) => pkg.synchrony.filter((n) => n.chapterId === c.id).sort(gridOrder));
+    refill(people, (pkg.people ?? []).map((p) => [p.id, p]));
+    refill(forces, (pkg.forces ?? []).map((u) => [u.id, u]));
+    refill(equipment, (pkg.equipment ?? []).map((x) => [x.id, x]));
+    refill(uniforms, (pkg.uniforms ?? []).map((x) => [x.id, x]));
+    refill(battles, (pkg.battles ?? []).map((x) => [x.id, x]));
+    children.clear();
+    for (const u of pkg.forces ?? []) if (u.parentId) { const list = children.get(u.parentId) ?? []; list.push(u); children.set(u.parentId, list); }
+    chronicle.length = 0;
+    chronicle.push(...[...(pkg.chronicle ?? [])].sort(byDate));
+    /* a stop lasts from its first day to the end of its last (or of its first, if no last is given); the roads are the inventory's
+       until the people's shelf is read, and the same days and places after it, with what was done there */
+    const roads: { id: string; stops?: StopEntry[] }[] = loaded.has('people') ? pkg.people ?? [] : inv.people;
+    routes = new Map(roads.map((p) => [p.id, (p.stops ?? []).map((s) => ({ s, a: isoToJdn(s.from), b: isoToJdn(s.to ?? s.from) + 1 }))]));
+    byPerson.clear();
+    for (const n of pkg.synchrony) for (const pid of n.people ?? []) { const list = byPerson.get(pid) ?? []; list.push(n); byPerson.set(pid, list); }
+  };
+  fill();
+
+  /* the shelves: each read once, put on the cartridge in its own order, and every lookup filled again */
+  const order = new Map((supply?.core.library ?? pkg.sources.map((x) => [x.id, ''] as const)).map(([id], i) => [id, i]));
+  const carrier = new Map(supply?.core.library ?? []);
+  const pending = new Map<ShelfName, Promise<void>>(), listeners = new Set<(shelf: ShelfName) => void>();
+  const read = (name: ShelfName): Promise<void> => {
+    let p = pending.get(name);
+    if (!p) {
+      p = supply!.read(name).then((shelf) => {
+        if (loaded.has(name)) return;
+        putShelf(pkg as unknown as Record<string, unknown>, shelf, order);
+        loaded.add(name);
+        fill();
+        for (const f of listeners) f(name);
+      });
+      pending.set(name, p);
+      p.catch(() => pending.delete(name));   /* a shelf that did not come may be asked for again */
+    }
+    return p;
+  };
+
   const personAt = (personId: string, day: number): PersonFix | null => {
     const r = routes.get(personId);
     if (!r || !r.length || day < r[0]!.a) return null;
@@ -331,9 +398,16 @@ function depthOf(pkg: HistoricalEraPackage): Pick<EraIndex, 'people' | 'forces' 
     return day < last.b + 3 ? { at: { lat: last.s.place.coord.lat, lng: last.s.place.coord.lng }, stop: last.s, next: null, moving: false } : null;
   };
   return {
-    people, forces, equipment: new Map((pkg.equipment ?? []).map((x) => [x.id, x])), uniforms: new Map((pkg.uniforms ?? []).map((x) => [x.id, x])),
-    battles: new Map((pkg.battles ?? []).map((x) => [x.id, x])), chronicle,
+    pkg, chapters, beats, tracks, places, placeChapter, seconds: beats.reduce((s, b) => s + b.seconds, 0), moods, tOfDay, dayOfT,
+    dual: pkg.calendar === 'julian-gregorian', regions: pkg.regions, nodes,
+    nodesOf: (i) => grid[i] ?? [], regionPlace, source: (id) => sources.get(id), provenance,
+    people, forces, equipment, uniforms, battles, chronicle,
     childrenOf: (id) => children.get(id) ?? [], personAt, nodesOfPerson: (id) => byPerson.get(id) ?? [],
+    roster, events, fields, gridOf: (i) => gridEntries[i] ?? [],
+    has: (...names) => names.every((n) => loaded.has(n)),
+    need: (...names) => (!supply ? Promise.resolve() : Promise.all(names.filter((n) => !loaded.has(n)).map(read)).then(() => undefined)),
+    shelvesOf: (ids) => { const out = new Set<ShelfName>(); for (const id of ids) { const n = carrier.get(id); if (n && !loaded.has(n)) out.add(n); } return [...out]; },
+    onShelf: (f) => { listeners.add(f); return () => listeners.delete(f); },
   };
 }
 

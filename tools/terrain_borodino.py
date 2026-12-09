@@ -25,14 +25,14 @@ What the tile is, and what is done to it, step by step:
   4. Nothing else is changed. Modern embankments and cuttings (the railway of 1870, roads) stay in the heights.
 
 Output:
-  docs/img/relief/field/borodino-ground.json  base64 of the heights (uint16 little-endian, centimetres above BASE, rows from
-                                              north to south) and of the marks (one byte per point: 1 cover taken off, 2 edge
-                                              band filled, 4 water (1960), 8 watercourse, bits 4–7 its size class)
+  docs/img/relief/field/borodino-ground.png   the grid file (tools/gridfile.py) of the heights (uint16, centimetres above BASE,
+                                              rows from north to south) and of the marks (one byte per point: 1 cover taken off,
+                                              2 edge band filled, 4 water (1960), 8 watercourse, bits 4–7 its size class)
   docs/img/relief/field/borodino-streams.json the watercourses as lines in grid units, with their size class
   chrono/src/data/eras/1812/grounds.generated.json   what the files are, where they lie, how they were made, the notice
 Only numpy is used, so the same tile always gives the same bytes.
 """
-import base64, hashlib, heapq, json, pathlib, struct, sys, zlib
+import hashlib, heapq, importlib.util, json, pathlib, struct, sys, zlib
 from collections import deque
 import numpy as np
 
@@ -396,15 +396,15 @@ def main():
     ground = cm.astype('<u2')
     marks = (m.astype(np.uint8) * 1) | (band.astype(np.uint8) * 2) | (wet.astype(np.uint8) * 4) | (line.astype(np.uint8) * 8) | (size << 4)
     OUT_BIN.mkdir(parents=True, exist_ok=True)
-    for old in ('borodino-ground.bin', 'borodino-marks.bin'):
+    for old in ('borodino-ground.bin', 'borodino-marks.bin', 'borodino-ground.json'):
         (OUT_BIN / old).unlink(missing_ok=True)
-    # the bytes go out as base64 in JSON: a type every host serves (an artifact will not serve a .bin), exact, and gzip on the
-    # wire takes most of base64's third back
-    ground_json = json.dumps({'format': 'heights: base64 of uint16 little-endian (centimetres above base), rows north to south; '
-                                        'marks: base64 of one byte per point (see the manifest)',
-                              'heights': base64.b64encode(ground.tobytes()).decode(),
-                              'marks': base64.b64encode(marks.astype(np.uint8).tobytes()).decode()}, separators=(',', ':'))
-    (OUT_BIN / 'borodino-ground.json').write_text(ground_json + '\n')
+    # the bytes go out in a grid file (tools/gridfile.py): a PNG, a type every host serves (an artifact will not serve a .bin),
+    # exact, the heights as their planar differences — about a quarter of the older base64 in JSON
+    spec = importlib.util.spec_from_file_location('gridfile', pathlib.Path(__file__).with_name('gridfile.py'))
+    GF = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(GF)
+    ground_png = GF.write(OUT_BIN / 'borodino-ground.png', [('heights', ground.astype(np.uint16)), ('marks', marks.astype(np.uint8))],
+                          {'what': 'heights: centimetres above base (uint16), rows north to south; marks: one byte a point (see the manifest)'})
     streams_json = json.dumps({'unit': 'grid points (column, row)', 'lines': courses}, separators=(',', ':'))
     (OUT_BIN / 'borodino-streams.json').write_text(streams_json + '\n')
 
@@ -416,12 +416,12 @@ def main():
         'grounds': [{
             'battleId': 'borodino',
             'name': 'Бородинское поле',
-            'files': {'ground': 'field/borodino-ground.json', 'streams': 'field/borodino-streams.json'},
+            'files': {'ground': 'field/borodino-ground.png', 'streams': 'field/borodino-streams.json'},
             'grid': {'cols': W, 'rows': H, 'north': round(north, 9), 'west': round(west, 9),
                      'stepLat': STEP_LAT, 'stepLng': STEP_LNG, 'pixel': 'point',
                      'cellMetres': [round(dx, 3), round(dy, 3)]},
             'origin': {'lat': CENTRE[0], 'lng': CENTRE[1]},
-            'heights': {'base': BASE, 'unit': 0.01, 'encoding': 'uint16 little-endian, rows from north to south',
+            'heights': {'base': BASE, 'unit': 0.01, 'encoding': 'uint16, centimetres above base, rows from north to south; in a grid file (tools/gridfile.py): planar differences, zig-zag, two byte planes, deflate',
                         'min': round(float(g.min()), 2), 'max': round(float(g.max()), 2),
                         'datum': 'над уровнем моря, по геоиду модели Copernicus DEM'},
             'marks': {'1': 'современный покров снят оценкой (лес, сады, постройки)', '2': 'полоса опушки, заполнена с обеих сторон',
@@ -453,7 +453,7 @@ def main():
                 'Насыпи и выемки железной дороги (1870) и дорог остались в высотах.',
             ],
             'sha256': {'heights': hashlib.sha256(ground.tobytes()).hexdigest(), 'marks': hashlib.sha256(marks.astype(np.uint8).tobytes()).hexdigest(),
-                       'ground': hashlib.sha256((ground_json + '\n').encode()).hexdigest(),
+                       'ground': hashlib.sha256(ground_png).hexdigest(),
                        'streams': hashlib.sha256((streams_json + '\n').encode()).hexdigest()},
         }],
     }

@@ -55,6 +55,7 @@ export class Shell {
   private readonly loader = h('div', 'cg-load');
   private readonly bar = h('i', '');
   private readonly loadNote = h('p', '', 'Загрузка рельефа');
+  private readonly waitLine = h('p', 'cg-wait');
   private readonly hint = h('p', 'cg-hint');
   private readonly quote = h('button', 'cg-quote');
   private readonly quoteText = h('span', 'cg-quote-text');
@@ -115,7 +116,8 @@ export class Shell {
     /* the hand on the globe: a turn of the camera (it comes back to the film when let go) and the film itself */
     this.hint.textContent = matchMedia('(pointer: coarse)').matches ? 'Вбок — облёт · вверх — по фильму' : 'Тяните глобус — облёт · колесо — по фильму · пробел — пуск';
 
-    this.root.append(this.canvas, h('div', 'cg-grade'), h('div', 'cg-grain'), this.labels, this.title, top, this.quote, this.film, this.hint, this.timeline, this.lessonExit, this.loader);
+    this.waitLine.hidden = true; this.waitLine.setAttribute('role', 'status');
+    this.root.append(this.canvas, h('div', 'cg-grade'), h('div', 'cg-grain'), this.labels, this.title, top, this.quote, this.film, this.hint, this.timeline, this.lessonExit, this.waitLine, this.loader);
     host.append(this.root);
     addEventListener('resize', () => { this.rectsStale = true; });
   }
@@ -127,6 +129,11 @@ export class Shell {
   progress(done: number): void { this.bar.style.transform = `scaleX(${Math.min(1, Math.max(0.04, done)).toFixed(3)})`; }
   ready(): void { this.root.classList.add('cg-ready'); setTimeout(() => this.loader.remove(), 900); this.rectsStale = true; }
   fail(message: string): void { this.loader.classList.add('cg-failed'); this.loadNote.textContent = message; }
+  /** One line over the scene while a part of the world is read (a shelf of the cartridge, the engine of the ground); null clears it. */
+  wait(text: string | null): void {
+    this.waitLine.textContent = text ?? '';
+    this.waitLine.hidden = !text;
+  }
   touched(): void { this.hint.classList.add('cg-off'); }
 
   private set(el: HTMLElement, text: string): void {
