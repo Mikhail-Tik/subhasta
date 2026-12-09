@@ -105,10 +105,15 @@ export class City {
     t.list.push(f);
   }
   /** The eye's place: the near tiles are built (once, kept) and shown, the others hidden — the frame is a function of the eye. */
-  near3d(eye: THREE.Vector3): void {
+  near3d(eye: THREE.Vector3, ahead: readonly { x: number; y: number; z: number }[] = []): void {
+    /* near the eye — and, in a film, near where the eye will stand in this shot and the next (Director.eyesAhead), so the detail
+       is there before the shot and no house sharpens while it runs; a function of the film's minute, the same on a rewind */
+    const near = (e: { x: number; y: number; z: number }, t: { x0: number; z0: number }): boolean => {
+      const dx = Math.max(t.x0 - e.x, 0, e.x - (t.x0 + TILE)), dz = Math.max(t.z0 - e.z, 0, e.z - (t.z0 + TILE));
+      return Math.hypot(dx, dz) < NEAR && e.y - this.g.heightAt(e.x, e.z) < 260;
+    };
     for (const [key, t] of this.jobs) {
-      const dx = Math.max(t.x0 - eye.x, 0, eye.x - (t.x0 + TILE)), dz = Math.max(t.z0 - eye.z, 0, eye.z - (t.z0 + TILE));
-      const want = Math.hypot(dx, dz) < NEAR && eye.y - this.g.heightAt(eye.x, eye.z) < 260;
+      const want = near(eye, t) || ahead.some((e) => near(e, t));
       let m = this.tiles.get(key);
       if (want && !m) {
         const geo = new Geo();
