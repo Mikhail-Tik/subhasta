@@ -307,6 +307,8 @@ export class City {
       manor: this.card({ kick: 'Дом — реконструкция', title: 'Городская усадьба', lines: [{ head: 'Что это', text: 'Главный дом с колоннами в глубине парадного двора, два флигеля на красной линии, ограда с воротами.' }, { head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'облик и место дома — допущение' }),
       wood: this.card({ kick: 'Дом — реконструкция', title: 'Деревянный дом', lines: [{ head: 'Что это', text: 'Рубленый дом на кирпичном цоколе, фронтоном на улицу, тесовая кровля, резные наличники; рядом ворота и забор.' }, { head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'облик и место дома — допущение' }),
       shop: this.card({ kick: 'Дом — реконструкция', title: 'Лавки', lines: [{ head: 'Что это', text: 'Двухэтажный каменный корпус лавок с аркадой внизу.' }, { head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'облик и место — допущение' }),
+      onStone: this.card({ kick: 'Дом — реконструкция', title: 'Деревянный дом на каменном этаже', lines: [{ head: 'Что это', text: 'Нижний этаж каменный, оштукатуренный, верх рубленый — по образцу альбома.' }, { head: 'Образец', text: '«Собрание фасадов, Его Императорским Величеством высочайше апробованных для частных строений в городах Российской Империи». Ч. III. [СПб.], 1812, с. 24 файла PDF (archive.org): «…деревянного дому на каменном этаже…»' }, { head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'образец — лист альбома; дом на этом месте — допущение' }),
+      mezz: this.card({ kick: 'Дом — реконструкция', title: 'Каменный дом с мезонином', lines: [{ head: 'Что это', text: 'Каменный дом с мезонином над серединой — по образцу альбома.' }, { head: 'Образец', text: '«Собрание фасадов…». Ч. II. [СПб.], 1809, с. 26–28, 36–39 файла PDF (archive.org)' }, { head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'образец — лист альбома; дом на этом месте — допущение' }),
       fence: this.card({ kick: 'Забор — реконструкция', title: 'Забор и ворота', lines: [{ head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'допущение' }),
     };
     this.c.blocks.forEach((blk, bi) => {
@@ -358,7 +360,7 @@ export class City {
   }
   /** Lots along one red line from A (along u, into the quarter along n), lot by lot by a fixed seed: a house, its gate and fence. */
   private lots(geo: Geo, A: XZ, ux: number, uz: number, nx: number, nz: number, L: number, bi: number, k: number, kg: boolean, near: boolean,
-    contains: (x: number, z: number) => boolean, cards: Record<'stone' | 'manor' | 'wood' | 'shop' | 'fence', number>, share: [number, number]): void {
+    contains: (x: number, z: number) => boolean, cards: Record<'stone' | 'manor' | 'wood' | 'shop' | 'fence' | 'onStone' | 'mezz', number>, share: [number, number]): void {
     const [stoneOut, stoneIn] = share;
     const blk = { kg };
     let t = 1.2;
@@ -389,9 +391,16 @@ export class City {
       const seed = rnd(bi * 3.1, k * 1.7, lot);
       geo.ctx = [this.burnAt(mx, mz), y0, kind === 'wood' ? 8 : 14, kind === 'wood' ? 1 : 0];
       if (kind === 'wood') {
-        woodHouse(geo, F, w, D, seed, near);
-        { const ctx = geo.ctx; this.job(mx, mz, (q) => { q.ctx = ctx; woodDetail(q, F, w, D, seed, near); }); }
-        this.addBox(F, w, D, 8 + w * 0.42, cards.wood);
+        /* now and then a wooden house on a stone storey (the album, part III, 1812, p. 24 of the PDF) */
+        const onStone = rnd(bi, k, lot + 0.77) < 0.18, Fw = onStone ? new Frame(ox, oz, ux, uz, nx, nz, y0 + 3.4) : F;
+        if (onStone) {
+          geo.ctx = [geo.ctx[0], y0, 14, 0];
+          stoneStorey(geo, F, w, D, seed);
+          geo.ctx = [geo.ctx[0], y0 + 3.4, 8, 1];
+        }
+        woodHouse(geo, Fw, w, D, seed, near);
+        { const ctx = geo.ctx; this.job(mx, mz, (q) => { q.ctx = ctx; woodDetail(q, Fw, w, D, seed, near); }); }
+        this.addBox(F, w, D, 8 + w * 0.42 + (onStone ? 3.4 : 0), onStone ? cards.onStone : cards.wood);
         this.stats.wooden++;
         /* its gate and fence on the rest of the lot */
         const gap = 3 + rnd(bi, k, lot + 0.9) * 6;
@@ -415,11 +424,14 @@ export class City {
         t += w;
       } else {
         const storeys = blk.kg || seed > 0.6 ? 3 : 2;
-        const st = Math.min(storeys, w < 16 ? 2 : 3);
+        /* now and then one storey with a mezzanine over the middle (the album, part II, 1809, pp. 26–28, 36–39 of the PDF) */
+        const mezz = !blk.kg && w >= 13 && w <= 22 && rnd(bi, k, lot + 0.61) < 0.25;
+        const st = mezz ? 1 : Math.min(storeys, w < 16 ? 2 : 3);
         stoneHouse(geo, F, w, D, st, seed, near);
+        if (mezz) mezzanine(geo, F, w, D, st, seed);
         { const c = F.P(w * (seed > 0.5 ? 0.3 : 0.7), D * 0.6, 0.9 + st * 3.7 + 1.5 + Math.min(w, D) * 0.3); this.chimneys.push({ x: c.x, z: c.z, y: c.y, burn: geo.ctx[0] }); }
         { const ctx = geo.ctx; this.job(mx, mz, (q) => { q.ctx = ctx; stoneDetail(q, F, w, D, st, seed, near); }); }
-        this.addBox(F, w, D, 0.9 + storeys * 3.7 + 3, cards.stone);
+        this.addBox(F, w, D, 0.9 + storeys * 3.7 + 3, mezz ? cards.mezz : cards.stone);
         this.stats.stone++;
         t += w + (blk.kg ? 0 : rnd(bi, k, lot + 0.2) < 0.5 ? 0 : 2 + rnd(bi, k, lot + 0.3) * 5);
       }
@@ -680,6 +692,21 @@ function layout(L: number, st: number, seed: number): { v: 'long' | 'gate' | 'sm
   if (L >= 17 && L < 24 && seed > 0.72) return { v: 'pediment', n: 7, st: 1, door: 3 };
   const n = Math.max(2, Math.floor((L - 1.4) / 2.9));
   return { v: 'plain', n, st, door: Math.floor(seed * 97) % n };
+}
+/** The stone storey under a wooden house: plastered, its windows, a band at the top for the logs to stand on. */
+function stoneStorey(geo: Geo, F: Frame, L: number, D: number, seed: number): void {
+  box(geo, F, 0, L, 0, D, -1.6, 3.4, WALLS[Math.floor(seed * 7.3) % WALLS.length]!, 3, false);
+  box(geo, F, -0.1, L + 0.1, -0.1, D + 0.1, 3.25, 3.4, TRIM, 3);
+  const n = Math.max(2, Math.floor((L - 1) / 2.6));
+  for (let i = 0; i < n; i++) { const c = (L * (i + 0.5)) / n; onFront(geo, F, c - 0.5, c + 0.5, 1.05, 2.55, -0.02, GLASS, 4); }
+}
+/** A mezzanine over the middle of a house's roof: its own walls, three windows and a hipped roof. */
+function mezzanine(geo: Geo, F: Frame, L: number, D: number, st0: number, seed: number): void {
+  const lay = layout(L, st0, seed), H = (lay.v === 'pediment' ? 1.7 : 0.9) + lay.st * 3.7 + 0.42, mw = Math.min(7.5, L * 0.42), a = L / 2 - mw / 2;
+  const wall = WALLS[Math.floor(seed * WALLS.length)]!, roof = ROOFS[Math.floor(seed * 13) % ROOFS.length]!;
+  box(geo, F, a, a + mw, 0.5, D * 0.55, H - 0.6, H + 3.0, wall, 3, false);
+  for (let i = 0; i < 3; i++) { const c = a + (mw * (i + 0.5)) / 3; onFront(geo, F, c - 0.42, c + 0.42, H + 0.7, H + 2.2, 0.48, GLASS, 4); }
+  hipRoof(geo, F, a - 0.3, a + mw + 0.3, 0.2, D * 0.55 + 0.3, H + 3.0, roof, 0.35);
 }
 /** A stone town house: plinth, plastered walls, quoins, bands, windows with surrounds, a cornice, a hipped iron roof, chimneys. */
 function stoneHouse(geo: Geo, F: Frame, L: number, D: number, st0: number, seed: number, full: boolean): void {
@@ -1042,7 +1069,7 @@ function polysTouch(A: number[], B: number[]): boolean {
     Everything is a function of the minute (uMinute) and of the house's own minute of catching (aBurn.x). */
 function cityMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
-    uniforms: { ...shared, uMinute: { value: 0 } },
+    uniforms: { ...shared, uMinute: { value: 0 }, uWinLit: { value: 0 } },
     side: THREE.DoubleSide,
     vertexShader: /* glsl */ `attribute vec3 color; attribute float aKind; attribute vec4 aBurn; uniform float uMinute;
       varying vec3 vC; varying vec3 vN; varying vec3 vW; varying float vK; varying float vB; varying float vWood; varying float vRoof; varying float vUp;
@@ -1058,10 +1085,51 @@ function cityMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMater
         vec4 w = modelMatrix * vec4(p, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
     fragmentShader: /* glsl */ `
       uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
-      uniform sampler2D uShade; uniform float uShadeOn; uniform vec4 uHRect; uniform float uMinute;
+      uniform sampler2D uShade; uniform float uShadeOn; uniform vec4 uHRect; uniform float uMinute; uniform float uWinLit;
       ${AIR_GLSL}
       ${SURFACE_GLSL}
       varying vec3 vC; varying vec3 vN; varying vec3 vW; varying float vK; varying float vB; varying float vWood; varying float vRoof; varying float vUp;
+      /* the age of a town's surfaces, procedurally (no texture in the page): the limewash uneven in tone, stained down from the
+         sills and from under the cornice, the plinth knocked to the brick and splashed with the street's mud; boards and logs
+         with their grain, gone silver-grey on the side of the weather, moss on the north slopes of plank roofs; the seams of
+         plank and iron roofs, rust on the iron. Which of these a source names is in data/research/v58 (the album's sheets);
+         the rest is reconstruction, as the house's card says. */
+      vec3 aged(vec3 c, vec3 n, vec3 w, float kind, float wood, float d, float hUp) {
+        float near = 1.0 - smoothstep(30.0, 450.0, d), up = w.y - groundUnder(w.xz);
+        float wall = 1.0 - smoothstep(0.5, 0.8, abs(n.y));
+        vec2 t = normalize(vec2(-n.z, n.x) + 1e-5); float u = dot(w.xz, t);
+        if (kind > 2.5 && kind < 3.5 && wall > 0.5) {
+          c *= 0.94 + 0.1 * mn2(vec2(u * 0.3, w.y * 0.25) + 7.0) + 0.05 * (mn2(vec2(u, w.y) * 4.0) - 0.5) * near;
+          float s = fract((up - 2.0) / 3.7) * 3.7, row = floor((up - 2.0) / 3.7);
+          float under = smoothstep(0.55, 0.8, mn2(vec2(u * 0.75, row * 3.1))) * exp(-(3.7 - s) / 0.9);
+          float eave = smoothstep(2.8, 3.55, s) * 0.6 + smoothstep(0.86, 0.98, hUp) * 0.2;
+          float streak = 0.45 + 0.55 * mn2(vec2(u * 5.0, up * 0.35));
+          c *= 1.0 - (0.24 * under + 0.14 * eave) * streak;
+          float pl = 1.0 - smoothstep(0.5, 0.72, up);
+          c = mix(c, c * vec3(0.84, 0.82, 0.8), pl * 0.6);
+          c = mix(c, vec3(0.52, 0.36, 0.29), smoothstep(0.7, 0.84, mn2(vec2(u * 1.1, up * 1.6) + 11.0)) * pl * 0.5);
+          c = mix(c, vec3(0.27, 0.23, 0.18), (1.0 - smoothstep(0.0, 0.42, up)) * 0.45);
+        }
+        if (kind > 0.5 && kind < 1.5) {
+          if (wall > 0.5) {
+            c *= 0.9 + 0.16 * mn2(vec2(u * 0.45, w.y * 24.0)) * near;
+            float age = (0.35 + 0.45 * mn2(vec2(u * 0.1, w.y * 0.08) + 3.0)) * (0.6 + 0.4 * clamp(n.z * 0.7 - n.x * 0.5, 0.0, 1.0));
+            c = mix(c, vec3(dot(c, vec3(0.34))) * vec3(0.97, 1.0, 1.05) + 0.07, age * 0.75);
+            c = mix(c, vec3(0.2, 0.18, 0.14), (1.0 - smoothstep(0.0, 0.5, up)) * 0.5);
+          } else if (n.y > 0.3) {
+            vec2 e = normalize(vec2(-n.z, n.x) + 1e-5); float ue = dot(w.xz, e);
+            c *= 1.0 - 0.2 * smoothstep(0.8, 0.97, fract(ue / 0.24)) * near;
+            c = mix(c, vec3(dot(c, vec3(0.34))) * vec3(0.95, 0.98, 1.02) + 0.05, 0.45);
+            c = mix(c, vec3(0.21, 0.26, 0.13), smoothstep(0.1, 0.6, -n.z) * smoothstep(0.42, 0.72, mn2(w.xz * 0.55 + 5.0)) * 0.6);
+          }
+        }
+        if (kind > 3.5 && kind < 4.5 && n.y > 0.25 && dot(c, vec3(1.0)) > 0.5) {
+          vec2 e = normalize(vec2(-n.z, n.x) + 1e-5); float ue = dot(w.xz, e);
+          c = mix(c, c * 1.2, smoothstep(0.9, 0.99, fract(ue / 0.68)) * near);
+          c = mix(c, vec3(0.4, 0.24, 0.15), smoothstep(0.62, 0.86, mn2(w.xz * 0.35 + 9.0)) * 0.3);
+        }
+        return c;
+      }
       void main() {
         /* a stone house's roof falls in; a burnt wooden roof is gone */
         if (vRoof > 0.5 && vB > (vWood > 0.5 ? 0.45 : 0.55) + 0.1 * mn2(vW.xz * 0.3)) discard;
@@ -1069,8 +1137,15 @@ function cityMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMater
         if (!gl_FrontFacing) n = -n;
         float d = length(vW - uEye);
         c = weathered(c, n, vW, vK, d);
+        c = aged(c, n, vW, vK, vWood, d, vUp);
         /* soot and char: the wood goes black, the stone sooted from the windows up */
         float charK = vWood > 0.5 ? smoothstep(0.08, 0.6, vB) : 0.7 * smoothstep(0.15, 0.8, vB) * (0.45 + 0.55 * smoothstep(0.2, 0.9, vUp));
+        /* a burnt stone house: soot in plumes up the face from the windows the fire came out of */
+        if (vWood < 0.5 && vB > 0.2) {
+          vec2 t3 = normalize(vec2(-n.z, n.x) + 1e-5); float u3 = dot(vW.xz, t3), up3 = vW.y - groundUnder(vW.xz), s3 = fract((up3 - 2.0) / 3.7) * 3.7;
+          float plume = smoothstep(0.5, 0.75, mn2(vec2(u3 * 0.75, floor((up3 - 2.0) / 3.7) * 3.1 + 1.0))) * smoothstep(1.5, 2.4, s3) * (0.55 + 0.45 * mn2(vec2(u3 * 4.0, up3 * 0.6)));
+          charK = max(charK, plume * smoothstep(0.2, 0.6, vB) * 0.9);
+        }
         c = mix(c, vec3(0.05, 0.045, 0.04) * (0.8 + 0.4 * mn2(vW.xz * 2.1 + vW.y)), charK);
         float lit = 1.0;
         if (uShadeOn > 0.5) { vec2 s = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((vW.xz - uHRect.xy) / uHRect.zw + 0.5) / s).r; }
@@ -1080,6 +1155,12 @@ function cityMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMater
         if (burning > 0.0) {
           float fl = 0.6 + 0.4 * mn2(vec2(vW.x + vW.z, vW.y) * 0.8 + uMinute * 0.9);
           col += vec3(1.0, 0.36, 0.08) * burning * fl * (vWood > 0.5 ? 0.9 : 0.35) * (1.0 - 0.6 * vUp);
+        }
+        /* a candle in a window at night, where the street's record leaves people in the houses (field3d/life.ts, windows) */
+        if (uWinLit > 0.001 && vK > 3.5 && vK < 4.5 && abs(n.y) < 0.3 && vC.b > vC.r + 0.025 && dot(vC, vec3(1.0)) < 0.45 && vB < 0.05) {
+          vec2 t2 = normalize(vec2(-n.z, n.x) + 1e-5); float up2 = vW.y - groundUnder(vW.xz);
+          float h = fract(sin(dot(floor(vec2(dot(vW.xz, t2) / 1.7, up2 / 3.7)) + floor(vW.xz / 30.0) * 0.37, vec2(127.1, 311.7))) * 43758.5453);
+          if (h < uWinLit) col += vec3(1.0, 0.64, 0.28) * (0.4 + 0.06 * sin(uMinute * 3.0 + h * 50.0));
         }
         gl_FragColor = vec4(inAir(col, vW, d), 1.0);
       }`,
