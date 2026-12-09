@@ -366,7 +366,7 @@ export class FieldView {
       ...airOfCrowd(u),
       uShadeMap: { value: this.shadow.target.texture }, uCover: { value: g.coverTex }, uGrid: { value: g.grid }, uYRef: { value: g.yRef }, uCurveK: { value: g.curve },
       uLand: { value: cover.tex }, uTreeR: { value: 1100 },
-      uCity: { value: CITY_NONE }, uCityRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uCityOn: { value: 0 }, uYard: { value: CITY_NONE }, uYardOn: { value: 0 }, uCut: { value: CITY_NONE }, uCutRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uCutOn: { value: 0 },
+      uCity: { value: CITY_NONE }, uCityRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uCityOn: { value: 0 }, uCityFade: { value: 0 }, uYard: { value: CITY_NONE }, uYardOn: { value: 0 }, uCut: { value: CITY_NONE }, uCutRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uCutOn: { value: 0 },
       uShowCover: { value: 0 }, uContours: { value: 0 }, uRing: { value: new THREE.Vector4(0, 0, 0, 0) }, uRingColour: { value: new THREE.Color('#7a2418') }, uSide: { value: 0 },
       /* the marked water: a river of the time is drawn as water; a modern reservoir (the manifest says «водохранилище») stays hatched */
       uRiver: { value: this.o.ground.method.some((t) => /водохранил/i.test(t)) ? 0 : 1 },
@@ -472,6 +472,7 @@ export class FieldView {
           /* no mipmaps: seen along the ground a street of three texels would melt into the quarters' average */
           tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearFilter; tex.flipY = false; tex.generateMipmaps = false;
           tu.uCity!.value = tex; (tu.uCityRect!.value as THREE.Vector4).set(pv.rect[0], pv.rect[1], pv.rect[2], pv.rect[3]);
+          tu.uCityFade!.value = city.fringeMetres;
           this.owned.push(tex);
         }
         /* the yards behind the houses: their earth, beds and orchards on the ground, the orchards' trees by the cover */

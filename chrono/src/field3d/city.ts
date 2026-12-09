@@ -206,6 +206,8 @@ export class City {
   }
   /** Paris: its own houses and walls (CityLayer.style) */
   private get paris(): boolean { return this.c.style === 'paris'; }
+  /** the band along the plan's frame where the town melts into the fields (metres; 0 where the plan is not cut by its frame) */
+  get fringeMetres(): number { return this.paris && this.c.paving ? FRINGE : 0; }
   /** How far into the plan's sheet a point of Paris lies, 0 at the sheet's edge to 1 from FRINGE metres in. The plan of 1705 stops
    *  at its frame, and a town drawn to the frame ends in a ruled line (seen from Montmartre): near the frame its houses thin out
    *  into gardens and kitchen gardens — the marais of the faubourgs — and the fields beyond. Reconstruction: which lots stood

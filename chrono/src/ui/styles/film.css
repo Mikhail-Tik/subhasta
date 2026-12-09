@@ -253,8 +253,6 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
   .cg-quote{left:var(--side);right:var(--side);top:calc(var(--top) + 12rem);width:auto;text-align:left}
   .cg-quote-text{font-size:17px;line-height:1.28}
   .cg-quote-by{margin-top:.6rem}
-  /* the folded camera's tab: on the row of the film's buttons, at its right end — never over the story's lines */
-  .cg-chip-alt{bottom:calc(var(--bottom) + 68px);min-height:44px}
 }
 /* a phone on its side */
 @media (max-height:520px) and (min-aspect-ratio:4/5){
@@ -305,3 +303,23 @@ body{margin:0;background:var(--obsidian);color:var(--parchment);font-family:var(
 .cg-lesson .cg-fig-person{font-size:max(2.6vh,18px)}
 .cg-lesson .cg-fig-person i{width:max(1.1vh,.78rem);height:max(1.1vh,.78rem)}
 
+
+/* a phone held upright: the folded camera's tab stands on the row of the film's buttons, at its right end — never over the story's
+   lines (after the tab's own rule above, which it overrides) */
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  .cg-chip-alt{bottom:calc(var(--bottom) + 68px);min-height:24px;padding:.42rem .7rem .4rem}
+}
+
+/* a phone on its side (844 × 390): the strip takes the top, so the chapter's title starts under it without its kicker; the door
+   into the film stands at the right under the strip, the camera's tab under it; the lines of how to steer are for keyboards and
+   wide screens; the ribbon «В это же время» steps aside while a side sheet is open */
+@media (max-height:520px) and (min-aspect-ratio:4/5){
+  .cg-title{top:calc(var(--strip-b,3rem) + 6px)}
+  .cg-title .cg-kick,.cg-hint,.cg-entry-how,.cg-entry-kick{display:none}
+  .cg-h1{margin-top:0}
+  .cg-entry{top:calc(var(--strip-b,3rem) + 10px)!important;left:auto;right:var(--side);justify-items:end}
+  .cg-entry-go{font-size:13px;padding:.45rem .85rem .45rem .45rem}
+  .cg-entry-go i{width:1.7rem;height:1.7rem}
+  .cg-chip-alt{top:calc(var(--strip-b,3rem) + 64px);bottom:auto;min-height:28px;padding:.42rem .7rem .4rem}
+  .cg-open-panel .cg-st-globe{display:none}
+}

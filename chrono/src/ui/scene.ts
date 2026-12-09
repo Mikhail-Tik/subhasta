@@ -72,7 +72,7 @@ export class ScenePanel {
     img.src = textures + rec.painting.file; img.alt = `${rec.painting.title}. ${rec.painting.creator}`; img.decoding = 'async';
     const cap = el('figcaption');
     /* the collection by its name; how the copy was made (a scan, its library, its colours) is under «Источник» */
-    const coll = rec.painting.institution.replace(/\s*\([^()]*\)/g, '').trim();
+    const coll = rec.painting.institution.replace(/\s*\([^()]*\)/g, '').replace(/:\s*скан.*$/, '').trim();
     cap.append(el('b', '', rec.painting.title), el('span', '', `${rec.painting.creator} · ${rec.painting.date}`), el('span', 'cg-sc-coll', coll),
       el('span', 'cg-sc-rights', rec.painting.rightsLabel ?? rec.painting.rights));
     const card = el('a', '', 'Карточка предмета'); card.href = rec.painting.itemUrl; card.target = '_blank'; card.rel = 'noopener';

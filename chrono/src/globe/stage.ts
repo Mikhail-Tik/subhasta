@@ -109,6 +109,8 @@ export class Stage {
   /** the lesson: at most five names on the globe */
   lesson = false;
   private fieldOpacity = 0;
+  /** how far the eye has stepped back to fit the plan above a sheet (1: not at all): the plan's fade does not count it */
+  private fit = 1;
   private settled = false;
   /** The camera's distance in kilometres in the last frame, for the altimeter. */
   distanceKm = 0;
@@ -376,7 +378,7 @@ export class Stage {
     this.earth.update(this.camera, pose.distance);
     /* a battlefield's plate comes up as the camera comes down to it; the rest of the map steps back */
     const b = this.battle;
-    this.fieldOpacity = b ? smoothstep(b.extentKm * 9, b.extentKm * 4.2, pose.distance) : 0;
+    this.fieldOpacity = b ? smoothstep(b.extentKm * 9, b.extentKm * 4.2, pose.distance / this.fit) : 0;
     const onField = this.fieldOpacity > 0.5;
     this.rivers.group.visible = !onField; this.ribbons.group.visible = !onField;
     if (this.route) this.route.visible = !onField;
@@ -442,7 +444,7 @@ export class Stage {
     /* a battle's plan under a sheet from below: the eye steps back so the whole sheet of the plan fits the band between the top
        strip and the sheet (on a phone its top went under the strip) */
     const band = this.height - this.inset.bottom - this.inset.top;
-    const fit = this.battle && this.inset.bottom > 1 ? clamp(this.height / Math.max(120, band), 1, 2.4) : 1;
+    const fit = this.fit = this.battle && this.inset.bottom > 1 ? clamp(this.height / Math.max(120, band), 1, 2.4) : 1;
     const pose: Pose = { ...raw, fov: raw.fov + 15 * tall, distance: raw.distance * (1 + 0.85 * tall * (this.battle ? 0.12 : 1)) * fit };
     const la = pose.lat * D2R, lo = pose.lng * D2R, c = Math.cos(la);
     this.target.set(c * Math.cos(lo), Math.sin(la), -c * Math.sin(lo));
