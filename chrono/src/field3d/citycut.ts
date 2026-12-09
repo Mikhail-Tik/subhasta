@@ -83,6 +83,8 @@ export interface CityCutOptions {
   wood?: ((x: number, z: number) => number) | null;
   /** the men at the battle's second (the units of the record, where it has any) */
   bodies?: ((sec: number) => Body[]) | null;
+  /** where a house of the quarters stands (City.solidAt): no eye in one, and a street is a way between them */
+  solid?: ((x: number, z: number) => boolean) | null;
 }
 
 interface Plan {
@@ -270,7 +272,7 @@ export class CityCut extends Reel {
     if (kind === 'street') {
       const st = this.streetNear(c, a, b);
       if (!st) return null;
-      const where = st.sides ? 'На улице' : 'С высоты глаз';
+      const where = st.homes === 2 || (!this.o.solid && st.sides) ? 'На улице' : 'С высоты глаз';
       return { kind, a, b, seconds, label: name ? `${where} · ${name}` : where, lead: a,
         pose: (_m, u) => {
           /* a man's slow walk towards the place: eight metres over the shot, the eye at 1.7 m */
@@ -345,6 +347,13 @@ export class CityCut extends Reel {
   }
 
   /** The drawn height of what stands at a point (the tallest within a cell round it); 0 on open ground. */
+  /** what the works and landmarks draw in the one cell of a point (builtAt looks a cell round it) */
+  private builtCell(x: number, z: number): number {
+    const B = this.built;
+    if (!B) return 0;
+    const i = Math.floor((x - B.x0) / B.cell), j = Math.floor((z - B.z0) / B.cell);
+    return i < 0 || j < 0 || i >= B.cols || j >= B.rows ? 0 : B.h[j * B.cols + i]!;
+  }
   builtAt(x: number, z: number): number {
     const B = this.built;
     if (!B) return 0;
@@ -364,10 +373,11 @@ export class CityCut extends Reel {
 
   /** An open way among the houses near a place: a point on open ground, with houses close on both hands where it can, and the
    *  longest free view towards the place; the eye walks along that view. */
-  private streetNear(c: { x: number; z: number }, a: number, b: number): { x: number; z: number; ux: number; uz: number; rise: number; sides: number } | null {
+  private streetNear(c: { x: number; z: number }, a: number, b: number): { x: number; z: number; ux: number; uz: number; rise: number; sides: number; homes: number } | null {
     const g = this.g, bodies = this.o.bodies?.(((a + b) / 2) * 60) ?? null;
-    let best: { x: number; z: number; ux: number; uz: number; rise: number; sides: number } | null = null, top = -Infinity;
-    const free = (x: number, z: number): boolean => this.builtAt(x, z) < 0.6 && !this.water(x, z) && g.contains(x, z, 60);
+    let best: { x: number; z: number; ux: number; uz: number; rise: number; sides: number; homes: number } | null = null, top = -Infinity;
+    const house = (x: number, z: number): boolean => !!this.o.solid?.(x, z);
+    const free = (x: number, z: number): boolean => this.builtAt(x, z) < 0.6 && !house(x, z) && !this.water(x, z) && g.contains(x, z, 60);
     /* no tree at the eye's face: a crown a few metres off fills the frame */
     const clear = (x: number, z: number): boolean => {
       const w = this.o.wood;
@@ -388,13 +398,27 @@ export class CityCut extends Reel {
       /* houses on either hand, not at the eye's elbow (a wall a step away fills the frame) */
       let close = false;
       for (const sgn of [-1, 1]) {
-        for (let s = 3; s <= 6; s += 3) if (this.builtAt(x - uz * s * sgn, z + ux * s * sgn) >= 1.2) close = true;
-        for (let s = 8; s <= 30; s += 3) if (this.builtAt(x - uz * s * sgn, z + ux * s * sgn) >= 2.5) { sides++; break; }
+        for (let s = 2; s <= 6; s += 2) if (this.builtAt(x - uz * s * sgn, z + ux * s * sgn) >= 1.2 || house(x - uz * s * sgn, z + ux * s * sgn)) close = true;
+        for (let s = 7; s <= 26; s += 3) if (this.builtAt(x - uz * s * sgn, z + ux * s * sgn) >= 2.5 || house(x - uz * s * sgn, z + ux * s * sgn)) { sides++; break; }
       }
       if (close) continue;
+      /* a street of the quarters: their houses on both hands */
+      let homes = 0;
+      for (const sgn of [-1, 1]) for (let s = 7; s <= 26; s += 3) if (house(x - uz * s * sgn, z + ux * s * sgn)) { homes++; break; }
+      const rise = clamp((g.heightAt(c.x, c.z) + 25 - g.heightAt(x, z) - 1.7) / r, -0.05, 0.12);
+      const ay = g.heightAt(x, z) + 1.7 + rise * 400;
+      if (![0, 4, 8].every((s) => this.clearView({ x: x + ux * s, y: g.heightAt(x + ux * s, z + uz * s) + 1.7, z: z + uz * s }, { x: x + ux * 400, y: ay, z: z + uz * 400 }))) continue;
       const vis = sight(g, this.o.wood ?? null, x, z, 1.7, c.x, c.z, 25).visible;
-      const score = Math.min(run, 150) + sides * 45 + (vis ? 30 : 0) - r * 0.05 + (this.o.wood?.(x, z) ?? 0) * -60;
-      if (score > top) { top = score; best = { x, z, ux, uz, sides, rise: clamp((g.heightAt(c.x, c.z) + 25 - g.heightAt(x, z) - 1.7) / r, -0.05, 0.12) }; }
+      /* the scene's event must be in the frame: the men of the record down the street's free way, near its axis, in sight —
+         else at least the place itself in sight */
+      let seen = 0;
+      if (bodies) for (const q of bodies) {
+        const dx = q.x - x, dz = q.z - z, d = Math.hypot(dx, dz);
+        if (d < 20 || d > Math.min(600, run + 60) || (dx * ux + dz * uz) / d < 0.92) continue;
+        if (sight(g, this.o.wood ?? null, x, z, 1.7, q.x, q.z, 1.5).visible) { seen = 1; break; }
+      }
+      const score = Math.min(run, 150) + sides * 45 + homes * 40 + (homes === 2 ? 60 : 0) + (vis ? 110 : 0) + seen * 160 - r * 0.05 + (this.o.wood?.(x, z) ?? 0) * -60;
+      if (score > top) { top = score; best = { x, z, ux, uz, sides, homes, rise }; }
     }
     return best;
   }
@@ -423,6 +447,12 @@ export class CityCut extends Reel {
   }
 
   /** How high above the ground the eye must keep: over what is drawn there (a roof, a wall's walk), over the men. */
+  /** the ground, what the works and the landmarks draw, the quarters' houses */
+  protected override blocked(x: number, y: number, z: number): boolean {
+    const gy = this.g.heightAt(x, z);
+    if (y < gy + 1 || this.builtCell(x, z) > y - gy) return true;
+    return !!this.o.solid && y < gy + 13 && this.o.solid(x, z);
+  }
   clearance(x: number, z: number, bodies: Body[] | null): number {
     let need = 1.2;
     const h = this.builtAt(x, z);

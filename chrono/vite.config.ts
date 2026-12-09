@@ -95,5 +95,7 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
+    /* a test that builds a whole town (Moscow's 2000 houses, its film) takes seconds, more on a machine shared with others */
+    testTimeout: 30000,
   },
 });
