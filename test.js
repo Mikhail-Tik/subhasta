@@ -1,7 +1,12 @@
 const fs=require('fs');const {JSDOM,VirtualConsole}=require('jsdom');
 const doc=fs.readFileSync(require('path').join(__dirname,'build/preview.html'),'utf8');
 const vc=new VirtualConsole();const errors=[];vc.on('jsdomError',e=>{const m=String(e.message||e);if(!/Could not parse CSS|color-mix/i.test(m))errors.push('jsdomError: '+m.slice(0,200));});vc.on('error',m=>errors.push('console.error: '+m));
-const dom=new JSDOM(doc,{runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,url:'https://example.org/'});
+/* the test runs on a fixed day, whatever the calendar says: the page takes «today» from the clock (src/app.js, NOW), and what it
+   answers about the season (the next fairs, what is on) depends on it. The page's clock is set to the day of the newest record in
+   the data (30 November 2026) and keeps running from there; the terminal itself is not changed. */
+const TEST_TODAY='2026-11-30T12:00:00Z';
+const shiftClock=win=>{const Real=win.Date,shift=Real.parse(TEST_TODAY)-Real.now();class Shifted extends Real{constructor(...a){if(a.length)super(...a);else super(Real.now()+shift);}static now(){return Real.now()+shift;}}win.Date=Shifted;};
+const dom=new JSDOM(doc,{runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,url:'https://example.org/',beforeParse:shiftClock});
 const w=dom.window;w.matchMedia=w.matchMedia||(()=>({matches:false,addEventListener(){},removeEventListener(){}}));w.scrollTo=()=>{};
 w.addEventListener('error',e=>errors.push('window.error: '+e.message));
 /* wait for the page to boot (the app has set window.__S and the first view is drawn), polling every 100 ms for up to 10 s, then walk it */
