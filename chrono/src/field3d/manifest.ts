@@ -6,8 +6,10 @@
 export interface GroundManifest {
   battleId: string;
   name: string;
-  /** `ground`: the grid file of the heights and the marks (field3d/gridfile.ts; an older JSON with both in base64 is read too) */
-  files: { ground: string; streams: string };
+  /** `ground`: the grid file of the heights and the marks (field3d/gridfile.ts; an older JSON with both in base64 is read too);
+      `life`: the streets' life by the date (field3d/life.ts), when the ground has one (tools/gen_life_1812.py names it) — no file is
+      asked for otherwise */
+  files: { ground: string; streams: string; life?: string };
   grid: { cols: number; rows: number; north: number; west: number; stepLat: number; stepLng: number; pixel: string; cellMetres: [number, number] };
   origin: { lat: number; lng: number };
   heights: { base: number; unit: number; min: number; max: number; datum: string; encoding: string };

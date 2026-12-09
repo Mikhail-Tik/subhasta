@@ -26,6 +26,13 @@ describe('measured ground', () => {
     expect(createHash('sha256').update(new Uint8Array(heights)).digest('hex')).toBe(m!.sha256.heights);
     expect(createHash('sha256').update(new Uint8Array(marks)).digest('hex')).toBe(m!.sha256.marks);
   });
+  it('names a ground\'s life only where the file is there (the page asks for none otherwise)', () => {
+    const all = readGrounds(GROUNDS['war-1812']);
+    const named = all.filter((x) => x.files.life);
+    expect(named.map((x) => x.battleId)).toContain('moscow');
+    for (const x of named) expect(readFileSync(join(dir, x.files.life!)).length).toBeGreaterThan(100);
+    for (const id of ['petersburg', 'smolensk', 'paris', 'bastille']) expect(all.find((x) => x.battleId === id)?.files.life).toBeUndefined();
+  });
   const g = new Ground(m!, heights, marks);
   it('puts the field centre at the origin, and back', () => {
     const o = g.toLocal(m!.origin.lat, m!.origin.lng);

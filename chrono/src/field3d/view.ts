@@ -463,8 +463,9 @@ export class FieldView {
         /* no grass through the cobbles: the town's ground is its paving and its trodden yards */
         this.grass?.setShare(0);
         this.owned.push(city);
-        /* the streets' life: a file beside the page, read when the town is up (none — the streets stay as they are) */
-        void fetch(this.o.textures + f.ground.replace(/-ground\.(json|png)$/, '-life.json')).then((r) => (r.ok ? r.json() : null)).then((raw: unknown) => {
+        /* the streets' life: a file beside the page when the ground's manifest names one, read when the town is up (none — the
+           streets stay as they are, and nothing is asked for) */
+        if (f.life) void fetch(this.o.textures + f.life).then((r) => (r.ok ? r.json() : null)).then((raw: unknown) => {
           if (!raw || this.dead || !this.plan?.city) return;
           const life = new Life(g, this.plan.city, raw as LifeFile, lightShared, this.o.battle.date.start, city.chimneys, (x, z) => city.solidAt(x, z), city.manors);
           this.life = life; this.scene.add(life.group); this.owned.push(life);

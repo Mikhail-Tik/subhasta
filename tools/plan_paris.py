@@ -18,7 +18,9 @@ field3d/plan1812.ts reads beside the ground (both moments read the same file; wh
 The castle is laid by the plan of 1705: its west face at the end of the street of Saint-Antoine, its bastion toward the faubourg. Its
 size is the plan of 1789 scaled by the text (the great court «environ 120 pieds» by 80, p. 3). Heights of towers are not in the text:
 24 m above the street is ours. Every element carries its place and its sources; what is ours is labelled a reconstruction.
-It also writes the places a painter's camera is set by (gates, bridges, towers) into the ground's manifest entry `bastille` (`anchors`).
+It also writes the places a painter's camera is set by into the ground's manifest (`anchors`): in the entry `bastille` the castle's
+towers, gate, bridges, courts and the street; in the entry `paris` the places of 1814 (the heights, the batteries, the palaces, the
+column, the Bastille's site).
 """
 import json, math, os
 import numpy as np
@@ -203,12 +205,19 @@ anchors += [
     {'id': 'rue-saint-antoine', 'name': 'Улица Сент-Антуан, в 150 м от замка', 'kind': 'street', 'at': ll(F89['rue-saint-antoine']['line_px'][2]), 'height': 0, 'evidence': 'documented', 'placed': 'по плану 1705 г.'},
     {'id': 'arsenal', 'name': 'Арсенал', 'kind': 'building', 'at': ll(F89['arsenal']['px']), 'height': 0, 'evidence': 'documented', 'placed': 'по плану 1705 г.'},
 ]
+# the places of 30–31 March 1814 (the heights, the batteries, the palaces, the column, the Bastille's site): in the entry `paris`
+F14 = R14['battle']['features']
+anchors14 = [{'id': f['id'], 'name': f['name'], 'kind': f['kind'], 'at': f['ll'] if f.get('ll') else ll(f['px']), 'height': 0,
+              'evidence': f.get('evidence', 'documented'), 'placed': f.get('placed') or f.get('placed_extra') or PL} for f in F14]
 for g in man_all['grounds']:
     if g['battleId'] == 'bastille':
         g['anchors'] = {'what': 'опорные точки сцены «Взятие Бастилии»: ворота, мосты, башни, дворы, улица — для камеры художника; высота — над улицей, м',
                         'points': anchors}
+    if g['battleId'] == 'paris':
+        g['anchors'] = {'what': 'опорные точки сцен 30–31 марта 1814 г.: высоты и батареи, дворцы, собор, колонна, место Бастилии — для камеры художника',
+                        'points': anchors14}
 man_all['grounds'] = man_all['grounds']
 open(MAN, 'w', encoding='utf-8').write(json.dumps(man_all, ensure_ascii=False, indent=1) + '\n')
 print('town: %d quarters (built close %d) of %d read, %d strips dropped; paving %d KB over %.1f × %.1f km'
       % (len(blocks), sum(1 for b in blocks if b.get('kg')), len(BS['blocks']), thin, os.path.getsize(mask_path) // 1024, (rect[2] - rect[0]) / 1000, (rect[3] - rect[1]) / 1000))
-print('wrote %s: castle of %d towers, %d buildings; %d anchors in the manifest' % (os.path.relpath(path, ROOT), len(castle['towers']), len(buildings), len(anchors)))
+print('wrote %s: castle of %d towers, %d buildings; anchors in the manifest: bastille %d, paris %d' % (os.path.relpath(path, ROOT), len(castle['towers']), len(buildings), len(anchors), len(anchors14)))

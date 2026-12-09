@@ -441,8 +441,14 @@ def build(cfg, path, debug=None, out_bin=None, manifest=None):  # path: one file
 GENERATED = 'by tools/terrain_borodino.py and tools/terrain_<ground>.py from the Copernicus DEM GLO-30; do not edit'
 
 
+# what other tools write into a ground's entry, kept when the ground is surveyed again: the places a painter's camera is set by
+# (tools/plan_paris.py) and the files beside the ground they make (files.life: tools/gen_life_1812.py)
+KEPT, KEPT_FILES = ('anchors',), ('life',)
+
+
 def merge_manifest(entry, path=None):
-    """the ground's entry takes the place of its earlier one (or goes last); the others stay as they were, Borodino first"""
+    """the ground's entry takes the place of its earlier one (or goes last), keeping what other tools wrote into it (KEPT,
+    KEPT_FILES); the others stay as they were, Borodino first"""
     path = pathlib.Path(path) if path else MANIFEST
     man = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {'grounds': []}
     grounds = man.get('grounds', [])
@@ -450,6 +456,12 @@ def merge_manifest(entry, path=None):
     if k is None:
         grounds.append(entry)
     else:
+        old = grounds[k]
+        entry = {**entry, 'files': dict(entry['files'])}
+        for key in KEPT:
+            if key in old and key not in entry: entry[key] = old[key]
+        for key in KEPT_FILES:
+            if key in old.get('files', {}) and key not in entry['files']: entry['files'][key] = old['files'][key]
         grounds[k] = entry
     path.write_text(json.dumps({'_generated': GENERATED, 'grounds': grounds}, ensure_ascii=False, indent=1) + '\n')
 

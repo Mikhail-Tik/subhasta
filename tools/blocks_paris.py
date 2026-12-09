@@ -13,7 +13,8 @@ street is quarter, less today's water (the ground's marks, laid on the sheet thr
 moat and bastion (the plan of 1789 laid on this sheet as tools/plan_paris.py lays it) and three open grounds the sheet draws as
 gardens and a court (OPEN). The quarters are opened by a disc of 3 pixels (their ragged edge and thin bridges go), then a disc of 3
 pixels is rolled through them — where it does not pass, they are parted; each quarter is its outer outline (the courts and gardens
-inside it are its own), a polygon within 4 pixels of it. A quarter under 900 pixels is not read, nor one under 20 000 less solid than
+inside it are its own), a polygon within 4 pixels of it. A quarter a box of the sheet cuts (its title, its tables) is not read
+(the town ends on its own outlines there). A quarter under 900 pixels is not read, nor one under 20 000 less solid than
 0.6 (its area over its hull's: a field's scrap). A quarter is built close when more than 2 % of it is the plan's stipple (dots of 2–18
 pixels); else it is a quarter of gardens with houses on its streets, and under 3 000 pixels it is not read. An edge of the outline faces a
 street when the street's paper (or the water) lies 3–13 pixels beyond it.
@@ -123,7 +124,9 @@ def read(a, cv2, water=None, castle=None):
     n2, lab2, st2, _ = cv2.connectedComponentsWithStats(core, connectivity=4)
     grown = cv2.dilate(lab2.astype(np.float32), disc).astype(np.int32)
     grown[q == 0] = 0
-    blocks, dropped = [], {'small': 0, 'ragged': 0, 'garden': 0}
+    blocks, dropped = [], {'small': 0, 'ragged': 0, 'garden': 0, 'cut': 0}
+    # the sheet's boxes (its title, its tables) cut a quarter straight: such a quarter is not read (the town ends on its own outlines)
+    edge = cv2.dilate(inbox.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool)
     for i in range(1, n2):
         if st2[i, 4] < MIN_AREA * 0.3: continue
         x, y, w, h = st2[i, 0], st2[i, 1], st2[i, 2], st2[i, 3]
@@ -132,6 +135,7 @@ def read(a, cv2, water=None, castle=None):
         m = (grown[y0_:y1_, x0_:x1_] == i).astype(np.uint8)
         ar = int(m.sum())
         if ar < MIN_AREA: dropped['small'] += 1; continue
+        if (m.astype(bool) & edge[y0_:y1_, x0_:x1_]).any(): dropped['cut'] += 1; continue
         cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
         c = max(cs, key=cv2.contourArea)
         solid = cv2.contourArea(c) / max(1.0, cv2.contourArea(cv2.convexHull(c)))
@@ -209,7 +213,8 @@ def main() -> None:
                    '(больше 4 000), и только связная сеть улиц города (куски больше %d пикселей). Остальное — кварталы, кроме сегодняшней воды (метки рельефа, положенные на лист '
                    'через привязку), рва и бастиона Бастилии (план 1789 г., положенный на лист) и трёх открытых мест, которые лист рисует садами и двором (сад Тюильри, '
                    'Квадратный двор Лувра, Люксембургский сад). Кварталы открыты диском радиусом %d пикселя (рваный край и тонкие перемычки уходят), по ним прокатан диск '
-                   'радиусом %d пикселя; квартал — его внешний контур (дворы и сады внутри — его), многоугольник в пределах %d пикселей от контура. Не берутся кварталы '
+                   'радиусом %d пикселя; квартал — его внешний контур (дворы и сады внутри — его), многоугольник в пределах %d пикселей от контура. Не берутся кварталы, '
+                   'срезанные рамками заглавия и таблиц листа (там город кончается своими контурами), кварталы '
                    'меньше %d пикселей (≈ 900 м²) и меньше 20 000, если их площадь меньше %.1f площади выпуклой оболочки (обрывки полей). Квартал застроен плотно, когда '
                    'точек пунктира плана в нём больше %d %%; иначе это квартал садов с домами по улицам, и меньше %d пикселей он не берётся. 1 пиксель ≈ 1 м.')
                   % (INK, LIFT_AREA, LIFT_EXT, int(PAPER * 100), NET_PIECE, SMOOTH, DISC, int(EPS), MIN_AREA, SOLID, int(DOTS * 100), GARDEN_MIN),

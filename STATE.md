@@ -14,13 +14,15 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
   kitchen gardens and orchards behind each house; court blocks in stone quarters; all reconstruction. (2) Paris on one ground, two
   moments by date (`readPlan(…, on)`, `since`/`until`): `#ground-bastille` (14 July 1789, door from «Корни») and `#ground-paris`
   (30–31 March 1814, door from «Париж»). Plan: de Fer 1705 (LOC 2001620493), tied by the Seine ±70 m (`tools/tie_paris.py`);
-  486 quarters read off the engraving (`tools/blocks_paris.py`); Paris houses (`style: 'paris'`). The Bastille by Brossais Du
+  471 quarters read off the engraving (`tools/blocks_paris.py`); Paris houses (`style: 'paris'`). The Bastille by Brossais Du
   Perray's plan and text of 1789 (Newberry copy, archive.org `case_frc_15446`): eight towers, courts, dry moat 25 ft, outer wall
   60 ft, bastion with garden, raised bridge — until 14 July 1789; tower height 24 m is ours. 1814: the Louvre, the Tuileries,
   Notre-Dame, the Vendôme column (Mikhailovsky-Danilevsky, p. 58), the heights and batteries of Montmartre and Belleville
   (Bogdanovich t. 4, pp. 498–499); the barriers are named in the events but not placed (no source gives their places;
   `not_on_the_ground` in the register). Registers `data/research/v63/`. The scene «Взятие Бастилии»: 16 anchors (towers, gate,
-  bridges, courts, street) in the manifest entry `bastille`. Shots: `/home/claude/wt/grounds-shots/out/v63/` (not in git).
+  bridges, courts, street) in the manifest entry `bastille`; the 9 places of 1814 in the entry `paris`. (3) A ground's street life
+  is asked for only when its manifest names it (`files.life`, written by `tools/gen_life_1812.py`; Moscow alone): no 404 on the
+  other grounds; `terrain_dem.merge_manifest` keeps `anchors` and `files.life` when a ground is surveyed again. Shots: `/home/claude/wt/grounds-shots/out/v63/` (not in git).
   Weak: the plan is 84 years older than 1789 (what was built after 1705 is missing); quarters read by machine (a narrow street full of
   its name can merge into a quarter); the castle's place on the 1705 sheet ±30 m beyond the tie.
 - **«Мир по требованию», part 2 (8 Dec 2026, branch `chrono/on-demand-2`, draft PR #26 into `chrono/assemble-v54`).** (1) The

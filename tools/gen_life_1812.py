@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """tools/gen_life_1812.py — the street life of Moscow for the ground at 1:1 (chrono field3d/life.ts), from the register
 data/research/v59/moscow_life.json: the phases of the street by date and the types with their card's words and sources.
-Writes docs/img/relief/field/moscow-life.json (a file beside the page: the page itself is at its size limit).
+Writes docs/img/relief/field/moscow-life.json (a file beside the page: the page itself is at its size limit) and names it in the
+ground's manifest (`files.life`): the page asks for a ground's life only when its manifest names one.
 Colours: where a sheet names one (a peasant's shirt white or checked) it is kept with its source; the others are the editors'
 and are labelled as reconstruction on the card."""
 import json, os, sys
@@ -60,3 +61,10 @@ out = {'what': 'Жизнь улиц Москвы 1812 г. по датам (field
 dst = os.path.join(root, 'docs/img/relief/field/moscow-life.json')
 json.dump(out, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(dst, os.path.getsize(dst), 'bytes;', len(types), 'types;', len(phases), 'phases')
+# the ground's manifest names the file (files.life): the page asks for a ground's life only when its manifest names one
+man_path = os.path.join(root, 'chrono/src/data/eras/1812/grounds.generated.json')
+man = json.load(open(man_path, encoding='utf-8'))
+for g in man['grounds']:
+    if g['battleId'] == 'moscow': g['files']['life'] = 'field/moscow-life.json'
+open(man_path, 'w', encoding='utf-8').write(json.dumps(man, ensure_ascii=False, indent=1) + '\n')
+print('the manifest of the grounds: moscow names its life')
