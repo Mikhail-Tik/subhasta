@@ -6,6 +6,7 @@
    the key of the plan and how the plan was made. Both are a function of the battle and the hour: the plate (or the ground) above
    them draws every unit where the sources put it at that hour. */
 import { formatDual, isoToJdn, jdnToIso } from '../core/calendar';
+import { type Known, knownOf, monthText } from '../field3d/when';
 import type { TacticalBattle } from '../types/chronoglobe';
 
 export interface FieldBarActions {
@@ -27,7 +28,8 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text?: stri
   return e;
 };
 
-interface Stamp { m: number; label: string; title: string; text: string; day: number }
+/** a phase on the line: its minute, its hour as the source says it, and what the record knows of its time (field3d/when.ts) */
+interface Stamp { m: number; label: string; title: string; text: string; day: number; known: Known; month: string }
 
 export class FieldBar {
   /** the sheet «Часы боя» */
@@ -155,7 +157,11 @@ export class FieldBar {
     const times = [...b.phases.map((p) => at(p.time, p.date)), ...b.units.flatMap((u) => u.positions.map((p) => at(p.time, p.date)))];
     const lo = Math.min(...times), hi = Math.max(...times);
     this.range.min = String(lo); this.range.max = String(hi);
-    this.stamps = b.phases.map((p) => ({ m: at(p.time, p.date), label: p.timeLabel ?? p.time, title: p.title, text: p.text, day: Math.floor(at(p.time, p.date) / 1440) }))
+    const MONTHS = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+    this.stamps = b.phases.map((p) => {
+      const m = at(p.time, p.date), iso = jdnToIso(first + Math.floor(m / 1440));
+      return { m, label: p.timeLabel ?? p.time, title: p.title, text: p.text, day: Math.floor(m / 1440), known: knownOf(p), month: monthText(p, `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)} г.`) };
+    })
       .sort((x, y) => x.m - y.m);
     this.title.textContent = b.name;
     this.date.textContent = formatDual(b.date.start, b.date.end, ' г.', this.dual);
@@ -196,16 +202,21 @@ export class FieldBar {
     this.value = Math.min(hi, Math.max(lo, m));
     this.range.value = String(this.value);
     const b = this.battle;
-    const day = b ? jdnToIso(isoToJdn(b.date.start) + Math.floor(this.value / 1440)) : null;
-    const other = !!(day && b && day !== b.date.start);
-    this.day.textContent = other ? formatDual(day!, undefined, '', this.dual) : '';
-    this.day.hidden = !other;
-    this.hhmm.textContent = clock(this.value);
     let cur: Stamp | null = null;
     for (const s of this.stamps) if (s.m <= this.value) cur = s;
+    /* only what the record knows, as the film's titles say it (field3d/when.ts): no day named — the month and the year without a
+       number or a clock; a day without its hour — the day without a clock; else the day (when it is not the battle's own) and the hour */
+    const known: Known = cur?.known ?? 'hour';
+    const day = b ? jdnToIso(isoToJdn(b.date.start) + Math.floor(this.value / 1440)) : null;
+    const other = known !== 'hour' || !!(day && b && day !== b.date.start);
+    this.day.textContent = known === 'month' ? cur!.month : other && day ? formatDual(day, undefined, '', this.dual) : '';
+    this.day.hidden = !other;
+    this.hhmm.textContent = known === 'hour' ? clock(this.value) : '';
+    this.hhmm.hidden = known !== 'hour';
+    this.time.classList.toggle('cg-ts-noclock', known !== 'hour');
     this.phase.replaceChildren();
     if (cur) { const t = el('b', '', `${cur.label} · ${cur.title}. `); this.phase.append(t, document.createTextNode(cur.text)); }
-    this.time.setAttribute('aria-label', `${other ? `${this.day.textContent}, ` : ''}${clock(this.value)}${cur ? ` — ${cur.title}` : ''}. Все фазы по часам`);
+    this.time.setAttribute('aria-label', `${[other ? this.day.textContent : '', known === 'hour' ? clock(this.value) : ''].filter(Boolean).join(', ')}${cur ? ` — ${cur.title}` : ''}. Все фазы по часам`);
     for (const [i, t] of [...this.ticks.children].entries()) t.classList.toggle('cg-fb-tick-on', this.stamps[i] === cur);
     let k = 0;
     for (const li of this.list.children) {

@@ -1127,8 +1127,10 @@ export class FieldView {
     };
     const out: string[] = [];
     const labels: string[] = [];
-    /* a name that would run off the right edge of the screen stands to the left of its sign */
+    /* a name stands to the right of its sign, or to the left where the right edge of the screen would cut it; one that fits on
+       neither side is not written (unless its record is picked) */
     const flip = (x0: number, tw: number): boolean => x0 + tw > w - 6;
+    const fits = (left: boolean, x0: number, xl: number, tw: number): boolean => (left ? xl - tw >= 6 && xl <= w - 6 : x0 >= 6 && x0 + tw <= w - 6);
     /* the lesson keeps at most five names: the commanders-in-chief, then the parts that are attacking at this hour, nearest
        the middle of the screen; no village and no work is named unless it is picked */
     const lesson = this.lessonOn;
@@ -1150,7 +1152,7 @@ export class FieldView {
       out.push(`<g class="${cls}" data-k="place:${esc(f.id)}">${work ? `<rect x="${(s[0] - 4).toFixed(1)}" y="${(s[1] - 4).toFixed(1)}" width="8" height="8"/>` : `<circle cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="3.2"/>`}`);
       const name = short(f.name), tw = name.length * (work ? 6.6 : 7.4) + 6, left = flip(s[0] + 9, tw);
       const box = { x: left ? s[0] - 8 - tw : s[0] + 8, y: s[1] - 20, w: tw, h: 17 };
-      if (on || (!lesson && free(box))) labels.push(`<text class="${cls}" data-k="place:${esc(f.id)}"${left ? ' text-anchor="end"' : ''} x="${(left ? s[0] - 9 : s[0] + 9).toFixed(1)}" y="${(s[1] - 9).toFixed(1)}">${esc(name)}</text>`);
+      if (on || (!lesson && fits(left, s[0] + 9, s[0] - 9, tw) && free(box))) labels.push(`<text class="${cls}" data-k="place:${esc(f.id)}"${left ? ' text-anchor="end"' : ''} x="${(left ? s[0] - 9 : s[0] + 9).toFixed(1)}" y="${(s[1] - 9).toFixed(1)}">${esc(name)}</text>`);
       out.push('</g>');
     }
     /* units: a sign on a pole over the spot the record puts them at; the signs are reserved first, so no name covers one */
@@ -1179,7 +1181,7 @@ export class FieldView {
         if (on) labels.push(svg);
         else if (x.state === 'attacking' && !behind) attackers.push({ d: Math.hypot(s[0] - w / 2, s[1] - h / 2), svg, box: { x: s[0] + 14, y: top - fs * 0.7, w: name.length * fs * 0.62 + 8, h: fs * 1.4 } });
       }
-      else if (on || (!behind && free(box))) labels.push(svg);
+      else if (on || (!behind && fits(left, s[0] + 15, s[0] - 15, tw) && free(box))) labels.push(svg);
     }
     /* headquarters: who stood where, by the latest record up to this hour */
     const at = battleClock(b);
@@ -1192,7 +1194,7 @@ export class FieldView {
       out.push(`<g class="cg-g-hq${on ? ' cg-g-on' : ''}" data-k="hq:${esc(who)}"><line x1="${s[0].toFixed(1)}" y1="${s[1].toFixed(1)}" x2="${s[0].toFixed(1)}" y2="${(s[1] - 46).toFixed(1)}"/><path d="M${s[0].toFixed(1)} ${(s[1] - 46).toFixed(1)} l15 5 l-15 5z"/></g>`);
       const chief = /Кутузов|Наполеон/.test(who);
       const ww = who.length * 8 + 8, left = flip(s[0] + 19, ww);
-      if (on || ((!lesson || chief) && free({ x: left ? s[0] - 6 - ww : s[0] + 18, y: s[1] - 52, w: ww, h: 17 }))) labels.push(`<text class="cg-g-who" data-k="hq:${esc(who)}"${left ? ' text-anchor="end"' : ''} x="${(left ? s[0] - 5 : s[0] + 19).toFixed(1)}" y="${(s[1] - 39).toFixed(1)}">${esc(who)}</text>`);
+      if (on || ((!lesson || chief) && fits(left, s[0] + 19, s[0] - 5, ww) && free({ x: left ? s[0] - 6 - ww : s[0] + 18, y: s[1] - 52, w: ww, h: 17 }))) labels.push(`<text class="cg-g-who" data-k="hq:${esc(who)}"${left ? ' text-anchor="end"' : ''} x="${(left ? s[0] - 5 : s[0] + 19).toFixed(1)}" y="${(s[1] - 39).toFixed(1)}">${esc(who)}</text>`);
     }
     /* those the sources name beside a commander: their names from near by (field3d/persons.ts) */
     if (!lesson && this.persons) for (const a of this.persons.at(this.sec / 60)) {

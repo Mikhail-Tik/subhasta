@@ -96,6 +96,8 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
 .cg-ts-day{font:500 max(.72rem,11px)/1 var(--sans);color:rgba(242,236,225,.7)}
 .cg-ts-sec{min-width:1.8em;font-size:.68em;color:rgba(242,236,225,.5)}
 .cg-ts-sec:empty{display:none}
+/* a phase whose record names no hour (field3d/when.ts): the day or the month alone, no clock and no seconds */
+.cg-ts-noclock .cg-ts-sec{display:none}
 .cg .cg-ts-track{flex:1 1 auto;min-width:4rem;height:2.3rem;margin:0 .35rem}
 .cg-ts-slot{display:flex;align-items:center;gap:.5rem}
 .cg-ts-slot:empty{display:none}
@@ -240,6 +242,7 @@ a.cg-crumb:hover,button.cg-crumb:hover{color:var(--gold)}
   .cg-open-sheet .cg-ts{bottom:calc(var(--sheet-h) + 8px)}
   .cg-ts .cg-ts-play{width:36px;height:36px}
   .cg-ts-step,.cg-ts-day,.cg-ts-rates{display:none}
+  .cg-ts-noclock .cg-ts-day{display:inline}
   .cg-ts-time{font-size:15px;padding:.3rem .1rem}
   .cg-ts-sec{display:none}
   .cg .cg-ts-track{min-width:3rem;margin:0 .2rem}
