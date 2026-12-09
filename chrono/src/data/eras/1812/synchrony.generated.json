@@ -3350,6 +3350,44 @@
   "later": true
  },
  {
+  "id": "jqa-leipzig-news-2-nov-1813",
+  "chapterId": "leipzig",
+  "date": {
+   "start": "1813-11-02",
+   "precision": "day"
+  },
+  "regionId": "petersburg",
+  "lens": "geopolitics",
+  "kind": "witness",
+  "form": "diary",
+  "headline": "Петербург: первая весть о победе под Лейпцигом",
+  "context": "Через две недели после «Битвы народов» американский посланник записывает первые цифры — со слов, идущих от вдовствующей императрицы. Это слух, а не учёт: цифры не проверены.",
+  "excerpt": {
+   "text": "Mr. Lewis gave me the first news of the great victory of the allies over Napoleon and his army near Leipsic—there had been a rumor of this battle yesterday.",
+   "lang": "en",
+   "translation": {
+    "text": "Мистер Льюис принёс мне первую весть о великой победе союзников над Наполеоном и его армией под Лейпцигом — слух об этой битве ходил ещё вчера.",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "jqa-memoirs-v2",
+   "citationDetail": "т. II, с. 539 (запись 2 ноября)",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Петербург",
+   "coord": {
+    "lat": 59.94,
+    "lng": 30.31
+   },
+   "modernName": "Санкт-Петербург"
+  },
+  "people": [
+   "napoleon"
+  ]
+ },
+ {
   "id": "md-paris-19-march-1814",
   "chapterId": "paris",
   "date": {

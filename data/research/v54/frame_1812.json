@@ -2483,6 +2483,41 @@
     "by": "second reading",
     "note": "Распознанный текст и изображение страницы (лист 26, столбцы 13–14, «Nov. 30, 1812»): слова совпали; о войне с США — стб. 14 той же страницы."
    }
+  },
+  {
+   "id": "jqa-leipzig-news-2-nov-1813",
+   "chapter": "leipzig",
+   "region": "petersburg",
+   "lens": "geopolitics",
+   "kind": "witness",
+   "form": "diary",
+   "date_ns": "1813-11-02",
+   "evidence": "mentioned",
+   "headline": "Петербург: первая весть о победе под Лейпцигом",
+   "context": "Через две недели после «Битвы народов» американский посланник записывает первые цифры — со слов, идущих от вдовствующей императрицы. Это слух, а не учёт: цифры не проверены.",
+   "excerpt": {
+    "text": "Mr. Lewis gave me the first news of the great victory of the allies over Napoleon and his army near Leipsic—there had been a rumor of this battle yesterday.",
+    "lang": "en",
+    "translation": "Мистер Льюис принёс мне первую весть о великой победе союзников над Наполеоном и его армией под Лейпцигом — слух об этой битве ходил ещё вчера.",
+    "translator": "перевод редакции"
+   },
+   "source": "jqa-memoirs-v2",
+   "citation_detail": "т. II, с. 539 (запись 2 ноября)",
+   "flag": "V",
+   "place": {
+    "name": "Петербург",
+    "lat": 59.94,
+    "lng": 30.31,
+    "modern": "Санкт-Петербург"
+   },
+   "people": [
+    "napoleon"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (/page/539; месяц — по колонтитулу «[November» с. 538): слова совпали."
+   }
   }
  ],
  "discrepancies": [
