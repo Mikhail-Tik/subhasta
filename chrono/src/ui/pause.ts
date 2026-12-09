@@ -15,6 +15,7 @@ import type { EntityRef } from '../core/links';
 import type { LatLng } from '../core/math';
 import { type Pause, type Score, PAUSE_NAME, award, judgeTouch, newScore, pauseBetween, pausesOf } from '../core/pauses';
 import { men } from './format';
+import { sourceButton } from './source';
 
 export interface PauseActions {
   /** Stop and start the film. */
@@ -93,10 +94,8 @@ export function mountPauses(host: HTMLElement, ix: EraIndex, act: PauseActions):
     for (const b of root.querySelectorAll<HTMLButtonElement>('.cg-pause-opt')) { b.disabled = true; if (b.dataset.right === '1') b.classList.add('cg-pause-true'); }
     const out = el('div', 'cg-pause-answer');
     out.append(el('p', 'cg-pause-verdict', verdict), el('p', 'cg-pause-truth', p.answer.text));
-    for (const v of p.answer.provenance) {
-      const s = ix.provenance(v);
-      out.append(el('p', 'cg-pause-src', `${[s.author_or_institution, s.title].filter(Boolean).join('. ')}, ${s.citation_detail} [${s.certainty}]`));
-    }
+    /* the answer's sources: one «Источник» under it, the editions and the marks behind it */
+    if (p.answer.provenance.length) { const src = el('p', 'cg-pause-src'); src.append(sourceButton(ix, { about: p.answer.text, provenance: p.answer.provenance })); out.append(src); }
     const acts = el('div', 'cg-pause-acts'), next = el('button', 'cg-pause-next', 'Дальше'), ties = el('button', 'cg-pause-link', 'Связи'), off = el('button', 'cg-pause-link', 'Без вопросов');
     for (const b of [next, ties, off]) b.type = 'button';
     next.addEventListener('click', () => { act.touched(); hide(resumeTo); });

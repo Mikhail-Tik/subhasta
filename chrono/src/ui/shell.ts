@@ -9,6 +9,7 @@ import { clamp } from '../core/math';
 import type { Box } from '../globe/labels';
 import type { SynchronyNode } from '../types/chronoglobe';
 import { coords, men, roman } from './format';
+import { workOf } from './source';
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text?: string): HTMLElementTagNameMap[K] => {
   const el = document.createElement(tag);
@@ -212,7 +213,10 @@ export class Shell {
     });
     const when = d.precision === 'year' ? `${d.start.slice(0, 4)} г.`
       : d.precision === 'day' || d.precision === 'hour' ? formatDual(d.start, d.end, ' г.', this.ix.dual) : formatMonths(d.start, d.end, ' г.', this.ix.dual);
-    this.quoteBy.textContent = `${[x.speaker, x.addressee].filter(Boolean).join(' — ')}${x.speaker ? ' · ' : ''}${when}`;
+    /* the words are signed by who said them and, for a memoir or a literary text, by the work; the edition is the room's */
+    const s = this.ix.provenance(this.quoteNode.provenance);
+    const work = s.source_type === 'memoir' || s.source_type === 'literary_work' ? workOf(s.title) : '';
+    this.quoteBy.textContent = [[x.speaker, x.addressee].filter(Boolean).join(' — '), work ? `«${work}»` : '', when].filter(Boolean).join(' · ');
     this.quote.setAttribute('aria-label', `${x.translation?.text ?? x.text} — ${this.quoteBy.textContent}. Открыть источник`);
   }
   /** The words come up one after another through the first half of the hold and stay until the camera leaves. */

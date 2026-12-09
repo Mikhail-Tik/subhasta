@@ -33,6 +33,7 @@ import { Stage } from './globe/stage';
 import { PALETTE } from './globe/tokens';
 import { type RiverData, riversOf } from './globe/riverpack';
 import { Altimeter } from './ui/altimeter';
+import { About } from './ui/about';
 import type { Contents } from './ui/contents';
 import { Dock, type PathStep } from './ui/dock';
 import { FilmEntry } from './ui/entry';
@@ -43,10 +44,12 @@ import type { PausePanel } from './ui/pause';
 import type { Room } from './ui/room';
 import { pinsOf, routeOfHash, type Route } from './ui/roomdoor';
 import { ScrollTrack } from './ui/scroll';
+import { SOURCE_EVENT, type SourceNote, SourceSheet } from './ui/source';
 import { Shell } from './ui/shell';
 import type { TacticsPanel } from './ui/tactics';
 import { Timeline } from './ui/timeline';
 import './ui/styles/dock.css';
+import './ui/styles/knowledge.css';
 
 declare global { interface Window { __CHRONO_TEX?: string; __CHRONO_AUDIO?: string; __CHRONO_ERA?: string; __chrono?: unknown } }
 
@@ -436,6 +439,14 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     open: () => { readyLinks().then((l) => { if (dock.current === 'links' && !l.current) l.toggle(); }, () => { linksWait.textContent = 'Связи не загрузились: проверьте соединение'; }); },
     close: () => links?.hide() });
   /* the reading room is one sheet with three doors: the lessons' shelf, the moment's documents, the library */
+  /* the layer of knowledge (решение автора проекта 8 декабря 2026 г.): «Источник» under a line over the picture opens its sheet;
+     «О проекте и источниках» holds what the screen no longer says — the marks, how the film is made, the licences in full */
+  const sourceSheet = new SourceSheet(ix);
+  dock.add({ id: 'source', label: 'Источник', order: 97, transient: true, panel: sourceSheet.element });
+  document.addEventListener(SOURCE_EVENT, (e) => { sourceSheet.show((e as CustomEvent<SourceNote>).detail); dock.open('source'); });
+  const about = new About(ix, grounds);
+  dock.add({ id: 'about', label: 'О проекте', title: 'О проекте и источниках', order: 99, more: () => true, panel: about.element,
+    hint: 'Как читать источники, как сделан фильм, откуда карта и рельеф, лицензии', open: () => about.draw() });
   const roomWait = waitLine();
   const roomSheet = (id: string, route: Route): (() => void) => () => withRoom((r) => { if (dock.current === id) dock.renew(id); r.toggle(true, dock.button(id) ?? undefined, route); });
   dock.add({ id: 'lessons', label: 'Урок', order: 20, panel: () => room?.element ?? roomWait, room: true, shown: () => !ground?.panels.lesson,

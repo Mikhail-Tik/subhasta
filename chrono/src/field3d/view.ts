@@ -44,6 +44,7 @@ import { CASTS, contactTexture, SunShadow } from './sunshadow';
 import { Horizon, readFar } from './horizon';
 import { readPlan, type CityView, type PlanLayer } from './plan1812';
 import { evidenceRu, Persons } from './persons';
+import { sourceButton } from '../ui/source';
 import { buildRoads, buildWorks, roadMaterial, type Village, worksMaterial, type Work } from './works';
 import './view.css';
 
@@ -228,21 +229,8 @@ export class FieldView {
     this.buildCard();
     this.pickCard.className = 'cg-g-pick'; this.pickCard.hidden = true;
     this.inspectBox.className = 'cg-g-inspect'; this.inspectBox.hidden = true; this.layer.append(this.inspectBox);
-    /* the relief's notice, as its licence asks. On a phone one line; a touch opens the whole text (notice and disclaimer) */
-    const credit = document.createElement('p');
-    credit.className = 'cg-g-credit';
-    const shortNote = document.createElement('span'), fullNote = document.createElement('span'), more = document.createElement('span');
-    shortNote.className = 'cg-g-credit-short'; fullNote.className = 'cg-g-credit-full'; more.className = 'cg-g-credit-more';
-    shortNote.textContent = `Рельеф: Copernicus WorldDEM-30 © DLR e.V., © Airbus Defence and Space GmbH`;
-    fullNote.textContent = `Рельеф: ${o.ground.source.notice}.`;
-    more.textContent = ` ${o.ground.source.disclaimer}.`;
-    fullNote.append(more);
-    credit.append(shortNote, fullNote);
-    credit.tabIndex = 0; credit.setAttribute('role', 'button'); credit.setAttribute('aria-expanded', 'false');
-    credit.title = 'Полный текст условий лицензии рельефа';
-    const openCredit = (): void => { const on = credit.classList.toggle('cg-g-credit-open'); credit.setAttribute('aria-expanded', String(on)); };
-    credit.addEventListener('click', openCredit);
-    credit.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openCredit(); } });
+    /* the relief's notice and disclaimer, as its licence asks them, stand in full in «О проекте и источниках» (ui/about.ts): the
+       picture carries only the story (решение автора проекта 8 декабря 2026 г.) */
     const loading = document.createElement('p');
     loading.className = 'cg-g-loading'; loading.textContent = 'Поднимается рельеф поля…';
     this.lessonBox.className = 'cg-g-lesson';
@@ -255,7 +243,7 @@ export class FieldView {
     this.setClean(false);
     (o.tools ?? this.layer).append(this.cleanButton);
     /* the card («Вид и слои») and a picked record are the page's sheets (ui/dock.ts): the page frames them; here they wait */
-    this.layer.append(credit, loading, this.lessonBox, this.verse);
+    this.layer.append(loading, this.lessonBox, this.verse);
     if (this.narrator) this.layer.append(this.narrator.caption);
     o.host.append(this.layer);
     this.buildLive();
@@ -954,8 +942,7 @@ export class FieldView {
     const look = landmarkNote(c.title);
     const lines = look ? [...c.lines.filter((l) => l.head !== 'Облик'), { head: 'Облик в 1812 г.', text: look }] : c.lines;
     for (const l of lines) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.head; dd.textContent = l.text; dl.append(dt, dd); }
-    const ev = document.createElement('p'); ev.className = `cg-g-men cg-ev cg-ev-${c.evidence}`; ev.textContent = `Достоверность: ${EVIDENCE_RU[c.evidence]} (${c.evidenceText}).`;
-    box.append(x, k, h, dl, ev);
+    box.append(x, k, h, dl, this.evidenceFold(c.evidence, c.evidenceText));
   }
   /** A figure or a cart of the street (field3d/life.ts): one phrase to read in a few seconds, the rest under «подробнее». */
   private showLifeCard(c: LifeCard): void {
@@ -971,8 +958,15 @@ export class FieldView {
     sum.textContent = 'подробнее';
     for (const l of c.lines) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.head; dd.textContent = l.text; dl.append(dt, dd); }
     more.append(sum, dl);
-    const ev = document.createElement('p'); ev.className = `cg-g-men cg-ev cg-ev-${c.evidence}`; ev.textContent = `Достоверность: ${EVIDENCE_RU[c.evidence]} (${c.evidenceText}).`;
-    box.append(x, k, h, one, more, ev);
+    box.append(x, k, h, one, more, this.evidenceFold(c.evidence, c.evidenceText));
+  }
+  /** How firm a card's facts are: the layer of knowledge, folded under «Источник» (решение автора проекта 8 декабря 2026 г.). */
+  private evidenceFold(evidence: Evidence, text: string): HTMLElement {
+    const d = document.createElement('details'), sum = document.createElement('summary'), p = document.createElement('p');
+    d.className = 'cg-src-fold'; sum.className = 'cg-src-btn'; sum.textContent = 'Источник';
+    p.className = `cg-g-men cg-ev cg-ev-${evidence}`; p.textContent = `Достоверность: ${EVIDENCE_RU[evidence]} (${text}).`;
+    d.append(sum, p);
+    return d;
   }
   /** The side a point belongs to: the side of the record that stands nearest it. */
   private sideAt(x: number, z: number): string {
@@ -1267,14 +1261,11 @@ export class FieldView {
       const q = document.createElement('blockquote');
       v.l.text.split('\n').forEach((x, i) => { if (i) q.append(document.createElement('br')); q.append(x); });
       const cap = document.createElement('figcaption');
+      /* the poem is signed by its author and its work; the edition, the page and why it stands at this hour are its «Источник» */
       const who = document.createElement('span'); who.textContent = `${v.l.author}, ${v.l.work}, ${v.l.year}`;
-      const ed = document.createElement('small');
-      /* the edition by its own title up to the first long dash, then the place in it and the mark of the reading */
-      ed.textContent = src ? `${src.title.split(' — ')[0]}. ${src.citation_detail} · ${src.certainty}` : '';
-      const why = document.createElement('small'); why.className = 'cg-g-verse-why';
-      why.textContent = 'Литературный отклик, не свидетельство: час — по ходу стихотворения';
-      el.title = v.l.timing;
-      cap.append(who, ed, why);
+      cap.append(who);
+      if (src) cap.append(sourceButton(this.o.ix, { about: `${v.l.author}, ${v.l.work}`, provenance: [v.l.provenance], timing: v.l.timing,
+        note: 'Литературный отклик, не свидетельство: час — по ходу стихотворения.' }));
       el.replaceChildren(q, cap);
       el.lang = 'ru';
       el.hidden = false;
@@ -1287,7 +1278,6 @@ export class FieldView {
     const p = this.picked, el = this.pickCard;
     if (!p) { if (!el.hidden) { el.hidden = true; el.dataset.key = ''; this.o.sheet?.(false); } return; }
     const prov = p.kind === 'place' ? p.f.provenance : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.provenance : p.prov;
-    const src = prov ? this.o.ix.provenance(prov) : null;
     const key = p.kind === 'place' ? `p${p.f.id}` : p.kind === 'unit' ? `u${p.x.u.id}${p.x.record}` : `h${p.who}${this.persons?.at(this.sec / 60).filter((a) => a.who === p.who).map((a) => a.from).join('.') ?? ''}`;
     if (el.dataset.key === key && !el.hidden) return;
     el.dataset.key = key;
@@ -1297,20 +1287,17 @@ export class FieldView {
     el.innerHTML = `<p class="cg-g-kick">${p.kind === 'unit' ? 'Часть по записи' : p.kind === 'hq' ? 'Ставка по записи' : 'Место по записи'}</p><h3></h3><p class="cg-g-placed"></p>${km ? `<p class="cg-g-km">Место приблизительно: круг на земле — ${km.toLocaleString('ru-RU')} км.</p>` : ''}<p class="cg-g-src"></p>`;
     (el.querySelector('h3') as HTMLElement).textContent = title;
     (el.querySelector('.cg-g-placed') as HTMLElement).textContent = placed;
-    (el.querySelector('.cg-g-src') as HTMLElement).textContent = src ? `${src.author_or_institution ? `${src.author_or_institution}. ` : ''}${src.title}. ${src.citation_detail} · ${src.certainty}` : '';
-    if (p.kind === 'place' && p.f.evidence) {
-      const ev = document.createElement('p');
-      ev.className = 'cg-g-men';
-      ev.textContent = `Достоверность места: ${EVIDENCE_RU[p.f.evidence]}.`;
-      el.querySelector('.cg-g-src')!.before(ev);
-    }
+    /* the record's edition, page, marks and how firm its place is: one touch, unfolding in the sheet */
+    const ev = p.kind === 'place' ? p.f.evidence : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.evidence : undefined;
     const au = p.kind === 'unit' ? this.army?.of(p.x.u.id) : undefined;
+    if (prov) (el.querySelector('.cg-g-src') as HTMLElement).append(sourceButton(this.o.ix, { about: title, provenance: [prov], ...(ev ? { evidence: ev } : {}),
+      ...(au?.source ? { note: `Численность — ${au.source.what}: ${au.source.cite}.` } : {}) }));
     if (au) {
       const men = document.createElement('p');
       men.className = 'cg-g-men';
       const n = au.men.toLocaleString('ru-RU');
       men.textContent = au.source
-        ? `На земле ${n} фигур — по записи части: ${au.source.men.toLocaleString('ru-RU')} (${au.source.what}; ${au.source.cite}).`
+        ? `На земле ${n} фигур — по записи части: ${au.source.men.toLocaleString('ru-RU')} (${au.source.what}).`
         : `На земле ${n} фигур — условная схема: численности этой части в пакете нет.`;
       if (au.guns) men.textContent += ` С нею ${au.guns} орудий и ${au.gunners} человек прислуги — схема (артиллерия части в пакете не расписана).`;
       const dress = document.createElement('p');
@@ -1326,14 +1313,23 @@ export class FieldView {
       box.className = 'cg-person-card';
       const h = document.createElement('h4'); h.textContent = sum.rank ? `${sum.title} — ${sum.rank}` : sum.title;
       box.append(h);
+      /* each line is the story; how firm it is and where it is read fold under one «Источник» at the card's foot */
+      const fold = document.createElement('details'), sum2 = document.createElement('summary');
+      fold.className = 'cg-src-fold'; sum2.className = 'cg-src-btn'; sum2.textContent = 'Источник';
+      fold.append(sum2);
       for (const l of sum.lines) {
         const row = document.createElement('p'); row.className = 'cg-g-men';
         const b = document.createElement('b'); b.textContent = `${l.head}. `;
         row.append(b, l.text);
-        if (l.evidence) { const e = document.createElement('i'); e.className = `cg-ev cg-ev-${l.evidence}`; e.textContent = ` ${evidenceRu(l.evidence)}`; row.append(e); }
-        if (l.source) { const c = document.createElement('small'); c.textContent = ` ${l.source}`; row.append(c); }
         box.append(row);
+        if (l.evidence || l.source) {
+          const q = document.createElement('p'); q.className = 'cg-g-men';
+          const hb = document.createElement('b'); hb.textContent = `${l.head}: `;
+          q.append(hb, [l.evidence ? evidenceRu(l.evidence) : '', l.source ?? ''].filter(Boolean).join(' — '));
+          fold.append(q);
+        }
       }
+      if (fold.childElementCount > 1) box.append(fold);
       el.querySelector('.cg-g-src')!.after(box);
     }
     el.hidden = false;

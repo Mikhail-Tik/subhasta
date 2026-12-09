@@ -26,7 +26,7 @@
 .cg-fm-on .cg-fm-line{opacity:1}
 .cg-fm-line p{margin:0;font:400 max(.9rem,13px)/1.45 var(--sans);color:rgba(242,236,225,.9);text-wrap:balance}
 .cg-fm-line b{display:block;margin-bottom:.2rem;font:500 clamp(1.15rem,2.1vh,1.6rem)/1.2 var(--serif);color:var(--parchment)}
-.cg-fm-line figcaption{margin-top:.4rem;font:400 max(.62rem,9.5px)/1.4 var(--mono);letter-spacing:.04em;color:rgba(242,236,225,.6)}
+.cg-fm-line figcaption{margin-top:.45rem;font:400 max(.62rem,9.5px)/1.4 var(--mono);letter-spacing:.04em;color:rgba(242,236,225,.6)}
 .cg-fm-when{color:var(--gold)}
 
 /* the run of the film, on the lower band */

@@ -10,9 +10,10 @@ import * as THREE from 'three';
 import { formatDual } from '../core/calendar';
 import type { EraIndex } from '../core/era';
 import { SHELF_NAMES } from '../core/shelves';
-import { type Find, type Moment, EVIDENCE_NAME, findsAt, nextOf } from '../core/finds';
+import { type Find, type Moment, findsAt, nextOf } from '../core/finds';
 import { type EntityRef, type Link, entityOf } from '../core/links';
 import { llToVec } from '../core/math';
+import { sourceButton } from './source';
 import { type Mark, FindMarks, markUnder } from '../globe/findmarks';
 
 /** The ground's own world, as field3d/view.ts hands it out: its scene and camera, and a place of the map in its metres. */
@@ -130,15 +131,16 @@ export function mountFinds(host: HTMLElement, ix: EraIndex, finds: Find[], act: 
       act.dirty();
       return;
     }
-    const src = ix.provenance(f.provenance), next = nextOf(ix, f);
+    const next = nextOf(ix, f);
     card.replaceChildren();
     const shut = el('button', 'cg-find-close', '×'); shut.type = 'button'; shut.setAttribute('aria-label', 'Закрыть находку');
     shut.addEventListener('click', close);
     const when = formatDual(f.day as `${number}-${number}-${number}`, f.dayEnd as `${number}-${number}-${number}` | undefined, ' г.', ix.dual);
-    card.append(el('p', 'cg-find-kick', `Находка · ${f.label}`), shut, el('p', 'cg-find-text', f.text),
-      el('p', 'cg-find-src', `${when} ${[src.author_or_institution, src.title].filter(Boolean).join('. ')}, ${src.citation_detail} [${src.certainty}]`));
+    /* the find's day stays with its words; the edition, the page, the marks and how firm it is are its «Источник» */
+    const line = el('p', 'cg-find-src', `${when} · `);
+    line.append(sourceButton(ix, { about: f.label, provenance: [f.provenance], evidence: f.evidence }));
+    card.append(el('p', 'cg-find-kick', `Находка · ${f.label}`), shut, el('p', 'cg-find-text', f.text), line);
     const foot = el('div', 'cg-find-foot');
-    foot.append(el('span', `cg-find-mark cg-find-${f.evidence}`, EVIDENCE_NAME[f.evidence]));
     if (next) {
       const to = entityOf(ix, next.to), b = el('button', 'cg-find-next', `Куда дальше · ${next.label}: ${to?.title ?? ''}`);
       b.type = 'button';

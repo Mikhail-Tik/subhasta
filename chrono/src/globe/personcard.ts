@@ -11,6 +11,7 @@
 import type { EraIndex } from '../core/era';
 import { formatDualDay, isoToJdn, jdnToIso } from '../core/calendar';
 import type { Evidence, PersonFigure, Provenance } from '../types/chronoglobe';
+import { sourceButton } from '../ui/source';
 import './personcard.css';
 
 const EV: Record<Evidence, string> = { documented: 'подтверждено', mentioned: 'упоминается', reconstruction: 'реконструкция' };
@@ -83,12 +84,12 @@ export class PersonCard {
       return;
     }
     const ix = this.ix, iso = jdnToIso(key), dual = ix.dual;
-    const src = (pv: Provenance): HTMLElement => { const s = ix.provenance(pv); return el('small', 'cg-pc-src', `${s.author_or_institution ? `${s.author_or_institution}. ` : ''}${s.title.split(' — ')[0]}. ${s.citation_detail} · ${s.certainty}`); };
+    /* a line is the story; its edition, page, marks and how firm it is unfold under it from a small «Источник» */
     const line = (head: string, text: string, pv?: Provenance, ev?: Evidence): HTMLElement => {
       const row = el('p', 'cg-pc-line');
       row.append(el('b', '', `${head} `), text);
-      if (ev) row.append(el('i', `cg-ev cg-ev-${ev}`, EV[ev]));
-      if (pv) row.append(src(pv));
+      if (pv) { row.append(' '); row.append(sourceButton(ix, { provenance: [pv], ...(ev ? { evidence: ev } : {}) })); }
+      else if (ev === 'reconstruction') row.append(el('i', `cg-ev cg-ev-${ev}`, EV[ev]));
       return row;
     };
     const x = el('button', 'cg-pc-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Закрыть'); x.addEventListener('click', () => this.hide());
