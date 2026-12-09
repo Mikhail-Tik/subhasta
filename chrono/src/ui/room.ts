@@ -22,7 +22,11 @@ import type {
 import { uniformSvg, weaponSvg } from './drawings';
 import { type IndexKind, type Route, hashOf, pinsOf, routeOfHash } from './roomdoor';
 export type { Route } from './roomdoor';
+import { lifeText } from './lifetext';
+import { sourceButton } from './source';
 import './styles/room.css';
+
+
 
 /** What the room may ask of the globe and the film. */
 export interface RoomActions {
@@ -353,6 +357,9 @@ export class Room {
     return m;
   }
   private source(p: Provenance, full = false): HTMLElement {
+    /* under a line of the story: one touch, unfolding under it (решение автора проекта 8 декабря 2026 г.); the full lines stand
+       only in a page's own «Источники» */
+    if (!full) { const line = el('p', 'cg-card-src'); line.append(sourceButton(this.ix, { provenance: [p] })); return line; }
     const s = this.ix.provenance(p), line = el('p', 'cg-card-src');
     line.append(el('b', '', SOURCE_NAME[s.source_type]), document.createTextNode(sentences(s.author_or_institution, s.title, s.citation_detail)), this.mark(s.certainty));
     if (full && s.url) { const a = el('a', 'cg-a cg-r-out', 'Где прочитано'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; line.append(a); }
@@ -500,8 +507,15 @@ export class Room {
     const p = this.ix.people.get(id);
     if (!p) return this.missing();
     this.head(this.side(p.side), p.name, [p.nameOriginal, p.rank].filter(Boolean).join(' · ') || undefined);
-    const life = [p.born && `род. ${p.born}`, p.died && `ум. ${p.died}`].filter(Boolean).join(' — ');
-    if (life) this.body.append(el('p', 'cg-r-life', life));
+    const life = [p.born && `род. ${lifeText(p.born)}`, p.died && `ум. ${lifeText(p.died)}`].filter(Boolean).join(' — ');
+    if (life) {
+      const row = el('p', 'cg-r-life', life);
+      /* the dates as the research reads them, with where they were read and where sources part: behind «Источник» */
+      if (lifeText(p.born ?? '') !== (p.born ?? '') || lifeText(p.died ?? '') !== (p.died ?? '')) {
+        row.append(' ', sourceButton(this.ix, { about: p.name, provenance: [p.roleProvenance], note: [p.born && `Рождение: ${p.born}.`, p.died && `Смерть: ${p.died}.`].filter(Boolean).join(' ') }));
+      }
+      this.body.append(row);
+    }
     const fix = this.ix.personAt(p.id, this.day);
     const acts = el('div', 'cg-r-acts');
     if (fix) {
