@@ -189,6 +189,74 @@
    "url": "https://archive.org/details/rostopchinskieafishi1812goda66",
    "host": "facsimile",
    "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Орфография осовременена."
+  },
+  "the-annual-register-4c4ab7": {
+   "source_type": "archival_doc",
+   "author_or_institution": "The Annual Register",
+   "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1812. London, 1813",
+   "year": 1813,
+   "url": "https://archive.org/details/s25id13211900",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive. Раздел «State Papers» имеет свою пагинацию со звёздочкой (*324, *326…); выдержки сверены по изображению страницы."
+  },
+  "m-i-bogdanovich-3cb636": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "М. И. Богданович",
+   "title": "История Отечественной войны 1812 года, по достоверным источникам. Т. 2. СПб., 1859",
+   "year": 1859,
+   "url": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo72",
+   "host": "facsimile"
+  },
+  "metternich-papiere-1880-1": {
+   "source_type": "memoir",
+   "author_or_institution": "К. В. Л. фон Меттерних; изд. Р. Меттерних-Виннебург, сост. А. фон Клинковстрём",
+   "title": "Aus Metternich's nachgelassenen Papieren. Th. 1, Bd. 1. Wien: W. Braumüller, 1880 (Autobiographische Denkschrift)",
+   "year": 1880,
+   "url": "https://archive.org/details/ausmetternichsna01mettuoft",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive (экземпляр Университета Торонто); выдержка сверена по изображению страницы. Слова Наполеона в издании приведены по-французски."
+  },
+  "andreossy-constantinople-1828": {
+   "source_type": "memoir",
+   "author_or_institution": "А.-Ф. Андреосси, посол Франции в Константинополе",
+   "title": "Constantinople et le Bosphore de Thrace, pendant les années 1812, 1813 et 1814, et pendant l'année 1826. Paris: Th. Barrois et B. Duprat; J. S. Merlin, 1828",
+   "year": 1828,
+   "url": "https://books.google.com/books?id=S2IOAAAAQAAJ",
+   "host": "facsimile",
+   "note": "Постраничная копия Google Books; выдержка сверена по изображению страницы."
+  },
+  "batyushkov-opyty-1817-2": {
+   "source_type": "literary_work",
+   "author_or_institution": "К. Н. Батюшков",
+   "title": "Опыты в стихах и прозе. Ч. 2. Стихи. СПб.: в типографии Н. Греча, 1817",
+   "year": 1817,
+   "url": "https://archive.org/details/opytyvstihahiprozech2stihi30",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; строки сверены по изображению страницы, орфография осовременена."
+  },
+  "loc-2006684701": {
+   "source_type": "museum_catalog",
+   "author_or_institution": "Library of Congress, Prints and Photographs Division",
+   "title": "An imperial Bonne Bouche or the dinner at Tilsit. [England]: Pubd. July 1807 by Walker, No. 7 Cornhill — запись собрания (British Cartoon Prints Collection)",
+   "url": "https://www.loc.gov/pictures/item/2006684701/",
+   "host": "museum",
+   "note": "Запись Библиотеки Конгресса; описание — по каталогу М. Д. Джордж (British Museum, Catalogue of Political and Personal Satires, v. 8, no. 10751), сама библиотека помечает его как непроверенное. Лист не оцифрован: изображения нет. «No known restrictions on publication»."
+  },
+  "loc-2006687884": {
+   "source_type": "museum_catalog",
+   "author_or_institution": "Library of Congress, Prints and Photographs Division",
+   "title": "The allies entering Paris and downfall of tyranney. [England]: Pub April 20 1814 by S W Fores, 50 Picadilli — запись собрания (British Cartoon Prints Collection)",
+   "url": "https://www.loc.gov/pictures/item/2006687884/",
+   "host": "museum",
+   "note": "Запись Библиотеки Конгресса; описание — по каталогу М. Д. Джордж (v. 9, no. 12228), помеченное библиотекой как непроверенное. Лист не оцифрован: изображения нет. «No known restrictions on publication»."
+  },
+  "loc-2003665068": {
+   "source_type": "museum_catalog",
+   "author_or_institution": "Library of Congress, Prints and Photographs Division",
+   "title": "Entrevue de Napoleon et de François II après la bataille d'Austerlitz (4 décembre 1805). Гравюра Ф. Делануа по рисунку Жирарде, [1838–1841] — запись собрания",
+   "url": "https://www.loc.gov/pictures/item/2003665068/",
+   "host": "museum",
+   "note": "Запись Библиотеки Конгресса (заглавие — по листу; «Galeries historiques de Versailles», Paris: Ch. Gavard, 1838–1841). Изображение (LC-DIG-pga-08760) не открыто: подпись листа — по записи. «No known restrictions on publication»."
   }
  },
  "chapters": [
@@ -2506,6 +2574,358 @@
     "status": "confirmed",
     "by": "second reading",
     "note": "Распознанный текст и изображение страницы (/page/539; месяц — по колонтитулу «[November» с. 538): слова совпали."
+   }
+  },
+  {
+   "id": "austro-french-alliance-14-march-1812",
+   "chapter": "eve",
+   "region": "vienna",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1812-03-14",
+   "evidence": "documented",
+   "headline": "Австрия обещает Наполеону тридцать тысяч солдат",
+   "context": "Союзный договор Австрии с Францией подписали в Париже герцог Бассано и князь Шварценберг. Статья VIII велит держать союз в тайне, ратификации — обменять в Вене. Английский текст — по Annual Register за 1812 год.",
+   "excerpt": {
+    "text": "Art. 4. The succour stipulated by the preceding article shall be composed of 30,000 men (24,000 infantry, and 6,000 cavalry,) constantly kept up to the war establishment, and of a park of 60 pieces of cannon.",
+    "lang": "en",
+    "translation": "Ст. 4. Помощь, условленная предыдущей статьёй, составит 30 000 человек (24 000 пехоты и 6 000 конницы), постоянно содержимых по военному штату, и парк из 60 орудий.",
+    "translator": "перевод редакции"
+   },
+   "source": "the-annual-register-4c4ab7",
+   "citation_detail": "State Papers, с. *326 (ст. 4); подписи и дата «Done and signed at Paris, March 14, 1812» — с. *327",
+   "flag": "V",
+   "people": [
+    "napoleon",
+    "francis-i",
+    "schwarzenberg"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Изображение страниц (листы 629–630 копии, колонтитулы «*326», «*327»): слова статьи 4 и строка даты совпали с распознанным текстом. Издание даёт дату только по новому стилю; старый стиль — расчёт календаря."
+   }
+  },
+  {
+   "id": "metternich-dresden-may-1812",
+   "chapter": "eve",
+   "region": "vienna",
+   "lens": "geopolitics",
+   "kind": "witness",
+   "form": "memoir",
+   "date_ns": "1812-05-17",
+   "date_ns_end": "1812-05-28",
+   "later": true,
+   "evidence": "mentioned",
+   "headline": "Дрезден: Наполеон открывает Меттерниху план войны",
+   "context": "В Дрезден к Наполеону съехались император Франц и князья Рейнского союза; с Францем — министр Меттерних. Его записка о беседе издана в Вене в 1880 году. Дни в Дрездене — 5 (17) — 16 (28) мая, по Богдановичу.",
+   "excerpt": {
+    "text": "Mon entreprise est une de celles dont la patience renferme la solution. Le triomphe appartiendra au plus patient. Je vais ouvrir la campagne en passant le Niemen. Elle aura son terme à Smolensk et à Minsk. C'est là que je m'arrêterai.",
+    "lang": "fr",
+    "speaker": "Наполеон",
+    "addressee": "К. фон Меттерних",
+    "translation": "Моё предприятие из тех, разгадка которых — в терпении. Победа достанется самому терпеливому. Я открою кампанию переходом через Неман. Окончится она в Смоленске и Минске. Там я остановлюсь.",
+    "translator": "перевод редакции"
+   },
+   "source": "metternich-papiere-1880-1",
+   "citation_detail": "Th. 1, Bd. 1, с. 125. Подтверждений нет, кроме записки самого Меттерниха. Даты: М. И. Богданович, История Отечественной войны 1812 года, т. 1 (СПб., 1859), с. 86 — Франц и Меттерних в Дрездене на другой день после Наполеона, 5 (17) мая; с. 88 — Наполеон выехал 28 мая н. ст.",
+   "flag": "V",
+   "place": {
+    "name": "Дрезден",
+    "lat": 51.0504,
+    "lng": 13.7373
+   },
+   "people": [
+    "napoleon",
+    "francis-i"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Изображение страницы (лист 146 копии, колонтитул «125»): французские слова совпали. Даты — по изображениям страниц 86 и 88 т. 1 Богдановича (archive.org, istorijaotechestvennojvojny1812godapodo6, листы 105 и 107). День беседы в записке не назван: узел охватывает дни встречи."
+   }
+  },
+  {
+   "id": "orebro-sweden-britain-18-july-1812",
+   "chapter": "neman",
+   "region": "stockholm",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1812-07-18",
+   "evidence": "documented",
+   "headline": "Эребро: Швеция и Англия заключают мир",
+   "context": "В тот же день и там же, в Эребро, подписан мир России с Англией — «6th (18) July, 1812»: за спиной Наполеона складывается союз. Статья III шведско-английского договора — по английскому тексту Annual Register.",
+   "excerpt": {
+    "text": "III. If, in resentment of the present pacification […], any power whatsoever make war upon Sweden, his majesty the king of the united kingdom of Great Britain and Ireland, engages to take measures, in concert with his majesty the king of Sweden, for the security and independence of his states.",
+    "lang": "en",
+    "translation": "III. Если в отместку за настоящее замирение […] какая бы то ни было держава начнёт войну против Швеции, его величество король Соединённого королевства Великобритании и Ирландии обязуется принять меры, в согласии с его величеством королём шведским, для безопасности и независимости его владений.",
+    "translator": "перевод редакции"
+   },
+   "source": "the-annual-register-4c4ab7",
+   "citation_detail": "State Papers, с. *324 (ст. III); «Done at Orebro, on the 18th of July, 1812» — с. *325; русско-английский мир «Done at Orebro, the 6th (18) July, 1812» — с. *324",
+   "flag": "V",
+   "place": {
+    "name": "Эребро",
+    "lat": 59.2741,
+    "lng": 15.2066,
+    "modern": "Эребру"
+   },
+   "people": [
+    "charles-xiii",
+    "prince-regent"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Изображение страниц (листы 627–628 копии, колонтитулы «324*», «*325»): слова статьи III (пропуск […] — «and the re-establishment of the good intercourse between the two countries»), строка «Done at Orebro, on the 18th of July, 1812» и дата русско-английского договора в двух стилях совпали."
+   }
+  },
+  {
+   "id": "abo-karl-johan-alexander-1812",
+   "chapter": "smolensk",
+   "region": "stockholm",
+   "lens": "geopolitics",
+   "kind": "context",
+   "form": "record",
+   "date_ns": "1812-08-27",
+   "date_ns_end": "1812-08-31",
+   "evidence": "mentioned",
+   "headline": "Або: Александр I и шведский принц скрепляют союз",
+   "context": "15 (27) августа в Або на фрегате приходит наследный принц шведский, 18 (30) августа подписана конвенция. Наутро, на смотре русских войск, принц говорит царю — так в пересказе историка М. И. Богдановича (1859).",
+   "excerpt": {
+    "text": "Если же Вы будете побеждены, Европа подвергнется порабощению; все государи будут подчинены произволу Наполеона; лучше быть простым пахарем, нежели властвовать на таких унизительных условиях",
+    "lang": "ru",
+    "speaker": "Карл Юхан, наследный принц шведский",
+    "addressee": "Александр I"
+   },
+   "source": "m-i-bogdanovich-3cb636",
+   "citation_detail": "т. 2, с. 27 (прибытие принца 15 (27) августа), с. 28 (конвенция 18 (30) августа), с. 29 (слова принца, примеч. 19). Подтверждений нет, кроме: пересказ Богдановича по источнику его примечания 19",
+   "flag": "V",
+   "place": {
+    "name": "Або",
+    "lat": 60.4518,
+    "lng": 22.2666,
+    "modern": "Турку"
+   },
+   "people": [
+    "alexander-i",
+    "karl-johan"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Изображение страниц (листы 36 и 38 копии, колонтитулы «27», «29»): даты и слова принца совпали с распознанным текстом."
+   }
+  },
+  {
+   "id": "andreossy-plague-constantinople-1812",
+   "chapter": "maloyaroslavets",
+   "region": "constantinople",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "memoir",
+   "date_ns": "1812-10-01",
+   "date_precision": "month",
+   "date_ns_end": "1812-11-30",
+   "later": true,
+   "evidence": "mentioned",
+   "headline": "Константинополь: чума уносит две тысячи жизней в день",
+   "context": "Французский посол граф Андреосси прибыл в столицу султана 25 июля 1812 года и застал чуму. Пока Великая армия уходит от Москвы, Константинополь хоронит своих мёртвых. Записки изданы в Париже в 1828 году.",
+   "excerpt": {
+    "text": "La contagion fit depuis des progrès si rapides, que, pendant les mois d'octobre et de novembre, le nombre des Turcs seulement, morts victimes de ce fléau, fut de deux mille environ par jour : cet état violent de la maladie dura soixante-dix jours.",
+    "lang": "fr",
+    "speaker": "А.-Ф. Андреосси",
+    "translation": "С тех пор зараза шла так быстро, что в октябре и ноябре одних только турок умирало от этого бедствия около двух тысяч в день; такое неистовство болезни длилось семьдесят дней.",
+    "translator": "перевод редакции"
+   },
+   "source": "andreossy-constantinople-1828",
+   "citation_detail": "гл. XIII «De la Peste qui a régné à Constantinople en 1812», с. 178. Подтверждений нет, кроме записок Андреосси",
+   "flag": "V",
+   "place": {
+    "name": "Константинополь",
+    "lat": 41.0082,
+    "lng": 28.9784,
+    "modern": "Стамбул"
+   },
+   "people": [
+    "mahmud-ii"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Изображение страницы (лист 229 копии Google Books, колонтитул «178»): слова совпали; день прибытия посла на той же странице — «25 juillet 1812»."
+   }
+  },
+  {
+   "id": "vienna-congress-act-art-1",
+   "chapter": "vienna",
+   "region": "vienna",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1815-06-09",
+   "evidence": "documented",
+   "headline": "Акт Венского конгресса: герцогство Варшавское — России",
+   "context": "28 мая (9 июня) 1815 года в Вене подписан главный трактат конгресса. Первая же статья отдаёт России бóльшую часть герцогства Варшавского. Русский текст — по Полному собранию законов.",
+   "excerpt": {
+    "text": "Герцогство Варшавское, за исключением тех областей и округов, коим в нижеследующих статьях положено иное назначение, навсегда присоединяется к Российской Империи. Оно в силу своей Конституции будет в неразрывной с Россиею связи, и во владении Его Величества Императора Всероссийского, Наследников Его и преемников на вечные времена.",
+    "lang": "ru"
+   },
+   "source": "psz-1-t33",
+   "citation_detail": "т. 33, № 25863, с. 146 (ст. 1); заглавие и дата «Мая 28 / Июня 9» — с. 144",
+   "flag": "V",
+   "place": {
+    "name": "Вена",
+    "lat": 48.2082,
+    "lng": 16.3738
+   },
+   "people": [
+    "alexander-i",
+    "francis-i"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Изображение страниц (листы 143 и 145 копии, колонтитулы «144», «146»): заглавие акта, дата в двух стилях и слова статьи 1 совпали."
+   }
+  },
+  {
+   "id": "batyushkov-perekhod-cherez-rein",
+   "chapter": "leipzig",
+   "region": "army",
+   "lens": "literature",
+   "kind": "reflection",
+   "form": "poem",
+   "date_ns": "1814-01-01",
+   "date_precision": "year",
+   "later": true,
+   "evidence": "documented",
+   "headline": "Батюшков: «Мы здесь, о Реин, здесь!»",
+   "context": "Издатель «Опытов» (1817) предупреждает: многие стихи написаны «посреди шума лагерей». «Переход через Рейн», помеченный 1814 годом, — голос всадника, чей конь отделился от строя к реке.",
+   "excerpt": {
+    "text": "Мы здесь, о Реин, здесь! ты видишь блеск мечей!\nТы слышишь шум полков, и новых коней ржанье,\nУра победы и взыванье\nИдущих, скачущих к тебе богатырей.",
+    "lang": "ru",
+    "speaker": "К. Н. Батюшков"
+   },
+   "source": "batyushkov-opyty-1817-2",
+   "citation_detail": "ч. 2, с. 238; заглавие «Переход через Рейн, 1814» — оглавление, с. 233; «посреди шума лагерей» — предуведомление издателя",
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Изображение страниц (листы 253, 248 и 15 копии; колонтитул «238», оглавление): строки, заглавие и год совпали. В строке 2 — «шум полков» (распознанный текст давал «подков»)."
+   }
+  },
+  {
+   "id": "london-dinner-at-tilsit-1807",
+   "chapter": "tilsit",
+   "region": "london",
+   "lens": "arts",
+   "kind": "reflection",
+   "form": "print",
+   "date_ns": "1807-07-01",
+   "date_precision": "month",
+   "evidence": "documented",
+   "headline": "Лондон смеётся над Тильзитом",
+   "context": "Мир ещё свеж, а лондонский издатель Уокер уже продаёт сатиру: Наполеон и Александр в мундирах за круглым обеденным столом, у француза — огромная треуголка, шляпа русского лежит на полу.",
+   "source": "loc-2006684701",
+   "citation_detail": "шифр PC 1 - 10751 (A size); выходные данные листа «Pubd. July 1807 by Walker, No. 7 Cornhill» — по записи",
+   "flag": "S",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.5074,
+    "lng": -0.1278
+   },
+   "people": [
+    "napoleon",
+    "alexander-i"
+   ],
+   "artwork": {
+    "maker": "Неизвестный художник; издатель Уокер (Walker), Лондон",
+    "title": "An imperial Bonne Bouche or the dinner at Tilsit («Императорское лакомство, или Обед в Тильзите»)",
+    "date": "июль 1807",
+    "medium": "Сатирический печатный лист",
+    "collection": "Библиотека Конгресса (США), отдел эстампов и фотографий",
+    "inventory": "PC 1 - 10751 (A size)",
+    "kind": "print"
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Запись Библиотеки Конгресса прочитана дважды (заглавие, выходные данные, шифр, условия публикации). Сам лист не оцифрован и не просмотрен."
+   }
+  },
+  {
+   "id": "london-allies-entering-paris-1814",
+   "chapter": "paris",
+   "region": "london",
+   "lens": "arts",
+   "kind": "reflection",
+   "form": "print",
+   "date_ns": "1814-04-20",
+   "evidence": "documented",
+   "headline": "Лондон, 20 апреля: лист «Союзники входят в Париж»",
+   "context": "Через три недели после взятия Парижа лавка Форса на Пикадилли продаёт новый лист: царь въезжает в город верхом, рядом скачет офицер с обнажённой саблей, похожий на Блюхера.",
+   "source": "loc-2006687884",
+   "citation_detail": "шифр PC 1 - 12228 (A size); выходные данные «Pub April 20 1814 by S W Fores, 50 Picadilli» — по записи",
+   "flag": "S",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.5074,
+    "lng": -0.1278
+   },
+   "people": [
+    "alexander-i"
+   ],
+   "artwork": {
+    "maker": "Неизвестный художник; издатель С. У. Форс (S. W. Fores), Лондон",
+    "title": "The allies entering Paris and downfall of tyranney («Союзники входят в Париж, и тирания пала»)",
+    "date": "20 апреля 1814",
+    "medium": "Сатирический печатный лист",
+    "collection": "Библиотека Конгресса (США), отдел эстампов и фотографий",
+    "inventory": "PC 1 - 12228 (A size)",
+    "kind": "print"
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Запись Библиотеки Конгресса прочитана дважды (заглавие, выходные данные, шифр, описание по Джордж). Сам лист не оцифрован и не просмотрен."
+   }
+  },
+  {
+   "id": "versailles-entrevue-austerlitz-1805",
+   "chapter": "austerlitz",
+   "region": "army",
+   "lens": "arts",
+   "kind": "reflection",
+   "form": "print",
+   "date_ns": "1805-12-04",
+   "later": true,
+   "evidence": "documented",
+   "headline": "Наполеон и Франц II: свидание после Аустерлица",
+   "context": "Через два дня после битвы Наполеон принимает побеждённого императора Франца. Лист из «Исторических галерей Версаля» (1838–1841): гравировал Ф. Делануа по рисунку Жирарде.",
+   "source": "loc-2003665068",
+   "citation_detail": "шифр PGA - Delannoy (F.)--Entrevue de Napoleon ... (B size); LC-DIG-pga-08760; надписи листа «Galrie. histque. de Versailles», «Dessiné par Girardet» — по записи",
+   "flag": "S",
+   "people": [
+    "napoleon",
+    "francis-i"
+   ],
+   "artwork": {
+    "maker": "Ф. Делануа (гравюра) по рисунку Жирарде",
+    "title": "Entrevue de Napoleon et de François II après la bataille d'Austerlitz (4 décembre 1805)",
+    "date": "1838–1841",
+    "medium": "Гравюра, лист «Galeries historiques de Versailles»",
+    "collection": "Библиотека Конгресса (США), отдел эстампов и фотографий",
+    "inventory": "LC-DIG-pga-08760",
+    "kind": "print"
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Запись Библиотеки Конгресса прочитана дважды (заглавие, гравёр, надписи листа, шифр, условия публикации). Изображение листа не открыто."
    }
   }
  ],

@@ -173,10 +173,11 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   };
 
   /* «В это же время» in every scene of a film (core/sametime.ts, ui/sametime.ts): on the globe beside the caption; in a battle's or
-     a town's film in its titles' corner, under the day. A touch on a line: the globe looks at its place; in a film, its page in the
-     reading room. Paused, the ribbon offers the whole day — the sheet «В это же время». */
+     a town's film in its titles' corner, under the day. A touch on a line: the film goes to the line's moment (a document of another
+     day of these weeks takes the film to its day) and the globe looks at its place; in a film, its page in the reading room. Paused,
+     the ribbon offers the whole day — the sheet «В это же время». */
   const globeRibbon = new SameTimeRibbon('globe', {
-    go: (l) => { if (l.at) { stage.glance(l.at.lat, l.at.lng); touched(); } else withRoom((r) => r.go(l.open as Route)); },
+    go: (l) => { seekDay(l.day); if (l.at) { stage.glance(l.at.lat, l.at.lng); touched(); } else withRoom((r) => r.go(l.open as Route)); },
     all: () => dock.open('sync'),
   });
   shell.element.append(globeRibbon.element);

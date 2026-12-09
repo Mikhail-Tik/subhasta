@@ -1,5 +1,15 @@
 [
  {
+  "id": "andreossy-constantinople-1828",
+  "sourceType": "memoir",
+  "authorOrInstitution": "А.-Ф. Андреосси, посол Франции в Константинополе",
+  "title": "Constantinople et le Bosphore de Thrace, pendant les années 1812, 1813 et 1814, et pendant l'année 1826. Paris: Th. Barrois et B. Duprat; J. S. Merlin, 1828",
+  "year": 1828,
+  "url": "https://books.google.com/books?id=S2IOAAAAQAAJ",
+  "host": "facsimile",
+  "note": "Постраничная копия Google Books; выдержка сверена по изображению страницы."
+ },
+ {
   "id": "batyushkov-opyty",
   "sourceType": "literary_work",
   "authorOrInstitution": "К. Н. Батюшков",
@@ -7,6 +17,16 @@
   "url": "https://rvb.ru/batyushkov/0stihi/01opyt/01eleg/038.htm",
   "host": "academic_edition",
   "note": "Комментарий: Благой Д. Д. // Батюшков К. Н. Сочинения. М.; Л.: Academia, 1934. С. 466–467."
+ },
+ {
+  "id": "batyushkov-opyty-1817-2",
+  "sourceType": "literary_work",
+  "authorOrInstitution": "К. Н. Батюшков",
+  "title": "Опыты в стихах и прозе. Ч. 2. Стихи. СПб.: в типографии Н. Греча, 1817",
+  "year": 1817,
+  "url": "https://archive.org/details/opytyvstihahiprozech2stihi30",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; строки сверены по изображению страницы, орфография осовременена."
  },
  {
   "id": "bulgakov-rosarkhiv-2011",
@@ -161,6 +181,33 @@
   "host": "academic_edition"
  },
  {
+  "id": "loc-2003665068",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Library of Congress, Prints and Photographs Division",
+  "title": "Entrevue de Napoleon et de François II après la bataille d'Austerlitz (4 décembre 1805). Гравюра Ф. Делануа по рисунку Жирарде, [1838–1841] — запись собрания",
+  "url": "https://www.loc.gov/pictures/item/2003665068/",
+  "host": "museum",
+  "note": "Запись Библиотеки Конгресса (заглавие — по листу; «Galeries historiques de Versailles», Paris: Ch. Gavard, 1838–1841). Изображение (LC-DIG-pga-08760) не открыто: подпись листа — по записи. «No known restrictions on publication»."
+ },
+ {
+  "id": "loc-2006684701",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Library of Congress, Prints and Photographs Division",
+  "title": "An imperial Bonne Bouche or the dinner at Tilsit. [England]: Pubd. July 1807 by Walker, No. 7 Cornhill — запись собрания (British Cartoon Prints Collection)",
+  "url": "https://www.loc.gov/pictures/item/2006684701/",
+  "host": "museum",
+  "note": "Запись Библиотеки Конгресса; описание — по каталогу М. Д. Джордж (British Museum, Catalogue of Political and Personal Satires, v. 8, no. 10751), сама библиотека помечает его как непроверенное. Лист не оцифрован: изображения нет. «No known restrictions on publication»."
+ },
+ {
+  "id": "loc-2006687884",
+  "sourceType": "museum_catalog",
+  "authorOrInstitution": "Library of Congress, Prints and Photographs Division",
+  "title": "The allies entering Paris and downfall of tyranney. [England]: Pub April 20 1814 by S W Fores, 50 Picadilli — запись собрания (British Cartoon Prints Collection)",
+  "url": "https://www.loc.gov/pictures/item/2006687884/",
+  "host": "museum",
+  "note": "Запись Библиотеки Конгресса; описание — по каталогу М. Д. Джордж (v. 9, no. 12228), помеченное библиотекой как непроверенное. Лист не оцифрован: изображения нет. «No known restrictions on publication»."
+ },
+ {
   "id": "manifest-1812-07-06-neb",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Александр I (текст А. С. Шишкова)",
@@ -188,6 +235,16 @@
   "year": 1939,
   "url": "https://feb-web.ru/feb/pushkin/serial/v39/v39-125-.htm?cmd=p",
   "host": "academic_edition"
+ },
+ {
+  "id": "metternich-papiere-1880-1",
+  "sourceType": "memoir",
+  "authorOrInstitution": "К. В. Л. фон Меттерних; изд. Р. Меттерних-Виннебург, сост. А. фон Клинковстрём",
+  "title": "Aus Metternich's nachgelassenen Papieren. Th. 1, Bd. 1. Wien: W. Braumüller, 1880 (Autobiographische Denkschrift)",
+  "year": 1880,
+  "url": "https://archive.org/details/ausmetternichsna01mettuoft",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive (экземпляр Университета Торонто); выдержка сверена по изображению страницы. Слова Наполеона в издании приведены по-французски."
  },
  {
   "id": "moore-byron-1830-v1",
