@@ -89,6 +89,8 @@ export class Director {
   private readonly left = el('span', 'cg-fm-left');
   private readonly sync = el('button', 'cg-fm-sync');
   private readonly exit = el('button', 'cg-fm-exit', 'Выйти из фильма');
+  /** the titles' corner under the day: the page puts its ribbon «В это же время» here (ui/sametime.ts) */
+  readonly same = el('div', 'cg-fm-same');
   private readonly eye = new THREE.Vector3();
   private last: Pose | null = null;
   private lastM = Number.NaN;
@@ -258,7 +260,7 @@ export class Director {
     const kick = el('p', 'cg-fm-kick');
     kick.append(el('span', 'cg-fm-name', name), this.kick);
     /* how the film is made (the shots chosen by the editors, the pace of its time) is said in «О проекте и источниках» */
-    head.append(kick, this.time, this.date);
+    head.append(kick, this.time, this.date, this.same);
     this.line.setAttribute('aria-live', 'polite');
     /* the bar: play, the run of the film with a tick a phase, the time left, the day's synchrony when paused, the way out */
     this.play.type = 'button'; this.play.append(el('i', ''));

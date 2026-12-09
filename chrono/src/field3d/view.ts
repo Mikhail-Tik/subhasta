@@ -1603,6 +1603,8 @@ export class FieldView {
       return g.contains(q.x, q.z) ? { x: q.x, y: g.heightAt(q.x, q.z), z: q.z } : null;
     } };
   }
+  /** The film's titles' corner, while a film plays: the page's ribbon «В это же время» goes there. */
+  get filmSlot(): HTMLElement | null { return this.film?.same ?? null; }
   /** The view's sheets, for the page to frame (ui/dock.ts): the card «Вид и слои», a picked record, the lesson on the ground. */
   get panels(): { card: HTMLElement; pick: HTMLElement; lesson: HTMLElement | null } {
     return { card: this.card, pick: this.pickCard, lesson: this.groundLesson?.element ?? null };

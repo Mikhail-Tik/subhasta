@@ -60,6 +60,8 @@
    «Часы» and «Вид» while the film plays, so no sheet opens empty) */
 .cg-filming .cg-ts,.cg-filming .cg-chip,.cg-filming .cg-g-clean,.cg-filming .cg-g-caption,.cg-filming .cg-g-lesson,
 .cg-filming .cg-g-marks,.cg-filming .cg-find-rings{display:none!important}
+/* the day's synchrony is the page's ribbon in the titles' corner (ui/sametime.ts): paused, it offers the whole day */
+.cg-fm-sync{display:none!important}
 .cg-filming .cg-g-verse{top:calc(max(var(--band),var(--strip-b,0px)) + 1.4rem);bottom:auto}
 .cg-filming .cg-g-has-lesson .cg-g-verse,.cg-filming.cg-g-has-lesson .cg-g-verse{left:auto;right:var(--side)}
 /* «Только поле» in the film: the titles go too, the bands and the picture stay */

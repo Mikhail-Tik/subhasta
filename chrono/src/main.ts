@@ -24,6 +24,7 @@ import type { See } from './core/fieldpauses';
 import type { FindsLayer } from './ui/finds';
 import type { EntityRef } from './core/links';
 import type { LatLng } from './core/math';
+import { sameTimeOf } from './core/sametime';
 import { readGrounds } from './field3d/manifest';
 import type { FieldView } from './field3d/view';
 import type { Spot } from './globe/spots';
@@ -43,6 +44,7 @@ import type { LinksPanel } from './ui/links';
 import type { PausePanel } from './ui/pause';
 import type { Room } from './ui/room';
 import { pinsOf, routeOfHash, type Route } from './ui/roomdoor';
+import { SameTimeRibbon } from './ui/sametime';
 import { ScrollTrack } from './ui/scroll';
 import { SOURCE_EVENT, type SourceNote, SourceSheet } from './ui/source';
 import { Shell } from './ui/shell';
@@ -166,6 +168,58 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     syncDay(m);
     dock.open('sync');
   };
+
+  /* «В это же время» in every scene of a film (core/sametime.ts, ui/sametime.ts): on the globe beside the caption; in a battle's or
+     a town's film in its titles' corner, under the day. A touch on a line: the globe looks at its place; in a film, its page in the
+     reading room. Paused, the ribbon offers the whole day — the sheet «В это же время». */
+  const globeRibbon = new SameTimeRibbon('globe', {
+    go: (l) => { if (l.at) { stage.glance(l.at.lat, l.at.lng); touched(); } else withRoom((r) => r.go(l.open as Route)); },
+    all: () => dock.open('sync'),
+  });
+  shell.element.append(globeRibbon.element);
+  const filmRibbon = new SameTimeRibbon('film', {
+    go: (l) => withRoom((r) => r.go(l.open as Route)),
+    all: () => openSameTime(fieldBar.value),
+  });
+  let globeSameKey = '';
+  const globeSame = (frame: Frame): void => {
+    const key = `${Math.floor(frame.day)}|${frame.key.index}|${ix.has('synchrony') ? 1 : 0}`;
+    if (key !== globeSameKey) {
+      globeSameKey = key; shell.stale();
+      /* two lines over the globe (it keeps its room: CLAUDE.md, раздел 3), up to three in a film's titles' corner */
+      globeRibbon.set(sameTimeOf(ix, frame.day, frame.where.coord ?? frame.at, frame.chapterIndex, 2), key);
+    }
+    /* it comes up once the scene's own line is in, and leaves with it (a function of the frame, as the titles are) */
+    const o = Math.max(0, Math.min(1, (frame.titles - 0.55) / 0.45)), op = (o * o * (3 - 2 * o)).toFixed(3);
+    if (globeRibbon.element.style.opacity !== op) { globeRibbon.element.style.opacity = op; globeRibbon.element.classList.toggle('cg-st-quiet', o < 0.5); }
+    globeRibbon.paused(!clock.playing);
+  };
+  /** On a phone the ribbon stands over the caption and over the camera's chip; on a wide screen the styles place it. Asked whenever
+   *  the titles' room is measured again (a new scene, «Подробнее», a panel, a turn of the phone). */
+  const placeGlobeSame = (): void => {
+    const e = globeRibbon.element;
+    if (!narrow.matches) { e.style.removeProperty('bottom'); return; }
+    let top = innerHeight;
+    for (const sel of ['.cg-film', '.cg-chip-alt']) {
+      const x = shell.element.querySelector<HTMLElement>(sel);
+      if (!x || x.hidden || getComputedStyle(x).display === 'none') continue;
+      const r = x.getBoundingClientRect();
+      if (r.height && r.top < top) top = r.top;
+    }
+    e.style.bottom = `${Math.round(innerHeight - top + 10)}px`;
+  };
+  const filmSame = (on: boolean): void => {
+    if (!on) { filmRibbon.element.remove(); filmRibbon.clear(); return; }
+    const slot = ground?.filmSlot;
+    if (slot) { slot.append(filmRibbon.element); filmSameAt(fieldBar.value); }
+  };
+  const filmSameAt = (m: number): void => {
+    const b = stage.battle, day = battleDay(m);
+    if (!b || Number.isNaN(day)) return;
+    filmRibbon.set(sameTimeOf(ix, day, b.centre, sampleFrame(ix, ix.tOfDay(day)).chapterIndex), `${Math.floor(day)}|${b.id}|${ix.has('synchrony') ? 1 : 0}`);
+  };
+  /* the grid's headlines come with its shelf: the ribbons read the moment again */
+  ix.onShelf((shelf) => { if (shelf !== 'synchrony') return; globeSameKey = ''; if (filming) filmSameAt(fieldBar.value); });
   /** The ground at 1:1; `film`: the battle's film from its first phase once the ground is up. */
   let groundAsk = 0, fieldEngine: typeof import('./field3d/view') | null = null;
   const openGround = (film = false): void => {
@@ -194,10 +248,10 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       sameTime: (mm) => openSameTime(mm),
       inset: () => insets,
       strip: fieldBar.slot, seconds: fieldBar.seconds, tools: shell.tools,
-      playing: (on) => fieldBar.showPlaying(on),
+      playing: (on) => { fieldBar.showPlaying(on); filmRibbon.paused(!on); },
       sheet: (open) => { if (open) dock.open('pick'); else if (dock.current === 'pick') dock.close(); },
       onClean: (on) => { if (on) dock.close(); remeasure(); },
-      onFilm: (on) => { filming = on; refresh(); },
+      onFilm: (on) => { filming = on; filmSame(on); refresh(); },
     });
     shell.element.classList.add('cg-on-ground');
     ground.setLesson(lesson);
@@ -230,7 +284,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     dirty = true;
   };
   const fieldBar = new FieldBar(shell.element, ix.dual, key, {
-    minutes: (m) => { stage.battleMinutes = m; ground?.setMinutes(m); tactics?.update(m); groundLink(); syncDay(m); findsMoment(); dirty = true; },
+    minutes: (m) => { stage.battleMinutes = m; ground?.setMinutes(m); tactics?.update(m); groundLink(); syncDay(m); findsMoment(); if (filming) filmSameAt(m); dirty = true; },
     details: (id) => withRoom((r) => r.go({ kind: 'battle', id })),
     touched,
     phases: () => dock.open('hours'),
@@ -483,7 +537,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /* after the first frame, when the browser rests, the scripts of the navigator and the room come in; they are built on first use */
   const warm = (): void => {
     const idle = window.requestIdleCallback ?? ((f: () => void): number => window.setTimeout(f, 1500));
-    idle(() => { import('./ui/contents').catch(() => {}); import('./ui/room').catch(() => {}); });
+    /* and the synchrony grid's shelf: the ribbon «В это же время» reads its headlines */
+    idle(() => { import('./ui/contents').catch(() => {}); import('./ui/room').catch(() => {}); ix.need('synchrony').catch(() => {}); });
   };
   /** Something asks the room for a page: at once when it is in, when it comes otherwise. */
   function withRoom(fn: (r: Room) => void): void {
@@ -649,10 +704,11 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (dock.current === 'contents') dock.open('contents');
   };
   shell.extraKeep = () => {
+    placeGlobeSame();
     const boxes = [];
     const r = dock.rect;
     if (r) boxes.push({ x: r.left, y: r.top, w: r.width, h: r.height });
-    for (const el of [altimeter.element, fieldBar.strip, links?.element, pauses?.element]) {
+    for (const el of [altimeter.element, fieldBar.strip, links?.element, pauses?.element, globeRibbon.shown ? globeRibbon.element : null]) {
       if (!el || el.hidden) continue;
       const b = el.getBoundingClientRect();
       if (b.width) boxes.push({ x: b.left - 8, y: b.top - 6, w: b.width + 16, h: b.height + 12 });
@@ -705,6 +761,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     dirty = false;
     const frame = clock.update(dt);
     shell.update(frame);
+    globeSame(frame);
     entry.update(frame, clock.playing || wantPlay);
     roomFollows(frame);
     links?.update(frame.day); pauses?.update(frame, clock.playing); findsMoment();
