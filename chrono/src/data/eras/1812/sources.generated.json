@@ -104,6 +104,36 @@
   "host": "academic_edition"
  },
  {
+  "id": "hansard-23",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Парламент Соединённого Королевства",
+  "title": "The Parliamentary Debates from the Year 1803 to the Present Time. Vol. XXIII (May–July 1812). London: T. C. Hansard",
+  "year": 1812,
+  "url": "https://archive.org/details/parliamentary-debates_may-july-1812_23",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Ссылка — по столбцам издания."
+ },
+ {
+  "id": "hansard-24",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Парламент Соединённого Королевства",
+  "title": "The Parliamentary Debates from the Year 1803 to the Present Time. Vol. XXIV (November 1812 – March 1813). London: T. C. Hansard",
+  "year": 1813,
+  "url": "https://archive.org/details/parliamentary-debates_november-1812-march-1813_24",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Ссылка — по столбцам издания."
+ },
+ {
+  "id": "jqa-memoirs-v2",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Дж. К. Адамс (посланник США в Петербурге); изд. Ч. Ф. Адамс",
+  "title": "Memoirs of John Quincy Adams, Comprising Portions of His Diary from 1795 to 1848. Vol. II. Philadelphia: J. B. Lippincott, 1874",
+  "year": 1874,
+  "url": "https://archive.org/details/memoirsofjohnqui02adam",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Даты дневника — по новому стилю."
+ },
+ {
   "id": "krylov-pss",
   "sourceType": "literary_work",
   "authorOrInstitution": "И. А. Крылов",
@@ -158,6 +188,16 @@
   "year": 1939,
   "url": "https://feb-web.ru/feb/pushkin/serial/v39/v39-125-.htm?cmd=p",
   "host": "academic_edition"
+ },
+ {
+  "id": "moore-byron-1830-v1",
+  "sourceType": "memoir",
+  "authorOrInstitution": "Дж. Г. Байрон; Т. Мур",
+  "title": "Letters and Journals of Lord Byron: with Notices of His Life, by Thomas Moore. Vol. 1. New York: J. & J. Harper, 1830",
+  "year": 1830,
+  "url": "https://archive.org/details/lettersjournalso01byro",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение)."
  },
  {
   "id": "paris-capitulation-1814",
@@ -216,6 +256,26 @@
   "year": 1959,
   "host": "academic_edition",
   "note": "Сверено по электронному изданию Русской виртуальной библиотеки (rvb.ru), которое воспроизводит печатное с его страницами."
+ },
+ {
+  "id": "richardson-messages-v2",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Президент Соединённых Штатов; сост. Дж. Д. Ричардсон",
+  "title": "A Compilation of the Messages and Papers of the Presidents. Vol. 2. New York: Bureau of National Literature, [1897]",
+  "year": 1897,
+  "url": "https://archive.org/details/messagespaperspr02unitiala",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Сквозная пагинация томов; текст прокламации — по Annals of Congress, как указано в издании."
+ },
+ {
+  "id": "rostopchin-afishi-1889",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Ф. В. Ростопчин; ред. В. И. Саитов",
+  "title": "Ростопчинские афиши 1812 года. СПб., 1889",
+  "year": 1889,
+  "url": "https://archive.org/details/rostopchinskieafishi1812goda66",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Орфография осовременена."
  },
  {
   "id": "rostopchin-vozzvanie-1812",
@@ -284,6 +344,15 @@
   "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand2",
   "host": "facsimile",
   "note": "Текст статьи приведён так, как его даёт Богданович; орфография осовременена."
+ },
+ {
+  "id": "wellington-dispatches-v9",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "А. Уэлсли, граф Веллингтон; сост. Дж. Гарвуд",
+  "title": "The Dispatches of Field Marshal the Duke of Wellington… Vol. IX. London: J. Murray, 1834–1839",
+  "url": "https://archive.org/details/dispatchesoffie09welluoft",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение)."
  },
  {
   "id": "zhukovsky-ss4",

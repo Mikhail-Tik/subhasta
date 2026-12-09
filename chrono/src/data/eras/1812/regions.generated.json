@@ -148,6 +148,64 @@
   ]
  },
  {
+  "id": "london",
+  "name": "Лондон",
+  "kind": "capital",
+  "place": {
+   "name": "Лондон",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   }
+  },
+  "activeIn": [
+   "eve",
+   "berezina"
+  ]
+ },
+ {
+  "id": "washington",
+  "name": "Вашингтон",
+  "kind": "capital",
+  "place": {
+   "name": "Вашингтон",
+   "coord": {
+    "lat": 38.8899,
+    "lng": -77.009
+   }
+  },
+  "activeIn": [
+   "neman"
+  ]
+ },
+ {
+  "id": "spain",
+  "name": "Испания",
+  "kind": "abroad",
+  "place": {
+   "name": "Кадис",
+   "coord": {
+    "lat": 36.5271,
+    "lng": -6.2886
+   }
+  },
+  "activeIn": [
+   "smolensk"
+  ],
+  "stands": [
+   {
+    "chapterId": "smolensk",
+    "place": {
+     "name": "Саламанка",
+     "coord": {
+      "lat": 40.9651,
+      "lng": -5.664
+     }
+    }
+   }
+  ]
+ },
+ {
   "id": "petersburg",
   "name": "Петербург",
   "kind": "capital",
@@ -163,6 +221,7 @@
    "neman",
    "smolensk",
    "borodino",
+   "moscow",
    "tarutino",
    "maloyaroslavets",
    "berezina"

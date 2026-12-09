@@ -127,6 +127,68 @@
    "url": "https://archive.org/details/sochinenijaaspushkinat1liricheskies0",
    "host": "facsimile",
    "note": "Постраничная копия Internet Archive; строки сверены по изображению страницы, орфография осовременена. Редактор издания по копии не установлен."
+  },
+  "hansard-23": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Парламент Соединённого Королевства",
+   "title": "The Parliamentary Debates from the Year 1803 to the Present Time. Vol. XXIII (May–July 1812). London: T. C. Hansard",
+   "year": 1812,
+   "url": "https://archive.org/details/parliamentary-debates_may-july-1812_23",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Ссылка — по столбцам издания."
+  },
+  "hansard-24": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Парламент Соединённого Королевства",
+   "title": "The Parliamentary Debates from the Year 1803 to the Present Time. Vol. XXIV (November 1812 – March 1813). London: T. C. Hansard",
+   "year": 1813,
+   "url": "https://archive.org/details/parliamentary-debates_november-1812-march-1813_24",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Ссылка — по столбцам издания."
+  },
+  "moore-byron-1830-v1": {
+   "source_type": "memoir",
+   "author_or_institution": "Дж. Г. Байрон; Т. Мур",
+   "title": "Letters and Journals of Lord Byron: with Notices of His Life, by Thomas Moore. Vol. 1. New York: J. & J. Harper, 1830",
+   "year": 1830,
+   "url": "https://archive.org/details/lettersjournalso01byro",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение)."
+  },
+  "jqa-memoirs-v2": {
+   "source_type": "memoir",
+   "author_or_institution": "Дж. К. Адамс (посланник США в Петербурге); изд. Ч. Ф. Адамс",
+   "title": "Memoirs of John Quincy Adams, Comprising Portions of His Diary from 1795 to 1848. Vol. II. Philadelphia: J. B. Lippincott, 1874",
+   "year": 1874,
+   "url": "https://archive.org/details/memoirsofjohnqui02adam",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Даты дневника — по новому стилю."
+  },
+  "richardson-messages-v2": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Президент Соединённых Штатов; сост. Дж. Д. Ричардсон",
+   "title": "A Compilation of the Messages and Papers of the Presidents. Vol. 2. New York: Bureau of National Literature, [1897]",
+   "year": 1897,
+   "url": "https://archive.org/details/messagespaperspr02unitiala",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Сквозная пагинация томов; текст прокламации — по Annals of Congress, как указано в издании."
+  },
+  "wellington-dispatches-v9": {
+   "source_type": "archival_doc",
+   "author_or_institution": "А. Уэлсли, граф Веллингтон; сост. Дж. Гарвуд",
+   "title": "The Dispatches of Field Marshal the Duke of Wellington… Vol. IX. London: J. Murray, 1834–1839",
+   "url": "https://archive.org/details/dispatchesoffie09welluoft",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение)."
+  },
+  "rostopchin-afishi-1889": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Ф. В. Ростопчин; ред. В. И. Саитов",
+   "title": "Ростопчинские афиши 1812 года. СПб., 1889",
+   "year": 1889,
+   "url": "https://archive.org/details/rostopchinskieafishi1812goda66",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Орфография осовременена."
   }
  },
  "chapters": [
@@ -2077,6 +2139,349 @@
     "status": "confirmed",
     "by": "second reading",
     "note": "Распознанный текст и изображение страницы (лист 158, колонтитул «150 Записки»): слова совпали; пропуски — «который надлежало наблюдать в собраниях Коронованных Глав» и «для избежания могущих возникнуть недоразумений, каковым в прежние времена бывало много примеров»."
+   }
+  },
+  {
+   "id": "hansard-perceval-11-may-1812",
+   "chapter": "eve",
+   "region": "london",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1812-05-11",
+   "evidence": "documented",
+   "headline": "Лондон: в палате общин застрелен первый министр",
+   "context": "11 мая 1812 года, вестибюль палаты общин: убит Спенсер Персиваль, глава правительства, которое ведёт войну с Наполеоном. Запись парламентских прений того же дня.",
+   "excerpt": {
+    "text": "…at about a quarter past five o’clock the report of a pistol shot was heard in the House and Gallery […]. It was immediately discovered that Mr. Perceval, on entering the lobby of the House, was shot by a person of the name of Bellingham",
+    "lang": "en",
+    "translation": "…около четверти шестого в зале и на галерее раздался пистолетный выстрел […]. Тотчас выяснилось, что в мистера Персиваля, входившего в вестибюль палаты, стрелял человек по имени Беллингем",
+    "translator": "перевод редакции"
+   },
+   "source": "hansard-23",
+   "citation_detail": "т. XXIII, стб. 165",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.4995,
+    "lng": -0.1248
+   },
+   "people": [],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (лист 94, столбцы 165–166, «May 11, 1812»): слова совпали; пропуск — описание шума в зале."
+   }
+  },
+  {
+   "id": "byron-awoke-famous-1812",
+   "chapter": "eve",
+   "region": "london",
+   "lens": "literature",
+   "kind": "witness",
+   "form": "memoir",
+   "date_ns": "1812-01-01",
+   "date_precision": "year",
+   "evidence": "mentioned",
+   "headline": "Байрон: «Проснулся знаменитым»",
+   "context": "1812 год: в Лондоне выходят первые песни «Паломничества Чайльд-Гарольда». Т. Мур в жизнеописании поэта приводит его собственную запись. Один очевидец — сам поэт.",
+   "excerpt": {
+    "text": "I awoke one morning and found myself famous.",
+    "lang": "en",
+    "speaker": "Дж. Г. Байрон",
+    "translation": "Однажды утром я проснулся и узнал, что знаменит.",
+    "translator": "перевод редакции"
+   },
+   "source": "moore-byron-1830-v1",
+   "citation_detail": "т. 1, с. 255",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.5074,
+    "lng": -0.1278
+   },
+   "people": [],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (/page/255): слова совпали. Год — по колонтитулу «A. D. 1812» соседней страницы."
+   }
+  },
+  {
+   "id": "madison-proclamation-war-1812",
+   "chapter": "neman",
+   "region": "washington",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "manifesto",
+   "date_ns": "1812-06-15",
+   "date_precision": "month",
+   "evidence": "documented",
+   "headline": "Вашингтон: Соединённые Штаты объявляют войну Британии",
+   "context": "Через шесть дней после перехода Наполеона через Неман за океаном начинается другая война. Прокламация президента Мэдисона по акту Конгресса от 18 июня 1812 года.",
+   "excerpt": {
+    "text": "Whereas the Congress of the United States, by virtue of the constituted authority vested in them, have declared by their act bearing date the 18th day of the present month that war exists between the United Kingdom of Great Britain and Ireland and the dependencies thereof and the United States of America and their Territories",
+    "lang": "en",
+    "translation": "Поскольку Конгресс Соединённых Штатов властью, данной ему конституцией, объявил своим актом от 18-го числа сего месяца, что между Соединённым Королевством Великобритании и Ирландии с его владениями и Соединёнными Штатами Америки с их территориями существует война",
+    "translator": "перевод редакции"
+   },
+   "source": "richardson-messages-v2",
+   "citation_detail": "т. 2, с. 497",
+   "place": {
+    "name": "Вашингтон",
+    "lat": 38.8899,
+    "lng": -77.009
+   },
+   "people": [
+    "madison"
+   ],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (лист 79, колонтитул «497»): слова совпали. День самой прокламации стоит на следующей странице и не прочитан: дата узла — июнь 1812 г."
+   }
+  },
+  {
+   "id": "jqa-niemen-news-28-june-1812",
+   "chapter": "neman",
+   "region": "petersburg",
+   "lens": "geopolitics",
+   "kind": "witness",
+   "form": "diary",
+   "date_ns": "1812-06-28",
+   "evidence": "mentioned",
+   "headline": "Петербург узнаёт: французы перешли Неман",
+   "context": "Американский посланник Джон Куинси Адамс записывает, что сказал ему секретарь французского посольства перед отъездом: курьер из Вильны доскакал за 47 часов.",
+   "excerpt": {
+    "text": "He told me that a courier had arrived last night from Wilna in forty-seven hours, with the news that hostilities had commenced—that the French had crossed the Niemen or Memel River at Kovno, which we found upon the great Russian map.",
+    "lang": "en",
+    "translation": "Он сказал мне, что вчера вечером из Вильны за сорок семь часов прибыл курьер с вестью, что военные действия начались: французы перешли Неман, или Мемель, у Ковно, — мы нашли его на большой русской карте.",
+    "translator": "перевод редакции"
+   },
+   "source": "jqa-memoirs-v2",
+   "citation_detail": "т. II, с. 382 (запись 28 июня)",
+   "place": {
+    "name": "Петербург",
+    "lat": 59.94,
+    "lng": 30.31,
+    "modern": "Санкт-Петербург"
+   },
+   "people": [
+    "napoleon"
+   ],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (/page/382): слова совпали."
+   }
+  },
+  {
+   "id": "wellington-salamanca-24-july-1812",
+   "chapter": "smolensk",
+   "region": "spain",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "report",
+   "date_ns": "1812-07-24",
+   "evidence": "documented",
+   "headline": "Испания: Веллингтон доносит о победе при Саламанке",
+   "context": "Пока русские армии идут на соединение к Смоленску, в Испании союзная армия разбивает маршала Мармона. Донесение Веллингтона военному министру лорду Батерсту.",
+   "excerpt": {
+    "text": "My aide de camp, Captain Lord Clinton, will present to your Lordship this account of a victory which the allied troops under my command gained in a general action, fought near Salamanca on the evening of the 22nd instant",
+    "lang": "en",
+    "translation": "Мой адъютант капитан лорд Клинтон представит вашей светлости это донесение о победе, которую союзные войска под моим начальством одержали в генеральном сражении под Саламанкой вечером 22-го сего месяца",
+    "translator": "перевод редакции"
+   },
+   "source": "wellington-dispatches-v9",
+   "citation_detail": "т. IX, с. 301",
+   "place": {
+    "name": "Саламанка",
+    "lat": 40.9651,
+    "lng": -5.664
+   },
+   "people": [],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (лист 308, колонтитул «Flores de Avila. 301»): слова совпали."
+   }
+  },
+  {
+   "id": "jqa-te-deum-bucharest-26-july-1812",
+   "chapter": "smolensk",
+   "region": "petersburg",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "diary",
+   "date_ns": "1812-07-26",
+   "evidence": "mentioned",
+   "headline": "Казанский собор: молебен о мире с Турцией, рядом Кутузов",
+   "context": "Армии отходят, но в Петербурге служат благодарственный молебен о Бухарестском мире. Адамс видит в соборе того, кто этот мир подписал.",
+   "excerpt": {
+    "text": "At ten this morning, the hour appointed for the celebration of the Te Deum for the peace concluded with the Ottoman Porte, I went with Mr. Smith to the Kazan Church […]. I saw there General Koutouzof, who signed the peace",
+    "lang": "en",
+    "translation": "В десять утра, в час, назначенный для благодарственного молебна о мире с Оттоманской Портой, я с мистером Смитом пошёл в Казанский собор […]. Я видел там генерала Кутузова, который подписал этот мир",
+    "translator": "перевод редакции"
+   },
+   "source": "jqa-memoirs-v2",
+   "citation_detail": "т. II, с. 393 (запись 26 июля)",
+   "place": {
+    "name": "Петербург, Казанский собор",
+    "lat": 59.9342,
+    "lng": 30.3245,
+    "modern": "Санкт-Петербург"
+   },
+   "people": [
+    "kutuzov"
+   ],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (/page/393; месяц — по колонтитулу «[July» с. 392): слова совпали."
+   }
+  },
+  {
+   "id": "jqa-us-war-news-6-aug-1812",
+   "chapter": "smolensk",
+   "region": "petersburg",
+   "lens": "geopolitics",
+   "kind": "witness",
+   "form": "diary",
+   "date_ns": "1812-08-06",
+   "evidence": "mentioned",
+   "headline": "Через шесть недель: весть о войне Америки доходит до Петербурга",
+   "context": "В Петербург привозят нью-йоркскую газету от 22 июня с посланием президента Мэдисона Конгрессу. Американский посланник узнаёт о войне своей страны с Британией.",
+   "excerpt": {
+    "text": "Mr. Proud dined with us, and brought with him the New York Commercial Advertiser of 22d June, containing the message from the President of the United States to Congress […] recommending a declaration of war",
+    "lang": "en",
+    "translation": "Мистер Прауд обедал у нас и привёз «Нью-Йорк коммершл эдвертайзер» от 22 июня с посланием президента Соединённых Штатов Конгрессу […], где он советует объявить войну",
+    "translator": "перевод редакции"
+   },
+   "source": "jqa-memoirs-v2",
+   "citation_detail": "т. II, с. 396 (запись 6 августа)",
+   "place": {
+    "name": "Петербург",
+    "lat": 59.94,
+    "lng": 30.31,
+    "modern": "Санкт-Петербург"
+   },
+   "people": [
+    "madison"
+   ],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (/page/396, колонтитул «[August»): слова совпали."
+   }
+  },
+  {
+   "id": "rostopchin-afisha-16-31-aug-1812",
+   "chapter": "moscow",
+   "region": "moscow",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "broadsheet",
+   "date_ns": "1812-09-12",
+   "evidence": "documented",
+   "headline": "Афиша Ростопчина: «Я завтра рано еду к светлейшему князю»",
+   "context": "Главнокомандующий в Москве граф Ф. В. Ростопчин накануне оставления города обещает москвичам скорую битву. «Светлейший князь» — М. И. Кутузов. Афиша от 31 августа (12 сентября).",
+   "excerpt": {
+    "text": "Я завтра рано еду к светлейшему князю, чтобы с ним переговорить, действовать и помогать войскам истреблять злодеев. Станем и мы из них дух искоренять и этих гостей к чорту отправлять.",
+    "lang": "ru",
+    "speaker": "Ф. В. Ростопчин"
+   },
+   "source": "rostopchin-afishi-1889",
+   "citation_detail": "№ XVI, с. 48",
+   "place": {
+    "name": "Москва",
+    "lat": 55.752,
+    "lng": 37.6175
+   },
+   "people": [
+    "rostopchin",
+    "kutuzov"
+   ],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (лист 57: «XVI», «31-го августа, 1812. Суббота.», номер страницы 48 в распознанном тексте): слова совпали."
+   }
+  },
+  {
+   "id": "jqa-moscow-rumours-25-sept-1812",
+   "chapter": "moscow",
+   "region": "petersburg",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "diary",
+   "date_ns": "1812-09-25",
+   "evidence": "mentioned",
+   "headline": "Петербург молчит о Москве: за слух метут улицы",
+   "context": "Через две недели после оставления Москвы правительство ещё ничего не объявило. Американский посланник записывает слухи и страх говорить.",
+   "excerpt": {
+    "text": "Nothing official has yet been published by the Government concerning the occupation of Moscow, and the rumors are innumerable. Several persons, it is said, have been made to sweep the streets for having said that Moscow was taken; so that the people are afraid of talking.",
+    "lang": "en",
+    "translation": "Правительство ещё ничего не объявило о занятии Москвы, а слухам нет числа. Говорят, нескольких человек заставили мести улицы за то, что они сказали, будто Москва взята; так что люди боятся говорить.",
+    "translator": "перевод редакции"
+   },
+   "source": "jqa-memoirs-v2",
+   "citation_detail": "т. II, с. 405 (запись 25 сентября)",
+   "place": {
+    "name": "Петербург",
+    "lat": 59.94,
+    "lng": 30.31,
+    "modern": "Санкт-Петербург"
+   },
+   "people": [
+    "kutuzov"
+   ],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (/page/405): слова совпали; день записи — по метке «25th.» распознанного текста, за ней — «27th.» (годовщина коронации)."
+   }
+  },
+  {
+   "id": "prince-regent-speech-30-nov-1812",
+   "chapter": "berezina",
+   "region": "london",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1812-11-30",
+   "evidence": "documented",
+   "headline": "Лондон: принц-регент о «воодушевлении русского народа»",
+   "context": "Речь принца-регента при открытии парламента. В той же речи — о войне, объявленной Соединёнными Штатами: три войны 1812 года в одном документе.",
+   "excerpt": {
+    "text": "The enthusiasm of the Russian nation has increased with the difficulties of the contest, and with the dangers with which they were surrounded. They have submitted to sacrifices of which there are few examples in the history of the world",
+    "lang": "en",
+    "translation": "Воодушевление русского народа росло вместе с трудностями борьбы и опасностями, которые его окружали. Он пошёл на жертвы, которым немного примеров в истории мира",
+    "translator": "перевод редакции"
+   },
+   "source": "hansard-24",
+   "citation_detail": "т. XXIV, стб. 13",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.4995,
+    "lng": -0.1248
+   },
+   "people": [
+    "prince-regent",
+    "alexander-i",
+    "madison"
+   ],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (лист 26, столбцы 13–14, «Nov. 30, 1812»): слова совпали; о войне с США — стб. 14 той же страницы."
    }
   }
  ],
