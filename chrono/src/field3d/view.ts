@@ -37,7 +37,7 @@ import { Smoke } from './smoke';
 import { Fire } from './fire';
 import { Blaze } from './blaze';
 import { Grass, Trees } from './trees';
-import { City, type CityCard } from './city';
+import { City, type CityCard, FRINGE } from './city';
 import { Life, type LifeCard, type LifeFile } from './life';
 import { buildLandmarks, landmarkNote } from './landmarks';
 import { CASTS, contactTexture, SunShadow } from './sunshadow';
@@ -320,6 +320,7 @@ export class FieldView {
       villages: villagePts,
       works: placed.filter((f) => ['fleche', 'redoubt', 'battery', 'height'].includes(f.kind)).map((f) => ({ ...local(f), r: 260 })),
       clear: plan?.city?.paving?.rect,
+      ...(plan?.city?.style === 'paris' ? { fade: FRINGE } : {}),
     }, plan);
     this.cover = cover;
     this.owned.push(cover);

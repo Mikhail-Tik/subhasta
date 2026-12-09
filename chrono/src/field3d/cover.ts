@@ -17,7 +17,18 @@ import type { Ground } from './ground';
 import type { PlanLayer } from './plan1812';
 
 export interface CoverPlace { x: number; z: number; r: number }
-export interface CoverInput { villages: CoverPlace[]; works: CoverPlace[]; /** a town's rectangle (west, north, east, south): no wood, shrub, meadow or village yards there — and so no lone trees on its squares and embankments (field3d/trees.ts plants them by the yards and the meadows); the town paints its own ground (field3d/ground.ts) and its gardens are not in the sources */ clear?: [number, number, number, number] }
+export interface CoverInput { villages: CoverPlace[]; works: CoverPlace[]; /** a town's rectangle (west, north, east, south): no wood, shrub, meadow or village yards there — and so no lone trees on its squares and embankments (field3d/trees.ts plants them by the yards and the meadows); the town paints its own ground (field3d/ground.ts) and its gardens are not in the sources */ clear?: [number, number, number, number];
+  /** the band (metres) in from the town's rectangle where the clearing ends along a ragged line, not the rectangle's ruled edge — a
+   *  plan cut by its sheet's frame (Paris, 1705), field3d/city.ts City.fringe; reconstruction. 0 or none: the rectangle itself */
+  fade?: number }
+
+/** a value noise 0..1 on a unit lattice, the same for the same point on every load */
+function vnoise(x: number, z: number): number {
+  const hash = (i: number, j: number): number => { const v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return v - Math.floor(v); };
+  const i = Math.floor(x), j = Math.floor(z), fx = x - i, fz = z - j, sx = fx * fx * (3 - 2 * fx), sz = fz * fz * (3 - 2 * fz);
+  const a = hash(i, j), b = hash(i + 1, j), c = hash(i, j + 1), d = hash(i + 1, j + 1);
+  return a + (b - a) * sx + (c - a) * sz + (a - b - c + d) * sx * sz;
+}
 
 export class Cover {
   readonly tex: THREE.DataTexture;
@@ -91,7 +102,11 @@ export class Cover {
     const cl = input.clear;
     if (cl) for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
       const x = g.x0 + i * g.dx, z = g.z0 + j * g.dz;
-      if (x > cl[0] && x < cl[2] && z > cl[1] && z < cl[3]) { const k = j * cols + i; wood[k] = 0; shrub[k] = 0; yard[k] = 0; meadow[k] = 0; }
+      if (!(x > cl[0] && x < cl[2] && z > cl[1] && z < cl[3])) continue;
+      const k = j * cols + i, fade = input.fade ?? 0;
+      /* how cleared: wholly, or towards the frame less and less along a ragged line (two scales of a fixed value noise) */
+      const keep = fade > 0 ? smooth(0, fade, Math.min(x - cl[0], cl[2] - x, z - cl[1], cl[3] - z) + (vnoise(x / 320, z / 320) - 0.5) * 260 + (vnoise(x / 90 + 7, z / 90) - 0.5) * 80) : 1;
+      wood[k] *= 1 - keep; shrub[k] *= 1 - keep; yard[k] *= 1 - keep; meadow[k] *= 1 - keep;
     }
     /* soft edges: one pass of a 3×3 mean */
     this.wood = blur(wood, cols, rows); this.meadow = blur(meadow, cols, rows); this.shrub = blur(shrub, cols, rows); this.yard = blur(yard, cols, rows);

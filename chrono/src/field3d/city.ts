@@ -87,7 +87,7 @@ interface Solid { poly: number[] | null; cx: number; cz: number; r: number; top:
 interface YardLot { A: XZ; ux: number; uz: number; nx: number; nz: number; t0: number; t1: number; D: number; kind: 'stone' | 'manor' | 'wood' | 'shop'; kg: boolean; bi: number; k: number; lot: number; near: boolean; contains: (x: number, z: number) => boolean; poly?: XZ[] }
 const CELL = 24;
 /* Paris: the band along the plan's frame where the houses thin into gardens (City.fringe), metres */
-const FRINGE = 420;
+export const FRINGE = 420;
 /* the near detail: tiles of 120 m, shown within 150 m of the eye */
 const TILE = 120, NEAR = 150;
 
