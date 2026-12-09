@@ -3,8 +3,12 @@
      node tools/measure.mjs            serves ../docs itself and opens chrono/index.html there (run `npm run pack` first)
      node tools/measure.mjs <url>      measures a page that is already being served
 
-   Walks the film in 40 steps and reports the heaviest frame by draw calls and triangles, the room the titles take on the screen
-   at their largest, and the page's weight; on the ground at 1:1, its draw calls from every view and whether a second of the
+   The weight by parts (the page is a first screen and parts read when they are needed, chrono/WORLD_STREAMING.md): the first
+   screen — the page and everything asked for before its first frame is drawn (the script, the styles, the fonts, the cartridge's
+   core, the world's rivers), the globe's relief pictures counted apart for the record; the heaviest single part (a script part,
+   a shelf of a cartridge, a grid of a ground); what opening the ground of Moscow reads, for the record; and the number of files
+   the preview artifact is published with. Then it walks the film in 40 steps and reports the heaviest frame by draw calls and
+   triangles, the room the titles take on the screen at their largest; on the ground at 1:1, its draw calls from every view and whether a second of the
    battle draws the same frame when the clock jumps to it as when it plays up to it (five seconds, hashes of the pixels). The
    titles are measured twice: by what covers the globe (every visible line of text, the doors into the film among them, and the
    whole strip of the timeline) — that figure has the budget — and by the boxes of their blocks, for the record. The budgets are
@@ -20,8 +24,9 @@ import { dirname, extname, join, normalize, sep } from 'node:path';
 const here = dirname(fileURLToPath(import.meta.url));
 const docs = join(here, '..', '..', 'docs');
 const pageFile = join(docs, 'chrono', 'index.html');
-const BUDGET = { calls: 120, pageKb: 2500, titlesShare: 0.15 };
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
+/* the first screen ≤ 1500 KB replaces the one page ≤ 2500 KB of before (CLAUDE.md, section 10: budgets only tighten) */
+const BUDGET = { calls: 120, firstKb: 1500, partKb: 1000, previewFiles: 200, titlesShare: 0.15 };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'audio/mp4', '.txt': 'text/plain; charset=utf-8' };
 
 function serve(root) {
   return new Promise((resolve) => {
@@ -31,7 +36,7 @@ function serve(root) {
       if (file !== root && !file.startsWith(root + sep)) { res.writeHead(403).end(); return; }
       if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
       if (!existsSync(file)) { res.writeHead(404).end(); return; }
-      res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
+      res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'content-length': statSync(file).size });
       createReadStream(file).pipe(res);
     });
     server.listen(0, '127.0.0.1', () => resolve(server));
@@ -51,13 +56,24 @@ async function launch() {
 }
 
 if (!existsSync(pageFile)) { console.error('no docs/chrono/index.html: run `npm run pack` first'); process.exit(1); }
-const pageKb = statSync(pageFile).size / 1024;
-const rows = [['page', `${pageKb.toFixed(0)} KB`, `≤ ${BUDGET.pageKb} KB`, pageKb <= BUDGET.pageKb]];
-/* the measured battlefields are read only when one is opened: their weight is for the record */
+const rows = [];
+const files = (dir) => (existsSync(dir) ? readdirSync(dir, { recursive: true, withFileTypes: true }).filter((d) => d.isFile()).map((d) => join(d.parentPath ?? d.path, d.name)) : []);
+/* every part read beside the page — a script part, a stylesheet, a shelf, the world's rivers, a ground's grid or lines — must stay
+   a file a slow link brings in a breath; pictures (the relief, the archive) and the voice are pictures and sound, not parts */
 const fieldDir = join(docs, 'img', 'relief', 'field');
+const parts = [...['assets', 'era', 'world'].flatMap((d) => files(join(docs, 'chrono', d))), ...files(fieldDir)].filter((f) => /\.(js|css|json|png)$/.test(f) && !/-city\d+\.png$/.test(f))
+  .map((f) => ({ f: f.slice(docs.length + 1), kb: statSync(f).size / 1024 })).sort((a, b) => b.kb - a.kb);
+if (parts.length) rows.push(['each part beside the page, heaviest', `${parts[0].kb.toFixed(0)} KB (${parts[0].f.split('/').pop()})`, `≤ ${BUDGET.partKb} KB`, parts[0].kb <= BUDGET.partKb]);
+/* the measured battlefields are read only when one is opened: their weight is for the record */
 if (existsSync(fieldDir)) {
   const kb = readdirSync(fieldDir).reduce((n, f) => n + statSync(join(fieldDir, f)).size, 0) / 1024;
-  rows.push(['battlefield relief, read on opening', `${kb.toFixed(0)} KB`, 'for the record', true]);
+  rows.push(['battlefield files, read on opening', `${kb.toFixed(0)} KB`, 'for the record', true]);
+}
+/* the preview artifact is published in one go: at most 255 files a publish, kept well under */
+const preview = join(here, '..', 'dist-artifact');
+if (existsSync(preview)) {
+  const n = files(preview).length;
+  rows.push(['files of the preview artifact', n, `≤ ${BUDGET.previewFiles}`, n <= BUDGET.previewFiles]);
 }
 
 const browser = await launch();
@@ -73,9 +89,25 @@ if (!browser) {
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 300)); });
   page.on('request', (r) => { if (!r.url().startsWith(new URL(url).origin) && !/^(data|blob):/.test(r.url())) outside.push(r.url()); });
   page.on('response', (r) => { if (r.status() >= 400) errors.push(`HTTP ${r.status()} ${r.url()}`); });
+  /* what a page reads: each request's start (ms since 1970, as the page's Date.now()) and its body */
+  const reads = (p) => {
+    const got = [];
+    p.on('requestfinished', async (q) => { try { const s = await q.sizes(); got.push({ url: q.url(), at: q.timing().startTime, kb: s.responseBodySize / 1024 }); } catch { /* gone with its page */ } });
+    return got;
+  };
+  const got = reads(page);
   await page.goto(url, { waitUntil: 'load' });
-  await page.waitForFunction(() => document.querySelector('.cg-ready'));
+  await page.waitForFunction(() => document.querySelector('.cg-ready') && window.__chrono?.firstFrame);
   await page.waitForTimeout(1500);
+  /* the first screen: the page and what was asked for before its first frame */
+  const first = await page.evaluate(() => window.__chrono.firstFrame);
+  const before = got.filter((g) => g.at <= first), picture = (g) => /\.(jpe?g|webp)(\?|$)/.test(g.url);
+  const firstKb = before.filter((g) => !picture(g)).reduce((n, g) => n + g.kb, 0), reliefKb = before.filter(picture).reduce((n, g) => n + g.kb, 0);
+  rows.push(
+    ['first screen: page, code, data, fonts', `${firstKb.toFixed(0)} KB (${before.filter((g) => !picture(g)).length} files)`, `≤ ${BUDGET.firstKb} KB`, firstKb <= BUDGET.firstKb],
+    ['first screen: the globe\'s relief pictures', `${reliefKb.toFixed(0)} KB`, 'for the record', true],
+  );
+  console.log(`first screen: ${before.filter((g) => !picture(g)).map((g) => `${g.url.split('/').pop().replace(/[-.][\w-]{8,10}\.(js|css|json|woff2)$/, '.$1')} ${g.kb.toFixed(0)}`).join(', ')}`);
   const result = await page.evaluate(async () => {
     const c = window.__chrono;
     const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -172,6 +204,16 @@ if (!browser) {
       same.push(a === b);
     }
   }
+  /* a view, for the record: what opening the ground of Moscow from its link reads, from a page of its own */
+  const view = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  view.setDefaultTimeout(240000);
+  const viewGot = reads(view);
+  view.on('pageerror', (e) => errors.push(String(e).slice(0, 300)));
+  await view.goto(url + '#ground-moscow', { waitUntil: 'load' });
+  const opened = await view.waitForFunction(() => document.querySelector('.cg-g-ready'), null, { timeout: 240000 }).then(() => true, () => false);
+  await view.waitForTimeout(1500);
+  const viewKb = viewGot.reduce((n, g) => n + g.kb, 0);
+  rows.push(['view: the ground of Moscow from its link', opened ? `${viewKb.toFixed(0)} KB (${viewGot.length} files)` : 'did not open', 'for the record', opened]);
   await browser.close();
   server?.close();
   rows.push(

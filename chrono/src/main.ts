@@ -350,7 +350,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /* ───── «Находки» (ui/finds.ts): the list is read from a file beside the page; without it the film plays as it did ───── */
   let finds: FindsLayer | null = null;
   const findsMoment = (): void => finds?.moment({ chapterId: clock.frame.key.chapter.id, battleId: stage.battle?.id ?? null, minute: stage.battle ? fieldBar.value : 0 });
-  /* read once the first frame is up: the rings are not part of it */
+  /* read once the first frame is drawn: the rings are not part of it */
   const loadFinds = (): void => {
     if (!FINDS[era]) return;
     Promise.all([fetch((window.__CHRONO_TEX ?? 'tex/') + FINDS[era]).then((r) => (r.ok ? r.json() : null)), import('./core/finds'), import('./ui/finds')]).then(([raw, { readFinds }, { mountFinds }]) => {
@@ -647,7 +647,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (!pausesAsk && clock.playing) readyPauses().catch(() => {});
     timeline.update(frame, clock.playing);
     stage.draw(frame, dt, shell.keep());
-    if (!firstFrame) firstFrame = Date.now();   /* the first screen is drawn: tools/measure.mjs weighs what was asked for before it */
+    /* the first screen is drawn (tools/measure.mjs weighs what was asked for before it); the finds' rings come after it */
+    if (!firstFrame) { firstFrame = Date.now(); loadFinds(); }
     showFollow();
     placeCard();
     altimeter.height(stage.distanceKm);
@@ -660,7 +661,6 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
 
   setPath();
   stage.load((done) => shell.progress(done)).then(() => {
-    loadFinds();
     shell.update(clock.frame);
     room?.update(clock.frame);
     timeline.update(clock.frame, false);
