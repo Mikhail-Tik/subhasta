@@ -2,25 +2,22 @@
    minute and the seconds — the same frame whatever was shown before; nobody jumps between two frames (one appears or leaves
    only at a lane's end); nobody stands in a house; the night empties the streets; the columns come in only on the day of the
    entry, the exodus's trains only before it. */
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { GROUNDS } from '../src/data/eras';
 import { City } from '../src/field3d/city';
-import { Ground, groundBytes, readGrounds } from '../src/field3d/ground';
+import { Ground, readGrounds } from '../src/field3d/ground';
 import { Life, type LifeFile } from '../src/field3d/life';
 import { readPlan } from '../src/field3d/plan1812';
+import { groundOf, planOf, relief } from './relief';
 
-const dir = join(__dirname, '..', '..', 'docs', 'img', 'relief');
-const read = (f: string): unknown => JSON.parse(new TextDecoder().decode(readFileSync(join(dir, f)))) as unknown;
 const m = readGrounds(GROUNDS['war-1812']).find((x) => x.battleId === 'moscow')!;
-const { heights, marks } = groundBytes(read(m.files.ground));
+const { heights, marks } = await groundOf(m);
 const g = new Ground(m, heights, marks);
-const plan = readPlan(read(m.files.ground.replace(/-ground\.json$/, '-plan1812.json')), g)!;
+const plan = readPlan(relief(planOf(m.files.ground)), g)!;
 const shared = { uTime: { value: 0 } } as Record<string, THREE.IUniform>;
 const city = new City(g, plan.city!, plan.masonry, new THREE.MeshBasicMaterial(), shared);
-const data = read('field/moscow-life.json') as LifeFile;
+const data = relief('field/moscow-life.json') as LifeFile;
 const life = new Life(g, plan.city!, data, shared, '1812-09-14', city.chimneys, (x, z) => city.solidAt(x, z));
 type A = { model: string; type: string; x: number; z: number };
 const agents = (): A[] => (life as unknown as { agents: A[] }).agents.map((a) => ({ model: a.model, type: a.type, x: a.x, z: a.z }));
