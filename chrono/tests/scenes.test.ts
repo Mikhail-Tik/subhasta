@@ -166,7 +166,6 @@ describe('a scene set up on its ground', async () => {
     expect(buffers(a)).toEqual(buffers(b));
     expect(a.group.children.length).toBeLessThanOrEqual(3);
     const fig = (a.group.children[1] as THREE.Mesh).geometry;
-    console.log("bastille scene triangles", fig.getIndex()!.count / 3);
     expect(fig.getIndex()!.count / 3).toBeLessThan(450_000);
     /* the artist stands in the open: not in a house, not in the moat */
     expect(bas.city!.solidAt(a.eye.x, a.eye.z)).toBe(false);

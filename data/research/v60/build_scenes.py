@@ -212,8 +212,8 @@ SCENES = [
    dict(kind='gun', n=1, at=[-22, 10.5], facing=325, note='Пушку катят по двору; дуло у гравёра смотрит влево, не на мост.'),
    dict(kind='civil', n=6, at=[-24, 8], spread=[3, 1.5], facing=105, mix=['man'], pose='push', note='Горожане налегают на колёса и лафет.'),
    dict(kind='civil', n=30, at=[42, -22], spread=[10, 5], facing=20, mix=['man'], arms=['pike', 'musket', 'none'], note='Дальняя толпа во дворе коменданта — за воротами, как в глубине листа.'),
-   dict(kind='smoke', n=10, at=[48, -4], spread=[16, 8], size=14, height=10, note='Дым у стен — от возов с горящей соломой, по тексту под гравюрой.'),
-   dict(kind='smoke', n=8, at=[70, 30], spread=[25, 20], size=20, height=30),
+   dict(kind='smoke', n=6, at=[50, -6], spread=[12, 6], size=7, height=6, note='Дым у стен — от возов с горящей соломой, по тексту под гравюрой.'),
+   dict(kind='smoke', n=6, at=[74, 34], spread=[22, 16], size=11, height=30),
   ],
   people=[],
   claims=[

@@ -8,9 +8,11 @@
    the houses burnt or whole at the minute, the army of the records, the air of the hour are the ground's own.
 
    The figures are put together from the army's builders (field3d/geometry.ts) and posed once, bone by bone: firing, ready, a musket
-   swung, carrying, climbing; riders at the charge, rearing, falling; men and horses lying. Colour comes from the package's plate
-   where the register names one, as a pattern and said so; everything else is an uncoloured engraving, hatched — the sheets
-   themselves are black and white. One mesh and one call for all of them, one for their shadows, one for the smoke.
+   swung, carrying, climbing; riders at the charge, rearing, falling; men and horses lying; townspeople of 1789 and of Moscow in
+   their dress, with pikes, muskets and axes. Colour comes from the package's plate where the register names one, as a pattern and
+   said so; what no plate names takes the army's neutral tone of its material (common.ts NEUTRAL), and the townspeople the tones
+   the sheet gives them — the sheets themselves are black and white. One mesh and one call for all of them, one for their
+   shadows, one for the smoke.
 
    Everything that moves is a function of the ground's clock (the crowd's uTime, the battle's seconds): a head that turns, a horse
    that tosses its head, a charge that bobs, smoke that rises and thins. Held, the scene is a still; played, the same frame comes
@@ -18,7 +20,7 @@
 import * as THREE from 'three';
 import type { UniformDrawing } from '../types/chronoglobe';
 import type { SceneGroup, SceneRecord } from '../core/scenes';
-import { AIR_GLSL, MATERIAL, fromPlate, type Palette } from './common';
+import { AIR_GLSL, MATERIAL, NEUTRAL, fromPlate, type Palette } from './common';
 import { B, Builder, HORSE, JOINT, P, PLAIN, cutOf, gun, headgear, horseBody, manArms, manHead, manLegs, manTrunk, musket, rider, type Headgear } from './geometry';
 
 /** What the scene needs of the ground (FieldView.world). */
@@ -75,28 +77,30 @@ function footman(b: Builder, pose: NonNullable<SceneGroup['pose']>, hat: Headgea
   if (pose === 'fire') {
     /* the musket levelled at the right shoulder, the left hand under the barrel, the head down to the stock */
     m.set(B.musket, move(0.12, 1.4, 0.06).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2 + 0.03)));
-    const ur = turn(SH_R, 'x', -1.25).multiply(turn(SH_R, 'z', 0.25)); m.set(B.upperArmR, ur); m.set(B.foreArmR, ur.clone().multiply(turn(EL_R, 'x', -0.9)));
-    const ul = turn(SH_L, 'x', -1.45).multiply(turn(SH_L, 'z', -0.35)); m.set(B.upperArmL, ul); m.set(B.foreArmL, ul.clone().multiply(turn(EL_L, 'x', -0.25)));
+    /* (a positive turn about x brings an arm forward: the man faces −z) — the right elbow out, the hand at the lock; the left arm
+       forward under the barrel */
+    const ur = turn(SH_R, 'x', 1.1).multiply(turn(SH_R, 'z', 0.4)); m.set(B.upperArmR, ur); m.set(B.foreArmR, ur.clone().multiply(turn(EL_R, 'x', 0.7)));
+    const ul = turn(SH_L, 'x', 1.45).multiply(turn(SH_L, 'z', 0.3)); m.set(B.upperArmL, ul); m.set(B.foreArmL, ul.clone().multiply(turn(EL_L, 'x', 0.2)));
     m.set(B.head, turn(JOINT.neck, 'x', 0.18).multiply(turn(JOINT.neck, 'y', 0.12)));
   } else if (pose === 'swing') {
     /* the musket held by the barrel and swung high: the butt over the head */
     m.set(B.musket, move(0.05, 2.15, 0.25).multiply(new THREE.Matrix4().makeRotationX(Math.PI - 0.55)));
     for (const [sh, el, up, fore] of [[SH_R, EL_R, B.upperArmR, B.foreArmR], [SH_L, EL_L, B.upperArmL, B.foreArmL]] as const) {
-      const u = turn(sh, 'x', -2.75); m.set(up, u); m.set(fore, u.clone().multiply(turn(el, 'x', -0.35)));
+      const u = turn(sh, 'x', 2.75); m.set(up, u); m.set(fore, u.clone().multiply(turn(el, 'x', 0.35)));
     }
     m.set(B.torso, turn(JOINT.waist, 'x', 0.18));
   } else if (pose === 'climb') {
     m.set(B.musket, move(0.18, 0.95, 0.22).multiply(new THREE.Matrix4().makeRotationX(0.3)));
     for (const [sh, el, up, fore] of [[SH_R, EL_R, B.upperArmR, B.foreArmR], [SH_L, EL_L, B.upperArmL, B.foreArmL]] as const) {
-      const u = turn(sh, 'x', -2.2); m.set(up, u); m.set(fore, u.clone().multiply(turn(el, 'x', -0.4)));
+      const u = turn(sh, 'x', 2.2); m.set(up, u); m.set(fore, u.clone().multiply(turn(el, 'x', 0.4)));
     }
-    m.set(B.thighL, turn(JOINT.hipL, 'x', -1.1)); m.set(B.shinL, turn(JOINT.hipL, 'x', -1.1).multiply(turn(JOINT.kneeL, 'x', 1.4)));
+    m.set(B.thighL, turn(JOINT.hipL, 'x', 1.1)); m.set(B.shinL, turn(JOINT.hipL, 'x', 1.1).multiply(turn(JOINT.kneeL, 'x', -1.4))); m.set(B.footL, m.get(B.shinL)!);
   } else if (pose === 'kneel') {
     m.set(B.musket, move(0.22, 0.0, -0.05));
   } else {
     /* ready, standing, walking, carrying: the musket upright at the right side, the butt on the ground */
     m.set(B.musket, move(0.24, 0.02, -0.06));
-    const ur = turn(SH_R, 'z', 0.12).multiply(turn(SH_R, 'x', -0.2)); m.set(B.upperArmR, ur); m.set(B.foreArmR, ur.clone().multiply(turn(EL_R, 'x', -0.6)));
+    const ur = turn(SH_R, 'z', 0.12).multiply(turn(SH_R, 'x', 0.1)); m.set(B.upperArmR, ur); m.set(B.foreArmR, ur.clone().multiply(turn(EL_R, 'x', 0.6)));
     if (pose === 'walk' || pose === 'carry') {
       const s = seed < 0.5 ? 1 : -1;
       m.set(B.thighL, turn(JOINT.hipL, 'x', 0.32 * s)); m.set(B.shinL, turn(JOINT.hipL, 'x', 0.32 * s).multiply(turn(JOINT.kneeL, 'x', s > 0 ? 0.35 : 0.05)));
@@ -235,39 +239,37 @@ function townsfolk(b: Builder, kind: 'man' | 'woman' | 'child', seed = 0, pose: 
   if (pose === 'swing') {
     /* the axe raised over the head in both hands */
     for (const [sh, el, up, fore] of [[SH_R, EL_R, B.upperArmR, B.foreArmR], [SH_L, EL_L, B.upperArmL, B.foreArmL]] as const) {
-      const u = turn(sh, 'x', -2.65); m.set(up, u); m.set(fore, u.clone().multiply(turn(el, 'x', -0.45)));
+      const u = turn(sh, 'x', 2.65); m.set(up, u); m.set(fore, u.clone().multiply(turn(el, 'x', 0.45)));
     }
-    m.set(B.musket, move(0.0, 2.28, -0.05).multiply(new THREE.Matrix4().makeRotationX(Math.PI - 0.5 - seed * 0.4)));
+    m.set(B.musket, move(0.0, 1.95, -0.3).multiply(new THREE.Matrix4().makeRotationX(0.6 + seed * 0.3)));
     m.set(B.torso, turn(JOINT.waist, 'x', -0.12));
   } else if (pose === 'push') {
     /* leaning into a wheel or the trail: the body forward from the hips, both arms out, one leg far back */
     const lean = turn(JOINT.waist, 'x', -0.5);
     m.set(B.torso, lean); m.set(B.head, lean.clone().multiply(turn(JOINT.neck, 'x', 0.35)));
     for (const [sh, el, up, fore] of [[SH_R, EL_R, B.upperArmR, B.foreArmR], [SH_L, EL_L, B.upperArmL, B.foreArmL]] as const) {
-      const u = lean.clone().multiply(turn(sh, 'x', -1.2)); m.set(up, u); m.set(fore, u.clone().multiply(turn(el, 'x', -0.35)));
+      const u = lean.clone().multiply(turn(sh, 'x', 1.5)); m.set(up, u); m.set(fore, u.clone().multiply(turn(el, 'x', 0.2)));
     }
     m.set(B.tails, lean);
     stride(0.5);
   } else {
     /* walking or standing: a pike or a musket upright in the right hand, slanting forward; an axe at the side */
-    const up = arms === 'axe' ? 0.6 : 0.42;
-    const ur = turn(SH_R, 'x', -0.3).multiply(turn(SH_R, 'z', 0.08)); m.set(B.upperArmR, ur); m.set(B.foreArmR, ur.clone().multiply(turn(EL_R, 'x', -1.05)));
-    if (arms === 'axe') m.set(B.musket, move(0.23, 0.62, -0.32).multiply(new THREE.Matrix4().makeRotationX(-1.2)));
-    else if (arms !== 'none') m.set(B.musket, move(0.25, up - 0.4, -0.2).multiply(new THREE.Matrix4().makeRotationX(-0.12 - seed * 0.25)).multiply(new THREE.Matrix4().makeRotationZ((seed - 0.5) * 0.2)));
-    if (seed > 0.7 && arms !== 'none') {
-      /* now and then the weapon is shaken over the head, as in the sheet's crowd */
-      const u = turn(SH_R, 'x', -2.5); m.set(B.upperArmR, u); m.set(B.foreArmR, u.clone().multiply(turn(EL_R, 'x', -0.2)));
-      m.set(B.musket, move(0.24, 1.6, -0.3).multiply(new THREE.Matrix4().makeRotationX(-0.25)));
+    /* the right hand forward at the waist (about 0.22, 1.08, −0.34): the pole passes through it, slanting forward */
+    if (arms !== 'none') { const ur = turn(SH_R, 'x', 0.2); m.set(B.upperArmR, ur); m.set(B.foreArmR, ur.clone().multiply(turn(EL_R, 'x', 1.2))); }
+    const t = 0.08 + seed * 0.22;
+    if (arms === 'axe') m.set(B.musket, move(0.22, 1.08, -0.34).multiply(new THREE.Matrix4().makeRotationX(Math.PI - 0.5)));
+    else if (arms !== 'none') m.set(B.musket, move(0.23, 0.02, -0.34 + 1.08 * Math.tan(t)).multiply(new THREE.Matrix4().makeRotationX(-t)));
+    if (seed > 0.7 && arms !== 'none' && arms !== 'axe') {
+      /* now and then the pole is shaken over the head, as in the sheet's crowd: the hand high and forward, the pole through it */
+      const u = turn(SH_R, 'x', 2.5); m.set(B.upperArmR, u); m.set(B.foreArmR, u.clone());
+      m.set(B.musket, move(0.22, 0.94, 0.0).multiply(new THREE.Matrix4().makeRotationX(-0.35)));
     }
     if (pose === 'walk') stride(0.3);
   }
   bake(b, start, m);
   if (kind === 'child') bake(b, start, new Map(), new THREE.Matrix4().makeScale(0.62, 0.62, 0.62));
 }
-const SOLDIER_TONES: Record<number, number> = {
-  [P.coat]: 0.34, [P.collar]: 0.5, [P.cuffs]: 0.5, [P.lapels]: 0.7, [P.trousers]: 0.82, [P.headgear]: 0.12, [P.plume]: 0.55,
-  [P.belts]: 0.9, [P.pack]: 0.42, [P.cloth]: 0.4, [P.epaulettes]: 0.6, [P.sash]: 0.5, [P.cords]: 0.75,
-};
+const BAYS = ['#5e3f29', '#4a3120', '#6e4a30', '#3a2a1e'] as const;
 /** The tones of a townsperson's dress — light to dark, as an engraving's hatching gives them (0 black, 1 the paper): each man his
  *  own coat, a lighter waistcoat, stockings light, the hat dark. The sheets are black and white: tone, not colour. */
 function townTones(seed: number, kind: 'man' | 'woman' | 'child'): Record<number, number> {
@@ -304,11 +306,9 @@ varying vec3 vC; varying vec3 vN; varying vec3 vW; varying float vH;
 void main() {
   vec3 base = vC;
   if (vH > 0.0) {
-    /* a colour no source names: an uncoloured engraving, hatched, in the tone the sheet gives the part (vH: 0 dark … 1 light) */
-    float s = (vW.x + vW.z) * 16.0 + vW.y * 22.0, w = fwidth(s);
-    float line = smoothstep(0.4 - w, 0.4 + w, abs(fract(s) - 0.5)), far_ = smoothstep(0.2, 0.6, w);
-    vec3 paper = vec3(1.0, 0.975, 0.93) * mix(0.16, 0.84, vH);
-    base = mix(paper, paper * 0.6, line * (1.0 - far_) * 0.8 + far_ * 0.12);
+    /* a colour no source names: a neutral tone, as the army draws what no plate colours (common.ts NEUTRAL) — here the tone the
+       sheet gives the part (vH: 0 dark … 1 light), warm like the paper; never a guessed colour */
+    base = vec3(1.0, 0.975, 0.93) * mix(0.05, 0.8, pow(vH, 1.3));
   }
   vec3 n = normalize(vN);
   float lit = 1.0;
@@ -394,10 +394,10 @@ export class SceneStage {
         const b = new Builder();
         let palette: Palette = { ...MATERIAL }, horseCoat: string | null = null, waves: 'head' | 'horse' | 'bob' | null = 'head', tones: Record<number, number> | null = null;
         const plate = gr.plate ? plates.get(gr.plate) : undefined;
-        if (plate) palette = fromPlate(plate);
-        /* a soldier without a plate: the engraving's tones — a dark coat and headgear, light breeches and belts (as the sheets draw
-           grenadiers and line infantry), never a colour */
-        else if (gr.kind === 'foot' || gr.kind === 'horse') tones = SOLDIER_TONES;
+        /* the army's logic of dress (common.ts): a colour the plate names; what it does not name — or a man without a plate — takes
+           the neutral tone of its material (a reconstruction, said on the panel), never a guessed colour */
+        if (plate) { const pl = fromPlate(plate); for (const k of Object.keys(NEUTRAL) as (keyof Palette)[]) if (!pl[k]) pl[k] = NEUTRAL[k]!; palette = { ...MATERIAL, ...pl }; }
+        else if (gr.kind === 'foot' || gr.kind === 'horse' || gr.kind === 'gun' || gr.kind === 'fallen') palette = { ...MATERIAL, ...NEUTRAL };
         if (gr.kind === 'foot') footman(b, gr.pose ?? 'stand', (gr.hat ?? 'shako') as Headgear | 'none', plate ? cutOf(plate) : PLAIN, h3);
         else if (gr.kind === 'horse') {
           const cuirass = !!plate?.armour;
@@ -472,10 +472,15 @@ export class SceneStage {
     const base = body.pos.length / 3, c = new THREE.Color();
     for (let i = 0; i < b.bone.length; i++) {
       const part = b.part[i]!, bone = b.bone[i]!;
-      body.pos.push(...world([b.pos[i * 3]!, b.pos[i * 3 + 1]!, b.pos[i * 3 + 2]!]));
+      /* the musket's flash is the army's (its shader scales it at the shot): a sheet's still has none — folded away under the ground */
+      if (part === P.flash) body.pos.push(x, y0 - 50, z);
+      else body.pos.push(...world([b.pos[i * 3]!, b.pos[i * 3 + 1]!, b.pos[i * 3 + 2]!]));
       body.nrm.push(...dir([b.nrm[i * 3]!, b.nrm[i * 3 + 1]!, b.nrm[i * 3 + 2]!]));
+      /* a horse whose coat the sheet does not name: a tone of its own, as the sheet's dark and grey horses (seeded) */
       const tone = tones?.[part];
-      const named = tone !== undefined ? null : part === P.hide ? horseCoat : OWN[part] ?? (palette[PART_NAME[part]!] ?? null);
+      /* a horse whose coat the sheet does not name: a bay, each a shade darker or lighter (as the army's horses, common.ts) */
+      const coat = horseCoat ?? BAYS[Math.floor(hash(seed, 3) * BAYS.length)]!;
+      const named = tone !== undefined ? null : part === P.hide ? coat : OWN[part] ?? (palette[PART_NAME[part]!] ?? null);
       /* a colour a source names; else the tone the sheet gives (an engraving's hatching): 0.72 where it gives none of its own */
       if (named) { c.set(named); body.col.push(c.r, c.g, c.b); body.hatch.push(0); } else { body.col.push(0.6, 0.58, 0.55); body.hatch.push(Math.max(0.04, tone ?? 0.72)); }
       if (waves === 'head' && bone === B.head) { body.pivot.push(...world(JOINT.neck)); body.axis.push(0, 1, 0); body.wave.push(0.2, 0.31, seed * 1.3); }

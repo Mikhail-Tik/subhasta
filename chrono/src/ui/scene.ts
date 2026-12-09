@@ -128,6 +128,7 @@ export class ScenePanel {
     if (on === this.sheetOn) return;
     this.sheetOn = on;
     this.credit.hidden = !on;
+    this.element.classList.toggle('cg-sc-sheet-on', on);
     if (this.sheetButton) { this.sheetButton.textContent = on ? 'Вернуться в сцену' : 'Открыть картину'; this.sheetButton.setAttribute('aria-pressed', String(on)); }
   }
   showTruth(): void { this.painting.hidden = true; this.truth.hidden = false; }
