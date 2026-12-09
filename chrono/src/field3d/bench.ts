@@ -166,6 +166,9 @@ export function startBench(host: HTMLElement, cartridge: unknown): void {
   add(foot({ id: 'fr-crew', name: 'Орудийная прислуга, по 8 человек', men: 48, files: 6, fileSpacing: 16, crewPerGun: 8, palette: palettes.frCrew }),
     'Мундир артиллеристов в собранных источниках не описан — фигуры не раскрашены.',
     (t) => { const v = gunVolleys(t); return { x: 165, z: -150, yaw: Math.PI, form: 'crew', gait: 'crew', odometer: 0, alive: 1, volley: v.at(-1) }; });
+  add({ id: 'fr-team', name: 'Упряжки батареи', kind: 'horse', team: true, men: 24, files: 6, ranks: 1, fileSpacing: 16, rankSpacing: 1, columnFiles: 2, headgear: 'shako', palette: palettes.frCrew, stride: 1.7 },
+    'По четыре лошади на орудие за передком, ездовой — на левой лошади каждой пары: реконструкция, источники пакета упряжек не описывают.',
+    () => ({ x: 165, z: -150, yaw: Math.PI, form: 'team', gait: 'halt', odometer: 0, alive: 1 }));
   /* 6. the mass behind: a division in two lines, and a division in columns opposite */
   for (let i = 0; i < 12; i++) {
     const x = -600 + (i % 6) * 235, z = i < 6 ? -320 : -430;

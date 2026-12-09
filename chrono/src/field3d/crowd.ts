@@ -27,11 +27,11 @@
    not name is drawn as an uncoloured engraving, hatched, never guessed. */
 import * as THREE from 'three';
 import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
-import { B, type Cut, cutKey, type Headgear, HORSE, JOINT, P, PARTS, PLAIN, gun, horseAndRider, infantryman, officer } from './geometry';
+import { B, type Cut, cutKey, type Headgear, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, gun, horseAndRider, infantryman, officer, teamHorse } from './geometry';
 
-export type Formation = 'line' | 'column' | 'square' | 'open' | 'march' | 'crew';
+export type Formation = 'line' | 'column' | 'square' | 'open' | 'march' | 'crew' | 'team' | 'escort';
 export type Gait = 'halt' | 'march' | 'quick' | 'charge' | 'fire' | 'crew' | 'order' | 'skirmish';
-export const FORM: Record<Formation, number> = { line: 0, column: 1, square: 2, open: 3, march: 4, crew: 5 };
+export const FORM: Record<Formation, number> = { line: 0, column: 1, square: 2, open: 3, march: 4, crew: 5, team: 6, escort: 7 };
 export const GAIT: Record<Gait, number> = { halt: 0, march: 1, quick: 2, charge: 3, fire: 4, crew: 5, order: 6, skirmish: 7 };
 
 export interface UnitSpec {
@@ -56,6 +56,8 @@ export interface UnitSpec {
   calibre?: 'heavy' | 'light';
   /** the cut of the coat by the plate (lapels, epaulettes, a plume): drawn by the hero figure */
   cut?: Cut;
+  /** a gun's team: four horses to a gun in two pairs behind its limber, a driver on each near horse (`files` the guns) */
+  team?: boolean;
   /** officers on foot drawn with the unit in close order (three to a company: its captain and two file closers); they are
    *  figures over the count of `men` and are shown near the eye only */
   officers?: number;
@@ -171,12 +173,23 @@ vec4 slot(float form, float n, float seed, float alive, vec4 g, vec4 h) {
     float f = mod(n, 8.0), r = floor(n / 8.0);
     return vec4((f - 3.5) * max(sf, 0.7) + j1 * 0.22, r * max(sr * 2.0, 1.3) + j2 * 0.3, j1 * 0.12, r);
   }
-  /* a gun's crew: the guns stand on a line, each crew round its gun */
+  if (form > 5.5 && form < 6.5) {
+    /* a gun's team: four horses to a gun, two pairs behind the limber, turned away from the gun (the near horse, with the
+       driver, on the pair's left) */
+    float gi = floor(n / 4.0), k = mod(n, 4.0), pr = floor(k / 2.0), sd = mod(k, 2.0);
+    float gx = (gi - (g.x - 1.0) * 0.5) * sf;
+    return vec4(gx + (sd < 0.5 ? 0.62 : -0.62) + j1 * 0.04, (pr < 0.5 ? ${TEAM[0].toFixed(2)} : ${TEAM[1].toFixed(2)}) + j2 * 0.06, PI + j1 * 0.04, 0.0);
+  }
   float crew = max(h.y, 1.0);
   float gi = floor(n / crew), m = mod(n, crew);
   float gx = (gi - (g.x - 1.0) * 0.5) * sf;
+  if (form > 6.5) {
+    /* the crew walking with its limbered gun: on both sides of the gun and the limber */
+    return vec4(gx + (mod(m, 2.0) < 0.5 ? -1.55 : 1.55) + j1 * 0.25, -0.6 - floor(m / 2.0) * 1.5 + j2 * 0.3, j1 * 0.1, 0.0);
+  }
+  /* a gun's crew round its gun; the ninth man and after by the limber */
   vec2 o = m < 0.5 ? vec2(-0.85, -2.3) : m < 1.5 ? vec2(0.85, -2.3) : m < 2.5 ? vec2(-1.15, 0.3) : m < 3.5 ? vec2(1.15, 0.3)
-         : m < 4.5 ? vec2(0.0, 3.3) : m < 5.5 ? vec2(-1.3, 3.1) : m < 6.5 ? vec2(1.3, 3.1) : vec2((m - 7.0) * 1.2 - 0.6, 6.5 + m * 0.4);
+         : m < 4.5 ? vec2(0.0, 3.3) : m < 5.5 ? vec2(-1.3, 3.1) : m < 6.5 ? vec2(1.3, 3.1) : vec2(mod(m, 2.0) < 0.5 ? -1.45 : 1.45, ${LIMBER.toFixed(2)} - 0.6 + floor((m - 7.0) / 2.0) * 0.9);
   return vec4(gx + o.x + j1 * 0.2, o.y + j2 * 0.2, 0.0, 0.0);
 }
 
@@ -478,6 +491,9 @@ void main() {
   float gait = u2.x, seed = aSlot.z;
   int b = int(bone + 0.5);
   vec3 p = position, n = normal;
+  /* a team's off horse (the right of a pair) carries no driver and no saddle */
+  bool team = abs(U(0, row).w - 6.0) < 0.5;
+  if (team && mod(aSlot.y, 2.0) > 0.5 && (b == ${B.seat} || b == ${B.torso} || b == ${B.head} || (b >= ${B.upperArmL} && b <= ${B.musket}))) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   /* the gait: walk (four beats), trot (diagonal pairs), gallop and charge (the hind pair, then the fore pair) — the share of
      the stride each hoof bears, the lift, and the order of the feet: fore left, fore right, hind left, hind right */
   bool goes = (gait > 0.5 && gait < 3.5) || walking > 0.5;
@@ -573,7 +589,10 @@ void main() {
   float back = firing * (tau < 0.5 ? 1.15 * (1.0 - exp(-tau * 14.0)) : 1.15 * (1.0 - smoothstep(6.0, 11.0, tau)));
   if (part > ${P.flash - 0.5} && part < ${P.flash + 0.5}) p = vec3(0.0, 1.05, -1.55) + (p - vec3(0.0, 1.05, -1.55)) * flash * 1.6;
   /* the wheels roll with the way the gun has gone, and back with the recoil */
-  if (b == ${B.wheel}) { float a = (back - (u2.x > 0.5 && u2.x < 3.5 ? u2.y : 0.0) - own) / 0.7; vec3 c = vec3(p.x < 0.0 ? -0.72 : 0.72, 0.7, 0.0); vec3 q = p - c; p = c + vec3(q.x, cos(a) * q.y - sin(a) * q.z, sin(a) * q.y + cos(a) * q.z); n = vec3(n.x, cos(a) * n.y - sin(a) * n.z, sin(a) * n.y + cos(a) * n.z); }
+  /* limbered (trail first, the row's free flag): the wheels roll the other way */
+  float dir = U(4, row).w > 0.5 ? -1.0 : 1.0, went = (u2.x > 0.5 && u2.x < 3.5 ? u2.y : 0.0) + own;
+  if (b == ${B.lwheel}) { float a = -dir * went / 0.62; vec3 c = vec3(p.x < 0.0 ? -0.68 : 0.68, 0.62, ${LIMBER.toFixed(2)}); vec3 q = p - c; p = c + vec3(q.x, cos(a) * q.y - sin(a) * q.z, sin(a) * q.y + cos(a) * q.z); n = vec3(n.x, cos(a) * n.y - sin(a) * n.z, sin(a) * n.y + cos(a) * n.z); }
+  if (b == ${B.wheel}) { float a = (back - dir * went) / 0.7; vec3 c = vec3(p.x < 0.0 ? -0.72 : 0.72, 0.7, 0.0); vec3 q = p - c; p = c + vec3(q.x, cos(a) * q.y - sin(a) * q.z, sin(a) * q.y + cos(a) * q.z); n = vec3(n.x, cos(a) * n.y - sin(a) * n.z, sin(a) * n.y + cos(a) * n.z); }
   /* the recoil moves the gun, not its limber and team standing behind it */
   if (position.z < 4.5) p.z += back;
   vec3 w = ry(p, yaw) + at;
@@ -582,7 +601,7 @@ void main() {
   vPart = part;
   vRow = u2.w;
   vFlash = flash;
-  vTone = position.z > 8.5 ? 0.8 + 0.3 * hash11(aSlot.z * 31.7 + floor(position.z)) : 1.0;
+  vTone = 1.0;
   gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
 }`;
 
@@ -1007,11 +1026,13 @@ export class Crowd {
 
   private model(spec: UnitSpec): string {
     const cut = cutKey(spec.cut ?? PLAIN);
+    if (spec.team) return `team:${spec.headgear}`;
     return spec.kind === 'gun' ? `gun:${spec.calibre ?? 'heavy'}` : spec.kind === 'horse' ? `horse:${spec.headgear}:${spec.cuirass ? 1 : 0}:${spec.lance ? 1 : 0}:${cut}` : `foot:${spec.headgear}:${cut}:${spec.crewPerGun ? 1 : 0}`;
   }
   private geometryOf(spec: UnitSpec, lod: -1 | 0 | 1, officers = false): THREE.InstancedBufferGeometry {
     const d = lod === -1 ? 'hero' : lod === 0 ? 'near' : 'far', cut = spec.cut ?? PLAIN;
     if (officers) return officer(d, spec.headgear, { cut });
+    if (spec.team) return teamHorse(d, spec.headgear);
     return spec.kind === 'gun' ? gun(spec.calibre ?? 'heavy') : spec.kind === 'horse' ? horseAndRider(d, spec.headgear, { cuirass: spec.cuirass, lance: spec.lance, cut })
       : infantryman(d, spec.headgear, { cut, crew: !!spec.crewPerGun });
   }

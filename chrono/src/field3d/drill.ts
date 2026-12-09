@@ -11,6 +11,7 @@
        order (pairs 9 m apart, every other pair 6 m back) and the crews' places round a gun. */
 import type { Formation } from './crowd';
 import { hash11 } from './crowd';
+import { LIMBER, TEAM } from './geometry';
 
 /** metres between battalions deployed side by side (eight toises, 1791, p. 330) */
 export const BATTALION_INTERVAL = 8 * 1.949;
@@ -39,9 +40,14 @@ export function slotOf(form: Formation, n: number, seed: number, alive: number, 
     const f = n % 8, r = Math.floor(n / 8);
     return { x: (f - 3.5) * Math.max(sf, 0.7) + j1 * 0.22, z: r * Math.max(sr * 2, 1.3) + j2 * 0.3, turn: j1 * 0.12, rank: r };
   }
-  if (form === 'crew') {
+  if (form === 'team') {
+    const gi = Math.floor(n / 4), k = n % 4, pr = Math.floor(k / 2), sd = k % 2, gx = (gi - (g.files - 1) * 0.5) * sf;
+    return { x: gx + (sd === 0 ? 0.62 : -0.62) + j1 * 0.04, z: (pr === 0 ? TEAM[0] : TEAM[1]) + j2 * 0.06, turn: Math.PI + j1 * 0.04, rank: 0 };
+  }
+  if (form === 'crew' || form === 'escort') {
     const crew = Math.max(g.crewPerGun, 1), gi = Math.floor(n / crew), m = n % crew, gx = (gi - (g.files - 1) * 0.5) * sf;
-    const o = [[-0.85, -2.3], [0.85, -2.3], [-1.15, 0.3], [1.15, 0.3], [0, 3.3], [-1.3, 3.1], [1.3, 3.1]][m] ?? [(m - 7) * 1.2 - 0.6, 6.5 + m * 0.4];
+    if (form === 'escort') return { x: gx + (m % 2 === 0 ? -1.55 : 1.55) + j1 * 0.25, z: -0.6 - Math.floor(m / 2) * 1.5 + j2 * 0.3, turn: j1 * 0.1, rank: 0 };
+    const o = [[-0.85, -2.3], [0.85, -2.3], [-1.15, 0.3], [1.15, 0.3], [0, 3.3], [-1.3, 3.1], [1.3, 3.1]][m] ?? [m % 2 === 0 ? -1.45 : 1.45, LIMBER - 0.6 + Math.floor((m - 7) / 2) * 0.9];
     return { x: gx + o[0]! + j1 * 0.2, z: o[1]! + j2 * 0.2, turn: 0, rank: 0 };
   }
   /* the square is not used by the armies on the field */
@@ -53,5 +59,6 @@ export function depthOf(form: Formation, alive: number, g: Lines): number {
   if (form === 'line') return Math.max(g.ranks, 1) * g.rankSpacing;
   if (form === 'column') { const rows = Math.ceil(alive / Math.max(g.columnFiles, 1)); return rows * g.rankSpacing + Math.floor(rows / Math.max(g.ranks, 1)) * DIVISION_GAP; }
   if (form === 'march') return Math.ceil(alive / 8) * Math.max(g.rankSpacing * 2, 1.3);
+  if (form === 'team') return TEAM[1] + 1.5;
   return 8;
 }

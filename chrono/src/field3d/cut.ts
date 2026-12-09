@@ -173,6 +173,9 @@ function box(s: UnitSpec, form: Formation): [number, number, number, number] {
     }
     case 'open': { const k = sf / 0.62, w = ((Math.ceil(s.men / 2) - 1) / 2) * 9 * k + 3 * k; return [-w, w, -3 * k, 9 * k]; }
     case 'crew': { const w = ((files - 1) / 2) * sf + 2; return [-w, w, -3, 10]; }
+    /* a battery's teams behind their limbers; its crews walking beside the limbered guns */
+    case 'team': { const w = ((files - 1) / 2) * sf + 1.5; return [-w, w, 8.5, 15]; }
+    case 'escort': { const w = ((files - 1) / 2) * sf + 2; return [-w, w, -7, 1]; }
   }
 }
 /** Every standing part of the crowd as a body (its row's spec and pose); the formation it is changing to counts too. */
