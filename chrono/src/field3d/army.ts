@@ -614,12 +614,12 @@ export class Army {
     const lines: { label: string; text: string }[] = [];
     lines.push({ label: 'Кто', text: `${what}; ${a.parts.indexOf(part) + 1}-я из ${a.parts.length} частей на земле` });
     lines.push({ label: 'Численность', text: a.source ? `${a.source.men.toLocaleString('ru-RU')} — ${a.source.what} (${a.source.cite})` : `${a.men.toLocaleString('ru-RU')} — условная схема по уровню части: записи численности в пакете нет` });
-    if (part.kind === 'foot' && part.spec.officers) lines.push({ label: 'Офицеры', text: `${part.spec.officers} при батальоне, сверх числа солдат: капитан — на правом фланге роты у первой шеренги, поручик и подпоручик — в двух шагах за третьей шеренгой (французский устав 1 августа 1791 г., с. 8). Реконструкция: по три офицера на роту в ${COMPANY} человек, шпага, шарф и эполеты; цвет шарфа таблицы мундиров не называют — он оставлен без краски.` });
+    if (part.kind === 'foot' && part.spec.officers) lines.push({ label: 'Офицеры', text: `${part.spec.officers} при батальоне, сверх числа солдат: капитан — на правом фланге роты у первой шеренги, поручик и подпоручик — в двух шагах за третьей шеренгой (французский устав 1 августа 1791 г., с. 8). Реконструкция: по три офицера на роту в ${COMPANY} человек, шпага, шарф и эполеты; цвет шарфа таблицы мундиров не называют — он дан нейтральным тоном.` });
     const plate = a.plate;
     if (plate && part.kind !== 'gun' && part.kind !== 'crew') {
       const dress = plate.parts.filter((x) => ['coat', 'collar', 'cuffs', 'lapels', 'trousers', 'headgear'].includes(x.part)).map((x) => x.text).slice(0, 4).join('; ');
-      lines.push({ label: 'Мундир', text: `образец «${plate.name}» (${plate.army}, ${plate.year}) — не форма именно этой части${dress ? `: ${dress}` : ''}. Источник: ${cite(plate.provenance)}` });
-    } else lines.push({ label: 'Мундир', text: 'не раскрашен: образца для этой части в альбоме пакета нет (штриховка — цвет не установлен)' });
+      lines.push({ label: 'Мундир', text: `образец «${plate.name}» (${plate.army}, ${plate.year}) — не форма именно этой части${dress ? `: ${dress}` : ''}. Источник: ${cite(plate.provenance)}. Чего лист не называет (ранец, чепрак, этишкет, шарф офицера), — нейтральный тон: реконструкция.` });
+    } else lines.push({ label: 'Мундир', text: 'образца для этой части в альбоме пакета нет: сукно, кожа и металл — нейтральные тона, реконструкция' });
     const kinds = part.kind === 'gun' || part.kind === 'crew' ? ['cannon', 'unicorn'] : part.kind === 'horse' ? (plate?.drawing.weapon === 'lance' ? ['lance'] : ['sword', 'sabre']) : ['musket'];
     const arm = [...ix.equipment.values()].find((e) => kinds.includes(e.kind) && e.sides.includes(u.side));
     lines.push({ label: 'Оружие', text: arm ? `«${arm.name}»${arm.year ? `, ${arm.year}` : ''}. Источник: ${cite(arm.provenance)}` : 'записи об оружии этой стороны и рода войск в пакете нет' });

@@ -25,11 +25,11 @@ export function slotOf(form: Formation, n: number, seed: number, alive: number, 
   const j1 = hash11(seed * 91.7) - 0.5, j2 = hash11(seed * 37.3) - 0.5;
   if (form === 'line') {
     const F = Math.ceil(alive / R), f = Math.floor(n / R), r = n % R;
-    return { x: (f - (F - 1) * 0.5) * sf + j1 * 0.1, z: r * sr + j2 * 0.08, turn: 0, rank: r };
+    return { x: (f - (F - 1) * 0.5) * sf + j1 * 0.14, z: r * sr + j2 * 0.13, turn: 0, rank: r };
   }
   if (form === 'column') {
     const cf = Math.max(g.columnFiles, 1), f = n % cf, r = Math.floor(n / cf);
-    return { x: (f - (cf - 1) * 0.5) * sf + j1 * 0.12, z: r * sr + Math.floor(r / R) * DIVISION_GAP + j2 * 0.1, turn: 0, rank: r % R };
+    return { x: (f - (cf - 1) * 0.5) * sf + j1 * 0.15, z: r * sr + Math.floor(r / R) * DIVISION_GAP + j2 * 0.14, turn: 0, rank: r % R };
   }
   if (form === 'open') {
     const k = sf / 0.62, pr = Math.floor(n / 2), m = n % 2, Pn = Math.ceil(alive / 2);

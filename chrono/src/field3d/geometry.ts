@@ -42,8 +42,10 @@ export const P = {
   cloth: 16, hide: 17, epaulettes: 18,
   /* an officer's sash: the plates give the rank and file only, so its colour is never set — drawn uncoloured */
   sash: 19,
+  /* the cords (этишкет) on the shako or kiver: the plates do not name their colour either */
+  cords: 20,
 } as const;
-export const PARTS = 20;
+export const PARTS = 21;
 
 type V3 = [number, number, number];
 /* the man's joints in his rest pose (the shader turns each bone about its joint) */
@@ -297,6 +299,12 @@ export function headgear(b: Builder, kind: Headgear, top: number, detail: Detail
       if (cut.plume && hero) b.cap([0, brow + h + 0.02, z - 0.09], [0, brow + h + 0.26, z - 0.1], 0.022, 0.03, bone, P.plume, 7, 2);
       else b.cyl(0.026, 0.03, 0.045, [0, brow + h + 0.03, z - 0.085], bone, P.plume, 6);                  // the pompon
     }
+    if (near) {
+      /* the cords (этишкет) across the front, from one side of the top to the other, with a tassel on the right */
+      const cy = brow + h * 0.82, low = brow + h * 0.22;
+      for (const s of [-1, 1]) b.cap([s * 0.1, cy, z - 0.03], [s * 0.012, low, z - 0.118], 0.006, 0.006, bone, P.cords, hero ? 5 : 4, 0);
+      if (hero) { b.cap([0.104, cy, z - 0.02], [0.112, cy - 0.11, z + 0.0], 0.006, 0.006, bone, P.cords, 4, 0); b.ell([0.113, cy - 0.13, z + 0.002], [0.014, 0.024, 0.014], bone, P.cords, 6, 3); }
+    }
     if (hero) {
       /* the plate's lozenge and the chin scales down both cheeks */
       b.box(0.05, 0.05, 0.01, [0, brow + h * 0.48, z - 0.12], bone, P.metal, [1, 1], 0, 0, Math.PI / 4);
@@ -325,8 +333,8 @@ export function manLegs(b: Builder, detail: Detail): void {
     const x = 0.095 * s;
     b.cap([x, 0.92, 0.005], [x, J.kneeL[1], 0.0], 0.088, 0.062, thigh, P.trousers, sg, cp);                  // the thigh
     if (near) {
-      b.cap([x, J.kneeL[1], 0.0], [x, 0.3, 0.012], 0.06, 0.05, shin, P.trousers, sg, 1);                     // the shin under the knee
-      b.cap([x, 0.36, 0.012], [x, J.ankleL[1] + 0.02, 0.0], 0.052, 0.042, shin, P.boots, hero ? 9 : 6, 1);   // the gaiter
+      b.cap([x, J.kneeL[1], 0.0], [x, 0.345, 0.01], 0.06, 0.049, shin, P.trousers, sg, 1);                   // the shin under the knee
+      b.cap([x, 0.385, 0.012], [x, J.ankleL[1] + 0.02, 0.0], 0.057, 0.044, shin, P.boots, hero ? 9 : 6, 1);  // the gaiter, over the trousers
       b.ell([x, 0.05, -0.045], [0.048, 0.042, 0.128], foot, P.boots, hero ? 9 : 6, hero ? 5 : 3);          // the shoe
       if (hero) for (let i = 0; i < 5; i++) b.ell([x + s * 0.05, 0.12 + i * 0.05, -0.02], [0.007, 0.007, 0.007], shin, P.metal, 4, 2);  // the gaiter's buttons
     } else {
@@ -386,8 +394,10 @@ export function manTrunk(b: Builder, detail: Detail, cut: Cut = PLAIN, opts: { p
     }
   } else if (cut.tails) b.box(0.26, 0.36, 0.03, [0, 0.8, 0.115], B.tails, P.coat, [1.2, 1], 0.12);
   if (opts.pack !== false) {
-    b.box(0.3, 0.32, 0.12, [0, 1.2, 0.2], B.torso, P.pack, [0.98, 1]);                                  // the knapsack
-    if (near) b.cap([-0.17, 1.4, 0.2], [0.17, 1.4, 0.2], 0.055, 0.055, B.torso, P.pack, hero ? 9 : 6, 1);   // the greatcoat rolled on it
+    /* the knapsack (rounded at its edges near the eye) and the greatcoat rolled on it — the greatcoat's cloth, not the pack's */
+    if (near) b.lathe([[1.04, 0.125, 0.045, 0.2], [1.06, 0.15, 0.062, 0.2], [1.2, 0.155, 0.066, 0.2], [1.34, 0.15, 0.062, 0.2], [1.36, 0.125, 0.045, 0.2]], 0, B.torso, P.pack, hero ? 14 : 8);
+    else b.box(0.3, 0.32, 0.12, [0, 1.2, 0.2], B.torso, P.pack, [0.98, 1]);
+    if (near) b.cap([-0.17, 1.41, 0.2], [0.17, 1.41, 0.2], 0.056, 0.056, B.torso, P.cloth, hero ? 10 : 6, 1);
     if (hero) for (const s of [-1, 1]) b.box(0.025, 0.36, 0.01, [s * 0.1, 1.22, -0.12], B.torso, P.belts, [1, 1], -0.05);  // its straps
   }
 }
@@ -413,16 +423,18 @@ export function manHead(b: Builder, detail: Detail, z = 0, y0 = 0): void {
   const near = detail !== 'far', hero = detail === 'hero', y = (v: number): number => v + y0;
   if (near) {
     b.cap([0, y(1.45), z], [0, y(1.53), z + 0.005], 0.052, 0.05, B.head, P.skin, hero ? 9 : 6, 0);
-    b.ell([0, y(1.59), z], [0.078, 0.105, 0.094], B.head, P.skin, hero ? 14 : 9, hero ? 10 : 6);
+    b.ell([0, y(1.588), z], [0.082, 0.113, 0.098], B.head, P.skin, hero ? 14 : 9, hero ? 10 : 6);
     b.box(0.026, 0.045, 0.03, [0, y(1.58), z - 0.096], B.head, P.skin, [0.6, 0.4], -0.25);
     for (const s of [-1, 1]) b.ell([s * 0.08, y(1.59), z + 0.005], [0.012, 0.03, 0.02], B.head, P.skin, hero ? 6 : 4, 2);
     if (hero) {
-      b.ell([0, y(1.512), z - 0.072], [0.034, 0.024, 0.022], B.head, P.skin, 8, 4);                              // the chin
+      /* a calm face: the chin, the cheekbones, eyes a little in their sockets under level brows, a closed mouth */
+      b.ell([0, y(1.505), z - 0.074], [0.036, 0.026, 0.024], B.head, P.skin, 8, 4);                              // the chin
       for (const s of [-1, 1]) {
-        b.ell([s * 0.03, y(1.605), z - 0.083], [0.012, 0.007, 0.006], B.head, P.boots, 6, 3);                   // the eyes
-        b.box(0.03, 0.007, 0.012, [s * 0.031, y(1.622), z - 0.088], B.head, P.boots, [1, 1], 0, 0, s * -0.12);  // the brows
+        b.ell([s * 0.045, y(1.575), z - 0.07], [0.028, 0.02, 0.022], B.head, P.skin, 7, 4);                     // the cheekbones
+        b.ell([s * 0.03, y(1.603), z - 0.086], [0.0095, 0.0055, 0.005], B.head, P.boots, 6, 3);                 // the eyes
+        b.box(0.03, 0.0055, 0.01, [s * 0.031, y(1.619), z - 0.09], B.head, P.hide, [1, 1], 0.08);               // the brows, level
       }
-      b.box(0.034, 0.006, 0.01, [0, y(1.545), z - 0.088], B.head, P.boots);                                     // the mouth
+      b.box(0.03, 0.0045, 0.008, [0, y(1.541), z - 0.092], B.head, P.hide);                                      // the mouth, closed
     }
   } else b.ell([0, y(1.59), z], [0.08, 0.11, 0.095], B.head, P.skin, 5, 3);
 }

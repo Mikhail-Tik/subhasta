@@ -26,7 +26,7 @@
    fragment shader, the farthest an upright block of files. Colours come from the unit's palette row; a colour the source does
    not name is drawn as an uncoloured engraving, hatched, never guessed. */
 import * as THREE from 'three';
-import { AIR_GLSL, airUniforms } from './common';
+import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
 import { B, type Cut, cutKey, type Headgear, HORSE, JOINT, P, PARTS, PLAIN, gun, horseAndRider, infantryman, officer } from './geometry';
 
 export type Formation = 'line' | 'column' | 'square' | 'open' | 'march' | 'crew';
@@ -144,12 +144,12 @@ vec4 slot(float form, float n, float seed, float alive, vec4 g, vec4 h) {
   if (form < 0.5) {
     /* the line, file by file from the right: the files close towards the centre as the line thins */
     float F = ceil(alive / R), f = floor(n / R), r = mod(n, R);
-    return vec4((f - (F - 1.0) * 0.5) * sf + j1 * 0.1, r * sr + j2 * 0.08, 0.0, r);
+    return vec4((f - (F - 1.0) * 0.5) * sf + j1 * 0.14, r * sr + j2 * 0.13, 0.0, r);
   }
   if (form < 1.5) {
     /* the attack column: ranks as wide as a division, three ranks to a division and three paces between divisions */
     float cf = max(h.x, 1.0), f = mod(n, cf), r = floor(n / cf);
-    return vec4((f - (cf - 1.0) * 0.5) * sf + j1 * 0.12, r * sr + floor(r / R) * 1.95 + j2 * 0.1, 0.0, mod(r, R));
+    return vec4((f - (cf - 1.0) * 0.5) * sf + j1 * 0.15, r * sr + floor(r / R) * 1.95 + j2 * 0.14, 0.0, mod(r, R));
   }
   if (form < 2.5) {
     float per = ceil(h.z / 4.0);
@@ -334,7 +334,10 @@ void main() {
     hipY = ${JOINT.ankleL[1]} + (h > 8.0 ? reach * 0.995 : h);
   } else hipY = ${JOINT.ankleL[1]} + reach;
   float bob = hipY - ${JOINT.hipL[1]};
-  float lean = run ? 0.28 : goes ? 0.05 : 0.0;
+  /* the living rank: standing, no man is quite square to the front nor quite upright, and each breathes in his own rhythm */
+  float lean = run ? 0.28 : goes ? 0.05 : (hash11(seed * 29.1) - 0.5) * 0.06;
+  if (!goes) yaw += (hash11(seed * 41.3) - 0.5) * 0.1;
+  float breath = sin(uTime * (1.25 + 0.5 * hash11(seed * 17.7)) + seed * 31.0) * (goes ? 0.4 : 1.0);
 
   /* what the musket does: 0 shoulder, 1 levelled for the charge, 2 raised to fire, 3 loading, 4 ordered (butt on the ground),
      5 none (a gunner), 6 on the right shoulder (the route step), 7 slung at the trail */
@@ -411,7 +414,7 @@ void main() {
       bool fl = part > ${P.flash - 0.5} && part < ${P.flash + 0.5};
       if (fl) p = vec3(0.0, 1.5, -0.036) + (p - vec3(0.0, 1.5, -0.036)) * vec3(1.4, 2.6, 1.4) * flash;
       vec3 t; float a; float r = 0.0;
-      if (mp < 0.5) { a = 0.16; t = vec3(-0.25, 0.8, -0.04); r = -0.08; }
+      if (mp < 0.5) { a = 0.16 + (hash11(seed * 7.7) - 0.5) * 0.07; t = vec3(-0.25, 0.8, -0.04); r = -0.08 + (hash11(seed * 8.8) - 0.5) * 0.05; }
       else if (mp < 1.5) { a = -1.33; t = vec3(0.15, 1.0, 0.28); }
       else if (mp < 2.5) { a = -1.53; t = vec3(0.17, 1.42, 0.17); }
       else if (mp < 3.5) { a = -0.12; t = vec3(0.03, 0.02, -0.42); }
@@ -434,7 +437,12 @@ void main() {
   /* the upper body leans over the hips: forward at the run; it rides on the hips */
   bool upper = b == ${B.torso} || b == ${B.head} || b == ${B.tails} || (b >= ${B.upperArmL} && b <= ${B.musket});
   if (upper || b == ${B.root}) {
-    if (upper) { p = rx(p - vec3(0.0, 0.95, 0.0), -lean) + vec3(0.0, 0.95, 0.0); n = rx(n, -lean); }
+    if (upper) {
+      /* the breath: the chest fills and the shoulders rise a few millimetres */
+      if (b == ${B.torso} && p.y > 1.05) p.z *= 1.0 + 0.018 * breath * smoothstep(1.05, 1.3, p.y);
+      p.y += 0.0035 * breath * smoothstep(1.0, 1.4, p.y);
+      p = rx(p - vec3(0.0, 0.95, 0.0), -lean) + vec3(0.0, 0.95, 0.0); n = rx(n, -lean);
+    }
     p.y += bob;
     p.x += shift * 0.25 * (p.y > 0.8 ? 1.0 : 0.0);
   }
@@ -659,14 +667,8 @@ float sunlit(vec2 xz) {
 void main() {
   vec4 pc = texelFetch(uPalette, ivec2(int(vPart + 0.5), int(vRow + 0.5)), 0);
   vec3 base = pc.rgb;
-  if (pc.a < 0.5) {
-    /* a colour the source does not name: an uncoloured engraving, its hatching fading to an even grey with distance */
-    float s = (vW.x + vW.z) * 16.0 + vW.y * 22.0;
-    float w = fwidth(s);
-    float line = smoothstep(0.4 - w, 0.4 + w, abs(fract(s) - 0.5));
-    float far_ = smoothstep(0.2, 0.6, w);
-    base = mix(vec3(0.7, 0.68, 0.64), vec3(0.42, 0.4, 0.37), line * (1.0 - far_) * 0.8 + far_ * 0.12);
-  }
+  /* a colour the source does not name came in as a neutral tone of its material (alpha 128): drawn as it is */
+  if (pc.a < 0.25) base = vec3(0.44, 0.42, 0.39);
   /* cloth is not new: a little wear and dust from man to man */
   base *= vTone;
   vec3 n = normalize(vN);
@@ -755,7 +757,7 @@ uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGro
 ${AIR_GLSL}
 uniform sampler2D uShade; uniform vec4 uHRect; uniform float uShadeOn;
 varying vec2 vUv; varying float vKind; varying float vRow; varying vec3 vW; varying float vCov; varying float vSide; varying float vPhase; varying float vGait; varying float vFlash; varying float vTone; varying float vPx;
-vec3 pal(int part, vec3 none) { vec4 c = texelFetch(uPalette, ivec2(part, int(vRow + 0.5)), 0); return c.a < 0.5 ? none : c.rgb; }
+vec3 pal(int part, vec3 none) { vec4 c = texelFetch(uPalette, ivec2(part, int(vRow + 0.5)), 0); return c.a < 0.25 ? none : c.rgb; }
 float box(vec2 p, vec2 c, vec2 h) { vec2 q = abs(p - c) - h; return max(q.x, q.y); }
 float seg(vec2 p, vec2 a, vec2 b, float r) { vec2 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0); return length(pa - ba * h) - r; }
 void main() {
@@ -870,7 +872,7 @@ varying vec3 vNl;
 float h1(float p) { p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }
 void main() {
   vec4 pc = texelFetch(uPalette, ivec2(${P.coat}, int(vRowId + 0.5)), 0);
-  vec3 c = pc.a < 0.5 ? vec3(0.5, 0.48, 0.45) : pc.rgb;
+  vec3 c = pc.a < 0.25 ? vec3(0.5, 0.48, 0.45) : pc.rgb;
   /* the files: each a column with a head on top, a little apart, not all of one height — a body of men, not a ribbon */
   float along = abs(vNl.x) > 0.5 ? vLocal.z : vLocal.x;
   float pitch = max(vDims.z, 0.5), f = floor(along / pitch), u = fract(along / pitch);
@@ -966,13 +968,15 @@ export class Crowd {
     this.group.add(this.blockMesh);
   }
 
-  /** A palette row: one colour a part (P), or null where the source names no colour. */
+  /** A palette row: one colour a part (P), or null where the source names no colour — then the part takes a neutral tone of its
+   *  material (common.ts NEUTRAL; alpha 128 marks it a reconstruction). */
   palette(row: number, colours: Partial<Record<keyof typeof P, string | null>>): void {
     for (const [name, at] of Object.entries(P)) {
       const c = colours[name as keyof typeof P];
       const i = (row * PARTS + at) * 4;
+      const n = NEUTRAL[name as keyof typeof P] ?? '#6f6b64';
       if (c) { const [r, g, b] = hex(c); this.pal.set([r, g, b, 255], i); }
-      else this.pal.set([0, 0, 0, 0], i);
+      else { const [r, g, b] = hex(n); this.pal.set([r, g, b, 128], i); }
     }
     this.palTex.needsUpdate = true;
   }

@@ -25,6 +25,13 @@ export type Palette = Partial<Record<keyof typeof P, string | null>>;
 /* the colours that are not the dress's: skin, leather, wood, steel, the flash; and a horse's coat — a bay, each horse a shade
    darker or lighter (field3d/crowd.ts): the plates do not give horses' colours, and a horse is not a uniform */
 export const MATERIAL: Palette = { skin: '#c79f82', boots: '#1d1b19', wood: '#6b4a2e', steel: '#8b9096', flash: '#ffd27a', hide: '#5e3f29' };
+/** The tones of what a plate does not colour (a reconstruction, said on the card): a neutral cloth, leather and metal of the
+ *  time — never a guessed facing. A knapsack, a saddle cloth, a sash, the cords, a headdress whose plate gives no colour. */
+export const NEUTRAL: Palette = {
+  coat: '#5a5751', collar: '#5a5751', cuffs: '#5a5751', lapels: '#5a5751', trousers: '#c2bcae', headgear: '#2a2927', plume: '#4a4743',
+  belts: '#d3ccbc', metal: '#a89f86', boots: '#1d1b19', pack: '#5b4d3f', cloth: '#504a43', armour: '#8f9398', epaulettes: '#7b776e',
+  sash: '#7e796f', cords: '#cdc6b6',
+};
 const first = (c?: string): string | null => (!c || c === 'unknown' ? null : c.split('/')[0] ?? null);
 /** A unit's palette from its uniform plate: only the colours the plate's source names; the rest stay unknown (hatched). */
 export function fromPlate(d: UniformDrawing | undefined): Palette {
