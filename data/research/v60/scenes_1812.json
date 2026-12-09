@@ -31,6 +31,13 @@
    "read_url": "https://archive.org/details/lettresdenapol01napo",
    "lang": "fr"
   },
+  "loc-2003670733": {
+   "source_type": "museum_catalog",
+   "author_or_institution": "Library of Congress, Prints and Photographs Division",
+   "title": "Napoleon donnant l'ordre avant la Bataille d'Austerlitz (2 décembre 1805) — каталожная запись (LC-DIG-pga-08757)",
+   "read_url": "https://www.loc.gov/pictures/item/2003670733/",
+   "lang": "en"
+  },
   "loc-2017648284": {
    "source_type": "museum_catalog",
    "author_or_institution": "Library of Congress, Prints and Photographs Division",
@@ -125,6 +132,22 @@
    "rightsShort": "Общественное достояние: вне авторского права (Not in copyright)",
    "rightsUrl": "https://archive.org/details/gri_33125012239030",
    "file": "prieur-berthault-1789-07-14-bastille.jpg",
+   "flag": "V"
+  },
+  {
+   "id": "loc-pga-08757-austerlitz",
+   "title": "Наполеон отдаёт приказ перед Аустерлицким сражением, 2 декабря 1805 г.",
+   "titleOriginal": "Napoléon donnant l'ordre avant la Bataille d'Austerlitz (2 décembre 1805)",
+   "creator": "Самюэль Шоле (Samuel Cholet), гравюра; рисунок Сандоза — по картине Карла Верне (1758–1836) из Исторической галереи Версаля",
+   "date": "1838–1841",
+   "shot": "Гравюра 1838–1841 гг. по картине Карла Верне: через три десятилетия после события, не свидетельство очевидца.",
+   "institution": "Library of Congress, Prints and Photographs Division (Popular Graphic Arts)",
+   "callNumber": "PGA - Cholet (S.)--Napoleon donnant ... (B size); LC-DIG-pga-08757",
+   "itemUrl": "https://www.loc.gov/pictures/item/2003670733/",
+   "rights": "No known restrictions on publication.",
+   "rightsShort": "Без известных ограничений на публикацию (Library of Congress)",
+   "rightsUrl": "https://www.loc.gov/rr/print/res/rights.html",
+   "file": "loc-pga-08757-austerlitz.jpg",
    "flag": "V"
   },
   {
@@ -1282,6 +1305,113 @@
        "ed": "tableaux-1804",
        "flag": "V",
        "page": "62"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "austerlitz-1805",
+   "sheet": "loc-pga-08757-austerlitz",
+   "ground": null,
+   "date": "1805-12-02",
+   "time": null,
+   "title": "Утро Аустерлица",
+   "lead": "Наполеон верхом отдаёт приказы маршалам. В тумане русские и австрийцы сходят с Праценских высот ему навстречу.",
+   "place": {
+    "name": "Праценские высоты",
+    "lat": 49.128,
+    "lng": 16.762
+   },
+   "people": [
+    {
+     "id": "napoleon",
+     "role": "в кадре",
+     "text": "В центре листа — Наполеон на белом коне, так подписана сама гравюра.",
+     "refs": [
+      {
+       "ed": "loc-2003670733",
+       "flag": "V",
+       "where": "описание (Summary)",
+       "quote": "Print shows Napoleon I, on horseback, giving orders to his officers"
+      }
+     ]
+    },
+    {
+     "id": "alexander-i",
+     "role": "с союзной армией",
+     "text": "Александр I — при союзной армии.",
+     "refs": [
+      {
+       "pkg": "chronicle:frame-austerlitz-1"
+      }
+     ]
+    },
+    {
+     "id": "kutuzov",
+     "role": "с союзной армией",
+     "text": "Кутузов — при союзной армии.",
+     "refs": [
+      {
+       "pkg": "chronicle:frame-austerlitz-1"
+      }
+     ]
+    },
+    {
+     "id": "miloradovich",
+     "role": "с союзной армией",
+     "text": "Милорадович — при союзной армии.",
+     "refs": [
+      {
+       "pkg": "chronicle:frame-austerlitz-1"
+      }
+     ]
+    }
+   ],
+   "claims": [
+    {
+     "verdict": "follows",
+     "evidence": "documented",
+     "text": "Сражение началось на рассвете 20 ноября (2 декабря) 1805 г., в тумане: союзники сходили с Праценских высот навстречу Наполеону.",
+     "refs": [
+      {
+       "pkg": "chronicle:frame-austerlitz-1"
+      }
+     ]
+    },
+    {
+     "verdict": "follows",
+     "evidence": "documented",
+     "text": "К вечеру союзники были разбиты, а 14 (26) декабря Австрия подписала Пресбургский мир.",
+     "refs": [
+      {
+       "pkg": "chronicle:frame-austerlitz-2"
+      }
+     ]
+    },
+    {
+     "verdict": "differs",
+     "evidence": "documented",
+     "text": "Подпись гравюры говорит «перед сражением», а описание собрания — «во время сражения»: сама сцена часа не называет.",
+     "refs": [
+      {
+       "ed": "loc-2003670733",
+       "flag": "V",
+       "where": "заглавие и описание (Title, Summary)",
+       "quote": "Napoleon donnant l'ordre avant la Bataille d'Austerlitz… Print shows Napoleon I, on horseback, giving orders to his officers, also on horseback, during the battle of Austerlitz"
+      }
+     ]
+    },
+    {
+     "verdict": "artist",
+     "evidence": "documented",
+     "text": "Гравюра сделана в 1838–1841 гг. по картине Карла Верне из Исторической галереи Версаля: кто и где стоит вокруг императора — взгляд художника, а не запись очевидца.",
+     "refs": [
+      {
+       "ed": "loc-2003670733",
+       "flag": "V",
+       "where": "примечания и связанные имена (Notes, Related names)",
+       "quote": "Printed at top left: Galrie. histque. de Versailles. … Illus. may be from: Galeries historiques de Versailles, Paris : Ch. Gavard, 1838-1841. Related names: Vernet, Carle, 1758-1836 (artist)"
       }
      ]
     }
