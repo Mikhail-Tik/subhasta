@@ -17,6 +17,8 @@
    and, written by tools/gen_frame_1812.py from the research of data/research/v54/ (the frame: what led to 1812 and what came of it):
      chapters/p*.generated.json, chapters/e*.generated.json   the prologue (1789–1812) and the epilogue (1813–1815)
      sources.frame.generated.json · chronicle.frame.generated.json   their library records; one chronicle event a scene, naming people by id
+   and, written by tools/gen_stops_1812.py from the battles and the chronicle: people.stops.generated.json — where a person whose road
+   was not recorded is named on a field or in an event.
    A generated file is never edited by hand. The page reads the cartridge cut into its core and shelves (core/shelves.ts). */
 import era from './era.json';
 import battles from './battles.generated.json';
@@ -24,7 +26,8 @@ import sources from './sources.json';
 import gridSources from './sources.generated.json';
 import authorities from './sources.authorities.generated.json';
 import depthSources from './depth.sources.generated.json';
-import people from './people.generated.json';
+import peopleRecorded from './people.generated.json';
+import peopleStops from './people.stops.generated.json';
 import forces from './forces.generated.json';
 import arms from './arms.generated.json';
 import equipment from './equipment.generated.json';
@@ -56,6 +59,11 @@ import c4 from './chapters/04-moscow.json';
 import c5 from './chapters/05-tarutino.json';
 import c6 from './chapters/06-maloyaroslavets.json';
 import c7 from './chapters/07-berezina.json';
+
+/* a person whose road the research did not record gets the stops the cartridge's own records give him (battles, chronicle:
+   tools/gen_stops_1812.py); a recorded road is never mixed with them */
+const stopsOf = peopleStops as Record<string, unknown[]>;
+const people = peopleRecorded.map((p) => ((p as { stops?: unknown[] }).stops?.length || !stopsOf[p.id] ? p : { ...p, stops: stopsOf[p.id] }));
 
 /** Untyped on purpose: JSON becomes a SynchronyCartridge only by passing through the loader. */
 export const era1812: unknown = {
