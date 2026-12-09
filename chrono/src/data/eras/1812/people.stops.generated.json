@@ -1,0 +1,509 @@
+{
+ "raevsky": [
+  {
+   "from": "1812-07-23",
+   "place": {
+    "name": "Бой у Салтановки",
+    "coord": {
+     "lat": 53.783896,
+     "lng": 30.296032
+    }
+   },
+   "what": "Бой у Салтановки — у 12-й дивизии, на большой дороге",
+   "provenance": {
+    "sourceId": "m-i-bogdanovich-8a2ec2",
+    "citationDetail": "с. 215",
+    "certainty": "S"
+   }
+  },
+  {
+   "from": "1812-08-16",
+   "place": {
+    "name": "Смоленское сражение",
+    "coord": {
+     "lat": 54.77848,
+     "lng": 32.051307
+    }
+   },
+   "what": "Смоленское сражение — впереди Малаховских ворот",
+   "provenance": {
+    "sourceId": "v-m-voronovskii-1b51c0",
+    "citationDetail": "с. 108",
+    "certainty": "S"
+   }
+  },
+  {
+   "from": "1812-09-07",
+   "place": {
+    "name": "Бородинское сражение",
+    "coord": {
+     "lat": 55.518611,
+     "lng": 35.825
+    }
+   },
+   "what": "Бородинское сражение — 7-й пехотный корпус",
+   "provenance": {
+    "sourceId": "bolshaya-rossiiskaya-entsikl-2fb8d1",
+    "citationDetail": "статья «Бородинское сражение 1812»",
+    "certainty": "S"
+   }
+  }
+ ],
+ "n-tuchkov": [
+  {
+   "from": "1812-09-07",
+   "place": {
+    "name": "Бородинское сражение",
+    "coord": {
+     "lat": 55.494204,
+     "lng": 35.822913
+    }
+   },
+   "what": "Бородинское сражение — 3-й пехотный корпус",
+   "provenance": {
+    "sourceId": "v-n-zemtsov-a-i-popov-e5740a",
+    "citationDetail": "участок текста 200 000–300 000 знаков PDF (Утица, Утицкий лес, вестфальцы): «1-я гренадерская дивизия построилась в низине перед Утицей в две линии батальонных колонн»; «За гренадерами заняла позицию 3-я пехотная дивизия»",
+    "certainty": "S"
+   }
+  }
+ ],
+ "baggovut": [
+  {
+   "from": "1812-08-19",
+   "place": {
+    "name": "Сражение при Валутиной Горе (Лубине)",
+    "coord": {
+     "lat": 54.856435,
+     "lng": 32.261916
+    }
+   },
+   "what": "Сражение при Валутиной Горе (Лубине) — 17-я пехотная дивизия (корпус Багговута)",
+   "provenance": {
+    "sourceId": "m-i-bogdanovich-8a2ec2",
+    "citationDetail": "с. 299",
+    "certainty": "S"
+   }
+  },
+  {
+   "from": "1812-09-07",
+   "place": {
+    "name": "Бородинское сражение",
+    "coord": {
+     "lat": 55.496004,
+     "lng": 35.830913
+    }
+   },
+   "what": "Бородинское сражение — 2-й пехотный корпус",
+   "provenance": {
+    "sourceId": "bolshaya-rossiiskaya-entsikl-2fb8d1",
+    "citationDetail": "статья «Бородинское сражение 1812»",
+    "certainty": "S"
+   }
+  }
+ ],
+ "uvarov": [
+  {
+   "from": "1812-09-07",
+   "place": {
+    "name": "Бородинское сражение",
+    "coord": {
+     "lat": 55.5335,
+     "lng": 35.8117
+    }
+   },
+   "what": "Бородинское сражение — 1-й кавалерийский корпус и казаки Платова (рейд)",
+   "provenance": {
+    "sourceId": "bolshaya-rossiiskaya-entsikl-2fb8d1",
+    "citationDetail": "статья «Бородинское сражение 1812» (задержка на два часа); час и подробности — Benoît, napoleon.org",
+    "certainty": "S"
+   }
+  }
+ ],
+ "konovnitsyn": [
+  {
+   "from": "1812-07-25",
+   "place": {
+    "name": "Островно (ныне Бешенковичский р-н Витебской обл., Беларусь)",
+    "coord": {
+     "lat": 55.15,
+     "lng": 29.8
+    }
+   },
+   "what": "Бои у Островно",
+   "provenance": {
+    "sourceId": "fondation-napol-on-napoleon-addd33",
+    "citationDetail": "записи 25–27 июля: «On 25 July, Murat came across Ostermann-Tolstoy's forces»",
+    "certainty": "S"
+   },
+   "to": "1812-07-27"
+  },
+  {
+   "from": "1812-08-17",
+   "place": {
+    "name": "Смоленское сражение",
+    "coord": {
+     "lat": 54.777985,
+     "lng": 32.049836
+    }
+   },
+   "what": "Смоленское сражение — 3-я пехотная дивизия",
+   "provenance": {
+    "sourceId": "m-i-bogdanovich-8a2ec2",
+    "citationDetail": "с. 260; также: Д. П. Бутурлин, с. 215",
+    "certainty": "S"
+   }
+  },
+  {
+   "from": "1812-08-19",
+   "place": {
+    "name": "Сражение при Валутиной Горе (Лубине)",
+    "coord": {
+     "lat": 54.846664,
+     "lng": 32.272679
+    }
+   },
+   "what": "Сражение при Валутиной Горе (Лубине) — Муромский, Черниговский, Копорский полки",
+   "provenance": {
+    "sourceId": "m-i-bogdanovich-8a2ec2",
+    "citationDetail": "с. 298; также: М. И. Богданович, с. 292, план",
+    "certainty": "S"
+   }
+  },
+  {
+   "from": "1812-09-07",
+   "place": {
+    "name": "Бородинское сражение",
+    "coord": {
+     "lat": 55.494204,
+     "lng": 35.834113
+    }
+   },
+   "what": "Бородинское сражение — 3-я пехотная дивизия (дивизия Коновницына)",
+   "provenance": {
+    "sourceId": "v-n-zemtsov-a-i-popov-e5740a",
+    "citationDetail": "участок текста 200 000–300 000 знаков PDF (Утица, Утицкий лес, вестфальцы): «За гренадерами заняла позицию 3-я пехотная дивизия»",
+    "certainty": "S"
+   }
+  }
+ ],
+ "osterman": [
+  {
+   "from": "1812-07-25",
+   "place": {
+    "name": "Бои у Островно",
+    "coord": {
+     "lat": 55.153971,
+     "lng": 29.81807
+    }
+   },
+   "what": "Бои у Островно — 11-я пехотная дивизия (первая линия)",
+   "provenance": {
+    "sourceId": "m-i-bogdanovich-8a2ec2",
+    "citationDetail": "с. 194: «11-я дивизія, въ развернутомъ фронтѣ, составляла первую линію; а 23-я, въ баталіонныхъ колоннахъ, и кавалерія — вторую; впереди первой линіи стояли сильныя батареи»; также: М. И. Богданович, с. 193, план",
+    "certainty": "S"
+   }
+  },
+  {
+   "from": "1813-08-29",
+   "place": {
+    "name": "Кульм",
+    "coord": {
+     "lat": 50.699,
+     "lng": 13.939
+    }
+   },
+   "what": "Сражение при Кульме",
+   "provenance": {
+    "sourceId": "bogdanovich-alexander-t4",
+    "citationDetail": "с. 187–194: «Дело при Кульме, 17 (29) августа»; «в 8-м часу утра»",
+    "certainty": "S"
+   }
+  }
+ ],
+ "victor": [
+  {
+   "from": "1812-11-13",
+   "place": {
+    "name": "Смоляны (ныне Оршанский р-н Витебской обл., Беларусь)",
+    "coord": {
+     "lat": 54.6,
+     "lng": 30.06
+    }
+   },
+   "what": "Сражение при Смолянах",
+   "provenance": {
+    "sourceId": "fondation-napol-on-napoleon-1460af",
+    "citationDetail": "запись 13–14 ноября",
+    "certainty": "S"
+   },
+   "to": "1812-11-14"
+  },
+  {
+   "from": "1812-11-26",
+   "place": {
+    "name": "Сражение на Березине (переправа у Студянки)",
+    "coord": {
+     "lat": 54.32,
+     "lng": 28.3624
+    }
+   },
+   "what": "Сражение на Березине (переправа у Студянки) — 9-й корпус",
+   "provenance": {
+    "sourceId": "r-mi-scarpa-lieutenant-colon-2a7afa",
+    "citationDetail": "с. 17–18",
+    "certainty": "S"
+   }
+  }
+ ],
+ "saint-cyr": [
+  {
+   "from": "1812-08-17",
+   "place": {
+    "name": "Полоцк",
+    "coord": {
+     "lat": 55.4879,
+     "lng": 28.7856
+    }
+   },
+   "what": "Первое сражение под Полоцком",
+   "provenance": {
+    "sourceId": "fondation-napol-on-napoleon-addd33",
+    "citationDetail": "«the First Battle of Polotsk took place between 17 and 18 August»",
+    "certainty": "S"
+   },
+   "to": "1812-08-18"
+  },
+  {
+   "from": "1812-10-18",
+   "place": {
+    "name": "Полоцк",
+    "coord": {
+     "lat": 55.4879,
+     "lng": 28.7856
+    }
+   },
+   "what": "Второе сражение под Полоцком",
+   "provenance": {
+    "sourceId": "fondation-napol-on-napoleon-1460af",
+    "citationDetail": "запись 18 октября",
+    "certainty": "S"
+   },
+   "to": "1812-10-20"
+  }
+ ],
+ "reynier": [
+  {
+   "from": "1812-08-12",
+   "place": {
+    "name": "Городечно (ныне Кобринский р-н Брестской обл., Беларусь)",
+    "coord": {
+     "lat": 52.37,
+     "lng": 24.5
+    }
+   },
+   "what": "Сражение при Городечне (Подубне)",
+   "provenance": {
+    "sourceId": "s-v-potrashkov-gosudarstvenn-9ca2f4",
+    "citationDetail": "с. 9–11",
+    "certainty": "V"
+   }
+  }
+ ],
+ "bennigsen": [
+  {
+   "from": "1807-06-14",
+   "place": {
+    "name": "Фридланд",
+    "coord": {
+     "lat": 54.443,
+     "lng": 21.013
+    }
+   },
+   "what": "Сражение при Фридланде",
+   "provenance": {
+    "sourceId": "bogdanovich-alexander-t2",
+    "citationDetail": "«Сражение при Фридланде»: «на рассвете 2 (14) июня»",
+    "certainty": "S"
+   }
+  },
+  {
+   "from": "1813-10-19",
+   "place": {
+    "name": "Лейпциг",
+    "coord": {
+     "lat": 51.34,
+     "lng": 12.375
+    }
+   },
+   "what": "Битва народов",
+   "provenance": {
+    "sourceId": "bogdanovich-alexander-t4",
+    "citationDetail": "с. 262–304: атака назначена на 4 (16) октября; «в „битве народов“ 1813 года»; взятие Лейпцига 7 (19) октября",
+    "certainty": "S"
+   }
+  }
+ ],
+ "miloradovich": [
+  {
+   "from": "1805-12-02",
+   "place": {
+    "name": "Праценские высоты",
+    "coord": {
+     "lat": 49.128,
+     "lng": 16.762
+    }
+   },
+   "what": "Аустерлицкое сражение",
+   "provenance": {
+    "sourceId": "bogdanovich-alexander-t2",
+    "citationDetail": "«Сражение при Аустерлице»: «на рассвете 20-го ноября (2-го декабря)»",
+    "certainty": "S"
+   }
+  },
+  {
+   "from": "1812-09-25",
+   "place": {
+    "name": "Дубровицы (ныне г. о. Подольск)",
+    "coord": {
+     "lat": 55.44,
+     "lng": 37.49
+    }
+   },
+   "what": "Бой у Дубровиц",
+   "provenance": {
+    "sourceId": "v-a-bessonov-gosudarstvennyi-b86da3",
+    "citationDetail": "текст без печатных номеров страниц; даты по старому стилю (сноска 7: «В тексте даты приводятся по старому стилю»)",
+    "certainty": "S"
+   }
+  },
+  {
+   "from": "1812-09-29",
+   "place": {
+    "name": "Чириково (ныне Троицкий АО г. Москвы)",
+    "coord": {
+     "lat": 55.38,
+     "lng": 37.21
+    }
+   },
+   "what": "Бой при Чирикове",
+   "provenance": {
+    "sourceId": "v-a-bessonov-gosudarstvennyi-b86da3",
+    "citationDetail": "текст без печатных номеров страниц; даты по старому стилю (сноска 7: «В тексте даты приводятся по старому стилю»)",
+    "certainty": "S"
+   }
+  },
+  {
+   "from": "1812-10-02",
+   "place": {
+    "name": "Вороново (ныне Троицкий АО г. Москвы)",
+    "coord": {
+     "lat": 55.326,
+     "lng": 37.177
+    }
+   },
+   "what": "Бой у Вороново",
+   "provenance": {
+    "sourceId": "v-a-bessonov-gosudarstvennyi-b86da3",
+    "citationDetail": "текст без печатных номеров страниц; даты по старому стилю (сноска 7: «В тексте даты приводятся по старому стилю»)",
+    "certainty": "S"
+   }
+  },
+  {
+   "from": "1812-10-03",
+   "place": {
+    "name": "Спас-Купля (ныне Калужская обл.)",
+    "coord": {
+     "lat": 55.25,
+     "lng": 37.05
+    }
+   },
+   "what": "Бой у Спас-Купли",
+   "provenance": {
+    "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+    "citationDetail": "с. 18",
+    "certainty": "V"
+   }
+  },
+  {
+   "from": "1812-10-04",
+   "place": {
+    "name": "Винково (ныне Жуковский р-н Калужской обл.)",
+    "coord": {
+     "lat": 55.24,
+     "lng": 37.02
+    }
+   },
+   "what": "Бой у Винкова (на р. Чернишне)",
+   "provenance": {
+    "sourceId": "v-n-zemtsov-gosudarstvennyi-f765f6",
+    "citationDetail": "с. 18–19",
+    "certainty": "V"
+   }
+  },
+  {
+   "from": "1812-11-03",
+   "place": {
+    "name": "Вязьма",
+    "coord": {
+     "lat": 55.2116,
+     "lng": 34.2958
+    }
+   },
+   "what": "Вяземское сражение",
+   "provenance": {
+    "sourceId": "prezidentskaya-biblioteka-im-76e362",
+    "citationDetail": "страница раздела «День в истории»; дата двойная: «22 октября (3 ноября) 1812 года»",
+    "certainty": "S"
+   }
+  },
+  {
+   "from": "1812-11-15",
+   "place": {
+    "name": "Красный (ныне пгт Красный Смоленской обл.)",
+    "coord": {
+     "lat": 54.5606,
+     "lng": 31.4256
+    }
+   },
+   "what": "Сражение под Красным (второе)",
+   "provenance": {
+    "sourceId": "prezidentskaya-biblioteka-im-e873f6",
+    "citationDetail": "страница раздела «День в истории»; даты двойные: «3 (15) — 6 (18) ноября 1812 г.»",
+    "certainty": "S"
+   },
+   "to": "1812-11-18"
+  },
+  {
+   "from": "1812-11-15",
+   "place": {
+    "name": "Сражение под Красным",
+    "coord": {
+     "lat": 54.56,
+     "lng": 31.43
+    }
+   },
+   "what": "Сражение под Красным — Отряд (авангард) М. А. Милорадовича",
+   "provenance": {
+    "sourceId": "prezidentskaya-biblioteka-im-e77f20",
+    "citationDetail": "заметка; источники в ней: Богданович (1860); Михайловский-Данилевский (1840); «Отечественная война 1812 года» (1912), отд. 1, т. 20 и др.",
+    "certainty": "S"
+   }
+  },
+  {
+   "from": "1813-05-21",
+   "place": {
+    "name": "Бауцен",
+    "coord": {
+     "lat": 51.181,
+     "lng": 14.424
+    }
+   },
+   "what": "Люцен и Бауцен",
+   "provenance": {
+    "sourceId": "bogdanovich-alexander-t4",
+    "citationDetail": "«Сражения при Люцене и Бауцене», с. 45, 61–75; с. 66–67: «в ночи на 9-е (21-е) мая», «утром 9-го (21-го) мая»",
+    "certainty": "S"
+   }
+  }
+ ]
+}
