@@ -79,7 +79,7 @@ function footman(b: Builder, pose: NonNullable<SceneGroup['pose']>, hat: Headgea
     m.set(B.musket, move(0.12, 1.4, 0.06).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2 + 0.03)));
     /* (a positive turn about x brings an arm forward: the man faces −z) — the right elbow out, the hand at the lock; the left arm
        forward under the barrel */
-    const ur = turn(SH_R, 'x', 1.1).multiply(turn(SH_R, 'z', 0.4)); m.set(B.upperArmR, ur); m.set(B.foreArmR, ur.clone().multiply(turn(EL_R, 'x', 0.7)));
+    const ur = turn(SH_R, 'x', 1.15).multiply(turn(SH_R, 'z', 0.2)); m.set(B.upperArmR, ur); m.set(B.foreArmR, ur.clone().multiply(turn(EL_R, 'x', 0.7)));
     const ul = turn(SH_L, 'x', 1.45).multiply(turn(SH_L, 'z', 0.3)); m.set(B.upperArmL, ul); m.set(B.foreArmL, ul.clone().multiply(turn(EL_L, 'x', 0.2)));
     m.set(B.head, turn(JOINT.neck, 'x', 0.18).multiply(turn(JOINT.neck, 'y', 0.12)));
   } else if (pose === 'swing') {
@@ -129,8 +129,9 @@ function horseman(b: Builder, gait: NonNullable<SceneGroup['gait']>, hat: Headge
     leg(B.legHL, B.legHLlow, B.hoofHL, -H.x, H.z, H.top, H.knee, 0.65, -0.3); leg(B.legHR, B.legHRlow, B.hoofHR, H.x, H.z, H.top, H.knee, 0.25, -0.6);
     m.set(B.neck, turn([0, 1.38, -0.62], 'x', 0.18)); m.set(B.hhead, m.get(B.neck)!); m.set(B.tail, turn([0, 1.36, 0.86], 'x', -0.6));
   } else if (gait === 'rear') {
-    leg(B.legFL, B.legFLlow, B.hoofFL, -F.x, F.z, F.top, F.knee, -1.35, 1.6); leg(B.legFR, B.legFRlow, B.hoofFR, F.x, F.z, F.top, F.knee, -1.1, 1.9);
-    m.set(B.neck, turn([0, 1.38, -0.62], 'x', -0.25)); m.set(B.hhead, m.get(B.neck)!);
+    /* rearing: the forearms lifted forward, the knees folded back under them, the head up (a positive turn lifts toward −z) */
+    leg(B.legFL, B.legFLlow, B.hoofFL, -F.x, F.z, F.top, F.knee, 1.15, -1.75); leg(B.legFR, B.legFRlow, B.hoofFR, F.x, F.z, F.top, F.knee, 0.85, -1.9);
+    m.set(B.neck, turn([0, 1.38, -0.62], 'x', 0.3)); m.set(B.hhead, m.get(B.neck)!);
   }
   /* the sabre raised in the right hand — in the charge and when the horse rears; a rider at a walk or standing keeps it down */
   if (gait === 'charge' || gait === 'rear') {
@@ -138,7 +139,7 @@ function horseman(b: Builder, gait: NonNullable<SceneGroup['gait']>, hat: Headge
     m.set(B.upperArmR, ur); m.set(B.foreArmR, ur.clone().multiply(turn([0.22, 1.88, 0.05], 'x', -0.3)));
     m.set(B.musket, ur.clone().multiply(turn([0.22, 1.88, 0.05], 'x', -0.3)).multiply(move(0.22, 1.62, 0.05)).multiply(new THREE.Matrix4().makeRotationX(Math.PI)));
   } else m.set(B.musket, new THREE.Matrix4().makeScale(0, 0, 0).setPosition(0.22, 1.5, 0.05));   /* sheathed: not drawn */
-  const all = gait === 'rear' ? turn([0, 0, H.z], 'x', -0.5 - seed * 0.1)
+  const all = gait === 'rear' ? turn([0, 0, H.z], 'x', 0.5 + seed * 0.1)
     : gait === 'fall' ? move(0, 0.42, 0).multiply(new THREE.Matrix4().makeRotationZ((seed < 0.5 ? 1 : -1) * 1.35)) : undefined;
   bake(b, start, m, all);
 }
