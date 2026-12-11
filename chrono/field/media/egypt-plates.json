@@ -1,0 +1,87 @@
+[
+  {
+    "theme": "egypt",
+    "scenes": [
+      "deir-village"
+    ],
+    "file": "egypt-village.webp",
+    "title": "Дейр-эль-Медина. Стены жилого квартала",
+    "credit": "Roland Unger · сентябрь 1997 года · Wikimedia Commons, DeirMedinaVillage.jpg",
+    "license": "CC BY-SA 3.0 · перекодирование в WebP, без обрезки",
+    "url": "https://commons.wikimedia.org/wiki/File:DeirMedinaVillage.jpg",
+    "rightsUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/DeirMedinaVillage.jpg",
+    "reading": "Проследите одну стену на переднем плане до поворота. Её линия помогает различить соседние помещения. За деревней по-прежнему виден горный склон. По современному снимку нельзя определить высоту древнего дома или имя владельца.",
+    "width": 800,
+    "height": 533,
+    "sha256": "64e0adc35221076d1f3320f63d19f43053f832c234d481ce8b02969961f126e4"
+  },
+  {
+    "theme": "egypt",
+    "scenes": [
+      "deir-sennedjem"
+    ],
+    "file": "egypt-fields-large.webp",
+    "title": "Сеннеджем и Иинеферти в полях Иару",
+    "credit": "Чарльз К. Уилкинсон · 1922 год · Метрополитен-музей, Нью-Йорк · Rogers Fund, 1930 · 30.4.2",
+    "license": "CC0 · Met Open Access · уменьшенная копия в WebP",
+    "url": "https://www.metmuseum.org/art/collection/search/548354",
+    "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloadUrl": "https://images.metmuseum.org/CRDImages/eg/original/DT11771.jpg",
+    "reading": "Найдите жатву и участок со льном в соседних полосах. Земледельческая работа здесь стала образом благополучия умерших. Лист воспроизводит копию восточной стены TT1, выполненную темперой на бумаге в 1922 году.",
+    "width": 1120,
+    "height": 727,
+    "sha256": "40dbe1e1996d30c4ec59b18944d73045256d1e38bdd92151e452b182bb9ae051"
+  },
+  {
+    "theme": "egypt",
+    "scenes": [
+      "deir-sennedjem"
+    ],
+    "file": "egypt-box.webp",
+    "title": "Ларец Хабехнета для погребальных фигурок",
+    "credit": "Метрополитен-музей, Нью-Йорк · Funds from various donors, 1886 · 86.1.16",
+    "license": "CC0 · Met Open Access · уменьшенная копия в WebP",
+    "url": "https://www.metmuseum.org/art/collection/search/551118",
+    "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloadUrl": "https://images.metmuseum.org/CRDImages/eg/original/86.1.16_rgb.jpg",
+    "reading": "Рассмотрите цветные полосы на боковой стенке. Ширина ларца 25 см. Дату, происхождение и связь предмета с сыном Сеннеджема устанавливают по каталогу и сведениям о находке.",
+    "width": 570,
+    "height": 649,
+    "sha256": "16d3779b1f78bf7fc6dab7489efe376a9c843e988b0ab20d1557aa60fc9ac91f"
+  },
+  {
+    "theme": "egypt",
+    "scenes": [
+      "thebes-rations"
+    ],
+    "file": "egypt-strike.webp",
+    "title": "Папирус о задержке зерна",
+    "credit": "Museo Egizio, Турин · Cat. 1880 · административная запись Аменнахта · XX династия",
+    "license": "CC0 · музейная фотография, уменьшенная копия в WebP",
+    "url": "https://collezioni.museoegizio.it/en-GB/material/Cat_1880/",
+    "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "downloadUrl": "https://collezioni.museoegizio.it/public/objects/images/0015NG_C910A893998CF857EE40F2B8115D7682_big.jpg",
+    "reading": "Отыщите строки тёмных знаков и промежутки, где утрачено волокно листа. Откройте перевод в карточке музея. Кому рабочие просили написать? Их просьба дошла до нас через запись писца.",
+    "width": 1200,
+    "height": 594,
+    "sha256": "64785758848388178132741e2dcdd9261e94b7ec7ff3e609edae2d8b34e01ed7"
+  },
+  {
+    "theme": "egypt",
+    "scenes": [
+      "thebes-rations"
+    ],
+    "file": "egypt-ramesseum-plan.webp",
+    "title": "Рамессеум. План раскопок Джеймса Квибелла",
+    "credit": "Джеймс Э. Квибелл · The Ramesseum, Лондон, 1898, табл. I · оцифровка Universitätsbibliothek Heidelberg",
+    "license": "Public Domain Mark 1.0 · уменьшенная копия в WebP, сохранён весь лист",
+    "url": "https://digi.ub.uni-heidelberg.de/diglit/quibell1898a/0042",
+    "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "downloadUrl": "https://digi.ub.uni-heidelberg.de/diglitData/image/quibell1898a/4/XXX_Tafel_01.jpg",
+    "reading": "Начните с широкого двора у нижнего края листа. Проследите центральную ось и сравните форму дворов с рядами боковых помещений. Масштаб 1:400 относится к печатному оригиналу. Этим планом можно проверить устройство комплекса. Имена и требования собравшихся сохранил папирус.",
+    "width": 1210,
+    "height": 1585,
+    "sha256": "d420860ebbcdfd577428867b098d0a1420f8e00b6a26bd0b0200781e8912b585"
+  }
+]

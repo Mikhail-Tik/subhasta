@@ -6,6 +6,7 @@ const FieldMap = (() => {
   const radians = Math.PI / 180;
   let cleanup = () => {};
   let globeTexture;
+  let catalogueOrientation;
 
   function svg(name, attrs = {}, parent) {
     const el = document.createElementNS(ns, name);
@@ -252,8 +253,10 @@ const FieldMap = (() => {
     dispose();
     container.replaceChildren();
     const all = themes.flatMap(theme=>theme.scenes.map(s=>({s,theme})));
-    const current = all.find(x=>x.s.id===sceneId)?.s || all[0]?.s;
-    if (!current) return;
+    const current = all.find(x=>x.s.id===sceneId)?.s;
+    if (!all.length) return;
+    const origin = current || {lon:-19,lat:20};
+    const starting = current ? current : catalogueOrientation || origin;
     const wrap = node('div','fm-world',container);
     const body = node('div','fm-world-body',wrap);
     const frame = node('div','fm-world-frame',body);
@@ -266,7 +269,7 @@ const FieldMap = (() => {
     const nav = node('div','fm-compass',frame);
     const credit = node('div','fm-world-foot',wrap);
     node('span','',credit,'Современный рельеф · Natural Earth II');
-    let lon=current.lon, lat=clamp(current.lat,-64,64);
+    let lon=starting.lon, lat=clamp(starting.lat,-85,85);
     let side=0, cx=0, cy=0, radius=0, req=0, live=true, texture=null, drag=null;
     let width=380,height=340;
     const ctx=sphere.getContext('2d');
@@ -274,21 +277,24 @@ const FieldMap = (() => {
     const symbols = {
       crusades:{color:'#904f32',shape:'circle'},
       vikings:{color:'#256468',shape:'diamond'},
-      'silk-roads':{color:'#765580',shape:'square'}
+      'silk-roads':{color:'#765580',shape:'square'},
+      egypt:{color:'#a0751e',shape:'square'},
+      swahili:{color:'#197779',shape:'circle'},
+      americas:{color:'#913b56',shape:'diamond'}
     };
     const themeMark = id => symbols[id] || {color:'#4b6842',shape:'circle'};
     if (ctx) {
       frame.tabIndex=0;
       frame.setAttribute('role','group');
-      frame.setAttribute('aria-label','Вращайте глобус стрелками клавиатуры или перетаскиванием. Клавиша Home возвращает к месту урока.');
+      frame.setAttribute('aria-label','Вращайте глобус стрелками клавиатуры или перетаскиванием. Клавиша Home возвращает исходный ракурс.');
     }
     function rotate(dx,dy) {
       lon=((lon+dx+540)%360)-180;
       lat=clamp(lat+dy,-85,85); schedule();
     }
-    function center() {lon=current.lon;lat=clamp(current.lat,-64,64);schedule();}
+    function center() {lon=origin.lon;lat=clamp(origin.lat,-85,85);schedule();}
     button(nav,'','←','Повернуть к западу',()=>rotate(-25,0));
-    button(nav,'','◎','Вернуться к месту урока',center);
+    button(nav,'','◎',current ? 'Вернуться к месту урока' : 'Вернуть исходный ракурс',center);
     button(nav,'','→','Повернуть к востоку',()=>rotate(25,0));
     frame.addEventListener('keydown',e=>{
       if(e.target!==frame) return;
@@ -317,9 +323,12 @@ const FieldMap = (() => {
       title.style.setProperty('--fm-site',mark.color);title.dataset.shape=mark.shape;
       for (const s of theme.scenes) {
         const select = () => onScene(s.id);
-        const b=button(section,'fm-index-site',s.place,s.place+' · '+s.date,select);
+        const description=s.title+' · '+s.place+' · '+s.date;
+        const b=button(section,'fm-index-site','',description,select);
+        node('span','fm-site-name',b,s.title);
+        node('small','fm-site-date',b,s.place+' · '+s.date);
         b.setAttribute('aria-pressed',String(s.id===sceneId));
-        const pin=button(hits,'fm-world-pin','',s.place+' · '+s.date,select);
+        const pin=button(hits,'fm-world-pin','',description,select);
         pin.style.setProperty('--fm-site',mark.color);pin.dataset.shape=mark.shape;
         pin.setAttribute('aria-pressed',String(s.id===sceneId));
         hitById.set(s.id,pin);
@@ -367,7 +376,7 @@ const FieldMap = (() => {
       for(let mer=-180;mer<180;mer+=30) sweep(Array.from({length:81},(_,i)=>[mer,-90+i*2.25]));
       for(let par=-60;par<=60;par+=30) sweep(Array.from({length:121},(_,i)=>[-180+i*3,par]));
       const located=[];
-      const r=width<400?12:14;
+      const r=matchMedia('(pointer:coarse)').matches ? 21 : 16;
       const bySelected = [...all].sort((a,b)=>Number(b.s.id===sceneId)-Number(a.s.id===sceneId));
       let visible=0;
       for (const {s} of bySelected) {
@@ -378,9 +387,9 @@ const FieldMap = (() => {
         visible++;
         let px=x,py=y;
         // Near-coincident sites get an anchored leader, with a separate target at each end.
-        const fits=(a,b)=>a>r&&a<width-r&&b>r&&b<height-r&&located.every(q=>Math.hypot(q[0]-a,q[1]-b)>=r*1.8);
+        const fits=(a,b)=>a>r&&a<width-r&&b>r&&b<height-r&&located.every(q=>Math.hypot(q[0]-a,q[1]-b)>=r*2);
         if(!fits(px,py)){
-          outer:for(let dist=r*1.8;dist<=r*8;dist+=r*1.55){
+          outer:for(let dist=r*2;dist<=r*8;dist+=r*1.55){
             for(let angle=0;angle<360;angle+=30){
               const a=x+dist*Math.cos(angle*radians),b=y+dist*Math.sin(angle*radians);
               if(fits(a,b)){px=a;py=b;break outer;}
@@ -418,7 +427,10 @@ const FieldMap = (() => {
       schedule();
     });
     loadTexture().then(t=>{if(live){texture=t;schedule();}});
-    cleanup=()=>{live=false;unobserve();cancelAnimationFrame(req);};
+    cleanup=()=>{
+      if(!current) catalogueOrientation={lon,lat};
+      live=false;unobserve();cancelAnimationFrame(req);
+    };
   }
   return {ground,world,dispose};
 })();

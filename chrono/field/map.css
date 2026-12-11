@@ -67,3 +67,16 @@
 
 .fm-index-title[data-shape=square]::before,.fm-world .fm-world-pin[data-shape=square]::before{border-radius:2px}
 .fm-index-title[data-shape=diamond]::before,.fm-world .fm-world-pin[data-shape=diamond]::before{border-radius:2px;transform:rotate(45deg) scale(.86)}
+
+.fm-index .fm-index-site{padding:7px 7px 8px;min-height:42px}
+.fm-site-name,.fm-site-date{display:block}
+.fm-site-date{margin-top:2px;font:400 11px/1.35 system-ui,sans-serif;color:#536057}
+.fm-world .fm-world-pin{width:32px;height:32px}
+.fm-world .fm-world-pin::before{inset:8px}
+.fm-world .fm-world-pin:hover::before{inset:6px}
+@media(pointer:coarse){
+  .fm-world .fm-world-pin{width:42px;height:42px}
+  .fm-world .fm-world-pin::before{inset:13px}
+  .fm-world .fm-world-pin:hover::before{inset:11px}
+  .fm-world .fm-compass button{min-height:44px;min-width:44px}
+}

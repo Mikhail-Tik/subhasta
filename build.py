@@ -66,6 +66,15 @@ app = read(src / 'app.js')
 for ph, f in (('/*__UNDER__*/', 'under.js'), ('/*__PULSE__*/', 'pulse.js'), ('/*__ATLAS__*/', 'atlas.js'), ('/*__CLINIC__*/', 'clinic.js'), ('/*__GLOBE__*/', 'globe.js'), ('/*__CIRCLE__*/', 'circle.js'), ('/*__LAB__*/', 'lab.js'), ('/*__LABPROV__*/', 'lab_prov.js'), ('/*__LABHANDS__*/', 'lab_hands.js'), ('/*__TODAY__*/', 'today.js'), ('/*__MOVE__*/', 'move.js'), ('/*__ASK__*/', 'ask.js'), ('/*__I18N__*/', 'i18n.js'), ('/*__RELIEF__*/', 'relief.js'), ('/*__WORLD__*/', 'world.js'), ('/*__RUSSIA__*/', 'russia.js'), ('/*__FIELD__*/', 'field.js'), ('/*__LIBRARY__*/', 'library.js'), ('/*__COMPARE__*/', 'compare.js'), ('/*__NAV__*/', 'nav.js'), ('/*__SEASON__*/', 'season.js'), ('/*__DEAL__*/', 'deal.js'), ('/*__OCEAN__*/', 'ocean.js'), ('/*__BRIEF__*/', 'brief.js'), ('/*__EYE__*/', 'eye.js'), ('/*__SCHOOL__*/', 'school.js')):
     assert app.count(ph) == 1, f'app.js must carry exactly one {ph}'
     app = app.replace(ph, read(src / f))
+# The terminal globe needs a lean index. The field atlas keeps the photographs and narratives.
+field_lessons = [
+    {key: scene[key] for key in ('id', 'title', 'place', 'date', 'startYear', 'endYear', 'lon', 'lat')}
+    for theme in sorted((root / 'chrono/field/data').glob('*.json'))
+    for scene in json.loads(read(theme))['scenes']
+]
+marker = '/*__FIELD_LESSONS__*/[]'
+assert app.count(marker) == 1, 'field lesson index placeholder missing or duplicated'
+app = app.replace(marker, json.dumps(field_lessons, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 reel = read(src / 'reel.js')
 
 # ---- counts: evaluate the data in Node; fall back to regexes over the source text ----

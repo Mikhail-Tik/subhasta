@@ -1,14 +1,15 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readThemes, readPlates } from './catalog.mjs';
 import { validateThemes } from './validate.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const local = path => readFileSync(join(root, path), 'utf8');
 const args = process.argv.slice(2);
 const output = args.includes('--output') ? resolve(args[args.indexOf('--output') + 1]) : resolve(root, '../../docs/chrono/field');
-const themes = ['crusades','vikings','silk-roads'].map(id => JSON.parse(local('data/' + id + '.json')));
-const plates = JSON.parse(local('media/manifest.json'));
+const themes = readThemes();
+const plates = readPlates();
 validateThemes(themes, plates);
 const uri = (path, mime) => 'data:' + mime + ';base64,' + readFileSync(path).toString('base64');
 const fontsRoot = resolve(root, '../node_modules/@fontsource/cormorant-garamond');
@@ -21,7 +22,7 @@ const illustrations = plates.map(plate => ({
   ...plate, image: uri(join(root, 'media', plate.file), plate.file.endsWith('.png') ? 'image/png' : plate.file.endsWith('.webp') ? 'image/webp' : 'image/jpeg')
 }));
 const script = [
-  'const themes=' + JSON.stringify(themes), 'const plates=' + JSON.stringify(illustrations),
+  'const teaching=' + JSON.stringify(JSON.parse(local('teaching.json'))), 'const themes=' + JSON.stringify(themes), 'const plates=' + JSON.stringify(illustrations),
   local('map.js').replaceAll('__FIELD_GLOBE_TEXTURE__', uri(join(root,'media/world-relief.jpg'),'image/jpeg')),
   local('state.mjs').replace(/^export /gm,''), local('ground.js'), local('app.js')
 ].join(';\n').replace(/<\/script/gi, '<\\/script');
@@ -35,7 +36,7 @@ const locations = {
   features:themes.flatMap(theme => theme.scenes.map(scene => ({
     type:'Feature', id:scene.id, geometry:{type:'Point',coordinates:[scene.lon,scene.lat]},
     properties:{theme:theme.id, title:scene.title, place:scene.place, dateLabel:scene.date,
-      startYear:scene.startYear, endYear:scene.endYear, precision:scene.precision, href:'index.html#scene=' + scene.id}
+      startYear:scene.startYear, endYear:scene.endYear, precision:scene.precision, href:'index.html#field-' + scene.id}
   })))
 };
 const files = {'index.html':html, 'locations.geojson':JSON.stringify(locations,null,2)+'\n'};

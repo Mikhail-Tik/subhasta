@@ -345,3 +345,8 @@ html.tm-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.tm *{transition:none!important}}
 .tm-go{background:#1c1a17;color:#f2dc9a;border-color:#1c1a17}.tm-go:hover{background:#2a2620}
 .tm-chip b{color:var(--gilt)}
+
+.wd-field-index{display:inline-flex;align-items:center;align-self:flex-start;min-height:32px;padding:3px 12px;border:1px solid var(--rule2);border-radius:999px;color:var(--ink);background:var(--paper);font:500 12px/1.25 var(--ui);text-decoration:none}
+.wd-field-index:hover,.wd-field-enter:hover{color:var(--gilt)}
+.wd-field-index:focus-visible,.wd-field-enter:focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
+.wd-field-enter{grid-template-columns:1fr auto;color:inherit;text-decoration:none}

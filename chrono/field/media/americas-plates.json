@@ -1,0 +1,54 @@
+[
+  {
+    "theme": "americas",
+    "scenes": [
+      "xochimilco-chinampas"
+    ],
+    "file": "americas-landsat.jpg",
+    "title": "Чинампы среди кварталов современного Мехико",
+    "credit": "NASA Earth Observatory · Лорен Дофин по данным USGS, Landsat 9 · 10 сентября 2022 года",
+    "license": "NASA Earth Science · разрешено повторное использование с указанием источника",
+    "url": "https://science.nasa.gov/earth/earth-observatory/relic-chinampas-in-mexico-city-150719/",
+    "rightsUrl": "https://science.nasa.gov/earth/faq/",
+    "reading": "Найдите тёмные полосы полей, каналы и границу городской застройки. Снимок сделан в 2022 году. Сравните форму участков с ранними описаниями, учитывая, что берег озера за столетия изменился."
+  },
+  {
+    "theme": "americas",
+    "scenes": [
+      "tlatelolco-market"
+    ],
+    "file": "americas-tripod.jpg",
+    "title": "Чаша мешика на трёх ножках",
+    "credit": "The Metropolitan Museum of Art · 2008.344 · XV — начало XVI века · высота 9,5 см",
+    "license": "CC0 1.0 · The Met Open Access",
+    "url": "https://www.metmuseum.org/art/collection/search/320209",
+    "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "reading": "Найдите лица на ножках и проследите чередование цвета на стенке. Это подлинная чаша мешика. Место продажи этого предмета неизвестно."
+  },
+  {
+    "theme": "americas",
+    "scenes": [
+      "mexico-city-map"
+    ],
+    "file": "americas-uppsala.jpg",
+    "title": "Мехико около 1550 года. Уппсальская карта",
+    "credit": "Библиотека Уппсальского университета · Alvin 85478 · оцифровка WDL 503 · экранная копия Amatl, уменьшена",
+    "license": "Public Domain Mark · известных ограничений нет",
+    "url": "https://amatl.com.mx/mapa-de-santa-cruz",
+    "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "reading": "Рассмотрите площадь в середине города, затем сместите внимание к озеру. Какой рассказ об одной долине дают здания, пролегающие между ними пути и маленькие фигуры за работой?"
+  },
+  {
+    "theme": "americas",
+    "scenes": [
+      "mexico-city-map"
+    ],
+    "file": "americas-nuremberg.jpg",
+    "title": "Нюрнбергский план островной столицы",
+    "credit": "Нюрнберг, Фридрих Пейпус, 1524 · факсимиле, Jay I. Kislak Collection, Library of Congress · 060.02.00",
+    "license": "Общественное достояние · факсимиле печатного плана XVI века",
+    "url": "https://www.loc.gov/exhibits/exploring-the-early-americas/cortes-and-the-aztecs.html#obj3",
+    "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "reading": "На развороте справа помещён город, рядом с ним — другая географическая схема. Найдите ведущие через озеро дороги. Найдите центральный двор и сравните его с центральной площадью позднейшей карты."
+  }
+]

@@ -25,6 +25,15 @@ function run(){try{const d=w.document;const q=s=>d.querySelector(s),qa=s=>Array.
    qa('#v-world .wd-card .wd-ev').find(b=>b.dataset.wcity==='London').click();assert(/London/.test(q('#v-world .wd-ch').textContent)&&qa('#v-world .wd-card .wd-ev.lot').length>=3,'a city card lists its lots');
    const lotBtn=qa('#v-world .wd-card .wd-ev.lot')[0];lotBtn.click();assert(q('#v-detail').classList.contains('on')&&q('#v-detail h1')&&lotBtn.textContent.includes(q('#v-detail h1').textContent.trim()),'a lot on the card opens its dossier');w.__S.go('world');
    W.mode('then');assert(q('#v-world .wd-mode.on').dataset.wmode==='then'&&!q('#v-world .wd-rail').hidden,'Then shows the rail');
+   W.year(793);q('#v-world .wd-list').click();
+   const fieldLink=q('#v-world .wd-card a[href*="#field-lindisfarne"]');
+   assert(fieldLink && /year=793&site=lindisfarne/.test(fieldLink.href),'the dated school lesson links to the ground and carries the globe return address');
+   W.year(792);
+   assert(!q('#v-world .wd-card a[href*="#field-lindisfarne"]') && /year=792#world$/.test(q('#v-world .wd-field-index').href),'changing the year removes the single-year lesson and updates the atlas return');
+   const fieldDataDir=require('path').join(__dirname,'chrono','field','data');
+   const oldest=fs.readdirSync(fieldDataDir).filter(n=>n.endsWith('.json')).flatMap(n=>JSON.parse(fs.readFileSync(require('path').join(fieldDataDir,n),'utf8')).scenes).sort((a,b)=>a.startYear-b.startYear)[0];
+   W.year(oldest.startYear);
+   assert(q('#v-world .wd-card a[href*="#field-'+oldest.id+'"]') && new URL(q('#v-world .wd-field-index').href).searchParams.get('year')===String(oldest.startYear),'the earliest lesson opens at the signed start of its historical interval');
    W.year(1874);assert(/1874/.test(q('#v-world .wd-yr').textContent)&&/Impressionism/.test(q('#v-world .wd-h1').textContent),`1874 names Impressionism (${q('#v-world .wd-h1').textContent})`);
    q('#v-world .wd-list').click();assert(/1874/.test(q('#v-world .wd-ch').textContent)&&qa('#v-world .wd-card .wd-pic').length>=3&&qa('#v-world .wd-card .wd-ev.mv').length>=3,'the year card shows pictures and movements');
    W.year(-15000);assert(/15000 BC/.test(q('#v-world .wd-yr').textContent)&&/Prehistoric/.test(q('#v-world .wd-h1').textContent),'15000 BC names the caves');
@@ -96,7 +105,9 @@ function run(){try{const d=w.document;const q=s=>d.querySelector(s),qa=s=>Array.
    w.__S.go('horizon');assert(q('#v-horizon').classList.contains('on')&&qa('.hz').length===G('THESES.length')&&G('THESES.length')>=15,'the Horizon shows every thesis');
    w.__HORIZON.filter('heat','asia');assert(qa('.hz').length>0&&qa('.hz').every(c=>c.classList.contains('heat')),'the Horizon filters by direction and region');w.__HORIZON.filter('all','all');
    q('.hz .evn').click();assert(q('#drawer').classList.contains('on')&&qa('.hzev li').length>=3&&qa('.hzrisks li').length>=2&&qa('#dBody .ref').length>=1,'a thesis opens with its evidence, risks and links');w.document.querySelector('#dClose').click();
-   const a1=w.__S.dataAnswer('Where is the next fair in December?');assert(/The next fairs/.test(a1)&&/\[\[event:/.test(a1),'Ask lists the next fairs from the Season');
+   const fairDate=w.__SEASON.list().find(e=>e.kind==='fair').d;
+   const fairMonth=new Date(fairDate+'T12:00:00Z').toLocaleString('en-US',{month:'long',timeZone:'UTC'});
+   const a1=w.__S.dataAnswer('Where is the next fair in '+fairMonth+'?');assert(/The next fairs/.test(a1)&&/\[\[event:/.test(a1),'Ask lists the next fairs from the Season');
    const a2=w.__S.dataAnswer('Where does the money go in the next 20 years?');assert(/Where the money goes next/.test(a2)&&/\[\[thesis:/.test(a2),'Ask answers “where next” from the Horizon');
    const a3=w.__S.dataAnswer('tickets for Art Basel Qatar');assert(/Art Basel Qatar/.test(a3)&&/\[\[event:art-basel-qatar-2027/.test(a3),'Ask finds an event by name');
    w.__S.go('world');assert(/sold this week|cities with sales/.test(q('.wd-legend').textContent)&&q('.wd-legend i.sold')&&q('.wd-legend i.fair'),'the World’s legend carries the gold and the diamond');

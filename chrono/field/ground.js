@@ -502,44 +502,376 @@ const FieldGround = (() => {
     }
   }
 
+  const placed = (x,y,s,art) => group(`translate(${x} ${y}) scale(${s})`,art);
+  const fill = (d,color,border='none') => paths(d,color,border);
+  const line = (d,color,width=1) => paths(d,'none',color,width);
+  function wash(id,top,bottom) {
+    return svg('defs',{},svg('linearGradient',{id,x2:0,y2:1},
+      svg('stop',{offset:0,'stop-color':top})+svg('stop',{offset:1,'stop-color':bottom})))+rect(0,0,900,360,`url(#${id})`);
+  }
+  function basket(x,y,s,goods='empty'){
+    let art=paths('M-24 -13Q-21 6 1 6Q21 5 25 -13Z','#b58e58','#705b3c');
+    art+=repeat(4,i=>line(`M${-21+i*2} ${-9+i*3}q19 7 ${40-i*4} 0`,'#785f3c',.95));
+    art+=repeat(7,i=>line(`M${-19+i*6} -11l${(3-i)*.8} 13`,'#d5b176',1))+oval(0,-13,23,4,'#5d5037','#d9b67a');
+    if(goods==='grain') art+=paths('M-22 -13Q0 -28 22 -13Q2 -8 -22 -13Z','#cdab60','#826d45',.8)+repeat(14,i=>oval(-15+(i*13%30),-14-(i*7%5),1.1,.55,'#edd89b'));
+    if(goods==='peppers') art+=repeat(13,i=>placed(-15+i*7%31,-14-i%4,.49,paths('M-6 2Q-4 -5 3 -5Q8 -3 10 -6Q8 1 2 1L-5 5Z','#ad4c32','#62392a',1)));
+    return placed(x,y,s,art);
+  }
+  // Figures establish activity and scale. Their clothes and positions are schematic.
+  function inhabitant(x,y,s,{cloth='#e5d8b9',skin='#946244',pose='walk',shawl=false,mirror=false}={}) {
+    const seated=pose==='seated',carrying=pose==='carrying';
+    let art=oval(6,1,seated?18:16,2,'#514a3760');
+    art+=line(seated?'M-2 -20l18 2 5 14 6 1M-5 -20l10 8 -4 9 -7 1':'M-3 -20l-4 17 -7 2M5 -21l7 17 6 1',skin,4);
+    art+=paths('M-6 -47Q-12 -43 -10 -33L-7 -24Q-1 -21 7 -24L8 -38Q10 -44 5 -47Z',shawl?cloth:skin,'#574337',.8);
+    art+=paths(seated?'M-7 -29Q1 -27 7 -30L17 -19L13 -14L-5 -18L-11 -21Z':'M-7 -30Q1 -27 7 -31L13 -17Q5 -13 -10 -17Z',cloth,'#665442',.8)+line('M-6 -28Q0 -26 8 -29M2 -27l4 9','#a18057',.8);
+    if(shawl)art+=paths('M-7 -46Q0 -48 5 -46L9 -39L1 -18L-10 -20Z',cloth,'#65553f',.8)+line('M-4 -42l-2 18M1 -42l-4 16','#a59c80',.9);
+    art+=paths('M-3 -45l1 -6 -2 -4q-2 -7 4 -9q6 -2 8 4l1 4 2 2 -2 1q0 4 -5 5l-1 5Z',skin,'#5d4435',.8)+fill('M-5 -52q-5 -11 2 -14q7 -4 12 3v4l-6 -1 -2 7 -5 3Z','#49392d');
+    art+=line(pose==='working'?'M-5 -43l7 10 13 2M5 -41l9 4 9 -1':carrying?'M-4 -43l-8 0 3 -13M6 -43l9 -2 2 -14':seated?'M5 -42l8 10 12 2':'M6 -42l5 12 9 4',skin,3.7);
+    if(carrying)art+=basket(3,-64,.65,'grain');
+    return group(`translate(${x} ${y}) scale(${mirror?-s:s} ${s})`,art);
+  }
+  function limestoneValley(r){
+    return wash('gd-dawn','#94b7b5','#f0d8a4')+
+      fill('M0 111L94 78 165 85 217 68 269 73 345 114 394 110 486 143 540 144 638 107 698 92 750 98 817 61 900 32V214H0Z','#bda585')+
+      fill('M0 101L87 74 167 84 208 73 172 98 129 105 104 128 50 139 0 162Z M267 73l89 49 39 -10 82 44 -33 9 -76 -23 -56 -10Z M900 34l-82 35 -60 44 -56 3 -66 32 77 -6 38 -15 53 -3 96 -39Z','#968775')+
+      repeat(24,i=>line(`M${i*42-42} ${136+12*Math.cos(i*.57)}l22 -5 19 -1 21 -9`,'#e4cba1',1.2))+
+      fill('M0 166Q136 142 260 157T540 158Q729 134 900 144V360H0Z','#cfb383')+flecks(r,212,106,'#a58a66');
+  }
+  function mudHouse(x,y,s){
+    return placed(x,y,s,fill('M-63 -59L15 -65 52 -43 52 -1 -62 2Z','#b89269','#806c53')+
+      fill('M15 -63L52 -45 52 0 15 5Z','#927659')+fill('M-65 -62L13 -68 52 -49 52 -43 13 -61 -65 -55Z','#dec08c','#a18560')+
+      paths('M-36 1v-36l19 -2v36Z','#514b3e','#775d43',1.3)+line('M-38 0v-38l23 -1','#dbc499',2.6)+rect(-3,-39,8,4,'#75664f')+
+      repeat(7,i=>line(`M${-59+i*9} ${-47+i*13%35}l9 -1 6 .2`,'#ae8860',1)));
+  }
+  function village(r,id){
+    if(id==='street')return limestoneValley(r)+repeat(6,i=>mudHouse(221+i*37,213-i*5,.87-i*.11))+repeat(5,i=>mudHouse(724-i*59,233-i*10,1.05-i*.16))+
+      mudHouse(107,268,1.98)+mudHouse(837,273,2.06)+fill('M57 274L178 256 241 270 127 298Z M668 258L857 241 899 250 711 279Z','#947958')+
+      inhabitant(348,231,.48)+inhabitant(312,261,.91,{pose:'carrying'})+jar(217,282,1.16)+basket(197,290,.9);
+    let art=interior(r,'#bc9f73','#bca47a')+fill('M410 219V76H531V219Z','#665640')+fill('M426 215V93H508V215Z','#88785b');
+    if(id==='threshold')return art+fill('M0 284L179 238 310 255 135 317Z','#e0c899','#ad9674')+fill('M0 284L135 317 135 353 0 322Z','#b39a76')+
+      fill('M135 317L310 255V279L135 353Z','#9d845f')+fill('M142 332L230 297 239 304 149 342Z','#d2bc8e')+inhabitant(589,246,.79,{mirror:true})+jar(646,235,.58);
+    if(id==='bench')return art+seating(r,467,226,2.65)+inhabitant(480,237,.9,{pose:'seated'})+inhabitant(337,267,.94,{mirror:true,shawl:true})+basket(579,268,1.09);
+    return art+jar(357,252,1.05)+jar(408,249,1.52,'#a77452')+basket(621,278,1.35,'grain')+
+      paths('M493 270l9 -24q14 -11 32 0l11 24Z','#98704e','#806145',1)+oval(519,247,15,4,'#625240')+inhabitant(631,234,.79,{pose:'working',mirror:true});
+  }
+  function sennedjem(r,id,plates){
+    if(id==='entrance')return limestoneValley(r)+fill('M0 157L147 112 244 128 337 159 410 163 578 210 618 255 540 278 0 330Z','#ba9566')+
+      fill('M0 178L156 131 249 150 300 167 150 158Z','#d8b582')+rock(r,164,246,2.6)+paths('M379 244l2 -35 47 -4 3 31Z','#5c513d','#a18461',2)+inhabitant(493,245,.71);
+    const facsimile=plates.find(p=>p.file==='egypt-fields-large.webp');
+    // Exhibit a documented facsimile on a flat display plane. Its scale inside the
+    // schematic chamber does not imply a measured wall position.
+    let art=wash('gd-tomb','#b38e62','#d2b379')+fill('M0 0H900V280H0Z','#a78152')+
+      paths('M123 244V121Q128 13 450 5Q772 13 779 122V244Z','#d9b674','#936d4b',2)+fill('M0 307L123 243H780L900 307V360H0Z','#b59969');
+    if(id==='box'){
+      const photo=plates.find(p=>p.file==='egypt-box.webp');
+      return interior(r,'#b59b73','#c3ac85')+seating(r,456,246,3.35)+(photo?
+        svg('image',{href:photo.image,x:294,y:37,width:311,height:181,preserveAspectRatio:'xMidYMid meet'}):
+        placed(441,174,1.4,fill('M-47 -3L8 9 48 -5 48 50 8 65 -47 52Z','#b99059','#624d39')+fill('M-47 -3L-39 -19 15 -8 48 -15V-5L8 9Z','#d2aa73','#6f5640')));
+    }
+    const close=id==='fields';
+    if(facsimile)art+=svg('image',{href:facsimile.image,x:close?110:241,y:close?22:57,width:close?680:420,height:close?275:164,preserveAspectRatio:'xMidYMid meet'});
+    else art+=repeat(3,i=>rect(224,86+i*36,450,5,['#50847c','#996f47','#956749'][i]));
+    return art+fill('M0 0L103 37V244L0 306Z','#92704d')+fill('M900 0L794 37V245L900 306Z','#b99868');
+  }
+  function rations(r,id){
+    if(id==='grain')return interior(r,'#bd9c70','#c5b18b')+basket(419,273,1.4,'grain')+basket(500,291,1.9,'grain')+jar(573,276,1.12)+
+      inhabitant(360,268,1.2,{pose:'working'})+inhabitant(610,253,.93,{mirror:true})+basket(284,310,1.65);
+    let art=limestoneValley(r);
+    if(id==='ramesseum')art+=rect(144,109,616,80,'#c4ae83')+repeat(6,i=>placed(218+i*96,226-i%2*5,.84,
+      fill('M-15 -110L-23 -121H23L15 -110 12 -3 -12 -3Z','#d2b98e','#8d7959')+rect(-14,-4,28,4,'#af976f')+line('M9 -103l-2 94','#aa9571',1.7)))+fill('M106 99L791 99 760 112 141 113Z','#e0c9a0');
+    else art+=fill(id==='checkpoint'?'M0 142L252 173V226L0 311Z M900 120L558 173V218L900 313Z':'M0 75L901 114V209L0 257Z','#c4aa7d','#9d835f');
+    return art+inhabitant(387,257,.84,{pose:'seated'})+inhabitant(421,268,1.02,{pose:'seated'})+inhabitant(463,251,.83,{pose:'seated'})+inhabitant(536,246,.81,{mirror:true})+basket(313,270,.73);
+  }
+
+  function coralWall(r,x,y,w,h,tone){
+    return rect(x,y,w,h,tone)+line(`M${x} ${y}h${w}`,'#f4e4be',2.4)+
+      repeat(Math.round(w*h/155),()=>paths(`M${x+r()*w} ${y+r()*h}l2 -1 3 .5`,'none',r()>.46?'#a39d80':'#ece0bc',.9,{opacity:.72}));
+  }
+  function coastalLight(r){
+    return wash('gd-coast','#85b8ba','#dce1c6')+sea(r,146,'#72a7a3',254)+bank(r,236,3,'#d1c398')+
+      fill('M0 187Q127 165 200 167L302 175 345 181 229 177 154 180 92 193 0 202Z','#678c7b');
+  }
+  function archBay(x,y,s){
+    return placed(x,y,s,paths('M-38 0V-65Q-37 -87 0 -103Q37 -87 38 -65V0Z','#6c8071','#858e77',1.5)+
+      line('M-42 0v-66q1 -25 42 -42q41 17 42 42V0','#e4daba',4));
+  }
+  const swahiliFigure=(x,y,s,pose='walk')=>inhabitant(x,y,s,{skin:'#81583d',shawl:true,pose});
+  function kilwa(r,id){
+    if(id==='north'){
+      let art=wash('gd-hall','#a6ad90','#ccbea0')+fill('M0 0H900L702 103H245Z','#766f56')+
+        fill('M0 360V264L278 174H645L900 253V360Z','#d8c8a6')+coralWall(r,280,95,365,84,'#bcb399');
+      art+=repeat(12,i=>line(`M${i*88-40} 0L${269+i*37} 99`,'#544f40',3.2));
+      // Successive bays opening toward the centre, drawn from farthest to nearest.
+      for(const [left,middle,right,base,scale] of [[269,404,611,185,.77],[202,376,696,211,1.26],[75,324,829,258,2.2]]){
+        for(const x of [left,middle,right])art+=placed(x,base,scale,fill('M-6 0l2 -94h8l3 94Z','#77725b','#5a5646')+line('M0 -86L1 -2','#a19771',1.3));
+      }
+      return art+swahiliFigure(429,203,.5)+swahiliFigure(538,231,.76);
+    }
+    let art=wash('gd-mosque','#a3b2a3','#dfd0ae')+coralWall(r,0,20,900,204,'#d0c6aa')+fill('M0 311L236 207H686L900 302V360H0Z','#d8c8a5');
+    if(id==='mihrab')return art+placed(456,257,1.75,paths('M-36 0v-69q0 -24 36 -42q36 18 36 42V0Z','#9d9f86','#a99e80',2)+
+      fill('M-22 -1v-65q0 -20 22 -35q-11 17 -9 35v65Z','#88927c')+line('M-46 0v-72q1 -29 46 -49q45 20 46 49V0','#e3d8b8',4))+
+      fill('M0 147L119 105V222L0 271Z','#e7d8ac')+swahiliFigure(694,240,.79);
+    art+=repeat(4,i=>archBay(288+i*114,211,.99))+repeat(3,i=>line(`M${199+i*205} 63q75 -87 159 -27`,'#e9ddc0',7));
+    return art+paths('M0 0H900V101Q838 8 748 27Q676 42 643 130V219H605V131Q581 40 450 28Q327 38 293 129V219H253V122Q188 -17 69 26Q25 46 0 93Z','#b8b19a','#9b9d89',1.4)+
+      fill('M0 297L272 213 291 215 54 312Z M611 219L644 218 900 278V299Z','#b2ad91')+swahiliFigure(552,244,.74);
+  }
+  function husuni(r,id){
+    let art=coastalLight(r);
+    if(id==='shore'){
+      // The excavation photograph shows a narrow flight with raised sidewalls.
+      // The water and distant headland situate the passage, not a surveyed view.
+      art+=fill('M0 149L251 139 371 145 494 135 582 155 610 183 681 194 717 215 793 231 900 244V360H0Z','#9ca187')+
+        coralWall(r,30,81,225,77,'#c9bfa0')+coralWall(r,255,103,190,43,'#d1c7a7')+
+        fill('M0 212L316 180 383 168 449 174 582 158 644 177 563 190 385 195 178 232 0 275Z','#b8ae8e')+
+        fill('M65 360L404 167 502 164 858 360Z','#bfaf8c','#83836d')+
+        fill('M0 360L374 156 405 150 405 169 89 360Z','#a1987b','#817b64')+
+        fill('M498 149L531 148 900 320V359L499 168Z','#aaa184','#847e67')+
+        line('M6 353L382 154 404 151M512 148l388 181','#eee1bd',3);
+      for(let i=0;i<13;i++){
+        const t=(i+1)/14,depth=t*t,y=167+193*depth,left=409-343*depth,right=497+351*depth;
+        art+=fill(`M${left} ${y}L${right} ${y-3}v${1+7*depth}L${left-2} ${y+2+7*depth}Z`,'#8b8067')+
+          line(`M${left} ${y}L${right} ${y-3}`,'#e1d1a9',1+depth);
+      }
+      return art+palms(r,173,148,.63)+swahiliFigure(453,169,.43)+rock(r,63,294,.81);
+    }
+    art+=coralWall(r,0,139,246,85,'#c7bfa0')+coralWall(r,246,155,373,52,'#d3c9aa')+coralWall(r,653,118,247,116,'#c2bb9d')+fill('M0 224L246 208H652L900 236V360H0Z','#d0c19b');
+    if(id==='court')return art+archBay(729,225,.86)+fill('M102 237L375 190 443 195 159 253Z','#b5ad8c')+coralWall(r,36,67,68,173,'#c1b79a')+
+      coralWall(r,164,101,46,120,'#cbc2a2')+swahiliFigure(425,238,.64)+swahiliFigure(574,266,.98);
+    return art+fill('M120 260L254 226 516 219 672 239 715 269 574 305 291 318 121 290Z','#e0ceaa','#9b947c')+
+      fill('M147 263L262 234 513 226 653 243 688 268 564 295 294 306 146 285Z','#8a927d','#9b957b')+
+      fill('M150 273L267 243 510 235 649 250 675 269 560 293 294 302 150 283Z','#809f95')+
+      line('M193 278l72 -22 194 -7M325 286l174 -10 53 -8','#c3c8ad',1.65)+swahiliFigure(757,252,.72)+flecks(r,324,37);
+  }
+  function songo(r,id){
+    if(id==='entry')return coastalLight(r)+coralWall(r,123,56,614,187,'#d9cfb1')+coralWall(r,57,87,66,177,'#bdb899')+
+      fill('M737 55L862 104V268L737 244Z','#b6b098','#9e9a81')+fill('M0 288L125 245H735L900 281V360H0Z','#c7b28d')+
+      rect(354,102,104,142,'#8a927c')+rect(364,112,82,132,'#535e51')+line('M349 241V98H462V241','#e2d8bb',7)+
+      fill('M313 246L465 237 498 249 334 259Z','#ddcbac')+fill('M335 259L498 249V258L336 270Z','#ad9d7e')+swahiliFigure(562,263,.87)+jar(217,259,.77,'#96735a');
+    let art=interior(r,'#c3bea3','#c7b490')+coralWall(r,249,47,440,171,'#c6c0a4')+rect(423,89,89,129,'#77816c')+rect(442,110,51,107,'#536253')+line('M418 217V85H516V217','#e2d5b5',6);
+    if(id==='plaster')return art+fill('M0 309L240 219H693L900 309V360H0Z','#d8d0b3')+fill('M0 300L198 239 291 242 68 313Z','#ede1bb')+
+      line('M327 252q44 -7 71 -4m172 59 54 -8','#afa991',1.3)+swahiliFigure(579,234,.64);
+    return art+flecks(r,222,91,'#7c6c53')+jar(433,263,1.21,'#82674f')+jar(470,262,.83,'#83694e')+basket(604,292,1.24)+
+      oval(537,281,11,3,'#79624d','#665845')+oval(537,281,1.7,.7,'#e3d7b6')+swahiliFigure(358,259,.88,'working');
+  }
+
+  function basin(r){
+    return wash('gd-basin','#77a9ae','#dfdec2')+hill(r,-100,166,650,76,'#a2b2a3')+hill(r,310,164,765,91,'#94aba2')+
+      fill('M0 153Q104 132 192 146T421 146Q507 131 597 146T900 136V174H0Z','#809989')+sea(r,166,'#87aba0',360);
+  }
+  function maize(x,y,s){
+    return placed(x,y,s,line('M0 0Q-3 -21 0 -46','#71804b',1.8)+paths('M-1 -11Q-15 -20 -17 -15Q-8 -14 -1 -9M-1 -22Q10 -36 18 -32Q9 -30 -1 -19M0 -31Q-13 -43 -20 -39Q-10 -38 0 -28','#788748','#5d6e44',.65)+line('M0 -42l-3 -5m3 4 3 -6','#a48d58',1));
+  }
+  function willow(r,x,y,s){
+    let art=paths('M-9 0q10 -29 5 -63l-13 -32 17 22 8 -29 -3 39q6 -16 19 -25l-15 26q-6 34 -5 62Z','#786b51','#586044',1);
+    art+=repeat(29,i=>{const angle=i/28*Math.PI,xx=Math.cos(angle)*38,yy=-70-21*Math.sin(angle)-r()*15;
+      return fill(`M3 -63Q${xx*.52} ${yy-32} ${xx} ${yy}q5 12 3 ${13+r()*21}q-4 -12 -5 -14q1 14 -2 21q-1 -13 -5 -29Z`,['#7f916e','#829b75','#627f60','#96a580'][i%4]);});
+    return placed(x,y,s,art);
+  }
+  function dugout(x,y,s){
+    return placed(x,y,s,paths('M-66 -5Q-51 -6 -40 -12L45 -22L64 -26Q56 -11 35 -5L-41 7Q-56 7 -66 -5Z','#927450','#5f5941',1.5)+
+      paths('M-62 -5L-40 -10 48 -21 56 -22 40 -15 -40 -2Z','#5e5a43','#b9986b',1.1));
+  }
+  const basinFigure=(x,y,s,pose='walk')=>inhabitant(x,y,s,{skin:'#996e4d',shawl:true,pose,cloth:'#dfd1ac'});
+  function chinampas(r,id){
+    let art=basin(r)+fill('M0 182L382 176 463 183 0 235Z','#87946c')+fill('M0 237L494 184 556 188 0 288Z','#777a55')+
+      fill('M900 184L632 184 586 191 900 222Z','#a6aa7d')+fill('M900 230L605 193 560 200 900 298Z','#929c6b');
+    art+=repeat(9,i=>willow(r,229+i*33,181-i*.18,.17+i*.002));
+    const field=id==='bank';
+    art+=fill(field?'M0 307L446 214 512 214 202 360H0Z':'M0 360L395 230 456 224 189 360Z','#a29468','#726e50');
+    art+=repeat(field?52:17,i=>{const y=219+i%13*10,x=400-(y-219)*(field?2.95:2.32)+Math.floor(i/13)*16;return maize(x,y,.18+(y-219)/157);});
+    if(id==='willow')return art+fill('M900 248L656 211 625 225 900 333Z','#a69772')+willow(r,739,270,1.95)+
+      line('M720 273q-13 5 -31 6m43 -9 -14 14m19 -15 19 14','#786749',2.4)+dugout(422,263,.52);
+    if(id==='canoe')return art+dugout(505,281,1.65)+basinFigure(514,263,.71,'working')+line('M559 229l-39 60','#69563c',3)+paths('M520 282l-9 10 -2 8 7 -2 6 -13Z','#916f49')+basket(458,271,.51,'grain');
+    return art+basinFigure(241,277,.78,'working')+dugout(601,237,.74)+willow(r,816,229,.82);
+  }
+  function houseCourt(r,y){
+    return fill(`M0 ${y}Q383 ${y-14} 900 ${y}V360H0Z`,'#c7b48f')+
+      repeat(15,i=>{const x=i*64-40,h=19+i*19%13;return rect(x,y-h,63,h,'#c8bda1',{stroke:'#988e72','stroke-width':.7})+line(`M${x-1} ${y-h}h65`,'#dfceb1',3);})+flecks(r,y+15,98,'#a49473');
+  }
+  function plaza(r,id){
+    let art=basin(r)+houseCourt(r,191)+placed(238,202,id==='portico'?1.64:1.05,fill('M-96 -40L-70 -56 90 -54 111 -39Z','#a38565','#806f52')+
+      rect(-88,-39,192,37,'#837f66')+repeat(6,i=>rect(-88+i*36,-38,6,37,'#cebc94'))+rect(-98,-2,208,3,'#ac9877'));
+    art+=repeat(12,i=>basinFigure(110+i*60,207+i*7%16,.33+i%4*.06))+fill('M143 273L267 249 410 261 291 287Z M520 256L623 243 727 261 611 276Z','#baa074')+
+      basinFigure(486,255,.91,'working')+basinFigure(658,258,.75,'seated');
+    if(id==='produce')return art+basket(342,293,1.83,'peppers')+basket(432,284,1.53,'grain')+basket(245,286,1.18,'grain')+basinFigure(261,271,.88,'seated');
+    if(id==='pottery')return art+jar(300,286,1.65,'#a96549')+jar(389,295,1.1,'#a87855')+jar(434,274,.93,'#986148')+
+      paths('M508 284q35 6 61 -3q-4 18 -27 20q-24 -1 -34 -17Z','#b27f57','#765840')+oval(539,283,31,4,'#805d45');
+    return art+basinFigure(399,276,1.03);
+  }
+  function mexicoCity(r,id){
+    let art=basin(r)+houseCourt(r,189);
+    if(id==='waterway')return art+fill('M440 189L495 188 778 360H99Z','#82a599','#6c887e')+
+      repeat(38,i=>{const y=193+i*13%168,x=450+(i*23%100/100-.5)*(y-182)*2.9;return line(`M${x} ${y}q8 -1 19 -1`,'#adc0a9',1);})+
+      dugout(428,275,1.2)+basinFigure(437,265,.59,'working')+line('M464 238l-27 43','#776145',2.6)+willow(r,121,219,.67);
+    art+=fill('M0 68L271 142V208L0 293Z','#ab9678','#8e8268')+fill('M900 83L635 143V207L900 293Z','#d0bd94','#9a8a6b')+
+      repeat(4,i=>placed(i*62-16,263-i*16,1-i*.17,fill('M0 0V-65L15 -59V-5Z','#736e58')))+repeat(5,i=>rect(709+i*42,162+i*3,7+i*2,19+i*4,'#9c9173'));
+    if(id==='church')art+=placed(456,211,1.29,fill('M-74 0V-55L-5 -78 72 -54V0Z','#caba9a','#927f64')+fill('M72 -54L127 -66V-13L72 0Z','#a69476')+
+      fill('M-75 -55l69 -25 134 11 -56 16 -78 -22Z','#ab8b65')+paths('M-13 0v-22q0 -16 12 -16q13 2 13 16V0Z','#706c59')+line('M-5 -77v-18m-5 6h10','#776648',2));
+    if(id==='street')art+=line('M0 317L312 209 393 191M900 328L597 208','#a58f6c',1.7);
+    return art+basinFigure(573,240,.7)+basinFigure(313,252,.82)+basinFigure(493,225,.5);
+  }
+
   const scenes = {
+    "xochimilco-chinampas":chinampas,"tlatelolco-market":plaza,"mexico-city-map":mexicoCity,
+    "kilwa-mosque":kilwa,"husuni-kubwa":husuni,"songo-house":songo,
+    "deir-village":village,"deir-sennedjem":sennedjem,"thebes-rations":rations,
     'jerusalem-1099':jerusalem,'ascalon-1100':ascalon,'acre-1184':acre,'hattin-1187':hattin,
     'dunhuang-letters':dunhuang,'afrasiab-envoys':fresco,'mogao-scroll':mogao,
     lindisfarne,birka,coppergate,'lanse-aux-meadows':meadows,'stamford-bridge':stamford
   };
-  function render(container,theme,scene,point,voice,themePlates,pickPoint){
+  const plateByPoint = {
+    'deir-sennedjem':{chamber:'egypt-fields-large.webp',fields:'egypt-fields-large.webp',box:'egypt-box.webp'},
+    'thebes-rations':{ramesseum:'egypt-ramesseum-plan.webp'},
+    'kilwa-mosque':{north:'swahili-mosque-plan.jpg',vaults:'swahili-mosque-hall.jpg',mihrab:'swahili-mosque-plan.jpg'},
+    'husuni-kubwa':{shore:'swahili-stair.jpg',pool:'swahili-pool.jpg'},
+    'songo-house':{entry:'swahili-house-plan.jpg',plaster:'swahili-house-plan.jpg',kitchen:'swahili-whorls.jpg'},
+    'tlatelolco-market':{pottery:'americas-tripod.jpg'},
+    'mexico-city-map':{street:'americas-uppsala.jpg',church:'americas-uppsala.jpg',waterway:'americas-uppsala.jpg'}
+  };
+  // Centre the first portrait view on the subject of the current observation.
+  // Coordinates refer only to the illustration; they are not geographic data.
+  const subjects = {
+    'deir-village':{threshold:[190,269],bench:[460,215],kitchen:[509,252]},
+    'deir-sennedjem':{entrance:[402,203],fields:[451,138],box:[450,131]},
+    'thebes-rations':{temple:[425,228],grain:[482,245]},
+    'husuni-kubwa':{shore:[454,225],court:[427,181],pool:[438,248]},
+    'kilwa-mosque':{mihrab:[460,163]},'songo-house':{entry:[410,188],plaster:[415,245],kitchen:[481,250]},
+    'xochimilco-chinampas':{bank:[293,239],willow:[735,165],canoe:[502,248]},
+    'tlatelolco-market':{portico:[248,175],pottery:[401,253],produce:[359,251]},
+    'mexico-city-map':{waterway:[429,232]}
+  };
+  function plateForPoint(scene,point,themePlates){
+    const file=plateByPoint[scene.id]?.[point.id];
+    return themePlates.find(p=>p.file===file)||themePlates[0];
+  }
+  let reopenAt = null;
+  function button(label,cls,onClick,aria=label){
+    const el=document.createElement('button');
+    el.type='button';el.className=cls;el.textContent=label;el.setAttribute('aria-label',aria);el.title=aria;
+    el.addEventListener('click',onClick);return el;
+  }
+  function render(container,theme,scene,point,voice,themePlates,pickPoint,openPlate){
     const points=scene.map.points, index=points.findIndex(p=>p.id===point.id);
     const draw=scenes[scene.id];
-    if(!draw) {container.textContent=point.detail;return;}
-    const r=random(scene.id + '/' + point.id);
-    const sceneArt=draw(r,point.id)+foreground(scene.id,point.id,r);
-    const illustration=svg('svg',{viewBox:'0 0 900 360',preserveAspectRatio:'xMidYMid meet',
+    if(!draw){container.textContent=point.detail;return;}
+    const r=random(scene.id+'/'+point.id);
+    const plate=plateForPoint(scene,point,themePlates);
+    const sceneArt=draw(r,point.id,themePlates)+foreground(scene.id,point.id,r);
+    const start=subjects[scene.id]?.[point.id]||[450,180];
+    const artworkNote=scene.id==='deir-sennedjem'&&point.id!=='entrance'?
+      (point.id==='box'?'Предмет на рисунке — музейная фотография ларца.':'На рисунке — музейное факсимиле настенной росписи.'):'';
+    const holding=document.createElement('div');
+    holding.className='gd-plate';
+    holding.innerHTML=svg('svg',{viewBox:'0 0 900 360',preserveAspectRatio:'xMidYMid meet',
       class:'gd-art',role:'img','aria-labelledby':'gd-title gd-desc'},
-      svg('title',{id:'gd-title'},escape(scene.place + ' · ' + point.label))+
-      svg('desc',{id:'gd-desc'},escape('Условная иллюстрация. '+point.detail))+
-      definitions()+sceneArt+rect(0,0,900,360,'url(#ground-shade)',{opacity:.43})+
-      rect(0,0,900,360,'#92826e',{filter:'url(#ground-grain)',opacity:.115,'pointer-events':'none'}));
-    container.innerHTML=illustration;
-    const nav=document.createElement('div');
-    nav.className='gd-nav';
-    nav.setAttribute('role','group');nav.setAttribute('aria-label','Точки наблюдения на местности');
-    function arrow(step){
-      const button=document.createElement('button');
-      const next=points[(index+step+points.length)%points.length];
-      button.type='button';button.className='gd-arrow';
-      button.setAttribute('aria-label',(step<0?'Предыдущая точка: ':'Следующая точка: ')+next.label);
-      button.title=next.label;
-      button.innerHTML=svg('svg',{viewBox:'0 0 20 20',width:18,height:18,'aria-hidden':'true'},paths(step<0?'M12 4l-6 6 6 6':'M8 4l6 6 -6 6','none','currentColor',1.7));
-      button.onclick=()=>{
-        const keyboard=document.activeElement===button && button.matches(':focus-visible');
-        pickPoint(next.id);
-        if(keyboard)requestAnimationFrame(()=>document.querySelectorAll('.gd-arrow')[step<0?0:1]?.focus({preventScroll:true}));
-      };
-      return button;
+      svg('title',{id:'gd-title'},escape(scene.place+' · '+point.label))+
+      svg('desc',{id:'gd-desc'},escape('Условная иллюстрация. '+point.detail))+definitions()+sceneArt+
+      rect(0,0,900,360,'url(#ground-shade)',{opacity:.37})+
+      rect(0,0,900,360,'#92826e',{filter:'url(#ground-grain)',opacity:.085,'pointer-events':'none'}));
+    container.replaceChildren(holding);
+    const art=holding.firstElementChild;
+    const modal=document.createElement('dialog');modal.className='gd-inspector';
+    modal.setAttribute('aria-labelledby','gd-place');
+    const header=document.createElement('header');
+    header.innerHTML='<div><small></small><h2 id="gd-place"></h2></div>';
+    header.querySelector('small').textContent=scene.place+' · '+scene.date;
+    header.querySelector('h2').textContent=point.label;
+    const canvas=document.createElement('div');canvas.className='gd-canvas';canvas.tabIndex=0;
+    canvas.setAttribute('role','group');canvas.setAttribute('aria-label','Осмотр рисунка. Стрелки перемещают вид, плюс и минус меняют масштаб.');
+    const footer=document.createElement('footer');footer.className='gd-controls';
+    const notes=document.createElement('details');notes.className='gd-notes';
+    const summary=document.createElement('summary');summary.textContent='О точке';
+    const note=document.createElement('p');note.textContent=point.detail;
+    const caveat=document.createElement('small');caveat.textContent='Условная иллюстрация · '+scene.precision;
+    notes.append(summary,note,caveat);
+    if(artworkNote){const credit=document.createElement('small');credit.textContent=artworkNote;notes.append(credit);}
+    const previous=points[(index-1+points.length)%points.length], next=points[(index+1)%points.length];
+    const navigate=(target,control)=>{
+      const fromKeyboard=document.activeElement?.matches(':focus-visible');
+      const expanded=modal.open;
+      if(expanded){reopenAt={scene:scene.id,point:target.id,control};observer?.disconnect();}
+      pickPoint(target.id);
+      if(!expanded&&fromKeyboard)document.querySelector('.stage-ground > .gd-nav .'+control)?.focus({preventScroll:true});
+    };
+    function arrows(){
+      const bar=document.createElement('div');bar.className='gd-nav';bar.setAttribute('role','group');bar.setAttribute('aria-label','Точки наблюдения');
+      const counter=document.createElement('span');counter.className='gd-counter';counter.textContent=(index+1)+' / '+points.length;
+      bar.append(button('‹','gd-arrow gd-prev',()=>navigate(previous,'gd-prev'),'Предыдущая точка — '+previous.label),counter,
+        button('›','gd-arrow gd-next',()=>navigate(next,'gd-next'),'Следующая точка — '+next.label));
+      return bar;
     }
-    const counter=document.createElement('span');counter.className='gd-counter';
-    counter.textContent=(index+1)+' / '+points.length;
-    nav.append(arrow(-1),counter,arrow(1));container.append(nav);
+    // Only the bounded viewBox changes during exploration. All tablet, mouse and
+    // keyboard inputs therefore show details from the same underlying sheet.
+    let cx=start[0],cy=start[1],zoom=1,w=900,h=360,drag=null;
+    const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+    function camera(){
+      const width=canvas.clientWidth,height=canvas.clientHeight;
+      if(!width||!height)return;
+      const ratio=width/height;
+      h=Math.min(360,900/ratio)/zoom;w=h*ratio;
+      cx=clamp(cx,w/2,900-w/2);cy=clamp(cy,h/2,360-h/2);
+      art.setAttribute('viewBox',[cx-w/2,cy-h/2,w,h].join(' '));
+      smaller.disabled=zoom<=1;larger.disabled=zoom>=3;
+    }
+    function magnify(factor){zoom=clamp(zoom*factor,1,3);camera();}
+    const smaller=button('−','gd-scale',()=>magnify(1/1.4),'Отдалить');
+    const larger=button('+','gd-scale',()=>magnify(1.4),'Приблизить');
+    function reset(){cx=start[0];cy=start[1];zoom=1;camera();}
+    function open(){
+      container.dispatchEvent(new Event('fieldinspect',{bubbles:true}));
+      canvas.append(art);
+      modal.showModal();
+      reset();
+      canvas.focus({preventScroll:true});
+    }
+    let observer=null;
+    const expand=button('⤢  Осмотреть','gd-expand',open,'Осмотреть на весь экран');
+    expand.setAttribute('aria-haspopup','dialog');
+    const close=button('Закрыть ×','gd-close',()=>modal.close());
+    header.append(close);
+    canvas.onpointerdown=e=>{
+      if(e.button!==0||drag)return;
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);
+    };
+    canvas.onpointermove=e=>{
+      if(drag?.id!==e.pointerId)return;
+      cx-=(e.clientX-drag.x)*w/canvas.clientWidth;cy-=(e.clientY-drag.y)*h/canvas.clientHeight;
+      drag.x=e.clientX;drag.y=e.clientY;camera();
+    };
+    canvas.onlostpointercapture=()=>{drag=null;};
+    // The inspector pans its own drawing. Prevent native fling on touch browsers,
+    // which otherwise consumes the first tap on a control after a fast pan.
+    canvas.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+    canvas.addEventListener('keydown',e=>{
+      const shifts={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+      if(shifts[e.key]){
+        const [dx,dy]=shifts[e.key];cx+=dx*w*.12;cy+=dy*h*.12;camera();
+      }else if(e.key==='+'||e.key==='=')magnify(1.4);
+      else if(e.key==='-')magnify(1/1.4);
+      else if(e.key==='Home')reset();
+      else return;
+      e.preventDefault();
+    });
+    const showPlate=()=>{
+      if(openPlate)openPlate(plate);
+      else container.closest('.groundpair')?.querySelector('.evidence-sheet')?.click();
+    };
+    footer.append(arrows(),smaller,larger,notes);
+    if(plate)footer.append(button('Архив','gd-archive',showPlate,'Рассмотреть источник — '+plate.title));
+    modal.append(header,canvas,footer);
+    const previewNav=arrows();container.append(expand,previewNav,modal);
+    // Layout also changes on rotation while the inspector is open.
+    modal.addEventListener('close',()=>{
+      observer?.disconnect();observer=null;drag=null;notes.open=false;
+      holding.append(art);art.setAttribute('viewBox','0 0 900 360');
+      if(container.isConnected)expand.focus({preventScroll:true});
+    });
+    const observe=()=>{observer?.disconnect();observer=new ResizeObserver(camera);observer.observe(canvas);};
+    expand.addEventListener('click',observe);
+    if(reopenAt?.scene===scene.id&&reopenAt.point===point.id){
+      const target=reopenAt.control;reopenAt=null;open();observe();
+      footer.querySelector('.'+target)?.focus({preventScroll:true});
+    }else reopenAt=null;
   }
-  return {render};
+  return {render,plateForPoint};
 })();
