@@ -380,7 +380,7 @@
  {
   "key": "black-death-tournai-1353",
   "for": {
-   "event": "black-death-1347"
+   "event": "black-death"
   },
   "t": "The citizens of Tournai bury their plague dead in 1349: a miniature from Gilles li Muisis’ Antiquitates Flandriae, made about 1353.",
   "a": "unknown Flemish illuminator (Gilles li Muisis, Antiquitates Flandriae)",
@@ -398,10 +398,10 @@
  {
   "key": "dance-of-death-1493",
   "for": {
-   "event": "black-death-1347"
+   "event": "nuremberg-chronicle-1493"
   },
-  "t": "The Dance of Death: Michael Wolgemut’s woodcut in Hartmann Schedel’s Nuremberg Chronicle of 1493, the image of mortality the plague left to Europe.",
-  "a": "Michael Wolgemut (woodcut), in the Nuremberg Chronicle",
+  "t": "Dancing skeletons in Hartmann Schedel’s Nuremberg Chronicle, printed by Anton Koberger in 1493.",
+  "a": "Workshop of Michael Wolgemut and Wilhelm Pleydenwurff (woodcut)",
   "y": "1493",
   "c": "printed book of 1493",
   "w": 868,
@@ -416,7 +416,7 @@
  {
   "key": "hadrians-wall",
   "for": {
-   "event": "hadrians-wall-122"
+   "event": "hadrians-wall"
   },
   "t": "Hadrian’s Wall at Milecastle 39 (Castle Nick), looking east along the Whin Sill; the wall was begun in AD 122.",
   "a": "Adam Cuerden (photograph)",
@@ -452,7 +452,7 @@
  {
   "key": "mongol-invasion-japan-1274",
   "for": {
-   "event": "mongol-invasions-japan-1274"
+   "event": "mongol-japan-1274"
   },
   "t": "The samurai Takezaki Suenaga charges Mongol archers and a bursting bomb at Hakata in 1274: a scene from the Mōko Shūrai Ekotoba scroll, painted about 1293.",
   "a": "unknown Japanese painter (Mōko Shūrai Ekotoba)",
@@ -470,7 +470,7 @@
  {
   "key": "scheveningen-1653",
   "for": {
-   "event": "anglo-dutch-wars-1652"
+   "event": "scheveningen-1653"
   },
   "t": "The battle of Scheveningen (Ter Heijde), 10 August 1653, the last battle of the first Anglo-Dutch war: Willem van de Velde the Elder’s pen painting of 1657.",
   "a": "Willem van de Velde the Elder",
@@ -490,9 +490,9 @@
   "for": {
    "event": "san-martin-andes-1817"
   },
-  "t": "San Martín and O’Higgins crossing the Andes in January 1817 to free Chile, painted by Julio Vila y Prades in the late nineteenth century.",
+  "t": "The Army of the Andes crossing into Chile in 1817, as Julio Vila y Prades pictured the expedition in 1909.",
   "a": "Julio Vila y Prades",
-  "y": "late 19th century",
+  "y": "1909",
   "c": "Museo Histórico y Militar de Chile, Santiago",
   "w": 900,
   "h": 881,
@@ -524,9 +524,9 @@
  {
   "key": "goya-third-of-may-1808",
   "for": {
-   "event": "madrid-uprising-1808"
+   "event": "madrid-executions-1808"
   },
-  "t": "The Third of May 1808: Goya’s painting of 1814 of the French firing squads shooting the Madrid insurgents on the Príncipe Pío hill.",
+  "t": "A firing squad faces its prisoners in Madrid. Goya painted The Third of May 1808 in 1814.",
   "a": "Francisco de Goya",
   "y": "1814",
   "c": "Museo del Prado, Madrid",
@@ -542,7 +542,7 @@
  {
   "key": "bastille-1789",
   "for": {
-   "event": "bastille-1789"
+   "event": "french-revolution"
   },
   "t": "The storming of the Bastille and the arrest of its governor, de Launay, on 14 July 1789, painted by an unknown artist about 1790.",
   "a": "unknown French painter",
@@ -562,8 +562,8 @@
   "for": {
    "event": "congress-of-vienna-1815"
   },
-  "t": "The Congress of Vienna: Jean-Baptiste Isabey’s group portrait of 1819, with Wellington at the far left, Castlereagh seated at the centre and Metternich standing before him.",
-  "a": "Jean-Baptiste Isabey (engraving after his drawing)",
+  "t": "Delegates to the Congress of Vienna of 1814–15, shown in a print of 1819 after a drawing by Jean-Baptiste Isabey.",
+  "a": "Jean Godefroy after Jean-Baptiste Isabey",
   "y": "1819",
   "c": "print of 1819",
   "w": 976,
@@ -578,7 +578,7 @@
  {
   "key": "smallpox-florentine-codex-1520",
   "for": {
-   "event": "smallpox-tenochtitlan-1520"
+   "event": "smallpox-americas"
   },
   "t": "Nahua victims of the smallpox of 1520, drawn in the Florentine Codex compiled under Sahagún in the 1570s: the sick lie covered in pustules while a healer attends them.",
   "a": "Nahua artists of the Florentine Codex (Bernardino de Sahagún)",
@@ -596,7 +596,7 @@
  {
   "key": "cortes-march-codex-azcatitlan",
   "for": {
-   "event": "conquest-of-mexico-1519"
+   "event": "cortes"
   },
   "t": "Cortés’s army on the march with Malintzin at its head, from the Codex Azcatitlan, a Nahua pictorial history of the late sixteenth century.",
   "a": "Nahua painters of the Codex Azcatitlan",
@@ -614,7 +614,7 @@
  {
   "key": "benz-motorwagen-1885",
   "for": {
-   "event": "motor-car-1886"
+   "event": "benz-1886"
   },
   "t": "The Benz Patent-Motorwagen of 1885–86, the first motor car offered for sale, in a photograph of 1885.",
   "a": "unknown photographer",
@@ -632,7 +632,7 @@
  {
   "key": "tsarskoye-selo-railway-1837",
   "for": {
-   "event": "russian-railway-1837"
+   "event": "tsarskoye-selo-railway-1837"
   },
   "t": "The first train arriving at Tsarskoye Selo on the Tsarskoye Selo Railway, Russia’s first, opened in 1837; a lithograph of the 1840s.",
   "a": "unknown lithographer",
@@ -652,10 +652,10 @@
   "for": {
    "event": "nicopolis-1396"
   },
-  "t": "The battle of Nicopolis, 25 September 1396, in an Ottoman miniature of 1523: Bayezid’s army on the left routs the crusader knights.",
-  "a": "unknown Ottoman miniaturist",
-  "y": "1523",
-  "c": "Topkapı Palace Museum, Istanbul (Hünername)",
+  "t": "The siege of Nicopolis and the arrival of Bayezid’s army in 1396, depicted in the Hünernâme, vol. I, fol. 108b.",
+  "a": "Nakkaş Osman (attributed in the Marmara University catalogue)",
+  "y": "1584",
+  "c": "Topkapı Palace Museum Library, Istanbul, H.1523",
   "w": 900,
   "h": 1313,
   "lic": "public domain: a miniature of 1523; a photograph of a two-dimensional work carries no copyright of its own in the US (OpenStax World History credit line, verbatim: “Battle of Nicopolis, 1396” by Géza Fehér/Wikimedia Commons, Public Domain)",
@@ -686,7 +686,7 @@
  {
   "key": "jericho-tower",
   "for": {
-   "event": "jericho-8000bc"
+   "event": "jericho"
   },
   "t": "The stone tower of Neolithic Jericho, about 8.5 m high and built around 8000 BC, one of the oldest monuments in the world.",
   "a": "Reinhard Dietrich (photograph)",
@@ -704,7 +704,7 @@
  {
   "key": "hammurabi-stele",
   "for": {
-   "event": "hammurabi-code-1750bc"
+   "event": "hammurabi-code"
   },
   "t": "The stele of Hammurabi, the basalt column of about 1750 BC found at Susa in 1901, with the king before the sun-god Shamash above the 282 laws.",
   "a": "unknown Babylonian sculptor; photograph by “Rlunaro”",
@@ -722,7 +722,7 @@
  {
   "key": "ashoka-pillar-allahabad",
   "for": {
-   "event": "ashoka-edicts-260bc"
+   "event": "ashoka-edicts-260"
   },
   "t": "The Allahabad pillar of Ashoka, inscribed with his edicts in the third century BC, photographed by Thomas Rust in the nineteenth century.",
   "a": "Thomas A. Rust (photograph)",
@@ -740,7 +740,7 @@
  {
   "key": "death-of-socrates-david",
   "for": {
-   "event": "socrates-399bc"
+   "event": "socrates-399"
   },
   "t": "The Death of Socrates, Jacques-Louis David’s painting of 1787: Socrates reaches for the hemlock while his pupils grieve.",
   "a": "Jacques-Louis David",
@@ -758,7 +758,7 @@
  {
   "key": "burning-of-persepolis-rochegrosse",
   "for": {
-   "event": "persepolis-330bc"
+   "event": "alexander"
   },
   "t": "The burning of Persepolis in 330 BC as Georges Rochegrosse imagined it in 1890: Thaïs, torch in hand, carried by Alexander’s revellers.",
   "a": "Georges-Antoine Rochegrosse",
@@ -776,7 +776,7 @@
  {
   "key": "clovis-point",
   "for": {
-   "event": "clovis-11000bc"
+   "event": "clovis"
   },
   "t": "A Clovis point from Utah, between 11,000 and 13,000 years old, the fluted spearhead of the first widespread culture of the Americas.",
   "a": "photograph by “Daderot”",
@@ -794,7 +794,7 @@
  {
   "key": "cahokia-monks-mound",
   "for": {
-   "event": "cahokia-1100"
+   "event": "cahokia"
   },
   "t": "Monks Mound at Cahokia, completed about 1100, the largest earthen mound in North America, some 30 m high.",
   "a": "Tim Vickers (photograph)",
@@ -812,7 +812,7 @@
  {
   "key": "mesa-verde-cliff-palace",
   "for": {
-   "event": "chaco-mesa-verde-1190"
+   "event": "mesa-verde-1250"
   },
   "t": "Cliff Palace at Mesa Verde, the Ancestral Puebloan cliff town begun about 1190 and abandoned by 1300.",
   "a": "US National Archives and Records Administration (photograph)",
@@ -830,7 +830,7 @@
  {
   "key": "olmec-colossal-head",
   "for": {
-   "event": "olmec-1200bc"
+   "event": "olmec-san-lorenzo"
   },
   "t": "An Olmec colossal head of basalt, carved between about 1200 and 900 BC, in the Museo de Antropología de Xalapa.",
   "a": "unknown Olmec sculptors; photograph by “Maunus”",
@@ -848,9 +848,9 @@
  {
   "key": "nazca-condor",
   "for": {
-   "event": "nazca-lines-200bc"
+   "event": "nasca-geoglyphs"
   },
-  "t": "The Condor of the Nazca lines, scraped into the desert floor of southern Peru between about 200 BC and AD 600.",
+  "t": "The Condor, a bird traced on the desert ground at Nasca, Peru. This aerial photograph shows a surviving geoglyph; the individual figure has no exact date here.",
   "a": "Roger Canals (photograph)",
   "y": "undated (21st century)",
   "c": "Nazca desert, Peru",
@@ -866,9 +866,9 @@
  {
   "key": "diamond-sutra-868",
   "for": {
-   "event": "printing-868"
+   "event": "diamond-sutra-868"
   },
-  "t": "The frontispiece of the Diamond Sutra printed in China on 11 May 868, the oldest dated printed book, found at Dunhuang in 1907.",
+  "t": "The frontispiece of the Diamond Sutra from Dunhuang. Its colophon dates the complete block-printed scroll to 11 May 868.",
   "a": "unknown Tang block-cutters",
   "y": "868",
   "c": "British Library, London (Or. 8210/P.2)",
@@ -884,7 +884,7 @@
  {
   "key": "stalingrad-1942",
   "for": {
-   "event": "stalingrad-1942"
+   "event": "stalingrad"
   },
   "t": "Soviet soldiers fighting from the ruins of a bombed building in Stalingrad in 1942.",
   "a": "unknown Soviet photographer",
@@ -902,7 +902,7 @@
  {
   "key": "pearl-harbor-1941",
   "for": {
-   "event": "pearl-harbor-1941"
+   "event": "pearl-harbor"
   },
   "t": "Pearl Harbor from a Japanese aircraft on 7 December 1941, minutes into the torpedo attack on Battleship Row.",
   "a": "Imperial Japanese Navy photograph, captured and held by the US Naval History and Heritage Command",
@@ -956,7 +956,7 @@
  {
   "key": "world-trade-center-2001",
   "for": {
-   "event": "september-11-2001"
+   "event": "nine-eleven"
   },
   "t": "Rescue workers on the rubble of the World Trade Center on 19 September 2001, the flag flying over the debris.",
   "a": "Andrea Booher, FEMA",
@@ -974,7 +974,7 @@
  {
   "key": "ypres-1916",
   "for": {
-   "event": "ypres-1914"
+   "event": "western-front"
   },
   "t": "The ruined Grote Markt of Ypres in 1916, after two years on the Western Front.",
   "a": "British Ministry of Information, First World War official photograph",
@@ -992,7 +992,7 @@
  {
   "key": "catalan-atlas-caravan-1375",
   "for": {
-   "event": "silk-road"
+   "event": "catalan-atlas-1375"
   },
   "t": "A caravan on the Silk Road from the Catalan Atlas of 1375, drawn in Majorca by Cresques Abraham.",
   "a": "Cresques Abraham (attributed), Catalan Atlas",
@@ -1010,7 +1010,7 @@
  {
   "key": "peter-the-hermit-1095",
   "for": {
-   "event": "first-crusade-1095"
+   "event": "first-crusade"
   },
   "t": "Peter the Hermit preaching the First Crusade, as an illustrator of Cassell’s History of England imagined it in the early twentieth century.",
   "a": "illustration in Cassell’s History of England, vol. 1",
@@ -1118,11 +1118,11 @@
  {
   "key": "napoleon-crossing-alps-david",
   "for": {
-   "event": "marengo-1800"
+   "event": "great-st-bernard-1800"
   },
-  "t": "Napoleon Crossing the Alps, Jacques-Louis David’s portrait of 1801–05 of the First Consul on the Great St Bernard in May 1800 (the Malmaison version).",
+  "t": "Napoleon Crossing the Alps, David’s portrait of the First Consul at the Great St Bernard Pass in May 1800. Several versions survive; the Malmaison museum dates its version to 1800.",
   "a": "Jacques-Louis David",
-  "y": "1801–1805",
+  "y": "1800 (Malmaison catalogue)",
   "c": "Château de Malmaison",
   "w": 615,
   "h": 800,
@@ -1593,7 +1593,7 @@
  {
   "key": "retreat-from-moscow-vereshchagin",
   "for": {
-   "event": "napoleon-russia-1812"
+   "event": "napoleon-russia"
   },
   "t": "On the High Road: Retreat, Flight. Napoleon walks with his staff through the snow during the retreat from Moscow, from Vasily Vereshchagin’s 1812 series of about 1890.",
   "a": "Vasily Vereshchagin",
@@ -1629,7 +1629,7 @@
  {
   "key": "crusaders-before-jerusalem-kaulbach-1860",
   "for": {
-   "event": "first-crusade-1095"
+   "event": "siege-jerusalem-1099"
   },
   "t": "Crusaders before Jerusalem: Wilhelm von Kaulbach’s painting of 1860 of the army of the First Crusade at the sight of the city in June 1099.",
   "a": "Wilhelm von Kaulbach",
@@ -1703,10 +1703,10 @@
   "for": {
    "event": "paris-commune-1871"
   },
-  "t": "An episode of the Commune, place de la Concorde: Gustave Boulanger’s painting of about 1871 of the fighting in Paris in May 1871.",
+  "t": "An Episode of the Commune, Place de la Concorde. Gustave Boulanger depicts a scene in Paris in 1871; the museum dates his canvas to about that year.",
   "a": "Gustave Boulanger",
   "y": "c. 1871",
-  "c": "painting of c. 1871",
+  "c": "Musée Carnavalet, Paris",
   "w": 1600,
   "h": 1217,
   "lic": "public domain: a painting of about 1871 by Boulanger, who died in 1888; Standard Ebooks uses only public-domain cover art and records the painting in the ebook’s colophon",
@@ -1719,12 +1719,12 @@
  {
   "key": "balaclava-jones-1854",
   "for": {
-   "event": "crimean-war-1853"
+   "event": "crimean-war"
   },
-  "t": "The Conflict at the Guns, Balaclava: George Jones’s painting of 1854 of the Heavy Brigade among the Russian guns on 25 October 1854.",
+  "t": "The Conflict at the Guns, Balaclava. George Jones painted the cavalry fighting of 25 October 1854 during the Crimean War.",
   "a": "George Jones",
   "y": "1854",
-  "c": "painting of 1854",
+  "c": "Birmingham Museums Trust",
   "w": 1600,
   "h": 820,
   "lic": "public domain: a painting of 1854 by George Jones, who died in 1869; Standard Ebooks uses only public-domain cover art and records the painting in the ebook’s colophon",
@@ -1755,7 +1755,7 @@
  {
   "key": "vercingetorix-royer-1899",
   "for": {
-   "event": "alesia-52bc"
+   "event": "caesar-gaul"
   },
   "t": "Vercingetorix throws down his arms at the feet of Julius Caesar after Alesia, 52 BC: Lionel Royer’s painting of 1899.",
   "a": "Lionel Royer",
@@ -1773,11 +1773,11 @@
  {
   "key": "second-ypres-jack-1916",
   "for": {
-   "event": "ypres-1914"
+   "event": "second-ypres-1915"
   },
-  "t": "The Second Battle of Ypres, 22 April to 25 May 1915: Richard Jack’s painting of 1916 of the Canadian line under the first gas attack.",
+  "t": "The Second Battle of Ypres, 22 April–25 May 1915. Richard Jack painted this reconstruction of the Canadian stand in 1917.",
   "a": "Richard Jack",
-  "y": "1916",
+  "y": "1917",
   "c": "Canadian War Museum, Ottawa",
   "w": 1600,
   "h": 972,
