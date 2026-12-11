@@ -1,0 +1,756 @@
+{
+  "asOf": "2026-12-11",
+  "methods": {
+    "urls": "HTTP GET and body inspection. Access results describe this verification session. A verifier could read some primary records through a second institutional route. URL availability and V/S are separate.",
+    "engine": "Immutable baseline copies; each actual source and localized synchrony row parsed against eraSchema. checkEra and loadEra used a temporary, one-chapter research fixture per episode; no application files or generated page were altered. The English reading uses the same engine container locale ru."
+  },
+  "baselines": {
+    "2.2": "main@5a69cfdc3735917ce3bd4708c705e1c785714f8d",
+    "2.4": "chrono/assemble-v54@655375508744f993bf16671459af0f60f857875b"
+  },
+  "issues": [
+    {
+      "episodeId": "ports-1853-1854",
+      "sha256": "aa29b9699c206cc3a1947d802a524d5b41dc83a2c82ed41c794764894fac57ed",
+      "runs": [
+        {
+          "schemaVersion": "2.2",
+          "editorialLanguage": "ru",
+          "cartridgeLocale": "ru",
+          "draftErrors": 0,
+          "draftWarnings": 17,
+          "releaseErrors": 17,
+          "releaseWarnings": 0
+        },
+        {
+          "schemaVersion": "2.2",
+          "editorialLanguage": "en",
+          "cartridgeLocale": "ru",
+          "draftErrors": 0,
+          "draftWarnings": 17,
+          "releaseErrors": 17,
+          "releaseWarnings": 0
+        },
+        {
+          "schemaVersion": "2.4",
+          "editorialLanguage": "ru",
+          "cartridgeLocale": "ru",
+          "draftErrors": 0,
+          "draftWarnings": 17,
+          "releaseErrors": 17,
+          "releaseWarnings": 0
+        },
+        {
+          "schemaVersion": "2.4",
+          "editorialLanguage": "en",
+          "cartridgeLocale": "ru",
+          "draftErrors": 0,
+          "draftWarnings": 17,
+          "releaseErrors": 17,
+          "releaseWarnings": 0
+        }
+      ]
+    },
+    {
+      "episodeId": "constitutions-1888-1889",
+      "sha256": "dcb271a7bbbaba982cd96a744c9d0a8acf7bc70cfbc7658e4b37347182617b03",
+      "runs": [
+        {
+          "schemaVersion": "2.2",
+          "editorialLanguage": "ru",
+          "cartridgeLocale": "ru",
+          "draftErrors": 0,
+          "draftWarnings": 22,
+          "releaseErrors": 22,
+          "releaseWarnings": 0
+        },
+        {
+          "schemaVersion": "2.2",
+          "editorialLanguage": "en",
+          "cartridgeLocale": "ru",
+          "draftErrors": 0,
+          "draftWarnings": 22,
+          "releaseErrors": 22,
+          "releaseWarnings": 0
+        },
+        {
+          "schemaVersion": "2.4",
+          "editorialLanguage": "ru",
+          "cartridgeLocale": "ru",
+          "draftErrors": 0,
+          "draftWarnings": 21,
+          "releaseErrors": 21,
+          "releaseWarnings": 0
+        },
+        {
+          "schemaVersion": "2.4",
+          "editorialLanguage": "en",
+          "cartridgeLocale": "ru",
+          "draftErrors": 0,
+          "draftWarnings": 21,
+          "releaseErrors": 21,
+          "releaseWarnings": 0
+        }
+      ]
+    },
+    {
+      "episodeId": "city-distance-1871-1899",
+      "sha256": "a4054d555d1347d2dd43ba295f3cfef693b7f3f1b00f44e3306e563eada19a99",
+      "runs": [
+        {
+          "schemaVersion": "2.2",
+          "editorialLanguage": "ru",
+          "cartridgeLocale": "ru",
+          "draftErrors": 0,
+          "draftWarnings": 28,
+          "releaseErrors": 28,
+          "releaseWarnings": 0
+        },
+        {
+          "schemaVersion": "2.2",
+          "editorialLanguage": "en",
+          "cartridgeLocale": "ru",
+          "draftErrors": 0,
+          "draftWarnings": 28,
+          "releaseErrors": 28,
+          "releaseWarnings": 0
+        },
+        {
+          "schemaVersion": "2.4",
+          "editorialLanguage": "ru",
+          "cartridgeLocale": "ru",
+          "draftErrors": 0,
+          "draftWarnings": 21,
+          "releaseErrors": 21,
+          "releaseWarnings": 0
+        },
+        {
+          "schemaVersion": "2.4",
+          "editorialLanguage": "en",
+          "cartridgeLocale": "ru",
+          "draftErrors": 0,
+          "draftWarnings": 21,
+          "releaseErrors": 21,
+          "releaseWarnings": 0
+        }
+      ]
+    }
+  ],
+  "sourceAccess": [
+    {
+      "sourceIds": [
+        "br-lei-aurea-context"
+      ],
+      "url": "https://www.gov.br/arquivonacional/pt-br/canais_atendimento/imprensa/noticias/lei-aurea-faz-parte-do-acervo-do-arquivo-nacional",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "br-lei-aurea-inventory"
+      ],
+      "url": "https://www.gov.br/arquivonacional/pt-br/sites_eventos/sites-tematicos-1/brasil-oitocentista/temas-oitocentistas/escravizados-e-a-conquista-da-liberdade-na-justica-do-imperio",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "br-lei-aurea-publication"
+      ],
+      "url": "https://www2.camara.leg.br/legin/fed/leimp/1824-1899/lei-3353-13-maio-1888-533138-publicacaooriginal-16269-pl.html",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "br-lei-aurea-sheet"
+      ],
+      "url": "https://www.gov.br/arquivonacional/pt-br/sites_eventos/sites-tematicos-1/brasil-oitocentista/temas-oitocentistas/escravizados-e-a-conquista-da-liberdade-na-justica-do-imperio/br_rjanrio_4m_0_eis_0001_d0001de0001.jpg",
+      "directGet": {
+        "http": 200,
+        "content": "image"
+      },
+      "editorialAccessNote": "Actual JPEG from the Arquivo Nacional, tied to the catalogue dossier and official legislative transcription."
+    },
+    {
+      "sourceIds": [
+        "br-paty-freedpeople"
+      ],
+      "url": "https://cdn.fflch.usp.br/lemad/public/2019-12/O_negro_no_P%C3%B3s-Aboli%C3%A7%C3%A3o.pdf#page=16",
+      "directGet": {
+        "http": 200,
+        "content": "pdf",
+        "pageCount": 17
+      }
+    },
+    {
+      "sourceIds": [
+        "br-republic-decree"
+      ],
+      "url": "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-1-15-novembro-1889-532625-publicacaooriginal-14906-pe.html",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "br-rio-campo-pin"
+      ],
+      "url": "https://www.viconsaga.com.br/7619845",
+      "directGet": {
+        "http": 503,
+        "content": "http_error"
+      },
+      "editorialAccessNote": "Geospatial portal name and exact project record 7619845 were independently recovered via indexed institution page. Direct GET returned 503. The pin only locates the square."
+    },
+    {
+      "sourceIds": [
+        "br-rio-chamber-archive"
+      ],
+      "url": "https://www.rio.rj.gov.br/dlstatic/10112/4204430/4101437/AGCRJ_NO_RIO_DE_JANEIRO.pdf#page=91",
+      "directGet": {
+        "http": 503,
+        "content": "http_error"
+      },
+      "editorialAccessNote": "Archive monograph was also delivered by the web index as a 384-page PDF; direct repeat GET instead returned Requisição Negada as HTML with HTTP 200 (first GET 503). Historical attestation for shelf mark is indirect."
+    },
+    {
+      "sourceIds": [
+        "br-rio-chamber-site"
+      ],
+      "url": "https://www.gov.br/bn/pt-br/central-de-conteudos/producao/publicacoes/colecoes/guia-do-viajante-no-rio-de-janeiro/guia-do-viajante_digital-final-1-_compressed-1-1-1-1-1.pdf/@@download/file#page=331",
+      "directGet": {
+        "http": 200,
+        "content": "pdf",
+        "pageCount": 442
+      }
+    },
+    {
+      "sourceIds": [
+        "br-rio-oath-edition"
+      ],
+      "url": "https://objdigital.bn.br/objdigital2/acervo_digital/div_obrasraras/bndigital0245/bndigital0245.pdf#page=206",
+      "directGet": {
+        "http": 503,
+        "content": "http_error"
+      },
+      "editorialAccessNote": "Independent scripted GET returned 503. Bibliographic identity cross-checked against the federal Senate / national union catalogue. No independent manuscript inspection. A different member of the research team checked the 1890 printed reproduction."
+    },
+    {
+      "sourceIds": [
+        "br-rio-paco-coordinates"
+      ],
+      "url": "https://acervo.museudalinguaportuguesa.org.br/en/references/organizations/6266/paco-imperial",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      },
+      "editorialAccessNote": "The public museum record in the web index specifies Paço Imperial, place and coordinates −22.903547, −43.1742428."
+    },
+    {
+      "sourceIds": [
+        "br-rio-paco-history"
+      ],
+      "url": "https://www.gov.br/iphan/pt-br/unidades-especiais/centro-cultural-paco-imperial",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "getty-sovetskaya-gavan"
+      ],
+      "url": "https://www.getty.edu/vow/TGNFullDisplay?find=&place=&nation=&english=Y&subjectid=1059658",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "jp-bunka-00087-morse"
+      ],
+      "url": "https://kunishitei.bunka.go.jp/bsys/maindetails/201/10231",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      },
+      "editorialAccessNote": "National designation record identifies a set of two instruments; 00087 is a state cultural-property number, distinct from a museum accession."
+    },
+    {
+      "sourceIds": [
+        "jp-postal-perry-morse"
+      ],
+      "url": "https://www.postalmuseum.jp/collection/genre/detail-133314.html",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "jp1889-chronology"
+      ],
+      "url": "https://www.ndl.go.jp/modern/e/utility/chronology.html",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "jp1889-ginko"
+      ],
+      "url": "https://www.metmuseum.org/art/collection/search/55232",
+      "directGet": {
+        "http": 429,
+        "content": "http_error"
+      },
+      "editorialAccessNote": "Public search/cached museum entry and complete slide image inspected; Met Open Access API GET 200 JSON, objectID 55232, accession JP3233; the catalogue identifies 14 March 1889, gift Lincoln Kirstein 1959. Collection page itself returned 429 to the scripted request.",
+      "alternativeRead": {
+        "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/55232",
+        "http": 200,
+        "role": "independent access check; see source record for citation"
+      }
+    },
+    {
+      "sourceIds": [
+        "jp1889-kanpo"
+      ],
+      "url": "https://ndlsearch.ndl.go.jp/books/R100000039-I2944926",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "jp1889-palace-map"
+      ],
+      "url": "https://maps.gsi.go.jp/#16/35.684/139.751",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "jp1889-rescript"
+      ],
+      "url": "https://www.archives.go.jp/ayumi/kobetsu/m22_1889_01.html",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "jp1889-text-en"
+      ],
+      "url": "https://www.ndl.go.jp/constitution/e/etc/c02.html",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "jp1889-text-ja"
+      ],
+      "url": "https://www.ndl.go.jp/constitution/etc/j02.html",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "kanagawa-gifts-perry"
+      ],
+      "url": "https://library.brown.edu/cds/perry/Perry_Journal.html",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "kanagawa-hibata-plates"
+      ],
+      "url": "https://www.city.yokohama.lg.jp/kurashi/kyodo-manabi/library/shiru/sakoku/kaei/yokohamabook/honperry.files/0010_20180903.pdf#page=18",
+      "directGet": {
+        "http": 200,
+        "content": "pdf",
+        "pageCount": 22
+      }
+    },
+    {
+      "sourceIds": [
+        "kanagawa-kawaji-record"
+      ],
+      "url": "https://www.archives.go.jp/exhibition/digital/hatamotogokenin2/contents/32.html",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "kanagawa-mofa-replica"
+      ],
+      "url": "https://www.mofa.go.jp/mofaj/annai/honsho/shiryo/akebono/04.html",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "kanagawa-nara-map"
+      ],
+      "url": "https://www.archives.gov/exhibits/featured-documents/treaty-of-kanagawa",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "kanagawa-pierce-message"
+      ],
+      "url": "https://www.presidency.ucsb.edu/documents/special-message-2939",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "kanagawa-putiatin-record"
+      ],
+      "url": "https://imwerden.de/pdf/goncharov_pss_v_20tt_tom03_2000_text.pdf#page=92",
+      "directGet": {
+        "http": 200,
+        "content": "pdf",
+        "pageCount": 854
+      }
+    },
+    {
+      "sourceIds": [
+        "kanagawa-signed-leaf"
+      ],
+      "url": "https://www.archives.gov/files/publications/prologue/2004/spring/treaty-kanagawa-signature.jpg",
+      "directGet": {
+        "http": 200,
+        "content": "image"
+      },
+      "editorialAccessNote": "Image returns JPEG with the individual item supplied by National Archives; treaty wording independently confirmed in 11 Stat. 597, 598."
+    },
+    {
+      "sourceIds": [
+        "kanagawa-train-print"
+      ],
+      "url": "https://www.printing-museum.org/collection/looking/45065.php",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      },
+      "editorialAccessNote": "Printing Museum Japanese collection record supplies an illustrated train as an object distinct from the physical telegraph."
+    },
+    {
+      "sourceIds": [
+        "kanagawa-treaty-text"
+      ],
+      "url": "https://www.govinfo.gov/content/pkg/STATUTE-11/pdf/STATUTE-11-Pg597.pdf",
+      "directGet": {
+        "http": 200,
+        "content": "pdf",
+        "pageCount": 2
+      }
+    },
+    {
+      "sourceIds": [
+        "kanagawa-venue"
+      ],
+      "url": "https://www.archives.go.jp/exhibition/digital/bakumatsu/contents/20.html",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "ko-ceremony-history"
+      ],
+      "url": "https://contents.history.go.kr/front/km/view.do?levelId=km_004_0030_0010_0020",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "ko-hwang-tram-1899"
+      ],
+      "url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093700606",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "ko-hwang-tram-page-scan"
+      ],
+      "url": "https://library.korea.ac.kr/datause/archiving/old-newspaper/old-newspaper/?filecode=HS18990505&fno=2",
+      "directGet": {
+        "http": 200,
+        "content": "pdf",
+        "pageCount": 1
+      },
+      "editorialAccessNote": "Binary signature and one-page PDF verified; digitised single page via Korea University, not a serial catalogue. The NLK article metadata is listed separately."
+    },
+    {
+      "sourceIds": [
+        "ko-library-rail-chronology"
+      ],
+      "url": "https://nl.go.kr/NL/contents/N10902010000.do?eYear=1903&sYear=1899&schM=list",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "ko-loc-independent"
+      ],
+      "url": "https://www.loc.gov/item/sn94090710/",
+      "directGet": {
+        "http": 403,
+        "content": "http_error"
+      },
+      "editorialAccessNote": "Official LOC catalogue text independently recovered through indexed search. Title, Seoul publication from 1896, April–December 1896 association with Tongnip sinmun and LCCN sn94090710 match. This record is not a scan of either 1899 article."
+    },
+    {
+      "sourceIds": [
+        "ko-museum-tram"
+      ],
+      "url": "https://museum.seoul.go.kr/www/board/NR_boardView.do?bbsCd=1026&seq=00000000000022320&sso=ok",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "ko-repository-trial-1899"
+      ],
+      "url": "https://anthony.sogang.ac.kr/Repository/14.html",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "ko-tongnip-rail-1899"
+      ],
+      "url": "https://nl.go.kr/newspaper/detail.do?content_id=CNTS-00098979980",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      },
+      "editorialAccessNote": "National Library of Korea article in Korean, CNTS-00098979980. Match to the story concerns the September journey. LOC serial description does not attest that journey."
+    },
+    {
+      "sourceIds": [
+        "korean-history-wire"
+      ],
+      "url": "https://contents.history.go.kr/front/km/view.do?levelId=km_004_0030_0010_0030",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "pe-carrion-geonames"
+      ],
+      "url": "https://www.geonames.org/7911050/puente-carrion.html",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "pe-cuadra-fraser-1888"
+      ],
+      "url": "https://history.state.gov/historicaldocuments/frus1888p1/d135",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "pe-orlowski-1992"
+      ],
+      "url": "https://bibliotekanauki.pl/books/1365650.pdf#page=82",
+      "directGet": {
+        "http": 200,
+        "content": "pdf",
+        "pageCount": 117
+      }
+    },
+    {
+      "sourceIds": [
+        "pe-rail-tentative-list"
+      ],
+      "url": "https://whc.unesco.org/en/tentativelists/6416/",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "pe-silver-deustua"
+      ],
+      "url": "https://www.bcrp.gob.pe/docs/Publicaciones/libros/historia/4-economia-de-la-primera-centuria-independiente.pdf#page=195",
+      "directGet": {
+        "http": 200,
+        "content": "blocked_page"
+      },
+      "editorialAccessNote": "Soft block: HTTP 200 returned a protection page in lieu of the PDF. The 549-page copy of this BCRP/IEP book was downloaded from another holder; print pp. 197–198 read on PDF pp. 195–196. Secondary economic study.",
+      "alternativeRead": {
+        "url": "https://connuestroperu.com/wp-content/uploads/2017/08/4-economia-de-la-primera-centuria-independiente.pdf#page=195",
+        "http": 200,
+        "role": "independent access check; see source record for citation"
+      }
+    },
+    {
+      "sourceIds": [
+        "pe-verrugas-catalog"
+      ],
+      "url": "https://www.sirbec.servizirl.it/sirbecweb2/collezioni/RL550-15026/schedacompletapdf/SUP-3a060-0001551?context=ctxilccatalogo&qm=qf",
+      "directGet": {
+        "http": 200,
+        "content": "pdf",
+        "pageCount": 5
+      },
+      "editorialAccessNote": "Direct GET returned the five-page SIRBeC PDF even though public web renderer could not open this specific route. Matching ten-page image-level report from Lombardia cites the same positive SUP-3a060-0001551."
+    },
+    {
+      "sourceIds": [
+        "pe-verrugas-print"
+      ],
+      "url": "https://www.sirbec.servizirl.it/sirbecweb2/collezioni/RL550-15026/immagine/medium/AF310RLSUP/SC_F_SUP-3a060-0001551_IMG-0000035457",
+      "directGet": {
+        "http": 200,
+        "content": "image"
+      }
+    },
+    {
+      "sourceIds": [
+        "putyatin-letter-seniavin"
+      ],
+      "url": "https://imwerden.de/pdf/goncharov_pss_v_20tt_tom03_2000_text.pdf#page=134",
+      "directGet": {
+        "http": 200,
+        "content": "pdf",
+        "pageCount": 854
+      }
+    },
+    {
+      "sourceIds": [
+        "uz-album-foreword"
+      ],
+      "url": "https://guides.loc.gov/turkestan-album/album-foreword",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "uz-album-volume"
+      ],
+      "url": "https://guides.loc.gov/turkestan-album/online-access/part-one-archaeological",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "uz-khalid-networks"
+      ],
+      "url": "https://publishing.cdlib.org/ucpressebooks/public/book/the-politics-of-muslim-cultural-reform-jadidism-in-central-asia.html#JD_Page_62",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    },
+    {
+      "sourceIds": [
+        "uz-market-record"
+      ],
+      "url": "https://www.loc.gov/pictures/item/2002710107/",
+      "directGet": {
+        "http": 403,
+        "content": "http_error"
+      },
+      "editorialAccessNote": "Official indexed LOC catalogue identifies the albumen print, dates 1865–1872, call number, market square and digital image LC-DIG-ppmsca-12228. The exact matching JPEG was served by cdn.loc.gov."
+    },
+    {
+      "sourceIds": [
+        "uz-market-sheet"
+      ],
+      "url": "https://cdn.loc.gov/service/pnp/ppmsca/12200/12228v.jpg",
+      "directGet": {
+        "http": 200,
+        "content": "image"
+      }
+    },
+    {
+      "sourceIds": [
+        "uz-portal-record"
+      ],
+      "url": "https://www.loc.gov/pictures/item/2007682785/",
+      "directGet": {
+        "http": 403,
+        "content": "http_error"
+      },
+      "editorialAccessNote": "The indexed official MARC record identifies the western courtyard and entrance to the Friday mosque. LOC delivery server returned the actual matching JPEG, LC-DIG-ppmsca-14123. HTML returned 403 to scripted GET."
+    },
+    {
+      "sourceIds": [
+        "uz-portal-sheet"
+      ],
+      "url": "https://cdn.loc.gov/service/pnp/ppmsca/14100/14123v.jpg",
+      "directGet": {
+        "http": 200,
+        "content": "image"
+      }
+    },
+    {
+      "sourceIds": [
+        "uz-tilla-location"
+      ],
+      "url": "https://www.islamicarchitecturalheritage.com/listings/tillya-kari-madrasa",
+      "directGet": {
+        "http": 200,
+        "content": "html"
+      }
+    }
+  ]
+}

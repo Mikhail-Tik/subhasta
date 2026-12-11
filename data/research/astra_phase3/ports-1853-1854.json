@@ -1,0 +1,746 @@
+{
+  "episodeId": "ports-1853-1854",
+  "title": {
+    "ru": "Порты открываются силой и договорами",
+    "en": "Ports opened by force and agreement"
+  },
+  "window": {
+    "start": "1853-01-01",
+    "end": "1854-12-31",
+    "precision": "year"
+  },
+  "editorialLanguages": [
+    "ru",
+    "en"
+  ],
+  "compatibleCartridgeSchemas": [
+    "2.2",
+    "2.4"
+  ],
+  "relatedTerminalEventIds": [
+    "perry-1853"
+  ],
+  "opening": {
+    "ru": "У открытой двери переговорного павильона пересеклись два вопроса: кто может войти в порт и на каких условиях? Проследите путь от зарисовок японского наблюдателя к статьям договора и бумагам в Вашингтоне. Письмо с российского Дальнего Востока показывает, как медленно известия переходили от одного посольства к другому.",
+    "en": "Who could enter a Japanese port, and on what terms? Follow the question from a Japanese observer’s sketches to the treaty articles and the papers sent to Washington. A letter written on the Russian Pacific coast shows how slowly news passed from one mission to another."
+  },
+  "connections": [
+    {
+      "sceneIds": [
+        "nagasaki-putiatin-1853",
+        "yokohama-treaty-1854"
+      ],
+      "reading": {
+        "ru": "Сравните российские просьбы о снабжении в Нагасаки с обязательствами по американскому договору в Симоде и Хакодате. Это две разные переговорные линии с сёгунатом.",
+        "en": "Compare Russian requests for supplies at Nagasaki with the obligations concerning Shimoda and Hakodate in the American convention. The shogunate was conducting distinct negotiations."
+      }
+    },
+    {
+      "sceneIds": [
+        "yokohama-treaty-1854",
+        "imperial-harbour-dispatch"
+      ],
+      "reading": {
+        "ru": "Поставьте рядом мартовскую подпись и июньское письмо. Временная шкала атласа знает больше, чем дипломат, ожидающий донесений.",
+        "en": "Set the March signature beside the June dispatch. The atlas timeline reveals more than the diplomat waiting for news could know."
+      }
+    },
+    {
+      "sceneIds": [
+        "yokohama-treaty-1854",
+        "washington-pierce-treaty-1854"
+      ],
+      "reading": {
+        "ru": "От подписи в Японии до передачи текста Сенату США прошло 103 дня. Послание и договор отвечают на разные вопросы о том, как соглашение получало силу.",
+        "en": "The signature in Japan and submission to the US Senate were 103 days apart. The message and the treaty document different stages in giving the agreement effect."
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "nagasaki-putiatin-1853",
+      "title": {
+        "ru": "Нагасаки. Цена воды и ход хронометров",
+        "en": "Nagasaki. The price of water and the rate of a chronometer"
+      },
+      "date": {
+        "start": "1853-08-25",
+        "precision": "day"
+      },
+      "place": {
+        "name": "Нагасаки / Nagasaki Bay",
+        "coord": {
+          "lat": 32.73,
+          "lng": 129.86
+        }
+      },
+      "locationNote": {
+        "ru": "Точка внутри бухты обозначает нагасакский рейд. Место стоянки фрегата в утро переговоров приближённо.",
+        "en": "The point marks Nagasaki harbour. The frigate’s berth on the morning of the exchange is approximate."
+      },
+      "ground": {
+        "ru": "На фрегате «Паллада» составляют ответы для нагасакских чиновников. Воду, дрова и зелень вице-адмирал Евфимий Путятин просит присылать с указанием цен. На берегу ему нужен участок, где по солнцу можно проверить ход корабельных хронометров. Эти две просьбы соседствуют на одной странице протокола. Дата записана дважды: 13 августа по российскому календарю, 25 августа по григорианскому.",
+        "en": "Aboard the frigate Pallada, the Russian mission drew up answers for Nagasaki officials. Vice Admiral Evfimii Putiatin asked for prices to accompany supplies of water, firewood and greens. He also wanted a place ashore to check the rate of the ship’s chronometers against the sun. Both requests appear on one page of the record. It bears two dates: 13 August by the Russian calendar and 25 August by the Gregorian."
+      },
+      "provenance": [
+        {
+          "sourceId": "kanagawa-putiatin-record",
+          "citationDetail": "СПб., Наука, 2000, т. 3, с. 88–89 (PDF 92–93), документ 2, датирован 13/25 августа 1853. Даты, просьбы, курьер и условный переход в Эдо.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "kanagawa-kawaji-record",
+          "citationDetail": "National Archives of Japan, exhibit 32, paragraphs 1–2. Agenda and the later Kawaji negotiations. Dates on this Japanese page use the contemporary lunisolar calendar.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "kanagawa-treaty-text",
+          "citationDetail": "Preamble and art. II, printed p. 597, PDF 1.",
+          "certainty": "V"
+        }
+      ],
+      "global": {
+        "ru": "Российская миссия добивалась переговоров о торговле и границе на Курилах и Сахалине. Нагасаки связывал посланника с советом сёгуната в Эдо через губернатора и курьеров. Путятин сообщил, что при задержке ему разрешено идти прямо в Эдо. Через несколько месяцев чиновник сёгуната Кавадзи Тосиаки отстаивал в переговорах время, необходимое для решения торгового вопроса. Весной 1854 года у Иокогамы другая группа японских уполномоченных определяла условия доступа в порты для американских судов.",
+        "en": "The Russian mission sought talks on trade and on the frontier in the Kurils and Sakhalin. The governor and his couriers connected Nagasaki with the shogunate’s council in Edo. Putiatin said that his instructions allowed him to sail directly to Edo in the event of delay. Months later, shogunate official Kawaji Toshiakira argued in negotiations for time to settle the question of trade. In the spring of 1854, another group of Japanese commissioners at Yokohama set the terms on which American vessels could call at Japanese ports."
+      }
+    },
+    {
+      "id": "yokohama-treaty-1854",
+      "title": {
+        "ru": "Иокогама. На каких условиях открывали порты",
+        "en": "Yokohama. On what terms the ports opened"
+      },
+      "date": {
+        "start": "1854-03-31",
+        "precision": "day"
+      },
+      "place": {
+        "name": "横浜 / Иокогама / Yokohama, Edo Bay",
+        "coord": {
+          "lat": 35.447,
+          "lng": 139.644
+        }
+      },
+      "locationNote": {
+        "ru": "Приблизительный центр участка павильона переговоров возле нынешнего Архива истории Иокогамы. На документе местом подписания названа Канагава.",
+        "en": "Approximate reception-hall site near today’s Yokohama Archives of History. The treaty gives Kanagawa as the place of signature."
+      },
+      "ground": {
+        "ru": "Верхнюю половину разворота на рисунке Хибаты Осуке занимают корабли Перри. Между мачтами видны трубы, сбоку у борта — гребное колесо. Такие иностранные суда в Японии называли курофунэ, «чёрные корабли». Художник служил князю Мацусиро. По предисловию его сына, князь поручил ему и врачу Такагаве Бунсэну зарисовать происходящее у павильона. Для читателя это взгляд людей, отвечавших за наблюдение и охрану во время приёма. Внизу того же разворота — колёса другого рода: паровоз, тендер и вагон американского подарочного поезда.",
+        "en": "Perry’s ships fill the upper half of a spread in Hibata Ōsuke’s picture book. Funnels rise between the masts, and a paddle wheel sits against a hull. Such foreign vessels were known in Japan as kurofune, or black ships. Hibata served the lord of Matsushiro. According to his son’s preface, the lord commissioned him and the physician Takagawa Bunsen to sketch the proceedings. The drawings give a view from the Japanese detail charged with watching and guarding the reception. Below the ships on the same spread is another set of wheels: the locomotive, tender and coach of the American gift train."
+      },
+      "provenance": [
+        {
+          "sourceId": "kanagawa-treaty-text",
+          "citationDetail": "Vol. 11, pp. 597–598, preamble and articles II, III, VIII; final dating clause.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "kanagawa-signed-leaf",
+          "citationDetail": "RG 11, NAID 299806. Signed and sealed English-language instrument, final leaf.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "kanagawa-hibata-plates",
+          "citationDetail": "Preface, PDF 7–8, for artist and commission. PDF 18, plates X–XI, for wheels, ships, locomotive, tender and carriage. Edition date in PDF 20.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "kanagawa-mofa-replica",
+          "citationDetail": "Exhibit 4, Japanese diplomatic archives: 31 March and Japanese delegation; surviving document and exhibited replica distinguished.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "kanagawa-train-print",
+          "citationDetail": "Collection no. 45065, catalogue text under the image, for kurofune, dates and reception at Yokohama.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "kanagawa-venue",
+          "citationDetail": "Exhibit 20, paragraph 1: reception hall near the present Yokohama Archives of History, date, American fleet and the government’s initial attempts to put off a reply. The displayed five-country Japanese edition dates from 1859.",
+          "certainty": "S"
+        }
+      ],
+      "global": {
+        "ru": "Сёгунат пытался отложить ответ. У берега стояла американская эскадра. 31 марта американский посланник Мэтью Перри и уполномоченные сёгуната во главе с Хаяси заключили договор в Иокогаме, у залива Эдо. Статья II открывала Симоду для снабжения сразу, Хакодате — в следующем японском году. Японские чиновники должны были объявлять цены, а платить следовало золотой или серебряной монетой. Статья III обязывала оказывать помощь потерпевшим кораблекрушение. Статья VIII оставляла снабжение в ведении японских чиновников. За словами об открытии портов стояли оговорённые места, сроки и порядок расчётов.",
+        "en": "The shogunate tried to defer its answer while the American squadron lay offshore. On 31 March the American envoy Matthew Perry and shogunate commissioners led by Hayashi concluded the convention at Yokohama on Edo Bay. Article II opened Shimoda to provisioning immediately and Hakodate the following Japanese year. Japanese officers were to give prices and payment was due in gold or silver coin. Article III required assistance to shipwrecked crews. Article VIII put the supply of goods in the hands of Japanese officers. Access to a port therefore depended on a timetable, a location and a procedure for payment."
+      }
+    },
+    {
+      "id": "imperial-harbour-dispatch",
+      "title": {
+        "ru": "Что Путятин мог узнать о Перри",
+        "en": "What could Putiatin learn about Perry?"
+      },
+      "date": {
+        "start": "1854-06-06",
+        "precision": "day"
+      },
+      "place": {
+        "name": "Императорская гавань",
+        "modernName": "Советская Гавань",
+        "coord": {
+          "lat": 48.95,
+          "lng": 140.2667
+        }
+      },
+      "locationNote": {
+        "ru": "Координаты современного города по Getty TGN 1059658. Письмо датировано в гавани. Место стоянки корабля по этому письму установить нельзя.",
+        "en": "The coordinates locate the modern town in Getty TGN 1059658. The letter gives the harbour as its place of writing. The vessel’s berth cannot be located from the letter."
+      },
+      "ground": {
+        "ru": "Откройте страницу 130. Путятин начинает письмо Сенявину с двух вопросов. Что известно о положении в Европе? Чем кончились переговоры американцев в Эдо? Одно судно проверяло известия в Шанхае, другое ходило к островам Рюкю. На момент их доклада у Путятина ещё не было ясного ответа. Письмо помечено 25 мая по русскому календарю, 6 июня по григорианскому.",
+        "en": "On printed page 130, Putiatin opens his letter to Seniavin with two questions. What had happened in Europe? What progress had the Americans made at Edo? One vessel had sought news in Shanghai, another in the Ryukyu Islands. Their reports still left him uncertain. The Russian date on the letter is 25 May, or 6 June in the Gregorian calendar."
+      },
+      "global": {
+        "ru": "К этому дню конвенция в Канагаве была подписана больше двух месяцев назад. Между датой подписи и моментом, когда другой дипломат мог получить достоверные сведения, лежало время морского пути. Сравните, какой информацией в этот момент располагает читатель атласа и какую имел автор письма.",
+        "en": "The convention at Kanagawa had already been signed more than two months earlier. A signature and the arrival of reliable news about it lay a voyage apart. Compare what is visible on the atlas timeline with what the writer could establish from his desk."
+      },
+      "provenance": [
+        {
+          "sourceId": "putyatin-letter-seniavin",
+          "citationDetail": "И. А. Гончаров, ПССиП, т. 3. СПб.: Наука, 2000. Официальные документы, № 22, с. 130–131 (PDF 134–135). Дата документа в издании дана по старому стилю.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "getty-sovetskaya-gavan",
+          "citationDetail": "Getty TGN 1059658, inhabited place; decimal latitude and longitude for the modern city.",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "id": "washington-pierce-treaty-1854",
+      "title": {
+        "ru": "Вашингтон. Что пришло в Сенат вместе с договором",
+        "en": "Washington. What went to the Senate with the treaty"
+      },
+      "date": {
+        "start": "1854-07-12",
+        "precision": "day"
+      },
+      "place": {
+        "name": "Вашингтон / Washington, D.C.",
+        "coord": {
+          "lat": 38.89,
+          "lng": -77.01
+        }
+      },
+      "locationNote": {
+        "ru": "Точка обозначает Капитолий как место работы Сената, которому адресовано послание. Комнату, где президент подписал послание, документ не указывает.",
+        "en": "The pin marks the Capitol, home of the Senate to which the message was addressed. The message does not identify the room in which the president signed it."
+      },
+      "ground": {
+        "ru": "У сопроводительного послания Франклина Пирса всего один абзац. Президент перечисляет, что передаёт Сенату вместе с договором от 31 марта: китайский и голландский переводы, карту и рисунок. Один из этих наглядных материалов можно рассмотреть отдельно в Национальном архиве США — вид японской гавани Симода. Для сенатора, читавшего документы в Вашингтоне, название порта в статье договора получало зримые очертания.",
+        "en": "Franklin Pierce’s covering message takes up one paragraph. He lists what he is forwarding to the Senate with the treaty of 31 March: Chinese and Dutch translations, a chart and a sketch. One of the visual documents can be examined separately in the U.S. National Archives: a view of the Japanese harbour of Shimoda. A senator reading the papers in Washington could put a shape to the port named in the treaty."
+      },
+      "provenance": [
+        {
+          "sourceId": "kanagawa-pierce-message",
+          "citationDetail": "Special Message, 12 July 1854, sole paragraph and signature. Date of message, attachments and purpose.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "kanagawa-nara-map",
+          "citationDetail": "RG 11. Caption “Sketch of Simoda from the Treaty of Kanagawa, 1854”; linked enlargement.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "kanagawa-treaty-text",
+          "citationDetail": "Vol. 11, p. 598, art. XII, final dating clause and presidential proclamation recording exchange on 21 February 1855.",
+          "certainty": "V"
+        }
+      ],
+      "global": {
+        "ru": "12 июля датировано послание о передаче договора на рассмотрение Сенату. Статья XII предусматривала отдельную ратификацию обеими сторонами. Обмен ратификациями состоялся в самой Симоде 21 февраля 1855 года. Маршрут документа между Иокогамой, Вашингтоном и Симодой позволяет различить три действия — подписание, рассмотрение и обмен утверждёнными экземплярами.",
+        "en": "12 July is the date on the message submitting the treaty for the Senate’s consideration. Article XII provided for ratification on both sides. Ratifications were exchanged at Shimoda itself on 21 February 1855. Following the document from Yokohama to Washington and back to Shimoda reveals three separate acts: signature, consideration and exchange of the ratified instruments."
+      }
+    }
+  ],
+  "objects": [
+    {
+      "id": "kanagawa-gift-train-45065",
+      "sceneId": "yokohama-treaty-1854",
+      "title": {
+        "ru": "Подарочный паровоз на японской каварабан",
+        "en": "The gift locomotive on a Japanese news sheet"
+      },
+      "creator": "Artist and printer unnamed in the museum record",
+      "holding": "Printing Museum, Tokyo / 印刷博物館",
+      "identifier": "45065",
+      "date": {
+        "start": "1854-01-01",
+        "precision": "year"
+      },
+      "dateNote": {
+        "ru": "Музей датирует сам лист 1854 годом (Каэй 7). Демонстрация подарка относится к мартовским переговорам. Шифр относится к листу.",
+        "en": "The museum dates the sheet to 1854 (Kaei 7). The gift demonstration belongs to the March negotiations. The inventory number identifies the print."
+      },
+      "description": {
+        "ru": "Каварабан — лист новостей размером 313 × 237 мм. Он позволял рассмотреть американский подарок и тем, кто не видел демонстрацию в Иокогаме. Там по кругу рельсов пустили действующую модель с пассажирским вагоном, примерно в четверть натуральной величины. В перечне подарков, опубликованном вместе с журналом Перри, паровая машина с рельсами и телеграф стоят отдельными строками. Музейный номер 45065 позволяет найти японское изображение именно этой модели.",
+        "en": "At 313 × 237 mm, the kawaraban news sheet brought the American gift into view for readers who had never attended the Yokohama demonstration. A working model about one quarter full size ran there on a circle of track with a passenger carriage. The gift list published with Perry’s journal places the steam engine and track on one line and the telegraph on another. Museum number 45065 identifies this Japanese picture of the model."
+      },
+      "provenance": [
+        {
+          "sourceId": "kanagawa-train-print",
+          "citationDetail": "資料番号 45065; 1854 (Kaei 7); 313 × 237 mm (width × height). Catalogue paragraphs 2–3: quarter scale, carriage, demonstration on circular track.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "kanagawa-gifts-perry",
+          "citationDetail": "1968 edition, Appendix D, printed p. 233. First two entries under “For the Emperor”: quarter-scale engine with its track, tender and car; two telegraph sets.",
+          "certainty": "V"
+        }
+      ],
+      "rights": "Link to the museum record. The record reviewed does not state an open licence for reproducing its image."
+    },
+    {
+      "id": "kanagawa-hibata-eyewitness",
+      "sceneId": "yokohama-treaty-1854",
+      "title": {
+        "ru": "Эскадра и поезд глазами художников княжества Мацусиро",
+        "en": "The squadron and railway through the eyes of Matsushiro observers"
+      },
+      "creator": "Original drawings by Hibata Ōsuke (樋畑翁輔); participation of Takagawa Bunsen recorded in the preface. Posthumous edition by Hibata Sekko (樋畑雪湖).",
+      "holding": "Yokohama City Central Library, digitised printed edition",
+      "identifier": "米國使節彼理提督来朝圖繪, plates X–XI, PDF p. 18",
+      "date": {
+        "start": "1931-02-18",
+        "precision": "day"
+      },
+      "dateNote": {
+        "ru": "Зарисовки относятся к 1854 году. Книга издана сыном художника. Предисловие датировано 1 декабря 1930 года, а в выходных данных на с. 20 PDF указано: отпечатано 11 февраля, выпущено 18 февраля 1931 года (Сёва 6).",
+        "en": "The sketches concern 1854. The artist’s son edited the printed work. His preface is dated 1 December 1930; the colophon on PDF p. 20 dates printing to 11 February and publication to 18 February 1931 (Shōwa 6)."
+      },
+      "description": {
+        "ru": "На одном развороте верхние панели дают виды кораблей сбоку, а в нижних локомотив и вагоны разнесены по двум половинам листа. На корпусе модели читается обозначение Norris Works, 1853. Это надпись на рисунке, а не дата подписания договора или выхода книги.",
+        "en": "On a single spread the upper panels show ships in profile. The engine and its cars are arranged across the lower panels. Beside the engine is the lettering Norris Works, 1853. The inscription belongs to the drawing; the treaty date and the publication date are recorded separately."
+      },
+      "provenance": [
+        {
+          "sourceId": "kanagawa-hibata-plates",
+          "citationDetail": "PDF 7–8 (preface dated 1 December, Shōwa 5); 18 (plates X–XI); 20, bottom-left colophon, Shōwa 6, second month, 11 printed / 18 issued.",
+          "certainty": "V"
+        }
+      ],
+      "rights": "Link to the institutional scan. No image is redistributed in this research pack."
+    },
+    {
+      "id": "putyatin-seniavin-letter",
+      "sceneId": "imperial-harbour-dispatch",
+      "title": {
+        "ru": "Письмо Путятина Сенявину",
+        "en": "Putiatin’s letter to Seniavin"
+      },
+      "creator": "Евфимий Путятин / Evfimii Putiatin",
+      "holding": "Институт русской литературы РАН, научная публикация / Institute of Russian Literature, scholarly edition",
+      "identifier": "ПССиП, т. 3, док. 22, с. 130–135 (published document number)",
+      "date": {
+        "start": "1854-06-06",
+        "precision": "day"
+      },
+      "dateNote": {
+        "ru": "Письмо 1854 года. На экране — скан издания 2000 года.",
+        "en": "The letter dates from 1854. The scan reproduces the 2000 scholarly edition."
+      },
+      "description": {
+        "ru": "На с. 130 помещены датирующая строка и начало письма. Номер 22 принадлежит публикации.",
+        "en": "Page 130 gives the dateline and the opening of the letter. The number 22 identifies the item in the published edition."
+      },
+      "provenance": [
+        {
+          "sourceId": "putyatin-letter-seniavin",
+          "citationDetail": "И. А. Гончаров, ПССиП, т. 3. СПб.: Наука, 2000. Официальные документы, № 22, с. 130–131 (PDF 134–135). Дата документа в издании дана по старому стилю.",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "id": "perry-morse-embossers-1854",
+      "sceneId": "yokohama-treaty-1854",
+      "title": {
+        "ru": "Два телеграфных аппарата Морзе, привезённые Перри",
+        "en": "The pair of embossing Morse telegraphs brought by Perry"
+      },
+      "creator": "J. W. Norton, Broadway, New York (maker identified by the nameplate in the national register)",
+      "holding": "Postal Museum Japan, Tokyo · owner: Japan Post Holdings Co., Ltd.",
+      "identifier": "Japan, Important Cultural Property, Historical Materials · national designation no. 00087, branch 0 (pair of instruments); separate museum accession number not published in the cited record",
+      "date": {
+        "start": "1854-01-01",
+        "precision": "year"
+      },
+      "dateRole": "presentation",
+      "dateNote": {
+        "ru": "1854 — год передачи комплекта сёгунату. Государственный реестр относит изготовление к XIX веку, без отдельного года. Охранный номер 00087 присвоен паре аппаратов 30 июня 1997 года.",
+        "en": "1854 is the year the pair was presented to the shogunate. The national register gives the nineteenth century for manufacture. National designation 00087 was assigned to both instruments together on 30 June 1997."
+      },
+      "description": {
+        "ru": "На деревянных футлярах выгравировано «For the Emperor of Japan». Получателем подарка президента Филлмора был сёгун. У приёмного павильона в Иокогаме натянули около 900 метров провода. Когда на одном конце нажимали ключ, на другом игла выдавливала на бумажной ленте короткие и длинные знаки. После отъезда Перри сёгунат поручил Эгаве Хидэтацу и его коллегам изучить аппараты. Позднее пара прошла через Токийский императорский университет, а в 1910 году вошла в собрание Музея связи.",
+        "en": "The wooden cases bear the words “For the Emperor of Japan”. President Fillmore’s gift was received by the shogun’s government. About 900 metres of wire ran from the reception pavilion at Yokohama. A touch on the key at one end made a needle emboss short and long marks on paper tape at the other. After Perry left, the shogunate assigned Egawa Hidetatsu and others to study the instruments. The pair later passed through Tokyo Imperial University and entered the Communications Museum in 1910."
+      },
+      "provenance": [
+        {
+          "sourceId": "jp-postal-perry-morse",
+          "citationDetail": "Collection record, 員数 and 解説文: two instruments, the case inscription, Yokohama demonstration, eight chō (about 900 m) and the tape. The collection image shows one unit.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "jp-bunka-00087-morse",
+          "citationDetail": "主情報 and 解説: Historical Materials 00087, branch 0; two instruments; manufacturer identified from their nameplate; preservation history, shogunate study, Tokyo Imperial University and museum accession in 1910.",
+          "certainty": "S"
+        }
+      ],
+      "rights": {
+        "ru": "Ссылка на музейную запись с фотографией. Разрешение на воспроизведение фотографии не установлено.",
+        "en": "Link to the museum record with a photograph. Permission to reproduce the photograph has not been established."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "kanagawa-treaty-text",
+      "sourceType": "archival_doc",
+      "host": "state_archive",
+      "authorOrInstitution": "United States, Japan; U.S. Statutes at Large",
+      "title": "Treaty with Japan, March 31, 1854, vol. 11, pp. 597–598",
+      "url": "https://www.govinfo.gov/content/pkg/STATUTE-11/pdf/STATUTE-11-Pg597.pdf",
+      "year": 1854
+    },
+    {
+      "id": "kanagawa-signed-leaf",
+      "sourceType": "archival_doc",
+      "host": "state_archive",
+      "authorOrInstitution": "U.S. National Archives and Records Administration (NARA), RG 11",
+      "title": "Treaty of Kanagawa, signature page of the English instrument, NAID 299806",
+      "url": "https://www.archives.gov/files/publications/prologue/2004/spring/treaty-kanagawa-signature.jpg",
+      "year": 1854
+    },
+    {
+      "id": "kanagawa-mofa-replica",
+      "sourceType": "museum_catalog",
+      "host": "official_site",
+      "authorOrInstitution": "Ministry of Foreign Affairs of Japan, Diplomatic Archives",
+      "title": "日米和親条約（複製） · Japan–U.S. Treaty of Peace and Amity (reproduction), exhibition item 4",
+      "url": "https://www.mofa.go.jp/mofaj/annai/honsho/shiryo/akebono/04.html"
+    },
+    {
+      "id": "kanagawa-hibata-plates",
+      "sourceType": "archival_doc",
+      "host": "library",
+      "authorOrInstitution": "樋畑翁輔 (Hibata Ōsuke), original drawings; 樋畑雪湖 (Hibata Sekko), editor; Yokohama City Central Library, digital copy",
+      "title": "米國使節彼理提督来朝圖繪 · A Picture Scroll of Commodore Perry’s Arrival in Yokohama in 1854, posthumous edition",
+      "url": "https://www.city.yokohama.lg.jp/kurashi/kyodo-manabi/library/shiru/sakoku/kaei/yokohamabook/honperry.files/0010_20180903.pdf#page=18",
+      "year": 1931
+    },
+    {
+      "id": "kanagawa-train-print",
+      "sourceType": "museum_catalog",
+      "host": "museum",
+      "authorOrInstitution": "Printing Museum, Tokyo",
+      "title": "北亜墨利加合衆国帝王ヨリ献上貢物品々 蒸気車之図 · Kawaraban depicting the model steam locomotive, 45065",
+      "url": "https://www.printing-museum.org/collection/looking/45065.php",
+      "year": 1854
+    },
+    {
+      "id": "kanagawa-gifts-perry",
+      "sourceType": "memoir",
+      "host": "academic_edition",
+      "authorOrInstitution": "Matthew C. Perry, ed. Roger Pineau. Washington, Smithsonian Institution Press, 1968. Digital edition by Brown University Library",
+      "title": "The Japan Expedition, 1852–1854: The Personal Journal of Commodore Matthew C. Perry. Appendix D, American Gifts Presented to Japanese, p. 233",
+      "url": "https://library.brown.edu/cds/perry/Perry_Journal.html",
+      "year": 1968
+    },
+    {
+      "id": "kanagawa-putiatin-record",
+      "sourceType": "archival_doc",
+      "host": "academic_edition",
+      "authorOrInstitution": "Е. В. Путятин / материалы миссии. И. А. Гончаров. Полное собрание сочинений и писем, т. 3. СПб., Наука, 2000; цифровая копия ImWerden",
+      "title": "Фрегат «Паллада». Материалы путешествия. Из протокола переговоров Е. В. Путятина с нагасакскими чиновниками, 13 (25) августа 1853 г.",
+      "url": "https://imwerden.de/pdf/goncharov_pss_v_20tt_tom03_2000_text.pdf#page=92",
+      "year": 1853
+    },
+    {
+      "id": "kanagawa-kawaji-record",
+      "sourceType": "archival_doc",
+      "host": "state_archive",
+      "authorOrInstitution": "National Archives of Japan",
+      "title": "ロシア使節との交渉（記録材料） · Negotiations with the Russian mission (Kiroku zairyō), exhibit 32",
+      "url": "https://www.archives.go.jp/exhibition/digital/hatamotogokenin2/contents/32.html"
+    },
+    {
+      "id": "kanagawa-pierce-message",
+      "sourceType": "archival_doc",
+      "host": "academic_edition",
+      "authorOrInstitution": "Franklin Pierce; The American Presidency Project, University of California, Santa Barbara",
+      "title": "Special Message to the Senate, July 12, 1854",
+      "url": "https://www.presidency.ucsb.edu/documents/special-message-2939",
+      "year": 1854
+    },
+    {
+      "id": "kanagawa-nara-map",
+      "sourceType": "archival_doc",
+      "host": "state_archive",
+      "authorOrInstitution": "U.S. National Archives and Records Administration, RG 11",
+      "title": "The Treaty of Kanagawa: Sketch of Simoda from the Treaty of Kanagawa, 1854",
+      "url": "https://www.archives.gov/exhibits/featured-documents/treaty-of-kanagawa",
+      "year": 1854
+    },
+    {
+      "id": "kanagawa-venue",
+      "sourceType": "museum_catalog",
+      "host": "state_archive",
+      "authorOrInstitution": "National Archives of Japan",
+      "title": "激動幕末 · 五ヶ国条約并税則, exhibit 20",
+      "url": "https://www.archives.go.jp/exhibition/digital/bakumatsu/contents/20.html"
+    },
+    {
+      "id": "putyatin-letter-seniavin",
+      "sourceType": "archival_doc",
+      "host": "academic_edition",
+      "authorOrInstitution": "Е. В. Путятин; Институт русской литературы РАН",
+      "title": "Письмо Л. Г. Сенявину, 25 мая 1854 г. Полное собрание сочинений и писем И. А. Гончарова, т. 3, документ 22",
+      "url": "https://imwerden.de/pdf/goncharov_pss_v_20tt_tom03_2000_text.pdf#page=134",
+      "year": 2000
+    },
+    {
+      "id": "getty-sovetskaya-gavan",
+      "sourceType": "map_dataset",
+      "host": "academic_edition",
+      "authorOrInstitution": "Getty Research Institute",
+      "title": "Getty Thesaurus of Geographic Names · Sovetskaya Gavan · 1059658",
+      "url": "https://www.getty.edu/vow/TGNFullDisplay?find=&place=&nation=&english=Y&subjectid=1059658"
+    },
+    {
+      "id": "jp-postal-perry-morse",
+      "sourceType": "museum_catalog",
+      "host": "museum",
+      "authorOrInstitution": "Postal Museum Japan (郵政博物館)",
+      "title": "エンボッシング・モールス電信機〈ペリー将来／米国製〉 [Embossing Morse telegraphs brought by Perry, made in the United States]",
+      "url": "https://www.postalmuseum.jp/collection/genre/detail-133314.html"
+    },
+    {
+      "id": "jp-bunka-00087-morse",
+      "sourceType": "museum_catalog",
+      "host": "official_site",
+      "authorOrInstitution": "Agency for Cultural Affairs, Japan (文化庁)",
+      "title": "国指定文化財等データベース · エンボッシング・モールス電信機〈ペリー将来／米国製〉 · Historical Materials, designation 00087",
+      "url": "https://kunishitei.bunka.go.jp/bsys/maindetails/201/10231"
+    }
+  ],
+  "synchronyByLanguage": {
+    "ru": [
+      {
+        "id": "nagasaki-putiatin-1853",
+        "chapterId": "ports-1853-1854",
+        "regionId": "japan",
+        "date": {
+          "start": "1853-08-25",
+          "precision": "day"
+        },
+        "lens": "geopolitics",
+        "kind": "context",
+        "form": "record",
+        "headline": "Нагасаки. Цена воды и ход хронометров",
+        "context": "В ответах нагасакским чиновникам Путятин просит назвать цены припасов и разрешить проверку хода хронометров на берегу.",
+        "place": {
+          "name": "Нагасаки / Nagasaki Bay",
+          "coord": {
+            "lat": 32.73,
+            "lng": 129.86
+          }
+        },
+        "provenance": {
+          "sourceId": "kanagawa-putiatin-record",
+          "citationDetail": "СПб., Наука, 2000, т. 3, с. 88–89 (PDF 92–93), документ 2, датирован 13/25 августа 1853. Даты, просьбы, курьер и условный переход в Эдо.",
+          "certainty": "V"
+        }
+      },
+      {
+        "id": "yokohama-treaty-1854",
+        "chapterId": "ports-1853-1854",
+        "regionId": "japan",
+        "date": {
+          "start": "1854-03-31",
+          "precision": "day"
+        },
+        "lens": "geopolitics",
+        "kind": "context",
+        "form": "record",
+        "headline": "Иокогама. На каких условиях открывали порты",
+        "context": "Статья II конвенции США и Японии называет Симоду и Хакодате. Прочитайте, какие припасы могли получать там американские суда.",
+        "place": {
+          "name": "横浜 / Иокогама / Yokohama, Edo Bay",
+          "coord": {
+            "lat": 35.447,
+            "lng": 139.644
+          }
+        },
+        "provenance": {
+          "sourceId": "kanagawa-treaty-text",
+          "citationDetail": "Vol. 11, pp. 597–598, preamble and articles II, III, VIII; final dating clause.",
+          "certainty": "V"
+        }
+      },
+      {
+        "id": "imperial-harbour-dispatch",
+        "chapterId": "ports-1853-1854",
+        "regionId": "russian-pacific",
+        "date": {
+          "start": "1854-06-06",
+          "precision": "day"
+        },
+        "lens": "geopolitics",
+        "kind": "context",
+        "form": "letter",
+        "headline": "Что Путятин мог узнать о Перри",
+        "context": "Путятин объясняет Сенявину, откуда он ждал вестей о Перри и почему полученные сообщения оставляли его в неопределённости.",
+        "place": {
+          "name": "Императорская гавань",
+          "modernName": "Советская Гавань",
+          "coord": {
+            "lat": 48.95,
+            "lng": 140.2667
+          }
+        },
+        "provenance": {
+          "sourceId": "putyatin-letter-seniavin",
+          "citationDetail": "И. А. Гончаров, ПССиП, т. 3. СПб.: Наука, 2000. Официальные документы, № 22, с. 130–131 (PDF 134–135). Дата документа в издании дана по старому стилю.",
+          "certainty": "V"
+        }
+      },
+      {
+        "id": "washington-pierce-treaty-1854",
+        "chapterId": "ports-1853-1854",
+        "regionId": "united-states",
+        "date": {
+          "start": "1854-07-12",
+          "precision": "day"
+        },
+        "lens": "geopolitics",
+        "kind": "context",
+        "form": "letter",
+        "headline": "Вашингтон. Что пришло в Сенат вместе с договором",
+        "context": "Пирс передаёт договор Сенату. В сопроводительном сообщении перечислены китайский и нидерландский переводы, карта и рисунок.",
+        "place": {
+          "name": "Вашингтон / Washington, D.C.",
+          "coord": {
+            "lat": 38.89,
+            "lng": -77.01
+          }
+        },
+        "provenance": {
+          "sourceId": "kanagawa-pierce-message",
+          "citationDetail": "Special Message, 12 July 1854, sole paragraph and signature. Date of message, attachments and purpose.",
+          "certainty": "V"
+        }
+      }
+    ],
+    "en": [
+      {
+        "id": "nagasaki-putiatin-1853",
+        "chapterId": "ports-1853-1854",
+        "regionId": "japan",
+        "date": {
+          "start": "1853-08-25",
+          "precision": "day"
+        },
+        "lens": "geopolitics",
+        "kind": "context",
+        "form": "record",
+        "headline": "Nagasaki. The price of water and the rate of a chronometer",
+        "context": "In answers for Nagasaki officials, Putiatin asks for prices for supplies and permission to check his chronometers ashore.",
+        "place": {
+          "name": "Нагасаки / Nagasaki Bay",
+          "coord": {
+            "lat": 32.73,
+            "lng": 129.86
+          }
+        },
+        "provenance": {
+          "sourceId": "kanagawa-putiatin-record",
+          "citationDetail": "СПб., Наука, 2000, т. 3, с. 88–89 (PDF 92–93), документ 2, датирован 13/25 августа 1853. Даты, просьбы, курьер и условный переход в Эдо.",
+          "certainty": "V"
+        }
+      },
+      {
+        "id": "yokohama-treaty-1854",
+        "chapterId": "ports-1853-1854",
+        "regionId": "japan",
+        "date": {
+          "start": "1854-03-31",
+          "precision": "day"
+        },
+        "lens": "geopolitics",
+        "kind": "context",
+        "form": "record",
+        "headline": "Yokohama. On what terms the ports opened",
+        "context": "Article II names Shimoda and Hakodate. Read the provisions on what supplies American ships could obtain in the two ports.",
+        "place": {
+          "name": "横浜 / Иокогама / Yokohama, Edo Bay",
+          "coord": {
+            "lat": 35.447,
+            "lng": 139.644
+          }
+        },
+        "provenance": {
+          "sourceId": "kanagawa-treaty-text",
+          "citationDetail": "Vol. 11, pp. 597–598, preamble and articles II, III, VIII; final dating clause.",
+          "certainty": "V"
+        }
+      },
+      {
+        "id": "imperial-harbour-dispatch",
+        "chapterId": "ports-1853-1854",
+        "regionId": "russian-pacific",
+        "date": {
+          "start": "1854-06-06",
+          "precision": "day"
+        },
+        "lens": "geopolitics",
+        "kind": "context",
+        "form": "letter",
+        "headline": "What could Putiatin learn about Perry?",
+        "context": "Putiatin tells Seniavin where he sought news of Perry and why the reports that reached him were inconclusive.",
+        "place": {
+          "name": "Императорская гавань",
+          "modernName": "Советская Гавань",
+          "coord": {
+            "lat": 48.95,
+            "lng": 140.2667
+          }
+        },
+        "provenance": {
+          "sourceId": "putyatin-letter-seniavin",
+          "citationDetail": "И. А. Гончаров, ПССиП, т. 3. СПб.: Наука, 2000. Официальные документы, № 22, с. 130–131 (PDF 134–135). Дата документа в издании дана по старому стилю.",
+          "certainty": "V"
+        }
+      },
+      {
+        "id": "washington-pierce-treaty-1854",
+        "chapterId": "ports-1853-1854",
+        "regionId": "united-states",
+        "date": {
+          "start": "1854-07-12",
+          "precision": "day"
+        },
+        "lens": "geopolitics",
+        "kind": "context",
+        "form": "letter",
+        "headline": "Washington. What went to the Senate with the treaty",
+        "context": "Pierce sends the treaty to the Senate. His message lists Chinese and Dutch translations, a chart and a sketch.",
+        "place": {
+          "name": "Вашингтон / Washington, D.C.",
+          "coord": {
+            "lat": 38.89,
+            "lng": -77.01
+          }
+        },
+        "provenance": {
+          "sourceId": "kanagawa-pierce-message",
+          "citationDetail": "Special Message, 12 July 1854, sole paragraph and signature. Date of message, attachments and purpose.",
+          "certainty": "V"
+        }
+      }
+    ]
+  }
+}
