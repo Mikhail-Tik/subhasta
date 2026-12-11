@@ -1033,15 +1033,47 @@
 },
 "hokusai-wave": {
 "a": "Katsushika Hokusai",
-"t": "The Great Wave off Kanagawa",
-"y": "c. 1831",
-"c": "Metropolitan Museum of Art, New York (impression)",
-"w": 1400,
-"h": 941,
+"t": "Under the Wave off Kanagawa (The Great Wave)",
+"y": "ca. 1830–1832",
+"c": "The Metropolitan Museum of Art, New York (JP1847)",
+"w": 1600,
+"h": 1076,
 "fp": "50% 50%",
-"avg": "#bfc1b6",
-"src": "misha260/appmobile",
-"u": "https://raw.githubusercontent.com/misha260/appmobile/claude/bold-cori-o6j3pn/assets/great-wave.jpg"
+"avg": "#c0c2b6",
+"src": "images.metmuseum.org",
+"u": "https://images.metmuseum.org/CRDImages/as/original/DP130155.jpg",
+"ow": 3859,
+"oh": 2594,
+"dossier": {
+"mapCity": "Tokyo",
+"en": [
+"Look through the hollow of the wave. Mount Fuji is the small triangle on the horizon. Closer in, the crews crouch in three long boats off Kanagawa on Edo Bay, today’s Tokyo Bay. Boats of this kind carried fish to the markets of Edo.",
+"Katsushika Hokusai designed this view for Thirty-six Views of Mount Fuji. Colour printing from carved woodblocks in ink and colour on paper produced multiple impressions. The Met dates the sheet shown here to about 1830–1832 and measures it at 25.7 × 37.9 cm.",
+"The Metropolitan Museum of Art records this impression as JP1847. It entered the museum in 1929 through the bequest of Mrs. H. O. Havemeyer, from the H. O. Havemeyer Collection. The museum releases this image as public domain."
+],
+"ru": [
+"В просвете под гребнем волны видна Фудзи — маленький треугольник на горизонте. Ближе к нам в трёх длинных лодках пригнулись люди. Хокусай показывает воды у Канагава в заливе Эдо, нынешнем Токийском заливе. На таких лодках доставляли рыбу на рынки Эдо.",
+"Кацусика Хокусай создал рисунок для серии «Тридцать шесть видов Фудзи». Тушь и краски переносили на бумагу с резных деревянных досок. С одних досок можно было получить много оттисков. Лист, который вы видите, музей датирует примерно 1830–1832 годами. Его размер — 25,7 × 37,9 см.",
+"В Метрополитен-музее этот оттиск хранится под номером JP1847. В 1929 году лист из собрания Х. О. Хавемейера поступил в музей по завещанию его супруги. Музей указывает, что изображение находится в общественном достоянии."
+],
+"sources": [
+{
+"label": "The Met · JP1847",
+"url": "https://www.metmuseum.org/art/collection/search/45434"
+},
+{
+"label": "National Gallery of Victoria · Edo Bay",
+"url": "https://www.ngv.vic.gov.au/explore/collection/work/22076/"
+}
+],
+"ruLabels": {
+"a": "Кацусика Хокусай",
+"t": "Под волной у Канагава («Большая волна»)",
+"y": "ок. 1830–1832",
+"c": "Метрополитен-музей, Нью-Йорк (JP1847)",
+"city": "Нью-Йорк"
+}
+}
 },
 "hokusai-fuji": {
 "a": "Katsushika Hokusai",

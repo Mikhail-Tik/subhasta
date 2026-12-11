@@ -8348,19 +8348,39 @@
   },
   {
    "id": "boyaca-1819",
-   "n": "Bolívar at Boyacá",
+   "n": "The bridge at Boyacá",
    "from": 1819,
-   "to": 1830,
-   "kind": "revolution",
+   "to": 1819,
+   "kind": "battle",
    "ll": [
     5.45,
-    -73.42
+    -73.43
    ],
-   "t": "Bolívar's victory at Boyacá in 1819 frees Gran Colombia, which breaks up in 1830.",
+   "t": "The small arched bridge on postcards of Boyacá is a later memorial. On 7 August 1819, the crossing of the river now called the Teatinos mattered because the road led to Bogotá, the capital of New Granada. Carlos Soublette, chief of staff in Bolívar’s army, signed his report the next day at Ventaquemada. He records that Francisco de Paula Santander’s men crossed the bridge, that José Antonio Anzoátegui engaged the main royalist force and that its commander, Colonel Barreiro, was taken prisoner. Among the men fighting for independence, Soublette also identifies an English company. [1, 2, 6]\n\nThe political settlement came four months later, far from the bridge. At Angostura on 17 December, Congress united Venezuela and New Granada under the name Republic of Colombia. Historians call it Gran Colombia. Venezuela and Ecuador adopted separate constitutions in 1830. On 17 November 1831 the central provinces passed their own law creating the state of New Granada. [3, 4, 5]",
    "src": [
     [
-     "Wikipedia, 19th century",
-     "https://en.wikipedia.org/wiki/19th_century"
+     "1 · V · Biblioteca Virtual Miguel de Cervantes · Fundación John Boulton — C. Soublette, Parte oficial de la batalla de Boyacá · Boletín del Estado Mayor General, n.º 4, Santafé, Imprenta del Estado, 1819, fol. 1r–1v. Ventaquemada, 8 agosto 1819.",
+     "https://www.cervantesvirtual.com/obra-visor/parte-oficial-de-la-batalla-de-boyaca-8-de-agosto-de-1819--0/html/ff62f858-82b1-11df-acc7-002185ce6064_2.html"
+    ],
+    [
+     "2 · S · Banco de la República, Colombia — ¿Qué sabemos del Puente de Boyacá? · Enciclopedia Banrepcultural, opening section and ¿Cuál fue el verdadero “Puente de la Batalla de Boyacá”?",
+     "https://enciclopedia.banrepcultural.org/index.php/%C2%BFQu%C3%A9_sabemos_del_Puente_de_Boyac%C3%A1%3F"
+    ],
+    [
+     "3 · V · Archivo del Libertador, Caracas · Biblioteca Virtual Miguel de Cervantes — Ley Fundamental de Colombia · Tomo 27, f. 1, estante C, cuerpo 1, tramo VI. Art. 1 and final dating clauses, edition pp. 372, 374–375.",
+     "https://www.cervantesvirtual.com/obra-visor/ley-fundamental-de-colombia-1819--0/html/ff6c28b0-82b1-11df-acc7-002185ce6064_2.html"
+    ],
+    [
+     "4 · S · Fundación Empresas Polar — Diccionario de Historia de Venezuela: Gran Colombia · Entry “Gran Colombia”, final paragraphs on the congresses of Valencia and Quito in September 1830.",
+     "https://bibliofep.fundacionempresaspolar.org/dhv/entradas/g/gran-colombia/"
+    ],
+    [
+     "5 · V · Departamento Administrativo de la Función Pública, Colombia — Ley fundamental de la Nueva Granada · 17 noviembre 1831, art. 1; dating clause, p. 2.",
+     "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=13693#page=1"
+    ],
+    [
+     "6 · S · GeoNames — Puente Boyacá, Colombia · Record 3671602, populated place, 5.45036 N, 73.43018 W; map marker rounded to 0.01°.",
+     "https://www.geonames.org/3671602/puente-boyaca.html"
     ]
    ],
    "vf": "S"
@@ -8594,7 +8614,7 @@
   },
   {
    "id": "indian-rebellion-1857",
-   "n": "The Indian Rebellion",
+   "n": "From Meerut to Delhi",
    "from": 1857,
    "to": 1857,
    "kind": "revolution",
@@ -8602,11 +8622,23 @@
     28.98,
     77.71
    ],
-   "t": "Sepoys rise at Meerut and Delhi in 1857; the Company's rule ends.",
+   "t": "On the morning of 11 May 1857, court clerks in Delhi urged Munshi Jeewan Lal to stay home. In his account, cavalry and infantry had arrived from Meerut and the streets were unsafe. The previous day, at the Meerut garrison, men of the East India Company’s Bengal Army had freed 85 cavalrymen jailed after refusing rifle cartridges. Sepoys, the Company’s Indian infantrymen, feared that the cartridges contained cow or pig fat, offensive to Hindus and Muslims respectively. [1, 2]\n\nIn Delhi the rebels rallied to the Mughal emperor Bahadur Shah. Beyond the garrison, the Company’s annexation of Awadh in 1856 and its tax demands had given rulers and villagers grievances of their own. Soldiers and civilians joined the uprisings across northern and central India for different reasons. [2]\n\nOn 2 August 1858 a British Act transferred government of the Company’s Indian territories to the Crown. Queen Victoria’s proclamation announcing the change to India’s rulers and people was issued at Allahabad on 1 November. [3, 4]",
    "src": [
     [
-     "Wikipedia, 19th century",
-     "https://en.wikipedia.org/wiki/19th_century"
+     "1 · V · Wellcome Collection — Munshi Jeewan Lál, in Two Native Narratives of the Mutiny in Delhi · Trans. C. T. Metcalfe. Westminster: A. Constable, 1898, pp. 75–76, morning of 11 May",
+     "https://wellcomecollection.org/works/ehga9u7r"
+    ],
+    [
+     "2 · S · National Army Museum, London — Why did the Indian Rebellion happen? · “Outbreak”, “Trouble spreads”, “Rulers join the rising”, “Religious and social revolt”, “Rebel divisions”",
+     "https://www.nam.ac.uk/explore/why-did-indian-mutiny-happen"
+    ],
+    [
+     "3 · V · UK Parliament / The National Archives — An Act for the better Government of India · 21 & 22 Vict. c. 106, 2 August 1858, §§ I–II, first two leaves",
+     "https://www.legislation.gov.uk/ukpga/Vict/21-22/106/pdfs/ukpga_18580106_en.pdf#page=1"
+    ],
+    [
+     "4 · V · Dr MCR Human Resource Development Institute, Government of Telangana — Proclamation of Her Majesty to the Princes, the Chiefs and the People of India · Telangana – Land & People (1724 to 1858 CE), vol. III, p. 200, Allahabad, 1 November 1858",
+     "https://mcrhrdi.gov.in/images/land/volume3.pdf#page=216"
     ]
    ],
    "vf": "S"
@@ -8679,14 +8711,34 @@
    "to": 1865,
    "kind": "war",
    "ll": [
-    39.81,
-    -77.23
+    32.75343,
+    -79.87521
    ],
-   "t": "The Union and the Confederacy fight from 1861 to 1865.",
+   "t": "On 12 April 1861 Confederate forces opened fire on Fort Sumter in Charleston Harbor. Months earlier, Mississippi’s secession convention had explained in print why it wanted to leave the Union. It linked the state’s wealth and trade to the labor of enslaved people and objected to limits on slavery’s expansion. The Texas convention explicitly defended racial inequality. These were public arguments by the men taking their states out of the Union. The federal government went to war to preserve it. [1, 2, 3]\n\nOn 1 January 1863 Abraham Lincoln declared enslaved people free in the states and parts of states he named as still in rebellion. Loyal slaveholding states and specific southern districts were outside the order. Federal advances helped make freedom enforceable. The Thirteenth Amendment, ratified on 6 December 1865, prohibited slavery throughout the United States, retaining an exception for punishment after conviction of a crime. [4, 5]\n\nIn Manchester, England, the U.S. consul described a different route for war news. In September 1864 he reported that American soldiers’ letters passed from hand to hand among cotton-mill workers. [6]",
    "src": [
     [
-     "Wikipedia, 19th century",
-     "https://en.wikipedia.org/wiki/19th_century"
+     "1 · V · Mississippi Department of Archives and History — An Address Setting Forth the Declaration of the Immediate Causes … · Jackson, Mississippian Book and Job Printing Office, 1861, PDF pp. 3–4.",
+     "https://da.mdah.ms.gov/series-files/books/pdf/11094-book.pdf#page=3"
+    ],
+    [
+     "2 · V · Texas State Library and Archives Commission — A Declaration of the Causes Which Impel the State of Texas to Secede from the Federal Union · 2 February 1861; section on the governments of the states and the Confederacy.",
+     "https://www.tsl.texas.gov/ref/abouttx/secession/2feb1861.html"
+    ],
+    [
+     "3 · S · National Park Service — Fort Sumter · Civil War Sites Advisory Commission database, monument 440066: significance, location, Lat/Long.",
+     "https://www.nps.gov/civilwar/search-monuments-detail.htm?monumentNumber=440066"
+    ],
+    [
+     "4 · V · U.S. National Archives — Emancipation Proclamation · 1 January 1863, Presidential Proclamation 95, General Records of the United States Government, RG 11. Images and transcript.",
+     "https://www.archives.gov/milestone-documents/emancipation-proclamation"
+    ],
+    [
+     "5 · V · U.S. National Archives — 13th Amendment to the U.S. Constitution: Abolition of Slavery · Enrolled joint resolution, 31 January 1865, RG 11, §1. Ratification, 6 December 1865.",
+     "https://www.archives.gov/milestone-documents/13th-amendment"
+    ],
+    [
+     "6 · V · Library of Congress — Henry W. Lord to William H. Seward · Abraham Lincoln Papers, Series 1, mal.3637200, Manchester, 16 September 1864, transcript p. 1.",
+     "https://tile.loc.gov/storage-services/service/mss/mal/363/3637200/3637200.pdf#page=1"
     ]
    ],
    "vf": "S"
