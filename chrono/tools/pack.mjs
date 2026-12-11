@@ -4,7 +4,9 @@
      ../docs/chrono/index.html      the website's page; the relief is read from ../img/relief/ (already in docs/)
      dist-artifact/index.html       the preview artifact's page (content only: the artifact adds its own document shell);
      dist-artifact/tex/…            the relief files it is published with
-   and copies the licences of what is built into the page to licenses/ (the page itself carries the library's notice, as its
+   The field lessons, already self-contained, ship at field/index.html beside both pages. This also leaves their URL
+   identical in the dev server, Vite's dist, the site and the portable folder.
+   The script copies the licences of what is built into the page to licenses/ (the page itself carries the library's notice, as its
    licence asks). Run by `npm run pack`. */
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -49,6 +51,12 @@ const out = join(root, 'dist-artifact');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'tex', 'hd'), { recursive: true });
 mkdirSync(join(out, 'tex', 'field'), { recursive: true });
+for (const destination of [join(root, '..', 'docs', 'chrono'), out]) {
+  mkdirSync(join(destination, 'field'), { recursive: true });
+  for (const name of ['index.html', 'locations.geojson']) {
+    copyFileSync(join(dist, 'field', name), join(destination, 'field', name));
+  }
+}
 writeFileSync(join(out, 'index.html'), `<title>${title}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n${notices}\n<style>${style}</style>\n${body('tex/', 'audio/')}\n`);
 /* the close tiles of the relief the cartridges' cameras ever look at (22.5° tiles, as globe/earth.ts cuts the theatre) */
 const eras = join(root, 'src', 'data', 'eras');
