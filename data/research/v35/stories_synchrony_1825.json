@@ -1,0 +1,149 @@
+{
+  "asof": "2026-12-11",
+  "sourceRecords": [
+    {
+      "id": "altoperu-acta-text",
+      "sourceType": "archival_doc",
+      "host": "museum",
+      "authorOrInstitution": "Casa de la Libertad",
+      "title": "Acta de Independencia de las Provincias del Alto Perú",
+      "url": "https://casadelalibertad.org.bo/wp-content/uploads/2017/08/ACTA-DE-LA-INDEPENDENCIA.pdf#page=2"
+    },
+    {
+      "id": "altoperu-inventory",
+      "sourceType": "museum_catalog",
+      "host": "state_archive",
+      "authorOrInstitution": "Casa de la Libertad / Archivo y Biblioteca Nacionales de Bolivia",
+      "title": "Colección Particular: Acta de Independencia",
+      "url": "https://archivo-abnb.org.bo/downloads/40-21.pdf#page=15"
+    },
+    {
+      "id": "diponegoro-estate",
+      "sourceType": "museum_catalog",
+      "host": "official_site",
+      "authorOrInstitution": "Dinas Kebudayaan Daerah Istimewa Yogyakarta",
+      "title": "Jejak Pangeran Diponegoro: SELAWESI (Selarong hingga Sulawesi)",
+      "url": "https://budaya.jogjaprov.go.id/attachment/view?filename=katalog+print+.pdf&id=4204#page=22"
+    },
+    {
+      "id": "babad-diponegoro",
+      "sourceType": "museum_catalog",
+      "host": "official_site",
+      "authorOrInstitution": "Indonesia and the Netherlands / UNESCO Memory of the World",
+      "title": "Babad Diponegoro or Autobiographical Chronicle of Prince Diponegoro. Nomination 2012-49",
+      "url": "https://media.unesco.org/sites/default/files/webform/mow001/indonesia_netherlands_babad_diponegoro.pdf#page=6"
+    }
+  ],
+  "stories": [
+    {
+      "id": "two-hemispheres-1825",
+      "n": {
+        "en": "1825: two sides of the planet",
+        "ru": "1825 год: две стороны планеты"
+      },
+      "years": [
+        1825
+      ],
+      "lede": {
+        "en": "Seventeen days separate the attempt to arrest a prince in Java and an assembly’s decision in Upper Peru. One document came from the assembly chamber, the other from exile years later.",
+        "ru": "Между попыткой арестовать принца на Яве и решением собрания в Верхнем Перу прошло семнадцать дней. Один документ появился в зале заседаний, другой — годы спустя в ссылке."
+      },
+      "compareSteps": true,
+      "steps": [
+        {
+          "id": "chuquisaca-act-1825",
+          "y": 1825,
+          "date": "1825-08-06",
+          "region": "americas",
+          "place": {
+            "en": "Chuquisaca (now Sucre), Bolivia",
+            "ru": "Чукисака (ныне Сукре), Боливия"
+          },
+          "ll": [
+            -19.0478,
+            -65.2596
+          ],
+          "z": 5,
+          "h": {
+            "en": "Chuquisaca: the deputies choose a state of their own",
+            "ru": "Чукисака: депутаты выбирают собственное государство"
+          },
+          "t": {
+            "en": "At the end of the act, each deputy’s name stands beside the province he represents. Meeting in Chuquisaca on 6 August, the deputies of Upper Peru declared independence from the Spanish Crown. They also declined to join a neighbouring republic. Their assembly claimed the right to choose its own constitution, laws and authorities. The president signed as José Mariano Serrano, deputy for Charcas.",
+            "ru": "В конце акта рядом с именем каждого депутата стоит название его провинции. 6 августа в Чукисаке представители Верхнего Перу провозгласили независимость от испанской короны. Они отказались и от присоединения к соседним республикам. Собрание закрепило за страной право самой выбирать конституцию, законы и власти. Председатель Хосе Мариано Серрано подписал акт как депутат от Чаркаса."
+          },
+          "note": {
+            "en": "Casa de la Libertad publishes the text. Its inventory describes eight paper leaves under 40-21.22 and identifies the item in the Independence Hall as an exhibition copy. The map marks Chuquisaca at city scale.",
+            "ru": "Текст публикует музей Casa de la Libertad. В его описи под шифром 40-21.22 значатся восемь бумажных листов. В зале Независимости выставлена копия. На карте отмечен город Чукисака."
+          },
+          "vf": "S",
+          "evidence": "documented",
+          "documentDate": {
+            "start": "1825-08-06",
+            "precision": "day"
+          },
+          "later": false,
+          "provenance": [
+            {
+              "sourceId": "altoperu-acta-text",
+              "citationDetail": "Casa de la Libertad · Acta de Independencia · PDF 2–3",
+              "certainty": "S"
+            },
+            {
+              "sourceId": "altoperu-inventory",
+              "citationDetail": "Colección Particular · 40-21.22 · p. 15",
+              "certainty": "S"
+            }
+          ]
+        },
+        {
+          "id": "tegalrejo-java-war-1825",
+          "y": 1825,
+          "date": "1825-07-20",
+          "region": "asia",
+          "place": {
+            "en": "Tegalrejo near Yogyakarta, Java",
+            "ru": "Тегалреджо под Джокьякартой, Ява"
+          },
+          "ll": [
+            -7.7833,
+            110.35
+          ],
+          "z": 5,
+          "h": {
+            "en": "Tegalrejo: a road across the prince’s estate",
+            "ru": "Тегалреджо: дорога через владения принца"
+          },
+          "t": {
+            "en": "In mid-July, officials appointed by the Dutch marked out a road across Prince Diponegoro’s estate near Yogyakarta. On 20 July Dutch forces surrounded his residence at Tegalrejo. The confrontation opened a five-year war in which Javanese people fought on both sides. Years later, in exile in Manado on the island of Sulawesi, Diponegoro set down his account in Javanese verse.",
+            "ru": "В середине июля назначенные голландцами чиновники разметили дорогу через земли принца Дипонегоро под Джокьякартой. 20 июля голландские силы окружили его резиденцию в Тегалреджо. Началась пятилетняя война, в которой яванцы сражались по обе стороны. Спустя годы, в ссылке в Манадо на острове Сулавеси, принц изложил свою историю в стихах на яванском языке."
+          },
+          "note": {
+            "en": "The Yogyakarta exhibition dates the attempt to arrest Diponegoro to 20 July and the outbreak of war to 21 July (pp. 7–9). The UNESCO dossier dates the outbreak to 20 July 1825 (p. 6). It dates the composition of the chronicle in Manado to 20 May 1831 – 5 February 1832 (p. 10). The map marks the Tegalrejo area.",
+            "ru": "Выставочный каталог Джокьякарты датирует попытку ареста Дипонегоро 20 июля, а начало войны — 21 июля (с. 7–9). Досье ЮНЕСКО относит начало войны к 20 июля 1825 года (с. 6), а создание хроники в Манадо — к периоду с 20 мая 1831 по 5 февраля 1832 года (с. 10). На карте отмечен район Тегалреджо."
+          },
+          "vf": "S",
+          "evidence": "mentioned",
+          "documentDate": {
+            "start": "1831-05-20",
+            "end": "1832-02-05",
+            "precision": "day"
+          },
+          "later": true,
+          "provenance": [
+            {
+              "sourceId": "babad-diponegoro",
+              "citationDetail": "UNESCO · Babad Diponegoro · pp. 6–7, 10",
+              "certainty": "S"
+            },
+            {
+              "sourceId": "diponegoro-estate",
+              "citationDetail": "Dinas Kebudayaan DIY · Tegalrejo · pp. 7–9 (PDF 21–23)",
+              "certainty": "S"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
