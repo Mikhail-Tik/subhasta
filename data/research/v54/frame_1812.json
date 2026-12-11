@@ -257,6 +257,23 @@
    "url": "https://www.loc.gov/pictures/item/2003665068/",
    "host": "museum",
    "note": "Запись Библиотеки Конгресса (заглавие — по листу; «Galeries historiques de Versailles», Paris: Ch. Gavard, 1838–1841). Изображение (LC-DIG-pga-08760) не открыто: подпись листа — по записи. «No known restrictions on publication»."
+  },
+  "us-statutes-2-755": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Конгресс США",
+   "title": "The Public Statutes at Large of the United States of America. Vol. II. 12th Congress, Session I, ch. CII",
+   "url": "https://tile.loc.gov/storage-services/service/ll/llsl/llsl-c12/llsl-c12.pdf#page=89",
+   "host": "facsimile",
+   "note": "На печатной с. 755 тома II отдельный заголовок главы CII и строка утверждения под её текстом. Постраничный скан того же закона на GovInfo: https://www.govinfo.gov/content/pkg/STATUTE-2/pdf/STATUTE-2-Pg755.pdf"
+  },
+  "madison-broadside-1812": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Джеймс Мэдисон. Библиотека Конгресса США",
+   "title": "By the President of the United States of America, a Proclamation. Washington, 1812",
+   "year": 1812,
+   "url": "https://www.loc.gov/item/rbpe.22800800/",
+   "host": "facsimile",
+   "note": "Печатный лист, 1 с. Printed Ephemera Collection, Portfolio 228, Folder 8 (imprint 2). На лицевой стороне под текстом стоят дата и имена президента и государственного секретаря. LCCN 2020768103."
   }
  },
  "chapters": [
@@ -2265,25 +2282,25 @@
    }
   },
   {
-   "id": "madison-proclamation-war-1812",
+   "id": "us-congress-war-act-1812",
    "chapter": "neman",
    "region": "washington",
    "lens": "geopolitics",
    "kind": "official",
-   "form": "manifesto",
-   "date_ns": "1812-06-15",
-   "date_precision": "month",
+   "form": "record",
+   "date_ns": "1812-06-18",
+   "date_precision": "day",
    "evidence": "documented",
-   "headline": "Вашингтон: Соединённые Штаты объявляют войну Британии",
-   "context": "Через шесть дней после перехода Наполеона через Неман за океаном начинается другая война. Прокламация президента Мэдисона по акту Конгресса от 18 июня 1812 года.",
+   "headline": "Утверждён закон Конгресса США о войне с Великобританией",
+   "context": "На странице 755 открывается глава CII. Конгресс объявляет о состоянии войны с Великобританией и разрешает президенту использовать сухопутные и морские силы США. Мэдисон подписал закон 18 июня, за шесть дней до переправы Наполеона через Неман 24 июня.",
    "excerpt": {
-    "text": "Whereas the Congress of the United States, by virtue of the constituted authority vested in them, have declared by their act bearing date the 18th day of the present month that war exists between the United Kingdom of Great Britain and Ireland and the dependencies thereof and the United States of America and their Territories",
+    "text": "the whole land and naval force of the United States",
     "lang": "en",
-    "translation": "Поскольку Конгресс Соединённых Штатов властью, данной ему конституцией, объявил своим актом от 18-го числа сего месяца, что между Соединённым Королевством Великобритании и Ирландии с его владениями и Соединёнными Штатами Америки с их территориями существует война",
+    "translation": "все сухопутные и морские силы Соединённых Штатов",
     "translator": "перевод редакции"
    },
-   "source": "richardson-messages-v2",
-   "citation_detail": "т. 2, с. 497",
+   "source": "us-statutes-2-755",
+   "citation_detail": "The Public Statutes at Large, т. II, с. 755, 12-й Конгресс, 1-я сессия, гл. CII, строка утверждения.",
    "place": {
     "name": "Вашингтон",
     "lat": 38.8899,
@@ -2295,8 +2312,48 @@
    "flag": "V",
    "check": {
     "status": "confirmed",
-    "by": "second reading",
-    "note": "Распознанный текст и изображение страницы (лист 79, колонтитул «497»): слова совпали. День самой прокламации стоит на следующей странице и не прочитан: дата узла — июнь 1812 г."
+    "by": "сверка страницы закона в GovInfo и Библиотеке Конгресса",
+    "note": "Глава CII (102), утверждена 18 июня 1812 г. Дата 17 июня вверху страницы завершает предыдущий акт. Прокламация следующего дня также прямо называет 18-е числом акта.",
+    "scan": "https://www.govinfo.gov/content/pkg/STATUTE-2/pdf/STATUTE-2-Pg755.pdf",
+    "related_proclamation": "madison-proclamation-war-1812"
+   }
+  },
+  {
+   "id": "madison-proclamation-war-1812",
+   "chapter": "neman",
+   "region": "washington",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "manifesto",
+   "date_ns": "1812-06-19",
+   "date_precision": "day",
+   "evidence": "documented",
+   "headline": "Мэдисон обнародует прокламацию о войне с Великобританией",
+   "context": "На листе, напечатанном в Вашингтоне, стоят имена Мэдисона и госсекретаря Джеймса Монро. Президент ссылается на закон Конгресса от 18 июня. Закон утверждён за шесть дней, а прокламация датирована за пять дней до переправы Наполеона через Неман 24 июня.",
+   "excerpt": {
+    "text": "the nineteenth day of June, one thousand eight hundred and twelve",
+    "lang": "en",
+    "translation": "девятнадцатого дня июня тысяча восемьсот двенадцатого года",
+    "translator": "перевод редакции"
+   },
+   "source": "madison-broadside-1812",
+   "citation_detail": "Washington, 1812, 1 ненумерованный лист, лицевая сторона, строка DONE. Printed Ephemera Collection, Portfolio 228, Folder 8.",
+   "place": {
+    "name": "Вашингтон",
+    "lat": 38.8899,
+    "lng": -77.009
+   },
+   "people": [
+    "madison"
+   ],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "сверка издания и транскрипции Библиотеки Конгресса",
+    "note": "Прокламация называет 18-е числом акта; её собственная заключительная строка даёт 19 июня 1812 г. Дата относится к изданию прокламации президентом. День появления экземпляров в разных городах по ней не устанавливается. Прежняя ссылка на Richardson, т. II, с. 497, указывала лишь начало документа.",
+    "scan": "https://tile.loc.gov/storage-services/service/rbc/rbpe/rbpe22/rbpe228/22800800/001dr.jpg",
+    "transcription": "https://tile.loc.gov/storage-services/service/rbc/rbpe/rbpe22/rbpe228/22800800/22800800.pdf",
+    "related_act": "us-congress-war-act-1812"
    }
   },
   {
