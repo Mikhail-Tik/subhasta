@@ -336,29 +336,66 @@
   }
  },
  {
+  "id": "us-congress-war-act-1812",
+  "chapterId": "neman",
+  "date": {
+   "start": "1812-06-18",
+   "precision": "day"
+  },
+  "regionId": "washington",
+  "lens": "geopolitics",
+  "kind": "official",
+  "form": "record",
+  "headline": "Утверждён закон Конгресса США о войне с Великобританией",
+  "context": "На странице 755 открывается глава CII. Конгресс объявляет о состоянии войны с Великобританией и разрешает президенту использовать сухопутные и морские силы США. Мэдисон подписал закон 18 июня, за шесть дней до переправы Наполеона через Неман 24 июня.",
+  "excerpt": {
+   "text": "the whole land and naval force of the United States",
+   "lang": "en",
+   "translation": {
+    "text": "все сухопутные и морские силы Соединённых Штатов",
+    "translator": "перевод редакции"
+   }
+  },
+  "provenance": {
+   "sourceId": "us-statutes-2-755",
+   "citationDetail": "The Public Statutes at Large, т. II, с. 755, 12-й Конгресс, 1-я сессия, гл. CII, строка утверждения.",
+   "certainty": "V"
+  },
+  "place": {
+   "name": "Вашингтон",
+   "coord": {
+    "lat": 38.8899,
+    "lng": -77.009
+   }
+  },
+  "people": [
+   "madison"
+  ]
+ },
+ {
   "id": "madison-proclamation-war-1812",
   "chapterId": "neman",
   "date": {
-   "start": "1812-06-15",
-   "precision": "month"
+   "start": "1812-06-19",
+   "precision": "day"
   },
   "regionId": "washington",
   "lens": "geopolitics",
   "kind": "official",
   "form": "manifesto",
-  "headline": "Вашингтон: Соединённые Штаты объявляют войну Британии",
-  "context": "Через шесть дней после перехода Наполеона через Неман за океаном начинается другая война. Прокламация президента Мэдисона по акту Конгресса от 18 июня 1812 года.",
+  "headline": "Мэдисон обнародует прокламацию о войне с Великобританией",
+  "context": "На листе, напечатанном в Вашингтоне, стоят имена Мэдисона и госсекретаря Джеймса Монро. Президент ссылается на закон Конгресса от 18 июня. Закон утверждён за шесть дней, а прокламация датирована за пять дней до переправы Наполеона через Неман 24 июня.",
   "excerpt": {
-   "text": "Whereas the Congress of the United States, by virtue of the constituted authority vested in them, have declared by their act bearing date the 18th day of the present month that war exists between the United Kingdom of Great Britain and Ireland and the dependencies thereof and the United States of America and their Territories",
+   "text": "the nineteenth day of June, one thousand eight hundred and twelve",
    "lang": "en",
    "translation": {
-    "text": "Поскольку Конгресс Соединённых Штатов властью, данной ему конституцией, объявил своим актом от 18-го числа сего месяца, что между Соединённым Королевством Великобритании и Ирландии с его владениями и Соединёнными Штатами Америки с их территориями существует война",
+    "text": "девятнадцатого дня июня тысяча восемьсот двенадцатого года",
     "translator": "перевод редакции"
    }
   },
   "provenance": {
-   "sourceId": "richardson-messages-v2",
-   "citationDetail": "т. 2, с. 497",
+   "sourceId": "madison-broadside-1812",
+   "citationDetail": "Washington, 1812, 1 ненумерованный лист, лицевая сторона, строка DONE. Printed Ephemera Collection, Portfolio 228, Folder 8.",
    "certainty": "V"
   },
   "place": {

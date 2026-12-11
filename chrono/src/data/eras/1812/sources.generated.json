@@ -208,6 +208,16 @@
   "note": "Запись Библиотеки Конгресса; описание — по каталогу М. Д. Джордж (v. 9, no. 12228), помеченное библиотекой как непроверенное. Лист не оцифрован: изображения нет. «No known restrictions on publication»."
  },
  {
+  "id": "madison-broadside-1812",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Джеймс Мэдисон. Библиотека Конгресса США",
+  "title": "By the President of the United States of America, a Proclamation. Washington, 1812",
+  "year": 1812,
+  "url": "https://www.loc.gov/item/rbpe.22800800/",
+  "host": "facsimile",
+  "note": "Печатный лист, 1 с. Printed Ephemera Collection, Portfolio 228, Folder 8 (imprint 2). На лицевой стороне под текстом стоят дата и имена президента и государственного секретаря. LCCN 2020768103."
+ },
+ {
   "id": "manifest-1812-07-06-neb",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Александр I (текст А. С. Шишкова)",
@@ -315,16 +325,6 @@
   "note": "Сверено по электронному изданию Русской виртуальной библиотеки (rvb.ru), которое воспроизводит печатное с его страницами."
  },
  {
-  "id": "richardson-messages-v2",
-  "sourceType": "archival_doc",
-  "authorOrInstitution": "Президент Соединённых Штатов; сост. Дж. Д. Ричардсон",
-  "title": "A Compilation of the Messages and Papers of the Presidents. Vol. 2. New York: Bureau of National Literature, [1897]",
-  "year": 1897,
-  "url": "https://archive.org/details/messagespaperspr02unitiala",
-  "host": "facsimile",
-  "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Сквозная пагинация томов; текст прокламации — по Annals of Congress, как указано в издании."
- },
- {
   "id": "rostopchin-afishi-1889",
   "sourceType": "archival_doc",
   "authorOrInstitution": "Ф. В. Ростопчин; ред. В. И. Саитов",
@@ -401,6 +401,15 @@
   "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand2",
   "host": "facsimile",
   "note": "Текст статьи приведён так, как его даёт Богданович; орфография осовременена."
+ },
+ {
+  "id": "us-statutes-2-755",
+  "sourceType": "archival_doc",
+  "authorOrInstitution": "Конгресс США",
+  "title": "The Public Statutes at Large of the United States of America. Vol. II. 12th Congress, Session I, ch. CII",
+  "url": "https://tile.loc.gov/storage-services/service/ll/llsl/llsl-c12/llsl-c12.pdf#page=89",
+  "host": "facsimile",
+  "note": "На печатной с. 755 тома II отдельный заголовок главы CII и строка утверждения под её текстом. Постраничный скан того же закона на GovInfo: https://www.govinfo.gov/content/pkg/STATUTE-2/pdf/STATUTE-2-Pg755.pdf"
  },
  {
   "id": "wellington-dispatches-v9",
