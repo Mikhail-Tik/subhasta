@@ -1,0 +1,655 @@
+{
+  "checked": "2026-12-11",
+  "baselines": {
+    "2.2": "main@5a69cfdc3735917ce3bd4708c705e1c785714f8d",
+    "2.4": "chrono/assemble-v54@655375508744f993bf16671459af0f60f857875b"
+  },
+  "scopeNote": {
+    "ru": "Сравнение фактического judgeHost для каждого URL. Предлагаемый институциональный домен покрывает свои поддомены. Для смешанных порталов нужен отдельный контроль пути или точного URL. Предложения не меняют правила движка.",
+    "en": "Each URL was checked with the baseline judgeHost function. An institutional domain includes its subdomains. Mixed-use hosts require path or exact-record review. The proposals leave the running policy unchanged."
+  },
+  "domains": [
+    {
+      "scope": "acervo.museudalinguaportuguesa.org.br",
+      "observedHosts": [
+        "acervo.museudalinguaportuguesa.org.br"
+      ],
+      "authority": "Museu da Língua Portuguesa · справочник учреждений, адрес дворца",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "br-rio-paco-coordinates"
+      ]
+    },
+    {
+      "scope": "anthony.sogang.ac.kr",
+      "observedHosts": [
+        "anthony.sogang.ac.kr"
+      ],
+      "authority": "Sogang University · электронная редакция The Korean Repository на авторской странице",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "review-url-only",
+      "sourceIds": [
+        "ko-repository-trial-1899"
+      ]
+    },
+    {
+      "scope": "archives.go.jp",
+      "observedHosts": [
+        "www.archives.go.jp"
+      ],
+      "authority": "National Archives of Japan · документы и выставочные каталоги",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "jp1889-rescript",
+        "kanagawa-kawaji-record",
+        "kanagawa-venue"
+      ]
+    },
+    {
+      "scope": "archives.gov",
+      "observedHosts": [
+        "www.archives.gov"
+      ],
+      "authority": "U.S. National Archives and Records Administration · цифровые архивные документы",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "kanagawa-signed-leaf",
+        "kanagawa-nara-map"
+      ]
+    },
+    {
+      "scope": "bcrp.gob.pe",
+      "observedHosts": [
+        "www.bcrp.gob.pe"
+      ],
+      "authority": "Banco Central de Reserva del Perú и Instituto de Estudios Peruanos · академическая экономическая история",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "pe-silver-deustua"
+      ]
+    },
+    {
+      "scope": "bibliotekanauki.pl",
+      "observedHosts": [
+        "bibliotekanauki.pl"
+      ],
+      "authority": "Biblioteka Nauki · научная библиотека ICM Варшавского университета, издание Польской академии наук",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "pe-orlowski-1992"
+      ]
+    },
+    {
+      "scope": "cdn.fflch.usp.br",
+      "observedHosts": [
+        "cdn.fflch.usp.br"
+      ],
+      "authority": "Faculdade de Filosofia, Letras e Ciências Humanas, Universidade de São Paulo · издание исторического документа",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "br-paty-freedpeople"
+      ]
+    },
+    {
+      "scope": "city.yokohama.lg.jp",
+      "observedHosts": [
+        "www.city.yokohama.lg.jp"
+      ],
+      "authority": "Yokohama City Central Library · оцифрованное издание рисунков Хибаты",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "review-path-only",
+      "urlPrefixes": [
+        "https://www.city.yokohama.lg.jp/kurashi/kyodo-manabi/library/shiru/sakoku/kaei/yokohamabook/honperry.files/"
+      ],
+      "sourceIds": [
+        "kanagawa-hibata-plates"
+      ]
+    },
+    {
+      "scope": "contents.history.go.kr",
+      "observedHosts": [
+        "contents.history.go.kr"
+      ],
+      "authority": "National Institute of Korean History · исторические публикации",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "korean-history-wire",
+        "ko-ceremony-history"
+      ]
+    },
+    {
+      "scope": "geonames.org",
+      "observedHosts": [
+        "www.geonames.org"
+      ],
+      "authority": "GeoNames · совместно редактируемый географический справочник, только ориентир реконструкции",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "review-url-only",
+      "sourceIds": [
+        "pe-carrion-geonames"
+      ]
+    },
+    {
+      "scope": "getty.edu",
+      "observedHosts": [
+        "www.getty.edu"
+      ],
+      "authority": "Getty Research Institute · Thesaurus of Geographic Names",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "getty-sovetskaya-gavan"
+      ]
+    },
+    {
+      "scope": "gov.br",
+      "observedHosts": [
+        "www.gov.br"
+      ],
+      "authority": "Федеральный портал Бразилии · Arquivo Nacional, IPHAN и Fundação Biblioteca Nacional имеют самостоятельные разделы",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "review-path-only",
+      "urlPrefixes": [
+        "https://www.gov.br/arquivonacional/",
+        "https://www.gov.br/iphan/",
+        "https://www.gov.br/bn/"
+      ],
+      "sourceIds": [
+        "br-lei-aurea-sheet",
+        "br-lei-aurea-inventory",
+        "br-lei-aurea-context",
+        "br-rio-paco-history",
+        "br-rio-chamber-site"
+      ]
+    },
+    {
+      "scope": "govinfo.gov",
+      "observedHosts": [
+        "www.govinfo.gov"
+      ],
+      "authority": "U.S. Government Publishing Office · United States Statutes at Large",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "kanagawa-treaty-text"
+      ]
+    },
+    {
+      "scope": "history.state.gov",
+      "observedHosts": [
+        "history.state.gov"
+      ],
+      "authority": "Office of the Historian, U.S. Department of State · официальная серия Foreign Relations of the United States",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "pe-cuadra-fraser-1888"
+      ]
+    },
+    {
+      "scope": "imwerden.de",
+      "observedHosts": [
+        "imwerden.de"
+      ],
+      "authority": "ImWerden · скан академического издания ИРЛИ РАН, а не фондодержатель письма",
+      "verdict": {
+        "2.2": "trusted",
+        "2.4": "trusted"
+      },
+      "proposal": "already-trusted",
+      "sourceIds": [
+        "kanagawa-putiatin-record",
+        "putyatin-letter-seniavin"
+      ]
+    },
+    {
+      "scope": "islamicarchitecturalheritage.com",
+      "observedHosts": [
+        "www.islamicarchitecturalheritage.com"
+      ],
+      "authority": "IRCICA · инвентарь архитектурного наследия, координаты памятника",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "uz-tilla-location"
+      ]
+    },
+    {
+      "scope": "kunishitei.bunka.go.jp",
+      "observedHosts": [
+        "kunishitei.bunka.go.jp"
+      ],
+      "authority": "Agency for Cultural Affairs, Japan · государственный реестр культурных ценностей",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "jp-bunka-00087-morse"
+      ]
+    },
+    {
+      "scope": "library.brown.edu",
+      "observedHosts": [
+        "library.brown.edu"
+      ],
+      "authority": "Brown University Library · научная публикация журнала Перри",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "kanagawa-gifts-perry"
+      ]
+    },
+    {
+      "scope": "library.korea.ac.kr",
+      "observedHosts": [
+        "library.korea.ac.kr"
+      ],
+      "authority": "Korea University Library · факсимиле старых газет",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "ko-hwang-tram-page-scan"
+      ]
+    },
+    {
+      "scope": "loc.gov",
+      "observedHosts": [
+        "cdn.loc.gov",
+        "guides.loc.gov",
+        "www.loc.gov"
+      ],
+      "authority": "Library of Congress · каталог, кураторский путеводитель и сканы Prints and Photographs Division",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "trusted"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "uz-portal-sheet",
+        "uz-portal-record",
+        "uz-market-sheet",
+        "uz-market-record",
+        "uz-album-foreword",
+        "uz-album-volume",
+        "ko-loc-independent"
+      ]
+    },
+    {
+      "scope": "maps.gsi.go.jp",
+      "observedHosts": [
+        "maps.gsi.go.jp"
+      ],
+      "authority": "Geospatial Information Authority of Japan · карта современной городской привязки",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "jp1889-palace-map"
+      ]
+    },
+    {
+      "scope": "metmuseum.org",
+      "observedHosts": [
+        "www.metmuseum.org"
+      ],
+      "authority": "The Metropolitan Museum of Art · инвентарная карточка оттиска и дата выпуска",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "trusted"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "jp1889-ginko"
+      ]
+    },
+    {
+      "scope": "mofa.go.jp",
+      "observedHosts": [
+        "www.mofa.go.jp"
+      ],
+      "authority": "Ministry of Foreign Affairs of Japan · дипломатический архив, описание копии договора",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "kanagawa-mofa-replica"
+      ]
+    },
+    {
+      "scope": "museum.seoul.go.kr",
+      "observedHosts": [
+        "museum.seoul.go.kr"
+      ],
+      "authority": "Seoul Museum of History · история электрического трамвая",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "ko-museum-tram"
+      ]
+    },
+    {
+      "scope": "ndl.go.jp",
+      "observedHosts": [
+        "ndlsearch.ndl.go.jp",
+        "www.ndl.go.jp"
+      ],
+      "authority": "National Diet Library, Japan · японский текст конституции, перевод, хронология и библиография",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "jp1889-text-ja",
+        "jp1889-text-en",
+        "jp1889-kanpo",
+        "jp1889-chronology"
+      ]
+    },
+    {
+      "scope": "nl.go.kr",
+      "observedHosts": [
+        "nl.go.kr",
+        "www.nl.go.kr"
+      ],
+      "authority": "National Library of Korea · газетная транскрипция и каталог",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "ko-hwang-tram-1899",
+        "ko-tongnip-rail-1899",
+        "ko-library-rail-chronology"
+      ]
+    },
+    {
+      "scope": "objdigital.bn.br",
+      "observedHosts": [
+        "objdigital.bn.br"
+      ],
+      "authority": "Fundação Biblioteca Nacional, Brasil · цифровые экземпляры печатных источников",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "br-rio-oath-edition"
+      ]
+    },
+    {
+      "scope": "postalmuseum.jp",
+      "observedHosts": [
+        "www.postalmuseum.jp"
+      ],
+      "authority": "Postal Museum Japan · телеграфные аппараты Перри",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "jp-postal-perry-morse"
+      ]
+    },
+    {
+      "scope": "presidency.ucsb.edu",
+      "observedHosts": [
+        "www.presidency.ucsb.edu"
+      ],
+      "authority": "American Presidency Project, University of California, Santa Barbara · президентские документы",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "kanagawa-pierce-message"
+      ]
+    },
+    {
+      "scope": "printing-museum.org",
+      "observedHosts": [
+        "www.printing-museum.org"
+      ],
+      "authority": "Printing Museum, Tokyo · предметный каталог печати",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "kanagawa-train-print"
+      ]
+    },
+    {
+      "scope": "publishing.cdlib.org",
+      "observedHosts": [
+        "publishing.cdlib.org"
+      ],
+      "authority": "California Digital Library · научная монография University of California Press",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "uz-khalid-networks"
+      ]
+    },
+    {
+      "scope": "rio.rj.gov.br",
+      "observedHosts": [
+        "www.rio.rj.gov.br"
+      ],
+      "authority": "Arquivo Geral da Cidade do Rio de Janeiro · оцифрованное архивное издание на городском портале",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "review-path-only",
+      "urlPrefixes": [
+        "https://www.rio.rj.gov.br/dlstatic/10112/4204430/4101437/"
+      ],
+      "sourceIds": [
+        "br-rio-chamber-archive"
+      ]
+    },
+    {
+      "scope": "sirbec.servizirl.it",
+      "observedHosts": [
+        "www.sirbec.servizirl.it"
+      ],
+      "authority": "Regione Lombardia, SIRBeC · запись и скан Civico Archivio Fotografico, Milano",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "pe-verrugas-print",
+        "pe-verrugas-catalog"
+      ]
+    },
+    {
+      "scope": "viconsaga.com.br",
+      "observedHosts": [
+        "www.viconsaga.com.br"
+      ],
+      "authority": "Vicon SAGA · доступная участникам картографическая платформа, запись исторического центра",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "review-url-only",
+      "sourceIds": [
+        "br-rio-campo-pin"
+      ]
+    },
+    {
+      "scope": "whc.unesco.org",
+      "observedHosts": [
+        "whc.unesco.org"
+      ],
+      "authority": "UNESCO World Heritage Centre · номинация Перу в предварительном списке",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "pe-rail-tentative-list"
+      ]
+    },
+    {
+      "scope": "www2.camara.leg.br",
+      "observedHosts": [
+        "www2.camara.leg.br"
+      ],
+      "authority": "Câmara dos Deputados · историческое собрание законодательных актов Бразилии",
+      "verdict": {
+        "2.2": "unknown",
+        "2.4": "unknown"
+      },
+      "proposal": "propose-institutional-domain",
+      "sourceIds": [
+        "br-lei-aurea-publication",
+        "br-republic-decree"
+      ]
+    }
+  ],
+  "excerptLanguages": [
+    {
+      "code": "pt",
+      "name": "Português",
+      "russianName": "португальский",
+      "field": "Excerpt.lang",
+      "supported": {
+        "2.2": false,
+        "2.4": false
+      },
+      "proposal": "add-on-integration",
+      "examples": [
+        "br-lei-aurea-sheet",
+        "br-republic-decree"
+      ]
+    },
+    {
+      "code": "ja",
+      "name": "日本語",
+      "russianName": "японский",
+      "field": "Excerpt.lang",
+      "supported": {
+        "2.2": false,
+        "2.4": false
+      },
+      "proposal": "add-on-integration",
+      "examples": [
+        "jp1889-text-ja",
+        "kanagawa-train-print"
+      ]
+    },
+    {
+      "code": "ko",
+      "name": "한국어",
+      "russianName": "корейский",
+      "field": "Excerpt.lang",
+      "supported": {
+        "2.2": false,
+        "2.4": false
+      },
+      "proposal": "add-on-integration",
+      "examples": [
+        "ko-tongnip-rail-1899",
+        "ko-hwang-tram-page-scan"
+      ]
+    },
+    {
+      "code": "es",
+      "name": "Español",
+      "russianName": "испанский",
+      "field": "Excerpt.lang",
+      "supported": {
+        "2.2": false,
+        "2.4": false
+      },
+      "proposal": "add-on-integration",
+      "examples": [
+        "pe-silver-deustua"
+      ]
+    }
+  ],
+  "languageNote": {
+    "ru": "RU/EN — языки авторского текста и будущих локализаций. Четыре кода относятся к языку исходной цитаты, а не к интерфейсу. Испанский пример — научное издание о Перу. Английский перевод в FRUS имеет язык en. Для корейской печати в смешанном письме код обозначает язык конкретного отрывка; цитату целиком на классическом китайском нужно рассматривать отдельно.",
+    "en": "RU/EN are the editorial languages. The four proposed codes describe original excerpts, not the interface. The Spanish example is a scholarly publication on Peru. An English translation in FRUS remains en. A Korean newspaper printed in mixed script requires excerpt-level language identification; a passage entirely in Literary Chinese needs its own review."
+  }
+}

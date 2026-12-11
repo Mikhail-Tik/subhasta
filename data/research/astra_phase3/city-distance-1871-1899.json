@@ -1,0 +1,1003 @@
+{
+  "episodeId": "city-distance-1871-1899",
+  "title": {
+    "ru": "Город меняет расстояние: телеграф, рельсы и хроника",
+    "en": "The city changes distance: telegraphs, railways and the daily record"
+  },
+  "window": {
+    "start": "1871-01-01",
+    "end": "1899-12-31",
+    "precision": "year"
+  },
+  "editorialLanguages": [
+    "ru",
+    "en"
+  ],
+  "compatibleCartridgeSchemas": [
+    "2.2",
+    "2.4"
+  ],
+  "relatedTerminalEventIds": [],
+  "opening": {
+    "ru": "На листе из Самарканда мерой пространства служит рост двух фигур у портала. На фотографии из Перу ту же работу выполняет железнодорожная колея. В сеульской газете появляется другая мера — час отправления. Сопоставьте, когда по каждому пути стало возможным отправить известие, перевезти пассажира или доставить груз.",
+    "en": "In the Samarkand album, two people standing in a doorway give the portal its scale. On a Peruvian photograph the rails give a sense of distance. A Seoul newspaper supplies another measure: the hour of departure. Ask when each network could carry a message, a passenger or goods."
+  },
+  "connections": [
+    {
+      "sceneIds": [
+        "samarkand-registan-album",
+        "verrugas-1873"
+      ],
+      "reading": {
+        "ru": "Составление альбома (1871–1872) пришлось на годы строительства первого виадука. Сравните, по каким признакам на снимках можно оценить масштаб. День съёмки ни одного из этих видов не установлен.",
+        "en": "The album was compiled in 1871–1872 while the first viaduct was being built. Which visual clues supply scale in each image? The exposure dates are unknown."
+      }
+    },
+    {
+      "sceneIds": [
+        "samarkand-registan-album",
+        "seoul-incheon-telegraph-1885"
+      ],
+      "reading": {
+        "ru": "Сопоставьте появление телеграфа в Ташкенте в 1873 году и линии Инчхон–Сеул в 1885-м. Для Самарканда железнодорожная дата относится к 1888 году.",
+        "en": "Compare the arrival of the telegraph at Tashkent in 1873 with the Incheon–Seoul link in 1885. The rail date for Samarkand is 1888."
+      }
+    },
+    {
+      "sceneIds": [
+        "verrugas-1873",
+        "seoul-incheon-railway-1899"
+      ],
+      "reading": {
+        "ru": "В Перу фотография свидетельствует о сооружении виадука; масштаб перевозок приходится проверять отдельно. Корейская газета документирует одну поездку, её участников и станции.",
+        "en": "The Peruvian photograph documents a structure. Traffic volumes require other evidence. The Korean newspaper records a particular journey, its passengers and its stations."
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "samarkand-registan-album",
+      "title": {
+        "ru": "Самарканд. Два взгляда на Регистан",
+        "en": "Samarkand. Two views of the Registan"
+      },
+      "date": {
+        "start": "1871-01-01",
+        "end": "1872-12-31",
+        "precision": "year"
+      },
+      "place": {
+        "name": "Медресе Тилля-Кари, Регистан, Самарканд / Tillya Kari Madrasa, Registan, Samarkand",
+        "coord": {
+          "lat": 39.65562,
+          "lng": 66.97529
+        }
+      },
+      "locationNote": {
+        "ru": "Метка стоит на здании медресе по архитектурной описи IRCICA. Портал находится на западной стороне двора. Базар на втором снимке занимал площадь перед медресе. Точки съёмки не установлены.",
+        "en": "The pin locates the madrasa building in the IRCICA architectural inventory. The portal is on the west side of its courtyard. The second photograph depicts the market in the square outside the madrasa. The camera positions are unknown."
+      },
+      "provenance": [
+        {
+          "sourceId": "uz-portal-sheet",
+          "citationDetail": "Archaeological part, vol. 2, pl. 104, no. 249. Inspected the open doorway, figures, pointed arch, patterned panels and losses of surface decoration in the LOC image.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "uz-portal-record",
+          "citationDetail": "LCCN 2007682785. DK854.T87 1872, part 1, vol. 2, pl. 104, no. 249 (Case Z) [P&P]. Reproduction LC-DIG-ppmsca-14123. Creator, medium, catalogue date range, rights advisory.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "uz-market-sheet",
+          "citationDetail": "Ethnographic part, vol. 2, pl. 145, no. 449. The photograph shows fabric awnings, people and pack animals between buildings.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "uz-market-record",
+          "citationDetail": "LCCN 2002710107. DK854.T87 1872, part 2, vol. 2, pl. 145, no. 449 (Case Z) [P&P]. Reproduction LC-DIG-ppmsca-12228. No photographer named in the individual record.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "uz-album-foreword",
+          "citationDetail": "Foreword, paragraphs on the commission, four divisions and assignment of the architectural survey. English translation of the 1872 preface, checked as published by LOC.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "uz-album-volume",
+          "citationDetail": "Part 1, bibliographic citation and English translation on the LOC guide: compilers, commission, date of the volume 1871–1872.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "uz-tilla-location",
+          "citationDetail": "Inventory 998-66-6, coordinate fields and form date. DMS converted to decimal degrees, rounded to five decimals.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "uz-khalid-networks",
+          "citationDetail": "University of California Press, 1998, p. 62, section “The End of Isolation”, note 47. Tashkent telegraph, June 1873. Transcaspian Railway at Samarkand, 1888.",
+          "certainty": "S"
+        }
+      ],
+      "ground": {
+        "ru": "Внизу, по сторонам открытой двери, стоят две маленькие фигуры. По ним можно оценить высоту стрельчатой арки. Над дверью и по краям ниши ещё различим узор, а выше местами обнажена кладка. В археологической части «Туркестанского альбома» это вход в пятничную мечеть медресе Тилля-Кари — лист 104, снимок № 249. Перелистаем другую часть того же издания. На листе 145 этнографического тома тканевые навесы, люди и вьючные животные заполняют площадь между тремя медресе. Так можно пройти из двора на базар через две фотографии. День съёмки каждого вида неизвестен.",
+        "en": "Two small figures stand on either side of the open doorway. They give a sense of the height of the pointed arch. Patterns survive above the door and along the recess. Higher up, patches of masonry are exposed. In the archaeological section of the Turkestan Album this is the entrance to the Friday mosque of the Tillya Kari Madrasa, plate 104, photograph 249. Turn to plate 145 in an ethnographic volume of the same publication. Fabric awnings, people and pack animals fill the square between three madrasas. The two photographs take the reader from courtyard to market. The day on which either view was taken is unknown."
+      },
+      "global": {
+        "ru": "Альбом 1871–1872 годов появился по распоряжению туркестанского генерал-губернатора К. П. фон Кауфмана. В предисловии составители объяснили, почему разнесли памятники, жителей и ремёсла по разным частям. Для русского читателя это деление определяло, где искать мечеть и где — работающий у её стен базар. В июне 1873 года в Ташкент пришёл телеграф. В 1888 году Закаспийская железная дорога достигла Самарканда. Эти две вехи показывают, с какой разницей во времени появились новые пути для сообщения и для перевозки людей и грузов.",
+        "en": "The governor-general of Turkestan, K. P. von Kaufman, commissioned the album of 1871–1872. In the foreword its compilers explained their division of monuments, inhabitants and trades into separate parts. That arrangement determined where a Russian reader would look for the mosque and where to find the market outside it. The telegraph reached Tashkent in June 1873. The Transcaspian Railway reached Samarkand in 1888. The two dates show how far apart in time new routes for messages and for the movement of people and goods could be."
+      }
+    },
+    {
+      "id": "verrugas-1873",
+      "title": {
+        "ru": "Верругас. Рельсы над ущельем",
+        "en": "Verrugas. Rails over a ravine"
+      },
+      "date": {
+        "start": "1873-01-08",
+        "precision": "day"
+      },
+      "place": {
+        "name": "Quebrada de Verrugas (Puente Carrión), Huarochirí, Perú",
+        "coord": {
+          "lat": -11.8894,
+          "lng": -76.4872
+        }
+      },
+      "locationNote": {
+        "ru": "Современный железнодорожный переход Пуэнте-Каррион обозначает место ущелья. Точка съёмки и положение опор первого виадука установлены лишь приблизительно.",
+        "en": "The modern Puente Carrión rail crossing locates the ravine. The camera position and the footings of the first viaduct are approximate."
+      },
+      "ground": {
+        "ru": "Положите палец у ближней шпалы на фотографии и проследите рельс до каменного склона. На дальнем конце виадука колея уходит вправо. С этого ракурса трудно судить о глубине ущелья. Зато видно, что пассажиру предстояло пройти железной дорогой там, где склон почти упирается в её полотно. По истории инженерного дела Болеслава Орловского, пролёты собрали в 1872 году, а движение по виадуку открыли 8 января 1873-го. Дата съёмки отдельно не установлена.",
+        "en": "Start at the nearest sleeper in the photograph and follow a rail towards the rock face. At the far end of the viaduct the track bends to the right. From this angle it is hard to judge the depth of the ravine. What the picture does show is how close the railway came to the mountainside on the approach. Engineering historian Bolesław Orłowski dates the assembly of the spans to 1872 and the opening for traffic to 8 January 1873. The exposure has no independently established day."
+      },
+      "global": {
+        "ru": "Дорога начиналась у тихоокеанского порта Кальяо и поднималась мимо Лимы вверх по долине Римак. Эрнест Малиновский вместе с перуанским Инженерным советом разработал трассу. Генри Мейггс руководил первым этапом стройки. Перу вывозило гуано и серебро. Выручка от продажи гуано входила в перечень доходов, из которых государство обещало обслуживать внешние займы на железные дороги. Серебро добывали в том числе в Серро-де-Паско. Рельсы доходили до Чиклы в 1878 году и до Ла-Оройи в 1893-м. Только в 1904 году северная ветка достигла самого Серро-де-Паско. Расстояние иначе преодолевали кредиторы. 28 декабря 1887 года британский посланник в Сантьяго Хью Фрейзер сообщил чилийскому министру, что указания из Лондона о споре вокруг перуанского долга получил по телеграфу.",
+        "en": "The line ran from the Pacific port of Callao past Lima and up the Rímac valley. Ernest Malinowski designed the route with Peru’s state engineering board. Henry Meiggs directed the first stage of construction. Peru exported both guano and silver. Guano sales figured among the revenues the state pledged to service foreign railway loans. Cerro de Pasco was one of the silver-producing districts. The track reached Chicla in 1878 and La Oroya in 1893. The northern branch reached Cerro de Pasco itself only in 1904. The creditors had another way of covering distance. On 28 December 1887 Hugh Fraser, the British minister in Santiago, told his Chilean counterpart that his instructions from London on the Peruvian debt dispute had come by telegraph."
+      },
+      "provenance": [
+        {
+          "sourceId": "pe-verrugas-print",
+          "citationDetail": "ALBO F 141/96 · digitised positive, view along the track. Rails, sleepers and the bend at the far end are visible.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "pe-orlowski-1992",
+          "citationDetail": "Warsaw, 1992, printed p. 82 = PDF p. 82. Erection in August–September 1872, opened for service 8 January 1873. Retrospective engineering history.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "pe-rail-tentative-list",
+          "citationDetail": "Ref. 6416, Description. Designers and contractor, start on 1 January 1870, Chicla 1878, La Oroya 1893 and Cerro de Pasco 1904. Submission by Peru.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "pe-cuadra-fraser-1888",
+          "citationDetail": "FRUS 1888, I, doc. 135, pp. 182–183. Enclosure 1, Fraser to Amunátegui (28 Dec 1887), point 2: instructions by telegraph. Enclosure 2, Cuadra to Fraser (2 Feb 1888), cites guano-revenue clauses and disputes the creditors’ interpretation.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "pe-silver-deustua",
+          "citationDetail": "Tomo 4, pp. 197–198 (PDF pp. 195–196). Silver production, trade and Cerro de Pasco in the 1870s.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "pe-carrion-geonames",
+          "citationDetail": "GeoNames 7911050, Puente Carrión (railroad), decimal degrees. Present-day crossing used as an approximate site marker.",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "id": "seoul-incheon-telegraph-1885",
+      "title": {
+        "ru": "Сеул получает линию связи с портом",
+        "en": "A wire links Seoul with its port"
+      },
+      "date": {
+        "start": "1885-01-01",
+        "precision": "year"
+      },
+      "place": {
+        "name": "한성 / Hanseong (Seoul)",
+        "coord": {
+          "lat": 37.57,
+          "lng": 126.98
+        }
+      },
+      "locationNote": {
+        "ru": "Ориентир в историческом центре Сеула. Трасса провода и местоположение конторы здесь не реконструированы.",
+        "en": "An approximate pin in central historic Seoul. It does not plot a surveyed wire route or the office building."
+      },
+      "ground": {
+        "ru": "Из Инчхона, морского порта, сведения теперь можно было передать в Хансон по проводу. Корейский Национальный институт истории связывает ввод участка в 1885 году с открытием столичной телеграфной конторы. Цинское правительство предоставило средства и материалы.",
+        "en": "News from the port of Incheon could now reach Hanseong by wire. The National Institute of Korean History dates the completion of the link and the opening of the capital’s telegraph office to 1885. The Qing government supplied funds and materials."
+      },
+      "global": {
+        "ru": "Когда в 1899 году газета описывала поездку по железной дороге от Инчхона в сторону столицы, телеграф соединял эти города уже много лет. В одном случае перемещалось сообщение, в другом — пассажиры. Маршрут первой железнодорожной очереди заканчивался в Норянджине.",
+        "en": "By the time a Seoul newspaper reported a rail journey from Incheon towards the capital in 1899, the telegraph had linked the cities for years. The wire moved messages. The first stretch of railway carried passengers as far as Noryangjin."
+      },
+      "provenance": [
+        {
+          "sourceId": "korean-history-wire",
+          "citationDetail": "Раздел о первых телеграфных линиях / Opening paragraph on the Incheon–Seoul line and Hanseong telegraph office, 1885.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "ko-library-rail-chronology",
+          "citationDetail": "1899 → 사건, second entry, 인천↔노량진 간 철도 개통(최초의 철도)(9.18), identifying both termini and 18 September.",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "id": "seoul-streetcar-trial-1899",
+      "title": {
+        "ru": "В три часа вагон трогается с места",
+        "en": "At three o’clock the streetcar moves"
+      },
+      "date": {
+        "start": "1899-05-04",
+        "precision": "day"
+      },
+      "place": {
+        "name": "Heunginjimun (East Gate), Hanseong / Seoul",
+        "coord": {
+          "lat": 37.571,
+          "lng": 127.01
+        }
+      },
+      "locationNote": {
+        "ru": "Ориентир на городской линии — сохранившиеся Восточные ворота, возле которых находилась электростанция. Газета не называет место, где стоял корреспондент.",
+        "en": "The marker is the surviving East Gate, a landmark on the line near the power house. The newspaper does not give the reporter’s exact position."
+      },
+      "ground": {
+        "ru": "4 мая 1899 года в три часа дня электрический вагон пошёл по улицам Сеула на пробу. На следующий день «Хвансон синмун» поместила короткую заметку на второй полосе. Вагон вели медленно. К нему сбегались люди, и полицейским приходилось удерживать их на расстоянии. Через неделю англоязычный сеульский еженедельник описал сам вагон. Купивший билет первого класса ехал в закрытом отделении, второго — в открытом. От цены билета зависело, останется ли пассажир на ветру.",
+        "en": "At three in the afternoon on 4 May 1899, an electric car made a trial run through Seoul. The next day Hwangsŏng sinmun gave it a short notice on page two. The car was deliberately driven slowly. People ran to see it and police held them back. A local English-language weekly described the car a week later. A first-class fare bought a place in the enclosed compartment. Second class was open. The price of a ticket determined who rode in the wind."
+      },
+      "global": {
+        "ru": "У открытия линии было несколько дат. Заметка от 5 мая позволяет точно датировать испытание. Корейская академическая история относит торжественную поездку приглашённых к 17 мая. Сеульский исторический музей датирует начало пассажирского движения 20 мая. Музейный билет, по которому можно проследить дальнейшую историю оплаты проезда, относится примерно к 1904 году.",
+        "en": "Several dates belong to the opening of the line. The notice of 5 May fixes the trial run. A Korean scholarly history dates the ceremonial ride for invited guests to 17 May. The Seoul Museum of History dates the start of passenger service to 20 May. The ticket in its collection documents a later stage of fare collection, around 1904."
+      },
+      "provenance": [
+        {
+          "sourceId": "ko-hwang-tram-1899",
+          "citationDetail": "5 May 1899, p. 2, col. 2, miscellaneous news, 電車試行. Original-script article transcript under 본문정보 dates the trial to yesterday at three in the afternoon. NLK CNTS-00093700606.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "ko-hwang-tram-page-scan",
+          "citationDetail": "Printed p. 2 (二), vol. 2, no. 99. Physically inspected the one-page PDF: in the middle horizontal register, the circled notice begins 電車試行, then 昨日下午三点鐘, and continues into the vertical lines immediately to the left. Compare the original-script NLK transcription.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "ko-repository-trial-1899",
+          "citationDetail": "11 May 1899, vol. I, no. XIV, opening article, paragraphs 4–8. Confirms the trial on Thursday the 4th, two fare classes and the power house at the East Gate.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "ko-ceremony-history",
+          "citationDetail": "Ch. 1, section on transport (printed p. 17), paragraph beginning 이 회사의 첫 번째 사업은; invited riders and inauguration on 17 May.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "ko-museum-tram",
+          "citationDetail": "Collections Department note below the ticket image dates the beginning of service to 20 May 1899, the pictured ticket to about 1904 and its acquisition to 2011.",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "id": "seoul-incheon-railway-1899",
+      "title": {
+        "ru": "Из окна поезда в Инчхон",
+        "en": "Through the carriage window to Incheon"
+      },
+      "date": {
+        "start": "1899-09-18",
+        "precision": "day"
+      },
+      "place": {
+        "name": "Yeongdeungpo, on the Incheon–Noryangjin railway",
+        "coord": {
+          "lat": 37.52,
+          "lng": 126.91
+        }
+      },
+      "locationNote": {
+        "ru": "Современный район станции Ёндынпхо на южном берегу Хангана. Здесь, согласно газете, гости сели в поезд. Точное положение платформы 1899 года не установлено.",
+        "en": "The present Yeongdeungpo station area south of the Han marks the district where the newspaper says the guests boarded. The position of the 1899 platform is unresolved."
+      },
+      "ground": {
+        "ru": "18 сентября гостей из столицы посадили в Ёндынпхо в поезд на Инчхон. В заметке «Тоннип синмун» есть часы и точка зрения из окна. Поезд тронулся в девять утра, а сидевшему в вагоне казалось, будто деревья и горы сами пустились в бег. Газета различает паровоз с дымовой трубой, сцепленные вагоны и места трёх классов. В этот день открылось железнодорожное сообщение между портом Инчхон и Норянджином, на южном берегу Хангана.",
+        "en": "On 18 September guests from the capital boarded a train for Incheon at Yeongdeungpo. The account in Tongnip sinmun gives both a time and a view from the window. The train left at nine in the morning. To a seated passenger, trees and mountains seemed to spring into motion. The newspaper distinguishes the locomotive’s smokestack, the coupled carriages and their three classes. The line opened between the port of Incheon and Noryangjin, on the southern bank of the Han."
+      },
+      "global": {
+        "ru": "За один сезон изменились два разных пути. Майский трамвай вёз пассажиров по улицам столицы. Сентябрьский поезд связал с морским портом берег реки за пределами тогдашнего центра. В корейской газете устройство этой сети видно глазами пассажира. Английское издание The Independent имеет собственную запись Библиотеки Конгресса. Корейская статья о поездке хранится в газетном архиве Национальной библиотеки Кореи.",
+        "en": "Within one season two different journeys changed. The May streetcar carried passengers through the capital. The September railway linked the seaport to a riverbank beyond the city centre. The Korean newspaper lets us follow that connection from a passenger’s seat. The English-language Independent has its own Library of Congress catalogue record. The Korean article about the journey is held in the National Library of Korea’s newspaper archive."
+      },
+      "provenance": [
+        {
+          "sourceId": "ko-tongnip-rail-1899",
+          "citationDetail": "19 September 1899, p. 3, col. 3, 쳘도 업 례식, original-script text under 본문정보. The report gives the opening as the previous day, the Yeongdeungpo departure time and three classes. NLK CNTS-00098979980.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "ko-library-rail-chronology",
+          "citationDetail": "1899 → 사건, second entry, 인천↔노량진 간 철도 개통(최초의 철도)(9.18), identifying both termini and 18 September.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "ko-loc-independent",
+          "citationDetail": "Notes and Library of Congress Control Number: the English newspaper was launched on 7 April 1896 and issued as the English section of Tongnip sinmun in April–December 1896. This entry lists microfilm for 1896–1898.",
+          "certainty": "S"
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "samarkand-tilla-kari-plate-104",
+      "sceneId": "samarkand-registan-album",
+      "title": {
+        "ru": "Вход в пятничную мечеть медресе Тилля-Кари",
+        "en": "Entrance to the Friday mosque of the Tillya Kari Madrasa"
+      },
+      "creator": "N. V. Bogaevskii (photographer credited by LOC). A. L. Kun and N. V. Bogaevskii compiled the archaeological part.",
+      "holding": "Library of Congress, Prints and Photographs Division, Washington, D.C.",
+      "identifier": "DK854.T87 1872, part 1, vol. 2, pl. 104, no. 249 (Case Z) [P&P] · LC-DIG-ppmsca-14123",
+      "date": {
+        "start": "1868-01-01",
+        "end": "1872-12-31",
+        "precision": "year"
+      },
+      "dateNote": {
+        "ru": "1868–1872 — каталожный интервал датировки отдельного снимка. 1871–1872 — датировка издания. Дни и месяцы в границах интервала служат только для сортировки.",
+        "en": "1868–1872 is the catalogue range for the photograph. The album is dated 1871–1872. The month and day at each boundary are for sorting only."
+      },
+      "description": {
+        "ru": "Альбуминовый отпечаток. Фотограф направил камеру через двор к входу в мечеть. Светлые участки утраченной облицовки в верхней части портала позволяют сопоставить состояние здания на снимке с нынешним обликом.",
+        "en": "An albumen print. The photographer aimed across the courtyard towards the mosque entrance. Pale areas where the facing is missing high on the portal offer a point of comparison with the building today."
+      },
+      "provenance": [
+        {
+          "sourceId": "uz-portal-sheet",
+          "citationDetail": "Archaeological part, vol. 2, pl. 104, no. 249. Inspected the open doorway, figures, pointed arch, patterned panels and losses of surface decoration in the LOC image.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "uz-portal-record",
+          "citationDetail": "LCCN 2007682785. DK854.T87 1872, part 1, vol. 2, pl. 104, no. 249 (Case Z) [P&P]. Reproduction LC-DIG-ppmsca-14123. Creator, medium, catalogue date range, rights advisory.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "uz-album-volume",
+          "citationDetail": "Part 1, bibliographic citation and English translation on the LOC guide: compilers, commission, date of the volume 1871–1872.",
+          "certainty": "S"
+        }
+      ],
+      "rights": "Library of Congress item-level advisory: No known restrictions on publication."
+    },
+    {
+      "id": "samarkand-registan-market-plate-145",
+      "sceneId": "samarkand-registan-album",
+      "title": {
+        "ru": "Базарная площадь между тремя медресе",
+        "en": "Market square between three madrasas"
+      },
+      "creator": "Photographer uncredited in the LOC item record.",
+      "holding": "Library of Congress, Prints and Photographs Division, Washington, D.C.",
+      "identifier": "DK854.T87 1872, part 2, vol. 2, pl. 145, no. 449 (Case Z) [P&P] · LC-DIG-ppmsca-12228",
+      "date": {
+        "start": "1865-01-01",
+        "end": "1872-12-31",
+        "precision": "year"
+      },
+      "dateNote": {
+        "ru": "1865–1872 — интервал каталога для снимка базара. Альбом датирован 1871–1872 годами. Одновременность двух съёмок установить нельзя.",
+        "en": "1865–1872 is the catalogue range for the market photograph. The album is dated 1871–1872. Whether the two photographs were taken at the same time is unknown."
+      },
+      "description": {
+        "ru": "Альбуминовый отпечаток из этнографической части. На переднем плане у навесов видны животные с поклажей, за ними — аркады по сторонам площади. Индивидуальная запись Библиотеки Конгресса не называет фотографа.",
+        "en": "An albumen print from the ethnographic section. Loaded animals stand by the awnings in the foreground, with arcades around the square behind them. The individual Library of Congress record leaves the photographer unnamed."
+      },
+      "provenance": [
+        {
+          "sourceId": "uz-market-sheet",
+          "citationDetail": "Ethnographic part, vol. 2, pl. 145, no. 449. The photograph shows fabric awnings, people and pack animals between buildings.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "uz-market-record",
+          "citationDetail": "LCCN 2002710107. DK854.T87 1872, part 2, vol. 2, pl. 145, no. 449 (Case Z) [P&P]. Reproduction LC-DIG-ppmsca-12228. No photographer named in the individual record.",
+          "certainty": "S"
+        }
+      ],
+      "rights": "Library of Congress item-level advisory: No known restrictions on publication."
+    },
+    {
+      "id": "verrugas-garreaud-albo-f141-96",
+      "sceneId": "verrugas-1873",
+      "title": {
+        "ru": "«Gran puente de Verrugas». Вид вдоль колеи",
+        "en": "Gran puente de Verrugas. Looking along the tracks"
+      },
+      "creator": "Emilio Pedro Garreaud (1835–1875), attributed by inscription in the SIRBeC record",
+      "holding": "Civico Archivio Fotografico di Milano, Raccolte Grafiche e Fotografiche del Castello Sforzesco, fondo Vedute Estere",
+      "identifier": "ALBO F 141/96 (shelfmark VE ALBO F 141/96; SIRBeC SUP-3a060-0001551)",
+      "date": {
+        "start": "1856-01-01",
+        "end": "1875-12-31",
+        "precision": "year"
+      },
+      "dateNote": {
+        "ru": "Границы 1856–1875 передают широкий интервал каталога с точностью до года. Для съёмки в карточке стоит «после 1856 — конец 1875», для самого отпечатка — «после 1856 — до 1875». На снимке уже уложены рельсы через ущелье. Совпадение дня съёмки с открытием движения документами не установлено.",
+        "en": "The year bounds 1856–1875 encode the catalogue’s broad range. The registry gives “after 1856–end of 1875” for the exposure and “after 1856–before 1875” for the print. The rails already cross the ravine in the photograph. The evidence supplies no date placing the photographer at the opening."
+      },
+      "description": {
+        "ru": "Альбуминовый отпечаток на бумаге, 170 × 228 мм. Карандашная подпись на паспарту называет мост Верругас. Рельсы в центре кадра ведут взгляд к повороту справа, а по сторонам остаются голые склоны. Архив связал изображение с фотографом по надписи. В 1963 году оно поступило из миланской Biblioteca Civica di Porta Vittoria.",
+        "en": "An albumen print on paper, 170 × 228 mm. A pencil inscription on the mount names the bridge. The rails in the centre lead the eye towards the bend on the right, between bare slopes. The archive identifies the photographer from an inscription and records acquisition in 1963 from Milan’s Biblioteca Civica di Porta Vittoria."
+      },
+      "provenance": [
+        {
+          "sourceId": "pe-verrugas-print",
+          "citationDetail": "ALBO F 141/96 · digitised positive, view along the track. Rails, sleepers and the bend at the far end are visible.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "pe-verrugas-catalog",
+          "citationDetail": "SUP-3a060-0001551, pp. 2–5. Inventory and collection, author attributed by inscription, pencil caption, date bounds, albumen, dimensions and acquisition in 1963.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "pe-orlowski-1992",
+          "citationDetail": "Warsaw, 1992, printed p. 82 = PDF p. 82. Erection in August–September 1872, opened for service 8 January 1873. Retrospective engineering history.",
+          "certainty": "S"
+        }
+      ],
+      "rights": {
+        "ru": "Ссылка на цифровой оригинал. Условия свободного воспроизведения конкретного скана отдельно не установлены.",
+        "en": "Link to the digitised print. An open reuse licence for this scan has not been established."
+      }
+    },
+    {
+      "id": "hwangsong-trial-notice-1899",
+      "sceneId": "seoul-streetcar-trial-1899",
+      "title": {
+        "ru": "Газетная колонка «Пробный пуск трамвая» (電車試行)",
+        "en": "The newspaper column “Trial run of the electric car” (電車試行)"
+      },
+      "creator": "Hwangsŏng Sinmunsa (皇城新聞社), publisher; unsigned",
+      "holding": "Original holder identified by NLK: National Palace Museum of Korea. Digital edition: National Library of Korea, Korean Newspaper Archive.",
+      "identifier": "NLK CNTS-00093700606 (article identifier)",
+      "date": {
+        "start": "1899-05-05",
+        "precision": "day"
+      },
+      "dateNote": {
+        "ru": "Пятница, 5 мая 1899 года по григорианскому календарю, третий год Кванму. Газета датирует испытание словом «вчера».",
+        "en": "Friday, 5 May 1899 in the Gregorian calendar, Gwangmu year 3. The report places the test on the previous day."
+      },
+      "description": {
+        "ru": "На верхнем поле напечатаны том 2, № 99 и номер полосы. В среднем ярусе полосы кружком отмечено начало заметки 電車試行. Строки читаются сверху вниз и справа налево. За заголовком стоят слова «вчера в три часа дня». Газетный лист можно развернуть рядом с транскрипцией Национальной библиотеки.",
+        "en": "The top margin identifies volume 2, issue 99 and page 2. A small circle in the middle band marks the start of 電車試行. Read the lines downwards, moving from right to left. The words following the heading date the event to three o’clock the previous afternoon. The page can be read alongside the National Library’s transcription."
+      },
+      "provenance": [
+        {
+          "sourceId": "ko-hwang-tram-1899",
+          "citationDetail": "5 May 1899, p. 2, col. 2, miscellaneous news, 電車試行. Original-script article transcript under 본문정보 dates the trial to yesterday at three in the afternoon. NLK CNTS-00093700606.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "ko-hwang-tram-page-scan",
+          "citationDetail": "Printed p. 2 (二), vol. 2, no. 99. Physically inspected the one-page PDF: in the middle horizontal register, the circled notice begins 電車試行, then 昨日下午三点鐘, and continues into the vertical lines immediately to the left. Compare the original-script NLK transcription.",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "id": "tongnip-incheon-opening-1899",
+      "sceneId": "seoul-incheon-railway-1899",
+      "title": {
+        "ru": "«Открытие железной дороги» в «Тоннип синмун»",
+        "en": "“Railway opening ceremony” in Tongnip sinmun"
+      },
+      "creator": "Tongnip Sinmunsa (獨立新聞社), publisher; unsigned",
+      "holding": "National Library of Korea, Korean Newspaper Archive. NLK identifies the Korea Press Foundation as the source holding.",
+      "identifier": "NLK CNTS-00098979980 (article identifier)",
+      "date": {
+        "start": "1899-09-19",
+        "precision": "day"
+      },
+      "dateNote": {
+        "ru": "Номер вышел 19 сентября 1899 года по григорианскому календарю. Церемония в рассказе состоялась днём раньше.",
+        "en": "The issue was published on 19 September 1899, Gregorian calendar. The ceremony in the report took place the day before."
+      },
+      "description": {
+        "ru": "Третья полоса, третий столбец. Корейская орфография XIX века сохранилась в названии 쳘도 업 례식. Библиотека приводит транскрипцию и современное корейское прочтение. Указанные в заметке девять часов относятся к выезду гостей из Ёндынпхо.",
+        "en": "Page three, column three. The heading 쳘도 업 례식 preserves the newspaper’s nineteenth-century Korean spelling. The library gives an original-script transcription and a modern Korean reading. Nine o’clock in the report is the departure of the guests from Yeongdeungpo."
+      },
+      "provenance": [
+        {
+          "sourceId": "ko-tongnip-rail-1899",
+          "citationDetail": "19 September 1899, p. 3, col. 3, 쳘도 업 례식, original-script text under 본문정보. The report gives the opening as the previous day, the Yeongdeungpo departure time and three classes. NLK CNTS-00098979980.",
+          "certainty": "V"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "uz-portal-sheet",
+      "sourceType": "archival_doc",
+      "host": "facsimile",
+      "authorOrInstitution": "N. V. Bogaevskii / Library of Congress, Prints and Photographs Division",
+      "title": "Tillia Kari, western courtyard, entrance to the Friday mosque (digitisation of albumen print no. 249)",
+      "url": "https://cdn.loc.gov/service/pnp/ppmsca/14100/14123v.jpg"
+    },
+    {
+      "id": "uz-portal-record",
+      "sourceType": "museum_catalog",
+      "host": "library",
+      "authorOrInstitution": "Library of Congress, Prints and Photographs Division",
+      "title": "Antiquities of Samarkand. Madrasa of Tillia Kari. Inner courtyard (western side). Entrance to the Congregational Mosque (Friday Mosque)",
+      "url": "https://www.loc.gov/pictures/item/2007682785/"
+    },
+    {
+      "id": "uz-market-sheet",
+      "sourceType": "archival_doc",
+      "host": "facsimile",
+      "authorOrInstitution": "Library of Congress, Prints and Photographs Division",
+      "title": "Samarkand bazaar, Registan between three madrasas (digitisation of albumen print no. 449)",
+      "url": "https://cdn.loc.gov/service/pnp/ppmsca/12200/12228v.jpg"
+    },
+    {
+      "id": "uz-market-record",
+      "sourceType": "museum_catalog",
+      "host": "library",
+      "authorOrInstitution": "Library of Congress, Prints and Photographs Division",
+      "title": "Samarkand bazaar and its types of vendors. Market square between three madrasas (Registan)",
+      "url": "https://www.loc.gov/pictures/item/2002710107/"
+    },
+    {
+      "id": "uz-album-foreword",
+      "sourceType": "archival_doc",
+      "host": "library",
+      "authorOrInstitution": "Compilers of the Turkestan Album / Library of Congress",
+      "title": "Foreword of the Turkestan Album (1872), English translation by Heather S. Sonntag (2006–2007)",
+      "url": "https://guides.loc.gov/turkestan-album/album-foreword",
+      "year": 1872
+    },
+    {
+      "id": "uz-album-volume",
+      "sourceType": "museum_catalog",
+      "host": "library",
+      "authorOrInstitution": "Library of Congress, Prints and Photographs Division",
+      "title": "Turkestan Album, Part 1: Archaeological Part. Volume citation and contents",
+      "url": "https://guides.loc.gov/turkestan-album/online-access/part-one-archaeological"
+    },
+    {
+      "id": "uz-tilla-location",
+      "sourceType": "museum_catalog",
+      "host": "official_site",
+      "authorOrInstitution": "Research Centre for Islamic History, Art and Culture (IRCICA)",
+      "title": "Tillya Kari Madrasa, architectural inventory 998-66-6, form dated 12 December 2007",
+      "url": "https://www.islamicarchitecturalheritage.com/listings/tillya-kari-madrasa"
+    },
+    {
+      "id": "uz-khalid-networks",
+      "sourceType": "academic_monograph",
+      "host": "academic_edition",
+      "authorOrInstitution": "Adeeb Khalid / University of California Press",
+      "title": "The Politics of Muslim Cultural Reform: Jadidism in Central Asia, p. 62",
+      "url": "https://publishing.cdlib.org/ucpressebooks/public/book/the-politics-of-muslim-cultural-reform-jadidism-in-central-asia.html#JD_Page_62",
+      "year": 1998
+    },
+    {
+      "id": "pe-verrugas-print",
+      "sourceType": "archival_doc",
+      "host": "facsimile",
+      "authorOrInstitution": "Regione Lombardia / Civico Archivio Fotografico di Milano",
+      "title": "Gran puente de Verrugas. Digitised albumen print, ALBO F 141/96",
+      "url": "https://www.sirbec.servizirl.it/sirbecweb2/collezioni/RL550-15026/immagine/medium/AF310RLSUP/SC_F_SUP-3a060-0001551_IMG-0000035457"
+    },
+    {
+      "id": "pe-verrugas-catalog",
+      "sourceType": "museum_catalog",
+      "host": "museum",
+      "authorOrInstitution": "Regione Lombardia / Civico Archivio Fotografico di Milano",
+      "title": "SIRBeC · SUP-3a060-0001551 (IMM-3a060-0001490), Gran puente de Verrugas",
+      "url": "https://www.sirbec.servizirl.it/sirbecweb2/collezioni/RL550-15026/schedacompletapdf/SUP-3a060-0001551?context=ctxilccatalogo&qm=qf"
+    },
+    {
+      "id": "pe-orlowski-1992",
+      "sourceType": "academic_monograph",
+      "host": "academic_edition",
+      "authorOrInstitution": "Bolesław Orłowski / Instytut Historii Nauki, Oświaty i Techniki PAN",
+      "title": "Osiągnięcia inżynierskie Wielkiej Emigracji. Dodatek: Epizod peruwiański",
+      "url": "https://bibliotekanauki.pl/books/1365650.pdf#page=82",
+      "year": 1992
+    },
+    {
+      "id": "pe-rail-tentative-list",
+      "sourceType": "museum_catalog",
+      "host": "official_site",
+      "authorOrInstitution": "Ministerio de Cultura del Perú / UNESCO World Heritage Centre",
+      "title": "Peruvian Central Railway · Tentative List submission, ref. 6416, 5 August 2019",
+      "url": "https://whc.unesco.org/en/tentativelists/6416/",
+      "year": 2019
+    },
+    {
+      "id": "pe-cuadra-fraser-1888",
+      "sourceType": "archival_doc",
+      "host": "official_site",
+      "authorOrInstitution": "British Legation in Santiago / Ministerio de Relaciones Exteriores de Chile / U.S. Department of State, Office of the Historian",
+      "title": "Mr. Seibert to Mr. Bayard, 15 February 1888, enclosing the Fraser and Cuadra notes. FRUS, 1888, part I, document 135.",
+      "url": "https://history.state.gov/historicaldocuments/frus1888p1/d135",
+      "year": 1888
+    },
+    {
+      "id": "pe-silver-deustua",
+      "sourceType": "academic_monograph",
+      "host": "academic_edition",
+      "authorOrInstitution": "José R. Deustua C. / Banco Central de Reserva del Perú and Instituto de Estudios Peruanos",
+      "title": "Guano, salitre, minería y petróleo en la economía peruana, 1820–1930. Compendio de Historia Económica del Perú, tomo 4, digital ed.",
+      "url": "https://www.bcrp.gob.pe/docs/Publicaciones/libros/historia/4-economia-de-la-primera-centuria-independiente.pdf#page=195",
+      "year": 2020
+    },
+    {
+      "id": "pe-carrion-geonames",
+      "sourceType": "map_dataset",
+      "host": "official_site",
+      "authorOrInstitution": "GeoNames geographical database",
+      "title": "Puente Carrión, railroad in Lima, Peru, GeoNames 7911050",
+      "url": "https://www.geonames.org/7911050/puente-carrion.html"
+    },
+    {
+      "id": "korean-history-wire",
+      "sourceType": "academic_monograph",
+      "host": "official_site",
+      "authorOrInstitution": "국사편찬위원회 / National Institute of Korean History",
+      "title": "우리역사넷 · 전기 통신의 도입 (opening paragraph on the Incheon–Seoul wire and telegraph office)",
+      "url": "https://contents.history.go.kr/front/km/view.do?levelId=km_004_0030_0010_0030"
+    },
+    {
+      "id": "ko-hwang-tram-1899",
+      "sourceType": "archival_doc",
+      "host": "library",
+      "authorOrInstitution": "皇城新聞社 / National Library of Korea",
+      "title": "皇城新聞 (Hwangsŏng sinmun), 電車試行, 5 May 1899",
+      "url": "https://www.nl.go.kr/newspaper/detail.do?content_id=CNTS-00093700606",
+      "year": 1899
+    },
+    {
+      "id": "ko-repository-trial-1899",
+      "sourceType": "archival_doc",
+      "host": "academic_edition",
+      "authorOrInstitution": "The Korean Repository, Weekly Edition / Sogang University electronic edition",
+      "title": "Street Railway Running, vol. I, no. XIV, 11 May 1899",
+      "url": "https://anthony.sogang.ac.kr/Repository/14.html",
+      "year": 1899
+    },
+    {
+      "id": "ko-museum-tram",
+      "sourceType": "museum_catalog",
+      "host": "museum",
+      "authorOrInstitution": "Seoul Museum of History, Collections Department",
+      "title": "대한제국기 전차표 (한미전기회사 차 타는 표) — Korean Empire streetcar ticket",
+      "url": "https://museum.seoul.go.kr/www/board/NR_boardView.do?bbsCd=1026&seq=00000000000022320&sso=ok"
+    },
+    {
+      "id": "ko-ceremony-history",
+      "sourceType": "academic_monograph",
+      "host": "academic_edition",
+      "authorOrInstitution": "National Institute of Korean History, 우리역사넷",
+      "title": "한국문화사, ch. 1, section on transport, Seoul streetcars, p. 17",
+      "url": "https://contents.history.go.kr/front/km/view.do?levelId=km_004_0030_0010_0020"
+    },
+    {
+      "id": "ko-tongnip-rail-1899",
+      "sourceType": "archival_doc",
+      "host": "library",
+      "authorOrInstitution": "獨立新聞社 / National Library of Korea",
+      "title": "獨立新聞 (Tongnip sinmun), 쳘도 업 례식 (Railway opening ceremony), 19 September 1899",
+      "url": "https://nl.go.kr/newspaper/detail.do?content_id=CNTS-00098979980",
+      "year": 1899
+    },
+    {
+      "id": "ko-library-rail-chronology",
+      "sourceType": "museum_catalog",
+      "host": "library",
+      "authorOrInstitution": "National Library of Korea",
+      "title": "근대문학연표 — Chronology of modern Korean literature, 1899, Events",
+      "url": "https://nl.go.kr/NL/contents/N10902010000.do?eYear=1903&sYear=1899&schM=list"
+    },
+    {
+      "id": "ko-loc-independent",
+      "sourceType": "museum_catalog",
+      "host": "library",
+      "authorOrInstitution": "Library of Congress",
+      "title": "The Independent, Seoul. Newspaper catalogue, LCCN sn94090710",
+      "url": "https://www.loc.gov/item/sn94090710/"
+    },
+    {
+      "id": "ko-hwang-tram-page-scan",
+      "sourceType": "archival_doc",
+      "host": "facsimile",
+      "authorOrInstitution": "Hwangsŏng Sinmunsa / Korea University Library, Old Newspapers collection",
+      "title": "皇城新聞, vol. 2, no. 99, p. 2, 5 May 1899 — page facsimile",
+      "url": "https://library.korea.ac.kr/datause/archiving/old-newspaper/old-newspaper/?filecode=HS18990505&fno=2",
+      "year": 1899
+    }
+  ],
+  "synchronyByLanguage": {
+    "ru": [
+      {
+        "id": "samarkand-registan-album",
+        "chapterId": "city-distance-1871-1899",
+        "regionId": "central-asia",
+        "date": {
+          "start": "1871-01-01",
+          "end": "1872-12-31",
+          "precision": "year"
+        },
+        "lens": "arts",
+        "kind": "context",
+        "form": "print",
+        "headline": "Самарканд. Два взгляда на Регистан",
+        "context": "На листе 104 две фигуры у двери дают представление о высоте арки Тилля-Кари. Дата на шкале относится к составлению альбома.",
+        "place": {
+          "name": "Медресе Тилля-Кари, Регистан, Самарканд / Tillya Kari Madrasa, Registan, Samarkand",
+          "coord": {
+            "lat": 39.65562,
+            "lng": 66.97529
+          }
+        },
+        "provenance": {
+          "sourceId": "uz-portal-sheet",
+          "citationDetail": "Archaeological part, vol. 2, pl. 104, no. 249. Inspected the open doorway, figures, pointed arch, patterned panels and losses of surface decoration in the LOC image.",
+          "certainty": "V"
+        }
+      },
+      {
+        "id": "verrugas-1873",
+        "chapterId": "city-distance-1871-1899",
+        "regionId": "peru",
+        "date": {
+          "start": "1873-01-08",
+          "precision": "day"
+        },
+        "lens": "everyday",
+        "kind": "context",
+        "form": "record",
+        "headline": "Верругас. Рельсы над ущельем",
+        "context": "По исследованию Орловского, движение по первому виадуку Верругас открыли 8 января 1873 года. Сохранившаяся фотография имеет более широкую датировку.",
+        "place": {
+          "name": "Quebrada de Verrugas (Puente Carrión), Huarochirí, Perú",
+          "coord": {
+            "lat": -11.8894,
+            "lng": -76.4872
+          }
+        },
+        "provenance": {
+          "sourceId": "pe-orlowski-1992",
+          "citationDetail": "Warsaw, 1992, printed p. 82 = PDF p. 82. Erection in August–September 1872, opened for service 8 January 1873. Retrospective engineering history.",
+          "certainty": "S"
+        }
+      },
+      {
+        "id": "seoul-incheon-telegraph-1885",
+        "chapterId": "city-distance-1871-1899",
+        "regionId": "korea",
+        "date": {
+          "start": "1885-01-01",
+          "precision": "year"
+        },
+        "lens": "everyday",
+        "kind": "context",
+        "form": "record",
+        "headline": "Сеул получает линию связи с портом",
+        "context": "Завершена прокладка телеграфной линии между портом Инчхон и столицей. В Хансоне открылась контора, обслуживавшая линию.",
+        "place": {
+          "name": "한성 / Hanseong (Seoul)",
+          "coord": {
+            "lat": 37.57,
+            "lng": 126.98
+          }
+        },
+        "provenance": {
+          "sourceId": "korean-history-wire",
+          "citationDetail": "Раздел о первых телеграфных линиях / Opening paragraph on the Incheon–Seoul line and Hanseong telegraph office, 1885.",
+          "certainty": "S"
+        }
+      },
+      {
+        "id": "seoul-streetcar-trial-1899",
+        "chapterId": "city-distance-1871-1899",
+        "regionId": "korea",
+        "date": {
+          "start": "1899-05-04",
+          "precision": "day"
+        },
+        "lens": "everyday",
+        "kind": "context",
+        "form": "newspaper",
+        "headline": "В три часа вагон трогается с места",
+        "context": "Газета на следующий день сообщила о пробной поездке электрического трамвая 4 мая. Час и толпа зрителей зафиксированы в короткой заметке.",
+        "place": {
+          "name": "Heunginjimun (East Gate), Hanseong / Seoul",
+          "coord": {
+            "lat": 37.571,
+            "lng": 127.01
+          }
+        },
+        "provenance": {
+          "sourceId": "ko-hwang-tram-1899",
+          "citationDetail": "5 May 1899, p. 2, col. 2, miscellaneous news, 電車試行. Original-script article transcript under 본문정보 dates the trial to yesterday at three in the afternoon. NLK CNTS-00093700606.",
+          "certainty": "V"
+        }
+      },
+      {
+        "id": "seoul-incheon-railway-1899",
+        "chapterId": "city-distance-1871-1899",
+        "regionId": "korea",
+        "date": {
+          "start": "1899-09-18",
+          "precision": "day"
+        },
+        "lens": "everyday",
+        "kind": "context",
+        "form": "newspaper",
+        "headline": "Из окна поезда в Инчхон",
+        "context": "Газетный отчёт позволяет восстановить поездку в Инчхон 18 сентября. Гости из столицы сели в поезд в Ёндыныпхо.",
+        "place": {
+          "name": "Yeongdeungpo, on the Incheon–Noryangjin railway",
+          "coord": {
+            "lat": 37.52,
+            "lng": 126.91
+          }
+        },
+        "provenance": {
+          "sourceId": "ko-tongnip-rail-1899",
+          "citationDetail": "19 September 1899, p. 3, col. 3, 쳘도 업 례식, original-script text under 본문정보. The report gives the opening as the previous day, the Yeongdeungpo departure time and three classes. NLK CNTS-00098979980.",
+          "certainty": "V"
+        }
+      }
+    ],
+    "en": [
+      {
+        "id": "samarkand-registan-album",
+        "chapterId": "city-distance-1871-1899",
+        "regionId": "central-asia",
+        "date": {
+          "start": "1871-01-01",
+          "end": "1872-12-31",
+          "precision": "year"
+        },
+        "lens": "arts",
+        "kind": "context",
+        "form": "print",
+        "headline": "Samarkand. Two views of the Registan",
+        "context": "On plate 104, two figures in the doorway give a sense of the height of Tilla-Kari’s arch. The timeline dates the compilation of the album.",
+        "place": {
+          "name": "Медресе Тилля-Кари, Регистан, Самарканд / Tillya Kari Madrasa, Registan, Samarkand",
+          "coord": {
+            "lat": 39.65562,
+            "lng": 66.97529
+          }
+        },
+        "provenance": {
+          "sourceId": "uz-portal-sheet",
+          "citationDetail": "Archaeological part, vol. 2, pl. 104, no. 249. Inspected the open doorway, figures, pointed arch, patterned panels and losses of surface decoration in the LOC image.",
+          "certainty": "V"
+        }
+      },
+      {
+        "id": "verrugas-1873",
+        "chapterId": "city-distance-1871-1899",
+        "regionId": "peru",
+        "date": {
+          "start": "1873-01-08",
+          "precision": "day"
+        },
+        "lens": "everyday",
+        "kind": "context",
+        "form": "record",
+        "headline": "Verrugas. Rails over a ravine",
+        "context": "Orłowski dates the opening of traffic on the first Verrugas viaduct to 8 January 1873. The surviving print has a broader catalogue date.",
+        "place": {
+          "name": "Quebrada de Verrugas (Puente Carrión), Huarochirí, Perú",
+          "coord": {
+            "lat": -11.8894,
+            "lng": -76.4872
+          }
+        },
+        "provenance": {
+          "sourceId": "pe-orlowski-1992",
+          "citationDetail": "Warsaw, 1992, printed p. 82 = PDF p. 82. Erection in August–September 1872, opened for service 8 January 1873. Retrospective engineering history.",
+          "certainty": "S"
+        }
+      },
+      {
+        "id": "seoul-incheon-telegraph-1885",
+        "chapterId": "city-distance-1871-1899",
+        "regionId": "korea",
+        "date": {
+          "start": "1885-01-01",
+          "precision": "year"
+        },
+        "lens": "everyday",
+        "kind": "context",
+        "form": "record",
+        "headline": "A wire links Seoul with its port",
+        "context": "The wire between Incheon and the capital was completed. An office opened in Hanseong to run the line.",
+        "place": {
+          "name": "한성 / Hanseong (Seoul)",
+          "coord": {
+            "lat": 37.57,
+            "lng": 126.98
+          }
+        },
+        "provenance": {
+          "sourceId": "korean-history-wire",
+          "citationDetail": "Раздел о первых телеграфных линиях / Opening paragraph on the Incheon–Seoul line and Hanseong telegraph office, 1885.",
+          "certainty": "S"
+        }
+      },
+      {
+        "id": "seoul-streetcar-trial-1899",
+        "chapterId": "city-distance-1871-1899",
+        "regionId": "korea",
+        "date": {
+          "start": "1899-05-04",
+          "precision": "day"
+        },
+        "lens": "everyday",
+        "kind": "context",
+        "form": "newspaper",
+        "headline": "At three o’clock the streetcar moves",
+        "context": "The next day’s newspaper reported the electric streetcar trial of 4 May. The short notice recorded the time and the crowd.",
+        "place": {
+          "name": "Heunginjimun (East Gate), Hanseong / Seoul",
+          "coord": {
+            "lat": 37.571,
+            "lng": 127.01
+          }
+        },
+        "provenance": {
+          "sourceId": "ko-hwang-tram-1899",
+          "citationDetail": "5 May 1899, p. 2, col. 2, miscellaneous news, 電車試行. Original-script article transcript under 본문정보 dates the trial to yesterday at three in the afternoon. NLK CNTS-00093700606.",
+          "certainty": "V"
+        }
+      },
+      {
+        "id": "seoul-incheon-railway-1899",
+        "chapterId": "city-distance-1871-1899",
+        "regionId": "korea",
+        "date": {
+          "start": "1899-09-18",
+          "precision": "day"
+        },
+        "lens": "everyday",
+        "kind": "context",
+        "form": "newspaper",
+        "headline": "Through the carriage window to Incheon",
+        "context": "The newspaper account reconstructs the journey to Incheon on 18 September. Visitors from the capital boarded at Yeongdeungpo.",
+        "place": {
+          "name": "Yeongdeungpo, on the Incheon–Noryangjin railway",
+          "coord": {
+            "lat": 37.52,
+            "lng": 126.91
+          }
+        },
+        "provenance": {
+          "sourceId": "ko-tongnip-rail-1899",
+          "citationDetail": "19 September 1899, p. 3, col. 3, 쳘도 업 례식, original-script text under 본문정보. The report gives the opening as the previous day, the Yeongdeungpo departure time and three classes. NLK CNTS-00098979980.",
+          "certainty": "V"
+        }
+      }
+    ]
+  }
+}
