@@ -279,6 +279,21 @@ js += 'const MOVE_TODAY=' + json.dumps(move_today, ensure_ascii=False, separator
 js += 'const HIST_PICS=' + json.dumps(pics, ensure_ascii=False, separators=(',', ':')) + ';\n'
 js += 'const WONDER_ART=' + json.dumps({k: {'n': v['n'], 'w': v['w'], 'p': v['p']} for k, v in art.items()}, ensure_ascii=False, separators=(',', ':')) + ';\n'
 js += 'const HIST_ASSETS={};\n'
+# Supplemental illustrated episodes keep the core history and media datasets independently mergeable.
+picture_events = []
+for entry in json.loads((V34 / 'picture_events.json').read_text(encoding='utf-8')):
+    row = event_row(entry, 3, 'illustrated episode')
+    if row is None or row['id'] in seen_ev:
+        raise ValueError(f"Invalid or duplicate illustrated episode: {entry.get('id')}")
+    picture_events.append(row)
+    seen_ev.add(row['id'])
+for key, pic in pics.items():
+    target = pic['for'].get('event')
+    if target and target not in seen_ev:
+        raise ValueError(f"Picture {key} refers to missing event {target}")
+js += 'HISTORY.events.push(...' + json.dumps(picture_events, ensure_ascii=False, separators=(',', ':')) + ');\n'
+js += 'HISTORY.events.sort((a,b)=>a.from-b.from);\n'
+events.extend(picture_events)
 (root / 'src' / 'data_history.js').write_text(js, encoding='utf-8')
 print(f"wrote src/data_history.js: {len(centuries)} centuries ({n_life} with their life), {len(events)} events ({sum(1 for e in events if e.get('route'))} with routes, {sum(1 for e in events if e.get('when'))} paced; tiers {sum(1 for e in events if e['tier']==1)}/{sum(1 for e in events if e['tier']==2)}/{sum(1 for e in events if e['tier']==3)}), {len(wonders)} wonders ({sum(1 for w in wonders if w['art'])} drawn), {len(people)} people ({n_works} with works), {len(cities)} cities, population {len(pop.get('world') or [])} points{' + projection' if pop.get('proj') else ''}, today {len(today['conflicts'])} conflicts and {len(today['events'])} events, {len(move_today)} movements' owners, {len(pics)} pictures, {len(years)} border years; {len(js)//1024} KB")
 for h in held[:40]: print('  held back:', h)
