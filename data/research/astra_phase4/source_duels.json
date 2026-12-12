@@ -1636,7 +1636,7 @@
     {
       "id": "duel-1821-extra",
       "decade": 1821,
-      "relation": "contradiction",
+      "relation": "exclusion",
       "title": {
         "ru": "Орест Сомов. Что следователь уже решил за допрашиваемого?",
         "en": "Orest Somov. What had the investigator already decided?"
@@ -3563,12 +3563,12 @@
         "en": "Why does one exception matter?"
       },
       "answer": {
-        "ru": "Если общее утверждение относится ко всем обитателям, рассказ Грина о собственном опыте прямо его оспаривает. Паркер сохранил обе версии в отчёте.",
-        "en": "If the general claim covers all inmates, Green’s account of his own experience directly challenges it. Parker preserved both versions."
+        "ru": "Сводка и рассказ Грина не являются прямым логическим противоречием: формула «все свидетели, кроме одного» допускает именно такого исключительного свидетеля. Пара показывает, как агрегированный вывод скрывает отдельное показание.",
+        "en": "The summary and Green’s account are not a direct logical contradiction: ‘all but one’ allows exactly such an exceptional witness. The pair shows how an aggregate conclusion can hide an individual statement."
       },
       "limit": {
-        "ru": "5 августа отчёт отправлен, в марте его цитирует Кристи. Обе версии дошли в одном пересказе. Из него не узнать рацион каждого.",
-        "en": "The report was sent on 5 August and quoted by Christie in March. Both versions reach us via one summary. It cannot recover each inmate’s diet."
+        "ru": "5 августа отчёт отправлен, в марте его цитирует Кристи. Сводка и исключительное показание дошли в одном пересказе. Из него не узнать рацион каждого.",
+        "en": "The report was sent on 5 August and quoted by Christie in March. The aggregate and the exceptional statement reach us via one summary. It cannot recover each inmate’s diet."
       },
       "sources": [
         "duel-src-early-parker",

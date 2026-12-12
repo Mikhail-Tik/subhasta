@@ -30,12 +30,12 @@
       "bytes": 52735
     },
     "exam_mappings": {
-      "sha256": "b33bd37e85ea3c2c9aed0e22d888435124e878dd861e4b93095d445886098ea1",
-      "bytes": 344095
+      "sha256": "877544adc7ccfe0eec72709e089d4413379aaa034afe5f17c2307eae50eec842",
+      "bytes": 343974
     },
     "exam_quests": {
-      "sha256": "0680f8f273ba5de4e9cff1bebbbd013bcd7dddfd9705c0f7dc1a568ad6393d9d",
-      "bytes": 509478
+      "sha256": "57632242377d68a8b87c176c98f43189d03ba3fb5f5aaa671a520719769fbba9",
+      "bytes": 509499
     },
     "city_walks": {
       "sha256": "ec2993daa6c32fc6f05ea558e04c469c64b74e1d7dce3187f5ceaa5828226ff4",
@@ -62,8 +62,8 @@
       "bytes": 25122
     },
     "source_duels": {
-      "sha256": "9acd9da0ac3b2a66a513ce61467c85aa9b44006487a589ca865f8d80b5fe3aba",
-      "bytes": 324238
+      "sha256": "f04e1f108e0ca015f0bab265827798d0454311c2aba82b9f9ccb9e026b24559a",
+      "bytes": 324542
     },
     "museum_catalogue": {
       "sha256": "fb6a2259e268408302767da19d47f63206c08614dbba0633a67badcb7293745e",
@@ -124,8 +124,8 @@
     "trailSteps": 310,
     "trackedWithIdentifier": 47,
     "sourceComparisons": {
-      "contradiction": 43,
-      "exclusion": 1,
+      "contradiction": 42,
+      "exclusion": 2,
       "interpretation": 6,
       "scope": 4
     },
@@ -146,7 +146,7 @@
       "history": 190,
       "literature": 40
     },
-    "artsTopics": 125,
+    "artsTopics": 120,
     "topicMatches": 155,
     "assessedBySkill": {
       "chronology": 31,
@@ -346,6 +346,7 @@
       {
         "id": "map-e-ice",
         "shared": [
+          "state-ice",
           "state-novgorod",
           "state-livonian"
         ]
@@ -353,12 +354,14 @@
       {
         "id": "map-next-ice-place",
         "shared": [
+          "state-ice",
           "state-novgorod"
         ]
       },
       {
         "id": "map-o-ice-text",
         "shared": [
+          "state-ice",
           "state-novgorod",
           "state-livonian"
         ]
@@ -366,7 +369,8 @@
       {
         "id": "map-v6-chronicles",
         "shared": [
-          "state-novgorod"
+          "state-novgorod",
+          "state-ice"
         ]
       }
     ],

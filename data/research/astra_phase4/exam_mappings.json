@@ -2456,8 +2456,7 @@
       "links": [
         "letters-pushkin",
         "letters-lermontov"
-      ],
-      "arts": true
+      ]
     },
     {
       "id": "map-next-song-ivan",
@@ -2682,8 +2681,7 @@
         "letters-turgenev",
         "letters-hunter",
         "letters-memoirs"
-      ],
-      "arts": true
+      ]
     },
     {
       "id": "map-next-white-nights",
@@ -2905,10 +2903,8 @@
       ],
       "links": [
         "letters-pushkin",
-        "letters-mikhailovskoe",
-        "art-peace"
-      ],
-      "arts": true
+        "letters-mikhailovskoe"
+      ]
     },
     {
       "id": "map-next-volga-lyric",
@@ -3160,8 +3156,7 @@
       "links": [
         "letters-turgenev",
         "letters-lermontov"
-      ],
-      "arts": true
+      ]
     },
     {
       "id": "map-next-sennaya-hearsay",
@@ -3392,8 +3387,7 @@
         "letters-war-peace",
         "letters-inspector",
         "letters-gogol"
-      ],
-      "arts": true
+      ]
     },
     {
       "id": "map-next-two-oaks",

@@ -425,3 +425,28 @@ test('numbered FIPI exercises have distinct educational targets and a direct way
     assert.ok(rows.some(m=>m.links.includes(e.id)),e.id);
   }
 });
+
+test('numbered exam exercises cite both a topic guide and task-format evidence',()=>{
+  const topic=new Set([
+    'exam-src-e1','exam-src-e2','exam-src-e3','exam-src-e4','exam-src-e6',
+    'exam-src-o1','exam-src-o2','exam-src-o3','exam-src-o4','exam-src-o5',
+    'exam-src-next-e-terms','exam-src-next-o-terms','exam-src-next-o-schism','exam-src-next-o-senate',
+    'exam-src-next-le1','exam-src-next-le2','exam-src-next-lo1','exam-src-next-lo2','exam-src-next-lo3'
+  ]);
+  const format=new Set([
+    'exam-src-et','exam-src-ec','exam-src-evar','exam-src-fipivar','exam-src-ot','exam-src-oc',
+    'exam-src-next-e-term','exam-src-next-o-term','exam-src-next-lem','exam-src-next-lom'
+  ]);
+  const numbered=a.list('mappings').filter(m=>m.exam!=='vpr'&&Number.isInteger(m.task));
+  assert.equal(numbered.length,153);
+  for(const m of numbered){
+    assert.ok(m.sources.some(id=>topic.has(id)),`${m.id}: topic guide`);
+    assert.ok(m.sources.some(id=>format.has(id)),`${m.id}: task format`);
+  }
+});
+
+test('source-forensics quests link every requested anchor epoch directly',()=>{
+  const anchors=['state-baptism','state-ice','state-crowning','state-kazan','state-founding','state-poltava'];
+  const quests=a.list('quest_hooks').filter(q=>q.mode==='source-forensics');
+  for(const id of anchors)assert.ok(quests.some(q=>q.links.includes(id)),id);
+});
