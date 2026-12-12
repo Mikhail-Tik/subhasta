@@ -343,12 +343,23 @@ test('every collection visit distinguishes the street, holder and peer after exp
     }
     assert.equal(v.visit.walk[1],venue.id);
     assert.notEqual(v.visit.walk[0],venue.id);
+    assert.notEqual(v.visit.walk[0],v.visit.peer);
     assert.ok(v.visit.separationM>0 && v.visit.separationM<=2200);
     for(const route of v.routes){
       const r=a.get(route.id);
       assert.equal(a.kind(r.id),'walking_routes');
       if(route.reason==='stop')assert.ok(r.steps.some(s=>s.place===venue.id));
-      else assert.equal(a.get(r.exhibit).holder,venue.id);
+      else if(route.reason==='exhibit')assert.equal(a.get(r.exhibit).holder,venue.id);
+      else {
+        assert.equal(route.reason,'linked');
+        assert.ok((venue.links??[]).includes(r.id)||v.inventory.some(row=>(a.get(row.id).links??[]).includes(r.id))||(r.links??[]).includes(venue.id));
+      }
+    }
+    const peerHasObjects=all.some(x=>x.holder===v.visit.peer);
+    for(const lang of ['ru','en']){
+      const prompt=v.visit.steps[3].prompt[lang];
+      if(peerHasObjects)assert.match(prompt,lang==='ru'?/хранителя/:/custodian/);
+      else assert.match(prompt,lang==='ru'?/контекстное учреждение/:/contextual institution/);
     }
     const d=a.compose(venue.id), copy=a.compose();
     copy.restore(d.export());

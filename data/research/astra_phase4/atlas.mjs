@@ -152,11 +152,13 @@ export function makeAtlas(packs) {
       custodian:w.custodian??null
     }));
     const custody=works.filter(w=>w.custodian===id && w.holder!==id).map(x=>x.id);
+    const explicitRoutes=new Set([...(venue.links??[]),...held.flatMap(w=>w.links??[])]);
     const routes=list('walking_routes').flatMap(r=>{
       const stop=r.steps.some(s=>s.place===id);
       const exhibit=held.some(w=>w.id===r.exhibit);
-      if(!stop&&!exhibit)return [];
-      return [{id:r.id,reason:stop?'stop':'exhibit',guided:canCompose(r.id)}];
+      const linked=explicitRoutes.has(r.id)||(r.links??[]).includes(id);
+      if(!stop&&!exhibit&&!linked)return [];
+      return [{id:r.id,reason:stop?'stop':exhibit?'exhibit':'linked',guided:canCompose(r.id)}];
     });
     const trails=list('provenance_trails').filter(t=>held.some(w=>w.id===t.artifact)).map(t=>t.id);
     const start=get(plan.start);
@@ -165,6 +167,12 @@ export function makeAtlas(packs) {
     // Approximate, straight-line only. Never derive travel times or street directions from pins.
     const meters=6371008.8*rad*Math.hypot(a.lat-b.lat,(a.lng-b.lng)*Math.cos((a.lat+b.lat)*rad/2));
     must(meters>10 && meters<2200,'Check walking anchors '+id);
+    const peerHasObjects=works.some(w=>w.holder===peer.id);
+    const peerPrompt=peerHasObjects
+      ? {ru:'Сопоставьте с точкой «'+peer.title.ru+'». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.',
+         en:'Compare with '+peer.title.en+'. Choose one more source for the display, name its custodian and explain what it adds to your first observation.'}
+      : {ru:'Сопоставьте с точкой «'+peer.title.ru+'». Это контекстное учреждение или место без предмета в текущей выборке. Объясните, что его история добавляет к первому наблюдению.',
+         en:'Compare with '+peer.title.en+'. This is a contextual institution or place with no object in the current selection. Explain what its history adds to your first observation.'};
     const steps=[
       {target:start.id,place:start.id,sources:start.sources,minutes:3,
        prompt:{ru:'Сравните место «'+start.title.ru+'» с источником. Назовите одну деталь, которую можно наблюдать сегодня, и одну, которую можно установить только по документу.',
@@ -173,9 +181,7 @@ export function makeAtlas(packs) {
        prompt:{ru:'Найдите здание по адресу. Какую веху в жизни учреждения обозначает дата в карточке? Отделите её от истории нынешнего здания.',
          en:'Find the address. Which institutional milestone does the date mark? Distinguish it from the history of the present building.'}},
       {target:focus.id,place:focus.holder,sources:focus.sources,minutes:6,prompt:plan.prompt},
-      {target:peer.id,place:peer.id,sources:peer.sources,minutes:3,
-       prompt:{ru:'Сопоставьте с точкой «'+peer.title.ru+'». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.',
-         en:'Compare with '+peer.title.en+'. Choose one more source for the display, name its custodian and explain what it adds to your first observation.'}}
+      {target:peer.id,place:peer.id,sources:peer.sources,minutes:3,prompt:peerPrompt}
     ];
     for(const s of steps)must(pin(s.place) && s.sources.length && s.prompt.ru && s.prompt.en,'Invalid visit stop '+id);
     visits.set(id,freeze({institution:id,pin:pin(id),inventory,custody,routes,trails,

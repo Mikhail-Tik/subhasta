@@ -2,8 +2,8 @@
   "version": "1.0",
   "files": {
     "art": {
-      "sha256": "5f3d681a33cf7130950147b73dfeb75ee59edb8e74f8c475a7161d67049c98ee",
-      "bytes": 247269
+      "sha256": "4ebfa2c9a91ce8091c7287d431acf99da7dbde59c7280889a5e61251fae42789",
+      "bytes": 247347
     },
     "collectors": {
       "sha256": "e214c2fefd2c57a0b7c09f53ea83ab70cec6550dc694d78376d3b5c6cd27363d",
@@ -18,12 +18,12 @@
       "bytes": 191061
     },
     "state": {
-      "sha256": "0b1231439772a8556b5cd3b677dd3e8e854da187c56631ae6386660002b07728",
-      "bytes": 175178
+      "sha256": "aff027335de7388e9aa69aeaeffaa5515589e8d9ef48cc37d9369d467b428a46",
+      "bytes": 175289
     },
     "institutions": {
-      "sha256": "6f788e4ba236eedcf088e7ff6cd0ff358c768c279161275721c409bb0276dfbd",
-      "bytes": 159774
+      "sha256": "55f6e1b3eb0d4fce1c1e96bd0deaa9dea6b2d1f67f0d36dd91dbc709bd6b2573",
+      "bytes": 159824
     },
     "sandbox_primitives": {
       "sha256": "4fd08d2ef9185daa86c23185b4060dbd9f7046619e9af8fb60fd587901bd4b4e",
@@ -66,8 +66,8 @@
       "bytes": 324542
     },
     "museum_catalogue": {
-      "sha256": "fb6a2259e268408302767da19d47f63206c08614dbba0633a67badcb7293745e",
-      "bytes": 291428
+      "sha256": "43271caeef0befcf3a842e196ab08d0439f1eb53221dfdbd0a14efd94ebe3292",
+      "bytes": 292288
     }
   },
   "metrics": {
@@ -166,8 +166,8 @@
     "holdings": 144,
     "withNumberAndCatalogue": 132,
     "institutionsWithNumbers": 75,
-    "institutionsWithLinkedRoutes": 23,
-    "institutionsWithGuidedRoutes": 20
+    "institutionsWithLinkedRoutes": 31,
+    "institutionsWithGuidedRoutes": 23
   },
   "targetMap": {
     "RUSSIA.authors.pushkin": [
@@ -3808,8 +3808,8 @@
   },
   "collections": {
     "file": "collection_showcases.json",
-    "sha256": "eda522438fa12de9a15c45a52f35b9341515c653a08e255d27cd612fb8805dbe",
-    "bytes": 345326
+    "sha256": "f1037b13770109a74edf9681c8d351cca1add382e11c25826b282530e08b931a",
+    "bytes": 347749
   },
   "hosts": {
     "1851.fr": {

@@ -1247,7 +1247,7 @@
       ],
       "access": {
         "indexed": 6,
-        "variant": 1
+        "opened": 1
       },
       "action": "existing"
     },

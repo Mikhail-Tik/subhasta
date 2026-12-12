@@ -3016,6 +3016,7 @@
       "creator": "art-monet",
       "holder": "inst-marmottan",
       "inventory": "4014",
+      "identifierType": "inventory",
       "catalog": "art-src-impression",
       "creation": "art-havre",
       "display": {
@@ -3066,6 +3067,7 @@
       "creator": "art-van-gogh",
       "holder": "inst-moma",
       "inventory": "472.1941",
+      "identifierType": "museum-number",
       "catalog": "art-src-starry",
       "creation": "art-remy",
       "display": {

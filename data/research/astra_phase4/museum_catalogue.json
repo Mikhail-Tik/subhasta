@@ -2196,6 +2196,7 @@
       "holder": "inst-tatarstan",
       "catalog": "venue-src-obj-tatarstan",
       "inventory": "НА НМ РТ. Кн. 49. Л. 2 об.",
+      "identifierType": "archival-reference",
       "creation": null,
       "gaps": {
         "ru": "Лист книги известен по публикации. Шифр дан для листа, отдельные номера двух даров требуют проверки.",
@@ -2228,6 +2229,7 @@
       "holder": "inst-izo-rt",
       "catalog": "venue-src-obj-izo-rt",
       "inventory": "Г-2421",
+      "identifierType": "inventory",
       "creation": null,
       "gaps": {
         "ru": "Год дан по карточке листа. Место печати и состояние доски не установлены.",
@@ -2263,6 +2265,7 @@
       "holder": "inst-ngiamz",
       "catalog": "venue-src-obj-ngiamz",
       "inventory": "16082-215-8",
+      "identifierType": "inventory",
       "creation": null,
       "gaps": {
         "ru": "Год выдачи отличен от года сражения. Грамота не удостоверяет получение знака. Доступна публикация текста, автограф отдельно не сверен.",
@@ -2301,6 +2304,7 @@
       "holder": "inst-yar-reserve",
       "catalog": "venue-src-obj-yar-reserve",
       "inventory": "ЯМЗ-2979",
+      "identifierType": "inventory",
       "creation": null,
       "gaps": {
         "ru": "Опора на примечание к статье. Кика РЭМ 5500-67 из того же собрания с близким описанием имеет иной шифр и держателя.",
@@ -2334,6 +2338,7 @@
       "holder": "inst-sokm",
       "catalog": "venue-src-obj-sokm",
       "inventory": "СМ-1734",
+      "identifierType": "inventory",
       "creation": null,
       "gaps": {
         "ru": "СМ-1734 указан в научной статье. Страница Госкаталога для номера 54804425 не открылась. Показ самовара в филиале на карте не подтверждён.",
@@ -2369,6 +2374,7 @@
       "holder": "inst-perm-local",
       "catalog": "venue-src-obj-perm-local",
       "inventory": "ПОКМ-6641/44",
+      "identifierType": "inventory",
       "creation": null,
       "gaps": {
         "ru": "Номинал и происхождение до поступления в музей карточка не уточняет.",
@@ -2403,6 +2409,7 @@
       "holder": "inst-radishchev",
       "catalog": "venue-src-obj-radishchev",
       "inventory": "Ж-240",
+      "identifierType": "inventory",
       "creation": null,
       "gaps": {
         "ru": "В каталоге стоит «1893*». Значение звёздочки в карточке не разъяснено. Название называет порт, место исполнения и путь доставки остаются открытыми.",
@@ -2440,6 +2447,7 @@
       "holder": "inst-saratov-local",
       "catalog": "venue-src-obj-saratov-local",
       "inventory": "СМК 4120",
+      "identifierType": "group",
       "creation": null,
       "gaps": {
         "ru": "Начало XIX века по выводам исследователей. Даты филиграней относятся к бумаге. Полный комплект листов и инвентарная книга отдельно не проверены.",
@@ -2472,8 +2480,9 @@
       ],
       "medium": "ceramics",
       "holder": "inst-vrubel-omsk",
-      "catalog": "venue-src-obj-vrubel-omsk",
+      "catalog": "venue-src-obj-vrubel-omsk-2",
       "inventory": "ООМИИ КП-3354 К-662",
+      "identifierType": "inventory",
       "creation": null,
       "gaps": {
         "ru": "Датировка концом XIX — началом XX века, часть имён формовщиков остаётся под вопросом.",
@@ -2507,6 +2516,7 @@
       "holder": "inst-arseniev",
       "catalog": "venue-src-obj-arseniev",
       "inventory": "Т 7491",
+      "identifierType": "inventory",
       "creation": null,
       "gaps": {
         "ru": "Предположительно рубеж XIX–XX веков. Конкретный бал и точный год изготовления платья не установлены.",
@@ -2539,6 +2549,7 @@
       "holder": "inst-primorye-art",
       "catalog": "venue-src-obj-primorye-art",
       "inventory": "ПКГ КП-940 Ж-235",
+      "identifierType": "inventory",
       "creation": null,
       "gaps": {
         "ru": "Исходную живопись датируют второй половиной XVII — началом XVIII века. XIX век относится к поновлению и переезду собрания. Время поступления в галерею не установлено.",
@@ -2576,6 +2587,7 @@
       "holder": "inst-perm-art",
       "catalog": "venue-src-obj-perm-art",
       "inventory": "ДС-300",
+      "identifierType": "inventory",
       "creation": null,
       "gaps": {
         "ru": "Церковь указана как место бытования. Где работал резчик и кто он, запись не сообщает.",
@@ -2599,6 +2611,7 @@
       },
       "grade": "V",
       "inventory": "ЯМЗ-192",
+      "identifierType": "inventory",
       "holder": "inst-yar-reserve",
       "catalog": "venue-src-obj-yar-sled",
       "creation": null,
@@ -2656,6 +2669,7 @@
       "grade": "V",
       "medium": "painting",
       "inventory": "SK-A-1115",
+      "identifierType": "museum-number",
       "holder": "inst-rijks",
       "catalog": "venue-catalog-rijks",
       "sources": [
@@ -2707,6 +2721,7 @@
       "grade": "V",
       "medium": "textile",
       "inventory": "T.166-1978",
+      "identifierType": "museum-number",
       "holder": "inst-va",
       "catalog": "venue-catalog-va",
       "sources": [
@@ -2732,6 +2747,7 @@
       "grade": "V",
       "medium": "painting",
       "inventory": "P276",
+      "identifierType": "inventory",
       "holder": "inst-wallace",
       "catalog": "venue-catalog-wallace",
       "sources": [
@@ -2757,6 +2773,7 @@
       "grade": "V",
       "medium": "print",
       "inventory": "DG1959/98",
+      "identifierType": "inventory",
       "holder": "inst-albertina",
       "catalog": "venue-catalog-albertina",
       "sources": [
@@ -2782,6 +2799,7 @@
       "grade": "S",
       "medium": "painting",
       "inventory": "4357",
+      "identifierType": "inventory",
       "holder": "inst-belvedere",
       "catalog": "venue-catalog-belvedere",
       "sources": [
@@ -2807,6 +2825,7 @@
       "grade": "S",
       "medium": "painting",
       "inventory": "P000749",
+      "identifierType": "inventory",
       "holder": "inst-prado",
       "catalog": "venue-catalog-prado",
       "sources": [
@@ -2833,6 +2852,7 @@
       "grade": "V",
       "medium": "painting",
       "inventory": "1963.10.96",
+      "identifierType": "accession",
       "holder": "inst-nga",
       "catalog": "venue-catalog-nga",
       "sources": [
@@ -2885,6 +2905,7 @@
       "grade": "S",
       "medium": "painting",
       "inventory": "56.147",
+      "identifierType": "accession",
       "holder": "inst-mfa-boston",
       "catalog": "venue-catalog-mfa-boston",
       "sources": [
@@ -2910,6 +2931,7 @@
       "grade": "V",
       "medium": "painting",
       "inventory": "1947.196",
+      "identifierType": "accession",
       "holder": "inst-cleveland",
       "catalog": "venue-catalog-cleveland",
       "sources": [
@@ -2935,6 +2957,7 @@
       "grade": "S",
       "medium": "painting",
       "inventory": "90.PA.20",
+      "identifierType": "museum-number",
       "holder": "inst-getty",
       "catalog": "venue-catalog-getty",
       "sources": [
@@ -4182,7 +4205,7 @@
     {
       "institution": "inst-rodin",
       "focus": "venue-item-rodin",
-      "peer": "inst-orsay",
+      "peer": "inst-bnf",
       "prompt": {
         "ru": "Что фотограф оставил в кадре рядом с Роденом? Как отличить снимок мастерской от учётной карточки скульптуры?",
         "en": "What did the photographer frame beside Rodin? Distinguish a studio photograph from a sculpture record."
@@ -4457,12 +4480,12 @@
         "ru": "По каким размерам можно узнать уменьшенное повторение портрета? Почему для даты оставлена верхняя граница?",
         "en": "Which dimensions identify the smaller version of the portrait? Why is there only an upper date limit?"
       },
-      "start": "inst-ngiamz"
+      "start": "region-tower"
     },
     {
       "institution": "region-inst-yaroslavl",
       "focus": "venue-item-yaroslavl",
-      "peer": "inst-yar-reserve",
+      "peer": "inst-russian-museum",
       "prompt": {
         "ru": "Что изменилось в атрибуции портрета после чтения оборота холста? Внесите обе версии в этикетку.",
         "en": "How did reading the back of the canvas change the sitter’s attribution? Include both versions in the label."
@@ -4472,7 +4495,7 @@
     {
       "institution": "region-inst-yekaterinburg",
       "focus": "venue-item-yekaterinburg",
-      "peer": "inst-sokm",
+      "peer": "region-inst-yaroslavl",
       "prompt": {
         "ru": "Укажите обе датировки портрета. Что говорит музейный отчёт и как их можно проверить по семейной истории?",
         "en": "Give both dates for the portrait. What does the museum report say and how could the family history help?"
@@ -4537,12 +4560,12 @@
         "ru": "Как приписка на голубом листе связывает награду за Лейпциг с семейным архивом? Укажите, где возможна только гипотеза.",
         "en": "How does the note on blue paper connect a Leipzig award with a family archive? Mark any inference."
       },
-      "start": "region-inst-nizhny"
+      "start": "region-tower"
     },
     {
       "institution": "inst-yar-reserve",
       "focus": "venue-item-yar-sled",
-      "peer": "region-inst-yaroslavl",
+      "peer": "inst-perm-art",
       "prompt": {
         "ru": "Какие звери вырезаны на санках? Сопоставьте длину и происхождение с подписью под изображением.",
         "en": "Identify the animals on the sled. Check its length and origin against the image caption."
@@ -4562,7 +4585,7 @@
     {
       "institution": "inst-perm-art",
       "focus": "venue-item-perm-art",
-      "peer": "inst-perm-local",
+      "peer": "inst-primorye-art",
       "prompt": {
         "ru": "Почему так важна глубина резного ангела? Сравните размеры с фотографией и определите, что скрывает вид спереди.",
         "en": "Why does the depth of the carved angel matter? Compare the measurements with the photograph and identify what a frontal view hides."
@@ -4592,7 +4615,7 @@
     {
       "institution": "inst-saratov-local",
       "focus": "venue-item-saratov-local",
-      "peer": "inst-radishchev",
+      "peer": "inst-nlr",
       "prompt": {
         "ru": "Покажите, как два списка одного сочинения сосуществуют под общим шифром. Какие страницы различают рукописи?",
         "en": "How can two copies of one text share a reference? Which leaves tell the manuscripts apart?"
@@ -4602,7 +4625,7 @@
     {
       "institution": "inst-arseniev",
       "focus": "venue-item-arseniev",
-      "peer": "inst-primorye-art",
+      "peer": "inst-yar-reserve",
       "prompt": {
         "ru": "Как музей связал маскарадное платье с Александрой Шевелёвой? Найдите в описании след самой владелицы.",
         "en": "How does the museum connect the costume to Alexandra Shevelyova? Find evidence for its owner in the description."
@@ -4612,7 +4635,7 @@
     {
       "institution": "inst-primorye-art",
       "focus": "venue-item-primorye-art",
-      "peer": "inst-arseniev",
+      "peer": "inst-sokm",
       "prompt": {
         "ru": "Что видно на макроснимке иконы из собрания Поносова? Отделите вывод по изображению от истории коллекции.",
         "en": "What does a close-up of the icon from Ponosov’s collection reveal? Separate visual evidence from collecting history."
@@ -4712,7 +4735,7 @@
     {
       "institution": "inst-nga",
       "focus": "venue-work-nga",
-      "peer": "inst-loc",
+      "peer": "inst-aic",
       "prompt": {
         "ru": "Как письмо 1930 года помогает проверить сделку 1896-го? Отделите дату доказательства от перехода картины.",
         "en": "How does a 1930 letter bear on an 1896 sale? Distinguish the evidence date from the transfer date."

@@ -621,6 +621,16 @@
       "custody": [],
       "routes": [
         {
+          "id": "walk-senate",
+          "reason": "linked",
+          "guided": true
+        },
+        {
+          "id": "walk-university",
+          "reason": "linked",
+          "guided": true
+        },
+        {
           "id": "walk-nevsky",
           "reason": "stop",
           "guided": true
@@ -866,6 +876,11 @@
           "id": "walk-volkhonka",
           "reason": "stop",
           "guided": true
+        },
+        {
+          "id": "walk-palace",
+          "reason": "linked",
+          "guided": true
         }
       ],
       "trails": [
@@ -980,6 +995,11 @@
       ],
       "custody": [],
       "routes": [
+        {
+          "id": "state-epochs",
+          "reason": "linked",
+          "guided": false
+        },
         {
           "id": "walk-red-square",
           "reason": "stop",
@@ -1162,7 +1182,13 @@
         }
       ],
       "custody": [],
-      "routes": [],
+      "routes": [
+        {
+          "id": "letters-tolstoy-route",
+          "reason": "linked",
+          "guided": true
+        }
+      ],
       "trails": [
         "letters-gospel-trail"
       ],
@@ -1312,14 +1338,19 @@
           "id": "institutions-codex",
           "grade": "V",
           "inventory": "F.п.I.5",
-          "identifierType": null,
+          "identifierType": "shelfmark",
           "catalog": "institutions-src-nlr-3",
-          "url": "https://expositions.nlr.ru/facsimile/OstromirGospel/RA5320/prosmotr",
+          "url": "https://expositions.nlr.ru/facsimile/OstromirGospel/RA5320/prosmotr?list=1&t=one",
           "custodian": null
         }
       ],
       "custody": [],
       "routes": [
+        {
+          "id": "state-epochs",
+          "reason": "linked",
+          "guided": false
+        },
         {
           "id": "state-rail",
           "reason": "stop",
@@ -1445,6 +1476,11 @@
       "custody": [],
       "routes": [
         {
+          "id": "walk-volkhonka",
+          "reason": "linked",
+          "guided": true
+        },
+        {
           "id": "walk-red-square",
           "reason": "stop",
           "guided": true
@@ -1547,7 +1583,13 @@
         }
       ],
       "custody": [],
-      "routes": [],
+      "routes": [
+        {
+          "id": "walk-university",
+          "reason": "linked",
+          "guided": true
+        }
+      ],
       "trails": [],
       "visit": {
         "format": "walk-and-compare",
@@ -1644,6 +1686,11 @@
       ],
       "custody": [],
       "routes": [
+        {
+          "id": "science-antarctica",
+          "reason": "linked",
+          "guided": false
+        },
         {
           "id": "region-kazan",
           "reason": "stop",
@@ -2362,7 +2409,7 @@
           "id": "art-starry",
           "grade": "V",
           "inventory": "472.1941",
-          "identifierType": null,
+          "identifierType": "museum-number",
           "catalog": "art-src-starry",
           "url": "https://www.moma.org/collection/works/79802?locale=en",
           "custodian": null
@@ -2460,7 +2507,7 @@
           "id": "art-impression",
           "grade": "V",
           "inventory": "4014",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "art-src-impression",
           "url": "https://www.marmottan.fr/notice/4014/",
           "custodian": null
@@ -2578,7 +2625,7 @@
         "separationM": 950,
         "focus": "venue-item-rodin",
         "focusHolder": "inst-rodin",
-        "peer": "inst-orsay",
+        "peer": "inst-bnf",
         "related": false,
         "steps": [
           {
@@ -2621,17 +2668,18 @@
             }
           },
           {
-            "target": "inst-orsay",
-            "place": "inst-orsay",
+            "target": "inst-bnf",
+            "place": "inst-bnf",
             "sources": [
-              "institutions-src-orsay",
-              "institutions-src-pushkin-museum-3",
-              "institutions-geo-orsay"
+              "institutions-src-bnf",
+              "institutions-src-bnf-2",
+              "institutions-geo-bnf",
+              "address-bnf"
             ],
             "minutes": 3,
             "prompt": {
-              "ru": "Сопоставьте с точкой «Музей Орсе». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
-              "en": "Compare with Musée d’Orsay. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
+              "ru": "Сопоставьте с точкой «Национальная библиотека Франции, Ришельё». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
+              "en": "Compare with Bibliothèque nationale de France, Richelieu. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
             }
           }
         ]
@@ -2969,6 +3017,11 @@
       "custody": [],
       "routes": [
         {
+          "id": "letters-seagull-route",
+          "reason": "linked",
+          "guided": false
+        },
+        {
           "id": "walk-theatre",
           "reason": "stop",
           "guided": true
@@ -3192,7 +3245,18 @@
         }
       ],
       "custody": [],
-      "routes": [],
+      "routes": [
+        {
+          "id": "letters-walk-45",
+          "reason": "linked",
+          "guided": true
+        },
+        {
+          "id": "walk-dostoevsky",
+          "reason": "linked",
+          "guided": true
+        }
+      ],
       "trails": [],
       "visit": {
         "format": "walk-and-compare",
@@ -3309,7 +3373,13 @@
         }
       ],
       "custody": [],
-      "routes": [],
+      "routes": [
+        {
+          "id": "science-beagle-route",
+          "reason": "linked",
+          "guided": false
+        }
+      ],
       "trails": [],
       "visit": {
         "format": "walk-and-compare",
@@ -3875,7 +3945,13 @@
         }
       ],
       "custody": [],
-      "routes": [],
+      "routes": [
+        {
+          "id": "science-circumnavigation",
+          "reason": "linked",
+          "guided": false
+        }
+      ],
       "trails": [],
       "visit": {
         "format": "walk-and-compare",
@@ -4051,8 +4127,8 @@
             ],
             "minutes": 3,
             "prompt": {
-              "ru": "Сопоставьте с точкой «Дом Виктора Гюго на Гернси». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
-              "en": "Compare with Hauteville House, Victor Hugo’s home on Guernsey. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
+              "ru": "Сопоставьте с точкой «Дом Виктора Гюго на Гернси». Это контекстное учреждение или место без предмета в текущей выборке. Объясните, что его история добавляет к первому наблюдению.",
+              "en": "Compare with Hauteville House, Victor Hugo’s home on Guernsey. This is a contextual institution or place with no object in the current selection. Explain what its history adds to your first observation."
             }
           }
         ]
@@ -4192,7 +4268,13 @@
         }
       ],
       "custody": [],
-      "routes": [],
+      "routes": [
+        {
+          "id": "state-assemblies",
+          "reason": "linked",
+          "guided": false
+        }
+      ],
       "trails": [],
       "visit": {
         "format": "walk-and-compare",
@@ -4322,6 +4404,11 @@
       ],
       "custody": [],
       "routes": [
+        {
+          "id": "state-epochs",
+          "reason": "linked",
+          "guided": false
+        },
         {
           "id": "state-witnesses",
           "reason": "stop",
@@ -4628,7 +4715,7 @@
           "id": "state-poster",
           "grade": "V",
           "inventory": "Do 57/250",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "state-src-proclaim",
           "url": "https://www.dhm.de/lemo/bestand/objekt/kaiserproklamation-an-das-deutsche-volk-1871",
           "custodian": null
@@ -4637,7 +4724,7 @@
           "id": "state-drawing",
           "grade": "V",
           "inventory": "1988/532",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "state-src-werner",
           "url": "https://www.dhm.de/lemo/bestand/objekt/kaiserproklamation-im-spiegelsaal-von-versailles-1871-1878",
           "custodian": null
@@ -4820,8 +4907,8 @@
             ],
             "minutes": 3,
             "prompt": {
-              "ru": "Сопоставьте с точкой «Дом Виктора Гюго на Гернси». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
-              "en": "Compare with Hauteville House, Victor Hugo’s home on Guernsey. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
+              "ru": "Сопоставьте с точкой «Дом Виктора Гюго на Гернси». Это контекстное учреждение или место без предмета в текущей выборке. Объясните, что его история добавляет к первому наблюдению.",
+              "en": "Compare with Hauteville House, Victor Hugo’s home on Guernsey. This is a contextual institution or place with no object in the current selection. Explain what its history adds to your first observation."
             }
           }
         ]
@@ -4948,7 +5035,13 @@
         }
       ],
       "custody": [],
-      "routes": [],
+      "routes": [
+        {
+          "id": "state-epochs",
+          "reason": "linked",
+          "guided": false
+        }
+      ],
       "trails": [],
       "visit": {
         "format": "walk-and-compare",
@@ -5038,14 +5131,20 @@
           "id": "state-fischhof-pencil",
           "grade": "V",
           "inventory": "89519",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "state-src-wien-art",
           "url": "https://sammlung.wienmuseum.at/objekt/497-die-ansprache-des-arztes-adolf-fischhof-im-hof-des-landhauses-am-13-maerz-1848/",
           "custodian": null
         }
       ],
       "custody": [],
-      "routes": [],
+      "routes": [
+        {
+          "id": "state-assemblies",
+          "reason": "linked",
+          "guided": false
+        }
+      ],
       "trails": [],
       "visit": {
         "format": "walk-and-compare",
@@ -5365,26 +5464,26 @@
         "grade": "U",
         "minutes": 15,
         "walk": [
-          "inst-ngiamz",
+          "region-tower",
           "region-inst-nizhny"
         ],
-        "separationM": 200,
+        "separationM": 500,
         "focus": "venue-item-nizhny",
         "focusHolder": "region-inst-nizhny",
         "peer": "inst-ngiamz",
         "related": false,
         "steps": [
           {
-            "target": "inst-ngiamz",
-            "place": "inst-ngiamz",
+            "target": "region-tower",
+            "place": "region-tower",
             "sources": [
-              "venue-src-ngiamz",
-              "venue-src-ngiamz-2"
+              "region-src-nghm",
+              "region-src-tower-map"
             ],
             "minutes": 3,
             "prompt": {
-              "ru": "Сравните место «Нижегородский государственный историко-архитектурный музей-заповедник» с источником. Назовите одну деталь, которую можно наблюдать сегодня, и одну, которую можно установить только по документу.",
-              "en": "Compare Nizhny Novgorod State Museum of History and Architecture with the source. Name one feature visible today and one that requires a document."
+              "ru": "Сравните место «Дмитриевская башня Нижегородского кремля» с источником. Назовите одну деталь, которую можно наблюдать сегодня, и одну, которую можно установить только по документу.",
+              "en": "Compare Dmitriyevskaya Tower of the Nizhny Novgorod Kremlin with the source. Name one feature visible today and one that requires a document."
             }
           },
           {
@@ -5474,7 +5573,7 @@
         "separationM": 950,
         "focus": "venue-item-yaroslavl",
         "focusHolder": "region-inst-yaroslavl",
-        "peer": "inst-yar-reserve",
+        "peer": "inst-russian-museum",
         "related": false,
         "steps": [
           {
@@ -5518,16 +5617,17 @@
             }
           },
           {
-            "target": "inst-yar-reserve",
-            "place": "inst-yar-reserve",
+            "target": "inst-russian-museum",
+            "place": "inst-russian-museum",
             "sources": [
-              "venue-src-yar-reserve",
-              "venue-src-yar-reserve-2"
+              "institutions-src-russian-museum",
+              "institutions-src-russian-museum-2",
+              "institutions-geo-russian-museum"
             ],
             "minutes": 3,
             "prompt": {
-              "ru": "Сопоставьте с точкой «Ярославский государственный историко-архитектурный и художественный музей-заповедник». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
-              "en": "Compare with Yaroslavl State Museum of History, Architecture and Art. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
+              "ru": "Сопоставьте с точкой «Государственный Русский музей». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
+              "en": "Compare with State Russian Museum. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
             }
           }
         ]
@@ -5572,6 +5672,11 @@
           "id": "region-yekaterinburg",
           "reason": "stop",
           "guided": true
+        },
+        {
+          "id": "dillon-route",
+          "reason": "linked",
+          "guided": false
         }
       ],
       "trails": [],
@@ -5586,7 +5691,7 @@
         "separationM": 600,
         "focus": "venue-item-yekaterinburg",
         "focusHolder": "region-inst-yekaterinburg",
-        "peer": "inst-sokm",
+        "peer": "region-inst-yaroslavl",
         "related": false,
         "steps": [
           {
@@ -5630,16 +5735,18 @@
             }
           },
           {
-            "target": "inst-sokm",
-            "place": "inst-sokm",
+            "target": "region-inst-yaroslavl",
+            "place": "region-inst-yaroslavl",
             "sources": [
-              "venue-src-sokm",
-              "venue-src-sokm-2"
+              "region-src-yam",
+              "region-src-yam-address",
+              "region-src-yam-map",
+              "region-src-yam-show"
             ],
             "minutes": 3,
             "prompt": {
-              "ru": "Сопоставьте с точкой «Свердловский областной краеведческий музей имени О. Е. Клера. Музей радио». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
-              "en": "Compare with Sverdlovsk Regional Museum of Local History named after Onisim Kler. Radio Museum. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
+              "ru": "Сопоставьте с точкой «Ярославский художественный музей». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
+              "en": "Compare with Yaroslavl Art Museum. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
             }
           }
         ]
@@ -5981,7 +6088,7 @@
           "id": "venue-item-tatarstan",
           "grade": "S",
           "inventory": "НА НМ РТ. Кн. 49. Л. 2 об.",
-          "identifierType": null,
+          "identifierType": "archival-reference",
           "catalog": "venue-src-obj-tatarstan",
           "url": "https://kazpds.ru/wp-content/uploads/2024/12/234-%D0%9F%D1%80%D0%B0%D0%B2%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9-%D1%81%D0%BE%D0%B1%D0%B5%D1%81%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA-2024-3-1.pdf#page=33",
           "custodian": null
@@ -6077,7 +6184,7 @@
           "id": "venue-item-izo-rt",
           "grade": "V",
           "inventory": "Г-2421",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "venue-src-obj-izo-rt",
           "url": "https://rtgmii.museum.tatar.ru/entity/OBJECT/22570",
           "custodian": null
@@ -6172,7 +6279,7 @@
           "id": "venue-item-ngiamz",
           "grade": "V",
           "inventory": "16082-215-8",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "venue-src-obj-ngiamz",
           "url": "https://www.borodino.ru/wp-content/uploads/2017/08/24_shavenkov.pdf#page=8",
           "custodian": null
@@ -6186,28 +6293,26 @@
         "grade": "U",
         "minutes": 15,
         "walk": [
-          "region-inst-nizhny",
+          "region-tower",
           "inst-ngiamz"
         ],
-        "separationM": 200,
+        "separationM": 700,
         "focus": "venue-item-ngiamz",
         "focusHolder": "inst-ngiamz",
         "peer": "region-inst-nizhny",
         "related": false,
         "steps": [
           {
-            "target": "region-inst-nizhny",
-            "place": "region-inst-nizhny",
+            "target": "region-tower",
+            "place": "region-tower",
             "sources": [
               "region-src-nghm",
-              "region-src-sirotkin",
-              "region-src-sirotkin-map",
-              "region-src-appeal"
+              "region-src-tower-map"
             ],
             "minutes": 3,
             "prompt": {
-              "ru": "Сравните место «Нижегородский государственный художественный музей» с источником. Назовите одну деталь, которую можно наблюдать сегодня, и одну, которую можно установить только по документу.",
-              "en": "Compare Nizhny Novgorod State Art Museum with the source. Name one feature visible today and one that requires a document."
+              "ru": "Сравните место «Дмитриевская башня Нижегородского кремля» с источником. Назовите одну деталь, которую можно наблюдать сегодня, и одну, которую можно установить только по документу.",
+              "en": "Compare Dmitriyevskaya Tower of the Nizhny Novgorod Kremlin with the source. Name one feature visible today and one that requires a document."
             }
           },
           {
@@ -6271,7 +6376,7 @@
           "id": "venue-item-yar-reserve",
           "grade": "S",
           "inventory": "ЯМЗ-2979",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "venue-src-obj-yar-reserve",
           "url": "https://ethnomuseum.ru/files/PDF/Library/%D0%A8%D0%B0%D0%B1%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F/978-5-8064-3675-8.pdf#page=7",
           "custodian": null
@@ -6280,7 +6385,7 @@
           "id": "venue-item-yar-sled",
           "grade": "V",
           "inventory": "ЯМЗ-192",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "venue-src-obj-yar-sled",
           "url": "https://ethnomuseum.ru/files/PDF/Library/%D0%A8%D0%B0%D0%B1%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F/978-5-8064-3675-8.pdf#page=8",
           "custodian": null
@@ -6300,7 +6405,7 @@
         "separationM": 950,
         "focus": "venue-item-yar-sled",
         "focusHolder": "inst-yar-reserve",
-        "peer": "region-inst-yaroslavl",
+        "peer": "inst-perm-art",
         "related": false,
         "steps": [
           {
@@ -6344,18 +6449,17 @@
             }
           },
           {
-            "target": "region-inst-yaroslavl",
-            "place": "region-inst-yaroslavl",
+            "target": "inst-perm-art",
+            "place": "inst-perm-art",
             "sources": [
-              "region-src-yam",
-              "region-src-yam-address",
-              "region-src-yam-map",
-              "region-src-yam-show"
+              "venue-src-perm-art",
+              "venue-src-perm-art-2",
+              "venue-src-perm-art-3"
             ],
             "minutes": 3,
             "prompt": {
-              "ru": "Сопоставьте с точкой «Ярославский художественный музей». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
-              "en": "Compare with Yaroslavl Art Museum. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
+              "ru": "Сопоставьте с точкой «Пермская государственная художественная галерея». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
+              "en": "Compare with Perm State Art Gallery. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
             }
           }
         ]
@@ -6379,7 +6483,7 @@
           "id": "venue-item-sokm",
           "grade": "S",
           "inventory": "СМ-1734",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "venue-src-obj-sokm",
           "url": "https://eurasia-art.ru/art/en/article/download/1233/1871",
           "custodian": null
@@ -6475,7 +6579,7 @@
           "id": "venue-item-perm-art",
           "grade": "V",
           "inventory": "ДС-300",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "venue-src-obj-perm-art",
           "url": "https://bogi.permartmuseum.ru/sculpture/499",
           "custodian": null
@@ -6495,7 +6599,7 @@
         "separationM": 700,
         "focus": "venue-item-perm-art",
         "focusHolder": "inst-perm-art",
-        "peer": "inst-perm-local",
+        "peer": "inst-primorye-art",
         "related": false,
         "steps": [
           {
@@ -6538,16 +6642,15 @@
             }
           },
           {
-            "target": "inst-perm-local",
-            "place": "inst-perm-local",
+            "target": "inst-primorye-art",
+            "place": "inst-primorye-art",
             "sources": [
-              "venue-src-perm-local",
-              "venue-src-perm-local-2"
+              "venue-src-primorye-art"
             ],
             "minutes": 3,
             "prompt": {
-              "ru": "Сопоставьте с точкой «Пермский краеведческий музей». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
-              "en": "Compare with Perm Museum of Local History. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
+              "ru": "Сопоставьте с точкой «Приморская государственная картинная галерея». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
+              "en": "Compare with Primorye State Art Gallery. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
             }
           }
         ]
@@ -6571,7 +6674,7 @@
           "id": "venue-item-perm-local",
           "grade": "V",
           "inventory": "ПОКМ-6641/44",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "venue-src-obj-perm-local",
           "url": "https://museumperm.ru/exhibit/1",
           "custodian": null
@@ -6667,7 +6770,7 @@
           "id": "venue-item-radishchev",
           "grade": "V",
           "inventory": "Ж-240",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "venue-src-obj-radishchev",
           "url": "https://artkatalog.radmuseumart.ru/ru/3728/50447",
           "custodian": null
@@ -6763,7 +6866,7 @@
           "id": "venue-item-saratov-local",
           "grade": "V",
           "inventory": "СМК 4120",
-          "identifierType": null,
+          "identifierType": "group",
           "catalog": "venue-src-obj-saratov-local",
           "url": "https://www.orientalstudies.ru/rus/images/pdf/p_mongolica_17_2016_09_zorin_makarova.pdf#page=8",
           "custodian": null
@@ -6783,7 +6886,7 @@
         "separationM": 1550,
         "focus": "venue-item-saratov-local",
         "focusHolder": "inst-saratov-local",
-        "peer": "inst-radishchev",
+        "peer": "inst-nlr",
         "related": false,
         "steps": [
           {
@@ -6825,16 +6928,20 @@
             }
           },
           {
-            "target": "inst-radishchev",
-            "place": "inst-radishchev",
+            "target": "inst-nlr",
+            "place": "inst-nlr",
             "sources": [
-              "venue-src-radishchev",
-              "venue-src-radishchev-2"
+              "institutions-src-nlr",
+              "institutions-src-nlr-2",
+              "institutions-src-nlr-3",
+              "institutions-geo-nlr",
+              "institutions-src-ostromir",
+              "address-nlr"
             ],
             "minutes": 3,
             "prompt": {
-              "ru": "Сопоставьте с точкой «Саратовский государственный художественный музей имени А. Н. Радищева». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
-              "en": "Compare with Radishchev State Art Museum, Saratov. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
+              "ru": "Сопоставьте с точкой «Российская национальная библиотека». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
+              "en": "Compare with National Library of Russia. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
             }
           }
         ]
@@ -6858,7 +6965,7 @@
           "id": "venue-item-arseniev",
           "grade": "V",
           "inventory": "Т 7491",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "venue-src-obj-arseniev",
           "url": "https://old2.arseniev.org/exhibit/20323/",
           "custodian": null
@@ -6878,7 +6985,7 @@
         "separationM": 200,
         "focus": "venue-item-arseniev",
         "focusHolder": "inst-arseniev",
-        "peer": "inst-primorye-art",
+        "peer": "inst-yar-reserve",
         "related": false,
         "steps": [
           {
@@ -6918,15 +7025,16 @@
             }
           },
           {
-            "target": "inst-primorye-art",
-            "place": "inst-primorye-art",
+            "target": "inst-yar-reserve",
+            "place": "inst-yar-reserve",
             "sources": [
-              "venue-src-primorye-art"
+              "venue-src-yar-reserve",
+              "venue-src-yar-reserve-2"
             ],
             "minutes": 3,
             "prompt": {
-              "ru": "Сопоставьте с точкой «Приморская государственная картинная галерея». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
-              "en": "Compare with Primorye State Art Gallery. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
+              "ru": "Сопоставьте с точкой «Ярославский государственный историко-архитектурный и художественный музей-заповедник». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
+              "en": "Compare with Yaroslavl State Museum of History, Architecture and Art. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
             }
           }
         ]
@@ -6950,7 +7058,7 @@
           "id": "venue-item-primorye-art",
           "grade": "V",
           "inventory": "ПКГ КП-940 Ж-235",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "venue-src-obj-primorye-art",
           "url": "https://journal-gosniir.ru/file.ashx?objid=413231db-1e90-43a6-9c6a-6d79f81bd470#page=25",
           "custodian": null
@@ -6970,7 +7078,7 @@
         "separationM": 200,
         "focus": "venue-item-primorye-art",
         "focusHolder": "inst-primorye-art",
-        "peer": "inst-arseniev",
+        "peer": "inst-sokm",
         "related": false,
         "steps": [
           {
@@ -7010,15 +7118,16 @@
             }
           },
           {
-            "target": "inst-arseniev",
-            "place": "inst-arseniev",
+            "target": "inst-sokm",
+            "place": "inst-sokm",
             "sources": [
-              "venue-src-arseniev"
+              "venue-src-sokm",
+              "venue-src-sokm-2"
             ],
             "minutes": 3,
             "prompt": {
-              "ru": "Сопоставьте с точкой «Музей истории Дальнего Востока имени В. К. Арсеньева». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
-              "en": "Compare with V. K. Arseniev Museum of Far East History. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
+              "ru": "Сопоставьте с точкой «Свердловский областной краеведческий музей имени О. Е. Клера. Музей радио». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
+              "en": "Compare with Sverdlovsk Regional Museum of Local History named after Onisim Kler. Radio Museum. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
             }
           }
         ]
@@ -7042,9 +7151,9 @@
           "id": "venue-item-vrubel-omsk",
           "grade": "V",
           "inventory": "ООМИИ КП-3354 К-662",
-          "identifierType": null,
-          "catalog": "venue-src-obj-vrubel-omsk",
-          "url": "https://cyberleninka.ru/article/n/iz-tridtsati-farforovyh-oskolkov-istoriya-atributsii-vazy-iz-kollektsii-omskogo-muzeya-izobrazitelnyh-iskusstv-imeni-m-a-vrubelya/pdf#page=4",
+          "identifierType": "inventory",
+          "catalog": "venue-src-obj-vrubel-omsk-2",
+          "url": "https://eurasia-art.ru/art/article/download/1131/1692?inline=1",
           "custodian": null
         }
       ],
@@ -7232,7 +7341,7 @@
           "id": "venue-work-rijks",
           "grade": "V",
           "inventory": "SK-A-1115",
-          "identifierType": null,
+          "identifierType": "museum-number",
           "catalog": "venue-catalog-rijks",
           "url": "https://www.rijksmuseum.nl/en/collection/object/The-Battle-of-Waterloo--9fc8b4d132695d9b276b9c92522386f3",
           "custodian": null
@@ -7418,7 +7527,7 @@
           "id": "venue-work-va",
           "grade": "V",
           "inventory": "T.166-1978",
-          "identifierType": null,
+          "identifierType": "museum-number",
           "catalog": "venue-catalog-va",
           "url": "https://www.vam.ac.uk/articles/willam-morris-textiles/",
           "custodian": null
@@ -7511,7 +7620,7 @@
           "id": "venue-work-wallace",
           "grade": "V",
           "inventory": "P276",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "venue-catalog-wallace",
           "url": "https://wallacelive.wallacecollection.org/eMP/eMuseumPlus?module=collection&objectId=65210&service=ExternalInterface&viewType=detailView",
           "custodian": null
@@ -7607,7 +7716,7 @@
           "id": "venue-work-albertina",
           "grade": "V",
           "inventory": "DG1959/98",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "venue-catalog-albertina",
           "url": "https://sammlungenonline.albertina.at/en/objects/87966/mademoiselle-lender-dans-madame-satan",
           "custodian": null
@@ -7705,7 +7814,7 @@
           "id": "venue-work-belvedere",
           "grade": "S",
           "inventory": "4357",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "venue-catalog-belvedere",
           "url": "https://sammlung.belvedere.at/de/objects/8/kaiser-ferdinand-i-von-osterreich",
           "custodian": null
@@ -7803,7 +7912,7 @@
           "id": "venue-work-prado",
           "grade": "S",
           "inventory": "P000749",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "venue-catalog-prado",
           "url": "https://www.defensa.gob.es/documents/2073105/2077100/cehismi-2026-un-paseo-militar-por-el-museo-del-prado.pdf/879a3520-f62b-c326-357a-8c9cd8665ff2?download=true&t=1782363686055&version=1.0#page=163",
           "custodian": null
@@ -7896,7 +8005,7 @@
           "id": "venue-work-nga",
           "grade": "V",
           "inventory": "1963.10.96",
-          "identifierType": null,
+          "identifierType": "accession",
           "catalog": "venue-catalog-nga",
           "url": "https://www.nga.gov/artworks/46571-loge",
           "custodian": null
@@ -7916,7 +8025,7 @@
         "separationM": 1300,
         "focus": "venue-work-nga",
         "focusHolder": "inst-nga",
-        "peer": "inst-loc",
+        "peer": "inst-aic",
         "related": false,
         "steps": [
           {
@@ -7960,19 +8069,16 @@
             }
           },
           {
-            "target": "inst-loc",
-            "place": "inst-loc",
+            "target": "inst-aic",
+            "place": "inst-aic",
             "sources": [
-              "institutions-src-loc",
-              "institutions-src-loc-2",
-              "address-loc",
-              "state-src-suezphoto",
-              "letters-src-memoirs"
+              "venue-src-aic",
+              "venue-src-aic-2"
             ],
             "minutes": 3,
             "prompt": {
-              "ru": "Сопоставьте с точкой «Библиотека Конгресса США». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
-              "en": "Compare with Library of Congress. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
+              "ru": "Сопоставьте с точкой «Чикагский институт искусств». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
+              "en": "Compare with Art Institute of Chicago. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
             }
           }
         ]
@@ -8090,7 +8196,7 @@
           "id": "venue-work-mfa-boston",
           "grade": "S",
           "inventory": "56.147",
-          "identifierType": null,
+          "identifierType": "accession",
           "catalog": "venue-catalog-mfa-boston",
           "url": "https://collections.mfa.org/objects/33556/la-japonaise-camille-monet-in-japanese-costume",
           "custodian": null
@@ -8188,7 +8294,7 @@
           "id": "venue-work-cleveland",
           "grade": "V",
           "inventory": "1947.196",
-          "identifierType": null,
+          "identifierType": "accession",
           "catalog": "venue-catalog-cleveland",
           "url": "https://www.clevelandart.org/print/art/1947.196",
           "custodian": null
@@ -8283,7 +8389,7 @@
           "id": "venue-work-getty",
           "grade": "S",
           "inventory": "90.PA.20",
-          "identifierType": null,
+          "identifierType": "museum-number",
           "catalog": "venue-catalog-getty",
           "url": "https://www.getty.edu/art/collection/object/103JNH",
           "custodian": null
@@ -8473,8 +8579,8 @@
             ],
             "minutes": 3,
             "prompt": {
-              "ru": "Сопоставьте с точкой «Московский Художественный театр имени А. П. Чехова». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
-              "en": "Compare with Chekhov Moscow Art Theatre. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
+              "ru": "Сопоставьте с точкой «Московский Художественный театр имени А. П. Чехова». Это контекстное учреждение или место без предмета в текущей выборке. Объясните, что его история добавляет к первому наблюдению.",
+              "en": "Compare with Chekhov Moscow Art Theatre. This is a contextual institution or place with no object in the current selection. Explain what its history adds to your first observation."
             }
           }
         ]
