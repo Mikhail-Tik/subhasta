@@ -40,6 +40,15 @@ export const TRUSTED_HOSTS: readonly string[] = [
   'shpl.ru',                    // Государственная публичная историческая библиотека
   'histrf.ru', 'history.ru',    // Российское военно-историческое общество: портал «История.РФ»; doc.histrf.ru — «100 главных документов»
   'historyrussia.org',          // Российское историческое общество; docs.historyrussia.org — электронная библиотека исторических документов
+  'esb.univ-lyon1.fr',          // Université Claude Bernard Lyon 1, daily Paris temperature series
+  'lameteorologie.fr',          // La Météorologie, method and station history
+  'persee.fr',                  // Archives parlementaires, Bibliothèque de la Sorbonne
+  'parismuseescollections.paris.fr', // Paris Musées, musée Carnavalet
+  'archives.senat.fr',          // Bibliothèque du Sénat, Dusaulx
+  'history.dartmouth.edu',      // Dartmouth, Révolutions de Paris
+  'bibliotekanauki.pl',         // ICM, Uniwersytet Warszawski
+  'notredamedeparis.fr',        // Cathédrale Notre-Dame de Paris
+  'www2.assemblee-nationale.fr', // Assemblée nationale, notices parlementaires
   'gallica.bnf.fr',             // Национальная библиотека Франции: факсимиле
   'archive.org',                // факсимиле изданий
   'hathitrust.org',             // факсимиле изданий

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { type Plugin, runnerImport } from 'vite';
 import { defineConfig } from 'vitest/config';
@@ -61,6 +62,12 @@ function eras(): Plugin {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const path = String((req as { url?: string }).url ?? '').split('?')[0]!.replace(/^\/+/, '');
+        // pack.mjs publishes this same plan under tex/ for the standalone artifact.
+        if (path === 'tex/field/paris-plan1812.json') {
+          res.setHeader('content-type', 'application/json');
+          res.end(readFileSync('../docs/img/relief/field/paris-plan1812.json', 'utf8'));
+          return;
+        }
         if (!path.startsWith('era/') && !path.startsWith('world/')) { next(); return; }
         ready().then(({ files }) => {
           const text = files.get(path);

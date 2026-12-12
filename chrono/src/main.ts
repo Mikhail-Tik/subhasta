@@ -939,7 +939,23 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
 
 /* `#bench`: the test bench of the soldiers' engine, in place of the film */
 const host = document.getElementById('chrono');
-if (host) {
+/* Route before parsing #ground-<battle>-<HHMM>. 1789 is a year here. Crossing the
+   cartridge boundary also releases the WebGL context and the pilot's AudioContext. */
+const parisRoute = (hash: string) => /^#ground-(bastille|notre-dame)-1789$/.test(hash);
+const inParis = parisRoute(location.hash);
+window.addEventListener('hashchange', () => {
+  if (parisRoute(location.hash) !== inParis) location.reload();
+});
+if (host && inParis) {
+  void import('./field3d/pilot').then(({ mountParis }) => mountParis(host)).catch((error: unknown) => {
+    console.error(error);
+    host.textContent = 'Не удалось открыть Париж. Проверьте доступность плана и поддержку WebGL 2. ';
+    const back = document.createElement('a');
+    back.href = '#ground-bastille';
+    back.textContent = 'Вернуться к атласу';
+    host.append(back);
+  });
+} else if (host) {
   /* the cartridge: its core first — the film is drawn from it — and its shelves when something asks for them, files beside the page */
   const era = window.__CHRONO_ERA && ERAS.eras[window.__CHRONO_ERA] ? window.__CHRONO_ERA : ERAS.default;
   const files = ERAS.eras[era]!;

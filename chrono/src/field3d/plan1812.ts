@@ -153,7 +153,7 @@ export function readPlan(raw: unknown, g: Ground, on?: string): PlanLayer | null
   };
 }
 
-function readMasonry(raw: unknown, L: (p: number[]) => { x: number; z: number }, on?: string): Masonry | null {
+export function readMasonry(raw: unknown, L: (p: number[]) => { x: number; z: number }, on?: string): Masonry | null {
   type Said = { evidence?: Evidence; placed?: string; sources?: string[]; since?: string; until?: string };
   const stood = (q: Said): boolean => !on || ((!q.since || q.since <= on) && (!q.until || q.until >= on));
   type RawB = Said & { kind: Building['kind']; name: string; at: number[]; yaw?: number; w?: number; l?: number; h?: number; poly?: number[][]; to?: number[]; note?: string; arcade?: boolean };
