@@ -1,0 +1,2479 @@
+{
+  "version": "1.0",
+  "module": "museum_trails",
+  "sources": [
+    {
+      "id": "museum-src-laur",
+      "title": "РНБ. Лаврентьевская летопись. Владельцы рукописи",
+      "url": "https://expositions.nlr.ru/LaurentianCodex/manuscript5.html",
+      "locator": "Запись на л. 1, копия БАН 34.2.32, собрание А. И. Мусина-Пушкина. Сопроводительное письмо Строганова Оленину. ОАД РНБ. Ф. 1. Оп. 1, 1811 г. Д. № 9. Индексированный текст.",
+      "access": "indexed"
+    },
+    {
+      "id": "museum-src-olenin",
+      "title": "РНБ. Лаврентьевская летопись. Описание рукописи",
+      "url": "https://expositions.nlr.ru/LaurentianCodex/_Project/page_Description.php?page=8",
+      "locator": "Л. 173, запись А. Н. Оленина о числе листов. Л. 1, владельческая запись. Индексированная транскрипция РНБ.",
+      "access": "indexed"
+    },
+    {
+      "id": "museum-src-novgorod",
+      "title": "ГИМ. Новгородская I летопись старшего извода",
+      "url": "https://nav.shm.ru/exhibits/1619/",
+      "locator": "Дата частей, экслибрис, описание переплёта, поступление, витрина 1, печатное издание 1781 года.",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-tsar",
+      "title": "ГИМ. Лицевой летописный свод. Царственная книга",
+      "url": "https://nav.shm.ru/exhibits/1659/",
+      "locator": "Датировка, поступление в составе Синодальной библиотеки, витрина 3. Редактура и техника миниатюр.",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-moscow",
+      "title": "Musée du Louvre. Antoine-Jean Gros. L’Incendie de Moscou",
+      "url": "https://collections.louvre.fr/ark:/53355/cl020212835",
+      "locator": "INV 27025, Recto. Inventaire manuscrit, vol. 11, p. 211. Gros 452. Vente, lot 61. Testament, cabinet des Dessins A 4028.",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-tilsit",
+      "title": "Musée du Louvre. Benjamin Zix. Entrevue de l’Empereur Napoléon et du Tsar Alexandre Ier de Russie sur le Niémen",
+      "url": "https://collections.louvre.fr/ark:/53355/cl020626103",
+      "locator": "RFML.AG.2019.33.26, Recto. Annotation au verso, technique et historique de la vente Primardeco. Дата подписания в комментарии расходится с хронологией Fondation Napoléon.",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-siehr",
+      "title": "Fondation Napoléon. From Friedland to Tilsit, June to July 1807",
+      "url": "https://www.napoleon.org/en/history-of-the-two-empires/timelines/from-friedland-to-tilsit-june-to-july-1807/",
+      "locator": "25 June, journal of Ernst Ludwig Siehr, 200 years treaty of Tilsit, Bartheldruck, Arnstadt, 2007. Chronology for 7 July, signing of the treaty.",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-technology",
+      "title": "Musée du Louvre. Vladimir Alexeiev. Institut technologique de Saint-Pétersbourg",
+      "url": "https://collections.louvre.fr/ark:/53355/cl010369756",
+      "locator": "OAP 3683. Inscription, diamètre, collection Reichel et achat du lot de 310 médailles en avril 1845.",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-album",
+      "title": "Musée d’Orsay. A. A. E. Disdéri. Collection Disdéri — La Russie, personnalités 1858–1867, 1",
+      "url": "https://www.musee-orsay.fr/fr/oeuvres/collection-disderi-la-russie-personnalites-1858-1867-1-77245-0",
+      "locator": "PHO 1995 20 (1 à 162). Étiquettes du dos, vente Drouot Richelieu, arrêté du 23 février 1995.",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-visit",
+      "title": "Musée d’Orsay. Joseph Kuhn, Aaron Gerschel. Visite en France du Tsar Nicolas II de Russie et de la Tsarine Alexandra",
+      "url": "https://www.musee-orsay.fr/en/artworks/visite-en-france-du-tsar-nicolas-ii-de-russie-et-de-la-tsarine-alexandra-172600",
+      "locator": "RF MO PHO 2014 2 173. Positive print, stamps and inscriptions. Provenance, March 2014 decision.",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-psyche",
+      "title": "Musée du Louvre. Antonio Canova. L’Amour et Psyché à demi couchée",
+      "url": "https://collections.louvre.fr/ark:/53355/cl010091976",
+      "locator": "MR 1777, autre numéro N 15579. Historique, changements de résidence et date de retour en 1822. Salle 403.",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-canova",
+      "title": "Museo Gypsotheca Antonio Canova. Antonio Canova’s Biography",
+      "url": "https://www.museocanova.it/en/antonio-canova/biography/",
+      "locator": "Rome, Cupid and Psyche (1793). For the individual version see the Louvre’s MR 1777.",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-sketch",
+      "title": "Musée du Louvre. Eugène Delacroix. Plan, croquis d’une porte avec plusieurs personnages, croquis de femmes",
+      "url": "https://collections.louvre.fr/ark:/53355/cl020135626",
+      "locator": "RF 39050, 8. Inventaire manuscrit, vol. 30, p. 187. Album Delacroix 24, folio 5 verso. Lots 663 et 560.",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-dancer",
+      "title": "Musée d’Orsay. Edgar Degas. Petite danseuse de quatorze ans",
+      "url": "https://www.musee-orsay.fr/fr/oeuvres/petite-danseuse-de-quatorze-ans-961",
+      "locator": "RF 2137. Marque P, dates du modèle et de la fonte, affectations et expositions. Anne Pingeot, Degas, sculptures, 1991, cat. 73, p. 188–190, cité par le musée.",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-hebrard",
+      "title": "Musée d’Orsay. Sculptures polychromes. Petite danseuse de quatorze ans",
+      "url": "https://sculptures-polychromes.musee-orsay.fr/index.php/Detail/objects/167",
+      "locator": "Fiche 961. RF 2137, bronze, tulle, satin et bois. Fondeur Adrien-Aurélien Hébrard.",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-moulds",
+      "title": "The Met. The Evolution of Degas’s Little Dancer",
+      "url": "https://www.metmuseum.org/it/essays/degas-dancer",
+      "locator": "Paris foundry and treatment of original models. The illustrated bronze in New York is a separate cast.",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-wax",
+      "title": "National Gallery of Art, Washington. Little Dancer Aged Fourteen",
+      "url": "https://www.nga.gov/artworks/110292-little-dancer-aged-fourteen",
+      "locator": "Description and 1881 Paris exhibition of the original wax. Distinct from the posthumous Orsay bronze.",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-geo-vladimir",
+      "title": "GeoNames · Vladimir",
+      "url": "https://www.geonames.org/473247",
+      "locator": "GeoNames ID 473247, coordinates (settlement marker), CC BY 4.0",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-geo-novgorod",
+      "title": "GeoNames · Veliky Novgorod",
+      "url": "https://www.geonames.org/519336/velikiy-novgorod.html",
+      "locator": "GeoNames ID 519336, coordinates (settlement marker), CC BY 4.0",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-geo-compiegne",
+      "title": "GeoNames · Compiègne",
+      "url": "https://www.geonames.org/3024066/compiegne.html",
+      "locator": "GeoNames ID 3024066, coordinates (settlement marker), CC BY 4.0",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-geo-monaco",
+      "title": "GeoNames · Monaco",
+      "url": "https://www.geonames.org/2993458",
+      "locator": "GeoNames ID 2993458, coordinates (settlement marker), CC BY 4.0",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-geo-sovetsk",
+      "title": "GeoNames · Tilsit · Sovetsk",
+      "url": "https://www.geonames.org/490068",
+      "locator": "GeoNames ID 490068, coordinates (settlement marker), CC BY 4.0",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-geo-toulouse",
+      "title": "GeoNames · Toulouse · city",
+      "url": "https://www.geonames.org/2972315/toulouse.html",
+      "locator": "GeoNames ID 2972315, coordinates (settlement marker), CC BY 4.0",
+      "access": "opened"
+    },
+    {
+      "id": "museum-src-geo-ottawa",
+      "title": "GeoNames · Ottawa",
+      "url": "https://www.geonames.org/6094817/ottawa.html",
+      "locator": "GeoNames ID 6094817, coordinates (settlement marker), CC BY 4.0",
+      "access": "opened"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "museum-moscow",
+      "title": {
+        "ru": "Антуан-Жан Гро. Пожар Москвы",
+        "en": "Antoine-Jean Gros. The Fire of Moscow"
+      },
+      "text": {
+        "ru": "На листе шириной 94 сантиметра Гро соединил чёрный мел, серую и коричневую размывку, белила. Это проект большой исторической картины о событиях 1812 года. После отречения Наполеона в 1814 году Гро оставил замысел.",
+        "en": "On a sheet 94 centimetres wide Gros combined black chalk, grey and brown washes and white highlights. He planned a large history painting about 1812 and abandoned the project after Napoleon’s abdication in 1814."
+      },
+      "medium": "drawing",
+      "credit": {
+        "ru": "Антуан-Жан Гро, перо, чернила, чёрный мел, размывка",
+        "en": "Antoine-Jean Gros, pen, ink, black chalk and wash"
+      },
+      "inventory": "INV 27025, Recto",
+      "holder": "inst-louvre",
+      "creation": null,
+      "date": {
+        "year": 1812,
+        "endYear": 1813
+      },
+      "catalog": "museum-src-moscow",
+      "dateQualifier": "circa",
+      "dimensionsCm": {
+        "height": 57.4,
+        "width": 94
+      },
+      "grade": "V",
+      "sources": [
+        "museum-src-moscow"
+      ],
+      "links": [
+        "inst-louvre",
+        "museum-trail-moscow",
+        "art-moscow-city",
+        "state-alexander-i",
+        "state-laurentian",
+        "museum-tilsit"
+      ]
+    },
+    {
+      "id": "museum-tilsit",
+      "title": {
+        "ru": "Бенжамен Зикс. Встреча Наполеона и Александра I на Немане",
+        "en": "Benjamin Zix. Napoleon and Alexander I on the Neman"
+      },
+      "text": {
+        "ru": "На лицевой стороне карандашом записано «Niémen». На обороте стоит дата встречи 13 / 25 июня 1807 года. Дневник Эрнста Людвига Зира описывает, как лодки подошли к плоту с двух сторон. По хронологии Fondation Napoléon мир заключён позднее, 25 июня / 7 июля.",
+        "en": "The artist’s sheet bears “Niémen” in pencil and a verso note dating the meeting to 13 / 25 June 1807. Ernst Ludwig Siehr’s diary describes boats approaching a raft from opposite sides. Fondation Napoléon dates the subsequent treaty to 25 June / 7 July."
+      },
+      "medium": "drawing",
+      "credit": {
+        "ru": "Бенжамен Зикс, перо, тушь и размывка",
+        "en": "Benjamin Zix, pen and ink with wash"
+      },
+      "inventory": "RFML.AG.2019.33.26, Recto",
+      "holder": "inst-louvre",
+      "creation": null,
+      "date": {
+        "year": 1807
+      },
+      "catalog": "museum-src-tilsit",
+      "dimensionsCm": {
+        "height": 29,
+        "width": 58.5
+      },
+      "grade": "V",
+      "sources": [
+        "museum-src-tilsit",
+        "museum-src-siehr"
+      ],
+      "links": [
+        "inst-louvre",
+        "museum-trail-tilsit",
+        "state-alexander-i",
+        "museum-sovetsk",
+        "museum-moscow"
+      ]
+    },
+    {
+      "id": "museum-technology",
+      "title": {
+        "ru": "Владимир Алексеев. Медаль Петербургского технологического института",
+        "en": "Vladimir Alexeiev. Medal of the St Petersburg Institute of Technology"
+      },
+      "text": {
+        "ru": "На лицевой стороне под профилем Николая I различимы инициалы «В. А.». На обороте дубовый венок окружает название института. Лувр датирует предмет широко, 1800–1845, и не приводит год вручения.",
+        "en": "Under Nicholas I’s profile are the initials В. А. On the reverse, an oak wreath surrounds the institute’s name. The Louvre gives a broad 1800–45 range and records no award year."
+      },
+      "medium": "medal",
+      "credit": {
+        "ru": "Владимир Алексеев, медь",
+        "en": "Vladimir Alexeiev, copper"
+      },
+      "inventory": "OAP 3683",
+      "holder": "inst-louvre",
+      "creation": null,
+      "date": {
+        "year": 1800,
+        "endYear": 1845
+      },
+      "catalog": "museum-src-technology",
+      "diameterMm": 41.8,
+      "grade": "V",
+      "sources": [
+        "museum-src-technology"
+      ],
+      "links": [
+        "inst-louvre",
+        "museum-trail-technology",
+        "art-spb",
+        "state-versailles"
+      ]
+    },
+    {
+      "id": "museum-album",
+      "title": {
+        "ru": "Андре Адольф Эжен Диздери. Альбом российских персоналий",
+        "en": "André Adolphe Eugène Disdéri. Album of Russian personalities"
+      },
+      "text": {
+        "ru": "На корешке одна этикетка написана от руки, другая напечатана. Рядом с Russie, III стоит 139. В описи Орсе у альбома собственный шифр с диапазоном из 162 позиций.",
+        "en": "Two labels survive on the spine, one handwritten and one printed. Beside Russie, III is 139. Orsay assigns the album a different identifier spanning 162 entries."
+      },
+      "medium": "photograph-album",
+      "credit": {
+        "ru": "Андре Адольф Эжен Диздери, фотоальбом, картон и кожа",
+        "en": "André Adolphe Eugène Disdéri, photograph album, card and leather"
+      },
+      "inventory": "PHO 1995 20 (1 à 162)",
+      "holder": "inst-orsay",
+      "creation": null,
+      "date": {
+        "year": 1858,
+        "endYear": 1867
+      },
+      "catalog": "museum-src-album",
+      "dimensionsCm": {
+        "height": 27.5,
+        "width": 38,
+        "depth": 6.5
+      },
+      "grade": "V",
+      "sources": [
+        "museum-src-album"
+      ],
+      "links": [
+        "inst-orsay",
+        "museum-trail-album",
+        "museum-visit"
+      ]
+    },
+    {
+      "id": "museum-visit",
+      "title": {
+        "ru": "Жозеф Кун и Аарон Гершель. Визит Николая II и Александры во Францию",
+        "en": "Joseph Kuhn and Aaron Gerschel. Visit of Nicholas II and Alexandra to France"
+      },
+      "text": {
+        "ru": "На позитиве два следа авторства. В самом негативе читается имя А. Гершеля. На оттиске стоит рельефное клеймо Куна с парижским адресом на улице Риволи.",
+        "en": "Two marks preserve authorship. The negative carried A. Gerschel’s name. A blind stamp on the print gives Kuhn’s address on the rue de Rivoli in Paris."
+      },
+      "medium": "photograph",
+      "credit": {
+        "ru": "Жозеф Кун, Аарон Гершель. Аристотипия",
+        "en": "Joseph Kuhn, Aaron Gerschel. Aristotype"
+      },
+      "inventory": "RF MO PHO 2014 2 173",
+      "holder": "inst-orsay",
+      "creation": null,
+      "date": {
+        "year": 1896
+      },
+      "catalog": "museum-src-visit",
+      "dimensionsCm": {
+        "height": 15.7,
+        "width": 19.5
+      },
+      "grade": "V",
+      "sources": [
+        "museum-src-visit"
+      ],
+      "links": [
+        "inst-orsay",
+        "museum-trail-visit",
+        "museum-album",
+        "art-paris",
+        "state-heir"
+      ]
+    },
+    {
+      "id": "museum-psyche",
+      "title": {
+        "ru": "Антонио Канова. Психея, оживлённая поцелуем Амура",
+        "en": "Antonio Canova. Psyche Revived by Cupid’s Kiss"
+      },
+      "text": {
+        "ru": "Мраморная группа шире, чем выше. Проследите дугу рук Психеи и линии крыльев. Прежде чем попасть в Лувр, эта версия прошла через мастерскую Кановы, замок Мюрата и дворец в Компьене.",
+        "en": "The marble group is wider than it is tall. Trace the arc of Psyche’s arms against the wings. This version travelled from Canova’s studio to Murat’s château and the palace at Compiègne before its final return to the Louvre."
+      },
+      "medium": "sculpture",
+      "credit": {
+        "ru": "Антонио Канова, мрамор и металл",
+        "en": "Antonio Canova, marble and metal"
+      },
+      "inventory": "MR 1777",
+      "holder": "inst-louvre",
+      "creation": "state-rome-city",
+      "date": {
+        "year": 1787,
+        "endYear": 1793
+      },
+      "catalog": "museum-src-psyche",
+      "creationGrade": "S",
+      "dimensionsCm": {
+        "height": 155,
+        "width": 168,
+        "depth": 101
+      },
+      "display": {
+        "label": {
+          "ru": "Крыло Денон · уровень 0 · зал 403",
+          "en": "Denon wing · level 0 · room 403"
+        },
+        "grade": "S",
+        "live": false,
+        "sources": [
+          "museum-src-psyche"
+        ],
+        "note": {
+          "ru": "Зал по каталогу Лувра. Перед визитом проверить.",
+          "en": "Room listed by the Louvre. Confirm before visiting."
+        }
+      },
+      "grade": "V",
+      "sources": [
+        "museum-src-psyche",
+        "museum-src-canova"
+      ],
+      "links": [
+        "inst-louvre",
+        "state-rome-city",
+        "museum-trail-psyche",
+        "museum-compiegne",
+        "museum-tilsit"
+      ]
+    },
+    {
+      "id": "museum-sketch",
+      "title": {
+        "ru": "Эжен Делакруа. План, зарисовки двери и фигур",
+        "en": "Eugène Delacroix. Plan, doorway and figure studies"
+      },
+      "text": {
+        "ru": "Чтобы найти рисунок, откройте в описании альбома оборот листа 5. Красная сургучная печать с инициалами ED находится на обложке. Её история позволяет проследить судьбу рисунка внутри переплёта.",
+        "en": "Locate the drawing on the reverse of folio 5 in the album record. A red wax seal bearing the initials ED survives on the cover. Its history lets us follow the drawing inside the binding."
+      },
+      "medium": "drawing",
+      "credit": {
+        "ru": "Эжен Делакруа, перо и чернила",
+        "en": "Eugène Delacroix, pen and ink"
+      },
+      "inventory": "RF 39050, 8",
+      "holder": "inst-louvre",
+      "creation": null,
+      "catalog": "museum-src-sketch",
+      "dimensionsCm": {
+        "height": 16.5,
+        "width": 10
+      },
+      "dateNote": {
+        "ru": "В карточке листа год не указан.",
+        "en": "The sheet record supplies no year."
+      },
+      "grade": "V",
+      "sources": [
+        "museum-src-sketch"
+      ],
+      "links": [
+        "inst-louvre",
+        "museum-trail-sketch",
+        "art-delacroix",
+        "art-liberty",
+        "museum-monaco"
+      ]
+    },
+    {
+      "id": "museum-dancer",
+      "title": {
+        "ru": "Эдгар Дега. Маленькая четырнадцатилетняя танцовщица. Отливка P",
+        "en": "Edgar Degas. Little Dancer Aged Fourteen. Cast P"
+      },
+      "text": {
+        "ru": "Посмотрите на металлическую пластинку у основания и букву P. Бронза в Орсе носит настоящую юбку из тюля и атласную ленту. Первоначальная восковая модель появилась за десятилетия до этой отливки.",
+        "en": "Look for a small metal plaque and the letter P at the base. The Orsay bronze wears a real tulle tutu and satin ribbon. Its wax model predates this cast by decades."
+      },
+      "medium": "sculpture",
+      "credit": {
+        "ru": "Эдгар Дега. Литейная Эбрара, бронза с патиной, тюль, атлас и дерево",
+        "en": "Edgar Degas. Hébrard foundry, patinated bronze, tulle, satin and wood"
+      },
+      "inventory": "RF 2137",
+      "holder": "inst-orsay",
+      "creation": "art-paris",
+      "date": {
+        "year": 1921,
+        "endYear": 1931
+      },
+      "catalog": "museum-src-dancer",
+      "modelDate": {
+        "year": 1878,
+        "endYear": 1881
+      },
+      "creationGrade": "S",
+      "dimensionsCm": {
+        "height": 98,
+        "width": 35.2,
+        "depth": 24.5
+      },
+      "grade": "V",
+      "sources": [
+        "museum-src-dancer",
+        "museum-src-hebrard",
+        "museum-src-moulds",
+        "museum-src-wax"
+      ],
+      "links": [
+        "inst-orsay",
+        "art-paris",
+        "museum-trail-dancer",
+        "inst-met",
+        "museum-ottawa",
+        "institutions-jeu",
+        "inst-louvre"
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "museum-vladimir",
+      "title": {
+        "ru": "Владимир",
+        "en": "Vladimir"
+      },
+      "address": "Владимир, Россия",
+      "text": {
+        "ru": "Надпись на рукописи называет владимирский монастырь. Место хранения внутри обители неизвестно.",
+        "en": "A manuscript inscription names a Vladimir monastery. The storage room is unknown."
+      },
+      "grade": "S",
+      "geo": {
+        "lat": 56.13854,
+        "lon": 40.39976,
+        "precision": "city",
+        "grade": "S",
+        "source": "museum-src-geo-vladimir"
+      },
+      "links": [
+        "state-laurentian",
+        "museum-trail-laurentian"
+      ],
+      "sources": [
+        "museum-src-geo-vladimir",
+        "museum-src-laur"
+      ]
+    },
+    {
+      "id": "museum-novgorod",
+      "title": {
+        "ru": "Великий Новгород",
+        "en": "Veliky Novgorod"
+      },
+      "address": "Великий Новгород, Россия",
+      "text": {
+        "ru": "У города два следа в истории книг. РНБ называет Софийский собор, ГИМ связывает другую рукопись с Юрьевым монастырём.",
+        "en": "Two different book histories meet here. The National Library names St Sophia Cathedral. The Historical Museum associates another manuscript with the Yuriev Monastery."
+      },
+      "grade": "S",
+      "geo": {
+        "lat": 58.52131,
+        "lon": 31.27104,
+        "precision": "city",
+        "grade": "S",
+        "source": "museum-src-geo-novgorod"
+      },
+      "links": [
+        "state-laurentian",
+        "museum-trail-laurentian",
+        "state-novgorod",
+        "museum-trail-novgorod"
+      ],
+      "sources": [
+        "museum-src-geo-novgorod",
+        "museum-src-laur",
+        "museum-src-novgorod"
+      ]
+    },
+    {
+      "id": "museum-compiegne",
+      "title": {
+        "ru": "Компьень",
+        "en": "Compiègne"
+      },
+      "address": "Compiègne, Oise, France",
+      "text": {
+        "ru": "В королевском дворце для группы Кановы отвели салон высших сановников. Метка обозначает город.",
+        "en": "The palace displayed Canova’s group in the Salon des Grands Officiers. This point identifies the town."
+      },
+      "grade": "S",
+      "geo": {
+        "lat": 49.41794,
+        "lon": 2.82606,
+        "precision": "city",
+        "grade": "S",
+        "source": "museum-src-geo-compiegne"
+      },
+      "links": [
+        "museum-psyche",
+        "museum-trail-psyche"
+      ],
+      "sources": [
+        "museum-src-geo-compiegne",
+        "museum-src-psyche"
+      ]
+    },
+    {
+      "id": "museum-monaco",
+      "title": {
+        "ru": "Монако",
+        "en": "Monaco"
+      },
+      "address": "Monaco",
+      "text": {
+        "ru": "В Монте-Карло Лувр воспользовался правом преимущественной покупки альбома Делакруа. На карте отмечен город.",
+        "en": "The Louvre exercised pre-emption at a Monte Carlo sale of Delacroix’s album. The pin represents the city."
+      },
+      "grade": "S",
+      "geo": {
+        "lat": 43.73718,
+        "lon": 7.42145,
+        "precision": "city",
+        "grade": "S",
+        "source": "museum-src-geo-monaco"
+      },
+      "links": [
+        "museum-sketch",
+        "museum-trail-sketch"
+      ],
+      "sources": [
+        "museum-src-geo-monaco",
+        "museum-src-sketch"
+      ]
+    },
+    {
+      "id": "museum-sovetsk",
+      "title": {
+        "ru": "Тильзит · Советск",
+        "en": "Tilsit · Sovetsk"
+      },
+      "address": "Советск, Калининградская область, Россия",
+      "text": {
+        "ru": "Город у Немана. Место плота для встречи двух императоров на этой карте не реконструировано.",
+        "en": "A town on the Neman. This map does not reconstruct the raft’s position."
+      },
+      "grade": "S",
+      "geo": {
+        "lat": 55.08392,
+        "lon": 21.87851,
+        "precision": "city",
+        "grade": "S",
+        "source": "museum-src-geo-sovetsk"
+      },
+      "links": [
+        "museum-tilsit",
+        "museum-trail-tilsit"
+      ],
+      "sources": [
+        "museum-src-geo-sovetsk",
+        "museum-src-siehr",
+        "museum-src-tilsit"
+      ]
+    },
+    {
+      "id": "museum-toulouse",
+      "title": {
+        "ru": "Тулуза · город",
+        "en": "Toulouse · city"
+      },
+      "address": "Toulouse, France",
+      "text": {
+        "ru": "Город аукциона Primardeco 2019 года. Доминиканский монастырь из истории эвакуации Делакруа отмечен отдельно.",
+        "en": "City of the 2019 Primardeco auction. The convent sheltering Delacroix’s painting during wartime has a separate marker."
+      },
+      "grade": "S",
+      "geo": {
+        "lat": 43.60426,
+        "lon": 1.44367,
+        "precision": "city",
+        "grade": "S",
+        "source": "museum-src-geo-toulouse"
+      },
+      "links": [
+        "museum-tilsit",
+        "museum-trail-tilsit"
+      ],
+      "sources": [
+        "museum-src-geo-toulouse",
+        "museum-src-tilsit",
+        "art-src-liberty"
+      ]
+    },
+    {
+      "id": "museum-ottawa",
+      "title": {
+        "ru": "Оттава",
+        "en": "Ottawa"
+      },
+      "address": "Ottawa, Ontario, Canada",
+      "text": {
+        "ru": "В 1988 году бронза Дега приехала в Национальную галерею Канады. Показана городская точка.",
+        "en": "Degas’s bronze travelled to the National Gallery of Canada in 1988. This is a city marker."
+      },
+      "grade": "S",
+      "geo": {
+        "lat": 45.41117,
+        "lon": -75.69812,
+        "precision": "city",
+        "grade": "S",
+        "source": "museum-src-geo-ottawa"
+      },
+      "links": [
+        "museum-dancer",
+        "museum-trail-dancer"
+      ],
+      "sources": [
+        "museum-src-geo-ottawa",
+        "museum-src-dancer"
+      ]
+    }
+  ],
+  "provenance_trails": [
+    {
+      "id": "museum-trail-laurentian",
+      "artifact": "state-laurentian",
+      "title": {
+        "ru": "Книга, которой уже не было в Москве",
+        "en": "The book that had already left Moscow"
+      },
+      "text": {
+        "ru": "Проследите рукопись по двум краям книги. На первом листе записан монастырь, в конце директор пересчитал листы.",
+        "en": "Read from both ends of the codex. A monastery left its name on the first leaf. A library director counted the leaves at the end."
+      },
+      "grade": "S",
+      "gaps": {
+        "ru": "Не установлены день передачи графу и путь из Владимира в Новгород. Поступление письма и физическое перемещение рукописи датируются отдельно.",
+        "en": "The day the count received it and the journey from Vladimir to Novgorod remain open. Receipt of a letter cannot date the movement of the manuscript."
+      },
+      "sources": [
+        "state-src-laur",
+        "museum-src-laur",
+        "museum-src-olenin"
+      ],
+      "links": [
+        "state-laurentian",
+        "state-alexander-i",
+        "state-baptism",
+        "museum-moscow",
+        "museum-vladimir",
+        "museum-novgorod",
+        "art-moscow-city",
+        "inst-msu",
+        "inst-nlr"
+      ],
+      "steps": [
+        {
+          "type": "copy",
+          "date": {
+            "year": 1377
+          },
+          "place": null,
+          "title": {
+            "ru": "Работа писца",
+            "en": "The scribe’s work"
+          },
+          "text": {
+            "ru": "Дата 1377 относится к списку. Место крещения Владимира нельзя поставить на карте как мастерскую переписчика.",
+            "en": "1377 dates the manuscript copy. The site of Vladimir’s baptism cannot locate the scribe’s workplace."
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-laur"
+          ],
+          "links": []
+        },
+        {
+          "type": "ownership",
+          "place": "museum-vladimir",
+          "title": {
+            "ru": "Имя монастыря",
+            "en": "A monastery’s name"
+          },
+          "text": {
+            "ru": "Запись на листе 1 связывает книгу с Рождественским монастырём Владимира. РНБ относит почерк к концу XVI или началу XVII века.",
+            "en": "A note on folio 1 links the codex to the Nativity Monastery in Vladimir. The library dates its hand to the late sixteenth or early seventeenth century."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-laur",
+            "museum-src-olenin"
+          ],
+          "links": []
+        },
+        {
+          "type": "copy",
+          "date": {
+            "year": 1765
+          },
+          "place": "museum-novgorod",
+          "title": {
+            "ru": "У Софийского собора",
+            "en": "At St Sophia Cathedral"
+          },
+          "text": {
+            "ru": "Ученики семинарии переписывают книгу из соборного собрания. Шифр БАН 34.2.32 относится к их копии.",
+            "en": "Seminarians copied the cathedral manuscript. Library of the Academy of Sciences shelfmark 34.2.32 identifies their copy."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-laur"
+          ],
+          "links": []
+        },
+        {
+          "type": "transfer",
+          "date": {
+            "year": 1791
+          },
+          "place": "art-moscow-city",
+          "title": {
+            "ru": "Из Новгорода в Москву",
+            "en": "From Novgorod to Moscow"
+          },
+          "text": {
+            "ru": "В числе других рукописей летопись отправлена в Москву и попадает к Алексею Мусину-Пушкину.",
+            "en": "The codex travelled to Moscow in a group of manuscripts and passed to Alexei Musin-Pushkin."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-laur"
+          ],
+          "links": []
+        },
+        {
+          "type": "edition",
+          "date": {
+            "year": 1804,
+            "endYear": 1810
+          },
+          "place": "inst-msu",
+          "title": {
+            "ru": "Неоконченное издание",
+            "en": "An unfinished edition"
+          },
+          "text": {
+            "ru": "Общество истории и древностей при Московском университете довело печать до событий 907 года. Отметка обозначает организатора издания.",
+            "en": "The society at Moscow University printed the text through the events of 907. The pin identifies the publishing institution."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-laur"
+          ],
+          "links": []
+        },
+        {
+          "type": "gift",
+          "date": {
+            "year": 1811
+          },
+          "place": null,
+          "title": {
+            "ru": "Дар Александру I",
+            "en": "Gift to Alexander I"
+          },
+          "text": {
+            "ru": "Мусин-Пушкин преподносит рукопись императору. Александр I направляет её в Императорскую Публичную библиотеку.",
+            "en": "Musin-Pushkin presented the codex to Alexander I. The emperor directed it to the Imperial Public Library."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-laur"
+          ],
+          "links": [
+            "state-alexander-i"
+          ]
+        },
+        {
+          "type": "document",
+          "date": {
+            "os": "1811-08-27",
+            "ns": "1811-09-08"
+          },
+          "place": null,
+          "title": {
+            "ru": "Письмо Строганова",
+            "en": "Stroganov’s letter"
+          },
+          "text": {
+            "ru": "Александр Строганов подписывает письмо директору Алексею Оленину о принятии списка на хранение. ОАД РНБ, дело № 9 за 1811 год.",
+            "en": "Alexander Stroganov signed the deposit letter addressed to director Alexei Olenin. The National Library archive identifies file 9 for 1811."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-laur"
+          ],
+          "links": []
+        },
+        {
+          "type": "document",
+          "date": {
+            "os": "1811-09-03",
+            "ns": "1811-09-15"
+          },
+          "place": "inst-nlr",
+          "title": {
+            "ru": "Входящее письмо",
+            "en": "Incoming letter"
+          },
+          "text": {
+            "ru": "Библиотека получила письмо спустя неделю. В 1812 году, когда московское собрание графа погибло в пожаре, рукопись уже хранилась в Петербурге.",
+            "en": "The library received the letter a week later. By the time fire destroyed the count’s Moscow collection in 1812, the codex was in St Petersburg."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-laur",
+            "state-src-laur"
+          ],
+          "links": [
+            "museum-moscow"
+          ]
+        },
+        {
+          "type": "registration",
+          "place": "inst-nlr",
+          "title": {
+            "ru": "Лист 173",
+            "en": "Folio 173"
+          },
+          "text": {
+            "ru": "В конце книги Оленин удостоверил, что в ней 173 нумерованных листа. Библиотечный шифр оригинала — F.п.IV.2.",
+            "en": "On the last leaf Olenin certified a total of 173 numbered leaves. The original’s shelfmark is F.п.IV.2."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-olenin",
+            "state-src-laur"
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "museum-trail-novgorod",
+      "artifact": "state-novgorod",
+      "title": {
+        "ru": "Экслибрис на переплёте",
+        "en": "A bookplate inside the cover"
+      },
+      "text": {
+        "ru": "Две части одной хроники, печатная версия и музейная запись оставляют разные следы.",
+        "en": "Two sections of a chronicle, a printed edition and a museum record tell different parts of the story."
+      },
+      "grade": "S",
+      "gaps": {
+        "ru": "Точная дата передачи рукописи из Новгорода в Патриаршую библиотеку не указана.",
+        "en": "The date the manuscript left Novgorod for the Patriarchal Library remains unknown."
+      },
+      "sources": [
+        "museum-src-novgorod",
+        "state-src-nov",
+        "state-src-ill"
+      ],
+      "links": [
+        "state-novgorod",
+        "state-ice",
+        "museum-trail-tsar",
+        "museum-novgorod",
+        "art-moscow-city",
+        "inst-shm"
+      ],
+      "steps": [
+        {
+          "type": "copy",
+          "place": "museum-novgorod",
+          "title": {
+            "ru": "Юрьев монастырь",
+            "en": "Yuriev Monastery"
+          },
+          "text": {
+            "ru": "ГИМ связывает список с Юрьевым монастырём. Датировки частей различны — вторая половина XIII века и 1380-е годы.",
+            "en": "The Historical Museum associates the codex with the Yuriev Monastery. Its sections date to the second half of the thirteenth century and the 1380s."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-novgorod",
+            "state-src-nov"
+          ],
+          "links": []
+        },
+        {
+          "type": "edition",
+          "date": {
+            "year": 1781
+          },
+          "place": "art-moscow-city",
+          "title": {
+            "ru": "Печать в Москве",
+            "en": "Printing in Moscow"
+          },
+          "text": {
+            "ru": "В Москве напечатали текст Синодального списка. Это отдельное событие в истории чтения рукописи.",
+            "en": "Moscow printers published the text of the Synodal copy. This marks a new chapter in its readership."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-novgorod"
+          ],
+          "links": []
+        },
+        {
+          "type": "ownership",
+          "place": "art-moscow-city",
+          "title": {
+            "ru": "Под крышкой переплёта",
+            "en": "Inside the front cover"
+          },
+          "text": {
+            "ru": "Переплёт датирован концом XVIII века. Экслибрис Синодальной библиотеки с номером рукописи сохранился под крышкой и на переплётном листе.",
+            "en": "The binding dates to the late eighteenth century. A numbered Synodal Library bookplate survives on the inside cover and the first binding leaf."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-novgorod",
+            "state-src-ill"
+          ],
+          "links": []
+        },
+        {
+          "type": "accession",
+          "date": {
+            "year": 1920
+          },
+          "place": "inst-shm",
+          "title": {
+            "ru": "Син. 786",
+            "en": "Synodal 786"
+          },
+          "text": {
+            "ru": "Рукопись поступила в Исторический музей со всем Синодальным собранием. Путеводитель указывает решение Наркомпроса.",
+            "en": "The manuscript entered the Historical Museum with the entire Synodal Collection. The guide cites a decision by the education commissariat."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-novgorod",
+            "state-src-ill",
+            "state-src-nov"
+          ],
+          "links": []
+        },
+        {
+          "type": "display",
+          "place": "inst-shm",
+          "title": {
+            "ru": "Витрина 1",
+            "en": "Case 1"
+          },
+          "text": {
+            "ru": "Указатель ГИМ направляет к витрине 1. Перед визитом стоит уточнить экспозицию.",
+            "en": "The museum guide lists case 1. Check the current display before visiting."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-novgorod"
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "museum-trail-tsar",
+      "artifact": "state-illustrated",
+      "title": {
+        "ru": "Последний том без раскраски",
+        "en": "The final volume in outline"
+      },
+      "text": {
+        "ru": "Посмотрите на правки между строками и на чернильные контуры миниатюр. Их нужно датировать отдельно от изображённых событий.",
+        "en": "Look for corrections between the lines and ink outlines in the miniatures. Their dates differ from those of the events depicted."
+      },
+      "grade": "S",
+      "gaps": {
+        "ru": "ГИМ передаёт гипотезу об авторстве царских правок. Почерк Ивана IV и год перехода в Синодальную библиотеку здесь не удостоверены.",
+        "en": "The museum reports a hypothesis about the royal revisions. Ivan IV’s hand and the year of entry into the Synodal Library remain unconfirmed."
+      },
+      "sources": [
+        "museum-src-tsar",
+        "state-src-ill",
+        "state-src-illfolio"
+      ],
+      "links": [
+        "state-illustrated",
+        "state-kazan",
+        "state-ivan",
+        "state-crowning",
+        "museum-trail-novgorod",
+        "art-moscow-city",
+        "inst-shm"
+      ],
+      "steps": [
+        {
+          "type": "production",
+          "date": {
+            "year": 1560,
+            "endYear": 1579
+          },
+          "place": "art-moscow-city",
+          "title": {
+            "ru": "Книга по царскому заказу",
+            "en": "A royal commission"
+          },
+          "text": {
+            "ru": "ГИМ датирует книгу 1560–1570-ми и указывает Москву. Над всем сводом работали также в Александровской слободе.",
+            "en": "The museum dates this volume to the 1560s–70s and lists Moscow. The larger project also employed scribes at Alexandrovskaya Sloboda."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-tsar",
+            "state-src-ill"
+          ],
+          "links": []
+        },
+        {
+          "type": "revision",
+          "place": null,
+          "title": {
+            "ru": "Следы редактора",
+            "en": "Editorial traces"
+          },
+          "text": {
+            "ru": "Текст доведён до марта 1553 года. В последнем томе миниатюры остались в чернилах. На листе 554 ищите историю Казани.",
+            "en": "The narrative reaches March 1553. The last volume’s miniatures remain in ink outline. Folio 554 concerns Kazan."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-tsar",
+            "state-src-illfolio"
+          ],
+          "links": []
+        },
+        {
+          "type": "custody",
+          "place": "art-moscow-city",
+          "title": {
+            "ru": "Патриаршая библиотека",
+            "en": "Patriarchal Library"
+          },
+          "text": {
+            "ru": "Книга входит в рукописное собрание библиотеки, позднее известной как Синодальная. Шифр «Син. 149» нужен для поиска именно этого тома.",
+            "en": "The volume belonged to the manuscript collection of the library later known as the Synodal Library. Use Син. 149 to identify this volume."
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-ill",
+            "museum-src-tsar"
+          ],
+          "links": []
+        },
+        {
+          "type": "accession",
+          "date": {
+            "year": 1920
+          },
+          "place": "inst-shm",
+          "title": {
+            "ru": "В собрании ГИМ",
+            "en": "At the Historical Museum"
+          },
+          "text": {
+            "ru": "Передача всей библиотеки объясняет, почему сегодня «Царственная книга» и Новгородская летопись находятся в одном музее.",
+            "en": "The collection transfer explains why this volume and the Novgorod Chronicle share a museum today."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-tsar",
+            "state-src-ill"
+          ],
+          "links": []
+        },
+        {
+          "type": "display",
+          "place": "inst-shm",
+          "title": {
+            "ru": "Витрина 3",
+            "en": "Case 3"
+          },
+          "text": {
+            "ru": "Музейный навигатор помещает книгу в витрину 3. Размер переплётного блока по карточке 44 × 31 × 8,7 см. Перед визитом уточните экспозицию.",
+            "en": "The museum guide lists case 3 and gives dimensions of 44 × 31 × 8.7 cm. Check the current display."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-tsar"
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "museum-trail-turner",
+      "artifact": "institutions-leaf",
+      "title": {
+        "ru": "Страница без альбома",
+        "en": "A page without its book"
+      },
+      "text": {
+        "ru": "Надпись на обороте описывает возможное место действия. Провенанс приходится восстанавливать по судьбе разобранного альбома.",
+        "en": "The verso suggests where the scene might be. Its provenance depends on reconstructing a disbound sketchbook."
+      },
+      "grade": "S",
+      "gaps": {
+        "ru": "Владение Рёскина и его участие в разборке альбома предположительны. Источник не закрывает пробел 1933–1945 годов.",
+        "en": "Ruskin’s ownership and involvement in disbinding are hypotheses. The 1933–45 gap remains unresolved."
+      },
+      "sources": [
+        "institutions-src-leaf"
+      ],
+      "links": [
+        "institutions-leaf",
+        "art-turner",
+        "art-temeraire",
+        "inst-british-museum"
+      ],
+      "steps": [
+        {
+          "type": "creation",
+          "place": null,
+          "title": {
+            "ru": "Графитный лист",
+            "en": "Graphite leaf"
+          },
+          "text": {
+            "ru": "Рисунок 264 × 414 мм входил в Smaller Fonthill Sketchbook. На обороте предположительно назван Тайн. Подпись на обороте не датирует рисунок.",
+            "en": "The 264 × 414 mm sheet belonged to the Smaller Fonthill Sketchbook. A verso note tentatively identifies the Tyne but does not date the drawing."
+          },
+          "grade": "S",
+          "sources": [
+            "institutions-src-leaf"
+          ],
+          "links": []
+        },
+        {
+          "type": "separation",
+          "place": null,
+          "title": {
+            "ru": "Листы расходятся",
+            "en": "Leaves dispersed"
+          },
+          "text": {
+            "ru": "После смерти Тёрнера альбом, известный как Turner Bequest XLVIII, разделили. Британский музей отмечает несколько собраний.",
+            "en": "After Turner’s death the sketchbook, Turner Bequest XLVIII, was disbound. The British Museum notes that the leaves went to several collections."
+          },
+          "grade": "S",
+          "sources": [
+            "institutions-src-leaf"
+          ],
+          "links": []
+        },
+        {
+          "type": "ownership",
+          "place": null,
+          "title": {
+            "ru": "Рёскин под вопросом",
+            "en": "Ruskin in question"
+          },
+          "text": {
+            "ru": "Музей ставит знак вопроса у имени Джона Рёскина. Пропустите этот шаг при построении цепочки бесспорных владельцев.",
+            "en": "The museum places a question mark after John Ruskin’s name. Leave him out of a list of confirmed owners."
+          },
+          "grade": "U",
+          "sources": [
+            "institutions-src-leaf"
+          ],
+          "links": []
+        },
+        {
+          "type": "gift",
+          "date": {
+            "year": 1946
+          },
+          "place": "inst-british-museum",
+          "title": {
+            "ru": "Дар Финберга",
+            "en": "Finberg’s gift"
+          },
+          "text": {
+            "ru": "В музейной записи 1946,1109.4 дарителем назван Александр Джозеф Финберг. Второй ключ PDB10147 помогает сверить лист. 1946 — год регистрации.",
+            "en": "The museum names Alexander Joseph Finberg as donor. A second key, PDB10147, identifies the leaf. The year in 1946,1109.4 refers to registration."
+          },
+          "grade": "V",
+          "sources": [
+            "institutions-src-leaf"
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "museum-trail-moscow",
+      "artifact": "museum-moscow",
+      "title": {
+        "ru": "Лот 61 и завещание вдовы",
+        "en": "Lot 61 and the widow’s will"
+      },
+      "text": {
+        "ru": "Работа осталась на бумаге. Установить её судьбу помогают распродажа мастерской и надпись на обороте монтажа.",
+        "en": "The project remained on paper. A studio sale and an inscription on the mount illuminate its history."
+      },
+      "grade": "S",
+      "gaps": {
+        "ru": "Место работы художника и условия перехода к вдове не установлены. Хронология проекта не позволяет считать рисунок зарисовкой с места пожара.",
+        "en": "The studio address and the terms of the widow’s acquisition remain unknown. The project dates cannot establish an eyewitness sketch."
+      },
+      "sources": [
+        "museum-src-moscow"
+      ],
+      "links": [
+        "museum-moscow",
+        "state-laurentian",
+        "museum-trail-laurentian",
+        "art-moscow-city",
+        "art-paris",
+        "state-rome-city",
+        "inst-louvre"
+      ],
+      "steps": [
+        {
+          "type": "motif",
+          "date": {
+            "year": 1812
+          },
+          "place": "art-moscow-city",
+          "title": {
+            "ru": "Изображённый город",
+            "en": "The city depicted"
+          },
+          "text": {
+            "ru": "На рисунке Москва. Лувр относит сам замысел к откликам на исход русской кампании. Метка обозначает сюжет.",
+            "en": "The scene represents Moscow. The Louvre places the project among responses to the outcome of the Russian campaign. The pin identifies the subject."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-moscow"
+          ],
+          "links": []
+        },
+        {
+          "type": "creation",
+          "date": {
+            "year": 1812,
+            "endYear": 1813
+          },
+          "place": null,
+          "title": {
+            "ru": "Эскиз для полотна",
+            "en": "A design for a canvas"
+          },
+          "text": {
+            "ru": "Лувр датирует лист приблизительно 1812–1813 годами. В каталоге Лауры Анджелуччи 2019 года работа имеет номер 452.",
+            "en": "The Louvre dates this sheet to about 1812–13. It is entry 452 in Laura Angelucci’s 2019 catalogue."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-moscow"
+          ],
+          "links": []
+        },
+        {
+          "type": "auction",
+          "date": {
+            "ns": "1835-11-23"
+          },
+          "place": "art-paris",
+          "title": {
+            "ru": "После смерти Гро",
+            "en": "After Gros’s death"
+          },
+          "text": {
+            "ru": "В Париже началась распродажа наследия художника. Под № 61 лист описан как пожар Москвы после взятия Кремля. День открытия торгов не определяет день продажи конкретного лота.",
+            "en": "The estate sale opened in Paris. Entry 61 describes Moscow burning after the capture of the Kremlin. The opening date need not be the date this lot sold."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-moscow"
+          ],
+          "links": []
+        },
+        {
+          "type": "ownership",
+          "place": null,
+          "title": {
+            "ru": "Огюстин Дюфрен",
+            "en": "Augustine Dufresne"
+          },
+          "text": {
+            "ru": "Следующей владелицей Лувр называет вдову художника. На обороте монтажа сохранилась помета о её завещании.",
+            "en": "The Louvre next names the artist’s widow. The verso of the mount carries a note on her bequest."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-moscow"
+          ],
+          "links": []
+        },
+        {
+          "type": "document",
+          "date": {
+            "ns": "1841-03-05"
+          },
+          "place": "state-rome-city",
+          "title": {
+            "ru": "Завещание в Риме",
+            "en": "A will made in Rome"
+          },
+          "text": {
+            "ru": "Копия завещания хранится в кабинете рисунков Лувра под шифром A 4028. В Риме составили документ. Местонахождение листа в этот день неизвестно.",
+            "en": "The Louvre drawing cabinet holds the copy under A 4028. Rome locates the will. The sheet’s whereabouts that day remain unknown."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-moscow"
+          ],
+          "links": []
+        },
+        {
+          "type": "bequest",
+          "date": {
+            "year": 1842
+          },
+          "place": "inst-louvre",
+          "title": {
+            "ru": "Завещание вступает в силу",
+            "en": "The bequest takes effect"
+          },
+          "text": {
+            "ru": "Лувр получает лист. В рукописной описи его можно найти в томе 11 на странице 211.",
+            "en": "The Louvre acquired the drawing. The manuscript inventory records it in volume 11, page 211."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-moscow"
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "museum-trail-tilsit",
+      "artifact": "museum-tilsit",
+      "title": {
+        "ru": "На обороте листа и в дневнике",
+        "en": "On the verso and in a diary"
+      },
+      "text": {
+        "ru": "Сопоставьте дату надписи, рассказ горожанина и музейный каталог. Вещь оставалась у преемников первого владельца дольше, чем продолжался издательский проект.",
+        "en": "Compare the inscription, a resident’s account and the museum catalogue. The drawing outlived the publishing project and passed through the first collector’s family."
+      },
+      "grade": "S",
+      "gaps": {
+        "ru": "Место создания листа и даты переходов внутри семьи не указаны. Комментарий Лувра связывает 25 июня с подписанием. Здесь для различения встречи и договора использована хронология Fondation Napoléon.",
+        "en": "The drawing site and family transfer dates remain open. The Louvre commentary associates 25 June with signing. We use Fondation Napoléon’s chronology to distinguish meeting from treaty."
+      },
+      "sources": [
+        "museum-src-tilsit",
+        "museum-src-siehr"
+      ],
+      "links": [
+        "museum-tilsit",
+        "state-alexander-i",
+        "museum-moscow",
+        "museum-sovetsk",
+        "museum-toulouse",
+        "inst-louvre"
+      ],
+      "steps": [
+        {
+          "type": "motif",
+          "date": {
+            "os": "1807-06-13",
+            "ns": "1807-06-25"
+          },
+          "place": "museum-sovetsk",
+          "title": {
+            "ru": "Плот на Немане",
+            "en": "The raft on the Neman"
+          },
+          "text": {
+            "ru": "На обороте листа датирована встреча. Дневниковая запись объясняет, почему к домику на воде вели два входа.",
+            "en": "The verso dates the encounter. The diary explains why the floating pavilion had two entrances."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-tilsit",
+            "museum-src-siehr"
+          ],
+          "links": [
+            "state-alexander-i"
+          ]
+        },
+        {
+          "type": "context",
+          "date": {
+            "os": "1807-06-25",
+            "ns": "1807-07-07"
+          },
+          "place": "museum-sovetsk",
+          "title": {
+            "ru": "Дата договора",
+            "en": "The treaty date"
+          },
+          "text": {
+            "ru": "Франко-русский договор подписан через двенадцать дней после первой встречи. Это дата документа.",
+            "en": "The Franco-Russian treaty was signed twelve days after the first meeting. This date belongs to the treaty."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-siehr"
+          ],
+          "links": []
+        },
+        {
+          "type": "creation",
+          "date": {
+            "year": 1807
+          },
+          "place": null,
+          "title": {
+            "ru": "Серия для издания",
+            "en": "A series for publication"
+          },
+          "text": {
+            "ru": "Лист появился в серии о кампаниях 1806–1807 годов. Доминик Виван Денон хотел издать гравюры и собирал рисунки для проекта.",
+            "en": "The sheet belonged to a series about the 1806–07 campaigns. Dominique Vivant Denon assembled drawings for a projected set of prints."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-tilsit"
+          ],
+          "links": []
+        },
+        {
+          "type": "ownership",
+          "place": null,
+          "title": {
+            "ru": "Собрание Денона",
+            "en": "Denon collection"
+          },
+          "text": {
+            "ru": "Из личного собрания Денона рисунок перешёл к его племяннику, генералу Вивану Жану Брюне-Денону.",
+            "en": "The drawing passed from Denon’s private collection to his nephew, General Vivant Jean Brunet-Denon."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-tilsit"
+          ],
+          "links": []
+        },
+        {
+          "type": "ownership",
+          "place": null,
+          "title": {
+            "ru": "Дочь генерала",
+            "en": "The general’s daughter"
+          },
+          "text": {
+            "ru": "Следом названа дочь генерала. Затем в каталоге появляется безымянное частное собрание на юго-западе Франции.",
+            "en": "The catalogue next names the general’s daughter, followed by an unnamed private collection in southwestern France."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-tilsit"
+          ],
+          "links": []
+        },
+        {
+          "type": "auction",
+          "date": {
+            "ns": "2019-09-25"
+          },
+          "place": "museum-toulouse",
+          "title": {
+            "ru": "Торги Primardeco",
+            "en": "Primardeco sale"
+          },
+          "text": {
+            "ru": "Государство воспользовалось преимущественным правом покупки группы рисунков. Каталог отдельно называет лоты 3–29 и альбом под № 31.",
+            "en": "The state exercised pre-emption on a group of drawings. The record distinguishes lots 3–29 and the album in lot 31."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-tilsit"
+          ],
+          "links": []
+        },
+        {
+          "type": "accession",
+          "date": {
+            "year": 2019
+          },
+          "place": "inst-louvre",
+          "title": {
+            "ru": "Научный просмотр",
+            "en": "Study room access"
+          },
+          "text": {
+            "ru": "Кабинет рисунков Лувра хранит лист как большой формат. По записи возможен просмотр в читальном зале.",
+            "en": "The Louvre classifies the sheet as large format. The study room lists access by appointment."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-tilsit"
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "museum-trail-technology",
+      "artifact": "museum-technology",
+      "title": {
+        "ru": "Из собрания Рейхеля во французскую опись",
+        "en": "From Reichel’s collection to a French register"
+      },
+      "text": {
+        "ru": "Надпись отправляет к институту в Петербурге. История приобретения ведёт в Версаль.",
+        "en": "The inscription points to an institute in St Petersburg. The acquisition story leads to Versailles."
+      },
+      "grade": "S",
+      "gaps": {
+        "ru": "Имя награждённого, факт вручения, место чеканки и день поступления в Лувр не установлены.",
+        "en": "The recipient, any award ceremony, the mint and the precise Louvre intake date remain unknown."
+      },
+      "sources": [
+        "museum-src-technology"
+      ],
+      "links": [
+        "museum-technology",
+        "art-spb",
+        "state-versailles",
+        "inst-louvre"
+      ],
+      "steps": [
+        {
+          "type": "subject",
+          "place": "art-spb",
+          "title": {
+            "ru": "Имя института",
+            "en": "The institute’s name"
+          },
+          "text": {
+            "ru": "Сокращённое название на обороте связывает медаль с Петербургом. Каталожное место изготовления — Россия.",
+            "en": "The abbreviated inscription links the medal to St Petersburg. The catalogue locates production only in Russia."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-technology"
+          ],
+          "links": []
+        },
+        {
+          "type": "ownership",
+          "place": null,
+          "title": {
+            "ru": "Яков Рейхель",
+            "en": "Jacob Reichel"
+          },
+          "text": {
+            "ru": "Лувр называет Рейхеля коллекционером в истории предмета. Неизвестно, кто передал ему медаль.",
+            "en": "The Louvre identifies Reichel as a collector associated with this medal. Its route to him is unknown."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-technology"
+          ],
+          "links": []
+        },
+        {
+          "type": "acquisition",
+          "date": {
+            "year": 1845,
+            "month": 4
+          },
+          "place": "state-versailles",
+          "title": {
+            "ru": "Серия из 310 медалей",
+            "en": "A group of 310 medals"
+          },
+          "text": {
+            "ru": "Дирекция королевских музеев приобретает серию русских медных медалей для Музея истории Франции в Версале. Маркер показывает адресата покупки.",
+            "en": "The royal museums acquired a group of Russian copper medals for the Museum of the History of France at Versailles. This pin identifies the intended recipient."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-technology"
+          ],
+          "links": []
+        },
+        {
+          "type": "custody",
+          "place": "inst-louvre",
+          "title": {
+            "ru": "Отдел предметов искусства",
+            "en": "Decorative Arts"
+          },
+          "text": {
+            "ru": "Владелец по каталогу — французское государство. Ответственный отдел находится в Лувре. В записи OAP 3683 указано хранение вне экспозиции.",
+            "en": "The French state owns the medal. The Louvre’s Decorative Arts department is responsible for it. Record OAP 3683 lists it off view."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-technology"
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "museum-trail-album",
+      "artifact": "museum-album",
+      "title": {
+        "ru": "Старая этикетка и новая опись",
+        "en": "Old label, new register"
+      },
+      "text": {
+        "ru": "Даты фотографий отстоят от музейного приобретения больше чем на столетие. Найдите отметку, которая относится ко всему альбому.",
+        "en": "More than a century separates the photographic dates from acquisition. Find the label that describes the whole album."
+      },
+      "grade": "V",
+      "gaps": {
+        "ru": "Происхождение до Левера и передача семье Дю Пассаж не датированы. Указания на Россию относятся к содержанию альбома.",
+        "en": "Ownership before Levert and the transfer to the Du Passage family remain undated. References to Russia describe the album’s contents."
+      },
+      "sources": [
+        "museum-src-album"
+      ],
+      "links": [
+        "museum-album",
+        "museum-visit",
+        "art-paris",
+        "inst-orsay"
+      ],
+      "steps": [
+        {
+          "type": "creation",
+          "date": {
+            "year": 1858,
+            "endYear": 1867
+          },
+          "place": null,
+          "title": {
+            "ru": "Альбом Диздери",
+            "en": "Disdéri’s album"
+          },
+          "text": {
+            "ru": "В каталоге дан период 1858–1867 годов. Для каждого отдельного портрета нужна своя запись.",
+            "en": "The catalogue assigns the range 1858–67. Individual portraits need their own records."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-album"
+          ],
+          "links": []
+        },
+        {
+          "type": "ownership",
+          "place": null,
+          "title": {
+            "ru": "Морис Левер",
+            "en": "Maurice Levert"
+          },
+          "text": {
+            "ru": "Первым в опубликованной истории владельцев стоит собрание Мориса Левера.",
+            "en": "The published provenance starts with Maurice Levert’s collection."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-album"
+          ],
+          "links": []
+        },
+        {
+          "type": "ownership",
+          "place": null,
+          "title": {
+            "ru": "Семейное собрание",
+            "en": "Family collection"
+          },
+          "text": {
+            "ru": "Семья госпожи Дю Пассаж владела альбомом до 1995 года.",
+            "en": "The family of Mme Du Passage held the album until 1995."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-album"
+          ],
+          "links": []
+        },
+        {
+          "type": "auction",
+          "date": {
+            "ns": "1995-01-28"
+          },
+          "place": "art-paris",
+          "title": {
+            "ru": "Друо-Ришельё",
+            "en": "Drouot Richelieu"
+          },
+          "text": {
+            "ru": "Альбом вошёл в парижскую распродажу фотографий Второй империи из собрания Мориса Левера.",
+            "en": "The album featured in a Paris sale of Second Empire photographs from the Levert collection."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-album"
+          ],
+          "links": []
+        },
+        {
+          "type": "acquisition",
+          "date": {
+            "ns": "1995-02-23"
+          },
+          "place": "inst-orsay",
+          "title": {
+            "ru": "Приказ о приобретении",
+            "en": "Acquisition order"
+          },
+          "text": {
+            "ru": "Национальные музеи использовали преимущественное право покупки. После февральских заседаний последовал приказ. В том же году альбом передали Орсе.",
+            "en": "The national museums exercised pre-emption. An order followed the February meetings. Orsay received the allocation that year."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-album"
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "museum-trail-visit",
+      "artifact": "museum-visit",
+      "title": {
+        "ru": "Два имени на одной фотографии",
+        "en": "Two names on one photograph"
+      },
+      "text": {
+        "ru": "Сначала прочтите надписи на изображении. Потом проверьте путь частного отпечатка из Франции в Германию и в музей.",
+        "en": "Read the marks on the photograph, then trace the print through private ownership in France and Germany to the museum."
+      },
+      "grade": "S",
+      "gaps": {
+        "ru": "Неизвестны личности двух первых владельцев и дата пересечения границы. Клеймо не позволяет установить точку съёмки.",
+        "en": "The first two private owners and the date of the border crossing are unknown. The stamp alone cannot locate the camera."
+      },
+      "sources": [
+        "museum-src-visit"
+      ],
+      "links": [
+        "museum-visit",
+        "museum-album",
+        "art-paris",
+        "inst-orsay"
+      ],
+      "steps": [
+        {
+          "type": "production",
+          "date": {
+            "year": 1896
+          },
+          "place": "art-paris",
+          "title": {
+            "ru": "Адрес на клейме",
+            "en": "The stamped address"
+          },
+          "text": {
+            "ru": "В правом нижнем углу отпечатка указан дом 220 на улице Риволи. Маркер ведёт в город мастерской.",
+            "en": "The bottom right of the print gives 220 rue de Rivoli. The pin points to the city of the studio."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-visit"
+          ],
+          "links": []
+        },
+        {
+          "type": "ownership",
+          "place": null,
+          "title": {
+            "ru": "Частное собрание во Франции",
+            "en": "A French collection"
+          },
+          "text": {
+            "ru": "Список владельцев открывается французским собранием. Имя заказчика фотографии в записи не указано.",
+            "en": "The provenance opens with a private collection in France. The record does not identify who commissioned the photograph."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-visit"
+          ],
+          "links": []
+        },
+        {
+          "type": "ownership",
+          "place": null,
+          "title": {
+            "ru": "Частное собрание в Германии",
+            "en": "A German collection"
+          },
+          "text": {
+            "ru": "Германия — следующий этап в каталоге. Город и способ передачи не раскрыты.",
+            "en": "Germany comes next in the record. The city and terms of transfer are undisclosed."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-visit"
+          ],
+          "links": []
+        },
+        {
+          "type": "dealer",
+          "date": {
+            "year": 2012,
+            "endYear": 2014
+          },
+          "place": null,
+          "title": {
+            "ru": "Галерея Сержа Каку",
+            "en": "Galerie Serge Kakou"
+          },
+          "text": {
+            "ru": "С этого этапа музей указывает годы нахождения отпечатка у посредника.",
+            "en": "The dealer’s name and years can be traced from this point."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-visit"
+          ],
+          "links": []
+        },
+        {
+          "type": "acquisition",
+          "date": {
+            "ns": "2014-03-25"
+          },
+          "place": "inst-orsay",
+          "title": {
+            "ru": "Решение президента Орсе",
+            "en": "Orsay’s acquisition decision"
+          },
+          "text": {
+            "ru": "После заседаний в феврале и марте президент музея оформил решение. Способ поступления в записи — покупка.",
+            "en": "After meetings in February and March the museum president issued a decision. The record lists acquisition by purchase."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-visit"
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "museum-trail-psyche",
+      "artifact": "museum-psyche",
+      "title": {
+        "ru": "Заказ Кэмпбелла и два поступления в Лувр",
+        "en": "One undelivered commission, two Louvre arrivals"
+      },
+      "text": {
+        "ru": "Почему в описи стоит 1822 год, если скульптура уже побывала в Лувре в 1809-м? Ответ даёт список резиденций.",
+        "en": "Why does the register say 1822 when the sculpture had already reached the Louvre in 1809? Follow its changes of residence."
+      },
+      "grade": "S",
+      "gaps": {
+        "ru": "Даты сделок Хоппе и Мюрата не названы. В каталоге не указана причина, по которой Кэмпбелл не получил заказ.",
+        "en": "No purchase dates are given for Hoppe or Murat. The catalogue does not explain why Campbell never received his commission."
+      },
+      "sources": [
+        "museum-src-psyche",
+        "museum-src-canova"
+      ],
+      "links": [
+        "museum-psyche",
+        "museum-tilsit",
+        "state-rome-city",
+        "inst-louvre",
+        "museum-compiegne"
+      ],
+      "steps": [
+        {
+          "type": "commission",
+          "date": {
+            "year": 1787
+          },
+          "place": null,
+          "title": {
+            "ru": "Полковник Джон Кэмпбелл",
+            "en": "Colonel John Campbell"
+          },
+          "text": {
+            "ru": "Кэмпбелл заказал скульптуру. Лувр отмечает, что её ему не доставили.",
+            "en": "Campbell commissioned the group. The Louvre explicitly records that he never received it."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-psyche"
+          ],
+          "links": []
+        },
+        {
+          "type": "creation",
+          "date": {
+            "year": 1787,
+            "endYear": 1793
+          },
+          "place": "state-rome-city",
+          "title": {
+            "ru": "Мастерская в Риме",
+            "en": "The Rome studio"
+          },
+          "text": {
+            "ru": "Музей Кановы называет Рим и 1793 год. Размеры луврской версии 155 × 168 × 101 см.",
+            "en": "The Canova Museum names Rome and 1793. The Louvre version measures 155 × 168 × 101 cm."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-psyche",
+            "museum-src-canova"
+          ],
+          "links": []
+        },
+        {
+          "type": "ownership",
+          "place": "state-rome-city",
+          "title": {
+            "ru": "Покупка без переезда",
+            "en": "Purchase without removal"
+          },
+          "text": {
+            "ru": "Энрико Хоппе приобрёл группу, которая осталась в мастерской скульптора.",
+            "en": "Enrico Hoppe acquired the group while it stayed in the sculptor’s studio."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-psyche",
+            "museum-src-canova"
+          ],
+          "links": []
+        },
+        {
+          "type": "display",
+          "date": {
+            "year": 1801
+          },
+          "place": null,
+          "title": {
+            "ru": "Замок Мюрата",
+            "en": "Murat’s château"
+          },
+          "text": {
+            "ru": "В 1801 году группа уже выставлена в замке Жоашена Мюрата Вилье-ла-Гаренн в Нёйи-сюр-Сен.",
+            "en": "By 1801 the group was on view at Joachim Murat’s château of Villiers-la-Garenne in Neuilly-sur-Seine."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-psyche"
+          ],
+          "links": []
+        },
+        {
+          "type": "exchange",
+          "date": {
+            "year": 1808
+          },
+          "place": null,
+          "title": {
+            "ru": "Передача Наполеону",
+            "en": "Transfer to Napoleon"
+          },
+          "text": {
+            "ru": "Мюрат уступил скульптуру Наполеону в обмен на ренту в Неаполитанском королевстве.",
+            "en": "Murat transferred the sculpture to Napoleon in exchange for income from the Kingdom of Naples."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-psyche"
+          ],
+          "links": []
+        },
+        {
+          "type": "transfer",
+          "date": {
+            "ns": "1809-03-28"
+          },
+          "place": "inst-louvre",
+          "title": {
+            "ru": "Первое прибытие",
+            "en": "First arrival"
+          },
+          "text": {
+            "ru": "В этот день скульптуру доставили в Лувр. Через тринадцать дней она уже значилась в другой резиденции.",
+            "en": "The sculpture reached the Louvre. Thirteen days later it was at another residence."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-psyche"
+          ],
+          "links": []
+        },
+        {
+          "type": "display",
+          "date": {
+            "ns": "1809-04-10"
+          },
+          "place": "museum-compiegne",
+          "title": {
+            "ru": "Дворец в Компьене",
+            "en": "Palace of Compiègne"
+          },
+          "text": {
+            "ru": "В салоне высших сановников группа находилась с апреля 1809 до 1822 года.",
+            "en": "The group occupied the Salon des Grands Officiers from April 1809 until 1822."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-psyche"
+          ],
+          "links": []
+        },
+        {
+          "type": "return",
+          "date": {
+            "ns": "1822-11-13"
+          },
+          "place": "inst-louvre",
+          "title": {
+            "ru": "Возвращение",
+            "en": "Return"
+          },
+          "text": {
+            "ru": "Лувр указывает день возвращения как дату поступления. У одной группы есть два музейных номера, основной MR 1777 и дополнительный N 15579.",
+            "en": "The Louvre uses the return date as its accession date. MR 1777 and N 15579 identify this same group."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-psyche"
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "museum-trail-sketch",
+      "artifact": "museum-sketch",
+      "title": {
+        "ru": "Сургучная печать на зелёной обложке",
+        "en": "Red sealing wax on a green cover"
+      },
+      "text": {
+        "ru": "У рисунка есть своё место в описи. На торгах его судьба связана со всем альбомом.",
+        "en": "The drawing has a record of its own. At auction it travelled with the entire album."
+      },
+      "grade": "V",
+      "gaps": {
+        "ru": "Этикетка «Maroc» не доказывает точную дату и место рисунка. Владельцы между 1864 и 1983 годами остаются неизвестными.",
+        "en": "The label “Maroc” cannot date or locate the drawing precisely. Owners between 1864 and 1983 remain unidentified."
+      },
+      "sources": [
+        "museum-src-sketch"
+      ],
+      "links": [
+        "museum-sketch",
+        "art-delacroix",
+        "art-liberty",
+        "art-paris",
+        "museum-monaco",
+        "inst-louvre"
+      ],
+      "steps": [
+        {
+          "type": "creation",
+          "place": null,
+          "title": {
+            "ru": "Оборот листа 5",
+            "en": "Folio 5 verso"
+          },
+          "text": {
+            "ru": "На переплёте зелёная бумага. Из 56 листов художник заполнил лишь часть. Проверять следует номер листа и его сторону.",
+            "en": "Green paper covers the binding. The artist used only some of its 56 leaves. Match the folio and its side."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-sketch"
+          ],
+          "links": []
+        },
+        {
+          "type": "auction",
+          "date": {
+            "ns": "1864-02-22"
+          },
+          "place": "art-paris",
+          "title": {
+            "ru": "Париж, часть лота 663",
+            "en": "Paris, part of lot 663"
+          },
+          "text": {
+            "ru": "На распродаже мастерской с 22 по 27 февраля 1864 года альбом составлял часть лота 663. Её след — печать с инициалами Делакруа.",
+            "en": "At the studio sale of 22–27 February 1864, the album formed part of lot 663. The seal bearing Delacroix’s initials records the sale."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-sketch"
+          ],
+          "links": []
+        },
+        {
+          "type": "auction",
+          "date": {
+            "ns": "1983-06-26"
+          },
+          "place": "museum-monaco",
+          "title": {
+            "ru": "Монте-Карло, лот 560",
+            "en": "Monte Carlo, lot 560"
+          },
+          "text": {
+            "ru": "Альбом появляется на аукционе Sotheby’s в Sporting Club d’hiver. Его покупают по праву преимущественного приобретения.",
+            "en": "The album reappeared at Sotheby’s in the Sporting Club d’hiver. It was bought by exercise of pre-emption."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-sketch"
+          ],
+          "links": []
+        },
+        {
+          "type": "registration",
+          "date": {
+            "year": 1983
+          },
+          "place": "inst-louvre",
+          "title": {
+            "ru": "Том 30, страница 187",
+            "en": "Volume 30, page 187"
+          },
+          "text": {
+            "ru": "В рукописной описи Лувра номер RF 39050, 8 относится к рисунку в альбоме Делакруа № 24.",
+            "en": "The Louvre manuscript inventory identifies the drawing in Delacroix album 24 as RF 39050, 8."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-sketch"
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "museum-trail-dancer",
+      "artifact": "museum-dancer",
+      "title": {
+        "ru": "Как отличить отливку от модели",
+        "en": "Distinguishing a cast from its model"
+      },
+      "text": {
+        "ru": "Восковая фигура 1881 года и музейная бронза связаны общим замыслом. Путь по музеям прослежен для отливки с буквой P.",
+        "en": "The 1881 wax and the museum bronze share a design. The loans below follow the cast marked P."
+      },
+      "grade": "S",
+      "gaps": {
+        "ru": "Отдельный год отливки внутри периода 1921–1931 не установлен. Неизвестно, когда меняли именно этот тюль.",
+        "en": "The exact casting year within 1921–31 is unknown. The replacement history of this particular tutu remains unresolved."
+      },
+      "sources": [
+        "museum-src-dancer",
+        "museum-src-wax",
+        "museum-src-hebrard",
+        "museum-src-moulds"
+      ],
+      "links": [
+        "museum-dancer",
+        "art-paris",
+        "inst-louvre",
+        "institutions-jeu",
+        "inst-orsay",
+        "museum-ottawa",
+        "inst-met",
+        "state-turin"
+      ],
+      "steps": [
+        {
+          "type": "model",
+          "date": {
+            "year": 1878,
+            "endYear": 1881
+          },
+          "place": "art-paris",
+          "title": {
+            "ru": "Восковая модель",
+            "en": "Wax model"
+          },
+          "text": {
+            "ru": "В 1881 году в Париже публика видела восковую фигуру. Эту раннюю экспозицию нельзя включать в список выдач бронзы.",
+            "en": "The Paris public saw a wax figure in 1881. It belongs to the history of the design and predates all loans of the bronze."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-dancer",
+            "museum-src-wax"
+          ],
+          "links": []
+        },
+        {
+          "type": "casting",
+          "date": {
+            "year": 1921,
+            "endYear": 1931
+          },
+          "place": "art-paris",
+          "title": {
+            "ru": "Литейная Эбрара",
+            "en": "Hébrard foundry"
+          },
+          "text": {
+            "ru": "Буква P и клеймо парижской литейной отличают эту версию от других бронз. Сопоставьте высоту без подставки, 98 см.",
+            "en": "The letter P and the Paris foundry’s stamp distinguish this version from other bronzes. Compare the height without the base, 98 cm."
+          },
+          "grade": "S",
+          "sources": [
+            "museum-src-dancer",
+            "museum-src-hebrard",
+            "museum-src-moulds"
+          ],
+          "links": []
+        },
+        {
+          "type": "acquisition",
+          "date": {
+            "ns": "1931-12-31"
+          },
+          "place": "inst-louvre",
+          "title": {
+            "ru": "Приказ о покупке",
+            "en": "Purchase order"
+          },
+          "text": {
+            "ru": "Запись Орсе связывает покупку с содействием наследников и семьи Эбрар. Отливку закрепили за Лувром в 1931 году.",
+            "en": "Orsay credits the support of the artist’s heirs and the Hébrard family in the purchase. The Louvre received the allocation in 1931."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-dancer",
+            "museum-src-hebrard"
+          ],
+          "links": []
+        },
+        {
+          "type": "transfer",
+          "date": {
+            "year": 1974
+          },
+          "place": "institutions-jeu",
+          "title": {
+            "ru": "Же-де-Пом",
+            "en": "Jeu de Paume"
+          },
+          "text": {
+            "ru": "В каталоге с 1974 года указана галерея Же-де-Пом в составе Лувра.",
+            "en": "The record names the Jeu de Paume gallery within the Louvre’s collections from 1974."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-dancer"
+          ],
+          "links": []
+        },
+        {
+          "type": "transfer",
+          "date": {
+            "year": 1986
+          },
+          "place": "inst-orsay",
+          "title": {
+            "ru": "Назначение в Орсе",
+            "en": "Allocation to Orsay"
+          },
+          "text": {
+            "ru": "Бронза переходит в ведение музея Орсе. В том же году она числится в парижской выставке французской скульптуры.",
+            "en": "The bronze was allocated to Orsay and appeared in a Paris exhibition of French sculpture that year."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-dancer"
+          ],
+          "links": []
+        },
+        {
+          "type": "exhibition",
+          "date": {
+            "year": 1988
+          },
+          "place": "museum-ottawa",
+          "title": {
+            "ru": "Канадская выставка",
+            "en": "Canadian exhibition"
+          },
+          "text": {
+            "ru": "Национальная галерея Канады приняла выставку Дега. В списке выданных работ Орсе присутствует RF 2137.",
+            "en": "The National Gallery of Canada hosted the Degas exhibition. Orsay lists this stop for RF 2137."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-dancer"
+          ],
+          "links": []
+        },
+        {
+          "type": "exhibition",
+          "date": {
+            "year": 1988,
+            "endYear": 1989
+          },
+          "place": "inst-met",
+          "title": {
+            "ru": "Нью-Йорк",
+            "en": "New York"
+          },
+          "text": {
+            "ru": "Показ в The Met относится к парижской отливке. В собственной коллекции The Met есть отдельная бронза.",
+            "en": "This Met exhibition entry refers to the Paris cast. The Met holds a separate bronze in its own collection."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-dancer",
+            "museum-src-moulds"
+          ],
+          "links": []
+        },
+        {
+          "type": "exhibition",
+          "date": {
+            "year": 2012,
+            "endYear": 2013
+          },
+          "place": "state-turin",
+          "title": {
+            "ru": "Турин",
+            "en": "Turin"
+          },
+          "text": {
+            "ru": "В Италии работу включили в выставку шедевров Дега из Орсе.",
+            "en": "In Italy the bronze featured in an exhibition of Degas masterpieces from Orsay."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-dancer"
+          ],
+          "links": []
+        },
+        {
+          "type": "exhibition",
+          "date": {
+            "year": 2019,
+            "endYear": 2020
+          },
+          "place": "inst-orsay",
+          "title": {
+            "ru": "Дега в Опере",
+            "en": "Degas at the Opera"
+          },
+          "text": {
+            "ru": "В парижском каталоге выставки работа имеет номер 275. Инвентарный номер остаётся RF 2137.",
+            "en": "The Paris exhibition listed the work as no. 275. The accession number remains RF 2137."
+          },
+          "grade": "V",
+          "sources": [
+            "museum-src-dancer"
+          ],
+          "links": []
+        }
+      ]
+    }
+  ]
+}

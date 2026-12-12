@@ -1,0 +1,4113 @@
+{
+  "version": "1.0",
+  "module": "state",
+  "sources": [
+    {
+      "id": "state-src-vlad",
+      "title": "РНБ. Лаврентьевская летопись. Поход на Корсунь и крещение князя Владимира",
+      "url": "https://expositions.nlr.ru/LaurentianCodex/_Project/page_Show.php?list=85&n=82",
+      "locator": "F.п.IV.2, л. 37 об.–40, под 6496 годом"
+    },
+    {
+      "id": "state-src-kyiv",
+      "title": "РНБ. Лаврентьевская летопись. Возвращение князя Владимира в Киев и крещение киевлян",
+      "url": "https://expositions.nlr.ru/LaurentianCodex/_Project/page_Show.php?list=86",
+      "locator": "F.п.IV.2, л. 40–41, стб. 2, раздел перевода"
+    },
+    {
+      "id": "state-src-laur",
+      "title": "РНБ. Лаврентьевская летопись 1377 года",
+      "url": "https://expositions.nlr.ru/LaurentianCodex/_Project/page_Description.php?page=1",
+      "locator": "Инвентарное описание, ф. 550, инв. 219, F.п.IV.2"
+    },
+    {
+      "id": "state-src-ice2",
+      "title": "Новгородская первая летопись старшего извода. Синодальный список",
+      "url": "https://litopys.org.ua/novglet/novg07.htm",
+      "locator": "Статья 6750 года, л. 129–129 об., эпизод у Вороньего камня"
+    },
+    {
+      "id": "state-src-nov",
+      "title": "Государственный исторический музей. Летопись I Новгородская",
+      "url": "https://catalog.shm.ru/entity/OBJECT/164811?fund=21&index=83",
+      "locator": "Син. 786, XIII–XIV вв., объект 164811"
+    },
+    {
+      "id": "state-src-liv",
+      "title": "The Livonian Rhymed Chronicle. Trans. Jerry C. Smith and William L. Urban. Bloomington, Indiana University, 1977",
+      "url": "https://prussia.online/Data/Book/th/the-livonian-rhymed-chronicle/The%20Livonian%20Rhymed%20Chronicle%20%281977%29%2C%20OCR.pdf#page=59",
+      "locator": "Printed pp. 31–32. PDF frames 59–60, account ending at note 87"
+    },
+    {
+      "id": "state-src-icememo",
+      "title": "Президентская библиотека. Состоялась битва на Чудском озере",
+      "url": "https://www.prlib.ru/history/619144",
+      "locator": "12 апреля 1242 г., пояснение к пролептической дате"
+    },
+    {
+      "id": "state-src-icefield",
+      "title": "Деятельность комплексной экспедиции по уточнению места Ледового побоища. Электронная библиотека «Псковиана»",
+      "url": "https://pskoviana.ru/images/files/filimonov_ledov.pdf#page=5",
+      "locator": "PDF, кадр 5, историография реконструкции Узмени"
+    },
+    {
+      "id": "state-src-ivan",
+      "title": "Музеи Московского Кремля. История Успенского собора",
+      "url": "https://kreml.ru/ru/museums/uspenskii-sobor/istoriia-2/istoriia-4",
+      "locator": "Раздел о венчании Ивана IV 16 января 1547 года"
+    },
+    {
+      "id": "state-src-kaz",
+      "title": "Президентская библиотека. Войсками Ивана Грозного была взята Казань",
+      "url": "https://www.prlib.ru/node/619591",
+      "locator": "12 октября 1552 г., вступление и датировка"
+    },
+    {
+      "id": "state-src-ill",
+      "title": "М. В. Щепкина, Т. Н. Протасьева. Путеводитель по фондам отдела рукописей ГИМ",
+      "url": "https://shm.ru/upload/iblock/da0/1i6atjdsjp7rgdn4yvl6t5gj431ygez9/Putevoditel-po-fondam.pdf#page=4",
+      "locator": "Синодальное собрание, PDF, кадр 4, Син. 962 и Син. 149"
+    },
+    {
+      "id": "state-src-illfolio",
+      "title": "Л. Ф. Бондаренко. Таблица миниатюр в издании Института славяноведения РАН",
+      "url": "https://inslav.ru/sites/default/files/editions/2010_liki_letopisi_1.pdf#page=86",
+      "locator": "С. 84, таблица, строка 102. ГИМ ОР, Син. 149, л. 554"
+    },
+    {
+      "id": "state-src-peter",
+      "title": "Президентская библиотека. Основан город Санкт-Петербург",
+      "url": "https://www.prlib.ru/history/619267",
+      "locator": "27 мая 1703 г., начало статьи о закладке крепости"
+    },
+    {
+      "id": "state-src-map",
+      "title": "Library of Congress. C. M. Roth. Novoĭ plan stolichnago goroda i krieposti Sanktpeterburga. 1776",
+      "url": "https://www.loc.gov/item/77695833/",
+      "locator": "G7064.S2 1776 .R6. Notes, Medium, Call Number"
+    },
+    {
+      "id": "state-src-poltava",
+      "title": "Пётр I. Письмо Ф. Ю. Ромодановскому о победе в Полтавском сражении. Электронная библиотека исторических документов",
+      "url": "https://docs.historyrussia.org/ru/nodes/514318",
+      "locator": "РГАДА, Каб. П. В., отд. 1, кн. 28, л. 171–172. Письма и бумаги, т. IX, вып. 1, № 3252"
+    },
+    {
+      "id": "state-src-poltmem",
+      "title": "Президентская библиотека. Полтавское сражение 1709 года",
+      "url": "https://www.prlib.ru/node/619368",
+      "locator": "Первый абзац статьи Дня воинской славы. 27 июня (8 июля)"
+    },
+    {
+      "id": "state-src-council",
+      "title": "Президентская библиотека. Образован Государственный совет Российской империи",
+      "url": "https://www.prlib.ru/history/618938",
+      "locator": "13 января 1810 г., фрагмент о записке Сперанского"
+    },
+    {
+      "id": "state-src-councilms",
+      "title": "Президентская библиотека. Манифест императора Александра I об образовании Государственного совета",
+      "url": "https://www.prlib.ru/item/342919",
+      "locator": "РГИА, ф. 1329, оп. 1, д. 328. 44 л."
+    },
+    {
+      "id": "state-src-draft",
+      "title": "РГИА. Проекты и черновые бумаги М. М. Сперанского об образовании Государственного совета",
+      "url": "https://www.prlib.ru/item/1415544",
+      "locator": "Карточка Президентской библиотеки 1415544, 102 л., поле «Примечания». Только электронные читальные залы"
+    },
+    {
+      "id": "state-src-vienna",
+      "title": "UNESCO Memory of the World. Austria. Final Document of the Congress of Vienna",
+      "url": "https://media.unesco.org/sites/default/files/webform/mow001/final_document_of_the_congress_of_vienna_nomination_form.pdf",
+      "locator": "Nomination form, p. 1 · Austrian copy · Description, Inventory. Сопоставить с ID 1839393"
+    },
+    {
+      "id": "state-src-act",
+      "title": "The World and Japan Database. Final Act of the Congress of Vienna",
+      "url": "https://worldjpn.net/documents/texts/pw/18150609.O1E.html",
+      "locator": "Article 1. Modern International Relations. Basic Documents, vol. 1, pp. 656–659"
+    },
+    {
+      "id": "state-src-fr",
+      "title": "Assemblée nationale. Gouvernement provisoire et proclamation de la Deuxième République",
+      "url": "https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/deuxieme-republique/gouvernement-provisoire-et-proclamation-de-la-deuxieme-republique",
+      "locator": "24 février, 5 mars et 4 mai 1848"
+    },
+    {
+      "id": "state-src-garnier",
+      "title": "Paris Musées. Garnier. Proclamation du gouvernement provisoire, 24 février 1848",
+      "url": "https://parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/proclamation-du-gouvernement-provisoire-24-fevrier-1848-0",
+      "locator": "Musée Carnavalet ND3607. Légende et description iconographique"
+    },
+    {
+      "id": "state-src-frank",
+      "title": "Deutscher Bundestag. 27. März 1849. Paulskirche verabschiedet Verfassung des Deutschen Reiches",
+      "url": "https://www.bundestag.de/dokumente/textarchiv/1849-03-27-nationalversammlung-630668",
+      "locator": "Absätze zu 18. Mai 1848 und 27.–28. März 1849"
+    },
+    {
+      "id": "state-src-constitution",
+      "title": "Deutscher Bundestag. Reichsverfassung 1849",
+      "url": "https://www.bundestag.de/parlament/grundgesetz/1849-gleichheit-641234",
+      "locator": "§ 137 Abs. 1 und 3"
+    },
+    {
+      "id": "state-src-crimea",
+      "title": "Президентская библиотека. Подписан Парижский мирный договор",
+      "url": "https://www.prlib.ru/history/619130",
+      "locator": "30 марта 1856 г., первый абзац и условия договора"
+    },
+    {
+      "id": "state-src-sev",
+      "title": "Президентская библиотека. Началась героическая оборона Севастополя 1854–1855 годов",
+      "url": "https://www.prlib.ru/history/1909857",
+      "locator": "25 сентября 1854 г., абзацы об осадном положении и эвакуации"
+    },
+    {
+      "id": "state-src-simpson",
+      "title": "Library of Congress. William Simpson, T. Picken. Head of the harbour, Sebastopol",
+      "url": "https://www.loc.gov/pictures/item/2004672579/",
+      "locator": "PGA - Simpson--Seat of war ..., pl. 20 (C size) [P&P]. 2004672579. Notes on the printed key"
+    },
+    {
+      "id": "state-src-serf",
+      "title": "Президентская библиотека. Александр II подписал Манифест об отмене крепостного права",
+      "url": "https://www.prlib.ru/history/619069",
+      "locator": "3 марта 1861 г., гражданские права и земля"
+    },
+    {
+      "id": "state-src-serfdoc",
+      "title": "РГИА. Манифест 19 февраля 1861 года с автографом Александра II",
+      "url": "https://www.prlib.ru/item/802981",
+      "locator": "Ф. 1329, оп. 1, д. 730 Б, л. 27–41 об. Поля «Примечания» и «Даты» расходятся"
+    },
+    {
+      "id": "state-src-zem",
+      "title": "Президентская библиотека. Утверждено Положение о губернских и уездных земских учреждениях",
+      "url": "https://www.prlib.ru/node/618939",
+      "locator": "13 января 1864 г., порядок избрания гласных"
+    },
+    {
+      "id": "state-src-zemdoc",
+      "title": "Положение о губернских и уездных земских учреждениях. Чернигов, 1864",
+      "url": "https://www.prlib.ru/item/713261",
+      "locator": "Прибавление к № 15 «Черниговских епархиальных известий», 63 с. РГБ, IV 10/33 (№ 15)"
+    },
+    {
+      "id": "state-src-jud",
+      "title": "Президентская библиотека. В России введена новая судебная система",
+      "url": "https://www.prlib.ru/history/619774",
+      "locator": "Раздел о судебных уставах от 20 ноября (2 декабря) 1864 г."
+    },
+    {
+      "id": "state-src-juddoc",
+      "title": "Судебные уставы 20 ноября 1864 года. Ч. 2. Устав уголовного судопроизводства",
+      "url": "https://www.prlib.ru/node/372593",
+      "locator": "Государственная канцелярия, СПб., 2-е изд., 1867. Каталожная запись 372593"
+    },
+    {
+      "id": "state-src-ita",
+      "title": "Senato della Repubblica. Legge 17 marzo 1861 n. 4671",
+      "url": "https://www.senato.it/documenti/repository/notizie/2011/legge17marzo1861.pdf",
+      "locator": "Vol. XXX, p. 433, articolo unico"
+    },
+    {
+      "id": "state-src-italian",
+      "title": "Camera dei deputati. Il Parlamento nella storia d’Italia",
+      "url": "https://www.camera.it/application/xmanager/projects/camera/attachments/documenti/file_allegatos/000/000/074/interno_opus_XVI_LEGISLATURA.pdf#page=4",
+      "locator": "PDF, p. 4, cronologia 1861, 1865, 1871"
+    },
+    {
+      "id": "state-src-rome",
+      "title": "Senato della Repubblica. Curiosando… la capitale a Roma",
+      "url": "https://www.senato.it/application/xmanager/projects/leg18/file/repository/relazioni/libreria/fascicoli_divulgativi/fascicolo_unit17web_con_sovracopertina.pdf#page=26",
+      "locator": "PDF, p. 26. 20 settembre e 2 ottobre 1870, legge 3 febbraio 1871"
+    },
+    {
+      "id": "state-src-gazette",
+      "title": "Gazzetta Ufficiale del Regno d’Italia. Legge n. 33",
+      "url": "https://www.gazzettaufficiale.it/eli/gu/1871/02/04/35/sg/pdf",
+      "locator": "4 febbraio 1871, n. 35, p. 1, artt. 1–2"
+    },
+    {
+      "id": "state-src-suez",
+      "title": "Suez Canal Authority. Canal History",
+      "url": "https://www.suezcanal.gov.eg/English/About/SuezCanal/Pages/CanalHistory.aspx",
+      "locator": "Inauguration ceremony on November 17th, 1869"
+    },
+    {
+      "id": "state-src-suezdoc",
+      "title": "Paris Musées. Charles Trotin. Inauguration et ouverture à la navigation du Canal de Suez",
+      "url": "https://parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/inauguration-et-ouverture-a-la-navigation-du-canal-de-suez-17-novembre-1869",
+      "locator": "Musée Carnavalet ND314. Dates, dimensions, description iconographique et mode d’acquisition"
+    },
+    {
+      "id": "state-src-suezphoto",
+      "title": "Library of Congress. Egypt. The religious ceremonies preliminary to the inauguration of the Suez Canal",
+      "url": "https://www.loc.gov/item/90708357/",
+      "locator": "Illus. in AP2.L52 Case Y [P&P], LCCN 90708357. Frank Leslie’s Illustrated Newspaper, 1 January 1870, p. 268"
+    },
+    {
+      "id": "state-src-ger",
+      "title": "Château de Versailles. Proclamation of the German Empire, 1871",
+      "url": "https://en.chateauversailles.fr/discover/history/key-dates/proclamation-german-empire-1871",
+      "locator": "18 January 1871, Hall of Mirrors"
+    },
+    {
+      "id": "state-src-germ",
+      "title": "Deutscher Bundestag. Vor 150 Jahren. Konstituierende Sitzung des ersten Reichstages",
+      "url": "https://www.bundestag.de/dokumente/textarchiv/2021/kw11-kalenderblatt-150jahre-reichstag-828278",
+      "locator": "Dates 1 and 18 January and 21 March 1871"
+    },
+    {
+      "id": "state-src-werner",
+      "title": "Deutsches Historisches Museum. Anton von Werner. Kaiserproklamation im Spiegelsaal von Versailles 1871",
+      "url": "https://www.dhm.de/lemo/bestand/objekt/kaiserproklamation-im-spiegelsaal-von-versailles-1871-1878",
+      "locator": "Tuschfederzeichnung, 1878. Inv.-Nr. 1988/532"
+    },
+    {
+      "id": "state-src-proclaim",
+      "title": "Deutsches Historisches Museum. Kaiserproklamation «An das deutsche Volk»",
+      "url": "https://www.dhm.de/lemo/bestand/objekt/kaiserproklamation-an-das-deutsche-volk-1871",
+      "locator": "Maueranschlag, Versailles, 17. Januar 1871. Inv.-Nr. Do 57/250"
+    },
+    {
+      "id": "state-src-trans",
+      "title": "Президентская библиотека. Малоизвестные факты о железной дороге",
+      "url": "https://www.prlib.ru/news/1344475",
+      "locator": "Церемония под Владивостоком 19 мая 1891 г. со ссылкой на «Трансбайкальский перекрёсток» (2005)"
+    },
+    {
+      "id": "state-src-transmap",
+      "title": "Library of Congress. План направления линии Сибирской железной дороги",
+      "url": "https://www.loc.gov/item/2018694019/",
+      "locator": "LCCN 2018694019. Датировка, место хранения оригинала, размер"
+    },
+    {
+      "id": "state-src-translong",
+      "title": "Library of Congress. Meeting of Frontiers. Trans-Siberian Railroad",
+      "url": "https://www.loc.gov/collections/meeting-of-frontiers/articles-and-essays/development/trans-siberian-railroad",
+      "locator": "First paragraph and discussion of the Amur line, completed in 1916"
+    },
+    {
+      "id": "state-src-geo-cherson",
+      "title": "UNESCO. Ancient City of Tauric Chersonese and its Chora",
+      "url": "https://whc.unesco.org/uploads/nominations/1411.pdf",
+      "locator": "Nomination dossier 1411, component city site, 44°36′39″ N 33°29′29″ E"
+    },
+    {
+      "id": "state-src-geo-kyiv",
+      "title": "GeoNames. Misto Kyiv",
+      "url": "https://www.geonames.org/703447",
+      "locator": "703447, city area, coordinates"
+    },
+    {
+      "id": "state-src-geo-msk",
+      "title": "Народный каталог православной архитектуры. Патриарший собор Успения Пресвятой Богородицы",
+      "url": "https://www.sobory.ru/article/?object=03386",
+      "locator": "03386. Поля «Координаты» и «Адрес», ориентир сверяется с музеем"
+    },
+    {
+      "id": "state-src-geo-kaz",
+      "title": "UNESCO. Historic and Architectural Complex of the Kazan Kremlin",
+      "url": "https://whc.unesco.org/en/list/980/",
+      "locator": "980, N55 47 58.03 E49 6 23.257"
+    },
+    {
+      "id": "state-src-geo-spb",
+      "title": "GeoNames. Saint Petersburg",
+      "url": "https://www.geonames.org/498817/saint-petersburg.html",
+      "locator": "498817, city, coordinates"
+    },
+    {
+      "id": "state-src-geo-poltava",
+      "title": "GeoNames. Poltava",
+      "url": "https://www.geonames.org/696643/poltava.html",
+      "locator": "696643, city, coordinates"
+    },
+    {
+      "id": "state-src-geo-vienna",
+      "title": "UNESCO. Historic Centre of Vienna",
+      "url": "https://whc.unesco.org/en/list/1033/maps/",
+      "locator": "1033, N48 12 33.84 E16 22 11.64"
+    },
+    {
+      "id": "state-src-geo-paris",
+      "title": "UNESCO. Paris, Banks of the Seine",
+      "url": "https://whc.unesco.org/en/list/600/maps/",
+      "locator": "600, N48 51 55.8 E2 19 16.1"
+    },
+    {
+      "id": "state-src-geo-frankfurt",
+      "title": "Stadt Frankfurt am Main. GPS-Referenzpunkt",
+      "url": "https://frankfurt.de/themen/planen-bauen-und-wohnen/planen/geoinformationen/gps-referenzpunkt-frankfurt",
+      "locator": "Paulsplatz / Braubachstraße. WGS84 50° 06,657′ N 08° 40,912′ E"
+    },
+    {
+      "id": "state-src-geo-sevastopol",
+      "title": "GeoNames. Sevastopol",
+      "url": "https://www.geonames.org/694423",
+      "locator": "694423, city, coordinates"
+    },
+    {
+      "id": "state-src-geo-turin",
+      "title": "UNESCO. Residences of the Royal House of Savoy",
+      "url": "https://whc.unesco.org/en/list/0823/maps/",
+      "locator": "823-001C. Palazzo Carignano, N45 4 8.40 E7 41 6.40"
+    },
+    {
+      "id": "state-src-geo-florence",
+      "title": "GeoNames. Florence",
+      "url": "https://www.geonames.org/3176959/Florence.html",
+      "locator": "3176959, city, coordinates"
+    },
+    {
+      "id": "state-src-geo-rome",
+      "title": "UNESCO. Historic Centre of Rome",
+      "url": "https://whc.unesco.org/en/list/91/maps/",
+      "locator": "91quater-001, N41 53 24.8 E12 29 32.3"
+    },
+    {
+      "id": "state-src-geo-suez",
+      "title": "GeoNames. Port Said",
+      "url": "https://www.geonames.org/358619/port-said.html",
+      "locator": "358619, city, coordinates"
+    },
+    {
+      "id": "state-src-geo-versailles",
+      "title": "UNESCO. Palace and Park of Versailles",
+      "url": "https://whc.unesco.org/en/list/83/",
+      "locator": "83, N48 48 18 E2 7 10"
+    },
+    {
+      "id": "state-src-geo-berlin",
+      "title": "GeoNames. Berlin",
+      "url": "https://www.geonames.org/2950159/berlin.html",
+      "locator": "2950159, city, coordinates"
+    },
+    {
+      "id": "state-src-geo-trans",
+      "title": "GeoNames. Vladivostok",
+      "url": "https://www.geonames.org/2013348",
+      "locator": "2013348, city, coordinates"
+    },
+    {
+      "id": "state-src-regalia",
+      "title": "Moscow Kremlin Museums. The Monomakh’s Cap",
+      "url": "https://collectiononline.kreml.ru/en/entity/OBJECT/36575",
+      "locator": "Р-3, объект 36575, поля Date, Place of origin, Museum number"
+    },
+    {
+      "id": "state-src-ritual",
+      "title": "Музеи Московского Кремля. Предметы — свидетели эпохи",
+      "url": "https://kreml.ru/ru/education/educators/facts/predmety-svideteli-epoxi-1",
+      "locator": "Шапка Мономаха и чин венчания Ивана IV, 1547"
+    },
+    {
+      "id": "state-src-calendar",
+      "title": "Президентская библиотека. На царство венчан великий князь Иван IV",
+      "url": "https://www.prlib.ru/history/618950",
+      "locator": "16 января 1547 г. и соответствующая григорианская дата 26 января"
+    },
+    {
+      "id": "state-src-redemption",
+      "title": "РГИА. Книга о выкупных платежах с временнообязанных крестьян",
+      "url": "https://www.prlib.ru/item/976938",
+      "locator": "Ф. 577, оп. 52, д. 630, 341 л. Год срока в заголовке не указан. Каталог, доступ в ЭЧЗ"
+    },
+    {
+      "id": "state-src-ussuri",
+      "title": "Президентская библиотека. История железной дороги России в материалах Президентской библиотеки",
+      "url": "https://www.prlib.ru/news/659516",
+      "locator": "19 (31) мая 1891 г. Уссурийский участок"
+    },
+    {
+      "id": "state-src-album",
+      "title": "РНБ. От паровоза до Сапсана. Карты железных дорог России",
+      "url": "https://expositions.nlr.ru/ve/RA4367/ot-parovoza-do-sapsana",
+      "locator": "Владивосток. Две фотографии [1891]. Э АлТ100/4-1/2, т. 2, л. [8] и [9]"
+    },
+    {
+      "id": "state-src-italaw",
+      "title": "Senato della Repubblica. L’Italia è Una",
+      "url": "https://www.senato.it/CESUS/17marzo2026/",
+      "locator": "Il 17 marzo. Testo della legge, 17 marzo 1861"
+    },
+    {
+      "id": "state-src-poltday",
+      "title": "Президентская библиотека. Памятный день в честь Полтавского сражения",
+      "url": "https://www.prlib.ru/history/2048134",
+      "locator": "10 июля как день памяти и 27 июня (8 июля) 1709 г. в описании сражения"
+    },
+    {
+      "id": "state-src-tomsk",
+      "title": "Томский областной краеведческий музей. Каталог картографических материалов",
+      "url": "https://tomskmuseum.ru/content/editor/FONDY/pismennie%20istochniki/Publikacii/000165792.pdf#page=41",
+      "locator": "С. 25, № 50, PDF, кадр 41. План в двух экземплярах, ТОКМ 12345/39-40"
+    },
+    {
+      "id": "state-src-germanvote",
+      "title": "Deutscher Bundestag. Revolution and the National Assembly in Frankfurt am Main 1848/1849",
+      "url": "https://www.bundestag.de/en/parliament/history/parliamentarism/1848/1848-200350",
+      "locator": "Imperial Constitution, refusal of the crown in April 1849"
+    },
+    {
+      "id": "state-src-vien48",
+      "title": "Parlament Österreich. Der Reichstag 1848. Österreichs erstes gewähltes Parlament",
+      "url": "https://www.parlament.gv.at/aktuelles/news/Der-Reichstag-1848-Oesterreichs-erstes-gewaehltes-Parlament",
+      "locator": "Die erste gewählte Volksvertretung in der Monarchie, Auflösung des Reichstags"
+    },
+    {
+      "id": "state-src-vienend",
+      "title": "Parlament Österreich. Die Revolution und ihre Folgen",
+      "url": "https://www.parlament.gv.at/verstehen/historisches/1848-1918/revolution-folgen/index.html",
+      "locator": "Blutiges Ende der Revolution, Oktroyierte März-Verfassung, 4.–7. März 1849"
+    },
+    {
+      "id": "state-src-wien-art",
+      "title": "Wien Museum. Die Ansprache des Arztes Adolf Fischhof im Hof des Landhauses am 13. März 1848",
+      "url": "https://sammlung.wienmuseum.at/objekt/497-die-ansprache-des-arztes-adolf-fischhof-im-hof-des-landhauses-am-13-maerz-1848/",
+      "locator": "Inventarnummer 89519, Beschreibender Titel, Datierung, Technik"
+    },
+    {
+      "id": "state-src-geo-krems",
+      "title": "UNESCO. Gardens and Castle at Kroměříž",
+      "url": "https://whc.unesco.org/en/list/860/maps/",
+      "locator": "860-001, N49 18 17.32 E17 23 29.45"
+    },
+    {
+      "id": "state-src-print",
+      "title": "ГА РФ. Манифест Александра II об освобождении от крепостной зависимости. Печатный экземпляр",
+      "url": "https://www.prlib.ru/item/1753539",
+      "locator": "Ф. 813, оп. 1, д. 514, 4 л. Доступ к копии только в электронных читальных залах"
+    },
+    {
+      "id": "state-src-regulations",
+      "title": "РГИА. Положение о крестьянах, вышедших из крепостной зависимости. СПб., 1861",
+      "url": "https://www.prlib.ru/item/690053",
+      "locator": "Ф. 1329, оп. 6, д. 56, 185 л. Поле «Примечания» о печатном экземпляре"
+    },
+    {
+      "id": "state-src-post",
+      "title": "Президентская библиотека. Печатание и рассылка Положений 19 февраля 1861 года",
+      "url": "https://www.prlib.ru/node/849776",
+      "locator": "Рубрики 2 и 4 каталожной записи 849776 о рассылке и продаже"
+    },
+    {
+      "id": "state-src-oesta",
+      "title": "Österreichisches Staatsarchiv · Schlussakten des Wiener Kongresses (Österreichisches Exemplar)",
+      "url": "https://www.archivinformationssystem.at/detail.aspx?ID=1839393",
+      "locator": "ID 1839393 · AT-OeStA/HHStA UR AUR, 1815 VI 9 · Ref. code, Umfang/Format",
+      "access": "opened"
+    },
+    {
+      "id": "state-src-oesta-pdf",
+      "title": "Österreichisches Staatsarchiv · Findbuchauszug, ID 1839393",
+      "url": "https://www.archivinformationssystem.at/report.aspx?id=1839393&rpt=1#page=2",
+      "locator": "S. 1–2 · Österreichisches Exemplar · S. 2, Umfang/Format. Описание футляра и переплёта",
+      "access": "opened"
+    },
+    {
+      "id": "state-src-manifesto-rgia",
+      "title": "Российский государственный исторический архив · 160-летие со дня подписания Манифеста об отмене крепостного права",
+      "url": "https://fgurgia.ru/news/new/2550834894",
+      "locator": "Последний абзац. РГИА, ф. 1329, оп. 1, д. 730 б, л. 27–41 об. Указанный далее л. 53 относится к Общему положению. Дата манифеста в первом абзаце, 19 февраля / 3 марта 1861 года.",
+      "access": "opened"
+    }
+  ],
+  "actors": [
+    {
+      "id": "state-vladimir",
+      "title": {
+        "ru": "Владимир Святославич",
+        "en": "Vladimir Sviatoslavich"
+      },
+      "text": {
+        "ru": "В рассказе о Корсуни князь принимает крещение. В следующем эпизоде он уже ведёт жителей Киева к реке. Изменился и масштаб события, и состав его участников.",
+        "en": "At Korsun the prince receives baptism in the chronicler’s account. In the next episode he leads Kyiv’s inhabitants to the river. Both the scale and the participants have changed."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-vlad",
+        "state-src-kyiv"
+      ],
+      "links": [
+        "state-cherson",
+        "state-kyiv",
+        "state-laurentian",
+        "state-baptism",
+        "state-epochs"
+      ],
+      "role": "statesman"
+    },
+    {
+      "id": "state-nevsky",
+      "title": {
+        "ru": "Александр Ярославич Невский",
+        "en": "Alexander Nevsky"
+      },
+      "text": {
+        "ru": "Князь Александр в новгородском рассказе и король Александр в ливонском переводе ведут читателя к одному событию. Проверьте, как два автора называют его противников.",
+        "en": "Prince Alexander in the Novgorod account and King Alexander in the English version of the Livonian text lead readers to the same event. Compare the names each author gives his opponents."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-ice2",
+        "state-src-liv",
+        "state-src-icememo"
+      ],
+      "links": [
+        "state-ice",
+        "state-novgorod",
+        "state-livonian",
+        "state-peipus"
+      ],
+      "role": "statesman"
+    },
+    {
+      "id": "state-ivan",
+      "title": {
+        "ru": "Иван IV Грозный",
+        "en": "Ivan IV, Ivan the Terrible"
+      },
+      "text": {
+        "ru": "Сначала проследите, как Иван стал царём в обряде венчания, затем посмотрите, как придворные книжники изображали его царствование. Между событием и миниатюрой прошли годы.",
+        "en": "First trace Ivan’s new title through the coronation rite. Then look at how court compilers pictured his reign years later."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-ivan",
+        "state-src-kaz",
+        "state-src-ill"
+      ],
+      "links": [
+        "state-crowning",
+        "state-kazan",
+        "state-illustrated"
+      ],
+      "role": "statesman"
+    },
+    {
+      "id": "state-peter",
+      "title": {
+        "ru": "Пётр I",
+        "en": "Peter I"
+      },
+      "text": {
+        "ru": "В истории Петербурга Пётр связан с закладкой крепости. В письме из-под Полтавы он сам сообщает о победе. Выбрать масштаб исследования помогает вид источника.",
+        "en": "The history of St Petersburg links Peter to the founding of a fortress. In a letter from Poltava he reports victory in his own name. The source shapes how close we can get to the event."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-peter",
+        "state-src-poltava",
+        "state-src-poltmem"
+      ],
+      "links": [
+        "state-founding",
+        "state-poltava",
+        "state-letter"
+      ],
+      "role": "statesman"
+    },
+    {
+      "id": "state-speransky",
+      "title": {
+        "ru": "Михаил Михайлович Сперанский",
+        "en": "Mikhail Speransky"
+      },
+      "text": {
+        "ru": "Среди бумаг реформатора соседствуют автографы и исправленные беловые копии. По ним можно различить замысел реформы и ту её часть, которая дошла до манифеста.",
+        "en": "The reformer’s papers include both autograph drafts and corrected fair copies. Compare the plan with the provisions that reached the manifesto."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-draft",
+        "state-src-council"
+      ],
+      "links": [
+        "state-council",
+        "state-council-paper",
+        "state-council-drafts"
+      ],
+      "role": "statesman"
+    },
+    {
+      "id": "state-alexander-i",
+      "title": {
+        "ru": "Александр I",
+        "en": "Alexander I"
+      },
+      "text": {
+        "ru": "Сперанский подготовил записку о совете. Император использовал её при открытии нового учреждения. Одна реформа оставила рукописи с разными авторскими ролями.",
+        "en": "Speransky drafted a memorandum on the council. The emperor drew on it at the institution’s opening. One reform produced manuscripts with distinct authorial roles."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-council",
+        "state-src-councilms"
+      ],
+      "links": [
+        "state-council",
+        "state-speransky",
+        "state-council-paper"
+      ],
+      "role": "statesman"
+    },
+    {
+      "id": "state-metternich",
+      "title": {
+        "ru": "Клеменс фон Меттерних",
+        "en": "Klemens von Metternich"
+      },
+      "text": {
+        "ru": "Венские переговоры требовали согласовать работу дипломатических делегаций. Меттерних выступал одним из главных организаторов конгресса.",
+        "en": "Diplomatic delegations needed someone to coordinate the work in Vienna. Metternich was one of the chief organisers of the Congress."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-vienna"
+      ],
+      "links": [
+        "state-vienna",
+        "state-vienna-act",
+        "state-vienna-city"
+      ],
+      "role": "statesman"
+    },
+    {
+      "id": "state-lamartine",
+      "title": {
+        "ru": "Альфонс де Ламартин",
+        "en": "Alphonse de Lamartine"
+      },
+      "text": {
+        "ru": "Член временного правительства выступал за всеобщее избирательное право. На медали Гарнье его имя можно найти над дверью парижской ратуши.",
+        "en": "A member of the provisional government, Lamartine advocated universal suffrage. Look for his name at the entrance to City Hall on Garnier’s medal."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-fr",
+        "state-src-garnier"
+      ],
+      "links": [
+        "state-spring",
+        "state-medal-fr",
+        "state-paris",
+        "state-assemblies"
+      ],
+      "role": "statesman"
+    },
+    {
+      "id": "state-alexander-ii",
+      "title": {
+        "ru": "Александр II",
+        "en": "Alexander II"
+      },
+      "text": {
+        "ru": "В деле об освобождении крестьян хранится документ с подписью императора. Следующие документы его царствования меняют представительство на местах и порядок суда.",
+        "en": "The emancipation file contains a document bearing the emperor’s signature. Further acts of his reign reshaped local representation and court procedure."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-serfdoc",
+        "state-src-serf",
+        "state-src-zem",
+        "state-src-jud"
+      ],
+      "links": [
+        "state-emancipation",
+        "state-zemstvo",
+        "state-justice"
+      ],
+      "role": "statesman"
+    },
+    {
+      "id": "state-victor",
+      "title": {
+        "ru": "Виктор Эммануил II",
+        "en": "Victor Emmanuel II"
+      },
+      "text": {
+        "ru": "В шапке закона 1861 года читатель видит короля Сардинии. Единственная статья сообщает новый титул монарха и его преемников.",
+        "en": "The heading of the 1861 law names the king of Sardinia. Its single article gives the new title for him and his successors."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-ita"
+      ],
+      "links": [
+        "state-king-act",
+        "state-italy",
+        "state-turin"
+      ],
+      "role": "statesman"
+    },
+    {
+      "id": "state-william",
+      "title": {
+        "ru": "Вильгельм I",
+        "en": "William I"
+      },
+      "text": {
+        "ru": "Прусского короля провозгласили германским императором в Версале. На музейном листе с обращением к народу стоит дата на день раньше церемонии.",
+        "en": "The Prussian king was proclaimed German emperor at Versailles. A museum copy of the proclamation is dated a day before the ceremony."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-ger",
+        "state-src-germ",
+        "state-src-proclaim"
+      ],
+      "links": [
+        "state-poster",
+        "state-germany",
+        "state-versailles"
+      ],
+      "role": "statesman"
+    },
+    {
+      "id": "state-werner",
+      "title": {
+        "ru": "Антон фон Вернер",
+        "en": "Anton von Werner"
+      },
+      "text": {
+        "ru": "Художник видел церемонию в Зеркальной галерее. Рисунок в берлинском собрании создан через семь лет. Что могло измениться при повторном изображении сцены?",
+        "en": "An eyewitness to the ceremony in the Hall of Mirrors, Werner made the Berlin drawing seven years later. What might have changed in the retelling?"
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-werner",
+        "state-src-ger"
+      ],
+      "links": [
+        "state-drawing",
+        "state-germany",
+        "inst-dhm",
+        "state-capitals"
+      ],
+      "role": "artist"
+    },
+    {
+      "id": "state-heir",
+      "title": {
+        "ru": "Цесаревич Николай Александрович",
+        "en": "Tsarevich Nicholas Alexandrovich"
+      },
+      "text": {
+        "ru": "На церемонии близ Владивостока наследник собственноручно отвёз тачку земли. Символическое начало стройки и её рабочий календарь расходятся.",
+        "en": "At the ceremony near Vladivostok the heir pushed a wheelbarrow of earth himself. The ceremonial beginning and the construction calendar differed."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-trans",
+        "state-src-translong"
+      ],
+      "links": [
+        "state-transsib",
+        "state-vladivostok",
+        "state-railway-map",
+        "state-rail"
+      ],
+      "role": "statesman"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "state-laurentian",
+      "title": {
+        "ru": "Лаврентьевская летопись. Рассказ о крещении",
+        "en": "Laurentian Codex. The baptism narrative"
+      },
+      "text": {
+        "ru": "Повествование «Повести временных лет» под 6496 годом читаем по списку 1377 года. На л. 40 об. меняется почерк. Описание РНБ выделяет здесь начало работы самого Лаврентия.",
+        "en": "The entry for 6496 in the Primary Chronicle survives in this copy of 1377. The handwriting changes on folio 40 verso, where the National Library of Russia identifies the start of Lavrentii’s own hand."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-laur",
+        "state-src-vlad",
+        "state-src-kyiv"
+      ],
+      "links": [
+        "inst-nlr",
+        "state-baptism",
+        "state-vladimir",
+        "state-cherson",
+        "state-kyiv",
+        "state-epochs"
+      ],
+      "date": {
+        "year": 1377
+      },
+      "medium": "manuscript",
+      "inventory": "F.п.IV.2",
+      "holder": "inst-nlr",
+      "catalog": "state-src-laur",
+      "creation": null,
+      "dateBasis": "manuscript-copy"
+    },
+    {
+      "id": "state-novgorod",
+      "title": {
+        "ru": "Новгородская первая летопись, старший извод",
+        "en": "Novgorod First Chronicle, older recension"
+      },
+      "text": {
+        "ru": "На обороте л. 129 найдите ориентир у Вороньего камня. Рассказ упоминает погоню по льду, 400 погибших и 50 пленных из числа «немцев». Это числа летописца, состав группы требует оговорки.",
+        "en": "Find Raven Stone on folio 129 verso. The account describes a pursuit over ice and counts 400 dead and 50 captives among the Germans. These are the chronicler’s figures. The scope of his category matters."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-nov",
+        "state-src-ice2"
+      ],
+      "links": [
+        "inst-shm",
+        "state-ice",
+        "state-livonian",
+        "state-nevsky",
+        "state-epochs"
+      ],
+      "medium": "manuscript",
+      "inventory": "Син. 786",
+      "holder": "inst-shm",
+      "catalog": "state-src-nov",
+      "creation": null
+    },
+    {
+      "id": "state-livonian",
+      "title": {
+        "ru": "Ливонская рифмованная хроника. Английское издание",
+        "en": "The Livonian Rhymed Chronicle. English edition"
+      },
+      "text": {
+        "ru": "На с. 31–32 автор переходит от описания поражения к потерям братьев ордена. Он насчитывает 20 убитых и шестерых пленных. В этом фрагменте нет календарной даты битвы. Год карточки относится к переводу.",
+        "en": "On pages 31–32 the narrative turns from defeat to losses among the brothers of the order. It counts 20 dead and six captives. The passage gives no calendar date for the battle. The year on this card belongs to the translation."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-liv"
+      ],
+      "links": [
+        "state-ice",
+        "state-novgorod",
+        "state-nevsky",
+        "state-epochs"
+      ],
+      "date": {
+        "year": 1977
+      },
+      "medium": "edition",
+      "inventory": null,
+      "holder": null,
+      "catalog": "state-src-liv",
+      "creation": null,
+      "dateBasis": "translation"
+    },
+    {
+      "id": "state-cap",
+      "title": {
+        "ru": "Шапка Мономаха",
+        "en": "Monomakh’s Cap"
+      },
+      "text": {
+        "ru": "Музей датирует основу первой половиной XIV века, крест и оправы камней XVII веком, серебряный каркас XIX веком. Если перенести нынешний предмет целиком в сцену венчания 1547 года, в неё попадут детали будущего.",
+        "en": "The museum dates the core to the first half of the 14th century, the cross and gem settings to the 17th, and the silver frame to the 19th. A complete copy of today’s object would bring later alterations into the 1547 ceremony."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-regalia",
+        "state-src-ritual"
+      ],
+      "links": [
+        "state-crowning",
+        "state-ivan",
+        "state-dormition",
+        "inst-kremlin",
+        "state-epochs"
+      ],
+      "medium": "regalia",
+      "inventory": "Р-3",
+      "holder": "inst-kremlin",
+      "catalog": "state-src-regalia",
+      "creation": null,
+      "repository": "Музеи Московского Кремля"
+    },
+    {
+      "id": "state-illustrated",
+      "title": {
+        "ru": "Лицевой летописный свод. Царственная книга",
+        "en": "Illustrated Chronicle Compilation. The Book of Tsars"
+      },
+      "text": {
+        "ru": "В научной таблице л. 554 отнесён к Казани и 1552 году. Путеводитель ГИМ отмечает, что миниатюры этого тома остались без раскраски. Цвет города по такому рисунку определить нельзя.",
+        "en": "A scholarly index associates folio 554 with Kazan in 1552. The museum guide records that this volume’s miniatures remained uncoloured. Their outlines cannot tell us what colour the city was."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-ill",
+        "state-src-illfolio"
+      ],
+      "links": [
+        "state-kazan",
+        "state-kazan-site",
+        "state-ivan",
+        "inst-shm",
+        "state-epochs"
+      ],
+      "medium": "manuscript",
+      "inventory": "Син. 149",
+      "holder": "inst-shm",
+      "catalog": "state-src-ill",
+      "creation": null,
+      "repository": "ГИМ, отдел рукописей",
+      "gaps": {
+        "ru": "Лист идентифицирован по научной таблице. Изображение миниатюры отдельно не сверено.",
+        "en": "Identification from a scholarly table. Folio image not independently read."
+      },
+      "verifiedScope": {
+        "ru": "В путеводителе отдела рукописей ГИМ сверены название «Царственная книга», шифр Син. 149 и указание на нераскрашенные миниатюры. Лист 554 соотнесён с Казанью и 1552 годом по научной таблице на с. 84, строка 102. Изображение самого листа не проверено.",
+        "en": "The State Historical Museum’s manuscript guide confirms the title, shelfmark Син. 149 and uncoloured miniatures. The association of folio 554 with Kazan in 1552 comes from the scholarly table on p. 84, row 102. The folio image was not inspected."
+      }
+    },
+    {
+      "id": "state-roth",
+      "title": {
+        "ru": "Христоф Мельхиор Рот. План Петербурга и крепости",
+        "en": "Christoph Melchior Roth. A plan of the city and fortress"
+      },
+      "text": {
+        "ru": "На вашингтонском экземпляре плана наклеены французские пояснения. Ручная раскраска и подписи принадлежат жизни этого листа. Город показан спустя 73 года после закладки крепости.",
+        "en": "French legends were pasted onto the Washington copy. Hand colouring and labels belong to the history of this sheet. It shows the city 73 years after work began on the fortress."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-map",
+        "state-src-peter"
+      ],
+      "links": [
+        "inst-loc",
+        "state-founding",
+        "state-hare",
+        "state-epochs"
+      ],
+      "date": {
+        "year": 1776
+      },
+      "medium": "map",
+      "inventory": "G7064.S2 1776 .R6",
+      "holder": "inst-loc",
+      "catalog": "state-src-map",
+      "creation": null
+    },
+    {
+      "id": "state-letter",
+      "title": {
+        "ru": "Письмо Петра I Ф. Ю. Ромодановскому",
+        "en": "Peter I’s letter to Fyodor Romodanovsky"
+      },
+      "text": {
+        "ru": "Шифр указывает два листа, 171 и 172. В качестве отправителя назван Пётр, адресат — Фёдор Ромодановский. Известие о победе датировано днём сражения.",
+        "en": "The archival reference identifies two leaves, 171 and 172. It names Peter as sender and Fyodor Romodanovsky as recipient. The report of victory bears the date of the battle."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-poltava"
+      ],
+      "links": [
+        "state-peter",
+        "state-poltava",
+        "state-epochs"
+      ],
+      "date": {
+        "os": "1709-06-27",
+        "ns": "1709-07-08"
+      },
+      "medium": "letter",
+      "inventory": "РГАДА, Каб. П. В., отд. 1, кн. 28, л. 171–172",
+      "holder": null,
+      "catalog": "state-src-poltava",
+      "creation": null,
+      "repository": "РГАДА",
+      "verificationScope": "archival-identity-and-date"
+    },
+    {
+      "id": "state-council-drafts",
+      "title": {
+        "ru": "Черновые бумаги Сперанского",
+        "en": "Speransky’s draft papers"
+      },
+      "text": {
+        "ru": "Архив описывает 102 листа. Некоторые написаны Сперанским, другие переписаны набело и исправлены его рукой. Постраничная сверка требует доступа к электронному читальному залу.",
+        "en": "The archive describes 102 leaves. Some are in Speransky’s hand, others are fair copies with his corrections. Page-level comparison requires an electronic reading room."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-draft"
+      ],
+      "links": [
+        "state-speransky",
+        "state-council",
+        "state-council-paper",
+        "inst-rgia"
+      ],
+      "date": {
+        "year": 1810
+      },
+      "medium": "manuscript",
+      "inventory": null,
+      "holder": "inst-rgia",
+      "catalog": "state-src-draft",
+      "creation": null,
+      "repository": "РГИА",
+      "gaps": {
+        "ru": "Несколько описаний содержат один архивный шифр. Для доступа используйте уникальный адрес электронной записи до уточнения номера дела.",
+        "en": "The archival reference in the catalogue is shared by several descriptions. Use the unique digital record until the file identifier can be disambiguated."
+      }
+    },
+    {
+      "id": "state-council-paper",
+      "title": {
+        "ru": "Манифест об образовании Государственного совета",
+        "en": "Manifesto establishing the State Council"
+      },
+      "text": {
+        "ru": "В коллекции именных указов Сенату сохранился рукописный экземпляр на 44 листах. Его заглавие помогает отделить утверждённый документ от проектов Сперанского.",
+        "en": "A manuscript of 44 leaves survives among imperial decrees sent to the Senate. Its title distinguishes the approved instrument from Speransky’s drafts."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-councilms"
+      ],
+      "links": [
+        "state-alexander-i",
+        "state-council",
+        "state-council-drafts",
+        "inst-rgia"
+      ],
+      "date": {
+        "os": "1810-01-01",
+        "ns": "1810-01-13"
+      },
+      "medium": "manuscript",
+      "inventory": "РГИА, ф. 1329, оп. 1, д. 328",
+      "holder": "inst-rgia",
+      "catalog": "state-src-councilms",
+      "creation": null,
+      "repository": "РГИА",
+      "verifiedScope": {
+        "ru": "В поисковом индексе прочитана полная запись Президентской библиотеки. Подтверждены заглавие, дата 1/13 января 1810 года, рукопись чернилами и шифр РГИА, ф. 1329, оп. 1, д. 328. Указанные 44 листа относятся к описанию манифеста. Объём всего архивного дела и листы рукописи не проверялись.",
+        "en": "The complete indexed Presidential Library record confirms the title, 1 January 1810 Old Style (13 January New Style), manuscript in ink and RGIA shelfmark 1329/1/328. The 44 leaves refer to the description of the manifesto. The extent of the entire archival file and its manuscript leaves were not checked."
+      }
+    },
+    {
+      "id": "state-vienna-act",
+      "title": {
+        "ru": "Заключительный акт Венского конгресса",
+        "en": "Final Act of the Congress of Vienna"
+      },
+      "text": {
+        "ru": "В австрийском архиве откройте запись 1839393 с пометой Österreichisches Exemplar. Она датирует акт 9 июня 1815 года. В статье 1 изложены условия соединения большей части герцогства Варшавского с Российской империей.",
+        "en": "Open Austrian archival record 1839393, marked Österreichisches Exemplar. It dates the act to 9 June 1815. Article 1 sets out terms for uniting most of the Duchy of Warsaw with the Russian Empire."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-act",
+        "state-src-vienna",
+        "state-src-oesta",
+        "state-src-oesta-pdf"
+      ],
+      "links": [
+        "state-vienna",
+        "state-metternich",
+        "state-vienna-city"
+      ],
+      "date": {
+        "os": "1815-05-28",
+        "ns": "1815-06-09"
+      },
+      "medium": "treaty",
+      "inventory": "AT-OeStA/HHStA UR AUR, 1815 VI 9",
+      "holder": null,
+      "catalog": "state-src-oesta",
+      "creation": "state-vienna-city",
+      "repository": "Österreichisches Staatsarchiv, Haus-, Hof- und Staatsarchiv",
+      "gaps": {
+        "ru": "Опись указывает 218 листов, красную кожу и зелёный бархат внутри футляра. Номинационное досье ЮНЕСКО указывает 220 листов и красный бархат переплёта. Причина расхождения не установлена. V относится к идентификации архивной единицы и дате.",
+        "en": "The finding aid describes 218 folios, red leather and green velvet inside the case. The UNESCO nomination lists 220 folios and a red velvet binding. The reason remains unresolved. V applies to the archival identity and date."
+      }
+    },
+    {
+      "id": "state-medal-fr",
+      "title": {
+        "ru": "Гарнье. Провозглашение временного правительства",
+        "en": "Garnier. Proclamation of the provisional government"
+      },
+      "text": {
+        "ru": "Переверните медаль. Трибуна в Палате депутатов сменяется входом в ратушу. Дата на трибуне и имя Ламартина на двери связывают разные места одного февральского дня.",
+        "en": "Turn the medal over. The rostrum in the Chamber of Deputies gives way to the entrance of City Hall. A date on the rostrum and Lamartine’s name at the door join two places on a single February day."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-garnier"
+      ],
+      "links": [
+        "state-spring",
+        "state-lamartine",
+        "state-paris",
+        "inst-carnavalet",
+        "state-assemblies"
+      ],
+      "date": {
+        "year": 1848
+      },
+      "medium": "medal",
+      "inventory": "ND3607",
+      "holder": "inst-carnavalet",
+      "catalog": "state-src-garnier",
+      "creation": null,
+      "gaps": {
+        "ru": "В каталоге музея способ поступления не указан.",
+        "en": "Acquisition method unknown in museum catalogue"
+      },
+      "dateBasis": "creation"
+    },
+    {
+      "id": "state-frank-text",
+      "title": {
+        "ru": "Франкфуртская конституция, § 137",
+        "en": "Frankfurt Constitution, section 137"
+      },
+      "text": {
+        "ru": "Прочитайте первый и третий пункты вместе. В первом речь о сословиях, в третьем о равенстве немцев перед законом. Сам текст нормы ещё не показывает, как её применяли.",
+        "en": "Read the first and third clauses together. One deals with distinctions of estate, the other with equality of Germans before the law. A legal text alone cannot show how a rule was applied."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-constitution",
+        "state-src-frank"
+      ],
+      "links": [
+        "state-frankfurt",
+        "state-assembly",
+        "state-paulsplatz",
+        "state-assemblies"
+      ],
+      "date": {
+        "ns": "1849-03-28"
+      },
+      "medium": "constitution",
+      "inventory": null,
+      "holder": null,
+      "catalog": "state-src-constitution",
+      "creation": null,
+      "dateBasis": "promulgation"
+    },
+    {
+      "id": "state-simpson",
+      "title": {
+        "ru": "Уильям Симпсон и Т. Пикен. Вершина Севастопольской бухты",
+        "en": "William Simpson and T. Picken. Head of the Harbour, Sebastopol"
+      },
+      "text": {
+        "ru": "У края литографии прикреплён печатный ключ. По нему читатель может найти устье Чёрной речки. Дата под изображением относится к лондонскому изданию. Когда художник увидел бухту, по этой строке установить нельзя.",
+        "en": "A printed key at the edge of the lithograph identifies the mouth of the Chornaya. The date belongs to publication in London. It cannot establish when the artist saw the harbour."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-simpson"
+      ],
+      "links": [
+        "state-sevastopol",
+        "state-sevastopol-bay",
+        "inst-loc",
+        "state-witnesses"
+      ],
+      "date": {
+        "ns": "1855-03-20"
+      },
+      "medium": "lithograph",
+      "inventory": "PGA - Simpson--Seat of war ..., pl. 20 (C size) [P&P]",
+      "holder": "inst-loc",
+      "catalog": "state-src-simpson",
+      "creation": null,
+      "dateBasis": "publication"
+    },
+    {
+      "id": "state-manifesto",
+      "title": {
+        "ru": "Манифест об освобождении крестьян с автографом Александра II",
+        "en": "Emancipation Manifesto with Alexander II’s signature"
+      },
+      "text": {
+        "ru": "Заглавие и описанная архивистом концовка дают 19 февраля по старому стилю. Поле «Даты» содержит 1 марта. Это расхождение в записи. Пересчёт даты документа даёт 3 марта, как и историческая справка библиотеки.",
+        "en": "Both the title and the closing formula described by the archivist give 19 February Old Style. The catalogue’s date field says 1 March. Conversion gives 3 March, in agreement with the library’s historical note. The catalogue discrepancy remains visible here."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-serfdoc",
+        "state-src-serf",
+        "state-src-manifesto-rgia"
+      ],
+      "links": [
+        "state-emancipation",
+        "state-alexander-ii",
+        "state-ledger",
+        "inst-rgia",
+        "state-manifesto-print",
+        "state-regulations"
+      ],
+      "date": {
+        "os": "1861-02-19",
+        "ns": "1861-03-03"
+      },
+      "medium": "manuscript",
+      "inventory": "РГИА, ф. 1329, оп. 1, д. 730 Б, л. 27–41 об.",
+      "holder": "inst-rgia",
+      "catalog": "state-src-manifesto-rgia",
+      "creation": "state-petersburg",
+      "repository": "РГИА",
+      "dateBasis": "act-date",
+      "catalogueConflict": {
+        "ru": "Поле «Даты» передаёт 1 марта 1861 г. Причина расхождения не установлена. Эту строку не используют в пересчёте.",
+        "en": "The date field reads 1 March 1861. The reason for the discrepancy remains unknown. This field is excluded from calendar conversion."
+      },
+      "verifiedScope": {
+        "ru": "Публикация РГИА подтверждает название, дату 19 февраля / 3 марта 1861 года и листы 27–41 об. дела 730 б, ф. 1329, оп. 1. Автограф описан в записи Президентской библиотеки, прочитанной через индекс. Её поле «Даты» расходится с заголовком. Подпись по изображению не проверялась.",
+        "en": "The archive confirms the title, 19 February 1861 Old Style (3 March New Style), and folios 27–41v of RGIA, fond 1329, inventory 1, file 730 б. The indexed Presidential Library entry describes the autograph and has a date field inconsistent with its title. The signature was not checked against an image."
+      }
+    },
+    {
+      "id": "state-ledger",
+      "title": {
+        "ru": "Книга выкупных платежей",
+        "en": "Register of redemption payments"
+      },
+      "text": {
+        "ru": "В описании 341 лист. Архив датирует дело 1861 годом и отдельно оговаривает, что в заголовке срок платежей дан без года. Переносить год дела на каждый платёж нельзя.",
+        "en": "The catalogue lists 341 leaves and dates the file to 1861. It also flags that the due date in the title omits a year. Assigning the file’s year to each payment would misread the record."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-redemption"
+      ],
+      "links": [
+        "state-emancipation",
+        "state-manifesto",
+        "inst-rgia"
+      ],
+      "date": {
+        "year": 1861
+      },
+      "medium": "register",
+      "inventory": "РГИА, ф. 577, оп. 52, д. 630",
+      "holder": "inst-rgia",
+      "catalog": "state-src-redemption",
+      "creation": null,
+      "repository": "РГИА",
+      "dateBasis": "file-year",
+      "verifiedScope": {
+        "ru": "Через поисковый индекс прочитана запись РГИА в каталоге Президентской библиотеки о деле 577/52/630. Указаны 341 лист и 1861 год. В заглавии не указан год срока платежей. Электронную копию выдают в читальном зале, отдельные записи не сверялись.",
+        "en": "The indexed Presidential Library catalogue entry supplied by RGIA confirms file 577/52/630, 341 leaves and the file date of 1861. The title omits the year of the payment term. The digital copy is restricted to electronic reading rooms. Individual entries were not examined."
+      }
+    },
+    {
+      "id": "state-zem-text",
+      "title": {
+        "ru": "Положение о земских учреждениях. Черниговская печать",
+        "en": "Zemstvo statute. Chernihiv printing"
+      },
+      "text": {
+        "ru": "Издание вышло приложением к № 15 епархиальных известий. Вместе с положением на 63 страницах напечатали правила его введения. Так столичная реформа попадала к местным читателям.",
+        "en": "This 63-page supplement to issue 15 of the diocesan bulletin printed the statute alongside rules for implementing it. Here is one way a reform reached readers outside the capital."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-zemdoc"
+      ],
+      "links": [
+        "state-zemstvo",
+        "inst-rsl"
+      ],
+      "date": {
+        "year": 1864
+      },
+      "medium": "print",
+      "inventory": "IV 10/33 (№ 15)",
+      "holder": "inst-rsl",
+      "catalog": "state-src-zemdoc",
+      "creation": null,
+      "verifiedScope": {
+        "ru": "По полной записи Президентской библиотеки в поисковом индексе подтверждены черниговская печать 1864 года, 63 страницы, статус прибавления к № 15, шифр IV 10/33 (№ 15) и РГБ как источник копии. Страницы экземпляра и текст правил не сверялись.",
+        "en": "The complete indexed Presidential Library record confirms the 1864 Chernihiv printing, 63 pages, supplement to issue 15, shelfmark IV 10/33 (№ 15), and the Russian State Library as the source of the copy. Neither the physical pages nor the text of the rules was checked."
+      }
+    },
+    {
+      "id": "state-criminal",
+      "title": {
+        "ru": "Устав уголовного судопроизводства. Второе издание",
+        "en": "Statute of Criminal Procedure. Second edition"
+      },
+      "text": {
+        "ru": "Титульная дата реформы и год издания расходятся на три года. В 1867 году Государственная канцелярия издала дополненный том с изложением доводов составителей.",
+        "en": "Three years separate the reform named in the title from the printing. The State Chancellery published an expanded edition in 1867 with the reasoning behind the provisions."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-juddoc"
+      ],
+      "links": [
+        "state-justice",
+        "inst-rsl"
+      ],
+      "date": {
+        "year": 1867
+      },
+      "medium": "edition",
+      "inventory": null,
+      "holder": "inst-rsl",
+      "catalog": "state-src-juddoc",
+      "creation": "state-petersburg",
+      "dateBasis": "edition"
+    },
+    {
+      "id": "state-king-act",
+      "title": {
+        "ru": "Итальянский закон № 4671",
+        "en": "Italian Law no. 4671"
+      },
+      "text": {
+        "ru": "В единственной статье Виктор Эммануил II принимает для себя и наследников титул короля Италии. Найдите в заголовке старый титул и сопоставьте его с новой формулой.",
+        "en": "In one article Victor Emmanuel II assumes the title King of Italy for himself and his successors. Find the older title in the heading and compare the two formulas."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-ita"
+      ],
+      "links": [
+        "state-italy",
+        "state-victor",
+        "state-capital-act",
+        "state-capitals"
+      ],
+      "date": {
+        "ns": "1861-03-17"
+      },
+      "medium": "law",
+      "inventory": null,
+      "holder": null,
+      "catalog": "state-src-ita",
+      "creation": null,
+      "dateBasis": "law-date"
+    },
+    {
+      "id": "state-capital-act",
+      "title": {
+        "ru": "Закон № 33 о столице Италии",
+        "en": "Law no. 33 on Italy’s capital"
+      },
+      "text": {
+        "ru": "Первая статья называет Рим столицей. Вторая отводит срок на переезд правительства. Номер официальной газеты вышел 4 февраля, на день позже даты закона.",
+        "en": "Article 1 names Rome as capital. Article 2 sets a deadline for moving the government. The official gazette appeared on 4 February, a day after the law’s date."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-gazette",
+        "state-src-rome"
+      ],
+      "links": [
+        "state-rome",
+        "state-king-act",
+        "state-rome-city",
+        "state-capitals"
+      ],
+      "date": {
+        "ns": "1871-02-03"
+      },
+      "medium": "law",
+      "inventory": null,
+      "holder": null,
+      "catalog": "state-src-gazette",
+      "creation": null,
+      "dateBasis": "law-date"
+    },
+    {
+      "id": "state-suez-medal",
+      "title": {
+        "ru": "Шарль Тротен. Открытие Суэцкого канала",
+        "en": "Charles Trotin. Opening of the Suez Canal"
+      },
+      "text": {
+        "ru": "На диске диаметром 7,3 см между портретом Лессепса и скарабеем помещается карта канала между двумя морями. Музей датирует медаль приблизительно 1869 годом. Способ поступления в собрание неизвестен.",
+        "en": "On a disc 7.3 cm across, a canal map between two seas fits below a portrait of Lesseps and above a scarab. The museum dates the medal to about 1869 and records the method of acquisition as unknown."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-suezdoc"
+      ],
+      "links": [
+        "state-suez",
+        "state-port-said",
+        "state-suez-print",
+        "inst-carnavalet"
+      ],
+      "date": {
+        "year": 1869
+      },
+      "medium": "medal",
+      "inventory": "ND314",
+      "holder": "inst-carnavalet",
+      "catalog": "state-src-suezdoc",
+      "creation": null,
+      "dateQualifier": "circa",
+      "gaps": {
+        "ru": "В каталоге музея способ поступления не указан.",
+        "en": "Acquisition method unknown in museum catalogue"
+      }
+    },
+    {
+      "id": "state-suez-print",
+      "title": {
+        "ru": "Суэцкий канал в нью-йоркской газете",
+        "en": "The Suez Canal in a New York newspaper"
+      },
+      "text": {
+        "ru": "На странице 268 помещены две гравюры на дереве. В Порт-Саиде проходит служба, в Эль-Гиср прибывает пароход «Эгль» с императрицей Евгенией. Номер газеты вышел в новом году.",
+        "en": "Two wood engravings share page 268. A service takes place in Port Said, while the steamship L’Aigle arrives at El-Guishr with Empress Eugénie. The issue appeared in the new year."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-suezphoto"
+      ],
+      "links": [
+        "state-suez",
+        "state-port-said",
+        "state-suez-medal",
+        "inst-loc"
+      ],
+      "date": {
+        "ns": "1870-01-01"
+      },
+      "medium": "wood-engraving",
+      "inventory": "Illus. in AP2.L52 Case Y [P&P]",
+      "holder": "inst-loc",
+      "catalog": "state-src-suezphoto",
+      "creation": null,
+      "dateBasis": "publication"
+    },
+    {
+      "id": "state-poster",
+      "title": {
+        "ru": "Обращение «К немецкому народу»",
+        "en": "Proclamation to the German people"
+      },
+      "text": {
+        "ru": "На печатном листе из Версаля стоит 17 января 1871 года. До церемонии в Зеркальной галерее остаётся день. Чтобы выстроить хронологию, нужны обе даты.",
+        "en": "The Versailles broadside bears the date 17 January 1871. The ceremony in the Hall of Mirrors would follow a day later. Both dates matter to the chronology."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-proclaim",
+        "state-src-ger"
+      ],
+      "links": [
+        "state-william",
+        "state-germany",
+        "state-drawing",
+        "inst-dhm",
+        "state-capitals"
+      ],
+      "date": {
+        "ns": "1871-01-17"
+      },
+      "medium": "broadside",
+      "inventory": "Do 57/250",
+      "identifierType": "inventory",
+      "holder": "inst-dhm",
+      "catalog": "state-src-proclaim",
+      "creation": "state-versailles",
+      "dateBasis": "broadside-date"
+    },
+    {
+      "id": "state-drawing",
+      "title": {
+        "ru": "Антон фон Вернер. Провозглашение империи в Версале",
+        "en": "Anton von Werner. Proclamation of the empire at Versailles"
+      },
+      "text": {
+        "ru": "Найдите Бисмарка. Художник поместил его чуть в стороне от центра и развернул лицом к зрителю. По описанию музея, он только что прочитал воззвание. Лист исполнен пером и тушью в 1878 году.",
+        "en": "Locate Bismarck. Werner places him just off centre, facing the viewer. In the museum’s reading he has just finished the proclamation. The sheet was drawn in pen and ink in 1878."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-werner"
+      ],
+      "links": [
+        "state-werner",
+        "state-germany",
+        "state-poster",
+        "state-william",
+        "inst-dhm",
+        "state-capitals"
+      ],
+      "date": {
+        "year": 1878
+      },
+      "medium": "drawing",
+      "inventory": "1988/532",
+      "identifierType": "inventory",
+      "holder": "inst-dhm",
+      "catalog": "state-src-werner",
+      "creation": null,
+      "dateBasis": "creation"
+    },
+    {
+      "id": "state-wheelbarrow",
+      "title": {
+        "ru": "Владивосток. Цесаревич везёт тачку",
+        "en": "Vladivostok. The tsarevich pushes a wheelbarrow"
+      },
+      "text": {
+        "ru": "На листе [8] альбома РНБ в центре внимания наследник. Следующий лист меняет главного героя. Откройте обе подписи и проверьте, кого в них называют по титулу, а кого обозначают только группой.",
+        "en": "Leaf [8] of the National Library album focuses on the heir. The next leaf shifts the focus. Compare the captions. Who is identified by title and who appears only as a group?"
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-album",
+        "state-src-ussuri"
+      ],
+      "links": [
+        "state-workers",
+        "state-heir",
+        "state-transsib",
+        "inst-nlr",
+        "state-rail"
+      ],
+      "date": {
+        "year": 1891
+      },
+      "medium": "photograph",
+      "inventory": "Э АлТ100/4-1/2, т. 2, л. [8]",
+      "holder": "inst-nlr",
+      "catalog": "state-src-album",
+      "creation": "state-vladivostok",
+      "dateQualifier": "attributed",
+      "dateBasis": "album-caption",
+      "verifiedScope": {
+        "ru": "В поисковом индексе прочитана полная выставочная запись РНБ о снимке с тачкой. Шифр Э АлТ100/4-1/2, [т. 2], л. [8], датировка [1891]. Проверена подпись к листу. Точный день съёмки, фотограф и тождество отпечаткам в других собраниях не установлены.",
+        "en": "The complete indexed National Library of Russia exhibition entry identifies the wheelbarrow photograph as Э АлТ100/4-1/2, [vol. 2], fol. [8], dated [1891]. Verification covers the caption. The exact day, photographer and relationship to prints in other collections remain open."
+      }
+    },
+    {
+      "id": "state-workers",
+      "title": {
+        "ru": "Владивосток. Строители ждут цесаревича",
+        "en": "Vladivostok. Workers await the tsarevich"
+      },
+      "text": {
+        "ru": "На листе [9] подпись называет строителей арестантами. По ней можно установить участие заключённых в работах на этом участке. Отсюда нельзя вывести их долю среди всех строителей Транссиба.",
+        "en": "The caption on leaf [9] identifies the workers as prisoners. It documents prison labour on this section. It cannot establish the proportion of prisoners in the entire construction workforce."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-album"
+      ],
+      "links": [
+        "state-wheelbarrow",
+        "state-transsib",
+        "state-vladivostok",
+        "inst-nlr",
+        "state-rail"
+      ],
+      "date": {
+        "year": 1891
+      },
+      "medium": "photograph",
+      "inventory": "Э АлТ100/4-1/2, т. 2, л. [9]",
+      "holder": "inst-nlr",
+      "catalog": "state-src-album",
+      "creation": "state-vladivostok",
+      "dateQualifier": "attributed",
+      "dateBasis": "album-caption",
+      "verifiedScope": {
+        "ru": "В поисковом индексе прочитана полная выставочная запись РНБ о строителях. Шифр Э АлТ100/4-1/2, [т. 2], л. [9], датировка [1891]. Статус изображённых людей дан в подписи. Состав группы поимённо и доля заключённых среди строителей не установлены.",
+        "en": "The complete indexed National Library of Russia exhibition entry identifies the photograph of the workers as Э АлТ100/4-1/2, [vol. 2], fol. [9], dated [1891]. The caption supplies the group’s status. It establishes neither individual identities nor the proportion of prisoners among railway workers."
+      }
+    },
+    {
+      "id": "state-railway-map",
+      "title": {
+        "ru": "План направления линии Сибирской железной дороги",
+        "en": "Map of the route of the Siberian railway line"
+      },
+      "text": {
+        "ru": "Томский каталог описывает два экземпляра без даты, ТОКМ 12345/39-40, 36 × 92 см. Библиотека Конгресса даёт диапазон 1891–1916. Совпадают размер и номер литографии. Какой из двух листов оцифрован, установить не удалось.",
+        "en": "The Tomsk catalogue lists two undated copies, ТОКМ 12345/39-40, each 36 × 92 cm. The Library of Congress gives a range of 1891–1916. Dimensions and lithography number agree. The individual copy digitised remains unidentified."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-transmap",
+        "state-src-tomsk"
+      ],
+      "links": [
+        "state-transsib",
+        "state-vladivostok",
+        "inst-loc",
+        "inst-tomsk",
+        "state-rail"
+      ],
+      "date": {
+        "year": 1891,
+        "endYear": 1916
+      },
+      "medium": "map",
+      "inventory": "ТОКМ 12345/39-40",
+      "holder": "inst-tomsk",
+      "catalog": "state-src-tomsk",
+      "creation": null,
+      "repository": "Томский областной краеведческий музей",
+      "dateQualifier": "catalogue-range",
+      "gaps": {
+        "ru": "Какой из двух экземпляров ТОКМ 12345/39-40 оцифрован, установить не удалось.",
+        "en": "Unresolved copy identity within ТОКМ 12345/39-40"
+      },
+      "identifierType": "group",
+      "verifiedScope": {
+        "ru": "Групповой шифр двух карт. Экземпляр на скане не определён.",
+        "en": "Group shelfmark for two maps. The scanned copy is not identified."
+      }
+    },
+    {
+      "id": "state-fischhof-pencil",
+      "title": {
+        "ru": "Речь врача Адольфа Фишхофа в Вене",
+        "en": "A speech by the physician Adolf Fischhof in Vienna"
+      },
+      "text": {
+        "ru": "Венский музей даёт рисунку описательное название. В нём событие датировано 13 марта 1848 года. У самого карандашного листа датировка точна только до года. Автор неизвестен.",
+        "en": "The Wien Museum gives the drawing a descriptive title dating the speech to 13 March 1848. The pencil sheet itself is dated only to the year. Its artist is unknown."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-wien-art"
+      ],
+      "links": [
+        "state-vienna-city",
+        "state-vienna-rising",
+        "inst-wien",
+        "state-assemblies"
+      ],
+      "date": {
+        "year": 1848
+      },
+      "medium": "drawing",
+      "inventory": "89519",
+      "identifierType": "inventory",
+      "holder": "inst-wien",
+      "catalog": "state-src-wien-art",
+      "creation": null,
+      "dateBasis": "creation"
+    },
+    {
+      "id": "state-manifesto-print",
+      "title": {
+        "ru": "Манифест об освобождении крестьян. Печатный экземпляр",
+        "en": "Emancipation Manifesto. Printed copy"
+      },
+      "text": {
+        "ru": "В фонде дипломата Шиллинга описаны четыре печатных листа. Каталог даёт год. Дата, стоящая под текстом акта, сама по себе не позволяет установить, в какой день печатали этот экземпляр. Скан доступен в электронных читальных залах.",
+        "en": "The diplomat Schilling’s papers include four printed leaves. The catalogue gives a year. The date beneath the act cannot by itself tell us when this copy went through the press. The scan requires an electronic reading room."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-print",
+        "state-src-post"
+      ],
+      "links": [
+        "state-manifesto",
+        "state-emancipation",
+        "state-regulations"
+      ],
+      "date": {
+        "year": 1861
+      },
+      "medium": "print",
+      "inventory": "ГА РФ, ф. 813, оп. 1, д. 514",
+      "holder": null,
+      "catalog": "state-src-print",
+      "creation": null,
+      "repository": "ГА РФ",
+      "dateBasis": "catalogue-year-of-printed-copy"
+    },
+    {
+      "id": "state-regulations",
+      "title": {
+        "ru": "Положение о крестьянах. Печатный экземпляр в футляре",
+        "en": "Peasant statute. Printed copy in a case"
+      },
+      "text": {
+        "ru": "В РГИА описано 185 несброшюрованных листов в папке и тиснёном футляре. У манифеста и положения разные задачи. Для вопроса о том, как действовала реформа, одного торжественного обращения мало.",
+        "en": "The archive describes 185 unbound leaves in a folder and an embossed case. The manifesto and the statute served different purposes. A ceremonial announcement alone cannot explain how the reform operated."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-regulations",
+        "state-src-serf"
+      ],
+      "links": [
+        "state-manifesto",
+        "state-manifesto-print",
+        "state-emancipation",
+        "inst-rgia",
+        "state-ledger"
+      ],
+      "date": {
+        "year": 1861
+      },
+      "medium": "print",
+      "inventory": "РГИА, ф. 1329, оп. 6, д. 56",
+      "holder": "inst-rgia",
+      "catalog": "state-src-regulations",
+      "creation": "state-petersburg",
+      "dateBasis": "edition",
+      "verifiedScope": {
+        "ru": "Сверены полная запись Президентской библиотеки и её представление RUSMARC через поисковый индекс. Подтверждены шифр РГИА 1329/6/56, год издания 1861, 185 несброшюрованных листов и футляр с тиснением. Сам экземпляр не осматривался.",
+        "en": "The full Presidential Library entry and its RUSMARC version were read via the search index. Both identify RGIA file 1329/6/56. The record confirms an 1861 printing, 185 unbound leaves and an embossed case. The copy itself was not examined."
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "state-cherson",
+      "title": {
+        "ru": "Корсунь, Херсонес Таврический",
+        "en": "Korsun, Tauric Chersonese"
+      },
+      "text": {
+        "ru": "Здесь летопись помещает крещение Владимира. Отметка ЮНЕСКО охватывает древний город. Определить по ней купель нельзя.",
+        "en": "The chronicle places Vladimir’s baptism here. UNESCO identifies the ancient city. Its coordinates cannot locate a baptismal font."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-vlad",
+        "state-src-geo-cherson"
+      ],
+      "links": [
+        "state-baptism",
+        "state-laurentian",
+        "state-vladimir"
+      ],
+      "geo": {
+        "lat": 44.610833,
+        "lon": 33.491389,
+        "precision": "site",
+        "grade": "S"
+      },
+      "address": "Херсонес Таврический, городище"
+    },
+    {
+      "id": "state-kyiv",
+      "title": {
+        "ru": "Киев, Днепр",
+        "en": "Kyiv, the Dnipro"
+      },
+      "text": {
+        "ru": "В летописном рассказе к реке выходит множество горожан. Точка обозначает Киев в целом, место на берегу не установлено.",
+        "en": "In the chronicle a crowd comes down to the river. This pin locates Kyiv as a whole. The precise stretch of riverbank is uncertain."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-kyiv",
+        "state-src-geo-kyiv"
+      ],
+      "links": [
+        "state-baptism",
+        "state-laurentian",
+        "state-vladimir"
+      ],
+      "geo": {
+        "lat": 50.45,
+        "lon": 30.53333,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Киев, район Днепра"
+    },
+    {
+      "id": "state-peipus",
+      "title": {
+        "ru": "Чудское озеро и Узмень",
+        "en": "Lake Peipus and the Uzmen strait"
+      },
+      "text": {
+        "ru": "Летописец оставил два ориентира, Узмень и Вороний камень. Береговая линия менялась. Условную точку в районе Тёплого озера нельзя принимать за расчёт места битвы.",
+        "en": "The annalist gives two landmarks, the Uzmen narrows and Raven Stone. Shorelines changed. This regional marker in the Lämmijärv area cannot pinpoint the battle."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-ice2",
+        "state-src-icefield"
+      ],
+      "links": [
+        "state-ice",
+        "state-novgorod",
+        "state-livonian"
+      ],
+      "geo": {
+        "lat": 58.17,
+        "lon": 27.5,
+        "precision": "region",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "address": "Чудско-Псковская озёрная система, район Тёплого озера"
+    },
+    {
+      "id": "state-dormition",
+      "title": {
+        "ru": "Успенский собор Московского Кремля",
+        "en": "Dormition Cathedral, Moscow Kremlin"
+      },
+      "text": {
+        "ru": "В одном соборе церемонии 1498 и 1547 годов закрепляли разные титулы. В 1547 году здесь венчали Ивана IV на царство.",
+        "en": "The ceremonies of 1498 and 1547 conferred different titles here. Ivan IV was crowned tsar in 1547."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-ivan",
+        "state-src-geo-msk"
+      ],
+      "links": [
+        "state-crowning",
+        "state-ivan"
+      ],
+      "geo": {
+        "lat": 55.75095,
+        "lon": 37.61714,
+        "precision": "building",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "address": "Москва, Кремль, Соборная площадь"
+    },
+    {
+      "id": "state-kazan-site",
+      "title": {
+        "ru": "Казанский кремль",
+        "en": "Kazan Kremlin"
+      },
+      "text": {
+        "ru": "На этом холме находилась цитадель ханской столицы. Для чтения миниатюры 1552 года нужно мысленно снять более поздние слои застройки.",
+        "en": "The hill held the citadel of the khanate’s capital. Reading a miniature of Kazan in 1552 requires looking past the later layers of construction."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-kaz",
+        "state-src-illfolio",
+        "state-src-geo-kaz"
+      ],
+      "links": [
+        "state-kazan",
+        "state-illustrated"
+      ],
+      "geo": {
+        "lat": 55.799453,
+        "lon": 49.10646,
+        "precision": "site",
+        "grade": "S"
+      },
+      "address": "Казань, территория Кремля"
+    },
+    {
+      "id": "state-hare",
+      "title": {
+        "ru": "Заячий остров",
+        "en": "Hare Island"
+      },
+      "text": {
+        "ru": "Остров в устье Невы даёт начало городской хронологии. Сравните контуры крепости на плане Рота с датой основания города.",
+        "en": "This island in the Neva estuary anchors the city’s chronology. Compare the fortress outline on Roth’s plan with the city’s founding date."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-peter",
+        "state-src-map"
+      ],
+      "links": [
+        "state-founding",
+        "state-roth",
+        "state-peter"
+      ],
+      "geo": {
+        "lat": 59.95,
+        "lon": 30.317,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "address": "Санкт-Петербург, Заячий остров"
+    },
+    {
+      "id": "state-petersburg",
+      "title": {
+        "ru": "Петербург, имперская столица",
+        "en": "St Petersburg, imperial capital"
+      },
+      "text": {
+        "ru": "Здесь сходятся дела Государственного совета и документы реформ Александра II. Для каждого листа отдельно устанавливают, где его подписали и где сейчас хранят.",
+        "en": "The State Council papers and Alexander II’s reforms meet here. For each sheet, distinguish its signing place from its current repository."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-geo-spb",
+        "state-src-council",
+        "state-src-serf"
+      ],
+      "links": [
+        "state-council",
+        "state-emancipation",
+        "state-zemstvo",
+        "state-justice"
+      ],
+      "geo": {
+        "lat": 59.93863,
+        "lon": 30.31413,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Санкт-Петербург"
+    },
+    {
+      "id": "state-poltava-city",
+      "title": {
+        "ru": "Полтава и окрестности",
+        "en": "Poltava and surroundings"
+      },
+      "text": {
+        "ru": "На карте отмечен город. Президентская библиотека помещает сражение в шести верстах от него. Для топографии поля одного городского маркера недостаточно.",
+        "en": "The pin locates the city. The Presidential Library places the battle six versts away. A city marker alone cannot reconstruct the battlefield."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-poltmem",
+        "state-src-geo-poltava"
+      ],
+      "links": [
+        "state-poltava",
+        "state-letter",
+        "state-peter"
+      ],
+      "geo": {
+        "lat": 49.58925,
+        "lon": 34.55367,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Полтава"
+    },
+    {
+      "id": "state-vienna-city",
+      "title": {
+        "ru": "Вена, исторический центр",
+        "en": "Vienna, historic centre"
+      },
+      "text": {
+        "ru": "Один город служил местом переговоров, проходивших несколько месяцев. Маркер ЮНЕСКО обозначает центр Вены. Адреса отдельных заседаний требуют отдельной привязки.",
+        "en": "Negotiations took months and involved many meetings. The UNESCO pin locates central Vienna. Individual meeting rooms require separate evidence."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-geo-vienna",
+        "state-src-vienna"
+      ],
+      "links": [
+        "state-vienna",
+        "state-vienna-act",
+        "state-metternich",
+        "state-vienna-rising",
+        "state-reichstag-vienna"
+      ],
+      "geo": {
+        "lat": 48.2094,
+        "lon": 16.3699,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Wien, Innere Stadt"
+    },
+    {
+      "id": "state-paris",
+      "title": {
+        "ru": "Париж, берега Сены",
+        "en": "Paris, banks of the Seine"
+      },
+      "text": {
+        "ru": "Палата депутатов и ратуша появились на двух сторонах одной медали. Отметка относится ко всему историческому участку набережных.",
+        "en": "The Chamber of Deputies and City Hall appear on opposite sides of a single medal. The pin covers the historic riverfront."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-geo-paris",
+        "state-src-garnier"
+      ],
+      "links": [
+        "state-spring",
+        "state-medal-fr",
+        "state-peace"
+      ],
+      "geo": {
+        "lat": 48.8655,
+        "lon": 2.321139,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Paris, rives de la Seine"
+    },
+    {
+      "id": "state-paulsplatz",
+      "title": {
+        "ru": "Франкфурт, Паульсплац",
+        "en": "Frankfurt, Paulsplatz"
+      },
+      "text": {
+        "ru": "Городская геодезическая метка на углу Браубахштрассе стоит между Рёмером и церковью Святого Павла. В мае 1848 года депутаты прошли от ратуши к церкви.",
+        "en": "The city survey marker on the corner of Braubachstraße stands between the Römer and St Paul’s Church. In May 1848 delegates walked from the town hall to the church."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-geo-frankfurt",
+        "state-src-frank"
+      ],
+      "links": [
+        "state-assembly",
+        "state-frankfurt",
+        "state-spring"
+      ],
+      "geo": {
+        "lat": 50.11095,
+        "lon": 8.681867,
+        "precision": "site",
+        "grade": "S"
+      },
+      "address": "Frankfurt am Main, Paulsplatz / Braubachstraße"
+    },
+    {
+      "id": "state-sevastopol-bay",
+      "title": {
+        "ru": "Севастополь и бухта",
+        "en": "Sevastopol and its harbour"
+      },
+      "text": {
+        "ru": "На литографии Симпсона можно отыскать место, где в бухту впадает Чёрная речка. Точка обозначает город в целом.",
+        "en": "Simpson’s lithograph gives a clue to where the Chornaya flows into the harbour. The marker locates the city as a whole."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-geo-sevastopol",
+        "state-src-simpson",
+        "state-src-sev"
+      ],
+      "links": [
+        "state-sevastopol",
+        "state-evacuation",
+        "state-simpson"
+      ],
+      "geo": {
+        "lat": 44.60795,
+        "lon": 33.52134,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Севастополь"
+    },
+    {
+      "id": "state-turin",
+      "title": {
+        "ru": "Турин, Палаццо Кариньяно",
+        "en": "Turin, Palazzo Carignano"
+      },
+      "text": {
+        "ru": "В этом дворце заседал первый парламент объединённой Италии. Следите за движением палаты депутатов через Флоренцию в Рим.",
+        "en": "The first parliament of united Italy met here. Trace the Chamber of Deputies as it moved via Florence to Rome."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-geo-turin",
+        "state-src-italian"
+      ],
+      "links": [
+        "state-italy",
+        "state-king-act",
+        "state-florence"
+      ],
+      "geo": {
+        "lat": 45.069,
+        "lon": 7.685111,
+        "precision": "building",
+        "grade": "S"
+      },
+      "address": "Torino, Palazzo Carignano"
+    },
+    {
+      "id": "state-florence",
+      "title": {
+        "ru": "Флоренция",
+        "en": "Florence"
+      },
+      "text": {
+        "ru": "В 1865 году столица переместилась из Турина во Флоренцию. Для депутатов это означало переезд в Палаццо Веккьо.",
+        "en": "In 1865 the capital moved from Turin to Florence. For deputies it meant a new chamber in Palazzo Vecchio."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-geo-florence",
+        "state-src-italian"
+      ],
+      "links": [
+        "state-italy",
+        "state-rome",
+        "state-turin",
+        "state-capitals"
+      ],
+      "geo": {
+        "lat": 43.77925,
+        "lon": 11.24626,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Firenze"
+    },
+    {
+      "id": "state-rome-city",
+      "title": {
+        "ru": "Рим, исторический центр",
+        "en": "Rome, historic centre"
+      },
+      "text": {
+        "ru": "В 1870 году за вступлением итальянских войск последовал плебисцит. В 1871 году парламент решил вопрос о столице.",
+        "en": "Italian troops entered in 1870 and a plebiscite followed. In 1871 Parliament settled the question of the capital."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-geo-rome",
+        "state-src-rome",
+        "state-src-gazette"
+      ],
+      "links": [
+        "state-rome",
+        "state-annexation",
+        "state-capital-act"
+      ],
+      "geo": {
+        "lat": 41.890222,
+        "lon": 12.492306,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Roma, centro storico"
+    },
+    {
+      "id": "state-port-said",
+      "title": {
+        "ru": "Порт-Саид",
+        "en": "Port Said"
+      },
+      "text": {
+        "ru": "У северного входа в канал морская дорога встречается со Средиземным морем. Газетная иллюстрация разделяет церемонию здесь и прибытие парохода в Эль-Гиср.",
+        "en": "At the canal’s northern entrance the passage meets the Mediterranean. A newspaper illustration separates the ceremony here from a steamship’s arrival at El-Guishr."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-geo-suez",
+        "state-src-suezphoto",
+        "state-src-suez"
+      ],
+      "links": [
+        "state-suez",
+        "state-suez-medal",
+        "state-suez-print"
+      ],
+      "geo": {
+        "lat": 31.26531,
+        "lon": 32.3019,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Port Said, Egypt"
+    },
+    {
+      "id": "state-versailles",
+      "title": {
+        "ru": "Версаль, дворец",
+        "en": "Palace of Versailles"
+      },
+      "text": {
+        "ru": "В Зеркальной галерее во Франции состоялась германская императорская церемония. Координата относится к дворцовому комплексу.",
+        "en": "A German imperial ceremony took place in the Hall of Mirrors in France. This pin refers to the palace ensemble."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-geo-versailles",
+        "state-src-ger"
+      ],
+      "links": [
+        "state-germany",
+        "state-poster",
+        "state-drawing"
+      ],
+      "geo": {
+        "lat": 48.805,
+        "lon": 2.119444,
+        "precision": "site",
+        "grade": "S"
+      },
+      "address": "Versailles, château"
+    },
+    {
+      "id": "state-berlin",
+      "title": {
+        "ru": "Берлин",
+        "en": "Berlin"
+      },
+      "text": {
+        "ru": "После версальской церемонии политическая история переносится в Берлин. Первый рейхстаг империи открывается весной 1871 года.",
+        "en": "After the Versailles ceremony the story shifts to Berlin. The first Reichstag of the empire opened in spring 1871."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-geo-berlin",
+        "state-src-germ"
+      ],
+      "links": [
+        "state-germany",
+        "state-reichstag",
+        "inst-dhm"
+      ],
+      "geo": {
+        "lat": 52.52437,
+        "lon": 13.41053,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Berlin"
+    },
+    {
+      "id": "state-vladivostok",
+      "title": {
+        "ru": "Владивосток",
+        "en": "Vladivostok"
+      },
+      "text": {
+        "ru": "Церемонию провели за городом, у начала Уссурийской дороги. Маркер указывает на Владивосток, точное место земляных работ не восстанавливается.",
+        "en": "The ceremony took place outside the city at the start of the Ussuri line. This city marker cannot identify the exact spot where earth was moved."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-geo-trans",
+        "state-src-trans",
+        "state-src-ussuri"
+      ],
+      "links": [
+        "state-transsib",
+        "state-railway-map",
+        "state-heir"
+      ],
+      "geo": {
+        "lat": 43.10562,
+        "lon": 131.87353,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Владивосток"
+    },
+    {
+      "id": "state-kremsier-city",
+      "title": {
+        "ru": "Кромержиж, исторический Кремзир",
+        "en": "Kroměříž, formerly Kremsier"
+      },
+      "text": {
+        "ru": "После октябрьских событий рейхстаг перенесли из Вены в моравский город. Ориентир на карте взят по дворцово-парковому комплексу из перечня ЮНЕСКО.",
+        "en": "After the October uprising, the assembly moved from Vienna to this Moravian town. The castle and garden on UNESCO’s list serve as a map landmark."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-geo-krems",
+        "state-src-vien48"
+      ],
+      "links": [
+        "state-kremsier",
+        "state-reichstag-vienna"
+      ],
+      "geo": {
+        "lat": 49.304811,
+        "lon": 17.391514,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Kroměříž, Morava"
+    }
+  ],
+  "events": [
+    {
+      "id": "state-baptism",
+      "title": {
+        "ru": "Крещение Руси. Две сцены летописного рассказа",
+        "en": "The baptism of Rus’. Two scenes in the chronicle"
+      },
+      "text": {
+        "ru": "Корсунь и Киев разделены дорогой. В статье под 988 годом крещение князя предшествует выходу киевлян к Днепру. Год традиционный. Летопись не даёт оснований привязать оба эпизода к одному дню.",
+        "en": "A journey separates Korsun and Kyiv. Under 988 the chronicle describes the prince’s baptism before Kyiv’s inhabitants gather at the Dnipro. The year is traditional. The narrative does not date both episodes to one day."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-vlad",
+        "state-src-kyiv",
+        "state-src-laur"
+      ],
+      "links": [
+        "state-vladimir",
+        "state-laurentian",
+        "state-cherson",
+        "state-kyiv",
+        "state-epochs"
+      ],
+      "date": {
+        "year": 988
+      },
+      "place": "state-cherson",
+      "placeRole": "chronicle-first-scene",
+      "dateBasis": "annalistic-tradition"
+    },
+    {
+      "id": "state-ice",
+      "title": {
+        "ru": "Ледовое побоище. Кого считали летописцы?",
+        "en": "Battle on the Ice. Whom did the chroniclers count?"
+      },
+      "text": {
+        "ru": "В новгородском тексте сказано о 400 погибших и 50 пленных «немцах». Ливонский автор насчитывает 20 погибших и шесть пленных братьев ордена. Складывать числа или делить одно на другое нельзя. Для даты взята новгородская запись. 12 апреля — пересчёт по пролептическому григорианскому календарю.",
+        "en": "The Novgorod account counts 400 dead and 50 captives among the Germans. Its Livonian counterpart records 20 brothers killed and six captured. The groups differ, so neither a sum nor a ratio would be sound. The Novgorod date converts to 12 April on the proleptic Gregorian calendar."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-ice2",
+        "state-src-liv",
+        "state-src-icememo"
+      ],
+      "links": [
+        "state-novgorod",
+        "state-livonian",
+        "state-nevsky",
+        "state-peipus",
+        "state-epochs"
+      ],
+      "date": {
+        "os": "1242-04-05",
+        "ns": "1242-04-12"
+      },
+      "place": "state-peipus"
+    },
+    {
+      "id": "state-crowning",
+      "title": {
+        "ru": "Венчание Ивана IV на царство",
+        "en": "Coronation of Ivan IV as tsar"
+      },
+      "text": {
+        "ru": "В Успенском соборе митрополит Макарий возлагает на Ивана знаки царского достоинства. Рассмотрите музейную шапку Мономаха. Её современный вид сложился в несколько приёмов. 26 января — календарный пересчёт для сравнения дат.",
+        "en": "In the Dormition Cathedral Metropolitan Makarii invests Ivan with the regalia of a tsar. Examine Monomakh’s Cap. Its present appearance took shape over centuries. The date 26 January is a retrospective calendar conversion."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-calendar",
+        "state-src-ivan",
+        "state-src-ritual",
+        "state-src-regalia"
+      ],
+      "links": [
+        "state-ivan",
+        "state-cap",
+        "state-dormition",
+        "state-kazan",
+        "state-epochs"
+      ],
+      "date": {
+        "os": "1547-01-16",
+        "ns": "1547-01-26"
+      },
+      "place": "state-dormition"
+    },
+    {
+      "id": "state-kazan",
+      "title": {
+        "ru": "Взятие Казани",
+        "en": "Capture of Kazan"
+      },
+      "text": {
+        "ru": "Столица Казанского ханства пала в ходе похода Ивана IV. На л. 554 Царственной книги исследователи идентифицируют Казань. Отдельно установите, что сообщает о городе рисунок и чей взгляд на событие он передаёт. 12 октября — календарный пересчёт.",
+        "en": "The capital of the Kazan Khanate fell during Ivan IV’s campaign. Scholars identify Kazan on folio 554 of the Book of Tsars. What does the image tell us about the city, and whose view does it convey? The date 12 October is a retrospective conversion."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-kaz",
+        "state-src-illfolio",
+        "state-src-ill"
+      ],
+      "links": [
+        "state-kazan-site",
+        "state-illustrated",
+        "state-ivan",
+        "state-crowning",
+        "state-epochs"
+      ],
+      "date": {
+        "os": "1552-10-02",
+        "ns": "1552-10-12"
+      },
+      "place": "state-kazan-site"
+    },
+    {
+      "id": "state-founding",
+      "title": {
+        "ru": "Закладка крепости и начало Петербурга",
+        "en": "A fortress and the beginning of St Petersburg"
+      },
+      "text": {
+        "ru": "Город отсчитывает свою историю от закладки крепости на Заячьем острове. Откройте план 1776 года и найдите на нём остров. Сколько лет отделяют этот вид Петербурга от начала строительства?",
+        "en": "The city counts its history from the founding of the fortress on Hare Island. Find the island on the map of 1776. How many years separate this image from the start of construction?"
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-peter",
+        "state-src-map"
+      ],
+      "links": [
+        "state-peter",
+        "state-hare",
+        "state-roth",
+        "state-petersburg",
+        "letters-horseman",
+        "state-epochs"
+      ],
+      "date": {
+        "os": "1703-05-16",
+        "ns": "1703-05-27"
+      },
+      "place": "state-hare"
+    },
+    {
+      "id": "state-poltava",
+      "title": {
+        "ru": "Полтавская битва",
+        "en": "Battle of Poltava"
+      },
+      "text": {
+        "ru": "В день победы над шведской армией Пётр направил известие Фёдору Ромодановскому. Дата письма по старому стилю переводится в 8 июля. В календаре памятных дней встречается 10 июля. Для исторической шкалы оставлены даты самого события.",
+        "en": "On the day of the victory over the Swedish army, Peter sent news to Fyodor Romodanovsky. The letter’s date converts to 8 July. A commemoration falls on 10 July. The historical timeline uses the dates of the event itself."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-poltava",
+        "state-src-poltmem",
+        "state-src-poltday"
+      ],
+      "links": [
+        "state-peter",
+        "state-letter",
+        "state-poltava-city",
+        "state-epochs"
+      ],
+      "date": {
+        "os": "1709-06-27",
+        "ns": "1709-07-08"
+      },
+      "place": "state-poltava-city"
+    },
+    {
+      "id": "state-council",
+      "title": {
+        "ru": "Проект Сперанского и Государственный совет",
+        "en": "Speransky’s project and the State Council"
+      },
+      "text": {
+        "ru": "Черновые бумаги занимают 102 листа, дело с манифестом в другой коллекции — 44. Разница в объёме ничего не говорит о числе принятых предложений. Совет обсуждал законопроекты, а окончательное решение сохранялось за императором.",
+        "en": "One file of draft papers runs to 102 leaves, another collection’s manifesto to 44. The page counts tell us little about how many proposals survived. The council advised on legislation and the emperor retained the final decision."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-council",
+        "state-src-draft",
+        "state-src-councilms"
+      ],
+      "links": [
+        "state-speransky",
+        "state-alexander-i",
+        "state-council-paper",
+        "state-council-drafts",
+        "state-petersburg"
+      ],
+      "date": {
+        "os": "1810-01-01",
+        "ns": "1810-01-13"
+      },
+      "place": "state-petersburg"
+    },
+    {
+      "id": "state-vienna",
+      "title": {
+        "ru": "Венский конгресс",
+        "en": "Congress of Vienna"
+      },
+      "text": {
+        "ru": "После наполеоновских войн дипломаты в Вене перекраивали карту Европы. Начните со статьи 1 итогового акта. За линией границы герцогства Варшавского в ней сразу возникает вопрос об управлении землями и правах поляков.",
+        "en": "After the Napoleonic wars diplomats in Vienna reshaped the map of Europe. Start with Article 1 of the Final Act. Beside a boundary question about the Duchy of Warsaw, it raises issues of administration and the rights of Poles."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-vienna",
+        "state-src-act"
+      ],
+      "links": [
+        "state-vienna-city",
+        "state-metternich",
+        "state-vienna-sign",
+        "state-vienna-act"
+      ],
+      "date": {
+        "year": 1814,
+        "endYear": 1815
+      },
+      "place": "state-vienna-city"
+    },
+    {
+      "id": "state-vienna-sign",
+      "title": {
+        "ru": "Подписание Заключительного акта в Вене",
+        "en": "The Vienna Final Act is signed"
+      },
+      "text": {
+        "ru": "На документе стоит 9 июня. В российском юлианском календаре тому же дню соответствует 28 мая. Статья 1 соединяла основную часть герцогства Варшавского с Россией и сохраняла для этой территории отдельное управление.",
+        "en": "The document is dated 9 June, corresponding to 28 May in Russia’s Julian calendar. Article 1 united most of the Duchy of Warsaw with Russia while providing for its separate administration."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-act",
+        "state-src-vienna"
+      ],
+      "links": [
+        "state-vienna",
+        "state-vienna-act",
+        "state-vienna-city"
+      ],
+      "date": {
+        "os": "1815-05-28",
+        "ns": "1815-06-09"
+      },
+      "place": "state-vienna-city",
+      "dateBasis": "signed-in-gregorian-calendar"
+    },
+    {
+      "id": "state-spring",
+      "title": {
+        "ru": "Весна народов. Париж, Вена и Франкфурт",
+        "en": "Springtime of the Peoples. Paris, Vienna and Frankfurt"
+      },
+      "text": {
+        "ru": "В Париже правительство запечатлели на медали. В Вене депутаты собрались в манеже, во Франкфурте в церкви. Сравните три политических вопроса 1848 года. Кто управляет, кто голосует и кто пишет конституцию?",
+        "en": "A medal records the new government in Paris. Deputies in Vienna sat in a riding school, those in Frankfurt in a church. Compare three political questions of 1848. Who governs, who votes and who writes the constitution?"
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-fr",
+        "state-src-garnier",
+        "state-src-frank",
+        "state-src-constitution",
+        "state-src-vien48"
+      ],
+      "links": [
+        "state-paris",
+        "state-february",
+        "state-medal-fr",
+        "state-lamartine",
+        "state-assembly",
+        "state-frankfurt",
+        "state-vienna-rising",
+        "state-reichstag-vienna",
+        "state-kremsier"
+      ],
+      "date": {
+        "year": 1848,
+        "endYear": 1849
+      },
+      "place": "state-paris",
+      "placeRole": "first-case"
+    },
+    {
+      "id": "state-february",
+      "title": {
+        "ru": "Париж. Временное правительство",
+        "en": "Paris. A provisional government"
+      },
+      "text": {
+        "ru": "24 февраля возникло временное правительство. В марте избирательное право распространили на совершеннолетних мужчин. Официальное провозглашение Второй республики состоялось в мае. Одной даты на медали для этой истории мало.",
+        "en": "A provisional government emerged on 24 February. Suffrage expanded to adult men in March. The Second Republic was formally proclaimed in May. One date on a medal cannot capture the whole transition."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-fr",
+        "state-src-garnier"
+      ],
+      "links": [
+        "state-paris",
+        "state-spring",
+        "state-medal-fr",
+        "state-lamartine",
+        "state-assemblies"
+      ],
+      "date": {
+        "ns": "1848-02-24"
+      },
+      "place": "state-paris"
+    },
+    {
+      "id": "state-assembly",
+      "title": {
+        "ru": "Короткий путь от Рёмера до церкви Святого Павла",
+        "en": "The short walk from the Römer to St Paul’s Church"
+      },
+      "text": {
+        "ru": "Депутаты собрались в Императорском зале ратуши и оттуда перешли в церковь. Подготовка конституции растянулась на десять месяцев.",
+        "en": "Delegates assembled in the Imperial Hall of the town hall and walked to the church nearby. Drafting the constitution would take ten months."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-frank",
+        "state-src-geo-frankfurt"
+      ],
+      "links": [
+        "state-paulsplatz",
+        "state-spring",
+        "state-frankfurt",
+        "state-assemblies"
+      ],
+      "date": {
+        "ns": "1848-05-18"
+      },
+      "place": "state-paulsplatz"
+    },
+    {
+      "id": "state-frankfurt",
+      "title": {
+        "ru": "Обнародование Франкфуртской конституции",
+        "en": "Promulgation of the Frankfurt Constitution"
+      },
+      "text": {
+        "ru": "27 марта депутаты приняли текст, на следующий день обнародовали его. В апреле прусский король отказался от предложенной ему короны. Какие условия нужны, чтобы записанные в § 137 права вступили в силу?",
+        "en": "Delegates adopted the text on 27 March and published it the following day. The Prussian king declined the crown in April. What would it take for the rights in section 137 to become effective?"
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-frank",
+        "state-src-constitution",
+        "state-src-germanvote"
+      ],
+      "links": [
+        "state-paulsplatz",
+        "state-spring",
+        "state-assembly",
+        "state-frank-text",
+        "state-kremsier",
+        "state-assemblies"
+      ],
+      "date": {
+        "ns": "1849-03-28"
+      },
+      "place": "state-paulsplatz"
+    },
+    {
+      "id": "state-crimea",
+      "title": {
+        "ru": "Крымская война",
+        "en": "Crimean War"
+      },
+      "text": {
+        "ru": "На карте последствий войны отметьте Севастополь и Париж. Союзники заняли южную часть города в 1855 году. Мирные условия следующего года предусматривали возвращение Севастополя России и Карса Османской империи.",
+        "en": "Mark Sevastopol and Paris on a map of the war’s aftermath. The Allies occupied the southern part of the city in 1855. The peace terms of the following year provided for Sevastopol’s return to Russia and Kars’s return to the Ottoman Empire."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-sev",
+        "state-src-crimea"
+      ],
+      "links": [
+        "state-sevastopol",
+        "state-evacuation",
+        "state-peace",
+        "state-simpson",
+        "science-pirogov",
+        "letters-tolstoy",
+        "state-sevastopol-bay",
+        "state-witnesses"
+      ],
+      "date": {
+        "year": 1853,
+        "endYear": 1856
+      },
+      "place": "state-sevastopol-bay",
+      "placeRole": "regional-focus"
+    },
+    {
+      "id": "state-sevastopol",
+      "title": {
+        "ru": "Севастополь. Объявление осадного положения",
+        "en": "Sevastopol. State of siege declared"
+      },
+      "text": {
+        "ru": "От объявления осадного положения можно отсчитать срок до прибытия хирурга Николая Пирогова. Поставьте рядом третью дату, день выхода литографии Симпсона в Лондоне. Какое из этих событий мог видеть горожанин?",
+        "en": "Count the days from the declaration of a siege to the arrival of surgeon Nikolai Pirogov. Add a third date, the publication of Simpson’s lithograph in London. Which of these events could a local resident have witnessed?"
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-sev",
+        "state-src-simpson",
+        "science-src-pirog"
+      ],
+      "links": [
+        "state-sevastopol-bay",
+        "state-crimea",
+        "state-evacuation",
+        "state-simpson",
+        "science-crimea-care",
+        "science-pirogov",
+        "letters-sevastopol",
+        "state-witnesses"
+      ],
+      "date": {
+        "os": "1854-09-13",
+        "ns": "1854-09-25"
+      },
+      "place": "state-sevastopol-bay"
+    },
+    {
+      "id": "state-evacuation",
+      "title": {
+        "ru": "Севастополь. Переход на Северную сторону",
+        "en": "Sevastopol. Withdrawal to the North Side"
+      },
+      "text": {
+        "ru": "После потери Малахова кургана начался вывод оставшихся войск на Северную сторону. Вернитесь к виду бухты и определите, какие детали берега могли оставаться узнаваемыми к сентябрю.",
+        "en": "After the loss of the Malakhov heights, the remaining troops began moving to the North Side. Return to the view of the harbour. Which shoreline features might still have been recognisable in September?"
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-sev",
+        "state-src-simpson"
+      ],
+      "links": [
+        "state-sevastopol-bay",
+        "state-crimea",
+        "state-sevastopol",
+        "state-simpson"
+      ],
+      "date": {
+        "os": "1855-08-27",
+        "ns": "1855-09-08"
+      },
+      "place": "state-sevastopol-bay"
+    },
+    {
+      "id": "state-peace",
+      "title": {
+        "ru": "Парижский мир",
+        "en": "Treaty of Paris"
+      },
+      "text": {
+        "ru": "Подписанный в Париже договор завершил Крымскую войну. Разберитесь с двумя уровнями последствий. На суше города возвращали прежним владельцам, на Чёрном море установили режим нейтрализации.",
+        "en": "The treaty signed in Paris ended the Crimean War. Follow two kinds of consequences. On land, cities changed hands again. At sea, the treaty introduced the neutralisation of the Black Sea."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-crimea"
+      ],
+      "links": [
+        "state-paris",
+        "state-crimea",
+        "state-evacuation",
+        "state-witnesses"
+      ],
+      "date": {
+        "os": "1856-03-18",
+        "ns": "1856-03-30"
+      },
+      "place": "state-paris"
+    },
+    {
+      "id": "state-emancipation",
+      "title": {
+        "ru": "Отмена крепостного права",
+        "en": "Emancipation of the serfs"
+      },
+      "text": {
+        "ru": "Бывший крепостной мог сам заключить договор и вести судебное дело. Земля оставалась собственностью помещика. Откройте рядом манифест и книгу выкупных платежей. Какой документ говорит о свободе человека, а какой о деньгах за землю?",
+        "en": "A former serf could sign a contract and act in court. Land initially remained the landlord’s property. Compare the manifesto with the redemption register. Which source concerns personal freedom, and which records the cost of land?"
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-serf",
+        "state-src-serfdoc",
+        "state-src-redemption"
+      ],
+      "links": [
+        "state-alexander-ii",
+        "state-petersburg",
+        "state-manifesto",
+        "state-ledger",
+        "state-zemstvo",
+        "state-justice",
+        "state-reichstag-vienna",
+        "state-manifesto-print",
+        "state-regulations",
+        "state-assemblies"
+      ],
+      "date": {
+        "os": "1861-02-19",
+        "ns": "1861-03-03"
+      },
+      "place": "state-petersburg"
+    },
+    {
+      "id": "state-zemstvo",
+      "title": {
+        "ru": "Земская реформа",
+        "en": "Zemstvo reform"
+      },
+      "text": {
+        "ru": "Кто решал местные хозяйственные вопросы? Положение вводило выборные земства в губерниях и уездах. От сельского общества до уездного собрания голос крестьянина проходил через несколько ступеней выборов.",
+        "en": "Who decided local economic matters? The statute introduced elected bodies in provinces and districts. A peasant’s voice passed through several stages of elections on the way from the village community to the district assembly."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-zem",
+        "state-src-zemdoc"
+      ],
+      "links": [
+        "state-alexander-ii",
+        "state-petersburg",
+        "state-zem-text",
+        "state-emancipation",
+        "state-justice"
+      ],
+      "date": {
+        "os": "1864-01-01",
+        "ns": "1864-01-13"
+      },
+      "place": "state-petersburg"
+    },
+    {
+      "id": "state-justice",
+      "title": {
+        "ru": "Судебная реформа",
+        "en": "Judicial reform"
+      },
+      "text": {
+        "ru": "В судебном разбирательстве появляются новые участники. Присяжные, адвокаты и судебные следователи выполняют разные задачи. Раскройте второе издание устава и отделите дату закона от года печати.",
+        "en": "Juries, advocates and judicial investigators took on distinct roles in the reformed courts. Open the second edition of the criminal procedure statute and distinguish the law’s date from its printing year."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-jud",
+        "state-src-juddoc"
+      ],
+      "links": [
+        "state-alexander-ii",
+        "state-petersburg",
+        "state-criminal",
+        "state-zemstvo"
+      ],
+      "date": {
+        "os": "1864-11-20",
+        "ns": "1864-12-02"
+      },
+      "place": "state-petersburg"
+    },
+    {
+      "id": "state-italy",
+      "title": {
+        "ru": "Королевство Италия. Новый титул",
+        "en": "Kingdom of Italy. A new title"
+      },
+      "text": {
+        "ru": "Парламент в Турине одобрил законопроект 14 марта. Закон о королевском титуле датирован 17 марта 1861 года. Вопрос о столице оставался открытым. В 1865 году её перевели из Турина во Флоренцию.",
+        "en": "Parliament in Turin approved the bill on 14 March. The law on the royal title is dated 17 March 1861. The capital remained a separate question. In 1865 it moved from Turin to Florence."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-ita",
+        "state-src-italian",
+        "state-src-italaw"
+      ],
+      "links": [
+        "state-victor",
+        "state-turin",
+        "state-florence",
+        "state-king-act",
+        "state-annexation",
+        "state-rome",
+        "state-capitals"
+      ],
+      "date": {
+        "ns": "1861-03-17"
+      },
+      "place": "state-turin"
+    },
+    {
+      "id": "state-suez",
+      "title": {
+        "ru": "Открытие Суэцкого канала",
+        "en": "Opening of the Suez Canal"
+      },
+      "text": {
+        "ru": "На медали Тротена весь водный путь между Средиземным и Красным морями помещается под портретом Лессепса. Сравните эту карту с первой таблицей Менделеева. Учёный передал её в набор в год открытия канала. Саму медаль датируют приблизительно.",
+        "en": "On Trotin’s medal the passage between the Mediterranean and the Red Sea fits beneath the portrait of Lesseps. Compare this with Mendeleev’s sheet in St Petersburg. Mendeleev sent his first table to the printer in the year the canal opened. The medal is dated approximately."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-suez",
+        "state-src-suezdoc",
+        "state-src-suezphoto",
+        "science-src-mend",
+        "science-src-draft"
+      ],
+      "links": [
+        "state-port-said",
+        "state-suez-medal",
+        "state-suez-print",
+        "science-mendeleev",
+        "science-periodic-law",
+        "science-periodic-table"
+      ],
+      "date": {
+        "ns": "1869-11-17"
+      },
+      "place": "state-port-said"
+    },
+    {
+      "id": "state-annexation",
+      "title": {
+        "ru": "Рим и Лацио. Плебисцит",
+        "en": "Rome and Lazio. Plebiscite"
+      },
+      "text": {
+        "ru": "В сентябре итальянская армия вошла в Рим. В октябре плебисцит закрепил соединение Рима и Лацио с королевством. Отдельный закон о столице последовал в 1871 году.",
+        "en": "The Italian army entered Rome in September. In October a plebiscite approved the union of Rome and Lazio with the kingdom. A separate law on the capital followed in 1871."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-rome",
+        "state-src-gazette"
+      ],
+      "links": [
+        "state-rome-city",
+        "state-italy",
+        "state-rome",
+        "state-capitals"
+      ],
+      "date": {
+        "ns": "1870-10-02"
+      },
+      "place": "state-rome-city"
+    },
+    {
+      "id": "state-germany",
+      "title": {
+        "ru": "Версаль. Провозглашение Германской империи",
+        "en": "Versailles. Proclamation of the German Empire"
+      },
+      "text": {
+        "ru": "Германское государство уже существовало по конституции с 1 января. Печатное воззвание датировано 17 января. Торжественная церемония в Зеркальной галерее состоялась 18-го. Сопоставьте это с итальянским законом о столице, вышедшим несколько недель спустя.",
+        "en": "A German state under the new constitution already existed on 1 January. The printed proclamation bears the date 17 January. The ceremony in the Hall of Mirrors took place on the 18th. Compare this with Italy’s capital law a few weeks later."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-germ",
+        "state-src-ger",
+        "state-src-proclaim",
+        "state-src-gazette"
+      ],
+      "links": [
+        "state-versailles",
+        "state-william",
+        "state-poster",
+        "state-drawing",
+        "state-werner",
+        "state-reichstag",
+        "state-rome",
+        "state-capitals"
+      ],
+      "date": {
+        "ns": "1871-01-18"
+      },
+      "place": "state-versailles"
+    },
+    {
+      "id": "state-rome",
+      "title": {
+        "ru": "Рим становится столицей Италии",
+        "en": "Rome becomes Italy’s capital"
+      },
+      "text": {
+        "ru": "Рим назван столицей в первой статье закона. Вторая устанавливает отдельный срок для перевода правительства. Королевство к этому времени существовало почти десять лет.",
+        "en": "The first article names Rome as capital. The second gives a separate deadline for moving the government. The kingdom was nearly ten years old by then."
+      },
+      "grade": "V",
+      "sources": [
+        "state-src-rome",
+        "state-src-gazette",
+        "state-src-ita"
+      ],
+      "links": [
+        "state-rome-city",
+        "state-capital-act",
+        "state-italy",
+        "state-annexation",
+        "state-germany",
+        "state-capitals"
+      ],
+      "date": {
+        "ns": "1871-02-03"
+      },
+      "place": "state-rome-city"
+    },
+    {
+      "id": "state-reichstag",
+      "title": {
+        "ru": "Открытие первого рейхстага империи",
+        "en": "Opening of the first imperial Reichstag"
+      },
+      "text": {
+        "ru": "Прочтите подпись под гравюрой. Тронная речь на открытии рейхстага прозвучала в Белом зале Берлинского дворца. Первое заседание депутатов в тот же день прошло в здании прусской Палаты господ.",
+        "en": "Read the caption under the engraving. The opening speech from the throne was delivered in the White Hall of the Berlin Palace. The deputies held their first sitting in the Prussian House of Lords later that day."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-germ"
+      ],
+      "links": [
+        "state-berlin",
+        "state-germany",
+        "state-versailles",
+        "state-capitals"
+      ],
+      "date": {
+        "ns": "1871-03-21"
+      },
+      "place": "state-berlin"
+    },
+    {
+      "id": "state-transsib",
+      "title": {
+        "ru": "Начало строительства Транссиба. Церемония под Владивостоком",
+        "en": "Starting the Trans-Siberian Railway. A ceremony near Vladivostok"
+      },
+      "text": {
+        "ru": "Наследник везёт землю в тачке. На соседнем листе альбома строители ждут его прибытия. Сравните порядок фотографий с ходом дня. Затем спросите, сколько лет отделяют эту церемонию на Уссурийском участке от завершения Амурской линии в 1916 году.",
+        "en": "The heir wheels earth to the site. On the next album leaf the workers await his arrival. Compare the album sequence with the events of that day. How many years separate this ceremony on the Ussuri section from completion of the Amur line in 1916?"
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-trans",
+        "state-src-ussuri",
+        "state-src-album",
+        "state-src-translong"
+      ],
+      "links": [
+        "state-vladivostok",
+        "state-heir",
+        "state-workers",
+        "state-wheelbarrow",
+        "state-railway-map",
+        "state-rail"
+      ],
+      "date": {
+        "os": "1891-05-19",
+        "ns": "1891-05-31"
+      },
+      "place": "state-vladivostok"
+    },
+    {
+      "id": "state-vienna-rising",
+      "title": {
+        "ru": "Вена. Речь во дворе Ландхауса",
+        "en": "Vienna. A speech in the Landhaus courtyard"
+      },
+      "text": {
+        "ru": "Врач Адольф Фишхоф выступает перед собравшимися. Чем можно подтвердить дату выступления? Сначала найдите имя в музейном названии листа, затем проверьте, как музей атрибутирует изображение.",
+        "en": "The physician Adolf Fischhof addresses a crowd. How would you check the date of his speech? First find his name in the museum title, then inspect the attribution of the drawing itself."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-wien-art"
+      ],
+      "links": [
+        "state-spring",
+        "state-vienna-city",
+        "state-fischhof-pencil",
+        "state-reichstag-vienna",
+        "state-assemblies"
+      ],
+      "date": {
+        "ns": "1848-03-13"
+      },
+      "place": "state-vienna-city"
+    },
+    {
+      "id": "state-reichstag-vienna",
+      "title": {
+        "ru": "Вена. Парламент в манеже",
+        "en": "Vienna. Parliament in a riding school"
+      },
+      "text": {
+        "ru": "383 депутата собраны в Зимнем манеже Хофбурга. Готовя конституцию, собрание в сентябре поддержало предложение Ганса Кудлиха об отмене крестьянской зависимости. Сопоставьте этот путь с российской реформой 1861 года.",
+        "en": "A total of 383 deputies assembled in the Winter Riding School at the Hofburg. While working on a constitution, they backed Hans Kudlich’s motion to abolish peasant subjection in September. Compare their path with Russia’s reform of 1861."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-vien48",
+        "state-src-serf"
+      ],
+      "links": [
+        "state-vienna-city",
+        "state-spring",
+        "state-kremsier",
+        "state-emancipation",
+        "state-assemblies"
+      ],
+      "date": {
+        "ns": "1848-07-22"
+      },
+      "place": "state-vienna-city"
+    },
+    {
+      "id": "state-kremsier",
+      "title": {
+        "ru": "Кромержиж. Прерванная работа над конституцией",
+        "en": "Kroměříž. A constitution interrupted"
+      },
+      "text": {
+        "ru": "Депутаты готовили собственный проект. 4 марта Франц Иосиф издал конституцию без их участия. Три дня спустя парламент распустили. Сравните с судьбой франкфуртского проекта того же месяца.",
+        "en": "Deputies were preparing their own draft. On 4 March Franz Joseph issued a constitution without their participation. Three days later the assembly was dissolved. Compare its fate with that of the Frankfurt project the same month."
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-vien48",
+        "state-src-vienend",
+        "state-src-frank"
+      ],
+      "links": [
+        "state-kremsier-city",
+        "state-reichstag-vienna",
+        "state-spring",
+        "state-frankfurt",
+        "state-assemblies"
+      ],
+      "date": {
+        "ns": "1849-03-07"
+      },
+      "place": "state-kremsier-city"
+    }
+  ],
+  "walking_routes": [
+    {
+      "id": "state-epochs",
+      "title": {
+        "ru": "Четыре эпохи в семи точках",
+        "en": "Four periods in seven places"
+      },
+      "text": {
+        "ru": "Виртуальное исследование от Владимира до Петра. В каждом эпизоде запишите две даты, события и источника. Если известен только век, сохраните эту точность.",
+        "en": "A virtual investigation from Vladimir to Peter. Record the date of each event and its source. If the source can be dated only to a century, keep that precision."
+      },
+      "grade": "U",
+      "mode": "journey",
+      "steps": [
+        {
+          "place": "state-cherson",
+          "title": {
+            "ru": "С чего начинается рассказ",
+            "en": "Where the narrative begins"
+          },
+          "text": {
+            "ru": "На л. 37 об. начинается путь Владимира к Корсуни. Отметьте год летописной статьи и год сохранившегося списка.",
+            "en": "Vladimir’s journey to Korsun begins on folio 37 verso. Note the year of the entry and that of the surviving copy."
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-vlad",
+            "state-src-laur"
+          ],
+          "links": [
+            "state-baptism",
+            "state-laurentian"
+          ],
+          "date": {
+            "year": 988
+          },
+          "type": "study"
+        },
+        {
+          "place": "state-kyiv",
+          "title": {
+            "ru": "Из Корсуни в Киев",
+            "en": "From Korsun to Kyiv"
+          },
+          "text": {
+            "ru": "На л. 40–41 меняются место и действующие лица. Кто собрался у воды в Киеве?",
+            "en": "On folios 40–41 the setting and participants change. Who gathered by the water in Kyiv?"
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-kyiv"
+          ],
+          "links": [
+            "state-vladimir",
+            "state-baptism"
+          ],
+          "date": {
+            "year": 988
+          },
+          "type": "study"
+        },
+        {
+          "place": "state-peipus",
+          "title": {
+            "ru": "Два счёта",
+            "en": "Two counts"
+          },
+          "text": {
+            "ru": "Обведите слово, которым каждая хроника называет подсчитанную группу. Что произойдёт, если стереть эти слова?",
+            "en": "Circle the word each chronicler uses for the group counted. What happens when you remove those words?"
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-ice2",
+            "state-src-liv"
+          ],
+          "links": [
+            "state-ice",
+            "state-novgorod",
+            "state-livonian"
+          ],
+          "date": {
+            "year": 1242
+          },
+          "type": "study"
+        },
+        {
+          "place": "state-dormition",
+          "title": {
+            "ru": "Вещь с несколькими датами",
+            "en": "An object with several dates"
+          },
+          "text": {
+            "ru": "Выберите у Р-3 деталь, которая появилась после венчания. Как показать это на временной шкале предмета?",
+            "en": "Choose one detail of Р-3 that postdates the coronation. How would you represent it on an object timeline?"
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-regalia",
+            "state-src-ritual"
+          ],
+          "links": [
+            "state-crowning",
+            "state-cap"
+          ],
+          "date": {
+            "year": 1547
+          },
+          "type": "study"
+        },
+        {
+          "place": "state-kazan-site",
+          "title": {
+            "ru": "Проверка миниатюры",
+            "en": "Checking a miniature"
+          },
+          "text": {
+            "ru": "Сопоставьте номер 102 в научной таблице с листом 554. Прежде чем придумывать цвет башен, проверьте описание тома.",
+            "en": "Match entry 102 in the scholarly table to folio 554. Before choosing colours for the towers, read the volume description."
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-illfolio",
+            "state-src-ill"
+          ],
+          "links": [
+            "state-kazan",
+            "state-illustrated"
+          ],
+          "date": {
+            "year": 1552
+          },
+          "type": "study"
+        },
+        {
+          "place": "state-hare",
+          "title": {
+            "ru": "Крепость на плане",
+            "en": "The fortress on a plan"
+          },
+          "text": {
+            "ru": "Укажите, сколько лет разделяют закладку крепости и план Рота. Какие названия требуют проверки по более раннему источнику?",
+            "en": "Calculate the interval between the founding and Roth’s map. Which names require evidence from an earlier source?"
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-peter",
+            "state-src-map"
+          ],
+          "links": [
+            "state-founding",
+            "state-roth"
+          ],
+          "date": {
+            "year": 1703
+          },
+          "type": "study"
+        },
+        {
+          "place": "state-poltava-city",
+          "title": {
+            "ru": "Дата письма и день памяти",
+            "en": "Letter and commemoration"
+          },
+          "text": {
+            "ru": "Проверьте день письма Петра в архивной карточке. В какой строке современной справки возникает третья дата?",
+            "en": "Check Peter’s letter date in the archival record. Which line of the modern calendar introduces a third date?"
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-poltava",
+            "state-src-poltday"
+          ],
+          "links": [
+            "state-poltava",
+            "state-letter"
+          ],
+          "date": {
+            "year": 1709
+          },
+          "type": "study"
+        }
+      ],
+      "sources": [
+        "state-src-vlad",
+        "state-src-laur",
+        "state-src-kyiv",
+        "state-src-ice2",
+        "state-src-liv",
+        "state-src-regalia",
+        "state-src-ritual",
+        "state-src-illfolio",
+        "state-src-ill",
+        "state-src-peter",
+        "state-src-map",
+        "state-src-poltava",
+        "state-src-poltday"
+      ],
+      "links": [
+        "state-cherson",
+        "state-baptism",
+        "state-laurentian",
+        "state-kyiv",
+        "state-vladimir",
+        "state-peipus",
+        "state-ice",
+        "state-novgorod",
+        "state-livonian",
+        "state-dormition",
+        "state-crowning",
+        "state-cap",
+        "state-kazan-site",
+        "state-kazan",
+        "state-illustrated",
+        "state-hare",
+        "state-founding",
+        "state-roth",
+        "state-poltava-city",
+        "state-poltava",
+        "state-letter"
+      ],
+      "routeType": "virtual-comparison",
+      "basis": "reconstruction"
+    },
+    {
+      "id": "state-assemblies",
+      "title": {
+        "ru": "От улицы до конституции, 1848–1849",
+        "en": "From the street to a constitution, 1848–49"
+      },
+      "text": {
+        "ru": "Виртуальная карта европейских собраний. Сопоставьте то, что человек мог увидеть с площади, с решениями, принятыми за закрытыми дверями или на заседании парламента.",
+        "en": "A virtual map of European assemblies. Compare what a bystander might see from a square with decisions made in government offices or parliamentary sessions."
+      },
+      "grade": "U",
+      "mode": "journey",
+      "steps": [
+        {
+          "place": "state-paris",
+          "title": {
+            "ru": "Две стороны медали",
+            "en": "Two sides of a medal"
+          },
+          "text": {
+            "ru": "Найдите на ND3607 признаки двух разных зданий. Чью фигуру позволяет опознать надпись?",
+            "en": "Identify two buildings on ND3607. Whose identity can be confirmed from the inscription?"
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-garnier",
+            "state-src-fr"
+          ],
+          "links": [
+            "state-february",
+            "state-medal-fr",
+            "state-lamartine"
+          ],
+          "date": {
+            "year": 1848
+          },
+          "type": "study"
+        },
+        {
+          "place": "state-vienna-city",
+          "title": {
+            "ru": "Дата события и дата рисунка",
+            "en": "Date of the speech and the drawing"
+          },
+          "text": {
+            "ru": "Сколько дат вы можете извлечь из названия и строки «Datierung»? Отделите день выступления от года создания листа.",
+            "en": "Compare the title with the field marked Datierung. Separate the day of the speech from the year assigned to the drawing."
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-wien-art"
+          ],
+          "links": [
+            "state-vienna-rising",
+            "state-fischhof-pencil"
+          ],
+          "date": {
+            "year": 1848
+          },
+          "type": "study"
+        },
+        {
+          "place": "state-paulsplatz",
+          "title": {
+            "ru": "Площадь между двумя зданиями",
+            "en": "A square between two buildings"
+          },
+          "text": {
+            "ru": "По городской координате найдите Паульсплац. Проследите, откуда и куда пошли депутаты в мае.",
+            "en": "Use the city’s survey point to locate Paulsplatz. Trace the delegates’ short walk in May."
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-geo-frankfurt",
+            "state-src-frank"
+          ],
+          "links": [
+            "state-assembly"
+          ],
+          "date": {
+            "year": 1848
+          },
+          "type": "study"
+        },
+        {
+          "place": "state-vienna-city",
+          "title": {
+            "ru": "В манеже",
+            "en": "In the riding school"
+          },
+          "text": {
+            "ru": "Как голосование о крестьянской зависимости связывает венских депутатов с будущей реформой в России? Сравните способы принятия решения.",
+            "en": "How does a vote on peasant subjection connect the Viennese deputies to a later reform in Russia? Compare how the decisions were made."
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-vien48",
+            "state-src-serf"
+          ],
+          "links": [
+            "state-reichstag-vienna",
+            "state-emancipation"
+          ],
+          "date": {
+            "year": 1848
+          },
+          "type": "study"
+        },
+        {
+          "place": "state-kremsier-city",
+          "title": {
+            "ru": "Парламент переезжает",
+            "en": "An assembly relocates"
+          },
+          "text": {
+            "ru": "Выпишите последовательность издания конституции и роспуска парламента. Кто определил окончательный текст?",
+            "en": "Put the imposition of the constitution and dissolution of the assembly in order. Who determined the final text?"
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-vien48",
+            "state-src-vienend"
+          ],
+          "links": [
+            "state-kremsier"
+          ],
+          "date": {
+            "year": 1849
+          },
+          "type": "study"
+        },
+        {
+          "place": "state-paulsplatz",
+          "title": {
+            "ru": "Предел полномочий",
+            "en": "The limits of authority"
+          },
+          "text": {
+            "ru": "Перечитайте § 137. Как отказ прусского короля от короны повлиял на возможность осуществить франкфуртский проект?",
+            "en": "Reread section 137. What did the Prussian king’s refusal of the crown mean for the prospects of the Frankfurt project?"
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-constitution",
+            "state-src-frank",
+            "state-src-germanvote"
+          ],
+          "links": [
+            "state-frankfurt",
+            "state-frank-text"
+          ],
+          "date": {
+            "year": 1849
+          },
+          "type": "study"
+        }
+      ],
+      "sources": [
+        "state-src-garnier",
+        "state-src-fr",
+        "state-src-wien-art",
+        "state-src-geo-frankfurt",
+        "state-src-frank",
+        "state-src-vien48",
+        "state-src-serf",
+        "state-src-vienend",
+        "state-src-constitution",
+        "state-src-germanvote"
+      ],
+      "links": [
+        "state-paris",
+        "state-february",
+        "state-medal-fr",
+        "state-lamartine",
+        "state-vienna-city",
+        "state-vienna-rising",
+        "state-fischhof-pencil",
+        "state-paulsplatz",
+        "state-assembly",
+        "state-reichstag-vienna",
+        "state-emancipation",
+        "state-kremsier-city",
+        "state-kremsier",
+        "state-frankfurt",
+        "state-frank-text"
+      ],
+      "routeType": "virtual-comparison",
+      "basis": "reconstruction"
+    },
+    {
+      "id": "state-witnesses",
+      "title": {
+        "ru": "Севастополь глазами врача, писателя и художника",
+        "en": "Sevastopol through a doctor, writer and artist"
+      },
+      "text": {
+        "ru": "Три свидетельства и одно дипломатическое решение. На виртуальной карте разделите место наблюдения, место службы и место хранения листа. Точки внутри города даны с разной точностью.",
+        "en": "Three witnesses and a diplomatic decision. Distinguish a viewpoint, a place of service and a repository on the virtual map. The city markers have different levels of precision."
+      },
+      "grade": "U",
+      "mode": "journey",
+      "steps": [
+        {
+          "place": "state-sevastopol-bay",
+          "title": {
+            "ru": "Город в осаде",
+            "en": "The city under siege"
+          },
+          "text": {
+            "ru": "Определите, с какого административного решения начинается отсчёт обороны. Сверьте обе даты.",
+            "en": "Identify the administrative decision used to date the siege. Check both calendar forms."
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-sev"
+          ],
+          "links": [
+            "state-sevastopol"
+          ],
+          "date": {
+            "year": 1854
+          },
+          "type": "study"
+        },
+        {
+          "place": "science-naval-assembly",
+          "title": {
+            "ru": "Пирогов",
+            "en": "Pirogov"
+          },
+          "text": {
+            "ru": "С какого момента Пирогов мог видеть город сам? Найдите его прибытие на временной шкале.",
+            "en": "When could Pirogov first have seen the city during this siege? Place his arrival on the timeline."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-pirog"
+          ],
+          "links": [
+            "science-pirogov",
+            "science-crimea-care"
+          ],
+          "date": {
+            "year": 1854
+          },
+          "type": "study"
+        },
+        {
+          "place": "letters-sevastopol",
+          "title": {
+            "ru": "Толстой",
+            "en": "Tolstoy"
+          },
+          "text": {
+            "ru": "Найдите район службы Толстого. Какие утверждения о нём подтверждает биография, а какие принадлежат рассказчику?",
+            "en": "Locate the area where Tolstoy served. Which statements about him come from biography and which belong to a narrator?"
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-sev",
+            "letters-src-crimea"
+          ],
+          "links": [
+            "letters-tolstoy",
+            "letters-sketches"
+          ],
+          "type": "study"
+        },
+        {
+          "place": "inst-loc",
+          "title": {
+            "ru": "Симпсон и издатели",
+            "en": "Simpson and the publishers"
+          },
+          "text": {
+            "ru": "Найдите ключ на краю литографии и дату публикации. Метка указывает современное собрание. Издание вышло в Лондоне.",
+            "en": "Find the key at the edge of the lithograph and its publication date. The pin locates the current collection. The print was published in London."
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-simpson"
+          ],
+          "links": [
+            "state-simpson"
+          ],
+          "date": {
+            "year": 1855
+          },
+          "type": "study"
+        },
+        {
+          "place": "state-paris",
+          "title": {
+            "ru": "Карта после войны",
+            "en": "The postwar map"
+          },
+          "text": {
+            "ru": "Проведите мысленную линию от Севастополя к Карсу. Что предусматривал договор для каждого города?",
+            "en": "Draw an imaginary line from Sevastopol to Kars. What did the treaty stipulate for each city?"
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-crimea"
+          ],
+          "links": [
+            "state-peace",
+            "state-crimea"
+          ],
+          "date": {
+            "year": 1856
+          },
+          "type": "study"
+        }
+      ],
+      "sources": [
+        "state-src-sev",
+        "science-src-pirog",
+        "letters-src-sev",
+        "letters-src-crimea",
+        "state-src-simpson",
+        "state-src-crimea"
+      ],
+      "links": [
+        "state-sevastopol-bay",
+        "state-sevastopol",
+        "science-naval-assembly",
+        "science-pirogov",
+        "science-crimea-care",
+        "letters-sevastopol",
+        "letters-tolstoy",
+        "letters-sketches",
+        "inst-loc",
+        "state-simpson",
+        "state-paris",
+        "state-peace",
+        "state-crimea"
+      ],
+      "routeType": "virtual-comparison",
+      "basis": "reconstruction"
+    },
+    {
+      "id": "state-capitals",
+      "title": {
+        "ru": "Королевство, империя и столица",
+        "en": "A kingdom, an empire and a capital"
+      },
+      "text": {
+        "ru": "Виртуальный маршрут по двум процессам объединения. Подготовьте музейную подпись, в которой 1871 год означает разные события для Италии и Германии.",
+        "en": "A virtual comparison of two processes of unification. Write a museum caption explaining what 1871 means in Italy and Germany."
+      },
+      "grade": "U",
+      "mode": "journey",
+      "steps": [
+        {
+          "place": "state-turin",
+          "title": {
+            "ru": "Смена титула",
+            "en": "A change of title"
+          },
+          "text": {
+            "ru": "Найдите на одной странице два разных титула Виктора Эммануила II. Сколько статей потребовалось для перемены?",
+            "en": "Find two titles for Victor Emmanuel II on one page. How many articles did the change require?"
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-ita",
+            "state-src-italian"
+          ],
+          "links": [
+            "state-italy",
+            "state-king-act"
+          ],
+          "date": {
+            "year": 1861
+          },
+          "type": "study"
+        },
+        {
+          "place": "state-florence",
+          "title": {
+            "ru": "Промежуточная столица",
+            "en": "The capital in between"
+          },
+          "text": {
+            "ru": "В каком здании заседали депутаты до переезда в Рим? Восстановите пропущенное звено между Турином и Римом.",
+            "en": "Where did the deputies meet before moving to Rome? Restore the missing link between Turin and Rome."
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-italian"
+          ],
+          "links": [
+            "state-florence",
+            "state-italy"
+          ],
+          "date": {
+            "year": 1865
+          },
+          "type": "study"
+        },
+        {
+          "place": "state-rome-city",
+          "title": {
+            "ru": "Результат плебисцита",
+            "en": "A vote"
+          },
+          "text": {
+            "ru": "Что решил октябрьский плебисцит? Какой вопрос оставался на следующий год?",
+            "en": "What did the October plebiscite decide? Which question remained for the next year?"
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-rome"
+          ],
+          "links": [
+            "state-annexation"
+          ],
+          "date": {
+            "year": 1870
+          },
+          "type": "study"
+        },
+        {
+          "place": "state-versailles",
+          "title": {
+            "ru": "Сутки между листом и обрядом",
+            "en": "One day between paper and ceremony"
+          },
+          "text": {
+            "ru": "Сопоставьте дату на воззвании с днём церемонии. Почему на обоих документах можно встретить слово «Версаль»?",
+            "en": "Compare the date of the printed proclamation with the day of the ceremony. Why does Versailles belong in both records?"
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-proclaim",
+            "state-src-ger"
+          ],
+          "links": [
+            "state-poster",
+            "state-germany"
+          ],
+          "date": {
+            "year": 1871
+          },
+          "type": "study"
+        },
+        {
+          "place": "state-rome-city",
+          "title": {
+            "ru": "Что изменил закон № 33",
+            "en": "What Law no. 33 changed"
+          },
+          "text": {
+            "ru": "Перечитайте две первые статьи. Какая из них отвечает за место правительства?",
+            "en": "Reread the first two articles. Which one concerns the seat of government?"
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-gazette"
+          ],
+          "links": [
+            "state-rome",
+            "state-capital-act"
+          ],
+          "date": {
+            "year": 1871
+          },
+          "type": "study"
+        },
+        {
+          "place": "state-berlin",
+          "title": {
+            "ru": "Рейхстаг",
+            "en": "The Reichstag"
+          },
+          "text": {
+            "ru": "Сравните место церемонии провозглашения с местом открытия парламента. Почему одной столицы на карте недостаточно?",
+            "en": "Compare the site of the proclamation with the opening of parliament. Why would a single capital pin be inadequate?"
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-germ"
+          ],
+          "links": [
+            "state-reichstag",
+            "state-germany"
+          ],
+          "date": {
+            "year": 1871
+          },
+          "type": "study"
+        },
+        {
+          "place": "inst-dhm",
+          "title": {
+            "ru": "Память очевидца",
+            "en": "An eyewitness remembers"
+          },
+          "text": {
+            "ru": "Посмотрите на Вильгельма и Бисмарка на листе 1988/532. Объясните, почему 1871 и 1878 нужны на одной этикетке.",
+            "en": "Locate Wilhelm and Bismarck on sheet 1988/532. Explain why its label needs both 1871 and 1878."
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-werner"
+          ],
+          "links": [
+            "state-drawing",
+            "state-werner"
+          ],
+          "date": {
+            "year": 1878
+          },
+          "type": "study"
+        }
+      ],
+      "sources": [
+        "state-src-ita",
+        "state-src-italian",
+        "state-src-rome",
+        "state-src-proclaim",
+        "state-src-ger",
+        "state-src-gazette",
+        "state-src-germ",
+        "state-src-werner"
+      ],
+      "links": [
+        "state-turin",
+        "state-italy",
+        "state-king-act",
+        "state-florence",
+        "state-rome-city",
+        "state-annexation",
+        "state-versailles",
+        "state-poster",
+        "state-germany",
+        "state-rome",
+        "state-capital-act",
+        "state-berlin",
+        "state-reichstag",
+        "inst-dhm",
+        "state-drawing",
+        "state-werner"
+      ],
+      "routeType": "virtual-comparison",
+      "basis": "reconstruction"
+    },
+    {
+      "id": "state-rail",
+      "title": {
+        "ru": "Кто строил Транссиб?",
+        "en": "Who built the Trans-Siberian Railway?"
+      },
+      "text": {
+        "ru": "Маршрут проходит по цифровым собраниям. Установите, что позволяют узнать об одной стройке две фотографии и два каталожных описания карты.",
+        "en": "A virtual collection itinerary. Compare two photographs and two catalogue descriptions of a map to investigate one railway project."
+      },
+      "grade": "U",
+      "mode": "journey",
+      "steps": [
+        {
+          "place": "state-vladivostok",
+          "title": {
+            "ru": "Символическое начало",
+            "en": "The ceremonial start"
+          },
+          "text": {
+            "ru": "Найдите обе календарные даты. Почему наследник мог вернуться после церемонии по уже уложенным рельсам?",
+            "en": "Find both calendar dates. Why could the heir return after the ceremony along rails that were already in place?"
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-trans",
+            "state-src-ussuri"
+          ],
+          "links": [
+            "state-transsib",
+            "state-heir"
+          ],
+          "date": {
+            "year": 1891
+          },
+          "type": "study"
+        },
+        {
+          "place": "inst-nlr",
+          "title": {
+            "ru": "Порядок листов",
+            "en": "Order of the album"
+          },
+          "text": {
+            "ru": "На листе [8] цесаревич уже работает. На [9] строители ещё ждут. Предложите собственный порядок показа и объясните, с чьей позиции начинается рассказ.",
+            "en": "Leaf [8] shows the heir at work. On [9] the workers are still waiting. Choose your own display order and explain whose perspective opens the story."
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-album"
+          ],
+          "links": [
+            "state-workers",
+            "state-wheelbarrow"
+          ],
+          "type": "study"
+        },
+        {
+          "place": "inst-tomsk",
+          "title": {
+            "ru": "Улики на бумаге",
+            "en": "Clues on paper"
+          },
+          "text": {
+            "ru": "Найдите в каталоге позицию 50. Выпишите размер, способ печати и диапазон номеров экземпляров.",
+            "en": "Locate entry 50. Record the size, printing method and range of copy numbers."
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-tomsk"
+          ],
+          "links": [
+            "state-railway-map"
+          ],
+          "type": "study"
+        },
+        {
+          "place": "inst-loc",
+          "title": {
+            "ru": "Проверка цифровой копии",
+            "en": "Checking a digital surrogate"
+          },
+          "text": {
+            "ru": "Какие поля совпадают с томской записью? Почему номер цифровой записи нельзя выдать за индивидуальный инвентарный номер одного листа?",
+            "en": "Which fields agree with the Tomsk record? Why can the digital record identifier not stand in for an individual sheet’s inventory number?"
+          },
+          "grade": "S",
+          "sources": [
+            "state-src-transmap",
+            "state-src-tomsk"
+          ],
+          "links": [
+            "state-railway-map"
+          ],
+          "type": "study"
+        }
+      ],
+      "sources": [
+        "state-src-trans",
+        "state-src-ussuri",
+        "state-src-album",
+        "state-src-tomsk",
+        "state-src-transmap"
+      ],
+      "links": [
+        "state-vladivostok",
+        "state-transsib",
+        "state-heir",
+        "inst-nlr",
+        "state-workers",
+        "state-wheelbarrow",
+        "inst-tomsk",
+        "state-railway-map",
+        "inst-loc"
+      ],
+      "routeType": "virtual-comparison",
+      "basis": "reconstruction"
+    }
+  ]
+}

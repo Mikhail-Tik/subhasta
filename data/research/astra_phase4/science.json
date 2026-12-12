@@ -1,0 +1,4225 @@
+{
+  "version": "1.0",
+  "module": "science",
+  "sources": [
+    {
+      "id": "science-src-mend",
+      "title": "Президентская библиотека. Д. И. Менделеевым сдана в набор рукопись «Опыт системы элементов…»",
+      "url": "https://www.prlib.ru/node/619066",
+      "locator": "Календарь, 1 марта 1869. Первый вариант и окончательная формулировка закона",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-mflat",
+      "title": "Санкт-Петербургский университет. Музей-архив Д. И. Менделеева",
+      "url": "https://ex.spbu.ru/ekskursii/tpost/rmiz98cld1-obzornaya-ekskursiya-po-muzeyu-arhivu-d",
+      "locator": "Казённая квартира, восстановление кабинета по фотографиям, адрес сбора",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-draft",
+      "title": "Центральная научная библиотека УрО РАН. Менделееву не снилось",
+      "url": "https://cnb.uran.ru/dir_images/userfiles/files/%D0%9C%D0%B5%D0%BD%D0%B4%D0%B5%D0%BB%D0%B5%D0%B5%D0%B2%D1%83%20%D0%BD%D0%B5%20%D1%81%D0%BD%D0%B8%D0%BB%D0%BE%D1%81%D1%8C.pdf#page=18",
+      "locator": "PDF, лист 18. «Периодическая таблица», три рукописных варианта",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-lob",
+      "title": "Казанский федеральный университет. К 200-летию неевклидовой геометрии",
+      "url": "https://kpfu.ru/math/k-200-letiju-neevklidovoj-geometrii-v-kazanskom.html",
+      "locator": "Рассказ заведующего музеем о копии письма и дате заседания",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-lobold",
+      "title": "Казанский университет. Выдающиеся учёные Казанского университета. Н. И. Лобачевский",
+      "url": "https://libweb.kpfu.ru/z3950/ubiz/lobachev.pdf#page=2",
+      "locator": "PDF, лист 2. Представление рукописи, назначение рецензентов, чтение",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-pirog",
+      "title": "Музей обороны Севастополя. А. Ю. Горбачева. 24 ноября 1854 г. в осажденный Севастополь приехал хирург Н. И. Пирогов",
+      "url": "https://www.sevmuseum.ru/scientific-activity/article/den-v-istorii/24-noyabrya-1854-g-v-osazhdennyy-sevastopol-priekhal-khirurg-n-i-pirogov/",
+      "locator": "Первый абзац о двух приездах и Морском собрании, раздел о сёстрах милосердия",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-surgery",
+      "title": "Реестр книжных памятников. Н. И. Пирогов. Начала общей военнополевой хирургии. Дрезден, 1865",
+      "url": "https://old.knpam.rusneb.ru/item32264.htm",
+      "locator": "Рег. № 32255, ч. 1. Сведения об экземпляре, шифр 617/П 33, инв. 6861",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-sech",
+      "title": "Сеченовский вестник. 2013, № 4 (14). К 150-летию «Рефлексов головного мозга»",
+      "url": "https://www.sechenov.ru/upload/iblock/bc0/kz9epoylx2690dql0i1va553t8gbaa4p/Sechenovskij_vestnik_4_14_2013pdf.pdf#page=5",
+      "locator": "PDF, лист 5. «Медицинский вестник» и первоначальное заглавие",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-reflexes",
+      "title": "НЭБ, Российская государственная библиотека. И. М. Сеченов. Рефлексы головного мозга. Санкт-Петербург, 1866",
+      "url": "https://rusneb.ru/catalog/000199_000009_010457654/",
+      "locator": "Код документа 000199_000009_010457654. Объём, типография и библиотека",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-mech",
+      "title": "Institut Pasteur. La lettre de l’Institut Pasteur, n° 69. Élie Metchnikoff, la flamme scientifique",
+      "url": "https://www.pasteur.fr/sites/default/files/imported/2017-02/lip69_cancers-institut-pasteur.pdf#page=8",
+      "locator": "PDF, p. 8, Biographie. Messine 1882, publications 1884, laboratoire 1888",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-mech-paris",
+      "title": "Institut Pasteur. Ilya Mechnikov, Elie Metchnikoff in French",
+      "url": "https://www.pasteur.fr/en/about-us/ilya-mechnikov-elie-metchnikoff-french-1845-1916",
+      "locator": "Discovery in 1883, reception at the Berlin Congress in 1890",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-pop",
+      "title": "Центральный музей связи имени А. С. Попова. Первый приемник А. С. Попова. Артефакт",
+      "url": "https://ar.culture.ru/ru/subject/pervyy-priemnik-as-popova",
+      "locator": "Паспорт, историческая справка, мастерская и заседание РФХО. Подпись фотографии РС-1 ГКП-4891",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-pop-history",
+      "title": "Т. С. Васильева. История музейного экспоната «Первый приемник А. С. Попова». ЛЭТИ, 2021",
+      "url": "https://conf-ntores.etu.ru/assets/files/2021/cp/papers/356-359.pdf#page=1",
+      "locator": "С. 356–359. ГКП-4891, РС-1, поступление 1927 года (ЦМС ДФ. Ф. 10. Оп. 1. Ед. хр. 872), раздел III",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-kaluga",
+      "title": "Калуга. Дом, в котором жил и работал К. Э. Циолковский в 1893–1902 гг.",
+      "url": "https://media.kalugahouse.ru/nasledie/dom_v_kotorom_zhil_i_rabotal_ke_ciolkovskij_v_1893_1902_gg/",
+      "locator": "Улица Георгиевская, дом 16. Историческое описание, надпись на памятной доске 1963 года",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-kaluga-map",
+      "title": "Бегущий Город. Калуга 2022. Георгиевская улица",
+      "url": "https://www.runcity.org/ru/events/kaluga2022/routes/history/",
+      "locator": "Контрольный пункт 124, ориентир фасада. Только картографическая привязка",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-ant",
+      "title": "Президентская библиотека. Русской экспедицией открыта Антарктида",
+      "url": "https://www.prlib.ru/history/618985",
+      "locator": "Календарь, 28 января 1820. Двойная дата",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-ant-dep",
+      "title": "Президентская библиотека. О том, как русские моряки открыли Антарктиду",
+      "url": "https://www.prlib.ru/news/2020546",
+      "locator": "Выход из Кронштадта, командиры, запись о льдах и полуденные координаты",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-ant-nav",
+      "title": "Русское географическое общество. Сколько раз открывали Антарктиду",
+      "url": "https://rgo.ru/activity/redaction/articles/skolko-raz-otkryvali-antarktidu/",
+      "locator": "Абзацы о координатах 28 января, разных отчётах и заходе в Порт-Джексон",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-ant-book",
+      "title": "Президентская библиотека. Ф. Ф. Беллинсгаузен. Двукратные изыскания в Южном Ледовитом океане",
+      "url": "https://www.prlib.ru/item/407323",
+      "locator": "Санкт-Петербург, 1831. Заглавие издания, командиры шлюпов",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-ant-atlas",
+      "title": "Президентская библиотека. Атлас к путешествию капитана Беллинсгаузена",
+      "url": "https://www.prlib.ru/item/317118",
+      "locator": "Запись 317118, Санкт-Петербург, 1831. Рисунки П. Михайлова, 64 листа. В заголовке каталога опечатка 1829, в описании издания указан 1820",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-kru",
+      "title": "Президентская библиотека. Началось первое русское кругосветное плавание под руководством И. Ф. Крузенштерна",
+      "url": "https://www.prlib.ru/history/619441",
+      "locator": "Календарь, 7 августа 1803. Экипажи, хронометры, остановки, расхождение у Гавайев и прибытие в Нагасаки",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-kruvol",
+      "title": "Президентская библиотека. Кругосветная экспедиция на кораблях «Надежда» и «Нева», 1803–1806 гг.",
+      "url": "https://www.prlib.ru/section/683521",
+      "locator": "Печатные отчёты участников, в том числе путешествие Ю. Ф. Лисянского",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-kru-rgo",
+      "title": "РГО. 215-летие со дня старта первого русского кругосветного плавания",
+      "url": "https://rgo.ru/activity/redaction/news/215-letie-so-dnya-starta-pervogo-russkogo-krugosvetnogo-plavaniya/",
+      "locator": "Перечень портов и возвращение в Кронштадт. Общий перечень относится к двум судам",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-kru-split",
+      "title": "РГО. В тени Крузенштерна. Почему Юрий Лисянский остался известным, не став знаменитым",
+      "url": "https://rgo.ru/activity/redaction/articles/v-teni-kruzenshterna-pochemu-yuriy-lisyanskiy-ostalsya-izvestnym-ne-stav-znamenitym/",
+      "locator": "Текст о наблюдениях, расхождении судов после Гавайев, Кадьяке и Кантоне",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-kru-macao",
+      "title": "Президентская библиотека. Материалы о первом русском кругосветном путешествии",
+      "url": "https://www.prlib.ru/node/659485",
+      "locator": "Абзац о встрече в Макао в конце 1805 года",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-lis-print",
+      "title": "НЭБ, Книжные памятники. А. Ухтомский. Юрий Лисянский. Эстамп",
+      "url": "https://kp.rusneb.ru/item/material/633d4070a2312073248256da",
+      "locator": "Карточка листа, второе состояние. РГБ, шифр ГII20Л, примечания об обороте",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-lis-book",
+      "title": "НЭБ, Книжные памятники. Urey Lisiansky. A Voyage round the World. London, 1814",
+      "url": "https://kp.rusneb.ru/item/material/652fb5df1b38a6003de862dd",
+      "locator": "Экземпляр РНБ 13.8.3.19. Переплёт, экслибрис, версия о поднесении, отличия от издания 1812 г.",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-darwin-home",
+      "title": "English Heritage. Curators’ Collections, Home of Charles Darwin, Down House",
+      "url": "https://www.english-heritage.org.uk/learn/teaching-resources/curators-collections/---home-of-charles-darwin---down-house/",
+      "locator": "Charles Darwin’s Writing Chair and Charles Darwin’s Pocket Microscope",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-darwin-log",
+      "title": "University of Cambridge. Darwin Correspondence Project. The Voyage of the Beagle",
+      "url": "https://www.darwinproject.ac.uk/voyage-beagle",
+      "locator": "Introduction, letters to J. S. Henslow of 18 April 1835 and Caroline Darwin of 27 December 1835",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-darwin-land",
+      "title": "Darwin Correspondence Project. Charles Darwin to Josiah Wedgwood II, [5 October 1836]",
+      "url": "https://www.darwinproject.ac.uk/letter?docId=letters%2FDCP-LETT-307.xml",
+      "locator": "DCP-LETT-307, opening lines on arrival in Falmouth",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-origin",
+      "title": "Darwin Online. Freeman Bibliographical Database, F373",
+      "url": "https://darwin-online.org.uk/content/record?itemID=F373",
+      "locator": "London, John Murray, 1859, 1st ed., 1st issue. Description of the folded plate",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-origin-text",
+      "title": "C. Darwin. On the Origin of Species. London, John Murray, 1859. Darwin Online",
+      "url": "https://darwin-online.org.uk/converted/published/1859_Origin_F373/1859_Origin_F373.html",
+      "locator": "F373, chapter IV, pp. 116–117, folded diagram facing 117",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-ring",
+      "title": "Royal Institution. Michael Faraday’s ring-coil apparatus",
+      "url": "https://www.rigb.org/explore-science/explore/collection/michael-faradays-ring-coil-apparatus",
+      "locator": "Place made, materials, measurements and description of the observations on 29 August 1831",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-lab",
+      "title": "Royal Institution. Michael Faraday’s Magnetic Laboratory",
+      "url": "https://www.rigb.org/explore-science/explore/collection/michael-faradays-magnetic-laboratory",
+      "locator": "Basement, present arrangement after Harriet Moore’s painting",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-pasteur",
+      "title": "Institut Pasteur. Le Musée Pasteur, toute une histoire",
+      "url": "https://www.pasteur.fr/fr/nos-recherches/transmettre-les-connaissances/le-musee-pasteur/le-musee-pasteur-toute-une-histoire",
+      "locator": "Installation dans l’appartement en 1888, histoire des collections",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-patent",
+      "title": "Institut Pasteur. Louis Pasteur et la conservation des vins",
+      "url": "https://www.pasteur.fr/fr/file/42145/download#page=3",
+      "locator": "PDF, p. 3. Dépôt du brevet du 11 avril 1865",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-espci",
+      "title": "ESPCI. Exposition Pierre et Marie Curie",
+      "url": "https://radium.net.espci.fr/esp/MUSE/M_Expo_Curie.htm",
+      "locator": "Attribution du hangar en 1897. La date de décembre diffère du registre de séance de l’Académie",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-academy",
+      "title": "H. Becquerel. Recherches sur une propriété nouvelle de la matière. Mémoires de l’Académie des sciences, t. 46, 1903",
+      "url": "https://www.academie-sciences.fr/pdf/dossiers/Becquerel/Becquerel_pdf/Becquerel_T46ch41.pdf#page=6",
+      "locator": "P. 106, notes 1 et 2. Communications des 18 juillet et 26 décembre 1898",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-radium",
+      "title": "Académie des sciences. Sur une nouvelle substance fortement radio-active contenue dans la pechblende",
+      "url": "https://www.academie-sciences.fr/pdf/dossiers/Curie/Curie_pubbas1.htm",
+      "locator": "Note manuscrite de P. Curie. Séance du 26 décembre 1898",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-curie-archive",
+      "title": "BnF. Les cahiers de Marie Curie conservés à la BnF sont-ils radioactifs ?",
+      "url": "https://www.bnf.fr/fr/les-cahiers-de-marie-curie-conserves-la-bnf-sont-ils-radioactifs",
+      "locator": "Département des Manuscrits, légendes des carnets 1 et 3. Dons des héritiers et dons ultérieurs",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-curie-image",
+      "title": "Musée Curie. Notes dans l’un des carnets de travail de Marie et Pierre Curie, 18 février 1898",
+      "url": "https://curiotheque.musee.curie.fr/s/fr/item/33085",
+      "locator": "Cote MCP75_03, fonds Collection ACJC. La cote identifie la notice iconographique",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-curie-shed",
+      "title": "Musée Curie. Extérieur du hangar de la découverte de l’École de physique et de chimie industrielles, vers 1903",
+      "url": "https://curiotheque.musee.curie.fr/s/fr/item/15221",
+      "locator": "Cote MCP81, fonds Collection ACJC, lieu Paris. Photographie postérieure à 1898",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-cinema",
+      "title": "Musée des Arts et Métiers, Cnam. Prototype du Cinématographe de Louis et Auguste Lumière",
+      "url": "https://www.arts-et-metiers.net/musee/prototype-de-lappareil-cinematographique-de-prises-de-vues-et-de-projection-dit",
+      "locator": "N° inventaire 16966-0000-, date de fabrication, date d’entrée, auteurs intellectuels",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-lyon",
+      "title": "Ville de Lyon. Nouvelles sorties d’usine à l’Institut Lumière",
+      "url": "https://www.lyon.fr/actualite/culture/nouvelles-sorties-dusine-linstitut-lumiere",
+      "locator": "Évocation du tournage du 19 mars 1895 sur les lieux de l’usine",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-paris",
+      "title": "Institut Lumière. Dossier pédagogique Lumière",
+      "url": "https://www.institut-lumiere.org/media/dossier-pedagogique-lumiere.pdf#page=4",
+      "locator": "PDF, p. 4. Rôles de Clément Maurice et Charles Moisson, 33 entrées payantes à un franc le 28 décembre 1895",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-grand-cafe",
+      "title": "Le Monde. Séance du Salon indien, document hébergé par l’Institut Lumière",
+      "url": "https://www.institut-lumiere.org/newsletter/332/article_lemonde.pdf#page=1",
+      "locator": "PDF, p. 1. Grand Café, 14 boulevard des Capucines, dix films",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-lobref",
+      "title": "Президентская библиотека. Н. И. Лобачевский",
+      "url": "https://www.prlib.ru/history/619771",
+      "locator": "Заседание в феврале 1826 и перечень работ, в том числе «О началах геометрии»",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-lobdoc",
+      "title": "Казанский федеральный университет. Е. Н. Сосов о геометрии Лобачевского",
+      "url": "https://kpfu.ru/portal/docs/F_740424629/E.N..Sosov.pdf#page=3",
+      "locator": "PDF, лист 3, рукопись на французском языке и передача на отзыв",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-curie-exhibition",
+      "title": "Musée Curie. Exposition à la Bibliothèque nationale de France, novembre 1967",
+      "url": "https://curiotheque.musee.curie.fr/s/fr/item/20078",
+      "locator": "Notice 20078. Les trois carnets exposés au centenaire de la naissance de Marie Curie",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-espci-address",
+      "title": "ESPCI Paris. LPEM. Visit us!",
+      "url": "https://em.lpem.espci.fr/home/visit-us/",
+      "locator": "Our address. 10 rue Vauquelin, campus actuel",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-krubook",
+      "title": "НЭБ. И. Ф. Крузенштерн. Путешествие вокруг света. Ч. 1. Санкт-Петербург, Морская типография, 1809",
+      "url": "https://kp.rusneb.ru/item/material/puteshestvie-vokrug-sveta-v-1803-4-5-i-1806-godah-ch1",
+      "locator": "РНБ, 103/103 (ч.1). Штемпели на с. 33 и 388, экслибрис на форзаце",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-ant-leaf",
+      "title": "Геопортал Русского географического общества. Атлас к путешествию капитана Беллинсгаузена, 1831",
+      "url": "https://geoportal.rgo.ru/catalog/morskie-atlasy-locii-i-karty/morskie-atlasy/atlas-k-puteshestviyu-kapitana-bellinsgauzena",
+      "locator": "№ 1. Карта Южного полушария. № 12. П. Михайлов, Вид ледяных островов",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-ant-home",
+      "title": "РГО. Открыватели Неведомой Южной земли",
+      "url": "https://md.rgo.ru/news/otkryvateli-nevedomoy-yuzhnoy-zemli",
+      "locator": "Возвращение в Кронштадт и признание",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-darwin-sea",
+      "title": "Darwin Correspondence Project. Charles Darwin to Caroline Darwin, Bay of Islands, New Zealand, 27 December 1835",
+      "url": "https://www.darwinproject.ac.uk/view/letters/DCP-LETT-289",
+      "locator": "DCP-LETT-289, opening paragraphs on the voyage since the Galápagos",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-surgery-review",
+      "title": "Смоленская областная библиотека им. А. Т. Твардовского. Экспертное заключение",
+      "url": "https://old.knpam.rusneb.ru/uploads/copies/32264/conclusion/%D0%AD%D0%97%20166.pdf#page=1",
+      "locator": "Л. 1, № п/п 1, инв. 6861. Пирогов, часть первая",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-surgery-address",
+      "title": "Смоленская областная универсальная научная библиотека имени А. Т. Твардовского",
+      "url": "https://www.smolensklib.ru/node?page=365&theme=accessible",
+      "locator": "Наши координаты, ул. Б. Советская, д. 25/19",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-lyon-site",
+      "title": "Ville de Lyon. Jardin de l’Institut Lumière",
+      "url": "https://www.fetedeslumieres.lyon.fr/fr/lieu/jardin-de-linstitut-lumiere",
+      "locator": "Quartier de Monplaisir, conception du Cinématographe",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-academy-place",
+      "title": "Académie des sciences. Plaquette de présentation de l’Académie des sciences",
+      "url": "https://www.academie-sciences.fr/pdf/documentation/plaquette.pdf#page=4",
+      "locator": "PDF, p. 4. Histoire de l’institution, installation sur le quai de Conti",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-journal-city",
+      "title": "Воронежский государственный университет. А. И. Акопов. История отраслевых журналов",
+      "url": "https://jour.vsu.ru/izdaniya-uchebno-metodicheskie-posobiya/edition/methods/akopov_magazines.pdf#page=38",
+      "locator": "PDF, лист 38. Петербург, годы издания «Медицинского вестника»",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-geo-kronstadt",
+      "title": "GeoNames. Kronshtadt, RU, port",
+      "url": "https://www.geonames.org/11361337/kronshtadt.html",
+      "locator": "WGS 84. Kronshtadt, RU, port. Современный порт, исторический рейд показан условно",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-geo-smolensk-library",
+      "title": "GeoNames. Smolensk, RU, city",
+      "url": "https://www.geonames.org/491687",
+      "locator": "WGS 84. Smolensk, RU, city. Город, без привязки к читальному залу",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-geo-dresden",
+      "title": "GeoNames. Dresden, DE, ADM4",
+      "url": "https://www.geonames.org/6551127/dresden.html",
+      "locator": "WGS 84. Dresden, DE, ADM4. Современный город",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-geo-messina",
+      "title": "GeoNames. Messina, IT, PPLA2",
+      "url": "https://www.geonames.org/2524170",
+      "locator": "WGS 84. Messina, IT, PPLA2. Город",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-geo-copenhagen",
+      "title": "GeoNames. Copenhagen, DK, capital",
+      "url": "https://www.geonames.org/advanced-search.html?country=DK&q=Capital",
+      "locator": "WGS 84. Copenhagen, DK, capital. Город",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-geo-falmouth",
+      "title": "GeoNames. Falmouth, Cornwall, GB",
+      "url": "https://www.geonames.org/7291120/falmouth.html",
+      "locator": "WGS 84. Falmouth, Cornwall, GB. Город",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-geo-tenerife",
+      "title": "GeoNames. Santa Cruz de Tenerife, ES",
+      "url": "https://www.geonames.org/search.html?country=ES&q=San+Crist%C3%B3bal&startRow=0",
+      "locator": "WGS 84. Santa Cruz de Tenerife, ES. Город",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-geo-kodiak",
+      "title": "GeoNames. Kodiak Island Borough, Alaska, US",
+      "url": "https://www.geonames.org/5866574/kodiak-island.html",
+      "locator": "WGS 84. Kodiak Island Borough, Alaska, US. Район острова, без реконструкции якорной стоянки",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-geo-petropavlovsk",
+      "title": "GeoNames. Petropavlovsk-Kamchatsky, RU, PPLA",
+      "url": "https://www.geonames.org/2122104/petropavlovsk-kamchatskiy.html",
+      "locator": "WGS 84. Petropavlovsk-Kamchatsky, RU, PPLA. Город",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-geo-nagasaki",
+      "title": "GeoNames. Nagasaki, JP",
+      "url": "https://www.geonames.org/advanced-search.html?q=Nagasaki%2C+Japan",
+      "locator": "WGS 84. Nagasaki, JP. Город",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-geo-rio",
+      "title": "GeoNames. Rio de Janeiro, BR",
+      "url": "https://www.geonames.org/3451190",
+      "locator": "WGS 84. Rio de Janeiro, BR. Город",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-geo-plymouth",
+      "title": "GeoNames. Plymouth, GB",
+      "url": "https://www.geonames.org/2640194",
+      "locator": "WGS 84. Plymouth, GB. Город",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-geo-galapagos",
+      "title": "GeoNames. Galápagos, EC",
+      "url": "https://www.geonames.org/advanced-search.html?country=EC&featureClass=A&q=&startRow=0",
+      "locator": "WGS 84. Galápagos, EC. Регион, без реконструкции места высадки",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-geo-tahiti",
+      "title": "GeoNames. Tahiti, PF, island",
+      "url": "https://www.geonames.org/search.html?country=PF&q=Tahiti",
+      "locator": "WGS 84. Tahiti, PF, island. Остров",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-geo-bay-of-islands",
+      "title": "GeoNames. Bay of Islands, NZ",
+      "url": "https://www.geonames.org/2193505/bay-of-islands.html",
+      "locator": "WGS 84. Bay of Islands, NZ. Залив, обобщённая позиция",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-curie-group",
+      "title": "Michèle Sacquin-Moulin. Le fonds Curie à la Bibliothèque nationale. La Gazette des archives, 145, 1989",
+      "url": "https://www.persee.fr/doc/gazar_0016-5522_1989_num_145_1_4137?pageId=T1_174",
+      "locator": "P. 174, fig. 5. Fonds Curie, les carnets de la découverte. Nouvelles acquisitions françaises 18379–18381. Référence du groupe.",
+      "access": "opened"
+    }
+  ],
+  "actors": [
+    {
+      "id": "science-mendeleev",
+      "title": {
+        "ru": "Дмитрий Иванович Менделеев",
+        "en": "Dmitri Mendeleev"
+      },
+      "text": {
+        "ru": "Как построить учебник, если сведения об элементах не укладываются в одну последовательность? В университетской квартире Менделеева этот вопрос обрёл форму таблицы. Её ранний вариант и окончательная формулировка закона разделены двумя годами.",
+        "en": "How do you arrange a textbook when the elements resist a single sequence? In Mendeleev’s university flat the question took the shape of a table. Two years separate the early table from the final formulation of the law."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-mend",
+        "science-src-mflat"
+      ],
+      "links": [
+        "inst-spbu",
+        "science-study",
+        "science-periodic-table",
+        "science-periodic-law"
+      ],
+      "role": "scientist"
+    },
+    {
+      "id": "science-lobachevsky",
+      "title": {
+        "ru": "Николай Иванович Лобачевский",
+        "en": "Nikolai Lobachevsky"
+      },
+      "text": {
+        "ru": "От письма Лобачевского до передачи рукописи рецензентам прошло четыре дня. Бумаги казанского факультета показывают, как начиналось обсуждение неевклидовой геометрии.",
+        "en": "Four days passed between a letter in Kazan and the faculty’s consideration of a manuscript. Its paper trail lets us follow non-Euclidean geometry into academic debate."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-lob",
+        "science-src-lobdoc",
+        "science-src-lobref"
+      ],
+      "links": [
+        "inst-kfu",
+        "science-parallels",
+        "science-kazan-report"
+      ],
+      "role": "scientist"
+    },
+    {
+      "id": "science-pirogov",
+      "title": {
+        "ru": "Николай Иванович Пирогов",
+        "en": "Nikolai Pirogov"
+      },
+      "text": {
+        "ru": "В Морском собрании Севастополя хирург столкнулся с потоком раненых. Работа сестёр, распределение обязанностей и перевозка людей вошли в историю военно-полевой хирургии наряду с работой врачей.",
+        "en": "At Sevastopol’s Naval Assembly the surgeon faced an influx of wounded people. Nursing, the division of labour and the transport of patients shaped the history of field surgery alongside the work of doctors."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-pirog"
+      ],
+      "links": [
+        "science-naval-assembly",
+        "science-crimea-care",
+        "science-surgery-book"
+      ],
+      "role": "scientist"
+    },
+    {
+      "id": "science-sechenov",
+      "title": {
+        "ru": "Иван Михайлович Сеченов",
+        "en": "Ivan Sechenov"
+      },
+      "text": {
+        "ru": "Набор статьи для «Современника» рассыпали. Работа о физиологических основаниях психических явлений всё же нашла читателей в «Медицинском вестнике», а затем вышла отдельной книгой.",
+        "en": "The type set for an article in Sovremennik was dismantled. Sechenov’s essay on the physiological basis of mental phenomena reached readers in a medical journal and then as a book."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-sech",
+        "science-src-reflexes"
+      ],
+      "links": [
+        "science-reflexes",
+        "science-journal",
+        "inst-rsl"
+      ],
+      "role": "scientist"
+    },
+    {
+      "id": "science-mechnikov",
+      "title": {
+        "ru": "Илья Ильич Мечников",
+        "en": "Ilya Mechnikov"
+      },
+      "text": {
+        "ru": "В Мессине Мечников обратил внимание на защитную роль клеток. Даже спустя годы в Берлине спорили, чему отдать первенство в объяснении иммунитета, клеткам или свойствам сыворотки.",
+        "en": "In Messina, Mechnikov explored how cells defend the body. Years later a Berlin audience still debated how much of immunity to attribute to cells and how much to properties of serum."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-mech",
+        "science-src-mech-paris"
+      ],
+      "links": [
+        "science-messina",
+        "inst-pasteur",
+        "science-phagocytes",
+        "science-pasteur"
+      ],
+      "role": "scientist"
+    },
+    {
+      "id": "science-popov",
+      "title": {
+        "ru": "Александр Степанович Попов",
+        "en": "Alexander Popov"
+      },
+      "text": {
+        "ru": "В университетской аудитории прибор ответил звонком. Спустя столетие историки сверяли фотографии и документы, чтобы понять, как именно выглядел приёмник на показе.",
+        "en": "A bell sounded in the university lecture room. More than a century later, historians compared photographs with records to establish how the receiver looked at the demonstration."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-pop",
+        "science-src-pop-history"
+      ],
+      "links": [
+        "science-receiver",
+        "science-receiver-demo",
+        "science-receiver-trail",
+        "inst-spbu",
+        "inst-telecom"
+      ],
+      "role": "scientist"
+    },
+    {
+      "id": "science-tsiolkovsky",
+      "title": {
+        "ru": "Константин Эдуардович Циолковский",
+        "en": "Konstantin Tsiolkovsky"
+      },
+      "text": {
+        "ru": "В Калуге к истории 1897 года ведёт Георгиевская улица. В доме № 16 жила семья Циолковского, когда учёный построил аэродинамическую трубу.",
+        "en": "In Kaluga the 1897 workshop story leads to Georgievskaya Street. This was the family’s home when Tsiolkovsky built a wind tunnel."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-kaluga"
+      ],
+      "links": [
+        "science-kaluga-house",
+        "science-wind-tunnel"
+      ],
+      "role": "scientist"
+    },
+    {
+      "id": "science-bellingshausen",
+      "title": {
+        "ru": "Фаддей Фаддеевич Беллинсгаузен",
+        "en": "Fabian Gottlieb von Bellingshausen"
+      },
+      "text": {
+        "ru": "Командир «Востока» вёл к югу два шлюпа. В его рассказе полуденная широта и долгота превращают наблюдение у кромки льда в точку, которую можно найти на карте.",
+        "en": "The captain of Vostok led two vessels south. In his account, the noon latitude and longitude turn a sighting near the ice edge into a position a reader can plot."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-ant-dep",
+        "science-src-ant-nav"
+      ],
+      "links": [
+        "science-vostok",
+        "science-lazarev",
+        "science-antarctica",
+        "science-antarctic-atlas",
+        "science-ice-sighting"
+      ],
+      "role": "explorer"
+    },
+    {
+      "id": "science-lazarev",
+      "title": {
+        "ru": "Михаил Петрович Лазарев",
+        "en": "Mikhail Lazarev"
+      },
+      "text": {
+        "ru": "С борта «Мирного» Лазарев тоже видел простиравшийся вдаль лёд. Сопоставьте сообщения командиров двух судов. Что моряки могли определить с палубы и о чём судили позднее по картам?",
+        "en": "From Mirny, Lazarev too saw ice stretching into the distance. Compare the two captains’ reports. What could they establish on deck, and what did later readers infer from maps?"
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-ant",
+        "science-src-ant-nav"
+      ],
+      "links": [
+        "science-mirny",
+        "science-bellingshausen",
+        "science-ice-sighting",
+        "science-antarctica"
+      ],
+      "role": "explorer"
+    },
+    {
+      "id": "science-kruzenshtern",
+      "title": {
+        "ru": "Иван Фёдорович Крузенштерн",
+        "en": "Adam Johann von Krusenstern"
+      },
+      "text": {
+        "ru": "На «Надежде» везли в Японию дипломатическую миссию. В плавании Крузенштерн проверял карты, а на стоянках обследовал берег. У одной экспедиции было несколько задач.",
+        "en": "Nadezhda carried a diplomatic mission to Japan. Krusenstern checked charts at sea and surveyed the coast at anchor. Several purposes shared a single voyage."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-kru"
+      ],
+      "links": [
+        "science-nadezhda",
+        "science-lisyansky",
+        "science-circumnavigation",
+        "science-nagasaki",
+        "science-kru-book"
+      ],
+      "role": "explorer"
+    },
+    {
+      "id": "science-lisyansky",
+      "title": {
+        "ru": "Юрий Фёдорович Лисянский",
+        "en": "Yuri Lisyansky"
+      },
+      "text": {
+        "ru": "Командир «Невы» уточнял очертания Кадьяка и глубины у берегов. Книгу о плавании он издал за собственный счёт. В английское издание вошли и таблицы наблюдений, отсутствовавшие в русском.",
+        "en": "The captain of Neva charted Kodiak’s coastline and recorded depths. He financed his own Russian account. The English edition added tables of observations absent from the Russian text."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-kru-split",
+        "science-src-lis-book"
+      ],
+      "links": [
+        "science-neva",
+        "science-kruzenshtern",
+        "science-neva-route",
+        "science-lisyansky-portrait",
+        "science-neva-book"
+      ],
+      "role": "explorer"
+    },
+    {
+      "id": "science-darwin",
+      "title": {
+        "ru": "Чарльз Дарвин",
+        "en": "Charles Darwin"
+      },
+      "text": {
+        "ru": "Карманный микроскоп путешествовал с Дарвином на «Бигле». В Даун-хаусе о другой стороне работы говорит кресло с заплатами. Годы письма оставили следы на подлокотниках.",
+        "en": "A pocket microscope went round the world with Darwin on Beagle. At Down House a patched chair tells another part of the story. Years of writing left their mark on the arms."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-darwin-home"
+      ],
+      "links": [
+        "science-beagle-route",
+        "science-microscope",
+        "inst-darwin",
+        "science-origin",
+        "science-chair"
+      ],
+      "role": "scientist"
+    },
+    {
+      "id": "science-faraday",
+      "title": {
+        "ru": "Майкл Фарадей",
+        "en": "Michael Faraday"
+      },
+      "text": {
+        "ru": "В подвале Королевского института Фарадей заметил, как ненадолго возникает ток во второй обмотке кольца. Чтобы понять наблюдение, важно различить сам сигнал и его длительность.",
+        "en": "In the basement of the Royal Institution, Faraday noticed a fleeting current in the ring’s second coil. The brevity of the signal was itself a clue."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-ring"
+      ],
+      "links": [
+        "inst-ri",
+        "science-ring",
+        "science-induction"
+      ],
+      "role": "scientist"
+    },
+    {
+      "id": "science-pasteur",
+      "title": {
+        "ru": "Луи Пастер",
+        "en": "Louis Pasteur"
+      },
+      "text": {
+        "ru": "Вопрос о том, как уберечь вино от порчи, привёл Пастера к патенту 1865 года. Позднее он получил квартиру в новом парижском институте, а Мечников — лабораторию.",
+        "en": "The problem of spoiled wine led Pasteur to an 1865 patent. Years later he moved into rooms in the new Paris institute, where Mechnikov was offered a laboratory."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-patent",
+        "science-src-pasteur",
+        "science-src-mech"
+      ],
+      "links": [
+        "science-wine-patent",
+        "inst-pasteur",
+        "science-mechnikov"
+      ],
+      "role": "scientist"
+    },
+    {
+      "id": "science-marie-curie",
+      "title": {
+        "ru": "Мария Склодовская-Кюри",
+        "en": "Marie Skłodowska Curie"
+      },
+      "text": {
+        "ru": "Первая тетрадь открывается заглавием «Étude Uranium I». Уже следующим летом в сообщении супругов Кюри появляется полоний, названный в честь родины Марии.",
+        "en": "A notebook opened in the autumn of 1897 bears the title Étude Uranium I. By the following summer the Curies had named a new element polonium in honour of Marie’s native Poland."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-curie-archive",
+        "science-src-academy"
+      ],
+      "links": [
+        "science-pierre-curie",
+        "science-curie-carnet",
+        "science-polonium",
+        "science-radium",
+        "science-curie-photo",
+        "inst-bnf"
+      ],
+      "role": "scientist"
+    },
+    {
+      "id": "science-pierre-curie",
+      "title": {
+        "ru": "Пьер Кюри",
+        "en": "Pierre Curie"
+      },
+      "text": {
+        "ru": "Сравните фамилии в научных сообщениях за июль и декабрь 1898 года. О полонии сообщили Пьер и Мария. К декабрьскому сообщению о радии присоединился Гюстав Бемон.",
+        "en": "Compare the names on the July and December 1898 reports. Pierre and Marie announced polonium together. Gustave Bémont joined them on the December report on radium."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-academy",
+        "science-src-radium"
+      ],
+      "links": [
+        "science-marie-curie",
+        "science-polonium",
+        "science-radium",
+        "science-curie-shed",
+        "inst-curie"
+      ],
+      "role": "scientist"
+    },
+    {
+      "id": "science-louis-lumiere",
+      "title": {
+        "ru": "Луи Люмьер",
+        "en": "Louis Lumière"
+      },
+      "text": {
+        "ru": "У ворот фабрики в Лионе рабочие выходят со смены. Луи и Огюст Люмьер сделали обыденное движение сюжетом фильма. Сегодня на этом месте горожане заново разыгрывают выход с фабрики.",
+        "en": "Workers stream out through a Lyon factory gate. Louis and Auguste Lumière turned an ordinary movement into the subject of a film. Residents still re-enact that exit on the same spot."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-lyon",
+        "science-src-cinema",
+        "science-src-lyon-site"
+      ],
+      "links": [
+        "science-auguste-lumiere",
+        "science-cinematographe",
+        "inst-lumiere",
+        "science-screening"
+      ],
+      "role": "scientist"
+    },
+    {
+      "id": "science-auguste-lumiere",
+      "title": {
+        "ru": "Огюст Люмьер",
+        "en": "Auguste Lumière"
+      },
+      "text": {
+        "ru": "Имя Огюста стоит рядом с именем Луи в музейной карточке аппарата. В истории сеанса есть и другие участники. Шарль Муассон крутил ручку, а Клеман Морис сидел в кассе.",
+        "en": "Auguste shares credit with Louis in the museum record. The screening had a larger cast. Charles Moisson turned the crank while Clément Maurice took the money."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-cinema",
+        "science-src-paris"
+      ],
+      "links": [
+        "science-louis-lumiere",
+        "science-cinematographe",
+        "inst-cnam",
+        "science-grand-cafe",
+        "science-screening"
+      ],
+      "role": "scientist"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "science-periodic-table",
+      "title": {
+        "ru": "«Опыт системы элементов». Лист 1869 года",
+        "en": "An Attempt at a System of Elements, 1869"
+      },
+      "text": {
+        "ru": "В заглавии рядом стоят атомный вес и химическое сходство. Известны три рукописных варианта с одной датой. Раннюю таблицу печатали отдельным листом и рассылали химикам.",
+        "en": "Atomic weight and chemical similarity appear side by side in the title. Three manuscript versions carry the same date. The early table circulated among chemists as a printed sheet."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-mend",
+        "science-src-draft",
+        "science-src-mflat"
+      ],
+      "links": [
+        "science-mendeleev",
+        "science-study",
+        "science-periodic-law",
+        "inst-spbu",
+        "state-suez"
+      ],
+      "date": {
+        "os": "1869-02-17",
+        "ns": "1869-03-01"
+      },
+      "medium": "manuscript",
+      "holder": null,
+      "inventory": null,
+      "catalog": null,
+      "creation": "science-study",
+      "gaps": {
+        "ru": "Шифр рукописи, взятой в набор, не установлен. Дата относится к сдаче в набор.",
+        "en": "The shelfmark of the typesetter’s manuscript remains unknown. The date concerns submission for typesetting."
+      }
+    },
+    {
+      "id": "science-parallels",
+      "title": {
+        "ru": "«Сжатое изложение начал геометрии»",
+        "en": "A concise exposition of the principles of geometry"
+      },
+      "text": {
+        "ru": "Французский текст для рецензентов, письмо с просьбой о рассмотрении и последующая печатная работа «О началах геометрии» 1829–1830 годов — три разных свидетельства.",
+        "en": "The French submission, the request for review and the 1829–30 publication On the Principles of Geometry are three distinct records."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-lob",
+        "science-src-lobdoc",
+        "science-src-lobref"
+      ],
+      "links": [
+        "science-lobachevsky",
+        "inst-kfu",
+        "science-kazan-report"
+      ],
+      "date": {
+        "os": "1826-02-07",
+        "ns": "1826-02-19"
+      },
+      "medium": "manuscript",
+      "holder": null,
+      "inventory": null,
+      "catalog": null,
+      "creation": "inst-kfu",
+      "gaps": {
+        "ru": "Дата относится к представлению рукописи. Музей показывает копию письма. Автограф доклада не атрибутирован.",
+        "en": "The date records submission of the manuscript. The museum shows a copy of a letter. The autograph of the paper has not been identified here."
+      }
+    },
+    {
+      "id": "science-surgery-book",
+      "title": {
+        "ru": "Пирогов. «Начала общей военнополевой хирургии», ч. 1",
+        "en": "Pirogov. Principles of General Military Field Surgery, part 1"
+      },
+      "text": {
+        "ru": "У смоленского экземпляра на странице 17 стоят штамп и чернильная помета. После страницы 400 текст обрывается. Реестр отмечает утрату страниц 401–443. Книгу напечатали в Дрездене в 1865 году.",
+        "en": "A stamp and an ink mark share page 17 of the Smolensk copy. The text stops at page 400. The register records pages 401–443 as missing. The volume was printed in Dresden in 1865."
+      },
+      "grade": "V",
+      "sources": [
+        "science-src-surgery",
+        "science-src-surgery-review"
+      ],
+      "links": [
+        "science-pirogov",
+        "science-crimea-care",
+        "science-dresden",
+        "science-smolensk-library",
+        "science-surgery-trail"
+      ],
+      "date": {
+        "year": 1865
+      },
+      "medium": "book",
+      "holder": null,
+      "inventory": "6861",
+      "catalog": "science-src-surgery",
+      "creation": "science-dresden",
+      "identifierType": "inventory",
+      "gaps": {
+        "ru": "Экземпляр хранится в Смоленской областной универсальной научной библиотеке им. А. Т. Твардовского. В атласе отмечен город хранения.",
+        "en": "The copy is held by the Tvardovsky Regional Library in Smolensk. The map identifies the city."
+      },
+      "repository": "Смоленская областная универсальная научная библиотека имени А. Т. Твардовского"
+    },
+    {
+      "id": "science-reflexes",
+      "title": {
+        "ru": "Сеченов. «Рефлексы головного мозга»",
+        "en": "Sechenov. Reflexes of the Brain"
+      },
+      "text": {
+        "ru": "В Петербурге книга вышла в типографии А. Головачова в 1866 году. В каталоге РГБ указано 186 страниц основного текста. Дата этой книги на три года позже журнальной публикации.",
+        "en": "A. Golovachov’s press printed the book in St Petersburg in 1866. The Russian State Library lists 186 pages of main text. This edition followed the journal article by three years."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-reflexes",
+        "science-src-sech"
+      ],
+      "links": [
+        "science-sechenov",
+        "science-journal",
+        "inst-rsl",
+        "science-petersburg"
+      ],
+      "date": {
+        "year": 1866
+      },
+      "medium": "book",
+      "holder": "inst-rsl",
+      "inventory": null,
+      "catalog": "science-src-reflexes",
+      "creation": "science-petersburg",
+      "gaps": {
+        "ru": "Номер записи НЭБ относится к описанию. Инвентарный номер экземпляра не установлен.",
+        "en": "The National Electronic Library code identifies the record. A copy-specific inventory number remains unconfirmed."
+      }
+    },
+    {
+      "id": "science-receiver",
+      "title": {
+        "ru": "Приёмник А. С. Попова",
+        "en": "Alexander Popov’s receiver"
+      },
+      "text": {
+        "ru": "Среди материалов значатся дерево, стекло и пробка. Музей датирует прибор апрелем 1895 года. В истории коллекции учётный номер связывает его с поступлением из Кронштадта в 1927 году.",
+        "en": "Wood, glass and cork appear in the materials list. The museum dates the receiver to April 1895. Its registration numbers tie it to a 1927 transfer from Kronstadt."
+      },
+      "grade": "V",
+      "sources": [
+        "science-src-pop",
+        "science-src-pop-history"
+      ],
+      "links": [
+        "science-popov",
+        "science-kronstadt",
+        "science-receiver-demo",
+        "inst-telecom",
+        "science-receiver-trail"
+      ],
+      "date": {
+        "year": 1895,
+        "month": 4
+      },
+      "medium": "instrument",
+      "holder": "inst-telecom",
+      "inventory": "ГКП-4891, РС-1",
+      "catalog": "science-src-pop",
+      "creation": "science-kronstadt",
+      "identifierType": "inventory",
+      "gaps": {
+        "ru": "Подлинность расположения всех деталей на дату показа остаётся предметом дискуссии. Паспорт и учётный номер сверены раздельно.",
+        "en": "The layout of individual parts at the demonstration remains disputed. The catalogue details and registration numbers were checked separately."
+      }
+    },
+    {
+      "id": "science-wind-tunnel",
+      "title": {
+        "ru": "Аэродинамическая труба Циолковского",
+        "en": "Tsiolkovsky’s wind tunnel"
+      },
+      "text": {
+        "ru": "Дата на доске у дома на Георгиевской относится к сооружению трубы в 1897 году. Сама памятная доска появилась на фасаде значительно позже, в 1963 году.",
+        "en": "The plaque on Georgievskaya Street dates construction of the tunnel to 1897. The plaque itself went up in 1963."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-kaluga"
+      ],
+      "links": [
+        "science-tsiolkovsky",
+        "science-kaluga-house"
+      ],
+      "date": {
+        "year": 1897
+      },
+      "medium": "instrument",
+      "holder": null,
+      "inventory": null,
+      "catalog": null,
+      "creation": "science-kaluga-house",
+      "gaps": {
+        "ru": "О месте постройки говорит памятная доска. Где находится сама установка, установить не удалось.",
+        "en": "A plaque identifies where the wind tunnel was built. Its present location has yet to be established."
+      }
+    },
+    {
+      "id": "science-vostok",
+      "title": {
+        "ru": "Шлюп «Восток»",
+        "en": "Vostok"
+      },
+      "text": {
+        "ru": "Название судна Беллинсгаузена вынесено на титул его описания плавания. Книга появилась через десять лет после окончания экспедиции.",
+        "en": "Bellingshausen’s vessel appears in the title of his account. The book came out a decade after the expedition ended."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-ant-book",
+        "science-src-ant-dep"
+      ],
+      "links": [
+        "science-bellingshausen",
+        "science-mirny",
+        "science-antarctica",
+        "science-antarctic-atlas"
+      ],
+      "date": {
+        "year": 1819,
+        "endYear": 1821
+      },
+      "medium": "vessel",
+      "holder": null,
+      "inventory": null,
+      "catalog": null,
+      "creation": null,
+      "gaps": {
+        "ru": "Указан период плавания. Судно не заявлено музейным экспонатом.",
+        "en": "The dates cover the voyage. The ship is included as a historical vessel."
+      }
+    },
+    {
+      "id": "science-mirny",
+      "title": {
+        "ru": "Шлюп «Мирный»",
+        "en": "Mirny"
+      },
+      "text": {
+        "ru": "На втором судне командовал Михаил Лазарев. Сравнение двух отчётов начинается с вопроса, на каком из шлюпов находился наблюдатель.",
+        "en": "Mikhail Lazarev commanded the second vessel. Comparing two accounts starts by asking which ship each observer was aboard."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-ant-book",
+        "science-src-ant-nav"
+      ],
+      "links": [
+        "science-lazarev",
+        "science-vostok",
+        "science-antarctica"
+      ],
+      "date": {
+        "year": 1819,
+        "endYear": 1821
+      },
+      "medium": "vessel",
+      "holder": null,
+      "inventory": null,
+      "catalog": null,
+      "creation": null,
+      "gaps": {
+        "ru": "Датировка относится к плаванию.",
+        "en": "The dates refer to the voyage."
+      }
+    },
+    {
+      "id": "science-antarctic-atlas",
+      "title": {
+        "ru": "Атлас к путешествию Беллинсгаузена",
+        "en": "Atlas of Bellingshausen’s voyage"
+      },
+      "text": {
+        "ru": "В атласе 1831 года на 64 листах соседствуют карты и рисунки. Откройте карту Южного полушария под № 1, затем рисунок Павла Михайлова «Вид ледяных островов» под № 12.",
+        "en": "The 1831 atlas brings maps and drawings together on 64 plates. Open the map of the southern hemisphere at no. 1, then Pavel Mikhailov’s View of Ice Islands at no. 12."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-ant-atlas",
+        "science-src-ant-book",
+        "science-src-ant-leaf"
+      ],
+      "links": [
+        "science-bellingshausen",
+        "science-antarctica",
+        "science-vostok",
+        "science-mirny",
+        "science-petersburg",
+        "inst-rgo"
+      ],
+      "date": {
+        "year": 1831
+      },
+      "medium": "atlas",
+      "holder": null,
+      "inventory": null,
+      "catalog": "science-src-ant-atlas",
+      "creation": "science-petersburg",
+      "gaps": {
+        "ru": "Держатель указан как ЦВМБ, шифр не подтверждён. В заглавии каталога ПБ напечатано «1829», в описании и основном издании стоит 1820 год.",
+        "en": "The Central Naval Library holds the original. The shelfmark remains unconfirmed. The library heading reads 1829, while its description and the main publication give 1820."
+      }
+    },
+    {
+      "id": "science-nadezhda",
+      "title": {
+        "ru": "Шлюп «Надежда»",
+        "en": "Nadezhda"
+      },
+      "text": {
+        "ru": "От Кронштадта оба судна шли к Копенгагену. После расхождения у Гавайских островов «Надежда» направилась к Камчатке и затем в Нагасаки с посольством Резанова.",
+        "en": "The two ships sailed from Kronstadt for Copenhagen. After parting near Hawaii, Nadezhda headed for Kamchatka and then carried Rezanov’s mission to Nagasaki."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-kru",
+        "science-src-kru-split"
+      ],
+      "links": [
+        "science-kruzenshtern",
+        "science-neva",
+        "science-circumnavigation"
+      ],
+      "date": {
+        "year": 1803,
+        "endYear": 1806
+      },
+      "medium": "vessel",
+      "holder": null,
+      "inventory": null,
+      "catalog": null,
+      "creation": null,
+      "gaps": {
+        "ru": "Указан период экспедиции.",
+        "en": "The dates refer to the expedition."
+      }
+    },
+    {
+      "id": "science-neva",
+      "title": {
+        "ru": "Шлюп «Нева»",
+        "en": "Neva"
+      },
+      "text": {
+        "ru": "Стоянка у бразильского острова Санта-Катарина затянулась из-за замены двух мачт «Невы». У Аляски её капитан уточнял карту Кадьяка.",
+        "en": "Replacing two of Neva’s masts delayed departure from Santa Catarina Island in Brazil. Off Alaska her captain refined the chart of Kodiak."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-kru",
+        "science-src-kru-split"
+      ],
+      "links": [
+        "science-lisyansky",
+        "science-nadezhda",
+        "science-neva-route"
+      ],
+      "date": {
+        "year": 1803,
+        "endYear": 1806
+      },
+      "medium": "vessel",
+      "holder": null,
+      "inventory": null,
+      "catalog": null,
+      "creation": null,
+      "gaps": {
+        "ru": "Указан период экспедиции.",
+        "en": "The dates refer to the expedition."
+      }
+    },
+    {
+      "id": "science-lisyansky-portrait",
+      "title": {
+        "ru": "Андрей Ухтомский. Портрет Юрия Лисянского",
+        "en": "Andrei Ukhtomsky. Portrait of Yuri Lisyansky"
+      },
+      "text": {
+        "ru": "Портрет предназначался для издания 1812 года. У листа есть оборот с пометами и штемпелями. По нему можно отличить московский экземпляр от внешне сходного отпечатка.",
+        "en": "This portrait was intended for the 1812 edition. Marks and library stamps on the reverse distinguish the Moscow sheet from another impression of the same image."
+      },
+      "grade": "V",
+      "sources": [
+        "science-src-lis-print"
+      ],
+      "links": [
+        "science-lisyansky",
+        "inst-rsl",
+        "science-neva-book",
+        "science-petersburg"
+      ],
+      "date": {
+        "year": 1812
+      },
+      "medium": "print",
+      "holder": "inst-rsl",
+      "inventory": "ГII20Л",
+      "catalog": "science-src-lis-print",
+      "creation": "science-petersburg",
+      "identifierType": "shelfmark",
+      "gaps": {
+        "ru": "Дата и город в каталоге даны в квадратных скобках. Это шифр хранения листа.",
+        "en": "The catalogue gives the year and city in square brackets. The identifier is the shelfmark of this print."
+      }
+    },
+    {
+      "id": "science-neva-book",
+      "title": {
+        "ru": "Юрий Лисянский. Лондонское издание 1814 года",
+        "en": "Yuri Lisyansky. A Voyage round the World, 1814"
+      },
+      "text": {
+        "ru": "На красном переплёте различимы якоря и дельфины. Экслибрис связывает книгу с Эрмитажной библиотекой. Предположение, что этот экземпляр готовили для Александра I, остаётся версией каталогизатора.",
+        "en": "Look for anchors and dolphins on the red binding. A bookplate ties the volume to the Hermitage library. The suggestion that it was intended for Alexander I remains a catalogue hypothesis."
+      },
+      "grade": "V",
+      "sources": [
+        "science-src-lis-book"
+      ],
+      "links": [
+        "science-lisyansky",
+        "science-neva-book-trail",
+        "inst-nlr",
+        "science-neva"
+      ],
+      "date": {
+        "year": 1814
+      },
+      "medium": "book",
+      "holder": "inst-nlr",
+      "inventory": "13.8.3.19",
+      "catalog": "science-src-lis-book",
+      "creation": "science-london",
+      "identifierType": "shelfmark",
+      "gaps": {
+        "ru": "Издательский адрес объединяет London и [Weybridge]. Дата перехода в РНБ не указана.",
+        "en": "The imprint lists London and [Weybridge]. The date of transfer to the National Library of Russia is missing."
+      }
+    },
+    {
+      "id": "science-microscope",
+      "title": {
+        "ru": "Карманный микроскоп Дарвина",
+        "en": "Darwin’s pocket microscope"
+      },
+      "text": {
+        "ru": "В чёрном картонном футляре помещался целый прибор с крошечным пинцетом. English Heritage связывает этот экземпляр с плаванием «Бигля» 1831–1836 годов.",
+        "en": "A black cardboard case held the instrument and its tiny tweezers. English Heritage identifies this microscope as one Darwin used on the 1831–36 Beagle voyage."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-darwin-home"
+      ],
+      "links": [
+        "science-darwin",
+        "inst-darwin",
+        "science-beagle-route"
+      ],
+      "date": {
+        "year": 1831
+      },
+      "medium": "instrument",
+      "holder": "inst-darwin",
+      "inventory": null,
+      "catalog": "science-src-darwin-home",
+      "creation": null,
+      "gaps": {
+        "ru": "Около 1831 года. Указан раздел музейной подборки. Учётный номер не опубликован в этой карточке.",
+        "en": "About 1831. The museum’s selection describes this item without a published inventory number."
+      }
+    },
+    {
+      "id": "science-chair",
+      "title": {
+        "ru": "Кресло из старого кабинета Дарвина",
+        "en": "Armchair in Darwin’s Old Study"
+      },
+      "text": {
+        "ru": "На подлокотники Дарвин клал обтянутую тканью доску для письма. Потрёпанную обивку чинили именно там, где её касались края доски. Эти заплаты помогают прочесть историю вещи.",
+        "en": "Darwin rested a fabric-covered writing board on the arms. Patches cover the places where the edges rubbed through the upholstery. The chair preserves a trace of how he wrote."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-darwin-home"
+      ],
+      "links": [
+        "science-darwin",
+        "inst-darwin",
+        "science-origin"
+      ],
+      "medium": "furniture",
+      "holder": "inst-darwin",
+      "inventory": null,
+      "catalog": "science-src-darwin-home",
+      "creation": null,
+      "gaps": {
+        "ru": "Инвентарный номер и год изготовления в этой публикации не установлены.",
+        "en": "The publication gives no confirmed inventory number or year of manufacture."
+      }
+    },
+    {
+      "id": "science-origin",
+      "title": {
+        "ru": "«Происхождение видов». Первое издание",
+        "en": "On the Origin of Species, first edition"
+      },
+      "text": {
+        "ru": "В лондонском издании 1859 года напротив страницы 117 разворачивается схема. Буквы обозначают виды одного рода. Часть ветвей на схеме обрывается, другие продолжают разветвляться.",
+        "en": "A plate unfolds opposite page 117 in the 1859 London edition. Letters stand for species in one genus. Some branches terminate while others continue to divide."
+      },
+      "grade": "V",
+      "sources": [
+        "science-src-origin",
+        "science-src-origin-text",
+        "science-src-darwin-home"
+      ],
+      "links": [
+        "science-darwin",
+        "inst-darwin",
+        "science-london",
+        "science-chair"
+      ],
+      "date": {
+        "year": 1859
+      },
+      "medium": "book",
+      "holder": null,
+      "inventory": null,
+      "catalog": "science-src-origin",
+      "creation": "inst-darwin",
+      "gaps": {
+        "ru": "F373 обозначает издание в библиографии Фримена. Шифр отдельного экземпляра не установлен.",
+        "en": "F373 identifies an edition in the Freeman bibliography. No individual copy shelfmark is asserted."
+      },
+      "verificationScope": "edition-only"
+    },
+    {
+      "id": "science-ring",
+      "title": {
+        "ru": "Индукционное кольцо Фарадея",
+        "en": "Faraday’s induction ring"
+      },
+      "text": {
+        "ru": "Диаметр кольца — 170 мм. Музей перечисляет медь, хлопок и железо. Рассмотреть эти материалы можно сейчас, а краткость сигнала приходится восстанавливать по описанию наблюдения.",
+        "en": "The ring measures 170 mm across. The museum lists copper, cotton and iron. The materials are visible today. The brief duration of the signal survives in the account of the observation."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-ring"
+      ],
+      "links": [
+        "science-faraday",
+        "science-induction",
+        "inst-ri"
+      ],
+      "date": {
+        "year": 1831,
+        "month": 8
+      },
+      "medium": "instrument",
+      "holder": "inst-ri",
+      "inventory": null,
+      "catalog": "science-src-ring",
+      "creation": "inst-ri",
+      "gaps": {
+        "ru": "В открытом описании Королевского института номер не приведён.",
+        "en": "The Royal Institution’s public description lists no inventory number."
+      }
+    },
+    {
+      "id": "science-wine-patent",
+      "title": {
+        "ru": "Патентная заявка о сохранении вина",
+        "en": "Patent application for preserving wine"
+      },
+      "text": {
+        "ru": "В 1865 году Пастер подал заявку, связанную с сохранностью вина. Этот документ позволяет проследить, как проблема из торгового погреба попала в историю науки и промышленности.",
+        "en": "Pasteur filed a patent application concerning the preservation of wine in 1865. It connects a problem for wine merchants to the history of science and industry."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-patent"
+      ],
+      "links": [
+        "science-pasteur",
+        "inst-pasteur"
+      ],
+      "date": {
+        "ns": "1865-04-11"
+      },
+      "medium": "document",
+      "holder": null,
+      "inventory": null,
+      "catalog": null,
+      "creation": null,
+      "gaps": {
+        "ru": "Историческая справка института. Шифр патентного дела не установлен.",
+        "en": "This comes from the institute’s historical account. The patent file reference remains unconfirmed."
+      }
+    },
+    {
+      "id": "science-curie-carnet",
+      "title": {
+        "ru": "Тетрадь № 1. Étude Uranium I",
+        "en": "Notebook 1. Étude Uranium I"
+      },
+      "text": {
+        "ru": "Рукописная тетрадь Пьера и Марии Кюри начинается 15 сентября 1897 года и заканчивается 18 марта 1898 года. Оба публичных сообщения о новых элементах появились позже.",
+        "en": "Pierre and Marie Curie’s manuscript notebook begins on 15 September 1897 and ends on 18 March 1898. Both public reports on the new elements came later."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-curie-archive",
+        "science-src-academy",
+        "science-src-curie-group"
+      ],
+      "links": [
+        "science-marie-curie",
+        "science-pierre-curie",
+        "inst-bnf",
+        "science-curie-photo",
+        "science-carnet-trail"
+      ],
+      "date": {
+        "year": 1897,
+        "endYear": 1898
+      },
+      "medium": "manuscript",
+      "holder": "inst-bnf",
+      "inventory": null,
+      "catalog": "science-src-curie-archive",
+      "creation": null,
+      "gaps": {
+        "ru": "Подпись к рис. 5 на с. 174 указывает шифры группы тетрадей NAF 18379–18381. Нужна отдельная запись на тетрадь № 1. У музейной фотографии собственный номер.",
+        "en": "Figure 5 on p. 174 identifies the group of notebooks as NAF 18379–18381. Notebook 1 still needs an individual catalogue record. The museum photograph carries its own number."
+      }
+    },
+    {
+      "id": "science-curie-photo",
+      "title": {
+        "ru": "Записи Кюри. Музейное изображение страницы",
+        "en": "Curie notebook. Museum image of a page"
+      },
+      "text": {
+        "ru": "Дата 18 февраля 1898 года относится к записям. Код MCP75_03 ведёт к изображению в собрании ACJC. По нему нельзя установить шифр рукописи в Национальной библиотеке Франции.",
+        "en": "18 February 1898 dates the notes. MCP75_03 identifies an image in the ACJC collection. It does not supply the shelfmark of the manuscript at the French national library."
+      },
+      "grade": "V",
+      "sources": [
+        "science-src-curie-image"
+      ],
+      "links": [
+        "science-marie-curie",
+        "science-pierre-curie",
+        "inst-curie",
+        "science-curie-carnet"
+      ],
+      "date": {
+        "ns": "1898-02-18"
+      },
+      "medium": "photograph",
+      "holder": "inst-curie",
+      "inventory": "MCP75_03",
+      "catalog": "science-src-curie-image",
+      "creation": null,
+      "identifierType": "collection-reference",
+      "gaps": {
+        "ru": "Датированы записи, дата съёмки не установлена. Для воспроизведения нужны отдельные права.",
+        "en": "The date belongs to the notes. The photograph’s date remains unconfirmed. Reproduction rights require separate clearance."
+      }
+    },
+    {
+      "id": "science-curie-shed",
+      "title": {
+        "ru": "Вид снаружи на лабораторный сарай Кюри",
+        "en": "Exterior of the Curies’ laboratory shed"
+      },
+      "text": {
+        "ru": "Музей Кюри датирует этот вид приблизительно 1903 годом. Это свидетельство облика постройки через несколько лет после открытий 1898 года.",
+        "en": "The Musée Curie dates this view to about 1903. It records the building’s appearance several years after the discoveries of 1898."
+      },
+      "grade": "V",
+      "sources": [
+        "science-src-curie-shed"
+      ],
+      "links": [
+        "inst-curie",
+        "science-espci",
+        "science-marie-curie",
+        "science-pierre-curie"
+      ],
+      "date": {
+        "year": 1903
+      },
+      "medium": "photograph",
+      "holder": "inst-curie",
+      "inventory": "MCP81",
+      "catalog": "science-src-curie-shed",
+      "creation": "science-espci",
+      "identifierType": "collection-reference",
+      "gaps": {
+        "ru": "Около 1903 года. Ссылка для просмотра. Права на изображение не переданы.",
+        "en": "About 1903. The link is for viewing. No image rights are included."
+      }
+    },
+    {
+      "id": "science-cinematographe",
+      "title": {
+        "ru": "Кинематограф братьев Люмьер. Прототип",
+        "en": "The Lumière brothers’ Cinématographe prototype"
+      },
+      "text": {
+        "ru": "В музейной записи три разных времени. Изготовление отнесено примерно к 1894 году. Заявку на патент подали в феврале 1895 года. В музей аппарат поступил в 1926 году.",
+        "en": "The museum record has three dates. It places manufacture around 1894. The patent was filed in February 1895. The apparatus entered the museum in 1926."
+      },
+      "grade": "V",
+      "sources": [
+        "science-src-cinema"
+      ],
+      "links": [
+        "science-louis-lumiere",
+        "science-auguste-lumiere",
+        "inst-cnam",
+        "science-screening",
+        "science-cinema-trail"
+      ],
+      "date": {
+        "year": 1894
+      },
+      "medium": "instrument",
+      "holder": "inst-cnam",
+      "inventory": "16966-0000-",
+      "catalog": "science-src-cinema",
+      "creation": null,
+      "identifierType": "inventory",
+      "gaps": {
+        "ru": "Около 1894 года. Конечный дефис оставлен по каталогу. Тождество с конкретным аппаратом парижского сеанса не утверждается.",
+        "en": "About 1894. The inventory number retains the catalogue’s final hyphen. The identity of the machine used at the Paris screening is left open."
+      }
+    },
+    {
+      "id": "science-kru-book",
+      "title": {
+        "ru": "Крузенштерн. «Путешествие вокруг света», ч. 1",
+        "en": "Krusenstern. A Voyage round the World, part 1"
+      },
+      "text": {
+        "ru": "На форзаце первого тома помещён экслибрис Владимира Орлова-Давыдова. На страницах 33 и 388 стоят круглые штампы Государственной Публичной библиотеки. У одного экземпляра сразу несколько примет.",
+        "en": "Vladimir Orlov-Davydov’s bookplate is on the endpaper. Round State Public Library stamps mark pages 33 and 388. These clues identify a particular copy of the first volume."
+      },
+      "grade": "V",
+      "sources": [
+        "science-src-krubook"
+      ],
+      "links": [
+        "science-kruzenshtern",
+        "inst-nlr",
+        "science-petersburg",
+        "science-nadezhda",
+        "science-kru-book-trail"
+      ],
+      "date": {
+        "year": 1809
+      },
+      "medium": "book",
+      "holder": "inst-nlr",
+      "inventory": "103/103 (ч.1)",
+      "catalog": "science-src-krubook",
+      "creation": "science-petersburg",
+      "identifierType": "shelfmark",
+      "gaps": {
+        "ru": "Порядок смены владельцев известен лишь фрагментарно.",
+        "en": "Only parts of the ownership history are known."
+      }
+    },
+    {
+      "id": "science-curie-exhibition",
+      "title": {
+        "ru": "Три тетради Кюри на выставке 1967 года",
+        "en": "Three Curie notebooks on display in 1967"
+      },
+      "text": {
+        "ru": "На снимке парижской выставки к столетию Марии Кюри видны вместе три рабочих тетради. Номер MCP9127 относится к фотодокументу. Рукописи хранятся в отделе рукописей Национальной библиотеки Франции.",
+        "en": "A Paris exhibition photograph from Marie Curie’s centenary shows all three notebooks together. MCP9127 identifies the photograph. The manuscripts belong to the French national library’s manuscript holdings."
+      },
+      "grade": "V",
+      "sources": [
+        "science-src-curie-exhibition",
+        "science-src-curie-archive"
+      ],
+      "links": [
+        "inst-curie",
+        "inst-bnf",
+        "science-curie-carnet",
+        "science-carnet-trail"
+      ],
+      "date": {
+        "year": 1967,
+        "month": 11
+      },
+      "medium": "photograph",
+      "holder": "inst-curie",
+      "inventory": "MCP9127",
+      "catalog": "science-src-curie-exhibition",
+      "creation": null,
+      "identifierType": "collection-reference",
+      "gaps": {
+        "ru": "Фотография и рукописи относятся к разным собраниям. Разрешение на воспроизведение не получено.",
+        "en": "The photograph and the manuscripts belong to different collections. Reproduction permission has not been obtained."
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "science-study",
+      "title": {
+        "ru": "Казённая квартира Менделеева",
+        "en": "Mendeleev’s university apartment"
+      },
+      "text": {
+        "ru": "В здании Двенадцати коллегий семья жила с 1866 по 1890 год. Кабинет в музее воссоздан по архивным фотографиям. Метка указывает здание. Положение рабочего стола в день открытия не установлено.",
+        "en": "The family lived in the Twelve Collegia building from 1866 to 1890. The museum recreated the study from archive photographs. The pin marks the building. The desk’s precise position on the day remains unknown."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-mflat",
+        "institutions-geo-spbu"
+      ],
+      "links": [
+        "inst-spbu",
+        "science-mendeleev",
+        "science-periodic-table"
+      ],
+      "date": {
+        "year": 1866,
+        "endYear": 1890
+      },
+      "geo": {
+        "lat": 59.941485,
+        "lon": 30.299518,
+        "precision": "site",
+        "grade": "S"
+      },
+      "address": "Санкт-Петербург, Менделеевская линия, 2, здание Двенадцати коллегий"
+    },
+    {
+      "id": "science-petersburg",
+      "title": {
+        "ru": "Петербург. Издательская карта науки",
+        "en": "St Petersburg. The geography of publishing"
+      },
+      "text": {
+        "ru": "Сопоставьте Морскую типографию Крузенштерна и типографию Головачова, где вышли «Рефлексы головного мозга». Маркер объединяет издательские адреса только на уровне города.",
+        "en": "Compare the Naval Press on Krusenstern’s title page with the Golovachov imprint on Sechenov’s book. This marker groups imprints at city scale only."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-krubook",
+        "science-src-reflexes",
+        "state-src-geo-spb"
+      ],
+      "links": [
+        "science-kru-book",
+        "science-reflexes",
+        "science-antarctic-atlas"
+      ],
+      "date": {
+        "year": 1809,
+        "endYear": 1866
+      },
+      "geo": {
+        "lat": 59.93863,
+        "lon": 30.31413,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Санкт-Петербург"
+    },
+    {
+      "id": "science-naval-assembly",
+      "title": {
+        "ru": "Севастополь. Морское собрание",
+        "en": "Sevastopol. Naval Assembly"
+      },
+      "text": {
+        "ru": "Во время обороны в Морском собрании размещался главный перевязочный пункт. Сравните это упоминание с видом бухты у Симпсона. Метка указывает город, здание на литографии не идентифицировано.",
+        "en": "During the siege the Naval Assembly housed the principal dressing station. Compare the account with Simpson’s view of the bay. The pin marks the city. The building has yet to be identified in the lithograph."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-pirog",
+        "state-src-simpson",
+        "state-src-geo-sevastopol"
+      ],
+      "links": [
+        "science-pirogov",
+        "science-crimea-care",
+        "state-simpson",
+        "state-sevastopol"
+      ],
+      "date": {
+        "year": 1854,
+        "endYear": 1855
+      },
+      "geo": {
+        "lat": 44.60795,
+        "lon": 33.52134,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Севастополь, исторический центр, Морское собрание"
+    },
+    {
+      "id": "science-dresden",
+      "title": {
+        "ru": "Дрезден. Типография",
+        "en": "Dresden. The printing of Pirogov’s book"
+      },
+      "text": {
+        "ru": "В реестре восстановлен путь к типографии Э. Блохмана и сына. Отметьте, в каком городе собирались наблюдения и в каком их напечатали.",
+        "en": "The register names E. Blochmann and Son as the printer. Locate the city where the observations were made, then the one where they went to press."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-surgery",
+        "science-src-geo-dresden"
+      ],
+      "links": [
+        "science-pirogov",
+        "science-surgery-book",
+        "science-surgery-trail"
+      ],
+      "date": {
+        "year": 1865
+      },
+      "geo": {
+        "lat": 51.05,
+        "lon": 13.75,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Dresden, Sachsen"
+    },
+    {
+      "id": "science-smolensk-library",
+      "title": {
+        "ru": "Смоленская областная библиотека имени А. Т. Твардовского",
+        "en": "Tvardovsky Regional Library, Smolensk"
+      },
+      "text": {
+        "ru": "В описи отмечено, что смоленский экземпляр неполон. Проверку можно начать с его последних сохранившихся страниц и экспертного заключения.",
+        "en": "The record identifies the Smolensk copy as incomplete. Start with the last surviving pages and the library’s expert assessment."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-surgery",
+        "science-src-surgery-review",
+        "science-src-surgery-address",
+        "science-src-geo-smolensk-library"
+      ],
+      "links": [
+        "science-surgery-trail",
+        "science-surgery-book"
+      ],
+      "geo": {
+        "lat": 54.77826,
+        "lon": 32.05088,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Смоленск, ул. Большая Советская, 25/19"
+    },
+    {
+      "id": "science-messina",
+      "title": {
+        "ru": "Мессина",
+        "en": "Messina"
+      },
+      "text": {
+        "ru": "В 1882 году Илья и Ольга Мечниковы приехали в Мессину. Институт Пастера связывает с этим городом начало работ о фагоцитах.",
+        "en": "Ilya and Olga Mechnikov arrived in Messina in 1882. The Institut Pasteur places the beginning of his research on phagocytes here."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-mech",
+        "science-src-geo-messina"
+      ],
+      "links": [
+        "science-mechnikov",
+        "science-phagocytes"
+      ],
+      "date": {
+        "year": 1882
+      },
+      "geo": {
+        "lat": 38.19394,
+        "lon": 15.55256,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Messina, Sicilia"
+    },
+    {
+      "id": "science-kaluga-house",
+      "title": {
+        "ru": "Калуга. Георгиевская, 16",
+        "en": "Kaluga. 16 Georgievskaya Street"
+      },
+      "text": {
+        "ru": "Памятная доска отмечает годы проживания Циолковского с августа 1893 по март 1902 года. Ориентир маршрута — фасад дома.",
+        "en": "The plaque dates Tsiolkovsky’s residence from August 1893 to March 1902. The route marker identifies the façade."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-kaluga",
+        "science-src-kaluga-map"
+      ],
+      "links": [
+        "science-tsiolkovsky",
+        "science-wind-tunnel"
+      ],
+      "date": {
+        "year": 1893,
+        "endYear": 1902
+      },
+      "geo": {
+        "lat": 54.512873,
+        "lon": 36.244878,
+        "precision": "building",
+        "grade": "S"
+      },
+      "address": "Калуга, ул. Георгиевская, 16"
+    },
+    {
+      "id": "science-kronstadt",
+      "title": {
+        "ru": "Кронштадт. Порт и рейд",
+        "en": "Kronstadt harbour and roadstead"
+      },
+      "text": {
+        "ru": "Здесь начинаются плавания 1803 и 1819 годов. В истории Попова важен уже город и его мастерская. Ориентир порта не даёт координат старинной стоянки и мастерской.",
+        "en": "The 1803 and 1819 voyages started here. In Popov’s story the focus shifts to a workshop in town. The port pin does not locate either the historic anchorage or the workshop."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-kru",
+        "science-src-ant-dep",
+        "science-src-pop",
+        "science-src-geo-kronstadt"
+      ],
+      "links": [
+        "science-circumnavigation",
+        "science-antarctica",
+        "science-receiver-trail"
+      ],
+      "geo": {
+        "lat": 59.98529,
+        "lon": 29.77091,
+        "precision": "site",
+        "grade": "S"
+      },
+      "address": "Кронштадт, порт, Финский залив"
+    },
+    {
+      "id": "science-copenhagen",
+      "title": {
+        "ru": "Копенгаген",
+        "en": "Copenhagen"
+      },
+      "text": {
+        "ru": "Остановка обоих судов по пути из Балтики. Следующим пунктом в описании плавания назван Фалмут.",
+        "en": "Both vessels called here on leaving the Baltic. Falmouth comes next in the voyage account."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-kru",
+        "science-src-geo-copenhagen"
+      ],
+      "links": [
+        "science-circumnavigation",
+        "science-neva-route"
+      ],
+      "date": {
+        "year": 1803
+      },
+      "geo": {
+        "lat": 55.67594,
+        "lon": 12.56553,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "København, Danmark"
+    },
+    {
+      "id": "science-falmouth",
+      "title": {
+        "ru": "Фалмут",
+        "en": "Falmouth"
+      },
+      "text": {
+        "ru": "В русской кругосветной экспедиции это ранняя остановка. Для Дарвина тот же порт обозначает возвращение домой.",
+        "en": "An early call on the Russian circumnavigation became Darwin’s homecoming port on a later voyage."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-kru",
+        "science-src-darwin-land",
+        "science-src-geo-falmouth"
+      ],
+      "links": [
+        "science-circumnavigation",
+        "science-beagle-route"
+      ],
+      "geo": {
+        "lat": 50.14505,
+        "lon": -5.07133,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Falmouth, Cornwall"
+    },
+    {
+      "id": "science-tenerife",
+      "title": {
+        "ru": "Санта-Крус-де-Тенерифе",
+        "en": "Santa Cruz de Tenerife"
+      },
+      "text": {
+        "ru": "Канарская стоянка предшествовала переходу к берегам Бразилии.",
+        "en": "The Canary Islands call preceded the passage to Brazil."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-kru",
+        "science-src-kru-rgo",
+        "science-src-geo-tenerife"
+      ],
+      "links": [
+        "science-circumnavigation",
+        "science-neva-route"
+      ],
+      "date": {
+        "year": 1803
+      },
+      "geo": {
+        "lat": 28.46824,
+        "lon": -16.25462,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Santa Cruz de Tenerife, Islas Canarias"
+    },
+    {
+      "id": "science-santa-catarina",
+      "title": {
+        "ru": "Остров Санта-Катарина",
+        "en": "Santa Catarina Island"
+      },
+      "text": {
+        "ru": "Здесь ремонт мачт «Невы» задержал всю экспедицию. Точное место стоянки метка не обозначает.",
+        "en": "Repairs to Neva’s masts delayed the whole expedition here. This is an island marker, not the precise anchorage."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-kru"
+      ],
+      "links": [
+        "science-neva",
+        "science-circumnavigation",
+        "science-neva-route"
+      ],
+      "geo": {
+        "lat": -27.62,
+        "lon": -48.49,
+        "precision": "region",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "address": "Ilha de Santa Catarina, Brasil"
+    },
+    {
+      "id": "science-hawaii",
+      "title": {
+        "ru": "Гавайские острова",
+        "en": "Hawaiian Islands"
+      },
+      "text": {
+        "ru": "Здесь нужно выбрать один из двух маршрутов. Соединять Нагасаки и Кадьяк линией одного корабля было бы ошибкой.",
+        "en": "Choose between two routes here. A line from Nagasaki to Kodiak would mistakenly combine the paths of different vessels."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-kru",
+        "science-src-kru-split"
+      ],
+      "links": [
+        "science-circumnavigation",
+        "science-neva-route"
+      ],
+      "date": {
+        "year": 1804
+      },
+      "geo": {
+        "lat": 20.7,
+        "lon": -156.5,
+        "precision": "region",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "address": "Hawaiian Islands, Pacific Ocean"
+    },
+    {
+      "id": "science-petropavlovsk",
+      "title": {
+        "ru": "Петропавловск на Камчатке",
+        "en": "Petropavlovsk, Kamchatka"
+      },
+      "text": {
+        "ru": "После Гавайев «Надежда» взяла курс на Камчатку. Впереди был переход в Японию.",
+        "en": "After Hawaii, Nadezhda headed for Kamchatka before crossing to Japan."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-kru",
+        "science-src-geo-petropavlovsk"
+      ],
+      "links": [
+        "science-circumnavigation",
+        "science-nadezhda"
+      ],
+      "date": {
+        "year": 1804
+      },
+      "geo": {
+        "lat": 53.06393,
+        "lon": 158.62751,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Петропавловск-Камчатский, Авачинская губа"
+    },
+    {
+      "id": "science-nagasaki",
+      "title": {
+        "ru": "Нагасаки",
+        "en": "Nagasaki"
+      },
+      "text": {
+        "ru": "В этот порт «Надежда» доставила посольство Николая Резанова. Весной 1805 года по окончании переговоров корабль ушёл на Камчатку.",
+        "en": "Nadezhda brought Nikolai Rezanov’s diplomatic mission to this port. When talks ended in spring 1805 the ship returned to Kamchatka."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-kru",
+        "science-src-geo-nagasaki"
+      ],
+      "links": [
+        "science-nadezhda",
+        "science-kruzenshtern",
+        "science-circumnavigation"
+      ],
+      "date": {
+        "year": 1804,
+        "endYear": 1805
+      },
+      "geo": {
+        "lat": 32.75,
+        "lon": 129.88333,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "長崎港, Nagasaki, Japan"
+    },
+    {
+      "id": "science-kodiak",
+      "title": {
+        "ru": "Кадьяк",
+        "en": "Kodiak Island"
+      },
+      "text": {
+        "ru": "Карта побережья и измерения глубин входят в историю этого этапа пути «Невы». На карте отмечен район острова.",
+        "en": "Coastal mapping and soundings are part of the story of Neva’s passage. The pin indicates the island region."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-kru-split",
+        "science-src-geo-kodiak"
+      ],
+      "links": [
+        "science-neva",
+        "science-lisyansky",
+        "science-neva-route"
+      ],
+      "date": {
+        "year": 1804
+      },
+      "geo": {
+        "lat": 57.33333,
+        "lon": -153.33333,
+        "precision": "region",
+        "grade": "S"
+      },
+      "address": "Kodiak Island, Alaska"
+    },
+    {
+      "id": "science-pearl",
+      "title": {
+        "ru": "Дельта Жемчужной реки",
+        "en": "Pearl River Delta"
+      },
+      "text": {
+        "ru": "В источниках место воссоединения описано с разной привязкой. Президентская библиотека называет Макао, Русское географическое общество — Кантон. Показана дельта без точной точки встречи.",
+        "en": "The Presidential Library places the reunion in Macao. The Russian Geographical Society names Canton. The delta is shown without assigning a precise meeting point."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-kru-macao",
+        "science-src-kru-split"
+      ],
+      "links": [
+        "science-neva-route",
+        "science-circumnavigation"
+      ],
+      "date": {
+        "year": 1805
+      },
+      "geo": {
+        "lat": 22.55,
+        "lon": 113.7,
+        "precision": "region",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "address": "珠江三角洲, Pearl River Delta, South China"
+    },
+    {
+      "id": "science-rio",
+      "title": {
+        "ru": "Рио-де-Жанейро",
+        "en": "Rio de Janeiro"
+      },
+      "text": {
+        "ru": "На пути из Кронштадта «Восток» и «Мирный» направились к берегам Бразилии. После этого перехода на карте появляются южные широты.",
+        "en": "Vostok and Mirny headed towards Brazil after leaving Kronstadt. Their journey south continued from this side of the Atlantic."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-ant-dep",
+        "science-src-geo-rio"
+      ],
+      "links": [
+        "science-antarctica"
+      ],
+      "date": {
+        "year": 1819
+      },
+      "geo": {
+        "lat": -22.90642,
+        "lon": -43.18223,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Rio de Janeiro, Brasil"
+    },
+    {
+      "id": "science-ice-edge",
+      "title": {
+        "ru": "Южный океан. Полуденное наблюдение",
+        "en": "Southern Ocean. Noon observation"
+      },
+      "text": {
+        "ru": "Морская позиция по публикации РГО — 69°21′28″ ю. ш., 2°14′50″ з. д. Она характеризует один момент плавания. Считать её координатами современной береговой линии нельзя.",
+        "en": "The Russian Geographical Society gives 69°21′28″ S, 2°14′50″ W. This position belongs to one moment of the voyage and cannot locate today’s coastline."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-ant-nav",
+        "science-src-ant-dep"
+      ],
+      "links": [
+        "science-antarctica",
+        "science-ice-sighting"
+      ],
+      "date": {
+        "os": "1820-01-16",
+        "ns": "1820-01-28"
+      },
+      "geo": {
+        "lat": -69.357778,
+        "lon": -2.247222,
+        "precision": "sea",
+        "grade": "S"
+      },
+      "address": "Южный океан, сектор к западу от Гринвичского меридиана"
+    },
+    {
+      "id": "science-port-jackson",
+      "title": {
+        "ru": "Порт-Джексон",
+        "en": "Port Jackson"
+      },
+      "text": {
+        "ru": "В Австралии экипажи пополнили запасы перед новым походом на юг. Здесь меняется и сюжет рисунков Павла Михайлова.",
+        "en": "In Australia the crews laid in supplies for the next journey south. The subjects of Pavel Mikhailov’s drawings change here too."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-ant-nav"
+      ],
+      "links": [
+        "science-antarctica",
+        "science-antarctic-atlas"
+      ],
+      "date": {
+        "year": 1820
+      },
+      "geo": {
+        "lat": -33.85,
+        "lon": 151.24,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "address": "Port Jackson, Sydney, Australia"
+    },
+    {
+      "id": "science-london",
+      "title": {
+        "ru": "Лондон. Научная книга",
+        "en": "London. Science in print"
+      },
+      "text": {
+        "ru": "В 1814 году здесь вышел английский отчёт Лисянского, а в 1859-м — первое издание книги Дарвина о происхождении видов. Оба раза город на титуле обозначает место публикации.",
+        "en": "Lisyansky’s English account appeared here in 1814, Darwin’s first edition of Origin in 1859. In both cases the city on the title page identifies the place of publication."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-lis-book",
+        "science-src-origin"
+      ],
+      "links": [
+        "science-neva-book",
+        "science-origin",
+        "inst-ri"
+      ],
+      "geo": {
+        "lat": 51.51,
+        "lon": -0.13,
+        "precision": "city",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "address": "London, England"
+    },
+    {
+      "id": "science-plymouth",
+      "title": {
+        "ru": "Плимут",
+        "en": "Plymouth"
+      },
+      "text": {
+        "ru": "Оснащение корабля и плохая погода задержали начало пути «Бигля». Дата отплытия в собрании писем Дарвина — 27 декабря 1831 года.",
+        "en": "Refitting and bad weather delayed Beagle’s departure. The Darwin Correspondence Project gives 27 December 1831 as the sailing date."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-darwin-log",
+        "science-src-geo-plymouth"
+      ],
+      "links": [
+        "science-beagle-route",
+        "science-darwin"
+      ],
+      "date": {
+        "ns": "1831-12-27"
+      },
+      "geo": {
+        "lat": 50.37153,
+        "lon": -4.14305,
+        "precision": "city",
+        "grade": "S"
+      },
+      "address": "Plymouth, Devon"
+    },
+    {
+      "id": "science-galapagos",
+      "title": {
+        "ru": "Галапагосские острова",
+        "en": "Galápagos Islands"
+      },
+      "text": {
+        "ru": "В письме из Новой Зеландии Дарвин вспоминал, что предыдущее письмо отправил с Галапагосов. Метка охватывает архипелаг.",
+        "en": "Writing from New Zealand, Darwin recalled sending his previous letter from the Galápagos. The pin represents the archipelago."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-darwin-sea",
+        "science-src-darwin-log",
+        "science-src-geo-galapagos"
+      ],
+      "links": [
+        "science-beagle-route"
+      ],
+      "date": {
+        "year": 1835
+      },
+      "geo": {
+        "lat": -0.67015,
+        "lon": -90.87341,
+        "precision": "region",
+        "grade": "S"
+      },
+      "address": "Islas Galápagos, Ecuador"
+    },
+    {
+      "id": "science-tahiti",
+      "title": {
+        "ru": "Таити",
+        "en": "Tahiti"
+      },
+      "text": {
+        "ru": "После Галапагосов переход до Таити занял 25 дней. В письме Дарвин противопоставляет этому долгому плаванию короткую стоянку.",
+        "en": "It took 25 days to reach Tahiti from the Galápagos. Darwin’s letter contrasts the long passage with a brief stay."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-darwin-log",
+        "science-src-darwin-sea",
+        "science-src-geo-tahiti"
+      ],
+      "links": [
+        "science-beagle-route"
+      ],
+      "date": {
+        "year": 1835
+      },
+      "geo": {
+        "lat": -17.65601,
+        "lon": -149.41916,
+        "precision": "region",
+        "grade": "S"
+      },
+      "address": "Tahiti, Îles de la Société"
+    },
+    {
+      "id": "science-bay-of-islands",
+      "title": {
+        "ru": "Залив Островов",
+        "en": "Bay of Islands"
+      },
+      "text": {
+        "ru": "В строке места и даты перед обращением к Кэролайн указаны Новая Зеландия и 27 декабря 1835 года. В пути миновало ровно четыре года.",
+        "en": "The dateline before the salutation to Caroline gives New Zealand and 27 December 1835. Darwin had been away exactly four years."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-darwin-sea",
+        "science-src-darwin-log",
+        "science-src-geo-bay-of-islands"
+      ],
+      "links": [
+        "science-beagle-route"
+      ],
+      "date": {
+        "ns": "1835-12-27"
+      },
+      "geo": {
+        "lat": -35.33333,
+        "lon": 174,
+        "precision": "region",
+        "grade": "S"
+      },
+      "address": "Bay of Islands, Aotearoa New Zealand"
+    },
+    {
+      "id": "science-espci",
+      "title": {
+        "ru": "Париж. Школа физики и промышленной химии",
+        "en": "Paris. School of Industrial Physics and Chemistry"
+      },
+      "text": {
+        "ru": "Исследования Кюри связаны со школой. Показана территория нынешнего кампуса. На фотографии около 1903 года видна деревянная постройка. По одному снимку нельзя вернуть её на план с точностью до метра.",
+        "en": "The Curies worked at the school. The pin marks the present campus. A photograph from about 1903 shows the shed but cannot locate it to the nearest metre."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-espci",
+        "science-src-espci-address",
+        "science-src-curie-shed"
+      ],
+      "links": [
+        "science-marie-curie",
+        "science-pierre-curie",
+        "science-curie-shed",
+        "inst-curie"
+      ],
+      "geo": {
+        "lat": 48.8429,
+        "lon": 2.3478,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "address": "ESPCI Paris, 10 rue Vauquelin, Paris 5e, France"
+    },
+    {
+      "id": "science-grand-cafe",
+      "title": {
+        "ru": "Париж. Индийский салон Гран-кафе",
+        "en": "Paris. Salon Indien of the Grand Café"
+      },
+      "text": {
+        "ru": "На бульваре объявляли цену билета. Зрители спускались в подвальный зал. Сегодня точку на карте определяет исторический адрес здания, а не место проектора.",
+        "en": "The street sign advertised the ticket price. Viewers walked down to a basement room. The pin marks the historical street address. The projector’s position is unknown."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-grand-cafe",
+        "science-src-paris"
+      ],
+      "links": [
+        "science-screening",
+        "science-louis-lumiere",
+        "science-auguste-lumiere",
+        "science-cinema-trail"
+      ],
+      "date": {
+        "ns": "1895-12-28"
+      },
+      "geo": {
+        "lat": 48.8704,
+        "lon": 2.3294,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "address": "14 boulevard des Capucines, Paris, France"
+    },
+    {
+      "id": "science-academy",
+      "title": {
+        "ru": "Париж. Академия наук",
+        "en": "Paris. Academy of Sciences"
+      },
+      "text": {
+        "ru": "Набережная Конти обозначает институцию, где регистрировали сообщения. Лаборатория супругов Кюри находилась при другой школе. Точное место зачитывания сообщения внутри здания не установлено.",
+        "en": "The Quai de Conti marks the institution that recorded the communications. The Curies worked at a separate school. The precise room used for the readings has not been identified."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-academy-place",
+        "science-src-academy",
+        "science-src-radium"
+      ],
+      "links": [
+        "science-polonium",
+        "science-radium",
+        "science-espci"
+      ],
+      "date": {
+        "year": 1898
+      },
+      "geo": {
+        "lat": 48.857,
+        "lon": 2.337,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "address": "Institut de France, quai de Conti, Paris"
+    }
+  ],
+  "events": [
+    {
+      "id": "science-periodic-law",
+      "title": {
+        "ru": "Первый вариант системы передан в набор",
+        "en": "The first table goes to the typesetter"
+      },
+      "text": {
+        "ru": "17 февраля (1 марта) 1869 года Менделеев сдал в набор «Опыт системы элементов». Формулировку периодического закона он уточнял и в 1871 году. Для сравнения с Суэцким каналом выберите масштаб года.",
+        "en": "On 17 February (1 March) 1869 Mendeleev submitted his first table for typesetting. He continued refining the periodic law in 1871. Switch to a year view to compare this event with the opening of the Suez Canal."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-mend",
+        "science-src-draft",
+        "state-src-suez",
+        "science-src-mflat"
+      ],
+      "links": [
+        "science-mendeleev",
+        "science-periodic-table",
+        "science-study",
+        "state-suez"
+      ],
+      "date": {
+        "os": "1869-02-17",
+        "ns": "1869-03-01"
+      },
+      "place": "science-study"
+    },
+    {
+      "id": "science-kazan-report",
+      "title": {
+        "ru": "Казанское заседание и рукопись о параллельных",
+        "en": "The Kazan meeting and the paper on parallels"
+      },
+      "text": {
+        "ru": "КФУ и Президентская библиотека датируют представление работы 11 (23) февраля 1826 года. В другой университетской публикации этот день отведён рецензентам, чтение отнесено к 12 (24) февраля. Здесь датировано заседание.",
+        "en": "Kazan Federal University and the Presidential Library date the presentation to 11 (23) February 1826. A different university account puts the appointment of reviewers on that day and the reading on 12 (24) February. This pin dates the meeting."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-lob",
+        "science-src-lobold",
+        "science-src-lobref",
+        "science-src-lobdoc"
+      ],
+      "links": [
+        "science-lobachevsky",
+        "science-parallels",
+        "inst-kfu"
+      ],
+      "date": {
+        "os": "1826-02-11",
+        "ns": "1826-02-23"
+      },
+      "place": "inst-kfu"
+    },
+    {
+      "id": "science-crimea-care",
+      "title": {
+        "ru": "Первый приезд Пирогова в осаждённый Севастополь",
+        "en": "Pirogov’s first arrival in besieged Sevastopol"
+      },
+      "text": {
+        "ru": "12 (24) ноября 1854 года Пирогов прибыл в город. В 1854–1855 годах сёстры Крестовоздвиженской общины ухаживали за ранеными. Одна из них, Екатерина Бакунина, руководила их перевозкой.",
+        "en": "Pirogov arrived on 12 (24) November 1854. Sisters of the Exaltation of the Cross community cared for wounded people in 1854–55. One of them, Ekaterina Bakunina, supervised their transport."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-pirog"
+      ],
+      "links": [
+        "science-naval-assembly",
+        "science-pirogov",
+        "state-sevastopol",
+        "science-surgery-book",
+        "letters-sevastopol"
+      ],
+      "date": {
+        "os": "1854-11-12",
+        "ns": "1854-11-24"
+      },
+      "place": "science-naval-assembly"
+    },
+    {
+      "id": "science-journal",
+      "title": {
+        "ru": "Журнал прежде книги",
+        "en": "The article before the book"
+      },
+      "text": {
+        "ru": "В Петербурге «Медицинский вестник» напечатал «Рефлексы головного мозга». Сопоставьте 1863 год с датой на титуле отдельного издания. Какая дата важна для истории первых читателей?",
+        "en": "The St Petersburg periodical Meditsinsky Vestnik printed Reflexes of the Brain. Compare 1863 with the date on the book’s title page. Which date matters to a historian interested in the first readers?"
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-sech",
+        "science-src-reflexes",
+        "science-src-journal-city"
+      ],
+      "links": [
+        "science-sechenov",
+        "science-reflexes",
+        "science-petersburg"
+      ],
+      "date": {
+        "year": 1863
+      },
+      "place": "science-petersburg"
+    },
+    {
+      "id": "science-phagocytes",
+      "title": {
+        "ru": "Мессина. От наблюдения к публикации",
+        "en": "Messina. From observation to publication"
+      },
+      "text": {
+        "ru": "В Мессине Мечников начал наблюдения в 1882 году. Институт Пастера относит к 1883 году открытие фагоцитоза, а к 1884-му — публикацию результатов о клеточном иммунитете. Метка указывает начало истории.",
+        "en": "Mechnikov began his observations in Messina in 1882. The Institut Pasteur dates the discovery of phagocytosis to 1883 and the publication on cellular immunity to 1884. The pin marks the start of the story."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-mech",
+        "science-src-mech-paris"
+      ],
+      "links": [
+        "science-mechnikov",
+        "science-messina",
+        "inst-pasteur"
+      ],
+      "date": {
+        "year": 1882,
+        "endYear": 1884
+      },
+      "place": "science-messina"
+    },
+    {
+      "id": "science-receiver-demo",
+      "title": {
+        "ru": "Показ приёмника на заседании физического отделения",
+        "en": "A receiver at the Physics Section meeting"
+      },
+      "text": {
+        "ru": "25 апреля (7 мая) 1895 года Попов показал работу прибора в Санкт-Петербургском университете. Дата относится к демонстрации перед Русским физико-химическим обществом. Из неё самой не следует мировое первенство.",
+        "en": "Popov demonstrated a receiver at St Petersburg University on 25 April (7 May) 1895. The date identifies a presentation to the Russian Physical and Chemical Society. It alone cannot settle international priority."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-pop",
+        "science-src-pop-history"
+      ],
+      "links": [
+        "science-popov",
+        "inst-spbu",
+        "science-receiver",
+        "science-receiver-trail"
+      ],
+      "date": {
+        "os": "1895-04-25",
+        "ns": "1895-05-07"
+      },
+      "place": "inst-spbu"
+    },
+    {
+      "id": "science-ice-sighting",
+      "title": {
+        "ru": "У льдов Антарктиды",
+        "en": "At the Antarctic ice edge"
+      },
+      "text": {
+        "ru": "16 (28) января 1820 года экспедиция Беллинсгаузена и Лазарева встретила обширные льды. В российской историографии это дата открытия Антарктиды. Координаты фиксируют положение наблюдателей в море. Высадки здесь не было.",
+        "en": "Bellingshausen and Lazarev’s expedition encountered extensive ice on 16 (28) January 1820. Russian accounts mark this as the discovery of Antarctica. The position records an observation at sea. No landing took place here."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-ant",
+        "science-src-ant-dep",
+        "science-src-ant-nav"
+      ],
+      "links": [
+        "science-ice-edge",
+        "science-bellingshausen",
+        "science-lazarev",
+        "science-antarctica",
+        "science-antarctic-atlas"
+      ],
+      "date": {
+        "os": "1820-01-16",
+        "ns": "1820-01-28"
+      },
+      "place": "science-ice-edge"
+    },
+    {
+      "id": "science-induction",
+      "title": {
+        "ru": "Краткий сигнал в лондонской лаборатории",
+        "en": "A fleeting signal in a London laboratory"
+      },
+      "text": {
+        "ru": "29 августа 1831 года в опыте Фарадея обнаружилась электромагнитная индукция. Обратите внимание на различие между кратким током во второй обмотке и постоянным током, которого можно было ожидать.",
+        "en": "On 29 August 1831 Faraday observed electromagnetic induction. The current in the second coil lasted only briefly. An observer expecting a steady current could have missed it."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-ring",
+        "science-src-lab"
+      ],
+      "links": [
+        "science-faraday",
+        "science-ring",
+        "inst-ri"
+      ],
+      "date": {
+        "ns": "1831-08-29"
+      },
+      "place": "inst-ri"
+    },
+    {
+      "id": "science-polonium",
+      "title": {
+        "ru": "Парижская академия. Полоний",
+        "en": "Paris Academy. Polonium"
+      },
+      "text": {
+        "ru": "18 июля 1898 года Пьер и Мария Кюри сообщили об открытии полония. Через пять месяцев появится сообщение о втором элементе с ещё одной фамилией среди авторов.",
+        "en": "Pierre and Marie Curie announced polonium on 18 July 1898. Five months later a report on a second element added another name to the byline."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-academy",
+        "science-src-curie-archive"
+      ],
+      "links": [
+        "science-marie-curie",
+        "science-pierre-curie",
+        "science-espci",
+        "science-radium",
+        "science-curie-carnet",
+        "science-academy"
+      ],
+      "date": {
+        "ns": "1898-07-18"
+      },
+      "place": "science-academy"
+    },
+    {
+      "id": "science-radium",
+      "title": {
+        "ru": "Сообщение о радии",
+        "en": "The radium communication"
+      },
+      "text": {
+        "ru": "Датой заседания взято 26 декабря 1898 года по архиву Академии и обзору Анри Беккереля. Хронология ESPCI даёт 19 декабря для объявления. У декабрьского сообщения трое авторов, включая Гюстава Бемона.",
+        "en": "The Academy’s manuscript record and Henri Becquerel’s review date the session to 26 December 1898. An ESPCI timeline gives 19 December for the announcement. The December report has three authors, including Gustave Bémont."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-radium",
+        "science-src-academy",
+        "science-src-espci"
+      ],
+      "links": [
+        "science-marie-curie",
+        "science-pierre-curie",
+        "science-espci",
+        "science-polonium",
+        "science-academy"
+      ],
+      "date": {
+        "ns": "1898-12-26"
+      },
+      "place": "science-academy"
+    },
+    {
+      "id": "science-screening",
+      "title": {
+        "ru": "Индийский салон. Билет за один франк",
+        "en": "Salon Indien. A one-franc ticket"
+      },
+      "text": {
+        "ru": "28 декабря 1895 года на первом платном публичном сеансе синематографа Люмьеров в Париже купили 33 билета. Программа включала десять фильмов. Слово «первый» здесь относится к показам братьев.",
+        "en": "On 28 December 1895, 33 customers bought tickets to see ten films at the Lumières’ first public commercial screening in Paris. The claim of priority concerns the brothers’ own screenings."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-paris",
+        "science-src-grand-cafe"
+      ],
+      "links": [
+        "science-grand-cafe",
+        "science-cinematographe",
+        "science-louis-lumiere",
+        "science-auguste-lumiere"
+      ],
+      "date": {
+        "ns": "1895-12-28"
+      },
+      "place": "science-grand-cafe"
+    }
+  ],
+  "provenance_trails": [
+    {
+      "id": "science-receiver-trail",
+      "title": {
+        "ru": "Приёмник. Разные годы одного предмета",
+        "en": "Receiver. Different dates for one object"
+      },
+      "text": {
+        "ru": "Разведите изготовление, публичный показ и музейное поступление. Инвентарная запись надёжнее реконструкции расположения отдельных частей в день показа.",
+        "en": "Separate manufacture, public demonstration and museum accession. The recorded inventory is firmer evidence than a reconstruction of the object’s exact appearance that day."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-pop",
+        "science-src-pop-history"
+      ],
+      "links": [
+        "science-receiver",
+        "science-popov",
+        "inst-telecom"
+      ],
+      "date": {
+        "year": 1895,
+        "endYear": 1927
+      },
+      "artifact": "science-receiver",
+      "steps": [
+        {
+          "title": {
+            "ru": "Мастерская",
+            "en": "The workshop"
+          },
+          "text": {
+            "ru": "Музей связывает изготовление с мастерской Минного офицерского класса в Кронштадте. Метка указывает город на карте плаваний.",
+            "en": "The museum traces manufacture to a naval workshop in Kronstadt. The shared voyage marker locates the town only."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-pop"
+          ],
+          "links": [
+            "science-popov"
+          ],
+          "date": {
+            "year": 1895,
+            "month": 4
+          },
+          "place": "science-kronstadt",
+          "type": "creation"
+        },
+        {
+          "title": {
+            "ru": "Университетский показ",
+            "en": "University demonstration"
+          },
+          "text": {
+            "ru": "Музей атрибутирует этот предмет демонстрации 25 апреля (7 мая) 1895 года. В исследовании коллекции оговорены разногласия о первоначальном виде.",
+            "en": "The museum associates this item with the demonstration of 25 April (7 May) 1895. A study of the collection notes disagreement over its original appearance."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-pop",
+            "science-src-pop-history"
+          ],
+          "links": [
+            "science-receiver-demo"
+          ],
+          "date": {
+            "os": "1895-04-25",
+            "ns": "1895-05-07"
+          },
+          "place": "inst-spbu",
+          "type": "demonstration"
+        },
+        {
+          "title": {
+            "ru": "Музей связи",
+            "en": "Communications museum"
+          },
+          "text": {
+            "ru": "В составе собрания из Кронштадта приёмник поступил в 1927 году. Архивную ссылку приводит сотрудник музея Т. С. Васильева.",
+            "en": "The receiver entered the museum in 1927 as part of a collection from Kronstadt. Museum researcher T. S. Vasilyeva supplies the archival reference."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-pop-history"
+          ],
+          "links": [
+            "science-receiver"
+          ],
+          "date": {
+            "year": 1927
+          },
+          "place": "inst-telecom",
+          "type": "acquisition"
+        }
+      ]
+    },
+    {
+      "id": "science-neva-book-trail",
+      "title": {
+        "ru": "От издателя к экслибрису",
+        "en": "From imprint to bookplate"
+      },
+      "text": {
+        "ru": "Различайте авторство текста, место издания и владение конкретным экземпляром. Посвящение Александру I не доказывает вручения книги.",
+        "en": "Distinguish authorship, place of publication and ownership of this particular volume. A dedication to Alexander I does not prove the copy was presented to him."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-lis-book"
+      ],
+      "links": [
+        "science-neva-book",
+        "science-lisyansky",
+        "inst-nlr"
+      ],
+      "artifact": "science-neva-book",
+      "steps": [
+        {
+          "title": {
+            "ru": "Английское издание",
+            "en": "English edition"
+          },
+          "text": {
+            "ru": "На титуле указан 1814 год. Текст отличается от русского издания 1812 года.",
+            "en": "The English volume dates from 1814. Its text differs from the 1812 Russian edition."
+          },
+          "grade": "V",
+          "sources": [
+            "science-src-lis-book"
+          ],
+          "links": [
+            "science-lisyansky"
+          ],
+          "date": {
+            "year": 1814
+          },
+          "place": "science-london",
+          "type": "publication"
+        },
+        {
+          "title": {
+            "ru": "Владельческий знак",
+            "en": "Ownership mark"
+          },
+          "text": {
+            "ru": "Экслибрис принадлежит Императорской Эрмитажной иностранной библиотеке. Метка отсылает к истории учреждения. Местонахождение тома внутри дворца неизвестно.",
+            "en": "The bookplate belongs to the Imperial Hermitage Foreign Library. The map links to the institution’s history. The book’s location inside the palace is unknown."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-lis-book"
+          ],
+          "links": [
+            "science-neva-book"
+          ],
+          "place": "inst-hermitage",
+          "type": "ownership"
+        },
+        {
+          "title": {
+            "ru": "Сегодняшний шифр",
+            "en": "Present shelfmark"
+          },
+          "text": {
+            "ru": "В каталоге РНБ найдите шифр 13.8.3.19. Указано собрание, доступность тома для показа следует уточнять.",
+            "en": "Find shelfmark 13.8.3.19 in the National Library of Russia record. Collection membership does not establish display availability."
+          },
+          "grade": "V",
+          "sources": [
+            "science-src-lis-book"
+          ],
+          "links": [
+            "science-neva-book"
+          ],
+          "place": "inst-nlr",
+          "type": "holding"
+        }
+      ]
+    },
+    {
+      "id": "science-kru-book-trail",
+      "title": {
+        "ru": "Три следа на одном томе",
+        "en": "Three traces in one volume"
+      },
+      "text": {
+        "ru": "Сопоставьте выходные данные, экслибрис и библиотечные штемпели. Установить даты передачи по одному перечню знаков нельзя.",
+        "en": "Compare the imprint, bookplate and library stamps. A list of marks alone cannot date the transfers."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-krubook"
+      ],
+      "links": [
+        "science-kru-book",
+        "inst-nlr",
+        "science-kruzenshtern"
+      ],
+      "artifact": "science-kru-book",
+      "steps": [
+        {
+          "title": {
+            "ru": "Морская типография",
+            "en": "Naval Press"
+          },
+          "text": {
+            "ru": "В Петербурге вышла первая часть с названиями обоих судов на титуле.",
+            "en": "Part one came out in St Petersburg with both ships named on the title page."
+          },
+          "grade": "V",
+          "sources": [
+            "science-src-krubook"
+          ],
+          "links": [
+            "science-kru-book"
+          ],
+          "date": {
+            "year": 1809
+          },
+          "place": "science-petersburg",
+          "type": "publication"
+        },
+        {
+          "title": {
+            "ru": "Частный владелец",
+            "en": "A private owner"
+          },
+          "text": {
+            "ru": "Экслибрис Владимира Петровича Орлова-Давыдова стоит на форзаце. Адрес хранения по нему не устанавливаем.",
+            "en": "Vladimir Petrovich Orlov-Davydov’s bookplate appears on the endpaper. It supplies no secure storage address."
+          },
+          "grade": "V",
+          "sources": [
+            "science-src-krubook"
+          ],
+          "links": [
+            "science-kru-book"
+          ],
+          "place": null,
+          "type": "ownership"
+        },
+        {
+          "title": {
+            "ru": "Публичная библиотека",
+            "en": "Public library"
+          },
+          "text": {
+            "ru": "Штампы стоят на титуле и ещё двух страницах. Современный шифр РНБ — 103/103 (ч.1).",
+            "en": "Stamps appear on the title page and two further pages. The current National Library of Russia shelfmark is 103/103 (ч.1)."
+          },
+          "grade": "V",
+          "sources": [
+            "science-src-krubook"
+          ],
+          "links": [
+            "science-kru-book"
+          ],
+          "place": "inst-nlr",
+          "type": "holding"
+        }
+      ]
+    },
+    {
+      "id": "science-surgery-trail",
+      "title": {
+        "ru": "Дрезден — Смоленск. Неполный экземпляр",
+        "en": "Dresden to Smolensk. An incomplete copy"
+      },
+      "text": {
+        "ru": "Между титульным листом и библиотечным штампом есть пробел. Реестр не даёт непрерывного списка владельцев.",
+        "en": "There is a gap between the imprint and the library stamp. The register offers no continuous list of owners."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-surgery",
+        "science-src-surgery-review"
+      ],
+      "links": [
+        "science-surgery-book",
+        "science-smolensk-library"
+      ],
+      "artifact": "science-surgery-book",
+      "steps": [
+        {
+          "title": {
+            "ru": "Дрезден, 1865",
+            "en": "Dresden, 1865"
+          },
+          "text": {
+            "ru": "Датировка относится к первой части двухтомного издания.",
+            "en": "The year identifies part one of a two-volume publication."
+          },
+          "grade": "V",
+          "sources": [
+            "science-src-surgery"
+          ],
+          "links": [
+            "science-surgery-book"
+          ],
+          "date": {
+            "year": 1865
+          },
+          "place": "science-dresden",
+          "type": "publication"
+        },
+        {
+          "title": {
+            "ru": "Смоленск. Потери и пометы",
+            "en": "Smolensk. Losses and marks"
+          },
+          "text": {
+            "ru": "Экспертное заключение связывает инвентарный номер 6861 с неполным экземпляром. Когда именно он потерял последние листы, установить нельзя.",
+            "en": "The expert assessment links inventory number 6861 to an incomplete copy. The date when it lost its last leaves is unknown."
+          },
+          "grade": "V",
+          "sources": [
+            "science-src-surgery-review",
+            "science-src-surgery"
+          ],
+          "links": [
+            "science-surgery-book"
+          ],
+          "place": "science-smolensk-library",
+          "type": "holding"
+        }
+      ]
+    },
+    {
+      "id": "science-carnet-trail",
+      "title": {
+        "ru": "Тетрадь в архиве и на выставке",
+        "en": "A notebook in the archive and on display"
+      },
+      "text": {
+        "ru": "У тетради и её изображения разные биографии. Установите, какое собрание хранит бумагу, а какое документирует показ.",
+        "en": "The notebook and its image have different histories. Establish which collection holds the pages and which documents their display."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-curie-archive",
+        "science-src-curie-exhibition",
+        "science-src-curie-group"
+      ],
+      "links": [
+        "science-curie-carnet",
+        "science-curie-exhibition",
+        "inst-bnf"
+      ],
+      "artifact": "science-curie-carnet",
+      "steps": [
+        {
+          "title": {
+            "ru": "Записи в тетради",
+            "en": "Notebook entries"
+          },
+          "text": {
+            "ru": "Снимок страницы подтверждает дату записей. Точное помещение, где заполнялась тетрадь, на карте не обозначено.",
+            "en": "A page image dates entries. The precise room where they were written is left unmapped."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-curie-archive",
+            "science-src-curie-image"
+          ],
+          "links": [
+            "science-curie-photo"
+          ],
+          "date": {
+            "year": 1897,
+            "endYear": 1898
+          },
+          "place": null,
+          "type": "creation"
+        },
+        {
+          "title": {
+            "ru": "Семейный архив",
+            "en": "Family archive"
+          },
+          "text": {
+            "ru": "В 1967 году наследники передали библиотеке первую часть архива. Библиотека упоминает и более поздние дары. Состав конкретного поступления тетради не установлен.",
+            "en": "The heirs made an initial gift of papers in 1967. The library also records later gifts. The accession batch for this notebook remains unconfirmed."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-curie-archive"
+          ],
+          "links": [
+            "science-curie-carnet"
+          ],
+          "date": {
+            "year": 1967
+          },
+          "place": "inst-bnf",
+          "type": "collection-history"
+        },
+        {
+          "title": {
+            "ru": "На выставке",
+            "en": "On display"
+          },
+          "text": {
+            "ru": "На ноябрьской выставке 1967 года первую тетрадь показали вместе со второй и третьей. Источник — снимок MCP9127.",
+            "en": "The first notebook appeared beside the second and third in November 1967. Photograph MCP9127 records the display."
+          },
+          "grade": "V",
+          "sources": [
+            "science-src-curie-exhibition"
+          ],
+          "links": [
+            "science-curie-exhibition"
+          ],
+          "date": {
+            "year": 1967,
+            "month": 11
+          },
+          "place": "inst-bnf",
+          "type": "exhibition"
+        }
+      ]
+    },
+    {
+      "id": "science-cinema-trail",
+      "title": {
+        "ru": "Прототип и поступление в музей",
+        "en": "Prototype and accession"
+      },
+      "text": {
+        "ru": "Каталог датирует один предмет. Афиша и история сеанса относятся к показу. Для соединения этих двух линий нужен отдельный документ.",
+        "en": "The catalogue dates a particular object. The account of the screening concerns an event. Connecting the two histories requires separate evidence."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-cinema",
+        "science-src-paris"
+      ],
+      "links": [
+        "science-cinematographe",
+        "science-screening",
+        "inst-cnam"
+      ],
+      "artifact": "science-cinematographe",
+      "steps": [
+        {
+          "title": {
+            "ru": "Прототип",
+            "en": "Prototype"
+          },
+          "text": {
+            "ru": "Паспорт указывает приблизительную дату изготовления. Адрес мастерской именно этого экземпляра в маршрут не внесён.",
+            "en": "The record gives an approximate manufacturing date. The workshop for this specimen is left unmapped."
+          },
+          "grade": "V",
+          "sources": [
+            "science-src-cinema"
+          ],
+          "links": [
+            "science-cinematographe"
+          ],
+          "date": {
+            "year": 1894
+          },
+          "place": null,
+          "type": "creation"
+        },
+        {
+          "title": {
+            "ru": "Поступление в Cnam",
+            "en": "Accession at Cnam"
+          },
+          "text": {
+            "ru": "В записи 16966-0000- указан 1926 год. Между изготовлением и поступлением остаётся лакуна.",
+            "en": "Record 16966-0000- lists 1926 as the accession year. The intervening history remains open."
+          },
+          "grade": "V",
+          "sources": [
+            "science-src-cinema"
+          ],
+          "links": [
+            "science-cinematographe"
+          ],
+          "date": {
+            "year": 1926
+          },
+          "place": "inst-cnam",
+          "type": "acquisition"
+        }
+      ]
+    }
+  ],
+  "walking_routes": [
+    {
+      "id": "science-circumnavigation",
+      "title": {
+        "ru": "Кругосветка Крузенштерна. Ветка «Надежды»",
+        "en": "Krusenstern’s circumnavigation. Nadezhda"
+      },
+      "text": {
+        "ru": "Начните с двух судов в Кронштадте. На Гавайях выберите «Надежду» и следуйте за миссией Резанова. Для сравнения откройте параллельный путь «Невы». Показаны избранные остановки.",
+        "en": "Start in Kronstadt with two ships. At Hawaii follow Nadezhda and Rezanov’s mission. Compare the parallel Neva route. The map uses selected calls only."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-kru",
+        "science-src-kru-split",
+        "science-src-kru-rgo",
+        "science-src-kru-macao",
+        "science-src-kruvol"
+      ],
+      "links": [
+        "science-kruzenshtern",
+        "science-lisyansky",
+        "science-nadezhda",
+        "science-neva-route",
+        "science-kru-book"
+      ],
+      "date": {
+        "year": 1803,
+        "endYear": 1806
+      },
+      "mode": "voyage",
+      "steps": [
+        {
+          "title": {
+            "ru": "Выход с рейда",
+            "en": "Leaving the roadstead"
+          },
+          "text": {
+            "ru": "26 июля (7 августа) 1803 года шлюпы вышли вместе. «Надеждой» командовал Крузенштерн, «Невой» Лисянский.",
+            "en": "Both vessels sailed on 26 July (7 August) 1803. Krusenstern commanded Nadezhda and Lisyansky commanded Neva."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-kru"
+          ],
+          "links": [
+            "science-kruzenshtern",
+            "science-lisyansky"
+          ],
+          "date": {
+            "os": "1803-07-26",
+            "ns": "1803-08-07"
+          },
+          "place": "science-kronstadt",
+          "type": "departure"
+        },
+        {
+          "title": {
+            "ru": "Балтика",
+            "en": "The Baltic"
+          },
+          "text": {
+            "ru": "Первая остановка маршрута после рейда. На следующем этапе суда шли к английскому побережью.",
+            "en": "This first stop after the roadstead was followed by the passage to England."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-kru"
+          ],
+          "links": [],
+          "date": {
+            "year": 1803
+          },
+          "place": "science-copenhagen",
+          "type": "visit"
+        },
+        {
+          "title": {
+            "ru": "Английский порт",
+            "en": "An English port"
+          },
+          "text": {
+            "ru": "Здесь путь двух шлюпов пересекается на карте с маршрутом другого исследователя. В 1836 году в Фалмут вернётся Дарвин.",
+            "en": "Here the two sloops’ route intersects with another traveller’s on the map. Darwin would come home to Falmouth in 1836."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-kru",
+            "science-src-darwin-land"
+          ],
+          "links": [
+            "science-beagle-route"
+          ],
+          "date": {
+            "year": 1803
+          },
+          "place": "science-falmouth",
+          "type": "visit"
+        },
+        {
+          "title": {
+            "ru": "Тенерифе",
+            "en": "Tenerife"
+          },
+          "text": {
+            "ru": "Найдите следующую остановку по другую сторону Атлантики.",
+            "en": "Find the next stop across the Atlantic."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-kru"
+          ],
+          "links": [],
+          "date": {
+            "year": 1803
+          },
+          "place": "science-tenerife",
+          "type": "visit"
+        },
+        {
+          "title": {
+            "ru": "Санта-Катарина",
+            "en": "Santa Catarina"
+          },
+          "text": {
+            "ru": "На «Неве» пришлось заменить две мачты. Обе команды ждали продолжения пути.",
+            "en": "Neva needed two replacement masts. Both crews waited to continue the voyage."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-kru"
+          ],
+          "links": [
+            "science-neva"
+          ],
+          "place": "science-santa-catarina",
+          "type": "visit"
+        },
+        {
+          "title": {
+            "ru": "Тихий океан. Развилка",
+            "en": "Pacific fork"
+          },
+          "text": {
+            "ru": "На этом этапе «Нева» идёт к Аляске. Оставайтесь на «Надежде» для перехода на Камчатку.",
+            "en": "Neva now heads for Alaska. Stay aboard Nadezhda to follow the leg to Kamchatka."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-kru",
+            "science-src-kru-split"
+          ],
+          "links": [
+            "science-neva-route"
+          ],
+          "date": {
+            "year": 1804
+          },
+          "place": "science-hawaii",
+          "type": "junction"
+        },
+        {
+          "title": {
+            "ru": "Петропавловск",
+            "en": "Petropavlovsk"
+          },
+          "text": {
+            "ru": "Отсюда «Надежда» направилась в Японию.",
+            "en": "Nadezhda headed for Japan from this port."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-kru"
+          ],
+          "links": [
+            "science-nadezhda"
+          ],
+          "date": {
+            "year": 1804
+          },
+          "place": "science-petropavlovsk",
+          "type": "visit"
+        },
+        {
+          "title": {
+            "ru": "Миссия Резанова",
+            "en": "Rezanov’s mission"
+          },
+          "text": {
+            "ru": "26 сентября (8 октября) 1804 года «Надежда» доставила посольство в Нагасаки.",
+            "en": "Nadezhda brought the diplomatic mission to Nagasaki on 26 September (8 October) 1804."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-kru"
+          ],
+          "links": [
+            "science-kruzenshtern"
+          ],
+          "date": {
+            "os": "1804-09-26",
+            "ns": "1804-10-08"
+          },
+          "place": "science-nagasaki",
+          "type": "visit"
+        },
+        {
+          "title": {
+            "ru": "Обратно на Камчатку",
+            "en": "Back to Kamchatka"
+          },
+          "text": {
+            "ru": "После переговоров экспедиция вновь направилась к Камчатке. Крузенштерн обследовал восточный берег Сахалина.",
+            "en": "After the talks the ship headed back towards Kamchatka. Krusenstern surveyed the east coast of Sakhalin."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-kru"
+          ],
+          "links": [
+            "science-kruzenshtern"
+          ],
+          "date": {
+            "year": 1805
+          },
+          "place": "science-petropavlovsk",
+          "type": "visit"
+        },
+        {
+          "title": {
+            "ru": "Южный Китай",
+            "en": "South China"
+          },
+          "text": {
+            "ru": "Обе истории вновь сходятся в дельте. Сравните, как описаны Макао и Кантон в двух публикациях.",
+            "en": "The stories converge in the delta. Compare how two accounts name Macao and Canton."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-kru-macao",
+            "science-src-kru-split"
+          ],
+          "links": [
+            "science-neva-route"
+          ],
+          "date": {
+            "year": 1805
+          },
+          "place": "science-pearl",
+          "type": "junction"
+        },
+        {
+          "title": {
+            "ru": "Возвращение",
+            "en": "Homecoming"
+          },
+          "text": {
+            "ru": "«Нева» пришла раньше «Надежды». Чтобы увидеть, как различались рассказы капитанов, сравните их первые тома.",
+            "en": "Neva returned before Nadezhda. Compare the captains’ accounts to see how the two voyages differed."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-kru-rgo",
+            "science-src-lis-book",
+            "science-src-krubook"
+          ],
+          "links": [
+            "science-kru-book",
+            "science-neva-book"
+          ],
+          "date": {
+            "year": 1806
+          },
+          "place": "science-kronstadt",
+          "type": "return"
+        }
+      ]
+    },
+    {
+      "id": "science-neva-route",
+      "title": {
+        "ru": "Кругосветка Лисянского. Ветка «Невы»",
+        "en": "Lisyansky’s circumnavigation. Neva"
+      },
+      "text": {
+        "ru": "Два капитана закупали припасы и вели наблюдения, но выполняли разные поручения. После Гавайев откройте Кадьяк. Этот путь нельзя присоединять к японской ветке как следующий порт.",
+        "en": "The two captains provisioned their ships and made observations while carrying out different assignments. From Hawaii follow Neva to Kodiak. It was never the next port on the Japan leg."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-kru",
+        "science-src-kru-split",
+        "science-src-lis-book"
+      ],
+      "links": [
+        "science-lisyansky",
+        "science-neva",
+        "science-circumnavigation",
+        "science-neva-book"
+      ],
+      "date": {
+        "year": 1803,
+        "endYear": 1806
+      },
+      "mode": "voyage",
+      "steps": [
+        {
+          "title": {
+            "ru": "Выход с рейда",
+            "en": "Leaving the roadstead"
+          },
+          "text": {
+            "ru": "26 июля (7 августа) 1803 года шлюпы вышли вместе. «Надеждой» командовал Крузенштерн, «Невой» Лисянский.",
+            "en": "Both vessels sailed on 26 July (7 August) 1803. Krusenstern commanded Nadezhda and Lisyansky commanded Neva."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-kru"
+          ],
+          "links": [
+            "science-kruzenshtern",
+            "science-lisyansky"
+          ],
+          "date": {
+            "os": "1803-07-26",
+            "ns": "1803-08-07"
+          },
+          "place": "science-kronstadt",
+          "type": "departure"
+        },
+        {
+          "title": {
+            "ru": "Балтика",
+            "en": "The Baltic"
+          },
+          "text": {
+            "ru": "Первая остановка маршрута после рейда. На следующем этапе суда шли к английскому побережью.",
+            "en": "This first stop after the roadstead was followed by the passage to England."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-kru"
+          ],
+          "links": [],
+          "date": {
+            "year": 1803
+          },
+          "place": "science-copenhagen",
+          "type": "visit"
+        },
+        {
+          "title": {
+            "ru": "Английский порт",
+            "en": "An English port"
+          },
+          "text": {
+            "ru": "Здесь путь двух шлюпов пересекается на карте с маршрутом другого исследователя. В 1836 году в Фалмут вернётся Дарвин.",
+            "en": "Here the two sloops’ route intersects with another traveller’s on the map. Darwin would come home to Falmouth in 1836."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-kru",
+            "science-src-darwin-land"
+          ],
+          "links": [
+            "science-beagle-route"
+          ],
+          "date": {
+            "year": 1803
+          },
+          "place": "science-falmouth",
+          "type": "visit"
+        },
+        {
+          "title": {
+            "ru": "Тенерифе",
+            "en": "Tenerife"
+          },
+          "text": {
+            "ru": "Найдите следующую остановку по другую сторону Атлантики.",
+            "en": "Find the next stop across the Atlantic."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-kru"
+          ],
+          "links": [],
+          "date": {
+            "year": 1803
+          },
+          "place": "science-tenerife",
+          "type": "visit"
+        },
+        {
+          "title": {
+            "ru": "Санта-Катарина",
+            "en": "Santa Catarina"
+          },
+          "text": {
+            "ru": "На «Неве» пришлось заменить две мачты. Обе команды ждали продолжения пути.",
+            "en": "Neva needed two replacement masts. Both crews waited to continue the voyage."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-kru"
+          ],
+          "links": [
+            "science-neva"
+          ],
+          "place": "science-santa-catarina",
+          "type": "visit"
+        },
+        {
+          "title": {
+            "ru": "Тихий океан. Развилка",
+            "en": "Pacific fork"
+          },
+          "text": {
+            "ru": "Теперь выберите «Неву». Она пойдёт к берегам Русской Америки, пока «Надежда» направляется на Камчатку.",
+            "en": "Choose Neva here. It will sail to Russian America as Nadezhda heads for Kamchatka."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-kru",
+            "science-src-kru-split"
+          ],
+          "links": [
+            "science-circumnavigation"
+          ],
+          "date": {
+            "year": 1804
+          },
+          "place": "science-hawaii",
+          "type": "junction"
+        },
+        {
+          "title": {
+            "ru": "Кадьяк",
+            "en": "Kodiak"
+          },
+          "text": {
+            "ru": "Здесь Лисянский уточнял очертания побережья. Проверьте, какой корабль в это время шёл к Японии.",
+            "en": "Lisyansky refined coastal charts here. Which ship was heading towards Japan during this part of the voyage?"
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-kru-split"
+          ],
+          "links": [
+            "science-lisyansky"
+          ],
+          "date": {
+            "year": 1804
+          },
+          "place": "science-kodiak",
+          "type": "visit"
+        },
+        {
+          "title": {
+            "ru": "Южный Китай",
+            "en": "South China"
+          },
+          "text": {
+            "ru": "После работы у берегов Аляски курс «Невы» вновь пересёкся с путём «Надежды» в Южном Китае.",
+            "en": "After the Alaska leg Neva rejoined Nadezhda in South China."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-kru-split",
+            "science-src-kru-macao"
+          ],
+          "links": [
+            "science-circumnavigation"
+          ],
+          "date": {
+            "year": 1805
+          },
+          "place": "science-pearl",
+          "type": "junction"
+        },
+        {
+          "title": {
+            "ru": "Возвращение «Невы»",
+            "en": "Neva returns"
+          },
+          "text": {
+            "ru": "«Нева» вернулась первой. Автор за свой счёт издал русское описание путешествия в 1812 году.",
+            "en": "Neva came home first. Its captain published the Russian account at his own expense in 1812."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-kru-rgo",
+            "science-src-lis-book"
+          ],
+          "links": [
+            "science-lisyansky-portrait",
+            "science-neva-book"
+          ],
+          "date": {
+            "year": 1806
+          },
+          "place": "science-kronstadt",
+          "type": "return"
+        }
+      ]
+    },
+    {
+      "id": "science-antarctica",
+      "title": {
+        "ru": "Антарктическая экспедиция. От рейда до льдов",
+        "en": "The Antarctic expedition. From roadstead to ice"
+      },
+      "text": {
+        "ru": "Сопоставьте позицию наблюдателя, карту и рисунок. Координаты локализуют наблюдение 1820 года. Атлас, опубликованный в 1831 году, показывает весь путь ретроспективно.",
+        "en": "Compare a ship’s position with a chart and a drawing. The coordinates locate an observation in 1820. The atlas, published in 1831, looks back on the voyage."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-ant",
+        "science-src-ant-dep",
+        "science-src-ant-nav",
+        "science-src-ant-home",
+        "science-src-ant-leaf"
+      ],
+      "links": [
+        "science-bellingshausen",
+        "science-lazarev",
+        "science-vostok",
+        "science-mirny",
+        "science-antarctic-atlas"
+      ],
+      "date": {
+        "year": 1819,
+        "endYear": 1821
+      },
+      "mode": "voyage",
+      "steps": [
+        {
+          "title": {
+            "ru": "Два командира",
+            "en": "Two captains"
+          },
+          "text": {
+            "ru": "4 (16) июля 1819 года Беллинсгаузен на «Востоке» и Лазарев на «Мирном» вышли из Кронштадта.",
+            "en": "On 4 (16) July 1819 Bellingshausen on Vostok and Lazarev on Mirny left Kronstadt."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-ant-dep"
+          ],
+          "links": [
+            "science-vostok",
+            "science-mirny"
+          ],
+          "date": {
+            "os": "1819-07-04",
+            "ns": "1819-07-16"
+          },
+          "place": "science-kronstadt",
+          "type": "departure"
+        },
+        {
+          "title": {
+            "ru": "Путь к бразильскому берегу",
+            "en": "Towards Brazil"
+          },
+          "text": {
+            "ru": "Сравните этот переход с маршрутом первой русской кругосветки. Бразильские остановки у экспедиций различаются.",
+            "en": "Compare this passage with the first Russian circumnavigation. The expeditions had different stops in Brazil."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-ant-dep",
+            "science-src-kru"
+          ],
+          "links": [
+            "science-santa-catarina"
+          ],
+          "date": {
+            "year": 1819
+          },
+          "place": "science-rio",
+          "type": "visit"
+        },
+        {
+          "title": {
+            "ru": "У ледяного барьера",
+            "en": "At the ice barrier"
+          },
+          "text": {
+            "ru": "16 (28) января 1820 года. Переведите долготу из градусов, минут и секунд в десятичную запись. Знак минус означает западную долготу.",
+            "en": "16 (28) January 1820. Convert longitude from degrees, minutes and seconds to decimal degrees. A minus sign indicates west longitude."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-ant-dep",
+            "science-src-ant-nav"
+          ],
+          "links": [
+            "science-ice-sighting"
+          ],
+          "date": {
+            "os": "1820-01-16",
+            "ns": "1820-01-28"
+          },
+          "place": "science-ice-edge",
+          "type": "observation"
+        },
+        {
+          "title": {
+            "ru": "Зимняя остановка",
+            "en": "A winter call"
+          },
+          "text": {
+            "ru": "За водой, дровами и продовольствием шлюпы зашли в Порт-Джексон. В Южном полушарии наступала зима.",
+            "en": "The vessels called at Port Jackson for water, firewood and provisions as southern winter approached."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-ant-nav"
+          ],
+          "links": [
+            "science-bellingshausen"
+          ],
+          "date": {
+            "year": 1820
+          },
+          "place": "science-port-jackson",
+          "type": "visit"
+        },
+        {
+          "title": {
+            "ru": "Снова в Кронштадте",
+            "en": "Back at Kronstadt"
+          },
+          "text": {
+            "ru": "Сопоставьте годы плавания с годом издания атласа. На его листе № 12 художник изобразил ледяные острова.",
+            "en": "Compare the voyage dates with the publication year of the atlas. Plate 12 depicts ice islands."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-ant-home",
+            "science-src-ant-leaf"
+          ],
+          "links": [
+            "science-antarctic-atlas"
+          ],
+          "date": {
+            "year": 1821
+          },
+          "place": "science-kronstadt",
+          "type": "return"
+        }
+      ]
+    },
+    {
+      "id": "science-beagle-route",
+      "title": {
+        "ru": "«Бигль». Путь в письмах",
+        "en": "Beagle. A voyage in letters"
+      },
+      "text": {
+        "ru": "Это выборка остановок, о которых мы узнаём из писем Дарвина. Поставьте рядом дату события и дату письма. На одном листе помещается несколько недель плавания.",
+        "en": "These are selected calls attested in Darwin’s correspondence. Compare the dates of travel and writing. A single page can hold weeks at sea."
+      },
+      "grade": "S",
+      "sources": [
+        "science-src-darwin-log",
+        "science-src-darwin-sea",
+        "science-src-darwin-land"
+      ],
+      "links": [
+        "science-darwin",
+        "science-microscope",
+        "science-origin"
+      ],
+      "date": {
+        "year": 1831,
+        "endYear": 1836
+      },
+      "mode": "voyage",
+      "steps": [
+        {
+          "title": {
+            "ru": "Плимут",
+            "en": "Plymouth"
+          },
+          "text": {
+            "ru": "После нескольких задержек «Бигль» вышел в море 27 декабря 1831 года. Музей в Даун-хаусе связывает с плаванием карманный микроскоп.",
+            "en": "After several delays Beagle sailed on 27 December 1831. The Down House collection links a pocket microscope to this voyage."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-darwin-log",
+            "science-src-darwin-home"
+          ],
+          "links": [
+            "science-microscope"
+          ],
+          "date": {
+            "ns": "1831-12-27"
+          },
+          "place": "science-plymouth",
+          "type": "departure"
+        },
+        {
+          "title": {
+            "ru": "Галапагосы",
+            "en": "Galápagos"
+          },
+          "text": {
+            "ru": "В декабрьском письме Кэролайн Дарвин вспоминает, откуда отправил ей предыдущую весточку.",
+            "en": "In his December letter to Caroline, Darwin recalls where he last wrote to her."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-darwin-sea"
+          ],
+          "links": [
+            "science-darwin"
+          ],
+          "date": {
+            "year": 1835
+          },
+          "place": "science-galapagos",
+          "type": "visit"
+        },
+        {
+          "title": {
+            "ru": "Островная остановка",
+            "en": "An island call"
+          },
+          "text": {
+            "ru": "Десять дней на Таити после двадцати пяти в море. Сравните продолжительность стоянки и перехода.",
+            "en": "Ten days at Tahiti followed twenty-five at sea. Compare the duration of the visit with the passage."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-darwin-log",
+            "science-src-darwin-sea"
+          ],
+          "links": [
+            "science-darwin"
+          ],
+          "date": {
+            "year": 1835
+          },
+          "place": "science-tahiti",
+          "type": "visit"
+        },
+        {
+          "title": {
+            "ru": "Письмо сестре",
+            "en": "A letter to his sister"
+          },
+          "text": {
+            "ru": "В начале письма Дарвин объясняет, почему именно сейчас решил написать. В Англию уходит китобойное судно.",
+            "en": "Darwin opens by explaining why he can send a letter now. A whaling vessel is sailing for England."
+          },
+          "grade": "V",
+          "sources": [
+            "science-src-darwin-sea"
+          ],
+          "links": [
+            "science-darwin"
+          ],
+          "date": {
+            "ns": "1835-12-27"
+          },
+          "place": "science-bay-of-islands",
+          "type": "document"
+        },
+        {
+          "title": {
+            "ru": "Высадка в Фалмуте",
+            "en": "Landing at Falmouth"
+          },
+          "text": {
+            "ru": "Дата возвращения в Англию — 2 октября 1836 года. В письме Джозайе Уэджвуду Дарвин назвал порт и день недели.",
+            "en": "Darwin returned to England on 2 October 1836. His letter to Josiah Wedgwood names the port and the day of the week."
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-darwin-log",
+            "science-src-darwin-land"
+          ],
+          "links": [
+            "science-origin"
+          ],
+          "date": {
+            "ns": "1836-10-02"
+          },
+          "place": "science-falmouth",
+          "type": "return"
+        }
+      ]
+    }
+  ]
+}

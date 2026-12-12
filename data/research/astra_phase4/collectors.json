@@ -1,0 +1,1487 @@
+{
+  "version": "1.0",
+  "module": "collectors",
+  "sources": [
+    {
+      "id": "collectors-cat-b",
+      "title": "ГМИИ им. А. С. Пушкина. Клод Моне. Бульвар Капуцинок в Париже",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78223",
+      "locator": "Ж-3397 · музейный номер, датировка, материал, поступление"
+    },
+    {
+      "id": "collectors-cat-m",
+      "title": "ГМИИ им. А. С. Пушкина. Клод Моне. Стог сена около Живерни",
+      "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78226",
+      "locator": "Ж-3398 · датировка 1884–1889, поступление"
+    },
+    {
+      "id": "collectors-cat-s",
+      "title": "Государственный Эрмитаж. Клод Моне. Стог сена в Живерни",
+      "url": "https://hermitagemuseum.org/digital-collection/28486",
+      "locator": "ГЭ-6563 · поступление и местоположение. Индексированная запись, печатная сверка № 208"
+    },
+    {
+      "id": "collectors-book",
+      "title": "The State Hermitage, vol. 2. Claude Monet, no. 208",
+      "url": "https://www.hermitagemuseum.org/uploads/files/publications/d41d8cd98f00b204e9800998ecf8427e1731921599.pdf#page=149",
+      "locator": "С. 266–267, № 208, инв. 6563, Provenance"
+    },
+    {
+      "id": "collectors-archive",
+      "title": "ГМИИ. Коллекция материалов И. А. Морозова в Отделе рукописей",
+      "url": "https://artmaecenas.pushkinmuseum.art/htstory/meterial_collection_morozov.php",
+      "locator": "Пункт 3. Каталог галереи Дюран-Рюэля за 19–31 марта 1906, позиции 7 и 17, пометы владельца"
+    },
+    {
+      "id": "collectors-old",
+      "title": "ГМИИ. Меценаты современного искусства. Бульвар капуцинок в Париже",
+      "url": "https://artmaecenas.pushkinmuseum.art/data/authors/m/monet_claude/boulevar_des_capucines.php",
+      "locator": "Последний абзац о переходе из собрания Фора к Морозову"
+    },
+    {
+      "id": "collectors-new-b",
+      "title": "Музей нового западного искусства. Бульвар капуцинок",
+      "url": "https://www.newestmuseum.ru/data/authors/m/monet_claude/boulevar_des_capucines.php",
+      "locator": "ГМНЗИ 369. Происхождение и последний абзац описания"
+    },
+    {
+      "id": "collectors-new-m",
+      "title": "Музей нового западного искусства. Стог сена около Живерни",
+      "url": "https://www.newestmuseum.ru/data/authors/m/monet_claude/haystack_at_giverny.php",
+      "locator": "ГМНЗИ 370. Происхождение и датировка"
+    },
+    {
+      "id": "collectors-year",
+      "title": "Музей нового западного искусства. Хроника 1907 года",
+      "url": "https://www.newestmuseum.ru/history/chronology/1892-1917/1907/index.php?lang=ru",
+      "locator": "Приобретения И. А. Морозова. Абзац о Дюран-Рюэле"
+    },
+    {
+      "id": "collectors-nadar",
+      "title": "Nelson-Atkins Museum of Art. French Paintings and Pastels. Boulevard des Capucines",
+      "url": "https://nelson-atkins.org/fpc/catalogue/impressionism/626/",
+      "locator": "Catalogue entry, fig. 1 and notes 1, 5. Comparison with the horizontal Pushkin painting"
+    },
+    {
+      "id": "collectors-list",
+      "title": "ГМИИ. Перечень экспонатов Галереи искусства стран Европы и Америки XIX–XX веков",
+      "url": "https://pushkinmuseum.art/museum/buildings/gallery/22691_eksponati_galereya.pdf#page=5",
+      "locator": "Раздел «Зал 14», строки о Моне. Проверять при планировании визита"
+    },
+    {
+      "id": "collectors-addr",
+      "title": "ГМИИ. Архитектурная доступность",
+      "url": "https://pushkinmuseum.art/visitors/accessible_museum/mobility/index.php?lang=ru",
+      "locator": "Строки для главного здания и Галереи"
+    },
+    {
+      "id": "collectors-entry",
+      "title": "Эрмитаж. Посещение Главного штаба",
+      "url": "https://hermitagemuseum.org/visitus/recommended-trips/for-disabled/disable_generalstaff/",
+      "locator": "Вход в музей с Дворцовой площади"
+    },
+    {
+      "id": "collectors-mor",
+      "title": "ГМИИ. История художественной коллекции И. А. Морозова",
+      "url": "https://artmaecenas.pushkinmuseum.art/htstory/history_morosov.php",
+      "locator": "О доме на Пречистенке, приобретённом в 1899 году"
+    },
+    {
+      "id": "collectors-sh",
+      "title": "ГМИИ. С. И. Щукин. Собрание",
+      "url": "https://artmaecenas.pushkinmuseum.art/schukin_family/schukin_si/",
+      "locator": "Воскресные посещения и национализация галереи в 1918 году"
+    },
+    {
+      "id": "collectors-ors",
+      "title": "Musée d’Orsay. 17 février 1886, Giverny, à Théodore Duret",
+      "url": "https://www.musee-orsay.fr/en/artworks/17-fevrier-1886-giverny-theodore-duret-255307",
+      "locator": "A 3225. Place of conservation, History – Provenance, Chillaz 1997 p. 351"
+    },
+    {
+      "id": "collectors-lvr",
+      "title": "Musée du Louvre. Lettre autographe de Claude Monet à Théodore Duret",
+      "url": "https://collections.louvre.fr/ark:/53355/cl020512039",
+      "locator": "A 3225, recto. Historique de l’œuvre, Réserve des autographes BSb16L77"
+    },
+    {
+      "id": "collectors-rg",
+      "title": "Президентская библиотека. Здание Сената и Синода",
+      "url": "https://static.prlib.ru/senat_sinod/03.html",
+      "locator": "Образование Ленинградского центрального исторического архива и название с 1992 года"
+    },
+    {
+      "id": "collectors-addr-rg",
+      "title": "Росархив. Открытие выставки к 300-летию Российской империи",
+      "url": "https://archives.gov.ru/printpdf/press/13-10-2021-vystavka-spb-300-let-rossiyskoy-imperii.shtml#page=1",
+      "locator": "С. 1. Адрес выставочного зала РГИА"
+    },
+    {
+      "id": "collectors-geo-rg",
+      "title": "РГИА · юридический адрес учреждения",
+      "url": "https://fgurgia.ru/info/1507907",
+      "locator": "Официальная карточка архива 1507907. Строка «Юридический адрес», 195112, Санкт-Петербург, Заневский пр., д. 36.",
+      "access": "opened"
+    },
+    {
+      "id": "collectors-gm",
+      "title": "Académie des beaux-arts. La Maison et les jardins de Claude Monet",
+      "url": "https://www.academiedesbeauxarts.fr/la-maison-et-les-jardins-de-claude-monet-giverny",
+      "locator": "Ouverture du domaine au public et adresse"
+    },
+    {
+      "id": "collectors-gm2",
+      "title": "Académie des beaux-arts. La Fondation Claude Monet à Giverny",
+      "url": "https://www.academiedesbeauxarts.fr/en/node/1991",
+      "locator": "Legs de Michel Monet"
+    },
+    {
+      "id": "collectors-pot",
+      "title": "Благотворительный фонд Владимира Потанина. Отчёт за 2024 год",
+      "url": "https://fondpotanin.ru/upload/iblock/50d/vvg22d9qyoi60319pr67x3cse6nrp50c.pdf#page=1",
+      "locator": "С. 1. Регистрация фонда и адрес на бланке"
+    },
+    {
+      "id": "collectors-pot2",
+      "title": "Благотворительный фонд Владимира Потанина. История",
+      "url": "https://fondpotanin.ru/about/history/",
+      "locator": "1999, 2003, 2005. Программа поддержки сотрудников Эрмитажа"
+    }
+  ],
+  "places": [
+    {
+      "id": "collectors-atelier",
+      "title": {
+        "ru": "Окна ателье Надара",
+        "en": "Nadar’s studio windows"
+      },
+      "text": {
+        "ru": "С верхнего этажа видны и шляпы мужчин на балконе, и толпа внизу. Сравните два холста с одного адреса. В Москве хранится горизонтальный вариант.",
+        "en": "Look from the upper storey at the hats on the balcony and the crowd below. Two canvases share this address. The horizontal one is in Moscow."
+      },
+      "sources": [
+        "collectors-nadar",
+        "collectors-old"
+      ],
+      "links": [
+        "art-monet",
+        "collectors-boulevard"
+      ],
+      "grade": "S",
+      "address": "35 boulevard des Capucines, Paris",
+      "geo": {
+        "lat": 48.87024,
+        "lon": 2.32996,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "basis": "reconstruction"
+    },
+    {
+      "id": "collectors-giverny",
+      "title": {
+        "ru": "Живерни",
+        "en": "Giverny"
+      },
+      "text": {
+        "ru": "Моне датирует здесь письмо Дюре. В окрестностях ищут мотивы двух пейзажей. Место, где стоял мольберт, неизвестно.",
+        "en": "Monet dated a letter to Duret here. The landscape titles lead us to the surrounding fields. The position of the easel is unknown."
+      },
+      "sources": [
+        "collectors-cat-s",
+        "collectors-cat-m",
+        "collectors-ors"
+      ],
+      "links": [
+        "art-monet",
+        "collectors-hay-m",
+        "collectors-hay-s",
+        "collectors-letter"
+      ],
+      "grade": "S",
+      "address": "Giverny, Eure, France",
+      "geo": {
+        "lat": 49.0766,
+        "lon": 1.529,
+        "precision": "city",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "basis": "reconstruction"
+    },
+    {
+      "id": "collectors-paris",
+      "title": {
+        "ru": "Париж, рынок искусства",
+        "en": "Paris art market"
+      },
+      "text": {
+        "ru": "Одна точка для сделок и показов в Париже, если по документу нельзя указать конкретную дверь.",
+        "en": "A city marker for Paris transactions and exhibitions without a verified street entrance."
+      },
+      "sources": [
+        "collectors-archive",
+        "collectors-new-b",
+        "collectors-lvr"
+      ],
+      "links": [
+        "art-morozov"
+      ],
+      "grade": "S",
+      "address": "Paris, France",
+      "geo": {
+        "lat": 48.857,
+        "lon": 2.352,
+        "precision": "city",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "basis": "reconstruction"
+    },
+    {
+      "id": "collectors-mansion",
+      "title": {
+        "ru": "Коллекция на Пречистенке",
+        "en": "The Prechistenka collection"
+      },
+      "text": {
+        "ru": "В 1899 году Иван Морозов купил дом. После переделки интерьеров здесь оставалось частное собрание. Сегодня знакомство с двумя полотнами продолжается на Волхонке.",
+        "en": "Ivan Morozov bought the house in 1899. After the alterations its collection was still private. Two of its paintings can now be traced to Volkhonka."
+      },
+      "sources": [
+        "collectors-mor",
+        "collectors-archive",
+        "collectors-list"
+      ],
+      "links": [
+        "art-morozov",
+        "collectors-boulevard",
+        "collectors-hay-m"
+      ],
+      "grade": "S",
+      "address": "Москва, ул. Пречистенка, 21",
+      "geo": {
+        "lat": 55.7409,
+        "lon": 37.593,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "basis": "reconstruction"
+    },
+    {
+      "id": "collectors-house",
+      "title": {
+        "ru": "Воскресенья у Щукина",
+        "en": "Sundays at Shchukin’s"
+      },
+      "text": {
+        "ru": "С 1909 года хозяин сам водил по воскресеньям посетителей по дому. Сравните условия доступа к коллекциям Щукина и Морозова.",
+        "en": "From 1909 the owner led visitors through the house on Sundays. Compare access to the Shchukin and Morozov collections."
+      },
+      "sources": [
+        "collectors-sh",
+        "collectors-mor"
+      ],
+      "links": [
+        "art-shchukin",
+        "collectors-hay-s"
+      ],
+      "grade": "S",
+      "address": "Москва, Большой Знаменский переулок",
+      "geo": {
+        "lat": 55.7491,
+        "lon": 37.6041,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "basis": "reconstruction"
+    },
+    {
+      "id": "collectors-gallery",
+      "title": {
+        "ru": "Галерея на Волхонке",
+        "en": "The gallery on Volkhonka"
+      },
+      "text": {
+        "ru": "У ГМИИ несколько адресов. В перечне зала 14 найдите два полотна из собрания Ивана Морозова. Перед визитом уточните развеску.",
+        "en": "The Pushkin Museum has several buildings. Find the two Morozov paintings in the list for Room 14. Check the current hang before visiting."
+      },
+      "sources": [
+        "collectors-list",
+        "collectors-addr"
+      ],
+      "links": [
+        "inst-pushkin-museum",
+        "collectors-boulevard",
+        "collectors-hay-m"
+      ],
+      "grade": "S",
+      "address": "Москва, ул. Волхонка, 14",
+      "geo": {
+        "lat": 55.7472,
+        "lon": 37.6038,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "basis": "reconstruction"
+    },
+    {
+      "id": "collectors-staff",
+      "title": {
+        "ru": "Главный штаб",
+        "en": "General Staff Building"
+      },
+      "text": {
+        "ru": "В карточке эрмитажного «Стога» указан зал 403 в Главном штабе. Вход со стороны Дворцовой площади.",
+        "en": "The Hermitage lists its Haystack in Room 403 of the General Staff Building. The entrance faces Palace Square."
+      },
+      "sources": [
+        "collectors-cat-s",
+        "collectors-entry"
+      ],
+      "links": [
+        "inst-hermitage",
+        "collectors-hay-s"
+      ],
+      "grade": "S",
+      "address": "Санкт-Петербург, Дворцовая пл., 6/8",
+      "geo": {
+        "lat": 59.93855,
+        "lon": 30.31836,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "basis": "reconstruction"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "collectors-boulevard",
+      "title": {
+        "ru": "Бульвар Капуцинок в Париже",
+        "en": "Boulevard des Capucines, Paris"
+      },
+      "text": {
+        "ru": "Край холста обрезает две фигуры на балконе. Чтобы отличить московскую версию от картины в Канзас-Сити, проверьте и направление холста, и номер.",
+        "en": "Two figures on the balcony are cut by the frame. To distinguish the Moscow version from the one in Kansas City, check both orientation and inventory number."
+      },
+      "sources": [
+        "collectors-cat-b",
+        "collectors-nadar",
+        "collectors-old"
+      ],
+      "links": [
+        "art-monet",
+        "inst-pushkin-museum",
+        "collectors-atelier",
+        "collectors-trail-boulevard"
+      ],
+      "grade": "V",
+      "medium": "painting",
+      "holder": "inst-pushkin-museum",
+      "creation": "collectors-atelier",
+      "inventory": "Ж-3397",
+      "catalog": "collectors-cat-b",
+      "formerInventory": {
+        "GMNZI": "369"
+      },
+      "display": {
+        "place": "collectors-gallery",
+        "room": "14",
+        "sources": [
+          "collectors-list"
+        ],
+        "status": "published-listing",
+        "live": false
+      },
+      "date": {
+        "year": 1873
+      }
+    },
+    {
+      "id": "collectors-hay-m",
+      "title": {
+        "ru": "Стог сена около Живерни",
+        "en": "Haystack near Giverny"
+      },
+      "text": {
+        "ru": "У Морозова это № 17 в каталоге выставки, позднее № 370 в ГМНЗИ. В музейной базе дата шире, чем в описи выставочного каталога.",
+        "en": "Morozov marked no. 17 in an exhibition catalogue. Later the painting was no. 370 at the State Museum of New Western Art. The museum record gives a broader date range than the exhibition inventory."
+      },
+      "sources": [
+        "collectors-cat-m",
+        "collectors-new-m",
+        "collectors-archive"
+      ],
+      "links": [
+        "art-monet",
+        "inst-pushkin-museum",
+        "collectors-giverny",
+        "collectors-trail-hay-m"
+      ],
+      "grade": "V",
+      "medium": "painting",
+      "holder": "inst-pushkin-museum",
+      "creation": "collectors-giverny",
+      "inventory": "Ж-3398",
+      "catalog": "collectors-cat-m",
+      "formerInventory": {
+        "GMNZI": "370"
+      },
+      "display": {
+        "place": "collectors-gallery",
+        "room": "14",
+        "sources": [
+          "collectors-list"
+        ],
+        "status": "published-listing",
+        "live": false
+      },
+      "date": {
+        "year": 1884,
+        "endYear": 1889
+      }
+    },
+    {
+      "id": "collectors-hay-s",
+      "title": {
+        "ru": "Стог сена в Живерни",
+        "en": "Haystack at Giverny"
+      },
+      "text": {
+        "ru": "Вглядитесь в цвет пасмурного дня. Дальше проследите пейзаж через собрание Сергея Щукина. В Эрмитаж он поступил за семнадцать лет до передачи другого «Стога» в ГМИИ.",
+        "en": "Study the colours of an overcast day. Trace the landscape through Sergei Shchukin’s collection. It entered the Hermitage seventeen years before the other Haystack came to the Pushkin."
+      },
+      "sources": [
+        "collectors-cat-s",
+        "collectors-book",
+        "collectors-cat-m"
+      ],
+      "links": [
+        "art-monet",
+        "inst-hermitage",
+        "collectors-giverny",
+        "collectors-trail-hay-s"
+      ],
+      "grade": "V",
+      "medium": "painting",
+      "holder": "inst-hermitage",
+      "creation": "collectors-giverny",
+      "inventory": "ГЭ-6563",
+      "catalog": "collectors-cat-s",
+      "display": {
+        "place": "collectors-staff",
+        "room": "403",
+        "sources": [
+          "collectors-cat-s"
+        ],
+        "status": "published-listing",
+        "live": false
+      },
+      "date": {
+        "year": 1886
+      }
+    },
+    {
+      "id": "collectors-letter",
+      "title": {
+        "ru": "Письмо Теодору Дюре",
+        "en": "Letter to Théodore Duret"
+      },
+      "text": {
+        "ru": "На двух страницах стоит подпись Моне. Письмо входит в собрание Орсе и хранится в отделе графики Лувра. Шифр хранения BSb16L77 ведёт к тому же предмету.",
+        "en": "Two pages carry Monet’s signature. The letter belongs to the Orsay collection and is held by the Louvre’s Department of Prints and Drawings. Shelfmark BSb16L77 identifies the same object."
+      },
+      "sources": [
+        "collectors-ors",
+        "collectors-lvr"
+      ],
+      "links": [
+        "art-monet",
+        "inst-orsay",
+        "collectors-giverny",
+        "collectors-trail-letter"
+      ],
+      "grade": "V",
+      "medium": "letter",
+      "holder": "inst-orsay",
+      "creation": "collectors-giverny",
+      "inventory": "A 3225",
+      "catalog": "collectors-ors",
+      "custodian": "inst-louvre",
+      "display": {
+        "status": "by-appointment",
+        "place": "inst-louvre",
+        "sources": [
+          "collectors-lvr"
+        ],
+        "live": false
+      },
+      "date": {
+        "ns": "1886-02-17"
+      }
+    }
+  ],
+  "provenance_trails": [
+    {
+      "id": "collectors-trail-boulevard",
+      "title": {
+        "ru": "Бульвар, балкон и две версии",
+        "en": "A boulevard, a balcony and two versions"
+      },
+      "text": {
+        "ru": "Где Морозов отметил парижский бульвар? Пометы на каталоге дают след за год до покупки.",
+        "en": "Where did Morozov encounter the Paris boulevard? His annotations provide a lead a year before the purchase."
+      },
+      "sources": [
+        "collectors-archive",
+        "collectors-old",
+        "collectors-new-b",
+        "collectors-cat-b"
+      ],
+      "links": [
+        "collectors-boulevard",
+        "art-morozov",
+        "collectors-discrepancy"
+      ],
+      "grade": "S",
+      "artifact": "collectors-boulevard",
+      "steps": [
+        {
+          "title": {
+            "ru": "Место художника",
+            "en": "The artist’s viewpoint"
+          },
+          "text": {
+            "ru": "Из окна видна диагональ бульвара. Примите 1873 год по московской описи. Сравнительное исследование допускает и начало 1874 года.",
+            "en": "The boulevard cuts diagonally across the view. Moscow dates the painting to 1873. A comparative study also allows early 1874."
+          },
+          "sources": [
+            "collectors-cat-b",
+            "collectors-nadar"
+          ],
+          "links": [
+            "art-monet"
+          ],
+          "grade": "S",
+          "type": "creation",
+          "place": "collectors-atelier",
+          "date": {
+            "year": 1873
+          }
+        },
+        {
+          "title": {
+            "ru": "Бывшая мастерская стала залом",
+            "en": "The former studio becomes a gallery"
+          },
+          "text": {
+            "ru": "Какой вариант показывали на первой выставке импрессионистов? Сопоставление с рецензией Фредерика Уэдмора поддерживает горизонтальный холст.",
+            "en": "Which version appeared in the first Impressionist exhibition? A comparison with Frederick Wedmore’s review favours the horizontal canvas."
+          },
+          "sources": [
+            "collectors-nadar",
+            "collectors-old"
+          ],
+          "links": [],
+          "grade": "S",
+          "type": "exhibition",
+          "place": "collectors-atelier",
+          "date": {
+            "year": 1874
+          }
+        },
+        {
+          "title": {
+            "ru": "У певца Жана-Батиста Фора",
+            "en": "With singer Jean-Baptiste Faure"
+          },
+          "text": {
+            "ru": "Источники согласны в годе покупки. В какой месяц она состоялась, остаётся вопросом.",
+            "en": "The sources agree on the year of the purchase. The month remains in dispute."
+          },
+          "sources": [
+            "collectors-nadar",
+            "collectors-new-b",
+            "collectors-old"
+          ],
+          "links": [],
+          "grade": "S",
+          "type": "ownership",
+          "place": "collectors-paris",
+          "date": {
+            "year": 1874
+          }
+        },
+        {
+          "title": {
+            "ru": "Отметка у № 7",
+            "en": "Check entry 7"
+          },
+          "text": {
+            "ru": "В каталоге семнадцати работ Моне из собрания Фора, выставленных у Дюран-Рюэля, Морозов отметил эту позицию. Помета не удостоверяет платёж.",
+            "en": "Morozov marked this item in the catalogue of seventeen Monets from Faure’s collection shown by Durand-Ruel. A note alone does not establish payment."
+          },
+          "sources": [
+            "collectors-archive"
+          ],
+          "links": [
+            "art-morozov"
+          ],
+          "grade": "S",
+          "type": "exhibition",
+          "place": "collectors-paris",
+          "date": {
+            "year": 1906,
+            "month": 3
+          }
+        },
+        {
+          "title": {
+            "ru": "Покупатель и продавец",
+            "en": "Buyer and seller"
+          },
+          "text": {
+            "ru": "Иван Морозов приобрёл полотно у Поля Дюран-Рюэля в Париже.",
+            "en": "Ivan Morozov acquired the work from Paul Durand-Ruel in Paris."
+          },
+          "sources": [
+            "collectors-new-b",
+            "collectors-archive"
+          ],
+          "links": [
+            "art-morozov"
+          ],
+          "grade": "S",
+          "type": "acquisition",
+          "place": "collectors-paris",
+          "date": {
+            "year": 1907
+          }
+        },
+        {
+          "title": {
+            "ru": "Московская коллекция",
+            "en": "Moscow collection"
+          },
+          "text": {
+            "ru": "На Пречистенке картина вошла в домашнее собрание. Дата доставки не установлена.",
+            "en": "The painting joined the private collection on Prechistenka. Its delivery date is unknown."
+          },
+          "sources": [
+            "collectors-new-b",
+            "collectors-mor"
+          ],
+          "links": [
+            "art-morozov"
+          ],
+          "grade": "S",
+          "type": "collection",
+          "place": "collectors-mansion"
+        },
+        {
+          "title": {
+            "ru": "Второй музей",
+            "en": "Second Museum"
+          },
+          "text": {
+            "ru": "С 1919 года в цепочке владельцев указан 2-й Музей новой западной живописи.",
+            "en": "The register lists the Second Museum of New Western Painting from 1919."
+          },
+          "sources": [
+            "collectors-new-b"
+          ],
+          "links": [],
+          "grade": "S",
+          "type": "custody",
+          "place": "collectors-mansion",
+          "date": {
+            "year": 1919
+          }
+        },
+        {
+          "title": {
+            "ru": "Смена учёта",
+            "en": "Change of register"
+          },
+          "text": {
+            "ru": "При объединении собраний начинается история ГМНЗИ. В его реестре у картины номер 369. Отдельная перевозка в этот день не установлена.",
+            "en": "The combined collections formed the State Museum of New Western Art. Its register records this painting as 369. This change alone does not date a physical move."
+          },
+          "sources": [
+            "collectors-new-b",
+            "collectors-old"
+          ],
+          "links": [],
+          "grade": "S",
+          "type": "registration",
+          "place": null,
+          "date": {
+            "year": 1923
+          }
+        },
+        {
+          "title": {
+            "ru": "Запись в ГМИИ",
+            "en": "Accession at the Pushkin"
+          },
+          "text": {
+            "ru": "В строке поступления стоит 1948 год. Музейный номер отличается от старого шифра ГМНЗИ.",
+            "en": "The accession field gives 1948. The museum number differs from the earlier one."
+          },
+          "sources": [
+            "collectors-cat-b",
+            "collectors-new-b"
+          ],
+          "links": [],
+          "grade": "V",
+          "type": "accession",
+          "place": "inst-pushkin-museum",
+          "date": {
+            "year": 1948
+          }
+        },
+        {
+          "title": {
+            "ru": "По музейному перечню",
+            "en": "In the museum list"
+          },
+          "text": {
+            "ru": "Полотно числится в перечне зала 14. Развеска меняется.",
+            "en": "The gallery list places the painting in Room 14. Displays change."
+          },
+          "sources": [
+            "collectors-list",
+            "collectors-addr"
+          ],
+          "links": [
+            "inst-pushkin-museum"
+          ],
+          "grade": "S",
+          "type": "display",
+          "place": "collectors-gallery"
+        }
+      ],
+      "gaps": {
+        "ru": "Нужен счёт за 1907 год. Точный момент перехода от Фора к галерее не установлен.",
+        "en": "The 1907 invoice is needed. The exact transfer date from Faure to the dealer is unknown."
+      }
+    },
+    {
+      "id": "collectors-trail-hay-m",
+      "title": {
+        "ru": "Из каталога Фора в ГМИИ",
+        "en": "From Faure’s catalogue to the Pushkin"
+      },
+      "text": {
+        "ru": "Три последовательных номера помогают проследить один холст через разные описи.",
+        "en": "Three successive numbers trace a single canvas through different registers."
+      },
+      "sources": [
+        "collectors-archive",
+        "collectors-new-m",
+        "collectors-cat-m"
+      ],
+      "links": [
+        "collectors-hay-m",
+        "art-morozov",
+        "collectors-hay-s"
+      ],
+      "grade": "S",
+      "artifact": "collectors-hay-m",
+      "steps": [
+        {
+          "title": {
+            "ru": "У Живерни",
+            "en": "Near Giverny"
+          },
+          "text": {
+            "ru": "Границы периода берём из инвентарной записи. Заглавие указывает район мотива.",
+            "en": "The record supplies a date range. The title locates the motif only approximately."
+          },
+          "sources": [
+            "collectors-cat-m"
+          ],
+          "links": [
+            "art-monet"
+          ],
+          "grade": "S",
+          "type": "creation",
+          "place": "collectors-giverny",
+          "date": {
+            "year": 1884,
+            "endYear": 1889
+          }
+        },
+        {
+          "title": {
+            "ru": "Собрание Фора",
+            "en": "Faure collection"
+          },
+          "text": {
+            "ru": "Происхождение прослежено до Жана-Батиста Фора. Год первой покупки в записи отсутствует.",
+            "en": "The chain goes back to Jean-Baptiste Faure. The record does not date his purchase."
+          },
+          "sources": [
+            "collectors-new-m"
+          ],
+          "links": [],
+          "grade": "S",
+          "type": "ownership",
+          "place": "collectors-paris"
+        },
+        {
+          "title": {
+            "ru": "Отметка у № 17",
+            "en": "Check entry 17"
+          },
+          "text": {
+            "ru": "В каталоге семнадцати работ Моне из собрания Фора, выставленных у Дюран-Рюэля, Морозов отметил эту позицию. Помета не удостоверяет платёж.",
+            "en": "Morozov marked this item in the catalogue of seventeen Monets from Faure’s collection shown by Durand-Ruel. A note alone does not establish payment."
+          },
+          "sources": [
+            "collectors-archive"
+          ],
+          "links": [
+            "art-morozov"
+          ],
+          "grade": "S",
+          "type": "exhibition",
+          "place": "collectors-paris",
+          "date": {
+            "year": 1906,
+            "month": 3
+          }
+        },
+        {
+          "title": {
+            "ru": "Покупатель и продавец",
+            "en": "Buyer and seller"
+          },
+          "text": {
+            "ru": "Иван Морозов приобрёл полотно у Поля Дюран-Рюэля в Париже.",
+            "en": "Ivan Morozov acquired the work from Paul Durand-Ruel in Paris."
+          },
+          "sources": [
+            "collectors-new-m",
+            "collectors-archive"
+          ],
+          "links": [
+            "art-morozov"
+          ],
+          "grade": "S",
+          "type": "acquisition",
+          "place": "collectors-paris",
+          "date": {
+            "year": 1907
+          }
+        },
+        {
+          "title": {
+            "ru": "Московская коллекция",
+            "en": "Moscow collection"
+          },
+          "text": {
+            "ru": "На Пречистенке картина вошла в домашнее собрание. Дата доставки не установлена.",
+            "en": "The painting joined the private collection on Prechistenka. Its delivery date is unknown."
+          },
+          "sources": [
+            "collectors-new-m",
+            "collectors-mor"
+          ],
+          "links": [
+            "art-morozov"
+          ],
+          "grade": "S",
+          "type": "collection",
+          "place": "collectors-mansion"
+        },
+        {
+          "title": {
+            "ru": "Второй музей",
+            "en": "Second Museum"
+          },
+          "text": {
+            "ru": "С 1919 года в цепочке владельцев указан 2-й Музей новой западной живописи.",
+            "en": "The register lists the Second Museum of New Western Painting from 1919."
+          },
+          "sources": [
+            "collectors-new-m"
+          ],
+          "links": [],
+          "grade": "S",
+          "type": "custody",
+          "place": "collectors-mansion",
+          "date": {
+            "year": 1919
+          }
+        },
+        {
+          "title": {
+            "ru": "Смена учёта",
+            "en": "Change of register"
+          },
+          "text": {
+            "ru": "При объединении собраний начинается история ГМНЗИ. В его реестре у картины номер 370. Отдельная перевозка в этот день не установлена.",
+            "en": "The combined collections formed the State Museum of New Western Art. Its register records this painting as 370. This change alone does not date a physical move."
+          },
+          "sources": [
+            "collectors-new-m",
+            "collectors-old"
+          ],
+          "links": [],
+          "grade": "S",
+          "type": "registration",
+          "place": null,
+          "date": {
+            "year": 1923
+          }
+        },
+        {
+          "title": {
+            "ru": "Запись в ГМИИ",
+            "en": "Accession at the Pushkin"
+          },
+          "text": {
+            "ru": "В строке поступления стоит 1948 год. Музейный номер отличается от старого шифра ГМНЗИ.",
+            "en": "The accession field gives 1948. The museum number differs from the earlier one."
+          },
+          "sources": [
+            "collectors-cat-m",
+            "collectors-new-m"
+          ],
+          "links": [],
+          "grade": "V",
+          "type": "accession",
+          "place": "inst-pushkin-museum",
+          "date": {
+            "year": 1948
+          }
+        },
+        {
+          "title": {
+            "ru": "По музейному перечню",
+            "en": "In the museum list"
+          },
+          "text": {
+            "ru": "Полотно числится в перечне зала 14. Развеска меняется.",
+            "en": "The gallery list places the painting in Room 14. Displays change."
+          },
+          "sources": [
+            "collectors-list",
+            "collectors-addr"
+          ],
+          "links": [
+            "inst-pushkin-museum"
+          ],
+          "grade": "S",
+          "type": "display",
+          "place": "collectors-gallery"
+        }
+      ],
+      "gaps": {
+        "ru": "Год приобретения Фором и точка создания не установлены. Дату 1889 из описи выставки не навязываем современной карточке.",
+        "en": "Faure’s acquisition year and the precise site are unknown. The exhibition date of 1889 does not narrow the museum range."
+      }
+    },
+    {
+      "id": "collectors-trail-hay-s",
+      "title": {
+        "ru": "По следу подписи",
+        "en": "Following the signature"
+      },
+      "text": {
+        "ru": "В печатном каталоге воспроизведена нижняя правая подпись с годом. Она помогает отделить эту работу от более поздней серии.",
+        "en": "The print catalogue records a signature and date at lower right. Use them to distinguish this work from the later series."
+      },
+      "sources": [
+        "collectors-book",
+        "collectors-cat-s"
+      ],
+      "links": [
+        "collectors-hay-s",
+        "art-shchukin",
+        "collectors-hay-m"
+      ],
+      "grade": "S",
+      "artifact": "collectors-hay-s",
+      "steps": [
+        {
+          "title": {
+            "ru": "Дата на холсте",
+            "en": "A date on canvas"
+          },
+          "text": {
+            "ru": "В каталоге к записи 208 указаны последние цифры года 86 рядом с именем художника. Склон у Живерни локализован лишь приблизительно.",
+            "en": "Entry 208 records the digits 86 next to the painter’s name. The slope near Giverny is located only approximately."
+          },
+          "sources": [
+            "collectors-book",
+            "collectors-cat-s"
+          ],
+          "links": [
+            "art-monet"
+          ],
+          "grade": "S",
+          "type": "creation",
+          "place": "collectors-giverny",
+          "date": {
+            "year": 1886
+          }
+        },
+        {
+          "title": {
+            "ru": "В собрании Щукина",
+            "en": "Shchukin collection"
+          },
+          "text": {
+            "ru": "Эрмитаж ведёт московский этап с 1904 года. С 1909 года посетители могли попасть к Щукину по воскресеньям.",
+            "en": "The Hermitage dates the Moscow chapter to 1904. Sunday visits to Shchukin’s home became possible in 1909."
+          },
+          "sources": [
+            "collectors-book",
+            "collectors-sh"
+          ],
+          "links": [
+            "art-shchukin"
+          ],
+          "grade": "S",
+          "type": "ownership",
+          "place": "collectors-house",
+          "date": {
+            "year": 1904
+          }
+        },
+        {
+          "title": {
+            "ru": "ГМНЗИ, Москва",
+            "en": "Museum of New Western Art, Moscow"
+          },
+          "text": {
+            "ru": "Каталог называет промежуточное собрание, без даты перемещения и номера зала.",
+            "en": "The catalogue names an intermediate collection without identifying a transfer date or room."
+          },
+          "sources": [
+            "collectors-book"
+          ],
+          "links": [],
+          "grade": "S",
+          "type": "custody",
+          "place": null
+        },
+        {
+          "title": {
+            "ru": "В Эрмитаж",
+            "en": "To the Hermitage"
+          },
+          "text": {
+            "ru": "Эрмитаж принял полотно из московского музея. В описи значится 6563.",
+            "en": "The Hermitage received the canvas from the Moscow museum. Look for 6563 in the register."
+          },
+          "sources": [
+            "collectors-cat-s",
+            "collectors-book"
+          ],
+          "links": [],
+          "grade": "V",
+          "type": "accession",
+          "place": "inst-hermitage",
+          "date": {
+            "year": 1931
+          }
+        },
+        {
+          "title": {
+            "ru": "Нынешний ориентир",
+            "en": "Where to look"
+          },
+          "text": {
+            "ru": "Электронная запись направляет посетителя в зал 403 Главного штаба. Проверьте перед поездкой.",
+            "en": "The online entry points to Room 403 in the General Staff Building. Check before visiting."
+          },
+          "sources": [
+            "collectors-entry",
+            "collectors-cat-s"
+          ],
+          "links": [
+            "inst-hermitage"
+          ],
+          "grade": "S",
+          "type": "display",
+          "place": "collectors-staff"
+        }
+      ],
+      "gaps": {
+        "ru": "Не установлены ранняя выставка, продавец, цена, день доставки в Москву и точное поле.",
+        "en": "The early exhibition, seller, price, Moscow delivery day and exact field remain unidentified."
+      }
+    },
+    {
+      "id": "collectors-trail-letter",
+      "title": {
+        "ru": "Два каталога, одно письмо",
+        "en": "Two catalogues, one letter"
+      },
+      "text": {
+        "ru": "У карточек Лувра и Орсе один автограф. Сопоставьте дату, адресата и шифр.",
+        "en": "A single autograph appears in two catalogues. Compare the date, recipient and shelfmark."
+      },
+      "sources": [
+        "collectors-ors",
+        "collectors-lvr"
+      ],
+      "links": [
+        "collectors-letter",
+        "inst-louvre",
+        "inst-orsay"
+      ],
+      "grade": "S",
+      "artifact": "collectors-letter",
+      "steps": [
+        {
+          "title": {
+            "ru": "Живерни",
+            "en": "Giverny"
+          },
+          "text": {
+            "ru": "Адресат письма Моне — Теодор Дюре. Совпадение года с пейзажем ещё не говорит о содержании письма.",
+            "en": "Monet wrote to Théodore Duret. The date alone says nothing about whether the letter mentions the landscape."
+          },
+          "sources": [
+            "collectors-lvr",
+            "collectors-ors"
+          ],
+          "links": [
+            "art-monet"
+          ],
+          "grade": "V",
+          "type": "creation",
+          "place": "collectors-giverny",
+          "date": {
+            "ns": "1886-02-17"
+          }
+        },
+        {
+          "title": {
+            "ru": "Лот 99",
+            "en": "Lot 99"
+          },
+          "text": {
+            "ru": "На торгах в Отеле Друо письмо приобретено для Лувра.",
+            "en": "The letter was bought for the Louvre at Hôtel Drouot."
+          },
+          "sources": [
+            "collectors-lvr",
+            "collectors-ors"
+          ],
+          "links": [
+            "inst-louvre"
+          ],
+          "grade": "V",
+          "type": "auction",
+          "place": "collectors-paris",
+          "date": {
+            "ns": "1935-02-22"
+          }
+        },
+        {
+          "title": {
+            "ru": "Собрание и хранение",
+            "en": "Collection and custody"
+          },
+          "text": {
+            "ru": "Собрание Орсе. В Лувре автограф можно запросить для просмотра по предварительной записи.",
+            "en": "Part of the Orsay collection. The Louvre lists the autograph for consultation by appointment."
+          },
+          "sources": [
+            "collectors-lvr",
+            "collectors-ors"
+          ],
+          "links": [
+            "inst-orsay"
+          ],
+          "grade": "V",
+          "type": "custody",
+          "place": "inst-louvre"
+        }
+      ],
+      "gaps": {
+        "ru": "Нет непрерывной цепочки частных владельцев до 1935 года.",
+        "en": "Private ownership before 1935 has gaps."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "collectors-discrepancy",
+      "title": {
+        "ru": "Цена без счёта",
+        "en": "A price without a receipt"
+      },
+      "text": {
+        "ru": "Три музейных текста расходятся в цене покупки «Бульвара». Опись каталога с пометами подтверждает интерес коллекционера в 1906 году. Для суммы сделки 1907 года ищите оплаченный счёт или запись бухгалтерской книги.",
+        "en": "Three museum texts disagree on the purchase price of the Boulevard. The annotated catalogue documents interest in 1906. A receipted invoice or ledger entry could settle the 1907 figure."
+      },
+      "sources": [
+        "collectors-archive",
+        "collectors-new-b",
+        "collectors-old",
+        "collectors-year"
+      ],
+      "links": [
+        "art-morozov",
+        "collectors-boulevard",
+        "collectors-trail-boulevard"
+      ],
+      "grade": "S",
+      "transaction": {
+        "currencyLabel": "francs",
+        "settledAmount": null,
+        "valuesForReview": [
+          {
+            "amount": 25000,
+            "sources": [
+              "collectors-new-b"
+            ]
+          },
+          {
+            "amount": 40000,
+            "sources": [
+              "collectors-old"
+            ]
+          },
+          {
+            "amount": 50000,
+            "sources": [
+              "collectors-year"
+            ]
+          }
+        ],
+        "publishAsPrice": false
+      },
+      "date": {
+        "year": 1907
+      }
+    }
+  ],
+  "walking_routes": [
+    {
+      "id": "collectors-walk",
+      "title": {
+        "ru": "Два особняка и музей",
+        "en": "Two mansions and a museum"
+      },
+      "text": {
+        "ru": "Сравните частный дом, воскресную галерею и музейный зал. Остановки у домов рассчитаны на осмотр с улицы. Путь между точками и доступ в галерею уточните на месте.",
+        "en": "Compare a private home, a Sunday gallery and a museum room. View the houses from the street. Check walking directions and gallery access locally."
+      },
+      "sources": [
+        "collectors-mor",
+        "collectors-sh",
+        "collectors-list",
+        "collectors-addr"
+      ],
+      "links": [
+        "art-morozov",
+        "art-shchukin",
+        "collectors-hay-s",
+        "collectors-hay-m",
+        "collectors-boulevard"
+      ],
+      "grade": "S",
+      "mode": "walk",
+      "steps": [
+        {
+          "title": {
+            "ru": "Дом Морозова",
+            "en": "Morozov’s house"
+          },
+          "text": {
+            "ru": "Отметьте, что мог увидеть с улицы человек без приглашения.",
+            "en": "Consider what a passer-by could see without an invitation."
+          },
+          "sources": [
+            "collectors-mor"
+          ],
+          "links": [
+            "art-morozov"
+          ],
+          "grade": "S",
+          "type": "stop",
+          "place": "collectors-mansion"
+        },
+        {
+          "title": {
+            "ru": "Сверка на Волхонке",
+            "en": "Check at Volkhonka"
+          },
+          "text": {
+            "ru": "Найдите в перечне «Стог» с номером Ж-3398. Вспомните две другие системы нумерации.",
+            "en": "Locate Haystack Ж-3398 in the museum records. Recall two earlier numbering systems."
+          },
+          "sources": [
+            "collectors-cat-m",
+            "collectors-list",
+            "collectors-new-m",
+            "collectors-archive"
+          ],
+          "links": [
+            "collectors-hay-m"
+          ],
+          "grade": "S",
+          "type": "stop",
+          "place": "collectors-gallery"
+        },
+        {
+          "title": {
+            "ru": "Кто водил экскурсии?",
+            "en": "Who gave the tours?"
+          },
+          "text": {
+            "ru": "Щукин сам принимал гостей. Объясните, почему за его «Стогом» сегодня придётся ехать в Петербург.",
+            "en": "Shchukin guided visitors himself. Explain why his Haystack now takes you to St Petersburg."
+          },
+          "sources": [
+            "collectors-sh",
+            "collectors-cat-s"
+          ],
+          "links": [
+            "art-shchukin",
+            "collectors-hay-s"
+          ],
+          "grade": "S",
+          "type": "stop",
+          "place": "collectors-house"
+        }
+      ]
+    }
+  ],
+  "institutions": [
+    {
+      "id": "inst-rgia",
+      "title": {
+        "ru": "Российский государственный исторический архив",
+        "en": "Russian State Historical Archive"
+      },
+      "text": {
+        "ru": "Рядом с именем императора на музейной этикетке встречается короткая формула из фонда, описи и дела. За ней стоят архивы ведомств, в том числе Сената и Синода. В 1925 году учреждён Ленинградский центральный исторический архив. Название РГИА появилось в 1992 году.",
+        "en": "A shelfmark beside the emperor’s name leads to the records of entire institutions, including the Senate and the Synod. Founded as the Leningrad Central Historical Archive in 1925, the archive took its present name in 1992."
+      },
+      "sources": [
+        "collectors-rg",
+        "collectors-addr-rg",
+        "collectors-geo-rg",
+        "address-rg"
+      ],
+      "links": [
+        "state-manifesto"
+      ],
+      "grade": "S",
+      "dateBasis": "foundation",
+      "kind": "archive",
+      "address": "Санкт-Петербург, Заневский проспект, 36",
+      "geo": {
+        "lat": 59.9338,
+        "lon": 30.42866,
+        "precision": "site",
+        "grade": "U"
+      },
+      "date": {
+        "year": 1925
+      },
+      "positionNote": {
+        "ru": "Раздел сайта указывает современный юридический адрес РГИА. По нему нельзя судить, где был составлен или подписан документ.",
+        "en": "This is the archive’s present legal address. It does not establish where a document was drawn up or signed."
+      },
+      "locationEvidence": {
+        "source": "collectors-geo-rg",
+        "scope": "address",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-giverny",
+      "title": {
+        "ru": "Фонд Клода Моне. Дом и сады в Живерни",
+        "en": "Fondation Claude Monet. House and gardens at Giverny"
+      },
+      "text": {
+        "ru": "Сын художника Мишель завещал дом Академии изящных искусств. В 1980 году усадьбу открыли публике. Здесь можно увидеть мастерские и японские гравюры Моне. За двумя «Стогами» этого маршрута придётся обратиться в музеи России.",
+        "en": "Michel Monet left the house to the Académie des beaux-arts. The estate opened to the public in 1980. Visitors can see the studios and Monet’s Japanese prints. The two Haystacks on this itinerary are held in Russia."
+      },
+      "sources": [
+        "collectors-gm",
+        "collectors-gm2",
+        "address-gm",
+        "collectors-cat-s",
+        "collectors-cat-m"
+      ],
+      "links": [
+        "art-monet",
+        "collectors-giverny",
+        "collectors-letter",
+        "collectors-hay-m",
+        "collectors-hay-s"
+      ],
+      "grade": "S",
+      "dateBasis": "public-opening",
+      "kind": "foundation",
+      "address": "84 rue Claude Monet, Giverny",
+      "geo": {
+        "lat": 49.07535,
+        "lon": 1.53379,
+        "precision": "site",
+        "grade": "U"
+      },
+      "date": {
+        "year": 1980
+      },
+      "positionNote": {
+        "ru": "Дом и сады объединены одним адресом. Место работы художника над отдельным мотивом по нему не определяется.",
+        "en": "The house and gardens share this address. It does not pinpoint the artist’s position when working on a particular motif."
+      },
+      "locationEvidence": {
+        "source": "address-gm",
+        "scope": "address",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-potanin",
+      "title": {
+        "ru": "Благотворительный фонд Владимира Потанина",
+        "en": "Vladimir Potanin Foundation"
+      },
+      "text": {
+        "ru": "В 2003 году фонд поддержал парижский выставочный проект о России 1800–1830 годов. В 2005 году появилась программа для сотрудников Эрмитажа. Здесь стоит сравнить, что меняется для музея, когда поддержка направлена на людей.",
+        "en": "In 2003 the foundation supported a Paris exhibition on Russia in 1800–1830. A programme for Hermitage staff followed in 2005. Compare the effect of supporting an exhibition with that of investing in the people working in a museum."
+      },
+      "sources": [
+        "collectors-pot",
+        "collectors-pot2"
+      ],
+      "links": [
+        "inst-hermitage"
+      ],
+      "grade": "S",
+      "dateBasis": "registration",
+      "kind": "foundation",
+      "address": "Москва, ул. Тверская, 16, стр. 1. Адрес по отчёту фонда за 2024 год",
+      "geo": {
+        "lat": 55.7647,
+        "lon": 37.6069,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "date": {
+        "ns": "1999-01-10"
+      }
+    }
+  ]
+}

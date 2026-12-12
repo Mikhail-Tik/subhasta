@@ -1,0 +1,1523 @@
+{
+  "version": "1.0",
+  "checkedOnUTC": "2026-12-12",
+  "scope": "Historical baseline of 30 former manual links. Use replacement for current evidence. Original rows remain solely for reproducibility.",
+  "summary": {
+    "urls": 30,
+    "originalsRead": 0,
+    "addressesMatched": 29,
+    "addressCorrections": 1,
+    "comparisonPoints": 27,
+    "nearby": 19,
+    "offsetAbove50m": 8,
+    "addressOnly": 3
+  },
+  "method": {
+    "direct": "Все 30 исходных URL проверены повторно отдельно. tool_unavailable означает, что средство просмотра не передало страницу. HTTP-статус и содержание записи не установлены. Альтернативная сверка не закрывает manual и не повышает оценку.",
+    "address": "Сопоставлены современные адреса с публикациями самих организаций или официальных служб туризма. opened — открыт текст, pdf — прочитан файл, indexed — адрес прочитан в выдаче по документу, его повторное открытие не удалось. Адрес здания не устанавливает точку события XIX века.",
+    "position": "lat, lon в десятичных градусах. Позиция из другого справочника дана для контроля. Общие исходные данные у картографических сервисов возможны, особенно у directory и gazetteer. Независимый предмет проверки — адрес организации. Совпадение координат не доказывает, что исходный ID принадлежит этому зданию.",
+    "offsetM": "Расстояние между двумя опубликованными точками вычислено по формуле гаверсинусов с радиусом Земли 6371008.8 м, округлено до метра. 0 означает менее 0.5 м. nearby_point — до 50 м включительно, review_offset — более 50 м, address_only — отдельной координаты нет. Порог нужен для сортировки очереди проверки. Это не оценка погрешности и не основание для автоматического сдвига точки.",
+    "grid": "Четыре британские записи используют National Grid Reference в начале карточки Historic England. TQ соответствует смещению 500000 м к востоку и 100000 м к северу. Три французские используют поля X и Y Base Adresse Nationale из адресного справочника. Преобразование локальной библиотекой PROJ без сети из EPSG:27700 или EPSG:2154 в EPSG:4326. Число знаков воспроизводит вычисление и не гарантирует сантиметровой точности.",
+    "reuse": "Для показа на глобусе сохранять оговорку о масштабе. Для входа, этажа, зала и исторической точки нужна отдельная проверка. recommendedPrecision и action — редакционные подсказки вне схемы приложения. Ни один исходный пин этим файлом не изменён."
+  },
+  "credits": [
+    {
+      "url": "https://www.openstreetmap.org/copyright",
+      "text": "© OpenStreetMap contributors · ODbL, исходные точки и геометрии"
+    },
+    {
+      "url": "https://www.geonames.org/",
+      "text": "GeoNames · CC BY, исходные точки"
+    }
+  ],
+  "records": [
+    {
+      "sourceId": "institutions-geo-nlr",
+      "url": "https://www.geonames.org/11874026",
+      "recordIds": [
+        "inst-nlr"
+      ],
+      "label": "Российская национальная библиотека",
+      "input": {
+        "address": "Санкт-Петербург, Садовая улица, 18",
+        "lat": 59.93322,
+        "lon": 30.33495,
+        "precision": "site",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "РНБ · План 2 этажа",
+          "url": "https://nlr.ru/nlr_visit/RA1806/plan-2-etaja-admin",
+          "access": "opened",
+          "locator": "Подвал страницы даёт почтовый адрес. Заголовок плана указывает пл. Островского, 1–3."
+        },
+        "positionStatus": "nearby_point",
+        "position": {
+          "url": "https://yandex.com/maps/2/saint-petersburg/house/sadovaya_ulitsa_18/Z0kYdQRkT0MGQFtjfXVycnhjYg%3D%3D/inside/",
+          "access": "opened",
+          "locator": "Яндекс Карты · Sadovaya Street 18",
+          "type": "address",
+          "lat": 59.933406,
+          "lon": 30.334661,
+          "offsetM": 26
+        }
+      },
+      "recommendedPrecision": "site",
+      "action": "annotate",
+      "note": "Развести почтовый адрес Садовая, 18 и вход в главное здание со стороны пл. Островского, 1–3.",
+      "replacement": {
+        "sourceId": "institutions-geo-nlr",
+        "url": "https://spbcult.ru/places/rossiyskaya-natsionalnaya-biblioteka-glavnoe-zdanie/",
+        "access": "opened",
+        "scope": "coordinates",
+        "grade": "S",
+        "lat": 59.933492,
+        "lon": 30.335604
+      }
+    },
+    {
+      "sourceId": "institutions-geo-met",
+      "url": "https://www.geonames.org/11874039",
+      "recordIds": [
+        "inst-met"
+      ],
+      "label": "Метрополитен-музей",
+      "input": {
+        "address": "New York, 1000 Fifth Avenue at 82nd Street",
+        "lat": 40.7794,
+        "lon": -73.9631,
+        "precision": "building",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "The Met · Contact Information",
+          "url": "https://www.metmuseum.org/about-the-met/contact-us",
+          "access": "opened",
+          "locator": "The Met Fifth Avenue, 1000 Fifth Avenue, New York 10028."
+        },
+        "positionStatus": "nearby_point",
+        "position": {
+          "url": "https://www.coordinatesfinder.com/coordinates/169005-metropolitan-museum",
+          "access": "opened",
+          "locator": "CoordinatesFinder · 1000 5th Ave, New York 10028",
+          "type": "directory",
+          "lat": 40.7794366,
+          "lon": -73.963244,
+          "offsetM": 13
+        }
+      },
+      "recommendedPrecision": "building",
+      "action": "retain",
+      "note": "Точка нынешнего здания на Пятой авеню. Вход у 82-й улицы из этой карточки не следует.",
+      "replacement": {
+        "sourceId": "institutions-geo-met",
+        "url": "https://npgallery.nps.gov/AssetDetail/0fd04f26-474e-4342-bdac-193fc1793837/",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
+    },
+    {
+      "sourceId": "institutions-geo-hermitage",
+      "url": "https://www.geonames.org/12047391",
+      "recordIds": [
+        "inst-hermitage"
+      ],
+      "label": "Государственный Эрмитаж",
+      "input": {
+        "address": "Санкт-Петербург, Дворцовая площадь, 2. Зимний дворец",
+        "lat": 59.94048,
+        "lon": 30.31377,
+        "precision": "site",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "Эрмитаж · Правила посещения, PDF, кадр 2",
+          "url": "https://www.hermitagemuseum.org/uploads/files/Rules_22.11.2022.pdf#page=2",
+          "access": "indexed",
+          "locator": "Главный музейный комплекс, Дворцовая площадь, д. 2."
+        },
+        "positionStatus": "review_offset",
+        "position": {
+          "url": "https://spbcult.ru/places/gosudarstvennyy-ermitazh-glavnyy-muzeynyy-kompleks/",
+          "access": "opened",
+          "locator": "Культура Петербурга · Главный музейный комплекс",
+          "type": "public_portal",
+          "lat": 59.939789483356,
+          "lon": 30.314699952404,
+          "offsetM": 93
+        }
+      },
+      "recommendedPrecision": "complex",
+      "action": "annotate",
+      "note": "У главного комплекса и Зимнего дворца разные реперные точки. Не переносить сюда координату Главного штаба.",
+      "replacement": {
+        "sourceId": "institutions-geo-hermitage",
+        "url": "https://spbcult.ru/places/gosudarstvennyy-ermitazh-glavnyy-muzeynyy-kompleks/",
+        "access": "opened",
+        "scope": "coordinates",
+        "grade": "S",
+        "lat": 59.939789483356,
+        "lon": 30.314699952404
+      }
+    },
+    {
+      "sourceId": "institutions-geo-bnf",
+      "url": "https://www.geonames.org/12508955",
+      "recordIds": [
+        "inst-bnf"
+      ],
+      "label": "Национальная библиотека Франции, Ришельё",
+      "input": {
+        "address": "Paris, site Richelieu, 58 rue de Richelieu",
+        "lat": 48.86724,
+        "lon": 2.33883,
+        "precision": "site",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "BnF · Richelieu",
+          "url": "https://www.bnf.fr/fr/richelieu",
+          "access": "opened",
+          "locator": "Accès, 58 rue de Richelieu. Здесь же указан вход с 5 rue Vivienne."
+        },
+        "secondAddress": {
+          "url": "https://www.bnf.fr/sites/default/files/2024-05/livret_accessibilite.pdf#page=4",
+          "access": "pdf",
+          "locator": "BnF, livret accessibilité, кадр 4, указаны входы."
+        },
+        "positionStatus": "review_offset",
+        "position": {
+          "url": "https://adresses-francaises.com/street.php?i=751028212",
+          "access": "opened",
+          "locator": "Base Adresse Nationale · Rue de Richelieu, 58 без bis",
+          "type": "address_grid",
+          "lat": 48.8678576,
+          "lon": 2.3380798,
+          "offsetM": 88,
+          "grid": {
+            "epsg": 2154,
+            "easting": 651443.5,
+            "northing": 6863295.6
+          }
+        }
+      },
+      "recommendedPrecision": "complex",
+      "action": "annotate",
+      "note": "Ришельё. Выбор входа зависит от задачи. Не подменять адресом площадки Франсуа Миттерана.",
+      "replacement": {
+        "sourceId": "institutions-geo-bnf",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/PA00086009",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
+    },
+    {
+      "sourceId": "institutions-geo-saint-lazare",
+      "url": "https://www.geonames.org/2978860",
+      "recordIds": [
+        "institutions-saint-lazare"
+      ],
+      "label": "Вокзал Сен-Лазар",
+      "input": {
+        "address": "Paris, Gare Saint-Lazare, rue Saint-Lazare",
+        "lat": 48.87703,
+        "lon": 2.32503,
+        "precision": "site",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "different_address",
+        "evidence": {
+          "title": "SNCF · Paris Saint-Lazare",
+          "url": "https://www.garesetconnexions.sncf/fr/gares-services/paris-saint-lazare",
+          "access": "opened",
+          "locator": "Адрес в карточке вокзала, 13 rue d’Amsterdam, 75008 Paris."
+        },
+        "positionStatus": "review_offset",
+        "position": {
+          "url": "https://www.cirkwi.com/fr/point-interet/3495558-gare-saint-lazare",
+          "access": "opened",
+          "locator": "Cirkwi · Gare Saint-Lazare, 13 rue d’Amsterdam",
+          "type": "directory",
+          "lat": 48.8764352,
+          "lon": 2.3254244,
+          "offsetM": 72
+        }
+      },
+      "recommendedPrecision": "complex",
+      "action": "correct_address",
+      "note": "rue Saint-Lazare оставить для фасада либо автобусной остановки. Современный адрес станции и точка наблюдения художника в 1877 году требуют отдельных меток.",
+      "suggestedAddress": "Paris, Gare Saint-Lazare, 13 rue d’Amsterdam, 75008",
+      "replacement": {
+        "sourceId": "institutions-geo-saint-lazare",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/PA00088816",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
+    },
+    {
+      "sourceId": "institutions-geo-loc",
+      "url": "https://www.geonames.org/4140722",
+      "recordIds": [
+        "inst-loc"
+      ],
+      "label": "Библиотека Конгресса США",
+      "input": {
+        "address": "Washington, DC, 10 First Street SE, Thomas Jefferson Building",
+        "lat": 38.88872,
+        "lon": -77.00553,
+        "precision": "building",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "Library of Congress · Visit",
+          "url": "https://www.loc.gov/visit/",
+          "access": "opened",
+          "locator": "Thomas Jefferson Building, 10 First Street SE."
+        },
+        "positionStatus": "nearby_point",
+        "position": {
+          "url": "https://topoquest.com/place/district-of-columbia/building/thomas-jefferson-building/529399",
+          "access": "opened",
+          "locator": "TopoQuest · Thomas Jefferson Building, 529399, WGS84/NAD83",
+          "type": "gazetteer",
+          "lat": 38.888723,
+          "lon": -77.005532,
+          "offsetM": 0
+        }
+      },
+      "recommendedPrecision": "building",
+      "action": "retain",
+      "note": "Точка здания Джефферсона, без локализации читального места.",
+      "replacement": {
+        "sourceId": "address-loc",
+        "url": "https://www.loc.gov/visit/",
+        "access": "opened",
+        "scope": "address",
+        "grade": "S"
+      }
+    },
+    {
+      "sourceId": "institutions-geo-moma",
+      "url": "https://www.geonames.org/5128211",
+      "recordIds": [
+        "inst-moma"
+      ],
+      "label": "Нью-Йоркский музей современного искусства",
+      "input": {
+        "address": "New York, 11 West 53rd Street",
+        "lat": 40.76161,
+        "lon": -73.97755,
+        "precision": "building",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "MoMA · Visit",
+          "url": "https://www.moma.org/visit/",
+          "access": "opened",
+          "locator": "11 West 53 Street, Manhattan, главный вход с 53-й улицы."
+        },
+        "positionStatus": "nearby_point",
+        "position": {
+          "url": "https://www.coordinatesfinder.com/coordinates/702016-museum-of-modern-art-ny",
+          "access": "opened",
+          "locator": "CoordinatesFinder · Museum of Modern Art NY",
+          "type": "directory",
+          "lat": 40.7616124,
+          "lon": -73.9774991821081,
+          "offsetM": 4
+        }
+      },
+      "recommendedPrecision": "building",
+      "action": "retain",
+      "note": "Главная площадка на Манхэттене. Данные не относятся к MoMA PS1.",
+      "replacement": {
+        "sourceId": "address-moma",
+        "url": "https://www.moma.org/visit/",
+        "access": "opened",
+        "scope": "address",
+        "grade": "S"
+      }
+    },
+    {
+      "sourceId": "institutions-geo-monceau",
+      "url": "https://www.geonames.org/6452791",
+      "recordIds": [
+        "institutions-monceau"
+      ],
+      "label": "Парк Монсо",
+      "input": {
+        "address": "Paris, boulevard de Courcelles",
+        "lat": 48.87893,
+        "lon": 2.30863,
+        "precision": "site",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "Ville de Paris · Parc Monceau",
+          "url": "https://www.paris.fr/lieux/parc-monceau-1804",
+          "access": "opened",
+          "locator": "Адрес 35 boulevard de Courcelles, в справке перечислены ещё три улицы с входами."
+        },
+        "positionStatus": "review_offset",
+        "position": {
+          "url": "https://www.jardins.fr/regions/ile-de-france/departements/paris/parc-monceau",
+          "access": "opened",
+          "locator": "Jardins.fr · Parc Monceau, GPS",
+          "type": "directory",
+          "lat": 48.879351,
+          "lon": 2.308919,
+          "offsetM": 51
+        }
+      },
+      "recommendedPrecision": "park",
+      "action": "annotate",
+      "note": "Тип site подходит парку. Для входа с бульвара можно добавить номер 35.",
+      "replacement": {
+        "sourceId": "institutions-geo-monceau",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/PA00088879",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
+    },
+    {
+      "sourceId": "institutions-geo-dhm",
+      "url": "https://www.geonames.org/6695215",
+      "recordIds": [
+        "inst-dhm"
+      ],
+      "label": "Немецкий исторический музей",
+      "input": {
+        "address": "Berlin, Zeughaus, Unter den Linden 2",
+        "lat": 52.51775,
+        "lon": 13.39702,
+        "precision": "site",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "DHM · Anfahrt und Lageplan",
+          "url": "https://www.dhm.de/besuch/anfahrt-und-lageplan/",
+          "access": "opened",
+          "locator": "Unter den Linden 2. В разделе Museumseingang указан Pei-Bau, Hinter dem Gießhaus 3."
+        },
+        "positionStatus": "address_only",
+        "position": null
+      },
+      "recommendedPrecision": "address",
+      "action": "annotate",
+      "note": "Адрес арсенала оставить. Для посещения указывать отдельное здание Пея по текущему плану музея.",
+      "replacement": {
+        "sourceId": "institutions-geo-dhm",
+        "url": "https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09095948",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
+    },
+    {
+      "sourceId": "institutions-geo-bolshoi",
+      "url": "https://www.geonames.org/6956693",
+      "recordIds": [
+        "inst-bolshoi"
+      ],
+      "label": "Большой театр России",
+      "input": {
+        "address": "Москва, Театральная площадь, 1",
+        "lat": 55.76013,
+        "lon": 37.61861,
+        "precision": "building",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "Большой театр · Заявление о возврате, кадр 1",
+          "url": "https://bolshoi.ru/media/about/files/%D0%97%D0%B0%D1%8F%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BE%20%D0%B2%D0%BE%D0%B7%D0%B2%D1%80%D0%B0%D1%82%D0%B5%20%D0%B1%D0%B8%D0%BB%D0%B5%D1%82%D0%BE%D0%B2.pdf#page=1",
+          "access": "indexed",
+          "locator": "Адрес учреждения в шапке официальной формы, Театральная площадь, д. 1."
+        },
+        "positionStatus": "nearby_point",
+        "position": {
+          "url": "https://experience.tripster.ru/sights/8946-bolshoj-teatr/",
+          "access": "opened",
+          "locator": "Tripster · Большой театр, координаты и раздел об исторической сцене",
+          "type": "directory",
+          "lat": 55.7601296,
+          "lon": 37.6186118,
+          "offsetM": 0
+        }
+      },
+      "recommendedPrecision": "building",
+      "action": "retain",
+      "note": "Справочник Tripster также указывает на историческую сцену по этому адресу. Новая сцена размещена отдельно.",
+      "replacement": {
+        "sourceId": "institutions-geo-bolshoi",
+        "url": "https://www.mos.ru/upload/documents/files/8645/AktGIKE37PZO.pdf#page=17",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
+    },
+    {
+      "sourceId": "institutions-geo-mht",
+      "url": "https://www.geonames.org/6956711",
+      "recordIds": [
+        "letters-move",
+        "inst-mht"
+      ],
+      "label": "Московский Художественный театр имени А. П. Чехова",
+      "input": {
+        "address": "Москва, Камергерский переулок, 3",
+        "lat": 55.7602,
+        "lon": 37.613,
+        "precision": "site",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "МХТ имени А. П. Чехова · Контакты",
+          "url": "https://mxat.ru/o-teatre/contacti/",
+          "access": "opened",
+          "locator": "Камергерский переулок, дом 3."
+        },
+        "positionStatus": "nearby_point",
+        "position": {
+          "url": "https://yandex.com/maps/213/moscow/house/kamergerskiy_pereulok_3s1/Z04YcAZiQEwGQFtvfXt3cX5gYg%3D%3D/",
+          "access": "opened",
+          "locator": "Яндекс Карты · Kamergersky Lane, 3с1",
+          "type": "address",
+          "lat": 55.760236,
+          "lon": 37.612991,
+          "offsetM": 4
+        }
+      },
+      "recommendedPrecision": "building",
+      "action": "retain",
+      "note": "Сверена адресная точка 3, стр. 1. Нельзя переносить нынешнюю площадку на премьеру 1898 года.",
+      "replacement": {
+        "sourceId": "institutions-geo-mht",
+        "url": "https://www.mos.ru/upload/documents/files/692/7a691b12-0093-4d91-82b5-047227b30c47.pdf#page=1",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
+    },
+    {
+      "sourceId": "institutions-geo-marmottan",
+      "url": "https://www.geonames.org/8030044",
+      "recordIds": [
+        "inst-marmottan"
+      ],
+      "label": "Музей Мармоттан Моне",
+      "input": {
+        "address": "Paris, 2 rue Louis-Boilly",
+        "lat": 48.8594,
+        "lon": 2.26726,
+        "precision": "site",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "Musée Marmottan Monet · Informations pratiques",
+          "url": "https://www.marmottan.fr/preparer-sa-visite/informations-pratiques/",
+          "access": "opened",
+          "locator": "2 rue Louis-Boilly, Paris 16e."
+        },
+        "positionStatus": "nearby_point",
+        "position": {
+          "url": "https://www.cirkwi.com/fr/point-interet/3495129-musee-marmottan-monet-musee-marmottan-monet",
+          "access": "opened",
+          "locator": "Cirkwi · Marmottan, 2 rue Louis Boilly",
+          "type": "directory",
+          "lat": 48.8593823,
+          "lon": 2.2672614,
+          "offsetM": 2
+        }
+      },
+      "recommendedPrecision": "building",
+      "action": "retain",
+      "note": "Точка музея. Зал и нахождение картины в данный момент требуют отдельной сверки.",
+      "replacement": {
+        "sourceId": "address-marmottan",
+        "url": "https://www.marmottan.fr/preparer-sa-visite/informations-pratiques/",
+        "access": "opened",
+        "scope": "address",
+        "grade": "S"
+      }
+    },
+    {
+      "sourceId": "institutions-geo-lux",
+      "url": "https://www.geonames.org/9409870",
+      "recordIds": [
+        "institutions-lux"
+      ],
+      "label": "Люксембургский музей",
+      "input": {
+        "address": "Paris, 19 rue de Vaugirard",
+        "lat": 48.84825,
+        "lon": 2.33443,
+        "precision": "site",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "Musée du Luxembourg · Horaires et accès",
+          "url": "https://museeduluxembourg.fr/fr/horaires-et-acces",
+          "access": "opened",
+          "locator": "19 rue de Vaugirard, Paris 6e."
+        },
+        "positionStatus": "review_offset",
+        "position": {
+          "url": "https://www.cirkwi.com/fr/point-interet/3495324-musee-du-luxembourg",
+          "access": "opened",
+          "locator": "Cirkwi · Luxembourg, 19 rue de Vaugirard",
+          "type": "directory",
+          "lat": 48.8490804,
+          "lon": 2.3341525,
+          "offsetM": 95
+        }
+      },
+      "recommendedPrecision": "site",
+      "action": "annotate",
+      "note": "Сверен современный адрес. Для маршрута XIX века необходимо различать дворец и позднее музейное здание.",
+      "replacement": {
+        "sourceId": "address-lux",
+        "url": "https://museeduluxembourg.fr/fr/horaires-et-acces",
+        "access": "opened",
+        "scope": "address",
+        "grade": "S"
+      }
+    },
+    {
+      "sourceId": "institutions-geo-curie",
+      "url": "https://www.openstreetmap.org/node/11259580512",
+      "recordIds": [
+        "inst-curie"
+      ],
+      "label": "Музей Кюри",
+      "input": {
+        "address": "Paris, 1 rue Pierre-et-Marie-Curie",
+        "lat": 48.84424,
+        "lon": 2.34479,
+        "precision": "building",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "Musée Curie · Règlement intérieur",
+          "url": "https://curiotheque.musee.curie.fr/s/fr/page/reglement-interieur",
+          "access": "opened",
+          "locator": "Адрес в музейной справке, 1 rue Pierre et Marie Curie, 75005 Paris."
+        },
+        "positionStatus": "nearby_point",
+        "position": {
+          "url": "https://adresses-francaises.com/street.php?i=751057424",
+          "access": "opened",
+          "locator": "Base Adresse Nationale · Rue Pierre et Marie Curie, 1",
+          "type": "address_grid",
+          "lat": 48.8443145,
+          "lon": 2.3449711,
+          "offsetM": 16,
+          "grid": {
+            "epsg": 2154,
+            "easting": 651927.3,
+            "northing": 6860673.6
+          }
+        }
+      },
+      "recommendedPrecision": "building",
+      "action": "retain",
+      "note": "Точка нынешнего музея, отдельно от места опытов 1898 года.",
+      "replacement": {
+        "sourceId": "institutions-geo-curie",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/MDI179",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
+    },
+    {
+      "sourceId": "collectors-geo-gm",
+      "url": "https://www.openstreetmap.org/node/2300149911",
+      "recordIds": [
+        "inst-giverny"
+      ],
+      "label": "Фонд Клода Моне. Дом и сады в Живерни",
+      "input": {
+        "address": "84 rue Claude Monet, Giverny",
+        "lat": 49.07535,
+        "lon": 1.53379,
+        "precision": "site",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "Maison et jardins de Claude Monet · Informations pratiques",
+          "url": "https://claudemonetgiverny.fr/informations-pratiques/",
+          "access": "opened",
+          "locator": "84 rue Claude Monet, Giverny."
+        },
+        "positionStatus": "nearby_point",
+        "position": {
+          "url": "https://www.jardins.fr/regions/normandie/departements/eure/jardin-de-claude-monet",
+          "access": "opened",
+          "locator": "Jardins.fr · Jardin de Claude Monet, GPS",
+          "type": "directory",
+          "lat": 49.075384,
+          "lon": 1.533702,
+          "offsetM": 7
+        }
+      },
+      "recommendedPrecision": "estate",
+      "action": "annotate",
+      "note": "Метка территории дома и сада. Местоположение мастерской внутри усадьбы по ней не определяется.",
+      "replacement": {
+        "sourceId": "address-gm",
+        "url": "https://claudemonetgiverny.fr/informations-pratiques/",
+        "access": "opened",
+        "scope": "address",
+        "grade": "S"
+      }
+    },
+    {
+      "sourceId": "institutions-geo-cnam",
+      "url": "https://www.openstreetmap.org/node/247618453",
+      "recordIds": [
+        "inst-cnam"
+      ],
+      "label": "Парижский музей искусств и ремёсел",
+      "input": {
+        "address": "Paris, 60 rue Réaumur",
+        "lat": 48.8661,
+        "lon": 2.35541,
+        "precision": "building",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "Paris je t’aime · Musée des Arts et Métiers",
+          "url": "https://parisjetaime.com/eng/culture/musee-des-arts-et-metiers-p3596",
+          "access": "opened",
+          "locator": "Официальное бюро туризма Парижа. 60 rue Réaumur, Paris 3e."
+        },
+        "positionStatus": "review_offset",
+        "position": {
+          "url": "https://www.cirkwi.com/fr/point-interet/3495218-musee-des-arts-et-metiers",
+          "access": "opened",
+          "locator": "Cirkwi · Musée des Arts et Métiers, 60 rue Réaumur",
+          "type": "directory",
+          "lat": 48.8668015,
+          "lon": 2.355449,
+          "offsetM": 78
+        }
+      },
+      "recommendedPrecision": "complex",
+      "action": "annotate",
+      "note": "Привязка к музейному комплексу бывшего аббатства, без предположения о входе или зале.",
+      "replacement": {
+        "sourceId": "institutions-geo-cnam",
+        "url": "https://pop.culture.gouv.fr/notice/museo/M5065",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
+    },
+    {
+      "sourceId": "institutions-geo-pasteur",
+      "url": "https://www.openstreetmap.org/node/252855046",
+      "recordIds": [
+        "inst-pasteur"
+      ],
+      "label": "Институт Пастера",
+      "input": {
+        "address": "Paris, 25 rue du Docteur-Roux",
+        "lat": 48.84038,
+        "lon": 2.31137,
+        "precision": "building",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "Institut Pasteur · Contact",
+          "url": "https://faireundon.pasteur.fr/contact.html",
+          "access": "opened",
+          "locator": "Institut Pasteur, 25 rue du Docteur Roux, 75015 Paris."
+        },
+        "positionStatus": "nearby_point",
+        "position": {
+          "url": "https://adresses-francaises.com/street.php?i=751152872",
+          "access": "opened",
+          "locator": "Base Adresse Nationale · Rue du Docteur Roux, 25",
+          "type": "address_grid",
+          "lat": 48.8403389,
+          "lon": 2.3108044,
+          "offsetM": 42,
+          "grid": {
+            "epsg": 2154,
+            "easting": 649416,
+            "northing": 6860252.9
+          }
+        }
+      },
+      "recommendedPrecision": "complex",
+      "action": "annotate",
+      "note": "Почтовый адрес института. Не переносить в отдельную лабораторию или на вход для посетителей.",
+      "replacement": {
+        "sourceId": "institutions-geo-pasteur",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/PA00086655",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
+    },
+    {
+      "sourceId": "institutions-geo-hugo",
+      "url": "https://www.openstreetmap.org/node/274837958",
+      "recordIds": [
+        "letters-hauteville",
+        "inst-hugo"
+      ],
+      "label": "Отвиль-Хаус",
+      "input": {
+        "address": "38 Hauteville, St Peter Port, Guernsey",
+        "lat": 49.4513,
+        "lon": -2.53766,
+        "precision": "building",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "Maisons de Victor Hugo · Guernesey, Informations pratiques",
+          "url": "https://www.maisonsvictorhugo.paris.fr/guernesey/informations-pratiques",
+          "access": "opened",
+          "locator": "38 Hauteville, Saint Peter Port."
+        },
+        "secondAddress": {
+          "url": "https://www.visitguernsey.com/experiences/activities/victor-hugo-house-hauteville-house/",
+          "access": "opened",
+          "locator": "Visit Guernsey · Hauteville House, St Peter Port."
+        },
+        "positionStatus": "address_only",
+        "position": null
+      },
+      "recommendedPrecision": "address",
+      "action": "retain",
+      "note": "Проверен адрес на Гернси. Геокопия с тем же номером OSM не составляет независимой проверки координат.",
+      "replacement": {
+        "sourceId": "address-hugo",
+        "url": "https://www.maisonsvictorhugo.paris.fr/guernesey/informations-pratiques",
+        "access": "opened",
+        "scope": "address",
+        "grade": "S"
+      }
+    },
+    {
+      "sourceId": "institutions-geo-dickens",
+      "url": "https://www.openstreetmap.org/node/334631276",
+      "recordIds": [
+        "letters-doughty",
+        "inst-dickens"
+      ],
+      "label": "Лондон. Дом на Даути-стрит",
+      "input": {
+        "address": "48 Doughty Street, London WC1N 2LX",
+        "lat": 51.52359,
+        "lon": -0.11632,
+        "grade": "S",
+        "precision": "building"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "Charles Dickens Museum · Find us",
+          "url": "https://dickensmuseum.com/pages/find-us",
+          "access": "opened",
+          "locator": "48 Doughty Street. Также обозначены 48–49 для музейного комплекса."
+        },
+        "positionStatus": "nearby_point",
+        "position": {
+          "url": "https://historicengland.org.uk/listing/the-list/list-entry/1356735",
+          "access": "opened",
+          "locator": "Historic England · 1356735, National Grid Reference TQ 30780 82201",
+          "type": "heritage_grid",
+          "lat": 51.5235905,
+          "lon": -0.1163064,
+          "offsetM": 1,
+          "grid": {
+            "epsg": 27700,
+            "easting": 530780,
+            "northing": 182201
+          }
+        }
+      },
+      "recommendedPrecision": "building",
+      "action": "retain",
+      "note": "Жилой дом № 48. Фасад и ограда внесены в один объект Historic England.",
+      "replacement": {
+        "sourceId": "institutions-geo-dickens",
+        "url": "https://historicengland.org.uk/listing/the-list/list-entry/1356735",
+        "access": "opened",
+        "scope": "coordinates",
+        "grade": "V",
+        "lat": 51.5235905,
+        "lon": -0.1163064
+      }
+    },
+    {
+      "sourceId": "institutions-geo-lumiere",
+      "url": "https://www.openstreetmap.org/node/4485572406",
+      "recordIds": [
+        "inst-lumiere"
+      ],
+      "label": "Институт Люмьер",
+      "input": {
+        "address": "Lyon, 25 rue du Premier Film",
+        "lat": 45.74509,
+        "lon": 4.87062,
+        "precision": "site",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "Institut Lumière · Contact",
+          "url": "https://www.institut-lumiere.org/contact",
+          "access": "opened",
+          "locator": "25 rue du Premier-Film, Lyon."
+        },
+        "secondAddress": {
+          "url": "https://www.lyon.fr/lieu/contemporaine-19eme-20eme/la-villa-lumiere",
+          "access": "opened",
+          "locator": "Ville de Lyon · La Villa Lumière, 25 rue du Premier Film."
+        },
+        "positionStatus": "address_only",
+        "position": null
+      },
+      "recommendedPrecision": "address",
+      "action": "annotate",
+      "note": "Почтовый адрес института и виллы. Не использовать для места съёмки у заводских ворот.",
+      "replacement": {
+        "sourceId": "institutions-geo-lumiere",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/PA00117993",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
+    },
+    {
+      "sourceId": "institutions-geo-dostoevsky",
+      "url": "https://www.openstreetmap.org/node/507091461",
+      "recordIds": [
+        "inst-dostoevsky"
+      ],
+      "label": "Литературно-мемориальный музей Ф. М. Достоевского",
+      "input": {
+        "address": "Санкт-Петербург, Кузнечный переулок, 5/2",
+        "lat": 59.92737,
+        "lon": 30.35068,
+        "precision": "building",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "Музей Достоевского · Часы работы",
+          "url": "https://www.md.spb.ru/posetitelyam/rezhim_raboty/",
+          "access": "opened",
+          "locator": "Адрес для посетителей, Кузнечный переулок, 5/2."
+        },
+        "positionStatus": "nearby_point",
+        "position": {
+          "url": "https://spbcult.ru/places/literaturno-memorialnyy-muzey-f-m-dostoevskogo/",
+          "access": "opened",
+          "locator": "Культура Петербурга · Музей Достоевского",
+          "type": "public_portal",
+          "lat": 59.927333,
+          "lon": 30.350813,
+          "offsetM": 8
+        }
+      },
+      "recommendedPrecision": "building",
+      "action": "retain",
+      "note": "Музей и квартира в угловом доме. Улица Достоевского, 2/5 — другая адресная сторона.",
+      "replacement": {
+        "sourceId": "institutions-geo-dostoevsky",
+        "url": "https://spbcult.ru/places/literaturno-memorialnyy-muzey-f-m-dostoevskogo/",
+        "access": "opened",
+        "scope": "coordinates",
+        "grade": "S",
+        "lat": 59.927333,
+        "lon": 30.350813
+      }
+    },
+    {
+      "sourceId": "institutions-geo-carnavalet",
+      "url": "https://www.openstreetmap.org/node/5163834230",
+      "recordIds": [
+        "inst-carnavalet"
+      ],
+      "label": "Музей истории Парижа Карнавале",
+      "input": {
+        "address": "Paris, 23 rue Madame-de-Sévigné",
+        "lat": 48.857,
+        "lon": 2.36284,
+        "precision": "building",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "Musée Carnavalet · Visiter",
+          "url": "https://www.carnavalet.paris.fr/visiter",
+          "access": "opened",
+          "locator": "23 rue Madame de Sévigné, Paris."
+        },
+        "positionStatus": "nearby_point",
+        "position": {
+          "url": "https://www.cirkwi.com/fr/point-interet/3495121-musee-carnavalet",
+          "access": "opened",
+          "locator": "Cirkwi · Musée Carnavalet, 23 rue de Sévigné. Тип POI и округ на этой странице ненадёжны.",
+          "type": "directory",
+          "lat": 48.8572504,
+          "lon": 2.3628847,
+          "offsetM": 28
+        }
+      },
+      "recommendedPrecision": "complex",
+      "action": "retain",
+      "note": "Музейный комплекс. В городских указателях также встречается сокращённое название rue de Sévigné.",
+      "replacement": {
+        "sourceId": "institutions-geo-carnavalet",
+        "url": "https://pop.culture.gouv.fr/notice/museo/M1104",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
+    },
+    {
+      "sourceId": "institutions-geo-british-museum",
+      "url": "https://www.openstreetmap.org/relation/177044",
+      "recordIds": [
+        "inst-british-museum"
+      ],
+      "label": "Британский музей",
+      "input": {
+        "address": "London, Great Russell Street, WC1B 3DG",
+        "lat": 51.51882,
+        "lon": -0.12624,
+        "precision": "building",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "British Museum · Annual Report and Accounts 2024–25, кадр 32",
+          "url": "https://www.britishmuseum.org/sites/default/files/2025-07/Annual_Report_and_Accounts_2024-25.pdf#page=32",
+          "access": "indexed",
+          "locator": "Official addresses, Great Russell Street, London WC1B 3DG."
+        },
+        "positionStatus": "review_offset",
+        "position": {
+          "url": "https://historicengland.org.uk/listing/the-list/list-entry/1130404",
+          "access": "opened",
+          "locator": "Historic England · 1130404, National Grid Reference TQ 30054 81721",
+          "type": "heritage_grid",
+          "lat": 51.5194444,
+          "lon": -0.1269421,
+          "offsetM": 85,
+          "grid": {
+            "epsg": 27700,
+            "easting": 530054,
+            "northing": 181721
+          }
+        }
+      },
+      "recommendedPrecision": "complex",
+      "action": "annotate",
+      "note": "Граница музейного комплекса и точка здания из реестра Historic England описывают разные геометрии.",
+      "replacement": {
+        "sourceId": "institutions-geo-british-museum",
+        "url": "https://historicengland.org.uk/listing/the-list/list-entry/1130404",
+        "access": "opened",
+        "scope": "coordinates",
+        "grade": "V",
+        "lat": 51.5194444,
+        "lon": -0.1269421
+      }
+    },
+    {
+      "sourceId": "institutions-geo-pushkin-apartment",
+      "url": "https://www.openstreetmap.org/way/100549426",
+      "recordIds": [
+        "inst-pushkin-apartment"
+      ],
+      "label": "Мемориальный музей-квартира А. С. Пушкина",
+      "input": {
+        "address": "Санкт-Петербург, набережная реки Мойки, 12",
+        "lat": 59.94103,
+        "lon": 30.3215,
+        "precision": "building",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "Музей А. С. Пушкина · Контакты",
+          "url": "https://www.museumpushkin.ru/kontakty.html",
+          "access": "opened",
+          "locator": "Музей-квартира, набережная реки Мойки, д. 12."
+        },
+        "positionStatus": "nearby_point",
+        "position": {
+          "url": "https://spbcult.ru/places/memorialnyy-muzey-kvartira-a-s-pushkina/",
+          "access": "opened",
+          "locator": "Культура Петербурга · Музей-квартира Пушкина",
+          "type": "public_portal",
+          "lat": 59.941209,
+          "lon": 30.32124,
+          "offsetM": 25
+        }
+      },
+      "recommendedPrecision": "building",
+      "action": "retain",
+      "note": "Дом на Мойке. Номер помещения и вход во двор по координатам не определены.",
+      "replacement": {
+        "sourceId": "institutions-geo-pushkin-apartment",
+        "url": "https://spbcult.ru/places/memorialnyy-muzey-kvartira-a-s-pushkina/",
+        "access": "opened",
+        "scope": "coordinates",
+        "grade": "S",
+        "lat": 59.941209,
+        "lon": 30.32124
+      }
+    },
+    {
+      "sourceId": "institutions-geo-darwin",
+      "url": "https://www.openstreetmap.org/way/120876216",
+      "recordIds": [
+        "inst-darwin"
+      ],
+      "label": "Даун-хаус, дом Чарльза Дарвина",
+      "input": {
+        "address": "Downe, Luxted Road, Down House, Kent",
+        "lat": 51.33144,
+        "lon": 0.05342,
+        "precision": "building",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "English Heritage · Down House",
+          "url": "https://www.english-heritage.org.uk/visit/places/home-of-charles-darwin-down-house/",
+          "access": "opened",
+          "locator": "Luxted Road, Downe, Kent, BR6 7JT."
+        },
+        "positionStatus": "nearby_point",
+        "position": {
+          "url": "https://historicengland.org.uk/listing/the-list/list-entry/1038325",
+          "access": "opened",
+          "locator": "Historic England · 1038325, National Grid Reference TQ 43154 61150",
+          "type": "heritage_grid",
+          "lat": 51.3314329,
+          "lon": 0.0534377,
+          "offsetM": 1,
+          "grid": {
+            "epsg": 27700,
+            "easting": 543154,
+            "northing": 161150
+          }
+        }
+      },
+      "recommendedPrecision": "building",
+      "action": "annotate",
+      "note": "Kent дан как почтовая форма. Historic England указывает административный округ Bromley в Большом Лондоне.",
+      "replacement": {
+        "sourceId": "institutions-geo-darwin",
+        "url": "https://historicengland.org.uk/listing/the-list/list-entry/1038325",
+        "access": "opened",
+        "scope": "coordinates",
+        "grade": "V",
+        "lat": 51.3314329,
+        "lon": 0.0534377
+      }
+    },
+    {
+      "sourceId": "institutions-geo-ri",
+      "url": "https://www.openstreetmap.org/way/128812567",
+      "recordIds": [
+        "inst-ri"
+      ],
+      "label": "Королевский институт Великобритании",
+      "input": {
+        "address": "London, 21 Albemarle Street",
+        "lat": 51.50981,
+        "lon": -0.14239,
+        "precision": "building",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "Royal Institution · Visit",
+          "url": "https://www.rigb.org/visit",
+          "access": "opened",
+          "locator": "21 Albemarle Street."
+        },
+        "positionStatus": "nearby_point",
+        "position": {
+          "url": "https://historicengland.org.uk/listing/the-list/list-entry/1066521",
+          "access": "opened",
+          "locator": "Historic England · 1066521, National Grid Reference TQ 29004 80621",
+          "type": "heritage_grid",
+          "lat": 51.5097996,
+          "lon": -0.1424692,
+          "offsetM": 6,
+          "grid": {
+            "epsg": 27700,
+            "easting": 529004,
+            "northing": 180621
+          }
+        }
+      },
+      "recommendedPrecision": "building",
+      "action": "retain",
+      "note": "Точка здания. Для лаборатории Фарадея нужен план этажей.",
+      "replacement": {
+        "sourceId": "institutions-geo-ri",
+        "url": "https://historicengland.org.uk/listing/the-list/list-entry/1066521",
+        "access": "opened",
+        "scope": "coordinates",
+        "grade": "V",
+        "lat": 51.5097996,
+        "lon": -0.1424692
+      }
+    },
+    {
+      "sourceId": "collectors-geo-rg",
+      "url": "https://www.openstreetmap.org/way/130850439",
+      "recordIds": [
+        "inst-rgia"
+      ],
+      "label": "Российский государственный исторический архив",
+      "input": {
+        "address": "Санкт-Петербург, Заневский проспект, 36",
+        "lat": 59.9338,
+        "lon": 30.42866,
+        "precision": "site",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "РГИА · Программа V «Карамзинских чтений», 2024, кадр 12",
+          "url": "https://fgurgia.ru/downloadFile?objectId=2930484408#page=12",
+          "access": "pdf",
+          "locator": "Санкт-Петербург, Заневский пр., 36."
+        },
+        "positionStatus": "review_offset",
+        "position": {
+          "url": "https://sankt-peterburg.spravka-region.ru/tags/registrazionnye-slujby/Rossijskij-gosudarstvennyj-istoriceskij-arhiv-49",
+          "access": "opened",
+          "locator": "Справка-регион · РГИА, координаты для навигатора",
+          "type": "directory",
+          "lat": 59.933806,
+          "lon": 30.427281,
+          "offsetM": 77
+        }
+      },
+      "recommendedPrecision": "complex",
+      "action": "annotate",
+      "note": "Справочная точка для навигатора и исходная метка здания разнесены. Для выбора входа нужен план посетителя.",
+      "replacement": {
+        "sourceId": "collectors-geo-rg",
+        "url": "https://fgurgia.ru/info/1507907",
+        "access": "opened",
+        "scope": "address",
+        "grade": "S"
+      }
+    },
+    {
+      "sourceId": "institutions-geo-abramtsevo",
+      "url": "https://www.openstreetmap.org/way/172453067",
+      "recordIds": [
+        "inst-abramtsevo"
+      ],
+      "label": "Музей-заповедник «Абрамцево»",
+      "input": {
+        "address": "Московская область, Абрамцево, Музейная улица, 1. Главный дом",
+        "lat": 56.23439,
+        "lon": 37.96855,
+        "precision": "building",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "Музей-заповедник «Абрамцево» · Контакты",
+          "url": "https://abramtsevo.net/kontakti/kontakti.html",
+          "access": "opened",
+          "locator": "Село Абрамцево, ул. Музейная, дом 1."
+        },
+        "positionStatus": "nearby_point",
+        "position": {
+          "url": "https://podmoskovnye.ru/component/content/article/79-sergievo-posadskii/211-abramcevo",
+          "access": "opened",
+          "locator": "Дворянские усадьбы · Абрамцево, путь к усадьбе, координаты",
+          "type": "directory",
+          "lat": 56.234294,
+          "lon": 37.968505,
+          "offsetM": 11
+        }
+      },
+      "recommendedPrecision": "estate",
+      "action": "annotate",
+      "note": "Независимо проверен адрес усадьбы. Привязка к главному дому по одному почтовому адресу не доказана.",
+      "replacement": {
+        "sourceId": "address-abramtsevo",
+        "url": "https://abramtsevo.net/kontakti/kontakti.html",
+        "access": "opened",
+        "scope": "address",
+        "grade": "S"
+      }
+    },
+    {
+      "sourceId": "institutions-geo-telecom",
+      "url": "https://www.openstreetmap.org/way/61650354",
+      "recordIds": [
+        "inst-telecom"
+      ],
+      "label": "Центральный музей связи имени А. С. Попова",
+      "input": {
+        "address": "Санкт-Петербург, Почтамтский переулок, 4",
+        "lat": 59.93265,
+        "lon": 30.30226,
+        "precision": "building",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "Центральный музей связи · Контакты",
+          "url": "https://rustelecom-museum.ru/about/contacts/",
+          "access": "opened",
+          "locator": "В разделе «Адрес» Почтамтский пер., 4, в подвале Почтамтская ул., 7, литера А."
+        },
+        "positionStatus": "nearby_point",
+        "position": {
+          "url": "https://spbcult.ru/places/tsentralnyy-muzey-svyazi-imeni-a-s-popova/",
+          "access": "opened",
+          "locator": "Культура Петербурга · Центральный музей связи имени А. С. Попова",
+          "type": "public_portal",
+          "lat": 59.932531,
+          "lon": 30.301881,
+          "offsetM": 25
+        }
+      },
+      "recommendedPrecision": "building",
+      "action": "annotate",
+      "note": "Сохранить посетительский адрес и различать его с почтовым.",
+      "replacement": {
+        "sourceId": "institutions-geo-telecom",
+        "url": "https://spbcult.ru/places/tsentralnyy-muzey-svyazi-imeni-a-s-popova/",
+        "access": "opened",
+        "scope": "coordinates",
+        "grade": "S",
+        "lat": 59.932531,
+        "lon": 30.301881
+      }
+    },
+    {
+      "sourceId": "institutions-geo-wien",
+      "url": "https://www.openstreetmap.org/way/8097153",
+      "recordIds": [
+        "inst-wien"
+      ],
+      "label": "Музей Вены",
+      "input": {
+        "address": "Wien, Karlsplatz 8",
+        "lat": 48.19921,
+        "lon": 16.37295,
+        "precision": "building",
+        "grade": "S"
+      },
+      "direct": {
+        "status": "tool_unavailable",
+        "sourceIdResolved": false
+      },
+      "independent": {
+        "addressStatus": "supported",
+        "evidence": {
+          "title": "Wien Museum · Eintrittspreise",
+          "url": "https://www.wienmuseum.at/eintrittspreise",
+          "access": "opened",
+          "locator": "1040 Wien, Karlsplatz 8."
+        },
+        "positionStatus": "nearby_point",
+        "position": {
+          "url": "https://www.outdooractive.com/de/poi/wien/wien-museum-karlsplatz/807644551/",
+          "access": "opened",
+          "locator": "Outdooractive · Wien Museum Karlsplatz, Coordinates",
+          "type": "directory",
+          "lat": 48.199227,
+          "lon": 16.373025,
+          "offsetM": 6
+        }
+      },
+      "recommendedPrecision": "building",
+      "action": "retain",
+      "note": "Основное здание на Карлсплац, отдельно от других площадок Wien Museum.",
+      "replacement": {
+        "sourceId": "address-wien",
+        "url": "https://www.wienmuseum.at/eintrittspreise",
+        "access": "opened",
+        "scope": "address",
+        "grade": "S"
+      }
+    }
+  ]
+}
