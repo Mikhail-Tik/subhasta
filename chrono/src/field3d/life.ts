@@ -17,6 +17,7 @@
    skirt over them; carts, kibitkas, droshkies and carriages from the same builder's boxes and wheels. One instanced mesh a model
    (seven), one draw call for the chimneys' smoke; only the lanes within 350 m of the eye are walked. */
 import * as THREE from 'three';
+import { CHARACTER_GLSL } from './shared/finish';
 import { AIR_GLSL } from './common';
 import { B, Builder, headgear, horseBody, JOINT, manArms, manHead, manLegs, manTrunk, P, PLAIN } from './geometry';
 import type { Ground } from './ground';
@@ -123,7 +124,7 @@ attribute vec4 aAt;     // x, y, z, yaw (clockwise from north)
 attribute vec4 aDo;     // x: the phase of the step (radians), y: pose (0 stand or walk, 1 sit), z: walking (0..1), w: the colours' row
 attribute vec3 aC0; attribute vec3 aC1; attribute vec3 aC2;
 uniform float uHorse;
-varying vec3 vN; varying vec3 vW; varying vec3 vC;
+varying vec3 vN; varying vec3 vW; varying vec4 vC;
 vec3 rx(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(p.x, p.y * c - p.z * s, p.y * s + p.z * c); }
 vec3 aboutX(vec3 p, vec3 o, float a) { return rx(p - o, a) + o; }
 void main() {
@@ -174,17 +175,21 @@ void main() {
   else if (pt > ${P.cloth}.0 && pt < ${P.cloth + 1}.0) col = uHorse > 0.5 ? vec3(0.18, 0.13, 0.1) : aC1;
   else if (pt > ${P.pack}.0 && pt < ${P.pack + 1}.0) col = aC2;
   else if (pt > ${P.hide}.0 && pt < ${P.hide + 1}.0) col = aC0;
-  vC = col;
+  /* w: wool 0, hide 1. Other materials keep their own finish. */
+  float fibre = part < ${P.skin - 0.5} || abs(part - ${P.cloth + 0.5}) < 1.0 ? step(${P.hide - 0.5}, part) : -1.0;
+  vC = vec4(col, fibre);
   gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
 }`;
 const FS = /* glsl */ `
+${CHARACTER_GLSL}
 uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
 ${AIR_GLSL}
-varying vec3 vN; varying vec3 vW; varying vec3 vC;
+varying vec3 vN; varying vec3 vW; varying vec4 vC;
 void main() {
   vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
   float sun = clamp((dot(n, uSun) + 0.15) / 1.15, 0.0, 1.0) * sunShadow(vW + n * 0.1);
-  vec3 col = vC * (mix(uGround, uSky, n.y * 0.5 + 0.5) * 0.95 + uSunColour * sun * 0.9);
+  vec3 col = vC.rgb * (mix(uGround, uSky, n.y * 0.5 + 0.5) * 0.95 + uSunColour * sun * 0.9);
+  if (vC.a >= 0.0) col = fibreFinish(col, n, uEye - vW, vC.a);
   gl_FragColor = vec4(inAir(col, vW, length(vW - uEye)), 1.0);
 }`;
 

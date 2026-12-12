@@ -1,5 +1,6 @@
 /* field3d/common.ts — what the drill ground and the battlefield share: the sun of the hour, the sky, the colours of the plates. */
 import * as THREE from 'three';
+import { SUN_GLSL } from './shared/finish';
 import { D2R } from '../core/math';
 import { sunDirection } from '../core/sun';
 import type { UniformDrawing } from '../types/chronoglobe';
@@ -118,6 +119,7 @@ export function skyDome(): { mesh: THREE.Mesh; u: Record<string, THREE.IUniform>
     /* uVeil: how far the eye stands inside the morning fog — the sky goes to the fog's own white, most at the horizon, and the
        sun's disc dims to a pale glow through it */
     fragmentShader: `varying vec3 vD; uniform vec3 uSun; uniform vec3 uTop; uniform vec3 uHor; uniform vec3 uAnti; uniform vec3 uGlow; uniform float uVeil; uniform vec3 uVeilColour;
+      ${SUN_GLSL}
       uniform vec4 uFireDir; uniform vec3 uFireSky;
       void main(){ vec3 d = normalize(vD); float up = max(d.y, 0.0), k = pow(up, 0.55);
         vec2 dh = normalize(d.xz + vec2(1e-5)), sh = normalize(uSun.xz + vec2(1e-5));
@@ -127,7 +129,8 @@ export function skyDome(): { mesh: THREE.Mesh; u: Record<string, THREE.IUniform>
         vec3 c = mix(hor, uTop, pow(up, mix(0.42, 0.32, low * (1.0 - side))));
         float g = max(dot(d, uSun), 0.0);
         c = mix(c, uVeilColour, uVeil * (1.0 - 0.55 * k));
-        c += uGlow * (pow(g, 10.0) * 0.32 * (1.0 + uVeil) + pow(g, 3.0) * 0.16 * low * (1.0 - up) + pow(g, 1400.0) * 1.4 * (1.0 - 0.85 * uVeil));
+        c += sunlitHaze(d, uSun, uGlow, uSun.y) * (1.0 - 0.7 * uVeil);
+        c += uGlow * (pow(g, 10.0) * 0.20 * (1.0 + uVeil) + pow(g, 3.0) * 0.16 * low * (1.0 - up) + pow(g, 1400.0) * 1.4 * (1.0 - 0.85 * uVeil));
         if (uFireDir.w > 0.0) { float t = dot(dh, normalize(uFireDir.xz + vec2(1e-5))) * 0.5 + 0.5; c += uFireSky * uFireDir.w * pow(t, 4.0) * exp(-up * 5.0); }
         gl_FragColor = vec4(c, 1.0); }`,
     side: THREE.BackSide, depthWrite: false,
@@ -152,6 +155,7 @@ export function skyDome(): { mesh: THREE.Mesh; u: Record<string, THREE.IUniform>
    change too: it is the lowest ground near each end), and the optical depth of such layers has a closed form — no marching, no
    texture read beyond one for the floor. */
 export const AIR_GLSL = /* glsl */ `
+${SUN_GLSL}
 uniform sampler2D uPool; uniform vec4 uPoolGrid;
 uniform vec4 uMist;        // x density inside the fog (1/m), y its depth above the floor (m), z strength 0..1, w the floor under the eye
 uniform vec4 uHaze;        // x density at the base (1/m), y scale height (m), z strength 0..1, w the base height
@@ -211,14 +215,15 @@ vec3 inAir(vec3 col, vec3 p, float d) {
   if (uFire.w > 0.0) col += fireAir(p, d);
   if (uMist.z + uHaze.z <= 0.0) return col;
   float hp = p.y + uCurveAir * dot(p.xz, p.xz), he = uEye.y + uCurveAir * dot(uEye.xz, uEye.xz);
-  float glow = pow(max(dot(v, uSunAir), 0.0), 6.0);
+  vec3 glow = uMistGlow * pow(max(dot(v, uSunAir), 0.0), 6.0) * 0.82
+            + sunlitHaze(v, uSunAir, uMistGlow, uSunAir.y);
   if (uHaze.z > 0.0) {
     float t = uHaze.z * airExp(uHaze.x, uHaze.y, he - uHaze.w, hp - uHaze.w, d);
-    col = mix(col, uHazeColour + uMistGlow * glow * 0.5, 1.0 - exp(-t));
+    col = mix(col, uHazeColour + glow * 0.5, 1.0 - exp(-t));
   }
   if (uMist.z > 0.0) {
     float t = uMist.z * airFog(uMist.x, uMist.y, he - uMist.w, hp - airFloor(p.xz), d);
-    col = mix(col, uMistColour + uMistGlow * glow, 1.0 - exp(-t));
+    col = mix(col, uMistColour + glow, 1.0 - exp(-t));
   }
   return col;
 }`;

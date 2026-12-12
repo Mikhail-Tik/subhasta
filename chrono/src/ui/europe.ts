@@ -1,0 +1,248 @@
+import { Vector3 } from 'three';
+import type { EraIndex } from '../core/era';
+import type { GroundRoute } from '../data/eras';
+import type { FieldView } from '../field3d/view';
+import { formatDualDay, isoToJdn } from '../core/calendar';
+import { knownOf } from '../field3d/when';
+import { judgeHost } from '../core/whitelist';
+import './styles/europe.css';
+
+type Screen = 'read' | 'film' | 'century' | 'day';
+export const isBattle = (id: string) => ['borodino','smolensk','austerlitz'].includes(id);
+const study = (id: string) => id === 'bastille' ? 'bastille-1789' : id;
+const years: [string, string, string][] = [
+  ['austerlitz','1805','Аустерлиц'], ['tilsit','1807','Тильзит'], ['borodino','1812','Бородино'],
+  ['paris','1814','Париж'], ['vienna','1814–15','Вена'], ['senate-1825','1825','Сенатская площадь'],
+  ['sevastopol','1854–55','Севастополь'], ['emancipation','1861','Отмена крепостного права'],
+];
+type Spot = [string, number, number, number, string?]; // x, height above ground, z, source feature
+const places: Record<string, Spot[]> = {
+  petersburg: [['Шпиль',46,39,2,'admiralty'],['Утро на площади',58,2,99],['Нева',-302,2,-4],['Собор',490,95,-1364,'peter-paul-cathedral']],
+  moscow: [['Спасская башня',190,37,-121,'kremlin'],['Обоз',182,2,-231],['Торговые ряды',160,6,-177,'trading-rows']],
+  'senate-1825': [['Памятник Петру',-310,2.6,60,'peter-monument-square'],['У каре',-318,2.9,82,'insurgent-square'],['Сенат',-359,11,111,'senate']],
+  austerlitz: [['На склоне',-893,3,-657,'pratzen-front']],
+  borodino: [['Утица',938,4,1652,'utitsa']], smolensk: [['У ворот',21,9,-898,'dnieper-gate']],
+  'paris-1812': [['Лувр',884,17,-102,'louvre']],
+};
+const model = 'Условная реконструкция. Положение людей и повозок, одежда, звук и освещение выбраны для сцены.';
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, parent: HTMLElement, value?: string, css?: string) => {
+  const n = document.createElement(tag);
+  if (css) n.className = css;
+  if (value) n.textContent = value;
+  parent.append(n);
+  return n;
+};
+function button(parent: HTMLElement, label: string, fn: () => void, key: string) {
+  const b = el('button', parent, label);
+  b.type = 'button';
+  b.dataset.eu = key;
+  b.onclick = fn;
+  return b;
+}
+
+export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], ops: {
+  visit: (route: GroundRoute, action?: Screen) => void;
+  film: () => void; above: () => void; walk: (view?: NonNullable<GroundRoute['views']>[number]) => void; sound: (on: boolean) => void;
+  address: (route?: string) => void;
+  seek: (min: number) => void; clear: () => void;
+}) {
+  const bar = el('nav', host, '', 'eu-bar'), marks = el('div', host, '', 'eu-marks');
+  const panel = el('aside', host, '', 'eu-panel');
+  panel.setAttribute('aria-label','История места и источники');
+  bar.setAttribute('aria-label','Россия и Европа');
+  panel.hidden = bar.hidden = true;
+  let aligned = false;
+  let active = '', seq = 0, audio = false, current = '', mode: Screen | undefined;
+  const route = (id: string) => routes.find(r => r.id === id);
+  const upper = el('header', panel);
+  const back = button(upper, '← К сцене', () => close(), 'close');
+  const tabs = el('div', upper);
+  const content = el('article', panel);
+  const u = new Vector3();
+  const points: { pos: Spot; b: HTMLButtonElement }[] = [];
+  function close() {
+    ++seq;
+    panel.hidden = true;
+    const previous = mode;
+    mode = undefined;
+    if (previous) ops.address();
+    if (active && bar.contains(document.activeElement) === false && panel.contains(document.activeElement)) read.focus();
+  }
+  function cite(grade: string, text: string, url?: string, target = content) {
+    const box = el('div', target, '', 'eu-cite');
+    el('b', box, grade).dataset.level = grade;
+    if (url?.startsWith('https://') && judgeHost(url) === 'trusted') {
+      const a = el('a', box, text + ' ↗');
+      a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    } else el('span', box, text);
+  }
+  function ground(id: string, how?: Screen) {
+    const g = route(id);
+    if (g) { close(); ops.visit(g, how); }
+  }
+  function row(id: string, label: string, date: string) {
+    const line = el('div', content, '', 'eu-row');
+    const b = button(line, label, () => void open(id, 'read'), 'read-' + id);
+    const year = document.createElement('small'); year.textContent = date; b.prepend(year);
+    if (route(id)) button(line, '1:1  →', () => ground(id), 'visit-' + id);
+  }
+  function actions(id: string, where: HTMLElement) {
+    if (route(id)) {
+      button(where, 'На землю 1:1', () => {
+        if (id === active && !aligned) { close(); ops.walk(); } else ground(id);
+      }, 'enter');
+    }
+    if (isBattle(id)) button(where, '▷ Сражение', () => {
+      if (!aligned && active === id) { close(); ops.film(); } else ground(id, 'film');
+    }, 'battle');
+    if (isBattle(id) && id === active && !aligned) button(where, 'Тактика сверху', () => { close(); ops.above(); }, 'tactics');
+  }
+  async function open(id: string, screen: Screen, spot?: Spot) {
+    const nonce = ++seq;
+    current = study(id); mode = screen;
+    ops.clear();
+    if (screen === 'read' || screen === 'film') ops.address('#' + screen + '-' + current);
+    panel.hidden = false;
+    content.replaceChildren(); tabs.replaceChildren();
+    back.textContent = active ? '← 1:1' : '← Глобус';
+    for (const [key, title] of [['read','История'],['film','Ход'],['day','Один день'],['century','XIX век']] as const) {
+      const tab = button(tabs, title, () => void open(current, key), 'tab-' + key);
+      tab.setAttribute('aria-pressed', String(key === screen));
+    }
+    content.scrollTop = 0;
+    if (screen === 'century') {
+      el('small',content,'Россия и Европа');
+      el('h2',content,'От коалиций к реформе');
+      el('p',content,'Выберите событие для чтения или войдите на землю там, где есть реконструкция.');
+      for (const [key, date, title] of years) row(key, title, date);
+      return;
+    }
+    try {
+      if (screen === 'day') {
+        const { sameDay } = await import('../data/eras/europe/sameday');
+        if (seq !== nonce) return;
+        el('small',content,'В один день · новый стиль');
+        el('h2',content,'7 сентября 1812');
+        el('p',content,'Сравните пять мест в один момент. Мы выбрали 10 утра по Гринвичу. На земле часы показывают приближённое местное солнечное время. Датировки документов указаны отдельно.');
+        for (const [key, entry] of Object.entries(sameDay)) {
+          const d = el('section',content);
+          el('h3',d,entry.title); el('p',d,entry.text);
+          cite(entry.grade,entry.source,entry.url,d);
+          const g = route(key);
+          if (g?.year === 1812) button(d, '7 сентября · 1:1', () => ground(key, 'day'), 'visit-' + key);
+          button(d,'История',() => void open(key,'read'),'read-' + key);
+        }
+        return;
+      }
+      const { readings, portraits } = await import('../data/eras/europe/reading');
+      if (seq !== nonce) return;
+      const entry = readings[current];
+      if (!entry) { el('p',content,'Для этой точки нет очерка.'); return; }
+      panel.dataset.place = current;
+      if (current === 'paris-1812' && screen === 'read') el('p', content,'Вид города · 7 сентября 1812. Документ относится к октябрю.', 'eu-method');
+      el('small',content,screen === 'film' && current === 'paris-1812' ? '7 сентября 1812' : entry.date);
+      el('h2',content,entry.title);
+      const links = el('div',content,'','eu-actions');
+      actions(current,links);
+      const field = ix.battles.get(current);
+      if (spot) {
+        el('h3',content,spot[0]);
+        const feature = field?.features.find(f => f.id === spot[4]);
+        if (feature) {
+          const p = feature.provenance, doc = ix.source(p.sourceId);
+          cite(p.certainty,[doc?.title, p.citationDetail].filter(Boolean).join(' · '),doc?.url);
+        }
+        cite('U',model);
+      }
+      if (screen !== 'film' || !field) el('p',content,entry.subtitle,'eu-sub');
+      if (screen === 'film' && field?.phases.length) {
+        el('p',content,field.method,'eu-method');
+        for (const p of field.phases) {
+          const doc = ix.source(p.provenance.sourceId);
+          const mins = (isoToJdn(p.date ?? field.date.start) - isoToJdn(field.date.start)) * 1440
+            + Number(p.time.slice(0,2)) * 60 + Number(p.time.slice(-2));
+          const when = (knownOf(p) !== 'month' && p.date && p.date !== field.date.start ? formatDualDay(p.date,'',false) + ' · ' : '') + (p.timeLabel || p.time);
+          const section = el('section',content);
+          if (active === current && !aligned) button(section, when + '  ↗', () => { ops.seek(mins); }, 'phase-' + mins);
+          else el('small',section,when);
+          el('h3',section,p.title); el('p',section,p.text);
+          cite(p.provenance.certainty,[doc?.title,p.provenance.citationDetail].filter(Boolean).join(' · '),doc?.url,section);
+        }
+        return;
+      }
+      if (screen === 'film') el('small',content,'Хронология · документы и контекст');
+      for (const item of entry.sections) {
+        const section = el('section',content);
+        if (screen === 'film') el('small',section,`Эпизод ${entry.sections.indexOf(item) + 1} из ${entry.sections.length}`);
+        el('h3',section,item.title); el('p',section,item.text);
+        cite(item.grade,item.source,item.url,section);
+      }
+      for (const key of entry.people) {
+        const item = portraits[key];
+        if (!item) continue;
+        const figure = el('figure',content);
+        if (item.image) { const im = el('img',figure); im.src = item.image; im.alt = item.name; im.loading = 'lazy'; }
+        const cap = el('figcaption',figure);
+        el('h3',cap,item.name);
+        cite('S',item.title,item.url,cap);
+      }
+      if (route(current) && !spot) cite('U',model);
+      el('small',content,'V · сверено   /   S · по источнику   /   U · допущение');
+      el('h3',content,'Сцены 1812 года');
+      for (const g of routes.filter(r => r.year === 1812)) row(g.id,g.title,'1812');
+    } catch {
+      if (nonce === seq) el('p',content,'Материал не загрузился. Откройте вкладку ещё раз.');
+    }
+  }
+  const caption = el('small',bar);
+  const read = button(bar,'История', () => void open(active,'read'), 'read');
+  const moment = button(bar, '7 сентября', () => ground(active, aligned ? undefined : 'day'), 'moment');
+  const movie = button(bar,'', () => { if (aligned) void open(active, 'day'); else if (isBattle(active)) { close(); ops.film(); } else void open(active,'film'); }, 'film');
+  const top = button(bar,'Тактика', () => { close(); ops.above(); }, 'above');
+  button(bar,'XIX век', () => void open(active,'century'), 'century');
+  const sound = button(bar,'Звук', () => {
+    audio = !audio;
+    sound.setAttribute('aria-pressed', String(audio)); ops.sound(audio);
+  }, 'audio');
+  const walk = button(bar,'↓ 1:1', () => { close(); ops.walk(); }, 'walk');
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !panel.hidden) { e.preventDefault(); e.stopImmediatePropagation(); close(); }
+  },true);
+  function select(id: string, comparison = false) {
+    aligned = comparison;
+    active = id; close();
+    audio = false; sound.setAttribute('aria-pressed','false');
+    points.length = 0; marks.replaceChildren();
+    const here = route(id);
+    bar.hidden = !here;
+    caption.textContent = here ? here.title + ' · ' + (comparison ? '07.09.1812' : here.year) : '';
+    moment.hidden = here?.year !== 1812;
+    moment.textContent = aligned ? 'К событию' : '7 сентября';
+    moment.title = aligned ? 'К дате местной сцены' : 'Сравнить пять мест в один момент · 7 сентября 1812';
+    moment.setAttribute('aria-pressed',String(aligned));
+    bar.querySelectorAll('[data-eu=vista]').forEach(b => b.remove());
+    for (const v of here?.views ?? []) button(bar,v.title,() => { close(); ops.walk(v); },'vista');
+    top.hidden = aligned || !isBattle(id);
+    sound.hidden = walk.hidden = id === 'bastille-1789';
+    movie.textContent = aligned ? 'Один день' : isBattle(id) ? '▷ Сражение' : 'Хронология';
+    for (const spot of places[id] ?? []) {
+      if (aligned && spot[0] === 'Обоз') continue;
+      const b = button(marks, spot[0], () => void open(id,'read',spot), 'spot');
+      b.hidden = true;
+      points.push({pos:spot,b});
+    }
+  }
+  function project(world: FieldView['world'] | undefined, hidden: boolean) {
+    marks.hidden = hidden || !world || !panel.hidden;
+    if (marks.hidden || !world?.relief) return;
+    const taken: [number,number][] = [];
+    for (const {pos:[,x,h,z],b} of points) {
+      u.set(x,world.relief.heightAt(x,z)+h,z).project(world.camera);
+      const a = (u.x+1)*marks.clientWidth/2, t = (1-u.y)*marks.clientHeight/2;
+      b.hidden = Math.hypot(world.camera.position.x-x, world.camera.position.z-z)>1300 || Math.abs(u.z) > 1 || a < 34 || a > marks.clientWidth - 140 || t < 138 || t > marks.clientHeight - 95
+        || taken.some(([px,py]) => Math.abs(a-px)<150 && Math.abs(t-py)<55);
+      if (!b.hidden) { b.style.transform = `translate(${Math.round(a)}px,${Math.round(t)}px)`; taken.push([a,t]); }
+    }
+  }
+  return { select, project, open, close, get reading() { return mode !== undefined; } };
+}

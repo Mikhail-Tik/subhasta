@@ -6,5 +6,63 @@ import grounds1812 from './1812/grounds.generated.json';
 export const CARTRIDGES: Readonly<Record<string, unknown>> = { 'war-1812': era1812 };
 /** The measured ground of a cartridge's battlefields (relief files and how they were made), beside the cartridge: the schema
  *  of the cartridge itself is not touched until its owner approves the next version. */
-export const GROUNDS: Readonly<Record<string, unknown>> = { 'war-1812': grounds1812 };
+// One terrain survey serves both periods. Date filtering is applied when the
+// city plan is decoded. The summer activity file must not run in December.
+const neva = grounds1812.grounds.find(g => g.battleId === 'petersburg')!;
+const seine = grounds1812.grounds.find(g => g.battleId === 'paris')!;
+const campaign = { ...grounds1812, grounds: [...grounds1812.grounds,
+  { ...seine, battleId: 'paris-1812', name: 'Париж · Сена и дворцы', door: false },
+  { ...neva, battleId: 'senate-1825', name: 'Петербург · Сенатская площадь', door: false, files: { ...neva.files, life: undefined } },
+] };
+export const GROUNDS: Readonly<Record<string, unknown>> = { 'war-1812': campaign };
 export const DEFAULT_CARTRIDGE = 'war-1812';
+
+/** Ground addresses are independent of the film's calendar. Vite ships only
+ * this small directory with the shell. A new location needs a real ground and
+ * an entry here, never a separate HTML player or a fictitious film. */
+export interface GroundRoute {
+  id: string;
+  title: string;
+  year: number;
+  engine: 'field' | 'paris';
+  secondary?: boolean;
+  /** For multi-year and night-opening records, choose an existing phase. */
+  arrival?: { date: string; time: string };
+  /** Local metres. Bearing clockwise from north, tilt in degrees. */
+  eye?: { x: number; z: number; bearing: number; tilt: number };
+  views?: { title: string; x: number; z: number; bearing: number; tilt: number; fov: number }[];
+  view?: { landmark: string; bearing: number; pitch: number; distance: number };
+  aliases?: string[];
+}
+export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
+  'war-1812': [
+    { id: 'bastille-1789', title: 'Париж', year: 1789, engine: 'paris', aliases: ['notre-dame-1789'] },
+    { id: 'borodino', title: 'Бородино', year: 1812, engine: 'field',
+      arrival: { date: '1812-09-07', time: '0600' }, eye: { x: 951, z: 1594, bearing: 205, tilt: 2 } },
+    { id: 'smolensk', title: 'Смоленск', year: 1812, engine: 'field',
+      arrival: { date: '1812-08-16', time: '0930' }, eye: { x: 23, z: -965, bearing: 184, tilt: 6 } },
+    { id: 'moscow', title: 'Москва', year: 1812, engine: 'field',
+      arrival: { date: '1812-09-16', time: '1200' }, eye: { x: 177, z: -242, bearing: 166, tilt: 11 } },
+    { id: 'petersburg', title: 'Петербург', year: 1812, engine: 'field',
+      arrival: { date: '1812-08-01', time: '1100' },
+      eye: { x: 52, z: 110, bearing: 351, tilt: 14 },
+      views: [
+        { title: 'Нева', x: -327, z: 29, bearing: 24, tilt: 2, fov: 50 },
+        { title: 'Собор', x: 111, z: -342, bearing: 20, tilt: 1, fov: 28 },
+      ] },
+    { id: 'paris-1812', title: 'Париж', year: 1812, engine: 'field',
+      arrival: { date: '1812-09-07', time: '1200' }, eye: { x: 580, z: -174, bearing: 109, tilt: 6 } },
+    { id: 'austerlitz', title: 'Аустерлиц', year: 1805, engine: 'field', secondary: true,
+      arrival: { date: '1805-12-02', time: '0900' }, eye: { x: -873, z: -667, bearing: 245, tilt: 2 } },
+    { id: 'senate-1825', title: 'Сенатская площадь', year: 1825, engine: 'field', secondary: true,
+      arrival: { date: '1825-12-26', time: '1300' }, eye: { x: -334, z: 76, bearing: 78, tilt: 8 },
+      views: [
+        { title: 'Сенат', x: -343, z: 42, bearing: 226, tilt: 5, fov: 42 },
+        { title: 'Нева', x: -327, z: 29, bearing: 24, tilt: 2, fov: 50 },
+      ] },
+    { id: 'bastille', title: 'Бастилия · план', year: 1789, engine: 'field', secondary: true,
+      eye: { x: 3014, z: 785, bearing: 62, tilt: 10 } },
+    { id: 'paris', title: 'Париж', year: 1814, engine: 'field', secondary: true,
+      eye: { x: 580, z: -174, bearing: 109, tilt: 6 } },
+  ],
+};

@@ -46,7 +46,7 @@ class Mesh {
   quad(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3, rgb: [number, number, number], k: number): void { this.tri(a, b, c, rgb, k); this.tri(a, c, d, rgb, k); }
 }
 
-export function buildWorks(g: Ground, works: Work[], villages: Village[], masonry: Masonry | null = null): THREE.BufferGeometry {
+export function buildWorks(g: Pick<Ground, 'heightAt'>, works: Work[], villages: Village[], masonry: Masonry | null = null): THREE.BufferGeometry {
   const m = new Mesh();
   const V = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
   /* a rampart along a polyline: a trapezoid in section, its outer side to the front, the ditch a dark band before it */

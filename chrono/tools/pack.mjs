@@ -75,6 +75,11 @@ const eras = join(root, 'src', 'data', 'eras');
 const globe = readdirSync(join(relief, 'globe'), { recursive: true }).map(String).filter((f) => f.endsWith('.jpg')).sort().map((f) => `globe/${f}`);
 for (const sub of ['1', '2']) mkdirSync(join(out, 'tex', 'globe', sub), { recursive: true });
 mkdirSync(join(relief, 'field'), { recursive: true });
+/* Austerlitz has a relief survey but no registered historical plan.
+   Explicit JSON null lets the common optional plan loader use the relief
+   without issuing a missing-resource error. Never overwrite a future plan. */
+const moraviaPlan = join(relief,'field','austerlitz-plan1812.json');
+if (!existsSync(moraviaPlan)) writeFileSync(moraviaPlan, 'null');
 /* «Находки» (tools/gen_finds_1812.py): read by the page when the film is up (src/data/eras/page.ts, FINDS) */
 writeFileSync(join(relief, 'field', '1812-finds.json'), JSON.stringify(JSON.parse(readFileSync(join(eras, '1812', 'finds.generated.json'), 'utf8'))));
 /* the measured battlefields (tools/terrain_*.py): read only when a field is opened at 1:1 */
