@@ -1477,8 +1477,15 @@
     {
       "id": "venue-catalog-tate",
       "title": "John Everett Millais. Ophelia",
-      "url": "https://www.open.ac.uk/blogs/CALRG/wp-content/uploads/2016/01/TimC_CALRG-Jan16.pdf#page=17",
-      "locator": "Open University · slide 17 · screenshot of Tate results, Ophelia 1851–2 · N01506",
+      "url": "https://www.tate.org.uk/art/artworks/millais-ophelia-n01506",
+      "locator": "Tate object record · Ophelia 1851–2 · N01506",
+      "access": "opened"
+    },
+    {
+      "id": "venue-catalog-tate-register",
+      "title": "Tate Archive. Registers of works acquired by the Tate Gallery",
+      "url": "https://archive.tate.org.uk/Record.aspx?id=TG+4&src=CalmView.Catalog",
+      "locator": "Catalogue description: works acquired before 1955 were assigned numbers prefixed N; N01506 belongs to that accession system",
       "access": "opened"
     },
     {
@@ -1528,6 +1535,20 @@
       "title": "Georges Seurat. A Sunday on La Grande Jatte—1884",
       "url": "https://archive.artic.edu/sciarttech/2a1.html",
       "locator": "AIC exhibition archive · label · Helen Birch Bartlett Memorial Collection · 1926.224",
+      "access": "opened"
+    },
+    {
+      "id": "venue-catalog-aic-api",
+      "title": "Art Institute of Chicago API. A Sunday on La Grande Jatte—1884",
+      "url": "https://api.artic.edu/api/v1/artworks/27992?fields=id,title,main_reference_number,date_display,artist_display",
+      "locator": "Artwork 27992 · main_reference_number 1926.224",
+      "access": "opened"
+    },
+    {
+      "id": "venue-catalog-aic-api-docs",
+      "title": "Art Institute of Chicago API documentation",
+      "url": "https://api.artic.edu/docs/",
+      "locator": "Artwork fields · main_reference_number: unique identifier assigned to an artwork upon acquisition",
       "access": "opened"
     },
     {
@@ -2644,6 +2665,7 @@
       "grade": "S",
       "medium": "painting",
       "inventory": "s0031V1962",
+      "identifierType": "collection-reference",
       "holder": "inst-van-gogh",
       "catalog": "venue-catalog-van-gogh",
       "sources": [
@@ -2696,10 +2718,12 @@
       "grade": "S",
       "medium": "painting",
       "inventory": "N01506",
+      "identifierType": "accession",
       "holder": "inst-tate",
       "catalog": "venue-catalog-tate",
       "sources": [
-        "venue-catalog-tate"
+        "venue-catalog-tate",
+        "venue-catalog-tate-register"
       ],
       "links": [
         "inst-tate"
@@ -2866,7 +2890,7 @@
     {
       "id": "venue-work-aic",
       "title": {
-        "ru": "Жорж Сёра. Воскресный день на острове Гранд-Жатт",
+        "ru": "Жорж Сёра. Воскресный день на острове Гранд-Жатт — 1884",
         "en": "Georges Seurat. A Sunday on La Grande Jatte—1884"
       },
       "text": {
@@ -2880,10 +2904,13 @@
       "grade": "V",
       "medium": "painting",
       "inventory": "1926.224",
+      "identifierType": "accession",
       "holder": "inst-aic",
       "catalog": "venue-catalog-aic",
       "sources": [
-        "venue-catalog-aic"
+        "venue-catalog-aic",
+        "venue-catalog-aic-api",
+        "venue-catalog-aic-api-docs"
       ],
       "links": [
         "inst-aic"
@@ -3020,6 +3047,7 @@
       ],
       "holder": "region-inst-yaroslavl",
       "inventory": "Ж-371",
+      "identifierType": "inventory",
       "catalog": "venue-src-item-yaroslavl"
     },
     {
@@ -3047,6 +3075,7 @@
       ],
       "holder": "region-inst-yekaterinburg",
       "inventory": "Ж-961",
+      "identifierType": "inventory",
       "catalog": "venue-src-item-yekaterinburg"
     },
     {
@@ -3355,6 +3384,7 @@
       "holder": "inst-rgo",
       "catalog": "venue-src-obj-rgo",
       "inventory": "НА РГО. Ф. 1-1861. Оп. 1. Д. 18.",
+      "identifierType": "archival-reference",
       "creation": null
     },
     {
@@ -3983,6 +4013,7 @@
         "en": "A black-and-white print appears under reference 1PH/424 in the archive guide. The photograph dates to around 1900. A factory view cannot identify the machine used at the 1895 Paris screening."
       },
       "inventory": "1PH/424",
+      "identifierType": "archival-reference",
       "holder": "inst-lyon-archives",
       "catalog": "venue-src-lyon-usines",
       "date": {

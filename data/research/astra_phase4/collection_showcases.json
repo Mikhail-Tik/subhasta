@@ -1786,7 +1786,7 @@
           "id": "art-liberty",
           "grade": "V",
           "inventory": "RF 129",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "art-src-liberty",
           "url": "https://collections.louvre.fr/ark:/53355/cl010065872",
           "custodian": null
@@ -1822,7 +1822,7 @@
           "id": "museum-psyche",
           "grade": "V",
           "inventory": "MR 1777",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "museum-src-psyche",
           "url": "https://collections.louvre.fr/ark:/53355/cl010091976",
           "custodian": null
@@ -1937,7 +1937,7 @@
           "id": "art-bronze",
           "grade": "V",
           "inventory": "RF 676",
-          "identifierType": null,
+          "identifierType": "accession",
           "catalog": "art-src-bronze",
           "url": "https://www.musee-orsay.fr/es/obras/lage-dairain-15624",
           "custodian": null
@@ -2206,7 +2206,7 @@
           "id": "institutions-parc",
           "grade": "V",
           "inventory": "59.142",
-          "identifierType": null,
+          "identifierType": "museum-number",
           "catalog": "institutions-src-parc",
           "url": "https://www.metmuseum.org/art/collection/search/437108",
           "custodian": null
@@ -2306,7 +2306,7 @@
           "id": "art-temeraire",
           "grade": "V",
           "inventory": "NG524",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "art-src-temeraire",
           "url": "https://www.nationalgallery.org.uk/paintings/joseph-mallord-william-turner-the-fighting-temeraire",
           "custodian": null
@@ -3938,7 +3938,7 @@
           "id": "venue-item-rgo",
           "grade": "V",
           "inventory": "НА РГО. Ф. 1-1861. Оп. 1. Д. 18.",
-          "identifierType": null,
+          "identifierType": "archival-reference",
           "catalog": "venue-src-obj-rgo",
           "url": "https://docs.historyrussia.org/ru/nodes/488757",
           "custodian": null
@@ -5547,7 +5547,7 @@
           "id": "venue-item-yaroslavl",
           "grade": "V",
           "inventory": "Ж-371",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "venue-src-item-yaroslavl",
           "url": "https://yarartmuseum.ru/upload/katalog1.pdf#page=250",
           "custodian": null
@@ -5660,7 +5660,7 @@
           "id": "venue-item-yekaterinburg",
           "grade": "S",
           "inventory": "Ж-961",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "venue-src-item-yekaterinburg",
           "url": "https://i-z-o.art/uploads/gallery/doc/%D0%9E%D1%82%D1%87%D0%B5%D1%82%20%D0%BE%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B5%20%D0%95%D0%9C%D0%98%D0%98%20%D0%B7%D0%B0%202014%20%D0%B3%D0%BE%D0%B4.pdf#page=45",
           "custodian": null
@@ -7248,7 +7248,7 @@
           "id": "venue-work-van-gogh",
           "grade": "S",
           "inventory": "s0031V1962",
-          "identifierType": null,
+          "identifierType": "collection-reference",
           "catalog": "venue-catalog-van-gogh",
           "url": "https://www.vangoghmuseum.nl/en/prints/collection/s0031V1962",
           "custodian": null
@@ -7435,9 +7435,9 @@
           "id": "venue-work-tate",
           "grade": "S",
           "inventory": "N01506",
-          "identifierType": null,
+          "identifierType": "accession",
           "catalog": "venue-catalog-tate",
-          "url": "https://www.open.ac.uk/blogs/CALRG/wp-content/uploads/2016/01/TimC_CALRG-Jan16.pdf#page=17",
+          "url": "https://www.tate.org.uk/art/artworks/millais-ophelia-n01506",
           "custodian": null
         }
       ],
@@ -7486,7 +7486,8 @@
             "target": "venue-work-tate",
             "place": "inst-tate",
             "sources": [
-              "venue-catalog-tate"
+              "venue-catalog-tate",
+              "venue-catalog-tate-register"
             ],
             "minutes": 6,
             "prompt": {
@@ -8102,7 +8103,7 @@
           "id": "venue-work-aic",
           "grade": "V",
           "inventory": "1926.224",
-          "identifierType": null,
+          "identifierType": "accession",
           "catalog": "venue-catalog-aic",
           "url": "https://archive.artic.edu/sciarttech/2a1.html",
           "custodian": null
@@ -8155,7 +8156,9 @@
             "target": "venue-work-aic",
             "place": "inst-aic",
             "sources": [
-              "venue-catalog-aic"
+              "venue-catalog-aic",
+              "venue-catalog-aic-api",
+              "venue-catalog-aic-api-docs"
             ],
             "minutes": 6,
             "prompt": {
@@ -8604,7 +8607,7 @@
           "id": "venue-item-usines",
           "grade": "V",
           "inventory": "1PH/424",
-          "identifierType": null,
+          "identifierType": "archival-reference",
           "catalog": "venue-src-lyon-usines",
           "url": "https://www.archives-lyon.fr/guides/institut-lumiere",
           "custodian": null

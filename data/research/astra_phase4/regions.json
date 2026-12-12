@@ -32,6 +32,13 @@
       "access": "opened"
     },
     {
+      "id": "region-src-appeal-display",
+      "title": "НГХМ. Экспозиция одной картины «Воззвание Минина»",
+      "url": "https://artmuseumnn.ru/postoyannye-expozitzii/makovskiy-exposition/",
+      "locator": "Дом Сироткина, Верхневолжская наб., 3 · отдельный зал К. Е. Маковского · обновлённая экспозиция открыта 24 января 2024 года",
+      "access": "opened"
+    },
+    {
       "id": "region-src-sirotkin",
       "title": "НГХМ. Зал Константина Маковского в доме Сироткина",
       "url": "https://artmuseumnn.ru/ngvk/2023/8/?id=2616",
@@ -765,6 +772,7 @@
       "grade": "S",
       "sources": [
         "region-src-appeal",
+        "region-src-appeal-display",
         "region-src-sirotkin",
         "region-src-gtg-sketch",
         "region-src-ilevsky"
@@ -783,6 +791,21 @@
       "inventory": null,
       "catalog": "region-src-appeal",
       "creation": null,
+      "display": {
+        "label": {
+          "ru": "Дом Сироткина · зал К. Е. Маковского",
+          "en": "Sirotkin House · Konstantin Makovsky Gallery"
+        },
+        "sources": [
+          "region-src-appeal-display"
+        ],
+        "grade": "V",
+        "live": false,
+        "note": {
+          "ru": "Официальная страница постоянной экспозиции. Перед визитом проверить размещение.",
+          "en": "Official permanent-display page. Confirm the current placement before visiting."
+        }
+      },
       "gaps": {
         "ru": "ГТГ помещает мастерскую в Сен-Жермен под Парижем. Точный адрес и инвентарный номер большого полотна НГХМ не установлены. № 24226 относится к эскизу ГТГ. Между отдельными показами и покупкой остаются пробелы в истории хранения.",
         "en": "The Tretyakov Gallery places the studio in Saint-Germain near Paris. The street address and Nizhny Novgorod inventory number remain unknown. No. 24226 identifies the Tretyakov study. Custody between individual shows and the purchase remains incomplete."

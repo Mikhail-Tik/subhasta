@@ -317,12 +317,8 @@
     {
       "id": "letters-src-glinka",
       "title": "Мариинский театр. Жизнь за царя",
-      "url": "https://www.mariinsky.ru/playbill/playbill/2023/4/10/1_1900/",
-      "locator": "Поля мировой премьеры и премьеры в Мариинском театре",
-      "accessNote": {
-        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
-        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
-      }
+      "url": "https://www.mariinsky.ru/playbill/opera_conchall_m3/lifefortsar_kz/",
+      "locator": "Мировая премьера 27 ноября 1836 года в Большом Каменном театре; премьера и открытие Мариинского 2 октября 1860 года"
     },
     {
       "id": "letters-src-history",
@@ -362,11 +358,7 @@
       "id": "letters-src-opera",
       "title": "Мариинский театр. Борис Годунов",
       "url": "https://www.mariinsky.ru/playbill/repertoire/opera/bg_tarkovsky1/",
-      "locator": "Мировая премьера, авторская редакция 1872 года",
-      "accessNote": {
-        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
-        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
-      }
+      "locator": "Мировая премьера 27 января 1874 года в Мариинском театре; авторская редакция 1872 года"
     },
     {
       "id": "letters-src-gallery",
@@ -565,8 +557,8 @@
     {
       "id": "letters-src-swan-stages",
       "title": "Мариинский театр. Лебединое озеро",
-      "url": "https://www.mariinsky.ru/playbill/playbill/2024/9/29/1_1300/",
-      "locator": "Даты постановок Рейзингера, Петипа и Иванова, Сергеева"
+      "url": "https://site.mariinsky.ru/playbill/repertoire/ballet/swan_lake1/",
+      "locator": "Премьеры 20 февраля 1877 года в Большом театре и 15 января 1895 года в Мариинском; редакция 8 марта 1950 года"
     },
     {
       "id": "letters-src-peale",
@@ -609,7 +601,7 @@
     {
       "id": "letters-src-academy",
       "title": "Санкт-Петербургская академия художеств имени Ильи Репина. Основные сведения",
-      "url": "https://www.artsacademy.ru/sveden/common/",
+      "url": "https://www.artsacademy.ru/sveden/common/index.html",
       "locator": "Адрес основной площадки, Университетская наб., 17"
     },
     {

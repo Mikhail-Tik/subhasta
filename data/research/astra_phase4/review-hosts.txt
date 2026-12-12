@@ -7,6 +7,7 @@ aius.tatarstan.ru
 albertina.at
 alexander2.rsl.ru
 alexandrinsky.ru
+api.artic.edu
 api.parliament.uk
 ar.culture.ru
 archi.ru
@@ -15,6 +16,7 @@ archive.bolshoi.ru
 archive.tate.org.uk
 archives.gov.ru
 archivesautonomies.org
+archivinformationssystem.at
 argun5.educhr.ru
 arseniev.org
 artculturestudies.sias.ru
@@ -63,6 +65,7 @@ ebooks-bnr.com
 em.lpem.espci.fr
 en.chateauversailles.fr
 encspb.ru
+e-archiv.li
 ethnomuseum.ru
 eupress.ru
 eurasia-art.ru
@@ -192,6 +195,7 @@ search.rsl.ru
 servicios.museodelprado.es
 sevmuseum.ru
 shm.ru
+site.mariinsky.ru
 sobory.ru
 spasskoye-lutovinovo.ru
 spbcult.ru
@@ -218,6 +222,7 @@ viewer.rusneb.ru
 visit-petersburg.ru
 visit-primorye.ru
 vladimirkabo.com
+www.tate.org.uk
 vpr-ege.ru
 wallacelive.wallacecollection.org
 webapps1.chicago.gov

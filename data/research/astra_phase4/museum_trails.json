@@ -379,6 +379,7 @@
         "en": "Antonio Canova, marble and metal"
       },
       "inventory": "MR 1777",
+      "identifierType": "inventory",
       "holder": "inst-louvre",
       "creation": "state-rome-city",
       "date": {

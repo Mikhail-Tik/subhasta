@@ -520,7 +520,7 @@ state-src-oesta-pdf	opened	https://www.archivinformationssystem.at/report.aspx?i
 venue-src-aic	opened	https://www.artic.edu/files/aa94558c-aa50-436b-9035-456e2683b692/N530_.A3_1931.pdf#page=9
 institutions-src-cnam	indexed	https://www.arts-et-metiers.net/musee/le-muam-musee-des-arts-et-metiers
 science-src-cinema	indexed	https://www.arts-et-metiers.net/musee/prototype-de-lappareil-cinematographique-de-prises-de-vues-et-de-projection-dit
-letters-src-academy	variant	https://www.artsacademy.ru/sveden/common/
+letters-src-academy	opened	https://www.artsacademy.ru/sveden/common/index.html
 state-src-fr	opened	https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/deuxieme-republique/gouvernement-provisoire-et-proclamation-de-la-deuxieme-republique
 duel-src-paris-vote	opened	https://www.assemblee-nationale.fr/histoire/suffrage_universel/tab_synoptique.pdf#page=14
 venue-src-belvedere	opened	https://www.belvedere.at/das-belvedere/geschichte-und-architektur
@@ -703,9 +703,9 @@ near-src-georges	opened	https://www.maisonsvictorhugo.paris.fr/sites/default/fil
 walk-src-maly-address	indexed	https://www.maly.ru/address
 walk-src-maly	opened	https://www.maly.ru/pages?name=zdanie
 institutions-src-mariinsky	indexed	https://www.mariinsky.ru/news1/2025/september/19/
-letters-src-glinka	opened	https://www.mariinsky.ru/playbill/playbill/2023/4/10/1_1900/
-letters-src-swan-stages	opened	https://www.mariinsky.ru/playbill/playbill/2024/9/29/1_1300/
-letters-src-opera	indexed	https://www.mariinsky.ru/playbill/repertoire/opera/bg_tarkovsky1/
+letters-src-glinka	opened	https://www.mariinsky.ru/playbill/opera_conchall_m3/lifefortsar_kz/
+letters-src-opera	opened	https://www.mariinsky.ru/playbill/repertoire/opera/bg_tarkovsky1/
+letters-src-swan-stages	opened	https://site.mariinsky.ru/playbill/repertoire/ballet/swan_lake1/
 letters-src-history	indexed	https://www.mariinsky.ru/ru/about/history/mariinsky_theatre/
 art-src-impression	opened	https://www.marmottan.fr/notice/4014/
 address-marmottan	opened	https://www.marmottan.fr/preparer-sa-visite/informations-pratiques/
@@ -781,7 +781,8 @@ near-src-waterhouse	opened	https://www.nhm.ac.uk/about-us/history-and-architectu
 duel-src-late-council	opened	https://www.niph.go.jp/toshokan/koten/Britain/PDF/100718480001.pdf#page=29
 duel-src-late-chivington	opened	https://www.nps.gov/people/john-chivington.htm
 near-src-us-moma	opened	https://www.nyc.gov/assets/planning/download/pdf/applicants/env-review/gem/06_feis.pdf#page=43
-venue-catalog-tate	opened	https://www.open.ac.uk/blogs/CALRG/wp-content/uploads/2016/01/TimC_CALRG-Jan16.pdf#page=17
+venue-catalog-tate-register	opened	https://archive.tate.org.uk/Record.aspx?id=TG+4&src=CalmView.Catalog
+venue-catalog-tate	opened	https://www.tate.org.uk/art/artworks/millais-ophelia-n01506
 venue-src-obj-spbu	opened	https://www.orientalstudies.ru/rus/images/pdf/journals/PPV_16_1_36_2019_01_pang_mayatsky_liu.pdf#page=6
 venue-src-obj-saratov-local	opened	https://www.orientalstudies.ru/rus/images/pdf/p_mongolica_17_2016_09_zorin_makarova.pdf#page=8
 near-src-study	opened	https://www.paris.fr/lieux/maison-de-balzac-musee-et-bibliotheque-1516
@@ -838,7 +839,7 @@ state-src-serfdoc	indexed	https://www.prlib.ru/item/802981
 state-src-redemption	indexed	https://www.prlib.ru/item/976938
 letters-src-quarantine	indexed	https://www.prlib.ru/news/1298722
 state-src-trans	indexed	https://www.prlib.ru/news/1344475
-science-src-ant-dep	variant	https://www.prlib.ru/news/2020546
+science-src-ant-dep	opened	https://www.prlib.ru/news/2020546
 walk-src-peter	indexed	https://www.prlib.ru/news/2052742
 institutions-src-bolshoi,walk-src-bolshoi-reopening	indexed	https://www.prlib.ru/news/2088594
 walk-src-december	opened	https://www.prlib.ru/news/658816
@@ -900,7 +901,7 @@ near-src-dhm	opened	https://www.smb.museum/en/museums-institutions/alte-national
 dillon-src-catalogue	opened	https://www.smolensk-museum.ru/media-1/russkiy-muzey-virtualniy-filial/biblioteka/mariya_dillon/
 science-src-surgery-address	indexed	https://www.smolensklib.ru/node?page=365&theme=accessible
 state-src-geo-msk	opened	https://www.sobory.ru/article/?object=03386
-state-src-suez	variant	https://www.suezcanal.gov.eg/English/About/SuezCanal/Pages/CanalHistory.aspx
+state-src-suez	opened	https://www.suezcanal.gov.eg/English/About/SuezCanal/Pages/CanalHistory.aspx
 art-src-ivanov-brother	opened	https://www.tg-m.ru/articles/2-2007-15/sergei-ivanov-v-teni-velikogo-brata
 painting-src-rooks-tregulova	opened	https://www.tg-m.ru/articles/3-2017-56/tretyakovskaya-galereya-vchera-segodnya-i-zavtra
 painting-src-rooks-churak	opened	https://www.tg-m.ru/img/mag/2006/2/006-023.pdf#page=5
@@ -954,3 +955,10 @@ region-src-lnt	opened	https://ypmuseum.ru/filials/lnt
 letters-src-kuz	opened	https://ypmuseum.ru/object/13?lang=ru
 letters-src-volkonsky	opened	https://ypmuseum.ru/object/dom-volkonskogo?lang=ru
 region-src-malakhov-map	opened	https://zabytki.in.ua/service/ru/location/object/118
+venue-catalog-aic-api	opened	https://api.artic.edu/api/v1/artworks/27992?fields=id,title,main_reference_number,date_display,artist_display
+venue-catalog-aic-api-docs	opened	https://api.artic.edu/docs/
+state-src-oesta-normal	opened	https://archivinformationssystem.at/detail.aspx?ID=3408389
+region-src-appeal-display	opened	https://artmuseumnn.ru/postoyannye-expozitzii/makovskiy-exposition/
+state-src-act-li	opened	https://e-archiv.li/files/1815_06_09_Wiener_Kongress_Akte.pdf
+science-src-radium-print	opened	https://www.academie-sciences.fr/pdf/dossiers/Curie/Curie_pdf/Curie_1898lm.pdf
+science-src-polonium-print	opened	https://www.academie-sciences.fr/pdf/dossiers/Curie/Curie_pdf/CR1898_p175_178.pdf

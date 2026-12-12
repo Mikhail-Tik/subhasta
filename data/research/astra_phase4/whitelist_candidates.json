@@ -2,8 +2,8 @@
   "version": "1.0",
   "policy": "Advisory only. Each proposed suffix also admits subdomains. Check ownership and permitted scope before approval.",
   "totals": {
-    "manual": 110,
-    "candidate": 213,
+    "manual": 112,
+    "candidate": 215,
     "existing": 37,
     "map-only": 14
   },
@@ -30,6 +30,7 @@
     "artmus.ru",
     "artmuseumnn.ru",
     "artmuseumtomsk.ru",
+    "artsacademy.ru",
     "assemblee-nationale.fr",
     "belvedere.at",
     "bnf.fr",
@@ -146,7 +147,6 @@
     "old.museumperm.ru",
     "old.pushkinmuseum.ru",
     "old2.arseniev.org",
-    "open.ac.uk",
     "orientalstudies.ru",
     "pan-art-journal.ru",
     "parlament.gv.at",
@@ -187,6 +187,7 @@
     "spbcult.ru",
     "spl.cde.state.co.us",
     "statearchive.ru",
+    "suezcanal.gov.eg",
     "surikov.kkkm.ru",
     "tarhany.ru",
     "tatmuseum.ru",
@@ -320,6 +321,20 @@
       "action": "candidate"
     },
     {
+      "host": "api.artic.edu",
+      "suffix": "api.artic.edu",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "venue-catalog-aic-api",
+        "venue-catalog-aic-api-docs"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "manual"
+    },
+    {
       "host": "api.parliament.uk",
       "suffix": "api.parliament.uk",
       "verdict": "unknown",
@@ -421,10 +436,11 @@
       "verdict": "unknown",
       "group": "collections",
       "ids": [
-        "venue-src-tate"
+        "venue-src-tate",
+        "venue-catalog-tate-register"
       ],
       "access": {
-        "opened": 1
+        "opened": 2
       },
       "action": "candidate"
     },
@@ -455,6 +471,19 @@
         "opened": 3
       },
       "action": "manual"
+    },
+    {
+      "host": "archivinformationssystem.at",
+      "suffix": "archivinformationssystem.at",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "state-src-oesta-normal"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
     },
     {
       "host": "argun5.educhr.ru",
@@ -548,10 +577,11 @@
       "ids": [
         "region-src-nghm",
         "region-src-appeal",
+        "region-src-appeal-display",
         "region-src-sirotkin"
       ],
       "access": {
-        "opened": 3
+        "opened": 4
       },
       "action": "candidate"
     },
@@ -1095,6 +1125,19 @@
         "opened": 2
       },
       "action": "existing"
+    },
+    {
+      "host": "e-archiv.li",
+      "suffix": "e-archiv.li",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "state-src-act-li"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
     },
     {
       "host": "ebooks-bnr.com",
@@ -2979,6 +3022,19 @@
       "action": "existing"
     },
     {
+      "host": "site.mariinsky.ru",
+      "suffix": "site.mariinsky.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "letters-src-swan-stages"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "sobory.ru",
       "suffix": "sobory.ru",
       "verdict": "unknown",
@@ -3470,11 +3526,13 @@
       "ids": [
         "science-src-academy",
         "science-src-radium",
+        "science-src-radium-print",
+        "science-src-polonium-print",
         "science-src-academy-place"
       ],
       "access": {
         "pdf": 1,
-        "opened": 1,
+        "opened": 3,
         "indexed": 1
       },
       "action": "candidate"
@@ -3598,9 +3656,9 @@
         "letters-src-academy"
       ],
       "access": {
-        "variant": 1
+        "opened": 1
       },
-      "action": "manual"
+      "action": "candidate"
     },
     {
       "host": "www.assemblee-nationale.fr",
@@ -4480,12 +4538,11 @@
         "letters-src-glinka",
         "letters-src-history",
         "letters-src-opera",
-        "letters-src-swan-stages",
         "institutions-src-mariinsky"
       ],
       "access": {
         "opened": 2,
-        "indexed": 3
+        "indexed": 2
       },
       "action": "candidate"
     },
@@ -4830,19 +4887,6 @@
       "action": "candidate"
     },
     {
-      "host": "www.open.ac.uk",
-      "suffix": "open.ac.uk",
-      "verdict": "unknown",
-      "group": "research",
-      "ids": [
-        "venue-catalog-tate"
-      ],
-      "access": {
-        "opened": 1
-      },
-      "action": "candidate"
-    },
-    {
       "host": "www.orientalstudies.ru",
       "suffix": "orientalstudies.ru",
       "verdict": "unknown",
@@ -5014,8 +5058,7 @@
       ],
       "access": {
         "indexed": 48,
-        "variant": 1,
-        "opened": 11
+        "opened": 12
       },
       "action": "existing"
     },
@@ -5333,7 +5376,20 @@
         "state-src-suez"
       ],
       "access": {
-        "variant": 1
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.tate.org.uk",
+      "suffix": "tate.org.uk",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "venue-catalog-tate"
+      ],
+      "access": {
+        "opened": 1
       },
       "action": "manual"
     },

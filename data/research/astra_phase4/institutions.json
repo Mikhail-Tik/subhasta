@@ -2887,6 +2887,7 @@
         "year": 1878
       },
       "inventory": "59.142",
+      "identifierType": "museum-number",
       "holder": "inst-met",
       "catalog": "institutions-src-parc",
       "creation": "institutions-monceau",

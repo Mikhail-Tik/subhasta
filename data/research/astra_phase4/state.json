@@ -129,6 +129,12 @@
       "locator": "Article 1. Modern International Relations. Basic Documents, vol. 1, pp. 656–659"
     },
     {
+      "id": "state-src-act-li",
+      "title": "Liechtensteinisches Landesarchiv. Wiener Kongress-Akte (Schlussakte)",
+      "url": "https://e-archiv.li/files/1815_06_09_Wiener_Kongress_Akte.pdf",
+      "locator": "S. 5–6, Art. 1: Herzogtum Warschau und besondere Administration; S. 54, Art. 121: Hinterlegung, Datum und Unterschriften. Anm. 18: der spanische Gesandte unterzeichnete nicht"
+    },
+    {
       "id": "state-src-fr",
       "title": "Assemblée nationale. Gouvernement provisoire et proclamation de la Deuxième République",
       "url": "https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/deuxieme-republique/gouvernement-provisoire-et-proclamation-de-la-deuxieme-republique",
@@ -499,6 +505,13 @@
       "title": "Österreichisches Staatsarchiv · Schlussakten des Wiener Kongresses (Österreichisches Exemplar)",
       "url": "https://www.archivinformationssystem.at/detail.aspx?ID=1839393",
       "locator": "ID 1839393 · AT-OeStA/HHStA UR AUR, 1815 VI 9 · Ref. code, Umfang/Format",
+      "access": "opened"
+    },
+    {
+      "id": "state-src-oesta-normal",
+      "title": "Österreichisches Staatsarchiv · Schlussakten des Wiener Kongresses (Normalexemplar)",
+      "url": "https://archivinformationssystem.at/detail.aspx?ID=3408389",
+      "locator": "ID 3408389 · AT-OeStA/HHStA UR AUR, 1815 VI 9 · Art. 121 deposit copy · 220 Blatt · Samteinband mit vergoldeten Wappenbeschlägen",
       "access": "opened"
     },
     {
@@ -1110,14 +1123,16 @@
         "en": "Final Act of the Congress of Vienna"
       },
       "text": {
-        "ru": "В австрийском архиве откройте запись 1839393 с пометой Österreichisches Exemplar. Она датирует акт 9 июня 1815 года. В статье 1 изложены условия соединения большей части герцогства Варшавского с Российской империей.",
-        "en": "Open Austrian archival record 1839393, marked Österreichisches Exemplar. It dates the act to 9 June 1815. Article 1 sets out terms for uniting most of the Duchy of Warsaw with the Russian Empire."
+        "ru": "Австрийский архив различает Österreichisches Exemplar, запись 1839393, и Normalexemplar, запись 3408389, оставленный по статье 121 для сверки подлинного текста. Оба датированы 9 июня 1815 года. В статье 1 изложены условия соединения большей части герцогства Варшавского с Российской империей.",
+        "en": "The Austrian archive distinguishes its Österreichisches Exemplar, record 1839393, from the Normalexemplar, record 3408389, deposited under Article 121 for consultation of the authentic text. Both are dated 9 June 1815. Article 1 sets out terms for uniting most of the Duchy of Warsaw with the Russian Empire."
       },
       "grade": "V",
       "sources": [
         "state-src-act",
+        "state-src-act-li",
         "state-src-vienna",
         "state-src-oesta",
+        "state-src-oesta-normal",
         "state-src-oesta-pdf"
       ],
       "links": [
@@ -1131,13 +1146,14 @@
       },
       "medium": "treaty",
       "inventory": "AT-OeStA/HHStA UR AUR, 1815 VI 9",
+      "identifierType": "archival-reference",
       "holder": null,
       "catalog": "state-src-oesta",
       "creation": "state-vienna-city",
       "repository": "Österreichisches Staatsarchiv, Haus-, Hof- und Staatsarchiv",
       "gaps": {
-        "ru": "Опись указывает 218 листов, красную кожу и зелёный бархат внутри футляра. Номинационное досье ЮНЕСКО указывает 220 листов и красный бархат переплёта. Причина расхождения не установлена. V относится к идентификации архивной единицы и дате.",
-        "en": "The finding aid describes 218 folios, red leather and green velvet inside the case. The UNESCO nomination lists 220 folios and a red velvet binding. The reason remains unresolved. V applies to the archival identity and date."
+        "ru": "Опись австрийского экземпляра указывает 218 листов, красную кожу и футляр с зелёным бархатом; Normalexemplar — 220 листов, бархат и золочёные гербы. Физическое описание в номинации ЮНЕСКО совпадает со вторым, хотя заголовок называет Austrian copy. Причина смешения не установлена. Испанский посланник акт не подписал: нельзя называть все восемь представленных держав подписавшими. V относится к архивной идентификации, дате и прямо прочитанным статьям.",
+        "en": "The Austrian-copy record lists 218 folios, red leather and a case lined in green velvet; the Normalexemplar has 220 leaves, velvet and gilded arms. The UNESCO nomination’s physical description matches the latter although its heading says Austrian copy. The reason for the conflation is unresolved. The Spanish envoy did not sign, so all eight represented powers cannot be called signatories. V applies to archival identity, date and the clauses read directly."
       }
     },
     {
@@ -2595,8 +2611,9 @@
       },
       "grade": "V",
       "sources": [
-        "state-src-act",
-        "state-src-vienna"
+        "state-src-act-li",
+        "state-src-oesta",
+        "state-src-oesta-normal"
       ],
       "links": [
         "state-vienna",

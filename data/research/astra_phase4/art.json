@@ -186,7 +186,7 @@
       "id": "art-src-pompeii",
       "title": "ГРМ · Последний день Помпеи",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/18_19/zh-5084/index.php?design=old",
-      "locator": "Ж-5084 · Музей датирует завершение 1833 годом. Места показа, поступление и зал"
+      "locator": "Ж-5084 · 1833 · поступление: Николай I передал картину в ИАХ в 1836 году; Новый Эрмитаж с 1851 года; Русский музей с 1897 года · виртуальный зал 14"
     },
     {
       "id": "art-src-appearance",
@@ -2906,6 +2906,7 @@
       "creator": "art-delacroix",
       "holder": "inst-louvre",
       "inventory": "RF 129",
+      "identifierType": "inventory",
       "catalog": "art-src-liberty",
       "creation": "art-voltaire",
       "display": {
@@ -2961,6 +2962,7 @@
       "creator": "art-turner",
       "holder": "inst-national-gallery",
       "inventory": "NG524",
+      "identifierType": "inventory",
       "catalog": "art-src-temeraire",
       "creation": "art-london",
       "display": {
@@ -3126,6 +3128,7 @@
       "creator": "art-rodin",
       "holder": "inst-orsay",
       "inventory": "RF 676",
+      "identifierType": "accession",
       "catalog": "art-src-bronze",
       "creation": "art-paris",
       "display": {
