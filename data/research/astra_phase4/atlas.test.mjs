@@ -321,3 +321,70 @@ test('direct disagreements exclude different periods, scope and interpretation',
     x.witness.sources.map(k=>[a.source(k).url,a.source(k).locator]).sort()]).map(x=>JSON.stringify(x));
   assert.equal(new Set(signatures).size,conflicts.length);
 });
+
+test('every collection visit distinguishes the street, holder and peer after export',()=>{
+  const venues=a.list('institutions');
+  assert.ok(venues.length>=75);
+  const all=[...a.list('artifacts'),...a.list('catalogue')];
+  const numbered=new Set(), seen=new Set(), prompts={ru:new Set(),en:new Set()};
+  for(const venue of venues){
+    const v=a.showcase(venue.id);
+    assert.ok(Object.isFrozen(v.visit.steps));
+    assert.deepEqual(v.pin,a.pin(venue.id));
+    assert.deepEqual(v.inventory.map(x=>x.id),all.filter(x=>x.holder===venue.id).map(x=>x.id));
+    for(const row of v.inventory){
+      assert.ok(!seen.has(row.id));seen.add(row.id);
+      const item=a.get(row.id);
+      assert.equal(item.inventory??null,row.inventory);
+      if(row.catalog){
+        assert.equal(row.url,a.source(item.catalog).url);
+        if(row.inventory)numbered.add(venue.id);
+      }
+    }
+    assert.equal(v.visit.walk[1],venue.id);
+    assert.notEqual(v.visit.walk[0],venue.id);
+    assert.ok(v.visit.separationM>0 && v.visit.separationM<=2200);
+    for(const route of v.routes){
+      const r=a.get(route.id);
+      assert.equal(a.kind(r.id),'walking_routes');
+      if(route.reason==='stop')assert.ok(r.steps.some(s=>s.place===venue.id));
+      else assert.equal(a.get(r.exhibit).holder,venue.id);
+    }
+    const d=a.compose(venue.id), copy=a.compose();
+    copy.restore(d.export());
+    assert.equal(d.references().length,4);
+    for(const lang of ['ru','en']){
+      const stops=copy.view(lang);
+      assert.deepEqual(stops,d.view(lang));
+      assert.deepEqual(stops.slice(0,2).map(s=>s.pin.id),v.visit.walk);
+      assert.equal(stops[2].target,v.visit.focus);
+      assert.equal(stops[2].pin.id,a.get(v.visit.focus).holder);
+      assert.ok(stops.every(s=>s.prompt && s.instructions && s.sources.length && s.pin));
+      assert.equal(stops.reduce((n,s)=>n+s.minutes,0),v.visit.minutes);
+      prompts[lang].add(stops[2].prompt);
+    }
+    assert.doesNotMatch(JSON.stringify(d.export()),/"(?:prompt|answer|correct)":/);
+    const bad=d.export();bad.steps[2].target=venue.id;
+    assert.throws(()=>copy.restore(bad));
+  }
+  assert.ok(numbered.size>=75);
+  assert.equal(seen.size,all.filter(x=>x.holder).length);
+  for(const set of Object.values(prompts))assert.equal(set.size,venues.length);
+});
+
+test('keep funding, physical custody and unresolved serial numbers distinct',()=>{
+  assert.ok(a.showcase('inst-mhat-museum').inventory.some(x=>x.id==='venue-item-geltzer'));
+  for(const id of ['inst-potanin','inst-mht']){
+    assert.equal(a.showcase(id).inventory.length,0);
+    assert.ok(a.showcase(id).visit.related);
+  }
+  assert.ok(a.showcase('inst-louvre').custody.includes('collectors-letter'));
+  assert.ok(!a.showcase('inst-louvre').inventory.some(r=>r.id==='collectors-letter'));
+  assert.equal(a.get('venue-item-lumiere').inventory,null);
+  assert.equal(a.get('venue-item-lumiere').grade,'S');
+  assert.equal(a.get('state-railway-map').identifierType,'group');
+  assert.equal(a.search('Ж-240','ru','institutions')[0].id,'inst-radishchev');
+  for(const r of a.list('artifacts').filter(x=>x.verifiedScope && x.grade==='V')){
+    assert.ok(r.verifiedScope.en && r.verifiedScope.ru && r.inventory && r.catalog && r.sources.includes(r.catalog));
+  }
+});

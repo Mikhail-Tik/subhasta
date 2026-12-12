@@ -131,3 +131,5 @@ duel-hc-salisbury.witness 1884-07-11
 duel-peterloo 1819-08-16
 duel-peterloo.official 1819-11-23
 duel-peterloo.witness 1819-11-26
+venue-item-pasteur 1891-06-20
+venue-item-ri 1832-03-26

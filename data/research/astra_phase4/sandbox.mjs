@@ -4,8 +4,8 @@ import {dateLabel,kinds} from './atlas.mjs';
 
 export function mountSandbox(container, atlas, options={}) {
   const lang=options.lang==='en'?'en':'ru', t=(ru,en)=>lang==='ru'?ru:en;
-  const labels=t(['Люди','Предметы','Места','Институции','События','Провенанс','Маршруты','Экзамены','Дуэли источников','Квесты'],
-                 ['People','Objects','Places','Institutions','Events','Provenance','Routes','Exams','Source duels','Quests']);
+  const labels=t(['Люди','Предметы','Места','Институции','События','Провенанс','Маршруты','Экзамены','Дуэли источников','Квесты','Музейные этикетки'],
+                 ['People','Objects','Places','Institutions','Events','Provenance','Routes','Exams','Source duels','Quests','Museum labels']);
   const node=(p,tag,text='',cls='')=>{
     const e=document.createElement(tag);
     if (text) e.textContent=text;
@@ -33,6 +33,12 @@ export function mountSandbox(container, atlas, options={}) {
     button{cursor:pointer;text-align:left;line-height:1.32}button:hover{background:#efdcb113}button:disabled{opacity:.45;cursor:auto}
     button[aria-pressed=true],.accent{background:var(--ink);color:#181813}
     main>small{display:block;margin:13px 0 3px}main>a{display:block;margin-top:8px}main>button.accent{display:block;margin:10px 0}footer span a+a{margin-left:8px}.row{display:flex;align-items:baseline;width:100%;justify-content:space-between;gap:12px;border-width:0 0 1px;padding:13px 0;border-radius:0}
+    .collection{margin:20px 0 12px}
+    .visit{padding:16px 18px;margin:9px 0 18px;background:linear-gradient(112deg,#203640,#18242e);border-left:2px solid #85c5c2}
+    .visit a{display:inline-block;padding:8px 10px}.visit small{color:#a6d4d3}.visit .meta{color:#c6d5dd}.visit h3{font-size:24px}
+    .holding{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--edge)}
+    .holding .object{flex:1 1 180px;border:0;padding:4px 0}.object small{display:block;letter-spacing:.025em;margin-top:4px}
+    .holding a{white-space:nowrap;padding:7px 0}.collection details{border-top:1px solid var(--edge)}
     .voices{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin:14px 0}
     .voices article{padding:13px;border-top:2px solid #e5bb78;background:#1c242c}
     .voices article+article{border-color:#85c5c2}.voices article+article small{color:#a6d4d3}
@@ -133,6 +139,9 @@ export function mountSandbox(container, atlas, options={}) {
       state.term=input.value;state.kind=select.value;
       target.replaceChildren();filters.replaceChildren();
       const byGroup={
+        institutions:[['holdings',t('С номером','With references'),r=>atlas.showcase(r.id).inventory.some(o=>o.inventory)],
+          ['walks',t('С маршрутами','Linked routes'),r=>atlas.showcase(r.id).routes.length>0]],
+        catalogue:[['v',t('Проверено V','Verified V'),r=>r.grade==='V'],['s',t('По описанию S','Catalogue S'),r=>r.grade==='S']],
         quest_hooks:[['base',t('Уроки','Lessons'),r=>r.id.startsWith('sandbox-')],
           ['cases',t('Расследования','Source forensics'),r=>r.id.startsWith('forensic-')],
           ...['source','culture','sync','chronology','map'].map(k=>[k,skillLabel(k),r=>r.skill===k])],
@@ -184,6 +193,59 @@ export function mountSandbox(container, atlas, options={}) {
     node(verdict,'h3',reason);
     node(verdict,'p',r.answer[lang]);node(verdict,'p',r.limit[lang],'meta');
   }
+  function collection(r) {
+    const data=atlas.showcase(r.id), study=data.visit;
+    const section=node(main,'div','','collection');
+    node(section,'small',t('Коллекция на карте','Collection on the map'));
+    const focus=atlas.get(study.focus), peer=atlas.get(study.steps[2].target);
+    const intro=node(section,'div','','visit');
+    node(intro,'small',t('Прогулка и каталог · ','Walk and catalogue · ')+(focus.inventory??t('без номера','unconfirmed number'))+' · '+focus.grade);
+    node(intro,'h3',focus.title[lang]);
+    node(intro,'div',t('Отправная точка · ','Start · ')+atlas.get(study.walk[0]).title[lang],'meta');
+    if(study.related) node(intro,'div',t('По теме · хранитель ','Related object · held by ')+atlas.get(focus.holder).title[lang],'meta');
+    node(intro,'p',study.steps[2].prompt[lang]);
+    node(intro,'div',t('Сравнить на глобусе · ','Compare on the globe · ')+peer.title[lang],'meta');
+    const start=button(intro,draft.references().length?t('Заменить маршрут этим визитом','Replace itinerary with this visit'):t('Начать визит','Start visit'),()=>{
+      draft.restore(atlas.compose(r.id).export());go('draft');
+    },'accent');
+    start.dataset.visit=r.id;
+    if(focus.catalog){
+      const a=node(intro,'a',t('Открыть источник ↗','Open source ↗'));
+      a.href=atlas.source(focus.catalog).url;a.target='_blank';a.rel='noreferrer noopener';
+    }
+    node(section,'div',t('Две местные точки · около ','Two local stops · about ')+study.separationM+
+      t(' м по прямой. 15 минут на задания, время в пути отдельно. Проверьте доступ заранее.',' m apart in a straight line. Allow 15 minutes for the activities plus travel. Check access ahead.'),'meta');
+    node(section,'h3',t('В собрании','Collection records')+' · '+data.inventory.length);
+    if(!data.inventory.length){
+      node(section,'p',t('В этом выпуске нет собственных предметов учреждения с подтверждённым хранением.',
+        'This release has no documented holdings for this institution.'),'meta');
+      peek(section,focus);
+    }else{
+      node(section,'div',t('Перед визитом проверьте текущую экспозицию.','Check the current display before visiting.'),'meta');
+    }
+    for(const row of data.inventory){
+      const item=atlas.get(row.id), tile=node(section,'div','','holding');
+      tile.dataset.holding=row.id;
+      const showItem=button(tile,item.title[lang],()=>show(row.id),'object');
+      node(showItem,'small',(row.identifierType==='group'?t('Общий шифр · ','Group reference · '):'')+
+        (row.inventory||t('Номер не установлен','No confirmed number'))+' · '+row.grade);
+      if(row.url){
+        const link=node(tile,'a',t('Источник ↗','Source ↗'));
+        link.rel='noopener noreferrer';link.target='_blank';link.href=row.url;
+        link.setAttribute('aria-label',t('Источник · ','Source · ')+item.title[lang]);
+      }
+      if(row.custodian)node(tile,'small',t('Хранение · ','In the care of ')+atlas.get(row.custodian).title[lang]);
+    }
+    for(const [title,ids] of [[t('На хранении','In this institution’s care'),data.custody],
+      [t('Прогулки и маршруты','Walks and itineraries'),data.routes.map(w=>w.id)],
+      [t('История владения','Provenance'),data.trails]]) {
+      if(!ids.length)continue;
+      const box=node(section,'details');
+      node(box,'summary',title+' · '+ids.length);
+      for(const id of ids)peek(box,atlas.get(id));
+    }
+    return new Set([study.focus,...data.inventory.map(x=>x.id),...data.custody,...data.routes.map(w=>w.id),...data.trails]);
+  }
   function detail(r){
     button(main,t('← Назад','← Back'),()=>{state.path.pop();render();});
     node(main,'div',meta(r),'meta');node(main,'h2',r.title[lang]);node(main,'p',r.text[lang]);
@@ -200,6 +262,9 @@ export function mountSandbox(container, atlas, options={}) {
         'Editorial alignment. Check the grade and edition in the linked specification.'),'meta');
     }
     if (r.geo)point(main,r.id);
+    const presented=atlas.kind(r.id)==='institutions'?collection(r):new Set();
+    if (r.verifiedScope)node(main,'p',r.verifiedScope[lang],'evidence');
+    if (r.manufacturerNumber)node(main,'div',t('Заводское обозначение · ','Factory mark · ')+r.manufacturerNumber,'meta');
     if (r.place)point(main,r.place,r.locationGrade==='U');
     if (r.creation) {
       node(main,'small',t('Место создания','Creation site')+(r.creationGrade?' · '+r.creationGrade:''));
@@ -209,7 +274,7 @@ export function mountSandbox(container, atlas, options={}) {
     if (r.holder)node(main,'small',t('Собрание','Collection'));
     if (r.holder)peek(main,atlas.get(r.holder));
     if (r.catalog) {
-      const a=node(main,'a',t('Запись учреждения ↗','Collection record ↗'));a.href=atlas.source(r.catalog).url;
+      const a=node(main,'a',t('Источник атрибуции ↗','Identification source ↗'));a.href=atlas.source(r.catalog).url;
       a.rel='noopener noreferrer';a.target='_blank';
     }
     if(r.custodian){
@@ -279,7 +344,7 @@ export function mountSandbox(container, atlas, options={}) {
         draft.add(r.id,input.value);go('draft');
       },'accent');
     }
-    const links=atlas.nearby(r.id).filter(x=>x.id!==r.creation&&x.id!==r.holder&&x.id!==r.exhibit&&!matches.some(m=>m.mapping.id===x.id));
+    const links=atlas.nearby(r.id).filter(x=>!presented.has(x.id)&&x.id!==r.creation&&x.id!==r.holder&&x.id!==r.exhibit&&!matches.some(m=>m.mapping.id===x.id));
     if (links.length) {node(main,'h3',t('Связанные записи','Related records'));links.forEach(x=>peek(main,x));}
   }
   function edit(){
@@ -287,6 +352,7 @@ export function mountSandbox(container, atlas, options={}) {
     const steps=draft.references();
     const topic=steps.length && steps.every(x=>x.template===steps[0].template) && steps[0].template;
     node(main,'h2',topic?atlas.get(topic).title[lang]:t('Мой маршрут','My itinerary'));
+    if(topic && atlas.kind(topic)==='institutions')node(main,'p',t('Первые две точки относятся к прогулке. Затем откройте каталог и перейдите к сравнению на глобусе. Доступ и путь проверьте заранее.','Start with two local stops. Next, use the catalogue and compare on the globe. Check access and routing in advance.'),'meta');
     const line=node(main,'div','','line');
     button(line,t('Добавить остановку','Add a stop'),()=>{state.kind='artifacts';state.term='';state.filter='';go('shelf');});
     const download=button(line,t('Скачать JSON','Export JSON'),()=>{

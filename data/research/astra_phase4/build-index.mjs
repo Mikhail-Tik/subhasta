@@ -62,6 +62,23 @@ Object.assign(metrics,{
   assessedBySkill:sum(cases.map(q=>q.skill)),
   evidence:packs.flatMap(p=>p.evidence??[]).length
 });
+const views=atlas.list('institutions').map(r=>atlas.showcase(r.id));
+const labels=atlas.list('catalogue');
+const inventoryRows=views.flatMap(v=>v.inventory);
+Object.assign(metrics,{
+  museumLabels:labels.length,labelsByGrade:sum(labels.map(x=>x.grade)),
+  labelsWithNumbers:labels.filter(o=>o.inventory).length,
+  visits:views.length,holdings:inventoryRows.length,
+  withNumberAndCatalogue:inventoryRows.filter(o=>o.inventory&&o.catalog).length,
+  institutionsWithNumbers:views.filter(v=>v.inventory.some(o=>o.inventory&&o.catalog)).length,
+  institutionsWithLinkedRoutes:views.filter(v=>v.routes.length).length,
+  institutionsWithGuidedRoutes:views.filter(v=>v.routes.some(w=>w.guided)).length
+});
+const collectionFile='collection_showcases.json';
+const cards=JSON.stringify({version:'1.0',views},null,2)+'\n';
+if(process.argv.includes('--write'))await writeFile(new URL(collectionFile,here),cards);
+else assert.ok(await file(collectionFile)===cards,'Stale collection showcases');
+const collections={file:collectionFile,sha256:checksum(cards),bytes:Buffer.byteLength(cards)};
 const targetMap={};
 const pools={};
 for (const table of ['HISTORY','RUSSIA']){
@@ -101,7 +118,7 @@ join('RUSSIA.stories.decembrists-1825','letters-gospel-trail');
 for(const [name,item] of Object.entries({'government-inspector':'inspector','war-and-peace':'war-peace',
   'crime-and-punishment':'crime','dead-souls':'souls'}))join('RUSSIA.works.'+name,'letters-'+item);
 const institutions=Object.fromEntries(atlas.list('institutions').map(r=>[r.id,atlas.nearby(r.id).map(x=>x.id).sort()]));
-const index={version:'1.0',files,metrics,targetMap,alignment,institutions,hosts:Object.fromEntries(Object.entries(hosts).sort(([a],[b])=>a<b?-1:a>b?1:0))};
+const index={version:'1.0',files,metrics,targetMap,alignment,institutions,collections,hosts:Object.fromEntries(Object.entries(hosts).sort(([a],[b])=>a<b?-1:a>b?1:0))};
 const raw=JSON.stringify(index,null,2)+'\n';
 if(process.argv.includes('--write')) await writeFile(new URL('index.json',here),raw);
 else assert.ok(await file('index.json')===raw,'Stale index, run node build-index.mjs --write');

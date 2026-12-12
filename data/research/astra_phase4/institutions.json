@@ -1748,7 +1748,11 @@
         "letters-chekhov",
         "letters-seagull",
         "letters-stanislavsky",
-        "letters-nemirovich"
+        "letters-nemirovich",
+        "inst-mhat-museum",
+        "venue-item-geltzer",
+        "venue-item-moskvin",
+        "venue-item-stanislavski"
       ],
       "sources": [
         "institutions-src-mht",
@@ -2661,8 +2665,8 @@
         "grade": "U"
       },
       "positionNote": {
-        "ru": "Дом Гюго находится на Гернси. Адрес подтверждает дом, а положение комнаты с видом на море требует отдельного плана.",
-        "en": "Hugo’s house is on Guernsey. A floor plan is needed to locate the room overlooking the sea within the house."
+        "ru": "Дом Гюго находится на Гернси. Адрес подтверждает дом, а положение комнаты с видом на море требует отдельного плана. Инв. 3757 и 2017.0.4033 относятся к общему собранию Maison de Victor Hugo – Hauteville House. Каталог не уточняет, хранятся ли оба предмета на острове.",
+        "en": "Hugo’s house is on Guernsey. A floor plan is needed to locate the room overlooking the sea within the house. The joint Maison de Victor Hugo – Hauteville House catalogue lists 3757 and 2017.0.4033 without establishing that either is kept on the island."
       },
       "locationEvidence": {
         "source": "address-hugo",

@@ -507,6 +507,13 @@
       "url": "https://www.archivinformationssystem.at/report.aspx?id=1839393&rpt=1#page=2",
       "locator": "S. 1–2 · Österreichisches Exemplar · S. 2, Umfang/Format. Описание футляра и переплёта",
       "access": "opened"
+    },
+    {
+      "id": "state-src-manifesto-rgia",
+      "title": "Российский государственный исторический архив · 160-летие со дня подписания Манифеста об отмене крепостного права",
+      "url": "https://fgurgia.ru/news/new/2550834894",
+      "locator": "Последний абзац. РГИА, ф. 1329, оп. 1, д. 730 б, л. 27–41 об. Указанный далее л. 53 относится к Общему положению. Дата манифеста в первом абзаце, 19 февраля / 3 марта 1861 года.",
+      "access": "opened"
     }
   ],
   "actors": [
@@ -939,7 +946,7 @@
         "ru": "В научной таблице л. 554 отнесён к Казани и 1552 году. Путеводитель ГИМ отмечает, что миниатюры этого тома остались без раскраски. Цвет города по такому рисунку определить нельзя.",
         "en": "A scholarly index associates folio 554 with Kazan in 1552. The museum guide records that this volume’s miniatures remained uncoloured. Their outlines cannot tell us what colour the city was."
       },
-      "grade": "S",
+      "grade": "V",
       "sources": [
         "state-src-ill",
         "state-src-illfolio"
@@ -954,12 +961,16 @@
       "medium": "manuscript",
       "inventory": "Син. 149",
       "holder": "inst-shm",
-      "catalog": null,
+      "catalog": "state-src-ill",
       "creation": null,
       "repository": "ГИМ, отдел рукописей",
       "gaps": {
         "ru": "Лист идентифицирован по научной таблице. Изображение миниатюры отдельно не сверено.",
         "en": "Identification from a scholarly table. Folio image not independently read."
+      },
+      "verifiedScope": {
+        "ru": "В путеводителе отдела рукописей ГИМ сверены название «Царственная книга», шифр Син. 149 и указание на нераскрашенные миниатюры. Лист 554 соотнесён с Казанью и 1552 годом по научной таблице на с. 84, строка 102. Изображение самого листа не проверено.",
+        "en": "The State Historical Museum’s manuscript guide confirms the title, shelfmark Син. 149 and uncoloured miniatures. The association of folio 554 with Kazan in 1552 comes from the scholarly table on p. 84, row 102. The folio image was not inspected."
       }
     },
     {
@@ -1067,7 +1078,7 @@
         "ru": "В коллекции именных указов Сенату сохранился рукописный экземпляр на 44 листах. Его заглавие помогает отделить утверждённый документ от проектов Сперанского.",
         "en": "A manuscript of 44 leaves survives among imperial decrees sent to the Senate. Its title distinguishes the approved instrument from Speransky’s drafts."
       },
-      "grade": "S",
+      "grade": "V",
       "sources": [
         "state-src-councilms"
       ],
@@ -1086,7 +1097,11 @@
       "holder": "inst-rgia",
       "catalog": "state-src-councilms",
       "creation": null,
-      "repository": "РГИА"
+      "repository": "РГИА",
+      "verifiedScope": {
+        "ru": "В поисковом индексе прочитана полная запись Президентской библиотеки. Подтверждены заглавие, дата 1/13 января 1810 года, рукопись чернилами и шифр РГИА, ф. 1329, оп. 1, д. 328. Указанные 44 листа относятся к описанию манифеста. Объём всего архивного дела и листы рукописи не проверялись.",
+        "en": "The complete indexed Presidential Library record confirms the title, 1 January 1810 Old Style (13 January New Style), manuscript in ink and RGIA shelfmark 1329/1/328. The 44 leaves refer to the description of the manifesto. The extent of the entire archival file and its manuscript leaves were not checked."
+      }
     },
     {
       "id": "state-vienna-act",
@@ -1231,10 +1246,11 @@
         "ru": "Заглавие и описанная архивистом концовка дают 19 февраля по старому стилю. Поле «Даты» содержит 1 марта. Это расхождение в записи. Пересчёт даты документа даёт 3 марта, как и историческая справка библиотеки.",
         "en": "Both the title and the closing formula described by the archivist give 19 February Old Style. The catalogue’s date field says 1 March. Conversion gives 3 March, in agreement with the library’s historical note. The catalogue discrepancy remains visible here."
       },
-      "grade": "S",
+      "grade": "V",
       "sources": [
         "state-src-serfdoc",
-        "state-src-serf"
+        "state-src-serf",
+        "state-src-manifesto-rgia"
       ],
       "links": [
         "state-emancipation",
@@ -1251,13 +1267,17 @@
       "medium": "manuscript",
       "inventory": "РГИА, ф. 1329, оп. 1, д. 730 Б, л. 27–41 об.",
       "holder": "inst-rgia",
-      "catalog": "state-src-serfdoc",
+      "catalog": "state-src-manifesto-rgia",
       "creation": "state-petersburg",
       "repository": "РГИА",
       "dateBasis": "act-date",
       "catalogueConflict": {
         "ru": "Поле «Даты» передаёт 1 марта 1861 г. Причина расхождения не установлена. Эту строку не используют в пересчёте.",
         "en": "The date field reads 1 March 1861. The reason for the discrepancy remains unknown. This field is excluded from calendar conversion."
+      },
+      "verifiedScope": {
+        "ru": "Публикация РГИА подтверждает название, дату 19 февраля / 3 марта 1861 года и листы 27–41 об. дела 730 б, ф. 1329, оп. 1. Автограф описан в записи Президентской библиотеки, прочитанной через индекс. Её поле «Даты» расходится с заголовком. Подпись по изображению не проверялась.",
+        "en": "The archive confirms the title, 19 February 1861 Old Style (3 March New Style), and folios 27–41v of RGIA, fond 1329, inventory 1, file 730 б. The indexed Presidential Library entry describes the autograph and has a date field inconsistent with its title. The signature was not checked against an image."
       }
     },
     {
@@ -1270,7 +1290,7 @@
         "ru": "В описании 341 лист. Архив датирует дело 1861 годом и отдельно оговаривает, что в заголовке срок платежей дан без года. Переносить год дела на каждый платёж нельзя.",
         "en": "The catalogue lists 341 leaves and dates the file to 1861. It also flags that the due date in the title omits a year. Assigning the file’s year to each payment would misread the record."
       },
-      "grade": "S",
+      "grade": "V",
       "sources": [
         "state-src-redemption"
       ],
@@ -1288,7 +1308,11 @@
       "catalog": "state-src-redemption",
       "creation": null,
       "repository": "РГИА",
-      "dateBasis": "file-year"
+      "dateBasis": "file-year",
+      "verifiedScope": {
+        "ru": "Через поисковый индекс прочитана запись РГИА в каталоге Президентской библиотеки о деле 577/52/630. Указаны 341 лист и 1861 год. В заглавии не указан год срока платежей. Электронную копию выдают в читальном зале, отдельные записи не сверялись.",
+        "en": "The indexed Presidential Library catalogue entry supplied by RGIA confirms file 577/52/630, 341 leaves and the file date of 1861. The title omits the year of the payment term. The digital copy is restricted to electronic reading rooms. Individual entries were not examined."
+      }
     },
     {
       "id": "state-zem-text",
@@ -1300,7 +1324,7 @@
         "ru": "Издание вышло приложением к № 15 епархиальных известий. Вместе с положением на 63 страницах напечатали правила его введения. Так столичная реформа попадала к местным читателям.",
         "en": "This 63-page supplement to issue 15 of the diocesan bulletin printed the statute alongside rules for implementing it. Here is one way a reform reached readers outside the capital."
       },
-      "grade": "S",
+      "grade": "V",
       "sources": [
         "state-src-zemdoc"
       ],
@@ -1315,7 +1339,11 @@
       "inventory": "IV 10/33 (№ 15)",
       "holder": "inst-rsl",
       "catalog": "state-src-zemdoc",
-      "creation": null
+      "creation": null,
+      "verifiedScope": {
+        "ru": "По полной записи Президентской библиотеки в поисковом индексе подтверждены черниговская печать 1864 года, 63 страницы, статус прибавления к № 15, шифр IV 10/33 (№ 15) и РГБ как источник копии. Страницы экземпляра и текст правил не сверялись.",
+        "en": "The complete indexed Presidential Library record confirms the 1864 Chernihiv printing, 63 pages, supplement to issue 15, shelfmark IV 10/33 (№ 15), and the Russian State Library as the source of the copy. Neither the physical pages nor the text of the rules was checked."
+      }
     },
     {
       "id": "state-criminal",
@@ -1544,7 +1572,7 @@
         "ru": "На листе [8] альбома РНБ в центре внимания наследник. Следующий лист меняет главного героя. Откройте обе подписи и проверьте, кого в них называют по титулу, а кого обозначают только группой.",
         "en": "Leaf [8] of the National Library album focuses on the heir. The next leaf shifts the focus. Compare the captions. Who is identified by title and who appears only as a group?"
       },
-      "grade": "S",
+      "grade": "V",
       "sources": [
         "state-src-album",
         "state-src-ussuri"
@@ -1565,7 +1593,11 @@
       "catalog": "state-src-album",
       "creation": "state-vladivostok",
       "dateQualifier": "attributed",
-      "dateBasis": "album-caption"
+      "dateBasis": "album-caption",
+      "verifiedScope": {
+        "ru": "В поисковом индексе прочитана полная выставочная запись РНБ о снимке с тачкой. Шифр Э АлТ100/4-1/2, [т. 2], л. [8], датировка [1891]. Проверена подпись к листу. Точный день съёмки, фотограф и тождество отпечаткам в других собраниях не установлены.",
+        "en": "The complete indexed National Library of Russia exhibition entry identifies the wheelbarrow photograph as Э АлТ100/4-1/2, [vol. 2], fol. [8], dated [1891]. Verification covers the caption. The exact day, photographer and relationship to prints in other collections remain open."
+      }
     },
     {
       "id": "state-workers",
@@ -1577,7 +1609,7 @@
         "ru": "На листе [9] подпись называет строителей арестантами. По ней можно установить участие заключённых в работах на этом участке. Отсюда нельзя вывести их долю среди всех строителей Транссиба.",
         "en": "The caption on leaf [9] identifies the workers as prisoners. It documents prison labour on this section. It cannot establish the proportion of prisoners in the entire construction workforce."
       },
-      "grade": "S",
+      "grade": "V",
       "sources": [
         "state-src-album"
       ],
@@ -1597,7 +1629,11 @@
       "catalog": "state-src-album",
       "creation": "state-vladivostok",
       "dateQualifier": "attributed",
-      "dateBasis": "album-caption"
+      "dateBasis": "album-caption",
+      "verifiedScope": {
+        "ru": "В поисковом индексе прочитана полная выставочная запись РНБ о строителях. Шифр Э АлТ100/4-1/2, [т. 2], л. [9], датировка [1891]. Статус изображённых людей дан в подписи. Состав группы поимённо и доля заключённых среди строителей не установлены.",
+        "en": "The complete indexed National Library of Russia exhibition entry identifies the photograph of the workers as Э АлТ100/4-1/2, [vol. 2], fol. [9], dated [1891]. The caption supplies the group’s status. It establishes neither individual identities nor the proportion of prisoners among railway workers."
+      }
     },
     {
       "id": "state-railway-map",
@@ -1626,7 +1662,7 @@
         "endYear": 1916
       },
       "medium": "map",
-      "inventory": null,
+      "inventory": "ТОКМ 12345/39-40",
       "holder": "inst-tomsk",
       "catalog": "state-src-tomsk",
       "creation": null,
@@ -1635,6 +1671,11 @@
       "gaps": {
         "ru": "Какой из двух экземпляров ТОКМ 12345/39-40 оцифрован, установить не удалось.",
         "en": "Unresolved copy identity within ТОКМ 12345/39-40"
+      },
+      "identifierType": "group",
+      "verifiedScope": {
+        "ru": "Групповой шифр двух карт. Экземпляр на скане не определён.",
+        "en": "Group shelfmark for two maps. The scanned copy is not identified."
       }
     },
     {
@@ -1708,7 +1749,7 @@
         "ru": "В РГИА описано 185 несброшюрованных листов в папке и тиснёном футляре. У манифеста и положения разные задачи. Для вопроса о том, как действовала реформа, одного торжественного обращения мало.",
         "en": "The archive describes 185 unbound leaves in a folder and an embossed case. The manifesto and the statute served different purposes. A ceremonial announcement alone cannot explain how the reform operated."
       },
-      "grade": "S",
+      "grade": "V",
       "sources": [
         "state-src-regulations",
         "state-src-serf"
@@ -1728,7 +1769,11 @@
       "holder": "inst-rgia",
       "catalog": "state-src-regulations",
       "creation": "state-petersburg",
-      "dateBasis": "edition"
+      "dateBasis": "edition",
+      "verifiedScope": {
+        "ru": "Сверены полная запись Президентской библиотеки и её представление RUSMARC через поисковый индекс. Подтверждены шифр РГИА 1329/6/56, год издания 1861, 185 несброшюрованных листов и футляр с тиснением. Сам экземпляр не осматривался.",
+        "en": "The full Presidential Library entry and its RUSMARC version were read via the search index. Both identify RGIA file 1329/6/56. The record confirms an 1861 printing, 185 unbound leaves and an embossed case. The copy itself was not examined."
+      }
     }
   ],
   "places": [

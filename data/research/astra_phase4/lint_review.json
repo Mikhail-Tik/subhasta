@@ -6,10 +6,11 @@
     "turnover": "Запросить у дома оборот именно за 2024 или 2025 год с валютой и оговоркой о премии. При отсутствии публикации оставить отсутствие числа. Не подменять нулём.",
     "treaty": "Уточнить факт публикации цены частной сделки. Если она закрыта, разделить признак недоступности и числовую сортировку.",
     "cutoff": "Сопоставить дату результата с протоколом торгов и отдельно согласовать срез TODAY приложения. Перенос даты лота ради прохождения проверки недопустим.",
-    "trim": "Удалить только краевые пробелы строкового значения в src/data_net.js и проверить на слитные слова в результирующем шаблоне.",
+    "trim": "В поле authority убрать конечный пробел. У семи карточек проверить полный текст holds и исправить обрывы edge по контрольной процедуре check_quality.py.",
     "calendar": "Сохранить признак прогноза. При выходе анонса организатора поставить его постоянную ссылку и проверить дату.",
     "picture": "Подобрать изображение с правами и совпадением сюжета, затем проверить IMG, полноразмерный файл и миниатюру.",
-    "amount": "Разделить авторские значения и названия источников. Форматировать только суммы интерфейса, сверить величину и валюту. Дословные заголовки оставить как есть."
+    "amount": "Разделить авторские значения и названия источников. Форматировать только суммы интерфейса, сверить величину и валюту. Дословные заголовки оставить как есть.",
+    "prefix": "Текст edge обрывается внутри фразы и попадает в окно openPlayer. Вместо автоматической обрезки редактору доступен имеющийся полный текст holds с тем же началом. Перед переносом проверить длину и отсутствие повторов на экране."
   },
   "warnings": [
     {
@@ -216,60 +217,106 @@
       "msg": "2026-11-19 is after TODAY (2026-11-02) — a result in the future"
     },
     {
-      "action": "trim",
+      "action": "prefix",
       "sev": "WARN",
       "rule": "whitespace",
       "where": "NET_PLAYERS[aven].edge",
-      "msg": "leading/trailing whitespace: “Known as a collector of the Russian avan”"
+      "msg": "leading/trailing whitespace: “Known as a collector of the Russian avan”",
+      "proposal": {
+        "op": "copy",
+        "from": "holds",
+        "to": "edge",
+        "requires": "strict-prefix"
+      }
     },
     {
-      "action": "trim",
+      "action": "prefix",
       "sev": "WARN",
       "rule": "whitespace",
       "where": "NET_PLAYERS[riggio-estate].edge",
-      "msg": "leading/trailing whitespace: “The Art Newspaper (13 May 2025): ‘Leonar”"
+      "msg": "leading/trailing whitespace: “The Art Newspaper (13 May 2025): ‘Leonar”",
+      "proposal": {
+        "op": "copy",
+        "from": "holds",
+        "to": "edge",
+        "requires": "strict-prefix"
+      }
     },
     {
-      "action": "trim",
+      "action": "prefix",
       "sev": "WARN",
       "rule": "whitespace",
       "where": "NET_PLAYERS[wurth].edge",
-      "msg": "leading/trailing whitespace: “The Würth Collection is reported at over”"
+      "msg": "leading/trailing whitespace: “The Würth Collection is reported at over”",
+      "proposal": {
+        "op": "copy",
+        "from": "holds",
+        "to": "edge",
+        "requires": "strict-prefix"
+      }
     },
     {
-      "action": "trim",
+      "action": "prefix",
       "sev": "WARN",
       "rule": "whitespace",
       "where": "NET_PLAYERS[sainsbury].edge",
-      "msg": "leading/trailing whitespace: “Robert and Lisa Sainsbury gave their col”"
+      "msg": "leading/trailing whitespace: “Robert and Lisa Sainsbury gave their col”",
+      "proposal": {
+        "op": "copy",
+        "from": "holds",
+        "to": "edge",
+        "requires": "strict-prefix"
+      }
     },
     {
-      "action": "trim",
+      "action": "prefix",
       "sev": "WARN",
       "rule": "whitespace",
       "where": "NET_PLAYERS[wildenstein].edge",
-      "msg": "leading/trailing whitespace: “The Art Newspaper (5 March 2024): the Pa”"
+      "msg": "leading/trailing whitespace: “The Art Newspaper (5 March 2024): the Pa”",
+      "proposal": {
+        "op": "copy",
+        "from": "holds",
+        "to": "edge",
+        "requires": "strict-prefix"
+      }
     },
     {
-      "action": "trim",
+      "action": "prefix",
       "sev": "WARN",
       "rule": "whitespace",
       "where": "NET_PLAYERS[adrian-cheng].edge",
-      "msg": "leading/trailing whitespace: “Founder of the K11 Art Foundation (2010)”"
+      "msg": "leading/trailing whitespace: “Founder of the K11 Art Foundation (2010)”",
+      "proposal": {
+        "op": "copy",
+        "from": "holds",
+        "to": "edge",
+        "requires": "strict-prefix"
+      }
     },
     {
-      "action": "trim",
+      "action": "prefix",
       "sev": "WARN",
       "rule": "whitespace",
       "where": "NET_PLAYERS[uli-sigg].edge",
-      "msg": "leading/trailing whitespace: “Assembled the largest collection of Chin”"
+      "msg": "leading/trailing whitespace: “Assembled the largest collection of Chin”",
+      "proposal": {
+        "op": "copy",
+        "from": "holds",
+        "to": "edge",
+        "requires": "strict-prefix"
+      }
     },
     {
       "action": "trim",
       "sev": "WARN",
       "rule": "whitespace",
       "where": "WALLS[files][7].walls[0].authority",
-      "msg": "leading/trailing whitespace: “State enactments of UCC Article 9; filin”"
+      "msg": "leading/trailing whitespace: “State enactments of UCC Article 9; filin”",
+      "proposal": {
+        "op": "rstrip",
+        "field": "authority"
+      }
     },
     {
       "action": "calendar",

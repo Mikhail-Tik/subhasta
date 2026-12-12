@@ -87,6 +87,31 @@ try {
         if(root.querySelector('#conclusion')?.value!==note.value)throw Error('lost note');
         if(JSON.stringify(api.exportRoute()).includes(note.value))throw Error('exported note');
       }
+      const venues=a.list('institutions');
+      for(const venue of venues){
+        api.open(venue.id);
+        const v=a.showcase(venue.id);
+        const cards=[...root.querySelectorAll('[data-holding]')];
+        if(cards.length!==v.inventory.length)throw Error('holdings '+venue.id);
+        for(const [i,card] of cards.entries()){
+          const item=v.inventory[i];
+          if(card.dataset.holding!==item.id || (item.inventory&&!card.textContent.includes(item.inventory)))throw Error('label '+item.id);
+          if(item.url && card.querySelector('a')?.href!==new URL(item.url).href)throw Error('catalogue link '+item.id);
+        }
+        root.querySelector('[data-visit]').click();
+        const file=api.exportRoute();
+        if(file.steps.length!==4 || file.steps[2].target!==v.visit.focus)throw Error('visit export '+venue.id);
+        api.loadRoute(file);
+        const stops=root.querySelectorAll('main article');
+        if(stops.length!==4)throw Error('visit length '+venue.id);
+        for(const [i,step] of v.visit.steps.entries()){
+          if(!stops[i].textContent.includes(step.prompt[lang]))throw Error('visit question '+venue.id);
+          [...stops[i].querySelectorAll('button')].find(b=>/Show on globe|Показать на глобусе/.test(b.textContent)).click();
+          const pin=a.pin(step.place);
+          if(window.focused.id!==pin.id || window.focused.grade!==pin.grade)throw Error('visit pin '+venue.id);
+        }
+        if(root.querySelector('main').scrollWidth>root.querySelector('main').clientWidth+1)overflow++;
+      }
       for(const row of a.list()){
         api.open(row.id);
         if(root.querySelector('h2')?.textContent!==row.title[lang])throw Error(row.id);
@@ -94,12 +119,20 @@ try {
         if(main.scrollWidth>main.clientWidth+1)overflow++;
         main.querySelector('button').click();
       }
-      return {duels:a.list("duels").length,items:a.list().length,quests:qs.length,checked,guided:guided.length,overflow};
+      return {visits:venues.length,duels:a.list("duels").length,items:a.list().length,quests:qs.length,checked,guided:guided.length,overflow};
     },{lang,teacher});
     console.log(browser.version(),lang,result);
     assert.equal(result.overflow,0);
-    assert.ok(result.quests>=100 && result.checked>=90 && result.duels>=18);
+    assert.ok(result.quests>=160 && result.checked>=150 && result.duels>=40 && result.visits>=75);
     const shot=async name=>{if(out)await page.screenshot({path:join(out,name+'-'+lang+'.png'),fullPage:true});};
+    await page.evaluate(()=>api.open('inst-radishchev'));
+    await shot('collection');
+    await page.locator('[data-visit]').click();
+    await shot('visit');
+    await page.evaluate(()=>api.open('map-next-igor-river'));
+    await shot('literature');
+    await page.evaluate(()=>api.open('duel-museum-kremlin'));
+    await shot('debate');
     await page.evaluate(()=>api.open('duel-1831-extra'));
     await shot('pushkin');
     await page.evaluate(()=>api.open('duel-1831'));

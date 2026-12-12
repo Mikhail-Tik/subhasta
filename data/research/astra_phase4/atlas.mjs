@@ -1,7 +1,7 @@
 /* Pure ES module. Bundle the JSON imports at integration time or
  * inject decoded modules. No global registration, storage or map dependency. */
-export const modules = Object.freeze(['art','collectors','science','letters','state','institutions','sandbox_primitives', 'exam_mappings', 'exam_quests', 'city_walks', 'painting_evidence', 'regions', 'regional_alignment', 'museum_trails', 'dillon', 'source_duels']);
-export const kinds = Object.freeze(['actors','artifacts','places','institutions','events','provenance_trails','walking_routes','mappings','duels','quest_hooks']);
+export const modules = Object.freeze(['art','collectors','science','letters','state','institutions','sandbox_primitives', 'exam_mappings', 'exam_quests', 'city_walks', 'painting_evidence', 'regions', 'regional_alignment', 'museum_trails', 'dillon', 'source_duels', 'museum_catalogue']);
+export const kinds = Object.freeze(['actors','artifacts','places','institutions','events','provenance_trails','walking_routes','mappings','duels','quest_hooks','catalogue']);
 const pick = (v, lang) => typeof v === 'string' ? v : v?.[lang] ?? '';
 const freeze = obj => {
   if (obj && typeof obj === 'object' && !Object.isFrozen(obj)) {
@@ -97,7 +97,7 @@ export function makeAtlas(packs) {
   function search(term,lang='ru',kind) {
     const fold = s => s.normalize('NFKC').toLowerCase().replaceAll('ё','е').replace(/[‐‑–—]/g,'-');
     const q = fold(term).trim();
-    return list(kind).filter(r => !q || fold([r.id,r.inventory,pick(r.title,lang),pick(r.text,lang),r.address,r.exam,r.subject,r.arts?'МХК art history':'',r.code,r.skill,r.decade,r.official?.title?.[lang],r.witness?.title?.[lang],
+    return list(kind).filter(r => !q || fold([r.id,r.inventory,pick(r.title,lang),pick(r.text,lang),r.address,visits.get(r.id)?.inventory.map(x=>x.inventory).join(' '),r.exam,r.subject,r.arts?'МХК art history':'',r.code,r.skill,r.decade,r.official?.title?.[lang],r.witness?.title?.[lang],
       pick(r.title,lang==='ru'?'en':'ru'),dateLabel(r.date,lang)].join(' ')).includes(q));
   }
   // Exam formats are editorial associations. Topic matches and skill-only parallels
@@ -133,20 +133,73 @@ export function makeAtlas(packs) {
   for(const v of topics.values())freeze(v);
   function examLinks(id) { get(id); return match.get(id)??(['quest_hooks','walking_routes'].includes(categories.get(id))?[]:topics.get(id)??[]); }
   function evidence(id) { get(id); return evidenceById.get(id)??null; }
+  // Only the explicit holder relationship assigns a collection item.
+  // Proximity, a related exhibition and a custody record remain independent.
+  const visits=new Map(), works=[...list('artifacts'),...list('catalogue')];
+  const plans=docs.get('museum_catalogue').visits;
+  for (const plan of plans) {
+    const id=plan.institution;
+    must(categories.get(id)==='institutions' && !visits.has(id),'Invalid or duplicate venue '+id);
+    const venue=get(id), focus=get(plan.focus), peer=get(plan.peer);
+    must(categories.get(peer.id)==='institutions' && id!==peer.id,'Invalid peer '+id);
+    must(works.includes(focus) && [id,peer.id].includes(focus.holder),'Unsupported object for '+id);
+    const held=works.filter(w=>w.holder===id);
+    const inventory=held.map(w=>({
+      id:w.id,grade:w.grade,inventory:w.inventory??null,identifierType:w.identifierType??null,
+      catalog:w.catalog??null,url:w.catalog?source(w.catalog).url:null,
+      custodian:w.custodian??null
+    }));
+    const custody=works.filter(w=>w.custodian===id && w.holder!==id).map(x=>x.id);
+    const routes=list('walking_routes').flatMap(r=>{
+      const stop=r.steps.some(s=>s.place===id);
+      const exhibit=held.some(w=>w.id===r.exhibit);
+      if(!stop&&!exhibit)return [];
+      return [{id:r.id,reason:stop?'stop':'exhibit',guided:canCompose(r.id)}];
+    });
+    const trails=list('provenance_trails').filter(t=>held.some(w=>w.id===t.artifact)).map(t=>t.id);
+    const start=get(plan.start);
+    must(start.id!==id && pin(start.id) && ['building','site'].includes(start.geo.precision),'Invalid local stop '+id);
+    const a=pin(start.id), b=pin(id), rad=Math.PI/180;
+    // Approximate, straight-line only. Never derive travel times or street directions from pins.
+    const meters=6371008.8*rad*Math.hypot(a.lat-b.lat,(a.lng-b.lng)*Math.cos((a.lat+b.lat)*rad/2));
+    must(meters>10 && meters<2200,'Check walking anchors '+id);
+    const steps=[
+      {target:start.id,place:start.id,sources:start.sources,minutes:3,
+       prompt:{ru:'Сравните место «'+start.title.ru+'» с источником. Назовите одну деталь, которую можно наблюдать сегодня, и одну, которую можно установить только по документу.',
+         en:'Compare '+start.title.en+' with the source. Name one feature visible today and one that requires a document.'}},
+      {target:id,place:id,sources:venue.sources,minutes:3,
+       prompt:{ru:'Найдите здание по адресу. Какую веху в жизни учреждения обозначает дата в карточке? Отделите её от истории нынешнего здания.',
+         en:'Find the address. Which institutional milestone does the date mark? Distinguish it from the history of the present building.'}},
+      {target:focus.id,place:focus.holder,sources:focus.sources,minutes:6,prompt:plan.prompt},
+      {target:peer.id,place:peer.id,sources:peer.sources,minutes:3,
+       prompt:{ru:'Сопоставьте с точкой «'+peer.title.ru+'». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.',
+         en:'Compare with '+peer.title.en+'. Choose one more source for the display, name its custodian and explain what it adds to your first observation.'}}
+    ];
+    for(const s of steps)must(pin(s.place) && s.sources.length && s.prompt.ru && s.prompt.en,'Invalid visit stop '+id);
+    visits.set(id,freeze({institution:id,pin:pin(id),inventory,custody,routes,trails,
+      visit:{format:'walk-and-compare',grade:'U',minutes:15,walk:[a.id,b.id],separationM:Math.round(meters/50)*50||50,
+        focus:focus.id,related:focus.holder!==id,steps}}));
+  }
+  must(list('institutions').length===visits.size,'Every institution needs a visit plan');
+  function showcase(id) {
+    must(visits.has(id),'No institution '+id);
+    return visits.get(id);
+  }
+  function itinerary(id) {return visits.get(id)?.visit.steps??get(id).steps;}
   // A composition stores references. Answer keys in the research files stay out of exports.
   function canCompose(id) {
     const r=get(id);
-    return categories.get(id)==='quest_hooks' || (categories.get(id)==='walking_routes'
+    return visits.has(id) || categories.get(id)==='quest_hooks' || (categories.get(id)==='walking_routes'
       && r.steps.length>=2 && r.steps.every(s=>s.place && s.prompt && s.answer && s.sources.length));
   }
   function compose(id) {
     const saved = id ? get(id) : null;
     if (saved) must(canCompose(id),'Expected a quest or guided walk');
-    let items = (saved?.steps ?? []).map((s,index) => ({target:s.target??s.place,template:id,index}));
+    let items = (saved?itinerary(id):[]).map((s,index) => ({target:s.target??s.place,template:id,index}));
     const check = x => {
       must(x && typeof x.target === 'string' && get(x.target) && categories.get(x.target)!=='quest_hooks','Select a non-quest card');
       if (x.template != null) {
-        const step=get(x.template).steps?.[x.index];
+        const step=itinerary(x.template)?.[x.index];
         must(canCompose(x.template) && Number.isInteger(x.index) && (step?.target??step?.place)===x.target,'Invalid task reference');
         return {target:x.target,template:x.template,index:x.index};
       }
@@ -169,7 +222,7 @@ export function makeAtlas(packs) {
       // Check one attempt locally. No answers, attempts or identity enter the route file.
       assess(i, choice, lang='ru') {
         position(i);
-        const x=items[i], task=x.template && get(x.template).steps[x.index];
+        const x=items[i], task=x.template && itinerary(x.template)[x.index];
         must(task?.choices && Number.isInteger(choice) && choice>=0 && choice<task.choices.length,'Invalid attempt');
         return choice===task.correct
           ? {ok:true, explanation:pick(task.answer,lang)}
@@ -178,7 +231,7 @@ export function makeAtlas(packs) {
       view(lang='ru',teacher=false) {
         return items.map(x => {
           const r=get(x.target);
-          const task=x.template ? get(x.template).steps[x.index] : null;
+          const task=x.template ? itinerary(x.template)[x.index] : null;
           const card={target:r.id,title:pick(r.title,lang),prompt:task ? pick(task.prompt,lang) : x.prompt,
             sources:(task?.sources ?? r.sources).map(source)};
           if(task?.minutes)card.minutes=task.minutes;
@@ -187,14 +240,20 @@ export function makeAtlas(packs) {
             card.instructions=pick(task.text,lang);
             card.pin=stops(x.template)[x.index].pin;
           }
+          if (visits.has(x.template)) {
+            card.pin=pin(task.place);
+            card.instructions=pick(r.text,lang);
+            const label=lang==='ru'?['На улице','У здания','По каталогу','На глобусе']:['Street','Building','Catalogue','Globe'];
+            card.stopTitle=label[x.index]+' · '+pick(get(task.place).title,lang);
+          }
           if (task?.choices) card.choices=task.choices.map(o=>pick(o,lang));
-          if (teacher && task) card.answer=pick(task.answer,lang);
+          if (teacher && task?.answer) card.answer=pick(task.answer,lang);
           return card;
         });
       },
     };
   }
-  return Object.freeze({get,source,list,nearby,pin,stops,compose,canCompose,search,examLinks,evidence,kind:id=>categories.get(id)});
+  return Object.freeze({get,source,list,nearby,pin,stops,compose,canCompose,search,examLinks,evidence,showcase,kind:id=>categories.get(id)});
 }
 
 export async function loadAtlas(read) {

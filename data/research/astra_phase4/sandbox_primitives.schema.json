@@ -471,6 +471,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "verifiedScope": {
+              "$ref": "#/$defs/bilingual"
             }
           },
           "required": [],
@@ -974,7 +977,8 @@
         "regional_alignment",
         "museum_trails",
         "dillon",
-        "source_duels"
+        "source_duels",
+        "museum_catalogue"
       ]
     },
     "sources": {
@@ -1057,6 +1061,67 @@
         "$ref": "#/$defs/duel"
       },
       "minItems": 10
+    },
+    "catalogue": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/artifact"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "holder": {
+                "$ref": "#/$defs/id"
+              },
+              "catalog": {
+                "$ref": "#/$defs/id"
+              },
+              "verifiedScope": {
+                "$ref": "#/$defs/bilingual"
+              }
+            },
+            "required": [
+              "holder",
+              "catalog",
+              "inventory",
+              "medium"
+            ]
+          }
+        ]
+      }
+    },
+    "visits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "institution": {
+            "$ref": "#/$defs/id"
+          },
+          "focus": {
+            "$ref": "#/$defs/id"
+          },
+          "peer": {
+            "$ref": "#/$defs/id"
+          },
+          "prompt": {
+            "$ref": "#/$defs/bilingual"
+          },
+          "start": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "required": [
+          "institution",
+          "focus",
+          "peer",
+          "prompt",
+          "start"
+        ]
+      }
     }
   },
   "required": [

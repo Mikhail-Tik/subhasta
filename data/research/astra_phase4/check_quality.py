@@ -51,6 +51,32 @@ def resolve(source, patch):
     return out
 
 
+def preview_text(reviews):
+    """Check the eight text proposals against existing data without writing to src/."""
+    raw = (ROOT / 'src/data_net.js').read_text(encoding='utf8')
+    def parse(name):
+        return json.JSONDecoder(object_pairs_hook=unique_keys).raw_decode(raw.split('const '+name+'=', 1)[1])[0]
+    players = {p['id']: p for p in parse('NET_PLAYERS')}
+    walls = parse('WALLS')
+    count = 0
+    for row in reviews:
+        if 'proposal' not in row:
+            continue
+        path, spec = row['where'], row['proposal']
+        if path.startswith('NET_PLAYERS['):
+            person = players[path.split('[')[1].split(']')[0]]
+            original, suggestion = person[spec['to']], person[spec['from']]
+            require(suggestion.startswith(original) and len(suggestion)>len(original), path)
+        else:
+            require(path == 'WALLS[files][7].walls[0].authority', path)
+            original = walls['files'][7]['walls'][0][spec['field']]
+            suggestion = original.rstrip()
+        require(original != original.strip() and suggestion and suggestion == suggestion.strip(), path)
+        count += 1
+    require(count == 8, 'Missing text proposals')
+    print('Reviewed text proposals (no writes):', count)
+
+
 def lint():
     ref = load(HERE / 'lint_review.json')
     result = subprocess.run(['node', 'tools/lint_data.js', '--json'], cwd=ROOT,
@@ -67,6 +93,8 @@ def lint():
     for issue in added:
         print('NEW', issue)
     require(not result.returncode and not current['counts']['ERROR'] and not added, 'See stock lint')
+    if all(key(r) in actual for r in ref['warnings'] if 'proposal' in r):
+        preview_text(ref['warnings'])
 
 
 if __name__ == '__main__':

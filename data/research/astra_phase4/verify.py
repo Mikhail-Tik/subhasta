@@ -22,9 +22,9 @@ MODULES = ('art', 'collectors', 'science', 'letters', 'state', 'institutions', '
            'exam_mappings', 'exam_quests', 'city_walks', 'painting_evidence',
            'regions',
            'regional_alignment',
-           'museum_trails', 'dillon', 'source_duels')
+           'museum_trails', 'dillon', 'source_duels', 'museum_catalogue')
 KINDS = ('sources', 'actors', 'artifacts', 'places', 'events', 'institutions',
-         'provenance_trails', 'walking_routes', 'mappings', 'duels', 'quest_hooks')
+         'provenance_trails', 'walking_routes', 'mappings', 'duels', 'quest_hooks', 'catalogue')
 ROLES = {'artist', 'patron', 'scientist', 'explorer', 'writer', 'composer',
          'theatre', 'statesman', 'other'}
 POINTS = ('places', 'institutions')
@@ -407,7 +407,7 @@ class Gate:
             self.refs(obj, entry, 'sources', required=True)
             self.local(obj, entry, 'gap', 'text')
         self.counts['painting_reviews'] = len(ids)
-        paintings = {k for k, o in self.records.items() if o.get('medium') == 'painting'}
+        paintings = {k for k, o in self.records.items() if self.kinds[k] == 'artifacts' and o.get('medium') == 'painting'}
         if not self.draft and not paintings <= ids:
             self.fail('evidence', 'missing reviews ' + str(sorted(paintings - ids)))
         subjects = self.packs.get('exam_mappings', {}).get('mappings', [])
@@ -464,7 +464,7 @@ class Gate:
             with (HERE / 'review-inventory.tsv').open(encoding='utf-8') as f:
                 for row in csv.DictReader(f, delimiter='\t'):
                     key = row['id']
-                    if key in seen or self.kinds.get(key) != 'artifacts':
+                    if key in seen or self.kinds.get(key) not in ('artifacts', 'catalogue'):
                         self.fail(key, 'duplicate or unresolved inventory review')
                     if not nonempty(row['locator']):
                         self.fail(key, 'missing review locator')
@@ -477,7 +477,7 @@ class Gate:
         except (KeyError, ValueError, OSError, csv.Error) as e:
             self.fail('review-inventory.tsv', str(e))
         for key, card in self.records.items():
-            if (self.kinds[key] == 'artifacts' and nonempty(card.get('inventory'))
+            if (self.kinds[key] in ('artifacts', 'catalogue') and nonempty(card.get('inventory'))
                     and key not in seen):
                 self.fail(key, 'inventory not yet reviewed')
 
@@ -522,11 +522,31 @@ class Gate:
                 self.fail(key, 'unexpected role')
             if kind in POINTS:
                 self.point(key, row)
-            if kind == 'artifacts':
+            if kind in ('artifacts', 'catalogue'):
                 self.artifact(key, row)
+            if kind == 'catalogue':
+                if not row.get('holder') or not row.get('catalog') or row['catalog'] not in row.get('sources', []):
+                    self.fail(key, 'catalogue entry requires a holder and cited catalogue')
+                if not row.get('inventory') and not (row.get('manufacturerNumber') and row.get('grade') == 'S'):
+                    self.fail(key, 'record the unresolved factory mark separately')
             if kind in ROUTES:
                 self.route(key, row, kind)
         self.expansion()
+        if not self.draft:
+            plans = self.packs.get('museum_catalogue', {}).get('visits', [])
+            venues = {k for k, v in self.kinds.items() if v == 'institutions'}
+            if len(venues) < 75 or Counter(p['institution'] for p in plans) != Counter(venues):
+                self.fail('visits', 'one visit required per institution')
+            for plan in plans:
+                k, focus, peer = (plan[f] for f in ('institution','focus','peer'))
+                self.local(k, plan, 'prompt')
+                self.ref(k, peer, ('institutions',))
+                self.ref(k, plan.get('start'), POINTS)
+                if plan.get('start') == k:
+                    self.fail(k, 'two distinct local anchors required')
+                self.ref(k, focus, ('artifacts', 'catalogue'))
+                if k == peer or self.records.get(focus, {}).get('holder') not in (k, peer):
+                    self.fail(k, 'incorrect visit target')
         if self.draft:
             for host in sorted(self.hosts):
                 print('HOST', host)
