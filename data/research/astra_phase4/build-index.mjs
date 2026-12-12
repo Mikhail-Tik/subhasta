@@ -56,6 +56,8 @@ Object.assign(metrics,{
   cityWalks:atlas.list('walking_routes').filter(w=>w.city).length,
   regionalRoutes:atlas.list('walking_routes').filter(w=>w.id.startsWith('region-')).length,
   examBreakdown:sum(atlas.list('mappings').map(m=>m.exam)),
+  fipiTopics:sum(atlas.list('mappings').filter(m=>m.exam!=='vpr').map(m=>m.subject)),
+  artsTopics:atlas.list('mappings').filter(m=>m.exam!=='vpr' && m.arts).length,
   topicMatches:cases.filter(q=>alignment[q.id].length).length,
   assessedBySkill:sum(cases.map(q=>q.skill)),
   evidence:packs.flatMap(p=>p.evidence??[]).length

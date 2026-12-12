@@ -7020,6 +7020,5208 @@
           ]
         }
       ]
+    },
+    {
+      "id": "forensic-scribe",
+      "title": {
+        "ru": "След писца под 6496 годом",
+        "en": "A scribe under year 6496"
+      },
+      "text": {
+        "ru": "Проверьте атрибуцию почерка РНБ.",
+        "en": "Check the Russian National Library’s attribution of a hand."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Подпись, различающая писца и хранителя.",
+        "en": "A caption distinguishing the scribe from the custodian."
+      },
+      "sources": [
+        "state-src-laur",
+        "museum-src-olenin",
+        "museum-src-laur"
+      ],
+      "links": [
+        "state-laurentian",
+        "state-baptism",
+        "map-e-baptism",
+        "map-o-baptism",
+        "museum-trail-laurentian"
+      ],
+      "steps": [
+        {
+          "target": "state-laurentian",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Где каталог отмечает начало работы Лаврентия?",
+            "en": "Where does the catalogue place the start of Lavrentii’s work?"
+          },
+          "answer": {
+            "ru": "На обороте листа 40 меняется почерк. Именно здесь каталог выделяет руку Лаврентия.",
+            "en": "The hand changes on the reverse of folio 40. Here the catalogue identifies Lavrentii’s writing."
+          },
+          "sources": [
+            "state-src-laur"
+          ],
+          "choices": [
+            {
+              "ru": "Л. 40 об.",
+              "en": "Folio 40v"
+            },
+            {
+              "ru": "Л. 40 лиц.",
+              "en": "Folio 40r"
+            },
+            {
+              "ru": "Л. 1 лиц.",
+              "en": "Folio 1r"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "museum-trail-laurentian",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Почему почерк в конце той же книги на листе 173 нельзя автоматически приписать переписчику рассказа под 988 годом?",
+            "en": "Why can’t the hand on folio 173 at the end of the volume be attributed automatically to the copyist of the narrative under 988?"
+          },
+          "answer": {
+            "ru": "Рукопись датирована 1377 годом. На последнем листе позднее директор библиотеки Оленин удостоверил число нумерованных листов. Помета о хранении имеет другого автора и другую задачу.",
+            "en": "The manuscript dates to 1377. Library director Olenin later certified the number of folios on its final leaf. The custodial note has a different author and purpose."
+          },
+          "sources": [
+            "museum-src-olenin",
+            "museum-src-laur",
+            "state-src-laur"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-crow-stone",
+      "title": {
+        "ru": "Берег, которого нет на карте",
+        "en": "A shore missing from the map"
+      },
+      "text": {
+        "ru": "Сопоставьте ориентиры новгородца с картой озера.",
+        "en": "Plot the Novgorodian landmarks on a lake map."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Маркер с обоснованной погрешностью.",
+        "en": "A marker with a justified uncertainty."
+      },
+      "sources": [
+        "state-src-nov",
+        "state-src-ice2",
+        "state-src-icefield"
+      ],
+      "links": [
+        "state-novgorod",
+        "state-peipus",
+        "map-o-ice",
+        "map-v6-ice"
+      ],
+      "steps": [
+        {
+          "target": "state-novgorod",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой ориентир указывает оборот листа 129 для событий 1242 года?",
+            "en": "Which landmark appears on folio 129v for the events of 1242?"
+          },
+          "answer": {
+            "ru": "Вороний камень. В связке с Узменью он направляет поиск к узкой части озёрной системы.",
+            "en": "The Raven Stone. Read alongside Uzmen, it points to a narrow part of the lake system."
+          },
+          "sources": [
+            "state-src-nov",
+            "state-src-ice2"
+          ],
+          "choices": [
+            {
+              "ru": "Заячий остров",
+              "en": "Hare Island"
+            },
+            {
+              "ru": "Вороний камень",
+              "en": "Raven Stone"
+            },
+            {
+              "ru": "Казанский холм",
+              "en": "Kazan hill"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "state-peipus",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как обозначить район столкновения на современной карте?",
+            "en": "How should a modern map show the encounter?"
+          },
+          "answer": {
+            "ru": "Выделить район Тёплого озера и подписать точку как условную. Изменения берега мешают восстановить место по двум названиям с точностью до метра.",
+            "en": "Shade the Lake Lämmijärv area and label the marker approximate. Changes to the shore preclude metre precision from two names."
+          },
+          "sources": [
+            "state-src-icefield",
+            "state-src-ice2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-macarius",
+      "title": {
+        "ru": "Кто вручает регалии?",
+        "en": "Who presents the regalia?"
+      },
+      "text": {
+        "ru": "Восстановите одну сцену кремлёвского обряда.",
+        "en": "Reconstruct one moment of the Kremlin rite."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Этикетка с участником, местом и титулом.",
+        "en": "A label naming participant, venue and title."
+      },
+      "sources": [
+        "state-src-ritual",
+        "state-src-ivan"
+      ],
+      "links": [
+        "state-crowning",
+        "state-dormition",
+        "map-e-crown",
+        "map-v7-cathedral"
+      ],
+      "steps": [
+        {
+          "target": "state-crowning",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Чью роль в церемонии 1547 года следует отдать исполнителю, возлагающему на Ивана знаки власти?",
+            "en": "Whose part should go to the performer placing the insignia on Ivan in 1547?"
+          },
+          "answer": {
+            "ru": "Митрополита Макария. Обратите внимание на разницу между совершающим обряд и получателем регалий.",
+            "en": "Metropolitan Macarius. Distinguish the officiant from the recipient of the insignia."
+          },
+          "sources": [
+            "state-src-ritual",
+            "state-src-ivan"
+          ],
+          "choices": [
+            {
+              "ru": "Ивана IV",
+              "en": "Ivan IV"
+            },
+            {
+              "ru": "Князя Владимира",
+              "en": "Prince Vladimir"
+            },
+            {
+              "ru": "Митрополита Макария",
+              "en": "Metropolitan Macarius"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "state-dormition",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Почему подписи «как в 1498 году» недостаточно для реконструкции в том же соборе?",
+            "en": "Why is ‘as in 1498’ inadequate for staging the scene in the same cathedral?"
+          },
+          "answer": {
+            "ru": "Место общее, титулы различаются. В 1547 году в Успенском соборе Москвы Ивана IV венчали на царство.",
+            "en": "The venue was shared but the titles differed. In 1547 Ivan IV was crowned tsar in Moscow’s Dormition Cathedral."
+          },
+          "sources": [
+            "state-src-ivan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-two-kremlins",
+      "title": {
+        "ru": "Два кремлёвских холма",
+        "en": "Two Kremlin hills"
+      },
+      "text": {
+        "ru": "Разместите сцены правления Ивана на двух картах.",
+        "en": "Locate two scenes of Ivan’s reign on separate maps."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Два географических слоя с разными датами.",
+        "en": "Two geographical layers with distinct dates."
+      },
+      "sources": [
+        "state-src-kaz",
+        "state-src-illfolio",
+        "state-src-ivan"
+      ],
+      "links": [
+        "state-kazan-site",
+        "state-dormition",
+        "map-v7-kazan",
+        "map-o-kazan"
+      ],
+      "steps": [
+        {
+          "target": "state-kazan-site",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как подписать холм на рисунке, отнесённом к походу 1552 года?",
+            "en": "How should you label the hill in the drawing assigned to the 1552 campaign?"
+          },
+          "answer": {
+            "ru": "Цитадель столицы Казанского ханства. Её очертания нельзя сверять со всеми постройками нынешнего кремля как с ровесниками.",
+            "en": "The citadel of the Kazan Khanate’s capital. Today’s Kremlin buildings belong to several periods."
+          },
+          "sources": [
+            "state-src-kaz",
+            "state-src-illfolio"
+          ],
+          "choices": [
+            {
+              "ru": "Московский Успенский собор",
+              "en": "Moscow’s Dormition Cathedral"
+            },
+            {
+              "ru": "Казанская цитадель",
+              "en": "Kazan citadel"
+            },
+            {
+              "ru": "Крепость на Неве",
+              "en": "Fortress on the Neva"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "state-dormition",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Куда перенести указатель для венчания и сколько лет отмотать по годам?",
+            "en": "Where should the marker move for the coronation, and how far back by year?"
+          },
+          "answer": {
+            "ru": "В Успенский собор Московского Кремля. Подпись меняется с 1552-го на 1547-й, на пять календарных лет назад.",
+            "en": "To the Moscow Kremlin’s Dormition Cathedral. Change 1552 to 1547, five calendar years earlier."
+          },
+          "sources": [
+            "state-src-ivan",
+            "state-src-kaz"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-peter-style",
+      "title": {
+        "ru": "Переведите два календаря Петра",
+        "en": "Convert Peter’s two calendar entries"
+      },
+      "text": {
+        "ru": "Проверьте, меняется ли поправка при переходе через конец месяца.",
+        "en": "Check whether crossing a month boundary changes the offset."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Две проверенные пары дат.",
+        "en": "Two verified date pairs."
+      },
+      "sources": [
+        "state-src-peter",
+        "state-src-poltava",
+        "state-src-poltmem"
+      ],
+      "links": [
+        "state-founding",
+        "state-poltava",
+        "map-v8-order"
+      ],
+      "steps": [
+        {
+          "target": "state-founding",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какую поправку даёт пара 16 и 27 мая 1703 года?",
+            "en": "What offset follows from the pair 16 and 27 May 1703?"
+          },
+          "answer": {
+            "ru": "Одиннадцать суток. Вторая дата обозначает тот же день закладки крепости в другом календаре.",
+            "en": "Eleven days. The second date denotes the very same day of foundation under a different calendar."
+          },
+          "sources": [
+            "state-src-peter"
+          ],
+          "choices": [
+            {
+              "ru": "12 суток",
+              "en": "12 days"
+            },
+            {
+              "ru": "13 суток",
+              "en": "13 days"
+            },
+            {
+              "ru": "11 суток",
+              "en": "11 days"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "state-poltava",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Примените эту поправку к 27 июня 1709 года. Почему меняется месяц?",
+            "en": "Apply this offset to 27 June 1709. Why does the month change?"
+          },
+          "answer": {
+            "ru": "Три дня приводят к 30 июня, ещё восемь к 8 июля. Июльская дата не означает, что донесение ждали одиннадцать дней.",
+            "en": "Three days take you to 30 June and eight more to 8 July. The July date does not imply an eleven-day wait for news."
+          },
+          "sources": [
+            "state-src-poltava",
+            "state-src-poltmem"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-poltava-scale",
+      "title": {
+        "ru": "Полтава крупным планом",
+        "en": "Poltava in close-up"
+      },
+      "text": {
+        "ru": "Проверьте, насколько точна привязка донесения к городу.",
+        "en": "Test how accurately the dispatch can be pinned to the city."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Разделённые метки города и поля.",
+        "en": "Separate city and field markers."
+      },
+      "sources": [
+        "state-src-poltmem",
+        "state-src-poltava"
+      ],
+      "links": [
+        "state-poltava-city",
+        "state-letter",
+        "map-v8-places"
+      ],
+      "steps": [
+        {
+          "target": "state-poltava-city",
+          "minutes": 5,
+          "prompt": {
+            "ru": "На каком удалении от города помещает Полтавское сражение Президентская библиотека?",
+            "en": "How far from town does the Presidential Library place the Battle of Poltava?"
+          },
+          "answer": {
+            "ru": "В шести верстах. Приближение карты до центра Полтавы уведёт от поля.",
+            "en": "Six versts. Zooming in on central Poltava will lead away from the field."
+          },
+          "sources": [
+            "state-src-poltmem"
+          ],
+          "choices": [
+            {
+              "ru": "В городской черте у ратуши",
+              "en": "At the town hall"
+            },
+            {
+              "ru": "Шесть вёрст",
+              "en": "Six versts"
+            },
+            {
+              "ru": "Шестьдесят вёрст",
+              "en": "Sixty versts"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "state-letter",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что обозначают числа 171–172 в ссылке на известие Петра и чего они не дают картографу?",
+            "en": "What does 171–172 mean in the citation of Peter’s news, and what can it not give a mapper?"
+          },
+          "answer": {
+            "ru": "Это листы книги 28 в РГАДА. Они позволяют найти письмо, но шифр не задаёт направления от города к полю.",
+            "en": "They are folios of book 28 in RGADA. They locate the letter, but the shelfmark gives no bearing from town to field."
+          },
+          "sources": [
+            "state-src-poltava"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-morozova-cash",
+      "title": {
+        "ru": "Две расписки в одной строке времени",
+        "en": "Two receipts on one timeline"
+      },
+      "text": {
+        "ru": "Сопоставьте страницу 73 писем Сурикова с музейной ценой.",
+        "en": "Compare page 73 of Surikov’s letters with the museum price."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Итог расчёта с оговоркой о датах.",
+        "en": "A total with a dating caveat."
+      },
+      "sources": [
+        "painting-src-surikov-letters",
+        "painting-src-surikov"
+      ],
+      "links": [
+        "art-morozova",
+        "art-trail-morozova",
+        "map-e-surikov",
+        "map-o-surikov"
+      ],
+      "steps": [
+        {
+          "target": "art-morozova",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какие суммы подтверждают две расписки за «Боярыню Морозову»?",
+            "en": "Which amounts do the two Boyarynya Morozova receipts record?"
+          },
+          "answer": {
+            "ru": "5 000 и 10 000 рублей. Сумма обеих записей равна 15 000.",
+            "en": "5,000 and 10,000 roubles. Together they total 15,000."
+          },
+          "sources": [
+            "painting-src-surikov-letters"
+          ],
+          "choices": [
+            {
+              "ru": "8 000 + 7 000",
+              "en": "8,000 + 7,000"
+            },
+            {
+              "ru": "5 000 + 15 000",
+              "en": "5,000 + 15,000"
+            },
+            {
+              "ru": "5 000 + 10 000",
+              "en": "5,000 + 10,000"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "art-trail-morozova",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что подтверждает хроника музея и можно ли дать двум выплатам одну дату?",
+            "en": "What does the museum chronology corroborate, and can the payments share one recorded date?"
+          },
+          "answer": {
+            "ru": "Итог совпадает с ценой у музея. Вторую расписку отдельно не датировали. Общий заголовок публикации не устанавливает день обеих выплат.",
+            "en": "The total matches the museum price. The second receipt has no separate date. The shared heading cannot date both payments."
+          },
+          "sources": [
+            "painting-src-surikov",
+            "painting-src-surikov-letters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-exhibition-count",
+      "title": {
+        "ru": "Опрокинутый барьер",
+        "en": "The fallen barrier"
+      },
+      "text": {
+        "ru": "Проверьте заголовок о рекорде посещаемости у картины Репина.",
+        "en": "Test a headline about record attendance at Repin’s painting."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Исправленная подпись к статистике выставки.",
+        "en": "A corrected exhibition statistic."
+      },
+      "sources": [
+        "painting-src-ivachev",
+        "art-src-ivan"
+      ],
+      "links": [
+        "art-ivan",
+        "art-repin",
+        "map-e-repin"
+      ],
+      "steps": [
+        {
+          "target": "art-ivan",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что измеряют 3 778 в письме Ивачева от 18 февраля / 2 марта 1885 года?",
+            "en": "What does 3,778 measure in Ivachev’s letter of 18 February / 2 March 1885?"
+          },
+          "answer": {
+            "ru": "Это билеты за предыдущее воскресенье на всю выставку в Юсуповском дворце. Ивачев упоминает и прошедших без билета.",
+            "en": "Tickets for the entire exhibition at the Yusupov Palace on the previous Sunday. Ivachev also mentions unticketed visitors."
+          },
+          "sources": [
+            "painting-src-ivachev"
+          ],
+          "choices": [
+            {
+              "ru": "Билеты на выставку",
+              "en": "Exhibition tickets"
+            },
+            {
+              "ru": "Посетители у одного холста",
+              "en": "Viewers of one painting"
+            },
+            {
+              "ru": "Рубли выручки",
+              "en": "Revenue in roubles"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "art-repin",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как соединить рассказ о барьере с номером 743, не завысив точность?",
+            "en": "How can you link the barrier to no. 743 without false precision?"
+          },
+          "answer": {
+            "ru": "У картины Репина толпа опрокинула барьер. Это свидетельство скопления людей. Число остановившихся перед холстом из билетов не извлечь.",
+            "en": "The crowd toppled the barrier at Repin’s painting. That attests to crowding. Tickets do not count those who stopped at the canvas."
+          },
+          "sources": [
+            "painting-src-ivachev",
+            "art-src-ivan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-demidov-letter",
+      "title": {
+        "ru": "Зал уже готовят",
+        "en": "A room in preparation"
+      },
+      "text": {
+        "ru": "Датируйте решение по письму о «Помпее».",
+        "en": "Date a decision from a letter about Pompeii."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Позднейшая возможная дата принятия дара.",
+        "en": "A latest possible date for accepting the gift."
+      },
+      "sources": [
+        "painting-src-demidov",
+        "art-src-pompeii"
+      ],
+      "links": [
+        "art-pompeii",
+        "art-trail-pompeii",
+        "map-o-bryullov",
+        "map-o-patron"
+      ],
+      "steps": [
+        {
+          "target": "art-pompeii",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что к 24 сентября / 6 октября 1834 года Демидов называет уже решённым?",
+            "en": "What does Demidov report as settled by 24 September / 6 October 1834?"
+          },
+          "answer": {
+            "ru": "Император принял картину и велел поместить её в Академии художеств. Отдельный зал уже готовили.",
+            "en": "The emperor had accepted the painting and ordered it placed at the Academy of Arts. A room was being prepared."
+          },
+          "sources": [
+            "painting-src-demidov"
+          ],
+          "choices": [
+            {
+              "ru": "Открытие Русского музея",
+              "en": "Opening of the Russian Museum"
+            },
+            {
+              "ru": "Продажу на торгах",
+              "en": "An auction sale"
+            },
+            {
+              "ru": "Принятие дара",
+              "en": "Acceptance of the gift"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "art-trail-pompeii",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как учесть 1836 год в истории поступления рядом с письмом?",
+            "en": "How should the acquisition history handle 1836 alongside the letter?"
+          },
+          "answer": {
+            "ru": "Вынести музейную запись в отдельную строку до выяснения действия. Письмо ограничивает дату решения сверху, но не устанавливает день передачи.",
+            "en": "Keep the museum entry separate pending clarification. The letter sets an upper bound for the decision but gives no handover date."
+          },
+          "sources": [
+            "painting-src-demidov",
+            "art-src-pompeii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-rooks-order",
+      "title": {
+        "ru": "Чьи грачи на выставке?",
+        "en": "Whose rooks went on show?"
+      },
+      "text": {
+        "ru": "Сравните два описания покупки Саврасова.",
+        "en": "Compare two accounts of the Savrasov purchase."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Различение покупки оригинала и получения копии.",
+        "en": "Separate the original purchase from receipt of a copy."
+      },
+      "sources": [
+        "painting-src-rooks-tregulova",
+        "painting-src-rooks",
+        "painting-src-rooks-churak"
+      ],
+      "links": [
+        "art-rooks",
+        "art-trail-rooks",
+        "map-o-germany"
+      ],
+      "steps": [
+        {
+          "target": "art-rooks",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Когда Трегулова и Юденкова помещают покупку оригинала № 828 относительно первой выставки?",
+            "en": "When do Tregulova and Yudenkova place the purchase of original no. 828 relative to the first exhibition?"
+          },
+          "answer": {
+            "ru": "Третьяков приобрёл полотно до открытия в 1871 году. К императрице Марии Александровне попала копия.",
+            "en": "Tretyakov acquired the painting before the opening in 1871. Empress Maria Alexandrovna received a copy."
+          },
+          "sources": [
+            "painting-src-rooks-tregulova",
+            "painting-src-rooks"
+          ],
+          "choices": [
+            {
+              "ru": "До открытия",
+              "en": "Before opening"
+            },
+            {
+              "ru": "После закрытия",
+              "en": "After closing"
+            },
+            {
+              "ru": "В день открытия",
+              "en": "On opening day"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "art-trail-rooks",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Можно ли по формулировке Чурак о покупке с выставки восстановить день платежа?",
+            "en": "Does Churak’s formulation about purchase from the exhibition date the payment?"
+          },
+          "answer": {
+            "ru": "Нет. Оно связывает покупку с выставкой в целом. Более точный порядок этапов не заменяет датированной расписки.",
+            "en": "No. It ties the purchase to the exhibition generally. A clearer sequence of events cannot substitute for a dated receipt."
+          },
+          "sources": [
+            "painting-src-rooks-churak",
+            "painting-src-rooks-tregulova"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-perov-january",
+      "title": {
+        "ru": "Два года у одного открытия",
+        "en": "Two years for one opening"
+      },
+      "text": {
+        "ru": "Проверьте две афиши с разными годами по хронике ИМЛИ.",
+        "en": "Test two differently dated posters against the literary institute chronology."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Единая дата события в двух календарях.",
+        "en": "One event expressed in two calendars."
+      },
+      "sources": [
+        "painting-src-perov",
+        "art-src-dostoevsky"
+      ],
+      "links": [
+        "art-dostoevsky",
+        "letters-dostoevsky",
+        "map-e-portrait",
+        "map-o-patron"
+      ],
+      "steps": [
+        {
+          "target": "art-dostoevsky",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какая дата нового стиля соответствует 26 декабря 1872 года для II Передвижной выставки?",
+            "en": "Which New Style date corresponds to 26 December 1872 for the second Wanderers’ exhibition?"
+          },
+          "answer": {
+            "ru": "7 января 1873 года. Двенадцать дней пересекают границу года, а выставка в петербургской Академии остаётся одной.",
+            "en": "7 January 1873. The twelve days cross New Year, but this is one exhibition at the Petersburg Academy."
+          },
+          "sources": [
+            "painting-src-perov"
+          ],
+          "choices": [
+            {
+              "ru": "7 января 1872",
+              "en": "7 January 1872"
+            },
+            {
+              "ru": "7 января 1873",
+              "en": "7 January 1873"
+            },
+            {
+              "ru": "8 января 1873",
+              "en": "8 January 1873"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "letters-dostoevsky",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какую работу писателя можно указать рядом с сеансами Перова и что известно об их месте?",
+            "en": "Which literary work belongs beside Perov’s sittings, and what can we say of their address?"
+          },
+          "answer": {
+            "ru": "Достоевский работал над «Бесами». Академия документирована как место показа. Точный адрес сеансов из этих записей не следует.",
+            "en": "Dostoevsky was working on Demons. The Academy is documented as the exhibition venue. These records do not establish the sittings’ address."
+          },
+          "sources": [
+            "painting-src-perov",
+            "art-src-dostoevsky"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-surikov-march",
+      "title": {
+        "ru": "Два известия одного дня",
+        "en": "Two reports on one day"
+      },
+      "text": {
+        "ru": "Сверьте календарь выставки с политической хроникой.",
+        "en": "Align an exhibition calendar with political history."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Параллельные события без мнимой даты платежа.",
+        "en": "Concurrent events without an invented payment date."
+      },
+      "sources": [
+        "painting-src-surikov",
+        "art-src-ninth"
+      ],
+      "links": [
+        "art-streltsy",
+        "art-surikov",
+        "map-e-surikov",
+        "map-o-surikov",
+        "state-alexander-ii"
+      ],
+      "steps": [
+        {
+          "target": "art-streltsy",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что хроника музея ставит на день показа «Утра стрелецкой казни» 1 / 13 марта 1881 года?",
+            "en": "What else does the museum chronology place on 1/13 March 1881, when Morning of the Streltsy Execution went on show?"
+          },
+          "answer": {
+            "ru": "Гибель Александра II. Оба события стоят под одной датой, хотя сюжет картины относится к другой эпохе.",
+            "en": "The death of Alexander II. Both entries share a date although the painting depicts an earlier age."
+          },
+          "sources": [
+            "painting-src-surikov"
+          ],
+          "choices": [
+            {
+              "ru": "Издание манифеста об освобождении",
+              "en": "Issue of the emancipation manifesto"
+            },
+            {
+              "ru": "Открытие XV Передвижной выставки",
+              "en": "Opening of the fifteenth Wanderers’ exhibition"
+            },
+            {
+              "ru": "Гибель Александра II",
+              "en": "Death of Alexander II"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "art-surikov",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Следует ли датировать этим же днём выплату 8 000 рублей?",
+            "en": "Should the payment of 8,000 roubles bear that same date?"
+          },
+          "answer": {
+            "ru": "Нет. Хроника даёт цену покупки Третьяковым и дату показа. Доказательство одновременного расчёта потребовало бы платёжной записи.",
+            "en": "No. The chronology records Tretyakov’s price and the display date. A simultaneous payment would require a payment record."
+          },
+          "sources": [
+            "painting-src-surikov",
+            "art-src-ninth"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-wave-first",
+      "title": {
+        "ru": "От мольберта к двум зрительным залам",
+        "en": "From the easel to two audiences"
+      },
+      "text": {
+        "ru": "Наметьте ранний путь «Девятого вала» по хронике Чурак.",
+        "en": "Trace the early journey of The Ninth Wave in Churak’s chronology."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Три города с разной точностью адресов.",
+        "en": "Three cities with different address precision."
+      },
+      "sources": [
+        "painting-src-churak-wave",
+        "art-src-feodosia",
+        "art-src-memory",
+        "art-src-ninth-wave"
+      ],
+      "links": [
+        "art-trail-ninth-wave",
+        "art-ninth-wave",
+        "map-region-yaroslavl-oge"
+      ],
+      "steps": [
+        {
+          "target": "art-trail-ninth-wave",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой маршрут показов даёт страница 63 для 1850–1851 годов?",
+            "en": "What exhibition route does page 63 give for 1850–51?"
+          },
+          "answer": {
+            "ru": "Петербургская Академия художеств в 1850-м, затем Москва в 1851-м. Московский зал в этой записи не назван.",
+            "en": "St Petersburg Academy of Arts in 1850, then Moscow in 1851. This entry does not name the Moscow room."
+          },
+          "sources": [
+            "painting-src-churak-wave"
+          ],
+          "choices": [
+            {
+              "ru": "Петербург → Москва",
+              "en": "St Petersburg → Moscow"
+            },
+            {
+              "ru": "Москва → Петербург",
+              "en": "Moscow → St Petersburg"
+            },
+            {
+              "ru": "Петербург → Ярославль",
+              "en": "St Petersburg → Yaroslavl"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "art-ninth-wave",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Где поставить исходную точку Ж-2202 и следует ли отмечать рядом место крушения?",
+            "en": "Where does Zh-2202 begin, and should a shipwreck be marked nearby?"
+          },
+          "answer": {
+            "ru": "Начало маршрута в Феодосии. Айвазовский воссоздавал шторм по памяти. Адрес мастерской и координаты крушения здесь не установлены.",
+            "en": "Start in Feodosia. Aivazovsky recreated the storm from memory. Neither the studio address nor a wreck position is established here."
+          },
+          "sources": [
+            "art-src-feodosia",
+            "art-src-memory",
+            "art-src-ninth-wave"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-gymnasium-revenue",
+      "title": {
+        "ru": "Деньги в актовом зале",
+        "en": "Money in the assembly hall"
+      },
+      "text": {
+        "ru": "Разберите денежные записи о полотне Иванова.",
+        "en": "Untangle financial entries for Ivanov’s canvas."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Отдельные строки дохода и покупки.",
+        "en": "Separate revenue and purchase entries."
+      },
+      "sources": [
+        "painting-src-gymnasium",
+        "painting-src-botkin-ii",
+        "painting-src-botkin-iv",
+        "art-src-heirs"
+      ],
+      "links": [
+        "art-appearance",
+        "art-trail-appearance"
+      ],
+      "steps": [
+        {
+          "target": "art-appearance",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что означает сумма 3 664 рубля в истории показа 1861 года?",
+            "en": "What does the figure of 3,664 roubles mean in the 1861 display history?"
+          },
+          "answer": {
+            "ru": "Доход Московского общества любителей художеств от показа картины в 1-й гимназии. Это выручка организаторов.",
+            "en": "Revenue earned by the Moscow Society of Art Lovers from showing the painting at the First Gymnasium. The organisers received it."
+          },
+          "sources": [
+            "painting-src-gymnasium"
+          ],
+          "choices": [
+            {
+              "ru": "Плата наследникам",
+              "en": "Payment to the heirs"
+            },
+            {
+              "ru": "Доход от показа",
+              "en": "Display revenue"
+            },
+            {
+              "ru": "Стоимость доставки из Рима",
+              "en": "Carriage from Rome"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "art-trail-appearance",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Почему нельзя свести свидетельства Боткина и ГМИИ к одной строке окончательной оплаты?",
+            "en": "Why can’t Botkin’s account and the Pushkin Museum’s be merged into a final payment entry?"
+          },
+          "answer": {
+            "ru": "У Боткина речь о серебре и картине. У музея о золоте и группе работ. Нужен расчёт с наследниками с перечнем предметов и указанием денежной единицы.",
+            "en": "Botkin refers to silver and the painting. The museum refers to gold and a group of works. A settlement with the heirs must specify the items and currency."
+          },
+          "sources": [
+            "painting-src-botkin-ii",
+            "painting-src-botkin-iv",
+            "art-src-heirs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-ivanov-march",
+      "title": {
+        "ru": "Город до объявления дара",
+        "en": "A city before a gift announcement"
+      },
+      "text": {
+        "ru": "Сопоставьте московскую афишу и сообщение об императорском даре.",
+        "en": "Compare a Moscow display with the imperial gift announcement."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Ранняя граница документированного присутствия полотна в городе.",
+        "en": "An early documented sighting of the painting in town."
+      },
+      "sources": [
+        "painting-src-gymnasium",
+        "art-src-gift"
+      ],
+      "links": [
+        "art-appearance",
+        "art-trail-appearance"
+      ],
+      "steps": [
+        {
+          "target": "art-appearance",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой факт о марте 1861 года опровергает прибытие полотна в Москву лишь в августе?",
+            "en": "What evidence from March 1861 rules out a first arrival in Moscow in August?"
+          },
+          "answer": {
+            "ru": "В марте картину показывали в актовом зале напротив храма Христа Спасителя. Её уже могли увидеть москвичи.",
+            "en": "It was shown in an assembly hall opposite the Cathedral of Christ the Saviour in March. Muscovites could already see it."
+          },
+          "sources": [
+            "painting-src-gymnasium",
+            "art-src-gift"
+          ],
+          "choices": [
+            {
+              "ru": "Письмо из Рима",
+              "en": "A letter from Rome"
+            },
+            {
+              "ru": "Анонс будущего музея",
+              "en": "Announcement of a future museum"
+            },
+            {
+              "ru": "Показ в гимназии",
+              "en": "Display at a gymnasium"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "art-trail-appearance",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какую запись сделать под 30 июля / 11 августа, не изобретая перевозку?",
+            "en": "What belongs under 30 July / 11 August without inventing a journey?"
+          },
+          "answer": {
+            "ru": "Объявление об императорском даре. Ни это известие, ни мартовский показ не датируют вывоз холста из гимназии.",
+            "en": "Announcement of the imperial gift. Neither this news nor the March display dates removal from the gymnasium."
+          },
+          "sources": [
+            "art-src-gift",
+            "painting-src-gymnasium"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-diagonal",
+      "title": {
+        "ru": "Шаг в соседнюю комнату",
+        "en": "Step into the next room"
+      },
+      "text": {
+        "ru": "Воссоздайте дистанцию зрителя перед картиной Сурикова.",
+        "en": "Reconstruct a viewer’s distance from Surikov’s painting."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Различение устройства мастерской и композиции холста.",
+        "en": "Distinguish the studio layout from the composition."
+      },
+      "sources": [
+        "painting-src-surikov-letters",
+        "art-src-streltsy"
+      ],
+      "links": [
+        "art-surikov",
+        "art-streltsy",
+        "map-e-surikov",
+        "map-o-surikov"
+      ],
+      "steps": [
+        {
+          "target": "art-surikov",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Где Александрову пришлось встать, чтобы увидеть целиком «Утро стрелецкой казни» на Зубовском бульваре?",
+            "en": "Where did Aleksandrov have to stand to see all of Morning of the Streltsy Execution on Zubovsky Boulevard?"
+          },
+          "answer": {
+            "ru": "В соседней комнате. По свидетельству в примечании к письму № 47 полотно стояло почти по диагонали.",
+            "en": "In the next room. The account in the note to letter 47 places the canvas almost diagonally."
+          },
+          "sources": [
+            "painting-src-surikov-letters"
+          ],
+          "choices": [
+            {
+              "ru": "Вплотную к холсту",
+              "en": "Right against the canvas"
+            },
+            {
+              "ru": "В соседней комнате",
+              "en": "In the next room"
+            },
+            {
+              "ru": "Во дворе дома",
+              "en": "In the courtyard"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "art-streltsy",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой зрительный диалог проверить на полном изображении № 775?",
+            "en": "Which visual exchange should you check on the full image of no. 775?"
+          },
+          "answer": {
+            "ru": "Проследите направление взгляда рыжего стрельца к всаднику напротив. Эта связь фигур принадлежит самой сцене, а диагональная установка известна из воспоминания.",
+            "en": "Follow the red-haired streltsy soldier’s gaze towards the rider opposite. The connection belongs to the scene, while the diagonal placement comes from recollection."
+          },
+          "sources": [
+            "art-src-streltsy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-gesture",
+      "title": {
+        "ru": "Ответ из толпы",
+        "en": "An answer from the crowd"
+      },
+      "text": {
+        "ru": "Прочтите две толпы у Сурикова и Репина.",
+        "en": "Read two crowds painted by Surikov and Repin."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Сравнение двух способов выделить одну фигуру.",
+        "en": "Two ways of singling out a figure."
+      },
+      "sources": [
+        "art-src-morozova",
+        "art-src-haulers"
+      ],
+      "links": [
+        "art-morozova",
+        "art-haulers",
+        "map-e-surikov",
+        "map-e-repin"
+      ],
+      "steps": [
+        {
+          "target": "art-morozova",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой знак в толпе повторяет жест увозимой в санях Морозовой?",
+            "en": "Which sign in the crowd echoes Morozova’s gesture as the sleigh carries her away?"
+          },
+          "answer": {
+            "ru": "Двуперстие. Повтор связывает женщину в санях с человеком среди зрителей и позволяет предположить общность убеждений.",
+            "en": "The two-finger sign. Repetition links the woman in the sleigh to a spectator and suggests shared beliefs."
+          },
+          "sources": [
+            "art-src-morozova"
+          ],
+          "choices": [
+            {
+              "ru": "Двуперстие",
+              "en": "Two-finger sign"
+            },
+            {
+              "ru": "Взмах шапки",
+              "en": "Wave of a cap"
+            },
+            {
+              "ru": "Поднятый кнут",
+              "en": "Raised whip"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "art-haulers",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Чем по принципу выделения героя отличается Ларька у Репина?",
+            "en": "How does Repin make Larka stand out differently?"
+          },
+          "answer": {
+            "ru": "Ларька в красной рубахе поправляет лямку и сбивается с общего ритма. Его выделяет отклонение от движения остальных. У Сурикова работает совпадение жестов.",
+            "en": "Larka in red adjusts the strap and breaks the shared rhythm. His movement differs from the rest. Surikov uses a matching gesture."
+          },
+          "sources": [
+            "art-src-haulers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-portraits-1887",
+      "title": {
+        "ru": "Девочка и боярыня",
+        "en": "The girl and the noblewoman"
+      },
+      "text": {
+        "ru": "Сведите в один календарь два женских образа Третьяковской галереи.",
+        "en": "Align two female figures in the Tretyakov collection."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Две разные функции одного года в каталоге.",
+        "en": "Two different uses of one catalogue year."
+      },
+      "sources": [
+        "painting-src-fifteenth",
+        "art-src-morozova",
+        "art-src-peaches",
+        "painting-src-gift"
+      ],
+      "links": [
+        "art-morozova",
+        "art-peaches",
+        "map-e-surikov",
+        "map-region-abramtsevo-oge"
+      ],
+      "steps": [
+        {
+          "target": "art-morozova",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какую работу показали на XV Передвижной выставке 25 февраля / 9 марта 1887 года?",
+            "en": "Which work appeared at the fifteenth Wanderers’ exhibition on 25 February / 9 March 1887?"
+          },
+          "answer": {
+            "ru": "«Боярыню Морозову», № 781. Дата относится к показу полотна с историческим сюжетом.",
+            "en": "Boyarynya Morozova, no. 781. This dates the exhibition of a painting on a historical subject."
+          },
+          "sources": [
+            "painting-src-fifteenth",
+            "art-src-morozova"
+          ],
+          "choices": [
+            {
+              "ru": "«Утро стрелецкой казни» впервые",
+              "en": "First showing of Morning of the Streltsy Execution"
+            },
+            {
+              "ru": "«Боярыню Морозову»",
+              "en": "Boyarynya Morozova"
+            },
+            {
+              "ru": "«Девятый вал» впервые",
+              "en": "First showing of The Ninth Wave"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "art-peaches",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как связать с этим годом Веру и Елизавету Мамонтовых, не помещая их на выставку Сурикова?",
+            "en": "How do Vera and Elizaveta Mamontova fit this year without placing them at Surikov’s exhibition?"
+          },
+          "answer": {
+            "ru": "Вера позировала Серову для портрета 1887 года. Поздний рассказ называет её мать Елизавету получательницей подарка. Совпадение года не устанавливает присутствия на выставке.",
+            "en": "Vera sat for Serov’s 1887 portrait. A later account names her mother Elizaveta as recipient. The common year does not put them at the exhibition."
+          },
+          "sources": [
+            "art-src-peaches",
+            "painting-src-gift"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-lyceum-abbey",
+      "title": {
+        "ru": "Две биографии в октябре",
+        "en": "Two lives in October"
+      },
+      "text": {
+        "ru": "Проверьте, насколько точно можно совместить юность двух поэтов.",
+        "en": "Test how precisely the lives of two young poets align."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Общая шкала с точкой и интервалом.",
+        "en": "One timeline with a point and an interval."
+      },
+      "sources": [
+        "letters-src-lyceum-day",
+        "letters-src-lyceum",
+        "letters-src-byron"
+      ],
+      "links": [
+        "letters-admission",
+        "letters-newstead",
+        "letters-pushkin",
+        "letters-byron",
+        "map-o-pushkin"
+      ],
+      "steps": [
+        {
+          "target": "letters-admission",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какое событие в биографии Пушкина документировано 19 / 31 октября 1811 года?",
+            "en": "Which milestone in Pushkin’s life is documented on 19/31 October 1811?"
+          },
+          "answer": {
+            "ru": "Открытие Царскосельского лицея. Пушкин входил в первый набор будущих воспитанников.",
+            "en": "The opening of the Tsarskoe Selo Lyceum. Pushkin belonged to its inaugural class."
+          },
+          "sources": [
+            "letters-src-lyceum-day",
+            "letters-src-lyceum"
+          ],
+          "choices": [
+            {
+              "ru": "Открытие Лицея",
+              "en": "The Lyceum opening"
+            },
+            {
+              "ru": "Отъезд в Болдино",
+              "en": "Departure for Boldino"
+            },
+            {
+              "ru": "Окончание Лицея",
+              "en": "Lyceum graduation"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "letters-newstead",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Можно ли в этот день показать Байрона за сохранившимся столом Ньюстеда?",
+            "en": "Can we show Byron at Newstead’s surviving desk on that very day?"
+          },
+          "answer": {
+            "ru": "Лишь как реконструкцию. 1811 год попадает в период 1808–1814, когда поэт жил в аббатстве с перерывами. Присутствие в конкретный день требует дневника или письма.",
+            "en": "Only as a reconstruction. 1811 falls within his intermittent residence in 1808–14. A diary or letter would be needed to place him there that day."
+          },
+          "sources": [
+            "letters-src-byron"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-belkin-mask",
+      "title": {
+        "ru": "Чьё имя на обложке?",
+        "en": "Whose name is on the cover?"
+      },
+      "text": {
+        "ru": "Разберите авторскую игру с читателем первой Болдинской осени.",
+        "en": "Unpack the literary game of the first Boldino autumn."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Разделённые поля авторства и литературной маски.",
+        "en": "Separate author and fictional persona fields."
+      },
+      "sources": [
+        "letters-src-boldino",
+        "letters-src-quarantine",
+        "region-src-study",
+        "region-src-boldino"
+      ],
+      "links": [
+        "letters-belkin",
+        "region-study",
+        "map-region-boldino-ege",
+        "map-region-boldino-oge"
+      ],
+      "steps": [
+        {
+          "target": "letters-belkin",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Кого поставить в поле реального автора пяти повестей 1830 года?",
+            "en": "Whom should the real-author field name for the five tales of 1830?"
+          },
+          "answer": {
+            "ru": "Александра Пушкина. Иван Белкин принадлежит вымышленной истории происхождения сборника, напечатанного в 1831 году.",
+            "en": "Alexander Pushkin. Ivan Belkin belongs to the fictional origin story of the collection printed in 1831."
+          },
+          "sources": [
+            "letters-src-boldino",
+            "letters-src-quarantine"
+          ],
+          "choices": [
+            {
+              "ru": "Иван Белкин",
+              "en": "Ivan Belkin"
+            },
+            {
+              "ru": "Александр Пушкин",
+              "en": "Alexander Pushkin"
+            },
+            {
+              "ru": "Евгений из «Медного всадника»",
+              "en": "Yevgeny from The Bronze Horseman"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "region-study",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что именно в болдинском кабинете опирается на рисунок писателя?",
+            "en": "Which part of the Boldino study relies on the writer’s drawing?"
+          },
+          "answer": {
+            "ru": "По рисунку восстановили обстановку. Стены относятся ко времени приездов, но по нынешнему виду нельзя считать все вещи подлинными предметами осени 1830 года.",
+            "en": "The furnishings were reconstructed from it. The walls date to his visits, but the present display cannot authenticate every object to autumn 1830."
+          },
+          "sources": [
+            "region-src-study",
+            "region-src-boldino"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-horseman-geography",
+      "title": {
+        "ru": "Три времени Медного всадника",
+        "en": "Three times of the Bronze Horseman"
+      },
+      "text": {
+        "ru": "Свяжите Болдино с событиями на Неве.",
+        "en": "Connect Boldino to events on the Neva."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "География сюжета отдельно от места работы.",
+        "en": "A distinction between setting and writing location."
+      },
+      "sources": [
+        "letters-src-horse",
+        "letters-src-flood",
+        "state-src-peter"
+      ],
+      "links": [
+        "region-second-autumn",
+        "state-founding",
+        "letters-horseman",
+        "map-region-boldino-oge",
+        "map-o-pushkin"
+      ],
+      "steps": [
+        {
+          "target": "region-second-autumn",
+          "minutes": 5,
+          "prompt": {
+            "ru": "В какой точке оставить рукопись на карте осени 1833 года?",
+            "en": "Where should the manuscript marker sit in autumn 1833?"
+          },
+          "answer": {
+            "ru": "В Болдине. Там Пушкин работал над поэмой о судьбе Евгения в Петербурге.",
+            "en": "In Boldino, where Pushkin worked on the poem about Yevgeny’s fate in St Petersburg."
+          },
+          "sources": [
+            "letters-src-horse",
+            "letters-src-flood"
+          ],
+          "choices": [
+            {
+              "ru": "Заячий остров",
+              "en": "Hare Island"
+            },
+            {
+              "ru": "Болдино",
+              "en": "Boldino"
+            },
+            {
+              "ru": "Царское Село",
+              "en": "Tsarskoe Selo"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "state-founding",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какие два более ранних года нанести на Неву и как объяснить их читателю?",
+            "en": "Which two earlier years belong on the Neva, and how should readers interpret them?"
+          },
+          "answer": {
+            "ru": "1703 год обозначает закладку крепости и начало городской хронологии. 1824 год относится к наводнению, ставшему катастрофой для героя.",
+            "en": "1703 marks the fortress foundation and the start of the city’s timeline. 1824 dates the flood that devastates the protagonist’s life."
+          },
+          "sources": [
+            "letters-src-flood",
+            "letters-src-horse",
+            "state-src-peter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-duel-recollection",
+      "title": {
+        "ru": "После Чёрной речки",
+        "en": "After the Black River"
+      },
+      "text": {
+        "ru": "Сопоставьте день ранения с поздним поиском места.",
+        "en": "Compare the day of the wound with a later search for the location."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Три разных момента памяти о дуэли.",
+        "en": "Three distinct moments in the memory of a duel."
+      },
+      "sources": [
+        "letters-src-duel",
+        "letters-src-memorial",
+        "letters-src-last"
+      ],
+      "links": [
+        "letters-black-river",
+        "letters-last-day",
+        "letters-pushkin",
+        "inst-pushkin-apartment",
+        "map-o-pushkin"
+      ],
+      "steps": [
+        {
+          "target": "letters-black-river",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какое событие произошло через 21 календарный год после дуэли 1837 года?",
+            "en": "What took place 21 calendar years after the duel of 1837?"
+          },
+          "answer": {
+            "ru": "Данзас и Исаков посетили место в 1858 году. Позднюю привязку к местности следует датировать отдельно.",
+            "en": "Danzas and Isakov visited in 1858. The later identification of the site needs its own date."
+          },
+          "sources": [
+            "letters-src-duel",
+            "letters-src-memorial"
+          ],
+          "choices": [
+            {
+              "ru": "Смерть поэта",
+              "en": "The poet’s death"
+            },
+            {
+              "ru": "Создание «Смерти Поэта»",
+              "en": "Composition of Death of the Poet"
+            },
+            {
+              "ru": "Поездка Данзаса и Исакова",
+              "en": "Danzas and Isakov’s visit"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "letters-last-day",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Сколько суток прошло между ранением и смертью поэта, если вести отсчёт по обоим стилям?",
+            "en": "How many days elapsed between wound and death in either calendar?"
+          },
+          "answer": {
+            "ru": "Двое суток. 27–29 января соответствует 8–10 февраля 1837 года. Второй адрес в этой последовательности — Мойка, 12.",
+            "en": "Two days. 27–29 January corresponds to 8–10 February 1837. The second address in this sequence is 12 Moika Embankment."
+          },
+          "sources": [
+            "letters-src-last",
+            "letters-src-duel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-lermontov-sign",
+      "title": {
+        "ru": "Дом и снятая доска",
+        "en": "A house and its removed plaque"
+      },
+      "text": {
+        "ru": "Проверьте две точки маршрута Лермонтова.",
+        "en": "Check two stops on Lermontov’s route."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Карта с различением адреса и сохранности знака.",
+        "en": "A map distinguishing an address from a surviving marker."
+      },
+      "sources": [
+        "letters-src-plaque",
+        "letters-src-last",
+        "letters-src-cottage",
+        "letters-src-caucasus"
+      ],
+      "links": [
+        "letters-death-poet",
+        "letters-pyatigorsk",
+        "letters-lermontov",
+        "letters-pushkin"
+      ],
+      "steps": [
+        {
+          "target": "letters-death-poet",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой адрес доска связывает с созданием «Смерти Поэта» в 1837 году?",
+            "en": "Which address does the plaque associate with writing Death of the Poet in 1837?"
+          },
+          "answer": {
+            "ru": "Садовая, 61 в Петербурге. Мойка, 12 относится к последним дням Пушкина.",
+            "en": "61 Sadovaya Street in St Petersburg. 12 Moika Embankment belongs to Pushkin’s last days."
+          },
+          "sources": [
+            "letters-src-plaque",
+            "letters-src-last"
+          ],
+          "choices": [
+            {
+              "ru": "Мойка, 12",
+              "en": "12 Moika Embankment"
+            },
+            {
+              "ru": "Улица Лермонтова, 4",
+              "en": "4 Lermontov Street"
+            },
+            {
+              "ru": "Садовая, 61",
+              "en": "61 Sadovaya"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "letters-pyatigorsk",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Почему петербургской и пятигорской точкам нужны разные подписи?",
+            "en": "Why do the Petersburg and Pyatigorsk markers need different labels?"
+          },
+          "answer": {
+            "ru": "По первому адресу доску сняли из-за состояния дома. В Пятигорске на улице Лермонтова, 4 показывают домик, связанный с последним летом 1841 года.",
+            "en": "At the first address the plaque was removed because of the building’s condition. The cottage at 4 Lermontov Street in Pyatigorsk commemorates his final summer in 1841."
+          },
+          "sources": [
+            "letters-src-plaque",
+            "letters-src-cottage",
+            "letters-src-caucasus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-paper-credit",
+      "title": {
+        "ru": "Кто дал бумагу?",
+        "en": "Who paid for paper?"
+      },
+      "text": {
+        "ru": "Разложите тираж «Мёртвых душ» по статьям расходов.",
+        "en": "Break down the costs of printing Dead Souls."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Карточка с ролями участников издания.",
+        "en": "A record distinguishing contributors to publication."
+      },
+      "sources": [
+        "letters-src-souls",
+        "letters-src-gogol"
+      ],
+      "links": [
+        "letters-souls",
+        "letters-gogol",
+        "map-e-portrait"
+      ],
+      "steps": [
+        {
+          "target": "letters-souls",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какую часть производства книги 1842 года оплатил Михаил Погодин?",
+            "en": "Which part of the 1842 book production did Mikhail Pogodin pay for?"
+          },
+          "answer": {
+            "ru": "Бумагу. Типография согласилась предоставить кредит. Это два разных способа поддержки выпуска.",
+            "en": "The paper. The printing house agreed to extend credit. These were distinct contributions to publication."
+          },
+          "sources": [
+            "letters-src-souls"
+          ],
+          "choices": [
+            {
+              "ru": "Бумагу",
+              "en": "Paper"
+            },
+            {
+              "ru": "Весь тираж авансом",
+              "en": "The entire run in advance"
+            },
+            {
+              "ru": "Перевозку рукописи из Рима",
+              "en": "Transport of the manuscript from Rome"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "letters-gogol",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Сколько проданных книг и читателей можно восстановить по цифре 2 400?",
+            "en": "How many sales and readers can be reconstructed from the figure 2,400?"
+          },
+          "answer": {
+            "ru": "Она обозначает напечатанные экземпляры первого тома. Для продаж нужны счета торговцев, для чтения ещё и данные об обращении книг.",
+            "en": "It counts copies printed of the first volume. Sales require booksellers’ records, readership also requires evidence of circulation."
+          },
+          "sources": [
+            "letters-src-souls",
+            "letters-src-gogol"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-hunter-estate",
+      "title": {
+        "ru": "Где книга, где автор?",
+        "en": "Where is the book, where the author?"
+      },
+      "text": {
+        "ru": "Соедините запись РГБ с хроникой усадьбы Тургенева.",
+        "en": "Link a Russian State Library entry to Turgenev’s estate chronology."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Два адреса литературного 1852 года.",
+        "en": "Two addresses in the literary year 1852."
+      },
+      "sources": [
+        "letters-src-spasskoe",
+        "letters-src-hunter"
+      ],
+      "links": [
+        "letters-spasskoe",
+        "letters-turgenev"
+      ],
+      "steps": [
+        {
+          "target": "letters-spasskoe",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Куда отправили Тургенева в ссылку в год отдельного издания «Записок охотника»?",
+            "en": "Where was Turgenev exiled in the year A Sportsman’s Sketches appeared as a separate book?"
+          },
+          "answer": {
+            "ru": "В Спасское-Лутовиново. Событие отмечено в усадебной хронике за 1852 год.",
+            "en": "Spasskoye-Lutovinovo. The estate chronology records the event in 1852."
+          },
+          "sources": [
+            "letters-src-spasskoe",
+            "letters-src-hunter"
+          ],
+          "choices": [
+            {
+              "ru": "Буживаль",
+              "en": "Bougival"
+            },
+            {
+              "ru": "Спасское-Лутовиново",
+              "en": "Spasskoye-Lutovinovo"
+            },
+            {
+              "ru": "Болдино",
+              "en": "Boldino"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "letters-turgenev",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что поместить рядом с названием Петербурга в записи FB F 91/5 и почему это не опровержение ссылки?",
+            "en": "What goes beside St Petersburg in record FB F 91/5, and why does it not contradict the exile?"
+          },
+          "answer": {
+            "ru": "Книга 1852 года объёмом 314 страниц. Место печати указывает на производство книги, усадебная хроника прослеживает перемещения писателя.",
+            "en": "A 314-page book from 1852. The imprint locates the book’s production while the estate chronology traces its author."
+          },
+          "sources": [
+            "letters-src-hunter",
+            "letters-src-spasskoe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-omsk-calendar",
+      "title": {
+        "ru": "Дважды одно число в Омске",
+        "en": "The same date twice in Omsk"
+      },
+      "text": {
+        "ru": "Проверьте продолжительность заключения по датам музея.",
+        "en": "Check the length of confinement against museum dates."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Пары дат начала и конца заключения.",
+        "en": "Paired entry and release dates."
+      },
+      "sources": [
+        "letters-src-dost-years",
+        "letters-src-tobolsk"
+      ],
+      "links": [
+        "letters-omsk-end",
+        "letters-omsk",
+        "letters-dostoevsky",
+        "map-e-portrait"
+      ],
+      "steps": [
+        {
+          "target": "letters-omsk-end",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой год завершает четыре года Достоевского в Омском остроге, начавшиеся в 1850-м?",
+            "en": "Which year ends Dostoevsky’s four years in Omsk prison beginning in 1850?"
+          },
+          "answer": {
+            "ru": "1854 год. В хронологии музея день и месяц выхода совпадают с днём и месяцем прибытия.",
+            "en": "1854. In the museum chronology release and arrival share the day and month."
+          },
+          "sources": [
+            "letters-src-dost-years",
+            "letters-src-tobolsk"
+          ],
+          "choices": [
+            {
+              "ru": "1853",
+              "en": "1853"
+            },
+            {
+              "ru": "1855",
+              "en": "1855"
+            },
+            {
+              "ru": "1854",
+              "en": "1854"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "letters-omsk",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как записать обе даты в двух календарях и куда направить дальнейший маршрут?",
+            "en": "How should both dates read in two calendars, and where does the route lead next?"
+          },
+          "answer": {
+            "ru": "23 января / 4 февраля 1850 года и 23 января / 4 февраля 1854 года. Далее служба в Семипалатинске. Выход из острога не означал возвращения в Петербург.",
+            "en": "23 January / 4 February 1850 and 23 January / 4 February 1854. Service in Semipalatinsk followed. Release did not mean a return to Petersburg."
+          },
+          "sources": [
+            "letters-src-dost-years",
+            "letters-src-tobolsk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-tolstoy-perspective",
+      "title": {
+        "ru": "Поле глазами писателя",
+        "en": "A field through a writer’s eyes"
+      },
+      "text": {
+        "ru": "Разведите на карте два вида личного опыта Толстого.",
+        "en": "Map two forms of Tolstoy’s personal experience."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Маршрут участника и исследователя.",
+        "en": "A participant’s and a researcher’s itinerary."
+      },
+      "sources": [
+        "letters-src-sev",
+        "letters-src-chronicle",
+        "letters-src-beginnings"
+      ],
+      "links": [
+        "letters-sketches",
+        "letters-borodino",
+        "map-o-tolstoy",
+        "map-e-sevastopol"
+      ],
+      "steps": [
+        {
+          "target": "letters-sketches",
+          "minutes": 5,
+          "prompt": {
+            "ru": "К какому месту относится опыт самого Толстого как участника обороны?",
+            "en": "Where did Tolstoy experience a defence as a participant?"
+          },
+          "answer": {
+            "ru": "К четвёртому бастиону Севастополя. Личный опыт осады вошёл в «Севастопольские рассказы».",
+            "en": "The Fourth Bastion in Sevastopol. His experience of the siege informed Sevastopol Sketches."
+          },
+          "sources": [
+            "letters-src-sev"
+          ],
+          "choices": [
+            {
+              "ru": "Бородинское поле в 1812 году",
+              "en": "Borodino in 1812"
+            },
+            {
+              "ru": "Четвёртый бастион",
+              "en": "Fourth Bastion"
+            },
+            {
+              "ru": "Полтава в 1709 году",
+              "en": "Poltava in 1709"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "letters-borodino",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как датировать метку на Бородинском поле для карты работы над романом и почему?",
+            "en": "How should the Borodino marker be dated on a map of the novel’s writing, and why?"
+          },
+          "answer": {
+            "ru": "1867 год. Романист приехал изучать местность через 55 лет после сражения. Он мог описывать вид поля по личному наблюдению, ход боя требовал иных свидетельств.",
+            "en": "1867. The novelist studied the terrain 55 years after the battle. He could observe the field himself but needed other evidence for the battle."
+          },
+          "sources": [
+            "letters-src-chronicle",
+            "letters-src-beginnings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-beginnings",
+      "title": {
+        "ru": "Начало номер пятнадцать",
+        "en": "Beginning number fifteen"
+      },
+      "text": {
+        "ru": "Проследите путь «Войны и мира» от черновика до копии.",
+        "en": "Follow War and Peace from draft to copy."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Описание двух видов рукописного труда.",
+        "en": "An account of two kinds of manuscript work."
+      },
+      "sources": [
+        "letters-src-beginnings"
+      ],
+      "links": [
+        "letters-war-peace",
+        "letters-tolstaya",
+        "map-e-war",
+        "map-o-tolstoy"
+      ],
+      "steps": [
+        {
+          "target": "letters-war-peace",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что в работе над романом музей насчитывает в количестве пятнадцати?",
+            "en": "What does the museum count fifteen of in the making of the novel?"
+          },
+          "answer": {
+            "ru": "Варианты начала. Они позволяют исследовать замыслы Толстого до появления окончательной версии.",
+            "en": "Alternative beginnings. They illuminate Tolstoy’s plans before the final version emerged."
+          },
+          "sources": [
+            "letters-src-beginnings"
+          ],
+          "choices": [
+            {
+              "ru": "Печатные тома",
+              "en": "Printed volumes"
+            },
+            {
+              "ru": "Начала романа",
+              "en": "Beginnings of the novel"
+            },
+            {
+              "ru": "Поездки на Бородинское поле",
+              "en": "Trips to Borodino"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "letters-tolstaya",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Почему почерк Софьи Андреевны на листе требует отдельного поля описания?",
+            "en": "Why does Sofya Andreyevna’s handwriting need its own descriptive field?"
+          },
+          "answer": {
+            "ru": "Она участвовала в подготовке копий для издательства. Имя переписчицы фиксирует работу с текстом, которую одно поле авторства скрывает.",
+            "en": "She helped prepare copies for the publisher. Recording the copyist captures textual work hidden by a single author field."
+          },
+          "sources": [
+            "letters-src-beginnings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-anna-parts",
+      "title": {
+        "ru": "Сколько книг в одном переплёте?",
+        "en": "What fits in one binding?"
+      },
+      "text": {
+        "ru": "Проверьте карточку «Анны Карениной» по шифру FB W 510/697.",
+        "en": "Check Anna Karenina against shelfmark FB W 510/697."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Библиографическая подпись с томом и частями.",
+        "en": "A bibliographical label distinguishing volume and parts."
+      },
+      "sources": [
+        "letters-src-anna",
+        "letters-src-house",
+        "letters-src-chronicle"
+      ],
+      "links": [
+        "letters-anna-volume",
+        "letters-anna",
+        "map-region-yasnaya-ege"
+      ],
+      "steps": [
+        {
+          "target": "letters-anna-volume",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что помещено на 493 страницах второго тома издания 1878 года?",
+            "en": "What occupies the 493 pages of volume two of the 1878 edition?"
+          },
+          "answer": {
+            "ru": "Части третья, четвёртая и пятая. Номер тома обозначает единицу переплёта, а части задают структуру романа.",
+            "en": "Parts three, four and five. The volume number identifies a binding, while parts describe the novel’s structure."
+          },
+          "sources": [
+            "letters-src-anna"
+          ],
+          "choices": [
+            {
+              "ru": "Части 3–5",
+              "en": "Parts 3–5"
+            },
+            {
+              "ru": "Только часть 2",
+              "en": "Only part 2"
+            },
+            {
+              "ru": "Части 1–2",
+              "en": "Parts 1–2"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "letters-anna",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Можно ли по титульному году датировать окончание работы в яснополянском кабинете?",
+            "en": "Can the title-page year date completion in the Yasnaya Polyana study?"
+          },
+          "answer": {
+            "ru": "Нет. В кабинете Толстой работал над романом в 1873–1877 годах. В 1878 году вышел описанный экземпляр второго тома.",
+            "en": "No. Tolstoy wrote the novel in that study in 1873–77. The catalogued second volume appeared in 1878."
+          },
+          "sources": [
+            "letters-src-house",
+            "letters-src-chronicle",
+            "letters-src-anna"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-sakhalin-papers",
+      "title": {
+        "ru": "Архив догоняет путешественника",
+        "en": "Records follow the traveller"
+      },
+      "text": {
+        "ru": "Проверьте происхождение материалов книги Чехова.",
+        "en": "Check the origin of evidence in Chekhov’s book."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Список материалов с указанием их собирателей.",
+        "en": "A list of materials with their collectors."
+      },
+      "sources": [
+        "letters-src-sakhalin",
+        "letters-src-return"
+      ],
+      "links": [
+        "letters-island",
+        "letters-sakhalin"
+      ],
+      "steps": [
+        {
+          "target": "letters-island",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какое занятие Чехова на Сахалине в 1890 году документирует четвёртый слайд?",
+            "en": "Which of Chekhov’s activities on Sakhalin in 1890 is documented on slide four?"
+          },
+          "answer": {
+            "ru": "Перепись. Она дала наблюдения о жизни каторжан и поселенцев, которые следует отличать от полученных позднее документов.",
+            "en": "A census. It supplied observations on convicts and settlers that should be distinguished from records received later."
+          },
+          "sources": [
+            "letters-src-sakhalin"
+          ],
+          "choices": [
+            {
+              "ru": "Постановку «Чайки»",
+              "en": "Staging The Seagull"
+            },
+            {
+              "ru": "Печать готовой книги",
+              "en": "Printing the completed book"
+            },
+            {
+              "ru": "Перепись",
+              "en": "A census"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "letters-sakhalin",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Почему нельзя все фотографии и документы со страницы 264 приписать Чехову как собирателю?",
+            "en": "Why can’t all photographs and records on page 264 be attributed to Chekhov as collector?"
+          },
+          "answer": {
+            "ru": "Когда он уехал из Александровского поста на юг острова, знакомые продолжали собирать материалы для него. Получатель и собиратель могли различаться.",
+            "en": "After he left Alexandrovsk Post for the south of the island, acquaintances continued gathering material for him. Recipient and collector could differ."
+          },
+          "sources": [
+            "letters-src-return"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-seagull-apple",
+      "title": {
+        "ru": "Сколько лет флигелю?",
+        "en": "How old was the lodge?"
+      },
+      "text": {
+        "ru": "Сверьте строительство, рукопись «Чайки» и афишу.",
+        "en": "Compare construction, the manuscript of The Seagull and a playbill."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Три этапа от яблоневого сада до сцены.",
+        "en": "Three stages from orchard to stage."
+      },
+      "sources": [
+        "letters-src-cherry",
+        "letters-src-mel",
+        "letters-src-seagull"
+      ],
+      "links": [
+        "letters-melikhovo",
+        "letters-seagull-first",
+        "map-e-seagull"
+      ],
+      "steps": [
+        {
+          "target": "letters-melikhovo",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что случилось летом 1894 года в мелиховском саду?",
+            "en": "What happened in the Melikhovo orchard in summer 1894?"
+          },
+          "answer": {
+            "ru": "Среди яблонь построили флигель. Чехов закончил здесь пьесу осенью следующего года.",
+            "en": "A lodge was built among the apple trees. Chekhov finished the play there the following autumn."
+          },
+          "sources": [
+            "letters-src-cherry",
+            "letters-src-mel"
+          ],
+          "choices": [
+            {
+              "ru": "Закончили пьесу",
+              "en": "The play was finished"
+            },
+            {
+              "ru": "Построили флигель",
+              "en": "The lodge was built"
+            },
+            {
+              "ru": "Состоялась премьера",
+              "en": "The premiere took place"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "letters-seagull-first",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Когда состоялось первое представление по записи 3544268 и сколько времени прошло после завершения пьесы?",
+            "en": "When was the first performance in record 3544268, and how long after completion was it?"
+          },
+          "answer": {
+            "ru": "Первое представление у Карпова в Александринском театре состоялось 17 / 29 октября 1896 года. Между ним и осенью 1895 года прошёл примерно год.",
+            "en": "Karpov’s first performance at the Alexandrinsky Theatre was on 17/29 October 1896, roughly a year after autumn 1895."
+          },
+          "sources": [
+            "letters-src-seagull",
+            "letters-src-mel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-screen-and-stage",
+      "title": {
+        "ru": "Экран и рукопись",
+        "en": "Screen and manuscript"
+      },
+      "text": {
+        "ru": "Проверьте соседство двух новостей 1895 года.",
+        "en": "Test the pairing of two items from 1895."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Общая шкала двух искусств с разной точностью дат.",
+        "en": "A shared timeline for two arts with different date precision."
+      },
+      "sources": [
+        "science-src-paris",
+        "science-src-grand-cafe",
+        "letters-src-mel",
+        "letters-src-seagull"
+      ],
+      "links": [
+        "science-screening",
+        "letters-seagull",
+        "map-e-popov",
+        "letters-seagull-first",
+        "map-e-seagull"
+      ],
+      "steps": [
+        {
+          "target": "science-screening",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что в записи о парижском сеансе 28 декабря 1895 года насчитывается в количестве десяти?",
+            "en": "Which quantity is ten in the record of the Paris screening on 28 December 1895?"
+          },
+          "answer": {
+            "ru": "Фильмы программы. Билетов на платный показ братьев Люмьер купили 33.",
+            "en": "Films in the programme. Thirty-three tickets were sold for the Lumière brothers’ paid screening."
+          },
+          "sources": [
+            "science-src-paris",
+            "science-src-grand-cafe"
+          ],
+          "choices": [
+            {
+              "ru": "Фильмы",
+              "en": "Films"
+            },
+            {
+              "ru": "Проданные билеты",
+              "en": "Tickets sold"
+            },
+            {
+              "ru": "Залы",
+              "en": "Rooms"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "letters-seagull",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой этап «Чайки» относится к той же годовой строке и насколько точно его датировать?",
+            "en": "Which stage of The Seagull belongs in the same annual row, and at what precision?"
+          },
+          "answer": {
+            "ru": "Завершение пьесы осенью 1895-го. Источник позволяет поставить его до декабрьского сеанса. Первая петербургская постановка состоялась в 1896 году.",
+            "en": "Completion of the play in autumn 1895. The source places it before the December screening. The first Petersburg production came in 1896."
+          },
+          "sources": [
+            "letters-src-mel",
+            "letters-src-seagull"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-glinka-square",
+      "title": {
+        "ru": "Опера переходит площадь",
+        "en": "An opera crosses a square"
+      },
+      "text": {
+        "ru": "Пройдите по двум сценам «Жизни за царя».",
+        "en": "Trace two stages of A Life for the Tsar."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Парные адреса одной оперы.",
+        "en": "Two venues for one opera."
+      },
+      "sources": [
+        "letters-src-stone",
+        "letters-src-history",
+        "letters-src-glinka"
+      ],
+      "links": [
+        "letters-stone",
+        "letters-glinka-second",
+        "letters-life-tsar",
+        "inst-mariinsky"
+      ],
+      "steps": [
+        {
+          "target": "letters-stone",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Под нынешним зданием какого учреждения искать стены и фундамент Большого Каменного театра?",
+            "en": "Which institution’s present building incorporates walls and foundations of the Bolshoi Kamenny Theatre?"
+          },
+          "answer": {
+            "ru": "Петербургской консерватории. К этой стороне Театральной площади относится показ оперы Глинки 1836 года.",
+            "en": "The St Petersburg Conservatory. Glinka’s 1836 performance belongs on this side of Theatre Square."
+          },
+          "sources": [
+            "letters-src-stone",
+            "letters-src-history"
+          ],
+          "choices": [
+            {
+              "ru": "Императорского лицея",
+              "en": "Imperial Lyceum"
+            },
+            {
+              "ru": "Академии художеств",
+              "en": "Academy of Arts"
+            },
+            {
+              "ru": "Консерватории",
+              "en": "Conservatory"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "letters-glinka-second",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Куда перейти для даты 2 / 14 октября 1860 года и какую премьеру указать?",
+            "en": "Where should you cross to for 2/14 October 1860, and which premiere belongs there?"
+          },
+          "answer": {
+            "ru": "К Мариинскому театру напротив. Опера открывала новую сцену через 24 календарных года после мировой премьеры.",
+            "en": "To the Mariinsky Theatre opposite. The opera inaugurated the new stage 24 calendar years after its world premiere."
+          },
+          "sources": [
+            "letters-src-glinka",
+            "letters-src-history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-five-names",
+      "title": {
+        "ru": "Пять мест за столом",
+        "en": "Five seats at a table"
+      },
+      "text": {
+        "ru": "Проверьте состав кружка Балакирева перед реконструкцией встречи.",
+        "en": "Check Balakirev’s circle before reconstructing a meeting."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Проверенный состав с ограничением точности места.",
+        "en": "Verified membership with a limit on location precision."
+      },
+      "sources": [
+        "letters-src-five",
+        "letters-src-rimsky"
+      ],
+      "links": [
+        "letters-five",
+        "letters-rimsky",
+        "letters-mussorgsky",
+        "map-e-godunov"
+      ],
+      "steps": [
+        {
+          "target": "letters-five",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какая пара входит в «Могучую кучку» вместе с Балакиревым, Кюи и Бородиным?",
+            "en": "Which pair joins Balakirev, Cui and Borodin in the Mighty Handful?"
+          },
+          "answer": {
+            "ru": "Мусоргский и Римский-Корсаков. Так восстанавливаются все пять участников кружка.",
+            "en": "Mussorgsky and Rimsky-Korsakov. This completes the group of five."
+          },
+          "sources": [
+            "letters-src-five"
+          ],
+          "choices": [
+            {
+              "ru": "Глинка и Чайковский",
+              "en": "Glinka and Tchaikovsky"
+            },
+            {
+              "ru": "Мусоргский и Римский-Корсаков",
+              "en": "Mussorgsky and Rimsky-Korsakov"
+            },
+            {
+              "ru": "Брандуков и Поплавский",
+              "en": "Brandukov and Poplavsky"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "letters-rimsky",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что мешает перенести все встречи в квартиру на Загородном, 28?",
+            "en": "Why not stage every meeting at 28 Zagorodny Avenue?"
+          },
+          "answer": {
+            "ru": "Римский-Корсаков жил там с 1893 года. Музей истории квартиры не устанавливает место каждого собрания. Для кружка достаточно метки Петербурга.",
+            "en": "Rimsky-Korsakov lived there from 1893. The apartment history does not document each meeting. A Petersburg marker is warranted for the circle."
+          },
+          "sources": [
+            "letters-src-five",
+            "letters-src-rimsky"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-two-cellists",
+      "title": {
+        "ru": "Две музыкальные квартиры",
+        "en": "Two musical homes"
+      },
+      "text": {
+        "ru": "Сопоставьте события 1893 года в Клину и Петербурге.",
+        "en": "Compare 1893 in Klin and St Petersburg."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Два дома с разными ролями музыкантов.",
+        "en": "Two homes and different roles for musicians."
+      },
+      "sources": [
+        "letters-src-klin",
+        "letters-src-rimsky"
+      ],
+      "links": [
+        "letters-klin",
+        "letters-zagorodny",
+        "letters-tchaikovsky",
+        "map-o-ballet"
+      ],
+      "steps": [
+        {
+          "target": "letters-klin",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какое событие в Клину восстанавливают письмо и телеграмма о Брандукове и Поплавском?",
+            "en": "What event in Klin can be reconstructed from a letter and telegram concerning Brandukov and Poplavsky?"
+          },
+          "answer": {
+            "ru": "Приезд двух виолончелистов, приглашённых Чайковским. Гостевые комнаты дают контекст визита.",
+            "en": "A visit by two cellists invited by Tchaikovsky. The guest rooms supply its setting."
+          },
+          "sources": [
+            "letters-src-klin"
+          ],
+          "choices": [
+            {
+              "ru": "Переезд владельца в Петербург",
+              "en": "A move to St Petersburg by the owner"
+            },
+            {
+              "ru": "Приезд гостей",
+              "en": "A visit by guests"
+            },
+            {
+              "ru": "Открытие консерватории",
+              "en": "Opening a conservatory"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "letters-zagorodny",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой этап петербургского адреса совпал по году с клинским визитом?",
+            "en": "Which milestone at the Petersburg address shares the year of the Klin visit?"
+          },
+          "answer": {
+            "ru": "В 1893 году Римский-Корсаков поселился во флигеле на Загородном. Для одного дома дата обозначает гостей, для другого начало проживания.",
+            "en": "In 1893 Rimsky-Korsakov moved into the wing on Zagorodny Avenue. One date marks guests, the other the start of residence."
+          },
+          "sources": [
+            "letters-src-rimsky",
+            "letters-src-klin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-amiens-unknown",
+      "title": {
+        "ru": "Амьен в год «Неизвестной»",
+        "en": "Amiens in the year of An Unknown Woman"
+      },
+      "text": {
+        "ru": "Проверьте, какой дом Верна можно показать рядом с картиной Крамского.",
+        "en": "Check which Verne home belongs beside Kramskoi’s painting."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Одновременность без вымышленной встречи.",
+        "en": "Contemporaneity without an invented encounter."
+      },
+      "sources": [
+        "letters-src-verne",
+        "art-src-unknown"
+      ],
+      "links": [
+        "letters-amiens",
+        "art-unknown"
+      ],
+      "steps": [
+        {
+          "target": "letters-amiens",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что произошло в октябре 1882 года, через одиннадцать календарных лет после поселения Верна в Амьене?",
+            "en": "What happened in October 1882, eleven calendar years after Verne settled in Amiens?"
+          },
+          "answer": {
+            "ru": "Писатель въехал в дом с башней. Он жил здесь до 1900 года.",
+            "en": "The writer moved into the house with the tower. He lived there until 1900."
+          },
+          "sources": [
+            "letters-src-verne"
+          ],
+          "choices": [
+            {
+              "ru": "Первое поселение в Амьене",
+              "en": "First settlement in Amiens"
+            },
+            {
+              "ru": "Отъезд из этого дома",
+              "en": "Departure from this house"
+            },
+            {
+              "ru": "Переезд в дом с башней",
+              "en": "Move to the tower house"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "art-unknown",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Попадает ли № 5893 в этот интервал и доказывает ли совпадение знакомство автора с моделью?",
+            "en": "Does no. 5893 fall in this interval, and does the overlap prove Verne knew the sitter?"
+          },
+          "answer": {
+            "ru": "Музей датирует картину Крамского 1883 годом. Год входит в интервал 1882–1900. Свидетельств встречи эти записи не дают.",
+            "en": "The museum dates Kramskoi’s work to 1883, within 1882–1900. The records supply no evidence of a meeting."
+          },
+          "sources": [
+            "art-src-unknown",
+            "letters-src-verne"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-dickens-verso",
+      "title": {
+        "ru": "Посмотрите оборот письма",
+        "en": "Turn the letter over"
+      },
+      "text": {
+        "ru": "Разберите вклад двух участников работы над «Оливером Твистом».",
+        "en": "Separate two contributions to the making of Oliver Twist."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Две роли на одном листе.",
+        "en": "Two roles on a single sheet."
+      },
+      "sources": [
+        "letters-src-letter",
+        "letters-src-dickens"
+      ],
+      "links": [
+        "letters-dickens",
+        "letters-doughty",
+        "inst-dickens"
+      ],
+      "steps": [
+        {
+          "target": "letters-dickens",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Чьи рисунки и пометы на обороте A401 связывают письмо с работой над иллюстрациями?",
+            "en": "Whose sketches and notes on the reverse of A401 connect the letter to illustration work?"
+          },
+          "answer": {
+            "ru": "Джорджа Крукшенка. Адресат тоже оставил след на листе, отправленном Диккенсом.",
+            "en": "George Cruikshank’s. The recipient also left a mark on the sheet Dickens sent."
+          },
+          "sources": [
+            "letters-src-letter"
+          ],
+          "choices": [
+            {
+              "ru": "Джорджа Крукшенка",
+              "en": "George Cruikshank’s"
+            },
+            {
+              "ru": "Жюля Верна",
+              "en": "Jules Verne’s"
+            },
+            {
+              "ru": "Виктора Гюго",
+              "en": "Victor Hugo’s"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "letters-doughty",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Чем адрес на письме помогает реконструкции работы над романом и где предел этого вывода?",
+            "en": "How does the address help reconstruct work on the novel, and where does that inference stop?"
+          },
+          "answer": {
+            "ru": "Дом на Даути-стрит связан с жизнью Диккенса в 1837–1839 годах. Адрес автора не устанавливает, где иллюстратор сделал рисунки на обороте.",
+            "en": "Doughty Street was Dickens’s home in 1837–39. The author’s address cannot locate the illustrator when he made the drawings."
+          },
+          "sources": [
+            "letters-src-dickens",
+            "letters-src-letter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-kramskoi-clothes",
+      "title": {
+        "ru": "Перчатки как улика",
+        "en": "Gloves as evidence"
+      },
+      "text": {
+        "ru": "Отделите видимую деталь от интерпретации модели Крамского.",
+        "en": "Separate a visible detail from an interpretation of Kramskoi’s sitter."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Музейная подпись с обозначенной границей знания.",
+        "en": "A museum caption with a clear evidential limit."
+      },
+      "sources": [
+        "art-src-unknown",
+        "art-src-peaches",
+        "painting-src-gift"
+      ],
+      "links": [
+        "art-unknown",
+        "art-peaches",
+        "map-o-patron"
+      ],
+      "steps": [
+        {
+          "target": "art-unknown",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой вывод допустим по одному осмотру портрета № 5893?",
+            "en": "Which finding can inspection of portrait no. 5893 alone support?"
+          },
+          "answer": {
+            "ru": "У женщины в открытой коляске на шляпке перо. Вид одежды доступен наблюдению, имя и доход из него не следуют.",
+            "en": "The woman in the open carriage wears a feathered hat. Clothing is observable, her name and income are not."
+          },
+          "sources": [
+            "art-src-unknown"
+          ],
+          "choices": [
+            {
+              "ru": "Известна фамилия женщины",
+              "en": "The sitter’s surname is known"
+            },
+            {
+              "ru": "Установлен точный доход",
+              "en": "Her exact income is known"
+            },
+            {
+              "ru": "На шляпке есть перо",
+              "en": "There is a feather on her hat"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "art-peaches",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой источник добавляет к другой изображённой героине, девочке Серова, проверяемое имя?",
+            "en": "Which source adds a verifiable name to another sitter, Serov’s girl?"
+          },
+          "answer": {
+            "ru": "Запись Галереи называет Веру Мамонтову. Персики и интерьер можно увидеть на самом холсте. Имя получает опору в описании произведения.",
+            "en": "The gallery record names Vera Mamontova. The peaches and room are visible on the canvas. The work’s description supports the name."
+          },
+          "sources": [
+            "art-src-peaches",
+            "painting-src-gift"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-two-imprints",
+      "title": {
+        "ru": "Причина смерти и две типографии",
+        "en": "A cause of death and two imprints"
+      },
+      "text": {
+        "ru": "Сверьте сообщение о смерти Павла I с рассказом участника.",
+        "en": "Compare the announcement of Paul I’s death with a participant’s account."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Критический комментарий к первой строке манифеста.",
+        "en": "A critical note on the manifesto’s opening line."
+      },
+      "sources": [
+        "duel-src-1801-manifesto",
+        "duel-src-1801-ban",
+        "duel-src-1801-bennigsen"
+      ],
+      "links": [
+        "duel-1801-extra",
+        "state-alexander-i",
+        "map-e-council"
+      ],
+      "steps": [
+        {
+          "target": "duel-1801-extra",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что отличает московский экземпляр БАН 35182д от петербургской печати манифеста 12 / 24 марта 1801 года?",
+            "en": "What distinguishes Moscow copy 35182д from the Petersburg manifesto printing of 12/24 March 1801?"
+          },
+          "answer": {
+            "ru": "Дата печати 15 / 27 марта, тремя днями позже. Разница между тиражами не продлевает жизнь Павла I.",
+            "en": "The printing date of 15/27 March, three days later. The gap between printings does not extend Paul’s lifetime."
+          },
+          "sources": [
+            "duel-src-1801-manifesto",
+            "duel-src-1801-ban"
+          ],
+          "choices": [
+            {
+              "ru": "Дата 15 / 27 марта",
+              "en": "The date 15/27 March"
+            },
+            {
+              "ru": "Дата 11 / 23 марта",
+              "en": "The date 11/23 March"
+            },
+            {
+              "ru": "Дата 12 / 24 февраля",
+              "en": "The date 12/24 February"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "state-alexander-i",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как разграничить сообщение Александра о причине смерти и предел наблюдения Беннигсена на с. 79?",
+            "en": "How does Alexander’s cause of death compare with the limits of Bennigsen’s observations on p. 79?"
+          },
+          "answer": {
+            "ru": "Александр сообщил об апоплексическом ударе. Беннигсен говорит об убийстве, видел захват Павла и последствия, но описывает свой уход в соседнюю комнату. Последний момент он не наблюдал.",
+            "en": "Alexander reported a stroke. Bennigsen describes a killing and saw the seizure and aftermath, but records leaving for the adjoining room. He did not see the final moment."
+          },
+          "sources": [
+            "duel-src-1801-manifesto",
+            "duel-src-1801-bennigsen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-one-pond",
+      "title": {
+        "ru": "Контур одного пруда",
+        "en": "The outline of one pond"
+      },
+      "text": {
+        "ru": "Проверьте масштаб числовой подписи на карте Аустерлица.",
+        "en": "Test the scope of a numerical caption on an Austerlitz map."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Географическая граница полевого подсчёта.",
+        "en": "The geographical limit of a field count."
+      },
+      "sources": [
+        "duel-src-austerlitz-pond",
+        "duel-src-austerlitz-bulletin",
+        "duel-src-austerlitz-date"
+      ],
+      "links": [
+        "duel-place-zatcany",
+        "duel-1801",
+        "state-alexander-i"
+      ],
+      "steps": [
+        {
+          "target": "duel-place-zatcany",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что можно привязать к Сачанскому пруду по письму от 19 декабря 1805 года?",
+            "en": "What can the letter of 19 December 1805 locate at Satschan pond?"
+          },
+          "answer": {
+            "ru": "Два найденных человеческих тела. Отдельное число 438 в перечне относится к лошадям.",
+            "en": "Two human bodies recovered. The separate tally of 438 concerns horses."
+          },
+          "sources": [
+            "duel-src-austerlitz-pond"
+          ],
+          "choices": [
+            {
+              "ru": "Два найденных тела людей",
+              "en": "Two human bodies recovered"
+            },
+            {
+              "ru": "438 погибших людей",
+              "en": "438 human deaths"
+            },
+            {
+              "ru": "Ровно 20 тысяч найденных тел",
+              "en": "Exactly 20,000 bodies recovered"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "duel-1801",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Почему нельзя заменить цифру бюллетеня результатом обследования этого пруда для всей карты 20 ноября / 2 декабря?",
+            "en": "Why can’t this pond survey replace the bulletin figure across the entire map of 20 November / 2 December?"
+          },
+          "answer": {
+            "ru": "Бюллетень описывает общую сцену отступления. Письмо фиксирует позднее обследование одного водоёма. За прошедшее время тела могли перенести, остальные водоёмы подсчётом не охвачены.",
+            "en": "The bulletin describes the wider retreat. The letter records a later survey of one pond. Bodies might already have been moved and the count excludes other ponds."
+          },
+          "sources": [
+            "duel-src-austerlitz-bulletin",
+            "duel-src-austerlitz-pond",
+            "duel-src-austerlitz-date"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-waterloo-press",
+      "title": {
+        "ru": "Когда Ней мог ответить?",
+        "en": "When could Ney respond?"
+      },
+      "text": {
+        "ru": "Установите последовательность сообщений о Ватерлоо.",
+        "en": "Order the reports about Waterloo."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Раздельные даты битвы, сообщения, ответа и печати.",
+        "en": "Separate dates for battle, report, reply and printing."
+      },
+      "sources": [
+        "state-src-act",
+        "state-src-oesta",
+        "duel-src-waterloo-bulletin",
+        "duel-src-waterloo-laon",
+        "duel-src-waterloo-ney"
+      ],
+      "links": [
+        "state-vienna-sign",
+        "duel-1811",
+        "map-o-vienna"
+      ],
+      "steps": [
+        {
+          "target": "state-vienna-sign",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Если Венский акт подписан 9 июня 1815 года, а Ватерлоо датируется 18 июня, что было раньше и на сколько?",
+            "en": "Given 9 June 1815 for the Vienna Act and 18 June for Waterloo, which came first and by how much?"
+          },
+          "answer": {
+            "ru": "Подписание акта на девять дней опередило битву. Для сравнения обе даты взяты в одном календаре.",
+            "en": "The signing preceded the battle by nine days. Both dates use the same calendar."
+          },
+          "sources": [
+            "state-src-act",
+            "state-src-oesta",
+            "duel-src-waterloo-bulletin",
+            "duel-src-waterloo-laon"
+          ],
+          "choices": [
+            {
+              "ru": "Битва на девять дней",
+              "en": "The battle by nine days"
+            },
+            {
+              "ru": "Акт на девять дней",
+              "en": "The act by nine days"
+            },
+            {
+              "ru": "Акт ровно на месяц",
+              "en": "The act by exactly one month"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "duel-1811",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как датировать возражение Нея против версии о всеобщем бегстве, если лондонская публикация вышла 13 июля?",
+            "en": "How should Ney’s challenge to the general-flight narrative be dated if the London printing appeared on 13 July?"
+          },
+          "answer": {
+            "ru": "Бюллетень от 20 июня напечатали 21-го. Письмо Нея датировано 26 июня в Париже. Июль относится к английской публикации уже составленного ответа.",
+            "en": "The 20 June bulletin appeared on the 21st. Ney’s Paris letter is dated 26 June. July dates the English publication of an existing reply."
+          },
+          "sources": [
+            "duel-src-waterloo-bulletin",
+            "duel-src-waterloo-laon",
+            "duel-src-waterloo-ney"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-somov-premise",
+      "title": {
+        "ru": "Скрытая посылка вопроса",
+        "en": "The question’s hidden premise"
+      },
+      "text": {
+        "ru": "Разберите грамматику следственного документа по делу декабристов.",
+        "en": "Analyse the wording of a Decembrist inquiry."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Отделение утверждения комитета от показания Сомова.",
+        "en": "Distinguish the committee’s claim from Somov’s testimony."
+      },
+      "sources": [
+        "duel-src-1821-somov-questions",
+        "duel-src-1821-somov-reply"
+      ],
+      "links": [
+        "duel-1821-extra",
+        "duel-1821"
+      ],
+      "steps": [
+        {
+          "target": "duel-1821-extra",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что комитет уже считает установленным, спрашивая Сомова, кто и когда его принял?",
+            "en": "What does the committee assume in asking Somov who admitted him and when?"
+          },
+          "answer": {
+            "ru": "Членство в обществе. Ссылка на чужие показания в вопросе ещё не является признанием самого Сомова.",
+            "en": "His membership of the society. Citing others’ testimony in a question does not make it Somov’s own admission."
+          },
+          "sources": [
+            "duel-src-1821-somov-questions"
+          ],
+          "choices": [
+            {
+              "ru": "Точную дату вступления",
+              "en": "Exact date of admission"
+            },
+            {
+              "ru": "Имя принявшего",
+              "en": "Identity of the admitting member"
+            },
+            {
+              "ru": "Членство в обществе",
+              "en": "Membership of the society"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "duel-1821-extra",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой альтернативный смысл двух знакомств предлагает письменный ответ?",
+            "en": "What alternative account of two acquaintances does the written reply offer?"
+          },
+          "answer": {
+            "ru": "С Рылеевым Сомов обсуждал дела компании, с Бестужевым делил жильё. Он отрицает членство. Знакомство само по себе не разрешает спор.",
+            "en": "Somov discussed company business with Ryleev and shared lodgings with Bestuzhev. He denies membership. Acquaintance alone cannot settle the dispute."
+          },
+          "sources": [
+            "duel-src-1821-somov-reply"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-simbirsk-letter",
+      "title": {
+        "ru": "Пушкин одновременно в двух городах?",
+        "en": "Pushkin in two cities at once?"
+      },
+      "text": {
+        "ru": "Сопоставьте ведомственный маршрут с письмами поэта.",
+        "en": "Compare an official itinerary with the poet’s letters."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Карта с обоснованием выбора между записями.",
+        "en": "A map justifying the choice between records."
+      },
+      "sources": [
+        "duel-src-1831-simbirsk",
+        "duel-src-1831-buturlin",
+        "duel-src-1831-nizhny",
+        "duel-src-1831-kokoshkin"
+      ],
+      "links": [
+        "duel-1831-extra",
+        "letters-pushkin",
+        "map-region-boldino-ege"
+      ],
+      "steps": [
+        {
+          "target": "duel-1831-extra",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Откуда Пушкин датирует письмо № 532 от 14 / 26 сентября 1833 года?",
+            "en": "Where did Pushkin date letter 532 on 14/26 September 1833?"
+          },
+          "answer": {
+            "ru": "Из Симбирска. Рассказ о возвращении с дороги в сторону Оренбурга подкрепляет географическую помету.",
+            "en": "Simbirsk. His account of turning back on the road towards Orenburg supports the place heading."
+          },
+          "sources": [
+            "duel-src-1831-simbirsk",
+            "duel-src-1831-buturlin"
+          ],
+          "choices": [
+            {
+              "ru": "Из Петербурга",
+              "en": "St Petersburg"
+            },
+            {
+              "ru": "Из Симбирска",
+              "en": "Simbirsk"
+            },
+            {
+              "ru": "Из Болдина",
+              "en": "Boldino"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "letters-pushkin",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какая более ранняя точка делает сомнительной версию о выезде из Петербурга именно 14 / 26 сентября?",
+            "en": "What earlier location calls the reported Petersburg departure on 14/26 September into question?"
+          },
+          "answer": {
+            "ru": "Ещё 2 / 14 сентября Пушкин писал из Нижнего Новгорода о встрече с Бутурлиным. В поздней передаче Бутурлина использовано донесение через полицейских посредников.",
+            "en": "As early as 2/14 September Pushkin wrote from Nizhny Novgorod about meeting Buturlin. Buturlin’s later report relied on information relayed through police intermediaries."
+          },
+          "sources": [
+            "duel-src-1831-nizhny",
+            "duel-src-1831-buturlin",
+            "duel-src-1831-kokoshkin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-petition-arithmetic",
+      "title": {
+        "ru": "Четыре рулона в Палате общин",
+        "en": "Four rolls in the Commons"
+      },
+      "text": {
+        "ru": "Проверьте арифметику двух сообщений в Hansard за 13 апреля 1848 года.",
+        "en": "Check the arithmetic of two statements in Hansard for 13 April 1848."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Проверка верхней границы числа подлинных подписей.",
+        "en": "An upper-bound test for genuine signatures."
+      },
+      "sources": [
+        "duel-src-1841-report",
+        "duel-src-1841-oconnor"
+      ],
+      "links": [
+        "duel-1841-extra",
+        "state-spring",
+        "map-e-spring"
+      ],
+      "steps": [
+        {
+          "target": "duel-1841-extra",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой итог даёт комитет в столбце 285, включая оспариваемые записи?",
+            "en": "What total does the committee give in column 285, disputed entries included?"
+          },
+          "answer": {
+            "ru": "1 975 496. Заявленные при подаче 5 706 000 относятся к первоначальной оценке.",
+            "en": "1,975,496. The 5,706,000 announced on presentation was an initial estimate."
+          },
+          "sources": [
+            "duel-src-1841-report"
+          ],
+          "choices": [
+            {
+              "ru": "5 706 000",
+              "en": "5,706,000"
+            },
+            {
+              "ru": "5 000 000",
+              "en": "5,000,000"
+            },
+            {
+              "ru": "1 975 496",
+              "en": "1,975,496"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "duel-1841-extra",
+          "minutes": 5,
+          "prompt": {
+            "ru": "На сколько оценка О’Коннора в пять миллионов подлинных подписей превышает даже весь подсчёт комитета?",
+            "en": "By how much does O’Connor’s estimate of five million genuine signatures exceed even the committee’s entire count?"
+          },
+          "answer": {
+            "ru": "На 3 024 504. Удаление спорных записей только увеличило бы разрыв. Для согласования версий нужен новый подсчёт или доказательство разного состава рулонов.",
+            "en": "By 3,024,504. Removing disputed entries would widen the gap. Reconciling the accounts requires a recount or evidence that the rolls differed."
+          },
+          "sources": [
+            "duel-src-1841-report",
+            "duel-src-1841-oconnor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-viceroyalty",
+      "title": {
+        "ru": "Из Вены на польские земли",
+        "en": "From Vienna to Polish lands"
+      },
+      "text": {
+        "ru": "Перенесите статью 1 акта 1815 года на политическую карту.",
+        "en": "Map Article 1 of the 1815 act."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Место переговоров и территория действия статьи.",
+        "en": "Negotiating venue and territory affected."
+      },
+      "sources": [
+        "state-src-act",
+        "state-src-oesta",
+        "state-src-geo-vienna",
+        "state-src-vienna"
+      ],
+      "links": [
+        "state-vienna-act",
+        "state-vienna-city",
+        "map-e-vienna",
+        "map-o-vienna",
+        "state-vienna-sign"
+      ],
+      "steps": [
+        {
+          "target": "state-vienna-act",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какую территорию статья 1 связывает с Российской империей?",
+            "en": "Which territory does Article 1 connect to the Russian Empire?"
+          },
+          "answer": {
+            "ru": "Основную часть герцогства Варшавского. При нанесении границы важно сохранить оговорку об отдельном управлении.",
+            "en": "Most of the Duchy of Warsaw. A border caption should retain the provision for separate administration."
+          },
+          "sources": [
+            "state-src-act",
+            "state-src-oesta"
+          ],
+          "choices": [
+            {
+              "ru": "Основную часть герцогства Варшавского",
+              "en": "Most of the Duchy of Warsaw"
+            },
+            {
+              "ru": "Всю Австрийскую империю",
+              "en": "The entire Austrian Empire"
+            },
+            {
+              "ru": "Город Вену",
+              "en": "The city of Vienna"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "state-vienna-city",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что именно даёт венская точка ЮНЕСКО и какого адреса от неё нельзя требовать?",
+            "en": "What does UNESCO’s Vienna point supply, and which address does it fail to establish?"
+          },
+          "answer": {
+            "ru": "Она локализует городской центр. Ею можно обозначить город переговоров, но для зала конкретного заседания потребуются сведения о месте встречи.",
+            "en": "It locates the city centre. It can indicate the host city, but locating a particular meeting room requires separate venue evidence."
+          },
+          "sources": [
+            "state-src-geo-vienna",
+            "state-src-vienna",
+            "state-src-act"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-oath-inquiry",
+      "title": {
+        "ru": "Сенатская площадь и две бумаги",
+        "en": "Senate Square and two papers"
+      },
+      "text": {
+        "ru": "Упорядочьте манифест и следственный вопрос декабря 1825 года.",
+        "en": "Order a manifesto and inquiry question from December 1825."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Последовательность событий с январской границей.",
+        "en": "An event sequence crossing into January."
+      },
+      "sources": [
+        "duel-src-garf-1825",
+        "duel-src-nikolai-1825",
+        "duel-src-1821-somov-questions",
+        "duel-src-1821-somov-reply"
+      ],
+      "links": [
+        "duel-1821",
+        "duel-1821-extra"
+      ],
+      "steps": [
+        {
+          "target": "duel-1821",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как датировать манифест, если после выступления 14 / 26 декабря прошло пять суток?",
+            "en": "How should the manifesto be dated five days after the uprising of 14/26 December?"
+          },
+          "answer": {
+            "ru": "19 / 31 декабря 1825 года. В изложении манифеста имя Константина использовали как предлог.",
+            "en": "19/31 December 1825. The manifesto describes Constantine’s name as a pretext."
+          },
+          "sources": [
+            "duel-src-garf-1825",
+            "duel-src-nikolai-1825"
+          ],
+          "choices": [
+            {
+              "ru": "19 / 31 декабря",
+              "en": "19/31 December"
+            },
+            {
+              "ru": "18 / 30 декабря",
+              "en": "18/30 December"
+            },
+            {
+              "ru": "20 декабря / 1 января",
+              "en": "20 December / 1 January"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "duel-1821-extra",
+          "minutes": 5,
+          "prompt": {
+            "ru": "К какому году отнести следующий вопрос Сомову от 29 декабря по старому стилю и его ответ?",
+            "en": "To which year should the 29 December Old Style question to Somov and his reply be assigned?"
+          },
+          "answer": {
+            "ru": "На юлианской шкале оба документа ещё в 1825-м. В григорианском календаре это 10 и 11 января 1826 года. Ответ идёт на следующий день.",
+            "en": "Both documents still belong to 1825 on the Julian scale. Their Gregorian dates are 10 and 11 January 1826. The reply follows by one day."
+          },
+          "sources": [
+            "duel-src-1821-somov-questions",
+            "duel-src-1821-somov-reply"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-april-polls",
+      "title": {
+        "ru": "Две кампании апреля 1848 года",
+        "en": "Two campaigns of April 1848"
+      },
+      "text": {
+        "ru": "Сопоставьте французскую газету с лондонской парламентской записью.",
+        "en": "Compare a French newspaper with a London parliamentary record."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Порядок общественных инициатив с недельным интервалом.",
+        "en": "Two public initiatives one week apart."
+      },
+      "sources": [
+        "duel-src-niboyet",
+        "duel-src-sand-reply",
+        "duel-src-1841-report",
+        "duel-src-1841-oconnor"
+      ],
+      "links": [
+        "duel-1841",
+        "duel-1841-extra",
+        "state-spring",
+        "map-e-spring"
+      ],
+      "steps": [
+        {
+          "target": "duel-1841",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Чью кандидатуру продвигала 6 апреля La Voix des femmes?",
+            "en": "Whose candidacy did La Voix des femmes promote on 6 April?"
+          },
+          "answer": {
+            "ru": "Жорж Санд. Инициатива Нибойе предполагала создание прецедента. Сама писательница возразила.",
+            "en": "George Sand’s. Niboyet hoped to set a precedent. The novelist herself objected."
+          },
+          "sources": [
+            "duel-src-niboyet",
+            "duel-src-sand-reply"
+          ],
+          "choices": [
+            {
+              "ru": "Виктора Гюго",
+              "en": "Victor Hugo’s"
+            },
+            {
+              "ru": "Жорж Санд",
+              "en": "George Sand’s"
+            },
+            {
+              "ru": "Фергюса О’Коннора",
+              "en": "Feargus O’Connor’s"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "duel-1841-extra",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что обсуждали в Лондоне через неделю и какой способ участия в политике отличает этот сюжет от парижского?",
+            "en": "What did London debate one week later, and how does this form of political participation differ from the Paris case?"
+          },
+          "answer": {
+            "ru": "13 апреля Палата общин проверяла число подписей под чартистской петицией. В одном случае участники подавали коллективное обращение, в другом агитировали за кандидатуру.",
+            "en": "On 13 April the Commons examined the Chartist petition’s signature count. One initiative submitted a collective appeal, the other advocated a candidate."
+          },
+          "sources": [
+            "duel-src-1841-report",
+            "duel-src-1841-oconnor",
+            "duel-src-niboyet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-ledger-term",
+      "title": {
+        "ru": "Год в заголовке пропущен",
+        "en": "A year missing from the heading"
+      },
+      "text": {
+        "ru": "Проверьте запись о выкупных платежах по каталогу РГИА.",
+        "en": "Check a redemption entry in the Russian State Historical Archive catalogue."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Граница между датой дела и сроком выплаты.",
+        "en": "A distinction between file date and payment deadline."
+      },
+      "sources": [
+        "state-src-redemption",
+        "duel-src-manifesto-text",
+        "duel-src-tula-letter"
+      ],
+      "links": [
+        "state-ledger",
+        "duel-1861",
+        "map-o-emancipation",
+        "state-manifesto"
+      ],
+      "steps": [
+        {
+          "target": "state-ledger",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что действительно датировано 1861 годом в описании Ф. 577, оп. 52, д. 630?",
+            "en": "What does 1861 actually date in the description of fonds 577, inventory 52, file 630?"
+          },
+          "answer": {
+            "ru": "Архивное дело на 341 листе. В заглавии срок приведён без года, так что нельзя датировать этим годом каждый платёж.",
+            "en": "The 341-folio file. The heading gives a deadline without a year, so individual payments cannot all be assigned that year."
+          },
+          "sources": [
+            "state-src-redemption"
+          ],
+          "choices": [
+            {
+              "ru": "Все платежи крестьян",
+              "en": "Every peasant payment"
+            },
+            {
+              "ru": "Архивное дело",
+              "en": "The archival file"
+            },
+            {
+              "ru": "Окончание выкупа для всех",
+              "en": "Universal completion of redemption"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "duel-1861",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Чем ожидание прихожан Стубленской церкви в письме расходится с порядком приобретения земли?",
+            "en": "How did the expectations attributed to Stublenskaya parishioners differ from the rules for acquiring land?"
+          },
+          "answer": {
+            "ru": "Корреспондент передаёт ожидание немедленной собственности и конца барщины. Акт сохранял собственность помещика и предусматривал отдельное соглашение о приобретении полевого надела.",
+            "en": "The correspondent reports expectations of immediate ownership and an end to labour dues. The act retained landlord ownership and envisaged a separate agreement to acquire the field allotment."
+          },
+          "sources": [
+            "duel-src-manifesto-text",
+            "duel-src-tula-letter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-two-reforms",
+      "title": {
+        "ru": "От выборов до судебных уставов",
+        "en": "From elections to judicial statutes"
+      },
+      "text": {
+        "ru": "Пройдите по двум разным календарным парам 1864 года.",
+        "en": "Follow two distinct date pairs in 1864."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Последовательность местной и судебной реформ.",
+        "en": "The order of local and judicial reforms."
+      },
+      "sources": [
+        "state-src-zem",
+        "state-src-zemdoc",
+        "state-src-jud"
+      ],
+      "links": [
+        "state-zemstvo",
+        "state-justice",
+        "map-e-reforms",
+        "map-o-reforms"
+      ],
+      "steps": [
+        {
+          "target": "state-zemstvo",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что датировано 1 / 13 января 1864 года?",
+            "en": "What is dated 1/13 January 1864?"
+          },
+          "answer": {
+            "ru": "Положение о земских учреждениях. Выборное местное самоуправление охватило губернский и уездный уровни.",
+            "en": "The zemstvo regulations. Elected local government extended across provincial and district tiers."
+          },
+          "sources": [
+            "state-src-zem",
+            "state-src-zemdoc"
+          ],
+          "choices": [
+            {
+              "ru": "Судебные уставы",
+              "en": "Judicial statutes"
+            },
+            {
+              "ru": "Манифест об освобождении",
+              "en": "Emancipation manifesto"
+            },
+            {
+              "ru": "Земское положение",
+              "en": "Zemstvo regulations"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "state-justice",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Когда в том же году оформлена судебная реформа и какие две роли различать ученику?",
+            "en": "When in the same year was the judicial reform enacted, and which two roles should students distinguish?"
+          },
+          "answer": {
+            "ru": "20 ноября / 2 декабря. Земский гласный участвует в местном самоуправлении, присяжный заседатель в судебном рассмотрении дела.",
+            "en": "20 November / 2 December. A zemstvo councillor takes part in local government, a juror in hearing a case."
+          },
+          "sources": [
+            "state-src-jud",
+            "state-src-zem"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-vendome-versailles",
+      "title": {
+        "ru": "Две колонны новостей 1871 года",
+        "en": "Two columns of news in 1871"
+      },
+      "text": {
+        "ru": "Сведите на одной ленте церемонию и парижский декрет.",
+        "en": "Place a ceremony and a Paris decree on one timeline."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Согласованная шкала символических действий во Франции.",
+        "en": "An aligned timeline of symbolic acts in France."
+      },
+      "sources": [
+        "state-src-germ",
+        "state-src-ger",
+        "state-src-proclaim",
+        "duel-src-vendome-act",
+        "duel-src-goncourt"
+      ],
+      "links": [
+        "state-germany",
+        "duel-1871",
+        "map-e-capitals",
+        "map-o-germany"
+      ],
+      "steps": [
+        {
+          "target": "state-germany",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой день относится именно к церемонии в Зеркальной галерее?",
+            "en": "Which day specifically dates the ceremony in the Hall of Mirrors?"
+          },
+          "answer": {
+            "ru": "18 января 1871 года. 1 января связано с конституцией, 17 января с печатным воззванием.",
+            "en": "18 January 1871. The first relates to the constitution and the seventeenth to the printed proclamation."
+          },
+          "sources": [
+            "state-src-germ",
+            "state-src-ger",
+            "state-src-proclaim"
+          ],
+          "choices": [
+            {
+              "ru": "17 января",
+              "en": "17 January"
+            },
+            {
+              "ru": "1 января",
+              "en": "1 January"
+            },
+            {
+              "ru": "18 января",
+              "en": "18 January"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "duel-1871",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какие две последующие даты дать сносу Вандомской колонны, чтобы разделить предписание и видимый результат?",
+            "en": "Which two later dates distinguish the order to remove the Vendôme Column from the visible result?"
+          },
+          "answer": {
+            "ru": "12 апреля датирован декрет, напечатанный 13-го. 16 мая Гонкур описывает просвет над постаментом после возвращения. Он не заявляет, что видел само падение.",
+            "en": "The decree is dated 12 April and appeared on the 13th. On 16 May Goncourt describes open sky above the base on returning. He does not claim to have watched the fall."
+          },
+          "sources": [
+            "duel-src-vendome-act",
+            "duel-src-goncourt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-eiffel-debate",
+      "title": {
+        "ru": "Спор о силуэте Парижа",
+        "en": "A dispute over the Paris skyline"
+      },
+      "text": {
+        "ru": "Сопоставьте проект башни с протестом художников.",
+        "en": "Compare the tower agreement with the artists’ protest."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Раздельное чтение назначения и эстетического суждения.",
+        "en": "Separate intended use from aesthetic judgement."
+      },
+      "sources": [
+        "duel-src-saef",
+        "duel-src-temps"
+      ],
+      "links": [
+        "duel-1881",
+        "art-paris",
+        "inst-carnavalet"
+      ],
+      "steps": [
+        {
+          "target": "duel-1881",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что, согласно извлечениям из соглашения 8 января 1887 года, должна была обеспечивать 300-метровая башня к выставке 1889 года?",
+            "en": "According to extracts from the agreement of 8 January 1887, what was the 300-metre tower to provide by the 1889 exhibition?"
+          },
+          "answer": {
+            "ru": "Приём и подъём публики. Соглашение предусматривает также работу заведений на башне.",
+            "en": "Public access and ascent. The agreement also provided for establishments operating on the tower."
+          },
+          "sources": [
+            "duel-src-saef"
+          ],
+          "choices": [
+            {
+              "ru": "Приём посетителей",
+              "en": "Public admission"
+            },
+            {
+              "ru": "Закрытый архив картин",
+              "en": "A closed painting archive"
+            },
+            {
+              "ru": "Только частную квартиру",
+              "en": "Only a private residence"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "art-paris",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Чем отвечал Эйфель на возражения Гуно, Мопассана и других авторов в Le Temps 14 февраля?",
+            "en": "How did Eiffel answer Gounod, Maupassant and fellow critics in Le Temps on 14 February?"
+          },
+          "answer": {
+            "ru": "Критики видели угрозу облику города. Эйфель связывал красоту формы с её сопротивлением ветру. Наличие общественной функции само по себе эстетический спор не решает.",
+            "en": "Critics saw a threat to the skyline. Eiffel connected beauty of form to wind resistance. A public function alone cannot settle an aesthetic argument."
+          },
+          "sources": [
+            "duel-src-temps",
+            "duel-src-saef"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-neva-masts",
+      "title": {
+        "ru": "Пауза у Южной Америки",
+        "en": "A pause off South America"
+      },
+      "text": {
+        "ru": "Установите причину задержки первой русской кругосветки.",
+        "en": "Identify the delay on the first Russian circumnavigation."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Участки маршрута с подписями по типу работ.",
+        "en": "Route segments labelled by activity."
+      },
+      "sources": [
+        "science-src-kru",
+        "science-src-kru-split",
+        "science-src-geo-kodiak"
+      ],
+      "links": [
+        "science-santa-catarina",
+        "science-kodiak",
+        "science-neva",
+        "science-lisyansky"
+      ],
+      "steps": [
+        {
+          "target": "science-santa-catarina",
+          "minutes": 5,
+          "prompt": {
+            "ru": "У какого острова обеим командам пришлось ждать замены двух мачт «Невы»?",
+            "en": "Off which island did both crews wait for two of Neva’s masts to be replaced?"
+          },
+          "answer": {
+            "ru": "У бразильской Санта-Катарины. Сведение об острове позволяет обозначить район стоянки без точной якорной позиции.",
+            "en": "Off Santa Catarina in Brazil. The island reference locates the stop without fixing a precise anchorage."
+          },
+          "sources": [
+            "science-src-kru"
+          ],
+          "choices": [
+            {
+              "ru": "Кадьяк",
+              "en": "Kodiak"
+            },
+            {
+              "ru": "Таити",
+              "en": "Tahiti"
+            },
+            {
+              "ru": "Санта-Катарина",
+              "en": "Santa Catarina"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "science-kodiak",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какие занятия подписать у точки Лисянского близ Аляски в 1804 году?",
+            "en": "What activities belong at Lisiansky’s 1804 stop near Alaska?"
+          },
+          "answer": {
+            "ru": "Съёмка побережья Кадьяка и измерение глубин. У этой остановки картографическая задача, у бразильской техническая причина задержки.",
+            "en": "Coastal survey and depth measurements at Kodiak. The Alaskan marker represents mapping work, the Brazilian one a repair delay."
+          },
+          "sources": [
+            "science-src-kru-split",
+            "science-src-geo-kodiak"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-port-jackson",
+      "title": {
+        "ru": "От полярного льда в порт",
+        "en": "From polar ice to port"
+      },
+      "text": {
+        "ru": "Разберите две остановки южной экспедиции 1820 года.",
+        "en": "Interpret two locations from the southern expedition of 1820."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Морское наблюдение и портовый заход на одной карте.",
+        "en": "A sea observation and a port call on one map."
+      },
+      "sources": [
+        "science-src-ant-dep",
+        "science-src-ant-nav",
+        "science-src-ant-book"
+      ],
+      "links": [
+        "science-ice-sighting",
+        "science-port-jackson",
+        "science-vostok",
+        "science-mirny"
+      ],
+      "steps": [
+        {
+          "target": "science-ice-sighting",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой точке соответствуют координаты 16 / 28 января 1820 года?",
+            "en": "What do the coordinates for 16/28 January 1820 locate?"
+          },
+          "answer": {
+            "ru": "Положению наблюдателей в море при встрече со льдами. Метка не означает высадку на материк.",
+            "en": "The observers’ position at sea on encountering ice. The marker does not signify a continental landing."
+          },
+          "sources": [
+            "science-src-ant-dep",
+            "science-src-ant-nav"
+          ],
+          "choices": [
+            {
+              "ru": "Месту высадки на материк",
+              "en": "Continental landing site"
+            },
+            {
+              "ru": "Морской позиции наблюдателей",
+              "en": "Observers’ position at sea"
+            },
+            {
+              "ru": "Порту пополнения запасов",
+              "en": "Resupply port"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "science-port-jackson",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Где поместить пополнение запасов перед следующим движением на юг и какие суда указать?",
+            "en": "Where should the resupply stop before another passage south be marked, and which vessels belong there?"
+          },
+          "answer": {
+            "ru": "В австралийском Порт-Джексоне. Подписать «Восток» Беллинсгаузена и «Мирный» Лазарева. Эта запись о снабжении имеет иной географический смысл, чем январская позиция.",
+            "en": "At Port Jackson in Australia. Label Bellingshausen’s Vostok and Lazarev’s Mirny. This supply stop has a different geographical meaning from January’s position."
+          },
+          "sources": [
+            "science-src-ant-nav",
+            "science-src-ant-book"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-antarctic-imprint",
+      "title": {
+        "ru": "Десять лет до титульного листа",
+        "en": "A decade to the title page"
+      },
+      "text": {
+        "ru": "Проверьте датировку описания южного плавания.",
+        "en": "Check the dating of the southern voyage account."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Интервалы от наблюдения и от конца плавания.",
+        "en": "Intervals from the sighting and from the voyage’s end."
+      },
+      "sources": [
+        "science-src-ant-book",
+        "science-src-ant-home",
+        "science-src-ant-dep",
+        "science-src-ant-leaf"
+      ],
+      "links": [
+        "science-vostok",
+        "science-antarctica"
+      ],
+      "steps": [
+        {
+          "target": "science-vostok",
+          "minutes": 5,
+          "prompt": {
+            "ru": "От какого года до печати книги Беллинсгаузена в 1831-м прошло десять календарных лет?",
+            "en": "Which year stands ten calendar years before Bellingshausen’s book appeared in 1831?"
+          },
+          "answer": {
+            "ru": "1821 год завершил плавание. Его начало в 1819 году и наблюдение льдов в 1820-м дали бы другие интервалы.",
+            "en": "1821 marked the end of the voyage. The 1819 departure and the 1820 ice observation give different intervals."
+          },
+          "sources": [
+            "science-src-ant-book",
+            "science-src-ant-home"
+          ],
+          "choices": [
+            {
+              "ru": "1821",
+              "en": "1821"
+            },
+            {
+              "ru": "1820",
+              "en": "1820"
+            },
+            {
+              "ru": "1819",
+              "en": "1819"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "science-antarctica",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой интервал указать между январским наблюдением и публикацией атласа и что это меняет для подписи?",
+            "en": "What interval separates the January observation and publication of the atlas, and how does that affect a caption?"
+          },
+          "answer": {
+            "ru": "Разница годов равна одиннадцати. Датировать наблюдение 1820-м, опубликованное изображение 1831-м. Момент создания исходного рисунка требует отдельной проверки.",
+            "en": "The calendar years differ by eleven. Date the sighting to 1820 and the published image to 1831. The original drawing’s date needs separate verification."
+          },
+          "sources": [
+            "science-src-ant-dep",
+            "science-src-ant-leaf",
+            "science-src-ant-book"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-darwin-fold",
+      "title": {
+        "ru": "Что скрыто в сгибе книги?",
+        "en": "What hides in the fold?"
+      },
+      "text": {
+        "ru": "Прочитайте схему Дарвина как часть печатной книги.",
+        "en": "Read Darwin’s diagram as part of a printed book."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Пояснительная этикетка к развороту первого издания.",
+        "en": "An explanatory caption for a first-edition opening."
+      },
+      "sources": [
+        "science-src-origin",
+        "science-src-origin-text"
+      ],
+      "links": [
+        "science-origin",
+        "science-darwin",
+        "inst-darwin"
+      ],
+      "steps": [
+        {
+          "target": "science-origin",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Где в лондонском издании 1859 года F373 искать складную схему?",
+            "en": "Where in London edition F373 of 1859 should the folding diagram be sought?"
+          },
+          "answer": {
+            "ru": "Напротив страницы 117 в главе IV. Раскрытый лист надо читать вместе с пояснением на с. 116–117.",
+            "en": "Facing page 117 in chapter IV. Read the unfolded plate alongside the explanation on pp. 116–17."
+          },
+          "sources": [
+            "science-src-origin",
+            "science-src-origin-text"
+          ],
+          "choices": [
+            {
+              "ru": "Напротив с. 117",
+              "en": "Facing p. 117"
+            },
+            {
+              "ru": "На переплёте",
+              "en": "On the binding"
+            },
+            {
+              "ru": "Вместо титула",
+              "en": "In place of the title page"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "science-darwin",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что обозначают буквы в основании и какую разницу читатель видит в судьбах линий?",
+            "en": "What do the letters at the base denote, and how do the lines differ in their fates?"
+          },
+          "answer": {
+            "ru": "Это виды одного рода. У одних линий ветвление продолжается, другие обрываются. Схема даёт читателю способ сравнить разные исходы во времени.",
+            "en": "They denote species of one genus. Some lines continue branching, others stop. The diagram lets readers compare different outcomes over time."
+          },
+          "sources": [
+            "science-src-origin-text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-two-publications",
+      "title": {
+        "ru": "Погреб и типография",
+        "en": "Cellar and printing house"
+      },
+      "text": {
+        "ru": "Сопоставьте два документальных следа науки 1865 года.",
+        "en": "Compare two documentary traces of science in 1865."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Общий год с разграничением жанров и точности даты.",
+        "en": "A shared year with distinct genres and date precision."
+      },
+      "sources": [
+        "science-src-patent",
+        "science-src-surgery",
+        "science-src-surgery-review"
+      ],
+      "links": [
+        "science-wine-patent",
+        "science-dresden",
+        "science-pirogov",
+        "map-o-crimea"
+      ],
+      "steps": [
+        {
+          "target": "science-wine-patent",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какое действие датирует 11 апреля 1865 года страница 3 публикации о Пастере?",
+            "en": "Which action does page 3 of the account of Pasteur date to 11 April 1865?"
+          },
+          "answer": {
+            "ru": "Подачу патентной заявки, связанной с сохранностью вина. Дата относится к юридической фиксации работы.",
+            "en": "Filing a patent application concerning wine preservation. The date records a legal step in the work."
+          },
+          "sources": [
+            "science-src-patent"
+          ],
+          "choices": [
+            {
+              "ru": "Открытие института",
+              "en": "Opening the institute"
+            },
+            {
+              "ru": "Переезд в Мессину",
+              "en": "Moving to Messina"
+            },
+            {
+              "ru": "Подачу патентной заявки",
+              "en": "Filing a patent application"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "science-dresden",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой документ по истории Пирогова добавить в строку 1865 года и можно ли установить порядок двух событий?",
+            "en": "What evidence concerning Pirogov belongs in the 1865 row, and can the two events be ordered?"
+          },
+          "answer": {
+            "ru": "Дрезденская печать первой части его книги. Реестр даёт год, поэтому поставить выход тома строго до или после 11 апреля по этой записи нельзя.",
+            "en": "The Dresden printing of the first part of his book. The register gives a year, insufficient to place the volume strictly before or after 11 April."
+          },
+          "sources": [
+            "science-src-surgery",
+            "science-src-surgery-review",
+            "science-src-patent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-law-capital",
+      "title": {
+        "ru": "Два текста 1871 года",
+        "en": "Two texts in 1871"
+      },
+      "text": {
+        "ru": "Синхронизируйте этапы научной работы и итальянского законодательства.",
+        "en": "Align stages of scientific work and Italian legislation."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Год уточнения закона и год выбора столицы.",
+        "en": "A year of scientific refinement and selection of a capital."
+      },
+      "sources": [
+        "science-src-mend",
+        "science-src-draft",
+        "state-src-gazette",
+        "state-src-rome"
+      ],
+      "links": [
+        "science-periodic-law",
+        "state-capital-act",
+        "map-e-suez",
+        "map-e-capitals"
+      ],
+      "steps": [
+        {
+          "target": "science-periodic-law",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой этап в работе Менделеева приходится на 1871 год?",
+            "en": "Which stage of Mendeleev’s work belongs to 1871?"
+          },
+          "answer": {
+            "ru": "Уточнение формулировки периодического закона. Ранний вариант таблицы был сдан в набор 17 февраля / 1 марта 1869 года.",
+            "en": "Refinement of the periodic law. An early table had gone to the typesetter on 17 February / 1 March 1869."
+          },
+          "sources": [
+            "science-src-mend",
+            "science-src-draft"
+          ],
+          "choices": [
+            {
+              "ru": "Сдача первого варианта в набор",
+              "en": "Sending the initial table to press"
+            },
+            {
+              "ru": "Уточнение формулировки закона",
+              "en": "Refining the law’s formulation"
+            },
+            {
+              "ru": "Публикация рукописей Кюри",
+              "en": "Publishing the Curies’ notebooks"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "state-capital-act",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что произошло в Италии 3 и 4 февраля того же года и почему нельзя дать Менделееву ту же пару дней?",
+            "en": "What happened in Italy on 3 and 4 February that year, and why can’t Mendeleev be assigned the same dates?"
+          },
+          "answer": {
+            "ru": "Закон о Риме как столице датирован 3 февраля, выпуск газеты вышел 4-го. С научной работой установлена одновременность лишь в масштабе года.",
+            "en": "The act naming Rome capital is dated 3 February and the gazette appeared on the 4th. The scientific work aligns only at year resolution."
+          },
+          "sources": [
+            "state-src-gazette",
+            "state-src-rome",
+            "science-src-mend"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-messina-sequence",
+      "title": {
+        "ru": "Три года одной биографии",
+        "en": "Three years of one life"
+      },
+      "text": {
+        "ru": "Сверьте два рассказа Института Пастера о Мечникове.",
+        "en": "Compare two Pasteur Institute accounts of Mechnikov."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Хронология наблюдения, открытия и публикации.",
+        "en": "A chronology of observation, discovery and publication."
+      },
+      "sources": [
+        "science-src-mech",
+        "science-src-mech-paris"
+      ],
+      "links": [
+        "science-messina",
+        "science-phagocytes",
+        "science-mechnikov",
+        "inst-pasteur"
+      ],
+      "steps": [
+        {
+          "target": "science-messina",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой год на с. 8 биографии относится к приезду Ильи и Ольги Мечниковых в Мессину?",
+            "en": "Which year on page 8 of the biography dates Ilya and Olga Mechnikov’s arrival in Messina?"
+          },
+          "answer": {
+            "ru": "1882 год. Он задаёт начало исследовательского эпизода в Сицилии.",
+            "en": "1882. It marks the beginning of this research episode in Sicily."
+          },
+          "sources": [
+            "science-src-mech"
+          ],
+          "choices": [
+            {
+              "ru": "1882",
+              "en": "1882"
+            },
+            {
+              "ru": "1883",
+              "en": "1883"
+            },
+            {
+              "ru": "1884",
+              "en": "1884"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "science-phagocytes",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как распределить открытие и публикацию результатов между следующими годами?",
+            "en": "How should discovery and publication be assigned across the following years?"
+          },
+          "answer": {
+            "ru": "Институт относит открытие фагоцитоза к 1883 году, публикацию результатов о клеточном иммунитете к 1884-му. Разные даты описывают разные действия.",
+            "en": "The institute dates the discovery of phagocytosis to 1883 and publication on cellular immunity to 1884. The dates record distinct actions."
+          },
+          "sources": [
+            "science-src-mech",
+            "science-src-mech-paris"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-curie-pages",
+      "title": {
+        "ru": "Закрытая тетрадь, открытая дискуссия",
+        "en": "A closed notebook and an open discussion"
+      },
+      "text": {
+        "ru": "Проверьте, какие сообщения могли попасть в первую тетрадь по датам.",
+        "en": "Check which announcements fall within the first notebook’s dates."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Две даты докладов за пределами рукописного интервала.",
+        "en": "Two reports outside the manuscript interval."
+      },
+      "sources": [
+        "science-src-curie-archive",
+        "science-src-academy"
+      ],
+      "links": [
+        "science-curie-carnet",
+        "science-polonium",
+        "science-marie-curie",
+        "science-pierre-curie",
+        "inst-curie"
+      ],
+      "steps": [
+        {
+          "target": "science-curie-carnet",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой день завершает интервал тетради, начатой 15 сентября 1897 года?",
+            "en": "Which day closes the notebook begun on 15 September 1897?"
+          },
+          "answer": {
+            "ru": "18 марта 1898 года. Это конец датированного интервала именно этой тетради.",
+            "en": "18 March 1898. This closes the dated span of this particular notebook."
+          },
+          "sources": [
+            "science-src-curie-archive"
+          ],
+          "choices": [
+            {
+              "ru": "18 марта 1898",
+              "en": "18 March 1898"
+            },
+            {
+              "ru": "18 июля 1898",
+              "en": "18 July 1898"
+            },
+            {
+              "ru": "26 декабря 1898",
+              "en": "26 December 1898"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "science-polonium",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какие две даты Академии выходят за этот интервал и что допустимо сказать о предшествующей работе?",
+            "en": "Which two Academy dates fall outside the span, and what can one infer about earlier work?"
+          },
+          "answer": {
+            "ru": "Сообщения о полонии 18 июля и радии 26 декабря 1898 года последовали позднее. Даты тетради позволяют изучать предысторию, но сами по себе не подтверждают содержание докладов.",
+            "en": "The polonium report on 18 July and radium report on 26 December 1898 came later. The notebook’s dates permit study of earlier work but do not establish the content of the presentations."
+          },
+          "sources": [
+            "science-src-academy",
+            "science-src-curie-archive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-levitan-editor",
+      "title": {
+        "ru": "Кто назвал пейзаж?",
+        "en": "Who named the landscape?"
+      },
+      "text": {
+        "ru": "Разберите слои публикации письма Левитана к Третьякову.",
+        "en": "Read the layers of a published letter from Levitan to Tretyakov."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Атрибуция по редакторской сноске и хронологии.",
+        "en": "An attribution based on an editorial note and chronology."
+      },
+      "sources": [
+        "painting-src-levitan",
+        "art-src-peace",
+        "painting-src-levitan-chronology"
+      ],
+      "links": [
+        "art-peace",
+        "art-trail-peace"
+      ],
+      "steps": [
+        {
+          "target": "art-peace",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что идентифицирует последнюю работу из письма 18 / 30 мая 1894 года как «Над вечным покоем»?",
+            "en": "What identifies the latest work in the letter of 18/30 May 1894 as Above Eternal Peace?"
+          },
+          "answer": {
+            "ru": "Редакционное примечание Галереи. Художник в письме выражает радость, что работа достанется именно Третьякову.",
+            "en": "The gallery’s editorial note. In the letter the artist expresses pleasure that Tretyakov in particular will have the work."
+          },
+          "sources": [
+            "painting-src-levitan",
+            "art-src-peace"
+          ],
+          "choices": [
+            {
+              "ru": "Приложенный чек",
+              "en": "An enclosed cheque"
+            },
+            {
+              "ru": "Штамп перевозчика",
+              "en": "A carrier’s stamp"
+            },
+            {
+              "ru": "Примечание Галереи",
+              "en": "The gallery’s note"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "art-trail-peace",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Можно ли подписать майское письмо как расписку на сумму из соседней записи хроники на с. 48?",
+            "en": "Can the May letter be labelled a receipt for the sum in a neighbouring chronology entry on p. 48?"
+          },
+          "answer": {
+            "ru": "Нет. Хроника помещает приобретение до открытия выставки 6 / 18 марта и даёт рядом цену другой работы. Майское письмо сообщает о реакции автора.",
+            "en": "No. The chronology places the acquisition before the exhibition opened on 6/18 March and gives a neighbouring price for another work. The May letter records the artist’s reaction."
+          },
+          "sources": [
+            "painting-src-levitan-chronology",
+            "painting-src-levitan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-offer-vienna",
+      "title": {
+        "ru": "Условная цена «Бурлаков»",
+        "en": "A conditional price for the Barge Haulers"
+      },
+      "text": {
+        "ru": "Проверьте, можно ли заполнить поле суммы сделки по переписке.",
+        "en": "Check whether correspondence can supply a sale price."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Переговоры и известие о показе в отдельных записях.",
+        "en": "Separate negotiation and exhibition records."
+      },
+      "sources": [
+        "painting-src-repin-offer",
+        "painting-src-repin-vienna",
+        "art-src-haulers"
+      ],
+      "links": [
+        "art-haulers",
+        "art-trail-haulers",
+        "map-e-repin"
+      ],
+      "steps": [
+        {
+          "target": "art-haulers",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как описать январские 4 000 рублей в переписке Репина с Третьяковым на с. 17–18?",
+            "en": "How should the January figure of 4,000 roubles in Repin’s correspondence with Tretyakov on pp. 17–18 be classified?"
+          },
+          "answer": {
+            "ru": "Условное предложение. Для регистрации состоявшейся продажи требуются подтверждение принятия условий и расчёт.",
+            "en": "A conditional offer. Recording a completed sale requires evidence of acceptance and settlement."
+          },
+          "sources": [
+            "painting-src-repin-offer"
+          ],
+          "choices": [
+            {
+              "ru": "Окончательная расписка",
+              "en": "A final receipt"
+            },
+            {
+              "ru": "Страховая оценка музея",
+              "en": "A museum insurance valuation"
+            },
+            {
+              "ru": "Условное предложение",
+              "en": "A conditional offer"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "art-trail-haulers",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что подтверждает июньское письмо 1873 года Стасову с примечанием 1 и почему в карте нельзя заменить Вену Римом?",
+            "en": "What does the June 1873 letter to Stasov with note 1 establish, and why can’t Rome replace Vienna on the map?"
+          },
+          "answer": {
+            "ru": "Репин пишет из Рима. Выставочный эпизод полотна относится к Вене. Адрес автора письма нельзя автоматически переносить на предмет.",
+            "en": "Repin writes from Rome. The painting’s exhibition belongs in Vienna. The writer’s address cannot automatically be assigned to the object."
+          },
+          "sources": [
+            "painting-src-repin-vienna",
+            "painting-src-repin-offer",
+            "art-src-haulers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-sunset-lot",
+      "title": {
+        "ru": "Как восход стал закатом",
+        "en": "How sunrise became sunset"
+      },
+      "text": {
+        "ru": "Сопоставьте аукционный и музейный языки описания Моне.",
+        "en": "Compare auction and museum descriptions of Monet."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Идентификация полотна при смене заглавия.",
+        "en": "Identification across a change of title."
+      },
+      "sources": [
+        "painting-src-marmottan-1878",
+        "painting-src-ccfr-1878",
+        "art-src-impression",
+        "art-src-levoyage"
+      ],
+      "links": [
+        "art-impression",
+        "art-monet",
+        "inst-marmottan"
+      ],
+      "steps": [
+        {
+          "target": "art-impression",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой номер у картины, названной закатом на торгах 6 июня 1878 года?",
+            "en": "Which number identified the painting listed as a sunset at the sale on 6 June 1878?"
+          },
+          "answer": {
+            "ru": "Лот 55. Каталог торгов привязан к распродаже Ошеде, а исследование Мармоттан приводит 210 франков за этот лот.",
+            "en": "Lot 55. The sale catalogue concerns the Hoschedé sale and the Marmottan study gives 210 francs for this lot."
+          },
+          "sources": [
+            "painting-src-marmottan-1878",
+            "painting-src-ccfr-1878"
+          ],
+          "choices": [
+            {
+              "ru": "55",
+              "en": "55"
+            },
+            {
+              "ru": "4014",
+              "en": "4014"
+            },
+            {
+              "ru": "210",
+              "en": "210"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "art-monet",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Почему современный номер 4014 и иное время суток в названии не требуют вводить второе полотно?",
+            "en": "Why do the current number 4014 and a different time of day in the title not require a second canvas?"
+          },
+          "answer": {
+            "ru": "55 обозначает позицию торгов, 4014 музейный инвентарь. История покупки де Беллио соединяет аукционную запись с провенансом «Впечатления. Восход солнца».",
+            "en": "55 is an auction position and 4014 a museum inventory number. De Bellio’s purchase connects the sale entry to the provenance of Impression, Sunrise."
+          },
+          "sources": [
+            "art-src-impression",
+            "art-src-levoyage",
+            "painting-src-marmottan-1878"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-repin-scale",
+      "title": {
+        "ru": "Размеры смеющейся компании",
+        "en": "Measuring a laughing company"
+      },
+      "text": {
+        "ru": "Сверьте две большие группы Репина по инвентарю и музейному сообщению.",
+        "en": "Check two large groups by Repin against an inventory and museum notice."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Этикетка с размером, номером и типом воспроизведения.",
+        "en": "A label with dimensions, inventory and reproduction type."
+      },
+      "sources": [
+        "art-src-cossacks",
+        "painting-src-return",
+        "painting-src-copies"
+      ],
+      "links": [
+        "art-cossacks",
+        "art-repin",
+        "map-e-repin"
+      ],
+      "steps": [
+        {
+          "target": "art-cossacks",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой размер связывает запись Ж-4005 с музейным перечнем вернувшихся «Запорожцев»?",
+            "en": "Which dimensions link inventory Zh-4005 to the museum’s return list for the Zaporozhian Cossacks?"
+          },
+          "answer": {
+            "ru": "203 × 358 см. В том же перечне 132 × 283 см относятся к «Бурлакам на Волге».",
+            "en": "203 × 358 cm. In that list 132 × 283 cm belongs to Barge Haulers on the Volga."
+          },
+          "sources": [
+            "art-src-cossacks",
+            "painting-src-return"
+          ],
+          "choices": [
+            {
+              "ru": "132 × 283 см",
+              "en": "132 × 283 cm"
+            },
+            {
+              "ru": "203 × 358 см",
+              "en": "203 × 358 cm"
+            },
+            {
+              "ru": "64,5 × 87 см",
+              "en": "64.5 × 87 cm"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "art-repin",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какая запись в сообщении о показе в Китае 2025 года помешает нарисовать ещё одну поездку оригинала?",
+            "en": "What entry in the 2025 China exhibition notice cautions against mapping another journey for the original?"
+          },
+          "answer": {
+            "ru": "«Запорожцы» указаны среди изображений для постеров. Можно отметить показ репродукции. Для маршрута оригинала нужен документ выдачи самого холста.",
+            "en": "The Cossacks appear among images supplied for posters. A reproduction can be recorded. The original’s route would require evidence of a loan of the canvas itself."
+          },
+          "sources": [
+            "painting-src-copies",
+            "painting-src-return",
+            "art-src-cossacks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-cinema-machine",
+      "title": {
+        "ru": "Который аппарат стоял в зале?",
+        "en": "Which machine was in the room?"
+      },
+      "text": {
+        "ru": "Сопоставьте музейный синематограф с историей сеанса Люмьеров.",
+        "en": "Compare a museum cinematograph with the Lumière screening record."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Раздельные атрибуции модели, экземпляра и сеанса.",
+        "en": "Distinct attribution of model, specimen and screening."
+      },
+      "sources": [
+        "science-src-cinema",
+        "science-src-grand-cafe",
+        "science-src-paris"
+      ],
+      "links": [
+        "science-cinematographe",
+        "science-cinema-trail",
+        "map-e-popov"
+      ],
+      "steps": [
+        {
+          "target": "science-cinematographe",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой год изготовления предлагает каталог для экземпляра 16966-0000-?",
+            "en": "Which production year does the catalogue propose for specimen 16966-0000-?"
+          },
+          "answer": {
+            "ru": "Около 1894 года. Февраль 1895 относится к патентной заявке, а 1926 год к поступлению в музей.",
+            "en": "Around 1894. February 1895 dates the patent application and 1926 the museum acquisition."
+          },
+          "sources": [
+            "science-src-cinema"
+          ],
+          "choices": [
+            {
+              "ru": "Точно 1926",
+              "en": "Exactly 1926"
+            },
+            {
+              "ru": "Точно 1900",
+              "en": "Exactly 1900"
+            },
+            {
+              "ru": "Около 1894",
+              "en": "Around 1894"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "science-cinema-trail",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что даёт адрес бульвар Капуцинок, 14 для биографии именно этого аппарата?",
+            "en": "What does 14 boulevard des Capucines establish for this particular machine’s biography?"
+          },
+          "answer": {
+            "ru": "Там проходил парижский сеанс в Grand Café. Без документа с признаками экземпляра нельзя приписать именно ему эту демонстрацию.",
+            "en": "The Paris screening took place at the Grand Café there. Assigning this performance to the museum specimen requires a record identifying the individual machine."
+          },
+          "sources": [
+            "science-src-grand-cafe",
+            "science-src-cinema",
+            "science-src-paris"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-pavilion-verne",
+      "title": {
+        "ru": "Последний год столетия во Франции",
+        "en": "The century’s last year in France"
+      },
+      "text": {
+        "ru": "Сопоставьте выставочную жизнь уральского изделия и дом писателя.",
+        "en": "Align an exhibition of Ural craftsmanship with a writer’s home."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Синхронная карта Парижа и Амьена за 1900 год.",
+        "en": "A parallel map of Paris and Amiens in 1900."
+      },
+      "sources": [
+        "region-src-pavilion",
+        "letters-src-verne"
+      ],
+      "links": [
+        "region-paris-show",
+        "letters-amiens",
+        "map-region-yekaterinburg-ege",
+        "map-region-yekaterinburg-oge"
+      ],
+      "steps": [
+        {
+          "target": "region-paris-show",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какую функцию выполнял Каслинский павильон в Париже в 1900 году?",
+            "en": "What role did the Kasli pavilion serve in Paris in 1900?"
+          },
+          "answer": {
+            "ru": "Он был выставочной витриной Кыштымского горного округа. Париж обозначает место показа, а производство связано с Каслинским заводом.",
+            "en": "It showcased the Kyshtym mining district. Paris was the display venue, while production was tied to the Kasli works."
+          },
+          "sources": [
+            "region-src-pavilion"
+          ],
+          "choices": [
+            {
+              "ru": "Витрина горного округа",
+              "en": "Mining district display"
+            },
+            {
+              "ru": "Постоянное жильё Верна",
+              "en": "Verne’s permanent home"
+            },
+            {
+              "ru": "Филиал литейного цеха",
+              "en": "A foundry workshop branch"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "letters-amiens",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой интервал жизни Верна в Амьене завершается в том же году и какой вывод о Париже остался бы недоказанным?",
+            "en": "Which interval in Verne’s Amiens life ends the same year, and what Paris claim remains unproven?"
+          },
+          "answer": {
+            "ru": "Период проживания в доме с башней с октября 1882 года. Совпадение года не подтверждает, что писатель посетил павильон в Париже.",
+            "en": "Residence in the tower house from October 1882. The shared year does not establish that the writer visited the Paris pavilion."
+          },
+          "sources": [
+            "letters-src-verne",
+            "region-src-pavilion"
+          ]
+        }
+      ]
     }
   ]
 }

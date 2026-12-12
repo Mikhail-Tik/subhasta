@@ -2,6 +2,7 @@
 1851.fr
 abramtsevo.net
 academiarah.ru
+affaire-dreyfus.com
 alexander2.rsl.ru
 alexandrinsky.ru
 api.parliament.uk
@@ -15,6 +16,7 @@ artmaecenas.pushkinmuseum.art
 artmus.ru
 artmuseumnn.ru
 autotravel.ru
+bibliotheque-anarchiste.com
 boldinomuzey.ru
 bolshoi.ru
 carnavalet.paris.fr
@@ -22,6 +24,7 @@ catalog.shm.ru
 catalogue.bnf.fr
 ccfr.bnf.fr
 cdn.nationalarchives.gov.uk
+chehov-lit.ru
 chekhovmuseum.com
 claudemonetgiverny.fr
 cnb.uran.ru
@@ -50,6 +53,7 @@ eurasia-art.ru
 ex.spbu.ru
 expositions.nlr.ru
 faireundon.pasteur.fr
+feb-web.ru
 fgurgia.ru
 fipi.ru
 fondpotanin.ru
@@ -59,20 +63,24 @@ geoportal.rgo.ru
 germanhistorydocs.org
 gis.spbiiran.ru
 gmgs.ru
+gutnoff.ru
 hansard.parliament.uk
 hermitagemuseum.org
 historicengland.org.uk
+hurlus.fr
 i-z-o.art
 imha.ru
 imwerden.de
 inslav.ru
 istmat.org
 jour.vsu.ru
+kclonewolf.com
 kp.rusneb.ru
 kpfu.ru
 kreml.ru
 lavrus.tretyakov.ru
 lermontovdomik.ru
+librarycollections.law.umn.edu
 libweb.kpfu.ru
 litopys.org.ua
 mahj.org
@@ -103,10 +111,13 @@ old.bigenc.ru
 old.knpam.rusneb.ru
 old.pushkinmuseum.ru
 old.tolstoy.ru
+oldcancer.narod.ru
 pan-art-journal.ru
 parisjetaime.com
 parismuseescollections.paris.fr
+pbio.akademia.mil.pl
 pedagogie.ac-clermont.fr
+peterloo1819.co.uk
 philolog.petrsu.ru
 pop.culture.gouv.fr
 prepod.nspu.ru
@@ -142,6 +153,7 @@ shm.ru
 sobory.ru
 spasskoye-lutovinovo.ru
 spbcult.ru
+spl.cde.state.co.us
 sramakvvl.be
 stage.mxat.ru
 statearchive.ru
@@ -151,6 +163,7 @@ tarhany.ru
 tatarica.org
 tchaikovsky.house
 theatremuseum.ru
+tile.loc.gov
 tolstoymuseum.ru
 tomskmuseum.ru
 tretyakovgallerymagazine.ru
@@ -178,6 +191,8 @@ www.bunkamura.co.jp
 www.camera.it
 www.carnavalet.paris.fr
 www.cathedral.ru
+www.centremultimedia.be
+www.chicagohistoryresources.org
 www.cirkwi.com
 www.collections.dickensmuseum.com
 www.conservatory.ru
@@ -185,6 +200,7 @@ www.consultant.ru
 www.culture.ru
 www.darwinproject.ac.uk
 www.dhm.de
+www.digitalhistory.uh.edu
 www.domgogolya.ru
 www.economie.gouv.fr
 www.elysee.fr
@@ -225,6 +241,8 @@ www.napoleon.org
 www.nationalgallery.org.uk
 www.newestmuseum.ru
 www.nga.gov
+www.niph.go.jp
+www.nps.gov
 www.paris.fr
 www.parismuseescollections.paris.fr
 www.parlament.gv.at

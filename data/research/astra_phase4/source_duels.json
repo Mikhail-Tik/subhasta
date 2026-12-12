@@ -428,6 +428,573 @@
       "url": "https://api.parliament.uk/historic-hansard/commons/1888/nov/13/class-iii-law-and-justice",
       "locator": "Столбцы 1132–1133. Брэдлоу передаёт рассказ Шумахера сразу после обсуждения дела Гринвуда. Столбцы 1142–1143. Мэтьюз отвечает по существу условия освобождения. Поиск по фамилии Schumacher.",
       "access": "opened"
+    },
+    {
+      "id": "duel-src-early-crowd",
+      "title": "ГА РФ. Восстание декабристов. Документы. Т. XXI. М., РОССПЭН, 2008. Дело П. Д. Прянишникова, вопросы",
+      "url": "https://statearchive.ru/assets/files/Decabristy/02.pdf#page=56",
+      "locator": "Дело 75, № 9 (8), с. 84–85, п. 6 и вывод перед п. 7.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-crowd-reply",
+      "title": "ГА РФ. Восстание декабристов. Документы. Т. XXI. М., РОССПЭН, 2008. Ответы П. Д. Прянишникова",
+      "url": "https://statearchive.ru/assets/files/Decabristy/02.pdf#page=58",
+      "locator": "Дело 75, № 10 (9), с. 86–88, пп. 6–8 и подпись. Оценка следствия на с. 90.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-svechin",
+      "title": "ГА РФ. Восстание декабристов. Документы. Т. XXI. М., РОССПЭН, 2008. Вопрос Комитета и доклад по делу Свечина",
+      "url": "https://statearchive.ru/assets/files/Decabristy/02.pdf#page=139",
+      "locator": "Дело 163, № 3 (2), с. 167–168, слова, приписанные Свечину, и сноска 7 на с. 167. № 4 (3), с. 168, решение.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-svechin-denial",
+      "title": "ГА РФ. Восстание декабристов. Документы. Т. XXI. М., РОССПЭН, 2008. Первый допрос Е. В. Свечина",
+      "url": "https://statearchive.ru/assets/files/Decabristy/02.pdf#page=139",
+      "locator": "Дело 163, № 2 (1), с. 167, правая колонка, подпись, примечание 4.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-oath",
+      "title": "ГА РФ. Восстание декабристов. Документы. Т. XXI. М., РОССПЭН, 2008. Вопросы В. Е. Галямину",
+      "url": "https://statearchive.ru/assets/files/Decabristy/02.pdf#page=94",
+      "locator": "Дело 107, № 4 (3), с. 122–123, вводная часть, п. 6 и примечание 2 на с. 122.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-oath-denial",
+      "title": "ГА РФ. Восстание декабристов. Документы. Т. XXI. М., РОССПЭН, 2008. Галямин и решение по его делу",
+      "url": "https://statearchive.ru/assets/files/Decabristy/02.pdf#page=95",
+      "locator": "Дело 107, № 5 (4), с. 123–124, ответы 3, 4 и 6. № 6 (5), с. 124, решение и резолюция.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-skalon",
+      "title": "ГА РФ. Восстание декабристов. Документы. Т. XXI. М., РОССПЭН, 2008. Дело Скалона. Доклады о разговоре у Красного Кабака",
+      "url": "https://statearchive.ru/assets/files/Decabristy/02.pdf#page=125",
+      "locator": "Дело 120, № 12 (0), с. 153, изложение показаний. № 16 (0), с. 155–156, итог после допроса Норова.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-skalon-reply",
+      "title": "ГА РФ. Восстание декабристов. Документы. Т. XXI. М., РОССПЭН, 2008. Очная ставка М. Д. Лаппы с А. А. Скалоном",
+      "url": "https://statearchive.ru/assets/files/Decabristy/02.pdf#page=124",
+      "locator": "Дело 120, № 11 (10), с. 152, изложение обеих версий и две подписи. Для сверки ответ Лаппы, № 9 (8), с. 151.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-spa-report",
+      "title": "Hansard. Commons, Committee of Secrecy, Report, 19 February 1817",
+      "url": "https://hansard.parliament.uk/Commons/1817-02-19/debates/b17ab34b-4661-4a32-924c-6aa5f2529305/Report",
+      "locator": "HC Deb, vol. 35, cols 438–447. Абзац о первом собрании в Spa-Fields и выборе 2 декабря.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-spa-hunt",
+      "title": "Hansard. Lords, Mr Hunt’s Petition, 24 February 1817",
+      "url": "https://hansard.parliament.uk/Lords/1817-02-24/debates/d0303174-1464-4349-868a-ebc4d9b530c5/MrHuntSPetition",
+      "locator": "Петиция Генри Ханта, пункт 2 в перечне утверждений и ответ на него, два абзаца о переносе собрания.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-borodino",
+      "title": "Napoléon. Œuvres, t. V. Paris, Panckoucke, 1821",
+      "url": "https://www.gutenberg.org/cache/epub/13475/pg13475-images.html",
+      "locator": "Campagne de Russie, livre VII. Mojaïsk, 12 septembre 1812. Dix-huitième bulletin, абзац Nous avons eu, за подсчётом потерь противника.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-segur",
+      "title": "P.-P. de Ségur. Histoire de Napoléon et de la Grande-Armée pendant l’année 1812, t. II, 1825",
+      "url": "https://www.gutenberg.org/cache/epub/20507/pg20507-images.html",
+      "locator": "Livre VIII, chapitre III, абзац L’armée française сразу после оценки русской армии в Филях. Arnold Lacrosse, 1825.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-rost-date",
+      "title": "Fondation Napoléon. La vérité sur l’incendie de Moscou et d’autres textes",
+      "url": "https://www.napoleon.org/magazine/livres/la-verite-sur-lincendie-de-moscou-et-dautres-textes",
+      "locator": "Сведения о французской публикации Ростопчина 1823 года.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-fires",
+      "title": "Napoléon. Œuvres, t. V. Panckoucke, 1821. Bulletin 20",
+      "url": "https://www.gutenberg.org/cache/epub/13475/pg13475-images.html",
+      "locator": "Livre VII, Moscou, 17 septembre 1812, предложение о заключённых после рассуждения о двухстах тысячах обедневших горожан.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-prisoners",
+      "title": "Ф. В. Растопчин. Правда о пожаре Москвы. Заключённые",
+      "url": "https://ru.djvu.online/file/dpw8AZNDUvEWJ",
+      "locator": "Москва в 1812 году. Письма, дневники, записки, воспоминания современников, 2012. Глава с электронной отметки 515. Абзац о 810 заключённых и позднейшие замечания к 20-му бюллетеню о 200 тысячах жителей.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-hospital",
+      "title": "Napoléon. Œuvres, t. V. Panckoucke, 1821. Bulletins 19–20",
+      "url": "https://www.gutenberg.org/cache/epub/13475/pg13475-images.html",
+      "locator": "Livre VII, Moscou, 16 et 17 septembre 1812, обе фразы о Trente mille blessés, сначала в больницах, затем о погибших.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-evacuees",
+      "title": "Ф. В. Растопчин. Правда о пожаре Москвы. Госпитали",
+      "url": "https://ru.djvu.online/file/dpw8AZNDUvEWJ",
+      "locator": "Москва в 1812 году. Письма, дневники, записки, воспоминания современников, 2012. Глава с электронной отметки 515. Ответы к № 19 о подводах до Коломны и № 20 о двух госпиталях.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-custody",
+      "title": "Convention concerning the custody of Napoleon Buonaparté. Paris, 2 August 1815",
+      "url": "https://hansard.parliament.uk/commons/1816-02-02/debates/2aa552a8-f2ac-4539-902c-7dd1351eb984/VariousTreatiesAndConventionsConcludedBetweenGreatBritainAndOtherPowersInTheYear1815",
+      "locator": "Hansard, Commons, 2 February 1816. Various Treaties and Conventions, No. VII, Austria. Art. I–II.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-protest",
+      "title": "Napoléon. Protestation à bord du Bellerophon",
+      "url": "https://www.gutenberg.org/files/28934/28934-h/28934-h.htm",
+      "locator": "F. L. Maitland. The Surrender of Napoleon. Buonaparte’s Protest, pp. 170–172, французский текст и подпись, ответ капитана с. 174–176. Предисловие о перепечатке 1826 года.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-york",
+      "title": "HC Deb. The Duke of York’s Letter to the Speaker, 23 February 1809",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1809/feb/23/the-duke-of-yorks-letter-to-the-speaker",
+      "locator": "Vol. 12, cols. 1032–34, Horse Guards, 23 February, denial of knowledge or suspicion.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-clarke",
+      "title": "HC Deb. Conduct of the Duke of York, 8 March 1809",
+      "url": "https://hansard.parliament.uk/Commons/1809-03-08/debates/76f368cd-88a6-4487-980c-c63784bb0982/ConductOfTheDukeOfYork",
+      "locator": "Mr Wardle on the exchange of Knight and Brooke. Mrs Clarke’s evidence on a £200 banknote.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-wood",
+      "title": "HC Deb. Children tn Factories, 20 July 1838. Mr Wood",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1838/jul/20/children-tn-factories",
+      "locator": "Cols. 418–419. Reply to Lord Ashley on Mr Burley’s mill.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-brotherton",
+      "title": "HC Deb. Children tn Factories, 20 July 1838. Mr Brotherton",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1838/jul/20/children-tn-factories",
+      "locator": "Col. 419. Opening statement about accompanying Ashley. Compare Lord Ashley, col. 418.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-parker",
+      "title": "HC Deb. The Andover Union, 5 March 1846. Parker’s report of August 1845",
+      "url": "https://hansard.parliament.uk/Commons/1846-03-05/debates/b7625d03-fd51-424b-b17e-3ff693285173/TheAndoverUnion",
+      "locator": "Mr Christie, written report sent on 5 August. Paragraph beginning “Amongst the bones”, majority summary.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-green",
+      "title": "HC Deb. The Andover Union, 5 March 1846. Green’s evidence",
+      "url": "https://hansard.parliament.uk/Commons/1846-03-05/debates/b7625d03-fd51-424b-b17e-3ff693285173/TheAndoverUnion",
+      "locator": "Mr Christie quoting Parker. Same paragraph, exception for Green, first-person experience with beef and mutton.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-lamb",
+      "title": "HC Deb. Inquest on Culley, 13 June 1833. Mr Lamb",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1833/jun/13/inquest-on-culley",
+      "locator": "Vol. 18, cols. 686–687. Evidence attributed to Colonel de Roos and others.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-early-oconnell",
+      "title": "HC Deb. Inquest on Culley, 13 June 1833. Mr O’Connell",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1833/jun/13/inquest-on-culley",
+      "locator": "Vol. 18, col. 694, discussion of the evidence concerning flags. Compare Mr Godson, summary of jury finding.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-haas",
+      "title": "Haymarket Affair Digital Collection · People v. Spies et al., Louis Haas, 27 July 1886",
+      "url": "https://www.chicagohistoryresources.org/hadc/transcript/volumek/251-300/K258-284.htm",
+      "locator": "Court transcript, vol. K, pp. 262, 271. Direct examination on the officers’ approach, cross-examination on exact wording. Haymarket, 4 May 1886. Online transcription, publication date not specified.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-fielden",
+      "title": "Haymarket Affair Digital Collection · Samuel Fielden, 6 August 1886",
+      "url": "https://www.chicagohistoryresources.org/hadc/transcript/volumem/301-350/M308-333.htm",
+      "locator": "Court transcript, vol. M, pp. 323–324. Denial at the page break, then the question about other speakers. Haymarket, 4 May 1886. Online transcription, publication date not specified.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-council",
+      "title": "General Board of Health · Report of the Committee for Scientific Inquiries in Relation to the Cholera-Epidemic of 1854, London, 1855",
+      "url": "https://www.niph.go.jp/toshokan/koten/Britain/PDF/100718480001.pdf#page=29",
+      "locator": "P. 52, § beginning “In explanation of the remarkable intensity”. Last paragraph allows a possible individual case.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-snow",
+      "title": "John Snow · On the Mode of Communication of Cholera. 2nd ed., London, John Churchill, 1855",
+      "url": "https://www.gutenberg.org/files/72894/72894-h/72894-h.htm",
+      "locator": "Section on Broad Street, Golden Square, pp. 38–44, paragraphs on 61 reported users and the interview of 7 September.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-lebrun",
+      "title": "Cour de cassation · La révision du procès de Rennes, Paris, 1906 · t. I",
+      "url": "https://affaire-dreyfus.com/wp-content/uploads/2014/07/larevisionduproc0102drey.pdf#page=89",
+      "locator": "Rapport Moras, pp. 79–81. Attestation portant la date du 20 octobre 1897, réserves sur sa date, variante de 1899.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-dreyfus",
+      "title": "Alfred Dreyfus · Cinq années de ma vie, 1894–1899. Paris, Fasquelle",
+      "url": "https://www.gutenberg.org/cache/epub/38031/pg38031-images.html",
+      "locator": "P. 44–45, 5 janvier 1895, attente à l’École militaire. Copyright 1901, transcription Gutenberg 38031.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-visitors",
+      "title": "Hansard · HC Deb, 13 August 1890, Class III · Prison Visitors",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1890/aug/13/class-iii",
+      "locator": "Col. 874, J. O’Connor’s précis of the Visitors’ statement. Compare the Home Secretary’s reply at cols. 880–881.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-inmate",
+      "title": "Hansard · HC Deb, 13 August 1890, Class III · Former prisoner’s letter",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1890/aug/13/class-iii",
+      "locator": "Cols. 874–875, J. O’Connor, letter after the procedural exchange. Locate the names Egan, Featherstone and Gallagher.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-clayton",
+      "title": "Hansard · HC Deb, 13 August 1890, Class III · Home Secretary Matthews",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1890/aug/13/class-iii",
+      "locator": "Cols. 882–883, Deputy Governor Major Clayton’s account of the visit of Mr Soames and the Visitors’ finding.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-daly",
+      "title": "Hansard · HC Deb, 13 August 1890, Class III · John Daly’s evidence",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1890/aug/13/class-iii",
+      "locator": "Cols. 875–876, J. O’Connor quoting and summarising evidence at p. 51 of the Visitors’ report.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-pullman",
+      "title": "Pullman Company, position recorded by the US Strike Commission · Report on the Chicago Strike of June–July 1894, Washington, GPO, 1895",
+      "url": "https://librarycollections.law.umn.edu/documents/darrow/Report_Chicago_Strike_1894__Library_University_Illinois_Urbana_Champaign.pdf",
+      "locator": "P. XXXVIII, “The Pullman company claims”, after the paragraph on the 11 May strike. Compare the company material cited in note b.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-pickets",
+      "title": "US Strike Commission · Report on the Chicago Strike of June–July 1894, Washington · evidence of the strikers, GPO, 1895",
+      "url": "https://librarycollections.law.umn.edu/documents/darrow/Report_Chicago_Strike_1894__Library_University_Illinois_Urbana_Champaign.pdf",
+      "locator": "P. XXXVIII, “The strikers at Pullman”, esp. notes b and c, Axel Lundgren, questions 41, 43, 46, 47, and T. W. Heathcoate.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-register",
+      "title": "Алфавитный список ссыльнопоселенцев Тымовского округа. Д/В, ф. 1133, оп. 2, ед. хр. 2254а",
+      "url": "https://feb-web.ru/feb/chekhov/texts/sp0/spe/spe-739-.htm?cmd=p",
+      "locator": "Цит. по М. Л. Семановой, примечания к ПСС А. П. Чехова, т. 14/15, Наука, 1978, с. 857, к с. 231. Последнее предложение об Иуде Гамберге.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-gamberg",
+      "title": "Переписная карточка Чехова. Дербинское, двор 305, ГБЛ",
+      "url": "https://feb-web.ru/feb/chekhov/texts/sp0/spe/spe-739-.htm?cmd=p",
+      "locator": "Цит. по ПСС А. П. Чехова, т. 14/15, 1978, с. 857. Примечание о пребывании Гамберга на острове. Сопоставить с авторской сноской к с. 231.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-wheat-cert",
+      "title": "Удостоверение тымовского начальства в корреспонденции газеты «Владивосток», 1886, № 43",
+      "url": "https://chehov-lit.ru/chehov/text/putevye-ocherki/ostrov-sahalin-18.htm",
+      "locator": "Передано А. П. Чеховым в «Острове Сахалине», гл. XVIII, авторская сноска 130, открытие сельскохозяйственной выставки. Отдельное издание книги в 1895 г.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-wheat-select",
+      "title": "Корреспондент «Владивостока», 1886, № 43, о пшенице Сычова",
+      "url": "https://chehov-lit.ru/chehov/text/putevye-ocherki/ostrov-sahalin-18.htm",
+      "locator": "А. П. Чехов, «Остров Сахалин», гл. XVIII, сноска 130. Конец выдержки из № 43, до отдельного сообщения № 50.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-henry-note",
+      "title": "Cour de cassation · La révision du procès de Rennes, Paris, 1906. Rapport Moras · t. I",
+      "url": "https://affaire-dreyfus.com/wp-content/uploads/2014/07/larevisionduproc0102drey.pdf#page=109",
+      "locator": "P. 99, note remise au général Gonse le 2 novembre 1896 et signée Alexandrine.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-henry-witness",
+      "title": "Cour de cassation · Témoignages de Cavaignac, Boisdeffre et Roget · t. I",
+      "url": "https://affaire-dreyfus.com/wp-content/uploads/2014/07/larevisionduproc0102drey.pdf#page=110",
+      "locator": "Rapport Moras, 1906, p. 100. Premier constat sur la substitution de la lettre, puis intervention à la Chambre du 7 juillet 1898.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-joigny-bulletin",
+      "title": "Victor Hugo · Napoléon le petit (1852). Avis officiel du 8 décembre",
+      "url": "https://www.centremultimedia.be/IMG/pdf/hugo_napoleon_le_petit.pdf#page=158",
+      "locator": "Livre IV, p. 158 de cette édition numérique. Mention de Joigny après le passage sur Clamecy.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-joigny-letter",
+      "title": "Victor Hugo · Napoléon le petit (1852). Lettre du maire de Joigny",
+      "url": "https://hurlus.fr/hugo1852_napoleon-petit/hugo1852_napoleon-petit_a5.pdf#page=203",
+      "locator": "Livre IV, p. 203 de cette édition numérique. Réponse publique du maire, avant le nom de Henri de Lacretelle.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-raglan",
+      "title": "Hansard · Army in the Crimea, House of Lords, 6 March 1855",
+      "url": "https://api.parliament.uk/historic-hansard/lords/1855/mar/06/army-in-the-crimea-the-cavalry-charge-at",
+      "locator": "Cols. 159–160. Raglan to Newcastle, 16 December 1854. Passage distinguishing an instruction from the meaning Lucan gave it.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-lucan",
+      "title": "Hansard · The Earl of Lucan, House of Lords, 2 March 1855",
+      "url": "https://api.parliament.uk/historic-hansard/lords/1855/mar/02/the-earl-of-lucan",
+      "locator": "Cols. 5–7. Letter from Balaklava dated 30 November 1854, read in the Lords.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-chivington",
+      "title": "National Park Service · John Chivington",
+      "url": "https://www.nps.gov/people/john-chivington.htm",
+      "locator": "Paragraph beginning “In defense of the attack”. Wording from Chivington’s defence. NPS page updated 19 August 2025.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-smith",
+      "title": "University of Houston · Digital History. Congressional testimony of John S. Smith",
+      "url": "https://www.digitalhistory.uh.edu/disp_textbook_print.cfm?psid=4015&smtid=3",
+      "locator": "Section II, 14 March 1865. Reply to Mr Gooch on the morning of 29 November, paragraph on Colonel Greenwood.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-hunt",
+      "title": "An Account of the Proceedings on the Trial of Susan B. Anthony. Rochester, NY, 1874. Library of Congress",
+      "url": "https://tile.loc.gov/storage-services/service/rbc/rbnawsa/n2152/n2152.pdf",
+      "locator": "Pp. 62–64, Judge Hunt on the source of the franchise. Also indictment, 5 November 1872, first district of Ward 8, Rochester.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-anthony",
+      "title": "An Account of the Proceedings on the Trial of Susan B. Anthony. Rochester, NY, 1874. Gutenberg 18281",
+      "url": "https://www.gutenberg.org/cache/epub/18281/pg18281-images.html",
+      "locator": "Exchange with Judge Hunt just before sentencing, after denial of the motion for a new trial. Locate “ordered verdict of guilty”.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-lyon-charge",
+      "title": "Gazette des tribunaux · Procès des soixante-six, Lyon, janvier 1883",
+      "url": "https://bibliotheque-anarchiste.com/library/la-gazette-des-tribunaux-le-proces-des-soixante-six-dans-la-gazette-des-tribunaux",
+      "locator": "Audiences des 8 et 19 janvier. Liste nominative et chefs de prévention, puis peines prononcées contre Martin et ses coaccusés. Transcription.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-martin",
+      "title": "Gazette des tribunaux · Déclarations de Pierre Martin",
+      "url": "https://bibliotheque-anarchiste.com/library/la-gazette-des-tribunaux-le-proces-des-soixante-six-dans-la-gazette-des-tribunaux",
+      "locator": "Audience du 16 janvier 1883, intervention de Martin avant la clôture. Voir également son interrogatoire sur les Indignés de Vienne.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-kropotkin-lyon",
+      "title": "P. Kropotkin · Memoirs of a Revolutionist. London, Swan Sonnenschein, 1906, Lyon",
+      "url": "https://www.gutenberg.org/files/73882/73882-h/73882-h.htm",
+      "locator": "Pp. 420–421, January 1883 trial and replies attributed to the chief of the secret police.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-polyakov-file",
+      "title": "П. А. Кропоткин. Письма, 1871–1880. «Неустановленному лицу», март 1874",
+      "url": "https://oldcancer.narod.ru/Nonfiction/PAK-Letters87.htm",
+      "locator": "ГАРФ, ф. 112, оп. 2, ед. хр. 1930, л. 2–4 по публикации. Описание листков, конверта и эпизод у прокурора по «Запискам революционера», М., 1988, с. 316.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-polyakov",
+      "title": "P. Kropotkin · Memoirs of a Revolutionist. London, Swan Sonnenschein, 1906. Polakóff",
+      "url": "https://www.gutenberg.org/files/73882/73882-h/73882-h.htm",
+      "locator": "Pp. 316–317, the prosecutor and two pencils. On p. 317 the author also recalls a conversation in Geneva in 1878.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-sand-date",
+      "title": "State Historical and Natural History Society of Colorado · Biennial Report, 1914–1916",
+      "url": "https://spl.cde.state.co.us/artemis/hedserials/hed61internet/hed61191416internet.pdf#page=23",
+      "locator": "P. 19, record of To the People of Colorado, Synopsis of the Sand Creek Investigation, Denver, June 1865. Copy donated by Mrs L. S. Ordway.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-late-sand-transcript",
+      "title": "John M. Chivington · To the People of Colorado. Denver, June 1865",
+      "url": "https://kclonewolf.com/sand-creek-documents-chiv-defense.html",
+      "locator": "Transcription of the opening defence, paragraph beginning “The morning of the 29th”. Wording checked against the National Park Service quotation.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-check-times",
+      "title": "Hansard · HC Deb 11 February 1890 · The Times Newspaper and Mr. Parnell",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1890/feb/11/the-times-newspaper-and-mr-parnell",
+      "locator": "Vol. 341, cols. 45–46, 53. Harcourt’s account and the reading of the letter dated 15 May 1882 and the editorial of 18 April 1887.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-check-parnell",
+      "title": "Hansard · HC Deb 6 July 1888 · O’Donnell v. Walter",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1888/jul/06/odonnell-v-walter",
+      "locator": "Vol. 328, cols. 578–579. Mr. Parnell (Cork), the letter dated 15 May 1882, denial and change of signature.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-check-restelli",
+      "title": "Hansard · HL Deb 4 September 1820 · Preamble",
+      "url": "https://api.parliament.uk/historic-hansard/lords/1820/sep/04/preamble",
+      "locator": "Vol. 2, cols. 1254–1255. Giuseppe Restelli, question about offering money to anyone to come as a witness, immediately after Enrico Ravizza of Lodi.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-check-pomi",
+      "title": "Hansard · HL Deb 14 October 1820 · Preamble",
+      "url": "https://api.parliament.uk/historic-hansard/lords/1820/oct/14/preamble",
+      "locator": "Vol. 3, cols. 657, 665–666. Pomi on an offer of money, then the second conversation with Restelli. The question is put again after a point about interpretation.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-peterloo-minister",
+      "title": "Hansard. Commons, 23 November 1819",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1819/nov/23/address-on-the-prince-regents-speech-at",
+      "locator": "Address on the Prince Regent’s Speech. Lord Castlereagh, paragraph starting “At the time the riot act was first read”.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-peterloo-investigation",
+      "title": "Hansard. Commons, 26 November 1819",
+      "url": "https://hansard.parliament.uk/commons/1819-11-26/debates/56732076-9a1c-43c1-a0ee-3639b0e30ee9/AddressOnThePrinceRegentSSpeechAtTheOpeningOfTheSession",
+      "locator": "George Lamb, opening paragraphs on the two disputed circumstances.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-peterloo-spinner",
+      "title": "William Harrison. Lees Inquest, 27 September 1819, pp. 73–80",
+      "url": "https://peterloo1819.co.uk/app/uploads/2019/06/Harrison-William-JLI.pdf#page=6",
+      "locator": "PDF p. 6, questions about New Cross and the meeting. See biographical note on p. 1.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-museum-bulletin26",
+      "title": "Napoléon. Œuvres, t. V. Paris, Panckoucke, 1821",
+      "url": "https://www.gutenberg.org/cache/epub/13475/pg13475-images.html",
+      "locator": "Campagne de Russie, livre VII, Vingt-sixième bulletin. Borowsk, 23 octobre 1812. Абзац Tous les magasins, перечисление построек Кремля.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-museum-rost",
+      "title": "Ф. В. Ростопчин — Александру I. Фрагмент в книге М.-П. Рэй «Страшная трагедия. Новый взгляд на 1812 год». Пер. А. Ю. Терещенко. М., РОССПЭН, 2015",
+      "url": "https://gutnoff.ru/pluginfile.php/93/mod_glossary/attachment/94/rei_mariper_strashnaia_tragediia_novyi_vzgliad_na_1812_god.pdf#page=185",
+      "locator": "Кадр 185, между отметками 181 и 182. Письмо после слов «Одновременно Ростопчин подводил итог потерям и разрушениям», первый абзац после обращения «Государь», отсылка 55 в конце выдержки.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-museum-edition",
+      "title": "Дом Гоголя. Каталог библиотеки, запись 5499",
+      "url": "https://www.domgogolya.ru/books/5499/",
+      "locator": "Издание перевода книги М.-П. Рэй, ISBN 978-5-8243-1928-6.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-museum-geo",
+      "title": "Fondation Napoléon · Chronologie de la Correspondance générale, t. 12, La campagne de Russie",
+      "url": "https://www.napoleon.org/histoire-des-2-empires/chronologies/chronologie-de-la-correspondance-generale-de-napoleon-bonaparte-tome-12-la-campagne-de-russie-1812",
+      "locator": "25 et 27 novembre 1812. Borisov, la Bérézina et la division Partouneaux. City context only.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-museum-bulletin29",
+      "title": "Fondation Napoléon. 29e Bulletin de la Grande Armée, Molodetchna, 3 décembre 1812",
+      "url": "https://www.napoleon.org/histoire-des-2-empires/articles/29e-bulletin-de-la-grande-armee-molodetchna-3-decembre-1812/",
+      "locator": "Абзацы Le duc de Bellune и La division Partouneaux partit à la nuit de Borisof. Дата выхода и время прибытия.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-museum-segur",
+      "title": "P.-P. de Ségur. Histoire de Napoléon et de la Grande-Armée pendant l’année 1812, t. II. Bruxelles, Arnold Lacrosse, 1825",
+      "url": "https://www.gutenberg.org/cache/epub/20507/pg20507-images.html",
+      "locator": "Рассказ о пленении дивизии Партуно, livre XI, chapitre VII, абзац De toute cette division и следующий за ним рассказ о прибытии к Виктору.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-museum-caulaincourt",
+      "title": "A. de Caulaincourt. Mémoires du grand écuyer de l’Empereur, t. II",
+      "url": "https://pbio.akademia.mil.pl/wp-content/scans/2024/Partia18/03_PDF/44696_2.pdf#page=194",
+      "locator": "Скан 44696_2, кадр 194, с. 184. Абзац L’arrivée du bataillon и редакционное примечание 3. В предыдущем абзаце автор объясняет, что узнал детали позднее.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-hc-salisbury-official",
+      "title": "Hansard, HC Deb 11 July 1884, vol. 290, col. 842. Representation of the People Bill — The Compromise · Mr Gladstone",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1884/jul/11/house-of-lords-representation-of-the#S3V0290P0-01650",
+      "locator": "Столбец 842. Реплика Гладстона между двумя выступлениями Черчилля. Важны уточнение in reply to the offer и последняя фраза.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-hc-salisbury-witness",
+      "title": "Hansard, HC Deb 11 July 1884, vol. 290, col. 842. Representation of the People Bill — The Compromise · Lord Randolph Churchill",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1884/jul/11/house-of-lords-representation-of-the#S3V0290P0-01649",
+      "locator": "Столбец 842. Конец реплики S3V0290P0-01649 и продолжение S3V0290P0-01651 сразу после возражения Гладстона. Во второй реплике названы The Times и стенограф.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-hc-cashel-official",
+      "title": "Hansard, HC Deb 17 June 1890, vol. 345, cols. 1141–1143. The Tipperary and Cashel Meetings · A. J. Balfour",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1890/jun/17/the-tipperary-and-cashel-meetings#S3V0345P0-02927",
+      "locator": "Столбец 1142, первый ответ министра по делам Ирландии. Четвёртое предложение касается только Шеннона. Не смешивать с предыдущим о полковнике Каделле.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-hc-cashel-witness",
+      "title": "Hansard, HC Deb 17 June 1890, vol. 345, cols. 1141–1143. The Tipperary and Cashel Meetings · Mr Leake",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1890/jun/17/the-tipperary-and-cashel-meetings#S3V0345P0-02926",
+      "locator": "Столбцы 1141–1142, конец вопроса о встрече в Кашеле. Столбец 1143, уточнение депутата Лика о Диллоне, реплика S3V0345P0-02940.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-hc-leitrim-official",
+      "title": "Hansard, HC Deb 3 September 1895, vol. 36, cols. 1565–1566. Eviction in County Leitrim · Gerald Balfour",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1895/sep/03/eviction-in-county-leitrim#S4V0036P0-06545",
+      "locator": "Столбец 1565, число полицейских и прямое отрицание пункта 2. Столбец 1566, заключительная фраза о действиях в данном случае.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-hc-leitrim-witness",
+      "title": "Hansard, HC Deb 3 September 1895, vol. 36, cols. 1565–1566. Eviction in County Leitrim · Mr Farrell",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1895/sep/03/eviction-in-county-leitrim#S4V0036P0-06544",
+      "locator": "Столбец 1565. Пункт 2 о сносе дома и свинарника у Stralongford. Пункт 1 называет Локлина, пункт 3 задаёт общий вопрос.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-museum-bellune",
+      "title": "BnF · Victor, Maréchal (1764–1841)",
+      "url": "https://catalogue.bnf.fr/ark:/12148/cb145588195",
+      "locator": "Notice de personne. Titre de duc de Bellune, 1808.",
+      "access": "opened"
     }
   ],
   "places": [
@@ -564,6 +1131,197 @@
       "sources": [
         "duel-src-pin-tula",
         "duel-src-tula-letter"
+      ]
+    },
+    {
+      "id": "duel-place-late-sakhalin",
+      "address": "Остров Сахалин, Россия",
+      "title": {
+        "ru": "Северный Сахалин",
+        "en": "Northern Sakhalin"
+      },
+      "text": {
+        "ru": "Региональный ориентир для сопоставления документов о переселенцах и местном хозяйстве. Точка не определяет двор или выставочный зал.",
+        "en": "Regional reference for comparing settlement and farming records. This pin does not locate a household or exhibition hall."
+      },
+      "grade": "U",
+      "links": [
+        "letters-chekhov",
+        "letters-sakhalin"
+      ],
+      "sources": [
+        "duel-src-late-register",
+        "duel-src-late-gamberg"
+      ],
+      "geo": {
+        "lat": 50.5,
+        "lon": 142.7,
+        "precision": "region",
+        "grade": "U",
+        "basis": "reconstruction"
+      }
+    },
+    {
+      "id": "duel-place-late-joigny",
+      "address": "Joigny, Yonne, France",
+      "title": {
+        "ru": "Жуаньи",
+        "en": "Joigny"
+      },
+      "text": {
+        "ru": "Ориентир для исторического эпизода. Точное положение участников не устанавливается.",
+        "en": "An approximate pin for the historical episode. Individual positions are unknown."
+      },
+      "grade": "U",
+      "geo": {
+        "lat": 47.98,
+        "lon": 3.4,
+        "precision": "city",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "links": [
+        "letters-hugo"
+      ],
+      "sources": [
+        "duel-src-late-joigny-bulletin",
+        "duel-src-late-joigny-letter"
+      ]
+    },
+    {
+      "id": "duel-place-late-balaklava",
+      "address": "Балаклавская долина, Крым",
+      "title": {
+        "ru": "Балаклавская долина",
+        "en": "Balaklava valley"
+      },
+      "text": {
+        "ru": "Ориентир для исторического эпизода. Точное положение участников не устанавливается.",
+        "en": "An approximate pin for the historical episode. Individual positions are unknown."
+      },
+      "grade": "U",
+      "geo": {
+        "lat": 44.53,
+        "lon": 33.62,
+        "precision": "region",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "links": [
+        "letters-sevastopol"
+      ],
+      "sources": [
+        "duel-src-late-raglan",
+        "duel-src-late-lucan"
+      ]
+    },
+    {
+      "id": "duel-place-late-sand-creek",
+      "address": "Sand Creek, Kiowa County, Colorado, USA",
+      "title": {
+        "ru": "Сэнд-Крик",
+        "en": "Sand Creek"
+      },
+      "text": {
+        "ru": "Ориентир для исторического эпизода. Точное положение участников не устанавливается.",
+        "en": "An approximate pin for the historical episode. Individual positions are unknown."
+      },
+      "grade": "U",
+      "geo": {
+        "lat": 38.55,
+        "lon": -102.51,
+        "precision": "region",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "links": [
+        "state-justice"
+      ],
+      "sources": [
+        "duel-src-late-chivington",
+        "duel-src-late-smith"
+      ]
+    },
+    {
+      "id": "duel-place-late-rochester",
+      "address": "Rochester, NY, USA",
+      "title": {
+        "ru": "Рочестер, штат Нью-Йорк",
+        "en": "Rochester, New York"
+      },
+      "text": {
+        "ru": "Ориентир для исторического эпизода. Точное положение участников не устанавливается.",
+        "en": "An approximate pin for the historical episode. Individual positions are unknown."
+      },
+      "grade": "U",
+      "geo": {
+        "lat": 43.15,
+        "lon": -77.61,
+        "precision": "city",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "links": [
+        "state-justice"
+      ],
+      "sources": [
+        "duel-src-late-hunt",
+        "duel-src-late-anthony"
+      ]
+    },
+    {
+      "id": "duel-place-manchester",
+      "address": "Manchester, England",
+      "title": {
+        "ru": "Манчестер. Поле Святого Петра",
+        "en": "Manchester. St Peter’s Field"
+      },
+      "text": {
+        "ru": "Городская привязка собрания 1819 года. Положение окна и людей в толпе неизвестно.",
+        "en": "A city pin for the 1819 meeting. It does not locate the window or individuals in the crowd."
+      },
+      "grade": "U",
+      "geo": {
+        "lat": 53.48,
+        "lon": -2.24,
+        "precision": "city",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "links": [
+        "duel-peterloo"
+      ],
+      "sources": [
+        "duel-peterloo-minister",
+        "duel-peterloo-investigation",
+        "duel-peterloo-spinner"
+      ]
+    },
+    {
+      "id": "duel-place-museum-borisov",
+      "address": "Борисов, Минская область, Беларусь",
+      "geo": {
+        "precision": "city",
+        "grade": "U",
+        "lat": 54.23,
+        "lon": 28.51,
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Борисов на Березине",
+        "en": "Barysaw on the Berezina"
+      },
+      "text": {
+        "ru": "В бюллетене город обозначен как Borisof. Метка указывает район отправления. По ней нельзя восстановить ночной путь.",
+        "en": "The bulletin spells the name Borisof. The marker locates the area of departure. It cannot trace the night journey."
+      },
+      "grade": "U",
+      "links": [
+        "duel-museum-borisov"
+      ],
+      "sources": [
+        "duel-src-museum-geo",
+        "duel-src-museum-bulletin29"
       ]
     }
   ],
@@ -1933,6 +2691,2651 @@
         "en": "The heading and shelfmark of Rennes document 12 give 1899. Its commentary has a 2019 typo. The Ministry of Justice chronology confirms the year. The paraphrase of Dreyfus’s statement follows the museum publication. The pin covers the campus, not a seat in the hearing room."
       },
       "relation": "contradiction"
+    },
+    {
+      "id": "duel-early-crowd",
+      "decade": 1821,
+      "relation": "contradiction",
+      "date": {
+        "os": "1825-12-14",
+        "ns": "1825-12-26"
+      },
+      "place": "state-petersburg",
+      "links": [
+        "state-petersburg",
+        "duel-1821"
+      ],
+      "grade": "S",
+      "title": {
+        "ru": "Сенатская площадь. Если остался, значит согласился?",
+        "en": "Senate Square. Did staying mean assent?"
+      },
+      "text": {
+        "ru": "У Адмиралтейства молодой офицер спрашивает командира, куда деваться. Именно так объяснит своё появление среди восставших Пётр Прянишников.",
+        "en": "Near the Admiralty a young officer asks his commander where to go. That is how Pyotr Pryanishnikov would explain finding himself among the insurgents."
+      },
+      "official": {
+        "date": {
+          "os": "1826-02-13",
+          "ns": "1826-02-25"
+        },
+        "sources": [
+          "duel-src-early-crowd"
+        ],
+        "title": {
+          "ru": "Вопросы Следственного комитета",
+          "en": "The investigating committee’s questions"
+        },
+        "text": {
+          "ru": "Комитет утверждает, что офицер мог уйти в любой момент и по собственной воле присоединился к участникам выступления.",
+          "en": "The committee asserts that the officer could leave at will and voluntarily joined the uprising."
+        },
+        "grade": "V"
+      },
+      "witness": {
+        "date": {
+          "year": 1826,
+          "month": 2
+        },
+        "sources": [
+          "duel-src-early-crowd-reply"
+        ],
+        "title": {
+          "ru": "Прянишников. Ответы 6–8",
+          "en": "Pryanishnikov. Replies 6–8"
+        },
+        "text": {
+          "ru": "Подпоручик отрицает добровольное участие. Выйти с полком его обязывала служба. Командир велел не бросать солдат, а потом офицер испугался, что ему помешают выйти из толпы.",
+          "en": "The junior officer denies volunteering. Duty made him follow his regiment. His commander told him to stay with the men. Later he feared being prevented from leaving the crowd."
+        },
+        "grade": "V"
+      },
+      "prompt": {
+        "ru": "Разделите дорогу на площадь и решение остаться. Какое наблюдение подтверждают обе стороны?",
+        "en": "Separate the journey to the square from staying there. Which observation do both sides confirm?"
+      },
+      "answer": {
+        "ru": "Прянишников находился среди восставших. Свой выбор он объясняет приказом и страхом. Комитет утверждает обратное относительно свободы этого выбора.",
+        "en": "Pryanishnikov was among the insurgents. He attributes his actions to orders and fear. The committee explicitly disputes his lack of choice."
+      },
+      "limit": {
+        "ru": "Рассказ о командире исходит от обвиняемого. В подписанном ответе на февральские вопросы отдельный день составления не указан. Публикация 2008 года.",
+        "en": "The accused supplies the account of his commander. His signed reply to the February questions carries no separate day of composition. Published in 2008."
+      },
+      "sources": [
+        "duel-src-early-crowd",
+        "duel-src-early-crowd-reply"
+      ]
+    },
+    {
+      "id": "duel-early-svechin",
+      "decade": 1821,
+      "relation": "contradiction",
+      "date": {
+        "os": "1825-12-14",
+        "ns": "1825-12-26"
+      },
+      "place": "state-petersburg",
+      "links": [
+        "state-petersburg",
+        "duel-1821"
+      ],
+      "grade": "S",
+      "title": {
+        "ru": "Девять вечера. Что сказал топограф?",
+        "en": "Nine at night. What did the surveyor say?"
+      },
+      "text": {
+        "ru": "В Петербурге у караула задерживают подпоручика Свечина. Спор идёт о единственной фразе, которую солдаты якобы услышали в темноте.",
+        "en": "A guard detains Second Lieutenant Svechin in St Petersburg. The case turns on a single remark the soldiers allegedly heard after dark."
+      },
+      "official": {
+        "date": {
+          "os": "1826-01-07",
+          "ns": "1826-01-19"
+        },
+        "sources": [
+          "duel-src-early-svechin"
+        ],
+        "title": {
+          "ru": "Комитет. Повторный вопрос",
+          "en": "The committee follows up"
+        },
+        "text": {
+          "ru": "В январском вопросе Комитет приписывает Свечину упрёк преображенцам за то, как они присягнули. Ночной поиск родных следователи считают невероятным объяснением.",
+          "en": "The January question attributes to Svechin a rebuke to the Preobrazhensky men over their oath. The investigators consider a night search for relatives implausible."
+        },
+        "grade": "V"
+      },
+      "witness": {
+        "date": {
+          "os": "1825-12-14",
+          "ns": "1825-12-26"
+        },
+        "sources": [
+          "duel-src-early-svechin-denial"
+        ],
+        "title": {
+          "ru": "Свечин. Первое объяснение",
+          "en": "Svechin’s first account"
+        },
+        "text": {
+          "ru": "Офицер прямо отрицает, что произнёс эти слова. Он говорит, что разыскивал братьев Львовых, своих родственников из другого полка.",
+          "en": "He explicitly denies uttering the words. He says he was looking for the Lvov brothers, relatives serving in a different regiment."
+        },
+        "grade": "V"
+      },
+      "prompt": {
+        "ru": "Как изменилась позиция Комитета между вопросом и докладом, датированными одним днём?",
+        "en": "How did the committee’s position change between its question and its report of the same date?"
+      },
+      "answer": {
+        "ru": "Сам разговор признают обе стороны. Произнесение упрёка одна утверждает, другая отрицает. В докладе Комитет уже принимает объяснение о поиске родственника и просит освободить Свечина.",
+        "en": "Both agree a conversation took place. They disagree over whether it contained a rebuke. In the report the committee accepts the search for a relative and asks for Svechin’s release."
+      },
+      "limit": {
+        "ru": "Издатели 2008 года отмечают, что письменного ответа на январский вопрос в деле нет. Декабрьское объяснение ему предшествует.",
+        "en": "The 2008 editors report no written reply to the January question in this file. His December account came first."
+      },
+      "sources": [
+        "duel-src-early-svechin",
+        "duel-src-early-svechin-denial"
+      ]
+    },
+    {
+      "id": "duel-early-promise",
+      "decade": 1821,
+      "relation": "contradiction",
+      "date": {
+        "os": "1825-12-13",
+        "ns": "1825-12-25"
+      },
+      "place": "state-petersburg",
+      "links": [
+        "state-petersburg",
+        "duel-1821"
+      ],
+      "grade": "S",
+      "title": {
+        "ru": "Визит к Искрицкому. Было ли обещание?",
+        "en": "A visit to Iskritsky. Was a promise made?"
+      },
+      "text": {
+        "ru": "Подполковник Василий Галямин признаёт, что накануне восстания зашёл к Искрицкому. В вопросном листе следователи пошли гораздо дальше.",
+        "en": "Lieutenant Colonel Galyamin acknowledges visiting Iskritsky on the eve of the rising. The investigators’ questionnaire goes considerably further."
+      },
+      "official": {
+        "date": {
+          "os": "1826-02-18",
+          "ns": "1826-03-02"
+        },
+        "sources": [
+          "duel-src-early-oath"
+        ],
+        "title": {
+          "ru": "Комитет. Вопрос 6",
+          "en": "Committee. Question 6"
+        },
+        "text": {
+          "ru": "Комитет утверждает, что Коновницын и Искрицкий уговорили Галямина не присягать Николаю, и требует объяснить цель обещания.",
+          "en": "The committee says Konovnitsyn and Iskritsky persuaded Galyamin to refuse the oath to Nicholas and demands the reason for his promise."
+        },
+        "grade": "V"
+      },
+      "witness": {
+        "date": {
+          "os": "1826-02-19",
+          "ns": "1826-03-03"
+        },
+        "sources": [
+          "duel-src-early-oath-denial"
+        ],
+        "title": {
+          "ru": "Галямин. Ответ 6",
+          "en": "Galyamin. Reply 6"
+        },
+        "text": {
+          "ru": "Галямин отрицает и уговоры, и обязательство. По его словам, он провёл у Искрицкого не больше часа и о готовившемся выступлении не говорил.",
+          "en": "Galyamin denies both persuasion and a pledge. He says he spent at most an hour at Iskritsky’s and did not discuss the coming rising."
+        },
+        "grade": "V"
+      },
+      "prompt": {
+        "ru": "Выделите в вопросе 6 слова, вписанные позднее. Что останется от обвинения в докладе?",
+        "en": "Find the later addition to question 6. What became of the allegation in the report?"
+      },
+      "answer": {
+        "ru": "Указание на обещание входит в приписку, отмеченную издателями. Комитет признал, что Коновницын не может доказать своё заявление о присяге, и предложил освободить Галямина из-под домашнего ареста.",
+        "en": "The editors identify the pledge as part of a later insertion. The committee concluded that Konovnitsyn could not substantiate his statement about the oath and recommended release from house arrest."
+      },
+      "limit": {
+        "ru": "Поправка показывает работу над вопросом. Она сама по себе не объясняет намерений писавшего. Тексты опубликованы в 2008 году.",
+        "en": "The alteration records drafting, but cannot reveal the writer’s motives. Published in 2008."
+      },
+      "sources": [
+        "duel-src-early-oath",
+        "duel-src-early-oath-denial"
+      ]
+    },
+    {
+      "id": "duel-early-skalon",
+      "decade": 1821,
+      "relation": "contradiction",
+      "date": {
+        "os": "1825-12-14",
+        "ns": "1825-12-26"
+      },
+      "place": "state-petersburg",
+      "links": [
+        "state-petersburg",
+        "duel-1821"
+      ],
+      "grade": "S",
+      "title": {
+        "ru": "У Красного Кабака. Обещали ли уланы поддержку?",
+        "en": "At the Red Tavern. Was support promised?"
+      },
+      "text": {
+        "ru": "На дороге из Петергофа в Петербург офицеры обмениваются столичными новостями. Дальше в дело вступают память о разговоре и цепочка пересказов.",
+        "en": "On the road from Peterhof to St Petersburg officers exchange news from the capital. Memories of the conversation pass through several intermediaries."
+      },
+      "official": {
+        "date": {
+          "os": "1826-06-21",
+          "ns": "1826-07-03"
+        },
+        "sources": [
+          "duel-src-early-skalon"
+        ],
+        "title": {
+          "ru": "Доклад о версии Гангеблова и Лаппы",
+          "en": "Official report of Gangeblov’s and Lappa’s account"
+        },
+        "text": {
+          "ru": "По версии, изложенной в докладе, Скалон заверил офицеров, что уланы поддержат возглас в пользу Константина. Комиссия зафиксировала также отрицание Скалона.",
+          "en": "In the account reported by the commission Skalon assured officers that the lancers would support a cheer for Constantine. The report also records his denial."
+        },
+        "grade": "V"
+      },
+      "witness": {
+        "date": {
+          "os": "1826-06-19",
+          "ns": "1826-07-01"
+        },
+        "sources": [
+          "duel-src-early-skalon-reply"
+        ],
+        "title": {
+          "ru": "Скалон на очной ставке",
+          "en": "Skalon at the confrontation"
+        },
+        "text": {
+          "ru": "Скалон признаёт, что пересказывал известия о волнениях. Он прямо отрицает слова о готовности улан примкнуть к выступлению. Лаппа настаивает, что слышал их от него.",
+          "en": "Skalon admits repeating news of unrest but denies saying the lancers would join. Lappa insists he heard those words from Skalon."
+        },
+        "grade": "V"
+      },
+      "prompt": {
+        "ru": "Может ли Норов стать независимым свидетелем обещания? Найдите в докладе № 16, когда он узнал содержание разговора.",
+        "en": "Can Norov independently confirm the promise? Find when he learned of the conversation’s content in report no. 16."
+      },
+      "answer": {
+        "ru": "Норов видел собеседников, но не слышал их. Рассказ он получил от самого Лаппы на обратной дороге. В последнем докладе обвинение признают недоказуемым.",
+        "en": "Norov saw the speakers but could not hear them. Lappa himself told him the story on the way back. The final report says the allegation could not be proved."
+      },
+      "limit": {
+        "ru": "Разногласие принадлежит участникам разговора. Доклад передаёт обе версии. На карте отмечен город следствия, без локализации трактира. Издание 2008 года.",
+        "en": "The speakers disagree and the commission reports both versions. The pin marks the city of the inquiry, not the inn. Edition of 2008."
+      },
+      "sources": [
+        "duel-src-early-skalon",
+        "duel-src-early-skalon-reply"
+      ]
+    },
+    {
+      "id": "duel-early-spa",
+      "decade": 1811,
+      "relation": "contradiction",
+      "date": {
+        "ns": "1816-11-15"
+      },
+      "place": "science-london",
+      "links": [
+        "science-london"
+      ],
+      "grade": "S",
+      "title": {
+        "ru": "Лондон. Кто выбрал второе декабря?",
+        "en": "London. Who picked 2 December?"
+      },
+      "text": {
+        "ru": "На поле Спа-Филдс решают, когда собраться вновь. Петиция ещё ждёт ответа принца-регента. Через три месяца дата второй встречи станет уликой.",
+        "en": "At Spa Fields the crowd considers when to meet again. A petition still awaits the Prince Regent’s reply. Three months later the choice of date will become evidence."
+      },
+      "official": {
+        "date": {
+          "ns": "1817-02-19"
+        },
+        "sources": [
+          "duel-src-early-spa-report"
+        ],
+        "title": {
+          "ru": "Секретный комитет Палаты общин",
+          "en": "Commons Committee of Secrecy"
+        },
+        "text": {
+          "ru": "Комитет утверждает, что дату 2 декабря подбирали специально, рассчитывая закончить к ней приготовления к восстанию.",
+          "en": "The committee says care was taken to reconvene on 2 December, by which time preparations for revolt were expected to be complete."
+        },
+        "grade": "V"
+      },
+      "witness": {
+        "date": {
+          "ns": "1817-02-24"
+        },
+        "sources": [
+          "duel-src-early-spa-hunt"
+        ],
+        "title": {
+          "ru": "Генри Хант. Петиция, оглашённая в Палате лордов",
+          "en": "Henry Hunt. Petition read in the Lords"
+        },
+        "text": {
+          "ru": "Участник собрания отрицает предварительный сговор о дате. Сначала предлагали день открытия парламента и Пэлас-Ярд. Срок открытия был неизвестен, поэтому назначили конкретный день на прежнем месте.",
+          "en": "Hunt denies any prior arrangement over the date. The first proposal was to meet in Palace Yard when Parliament assembled. Uncertainty over Parliament’s return led to a fixed day at the original site."
+        },
+        "grade": "V"
+      },
+      "prompt": {
+        "ru": "Что можно проверить в протоколе собрания, а что потребовало бы переписки организаторов?",
+        "en": "What could meeting minutes establish, and what would require the organisers’ correspondence?"
+      },
+      "answer": {
+        "ru": "Порядок предложений можно восстановить по протоколу. Обвинение в предварительном выборе срока Хант отвергает. Даже внесённая на людях поправка сама по себе не исключала тайной договорённости.",
+        "en": "Minutes could establish the sequence of motions. Hunt denies that the date was arranged beforehand. Even a public amendment would not by itself rule out an earlier private agreement."
+      },
+      "limit": {
+        "ru": "Хант отвечает на доклад лордов. Для сравнения дан соответствующий тезис Общин. Даты относятся к парламентскому оглашению в 1817 году, текст передан архивом Hansard.",
+        "en": "Hunt answers the Lords’ report. The parallel claim here comes from the Commons. Dates refer to parliamentary proceedings in 1817 as transcribed by Hansard."
+      },
+      "sources": [
+        "duel-src-early-spa-report",
+        "duel-src-early-spa-hunt"
+      ]
+    },
+    {
+      "id": "duel-early-field",
+      "decade": 1811,
+      "relation": "contradiction",
+      "date": {
+        "os": "1812-08-26",
+        "ns": "1812-09-07"
+      },
+      "place": "letters-borodino",
+      "links": [
+        "letters-borodino",
+        "state-alexander-i"
+      ],
+      "grade": "S",
+      "title": {
+        "ru": "Бородино. Чьи сорок тысяч?",
+        "en": "Borodino. Whose forty thousand?"
+      },
+      "text": {
+        "ru": "Два французских текста о цене одного дня. На полях у каждого числа напишите, о какой армии идёт речь.",
+        "en": "Two French accounts reckon the cost of a single day. Write the name of the army beside each figure."
+      },
+      "official": {
+        "date": {
+          "os": "1812-08-31",
+          "ns": "1812-09-12"
+        },
+        "sources": [
+          "duel-src-early-borodino"
+        ],
+        "title": {
+          "ru": "18-й бюллетень Великой армии",
+          "en": "Grande Armée, Bulletin 18"
+        },
+        "text": {
+          "ru": "Французский штаб насчитал у себя 2 500 убитых и втрое больше раненых. Итого около 10 000. Оценка в 40–50 тысяч в том же абзаце дана для противника.",
+          "en": "French headquarters gives 2,500 dead and three times as many wounded on its own side, about 10,000 in all. The same paragraph assigns 40,000–50,000 to the enemy."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "date": {
+          "year": 1825
+        },
+        "sources": [
+          "duel-src-early-segur"
+        ],
+        "title": {
+          "ru": "Генерал Филипп Поль де Сегюр",
+          "en": "General Philippe-Paul de Ségur"
+        },
+        "text": {
+          "ru": "В рассказе участника кампании из 130 тысяч французской армии накануне боя остаются 90 тысяч. Около 40 тысяч Сегюр записывает в потери французской стороны именно при Бородине.",
+          "en": "In this participant’s account, a French force of 130,000 on the eve of battle has 90,000 left. Ségur assigns about 40,000 losses to the French side specifically at Borodino."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Проверьте сложение в одном документе и вычитание в другом. Можно ли получить две согласующиеся оценки простым исправлением подписи?",
+        "en": "Check addition in one document and subtraction in the other. Can relabelling the figures reconcile the estimates?"
+      },
+      "answer": {
+        "ru": "Обе арифметические операции сходятся. Оценки общих французских потерь расходятся примерно вчетверо. Совпадение числа 40 тысяч обманчиво, потому что в бюллетене оно относится к русским.",
+        "en": "Both operations work. Estimates of total French losses differ by roughly a factor of four. The apparent match at 40,000 is misleading because the bulletin applies that number to the Russians."
+      },
+      "limit": {
+        "ru": "Сегюр не даёт здесь разбивки по категориям потерь. Даты изданий — 1821 и 1825 годы. Для Сегюра указан год прочитанного тома. Итоговая цифра требует полковых ведомостей.",
+        "en": "Ségur gives no breakdown of losses here. The editions date from 1821 and 1825. The latter dates the volume consulted. A final tally would require unit returns."
+      },
+      "sources": [
+        "duel-src-early-borodino",
+        "duel-src-early-segur"
+      ]
+    },
+    {
+      "id": "duel-early-prisoners",
+      "decade": 1811,
+      "relation": "contradiction",
+      "date": {
+        "os": "1812-09-04",
+        "ns": "1812-09-16"
+      },
+      "place": "art-moscow-city",
+      "links": [
+        "art-moscow-city",
+        "region-nizhny-city"
+      ],
+      "grade": "S",
+      "title": {
+        "ru": "Москва в огне. Где были заключённые?",
+        "en": "Moscow burns. Where were the prisoners?"
+      },
+      "text": {
+        "ru": "Из одной точки получаются два несовместимых маршрута. Сопоставьте московские улицы и дорогу под конвоем в Нижний Новгород.",
+        "en": "Two incompatible routes start at the same point. Compare the streets of Moscow with the journey under escort to Nizhny Novgorod."
+      },
+      "official": {
+        "date": {
+          "os": "1812-09-05",
+          "ns": "1812-09-17"
+        },
+        "sources": [
+          "duel-src-early-fires"
+        ],
+        "title": {
+          "ru": "20-й бюллетень Великой армии",
+          "en": "Grande Armée, Bulletin 20"
+        },
+        "text": {
+          "ru": "Бюллетень обвиняет Ростопчина в организации поджогов и утверждает, что их совершили люди, выпущенные из тюрем.",
+          "en": "The bulletin accuses Rostopchin of organising the fires and says people released from prison carried them out."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "date": {
+          "year": 1823
+        },
+        "sources": [
+          "duel-src-early-prisoners",
+          "duel-src-early-rost-date"
+        ],
+        "title": {
+          "ru": "Фёдор Ростопчин. Возражение губернатора",
+          "en": "Fyodor Rostopchin. The governor replies"
+        },
+        "text": {
+          "ru": "Ростопчин утверждает, что 810 заключённых, в том числе переведённых из других губерний, были заблаговременно отправлены под конвоем в Нижний Новгород. Он отрицает их участие в пожаре.",
+          "en": "Rostopchin says the 810 prisoners, including transfers from other provinces, were sent away beforehand under escort to Nizhny Novgorod. He denies their involvement in the fire."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Какой городской архив поможет проверить рассказ губернатора? Ищите документ, который составили бы даже без пожара.",
+        "en": "Which city’s records could test the governor’s account? Look for a document that would have been generated even without a fire."
+      },
+      "answer": {
+        "ru": "Стоит искать списки прибывших в Нижнем Новгороде и сверять их с московскими списками выбывших. Сам Ростопчин упоминает передачу дел нижегородским судебным учреждениям.",
+        "en": "Look for arrival lists in Nizhny Novgorod and match them to departures from Moscow. Rostopchin himself mentions the transfer of cases to courts there."
+      },
+      "limit": {
+        "ru": "Бюллетень в издании 1821 года. Ответ вышел во Франции в 1823 году, здесь русский текст издания 2012 года. Поимённые списки не сверены. Спор касается конкретной группы, а не всех причин пожара.",
+        "en": "Bulletin in the 1821 edition. The reply appeared in France in 1823, here in a Russian edition of 2012. No nominal lists have been checked. The dispute concerns a particular group, not every cause of the fire."
+      },
+      "sources": [
+        "duel-src-early-fires",
+        "duel-src-early-prisoners",
+        "duel-src-early-rost-date"
+      ]
+    },
+    {
+      "id": "duel-early-patients",
+      "decade": 1811,
+      "relation": "contradiction",
+      "date": {
+        "os": "1812-09-05",
+        "ns": "1812-09-17"
+      },
+      "place": "art-moscow-city",
+      "links": [
+        "art-moscow-city",
+        "letters-borodino"
+      ],
+      "grade": "S",
+      "title": {
+        "ru": "Госпитали Москвы. Как тридцать тысяч сменили графу?",
+        "en": "Moscow hospitals. How did thirty thousand change columns?"
+      },
+      "text": {
+        "ru": "Сначала одно и то же число читатель встречает в сообщении об оставленных пациентах, на следующий день в сообщении о погибших. Проверим, откуда взялась исходная величина.",
+        "en": "The same figure appears first as patients left behind and a day later as deaths. Test the starting figure before accepting the second claim."
+      },
+      "official": {
+        "date": {
+          "os": "1812-09-05",
+          "ns": "1812-09-17"
+        },
+        "sources": [
+          "duel-src-early-hospital"
+        ],
+        "title": {
+          "ru": "Два последовательных бюллетеня",
+          "en": "Two consecutive bulletins"
+        },
+        "text": {
+          "ru": "В № 19 от 4 (16) сентября 1812 года говорится о 30 тысячах русских больных и раненых в московских госпиталях. № 20 от 5 (17) сентября сообщает о гибели в огне 30 тысяч больных и раненых.",
+          "en": "Bulletin 19 of 4/16 September 1812 reports 30,000 sick and wounded Russians in Moscow hospitals. Bulletin 20 of 5/17 September reports that 30,000 sick and wounded died in the fire."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "date": {
+          "year": 1823
+        },
+        "sources": [
+          "duel-src-early-evacuees",
+          "duel-src-early-rost-date"
+        ],
+        "title": {
+          "ru": "Ростопчин. Ответ по пунктам",
+          "en": "Rostopchin. A point-by-point reply"
+        },
+        "text": {
+          "ru": "Бывший губернатор пишет, что 16–17 тысяч вывезли через Коломну, в Москве осталось не более двух тысяч, а два госпиталя, где их разместили, не сгорели.",
+          "en": "The former governor says 16,000–17,000 were evacuated via Kolomna, at most 2,000 remained and the two hospitals housing them did not burn down."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Как проверить две величины по разным бумагам? Почему нельзя просто вычесть эвакуированных из 30 тысяч?",
+        "en": "Which records would test the two figures? Why not just subtract evacuees from 30,000?"
+      },
+      "answer": {
+        "ru": "В № 19 уже посчитаны якобы оставшиеся. Вычитание изменило бы смысл числа. Для проверки нужны списки госпиталей после эвакуации и отдельные ведомости смертей.",
+        "en": "Bulletin 19 already purports to count those left behind. Subtraction changes the meaning of that number. Check post-evacuation hospital rolls and separate death returns."
+      },
+      "limit": {
+        "ru": "Ростопчин защищает собственные действия. Сохранность здания не доказывает спасения каждого пациента. Бюллетени сверены по изданию 1821 года, ответ 1823 года по изданию 2012 года.",
+        "en": "Rostopchin defends his conduct. A surviving building cannot prove every patient survived. Bulletins in the 1821 edition, reply of 1823 in a 2012 edition."
+      },
+      "sources": [
+        "duel-src-early-hospital",
+        "duel-src-early-evacuees",
+        "duel-src-early-rost-date"
+      ]
+    },
+    {
+      "id": "duel-early-custody",
+      "decade": 1811,
+      "relation": "contradiction",
+      "date": {
+        "ns": "1815-08-02"
+      },
+      "place": "state-paris",
+      "links": [
+        "state-paris",
+        "state-alexander-i",
+        "duel-1811"
+      ],
+      "grade": "S",
+      "title": {
+        "ru": "Париж и «Беллерофон». Пленный или гость?",
+        "en": "Paris and the Bellerophon. Prisoner or guest?"
+      },
+      "text": {
+        "ru": "Сравните первое существительное, определяющее положение Наполеона в дипломатическом документе, с тем, каким словом он сам называет себя на борту корабля.",
+        "en": "Compare the noun used to define Napoleon’s position in a diplomatic document with the one he chooses for himself aboard ship."
+      },
+      "official": {
+        "date": {
+          "ns": "1815-08-02"
+        },
+        "sources": [
+          "duel-src-early-custody"
+        ],
+        "title": {
+          "ru": "Парижская конвенция. Статьи I–II",
+          "en": "Paris convention. Articles I–II"
+        },
+        "text": {
+          "ru": "Державы считают Наполеона своим пленным. Ответственность за его содержание вверена британскому правительству.",
+          "en": "The powers regard Napoleon as their prisoner and entrust his custody to the British government."
+        },
+        "grade": "V"
+      },
+      "witness": {
+        "date": {
+          "ns": "1815-08-04"
+        },
+        "sources": [
+          "duel-src-early-protest"
+        ],
+        "title": {
+          "ru": "Подписанный протест Наполеона",
+          "en": "Napoleon’s signed protest"
+        },
+        "text": {
+          "ru": "Наполеон прямо отрицает статус пленного. Он называет себя гостем Англии и объясняет, что пришёл добровольно, рассчитывая на защиту английских законов.",
+          "en": "Napoleon explicitly denies being a prisoner. He calls himself England’s guest and says he came voluntarily, seeking protection under English law."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Можно ли было прийти добровольно и оказаться под стражей? В чём тогда противоречие?",
+        "en": "Could someone arrive voluntarily and be held in custody? Where is the contradiction?"
+      },
+      "answer": {
+        "ru": "Обстоятельства прибытия и последующее положение различны. Державы и Наполеон дают взаимоисключающие определения его статуса в начале августа.",
+        "en": "The circumstances of arrival differ from the subsequent status. The powers and Napoleon make mutually exclusive claims about that status in early August."
+      },
+      "limit": {
+        "ru": "Точка — место подписания конвенции. Даты не доказывают, что Наполеон успел прочесть её. Парламентская публикация 1816 года, текст протеста в переиздании книги Мейтленда 1826 года.",
+        "en": "The pin marks the signing of the convention. The dates do not show Napoleon had read it. Parliamentary publication in 1816, protest in a reprint of Maitland’s 1826 account."
+      },
+      "sources": [
+        "duel-src-early-custody",
+        "duel-src-early-protest"
+      ]
+    },
+    {
+      "id": "duel-early-york",
+      "decade": 1801,
+      "relation": "contradiction",
+      "date": {
+        "ns": "1809-02-23"
+      },
+      "place": "science-london",
+      "links": [
+        "science-london"
+      ],
+      "grade": "S",
+      "title": {
+        "ru": "Знал ли герцог о деньгах?",
+        "en": "Did the Duke know about the payment?"
+      },
+      "text": {
+        "ru": "В палате общин читают письмо герцога Йоркского. Затем депутат возвращает разговор к записке с двумя фамилиями и банкноте.",
+        "en": "The Commons hear the Duke of York’s letter. A later speech returns to a slip with two names and a banknote."
+      },
+      "official": {
+        "date": {
+          "ns": "1809-02-23"
+        },
+        "sources": [
+          "duel-src-early-york"
+        ],
+        "title": {
+          "ru": "Письмо герцога спикеру",
+          "en": "The Duke writes to the Speaker"
+        },
+        "text": {
+          "ru": "Герцог утверждает, что даже не подозревал о подобных сделках с назначениями.",
+          "en": "The Duke denies even suspecting such dealings over appointments."
+        },
+        "grade": "V"
+      },
+      "witness": {
+        "date": {
+          "ns": "1809-03-08"
+        },
+        "sources": [
+          "duel-src-early-clarke"
+        ],
+        "title": {
+          "ru": "Мэри Энн Кларк в изложении Уордла",
+          "en": "Mary Anne Clarke as reported by Wardle"
+        },
+        "text": {
+          "ru": "По её словам, она предупредила герцога об ожидаемом подарке в деле Найта и Брука, затем показала ему полученные 200 фунтов.",
+          "en": "She said she told the Duke to expect a gift for her in the Knight and Brooke case and later showed him the £200 she received."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Какую часть отрицания затрагивает разговор о подарке?",
+        "en": "Which part of the denial does the conversation challenge?"
+      },
+      "answer": {
+        "ru": "Если Кларк прямо связала подарок с переводом офицеров, полное неведение исключено. Один лишь вид банкноты её происхождения не раскрывает.",
+        "en": "If Clarke explicitly linked the gift to the officers’ exchange, complete ignorance is ruled out. The note alone cannot reveal its origin."
+      },
+      "limit": {
+        "ru": "Даты относятся к письму и к выступлению в Лондоне. Уордл пересказывает показания. Получение денег герцогом этим не установлено.",
+        "en": "The dates mark a letter and a London speech. Wardle relays testimony. This does not establish payment to the Duke."
+      },
+      "sources": [
+        "duel-src-early-york",
+        "duel-src-early-clarke"
+      ]
+    },
+    {
+      "id": "duel-early-mills",
+      "decade": 1831,
+      "relation": "contradiction",
+      "date": {
+        "ns": "1838-07-20"
+      },
+      "place": "science-london",
+      "links": [
+        "science-london"
+      ],
+      "grade": "S",
+      "title": {
+        "ru": "Сколько фабрик видел лорд Эшли?",
+        "en": "How many mills did Ashley see?"
+      },
+      "text": {
+        "ru": "В дебатах о детском труде в Лондоне спорят, широко ли лорд Эшли обследовал фабрики Манчестера.",
+        "en": "In London a debate on child labour turns on how widely Lord Ashley inspected Manchester mills."
+      },
+      "official": {
+        "date": {
+          "ns": "1838-07-20"
+        },
+        "sources": [
+          "duel-src-early-wood"
+        ],
+        "title": {
+          "ru": "Депутат Вуд",
+          "en": "MP Wood"
+        },
+        "text": {
+          "ru": "Вуд настаивает, что визит к Берли был единственным посещением фабрики.",
+          "en": "Wood insists Burley’s was the only mill Ashley visited."
+        },
+        "grade": "V"
+      },
+      "witness": {
+        "date": {
+          "ns": "1838-07-20"
+        },
+        "sources": [
+          "duel-src-early-brotherton"
+        ],
+        "title": {
+          "ru": "Депутат Бразертон, спутник Эшли",
+          "en": "MP Brotherton, Ashley’s companion"
+        },
+        "text": {
+          "ru": "Следующий оратор говорит, что сам сопровождал Эшли на несколько фабрик.",
+          "en": "The next speaker says he personally accompanied Ashley to several mills."
+        },
+        "grade": "V"
+      },
+      "prompt": {
+        "ru": "Можно ли из ответа восстановить весь маршрут?",
+        "en": "Can the reply reconstruct the itinerary?"
+      },
+      "answer": {
+        "ru": "Уже две фабрики опровергли бы утверждение об одной. Спутник подтверждает несколько визитов, но этим ещё не проверено каждое предприятие из рассказа Эшли.",
+        "en": "Two mills would refute the claim of one. The companion confirms several visits without accounting for every mill in Ashley’s story."
+      },
+      "limit": {
+        "ru": "Дата и точка относятся к заседанию. Две отдельные реплики сохранились в одном отчёте. Точных дат поездки здесь нет.",
+        "en": "Date and pin mark the sitting. Two speeches survive in one record. It gives no precise dates for the tour."
+      },
+      "sources": [
+        "duel-src-early-wood",
+        "duel-src-early-brotherton"
+      ]
+    },
+    {
+      "id": "duel-early-andover",
+      "decade": 1841,
+      "relation": "contradiction",
+      "date": {
+        "ns": "1846-03-05"
+      },
+      "place": "science-london",
+      "links": [
+        "science-london"
+      ],
+      "grade": "S",
+      "title": {
+        "ru": "Эндовер. Что оставалось на костях?",
+        "en": "Andover. What was left on the bones?"
+      },
+      "text": {
+        "ru": "В лондонской палате общин читают отчёт об Эндоверском работном доме. Обитатели собирали остатки мяса с костей, которые им давали на переработку.",
+        "en": "The Commons in London hear a report on Andover workhouse. Inmates picked scraps of meat off bones they were given to process."
+      },
+      "official": {
+        "date": {
+          "ns": "1845-08-05"
+        },
+        "sources": [
+          "duel-src-early-parker"
+        ],
+        "title": {
+          "ru": "Большинство опрошенных в отчёте Паркера",
+          "en": "The majority in Parker’s report"
+        },
+        "text": {
+          "ru": "По сводке инспектора все свидетели, кроме одного, утверждали, что мясо ели только свежим.",
+          "en": "The inspector reports that all witnesses except one claimed meat was only eaten fresh."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "date": {
+          "year": 1845
+        },
+        "sources": [
+          "duel-src-early-green"
+        ],
+        "title": {
+          "ru": "Грин о себе",
+          "en": "Green’s personal account"
+        },
+        "text": {
+          "ru": "Грин говорил, что сам не раз ел уже испорченное мясо с говяжьих и бараньих костей.",
+          "en": "Green said he repeatedly ate spoiled meat off beef and mutton bones."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Почему достаточно одного исключения?",
+        "en": "Why does one exception matter?"
+      },
+      "answer": {
+        "ru": "Если общее утверждение относится ко всем обитателям, рассказ Грина о собственном опыте прямо его оспаривает. Паркер сохранил обе версии в отчёте.",
+        "en": "If the general claim covers all inmates, Green’s account of his own experience directly challenges it. Parker preserved both versions."
+      },
+      "limit": {
+        "ru": "5 августа отчёт отправлен, в марте его цитирует Кристи. Обе версии дошли в одном пересказе. Из него не узнать рацион каждого.",
+        "en": "The report was sent on 5 August and quoted by Christie in March. Both versions reach us via one summary. It cannot recover each inmate’s diet."
+      },
+      "sources": [
+        "duel-src-early-parker",
+        "duel-src-early-green"
+      ]
+    },
+    {
+      "id": "duel-early-culley",
+      "decade": 1831,
+      "relation": "contradiction",
+      "date": {
+        "ns": "1833-06-13"
+      },
+      "place": "science-london",
+      "links": [
+        "science-london"
+      ],
+      "grade": "S",
+      "title": {
+        "ru": "Калторп-стрит. С чего началось столкновение?",
+        "en": "Calthorpe Street. Who moved first?"
+      },
+      "text": {
+        "ru": "В парламенте обсуждают расследование гибели полицейского Роберта Калли. Две речи восстанавливают начало столкновения в разной последовательности.",
+        "en": "Parliament debates the inquest into police officer Robert Culley’s death. Two speeches reconstruct the clash in opposite sequences."
+      },
+      "official": {
+        "date": {
+          "ns": "1833-06-13"
+        },
+        "sources": [
+          "duel-src-early-lamb"
+        ],
+        "title": {
+          "ru": "Лэм о показаниях полковника де Роса",
+          "en": "Lamb on Colonel de Roos’s evidence"
+        },
+        "text": {
+          "ru": "По его прочтению показаний, до того как из толпы полетели камни, полиция никому не причинила вреда.",
+          "en": "He understands the evidence to mean that police harmed nobody until stones flew from the crowd."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "date": {
+          "ns": "1833-06-13"
+        },
+        "sources": [
+          "duel-src-early-oconnell"
+        ],
+        "title": {
+          "ru": "О’Коннелл о показаниях и знамёнах",
+          "en": "O’Connell on witnesses and banners"
+        },
+        "text": {
+          "ru": "По его версии, участники не прибегали к насилию. Полицейские первыми бросились к знамёнам и стали избивать собравшихся.",
+          "en": "In his reading the demonstrators used no violence. Police rushed the banners first and assaulted those assembled."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Какой момент нужно проверить у очевидцев?",
+        "en": "What moment should eyewitnesses be asked about?"
+      },
+      "answer": {
+        "ru": "Один ставит действия толпы до первого удара полицейского. Второй прямо отвергает предшествовавшее насилие участников. Нужны места наблюдения и время каждого эпизода.",
+        "en": "One puts the crowd’s action before the first police blow. The other denies prior violence by demonstrators. Each incident needs a time and each observer a vantage point."
+      },
+      "limit": {
+        "ru": "Дата заседания. Депутаты спорят о чужих показаниях, сами очевидцами здесь не выступают. Выяснение последовательности не решает вопроса о виновности.",
+        "en": "Date of debate. Both MPs discuss evidence from others. Sequence alone cannot establish guilt."
+      },
+      "sources": [
+        "duel-src-early-lamb",
+        "duel-src-early-oconnell"
+      ]
+    },
+    {
+      "id": "duel-late-haymarket",
+      "decade": 1881,
+      "relation": "contradiction",
+      "grade": "S",
+      "date": {
+        "ns": "1886-05-04"
+      },
+      "place": "art-chicago",
+      "links": [
+        "art-chicago",
+        "state-justice"
+      ],
+      "sources": [
+        "duel-src-late-haas",
+        "duel-src-late-fielden"
+      ],
+      "title": {
+        "ru": "Чикаго. Какие слова услышали у повозки?",
+        "en": "Chicago. What did people hear by the wagon?"
+      },
+      "text": {
+        "ru": "На Хеймаркет подходит полиция. Летом 1886 года в суде по-разному вспоминают последние слова оратора. Обе реплики сохранились в стенограмме.",
+        "en": "Police approach the meeting at the Haymarket. In the summer of 1886, the trial transcript records two accounts of the speaker’s closing words."
+      },
+      "official": {
+        "sources": [
+          "duel-src-late-haas"
+        ],
+        "date": {
+          "ns": "1886-07-27"
+        },
+        "title": {
+          "ru": "Полицейский Луис Хаас",
+          "en": "Police officer Louis Haas"
+        },
+        "text": {
+          "ru": "Хаас приписал Сэмюэлу Филдену слова о приближении ищеек и призыв каждому исполнить свой долг. На перекрёстном допросе он оговорился, что передаёт смысл приблизительно.",
+          "en": "Haas attributed a warning about approaching bloodhounds and an appeal to do one’s duty to Samuel Fielden. Under cross-examination he qualified the wording as approximate."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "sources": [
+          "duel-src-late-fielden"
+        ],
+        "date": {
+          "ns": "1886-08-06"
+        },
+        "title": {
+          "ru": "Оратор Сэмюэл Филден",
+          "en": "Speaker Samuel Fielden"
+        },
+        "text": {
+          "ru": "Филден отверг обе предложенные версии фразы. Он также сказал, что не слышал ничего подобного от других.",
+          "en": "Fielden denied both versions put to him and said he had heard no such words from anyone else."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Кто мог проверить слова, а кто ещё и намерение говорившего?",
+        "en": "Who could check the words, and who could also speak to the intention behind them?"
+      },
+      "answer": {
+        "ru": "Хаас приписывает фразу Филдену. Филден прямо отрицает авторство. Даже точная передача фразы потребовала бы отдельного разбора её смысла.",
+        "en": "Haas identifies Fielden as the speaker. Fielden expressly denies saying it. Even a verbatim record would leave the meaning open to interpretation."
+      },
+      "limit": {
+        "ru": "Стенограмма передаёт допросы спустя месяцы. Звуковой записи собрания здесь нет.",
+        "en": "The transcript records questioning months later. It supplies no audio record of the meeting."
+      }
+    },
+    {
+      "id": "duel-late-soho",
+      "decade": 1851,
+      "relation": "contradiction",
+      "grade": "S",
+      "date": {
+        "ns": "1854-09-07"
+      },
+      "place": "art-london",
+      "links": [
+        "art-london",
+        "science-london"
+      ],
+      "sources": [
+        "duel-src-late-council",
+        "duel-src-late-snow"
+      ],
+      "title": {
+        "ru": "Сохо. Достаточно ли опроса соседей?",
+        "en": "Soho. Is asking neighbours enough?"
+      },
+      "text": {
+        "ru": "7 сентября 1854 года Джон Сноу изложил попечителям прихода результаты обхода улиц у водоразборной колонки. На следующий день ручку сняли. Два издания 1855 года дают противоположные оценки доказательствам.",
+        "en": "On 7 September 1854 John Snow reported his neighbourhood inquiries to the parish guardians. The pump handle came off the next day. Two publications in 1855 reach opposite judgements on the evidence."
+      },
+      "official": {
+        "sources": [
+          "duel-src-late-council"
+        ],
+        "date": {
+          "year": 1855
+        },
+        "title": {
+          "ru": "Научный комитет Главного совета здравоохранения",
+          "en": "General Board of Health inquiry"
+        },
+        "text": {
+          "ru": "Комитет прямо отверг достаточность оснований для вывода Сноу. По мнению комитета, не доказано, что среди потребителей этой воды доля заболевших выше.",
+          "en": "The committee expressly rejected the case for adopting Snow’s conclusion. In its view no higher proportion affected among users of the pump had been demonstrated."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "sources": [
+          "duel-src-late-snow"
+        ],
+        "date": {
+          "year": 1855
+        },
+        "title": {
+          "ru": "Джон Сноу, участник обследования",
+          "en": "John Snow, field investigator"
+        },
+        "text": {
+          "ru": "Сноу счёл связь установленной. Особый рост числа случаев он отметил только у тех, кто пил воду из этой колонки. Из 73 умерших в зоне колонки, по собранным сведениям, 61 человек пил её воду хотя бы иногда. В шести случаях ответ был отрицательным, ещё в шести данных не было.",
+          "en": "Snow considered the link established. He found a distinct increase only among drinkers of water from this pump. Of 73 people who died in the area, 61 were reported to have used the water at least occasionally. Six accounts were negative and six cases lacked information."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Какие ещё две группы нужно сосчитать, чтобы сравнивать доли?",
+        "en": "Which two groups must be counted to compare proportions?"
+      },
+      "answer": {
+        "ru": "Нужны все пользователи колонки и все прочие жители района. Сноу считает опрос достаточным для вывода, комитет это оспаривает.",
+        "en": "Count all pump users and all other residents. Snow considers the inquiry sufficient to draw the inference. The committee disputes that sufficiency."
+      },
+      "limit": {
+        "ru": "Спор касается доказанности местной связи в 1855 году. Комитет допускал отдельный случай, связанный с водой.",
+        "en": "The dispute concerns proof of the local association in 1855. The committee allowed for an individual water-linked case."
+      }
+    },
+    {
+      "id": "duel-late-dreyfus",
+      "decade": 1891,
+      "relation": "contradiction",
+      "grade": "S",
+      "date": {
+        "ns": "1895-01-05"
+      },
+      "place": "art-paris",
+      "links": [
+        "art-paris",
+        "state-justice",
+        "inst-bnf"
+      ],
+      "sources": [
+        "duel-src-late-lebrun",
+        "duel-src-late-dreyfus"
+      ],
+      "title": {
+        "ru": "Париж. Признание или пересказ чужих слов?",
+        "en": "Paris. A confession or reported speech?"
+      },
+      "text": {
+        "ru": "Перед церемонией разжалования Альфред Дрейфус около часа ждал в комнате Военной школы. Что он сказал сопровождавшему его капитану?",
+        "en": "Before the degradation ceremony Alfred Dreyfus waited about an hour in a room at the École militaire. What did he tell the captain guarding him?"
+      },
+      "official": {
+        "sources": [
+          "duel-src-late-lebrun"
+        ],
+        "date": {
+          "year": 1897
+        },
+        "title": {
+          "ru": "Справка капитана Лебрена-Рено",
+          "en": "Captain Lebrun-Renault’s statement"
+        },
+        "text": {
+          "ru": "В справке с датой 1897 года капитан называет признанием слова Дрейфуса о передаче документов. В 1906 году докладчик Кассационного суда напечатал рядом несколько вариантов записи.",
+          "en": "In a statement dated 1897 the captain labels Dreyfus’s words about passing on documents a confession. In 1906 the Court of Cassation’s reporting judge printed several versions side by side."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "sources": [
+          "duel-src-late-dreyfus"
+        ],
+        "date": {
+          "year": 1901
+        },
+        "title": {
+          "ru": "Мемуары Альфреда Дрейфуса",
+          "en": "Alfred Dreyfus’s memoir"
+        },
+        "text": {
+          "ru": "Дрейфус пишет, что вспоминал разговор с дю Пати де Кламом и настаивал на своей невиновности. Версию о признании он отвергает.",
+          "en": "Dreyfus says he was recalling a conversation with du Paty de Clam and protesting his innocence. He denies confessing."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Как изменится смысл, если вернуть в запись слова о предыдущем разговоре?",
+        "en": "What changes when the reference to an earlier conversation is restored?"
+      },
+      "answer": {
+        "ru": "В справке реплика выглядит собственным объяснением Дрейфуса. В его воспоминании она входит в рассказ о визите к нему. Даже версия капитана 1899 года возвращает в разговор дю Пати.",
+        "en": "The statement presents the words as Dreyfus’s own explanation. In his account they form part of a story about a visit. Even the captain’s 1899 version restores du Paty to the conversation."
+      },
+      "limit": {
+        "ru": "Докладчик сомневается в дате справки. 1897 год указан по надписи. Оригинал страницы блокнота к проверке 1899 года отсутствовал.",
+        "en": "The reporting judge questions the date on the statement. The year 1897 follows the inscription. The original notebook page was missing by the 1899 inquiry."
+      }
+    },
+    {
+      "id": "duel-late-label",
+      "decade": 1881,
+      "relation": "contradiction",
+      "grade": "S",
+      "date": {
+        "ns": "1890-08-13"
+      },
+      "place": "art-london",
+      "links": [
+        "art-london",
+        "state-justice"
+      ],
+      "sources": [
+        "duel-src-late-visitors",
+        "duel-src-late-inmate"
+      ],
+      "title": {
+        "ru": "Чатем. Как в тюрьме называли ирландцев?",
+        "en": "Chatham. What were the Irish prisoners called?"
+      },
+      "text": {
+        "ru": "В Лондоне депутат читает письмо бывшего заключённого. Автор письма говорит, что работал в одной бригаде с Иганом, Фетерстоном и Галлахером.",
+        "en": "In London an MP reads out a former prisoner’s letter. Its writer says he worked alongside Egan, Featherstone and Gallagher."
+      },
+      "official": {
+        "sources": [
+          "duel-src-late-visitors"
+        ],
+        "date": {
+          "ns": "1890-08-13"
+        },
+        "title": {
+          "ru": "Вывод тюремных инспекторов",
+          "en": "Prison Visitors’ finding"
+        },
+        "text": {
+          "ru": "По изложению депутата Джона О’Коннора, проверяющие отрицали, что эта группа заключённых известна под особым названием.",
+          "en": "As reported by John O’Connor, the inspectors denied that this group of prisoners was known by a special name."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "sources": [
+          "duel-src-late-inmate"
+        ],
+        "date": {
+          "ns": "1890-08-13"
+        },
+        "title": {
+          "ru": "Письмо товарища по работе",
+          "en": "A fellow worker’s letter"
+        },
+        "text": {
+          "ru": "Автор письма утверждает обратное. В тюрьме этих людей знали как ирландских динамитчиков.",
+          "en": "The writer says the opposite. In prison these men were known as the Irish dynamite men."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Доказывает ли прозвище отдельный режим содержания?",
+        "en": "Does a nickname establish a separate prison regime?"
+      },
+      "answer": {
+        "ru": "Письмо оспаривает конкретное утверждение об отсутствии группового имени. Для проверки распорядка потребуются журналы и распоряжения.",
+        "en": "The letter contests the specific denial of a group name. Daily logs and orders would be needed to test differences in treatment."
+      },
+      "limit": {
+        "ru": "Оба голоса опубликованы в одной парламентской речи. Автор письма не назван. Дата и точка обозначают обсуждение в Палате общин.",
+        "en": "One parliamentary speech transmits both voices. The letter writer is unnamed. Date and pin refer to the Commons debate."
+      }
+    },
+    {
+      "id": "duel-late-daly",
+      "decade": 1881,
+      "relation": "interpretation",
+      "grade": "S",
+      "date": {
+        "ns": "1890-08-13"
+      },
+      "place": "art-london",
+      "links": [
+        "art-london",
+        "state-justice"
+      ],
+      "sources": [
+        "duel-src-late-clayton",
+        "duel-src-late-daly"
+      ],
+      "title": {
+        "ru": "Разговор в Чатеме. Предлагали ли условия за показания?",
+        "en": "A Chatham interview. Were terms offered for testimony?"
+      },
+      "text": {
+        "ru": "Другой предмет лондонских слушаний — встреча Джона Дейли с представителем газеты The Times. В комнате присутствовал заместитель начальника тюрьмы.",
+        "en": "Another dispute reached the Commons in London. John Daly had met a representative of The Times in the deputy prison governor’s presence."
+      },
+      "official": {
+        "sources": [
+          "duel-src-late-clayton"
+        ],
+        "date": {
+          "ns": "1890-08-13"
+        },
+        "title": {
+          "ru": "Ответ министра внутренних дел Мэтьюса",
+          "en": "Home Secretary Matthews replies"
+        },
+        "text": {
+          "ru": "Министр ссылается на майора Клейтона. Тот отверг утверждение о попытке склонить Дейли к показаниям неподобающим предложением. Проверяющие сочли жалобу безосновательной.",
+          "en": "The minister cites Major Clayton’s denial of any improper inducement to give evidence. The Visitors rejected the complaint."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "sources": [
+          "duel-src-late-daly"
+        ],
+        "date": {
+          "ns": "1890-08-13"
+        },
+        "title": {
+          "ru": "Свидетельство Джона Дейли",
+          "en": "John Daly’s evidence"
+        },
+        "text": {
+          "ru": "В показаниях, оглашённых О’Коннором, Дейли говорит о предложенных и отвергнутых условиях. Он объясняет, как заключённый мог понять разговор о защите свидетеля.",
+          "en": "In evidence presented by O’Connor, Daly says he was offered terms and rejected them. He explains how a prisoner might understand a discussion of witness protection."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Встреча, предложение, обещание свободы. Какие звенья спорны?",
+        "en": "Meeting, inducement, promise of freedom. Which links are disputed?"
+      },
+      "answer": {
+        "ru": "Участники сходятся в том, что встреча состоялась. Дейли утверждает, что ему предлагали сделку, Клейтон отрицает неправомерное предложение. Именно депутат развивает версию об освобождении.",
+        "en": "Both sides acknowledge the meeting. Daly reports an offer of terms. Clayton denies an improper inducement. It is the MP who develops the release interpretation."
+      },
+      "limit": {
+        "ru": "Дата относится к публикации свидетельств в дебатах. Стенограммы самой встречи в этой паре нет.",
+        "en": "The date identifies the parliamentary airing of the evidence. Neither account is a transcript of the meeting."
+      }
+    },
+    {
+      "id": "duel-late-pullman",
+      "decade": 1891,
+      "relation": "contradiction",
+      "grade": "S",
+      "date": {
+        "ns": "1894-05-11"
+      },
+      "place": "art-chicago",
+      "links": [
+        "art-chicago",
+        "state-justice"
+      ],
+      "sources": [
+        "duel-src-late-pullman",
+        "duel-src-late-pickets"
+      ],
+      "title": {
+        "ru": "Пульман. Зачем триста бастующих остались у завода?",
+        "en": "Pullman. Why did three hundred strikers stay by the works?"
+      },
+      "text": {
+        "ru": "11 мая 1894 года работа остановилась. Люди, объявившие забастовку, дежурили у имущества компании. В федеральном докладе записаны два ответа на вопрос о цели дежурства.",
+        "en": "Work stopped on 11 May 1894. Strikers stood guard at company property. A federal inquiry records two explanations of their purpose."
+      },
+      "official": {
+        "sources": [
+          "duel-src-late-pullman"
+        ],
+        "date": {
+          "year": 1894
+        },
+        "title": {
+          "ru": "Позиция компании в федеральном докладе",
+          "en": "Company position in the federal report"
+        },
+        "text": {
+          "ru": "Компания настаивала, что под видом охраны бастующие стремились помешать другим работникам занять их места.",
+          "en": "The company alleged that protection was a pretext and that the guards intended to keep replacement workers out."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "sources": [
+          "duel-src-late-pickets"
+        ],
+        "date": {
+          "year": 1894
+        },
+        "title": {
+          "ru": "Участники забастовки",
+          "en": "Strikers’ account"
+        },
+        "text": {
+          "ru": "По версии участников, они охраняли предприятие от порчи имущества. Комиссия сочла их объяснение заслуживающим доверия.",
+          "en": "The participants said they were guarding company property against damage. The commission found their account credible."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Чьё объяснение приняла комиссия и какие наблюдения ей помогли?",
+        "en": "Whose explanation did the commission accept and what observations informed it?"
+      },
+      "answer": {
+        "ru": "Комиссия отвергла версию о мнимой охране. Она сослалась на отсутствие зафиксированных разрушений в самом Пульмане и характер дежурств.",
+        "en": "The commission rejected the pretext theory, pointing to the absence of recorded destruction at Pullman itself and how the guards had behaved."
+      },
+      "limit": {
+        "ru": "Здесь пересказ двух сторон в одном докладе. Наблюдения в Пульмане нельзя переносить на всю железнодорожную забастовку.",
+        "en": "One report summarises both sides. Its findings for Pullman do not cover the entire rail strike."
+      }
+    },
+    {
+      "id": "duel-late-gamberg",
+      "decade": 1881,
+      "relation": "scope",
+      "grade": "S",
+      "date": {
+        "year": 1890
+      },
+      "place": "duel-place-late-sakhalin",
+      "links": [
+        "duel-place-late-sakhalin",
+        "letters-chekhov",
+        "letters-island"
+      ],
+      "sources": [
+        "duel-src-late-register",
+        "duel-src-late-gamberg"
+      ],
+      "title": {
+        "ru": "Сахалин. Когда Иуда Гамберг оказался на острове?",
+        "en": "Sakhalin. When did Iuda Gamberg reach the island?"
+      },
+      "text": {
+        "ru": "Двор 305, село Дербинское. Чехов записал имя поселенца, возраст и год прибытия. При сверке со списком округа расходится год.",
+        "en": "Household 305 in Derbinskoye. Chekhov recorded a settler’s name, age and year of arrival. The district roll presents a different chronology."
+      },
+      "official": {
+        "sources": [
+          "duel-src-late-register"
+        ],
+        "date": {
+          "year": 1889
+        },
+        "title": {
+          "ru": "Алфавитный список округа",
+          "en": "Alphabetical district roll"
+        },
+        "text": {
+          "ru": "Гамберг уже числится среди ссыльнопоселенцев Тымовского округа к концу 1889 года.",
+          "en": "Gamberg already appears among the exiled settlers of Tymovsky district by the end of 1889."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "sources": [
+          "duel-src-late-gamberg"
+        ],
+        "date": {
+          "year": 1890
+        },
+        "title": {
+          "ru": "Перепись Антона Чехова",
+          "en": "Anton Chekhov’s census"
+        },
+        "text": {
+          "ru": "В карточке 29-летнего Гамберга указано пребывание на Сахалине с 1890 года. В книге Чехов относит прибытие к собственной поездке.",
+          "en": "The card for Gamberg, aged 29, dates his stay on Sakhalin from 1890. Chekhov places the arrival during his own visit."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Что надо проверить, прежде чем исправлять карточку?",
+        "en": "What needs checking before correcting the card?"
+      },
+      "answer": {
+        "ru": "Версии расходятся на год, если запись в списке означает присутствие. Нужны дата внесения имени, основание записи и документ о прибытии.",
+        "en": "If listing implies physical presence, the dates conflict by a year. Check when and why the name was entered, then look for an arrival record."
+      },
+      "limit": {
+        "ru": "Оба документа приведены в примечании 1978 года. Приписка к округу могла предшествовать поездке. Дня нет.",
+        "en": "The 1978 editorial note reports both records. Administrative assignment may predate travel. Neither entry supplies the day."
+      }
+    },
+    {
+      "id": "duel-late-wheat",
+      "decade": 1881,
+      "relation": "contradiction",
+      "grade": "S",
+      "date": {
+        "os": "1886-10-01",
+        "ns": "1886-10-13"
+      },
+      "place": "duel-place-late-sakhalin",
+      "links": [
+        "duel-place-late-sakhalin",
+        "letters-chekhov",
+        "letters-island"
+      ],
+      "sources": [
+        "duel-src-late-wheat-cert",
+        "duel-src-late-wheat-select"
+      ],
+      "title": {
+        "ru": "Сахалин. Что удостоверяет горсть пшеницы?",
+        "en": "Sakhalin. What can a handful of wheat certify?"
+      },
+      "text": {
+        "ru": "На выставке, открывшейся 1 октября по старому стилю, 13 октября 1886 года по новому, сравнивали урожай двух округов. Поселенец Сычов показал пшеницу.",
+        "en": "An exhibition opening on 1 October Old Style, 13 October 1886 New Style, displayed produce from two districts. A settler named Sychov brought wheat."
+      },
+      "official": {
+        "sources": [
+          "duel-src-late-wheat-cert"
+        ],
+        "date": {
+          "year": 1886
+        },
+        "title": {
+          "ru": "Удостоверение местной власти",
+          "en": "District certificate"
+        },
+        "text": {
+          "ru": "Согласно газетному сообщению, власти удостоверили, что у Сычова с этого урожая 70 пудов пшеницы такого качества.",
+          "en": "According to the newspaper, officials certified that Sychov had harvested 70 poods of wheat of this quality."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "sources": [
+          "duel-src-late-wheat-select"
+        ],
+        "date": {
+          "year": 1886
+        },
+        "title": {
+          "ru": "Репортаж с выставки",
+          "en": "Exhibition report"
+        },
+        "text": {
+          "ru": "Корреспондент оспаривает представительность экспоната. По его сообщению, Сычов выставил специально отобранное зерно.",
+          "en": "The correspondent challenges the sample’s representativeness, reporting that Sychov exhibited specially selected grain."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Какой частью удостоверения нельзя подписать витрину без оговорки?",
+        "en": "Which part of the certificate needs a caveat on the display label?"
+      },
+      "answer": {
+        "ru": "Под вопросом одинаковое качество всех 70 пудов. Отбор образца сам по себе не опровергает вес урожая.",
+        "en": "The dispute concerns uniform quality across all 70 poods. Selection alone leaves total weight unresolved."
+      },
+      "limit": {
+        "ru": "Обе версии дошли в одной газетной выдержке у Чехова. Сам Чехов приехал в 1890 году. Подлинник удостоверения и имя корреспондента здесь отсутствуют.",
+        "en": "Both accounts survive here through one newspaper extract in Chekhov. He arrived in 1890. The certificate itself and the correspondent’s name are absent."
+      }
+    },
+    {
+      "id": "duel-late-forgery",
+      "decade": 1891,
+      "relation": "contradiction",
+      "grade": "S",
+      "date": {
+        "ns": "1896-11-02"
+      },
+      "place": "art-paris",
+      "links": [
+        "art-paris",
+        "state-justice",
+        "inst-bnf"
+      ],
+      "sources": [
+        "duel-src-late-henry-note",
+        "duel-src-late-henry-witness"
+      ],
+      "title": {
+        "ru": "Париж. У письма с подписью Александрина меняется биография",
+        "en": "Paris. A new history for the letter signed Alexandrine"
+      },
+      "text": {
+        "ru": "2 ноября 1896 года майор Анри передал генералу Гонзу записку для служебного досье. Два года спустя её происхождение пришлось проверять заново.",
+        "en": "On 2 November 1896 Major Henry delivered a note to General Gonse for an official file. Two years later its provenance came under renewed scrutiny."
+      },
+      "official": {
+        "sources": [
+          "duel-src-late-henry-note"
+        ],
+        "date": {
+          "ns": "1896-11-02"
+        },
+        "title": {
+          "ru": "Версия при передаче документа",
+          "en": "Provenance on submission"
+        },
+        "text": {
+          "ru": "Анри представил записку как послание одного иностранного агента другому, полученное обычным путём. В июле 1898 года министр прочитал её в Палате депутатов.",
+          "en": "Henry presented it as a message between two foreign agents obtained through the usual channel. In July 1898 the minister read it in the Chamber of Deputies."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "sources": [
+          "duel-src-late-henry-witness"
+        ],
+        "date": {
+          "year": 1898
+        },
+        "title": {
+          "ru": "Свидетели признания Анри",
+          "en": "Witnesses to Henry’s admission"
+        },
+        "text": {
+          "ru": "Кавеньяк, Буадефр и Роже подтвердили, что при них Анри признал подмену. Вместо полученного письма он представил изготовленную им или по его поручению записку.",
+          "en": "Cavaignac, Boisdeffre and Roget confirmed hearing Henry admit substitution. He had replaced the incoming letter with a note he made or had made."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Доказывает ли чтение в парламенте подлинность письма?",
+        "en": "Does a parliamentary reading establish authenticity?"
+      },
+      "answer": {
+        "ru": "В деле оказался подложный текст. Передача через ведомство и публичное оглашение документируют дальнейший путь подделки.",
+        "en": "The filed text was forged. Official handling and public reading document the later circulation of that forgery."
+      },
+      "limit": {
+        "ru": "Доклад 1906 года передаёт показания и отдельно оговаривает, что исполнители отдельных операций достоверно не установлены.",
+        "en": "The 1906 report summarises the testimony and expressly leaves the division of labour unresolved."
+      }
+    },
+    {
+      "id": "duel-late-joigny",
+      "decade": 1851,
+      "relation": "contradiction",
+      "grade": "S",
+      "date": {
+        "ns": "1851-12-08"
+      },
+      "place": "duel-place-late-joigny",
+      "links": [
+        "duel-place-late-joigny",
+        "letters-hugo",
+        "state-paris"
+      ],
+      "sources": [
+        "duel-src-late-joigny-bulletin",
+        "duel-src-late-joigny-letter"
+      ],
+      "title": {
+        "ru": "Жуаньи. Кто ответил на известие о гибели мэра?",
+        "en": "Joigny. Who answered the report of the mayor’s death?"
+      },
+      "text": {
+        "ru": "После переворота из провинции идут сообщения о погибших. В книге 1852 года Виктор Гюго помещает рядом два текста об одном городе.",
+        "en": "After the coup, reports of deaths arrive from the provinces. Victor Hugo’s 1852 book juxtaposes two texts about the same town."
+      },
+      "official": {
+        "sources": [
+          "duel-src-late-joigny-bulletin"
+        ],
+        "date": {
+          "ns": "1851-12-08"
+        },
+        "title": {
+          "ru": "Официальное сообщение в передаче Гюго",
+          "en": "Official notice as quoted by Hugo"
+        },
+        "text": {
+          "ru": "В сообщении от 8 декабря мэр Жуаньи назван среди убитых вместе со священником, супрефектом и жандармами.",
+          "en": "The notice of 8 December lists the mayor of Joigny among those killed alongside the priest, the subprefect and gendarmes."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "sources": [
+          "duel-src-late-joigny-letter"
+        ],
+        "date": {
+          "year": 1852
+        },
+        "title": {
+          "ru": "Ответ мэра, опубликованный у Гюго",
+          "en": "The mayor’s reply as published by Hugo"
+        },
+        "text": {
+          "ru": "В открытом письме автор отрицает кровопролитие и угрозы жизни в Жуаньи. По словам Гюго, автором был сам мэр.",
+          "en": "The letter denies bloodshed or threats to life in Joigny. Hugo identifies its writer as the mayor himself."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Что опровергает уже сам факт ответа, если авторство верно?",
+        "en": "What does the mere act of replying disprove if the attribution holds?"
+      },
+      "answer": {
+        "ru": "Мэр пережил событие, в котором его объявили погибшим. Судьбу каждого из прочих названных людей нужно проверять отдельно.",
+        "en": "The mayor survived the incident in which he was reported dead. Each other reported death still needs separate verification."
+      },
+      "limit": {
+        "ru": "Две цифровые версии одной книги. Год ответа обозначен по публикации у Гюго. Отдельные экземпляры бюллетеня и письма не сверены.",
+        "en": "Both digital editions reproduce the same book. The reply is dated here by Hugo’s publication. The original notice and letter have not been checked separately."
+      }
+    },
+    {
+      "id": "duel-late-balaklava",
+      "decade": 1851,
+      "relation": "contradiction",
+      "grade": "S",
+      "date": {
+        "os": "1854-10-13",
+        "ns": "1854-10-25"
+      },
+      "place": "duel-place-late-balaklava",
+      "links": [
+        "duel-place-late-balaklava",
+        "letters-sevastopol",
+        "state-sevastopol-bay"
+      ],
+      "sources": [
+        "duel-src-late-raglan",
+        "duel-src-late-lucan"
+      ],
+      "title": {
+        "ru": "Балаклава. Оставляло ли письмо выбор?",
+        "en": "Balaklava. Did the written message leave a choice?"
+      },
+      "text": {
+        "ru": "После событий 13 октября по старому стилю, 25 октября 1854 года по новому, два британских командира спорят об ответственности за потери Лёгкой бригады.",
+        "en": "Following the events of 13 October Old Style, 25 October 1854 New Style, two British commanders dispute responsibility for the Light Brigade’s losses."
+      },
+      "official": {
+        "sources": [
+          "duel-src-late-raglan"
+        ],
+        "date": {
+          "os": "1854-12-04",
+          "ns": "1854-12-16"
+        },
+        "title": {
+          "ru": "Донесение лорда Раглана",
+          "en": "Lord Raglan’s dispatch"
+        },
+        "text": {
+          "ru": "Раглан настаивает, что замысел и записка не обязывали Лукана принять именно это решение. Он прямо обвиняет адресата в ошибочном прочтении.",
+          "en": "Raglan insists that neither his intention nor the written note required Lucan to take this particular decision. He explicitly blames the recipient’s reading."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "sources": [
+          "duel-src-late-lucan"
+        ],
+        "date": {
+          "os": "1854-11-18",
+          "ns": "1854-11-30"
+        },
+        "title": {
+          "ru": "Письмо лорда Лукана",
+          "en": "Lord Lucan’s letter"
+        },
+        "text": {
+          "ru": "Лукан признаёт свои возражения, но пишет, что совокупность записки и слов посыльного не оставляла ему выбора. Отказ он счёл бы прямым неповиновением.",
+          "en": "Lucan acknowledges his objections but says the note and messenger’s words together left no choice. He would have considered refusal outright disobedience."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Какая часть разногласия доступна текстологу?",
+        "en": "Which part of this disagreement can a textual critic check?"
+      },
+      "answer": {
+        "ru": "Обязательность решения для Раглана отсутствует, для Лукана она несомненна. Можно сверить письменные формулировки и отличить их от того, что участник приписывает посыльному.",
+        "en": "Raglan denies the decision was compulsory. Lucan insists it was. Compare the written wording separately from what the recipient recalls the messenger saying."
+      },
+      "limit": {
+        "ru": "Письма напечатаны в отчётах Палаты лордов в марте 1855 года. Оригинальные британские даты даны по новому стилю.",
+        "en": "The letters appear in the Lords debates of March 1855. The original British dates are Gregorian."
+      }
+    },
+    {
+      "id": "duel-late-sand-creek",
+      "decade": 1861,
+      "relation": "contradiction",
+      "grade": "S",
+      "date": {
+        "ns": "1864-11-29"
+      },
+      "place": "duel-place-late-sand-creek",
+      "links": [
+        "duel-place-late-sand-creek",
+        "state-justice"
+      ],
+      "sources": [
+        "duel-src-late-chivington",
+        "duel-src-late-smith",
+        "duel-src-late-sand-date",
+        "duel-src-late-sand-transcript"
+      ],
+      "title": {
+        "ru": "Сэнд-Крик. Какого цвета был второй флаг?",
+        "en": "Sand Creek. What colour was the second flag?"
+      },
+      "text": {
+        "ru": "Рассвет 29 ноября 1864 года в поселении шайеннов и арапахо. В двух свидетельствах о резне расходится легко проверяемая на первый взгляд деталь.",
+        "en": "Daybreak on 29 November 1864 in a Cheyenne and Arapaho camp. Two accounts of the massacre diverge on a detail that might seem easy to check."
+      },
+      "official": {
+        "sources": [
+          "duel-src-late-chivington",
+          "duel-src-late-sand-date",
+          "duel-src-late-sand-transcript"
+        ],
+        "date": {
+          "year": 1865,
+          "month": 6
+        },
+        "title": {
+          "ru": "Версия командующего Джона Чивингтона",
+          "en": "Commander John Chivington’s account"
+        },
+        "text": {
+          "ru": "В оправдание своих действий полковник категорически утверждал, что белого флага не поднимали.",
+          "en": "Defending his conduct, the colonel stated categorically that no white flag went up."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "sources": [
+          "duel-src-late-smith"
+        ],
+        "date": {
+          "ns": "1865-03-14"
+        },
+        "title": {
+          "ru": "Джон С. Смит перед комитетом Конгресса",
+          "en": "John S. Smith before a congressional committee"
+        },
+        "text": {
+          "ru": "Смит, ночевавший в поселении, показал под присягой, что вождь Чёрный Котёл поднял над своим жилищем американский флаг с небольшим белым флагом под ним.",
+          "en": "Smith, who had stayed in the camp overnight, testified under oath that Black Kettle raised a US flag above his lodge with a small white flag tied beneath it."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Чем различаются утверждения «не видел» и «не было»?",
+        "en": "How does “I did not see it” differ from “it was absent”?"
+      },
+      "answer": {
+        "ru": "Полковник отрицает наличие флага. Смит называет и человека, и расположение флагов. Эти версии несовместимы. Из них нельзя установить, кто именно видел оба флага.",
+        "en": "The colonel denies the flag was raised. Smith names the person and describes the arrangement. These accounts conflict. They cannot identify everyone who saw both flags."
+      },
+      "limit": {
+        "ru": "Смит отвечал под присягой в марте 1865 года. Командир изложил оправдание в июньской брошюре. Доступны публикации текстов. Проверки оригиналов рукописей не было.",
+        "en": "Smith testified under oath in March 1865. The commander defended his conduct in a June pamphlet. These are published texts. The original manuscripts have not been checked."
+      }
+    },
+    {
+      "id": "duel-late-anthony",
+      "decade": 1871,
+      "relation": "contradiction",
+      "grade": "S",
+      "date": {
+        "ns": "1872-11-05"
+      },
+      "place": "duel-place-late-rochester",
+      "links": [
+        "duel-place-late-rochester",
+        "state-justice"
+      ],
+      "sources": [
+        "duel-src-late-hunt",
+        "duel-src-late-anthony"
+      ],
+      "title": {
+        "ru": "Рочестер. Чей голос попал в урну?",
+        "en": "Rochester. Whose vote went into the box?"
+      },
+      "text": {
+        "ru": "В первом избирательном участке восьмого округа приняли бюллетень Сьюзен Энтони. В июне 1873 года в Канандейгуа судили избирательницу. Протоколы вышли в Рочестере в 1874 году.",
+        "en": "Election inspectors accepted Susan B. Anthony’s ballot in the first district of Rochester’s eighth ward. She went on trial in Canandaigua in June 1873. The proceedings appeared in Rochester in 1874."
+      },
+      "official": {
+        "sources": [
+          "duel-src-late-hunt"
+        ],
+        "date": {
+          "year": 1873,
+          "month": 6
+        },
+        "title": {
+          "ru": "Решение судьи Уорда Ханта",
+          "en": "Judge Ward Hunt’s ruling"
+        },
+        "text": {
+          "ru": "В изложении Ханта право голоса даёт конституция штата. Федеральное гражданство само по себе такого права Энтони не обеспечивало. Судья предписал обвинительный вердикт.",
+          "en": "Hunt held that the franchise derived from the state constitution. Federal citizenship alone gave Anthony no such entitlement. He directed a guilty verdict."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "sources": [
+          "duel-src-late-anthony"
+        ],
+        "date": {
+          "year": 1873,
+          "month": 6
+        },
+        "title": {
+          "ru": "Энтони перед вынесением наказания",
+          "en": "Anthony before sentencing"
+        },
+        "text": {
+          "ru": "Энтони настаивала, что на участке воспользовалась своим правом гражданки США. Суд, по её словам, лишил её важнейшей гражданской привилегии.",
+          "en": "Anthony insisted she had exercised her right to vote as a US citizen. In her account the court had denied her a fundamental privilege of citizenship."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Какой факт стороны признают и в чём исключают друг друга?",
+        "en": "Which fact is common ground and which claims are incompatible?"
+      },
+      "answer": {
+        "ru": "Энтони проголосовала. Для судьи у неё не было на это права, для неё самой такое право уже следовало из гражданства.",
+        "en": "Anthony voted. The judge held that she had no right to do so. She maintained that her citizenship already entitled her to vote."
+      },
+      "limit": {
+        "ru": "Это правовой конфликт 1873 года. Две цифровые копии передают выступления разных участников одного издания. На карте отмечен город голосования.",
+        "en": "This is a legal disagreement in 1873. The two digital copies transmit different speakers from one publication. The map locates the voting city."
+      }
+    },
+    {
+      "id": "duel-late-martin",
+      "decade": 1881,
+      "relation": "interpretation",
+      "grade": "S",
+      "date": {
+        "ns": "1883-01-19"
+      },
+      "place": "art-lyon",
+      "links": [
+        "art-lyon",
+        "state-justice",
+        "art-paris"
+      ],
+      "sources": [
+        "duel-src-late-lyon-charge",
+        "duel-src-late-martin",
+        "duel-src-late-kropotkin-lyon"
+      ],
+      "title": {
+        "ru": "Лион. Местный кружок и Интернационал",
+        "en": "Lyon. A local group and the International"
+      },
+      "text": {
+        "ru": "В январе 1883 года Gazette des tribunaux печатает отчёты о процессе шестидесяти шести. Пьер Мартен открыто говорит о своей группе в городе Вьен. Как далеко простирается это признание?",
+        "en": "In January 1883 the Gazette des tribunaux reports the Trial of the Sixty-Six. Pierre Martin speaks openly about his group in Vienne. How far does his admission go?"
+      },
+      "official": {
+        "sources": [
+          "duel-src-late-lyon-charge"
+        ],
+        "date": {
+          "ns": "1883-01-19"
+        },
+        "title": {
+          "ru": "Обвинение и приговор суда первой инстанции",
+          "en": "Charges and trial court judgment"
+        },
+        "text": {
+          "ru": "Мартен назван в обвинении о принадлежности к международной ассоциации или действиях по вступлению в неё. 19 января суд приговорил его к четырём годам заключения.",
+          "en": "Martin was named in the charge of affiliation or acts of affiliation to an international association. On 19 January the court sentenced him to four years in prison."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "sources": [
+          "duel-src-late-martin",
+          "duel-src-late-kropotkin-lyon"
+        ],
+        "date": {
+          "ns": "1883-01-16"
+        },
+        "title": {
+          "ru": "Пьер Мартен в суде",
+          "en": "Pierre Martin in court"
+        },
+        "text": {
+          "ru": "Мартен отвергает принадлежность к Интернационалу. Попытки его восстановить, по словам Мартена, не удались. Подсудимый Кропоткин впоследствии вспомнил и об ответе полицейского по тому же вопросу.",
+          "en": "Martin denies membership in the International. In his view attempts at revival had failed. Fellow defendant Kropotkin later recalled a police witness addressing the same issue."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Какая связь установлена собственными словами Мартена?",
+        "en": "Which affiliation does Martin acknowledge in his own words?"
+      },
+      "answer": {
+        "ru": "Он признаёт участие в местной группе и переписку. Он отрицает именно международную принадлежность, по обвинению в которой вынесен приговор.",
+        "en": "He acknowledges local membership and correspondence. He rejects precisely the international affiliation alleged in the case that led to his conviction."
+      },
+      "limit": {
+        "ru": "Газета сокращает судебные речи. Дополнительный рассказ Кропоткина читаем по лондонскому изданию 1906 года. Здесь рассмотрена только первая инстанция. Обвинение допускало и действия по вступлению. По одной мере наказания нельзя установить, какое основание суд счёл доказанным.",
+        "en": "The newspaper abridges the speeches. Kropotkin’s supplementary account comes from the London edition of 1906. This entry concerns only the first trial. The charge also covered steps towards affiliation. The sentence alone does not establish which ground the court accepted."
+      }
+    },
+    {
+      "id": "duel-late-polyakov",
+      "decade": 1871,
+      "relation": "contradiction",
+      "grade": "S",
+      "date": {
+        "year": 1874
+      },
+      "place": "art-spb",
+      "links": [
+        "art-spb",
+        "state-justice",
+        "state-alexander-ii"
+      ],
+      "sources": [
+        "duel-src-late-polyakov-file",
+        "duel-src-late-polyakov"
+      ],
+      "title": {
+        "ru": "Петербург. Конверт и записка написаны разными карандашами",
+        "en": "St Petersburg. One envelope, two pencils"
+      },
+      "text": {
+        "ru": "Прокурор показал Петру Кропоткину записку в конверте на имя Ивана Полякова. В описи публикации сохранились разные номера листов. Кому предназначалась записка?",
+        "en": "A prosecutor showed Peter Kropotkin a note inside an envelope addressed to Ivan Polyakov. The published archival description assigns separate folios to the items. Who was the note meant for?"
+      },
+      "official": {
+        "sources": [
+          "duel-src-late-polyakov-file",
+          "duel-src-late-polyakov"
+        ],
+        "date": {
+          "year": 1874
+        },
+        "title": {
+          "ru": "Версия прокурора в рассказе о допросе",
+          "en": "The prosecutor’s version in the interrogation account"
+        },
+        "text": {
+          "ru": "Прокурор связал записку с конвертом и, по воспоминаниям допрашиваемого, сослался на подтверждение Полякова. Фамилия действительно есть на конверте, л. 4.",
+          "en": "The prosecutor linked the enclosure to the envelope and, according to the man questioned, claimed Polyakov had confirmed it. The name does appear on the envelope, folio 4."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "sources": [
+          "duel-src-late-polyakov"
+        ],
+        "date": {
+          "year": 1878
+        },
+        "title": {
+          "ru": "Ответ Кропоткина и его встреча с Поляковым",
+          "en": "Kropotkin’s reply and meeting with Polyakov"
+        },
+        "text": {
+          "ru": "Автор отверг адресацию. По его словам, записку нашли в книге, а конверт в кармане старого пальто. В 1878 году Поляков, как вспоминал Кропоткин, отрицал знакомство с запиской.",
+          "en": "The writer rejected the attribution. He said the note came from a book and the envelope from an old coat pocket. In 1878 Polyakov, as recalled by Kropotkin, denied knowing the note."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Что доказывает номер листа и чего не доказывает соседство двух предметов?",
+        "en": "What does a folio number prove, and what can adjacency alone never establish?"
+      },
+      "answer": {
+        "ru": "Прокурор и автор расходятся в том, признавал ли Поляков записку. Описание фиксирует два предмета в одном деле. У самой записки на л. 3 нет имени адресата.",
+        "en": "The prosecutor and writer disagree on whether Polyakov acknowledged the note. The description records two objects in one file. The note on folio 3 names no recipient."
+      },
+      "limit": {
+        "ru": "Обе реплики переданы мемуаристом. Заявление Полякова не предъявлено. Архивный шифр взят из публикации. Год второго голоса относится к встрече, английское издание вышло в 1906 году.",
+        "en": "One memoir conveys both voices. No declaration by Polyakov is produced. The shelfmark comes from a transcription. The second date marks the meeting. The English edition appeared in 1906."
+      }
+    },
+    {
+      "id": "duel-check-parnell",
+      "decade": 1881,
+      "relation": "contradiction",
+      "date": {
+        "ns": "1887-04-18"
+      },
+      "place": "science-london",
+      "links": [
+        "science-london"
+      ],
+      "grade": "S",
+      "title": {
+        "ru": "Лондон. Чья подпись под письмом от 15 мая?",
+        "en": "London. Whose signature is on the letter of 15 May?"
+      },
+      "text": {
+        "ru": "На стол Палаты общин кладут номер The Times. Из него вслух читают письмо с датой 15 мая 1882 года и редакционную статью. У Чарльза Стюарта Парнелла есть способ проверить подпись по старой переписке.",
+        "en": "A copy of The Times is laid before the Commons. The letter dated 15 May 1882 and the editorial are read aloud. Charles Stewart Parnell has a way of checking the signature against old correspondence."
+      },
+      "official": {
+        "date": {
+          "ns": "1887-04-18"
+        },
+        "sources": [
+          "duel-src-check-times"
+        ],
+        "title": {
+          "ru": "Атрибуция The Times в парламентской записи",
+          "en": "The Times attribution in the parliamentary record"
+        },
+        "text": {
+          "ru": "Редакция представляет изображение как факсимиле письма Парнелла. Именно так газета назвала отправителя 18 апреля 1887 года. Текст воспроизведён в протоколе заседания 11 февраля 1890 года.",
+          "en": "The editorial presents the image as a facsimile of a letter from Parnell. That was the newspaper’s attribution on 18 April 1887. The text appears in the record of the sitting of 11 February 1890."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "date": {
+          "ns": "1888-07-06"
+        },
+        "sources": [
+          "duel-src-check-parnell"
+        ],
+        "title": {
+          "ru": "Парнелл о двух формах своей подписи",
+          "en": "Parnell on two forms of his signature"
+        },
+        "text": {
+          "ru": "Парнелл отрицает, что подписывал письмо, поручал его написать или знал о нём. В переписке с агентом он узнал образец подписи, которым, по его словам, перестал пользоваться в конце 1879 года.",
+          "en": "Parnell denies signing, authorising or knowing of the letter. In correspondence with his agent he recognised a form of signature he said he had stopped using at the end of 1879."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Почему для проверки нужны датированные письма по обе стороны 1879 года? Чем различаются даты письма, публикации и чтения в палате?",
+        "en": "Why look for dated letters from both sides of 1879? How do the dates on the letter, in the newspaper and in the Commons record differ?"
+      },
+      "answer": {
+        "ru": "Газета приписала письмо Парнеллу, а он исключил и подпись, и поручение. Серия подлинных писем позволила бы проверить смену подписи до 1882 года. Дата на листе предшествует публикации 1887 года, которую в палате зачитали в 1890-м.",
+        "en": "The newspaper attributed the letter to Parnell. He denied both signing and authorising it. A run of genuine letters could test whether his signature changed before 1882. The date on the sheet precedes the 1887 publication read to the House in 1890."
+      },
+      "limit": {
+        "ru": "По словам Уильяма Харкорта в 1890 году, газета уже не оспаривала подделку. Само воспроизведение текста в Hansard не позволяет исследовать почерк или установить изготовителя подделки.",
+        "en": "William Harcourt reported in 1890 that the newspaper no longer disputed the forgery. The Hansard transcription alone cannot support a handwriting examination or identify the forger."
+      },
+      "sources": [
+        "duel-src-check-times",
+        "duel-src-check-parnell"
+      ]
+    },
+    {
+      "id": "duel-check-restelli",
+      "decade": 1811,
+      "relation": "contradiction",
+      "date": {
+        "ns": "1820-09-04"
+      },
+      "place": "science-london",
+      "links": [
+        "science-london"
+      ],
+      "grade": "S",
+      "title": {
+        "ru": "Лондон. Предлагал ли Рестелли деньги за показания?",
+        "en": "London. Did Restelli offer money for testimony?"
+      },
+      "text": {
+        "ru": "В деле королевы Каролины лорды дважды слышат вопрос о вознаграждении. В сентябре его задают Джузеппе Рестелли, в октябре — человеку, который говорит, что получил такое предложение.",
+        "en": "In Queen Caroline’s case the Lords hear a question about payment twice. In September it is put to Giuseppe Restelli, in October to a man who says he received such an offer."
+      },
+      "official": {
+        "date": {
+          "ns": "1820-09-04"
+        },
+        "sources": [
+          "duel-src-check-restelli"
+        ],
+        "title": {
+          "ru": "Ответ курьера Джузеппе Рестелли под присягой",
+          "en": "Courier Giuseppe Restelli under oath"
+        },
+        "text": {
+          "ru": "На вопрос, предлагал ли он кому-либо деньги за приезд в качестве свидетеля, Рестелли отвечает отрицательно. Вопрос относится ко всем, кого он приглашал.",
+          "en": "Asked whether he had offered anyone money to come as a witness, Restelli says he had not. The question covers everyone he approached."
+        },
+        "grade": "S"
+      },
+      "witness": {
+        "date": {
+          "ns": "1820-10-14"
+        },
+        "sources": [
+          "duel-src-check-pomi"
+        ],
+        "title": {
+          "ru": "Филиппо Поми о втором разговоре",
+          "en": "Filippo Pomi on a second conversation"
+        },
+        "text": {
+          "ru": "На вопрос о денежном предложении Поми отвечает утвердительно и уточняет, что речь шла о другом дне. Передавая слова Рестелли, он вспоминает обещание большого подарка, если даст показания против принцессы.",
+          "en": "Pomi answers the question about an offer of money in the affirmative and specifies that it was on another day. Recalling Restelli’s words, he describes a promise of a large gift if he testified against the princess."
+        },
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Достаточно ли одного примера, чтобы опровергнуть общее отрицание? Сопоставьте первый ответ Поми о деньгах со словами, которые он приписывает курьеру.",
+        "en": "Can one witness disprove a denial covering everyone? Compare Pomi’s initial affirmative answer with the words he attributes to the courier."
+      },
+      "answer": {
+        "ru": "Ответы о предложении денег несовместимы. Поми называет себя исключением из общего отрицания Рестелли. В подробном пересказе он называет награду подарком. Для проверки денежной формы обещания нужны дополнительные сведения.",
+        "en": "The answers about an offer of money conflict. Pomi presents himself as a counterexample to Restelli’s blanket denial. His fuller account calls the reward a gift. More evidence is needed to confirm that money was specified."
+      },
+      "limit": {
+        "ru": "Даты и лондонская точка относятся к допросам. Оба ответа прошли через переводчика. Ни сумма, ни передача денег этими показаниями не установлены.",
+        "en": "The dates and the London pin mark the hearings. Both replies went through an interpreter. They establish neither an amount nor a transfer of money."
+      },
+      "sources": [
+        "duel-src-check-restelli",
+        "duel-src-check-pomi"
+      ]
+    },
+    {
+      "id": "duel-peterloo",
+      "date": {
+        "ns": "1819-08-16"
+      },
+      "decade": 1811,
+      "relation": "contradiction",
+      "place": "duel-place-manchester",
+      "grade": "S",
+      "links": [
+        "duel-place-manchester",
+        "duel-early-spa"
+      ],
+      "sources": [
+        "duel-peterloo-minister",
+        "duel-peterloo-investigation",
+        "duel-peterloo-spinner"
+      ],
+      "title": {
+        "ru": "Питерлоо. Удалось ли прочитать требование разойтись?",
+        "en": "Peterloo. Was the proclamation interrupted?"
+      },
+      "text": {
+        "ru": "Представьте, как звучит один голос у окна перед огромной площадью. Чтение предписания, его слышимость и помеха чтецу оставляют в документах разные следы.",
+        "en": "Imagine a single voice at a window above the crowd. Reading a proclamation, hearing it and interrupting the reader leave different traces in the records."
+      },
+      "official": {
+        "title": {
+          "ru": "Каслри объясняет действия магистратов",
+          "en": "Castlereagh explains the magistrates’ actions"
+        },
+        "date": {
+          "ns": "1819-11-23"
+        },
+        "grade": "V",
+        "sources": [
+          "duel-peterloo-minister"
+        ],
+        "text": {
+          "ru": "Министр говорит о чтении из окна и о второй попытке среди людей. По его словам, пытавшегося читать магистрата сбили с ног и затоптали.",
+          "en": "The minister describes a reading from a window and another attempt in the crowd. He says the second magistrate was trampled while attempting to read."
+        }
+      },
+      "witness": {
+        "title": {
+          "ru": "Возражение Лэма и показание прядильщика",
+          "en": "Lamb’s objection and a spinner’s testimony"
+        },
+        "date": {
+          "ns": "1819-11-26"
+        },
+        "grade": "S",
+        "sources": [
+          "duel-peterloo-investigation",
+          "duel-peterloo-spinner"
+        ],
+        "text": {
+          "ru": "Джордж Лэм заявляет, что ни одному магистрату не помешали читать. Он расспрашивал людей после собрания. На дознании 27 сентября участник собрания Уильям Гаррисон сказал лишь, что сам на поле чтения не слышал.",
+          "en": "George Lamb says no magistrate was interrupted. He collected information after the meeting. At the inquest on 27 September William Harrison, who was present, said only that he heard no reading on the field."
+        }
+      },
+      "prompt": {
+        "ru": "Кто прямо отрицает помеху, а кто сообщает о собственном слуховом опыте? Можно ли по одному показанию восстановить весь эпизод?",
+        "en": "Who denies an interruption and who describes what he could hear? Can a single deposition settle the dispute?"
+      },
+      "answer": {
+        "ru": "Сообщения Каслри и Лэма о помехе несовместимы. Оба говорят в парламенте со слов других. Гаррисон разделяет слухи о Нью-Кроссе и то, что слышал сам.",
+        "en": "Castlereagh and Lamb contradict one another about an interruption. Both speak second-hand in Parliament. Harrison distinguishes a report about New Cross from his own experience."
+      },
+      "limit": {
+        "ru": "Гаррисон мог не слышать даже состоявшееся чтение. Дата второй колонки относится к выступлению Лэма, показание Гаррисона дано раньше.",
+        "en": "A reading could have been inaudible to Harrison. The second date belongs to Lamb’s speech. Harrison’s testimony came earlier."
+      }
+    },
+    {
+      "id": "duel-museum-kremlin",
+      "decade": 1811,
+      "relation": "contradiction",
+      "date": {
+        "os": "1812-10-11",
+        "ns": "1812-10-23"
+      },
+      "place": "art-moscow-city",
+      "links": [
+        "state-alexander-i",
+        "inst-kremlin",
+        "art-moscow-city"
+      ],
+      "grade": "S",
+      "title": {
+        "ru": "Кремль. Что осталось от Арсенала?",
+        "en": "The Kremlin. How much of the Arsenal survived?"
+      },
+      "text": {
+        "ru": "В бюллетене на три пункта перечня приходится одно общее заключение. Московский генерал-губернатор отдельно оценивает, насколько пострадал Арсенал.",
+        "en": "A single conclusion covers three entries in the bulletin. The governor-general of Moscow singles out the Arsenal in his reckoning."
+      },
+      "official": {
+        "grade": "S",
+        "date": {
+          "os": "1812-10-11",
+          "ns": "1812-10-23"
+        },
+        "title": {
+          "ru": "26-й бюллетень Великой армии из Боровска",
+          "en": "Grande Armée, Bulletin 26 from Borovsk"
+        },
+        "text": {
+          "ru": "Перечислив Арсенал, казармы и склады, бюллетень подводит итог словами «tout a été détruit» — всё уничтожено.",
+          "en": "After listing the Arsenal, barracks and stores, the bulletin concludes that everything was destroyed."
+        },
+        "sources": [
+          "duel-src-museum-bulletin26"
+        ]
+      },
+      "witness": {
+        "grade": "S",
+        "date": {
+          "year": 1812
+        },
+        "title": {
+          "ru": "Фёдор Ростопчин в письме Александру I",
+          "en": "Fyodor Rostopchin writing to Alexander I"
+        },
+        "text": {
+          "ru": "Ростопчин сообщает, что сразу по возвращении в Москву отправился в Кремль. В его перечне разрушений стоит «Половина Арсенала».",
+          "en": "Rostopchin says he went straight to the Kremlin on his return to Moscow. His account lists half of the Arsenal as destroyed."
+        },
+        "sources": [
+          "duel-src-museum-rost",
+          "duel-src-museum-edition"
+        ]
+      },
+      "prompt": {
+        "ru": "Найдите одно и то же здание в обоих перечнях. Какое слово во французской фразе не оставляет места для сохранившейся части?",
+        "en": "Locate the same building in both lists. Which French word leaves no room for a surviving section?"
+      },
+      "answer": {
+        "ru": "Слово tout распространяет вывод на весь перечень. При буквальном чтении это противоречит оценке Ростопчина, у которого разрушена половина здания.",
+        "en": "Tout extends the conclusion to the entire list. Read literally, it conflicts with Rostopchin’s report that half the building was destroyed."
+      },
+      "limit": {
+        "ru": "Половина — оценка после осмотра. У нас нет обмеров. Дата события взята из французского бюллетеня, старый стиль вычислен. В опубликованном русском отрывке письма день не указан. Автограф не проверен.",
+        "en": "Half is an estimate following a visit. No measurements are supplied. The event date follows the French bulletin with an Old Style equivalent calculated here. The Russian extract gives no day for the letter. The autograph has not been checked."
+      },
+      "sources": [
+        "duel-src-museum-bulletin26",
+        "duel-src-museum-rost",
+        "duel-src-museum-edition"
+      ]
+    },
+    {
+      "id": "duel-museum-borisov",
+      "decade": 1811,
+      "relation": "contradiction",
+      "date": {
+        "os": "1812-11-15",
+        "ns": "1812-11-27"
+      },
+      "place": "duel-place-museum-borisov",
+      "links": [
+        "duel-place-museum-borisov",
+        "state-alexander-i",
+        "letters-war-peace"
+      ],
+      "grade": "S",
+      "title": {
+        "ru": "Ночь у Борисова. Кто добрался до Виктора?",
+        "en": "Night near Barysaw. Who reached Victor?"
+      },
+      "text": {
+        "ru": "Вечером из Борисова выходит последняя часть дивизии Партуно. Одно существительное меняет масштаб того, что произошло за ночь.",
+        "en": "The last unit of Partouneaux’s division leaves Barysaw in the evening. A single noun changes the scale of the night’s events."
+      },
+      "official": {
+        "grade": "S",
+        "date": {
+          "os": "1812-11-21",
+          "ns": "1812-12-03"
+        },
+        "title": {
+          "ru": "29-й бюллетень Великой армии из Молодечно",
+          "en": "Grande Armée, Bulletin 29 from Molodechno"
+        },
+        "text": {
+          "ru": "Бюллетень называет арьергард дивизии «Une brigade». По этой версии бригада вышла в семь вечера и прибыла между десятью и одиннадцатью.",
+          "en": "The bulletin calls the division’s rearguard a brigade. In this account the brigade left at seven in the evening and arrived between ten and eleven."
+        },
+        "sources": [
+          "duel-src-museum-bulletin29"
+        ]
+      },
+      "witness": {
+        "grade": "S",
+        "date": {
+          "year": 1825
+        },
+        "title": {
+          "ru": "Филипп Поль де Сегюр. Проверка по мемуарам Армана де Коленкура",
+          "en": "Philippe-Paul de Ségur, checked against Armand de Caulaincourt’s memoirs"
+        },
+        "text": {
+          "ru": "Сегюр пишет, что из всей дивизии вышел только «un seul bataillon», и описывает прибытие к Виктору. Коленкур прямо называет пришедшую ночью к герцогу Беллунскому часть арьергардным батальоном.",
+          "en": "Ségur says only a single battalion escaped from the whole division and describes its arrival at Victor’s headquarters. Caulaincourt calls the unit that reached the Duke of Belluno that night a rearguard battalion."
+        },
+        "sources": [
+          "duel-src-museum-segur",
+          "duel-src-museum-caulaincourt"
+        ]
+      },
+      "prompt": {
+        "ru": "У Виктора был титул герцога Беллунского. Используйте это совпадение и роль арьергарда, чтобы сопоставить две версии. На каком слове они расходятся?",
+        "en": "Victor held the title Duke of Belluno. Match the accounts by that title and the role of the rearguard. Which noun changes?"
+      },
+      "answer": {
+        "ru": "Бюллетень сообщает о прибытии бригады. У Сегюра из дивизии сумел выйти единственный батальон. Коленкур связывает именно батальон с ночным приходом арьергарда к тому же командиру.",
+        "en": "The bulletin reports the arrival of a brigade. Ségur says only one battalion got through. Caulaincourt explicitly links a battalion to the arrival of the rearguard that night under the same commander."
+      },
+      "limit": {
+        "ru": "Спор касается названия и уровня подразделения. По ним нельзя вычислить число людей. Сегюр и Коленкур участвовали в кампании. Коленкур оговаривает, что подробности выяснились позже. 27 ноября — вечер выхода, 3 декабря — дата бюллетеня, 1825 — год тома Сегюра. Старый стиль вычислен.",
+        "en": "The dispute concerns the unit’s designation and level. Neither yields a headcount. Both authors were campaign participants. Caulaincourt notes that details emerged later. The departure was on 27 November, the bulletin is dated 3 December and the Ségur volume appeared in 1825. Old Style dates are conversions."
+      },
+      "sources": [
+        "duel-src-museum-bulletin29",
+        "duel-src-museum-segur",
+        "duel-src-museum-caulaincourt",
+        "duel-src-museum-bellune"
+      ]
+    },
+    {
+      "id": "duel-hc-salisbury",
+      "decade": 1881,
+      "relation": "contradiction",
+      "grade": "S",
+      "date": {
+        "ns": "1884-07-11"
+      },
+      "place": "art-london",
+      "links": [
+        "art-london",
+        "duel-hc-cashel"
+      ],
+      "sources": [
+        "duel-src-hc-salisbury-official",
+        "duel-src-hc-salisbury-witness"
+      ],
+      "title": {
+        "ru": "Лондон. Чьи слова напечатала The Times?",
+        "en": "London. Whose words did The Times report?"
+      },
+      "text": {
+        "ru": "В Палате общин лорд Рэндольф Черчилль ссылается на две строки газетного отчёта о встрече либералов накануне. Премьер Уильям Гладстон тут же поправляет его. Спор касается одной фразы о перераспределении мест в парламенте.",
+        "en": "In the Commons Lord Randolph Churchill cites two lines in a newspaper report of the previous day’s Liberal meeting. Prime Minister William Gladstone immediately challenges him. Their dispute turns on a phrase about redistributing parliamentary seats."
+      },
+      "official": {
+        "title": {
+          "ru": "Уильям Гладстон о собственной речи",
+          "en": "William Gladstone on his own speech"
+        },
+        "text": {
+          "ru": "Гладстон признаёт точность отчёта в целом, но прямо отрицает, что приписал Солсбери именно такой ответ на предложение. «I never conveyed anything of the kind.»",
+          "en": "Gladstone calls the report generally accurate but explicitly denies having attributed that particular reply to Salisbury. “I never conveyed anything of the kind.”"
+        },
+        "sources": [
+          "duel-src-hc-salisbury-official"
+        ],
+        "grade": "V",
+        "date": {
+          "ns": "1884-07-11"
+        }
+      },
+      "witness": {
+        "title": {
+          "ru": "Рэндольф Черчилль о газетной передаче",
+          "en": "Randolph Churchill on the press account"
+        },
+        "text": {
+          "ru": "По версии Черчилля, Гладстон сказал либералам, что Солсбери отверг предложение, поскольку не мог обсуждать перераспределение мест с петлёй на шее. После возражения премьера Черчилль ссылается на The Times и на точность работы стенографа.",
+          "en": "Churchill says Gladstone told the Liberals that Salisbury rejected the offer because he could not discuss redistribution “with a rope round his neck”. Challenged, Churchill invokes The Times and the shorthand writer’s accuracy."
+        },
+        "sources": [
+          "duel-src-hc-salisbury-witness"
+        ],
+        "grade": "S",
+        "date": {
+          "ns": "1884-07-11"
+        }
+      },
+      "prompt": {
+        "ru": "Что проверять в записи вчерашней встречи, если выражение могло звучать и раньше?",
+        "en": "If the expression had been used before, what needs checking in the previous day’s meeting record?"
+      },
+      "answer": {
+        "ru": "Вопрос в том, представил ли Гладстон эти слова как конкретный ответ Солсбери на предложение. Черчилль утверждает, что представил. Гладстон это отвергает. Найти похожую фразу в иной речи недостаточно.",
+        "en": "Did Gladstone present those words as Salisbury’s specific reply to the offer? Churchill says he did. Gladstone denies it. Finding the phrase in another speech would not resolve this."
+      },
+      "limit": {
+        "ru": "Перед нами парламентский отчёт за 11 июля. Черчилль ссылается на газетную передачу. В этой паре нет ни оригинала газетной полосы, ни записи встречи 10 июля. О позиции Солсбери здесь судят с чужих слов.",
+        "en": "This is the parliamentary report for 11 July. Churchill relies on press reporting. The pair includes neither the newspaper page nor a record of the 10 July meeting. Salisbury’s position reaches us at second hand."
+      }
+    },
+    {
+      "id": "duel-hc-cashel",
+      "decade": 1881,
+      "relation": "contradiction",
+      "grade": "S",
+      "date": {
+        "ns": "1890-06-17"
+      },
+      "place": "art-london",
+      "links": [
+        "art-london",
+        "duel-hc-salisbury",
+        "duel-hc-leitrim"
+      ],
+      "sources": [
+        "duel-src-hc-cashel-official",
+        "duel-src-hc-cashel-witness"
+      ],
+      "title": {
+        "ru": "Кашел. Кто слышал приветствие?",
+        "en": "Cashel. Who heard the greeting?"
+      },
+      "text": {
+        "ru": "В Лондоне обсуждают события 25 мая в нескольких ирландских городах. В длинном вопросе депутата Лика есть одна проверяемая деталь. Что сказал магистрат Шеннон коллеге при въезде в Кашел?",
+        "en": "London MPs are discussing events of 25 May in several Irish towns. One detail in Mr Leake’s long question can be isolated. What did magistrate Shannon say to his colleague arriving in Cashel?"
+      },
+      "official": {
+        "title": {
+          "ru": "А. Дж. Бальфур передаёт ответ Шеннона",
+          "en": "A. J. Balfour relays Shannon’s reply"
+        },
+        "text": {
+          "ru": "В ответе А. Дж. Бальфура Шеннон отрицает, что произнёс приписанные ему слова. «Mr. Shannon likewise denies that he used the language attributed to him.»",
+          "en": "Balfour reports the magistrate’s denial to the House. “Mr. Shannon likewise denies that he used the language attributed to him.”"
+        },
+        "sources": [
+          "duel-src-hc-cashel-official"
+        ],
+        "grade": "S",
+        "date": {
+          "ns": "1890-06-17"
+        }
+      },
+      "witness": {
+        "title": {
+          "ru": "Лик передаёт версию, связанную с депутатом Диллоном",
+          "en": "Leake relays a version he links to MP Dillon"
+        },
+        "text": {
+          "ru": "Лик спрашивает, правда ли, что Шеннон публично приветствовал прибывшего магистрата и с одобрением отозвался о применении дубинок в Кашеле. Позднее он прямо связывает спорную реплику с сообщением Диллона, депутата от Восточного Мейо.",
+          "en": "Leake asks whether Shannon publicly greeted the arriving magistrate and spoke approvingly of the use of batons in Cashel. In a follow-up he explicitly connects the disputed words with Dillon, the member for East Mayo."
+        },
+        "sources": [
+          "duel-src-hc-cashel-witness"
+        ],
+        "grade": "S",
+        "date": {
+          "ns": "1890-06-17"
+        }
+      },
+      "prompt": {
+        "ru": "Какую строку сопоставить с отрицанием Шеннона, если рядом обсуждают ещё и события в Типперэри?",
+        "en": "Which line should be tested against Shannon’s denial when nearby questions also discuss events in Tipperary?"
+      },
+      "answer": {
+        "ru": "Только рассказ о словах Шеннона при встрече в Кашеле. По версии в вопросе он произнёс эту реплику, а через Бальфура он отрицает, что её произносил. Ответ о действиях другого магистрата в ином городе этого спора не разрешает.",
+        "en": "Only the account of Shannon’s words at the encounter in Cashel. The report in the question attributes the remark to him. Through Balfour he denies saying it. An answer about another magistrate in a different town cannot resolve that issue."
+      },
+      "limit": {
+        "ru": "17 июня датирует обмен в Лондоне. Лик передаёт утверждение в форме вопроса и не говорит, что слышал слова сам. Ни Диллон, ни Шеннон не произносят этих двух парламентских реплик. Это две версии в одном опубликованном отчёте.",
+        "en": "17 June dates the London exchange. Leake relays an allegation as a question and does not say he heard the words himself. Neither Dillon nor Shannon delivers the two parliamentary speeches. Both versions survive in one published report."
+      }
+    },
+    {
+      "id": "duel-hc-leitrim",
+      "decade": 1891,
+      "relation": "contradiction",
+      "grade": "S",
+      "date": {
+        "ns": "1895-09-03"
+      },
+      "place": "art-london",
+      "links": [
+        "art-london",
+        "duel-hc-cashel",
+        "duel-1881-extra"
+      ],
+      "sources": [
+        "duel-src-hc-leitrim-official",
+        "duel-src-hc-leitrim-witness"
+      ],
+      "title": {
+        "ru": "Литрим. Когда ушли шесть полицейских?",
+        "en": "Leitrim. When did the six policemen leave?"
+      },
+      "text": {
+        "ru": "В местечке Стралонгфорд близ Мохилла 14 августа Фергуса Локлина выселили, а дом снесли. В Палате общин 3 сентября прозвучали две версии того, как долго там оставалась полиция.",
+        "en": "At Stralongford near Mohill, Feargus Loughlin was evicted and his home demolished on 14 August. On 3 September the House of Commons heard two versions of how long the police had stayed."
+      },
+      "official": {
+        "title": {
+          "ru": "Джеральд Бальфур передаёт сообщение полиции",
+          "en": "Gerald Balfour relays the police account"
+        },
+        "text": {
+          "ru": "Бальфур подтверждает, что шесть полицейских охраняли помощника шерифа при выселении. По их словам, сразу после этого они ушли. О сносе министр передаёт прямое отрицание полиции («they afforded no protection in the present instance»).",
+          "en": "Balfour confirms six officers protected the sub-sheriff during eviction. They reported leaving immediately afterwards. He relays their denial of protection during demolition, saying “they afforded no protection in the present instance when the premises were being demolished”."
+        },
+        "sources": [
+          "duel-src-hc-leitrim-official"
+        ],
+        "grade": "S",
+        "date": {
+          "ns": "1895-09-03"
+        }
+      },
+      "witness": {
+        "title": {
+          "ru": "Сообщение, переданное Фарреллом",
+          "en": "The account presented by Farrell"
+        },
+        "text": {
+          "ru": "Во втором пункте вопроса Фаррелл передаёт другую картину. Полицейские оставались на месте, охраняя людей, когда те сносили и дом, и свинарник.",
+          "en": "In part two Farrell puts forward another account. Officers stayed and protected the men as they levelled both the dwelling and the pigsty."
+        },
+        "sources": [
+          "duel-src-hc-leitrim-witness"
+        ],
+        "grade": "S",
+        "date": {
+          "ns": "1895-09-03"
+        }
+      },
+      "prompt": {
+        "ru": "Можно ли подтвердить рассказ Фаррелла, если найдётся запись о шести полицейских при выселении?",
+        "en": "Would a record of six officers at the eviction confirm Farrell’s account?"
+      },
+      "answer": {
+        "ru": "Одной такой записи мало. Предмет спора — продолжали ли они охранять людей во время сноса. В вопросе Фаррелла охрана продолжалась. По переданному Бальфуром ответу она прекратилась до сноса.",
+        "en": "That record alone would be insufficient. The disputed point is whether the officers continued protecting the men during demolition. Farrell’s account says they did. The police account relayed by Balfour says protection had ended by then."
+      },
+      "limit": {
+        "ru": "Метка Лондона обозначает место обсуждения. Фаррелл не называет источник сообщения и не называет себя очевидцем. Бальфур передаёт позицию самих полицейских. В тексте нет независимой поминутной записи их ухода.",
+        "en": "The London pin locates the debate. Farrell neither names his informant nor claims to have witnessed the scene. Balfour relays the officers’ own account. No independent timed record of their departure appears here."
+      }
     }
   ]
 }

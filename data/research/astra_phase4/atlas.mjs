@@ -97,7 +97,7 @@ export function makeAtlas(packs) {
   function search(term,lang='ru',kind) {
     const fold = s => s.normalize('NFKC').toLowerCase().replaceAll('ё','е').replace(/[‐‑–—]/g,'-');
     const q = fold(term).trim();
-    return list(kind).filter(r => !q || fold([r.id,r.inventory,pick(r.title,lang),pick(r.text,lang),r.address,r.exam,r.code,r.skill,r.decade,r.official?.title?.[lang],r.witness?.title?.[lang],
+    return list(kind).filter(r => !q || fold([r.id,r.inventory,pick(r.title,lang),pick(r.text,lang),r.address,r.exam,r.subject,r.arts?'МХК art history':'',r.code,r.skill,r.decade,r.official?.title?.[lang],r.witness?.title?.[lang],
       pick(r.title,lang==='ru'?'en':'ru'),dateLabel(r.date,lang)].join(' ')).includes(q));
   }
   // Exam formats are editorial associations. Topic matches and skill-only parallels
@@ -123,7 +123,15 @@ export function makeAtlas(packs) {
       edges.get(card.id).add(m.id); edges.get(m.id).add(card.id);
     }
   }
-  function examLinks(id) { get(id); return match.get(id)??[]; }
+  // Allow a curator to go straight from an event or artwork to its practice topics.
+  // Neighbourhood edges also contain inferred quests. Use only the named targets here.
+  const topics=new Map();
+  for(const mapping of list('mappings'))for(const id of new Set(mapping.links)){
+    if(!topics.has(id))topics.set(id,[]);
+    topics.get(id).push({mapping,shared:[id]});
+  }
+  for(const v of topics.values())freeze(v);
+  function examLinks(id) { get(id); return match.get(id)??(['quest_hooks','walking_routes'].includes(categories.get(id))?[]:topics.get(id)??[]); }
   function evidence(id) { get(id); return evidenceById.get(id)??null; }
   // A composition stores references. Answer keys in the research files stay out of exports.
   function canCompose(id) {

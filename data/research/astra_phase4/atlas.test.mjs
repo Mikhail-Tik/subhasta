@@ -216,14 +216,14 @@ test('conflicting claims cover each decade even if broader comparisons are remov
 
 test('investigations have unique questions and no repeated thirty-answer sequence',()=>{
   const cases=a.list('quest_hooks').filter(r=>r.mode==='source-forensics');
-  assert.ok(cases.length>=90);
+  assert.ok(cases.length>=150);
   for(const lang of ['ru','en']){
     const prompts=cases.flatMap(c=>c.steps.map(s=>s.prompt[lang].trim()));
     assert.equal(new Set(prompts).size,prompts.length);
     for(const c of cases)assert.equal(new Set(c.steps[0].choices.map(s=>s[lang])).size,3);
   }
   const seq=cases.map(c=>c.steps[0].correct);
-  const blocks=[0,30,60].map(i=>seq.slice(i,i+30).join(''));
+  const blocks=[0,30,60,90,120].map(i=>seq.slice(i,i+30).join(''));
   assert.equal(new Set(blocks).size,blocks.length);
   for(let i=0;i<3;i++)assert.equal(seq.slice(0,90).filter(x=>x===i).length,30);
 });
@@ -287,4 +287,37 @@ test('artist receipts, sale lots and custody records preserve their distinct dat
   assert.equal(ivanov.filter(s=>s.sources.some(id=>id.startsWith('painting-src-botkin'))&&s.type==='document').length,2);
   assert.equal(ivanov.find(s=>s.type==='accession').date.year,1925);
   assert.ok(history('art-demon').some(s=>s.type==='custody'&&!s.date));
+});
+
+test('exam links distinguish VPR, history, literature and the cross-curricular arts flag',()=>{
+  const official=a.list('mappings').filter(r=>['ege','oge'].includes(r.exam));
+  assert.ok(official.length>=150);
+  assert.deepEqual([...new Set(official.map(m=>m.subject))].sort(),['history','literature']);
+  for(const subject of ['history','literature']){
+    for(const exam of ['ege','oge']){
+      const tasks=official.filter(x=>x.exam===exam&&x.subject===subject);
+      assert.ok(tasks.some(m=>m.arts));
+      for(const task of tasks){
+        assert.equal(task.editorial,true);
+        assert.ok(task.sources.some(id=>new URL(a.source(id).url).hostname.endsWith('.fipi.ru')),task.id);
+      }
+    }
+  }
+  for(const anchor of ['baptism','ice','crowning','kazan','founding','poltava']){
+    const key='state-'+anchor;
+    assert.ok(a.examLinks(key).some(x=>official.includes(x.mapping)&&x.shared.includes(key)),key);
+  }
+  const cases=a.list('quest_hooks').filter(q=>q.mode==='source-forensics');
+  assert.ok(cases.length>=150);
+  for(const q of cases)assert.ok(a.examLinks(q.id).some(x=>x.shared?.length),q.id);
+});
+
+test('direct disagreements exclude different periods, scope and interpretation',()=>{
+  const conflicts=a.list('duels').filter(x=>x.relation==='contradiction');
+  assert.ok(conflicts.length>=40);
+  for(const id of ['duel-late-gamberg','duel-late-daly','duel-late-martin'])
+    assert.notEqual(a.get(id).relation,'contradiction');
+  const signatures=conflicts.map(x=>[x.place,x.official.sources.map(k=>[a.source(k).url,a.source(k).locator]).sort(),
+    x.witness.sources.map(k=>[a.source(k).url,a.source(k).locator]).sort()]).map(x=>JSON.stringify(x));
+  assert.equal(new Set(signatures).size,conflicts.length);
 });

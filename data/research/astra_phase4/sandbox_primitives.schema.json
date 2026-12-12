@@ -669,6 +669,15 @@
             },
             "editorial": {
               "const": true
+            },
+            "subject": {
+              "enum": [
+                "history",
+                "literature"
+              ]
+            },
+            "arts": {
+              "type": "boolean"
             }
           },
           "required": [
@@ -678,7 +687,8 @@
             "code",
             "task",
             "official",
-            "editorial"
+            "editorial",
+            "subject"
           ]
         }
       ]

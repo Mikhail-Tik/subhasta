@@ -141,7 +141,10 @@ export function mountSandbox(container, atlas, options={}) {
           ['regional',t('Регионы','Regions'),r=>r.id.startsWith('region-')]],
         duels:[['opposed',t('Прямые противоречия','Conflicting claims'),r=>r.relation==='contradiction'],
           ['other',t('Другие расхождения','Other differences'),r=>r.relation!=='contradiction']],
-        mappings:['ege','oge','vpr'].map(k=>[k,examLabel(k),r=>r.exam===k])
+        mappings:[...['ege','oge','vpr'].map(k=>[k,examLabel(k),r=>r.exam===k]),
+          ['history',t('История','History'),r=>r.subject==='history'],
+          ['literature',t('Литература','Literature'),r=>r.subject==='literature'],
+          ['arts',t('МХК · тема','Art history · theme'),r=>r.arts===true]]
       };
       const options=byGroup[state.kind]??[], pool=atlas.list(state.kind);
       const groups=options.length ? [['',t('Все','All'),()=>true],...options.filter(([, ,test])=>pool.some(test))] : [];
@@ -187,9 +190,11 @@ export function mountSandbox(container, atlas, options={}) {
     if(atlas.kind(r.id)==='duels')duel(r);
     if (r.exam) {
       const level=r.class && (t('Класс ','Grade ')+r.class);
-      const code=r.code && (t('Тема ','Topic ')+r.code);
+      const lit=r.subject==='literature';
+      const label=lit?t('Литература','Literature'):t('История','History');
+      const code=r.code && ((lit?t('Позиция ','Entry '):t('Тема ','Topic '))+r.code);
       const item=r.task && (t('Задание ','Task ')+r.task);
-      node(main,'small',[examLabel(r.exam), r.year,level,code,item].filter(Boolean).join(' · '));
+      node(main,'small',[examLabel(r.exam),label,r.year,level,code,item,r.arts&&t('Тема МХК','Art history topic')].filter(Boolean).join(' · '));
       if(r.official)node(main,'p',r.official[lang],'evidence');
       node(main,'p',t('Авторская связь с материалами экзамена. Сверьте класс и год по документу.',
         'Editorial alignment. Check the grade and edition in the linked specification.'),'meta');
@@ -236,8 +241,8 @@ export function mountSandbox(container, atlas, options={}) {
     }
     cite(main,r.sources.map(atlas.source));
     const matches=atlas.examLinks(r.id).filter(x=>x.mapping);
-    if(r.skill && !r.exam){
-      node(main,'small',skillLabel(r.skill)+t(' · авторская практика',' · original exercise'));
+    if(!r.exam && (r.skill || matches.length)){
+      if(r.skill)node(main,'small',skillLabel(r.skill)+t(' · авторская практика',' · original exercise'));
       if(matches.length){
         const box=node(main,'details');
         node(box,'summary',t('Связанные темы экзамена','Related exam topics')+' · '+matches.length);

@@ -19,21 +19,21 @@ const scopes={
   mariinsky.ru marmottan.fr metmuseum.org moma.org musee-orsay.fr musee-rodin.fr museumpushkin.ru
   nationalgallery.org.uk philharmonia.spb.ru pushkinland.ru rustelecom-museum.ru
   wienmuseum.at ypmuseum.ru artmuseumnn.ru museeduluxembourg.fr yarartmuseum.ru i-z-o.art tarhany.ru mahj.org`,
-  records:`denkmaldatenbank.berlin.de historicengland.org.uk npgallery.nps.gov spbcult.ru ccfr.bnf.fr archives.gov.ru expositions.nlr.ru gis.spbiiran.ru media.unesco.org nlr.ru
+  records:`pbio.akademia.mil.pl spl.cde.state.co.us tile.loc.gov denkmaldatenbank.berlin.de historicengland.org.uk npgallery.nps.gov spbcult.ru ccfr.bnf.fr archives.gov.ru expositions.nlr.ru gis.spbiiran.ru media.unesco.org nlr.ru
   whc.unesco.org archivinformationssystem.at assemblee-nationale.fr bnf.fr bundestag.de camera.it
   gazzettaufficiale.it loc.gov parlament.gv.at senato.it smolensklib.ru archives-rennes.fr api.parliament.uk hansard.parliament.uk`,
-  research:`academiarah.ru eurasia-art.ru pan-art-journal.ru roerich.spb.ru cnb.uran.ru conf-ntores.etu.ru darwin-online.org.uk em.lpem.espci.fr ex.spbu.ru
+  research:`peterloo1819.co.uk librarycollections.law.umn.edu digitalhistory.uh.edu feb-web.ru niph.go.jp chicagohistoryresources.org academiarah.ru eurasia-art.ru pan-art-journal.ru roerich.spb.ru cnb.uran.ru conf-ntores.etu.ru darwin-online.org.uk em.lpem.espci.fr ex.spbu.ru
   geoportal.rgo.ru inslav.ru jour.vsu.ru kpfu.ru libweb.kpfu.ru md.rgo.ru old-imli.imli.ru
   philolog.petrsu.ru publishing.spbu.ru pure.spbu.ru radium.net.espci.fr rgo.ru academie-sciences.fr
   academiedesbeauxarts.fr conservatory.ru darwinproject.ac.uk letopis.msu.ru pasteur.fr rigb.org
   sechenov.ru ucl.ac.uk litnasledstvo.imli.ru germanhistorydocs.org persee.fr`,
   exams:`doc.fipi.ru fipi.ru fioco.ru`,
-  context:`english-heritage.org.uk suezcanal.gov.eg royal.uk culture.ru mos.ru frankfurt.de
+  context:`nps.gov english-heritage.org.uk suezcanal.gov.eg royal.uk culture.ru mos.ru frankfurt.de
   economie.gouv.fr justice.gouv.fr garesetconnexions.sncf`,
   geography:`yandex.com yandex.tj geonames.org gazetteer.org.uk openstreetmap.org info.roma.it
   cirkwi.com runcity.org tourister.ru mapcarta.com komandirovka.ru autotravel.ru urbanplaces.su
   moy-region.ru pskov.bebeshka.info`,
-  mirror:`commons.hayazg.info ru.djvu.online imwerden.de djvu.online argun5.educhr.ru vpr-ege.ru s15.stc.all.kpcdn.net consultant.ru`,
+  mirror:`gutnoff.ru kclonewolf.com oldcancer.narod.ru bibliotheque-anarchiste.com militera.lib.ru affaire-dreyfus.com hurlus.fr chehov-lit.ru centremultimedia.be commons.hayazg.info ru.djvu.online imwerden.de djvu.online argun5.educhr.ru vpr-ege.ru s15.stc.all.kpcdn.net consultant.ru`,
 };
 const groups=new Map();
 for(const [group,hosts] of Object.entries(scopes))

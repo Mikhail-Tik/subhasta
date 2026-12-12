@@ -2,9 +2,9 @@
   "version": "1.0",
   "policy": "Advisory only. Each proposed suffix also admits subdomains. Check ownership and permitted scope before approval.",
   "totals": {
-    "manual": 100,
-    "candidate": 121,
-    "existing": 35,
+    "manual": 108,
+    "candidate": 130,
+    "existing": 36,
     "map-only": 14
   },
   "proposedSuffixes": [
@@ -29,6 +29,7 @@
     "carnavalet.paris.fr",
     "ccfr.bnf.fr",
     "chekhovmuseum.com",
+    "chicagohistoryresources.org",
     "cnb.uran.ru",
     "collection.alexandrinsky.ru",
     "collections.dickensmuseum.com",
@@ -41,6 +42,7 @@
     "denkmaldatenbank.berlin.de",
     "dhm.de",
     "dickensmuseum.com",
+    "digitalhistory.uh.edu",
     "domgogolya.ru",
     "economie.gouv.fr",
     "em.lpem.espci.fr",
@@ -65,6 +67,7 @@
     "lavrus.tretyakov.ru",
     "lermontovdomik.ru",
     "letopis.msu.ru",
+    "librarycollections.law.umn.edu",
     "loc.gov",
     "mahj.org",
     "maisonsvictorhugo.paris.fr",
@@ -86,12 +89,16 @@
     "nationalgallery.org.uk",
     "nelson-atkins.org",
     "newsteadabbey.org.uk",
+    "niph.go.jp",
     "npgallery.nps.gov",
+    "nps.gov",
     "old-imli.imli.ru",
     "pan-art-journal.ru",
     "parlament.gv.at",
     "pasteur.fr",
+    "pbio.akademia.mil.pl",
     "persee.fr",
+    "peterloo1819.co.uk",
     "philharmonia.spb.ru",
     "philolog.petrsu.ru",
     "pop.culture.gouv.fr",
@@ -110,10 +117,12 @@
     "senato.it",
     "sevmuseum.ru",
     "spbcult.ru",
+    "spl.cde.state.co.us",
     "surikov.kkkm.ru",
     "tarhany.ru",
     "tchaikovsky.house",
     "theatremuseum.ru",
+    "tile.loc.gov",
     "tolstoymuseum.ru",
     "tomskmuseum.ru",
     "ucl.ac.uk",
@@ -164,6 +173,21 @@
       "action": "candidate"
     },
     {
+      "host": "affaire-dreyfus.com",
+      "suffix": "affaire-dreyfus.com",
+      "verdict": "unknown",
+      "group": "mirror",
+      "ids": [
+        "duel-src-late-lebrun",
+        "duel-src-late-henry-note",
+        "duel-src-late-henry-witness"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "manual"
+    },
+    {
       "host": "alexander2.rsl.ru",
       "suffix": "alexander2.rsl.ru",
       "verdict": "trusted",
@@ -197,10 +221,32 @@
       "ids": [
         "duel-src-1841-oconnor",
         "duel-src-1881-matthews",
-        "duel-src-1881-schumacher"
+        "duel-src-1881-schumacher",
+        "duel-src-early-york",
+        "duel-src-early-wood",
+        "duel-src-early-brotherton",
+        "duel-src-early-lamb",
+        "duel-src-early-oconnell",
+        "duel-src-late-visitors",
+        "duel-src-late-inmate",
+        "duel-src-late-clayton",
+        "duel-src-late-daly",
+        "duel-src-late-raglan",
+        "duel-src-late-lucan",
+        "duel-src-check-times",
+        "duel-src-check-parnell",
+        "duel-src-check-restelli",
+        "duel-src-check-pomi",
+        "duel-peterloo-minister",
+        "duel-src-hc-salisbury-official",
+        "duel-src-hc-salisbury-witness",
+        "duel-src-hc-cashel-official",
+        "duel-src-hc-cashel-witness",
+        "duel-src-hc-leitrim-official",
+        "duel-src-hc-leitrim-witness"
       ],
       "access": {
-        "opened": 3
+        "opened": 25
       },
       "action": "candidate"
     },
@@ -349,6 +395,20 @@
       "action": "map-only"
     },
     {
+      "host": "bibliotheque-anarchiste.com",
+      "suffix": "bibliotheque-anarchiste.com",
+      "verdict": "unknown",
+      "group": "mirror",
+      "ids": [
+        "duel-src-late-lyon-charge",
+        "duel-src-late-martin"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "manual"
+    },
+    {
       "host": "boldinomuzey.ru",
       "suffix": "boldinomuzey.ru",
       "verdict": "unknown",
@@ -412,10 +472,11 @@
       "verdict": "unknown",
       "group": "review",
       "ids": [
-        "duel-src-niboyet-bnf"
+        "duel-src-niboyet-bnf",
+        "duel-src-museum-bellune"
       ],
       "access": {
-        "opened": 1
+        "opened": 2
       },
       "action": "manual"
     },
@@ -442,6 +503,20 @@
       ],
       "access": {
         "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "chehov-lit.ru",
+      "suffix": "chehov-lit.ru",
+      "verdict": "unknown",
+      "group": "mirror",
+      "ids": [
+        "duel-src-late-wheat-cert",
+        "duel-src-late-wheat-select"
+      ],
+      "access": {
+        "opened": 2
       },
       "action": "manual"
     },
@@ -704,10 +779,26 @@
         "exam-src-o4",
         "exam-src-o5",
         "exam-src-ot",
-        "exam-src-oc"
+        "exam-src-oc",
+        "exam-src-next-lo1",
+        "exam-src-next-lo2",
+        "exam-src-next-lo3",
+        "exam-src-next-le1",
+        "exam-src-next-le2",
+        "exam-src-next-lom",
+        "exam-src-next-lem",
+        "exam-src-next-e-term",
+        "exam-src-next-o-term",
+        "exam-src-next-e-sources",
+        "exam-src-next-o-schism",
+        "exam-src-next-e-terms",
+        "exam-src-next-o-terms",
+        "exam-src-next-e-world",
+        "exam-src-next-o-senate"
       ],
       "access": {
-        "opened": 14
+        "opened": 15,
+        "pdf": 14
       },
       "action": "existing"
     },
@@ -850,6 +941,20 @@
       "action": "manual"
     },
     {
+      "host": "feb-web.ru",
+      "suffix": "feb-web.ru",
+      "verdict": "trusted",
+      "group": "research",
+      "ids": [
+        "duel-src-late-register",
+        "duel-src-late-gamberg"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "existing"
+    },
+    {
       "host": "fgurgia.ru",
       "suffix": "fgurgia.ru",
       "verdict": "unknown",
@@ -970,15 +1075,35 @@
       "action": "candidate"
     },
     {
+      "host": "gutnoff.ru",
+      "suffix": "gutnoff.ru",
+      "verdict": "unknown",
+      "group": "mirror",
+      "ids": [
+        "duel-src-museum-rost"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "hansard.parliament.uk",
       "suffix": "hansard.parliament.uk",
       "verdict": "unknown",
       "group": "records",
       "ids": [
-        "duel-src-1841-report"
+        "duel-src-1841-report",
+        "duel-src-early-spa-report",
+        "duel-src-early-spa-hunt",
+        "duel-src-early-custody",
+        "duel-src-early-clarke",
+        "duel-src-early-parker",
+        "duel-src-early-green",
+        "duel-peterloo-investigation"
       ],
       "access": {
-        "opened": 1
+        "opened": 8
       },
       "action": "candidate"
     },
@@ -1012,6 +1137,19 @@
         "opened": 4
       },
       "action": "candidate"
+    },
+    {
+      "host": "hurlus.fr",
+      "suffix": "hurlus.fr",
+      "verdict": "unknown",
+      "group": "mirror",
+      "ids": [
+        "duel-src-late-joigny-letter"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
     },
     {
       "host": "i-z-o.art",
@@ -1094,6 +1232,19 @@
       "action": "candidate"
     },
     {
+      "host": "kclonewolf.com",
+      "suffix": "kclonewolf.com",
+      "verdict": "unknown",
+      "group": "mirror",
+      "ids": [
+        "duel-src-late-sand-transcript"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "kp.rusneb.ru",
       "suffix": "kp.rusneb.ru",
       "verdict": "trusted",
@@ -1172,6 +1323,20 @@
       ],
       "access": {
         "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "librarycollections.law.umn.edu",
+      "suffix": "librarycollections.law.umn.edu",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "duel-src-late-pullman",
+        "duel-src-late-pickets"
+      ],
+      "access": {
+        "opened": 2
       },
       "action": "candidate"
     },
@@ -1597,6 +1762,19 @@
       "action": "existing"
     },
     {
+      "host": "oldcancer.narod.ru",
+      "suffix": "oldcancer.narod.ru",
+      "verdict": "unknown",
+      "group": "mirror",
+      "ids": [
+        "duel-src-late-polyakov-file"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "pan-art-journal.ru",
       "suffix": "pan-art-journal.ru",
       "verdict": "unknown",
@@ -1637,6 +1815,19 @@
       "action": "manual"
     },
     {
+      "host": "pbio.akademia.mil.pl",
+      "suffix": "pbio.akademia.mil.pl",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "duel-src-museum-caulaincourt"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
       "host": "pedagogie.ac-clermont.fr",
       "suffix": "pedagogie.ac-clermont.fr",
       "verdict": "unknown",
@@ -1648,6 +1839,19 @@
         "indexed": 1
       },
       "action": "manual"
+    },
+    {
+      "host": "peterloo1819.co.uk",
+      "suffix": "peterloo1819.co.uk",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "duel-peterloo-spinner"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
     },
     {
       "host": "philolog.petrsu.ru",
@@ -1886,10 +2090,12 @@
       "verdict": "unknown",
       "group": "mirror",
       "ids": [
-        "painting-src-repin-vienna"
+        "painting-src-repin-vienna",
+        "duel-src-early-prisoners",
+        "duel-src-early-evacuees"
       ],
       "access": {
-        "opened": 1
+        "opened": 3
       },
       "action": "manual"
     },
@@ -2162,6 +2368,19 @@
       "action": "candidate"
     },
     {
+      "host": "spl.cde.state.co.us",
+      "suffix": "spl.cde.state.co.us",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "duel-src-late-sand-date"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
       "host": "sramakvvl.be",
       "suffix": "sramakvvl.be",
       "verdict": "unknown",
@@ -2197,10 +2416,18 @@
         "duel-src-1821-somov-questions",
         "duel-src-1821-somov-reply",
         "duel-src-1821-somov-review",
-        "duel-src-1821-somov-notes"
+        "duel-src-1821-somov-notes",
+        "duel-src-early-crowd",
+        "duel-src-early-crowd-reply",
+        "duel-src-early-svechin",
+        "duel-src-early-svechin-denial",
+        "duel-src-early-oath",
+        "duel-src-early-oath-denial",
+        "duel-src-early-skalon",
+        "duel-src-early-skalon-reply"
       ],
       "access": {
-        "opened": 5
+        "opened": 13
       },
       "action": "manual"
     },
@@ -2282,6 +2509,19 @@
       "group": "collections",
       "ids": [
         "letters-src-rimsky"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "tile.loc.gov",
+      "suffix": "tile.loc.gov",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "duel-src-late-hunt"
       ],
       "access": {
         "opened": 1
@@ -2675,6 +2915,33 @@
       "action": "manual"
     },
     {
+      "host": "www.centremultimedia.be",
+      "suffix": "centremultimedia.be",
+      "verdict": "unknown",
+      "group": "mirror",
+      "ids": [
+        "duel-src-late-joigny-bulletin"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.chicagohistoryresources.org",
+      "suffix": "chicagohistoryresources.org",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "duel-src-late-haas",
+        "duel-src-late-fielden"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
       "host": "www.cirkwi.com",
       "suffix": "cirkwi.com",
       "verdict": "unknown",
@@ -2778,6 +3045,19 @@
       "action": "candidate"
     },
     {
+      "host": "www.digitalhistory.uh.edu",
+      "suffix": "digitalhistory.uh.edu",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "duel-src-late-smith"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
       "host": "www.domgogolya.ru",
       "suffix": "domgogolya.ru",
       "verdict": "unknown",
@@ -2785,10 +3065,11 @@
       "ids": [
         "letters-src-gogol",
         "letters-src-souls",
-        "letters-src-nikitsky"
+        "letters-src-nikitsky",
+        "duel-src-museum-edition"
       ],
       "access": {
-        "opened": 3
+        "opened": 4
       },
       "action": "candidate"
     },
@@ -2981,10 +3262,22 @@
       "verdict": "unknown",
       "group": "review",
       "ids": [
-        "duel-src-goncourt"
+        "duel-src-goncourt",
+        "duel-src-early-borodino",
+        "duel-src-early-segur",
+        "duel-src-early-fires",
+        "duel-src-early-hospital",
+        "duel-src-early-protest",
+        "duel-src-late-snow",
+        "duel-src-late-dreyfus",
+        "duel-src-late-anthony",
+        "duel-src-late-kropotkin-lyon",
+        "duel-src-late-polyakov",
+        "duel-src-museum-bulletin26",
+        "duel-src-museum-segur"
       ],
       "access": {
-        "opened": 1
+        "opened": 13
       },
       "action": "manual"
     },
@@ -3381,10 +3674,13 @@
       "ids": [
         "museum-src-siehr",
         "duel-src-austerlitz-bulletin",
-        "duel-src-austerlitz-site"
+        "duel-src-austerlitz-site",
+        "duel-src-early-rost-date",
+        "duel-src-museum-geo",
+        "duel-src-museum-bulletin29"
       ],
       "access": {
-        "opened": 3
+        "opened": 6
       },
       "action": "existing"
     },
@@ -3432,6 +3728,32 @@
         "opened": 1
       },
       "action": "manual"
+    },
+    {
+      "host": "www.niph.go.jp",
+      "suffix": "niph.go.jp",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "duel-src-late-council"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.nps.gov",
+      "suffix": "nps.gov",
+      "verdict": "unknown",
+      "group": "context",
+      "ids": [
+        "duel-src-late-chivington"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
     },
     {
       "host": "www.paris.fr",
