@@ -13,11 +13,14 @@ import city_walks from './city_walks.json' with { type: 'json' };
 import painting_evidence from './painting_evidence.json' with { type: 'json' };
 import regions from './regions.json' with { type: 'json' };
 import regional_alignment from './regional_alignment.json' with { type: 'json' };
+import museum_trails from './museum_trails.json' with { type: 'json' };
+import dillon from './dillon.json' with { type: 'json' };
+import source_duels from './source_duels.json' with { type: 'json' };
 import { makeAtlas } from './atlas.mjs';
 import { mountSandbox } from './sandbox.mjs';
 
 let cached;
 export function openSandbox(container, options = {}) {
-  cached ??= makeAtlas([art, collectors, science, letters, state, institutions, quests, exam_mappings, exam_quests, city_walks, painting_evidence, regions, regional_alignment]);
+  cached ??= makeAtlas([art, collectors, science, letters, state, institutions, quests, exam_mappings, exam_quests, city_walks, painting_evidence, regions, regional_alignment, museum_trails, dillon, source_duels]);
   return mountSandbox(container, cached, options);
 }

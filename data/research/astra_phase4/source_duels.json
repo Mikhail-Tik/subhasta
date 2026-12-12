@@ -1,0 +1,1283 @@
+{
+  "version": "1.0",
+  "module": "source_duels",
+  "sources": [
+    {
+      "id": "duel-src-austerlitz-bulletin",
+      "title": "Fondation Napoléon · 30e Bulletin de la Grande Armée, 12 frimaire an XIV",
+      "url": "https://www.napoleon.org/histoire-des-2-empires/articles/30e-bulletin-de-la-grande-armee-12-frimaire-an-xiv-3-decembre-1805/",
+      "locator": "A. Pascal, Les bulletins de la Grande Armée, Paris, 1844, t. III, p. 169–187 по библиографии фонда. В транскрипции см. абзац со сравнением с Абукиром и позднейший абзац о криках из воды.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-austerlitz-pond",
+      "title": "L. Hennet · La question des étangs d’Austerlitz, Revue d’histoire rédigée à l’État-major de l’armée, № 88, avril 1908",
+      "url": "https://www.reenactor.ru/ARH/PDF/LH.pdf#page=5",
+      "locator": "С. 63–64, кадры 4–5. Рапорт 25 фримера и письмо 28 фримера XIV года, внизу с. 64. На с. 64 сноска 1 указывает Archives de la Guerre, Correspondance de la Grande Armée. Сверена печатная публикация.",
+      "access": "pdf"
+    },
+    {
+      "id": "duel-src-austerlitz-date",
+      "title": "Большая российская энциклопедия · Аустерлицкое сражение 1805",
+      "url": "https://old.bigenc.ru/domestic_history/text/1840255",
+      "locator": "Т. 2, М., 2005, с. 495–496. Первый абзац, календарная пара и Александр I. Доступен текст в индексе.",
+      "access": "indexed"
+    },
+    {
+      "id": "duel-src-waterloo-bulletin",
+      "title": "Le Moniteur universel · Nouvelles de l’Armée, supplément extraordinaire du 21 juin 1815",
+      "url": "https://sramakvvl.be/1789/Site%201789/1789-1815.com/bulletin.html",
+      "locator": "Le Bulletin du 20 juin 1815. Дата составления в предисловии, затем газетная рубрика и абзацы о конце дня, криках и панике. Сверена транскрипция.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-waterloo-laon",
+      "title": "Correspondance de Napoléon · Juin 1815, 3e partie",
+      "url": "https://napoleon-histoire.com/correspondance-de-napoleon-juin-1815/3/",
+      "locator": "Laon, 20 juin 1815, Bulletin de l’armée. Рассказ об отступлении вечером 18 июня, между сообщением о половине девятого и переправой императора через Самбру. Вторая передача того же бюллетеня.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-waterloo-ney",
+      "title": "Michel Ney · Letter of the Prince of Moskowa to His Excellency the Duke of Otranto about Waterloo",
+      "url": "https://www.napoleon-series.org/military-info/battles/1815/waterloo/c_waterlooney.html",
+      "locator": "Paris, 26 juin 1815. В английской версии The Times (London), 13 July 1815, см. два абзаца подряд об отступлении и отрицании всеобщего бегства, просьбу о публикации перед подписью. Транскрипция Susan Howard, Napoleon Series, февраль 2007.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-waterloo-date",
+      "title": "The Gazette · The Battle of Waterloo",
+      "url": "https://www.thegazette.co.uk/all-notices/content/100109",
+      "locator": "Вступление к 200-летию сражения, 18 июня 1815 года. Ниже рубрика The Duke of Wellington’s despatch с отсылкой к The London Gazette Extraordinary, № 17028, 22 июня 1815 года.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-austerlitz-site",
+      "title": "Fondation Napoléon · Austerlitz, localisation du champ de bataille",
+      "url": "https://www.napoleon.org/magazine/lieux/austerlitz/",
+      "locator": "Введение и пункты Aujdz, Austerlitz, Satschan (Zatcany). Замёрзшие пруды, императоры, исторический топоним.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-garf-1825",
+      "title": "Государственный архив Российской Федерации. Николай I и восстание декабристов",
+      "url": "https://statearchive.ru/history/09.html",
+      "locator": "Блок 1. Документ 7, манифест о событиях на Сенатской площади. ГА РФ, ф. 48, оп. 1, д. 2, л. 42–42 об. Для предыстории документ 1, ф. 679, оп. 1, д. 68, л. 1–2 об. Проверены заголовки и шифры.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-nikolai-1825",
+      "title": "Манифест Николая I, ПСЗРИ, собрание II, т. I, № 6. Фрагменты у Н. Д. Потаповой, «Трибуны сырых казематов». СПб., Издательство ЕУСПб, 2017.",
+      "url": "https://eupress.ru/uploads/files/H-174_pages.pdf#page=1",
+      "locator": "Печатная с. 307, PDF с. 1, первый абзац и примечание 335. Упоминания присяги и имени Константина. Текст сверен по выдержкам, архивный лист целиком не прочитан.",
+      "access": "pdf"
+    },
+    {
+      "id": "duel-src-rosen-book",
+      "title": "А. Е. Розен. Записки декабриста. Подготовка Г. А. Невелева. Иркутск, Восточно-Сибирское книжное издательство, 1984.",
+      "url": "https://rummuseum.ru/portal/node/2303",
+      "locator": "Выходные данные издания серии «Полярная звезда», 480 с. Сетевая перепечатка первой части.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-rosen-oath",
+      "title": "А. Е. Розен. Записки декабриста. Иркутск, 1984. Глава III",
+      "url": "https://www.rummuseum.ru/portal/node/2308",
+      "locator": "С. 118–119, первая клятва и спор о её замене. С. 121–123, совещание, возможный состав временного правления, разговор с генералом Воропановым. Электронная транскрипция с указателями страниц.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-rosen-date",
+      "title": "Г. А. Невелев. Андрей Евгеньевич Розен и его «Записки декабриста». В издании 1984 года.",
+      "url": "https://www.rummuseum.ru/portal/node/2304",
+      "locator": "С. 22, примечание 95 о замысле и переработке. С. 27, абзац о хронологических рамках и невозможности точно датировать каждую главу.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-third-section-1837",
+      "title": "Отчёт III отделения и корпуса жандармов. Фрагмент в примечаниях к № 1378. А. С. Пушкин. Документы к биографии. 1830–1837. Сост. С. В. Березкина, В. П. Старк. СПб., Пушкинский Дом, 2010.",
+      "url": "https://pushkinskijdom.ru/wp-content/uploads/2018/02/Pushkin.-Dokumenty-k-biografii-1.pdf#page=870",
+      "locator": "С. 870, примечание к словам о намерении воспользоваться смертью Пушкина. Дата составления указана в начале примечания. Ссылка составителя на публикацию Полякова 1922 года, с. 46.",
+      "access": "pdf"
+    },
+    {
+      "id": "duel-src-zhukovsky-draft",
+      "title": "В. А. Жуковский. Незаконченное письмо А. Х. Бенкендорфу. А. С. Пушкин. Документы к биографии. 1830–1837. Сост. С. В. Березкина, В. П. Старк. СПб., Пушкинский Дом, 2010.",
+      "url": "https://pushkinskijdom.ru/wp-content/uploads/2018/02/Pushkin.-Dokumenty-k-biografii-1.pdf#page=863",
+      "locator": "№ 1378, с. 855, заголовок и интервал работы. С. 857, начало второй черновой редакции. С. 863–864, посетители, ночной вынос и друзья. С. 865–866, ПД, ф. 244, оп. 18, № 40, история редакций.",
+      "access": "pdf"
+    },
+    {
+      "id": "duel-src-paris-vote",
+      "title": "Assemblée nationale. Constitution du 4 novembre 1848, extraits",
+      "url": "https://www.assemblee-nationale.fr/histoire/suffrage_universel/tab_synoptique.pdf#page=14",
+      "locator": "PDF, лист 14, левая колонка, ст. 24–26. Всеобщая прямая подача голосов, условия участия и избрания.",
+      "access": "pdf"
+    },
+    {
+      "id": "duel-src-niboyet",
+      "title": "Eugénie Niboyet. La Voix des femmes, Paris, 6 avril 1848. Académie de Clermont-Ferrand, George Sand, décembre 2024",
+      "url": "https://pedagogie.ac-clermont.fr/disciplines/histoire-geographie/wp-content/uploads/sites/3/2024/12/George-Sand.pdf#page=9",
+      "locator": "PDF, лист 9, dossier 2, document 1. Обращение к избирателям по поводу кандидатуры Санд. Сверено по индексированному извлечению.",
+      "access": "indexed"
+    },
+    {
+      "id": "duel-src-niboyet-bnf",
+      "title": "BnF. La Voix des femmes, Paris, 1848",
+      "url": "https://catalogue.bnf.fr/ark%3A/12148/cb32891185m",
+      "locator": "FRBNF32891185, ISSN 1256-1738. Нумерация выпуска и ссылка на календарь Gallica. Запись описывает всю газету.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-sand-reply",
+      "title": "Scarlett Beauvalet. Le difficile accès aux droits politiques (1800–1848). Femmes et République, La Documentation française",
+      "url": "https://www.vie-publique.fr/files/2021-01/9782111572478_FemmesEtRepublique_Extrait.pdf#page=6",
+      "locator": "С. 48, лист PDF 6. Сообщение Нибойе и возражение Санд, выборы в Учредительное собрание.",
+      "access": "pdf"
+    },
+    {
+      "id": "duel-src-scutari-report",
+      "title": "The National Archives, UK. Report upon the state of the hospitals of the British Army in the Crimea and Scutari, 1855",
+      "url": "https://cdn.nationalarchives.gov.uk/documents/education/florence.pdf#page=15",
+      "locator": "WO 33/1. Florence Nightingale, источник 2, листы PDF 15–16, факсимиле и транскрипция. О прибытии сестёр см. лист 2.",
+      "access": "pdf"
+    },
+    {
+      "id": "duel-src-scutari-print",
+      "title": "Great Britain, War Office. Report upon the state of the hospitals of the British army in the Crimea and Scutari, together with an appendix. London, HMSO, 1855",
+      "url": "https://wellcomecollection.org/works/uhs7qf82",
+      "locator": "Wellcome Collection uhs7qf82. Экземпляр Royal College of Physicians, London. Проверка издателя и года по разделу Publication information.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-nightingale",
+      "title": "National Army Museum, London. Letter from Florence Nightingale to Lord Raglan, 1855",
+      "url": "https://collection.nam.ac.uk/detail.php?acc=1968-07-293-9",
+      "locator": "NAM. 1968-07-293-9, Study Collection. Фрагмент письма из Скутари, вводная часть и два предложения. Датировка всей подборки шире даты письма.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-manifesto-text",
+      "title": "Манифест 19 февраля 1861 г. Хрестоматия по истории СССР. 1861–1917. М., Просвещение, 1990",
+      "url": "https://istmat.org/node/33356",
+      "locator": "С. 37–41. Электронная публикация текста. См. подряд абзацы о правах сельских обывателей, собственности помещиков, повинностях и выкупе. Дата акта 19 февраля / 3 марта 1861 года.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-tula-letter",
+      "title": "Р. М. — М. А. Философову. Тула, 16/28 марта 1861 г. Отрывок. В. Г. Зеляк и др. История России. XIX – начало XXI в. Новосибирск, НГПУ, 2024",
+      "url": "https://prepod.nspu.ru/pluginfile.php/378488/mod_resource/content/1/%D0%A3%D0%9C%D0%9F.%20%D0%98%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8.%2019-%D0%BD%D0%B0%D1%87%D0%B0%D0%BB%D0%BE%2021%20%D0%B2..pdf#page=42",
+      "locator": "С. 42. «Письма из провинции, перлюстрированные на петербургском почтамте». Второе письмо, между письмами И. Никитина и Е. Елагиной. ISBN 978-5-00226-147-5.",
+      "access": "pdf"
+    },
+    {
+      "id": "duel-src-vendome-act",
+      "title": "Commune de Paris. Décret ordonnant la démolition de la colonne de la place Vendôme. Journal officiel de la République française, Paris, n° 103, 13 avril 1871",
+      "url": "https://archivesautonomies.org/IMG/pdf/commune/communedeparis/JOmatin/0413.pdf#page=1",
+      "locator": "Первая полоса. Partie officielle. Мотивировка и article unique, Paris, le 12 avril 1871. Следует за решением о XVII округе.",
+      "access": "pdf"
+    },
+    {
+      "id": "duel-src-goncourt",
+      "title": "Edmond de Goncourt. Journal des Goncourt. Mémoires de la vie littéraire, deuxième série, premier volume, 1870–1871. Paris, Bibliothèque Charpentier, 1890",
+      "url": "https://www.gutenberg.org/cache/epub/17238/pg17238-images.html",
+      "locator": "Année 1871, Mardi 16 mai. Первый и третий абзацы записи, две сцены в Тюильри. Электронное издание Project Gutenberg № 17238 по изображениям BnF/Gallica.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-girardet",
+      "title": "Musée Carnavalet. Jules Girardet. La colonne Vendôme après sa chute le 16 mai 1871",
+      "url": "https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/la-colonne-vendome-apres-sa-chute-le-16-mai-1871",
+      "locator": "P1322, vers 1871. Dénomination, datation и описание изображённого состояния площади. Дата в названии относится к событию.",
+      "access": "indexed"
+    },
+    {
+      "id": "duel-src-saef",
+      "title": "Ministère de l’Économie · La dame de fer",
+      "url": "https://www.economie.gouv.fr/saef/document-du-mois/la-dame-de-fer",
+      "locator": "SAEF · convention du 8 janvier 1887, extraits sur l’ouverture et la concession. Source institutionnelle, pas le fac-similé intégral.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-temps",
+      "title": "Société d’exploitation de la tour Eiffel · Quand la tour Eiffel était un objet de discorde",
+      "url": "https://www.toureiffel.paris/fr/actualites/histoire-et-culture/quand-la-tour-eiffel-etait-un-objet-de-discorde",
+      "locator": "La protestation des artistes au début de la construction · Le Temps, 14 février 1887. Extraits de la protestation et de la réponse. Renvoi Gallica bpt6k231310n, fac-similé non relu.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-rennes",
+      "title": "Archives de Rennes · Le procès de Rennes",
+      "url": "https://www.archives-rennes.fr/media/pdf/202011_dossier_enseignants_dreyfus.pdf#page=76",
+      "locator": "P. 75–76, doc. 11–12. Le Journal de Rennes, 9 septembre 1899, 62 PER 1899. Le millésime 2019 de la notice contredit le titre et la cote. Le temps du procès, Un conseil de guerre au lycée.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-dreyfus",
+      "title": "Musée d’art et d’histoire du Judaïsme · Alfred Dreyfus. Vérité et justice",
+      "url": "https://mahj.org/sites/default/files/2025-02/DP%20Alfred%20Dreyfus_0.pdf#page=15",
+      "locator": "Dossier de presse, 2025, p. 15, VII. Le procès de Rennes, La grâce et l’amnistie. Déclarations de Galliffet et d’Alfred Dreyfus citées en regard.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-justice",
+      "title": "Ministère de la Justice · L’affaire Dreyfus",
+      "url": "https://www.justice.gouv.fr/actualites/actualite/laffaire-dreyfus",
+      "locator": "Le procès de Rennes, verdict du 9 septembre 1899, grâce du 19 septembre et arrêt du 12 juillet 1906. Chronologie de contrôle.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-pin-zatcany",
+      "title": "GeoNames · Žatčany",
+      "url": "https://www.geonames.org/3061824",
+      "locator": "3061824, WGS 84. Village location, not a shoreline",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-pin-waterloo",
+      "title": "Cirkwi · Lion’s Mound, Waterloo",
+      "url": "https://www.cirkwi.com/en/point-interet/231846-lion-s-mound",
+      "locator": "Lion’s Mound · published coordinates, present-day memorial",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-pin-scutari",
+      "title": "GeoNames · Üsküdar",
+      "url": "https://www.geonames.org/738329",
+      "locator": "738329, populated place · Üsküdar / Scutari, WGS 84",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-pin-rennes",
+      "title": "Ministère de l’Éducation nationale · Annuaire de l’éducation",
+      "url": "https://data.education.gouv.fr/explore/dataset/fr-en-annuaire-education/table/?q=%C3%89mile+Zola&refine.type_etablissement=Lyc%C3%A9e",
+      "locator": "0350024L · Lycée Émile Zola, Rennes, address and point (WGS 84). Archives de Rennes, Un conseil de guerre au lycée",
+      "access": "indexed"
+    },
+    {
+      "id": "duel-src-pin-tula",
+      "title": "GeoNames · Tula",
+      "url": "https://www.geonames.org/480562",
+      "locator": "480562. City reference point, WGS 84",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-plebiscite-commission",
+      "title": "Commission consultative. Séance du 31 décembre 1851. Extrait du registre des délibérations",
+      "url": "https://data.decalog.net/enap1/Liens/Gazette/ENAP_GAZETTE_TRIBUNAUX_18520102.pdf#page=1",
+      "locator": "Gazette des tribunaux, n° 7640, 2 janvier 1852, p. 1, Vote sur le plébiscite. Отчёты воинских частей и первый абзац Considérant.",
+      "access": "pdf"
+    },
+    {
+      "id": "duel-src-plebiscite-army",
+      "title": "Saint-Arnaud. Circulaire aux généraux et chefs de corps",
+      "url": "https://data.decalog.net/enap1/Liens/Gazette/ENAP_GAZETTE_TRIBUNAUX_18511203.pdf#page=1",
+      "locator": "Gazette des tribunaux, n° 7614, 3 décembre 1851, p. 1. Циркуляр военного министра о 48 часах с получения воззваний и образцы регистров.",
+      "access": "pdf"
+    },
+    {
+      "id": "duel-src-plebiscite-civil",
+      "title": "Élysée. La Constitution du 14 janvier 1852 et ses modifications",
+      "url": "https://www.elysee.fr/la-presidence/la-constitution-du-14-janvier-1852-et-ses-modifications",
+      "locator": "Преамбула Конституции 14 января 1852 года. Вопрос плебисцита и даты 20 и 21 декабря 1851 года.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-frond-testimony",
+      "title": "Victor Frond. Vote de l’armée en décembre 1851",
+      "url": "https://ebooks-bnr.com/ebooks/html/hugo_histoire_d_un%20crime_2.html",
+      "locator": "Victor Hugo, Histoire d’un crime, t. 2, Cahier complémentaire, Victor Frond. Эпизоды 3 декабря с 15 часов и утром 4 декабря. Bibliothèque numérique romande, раздел о печатной основе электронного текста.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-frond-edition",
+      "title": "Association 1851. Un procès-verbal du plébiscite de 1851",
+      "url": "https://1851.fr/un-proces-verbal-du-plebiscite-de-1851/",
+      "locator": "Только примечание 5 к свидетельству Фрона. Histoire d’un crime, Paris, Ollendorff, 1907, p. 439–443. В статье тот же эпизод пересказывает Виктор Конрад. В примечании 4 указана казарма Пуасси в Париже.",
+      "access": "opened"
+    }
+  ],
+  "places": [
+    {
+      "id": "duel-place-zatcany",
+      "address": "Žatčany, okres Brno-venkov, Česko",
+      "geo": {
+        "lat": 49.08789,
+        "lon": 16.73374,
+        "precision": "city",
+        "grade": "S",
+        "source": "duel-src-pin-zatcany"
+      },
+      "title": {
+        "ru": "Жатчаны. Район бывшего пруда",
+        "en": "Žatčany. The area of the former pond"
+      },
+      "text": {
+        "ru": "В бюллетене описаны пруды у Аустерлица. В письме назван один водоём. Точка обозначает населённый пункт у бывшего пруда.",
+        "en": "The bulletin describes ponds near Austerlitz. The letter concerns one pond. The marker locates the nearby village."
+      },
+      "links": [
+        "duel-1801"
+      ],
+      "grade": "S",
+      "sources": [
+        "duel-src-pin-zatcany",
+        "duel-src-austerlitz-site"
+      ]
+    },
+    {
+      "id": "duel-place-waterloo",
+      "address": "Butte du Lion, Braine-l’Alleud, Belgique",
+      "geo": {
+        "lat": 50.67846,
+        "lon": 4.40482,
+        "precision": "site",
+        "grade": "S",
+        "source": "duel-src-pin-waterloo"
+      },
+      "title": {
+        "ru": "Ватерлоо. Курган Льва",
+        "en": "Waterloo. The Lion’s Mound"
+      },
+      "text": {
+        "ru": "Мемориал помогает найти поле на современной карте. Во время сражения этого кургана здесь ещё не было. Привязка не определяет, откуда слышали крик.",
+        "en": "The later memorial locates the battlefield on a modern map. This mound did not exist during the battle. It cannot locate the disputed cry."
+      },
+      "links": [
+        "duel-1811"
+      ],
+      "grade": "S",
+      "sources": [
+        "duel-src-pin-waterloo",
+        "duel-src-waterloo-date"
+      ]
+    },
+    {
+      "id": "duel-place-scutari",
+      "address": "Üsküdar, İstanbul, Türkiye",
+      "geo": {
+        "lat": 41.02274,
+        "lon": 29.01366,
+        "precision": "city",
+        "grade": "S",
+        "source": "duel-src-pin-scutari"
+      },
+      "title": {
+        "ru": "Скутари. Азиатский берег Босфора",
+        "en": "Scutari. The Asian shore of the Bosporus"
+      },
+      "text": {
+        "ru": "В письме Найтингейл речь идёт о госпитале в Скутари. Поставьте на карту район нынешнего Стамбула и сравните расстояние до Севастополя. Это ориентир района.",
+        "en": "Nightingale writes about the hospital at Scutari. Locate this part of present-day Istanbul and compare it with Sevastopol. The pin refers to the district."
+      },
+      "links": [
+        "duel-1851"
+      ],
+      "grade": "S",
+      "sources": [
+        "duel-src-pin-scutari",
+        "duel-src-nightingale"
+      ]
+    },
+    {
+      "id": "duel-place-rennes",
+      "address": "Lycée Émile-Zola, 2 avenue Janvier, Rennes, France",
+      "geo": {
+        "lat": 48.10663,
+        "lon": -1.67317,
+        "precision": "site",
+        "grade": "S",
+        "source": "duel-src-pin-rennes"
+      },
+      "title": {
+        "ru": "Рен. Суд в здании лицея",
+        "en": "Rennes. A trial in a school"
+      },
+      "text": {
+        "ru": "Зал для торжеств мужского лицея в 1899 году стал залом суда. Адрес современного лицея Эмиля Золя позволяет найти комплекс зданий.",
+        "en": "In 1899 the assembly hall at a boys’ school became a courtroom. The current address of the Lycée Émile-Zola locates the campus."
+      },
+      "links": [
+        "duel-1891"
+      ],
+      "grade": "S",
+      "sources": [
+        "duel-src-pin-rennes",
+        "duel-src-rennes"
+      ]
+    },
+    {
+      "id": "duel-place-tula",
+      "address": "Тула, Россия",
+      "geo": {
+        "lat": 54.19609,
+        "lon": 37.61822,
+        "precision": "city",
+        "grade": "S",
+        "source": "duel-src-pin-tula"
+      },
+      "title": {
+        "ru": "Тула. Где читали манифест",
+        "en": "Tula. Where the manifesto was read"
+      },
+      "text": {
+        "ru": "Отметка относится ко всему городу. Автор письма различает день чтения в Туле и другой день в деревнях. Конкретный приход в этой привязке не установлен.",
+        "en": "The marker stands for the city. The letter distinguishes the date in Tula from a different one in the villages. No particular parish is identified here."
+      },
+      "links": [
+        "duel-1861"
+      ],
+      "grade": "S",
+      "sources": [
+        "duel-src-pin-tula",
+        "duel-src-tula-letter"
+      ]
+    }
+  ],
+  "duels": [
+    {
+      "id": "duel-1801",
+      "decade": 1801,
+      "title": {
+        "ru": "Аустерлиц. Что можно сосчитать после спуска воды?",
+        "en": "Austerlitz. What can you count after draining a pond?"
+      },
+      "text": {
+        "ru": "На льду у Аустерлица оказались отступавшие союзники. Уже на следующий день французский штаб описал гибель тысяч людей. К 19 декабря на берегу Сачанского пруда вели совсем другой счёт. Сопоставьте две французские записи об отступлении войск Александра I и его союзников.",
+        "en": "Retreating allied troops reached the frozen ponds at Austerlitz. By the following day French headquarters had written of thousands drowning. By 19 December a different count was underway on the shore of the Satschan pond. Compare two French accounts of the retreat of Alexander I’s forces and their allies."
+      },
+      "links": [
+        "state-alexander-i"
+      ],
+      "place": "duel-place-zatcany",
+      "date": {
+        "os": "1805-11-20",
+        "ns": "1805-12-02"
+      },
+      "grade": "S",
+      "sources": [
+        "duel-src-austerlitz-bulletin",
+        "duel-src-austerlitz-pond",
+        "duel-src-austerlitz-date",
+        "duel-src-austerlitz-site"
+      ],
+      "official": {
+        "title": {
+          "ru": "30-й бюллетень Великой армии",
+          "en": "The 30th Bulletin of the Grande Armée"
+        },
+        "text": {
+          "ru": "Бюллетень от 12 фримера XIV года описывает двадцать тысяч человек, которые бросаются в воду и тонут. В том же тексте ещё слышны крики людей из воды. Здесь мы читаем версию победителя в издании 1844 года.",
+          "en": "The bulletin dated 12 Frimaire, Year XIV describes twenty thousand men rushing into the water and drowning. Later in the account voices still carry from the lakes. We read the victor’s account in an edition published in 1844."
+        },
+        "date": {
+          "ns": "1805-12-03"
+        },
+        "grade": "S",
+        "sources": [
+          "duel-src-austerlitz-bulletin"
+        ]
+      },
+      "witness": {
+        "title": {
+          "ru": "Письмо с места работ, 28 фримера XIV года",
+          "en": "A letter from the recovery site, 28 Frimaire, Year XIV"
+        },
+        "text": {
+          "ru": "Французский офицер, наблюдавший за спуском воды в Сачанском пруду, сообщал о двух найденных человеческих телах. В том же перечне отдельно значатся 438 лошадиных туш. Письмо от 19 декабря 1805 года опубликовано Л. Энне (L. Hennet) в 1908 году.",
+          "en": "A French officer overseeing the draining of the Satschan pond reported two human bodies recovered. His tally listed 438 dead horses separately. L. Hennet reproduced the letter of 19 December 1805 in 1908."
+        },
+        "date": {
+          "ns": "1805-12-19"
+        },
+        "grade": "S",
+        "sources": [
+          "duel-src-austerlitz-pond"
+        ]
+      },
+      "prompt": {
+        "ru": "Для каждого числа подпишите, кого учли, где и когда. Какой вывод можно поставить на карту, если доступна только эта пара документов?",
+        "en": "Label each number with who or what was counted, where and when. What can a map caption responsibly say on these two documents alone?"
+      },
+      "answer": {
+        "ru": "К Сачанскому пруду можно привязать сообщение о двух найденных телах людей к 19 декабря. Цифра 20 тысяч относится к описанию самой сцены в бюллетене. В письме нет подсчёта, который подтверждал бы такую оценку для всех прудов.",
+        "en": "The Satschan pin can carry the report of two human bodies recovered by 19 December. The twenty thousand belong to the bulletin’s account of the scene. The letter offers no tally supporting that estimate across all the ponds."
+      },
+      "limit": {
+        "ru": "Осмотр касался одного водоёма и проходил спустя время. Часть тел могли вынести раньше. По этим документам итоговое число утонувших установить нельзя.",
+        "en": "The survey covered one pond after a delay. Bodies might already have been taken away. These documents cannot establish the total number drowned."
+      },
+      "relation": "scope"
+    },
+    {
+      "id": "duel-1811",
+      "decade": 1811,
+      "title": {
+        "ru": "Ватерлоо. Кто слышал призыв спасаться?",
+        "en": "Waterloo. Who heard the cry to flee?"
+      },
+      "text": {
+        "ru": "Девять дней отделяют подпись под Заключительным актом в Вене от вечера у Ватерлоо. Французские колонны смешались. В Париже читателям предстояло решить, как один крик мог стать объяснением поражения.",
+        "en": "Nine days separated the signing of the Final Act in Vienna from the evening at Waterloo. French columns had become intermingled. Readers in Paris would have to decide how a cry could become an explanation for defeat."
+      },
+      "links": [
+        "state-vienna-sign",
+        "state-vienna-act"
+      ],
+      "place": "duel-place-waterloo",
+      "date": {
+        "ns": "1815-06-18"
+      },
+      "grade": "S",
+      "sources": [
+        "duel-src-waterloo-bulletin",
+        "duel-src-waterloo-laon",
+        "duel-src-waterloo-ney",
+        "duel-src-waterloo-date"
+      ],
+      "official": {
+        "title": {
+          "ru": "Из Лана в парижскую газету",
+          "en": "From Laon to a Paris newspaper"
+        },
+        "text": {
+          "ru": "Бюллетень от 20 июня связывает исход дня с паникой. Версию о провокаторах, которые будто бы призывали спасаться поодиночке, автор передаёт со слов солдат. 21 июня сообщение вышло в чрезвычайном приложении к Le Moniteur universel.",
+          "en": "The bulletin of 20 June attributes the outcome to panic. It cites soldiers for the allegation that people deliberately stationed among the troops called on everyone to save themselves. The account appeared in an extraordinary supplement to Le Moniteur universel on 21 June."
+        },
+        "date": {
+          "ns": "1815-06-20"
+        },
+        "grade": "S",
+        "sources": [
+          "duel-src-waterloo-bulletin",
+          "duel-src-waterloo-laon"
+        ]
+      },
+      "witness": {
+        "title": {
+          "ru": "Маршал Ней пишет главе временного правительства",
+          "en": "Marshal Ney writes to the head of the provisional government"
+        },
+        "text": {
+          "ru": "В письме из Парижа Ней признаёт, что войска перемешались. Затем оспаривает и всеобщее бегство, и приписанный отступавшим крик. Он просит предать письмо широкой огласке. Для сверки взята английская публикация в The Times от 13 июля 1815 года.",
+          "en": "Writing from Paris, Ney admits that the troops were in confusion. He then disputes both a general rout and the reported cry. He asks for wide publication of his letter. The version consulted appeared in English in The Times on 13 July 1815."
+        },
+        "date": {
+          "ns": "1815-06-26"
+        },
+        "grade": "S",
+        "sources": [
+          "duel-src-waterloo-ney"
+        ]
+      },
+      "prompt": {
+        "ru": "Разделите рассказ на три утверждения. Перемешались ли войска? Звучал ли призыв спасаться? Кто якобы организовал его? Отметьте, где автор ссылается на чужие слова.",
+        "en": "Separate three claims. Did the troops become intermingled? Did anyone call out for everyone to flee? Who allegedly arranged it? Mark where a writer relies on someone else’s account."
+      },
+      "answer": {
+        "ru": "Оба текста признают сумятицу. Бюллетень приписывает солдатам рассказ об умышленном подстрекательстве. Ней отрицает сам крик и защищает свою репутацию. В подписи к сцене можно уверенно говорить о беспорядке, а версию о провокации следует оставить при её источнике.",
+        "en": "Both texts acknowledge confusion. The bulletin attributes the claim of deliberate incitement to soldiers. Ney denies the cry itself while defending his reputation. A caption can describe the disorder with confidence and attribute the provocation claim to the bulletin."
+      },
+      "limit": {
+        "ru": "Один участник не мог слышать весь фронт. Солдаты в бюллетене не названы. Две перепечатки одного бюллетеня дают один голос, а английская версия письма не позволяет восстановить каждое слово французского оригинала.",
+        "en": "One participant could not hear the entire field. The soldiers cited in the bulletin are unnamed. Two reproductions of one bulletin represent a single account. The English version of the letter cannot establish every word of the original French."
+      },
+      "relation": "contradiction"
+    },
+    {
+      "id": "duel-1821",
+      "decade": 1821,
+      "title": {
+        "ru": "Две присяги. Что значило имя Константина?",
+        "en": "Two oaths. What did Constantine’s name mean?"
+      },
+      "text": {
+        "ru": "В Петербурге офицерам снова предлагают присягнуть. В первый раз они поклялись в верности Константину, теперь предстоит назвать Николая. По воспоминаниям Розена, офицеров вызвали к семи в квартиру генерала Воропанова. Они собрались ещё до рассвета. Почему вопрос о клятве прозвучал так остро?",
+        "en": "Officers in St Petersburg are asked to swear allegiance again. The first oath named Constantine. This time the name is Nicholas. Rosen recalls that the officers were summoned to General Voropanov’s apartment for seven. They assembled before dawn. What made that change so contentious?"
+      },
+      "links": [
+        "state-petersburg",
+        "state-alexander-i",
+        "state-speransky",
+        "state-council"
+      ],
+      "place": "state-petersburg",
+      "date": {
+        "os": "1825-12-14",
+        "ns": "1825-12-26"
+      },
+      "grade": "S",
+      "sources": [
+        "duel-src-garf-1825",
+        "duel-src-nikolai-1825",
+        "duel-src-rosen-oath",
+        "duel-src-rosen-date",
+        "duel-src-rosen-book"
+      ],
+      "official": {
+        "title": {
+          "ru": "Николай I. Манифест о восстании",
+          "en": "Nicholas I. Manifesto on the uprising"
+        },
+        "text": {
+          "ru": "Через пять дней после событий манифест объясняет, что руководители заговора воспользовались именем Константина и верностью присяге как предлогом. Подозрение в незаконности смены государя он представляет как внушённое заблуждение.",
+          "en": "Five days later the manifesto describes the leaders as using Constantine’s name and loyalty to the oath as a pretext. In its account the doubts about the legitimacy of the succession had been deliberately planted."
+        },
+        "date": {
+          "os": "1825-12-19",
+          "ns": "1825-12-31"
+        },
+        "sources": [
+          "duel-src-garf-1825",
+          "duel-src-nikolai-1825"
+        ],
+        "grade": "S"
+      },
+      "witness": {
+        "title": {
+          "ru": "Андрей Розен. Вопрос офицера",
+          "en": "Andrei Rosen. An officer’s question"
+        },
+        "text": {
+          "ru": "Розен вспоминает, как при товарищах спросил командира, почему им сразу не дали присягнуть Николаю. В другом месте он признаёт, что на совещании защиту прав Константина выбрали как предлог для выступления. В числе возможных членов временного правления он называет Сперанского.",
+          "en": "Rosen recalls asking the commander in front of his fellow officers why they had not been allowed to swear to Nicholas at the outset. He also recalls a meeting that chose defence of Constantine’s rights as a pretext. He lists Speransky among possible members of a provisional government."
+        },
+        "date": {
+          "year": 1828,
+          "endYear": 1866
+        },
+        "sources": [
+          "duel-src-rosen-oath",
+          "duel-src-rosen-date",
+          "duel-src-rosen-book"
+        ],
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Откройте у Розена с. 119 и 121–123. Где он говорит о цене собственного слова, а где о плане, обсуждавшемся на совещании? Какой из этих фрагментов ближе к манифесту?",
+        "en": "Read Rosen on pp. 119 and 121–123. Where does he discuss the force of a personal oath and where does he describe a collective plan? Which passage comes closer to the manifesto?"
+      },
+      "answer": {
+        "ru": "Оба текста признают политический расчёт при выборе лозунга. Расходятся они в объяснении сомнений. В манифесте их внушили заговорщики. Для Розена сама последовательность двух клятв ставила офицера перед нравственным выбором. Эти мотивы могли сосуществовать.",
+        "en": "Both texts acknowledge a political calculation in choosing a rallying cry. They differ on the source of the doubts. The manifesto attributes them to conspirators. Rosen sees a moral dilemma in the succession of oaths itself. The motives could coexist."
+      },
+      "limit": {
+        "ru": "1828–1866 — рамки работы Розена над воспоминаниями по Невелеву. Точная дата главы неизвестна. Читаем издание 1984 года. Предложение кандидатуры Сперанского не доказывает его согласия. Нельзя установить мотив каждого участника по этим двум текстам.",
+        "en": "Nevelev dates work on the memoir as a whole to 1828–1866. This chapter has no precise composition date. The text here follows the 1984 edition. A proposed appointment does not prove Speransky consented. These two texts cannot settle every participant’s motive."
+      },
+      "relation": "interpretation"
+    },
+    {
+      "id": "duel-1831",
+      "decade": 1831,
+      "title": {
+        "ru": "Кто пришёл на Мойку проститься с Пушкиным?",
+        "en": "Who came to the Moika to mourn Pushkin?"
+      },
+      "text": {
+        "ru": "На набережной ждут известий о поэте. После его смерти в квартиру идут проститься. В двух документах один и тот же поток людей приобретает разный смысл. На шкале отмечен день смерти, документы появились позднее.",
+        "en": "People on the embankment wait for news of the poet. After his death they enter the flat to pay their respects. Two accounts give the same stream of visitors different meanings. The timeline marks the death. Both accounts came later."
+      },
+      "links": [
+        "letters-last-day",
+        "letters-pushkin",
+        "inst-pushkin-apartment",
+        "state-petersburg"
+      ],
+      "place": "inst-pushkin-apartment",
+      "date": {
+        "os": "1837-01-29",
+        "ns": "1837-02-10"
+      },
+      "grade": "S",
+      "sources": [
+        "duel-src-third-section-1837",
+        "duel-src-zhukovsky-draft"
+      ],
+      "official": {
+        "title": {
+          "ru": "III отделение. Итоговый отчёт",
+          "en": "The Third Section. Annual report"
+        },
+        "text": {
+          "ru": "В конце 1837 года авторы отчёта объясняют, почему ограничили публичные почести. Масштаб прощания и слухи о готовящейся процессии вызвали у них опасение, что сторонники либеральных взглядов присвоят церемонии политический смысл.",
+          "en": "At the end of 1837 the report’s authors explain why they restricted public honours. The turnout and rumours of a procession made them fear that liberals might give the ceremony a political meaning."
+        },
+        "date": {
+          "year": 1837
+        },
+        "sources": [
+          "duel-src-third-section-1837"
+        ],
+        "grade": "S"
+      },
+      "witness": {
+        "title": {
+          "ru": "Василий Жуковский. Черновик письма Бенкендорфу",
+          "en": "Vasily Zhukovsky. Draft letter to Benckendorff"
+        },
+        "text": {
+          "ru": "Во второй черновой редакции Жуковский вспоминает дежурства у двери умирающего. Он описывает тихое прощание и оспаривает подозрение, что друзья поэта собирались устроить политическое выступление. Число посетителей он оценивает более чем в десять тысяч.",
+          "en": "In his second draft Zhukovsky recalls keeping watch by the dying poet’s door. He describes quiet mourning and disputes the suspicion that the poet’s friends intended a political demonstration. He estimates that more than ten thousand people came."
+        },
+        "date": {
+          "year": 1837
+        },
+        "sources": [
+          "duel-src-zhukovsky-draft"
+        ],
+        "grade": "V"
+      },
+      "prompt": {
+        "ru": "На с. 863–864 разделите увиденное Жуковским и его оценку намерений публики. На с. 870 найдите, что чиновники узнали по слухам. Какую общую подпись к сцене можно защитить обоими документами?",
+        "en": "On pp. 863–864 separate what Zhukovsky saw from his reading of people’s motives. On p. 870 identify what officials knew by rumour. What caption could both accounts support?"
+      },
+      "answer": {
+        "ru": "Петербуржцы во множестве пришли проститься с Пушкиным. Жуковский свидетельствует о поведении людей в доме. Авторы отчёта объясняют, чего опасались при публичной церемонии. Ни один текст не доказывает существования общего политического плана. Похожий слух у Жуковского относится к Петербургу, а в отчёте чиновников к Пскову. Два рассказа о слухах не дают двух свидетельств очевидцев одного эпизода.",
+        "en": "Many people in St Petersburg came to bid Pushkin farewell. Zhukovsky reports conduct inside the house. The officials explain what they feared at a public ceremony. Neither text establishes a shared political plan. Zhukovsky places a similar rumour in St Petersburg, the officials in Pskov. Two reports of rumours do not make two eyewitnesses to a single incident."
+      },
+      "limit": {
+        "ru": "Жуковский работал над письмом в феврале и марте 1837 года. Текст остался незаконченным. Число посетителей известно из оценки друга. Выдержка из отчёта приведена в примечании к письму. Оба текста сверены по изданию Пушкинского Дома 2010 года.",
+        "en": "Zhukovsky worked on the letter in February and March 1837 and left it unfinished. The headcount is a friend’s estimate. The report survives here as an extract in the notes to the letter. Both texts were checked in the 2010 Pushkin House edition."
+      },
+      "relation": "scope"
+    },
+    {
+      "id": "duel-1841",
+      "decade": 1841,
+      "title": {
+        "ru": "Париж. Кого включает слово «всеобщие»?",
+        "en": "Paris. Who counted as “universal”?"
+      },
+      "text": {
+        "ru": "Разложите по времени три листа. В марте 1848 года во Франции ввели всеобщее мужское голосование. В апреле газета предложила избрать писательницу. В ноябре условия выборов записали в Конституции.",
+        "en": "Put three records in order. In March 1848 France introduced universal male suffrage. In April a newspaper proposed electing a woman writer. In November the Constitution set out voting rules."
+      },
+      "links": [
+        "state-spring",
+        "state-february",
+        "state-medal-fr",
+        "state-paris"
+      ],
+      "place": "state-paris",
+      "date": {
+        "year": 1848
+      },
+      "grade": "S",
+      "sources": [
+        "state-src-fr",
+        "duel-src-paris-vote",
+        "duel-src-niboyet",
+        "duel-src-niboyet-bnf",
+        "duel-src-sand-reply"
+      ],
+      "official": {
+        "title": {
+          "ru": "Конституция Франции, статьи 24–26",
+          "en": "French Constitution, Articles 24–26"
+        },
+        "text": {
+          "ru": "В тексте от 4 ноября 1848 года голосование объявлено прямым, всеобщим и тайным. Для участия нужны французское гражданство, возраст от 21 года и гражданские и политические права. Имущественного ценза нет. Стать депутатом может избиратель с 25 лет.",
+          "en": "The text of 4 November 1848 provides for direct, universal and secret voting. Voters must be French, at least 21 and enjoy civil and political rights. There is no property qualification. Voters aged 25 or over may stand for election."
+        },
+        "date": {
+          "ns": "1848-11-04"
+        },
+        "sources": [
+          "duel-src-paris-vote"
+        ],
+        "grade": "V"
+      },
+      "witness": {
+        "title": {
+          "ru": "Эжени Нибойе обращается к избирателям",
+          "en": "Eugénie Niboyet addresses the voters"
+        },
+        "text": {
+          "ru": "6 апреля 1848 года La Voix des femmes призывает избирателей поддержать Жорж Санд. Нибойе рассуждает, что мужчины могут согласиться на исключение для знаменитой писательницы, а тем самым создадут прецедент для других женщин. Сама Санд возразила.",
+          "en": "On 6 April 1848 La Voix des femmes appealed to voters to support George Sand. Niboyet argued that men might make an exception for a celebrated author and thereby set a precedent for other women. Sand herself objected."
+        },
+        "date": {
+          "ns": "1848-04-06"
+        },
+        "sources": [
+          "duel-src-niboyet",
+          "duel-src-niboyet-bnf",
+          "duel-src-sand-reply"
+        ],
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Редактор подписал вырезку «В 1848 году француженки получили право избирать и быть избранными». Какая строка закона заставляет проверить эту подпись? Кто в газете должен подать голос?",
+        "en": "An editor labels the clipping “In 1848 French women gained the vote and the right to stand.” Which clause needs checking? Whom does the newspaper ask to vote?"
+      },
+      "answer": {
+        "ru": "Статья 26 связывает избрание с правом голоса, а статья 25 сохраняет условие политических прав. В 1848 году голосовали мужчины. Нибойе обращается именно к ним. Её предложение показывает, как женщины пытались повлиять на выборы за пределами избирательного списка.",
+        "en": "Article 26 ties eligibility to voter status and Article 25 retains the political-rights condition. Men voted in 1848. Niboyet appealed to them. Her proposal shows how women tried to influence elections from outside the electoral roll."
+      },
+      "limit": {
+        "ru": "Апрельская заметка предшествует ноябрьской Конституции. Правила весеннего голосования проверяйте по обзору Национального собрания за март. Извлечение из статьи воспроизведено в учебном досье 2024 года. Объявление газеты не подтверждает регистрацию кандидатуры или согласие Санд. Уточнение о мужском голосовании требует контекста политических прав. Сами статьи 24–26 не содержат формулы «только мужчины».",
+        "en": "The April article predates the November Constitution. Check the Assembly’s account of the March arrangements for the spring vote. A 2024 teaching dossier reproduces the excerpt. The announcement establishes neither formal registration nor Sand’s consent. Male suffrage follows from the rules on political rights. Articles 24–26 themselves do not say “men only”."
+      },
+      "relation": "exclusion"
+    },
+    {
+      "id": "duel-1851",
+      "decade": 1851,
+      "title": {
+        "ru": "Крымская война. Сколько рук у больничной койки?",
+        "en": "Crimean War. How many hands at a bedside?"
+      },
+      "text": {
+        "ru": "Скутари, госпиталь на азиатском берегу Босфора. В описании палаты есть сёстры и санитары. Определите, почему назначить людей на дежурство и сохранить опытную смену оказались разными задачами.",
+        "en": "Scutari, a hospital on the Asian shore of the Bosphorus. The ward has nurses and orderlies. Work out why filling a duty roster and keeping an experienced team together were different problems."
+      },
+      "links": [
+        "state-crimea",
+        "science-pirogov",
+        "science-crimea-care",
+        "state-sevastopol"
+      ],
+      "place": "duel-place-scutari",
+      "date": {
+        "year": 1855
+      },
+      "grade": "S",
+      "sources": [
+        "duel-src-scutari-report",
+        "duel-src-scutari-print",
+        "duel-src-nightingale"
+      ],
+      "official": {
+        "title": {
+          "ru": "Военное ведомство. Как распределяли сестёр",
+          "en": "War Office. Assigning the nurses"
+        },
+        "text": {
+          "ru": "В отчёте 1855 года указано, что 4 ноября 1854 года с Флоренс Найтингейл прибыли 38 сестёр. В хирургическом отделении на один коридор и две палаты обычно назначали четырёх сестёр. Авторы высоко оценили их помощь.",
+          "en": "The 1855 report records 38 nurses arriving with Florence Nightingale on 4 November 1854. In surgical cases four nurses usually covered a corridor and two wards. The authors valued their contribution highly."
+        },
+        "date": {
+          "year": 1855
+        },
+        "sources": [
+          "duel-src-scutari-report",
+          "duel-src-scutari-print"
+        ],
+        "grade": "V"
+      },
+      "witness": {
+        "title": {
+          "ru": "Письмо Найтингейл лорду Раглану",
+          "en": "Nightingale’s letter to Lord Raglan"
+        },
+        "text": {
+          "ru": "Найтингейл жалуется на частую смену санитаров и просит временно оставить при госпитале выздоравливающих, освоивших уход. Отдельно она пишет, что унтер-офицера отзывают, едва он освоит руководство палатой.",
+          "en": "Nightingale objects to the frequent turnover of orderlies and asks to retain convalescents who have learned the work. Separately, she says the non-commissioned officer in charge of a ward is recalled just as he learns his duties."
+        },
+        "date": {
+          "year": 1855
+        },
+        "sources": [
+          "duel-src-nightingale"
+        ],
+        "grade": "V"
+      },
+      "prompt": {
+        "ru": "Музей готовит подпись «Проблема с уходом решена, в двух палатах постоянно работали четыре человека». Какие три уточнения заставят переписать её?",
+        "en": "A museum caption reads “Care problems solved. Four people worked permanently in two wards.” Which three details call for a rewrite?"
+      },
+      "answer": {
+        "ru": "Четыре — число сестёр, на которых приходились ещё и пациенты в коридоре. Отчёт говорит об обычном распределении. Письмо касается сменяемости другой группы, санитаров. Положительная оценка сестёр совместима с потерей опыта при каждой замене санитара.",
+        "en": "Four is a count of nurses. They also covered a corridor. The report describes a usual allocation. The letter concerns turnover among a different group, the orderlies. Valuable nursing work could coexist with repeated losses of experience when orderlies changed."
+      },
+      "limit": {
+        "ru": "Сведения о прибытии относятся к 1854 году. Лондонское издание отчёта и письмо датированы 1855-м. День письма в записи музея не указан. По двум фрагментам нельзя вычислить смертность или распространить положение в Скутари на госпитали Севастополя.",
+        "en": "The arrival was in 1854. The London report and the letter date to 1855. The museum gives no day for the letter. Two excerpts cannot establish mortality rates or show that Sevastopol hospitals had the same staffing conditions."
+      },
+      "relation": "scope"
+    },
+    {
+      "id": "duel-1851-extra",
+      "decade": 1851,
+      "title": {
+        "ru": "Париж. Почему для «нет» пришлось просить перо?",
+        "en": "Paris. Why did voting no mean asking for a pen?"
+      },
+      "text": {
+        "ru": "3 декабря 1851 года, три часа дня. В казарму парижских пожарных приносят две книги для подписей. После переворота Луи-Наполеон просит полномочия составить конституцию. Армия голосует отдельно, до основного голосования 20–21 декабря.",
+        "en": "At three in the afternoon on 3 December 1851, two registers arrive at a Paris fire brigade barracks. After his coup Louis-Napoleon seeks the authority to draw up a constitution. Military voting precedes the main poll of 20–21 December."
+      },
+      "links": [
+        "state-paris",
+        "letters-hugo",
+        "state-february"
+      ],
+      "place": "state-paris",
+      "date": {
+        "ns": "1851-12-03"
+      },
+      "grade": "S",
+      "sources": [
+        "duel-src-plebiscite-commission",
+        "duel-src-plebiscite-army",
+        "duel-src-plebiscite-civil",
+        "duel-src-frond-testimony",
+        "duel-src-frond-edition"
+      ],
+      "official": {
+        "title": {
+          "ru": "Заключение комиссии по подсчёту голосов",
+          "en": "The counting commission’s finding"
+        },
+        "text": {
+          "ru": "31 декабря комиссия сообщила, что изучила протоколы из департаментов и частей армии и флота. По её заключению, голосование прошло свободно и с соблюдением правил. Газета напечатала выписку из протокола 2 января 1852 года.",
+          "en": "On 31 December the commission reported examining returns from the departments and military and naval units. It concluded that voting had been free and regular. The press printed the extract from the minutes on 2 January 1852."
+        },
+        "date": {
+          "ns": "1851-12-31"
+        },
+        "sources": [
+          "duel-src-plebiscite-commission"
+        ],
+        "grade": "V"
+      },
+      "witness": {
+        "title": {
+          "ru": "Офицер пожарной команды Виктор Фрон (Victor Frond)",
+          "en": "Victor Frond, fire brigade officer"
+        },
+        "text": {
+          "ru": "По рассказу Фрона, у книги «да» уже стояли стул и чернильница, а книгу «нет» завалили бумагами. Он потребовал вторую книгу, взял перо у сержанта и стоя подписался первым за «нет». Утром 4 декабря он видел, как подписавшихся вызвали из строя. Капрал позже сказал ему, что отозвал свой голос под угрозой военного суда.",
+          "en": "Frond recalls a chair and ink ready for the yes register, while papers covered the no register. He requested the second book, took the sergeant’s pen and stood to sign the first no. On 4 December he saw men who had signed with him called out of the ranks. A corporal later told him he had withdrawn his vote under threat of court martial."
+        },
+        "date": {
+          "year": 1907
+        },
+        "sources": [
+          "duel-src-frond-testimony",
+          "duel-src-frond-edition"
+        ],
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Что именно оспаривает Фрон в заключении комиссии? Какие детали он видел сам, а о каких узнал от другого человека?",
+        "en": "Which finding does Frond challenge? What did he see and what did someone else tell him?"
+      },
+      "answer": {
+        "ru": "Военный министр предписал вести регистры. Само наличие двух книг ничего не доказывает о свободе выбора. Фрон описал неравный доступ к ним и вызов голосовавших против. Во время опроса он оставался во дворе. Если слова капрала верны, угроза за отказ поддержать президента прямо противоречит выводу комиссии о свободе голосования в этой части.",
+        "en": "The minister ordered voting by register. Two books alone establish nothing about freedom of choice. Frond describes unequal access and men being singled out for voting no. He remained outside during questioning. If the corporal’s account is true, a threat for withholding support directly contradicts the commission’s finding of free voting as applied to this unit."
+      },
+      "limit": {
+        "ru": "1907 — год печатного издания книги Гюго, в приложении к которой приведён рассказ Фрона. Дата составления рассказа не установлена. Фрон был противником переворота. По одной роте нельзя определить ни масштаб принуждения, ни его влияние на общий итог.",
+        "en": "1907 dates the print edition of Hugo’s book containing Frond’s account in an appendix. The date of composition is unknown. Frond opposed the coup. One company cannot establish how widespread coercion was or its effect on the national result."
+      },
+      "relation": "contradiction"
+    },
+    {
+      "id": "duel-1861",
+      "decade": 1861,
+      "title": {
+        "ru": "Тула. Вместе со свободой досталась земля?",
+        "en": "Tula. Did freedom come with land?"
+      },
+      "text": {
+        "ru": "По письму из Тулы, в городе Манифест читали 5/17 марта 1861 года, а в деревнях 12/24 марта. В одной из сельских церквей слушатели усомнились, правильно ли священник прочёл текст. Предмет спора можно проверить по самому акту.",
+        "en": "A letter from Tula dates the public reading in town to 5/17 March 1861 and village readings to 12/24 March. In one rural church listeners questioned whether the priest had read the text correctly. The act itself offers a way to check what was in dispute."
+      },
+      "links": [
+        "state-emancipation",
+        "state-alexander-ii",
+        "state-manifesto",
+        "state-regulations",
+        "state-ledger",
+        "region-tula"
+      ],
+      "place": "duel-place-tula",
+      "date": {
+        "os": "1861-03-05",
+        "ns": "1861-03-17"
+      },
+      "grade": "S",
+      "sources": [
+        "duel-src-manifesto-text",
+        "duel-src-tula-letter",
+        "state-src-serfdoc"
+      ],
+      "official": {
+        "title": {
+          "ru": "Александр II. Манифест об освобождении крестьян",
+          "en": "Alexander II. Emancipation Manifesto"
+        },
+        "text": {
+          "ru": "Акт разводит личные права и собственность на надел. За помещиком первоначально остаётся земля, крестьянину предоставляют пользование за повинности. Для приобретения полевого надела манифест предусматривает отдельное соглашение с помещиком. Читаем по изданию 1990 года.",
+          "en": "The act separates personal rights from title to an allotment. The landlord initially keeps ownership. The peasant receives use of land in exchange for obligations. The manifesto envisages a separate agreement with the landlord for acquisition of field land. The text here follows the 1990 edition."
+        },
+        "date": {
+          "os": "1861-02-19",
+          "ns": "1861-03-03"
+        },
+        "sources": [
+          "duel-src-manifesto-text",
+          "state-src-serfdoc"
+        ],
+        "grade": "S"
+      },
+      "witness": {
+        "title": {
+          "ru": "Письмо за подписью «Р. М.» из Тулы в Петербург",
+          "en": "A letter signed “R. M.” from Tula to St Petersburg"
+        },
+        "text": {
+          "ru": "В письме М. А. Философову автор передаёт возражения прихожан Стубленской церкви. По рассказу корреспондента, они ждали землю в собственность и немедленное прекращение барщины. Письмо прошло перлюстрацию. Читаем отрывок, переизданный в 2024 году.",
+          "en": "Writing to M. A. Filosofov, the correspondent reports objections by parishioners at the Stublenskaya church. They reportedly expected ownership of the land and the immediate end of compulsory labour. Postal officials intercepted the letter. We read an extract republished in 2024."
+        },
+        "date": {
+          "os": "1861-03-16",
+          "ns": "1861-03-28"
+        },
+        "sources": [
+          "duel-src-tula-letter"
+        ],
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Разделите на три пункта то, что менялось для человека, для земли и для повинностей. Какая часть ожиданий слушателей расходится с текстом акта?",
+        "en": "Make three headings for personal status, land and obligations. Where do listeners’ reported expectations diverge from the act?"
+      },
+      "answer": {
+        "ru": "Освобождение меняло личный статус. Манифест различал выкуп усадебной оседлости и приобретение полевых земель с согласия помещика. Во временнообязанном состоянии сохранялись повинности. Приписанная прихожанам версия пропускает этот переход.",
+        "en": "Emancipation changed personal status. The manifesto distinguishes redemption of the homestead from acquisition of field land with the proprietor’s consent. Obligations continued in the transitional period. The account attributed to parishioners omits that interval."
+      },
+      "limit": {
+        "ru": "На карте отмечен город отправки письма. Автор сообщает о сельской реакции со своей позиции и сам обращается к властям за помощью. В отрывке нет стенограммы чтения и прямого рассказа крестьян. Достоверность чтения священника по нему установить нельзя.",
+        "en": "The pin marks the town from which the letter was sent. Its author interprets a rural reaction and seeks help from the authorities. The extract contains neither a transcript nor testimony directly from the peasants. It cannot establish whether the priest read accurately."
+      },
+      "relation": "interpretation"
+    },
+    {
+      "id": "duel-1871",
+      "decade": 1871,
+      "title": {
+        "ru": "Париж. Что исчезло с Вандомской площади?",
+        "en": "Paris. What disappeared from Place Vendôme?"
+      },
+      "text": {
+        "ru": "Декрет датирован апрелем, а пустое место над постаментом Эдмон де Гонкур увидел в мае. Почему один и тот же памятник оказался для Коммуны оскорблением, а для писателя — утратой?",
+        "en": "The decree dates from April. Edmond de Goncourt saw the empty space above the pedestal in May. Why did the Commune see an affront in the same monument whose absence the writer mourned?"
+      },
+      "links": [
+        "art-paris",
+        "inst-carnavalet",
+        "state-spring",
+        "state-germany"
+      ],
+      "place": "art-paris",
+      "date": {
+        "ns": "1871-05-16"
+      },
+      "grade": "S",
+      "sources": [
+        "duel-src-vendome-act",
+        "duel-src-goncourt",
+        "duel-src-girardet"
+      ],
+      "official": {
+        "title": {
+          "ru": "Парижская коммуна. Декрет о Вандомской колонне",
+          "en": "Paris Commune. Decree on the Vendôme Column"
+        },
+        "text": {
+          "ru": "Коммуна считала императорскую колонну прославлением военной силы и унижением побеждённых, несовместимым с республиканским братством. Единственная статья предписывает снести колонну. Декрет от 12 апреля напечатан в парижском выпуске официальной газеты 13 апреля 1871 года.",
+          "en": "The Commune saw the imperial column as glorifying military power and humiliating the defeated, in conflict with republican fraternity. A single article orders its removal. The decree of 12 April appeared in the Paris edition of the official journal on 13 April 1871."
+        },
+        "date": {
+          "ns": "1871-04-12"
+        },
+        "sources": [
+          "duel-src-vendome-act"
+        ],
+        "grade": "V"
+      },
+      "witness": {
+        "title": {
+          "ru": "Эдмон де Гонкур. Запись от 16 мая",
+          "en": "Edmond de Goncourt. Entry for 16 May"
+        },
+        "text": {
+          "ru": "В Тюильри люди сидят на стульях в ожидании падения колонны. Гонкур уходит. Вернувшись к шести, он видит просвет в небе и красную ткань на постаменте. Для него с бронзой связана военная слава Франции. Запись за 1871 год читаем в издании 1890 года.",
+          "en": "In the Tuileries people sit on chairs waiting for the column to fall. Goncourt leaves. Returning at six he sees a gap in the sky and red cloth on the pedestal. For him the bronze embodied French military glory. We read the entry for 1871 in the 1890 edition."
+        },
+        "date": {
+          "ns": "1871-05-16"
+        },
+        "sources": [
+          "duel-src-goncourt"
+        ],
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Кто из двух авторов поясняет мотив сноса? Мог ли Гонкур описать сам момент падения как очевидец? Сопоставьте дневник с картиной Жюля Жирарде P1322.",
+        "en": "Which source explains the reason for removal? Could Goncourt give an eyewitness account of the instant of collapse? Compare the diary with Jules Girardet’s painting P1322."
+      },
+      "answer": {
+        "ru": "Декрет объясняет решение через идею братства. Гонкур связывает исчезновение колонны с потерей символа славы. Он видел ожидание и результат, а в промежутке ушёл. Жирарде изобразил обломки уже на площади.",
+        "en": "The decree invokes fraternity. Goncourt sees the loss of a symbol of glory. He saw the waiting crowd and the aftermath, leaving in between. Girardet shows the fragments already on the square."
+      },
+      "limit": {
+        "ru": "Декрет не измеряет общественного согласия. Дневник передаёт взгляд одного противника Коммуны. Карнавале датирует работу Жирарде приблизительно 1871 годом. День в названии картины нельзя автоматически считать днём её создания.",
+        "en": "The decree cannot measure popular support. The diary offers one opponent’s view. Carnavalet dates Girardet’s work to around 1871. The day named in its title cannot automatically be used as the work’s date of creation."
+      },
+      "relation": "interpretation"
+    },
+    {
+      "id": "duel-1881",
+      "decade": 1881,
+      "grade": "S",
+      "date": {
+        "ns": "1887-02-14"
+      },
+      "place": "art-paris",
+      "links": [
+        "art-paris",
+        "art-liberty",
+        "art-monet"
+      ],
+      "sources": [
+        "duel-src-saef",
+        "duel-src-temps"
+      ],
+      "title": {
+        "ru": "Кому нужна башня, которой ещё нет?",
+        "en": "Who needs a tower that is still on paper?"
+      },
+      "text": {
+        "ru": "На Марсовом поле начинается стройка. Предстоит решить, что считать пользой монумента, пока Париж ещё не видел законченной башни.",
+        "en": "Construction is starting on the Champ de Mars. What good can a monument do before anyone has seen it complete?"
+      },
+      "official": {
+        "title": {
+          "ru": "Соглашение с Эйфелем",
+          "en": "The Eiffel agreement"
+        },
+        "text": {
+          "ru": "Министр, префект Сены и Эйфель определили назначение объекта. К открытию выставки 1889 года башня высотой 300 метров должна принимать публику. Подъём посетителей и работа заведений входят в условия эксплуатации.",
+          "en": "The minister, the prefect of the Seine and Eiffel planned a 300-metre public attraction for the opening of the 1889 exhibition. Visitor access and commercial concessions are written into the terms."
+        },
+        "date": {
+          "ns": "1887-01-08"
+        },
+        "sources": [
+          "duel-src-saef"
+        ],
+        "grade": "S"
+      },
+      "witness": {
+        "title": {
+          "ru": "Коллективное письмо в Le Temps",
+          "en": "The artists’ letter in Le Temps"
+        },
+        "text": {
+          "ru": "Среди подписантов Гуно и Мопассан. Они объявляют башню бесполезной и опасной для облика Парижа. Эйфель отвечает в той же газете, что красоту его конструкции определяет в том числе сопротивление ветру.",
+          "en": "Gounod and Maupassant were among the signatories. They called the tower useless and a threat to the Paris skyline. In the same newspaper Eiffel linked the beauty of its form to wind resistance."
+        },
+        "date": {
+          "ns": "1887-02-14"
+        },
+        "sources": [
+          "duel-src-temps"
+        ],
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Подчеркните обещание, которое можно проверить при открытии выставки. Какую претензию подписантов даже успешное открытие оставит без ответа?",
+        "en": "Which promise could an observer check on opening day? Which complaint would a successful opening leave unresolved?"
+      },
+      "answer": {
+        "ru": "Проверяемы готовность и доступ для посетителей. В споре о городской красоте стороны пользуются разными критериями. Контракт указывает практическое назначение, но не доказывает художественной ценности.",
+        "en": "Completion and visitor access could be checked. The parties judge urban beauty differently. A contract establishes intended uses, while artistic worth remains contested."
+      },
+      "limit": {
+        "ru": "Голоса участников спора дошли в опубликованных выдержках. Это ожидания 1887 года. Авторы письма ещё не могли видеть готовую башню.",
+        "en": "The participants’ words survive here in published excerpts. These are expectations in 1887. The signatories had yet to see the finished tower."
+      },
+      "relation": "interpretation"
+    },
+    {
+      "id": "duel-1891",
+      "decade": 1891,
+      "grade": "S",
+      "date": {
+        "ns": "1899-09-09"
+      },
+      "place": "duel-place-rennes",
+      "links": [
+        "state-justice",
+        "inst-bnf"
+      ],
+      "sources": [
+        "duel-src-rennes",
+        "duel-src-dreyfus",
+        "duel-src-justice"
+      ],
+      "title": {
+        "ru": "Дрейфус на свободе. Дело закрыто?",
+        "en": "Dreyfus is free. Is the case closed?"
+      },
+      "text": {
+        "ru": "Рен, сентябрь 1899 года. В одной папке лежат сообщение о приговоре, известие о помиловании и возражение самого осуждённого.",
+        "en": "Rennes, September 1899. The file brings together a report of the verdict, news of a pardon and the defendant’s own objection."
+      },
+      "official": {
+        "title": {
+          "ru": "Военный суд в Рене",
+          "en": "The Rennes court martial"
+        },
+        "text": {
+          "ru": "Суд вновь признал Дрейфуса виновным, на этот раз со смягчающими обстоятельствами. После помилования президентом Лубе министр Галифе считал инцидент исчерпанным.",
+          "en": "The court again found Dreyfus guilty, this time allowing mitigating circumstances. After President Loubet granted a pardon, Minister Galliffet considered the incident over."
+        },
+        "date": {
+          "ns": "1899-09-09"
+        },
+        "sources": [
+          "duel-src-rennes",
+          "duel-src-justice",
+          "duel-src-dreyfus"
+        ],
+        "grade": "S"
+      },
+      "witness": {
+        "title": {
+          "ru": "Заявление Альфреда Дрейфуса",
+          "en": "Alfred Dreyfus responds"
+        },
+        "text": {
+          "ru": "Дрейфус признаёт, что государство вернуло ему свободу, и объявляет, что продолжит добиваться окончательного судебного признания своей невиновности.",
+          "en": "Dreyfus acknowledged that the state had restored his liberty and declared that he would continue to seek a definitive judicial finding of innocence."
+        },
+        "date": {
+          "year": 1899,
+          "month": 9
+        },
+        "sources": [
+          "duel-src-dreyfus"
+        ],
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "В чём расходятся министр и Дрейфус? Расположите три документа в порядке, который объяснит спор.",
+        "en": "Where did the minister and Dreyfus disagree? Order the three decisions that explain their dispute."
+      },
+      "answer": {
+        "ru": "9 сентября 1899 года суд признал вину. 19 сентября президент подписал помилование. Лишь 12 июля 1906 года Кассационный суд отменил приговор без передачи дела на новое рассмотрение. Освобождение и отмена обвинительного решения произошли в разное время.",
+        "en": "The conviction came on 9 September 1899. The president signed the pardon on 19 September. Only on 12 July 1906 did the Court of Cassation quash the judgment without a retrial. Release and reversal were separated by years."
+      },
+      "limit": {
+        "ru": "В заголовке документа 12 архива Рена и его шифре стоит 1899, в пояснении опечатка «2019». Год проверен по хронологии Минюста. Слова участников приведены в пересказе по публикации музея. Показана территория лицея, без привязки к месту в зале.",
+        "en": "The heading and shelfmark of Rennes document 12 give 1899. Its commentary has a 2019 typo. The Ministry of Justice chronology confirms the year. Both voices are paraphrased from the museum publication. The pin covers the campus, not a seat in the hearing room."
+      },
+      "relation": "contradiction"
+    }
+  ]
+}

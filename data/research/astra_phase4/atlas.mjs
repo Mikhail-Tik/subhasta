@@ -1,7 +1,7 @@
 /* Pure ES module. Bundle the JSON imports at integration time or
  * inject decoded modules. No global registration, storage or map dependency. */
-export const modules = Object.freeze(['art','collectors','science','letters','state','institutions','sandbox_primitives', 'exam_mappings', 'exam_quests', 'city_walks', 'painting_evidence', 'regions', 'regional_alignment']);
-export const kinds = Object.freeze(['actors','artifacts','places','institutions','events','provenance_trails','walking_routes','mappings','quest_hooks']);
+export const modules = Object.freeze(['art','collectors','science','letters','state','institutions','sandbox_primitives', 'exam_mappings', 'exam_quests', 'city_walks', 'painting_evidence', 'regions', 'regional_alignment', 'museum_trails', 'dillon', 'source_duels']);
+export const kinds = Object.freeze(['actors','artifacts','places','institutions','events','provenance_trails','walking_routes','mappings','duels','quest_hooks']);
 const pick = (v, lang) => typeof v === 'string' ? v : v?.[lang] ?? '';
 const freeze = obj => {
   if (obj && typeof obj === 'object' && !Object.isFrozen(obj)) {
@@ -55,7 +55,7 @@ export function makeAtlas(packs) {
     evidenceById.set(e.trail,e);
   }
   for (const [id,r] of rows) {
-    for (const part of [r,...(r.steps ?? []), r.display, ...(r.transaction?.valuesForReview ?? [])].filter(Boolean)) {
+    for (const part of [r,...(r.steps ?? []), r.official?.title && r.official, r.witness, r.display, ...(r.transaction?.valuesForReview ?? [])].filter(Boolean)) {
       (part.sources ?? []).forEach(source);
       if (part.catalog) source(part.catalog);
       (part.pastSources ?? []).forEach(source);
@@ -97,7 +97,7 @@ export function makeAtlas(packs) {
   function search(term,lang='ru',kind) {
     const fold = s => s.normalize('NFKC').toLowerCase().replaceAll('ё','е').replace(/[‐‑–—]/g,'-');
     const q = fold(term).trim();
-    return list(kind).filter(r => !q || fold([r.id,r.inventory,pick(r.title,lang),pick(r.text,lang),r.address,r.exam,r.code,r.skill,
+    return list(kind).filter(r => !q || fold([r.id,r.inventory,pick(r.title,lang),pick(r.text,lang),r.address,r.exam,r.code,r.skill,r.decade,r.official?.title?.[lang],r.witness?.title?.[lang],
       pick(r.title,lang==='ru'?'en':'ru'),dateLabel(r.date,lang)].join(' ')).includes(q));
   }
   // Exam formats are editorial associations. Topic matches and skill-only parallels

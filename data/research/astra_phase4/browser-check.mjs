@@ -68,6 +68,17 @@ try {
           if(window.focused.grade!==a.stops(route.id)[i].pin.grade)throw Error('changed certainty '+route.id);
         }
       }
+      for(const pair of a.list('duels')){
+        api.open(pair.id);
+        if(root.querySelectorAll('.voices article').length!==2 || root.querySelector('.verdict').open)throw Error('voices '+pair.id);
+        const note=root.querySelector('#conclusion');
+        note.value='Independent interpretation';note.dispatchEvent(new Event('input'));
+        root.querySelector('.verdict summary').click();
+        if(!root.querySelector('.verdict').textContent.includes(pair.answer[lang]))throw Error('missing comparison');
+        api.open('state-ice');root.querySelector('main > button').click();
+        if(root.querySelector('#conclusion')?.value!==note.value)throw Error('lost note');
+        if(JSON.stringify(api.exportRoute()).includes(note.value))throw Error('exported note');
+      }
       for(const row of a.list()){
         api.open(row.id);
         if(root.querySelector('h2')?.textContent!==row.title[lang])throw Error(row.id);
@@ -75,12 +86,14 @@ try {
         if(main.scrollWidth>main.clientWidth+1)overflow++;
         main.querySelector('button').click();
       }
-      return {items:a.list().length,quests:qs.length,checked,guided:guided.length,overflow};
+      return {duels:a.list("duels").length,items:a.list().length,quests:qs.length,checked,guided:guided.length,overflow};
     },{lang,teacher});
     console.log(browser.version(),lang,result);
     assert.equal(result.overflow,0);
     assert.ok(result.quests>=40 && result.checked>=30);
     const shot=async name=>{if(out)await page.screenshot({path:join(out,name+'-'+lang+'.png'),fullPage:true});};
+    await page.evaluate(()=>api.open('duel-1831'));
+    await shot('duel');
     await page.evaluate(()=>api.open('region-yaroslavl'));
     await shot('region');
     await page.evaluate(()=>api.open('walk-dostoevsky'));

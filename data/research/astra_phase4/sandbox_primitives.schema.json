@@ -814,6 +814,103 @@
           ]
         }
       ]
+    },
+    "voice": {
+      "type": "object",
+      "required": [
+        "title",
+        "text",
+        "date",
+        "grade",
+        "sources"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/bilingual"
+        },
+        "text": {
+          "$ref": "#/$defs/bilingual"
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "grade": {
+          "enum": [
+            "S",
+            "V"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "duel": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/card"
+        },
+        {
+          "type": "object",
+          "required": [
+            "decade",
+            "relation",
+            "date",
+            "official",
+            "witness",
+            "prompt",
+            "answer",
+            "limit"
+          ],
+          "properties": {
+            "decade": {
+              "enum": [
+                1801,
+                1811,
+                1821,
+                1831,
+                1841,
+                1851,
+                1861,
+                1871,
+                1881,
+                1891
+              ]
+            },
+            "relation": {
+              "enum": [
+                "contradiction",
+                "scope",
+                "interpretation",
+                "exclusion"
+              ]
+            },
+            "date": {
+              "$ref": "#/$defs/date"
+            },
+            "official": {
+              "$ref": "#/$defs/voice"
+            },
+            "witness": {
+              "$ref": "#/$defs/voice"
+            },
+            "prompt": {
+              "$ref": "#/$defs/bilingual"
+            },
+            "answer": {
+              "$ref": "#/$defs/bilingual"
+            },
+            "limit": {
+              "$ref": "#/$defs/bilingual"
+            }
+          }
+        }
+      ]
     }
   },
   "properties": {
@@ -838,7 +935,10 @@
         "city_walks",
         "painting_evidence",
         "regions",
-        "regional_alignment"
+        "regional_alignment",
+        "museum_trails",
+        "dillon",
+        "source_duels"
       ]
     },
     "sources": {
@@ -914,6 +1014,13 @@
     },
     "notation": {
       "$ref": "#/$defs/bilingual"
+    },
+    "duels": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/duel"
+      },
+      "minItems": 10
     }
   },
   "required": [
@@ -1033,6 +1140,20 @@
         },
         "required": [
           "evidence"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "module": {
+            "const": "source_duels"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "duels"
         ]
       }
     }

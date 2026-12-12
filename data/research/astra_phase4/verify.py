@@ -21,9 +21,10 @@ HERE = Path(__file__).resolve().parent
 MODULES = ('art', 'collectors', 'science', 'letters', 'state', 'institutions', 'sandbox_primitives',
            'exam_mappings', 'exam_quests', 'city_walks', 'painting_evidence',
            'regions',
-           'regional_alignment')
+           'regional_alignment',
+           'museum_trails', 'dillon', 'source_duels')
 KINDS = ('sources', 'actors', 'artifacts', 'places', 'events', 'institutions',
-         'provenance_trails', 'walking_routes', 'mappings', 'quest_hooks')
+         'provenance_trails', 'walking_routes', 'mappings', 'duels', 'quest_hooks')
 ROLES = {'artist', 'patron', 'scientist', 'explorer', 'writer', 'composer',
          'theatre', 'statesman', 'other'}
 POINTS = ('places', 'institutions')
@@ -374,6 +375,25 @@ class Gate:
                     last = max(last, span[0])
 
     def expansion(self):
+        duels = self.packs.get('source_duels', {}).get('duels', [])
+        if not self.draft and {d.get('decade') for d in duels} != set(range(1801, 1901, 10)):
+            self.fail('duels', 'missing or invalid decade')
+        for d in duels:
+            key = d['id']
+            self.local(key, d, 'prompt', 'answer', 'limit')
+            if 'date' not in d:
+                self.fail(key, 'undated event')
+                continue
+            yr = d['date'].get('year') or int(d['date']['ns'][:4])
+            if not d['decade'] <= yr < d['decade']+10:
+                self.fail(key, 'event outside assigned decade')
+            for role in ('official', 'witness'):
+                side = d.get(role, {})
+                self.local(key+'.'+role, side, 'title', 'text')
+                self.refs(key+'.'+role, side, 'sources', required=True)
+                self.when(key+'.'+role, side)
+            if set(d['official']['sources']) == set(d['witness']['sources']):
+                self.fail(key, 'separate testimony references required')
         ids = set()
         for entry in self.evidence:
             obj, trail = entry.get('artifact'), entry.get('trail')

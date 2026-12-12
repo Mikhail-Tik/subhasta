@@ -181,3 +181,30 @@ test('guided regional and urban assignments preserve every instruction and the l
     assert.deepEqual([...new Set(mapped.map(item=>item.mapping.exam))].sort(),['ege','oge']);
   }
 });
+
+test('each decade has two separately dated voices and an explicit limit to the conclusion',()=>{
+  const pairs=a.list('duels');
+  assert.deepEqual([...new Set(pairs.map(p=>p.decade))].sort(),Array.from({length:10},(_,i)=>1801+10*i));
+  for(const p of pairs){
+    for(const voice of [p.official,p.witness]){
+      assert.ok(voice.date && voice.sources.length);
+      for(const ref of voice.sources)assert.ok(a.source(ref).locator);
+    }
+    for(const lang of ['ru','en']){
+      assert.notEqual(p.witness.text[lang],p.official.text[lang]);
+      assert.ok(p.prompt[lang] && p.answer[lang] && p.limit[lang]);
+    }
+    // A catalogue can reproduce both a minister's words and a witness statement.
+    assert.notDeepEqual([...p.witness.sources].sort(),[...p.official.sources].sort());
+  }
+  assert.equal(a.get('duel-1801').relation,'scope');
+  assert.equal(a.get('duel-1851-extra').relation,'contradiction');
+});
+test('count different objects in provenance, including reference numbers and uncertainties',()=>{
+  const trails=a.list('provenance_trails');
+  const objects=trails.map(t=>a.get(t.artifact));
+  assert.equal(new Set(objects.map(o=>o.id)).size,trails.length);
+  assert.ok(objects.filter(o=>o.inventory).length>=40);
+  for(const m of ['painting','sculpture','book','instrument'])assert.ok(objects.some(o=>o.medium===m));
+  for(const item of trails)assert.ok(item.steps.length>=2 && item.steps.every(s=>s.sources.length));
+});

@@ -4,8 +4,8 @@ import {dateLabel,kinds} from './atlas.mjs';
 
 export function mountSandbox(container, atlas, options={}) {
   const lang=options.lang==='en'?'en':'ru', t=(ru,en)=>lang==='ru'?ru:en;
-  const labels=t(['Люди','Предметы','Места','Институции','События','Провенанс','Маршруты','Экзамены','Квесты'],
-                 ['People','Objects','Places','Institutions','Events','Provenance','Routes','Exams','Quests']);
+  const labels=t(['Люди','Предметы','Места','Институции','События','Провенанс','Маршруты','Экзамены','Дуэли источников','Квесты'],
+                 ['People','Objects','Places','Institutions','Events','Provenance','Routes','Exams','Source duels','Quests']);
   const node=(p,tag,text='',cls='')=>{
     const e=document.createElement(tag);
     if (text) e.textContent=text;
@@ -33,6 +33,11 @@ export function mountSandbox(container, atlas, options={}) {
     button{cursor:pointer;text-align:left;line-height:1.32}button:hover{background:#efdcb113}button:disabled{opacity:.45;cursor:auto}
     button[aria-pressed=true],.accent{background:var(--ink);color:#181813}
     main>small{display:block;margin:13px 0 3px}main>a{display:block;margin-top:8px}main>button.accent{display:block;margin:10px 0}footer span a+a{margin-left:8px}.row{display:flex;align-items:baseline;width:100%;justify-content:space-between;gap:12px;border-width:0 0 1px;padding:13px 0;border-radius:0}
+    .voices{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin:14px 0}
+    .voices article{padding:13px;border-top:2px solid #e5bb78;background:#1c242c}
+    .voices article+article{border-color:#85c5c2}.voices article+article small{color:#a6d4d3}
+    .voices h3{line-height:1.16;font-size:21px}.voices p{font-size:14px;line-height:1.55}
+    .verdict{border:1px solid var(--edge);padding:14px;margin:12px 0 18px}.verdict summary{font-size:15px}
     .pick{display:flex;width:100%;align-items:baseline;gap:9px;margin:6px 0;padding:10px 11px;border-color:#e5daba42}
     .pick::before{content:attr(data-n);color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
     .pick[data-checked=true]{border-color:#75c3a2;background:#21332f;color:#ceefdd}
@@ -141,9 +146,33 @@ export function mountSandbox(container, atlas, options={}) {
     input.oninput=select.onchange=filter;filter();
   }
   function go(tab){state.tab=tab;state.path=[];render();}
+  const notes=new Map();
+  function duel(r){
+    const sides=node(main,'div','','voices');
+    for(const [i,voice] of [r.official,r.witness].entries()){
+      const panel=node(sides,'article');
+      node(panel,'small',String.fromCharCode(65+i)+'  ·  '+dateLabel(voice.date,lang)+'  ·  '+voice.grade);
+      node(panel,'h3',voice.title[lang]);node(panel,'p',voice.text[lang]);
+      cite(panel,voice.sources.map(atlas.source));
+    }
+    const title=node(main,'label',r.prompt[lang]);title.htmlFor='conclusion';
+    const text=node(main,'textarea');text.id='conclusion';text.maxLength=2000;text.rows=3;
+    text.value=notes.get(r.id)??'';
+    text.placeholder=t('Ваш вывод и подтверждающая деталь','Your conclusion and one supporting detail');
+    text.oninput=()=>notes.set(r.id,text.value);
+    node(main,'small',t('Заметка остаётся в панели до её закрытия.','This note lasts until the panel closes.'));
+    const verdict=node(main,'details','','verdict');
+    node(verdict,'summary',t('Сопоставить с разбором','Compare with the analysis'));
+    const reason={scope:t('Разные границы наблюдения','Different scopes of observation'),
+      contradiction:t('Прямое расхождение','Conflicting claims'),interpretation:t('Разные толкования','Different interpretations'),
+      exclusion:t('Кого исключает формулировка','Who the wording excludes')}[r.relation];
+    node(verdict,'h3',reason);
+    node(verdict,'p',r.answer[lang]);node(verdict,'p',r.limit[lang],'meta');
+  }
   function detail(r){
     button(main,t('← Назад','← Back'),()=>{state.path.pop();render();});
     node(main,'div',meta(r),'meta');node(main,'h2',r.title[lang]);node(main,'p',r.text[lang]);
+    if(atlas.kind(r.id)==='duels')duel(r);
     if (r.exam) {
       const level=r.class && (t('Класс ','Grade ')+r.class);
       const code=r.code && (t('Тема ','Topic ')+r.code);
@@ -285,5 +314,5 @@ export function mountSandbox(container, atlas, options={}) {
   }
   render();
   return {open(id){atlas.get(id);show(id);},exportRoute:()=>draft.export(),
-    loadRoute(data){draft.restore(data);go('draft');},dispose(){parent.remove();}};
+    loadRoute(data){draft.restore(data);go('draft');},dispose(){notes.clear();parent.remove();}};
 }

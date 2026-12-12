@@ -2,9 +2,9 @@
   "version": "1.0",
   "policy": "Advisory only. Each proposed suffix also admits subdomains. Check ownership and permitted scope before approval.",
   "totals": {
-    "candidate": 101,
-    "existing": 29,
-    "manual": 69,
+    "manual": 98,
+    "candidate": 105,
+    "existing": 33,
     "map-only": 15
   },
   "proposedSuffixes": [
@@ -14,6 +14,7 @@
     "alexandrinsky.ru",
     "ar.culture.ru",
     "archive.bolshoi.ru",
+    "archives-rennes.fr",
     "archivinformationssystem.at",
     "artmus.ru",
     "artmuseumnn.ru",
@@ -36,6 +37,7 @@
     "dhm.de",
     "dickensmuseum.com",
     "domgogolya.ru",
+    "economie.gouv.fr",
     "em.lpem.espci.fr",
     "en.chateauversailles.fr",
     "english-heritage.org.uk",
@@ -49,11 +51,13 @@
     "i-z-o.art",
     "institut-lumiere.org",
     "jour.vsu.ru",
+    "justice.gouv.fr",
     "kpfu.ru",
     "lavrus.tretyakov.ru",
     "lermontovdomik.ru",
     "letopis.msu.ru",
     "loc.gov",
+    "mahj.org",
     "maisonsvictorhugo.paris.fr",
     "mariinsky.ru",
     "marmottan.fr",
@@ -103,6 +107,19 @@
     "ypmuseum.ru"
   ],
   "hosts": [
+    {
+      "host": "1851.fr",
+      "suffix": "1851.fr",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-frond-edition"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
     {
       "host": "abramtsevo.net",
       "suffix": "abramtsevo.net",
@@ -195,6 +212,19 @@
       ],
       "access": {
         "indexed": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "archivesautonomies.org",
+      "suffix": "archivesautonomies.org",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-vendome-act"
+      ],
+      "access": {
+        "opened": 1
       },
       "action": "manual"
     },
@@ -330,6 +360,32 @@
       "action": "existing"
     },
     {
+      "host": "catalogue.bnf.fr",
+      "suffix": "catalogue.bnf.fr",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-niboyet-bnf"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "cdn.nationalarchives.gov.uk",
+      "suffix": "cdn.nationalarchives.gov.uk",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-scutari-report"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "chekhovmuseum.com",
       "suffix": "chekhovmuseum.com",
       "verdict": "unknown",
@@ -385,6 +441,19 @@
       "action": "candidate"
     },
     {
+      "host": "collection.nam.ac.uk",
+      "suffix": "collection.nam.ac.uk",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-nightingale"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "collection.pushkinmuseum.art",
       "suffix": "collection.pushkinmuseum.art",
       "verdict": "trusted",
@@ -418,10 +487,15 @@
       "group": "collections",
       "ids": [
         "art-src-liberty",
-        "collectors-lvr"
+        "collectors-lvr",
+        "museum-src-moscow",
+        "museum-src-tilsit",
+        "museum-src-technology",
+        "museum-src-psyche",
+        "museum-src-sketch"
       ],
       "access": {
-        "opened": 2
+        "opened": 7
       },
       "action": "candidate"
     },
@@ -467,6 +541,33 @@
         "opened": 2
       },
       "action": "candidate"
+    },
+    {
+      "host": "data.decalog.net",
+      "suffix": "data.decalog.net",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-plebiscite-commission",
+        "duel-src-plebiscite-army"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "manual"
+    },
+    {
+      "host": "data.education.gouv.fr",
+      "suffix": "data.education.gouv.fr",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-pin-rennes"
+      ],
+      "access": {
+        "indexed": 1
+      },
+      "action": "manual"
     },
     {
       "host": "dickensmuseum.com",
@@ -523,6 +624,19 @@
       "action": "existing"
     },
     {
+      "host": "ebooks-bnr.com",
+      "suffix": "ebooks-bnr.com",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-frond-testimony"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "em.lpem.espci.fr",
       "suffix": "em.lpem.espci.fr",
       "verdict": "unknown",
@@ -563,6 +677,19 @@
       "action": "manual"
     },
     {
+      "host": "eupress.ru",
+      "suffix": "eupress.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-nikolai-1825"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "ex.spbu.ru",
       "suffix": "ex.spbu.ru",
       "verdict": "unknown",
@@ -585,10 +712,12 @@
         "state-src-kyiv",
         "state-src-laur",
         "state-src-album",
-        "institutions-src-nlr-3"
+        "institutions-src-nlr-3",
+        "museum-src-laur",
+        "museum-src-olenin"
       ],
       "access": {
-        "indexed": 4,
+        "indexed": 6,
         "variant": 1
       },
       "action": "existing"
@@ -755,6 +884,19 @@
       "action": "manual"
     },
     {
+      "host": "istmat.org",
+      "suffix": "istmat.org",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-manifesto-text"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "jour.vsu.ru",
       "suffix": "jour.vsu.ru",
       "verdict": "unknown",
@@ -873,6 +1015,19 @@
         "indexed": 1
       },
       "action": "manual"
+    },
+    {
+      "host": "mahj.org",
+      "suffix": "mahj.org",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "duel-src-dreyfus"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
     },
     {
       "host": "maisonsvictorhugo.paris.fr",
@@ -1098,12 +1253,40 @@
         "art-src-peace",
         "art-src-peaches",
         "art-src-demon",
-        "region-src-gtg-sketch"
+        "region-src-gtg-sketch",
+        "dillon-src-vasnetsov"
       ],
       "access": {
-        "opened": 12
+        "opened": 13
       },
       "action": "candidate"
+    },
+    {
+      "host": "napoleon-histoire.com",
+      "suffix": "napoleon-histoire.com",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-waterloo-laon"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "nav.shm.ru",
+      "suffix": "nav.shm.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "museum-src-novgorod",
+        "museum-src-tsar"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "existing"
     },
     {
       "host": "nelson-atkins.org",
@@ -1159,6 +1342,19 @@
         "opened": 1
       },
       "action": "candidate"
+    },
+    {
+      "host": "old.bigenc.ru",
+      "suffix": "old.bigenc.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "duel-src-austerlitz-date"
+      ],
+      "access": {
+        "indexed": 1
+      },
+      "action": "existing"
     },
     {
       "host": "old.knpam.rusneb.ru",
@@ -1228,6 +1424,19 @@
       "action": "manual"
     },
     {
+      "host": "pedagogie.ac-clermont.fr",
+      "suffix": "pedagogie.ac-clermont.fr",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-niboyet"
+      ],
+      "access": {
+        "indexed": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "philolog.petrsu.ru",
       "suffix": "philolog.petrsu.ru",
       "verdict": "unknown",
@@ -1254,6 +1463,19 @@
         "opened": 3
       },
       "action": "candidate"
+    },
+    {
+      "host": "prepod.nspu.ru",
+      "suffix": "prepod.nspu.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-tula-letter"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
     },
     {
       "host": "presse.louvre.fr",
@@ -1365,6 +1587,20 @@
       "action": "existing"
     },
     {
+      "host": "pushkinskijdom.ru",
+      "suffix": "pushkinskijdom.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "duel-src-third-section-1837",
+        "duel-src-zhukovsky-draft"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "existing"
+    },
+    {
       "host": "radium.net.espci.fr",
       "suffix": "radium.net.espci.fr",
       "verdict": "unknown",
@@ -1406,6 +1642,19 @@
         "opened": 2
       },
       "action": "existing"
+    },
+    {
+      "host": "rummuseum.ru",
+      "suffix": "rummuseum.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-rosen-book"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
     },
     {
       "host": "rumyancev.pushkinmuseum.art",
@@ -1468,10 +1717,13 @@
         "walk-src-sphinx",
         "walk-src-davydov",
         "walk-src-frentz",
-        "region-src-aya"
+        "region-src-aya",
+        "dillon-src-life",
+        "dillon-src-birds",
+        "dillon-src-dragon"
       ],
       "access": {
-        "opened": 6,
+        "opened": 9,
         "indexed": 2
       },
       "action": "existing"
@@ -1540,6 +1792,19 @@
         "opened": 1
       },
       "action": "candidate"
+    },
+    {
+      "host": "sculptures-polychromes.musee-orsay.fr",
+      "suffix": "sculptures-polychromes.musee-orsay.fr",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "museum-src-hebrard"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
     },
     {
       "host": "search.rsl.ru",
@@ -1627,6 +1892,19 @@
       "action": "manual"
     },
     {
+      "host": "sramakvvl.be",
+      "suffix": "sramakvvl.be",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-waterloo-bulletin"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "stage.mxat.ru",
       "suffix": "stage.mxat.ru",
       "verdict": "unknown",
@@ -1636,6 +1914,19 @@
       ],
       "access": {
         "indexed": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "statearchive.ru",
+      "suffix": "statearchive.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-garf-1825"
+      ],
+      "access": {
+        "opened": 1
       },
       "action": "manual"
     },
@@ -1821,6 +2112,19 @@
       "action": "manual"
     },
     {
+      "host": "wellcomecollection.org",
+      "suffix": "wellcomecollection.org",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-scutari-print"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "whc.unesco.org",
       "suffix": "whc.unesco.org",
       "verdict": "unknown",
@@ -1914,6 +2218,19 @@
       "action": "manual"
     },
     {
+      "host": "www.archives-rennes.fr",
+      "suffix": "archives-rennes.fr",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "duel-src-rennes"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
       "host": "www.archivinformationssystem.at",
       "suffix": "archivinformationssystem.at",
       "verdict": "unknown",
@@ -1960,10 +2277,11 @@
       "verdict": "unknown",
       "group": "records",
       "ids": [
-        "state-src-fr"
+        "state-src-fr",
+        "duel-src-paris-vote"
       ],
       "access": {
-        "opened": 1
+        "opened": 2
       },
       "action": "candidate"
     },
@@ -2087,10 +2405,11 @@
       "verdict": "unknown",
       "group": "geography",
       "ids": [
-        "art-src-remy"
+        "art-src-remy",
+        "duel-src-pin-waterloo"
       ],
       "access": {
-        "opened": 1
+        "opened": 2
       },
       "action": "map-only"
     },
@@ -2197,6 +2516,32 @@
         "opened": 3
       },
       "action": "candidate"
+    },
+    {
+      "host": "www.economie.gouv.fr",
+      "suffix": "economie.gouv.fr",
+      "verdict": "unknown",
+      "group": "context",
+      "ids": [
+        "duel-src-saef"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.elysee.fr",
+      "suffix": "elysee.fr",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-plebiscite-civil"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
     },
     {
       "host": "www.encspb.ru",
@@ -2337,13 +2682,36 @@
         "institutions-geo-jeu",
         "institutions-geo-monceau",
         "region-src-nizhny-map",
-        "region-src-tula-map"
+        "region-src-tula-map",
+        "museum-src-geo-vladimir",
+        "museum-src-geo-novgorod",
+        "museum-src-geo-compiegne",
+        "museum-src-geo-monaco",
+        "museum-src-geo-sovetsk",
+        "museum-src-geo-toulouse",
+        "museum-src-geo-ottawa",
+        "duel-src-pin-zatcany",
+        "duel-src-pin-scutari",
+        "duel-src-pin-tula"
       ],
       "access": {
-        "opened": 54,
+        "opened": 64,
         "manual": 13
       },
       "action": "map-only"
+    },
+    {
+      "host": "www.gutenberg.org",
+      "suffix": "gutenberg.org",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-goncourt"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
     },
     {
       "host": "www.hermitagemuseum.org",
@@ -2388,6 +2756,19 @@
         "indexed": 1,
         "pdf": 1,
         "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.justice.gouv.fr",
+      "suffix": "justice.gouv.fr",
+      "verdict": "unknown",
+      "group": "context",
+      "ids": [
+        "duel-src-justice"
+      ],
+      "access": {
+        "opened": 1
       },
       "action": "candidate"
     },
@@ -2582,10 +2963,11 @@
         "institutions-src-parc",
         "institutions-src-parc-diff",
         "institutions-src-parc-tour",
-        "address-met"
+        "address-met",
+        "museum-src-moulds"
       ],
       "access": {
-        "opened": 7
+        "opened": 8
       },
       "action": "candidate"
     },
@@ -2644,10 +3026,13 @@
         "art-src-bronze",
         "collectors-ors",
         "institutions-src-pushkin-museum-3",
-        "institutions-src-orsay"
+        "institutions-src-orsay",
+        "museum-src-album",
+        "museum-src-visit",
+        "museum-src-dancer"
       ],
       "access": {
-        "opened": 4
+        "opened": 7
       },
       "action": "candidate"
     },
@@ -2663,6 +3048,19 @@
         "opened": 1
       },
       "action": "candidate"
+    },
+    {
+      "host": "www.museocanova.it",
+      "suffix": "museocanova.it",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "museum-src-canova"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
     },
     {
       "host": "www.museumpushkin.ru",
@@ -2681,6 +3079,34 @@
         "opened": 2
       },
       "action": "candidate"
+    },
+    {
+      "host": "www.napoleon-series.org",
+      "suffix": "napoleon-series.org",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-waterloo-ney"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.napoleon.org",
+      "suffix": "napoleon.org",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "museum-src-siehr",
+        "duel-src-austerlitz-bulletin",
+        "duel-src-austerlitz-site"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "existing"
     },
     {
       "host": "www.nationalgallery.org.uk",
@@ -2710,6 +3136,19 @@
       ],
       "access": {
         "opened": 3
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.nga.gov",
+      "suffix": "nga.gov",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "museum-src-wax"
+      ],
+      "access": {
+        "opened": 1
       },
       "action": "manual"
     },
@@ -2762,10 +3201,11 @@
       "group": "collections",
       "ids": [
         "letters-src-miserables",
-        "letters-src-attic"
+        "letters-src-attic",
+        "duel-src-girardet"
       ],
       "access": {
-        "indexed": 2
+        "indexed": 3
       },
       "action": "manual"
     },
@@ -2915,6 +3355,19 @@
       "action": "manual"
     },
     {
+      "host": "www.reenactor.ru",
+      "suffix": "reenactor.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-austerlitz-pond"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "www.rigb.org",
       "suffix": "rigb.org",
       "verdict": "unknown",
@@ -2971,6 +3424,20 @@
         "opened": 4
       },
       "action": "existing"
+    },
+    {
+      "host": "www.rummuseum.ru",
+      "suffix": "rummuseum.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-rosen-oath",
+        "duel-src-rosen-date"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "manual"
     },
     {
       "host": "www.runcity.org",
@@ -3056,6 +3523,19 @@
       "action": "manual"
     },
     {
+      "host": "www.smolensk-museum.ru",
+      "suffix": "smolensk-museum.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "dillon-src-catalogue"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "www.smolensklib.ru",
       "suffix": "smolensklib.ru",
       "verdict": "unknown",
@@ -3101,6 +3581,32 @@
       "group": "review",
       "ids": [
         "art-src-ivanov-brother"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.thegazette.co.uk",
+      "suffix": "thegazette.co.uk",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-waterloo-date"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.toureiffel.paris",
+      "suffix": "toureiffel.paris",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-temps"
       ],
       "access": {
         "opened": 1
@@ -3177,6 +3683,19 @@
         "opened": 1
       },
       "action": "candidate"
+    },
+    {
+      "host": "www.vie-publique.fr",
+      "suffix": "vie-publique.fr",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-sand-reply"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
     },
     {
       "host": "www.wienmuseum.at",
