@@ -41,6 +41,14 @@ try {
       const shown=[...root.querySelectorAll('main .row')];
       if(shown.length!==conflicts.length || !conflicts.every(p=>shown.some(el=>el.textContent.includes(p.title[lang]))))
         throw Error('missing comparison filter');
+      dropdown.value='mappings';dropdown.dispatchEvent(new Event('change'));
+      for(const [index,match] of [[-2,x=>x.exam!=='vpr'&&Number.isInteger(x.task)],[-1,x=>x.id.startsWith('map-collection-')]]){
+        [...root.querySelectorAll('.filters button')].at(index).click();
+        const expected=a.list('mappings').filter(match);
+        const cards=[...root.querySelectorAll('main .row')];
+        if(cards.length!==expected.length||!expected.every(x=>cards.some(el=>el.textContent.includes(x.title[lang]))))
+          throw Error('exam filter mismatch '+index);
+      }
       dropdown.value='quest_hooks';dropdown.dispatchEvent(new Event('change'));
       let overflow=0;
       let checked=0;

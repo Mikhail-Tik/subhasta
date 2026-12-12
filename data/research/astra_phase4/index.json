@@ -30,8 +30,8 @@
       "bytes": 52735
     },
     "exam_mappings": {
-      "sha256": "6710127db17dd6add31455acafa0d0665c6beeffadb86a4a335db2cd3350d1dc",
-      "bytes": 321075
+      "sha256": "8025419c6d9350c6eb977ee08ee3a45a12e5baaf066f20b165b25f290146dec8",
+      "bytes": 342450
     },
     "exam_quests": {
       "sha256": "0680f8f273ba5de4e9cff1bebbbd013bcd7dddfd9705c0f7dc1a568ad6393d9d",
@@ -79,7 +79,7 @@
       "events": 68,
       "provenance_trails": 49,
       "walking_routes": 36,
-      "mappings": 224,
+      "mappings": 240,
       "duels": 54,
       "quest_hooks": 165,
       "catalogue": 56
@@ -96,7 +96,7 @@
       "writer": 11
     },
     "grades": {
-      "S": 774,
+      "S": 790,
       "U": 233,
       "V": 126
     },
@@ -120,7 +120,7 @@
     "questions": 352,
     "dates": 870,
     "doubleDates": 138,
-    "totalRecords": 1133,
+    "totalRecords": 1149,
     "trailSteps": 310,
     "trackedWithIdentifier": 47,
     "sourceComparisons": {
@@ -136,15 +136,17 @@
     "cityWalks": 10,
     "regionalRoutes": 9,
     "examBreakdown": {
-      "ege": 117,
+      "ege": 133,
       "oge": 96,
       "vpr": 11
     },
+    "fipiWithTask": 152,
+    "collectionExercises": 16,
     "fipiTopics": {
-      "history": 173,
+      "history": 189,
       "literature": 40
     },
-    "artsTopics": 108,
+    "artsTopics": 124,
     "topicMatches": 155,
     "assessedBySkill": {
       "chronology": 31,
@@ -1343,6 +1345,12 @@
           "art-impression",
           "art-trail-impression"
         ]
+      },
+      {
+        "id": "map-collection-radishchev",
+        "shared": [
+          "art-impression"
+        ]
       }
     ],
     "forensic-delacroix-map": [
@@ -2272,6 +2280,12 @@
         "shared": [
           "art-monet"
         ]
+      },
+      {
+        "id": "map-collection-radishchev",
+        "shared": [
+          "art-impression"
+        ]
       }
     ],
     "forensic-repin-scale": [
@@ -2317,6 +2331,12 @@
         "id": "map-next-monceau-pair",
         "shared": [
           "art-monet"
+        ]
+      },
+      {
+        "id": "map-collection-msu",
+        "shared": [
+          "inst-msu"
         ]
       }
     ],
@@ -2699,6 +2719,12 @@
         ]
       },
       {
+        "id": "map-collection-abramtsevo",
+        "shared": [
+          "inst-abramtsevo"
+        ]
+      },
+      {
         "id": "map-region-abramtsevo-oge",
         "shared": [
           "region-abramtsevo",
@@ -2744,6 +2770,12 @@
         ]
       },
       {
+        "id": "map-collection-anna",
+        "shared": [
+          "inst-yasnaya"
+        ]
+      },
+      {
         "id": "map-region-yasnaya-oge",
         "shared": [
           "region-yasnaya",
@@ -2783,6 +2815,12 @@
         "id": "map-next-sonya-grinyov",
         "shared": [
           "letters-pushkin"
+        ]
+      },
+      {
+        "id": "map-collection-mikhailovskoe",
+        "shared": [
+          "region-inst-mikhailovskoe"
         ]
       },
       {
@@ -2860,6 +2898,12 @@
       }
     ],
     "dillon-route": [
+      {
+        "id": "map-collection-yekaterinburg",
+        "shared": [
+          "region-inst-yekaterinburg"
+        ]
+      },
       {
         "id": "map-next-aya-label",
         "shared": [
@@ -3065,6 +3109,7 @@
     ],
     "inst-msu": [
       "inst-pushkin-museum",
+      "map-collection-msu",
       "museum-trail-laurentian",
       "venue-item-msu",
       "walk-red-square",
@@ -3202,6 +3247,7 @@
       "art-serov",
       "art-trail-peaches",
       "inst-getty",
+      "map-collection-abramtsevo",
       "map-next-revival-term",
       "map-region-abramtsevo-ege",
       "map-region-abramtsevo-oge",
@@ -3264,6 +3310,7 @@
       "letters-tolstoy",
       "letters-tolstoy-route",
       "letters-war-peace",
+      "map-collection-anna",
       "map-region-yasnaya-ege",
       "map-region-yasnaya-oge",
       "near-tolstoy-grave",
@@ -3326,6 +3373,8 @@
       "letters-last-day",
       "letters-pushkin",
       "letters-pushkin-route",
+      "map-collection-pushkin-inkstand",
+      "map-collection-pushkin-lamp",
       "venue-item-pushkin-chair",
       "venue-item-pushkin-inkstand",
       "venue-item-pushkin-lamp",
@@ -3456,6 +3505,7 @@
     "region-inst-nizhny": [
       "forensic-minin-sketch",
       "inst-ngiamz",
+      "map-collection-nizhny",
       "map-next-minin-sequence",
       "map-region-nizhny-ege",
       "map-region-nizhny-oge",
@@ -3469,6 +3519,7 @@
     "region-inst-yaroslavl": [
       "art-aivazovsky",
       "inst-yar-reserve",
+      "map-collection-yaroslavl",
       "map-next-aya-label",
       "map-region-yaroslavl-ege",
       "map-region-yaroslavl-oge",
@@ -3483,6 +3534,7 @@
     "region-inst-yekaterinburg": [
       "dillon-route",
       "inst-sokm",
+      "map-collection-yekaterinburg",
       "map-region-yekaterinburg-ege",
       "map-region-yekaterinburg-oge",
       "region-pavilion",
@@ -3506,6 +3558,7 @@
       "forensic-two-houses",
       "letters-mikhailovskoe",
       "letters-pushkin",
+      "map-collection-mikhailovskoe",
       "map-next-pushkin-houses",
       "map-next-trigorskoye-table",
       "map-region-mikhailovskoe-ege",
@@ -3531,6 +3584,7 @@
     "inst-tatarstan": [
       "inst-izo-rt",
       "inst-kfu",
+      "map-collection-tatarstan",
       "science-lobachevsky",
       "science-parallels",
       "state-kazan-site",
@@ -3539,6 +3593,7 @@
     "inst-izo-rt": [
       "art-repin",
       "inst-tatarstan",
+      "map-collection-izo-rt",
       "region-square",
       "venue-item-izo-rt",
       "venue-item-tatarstan"
@@ -3551,6 +3606,7 @@
       "venue-item-yar-reserve"
     ],
     "inst-yar-reserve": [
+      "map-collection-yar-sled",
       "region-inst-yaroslavl",
       "science-darwin",
       "science-origin",
@@ -3589,6 +3645,7 @@
       "art-tretyakov",
       "inst-saratov-local",
       "inst-tretyakov",
+      "map-collection-radishchev",
       "venue-item-radishchev"
     ],
     "inst-saratov-local": [
@@ -3719,6 +3776,9 @@
       "inst-mht",
       "letters-opening",
       "letters-stanislavsky",
+      "map-collection-geltzer",
+      "map-collection-moskvin",
+      "map-collection-stanislavski",
       "venue-item-geltzer",
       "venue-item-moskvin",
       "venue-item-stanislavski"

@@ -153,7 +153,9 @@ export function mountSandbox(container, atlas, options={}) {
         mappings:[...['ege','oge','vpr'].map(k=>[k,examLabel(k),r=>r.exam===k]),
           ['history',t('История','History'),r=>r.subject==='history'],
           ['literature',t('Литература','Literature'),r=>r.subject==='literature'],
-          ['arts',t('МХК · тема','Art history · theme'),r=>r.arts===true]]
+          ['arts',t('МХК · тема','Art history · theme'),r=>r.arts===true],
+          ['numbered',t('ЕГЭ и ОГЭ · с номером задания','EGE & OGE · numbered tasks'),r=>r.exam!=='vpr'&&Number.isInteger(r.task)],
+          ['museum',t('Из музейных витрин','From museum showcases'),r=>r.id.startsWith('map-collection-')]]
       };
       const options=byGroup[state.kind]??[], pool=atlas.list(state.kind);
       const groups=options.length ? [['',t('Все','All'),()=>true],...options.filter(([, ,test])=>pool.some(test))] : [];

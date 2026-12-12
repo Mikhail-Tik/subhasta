@@ -2,8 +2,8 @@
   "version": "1.0",
   "module": "exam_mappings",
   "scope": {
-    "ru": "История. Версии документов 2026 года по титульным листам и заголовкам. Даты публикации файлов не установлены. Каждая привязка S представляет авторскую практику. Поле official передаёт смысл проверенного умения, text содержит упражнение атласа. Исторические утверждения проверяются по источникам в links. Включение предмета, картины или имени в упражнение само по себе не означает требования ФИПИ или Рособрнадзора.",
-    "en": "History, 2026 editions as identified by covers and headings. File release dates are unconfirmed. Each S mapping is an editorial application. The official field paraphrases the documented skill. The text field is an atlas exercise. Consult the linked records for historical evidence. Inclusion of an object, artwork or name in an activity does not make it a prescribed exam topic."
+    "ru": "История и литература. Версии документов 2026 года по титульным листам и заголовкам. Даты публикации файлов не установлены. Каждая привязка S представляет авторскую практику. Поле official передаёт смысл проверенного умения, text содержит упражнение атласа. Исторические утверждения проверяются по источникам в links. Включение предмета, картины или имени в упражнение само по себе не означает требования ФИПИ или Рособрнадзора.",
+    "en": "History and literature, 2026 editions as identified by covers and headings. File release dates are unconfirmed. Each S mapping is an editorial application. The official field paraphrases the documented skill. The text field is an atlas exercise. Consult the linked records for historical evidence. Inclusion of an object, artwork or name in an activity does not make it a prescribed exam topic."
   },
   "notation": {
     "ru": "code — основная тема из навигатора ФИПИ или код элемента содержания ВПР данного класса. В навигаторе ЕГЭ темы 1–6 заимствованы из кодификатора ОГЭ. task — номер задания по указанному пособию, варианту или описанию. Значение null означает опору на раздел «Уметь» без номера. Сочетание темы с заданием, метки skill и дополнительные действия принадлежат атласу. Зеркала PDF отмечены отдельно. ВПР ограничены 6–8 классами, для XIX века используются ЕГЭ и ОГЭ. В литературе code обозначает позицию произведения или группы в перечне ФИПИ. task обозначает линию заданий. Конкретный вариант уточняется в описании. arts выделяет межпредметную тему МХК. Самостоятельного экзамена МХК здесь нет.",
@@ -4184,8 +4184,8 @@
         "en": "Print before ceremony"
       },
       "text": {
-        "ru": "Для общей шкалы 1871 года выберите порядок пяти отметок. Сопоставьте вступление германской конституции в силу, дату воззвания, церемонию в Версале, дату итальянского закона о столице и его публикацию. Какие соседние отметки разделяют ровно сутки?",
-        "en": "Order five points in 1871. Compare the German constitution taking effect, the proclamation’s printed date, the Versailles ceremony, the Italian capital law and its publication. Which adjacent dates are exactly one day apart?"
+        "ru": "Для общей шкалы 1871 года выберите порядок пяти отметок. Сопоставьте вступление германской конституции в силу, дату воззвания, церемонию в Версале, дату итальянского закона о столице и его публикацию. Какие соседние отметки разделяют ровно сутки? Где окажется ещё одна отметка, открытие первого рейхстага в Берлине?",
+        "en": "Order five points in 1871. Compare the German constitution taking effect, the proclamation’s printed date, the Versailles ceremony, the Italian capital law and its publication. Which adjacent dates are exactly one day apart? Where would the opening of the first imperial Reichstag in Berlin fit on this timeline?"
       },
       "sources": [
         "exam-src-e6",
@@ -4196,7 +4196,8 @@
         "state-poster",
         "state-capital-act",
         "state-versailles",
-        "state-william"
+        "state-william",
+        "state-reichstag"
       ]
     },
     {
@@ -7167,6 +7168,520 @@
         "region-pavilion",
         "letters-verne"
       ]
+    },
+    {
+      "id": "map-collection-tatarstan",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.11",
+      "task": 14,
+      "official": {
+        "ru": "Извлечь явно сообщённые в тексте сведения.",
+        "en": "Retrieve information stated in a text."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Два металла в одной строке",
+        "en": "Two metals in one entry"
+      },
+      "text": {
+        "ru": "Выпишите год и дарителя из записи Казанского музея. Назовите материал каждого предмета. Какую ошибку допустит составитель каталога, если сведёт дар к одной карточке?",
+        "en": "Find the year and donor in the Kazan register. Name the material of each object. What would a single catalogue entry for the gift obscure?"
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec"
+      ],
+      "links": [
+        "venue-item-tatarstan",
+        "inst-tatarstan"
+      ],
+      "subject": "history",
+      "arts": true
+    },
+    {
+      "id": "map-collection-izo-rt",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.11",
+      "task": 15,
+      "official": {
+        "ru": "Сделать и обосновать вывод по изображению в блоке 15–16.",
+        "en": "Use an image to draw and justify a conclusion in the task 15–16 pair."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Лист или целый альбом?",
+        "en": "A print or an album?"
+      },
+      "text": {
+        "ru": "По изображению «Скалы» назовите жанр и две детали, которые его выдают. Проверьте по подписи, какое число обозначает место листа в издании. Можно ли по нему узнать музейный номер?",
+        "en": "Identify the genre of The Rock from two visible details. Check which number in the caption places the sheet in the edition. Does it identify the museum accession?"
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec"
+      ],
+      "links": [
+        "venue-item-izo-rt",
+        "inst-izo-rt"
+      ],
+      "subject": "history",
+      "arts": true
+    },
+    {
+      "id": "map-collection-yar-sled",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.11",
+      "task": 14,
+      "official": {
+        "ru": "Извлечь явно сообщённые в тексте сведения.",
+        "en": "Retrieve information stated in a text."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Надпись на санках",
+        "en": "An inscription on a sled"
+      },
+      "text": {
+        "ru": "Прочтите музейную расшифровку надписи на передней части санок. Какие имя и год она сообщает? Можно ли по этим словам установить, кто вырезал украшения?",
+        "en": "Read the museum transcription of the inscription on the front of the sled. What name and year appear? Does the wording identify the person who carved the ornaments?"
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec"
+      ],
+      "links": [
+        "venue-item-yar-sled",
+        "inst-yar-reserve"
+      ],
+      "subject": "history",
+      "arts": true
+    },
+    {
+      "id": "map-collection-radishchev",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.11",
+      "task": 15,
+      "official": {
+        "ru": "Сделать и обосновать вывод по изображению в блоке 15–16.",
+        "en": "Use an image to draw and justify a conclusion in the task 15–16 pair."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Один порт с двух точек",
+        "en": "Two views of one port"
+      },
+      "text": {
+        "ru": "Сравните изображение гавани у Боголюбова с работой Моне. Обоснуйте по двум деталям, что на обеих картинах показан порт. Уточните по каталогам, на какой основе написан каждый вид.",
+        "en": "Compare Bogoliubov’s harbour and Monet’s view. Give two visual details supporting the identification of a port. Use the catalogues to identify the support of each painting."
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec"
+      ],
+      "links": [
+        "venue-item-radishchev",
+        "inst-radishchev",
+        "art-impression"
+      ],
+      "subject": "history",
+      "arts": true
+    },
+    {
+      "id": "map-collection-nizhny",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.5",
+      "task": 15,
+      "official": {
+        "ru": "Сделать и обосновать вывод по изображению в блоке 15–16.",
+        "en": "Use an image to draw and justify a conclusion in the task 15–16 pair."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Как опознать уменьшенный портрет",
+        "en": "Spotting a smaller portrait"
+      },
+      "text": {
+        "ru": "По форме изображения и композиции опишите портрет Волконской в Нижнем Новгороде. Достаточно ли этих признаков для отличия от другого варианта? Найдите в каталоге два измерения для проверки.",
+        "en": "Describe the shape and composition of the Nizhny Novgorod portrait of Volkonskaya. Do these features distinguish it from the other version? Check two dimensions in the catalogue."
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec"
+      ],
+      "links": [
+        "venue-item-nizhny",
+        "region-inst-nizhny"
+      ],
+      "subject": "history",
+      "arts": true
+    },
+    {
+      "id": "map-collection-yaroslavl",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.5",
+      "task": 13,
+      "official": {
+        "ru": "Установить происхождение или исторический контекст письменного источника.",
+        "en": "Identify a written source or its historical setting."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Подпись военного на обороте",
+        "en": "The officer on the reverse"
+      },
+      "text": {
+        "ru": "Атрибутируйте надпись на обороте портрета из Ярославля. Кто оставил запись и кого назвал художником? Объясните, почему две даты в тексте нельзя механически превратить в две даты создания полотна.",
+        "en": "Attribute the inscription on the back of the Yaroslavl portrait. Who wrote it and whom did he name as painter? Explain why the two dates in the text need not be two painting dates."
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec"
+      ],
+      "links": [
+        "venue-item-yaroslavl",
+        "region-inst-yaroslavl"
+      ],
+      "subject": "history",
+      "arts": true
+    },
+    {
+      "id": "map-collection-yekaterinburg",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.5",
+      "task": 14,
+      "official": {
+        "ru": "Извлечь явно сообщённые в тексте сведения.",
+        "en": "Retrieve information stated in a text."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Одна модель, два музейных описания",
+        "en": "One sitter, two museum accounts"
+      },
+      "text": {
+        "ru": "Выпишите датировку портрета Бекман из электронной карточки и из отчёта за 2014 год. Какой номер позволяет сопоставить записи? Как разрешить расхождение, если подписи на холсте пока не изучены?",
+        "en": "Extract the dates of Bekman’s portrait from the online record and the 2014 report. Which number links the records? What can be settled before examining any inscriptions on the canvas?"
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec"
+      ],
+      "links": [
+        "venue-item-yekaterinburg",
+        "region-inst-yekaterinburg"
+      ],
+      "subject": "history",
+      "arts": true
+    },
+    {
+      "id": "map-collection-mikhailovskoe",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.5",
+      "task": 14,
+      "official": {
+        "ru": "Извлечь явно сообщённые в тексте сведения.",
+        "en": "Retrieve information stated in a text."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Под одним корешком",
+        "en": "Under one spine"
+      },
+      "text": {
+        "ru": "Сверьте надпись на корешке с двумя изданиями внутри. Назовите по описанию произведения и годы их издания. Какая часть информации потеряется при переписывании одного корешка?",
+        "en": "Check the spine against both editions inside. Give each work and publication year from the description. What information would be lost by copying the spine alone?"
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec"
+      ],
+      "links": [
+        "venue-item-mikhailovskoe",
+        "region-inst-mikhailovskoe"
+      ],
+      "subject": "history",
+      "arts": true
+    },
+    {
+      "id": "map-collection-msu",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.11",
+      "task": 15,
+      "official": {
+        "ru": "Сделать и обосновать вывод по изображению в блоке 15–16.",
+        "en": "Use an image to draw and justify a conclusion in the task 15–16 pair."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "След под экслибрисом",
+        "en": "Under the bookplate"
+      },
+      "text": {
+        "ru": "Найдите на изображении тома Достоевского отметки разных владельцев. Какая деталь под экслибрисом показывает их последовательность? Отделите доказанный порядок от предположения о покупке.",
+        "en": "Find ownership marks on the pictured Dostoevsky volume. What detail beneath the bookplate suggests their order? Separate that sequence from a conjectured purchase."
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec"
+      ],
+      "links": [
+        "venue-item-msu",
+        "inst-msu"
+      ],
+      "subject": "history",
+      "arts": true
+    },
+    {
+      "id": "map-collection-pushkin-inkstand",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.5",
+      "task": 13,
+      "official": {
+        "ru": "Установить происхождение или исторический контекст письменного источника.",
+        "en": "Identify a written source or its historical setting."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Шутка дарителя",
+        "en": "The donor’s joke"
+      },
+      "text": {
+        "ru": "По письму о подарке установите отправителя, получателя и повод. Кем отправитель шутливо назвал фигурку? Объясните, почему для музейной атрибуции изображения нужен ещё один источник.",
+        "en": "Identify the writer, recipient and occasion of the letter about a gift. Who did the writer jokingly say the figure was? Why would a curator seek another source to identify it?"
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec"
+      ],
+      "links": [
+        "venue-item-pushkin-inkstand",
+        "inst-pushkin-apartment"
+      ],
+      "subject": "history",
+      "arts": true
+    },
+    {
+      "id": "map-collection-pushkin-lamp",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.5",
+      "task": 13,
+      "official": {
+        "ru": "Установить происхождение или исторический контекст письменного источника.",
+        "en": "Identify a written source or its historical setting."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Память сына и дата лампы",
+        "en": "A son remembers a lamp"
+      },
+      "text": {
+        "ru": "Назовите автора воспоминания о лампе, его связь с поэтом и место действия. Какую датировку поездки исключает сопоставление воспоминания с музейным описанием вещи?",
+        "en": "Identify the person recalling the lamp, his relationship to the poet and the location. Which dating of the visit is ruled out by the museum record?"
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec"
+      ],
+      "links": [
+        "venue-item-pushkin-lamp",
+        "inst-pushkin-apartment"
+      ],
+      "subject": "history",
+      "arts": true
+    },
+    {
+      "id": "map-collection-anna",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.11",
+      "task": 14,
+      "official": {
+        "ru": "Извлечь явно сообщённые в тексте сведения.",
+        "en": "Retrieve information stated in a text."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "На наклейке и на титуле",
+        "en": "On the label and the title page"
+      },
+      "text": {
+        "ru": "Выпишите из описания экземпляра «Анны Карениной» номер части собрания сочинений, номер тома романа и год издания. Какие сведения о владельце отсутствуют?",
+        "en": "Extract the part of the collected works, volume of Anna Karenina and year from the description of this copy. What information about its owner is missing?"
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec"
+      ],
+      "links": [
+        "venue-item-anna",
+        "inst-yasnaya"
+      ],
+      "subject": "history",
+      "arts": true
+    },
+    {
+      "id": "map-collection-moskvin",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.11",
+      "task": 14,
+      "official": {
+        "ru": "Извлечь явно сообщённые в тексте сведения.",
+        "en": "Retrieve information stated in a text."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Реплика без слов",
+        "en": "A silent exchange"
+      },
+      "text": {
+        "ru": "Найдите в публикации с пометой ИМ два действия Бобыля в прологе. Как отвечает Снегурочка? Объясните, что даёт именно актёрская запись для истории спектакля.",
+        "en": "Identify two actions by Bobyl in the prologue in the published notes marked ИМ. How does the Snow Maiden respond? What does the actor’s own note add to the history of the production?"
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec"
+      ],
+      "links": [
+        "venue-item-moskvin",
+        "inst-mhat-museum"
+      ],
+      "subject": "history",
+      "arts": true
+    },
+    {
+      "id": "map-collection-stanislavski",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.11",
+      "task": 13,
+      "official": {
+        "ru": "Установить происхождение или исторический контекст письменного источника.",
+        "en": "Identify a written source or its historical setting."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Чья помета у роли?",
+        "en": "Who annotated the part?"
+      },
+      "text": {
+        "ru": "Установите автора и назначение экземпляра с пометой РЭ. Какой жест описан сравнением в первом действии? Сверьте с тетрадью актёра, чтобы отделить замысел постановщика от исполнения.",
+        "en": "Identify the author and purpose of the copy marked РЭ. Which gesture is conveyed by a comparison in Act One? Compare the actor’s notes to distinguish direction from performance."
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec"
+      ],
+      "links": [
+        "venue-item-stanislavski",
+        "inst-mhat-museum",
+        "venue-item-moskvin"
+      ],
+      "subject": "history",
+      "arts": true
+    },
+    {
+      "id": "map-collection-geltzer",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.11",
+      "task": 13,
+      "official": {
+        "ru": "Установить происхождение или исторический контекст письменного источника.",
+        "en": "Identify a written source or its historical setting."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "До первого сезона",
+        "en": "Before the first season"
+      },
+      "text": {
+        "ru": "Определите отправителя, адресата и обстоятельства письма о новой труппе. Был ли в тот момент решён вопрос об участии актрисы? Докажите ответ словами письма, отдельно укажите сведения из комментария издателя.",
+        "en": "Establish the sender, recipient and circumstances of the letter about the new company. Was the actress’s participation settled? Support your answer from the letter and distinguish the editor’s later note."
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec"
+      ],
+      "links": [
+        "venue-item-geltzer",
+        "inst-mhat-museum"
+      ],
+      "subject": "history",
+      "arts": true
+    },
+    {
+      "id": "map-collection-abramtsevo",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.11",
+      "task": 15,
+      "official": {
+        "ru": "Сделать и обосновать вывод по изображению в блоке 15–16.",
+        "en": "Use an image to draw and justify a conclusion in the task 15–16 pair."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Имя на нотной обложке",
+        "en": "A name on a score"
+      },
+      "text": {
+        "ru": "По рисунку и надписям на обложке Врубеля обоснуйте, какое издание перед вами. Как написано имя девочки? Сравните с подписью к соседней иллюстрации и объясните, какую форму оставить при описании обложки.",
+        "en": "Use the image and lettering on Vrubel’s cover to identify the edition. How is the girl’s name printed? Compare the neighbouring caption and decide which spelling to retain when describing the cover."
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec"
+      ],
+      "links": [
+        "venue-item-abramtsevo",
+        "inst-abramtsevo"
+      ],
+      "subject": "history",
+      "arts": true
     }
   ]
 }

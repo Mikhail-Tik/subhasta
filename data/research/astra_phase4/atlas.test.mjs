@@ -388,3 +388,21 @@ test('keep funding, physical custody and unresolved serial numbers distinct',()=
     assert.ok(r.verifiedScope.en && r.verifiedScope.ru && r.inventory && r.catalog && r.sources.includes(r.catalog));
   }
 });
+
+test('numbered FIPI exercises have distinct educational targets and a direct way back from the catalogue',()=>{
+  const rows=a.list('mappings').filter(m=>m.exam!=='vpr');
+  const numbered=rows.filter(m=>Number.isInteger(m.task));
+  const signatures=numbered.map(m=>JSON.stringify([m.exam,m.subject,m.code,m.task,m.skill,[...m.links].sort()]));
+  assert.ok(new Set(signatures).size>=150);
+  const labels=new Set(a.list('catalogue').map(c=>c.id));
+  const collection=rows.filter(m=>m.id.startsWith('map-collection-'));
+  assert.ok(collection.length>=16);
+  for(const m of collection){
+    const id=m.links.find(k=>labels.has(k));
+    assert.ok(id && m.links.includes(a.get(id).holder),m.id);
+    assert.ok(numbered.includes(m)&&a.examLinks(id).some(x=>x.mapping?.id===m.id),m.id);
+  }
+  for(const e of a.list('events').filter(x=>x.id.startsWith('state-'))){
+    assert.ok(rows.some(m=>m.links.includes(e.id)),e.id);
+  }
+});
