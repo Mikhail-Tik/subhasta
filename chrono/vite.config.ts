@@ -67,7 +67,10 @@ function eras(): Plugin {
         if (tex) {
           const ext = tex[2]!;
           res.setHeader('content-type', ext === 'json' ? 'application/json' : 'image/' + (ext === 'jpg' ? 'jpeg' : ext));
-          try { res.end(readFileSync('../docs/img/relief/' + tex[1])); } catch { res.statusCode = 404; res.end(); }
+          try { res.end(readFileSync('../docs/img/relief/' + tex[1])); } catch {
+            if (tex[1] === 'field/austerlitz-plan1812.json') res.end('null');
+            else { res.statusCode = 404; res.end(); }
+          }
           return;
         }
         if (!path.startsWith('era/') && !path.startsWith('world/')) { next(); return; }

@@ -16,7 +16,7 @@ describe('the shared ground player', () => {
     expect(new Set(ids).size).toBe(ids.length);
     expect(routes.filter(r => r.engine === 'field').map(r => r.id).sort())
       .toEqual(readGrounds(GROUNDS['war-1812']).map(g => g.battleId).filter(id => ix.battles.has(id)).sort());
-    expect(routes.filter(r => !r.secondary).map(r => r.id)).toEqual(['bastille-1789','borodino','smolensk','moscow','petersburg']);
+    expect(routes.filter(r => !r.secondary).map(r => r.id)).toEqual(['bastille-1789','borodino','smolensk','moscow','petersburg','paris-1812']);
     for (const v of views) expect(ids).toContain(pilotHash(v.place).slice('#ground-'.length));
   });
   it('lands on real features and recorded phases in the advertised year', () => {

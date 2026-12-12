@@ -20,6 +20,11 @@ export const BANNED_WORDS: readonly RegExp[] = [/википеди/i, /wikipedia/
 /** Institutions whose own pages may be cited. Each line says who stands behind the host. */
 export const TRUSTED_HOSTS: readonly string[] = [
   /* the state's educational documents */
+  'catalogue.bnf.fr',          // Catalogue général de la BnF
+  'opernprojekt.uni-mainz.de', // Венская афиша, Университет Майнца
+  'old.sgu.ru',                // Саратовский государственный университет, журнал «История и историческая память»
+  'nbpublish.com',             // Научный журнал «Национальная безопасность / nota bene»
+  'archeologickyatlas.cz',      // Археологический атлас Чешской академии наук
   'fipi.ru',                    // ФИПИ: кодификаторы, спецификации, открытый банк
   'edsoo.ru',                   // Единое содержание общего образования: федеральные рабочие программы
   'edu.gov.ru',                 // Министерство просвещения

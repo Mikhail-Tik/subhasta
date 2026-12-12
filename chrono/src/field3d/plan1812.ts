@@ -4,6 +4,7 @@
    The file names its plan, the tie and the tie's error; the page says them beside what it draws from it. Where the plan's map
    does not reach (its frame, less the cartouche and the flap), the land stays the reconstruction of field3d/cover.ts. */
 import type { Evidence } from '../types/chronoglobe';
+import { cityVisits } from './cityVisit';
 import type { Ground } from './ground';
 
 export interface PlanMeta {
@@ -143,7 +144,7 @@ export function readPlan(raw: unknown, g: Ground, on?: string): PlanLayer | null
     cells(sv.woodIndex as string, sv.woodShareOfCell as string, sw);
     survey = { meta: sv as unknown as SurveyLayer['meta'], covered: sc, wood: sw };
   }
-  return {
+  const plan: PlanLayer = {
     meta: r as unknown as PlanMeta, survey, covered, wood,
     roads: (r.roads as { id: string; name: string; line: number[][] }[]).map((x) => ({ id: x.id, name: x.name, pts: x.line.map(L) })),
     villages: (r.villages as { id: string; name: string; at: number[]; church: boolean; houses?: number; stone?: number; town?: boolean }[]).map((v) => ({ id: v.id, name: v.name, church: v.church, houses: v.houses, stone: v.stone, town: v.town, ...L(v.at) })),
@@ -151,6 +152,8 @@ export function readPlan(raw: unknown, g: Ground, on?: string): PlanLayer | null
     city: readCity(r.city, L),
     blazes: ((r.blazes as { at: number[]; r: number; from: number; to: number; strength: number; drift?: [number, number] }[] | undefined) ?? []).map((b) => ({ ...L(b.at), r: b.r, from: b.from, to: b.to, strength: b.strength, drift: b.drift ?? [0, 0] })),
   };
+  cityVisits.get(g.m)?.prepare(plan);
+  return plan;
 }
 
 export function readMasonry(raw: unknown, L: (p: number[]) => { x: number; z: number }, on?: string): Masonry | null {

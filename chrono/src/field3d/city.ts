@@ -19,6 +19,7 @@ import type { Evidence } from '../types/chronoglobe';
 import { AIR_GLSL } from './common';
 import { SURFACE_GLSL } from './materials';
 import { SURFACE_GLSL as PILOT_SURFACES } from './shared/surfaces';
+import { cityVisits } from './cityVisit';
 import type { Ground } from './ground';
 import type { BlazeSeat, CityLayer, Masonry } from './plan1812';
 
@@ -141,6 +142,7 @@ export class City {
     this.district = new Set(ring);
     const geo = new Geo();
     this.yardLots.length = 0;
+    this.gardens.length = 0;
     this.buildQuarters(geo, { x: 0, z: 0 });
     this.buildYards(geo);
     this.stats.tris += geo.tris;
@@ -233,14 +235,20 @@ export class City {
   private readonly seats: readonly BlazeSeat[];
   constructor(private readonly g: Ground, private readonly c: CityLayer, private readonly masonry: Masonry | null, _material: THREE.Material, waterShared: Record<string, THREE.IUniform>, seats: readonly BlazeSeat[] = [], compact = false, focus?: XZ) {
     const geo = new Geo();
+    const visit = cityVisits.get(g.m);
+    if (visit) {
+      focus = visit.focus ?? focus;
+      this.masonry = visit.masonry ?? masonry;
+      visit.manors = this.manors;
+    }
     this.seats = seats;
     const material = (this.material = cityMaterial(waterShared));
     const centre = c.heart ?? (c.paving ? { x: (c.paving.rect[0] + c.paving.rect[2]) / 2, z: (c.paving.rect[1] + c.paving.rect[3]) / 2 } : { x: 0, z: 0 });
-    if (compact && focus && c.blocks.length > 150 && !this.paris && !c.lanes?.length) {
+    if (compact && focus && c.blocks.length > 150 && !c.lanes?.length) {
       const order = c.blocks.map((b, i) => ({
         i, d: Math.min(...b.p.map(p => Math.hypot(p.x - focus.x, p.z - focus.z))),
       })).sort((a, b) => a.d - b.d);
-      this.district = new Set(order.filter(b => b.d < 1250).map(b => b.i));
+      this.district = new Set(order.filter(b => b.d < (this.paris ? 560 : 850)).map(b => b.i));
       const more = order.filter(b => !this.district!.has(b.i)).map(b => b.i);
       for (let k = 0; k < more.length; k += 80) this.rings.push(more.slice(k, k + 80));
     }
@@ -442,6 +450,11 @@ export class City {
         : this.card({ kick: 'Забор — реконструкция', title: 'Забор и ворота', lines: [{ head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'допущение' }),
       paris: this.card({ kick: 'Дом — реконструкция', title: 'Парижский дом', lines: [{ head: 'Что это', text: 'Каменный дом в два–пять этажей стена к стене с соседями: лавки и ворота во двор внизу, высокие окна, мансарда под шифером или черепицей, трубы на общих стенах.' }, { head: 'Откуда', text: why }], evidence: 'reconstruction', evidenceText: 'облик и место дома — допущение' }),
     };
+    /* The 1776 print outlines the Admiralty itself as urban blocks. Keep
+       their indices and paving, but don't generate speculative tenements
+       along the three wings or across their entrances. */
+    const wings = this.masonry?.buildings.filter(b => b.name.startsWith('Адмиралтейство, '));
+    const senate = wings?.length && this.masonry?.buildings.find(b => b.name === 'Сенат');
     this.c.blocks.forEach((blk, bi) => {
       if (this.district && !this.district.has(bi)) return;
       const P = blk.p, n = P.length;
@@ -449,11 +462,20 @@ export class City {
       for (let k = 0; k < n; k++) { const a = P[k]!, b = P[(k + 1) % n]!; area2 += a.x * b.z - b.x * a.z; }
       const sgn = area2 > 0 ? 1 : -1;
       let cx = 0, cz = 0; for (const q of P) { cx += q.x / n; cz += q.z / n; }
+      if (wings?.some(b => {
+        const dx = cx - b.x, dz = cz - b.z, c = Math.cos(b.yaw), s = Math.sin(b.yaw);
+        return Math.abs(dx * c + dz * s) < b.l / 2 + 18 && Math.abs(dz * c - dx * s) < b.w / 2 + 40;
+      })) return;
       const near = Math.hypot(cx - centre.x, cz - centre.z) < (this.c.nearRadius ?? 1150);
       for (let k = 0; k < n; k++) {
         if (blk.f[k] !== '1') continue;
         const A = P[k]!, B = P[(k + 1) % n]!, L = Math.hypot(B.x - A.x, B.z - A.z);
         if (L < 9) continue;
+        if (senate) {
+          const dx = (A.x + B.x) * .5 - senate.x, dz = (A.z + B.z) * .5 - senate.z;
+          const c = Math.cos(senate.yaw), s = Math.sin(senate.yaw);
+          if (Math.abs(dx*c + dz*s) < senate.l / 2 + 12 && Math.abs(dz*c - dx*s) < senate.w / 2 + 26) continue;
+        }
         const ux = (B.x - A.x) / L, uz = (B.z - A.z) / L;
         /* inward: with a counter-clockwise ring in x-z (area > 0), the inside is on the left of A→B */
         this.lots(geo, A, ux, uz, -uz * sgn, ux * sgn, L, bi, k, blk.kg, near, (x, z) => inside(x, z, P), cards, [stoneOut, stoneIn], P);

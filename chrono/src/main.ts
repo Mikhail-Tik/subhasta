@@ -19,6 +19,9 @@ import { dayOfDate, type EraIndex } from './core/era';
 import { openEra } from './core/load';
 import { type EraCore, SHELF_NAMES, type Shelf, type ShelfName } from './core/shelves';
 import { FINDS } from './data/eras/page';
+import { groundAddress, readGroundAddress } from './core/groundAddress';
+import { onComparisonDay, comparisonMinute } from './core/comparison';
+import { europe, isBattle } from './ui/europe';
 import { groundSwitcher } from './ui/groundSwitcher';
 import type { GroundRoute } from './data/eras';
 import ERAS from 'virtual:chrono-eras';
@@ -28,7 +31,7 @@ import type { EntityRef } from './core/links';
 import type { LatLng } from './core/math';
 import { sameTimeOf } from './core/sametime';
 import { readGrounds } from './field3d/manifest';
-import type { FieldView } from './field3d/view';
+import type { FieldView } from './field3d/atlasView';
 import type { Spot } from './globe/spots';
 import { planTactics } from './globe/plantactics';
 import { Arcs, pointUnder } from './globe/arcs';
@@ -116,28 +119,28 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   const hasGround = (id: string): boolean => grounds.some((g) => g.battleId === id);
   /* 2.3 — the permanent link to a moment and its eyes on the ground: #ground-<battle>-<HHMM>-<eyes> (letters, digits and hyphens
      only, so it survives an artifact's link as well as the site's); a battle's plan: #plan-<battle> */
-  let eyes = '';
+  let eyes = '', comparing = '';
   const relink = (h: string): void => { if (location.hash !== h) { try { history.replaceState(null, '', h); } catch { /* a frame that refuses: the link stays as it was */ } } };
   /* the permanent link follows the minute at most twice a second: a film at a high pace turns the minute every frame, and a
      browser stops a page that rewrites its address too often */
   let linkAt = 0, linkLater = 0;
   const groundLink = (): void => {
     const b = stage.battle;
-    if (!ground || !b) return;
+    if (!ground || !b || guide.reading || filming) return;
+    if (comparing === b.id) { relink('#day-' + b.id); return; }
     const now = performance.now();
     if (now - linkAt < 500) { if (!linkLater) linkLater = window.setTimeout(() => { linkLater = 0; groundLink(); }, 520 - (now - linkAt)); return; }
     linkAt = now;
     // Keep a multi-year landing bookmark on its registered day. The
     // legacy four-digit suffix stores only a time of day.
     const arrival = routes.find(route => route.id === b.id)?.arrival;
-    if (arrival && arrival.date !== b.date.start &&
+    if (arrival &&
       Math.floor(fieldBar.value / 1440) === isoToJdn(arrival.date) - isoToJdn(b.date.start) &&
       Math.floor(fieldBar.value) % 1440 === minutesOf(arrival.time) && !eyes) {
       relink(`#ground-${b.id}`);
       return;
     }
-    const t = ((Math.floor(fieldBar.value) % 1440) + 1440) % 1440;
-    relink(`#ground-${b.id}-${String(Math.floor(t / 60)).padStart(2, '0')}${String(t % 60).padStart(2, '0')}${eyes ? `-${eyes}` : ''}`);
+    relink(groundAddress(b, fieldBar.value, eyes));
   };
 
   /* what the sheet and the strips cover of the picture: the scene's centre moves into the rest (it still fills the screen) */
@@ -242,7 +245,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /* the grid's headlines come with its shelf: the ribbons read the moment again */
   ix.onShelf((shelf) => { if (shelf !== 'synchrony') return; globeSameKey = ''; if (filming) filmSameAt(fieldBar.value); });
   /** The ground at 1:1; `film`: the battle's film from its first phase once the ground is up. */
-  let groundAsk = 0, fieldEngine: typeof import('./field3d/view') | null = null;
+  let groundAsk = 0, fieldEngine: typeof import('./field3d/atlasView') | null = null;
   const openGround = (film = false): void => {
     const b = stage.battle, m = b ? grounds.find((g) => g.battleId === b.id) : undefined;
     if (!b || !m || ground) return;
@@ -251,7 +254,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (!fieldEngine || !ix.has(...GROUND_SHELVES)) {
       const want = ++groundAsk;
       shell.wait('Поднимается земля 1:1…');
-      Promise.all([ix.need(...GROUND_SHELVES), import('./field3d/view').then((m) => { fieldEngine = m; })])
+      Promise.all([ix.need(...GROUND_SHELVES), import('./field3d/atlasView').then((m) => { fieldEngine = m; })])
         .then(() => { if (want === groundAsk && stage.battle === b) { shell.wait(null); openGround(film); } },
           (e: unknown) => { console.error(e); if (want === groundAsk) shell.wait('Земля не загрузилась: проверьте соединение'); });
       return;
@@ -262,6 +265,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     selection(b.id);
     ground = new fieldEngine.FieldView({
       onFrame: calls => shown(b.id, calls),
+      study: comparing === b.id && ['moscow','smolensk','petersburg'].includes(b.id),
+      eye: !eyes ? routes.find(r => r.id === b.id)?.eye : undefined,
       arrival: pending === b.id ? routes.find(r => r.id === b.id)?.view : undefined,
       renderer: stage.renderer, host: shell.element, ix, battle: b, ground: m, textures: window.__CHRONO_TEX ?? 'tex/', minutes: fieldBar.value,
       onMinute: (mm) => fieldBar.setMinutes(mm), audio: window.__CHRONO_AUDIO ?? 'audio/',
@@ -290,7 +295,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       dock.add({ id: 'pick', label: 'Запись', order: 70, panel: p.pick, transient: true, close: () => ground?.unpick() });
       if (p.lesson) dock.add({ id: 'ground-lesson', label: 'Урок', order: 20, panel: p.lesson, shown: () => !!ground, hint: 'Урок на земле: чьими глазами, что видно отсюда, что скрыто, что знали только из донесений' });
       refresh(); groundLink();
-      if (tactics?.open) g.setTactics(true); else if (film) g.setFilm(true, 'start');
+      if (tactics?.open) g.setTactics(true);
+      else if (film && isBattle(b.id)) playBattle();
+      else if (film) g.setFilm(true, 'start');
       if (sceneWant && sceneWant.ground === stage.battle?.id) startScene();   /* a scene after a painting asked for this ground */
     }).catch((e: unknown) => { if (g !== ground) return; console.error(e); cancelSwitch(); closeGround(); shell.stale(); });
   };
@@ -437,9 +444,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   /** Onto a battle's plan — and, when asked, onto its ground at 1:1, through someone's eyes, or into its film: what the plan reads
    *  comes in first (one line meanwhile), then the scene changes at once. */
   let fieldAsk = 0, fieldWaiting = false;
-  const enterField = (id: string, time?: string, onto?: { ground?: boolean; film?: boolean; eyes?: string }): void => {
+  const enterField = (id: string, time?: string, onto?: { ground?: boolean; film?: boolean; eyes?: string; minute?: number }): void => {
     const go = (): void => {
-      fieldNow(id, time);
+      fieldNow(id, time, onto?.minute);
       if (onto?.eyes !== undefined) eyes = onto.eyes;
       if ((onto?.ground || onto?.film) && stage.battle?.id === id) openGround(!!onto.film);
     };
@@ -450,17 +457,25 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     Promise.all([ix.need(...FIELD_SHELVES), readyTactics(), stage.readyField()]).then(() => { if (want === fieldAsk) { fieldWaiting = false; shell.wait(null); go(); } },
       (e: unknown) => { console.error(e); if (want === fieldAsk) { fieldWaiting = false; shell.wait('План не загрузился: проверьте соединение'); } });
   };
-  const fieldNow = (id: string, time?: string): void => {
-    const b = ix.battles.get(id);
-    if (!b) return;
+  const fieldNow = (id: string, time?: string, bookmark?: number): void => {
+    const recorded = ix.battles.get(id);
+    if (!recorded) return;
+    if (pending !== id) comparing = '';
+    const b = comparing === id ? onComparisonDay(recorded) : recorded;
     stage.release();
     clock.scrubTo(ix.tOfDay(isoToJdn(b.date.start) + 0.5));
     closeGround();
     /* the scene first: whatever sheet was open gives way to the battle */
     dock.close();
     const at = pending === id ? routes.find(r => r.id === id)?.arrival : undefined;
-    const minutes = at ? (isoToJdn(at.date) - isoToJdn(b.date.start)) * 1440 + minutesOf(at.time)
+    const minutes = bookmark !== undefined ? bookmark : comparing === id ? comparisonMinute(b) : at ? (isoToJdn(at.date) - isoToJdn(b.date.start)) * 1440 + minutesOf(at.time)
       : time ? minutesOf(time) : undefined;
+    // Plan and tactics cache by ID. A dated city study shares its ID with
+    // the local chapter, but it must never inherit that chapter's units.
+    if (stage.battle?.id === b.id && stage.battle !== b) {
+      stage.setBattle(null);
+      tactics?.set(null);
+    }
     stage.setBattle(b, fieldBar.show(b, minutes));
     findsMoment();
     /* «Связи» stay on a plan and on the ground — the list and its transitions, without the globe's arcs */
@@ -475,7 +490,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   };
   const leaveField = (): void => {
     fieldAsk++; fieldWaiting = false; shell.wait(null);
-    tactics?.set(null); roomDay = Number.NaN;
+    comparing = ''; tactics?.set(null); roomDay = Number.NaN;
     closeGround(); stage.setBattle(null); fieldBar.hide(); shell.element.classList.remove('cg-in-field');
     const c = ix.chapters[clock.frame.chapterIndex];
     if (c) relink(`#${c.id}`);
@@ -645,7 +660,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     open: roomSheet('lessons', { kind: 'index', what: 'lessons' }), close: () => room?.toggle(false) });
   dock.add({ id: 'hours', label: 'Часы боя', short: 'Часы', order: 30, panel: fieldBar.element, shown: () => fieldBar.active && !filming, hint: 'Фаза этого часа, все фазы по часам, ключ плана',
     open: () => requestAnimationFrame(() => fieldBar.reveal()) });
-  dock.add({ id: 'sync', label: 'В это же время', short: 'Сейчас', order: 50, more: () => !!stage.battle, panel: () => room?.element ?? roomWait, room: true,
+  dock.add({ id: 'sync', shown: () => !['bastille','senate-1825'].includes(stage.battle?.id ?? ''), label: 'В это же время', short: 'Сейчас', order: 50, more: () => !!stage.battle, panel: () => room?.element ?? roomWait, room: true,
     hint: 'Что ещё происходило в этот момент: документы, свидетели, отклики со всех мест (клавиша S)',
     open: roomSheet('sync', { kind: 'day' }), close: () => room?.toggle(false) });
   dock.add({ id: 'library', label: 'Библиотека', order: 60, more: () => true, panel: () => room?.element ?? roomWait, room: true,
@@ -895,6 +910,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     shotTick(dt);
+    if (ground) guide.project(ground.world, filming || !!tactics?.open || !!pending || !!dock.current);
     if (ground || paris || pending) return;
     if (!stage.ready) { if (!globe) void ensureGlobe(); return; }
     /* «Смотреть фильм»: the flight back to the beginning first, then the film plays */
@@ -918,7 +934,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     finds?.frame();
     if (frame.chapterIndex !== chapter) {
       chapter = frame.chapterIndex;
-      if (!room?.open && !stage.battle && !fieldWaiting) relink(`#${ix.chapters[chapter]!.id}`);
+      if (!room?.open && !stage.battle && !fieldWaiting && !guide.reading) relink(`#${ix.chapters[chapter]!.id}`);
     }
   };
 
@@ -930,10 +946,46 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   let pending = '', started = 0, peak = 0, generation = 0;
   const picker = groundSwitcher(host, routes, route => {
     if (!route) { showGlobe(); return; }
-    void switchTo(route);
+    void switchTo(route, undefined, comparing && route.year === 1812 ? 'day' : undefined);
   });
   const rail = picker.rail;
+  function walk(view?: NonNullable<GroundRoute['views']>[number]) {
+    dock.close();
+    ground?.setFilm(false);
+    ground?.returnToStreet(view);
+    groundLink();
+  }
+  function playBattle() {
+    dock.close();
+    ground?.setFilm(true);
+    if (filming && stage.battle) relink('#film-' + stage.battle.id);
+  }
+  const guide = europe(host, ix, routes, {
+    visit: (route, action) => void switchTo(route, undefined, action),
+    sound: on => ground?.sound(on),
+    walk, film: playBattle,
+    clear: () => dock.close(),
+    address: page => {
+      if (page) relink(page);
+      else if (ground) {
+        if (filming && stage.battle) relink('#film-' + stage.battle.id);
+        else groundLink();
+      } else if (paris) relink('#ground-' + (['street','bread','moat','square','bridge'].includes(stage.renderer.domElement.dataset.view ?? '') ? 'bastille-1789' : 'notre-dame-1789'));
+      else if (!pending && !stage.battle) relink('#' + ix.chapters[clock.frame.chapterIndex]!.id);
+    },
+    above: () => {
+      if (tactics?.open) { dock.close(); return; }
+      if (tactics?.available) dock.open('tactics');
+      else dock.open('hours');
+    },
+    seek: m => {
+      ground?.setFilm(false);
+      fieldBar.setMinutes(m);
+      touched();
+    },
+  });
   function selection(id: string) {
+    guide.select(id, !!id && comparing === id);
     picker.active(id);
     peak = 0;
     rail.dataset.active = id;
@@ -971,6 +1023,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   }
   function showGlobe() {
     cancelSwitch();
+    comparing = '';
     unmountParis();
     if (stage.battle) leaveField();
     else {
@@ -982,12 +1035,18 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     void ensureGlobe();
   }
   let plan: unknown;
-  async function switchTo(route: GroundRoute, hash = '#ground-' + route.id) {
+  async function switchTo(route: GroundRoute, hash = '#ground-' + route.id, action?: 'film' | 'read' | 'day' | 'century', bookmark?: ReturnType<typeof readGroundAddress>) {
     const { id } = route;
     const token = ++generation;
-    if (id === rail.dataset.active && rail.dataset.ready === id) {
+    if (!bookmark && id === rail.dataset.active && rail.dataset.ready === id && (comparing === id) === (action === 'day')) {
       cancelSwitch();
-      if (paris) { relink(hash); paris.route(); }
+      if (action === 'film' && isBattle(id)) playBattle();
+      else if (action && action !== 'day') void guide.open(id, action);
+      else {
+        guide.close();
+        if (paris) { relink(hash); paris.route(); }
+        else walk();
+      }
       return;
     }
     holdCurrent(true);
@@ -1004,6 +1063,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         const pilot = await import('./field3d/pilot');
         plan ??= await pilot.loadParisPlan();
         if (token !== generation) return;
+        comparing = '';
         if (stage.battle) leaveField();
         closeScene();
         closeSpot();
@@ -1015,10 +1075,15 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         else paris = pilot.mountParis(rail.parentElement!, stage.renderer, plan, calls => shown(id, calls));
       } else {
         await Promise.all([ix.need(...GROUND_SHELVES), readyTactics(), stage.readyField(),
-          import('./field3d/view').then(m => { fieldEngine = m; })]);
+          import('./field3d/atlasView').then(m => { fieldEngine = m; })]);
         if (token !== generation) return;
         unmountParis();
-        enterField(id, undefined, { ground: true, eyes: '' });
+        comparing = action === 'day' ? id : '';
+        enterField(id, undefined, { ground: true, film: action === 'film' && isBattle(id), eyes: bookmark?.eyes ?? '', minute: bookmark?.minutes });
+      }
+      if (action && action !== 'day' && !(action === 'film' && isBattle(id))) {
+        void guide.open(id, action);
+        relink('#' + action + '-' + id);
       }
     } catch (error) {
       if (token !== generation) return;
@@ -1046,6 +1111,34 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   }
   setPath();
   function openAddress() {
+    const bookmark = readGroundAddress(location.hash, ix.fields);
+    const exact = bookmark && routes.find(r => r.id === bookmark.id);
+    if (exact) {
+      if (!stage.ready) shell.ready();
+      void switchTo(exact, location.hash, undefined, bookmark);
+      return;
+    }
+    const aligned = routes.find(r => r.year === 1812 && location.hash === '#day-' + r.id);
+    if (aligned) {
+      if (!stage.ready) shell.ready();
+      void switchTo(aligned, undefined, 'day');
+      return;
+    }
+    const target = /^#(read|film)-([a-z][a-z0-9-]*)$/.exec(location.hash);
+    if (target) {
+      const id = target[2]!, how = target[1] === 'film' ? 'film' : 'read';
+      const dest = routes.find(r => r.id === id);
+      if (dest) {
+        if (!stage.ready) shell.ready();
+        void switchTo(dest, undefined, how);
+        return;
+      }
+      if (['tilsit','vienna','emancipation','sevastopol'].includes(id)) {
+        if (!ground && !paris) void ensureGlobe();
+        void guide.open(id, how);
+        return;
+      }
+    }
     const route = routeAt(location.hash);
     if (route) {
       if (!stage.ready) shell.ready();
@@ -1066,8 +1159,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       const f = wantFilm ? grounds.find((x) => !wantFilm[1] || x.battleId === wantFilm[1]) : undefined;
       if (f) enterField(f.battleId, undefined, { film: true });
       /* `#ground` (or `#ground-<battle>-<HHMM>-<eyes>`): straight onto a measured battlefield; `#plan-<battle>`: onto its plan */
-      const wantGround = /^#ground(?:-([a-z][a-z0-9]*))?(?:-(\d{4}))?(?:-([a-z]+))?$/.exec(hash);
-      const wantPlan = /^#plan-([a-z][a-z0-9]*)(?:-(\d{4}))?$/.exec(hash);
+      const wantGround = /^#ground(?:-([a-z][a-z0-9]*(?:-18(?:12|25))?))?(?:-(\d{4}))?(?:-([a-z]+))?$/.exec(hash);
+      const wantPlan = /^#plan-([a-z][a-z0-9]*(?:-18(?:12|25))?)(?:-(\d{4}))?$/.exec(hash);
       const g = wantGround ? grounds.find((x) => !wantGround[1] || x.battleId === wantGround[1]) : undefined;
       if (g) enterField(g.battleId, wantGround![2], { ground: true, eyes: wantGround![3] ?? '' });
       /* `#scene-<id>`: a scene after a painting */
@@ -1078,7 +1171,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     });
   }
   window.addEventListener('hashchange', () => {
-    if (routeAt(location.hash) || /^#(ground|scene|plan|film)-/.test(location.hash)) {
+    if (routeAt(location.hash) || /^#(ground|scene|plan|film|read|day)-/.test(location.hash)) {
       cancelSwitch();
       openAddress();
     } else if (paris || pending) showGlobe();
