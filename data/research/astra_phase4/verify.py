@@ -19,7 +19,9 @@ from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 MODULES = ('art', 'collectors', 'science', 'letters', 'state', 'institutions', 'sandbox_primitives',
-           'exam_mappings', 'exam_quests', 'city_walks', 'painting_evidence')
+           'exam_mappings', 'exam_quests', 'city_walks', 'painting_evidence',
+           'regions',
+           'regional_alignment')
 KINDS = ('sources', 'actors', 'artifacts', 'places', 'events', 'institutions',
          'provenance_trails', 'walking_routes', 'mappings', 'quest_hooks')
 ROLES = {'artist', 'patron', 'scientist', 'explorer', 'writer', 'composer',
@@ -240,6 +242,10 @@ class Gate:
         if not isinstance(g, dict) or not nonempty(row.get('address')):
             self.fail(key, 'missing geo or address')
             return
+        if g.get('source') is not None:
+            self.ref(key, g['source'], ('sources',))
+            if g['source'] not in row.get('sources', []):
+                self.fail(key, 'coordinate reference missing from sources')
         for field, limit in [('lat', 90), ('lon', 180)]:
             value = g.get(field)
             if type(value) not in (float, int) or not -limit <= value <= limit:
@@ -415,6 +421,20 @@ class Gate:
             if any(not s.get('place') for s in w['steps']):
                 self.fail(w['id'], 'walking stop missing from map')
         self.counts['city_walks'] = len(walks)
+        for walk in walks + self.packs.get('regions', {}).get('walking_routes', []):
+            if not integer(walk.get('minutes')) or sum(s.get('minutes', 0) for s in walk['steps']) != walk.get('minutes'):
+                self.fail(walk['id'], 'walk duration must equal its steps')
+            for s in walk['steps']:
+                self.local(walk['id'], s, 'prompt', 'answer')
+                if not s.get('sources') or not s.get('place'):
+                    self.fail(walk['id'], 'guided stop requires its own source and location')
+        regional = self.packs.get('regional_alignment',{}).get('mappings',[])
+        routes = self.packs.get('regions',{}).get('walking_routes',[])
+        if not self.draft:
+            for walk in routes:
+                paired = {m['exam'] for m in regional if walk['id'] in m['links'] and m['skill']==walk['skill']}
+                if paired != {'ege','oge'}:
+                    self.fail(walk['id'], 'missing regional alignment for EGE or OGE')
 
     def check_inventory(self):
         seen = set()

@@ -21,13 +21,17 @@ test('the catalogue links work from either end and canonical records cannot be e
   for (const venue of a.list('institutions')) assert.ok(a.nearby(venue.id).length,venue.id);
   assert.throws(()=>{a.get('art-ivanov').title.ru='test';});
 });
-test('each painting has a cited, ordered route, a physical collection and a separate creation pin',()=>{
+test('each painting has a cited route and collection, with explicit regional exceptions',()=>{
   const paintings=a.list('artifacts').filter(o=>o.medium==='painting');
-  assert.ok(paintings.length>=18);
+  assert.equal(paintings.filter(x=>!x.id.startsWith('region-')).length,23);
+  assert.deepEqual(paintings.filter(x=>!x.inventory).map(x=>x.id),['region-appeal']);
+  assert.deepEqual(paintings.filter(x=>!x.creation).map(x=>x.id).sort(),['region-appeal','region-aya']);
   for(const p of paintings){
-    assert.ok(p.inventory && a.source(p.catalog).url,p.id);
+    assert.ok(a.source(p.catalog).url,p.id);
+    if(!p.inventory)assert.ok(p.grade==='S' && p.gaps.ru && p.gaps.en);
     assert.equal(a.kind(p.holder),'institutions',p.id);
-    assert.ok(a.pin(p.creation),p.id);
+    if(p.creation)assert.ok(a.pin(p.creation),p.id);
+    else assert.ok(!a.stops(p.id)[0].pin && a.evidence(p.id).gap.en);
     if(p.creationGrade==='U')assert.equal(a.stops(p.id)[0].pin.grade,'U');
     const trails=a.nearby(p.id,'provenance_trails').filter(t=>t.artifact===p.id);
     assert.equal(trails.length,1,p.id);
@@ -151,5 +155,29 @@ test('walk stops keep their questions, map pins and references after a round tri
     assert.equal(w.minutes,w.steps.reduce((n,s)=>n+s.minutes,0));
     assert.ok(copy.view('en').every(s=>s.prompt && a.pin(s.target) && !s.answer));
     assert.doesNotMatch(JSON.stringify(copy.export()),/"answer":/);
+  }
+});
+
+test('guided regional and urban assignments preserve every instruction and the less precise location',()=>{
+  const guided=a.list('walking_routes').filter(x=>a.canCompose(x.id));
+  assert.ok(guided.length>=19);
+  for(const r of guided){
+    const restored=a.compose();
+    restored.restore(a.compose(r.id).export());
+    const stops=restored.view('ru');
+    assert.equal(stops.reduce((sum,s)=>sum+s.minutes,0),r.minutes);
+    for(const [i,s] of stops.entries()){
+      assert.equal(s.instructions,r.steps[i].text.ru);
+      if(r.steps[i].grade==='U')assert.equal(s.pin.grade,'U');
+    }
+    while(restored.references().length>1)restored.remove(0);
+    assert.ok(restored.view()[0].pin);
+    assert.throws(()=>restored.export());
+  }
+  const regions=guided.filter(r=>r.id.startsWith('region-'));
+  assert.equal(regions.length,9);
+  for(const w of regions){
+    const mapped=a.examLinks(w.id).filter(item=>item.shared?.includes(w.id));
+    assert.deepEqual([...new Set(mapped.map(item=>item.mapping.exam))].sort(),['ege','oge']);
   }
 });

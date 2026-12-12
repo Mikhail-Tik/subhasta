@@ -2,10 +2,10 @@
   "version": "1.0",
   "policy": "Advisory only. Each proposed suffix also admits subdomains. Check ownership and permitted scope before approval.",
   "totals": {
-    "candidate": 97,
+    "candidate": 101,
     "existing": 29,
-    "manual": 65,
-    "map-only": 8
+    "manual": 69,
+    "map-only": 15
   },
   "proposedSuffixes": [
     "abramtsevo.net",
@@ -16,6 +16,7 @@
     "archive.bolshoi.ru",
     "archivinformationssystem.at",
     "artmus.ru",
+    "artmuseumnn.ru",
     "assemblee-nationale.fr",
     "bnf.fr",
     "boldinomuzey.ru",
@@ -45,6 +46,7 @@
     "gazzettaufficiale.it",
     "gis.spbiiran.ru",
     "gmgs.ru",
+    "i-z-o.art",
     "institut-lumiere.org",
     "jour.vsu.ru",
     "kpfu.ru",
@@ -97,6 +99,7 @@
     "ucl.ac.uk",
     "whc.unesco.org",
     "wienmuseum.at",
+    "yarartmuseum.ru",
     "ypmuseum.ru"
   ],
   "hosts": [
@@ -106,10 +109,11 @@
       "verdict": "unknown",
       "group": "collections",
       "ids": [
-        "address-abramtsevo"
+        "address-abramtsevo",
+        "region-src-church"
       ],
       "access": {
-        "opened": 1
+        "opened": 2
       },
       "action": "candidate"
     },
@@ -153,6 +157,19 @@
         "opened": 3
       },
       "action": "candidate"
+    },
+    {
+      "host": "archi.ru",
+      "suffix": "archi.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "region-src-emii-map"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
     },
     {
       "host": "archive.bolshoi.ru",
@@ -227,6 +244,34 @@
       "action": "candidate"
     },
     {
+      "host": "artmuseumnn.ru",
+      "suffix": "artmuseumnn.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "region-src-nghm",
+        "region-src-appeal",
+        "region-src-sirotkin"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "autotravel.ru",
+      "suffix": "autotravel.ru",
+      "verdict": "unknown",
+      "group": "geography",
+      "ids": [
+        "region-src-boldino-map"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "map-only"
+    },
+    {
       "host": "boldinomuzey.ru",
       "suffix": "boldinomuzey.ru",
       "verdict": "unknown",
@@ -234,10 +279,12 @@
       "ids": [
         "letters-src-boldino",
         "letters-src-boldino-place",
-        "letters-src-flood"
+        "letters-src-flood",
+        "region-src-boldino",
+        "region-src-study"
       ],
       "access": {
-        "opened": 3
+        "opened": 5
       },
       "action": "candidate"
     },
@@ -680,6 +727,21 @@
       "action": "existing"
     },
     {
+      "host": "i-z-o.art",
+      "suffix": "i-z-o.art",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "region-src-emii",
+        "region-src-emii-address",
+        "region-src-pavilion"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "candidate"
+    },
+    {
       "host": "inslav.ru",
       "suffix": "inslav.ru",
       "verdict": "unknown",
@@ -827,6 +889,20 @@
       "action": "candidate"
     },
     {
+      "host": "mapcarta.com",
+      "suffix": "mapcarta.com",
+      "verdict": "unknown",
+      "group": "geography",
+      "ids": [
+        "region-src-tower-map",
+        "region-src-church-map"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "map-only"
+    },
+    {
       "host": "md.rgo.ru",
       "suffix": "md.rgo.ru",
       "verdict": "unknown",
@@ -906,6 +982,19 @@
         "opened": 2
       },
       "action": "manual"
+    },
+    {
+      "host": "moy-region.ru",
+      "suffix": "moy-region.ru",
+      "verdict": "unknown",
+      "group": "geography",
+      "ids": [
+        "region-src-kasli-map"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "map-only"
     },
     {
       "host": "muma-lehavre.fr",
@@ -1008,10 +1097,11 @@
         "art-src-streltsy",
         "art-src-peace",
         "art-src-peaches",
-        "art-src-demon"
+        "art-src-demon",
+        "region-src-gtg-sketch"
       ],
       "access": {
-        "opened": 11
+        "opened": 12
       },
       "action": "candidate"
     },
@@ -1205,6 +1295,19 @@
       "action": "manual"
     },
     {
+      "host": "pskov.bebeshka.info",
+      "suffix": "pskov.bebeshka.info",
+      "verdict": "unknown",
+      "group": "geography",
+      "ids": [
+        "region-src-trigorskoe-map"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "map-only"
+    },
+    {
       "host": "pskoviana.ru",
       "suffix": "pskoviana.ru",
       "verdict": "unknown",
@@ -1364,10 +1467,11 @@
         "art-src-cossacks",
         "walk-src-sphinx",
         "walk-src-davydov",
-        "walk-src-frentz"
+        "walk-src-frentz",
+        "region-src-aya"
       ],
       "access": {
-        "opened": 5,
+        "opened": 6,
         "indexed": 2
       },
       "action": "existing"
@@ -1580,6 +1684,19 @@
       "action": "candidate"
     },
     {
+      "host": "tatarica.org",
+      "suffix": "tatarica.org",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "region-src-dillon"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "tchaikovsky.house",
       "suffix": "tchaikovsky.house",
       "verdict": "unknown",
@@ -1650,6 +1767,19 @@
       "action": "manual"
     },
     {
+      "host": "urbanplaces.su",
+      "suffix": "urbanplaces.su",
+      "verdict": "unknown",
+      "group": "geography",
+      "ids": [
+        "region-src-yam-map"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "map-only"
+    },
+    {
       "host": "viewer.rusneb.ru",
       "suffix": "viewer.rusneb.ru",
       "verdict": "trusted",
@@ -1661,6 +1791,19 @@
         "variant": 1
       },
       "action": "existing"
+    },
+    {
+      "host": "visit-petersburg.ru",
+      "suffix": "visit-petersburg.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "walk-src-landing"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
     },
     {
       "host": "vpr-ege.ru",
@@ -2192,10 +2335,12 @@
         "institutions-geo-saint-lazare",
         "institutions-geo-lux",
         "institutions-geo-jeu",
-        "institutions-geo-monceau"
+        "institutions-geo-monceau",
+        "region-src-nizhny-map",
+        "region-src-tula-map"
       ],
       "access": {
-        "opened": 52,
+        "opened": 54,
         "manual": 13
       },
       "action": "map-only"
@@ -2245,6 +2390,20 @@
         "opened": 2
       },
       "action": "candidate"
+    },
+    {
+      "host": "www.komandirovka.ru",
+      "suffix": "komandirovka.ru",
+      "verdict": "unknown",
+      "group": "geography",
+      "ids": [
+        "region-src-sirotkin-map",
+        "region-src-panorama-map"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "map-only"
     },
     {
       "host": "www.kunstkamera.ru",
@@ -2733,10 +2892,12 @@
       "verdict": "unknown",
       "group": "collections",
       "ids": [
-        "letters-src-godunov"
+        "letters-src-godunov",
+        "region-src-desk",
+        "region-src-trigorskoe"
       ],
       "access": {
-        "opened": 1
+        "opened": 3
       },
       "action": "candidate"
     },
@@ -2872,10 +3033,12 @@
       "verdict": "unknown",
       "group": "collections",
       "ids": [
-        "science-src-pirog"
+        "science-src-pirog",
+        "region-src-sev",
+        "region-src-panorama"
       ],
       "access": {
-        "opened": 1
+        "opened": 3
       },
       "action": "candidate"
     },
@@ -2943,6 +3106,21 @@
         "opened": 1
       },
       "action": "manual"
+    },
+    {
+      "host": "www.tourister.ru",
+      "suffix": "tourister.ru",
+      "verdict": "unknown",
+      "group": "geography",
+      "ids": [
+        "region-src-bust-map",
+        "region-src-mikhailovskoe-map"
+      ],
+      "access": {
+        "indexed": 1,
+        "opened": 1
+      },
+      "action": "map-only"
     },
     {
       "host": "www.tretyakovgallery.ru",
@@ -3016,6 +3194,19 @@
       "action": "candidate"
     },
     {
+      "host": "www.yarartmuseum.ru",
+      "suffix": "yarartmuseum.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "region-src-yam-address"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
       "host": "www.ypmuseum.ru",
       "suffix": "ypmuseum.ru",
       "verdict": "unknown",
@@ -3075,6 +3266,20 @@
       "action": "map-only"
     },
     {
+      "host": "yarartmuseum.ru",
+      "suffix": "yarartmuseum.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "region-src-yam",
+        "region-src-yam-show"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
       "host": "ypmuseum.ru",
       "suffix": "ypmuseum.ru",
       "verdict": "unknown",
@@ -3083,12 +3288,27 @@
         "letters-src-kuz",
         "letters-src-volkonsky",
         "institutions-src-yasnaya",
-        "institutions-src-yasnaya-2"
+        "institutions-src-yasnaya-2",
+        "region-src-pump",
+        "region-src-lnt"
       ],
       "access": {
-        "opened": 4
+        "opened": 6
       },
       "action": "candidate"
+    },
+    {
+      "host": "zabytki.in.ua",
+      "suffix": "zabytki.in.ua",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "region-src-malakhov-map"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
     }
   ]
 }

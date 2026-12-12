@@ -836,7 +836,9 @@
         "exam_mappings",
         "exam_quests",
         "city_walks",
-        "painting_evidence"
+        "painting_evidence",
+        "regions",
+        "regional_alignment"
       ]
     },
     "sources": {

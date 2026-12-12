@@ -1,0 +1,658 @@
+{
+  "version": "1.0",
+  "module": "regional_alignment",
+  "scope": {
+    "ru": "Сопоставления к девяти маршрутам. Навигаторы ФИПИ по истории, выпуски 2026 года. Региональные объекты и вопросы выбраны авторами атласа. Даже при прямом упоминании человека или события в навигаторе маршрут остаётся авторским упражнением.",
+    "en": "Mappings for nine routes using the 2026 FIPI history guides. The atlas team selected the regional objects and wrote the questions. Explicit coverage of a person or event in the guide does not make the route an official exam exercise."
+  },
+  "notation": {
+    "ru": "Поле code передаёт тему из таблицы навигатора. Для повторения на ЕГЭ ФИПИ приводит темы 1–6 по кодификатору ОГЭ. Поле task отмечает сходство с типом задания в пособии 2026 года. При опоре на общие умения номер отсутствует. В sources используются записи из exam_mappings.json и regions.json.",
+    "en": "The code refers to a topic in the guide. FIPI uses OGE topics 1–6 for EGE revision. A task number identifies an analogous exercise in the 2026 guidance. A null value indicates general skills only. Source IDs resolve in exam_mappings.json and regions.json."
+  },
+  "sources": [],
+  "mappings": [
+    {
+      "id": "map-region-kazan-ege",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.5",
+      "task": 16,
+      "official": {
+        "ru": "Навигатор, с. 1 и 3, наука первой половины XIX века. На с. 7 назван Н. И. Лобачевский. Бюст Диллон выбран для работы с изображением по аналогии с заданием 16, материалы комиссии, с. 4 и 10.",
+        "en": "The guide covers science in the first half of the century on pp. 1 and 3 and names N. I. Lobachevsky on p. 7. The atlas uses Dillon’s bust for image interpretation by analogy with task 16, examiner guide, pp. 4 and 10."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Казань. Кого изобразила Мария Диллон?",
+        "en": "Kazan. Whom did Maria Dillon portray?"
+      },
+      "text": {
+        "ru": "Найдите изображённого учёного по университетской записи о параллельных. Укажите, какая деталь лица передаёт сосредоточенность. Что вы узнали из документа 1826 года, чего скульптура 1896 года показать не может?",
+        "en": "Use the university record on parallels to identify the sitter. Which facial detail suggests concentration? What can the 1826 document tell you that the 1896 sculpture cannot?"
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec",
+        "region-src-dillon"
+      ],
+      "links": [
+        "region-kazan",
+        "region-bust",
+        "science-kazan-report",
+        "science-parallels",
+        "science-lobachevsky",
+        "region-bust-opening",
+        "inst-kfu"
+      ]
+    },
+    {
+      "id": "map-region-kazan-oge",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.11",
+      "task": 14,
+      "official": {
+        "ru": "Навигатор, с. 2–3, наука и городская культура второй половины XIX века. На с. 7 указан Лобачевский. Бюст добавлен атласом. В задании 14 выбирают произведение по признаку, рекомендации, с. 7.",
+        "en": "The guide covers science and urban culture in the second half of the century on pp. 2–3 and names Lobachevsky on p. 7. The atlas supplies the bust. Task 14 asks for a work matching a criterion, recommendations, p. 7."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Казань. Кто собрал деньги на бюст?",
+        "en": "Kazan. Who raised the money for the bust?"
+      },
+      "text": {
+        "ru": "Сравните портрет Перова с казанским бюстом. Кто из двух героев занимался геометрией? Прочитайте, как собирали деньги на памятник. Можно ли приписать все 105 рублей только студентам?",
+        "en": "Compare Perov’s portrait with the Kazan bust. Which sitter worked on geometry? Read how the monument was funded. Can the entire 105 roubles be attributed to students alone?"
+      },
+      "sources": [
+        "exam-src-o4",
+        "exam-src-ot",
+        "region-src-dillon"
+      ],
+      "links": [
+        "region-kazan",
+        "region-bust",
+        "science-lobachevsky",
+        "region-bust-opening",
+        "science-kazan-report",
+        "art-dostoevsky",
+        "region-square"
+      ]
+    },
+    {
+      "id": "map-region-nizhny-ege",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.11",
+      "task": null,
+      "official": {
+        "ru": "Навигатор за 1825–1914 годы, с. 2–3 и 8, живопись и сопоставление источников. Минин назван в разделе Смуты другого навигатора, тема 2.3, с. 1, 3 и 5. Полотно Маковского выбрано редакцией.",
+        "en": "The 1825–1914 guide covers painting and source comparison on pp. 2–3 and 8. Minin appears under the Time of Troubles in the earlier guide, topic 2.3, pp. 1, 3 and 5. The atlas selects Makovsky’s canvas."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Нижний Новгород. Два адреса 1896 года",
+        "en": "Nizhny Novgorod. Two addresses in 1896"
+      },
+      "text": {
+        "ru": "Сверьте историю художественного музея с описанием первого показа «Воззвания Минина». Какой источник ведёт в Дмитриевскую башню, а какой в павильон? Перепишите этикетку так, чтобы читатель различал выставку, дар городу и передачу музею.",
+        "en": "Compare the museum history with the account of the first display of Minin’s Appeal. Which points to the Dmitrievskaya Tower and which to a pavilion? Rewrite the label to distinguish exhibition, gift to the city and museum transfer."
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-e2",
+        "region-src-nghm",
+        "region-src-appeal",
+        "region-src-gtg-sketch"
+      ],
+      "links": [
+        "region-nizhny",
+        "region-appeal",
+        "region-inst-nizhny",
+        "region-tower",
+        "region-trail-appeal",
+        "region-appeal-gift"
+      ]
+    },
+    {
+      "id": "map-region-nizhny-oge",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "2.3",
+      "task": null,
+      "official": {
+        "ru": "Навигатор за 1533–1682 годы, с. 1 и 3, Кузьма Минин и Второе ополчение. Навигатор за 1825–1914 годы, с. 8, проверка сведений по разным источникам. Картина 1896 года служит примером атласа.",
+        "en": "The 1533–1682 guide names Kuzma Minin and the Second Militia on pp. 1 and 3. The 1825–1914 guide covers checking evidence across sources on p. 8. The 1896 canvas is the atlas example."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Нижний Новгород. Свидетель какого века?",
+        "en": "Nizhny Novgorod. A witness to which century?"
+      },
+      "text": {
+        "ru": "В описании эскиза Третьяковской галереи назовите руководителей Второго ополчения. Почему дату изображённого события и номер эскиза 24226 нельзя перенести в поля «Год создания» и «Инвентарный номер» нижегородского полотна?",
+        "en": "Use the Tretyakov study entry to identify the leaders of the Second Militia. Why would it be wrong to use the year of the depicted event and the study number 24226 as the creation date and inventory number of the Nizhny Novgorod canvas?"
+      },
+      "sources": [
+        "exam-src-o2",
+        "exam-src-o4",
+        "region-src-appeal",
+        "region-src-gtg-sketch"
+      ],
+      "links": [
+        "region-nizhny",
+        "region-appeal",
+        "region-trail-appeal",
+        "region-inst-nizhny",
+        "region-nizhny-city"
+      ]
+    },
+    {
+      "id": "map-region-yaroslavl-ege",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.11",
+      "task": 7,
+      "official": {
+        "ru": "Навигатор, с. 2–3 и 7, живопись и И. К. Айвазовский. В рекомендации к заданию 7, с. 4–5, произведение соотносят с характеристикой. Морской пейзаж и сверку шифров добавил атлас.",
+        "en": "The guide covers painting on pp. 2–3 and names I. K. Aivazovsky on p. 7. Task 7 pairs a work with a description, recommendations, pp. 4–5. The marine painting and catalogue check are atlas additions."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Ярославль. Как узнать картину по каталогу?",
+        "en": "Yaroslavl. How can a catalogue identify a canvas?"
+      },
+      "text": {
+        "ru": "Полотна Айвазовского 1875 и 1879 годов носят одно название. Какой год указан в ярославском списке? Проследите по каталогу Русского музея, почему у этой картины встречаются два номера, 1 и Ж-1777.",
+        "en": "Two paintings by Aivazovsky from 1875 and 1879 share a title. Which year appears in the Yaroslavl list? Use the Russian Museum catalogue to explain the two numbers attached to this canvas, 1 and Ж-1777."
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-et",
+        "region-src-aya",
+        "region-src-yam-show"
+      ],
+      "links": [
+        "region-yaroslavl",
+        "region-aya",
+        "region-yam-opening",
+        "region-trail-aya",
+        "art-aivazovsky",
+        "region-inst-yaroslavl",
+        "inst-russian-museum"
+      ]
+    },
+    {
+      "id": "map-region-yaroslavl-oge",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.11",
+      "task": 14,
+      "official": {
+        "ru": "Навигатор, с. 2–3 и 7, живопись и Айвазовский. Рекомендации, с. 7, задание 14, выбор по признаку. Конкретные картины и временную выставку соединяет атлас.",
+        "en": "The guide covers painting and Aivazovsky on pp. 2–3 and 7. Task 14 selects a work by a criterion, recommendations, p. 7. The atlas pairs the two paintings with a temporary exhibition."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Ярославль. Две бури Айвазовского",
+        "en": "Yaroslavl. Two storms by Aivazovsky"
+      },
+      "text": {
+        "ru": "На одном холсте люди держатся за обломки, на другом видны обрыв и лодки. Какой вид относится к мысу Айя? Найдите в ярославском списке название и укажите, что этот список позволяет узнать о хранении полотна после выставки.",
+        "en": "In one canvas people cling to wreckage. In the other a cliff towers over boats. Which shows Cape Aya? Look up the title in the Yaroslavl list. What can the list tell you about custody after the exhibition?"
+      },
+      "sources": [
+        "exam-src-o4",
+        "exam-src-ot",
+        "region-src-aya",
+        "region-src-yam-show"
+      ],
+      "links": [
+        "region-yaroslavl",
+        "region-aya",
+        "art-ninth-wave",
+        "art-aivazovsky",
+        "region-yam-opening",
+        "region-inst-yaroslavl",
+        "inst-russian-museum"
+      ]
+    },
+    {
+      "id": "map-region-yekaterinburg-ege",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "map",
+      "code": "4.9",
+      "task": null,
+      "official": {
+        "ru": "Навигатор, с. 1–2 и 8, промышленный подъём на рубеже веков, роль регионов, чтение карт и схем. Каслинский павильон — пример к общей теме. Его названия в проверенном навигаторе нет.",
+        "en": "The guide covers industrial growth at the turn of the century, regional roles and map interpretation on pp. 1–2 and 8. The Kasli pavilion is an example for a general topic. The guide consulted does not name it."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Екатеринбург. География чугунного павильона",
+        "en": "Yekaterinburg. The geography of cast iron"
+      },
+      "text": {
+        "ru": "Где отливали детали в 1899 году, где показали витрину в 1900-м и где павильон смонтировали в 1986-м? Отметьте три точки и объясните, почему прямая между ними не подтверждает маршрут перевозки.",
+        "en": "Where were the components cast in 1899, the display presented in 1900 and the pavilion installed in 1986? Mark the three points. Why does a straight line between them fail to establish a shipping route?"
+      },
+      "sources": [
+        "exam-src-e4",
+        "region-src-pavilion"
+      ],
+      "links": [
+        "region-yekaterinburg",
+        "region-pavilion",
+        "region-kasli",
+        "art-paris",
+        "region-paris-show",
+        "region-inst-yekaterinburg"
+      ]
+    },
+    {
+      "id": "map-region-yekaterinburg-oge",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "map",
+      "code": "4.9",
+      "task": null,
+      "official": {
+        "ru": "Навигатор, с. 1 и 8, индустриализация, регионы и сопоставление карты с источником. Павильон и выставочный маршрут подобраны редакцией, в навигаторе они по имени не указаны.",
+        "en": "The guide addresses industrialisation, regions and comparing a map with a source on pp. 1 and 8. The editorial team chose the pavilion and exhibition route. Neither is named in the guide."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Екатеринбург. Что означает слово «Каслинский»?",
+        "en": "Yekaterinburg. What does “Kasli” mean here?"
+      },
+      "text": {
+        "ru": "Найдите Касли, Париж и Екатеринбург. Сопоставьте их с перечнем формовщиков, выставкой и музейным залом. По какой строке каталога вы отличите город изготовления от города показа?",
+        "en": "Locate Kasli, Paris and Yekaterinburg. Match them to the foundry team, the exhibition and the museum gallery. Which catalogue entry distinguishes the place of manufacture from the display site?"
+      },
+      "sources": [
+        "exam-src-o4",
+        "region-src-pavilion"
+      ],
+      "links": [
+        "region-yekaterinburg",
+        "region-pavilion",
+        "region-kasli",
+        "region-inst-yekaterinburg",
+        "region-paris-show",
+        "art-paris"
+      ]
+    },
+    {
+      "id": "map-region-sevastopol-ege",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "map",
+      "code": "4.4",
+      "task": null,
+      "official": {
+        "ru": "Навигатор, с. 1–2 и 5, Крымская война и оборона Севастополя. На с. 8 предусмотрено сопоставление карты и изображения. Панорама выбрана для маршрута. На с. 6 упомянут фильм 1911 года с близким названием.",
+        "en": "The guide covers the Crimean War and defence of Sevastopol on pp. 1–2 and 5, and comparing maps and images on p. 8. The atlas selects the panorama. The similarly titled work on p. 6 is a film from 1911."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Севастополь. Где зритель и где видимый ему город?",
+        "en": "Sevastopol. A city and its viewing point"
+      },
+      "text": {
+        "ru": "Разделите на карте Малахов курган и Исторический бульвар. К какому месту относится 6 (18) июня 1855 года, а к какому 14 (27) мая 1905 года? Проверьте, позволяет ли запись музея считать всё видимое полотно работой Рубо.",
+        "en": "Locate Malakhov Hill and Historical Boulevard separately. Which location goes with 6 (18) June 1855 and which with 14 (27) May 1905? Does the record support attributing the entire visible canvas to Roubaud?"
+      },
+      "sources": [
+        "exam-src-e4",
+        "region-src-panorama",
+        "region-src-sev"
+      ],
+      "links": [
+        "region-sevastopol",
+        "region-panorama",
+        "region-malakhov",
+        "region-inst-sevastopol",
+        "region-panorama-opening",
+        "state-sevastopol",
+        "state-crimea"
+      ]
+    },
+    {
+      "id": "map-region-sevastopol-oge",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "map",
+      "code": "4.4",
+      "task": null,
+      "official": {
+        "ru": "Навигатор, с. 1–2 и 5, названа оборона Севастополя 1854–1855 годов. На с. 8 предлагается соотносить карту и другие источники. Даты двух открытий Панорамы взяты из музейных материалов.",
+        "en": "The guide explicitly names the defence of Sevastopol in 1854–1855 on pp. 1–2 and 5. Page 8 covers reading maps alongside other evidence. The museum supplies the panorama’s two opening dates."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Севастополь. Две точки и три даты",
+        "en": "Sevastopol. Two places and three dates"
+      },
+      "text": {
+        "ru": "Распределите между курганом и зданием Панорамы три года. Какое отношение к ним имеют 1855, 1905 и 1954 годы? У какой метки нужно оставить две подписи и почему?",
+        "en": "Assign 1855, 1905 and 1954 to the hill and the building housing the panorama. Which pin needs two labels, and why?"
+      },
+      "sources": [
+        "exam-src-o4",
+        "region-src-panorama",
+        "region-src-sev"
+      ],
+      "links": [
+        "region-sevastopol",
+        "region-panorama",
+        "region-malakhov",
+        "region-inst-sevastopol",
+        "region-panorama-opening",
+        "state-sevastopol"
+      ]
+    },
+    {
+      "id": "map-region-abramtsevo-ege",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.11",
+      "task": 16,
+      "official": {
+        "ru": "Навигатор, с. 2–4 и 7, архитектура и меценатство. Указаны В. М. Васнецов и С. И. Мамонтов. Для работы с изображением по аналогии с заданием 16 атлас выбрал церковь усадьбы. Материалы комиссии, с. 4 и 10.",
+        "en": "The guide addresses architecture and patronage on pp. 2–4 and 7 and names V. M. Vasnetsov and S. I. Mamontov. The atlas chooses the estate church for an exercise modelled on task 16, examiner guide, pp. 4 and 10."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Абрамцево. Кто смотрел на церковь из дома?",
+        "en": "Abramtsevo. Who looked out at the church?"
+      },
+      "text": {
+        "ru": "Рассмотрите фотографию южного фасада. Какую часть замысла музей связывает с Васнецовым и с какой стороны храм виден из главного дома? Назовите мецената, которому тогда принадлежала усадьба.",
+        "en": "Examine the photograph of the south façade. Which design change does the museum credit to Vasnetsov? Which side faces the main house? Name the patron who owned the estate at the time."
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec",
+        "region-src-church"
+      ],
+      "links": [
+        "region-abramtsevo",
+        "region-church",
+        "region-church-site",
+        "inst-abramtsevo",
+        "art-mamontov",
+        "region-vorya"
+      ]
+    },
+    {
+      "id": "map-region-abramtsevo-oge",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.11",
+      "task": 13,
+      "official": {
+        "ru": "Навигатор, с. 2–3 и 7, архитектура, живопись, Васнецов и Серов. Рекомендации, с. 7, задание 13, выбор двух работ одного периода. Набор произведений составлен в атласе.",
+        "en": "The guide covers architecture, painting, Vasnetsov and Serov on pp. 2–3 and 7. Task 13 selects two works from one period, recommendations, p. 7. The atlas supplies the selection."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Абрамцево. Две работы одного десятилетия",
+        "en": "Abramtsevo. Two works in one decade"
+      },
+      "text": {
+        "ru": "Сравните храм в Абрамцеве, «Девочку с персиками» и «Грачей» Саврасова. Какие две работы относятся к 1880-м годам? Укажите деталь каждой, помогающую представить усадьбу изнутри и снаружи.",
+        "en": "Compare the Abramtsevo church, Girl with Peaches and Savrasov’s Rooks. Which two belong to the 1880s? Find a detail in each that helps picture the estate indoors and outdoors."
+      },
+      "sources": [
+        "exam-src-o4",
+        "exam-src-ot",
+        "region-src-church"
+      ],
+      "links": [
+        "region-abramtsevo",
+        "region-church",
+        "inst-abramtsevo",
+        "region-church-site",
+        "art-peaches",
+        "art-serov",
+        "art-rooks"
+      ]
+    },
+    {
+      "id": "map-region-yasnaya-ege",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.11",
+      "task": null,
+      "official": {
+        "ru": "Навигатор, с. 2–3 и 8, Л. Н. Толстой, перемены в быту, полнота и достоверность источников. Велосипедный насос и выставка в Туле — материалы атласа.",
+        "en": "The guide covers L. N. Tolstoy, changing everyday life and the limits of historical sources on pp. 2–3 and 8. The bicycle pump and Tula exhibition are atlas examples."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Ясная Поляна. Где стоял насос?",
+        "en": "Yasnaya Polyana. Where was the pump kept?"
+      },
+      "text": {
+        "ru": "Какая запись позволяет связать «Анну Каренину» с конкретным кабинетом? Сопоставьте её с тульским перечнем вещей. Какой документ потребовался бы, чтобы поставить насос в ту же комнату на плане дома?",
+        "en": "Which record connects Anna Karenina with a particular study? Compare it with the list from Tula. What document would be needed to place the pump in that room on a floor plan?"
+      },
+      "sources": [
+        "exam-src-e4",
+        "region-src-pump"
+      ],
+      "links": [
+        "region-yasnaya",
+        "region-pump",
+        "inst-yasnaya",
+        "letters-anna",
+        "letters-tolstoy",
+        "region-tula",
+        "region-ideas"
+      ]
+    },
+    {
+      "id": "map-region-yasnaya-oge",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.11",
+      "task": null,
+      "official": {
+        "ru": "Навигатор, с. 2–3, называет Толстого и связывает технику с повседневной жизнью. На с. 8 говорится о проверке сведений по источникам. Анонс 2024 года выбран редакцией.",
+        "en": "The guide names Tolstoy and relates technology to everyday life on pp. 2–3. Page 8 addresses checking evidence. The editorial team chose the 2024 exhibition announcement."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Ясная Поляна. Дата на афише",
+        "en": "Yasnaya Polyana. A date on the notice"
+      },
+      "text": {
+        "ru": "Выпишите из анонса три велосипедные принадлежности писателя. Какая дата относится к открытию в Туле? Можно ли поставить этот же год в поле изготовления насоса? Обоснуйте ответ одной строкой из перечня.",
+        "en": "List the writer’s three cycling accessories in the announcement. Which date marks the Tula opening? Could that year also date the pump’s manufacture? Support your answer with a line from the list."
+      },
+      "sources": [
+        "exam-src-o4",
+        "region-src-pump"
+      ],
+      "links": [
+        "region-yasnaya",
+        "region-pump",
+        "region-tula",
+        "region-ideas",
+        "letters-tolstoy",
+        "inst-yasnaya"
+      ]
+    },
+    {
+      "id": "map-region-mikhailovskoe-ege",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.5",
+      "task": null,
+      "official": {
+        "ru": "Навигатор, с. 1, 3 и 8, усадебный быт, А. С. Пушкин и критическое чтение источников. Стол из Тригорского и вопрос о работе над трагедией введены редакцией.",
+        "en": "The guide covers estate life, A. S. Pushkin and source criticism on pp. 1, 3 and 8. The desk from Trigorskoye and the question about the play are editorial choices."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Михайловское. Что доказывает этикетка?",
+        "en": "Mikhailovskoye. What can a desk label establish?"
+      },
+      "text": {
+        "ru": "Сопоставьте описание стола, дату завершения «Бориса Годунова» и титул книги 1831 года. Какое из этих свидетельств устанавливает, за каким столом Пушкин работал в 1825 году? Предложите этикетку, которая выдержит такую проверку.",
+        "en": "Compare the desk description, the completion date of Boris Godunov and the 1831 title page. Which, if any, establishes the desk Pushkin used in 1825? Draft a label that would withstand that check."
+      },
+      "sources": [
+        "exam-src-e4",
+        "region-src-desk",
+        "region-src-trigorskoe"
+      ],
+      "links": [
+        "region-mikhailovskoe",
+        "region-mahogany",
+        "region-inst-mikhailovskoe",
+        "region-trigorskoe",
+        "letters-boris",
+        "letters-boris-edition",
+        "letters-pushkin"
+      ]
+    },
+    {
+      "id": "map-region-mikhailovskoe-oge",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.5",
+      "task": null,
+      "official": {
+        "ru": "Навигатор, с. 1–3 и 8, Пушкин, усадебная культура и проверка полноты источника. Экспонат и дата восстановления дома взяты из описания музея.",
+        "en": "The guide addresses Pushkin, estate culture and completeness of evidence on pp. 1–3 and 8. The object and the house restoration date come from the museum."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Михайловское. У стола два адреса",
+        "en": "Mikhailovskoye. Two addresses for a desk"
+      },
+      "text": {
+        "ru": "Выпишите два названия усадеб и рядом с каждым поставьте подходящее пояснение. С какой усадьбой музей связывает происхождение стола и где его показывают? Что ещё нужно знать, чтобы указать место изготовления или год передачи?",
+        "en": "List the two estates and give each its role. Where did the desk come from and where is it displayed? What other information would establish the workshop location or transfer year?"
+      },
+      "sources": [
+        "exam-src-o4",
+        "region-src-desk",
+        "region-src-trigorskoe"
+      ],
+      "links": [
+        "region-mikhailovskoe",
+        "region-mahogany",
+        "region-trigorskoe",
+        "region-inst-mikhailovskoe",
+        "region-house-recovery",
+        "letters-boris",
+        "letters-pushkin"
+      ]
+    },
+    {
+      "id": "map-region-boldino-ege",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "map",
+      "code": "4.5",
+      "task": 10,
+      "official": {
+        "ru": "Навигатор, с. 1, 3 и 8, Пушкин и чтение карт. Разбор задания 10 в рекомендациях, с. 7, касается данных на схеме. План Рота, кабинет и поэму сопоставляет атлас.",
+        "en": "The guide addresses Pushkin and map reading on pp. 1, 3 and 8. The task 10 discussion in the recommendations, p. 7, concerns information on a map. The atlas pairs Roth’s plan with the study and poem."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Болдино. Достаточно ли старого плана для поэмы?",
+        "en": "Boldino. Is an old plan enough to map a poem?"
+      },
+      "text": {
+        "ru": "На плане Петербурга 1776 года найдите остров с крепостью. На карте атласа отметьте кабинет, где Пушкин работал над «Медным всадником». Почему план объясняет расположение города, но не устанавливает границу затопления в 1824 году?",
+        "en": "Find the fortress island on the 1776 plan of St Petersburg. On the atlas map mark the study where Pushkin worked on The Bronze Horseman. Why can the plan explain the city layout but not establish the extent of flooding in 1824?"
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-et",
+        "region-src-study"
+      ],
+      "links": [
+        "region-boldino",
+        "region-study",
+        "region-inst-boldino",
+        "region-second-autumn",
+        "letters-horseman",
+        "letters-pushkin",
+        "state-roth",
+        "state-hare"
+      ]
+    },
+    {
+      "id": "map-region-boldino-oge",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "map",
+      "code": "4.5",
+      "task": 8,
+      "official": {
+        "ru": "Навигатор, с. 1–3 и 8, Пушкин, работа с картой и источником. В рекомендациях, с. 4–5, пример задания 8 требует назвать город. Поэма и карта в упражнении выбраны редакцией.",
+        "en": "The guide covers Pushkin, maps and sources on pp. 1–3 and 8. The example of task 8 in the recommendations, pp. 4–5, asks for a city name. The atlas chooses the poem and map."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Болдино. В каком городе наводнение?",
+        "en": "Boldino. Which city flooded?"
+      },
+      "text": {
+        "ru": "Прикройте надпись на плане Рота. Узнайте город по Неве и крепости. Поставьте у города и у усадьбы две разные даты, 1824 и 1833 годы. Какая из них относится к работе над поэмой?",
+        "en": "Cover the title on Roth’s plan. Identify the city from the Neva and the fortress. Label the city and the estate with 1824 and 1833. Which year dates the writing of the poem?"
+      },
+      "sources": [
+        "exam-src-o4",
+        "exam-src-ot",
+        "region-src-study"
+      ],
+      "links": [
+        "region-boldino",
+        "region-study",
+        "region-inst-boldino",
+        "region-second-autumn",
+        "letters-petersburg",
+        "letters-horseman",
+        "letters-pushkin",
+        "state-roth"
+      ]
+    }
+  ]
+}

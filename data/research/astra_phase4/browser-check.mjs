@@ -53,6 +53,21 @@ try {
         if(root.querySelectorAll('.answer').length!==(teacher?q.steps.length:0))throw Error('key '+q.id);
         if(root.querySelector('main').scrollWidth>root.querySelector('main').clientWidth+1)overflow++;
       }
+      const guided=a.list('walking_routes').filter(w=>a.canCompose(w.id));
+      for(const route of guided){
+        api.open(route.id);
+        root.querySelector('button.accent').click();
+        const exported=api.exportRoute();api.loadRoute(exported);
+        if(root.querySelectorAll('main article').length!==route.steps.length)throw Error('missing stops '+route.id);
+        for(const [i,box] of [...root.querySelectorAll('main article')].entries()){
+          const step=route.steps[i];
+          if(!box.textContent.includes(step.text[lang]) || !box.textContent.includes(step.prompt[lang]))throw Error('missing instructions '+route.id);
+          const map=[...box.querySelectorAll('button')].find(b=>/Show on globe|Показать на глобусе/.test(b.textContent));
+          if(!map)throw Error('missing pin '+route.id);
+          map.click();
+          if(window.focused.grade!==a.stops(route.id)[i].pin.grade)throw Error('changed certainty '+route.id);
+        }
+      }
       for(const row of a.list()){
         api.open(row.id);
         if(root.querySelector('h2')?.textContent!==row.title[lang])throw Error(row.id);
@@ -60,12 +75,17 @@ try {
         if(main.scrollWidth>main.clientWidth+1)overflow++;
         main.querySelector('button').click();
       }
-      return {items:a.list().length,quests:qs.length,checked,overflow};
+      return {items:a.list().length,quests:qs.length,checked,guided:guided.length,overflow};
     },{lang,teacher});
     console.log(browser.version(),lang,result);
     assert.equal(result.overflow,0);
     assert.ok(result.quests>=40 && result.checked>=30);
     const shot=async name=>{if(out)await page.screenshot({path:join(out,name+'-'+lang+'.png'),fullPage:true});};
+    await page.evaluate(()=>api.open('region-yaroslavl'));
+    await shot('region');
+    await page.evaluate(()=>api.open('walk-dostoevsky'));
+    await page.getByRole('button',{name:teacher?'Заменить текущий маршрут':'Replace current route',exact:true}).click();
+    await shot('walk');
     await page.evaluate(()=>api.open('forensic-korsun'));
     await page.locator('button.accent').click();
     await shot('forensics');

@@ -1784,8 +1784,8 @@
             "en": "Which details at the start of the letter would help a second reviewer?"
           },
           "answer": {
-            "ru": "Зафиксируйте лондонский адрес и день недели. Сопоставьте день с календарём обеих предложенных дат и проверьте чтение подлинника перед изменением записи.",
-            "en": "Record the London address and weekday. Compare that weekday with the calendar for each proposed date and inspect the original before changing the record."
+            "ru": "В начале письма указаны 48 Doughty Street и вечер четверга. На четверг приходится 20 апреля 1837 года из поля Production date. 20 мая из краткого описания было субботой. День недели поддерживает апрельскую версию, но для исправления записи нужен подлинник или иное независимое свидетельство.",
+            "en": "The heading gives 48 Doughty Street and Thursday evening. The production date, 20 April 1837, fell on a Thursday. The brief description gives 20 May, a Saturday. The weekday favours April. Check the original or independent evidence before correcting the record."
           },
           "sources": [
             "letters-src-letter"
@@ -2340,6 +2340,4677 @@
           "sources": [
             "science-src-curie-exhibition",
             "science-src-curie-archive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-vienna-copy",
+      "title": {
+        "ru": "Вена. Бархат или кожа?",
+        "en": "Vienna. Velvet or leather?"
+      },
+      "text": {
+        "ru": "Проверьте две описи австрийского экземпляра Заключительного акта Венского конгресса.",
+        "en": "Compare two descriptions of the Austrian copy of the Final Act of the Congress of Vienna."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Согласованные реквизиты и два открытых вопроса о переплёте и объёме.",
+        "en": "Agreed identifiers and two open questions about binding and extent."
+      },
+      "sources": [
+        "state-src-oesta",
+        "state-src-oesta-pdf",
+        "state-src-vienna"
+      ],
+      "links": [
+        "state-vienna-act"
+      ],
+      "steps": [
+        {
+          "target": "state-vienna-act",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какая помета отличает запись 1839393 с шифром AT-OeStA/HHStA UR AUR, 1815 VI 9 от соседних записей?",
+            "en": "Which qualifier distinguishes record 1839393 under AT-OeStA/HHStA UR AUR, 1815 VI 9 from adjacent entries?"
+          },
+          "answer": {
+            "ru": "Österreichisches Exemplar обозначает австрийский экземпляр от 9 июня 1815 года. В том же ряду описаны другие экземпляры, поэтому сохраняем также ID записи.",
+            "en": "Österreichisches Exemplar identifies the Austrian copy dated 9 June 1815. Other versions appear in the same series, so retain the record ID as well."
+          },
+          "sources": [
+            "state-src-oesta",
+            "state-src-oesta-pdf"
+          ],
+          "choices": [
+            {
+              "ru": "Normalexemplar",
+              "en": "Normalexemplar"
+            },
+            {
+              "ru": "Österreichisches Exemplar",
+              "en": "Österreichisches Exemplar"
+            },
+            {
+              "ru": "Imitationsband",
+              "en": "Imitationsband"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "state-vienna-act",
+          "minutes": 5,
+          "prompt": {
+            "ru": "В чём расходятся с. 2 архивной выписки и с. 1 досье ЮНЕСКО?",
+            "en": "How do p. 2 of the archive report and p. 1 of the UNESCO dossier differ?"
+          },
+          "answer": {
+            "ru": "Архив описывает 218 листов, красную кожу переплёта и зелёный бархат внутри футляра. В заявке ЮНЕСКО указаны 220 листов и красный бархат переплёта. Оба расхождения требуют проверки у хранителя.",
+            "en": "The archive gives 218 leaves, red leather binding and green velvet inside the case. The UNESCO nomination gives 220 leaves and red velvet binding. Refer both conflicts to the custodian."
+          },
+          "sources": [
+            "state-src-oesta-pdf",
+            "state-src-vienna"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-kazan-subscription",
+      "title": {
+        "ru": "Казань. Кто оплатил портрет математика?",
+        "en": "Kazan. Who paid for the mathematician’s portrait?"
+      },
+      "text": {
+        "ru": "Отделите сведения о подписке от художественного прочтения памятника Лобачевскому.",
+        "en": "Distinguish evidence about fundraising from an interpretation of the Lobachevsky memorial."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Этикетка с именем скульптора и точным смыслом суммы.",
+        "en": "A label naming the sculptor and specifying what the sum represents."
+      },
+      "sources": [
+        "region-src-dillon",
+        "science-src-lob"
+      ],
+      "links": [
+        "region-bust",
+        "region-bust-opening"
+      ],
+      "steps": [
+        {
+          "target": "region-bust",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какова роль 105 рублей в истории памятника Лобачевскому работы Марии Диллон?",
+            "en": "What did 105 roubles represent in the history of Maria Dillon’s Lobachevsky memorial?"
+          },
+          "answer": {
+            "ru": "Это студенческая подписка. В сборе средств участвовало также губернское земство, поэтому общей стоимостью памятника сумму считать нельзя.",
+            "en": "Students raised this sum by subscription. The provincial zemstvo also participated, so the amount cannot stand for the full cost."
+          },
+          "sources": [
+            "region-src-dillon"
+          ],
+          "choices": [
+            {
+              "ru": "Вклад студентов",
+              "en": "The students’ contribution"
+            },
+            {
+              "ru": "Цена постамента",
+              "en": "Cost of the pedestal"
+            },
+            {
+              "ru": "Полная стоимость памятника",
+              "en": "Total cost of the memorial"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "region-bust-opening",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как разграничить три этапа в биографии учёного и его памятника?",
+            "en": "How would you distinguish three stages in the history of the scholar and his memorial?"
+          },
+          "answer": {
+            "ru": "В 1826 году университет рассматривал работу Лобачевского. В 1893 году возникла идея памятника, в 1896-м его открыли. Скульптура передаёт поздний взгляд Диллон на учёного.",
+            "en": "The university considered Lobachevsky’s work in 1826. The memorial was proposed in 1893 and unveiled in 1896. The sculpture presents Dillon’s later interpretation of the scholar."
+          },
+          "sources": [
+            "region-src-dillon",
+            "science-src-lob"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-minin-gift",
+      "title": {
+        "ru": "Когда Нижний Новгород получил «Воззвание Минина»?",
+        "en": "When did Nizhny Novgorod receive Minin’s Appeal?"
+      },
+      "text": {
+        "ru": "Восстановите отношения между первым показом, городским даром и передачей в музей.",
+        "en": "Order the first display, the civic gift and the transfer to the museum."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Три года и три разных статуса полотна.",
+        "en": "Three years and three distinct stages for the painting."
+      },
+      "sources": [
+        "region-src-appeal",
+        "region-src-sirotkin"
+      ],
+      "links": [
+        "region-appeal-gift",
+        "region-appeal"
+      ],
+      "steps": [
+        {
+          "target": "region-appeal-gift",
+          "minutes": 5,
+          "prompt": {
+            "ru": "В каком году Министерство императорского двора купило картину Маковского «Воззвание Минина» и подарило её городу?",
+            "en": "When did the Ministry of the Imperial Court buy Makovsky’s Minin’s Appeal and present it to the city?"
+          },
+          "answer": {
+            "ru": "В 1908 году. В истории картины фигурирует Гербовый зал городской думы. Предшествующий выставочный показ имел другую цель.",
+            "en": "In 1908. The Armorial Hall of the city council appears in the painting’s history. An earlier exhibition served a different purpose."
+          },
+          "sources": [
+            "region-src-appeal"
+          ],
+          "choices": [
+            {
+              "ru": "В 1896 году",
+              "en": "1896"
+            },
+            {
+              "ru": "В 1972 году",
+              "en": "1972"
+            },
+            {
+              "ru": "В 1908 году",
+              "en": "1908"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "region-appeal",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какие события окружают дар на шкале и какой адрес сегодня даёт музей?",
+            "en": "Which events bracket the gift, and what address does the museum give for the painting?"
+          },
+          "answer": {
+            "ru": "Отдельный павильон выставки 1896 года предшествовал дару. В музей картину передали в 1972-м. Музей указывает зал при доме Сироткина, Верхневолжская набережная, 3.",
+            "en": "A separate pavilion at the 1896 exhibition preceded the gift. The museum received the work in 1972. It identifies the gallery adjoining Sirotkin House at 3 Upper Volga Embankment."
+          },
+          "sources": [
+            "region-src-appeal",
+            "region-src-sirotkin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-yaroslavl-loan",
+      "title": {
+        "ru": "Ярославль. Двадцать первая картина",
+        "en": "Yaroslavl. The twenty-first painting"
+      },
+      "text": {
+        "ru": "Сверьте арифметику выставки Айвазовского с инвентарной записью одной картины.",
+        "en": "Check the totals for an Aivazovsky exhibition against one painting’s inventory record."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Подсчёт экспонатов и атрибуция одного морского вида.",
+        "en": "Exhibition totals and the attribution of one seascape."
+      },
+      "sources": [
+        "region-src-yam-show",
+        "region-src-aya"
+      ],
+      "links": [
+        "region-yam-opening",
+        "region-aya"
+      ],
+      "steps": [
+        {
+          "target": "region-yam-opening",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как распределялась 21 картина на выставке в Губернаторском доме, открывшейся 14 декабря 2023 года?",
+            "en": "How were the 21 paintings divided between collections at the Governor’s House exhibition that opened on 14 December 2023?"
+          },
+          "answer": {
+            "ru": "Русский музей предоставил 19 работ, Ярославль добавил две. Число выводится из распределения по коллекциям в описании выставки.",
+            "en": "The Russian Museum supplied nineteen works and Yaroslavl added two. The exhibition description gives this breakdown by collection."
+          },
+          "sources": [
+            "region-src-yam-show"
+          ],
+          "choices": [
+            {
+              "ru": "2 из Русского музея и 19 из Ярославля",
+              "en": "2 from the Russian Museum and 19 from Yaroslavl"
+            },
+            {
+              "ru": "19 из Русского музея и 2 из Ярославля",
+              "en": "19 from the Russian Museum and 2 from Yaroslavl"
+            },
+            {
+              "ru": "21 из Русского музея",
+              "en": "21 from the Russian Museum"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "region-aya",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как установить, из какого собрания приехала «Буря у мыса Айя», если встречаются два номера?",
+            "en": "How do you identify the lender of Storm off Cape Aya when two numbers appear?"
+          },
+          "answer": {
+            "ru": "Сверьте название в перечне с записью Русского музея Ж-1777, 1875 год. № 1 относится к ранним инвентарным книгам этого музея. Оба номера могут обозначать один холст.",
+            "en": "Match the exhibition title to Russian Museum record Ж-1777, dated 1875. No. 1 occurs in its early inventories. Both numbers can refer to the same canvas."
+          },
+          "sources": [
+            "region-src-aya",
+            "region-src-yam-show"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-kasli",
+      "title": {
+        "ru": "От Каслей до Парижа и Екатеринбурга",
+        "en": "From Kasli to Paris and Yekaterinburg"
+      },
+      "text": {
+        "ru": "Восстановите географию чугунного павильона по именам формовщиков и названию выставки.",
+        "en": "Use the moulders’ names and the exhibition title to map a cast-iron pavilion."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Три точки с разными ролями и замечание о поздних отливках.",
+        "en": "Three places with distinct roles and a note on later castings."
+      },
+      "sources": [
+        "region-src-pavilion",
+        "region-src-emii-address"
+      ],
+      "links": [
+        "region-kasli",
+        "region-paris-show"
+      ],
+      "steps": [
+        {
+          "target": "region-kasli",
+          "minutes": 5,
+          "prompt": {
+            "ru": "К какой точке привязать труд формовщиков из каталога павильона Баумгартена?",
+            "en": "Where should the work of the moulders named in the catalogue of Baumgarten’s pavilion be placed?"
+          },
+          "answer": {
+            "ru": "К Каслинскому заводу. У нас есть название предприятия и привязка к городу. Для нанесения отдельного цеха требуется заводской план.",
+            "en": "At the Kasli works. The factory name and the town are known. An industrial site plan would be needed to locate an individual workshop."
+          },
+          "sources": [
+            "region-src-pavilion"
+          ],
+          "choices": [
+            {
+              "ru": "Париж",
+              "en": "Paris"
+            },
+            {
+              "ru": "Екатеринбург",
+              "en": "Yekaterinburg"
+            },
+            {
+              "ru": "Касли",
+              "en": "Kasli"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "region-paris-show",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Почему все детали музейного павильона в Екатеринбурге нельзя включить в реконструкцию парижской выставки?",
+            "en": "Why should a reconstruction of the Paris exhibition exclude some parts of the pavilion in Yekaterinburg?"
+          },
+          "answer": {
+            "ru": "Парижский показ состоялся в 1900 году. Каталог различает отливки 1899 и 1957 годов. Для выставочного облика годятся только элементы, существовавшие к 1900-му.",
+            "en": "The Paris exhibition took place in 1900. The catalogue distinguishes castings of 1899 and 1957. Only components present by 1900 belong in that reconstruction."
+          },
+          "sources": [
+            "region-src-pavilion",
+            "region-src-emii-address"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-roubaud",
+      "title": {
+        "ru": "Севастополь. Четыре времени панорамы",
+        "en": "Sevastopol. Four moments in a panorama’s history"
+      },
+      "text": {
+        "ru": "Соберите биографию панорамы Рубо по датам интервью, первого показа и воссоздания.",
+        "en": "Reconstruct the history of Roubaud’s panorama using dates of interviews, first display and reconstruction."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Отдельные подписи к сюжету, свидетельствам, открытию и воссозданию.",
+        "en": "Distinct labels for the subject, testimony, opening and reconstruction."
+      },
+      "sources": [
+        "region-src-panorama",
+        "region-src-sev"
+      ],
+      "links": [
+        "region-panorama",
+        "region-panorama-opening"
+      ],
+      "steps": [
+        {
+          "target": "region-panorama",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Когда Рубо собирал в Севастополе свидетельства участников обороны и писал этюды?",
+            "en": "When did Roubaud collect veterans’ accounts and make studies in Sevastopol?"
+          },
+          "answer": {
+            "ru": "В 1901–1902 годах. Свидетели рассказывали художнику о событиях обороны 1854–1855 годов. Работа над панорамой продолжилась в Мюнхене.",
+            "en": "In 1901–1902. Witnesses recalled the defence of 1854–1855. Work on the panorama continued in Munich."
+          },
+          "sources": [
+            "region-src-panorama"
+          ],
+          "choices": [
+            {
+              "ru": "В 1901–1902 годах",
+              "en": "1901–1902"
+            },
+            {
+              "ru": "В 1854–1855 годах",
+              "en": "1854–1855"
+            },
+            {
+              "ru": "В 1954 году",
+              "en": "1954"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "region-panorama-opening",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что открывали на Историческом бульваре в 1905 и в 1954 годах?",
+            "en": "What opened on Historic Boulevard in 1905 and in 1954?"
+          },
+          "answer": {
+            "ru": "14/27 мая 1905 года открыли первую панораму. 16 октября 1954 года зрители увидели воссозданный ансамбль с сохранившимися фрагментами первоначальной живописи.",
+            "en": "The original panorama opened on 14/27 May 1905. On 16 October 1954 visitors saw a reconstruction incorporating surviving fragments of the first painting."
+          },
+          "sources": [
+            "region-src-panorama",
+            "region-src-sev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-abramtsevo-facade",
+      "title": {
+        "ru": "Абрамцево. Фасад со стороны дома",
+        "en": "Abramtsevo. The façade facing the house"
+      },
+      "text": {
+        "ru": "Сопоставьте воспоминание о разливе Вори и решение архитектурной задачи в усадебном парке.",
+        "en": "Compare a recollection of the Vorya flood with a design choice in the estate park."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Краткая история замысла и схема направления взгляда.",
+        "en": "A short account of the idea and a sightline sketch."
+      },
+      "sources": [
+        "region-src-church"
+      ],
+      "links": [
+        "region-church",
+        "region-vorya"
+      ],
+      "steps": [
+        {
+          "target": "region-church",
+          "minutes": 5,
+          "prompt": {
+            "ru": "На какую сторону Васнецов перенёс решение северного фасада?",
+            "en": "To which side did Vasnetsov transfer the design of the north façade?"
+          },
+          "answer": {
+            "ru": "На южную, обращённую к дому. Переделка позволила лучше осветить интерьер. Исходным образцом для Поленова был Спас на Нередице.",
+            "en": "To the south side facing the house. The revision brought more light inside. Polenov initially drew on the Church of the Saviour on Nereditsa."
+          },
+          "sources": [
+            "region-src-church"
+          ],
+          "choices": [
+            {
+              "ru": "На южную",
+              "en": "South"
+            },
+            {
+              "ru": "На западную",
+              "en": "West"
+            },
+            {
+              "ru": "На восточную",
+              "en": "East"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "region-vorya",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Кому принадлежит рассказ о первой мысли построить часовню и какое событие в нём главное?",
+            "en": "Who recalled the first thought of building a chapel, and what incident prompted it?"
+          },
+          "answer": {
+            "ru": "Н. В. Поленова связывала замысел с разливом 1880 года. Жители пришли на службу в усадьбу и переполнили дом. Это воспоминание объясняет мотив решения.",
+            "en": "N. V. Polenova linked the idea to the flood of 1880. Villagers crowded the house for a service. Her recollection offers a motive for the decision."
+          },
+          "sources": [
+            "region-src-church"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-tolstoy-pump",
+      "title": {
+        "ru": "Тула. Что значится рядом с велосипедной сумкой?",
+        "en": "Tula. What is listed alongside the bicycle bag?"
+      },
+      "text": {
+        "ru": "Разделите экспонаты одной выставки и проверьте, что известно о месте показа.",
+        "en": "Separate the objects on a single exhibition list and check the venue evidence."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Три предмета и подпись к адресу выставки.",
+        "en": "Three objects and a caption for the exhibition address."
+      },
+      "sources": [
+        "region-src-pump",
+        "region-src-lnt"
+      ],
+      "links": [
+        "region-pump",
+        "region-ideas"
+      ],
+      "steps": [
+        {
+          "target": "region-pump",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой набор можно восстановить по велосипедному разделу выставки об увлечениях Толстого?",
+            "en": "Which set can be reconstructed from the exhibition’s section on Tolstoy and cycling?"
+          },
+          "answer": {
+            "ru": "В перечне рядом с сумкой названы насос и ключ. Для учёта нужны три описания. Из соседства в списке нельзя заключить, что инструменты лежали в сумке.",
+            "en": "The list names a pump and a spanner alongside the bag. Catalogue all three separately. Their proximity on the list cannot establish that the tools were inside the bag."
+          },
+          "sources": [
+            "region-src-pump"
+          ],
+          "choices": [
+            {
+              "ru": "Сумка, насос и компас",
+              "en": "Bag, pump and compass"
+            },
+            {
+              "ru": "Сумка, ключ и часы",
+              "en": "Bag, spanner and watch"
+            },
+            {
+              "ru": "Сумка, насос и ключ",
+              "en": "Bag, pump and spanner"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "region-ideas",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой адрес поставить рядом с 6 сентября 2024 года и что он устанавливает?",
+            "en": "Which address belongs beside 6 September 2024, and what does it establish?"
+          },
+          "answer": {
+            "ru": "Тула, улица Металлистов, 25. В культурно-выставочном комплексе открылась временная выставка. Историческое место хранения насоса у Толстого остаётся неизвестным.",
+            "en": "25 Metallistov Street, Tula. A temporary exhibition opened at the cultural and exhibition centre. Where Tolstoy kept the pump remains unknown."
+          },
+          "sources": [
+            "region-src-pump",
+            "region-src-lnt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-trigorskoye",
+      "title": {
+        "ru": "Стол из соседней усадьбы",
+        "en": "A desk from the neighbouring estate"
+      },
+      "text": {
+        "ru": "Проверьте, как подписать один предмет на карте Михайловского и Тригорского.",
+        "en": "Decide how to label one object on a map of Mikhailovskoye and Trigorskoye."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Две метки и перечень недостающих документов.",
+        "en": "Two markers and a note on missing records."
+      },
+      "sources": [
+        "region-src-desk",
+        "region-src-trigorskoe"
+      ],
+      "links": [
+        "region-mahogany",
+        "region-house-recovery"
+      ],
+      "steps": [
+        {
+          "target": "region-mahogany",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какую усадьбу музей называет в сведениях о происхождении стола красного дерева?",
+            "en": "Which estate does the museum name in the mahogany desk’s provenance?"
+          },
+          "answer": {
+            "ru": "Тригорское, усадьбу друзей Пушкина. Время изготовления дано как конец XVIII — начало XIX века. Названия мастерской в описании нет.",
+            "en": "Trigorskoye, the estate of Pushkin’s friends. The desk dates to the late eighteenth or early nineteenth century. The description gives no workshop name."
+          },
+          "sources": [
+            "region-src-desk",
+            "region-src-trigorskoe"
+          ],
+          "choices": [
+            {
+              "ru": "Михайловское",
+              "en": "Mikhailovskoye"
+            },
+            {
+              "ru": "Тригорское",
+              "en": "Trigorskoye"
+            },
+            {
+              "ru": "Болдино",
+              "en": "Boldino"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "region-house-recovery",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Можно ли датой восстановления дома в Михайловском датировать доставку стола?",
+            "en": "Can the restoration date of the Mikhailovskoye house date the delivery of the desk?"
+          },
+          "answer": {
+            "ru": "Нет. 1949 год относится к дому. Для даты поступления нужен акт передачи или запись инвентарной книги. Музейный перечень подтверждает место экспонирования в кабинете.",
+            "en": "No. The year 1949 dates the house restoration. A transfer record or accession register could date the arrival. The museum list establishes display in the study."
+          },
+          "sources": [
+            "region-src-desk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-two-houses",
+      "title": {
+        "ru": "Болдино и Михайловское в 1949 году",
+        "en": "Boldino and Mikhailovskoye in 1949"
+      },
+      "text": {
+        "ru": "Сравните, как два пушкинских музея показывают XIX век спустя столетие.",
+        "en": "Compare how two Pushkin museums presented the nineteenth century a century later."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Пара подписей о разных музейных событиях одного года.",
+        "en": "Two captions for distinct museum events in one year."
+      },
+      "sources": [
+        "region-src-boldino",
+        "region-src-study",
+        "region-src-desk"
+      ],
+      "links": [
+        "region-inst-boldino",
+        "region-inst-mikhailovskoe"
+      ],
+      "steps": [
+        {
+          "target": "region-inst-boldino",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какое событие в Болдине музей относит к 1949 году?",
+            "en": "Which event does the Boldino museum date to 1949?"
+          },
+          "answer": {
+            "ru": "Открытие музея. Среди свидетельств для обстановки кабинета был рисунок Пушкина, а в восстановлении усадьбы помогли документы и раскопки.",
+            "en": "The museum opened. Pushkin’s drawing informed the study furnishings, while documents and excavations helped restore the estate."
+          },
+          "sources": [
+            "region-src-boldino",
+            "region-src-study"
+          ],
+          "choices": [
+            {
+              "ru": "Создание рисунка кабинета Пушкиным",
+              "en": "Pushkin drew his study"
+            },
+            {
+              "ru": "Второй приезд поэта",
+              "en": "The poet’s second visit"
+            },
+            {
+              "ru": "Открытие музея",
+              "en": "The museum opened"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "region-inst-mikhailovskoe",
+          "minutes": 5,
+          "prompt": {
+            "ru": "В чём особенность даты 1949 года для Михайловского и чем дополняли источники о кабинете?",
+            "en": "What does 1949 signify at Mikhailovskoye, and what evidence informed the study there?"
+          },
+          "answer": {
+            "ru": "В Михайловском восстановили дом поэта на старом фундаменте. Заповедник существовал с 1922 года. Для кабинета сопоставляли переписку, воспоминания и произведения.",
+            "en": "At Mikhailovskoye the poet’s house was reconstructed on its former foundations. The reserve dated from 1922. Letters, recollections and literary works informed the study."
+          },
+          "sources": [
+            "region-src-desk",
+            "region-src-study"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-minin-sketch",
+      "title": {
+        "ru": "Эскиз из Москвы и полотно в Нижнем",
+        "en": "A Moscow sketch and the Nizhny Novgorod canvas"
+      },
+      "text": {
+        "ru": "Проверьте, можно ли перенести номер из публикации о Маковском на главный экспонат дома Сироткина.",
+        "en": "Check whether an identifier in a Makovsky entry belongs to the centrepiece at Sirotkin House."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Две записи с разной степенью полноты.",
+        "en": "Two records with different levels of detail."
+      },
+      "sources": [
+        "region-src-gtg-sketch",
+        "region-src-appeal",
+        "region-src-sirotkin"
+      ],
+      "links": [
+        "region-appeal",
+        "region-inst-nizhny"
+      ],
+      "steps": [
+        {
+          "target": "region-appeal",
+          "minutes": 5,
+          "prompt": {
+            "ru": "К чему относится инвентарный номер 24226 в каталоге ГТГ?",
+            "en": "What does inventory number 24226 identify in the Tretyakov catalogue?"
+          },
+          "answer": {
+            "ru": "К эскизу Маковского. В конце комментария говорится о большом полотне. Переход к рассказу о нём не меняет предмет инвентарной записи.",
+            "en": "It identifies Makovsky’s sketch. The closing commentary discusses the large painting. The subject of the inventory record remains the sketch."
+          },
+          "sources": [
+            "region-src-gtg-sketch",
+            "region-src-appeal"
+          ],
+          "choices": [
+            {
+              "ru": "К эскизу «Воззвания Минина»",
+              "en": "The sketch for Minin’s Appeal"
+            },
+            {
+              "ru": "К большому полотну",
+              "en": "The large painting"
+            },
+            {
+              "ru": "К фотографии павильона",
+              "en": "A photograph of the pavilion"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "region-inst-nizhny",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что вписать в карточку большого полотна при отсутствии подтверждённого номера?",
+            "en": "What can be recorded for the large canvas without a confirmed inventory number?"
+          },
+          "answer": {
+            "ru": "Укажите Нижегородский художественный музей и зал Маковского при доме Сироткина по музейной публикации. Оставьте номер открытым до проверки у хранителя.",
+            "en": "Record the Nizhny Novgorod Art Museum and its published location in the Makovsky gallery adjoining Sirotkin House. Leave the number open pending curatorial confirmation."
+          },
+          "sources": [
+            "region-src-appeal",
+            "region-src-sirotkin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-aivazovsky",
+      "title": {
+        "ru": "Три картины до открытия музея",
+        "en": "Three paintings before opening day"
+      },
+      "text": {
+        "ru": "Найдите общий год в истории двух морских видов Айвазовского и «Запорожцев» Репина.",
+        "en": "Find a common year in the histories of two Aivazovsky seascapes and Repin’s Cossacks."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Три инвентарные записи и дата открытия для посетителей.",
+        "en": "Three inventory records and the year of public opening."
+      },
+      "sources": [
+        "art-src-ninth-wave",
+        "region-src-aya",
+        "art-src-cossacks",
+        "institutions-src-russian-museum",
+        "institutions-src-russian-museum-2"
+      ],
+      "links": [
+        "art-ninth-wave",
+        "art-trail-cossacks"
+      ],
+      "steps": [
+        {
+          "target": "art-ninth-wave",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой год поступления объединяет в Русском музее Ж-2202 и Ж-1777?",
+            "en": "Which year of entry into the Russian Museum is shared by Ж-2202 and Ж-1777?"
+          },
+          "answer": {
+            "ru": "1897 год. «Девятый вал» написан в 1850-м, «Буря у мыса Айя» в 1875-м. У картин совпадает этап музейной истории.",
+            "en": "1897. The Ninth Wave dates to 1850 and Storm off Cape Aya to 1875. They share a stage in their museum histories."
+          },
+          "sources": [
+            "art-src-ninth-wave",
+            "region-src-aya"
+          ],
+          "choices": [
+            {
+              "ru": "1850",
+              "en": "1850"
+            },
+            {
+              "ru": "1897",
+              "en": "1897"
+            },
+            {
+              "ru": "1875",
+              "en": "1875"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "art-trail-cossacks",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как к этому ряду добавить Ж-4005 и объяснить опережение публичного открытия?",
+            "en": "How does Ж-4005 fit into this sequence before the public opening?"
+          },
+          "answer": {
+            "ru": "«Запорожцы» поступили из Эрмитажа в 1897 году. Для посетителей музей открылся в 1898 году. До открытия уже шло комплектование собрания.",
+            "en": "The Cossacks arrived from the Hermitage in 1897. The museum opened to the public in 1898. Collection building was already under way."
+          },
+          "sources": [
+            "art-src-cossacks",
+            "art-src-ninth-wave",
+            "institutions-src-russian-museum",
+            "institutions-src-russian-museum-2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-rooks-reichstag",
+      "title": {
+        "ru": "Берлин и Петербург в одном году",
+        "en": "Berlin and St Petersburg in one year"
+      },
+      "text": {
+        "ru": "Расположите на общей шкале первое заседание и первую выставку.",
+        "en": "Place an inaugural sitting and an inaugural exhibition on one timeline."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Две метки с разной точностью датирования.",
+        "en": "Two entries with different date precision."
+      },
+      "sources": [
+        "state-src-germ",
+        "art-src-rooks"
+      ],
+      "links": [
+        "state-reichstag",
+        "art-rooks"
+      ],
+      "steps": [
+        {
+          "target": "state-reichstag",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Где 21 марта 1871 года состоялось торжественное заседание рейхстага?",
+            "en": "Where did the ceremonial sitting of the Reichstag take place on 21 March 1871?"
+          },
+          "answer": {
+            "ru": "В Белом зале Берлинского дворца. Проходившая в январе церемония в Версале относится к другой странице истории империи.",
+            "en": "In the White Hall of the Berlin Palace. The January ceremony in Versailles was a different event in the empire’s history."
+          },
+          "sources": [
+            "state-src-germ"
+          ],
+          "choices": [
+            {
+              "ru": "Зеркальная галерея Версаля",
+              "en": "Hall of Mirrors at Versailles"
+            },
+            {
+              "ru": "Церковь Святого Павла во Франкфурте",
+              "en": "St Paul’s Church in Frankfurt"
+            },
+            {
+              "ru": "Белый зал Берлинского дворца",
+              "en": "White Hall of the Berlin Palace"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "art-rooks",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой показ в Петербурге состоялся позднее в том же году и что изменилось в заглавии работы № 828?",
+            "en": "Which St Petersburg showing came later that year, and what changed in the title of work 828?"
+          },
+          "answer": {
+            "ru": "В ноябре Саврасов показал «Грачей» на первой выставке передвижников. Галерея сообщает, что исходное заглавие заканчивалось восклицательным знаком.",
+            "en": "In November Savrasov showed The Rooks at the first Wanderers exhibition. The gallery records that the original title ended with an exclamation mark."
+          },
+          "sources": [
+            "art-src-rooks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-two-arrivals",
+      "title": {
+        "ru": "Москва, 1925. Два пути в галерею",
+        "en": "Moscow, 1925. Two roads to the gallery"
+      },
+      "text": {
+        "ru": "Сопоставьте поступления полотен Иванова и Крамского в Третьяковскую галерею.",
+        "en": "Compare the Tretyakov Gallery’s acquisitions of works by Ivanov and Kramskoy."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Две цепочки поступления с разными предыдущими хранителями.",
+        "en": "Two acquisition chains with distinct previous custodians."
+      },
+      "sources": [
+        "art-src-appearance",
+        "art-src-unknown"
+      ],
+      "links": [
+        "art-appearance",
+        "art-trail-unknown"
+      ],
+      "steps": [
+        {
+          "target": "art-appearance",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Из какого собрания в 1925 году поступило «Явление Христа народу» № 8016?",
+            "en": "From which collection did The Appearance of Christ Before the People, no. 8016, arrive in 1925?"
+          },
+          "answer": {
+            "ru": "Из Московского Публичного и Румянцевского музея. Это поздний музейный переход после работы Иванова в Риме.",
+            "en": "From the Moscow Public and Rumyantsev Museum. This museum transfer came long after Ivanov’s work in Rome."
+          },
+          "sources": [
+            "art-src-appearance"
+          ],
+          "choices": [
+            {
+              "ru": "Из Эрмитажа",
+              "en": "The Hermitage"
+            },
+            {
+              "ru": "Из Румянцевского музея",
+              "en": "The Rumyantsev Museum"
+            },
+            {
+              "ru": "Из Музея новой западной живописи",
+              "en": "The Museum of Modern Western Art"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "art-trail-unknown",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какую разницу между прежним владельцем и источником поступления показывает запись № 5893?",
+            "en": "How does record 5893 distinguish earlier owners from the immediate transferor?"
+          },
+          "answer": {
+            "ru": "«Неизвестная» происходила из собрания Харитоненко. В 1925 году её передал Наркомат иностранных дел. Укажите оба звена отдельно.",
+            "en": "An Unknown Woman had belonged to the Kharitonenko collection. The People’s Commissariat of Foreign Affairs transferred it in 1925. Record both stages separately."
+          },
+          "sources": [
+            "art-src-unknown"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-volga",
+      "title": {
+        "ru": "У какой реки начались «Бурлаки»?",
+        "en": "Which river inspired the Barge Haulers?"
+      },
+      "text": {
+        "ru": "Составьте маршрут Репина по замыслу, работе с натуры и выставке в Вене.",
+        "en": "Follow Repin from the first idea to studies from life and the Vienna exhibition."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Три точки для разных стадий работы и показа.",
+        "en": "Three places marking the work’s development and display."
+      },
+      "sources": [
+        "art-src-haulers",
+        "art-src-volga"
+      ],
+      "links": [
+        "art-trail-haulers",
+        "art-haulers"
+      ],
+      "steps": [
+        {
+          "target": "art-trail-haulers",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Где, по описанию Русского музея, Репин впервые заметил контраст между бурлаками и гуляющей публикой?",
+            "en": "Where did Repin first notice the contrast between the haulers and promenading crowds, according to the Russian Museum?"
+          },
+          "answer": {
+            "ru": "На берегу Невы в 1868 году. В названии окончательной картины появилась Волга.",
+            "en": "On the Neva in 1868. The finished painting’s title names the Volga."
+          },
+          "sources": [
+            "art-src-haulers",
+            "art-src-volga"
+          ],
+          "choices": [
+            {
+              "ru": "На Неве",
+              "en": "On the Neva"
+            },
+            {
+              "ru": "На Волге",
+              "en": "On the Volga"
+            },
+            {
+              "ru": "На Дунае",
+              "en": "On the Danube"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "art-haulers",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какие годы и действия закрепить за Ширяевом и Веной?",
+            "en": "What dates and activities belong to Shiryaevo and Vienna?"
+          },
+          "answer": {
+            "ru": "Летом 1870 года Репин работал с натуры в Ширяеве. На Всемирной выставке 1873 года в Вене «Бурлаки» получили бронзовую медаль.",
+            "en": "Repin worked from life at Shiryaevo in summer 1870. The painting earned a bronze medal at the 1873 Vienna World’s Fair."
+          },
+          "sources": [
+            "art-src-volga",
+            "art-src-haulers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-levitan",
+      "title": {
+        "ru": "Можно ли встать на место Левитана?",
+        "en": "Can you stand where Levitan stood?"
+      },
+      "text": {
+        "ru": "Найдите географические составляющие картины «Над вечным покоем».",
+        "en": "Identify the geographical elements in Above Eternal Peace."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Две точки и пояснение о точности художественного вида.",
+        "en": "Two locations with a note on pictorial accuracy."
+      },
+      "sources": [
+        "art-src-peace",
+        "art-src-levitan"
+      ],
+      "links": [
+        "art-peace",
+        "art-trail-peace"
+      ],
+      "steps": [
+        {
+          "target": "art-peace",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой мотив картины Левитана «Над вечным покоем» связан с Плёсом на Волге?",
+            "en": "Which motif in Levitan’s Above Eternal Peace is linked to Plyos on the Volga?"
+          },
+          "answer": {
+            "ru": "Облик церкви. Для простора воды важна другая местность, озеро Удомля.",
+            "en": "The appearance of the church. The expanse of water draws on another location, Lake Udomlya."
+          },
+          "sources": [
+            "art-src-peace",
+            "art-src-levitan"
+          ],
+          "choices": [
+            {
+              "ru": "Озеро Удомля",
+              "en": "Lake Udomlya"
+            },
+            {
+              "ru": "Церковь",
+              "en": "The church"
+            },
+            {
+              "ru": "Имение Гарусово",
+              "en": "The Garusovo estate"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "art-trail-peace",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что подтверждают записи о 1893 и 1894 годах и какая точка остаётся условной?",
+            "en": "What do the records of 1893 and 1894 establish, and which position remains conjectural?"
+          },
+          "answer": {
+            "ru": "В 1893 году Левитан жил в Гарусове на Удомле. В 1894-м Третьяков приобрёл картину. Несколько мотивов соединились на холсте, поэтому точное место наблюдателя установить нельзя.",
+            "en": "In 1893 Levitan lived at Garusovo on Lake Udomlya. Tretyakov acquired the painting in 1894. The canvas combines motifs, so a single exact viewpoint cannot be established."
+          },
+          "sources": [
+            "art-src-levitan",
+            "art-src-peace"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-perov",
+      "title": {
+        "ru": "Чей взгляд на Достоевского?",
+        "en": "Whose view of Dostoevsky?"
+      },
+      "text": {
+        "ru": "Разделите рассказ о сеансах и запись о покупке портрета Перова.",
+        "en": "Separate the account of Perov’s sittings from the portrait’s purchase record."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Имена заказчика, свидетеля и художника с указанием их роли.",
+        "en": "Patron, witness and artist identified by role."
+      },
+      "sources": [
+        "art-src-dostoevsky"
+      ],
+      "links": [
+        "art-trail-dostoevsky",
+        "art-dostoevsky"
+      ],
+      "steps": [
+        {
+          "target": "art-trail-dostoevsky",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Кто заказал Перову портрет писателя и приобрёл его в 1872 году?",
+            "en": "Who commissioned Perov’s portrait of the writer and bought it in 1872?"
+          },
+          "answer": {
+            "ru": "Павел Третьяков. Заказ и покупка связывают коллекционера с предметом, который галерея учитывает под № 386.",
+            "en": "Pavel Tretyakov. The commission and purchase link him to the painting catalogued by the gallery as no. 386."
+          },
+          "sources": [
+            "art-src-dostoevsky"
+          ],
+          "choices": [
+            {
+              "ru": "Павел Третьяков",
+              "en": "Pavel Tretyakov"
+            },
+            {
+              "ru": "Савва Мамонтов",
+              "en": "Savva Mamontov"
+            },
+            {
+              "ru": "Владимир Гиршман",
+              "en": "Vladimir Girshman"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "art-dostoevsky",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какая деталь видна на холсте, а какая известна из воспоминаний Анны Достоевской?",
+            "en": "Which detail is visible on the canvas, and which comes from Anna Dostoevskaya’s recollections?"
+          },
+          "answer": {
+            "ru": "На колене писателя сомкнуты пальцы. О ежедневных беседах художника с Достоевским рассказывала его жена. В этикетке стоит указать автора воспоминания.",
+            "en": "The writer’s fingers are clasped over his knee. His wife recalled the daily conversations with Perov. Credit her by name when using that recollection."
+          },
+          "sources": [
+            "art-src-dostoevsky"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-vrubel",
+      "title": {
+        "ru": "Дом Мамонтова, собрание Гиршмана",
+        "en": "Mamontov’s house, Girshman’s collection"
+      },
+      "text": {
+        "ru": "Разберите роли двух коллекционеров в биографии «Демона сидящего».",
+        "en": "Distinguish two collectors’ roles in the history of The Seated Demon."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Этикетка для места работы и запись о поступлении.",
+        "en": "A creation-site label and an acquisition entry."
+      },
+      "sources": [
+        "art-src-demon-house",
+        "art-src-sadovaya",
+        "art-src-demon"
+      ],
+      "links": [
+        "art-demon",
+        "art-trail-demon"
+      ],
+      "steps": [
+        {
+          "target": "art-demon",
+          "minutes": 5,
+          "prompt": {
+            "ru": "С каким владением Саввы Мамонтова источники связывают создание Врубелем картины «Демон сидящий» в 1890 году?",
+            "en": "Which property of Savva Mamontov do the sources link to Vrubel’s work on The Seated Demon in 1890?"
+          },
+          "answer": {
+            "ru": "С московской усадьбой. Из знакомства с абрамцевским кружком нельзя выводить место написания каждой картины Врубеля.",
+            "en": "The Moscow estate. Vrubel’s association with the Abramtsevo circle cannot locate every painting he made."
+          },
+          "sources": [
+            "art-src-demon-house",
+            "art-src-sadovaya"
+          ],
+          "choices": [
+            {
+              "ru": "С домом в Абрамцеве",
+              "en": "The house at Abramtsevo"
+            },
+            {
+              "ru": "С усадьбой в Ясной Поляне",
+              "en": "The Yasnaya Polyana estate"
+            },
+            {
+              "ru": "С московской усадьбой",
+              "en": "The Moscow estate"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "art-trail-demon",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какое имя стоит в истории поступления № 5600 и что оставить без уточнения?",
+            "en": "Whose name appears in the acquisition history of no. 5600, and what should remain unspecified?"
+          },
+          "answer": {
+            "ru": "В 1917 году полотно поступило из собрания В. О. Гиршмана. Без документа передачи нельзя выбрать между даром и другими способами поступления.",
+            "en": "The work arrived from V. O. Girshman’s collection in 1917. Without transfer documentation one cannot choose between a gift and other acquisition methods."
+          },
+          "sources": [
+            "art-src-demon",
+            "art-src-demon-house"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-streltsy",
+      "title": {
+        "ru": "Три века одной композиции",
+        "en": "Three centuries in one composition"
+      },
+      "text": {
+        "ru": "Разделите событие, выставку Сурикова и позднее исследование полотна.",
+        "en": "Distinguish the depicted event, Surikov’s exhibition and later examination of the canvas."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Даты XVII, XIX и XX веков с разными значениями.",
+        "en": "Three dates from the seventeenth, nineteenth and twentieth centuries with distinct meanings."
+      },
+      "sources": [
+        "art-src-streltsy",
+        "art-src-ninth"
+      ],
+      "links": [
+        "art-streltsy",
+        "art-trail-streltsy"
+      ],
+      "steps": [
+        {
+          "target": "art-streltsy",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой год датирует картину «Утро стрелецкой казни» в каталоге ГТГ?",
+            "en": "Which year dates The Morning of the Streltsy Execution in the Tretyakov catalogue?"
+          },
+          "answer": {
+            "ru": "1881 год, инв. 775. События относятся к 1698 году. Для свидетельства о XVII веке важна дистанция между событием и изображением.",
+            "en": "1881, inventory 775. The events belong to 1698. The interval matters when using the canvas as evidence about the seventeenth century."
+          },
+          "sources": [
+            "art-src-streltsy",
+            "art-src-ninth"
+          ],
+          "choices": [
+            {
+              "ru": "1881",
+              "en": "1881"
+            },
+            {
+              "ru": "1698",
+              "en": "1698"
+            },
+            {
+              "ru": "1970",
+              "en": "1970"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "art-trail-streltsy",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что установили при реставрации в 1970 году и какой вывод был бы чрезмерным?",
+            "en": "What did the 1970 conservation work reveal, and which conclusion would go too far?"
+          },
+          "answer": {
+            "ru": "Рентгенография помогла проследить изменения композиции у Сурикова. Она не подтверждает историческую точность расположения участников казни.",
+            "en": "Radiography helped trace Surikov’s revisions to the composition. It cannot confirm the historical positions of those present at the execution."
+          },
+          "sources": [
+            "art-src-ninth"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-repin-mirror",
+      "title": {
+        "ru": "Зеркало Репина",
+        "en": "Repin’s mirror"
+      },
+      "text": {
+        "ru": "Отделите авторское письмо от дневника адресата в комментариях к публикации.",
+        "en": "Separate the artist’s letter from the recipient’s diary in the editorial notes."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Два свидетельства об одной мастерской с точной локализацией в издании.",
+        "en": "Two accounts of the same studio with precise publication references."
+      },
+      "sources": [
+        "art-src-repin-letter"
+      ],
+      "links": [
+        "art-cossacks",
+        "art-trail-cossacks"
+      ],
+      "steps": [
+        {
+          "target": "art-cossacks",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Где искать наблюдение Жиркевича о том, как художник использовал зеркало?",
+            "en": "Where can you find Zhirkevich’s observation about the artist’s use of a mirror?"
+          },
+          "answer": {
+            "ru": "В примечании 4 к первому письму. Редакторы приводят дневниковое свидетельство адресата. Его следует атрибутировать отдельно.",
+            "en": "In note 4 to the first letter. The editors cite the recipient’s diary. That observation needs its own attribution."
+          },
+          "sources": [
+            "art-src-repin-letter"
+          ],
+          "choices": [
+            {
+              "ru": "В музейном поле размеров холста",
+              "en": "The museum’s dimensions field"
+            },
+            {
+              "ru": "В дневнике, приведённом в примечании 4",
+              "en": "The diary quoted in note 4"
+            },
+            {
+              "ru": "В перечне выставочных наград",
+              "en": "The list of exhibition awards"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "art-trail-cossacks",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что обещал сам Репин в письме от 22 февраля / 5 марта 1888 года и что добавляет дневник?",
+            "en": "What did Repin promise in his letter of 22 February / 5 March 1888, and what does the diary add?"
+          },
+          "answer": {
+            "ru": "Художник обещал проверить пропорции фигуры. Дневник сообщает о взгляде на изображение в зеркале, помогающем заметить ошибки рисунка.",
+            "en": "The artist promised to check a figure’s proportions. The diary describes looking at the reversed image in a mirror to spot drawing errors."
+          },
+          "sources": [
+            "art-src-repin-letter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-frankfurt-law",
+      "title": {
+        "ru": "Франкфурт. Как читать § 137?",
+        "en": "Frankfurt. Reading section 137"
+      },
+      "text": {
+        "ru": "Сопоставьте два пункта конституции и историю её принятия.",
+        "en": "Read two clauses of the constitution alongside its adoption history."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Подпись к норме и предел вывода о её действии.",
+        "en": "A note on the rule and the limits of conclusions about enforcement."
+      },
+      "sources": [
+        "state-src-constitution",
+        "state-src-frank",
+        "state-src-germanvote"
+      ],
+      "links": [
+        "state-frank-text",
+        "state-frankfurt"
+      ],
+      "steps": [
+        {
+          "target": "state-frank-text",
+          "minutes": 5,
+          "prompt": {
+            "ru": "О каком равенстве идёт речь в третьем пункте § 137?",
+            "en": "Which kind of equality is addressed in the third clause of section 137?"
+          },
+          "answer": {
+            "ru": "О равенстве немцев перед законом. Первый пункт относится к сословиям. Прочитанные вместе, они помогают понять, какое различие стремились устранить.",
+            "en": "Equality of Germans before the law. The first clause addresses estates. Together they identify a distinction the legislators intended to remove."
+          },
+          "sources": [
+            "state-src-constitution"
+          ],
+          "choices": [
+            {
+              "ru": "В размерах доходов",
+              "en": "Equality of incomes"
+            },
+            {
+              "ru": "В площади земельных участков",
+              "en": "Equality of landholdings"
+            },
+            {
+              "ru": "Перед законом",
+              "en": "Equality before the law"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "state-frankfurt",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Почему даты 27 и 28 марта 1849 года сами по себе не доказывают исполнения нормы?",
+            "en": "Why do the dates 27 and 28 March 1849 fail to establish enforcement?"
+          },
+          "answer": {
+            "ru": "Депутаты приняли текст 27 марта и обнародовали 28-го. В апреле прусский король отказался от короны. Для доказательства применения нормы нужны судебные или административные записи.",
+            "en": "The deputies adopted the text on 27 March and published it on the 28th. In April the Prussian king declined the crown. Enforcement requires evidence from judicial or administrative records."
+          },
+          "sources": [
+            "state-src-frank",
+            "state-src-germanvote"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-vienna-frankfurt",
+      "title": {
+        "ru": "Два парламента в марте 1849 года",
+        "en": "Two parliaments in March 1849"
+      },
+      "text": {
+        "ru": "На общей шкале проверьте, кто принимал решения в Австрии и во Франкфурте.",
+        "en": "Compare who made decisions in Austria and Frankfurt on a common timeline."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Четыре даты с указанием участников решений.",
+        "en": "Four dates identifying the decision-makers."
+      },
+      "sources": [
+        "state-src-vien48",
+        "state-src-vienend",
+        "state-src-frank",
+        "state-src-constitution"
+      ],
+      "links": [
+        "state-kremsier",
+        "state-frankfurt"
+      ],
+      "steps": [
+        {
+          "target": "state-kremsier",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какое решение последовало 7 марта за изданием конституции Францем Иосифом?",
+            "en": "Which decision followed on 7 March after Franz Joseph issued a constitution?"
+          },
+          "answer": {
+            "ru": "Парламент в Кромержиже распустили. Император издал конституцию 4 марта, пока депутаты работали над своим проектом.",
+            "en": "The parliament at Kroměříž was dissolved. The emperor issued the constitution on 4 March while deputies worked on their own draft."
+          },
+          "sources": [
+            "state-src-vien48",
+            "state-src-vienend"
+          ],
+          "choices": [
+            {
+              "ru": "Избрание председателя",
+              "en": "Election of a presiding officer"
+            },
+            {
+              "ru": "Роспуск парламента",
+              "en": "Dissolution of parliament"
+            },
+            {
+              "ru": "Открытие первой сессии",
+              "en": "Opening of the first session"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "state-frankfurt",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Чем отличался порядок действий во Франкфурте в конце того же месяца?",
+            "en": "What was different about the sequence in Frankfurt later that month?"
+          },
+          "answer": {
+            "ru": "Во Франкфурте именно депутаты 27 марта приняли текст, включавший § 137. Публикация последовала 28 марта. Совпадение месяца скрывает различие в авторстве решений.",
+            "en": "In Frankfurt the deputies themselves adopted the text including section 137 on 27 March. Publication followed on 28 March. The shared month conceals different decision-makers."
+          },
+          "sources": [
+            "state-src-frank",
+            "state-src-constitution"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-crimea-simpson",
+      "title": {
+        "ru": "У края севастопольской литографии",
+        "en": "At the edge of a Sevastopol lithograph"
+      },
+      "text": {
+        "ru": "Прочитайте приложенный ключ к литографии Уильяма Симпсона и Т. Пикена.",
+        "en": "Read the printed key attached to William Simpson and T. Picken’s lithograph."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Подпись к береговому ориентиру и привязка к месту публикации.",
+        "en": "A shore landmark label and a publication location."
+      },
+      "sources": [
+        "state-src-simpson",
+        "state-src-sev"
+      ],
+      "links": [
+        "state-simpson",
+        "state-sevastopol"
+      ],
+      "steps": [
+        {
+          "target": "state-simpson",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Устье какой реки позволяет найти печатный ключ на листе 20?",
+            "en": "Which river mouth does the printed key identify on plate 20?"
+          },
+          "answer": {
+            "ru": "Устье Чёрной речки. В каталоге Библиотеки Конгресса ключ описан как отдельная печатная деталь у края листа.",
+            "en": "The mouth of the Chyornaya River. The Library of Congress describes a separate printed key attached along the edge."
+          },
+          "sources": [
+            "state-src-simpson"
+          ],
+          "choices": [
+            {
+              "ru": "Невы",
+              "en": "Neva"
+            },
+            {
+              "ru": "Волги",
+              "en": "Volga"
+            },
+            {
+              "ru": "Чёрной речки",
+              "en": "Chyornaya River"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "state-sevastopol",
+          "minutes": 5,
+          "prompt": {
+            "ru": "К какой записи относится 20 марта 1855 года и почему её недостаточно для датировки рисунка с натуры?",
+            "en": "Which record carries 20 March 1855, and why is that insufficient to date the field sketch?"
+          },
+          "answer": {
+            "ru": "Дата относится к лондонской публикации вида Севастополя. Город уже был на осадном положении. День, когда художник наблюдал бухту, нужен из другого источника.",
+            "en": "The date belongs to the London publication of the Sevastopol view. The city was already under siege. A different source must establish when the artist observed the bay."
+          },
+          "sources": [
+            "state-src-simpson",
+            "state-src-sev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-reform-files",
+      "title": {
+        "ru": "Четыре листа или сто восемьдесят пять?",
+        "en": "Four leaves or 185?"
+      },
+      "text": {
+        "ru": "Установите, какие документы реформы 1861 года попали в два архива.",
+        "en": "Identify two documents of the 1861 reform in different archives."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Два архивных запроса с точными шифрами и объёмом.",
+        "en": "Two archive requests with exact references and extents."
+      },
+      "sources": [
+        "state-src-print",
+        "state-src-regulations",
+        "state-src-redemption"
+      ],
+      "links": [
+        "state-manifesto-print",
+        "state-regulations"
+      ],
+      "steps": [
+        {
+          "target": "state-manifesto-print",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой документ в фонде Шиллинга в ГА РФ занимает четыре печатных листа?",
+            "en": "Which document in the Schilling papers at the State Archive of the Russian Federation occupies four printed leaves?"
+          },
+          "answer": {
+            "ru": "Печатный манифест Александра II. Его шифр — ф. 813, оп. 1, д. 514. Описание даёт год, день печати экземпляра остаётся открытым.",
+            "en": "The printed manifesto of Alexander II, reference ф. 813, оп. 1, д. 514. The record gives a year, leaving the day of printing unresolved."
+          },
+          "sources": [
+            "state-src-print"
+          ],
+          "choices": [
+            {
+              "ru": "Манифест об освобождении крестьян",
+              "en": "Emancipation manifesto"
+            },
+            {
+              "ru": "Книга выкупных платежей",
+              "en": "Redemption payment ledger"
+            },
+            {
+              "ru": "Положение в тиснёном футляре",
+              "en": "Regulations in an embossed case"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "state-regulations",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что запросить в РГИА для изучения правил, а что для изучения платежей?",
+            "en": "What should a reader request at the Russian State Historical Archive to study rules and payments respectively?"
+          },
+          "answer": {
+            "ru": "Положение занимает 185 листов, ф. 1329, оп. 6, д. 56. Книга платежей занимает 341 лист, ф. 577, оп. 52, д. 630. Год дела нельзя автоматически присваивать каждому платежу.",
+            "en": "The regulations occupy 185 leaves, ф. 1329, оп. 6, д. 56. The ledger has 341 leaves, ф. 577, оп. 52, д. 630. Its file year cannot date every payment."
+          },
+          "sources": [
+            "state-src-regulations",
+            "state-src-redemption"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-chernigov",
+      "title": {
+        "ru": "Две реформы и местный читатель",
+        "en": "Two reforms and a provincial reader"
+      },
+      "text": {
+        "ru": "Установите, о какой реформе читатели узнали из приложения к черниговскому изданию.",
+        "en": "Find which reform reached readers through a Chernihiv periodical supplement."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Два акта одного года с разными каналами печатного распространения.",
+        "en": "Two acts from one year with different publication histories."
+      },
+      "sources": [
+        "state-src-zemdoc",
+        "state-src-zem",
+        "state-src-jud",
+        "state-src-juddoc"
+      ],
+      "links": [
+        "state-zem-text",
+        "state-justice"
+      ],
+      "steps": [
+        {
+          "target": "state-zem-text",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что читатель получил с приложением к № 15 епархиальных известий в 1864 году?",
+            "en": "What did the reader receive in the supplement to issue 15 of the diocesan news in 1864?"
+          },
+          "answer": {
+            "ru": "Положение о земских учреждениях и правила введения. Каталог фиксирует 63 страницы под шифром IV 10/33 (№ 15).",
+            "en": "The zemstvo regulations and implementation rules. The catalogue records 63 pages under IV 10/33 (№ 15)."
+          },
+          "sources": [
+            "state-src-zemdoc"
+          ],
+          "choices": [
+            {
+              "ru": "Устав уголовного судопроизводства",
+              "en": "The criminal procedure statute"
+            },
+            {
+              "ru": "Манифест об освобождении",
+              "en": "The emancipation manifesto"
+            },
+            {
+              "ru": "Земское положение и правила введения",
+              "en": "Zemstvo regulations and implementation rules"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "state-justice",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какую вторую реформу сопоставить с земской в 1864 году, если на титуле проверенного тома стоит 1867 год?",
+            "en": "Which second reform belongs beside the zemstvo reform in 1864 despite the examined volume’s 1867 imprint?"
+          },
+          "answer": {
+            "ru": "Земское положение относится к 1/13 января. Судебные уставы датированы 20 ноября / 2 декабря того же года. Том 1867 года — второе издание устава уголовного судопроизводства.",
+            "en": "The zemstvo regulations date to 1/13 January. The Judicial Statutes bear 20 November / 2 December of the same year. The 1867 volume is the second edition of the criminal procedure statute."
+          },
+          "sources": [
+            "state-src-zem",
+            "state-src-jud",
+            "state-src-juddoc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-rome-capital",
+      "title": {
+        "ru": "Когда Рим стал столицей?",
+        "en": "When did Rome become the capital?"
+      },
+      "text": {
+        "ru": "Сверьте рассказ итальянского Сената о плебисците с первой статьёй закона о столице.",
+        "en": "Compare the Italian Senate’s account of the plebiscite with Article 1 of the capital law."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Последовательность трёх этапов изменения статуса Рима.",
+        "en": "Three stages in Rome’s changing status."
+      },
+      "sources": [
+        "state-src-rome",
+        "state-src-gazette",
+        "state-src-ita"
+      ],
+      "links": [
+        "state-annexation",
+        "state-rome"
+      ],
+      "steps": [
+        {
+          "target": "state-annexation",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какое событие связано со 2 октября 1870 года?",
+            "en": "What happened on 2 October 1870?"
+          },
+          "answer": {
+            "ru": "Плебисцит о соединении Рима и Лацио с королевством. Итальянские войска вошли в город раньше, 20 сентября.",
+            "en": "The plebiscite on union of Rome and Lazio with the kingdom. Italian troops entered the city earlier, on 20 September."
+          },
+          "sources": [
+            "state-src-rome"
+          ],
+          "choices": [
+            {
+              "ru": "Плебисцит",
+              "en": "The plebiscite"
+            },
+            {
+              "ru": "Вступление войск в город",
+              "en": "The entry of troops"
+            },
+            {
+              "ru": "Издание закона № 33",
+              "en": "The enactment of Law 33"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "state-rome",
+          "minutes": 5,
+          "prompt": {
+            "ru": "К какому документу обратиться для юридической даты статуса столицы и зачем нужен акт 1861 года?",
+            "en": "Which document establishes legal capital status, and what does the act of 1861 establish?"
+          },
+          "answer": {
+            "ru": "Статья 1 закона № 33 от 3 февраля 1871 года называет Рим столицей. Закон 1861 года относится к королевскому титулу Виктора Эммануила II.",
+            "en": "Article 1 of Law 33 dated 3 February 1871 names Rome the capital. The act of 1861 concerns Victor Emmanuel II’s royal title."
+          },
+          "sources": [
+            "state-src-gazette",
+            "state-src-ita"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-werner",
+      "title": {
+        "ru": "Версаль глазами Вернера",
+        "en": "Versailles through Werner’s eyes"
+      },
+      "text": {
+        "ru": "Отделите композиционное решение художника от документальной даты церемонии.",
+        "en": "Separate the artist’s compositional choices from the date of the ceremony."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Этикетка к рисунку и ссылка на современное событию воззвание.",
+        "en": "A drawing label and a reference to a contemporary proclamation."
+      },
+      "sources": [
+        "state-src-werner",
+        "state-src-proclaim",
+        "state-src-ger"
+      ],
+      "links": [
+        "state-drawing",
+        "state-germany"
+      ],
+      "steps": [
+        {
+          "target": "state-drawing",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой техникой выполнен музейный лист 1988/532?",
+            "en": "Which technique was used for museum sheet 1988/532?"
+          },
+          "answer": {
+            "ru": "Перо и тушь. Немецкий исторический музей датирует этот лист Антона фон Вернера 1878 годом.",
+            "en": "Pen and ink. The German Historical Museum dates this sheet by Anton von Werner to 1878."
+          },
+          "sources": [
+            "state-src-werner"
+          ],
+          "choices": [
+            {
+              "ru": "Масло на холсте",
+              "en": "Oil on canvas"
+            },
+            {
+              "ru": "Перо и тушь",
+              "en": "Pen and ink"
+            },
+            {
+              "ru": "Альбуминовая печать",
+              "en": "Albumen print"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "state-germany",
+          "minutes": 5,
+          "prompt": {
+            "ru": "На сколько лет позднее церемонии создан лист и кого художник разворачивает лицом к зрителю?",
+            "en": "How many years after the ceremony was the sheet made, and whom does the artist turn towards the viewer?"
+          },
+          "answer": {
+            "ru": "Разница между 1871 и 1878 годами составляет семь лет. Выделен Бисмарк. По музейному описанию, он только что прочитал воззвание.",
+            "en": "The interval between 1871 and 1878 is seven years. Bismarck faces the viewer. The museum interprets this as the moment after he read the proclamation."
+          },
+          "sources": [
+            "state-src-proclaim",
+            "state-src-ger",
+            "state-src-werner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-suez-medal",
+      "title": {
+        "ru": "Канал на диске диаметром 7,3 см",
+        "en": "A canal on a disc 7.3 cm across"
+      },
+      "text": {
+        "ru": "Составьте музейную подпись к медали Тротена по изображению и полям каталога.",
+        "en": "Write a museum label for Trotin’s medal using its imagery and catalogue fields."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Описание композиции и две оговорки о датировке и поступлении.",
+        "en": "A description with two qualifications about dating and acquisition."
+      },
+      "sources": [
+        "state-src-suezdoc",
+        "state-src-suez"
+      ],
+      "links": [
+        "state-suez-medal",
+        "state-suez"
+      ],
+      "steps": [
+        {
+          "target": "state-suez-medal",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Между какими деталями на медали ND314 расположена карта канала?",
+            "en": "Which motifs frame the canal map on medal ND314?"
+          },
+          "answer": {
+            "ru": "Портрет Лессепса и скарабей. Карту соединения двух морей можно рассмотреть как часть памятного изображения.",
+            "en": "A portrait of Lesseps and a scarab. The map linking the two seas forms part of a commemorative design."
+          },
+          "sources": [
+            "state-src-suezdoc"
+          ],
+          "choices": [
+            {
+              "ru": "Портрет Лессепса и скарабей",
+              "en": "Portrait of Lesseps and a scarab"
+            },
+            {
+              "ru": "Трибуна и дверь ратуши",
+              "en": "A rostrum and a town hall door"
+            },
+            {
+              "ru": "Буксир и парусник",
+              "en": "A tug and a sailing ship"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "state-suez",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Можно ли датировать чеканку 17 ноября 1869 года и назвать дарителя?",
+            "en": "Can the medal be dated to 17 November 1869 and a donor named?"
+          },
+          "answer": {
+            "ru": "На этот день приходится открытие канала. Музей даёт приблизительную дату медали около 1869 года. Способ поступления в собрание неизвестен.",
+            "en": "The canal opened that day. The museum dates the medal approximately to 1869. Its means of acquisition remain unknown."
+          },
+          "sources": [
+            "state-src-suez",
+            "state-src-suezdoc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-tomsk-plan",
+      "title": {
+        "ru": "Два томских экземпляра одной карты",
+        "en": "Two Tomsk copies of a map"
+      },
+      "text": {
+        "ru": "Сверьте томский каталог с описанием цифровой копии в Библиотеке Конгресса.",
+        "en": "Check the Tomsk catalogue against the Library of Congress digital record."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Карта с диапазоном дат и указанием неустановленного экземпляра.",
+        "en": "A map with a date range and a note on copy-level uncertainty."
+      },
+      "sources": [
+        "state-src-tomsk",
+        "state-src-transmap",
+        "state-src-translong",
+        "state-src-ussuri"
+      ],
+      "links": [
+        "state-railway-map",
+        "state-transsib"
+      ],
+      "steps": [
+        {
+          "target": "state-railway-map",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Сколько экземпляров плана Сибирской железной дороги указано в позиции 50 томского каталога под шифром ТОКМ 12345/39-40?",
+            "en": "How many copies of the Siberian Railway plan does Tomsk catalogue entry 50 list under ТОКМ 12345/39-40?"
+          },
+          "answer": {
+            "ru": "Два экземпляра. Совпадают размер 36 × 92 см и номер литографии. По этим признакам конкретный оцифрованный лист выбрать нельзя.",
+            "en": "Two copies. The dimensions of 36 × 92 cm and the lithograph number agree. These features cannot identify the individual digitised sheet."
+          },
+          "sources": [
+            "state-src-tomsk",
+            "state-src-transmap"
+          ],
+          "choices": [
+            {
+              "ru": "Один",
+              "en": "One"
+            },
+            {
+              "ru": "Сорок",
+              "en": "Forty"
+            },
+            {
+              "ru": "Два",
+              "en": "Two"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "state-transsib",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как объяснить диапазон 1891–1916 и почему он не даёт точного года печати?",
+            "en": "How can the 1891–1916 span be explained, and why does it fail to date the printing exactly?"
+          },
+          "answer": {
+            "ru": "В 1891 году прошла церемония на Уссурийском участке, в 1916-м завершили Амурскую линию. Библиотека даёт интервал. Томский каталог не датирует печать листа.",
+            "en": "The Ussuri ceremony took place in 1891. The Amur line was completed in 1916. The library gives a range, and the Tomsk catalogue supplies no printing year."
+          },
+          "sources": [
+            "state-src-translong",
+            "state-src-transmap",
+            "state-src-ussuri"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-paris-republic",
+      "title": {
+        "ru": "Медаль короче революции",
+        "en": "A revolution outlasts its medal"
+      },
+      "text": {
+        "ru": "Проверьте, какие события Франции 1848 года нельзя свести к дате одного изображения.",
+        "en": "Identify events of 1848 in France that cannot share the date on one image."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Три даты с разделением политических актов.",
+        "en": "Three dates distinguishing political acts."
+      },
+      "sources": [
+        "state-src-fr",
+        "state-src-garnier"
+      ],
+      "links": [
+        "state-february",
+        "state-spring"
+      ],
+      "steps": [
+        {
+          "target": "state-february",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какое событие 24 февраля 1848 года вынесено в музейное название медали Гарнье ND3607?",
+            "en": "Which event of 24 February 1848 appears in the museum title of Garnier’s medal ND3607?"
+          },
+          "answer": {
+            "ru": "Образование временного правительства. В описании музея указаны эта дата и Ламартин, чьё имя видно у входа в ратушу.",
+            "en": "Formation of the provisional government. The museum describes the date and Lamartine’s name at the entrance to the Hôtel de Ville."
+          },
+          "sources": [
+            "state-src-fr",
+            "state-src-garnier"
+          ],
+          "choices": [
+            {
+              "ru": "Расширение избирательного права",
+              "en": "Extension of voting rights"
+            },
+            {
+              "ru": "Образование временного правительства",
+              "en": "Formation of the provisional government"
+            },
+            {
+              "ru": "Официальное провозглашение Второй республики",
+              "en": "Formal proclamation of the Second Republic"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "state-spring",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какие два следующих события датирует историческая справка Национального собрания?",
+            "en": "Which two subsequent events does the National Assembly’s account date?"
+          },
+          "answer": {
+            "ru": "5 марта избирательное право распространили на совершеннолетних мужчин. 4 мая официально провозгласили Вторую республику.",
+            "en": "On 5 March voting rights were extended to adult men. The Second Republic was formally proclaimed on 4 May."
+          },
+          "sources": [
+            "state-src-fr"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-kazan-review",
+      "title": {
+        "ru": "Казань. Сутки или двенадцать дней?",
+        "en": "Kazan. One day or twelve?"
+      },
+      "text": {
+        "ru": "Разберите две причины расхождения февральских дат в истории геометрии Лобачевского.",
+        "en": "Examine two reasons why February dates differ in accounts of Lobachevsky’s geometry."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Одна календарная пара и отдельное разночтение источников.",
+        "en": "One calendar pair and a separate disagreement between accounts."
+      },
+      "sources": [
+        "science-src-lob",
+        "science-src-lobold",
+        "science-src-lobref",
+        "science-src-lobdoc"
+      ],
+      "links": [
+        "science-kazan-report",
+        "science-parallels"
+      ],
+      "steps": [
+        {
+          "target": "science-kazan-report",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какие две даты 1826 года обозначают одни сутки при переходе между стилями?",
+            "en": "Which pair denotes a single day in the two calendars in 1826?"
+          },
+          "answer": {
+            "ru": "11 февраля по старому стилю и 23 февраля по новому. Указания на 11 и 12 февраля в пределах одного стиля требуют другого объяснения.",
+            "en": "11 February Old Style and 23 February New Style. References to the 11th and 12th within one calendar need a different explanation."
+          },
+          "sources": [
+            "science-src-lob",
+            "science-src-lobold",
+            "science-src-lobref"
+          ],
+          "choices": [
+            {
+              "ru": "11 и 12 февраля",
+              "en": "11 and 12 February"
+            },
+            {
+              "ru": "11 и 23 февраля",
+              "en": "11 and 23 February"
+            },
+            {
+              "ru": "11 и 24 февраля",
+              "en": "11 and 24 February"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "science-parallels",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какие действия стоит различить перед выбором точной даты доклада?",
+            "en": "Which actions need to be distinguished before assigning an exact date to the talk?"
+          },
+          "answer": {
+            "ru": "Рукопись на французском языке передали для отзыва. В одной университетской публикации назначение рецензентов и чтение разделены по дням. Печатная работа вышла в 1829–1830 годах.",
+            "en": "A French manuscript went for review. One university account assigns the appointment of reviewers and the reading to successive days. The printed work appeared in 1829–1830."
+          },
+          "sources": [
+            "science-src-lobold",
+            "science-src-lobdoc",
+            "science-src-lobref"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-kaluga",
+      "title": {
+        "ru": "Калуга. Дата на доске и возраст доски",
+        "en": "Kaluga. The date on a plaque and its own age"
+      },
+      "text": {
+        "ru": "Проверьте, когда Циолковский жил на Георгиевской и когда появилась памятная надпись.",
+        "en": "Check when Tsiolkovsky lived on Georgievskaya Street and when the inscription was installed."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Три датировки с указанием объекта каждой.",
+        "en": "Three dates identifying what each one describes."
+      },
+      "sources": [
+        "science-src-kaluga"
+      ],
+      "links": [
+        "science-wind-tunnel",
+        "science-kaluga-house"
+      ],
+      "steps": [
+        {
+          "target": "science-wind-tunnel",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что датировано 1897 годом на памятной доске дома № 16?",
+            "en": "What does 1897 date on the plaque at no. 16?"
+          },
+          "answer": {
+            "ru": "Сооружение аэродинамической трубы. Доску разместили на фасаде в 1963 году, через 66 лет.",
+            "en": "Construction of the wind tunnel. The plaque was installed on the façade in 1963, sixty-six years later."
+          },
+          "sources": [
+            "science-src-kaluga"
+          ],
+          "choices": [
+            {
+              "ru": "Сооружение трубы",
+              "en": "Construction of the wind tunnel"
+            },
+            {
+              "ru": "Переезд в дом",
+              "en": "Moving into the house"
+            },
+            {
+              "ru": "Установку доски",
+              "en": "Installation of the plaque"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "science-kaluga-house",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как проверить, попадает ли названный год в период проживания и что можно отметить на карте?",
+            "en": "How can you test whether that year falls within the residence period, and what can be mapped?"
+          },
+          "answer": {
+            "ru": "Циолковский жил здесь с августа 1893 по март 1902 года. 1897 год входит в интервал. Адрес указывает дом, точное расположение установки требует плана.",
+            "en": "Tsiolkovsky lived here from August 1893 to March 1902. That includes 1897. The address locates the house, while placing the apparatus would require a plan."
+          },
+          "sources": [
+            "science-src-kaluga"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-sechenov",
+      "title": {
+        "ru": "Первые читатели Сеченова",
+        "en": "Sechenov’s earliest readers"
+      },
+      "text": {
+        "ru": "Сопоставьте журнальную публикацию и отдельную книгу о рефлексах.",
+        "en": "Compare the journal publication and the separate book on reflexes."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Два библиографических описания с разницей в три года.",
+        "en": "Two bibliographic entries three years apart."
+      },
+      "sources": [
+        "science-src-sech",
+        "science-src-reflexes"
+      ],
+      "links": [
+        "science-journal",
+        "science-reflexes"
+      ],
+      "steps": [
+        {
+          "target": "science-journal",
+          "minutes": 5,
+          "prompt": {
+            "ru": "В каком издании читатели познакомились с работой Сеченова в 1863 году?",
+            "en": "Where did readers encounter Sechenov’s work in 1863?"
+          },
+          "answer": {
+            "ru": "В петербургском «Медицинском вестнике». У отдельной книги в каталоге РГБ другой год.",
+            "en": "In St Petersburg’s Meditsinsky Vestnik. The Russian State Library lists a different year for the separate book."
+          },
+          "sources": [
+            "science-src-sech",
+            "science-src-reflexes"
+          ],
+          "choices": [
+            {
+              "ru": "«Русский вестник»",
+              "en": "Russky Vestnik"
+            },
+            {
+              "ru": "«Всемирная иллюстрация»",
+              "en": "Vsemirnaya Illyustratsiya"
+            },
+            {
+              "ru": "«Медицинский вестник»",
+              "en": "Meditsinsky Vestnik"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "science-reflexes",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какие три признака позволяют отличить книгу в записи 000199_000009_010457654?",
+            "en": "Which three details distinguish the book in record 000199_000009_010457654?"
+          },
+          "answer": {
+            "ru": "1866 год, типография А. Головачова в Петербурге, 186 страниц основного текста. Печатный выпуск книги последовал спустя три года после журнальной публикации.",
+            "en": "The 1866 imprint, A. Golovachov’s printing house in St Petersburg and 186 pages of main text. The book followed the journal publication by three years."
+          },
+          "sources": [
+            "science-src-reflexes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-receipt",
+      "title": {
+        "ru": "Кронштадт. Номер приёмника",
+        "en": "Kronstadt. Identifying a receiver"
+      },
+      "text": {
+        "ru": "Проверьте учётный номер экспоната Попова по музейной подписи и истории поступления.",
+        "en": "Match the identifier on Popov’s receiver to the museum caption and accession history."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Согласованная пара номеров и оговорка о первоначальном виде.",
+        "en": "A matched pair of numbers and a qualification about original appearance."
+      },
+      "sources": [
+        "science-src-pop",
+        "science-src-pop-history"
+      ],
+      "links": [
+        "science-receiver",
+        "science-receiver-trail"
+      ],
+      "steps": [
+        {
+          "target": "science-receiver",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какая пара обозначений принадлежит музейному приёмнику Попова?",
+            "en": "Which pair of identifiers belongs to Popov’s museum receiver?"
+          },
+          "answer": {
+            "ru": "ГКП-4891 и РС-1. Оба обозначения связаны с одним предметом, в описании которого встречаются дерево, стекло и пробка.",
+            "en": "ГКП-4891 and РС-1. Both identify one object, whose material description includes wood, glass and cork."
+          },
+          "sources": [
+            "science-src-pop",
+            "science-src-pop-history"
+          ],
+          "choices": [
+            {
+              "ru": "КП 2704 и 398/II",
+              "en": "КП 2704 and 398/II"
+            },
+            {
+              "ru": "ГКП-4891 и РС-1",
+              "en": "ГКП-4891 and РС-1"
+            },
+            {
+              "ru": "RF 676 и LUX 91",
+              "en": "RF 676 and LUX 91"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "science-receiver-trail",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что даёт исследование Т. С. Васильевой сверх даты показа 1895 года?",
+            "en": "What does T. S. Vasilyeva’s study establish beyond the 1895 demonstration?"
+          },
+          "answer": {
+            "ru": "Есть архивная ссылка на поступление из Кронштадта в 1927 году. Вопрос о первоначальном облике прибора в исследовании обсуждается отдельно. Номер сам по себе его не решает.",
+            "en": "It gives an archival reference for the 1927 accession from Kronstadt. The study separately addresses questions about the original appearance, which the identifier alone cannot settle."
+          },
+          "sources": [
+            "science-src-pop-history",
+            "science-src-pop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-mendeleev-room",
+      "title": {
+        "ru": "Что сообщает фотография кабинета?",
+        "en": "What does a photograph of the study establish?"
+      },
+      "text": {
+        "ru": "Атрибутируйте раннюю таблицу Менделеева и проверьте точность музейного интерьера.",
+        "en": "Attribute Mendeleev’s early table and assess the accuracy of the museum interior."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Раздельные выводы о рукописи, квартире и рабочем столе.",
+        "en": "Separate findings on the manuscript, apartment and desk."
+      },
+      "sources": [
+        "science-src-draft",
+        "science-src-mend",
+        "science-src-mflat"
+      ],
+      "links": [
+        "science-periodic-table",
+        "science-study"
+      ],
+      "steps": [
+        {
+          "target": "science-periodic-table",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Сколько рукописных вариантов с одной датой различает библиотечная публикация на листе 18?",
+            "en": "How many manuscript versions bearing the same date does the library publication identify on sheet 18?"
+          },
+          "answer": {
+            "ru": "Три. Дата 17 февраля / 1 марта 1869 года связана с передачей первого варианта в набор. Формулировка закона уточнялась позднее.",
+            "en": "Three. The date 17 February / 1 March 1869 is linked to submitting the first version for typesetting. The law’s wording was refined later."
+          },
+          "sources": [
+            "science-src-draft",
+            "science-src-mend"
+          ],
+          "choices": [
+            {
+              "ru": "Один",
+              "en": "One"
+            },
+            {
+              "ru": "Два",
+              "en": "Two"
+            },
+            {
+              "ru": "Три",
+              "en": "Three"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "science-study",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какую привязку можно дать для 1869 года по описанию музея-архива СПбГУ?",
+            "en": "What location can be assigned for 1869 using the university museum’s description?"
+          },
+          "answer": {
+            "ru": "Казённая квартира находилась в Двенадцати коллегиях, где семья жила в 1866–1890 годах. Кабинет воссоздан по фотографиям. Положение стола в конкретный день неизвестно.",
+            "en": "The official apartment was in the Twelve Colleges building, home to the family in 1866–1890. Photographs informed the reconstruction. The desk’s position on a particular day is unknown."
+          },
+          "sources": [
+            "science-src-mflat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-caroline",
+      "title": {
+        "ru": "Почта Дарвина в Тихом океане",
+        "en": "Darwin’s Pacific mail"
+      },
+      "text": {
+        "ru": "Постройте маршрут по адресу в письме и воспоминанию о предыдущем отправлении.",
+        "en": "Map a letter’s heading and its reference to an earlier dispatch."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Три остановки в порядке плавания с различением двух писем.",
+        "en": "Three stops in sailing order distinguishing two letters."
+      },
+      "sources": [
+        "science-src-darwin-sea",
+        "science-src-darwin-log"
+      ],
+      "links": [
+        "science-bay-of-islands",
+        "science-beagle-route"
+      ],
+      "steps": [
+        {
+          "target": "science-bay-of-islands",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Где написано письмо Кэролайн DCP-LETT-289 от 27 декабря 1835 года?",
+            "en": "Where did Darwin write letter DCP-LETT-289 to Caroline on 27 December 1835?"
+          },
+          "answer": {
+            "ru": "В заливе Бей-оф-Айлендс в Новой Зеландии. В начале письма Дарвин упоминает судно, уходящее в Англию.",
+            "en": "In the Bay of Islands, New Zealand. Darwin opens by mentioning a vessel departing for England."
+          },
+          "sources": [
+            "science-src-darwin-sea"
+          ],
+          "choices": [
+            {
+              "ru": "Новая Зеландия",
+              "en": "New Zealand"
+            },
+            {
+              "ru": "Галапагосские острова",
+              "en": "Galápagos Islands"
+            },
+            {
+              "ru": "Таити",
+              "en": "Tahiti"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "science-beagle-route",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как распределить Галапагосы, Таити и Новую Зеландию и к какому участку относятся 25 дней?",
+            "en": "How do the Galápagos, Tahiti and New Zealand fit together, and which leg took 25 days?"
+          },
+          "answer": {
+            "ru": "Предыдущее письмо отправлено с Галапагосов. До Таити плыли 25 дней, там провели десять. Затем в Новой Зеландии Дарвин написал разбираемое письмо.",
+            "en": "The previous letter went from the Galápagos. The passage to Tahiti took 25 days, followed by a ten-day stay. In New Zealand Darwin wrote the letter under examination."
+          },
+          "sources": [
+            "science-src-darwin-sea",
+            "science-src-darwin-log"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-two-captains",
+      "title": {
+        "ru": "Один рейд, два журнала",
+        "en": "One roadstead, two logs"
+      },
+      "text": {
+        "ru": "Проследите, как меняется маршрут первой русской кругосветки при смене судна.",
+        "en": "Trace how the first Russian circumnavigation changes when you switch ships."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Две линии после Гавайев с подписями капитанов.",
+        "en": "Two courses beyond Hawaii with the captains identified."
+      },
+      "sources": [
+        "science-src-kru",
+        "science-src-kru-split",
+        "science-src-kru-macao",
+        "science-src-lis-book"
+      ],
+      "links": [
+        "science-nadezhda",
+        "science-neva-route"
+      ],
+      "steps": [
+        {
+          "target": "science-nadezhda",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Куда направилась «Надежда» после расхождения с «Невой» у Гавайев?",
+            "en": "Where did Nadezhda head after parting with Neva near Hawaii?"
+          },
+          "answer": {
+            "ru": "К Камчатке, затем в Японию. Крузенштерн доставил посольство Резанова в Нагасаки 26 сентября / 8 октября 1804 года.",
+            "en": "To Kamchatka and then Japan. Krusenstern brought Rezanov’s embassy to Nagasaki on 26 September / 8 October 1804."
+          },
+          "sources": [
+            "science-src-kru",
+            "science-src-kru-split"
+          ],
+          "choices": [
+            {
+              "ru": "К Камчатке",
+              "en": "Kamchatka"
+            },
+            {
+              "ru": "К Кадьяку",
+              "en": "Kodiak"
+            },
+            {
+              "ru": "К Санта-Катарине",
+              "en": "Santa Catarina"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "science-neva-route",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Где работал Лисянский в это время и в каком районе пути судов вновь сошлись?",
+            "en": "Where was Lisiansky working then, and where did the vessels’ courses converge again?"
+          },
+          "answer": {
+            "ru": "Лисянский уточнял карту берегов Кадьяка у Аляски. В 1805 году пути вновь сошлись в Южном Китае. В описаниях нужно различать Макао и Кантон.",
+            "en": "Lisiansky surveyed the coast of Kodiak off Alaska. In 1805 the routes converged again in southern China. Distinguish Macao from Canton when reading the accounts."
+          },
+          "sources": [
+            "science-src-kru-split",
+            "science-src-kru-macao",
+            "science-src-lis-book"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-faraday-beagle",
+      "title": {
+        "ru": "1831. Лондон и Плимут",
+        "en": "1831. London and Plymouth"
+      },
+      "text": {
+        "ru": "В один ряд попали музейный прибор и выход «Бигля» из порта. Установите порядок событий.",
+        "en": "Put a museum instrument and the departure of the Beagle in chronological order."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Две даты одного года и два предмета разного назначения.",
+        "en": "Two dates in the same year and two objects with distinct uses."
+      },
+      "sources": [
+        "science-src-ring",
+        "science-src-lab",
+        "science-src-darwin-log",
+        "science-src-darwin-home"
+      ],
+      "links": [
+        "science-induction",
+        "science-beagle-route"
+      ],
+      "steps": [
+        {
+          "target": "science-induction",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой день в 1831 году музей связывает с наблюдением Фарадеем электромагнитной индукции?",
+            "en": "Which day in 1831 does the museum associate with Faraday’s observation of electromagnetic induction?"
+          },
+          "answer": {
+            "ru": "29 августа. Royal Institution описывает кольцо диаметром 170 мм. Датировку наблюдения берём из истории прибора.",
+            "en": "29 August. The Royal Institution describes a ring 170 mm in diameter. The date of the observation comes from the instrument’s history."
+          },
+          "sources": [
+            "science-src-ring",
+            "science-src-lab"
+          ],
+          "choices": [
+            {
+              "ru": "27 декабря",
+              "en": "27 December"
+            },
+            {
+              "ru": "2 октября",
+              "en": "2 October"
+            },
+            {
+              "ru": "29 августа",
+              "en": "29 August"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "science-beagle-route",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой эпизод последовал зимой и чем его можно представить в витрине?",
+            "en": "What followed that winter, and which object could represent it in a display?"
+          },
+          "answer": {
+            "ru": "27 декабря из Плимута вышел «Бигль». English Heritage связывает с плаванием карманный микроскоп Дарвина в чёрном картонном футляре.",
+            "en": "The Beagle departed Plymouth on 27 December. English Heritage associates Darwin’s pocket microscope in its black cardboard case with the voyage."
+          },
+          "sources": [
+            "science-src-darwin-log",
+            "science-src-darwin-home"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-december-1898",
+      "title": {
+        "ru": "Париж и Москва в декабре 1898 года",
+        "en": "Paris and Moscow in December 1898"
+      },
+      "text": {
+        "ru": "Сравните дату заседания Академии наук и московскую премьеру Чехова с учётом календарей.",
+        "en": "Compare an Academy of Sciences meeting and Chekhov’s Moscow premiere after converting calendars."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Два декабрьских дня с обоснованием выбора французского источника.",
+        "en": "Two December dates with a reason for preferring one French source."
+      },
+      "sources": [
+        "science-src-radium",
+        "science-src-academy",
+        "science-src-espci",
+        "letters-src-seagull-mht"
+      ],
+      "links": [
+        "science-radium",
+        "letters-seagull-mht"
+      ],
+      "steps": [
+        {
+          "target": "science-radium",
+          "minutes": 5,
+          "prompt": {
+            "ru": "На какую дату в архиве Академии наук приходится заседание с сообщением об открытии радия в 1898 году?",
+            "en": "On what date does the Academy archive place the meeting reporting the discovery of radium in 1898?"
+          },
+          "answer": {
+            "ru": "26 декабря. Эта дата есть также в примечании Беккереля на с. 106. Хронология ESPCI даёт 19 декабря для объявления, что стоит отметить отдельно.",
+            "en": "26 December. Becquerel’s note on p. 106 gives the same date. The ESPCI chronology gives 19 December for the announcement, which deserves a separate note."
+          },
+          "sources": [
+            "science-src-radium",
+            "science-src-academy",
+            "science-src-espci"
+          ],
+          "choices": [
+            {
+              "ru": "19 декабря",
+              "en": "19 December"
+            },
+            {
+              "ru": "26 декабря",
+              "en": "26 December"
+            },
+            {
+              "ru": "18 июля",
+              "en": "18 July"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "letters-seagull-mht",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Почему по записи «17 декабря» можно ошибочно поставить «Чайку» раньше французского заседания?",
+            "en": "Why might a date of 17 December mistakenly put The Seagull before the French meeting?"
+          },
+          "answer": {
+            "ru": "В Москве 17 декабря по старому стилю соответствовало 29 декабря по новому. По общей шкале спектакль МХТ последовал через три дня после заседания 26 декабря.",
+            "en": "In Moscow 17 December Old Style was 29 December New Style. On a shared calendar the Moscow Art Theatre performance came three days after the meeting on the 26th."
+          },
+          "sources": [
+            "letters-src-seagull-mht",
+            "science-src-radium"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-darwin-chair",
+      "title": {
+        "ru": "Подлокотники как источник",
+        "en": "Armrests as evidence"
+      },
+      "text": {
+        "ru": "Рассмотрите следы работы Дарвина на домашнем предмете и сравните их с дорожным прибором.",
+        "en": "Read traces of Darwin’s work on a household object alongside a travelling instrument."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Две предметные этикетки с указанием наблюдаемой детали.",
+        "en": "Two object labels each supported by an observable detail."
+      },
+      "sources": [
+        "science-src-darwin-home"
+      ],
+      "links": [
+        "science-chair",
+        "science-microscope"
+      ],
+      "steps": [
+        {
+          "target": "science-chair",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какую рабочую привычку English Heritage связывает с заплатами на подлокотниках кресла?",
+            "en": "Which working habit does English Heritage associate with patches on the chair’s arms?"
+          },
+          "answer": {
+            "ru": "Дарвин клал на подлокотники обтянутую тканью доску для письма. Её края касались обивки там, где заметен ремонт.",
+            "en": "Darwin rested a cloth-covered writing board across the armrests. Its edges contacted the upholstery where repairs are visible."
+          },
+          "sources": [
+            "science-src-darwin-home"
+          ],
+          "choices": [
+            {
+              "ru": "Хранение карт в обивке",
+              "en": "Keeping maps inside the upholstery"
+            },
+            {
+              "ru": "Установка полки для книг",
+              "en": "Fitting a bookshelf"
+            },
+            {
+              "ru": "Письмо на переносной доске",
+              "en": "Writing on a portable board"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "science-microscope",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какие две мелкие детали показывают, как музей описывает переносной микроскоп?",
+            "en": "Which two details distinguish the museum’s description of the pocket microscope?"
+          },
+          "answer": {
+            "ru": "Крохотный пинцет и чёрный картонный футляр. С плаванием 1831–1836 годов музей связывает именно этот прибор. Такое происхождение для кресла потребовало бы своего доказательства.",
+            "en": "Tiny tweezers and a black cardboard case. The museum links this instrument to the 1831–1836 voyage. A similar claim for the chair would need independent evidence."
+          },
+          "sources": [
+            "science-src-darwin-home"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-turgenev",
+      "title": {
+        "ru": "Вторая фамилия на парижском титуле",
+        "en": "A second name on the Paris title page"
+      },
+      "text": {
+        "ru": "Установите связь между французским изданием и петербургской книгой Тургенева.",
+        "en": "Connect a French edition to Turgenev’s St Petersburg book."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Карточка перевода с автором, переводчиком и оригиналом.",
+        "en": "A record naming author, translator and original."
+      },
+      "sources": [
+        "letters-src-memoirs",
+        "letters-src-hunter"
+      ],
+      "links": [
+        "letters-memoirs",
+        "letters-hunter"
+      ],
+      "steps": [
+        {
+          "target": "letters-memoirs",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какую роль сыграл Эрнест Шаррьер в выпуске книги Mémoires d’un seigneur russe под шифром PG3422.Z3 C5?",
+            "en": "What role did Ernest Charrière play in Mémoires d’un seigneur russe, call number PG3422.Z3 C5?"
+          },
+          "answer": {
+            "ru": "Шаррьер перевёл текст Тургенева. Парижское издание выпустил Hachette в 1854 году.",
+            "en": "Charrière translated Turgenev’s text. Hachette published the Paris edition in 1854."
+          },
+          "sources": [
+            "letters-src-memoirs"
+          ],
+          "choices": [
+            {
+              "ru": "Переводчик",
+              "en": "Translator"
+            },
+            {
+              "ru": "Автор оригинала",
+              "en": "Author of the original"
+            },
+            {
+              "ru": "Владелец издательства",
+              "en": "Owner of the publishing firm"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "letters-hunter",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какую книгу называет примечание Библиотеки Конгресса и что описывает запись РГБ 01003600027?",
+            "en": "Which original does the Library of Congress note identify, and what does Russian State Library record 01003600027 describe?"
+          },
+          "answer": {
+            "ru": "Это «Записки охотника». В записи РГБ дана первая часть петербургского издания 1852 года объёмом 314 страниц. Объём второй части из этого числа не следует.",
+            "en": "The work is A Sportsman’s Sketches. The Russian record describes the 314-page first part of the 1852 St Petersburg edition. Its page count cannot be assigned to the second part."
+          },
+          "sources": [
+            "letters-src-hunter",
+            "letters-src-memoirs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-swan-choreography",
+      "title": {
+        "ru": "Кто автор балета на афише?",
+        "en": "Whose ballet does the playbill advertise?"
+      },
+      "text": {
+        "ru": "Прочитайте распределение ролей в московской постановке и в петербургском возобновлении.",
+        "en": "Compare artistic credits for the Moscow production and the St Petersburg revival."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Две карточки с отдельными полями для музыки и хореографии.",
+        "en": "Two production records separating music and choreography."
+      },
+      "sources": [
+        "letters-src-swan-calendar",
+        "letters-src-swan",
+        "letters-src-swan-stages"
+      ],
+      "links": [
+        "letters-swan",
+        "letters-swan-revival"
+      ],
+      "steps": [
+        {
+          "target": "letters-swan",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Кого афиша московской премьеры 1877 года называет автором балета «Лебединое озеро» в отличие от автора музыки?",
+            "en": "Whom does the 1877 Moscow playbill credit for the ballet Swan Lake separately from its composer?"
+          },
+          "answer": {
+            "ru": "Рейзингера. Музыку написал Пётр Чайковский. Формулировку афиши нужно читать с учётом разделения ролей.",
+            "en": "Reisinger. Pyotr Tchaikovsky composed the music. The playbill’s terminology makes sense when the roles are separated."
+          },
+          "sources": [
+            "letters-src-swan-calendar",
+            "letters-src-swan"
+          ],
+          "choices": [
+            {
+              "ru": "Лев Иванов",
+              "en": "Lev Ivanov"
+            },
+            {
+              "ru": "Рейзингер",
+              "en": "Reisinger"
+            },
+            {
+              "ru": "Мариус Петипа",
+              "en": "Marius Petipa"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "letters-swan-revival",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что обновить в карточке петербургского спектакля 15/27 января 1895 года?",
+            "en": "Which credits change for the St Petersburg performance of 15/27 January 1895?"
+          },
+          "answer": {
+            "ru": "Указать новую дату, Петербург и хореографов Мариуса Петипа и Льва Иванова. Композитор в обеих записях один.",
+            "en": "Enter the new date, St Petersburg and choreographers Marius Petipa and Lev Ivanov. Both records share the same composer."
+          },
+          "sources": [
+            "letters-src-swan-stages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-godunov-score",
+      "title": {
+        "ru": "Три даты «Бориса Годунова»",
+        "en": "Three dates for Boris Godunov"
+      },
+      "text": {
+        "ru": "Различите трагедию Пушкина, версию оперы и её постановку по двум каталогам.",
+        "en": "Distinguish Pushkin’s tragedy, the opera version and its staging using two catalogues."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Титульный год, редакция партитуры и первая постановка.",
+        "en": "A title-page year, a score revision and a first production."
+      },
+      "sources": [
+        "letters-src-opera",
+        "letters-src-godunov-edition"
+      ],
+      "links": [
+        "letters-opera",
+        "letters-opera-first"
+      ],
+      "steps": [
+        {
+          "target": "letters-opera",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что датирует Мариинский театр 1872 годом в описании «Бориса Годунова»?",
+            "en": "What does the Mariinsky Theatre date to 1872 in its account of Boris Godunov?"
+          },
+          "answer": {
+            "ru": "Авторскую редакцию оперы Мусоргского. Дата относится к версии произведения, которую затем услышали зрители.",
+            "en": "Mussorgsky’s own revision of the opera. This dates the version audiences later heard."
+          },
+          "sources": [
+            "letters-src-opera"
+          ],
+          "choices": [
+            {
+              "ru": "Мировую премьеру",
+              "en": "The world premiere"
+            },
+            {
+              "ru": "Печать трагедии Пушкина",
+              "en": "Printing of Pushkin’s tragedy"
+            },
+            {
+              "ru": "Авторскую редакцию оперы",
+              "en": "The composer’s revision"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "letters-opera-first",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какие записи поставить по обе стороны от 1872 года на шкале?",
+            "en": "Which entries should bracket 1872 on the timeline?"
+          },
+          "answer": {
+            "ru": "На титуле экземпляра трагедии Пушкин/2-Б-82-1 стоит 1831 год. Премьера оперы состоялась 27 января / 8 февраля 1874 года.",
+            "en": "The title page of the tragedy, copy Пушкин/2-Б-82-1, bears 1831. The opera premiered on 27 January / 8 February 1874."
+          },
+          "sources": [
+            "letters-src-opera",
+            "letters-src-godunov-edition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-inspectors",
+      "title": {
+        "ru": "Петербургский сезон 1836 года",
+        "en": "The St Petersburg season of 1836"
+      },
+      "text": {
+        "ru": "Сопоставьте две премьеры по театральным архивам и определите разницу между площадками.",
+        "en": "Compare two premieres through theatre archives and identify their venues."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Две постановки с датами и одной проверенной ролью.",
+        "en": "Two dated productions and one verified cast credit."
+      },
+      "sources": [
+        "letters-src-inspector",
+        "letters-src-glinka",
+        "letters-src-history"
+      ],
+      "links": [
+        "letters-inspector-premiere",
+        "letters-glinka-first"
+      ],
+      "steps": [
+        {
+          "target": "letters-inspector-premiere",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какую роль с 19 апреля / 1 мая 1836 года закрепляет за Иваном Сосницким архив Александринского театра?",
+            "en": "Which role does the Alexandrinsky Theatre archive list for Ivan Sosnitsky from 19 April / 1 May 1836?"
+          },
+          "answer": {
+            "ru": "Роль городничего в «Ревизоре». Дата начала совпадает с первым представлением комедии в записи 3625081.",
+            "en": "The mayor in The Government Inspector. His credited start date matches the first performance in record 3625081."
+          },
+          "sources": [
+            "letters-src-inspector"
+          ],
+          "choices": [
+            {
+              "ru": "Хлестаков",
+              "en": "Khlestakov"
+            },
+            {
+              "ru": "Городничий",
+              "en": "The mayor"
+            },
+            {
+              "ru": "Осип",
+              "en": "Osip"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "letters-glinka-first",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какое событие в Большом Каменном театре последовало в том же году?",
+            "en": "What followed at the Bolshoi Kamenny Theatre that year?"
+          },
+          "answer": {
+            "ru": "27 ноября / 9 декабря театр после перестройки открылся оперой Глинки «Жизнь за царя». До этого ради акустики изменили потолок и форму зала.",
+            "en": "On 27 November / 9 December the rebuilt theatre opened with Glinka’s A Life for the Tsar. The ceiling and auditorium shape had been altered for acoustics."
+          },
+          "sources": [
+            "letters-src-glinka",
+            "letters-src-history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-hugo-tolstoy",
+      "title": {
+        "ru": "Гернси и Москва. Два печатных следа 1868 года",
+        "en": "Guernsey and Moscow. Two printed records of 1868"
+      },
+      "text": {
+        "ru": "Сравните календарную точность афиши и книжного каталога.",
+        "en": "Compare the date precision of a playbill and a book catalogue."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Годовая пара с оговоркой о порядке событий.",
+        "en": "Two records linked by year with a note on ordering them."
+      },
+      "sources": [
+        "letters-src-miserables",
+        "letters-src-war"
+      ],
+      "links": [
+        "letters-miserables",
+        "letters-war-volume"
+      ],
+      "steps": [
+        {
+          "target": "letters-miserables",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какие дни объявлены для представлений «Отверженных» на Гернси в музейной записи 2017.0.4033?",
+            "en": "Which dates were advertised for Les Misérables on Guernsey in museum record 2017.0.4033?"
+          },
+          "answer": {
+            "ru": "6 и 7 апреля 1868 года. Афиша объявляет спектакли Королевского театра. Она сама по себе не доказывает, что оба состоялись.",
+            "en": "6 and 7 April 1868. The playbill advertises performances at the Theatre Royal. Independent evidence is needed to confirm that both took place."
+          },
+          "sources": [
+            "letters-src-miserables"
+          ],
+          "choices": [
+            {
+              "ru": "6 и 7 апреля 1868 года",
+              "en": "6 and 7 April 1868"
+            },
+            {
+              "ru": "6 и 7 апреля 2017 года",
+              "en": "6 and 7 April 2017"
+            },
+            {
+              "ru": "6 и 7 апреля 1878 года",
+              "en": "6 and 7 April 1878"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "letters-war-volume",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что позволяет сопоставить с афишей четвёртый том «Войны и мира» и почему нельзя указать, какое издание вышло первым?",
+            "en": "What links volume four of War and Peace to the playbill, and why can’t we tell which appeared first?"
+          },
+          "answer": {
+            "ru": "У московского тома на 336 страницах указан 1868 год. Месяц и день печати неизвестны. У издания в целом диапазон 1868–1869 годов.",
+            "en": "The 336-page Moscow volume is dated 1868. Its printing month and day are unknown. The edition as a whole spans 1868–1869."
+          },
+          "sources": [
+            "letters-src-war"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-raskolnikov",
+      "title": {
+        "ru": "Переулок с сокращённым названием",
+        "en": "A lane with an abbreviated name"
+      },
+      "text": {
+        "ru": "Сверьте маршрут героя Достоевского с началом романа в «Русском вестнике».",
+        "en": "Compare Dostoevsky’s fictional route with the novel’s opening in Russky Vestnik."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Карта с условной меткой и точной ссылкой на страницу романа.",
+        "en": "A map with a tentative point and a precise page reference."
+      },
+      "sources": [
+        "letters-src-crime",
+        "letters-src-tour",
+        "letters-src-map"
+      ],
+      "links": [
+        "letters-crime",
+        "letters-pawnbroker"
+      ],
+      "steps": [
+        {
+          "target": "letters-crime",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой скан соответствует первой печатной странице романа «Преступление и наказание» в «Русском вестнике»?",
+            "en": "Which scan corresponds to the opening printed page of Crime and Punishment in Russky Vestnik?"
+          },
+          "answer": {
+            "ru": "Страница 35 воспроизведена на скане 37. В первой главе названия переулка и моста даны сокращённо.",
+            "en": "Printed page 35 appears on scan 37. The first chapter abbreviates the names of the lane and bridge."
+          },
+          "sources": [
+            "letters-src-crime"
+          ],
+          "choices": [
+            {
+              "ru": "Страница 37, скан 35",
+              "en": "Page 37, scan 35"
+            },
+            {
+              "ru": "Страница 35, скан 37",
+              "en": "Page 35, scan 37"
+            },
+            {
+              "ru": "Страница 35, скан 35",
+              "en": "Page 35, scan 35"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "letters-pawnbroker",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Можно ли установить единственный дом по 730 шагам героя?",
+            "en": "Can the protagonist’s 730 steps identify a unique house?"
+          },
+          "answer": {
+            "ru": "Нет. Длина шага и выбранная дорога меняют результат. Современный адрес следует подписать как версию экскурсионного маршрута и сохранить сокращения романа отдельно.",
+            "en": "No. Stride length and route choice affect the result. Label the modern address as an interpretation from the tour and record the novel’s abbreviations separately."
+          },
+          "sources": [
+            "letters-src-tour",
+            "letters-src-crime",
+            "letters-src-map"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-gogol-cities",
+      "title": {
+        "ru": "Два тома и два адреса Гоголя",
+        "en": "Gogol’s two volumes and two addresses"
+      },
+      "text": {
+        "ru": "Проверьте римскую и московскую точки на карте «Мёртвых душ».",
+        "en": "Check the Rome and Moscow locations on a map of Dead Souls."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "География работы с рукописью и факт о печати первого тома.",
+        "en": "Manuscript locations and one fact about printing volume one."
+      },
+      "sources": [
+        "letters-src-gogol",
+        "letters-src-rome",
+        "letters-src-nikitsky",
+        "letters-src-souls"
+      ],
+      "links": [
+        "letters-rome",
+        "letters-nikitsky"
+      ],
+      "steps": [
+        {
+          "target": "letters-rome",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какое утверждение о римском адресе подтверждают выбранные источники?",
+            "en": "Which statement about the Rome location is supported by the sources?"
+          },
+          "answer": {
+            "ru": "Во время поездок в Рим Гоголь работал над первым томом. Распределение текста между квартирами по этим данным восстановить нельзя.",
+            "en": "Gogol worked on volume one during visits to Rome. The sources cannot allocate individual passages to specific apartments."
+          },
+          "sources": [
+            "letters-src-gogol",
+            "letters-src-rome"
+          ],
+          "choices": [
+            {
+              "ru": "В Риме шла работа над первым томом",
+              "en": "Gogol worked on volume one in Rome"
+            },
+            {
+              "ru": "Там напечатали тираж второго тома",
+              "en": "Volume two was printed there"
+            },
+            {
+              "ru": "Там сохранился полный автограф второго тома",
+              "en": "The complete volume-two manuscript survives there"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "letters-nikitsky",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Почему московский дом на Никитском бульваре нельзя назвать местом подготовки тиража 1842 года по факту проживания Гоголя?",
+            "en": "Why does Gogol’s residence on Nikitsky Boulevard fail to place preparation of the 1842 printing there?"
+          },
+          "answer": {
+            "ru": "2400 экземпляров вышли в 1842 году. Гоголь жил здесь в 1848–1852 годах и работал над вторым томом. Между изданием и переездом прошло шесть лет.",
+            "en": "The 2,400 copies appeared in 1842. Gogol lived here in 1848–1852 and worked on volume two. Six years separated publication and the move."
+          },
+          "sources": [
+            "letters-src-nikitsky",
+            "letters-src-souls"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-dostoevsky-new-year",
+      "title": {
+        "ru": "Новый год между стилями",
+        "en": "A new year between calendars"
+      },
+      "text": {
+        "ru": "Сверьте две опубликованные даты одного зимнего эпизода в жизни Достоевского.",
+        "en": "Reconcile two published dates for a winter episode in Dostoevsky’s life."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Протокол календарной проверки и начало омского периода.",
+        "en": "A calendar calculation and the start of the Omsk period."
+      },
+      "sources": [
+        "letters-src-dostoevsky",
+        "letters-src-dost-years",
+        "letters-src-omsk"
+      ],
+      "links": [
+        "letters-sentence",
+        "letters-omsk-start"
+      ],
+      "steps": [
+        {
+          "target": "letters-sentence",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какая дата получается из 22 декабря 1849 года при прибавлении 12 суток?",
+            "en": "What date results from adding twelve days to 22 December 1849?"
+          },
+          "answer": {
+            "ru": "3 января 1850 года, как на слайде 11 Президентской библиотеки. В музейной хронологии есть вариант 2 января. Разница требует редакционного примечания.",
+            "en": "3 January 1850, as on Presidential Library slide 11. The museum chronology also gives 2 January. Flag the discrepancy in an editorial note."
+          },
+          "sources": [
+            "letters-src-dostoevsky",
+            "letters-src-dost-years"
+          ],
+          "choices": [
+            {
+              "ru": "2 января 1850 года",
+              "en": "2 January 1850"
+            },
+            {
+              "ru": "4 января 1850 года",
+              "en": "4 January 1850"
+            },
+            {
+              "ru": "3 января 1850 года",
+              "en": "3 January 1850"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "letters-omsk-start",
+          "minutes": 5,
+          "prompt": {
+            "ru": "С каким днём легко спутать январскую дату плаца, если забыть указать стиль?",
+            "en": "Which January date might be confused with the parade-ground episode if calendar style is omitted?"
+          },
+          "answer": {
+            "ru": "Прибытие в Омскую крепость датировано 23 января по старому стилю, или 4 февраля 1850 года по новому. Это уже другой город и другой эпизод.",
+            "en": "Arrival at Omsk Fortress was on 23 January Old Style, or 4 February 1850 New Style. That is a different event in a different city."
+          },
+          "sources": [
+            "letters-src-dost-years",
+            "letters-src-omsk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-seagull-stage",
+      "title": {
+        "ru": "Где встречали московскую «Чайку»?",
+        "en": "Where did Moscow welcome The Seagull?"
+      },
+      "text": {
+        "ru": "Сравните начало работы труппы, её первую «Чайку» и переезд в Камергерский переулок.",
+        "en": "Compare the company’s opening, its first Seagull and the move to Kamergersky Lane."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Театральная афиша с исправленным адресом и пояснением.",
+        "en": "A corrected theatre address and a note explaining the change."
+      },
+      "sources": [
+        "letters-src-garden",
+        "letters-src-seagull-mht",
+        "institutions-src-mht",
+        "letters-src-mht"
+      ],
+      "links": [
+        "letters-mht-stage",
+        "letters-move"
+      ],
+      "steps": [
+        {
+          "target": "letters-mht-stage",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Куда направить зрителя на московскую премьеру «Чайки» в 1898 году?",
+            "en": "Where should a visitor go for the 1898 Moscow premiere of The Seagull?"
+          },
+          "answer": {
+            "ru": "В сад «Эрмитаж» на Каретном Ряду, 3. Первые четыре сезона труппа арендовала сцену в саду.",
+            "en": "To the Hermitage Garden at 3 Karetny Ryad. The company rented the garden stage for its first four seasons."
+          },
+          "sources": [
+            "letters-src-garden",
+            "letters-src-seagull-mht"
+          ],
+          "choices": [
+            {
+              "ru": "Каретный Ряд, 3",
+              "en": "3 Karetny Ryad"
+            },
+            {
+              "ru": "Камергерский переулок, 3",
+              "en": "3 Kamergersky Lane"
+            },
+            {
+              "ru": "Набережная Мойки, 12",
+              "en": "12 Moika Embankment"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "letters-move",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какие пьесы обозначают открытие сезона 1898 года и начало работы в новом здании в 1902 году?",
+            "en": "Which plays marked the opening of the 1898 season and the start in the new building in 1902?"
+          },
+          "answer": {
+            "ru": "В саду открыли сезон «Царём Фёдором Иоанновичем». В перестроенном здании в Камергерском переулке 26 октября / 8 ноября 1902 года сыграли «Мещан» Горького.",
+            "en": "Tsar Fyodor Ioannovich opened the season in the garden. Gorky’s The Philistines was performed in the remodelled building on Kamergersky Lane on 26 October / 8 November 1902."
+          },
+          "sources": [
+            "institutions-src-mht",
+            "letters-src-mht",
+            "letters-src-garden"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-guernsey-photo",
+      "title": {
+        "ru": "Стеклянная комната Виктора Гюго",
+        "en": "Victor Hugo’s glass room"
+      },
+      "text": {
+        "ru": "Оцените, насколько поздняя фотография помогает восстановить кабинет изгнанника.",
+        "en": "Assess how far a later photograph can help reconstruct the exile’s workroom."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Подпись к снимку с верхней границей датировки.",
+        "en": "An image caption specifying the latest possible date."
+      },
+      "sources": [
+        "letters-src-attic",
+        "letters-src-hugo",
+        "letters-src-lookout"
+      ],
+      "links": [
+        "letters-lookout",
+        "letters-hauteville"
+      ],
+      "steps": [
+        {
+          "target": "letters-lookout",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как каталог ограничивает дату альбуминового отпечатка 3757 с видом Отвиль-Хауса?",
+            "en": "How does the catalogue date albumen print 3757 showing Hauteville House?"
+          },
+          "answer": {
+            "ru": "XX век, до 1927 года. Автор снимка неизвестен. Превращать верхнюю границу в точный год съёмки нельзя.",
+            "en": "Twentieth century, before 1927. The photographer is unidentified. An upper bound cannot be treated as a precise exposure year."
+          },
+          "sources": [
+            "letters-src-attic"
+          ],
+          "choices": [
+            {
+              "ru": "Точно 1927 год",
+              "en": "Precisely 1927"
+            },
+            {
+              "ru": "XX век, до 1927 года",
+              "en": "Twentieth century, before 1927"
+            },
+            {
+              "ru": "С 1856 по 1870 год",
+              "en": "1856–1870"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "letters-hauteville",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что помешает использовать этот снимок как единственное доказательство облика комнаты при Гюго?",
+            "en": "Why is this image insufficient on its own to reconstruct the room as Hugo knew it?"
+          },
+          "answer": {
+            "ru": "Гюго жил в доме во время изгнания с 1856 по 1870 год. Поздний снимок показывает надстройку. Для деталей интерьера нужны свидетельства времени проживания.",
+            "en": "Hugo lived here in exile from 1856 to 1870. The later image shows the rooftop structure. Interior details call for evidence from his years in residence."
+          },
+          "sources": [
+            "letters-src-hugo",
+            "letters-src-lookout",
+            "letters-src-attic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-turner-question",
+      "title": {
+        "ru": "Вопросительный знак рядом с Рёскином",
+        "en": "A question mark beside Ruskin"
+      },
+      "text": {
+        "ru": "Разберите запись Британского музея о карандашном листе из альбома Тёрнера.",
+        "en": "Read the British Museum entry for a graphite leaf from a Turner sketchbook."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Надёжное имя дарителя и две атрибуции с оговорками.",
+        "en": "A confirmed donor and two qualified attributions."
+      },
+      "sources": [
+        "institutions-src-leaf"
+      ],
+      "links": [
+        "institutions-leaf"
+      ],
+      "steps": [
+        {
+          "target": "institutions-leaf",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Кого музей уверенно называет дарителем листа 1946,1109.4 на странице 267 каталога?",
+            "en": "Whom does the museum identify as the donor of sheet 1946,1109.4 on catalogue page 267?"
+          },
+          "answer": {
+            "ru": "Александра Джозефа Финберга. Имя Джона Рёскина сопровождается вопросительным знаком в сведениях о прежнем владельце.",
+            "en": "Alexander Joseph Finberg. John Ruskin’s name carries a question mark in the earlier ownership field."
+          },
+          "sources": [
+            "institutions-src-leaf"
+          ],
+          "choices": [
+            {
+              "ru": "Джон Рёскин",
+              "en": "John Ruskin"
+            },
+            {
+              "ru": "Уильям Тёрнер",
+              "en": "J. M. W. Turner"
+            },
+            {
+              "ru": "Александр Джозеф Финберг",
+              "en": "Alexander Joseph Finberg"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "institutions-leaf",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какую вторую оговорку важно перенести из записи PDB10147 в описание сюжета?",
+            "en": "Which further qualification in record PDB10147 should be retained in the subject description?"
+          },
+          "answer": {
+            "ru": "Под вопросом и определение места как причала. Лодка и подъёмные механизмы дают основания для такого прочтения, конкретный порт остаётся неизвестным.",
+            "en": "The identification of a quay is tentative too. A boat and lifting equipment suggest that reading, but the specific harbour remains unknown."
+          },
+          "sources": [
+            "institutions-src-leaf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-monet-invoice",
+      "title": {
+        "ru": "Сколько заплатил Морозов?",
+        "en": "How much did Morozov pay?"
+      },
+      "text": {
+        "ru": "Проверьте, позволяет ли помета в каталоге торговца установить окончательную цену картины Моне.",
+        "en": "Test whether a mark in a dealer’s catalogue can establish the final price of a Monet."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "source",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Строка покупки с открытой суммой и запрос в архив.",
+        "en": "A purchase entry with an unresolved amount and an archival request."
+      },
+      "sources": [
+        "collectors-archive",
+        "collectors-new-b",
+        "collectors-old",
+        "collectors-year"
+      ],
+      "links": [
+        "collectors-trail-boulevard",
+        "collectors-discrepancy"
+      ],
+      "steps": [
+        {
+          "target": "collectors-trail-boulevard",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Что подтверждает отметка у позиции № 7 каталога Дюран-Рюэля в марте 1906 года?",
+            "en": "What does the mark at no. 7 in Durand-Ruel’s March 1906 catalogue establish?"
+          },
+          "answer": {
+            "ru": "Морозов отметил работу среди семнадцати картин Моне из собрания Фора. Это свидетельство интереса. Покупка относится к 1907 году.",
+            "en": "Morozov marked the work among seventeen Monets from Faure’s collection. It records interest. The purchase dates to 1907."
+          },
+          "sources": [
+            "collectors-archive",
+            "collectors-new-b"
+          ],
+          "choices": [
+            {
+              "ru": "Полную оплату в марте",
+              "en": "Full payment in March"
+            },
+            {
+              "ru": "Интерес к картине",
+              "en": "Interest in the painting"
+            },
+            {
+              "ru": "Доставку в Москву в марте",
+              "en": "Delivery to Moscow in March"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "collectors-discrepancy",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какие суммы нужно сверить и какой документ поможет установить цену?",
+            "en": "Which amounts need checking, and what document might establish the price?"
+          },
+          "answer": {
+            "ru": "Публикации дают 25 000, 40 000 и 50 000 франков. Для цены сделки нужен оплаченный счёт или бухгалтерская запись 1907 года. До сверки оставьте сумму открытой.",
+            "en": "Accounts give 25,000, 40,000 and 50,000 francs. A receipted invoice or a ledger entry for 1907 could establish payment. Leave the amount open pending verification."
+          },
+          "sources": [
+            "collectors-new-b",
+            "collectors-old",
+            "collectors-year",
+            "collectors-archive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-starry",
+      "title": {
+        "ru": "Дневная работа над ночным небом",
+        "en": "Painting a night sky by day"
+      },
+      "text": {
+        "ru": "Сравните наблюдение из окна в Сен-Реми, работу над холстом и музейную биографию картины.",
+        "en": "Compare the view from Saint-Rémy, the painting process and the museum history."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Подпись к композиции и разбор номера MoMA.",
+        "en": "A note on composition and an explanation of the MoMA number."
+      },
+      "sources": [
+        "art-src-starry",
+        "art-src-loan"
+      ],
+      "links": [
+        "art-starry",
+        "art-trail-starry"
+      ],
+      "steps": [
+        {
+          "target": "art-starry",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какую деталь композиции «Звёздной ночи» Ван Гог придвинул к зрителю?",
+            "en": "Which element did Van Gogh bring closer to the viewer in The Starry Night?"
+          },
+          "answer": {
+            "ru": "Кипарис. Художник наблюдал небо перед рассветом и работал над картиной днём. Композиция сочетает наблюдение и авторское решение.",
+            "en": "The cypress. The artist observed the sky before dawn and painted by day. The composition combines observation and artistic choice."
+          },
+          "sources": [
+            "art-src-starry"
+          ],
+          "choices": [
+            {
+              "ru": "Железнодорожный вокзал",
+              "en": "Railway station"
+            },
+            {
+              "ru": "Корабельную мачту",
+              "en": "Ship’s mast"
+            },
+            {
+              "ru": "Кипарис",
+              "en": "Cypress"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "art-trail-starry",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Почему номер 472.1941 не опровергает свидетельство о показе картины в 1937 году?",
+            "en": "Why is number 472.1941 compatible with a showing of the painting in 1937?"
+          },
+          "answer": {
+            "ru": "В январе 1937 года полотно добавили к заключительному показу выставки. MoMA приобрёл его в 1941 году по обмену с галереей Поля Розенберга.",
+            "en": "The painting joined the final exhibition showing in January 1937. MoMA acquired it in 1941 through an exchange with Paul Rosenberg’s gallery."
+          },
+          "sources": [
+            "art-src-starry",
+            "art-src-loan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-harbour",
+      "title": {
+        "ru": "Солнце над аванпортом",
+        "en": "Sun over the outer harbour"
+      },
+      "text": {
+        "ru": "Разделите историю изображения, музейную датировку и появление названия у Моне.",
+        "en": "Separate the making, museum dating and naming of Monet’s painting."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "culture",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Краткий комментарий к поздним дополнениям и выставочному каталогу.",
+        "en": "A note on late additions and the exhibition catalogue."
+      },
+      "sources": [
+        "art-src-impression",
+        "art-src-levoyage"
+      ],
+      "links": [
+        "art-impression",
+        "art-trail-impression"
+      ],
+      "steps": [
+        {
+          "target": "art-impression",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какие детали Моне, по описанию музея, добавил в конце работы над картиной «Впечатление. Восход солнца»?",
+            "en": "Which details did Monet add in the final stages of Impression, Sunrise, according to the museum?"
+          },
+          "answer": {
+            "ru": "Лодки переднего плана, оранжевое солнце и отражение на воде. Эти детали связывают передний план с туманной далью.",
+            "en": "The foreground boats, orange sun and its reflection. These details connect the foreground with the misty distance."
+          },
+          "sources": [
+            "art-src-impression"
+          ],
+          "choices": [
+            {
+              "ru": "Лодки, солнце и отражение",
+              "en": "Boats, sun and reflection"
+            },
+            {
+              "ru": "Только трубы и портовые краны",
+              "en": "Only chimneys and harbour cranes"
+            },
+            {
+              "ru": "Только дальние мачты",
+              "en": "Only distant masts"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "art-trail-impression",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как связать отметку «72» с выставочной историей 1874 года?",
+            "en": "How does the mark “72” relate to the 1874 exhibition history?"
+          },
+          "answer": {
+            "ru": "Музей датирует вид Гавра 1872 годом и указывает на позднее нанесение даты. Название закрепилось в каталоге парижской выставки 1874 года.",
+            "en": "The museum dates the Le Havre view to 1872 and records that the date was added later. The title entered the catalogue of the 1874 Paris exhibition."
+          },
+          "sources": [
+            "art-src-impression",
+            "art-src-levoyage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-delacroix-map",
+      "title": {
+        "ru": "Где укрывали «Свободу»?",
+        "en": "Where did Liberty find shelter?"
+      },
+      "text": {
+        "ru": "Отделите перемещения картины Делакруа от истории её владельцев.",
+        "en": "Distinguish the travels of Delacroix’s painting from changes in ownership."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Маршрут эвакуаций и одна неподтверждённая выставочная остановка.",
+        "en": "An evacuation route and one unconfirmed exhibition stop."
+      },
+      "sources": [
+        "art-src-liberty"
+      ],
+      "links": [
+        "art-trail-liberty",
+        "art-liberty"
+      ],
+      "steps": [
+        {
+          "target": "art-trail-liberty",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Куда полотно RF 129 вывезли во время Первой мировой войны?",
+            "en": "Where was RF 129 evacuated during the First World War?"
+          },
+          "answer": {
+            "ru": "В Тулузу. Шамбор и Сурш относятся к эвакуации в годы Второй мировой войны. Эти перемещения указаны в истории картины в каталоге Лувра.",
+            "en": "To Toulouse. Chambord and Sourches belong to the evacuation during the Second World War. The Louvre catalogue records these movements."
+          },
+          "sources": [
+            "art-src-liberty"
+          ],
+          "choices": [
+            {
+              "ru": "Шамбор",
+              "en": "Chambord"
+            },
+            {
+              "ru": "Сурш",
+              "en": "Sourches"
+            },
+            {
+              "ru": "Тулуза",
+              "en": "Toulouse"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "art-liberty",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Почему Лион 1848–1849 годов требует иной метки на карте, чем Шамбор 1939 года?",
+            "en": "Why does Lyon in 1848–1849 require a different map symbol from Chambord in 1939?"
+          },
+          "answer": {
+            "ru": "Для показа в Лионе подтверждена выдача картины Альфонсу Жаму, прибытие в зал остаётся открытым. Перевозка в Шамбор документирована.",
+            "en": "Release to Alphonse Jame for a proposed Lyon showing is recorded, while arrival in the gallery remains unconfirmed. Transfer to Chambord is documented."
+          },
+          "sources": [
+            "art-src-liberty"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-saint-lazare",
+      "title": {
+        "ru": "С вокзала в музей на вокзале",
+        "en": "From a station to a museum in a station"
+      },
+      "text": {
+        "ru": "Проследите перемещения одного из вокзальных видов Моне по выставочным номерам.",
+        "en": "Trace a single Monet station view using exhibition numbers."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "map",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Карта Парижа, Нью-Йорка и Москвы с одним инвентарным номером.",
+        "en": "A Paris, New York and Moscow map tied to one inventory number."
+      },
+      "sources": [
+        "institutions-src-pushkin-museum-3"
+      ],
+      "links": [
+        "institutions-rail",
+        "institutions-trail-rail"
+      ],
+      "steps": [
+        {
+          "target": "institutions-rail",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой инвентарный номер в Орсе у горизонтального вида вокзала Сен-Лазар размером 75 × 105 см?",
+            "en": "Which identifier belongs to the horizontal 75 × 105 cm view of Saint-Lazare station at Orsay?"
+          },
+          "answer": {
+            "ru": "RF 2775. Подпись Моне находится справа внизу. Размер и подпись помогают различать холсты серии.",
+            "en": "RF 2775. Monet’s signature is at lower right. Dimensions and signature help distinguish canvases in the series."
+          },
+          "sources": [
+            "institutions-src-pushkin-museum-3"
+          ],
+          "choices": [
+            {
+              "ru": "RF 2775",
+              "en": "RF 2775"
+            },
+            {
+              "ru": "RF 129",
+              "en": "RF 129"
+            },
+            {
+              "ru": "RF 676",
+              "en": "RF 676"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "institutions-trail-rail",
+          "minutes": 5,
+          "prompt": {
+            "ru": "К каким городам относятся выставочные номера 97, 203 и 56?",
+            "en": "Which cities correspond to exhibition numbers 97, 203 and 56?"
+          },
+          "answer": {
+            "ru": "Париж 1877 года, Нью-Йорк 1886-го, Москва 1971-го соответственно. В Орсе картина поступила в 1986 году. Вокзал на холсте и здание музея — разные места.",
+            "en": "Paris in 1877, New York in 1886 and Moscow in 1971 respectively. The painting entered Orsay in 1986. The station pictured and the museum building are distinct sites."
+          },
+          "sources": [
+            "institutions-src-pushkin-museum-3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-turner-bequest",
+      "title": {
+        "ru": "Флаг, выставка и завещание Тёрнера",
+        "en": "A flag, an exhibition and Turner’s bequest"
+      },
+      "text": {
+        "ru": "Проверьте, какую дату даёт первый показ «Темерера», а какую запись о поступлении.",
+        "en": "Distinguish the first exhibition date of The Fighting Temeraire from its acquisition date."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Две даты с номерами и деталь для узнавания полотна.",
+        "en": "Two dates with identifiers and a visual clue to the painting."
+      },
+      "sources": [
+        "art-src-temeraire",
+        "art-src-egerton"
+      ],
+      "links": [
+        "art-temeraire",
+        "art-trail-temeraire"
+      ],
+      "steps": [
+        {
+          "target": "art-temeraire",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой год Национальная галерея указывает для поступления NG524 по завещанию Тёрнера?",
+            "en": "Which year does the National Gallery give for acquisition of NG524 through the Turner Bequest?"
+          },
+          "answer": {
+            "ru": "1856 год. На картине легко узнать тёмный буксир с флагом рядом с почти белым парусником.",
+            "en": "1856. The dark tug with its flag beside the almost white sailing ship makes the painting easy to recognise."
+          },
+          "sources": [
+            "art-src-temeraire"
+          ],
+          "choices": [
+            {
+              "ru": "1839",
+              "en": "1839"
+            },
+            {
+              "ru": "1856",
+              "en": "1856"
+            },
+            {
+              "ru": "1910",
+              "en": "1910"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "art-trail-temeraire",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Где впервые выставляли работу и почему выставочный номер не свидетельствует о продаже?",
+            "en": "Where was the work first shown, and why does an exhibition number fail to establish a sale?"
+          },
+          "answer": {
+            "ru": "В 1839 году картину показали в Королевской академии под № 43. По данным галереи, Тёрнер хранил её до конца жизни. До поступления прошло 17 лет с первой выставки.",
+            "en": "The Royal Academy showed it as no. 43 in 1839. The gallery records that Turner kept it until his death. Acquisition came seventeen years after the first exhibition."
+          },
+          "sources": [
+            "art-src-egerton",
+            "art-src-temeraire"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-krusenstern-volume",
+      "title": {
+        "ru": "После возвращения в Кронштадт",
+        "en": "After returning to Kronstadt"
+      },
+      "text": {
+        "ru": "Разберите, как в одной библиотечной записи встречаются годы плавания, печати и следы позднейшего хранения.",
+        "en": "Separate voyage years, printing and later marks of custody in a library record."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "chronology",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Хронология экспедиции и описание конкретного экземпляра.",
+        "en": "An expedition chronology and copy-specific description."
+      },
+      "sources": [
+        "science-src-krubook",
+        "science-src-kru",
+        "science-src-kru-rgo"
+      ],
+      "links": [
+        "science-kru-book",
+        "science-circumnavigation"
+      ],
+      "steps": [
+        {
+          "target": "science-kru-book",
+          "minutes": 5,
+          "prompt": {
+            "ru": "В каком году Морская типография выпустила первую часть книги Крузенштерна под шифром РНБ 103/103 (ч.1)?",
+            "en": "When did the Naval Press issue part one of Krusenstern’s book, NLR shelfmark 103/103 (ч.1)?"
+          },
+          "answer": {
+            "ru": "В 1809 году. У этого тома есть экслибрис Владимира Орлова-Давыдова и круглые штампы на страницах 33 и 388.",
+            "en": "In 1809. This volume bears Vladimir Orlov-Davydov’s bookplate and round stamps on pages 33 and 388."
+          },
+          "sources": [
+            "science-src-krubook"
+          ],
+          "choices": [
+            {
+              "ru": "1809",
+              "en": "1809"
+            },
+            {
+              "ru": "1803",
+              "en": "1803"
+            },
+            {
+              "ru": "1806",
+              "en": "1806"
+            }
+          ],
+          "correct": 0
+        },
+        {
+          "target": "science-circumnavigation",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Как соотносятся даты в заглавии с годом печати и можно ли датировать ими штампы?",
+            "en": "How do dates in the title relate to the imprint, and can they date the stamps?"
+          },
+          "answer": {
+            "ru": "Годы 1803–1806 обозначают плавание. Первая часть вышла через три календарных года после возвращения. Датировать штампы по годам плавания нельзя.",
+            "en": "1803–1806 denotes the voyage. Part one appeared three calendar years after the return. The voyage dates cannot date the library stamps."
+          },
+          "sources": [
+            "science-src-kru",
+            "science-src-kru-rgo",
+            "science-src-krubook"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-salon-1831",
+      "title": {
+        "ru": "Парижский Салон и петербургский титул",
+        "en": "The Paris Salon and a St Petersburg title page"
+      },
+      "text": {
+        "ru": "Сведите в одном году выставочную запись Делакруа и книжную запись Пушкина.",
+        "en": "Place a Delacroix exhibition and a Pushkin imprint in the same year."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Два номера разных систем и предел точности их сравнения.",
+        "en": "Two different numbering systems and a limit on comparing their dates."
+      },
+      "sources": [
+        "art-src-liberty",
+        "letters-src-godunov-edition"
+      ],
+      "links": [
+        "art-trail-liberty",
+        "letters-boris-edition"
+      ],
+      "steps": [
+        {
+          "target": "art-trail-liberty",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Под каким номером «Свобода, ведущая народ» значилась в парижском Салоне, открывшемся 1 мая 1831 года?",
+            "en": "Which number identified Liberty Leading the People at the Paris Salon opening on 1 May 1831?"
+          },
+          "answer": {
+            "ru": "№ 511. В августе государство купило картину за 3000 франков. Выставочная запись и платёж относятся к разным эпизодам.",
+            "en": "No. 511. In August the state bought the painting for 3,000 francs. The exhibition entry and payment record represent distinct events."
+          },
+          "sources": [
+            "art-src-liberty"
+          ],
+          "choices": [
+            {
+              "ru": "2926",
+              "en": "2926"
+            },
+            {
+              "ru": "RF 129",
+              "en": "RF 129"
+            },
+            {
+              "ru": "511",
+              "en": "511"
+            }
+          ],
+          "correct": 2
+        },
+        {
+          "target": "letters-boris-edition",
+          "minutes": 5,
+          "prompt": {
+            "ru": "У какого экземпляра «Бориса Годунова» тот же год на титуле и что известно о его сохранности?",
+            "en": "Which copy of Boris Godunov bears the same title-page year, and what is known about its condition?"
+          },
+          "answer": {
+            "ru": "У «Бориса Годунова» в РНБ, Пушкин/2-Б-82-1, отсутствует обложка. Титул даёт 1831 год. Этого недостаточно, чтобы поставить выпуск книги до или после открытия Салона.",
+            "en": "The NLR copy of Boris Godunov, Пушкин/2-Б-82-1, lacks its cover. The title page gives 1831. That alone cannot place publication before or after the Salon opening."
+          },
+          "sources": [
+            "letters-src-godunov-edition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forensic-pompeii-museum",
+      "title": {
+        "ru": "Картина старше музея",
+        "en": "A painting older than its museum"
+      },
+      "text": {
+        "ru": "Сопоставьте путь «Последнего дня Помпеи» и историю учреждения Русского музея.",
+        "en": "Compare the journey of The Last Day of Pompeii with the founding history of the Russian Museum."
+      },
+      "grade": "U",
+      "basis": "authored-scenario",
+      "mode": "source-forensics",
+      "skill": "sync",
+      "age": "14+",
+      "minutes": 10,
+      "outcome": {
+        "ru": "Разделённые даты учреждения музея, поступления картины и публичного открытия.",
+        "en": "Distinct dates for founding, acquisition and public opening."
+      },
+      "sources": [
+        "institutions-src-russian-museum",
+        "institutions-src-russian-museum-2",
+        "art-src-pompeii"
+      ],
+      "links": [
+        "inst-russian-museum",
+        "art-trail-pompeii"
+      ],
+      "steps": [
+        {
+          "target": "inst-russian-museum",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой год относится к указу об учреждении Русского музея в Михайловском дворце?",
+            "en": "Which year dates the decree establishing the Russian Museum at the Mikhailovsky Palace?"
+          },
+          "answer": {
+            "ru": "Указ Николая II относится к 13/25 апреля 1895 года. Затем во дворце готовили помещения для коллекции.",
+            "en": "Nicholas II’s decree dates to 13/25 April 1895. The palace rooms were then prepared for the collection."
+          },
+          "sources": [
+            "institutions-src-russian-museum",
+            "institutions-src-russian-museum-2"
+          ],
+          "choices": [
+            {
+              "ru": "1897",
+              "en": "1897"
+            },
+            {
+              "ru": "1895",
+              "en": "1895"
+            },
+            {
+              "ru": "1898",
+              "en": "1898"
+            }
+          ],
+          "correct": 1
+        },
+        {
+          "target": "art-trail-pompeii",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Какой этап пути картины Брюллова совпал с перестройкой Михайловского дворца и что происходило в Париже шестью десятилетиями ранее?",
+            "en": "Which stage of the painting’s journey coincided with remodelling the Mikhailovsky Palace, and what happened in Paris six decades earlier?"
+          },
+          "answer": {
+            "ru": "Из Императорского Эрмитажа картина поступила в 1897 году, до открытия в 1898-м. В Лувре в 1834 году она участвовала во временной выставке и принесла художнику золотую медаль.",
+            "en": "The painting arrived from the Imperial Hermitage in 1897, before the 1898 opening. Its Louvre appearance in 1834 was a temporary exhibition that won the artist a gold medal."
+          },
+          "sources": [
+            "art-src-pompeii",
+            "institutions-src-russian-museum-2"
           ]
         }
       ]

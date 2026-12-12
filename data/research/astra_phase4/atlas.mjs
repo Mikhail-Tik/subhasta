@@ -1,6 +1,6 @@
 /* Pure ES module. Bundle the JSON imports at integration time or
  * inject decoded modules. No global registration, storage or map dependency. */
-export const modules = Object.freeze(['art','collectors','science','letters','state','institutions','sandbox_primitives', 'exam_mappings', 'exam_quests', 'city_walks', 'painting_evidence']);
+export const modules = Object.freeze(['art','collectors','science','letters','state','institutions','sandbox_primitives', 'exam_mappings', 'exam_quests', 'city_walks', 'painting_evidence', 'regions', 'regional_alignment']);
 export const kinds = Object.freeze(['actors','artifacts','places','institutions','events','provenance_trails','walking_routes','mappings','quest_hooks']);
 const pick = (v, lang) => typeof v === 'string' ? v : v?.[lang] ?? '';
 const freeze = obj => {
@@ -105,7 +105,7 @@ export function makeAtlas(packs) {
   const match = new Map();
   for (const card of [...list('quest_hooks'), ...list('walking_routes')]) {
     if (!card.skill) continue;
-    const ids = new Set([...(card.links??[]), ...card.steps.flatMap(s=>[s.target,s.place,...(s.links??[])])].filter(Boolean));
+    const ids = new Set([card.id,...(card.links??[]), ...card.steps.flatMap(s=>[s.target,s.place,...(s.links??[])])].filter(Boolean));
     const candidates = list('mappings').filter(m=>m.skill===card.skill).map(m=>({
       mapping:m, shared:m.links.filter(id=>ids.has(id))
     })).sort((a,b)=>b.shared.length-a.shared.length);
@@ -125,7 +125,7 @@ export function makeAtlas(packs) {
   }
   function examLinks(id) { get(id); return match.get(id)??[]; }
   function evidence(id) { get(id); return evidenceById.get(id)??null; }
-  // A composition stores references. The answer key remains in the teacher module.
+  // A composition stores references. Answer keys in the research files stay out of exports.
   function canCompose(id) {
     const r=get(id);
     return categories.get(id)==='quest_hooks' || (categories.get(id)==='walking_routes'
@@ -156,6 +156,8 @@ export function makeAtlas(packs) {
           && data.steps.length>=2 && data.steps.length<=50,'Invalid itinerary');
         items=data.steps.map(check);
       },
+      // Expose only safe references even for a single unfinished stop.
+      references() {return items.map(check);},
       // Check one attempt locally. No answers, attempts or identity enter the route file.
       assess(i, choice, lang='ru') {
         position(i);
@@ -171,6 +173,12 @@ export function makeAtlas(packs) {
           const task=x.template ? get(x.template).steps[x.index] : null;
           const card={target:r.id,title:pick(r.title,lang),prompt:task ? pick(task.prompt,lang) : x.prompt,
             sources:(task?.sources ?? r.sources).map(source)};
+          if(task?.minutes)card.minutes=task.minutes;
+          if(task && categories.get(x.template)==='walking_routes'){
+            card.stopTitle=pick(task.title,lang);
+            card.instructions=pick(task.text,lang);
+            card.pin=stops(x.template)[x.index].pin;
+          }
           if (task?.choices) card.choices=task.choices.map(o=>pick(o,lang));
           if (teacher && task) card.answer=pick(task.answer,lang);
           return card;

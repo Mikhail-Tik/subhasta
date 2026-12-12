@@ -239,6 +239,13 @@
       "locator": "Инв. РС-1825. Эскиз 1920 года. Номер и год создания имеют разное значение.",
       "url": "https://rusmuseumvrm.ru/data/collections/drawings/rs-1825/index.php",
       "access": "indexed"
+    },
+    {
+      "id": "walk-src-landing",
+      "title": "Visit Petersburg · Сфинксы на Университетской набережной",
+      "url": "https://visit-petersburg.ru/leisure/places/sfinksy-na-universitetskoy-naberezhnoy/",
+      "locator": "Местоположение пары сфинксов на пристани. Геопривязка ориентировочная.",
+      "access": "opened"
     }
   ],
   "places": [
@@ -590,6 +597,35 @@
         "art-unknown"
       ],
       "grade": "S"
+    },
+    {
+      "id": "walk-sphinx-landing",
+      "title": {
+        "ru": "Пристань со сфинксами",
+        "en": "The landing with sphinxes"
+      },
+      "text": {
+        "ru": "Повернитесь спиной к реке. Сравните линию пристани с портиком Академии перед вами. Точка на карте обозначает участок берега.",
+        "en": "Turn your back to the river. Compare the line of the landing with the Academy portico facing you. The pin marks this stretch of quay."
+      },
+      "geo": {
+        "lat": 59.937,
+        "lon": 30.2907,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "address": "Санкт-Петербург, Университетская набережная, пристань у Академии художеств",
+      "links": [
+        "letters-academy",
+        "walk-university"
+      ],
+      "sources": [
+        "walk-src-landing",
+        "walk-src-quay",
+        "walk-src-sphinx"
+      ],
+      "grade": "S"
     }
   ],
   "walking_routes": [
@@ -773,7 +809,8 @@
         "art-trail-appearance",
         "art-monet",
         "inst-msu"
-      ]
+      ],
+      "skill": "culture"
     },
     {
       "id": "walk-zamoskvorechye",
@@ -903,12 +940,13 @@
         "inst-tretyakov",
         "walk-tolmachi",
         "art-trail-rooks"
-      ]
+      ],
+      "skill": "culture"
     },
     {
       "id": "walk-pushkin",
       "mode": "walk",
-      "minutes": 60,
+      "minutes": 75,
       "city": "moscow",
       "exhibit": "letters-boris-edition",
       "steps": [
@@ -945,7 +983,7 @@
         },
         {
           "place": "walk-wedding",
-          "minutes": 20,
+          "minutes": 27,
           "title": {
             "ru": "Строка № 1061",
             "en": "Entry 1061"
@@ -977,7 +1015,7 @@
         },
         {
           "place": "walk-arbat",
-          "minutes": 32,
+          "minutes": 40,
           "title": {
             "ru": "Что осталось от квартиры?",
             "en": "What survives of the apartment?"
@@ -1010,8 +1048,8 @@
         "en": "Pushkin’s Moscow. A wedding, a home and a book"
       },
       "text": {
-        "ru": "За час снаружи пройдите от Пушкинской площади до Арбата. Отделите город, в котором жили супруги, от места печати книги того же года.",
-        "en": "Allow an hour outdoors from Pushkin Square to Arbat. Distinguish the newlyweds’ city from the place where a book appeared that same year."
+        "ru": "За 75 минут пройдите от Пушкинской площади до Арбата. Отделите город, в котором жили супруги, от места печати книги того же года.",
+        "en": "Allow 75 minutes outdoors from Pushkin Square to Arbat. Distinguish the newlyweds’ city from the place where a book appeared that same year."
       },
       "bridge": {
         "ru": "Мост на выставку. Рядом с макетом поставьте цифровую этикетку «Бориса Годунова». Санкт-Петербург, 1831, экземпляр РНБ Пушкин/2-Б-82-1. Проверьте по записи РГБ, чего у книги недостаёт. Обложка утрачена. Связь именно этого экземпляра с квартирой не установлена.",
@@ -1042,12 +1080,13 @@
         "walk-arbat",
         "letters-pushkin",
         "inst-nlr"
-      ]
+      ],
+      "skill": "source"
     },
     {
       "id": "walk-theatre",
       "mode": "walk",
-      "minutes": 55,
+      "minutes": 60,
       "city": "moscow",
       "exhibit": "letters-swan-page",
       "steps": [
@@ -1143,7 +1182,7 @@
         },
         {
           "place": "letters-mht-stage",
-          "minutes": 28,
+          "minutes": 33,
           "title": {
             "ru": "«Чайка» в саду «Эрмитаж»",
             "en": "The Art Theatre’s first Seagull stage"
@@ -1222,7 +1261,8 @@
         "letters-swan-first",
         "letters-swan-revival",
         "letters-seagull-first"
-      ]
+      ],
+      "skill": "chronology"
     },
     {
       "id": "walk-red-square",
@@ -1358,7 +1398,8 @@
         "inst-shm",
         "walk-intercession",
         "inst-tretyakov"
-      ]
+      ],
+      "skill": "map"
     },
     {
       "id": "walk-dostoevsky",
@@ -1438,8 +1479,8 @@
             "en": "The corner of a room"
           },
           "text": {
-            "ru": "По Казначейской выйдите к каналу у дома 73. Набросайте угол здания. Сравните его с аргументом литературной прогулки и обратите внимание на Вознесенский мост.",
-            "en": "Follow Kaznacheyskaya to the canal at number 73. Sketch the corner, compare it with the literary tour’s argument and look toward Voznesensky Bridge."
+            "ru": "Вернитесь по Столярному переулку к Казначейской улице. По Казначейской выйдите к каналу у дома 73. Набросайте угол здания. Сравните его с аргументом литературной прогулки и обратите внимание на Вознесенский мост.",
+            "en": "Return along Stolyarny Lane to Kaznacheyskaya Street. Follow Kaznacheyskaya to the canal at number 73. Sketch the corner, compare it with the literary tour’s argument and look toward Voznesensky Bridge."
           },
           "prompt": {
             "ru": "Что поддерживает версию и что ей мешает?",
@@ -1536,7 +1577,8 @@
         "art-trail-dostoevsky",
         "inst-dostoevsky",
         "inst-tretyakov"
-      ]
+      ],
+      "skill": "source"
     },
     {
       "id": "walk-senate",
@@ -1685,7 +1727,8 @@
         "state-peter",
         "inst-russian-museum",
         "letters-boldino"
-      ]
+      ],
+      "skill": "map"
     },
     {
       "id": "walk-university",
@@ -1695,7 +1738,7 @@
       "exhibit": "science-periodic-table",
       "steps": [
         {
-          "place": "letters-academy",
+          "place": "walk-sphinx-landing",
           "minutes": 10,
           "title": {
             "ru": "Камень у воды",
@@ -1717,10 +1760,12 @@
             "walk-src-quay",
             "walk-src-sphinx",
             "letters-src-academy",
-            "letters-src-pictures"
+            "letters-src-pictures",
+            "walk-src-landing"
           ],
           "links": [
-            "letters-pictures"
+            "letters-pictures",
+            "letters-academy"
           ],
           "grade": "S"
         },
@@ -1835,12 +1880,13 @@
         "science-mendeleev",
         "inst-spbu",
         "inst-russian-museum"
-      ]
+      ],
+      "skill": "source"
     },
     {
       "id": "walk-nevsky",
       "mode": "walk",
-      "minutes": 45,
+      "minutes": 50,
       "city": "petersburg",
       "exhibit": "art-unknown",
       "steps": [
@@ -1933,7 +1979,7 @@
         },
         {
           "place": "inst-russian-museum",
-          "minutes": 17,
+          "minutes": 22,
           "title": {
             "ru": "Дворец как музей",
             "en": "When a palace becomes a museum"
@@ -2008,7 +2054,8 @@
         "letters-inspector-premiere",
         "letters-seagull-first",
         "institutions-codex"
-      ]
+      ],
+      "skill": "culture"
     },
     {
       "id": "walk-palace",
@@ -2156,7 +2203,8 @@
         "inst-pushkin-museum",
         "art-monet",
         "letters-last-day"
-      ]
+      ],
+      "skill": "culture"
     }
   ]
 }

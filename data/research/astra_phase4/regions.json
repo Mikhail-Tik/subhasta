@@ -1,0 +1,2460 @@
+{
+  "$schema": "./sandbox_primitives.schema.json",
+  "version": "1.0",
+  "module": "regions",
+  "sources": [
+    {
+      "id": "region-src-dillon",
+      "title": "Татарская энциклопедия. Лобачевскому Н. И. памятник",
+      "url": "https://tatarica.org/ru/razdely/kultura/iskusstvo/arhitektura/pamyatniki-i-gorodskie-skulptury/lobachevskomu-ni-pamyatnik",
+      "locator": "Сквер, инициатива 1893 года, источники средств, М. Л. Диллон, открытие в 1896 году, описание портрета.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-bust-map",
+      "title": "Туристер. Памятник Лобачевскому в Казани",
+      "url": "https://www.tourister.ru/world/europe/russia/city/kazan/placeofinterest/17886",
+      "locator": "GPS памятника. Округлённый ориентир в сквере.",
+      "access": "indexed"
+    },
+    {
+      "id": "region-src-nghm",
+      "title": "Нижегородский государственный художественный музей. История музея",
+      "url": "https://artmuseumnn.ru/o-muzee/istoriya-muzeya-nghm/",
+      "locator": "Разделы «1894», «1896», «1924». Первоначальная экспозиция и переезды.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-appeal",
+      "title": "НГХМ. Картина Константина Маковского «Воззвание Минина»",
+      "url": "https://artmuseumnn.ru/o-muzee/museinoe-sobranie-156/russkoe-iskusstvo-119/kartina-k-e-makovskogo-vozzvanie-minina/",
+      "locator": "Последние абзацы. Этюды, отдельный павильон на выставке 1896 года, покупка в 1908 году, передача музею в 1972 году.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-sirotkin",
+      "title": "НГХМ. Зал Константина Маковского в доме Сироткина",
+      "url": "https://artmuseumnn.ru/ngvk/2023/8/?id=2616",
+      "locator": "Локализация по сообщению 2023 года, Верхневолжская набережная, 3. Описание центральной фигуры.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-sirotkin-map",
+      "title": "Командировка. Дом Сироткина",
+      "url": "https://www.komandirovka.ru/sights/nnovgorod/dom-sirotkina/",
+      "locator": "GPS у дома Сироткина. Координаты переведены в десятичные градусы и округлены.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-tower-map",
+      "title": "OpenStreetMap via Mapcarta. Дмитриевская башня",
+      "url": "https://mapcarta.com/N4320825061",
+      "locator": "Node 4320825061. Latitude, longitude. Ориентир башни.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-nizhny-map",
+      "title": "GeoNames. Nizhniy Novgorod",
+      "url": "https://www.geonames.org/520555/nizhniy-novgorod.html",
+      "locator": "520555. Городская привязка для разнесённых во времени показов.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-yam",
+      "title": "Ярославский художественный музей. О музее",
+      "url": "https://yarartmuseum.ru/about/",
+      "locator": "Статус музея с 1919 года. Губернаторский дом, П. Я. Паньков, передача здания в 1969 году.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-yam-address",
+      "title": "ЯХМ. Контакты Губернаторского дома",
+      "url": "https://www.yarartmuseum.ru/contacts/gubernatorskiy-dom/",
+      "locator": "Волжская набережная, 23.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-yam-map",
+      "title": "UrbanPlaces. Художественный музей, Ярославль",
+      "url": "https://urbanplaces.su/ru_yaroslavskaya-oblast/yaroslavskij-rajon-yaroslavl/card-3982841-hudozhestvennyij-muzej",
+      "locator": "Координаты адреса Волжская набережная, 23. Округлённая отметка.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-aya",
+      "title": "Виртуальный Русский музей. И. К. Айвазовский. Буря у мыса Айя",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/ayvazovskiy_ik_burya_u_misa_ayya_1875_zh_1777/?lang=ru",
+      "locator": "Ж-1777. Материал, размер, дар МАХ 1875 года, поступление в 1897 году. Ранний номер 1 указан в основном тексте.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-yam-show",
+      "title": "ЯХМ. Иван Айвазовский. Из собрания Государственного Русского музея",
+      "url": "https://yarartmuseum.ru/exhibitions/ivan-ayvazovskiy-/",
+      "locator": "Даты 14 декабря 2023 — 14 апреля 2024. Перечень картин, в том числе «Буря у мыса Айя», и название залов.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-emii",
+      "title": "Екатеринбургский музей изобразительных искусств. Сведения об учреждении",
+      "url": "https://i-z-o.art/about/information/",
+      "locator": "Строка «Дата создания».",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-emii-address",
+      "title": "ЕМИИ. Главное здание музея на Воеводина, 5",
+      "url": "https://i-z-o.art/muzei-na-plotinke/",
+      "locator": "Исторический сквер на берегу Исети, собрание художественного литья, парижская выставка.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-emii-map",
+      "title": "Archi.ru. Екатеринбургский музей изобразительных искусств",
+      "url": "https://archi.ru/projects/russia/12713/ekaterinburgskii-muzei-izobrazitelnykh-iskusstv",
+      "locator": "Карточка здания. Строка «координаты».",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-pavilion",
+      "title": "ЕМИИ. Каслинский чугунный павильон. Е. Е. Баумгартен",
+      "url": "https://i-z-o.art/collections/kaslinskiy-chugunyy-pavilyon/kaslinskii-chugunnyi-pavilon-exhibit-111.html",
+      "locator": "Каталог, exhibit-111. Проект 1898 года, отливки 1899 и 1957 годов, Париж 1900, реставрация 1986 года. Число 111 в URL не является подтверждённым инвентарным номером.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-kasli-map",
+      "title": "Мой регион. Касли",
+      "url": "https://moy-region.ru/loc/kasli",
+      "locator": "Координаты города. Метка не определяет заводской цех.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-sev",
+      "title": "Музей обороны Севастополя. История музея",
+      "url": "https://www.sevmuseum.ru/about/history/",
+      "locator": "Начало статьи. Создание объединённого музея в 1960 году и две даты открытия Панорамы.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-panorama",
+      "title": "Музей обороны Севастополя. Панорама «Оборона Севастополя 1854–1855 гг.»",
+      "url": "https://www.sevmuseum.ru/museums/detail/panorama-oborona-sevastopolya-1854-1855-gg-/",
+      "locator": "Описание сюжета, этюды Ф. А. Рубо, работа в Мюнхене, Исторический бульвар, открытие и воссоздание.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-panorama-map",
+      "title": "Командировка. Панорама обороны Севастополя",
+      "url": "https://www.komandirovka.ru/sights/sevostopol/panorama-oborona-sevastopolya-1854-1855-gg/",
+      "locator": "GPS здания. Десятичные градусы после округления.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-malakhov-map",
+      "title": "Zabytki. Малахов курган",
+      "url": "https://zabytki.in.ua/service/ru/location/object/118",
+      "locator": "Координаты мемориального комплекса. Условная отметка, не точка наблюдения художника.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-church",
+      "title": "Музей-заповедник «Абрамцево». Церковь Спаса Нерукотворного",
+      "url": "https://abramtsevo.net/tour/charch.html",
+      "locator": "Даты в подписи к западному фасаду. Воспоминания Н. В. Поленовой. Переработка южного фасада.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-church-map",
+      "title": "OpenStreetMap via Mapcarta. Church of Holy Mandylion in Abramtsevo",
+      "url": "https://mapcarta.com/W172453072",
+      "locator": "Way 172453072. Latitude, longitude.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-pump",
+      "title": "Музей «Ясная Поляна». Идеи, меняющие мир",
+      "url": "https://ypmuseum.ru/event/1437",
+      "locator": "Анонс выставки с 6 сентября 2024 года, раздел о спорте в жизни Толстого. Велосипедная сумка, насос и ключ.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-lnt",
+      "title": "Музей «Ясная Поляна». Культурно-выставочный комплекс «Л. Н. Т.»",
+      "url": "https://ypmuseum.ru/filials/lnt",
+      "locator": "Расположение и назначение второго этажа. Тула, улица Металлистов, 25.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-tula-map",
+      "title": "GeoNames. Tula, Russia",
+      "url": "https://www.geonames.org/480562",
+      "locator": "480562. Координаты города.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-desk",
+      "title": "Пушкинский заповедник. Музей-усадьба «Михайловское»",
+      "url": "https://www.pushkinland.ru/2018/reserve/res1.php",
+      "locator": "История заповедника в 1922–1949 годах. Кабинет А. С. Пушкина. Перечень мемориальных вещей.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-trigorskoe",
+      "title": "Пушкинский заповедник. Музей-усадьба «Тригорское»",
+      "url": "https://www.pushkinland.ru/2018/reserve/res2.php",
+      "locator": "Тригорское в годы ссылки Пушкина. Дом друзей поэта.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-trigorskoe-map",
+      "title": "Бебешка. Пушкинский заповедник, музей-усадьба Тригорское",
+      "url": "https://pskov.bebeshka.info/pskov/pushkinskiy-zapovednik-muzey-usadba-trigorskoe-692601/",
+      "locator": "«Координаты (ш/д)». Ориентир усадьбы.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-mikhailovskoe-map",
+      "title": "Туристер. Музей-заповедник А. С. Пушкина, Пушкинские Горы",
+      "url": "https://www.tourister.ru/world/europe/russia/city/pushkinski-gory/museum/24037",
+      "locator": "Координаты GPS для села Михайловского. Только район музейного комплекса.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-boldino",
+      "title": "Музей-заповедник «Болдино». История и современность",
+      "url": "https://boldinomuzey.ru/index.php/home/history",
+      "locator": "Открытие в 1949 году, восстановление комплекса на основе архивных и археологических данных.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-study",
+      "title": "Музей-заповедник «Болдино». Посетителям",
+      "url": "https://boldinomuzey.ru/index.php/info",
+      "locator": "Описание начала экскурсии в господском доме. Сохранившиеся комнаты и реконструкция интерьера по рисунку.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-boldino-map",
+      "title": "Автотревел. Музей-заповедник А. С. Пушкина «Болдино»",
+      "url": "https://autotravel.ru/otklik.php/634",
+      "locator": "Карта окрестностей, градусы и десятичные минуты. Округлённая точка в Большом Болдине.",
+      "access": "opened"
+    },
+    {
+      "id": "region-src-gtg-sketch",
+      "title": "ГТГ. К. Е. Маковский. Эскиз к «Воззванию Минина»",
+      "url": "https://my.tretyakov.ru/app/masterpiece/10855",
+      "locator": "Инв. 24226 относится к эскизу. Два последних абзаца описывают работу над большим полотном в 1890-е годы.",
+      "access": "opened"
+    }
+  ],
+  "institutions": [
+    {
+      "id": "region-inst-nizhny",
+      "title": {
+        "ru": "Нижегородский государственный художественный музей",
+        "en": "Nizhny Novgorod State Art Museum"
+      },
+      "text": {
+        "ru": "В 1896 году горожане вошли в музей через башню кремля. В 1924 году художественный отдел занял усадьбу Дмитрия Сироткина. Карта ведёт к этому адресу на набережной и пристроенному к дому залу Маковского.",
+        "en": "In 1896 visitors entered the museum through a Kremlin tower. In 1924 the art department moved into Dmitry Sirotkin’s estate. The map marks this riverside address and the adjoining Makovsky gallery."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-nghm",
+        "region-src-sirotkin",
+        "region-src-sirotkin-map",
+        "region-src-appeal"
+      ],
+      "links": [
+        "region-appeal",
+        "region-tower",
+        "region-nizhny"
+      ],
+      "date": {
+        "os": "1896-06-25",
+        "ns": "1896-07-07"
+      },
+      "address": "Нижний Новгород, Верхневолжская набережная, 3. Дом Сироткина",
+      "geo": {
+        "lat": 56.3294,
+        "lon": 44.0129,
+        "precision": "site",
+        "grade": "U",
+        "source": "region-src-sirotkin-map",
+        "basis": "approximation"
+      },
+      "dateBasis": "opening",
+      "kind": "museum"
+    },
+    {
+      "id": "region-inst-yaroslavl",
+      "title": {
+        "ru": "Ярославский художественный музей",
+        "en": "Yaroslavl Art Museum"
+      },
+      "text": {
+        "ru": "Пётр Паньков спроектировал Губернаторский дом как путевой дворец и резиденцию губернаторов. Здание возвели в 1821–1823 годах. Художественная галерея начала свою историю в 1919-м, а в 1969-м музей получил этот дом.",
+        "en": "Pyotr Pankov designed the Governor’s House as a travelling palace and governors’ residence. It went up in 1821–1823. The gallery traces its history to 1919 and the museum acquired this building in 1969."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-yam",
+        "region-src-yam-address",
+        "region-src-yam-map",
+        "region-src-yam-show"
+      ],
+      "links": [
+        "region-aya",
+        "region-yam-opening",
+        "region-yaroslavl",
+        "art-aivazovsky"
+      ],
+      "date": {
+        "year": 1919
+      },
+      "address": "Ярославль, Волжская набережная, 23. Губернаторский дом",
+      "geo": {
+        "lat": 57.6284,
+        "lon": 39.8974,
+        "precision": "site",
+        "grade": "U",
+        "source": "region-src-yam-map",
+        "basis": "approximation"
+      },
+      "dateBasis": "gallery-origin",
+      "kind": "museum"
+    },
+    {
+      "id": "region-inst-yekaterinburg",
+      "title": {
+        "ru": "Екатеринбургский музей изобразительных искусств",
+        "en": "Ekaterinburg Museum of Fine Arts"
+      },
+      "text": {
+        "ru": "В Историческом сквере у Исети находится главное здание музея. В собрании художественного литья можно исследовать целое сооружение — выставочный павильон из чугуна.",
+        "en": "The museum’s main building stands by the Iset in the Historical Square. Its collection of artistic castings includes an entire structure, a cast-iron exhibition pavilion."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-emii",
+        "region-src-emii-address",
+        "region-src-emii-map"
+      ],
+      "links": [
+        "region-pavilion",
+        "region-yekaterinburg"
+      ],
+      "date": {
+        "ns": "1936-04-01"
+      },
+      "address": "Екатеринбург, улица Воеводина, 5",
+      "geo": {
+        "lat": 56.835151,
+        "lon": 60.603215,
+        "precision": "building",
+        "grade": "S",
+        "source": "region-src-emii-map"
+      },
+      "dateBasis": "institution-origin",
+      "kind": "museum"
+    },
+    {
+      "id": "region-inst-sevastopol",
+      "title": {
+        "ru": "Музей обороны Севастополя. Панорама",
+        "en": "Museum of the Defence of Sevastopol. Panorama"
+      },
+      "text": {
+        "ru": "В 1960 году Панораму и Диораму объединили в один музей. Карта указывает на корпус Панорамы на Историческом бульваре, где прежде находился Четвёртый бастион.",
+        "en": "The panorama and diorama were united in one museum in 1960. The map marks the panorama building on Historical Boulevard, the former site of the Fourth Bastion."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-sev",
+        "region-src-panorama",
+        "region-src-panorama-map"
+      ],
+      "links": [
+        "region-panorama",
+        "state-sevastopol",
+        "letters-sketches",
+        "region-sevastopol"
+      ],
+      "date": {
+        "year": 1960
+      },
+      "address": "Севастополь, Исторический бульвар. Здание Панорамы",
+      "geo": {
+        "lat": 44.5955,
+        "lon": 33.5234,
+        "precision": "site",
+        "grade": "U",
+        "source": "region-src-panorama-map",
+        "basis": "approximation"
+      },
+      "dateBasis": "institution-merger",
+      "kind": "museum"
+    },
+    {
+      "id": "region-inst-mikhailovskoe",
+      "title": {
+        "ru": "Пушкинский заповедник. Михайловское",
+        "en": "Pushkin Museum Reserve. Mikhailovskoye"
+      },
+      "text": {
+        "ru": "Михайловское вошло в заповедник в 1922 году. К 1949 году дом поэта вновь восстановили на старом фундаменте. Для кабинета сопоставляли воспоминания, переписку и произведения Пушкина.",
+        "en": "Mikhailovskoye joined the reserve in 1922. By 1949 Pushkin’s house had again been rebuilt on its old foundations. Reconstructing the study involved comparing memoirs, correspondence and Pushkin’s works."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-desk",
+        "region-src-mikhailovskoe-map",
+        "letters-src-exile"
+      ],
+      "links": [
+        "letters-mikhailovskoe",
+        "letters-pushkin",
+        "region-mahogany",
+        "region-mikhailovskoe"
+      ],
+      "date": {
+        "ns": "1922-03-17"
+      },
+      "address": "Псковская область, Пушкиногорский район, музей-усадьба «Михайловское»",
+      "geo": {
+        "lat": 57.0603,
+        "lon": 28.9207,
+        "precision": "site",
+        "grade": "U",
+        "source": "region-src-mikhailovskoe-map",
+        "basis": "approximation"
+      },
+      "dateBasis": "reserve-decree",
+      "kind": "estate"
+    },
+    {
+      "id": "region-inst-boldino",
+      "title": {
+        "ru": "Музей-заповедник А. С. Пушкина «Болдино»",
+        "en": "Boldino Pushkin Museum Reserve"
+      },
+      "text": {
+        "ru": "В господском доме сохранились комнаты, где останавливался поэт. Восстановить окружение дома помогли архивные документы и раскопки. Музей открылся в 1949 году.",
+        "en": "The manor retains rooms where the poet stayed. Archival records and excavations helped restore its surroundings. The museum opened in 1949."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-boldino",
+        "region-src-study",
+        "region-src-boldino-map",
+        "letters-src-boldino-place"
+      ],
+      "links": [
+        "letters-boldino",
+        "letters-pushkin",
+        "region-study",
+        "region-boldino"
+      ],
+      "date": {
+        "year": 1949
+      },
+      "address": "Нижегородская область, Большое Болдино, Пушкинская улица, 144",
+      "geo": {
+        "lat": 55.0027,
+        "lon": 45.3093,
+        "precision": "site",
+        "grade": "U",
+        "source": "region-src-boldino-map",
+        "basis": "approximation"
+      },
+      "dateBasis": "museum-opening",
+      "kind": "estate"
+    }
+  ],
+  "places": [
+    {
+      "id": "region-square",
+      "title": {
+        "ru": "Сквер Лобачевского в Казани",
+        "en": "Lobachevsky Square, Kazan"
+      },
+      "text": {
+        "ru": "В сквере у пересечения Кремлёвской и улицы Лобачевского университетский ансамбль продолжается за пределами учебных корпусов.",
+        "en": "The university ensemble extends beyond the lecture halls into the square where Kremlyovskaya and Lobachevskogo streets meet."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-dillon",
+        "region-src-bust-map"
+      ],
+      "links": [
+        "region-bust",
+        "region-kazan",
+        "inst-kfu"
+      ],
+      "address": "Казань, пересечение улиц Кремлёвской и Лобачевского",
+      "geo": {
+        "lat": 55.7921,
+        "lon": 49.1205,
+        "precision": "site",
+        "grade": "U",
+        "source": "region-src-bust-map",
+        "basis": "approximation"
+      }
+    },
+    {
+      "id": "region-tower",
+      "title": {
+        "ru": "Дмитриевская башня Нижегородского кремля",
+        "en": "Dmitriyevskaya Tower of the Nizhny Novgorod Kremlin"
+      },
+      "text": {
+        "ru": "Для первой экспозиции Н. В. Султанов и П. П. Малиновский приспособили историческую башню. Значительную часть средств дали горожане.",
+        "en": "N. V. Sultanov and P. P. Malinovsky adapted the historic tower for the first displays. Residents provided a large share of the funding."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-nghm",
+        "region-src-tower-map"
+      ],
+      "links": [
+        "region-inst-nizhny",
+        "region-nizhny"
+      ],
+      "address": "Нижний Новгород, кремль. Дмитриевская башня",
+      "geo": {
+        "lat": 56.32705,
+        "lon": 44.00568,
+        "precision": "building",
+        "grade": "S",
+        "source": "region-src-tower-map"
+      }
+    },
+    {
+      "id": "region-nizhny-city",
+      "title": {
+        "ru": "Нижний Новгород. Городской масштаб",
+        "en": "Nizhny Novgorod at city scale"
+      },
+      "text": {
+        "ru": "Этюды Маковского, выставочный павильон и Гербовый зал думы относятся к разным местам в городе. Здесь отмечен только город.",
+        "en": "Makovsky’s studies, the exhibition pavilion and the City Duma’s Armorial Hall concern different sites. This marker identifies the city as a whole."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-appeal",
+        "region-src-nizhny-map"
+      ],
+      "links": [
+        "region-appeal",
+        "region-nizhny"
+      ],
+      "address": "Нижний Новгород",
+      "geo": {
+        "lat": 56.32867,
+        "lon": 44.00205,
+        "precision": "city",
+        "grade": "S",
+        "source": "region-src-nizhny-map"
+      }
+    },
+    {
+      "id": "region-kasli",
+      "title": {
+        "ru": "Касли. Город литейщиков",
+        "en": "Kasli. A foundry town"
+      },
+      "text": {
+        "ru": "Карточка музея называет поимённо формовщиков Каслинского завода. Точка задаёт масштаб города, границы цеха неизвестны.",
+        "en": "The museum names the Kasli moulders individually. The map identifies the town, leaving the workshop boundaries open."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-pavilion",
+        "region-src-kasli-map"
+      ],
+      "links": [
+        "region-pavilion",
+        "region-yekaterinburg"
+      ],
+      "address": "Челябинская область, Касли",
+      "geo": {
+        "lat": 55.895,
+        "lon": 60.759,
+        "precision": "city",
+        "grade": "U",
+        "source": "region-src-kasli-map",
+        "basis": "approximation"
+      }
+    },
+    {
+      "id": "region-malakhov",
+      "title": {
+        "ru": "Малахов курган",
+        "en": "Malakhov Kurgan"
+      },
+      "text": {
+        "ru": "Этот участок Корабельной стороны художник изучал во время поездок в Севастополь. Точка обозначает территорию мемориального комплекса.",
+        "en": "The artist studied this part of the Karabelnaya district during visits to Sevastopol. The pin identifies the memorial complex."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-panorama",
+        "region-src-malakhov-map"
+      ],
+      "links": [
+        "state-sevastopol",
+        "region-panorama",
+        "region-sevastopol"
+      ],
+      "address": "Севастополь, Малахов курган",
+      "geo": {
+        "lat": 44.6044,
+        "lon": 33.5477,
+        "precision": "site",
+        "grade": "U",
+        "source": "region-src-malakhov-map",
+        "basis": "approximation"
+      }
+    },
+    {
+      "id": "region-church-site",
+      "title": {
+        "ru": "Абрамцево. Площадка церкви в парке",
+        "en": "Abramtsevo. The park church site"
+      },
+      "text": {
+        "ru": "От главного дома через аллею открывался южный фасад. Для художников этот вид через парк оказался важен при доработке проекта.",
+        "en": "The south façade could be seen down an avenue from the manor house. This view through the park mattered when the artists revised the design."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-church",
+        "region-src-church-map"
+      ],
+      "links": [
+        "inst-abramtsevo",
+        "region-church",
+        "region-abramtsevo"
+      ],
+      "address": "Абрамцево, парк музея-заповедника. Церковь Спаса Нерукотворного",
+      "geo": {
+        "lat": 56.23584,
+        "lon": 37.96665,
+        "precision": "building",
+        "grade": "S",
+        "source": "region-src-church-map"
+      }
+    },
+    {
+      "id": "region-tula",
+      "title": {
+        "ru": "Тула. Выставочный комплекс «Л. Н. Т.»",
+        "en": "Tula. L. N. T. exhibition centre"
+      },
+      "text": {
+        "ru": "В купеческом особняке на улице Металлистов верхний этаж отведён временным выставкам. Здесь важен адрес, а карта показывает Тулу в масштабе города.",
+        "en": "The upper floor of a merchant’s house on Metallistov Street hosts temporary exhibitions. The address identifies the venue. The pin is at city scale."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-lnt",
+        "region-src-tula-map"
+      ],
+      "links": [
+        "inst-yasnaya",
+        "region-pump",
+        "region-yasnaya"
+      ],
+      "address": "Тула, улица Металлистов, 25",
+      "geo": {
+        "lat": 54.19609,
+        "lon": 37.61822,
+        "precision": "city",
+        "grade": "S",
+        "source": "region-src-tula-map"
+      }
+    },
+    {
+      "id": "region-trigorskoe",
+      "title": {
+        "ru": "Тригорское. Дом друзей Пушкина",
+        "en": "Trigorskoye. The home of Pushkin’s friends"
+      },
+      "text": {
+        "ru": "Во время ссылки поэт часто бывал у друзей в Тригорском. С этой усадьбой музей связывает происхождение одного из предметов в кабинете Михайловского.",
+        "en": "During his exile the poet often visited friends at Trigorskoye. The museum traces one object in the study at Mikhailovskoye to this estate."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-trigorskoe",
+        "region-src-trigorskoe-map",
+        "region-src-desk"
+      ],
+      "links": [
+        "letters-pushkin",
+        "region-mahogany",
+        "region-mikhailovskoe"
+      ],
+      "address": "Псковская область, Пушкиногорский район, усадьба Тригорское",
+      "geo": {
+        "lat": 57.0569,
+        "lon": 28.8684,
+        "precision": "site",
+        "grade": "U",
+        "source": "region-src-trigorskoe-map",
+        "basis": "approximation"
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "region-bust",
+      "title": {
+        "ru": "Бюст Николая Лобачевского работы Марии Диллон",
+        "en": "Maria Dillon’s bust of Nikolai Lobachevsky"
+      },
+      "text": {
+        "ru": "Чуть склонённая голова, сжатые губы и складки на лбу. На чёрном гранитном постаменте Диллон показала математика за работой мысли. В сборе средств участвовали и студенты, и губернское земство.",
+        "en": "The head tilts forward. Lips press together and furrows cross the brow. On a black granite pedestal Dillon portrayed the mathematician deep in thought. Students and the provincial zemstvo both helped fund the monument."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-dillon"
+      ],
+      "links": [
+        "science-lobachevsky",
+        "region-square",
+        "region-kazan",
+        "region-bust-opening"
+      ],
+      "date": {
+        "year": 1896
+      },
+      "medium": "sculpture",
+      "holder": null,
+      "inventory": null,
+      "catalog": "region-src-dillon",
+      "creation": null,
+      "gaps": {
+        "ru": "Место установки известно. Мастерская и учётный номер памятника не установлены.",
+        "en": "The site is known. The studio and register number remain unverified."
+      },
+      "place": "region-square",
+      "scope": "public-monument"
+    },
+    {
+      "id": "region-appeal",
+      "title": {
+        "ru": "Константин Маковский. Воззвание Минина",
+        "en": "Konstantin Makovsky. Minin’s Appeal"
+      },
+      "text": {
+        "ru": "В центре толпы Минин призывает горожан жертвовать деньги и имущество. Маковский ездил в Нижний Новгород за этюдами. Между изображённым сбором средств для ополчения и первым показом полотна прошло почти три столетия.",
+        "en": "In the crowd Minin calls on townspeople to give money and belongings. Makovsky visited Nizhny Novgorod to make studies. Nearly three centuries separate the fundraising depicted here and the painting’s first public showing."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-appeal",
+        "region-src-sirotkin",
+        "region-src-gtg-sketch"
+      ],
+      "links": [
+        "region-inst-nizhny",
+        "region-trail-appeal",
+        "region-nizhny",
+        "art-streltsy"
+      ],
+      "date": {
+        "year": 1896
+      },
+      "medium": "painting",
+      "holder": "region-inst-nizhny",
+      "inventory": null,
+      "catalog": "region-src-appeal",
+      "creation": null,
+      "gaps": {
+        "ru": "ГТГ помещает мастерскую в Сен-Жермен под Парижем. Точный адрес и номер большого полотна не установлены. 24226 относится к эскизу ГТГ. Не прослежено хранение между выставкой и покупкой.",
+        "en": "The Tretyakov Gallery places the studio in Saint-Germain near Paris. Its street address and the number of the large canvas remain unresolved. 24226 identifies the Tretyakov study. Custody between exhibition and purchase remains open."
+      }
+    },
+    {
+      "id": "region-aya",
+      "title": {
+        "ru": "Иван Айвазовский. Буря у мыса Айя",
+        "en": "Ivan Aivazovsky. Storm off Cape Aya"
+      },
+      "text": {
+        "ru": "На холсте высотой больше двух метров маленькие гребные лодки оказываются между кораблём и обрывом. В ранних инвентарных книгах Русского музея полотно проходило под первым номером. В каталоге ищите Ж-1777.",
+        "en": "On a canvas over two metres high, tiny rowing boats are caught between the ship and a cliff. The early Russian Museum inventories listed this work as number one. Look it up today under Ж-1777."
+      },
+      "grade": "V",
+      "sources": [
+        "region-src-aya",
+        "region-src-yam-show"
+      ],
+      "links": [
+        "art-aivazovsky",
+        "inst-russian-museum",
+        "region-trail-aya",
+        "region-inst-yaroslavl",
+        "region-yam-opening",
+        "region-yaroslavl"
+      ],
+      "date": {
+        "year": 1875
+      },
+      "medium": "painting",
+      "holder": "inst-russian-museum",
+      "inventory": "Ж-1777",
+      "catalog": "region-src-aya",
+      "creation": null,
+      "gaps": {
+        "ru": "Каталог описывает изображённый мыс. Точная мастерская, даты перевозки и место показа после выставки не установлены.",
+        "en": "The catalogue identifies the cape depicted. The precise studio, transport dates and location after the exhibition remain unconfirmed."
+      },
+      "creator": "art-aivazovsky",
+      "dimensionsCm": {
+        "height": 215,
+        "width": 325
+      },
+      "material": {
+        "ru": "Холст, масло",
+        "en": "Oil on canvas"
+      },
+      "display": {
+        "place": "region-inst-yaroslavl",
+        "date": {
+          "year": 2023,
+          "endYear": 2024
+        },
+        "live": false,
+        "grade": "S",
+        "sources": [
+          "region-src-yam-show"
+        ],
+        "note": {
+          "ru": "Парадные залы Губернаторского дома на время выставки с 14 декабря 2023 по 14 апреля 2024 года.",
+          "en": "State rooms of the Governor’s House during the exhibition of 14 December 2023 to 14 April 2024."
+        }
+      }
+    },
+    {
+      "id": "region-pavilion",
+      "title": {
+        "ru": "Каслинский чугунный павильон",
+        "en": "Kasli cast-iron pavilion"
+      },
+      "text": {
+        "ru": "Для выставочной витрины Кыштымского горного округа мастера превратили проект Е. Е. Баумгартена в ажурное сооружение. В музейной записи отливки разделены по годам — 1899 и 1957.",
+        "en": "For the Kyshtym mining district display, craftsmen turned E. E. Baumgarten’s design into an openwork structure. The museum distinguishes castings from two years, 1899 and 1957."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-pavilion",
+        "region-src-emii-address"
+      ],
+      "links": [
+        "region-inst-yekaterinburg",
+        "region-kasli",
+        "region-yekaterinburg",
+        "region-paris-show"
+      ],
+      "date": {
+        "year": 1899,
+        "endYear": 1900
+      },
+      "medium": "decorative-architecture",
+      "holder": "region-inst-yekaterinburg",
+      "inventory": null,
+      "catalog": "region-src-pavilion",
+      "creation": "region-kasli",
+      "gaps": {
+        "ru": "Номер в адресе страницы обозначает веб-запись. Инвентарный шифр требует сверки.",
+        "en": "The number in the URL identifies a web entry. The accession number needs verification."
+      },
+      "creationGrade": "S"
+    },
+    {
+      "id": "region-panorama",
+      "title": {
+        "ru": "Воссозданная панорама «Оборона Севастополя 1854–1855 гг.»",
+        "en": "The reconstructed Defence of Sevastopol, 1854–1855 panorama"
+      },
+      "text": {
+        "ru": "В 1901–1902 годах Франц Рубо беседовал с участниками обороны и делал этюды. Работа продолжалась в Мюнхене. Музей датирует открытие воссозданного ансамбля 1954 годом. В его основе сохранившиеся фрагменты первого полотна.",
+        "en": "Franz Roubaud interviewed participants and made studies in 1901–1902. Work continued in Munich. The museum dates the reopening of the reconstructed ensemble to 1954. It drew on surviving sections of the first canvas."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-panorama",
+        "region-src-sev"
+      ],
+      "links": [
+        "region-inst-sevastopol",
+        "region-malakhov",
+        "region-panorama-opening",
+        "region-sevastopol"
+      ],
+      "date": {
+        "ns": "1954-10-16"
+      },
+      "medium": "panorama-installation",
+      "holder": "region-inst-sevastopol",
+      "inventory": null,
+      "catalog": "region-src-panorama",
+      "creation": null,
+      "gaps": {
+        "ru": "Номер ансамбля и опись отдельных фрагментов не установлены. Доступ в здание надо уточнять у музея.",
+        "en": "The ensemble number and fragment register are unverified. Check building access with the museum."
+      },
+      "dateBasis": "reopening"
+    },
+    {
+      "id": "region-church",
+      "title": {
+        "ru": "Спас Нерукотворный в Абрамцеве",
+        "en": "Church of the Saviour Not Made by Hands at Abramtsevo"
+      },
+      "text": {
+        "ru": "Василий Поленов взял за образец новгородский Спас на Нередице. Виктор Васнецов перенёс решение северного фасада на южную сторону. Внутри стало светлее, а сторона, обращённая к дому, приобрела парадный вид.",
+        "en": "Vasily Polenov looked to the Saviour at Nereditsa near Novgorod. Viktor Vasnetsov moved the north façade design to the south. This admitted more light and gave the side facing the house a ceremonial appearance."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-church"
+      ],
+      "links": [
+        "region-church-site",
+        "inst-abramtsevo",
+        "art-mamontov",
+        "region-abramtsevo"
+      ],
+      "date": {
+        "year": 1881,
+        "endYear": 1882
+      },
+      "medium": "architecture",
+      "holder": null,
+      "inventory": null,
+      "catalog": "region-src-church",
+      "creation": "region-church-site",
+      "gaps": {
+        "ru": "Учётный номер памятника и данные о юридическом владельце не установлены.",
+        "en": "The monument registration number and legal ownership remain unverified."
+      },
+      "place": "region-church-site",
+      "creationGrade": "S"
+    },
+    {
+      "id": "region-pump",
+      "title": {
+        "ru": "Велосипедный насос Льва Толстого",
+        "en": "Leo Tolstoy’s bicycle pump"
+      },
+      "text": {
+        "ru": "Рядом с насосом в музейном списке значатся сумка и ключ. Где биограф видит увлечение Толстого ездой на велосипеде, хранитель различает три самостоятельные вещи.",
+        "en": "The museum lists a bag and wrench beside the pump. Where a biographer sees Tolstoy’s enthusiasm for cycling, a curator can distinguish three individual objects."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-pump"
+      ],
+      "links": [
+        "inst-yasnaya",
+        "letters-tolstoy",
+        "region-tula",
+        "region-yasnaya",
+        "region-ideas"
+      ],
+      "medium": "personal-object",
+      "holder": "inst-yasnaya",
+      "inventory": null,
+      "catalog": "region-src-pump",
+      "creation": null,
+      "gaps": {
+        "ru": "Анонс подтверждает связь с Толстым и собрание. Модель насоса, дату изготовления и музейный номер он не сообщает.",
+        "en": "The exhibition notice establishes the connection to Tolstoy and the collection. It gives no model, date of manufacture or accession number."
+      }
+    },
+    {
+      "id": "region-mahogany",
+      "title": {
+        "ru": "Письменный стол красного дерева из Тригорского",
+        "en": "Mahogany desk from Trigorskoye"
+      },
+      "text": {
+        "ru": "На этикетке для кабинета важны два разных адреса. Музей называет стол предметом из Тригорского и относит его к концу XVIII — началу XIX века. Описан он в составе экспозиции Михайловского.",
+        "en": "A study label needs two addresses. The museum dates this desk from Trigorskoye to the late eighteenth or early nineteenth century. The display description places it at Mikhailovskoye."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-desk",
+        "region-src-trigorskoe"
+      ],
+      "links": [
+        "region-inst-mikhailovskoe",
+        "region-trigorskoe",
+        "letters-pushkin",
+        "letters-boris",
+        "region-mikhailovskoe"
+      ],
+      "medium": "furniture",
+      "holder": null,
+      "inventory": null,
+      "catalog": "region-src-desk",
+      "creation": null,
+      "gaps": {
+        "ru": "Описание экспозиции не сообщает шифр, дату передачи или факт работы Пушкина за этим столом над «Борисом Годуновым».",
+        "en": "The description gives no inventory number, date of transfer or evidence that Pushkin worked on Boris Godunov at this desk."
+      },
+      "place": "region-inst-mikhailovskoe",
+      "dateLabel": {
+        "ru": "Конец XVIII — начало XIX века",
+        "en": "Late eighteenth to early nineteenth century"
+      }
+    },
+    {
+      "id": "region-study",
+      "title": {
+        "ru": "Кабинет Пушкина в Болдине. Музейный интерьер",
+        "en": "Pushkin’s study at Boldino. Museum interior"
+      },
+      "text": {
+        "ru": "Можно ли датировать всю комнату 1830 годом? Музей сообщает, что стены помнят приезды 1830 и 1833 годов, а обстановку кабинета воссоздали по рисунку самого Пушкина.",
+        "en": "Can the entire room be dated to 1830? The museum identifies rooms used on the visits of 1830 and 1833. Curators reconstructed the study’s furnishings from Pushkin’s own drawing."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-study",
+        "region-src-boldino"
+      ],
+      "links": [
+        "region-inst-boldino",
+        "letters-pushkin",
+        "letters-horseman",
+        "region-boldino"
+      ],
+      "medium": "reconstructed-interior",
+      "holder": null,
+      "inventory": null,
+      "catalog": "region-src-study",
+      "creation": "region-inst-boldino",
+      "gaps": {
+        "ru": "Описание не позволяет датировать каждую вещь или назвать место хранения оригинала рисунка.",
+        "en": "The description does not date each item or identify the repository of the original drawing."
+      },
+      "place": "region-inst-boldino",
+      "creationGrade": "S"
+    }
+  ],
+  "events": [
+    {
+      "id": "region-bust-opening",
+      "title": {
+        "ru": "Казань открывает памятник математику",
+        "en": "Kazan unveils its mathematician’s monument"
+      },
+      "text": {
+        "ru": "Идея появилась во время юбилея 1893 года. Через три года на открытии собрались члены университетского совета и Физико-математического общества. Дата в энциклопедии принята по старому стилю.",
+        "en": "The proposal originated during the 1893 centenary. Three years later university councillors and members of the Physics and Mathematics Society attended the unveiling. The date in the encyclopaedia is read as Old Style."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-dillon"
+      ],
+      "links": [
+        "region-bust",
+        "science-lobachevsky",
+        "inst-kfu"
+      ],
+      "date": {
+        "os": "1896-09-01",
+        "ns": "1896-09-13"
+      },
+      "place": "region-square"
+    },
+    {
+      "id": "region-appeal-gift",
+      "title": {
+        "ru": "Покупатель и получатель дара",
+        "en": "The buyer and the recipient"
+      },
+      "text": {
+        "ru": "Министерство императорского двора приобрело картину и подарило её городу. Первым названным городским помещением стал Гербовый зал думы.",
+        "en": "The Ministry of the Imperial Court purchased the painting and presented it to the city. The first municipal venue named by the museum is the City Duma’s Armorial Hall."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-appeal"
+      ],
+      "links": [
+        "region-appeal",
+        "region-inst-nizhny"
+      ],
+      "date": {
+        "year": 1908
+      },
+      "place": "region-nizhny-city"
+    },
+    {
+      "id": "region-yam-opening",
+      "title": {
+        "ru": "Айвазовский на Волжской набережной",
+        "en": "Aivazovsky on the Volga embankment"
+      },
+      "text": {
+        "ru": "Выставка соединила 19 картин из Русского музея и две из Ярославля. Для показа использовали парадные залы Губернаторского дома.",
+        "en": "The exhibition brought together 19 works from the Russian Museum and two from Yaroslavl in the state rooms of the Governor’s House."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-yam-show",
+        "region-src-aya"
+      ],
+      "links": [
+        "region-aya",
+        "region-yaroslavl",
+        "inst-russian-museum"
+      ],
+      "date": {
+        "ns": "2023-12-14"
+      },
+      "place": "region-inst-yaroslavl"
+    },
+    {
+      "id": "region-paris-show",
+      "title": {
+        "ru": "Каслинский павильон на Всемирной выставке",
+        "en": "The Kasli pavilion at the world’s fair"
+      },
+      "text": {
+        "ru": "В Париже сам павильон служил витриной промышленного округа. Название города в записи относится к показу, а изготовителей ищите в строке о заводе.",
+        "en": "In Paris the pavilion itself showcased a mining district. The city identifies the display. The foundry entry identifies the makers."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-pavilion",
+        "region-src-emii-address"
+      ],
+      "links": [
+        "region-pavilion",
+        "region-kasli",
+        "region-yekaterinburg"
+      ],
+      "date": {
+        "year": 1900
+      },
+      "place": "art-paris"
+    },
+    {
+      "id": "region-panorama-opening",
+      "title": {
+        "ru": "Первое открытие Панорамы",
+        "en": "The first opening of the panorama"
+      },
+      "text": {
+        "ru": "На Историческом бульваре показали панораму с сюжетом полувековой давности. В первоначальном названии стояла дата изображённого дня.",
+        "en": "The panorama on Historical Boulevard pictured an event half a century earlier. The original title included the day depicted."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-panorama"
+      ],
+      "links": [
+        "region-panorama",
+        "state-sevastopol",
+        "region-malakhov"
+      ],
+      "date": {
+        "os": "1905-05-14",
+        "ns": "1905-05-27"
+      },
+      "place": "region-inst-sevastopol"
+    },
+    {
+      "id": "region-vorya",
+      "title": {
+        "ru": "Когда разлилась Воря",
+        "en": "When the Vorya flooded"
+      },
+      "text": {
+        "ru": "По воспоминаниям Н. В. Поленовой, из-за разлива жители окрестных деревень пришли на службу в усадьбу. Переполненный дом она связывала с первой мыслью о часовне.",
+        "en": "According to N. V. Polenova, flooding brought villagers to a service at the estate. She associated the crowded house with the first idea of a chapel."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-church"
+      ],
+      "links": [
+        "art-mamontov",
+        "region-church"
+      ],
+      "date": {
+        "year": 1880
+      },
+      "place": "inst-abramtsevo"
+    },
+    {
+      "id": "region-ideas",
+      "title": {
+        "ru": "Открытие выставки «Идеи, меняющие мир»",
+        "en": "Ideas That Change the World opens"
+      },
+      "text": {
+        "ru": "В Туле музей показал технические новинки из повседневной жизни Толстого, от карандаша с подсветкой до велосипедных принадлежностей.",
+        "en": "In Tula the museum showed technical novelties from Tolstoy’s daily life, from a lighted pencil to cycling equipment."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-pump",
+        "region-src-lnt"
+      ],
+      "links": [
+        "region-pump",
+        "region-yasnaya",
+        "inst-yasnaya"
+      ],
+      "date": {
+        "ns": "2024-09-06"
+      },
+      "place": "region-tula"
+    },
+    {
+      "id": "region-house-recovery",
+      "title": {
+        "ru": "Дом на прежнем фундаменте",
+        "en": "The house on its old foundations"
+      },
+      "text": {
+        "ru": "К этому году музей относит восстановление дома поэта и «Домика няни» после военных разрушений. Когда расставили отдельные предметы, из этой даты вывести нельзя.",
+        "en": "The museum dates the rebuilding of the poet’s house and the Nanny’s House after wartime destruction to this period. It does not date the placement of individual furnishings."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-desk"
+      ],
+      "links": [
+        "region-mahogany",
+        "region-inst-mikhailovskoe"
+      ],
+      "date": {
+        "year": 1949
+      },
+      "place": "region-inst-mikhailovskoe"
+    },
+    {
+      "id": "region-second-autumn",
+      "title": {
+        "ru": "Вторая болдинская осень",
+        "en": "The second Boldino autumn"
+      },
+      "text": {
+        "ru": "В Болдине Пушкин работал над «Медным всадником». Место действия поэмы переносит читателя на берега Невы.",
+        "en": "Pushkin worked on The Bronze Horseman at Boldino. The poem takes readers to the banks of the Neva."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-horse",
+        "letters-src-flood"
+      ],
+      "links": [
+        "letters-horseman",
+        "letters-pushkin",
+        "region-study",
+        "region-boldino"
+      ],
+      "date": {
+        "year": 1833
+      },
+      "place": "letters-boldino"
+    }
+  ],
+  "provenance_trails": [
+    {
+      "id": "region-trail-appeal",
+      "title": {
+        "ru": "Воззвание Минина. От павильона к музейному залу",
+        "en": "Minin’s Appeal. From pavilion to gallery"
+      },
+      "text": {
+        "ru": "В одном городе у картины сменилось несколько адресов и несколько правовых статусов. Два ранних эпизода нанесены с точностью до города.",
+        "en": "The work changed both venue and legal status within one city. Its first two episodes use a city-scale marker."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-appeal",
+        "region-src-sirotkin",
+        "region-src-gtg-sketch"
+      ],
+      "links": [
+        "region-appeal",
+        "region-appeal-gift",
+        "region-inst-nizhny"
+      ],
+      "artifact": "region-appeal",
+      "steps": [
+        {
+          "type": "creation",
+          "grade": "S",
+          "place": null,
+          "title": {
+            "ru": "Мастерская за пределами Парижа",
+            "en": "A studio outside Paris"
+          },
+          "text": {
+            "ru": "Материалы художник собирал в Нижнем Новгороде в 1891–1892 годах. ГТГ указывает для работы над полотном предместье Сен-Жермен. Номер московского эскиза нельзя переносить на картину в Нижнем Новгороде.",
+            "en": "Makovsky gathered material in Nizhny Novgorod in 1891–92. The Tretyakov Gallery locates the studio in Saint-Germain. The Moscow study and the finished painting in Nizhny Novgorod have separate identities."
+          },
+          "sources": [
+            "region-src-gtg-sketch"
+          ]
+        },
+        {
+          "title": {
+            "ru": "Первый показ",
+            "en": "First display"
+          },
+          "text": {
+            "ru": "На Всероссийской художественно-промышленной выставке для картины выделили отдельный павильон.",
+            "en": "The painting had its own pavilion at the All-Russian Art and Industrial Exhibition."
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-appeal"
+          ],
+          "links": [
+            "region-appeal"
+          ],
+          "date": {
+            "year": 1896
+          },
+          "place": "region-nizhny-city"
+        },
+        {
+          "title": {
+            "ru": "Дар городу",
+            "en": "Gift to the city"
+          },
+          "text": {
+            "ru": "Покупка министерством и дар Нижнему Новгороду предшествуют поступлению в музей.",
+            "en": "The ministry’s purchase and gift to Nizhny Novgorod preceded the museum transfer."
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-appeal"
+          ],
+          "links": [
+            "region-appeal-gift"
+          ],
+          "date": {
+            "year": 1908
+          },
+          "place": "region-nizhny-city"
+        },
+        {
+          "title": {
+            "ru": "Передача музею",
+            "en": "Museum transfer"
+          },
+          "text": {
+            "ru": "Год относится к передаче музею. Отметка показывает известный по описанию зал у дома Сироткина. Дата появления картины в нём требует отдельной проверки.",
+            "en": "The year dates the transfer. The pin marks the documented gallery beside Sirotkin House. When the painting first entered this room needs separate verification."
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-appeal",
+            "region-src-sirotkin"
+          ],
+          "links": [
+            "region-appeal"
+          ],
+          "date": {
+            "year": 1972
+          },
+          "place": "region-inst-nizhny"
+        }
+      ],
+      "gaps": {
+        "ru": "В описании нет инвентарного номера и адреса мастерской. Между первым показом и покупкой цепочка хранения не установлена.",
+        "en": "The account supplies neither an inventory number nor a studio address. Custody between the first display and purchase remains untraced."
+      }
+    },
+    {
+      "id": "region-trail-aya",
+      "title": {
+        "ru": "Буря у мыса Айя. Два собрания и одна выставка",
+        "en": "Storm off Cape Aya. Two collections and a temporary exhibition"
+      },
+      "text": {
+        "ru": "Сравните строку поступления в каталоге с перечнем экспонатов принимающей стороны.",
+        "en": "Compare the accession line in the catalogue with the host’s list of exhibits."
+      },
+      "grade": "S",
+      "sources": [
+        "region-src-aya",
+        "region-src-yam-show"
+      ],
+      "links": [
+        "region-aya",
+        "art-petersburg",
+        "inst-russian-museum",
+        "region-inst-yaroslavl"
+      ],
+      "artifact": "region-aya",
+      "steps": [
+        {
+          "title": {
+            "ru": "Дар автора",
+            "en": "Gift by the artist"
+          },
+          "text": {
+            "ru": "Сокращение МАХ в строке о даре указывает на Музей Академии художеств.",
+            "en": "The abbreviation МАХ in the gift record denotes the Museum of the Academy of Arts."
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-aya"
+          ],
+          "links": [
+            "art-aivazovsky"
+          ],
+          "date": {
+            "year": 1875
+          },
+          "place": "art-petersburg"
+        },
+        {
+          "title": {
+            "ru": "Поступление в Русский музей",
+            "en": "Accession by the Russian Museum"
+          },
+          "text": {
+            "ru": "Из того же собрания картина поступила в Русский музей. Год взят из строки «Пост.».",
+            "en": "The work entered the Russian Museum from that collection. The date comes from the accession line."
+          },
+          "grade": "V",
+          "sources": [
+            "region-src-aya"
+          ],
+          "links": [
+            "region-aya"
+          ],
+          "date": {
+            "year": 1897
+          },
+          "place": "inst-russian-museum"
+        },
+        {
+          "title": {
+            "ru": "Временная выставка",
+            "en": "Temporary exhibition"
+          },
+          "text": {
+            "ru": "Ярославский музей назвал полотно среди произведений выставки. Этот показ сам по себе не означает смены владельца.",
+            "en": "The host lists the canvas among works shown. Its presence in Yaroslavl establishes no change of ownership."
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-yam-show"
+          ],
+          "links": [
+            "region-yam-opening"
+          ],
+          "date": {
+            "year": 2023,
+            "endYear": 2024
+          },
+          "place": "region-inst-yaroslavl"
+        }
+      ],
+      "gaps": {
+        "ru": "Каталог описывает изображённый мыс. Точная мастерская, даты перевозки и место показа после выставки не установлены.",
+        "en": "The catalogue identifies the cape depicted. The precise studio, transport dates and location after the exhibition remain unconfirmed."
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "artifact": "region-appeal",
+      "trail": "region-trail-appeal",
+      "grade": "S",
+      "text": {
+        "ru": "НГХМ различает покупку и дар городу в 1908 году и передачу музею в 1972-м.",
+        "en": "The museum distinguishes the 1908 purchase and gift to the city from the 1972 transfer to the museum."
+      },
+      "gap": {
+        "ru": "ГТГ помещает мастерскую в Сен-Жермен под Парижем. Точный адрес и номер большого полотна не установлены. 24226 относится к эскизу ГТГ. Не прослежено хранение между выставкой и покупкой.",
+        "en": "The Tretyakov Gallery places the studio in Saint-Germain near Paris. Its street address and the number of the large canvas remain unresolved. 24226 identifies the Tretyakov study. Custody between exhibition and purchase remains open."
+      },
+      "sources": [
+        "region-src-appeal",
+        "region-src-sirotkin",
+        "region-src-gtg-sketch"
+      ]
+    },
+    {
+      "artifact": "region-aya",
+      "trail": "region-trail-aya",
+      "grade": "S",
+      "text": {
+        "ru": "Русский музей фиксирует дар автора в 1875 году и поступление из МАХ в 1897 году. ЯХМ отдельно документирует выставку.",
+        "en": "The Russian Museum records an artist’s gift in 1875 and receipt from the Academy museum in 1897. Yaroslavl separately documents an exhibition."
+      },
+      "gap": {
+        "ru": "Каталог описывает изображённый мыс. Точная мастерская, даты перевозки и место показа после выставки не установлены.",
+        "en": "The catalogue identifies the cape depicted. The precise studio, transport dates and location after the exhibition remain unconfirmed."
+      },
+      "sources": [
+        "region-src-aya",
+        "region-src-yam-show"
+      ]
+    }
+  ],
+  "walking_routes": [
+    {
+      "id": "region-kazan",
+      "title": {
+        "ru": "Казань. Как изобразить мысль?",
+        "en": "Kazan. How can a sculptor show thought?"
+      },
+      "text": {
+        "ru": "Сопоставьте университетскую запись 1826 года с портретом, который город увидел через семь десятилетий. Какой из двух источников рассказывает о работе математика, какой — о памяти города?",
+        "en": "Compare a university record from 1826 with a portrait unveiled seven decades later. Which source tells us about mathematical research and which about civic memory?"
+      },
+      "grade": "U",
+      "sources": [
+        "region-src-dillon",
+        "science-src-lob",
+        "science-src-lobold"
+      ],
+      "links": [
+        "inst-kfu",
+        "science-lobachevsky",
+        "science-kazan-report",
+        "science-parallels",
+        "region-bust",
+        "region-bust-opening"
+      ],
+      "mode": "journey",
+      "skill": "culture",
+      "basis": "reconstruction",
+      "routing": "map-comparison",
+      "outcome": {
+        "ru": "Составьте подпись из двух строк. Укажите дату заседания, год открытия памятника и одну видимую деталь портрета.",
+        "en": "Write a two-line caption giving the meeting date, the year of the unveiling and one visible feature of the portrait."
+      },
+      "steps": [
+        {
+          "title": {
+            "ru": "Университет. Два календаря",
+            "en": "University. Two calendars"
+          },
+          "text": {
+            "ru": "Откройте карточку заседания. В чём разница между парой 11 и 23 февраля и расхождением между 11 и 12 февраля по старому стилю?",
+            "en": "Open the meeting record. Why does the pair 11 and 23 February differ from the disagreement between 11 and 12 February Old Style?"
+          },
+          "grade": "S",
+          "sources": [
+            "science-src-lob",
+            "science-src-lobold",
+            "science-src-lobdoc"
+          ],
+          "links": [
+            "science-kazan-report",
+            "science-parallels"
+          ],
+          "date": {
+            "year": 1826
+          },
+          "place": "inst-kfu",
+          "minutes": 6,
+          "prompt": {
+            "ru": "В карточку заседания внесли ещё одну дату письма Лобачевского, 7 (19) февраля 1826 года. Получится ли одно событие, если привести все числа к новому стилю? Составьте краткую хронологию с пометой о спорной дате.",
+            "en": "An editor added the date of Lobachevsky’s letter, 7 February OS (19 February NS) 1826, to the meeting record. Will converting all dates to New Style produce one event? Make a short timeline and flag the disputed date."
+          },
+          "answer": {
+            "ru": "Письмо отправлено 7 (19) февраля. Заседание датируется 11 (23) февраля. Один рассказ КФУ относит чтение доклада к заседанию, в другом тогда назначили рецензентов, а чтение отнесли к 12 (24) февраля. Расхождение в один день остаётся и после пересчёта.",
+            "en": "The letter was sent on 7 February OS (19 NS). The meeting took place on 11 February OS (23 NS). One university account puts the reading at the meeting. Another puts the appointment of reviewers there and the reading on 12 February OS (24 NS). Conversion leaves a one-day discrepancy."
+          }
+        },
+        {
+          "title": {
+            "ru": "Сквер. Деньги на портрет",
+            "en": "The square. Paying for a portrait"
+          },
+          "text": {
+            "ru": "Найдите в энциклопедии сумму подписки студентов и других жертвователей — 105 рублей. По складкам лба можно судить о замысле Диллон. Что пришлось бы искать в университетском архиве?",
+            "en": "Find the 105 roubles collected by students and other donors in the encyclopaedia. The furrowed brow offers clues to Dillon’s intentions. What would require a search in the university archives?"
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-dillon"
+          ],
+          "links": [
+            "region-bust",
+            "region-bust-opening"
+          ],
+          "date": {
+            "year": 1896
+          },
+          "place": "region-square",
+          "minutes": 5,
+          "prompt": {
+            "ru": "На этикетке написали, что памятник целиком оплатили студенты. Проверьте эту версию по трём суммам в энциклопедии. Сколько дают вместе только перечисленные взносы?",
+            "en": "A label credits students with financing the entire monument. Test this against the three sums in the encyclopaedia. What is the subtotal for those contributions alone?"
+          },
+          "answer": {
+            "ru": "Из доходов города от двух спектаклей поступило 952 рубля 71 копейка, земство выделило 500 рублей, студенты и другие участники подписки собрали 105. Вместе 1 557 рублей 71 копейка. Эту сумму нельзя автоматически считать полной стоимостью памятника.",
+            "en": "The city contributed 952 roubles and 71 kopecks from two performances. The zemstvo provided 500 roubles, and students and other subscribers raised 105. That makes 1,557 roubles and 71 kopecks. The subtotal by itself cannot establish the monument’s full cost."
+          }
+        }
+      ],
+      "minutes": 11
+    },
+    {
+      "id": "region-nizhny",
+      "title": {
+        "ru": "Нижний Новгород. Два открытия в одном году",
+        "en": "Nizhny Novgorod. Two openings in one year"
+      },
+      "text": {
+        "ru": "Проверьте утверждение «В 1896 году посетители нового музея увидели в его башне “Воззвание Минина”». Какой фрагмент фразы не выдерживает проверки?",
+        "en": "Test the claim that visitors to the new museum saw Minin’s Appeal inside its tower in 1896. Which part cannot be substantiated?"
+      },
+      "grade": "U",
+      "sources": [
+        "region-src-nghm",
+        "region-src-appeal",
+        "region-src-sirotkin",
+        "art-src-streltsy"
+      ],
+      "links": [
+        "region-inst-nizhny",
+        "region-tower",
+        "region-appeal",
+        "region-trail-appeal",
+        "art-surikov",
+        "art-streltsy"
+      ],
+      "mode": "journey",
+      "skill": "source",
+      "basis": "reconstruction",
+      "routing": "map-comparison",
+      "outcome": {
+        "ru": "Исправьте подпись. Разведите башню и павильон, дар городу и передачу картины музею.",
+        "en": "Correct the label. Distinguish tower from pavilion and gift to the city from transfer to the museum."
+      },
+      "steps": [
+        {
+          "title": {
+            "ru": "Башня. История учреждения",
+            "en": "Tower. Institutional history"
+          },
+          "text": {
+            "ru": "Откройте хронику музея за 1896 год. Какое здание приспособили под экспозицию?",
+            "en": "Check the museum’s chronicle for 1896. Which building was adapted for display?"
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-nghm"
+          ],
+          "links": [
+            "region-inst-nizhny"
+          ],
+          "date": {
+            "year": 1896
+          },
+          "place": "region-tower",
+          "minutes": 4,
+          "prompt": {
+            "ru": "На плане 1896 года вход в музей обозначен у дома Сироткина. К какому году из музейной хроники подходит эта метка и куда переставить её на раннем плане?",
+            "en": "An 1896 plan puts the museum entrance at the Sirotkin house. Which year in the museum chronology fits that pin, and where should it move on the earlier plan?"
+          },
+          "answer": {
+            "ru": "Для 1896 года нужна Дмитриевская башня Нижегородского кремля. В усадьбе Сироткина художественный отдел разместился в 1924 году. Один адрес подменил другой на 28 лет раньше срока.",
+            "en": "The Dmitriyevskaya Tower of the Nizhny Novgorod Kremlin belongs on the 1896 plan. The art department moved into the Sirotkin estate in 1924. The pin is 28 years too early."
+          }
+        },
+        {
+          "title": {
+            "ru": "Павильон. История предмета",
+            "en": "Pavilion. Object history"
+          },
+          "text": {
+            "ru": "В карточке Маковского найдите первое место показа. Сопоставьте две записи 1896 года, прежде чем соединять их на карте.",
+            "en": "Find the first venue in the Makovsky entry. Compare the two records for 1896 before connecting them on the map."
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-appeal"
+          ],
+          "links": [
+            "region-appeal"
+          ],
+          "date": {
+            "year": 1896
+          },
+          "place": "region-nizhny-city",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Для аудиогида предлагают фразу «В 1896 году картина уже принадлежала городу, ведь её показывали в Нижнем Новгороде». Подберите два разных глагола к 1896 и 1908 годам. Укажите, что остаётся неизвестным между ними.",
+            "en": "An audio guide claims that the city owned the painting in 1896 because it was shown there. Choose distinct verbs for 1896 and 1908. What remains untraced in between?"
+          },
+          "answer": {
+            "ru": "В 1896 году картину показали в отдельном павильоне выставки. В 1908-м Министерство императорского двора приобрело её и подарило городу. Где полотно хранилось все двенадцать лет между этими событиями, запись не уточняет.",
+            "en": "In 1896 the painting was exhibited in a separate pavilion. In 1908 the Ministry of the Imperial Court purchased it and gave it to the city. The entry does not trace custody throughout the intervening twelve years."
+          }
+        },
+        {
+          "title": {
+            "ru": "Зал. Память о прошлом",
+            "en": "Gallery. Remembering the past"
+          },
+          "text": {
+            "ru": "Проследите поступление по цепочке. Сравните картину с «Утром стрелецкой казни» Сурикова. У каждой назовите отдельно век сюжета и век создания.",
+            "en": "Trace the acquisition. Compare the work with Surikov’s The Morning of the Streltsy Execution. Identify the century depicted and the century of painting for each."
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-appeal",
+            "art-src-streltsy"
+          ],
+          "links": [
+            "region-trail-appeal",
+            "art-streltsy"
+          ],
+          "date": {
+            "year": 1972
+          },
+          "place": "region-inst-nizhny",
+          "minutes": 6,
+          "prompt": {
+            "ru": "Куратор строит шкалу из двух полотен по порядку изображённых событий. Изменится ли порядок, если отсортировать работы по году создания? Как в этой схеме подписать 1972 год?",
+            "en": "A curator orders two paintings by the events they depict. Does the order change if the works are sorted by the year they were made? How should 1972 be labelled?"
+          },
+          "answer": {
+            "ru": "В истории XVII века призыв Минина предшествует событиям 1698 года. По времени работы впереди Суриков с картиной 1881 года, затем Маковский с полотном 1896-го. В 1972 году работу Маковского передали музею. Это дата в истории хранения.",
+            "en": "In seventeenth-century history Minin’s appeal precedes the events of 1698. Order by production and Surikov comes first in 1881, then Makovsky in 1896. The transfer of Makovsky’s painting to the museum in 1972 is a custody event."
+          }
+        }
+      ],
+      "minutes": 15
+    },
+    {
+      "id": "region-yaroslavl",
+      "title": {
+        "ru": "Ярославль. Почему море оказалось на Волге?",
+        "en": "Yaroslavl. How did the sea reach the Volga?"
+      },
+      "text": {
+        "ru": "Выберите три подписи для одной картины. Какая называет мотив, какая — собрание, какая — временную выставку?",
+        "en": "Draft three labels for one painting. Which names the subject, which the collection and which a temporary exhibition?"
+      },
+      "grade": "U",
+      "sources": [
+        "region-src-aya",
+        "region-src-yam-show",
+        "region-src-yam"
+      ],
+      "links": [
+        "region-inst-yaroslavl",
+        "region-aya",
+        "region-trail-aya",
+        "art-aivazovsky",
+        "inst-russian-museum"
+      ],
+      "mode": "journey",
+      "skill": "culture",
+      "basis": "reconstruction",
+      "routing": "map-comparison",
+      "outcome": {
+        "ru": "Свяжите на листе мыс Айя, Ж-1777 и Губернаторский дом. Проставьте годы поступления и выставки.",
+        "en": "Connect Cape Aya, Ж-1777 and the Governor’s House on paper. Add the accession and exhibition years."
+      },
+      "steps": [
+        {
+          "title": {
+            "ru": "Два номера",
+            "en": "Two numbers"
+          },
+          "text": {
+            "ru": "Проверьте № 1 и Ж-1777 в разных частях карточки. Каким номером искать картину в каталоге?",
+            "en": "Locate No. 1 and Ж-1777 in different parts of the record. Which identifies the work in today’s catalogue?"
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-aya"
+          ],
+          "links": [
+            "region-aya"
+          ],
+          "date": {
+            "year": 1897
+          },
+          "place": "inst-russian-museum",
+          "minutes": 6,
+          "prompt": {
+            "ru": "В том же каталоге упомянута одноимённая картина 1879 года. По каким признакам отличить её от той, которую ищем? Проверьте, кому Айвазовский подарил более ранний холст и когда он поступил в Русский музей.",
+            "en": "The catalogue mentions an 1879 painting with the same title. How do you tell them apart? Check who received the earlier work from Aivazovsky and when it entered the Russian Museum."
+          },
+          "answer": {
+            "ru": "Ищем «Бурю у мыса Айя» 1875 года, ранний № 1 и нынешний Ж-1777. Художник подарил её Музею Академии художеств в 1875 году. Оттуда она поступила в Русский музей в 1897-м. Работу 1879 года каталог относит к собранию в Махачкале.",
+            "en": "Look for Storm off Cape Aya of 1875, early no. 1 and current Ж-1777. The painter gave it to the Academy of Arts Museum in 1875. It entered the Russian Museum from there in 1897. The catalogue locates the 1879 work in Makhachkala."
+          }
+        },
+        {
+          "title": {
+            "ru": "Парадные залы",
+            "en": "State rooms"
+          },
+          "text": {
+            "ru": "Проверьте название полотна в перечне выставки. Почему адрес организатора не следует переносить в поле постоянного хранения?",
+            "en": "Find the title on the exhibition list. Why should the organiser’s address stay out of the permanent collection field?"
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-yam-show",
+            "region-src-yam"
+          ],
+          "links": [
+            "region-yam-opening"
+          ],
+          "date": {
+            "year": 2023,
+            "endYear": 2024
+          },
+          "place": "region-inst-yaroslavl",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Заголовок выставки отсылает к Русскому музею. Подтверждает ли перечень, что все работы приехали из Петербурга? Составьте подпись к ярославской точке, которая останется верной после закрытия выставки.",
+            "en": "The exhibition title names the Russian Museum. Does the list show that every work came from St Petersburg? Write a label for the Yaroslavl pin that will remain accurate after the show closed."
+          },
+          "answer": {
+            "ru": "Из 21 картины 19 принадлежали собранию Русского музея, две были из Ярославля. В парадных залах Губернаторского дома с 14 декабря 2023 года по 14 апреля 2024 года проходила выставка, в перечень которой вошла «Буря у мыса Айя».",
+            "en": "Of 21 paintings, 19 came from the Russian Museum collection and two from Yaroslavl. The exhibition in the state rooms of the Governor’s House ran from 14 December 2023 to 14 April 2024. Its list included Storm off Cape Aya."
+          }
+        }
+      ],
+      "minutes": 11
+    },
+    {
+      "id": "region-yekaterinburg",
+      "title": {
+        "ru": "Екатеринбург. Маршрут чугунного дворца",
+        "en": "Yekaterinburg. Mapping an iron palace"
+      },
+      "text": {
+        "ru": "Распределите по карте изготовление, показ и музейное хранение. Для сравнения откройте карточку кинематографа Люмьеров с тремя разными датами.",
+        "en": "Map production, display and museum custody. Compare the three dates on the Lumière Cinématographe card."
+      },
+      "grade": "U",
+      "sources": [
+        "region-src-pavilion",
+        "region-src-emii-address",
+        "science-src-cinema"
+      ],
+      "links": [
+        "region-inst-yekaterinburg",
+        "region-pavilion",
+        "region-kasli",
+        "region-paris-show",
+        "art-paris",
+        "science-cinematographe"
+      ],
+      "mode": "journey",
+      "skill": "map",
+      "basis": "reconstruction",
+      "routing": "map-comparison",
+      "outcome": {
+        "ru": "Отметьте два города на Урале и Париж. Подпишите роль каждого места. Пути транспортировки оставьте открытыми.",
+        "en": "Mark two Ural towns and Paris. Label the role of each place. Leave the shipping itinerary open."
+      },
+      "steps": [
+        {
+          "title": {
+            "ru": "Завод",
+            "en": "Foundry"
+          },
+          "text": {
+            "ru": "Отделите проект 1898 года от моделей и отливок следующего года. Кого музей называет наряду с архитектором?",
+            "en": "Separate the design of 1898 from models and castings made the next year. Whom does the museum list beside the architect?"
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-pavilion"
+          ],
+          "links": [
+            "region-pavilion"
+          ],
+          "date": {
+            "year": 1899
+          },
+          "place": "region-kasli",
+          "minutes": 5,
+          "prompt": {
+            "ru": "В титрах оставили только Е. Е. Баумгартена. Найдите в записи музея двух мастеров первого состава и распределите по строкам авторство проекта и производство. Как не перепутать их с участниками восстановления?",
+            "en": "The credits name only E. E. Baumgarten. Find two members of the original team in the museum entry and separate design from production. How can you keep them distinct from the restoration team?"
+          },
+          "answer": {
+            "ru": "Баумгартен подготовил проект 1898 года. В первом списке формовщиков названы, например, П. Тепляков и А. Мочалин. Модели и ранние отливки датированы 1899-м. Участники восстановления 1957 года перечислены отдельно.",
+            "en": "Baumgarten designed the pavilion in 1898. The first list of moulders includes P. Teplyakov and A. Mochalin. The models and early castings date to 1899. The 1957 reconstruction team has a separate list."
+          }
+        },
+        {
+          "title": {
+            "ru": "Показ",
+            "en": "Display"
+          },
+          "text": {
+            "ru": "Что представлял павильон на выставке? Сравните географию названия с местом показа.",
+            "en": "What did the pavilion represent at the fair? Compare the place in its name with the exhibition city."
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-pavilion"
+          ],
+          "links": [
+            "region-paris-show"
+          ],
+          "date": {
+            "year": 1900
+          },
+          "place": "art-paris",
+          "minutes": 4,
+          "prompt": {
+            "ru": "В парижском каталоге нужны три поля. Что вписать в графы «произведено в», «представляет» и «показано в»? Какой участок маршрута музейная запись оставляет пустым?",
+            "en": "A Paris catalogue needs three fields. What goes under “made in”, “represents” and “exhibited in”? Which part of the journey does the museum record leave blank?"
+          },
+          "answer": {
+            "ru": "Произведено на Каслинском заводе. Представляет Кыштымский горный округ. Показано в Париже на Всемирной выставке 1900 года. Промежуточные станции и путь доставки в статье не названы.",
+            "en": "Made at the Kasli works. The pavilion represented the Kyshtym mining district and appeared at the Paris world’s fair of 1900. The entry gives no intermediate stations or shipping itinerary."
+          }
+        },
+        {
+          "title": {
+            "ru": "Музей",
+            "en": "Museum"
+          },
+          "text": {
+            "ru": "Найдите записи о восстановлении в 1957-м и монтаже в 1986-м. Почему нельзя датировать все детали одним годом?",
+            "en": "Find the 1957 reconstruction and the 1986 installation. Why can the parts not all be dated to the same year?"
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-pavilion",
+            "region-src-emii-address"
+          ],
+          "links": [
+            "region-pavilion"
+          ],
+          "place": "region-inst-yekaterinburg",
+          "minutes": 6,
+          "prompt": {
+            "ru": "Посетитель указывает на один завиток и спрашивает, видели ли его в Париже. Сформулируйте ответ по датам отливок и назовите документ, который позволил бы проверить именно этот фрагмент.",
+            "en": "A visitor points at one scroll and asks if people saw it in Paris. Answer from the casting dates and name a record that could settle the question for that particular part."
+          },
+          "answer": {
+            "ru": "В павильоне соседствуют отливки 1899 и 1957 годов. Установка и реставрация в 1986 году не датируют завиток. Чтобы подтвердить его участие в выставке 1900 года, нужна опись деталей с обозначениями или сопоставимый снимок и данные о заменах.",
+            "en": "Castings from 1899 and 1957 coexist. Installation and restoration in 1986 cannot date that scroll. Evidence of its presence in Paris would require an identifiable parts list or a matching image together with replacement records."
+          }
+        }
+      ],
+      "minutes": 15
+    },
+    {
+      "id": "region-sevastopol",
+      "title": {
+        "ru": "Севастополь. Где зритель и где сюжет?",
+        "en": "Sevastopol. Where is the viewer and where is the scene?"
+      },
+      "text": {
+        "ru": "Мысленно выйдите из кругового зала на бульвар и найдите на карте местность, которую изобразил Рубо. Что изменится, если спутать эти два места?",
+        "en": "Imagine stepping from the circular hall onto the boulevard. Locate the ground Roubaud depicted. What changes if you confuse the two sites?"
+      },
+      "grade": "U",
+      "sources": [
+        "region-src-panorama",
+        "region-src-sev",
+        "letters-src-sev",
+        "state-src-sev"
+      ],
+      "links": [
+        "region-inst-sevastopol",
+        "region-malakhov",
+        "region-panorama",
+        "region-panorama-opening",
+        "state-sevastopol",
+        "letters-sketches",
+        "letters-tolstoy"
+      ],
+      "mode": "journey",
+      "skill": "map",
+      "basis": "reconstruction",
+      "routing": "map-comparison",
+      "outcome": {
+        "ru": "Поставьте два маркера. На шкале времени разделите сюжет, первое открытие и воссоздание.",
+        "en": "Use two pins. Mark the subject, first opening and reconstruction separately on a timeline."
+      },
+      "steps": [
+        {
+          "title": {
+            "ru": "Событие на Корабельной стороне",
+            "en": "An event in the Karabelnaya district"
+          },
+          "text": {
+            "ru": "Найдите дату сюжета в истории Панорамы. Запишите её в обоих стилях и объясните, почему это один день.",
+            "en": "Locate the date of the scene in the museum history. Give both calendar dates and explain why they refer to one day."
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-panorama",
+            "state-src-sev"
+          ],
+          "links": [
+            "state-sevastopol"
+          ],
+          "date": {
+            "os": "1855-06-06",
+            "ns": "1855-06-18"
+          },
+          "place": "region-malakhov",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Виртуальный экскурсовод поставил здание Панорамы на Малаховом кургане. Найдите в музейном описании фразу, которая могла его запутать. Какие две метки сохранят замысел художника и верный адрес?",
+            "en": "A virtual guide has placed the Panorama building on Malakhov Hill. Find what might have misled it in the museum description. Which two pins preserve both the artist’s idea and the correct address?"
+          },
+          "answer": {
+            "ru": "В разделе о смотровой площадке музей описывает точку зрения зрителя внутри изображения. Это вершина Малахова кургана 6 (18) июня 1855 года. Для здания, где находится зритель, нужен отдельный адрес на Историческом бульваре.",
+            "en": "The section on the viewing platform describes the spectator’s position within the image, the top of Malakhov Hill on 6 June OS (18 June NS) 1855. The building that physically holds the viewer needs its own pin on Historical Boulevard."
+          }
+        },
+        {
+          "title": {
+            "ru": "Исторический бульвар",
+            "en": "Historical Boulevard"
+          },
+          "text": {
+            "ru": "Сопоставьте показ 1905 года с воссозданием 1954 года. Как отличается время сбора свидетельств для Панорамы от времени работы Толстого над рассказами?",
+            "en": "Compare the 1905 opening with the 1954 reconstruction. How does the date of the panorama interviews compare with Tolstoy’s work on his sketches?"
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-panorama",
+            "region-src-sev",
+            "letters-src-sev"
+          ],
+          "links": [
+            "region-panorama",
+            "region-panorama-opening",
+            "letters-sketches"
+          ],
+          "date": {
+            "year": 1905
+          },
+          "place": "region-inst-sevastopol",
+          "minutes": 6,
+          "prompt": {
+            "ru": "Проверяем подпись «Севастополь глазами двух очевидцев, Толстого и Рубо». Разделите личный опыт, поздний сбор материалов и воссоздание произведения. Какие даты поставить у последних двух этапов?",
+            "en": "Check the label “Sevastopol through two eyewitnesses, Tolstoy and Roubaud.” Distinguish personal experience, later research and re-creation of the work. Which dates belong to the last two stages?"
+          },
+          "answer": {
+            "ru": "Толстой участвовал в обороне. Рубо в 1901–1902 годах встречался с участниками и писал этюды. В 1905-м открыли первую Панораму. В 1954-м показали воссозданную работу на основе спасённых фрагментов. Рубо передавал опыт других людей.",
+            "en": "Tolstoy took part in the defence. Roubaud interviewed participants and made studies in 1901–02. The first Panorama opened in 1905. The 1954 reconstruction drew on surviving fragments. Roubaud conveyed other people’s experience."
+          }
+        }
+      ],
+      "minutes": 11
+    },
+    {
+      "id": "region-abramtsevo",
+      "title": {
+        "ru": "Абрамцево. Взгляд из дома",
+        "en": "Abramtsevo. Looking out from the house"
+      },
+      "text": {
+        "ru": "Самые разные работы круга Мамонтовых связаны с одним домом. Сравните, как в портрете и в проекте храма художники учитывали положение зрителя.",
+        "en": "Different works by the Mamontov circle connect to one house. Compare the viewer’s position in a portrait and the design of a church."
+      },
+      "grade": "U",
+      "sources": [
+        "region-src-church",
+        "art-src-peaches",
+        "art-src-peaches-room"
+      ],
+      "links": [
+        "inst-abramtsevo",
+        "region-church",
+        "region-vorya",
+        "art-mamontov",
+        "art-serov",
+        "art-peaches"
+      ],
+      "mode": "journey",
+      "skill": "culture",
+      "basis": "reconstruction",
+      "routing": "map-comparison",
+      "outcome": {
+        "ru": "Нарисуйте две стрелки взгляда. Подпишите имена художников и отличите мотив переделки от воспоминания о разливе.",
+        "en": "Draw two sightlines. Name the artists and distinguish the reason for redesign from the recollection of the flood."
+      },
+      "steps": [
+        {
+          "title": {
+            "ru": "В столовой",
+            "en": "In the dining room"
+          },
+          "text": {
+            "ru": "Проследите взглядом край стола в «Девочке с персиками». Куда он уводит глаз за фигуру Веры?",
+            "en": "Follow the edge of the table in Girl with Peaches. Where does it lead the eye beyond Vera?"
+          },
+          "grade": "S",
+          "sources": [
+            "art-src-peaches",
+            "art-src-peaches-room"
+          ],
+          "links": [
+            "art-peaches",
+            "art-serov"
+          ],
+          "date": {
+            "year": 1887
+          },
+          "place": "inst-abramtsevo",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Ученик решил, что Серов успел написать Веру за один присест. Назовите деталь композиции, которая могла создать такое впечатление, и проверьте длительность работы по словам художника.",
+            "en": "A student thinks Serov painted Vera in one sitting. Identify a visual detail that might create that impression and check the duration against the artist’s own recollection."
+          },
+          "answer": {
+            "ru": "Например, рука рядом с персиками и уходящий в глубину край стола создают ощущение короткой паузы. Это зрительское толкование. В приведённом «Лаврусом» рассказе Серова работа заняла больше месяца.",
+            "en": "The hand near the peaches and the table edge receding into the room can suggest a brief pause. That is a visual reading. In the account quoted by Lavrus, Serov says the painting took more than a month."
+          }
+        },
+        {
+          "title": {
+            "ru": "Через аллею",
+            "en": "Across the avenue"
+          },
+          "text": {
+            "ru": "Найдите южный фасад на фотографии музея. Объясните, почему архитекторы уделили внимание стороне, которую было видно из дома.",
+            "en": "Find the south façade in the museum photograph. Explain the attention given to the side visible from the house."
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-church"
+          ],
+          "links": [
+            "region-church",
+            "region-vorya"
+          ],
+          "date": {
+            "year": 1881,
+            "endYear": 1882
+          },
+          "place": "region-church-site",
+          "minutes": 6,
+          "prompt": {
+            "ru": "На выставке объединили разлив Вори и перенос окон в одну причинную цепочку. Разберите, какое решение объясняет воспоминание Поленовой, а какое — описание работы Васнецова. Как показать второе на плане?",
+            "en": "A display treats the Vorya flood and the repositioned windows as a single chain of cause and effect. Which decision does Polenova’s recollection explain, and which follows from Vasnetsov’s design? Show the second on a plan."
+          },
+          "answer": {
+            "ru": "Поленова связывала разлив и переполненный дом с замыслом отдельной часовни. Васнецов перенёс решение северного фасада Поленова на южную сторону. Проведите линию от дома через аллею к этому фасаду. Она объясняет вид из усадьбы, а окна дали больше света внутри.",
+            "en": "Polenova linked the flood and the crowded house to the idea of a separate chapel. Vasnetsov adapted Polenov’s north elevation for the south side. Draw a sightline from the house through the avenue to that side. It explains the view from the house, while the windows improved interior light."
+          }
+        }
+      ],
+      "minutes": 11
+    },
+    {
+      "id": "region-yasnaya",
+      "title": {
+        "ru": "Ясная Поляна. От кабинета к велосипеду",
+        "en": "Yasnaya Polyana. From study to bicycle"
+      },
+      "text": {
+        "ru": "Составьте музейную этикетку по двум музейным описаниям. Что меняется, когда вещь из собрания усадьбы показана в городе?",
+        "en": "Use two museum accounts to draft a label. What changes when an object from an estate collection goes on display in town?"
+      },
+      "grade": "U",
+      "sources": [
+        "region-src-pump",
+        "region-src-lnt",
+        "letters-src-house"
+      ],
+      "links": [
+        "inst-yasnaya",
+        "letters-tolstoy",
+        "letters-anna",
+        "region-pump",
+        "region-tula",
+        "region-ideas"
+      ],
+      "mode": "journey",
+      "skill": "source",
+      "basis": "reconstruction",
+      "routing": "map-comparison",
+      "outcome": {
+        "ru": "Укажите владельца вещи при жизни, музейное собрание и место выставки. Оставьте дату изготовления открытой.",
+        "en": "Name the historical owner, museum collection and exhibition venue. Leave manufacture undated."
+      },
+      "steps": [
+        {
+          "title": {
+            "ru": "Усадьба и её коллекция",
+            "en": "Estate and collection"
+          },
+          "text": {
+            "ru": "Описание дома связывает «Анну Каренину» с кабинетом. Есть ли столь же точное указание, где Толстой держал насос?",
+            "en": "The house description places the writing of Anna Karenina in a particular study. Does it say as precisely where Tolstoy kept the pump?"
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-house",
+            "region-src-pump"
+          ],
+          "links": [
+            "letters-anna",
+            "region-pump"
+          ],
+          "place": "inst-yasnaya",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Куратор хочет поставить велосипедный насос на письменный стол рядом с «Анной Карениной». Какие две части этой сцены требуют разных доказательств? Назовите недостающий источник.",
+            "en": "A curator wants to put a bicycle pump on the writing desk next to Anna Karenina. Which two parts of this scene require different evidence? Identify the missing source."
+          },
+          "answer": {
+            "ru": "Музей связывает создание романа с кабинетом. Перечень выставки подтверждает принадлежность насоса Толстому. Чтобы поместить его на конкретный стол в годы работы над романом, понадобились бы датированная фотография, опись или свидетельство о таком размещении.",
+            "en": "The museum locates the writing of the novel in the study. The exhibition list identifies the pump as Tolstoy’s. Placing it on that desk during the writing of the novel would require a dated photograph, an inventory or an account of that placement."
+          }
+        },
+        {
+          "title": {
+            "ru": "Проверка даты",
+            "en": "Checking a date"
+          },
+          "text": {
+            "ru": "Сопоставьте слова об открытии с перечнем вещей. К какому событию относится дата 6 сентября 2024 года?",
+            "en": "Read the opening announcement beside the list of objects. Which event does 6 September 2024 date?"
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-pump",
+            "region-src-lnt"
+          ],
+          "links": [
+            "region-ideas",
+            "region-pump"
+          ],
+          "date": {
+            "ns": "2024-09-06"
+          },
+          "place": "region-tula",
+          "minutes": 4,
+          "prompt": {
+            "ru": "В электронной описи появилась единственная строка «Велосипед, Тула, 2024». Сколько отдельных названий дают материалы выставки о велосипедных принадлежностях? Исправьте место и дату так, чтобы они описывали только показ.",
+            "en": "A database has a single row reading “Bicycle, Tula, 2024”. How many separate accessories can you identify in the exhibition material? Correct the place and date so they refer only to the display."
+          },
+          "answer": {
+            "ru": "В списке отдельно названы велосипедная сумка, насос и ключ Толстого. Выставка открылась 6 сентября 2024 года в комплексе «Л. Н. Т.», Тула, улица Металлистов, 25. Дата изготовления каждой вещи остаётся открытой.",
+            "en": "The list names Tolstoy’s bicycle bag, pump and spanner separately. The exhibition opened on 6 September 2024 at the L. N. T. complex, 25 Metallistov Street, Tula. The manufacture date of each item remains open."
+          }
+        }
+      ],
+      "minutes": 9
+    },
+    {
+      "id": "region-mikhailovskoe",
+      "title": {
+        "ru": "Михайловское. Чей это стол?",
+        "en": "Mikhailovskoye. Whose desk is this?"
+      },
+      "text": {
+        "ru": "Проверьте подпись «За этим столом Пушкин написал “Бориса Годунова”». Какие слова требуют дополнительного документа?",
+        "en": "Check the caption “Pushkin wrote Boris Godunov at this desk.” Which words need a further document?"
+      },
+      "grade": "U",
+      "sources": [
+        "region-src-desk",
+        "region-src-trigorskoe",
+        "letters-src-godunov"
+      ],
+      "links": [
+        "region-inst-mikhailovskoe",
+        "region-mahogany",
+        "region-trigorskoe",
+        "region-house-recovery",
+        "letters-boris",
+        "letters-pushkin"
+      ],
+      "mode": "journey",
+      "skill": "source",
+      "basis": "reconstruction",
+      "routing": "map-comparison",
+      "outcome": {
+        "ru": "В новой подписи отделите происхождение стола от места показа. Назовите недостающее свидетельство.",
+        "en": "Separate the desk’s provenance from its display location. Identify the missing evidence."
+      },
+      "steps": [
+        {
+          "title": {
+            "ru": "Откуда стол?",
+            "en": "Where did it come from?"
+          },
+          "text": {
+            "ru": "Найдите название усадьбы рядом с описанием материала. Подтверждает ли оно, где стол изготовили?",
+            "en": "Find the estate name by the material description. Does it establish where the desk was made?"
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-trigorskoe",
+            "region-src-desk"
+          ],
+          "links": [
+            "region-mahogany"
+          ],
+          "place": "region-trigorskoe",
+          "minutes": 5,
+          "prompt": {
+            "ru": "В карточке стола перепутаны материал, происхождение, датировка и мастерская. Заполните только поля, на которые отвечает музей. Какую лишнюю уверенность создаёт фраза «сделан в Тригорском»?",
+            "en": "A desk record mixes up material, provenance, date and workshop. Fill only the fields supported by the museum. What extra claim does “made at Trigorskoye” introduce?"
+          },
+          "answer": {
+            "ru": "Материал — красное дерево. Происхождение — из Тригорского. Датировка — конец XVIII — начало XIX века. Формула о месте изготовления добавляет неизвестный адрес мастерской. Визиты Пушкина в усадьбу такой адрес не устанавливают.",
+            "en": "Material, mahogany. Provenance, from Trigorskoye. Date, late eighteenth to early nineteenth century. The phrase supplies an undocumented workshop location. Pushkin’s visits to the estate do not establish it."
+          }
+        },
+        {
+          "title": {
+            "ru": "Восстановленный кабинет",
+            "en": "Reconstructed study"
+          },
+          "text": {
+            "ru": "Сопоставьте историю трагедии и список вещей. Какая запись понадобилась бы, чтобы связать конкретный стол с рукописью?",
+            "en": "Compare the history of the play with the list of furnishings. What record would connect this particular desk to the manuscript?"
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-desk",
+            "letters-src-godunov"
+          ],
+          "links": [
+            "letters-boris",
+            "region-house-recovery"
+          ],
+          "place": "region-inst-mikhailovskoe",
+          "minutes": 6,
+          "prompt": {
+            "ru": "Сверьте в описании кабинета происхождение стола и кресла. Можно ли на основании их нынешнего соседства восстановить обстановку 1825 года? Какой документ усилил бы связь стола именно с трагедией?",
+            "en": "Compare the origins of the desk and chair in the study description. Does their present proximity establish the room’s layout in 1825? What record would strengthen a link between this desk and the play?"
+          },
+          "answer": {
+            "ru": "Стол происходит из Тригорского, кресло из Голубова. Кабинет воссоздан, и совместная экспозиция не доказывает, что вещи стояли рядом в 1825 году. Нужна запись, позволяющая опознать именно этот стол и связать его с работой над «Борисом Годуновым».",
+            "en": "The desk came from Trigorskoye and the chair from Golubovo. Their arrangement in a reconstructed study cannot prove they stood together in 1825. A record would have to identify this particular desk and connect it to work on Boris Godunov."
+          }
+        }
+      ],
+      "minutes": 11
+    },
+    {
+      "id": "region-boldino",
+      "title": {
+        "ru": "Болдино. Нева в кабинете поэта",
+        "en": "Boldino. The Neva in the poet’s study"
+      },
+      "text": {
+        "ru": "Разместите на карте создание поэмы и наводнение в её сюжете. Чей путь обозначает линия между двумя точками?",
+        "en": "Map where the poem was written and where its flood takes place. Whose journey does the line between these points represent?"
+      },
+      "grade": "U",
+      "sources": [
+        "region-src-study",
+        "letters-src-horse",
+        "letters-src-flood"
+      ],
+      "links": [
+        "region-inst-boldino",
+        "region-study",
+        "region-second-autumn",
+        "letters-pushkin",
+        "letters-horseman",
+        "letters-petersburg"
+      ],
+      "mode": "journey",
+      "skill": "map",
+      "basis": "reconstruction",
+      "routing": "map-comparison",
+      "outcome": {
+        "ru": "Нанесите 1833 и 1824 годы. Подпишите мысленный переход читателя, не выдавая его за поездку Пушкина.",
+        "en": "Place the years 1833 and 1824. Label the reader’s mental journey without presenting it as a trip by Pushkin."
+      },
+      "steps": [
+        {
+          "title": {
+            "ru": "За письменным столом",
+            "en": "At the desk"
+          },
+          "text": {
+            "ru": "В какой из двух приездов поэт работал над «Медным всадником»? Чем подтверждена музейная расстановка мебели?",
+            "en": "On which visit did the poet work on The Bronze Horseman? What supports the museum’s furniture arrangement?"
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-study",
+            "letters-src-horse"
+          ],
+          "links": [
+            "region-second-autumn",
+            "region-study"
+          ],
+          "date": {
+            "year": 1833
+          },
+          "place": "region-inst-boldino",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Редактор предлагает пометить комнату, обстановку и время работы над поэмой одной датой «1830». Составьте для них три отдельные подписи с указанием основания каждой.",
+            "en": "An editor proposes the single date 1830 for the room, its furniture and the writing of the poem. Draft three labels and give the evidence for each."
+          },
+          "answer": {
+            "ru": "В доме сохранились комнаты, где Пушкин жил в 1830 и 1833 годах. Интерьер кабинета воссоздали по его рисунку, который не датирует каждую вещь. История второй болдинской осени связывает работу над «Медным всадником» с 1833 годом.",
+            "en": "The house preserves rooms Pushkin used in 1830 and 1833. The study was reconstructed from his drawing, which cannot date every object. The account of his second Boldino autumn places work on The Bronze Horseman in 1833."
+          }
+        },
+        {
+          "title": {
+            "ru": "Внутри поэмы",
+            "en": "Inside the poem"
+          },
+          "text": {
+            "ru": "Поверните шкалу на девять лет назад. Найдите город наводнения и объясните, почему это место отмечено с точностью до города.",
+            "en": "Turn the timeline back nine years. Identify the flooded city and explain the choice of a city-scale pin."
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-flood"
+          ],
+          "links": [
+            "letters-horseman"
+          ],
+          "date": {
+            "year": 1824
+          },
+          "place": "letters-petersburg",
+          "minutes": 4,
+          "prompt": {
+            "ru": "У стрелки от Болдина к Петербургу поставили подпись «Поездка автора». Придумайте точнее, опираясь на судьбу Евгения. Какая деталь рассказа помогает отличить путь читателя от биографии Пушкина?",
+            "en": "An arrow from Boldino to St Petersburg reads “The author’s journey”. Replace it using Yevgeny’s story. What detail distinguishes the reader’s journey from Pushkin’s biography?"
+          },
+          "answer": {
+            "ru": "«Из кабинета поэта в действие поэмы. Петербург, наводнение 1824 года». В музее рассказывают о потере возлюбленной Евгением. Это событие в жизни героя, по которому нельзя установить маршрут автора.",
+            "en": "One possible label is “From the poet’s study into the story, St Petersburg, flood of 1824”. The museum describes Yevgeny losing his beloved. That is part of the character’s story and supplies no itinerary for the author."
+          }
+        }
+      ],
+      "minutes": 9
+    }
+  ]
+}

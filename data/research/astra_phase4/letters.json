@@ -1109,11 +1109,12 @@
       "id": "letters-mikhailovskoe",
       "address": "Пушкиногорский район, усадьба Михайловское",
       "geo": {
-        "lat": 57.0572,
-        "lon": 28.9451,
+        "lat": 57.0603,
+        "lon": 28.9207,
         "precision": "site",
         "grade": "U",
-        "basis": "reconstruction"
+        "source": "region-src-mikhailovskoe-map",
+        "basis": "approximation"
       },
       "title": {
         "ru": "Михайловское",
@@ -1126,13 +1127,19 @@
       "grade": "S",
       "sources": [
         "letters-src-exile",
-        "letters-src-godunov"
+        "letters-src-godunov",
+        "region-src-mikhailovskoe-map"
       ],
       "links": [
         "letters-pushkin",
         "letters-boris",
-        "letters-pushkin-route"
-      ]
+        "letters-pushkin-route",
+        "region-inst-mikhailovskoe"
+      ],
+      "positionNote": {
+        "ru": "Общий ориентир для литературной карты и музея. Точный угол комнаты неизвестен.",
+        "en": "A shared estate pin for the literary map and museum. No specific spot in the room is implied."
+      }
     },
     {
       "id": "letters-boldino",
@@ -3542,8 +3549,8 @@
         }
       ],
       "title": {
-        "ru": "Петербург Достоевского за 45 минут",
-        "en": "Dostoevsky’s Petersburg in 45 minutes"
+        "ru": "Петербург Достоевского. Три адреса романа",
+        "en": "Dostoevsky’s Petersburg. Three addresses from the novel"
       },
       "text": {
         "ru": "От Сенной к каналу. Составьте карту в двух слоях. Сплошной линией покажите пройденное, пунктиром — гипотезы о романе. Время включает переходы и обсуждение, это оценка для урока. Во дворы не заходим.",
@@ -3560,7 +3567,9 @@
         "letters-sennaya",
         "letters-raskolnikov",
         "letters-pawnbroker",
-        "letters-crime"
+        "letters-crime",
+        "sandbox-dostoevsky",
+        "walk-dostoevsky"
       ],
       "minutes": 45,
       "outcome": {

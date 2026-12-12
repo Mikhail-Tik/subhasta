@@ -154,7 +154,7 @@ export function mountSandbox(container, atlas, options={}) {
         'Editorial alignment. Check the grade and edition in the linked specification.'),'meta');
     }
     if (r.geo)point(main,r.id);
-    if (r.place)point(main,r.place);
+    if (r.place)point(main,r.place,r.locationGrade==='U');
     if (r.creation) {
       node(main,'small',t('Место создания','Creation site')+(r.creationGrade?' · '+r.creationGrade:''));
       peek(main,atlas.get(r.creation));
@@ -204,7 +204,7 @@ export function mountSandbox(container, atlas, options={}) {
       }
     }
     if (atlas.kind(r.id)==='walking_routes' && atlas.canCompose(r.id)){
-      button(main,draft.view().length?t('Заменить маршрут этой прогулкой','Replace with this walk'):t('Начать прогулку','Start the walk'),()=>{
+      button(main,draft.view().length?t('Заменить текущий маршрут','Replace current route'):(r.city?t('Начать прогулку','Start the walk'):t('Начать маршрут','Start route')),()=>{
         draft.restore(atlas.compose(r.id).export());go('draft');
       },'accent');
     }
@@ -238,8 +238,7 @@ export function mountSandbox(container, atlas, options={}) {
   }
   function edit(){
     const items=draft.view(lang,!!options.teacher);
-    const first=draft.view(lang)[0];
-    const steps=first && items.length>=2 ? draft.export().steps : [];
+    const steps=draft.references();
     const topic=steps.length && steps.every(x=>x.template===steps[0].template) && steps[0].template;
     node(main,'h2',topic?atlas.get(topic).title[lang]:t('Мой маршрут','My itinerary'));
     const line=node(main,'div','','line');
@@ -259,9 +258,13 @@ export function mountSandbox(container, atlas, options={}) {
     if(!items.length)node(main,'p',t('Начните с квеста или выберите предмет и задайте свой вопрос. Для экспорта нужны две остановки.','Start with a quest or select an object and add a question. Export requires two stops.'));
     items.forEach((item,i)=>{
       const box=node(main,'article');
-      const task=steps[i];const minutes=task?.template && atlas.get(task.template).steps[task.index].minutes;
+      const minutes=item.minutes;
       node(box,'small',stepTitle(i,items.length)+(minutes?' · '+minutes+t(' мин',' min'):''));button(box,item.title,()=>show(item.target),'row');
-      if(task?.template && atlas.get(task.template).city)point(box,item.target);
+      if(item.instructions){
+        node(box,'h3',item.stopTitle);
+        if(item.pin)point(box,item.pin.id,item.pin.grade==='U');
+        node(box,'p',item.instructions);
+      }
       node(box,'p',item.prompt);cite(box,item.sources);
       if(item.choices)challenge(box,i,item.choices);
       if(item.answer){const a=node(box,'details');node(a,'summary',t('Ключ преподавателя','Teacher key'));node(a,'p',item.answer,'answer');}

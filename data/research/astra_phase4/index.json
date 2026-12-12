@@ -14,8 +14,8 @@
       "bytes": 172178
     },
     "letters": {
-      "sha256": "8b693a52d890d61340018928dbc0f5301a3cc1134374424d2c1ceebafba13f60",
-      "bytes": 188940
+      "sha256": "3bd0a18f43d8f55c3c53c106acb258769dbada248b0f4ece0e9f8d5373772589",
+      "bytes": 189461
     },
     "state": {
       "sha256": "fa4515f5850cdbab798f4d3c630dcb02cf8cf6ffd0aec837ce54e7c6b0900653",
@@ -34,29 +34,37 @@
       "bytes": 89319
     },
     "exam_quests": {
-      "sha256": "4604fe01cb4f20c661135464027af23dee37324564c986d91a41a73371a13490",
-      "bytes": 99037
+      "sha256": "716886d5c63396f6008a2c1ba730c7c031c567c61932202c0f23079056c75490",
+      "bytes": 300499
     },
     "city_walks": {
-      "sha256": "99634b5222be02cfec8302e90bbf60839f28d099b93e5bc4fd8809a4692a5f84",
-      "bytes": 106761
+      "sha256": "0e1b7ad8f975d6fafba017edfffb900acb6688476dc1a99734ad8c89832df9ad",
+      "bytes": 108779
     },
     "painting_evidence": {
       "sha256": "72389de9b0168f94ae02d748dd442f1b01ec16709e1afe7a294504b96a008feb",
       "bytes": 47605
+    },
+    "regions": {
+      "sha256": "257c4a52ef0d1f17024398fc217ca20e703d4aca01050efa8b247ef19038ab44",
+      "bytes": 123713
+    },
+    "regional_alignment": {
+      "sha256": "793d62267fb04b5d1fce6128aaca6409ed84bd1fd00d7f98e496902dc8a0e0da",
+      "bytes": 35183
     }
   },
   "metrics": {
     "counts": {
       "actors": 71,
-      "artifacts": 110,
-      "places": 146,
-      "institutions": 46,
-      "events": 59,
-      "provenance_trails": 33,
-      "walking_routes": 26,
-      "mappings": 58,
-      "quest_hooks": 40
+      "artifacts": 119,
+      "places": 155,
+      "institutions": 52,
+      "events": 68,
+      "provenance_trails": 35,
+      "walking_routes": 35,
+      "mappings": 76,
+      "quest_hooks": 100
     },
     "actors": {
       "artist": 17,
@@ -70,47 +78,47 @@
       "writer": 11
     },
     "grades": {
-      "S": 453,
-      "U": 64,
-      "V": 72
+      "S": 505,
+      "U": 133,
+      "V": 73
     },
     "geo": {
-      "S": 113,
-      "U": 79
+      "S": 118,
+      "U": 89
     },
-    "withInventory": 71,
-    "withInventoryHolderAndCatalogue": 66,
-    "sourceRecords": 578,
-    "distinctUrls": 576,
+    "withInventory": 72,
+    "withInventoryHolderAndCatalogue": 67,
+    "sourceRecords": 614,
+    "distinctUrls": 612,
     "hostSummary": {
       "trusted": 29,
-      "unknown": 170
+      "unknown": 185
     },
-    "tracked": 33,
-    "paintingsWithTrail": 23,
-    "allPaintings": 23,
-    "paintingsWithId": 23,
-    "questions": 102,
-    "dates": 502,
-    "doubleDates": 79,
-    "forensics": 30,
-    "assessed": 30,
+    "tracked": 35,
+    "paintingsWithTrail": 25,
+    "allPaintings": 25,
+    "paintingsWithId": 24,
+    "questions": 222,
+    "dates": 545,
+    "doubleDates": 83,
+    "forensics": 90,
+    "assessed": 90,
     "cityWalks": 10,
-    "regionalRoutes": 0,
+    "regionalRoutes": 9,
     "examBreakdown": {
-      "ege": 24,
-      "oge": 23,
+      "ege": 33,
+      "oge": 32,
       "vpr": 11
     },
-    "topicMatches": 12,
+    "topicMatches": 27,
     "assessedBySkill": {
-      "chronology": 6,
-      "culture": 6,
-      "map": 6,
-      "source": 6,
-      "sync": 6
+      "chronology": 18,
+      "culture": 18,
+      "map": 18,
+      "source": 18,
+      "sync": 18
     },
-    "evidence": 23
+    "evidence": 25
   },
   "targetMap": {
     "RUSSIA.authors.pushkin": [
@@ -325,9 +333,21 @@
         ]
       },
       {
+        "id": "map-region-boldino-ege",
+        "shared": [
+          "state-roth"
+        ]
+      },
+      {
         "id": "map-o-founding",
         "shared": [
           "state-founding",
+          "state-roth"
+        ]
+      },
+      {
+        "id": "map-region-boldino-oge",
+        "shared": [
           "state-roth"
         ]
       },
@@ -414,6 +434,12 @@
         "shared": [
           "art-peaches"
         ]
+      },
+      {
+        "id": "map-region-abramtsevo-oge",
+        "shared": [
+          "art-peaches"
+        ]
       }
     ],
     "forensic-repin-print": [],
@@ -447,7 +473,553 @@
         ]
       }
     ],
-    "forensic-curie-images": []
+    "forensic-curie-images": [],
+    "forensic-vienna-copy": [
+      {
+        "id": "map-e-vienna",
+        "shared": [
+          "state-vienna-act"
+        ]
+      }
+    ],
+    "forensic-kazan-subscription": [
+      {
+        "id": "map-region-kazan-ege",
+        "shared": [
+          "region-bust",
+          "region-bust-opening"
+        ]
+      },
+      {
+        "id": "map-region-kazan-oge",
+        "shared": [
+          "region-bust",
+          "region-bust-opening"
+        ]
+      }
+    ],
+    "forensic-minin-gift": [],
+    "forensic-yaroslavl-loan": [],
+    "forensic-kasli": [
+      {
+        "id": "map-region-yekaterinburg-ege",
+        "shared": [
+          "region-kasli",
+          "region-paris-show"
+        ]
+      },
+      {
+        "id": "map-region-yekaterinburg-oge",
+        "shared": [
+          "region-kasli",
+          "region-paris-show"
+        ]
+      }
+    ],
+    "forensic-roubaud": [],
+    "forensic-abramtsevo-facade": [
+      {
+        "id": "map-region-abramtsevo-ege",
+        "shared": [
+          "region-church",
+          "region-vorya"
+        ]
+      },
+      {
+        "id": "map-region-abramtsevo-oge",
+        "shared": [
+          "region-church"
+        ]
+      }
+    ],
+    "forensic-tolstoy-pump": [
+      {
+        "id": "map-region-yasnaya-ege",
+        "shared": [
+          "region-pump",
+          "region-ideas"
+        ]
+      },
+      {
+        "id": "map-region-yasnaya-oge",
+        "shared": [
+          "region-pump",
+          "region-ideas"
+        ]
+      }
+    ],
+    "forensic-trigorskoye": [],
+    "forensic-two-houses": [],
+    "forensic-minin-sketch": [
+      {
+        "id": "map-region-nizhny-ege",
+        "shared": [
+          "region-appeal",
+          "region-inst-nizhny"
+        ]
+      },
+      {
+        "id": "map-region-nizhny-oge",
+        "shared": [
+          "region-appeal",
+          "region-inst-nizhny"
+        ]
+      }
+    ],
+    "forensic-aivazovsky": [],
+    "forensic-rooks-reichstag": [
+      {
+        "id": "map-o-germany",
+        "shared": [
+          "art-rooks"
+        ]
+      }
+    ],
+    "forensic-two-arrivals": [],
+    "forensic-volga": [],
+    "forensic-levitan": [],
+    "forensic-perov": [
+      {
+        "id": "map-e-portrait",
+        "shared": [
+          "art-dostoevsky"
+        ]
+      },
+      {
+        "id": "map-o-patron",
+        "shared": [
+          "art-dostoevsky"
+        ]
+      },
+      {
+        "id": "map-region-kazan-oge",
+        "shared": [
+          "art-dostoevsky"
+        ]
+      }
+    ],
+    "forensic-vrubel": [],
+    "forensic-streltsy": [],
+    "forensic-repin-mirror": [],
+    "forensic-frankfurt-law": [
+      {
+        "id": "map-o-spring",
+        "shared": [
+          "state-frank-text",
+          "state-frankfurt"
+        ]
+      }
+    ],
+    "forensic-vienna-frankfurt": [],
+    "forensic-crimea-simpson": [
+      {
+        "id": "map-region-sevastopol-ege",
+        "shared": [
+          "state-sevastopol"
+        ]
+      },
+      {
+        "id": "map-region-sevastopol-oge",
+        "shared": [
+          "state-sevastopol"
+        ]
+      }
+    ],
+    "forensic-reform-files": [
+      {
+        "id": "map-e-emancipation",
+        "shared": [
+          "state-manifesto-print"
+        ]
+      },
+      {
+        "id": "map-o-emancipation",
+        "shared": [
+          "state-regulations"
+        ]
+      }
+    ],
+    "forensic-chernigov": [],
+    "forensic-rome-capital": [],
+    "forensic-werner": [],
+    "forensic-suez-medal": [],
+    "forensic-tomsk-plan": [
+      {
+        "id": "map-e-transsib",
+        "shared": [
+          "state-transsib",
+          "state-railway-map"
+        ]
+      },
+      {
+        "id": "map-o-transsib",
+        "shared": [
+          "state-transsib",
+          "state-railway-map"
+        ]
+      }
+    ],
+    "forensic-paris-republic": [
+      {
+        "id": "map-e-spring",
+        "shared": [
+          "state-spring",
+          "state-february"
+        ]
+      }
+    ],
+    "forensic-kazan-review": [],
+    "forensic-kaluga": [],
+    "forensic-sechenov": [],
+    "forensic-receipt": [],
+    "forensic-mendeleev-room": [],
+    "forensic-caroline": [],
+    "forensic-two-captains": [],
+    "forensic-faraday-beagle": [],
+    "forensic-december-1898": [],
+    "forensic-darwin-chair": [],
+    "forensic-turgenev": [],
+    "forensic-swan-choreography": [
+      {
+        "id": "map-o-ballet",
+        "shared": [
+          "letters-swan",
+          "letters-swan-revival"
+        ]
+      }
+    ],
+    "forensic-godunov-score": [
+      {
+        "id": "map-e-godunov",
+        "shared": [
+          "letters-opera",
+          "letters-opera-first"
+        ]
+      }
+    ],
+    "forensic-inspectors": [],
+    "forensic-hugo-tolstoy": [],
+    "forensic-raskolnikov": [],
+    "forensic-gogol-cities": [],
+    "forensic-dostoevsky-new-year": [],
+    "forensic-seagull-stage": [],
+    "forensic-guernsey-photo": [],
+    "forensic-turner-question": [],
+    "forensic-monet-invoice": [],
+    "forensic-starry": [],
+    "forensic-harbour": [],
+    "forensic-delacroix-map": [],
+    "forensic-saint-lazare": [],
+    "forensic-turner-bequest": [],
+    "forensic-krusenstern-volume": [],
+    "forensic-salon-1831": [],
+    "forensic-pompeii-museum": [],
+    "walk-volkhonka": [],
+    "walk-zamoskvorechye": [
+      {
+        "id": "map-region-abramtsevo-oge",
+        "shared": [
+          "art-rooks"
+        ]
+      }
+    ],
+    "walk-pushkin": [
+      {
+        "id": "map-region-mikhailovskoe-ege",
+        "shared": [
+          "letters-boris-edition",
+          "letters-pushkin"
+        ]
+      },
+      {
+        "id": "map-region-mikhailovskoe-oge",
+        "shared": [
+          "letters-pushkin"
+        ]
+      }
+    ],
+    "walk-theatre": [
+      {
+        "id": "map-e-seagull",
+        "shared": [
+          "letters-seagull-first",
+          "letters-seagull-mht"
+        ]
+      }
+    ],
+    "walk-red-square": [],
+    "walk-dostoevsky": [],
+    "walk-senate": [
+      {
+        "id": "map-region-boldino-ege",
+        "shared": [
+          "letters-horseman",
+          "letters-pushkin"
+        ]
+      },
+      {
+        "id": "map-region-boldino-oge",
+        "shared": [
+          "letters-horseman",
+          "letters-pushkin"
+        ]
+      }
+    ],
+    "walk-university": [],
+    "walk-nevsky": [
+      {
+        "id": "map-region-yaroslavl-ege",
+        "shared": [
+          "inst-russian-museum"
+        ]
+      },
+      {
+        "id": "map-o-bryullov",
+        "shared": [
+          "letters-inspector-premiere"
+        ]
+      },
+      {
+        "id": "map-region-yaroslavl-oge",
+        "shared": [
+          "inst-russian-museum"
+        ]
+      }
+    ],
+    "walk-palace": [],
+    "region-kazan": [
+      {
+        "id": "map-region-kazan-ege",
+        "shared": [
+          "region-kazan",
+          "region-bust",
+          "science-kazan-report",
+          "science-parallels",
+          "science-lobachevsky",
+          "region-bust-opening",
+          "inst-kfu"
+        ]
+      },
+      {
+        "id": "map-region-kazan-oge",
+        "shared": [
+          "region-kazan",
+          "region-bust",
+          "science-lobachevsky",
+          "region-bust-opening",
+          "science-kazan-report",
+          "region-square"
+        ]
+      }
+    ],
+    "region-nizhny": [
+      {
+        "id": "map-region-nizhny-ege",
+        "shared": [
+          "region-nizhny",
+          "region-appeal",
+          "region-inst-nizhny",
+          "region-tower",
+          "region-trail-appeal"
+        ]
+      },
+      {
+        "id": "map-region-nizhny-oge",
+        "shared": [
+          "region-nizhny",
+          "region-appeal",
+          "region-trail-appeal",
+          "region-inst-nizhny",
+          "region-nizhny-city"
+        ]
+      }
+    ],
+    "region-yaroslavl": [
+      {
+        "id": "map-region-yaroslavl-ege",
+        "shared": [
+          "region-yaroslavl",
+          "region-aya",
+          "region-yam-opening",
+          "region-trail-aya",
+          "art-aivazovsky",
+          "region-inst-yaroslavl",
+          "inst-russian-museum"
+        ]
+      },
+      {
+        "id": "map-region-yaroslavl-oge",
+        "shared": [
+          "region-yaroslavl",
+          "region-aya",
+          "art-aivazovsky",
+          "region-yam-opening",
+          "region-inst-yaroslavl",
+          "inst-russian-museum"
+        ]
+      }
+    ],
+    "region-yekaterinburg": [
+      {
+        "id": "map-region-yekaterinburg-ege",
+        "shared": [
+          "region-yekaterinburg",
+          "region-pavilion",
+          "region-kasli",
+          "art-paris",
+          "region-paris-show",
+          "region-inst-yekaterinburg"
+        ]
+      },
+      {
+        "id": "map-region-yekaterinburg-oge",
+        "shared": [
+          "region-yekaterinburg",
+          "region-pavilion",
+          "region-kasli",
+          "region-inst-yekaterinburg",
+          "region-paris-show",
+          "art-paris"
+        ]
+      }
+    ],
+    "region-sevastopol": [
+      {
+        "id": "map-region-sevastopol-ege",
+        "shared": [
+          "region-sevastopol",
+          "region-panorama",
+          "region-malakhov",
+          "region-inst-sevastopol",
+          "region-panorama-opening",
+          "state-sevastopol"
+        ]
+      },
+      {
+        "id": "map-region-sevastopol-oge",
+        "shared": [
+          "region-sevastopol",
+          "region-panorama",
+          "region-malakhov",
+          "region-inst-sevastopol",
+          "region-panorama-opening",
+          "state-sevastopol"
+        ]
+      }
+    ],
+    "region-abramtsevo": [
+      {
+        "id": "map-region-abramtsevo-ege",
+        "shared": [
+          "region-abramtsevo",
+          "region-church",
+          "region-church-site",
+          "inst-abramtsevo",
+          "art-mamontov",
+          "region-vorya"
+        ]
+      },
+      {
+        "id": "map-region-abramtsevo-oge",
+        "shared": [
+          "region-abramtsevo",
+          "region-church",
+          "inst-abramtsevo",
+          "region-church-site",
+          "art-peaches",
+          "art-serov"
+        ]
+      },
+      {
+        "id": "map-o-patron",
+        "shared": [
+          "art-peaches",
+          "art-serov",
+          "art-mamontov"
+        ]
+      },
+      {
+        "id": "map-o-bryullov",
+        "shared": [
+          "art-peaches"
+        ]
+      }
+    ],
+    "region-yasnaya": [
+      {
+        "id": "map-region-yasnaya-ege",
+        "shared": [
+          "region-yasnaya",
+          "region-pump",
+          "inst-yasnaya",
+          "letters-anna",
+          "letters-tolstoy",
+          "region-tula",
+          "region-ideas"
+        ]
+      },
+      {
+        "id": "map-region-yasnaya-oge",
+        "shared": [
+          "region-yasnaya",
+          "region-pump",
+          "region-tula",
+          "region-ideas",
+          "letters-tolstoy",
+          "inst-yasnaya"
+        ]
+      }
+    ],
+    "region-mikhailovskoe": [
+      {
+        "id": "map-region-mikhailovskoe-ege",
+        "shared": [
+          "region-mikhailovskoe",
+          "region-mahogany",
+          "region-inst-mikhailovskoe",
+          "region-trigorskoe",
+          "letters-boris",
+          "letters-pushkin"
+        ]
+      },
+      {
+        "id": "map-region-mikhailovskoe-oge",
+        "shared": [
+          "region-mikhailovskoe",
+          "region-mahogany",
+          "region-trigorskoe",
+          "region-inst-mikhailovskoe",
+          "region-house-recovery",
+          "letters-boris",
+          "letters-pushkin"
+        ]
+      }
+    ],
+    "region-boldino": [
+      {
+        "id": "map-region-boldino-ege",
+        "shared": [
+          "region-boldino",
+          "region-study",
+          "region-inst-boldino",
+          "region-second-autumn",
+          "letters-horseman",
+          "letters-pushkin"
+        ]
+      },
+      {
+        "id": "map-region-boldino-oge",
+        "shared": [
+          "region-boldino",
+          "region-study",
+          "region-inst-boldino",
+          "region-second-autumn",
+          "letters-petersburg",
+          "letters-horseman",
+          "letters-pushkin"
+        ]
+      }
+    ]
   },
   "institutions": {
     "inst-rgia": [
@@ -518,6 +1090,13 @@
       "art-trail-haulers",
       "art-trail-ninth-wave",
       "art-trail-pompeii",
+      "forensic-pompeii-museum",
+      "map-region-yaroslavl-ege",
+      "map-region-yaroslavl-oge",
+      "region-aya",
+      "region-trail-aya",
+      "region-yam-opening",
+      "region-yaroslavl",
       "walk-nevsky",
       "walk-senate",
       "walk-university"
@@ -616,6 +1195,10 @@
       "walk-university"
     ],
     "inst-kfu": [
+      "map-region-kazan-ege",
+      "region-bust-opening",
+      "region-kazan",
+      "region-square",
       "science-kazan-report",
       "science-lobachevsky",
       "science-parallels"
@@ -680,7 +1263,13 @@
       "art-mamontov",
       "art-peaches",
       "art-serov",
-      "art-trail-peaches"
+      "art-trail-peaches",
+      "map-region-abramtsevo-ege",
+      "map-region-abramtsevo-oge",
+      "region-abramtsevo",
+      "region-church",
+      "region-church-site",
+      "region-vorya"
     ],
     "inst-mariinsky": [
       "letters-glinka",
@@ -723,7 +1312,13 @@
       "letters-tolstaya",
       "letters-tolstoy",
       "letters-tolstoy-route",
-      "letters-war-peace"
+      "letters-war-peace",
+      "map-region-yasnaya-ege",
+      "map-region-yasnaya-oge",
+      "region-ideas",
+      "region-pump",
+      "region-tula",
+      "region-yasnaya"
     ],
     "inst-dostoevsky": [
       "letters-crime",
@@ -859,13 +1454,66 @@
       "letters-hugo",
       "letters-lookout",
       "letters-miserables"
+    ],
+    "region-inst-nizhny": [
+      "forensic-minin-sketch",
+      "map-region-nizhny-ege",
+      "map-region-nizhny-oge",
+      "region-appeal",
+      "region-appeal-gift",
+      "region-nizhny",
+      "region-tower",
+      "region-trail-appeal"
+    ],
+    "region-inst-yaroslavl": [
+      "art-aivazovsky",
+      "map-region-yaroslavl-ege",
+      "map-region-yaroslavl-oge",
+      "region-aya",
+      "region-trail-aya",
+      "region-yam-opening",
+      "region-yaroslavl"
+    ],
+    "region-inst-yekaterinburg": [
+      "map-region-yekaterinburg-ege",
+      "map-region-yekaterinburg-oge",
+      "region-pavilion",
+      "region-yekaterinburg"
+    ],
+    "region-inst-sevastopol": [
+      "letters-sketches",
+      "map-region-sevastopol-ege",
+      "map-region-sevastopol-oge",
+      "region-panorama",
+      "region-panorama-opening",
+      "region-sevastopol",
+      "state-sevastopol"
+    ],
+    "region-inst-mikhailovskoe": [
+      "forensic-two-houses",
+      "letters-mikhailovskoe",
+      "letters-pushkin",
+      "map-region-mikhailovskoe-ege",
+      "map-region-mikhailovskoe-oge",
+      "region-house-recovery",
+      "region-mahogany",
+      "region-mikhailovskoe"
+    ],
+    "region-inst-boldino": [
+      "forensic-two-houses",
+      "letters-boldino",
+      "letters-pushkin",
+      "map-region-boldino-ege",
+      "map-region-boldino-oge",
+      "region-boldino",
+      "region-study"
     ]
   },
   "hosts": {
     "abramtsevo.net": {
       "verdict": "unknown",
       "example": "address-abramtsevo",
-      "records": 1
+      "records": 2
     },
     "alexander2.rsl.ru": {
       "verdict": "trusted",
@@ -881,6 +1529,11 @@
       "verdict": "unknown",
       "example": "art-src-sadovaya",
       "records": 3
+    },
+    "archi.ru": {
+      "verdict": "unknown",
+      "example": "region-src-emii-map",
+      "records": 1
     },
     "archive.bolshoi.ru": {
       "verdict": "unknown",
@@ -907,10 +1560,20 @@
       "example": "art-src-volga",
       "records": 1
     },
+    "artmuseumnn.ru": {
+      "verdict": "unknown",
+      "example": "region-src-nghm",
+      "records": 3
+    },
+    "autotravel.ru": {
+      "verdict": "unknown",
+      "example": "region-src-boldino-map",
+      "records": 1
+    },
     "boldinomuzey.ru": {
       "verdict": "unknown",
       "example": "letters-src-boldino",
-      "records": 3
+      "records": 5
     },
     "bolshoi.ru": {
       "verdict": "unknown",
@@ -1067,6 +1730,11 @@
       "example": "collectors-cat-s",
       "records": 3
     },
+    "i-z-o.art": {
+      "verdict": "unknown",
+      "example": "region-src-emii",
+      "records": 3
+    },
     "inslav.ru": {
       "verdict": "unknown",
       "example": "state-src-illfolio",
@@ -1117,6 +1785,11 @@
       "example": "institutions-src-hugo",
       "records": 2
     },
+    "mapcarta.com": {
+      "verdict": "unknown",
+      "example": "region-src-tower-map",
+      "records": 2
+    },
     "md.rgo.ru": {
       "verdict": "unknown",
       "example": "science-src-ant-home",
@@ -1146,6 +1819,11 @@
       "verdict": "unknown",
       "example": "walk-src-ascension",
       "records": 2
+    },
+    "moy-region.ru": {
+      "verdict": "unknown",
+      "example": "region-src-kasli-map",
+      "records": 1
     },
     "muma-lehavre.fr": {
       "verdict": "unknown",
@@ -1180,7 +1858,7 @@
     "my.tretyakov.ru": {
       "verdict": "unknown",
       "example": "art-src-studio",
-      "records": 11
+      "records": 12
     },
     "nelson-atkins.org": {
       "verdict": "unknown",
@@ -1252,6 +1930,11 @@
       "example": "state-src-liv",
       "records": 1
     },
+    "pskov.bebeshka.info": {
+      "verdict": "unknown",
+      "example": "region-src-trigorskoe-map",
+      "records": 1
+    },
     "pskoviana.ru": {
       "verdict": "unknown",
       "example": "state-src-icefield",
@@ -1305,7 +1988,7 @@
     "rusmuseumvrm.ru": {
       "verdict": "trusted",
       "example": "art-src-pompeii",
-      "records": 7
+      "records": 8
     },
     "rusneb.ru": {
       "verdict": "trusted",
@@ -1382,6 +2065,11 @@
       "example": "painting-src-tarkhany",
       "records": 1
     },
+    "tatarica.org": {
+      "verdict": "unknown",
+      "example": "region-src-dillon",
+      "records": 1
+    },
     "tchaikovsky.house": {
       "verdict": "unknown",
       "example": "letters-src-klin",
@@ -1407,9 +2095,19 @@
       "example": "art-src-ninth",
       "records": 2
     },
+    "urbanplaces.su": {
+      "verdict": "unknown",
+      "example": "region-src-yam-map",
+      "records": 1
+    },
     "viewer.rusneb.ru": {
       "verdict": "trusted",
       "example": "walk-src-interiors",
+      "records": 1
+    },
+    "visit-petersburg.ru": {
+      "verdict": "unknown",
+      "example": "walk-src-landing",
       "records": 1
     },
     "vpr-ege.ru": {
@@ -1575,7 +2273,7 @@
     "www.geonames.org": {
       "verdict": "unknown",
       "example": "art-src-geo-spb",
-      "records": 65
+      "records": 67
     },
     "www.hermitagemuseum.org": {
       "verdict": "trusted",
@@ -1591,6 +2289,11 @@
       "verdict": "unknown",
       "example": "science-src-paris",
       "records": 4
+    },
+    "www.komandirovka.ru": {
+      "verdict": "unknown",
+      "example": "region-src-sirotkin-map",
+      "records": 2
     },
     "www.kunstkamera.ru": {
       "verdict": "unknown",
@@ -1730,7 +2433,7 @@
     "www.pushkinland.ru": {
       "verdict": "unknown",
       "example": "letters-src-godunov",
-      "records": 1
+      "records": 3
     },
     "www.pushkinmuseum.ru": {
       "verdict": "unknown",
@@ -1780,7 +2483,7 @@
     "www.sevmuseum.ru": {
       "verdict": "unknown",
       "example": "science-src-pirog",
-      "records": 1
+      "records": 3
     },
     "www.sfsymphony.org": {
       "verdict": "unknown",
@@ -1807,6 +2510,11 @@
       "example": "art-src-ivanov-brother",
       "records": 1
     },
+    "www.tourister.ru": {
+      "verdict": "unknown",
+      "example": "region-src-bust-map",
+      "records": 2
+    },
     "www.tretyakovgallery.ru": {
       "verdict": "trusted",
       "example": "art-src-tretyakov",
@@ -1832,6 +2540,11 @@
       "example": "institutions-src-wien",
       "records": 3
     },
+    "www.yarartmuseum.ru": {
+      "verdict": "unknown",
+      "example": "region-src-yam-address",
+      "records": 1
+    },
     "www.ypmuseum.ru": {
       "verdict": "unknown",
       "example": "letters-src-house",
@@ -1852,10 +2565,20 @@
       "example": "letters-src-pawn-map",
       "records": 1
     },
+    "yarartmuseum.ru": {
+      "verdict": "unknown",
+      "example": "region-src-yam",
+      "records": 2
+    },
     "ypmuseum.ru": {
       "verdict": "unknown",
       "example": "letters-src-kuz",
-      "records": 4
+      "records": 6
+    },
+    "zabytki.in.ua": {
+      "verdict": "unknown",
+      "example": "region-src-malakhov-map",
+      "records": 1
     }
   }
 }
