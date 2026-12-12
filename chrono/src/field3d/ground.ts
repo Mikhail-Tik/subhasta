@@ -243,13 +243,13 @@ export class ShadowMap {
   private readonly material: THREE.ShaderMaterial;
   private readonly last = new THREE.Vector3(0, -1, 0);
 
-  constructor(ground: Ground) {
-    this.target = new THREE.WebGLRenderTarget(ground.cols, ground.rows, { depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+  constructor(ground: Ground, scale = 1) {
+    this.target = new THREE.WebGLRenderTarget(Math.ceil(ground.cols * scale), Math.ceil(ground.rows * scale), { depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
     this.material = new THREE.ShaderMaterial({
-      uniforms: { uHeight: { value: ground.heightTex }, uGrid: { value: ground.grid }, uCurve: { value: ground.curve }, uSun: { value: new THREE.Vector3(0, 1, 0) } },
+      uniforms: { uCell: { value: new THREE.Vector2(ground.cols / this.target.width, ground.rows / this.target.height) }, uHeight: { value: ground.heightTex }, uGrid: { value: ground.grid }, uCurve: { value: ground.curve }, uSun: { value: new THREE.Vector3(0, 1, 0) } },
       vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }',
       fragmentShader: /* glsl */ `
-        uniform sampler2D uHeight; uniform vec4 uGrid; uniform float uCurve; uniform vec3 uSun;
+        uniform vec2 uCell; uniform sampler2D uHeight; uniform vec4 uGrid; uniform float uCurve; uniform vec3 uSun;
         float hAt(ivec2 c, ivec2 s) { return texelFetch(uHeight, clamp(c, ivec2(0), s - 1), 0).r; }
         float hGrid(vec2 g, ivec2 s) {
           vec2 i = floor(g), f = g - i; ivec2 c = ivec2(i);
@@ -257,7 +257,7 @@ export class ShadowMap {
         }
         void main() {
           ivec2 s = textureSize(uHeight, 0);
-          vec2 g0 = gl_FragCoord.xy - 0.5;
+          vec2 g0 = gl_FragCoord.xy * uCell - 0.5;
           vec2 xz0 = uGrid.xy + g0 * uGrid.zw;
           if (uSun.y < -0.01) { gl_FragColor = vec4(0.0); return; }
           float y0 = hAt(ivec2(g0 + 0.5), s) - uCurve * dot(xz0, xz0) + 0.4;
@@ -372,18 +372,7 @@ void main() {
            farther), the stone's average colour beyond */
         float nearC = 1.0 - smoothstep(10.0, 60.0, d);
         vec3 cob = vec3(0.5, 0.47, 0.42) * (0.92 + 0.1 * n2(p * 0.9)) * (0.94 + 0.12 * n2(p * 0.13));
-        if (nearC > 0.0) {
-          vec2 q = p * 4.4, ci = floor(q), cf = fract(q);
-          float f1 = 9.0, f2 = 9.0, idn = 0.0;
-          for (int jj = -1; jj <= 1; jj++) for (int ii = -1; ii <= 1; ii++) {
-            vec2 o = vec2(float(ii), float(jj)), r = o + 0.15 + 0.7 * vec2(h1(ci + o), h1(ci + o + 17.3)) - cf;
-            float dd = dot(r, r);
-            if (dd < f1) { f2 = f1; f1 = dd; idn = h1(ci + o + 3.1); } else if (dd < f2) f2 = dd;
-          }
-          float joint = 1.0 - smoothstep(0.03, 0.14, sqrt(f2) - sqrt(f1));
-          vec3 st = cob * (0.86 + 0.26 * idn) + vec3(0.03, 0.02, 0.0) * (1.0 - sqrt(f1) * 2.0);
-          cob = mix(cob, mix(st, cob * 0.62, joint * 0.8), nearC);
-        }
+        if (nearC > 0.0) cob = mix(cob, cobbleFinish(cob, p, uRainFilm), nearC);
         vec3 earth = vec3(0.47, 0.41, 0.32) * (0.88 + 0.2 * n2(p * 0.45) + 0.06 * n2(p * 3.1));
         float street = smoothstep(0.3, 0.6, m.r), sq = smoothstep(0.3, 0.6, m.g);
         float edgeK = 1.0;

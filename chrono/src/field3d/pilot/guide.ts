@@ -1,6 +1,7 @@
 import { Vector3, type Camera } from 'three';
 import { judgeHost } from '../../core/whitelist';
 import { notes, sources } from './evidence';
+import { maxMarkers, worldMarkers } from './markers';
 import { details, views, type View } from './views';
 
 interface Actions {
@@ -166,10 +167,13 @@ export function guide(host: HTMLElement, signal: AbortSignal, actions: Actions) 
     }
     if (act && ['sound', 'wet', 'pins'].includes(act)) b.setAttribute('aria-pressed', String(on));
   }, { signal });
-  const pos = new Vector3();
+  const markers = worldMarkers(signal);
+  const pos = new Vector3(), projected = new Vector3();
   const byId = new Map(list.map(item => [item.n.id, item.b]));
   return {
+    attach: markers.attach,
     show(next: View) {
+      markers.reset();
       view = next;
       const church = view.place === 'cathedral';
       get('.pg-date').textContent = church ? 'Париж   /   1789–1793' : 'Париж   /   14 июля 1789';
@@ -182,6 +186,7 @@ export function guide(host: HTMLElement, signal: AbortSignal, actions: Actions) 
       list.forEach(({ b }) => { b.hidden = true; });
     },
     project(camera: Camera, anchors: Record<string, Vector3>, moving: boolean) {
+      markers.reset();
       if (pins.hidden) return;
       const w = host.clientWidth, h = host.clientHeight;
       const placed: [number, number][] = [];
@@ -196,11 +201,15 @@ export function guide(host: HTMLElement, signal: AbortSignal, actions: Actions) 
         if (id === 'sentry') pos.x += .75;
         if (id === 'rose') pos.x -= 6.6;
         if (id === 'bread') pos.z -= .71;
-        pos.project(camera);
-        const x = Math.round((1 + pos.x) * w * .5), y = Math.round((1 - pos.y) * h * .5);
-        b.hidden = Math.abs(pos.z) > 1 || y < (x < 350 ? 153 : 110) || y > h - 125 || x < 28 || x > w - 28 ||
-          placed.length >= (w < 660 ? 3 : 5) || placed.some(([u, v]) => Math.abs(u - x) < 120 && Math.abs(v - y) < 65);
+        projected.copy(pos).applyMatrix4(camera.matrixWorldInverse);
+        const depth = -projected.z;
+        if (depth <= 0) { b.hidden = true; continue; }
+        projected.applyMatrix4(camera.projectionMatrix);
+        const x = Math.round((1 + projected.x) * w * .5), y = Math.round((1 - projected.y) * h * .5);
+        b.hidden = Math.abs(projected.z) > 1 || y < (x < 350 ? 153 : 110) || y > h - 125 || x < 28 || x > w - 28 ||
+          placed.length >= (w < 660 ? 3 : maxMarkers) || placed.some(([u, v]) => Math.abs(u - x) < 120 && Math.abs(v - y) < 65);
         if (b.hidden) continue;
+        markers.add(camera, pos, depth, h);
         b.classList.toggle('pg-labelled', placed.length < (w < 660 ? 1 : 2) && x > 89 && x < w - 89);
         b.style.transform = `translate(${x}px,${y}px)`;
         placed.push([x, y]);

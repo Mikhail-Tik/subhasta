@@ -11,6 +11,8 @@
      ground, boards and thatch with their grain; light that wraps a little round a form (a matt surface, not a glossy one).
    Every chunk is a pure function of the place and the hour: a frame is the same frame however it was reached. */
 
+import { SURFACE_GLSL as PILOT_SURFACES } from './shared/surfaces';
+
 /** GLSL: a value noise of its own (the chunks do not lean on the host shader's helpers). */
 const NOISE = /* glsl */ `
 float mh1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -21,6 +23,8 @@ float mn2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
  *  wood's floor. And `riverWater(w, d, lit)` — the colour of a river's surface at a point. Needs uSun, uSunColour, uSky, uEye. */
 export const LAND_MATERIAL_GLSL = /* glsl */ `
 ${NOISE}
+${PILOT_SURFACES}
+uniform float uRainFilm;   // scene rain amount, 0..1
 uniform float uRiver;      // 1: the marked water is a river of the time (drawn as water); 0: a modern reservoir (hatched)
 uniform vec3 uSkyTop; uniform vec3 uSkyHor; uniform vec3 uSkyAnti; uniform float uWaterTime;
 uniform sampler2D uContact; uniform vec4 uContactRect; uniform float uContactK;
@@ -50,7 +54,9 @@ vec3 landMaterialF(vec3 base, vec2 p, float h, vec3 n, float woodK, float d) {
      never a flat fill at a man's height (reconstruction of texture, not of any record) */
   float nearK = 1.0 - smoothstep(25.0, 220.0, d);
   if (nearK > 0.0) {
-    float m4 = mn2(p * 0.55 + 1.7), m5 = mn2(p * 2.4 - 4.1), m6 = mn2(p * 7.5 + 2.2);
+    float m4 = mn2(p * 0.55 + 1.7), m5 = mn2(p * 2.4 - 4.1), m6 = surfNoise(p * 7.5 + 2.2);
+    /* the ground darkens first in the low places, on the same rain track as the sky */
+    base *= 1.0 - 0.22 * uRainFilm * nearK * (0.3 + 0.7 * wet) * (0.6 + 0.4 * m4);
     base *= 1.0 + nearK * (0.13 * (m4 - 0.5) + 0.09 * (m5 - 0.5) + 0.06 * (m6 - 0.5));
     base = mix(base, base * vec3(0.86, 0.82, 0.76), nearK * smoothstep(0.6, 0.78, m4) * 0.35);
   }
@@ -74,10 +80,8 @@ vec3 riverWater(vec3 w, float d, float lit) {
   vec2 q = w.xz;
   /* a slow ripple close by, dying away into a still mirror far off */
   float near = 1.0 - smoothstep(30.0, 700.0, d);
-  float t = uWaterTime;
-  vec2 g = vec2(mn2(q * 0.31 + vec2(t * 0.045, t * 0.02)) + 0.5 * mn2(q * 1.13 - vec2(t * 0.07, -t * 0.05)),
-                mn2(q * 0.29 + vec2(13.7 - t * 0.03, t * 0.04)) + 0.5 * mn2(q * 1.07 + vec2(5.1 + t * 0.06, t * 0.05))) - 0.75;
-  vec3 n = normalize(vec3(g.x * (0.012 + 0.09 * near), 1.0, g.y * (0.012 + 0.09 * near)));
+  vec2 g = riverNormal(q, uWaterTime) * near;
+  vec3 n = normalize(vec3(g.x, 1.0, g.y));
   vec3 v = normalize(w - uEye);
   vec3 r = reflect(v, n); r.y = abs(r.y);
   /* Fresnel, a little stronger than glass-smooth water's: a river seen from a height reads as a band of the sky's light */

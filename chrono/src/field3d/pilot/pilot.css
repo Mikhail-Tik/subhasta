@@ -32,8 +32,9 @@
 .pg nav button[aria-current=true]{color:var(--warm);border-color:var(--warm)}
 .pg nav [data-view=west]:before{content:"";display:inline-block;width:1px;height:16px;margin-right:9px;background:#ffffff63}
 .pg-pins{pointer-events:none}
+.pg-pins[hidden],.pg-pins button[hidden]{display:none}
 .pg-pins button{pointer-events:auto;position:absolute;top:-19px;left:-19px;width:38px;height:38px;overflow:visible}
-.pg-pins button:before{content:"";width:7px;height:7px;border-radius:50%;background:#ffda95;box-shadow:0 0 0 5px #1b191999,0 0 0 6px #ffe8b7e6,0 1px 9px 5px #0004}
+.pg-pins button:before{content:"";width:7px;height:7px;border-radius:50%;background:#ffe2a3;box-shadow:0 0 0 5px #191a1cbb,0 1px 9px 5px #0004}
 .pg-pins button:is(:hover,:focus-visible):before{background:white;transform:scale(1.35)}
 .pg-pins span{display:none;position:absolute;bottom:35px;border-radius:2px;background:#151b1ddd;border:1px solid #efd4a356;font:600 12px/1.4 var(--sans);letter-spacing:.025em;white-space:nowrap;color:#fff5e0;padding:5px 11px}
 .pg-pins button:is(.pg-labelled,:hover,:focus-visible) span{display:block}

@@ -255,7 +255,7 @@ function renderWorld(el){if(!el)return;if(wdTeardown){try{wdTeardown();}catch(e)
   function openYear(focus){const y=G.year,am=activeMv(y).sort((a,b)=>b.from-a.from),al=alive(y);const pics=[];const painters=al.filter(x=>x.pics.length).sort((a,b)=>(b.lot?1:0)-(a.lot?1:0)||b.b-a.b);for(let round=0;pics.length<8&&painters.some(x=>x.pics.length>round);round++)painters.forEach(x=>{const id=x.pics[round];if(id&&pics.length<8&&!pics.includes(id))pics.push(id);});   /* one picture per painter first */
     const lots=RESULTS.filter(r=>{const b=ARTIST_BORN[r.artist];return b&&b[1]+18<=y&&(b[2]==null?2027:b[2])>=y;}).sort((a,b)=>b.price-a.price).slice(0,3);
     openCard(`${am.length} ${am.length===1?'movement':'movements'} · ${al.length} painters`,wdYear(y),`${pics.length?`<div class="wd-pics">${pics.map(id=>`<a href="#" data-lb="${esc(id)}" class="wd-pic" title="${esc(IMG[id].a+', '+IMG[id].t+', '+IMG[id].y)}"><img src="img/t/${esc(id)}.jpg" alt="${esc(IMG[id].a+', '+IMG[id].t)}" loading="lazy"></a>`).join('')}</div><div class="wd-sub">Painted by artists alive in ${esc(wdYear(y))}; click for the full picture and its credit.</div>`:''}
-      ${y===1789?parisGround():''}${centuryHTML(y)}
+      ${y===1789?groundLink('bastille-1789'):''}${centuryHTML(y)}
       ${am.length?`<div class="wd-sec"><span class="label cap">Alive this year</span>${am.map(x=>`<button class="wd-ev mv" data-wmove="${esc(x.m.id)}"><span class="kk">${x.from>=y-12?'New':''}</span><span class="tt"><b>${esc(x.m.n)}</b><small>${esc(x.m.place)} · ${esc(wdYear(x.from))}–${x.m.to==null?'now':esc(wdYear(x.to))}</small></span></button>`).join('')}</div>`:'<div class="wd-sub">No movement in the terminal’s list is alive this year; the painters below were.</div>'}
       ${al.length?`<div class="wd-sec"><span class="label cap">At work</span><p class="wd-names">${al.sort((a,b)=>(b.lot?1:0)-(a.lot?1:0)||a.b-b.b).slice(0,24).map(x=>x.lot?`<button class="ref" data-ref="artist:${esc(x.a)}">${esc(x.a)}</button>`:esc(x.a)).join(', ')}${al.length>24?` and ${al.length-24} more`:''}.</p></div>`:''}
       ${lots.length?`<div class="wd-sec"><span class="label cap">What their work makes now</span>${lots.map(r=>`<button class="wd-ev lot" data-wopen="lot:${esc(r.id)}"><span class="kk">Sold</span><span class="tt"><b>${esc(r.artist)}, ${esc(r.title)}</b><small>${esc(houseName(r.house))} · ${esc(fdate(r.date))}</small></span><span class="vv money">${mm(r.price)}</span></button>`).join('')}</div>`:''}
@@ -733,11 +733,39 @@ function renderWorld(el){if(!el)return;if(wdTeardown){try{wdTeardown();}catch(e)
     <div class="wd-sec wd-jump"><button class="btn sm wd-yearback">The year</button></div>`);const b=$('.wd-yearback',cardB);if(b)b.addEventListener('click',()=>openYear());}
   function drawCitiesThen(c,T,y){const z=G.zoom||1,o=[0,0,0,0];const fs=Math.max(10,Math.min(12.5,9.5+z*.8))*G.k;c.font=`500 ${fs}px Instrument Sans, system-ui, sans-serif`;c.textAlign='left';c.textBaseline='middle';
     for(const x of citiesAt(y)){const v=histV(x);projInto(v[0],v[1],v[2],o);x.sx=o[0];x.sy=o[1];x.d=o[2];if(o[2]<=.05)continue;const hot=G.hover==='cty:'+x.id;const r=(hot?3.6:2.4)*G.k;const a=.5+.5*o[2];c.beginPath();c.arc(o[0],o[1],r,0,TAU);c.fillStyle=glbCss(T.paper,.95*a);c.fill();c.lineWidth=1.1*G.k;c.strokeStyle=glbCss(T.ink,.85*a);c.stroke();
-      if(z>=1.5||hot){const tw=c.measureText(x.n).width,x0=o[0]+r+3*G.k,bx=[x0,o[1]-fs*.65,x0+tw,o[1]+fs*.65];if(!boxFree(bx))continue;c.fillStyle=glbCss(T.light?T.paper:T.ground,.6);c.fillRect(x0-2,bx[1],tw+4,fs*1.3);c.fillStyle=glbCss(T.ink,.85*a);c.fillText(x.n,x0,o[1]);}}}
-  /* The page has ChronoGlobe beside it. The standalone Terminal artifact has no sibling pages. */
-  function parisGround(){return inArtifact()?'':`<div class="wd-sec"><a class="rlink" href="chrono/#ground-bastille-1789">${wdRu()?'Париж · 14 июля 1789 · к Бастилии 1:1 →':'Paris · 14 July 1789 · enter the Bastille scene 1:1 →'}</a></div>`;}
+      const ground=cityGround(x.id,y);
+      if(ground){c.beginPath();c.arc(o[0],o[1],6*G.k,0,TAU);c.strokeStyle=glbCss(T.ink,a);c.stroke();}
+      if(z>=1.5||hot||ground){const tw=c.measureText(x.n).width,x0=o[0]+r+3*G.k,bx=[x0,o[1]-fs*.65,x0+tw,o[1]+fs*.65];if(!boxFree(bx))continue;c.fillStyle=glbCss(T.light?T.paper:T.ground,.6);c.fillRect(x0-2,bx[1],tw+4,fs*1.3);c.fillStyle=glbCss(T.ink,.85*a);c.fillText(x.n,x0,o[1]);}}}
+  /* HISTORY uses city/event IDs, the field layer owns the canonical links. Keep ordinary anchors for a
+     modified click, copying and keyboard access. Without a sibling ChronoGlobe, leave the record as it was. */
+  function cityGround(city,year){
+    const id=year===1789&&city==='paris'?'bastille-1789':year===1812&&city==='moscow'?'moscow':
+      year===1812&&city==='st-petersburg'?'petersburg':null;
+    return id&&typeof fldChrono==='function'&&fldChrono(id)?id:null;
+  }
+  function groundLink(id){
+    const href=id&&typeof fldChrono==='function'&&fldChrono(id);
+    if(!href)return '';
+    const city=id==='bastille-1789'?ruTT('Paris · 14 July 1789 · Bastille','Париж · 14 июля 1789 · Бастилия'):
+      id==='moscow'?ruTT('Moscow · 1812','Москва · 1812'):ruTT('Saint Petersburg · 1812','Санкт-Петербург · 1812');
+    return `<div class="wd-sec"><a class="rlink" data-fld-ground="${id}" href="${href}">${esc(city)} · 1:1 →</a></div>`;
+  }
+  on(cardB,'click',e=>{
+    const b=e.target.closest('[data-fld-ground],[data-ru-tmx="moscow"]');
+    if(!b||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+    const id=b.dataset.fldGround||'moscow';
+    if(typeof fldChrono!=='function'||!fldChrono(id))return;
+    e.preventDefault();
+    e.stopPropagation();
+    fldGo(id);
+  },true);
+  on(window,'subhasta-ground',e=>{
+    G.inGround=e.detail;
+    if(G.inGround){cancelAnimationFrame(G.raf);G.raf=0;G.last=0;}
+    else{G.touched=performance.now();kick();}
+  });
   function openCityHist(x){const y=G.year;const past=x.moments.filter(m=>m.y<=y),later=x.moments.filter(m=>m.y>y);const pic=typeof HIST_PICS==='object'&&HIST_PICS?Object.values(HIST_PICS).find(p=>p.for&&p.for.city===x.id):null;
-    openCard(`${esc(wdYear(x.from))} – · a city through time`,x.n,`${x.id==='paris'&&y===1789?parisGround():''}${pic?`<figure class="wd-fig"><img src="${esc(pic.src)}" alt="${esc(pic.t||x.n)}" loading="lazy"><figcaption class="faint">${esc(pic.t||'')} ${esc(pic.lic_short||'')}.</figcaption></figure>`:''}
+    openCard(`${esc(wdYear(x.from))} – · a city through time`,x.n,`${groundLink(cityGround(x.id,y))}${pic?`<figure class="wd-fig"><img src="${esc(pic.src)}" alt="${esc(pic.t||x.n)}" loading="lazy"><figcaption class="faint">${esc(pic.t||'')} ${esc(pic.lic_short||'')}.</figcaption></figure>`:''}
       <div class="wd-sec"><span class="label cap">By ${esc(wdYear(y))}</span>${past.length?past.map(m=>`<button class="wd-ev hist" data-wyear="${m.y}"><span class="kk">${esc(wdYear(m.y))}</span><span class="tt"><b>${esc(m.n)}</b><small>${esc(cut(m.t||'',110))}</small></span></button>`).join(''):'<p class="faint">Not yet founded.</p>'}</div>
       ${later.length?`<div class="wd-sec"><span class="label sub">Still to come</span><p class="wd-names">${later.slice(0,8).map(m=>`<button class="lnk" data-wyear="${m.y}">${esc(m.n)} <span class="faint">${esc(wdYear(m.y))}</span></button>`).join(', ')}${later.length>8?` and ${later.length-8} more`:''}.</p></div>`:''}
       <div class="wd-sec"><span class="label cap">Sources</span><div class="wd-srcs">${[...new Map(past.concat(later).flatMap(m=>m.src||[]).map(s=>[s[1],s])).values()].slice(0,5).map(s=>`<a class="rlink" href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])} ↗</a>`).join('')}</div></div>
@@ -769,7 +797,7 @@ function renderWorld(el){if(!el)return;if(wdTeardown){try{wdTeardown();}catch(e)
   const HP=(typeof HIST_PICS==='object'&&HIST_PICS)||{};const normK=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   function histPic(kind,id,name){const nk=normK(name);for(const k of Object.keys(HP)){const p=HP[k];if(!p.for||!p.for[kind]||!p.src)continue;if(p.for[kind]===id||(nk&&normK(p.for[kind])===nk))return p;}return null;}
   const picFig=p=>p?`<figure class="wd-fig"><img src="${esc(p.src)}" alt="${esc(p.t||'')}" loading="lazy"><figcaption class="faint">${esc(p.t||'')}${p.a?` — ${esc(p.a)}`:''}${p.y?`, ${esc(p.y)}`:''}. ${esc(p.lic_short||'Public domain')}${p.evidence?` · <a href="${esc(p.evidence)}" target="_blank" rel="noopener">the record ↗</a>`:''}</figcaption></figure>`:'';
-  function openEvent(e){const c=centuryAt(e.from);openCard(`${esc(wdYear(e.from))}${e.to>e.from?`–${esc(wdYear(e.to))}`:''} · ${esc(e.kind)}`,e.n,`${e.id==='french-revolution'?parisGround():''}${picFig(histPic('event',e.id,e.n))}<div class="wd-sec"><p>${esc(e.t||'')}</p>${e.fig?`<p><span class="tag">${esc(e.fig)}</span></p>`:''}${e.who||e.genes||e.n_people?`<p class="faint">${e.who?esc(e.who)+'. ':''}${e.n_people?esc(e.n_people)+'. ':''}${e.genes?esc(e.genes):''}</p>`:''}${e.dead||e.agent?`<p class="faint">${e.agent?esc(e.agent)+'. ':''}${e.dead?'Dead: '+esc(e.dead)+'.':''}</p>`:''}</div>${c?`<div class="wd-sec"><span class="label cap">The world then</span><p>${esc(c.moved||'')}</p>${c.art?`<p>${esc(c.art)}</p>`:''}</div>`:''}
+  function openEvent(e){const c=centuryAt(e.from);openCard(`${esc(wdYear(e.from))}${e.to>e.from?`–${esc(wdYear(e.to))}`:''} · ${esc(e.kind)}`,e.n,`${e.id==='french-revolution'?groundLink('bastille-1789'):''}${picFig(histPic('event',e.id,e.n))}<div class="wd-sec"><p>${esc(e.t||'')}</p>${e.fig?`<p><span class="tag">${esc(e.fig)}</span></p>`:''}${e.who||e.genes||e.n_people?`<p class="faint">${e.who?esc(e.who)+'. ':''}${e.n_people?esc(e.n_people)+'. ':''}${e.genes?esc(e.genes):''}</p>`:''}${e.dead||e.agent?`<p class="faint">${e.agent?esc(e.agent)+'. ':''}${e.dead?'Dead: '+esc(e.dead)+'.':''}</p>`:''}</div>${c?`<div class="wd-sec"><span class="label cap">The world then</span><p>${esc(c.moved||'')}</p>${c.art?`<p>${esc(c.art)}</p>`:''}</div>`:''}
     <div class="wd-sec"><span class="label cap">Sources</span><div class="wd-srcs">${(e.src||[]).slice(0,6).map(x=>`<a class="rlink" href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>`).join('')} <span class="tag vf">${esc(e.vf||'S')}</span></div></div>
     <div class="wd-sec wd-jump"><button class="tag" data-wyear="${e.from}">Go to ${esc(wdYear(e.from))}</button>${e.to>e.from?`<button class="tag" data-wyear="${e.to}">${esc(wdYear(e.to))}</button>`:''}<button class="btn sm wd-yearback">The year</button></div>`);const b=$('.wd-yearback',cardB);if(b)b.addEventListener('click',()=>openYear());}
   function openWonder(w){const pic=histPic('wonder',w.id,w.n);openCard(`${esc(wdYear(w.built))}${w.gone!=null?` – ${esc(wdYear(w.gone))}`:' – standing'} · a wonder`,w.n,`${picFig(pic)}${w.art&&WART[w.art]?`<canvas class="wd-glyph${pic?' small':''}" width="220" height="220" aria-hidden="true"></canvas>`:''}<div class="wd-sec"><p>${esc(w.t||'')}</p></div>
@@ -903,15 +931,24 @@ function renderWorld(el){if(!el)return;if(wdTeardown){try{wdTeardown();}catch(e)
     if(G.playing){G.playT=Math.min(1,G.playT+dt/60000);const y=wdT2Y(G.playT);if(y!==G.year)setYear(y,true);if(G.playT>=1)play(false);}
     if(motion())G.phase+=dt/1000;
     draw();if(animating())G.raf=requestAnimationFrame(frame);else G.last=0;}
-  function kick(){if(!G.raf&&G.ctx&&G.w)G.raf=requestAnimationFrame(frame);}
+  function kick(){if(!G.inGround&&!G.raf&&G.ctx&&G.w)G.raf=requestAnimationFrame(frame);}
   /* a quiet globe is asked every ten seconds whether it may turn again (frame() decides) */
   if(window.__wdIdle)clearInterval(window.__wdIdle);window.__wdIdle=setInterval(()=>{if(!G.auto&&G.ctx&&document.body.contains(cv)&&!document.hidden)kick();},10000);
-  function redraw(){if(!G.ctx)return;if(!G.w&&!fit())return;if(animating())kick();else draw();}
+  function redraw(){if(G.inGround||!G.ctx)return;if(!G.w&&!fit())return;if(animating())kick();else draw();}
   function flyTo(lon,lat,dur,resume){lat=clampLat(lat==null?G.lat0:lat);G.vel=0;if(!resume){G.auto=false;}if(G.reduced||!G.ctx){G.lon0=wrapLon(lon);G.lat0=lat;redraw();return;}const dlon=wrapLon(lon-G.lon0);G.fly={lon:G.lon0,lat:G.lat0,dlon,dlat:lat-G.lat0,t0:performance.now(),dur:dur||Math.min(1500,500+Math.abs(dlon)*4),resume:!!resume};kick();}
   /* ---- pointer, keyboard, observers ---- */
   function hitAt(x,y){let best=null,bd=1e9;const test=(sx,sy,d,reach,ref)=>{if(d<=0)return;const dd=Math.hypot(sx-x,sy-y);if(dd<reach&&dd<bd){bd=dd;best=ref;}};
     if(G.mode==='now'){G.pins.forEach(p=>test(p.sx,p.sy,p.d,Math.max(12,p.r+6),{t:'pin',p}));if((G.layers||{}).objects!==false)OB.objects.forEach(o=>{if(o.sx!=null)test(o.sx,o.sy,o.d,9*G.k,{t:'obj',o});});if((G.layers||{}).conflicts!==false)todayAt(WD_NOW).forEach(k=>{if(k.sx!=null)test(k.sx,k.sy,k.d,10*G.k,{t:'con',k});});}
-    else if(G.mode==='then'){activeMv(G.year).forEach(x=>x.centres.forEach(cc=>test(cc.sx,cc.sy,cc.d,12*G.k,{t:'mv',x,cc})));const y=G.year;eventsAt(y).forEach(e=>{if(e.sx!=null)test(e.sx,e.sy,e.d,11*G.k,{t:'ev',e});});wondersAt(y).forEach(({w})=>{if(w.sx!=null)test(w.sx,w.sy-8*G.k,w.d,14*G.k,{t:'won',w});});peopleAt(y).forEach(p=>{if(p.sx!=null)test(p.sx,p.sy,p.d,7*G.k,{t:'per',p});});citiesAt(y).forEach(x=>{if(x.sx!=null)test(x.sx,x.sy,x.d,9*G.k,{t:'cty',x});});if(typeof ruHits==='function')ruHits(test);(G.ecHits||[]).forEach(h=>test(h.sx,h.sy,h.d,(h.kind==='site'?7:10)*G.k,{t:'ec',h}));(G.geoHits||[]).forEach(g=>test((g.bx[0]+g.bx[2])/2,(g.bx[1]+g.bx[3])/2,g.d,Math.max(8*G.k,(g.bx[3]-g.bx[1])*.9),{t:'geo',x:g.x}));}
+    else if(G.mode==='then'){
+      /* The filled centre owns the click even when a nearby label shares its pixel.
+         Outside the centre the nearest mark still wins, including battles at low zoom. */
+      if(G.year===1789||G.year===1812){
+        for(const city of citiesAt(G.year)){
+          if(city.d>.05&&cityGround(city.id,G.year))test(city.sx,city.sy,city.d,6*G.k,{t:'cty',x:city});
+        }
+        if(best&&bd<=3*G.k)return best;
+      }
+      activeMv(G.year).forEach(x=>x.centres.forEach(cc=>test(cc.sx,cc.sy,cc.d,12*G.k,{t:'mv',x,cc})));const year=G.year;eventsAt(year).forEach(e=>{if(e.sx!=null)test(e.sx,e.sy,e.d,11*G.k,{t:'ev',e});});wondersAt(year).forEach(({w})=>{if(w.sx!=null)test(w.sx,w.sy-8*G.k,w.d,14*G.k,{t:'won',w});});peopleAt(year).forEach(p=>{if(p.sx!=null)test(p.sx,p.sy,p.d,7*G.k,{t:'per',p});});citiesAt(year).forEach(x=>{if(x.sx!=null)test(x.sx,x.sy,x.d,9*G.k,{t:'cty',x});});if(typeof ruHits==='function')ruHits(test);(G.ecHits||[]).forEach(h=>test(h.sx,h.sy,h.d,(h.kind==='site'?7:10)*G.k,{t:'ec',h}));(G.geoHits||[]).forEach(g=>test((g.bx[0]+g.bx[2])/2,(g.bx[1]+g.bx[3])/2,g.d,Math.max(8*G.k,(g.bx[3]-g.bx[1])*.9),{t:'geo',x:g.x}));}
     else if(G.mode==='shifts')CE.forEach(e=>test(e.sx,e.sy,e.d,14*G.k,{t:'era',e}));
     else if(G.mode==='net'){if(G.net.currents)NCITY.forEach(n=>{if(!n.stones.length||!inLens(n.c)||!n.sts)return;test(n.stx,n.sty,n.d,Math.max(10,n.sts*1.4),{t:'stone',n});});NCITY.forEach(n=>{if(!inLens(n.c)||!(n.players.length||n.flows.length||n.vaults.length||(G.net.currents&&n.stones.length)))return;test(n.sx,n.sy,n.d,Math.max(12,(4+2*Math.log2(1+n.players.length))*G.k*Math.sqrt(G.zoom||1)),{t:'city',n});});}
     else G.notes.forEach(p=>test(p.sx,p.sy-14*G.k,p.d,12*G.k,{t:'note',p}));
@@ -931,7 +968,7 @@ function renderWorld(el){if(!el)return;if(wdTeardown){try{wdTeardown();}catch(e)
     if(h.t==='won')return `<div class=k>${esc(h.w.n)}</div><div class=v>${esc(wdYear(h.w.built))}${h.w.gone!=null?` – ${esc(wdYear(h.w.gone))}`:' – standing'}</div><div class="gl-tipw">${esc(cut(h.w.t||'',110))}</div>`;
     if(h.t==='per')return `<div class=k>${esc(h.p.n)}</div><div class=v>${esc(h.p.role||'')} · ${esc(wdYear(h.p.b))}–${h.p.d!=null?esc(wdYear(h.p.d)):''}${h.p.city?` · ${esc(h.p.city)}`:''}</div>${h.p.works&&h.p.works.length?`<div class="gl-tipw">${esc(cut(h.p.works.map(w=>w.t).join('; '),100))}</div>`:''}`;
     if(h.t==='obj'){const o=h.o;return `<div class=k>${esc(o.n)}</div><div class=v>${esc(obCat(o.cat))}${o.place?` · ${esc(o.place)}`:''}${o.record?` · record ${mm(o.record.price)}`:''}</div>${o.count?`<div class="gl-tipw">${esc(cut(o.count,90))}</div>`:''}`;}
-    if(h.t==='cty'){const m=h.x.moments.filter(q=>q.y<=G.year);const last=m[m.length-1];return `<div class=k>${esc(h.x.n)}</div><div class=v>${m.length} ${m.length===1?'moment':'moments'} by ${esc(wdYear(G.year))}${last?` · last: ${esc(last.n)}, ${esc(wdYear(last.y))}`:''}</div><div class="gl-tipw">click for the city through time</div>`;}
+    if(h.t==='cty'){if(cityGround(h.x.id,G.year))return `<div class=k>${esc(h.x.n)} · ${G.year}</div><div class=v>${ruTT('Open ground 1:1','Открыть землю 1:1')} →</div>`;const m=h.x.moments.filter(q=>q.y<=G.year);const last=m[m.length-1];return `<div class=k>${esc(h.x.n)}</div><div class=v>${m.length} ${m.length===1?'moment':'moments'} by ${esc(wdYear(G.year))}${last?` · last: ${esc(last.n)}, ${esc(wdYear(last.y))}`:''}</div><div class="gl-tipw">click for the city through time</div>`;}
     if(h.t==='con')return `<div class=k>${esc(h.k.n)}</div><div class=v>${esc(h.k.status||'')}${h.k.since?` since ${h.k.since}`:''}${h.k.parties?` · ${esc(cut(h.k.parties,60))}`:''}</div><div class="gl-tipw">${esc(cut(h.k.t||'',120))}</div>`;
     if(h.t==='stone'){const n=h.n;return `<div class=k>${esc(n.c)}: ${n.stones.length===1?'a sunk stone':n.stones.length+' sunk stones'}</div><div class=v>${esc(n.stones.slice(0,3).map(st=>st.cs.n).join(' · '))}${n.stones.length>3?' …':''}</div><div class="gl-tipw">the cases that ended here; click to read</div>`;}
     if(h.t==='city'){const n=h.n;const k=Object.keys(WD_NET_KINDS).filter(x=>n.kinds[x]).map(x=>`${n.kinds[x]} ${WD_NET_KINDS[x].toLowerCase()}`).join(', ');return `<div class=k>${esc(n.c)}${n.temp&&G.net.temps?` <span class="faint">· ${esc(n.temp.temp)}</span>`:''}</div><div class=v>${n.players.length?esc(k):'no players listed'}</div>${n.flows.length?`<div class="gl-tipw">${n.money?esc(mm(n.money))+' sold here':''}${n.moneyOut?(n.money?' · ':'')+esc(mm(n.moneyOut))+' consigned from here':''}${n.moneyIn?((n.money||n.moneyOut)?' · ':'')+esc(mm(n.moneyIn))+' bought from here':''}</div>`:''}`;}
@@ -940,7 +977,7 @@ function renderWorld(el){if(!el)return;if(wdTeardown){try{wdTeardown();}catch(e)
     if(h.t==='geo'){const x=h.x,kd=geoKind(x);return `<div class=k>${esc((wdRu()&&x.ru)||x.n)}</div><div class=v>${esc((GEO_KIND_T[kd]||GEO_KIND_T.region)[wdRu()?1:0])}${x.y?` · ${x.y}`:''}${x.e?` · ${x.e} ${wdRu()?'м':'m'}`:''}</div>`;}
     if(h.t==='era')return `<div class=k>${esc(h.e.t)}</div><div class=v>${esc(wdYear(h.e.from))}–${h.e.to>=2027?'now':esc(wdYear(h.e.to))}</div><div class="gl-tipw">${esc(h.e.why)}</div>`;
     return `<div class=k>${esc(h.p.t)}</div><div class=v>${esc(WD_KINDS[h.p.k]||'')}${h.p.city?` · ${esc(h.p.city)}`:''}</div>${h.p.n?`<div class="gl-tipw">${esc(h.p.n)}</div>`:''}`;}
-  function clickHit(h){if(!h)return;hideTip();if(h.t==='ru'&&typeof ruClick==='function'){ruClick(h);return;}if(h.t==='geo'){openGeo(h.x);return;}if(h.t==='ec'){openEcon(h.h.x,h.h.kind);return;}if(h.t==='arc'){G.net.lot=h.f.id;if(typeof openLot==='function')openLot(h.f.r);redraw();return;}if(h.t==='trade'){openTrade(h.f);return;}if(h.t==='stone'){if(h.n.stones.length===1)openStone(h.n.stones[0].cs.id);else openNetCity(h.n.c,'stones');return;}if(h.t==='city'){openNetCity(h.n.c);return;}if(h.t==='pin'){openPin(h.p);}else if(h.t==='mv'){trailAdd({k:'movement',id:h.x.m.id,t:h.x.m.n,sub:wdYear(h.x.from)});openMovement(h.x.m.id);}else if(h.t==='ev'){openEvent(h.e);}else if(h.t==='won'){openWonder(h.w);}else if(h.t==='per'){openPerson(h.p);}else if(h.t==='cty'){openCityHist(h.x);}else if(h.t==='obj'){openObject(h.o);}else if(h.t==='con'){openConflict(h.k);}else if(h.t==='era'){selectEra(h.e.i);}else{openNotes(true,[h.p]);}}
+  function clickHit(h){if(!h)return;hideTip();if(h.t==='ru'&&typeof ruClick==='function'){ruClick(h);return;}if(h.t==='geo'){openGeo(h.x);return;}if(h.t==='ec'){openEcon(h.h.x,h.h.kind);return;}if(h.t==='arc'){G.net.lot=h.f.id;if(typeof openLot==='function')openLot(h.f.r);redraw();return;}if(h.t==='trade'){openTrade(h.f);return;}if(h.t==='stone'){if(h.n.stones.length===1)openStone(h.n.stones[0].cs.id);else openNetCity(h.n.c,'stones');return;}if(h.t==='city'){openNetCity(h.n.c);return;}if(h.t==='pin'){openPin(h.p);}else if(h.t==='mv'){trailAdd({k:'movement',id:h.x.m.id,t:h.x.m.n,sub:wdYear(h.x.from)});openMovement(h.x.m.id);}else if(h.t==='ev'){openEvent(h.e);}else if(h.t==='won'){openWonder(h.w);}else if(h.t==='per'){openPerson(h.p);}else if(h.t==='cty'){const id=cityGround(h.x.id,G.year);if(id)fldGo(id);else openCityHist(h.x);}else if(h.t==='obj'){openObject(h.o);}else if(h.t==='con'){openConflict(h.k);}else if(h.t==='era'){selectEra(h.e.i);}else{openNotes(true,[h.p]);}}
   if(cv&&canCanvas){G.ctx=cv.getContext('2d');tokens();
     const PTS=new Map();let pinch=null,lastTap=0;
     on(cv,'pointerdown',e=>{G.touched=performance.now();if(e.pointerType==='mouse'&&e.button!==0)return;try{cv.setPointerCapture(e.pointerId);}catch(x){}const [x,y]=localXY(e);PTS.set(e.pointerId,[x,y]);

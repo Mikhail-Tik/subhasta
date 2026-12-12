@@ -1,3 +1,7 @@
+import { dressFigures } from './shared/finish';
+import { P as clothing } from './geometry';
+import { VisibleFaces } from './visibleFaces';
+import { FrameGate, softwareRenderer } from './shared/frameGate';
 /* field3d/view.ts — the battlefield at 1:1: the real relief, the sun of the hour, the units where the sources put them.
 
    It opens from the plan, under the same panel and the same hours: the bar that moves the plan's units moves these, by the
@@ -59,7 +63,9 @@ export interface FieldViewOptions {
   /** where the page's relief files are */
   textures: string;
   minutes: number;
-  /** told when the view's own clock (played in real time) reaches a new minute, so the page's bar can follow */
+  /** After the GPU finishes all passes on the shared canvas. */
+  onFrame?: (calls: number) => void;
+  arrival?: import('../data/eras').GroundRoute['view'];
   onMinute?: (m: number) => void;
   /** where the narrator's recordings are (tools/narrate.py writes them), when the page has them */
   audio?: string;
@@ -151,6 +157,12 @@ export class FieldView {
   private terrainMat: THREE.ShaderMaterial | null = null;
   private trailMesh: THREE.Mesh | null = null;
   private readonly owned: { dispose(): void }[] = [];
+  private readonly gate: FrameGate;
+  private compact = false;
+  private drawn = false;
+  switching = false;
+  private readonly software: boolean;
+  private readonly cull: VisibleFaces[] = [];
   private raf = 0;
   private dead = false;
   private last = performance.now();
@@ -224,6 +236,9 @@ export class FieldView {
   private lastRate = 1;
 
   constructor(o: FieldViewOptions) {
+    const gl = o.renderer.getContext() as WebGL2RenderingContext;
+    this.software = softwareRenderer(gl);
+    this.gate = new FrameGate(gl, o.onFrame);
     this.o = o;
     this.minutes = o.minutes;
     this.sec = o.minutes * 60;
@@ -275,15 +290,17 @@ export class FieldView {
       planFile !== f.ground ? fetch(base + planFile).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null),
     ]);
     if (this.dead) return;
-    const { heights, marks } = await groundBytes(raw);
+    const [{ heights, marks }, far] = await Promise.all([groundBytes(raw), farRaw.then(readFar)]);
+    if (this.dead) return;
     const g = new Ground(this.o.ground, heights, marks);
     this.ground = g;
     this.owned.push(g);
-    this.shadow = new ShadowMap(g);
+    this.shadow = new ShadowMap(g, this.software ? .5 : 1);
     this.owned.push(this.shadow);
 
     /* the figures' engine, standing on these heights, in these shadows */
     const crowd = new Crowd(g.heightTex, g.grid, 1024, 16);
+    dressFigures(crowd.group, clothing);
     crowd.terrain(this.shadow.target.texture, g.curve);
     crowd.palette(0, { ...MATERIAL });
     this.crowd = crowd;
@@ -376,6 +393,7 @@ export class FieldView {
       uShowCover: { value: 0 }, uContours: { value: 0 }, uRing: { value: new THREE.Vector4(0, 0, 0, 0) }, uRingColour: { value: new THREE.Color('#7a2418') }, uSide: { value: 0 },
       /* the marked water: a river of the time is drawn as water; a modern reservoir (the manifest says «водохранилище») stays hatched */
       uRiver: { value: this.o.ground.method.some((t) => /водохранил/i.test(t)) ? 0 : 1 },
+      uRainFilm: { value: 0 },
       uSkyTop: this.sky.u.uTop!, uSkyHor: this.sky.u.uHor!, uSkyAnti: this.sky.u.uAnti!, uWaterTime: u.uTime!,
       uContact: { value: u.uPool!.value }, uContactRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uContactK: { value: 0 },
     };
@@ -383,12 +401,11 @@ export class FieldView {
     const sideMat = new THREE.ShaderMaterial({ uniforms: { ...terrainUniforms, uSide: { value: 1 } }, vertexShader: TERRAIN_VS, fragmentShader: TERRAIN_FS, side: THREE.DoubleSide });
     const land = new THREE.Mesh(g.surface(), this.terrainMat);
     /* the land to the horizon round the square; where there is none, the square's cut sides, as on a museum's relief model */
-    const far = await readFar(await farRaw);
-    if (this.dead) return;
     if (far) {
       const hz = new Horizon(g, far, terrainUniforms);
       this.scene.add(land, hz.mesh);
       this.owned.push(land.geometry, this.terrainMat, sideMat, hz);
+      if (this.software) this.cull.push(new VisibleFaces(hz.mesh.geometry, 64));
       const q = document.createElement('p'); q.textContent = far.note; this.card.querySelector('.cg-g-how')?.append(q);
     } else {
       const sides = new THREE.Mesh(g.sides(40), sideMat);
@@ -411,6 +428,7 @@ export class FieldView {
     let q: Quality = 'auto';
     try { const v = localStorage.getItem('cg-ground-quality'); if (v === 'high' || v === 'mid' || v === 'low') q = v; } catch { /* no storage */ }
     this.setQuality(q);
+    if (this.compact) this.cull.push(new VisibleFaces(land.geometry, 64, g));
     {
       /* the villages the plan draws: the church where it marks one; the houses in two rows along the road (their number a scheme) */
       const roadsNear = (x: number, z: number): number | undefined => {
@@ -453,12 +471,18 @@ export class FieldView {
       this.owned.push(wg, wm);
       /* a town one walks in: its houses along the plan's quarters, its paving, its river (field3d/city.ts) */
       if (this.plan?.city) {
-        const city = new City(g, this.plan.city, this.plan.masonry, wm, lightShared, this.plan.blazes);
+        /* On slower renderers use the outlying houses’ distant facades everywhere.
+           City.near3d still builds the close-up windows and shutters at street level. */
+        const layout = this.compact ? { ...this.plan.city, nearRadius: 0 } : this.plan.city;
+        const focus = this.o.arrival && this.o.battle.features.find(f => f.id === this.o.arrival!.landmark)?.point;
+        const city = new City(g, layout, this.plan.masonry, wm, lightShared, this.plan.blazes, this.compact,
+          focus ? g.toLocal(focus.lat, focus.lng) : undefined);
         this.city = city;
         this.scene.add(city.group);
         /* the houses cast (the river does not) */
         const houses = city.group.children[0];
         if (houses) houses.layers.enable(CASTS);
+        if (this.compact && houses instanceof THREE.Mesh) this.cull.push(new VisibleFaces(houses.geometry));
         /* no grass through the cobbles: the town's ground is its paving and its trodden yards */
         this.grass?.setShare(0);
         this.owned.push(city);
@@ -501,7 +525,7 @@ export class FieldView {
       }
     }
     this.owned.push(this.trees, this.grass, this.post);
-    {
+    if (!this.compact) {
       /* the contact shadow round what stands on the land: the works, the landmarks and the town's houses, blurred once */
       const parts: ArrayLike<number>[] = [];
       for (const geo of [this.worksGeo, this.heroGeo, (this.city?.group.children[0] as THREE.Mesh | undefined)?.geometry ?? null]) {
@@ -551,6 +575,16 @@ export class FieldView {
     this.fillViews();
     this.preset(0, true);
     this.openLesson();
+    // Arrive over a documented feature. A pedestrian rig placed at the
+    // centre of a palace can otherwise open against the inside of a wall.
+    const view = this.o.arrival;
+    const point = view && this.o.battle.features.find(f => f.id === view.landmark)?.point;
+    if (view && point) {
+      const at = g.toLocal(point.lat, point.lng);
+      Object.assign(this.rig, { mode: 'orbit', tx: at.x, tz: at.z, dist: view.distance, pitch: view.pitch, bearing: view.bearing });
+      this.o.onPerspective?.('');
+      this.steer(10);
+    }
     this.layer.classList.add('cg-g-ready');
     this.raf = requestAnimationFrame(this.frame);
   }
@@ -570,6 +604,7 @@ export class FieldView {
     this.airNow = airAt(b, m);
     this.fireNow = fireGlow(this.plan?.blazes ?? [], m);
     const air = airOf(this.sunNow, { smoke: this.airNow.smoke, haze: this.airNow.haze, rain: this.airNow.rain, fire: this.fireNow.k });
+    if (this.terrainMat) this.terrainMat.uniforms.uRainFilm!.value = Math.min(1, Math.max(0, this.airNow.rain));
     this.lightNow = air;
     crowd.light(this.sunNow, air.sky, air.bounce, air.fog, 0.00011);
     (crowd.uniforms.uSunColour!.value as THREE.Color).copy(air.sunColour);
@@ -619,6 +654,7 @@ export class FieldView {
     this.tactics?.dispose();
     this.o.host.classList.remove('cg-clean');
     this.dead = true;
+    this.gate.dispose();
     cancelAnimationFrame(this.raf);
     this.o.renderer.info.autoReset = true;
     this.narrator?.dispose();
@@ -637,6 +673,7 @@ export class FieldView {
   private readonly frame = (now: number): void => {
     if (this.dead) return;
     this.raf = requestAnimationFrame(this.frame);
+    if (this.switching || !this.gate.ready()) return;
     const dt = Math.min(0.1, (now - this.last) / 1000);
     this.last = now;
     this.drill += dt;
@@ -691,6 +728,15 @@ export class FieldView {
     const anim = this.film ? this.film.cut.timeAt(this.sec / 60) : this.sec;
     this.blaze?.update(this.sec, h / (2 * Math.tan((this.camera.fov * D2R) / 2)), this.sunNow.y, anim);
     this.rain.update(this.camera.position, anim, this.airNow?.rain ?? 0, this.lightNow?.sky ?? this.tmpC);
+    if (this.city && this.drawn) {
+      const district = this.city.extend();
+      if (district) {
+        district.layers.enable(CASTS);
+        this.cull.push(new VisibleFaces(district.geometry));
+        const yard = this.terrainMat?.uniforms.uYard?.value as THREE.DataTexture | undefined;
+        if (yard) yard.needsUpdate = true;
+      }
+    }
     this.city?.setMinute(this.sec / 60);
     this.city?.near3d(this.camera.position, this.film ? this.film.eyesAhead() : []);
     if (this.life) {
@@ -706,9 +752,18 @@ export class FieldView {
     this.shadow!.bake(r, this.sunNow);
     this.sky.mesh.position.copy(this.camera.position);
     this.post.cost(dt * 1000);
+    // Limit fill cost during motion on CPUs. Explicit quality stays authoritative.
+    if (this.software && this.post.quality === 'auto')
+      this.post.scale = Math.min(this.post.scale, Math.sqrt(240000 / (w * h)));
+    if (this.cull.length) {
+      this.camera.updateMatrixWorld();
+      for (const mesh of this.cull) mesh.update(this.compact ? this.camera : null);
+    }
     this.castShadows(r, above);
     this.printLight();
     this.post.render(r, this.scene, this.camera, this.sec);
+    this.gate.submit(r.info.render.calls);
+    this.drawn = true;
     this.narrator?.update(this.sec / 60, this.rate);
     /* «Тактика сверху» first: its texts take their room, the names of the ground set themselves around them */
     this.draw(w, h, above, this.tactics?.draw(this.camera, w, h, this.sec / 60) ?? []);
@@ -1523,17 +1578,20 @@ export class FieldView {
     try { localStorage.setItem('cg-ground-quality', q); } catch { /* private window: the choice lasts this visit */ }
     for (const b of this.card.querySelectorAll('[data-q]')) b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.q === q));
     const touch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
-    const tier = q === 'auto' ? (touch ? 'low' : 'high') : q;
+    const software = this.software;
+    const tier = q === 'auto' ? (touch || software ? 'low' : 'high') : q;
+    this.compact = tier === 'low';
     /* the sun's shadows of buildings and trees: a depth pass on the top tier only */
     if (tier === 'high' && !this.sunShadow) this.sunShadow = new SunShadow(2048);
     if (tier !== 'high' && this.sunShadow) { this.sunShadow.dispose(); this.sunShadow = null; if (this.crowd) (this.crowd.uniforms.uSunShadowK!.value as THREE.Vector4).x = 0; }
     this.post.quality = q === 'auto' ? 'auto' : q;
     /* the heavy part of the print (the rays through the smoke) only on the top tier */
     this.post.raysOn = tier === 'high';
-    if (q === 'auto') this.post.scale = touch ? 0.7 : 1;
+    if (q === 'auto') this.post.scale = software ? 0.6 : touch ? 0.7 : 1;
     /* the figures in full (about 1300 triangles a man) and simplified (about 300): field3d/crowd.ts */
     const t = { high: { near: 1600, mid: 6000, far: 160000, trees: 1100, grass: 1 }, mid: { near: 700, mid: 2500, far: 80000, trees: 800, grass: 0.5 },
       low: { near: 200, mid: 900, far: 30000, trees: 500, grass: 0 } }[tier];
+    if (software && q === 'auto') Object.assign(t, { near: 70, mid: 320, far: 10500, trees: 240 });
     if (this.crowd) Object.assign(this.crowd.budget, { near: t.near, mid: t.mid, far: t.far });
     this.trees?.setRadius(t.trees);
     if (this.terrainMat) this.terrainMat.uniforms.uTreeR!.value = t.trees;

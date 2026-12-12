@@ -46,15 +46,30 @@ export class Cover {
   constructor(private readonly g: Ground, input: CoverInput, plan: PlanLayer | null = null) {
     const { cols, rows } = g, n = cols * rows, mk = g.marks, h = g.h, pool = g.pool;
     const wood0 = new Uint8Array(n), meadow = new Float32Array(n), shrub = new Float32Array(n), yard = new Float32Array(n);
-    const near = (list: CoverPlace[], x: number, z: number, pad: number): number => {
-      let best = 0;
-      for (const p of list) { const d = Math.hypot(x - p.x, z - p.z); best = Math.max(best, 1 - smooth(p.r + pad * 0.5, p.r + pad, d)); }
-      return best;
+    /* A place cannot affect a cell beyond radius + pad (smooth is then
+       exactly 1). Visit only its bounding rectangle, keeping the same maximum
+       in double precision. Moscow alone has 620 village records. */
+    const influence = (places: CoverPlace[], pad: number) => {
+      const mask = new Float64Array(n);
+      for (const p of places) {
+        const r = p.r + pad;
+        const left = Math.max(0, Math.floor((p.x - r - g.x0) / g.dx));
+        const right = Math.min(cols - 1, Math.ceil((p.x + r - g.x0) / g.dx));
+        const north = Math.max(0, Math.floor((p.z - r - g.z0) / g.dz));
+        const south = Math.min(rows - 1, Math.ceil((p.z + r - g.z0) / g.dz));
+        for (let j = north; j <= south; j++) for (let i = left; i <= right; i++) {
+          const k = j * cols + i;
+          const d = Math.hypot(g.x0 + i * g.dx - p.x, g.z0 + j * g.dz - p.z);
+          mask[k] = Math.max(mask[k]!, 1 - smooth(p.r + pad * .5, r, d));
+        }
+      }
+      return mask;
     };
+    const villages = influence(input.villages, 60), works = influence(input.works, 120);
     /* 1. today's canopy, cleared at the works and in the villages; 2. the slope and the valley floor */
     for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-      const k = j * cols + i, x = g.x0 + i * g.dx, z = g.z0 + j * g.dz, m = mk[k]!;
-      const village = near(input.villages, x, z, 60), work = near(input.works, x, z, 120);
+      const k = j * cols + i, m = mk[k]!;
+      const village = villages[k]!, work = works[k]!;
       if (m & 1 && !(m & 4) && village < 0.5 && work < 0.5) wood0[k] = 1;
       yard[k] = village;
       const gx = (h[j * cols + Math.min(cols - 1, i + 1)]! - h[j * cols + Math.max(0, i - 1)]!) / (2 * g.dx);

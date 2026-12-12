@@ -34,7 +34,7 @@ try {
     };
   });
   await p.goto(new URL('#ground-bastille-1789', root).href, { waitUntil: 'domcontentloaded' });
-  const canvas = p.locator('canvas');
+  const canvas = p.locator('.pg canvas');
   const settled = async id => p.waitForSelector(`canvas[data-view="${id}"][data-moving=false]`);
   const action = id => p.locator(`.pg [data-act="${id}"]`).first().click();
   const attr = key => canvas.getAttribute('data-' + key);
@@ -66,15 +66,20 @@ try {
   await p.waitForFunction(() => window.contexts[0]?.state === 'suspended');
   await p.waitForSelector('canvas[data-paused=true]');
   await action('sound');
+  // Deterministic stills use the street's initial simulation phase.
+  await p.locator('#pg-day').evaluate(el => {
+    el.value = '930';
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
   await shoot('street');
   await p.locator('.pg-pins [data-note=plan]').click();
   assert.ok(await p.locator('dialog article a[href^="https://"]').count());
   await shoot('reader');
   await p.keyboard.press('Escape');
   await p.emulateMedia({ reducedMotion: 'reduce' });
-  for (const id of await p.locator('nav button').evaluateAll(bs => bs.map(b => b.dataset.view))) {
+  for (const id of await p.locator('.pg nav button').evaluateAll(bs => bs.map(b => b.dataset.view))) {
     if (id === 'street') continue;
-    await p.locator(`nav [data-view="${id}"]`).click();
+    await p.locator(`.pg nav [data-view="${id}"]`).click();
     await settled(id);
     await shoot(id);
     if (id === 'moat') {
@@ -84,7 +89,7 @@ try {
       await action('wet');
     }
   }
-  await p.goBack();
+  await p.locator('.pg nav [data-view=street]').click();
   await settled('street');
   for (const id of ['hulin','thuriot','desmoulins','launay']) {
     await action('index');
@@ -93,7 +98,7 @@ try {
     await settled(id);
     await shoot(id);
   }
-  await p.locator('nav [data-view=street]').click();
+  await p.locator('.pg nav [data-view=street]').click();
   await settled('street');
   for (const m of [405, 1200, 930]) {
     await p.locator('#pg-day').evaluate((e, minutes) => {
@@ -104,7 +109,7 @@ try {
     await shoot('clock-' + m);
   }
   await p.setViewportSize({ width: 390, height: 844 });
-  await p.waitForFunction(() => document.querySelector('canvas').width === 390);
+  await p.waitForFunction(() => document.querySelector('.pg canvas').width === 390);
   await shoot('phone');
   await action('index');
   await p.locator('dialog [data-note=bread]').click();
@@ -113,7 +118,7 @@ try {
   const maxCalls = +(await attr('max-calls'));
   const KiB = (await Promise.all(bodies)).reduce((a,b) => a + b, 0) / 1024;
   console.log(JSON.stringify({ frames, maxCalls, KiB, requests: bodies.length, problems }, null, 2));
-  assert.ok(maxCalls > 0 && maxCalls <= 120);
+  assert.ok(maxCalls > 0 && maxCalls <= 115);
   assert.ok(KiB > 0 && KiB <= 2500);
   assert.deepEqual(problems, []);
 } finally {

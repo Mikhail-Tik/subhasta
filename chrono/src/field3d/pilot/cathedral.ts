@@ -43,7 +43,7 @@ export function buildCathedral(parent: THREE.Group): (hour: number) => void {
   // Only the major masses enter the shadow pass. Tracery and fine sculpture
   // would shimmer at a street-sized shadow texel.
   const shell = batch(cube, stone);
-  const posts = batch(new THREE.CylinderGeometry(0.5, 0.5, 1, 10), stone);
+  const posts = batch(new THREE.CylinderGeometry(0.5, 0.5, 1, 8), stone);
   const cones = batch(new THREE.CylinderGeometry(0.29, 0.5, 1, 7), stone);
   const heads = batch(new THREE.IcosahedronGeometry(0.5), stone);
   const wooden = batch(cube, timber);
@@ -97,6 +97,7 @@ export function buildCathedral(parent: THREE.Group): (hour: number) => void {
       mesh.name = name;
       mesh.receiveShadow = mesh.castShadow = material instanceof THREE.MeshStandardMaterial;
       parent.add(mesh);
+      return mesh;
     }
     return { quad, finish };
   }
@@ -133,47 +134,93 @@ export function buildCathedral(parent: THREE.Group): (hour: number) => void {
     }
   }
 
-  // Radial stone tracery and concentric fields of coloured panes.
+  // Radial stone tracery and concentric fields of coloured panes. On the
+  // smaller oculi use only the primary ribs; keep the foils on the big roses.
   function rose(x: number, y: number, z: number, r: number, inside = false) {
     const stonework = inside ? 0x473e3b : trim;
-    const point = (a: number, f: number, dz = 0): Point => [x + Math.sin(a) * f * r, y + Math.cos(a) * f * r, z + dz];
+    const face = inside && z < 0 ? -1 : 1;
+    const point = (a: number, f: number, lift = 0): Point =>
+      [x + Math.sin(a) * f * r, y + Math.cos(a) * f * r, z + face * lift * r];
     for (let k = 0; k < 24; k++) {
-      const a = k * TAU / 24, b = (k + 1) * TAU / 24;
+      const a = k * TAU / 24, b = (k + 1) * TAU / 24, m = (a + b) * .5;
       for (const [ring, width] of [[.15,.032], [.49,.037], [.91,.027], [1,.064], [1.07,.05]]) {
-        beam(point(a, ring), point(b, ring), width * r, stonework);
+        const lift = ring > .99 ? .047 : .018;
+        beam(point(a, ring, lift), point(b, ring, lift), width * r, stonework);
       }
-      beam(point(a, k % 2 === 0 ? .15 : .49), point(a, .98), r * .023, stonework);
+      const major = k % 2 === 0;
+      beam(point(a, major ? .15 : .49, .018), point(a, 1, .018), r * (major ? .032 : .017), stonework);
       for (let j = 0; j < 5; j++) {
         const inner = [0, .15, .46, .62, .87][j], outer = [.15, .46, .62, .87, 1][j];
         const tint = glass[(j * 2 + k % 4) % glass.length];
         panes.quad(point(a, inner), point(b, inner), point(b, outer), point(a, outer),
           inside ? tint : new THREE.Color(tint).multiplyScalar(.37).getHex());
       }
-      for (const t of [a, b]) {
-        beam(point(t, .76), point((a + b) / 2, .9), .016 * r, stonework);
+      if (r < 2) continue;
+      // A petal of stone over a jewel of glass, pinched at the cusp.
+      const left = point(a, .7, .02), right = point(b, .7, .02);
+      const top = point(m, .89, .02), bottom = point(m, .51, .02);
+      for (const [p, t] of [[left, a], [right, b]] as const) {
+        const cusp = point((t + m) / 2, .765, .02);
+        beam(p, cusp, .016 * r, stonework);
+        beam(cusp, top, .017 * r, stonework);
+        beam(p, bottom, .018 * r, stonework);
       }
+      beam(point(major ? a : b, .35, .02), point(major ? b : a, .48, .02), .017 * r, stonework);
+      panes.quad(point(m, .585, .004), point((a + m) / 2, .7, .004),
+        point(m, .8, .004), point((b + m) / 2, .7, .004), glass[(k % 3) * 2]);
+      masonry.quad(point(a, .98), point(b, .98), point(b, 1.06, .045), point(a, 1.06, .045),
+        inside ? reveal : buff);
     }
   }
 
   // Approaching the west front. Soufflot enlarged the middle doorway in 1771.
   // https://www.notredamedeparis.fr/en/understand/architecture/the-last-judgment-portal/
   for (let i = 0; i < 3; i++) box(0, .07 + i * .135, 1.85 - i * .55, 41, .14, 2.15, limestone);
-  box(0, 22.5, -1.55, 41, 45, 2.5, limestone, shell);
+  // Stop the full-depth wall at the kings' gallery. Below it, four piers,
+  // spandrels and splayed reveals leave actual recesses for the oak leaves.
+  const sill = 13.7;
+  box(0, (45 + sill) / 2, -1.55, 41, 45 - sill, 2.5, limestone, shell);
+  box(0, sill / 2, -2.4, 41, sill, .8, shade, shell);
+  for (const side of sides) {
+    box(19.25 * side, sill / 2, -1.55, 2.5, sill, 2.5, limestone, shell);
+    box(6.9 * side, sill / 2, -1.55, 2.2, sill, 2.5, limestone, shell);
+  }
   for (const x of [-13, 0, 13]) {
     const middle = x === 0, r = middle ? 5.8 : 5;
+    box(x, .2, -1.15, 2 * r, .4, 1.81, limestone); // Return the top step to the recessed threshold.
     for (let i = 0; i < 6; i++) {
-      const z = .94 - .18 * i, radius = r - .43 * i;
-      arch(x, 6, z, radius, radius * 1.23, .27, i % 2 ? limestone : trim,
-        i === 5 ? shade : undefined, 9);
+      const z = .94 - .47 * i, radius = r - .43 * i;
+      const previous = i ? radius + .43 : r, front = i ? z + .47 : -.3;
+      const tint = [buff, limestone, 0xb19d7b, 0xa28e72, 0x8a775e, shade][i];
       for (const sign of sides) {
         const px = x + radius * sign;
+        const foot: Point = [px, .4, z], from: Point = [x + previous * sign, .4, front];
+        let p: Point = [px, 6, z], q: Point = [from[0], 6, front];
+        masonry.quad(foot, from, q, p, tint);
+        for (let j = 1; j <= 12; j++) {
+          const [u, v] = pointedArc(j / 12, 1, 1.23);
+          const a: Point = [x + sign * radius * u, 6 + radius * v, z];
+          const b: Point = [x + sign * previous * u, 6 + previous * v, front];
+          masonry.quad(p, a, b, q, tint);
+          if (!i) masonry.quad(q, b, [b[0], sill, front], [q[0], sill, front], limestone);
+          if (i === 5) masonry.quad([x, p[1], z], p, a, [x, a[1], z], shade);
+          beam(p, a, .25, i % 2 ? buff : trim);
+          if (i % 2) {
+            box((p[0] + b[0]) / 2, (p[1] + b[1]) / 2, z + .37, .3, .37, .39, buff, heads);
+          }
+          p = a; q = b;
+        }
         column(px, .5, 6, z, .32);
         if (i % 2 === 0) {
           box(px, 1.36, z + .15, .72, 1.92, .8, buff);
-          effigy(px, 2.37, z + .38, 3);
+          box(px, 2.32, z + .18, .81, .16, .87, trim);
+          effigy(px, 2.43, z + .38, 3);
+          box(px, 5.5, z + .27, .96, .21, .92, buff);
+          box(px, 5.76, z + .27, .96, .48, .92, trim, cones);
         }
       }
     }
+    frame(0, -1.59);
     box(x, 3.22, -.17, 2 * r, 5.77, .24, reveal);
     for (const sign of sides) {
       for (let k = 0; k < 5; k++) {
@@ -185,6 +232,7 @@ export function buildCathedral(parent: THREE.Group): (hour: number) => void {
         const y = 1.2 + 1.32 * i;
         box(x + sign * 1.59, y, .27, 1.69, .095, .08, 0x312c28);
         for (const t of sides) beam([x + sign * 1.4, y, .28], [x + sign * .82, y + .28 * t, .28], .066, brass);
+        for (const u of [.8, 1.7, 2.28]) box(x + sign * u, y, .32, .084, .084, .08, brass, heads);
       }
     }
     if (middle) arch(x, 5.95, .33, 2.57, 2.57, .29, buff, undefined, 9);
@@ -195,6 +243,7 @@ export function buildCathedral(parent: THREE.Group): (hour: number) => void {
       for (let i = -3; i <= 3; i++) effigy(x + i * .58, 6.13, .27, .93);
     }
     effigy(x, middle ? 8.62 : 7.35, .2, 1.46);
+    frame();
   }
   for (const x of [-19.57, -6.96, 6.96, 19.57]) {
     box(x, 21.6, .35, 1.79, 43.2, 1.58, buff);
@@ -260,7 +309,7 @@ export function buildCathedral(parent: THREE.Group): (hour: number) => void {
   // Both open belfries, seen from four sides. The tower roof rail tops at 69 m.
   for (const x of [-13.5, 13.5]) {
     frame();
-    box(x, 22.5, -8.76, 13.72, 45, 14.83, limestone, shell);
+    box(x, 22.5, -9.18, 13.72, 45, 14, limestone, shell);
     box(x, 56, -8.8, 13, 22.2, 13, limestone, shell);
     for (let f = 0; f < 4; f++) {
       const angle = f * Math.PI / 2;
@@ -269,6 +318,10 @@ export function buildCathedral(parent: THREE.Group): (hour: number) => void {
         // Blind arcading along the sides of the western towers.
         for (let j = -1; j <= 1; j++) {
           const u = j * 4.28;
+          box(u, 6.99, .41, 3.58, 9.44, .17, reveal);
+          arch(u, 11.71, .56, 1.8, 3.12, .25, trim, reveal);
+          for (const t of [-1, 0, 1]) column(u + t * 1.78, 2.25, 11.71, .63, .28);
+          box(u, 2.24, .54, 4.29, .37, .63, buff);
           box(u, 26.51, .43, 3.85, 10.67, .16, shade);
           arch(u, 31.86, .57, 1.93, 3.75, .32, buff, shade);
           for (const side of sides) {
@@ -313,12 +366,34 @@ export function buildCathedral(parent: THREE.Group): (hour: number) => void {
     for (const edge of [2.8, 5.9]) box(edge * sign, .446, -54, .125, .02, 102, 0x4f453c);
     box(sign * 19.8, 7.55, -54, .52, 15.1, 103.8, shade, shell);
     box(sign * 13.35, 14.95, -54, 13.6, .44, 103.8, shade, shell);
-    box(sign * 10.9, 19.47, -54, 8, .48, 103.8, slate);
-    box(sign * 14.62, 17.25, -54, .45, 4.57, 103.8, limestone);
+    // Two pitches over the aisles, broken at the crossing. Use the same
+    // gable profile for the roof seams, raised fascia and gutter.
+    for (const [inner, top, edge, eave] of [[7.8, 20.7, 14.96, 18.1], [14.8, 17.65, 20.24, 15.18]]) {
+      for (const [a, b] of [[-16, -59], [-73, -106]]) {
+        masonry.quad([sign * inner, top, a], [sign * edge, eave, a],
+          [sign * edge, eave, b], [sign * inner, top, b], slate);
+        box(sign * edge, eave, (a + b) / 2, .38, .32, a - b, shade);
+        for (let z = a; z > b; z -= 1.75) {
+          beam([sign * inner, top, z], [sign * edge, eave, z], .088, 0x777c82);
+        }
+      }
+    }
+    box(sign * 14.62, 16.55, -54, .45, 3.21, 103.8, limestone);
     box(sign * 7.49, 26.71, -54, .72, 15.14, 103.7, limestone, shell);
     masonry.quad([sign * 8, 34, -2.6], [0, 44, -2.6], [0, 44, -106], [sign * 8, 34, -106], slate);
     for (let i = 0; i < 27; i++) beam([sign * 8, 34, -3 - i * 3.9], [0, 44, -3 - i * 3.9], .105, shade);
   }
+  function lancet(base: number, height: number) {
+    box(0, base + height / 2, 0, 4.07, height, .15, 0x384247);
+    arch(0, base + height, .11, 2.05, 2.81, .22, buff, 0x384247);
+    for (const t of sides) {
+      box(t * 1.78, base + height / 2, .18, .21, height, .17, buff);
+      arch(t * .9, base + height - .84, .23, .91, 1.4, .14, limestone);
+    }
+    box(0, base + height / 2, .19, .18, height, .15, buff);
+    for (let j = 0; j < 5; j++) box(0, base + height * j / 5, .12, 4.1, .09, .1, shade);
+  }
+
   // Crossing and side roses. Foreground columns frame a view towards the choir.
   for (const sign of sides) {
     frame(sign * 23.5, -66, sign * Math.PI / 2);
@@ -327,10 +402,33 @@ export function buildCathedral(parent: THREE.Group): (hour: number) => void {
     for (const t of sides) {
       box(6.9 * t, 17, 0, 1.06, 34.3, 1.65, buff);
       masonry.quad([7 * t, 34, 0], [0, 43, 0], [0, 43, -16], [7 * t, 34, -16], slate);
+      beam([7 * t, 34, .33], [0, 43, .33], .5, trim);
+      column(6.9 * t, .5, 34, .86, .57);
+      for (let i = 0; i < 3; i++) {
+        const x = t * (3.17 + i * .46);
+        column(x, .48, 8.3, .72 + .25 * i, .28);
+        arch(0, 8.3, .72 + .25 * i, Math.abs(x), 4.64 + i * .58, .33, trim);
+      }
+    }
+    for (const y of [14.8, 33.73]) box(0, y, .54, 14.48, .49, 1.34, buff);
+    for (let j = -3; j <= 3; j++) {
+      const h = 6.1 - Math.abs(j) * 1.43;
+      box(j * 1.5, 34.57 + h / 2, .1, 1.13, h, .24, reveal);
+      arch(j * 1.5, 34.57 + h, .35, .59, 1.07, .15, trim, reveal);
     }
     masonry.quad([-7, 34, 0], [7, 34, 0], [0, 43, 0], [0, 43, 0], buff);
     box(0, 4.2, .18, 5, 8.38, .39, oak, wooden);
     arch(0, 8.32, .5, 3.26, 4.64, .38, buff, shade);
+    for (const side of sides) {
+      const angle = side > 0 ? 0 : Math.PI;
+      frame(sign * 15.75, -66 + 7 * side, angle);
+      for (const y of [19.7, 33.71]) box(0, y, .14, 15.49, .52, .91, buff);
+      for (const t of sides) box(t * 5.96, 26.57, .19, .76, 13.75, .78, buff);
+      for (const t of sides) {
+        frame(sign * 15.75 + t * 2.99, -66 + 7.04 * side, angle);
+        lancet(21, 7.1);
+      }
+    }
     // The crossing opens onto a recessed, rather than contemporary, window.
     frame(sign * 7.05, -66, -sign * Math.PI / 2);
     box(0, 16.9, -.24, 14, 33.6, .4, shade);
@@ -350,15 +448,20 @@ export function buildCathedral(parent: THREE.Group): (hour: number) => void {
   arch(0, 8.21, -3.51, 2.57, 2.57, .32, buff, oak);
   box(0, 12.7, -4.61, 14, .7, 3.82, limestone);
   box(0, 13.41, -6.31, 14, .98, .41, oak, wooden);
+  for (const y of [12.89, 13.87]) box(0, y, -6.58, 14, .14, .16, brass);
   for (let k = -3; k <= 3; k++) {
     const x = k * 1.66, h = 4.85 + 1.22 * (Math.abs(k) % 2) + Math.abs(k) * .56;
     box(x, 13.9 + h / 2, -4.35, 1.71, h, 2.6, oak, wooden);
     for (let j = -3; j <= 3; j++) {
       const len = h - .2 - Math.abs(j) * .37;
-      box(x + j * .21, 14.1 + len / 2, -5.74, .19, len, .19, 0xb7b2a6, posts);
+      const u = x + j * .21, z = -6.18 + j * j * .045;
+      box(u, 14.1 + len / 2, z, .19, len, .19, 0xd0c6ac, posts);
+      box(u, 14.65 + len * .07, z - .095, .132, .089, .03, reveal);
+      box(u, 13.42, -6.54, .088, .81, .12, j % 2 ? oak : brass);
     }
     for (const dz of sides) column(x + dz * .81, 14, 14 + h, -5.81, .15, brass);
-    box(x, h + 14, -5.81, 1.82, .26, .49, brass);
+    box(x, h + 14, -5.81, 1.82, .26, 1.27, brass);
+    box(x, h + 14.21, -5.81, 1.91, .18, 1.39, oak, wooden);
   }
 
   // Transverse and diagonal ribs. A springing point at each pier and a
@@ -373,6 +476,34 @@ export function buildCathedral(parent: THREE.Group): (hour: number) => void {
       previous = p;
     }
   }
+  // A solid stone flyer. Its sloping coping is straight, the soffit springs
+  // steeply from the abutment. Quad strips close both cheeks and the underside
+  // with no extra draw calls at oblique angles.
+  function flyer(sign: number, z: number) {
+    const foot = sign * 20.49, head = sign * 7.8;
+    box(foot, 9.78, z, 2.03, 19.56, 1.55, buff, shell);
+    box(foot, 3.69, z, 2.62, 7.38, 1.84, limestone);
+    box(foot, 13.96, z, 2.36, .38, 1.86, trim);
+    box(foot, 19.79, z, 2.19, .57, 1.98, trim);
+    box(foot, 21.36, z, 1.31, 2.85, 1.42, buff);
+    box(foot, 22.95, z, 1.63, .35, 1.64, trim);
+    box(foot, 24.3, z, 1.62, 2.42, 1.62, limestone, cones);
+    box(foot, 25.83, z, .36, .86, .36, trim);
+    box(head, 26.78, z, 1.47, 14.34, 1.42, buff);
+    box(head, 33.9, z, 1.93, .4, 1.99, trim);
+    beam([foot, 20.4, z], [head, 27.4, z], .95, trim);
+    const point = (t: number, top: boolean, side: number): Point =>
+      [foot + (head - foot) * t * t, top ? 20.4 + 7 * t * t : 15.9 + 10 * t, z + side * .39];
+    for (let n = 0; n < 9; n++) {
+      const a = n / 9, b = (n + 1) / 9;
+      masonry.quad(point(a, false, -1), point(b, false, -1), point(b, false, 1), point(a, false, 1), shade);
+      for (const side of sides) {
+        const p = point(a, false, side), q = point(b, false, side);
+        masonry.quad(p, q, point(b, true, side), point(a, true, side), n % 2 ? buff : limestone);
+        beam(p, q, .24, trim);
+      }
+    }
+  }
   for (let k = 0; k <= 14; k++) {
     const z = -10 - bay * k;
     for (const sign of sides) {
@@ -381,6 +512,11 @@ export function buildCathedral(parent: THREE.Group): (hour: number) => void {
       column(sign * 13.7, .5, 8.5, z, 1.1, shade);
       box(px, 8.79, z, 2.31, .41, 2.28, shade);
       box(px, 8.32, z, 2.2, .87, 2.2, buff, cones);
+      box(px, 8.96, z, 2.45, .19, 2.41, trim);
+      for (let i = -2; i <= 2; i++) {
+        const a = i * Math.PI / 5;
+        box(px - sign * Math.cos(a) * .93, 8.34, z + Math.sin(a) * .93, .41, .65, .39, limestone, heads);
+      }
       for (const dz of [-.35, 0, .35]) column(sign * 6.8, 9.08, spring, z + dz, dz === 0 ? .43 : .28);
       rib(sign, z, 0, .34);
       if (k % 2 === 0) {
@@ -401,28 +537,12 @@ export function buildCathedral(parent: THREE.Group): (hour: number) => void {
       }
       const crossing = k === 7 || k === 8;
       if (crossing) continue;
-      // Flying buttresses on the outer flank.
-      box(sign * 19.8, 9.58, z, 1.8, 19.16, 1.45, buff);
-      box(sign * 19.8, 20, z, 1.38, 2.9, 1.45, limestone, cones);
-      beam([sign * 19.8, 19, z], [sign * 7.8, 26.4, z], .84, buff);
-      let last: Point = [sign * 19.8, 14, z];
-      for (let n = 1; n <= 5; n++) {
-        const p: Point = [sign * (19.8 - 12 * (n / 5) ** 2), 14 + n * 2.36, z];
-        beam(last, p, .58, limestone);
-        last = p;
-      }
+      if (k > 0) flyer(sign, z);
 
       // Outer lancets between the buttresses.
       for (const [depth, base, height] of [[20.08, 3.3, 7.8], [7.93, 21, 7.1]]) {
         frame(sign * depth, z - bay / 2, sign * Math.PI / 2);
-        box(0, base + height / 2, 0, 4.07, height, .15, 0x384247);
-        arch(0, base + height, .11, 2.05, 2.81, .22, buff, 0x384247);
-        for (const t of sides) {
-          box(t * 1.78, base + height / 2, .18, .21, height, .17, buff);
-          arch(t * .9, base + height - .84, .23, .91, 1.4, .14, limestone);
-        }
-        box(0, base + height / 2, .19, .18, height, .15, buff);
-        for (let j = 0; j < 5; j++) box(0, base + height * j / 5, .12, 4.1, .09, .1, shade);
+        lancet(base, height);
       }
       // Inward-facing wall. The XVIII c. high windows were pale, unlike
       // the medieval roses. See Notre-Dame, The stained glass windows.
@@ -534,11 +654,23 @@ export function buildCathedral(parent: THREE.Group): (hour: number) => void {
       box(0, h, -4.45, 10.14, .39, 9.68, buff);
       box(-2.4, 1.47, .22, 2.4, 2.95, .32, oak, wooden);
       box(-2.4, 3.02, .35, 2.88, .22, .46, trim);
+      if (k % 3 === 1) {
+        for (const u of [-4.8, -1.6, 1.6, 4.8]) box(u, h / 2, .22, .19, h, .19, oak, wooden);
+        for (let j = 1; j < Math.floor(h / 3); j++) {
+          const y = 3.1 * j;
+          box(0, y, .28, 9.86, .26, .25, oak, wooden);
+          for (const t of sides) {
+            beam([t * 1.6, y, .24], [t * 2.35, y + 1.21, .24], .14, oak, wooden);
+            beam([t * 4.8, y, .24], [t * 4.05, y + 1.21, .24], .14, oak, wooden);
+          }
+        }
+      }
       for (const sign of sides) {
         masonry.quad([-5, h, -4.45 + sign * 4.8], [5, h, -4.45 + sign * 4.8],
           [5, h + 4, -4.45], [-5, h + 4, -4.45], slate);
       }
       box(3, h + 3.3, -3.2, 1.32, 3.63, .98, limestone);
+      box(3, h + 5.17, -3.2, 1.54, .22, 1.18, shade);
       for (const end of sides) {
         const p: Point = [end * 5, h + 4, -4.45];
         masonry.quad([end * 5, h, -9.25], [end * 5, h, .35], p, p, limestone);
@@ -574,13 +706,22 @@ export function buildCathedral(parent: THREE.Group): (hour: number) => void {
   }
   masonry.finish(stoneMaterial(0xffffff), 'Notre-Dame · voûtes et toits');
   panes.finish(stainedGlass, 'Notre-Dame · vitraux');
-  sun.finish(shafts, 'Notre-Dame · étude de lumière');
+  const rays = sun.finish(shafts, 'Notre-Dame · étude de lumière');
+  rays.matrixAutoUpdate = false;
 
   // Follow the sun in daylight.ts without creating a second clock or loop.
   // Shaft direction is an artistic approximation of the afternoon light.
   return function setLight(hour: number) {
-    const high = Math.max(0, Math.cos((hour - 13) * Math.PI / 16));
+    const angle = (hour - 13) * Math.PI / 16;
+    const high = Math.max(0, Math.cos(angle));
     const direct = Math.min(1, high * 1.2);
+    // Shear around the clerestory. The bright ends stay on the windows
+    // while shafts and their footprints sweep the pavement together.
+    const dx = -.12 * Math.sin(angle), dz = .34 * (1 - high);
+    rays.matrix.set(1, dx, 0, -25 * dx, 0, 1, 0, 0, 0, dz, 1, -25 * dz, 0, 0, 0, 1);
+    rays.matrixWorldNeedsUpdate = true;
+    rays.visible = direct > 0;
+    shafts.color.setRGB(1, .6 + .4 * high, .36 + .64 * high);
     shafts.opacity = direct * direct;
     stainedGlass.color.setScalar(.07 + .93 * direct);
     clearGlass.color.setScalar(.1 + .9 * direct);

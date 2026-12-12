@@ -51,7 +51,7 @@ function eras(): Plugin {
       const put = (name: string, data: unknown): string => named(`era/${id}/${name}`, JSON.stringify(data));
       eras[id] = { core: put('core', core), shelves: Object.fromEntries(Object.entries(parts).map(([n, s]) => [n, put(n, s)])) };
     }
-    return { files, manifest: JSON.stringify({ default: list.DEFAULT_CARTRIDGE, eras, world }) };
+    return { files, manifest: JSON.stringify({ default: list.DEFAULT_CARTRIDGE, routes: list.GROUND_ROUTES, eras, world }) };
   };
   const ready = (): Promise<Cut> => (cut ??= make());
   return {
@@ -62,10 +62,12 @@ function eras(): Plugin {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const path = String((req as { url?: string }).url ?? '').split('?')[0]!.replace(/^\/+/, '');
-        // pack.mjs publishes this same plan under tex/ for the standalone artifact.
-        if (path === 'tex/field/paris-plan1812.json') {
-          res.setHeader('content-type', 'application/json');
-          res.end(readFileSync('../docs/img/relief/field/paris-plan1812.json', 'utf8'));
+        // Mirror pack.mjs for local navigation between the globe and its grounds.
+        const tex = /^tex\/((?:(?:field|globe|hd)\/)?[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*\.(png|jpg|json|webp))$/.exec(path);
+        if (tex) {
+          const ext = tex[2]!;
+          res.setHeader('content-type', ext === 'json' ? 'application/json' : 'image/' + (ext === 'jpg' ? 'jpeg' : ext));
+          try { res.end(readFileSync('../docs/img/relief/' + tex[1])); } catch { res.statusCode = 404; res.end(); }
           return;
         }
         if (!path.startsWith('era/') && !path.startsWith('world/')) { next(); return; }

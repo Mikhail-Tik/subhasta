@@ -9,16 +9,17 @@ function view(id: string, name: string, place: Place, eye: number[], aim: number
   return { id, name, place, pose: { x, y, z, lx, ly, lz, fov }, pins: pins.split(' ') };
 }
 export const views = [
-  view('street', 'Улица', 'bastille', [4, 2.35, 39], [-1, 7.6, -11], 49, 'plan horse bread hulin artillery launay press crowd air'),
-  view('bridge', 'Мост', 'bastille', [1.3, 2.1, 8], [-2, 4.5, -11], 62, 'water guard launay sentry plan'),
-  view('moat', 'Ров', 'bastille', [1.1, 2.75, -4.2], [11, -4.4, -5.5], 61, 'water plan'),
+  view('street', 'Улица', 'bastille', [0, 1.7, 34], [-.6, 8.35, -11], 58, 'plan horse bread hulin artillery launay press crowd air'),
+  view('bridge', 'Мост', 'bastille', [1.3, 1.7, 8], [-2, 4.5, -11], 62, 'water guard launay sentry plan'),
+  view('moat', 'Ров', 'bastille', [1.1, 1.7, -4.2], [11, -4.4, -5.5], 61, 'water plan'),
   view('bread', 'Булочная', 'bastille', [-8.9, 1.69, 21.5], [-13.4, 1.41, 23.6], 49, 'bread wage carrier routine desmoulins'),
-  view('square', 'Площадь', 'bastille', [0, 1.67, 6.7], [-.6, 1.36, 13.5], 55, 'hulin thuriot artillery crowd cart press'),
+  view('square', 'Площадь', 'bastille', [0, 1.7, 6.7], [-.6, 2.2, 13.5], 59, 'hulin thuriot artillery crowd cart press'),
   view('air', 'С высоты', 'bastille', [51, 53, 36], [-2, 6, -36], 51, 'plan dispatch weather air guard crowd'),
-  view('west', 'Собор', 'cathedral', [10, 7, 87], [0, 31, -3], 52, 'rose cathedral seine'),
-  view('nave', 'Неф', 'cathedral', [1, 2, -15], [0, 11, -48], 61, 'nave rose'),
+  view('west', 'Собор', 'cathedral', [6, 1.7, 62], [0, 26.4, 0], 65, 'rose cathedral seine'),
+  view('arch', 'Аркбутаны', 'cathedral', [57, 1.7, -15], [8, 21, -48], 58, 'seine'),
+  view('nave', 'Неф', 'cathedral', [1, 1.7, -15], [0, 11, -48], 61, 'nave rose'),
   view('organ', 'Орган', 'cathedral', [0, 7, -39], [0, 17, -3], 54, 'rose nave'),
-  view('river', 'Сена', 'cathedral', [59.5, 2.8, 48], [81, -1, -12], 52, 'seine'),
+  view('river', 'Сена', 'cathedral', [59.5, 1.7, 48], [81, -1, -12], 52, 'seine'),
 ];
 
 // Optional close views from the reading sheet. These are memory cues, not stops in a route.
@@ -35,6 +36,7 @@ export function constrain(x: number, z: number, view: View) {
   const limit = (a: number, min: number, max: number) => Math.max(min, Math.min(max, a));
   if (view.id === 'launay') return [limit(x, -5, 5), limit(z, -18, -15.1)];
   if (interior(view)) return [limit(x, -4.7, 4.7), limit(z, -58, -6)];
+  if (view.id === 'arch') return [limit(x, 41, 60), limit(z, -80, 45)];
   if (view.place === 'cathedral') return [limit(x, -40, 60), limit(z, 5, 92)];
   if (view.id === 'air') return [limit(x, -65, 65), limit(z, -64, 65)];
   // Leave the bridge only at its street end. No sideways teleport over the ditch.

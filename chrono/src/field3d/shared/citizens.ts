@@ -5,25 +5,28 @@
 import * as THREE from 'three';
 import { B, Builder, JOINT, manHead, manLegs, P } from '../geometry';
 import { alignWinding } from './procession';
+import { characterFinish } from './finish';
 
-type Role = 'coat' | 'artisan' | 'apron' | 'basket' | 'guard' | 'staff' | 'banner' | 'carrier' | 'press' | 'cleric' | 'governor' | 'speaker';
+type Role = 'coat' | 'artisan' | 'apron' | 'basket' | 'fruit' | 'guard' | 'staff' | 'banner' | 'carrier' | 'press' | 'cleric' | 'governor' | 'speaker';
 type Point = [number, number, number];
 const linen = 0xeee1c2, felt = 0x2e2729, skin = 0xc58966, brass = 0xd2a85b, wood = 0x785035;
 const madder = 0x9e3930, indigo = 0x27446c, ivory = 0xfff5d9, hair = 0x50372b;
-const dyes = [0x58383c, 0x596052, 0x6d5143, 0x475673, 0xb18957, 0x966043, 0x435e5e, 0x363644, 0x776879];
+const dyes = [0x722f38, 0x556244, 0x85513e, 0x354e7a, 0xb7894c, 0x9f5938, 0x2e6566, 0x372f42, 0x84607a, 0xd1b385];
 const dye = -1; // the colour chosen per instance
 
-function costume(role: Role): Builder {
+// Keep the hat, coat tails, apron, dye and moving limbs recognisable beyond
+// the first ranks. Named people and hand props always use the full cut.
+function costume(role: Role, far: boolean): Builder {
   const b = new Builder();
   const market = role === 'apron' || role === 'basket', official = role === 'governor', cleric = role === 'cleric';
   const formal = official || role === 'coat' || role === 'guard', uniform = role === 'guard' || official;
   const hero = official || role === 'speaker' || role === 'coat' || role === 'press' || role === 'artisan';
-  const sleeve = market ? 0x6a5148 : cleric ? 0x26232b : role === 'carrier' ? linen : dye;
+  const sleeve = market ? (role === 'basket' ? 0x7d4033 : 0x564047) : cleric ? 0x26232b : role === 'carrier' ? linen : dye;
   const trim = uniform ? madder : cleric ? sleeve : linen;
   const braid = official ? brass : uniform ? ivory : 0x765039;
   const body = B.torso, head = B.head;
-  manHead(b, 'near');
-  manLegs(b, 'near');
+  manHead(b, far ? 'far' : 'near');
+  manLegs(b, far ? 'far' : 'near');
   for (let i = 0; i < b.part.length; i++) {
     const part = b.part[i], bone = b.bone[i];
     if (part === P.skin) b.part[i] = skin;
@@ -31,9 +34,31 @@ function costume(role: Role): Builder {
     if (part === P.trousers) b.part[i] = uniform ? linen : formal ? 0x614942 : 0x594638;
     if (part === P.boots) b.part[i] = (bone === B.shinL || bone === B.shinR) && !uniform ? 0xcac2ac : felt;
   }
+  if (far) {
+    b.lathe([[.87,.19,.13], [1.4,.2,.12], [1.47,.1,.08]], 0, body, sleeve, 6);
+    if (market) {
+      b.lathe([[.09,.31,.26], [1.03,.17,.13]], 0, B.tails, dye, 7);
+      b.box(.329,.694,.016, [0,.655,-.201], B.tails, linen, [.67,1], .153);
+      b.ell([0,1.656,.026], [.125,.1,.135], head, linen, 6, 3);
+    } else {
+      b.lathe([[1.638,.181,.171], [1.685,.174,.16], [1.764,.103,.1]], 0, head, felt, 6);
+      b.box(.147,.42,.037, [0,1.241,-.117], body, 0xcdb387);
+      if (formal) b.box(.325,.556,.064, [0,.701,.125], B.tails, dye, [1,1], -.178);
+    }
+    for (const s of [-1, 1]) {
+      const elbow: Point = [s*.231,1.146,-.023];
+      b.cap([s*.19,1.41,0], elbow, .072,.06, s < 0 ? B.upperArmL : B.upperArmR, sleeve, 4, 0);
+      b.cap(elbow, [s*.229,.87,-.097], .055,.044, s < 0 ? B.foreArmL : B.foreArmR, sleeve, 4, 0);
+    }
+    return b;
+  }
   for (const s of [-1, 1]) {
     b.ell([.032 * s, 1.602, -.092], [.009, .005, .006], head, felt, 4, 2);
-    if (hero) b.box(.027, .004, .009, [.031 * s, 1.618, -.089], head, hair, [1, 1], 0, -s * .22, .06 * s);
+    b.box(.03, .005, .009, [.031 * s, 1.618, -.089], head, hair, [1, 1], 0, -s * .22, .1 * s);
+    if (hero) {
+      b.ell([.045 * s, 1.574, -.07], [.027,.021,.021], head, 0xc48360, 6, 3);
+      b.ell([.07 * s, 1.621, -.042], [.019,.045,.025], head, official ? linen : hair, 6, 4);
+    }
     b.box(.044, .012, .033, [.095 * s, .084, -.11], s < 0 ? B.footL : B.footR, brass);
     if (!market && !cleric) {
       const k = uniform ? felt : 0x614942;
@@ -42,12 +67,21 @@ function costume(role: Role): Builder {
     }
   }
   b.box(.031, .005, .009, [0, 1.543, -.089], head, 0x88503a);
+  b.ell([0, 1.514, -.066], [.037,.024,.026], head, skin, 7, 4);
   // Hair, linen coif, tied queue, round felt hat or a cocked hat with a bound edge.
   b.ell([0, 1.619, .027], [.092, .098, .092], head, official ? 0xbab1a2 : hair, 9, 5);
   if (market) {
     b.ell([0, 1.671, .028], [.111, .086, .127], head, ivory, 9, 5);
     b.lathe([[1.628, .122, .125, .019], [1.665, .103, .113, .019]], 0, head, linen, 12);
     b.ell([0, 1.598, .102], [.077, .066, .064], head, linen, 7, 4);
+    for (const s of [-1, 1]) {
+      b.cap([s*.094,1.642,.019], [s*.047,1.47,.113], .015,.01, head, linen, 5, 0);
+      b.ell([s*.045,1.591,.15], [.053,.024,.019], head, madder, 6, 3);
+    }
+    if (role === 'basket') {
+      b.lathe([[1.684,.221,.212,.02], [1.697,.212,.207,.02], [1.706,.11,.117,.024], [1.774,.091,.095,.024]], 0, head, 0xc88d46, 14);
+      b.lathe([[1.706,.118,.12,.024], [1.73,.11,.112,.024]], 0, head, madder, 12, false, false);
+    }
   } else if (role === 'speaker') {
     for (const s of [-1, 1]) for (let i = 0; i < 4; i++) {
       b.ell([s * .073, 1.663 - i * .036, -.038 + i * .035], [.043, .045, .052], head, 0x422921, 7, 4);
@@ -76,6 +110,11 @@ function costume(role: Role): Builder {
     b.lathe([[.092, .31, .259], [.45, .266, .224], [.901, .196, .157], [1.05, .155, .112]], 0, B.tails, cleric ? sleeve : dye, 12);
     if (market) {
       b.box(.329, .694, .016, [0, .655, -.201], B.tails, linen, [.67, 1], .153);
+      for (const y of [.328,.352]) b.box(.33, .012, .019, [0,y,-.253], B.tails, indigo, [1,1], .153);
+      for (const s of [-1, 1]) {
+        b.ell([s*.06,.97,.143], [.071,.036,.041], body, linen, 6, 3);
+        b.box(.05,.308,.018, [s*.073,.813,.185], B.tails, linen, [.8,1], -.16, 0, s*.16);
+      }
       b.lathe([[.944, .193, .155], [1.013, .175, .139]], 0, body, linen, 10, false, false);
       for (const s of [-1, 1]) b.box(.101, .303, .032, [s * .079, 1.317, -.094], body, linen, [1.06, 1], .23, s * -.3, s * -.48);
     } else {
@@ -83,14 +122,24 @@ function costume(role: Role): Builder {
       b.lathe([[.995, .164, .121], [1.07, .16, .121]], 0, body, 0x44323a, 9);
     }
   } else {
-    b.box(.158, .38, .023, [0, 1.198, -.12], body, uniform ? ivory : 0xbc9764, [1.03, 1]);
+    b.box(.154, .383, .023, [0, 1.198, -.12], body, uniform ? ivory : 0xbc9764, [1.13, 1]);
     b.lathe([[1.418, .112, .097], [1.499, .083, .078]], 0, body, trim, 9);
     b.box(.06, .113, .037, [0, 1.392, -.117], body, role === 'speaker' ? 0x598051 : linen, [1.6, 1], .198);
+    if (role === 'artisan' || role === 'speaker') {
+      for (const s of [-1, 1]) {
+        b.box(.045,.314,.029, [s*.086,1.223,-.123], body, dye, [1.2,1], .022, -s*.28, -s*.173);
+        b.ell([s*.04,1.418,-.124], [.054,.022,.016], body, linen, 7, 3);
+      }
+      b.box(.055,.215,.018, [.156,.919,-.102], body, madder, [1.2,1], -.07,-.5,.24);
+      b.box(.072,.15,.021, [.18,.942,-.09], body, madder, [1.2,1], -.08,-.45,.55);
+    }
     for (let i = 0; i < 4; i++) b.ell([.013, 1.057 + i * .075, -.134], [.009, .01, .005], body, brass, 4, 2);
     if (formal) {
       for (const s of [-1, 1]) {
         b.box(.164, .556, .04, [s * .091, .701, .126], B.tails, dye, [1.13, 1], -.178, s * .28);
         b.box(.065, .34, .029, [s * .088, 1.241, -.129], body, trim, [1.23, 1], .082, -s * .253, -s * .177);
+        b.box(.118,.043,.025, [s*.151,.904,-.092], body, dye, [.86,1], 0,-s*.53,-s*.18);
+        b.ell([s*.126,.903,-.122], [.009,.01,.006], body, brass, 4, 2);
       }
     }
     if (uniform) {
@@ -103,12 +152,15 @@ function costume(role: Role): Builder {
   }
   // Bent or outstretched sleeves. Props share their hand's motion group.
   for (const s of [-1, 1]) {
-    const carrying = role === 'basket' || role === 'carrier', raised = s > 0 && (role === 'press' || role === 'speaker' || role === 'artisan');
+    const carrying = role === 'basket' || role === 'carrier' || role === 'fruit';
+    const raised = s > 0 && (role === 'press' || role === 'speaker' || role === 'artisan');
     const pole = s > 0 && (role === 'guard' || role === 'staff' || role === 'banner');
-    const arm = s > 0 ? B.upperArmR : B.upperArmL;
+    const arm = carrying || pole ? body : s > 0 ? B.upperArmR : B.upperArmL;
+    const forearm = raised || carrying || pole || role === 'press' ? arm : s > 0 ? B.foreArmR : B.foreArmL;
     const elbow: Point = raised ? [.249, 1.382, -.267] : [s * .231, 1.146, carrying || pole ? -.132 : -.023];
     let hand: Point = [s * .229, .869, -.097];
     if (role === 'basket') hand = [s * .205, 1.063, -.369];
+    if (role === 'fruit') hand = [s * .262, 1.063, -.328];
     if (role === 'carrier') hand = [s * .458, 1.27, -.03];
     if (pole) hand = [.276, 1.209, -.39];
     if (raised) hand = role === 'artisan' ? [.269, 1.465, -.535] : [.283, 1.588, -.439];
@@ -116,12 +168,20 @@ function costume(role: Role): Builder {
     const cuff = hand.map((v, i) => v * .72 + elbow[i] * .28) as Point;
     const wrist = hand.map((v, i) => v * .895 + elbow[i] * .105) as Point;
     b.cap([s * JOINT.shoulderR[0], JOINT.shoulderR[1], 0], elbow, .067, .052, arm, sleeve, 7, 1);
-    b.cap(elbow, cuff, .049, .046, arm, sleeve, 6, 1);
-    b.cap(cuff, wrist, .052, .042, arm, trim, 6, 0);
-    b.ell(hand, [.041, .046, .043], arm, skin, 6, 4);
-    if (carrying || pole) {
-      // A rigid grip: the load and its supporting arms do not swing independently.
-      for (let i = b.bone.length - 1; i >= 0 && b.bone[i] === arm; i--) b.bone[i] = body;
+    b.cap(elbow, cuff, .049, .046, forearm, sleeve, 6, 1);
+    b.cap(cuff, wrist, .052, .042, forearm, trim, 6, 0);
+    b.ell(hand, [.041, .046, .043], forearm, skin, 6, 4);
+    b.ell([hand[0]-.03*s, hand[1]+.008, hand[2]-.013], [.019,.026,.021], forearm, skin, 5, 3);
+  }
+  if (role === 'fruit') {
+    b.box(.499,.034,.328, [0,.976,-.33], body, wood);
+    for (const s of [-1,1]) {
+      b.box(.497,.097,.02, [0,1.034,-.33+s*.163], body, 0xaf783e);
+      b.box(.022,.096,.328, [s*.24,1.034,-.33], body, wood);
+    }
+    for (let i=0; i<5; i++) for (let j=0; j<3; j++) {
+      const fruit = (i+j)%3 === 0 ? 0xd49d35 : j === 1 ? 0x9daa43 : madder;
+      b.ell([(i-2)*.09,1.068+.012*(i%2),-.33+(j-1)*.095], [.046,.044,.048], body, fruit, 7,4);
     }
   }
   if (role === 'press') {
@@ -155,10 +215,12 @@ function costume(role: Role): Builder {
   if (role === 'staff' || role === 'banner') {
     b.cap([.268, .01, -.388], [.288, 2.774, -.39], .018, .016, body, wood, 6, 0);
     if (role === 'staff') b.cap([.288, 2.766, -.39], [.288, 3.03, -.39], .033, .001, body, 0x93928b, 5, 0);
-    else for (const s of [-1, 1]) {
-      // A pair of cloth streamers, never a specific regiment's flag.
-      const cloth = s > 0 ? madder : indigo;
-      for (let i = 0; i < 12; i++) b.box(.097, .228, .012, [.329 + i * .09, 2.499 + .112 * s - .01 * i, -.39], B.root, cloth);
+    else for (let i = 0; i < 11; i++) {
+      // One torn, unmarked length of cloth. No flag or national colours.
+      const split = Math.max(0, i-6)*.018;
+      for (const side of [-1,1]) {
+        b.box(.098, .1-split, .012, [.329+i*.09, 2.633+side*(.049+split*.5)-.018*i, -.39], B.root, dye);
+      }
     }
   }
   return b;
@@ -181,43 +243,69 @@ function geometry(b: Builder): THREE.BufferGeometry {
 function streetCloth(): THREE.MeshLambertMaterial {
   const material = new THREE.MeshLambertMaterial({ vertexColors: true });
   material.onBeforeCompile = shader => {
-    shader.vertexShader = `
+    shader.vertexShader = /* glsl */ `
       attribute float bone;
       attribute vec4 motion;
+      attribute vec4 pose;
+      attribute vec3 stance;
       mat2 rotation2(float a) {
         float c=cos(a), s=sin(a);
         return mat2(c, s, -s, c);
       }
     ` + shader.vertexShader
       .replace('#include <color_vertex>', 'vColor=vec4(color.r==0.0 ? instanceColor : color,1.0);')
-      .replace('#include <beginnormal_vertex>', `
+      .replace('#include <beginnormal_vertex>', /* glsl */ `
         vec3 objectNormal=normal;
         vec3 point=position;
         if(bone==${B.head}.0) {
+          mat2 nod=rotation2(pose.z);
+          point.yz=nod*(point.yz-vec2(1.47,0.0))+vec2(1.47,0.0);
+          objectNormal.yz=nod*objectNormal.yz;
           mat2 look=rotation2(motion.z);
           point.xz=look*point.xz;
           objectNormal.xz=look*objectNormal.xz;
-        } else if(bone==${B.upperArmL}.0 || bone==${B.upperArmR}.0) {
-          mat2 swing=rotation2(bone==${B.upperArmL}.0 ? -motion.x : motion.x+motion.w);
+        } else if(bone>=${B.upperArmL}.0 && bone<=${B.foreArmR}.0) {
+          bool left=bone<=${B.foreArmL}.0;
+          if(bone==${B.foreArmL}.0 || bone==${B.foreArmR}.0) {
+            mat2 fold=rotation2(left ? pose.x : pose.y);
+            vec2 elbow=vec2(1.146,-.023);
+            point.yz=fold*(point.yz-elbow)+elbow;
+            objectNormal.yz=fold*objectNormal.yz;
+          }
+          mat2 swing=rotation2(left ? -motion.x : motion.x+motion.w);
           point.yz=swing*(point.yz-vec2(1.41,0.0))+vec2(1.41,0.0);
           objectNormal.yz=swing*objectNormal.yz;
         } else if((bone>=${B.thighL}.0 && bone<=${B.shinR}.0) || bone==${B.footL}.0 || bone==${B.footR}.0) {
           float s=(bone<=${B.shinL}.0 || bone==${B.footL}.0) ? 1.0 : -1.0;
+          float flex=max(0.0,s*motion.y);
+          if(bone==${B.footL}.0 || bone==${B.footR}.0) {
+            mat2 sole=rotation2(.38*flex-s*motion.x);
+            point.yz=sole*(point.yz-vec2(.08,0.0))+vec2(.08,0.0);
+            objectNormal.yz=sole*objectNormal.yz;
+          }
           if(bone!=${B.thighL}.0 && bone!=${B.thighR}.0) {
-            mat2 bend=rotation2(-max(0.0,s*motion.y));
+            mat2 bend=rotation2(-flex);
             point.yz=bend*(point.yz-vec2(.48,0.0))+vec2(.48,0.0);
             objectNormal.yz=bend*objectNormal.yz;
           }
           mat2 stride=rotation2(s*motion.x);
           point.yz=stride*(point.yz-vec2(.9,0.0))+vec2(.9,0.0);
           objectNormal.yz=stride*objectNormal.yz;
+          point.xz+=s*vec2(-stance.x,stance.y)*(1.-smoothstep(.08,.94,point.y));
         } else if(bone==${B.tails}.0) {
           point.z+=.17*motion.x*(1.-point.y);
         } else if(bone==${B.root}.0) {
           point.z+=.08*(point.x-.29)*sin(22.*motion.w+8.*point.x);
         }
+        // Resting weight shifts and a little counter-sway on the forward foot.
+        // Keep carried goods and hands rigidly together above the waist.
+        float upper=smoothstep(.4,.91,point.y);
+        point.x+=pose.w*upper;
+        point.z+=stance.z*(point.y-.91)*upper;
+        point.y-=.4*motion.x*motion.x;
       `)
       .replace('#include <begin_vertex>', 'vec3 transformed=point;');
+    characterFinish(shader, false);
   };
   return material;
 }
@@ -250,8 +338,8 @@ function casting(bastille: boolean): Actor[] {
     add('guard', -1.02, 1.62, .29, { range: 1.1 });
     add('guard', -2.1, -14.9, 3.49, { y: 23.4 });
     add('guard', -4.5, -14.9, 2.82, { y: 23.4 });
-    add('banner', -3.45, 15.8, .16);
-    add('banner', 10.47, 15.64, .55);
+    add('banner', -3.45, 15.8, .16, { tint: 0xb14234 });
+    add('banner', 10.47, 15.64, .55, { tint: 0xb0803f });
     add('basket', -13.4, 22.5, -1.47, { name: 'bread', tint: 0x9e4b36, size: 1 });
     for (let i = 0; i < 10; i++) add(i % 3 ? 'apron' : 'coat', -12.65 + .207 * i, 23.57 + i * .812, .79 - i * .062, { queue: i });
   } else {
@@ -265,6 +353,24 @@ function casting(bastille: boolean): Actor[] {
   add('carrier', 12.91, 30, 0, { range: 9 });
   add('apron', -3.8, 32, 0, { range: 5 });
   add('coat', 1.9, 39, 0, { range: 8 });
+  if (bastille) {
+    // Keep walkers in parallel lanes, clear of the turns of the cart and the
+    // line of sight from the bridge. A vendor calls to the people in line.
+    add('fruit', 11.33, 27.43, 1.68, { tint: 0x9b462e });
+    add('basket', 10.27, 26.9, -2.07, { tint: 0x406d70 });
+    add('fruit', -10.26, 20.83, -.71, { tint: 0x475d59 });
+    add('guard', 2.02, 25.64, -.32, { range: 4.32 });
+    add('basket', -1.87, 30.91, 0, { range: 4.11, tint: 0x305575 });
+    add('apron', -5.01, 36.56, 0, { range: 5.34, tint: 0x9b3f39 });
+    add('coat', 10.12, 33.94, 0, { range: 5.36, tint: 0x674888 });
+    add('artisan', -6.18, 41, 0, { range: 8.5 });
+    // Small knots of listeners turn towards one another as well as the gate.
+    add('apron', 2.4, 13.72, .97, { tint: 0x954438 });
+    add('coat', 1.48, 13.04, -2.29, { tint: 0x977746 });
+    add('guard', .78, 15.97, -.92);
+    add('artisan', -1.17, 14.52, 1.21, { tint: 0x2d5958 });
+    add('basket', -3.82, 16.93, -1.99, { tint: 0x7a3c45 });
+  }
   // Seeded, separated groups leave the bridge and camera axis, cart lane,
   // barricades, bakery queue, water-carrier route and horse team unobstructed.
   function group(x: number, z: number, width: number, depth: number, count: number, rally = false) {
@@ -274,14 +380,16 @@ function casting(bastille: boolean): Actor[] {
           || Math.hypot(px + 2.3, pz - 12.8) < 1.68)) continue;
       if (actors.some(a => Math.hypot(a.x - px, Math.max(0, Math.abs(a.z - pz) - (a.range ?? 0))) < (a.role === 'carrier' ? 1.01 : .89))) continue;
       const choice = random();
-      const role = rally && choice < .21 ? 'guard' : rally && choice < .44 ? 'staff' : choice < (rally ? .62 : .39) ? 'apron' : choice < .81 ? 'coat' : 'artisan';
-      add(role, px, pz, rally ? Math.atan2(px, pz) + .98 * random() - .49 : 6.28 * random());
+      const role = rally && choice < .17 ? 'guard' : rally && choice < .31 ? 'staff' : choice < (rally ? .54 : .39) ? 'apron' : choice < .78 ? 'coat' : 'artisan';
+      const turn = random();
+      const angle = rally && turn < .79 ? Math.atan2(px, pz-7) + 2.3*turn-.93 : 6.28*random();
+      add(role, px, pz, angle);
       i++;
     }
   }
   if (bastille) {
-    group(-4.45, 13.6, 3.3, 8, 17, true);
-    group(1.04, 12.34, 1.18, 8.89, 12, true);
+    group(-4.45, 13.6, 3.79, 8, 13, true);
+    group(.72, 13.1, 1.49, 7.63, 8, true);
     group(-7.46, 15.82, 3.24, 5.92, 12, true);
     group(9.65, 13.63, 3.28, 7.12, 13, true);
     group(-13.3, 14, 3.38, 5.97, 11);
@@ -289,6 +397,9 @@ function casting(bastille: boolean): Actor[] {
     group(-12.27, 31.13, 9.47, 12, 22);
     group(9.63, 27.86, 2.6, 14.15, 13);
     group(-10.6, 44.24, 18.44, 15.77, 32);
+    group(9.23, 21.4, 2.24, 5.35, 7);
+    group(-2.6, 22.03, 1.37, 3.77, 4);
+    group(-11.61, 37.28, 19.43, 5.87, 18);
   } else {
     group(9.75, 14, 2.46, 19, 11);
     group(-5.73, 8.7, 4.22, 7, 8);
@@ -345,36 +456,57 @@ export function buildCitizens(parent: THREE.Group, place: 'bastille' | 'cathedra
   const material = streetCloth();
   const batches = [...new Set(actors.map(a => a.role))].map(role => {
     const people = actors.filter(a => a.role === role);
-    const geo = geometry(costume(role));
-    const motion = new THREE.InstancedBufferAttribute(new Float32Array(people.length * 4), 4).setUsage(THREE.DynamicDrawUsage);
-    geo.setAttribute('motion', motion);
-    const mesh = new THREE.InstancedMesh(geo, material, people.length);
-    mesh.name = 'Paris • ' + role;
-    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    mesh.frustumCulled = false;
-    mesh.receiveShadow = true;
-    parent.add(mesh);
-    return { mesh, motion, people };
+    function batch(far: boolean) {
+      const geo = geometry(costume(role, far));
+      const attribute = () => new THREE.InstancedBufferAttribute(new Float32Array(people.length * 4), 4).setUsage(THREE.DynamicDrawUsage);
+      const motion = attribute(), pose = attribute();
+      const stance = new THREE.InstancedBufferAttribute(new Float32Array(people.length * 3), 3).setUsage(THREE.DynamicDrawUsage);
+      geo.setAttribute('motion', motion);
+      geo.setAttribute('pose', pose);
+      geo.setAttribute('stance', stance);
+      const mesh = new THREE.InstancedMesh(geo, material, people.length);
+      // The shader needs instanceColor even if a whole batch starts offscreen.
+      mesh.setColorAt(0, new THREE.Color());
+      mesh.instanceColor!.setUsage(THREE.DynamicDrawUsage);
+      mesh.name = 'Paris • ' + role + (far ? ' · far' : '');
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      mesh.frustumCulled = false;
+      mesh.receiveShadow = true;
+      parent.add(mesh);
+      return { mesh, motion, pose, stance };
+    }
+    const canSimplify = role === 'coat' || role === 'artisan' || role === 'apron';
+    return { near: batch(false), far: canSimplify ? batch(true) : undefined, people };
   });
   const shadows = contactShadows(actors.length);
   shadows.name = 'Paris • contacts';
   parent.add(shadows);
   const matrix = new THREE.Matrix4(), colour = new THREE.Color(), scale = new THREE.Vector3();
   const clip = new THREE.Matrix4(), frustum = new THREE.Frustum(), sphere = new THREE.Sphere();
+  const eye = new THREE.Vector3();
+  function upload(batch: typeof batches[number]['near']) {
+    const { mesh, motion, pose, stance } = batch;
+    if (!mesh.count) return;
+    mesh.instanceMatrix.needsUpdate = true;
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    motion.needsUpdate = pose.needsUpdate = stance.needsUpdate = true;
+  }
   function update(seconds: number, hour: number, camera?: THREE.Camera) {
     if (camera) {
       camera.updateWorldMatrix(true, false);
       parent.updateWorldMatrix(true, false);
+      parent.worldToLocal(eye.setFromMatrixPosition(camera.matrixWorld));
       clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(parent.matrixWorld);
       frustum.setFromProjectionMatrix(clip);
     }
     let contacts = 0;
-    for (const { mesh, motion, people } of batches) {
-      let i = 0;
+    for (const { near, far, people } of batches) {
+      near.mesh.count = 0;
+      if (far) far.mesh.count = 0;
       for (const a of people) {
         if (!visible(a, hour)) continue;
-        const t = seconds + a.seed, sway = Math.sin(.67 * t);
-        let z = a.z, yaw = a.yaw + .071 * sway, step = 0, bend = 0;
+        const t = seconds * (.87+.045*a.seed) + a.seed, sway = Math.sin(.67 * t);
+        let z = a.z, yaw = a.yaw, step = 0, bend = 0;
         if (a.range) {
           const guard = a.role === 'guard';
           const active = guard || (hour >= 5 && hour < 20);
@@ -385,30 +517,41 @@ export function buildCitizens(parent: THREE.Group, place: 'bastille' | 'cathedra
           yaw += Math.PI * (.5 + THREE.MathUtils.clamp(speed * 2.9, -.5, .5));
           const gait = 6.12 * a.range * Math.sin(phase), stride = Math.abs(speed) * (guard ? .105 : .221);
           step = stride * Math.sin(gait);
-          bend = stride * 1.48 * Math.cos(gait);
+          bend = stride * 1.48 * Math.cos(gait) * Math.sign(speed);
         }
         if (a.queue !== undefined) z += .093 * Math.sin(.43 * t);
         if (a.name) positions[a.name].set(a.x, a.y + a.size * (a.name === 'bread' ? 1.12 : 1.636), z);
+        let batch = near;
         if (camera) {
           // Include the head, contact patch and the outermost waving cloth.
           const tall = a.role === 'staff' || a.role === 'banner';
           sphere.center.set(a.x, a.y + (tall ? 1.49 : 1) * a.size, z);
           sphere.radius = (tall ? 2.05 : 1.32) * a.size;
           if (!frustum.intersectsSphere(sphere)) continue;
+          const distance = eye.distanceToSquared(sphere.center);
+          if (distance > 24 * 24 && far && !a.name) batch = far;
+          if (Math.hypot(eye.x - a.x, eye.z - z) < .48 && eye.y < a.y + 2 && eye.y > a.y) continue;
         }
-        matrix.makeRotationY(yaw).scale(scale.setScalar(a.size)).setPosition(a.x, a.y, z);
+        const { mesh, motion, pose, stance } = batch;
+        const i = mesh.count++;
+        const build = Math.cos(3.3*a.seed), feet = a.range ? 0 : Math.sin(a.seed);
+        scale.set(1+.095*build,1,1+.057*build).multiplyScalar(a.size);
+        matrix.makeRotationY(yaw).scale(scale).setPosition(a.x, a.y, z);
         mesh.setMatrixAt(i, matrix);
         mesh.setColorAt(i, colour.setHex(a.tint));
         const gesture = a.role === 'press' || a.role === 'speaker' || a.role === 'artisan' ? .246 : .053;
         const rest = a.role === 'artisan' && !a.name && a.seed > 1.2 ? -.99 : 0;
-        motion.setXYZW(i, step, bend, .264 * Math.sin(.94 * t + a.seed), rest + gesture * Math.sin(1.77 * t));
+        const beat = Math.sin(1.77*t), look = Math.sin(.94*t+a.seed);
+        const speech = a.range ? 0 : (.5+.5*Math.sin(.88*t + a.seed)) ** 3;
+        const left = a.seed > 3 ? speech : 0, right = a.seed > 3 ? 0 : speech;
+        const nod = .048*sway + speech*.086*beat;
+        motion.setXYZW(i, step, bend, .285*look+.08*sway, rest + gesture*beat);
+        pose.setXYZW(i, .18 + left*1.27, .21 + right*1.21, nod, .024*look-.072*step+.032*feet);
+        stance.setXYZ(i, a.range ? 0 : .048+.042*build, .126*feet, -.036-.048*feet-.035*speech);
         shadows.setMatrixAt(contacts++, matrix);
-        i++;
       }
-      mesh.count = i;
-      mesh.instanceMatrix.needsUpdate = true;
-      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-      motion.needsUpdate = true;
+      upload(near);
+      if (far) upload(far);
     }
     shadows.count = contacts;
     shadows.instanceMatrix.needsUpdate = true;

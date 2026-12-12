@@ -3,6 +3,7 @@
  * One external clock, no assets or timers. Local north is -Z. */
 import * as THREE from 'three';
 import { B, Builder, HORSE, P, PLAIN, gun, horseBody, rider } from '../geometry';
+import { characterFinish } from './finish';
 
 const tau = Math.PI * 2;
 const palette = [
@@ -79,6 +80,7 @@ function mount(parent: THREE.Group, draught: boolean) {
   const mesh = instances(parent, draught ? 'Carter' : 'Mounted escort', g, 1,
     draught ? { [P.coat]: 0x885031, [P.cuffs]: 0x70412e, [P.lapels]: 0xb59970 }
             : { [P.hide]: 0xb5a996, [P.cuffs]: 0x9a3828 });
+  mesh.material.onBeforeCompile = shader => characterFinish(shader, true);
   const pos = g.getAttribute('position') as THREE.BufferAttribute, nrm = g.getAttribute('normal') as THREE.BufferAttribute;
   pos.setUsage(THREE.DynamicDrawUsage); nrm.setUsage(THREE.DynamicDrawUsage);
   g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1.3, 0), 2.4);
@@ -96,7 +98,8 @@ function mount(parent: THREE.Group, draught: boolean) {
     joint[B.neck].pose(1.38, -.62, nod, bob);
     joint[B.tail].pose(1.43, .84, -.14 - .12 * Math.sin(t * 2.1), bob);
     joint[B.hhead] = joint[B.neck];
-    joint[B.torso] = joint[B.seat] = joint[B.head] = joint[B.body];
+    joint[B.torso] = joint[B.seat] = joint[B.body];
+    joint[B.head].pose(2.24, .05, -.042*beat - .04*Math.sin(.98*t) - .31*rear, bob);
     joint[B.foreArmL].pose(1.88, .05, 1.54, bob);
     joint[B.foreArmR] = joint[B.foreArmL];
     joint[B.upperArmL] = joint[B.upperArmR] = joint[B.body];
@@ -262,17 +265,17 @@ function streetBackdrop(parent: THREE.Group, pin: THREE.Vector3) {
   };
 }
 
-// Distance along a pair of straights joined by tangent semicircles.
-// The cart axle follows the horse's track, not the horse's instantaneous yaw.
-const bend = 1.94, start = 14, length = 19.55;
-const half = length + Math.PI * bend;
+// The turn clears the bridge approach at one end and the market at the
+// other. Arc-length sampling keeps the stride and wheel spin in metres.
+const route = new THREE.CatmullRomCurve3([
+  [3.91,33.55],[3.99,29.3],[4.34,24.2],[4.14,19.6],[3.91,14],
+  [4.48,12.63],[5.85,12.06],[7.22,12.63],
+  [7.79,14],[7.72,18.4],[7.28,23.55],[7.45,28.85],[7.79,33.55],
+  [7.22,34.92],[5.85,35.49],[4.48,34.92],
+].map(([x,z]) => new THREE.Vector3(x,0,z)), true, 'centripetal');
+const half = route.getLength() / 2;
 function street(d: number, out: THREE.Vector3) {
-  const s = THREE.MathUtils.euclideanModulo(d, half * 2);
-  const side = s < half ? 1 : -1, along = s % half;
-  const a = Math.max(0, along - length) / bend;
-  out.set(5.85 - side * bend * Math.cos(a), 0,
-    start + length / 2 + side * (length / 2 - Math.min(length, along) - bend * Math.sin(a)));
-  return (side === 1 ? 0 : -Math.PI) - a;
+  return route.getPointAt(THREE.MathUtils.euclideanModulo(d, half*2) / (half*2), out);
 }
 
 export function buildProcession(parent: THREE.Group, place: 'bastille' | 'cathedral') {
@@ -286,10 +289,23 @@ export function buildProcession(parent: THREE.Group, place: 'bastille' | 'cathed
   const contacts = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
     new THREE.ShaderMaterial({
       transparent: true, depthWrite: false,
-      vertexShader: /* glsl */ `varying vec2 st;
-        void main() {st=uv-.5; gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
-      fragmentShader: /* glsl */ `varying vec2 st;
-        void main() {gl_FragColor=vec4(.07,.046,.025,.49*(1.-smoothstep(.16,.5,length(st))));}`,
+      vertexShader: /* glsl */ `
+        #include <common>
+        #include <logdepthbuf_pars_vertex>
+        varying vec2 st;
+        void main() {
+          st=uv-.5;
+          gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);
+          #include <logdepthbuf_vertex>
+        }`,
+      fragmentShader: /* glsl */ `
+        #include <logdepthbuf_pars_fragment>
+        varying vec2 st;
+        void main() {
+          #include <logdepthbuf_fragment>
+          gl_FragColor=vec4(.032,.021,.018,.52*(1.-smoothstep(.14,.5,length(st))));
+          #include <colorspace_fragment>
+        }`,
     }), full ? 5 : 2);
   contacts.frustumCulled = false;
   contacts.name = 'Traffic · contact shadows';
@@ -303,6 +319,14 @@ export function buildProcession(parent: THREE.Group, place: 'bastille' | 'cathed
     shadow(4, positions.artillery, 0, 6, 3);
   }
   const lead = new THREE.Vector3(), axle = new THREE.Vector3(), second = new THREE.Vector3();
+  const front = new THREE.Vector3(), rear = new THREE.Vector3();
+  // Use the chord between hoof pairs for a stable heading through a bend.
+  function facingAt(d: number, out: THREE.Vector3) {
+    street(d, out);
+    street(d+.56, front);
+    street(d-.56, rear);
+    return Math.atan2(rear.x-front.x, rear.z-front.z);
+  }
   if (full) cart(1, new THREE.Vector3(-8.82, 0, 14.1), -1.36, 0);
   let lastTime = NaN, lastHour = NaN;
   function update(seconds: number, hour: number) {
@@ -310,7 +334,7 @@ export function buildProcession(parent: THREE.Group, place: 'bastille' | 'cathed
     lastTime = seconds; lastHour = hour;
     const travel = seconds * (full ? 1.24 : .98);
     const d = travel + half + 10.6;
-    const yaw = street(d, lead);
+    const yaw = facingAt(d, lead);
     street(d - 2.56, axle);
     const heading = Math.atan2(axle.x - lead.x, axle.z - lead.z);
     cart(0, axle, heading, travel);
@@ -328,7 +352,7 @@ export function buildProcession(parent: THREE.Group, place: 'bastille' | 'cathed
       const offset = (p * p * (3 - 2 * p) - u) * half;
       const stride = travel + offset;
       const rise = hour >= 13 && hour < 17.5 ? Math.sin(Math.PI * Math.max(0, (u - .78) / .22)) ** 4 : 0;
-      const facing = street(stride + 13.8, second);
+      const facing = facingAt(stride + 13.8, second);
       shadow(2, second, facing, 1.4, 3);
       escort(second, facing, stride, seconds, Math.min(1, 7 * p * (1 - p)), rise);
     }

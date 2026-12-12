@@ -55,15 +55,37 @@ export function buildQuarter(parent: THREE.Group, place: 'bastille' | 'cathedral
     front(0, h-.46, d+.08, width, .2, 0x786455);
     front(0, h-.28, d+.12, width, .28, 0xe7d5bd);
     front(0, 3.12, d+.06, width, .22, 0xe3c6a5);
+    // A row of painted shopfronts and iron-grey awnings breaks up long views
+    // along the street. All of these quads share the skyline geometry.
+    const trim = [0x365450, 0x804231, 0x614638, 0x4b5662][Math.floor(width*11) % 4];
+    front(0, .19, d+.045, width-.64, 2.92, trim);
+    front(0, 2.94, d+.096, width-.85, .083, 0xc39453);
+    if (floors % 2 === 0) {
+      const a = 2.65-w, b = w-.44;
+      panel([a,2.35,d+1.4], [b,2.35,d+1.4], [b,2.93,d+.14], [a,2.93,d+.14], 0xbda582);
+      front((a+b)/2, 2.16, d+1.4, b-a, .19, trim);
+    }
     const bays = Math.floor(width / 2.48);
+    // Gables become visible across the river and through gaps in the rows.
+    for (const s of [-1, 1]) for (let k = 0; k < floors; k++) {
+      const u = s*(w+.01), v = s*(d-1.73), y = 3.87 + k*(h-3.4)/floors;
+      for (const z of [-v, v]) {
+        const a = z + .55*s, b = z - .55*s;
+        panel([u,y,a], [u,y,b], [u,y+1.85,b], [u,y+1.85,a], 0x4a4845, .5);
+      }
+    }
     for (let j = 0; j < bays; j++) {
       const u = (j+.5) * width / bays - w;
-      front(u, 0, d+.08, 1.62, 2.86, j === 0 ? 0x624535 : pick(glass));
+      const sill = j === 0 ? 0 : .71;
+      front(u, sill, d+.08, 1.62, 2.86-sill, j === 0 ? 0x624535 : pick(glass));
+      front(u, sill, d+.14, .102, 2.86-sill, trim);
       for (let k = 0; k < floors; k++) {
         const y = 3.87 + k * (h-3.4) / floors;
         front(u, y, d+.09, 1.14, 1.85, pick(glass));
         front(u, y-.14, d+.14, 1.56, .16, 0xf0dbbc);
-        if (random() > .67) front(u, y, d+.13, .095, 1.85, 0xc7bca8);
+        front(u, y, d+.13, .095, 1.85, 0xc7bca8);
+        front(u, y+1.14, d+.135, 1.17, .078, 0xc7bca8);
+        if (random() > .67) for (const s of [-1, 1]) front(u+s*.87, y, d+.12, .49, 1.83, trim);
       }
       if (j%2 === 0) {
         front(u, h+.17, d+.13, 1.47, 1.82, wall);
@@ -112,6 +134,10 @@ export function buildQuarter(parent: THREE.Group, place: 'bastille' | 'cathedral
     row(44, 21, 40, 96);
     row(57, 24, 134, 27);
     row(119, 90, 51, 95);
+    // A staggered street end, with a narrow view out to the next cross street.
+    row(-4, 100, -39, 97);
+    row(30, 102, 8, 97);
+    steeple(13, 143, 29, 14);
     steeple(-93,-55,27,15);
     steeple(86,149,31,9);
     steeple(44,-182,29,18);

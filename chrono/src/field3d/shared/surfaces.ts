@@ -2,22 +2,31 @@
    host scene. No reflection camera, textures, clock loop or network. The scene owns disposal.
    Surfaces are reconstructions (U): neither rainfall nor the water level is a historical claim. */
 import * as THREE from 'three';
+import { buildLanterns, type Frontages } from './lanterns';
 
 export function surfaceWeather() {
-  const uniforms = { surfTime: { value: 0 }, surfLight: { value: 1 }, surfWet: { value: 1 } };
+  const uniforms = {
+    surfTime: { value: 0 }, surfLight: { value: 1 }, surfWet: { value: 1 },
+    surfSun: { value: new THREE.Vector3() },
+  };
   return {
     uniforms,
     update(seconds: number, hour: number) {
       uniforms.surfTime.value = seconds;
-      uniforms.surfLight.value = Math.max(0, Math.cos((hour - 13) * Math.PI / 15));
+      const a = (hour - 13) * Math.PI / 16;
+      const high = Math.max(.025, Math.cos(a));
+      uniforms.surfSun.value.set(-Math.sin(a), high, .68).normalize();
+      uniforms.surfLight.value = Math.min(1, high * 1.25);
     },
     setWet(wet: boolean) { uniforms.surfWet.value = Number(wet); },
   };
 }
 type Weather = ReturnType<typeof surfaceWeather>;
 
-const noise = /* glsl */ `
-  varying vec3 surfPos;
+/** Fragment helpers used by both the 1789 ground and the earlier field shaders.
+ * Coordinates and distance to bank in metres. The clock must be the scene's own.
+ * The stone sample packs reflectance, pooled water and the face gradient in xyzw. */
+export const SURFACE_GLSL = /* glsl */ `
   float surfHash(vec2 p) {
     vec3 q = fract(p.xyx * vec3(.1031,.1030,.0973));
     q += dot(q,q.yzx+33.33);
@@ -29,6 +38,56 @@ const noise = /* glsl */ `
     return mix(mix(surfHash(a),surfHash(a+vec2(1,0)),f.x),
                mix(surfHash(a+vec2(0,1)),surfHash(a+1.),f.x),f.y);
   }
+  vec4 pavingSample(vec2 st) {
+    vec2 footprint=fwidth(st);
+    float detail=1.-smoothstep(.034,.34,max(footprint.x,footprint.y));
+    float basin=surfNoise(st*vec2(.66,.54));
+    vec2 warp=vec2(surfNoise(st*1.87),surfNoise(st.yx*2.21));
+    vec2 row=st/vec2(.254,.178)+.198*warp;
+    float course=surfHash(vec2(1.,floor(row.y)));
+    row.x=row.x*(.94+course*.12)+course;
+    vec2 id=floor(row), tile=fract(row)-.5;
+    float hue=surfHash(id);
+    vec2 bevel=max(abs(tile)-vec2(.34,.29)-.048*hue,0.);
+    float rim=length(bevel*vec2(1.25,.9));
+    float top=1.-smoothstep(.072,.17,rim);
+    float fine=surfNoise(st*42.);
+    float stone=(.54+.44*hue+.25*fine)*(.38+.62*top);
+    // Water settles in the hollows and joints before covering the crowns.
+    float wet=.62*basin+.21*warp.x+.12*warp.y+.05*fine;
+    float low=wet+.075*(1.-top)*detail;
+    float pooled=smoothstep(.56,.742,mix(low,.54,smoothstep(.28,1.52,length(footprint))));
+    vec2 rough=(warp-.5)*.046+vec2(.025,-.03)*(hue-.5);
+    vec2 slope=(sign(tile)*bevel*1.62*top+rough)*detail;
+    return vec4(mix(.83,stone,detail)*(.87+.25*basin),pooled,slope);
+  }
+  vec3 cobbleFinish(vec3 base, vec2 worldXZ, float wetness) {
+    vec4 stone=pavingSample(worldXZ);
+    vec3 tint=base*(.26+.85*stone.x)*(1.-wetness*(.14+.36*stone.y));
+    return mix(tint,vec3(.57,.66,.72),wetness*stone.y*.23);
+  }
+  vec2 riverNormal(vec2 worldXZ, float seconds) {
+    vec2 st=worldXZ-vec2(.038,.145)*seconds;
+    float span=length(fwidth(st));
+    float wave=surfNoise(st*vec2(.86,2.28))-.5;
+    float curl=surfNoise(st.yx*vec2(5.3,1.8)+wave)-.5;
+    float coarse=1.-smoothstep(.19,.96,span), fine=1.-smoothstep(.04,.29,span);
+    float rip=sin(24.*st.y+6.*st.x+wave*5.-seconds)*fine;
+    curl+=.12*sin(36.*st.x+9.*st.y-2.*seconds+curl*11.)*fine;
+    return vec2(wave*.14+curl*.05, wave*.17*coarse+curl*.26+.028*rip)*vec2(coarse,coarse);
+  }
+  float foamEdge(float distanceFromBank, float foamNoise) {
+    float d=distanceFromBank;
+    float rim=1.-smoothstep(.02,.24+.28*foamNoise,d);
+    float broken=1.-smoothstep(.0,.17,abs(d-.24-.54*foamNoise));
+    return clamp(rim*(.22+.78*smoothstep(.33,.68,foamNoise))+
+      broken*.56*smoothstep(.42,.71,foamNoise),0.,1.);
+  }
+`;
+
+const noise = /* glsl */ `
+  varying vec3 surfPos;
+  ${SURFACE_GLSL}
   // Box projection also covers the original untextured field3d masonry.
   vec2 surfPlane() {
     vec3 n=abs(cross(dFdx(surfPos),dFdy(surfPos)));
@@ -64,7 +123,7 @@ function finish(f: Finish): THREE.MeshStandardMaterial {
     `);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', '#include <common>\n' + noise + bank +
-        (f.weather ? 'uniform float surfTime, surfLight, surfWet;\n' : ''))
+        (f.weather ? 'uniform float surfTime, surfLight, surfWet; uniform vec3 surfSun;\n' : ''))
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + f.tint)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + (f.polish ?? ''))
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (f.normal ?? ''))
@@ -83,9 +142,11 @@ export function stoneMaterial(color: THREE.ColorRepresentation): THREE.MeshStand
     vec2 inset=(.5-abs(fract(block)-.5))*vec2(.74,.35);
     float joint=smoothstep(.001,.017,min(inset.x,inset.y));
     float wear=surfNoise(st*1.1)*.17+surfNoise(st*7.)*.13;
-    float shade=.73+.22*surfHash(floor(block))+wear;
+    float shade=.67+.23*surfHash(floor(block))+wear;
     diffuseColor.rgb*=mix(.98,shade*(.71+.29*joint),1.-smoothstep(.15,1.1,pixelSpan));
-    diffuseColor.rgb*=.82+.19*surfNoise(surfPos.xz*.22+surfPos.y*.15);
+    float stain=surfNoise(st*vec2(1.7,.23)+.18*wear);
+    diffuseColor.rgb*=(.82+.19*surfNoise(surfPos.xz*.22+surfPos.y*.15))*(.84+.26*stain);
+    diffuseColor.rgb*=.74+.26*smoothstep(-.85,3.1,surfPos.y+1.33*stain);
     diffuseColor.rgb*=mix(vec3(.66,.69,.59),vec3(1.),smoothstep(-2.,.66,surfPos.y+wear));
   ` });
 }
@@ -100,38 +161,36 @@ export function woodMaterial(color: THREE.ColorRepresentation): THREE.MeshStanda
   ` });
 }
 
-// A single sky approximation in linear space. StandardMaterial supplies highlights from the
-// actual sun; the low-angle sky term is softer at dusk and fades into the host's distance fog.
+// View-dependent sky, silhouette and sun glint. A single pass and no capture textures.
+// The horizon is an approximation, not the silhouette of a particular recorded building.
 const reflection = /* glsl */ `
-  float fresnel=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),4.);
-  vec3 horizon=mix(vec3(.36,.21,.14),vec3(.73,.77,.78),surfLight);
-  vec3 sky=mix(vec3(.16,.29,.39),horizon,sqrt(fresnel))*(.08+.92*surfLight);
-  outgoingLight=mix(outgoingLight,sky+totalSpecular,reflectivityWet*(.07+.78*fresnel));
+  vec3 eye=normalize(vViewPosition);
+  float fresnel=pow(1.-clamp(dot(normal,eye),0.,1.),3.7);
+  vec3 ray=inverseTransformDirection(reflect(-eye,normal),viewMatrix);
+  vec3 horizon=mix(vec3(.42,.22,.12),vec3(.73,.77,.78),surfLight);
+  vec3 sky=mix(horizon,vec3(.135,.31,.47),smoothstep(.0,.64,ray.y))*(.10+.9*surfLight);
+  float sparkle=pow(max(0.,dot(ray,surfSun)),162.)*surfLight;
+  float silhouette=.07+.13*surfNoise(ray.xz*15.);
+  sky*=.44+.56*smoothstep(silhouette-.06,silhouette+.09,ray.y);
+  outgoingLight=mix(outgoingLight,sky+totalSpecular+sparkle*vec3(.66,.48,.31),
+                     reflectivityWet*(.16+.76*fresnel));
 `;
 
 export function cobbleMaterial(weather: Weather): THREE.MeshStandardMaterial {
-  return finish({ key: 'cobbles', color: 0xb8a992, roughness: .86, weather, reflection,
+  return finish({ key: 'cobbles', color: 0xada79d, roughness: .86, weather, reflection,
     tint: /* glsl */ `
       vec2 st=surfPos.xz;
-      float basin=.67*surfNoise(st*.43)+.33*surfNoise(st*1.67);
-      basin=mix(basin,.5,smoothstep(.23,1.7,length(fwidth(st))));
-      vec2 row=st/vec2(.265,.19)+.14*surfNoise(st*3.);
-      float detail=1.-smoothstep(.16,1.2,length(fwidth(row)));
-      row.x+=surfHash(vec2(floor(row.y),1.));
-      vec2 tile=fract(row)-.5;
-      vec2 bevel=max(abs(tile)-.32,0.);
-      float top=1.-smoothstep(.095,.186,length(bevel));
-      float grain=surfNoise(st*44.);
-      float face=(.57+.45*surfHash(floor(row))+.27*grain)*(.38+.62*top);
-      float puddle=surfWet*smoothstep(.585,.695,basin+.06*(1.-top)*detail);
-      float damp=surfWet*(.26+.27*basin+.47*puddle);
-      diffuseColor.rgb*=mix(.81,face,detail)*(.83+.24*basin)*(1.-damp*.60);
-      float reflectivityWet=.13*damp+.79*puddle;
+      vec4 paving=pavingSample(st);
+      float puddle=surfWet*paving.y;
+      float damp=surfWet*.38+.62*puddle;
+      diffuseColor.rgb*=paving.x*(1.-damp*.57);
+      float reflectivityWet=.31*damp+.62*puddle;
     `,
-    polish: 'roughnessFactor=mix(roughnessFactor,.115,damp);',
+    polish: 'roughnessFactor=mix(roughnessFactor,.125,damp);',
     normal: /* glsl */ `
-      vec2 slope=sign(tile)*bevel*1.55*detail*top*(1.-puddle);
-      slope+=sin(st.yx*vec2(18.,23.)+surfTime*2.1)*.025*puddle*detail;
+      vec2 slope=paving.zw*(1.-.96*puddle);
+      slope+=sin(st.yx*vec2(18.,23.)+surfTime*2.1)*.019*puddle*
+             (1.-smoothstep(.03,.17,length(fwidth(st))));
       normal=normalize(normal+mat3(viewMatrix)*vec3(slope.x,0.,slope.y));
     `,
   });
@@ -181,13 +240,13 @@ export function waterSurface(weather: Weather, perimeter: THREE.Vector2[], islan
       float eddy=mix(surfNoise(flow*vec2(.8,2.8)),.5,smoothstep(.22,1.1,footprint));
       float rip=mix(surfNoise(flow*vec2(2.8,7.4)+eddy),.5,smoothstep(.09,.40,footprint));
       float shallows=1.-smoothstep(0.,2.4,surfBank);
-      float froth=(1.-smoothstep(.04,.43,surfBank))*smoothstep(.44,.72,rip*.45+eddy*.55);
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.14,.12,.073),.55*shallows)*(.69+.45*eddy);
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.56,.60,.49),froth*.71);
-      float reflectivityWet=(.75+.23*eddy)*(1.-.51*shallows);
+      float froth=foamEdge(surfBank,.54*rip+.46*eddy);
+      vec2 wind=riverNormal(surfPos.xz,surfTime)*${island ? '.77' : '1.'};
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.14,.12,.073),.55*shallows)*(.59+.38*eddy+.24*rip);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.7,.73,.63),froth*.84);
+      float reflectivityWet=(.78+.2*eddy)*(1.-.42*shallows)*(1.-froth*.87);
     `,
     normal: /* glsl */ `
-      vec2 wind=vec2(eddy-.5,rip-.5)*vec2(.23,.42);
       normal=normalize(normal+mat3(viewMatrix)*vec3(wind.x,0.,wind.y));
     `,
   });
@@ -211,9 +270,9 @@ function quay(parent: THREE.Group) {
   parent.add(wall);
 }
 
-interface Castle { moat: THREE.Vector2[]; body: THREE.Vector2[]; floor: number }
+interface Castle extends Frontages { moat: THREE.Vector2[]; body: THREE.Vector2[]; floor: number }
 
-/** Two draws at the Bastille, three at the parvis. Existing fortress supplies the dry bed. */
+/** Seven draws at the Bastille including lanterns and smoke, three at the parvis. Existing fortress supplies the dry bed. */
 export function buildSurfaces(parent: THREE.Group, castle?: Castle) {
   const weather = surfaceWeather();
   // ShapeGeometry lies in XY: invert z before rotating, preserving the plan's handedness.
@@ -232,8 +291,12 @@ export function buildSurfaces(parent: THREE.Group, castle?: Castle) {
   water.position.y = castle ? castle.floor + .19 : -2.65;
   street.receiveShadow = water.receiveShadow = true;
   parent.add(street, water);
+  const lights = castle ? buildLanterns(parent, castle) : undefined;
   return {
-    update: weather.update,
+    update(seconds: number, hour: number) {
+      weather.update(seconds, hour);
+      lights?.update(seconds, weather.uniforms.surfLight.value, weather.uniforms.surfWet.value);
+    },
     setWet(wet: boolean) {
       weather.setWet(wet);
       water.visible = !castle || wet;

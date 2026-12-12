@@ -31,8 +31,55 @@ function fldProj(p,W,H){if(FLD.view==='top'){const k=Math.min(W,H)/7200*FLD.zoom
 /* v46: a battle that ChronoGlobe (chrono/) has on its measured ground opens there — the relief, the plan of the time tied to it, the
    corps battalion by battalion, the smoke, the narrator. This canvas scheme stays for the battles ChronoGlobe has not reached yet, and
    inside an artifact, where the chrono/ folder is not published beside the page. */
-const FLD_CHRONO={borodino:'chrono/#ground-borodino',smolensk:'chrono/#ground-smolensk'};   /* v54: Smolensk has its measured ground too */
-const fldChrono=id=>FLD_CHRONO[id]&&!inArtifact()?FLD_CHRONO[id]:null;
+/* These are Terminal entry IDs. ChronoGlobe owns the camera, the epoch registry and all further switches. */
+const FLD_CHRONO=new Set(['borodino','smolensk','moscow','petersburg','bastille-1789','notre-dame-1789']);
+const fldChrono=id=>FLD_CHRONO.has(id)&&!inArtifact()?'chrono/#ground-'+id:null;
+let fldPlayer=null;
+/* Embed the existing, same-origin player. Keep the globe, open card, selected year and its scroll position.
+   No page copies. On return, removing the frame releases its WebGL and audio resources. */
+function fldEnterGround(href){
+  if(fldPlayer){fldPlayer.frame.focus();return true;}
+  const panel=document.createElement('dialog');
+  if(typeof panel.showModal!=='function'){location.href=href;return true;}
+  const opener=rememberOpener(panel);
+  const label=ruTT('ChronoGlobe · Ground 1:1','ChronoGlobe · Земля 1:1');
+  panel.setAttribute('aria-label',label);
+  panel.className='fld-player';
+  panel.style.cssText='position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 0;margin:0;border:0;background:#07090d;color:#f2ece1;overflow:hidden';
+  panel.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;height:32px;border-bottom:1px solid #ffffff26;padding:0 15px;font:500 12px/1 system-ui">
+    <button type="button" data-fld-return style="height:100%;font:inherit;color:#efd399">← ${ruTT('Back to the globe','К глобусу')}</button>
+    <a target="_blank" rel="noopener" style="color:inherit" title="${esc(ruTT('Open in new tab','Открыть в новой вкладке'))}">ChronoGlobe <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10 10 2M3 2h7v7"/></svg></a>
+  </div>`;
+  const frame=document.createElement('iframe'),direct=panel.querySelector('a');
+  frame.title=label;
+  frame.style.cssText='display:block;width:100%;height:calc(100% - 33px);border:0';
+  frame.allowFullscreen=true;
+  direct.href=frame.src=href;
+  const directLink=()=>{try{direct.href='chrono/'+(frame.contentWindow.location.hash||'');}catch(_){direct.href=href;}};
+  direct.addEventListener('pointerdown',directLink);
+  direct.addEventListener('focus',directLink);
+  direct.addEventListener('click',directLink);
+  let pushed=false;
+  const back=()=>{if(!history.state?.fldPlayer){pushed=false;panel.close();}};
+  panel.querySelector('[data-fld-return]').addEventListener('click',()=>panel.close());
+  panel.addEventListener('close',()=>{
+    window.removeEventListener('popstate',back);
+    panel.remove();
+    fldPlayer=null;
+    if(pushed&&history.state?.fldPlayer)history.back();
+    window.dispatchEvent(new CustomEvent('subhasta-ground',{detail:false}));
+    returnFocus(opener);
+  },{once:true});
+  try{history.pushState({fldPlayer:true},'',location.href);pushed=true;}catch(_){/* a restricted viewer can still use the return button */}
+  if(pushed)window.addEventListener('popstate',back);
+  fldPlayer={panel,frame};
+  window.dispatchEvent(new CustomEvent('subhasta-ground',{detail:true}));
+  panel.append(frame);
+  document.body.append(panel);
+  panel.showModal();
+  frame.focus();
+  return true;
+}
 /* v52: the best view the time machine has of each battle, so that none is a dead end. ChronoGlobe's ground at 1:1 first (Borodino, and
    Shevardino, whose redoubt stands on the same measured field); while the ground of the others is in the works: ChronoGlobe's plan by the
    hours (the battles of its cartridge — Красный is `krasnoi` here, `krasnoe` there) or the chapter of its film; then the scheme of v37;
@@ -42,8 +89,8 @@ const FLD_VIEW_NAME={ground:['the ground 1:1','земля 1:1'],plan:['the plan 
 function fldView(id){const g=fldChrono(id);if(g)return {k:'ground',href:g};const v=FLD_CHRONO_VIEW[id];if(v&&!inArtifact())return {k:v[0],href:v[1]};if(fldHas(id))return {k:'scheme',href:null};return {k:'globe',href:null};}
 const fldViewName=k=>{const n=FLD_VIEW_NAME[k]||[k,k];return typeof ruL==='function'&&ruL()==='ru'?n[1]:n[0];};
 /* the battle's best view, opened: ChronoGlobe by its link, else the scheme, else the battle's card on the globe */
-function fldGo(id){const v=fldView(id);if(v.href){location.href=v.href;return true;}if(v.k==='scheme')return fldOpen(id,{scheme:true});if(typeof ru12Battle==='function'){ru12Battle(id);return true;}return false;}
-function fldOpen(id,opt){const cg=fldChrono(id);if(cg&&!(opt&&opt.scheme)){location.href=cg;return true;}const b=FLDX.battles&&FLDX.battles[id];if(!b)return false;opt=opt||{};FLD.on=true;FLD.id=id;FLD.b=b;FLD.sel=null;FLD.zoom=1.3;FLD.view=opt.view||'ground';FLD.now=false;FLD.head=b.head!=null?b.head:255;
+function fldGo(id){const v=fldView(id);if(v.k==='ground')return fldEnterGround(v.href);if(v.href){location.href=v.href;return true;}if(v.k==='scheme')return fldOpen(id,{scheme:true});if(typeof ru12Battle==='function'){ru12Battle(id);return true;}return false;}
+function fldOpen(id,opt){const cg=fldChrono(id);if(cg&&!(opt&&opt.scheme))return fldEnterGround(cg);const b=FLDX.battles&&FLDX.battles[id];if(!b)return false;opt=opt||{};FLD.on=true;FLD.id=id;FLD.b=b;FLD.sel=null;FLD.zoom=1.3;FLD.view=opt.view||'ground';FLD.now=false;FLD.head=b.head!=null?b.head:255;
   FLD.min=fldHM(opt.h)||fldM((b.hours||[])[0])||6*60;FLD.smoke=[];
   const W=(FLDX.weather||[]).filter(w=>w.date===b.date||(b.days||[]).includes(w.date));b.wx=W;b.fogUntil=W.some(w=>/fog/.test(w.sky||''))?fldHM(b.fog_until)||9*60:0;
   let el=document.querySelector('.tm');if(!el){el=document.createElement('div');el.className='tm';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el);}
@@ -57,7 +104,7 @@ function fldOpen(id,opt){const cg=fldChrono(id);if(cg&&!(opt&&opt.scheme)){locat
   el.hidden=false;document.documentElement.classList.add('tm-open');fldBind(el);fldHour(true);cancelAnimationFrame(FLD.raf);FLD.raf=requestAnimationFrame(fldLoop);
   if(typeof trailAdd==='function')try{trailAdd({k:'view',id:'tm-'+id,t:ruT(b.n),sub:ruTT('the time machine','машина времени')});}catch(e){}
   setTimeout(()=>{const x=el.querySelector('.tm-x');if(x)x.focus();},60);return true;}
-function fldClose(){FLD.on=false;FLD.play=false;cancelAnimationFrame(FLD.raf);const el=document.querySelector('.tm');if(el){el.hidden=true;el.innerHTML='';}document.documentElement.classList.remove('tm-open');}
+function fldClose(){if(fldPlayer)fldPlayer.panel.close();FLD.on=false;FLD.play=false;cancelAnimationFrame(FLD.raf);const el=document.querySelector('.tm');if(el){el.hidden=true;el.innerHTML='';}document.documentElement.classList.remove('tm-open');}
 function fldBind(el){const q=s=>el.querySelector(s);const rng=q('input[type=range]');
   rng.addEventListener('input',()=>{FLD.min=+rng.value;FLD.play=false;q('[data-tmp]').textContent='▶';fldHour();});
   q('[data-tmp]').addEventListener('click',()=>{FLD.play=!FLD.play;if(FLD.play&&FLD.min>=FLD.m1)FLD.min=FLD.m0;q('[data-tmp]').textContent=FLD.play?'❚❚':'▶';});

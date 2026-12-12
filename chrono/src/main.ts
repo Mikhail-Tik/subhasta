@@ -19,6 +19,8 @@ import { dayOfDate, type EraIndex } from './core/era';
 import { openEra } from './core/load';
 import { type EraCore, SHELF_NAMES, type Shelf, type ShelfName } from './core/shelves';
 import { FINDS } from './data/eras/page';
+import { groundSwitcher } from './ui/groundSwitcher';
+import type { GroundRoute } from './data/eras';
 import ERAS from 'virtual:chrono-eras';
 import type { See } from './core/fieldpauses';
 import type { FindsLayer } from './ui/finds';
@@ -77,7 +79,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
 
   /* a link may name a chapter (…#borodino) or a page of the room (…#p-kutuzov) */
   const named = ix.chapters.find((c) => `#${c.id}` === location.hash);
-  const deep = routeOfHash(location.hash);
+  const initialHash = location.hash;
+  const deep = routeOfHash(initialHash);
   const clock = new Clock(ix, named ? named.timelineStart : 0);
 
   let stage: Stage;
@@ -107,6 +110,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   const key = ix.pkg.factions.filter((f) => onFields.has(f.id)).map((f) => ({ name: f.label, colour: `#${PALETTE[f.color].toString(16).padStart(6, '0')}` }));
   /* the ground at 1:1: the same strip of hours, the globe waits while it draws */
   let ground: FieldView | null = null;
+  let paris: ReturnType<typeof import('./field3d/pilot').mountParis> | null = null;
   /* the film of a battle or a town plays on the ground: one strip, the film's own (the hours and the view wait) */
   let filming = false;
   const hasGround = (id: string): boolean => grounds.some((g) => g.battleId === id);
@@ -123,6 +127,15 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     const now = performance.now();
     if (now - linkAt < 500) { if (!linkLater) linkLater = window.setTimeout(() => { linkLater = 0; groundLink(); }, 520 - (now - linkAt)); return; }
     linkAt = now;
+    // Keep a multi-year landing bookmark on its registered day. The
+    // legacy four-digit suffix stores only a time of day.
+    const arrival = routes.find(route => route.id === b.id)?.arrival;
+    if (arrival && arrival.date !== b.date.start &&
+      Math.floor(fieldBar.value / 1440) === isoToJdn(arrival.date) - isoToJdn(b.date.start) &&
+      Math.floor(fieldBar.value) % 1440 === minutesOf(arrival.time) && !eyes) {
+      relink(`#ground-${b.id}`);
+      return;
+    }
     const t = ((Math.floor(fieldBar.value) % 1440) + 1440) % 1440;
     relink(`#ground-${b.id}-${String(Math.floor(t / 60)).padStart(2, '0')}${String(t % 60).padStart(2, '0')}${eyes ? `-${eyes}` : ''}`);
   };
@@ -246,7 +259,10 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     dock.close();
     /* ▶ on the strip plays the ground's own clock (it runs in real time from the start) */
     fieldBar.setLive({ toggle: () => ground?.toggleLive() });
+    selection(b.id);
     ground = new fieldEngine.FieldView({
+      onFrame: calls => shown(b.id, calls),
+      arrival: pending === b.id ? routes.find(r => r.id === b.id)?.view : undefined,
       renderer: stage.renderer, host: shell.element, ix, battle: b, ground: m, textures: window.__CHRONO_TEX ?? 'tex/', minutes: fieldBar.value,
       onMinute: (mm) => fieldBar.setMinutes(mm), audio: window.__CHRONO_AUDIO ?? 'audio/',
       lesson: (on) => setLesson(on),
@@ -276,7 +292,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       refresh(); groundLink();
       if (tactics?.open) g.setTactics(true); else if (film) g.setFilm(true, 'start');
       if (sceneWant && sceneWant.ground === stage.battle?.id) startScene();   /* a scene after a painting asked for this ground */
-    }).catch((e: unknown) => { console.error(e); closeGround(); shell.stale(); });
+    }).catch((e: unknown) => { if (g !== ground) return; console.error(e); cancelSwitch(); closeGround(); shell.stale(); });
   };
   /* ───────── scenes after paintings (core/scenes.ts, field3d/scene.ts, ui/scene.ts): the painting set up on its ground ───────── */
   const tex = window.__CHRONO_TEX ?? 'tex/';
@@ -389,6 +405,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     fieldBar.setLive(null);
     finds?.ground(null);
     ground.dispose();
+    selection('');
     ground = null; filming = false; finds?.filming(false);
     shell.element.classList.remove('cg-on-ground');
     if (stage.battle) relink(`#plan-${stage.battle.id}`);
@@ -441,7 +458,10 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     closeGround();
     /* the scene first: whatever sheet was open gives way to the battle */
     dock.close();
-    stage.setBattle(b, fieldBar.show(b, time ? minutesOf(time) : undefined));
+    const at = pending === id ? routes.find(r => r.id === id)?.arrival : undefined;
+    const minutes = at ? (isoToJdn(at.date) - isoToJdn(b.date.start)) * 1440 + minutesOf(at.time)
+      : time ? minutesOf(time) : undefined;
+    stage.setBattle(b, fieldBar.show(b, minutes));
     findsMoment();
     /* «Связи» stay on a plan and on the ground — the list and its transitions, without the globe's arcs */
     pauses?.hide(); arcs.set(null, []);
@@ -662,6 +682,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   }
   /* «S» opens the moment's documents before the room is read; once it is, the room keeps its own keys */
   addEventListener('keydown', (e) => {
+    if (paris) return;
     if (room || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.target instanceof HTMLInputElement) return;
     if (e.key === 's' || e.key === 'S' || e.key === 'ы' || e.key === 'Ы') { dock.open('sync'); e.preventDefault(); }
   });
@@ -789,6 +810,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   };
   shell.lessonExit.addEventListener('click', () => setLesson(false));
   addEventListener('keydown', (e) => {
+    if (paris) return;
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement | null)?.closest?.('input,textarea,select')) return;
     const k = e.key.toLowerCase();
     if (k === 'h' || k === 'р') { setLesson(); e.preventDefault(); }
@@ -864,7 +886,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     },
   });
   shell.canvas.addEventListener('pointerdown', touched);
-  addEventListener('resize', () => { stage.resize(); remeasure(); dirty = true; });
+  addEventListener('resize', () => { if (paris) return; stage.resize(); remeasure(); dirty = true; });
   shell.canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); shell.fail('Графика была сброшена системой. Обновите страницу.'); });
 
   let chapter = -1, last = performance.now(), firstFrame = 0;
@@ -873,7 +895,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     shotTick(dt);
-    if (!stage.ready || ground) return;
+    if (ground || paris || pending) return;
+    if (!stage.ready) { if (!globe) void ensureGlobe(); return; }
     /* «Смотреть фильм»: the flight back to the beginning first, then the film plays */
     if (wantPlay && !clock.busy) { wantPlay = false; clock.play(); dirty = true; }
     if (!dirty && !clock.busy && !stage.handActive && !stage.steering && !stage.refining) return;
@@ -899,35 +922,168 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     }
   };
 
-  setPath();
-  stage.load((done) => shell.progress(done)).then(() => {
-    shell.update(clock.frame);
-    roomFollows(clock.frame);
-    timeline.update(clock.frame, false);
-    entry.update(clock.frame, false);
-    shell.ready();
-    if (deep) withRoom((r) => r.go(deep));
-    /* `#links-<kind>-<id>`: «Связи» of a thing of the cartridge */
-    const wantLinks = /^#links-([a-z]+)-([a-z0-9-]+)$/.exec(location.hash);
-    if (wantLinks) showLinks({ kind: wantLinks[1], id: wantLinks[2] } as EntityRef);
-    /* `#film-<battle>` (or `#film`): straight into a battle's film on its measured ground, from its first phase */
-    const wantFilm = /^#film(?:-([a-z][a-z0-9]*))?$/.exec(location.hash);
-    const f = wantFilm ? grounds.find((x) => !wantFilm[1] || x.battleId === wantFilm[1]) : undefined;
-    if (f) enterField(f.battleId, undefined, { film: true });
-    /* `#ground` (or `#ground-<battle>-<HHMM>-<eyes>`): straight onto a measured battlefield; `#plan-<battle>`: onto its plan */
-    const wantGround = /^#ground(?:-([a-z][a-z0-9]*))?(?:-(\d{4}))?(?:-([a-z]+))?$/.exec(location.hash);
-    const wantPlan = /^#plan-([a-z][a-z0-9]*)(?:-(\d{4}))?$/.exec(location.hash);
-    const g = wantGround ? grounds.find((x) => !wantGround[1] || x.battleId === wantGround[1]) : undefined;
-    if (g) enterField(g.battleId, wantGround![2], { ground: true, eyes: wantGround![3] ?? '' });
-    /* `#scene-<id>`: a scene after a painting */
-    const wantScene = /^#scene-([a-z0-9-]+)$/.exec(location.hash);
-    if (wantScene) openScene(wantScene[1]!);
-    else if (wantPlan && ix.fields.has(wantPlan[1]!)) enterField(wantPlan[1]!, wantPlan[2]);
-    dirty = true;
-  }).catch((e: unknown) => {
-    console.error(e);
-    shell.fail('Рельеф не загрузился. Проверьте соединение и обновите страницу.');
+  /* All player entry points resolve a ground before parsing the legacy HHMM
+     suffix. The pilot lives on the same stage without shifting the 1812 clock. */
+  const routes = (ERAS.routes[era] ?? []).filter(r => r.engine !== 'field' || hasGround(r.id) && ix.fields.has(r.id));
+  const routeAt = (hash: string) => routes.find(r =>
+    [r.id, ...(r.aliases ?? [])].some(id => hash === '#ground-' + id));
+  let pending = '', started = 0, peak = 0, generation = 0;
+  const picker = groundSwitcher(host, routes, route => {
+    if (!route) { showGlobe(); return; }
+    void switchTo(route);
   });
+  const rail = picker.rail;
+  function selection(id: string) {
+    picker.active(id);
+    peak = 0;
+    rail.dataset.active = id;
+    rail.dataset.maxCalls = '0';
+    delete rail.dataset.ready;
+    delete rail.dataset.ms;
+  }
+  function shown(id: string, calls: number) {
+    if (rail.dataset.active !== id || pending && pending !== id) return;
+    peak = Math.max(peak, calls);
+    rail.dataset.maxCalls = String(peak);
+    if (rail.dataset.ready === id) return;
+    if (pending === id) rail.dataset.ms = String(Math.round(performance.now() - started));
+    pending = '';
+    rail.setAttribute('aria-busy', 'false');
+    rail.dataset.ready = id;
+  }
+  function unmountParis() {
+    if (!paris) return;
+    paris.dispose();
+    paris = null;
+    stage.resize();
+    remeasure();
+    selection('');
+  }
+  function holdCurrent(on: boolean) {
+    if (ground) ground.switching = on;
+    paris?.wait(on);
+  }
+  function cancelSwitch() {
+    holdCurrent(false);
+    ++generation;
+    pending = '';
+    rail.setAttribute('aria-busy', 'false');
+  }
+  function showGlobe() {
+    cancelSwitch();
+    unmountParis();
+    if (stage.battle) leaveField();
+    else {
+      closeScene();
+      relink('#' + ix.chapters[clock.frame.chapterIndex]!.id);
+    }
+    selection('');
+    dirty = true;
+    void ensureGlobe();
+  }
+  let plan: unknown;
+  async function switchTo(route: GroundRoute, hash = '#ground-' + route.id) {
+    const { id } = route;
+    const token = ++generation;
+    if (id === rail.dataset.active && rail.dataset.ready === id) {
+      cancelSwitch();
+      if (paris) { relink(hash); paris.route(); }
+      return;
+    }
+    holdCurrent(true);
+    pending = id;
+    started = performance.now();
+    rail.setAttribute('aria-busy', 'true');
+    ++fieldAsk; ++groundAsk;
+    fieldWaiting = false;
+    sceneWant = null;
+    clock.pause();
+    wantPlay = false;
+    try {
+      if (route.engine === 'paris') {
+        const pilot = await import('./field3d/pilot');
+        plan ??= await pilot.loadParisPlan();
+        if (token !== generation) return;
+        if (stage.battle) leaveField();
+        closeScene();
+        closeSpot();
+        dock.close();
+        stage.release();
+        relink(hash);
+        selection(id);
+        if (paris) { paris.wait(false); paris.route(); }
+        else paris = pilot.mountParis(rail.parentElement!, stage.renderer, plan, calls => shown(id, calls));
+      } else {
+        await Promise.all([ix.need(...GROUND_SHELVES), readyTactics(), stage.readyField(),
+          import('./field3d/view').then(m => { fieldEngine = m; })]);
+        if (token !== generation) return;
+        unmountParis();
+        enterField(id, undefined, { ground: true, eyes: '' });
+      }
+    } catch (error) {
+      if (token !== generation) return;
+      console.error(error);
+      cancelSwitch();
+      shell.wait('Земля не загрузилась. Проверьте соединение.');
+    }
+  }
+  let globe: Promise<void> | undefined;
+  function ensureGlobe() {
+    return globe ??= stage.load(done => shell.progress(done)).then(() => {
+      if (!paris && !ground) {
+        shell.update(clock.frame);
+        roomFollows(clock.frame);
+        timeline.update(clock.frame, false);
+        entry.update(clock.frame, false);
+      }
+      shell.ready();
+      dirty = true;
+    }).catch((e: unknown) => {
+      globe = undefined;
+      console.error(e);
+      shell.fail('Рельеф не загрузился. Проверьте соединение и обновите страницу.');
+    });
+  }
+  setPath();
+  function openAddress() {
+    const route = routeAt(location.hash);
+    if (route) {
+      if (!stage.ready) shell.ready();
+      void switchTo(route, location.hash);
+      return;
+    }
+    const hash = location.hash;
+    const token = ++generation;
+    unmountParis();
+    void ensureGlobe().then(() => {
+      if (token !== generation) return;
+      if (deep && hash === initialHash) withRoom((r) => r.go(deep));
+      /* `#links-<kind>-<id>`: «Связи» of a thing of the cartridge */
+      const wantLinks = /^#links-([a-z]+)-([a-z0-9-]+)$/.exec(hash);
+      if (wantLinks) showLinks({ kind: wantLinks[1], id: wantLinks[2] } as EntityRef);
+      /* `#film-<battle>` (or `#film`): straight into a battle's film on its measured ground, from its first phase */
+      const wantFilm = /^#film(?:-([a-z][a-z0-9]*))?$/.exec(hash);
+      const f = wantFilm ? grounds.find((x) => !wantFilm[1] || x.battleId === wantFilm[1]) : undefined;
+      if (f) enterField(f.battleId, undefined, { film: true });
+      /* `#ground` (or `#ground-<battle>-<HHMM>-<eyes>`): straight onto a measured battlefield; `#plan-<battle>`: onto its plan */
+      const wantGround = /^#ground(?:-([a-z][a-z0-9]*))?(?:-(\d{4}))?(?:-([a-z]+))?$/.exec(hash);
+      const wantPlan = /^#plan-([a-z][a-z0-9]*)(?:-(\d{4}))?$/.exec(hash);
+      const g = wantGround ? grounds.find((x) => !wantGround[1] || x.battleId === wantGround[1]) : undefined;
+      if (g) enterField(g.battleId, wantGround![2], { ground: true, eyes: wantGround![3] ?? '' });
+      /* `#scene-<id>`: a scene after a painting */
+      const wantScene = /^#scene-([a-z0-9-]+)$/.exec(hash);
+      if (wantScene) openScene(wantScene[1]!);
+      else if (wantPlan && ix.fields.has(wantPlan[1]!)) enterField(wantPlan[1]!, wantPlan[2]);
+      dirty = true;
+    });
+  }
+  window.addEventListener('hashchange', () => {
+    if (routeAt(location.hash) || /^#(ground|scene|plan|film)-/.test(location.hash)) {
+      cancelSwitch();
+      openAddress();
+    } else if (paris || pending) showGlobe();
+  });
+  openAddress();
   void document.fonts.ready.then(() => { stage.measureLabels(); remeasure(); dirty = true; });
   requestAnimationFrame(tick);
 
@@ -939,23 +1095,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
 
 /* `#bench`: the test bench of the soldiers' engine, in place of the film */
 const host = document.getElementById('chrono');
-/* Route before parsing #ground-<battle>-<HHMM>. 1789 is a year here. Crossing the
-   cartridge boundary also releases the WebGL context and the pilot's AudioContext. */
-const parisRoute = (hash: string) => /^#ground-(bastille|notre-dame)-1789$/.test(hash);
-const inParis = parisRoute(location.hash);
-window.addEventListener('hashchange', () => {
-  if (parisRoute(location.hash) !== inParis) location.reload();
-});
-if (host && inParis) {
-  void import('./field3d/pilot').then(({ mountParis }) => mountParis(host)).catch((error: unknown) => {
-    console.error(error);
-    host.textContent = 'Не удалось открыть Париж. Проверьте доступность плана и поддержку WebGL 2. ';
-    const back = document.createElement('a');
-    back.href = '#ground-bastille';
-    back.textContent = 'Вернуться к атласу';
-    host.append(back);
-  });
-} else if (host) {
+if (host) {
   /* the cartridge: its core first — the film is drawn from it — and its shelves when something asks for them, files beside the page */
   const era = window.__CHRONO_ERA && ERAS.eras[window.__CHRONO_ERA] ? window.__CHRONO_ERA : ERAS.default;
   const files = ERAS.eras[era]!;

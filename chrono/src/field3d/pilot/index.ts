@@ -1,4 +1,5 @@
-/** A separate, lazy ground. Only one neighbourhood is resident at any time. */
+import { FrameGate, softwareRenderer } from '../shared/frameGate';
+/** Lazy ground on the atlas renderer. Only one neighbourhood is resident at any time. */
 import * as THREE from 'three';
 import { buildCitizens } from '../shared/citizens';
 import { buildProcession } from '../shared/procession';
@@ -51,20 +52,30 @@ function quarter(place: Place, plan: unknown) {
   };
 }
 
-export async function mountParis(host: HTMLElement) {
-  document.title = 'Париж · 1789 | ChronoGlobe';
-  host.className = 'cg pg';
-  host.textContent = 'Париж · открываем план…';
+export async function loadParisPlan() {
   const file = (window.__CHRONO_TEX ?? 'tex/') + 'field/paris-plan1812.json';
   const response = await fetch(file);
   if (!response.ok) throw new Error(file);
-  const plan: unknown = await response.json();
+  return response.json() as Promise<unknown>;
+}
+
+export function mountParis(parent: HTMLElement, renderer: THREE.WebGLRenderer, plan: unknown, onFrame: (calls: number) => void) {
+  const title = document.title;
+  document.title = 'Париж · 1789 | ChronoGlobe';
+  const host = document.createElement('section');
+  host.className = 'cg pg';
+  parent.append(host);
   const lifetime = new AbortController(), { signal } = lifetime;
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  const { enabled, type, autoUpdate, needsUpdate } = renderer.shadowMap;
+  const canvas = renderer.domElement, home = canvas.parentElement!;
+  const label = canvas.getAttribute('aria-label'), classes = canvas.className, tab = canvas.getAttribute('tabindex');
+  canvas.className = '';
+  home.hidden = home.inert = true;
+  renderer.setRenderTarget(null);
+  renderer.info.autoReset = true;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
-  const canvas = renderer.domElement;
   canvas.setAttribute('aria-label', 'Париж. Поворот мышью, шаг стрелками, приближение колесом.');
   canvas.tabIndex = 0;
   host.replaceChildren(canvas);
@@ -73,10 +84,11 @@ export async function mountParis(host: HTMLElement) {
   scene.add(set.root);
   const eye = pilotCamera(canvas, view, signal), camera = eye.camera;
   let sound: ReturnType<typeof createSoundscape> | undefined;
-  let dirty = true, slow = 0, quality = 1;
+  const software = softwareRenderer(renderer.getContext());
+  let dirty = true, slow = 0, quality = software ? .62 : 1;
   // Limit the GPU queue to a single submitted frame on slow WebGL devices.
-  const gl = renderer.getContext() as WebGL2RenderingContext;
-  let fence: WebGLSync | null = null;
+  const gate = new FrameGate(renderer.getContext() as WebGL2RenderingContext, onFrame);
+  let switching = false;
   let wet = true, audible = false, paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let hour = 15.5, seconds = 0, previous = 0, frame = 0, raf = 0, maxCalls = 0;
   const mix = () => {
@@ -96,8 +108,9 @@ export async function mountParis(host: HTMLElement) {
       set.dispose();
       set = quarter(next.place, plan);
       scene.add(set.root);
-      if (location.hash !== pilotHash(next.place)) history.pushState(null, '', pilotHash(next.place));
+      if (location.hash !== pilotHash(next.place)) history.replaceState(null, '', pilotHash(next.place));
     }
+    dirty = true;
     eye.go(next);
     view = next;
     ui.show(next);
@@ -114,9 +127,7 @@ export async function mountParis(host: HTMLElement) {
       mix();
     },
   });
-  window.addEventListener('hashchange', () => {
-    if (location.hash === pilotHash(fromHash().place)) go(fromHash());
-  }, { signal });
+  ui.attach(scene);
   ui.show(view);
   light();
   function resize() {
@@ -134,11 +145,7 @@ export async function mountParis(host: HTMLElement) {
     host.addEventListener(event, () => { dirty = true; }, { signal });
   function draw(now: number) {
     raf = requestAnimationFrame(draw);
-    if (fence) {
-      if (gl.clientWaitSync(fence, 0, 0) === gl.TIMEOUT_EXPIRED) return;
-      gl.deleteSync(fence);
-      fence = null;
-    }
+    if (switching || !gate.ready()) return;
     const dt = previous ? Math.min(1, (now - previous) / 1000) : 0;
     previous = now;
     const { walking, moving } = eye.update(now, Math.min(.125, dt));
@@ -162,11 +169,13 @@ export async function mountParis(host: HTMLElement) {
       wheels: indoors ? Infinity : p.distanceTo(set.anchors.cart),
       water: church ? Math.abs(62 - p.x) : wet ? p.distanceTo(set.anchors.water) : Infinity,
     });
-    renderer.render(scene, camera);
-    fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-    gl.flush();
+    camera.updateMatrixWorld();
     ui.project(camera, set.anchors, moving);
+    renderer.info.autoReset = false;
+    renderer.info.reset();
+    renderer.render(scene, camera);
     const { calls, triangles } = renderer.info.render;
+    gate.submit(calls);
     maxCalls = Math.max(maxCalls, calls);
     Object.assign(canvas.dataset, { calls, maxCalls, triangles, frame: ++frame, view: view.id, moving, hour, paused, audible, wet });
   }
@@ -177,15 +186,28 @@ export async function mountParis(host: HTMLElement) {
     if (!document.hidden) raf = requestAnimationFrame(draw);
   }
   document.addEventListener('visibilitychange', visibility, { signal });
-  window.addEventListener('pagehide', e => {
-    if (e.persisted) return;
+  function dispose() {
+    if (signal.aborted) return;
     lifetime.abort();
     cancelAnimationFrame(raf);
-    if (fence) gl.deleteSync(fence);
+    gate.dispose();
     sound?.dispose();
     set.dispose();
     scene.traverse(o => { if (o instanceof THREE.Mesh) { o.geometry.dispose(); o.material.dispose(); } });
-    renderer.dispose();
-  }, { signal });
+    scene.traverse(o => { if (o instanceof THREE.DirectionalLight) o.shadow.dispose(); });
+    renderer.info.autoReset = true;
+    renderer.setRenderTarget(null);
+    Object.assign(renderer.shadowMap, { enabled, type, autoUpdate, needsUpdate });
+    canvas.className = classes;
+    for (const [name, value] of [['aria-label', label], ['tabindex', tab]] as const)
+      if (value === null) canvas.removeAttribute(name); else canvas.setAttribute(name, value);
+    for (const key of ['calls','maxCalls','triangles','frame','view','moving','hour','paused','audible','wet']) delete canvas.dataset[key];
+    home.prepend(canvas);
+    home.hidden = home.inert = false;
+    host.remove();
+    document.title = title;
+  }
+  window.addEventListener('pagehide', e => { if (!e.persisted) dispose(); }, { signal });
   visibility();
+  return { dispose, wait: (on: boolean) => { switching = on; }, route: () => go(fromHash()) };
 }
