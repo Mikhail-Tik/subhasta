@@ -704,6 +704,216 @@
       "title": "GeoNames. Parc Monceau",
       "url": "https://www.geonames.org/6452791",
       "locator": "GeoNames ID 6452791, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-src-sncf",
+      "title": "SNCF Gares & Connexions · Paris Saint-Lazare",
+      "url": "https://www.garesetconnexions.sncf/fr/gares-services/paris-saint-lazare",
+      "locator": "Adresse de la gare · 13 rue d’Amsterdam, 75008 Paris. Современный адрес комплекса",
+      "access": "opened"
+    },
+    {
+      "id": "address-nlr",
+      "title": "РНБ · План 2 этажа",
+      "url": "https://nlr.ru/nlr_visit/RA1806/plan-2-etaja-admin",
+      "access": "opened",
+      "locator": "Подвал страницы даёт почтовый адрес. Заголовок плана указывает пл. Островского, 1–3."
+    },
+    {
+      "id": "address-met",
+      "title": "The Met · Contact Information",
+      "url": "https://www.metmuseum.org/about-the-met/contact-us",
+      "access": "opened",
+      "locator": "The Met Fifth Avenue, 1000 Fifth Avenue, New York 10028."
+    },
+    {
+      "id": "address-hermitage",
+      "title": "Эрмитаж · Правила посещения, PDF, кадр 2",
+      "url": "https://www.hermitagemuseum.org/uploads/files/Rules_22.11.2022.pdf#page=2",
+      "access": "indexed",
+      "locator": "Главный музейный комплекс, Дворцовая площадь, д. 2."
+    },
+    {
+      "id": "address-bnf",
+      "title": "BnF · Richelieu",
+      "url": "https://www.bnf.fr/fr/richelieu",
+      "access": "opened",
+      "locator": "Accès, 58 rue de Richelieu. Здесь же указан вход с 5 rue Vivienne."
+    },
+    {
+      "id": "address-loc",
+      "title": "Library of Congress · Visit",
+      "url": "https://www.loc.gov/visit/",
+      "access": "opened",
+      "locator": "Thomas Jefferson Building, 10 First Street SE."
+    },
+    {
+      "id": "address-moma",
+      "title": "MoMA · Visit",
+      "url": "https://www.moma.org/visit/",
+      "access": "opened",
+      "locator": "11 West 53 Street, Manhattan, главный вход с 53-й улицы."
+    },
+    {
+      "id": "address-monceau",
+      "title": "Ville de Paris · Parc Monceau",
+      "url": "https://www.paris.fr/lieux/parc-monceau-1804",
+      "access": "opened",
+      "locator": "Адрес 35 boulevard de Courcelles, в справке перечислены ещё три улицы с входами."
+    },
+    {
+      "id": "address-dhm",
+      "title": "DHM · Anfahrt und Lageplan",
+      "url": "https://www.dhm.de/besuch/anfahrt-und-lageplan/",
+      "access": "opened",
+      "locator": "Unter den Linden 2. В разделе Museumseingang указан Pei-Bau, Hinter dem Gießhaus 3."
+    },
+    {
+      "id": "address-bolshoi",
+      "title": "Большой театр · Заявление о возврате, кадр 1",
+      "url": "https://bolshoi.ru/media/about/files/%D0%97%D0%B0%D1%8F%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BE%20%D0%B2%D0%BE%D0%B7%D0%B2%D1%80%D0%B0%D1%82%D0%B5%20%D0%B1%D0%B8%D0%BB%D0%B5%D1%82%D0%BE%D0%B2.pdf#page=1",
+      "access": "indexed",
+      "locator": "Адрес учреждения в шапке официальной формы, Театральная площадь, д. 1."
+    },
+    {
+      "id": "address-mht",
+      "title": "МХТ имени А. П. Чехова · Контакты",
+      "url": "https://mxat.ru/o-teatre/contacti/",
+      "access": "opened",
+      "locator": "Камергерский переулок, дом 3."
+    },
+    {
+      "id": "address-marmottan",
+      "title": "Musée Marmottan Monet · Informations pratiques",
+      "url": "https://www.marmottan.fr/preparer-sa-visite/informations-pratiques/",
+      "access": "opened",
+      "locator": "2 rue Louis-Boilly, Paris 16e."
+    },
+    {
+      "id": "address-lux",
+      "title": "Musée du Luxembourg · Horaires et accès",
+      "url": "https://museeduluxembourg.fr/fr/horaires-et-acces",
+      "access": "opened",
+      "locator": "19 rue de Vaugirard, Paris 6e."
+    },
+    {
+      "id": "address-curie",
+      "title": "Musée Curie · Règlement intérieur",
+      "url": "https://curiotheque.musee.curie.fr/s/fr/page/reglement-interieur",
+      "access": "opened",
+      "locator": "Адрес в музейной справке, 1 rue Pierre et Marie Curie, 75005 Paris."
+    },
+    {
+      "id": "address-gm",
+      "title": "Maison et jardins de Claude Monet · Informations pratiques",
+      "url": "https://claudemonetgiverny.fr/informations-pratiques/",
+      "access": "opened",
+      "locator": "84 rue Claude Monet, Giverny."
+    },
+    {
+      "id": "address-cnam",
+      "title": "Paris je t’aime · Musée des Arts et Métiers",
+      "url": "https://parisjetaime.com/eng/culture/musee-des-arts-et-metiers-p3596",
+      "access": "opened",
+      "locator": "Официальное бюро туризма Парижа. 60 rue Réaumur, Paris 3e."
+    },
+    {
+      "id": "address-pasteur",
+      "title": "Institut Pasteur · Contact",
+      "url": "https://faireundon.pasteur.fr/contact.html",
+      "access": "opened",
+      "locator": "Institut Pasteur, 25 rue du Docteur Roux, 75015 Paris."
+    },
+    {
+      "id": "address-hugo",
+      "title": "Maisons de Victor Hugo · Guernesey, Informations pratiques",
+      "url": "https://www.maisonsvictorhugo.paris.fr/guernesey/informations-pratiques",
+      "access": "opened",
+      "locator": "38 Hauteville, Saint Peter Port."
+    },
+    {
+      "id": "address-dickens",
+      "title": "Charles Dickens Museum · Find us",
+      "url": "https://dickensmuseum.com/pages/find-us",
+      "access": "opened",
+      "locator": "48 Doughty Street. Также обозначены 48–49 для музейного комплекса."
+    },
+    {
+      "id": "address-lumiere",
+      "title": "Institut Lumière · Contact",
+      "url": "https://www.institut-lumiere.org/contact",
+      "access": "opened",
+      "locator": "25 rue du Premier-Film, Lyon."
+    },
+    {
+      "id": "address-dostoevsky",
+      "title": "Музей Достоевского · Часы работы",
+      "url": "https://www.md.spb.ru/posetitelyam/rezhim_raboty/",
+      "access": "opened",
+      "locator": "Адрес для посетителей, Кузнечный переулок, 5/2."
+    },
+    {
+      "id": "address-carnavalet",
+      "title": "Musée Carnavalet · Visiter",
+      "url": "https://www.carnavalet.paris.fr/visiter",
+      "access": "opened",
+      "locator": "23 rue Madame de Sévigné, Paris."
+    },
+    {
+      "id": "address-british-museum",
+      "title": "British Museum · Annual Report and Accounts 2024–25, кадр 32",
+      "url": "https://www.britishmuseum.org/sites/default/files/2025-07/Annual_Report_and_Accounts_2024-25.pdf#page=32",
+      "access": "indexed",
+      "locator": "Official addresses, Great Russell Street, London WC1B 3DG."
+    },
+    {
+      "id": "address-pushkin-apartment",
+      "title": "Музей А. С. Пушкина · Контакты",
+      "url": "https://www.museumpushkin.ru/kontakty.html",
+      "access": "opened",
+      "locator": "Музей-квартира, набережная реки Мойки, д. 12."
+    },
+    {
+      "id": "address-darwin",
+      "title": "English Heritage · Down House",
+      "url": "https://www.english-heritage.org.uk/visit/places/home-of-charles-darwin-down-house/",
+      "access": "opened",
+      "locator": "Luxted Road, Downe, Kent, BR6 7JT."
+    },
+    {
+      "id": "address-ri",
+      "title": "Royal Institution · Visit",
+      "url": "https://www.rigb.org/visit",
+      "access": "opened",
+      "locator": "21 Albemarle Street."
+    },
+    {
+      "id": "address-rg",
+      "title": "РГИА · Программа V «Карамзинских чтений», 2024, кадр 12",
+      "url": "https://fgurgia.ru/downloadFile?objectId=2930484408#page=12",
+      "access": "pdf",
+      "locator": "Санкт-Петербург, Заневский пр., 36."
+    },
+    {
+      "id": "address-abramtsevo",
+      "title": "Музей-заповедник «Абрамцево» · Контакты",
+      "url": "https://abramtsevo.net/kontakti/kontakti.html",
+      "access": "opened",
+      "locator": "Село Абрамцево, ул. Музейная, дом 1."
+    },
+    {
+      "id": "address-telecom",
+      "title": "Центральный музей связи · Контакты",
+      "url": "https://rustelecom-museum.ru/about/contacts/",
+      "access": "opened",
+      "locator": "В разделе «Адрес» Почтамтский пер., 4, в подвале Почтамтская ул., 7, литера А."
+    },
+    {
+      "id": "address-wien",
+      "title": "Wien Museum · Eintrittspreise",
+      "url": "https://www.wienmuseum.at/eintrittspreise",
+      "access": "opened",
+      "locator": "1040 Wien, Karlsplatz 8."
     }
   ],
   "institutions": [
@@ -809,13 +1019,18 @@
       ],
       "sources": [
         "institutions-src-hermitage",
-        "institutions-geo-hermitage"
+        "institutions-geo-hermitage",
+        "address-hermitage"
       ],
       "geo": {
         "lat": 59.94048,
         "lon": 30.31377,
         "precision": "site",
         "grade": "S"
+      },
+      "positionNote": {
+        "ru": "Две привязки расходятся на 93 м. Метка обозначает территорию, вход нужно уточнить.",
+        "en": "The two reference points are 93 m apart. This is a site marker. Check the visitor entrance."
       }
     },
     {
@@ -968,7 +1183,8 @@
         "institutions-src-nlr-2",
         "institutions-src-nlr-3",
         "institutions-geo-nlr",
-        "institutions-src-ostromir"
+        "institutions-src-ostromir",
+        "address-nlr"
       ],
       "geo": {
         "lat": 59.93322,
@@ -1174,13 +1390,18 @@
         "institutions-src-british-museum",
         "institutions-src-british-museum-2",
         "institutions-geo-british-museum",
-        "institutions-src-leaf"
+        "institutions-src-leaf",
+        "address-british-museum"
       ],
       "geo": {
         "lat": 51.51882,
         "lon": -0.12624,
-        "precision": "building",
+        "precision": "site",
         "grade": "S"
+      },
+      "positionNote": {
+        "ru": "Две привязки расходятся на 85 м. Метка обозначает территорию, вход нужно уточнить.",
+        "en": "The two reference points are 85 m apart. This is a site marker. Check the visitor entrance."
       }
     },
     {
@@ -1206,7 +1427,8 @@
       ],
       "sources": [
         "institutions-src-met",
-        "institutions-geo-met"
+        "institutions-geo-met",
+        "address-met"
       ],
       "geo": {
         "lat": 40.7794,
@@ -1270,7 +1492,8 @@
       "sources": [
         "institutions-src-moma",
         "institutions-geo-moma",
-        "art-src-starry"
+        "art-src-starry",
+        "address-moma"
       ],
       "geo": {
         "lat": 40.76161,
@@ -1302,7 +1525,8 @@
       ],
       "sources": [
         "institutions-src-marmottan",
-        "institutions-geo-marmottan"
+        "institutions-geo-marmottan",
+        "address-marmottan"
       ],
       "geo": {
         "lat": 48.8594,
@@ -1367,7 +1591,8 @@
       ],
       "sources": [
         "institutions-src-abramtsevo",
-        "institutions-geo-abramtsevo"
+        "institutions-geo-abramtsevo",
+        "address-abramtsevo"
       ],
       "geo": {
         "lat": 56.23439,
@@ -1440,7 +1665,8 @@
       "sources": [
         "institutions-src-bolshoi",
         "institutions-src-bolshoi-2",
-        "institutions-geo-bolshoi"
+        "institutions-geo-bolshoi",
+        "address-bolshoi"
       ],
       "geo": {
         "lat": 55.76013,
@@ -1476,7 +1702,8 @@
       "sources": [
         "institutions-src-mht",
         "institutions-src-mht-2",
-        "institutions-geo-mht"
+        "institutions-geo-mht",
+        "address-mht"
       ],
       "geo": {
         "lat": 55.7602,
@@ -1543,7 +1770,8 @@
       ],
       "sources": [
         "institutions-src-dostoevsky",
-        "institutions-geo-dostoevsky"
+        "institutions-geo-dostoevsky",
+        "address-dostoevsky"
       ],
       "geo": {
         "lat": 59.92737,
@@ -1576,7 +1804,8 @@
       "sources": [
         "institutions-src-darwin",
         "institutions-src-darwin-2",
-        "institutions-geo-darwin"
+        "institutions-geo-darwin",
+        "address-darwin"
       ],
       "geo": {
         "lat": 51.33144,
@@ -1609,7 +1838,8 @@
       "sources": [
         "institutions-src-ri",
         "institutions-geo-ri",
-        "science-src-lab"
+        "science-src-lab",
+        "address-ri"
       ],
       "geo": {
         "lat": 51.50981,
@@ -1648,7 +1878,8 @@
         "institutions-src-curie-2",
         "institutions-geo-curie",
         "science-src-espci",
-        "science-src-academy"
+        "science-src-academy",
+        "address-curie"
       ],
       "geo": {
         "lat": 48.84424,
@@ -1680,7 +1911,8 @@
       ],
       "sources": [
         "institutions-src-pasteur",
-        "institutions-geo-pasteur"
+        "institutions-geo-pasteur",
+        "address-pasteur"
       ],
       "geo": {
         "lat": 48.84038,
@@ -1713,7 +1945,8 @@
       ],
       "sources": [
         "institutions-src-pushkin-apartment",
-        "institutions-geo-pushkin-apartment"
+        "institutions-geo-pushkin-apartment",
+        "address-pushkin-apartment"
       ],
       "geo": {
         "lat": 59.94103,
@@ -1787,13 +2020,18 @@
       "sources": [
         "institutions-src-bnf",
         "institutions-src-bnf-2",
-        "institutions-geo-bnf"
+        "institutions-geo-bnf",
+        "address-bnf"
       ],
       "geo": {
         "lat": 48.86724,
         "lon": 2.33883,
         "precision": "site",
         "grade": "S"
+      },
+      "positionNote": {
+        "ru": "Две привязки расходятся на 88 м. Метка обозначает территорию, вход нужно уточнить.",
+        "en": "The two reference points are 88 m apart. This is a site marker. Check the visitor entrance."
       }
     },
     {
@@ -1823,13 +2061,18 @@
       "sources": [
         "institutions-src-lumiere",
         "institutions-geo-lumiere",
-        "science-src-grand-cafe"
+        "science-src-grand-cafe",
+        "address-lumiere"
       ],
       "geo": {
         "lat": 45.74509,
         "lon": 4.87062,
         "precision": "site",
         "grade": "S"
+      },
+      "positionNote": {
+        "ru": "Адрес подтверждён. Для самой точки нужна вторая карта.",
+        "en": "Address corroborated. The pin still needs a second map."
       }
     },
     {
@@ -1857,7 +2100,8 @@
         "institutions-src-carnavalet",
         "institutions-src-carnavalet-2",
         "institutions-geo-carnavalet",
-        "state-src-suezdoc"
+        "state-src-suezdoc",
+        "address-carnavalet"
       ],
       "geo": {
         "lat": 48.857,
@@ -1892,7 +2136,8 @@
         "institutions-src-loc-2",
         "institutions-geo-loc",
         "state-src-suezphoto",
-        "letters-src-memoirs"
+        "letters-src-memoirs",
+        "address-loc"
       ],
       "geo": {
         "lat": 38.88872,
@@ -1924,7 +2169,8 @@
       ],
       "sources": [
         "institutions-src-telecom",
-        "institutions-geo-telecom"
+        "institutions-geo-telecom",
+        "address-telecom"
       ],
       "geo": {
         "lat": 59.93265,
@@ -1956,13 +2202,18 @@
       ],
       "sources": [
         "institutions-src-cnam",
-        "institutions-geo-cnam"
+        "institutions-geo-cnam",
+        "address-cnam"
       ],
       "geo": {
         "lat": 48.8661,
         "lon": 2.35541,
-        "precision": "building",
+        "precision": "site",
         "grade": "S"
+      },
+      "positionNote": {
+        "ru": "Две привязки расходятся на 78 м. Метка обозначает территорию, вход нужно уточнить.",
+        "en": "The two reference points are 78 m apart. This is a site marker. Check the visitor entrance."
       }
     },
     {
@@ -1991,13 +2242,18 @@
         "institutions-src-dhm",
         "institutions-geo-dhm",
         "state-src-proclaim",
-        "state-src-werner"
+        "state-src-werner",
+        "address-dhm"
       ],
       "geo": {
         "lat": 52.51775,
         "lon": 13.39702,
         "precision": "site",
         "grade": "S"
+      },
+      "positionNote": {
+        "ru": "Адрес подтверждён. Для самой точки нужна вторая карта.",
+        "en": "Address corroborated. The pin still needs a second map."
       }
     },
     {
@@ -2025,7 +2281,8 @@
       "sources": [
         "institutions-src-dickens",
         "institutions-geo-dickens",
-        "letters-src-letter"
+        "letters-src-letter",
+        "address-dickens"
       ],
       "geo": {
         "lat": 51.52359,
@@ -2136,7 +2393,8 @@
         "institutions-src-wien",
         "institutions-src-wien-2",
         "institutions-geo-wien",
-        "state-src-wien-art"
+        "state-src-wien-art",
+        "address-wien"
       ],
       "geo": {
         "lat": 48.19921,
@@ -2211,13 +2469,18 @@
       "sources": [
         "institutions-src-hugo",
         "institutions-src-hugo-2",
-        "institutions-geo-hugo"
+        "institutions-geo-hugo",
+        "address-hugo"
       ],
       "geo": {
         "lat": 49.4513,
         "lon": -2.53766,
         "precision": "building",
         "grade": "S"
+      },
+      "positionNote": {
+        "ru": "Адрес подтверждён. Для самой точки нужна вторая карта.",
+        "en": "Address corroborated. The pin still needs a second map."
       }
     }
   ],
@@ -2234,19 +2497,24 @@
       },
       "sources": [
         "institutions-src-pushkin-museum-3",
-        "institutions-geo-saint-lazare"
+        "institutions-geo-saint-lazare",
+        "institutions-src-sncf"
       ],
       "links": [
         "institutions-rail"
       ],
-      "address": "Paris, Gare Saint-Lazare, rue Saint-Lazare",
+      "address": "Paris, Gare Saint-Lazare, 13 rue d’Amsterdam, 75008",
       "geo": {
         "lat": 48.87703,
         "lon": 2.32503,
         "precision": "site",
         "grade": "S"
       },
-      "grade": "S"
+      "grade": "S",
+      "positionNote": {
+        "ru": "Две привязки расходятся на 72 м. Метка обозначает территорию, вход нужно уточнить.",
+        "en": "The two reference points are 72 m apart. This is a site marker. Check the visitor entrance."
+      }
     },
     {
       "id": "institutions-lux",
@@ -2260,7 +2528,8 @@
       },
       "sources": [
         "institutions-src-pushkin-museum-3",
-        "institutions-geo-lux"
+        "institutions-geo-lux",
+        "address-lux"
       ],
       "links": [
         "institutions-rail"
@@ -2272,7 +2541,11 @@
         "precision": "site",
         "grade": "S"
       },
-      "grade": "S"
+      "grade": "S",
+      "positionNote": {
+        "ru": "Две привязки расходятся на 95 м. Метка обозначает территорию, вход нужно уточнить.",
+        "en": "The two reference points are 95 m apart. This is a site marker. Check the visitor entrance."
+      }
     },
     {
       "id": "institutions-jeu",
@@ -2312,7 +2585,8 @@
       },
       "sources": [
         "institutions-src-parc-diff",
-        "institutions-geo-monceau"
+        "institutions-geo-monceau",
+        "address-monceau"
       ],
       "links": [
         "institutions-parc"
@@ -2324,7 +2598,11 @@
         "precision": "site",
         "grade": "S"
       },
-      "grade": "S"
+      "grade": "S",
+      "positionNote": {
+        "ru": "Две привязки расходятся на 51 м. Метка обозначает территорию, вход нужно уточнить.",
+        "en": "The two reference points are 51 m apart. This is a site marker. Check the visitor entrance."
+      }
     }
   ],
   "actors": [
@@ -2427,8 +2705,8 @@
         ]
       },
       "gaps": {
-        "ru": "Ранние владельцы, первый показ, перемещения между изъятием и возвратом и продавец 1959 года требуют отдельной сверки. Привязка к парку обозначает мотив.",
-        "en": "Early owners, the first exhibition, moves between seizure and return and the 1959 seller await verification. The park is a motif reference."
+        "ru": "Ранние имена и точная дата обмена в 1942–1943 годах требуют сверки. Координаты парка указывают на мотив.",
+        "en": "The early names and the date of the 1942–43 exchange require further evidence. The park pin marks the motif."
       }
     },
     {
@@ -2729,7 +3007,8 @@
       "sources": [
         "institutions-src-parc",
         "institutions-src-parc-diff",
-        "institutions-src-parc-tour"
+        "institutions-src-parc-tour",
+        "painting-src-parc"
       ],
       "steps": [
         {
@@ -2753,6 +3032,44 @@
           ]
         },
         {
+          "type": "exhibition",
+          "date": {
+            "year": 1931
+          },
+          "place": "art-paris",
+          "title": {
+            "ru": "Под именем Линдона",
+            "en": "Under Lindon’s name"
+          },
+          "text": {
+            "ru": "В каталоге ретроспективы Моне в Оранжери указан заимодавец Линдон и выставочный номер 47.",
+            "en": "The Orangerie retrospective lists Lindon as lender and the picture as no. 47."
+          },
+          "grade": "S",
+          "sources": [
+            "painting-src-parc"
+          ]
+        },
+        {
+          "type": "exhibition",
+          "date": {
+            "year": 1935
+          },
+          "place": "art-paris",
+          "title": {
+            "ru": "Тот же пейзаж под № 26",
+            "en": "The landscape as no. 26"
+          },
+          "text": {
+            "ru": "У Дюран-Рюэля работа числится за Альфредом Линдоном. Смена выставочного номера не означает продажи.",
+            "en": "At Durand-Ruel the lender is Alfred Lindon. A new exhibition number does not establish a sale."
+          },
+          "grade": "S",
+          "sources": [
+            "painting-src-parc"
+          ]
+        },
+        {
           "type": "seizure",
           "date": {
             "year": 1940
@@ -2768,13 +3085,33 @@
           },
           "grade": "V",
           "sources": [
-            "institutions-src-parc"
+            "institutions-src-parc",
+            "painting-src-parc"
+          ]
+        },
+        {
+          "type": "recovery",
+          "date": {
+            "ns": "1946-11-28"
+          },
+          "place": "state-rome-city",
+          "title": {
+            "ru": "Рим. У комиссии",
+            "en": "Rome. With the commission"
+          },
+          "text": {
+            "ru": "По досье выставки 2010 года комиссия принимает картину в Риме под № 30. Вопрос о датах предшествующего обмена остаётся открытым.",
+            "en": "The 2010 exhibition record locates the handover to the recovery commission in Rome, no. 30. The date of an earlier exchange remains uncertain."
+          },
+          "grade": "S",
+          "sources": [
+            "painting-src-parc"
           ]
         },
         {
           "type": "restitution",
           "date": {
-            "year": 1946
+            "ns": "1946-12-04"
           },
           "place": null,
           "title": {
@@ -2785,9 +3122,30 @@
             "ru": "Комиссия по возвращению художественных ценностей вернула картину семье Линдон. Место передачи остаётся открытым.",
             "en": "The Commission de Récupération Artistique returned the work to the Lindon family. The handover location remains unresolved."
           },
-          "grade": "V",
+          "grade": "S",
           "sources": [
-            "institutions-src-parc"
+            "institutions-src-parc",
+            "painting-src-parc"
+          ]
+        },
+        {
+          "type": "ownership",
+          "date": {
+            "year": 1948,
+            "endYear": 1959
+          },
+          "place": "art-paris",
+          "title": {
+            "ru": "Семейное собрание",
+            "en": "In the family"
+          },
+          "text": {
+            "ru": "В досье указаны госпожа Линдон в Париже, затем её сын Жак в Нью-Йорке в 1959 году. Точная дата перевозки не дана.",
+            "en": "The record lists Mme Lindon in Paris and then her son Jacques in New York in 1959. It does not date the journey."
+          },
+          "grade": "S",
+          "sources": [
+            "painting-src-parc"
           ]
         },
         {
@@ -2801,12 +3159,13 @@
             "en": "Purchase for The Met"
           },
           "text": {
-            "ru": "Музей указывает фонд покупки Генри Иттлсона-младшего и его супруги и год поступления, 1959.",
-            "en": "The museum credits the Mr. and Mrs. Henry Ittleson Jr. Purchase Fund and gives 1959 as the acquisition year."
+            "ru": "Жак Линдон продал картину музею. В карточке Метрополитен указан фонд покупки супругов Иттлсон.",
+            "en": "Jacques Lindon sold the work to the museum. The Met credits the Ittleson purchase fund."
           },
           "grade": "V",
           "sources": [
-            "institutions-src-parc"
+            "institutions-src-parc",
+            "painting-src-parc"
           ]
         },
         {

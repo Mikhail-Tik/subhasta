@@ -1,7 +1,7 @@
-/* Pure ES module. Bundle the seven JSON imports at integration time or
+/* Pure ES module. Bundle the JSON imports at integration time or
  * inject decoded modules. No global registration, storage or map dependency. */
-export const modules = Object.freeze(['art','collectors','science','letters','state','institutions','sandbox_primitives']);
-export const kinds = Object.freeze(['actors','artifacts','places','institutions','events','provenance_trails','walking_routes','quest_hooks']);
+export const modules = Object.freeze(['art','collectors','science','letters','state','institutions','sandbox_primitives', 'exam_mappings', 'exam_quests', 'city_walks', 'painting_evidence']);
+export const kinds = Object.freeze(['actors','artifacts','places','institutions','events','provenance_trails','walking_routes','mappings','quest_hooks']);
 const pick = (v, lang) => typeof v === 'string' ? v : v?.[lang] ?? '';
 const freeze = obj => {
   if (obj && typeof obj === 'object' && !Object.isFrozen(obj)) {
@@ -22,7 +22,7 @@ export function dateLabel(date, lang='ru') {
   return date.ns || String(date.year) + (date.month ? '-'+String(date.month).padStart(2,'0') : date.endYear ? '–'+date.endYear : '');
 }
 export function makeAtlas(packs) {
-  must(Array.isArray(packs) && packs.length === modules.length,'Expected seven research modules');
+  must(Array.isArray(packs) && packs.length === modules.length,'Expected '+modules.length+' research modules');
   const docs = new Map(packs.map(pack => [pack.module, pack]));
   const rows = new Map(), categories = new Map(), edges = new Map(), sources = new Map();
   const register = (entry, type) => {
@@ -45,11 +45,24 @@ export function makeAtlas(packs) {
   }
   const get = id => { must(rows.has(id),'Unknown item '+id); return rows.get(id); };
   const source = id => { must(sources.has(id),'Unknown source '+id); return sources.get(id); };
+  const evidenceById = new Map();
+  for (const item of packs.flatMap(pack=>pack.evidence??[])) {
+    const e=freeze(structuredClone(item));
+    must(get(e.artifact).medium==='painting' && get(e.trail).artifact===e.artifact,'Mismatched evidence '+e.artifact);
+    must(!evidenceById.has(e.artifact),'Duplicate evidence '+e.artifact);
+    e.sources.forEach(source);
+    evidenceById.set(e.artifact,e);
+    evidenceById.set(e.trail,e);
+  }
   for (const [id,r] of rows) {
     for (const part of [r,...(r.steps ?? []), r.display, ...(r.transaction?.valuesForReview ?? [])].filter(Boolean)) {
       (part.sources ?? []).forEach(source);
       if (part.catalog) source(part.catalog);
-      for (const next of [...(part.links ?? []),part.holder,part.creation,part.artifact,part.place,part.target,part.custodian]) {
+      (part.pastSources ?? []).forEach(source);
+      if (part.choices || part.correct!=null) {
+        must(part.choices?.length===3 && Number.isInteger(part.correct) && part.correct>=0 && part.correct<3,'Invalid options '+id);
+      }
+      for (const next of [...(part.links ?? []),part.holder,part.creation,part.artifact,part.place,part.target,part.custodian,part.exhibit]) {
         if (!next || next === id) continue;
         get(next);
         edges.get(id).add(next);
@@ -84,18 +97,49 @@ export function makeAtlas(packs) {
   function search(term,lang='ru',kind) {
     const fold = s => s.normalize('NFKC').toLowerCase().replaceAll('ё','е').replace(/[‐‑–—]/g,'-');
     const q = fold(term).trim();
-    return list(kind).filter(r => !q || fold([r.id,r.inventory,pick(r.title,lang),pick(r.text,lang),r.address,
+    return list(kind).filter(r => !q || fold([r.id,r.inventory,pick(r.title,lang),pick(r.text,lang),r.address,r.exam,r.code,r.skill,
       pick(r.title,lang==='ru'?'en':'ru'),dateLabel(r.date,lang)].join(' ')).includes(q));
   }
+  // Exam formats are editorial associations. Topic matches and skill-only parallels
+  // must never be rendered as official endorsement of an authored question.
+  const match = new Map();
+  for (const card of [...list('quest_hooks'), ...list('walking_routes')]) {
+    if (!card.skill) continue;
+    const ids = new Set([...(card.links??[]), ...card.steps.flatMap(s=>[s.target,s.place,...(s.links??[])])].filter(Boolean));
+    const candidates = list('mappings').filter(m=>m.skill===card.skill).map(m=>({
+      mapping:m, shared:m.links.filter(id=>ids.has(id))
+    })).sort((a,b)=>b.shared.length-a.shared.length);
+    const selected=[];
+    for(const exam of ['ege','oge','vpr']){
+      const group=candidates.filter(m=>m.mapping.exam===exam);
+      // Do not guess a specific code from skill alone. Keep generic parallels separate.
+      const exact=group.filter(m=>m.shared.length);
+      if (exact.length) selected.push(...exact);
+      else if(group.length) selected.push({mapping:null,exam,skill:card.skill});
+    }
+    match.set(card.id,freeze(selected));
+    for(const {mapping:m} of selected){
+      if(!m)continue;
+      edges.get(card.id).add(m.id); edges.get(m.id).add(card.id);
+    }
+  }
+  function examLinks(id) { get(id); return match.get(id)??[]; }
+  function evidence(id) { get(id); return evidenceById.get(id)??null; }
   // A composition stores references. The answer key remains in the teacher module.
+  function canCompose(id) {
+    const r=get(id);
+    return categories.get(id)==='quest_hooks' || (categories.get(id)==='walking_routes'
+      && r.steps.length>=2 && r.steps.every(s=>s.place && s.prompt && s.answer && s.sources.length));
+  }
   function compose(id) {
     const saved = id ? get(id) : null;
-    if (saved) must(categories.get(id)==='quest_hooks','Expected a quest');
-    let items = (saved?.steps ?? []).map((s,index) => ({target:s.target,template:id,index}));
+    if (saved) must(canCompose(id),'Expected a quest or guided walk');
+    let items = (saved?.steps ?? []).map((s,index) => ({target:s.target??s.place,template:id,index}));
     const check = x => {
       must(x && typeof x.target === 'string' && get(x.target) && categories.get(x.target)!=='quest_hooks','Select a non-quest card');
       if (x.template != null) {
-        must(categories.get(x.template)==='quest_hooks' && Number.isInteger(x.index) && get(x.template).steps[x.index]?.target===x.target,'Invalid task reference');
+        const step=get(x.template).steps?.[x.index];
+        must(canCompose(x.template) && Number.isInteger(x.index) && (step?.target??step?.place)===x.target,'Invalid task reference');
         return {target:x.target,template:x.template,index:x.index};
       }
       must(typeof x.prompt === 'string' && x.prompt.trim() && x.prompt.length<=1000,'Question required, up to 1000 characters');
@@ -112,19 +156,29 @@ export function makeAtlas(packs) {
           && data.steps.length>=2 && data.steps.length<=50,'Invalid itinerary');
         items=data.steps.map(check);
       },
+      // Check one attempt locally. No answers, attempts or identity enter the route file.
+      assess(i, choice, lang='ru') {
+        position(i);
+        const x=items[i], task=x.template && get(x.template).steps[x.index];
+        must(task?.choices && Number.isInteger(choice) && choice>=0 && choice<task.choices.length,'Invalid attempt');
+        return choice===task.correct
+          ? {ok:true, explanation:pick(task.answer,lang)}
+          : {ok:false};
+      },
       view(lang='ru',teacher=false) {
         return items.map(x => {
           const r=get(x.target);
           const task=x.template ? get(x.template).steps[x.index] : null;
           const card={target:r.id,title:pick(r.title,lang),prompt:task ? pick(task.prompt,lang) : x.prompt,
             sources:(task?.sources ?? r.sources).map(source)};
+          if (task?.choices) card.choices=task.choices.map(o=>pick(o,lang));
           if (teacher && task) card.answer=pick(task.answer,lang);
           return card;
         });
       },
     };
   }
-  return Object.freeze({get,source,list,nearby,pin,stops,compose,search,kind:id=>categories.get(id)});
+  return Object.freeze({get,source,list,nearby,pin,stops,compose,canCompose,search,examLinks,evidence,kind:id=>categories.get(id)});
 }
 
 export async function loadAtlas(read) {

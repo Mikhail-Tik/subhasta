@@ -1,0 +1,3094 @@
+{
+  "version": "1.0",
+  "policy": "Advisory only. Each proposed suffix also admits subdomains. Check ownership and permitted scope before approval.",
+  "totals": {
+    "candidate": 97,
+    "existing": 29,
+    "manual": 65,
+    "map-only": 8
+  },
+  "proposedSuffixes": [
+    "abramtsevo.net",
+    "academie-sciences.fr",
+    "academiedesbeauxarts.fr",
+    "alexandrinsky.ru",
+    "ar.culture.ru",
+    "archive.bolshoi.ru",
+    "archivinformationssystem.at",
+    "artmus.ru",
+    "assemblee-nationale.fr",
+    "bnf.fr",
+    "boldinomuzey.ru",
+    "bundestag.de",
+    "camera.it",
+    "carnavalet.paris.fr",
+    "chekhovmuseum.com",
+    "cnb.uran.ru",
+    "collection.alexandrinsky.ru",
+    "collections.dickensmuseum.com",
+    "collections.louvre.fr",
+    "conf-ntores.etu.ru",
+    "culture.ru",
+    "curiotheque.musee.curie.fr",
+    "darwin-online.org.uk",
+    "darwinproject.ac.uk",
+    "dhm.de",
+    "dickensmuseum.com",
+    "domgogolya.ru",
+    "em.lpem.espci.fr",
+    "en.chateauversailles.fr",
+    "english-heritage.org.uk",
+    "ex.spbu.ru",
+    "fondpotanin.ru",
+    "frankfurt.de",
+    "garesetconnexions.sncf",
+    "gazzettaufficiale.it",
+    "gis.spbiiran.ru",
+    "gmgs.ru",
+    "institut-lumiere.org",
+    "jour.vsu.ru",
+    "kpfu.ru",
+    "lavrus.tretyakov.ru",
+    "lermontovdomik.ru",
+    "letopis.msu.ru",
+    "loc.gov",
+    "maisonsvictorhugo.paris.fr",
+    "mariinsky.ru",
+    "marmottan.fr",
+    "md.spb.ru",
+    "media.unesco.org",
+    "metmuseum.org",
+    "moma.org",
+    "muma-lehavre.fr",
+    "musee-orsay.fr",
+    "musee-rodin.fr",
+    "museumpushkin.ru",
+    "music-museum.ru",
+    "mxat.ru",
+    "my.tretyakov.ru",
+    "nationalgallery.org.uk",
+    "nelson-atkins.org",
+    "newsteadabbey.org.uk",
+    "old-imli.imli.ru",
+    "parlament.gv.at",
+    "pasteur.fr",
+    "philharmonia.spb.ru",
+    "philolog.petrsu.ru",
+    "pop.culture.gouv.fr",
+    "presse.louvre.fr",
+    "production-gcp.moma.org",
+    "publishing.spbu.ru",
+    "pure.spbu.ru",
+    "pushkinland.ru",
+    "radium.net.espci.fr",
+    "rgo.ru",
+    "rigb.org",
+    "royal.uk",
+    "rustelecom-museum.ru",
+    "sammlung.wienmuseum.at",
+    "senato.it",
+    "sevmuseum.ru",
+    "surikov.kkkm.ru",
+    "tarhany.ru",
+    "tchaikovsky.house",
+    "theatremuseum.ru",
+    "tolstoymuseum.ru",
+    "tomskmuseum.ru",
+    "ucl.ac.uk",
+    "whc.unesco.org",
+    "wienmuseum.at",
+    "ypmuseum.ru"
+  ],
+  "hosts": [
+    {
+      "host": "abramtsevo.net",
+      "suffix": "abramtsevo.net",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "address-abramtsevo"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "alexander2.rsl.ru",
+      "suffix": "alexander2.rsl.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "art-src-opening"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "existing"
+    },
+    {
+      "host": "alexandrinsky.ru",
+      "suffix": "alexandrinsky.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-alex"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "ar.culture.ru",
+      "suffix": "ar.culture.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "art-src-sadovaya",
+        "science-src-pop",
+        "painting-src-haystack-ar"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "archive.bolshoi.ru",
+      "suffix": "archive.bolshoi.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-swan",
+        "institutions-src-bolshoi-2"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "archives.gov.ru",
+      "suffix": "archives.gov.ru",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "collectors-addr-rg"
+      ],
+      "access": {
+        "indexed": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "argun5.educhr.ru",
+      "suffix": "argun5.educhr.ru",
+      "verdict": "unknown",
+      "group": "mirror",
+      "ids": [
+        "exam-src-v8"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "artmaecenas.pushkinmuseum.art",
+      "suffix": "artmaecenas.pushkinmuseum.art",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "art-src-patrons",
+        "collectors-archive",
+        "collectors-old",
+        "collectors-mor",
+        "collectors-sh",
+        "painting-src-haystack-m",
+        "painting-src-haystack-s"
+      ],
+      "access": {
+        "opened": 7
+      },
+      "action": "existing"
+    },
+    {
+      "host": "artmus.ru",
+      "suffix": "artmus.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "art-src-volga"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "boldinomuzey.ru",
+      "suffix": "boldinomuzey.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-boldino",
+        "letters-src-boldino-place",
+        "letters-src-flood"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "bolshoi.ru",
+      "suffix": "bolshoi.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "address-bolshoi"
+      ],
+      "access": {
+        "indexed": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "carnavalet.paris.fr",
+      "suffix": "carnavalet.paris.fr",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "institutions-src-carnavalet",
+        "institutions-src-carnavalet-2"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "catalog.shm.ru",
+      "suffix": "catalog.shm.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "state-src-nov",
+        "walk-src-sherwood"
+      ],
+      "access": {
+        "indexed": 2
+      },
+      "action": "existing"
+    },
+    {
+      "host": "chekhovmuseum.com",
+      "suffix": "chekhovmuseum.com",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-mel",
+        "letters-src-cherry",
+        "letters-src-mel-map"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "claudemonetgiverny.fr",
+      "suffix": "claudemonetgiverny.fr",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "address-gm"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "cnb.uran.ru",
+      "suffix": "cnb.uran.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "science-src-draft"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "collection.alexandrinsky.ru",
+      "suffix": "collection.alexandrinsky.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-inspector",
+        "letters-src-seagull"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "collection.pushkinmuseum.art",
+      "suffix": "collection.pushkinmuseum.art",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "collectors-cat-b",
+        "collectors-cat-m"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "existing"
+    },
+    {
+      "host": "collectiononline.kreml.ru",
+      "suffix": "collectiononline.kreml.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "state-src-regalia"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "existing"
+    },
+    {
+      "host": "collections.louvre.fr",
+      "suffix": "collections.louvre.fr",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "art-src-liberty",
+        "collectors-lvr"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "conf-ntores.etu.ru",
+      "suffix": "conf-ntores.etu.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "science-src-pop-history"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "curiotheque.musee.curie.fr",
+      "suffix": "curiotheque.musee.curie.fr",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "science-src-curie-image",
+        "science-src-curie-shed",
+        "science-src-curie-exhibition",
+        "address-curie"
+      ],
+      "access": {
+        "opened": 4
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "darwin-online.org.uk",
+      "suffix": "darwin-online.org.uk",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "science-src-origin",
+        "science-src-origin-text"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "dickensmuseum.com",
+      "suffix": "dickensmuseum.com",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-dickens",
+        "institutions-src-dickens",
+        "address-dickens"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "doc.fipi.ru",
+      "suffix": "doc.fipi.ru",
+      "verdict": "trusted",
+      "group": "exams",
+      "ids": [
+        "exam-src-e1",
+        "exam-src-e2",
+        "exam-src-e3",
+        "exam-src-e4",
+        "exam-src-e6",
+        "exam-src-et",
+        "exam-src-ec",
+        "exam-src-o1",
+        "exam-src-o2",
+        "exam-src-o3",
+        "exam-src-o4",
+        "exam-src-o5",
+        "exam-src-ot",
+        "exam-src-oc"
+      ],
+      "access": {
+        "opened": 14
+      },
+      "action": "existing"
+    },
+    {
+      "host": "docs.historyrussia.org",
+      "suffix": "docs.historyrussia.org",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "state-src-poltava"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "existing"
+    },
+    {
+      "host": "em.lpem.espci.fr",
+      "suffix": "em.lpem.espci.fr",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "science-src-espci-address"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "en.chateauversailles.fr",
+      "suffix": "en.chateauversailles.fr",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "state-src-ger"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "encspb.ru",
+      "suffix": "encspb.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "art-src-kramskoi-home",
+        "letters-src-semyonov"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "manual"
+    },
+    {
+      "host": "ex.spbu.ru",
+      "suffix": "ex.spbu.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "science-src-mflat"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "expositions.nlr.ru",
+      "suffix": "expositions.nlr.ru",
+      "verdict": "trusted",
+      "group": "records",
+      "ids": [
+        "state-src-vlad",
+        "state-src-kyiv",
+        "state-src-laur",
+        "state-src-album",
+        "institutions-src-nlr-3"
+      ],
+      "access": {
+        "indexed": 4,
+        "variant": 1
+      },
+      "action": "existing"
+    },
+    {
+      "host": "faireundon.pasteur.fr",
+      "suffix": "faireundon.pasteur.fr",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "address-pasteur"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "fgurgia.ru",
+      "suffix": "fgurgia.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "address-rg"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "fipi.ru",
+      "suffix": "fipi.ru",
+      "verdict": "trusted",
+      "group": "exams",
+      "ids": [
+        "exam-src-fipivar"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "existing"
+    },
+    {
+      "host": "fondpotanin.ru",
+      "suffix": "fondpotanin.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "collectors-pot",
+        "collectors-pot2"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "frankfurt.de",
+      "suffix": "frankfurt.de",
+      "verdict": "unknown",
+      "group": "context",
+      "ids": [
+        "state-src-geo-frankfurt"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "gazetteer.org.uk",
+      "suffix": "gazetteer.org.uk",
+      "verdict": "unknown",
+      "group": "geography",
+      "ids": [
+        "letters-src-newstead-geo"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "map-only"
+    },
+    {
+      "host": "geoportal.rgo.ru",
+      "suffix": "geoportal.rgo.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "science-src-ant-leaf"
+      ],
+      "access": {
+        "indexed": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "gis.spbiiran.ru",
+      "suffix": "gis.spbiiran.ru",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "institutions-src-ostromir"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "gmgs.ru",
+      "suffix": "gmgs.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-plaque"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "hermitagemuseum.org",
+      "suffix": "hermitagemuseum.org",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "collectors-cat-s",
+        "collectors-entry",
+        "institutions-src-hermitage"
+      ],
+      "access": {
+        "indexed": 3
+      },
+      "action": "existing"
+    },
+    {
+      "host": "inslav.ru",
+      "suffix": "inslav.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "state-src-illfolio"
+      ],
+      "access": {
+        "pdf": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "jour.vsu.ru",
+      "suffix": "jour.vsu.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "science-src-journal-city"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "kp.rusneb.ru",
+      "suffix": "kp.rusneb.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "science-src-lis-print",
+        "science-src-lis-book",
+        "science-src-krubook"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "existing"
+    },
+    {
+      "host": "kpfu.ru",
+      "suffix": "kpfu.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "science-src-lob",
+        "science-src-lobdoc",
+        "institutions-src-kfu",
+        "institutions-src-kfu-2"
+      ],
+      "access": {
+        "opened": 4
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "kreml.ru",
+      "suffix": "kreml.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "state-src-ivan",
+        "state-src-ritual",
+        "institutions-src-kremlin"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "existing"
+    },
+    {
+      "host": "lavrus.tretyakov.ru",
+      "suffix": "lavrus.tretyakov.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "art-src-bryullov",
+        "art-src-rome",
+        "art-src-rejected",
+        "art-src-repin",
+        "art-src-surikov",
+        "art-src-fifteenth",
+        "art-src-demon-house",
+        "art-src-peaches-room",
+        "painting-src-levitan",
+        "painting-src-gubanova"
+      ],
+      "access": {
+        "opened": 10
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "lermontovdomik.ru",
+      "suffix": "lermontovdomik.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-cottage"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "libweb.kpfu.ru",
+      "suffix": "libweb.kpfu.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "science-src-lobold"
+      ],
+      "access": {
+        "indexed": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "litopys.org.ua",
+      "suffix": "litopys.org.ua",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "state-src-ice2"
+      ],
+      "access": {
+        "indexed": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "maisonsvictorhugo.paris.fr",
+      "suffix": "maisonsvictorhugo.paris.fr",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "institutions-src-hugo",
+        "institutions-src-hugo-2"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "md.rgo.ru",
+      "suffix": "md.rgo.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "science-src-ant-home"
+      ],
+      "access": {
+        "indexed": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "md.spb.ru",
+      "suffix": "md.spb.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-dost-years",
+        "institutions-src-dostoevsky"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "media.kalugahouse.ru",
+      "suffix": "media.kalugahouse.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "science-src-kaluga"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "media.unesco.org",
+      "suffix": "media.unesco.org",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "state-src-vienna",
+        "institutions-src-ostromir-unesco"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "memgid.ru",
+      "suffix": "memgid.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "institutions-geo-spbu"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "mostotrest-spb.ru",
+      "suffix": "mostotrest-spb.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "walk-src-ascension",
+        "walk-src-anichkov"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "manual"
+    },
+    {
+      "host": "muma-lehavre.fr",
+      "suffix": "muma-lehavre.fr",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "art-src-levoyage"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "musee.curie.fr",
+      "suffix": "musee.curie.fr",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "institutions-src-curie",
+        "institutions-src-curie-2"
+      ],
+      "access": {
+        "indexed": 2
+      },
+      "action": "manual"
+    },
+    {
+      "host": "museeduluxembourg.fr",
+      "suffix": "museeduluxembourg.fr",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "address-lux"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "museum.tretyakov.ru",
+      "suffix": "museum.tretyakov.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "painting-src-ivachev"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "music-museum.ru",
+      "suffix": "music-museum.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-portrait",
+        "letters-src-swan-calendar",
+        "institutions-src-rnmm"
+      ],
+      "access": {
+        "indexed": 1,
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "mxat.ru",
+      "suffix": "mxat.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-seagull-mht",
+        "letters-src-mht",
+        "institutions-src-mht",
+        "address-mht"
+      ],
+      "access": {
+        "opened": 4
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "my.tretyakov.ru",
+      "suffix": "my.tretyakov.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "art-src-studio",
+        "art-src-appearance",
+        "art-src-dostoevsky",
+        "art-src-unknown",
+        "art-src-rooks",
+        "art-src-ivan",
+        "art-src-morozova",
+        "art-src-streltsy",
+        "art-src-peace",
+        "art-src-peaches",
+        "art-src-demon"
+      ],
+      "access": {
+        "opened": 11
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "nelson-atkins.org",
+      "suffix": "nelson-atkins.org",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "collectors-nadar"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "newsteadabbey.org.uk",
+      "suffix": "newsteadabbey.org.uk",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-byron"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "nlr.ru",
+      "suffix": "nlr.ru",
+      "verdict": "trusted",
+      "group": "records",
+      "ids": [
+        "institutions-src-nlr",
+        "institutions-src-nlr-2",
+        "address-nlr"
+      ],
+      "access": {
+        "indexed": 2,
+        "opened": 1
+      },
+      "action": "existing"
+    },
+    {
+      "host": "old-imli.imli.ru",
+      "suffix": "old-imli.imli.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "letters-src-return"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "old.knpam.rusneb.ru",
+      "suffix": "old.knpam.rusneb.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "science-src-surgery",
+        "science-src-surgery-review"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "existing"
+    },
+    {
+      "host": "old.pushkinmuseum.ru",
+      "suffix": "old.pushkinmuseum.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "walk-src-khitrovo"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "old.tolstoy.ru",
+      "suffix": "old.tolstoy.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "letters-src-chronicle"
+      ],
+      "access": {
+        "indexed": 1
+      },
+      "action": "existing"
+    },
+    {
+      "host": "parisjetaime.com",
+      "suffix": "parisjetaime.com",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "address-cnam"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "parismuseescollections.paris.fr",
+      "suffix": "parismuseescollections.paris.fr",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "state-src-garnier",
+        "state-src-suezdoc"
+      ],
+      "access": {
+        "indexed": 2
+      },
+      "action": "manual"
+    },
+    {
+      "host": "philolog.petrsu.ru",
+      "suffix": "philolog.petrsu.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "letters-src-petrsu"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "pop.culture.gouv.fr",
+      "suffix": "pop.culture.gouv.fr",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "art-src-rodin",
+        "letters-src-bougival",
+        "painting-src-rail"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "presse.louvre.fr",
+      "suffix": "presse.louvre.fr",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "institutions-src-louvre"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "production-gcp.moma.org",
+      "suffix": "production-gcp.moma.org",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "painting-src-rosenberg"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "prussia.online",
+      "suffix": "prussia.online",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "state-src-liv"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "pskoviana.ru",
+      "suffix": "pskoviana.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "state-src-icefield"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "publishing.spbu.ru",
+      "suffix": "publishing.spbu.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "institutions-src-spbu"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "pure.spbu.ru",
+      "suffix": "pure.spbu.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "institutions-src-spbu-2"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "pushkinmuseum.art",
+      "suffix": "pushkinmuseum.art",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "collectors-list",
+        "collectors-addr",
+        "institutions-src-pushkin-museum",
+        "institutions-src-pushkin-museum-2",
+        "walk-src-konyushni"
+      ],
+      "access": {
+        "opened": 4,
+        "indexed": 1
+      },
+      "action": "existing"
+    },
+    {
+      "host": "radium.net.espci.fr",
+      "suffix": "radium.net.espci.fr",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "science-src-espci"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "rgo.ru",
+      "suffix": "rgo.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "science-src-ant-nav",
+        "science-src-kru-rgo",
+        "science-src-kru-split",
+        "institutions-src-rgo-2"
+      ],
+      "access": {
+        "opened": 4
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "rmgallery.rusmuseumvrm.ru",
+      "suffix": "rmgallery.rusmuseumvrm.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "art-src-memory",
+        "institutions-src-russian-museum-2"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "existing"
+    },
+    {
+      "host": "rumyancev.pushkinmuseum.art",
+      "suffix": "rumyancev.pushkinmuseum.art",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "art-src-heirs",
+        "painting-src-gymnasium"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "existing"
+    },
+    {
+      "host": "rusiskusstvo.ru",
+      "suffix": "rusiskusstvo.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "painting-src-shumanova"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "rusmuseum.ru",
+      "suffix": "rusmuseum.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "art-src-academy",
+        "art-src-feodosia",
+        "painting-src-demidov",
+        "painting-src-benois",
+        "painting-src-aivazovsky",
+        "painting-src-lining",
+        "painting-src-return",
+        "painting-src-copies"
+      ],
+      "access": {
+        "opened": 6,
+        "indexed": 2
+      },
+      "action": "existing"
+    },
+    {
+      "host": "rusmuseumvrm.ru",
+      "suffix": "rusmuseumvrm.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "art-src-pompeii",
+        "art-src-ninth-wave",
+        "art-src-haulers",
+        "art-src-cossacks",
+        "walk-src-sphinx",
+        "walk-src-davydov",
+        "walk-src-frentz"
+      ],
+      "access": {
+        "opened": 5,
+        "indexed": 2
+      },
+      "action": "existing"
+    },
+    {
+      "host": "rusneb.ru",
+      "suffix": "rusneb.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "science-src-reflexes"
+      ],
+      "access": {
+        "indexed": 1
+      },
+      "action": "existing"
+    },
+    {
+      "host": "rustelecom-museum.ru",
+      "suffix": "rustelecom-museum.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "address-telecom"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "s15.stc.all.kpcdn.net",
+      "suffix": "s15.stc.all.kpcdn.net",
+      "verdict": "unknown",
+      "group": "mirror",
+      "ids": [
+        "exam-src-v6"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "sammk.ru",
+      "suffix": "sammk.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "letters-src-map"
+      ],
+      "access": {
+        "indexed": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "sammlung.wienmuseum.at",
+      "suffix": "sammlung.wienmuseum.at",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "state-src-wien-art"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "search.rsl.ru",
+      "suffix": "search.rsl.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "letters-src-godunov-edition",
+        "letters-src-hunter",
+        "letters-src-war",
+        "letters-src-anna",
+        "institutions-src-print"
+      ],
+      "access": {
+        "opened": 5
+      },
+      "action": "existing"
+    },
+    {
+      "host": "sevmuseum.ru",
+      "suffix": "sevmuseum.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-sev-map"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "shm.ru",
+      "suffix": "shm.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "state-src-ill",
+        "institutions-src-shm-2",
+        "walk-src-intercession"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "existing"
+    },
+    {
+      "host": "sobory.ru",
+      "suffix": "sobory.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "art-src-molvitino"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "spasskoye-lutovinovo.ru",
+      "suffix": "spasskoye-lutovinovo.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-spasskoe",
+        "letters-src-spasskoe-map"
+      ],
+      "access": {
+        "indexed": 2
+      },
+      "action": "manual"
+    },
+    {
+      "host": "spbcult.ru",
+      "suffix": "spbcult.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "institutions-geo-russian-museum"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "stage.mxat.ru",
+      "suffix": "stage.mxat.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "institutions-src-mht-2"
+      ],
+      "access": {
+        "indexed": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "static.prlib.ru",
+      "suffix": "static.prlib.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "collectors-rg",
+        "letters-src-exile",
+        "walk-src-synod"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "existing"
+    },
+    {
+      "host": "surikov.kkkm.ru",
+      "suffix": "surikov.kkkm.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "art-src-addresses",
+        "painting-src-surikov",
+        "painting-src-fifteenth"
+      ],
+      "access": {
+        "indexed": 2,
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "tarhany.ru",
+      "suffix": "tarhany.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "painting-src-tarkhany"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "tchaikovsky.house",
+      "suffix": "tchaikovsky.house",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-klin",
+        "letters-src-klin-map"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "theatremuseum.ru",
+      "suffix": "theatremuseum.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-rimsky"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "tolstoymuseum.ru",
+      "suffix": "tolstoymuseum.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-sev",
+        "letters-src-beginnings"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "tomskmuseum.ru",
+      "suffix": "tomskmuseum.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "state-src-tomsk",
+        "institutions-src-tomsk",
+        "institutions-src-tomsk-2"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "tretyakovgallerymagazine.ru",
+      "suffix": "tretyakovgallerymagazine.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "art-src-ninth",
+        "art-src-levitan"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "manual"
+    },
+    {
+      "host": "viewer.rusneb.ru",
+      "suffix": "viewer.rusneb.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "walk-src-interiors"
+      ],
+      "access": {
+        "variant": 1
+      },
+      "action": "existing"
+    },
+    {
+      "host": "vpr-ege.ru",
+      "suffix": "vpr-ege.ru",
+      "verdict": "unknown",
+      "group": "mirror",
+      "ids": [
+        "exam-src-evar",
+        "exam-src-v7"
+      ],
+      "access": {
+        "variant": 1,
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "whc.unesco.org",
+      "suffix": "whc.unesco.org",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "art-src-pompeii-map",
+        "state-src-geo-cherson",
+        "state-src-geo-kaz",
+        "state-src-geo-vienna",
+        "state-src-geo-paris",
+        "state-src-geo-turin",
+        "state-src-geo-rome",
+        "state-src-geo-versailles",
+        "state-src-geo-krems",
+        "institutions-src-darwin"
+      ],
+      "access": {
+        "opened": 7,
+        "indexed": 3
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "worldjpn.net",
+      "suffix": "worldjpn.net",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "state-src-act"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.abramtsevo.net",
+      "suffix": "abramtsevo.net",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "institutions-src-abramtsevo"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.academie-sciences.fr",
+      "suffix": "academie-sciences.fr",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "science-src-academy",
+        "science-src-radium",
+        "science-src-academy-place"
+      ],
+      "access": {
+        "pdf": 1,
+        "opened": 1,
+        "indexed": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.academiedesbeauxarts.fr",
+      "suffix": "academiedesbeauxarts.fr",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "collectors-gm",
+        "collectors-gm2"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.amiens.fr",
+      "suffix": "amiens.fr",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "letters-src-verne"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.archivinformationssystem.at",
+      "suffix": "archivinformationssystem.at",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "state-src-oesta",
+        "state-src-oesta-pdf"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.arts-et-metiers.net",
+      "suffix": "arts-et-metiers.net",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "science-src-cinema",
+        "institutions-src-cnam"
+      ],
+      "access": {
+        "indexed": 2
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.artsacademy.ru",
+      "suffix": "artsacademy.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-academy"
+      ],
+      "access": {
+        "variant": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.assemblee-nationale.fr",
+      "suffix": "assemblee-nationale.fr",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "state-src-fr"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.bnf.fr",
+      "suffix": "bnf.fr",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "science-src-curie-archive",
+        "institutions-src-bnf",
+        "institutions-src-bnf-2",
+        "address-bnf"
+      ],
+      "access": {
+        "opened": 3,
+        "indexed": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.boldinomuzey.ru",
+      "suffix": "boldinomuzey.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-horse"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.britishmuseum.org",
+      "suffix": "britishmuseum.org",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "institutions-src-british-museum",
+        "institutions-src-british-museum-2",
+        "institutions-src-leaf",
+        "address-british-museum"
+      ],
+      "access": {
+        "indexed": 4
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.bundestag.de",
+      "suffix": "bundestag.de",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "state-src-frank",
+        "state-src-constitution",
+        "state-src-germ",
+        "state-src-germanvote"
+      ],
+      "access": {
+        "opened": 4
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.bunkamura.co.jp",
+      "suffix": "bunkamura.co.jp",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "painting-src-tokyo"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.camera.it",
+      "suffix": "camera.it",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "state-src-italian"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.carnavalet.paris.fr",
+      "suffix": "carnavalet.paris.fr",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "address-carnavalet"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.cathedral.ru",
+      "suffix": "cathedral.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "walk-src-cathedral"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.cirkwi.com",
+      "suffix": "cirkwi.com",
+      "verdict": "unknown",
+      "group": "geography",
+      "ids": [
+        "art-src-remy"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "map-only"
+    },
+    {
+      "host": "www.collections.dickensmuseum.com",
+      "suffix": "collections.dickensmuseum.com",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-letter"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.conservatory.ru",
+      "suffix": "conservatory.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "letters-src-stone"
+      ],
+      "access": {
+        "indexed": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.consultant.ru",
+      "suffix": "consultant.ru",
+      "verdict": "unknown",
+      "group": "mirror",
+      "ids": [
+        "exam-src-vdoc"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.culture.ru",
+      "suffix": "culture.ru",
+      "verdict": "unknown",
+      "group": "context",
+      "ids": [
+        "art-src-guide",
+        "letters-src-caucasus",
+        "walk-src-sonya",
+        "painting-src-rooks",
+        "painting-src-prices",
+        "painting-src-gift"
+      ],
+      "access": {
+        "indexed": 5,
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.darwinproject.ac.uk",
+      "suffix": "darwinproject.ac.uk",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "science-src-darwin-log",
+        "science-src-darwin-land",
+        "science-src-darwin-sea"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.dhm.de",
+      "suffix": "dhm.de",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "state-src-werner",
+        "state-src-proclaim",
+        "institutions-src-dhm",
+        "address-dhm"
+      ],
+      "access": {
+        "opened": 4
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.domgogolya.ru",
+      "suffix": "domgogolya.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-gogol",
+        "letters-src-souls",
+        "letters-src-nikitsky"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.encspb.ru",
+      "suffix": "encspb.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "art-src-repin-home"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.english-heritage.org.uk",
+      "suffix": "english-heritage.org.uk",
+      "verdict": "unknown",
+      "group": "context",
+      "ids": [
+        "science-src-darwin-home",
+        "institutions-src-darwin-2",
+        "address-darwin"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.fetedeslumieres.lyon.fr",
+      "suffix": "fetedeslumieres.lyon.fr",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "science-src-lyon-site"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.garesetconnexions.sncf",
+      "suffix": "garesetconnexions.sncf",
+      "verdict": "unknown",
+      "group": "context",
+      "ids": [
+        "institutions-src-sncf"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.gazzettaufficiale.it",
+      "suffix": "gazzettaufficiale.it",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "state-src-gazette"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.geonames.org",
+      "suffix": "geonames.org",
+      "verdict": "unknown",
+      "group": "geography",
+      "ids": [
+        "art-src-geo-spb",
+        "art-src-geo-moscow-city",
+        "art-src-geo-feodosia",
+        "art-src-geo-vienna",
+        "art-src-geo-chicago",
+        "art-src-geo-budapest",
+        "art-src-geo-munich",
+        "art-src-geo-paris",
+        "art-src-geo-london",
+        "art-src-geo-amsterdam",
+        "art-src-geo-rotterdam",
+        "art-src-geo-brussels",
+        "art-src-geo-ghent",
+        "art-src-geo-lyon",
+        "art-src-geo-new-york",
+        "art-src-geo-cape",
+        "art-src-geo-dallas",
+        "art-src-geo-frepillon",
+        "art-src-geo-plyos",
+        "art-src-geo-brera",
+        "science-src-geo-kronstadt",
+        "science-src-geo-smolensk-library",
+        "science-src-geo-dresden",
+        "science-src-geo-messina",
+        "science-src-geo-copenhagen",
+        "science-src-geo-falmouth",
+        "science-src-geo-tenerife",
+        "science-src-geo-kodiak",
+        "science-src-geo-petropavlovsk",
+        "science-src-geo-nagasaki",
+        "science-src-geo-rio",
+        "science-src-geo-plymouth",
+        "science-src-geo-galapagos",
+        "science-src-geo-tahiti",
+        "science-src-geo-bay-of-islands",
+        "state-src-geo-kyiv",
+        "state-src-geo-spb",
+        "state-src-geo-poltava",
+        "state-src-geo-sevastopol",
+        "state-src-geo-florence",
+        "state-src-geo-suez",
+        "state-src-geo-berlin",
+        "state-src-geo-trans",
+        "institutions-geo-tretyakov",
+        "institutions-geo-hermitage",
+        "institutions-geo-pushkin-museum",
+        "institutions-geo-nlr",
+        "institutions-geo-kfu",
+        "institutions-geo-louvre",
+        "institutions-geo-orsay",
+        "institutions-geo-met",
+        "institutions-geo-national-gallery",
+        "institutions-geo-moma",
+        "institutions-geo-marmottan",
+        "institutions-geo-rodin",
+        "institutions-geo-mariinsky",
+        "institutions-geo-bolshoi",
+        "institutions-geo-mht",
+        "institutions-geo-bnf",
+        "institutions-geo-loc",
+        "institutions-geo-dhm",
+        "institutions-geo-saint-lazare",
+        "institutions-geo-lux",
+        "institutions-geo-jeu",
+        "institutions-geo-monceau"
+      ],
+      "access": {
+        "opened": 52,
+        "manual": 13
+      },
+      "action": "map-only"
+    },
+    {
+      "host": "www.hermitagemuseum.org",
+      "suffix": "hermitagemuseum.org",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "collectors-book",
+        "address-hermitage"
+      ],
+      "access": {
+        "opened": 1,
+        "indexed": 1
+      },
+      "action": "existing"
+    },
+    {
+      "host": "www.info.roma.it",
+      "suffix": "info.roma.it",
+      "verdict": "unknown",
+      "group": "geography",
+      "ids": [
+        "art-src-plaque"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "map-only"
+    },
+    {
+      "host": "www.institut-lumiere.org",
+      "suffix": "institut-lumiere.org",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "science-src-paris",
+        "science-src-grand-cafe",
+        "institutions-src-lumiere",
+        "address-lumiere"
+      ],
+      "access": {
+        "indexed": 1,
+        "pdf": 1,
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.kunstkamera.ru",
+      "suffix": "kunstkamera.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "walk-src-kunst"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.letopis.msu.ru",
+      "suffix": "letopis.msu.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "institutions-src-msu-2"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.litnasledstvo.imli.ru",
+      "suffix": "litnasledstvo.imli.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "painting-src-perov"
+      ],
+      "access": {
+        "indexed": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.loc.gov",
+      "suffix": "loc.gov",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "letters-src-memoirs",
+        "state-src-map",
+        "state-src-simpson",
+        "state-src-suezphoto",
+        "state-src-transmap",
+        "state-src-translong",
+        "institutions-src-loc",
+        "institutions-src-loc-2",
+        "address-loc"
+      ],
+      "access": {
+        "indexed": 6,
+        "opened": 3
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.lootedart.com",
+      "suffix": "lootedart.com",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "painting-src-parc"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.lyon.fr",
+      "suffix": "lyon.fr",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "science-src-lyon"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.maisonsvictorhugo.paris.fr",
+      "suffix": "maisonsvictorhugo.paris.fr",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-hugo",
+        "letters-src-lookout",
+        "address-hugo"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.maly.ru",
+      "suffix": "maly.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "walk-src-maly",
+        "walk-src-maly-address"
+      ],
+      "access": {
+        "opened": 1,
+        "indexed": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.mariinsky.ru",
+      "suffix": "mariinsky.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-glinka",
+        "letters-src-history",
+        "letters-src-opera",
+        "letters-src-swan-stages",
+        "institutions-src-mariinsky"
+      ],
+      "access": {
+        "opened": 2,
+        "indexed": 3
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.marmottan.fr",
+      "suffix": "marmottan.fr",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "art-src-impression",
+        "institutions-src-marmottan",
+        "address-marmottan"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.md.spb.ru",
+      "suffix": "md.spb.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-omsk",
+        "letters-src-tour",
+        "address-dostoevsky"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.metmuseum.org",
+      "suffix": "metmuseum.org",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-peale",
+        "letters-src-jennings",
+        "institutions-src-met",
+        "institutions-src-parc",
+        "institutions-src-parc-diff",
+        "institutions-src-parc-tour",
+        "address-met"
+      ],
+      "access": {
+        "opened": 7
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.moma.org",
+      "suffix": "moma.org",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "art-src-loan",
+        "art-src-starry",
+        "institutions-src-moma",
+        "address-moma"
+      ],
+      "access": {
+        "opened": 4
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.mos.ru",
+      "suffix": "mos.ru",
+      "verdict": "unknown",
+      "group": "context",
+      "ids": [
+        "institutions-geo-msu",
+        "walk-src-kadashi",
+        "walk-src-opekushin",
+        "walk-src-wedding",
+        "walk-src-stage-print"
+      ],
+      "access": {
+        "pdf": 5
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.mosgorsad.ru",
+      "suffix": "mosgorsad.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "letters-src-garden"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.musee-orsay.fr",
+      "suffix": "musee-orsay.fr",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "art-src-bronze",
+        "collectors-ors",
+        "institutions-src-pushkin-museum-3",
+        "institutions-src-orsay"
+      ],
+      "access": {
+        "opened": 4
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.musee-rodin.fr",
+      "suffix": "musee-rodin.fr",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "institutions-src-rodin"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.museumpushkin.ru",
+      "suffix": "museumpushkin.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-lyceum",
+        "letters-src-last",
+        "letters-src-memorial",
+        "institutions-src-pushkin-apartment",
+        "address-pushkin-apartment"
+      ],
+      "access": {
+        "indexed": 3,
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.nationalgallery.org.uk",
+      "suffix": "nationalgallery.org.uk",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "art-src-temeraire",
+        "art-src-egerton",
+        "institutions-src-national-gallery",
+        "painting-src-newcastle"
+      ],
+      "access": {
+        "opened": 4
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.newestmuseum.ru",
+      "suffix": "newestmuseum.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "collectors-new-b",
+        "collectors-new-m",
+        "collectors-year"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.openstreetmap.org",
+      "suffix": "openstreetmap.org",
+      "verdict": "unknown",
+      "group": "geography",
+      "ids": [
+        "collectors-geo-rg",
+        "collectors-geo-gm",
+        "institutions-geo-british-museum",
+        "institutions-geo-abramtsevo",
+        "institutions-geo-dostoevsky",
+        "institutions-geo-darwin",
+        "institutions-geo-ri",
+        "institutions-geo-curie",
+        "institutions-geo-pasteur",
+        "institutions-geo-pushkin-apartment",
+        "institutions-geo-lumiere",
+        "institutions-geo-carnavalet",
+        "institutions-geo-telecom",
+        "institutions-geo-cnam",
+        "institutions-geo-dickens",
+        "institutions-geo-wien",
+        "institutions-geo-hugo"
+      ],
+      "access": {
+        "manual": 17
+      },
+      "action": "map-only"
+    },
+    {
+      "host": "www.paris.fr",
+      "suffix": "paris.fr",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "address-monceau"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.parismuseescollections.paris.fr",
+      "suffix": "parismuseescollections.paris.fr",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-miserables",
+        "letters-src-attic"
+      ],
+      "access": {
+        "indexed": 2
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.parlament.gv.at",
+      "suffix": "parlament.gv.at",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "state-src-vien48",
+        "state-src-vienend"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.pasteur.fr",
+      "suffix": "pasteur.fr",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "science-src-mech",
+        "science-src-mech-paris",
+        "science-src-pasteur",
+        "science-src-patent",
+        "institutions-src-pasteur"
+      ],
+      "access": {
+        "opened": 5
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.philharmonia.spb.ru",
+      "suffix": "philharmonia.spb.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-gallery",
+        "letters-src-five"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.prlib.ru",
+      "suffix": "prlib.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "science-src-mend",
+        "science-src-ant",
+        "science-src-ant-dep",
+        "science-src-ant-book",
+        "science-src-ant-atlas",
+        "science-src-kru",
+        "science-src-kruvol",
+        "science-src-kru-macao",
+        "science-src-lobref",
+        "letters-src-lyceum-day",
+        "letters-src-duel",
+        "letters-src-paris",
+        "letters-src-dostoevsky",
+        "letters-src-crime",
+        "letters-src-sakhalin",
+        "letters-src-quarantine",
+        "letters-src-crimea",
+        "letters-src-tobolsk",
+        "state-src-icememo",
+        "state-src-kaz",
+        "state-src-peter",
+        "state-src-poltmem",
+        "state-src-council",
+        "state-src-councilms",
+        "state-src-draft",
+        "state-src-crimea",
+        "state-src-sev",
+        "state-src-serf",
+        "state-src-serfdoc",
+        "state-src-zem",
+        "state-src-zemdoc",
+        "state-src-jud",
+        "state-src-juddoc",
+        "state-src-trans",
+        "state-src-calendar",
+        "state-src-redemption",
+        "state-src-ussuri",
+        "state-src-poltday",
+        "state-src-print",
+        "state-src-regulations",
+        "state-src-post",
+        "institutions-src-russian-museum",
+        "institutions-src-shm",
+        "institutions-src-shm-3",
+        "institutions-src-rsl",
+        "institutions-src-msu",
+        "institutions-src-bolshoi",
+        "institutions-src-rgo",
+        "institutions-src-kremlin-2",
+        "walk-src-unveiling",
+        "walk-src-market",
+        "walk-src-rossi",
+        "walk-src-december",
+        "walk-src-peter",
+        "walk-src-bianki",
+        "walk-src-bianki-group",
+        "walk-src-quay",
+        "walk-src-palace"
+      ],
+      "access": {
+        "indexed": 46,
+        "variant": 1,
+        "opened": 11
+      },
+      "action": "existing"
+    },
+    {
+      "host": "www.pushkinland.ru",
+      "suffix": "pushkinland.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-godunov"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.pushkinmuseum.ru",
+      "suffix": "pushkinmuseum.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "walk-src-arbat"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.rigb.org",
+      "suffix": "rigb.org",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "science-src-ring",
+        "science-src-lab",
+        "institutions-src-ri",
+        "address-ri"
+      ],
+      "access": {
+        "opened": 4
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.routecrivains.fr",
+      "suffix": "routecrivains.fr",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "letters-src-bougival-map"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.royal.uk",
+      "suffix": "royal.uk",
+      "verdict": "unknown",
+      "group": "context",
+      "ids": [
+        "exam-src-edd"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.rsl.ru",
+      "suffix": "rsl.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "art-src-gift",
+        "letters-src-gospel",
+        "institutions-src-rsl-2",
+        "walk-src-mitreiter"
+      ],
+      "access": {
+        "opened": 4
+      },
+      "action": "existing"
+    },
+    {
+      "host": "www.runcity.org",
+      "suffix": "runcity.org",
+      "verdict": "unknown",
+      "group": "geography",
+      "ids": [
+        "science-src-kaluga-map"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "map-only"
+    },
+    {
+      "host": "www.rustelecom-museum.ru",
+      "suffix": "rustelecom-museum.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "institutions-src-telecom"
+      ],
+      "access": {
+        "indexed": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.sechenov.ru",
+      "suffix": "sechenov.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "science-src-sech"
+      ],
+      "access": {
+        "indexed": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.senato.it",
+      "suffix": "senato.it",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "state-src-ita",
+        "state-src-rome",
+        "state-src-italaw"
+      ],
+      "access": {
+        "opened": 2,
+        "indexed": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.sevmuseum.ru",
+      "suffix": "sevmuseum.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "science-src-pirog"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.sfsymphony.org",
+      "suffix": "sfsymphony.org",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "letters-src-pictures"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.smolensklib.ru",
+      "suffix": "smolensklib.ru",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "science-src-surgery-address"
+      ],
+      "access": {
+        "indexed": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.sobory.ru",
+      "suffix": "sobory.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "state-src-geo-msk"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.suezcanal.gov.eg",
+      "suffix": "suezcanal.gov.eg",
+      "verdict": "unknown",
+      "group": "context",
+      "ids": [
+        "state-src-suez"
+      ],
+      "access": {
+        "variant": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.tg-m.ru",
+      "suffix": "tg-m.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "art-src-ivanov-brother"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.tretyakovgallery.ru",
+      "suffix": "tretyakovgallery.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "art-src-tretyakov",
+        "institutions-src-tretyakov",
+        "institutions-src-tretyakov-2",
+        "walk-src-lavrushin",
+        "walk-src-tolmachi"
+      ],
+      "access": {
+        "opened": 5
+      },
+      "action": "existing"
+    },
+    {
+      "host": "www.tretyakovgallerymagazine.ru",
+      "suffix": "tretyakovgallerymagazine.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "art-src-repin-letter"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.turismoroma.it",
+      "suffix": "turismoroma.it",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "letters-src-rome"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.ucl.ac.uk",
+      "suffix": "ucl.ac.uk",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "art-src-turner"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.wienmuseum.at",
+      "suffix": "wienmuseum.at",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "institutions-src-wien",
+        "institutions-src-wien-2",
+        "address-wien"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "www.ypmuseum.ru",
+      "suffix": "ypmuseum.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-house",
+        "institutions-geo-yasnaya"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "xn--d1ashm6d.xn--p1ai",
+      "suffix": "xn--d1ashm6d.xn--p1ai",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "exam-src-vprorder"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "yandex.com",
+      "suffix": "yandex.com",
+      "verdict": "unknown",
+      "group": "geography",
+      "ids": [
+        "letters-src-rask-map",
+        "letters-src-klin-geo",
+        "letters-src-zag-geo",
+        "letters-src-stone-geo",
+        "letters-src-nik-geo",
+        "letters-src-py-geo",
+        "walk-src-sonya-pin"
+      ],
+      "access": {
+        "opened": 7
+      },
+      "action": "map-only"
+    },
+    {
+      "host": "yandex.tj",
+      "suffix": "yandex.tj",
+      "verdict": "unknown",
+      "group": "geography",
+      "ids": [
+        "letters-src-pawn-map"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "map-only"
+    },
+    {
+      "host": "ypmuseum.ru",
+      "suffix": "ypmuseum.ru",
+      "verdict": "unknown",
+      "group": "collections",
+      "ids": [
+        "letters-src-kuz",
+        "letters-src-volkonsky",
+        "institutions-src-yasnaya",
+        "institutions-src-yasnaya-2"
+      ],
+      "access": {
+        "opened": 4
+      },
+      "action": "candidate"
+    }
+  ]
+}

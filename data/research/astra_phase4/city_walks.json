@@ -1,0 +1,2162 @@
+{
+  "version": "1.0",
+  "module": "city_walks",
+  "sources": [
+    {
+      "id": "walk-src-mitreiter",
+      "title": "РГБ. Царственный лев в экстерьере и интерьерах Дома Пашкова",
+      "locator": "Список, № 2. Фотоальбом Т. А. Митрейтера, Москва, [1881], [22] л. Квадратные скобки сохраняют датировку каталога.",
+      "url": "https://www.rsl.ru/news/carstvennyy-lev-doma-pashkova",
+      "access": "opened"
+    },
+    {
+      "id": "walk-src-interiors",
+      "title": "НЭБ. Московский публичный и Румянцевский музеи. Фотоальбом",
+      "locator": "РГБ, rsl01007555677. Просмотрщик требует JavaScript. Описание издания сверено по ссылке РГБ, отдельные листы требуют просмотра.",
+      "url": "https://viewer.rusneb.ru/ru/rsl01007555677?page=1&rotate=0&theme=white",
+      "access": "variant"
+    },
+    {
+      "id": "walk-src-konyushni",
+      "title": "ГМИИ. 125 лет со дня закладки музея на Колымажном дворе",
+      "locator": "Абзацы о конкурсе, земле и закладке, иллюстрации и публикация дневника И. В. Цветаева, с. 57–74.",
+      "url": "https://pushkinmuseum.art/news/archive/2023/08/28/index.php?lang=de",
+      "access": "opened"
+    },
+    {
+      "id": "walk-src-lavrushin",
+      "title": "ГТГ. Здание в Лаврушинском переулке",
+      "locator": "Пристройки 1873 и 1882 годов, эскиз В. М. Васнецова, иллюстрация с экспозицией 1898 года.",
+      "url": "https://www.tretyakovgallery.ru/about/history/zdanie-v-lavrushinskom-pereulke/",
+      "access": "opened"
+    },
+    {
+      "id": "walk-src-kadashi",
+      "title": "Москва. Храм Воскресения Христова в Кадашах",
+      "locator": "Городское издание MOS2017, лист PDF 89. Адрес и устройство храма.",
+      "url": "https://www.mos.ru/upload/documents/files/2599/MOS2017_web.pdf#page=89",
+      "access": "pdf"
+    },
+    {
+      "id": "walk-src-tolmachi",
+      "title": "ГТГ. Музей-храм Святителя Николая в Толмачах",
+      "locator": "Адрес, условия посещения и связь с галереей.",
+      "url": "https://www.tretyakovgallery.ru/for-visitors/museums/muzey-khram-svyatitelya-nikolaya-v-tolmachakh/",
+      "access": "opened"
+    },
+    {
+      "id": "walk-src-unveiling",
+      "title": "Президентская библиотека. Открытие памятника Пушкину в Москве",
+      "locator": "№ 31. А. Бауман по наброску Н. Чехова, 1880. Открытка 1963 года, доступ в электронных читальных залах.",
+      "url": "https://www.prlib.ru/item/771790",
+      "access": "indexed"
+    },
+    {
+      "id": "walk-src-opekushin",
+      "title": "Москва. Памятник А. С. Пушкину",
+      "locator": "Городское издание MOS2017, лист PDF 98. Первоначальная установка и перенос.",
+      "url": "https://www.mos.ru/upload/documents/files/2599/MOS2017_web.pdf#page=98",
+      "access": "pdf"
+    },
+    {
+      "id": "walk-src-wedding",
+      "title": "Москва. Атлас объектов культурного наследия",
+      "locator": "Лист PDF 242, № 1061. Большая Никитская, 36, стр. 1. Помета о венчании.",
+      "url": "https://www.mos.ru/upload/documents/files/2158/ATLASOBEKTOVKYLTYRNOGONASLEDIYa.pdf#page=242",
+      "access": "pdf"
+    },
+    {
+      "id": "walk-src-khitrovo",
+      "title": "Государственный музей А. С. Пушкина. Мемориальная квартира на Арбате",
+      "locator": "Договор найма у Хитрово, храм и семейная жизнь в 1831 году.",
+      "url": "https://old.pushkinmuseum.ru/?q=content%2Fmemorialnaya-kvartira-pushkina-na-arbate",
+      "access": "opened"
+    },
+    {
+      "id": "walk-src-arbat",
+      "title": "Государственный музей А. С. Пушкина. Арбат, 53",
+      "locator": "Этажи, макет владения и воссоздание интерьеров квартиры.",
+      "url": "https://www.pushkinmuseum.ru/filialy/memorialnaya-kvartira-a-s-pushkina-na-arbate/",
+      "access": "opened"
+    },
+    {
+      "id": "walk-src-maly",
+      "title": "Малый театр. История здания",
+      "locator": "Первый спектакль на Петровской площади в 1824 году. Перестройка О. И. Бове.",
+      "url": "https://www.maly.ru/pages?name=zdanie",
+      "access": "opened"
+    },
+    {
+      "id": "walk-src-maly-address",
+      "title": "Малый театр. Адреса",
+      "locator": "Основная сцена, Театральный проезд, 1.",
+      "url": "https://www.maly.ru/address",
+      "access": "indexed"
+    },
+    {
+      "id": "walk-src-stage-print",
+      "title": "Москва. Избранные виды Москвы. Большой театр и новая площадь",
+      "locator": "Лист PDF 92. Гравюра Д. Аркадьева, по подписи из путеводителя 1824 года. Дата пожара в сопроводительном тексте сомнительна, не используется.",
+      "url": "https://www.mos.ru/upload/documents/files/5226/IZBRANNIEVIDIMOSKVI.pdf#page=92",
+      "access": "pdf"
+    },
+    {
+      "id": "walk-src-sherwood",
+      "title": "ГИМ. Проект «Отечество». Фасад на Красную площадь",
+      "locator": "В. О. Шервуд, А. А. Семёнов, 1875. ИР 9749, ГИМ 95945/261, архитектурная графика.",
+      "url": "https://catalog.shm.ru/entity/OBJECT/1720634?attribute=like_predm&entityId=1720444&entityType=OBJECT&index=2&paginator=entity-set",
+      "access": "indexed"
+    },
+    {
+      "id": "walk-src-intercession",
+      "title": "ГИМ. Храм Василия Блаженного",
+      "locator": "Адрес, музейный комплекс. Собор Покрова Пресвятой Богородицы на Рву.",
+      "url": "https://shm.ru/museum/hvb/?sa=X",
+      "access": "opened"
+    },
+    {
+      "id": "walk-src-market",
+      "title": "Президентская библиотека. Сенной рынок в Санкт-Петербурге",
+      "locator": "РГИА, ф. 1293, оп. 169, д. 1343. Каталожная дата 1879, в примечании также «б/д», на обороте штамп Е. Ф. Феофанова.",
+      "url": "https://www.prlib.ru/item/1029338",
+      "access": "indexed"
+    },
+    {
+      "id": "walk-src-ascension",
+      "title": "Мостотрест. Вознесенский мост в Санкт-Петербурге",
+      "locator": "Положение, год открытия современной конструкции, стилизация фонарей.",
+      "url": "https://mostotrest-spb.ru/bridges/voznesenskij",
+      "access": "opened"
+    },
+    {
+      "id": "walk-src-cathedral",
+      "title": "Государственный музей «Исаакиевский собор». История возведения",
+      "locator": "1818–1858. Проект О. Монферрана и строительство.",
+      "url": "https://www.cathedral.ru/ru/isaac/building",
+      "access": "opened"
+    },
+    {
+      "id": "walk-src-rossi",
+      "title": "Президентская библиотека. Проект фасада зданий Синода и Сената",
+      "locator": "Карл Росси, план фасада, один лист. Аннотация к строительству 1829–1834 годов.",
+      "url": "https://www.prlib.ru/item/361128",
+      "access": "indexed"
+    },
+    {
+      "id": "walk-src-december",
+      "title": "Президентская библиотека. Книжные раритеты к 189-й годовщине восстания декабристов",
+      "locator": "Вступление. Дата по двум стилям, Сенатская площадь, официальные и мемуарные свидетельства.",
+      "url": "https://www.prlib.ru/news/658816",
+      "access": "opened"
+    },
+    {
+      "id": "walk-src-peter",
+      "title": "Президентская библиотека. Об истории создания «Медного всадника»",
+      "locator": "Открытие на Сенатской площади в 1782 году, бронза и литературное название.",
+      "url": "https://www.prlib.ru/news/2052742",
+      "access": "indexed"
+    },
+    {
+      "id": "walk-src-bianki",
+      "title": "Президентская библиотека. И. К. Бианки. Вид на Сенатскую площадь",
+      "locator": "Репродукция. Каталог выставки «Иван Бианки — первый светописец Петербурга», Санкт-Петербург, 2005, с. 106. Год съёмки не уточнён.",
+      "url": "https://www.prlib.ru/item/324230",
+      "access": "indexed"
+    },
+    {
+      "id": "walk-src-bianki-group",
+      "title": "Президентская библиотека. Фотографии Санкт-Петербурга И. К. Бианки",
+      "locator": "Групповая датировка подборки 1852–1855. Отдельный вид Сенатской площади следует сверять по каталогу.",
+      "url": "https://www.prlib.ru/section/1157378",
+      "access": "indexed"
+    },
+    {
+      "id": "walk-src-quay",
+      "title": "Президентская библиотека. Проект гранитной набережной по Васильевскому острову",
+      "locator": "РГИА, ф. 1487, оп. 4, д. 54. План, фасад, разрез. 1831, 1 л.",
+      "url": "https://www.prlib.ru/item/1029988",
+      "access": "opened"
+    },
+    {
+      "id": "walk-src-sphinx",
+      "title": "Русский музей. М. Н. Воробьёв. Набережная Невы у Академии художеств",
+      "locator": "Ж-5122. Дневной вид пристани с египетскими сфинксами, 1835. Различать с парным ночным видом ГТГ.",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/zh-5122/index.php?lang=ru",
+      "access": "opened"
+    },
+    {
+      "id": "walk-src-kunst",
+      "title": "МАЭ РАН. Кунсткамера. Контакты",
+      "locator": "Университетская набережная, 3. Справочная информация и порядок обращения в архив.",
+      "url": "https://www.kunstkamera.ru/museums_structure/kontakty/",
+      "access": "opened"
+    },
+    {
+      "id": "walk-src-anichkov",
+      "title": "Мостотрест. 185-летний юбилей Аничкова моста",
+      "locator": "В. С. Садовников, 1830. Реконструкция 1841 года. Вид 1896 года с рельсами конки.",
+      "url": "https://mostotrest-spb.ru/jubilees/anichkov-most-105",
+      "access": "opened"
+    },
+    {
+      "id": "walk-src-palace",
+      "title": "Президентская библиотека. Дворцовая площадь в Петербурге",
+      "locator": "РГИА, ф. 1293, оп. 169, д. 3052. Н. А. Козлов, Л. Н. Зверинцев. Фотография, 1888, 1 л.",
+      "url": "https://www.prlib.ru/item/1028136",
+      "access": "indexed"
+    },
+    {
+      "id": "walk-src-sonya",
+      "title": "Культура.РФ. По следам «Преступления и наказания»",
+      "locator": "Раздел о набережной канала Грибоедова, 73. Тупой угол здания, версия литературного маршрута.",
+      "url": "https://www.culture.ru/materials/253229/po-sledam-prestupleniya-i-nakazaniya",
+      "access": "indexed"
+    },
+    {
+      "id": "walk-src-sonya-pin",
+      "title": "Яндекс Карты. Набережная канала Грибоедова, 73",
+      "locator": "Казначейская улица, 13. Координаты дома, без вывода о литературной атрибуции.",
+      "url": "https://yandex.com/maps/2/saint-petersburg/house/naberezhnaya_kanala_griboyedova_73/Z0kYdQZgTUQCQFtjfXVzd3hnbQ%3D%3D/inside/",
+      "access": "opened"
+    },
+    {
+      "id": "walk-src-synod",
+      "title": "Президентская библиотека. Возведение и открытие ансамбля",
+      "locator": "Снос Сената в 1829 году, работа с 1834 года и завершение в 1835-м. Два документальных фрагмента 1874 года.",
+      "url": "https://static.prlib.ru/senat_sinod/02-02.html",
+      "access": "opened"
+    },
+    {
+      "id": "walk-src-davydov",
+      "title": "Русский музей. А. П. Давыдов. Открытие монумента Петру I",
+      "locator": "Виртуальная выставка о Петре I. Р-8043, 1782, бумага, бистр. В соседней записи медаль Мед.А.-1255.",
+      "url": "https://rusmuseumvrm.ru/online_resources/art_gallery/petr_i/index.php?p=0&page=3&ps=100&show=asc&t=0",
+      "access": "indexed"
+    },
+    {
+      "id": "walk-src-frentz",
+      "title": "Русский музей. Р. Р. Френц. Декабристы",
+      "locator": "Инв. РС-1825. Эскиз 1920 года. Номер и год создания имеют разное значение.",
+      "url": "https://rusmuseumvrm.ru/data/collections/drawings/rs-1825/index.php",
+      "access": "indexed"
+    }
+  ],
+  "places": [
+    {
+      "id": "walk-kadashi",
+      "address": "Москва, 2-й Кадашевский переулок, 7",
+      "geo": {
+        "lat": 55.74346,
+        "lon": 37.62213,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Воскресение Христово в Кадашах",
+        "en": "Resurrection Church in Kadashi"
+      },
+      "text": {
+        "ru": "Двухъярусное здание соединило части старой церкви и новую постройку XVII века. Сопоставьте каменный низ с пятью главами.",
+        "en": "The two-storey church incorporates parts of an older building into a seventeenth-century design. Compare the masonry base and the five domes."
+      },
+      "sources": [
+        "walk-src-kadashi"
+      ],
+      "links": [
+        "inst-tretyakov"
+      ],
+      "grade": "S"
+    },
+    {
+      "id": "walk-tolmachi",
+      "address": "Москва, Малый Толмачевский переулок, 9",
+      "geo": {
+        "lat": 55.7408,
+        "lon": 37.6204,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Никола в Толмачах",
+        "en": "St Nicholas in Tolmachi"
+      },
+      "text": {
+        "ru": "Храм помогает найти на плане южную сторону дома Третьяковых. Новые залы росли в его сторону.",
+        "en": "The church marks the south side of the Tretyakov house on a plan. The first extension grew in this direction."
+      },
+      "sources": [
+        "walk-src-tolmachi",
+        "walk-src-lavrushin"
+      ],
+      "links": [
+        "inst-tretyakov"
+      ],
+      "grade": "S"
+    },
+    {
+      "id": "walk-maly",
+      "address": "Москва, Театральный проезд, 1",
+      "geo": {
+        "lat": 55.75995,
+        "lon": 37.6204,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Малый театр. Главная сцена",
+        "en": "Maly Theatre. Main stage"
+      },
+      "text": {
+        "ru": "Дом купца Варгина Бове перестроил для драматической труппы. В 1824 году она дала здесь первый спектакль.",
+        "en": "Bové converted merchant Vargin’s building for the drama company, which gave its first performance here in 1824."
+      },
+      "sources": [
+        "walk-src-maly",
+        "walk-src-maly-address"
+      ],
+      "links": [
+        "inst-bolshoi"
+      ],
+      "grade": "S"
+    },
+    {
+      "id": "walk-intercession",
+      "address": "Москва, Красная площадь, 7",
+      "geo": {
+        "lat": 55.7525,
+        "lon": 37.62306,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Покровский собор на Рву",
+        "en": "Cathedral of the Intercession on the Moat"
+      },
+      "text": {
+        "ru": "Храм Василия Блаженного легко узнать по ритму глав. В музейной записи найдите полное посвящение собора.",
+        "en": "The pattern of domes identifies St Basil’s. Find the cathedral’s full dedication in the museum entry."
+      },
+      "sources": [
+        "walk-src-intercession"
+      ],
+      "links": [
+        "inst-shm",
+        "art-streltsy"
+      ],
+      "grade": "S"
+    },
+    {
+      "id": "walk-pushkin-statue",
+      "address": "Москва, Пушкинская площадь, памятник А. С. Пушкину",
+      "geo": {
+        "lat": 55.76533,
+        "lon": 37.60547,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Памятник Пушкину на площади",
+        "en": "Pushkin monument on the square"
+      },
+      "text": {
+        "ru": "Сегодня фигура работы Опекушина стоит на площади. При открытии её видели с другой стороны Тверской.",
+        "en": "Opekushin’s figure now stands on the square. At the unveiling it stood across Tverskaya."
+      },
+      "sources": [
+        "walk-src-opekushin",
+        "walk-src-unveiling"
+      ],
+      "links": [
+        "letters-pushkin"
+      ],
+      "grade": "S"
+    },
+    {
+      "id": "walk-wedding",
+      "address": "Москва, Большая Никитская улица, 36, стр. 1",
+      "geo": {
+        "lat": 55.75772,
+        "lon": 37.59567,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Большое Вознесение у Никитских ворот",
+        "en": "Great Ascension at Nikitsky Gate"
+      },
+      "text": {
+        "ru": "В атласе культурного наследия история здания и венчание Пушкина с Натальей Гончаровой записаны в одной строке. Годы различаются.",
+        "en": "The heritage atlas puts the church and Pushkin’s marriage to Natalia Goncharova in the same row. The years differ."
+      },
+      "sources": [
+        "walk-src-wedding",
+        "walk-src-khitrovo"
+      ],
+      "links": [
+        "letters-pushkin"
+      ],
+      "grade": "S"
+    },
+    {
+      "id": "walk-arbat",
+      "address": "Москва, улица Арбат, 53",
+      "geo": {
+        "lat": 55.7475,
+        "lon": 37.5858,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Квартира Пушкиных на Арбате",
+        "en": "The Pushkins’ Arbat apartment"
+      },
+      "text": {
+        "ru": "Молодая семья жила в съёмной квартире в доме Хитрово. В музее можно сопоставить макет владения и реконструкцию комнат.",
+        "en": "The young couple rented rooms in the Khitrovo house. The museum offers a model of the property and reconstructed interiors."
+      },
+      "sources": [
+        "walk-src-arbat",
+        "walk-src-khitrovo"
+      ],
+      "links": [
+        "letters-pushkin",
+        "letters-boris-edition"
+      ],
+      "grade": "S"
+    },
+    {
+      "id": "walk-isaac",
+      "address": "Санкт-Петербург, Исаакиевская площадь, Исаакиевский собор",
+      "geo": {
+        "lat": 59.9341,
+        "lon": 30.3061,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Исаакиевский собор",
+        "en": "St Isaac’s Cathedral"
+      },
+      "text": {
+        "ru": "С северной стороны собора можно сопоставить сроки строительства и момент, когда на соседнюю площадь вышли декабристы.",
+        "en": "From the cathedral’s north side compare the building period with the date of the Decembrists’ gathering on the neighbouring square."
+      },
+      "sources": [
+        "walk-src-cathedral",
+        "walk-src-december"
+      ],
+      "links": [
+        "walk-senate-arch"
+      ],
+      "grade": "S"
+    },
+    {
+      "id": "walk-senate-arch",
+      "address": "Санкт-Петербург, Галерная улица, арка Сената и Синода",
+      "geo": {
+        "lat": 59.93554,
+        "lon": 30.3013,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Арка Сената и Синода",
+        "en": "Arch of the Senate and Synod"
+      },
+      "text": {
+        "ru": "Арка связывает два корпуса над Галерной улицей. Проследите в проекте Росси, где повторяются группы колонн.",
+        "en": "The arch joins two blocks over Galernaya Street. Trace the groups of columns across Rossi’s design."
+      },
+      "sources": [
+        "walk-src-rossi"
+      ],
+      "links": [
+        "walk-rider"
+      ],
+      "grade": "S"
+    },
+    {
+      "id": "walk-rider",
+      "address": "Санкт-Петербург, Сенатская площадь, памятник Петру I",
+      "geo": {
+        "lat": 59.93639,
+        "lon": 30.3022,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Медный всадник на Сенатской площади",
+        "en": "The Bronze Horseman on Senate Square"
+      },
+      "text": {
+        "ru": "В названии, закреплённом поэмой, звучит слово «медный». Отлита фигура из бронзы.",
+        "en": "Pushkin’s Russian title evokes copper. The figure itself was cast in bronze."
+      },
+      "sources": [
+        "walk-src-peter",
+        "letters-src-horse"
+      ],
+      "links": [
+        "letters-horseman",
+        "state-peter"
+      ],
+      "grade": "S"
+    },
+    {
+      "id": "walk-sonya",
+      "address": "Санкт-Петербург, набережная канала Грибоедова, 73",
+      "geo": {
+        "lat": 59.926449,
+        "lon": 30.310415,
+        "precision": "building",
+        "grade": "S"
+      },
+      "title": {
+        "ru": "Предполагаемый «дом Сони»",
+        "en": "A proposed house for Sonya"
+      },
+      "text": {
+        "ru": "Угол на Казначейской, 13, можно проверить на карте. Связь с комнатой Сони Мармеладовой предложена читателями.",
+        "en": "The corner at 13 Kaznacheyskaya is mapped. Its identification with Sonya Marmeladova’s room is a reading of the novel."
+      },
+      "sources": [
+        "walk-src-sonya",
+        "walk-src-sonya-pin"
+      ],
+      "links": [
+        "letters-crime"
+      ],
+      "grade": "U",
+      "basis": "reconstruction"
+    },
+    {
+      "id": "walk-kunst",
+      "address": "Санкт-Петербург, Университетская набережная, 3",
+      "geo": {
+        "lat": 59.94154,
+        "lon": 30.30449,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Кунсткамера. Адрес архива",
+        "en": "Kunstkamera. Address of the archive"
+      },
+      "text": {
+        "ru": "У Музея антропологии и этнографии есть отдельный порядок обращения в архив. Составьте запрос с годом и типом разыскиваемого документа.",
+        "en": "The Museum of Anthropology and Ethnography explains how to contact its archive. Draft a request specifying a year and document type."
+      },
+      "sources": [
+        "walk-src-kunst"
+      ],
+      "links": [
+        "inst-spbu"
+      ],
+      "grade": "S"
+    },
+    {
+      "id": "walk-anichkov",
+      "address": "Санкт-Петербург, Невский проспект, Аничков мост через Фонтанку",
+      "geo": {
+        "lat": 59.9333,
+        "lon": 30.3433,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Аничков мост",
+        "en": "Anichkov Bridge"
+      },
+      "text": {
+        "ru": "На берегу Фонтанки фигуры людей с конями читаются издали. Вблизи на перилах проступает морской мир из чугуна.",
+        "en": "The men and horses on the Fontanka stand out from afar. Up close a marine world emerges in the cast-iron railings."
+      },
+      "sources": [
+        "walk-src-anichkov"
+      ],
+      "links": [
+        "art-unknown"
+      ],
+      "grade": "S"
+    }
+  ],
+  "walking_routes": [
+    {
+      "id": "walk-volkhonka",
+      "mode": "walk",
+      "minutes": 40,
+      "city": "moscow",
+      "exhibit": "collectors-boulevard",
+      "steps": [
+        {
+          "place": "art-moscow",
+          "minutes": 8,
+          "title": {
+            "ru": "Холст на холме",
+            "en": "A canvas on the hill"
+          },
+          "text": {
+            "ru": "Посмотрите на Дом Пашкова со стороны Моховой. В бывшем особняке «Явление Христа народу» стало основой музейного отдела живописи.",
+            "en": "Look up from Mokhovaya at the Pashkov House. Ivanov’s Appearance of Christ formed the nucleus of the museum’s painting department in this former mansion."
+          },
+          "prompt": {
+            "ru": "Как установить, что картина здесь была?",
+            "en": "How do we know the painting was here?"
+          },
+          "answer": {
+            "ru": "Совместите извещение о даре с первым отчётом музея. Сегодня Инв.8016 относится к ГТГ.",
+            "en": "Pair the gift notice with the museum’s first report. Today Инв.8016 belongs to the Tretyakov Gallery."
+          },
+          "sources": [
+            "art-src-gift",
+            "art-src-opening",
+            "art-src-appearance",
+            "walk-src-mitreiter"
+          ],
+          "links": [
+            "art-appearance",
+            "art-trail-appearance"
+          ],
+          "grade": "S"
+        },
+        {
+          "place": "collectors-house",
+          "minutes": 13,
+          "title": {
+            "ru": "Кто открывал двери",
+            "en": "Who opened the doors"
+          },
+          "text": {
+            "ru": "По Знаменке дойдите до Большого Знаменского переулка. Отметьте особняк Щукина на карте и сопоставьте его воскресенья с домом Морозова на Пречистенке.",
+            "en": "Follow Znamenka to Bolshoy Znamensky Lane. Locate Shchukin’s mansion and compare his Sundays with Morozov’s home on Prechistenka."
+          },
+          "prompt": {
+            "ru": "Кто сам проводил экскурсии с 1909 года?",
+            "en": "Who led tours in person from 1909?"
+          },
+          "answer": {
+            "ru": "Щукин. Эта остановка объясняет доступ к частной коллекции. У «Бульвара Капуцинок» другой владелец.",
+            "en": "Shchukin. This stop explains access to a private collection. The Boulevard des Capucines had a different owner."
+          },
+          "sources": [
+            "collectors-sh",
+            "collectors-mor",
+            "collectors-old"
+          ],
+          "links": [],
+          "grade": "S"
+        },
+        {
+          "place": "inst-pushkin-museum",
+          "minutes": 10,
+          "title": {
+            "ru": "Кто заказал музей",
+            "en": "Who commissioned the museum"
+          },
+          "text": {
+            "ru": "Выйдите на Волхонку к колоннам дома 12. Прочтите историю конкурса. Художник на этикетке, архитектор и заказчик оставляют разные следы. Дата на карточке относится к закладке здания.",
+            "en": "Head for the columns at 12 Volkhonka. Read the competition history. The painter on a label, the architect and the client leave different records. The date marks the foundation ceremony."
+          },
+          "prompt": {
+            "ru": "Кому требовался учебный музей скульптуры?",
+            "en": "Who needed a teaching museum of sculpture?"
+          },
+          "answer": {
+            "ru": "Московскому университету. Цветаев добивался строительства, проект подготовил Клейн.",
+            "en": "Moscow University. Tsvetaev campaigned for its construction and Klein drew up the design."
+          },
+          "sources": [
+            "walk-src-konyushni",
+            "institutions-src-pushkin-museum"
+          ],
+          "links": [
+            "inst-msu"
+          ],
+          "grade": "S",
+          "date": {
+            "os": "1898-08-17",
+            "ns": "1898-08-29"
+          }
+        },
+        {
+          "place": "collectors-gallery",
+          "minutes": 9,
+          "title": {
+            "ru": "Париж за соседней дверью",
+            "en": "Paris next door"
+          },
+          "text": {
+            "ru": "У дома 14 откройте список работ зала 14. Поверните телефон горизонтально и сравните балкон в московской версии Моне с вертикальным холстом из Канзас-Сити.",
+            "en": "At number 14 open the list for room 14. Turn your phone sideways and compare the balcony in the Moscow Monet with the upright Kansas City canvas."
+          },
+          "prompt": {
+            "ru": "Какое сочетание отличает московскую картину?",
+            "en": "Which two details identify the Moscow picture?"
+          },
+          "answer": {
+            "ru": "Горизонтальный формат и Ж-3397. В истории владения ищите Ивана Морозова.",
+            "en": "Landscape format and Ж-3397. Look for Ivan Morozov in the ownership record."
+          },
+          "sources": [
+            "collectors-addr",
+            "collectors-list",
+            "collectors-nadar",
+            "collectors-cat-b",
+            "collectors-old"
+          ],
+          "links": [
+            "collectors-boulevard",
+            "art-monet"
+          ],
+          "grade": "S"
+        }
+      ],
+      "title": {
+        "ru": "Волхонка и ГМИИ. У какой двери искать Моне?",
+        "en": "Volkhonka and the Pushkin Museum. Which door leads to Monet?"
+      },
+      "text": {
+        "ru": "От Дома Пашкова к двум зданиям ГМИИ. Четыре остановки на улице. Соберите подпись, где музей отличим от коллекционера и адреса выставки.",
+        "en": "Walk outside from Pashkov House to two Pushkin Museum buildings. Build a label distinguishing the museum, collector and exhibition address."
+      },
+      "bridge": {
+        "ru": "Мост на выставку. Откройте «Бульвар Капуцинок» Ж-3397 и найдите у края холста двух зрителей на балконе. Перед визитом сверьте развеску в Галерее на Волхонке, 14.",
+        "en": "Exhibition link. Open Boulevard des Capucines, Ж-3397, and find two onlookers at the balcony edge. Check the current hang at 14 Volkhonka before travelling."
+      },
+      "past": {
+        "ru": "В 1876 году коллекции уже занимали Дом Пашкова. Для сравнения возьмите альбом Митрейтера, датированный в каталоге [1881], примерно на пять лет позже. Колоннаду ГМИИ с вида 1876 года уберите. Закладка состоялась в 1898-м.",
+        "en": "Collections already occupied Pashkov House in 1876. Compare the Mitreiter album, catalogued as [1881], roughly five years later. Omit the Pushkin Museum colonnade from an 1876 view. The foundation ceremony came in 1898."
+      },
+      "pastSources": [
+        "walk-src-mitreiter",
+        "walk-src-interiors",
+        "walk-src-konyushni",
+        "art-src-opening"
+      ],
+      "grade": "U",
+      "basis": "reconstruction",
+      "sources": [
+        "walk-src-mitreiter",
+        "walk-src-interiors",
+        "walk-src-konyushni",
+        "art-src-opening",
+        "art-src-gift",
+        "art-src-appearance",
+        "collectors-sh",
+        "collectors-mor",
+        "collectors-old",
+        "institutions-src-pushkin-museum",
+        "collectors-addr",
+        "collectors-list",
+        "collectors-nadar",
+        "collectors-cat-b"
+      ],
+      "links": [
+        "collectors-boulevard",
+        "art-moscow",
+        "collectors-house",
+        "inst-pushkin-museum",
+        "collectors-gallery",
+        "art-appearance",
+        "art-trail-appearance",
+        "art-monet",
+        "inst-msu"
+      ]
+    },
+    {
+      "id": "walk-zamoskvorechye",
+      "mode": "walk",
+      "minutes": 30,
+      "city": "moscow",
+      "exhibit": "art-rooks",
+      "steps": [
+        {
+          "place": "walk-kadashi",
+          "minutes": 8,
+          "title": {
+            "ru": "Рамка для пяти глав",
+            "en": "A frame for five domes"
+          },
+          "text": {
+            "ru": "Встаньте в переулке, откуда видна верхняя часть храма. Сложите ладони рамкой и сделайте шаг в сторону.",
+            "en": "Stand in the lane where you can see the upper church. Frame the view with your hands and step sideways."
+          },
+          "prompt": {
+            "ru": "Что вы потеряли за краем рамки?",
+            "en": "What did the frame cut off?"
+          },
+          "answer": {
+            "ru": "Зафиксируйте одну исчезнувшую деталь. Сверьте число глав с городским описанием. Там их пять.",
+            "en": "Record one detail that disappeared. Check the number of domes in the city description. It gives five."
+          },
+          "sources": [
+            "walk-src-kadashi"
+          ],
+          "links": [],
+          "grade": "S"
+        },
+        {
+          "place": "inst-tretyakov",
+          "minutes": 12,
+          "title": {
+            "ru": "Галерея выросла из дома",
+            "en": "A gallery grows out of a house"
+          },
+          "text": {
+            "ru": "Пройдите к фасаду в Лаврушинском переулке, 10. В истории здания откройте эскиз Васнецова. Сначала ищите силуэт крыши, затем декоративные детали.",
+            "en": "Continue to 10 Lavrushinsky Lane. Open Vasnetsov’s sketch in the building history. Compare the roofline first, then the decorative details."
+          },
+          "prompt": {
+            "ru": "Мог ли посетитель 1876 года видеть такой фасад?",
+            "en": "Could a visitor in 1876 have seen this façade?"
+          },
+          "answer": {
+            "ru": "В галерею уже пускали в 1874 году. Фасад Васнецова построили в 1902–1904 годах.",
+            "en": "The gallery admitted visitors in 1874. Vasnetsov’s façade was built in 1902–04."
+          },
+          "sources": [
+            "walk-src-lavrushin",
+            "institutions-src-tretyakov"
+          ],
+          "links": [
+            "art-rooks"
+          ],
+          "grade": "S",
+          "date": {
+            "year": 1876
+          }
+        },
+        {
+          "place": "walk-tolmachi",
+          "minutes": 10,
+          "title": {
+            "ru": "Чья это колокольня?",
+            "en": "Whose bell tower?"
+          },
+          "text": {
+            "ru": "Обогните квартал по общедоступным переулкам к Николе в Толмачах. Держите рядом репродукцию «Грачей». Опишите разницу между церковью за ветвями и городской улицей.",
+            "en": "Follow public lanes around the block to St Nicholas. Keep a reproduction of The Rooks Have Returned in view. Contrast the church behind the branches with this city street."
+          },
+          "prompt": {
+            "ru": "Какая географическая ошибка грозит подписи?",
+            "en": "What geographical error could creep into the label?"
+          },
+          "answer": {
+            "ru": "Похожий силуэт не доказывает натуру. Наброски связаны с Молвитином, работа над композицией с Москвой.",
+            "en": "A similar skyline cannot identify the model. The sketches lead to Molvitino and the composition to Moscow."
+          },
+          "sources": [
+            "walk-src-tolmachi",
+            "walk-src-lavrushin",
+            "art-src-rooks"
+          ],
+          "links": [
+            "art-rooks",
+            "art-trail-rooks"
+          ],
+          "grade": "S"
+        }
+      ],
+      "title": {
+        "ru": "Замоскворечье. Из переулка в раму Третьяковской галереи",
+        "en": "Zamoskvorechye. From a lane to a Tretyakov picture frame"
+      },
+      "text": {
+        "ru": "Снимите три разных вида с уровня глаз и проверьте, может ли силуэт храма указать, где написан пейзаж. Время рассчитано на улицу.",
+        "en": "Make three eye-level views. Test whether a church silhouette can identify where a landscape was painted. Time covers outdoor stops."
+      },
+      "bridge": {
+        "ru": "Мост на выставку. В карточке ГТГ Инв.828 закройте рукой колокольню на «Грачах» Саврасова и оцените глубину пространства заново. Вернитесь к своим трём видам.",
+        "en": "Exhibition link. In Tretyakov record Инв.828 cover the bell tower in Savrasov’s Rooks and judge the depth again. Return to your three views."
+      },
+      "past": {
+        "ru": "К 1876 году за домом уже была первая пристройка 1873 года. Уберите залы со стороны сада, добавленные в 1882-м. Вид экспозиции 1898 года в истории ГТГ показывает интерьер на 22 года позже.",
+        "en": "By 1876 the first extension of 1873 was in place. Remove the garden-side rooms added in 1882. The 1898 gallery view in the museum history shows an interior 22 years later."
+      },
+      "pastSources": [
+        "walk-src-lavrushin"
+      ],
+      "grade": "U",
+      "basis": "reconstruction",
+      "sources": [
+        "walk-src-lavrushin",
+        "walk-src-kadashi",
+        "institutions-src-tretyakov",
+        "walk-src-tolmachi",
+        "art-src-rooks"
+      ],
+      "links": [
+        "art-rooks",
+        "walk-kadashi",
+        "inst-tretyakov",
+        "walk-tolmachi",
+        "art-trail-rooks"
+      ]
+    },
+    {
+      "id": "walk-pushkin",
+      "mode": "walk",
+      "minutes": 60,
+      "city": "moscow",
+      "exhibit": "letters-boris-edition",
+      "steps": [
+        {
+          "place": "walk-pushkin-statue",
+          "minutes": 8,
+          "title": {
+            "ru": "Передвинутый памятник",
+            "en": "A monument moved"
+          },
+          "text": {
+            "ru": "С площади взгляните в сторону Тверского бульвара. Сравните две даты в паспорте памятника и запишите место, куда пришли бы зрители на открытие.",
+            "en": "Look toward Tverskoy Boulevard from the square. Compare the two dates in the monument record and note where spectators gathered for its unveiling."
+          },
+          "prompt": {
+            "ru": "Когда изменилось место?",
+            "en": "When did the monument move?"
+          },
+          "answer": {
+            "ru": "В 1950 году. В 1880-м его открывали на Тверском бульваре.",
+            "en": "In 1950. The 1880 unveiling was on Tverskoy Boulevard."
+          },
+          "sources": [
+            "walk-src-opekushin",
+            "walk-src-unveiling"
+          ],
+          "links": [
+            "letters-pushkin"
+          ],
+          "grade": "S",
+          "date": {
+            "year": 1880
+          }
+        },
+        {
+          "place": "walk-wedding",
+          "minutes": 20,
+          "title": {
+            "ru": "Строка № 1061",
+            "en": "Entry 1061"
+          },
+          "text": {
+            "ru": "По Тверскому бульвару дойдите до Никитских ворот. Найдите в атласе строку с адресом храма и запишите отдельно две даты.",
+            "en": "Follow Tverskoy Boulevard to Nikitsky Gate. Find the church’s address in the atlas and transcribe its dates separately."
+          },
+          "prompt": {
+            "ru": "К чему относятся 1831 и 1848 годы?",
+            "en": "What do the years 1831 and 1848 refer to?"
+          },
+          "answer": {
+            "ru": "В 1831 году состоялось венчание. В описании самого здания стоит 1848 год. Современный вид нельзя целиком перенести в день свадьбы.",
+            "en": "The couple married in 1831. The architectural entry gives 1848 for the church. Its present appearance cannot simply be projected onto the wedding day."
+          },
+          "sources": [
+            "walk-src-wedding",
+            "walk-src-khitrovo"
+          ],
+          "links": [
+            "letters-pushkin"
+          ],
+          "grade": "S",
+          "date": {
+            "os": "1831-02-18",
+            "ns": "1831-03-02"
+          }
+        },
+        {
+          "place": "walk-arbat",
+          "minutes": 32,
+          "title": {
+            "ru": "Что осталось от квартиры?",
+            "en": "What survives of the apartment?"
+          },
+          "text": {
+            "ru": "Продолжайте по Никитскому бульвару к Арбатской площади и по Арбату до дома 53. На странице музея разыщите макет и описание второго этажа.",
+            "en": "Follow Nikitsky Boulevard to Arbatskaya Square and walk along Arbat to number 53. Look up the model and the second-floor rooms on the museum page."
+          },
+          "prompt": {
+            "ru": "Что подтверждает адрес и что объясняет планировку?",
+            "en": "What supports the address and what explains the layout?"
+          },
+          "answer": {
+            "ru": "История найма квартиры у Хитрово подтверждает адрес. Макет и воссозданные комнаты показывают музейную интерпретацию.",
+            "en": "The record of the Khitrovo lease supports the address. The model and re-created rooms show the museum’s interpretation."
+          },
+          "sources": [
+            "walk-src-arbat",
+            "walk-src-khitrovo",
+            "letters-src-godunov-edition"
+          ],
+          "links": [
+            "letters-boris-edition"
+          ],
+          "grade": "S"
+        }
+      ],
+      "title": {
+        "ru": "Пушкинская Москва. Свадьба, квартира и книга",
+        "en": "Pushkin’s Moscow. A wedding, a home and a book"
+      },
+      "text": {
+        "ru": "За час снаружи пройдите от Пушкинской площади до Арбата. Отделите город, в котором жили супруги, от места печати книги того же года.",
+        "en": "Allow an hour outdoors from Pushkin Square to Arbat. Distinguish the newlyweds’ city from the place where a book appeared that same year."
+      },
+      "bridge": {
+        "ru": "Мост на выставку. Рядом с макетом поставьте цифровую этикетку «Бориса Годунова». Санкт-Петербург, 1831, экземпляр РНБ Пушкин/2-Б-82-1. Проверьте по записи РГБ, чего у книги недостаёт. Обложка утрачена. Связь именно этого экземпляра с квартирой не установлена.",
+        "en": "Exhibition link. Pair the model with a digital label for Boris Godunov, St Petersburg, 1831. The Russian State Library record lists National Library copy Пушкин/2-Б-82-1 as lacking its cover. No link between that copy and the apartment is established."
+      },
+      "past": {
+        "ru": "В 1876 году памятника в начале бульвара ещё не было. Рисунок открытия относится к 1880-му, на четыре года позже. В Президентской библиотеке описано его воспроизведение на открытке 1963 года, доступной в электронных читальных залах.",
+        "en": "The boulevard had no monument in 1876. The unveiling drawing dates to 1880, four years later. The Presidential Library catalogues a 1963 postcard reproduction for use in its electronic reading rooms."
+      },
+      "pastSources": [
+        "walk-src-unveiling",
+        "walk-src-opekushin"
+      ],
+      "grade": "U",
+      "basis": "reconstruction",
+      "sources": [
+        "walk-src-unveiling",
+        "walk-src-opekushin",
+        "walk-src-wedding",
+        "walk-src-khitrovo",
+        "walk-src-arbat",
+        "letters-src-godunov-edition"
+      ],
+      "links": [
+        "letters-boris-edition",
+        "walk-pushkin-statue",
+        "walk-wedding",
+        "walk-arbat",
+        "letters-pushkin",
+        "inst-nlr"
+      ]
+    },
+    {
+      "id": "walk-theatre",
+      "mode": "walk",
+      "minutes": 55,
+      "city": "moscow",
+      "exhibit": "letters-swan-page",
+      "steps": [
+        {
+          "place": "walk-maly",
+          "minutes": 7,
+          "title": {
+            "ru": "Какой зал нужен труппе?",
+            "en": "Which auditorium did the company use?"
+          },
+          "text": {
+            "ru": "Встаньте у Малого театра со стороны площади. Найдите на городской гравюре портик его соседа. Разделите на листе два здания.",
+            "en": "Face the Maly Theatre from the square. Find its neighbour’s portico in the city print. Give each building a separate column on paper."
+          },
+          "prompt": {
+            "ru": "В какую колонку поместить драматическую труппу 1824 года?",
+            "en": "Where does the drama company of 1824 belong?"
+          },
+          "answer": {
+            "ru": "В Малый театр. Дата относится к началу выступлений в этом здании.",
+            "en": "Under the Maly. The date records the beginning of performances in this building."
+          },
+          "sources": [
+            "walk-src-maly",
+            "walk-src-maly-address",
+            "walk-src-stage-print"
+          ],
+          "links": [],
+          "grade": "S"
+        },
+        {
+          "place": "inst-bolshoi",
+          "minutes": 8,
+          "title": {
+            "ru": "У портика Большого",
+            "en": "Under the Bolshoi portico"
+          },
+          "text": {
+            "ru": "Перейдите к исторической сцене. Откройте воспроизведение журнальной полосы с «Лебединым озером» и рассмотрите две группы танцовщиков.",
+            "en": "Go to the historic stage. Open the reproduction of the Swan Lake magazine page and study the two groups of dancers."
+          },
+          "prompt": {
+            "ru": "Какие действия выбрал иллюстратор?",
+            "en": "Which acts did the illustrator select?"
+          },
+          "answer": {
+            "ru": "Второе и четвёртое. Это свидетельство о московской постановке 1877 года. Позднейшая петербургская редакция появилась в 1895-м.",
+            "en": "Acts II and IV. This is evidence for the Moscow production of 1877. The later St Petersburg version appeared in 1895."
+          },
+          "sources": [
+            "letters-src-swan-calendar",
+            "letters-src-swan-stages",
+            "institutions-src-bolshoi-2"
+          ],
+          "links": [
+            "letters-swan-page",
+            "letters-swan-first",
+            "letters-swan-revival"
+          ],
+          "grade": "S",
+          "date": {
+            "os": "1877-02-20",
+            "ns": "1877-03-04"
+          }
+        },
+        {
+          "place": "inst-mht",
+          "minutes": 12,
+          "title": {
+            "ru": "Чайка на новом фасаде",
+            "en": "A seagull on a later façade"
+          },
+          "text": {
+            "ru": "Через Театральную площадь направляйтесь в Камергерский переулок к дому 3. Прочтите историю перестройки, которую оплатил Савва Морозов.",
+            "en": "Head across Theatre Square to 3 Kamergersky Lane. Read about the remodelling financed by Savva Morozov."
+          },
+          "prompt": {
+            "ru": "Где ошибётся зритель с билетом 1898 года?",
+            "en": "Where would a spectator with an 1898 ticket go wrong?"
+          },
+          "answer": {
+            "ru": "Здесь. В Камергерский Художественный театр переехал в 1902 году.",
+            "en": "Here. The Art Theatre moved to Kamergersky Lane in 1902."
+          },
+          "sources": [
+            "institutions-src-mht",
+            "institutions-src-mht-2"
+          ],
+          "links": [
+            "letters-seagull-mht"
+          ],
+          "grade": "S"
+        },
+        {
+          "place": "letters-mht-stage",
+          "minutes": 28,
+          "title": {
+            "ru": "«Чайка» в саду «Эрмитаж»",
+            "en": "The Art Theatre’s first Seagull stage"
+          },
+          "text": {
+            "ru": "Через Петровку пройдите к саду «Эрмитаж», Каретный Ряд, 3. Проверьте по архиву театра, какой спектакль играли в декабре 1898 года.",
+            "en": "Walk via Petrovka to the Hermitage Garden, 3 Karetny Ryad. Look up the December 1898 performance in the theatre archive."
+          },
+          "prompt": {
+            "ru": "Была ли это первая постановка пьесы?",
+            "en": "Was this the play’s first production?"
+          },
+          "answer": {
+            "ru": "Премьера в МХТ. В Петербурге «Чайку» сыграли в Александринском театре ещё в 1896 году.",
+            "en": "It was the Art Theatre premiere. St Petersburg’s Alexandrinsky had presented the play in 1896."
+          },
+          "sources": [
+            "letters-src-garden",
+            "letters-src-seagull-mht",
+            "letters-src-seagull",
+            "institutions-src-mht"
+          ],
+          "links": [
+            "letters-seagull-first",
+            "letters-seagull-mht"
+          ],
+          "grade": "S",
+          "date": {
+            "os": "1898-12-17",
+            "ns": "1898-12-29"
+          }
+        }
+      ],
+      "title": {
+        "ru": "Театральная Москва. Билет с неверным адресом",
+        "en": "Theatre Moscow. A ticket with the wrong address"
+      },
+      "text": {
+        "ru": "От портиков площади до сада «Эрмитаж». Составьте две программки с указанием города, сцены и года. Рассматриваем здания с улицы.",
+        "en": "From the porticoes to the Hermitage Garden. Make two playbills giving city, stage and year. View the buildings from outside."
+      },
+      "bridge": {
+        "ru": "Мост на выставку. Положите рядом с билетом страницу «Всемирной иллюстрации», 1877, № 434, с. 340. Назовите, какие движения можно увидеть на рисунке, а для каких нужна запись танца.",
+        "en": "Exhibition link. Place Vsemirnaya Illyustratsiya, 1877, no. 434, p. 340, beside the ticket. Separate movements visible in the drawing from those requiring a record of the dance."
+      },
+      "past": {
+        "ru": "На гравюре из путеводителя, датированного издателями 1824 годом, ищите очертания площади за 52 года до 1876-го. Для 1876 года пока уберите из афиши «Лебединое озеро». Московская премьера пройдёт через год.",
+        "en": "Use the engraving attributed by the editors to an 1824 guide to trace the square 52 years before 1876. Leave Swan Lake off the 1876 bill. The Moscow premiere was still a year away."
+      },
+      "pastSources": [
+        "walk-src-stage-print",
+        "letters-src-swan-calendar"
+      ],
+      "grade": "U",
+      "basis": "reconstruction",
+      "sources": [
+        "walk-src-stage-print",
+        "letters-src-swan-calendar",
+        "walk-src-maly",
+        "walk-src-maly-address",
+        "letters-src-swan-stages",
+        "institutions-src-bolshoi-2",
+        "institutions-src-mht",
+        "institutions-src-mht-2",
+        "letters-src-garden",
+        "letters-src-seagull-mht",
+        "letters-src-seagull"
+      ],
+      "links": [
+        "letters-swan-page",
+        "walk-maly",
+        "inst-bolshoi",
+        "inst-mht",
+        "letters-mht-stage",
+        "letters-seagull-mht",
+        "letters-swan-first",
+        "letters-swan-revival",
+        "letters-seagull-first"
+      ]
+    },
+    {
+      "id": "walk-red-square",
+      "mode": "walk",
+      "minutes": 35,
+      "city": "moscow",
+      "exhibit": "art-streltsy",
+      "steps": [
+        {
+          "place": "inst-msu",
+          "minutes": 8,
+          "title": {
+            "ru": "До пожара",
+            "en": "Before the fire"
+          },
+          "text": {
+            "ru": "На Моховой, 11, найдите главное членение фасада старого университета. Сопоставьте его с акварелью из университетского собрания.",
+            "en": "At 11 Mokhovaya identify the centre of the old university façade. Compare it with the watercolour in the university history."
+          },
+          "prompt": {
+            "ru": "Почему акварель нельзя подписать «Москва 1876 года»?",
+            "en": "Why would “Moscow in 1876” be a misleading caption?"
+          },
+          "answer": {
+            "ru": "Автор показал здание Казакова в 1790-е годы, до пожара 1812 года.",
+            "en": "The artist showed Kazakov’s building in the 1790s, before the fire of 1812."
+          },
+          "sources": [
+            "institutions-src-msu-2",
+            "institutions-geo-msu"
+          ],
+          "links": [],
+          "grade": "S"
+        },
+        {
+          "place": "inst-shm",
+          "minutes": 15,
+          "title": {
+            "ru": "Площадь на бумаге",
+            "en": "A square on paper"
+          },
+          "text": {
+            "ru": "Через Манежную площадь выйдите к ГИМ. Посмотрите на музей с Красной площади и найдите на конкурсном листе «Отечество» центральную ось фасада.",
+            "en": "Walk via Manezhnaya Square to the Historical Museum. Face it from Red Square and trace the central axis on the competition sheet titled Fatherland."
+          },
+          "prompt": {
+            "ru": "Что датирует 1875 год в записи ИР 9749?",
+            "en": "What does 1875 date in record ИР 9749?"
+          },
+          "answer": {
+            "ru": "Конкурсный проект. Путеводитель по первым залам выпущен в 1883 году.",
+            "en": "The competition design. The guide to the first rooms came out in 1883."
+          },
+          "sources": [
+            "walk-src-sherwood",
+            "institutions-src-shm-2",
+            "institutions-src-shm-3"
+          ],
+          "links": [],
+          "grade": "S",
+          "date": {
+            "year": 1875
+          }
+        },
+        {
+          "place": "walk-intercession",
+          "minutes": 12,
+          "title": {
+            "ru": "Площадь глазами Сурикова",
+            "en": "The square through Surikov’s eyes"
+          },
+          "text": {
+            "ru": "Пройдите по площади в сторону Покровского собора. Откройте «Утро стрелецкой казни» и сравните интервал между куполами и кремлёвской стеной с тем, который вы видите.",
+            "en": "Walk toward the Intercession Cathedral. Open The Morning of the Streltsy Execution and compare the gap between the domes and the Kremlin wall with your own view."
+          },
+          "prompt": {
+            "ru": "Какие две даты нужны этикетке?",
+            "en": "Which two years does the label need?"
+          },
+          "answer": {
+            "ru": "1698 год обозначает событие, 1881-й — создание картины. Расположение фигур является решением художника.",
+            "en": "1698 dates the event and 1881 the painting. The artist arranged the figures."
+          },
+          "sources": [
+            "walk-src-intercession",
+            "art-src-streltsy",
+            "art-src-surikov"
+          ],
+          "links": [
+            "art-streltsy"
+          ],
+          "grade": "S",
+          "date": {
+            "year": 1881
+          }
+        }
+      ],
+      "title": {
+        "ru": "Красная площадь. Какое время показывает фасад?",
+        "en": "Red Square. What time does a façade show?"
+      },
+      "text": {
+        "ru": "Акварель, проект и историческая живопись ведут от старого университета до собора. Найдите в каждом изображении одно решение автора. Все остановки снаружи.",
+        "en": "A watercolour, a design and a history painting lead from the old university to the cathedral. Identify one authorial choice in each image. Outdoor stops only."
+      },
+      "bridge": {
+        "ru": "Мост на выставку. Откройте Инв.775 в ГТГ. Найдите рыжего стрельца и всадника, проследите линию их взглядов. Поверх своего наброска площади отметьте, как она направляет зрителя.",
+        "en": "Exhibition link. Open Tretyakov Инв.775. Find the red-haired musketeer and the horseman and trace their exchange of looks. Mark its effect on your sketch of the square."
+      },
+      "past": {
+        "ru": "Конкурсный лист Шервуда и Семёнова 1875 года на год старше нашего среза. В 1876-м ГИМ ещё строился. Рисунок показывает замысел готового здания, стадию работ по нему не определить.",
+        "en": "Sherwood and Semyonov’s 1875 sheet predates our view by one year. In 1876 the Historical Museum was under construction. The sheet shows the intended result and cannot establish progress on site."
+      },
+      "pastSources": [
+        "walk-src-sherwood",
+        "institutions-src-shm-2"
+      ],
+      "grade": "U",
+      "basis": "reconstruction",
+      "sources": [
+        "walk-src-sherwood",
+        "institutions-src-shm-2",
+        "institutions-src-msu-2",
+        "institutions-geo-msu",
+        "institutions-src-shm-3",
+        "walk-src-intercession",
+        "art-src-streltsy",
+        "art-src-surikov"
+      ],
+      "links": [
+        "art-streltsy",
+        "inst-msu",
+        "inst-shm",
+        "walk-intercession",
+        "inst-tretyakov"
+      ]
+    },
+    {
+      "id": "walk-dostoevsky",
+      "mode": "walk",
+      "minutes": 45,
+      "city": "petersburg",
+      "exhibit": "art-dostoevsky",
+      "steps": [
+        {
+          "place": "letters-sennaya",
+          "minutes": 8,
+          "title": {
+            "ru": "Рынок с двумя датировками",
+            "en": "A market with two dates"
+          },
+          "text": {
+            "ru": "На Сенной откройте опись РГИА и первую страницу «Преступления и наказания» в «Русском вестнике», с. 35. Отметьте, где вы читаете описание города, а где описание фотографии. Дата остановки — год публикации романа.",
+            "en": "On Sennaya open the archive record and the first page of Crime and Punishment in Russky Vestnik, p. 35. Separate the city description from the photographic catalogue entry. The stop is dated by the novel’s publication."
+          },
+          "prompt": {
+            "ru": "В чём загадка даты снимка?",
+            "en": "Why is the date of the photograph uncertain?"
+          },
+          "answer": {
+            "ru": "Рядом с 1879 годом в записи сохранилась помета «б/д». Дата публикации романа, 1866, устанавливается независимо.",
+            "en": "The entry gives 1879 alongside an alternative undated heading. The novel’s 1866 publication is independently documented."
+          },
+          "sources": [
+            "walk-src-market",
+            "letters-src-crime",
+            "letters-src-map"
+          ],
+          "links": [
+            "letters-crime"
+          ],
+          "grade": "S",
+          "date": {
+            "year": 1866
+          }
+        },
+        {
+          "place": "letters-raskolnikov",
+          "minutes": 12,
+          "title": {
+            "ru": "От буквы к номеру",
+            "en": "From an initial to a street number"
+          },
+          "text": {
+            "ru": "Через Столярный переулок пройдите к углу Гражданской, 19. На скане 37 найдите сокращённое название переулка и сравните его с современной табличкой.",
+            "en": "Walk via Stolyarny Lane to the corner of 19 Grazhdanskaya. On scan 37 locate the abbreviated lane name and compare it with the street sign."
+          },
+          "prompt": {
+            "ru": "Кто даёт номер дома?",
+            "en": "Where does the house number come from?"
+          },
+          "answer": {
+            "ru": "Его даёт литературная карта. Начало романа оставляет переулок и мост под сокращениями.",
+            "en": "The literary map supplies it. The opening passage abbreviates the lane and bridge names."
+          },
+          "sources": [
+            "letters-src-crime",
+            "letters-src-tour",
+            "letters-src-map",
+            "letters-src-rask-map"
+          ],
+          "links": [
+            "letters-crime"
+          ],
+          "grade": "U",
+          "basis": "reconstruction"
+        },
+        {
+          "place": "walk-sonya",
+          "minutes": 10,
+          "title": {
+            "ru": "Угол комнаты",
+            "en": "The corner of a room"
+          },
+          "text": {
+            "ru": "По Казначейской выйдите к каналу у дома 73. Набросайте угол здания. Сравните его с аргументом литературной прогулки и обратите внимание на Вознесенский мост.",
+            "en": "Follow Kaznacheyskaya to the canal at number 73. Sketch the corner, compare it with the literary tour’s argument and look toward Voznesensky Bridge."
+          },
+          "prompt": {
+            "ru": "Что поддерживает версию и что ей мешает?",
+            "en": "What supports the reading and what limits it?"
+          },
+          "answer": {
+            "ru": "Тупой угол напоминает описание комнаты Сони. Сходство допускает несколько адресов, а нынешний мост датирован 1958 годом.",
+            "en": "The obtuse angle recalls Sonya’s room. More than one address may fit and the present bridge dates from 1958."
+          },
+          "sources": [
+            "walk-src-sonya",
+            "walk-src-sonya-pin",
+            "walk-src-ascension"
+          ],
+          "links": [
+            "letters-crime"
+          ],
+          "grade": "U",
+          "basis": "reconstruction"
+        },
+        {
+          "place": "letters-pawnbroker",
+          "minutes": 15,
+          "title": {
+            "ru": "Дистанция до двери",
+            "en": "Distance to a doorway"
+          },
+          "text": {
+            "ru": "Через разрешённый переход выйдите на берег с чётной нумерацией и продолжайте до дома 104. Сравните собственный путь с 730 шагами на музейной экскурсии. Во дворы заходить не требуется.",
+            "en": "Use a public crossing to reach the even-numbered bank and continue to 104. Compare your path with the museum tour’s 730 steps. Stay outside private courtyards."
+          },
+          "prompt": {
+            "ru": "Можно ли проверить выбор дома собственным шагомером?",
+            "en": "Can a pedometer verify the choice of house?"
+          },
+          "answer": {
+            "ru": "Получится длина вашей прогулки с остановкой у «дома Сони». У героя свой маршрут и другая длина шага.",
+            "en": "It measures your own detour via Sonya’s proposed house. The character’s itinerary and stride may differ."
+          },
+          "sources": [
+            "letters-src-tour",
+            "letters-src-map",
+            "letters-src-pawn-map"
+          ],
+          "links": [
+            "letters-crime"
+          ],
+          "grade": "U",
+          "basis": "reconstruction"
+        }
+      ],
+      "title": {
+        "ru": "Петербург Достоевского. Можно ли доверять 730 шагам?",
+        "en": "Dostoevsky’s Petersburg. Can we trust 730 steps?"
+      },
+      "text": {
+        "ru": "От Сенной до канала за 45 минут. Отмечайте разными знаками здания на карте, подсказки романиста и версии читателей. Остановка у Сони добавлена для сравнения.",
+        "en": "From Sennaya to the canal in 45 minutes. Use different symbols for mapped buildings, the novelist’s clues and readers’ proposals. The Sonya detour is for comparison."
+      },
+      "bridge": {
+        "ru": "Мост на выставку. Откройте портрет Достоевского Перова, ГТГ Инв.386. Опишите пальцы на колене и прочтите воспоминание жены писателя. Сравните наблюдение, память и свою версию мысли героя.",
+        "en": "Exhibition link. Open Perov’s portrait of Dostoevsky, Tretyakov Инв.386. Describe the fingers on the knee and read his wife’s recollection. Separate observation, memory and your inference about his thoughts."
+      },
+      "past": {
+        "ru": "Рынок у Феофанова каталогизирован под 1879 годом, на три года позже 1876-го. В той же записи есть более осторожная датировка «б/д». Для реконструкции оставьте рынок ориентиром, детали лавок подпишите как предположение.",
+        "en": "The Feofanov market photograph is catalogued under 1879, three years after 1876, with an alternative undated heading. Keep the market as a landmark and mark any reconstructed stalls as conjecture."
+      },
+      "pastSources": [
+        "walk-src-market",
+        "letters-src-tour",
+        "art-src-dostoevsky"
+      ],
+      "grade": "U",
+      "basis": "reconstruction",
+      "sources": [
+        "walk-src-market",
+        "letters-src-tour",
+        "art-src-dostoevsky",
+        "letters-src-crime",
+        "letters-src-map",
+        "letters-src-rask-map",
+        "walk-src-sonya",
+        "walk-src-sonya-pin",
+        "walk-src-ascension",
+        "letters-src-pawn-map"
+      ],
+      "links": [
+        "art-dostoevsky",
+        "letters-sennaya",
+        "letters-raskolnikov",
+        "walk-sonya",
+        "letters-pawnbroker",
+        "letters-crime",
+        "art-trail-dostoevsky",
+        "inst-dostoevsky",
+        "inst-tretyakov"
+      ]
+    },
+    {
+      "id": "walk-senate",
+      "mode": "walk",
+      "minutes": 30,
+      "city": "petersburg",
+      "exhibit": "letters-horseman",
+      "steps": [
+        {
+          "place": "walk-isaac",
+          "minutes": 8,
+          "title": {
+            "ru": "Купол как часы",
+            "en": "The dome as a clock"
+          },
+          "text": {
+            "ru": "С северной стороны собора отметьте на линии времени строительство по проекту Монферрана и восстание 14 (26) декабря 1825 года.",
+            "en": "From the north side place Montferrand’s construction period and the uprising of 14 December OS (26 December NS) 1825 on a timeline."
+          },
+          "prompt": {
+            "ru": "Как передать собор в сцене 1825 года?",
+            "en": "How would you show the cathedral in 1825?"
+          },
+          "answer": {
+            "ru": "Работы шли в 1818–1858 годах. Вид завершённого собора преждевременен, стадию стройки нужно проверять отдельно.",
+            "en": "Construction lasted from 1818 to 1858. The finished building would be premature. The precise construction stage needs separate evidence."
+          },
+          "sources": [
+            "walk-src-cathedral",
+            "walk-src-december"
+          ],
+          "links": [],
+          "grade": "S",
+          "date": {
+            "os": "1825-12-14",
+            "ns": "1825-12-26"
+          }
+        },
+        {
+          "place": "walk-senate-arch",
+          "minutes": 10,
+          "title": {
+            "ru": "Могли ли видеть арку?",
+            "en": "Could they see the arch?"
+          },
+          "text": {
+            "ru": "Пройдите к началу Галерной улицы. Сопоставьте повтор колонн на фасаде и на листе Росси. Представьте, что готовите фон к рассказу очевидца. Найдите на рисунке Давыдова, что было здесь до арки.",
+            "en": "Walk to the start of Galernaya Street. Match the columns to Rossi’s drawing. Imagine preparing a backdrop for an eyewitness account. Look for the site before the arch in Davydov’s drawing."
+          },
+          "prompt": {
+            "ru": "Какой элемент придётся убрать из вида 1825 года?",
+            "en": "What must come out of the 1825 view?"
+          },
+          "answer": {
+            "ru": "Арку и нынешние корпуса. Старый Сенат разобрали в 1829-м. Сенат уже работал в новом здании в 1834 году, завершение работ библиотека относит к 1835-му.",
+            "en": "Remove the arch and present blocks. The old Senate came down in 1829. The Senate was using the new building in 1834 and the library dates completion to 1835."
+          },
+          "sources": [
+            "walk-src-rossi",
+            "walk-src-december",
+            "walk-src-synod",
+            "walk-src-davydov"
+          ],
+          "links": [],
+          "grade": "S"
+        },
+        {
+          "place": "walk-rider",
+          "minutes": 12,
+          "title": {
+            "ru": "Свидетель из бронзы",
+            "en": "A bronze witness"
+          },
+          "text": {
+            "ru": "Выйдите к памятнику и встаньте так, чтобы видеть Неву. Расположите на шкале открытие памятника, наводнение, восстание и работу над поэмой. Сравните номер РС-1825 с датой листа Френца.",
+            "en": "Approach the monument with the Neva in view. Order the unveiling, the flood, the uprising and the writing of the poem. Compare РС-1825 with the date on the Frentz record."
+          },
+          "prompt": {
+            "ru": "В какой сцене памятник уже мог стоять?",
+            "en": "When could the monument already have been here?"
+          },
+          "answer": {
+            "ru": "Памятник открыт в 1782 году. Затем следуют наводнение 1824-го, восстание 1825-го и поэма 1833-го. Рисунок Френца создан в 1920 году.",
+            "en": "The monument was unveiled in 1782. The flood followed in 1824, the uprising in 1825 and the poem in 1833. Frentz’s drawing dates to 1920."
+          },
+          "sources": [
+            "walk-src-peter",
+            "walk-src-december",
+            "letters-src-flood",
+            "letters-src-horse",
+            "walk-src-davydov",
+            "walk-src-frentz"
+          ],
+          "links": [
+            "letters-horseman",
+            "state-peter"
+          ],
+          "grade": "S"
+        }
+      ],
+      "title": {
+        "ru": "Сенатская площадь. Что убрать из кадра 1825 года?",
+        "en": "Senate Square. What must leave the 1825 frame?"
+      },
+      "text": {
+        "ru": "Одним взглядом охватите три постройки разных лет. Сделайте на бумаге два вида с одной точки, для 1825 и 1876 годов. Прогулка проходит снаружи.",
+        "en": "Take in three structures of different dates. Sketch two views from one position for 1825 and 1876. All stops are outdoors."
+      },
+      "bridge": {
+        "ru": "Мост на выставку. Рядом с поэмой Пушкина 1833 года откройте «Декабристов» Френца из Русского музея. РС-1825 — номер эскиза 1920 года. Попросите класс объяснить по этикетке, мог ли его автор быть очевидцем восстания.",
+        "en": "Exhibition link. Pair Pushkin’s 1833 poem with Frentz’s Decembrists at the Russian Museum. РС-1825 is the number of a 1920 sketch. Use the artist’s dates on the label to decide whether he could have witnessed the uprising."
+      },
+      "past": {
+        "ru": "Вид открытия на рисунке Давыдова 1782 года старше среза на 94 года. Бианки снимал площадь в серии 1852–1855 годов, точный год кадра не указан. К 1876-му уже закончены и ансамбль Росси, и собор. Сравните с двумя документами 1874 года в истории Синода.",
+        "en": "Davydov’s 1782 unveiling predates the walk by 94 years. Bianki’s view belongs to the 1852–55 series, with no individual year given. Both Rossi’s ensemble and the cathedral were complete by 1876. Compare two documents dated 1874 in the Synod history."
+      },
+      "pastSources": [
+        "walk-src-davydov",
+        "walk-src-bianki",
+        "walk-src-bianki-group",
+        "walk-src-synod",
+        "walk-src-cathedral",
+        "walk-src-rossi"
+      ],
+      "grade": "U",
+      "basis": "reconstruction",
+      "sources": [
+        "walk-src-bianki",
+        "walk-src-bianki-group",
+        "walk-src-cathedral",
+        "walk-src-rossi",
+        "walk-src-december",
+        "walk-src-peter",
+        "letters-src-flood",
+        "letters-src-horse",
+        "walk-src-synod",
+        "walk-src-davydov",
+        "walk-src-frentz"
+      ],
+      "links": [
+        "letters-horseman",
+        "walk-isaac",
+        "walk-senate-arch",
+        "walk-rider",
+        "letters-pushkin",
+        "state-peter",
+        "inst-russian-museum",
+        "letters-boldino"
+      ]
+    },
+    {
+      "id": "walk-university",
+      "mode": "walk",
+      "minutes": 40,
+      "city": "petersburg",
+      "exhibit": "science-periodic-table",
+      "steps": [
+        {
+          "place": "letters-academy",
+          "minutes": 10,
+          "title": {
+            "ru": "Камень у воды",
+            "en": "Stone by the water"
+          },
+          "text": {
+            "ru": "Начните напротив Академии художеств. Сопоставьте край пристани на плане набережной и в дневном виде Максима Воробьёва. Повернитесь к зданию, где выставляли Гартмана.",
+            "en": "Start opposite the Academy of Arts. Compare the landing on the quay design and in Maxim Vorobyov’s daylight painting. Face the building that hosted Hartmann’s exhibition."
+          },
+          "prompt": {
+            "ru": "Что датирует каждое изображение?",
+            "en": "What does each image date?"
+          },
+          "answer": {
+            "ru": "Лист РГИА датирует проект 1831 годом. Картина Ж-5122 показывает взгляд художника в 1835 году.",
+            "en": "The archive sheet dates the design to 1831. Painting Ж-5122 records the artist’s view in 1835."
+          },
+          "sources": [
+            "walk-src-quay",
+            "walk-src-sphinx",
+            "letters-src-academy",
+            "letters-src-pictures"
+          ],
+          "links": [
+            "letters-pictures"
+          ],
+          "grade": "S"
+        },
+        {
+          "place": "science-study",
+          "minutes": 16,
+          "title": {
+            "ru": "Окна университетской квартиры",
+            "en": "Windows of a university apartment"
+          },
+          "text": {
+            "ru": "Идите вдоль Невы к Двенадцати коллегиям. Сверните к Менделеевской линии, 2. Сравните описание комнаты в музее с данными о рукописных вариантах таблицы.",
+            "en": "Walk along the Neva to the Twelve Collegia. Turn toward 2 Mendeleevskaya Line. Compare the museum’s description of the room with the manuscript record."
+          },
+          "prompt": {
+            "ru": "Можно ли указать на окно, за которым появился первый лист?",
+            "en": "Can we point to the window behind which the first sheet was made?"
+          },
+          "answer": {
+            "ru": "Подтверждены проживание семьи в здании и воссоздание кабинета по снимкам. Точное место стола в день работы осталось открытым.",
+            "en": "The family lived here and photographs informed the reconstructed study. The desk’s exact position that day remains uncertain."
+          },
+          "sources": [
+            "science-src-mflat",
+            "science-src-draft",
+            "institutions-src-spbu-2",
+            "science-src-mend"
+          ],
+          "links": [
+            "science-periodic-table",
+            "science-mendeleev",
+            "inst-spbu"
+          ],
+          "grade": "S",
+          "date": {
+            "os": "1869-02-17",
+            "ns": "1869-03-01"
+          }
+        },
+        {
+          "place": "walk-kunst",
+          "minutes": 14,
+          "title": {
+            "ru": "Письмо хранителю",
+            "en": "A letter to the archivist"
+          },
+          "text": {
+            "ru": "Вернитесь к набережной и продолжайте к дому 3. На странице Кунсткамеры найдите, как пометить письмо в архив. Составьте черновик вопроса о видах этой части берега в 1876 году.",
+            "en": "Return to the embankment and continue to number 3. Look up how to mark an archive enquiry to the Kunstkamera. Draft a question about views of this bank in 1876."
+          },
+          "prompt": {
+            "ru": "Как избежать вымышленного шифра?",
+            "en": "How do you avoid inventing a shelfmark?"
+          },
+          "answer": {
+            "ru": "Укажите участок берега, год и вид документа. Спросите, сохранился ли снимок и каков его шифр. Наличие снимка ещё предстоит подтвердить.",
+            "en": "Specify the stretch of riverbank, year and document type. Ask whether a photograph survives and for its reference. Its existence is still an open question."
+          },
+          "sources": [
+            "walk-src-kunst",
+            "walk-src-quay"
+          ],
+          "links": [
+            "inst-spbu"
+          ],
+          "grade": "S"
+        }
+      ],
+      "title": {
+        "ru": "Университетская набережная. Как устроено открытие",
+        "en": "University Embankment. How a discovery takes shape"
+      },
+      "text": {
+        "ru": "От сфинксов к кабинету Менделеева и Кунсткамере. За сорок минут соберите три подписи к выставке о наблюдении. Вход в здания не требуется.",
+        "en": "From the sphinxes to Mendeleev’s study and the Kunstkamera. Draft three exhibition labels about observation in forty minutes. No admission required."
+      },
+      "bridge": {
+        "ru": "Мост на выставку. Откройте «Опыт системы элементов». К дате 17 февраля (1 марта) 1869 года привязаны три рукописных варианта. Сравните рукописный замысел и листок, который могли получить химики.",
+        "en": "Exhibition link. Open An Attempt at a System of Elements. Three manuscript versions bear the date 17 February OS (1 March NS) 1869. Compare the drafts with the sheet circulated to chemists."
+      },
+      "past": {
+        "ru": "В 1876 году Менделеев жил здесь, а выставка Гартмана 1874 года уже закончилась. Вид Воробьёва 1835 года старше на 41 год. Возьмите из него расположение пристани и отдельно проверьте поздние детали берега.",
+        "en": "Mendeleev lived here in 1876, two years after Hartmann’s memorial exhibition. Vorobyov’s view of 1835 is 41 years earlier. Use it to locate the landing and check later waterfront details separately."
+      },
+      "pastSources": [
+        "walk-src-sphinx",
+        "walk-src-quay",
+        "letters-src-pictures",
+        "science-src-mflat",
+        "science-src-mend",
+        "science-src-draft"
+      ],
+      "grade": "U",
+      "basis": "reconstruction",
+      "sources": [
+        "walk-src-sphinx",
+        "walk-src-quay",
+        "letters-src-pictures",
+        "science-src-mflat",
+        "science-src-mend",
+        "science-src-draft",
+        "letters-src-academy",
+        "institutions-src-spbu-2",
+        "walk-src-kunst"
+      ],
+      "links": [
+        "science-periodic-table",
+        "letters-academy",
+        "science-study",
+        "walk-kunst",
+        "letters-pictures",
+        "science-mendeleev",
+        "inst-spbu",
+        "inst-russian-museum"
+      ]
+    },
+    {
+      "id": "walk-nevsky",
+      "mode": "walk",
+      "minutes": 45,
+      "city": "petersburg",
+      "exhibit": "art-unknown",
+      "steps": [
+        {
+          "place": "walk-anichkov",
+          "minutes": 8,
+          "title": {
+            "ru": "Кони в двух масштабах",
+            "en": "Horses at two scales"
+          },
+          "text": {
+            "ru": "С тротуара найдите фигуру Клодта и рассмотрите решётку. Сравните рельеф с морскими существами и очертания коня на постаменте.",
+            "en": "From the pavement locate a group by Clodt and examine the railing. Compare the relief of sea creatures with the silhouette of a horse on its pedestal."
+          },
+          "prompt": {
+            "ru": "Какие кони живут в орнаменте?",
+            "en": "Which horses live in the pattern?"
+          },
+          "answer": {
+            "ru": "Морские коньки, или гиппокампы. В описании моста рядом с ними названы русалки и дельфины.",
+            "en": "Sea horses or hippocamps. The bridge description also lists mermaids and dolphins."
+          },
+          "sources": [
+            "walk-src-anichkov"
+          ],
+          "links": [],
+          "grade": "S"
+        },
+        {
+          "place": "letters-alex",
+          "minutes": 12,
+          "title": {
+            "ru": "Кто в афише?",
+            "en": "Who is on the bill?"
+          },
+          "text": {
+            "ru": "Идите по Невскому к площади Островского. У Александринского театра сопоставьте карточку «Ревизора» с афишей первого представления «Чайки». Дата относится к чеховской премьере.",
+            "en": "Follow Nevsky to Ostrovsky Square. At the Alexandrinsky compare The Government Inspector’s production record with the first Seagull playbill. The date is for Chekhov’s premiere."
+          },
+          "prompt": {
+            "ru": "Чем удобно измерить жизнь одной сцены?",
+            "en": "How can we measure one stage’s working life?"
+          },
+          "answer": {
+            "ru": "Две премьеры разделяют 60 лет, от Гоголя в 1836 году до Чехова в 1896-м.",
+            "en": "Sixty years separate the two premieres, Gogol in 1836 and Chekhov in 1896."
+          },
+          "sources": [
+            "letters-src-alex",
+            "letters-src-seagull",
+            "letters-src-inspector"
+          ],
+          "links": [
+            "letters-inspector-premiere",
+            "letters-seagull-first"
+          ],
+          "grade": "S",
+          "date": {
+            "os": "1896-10-17",
+            "ns": "1896-10-29"
+          }
+        },
+        {
+          "place": "inst-nlr",
+          "minutes": 8,
+          "title": {
+            "ru": "Там, где меняется рука",
+            "en": "Where the hand changes"
+          },
+          "text": {
+            "ru": "Продолжайте к углу Садовой. У библиотеки откройте цифровую копию Остромирова Евангелия на листе 25 и посмотрите, как хранители отличают почерки.",
+            "en": "Continue toward Sadovaya. At the library open the Ostromir Gospel online at folio 25 and check how curators distinguish hands."
+          },
+          "prompt": {
+            "ru": "Как другой читатель найдёт тот же фрагмент?",
+            "en": "How can another reader locate the same passage?"
+          },
+          "answer": {
+            "ru": "РНБ, F.п.I.5, лист 25. Лист рукописи и страница просмотрщика могут иметь разные номера.",
+            "en": "National Library of Russia, F.п.I.5, folio 25. A manuscript folio and a viewer page can have different numbers."
+          },
+          "sources": [
+            "institutions-src-nlr-3",
+            "institutions-src-ostromir"
+          ],
+          "links": [
+            "institutions-codex"
+          ],
+          "grade": "S"
+        },
+        {
+          "place": "inst-russian-museum",
+          "minutes": 17,
+          "title": {
+            "ru": "Дворец как музей",
+            "en": "When a palace becomes a museum"
+          },
+          "text": {
+            "ru": "Перейдите Невский по оборудованному переходу и через Михайловскую улицу идите на площадь Искусств. Сопоставьте вид дворца с датой открытия музейных залов.",
+            "en": "Cross Nevsky at a public crossing and take Mikhailovskaya Street to Arts Square. Compare the palace with the opening date of the museum galleries."
+          },
+          "prompt": {
+            "ru": "Мог ли зритель 1883 года прийти сюда в Русский музей?",
+            "en": "Could someone have visited the Russian Museum here in 1883?"
+          },
+          "answer": {
+            "ru": "Музей открылся для публики в 1898-м. Карточка «Неизвестной» ведёт в Москву, в собрание ГТГ.",
+            "en": "The museum opened to the public in 1898. The Unknown Woman record leads to the Tretyakov collection in Moscow."
+          },
+          "sources": [
+            "institutions-src-russian-museum",
+            "institutions-src-russian-museum-2",
+            "art-src-unknown"
+          ],
+          "links": [
+            "inst-tretyakov",
+            "art-unknown"
+          ],
+          "grade": "S"
+        }
+      ],
+      "title": {
+        "ru": "Невский проспект. Улица, сцена и взгляд из коляски",
+        "en": "Nevsky Prospect. Street, stage and a glance from a carriage"
+      },
+      "text": {
+        "ru": "От Фонтанки до Михайловского дворца. Проверьте, что можно заключить по орнаменту, афише, почерку и костюму. Остановки рассчитаны на осмотр с улицы.",
+        "en": "From the Fontanka to Mikhailovsky Palace. Test what pattern, playbill, handwriting and dress can tell you. Allow time outdoors only."
+      },
+      "bridge": {
+        "ru": "Мост на выставку. Откройте «Неизвестную» Крамского, ГТГ Инв.5893. Опишите перчатки и шляпку. Обменяйтесь подписями и вычеркните из них недоказанные сведения о героине.",
+        "en": "Exhibition link. Open Kramskoy’s Unknown Woman, Tretyakov Инв.5893. Describe the gloves and hat. Exchange labels and strike out unsupported claims about the sitter."
+      },
+      "past": {
+        "ru": "В 1876-м на Фонтанке уже стоял мост, перестроенный в 1841 году. На виде Садовникова 1830-го виден его предшественник. Снимок с рельсами конки относится к 1896 году, на двадцать лет позже нашей прогулки.",
+        "en": "By 1876 the Fontanka crossing rebuilt in 1841 was in place. Sadovnikov’s 1830 view shows its predecessor. The photograph with horse-tram tracks dates to 1896, twenty years after the walk."
+      },
+      "pastSources": [
+        "walk-src-anichkov",
+        "institutions-src-russian-museum-2",
+        "art-src-unknown"
+      ],
+      "grade": "U",
+      "basis": "reconstruction",
+      "sources": [
+        "walk-src-anichkov",
+        "institutions-src-russian-museum-2",
+        "art-src-unknown",
+        "letters-src-alex",
+        "letters-src-seagull",
+        "letters-src-inspector",
+        "institutions-src-nlr-3",
+        "institutions-src-ostromir",
+        "institutions-src-russian-museum"
+      ],
+      "links": [
+        "art-unknown",
+        "walk-anichkov",
+        "letters-alex",
+        "inst-nlr",
+        "inst-russian-museum",
+        "art-kramskoi",
+        "inst-tretyakov",
+        "art-trail-unknown",
+        "letters-inspector-premiere",
+        "letters-seagull-first",
+        "institutions-codex"
+      ]
+    },
+    {
+      "id": "walk-palace",
+      "mode": "walk",
+      "minutes": 35,
+      "city": "petersburg",
+      "exhibit": "collectors-hay-s",
+      "steps": [
+        {
+          "place": "inst-pushkin-apartment",
+          "minutes": 9,
+          "title": {
+            "ru": "Вещь на своём месте",
+            "en": "An object in its setting"
+          },
+          "text": {
+            "ru": "На Мойке, 12, откройте описание кабинета Пушкина. Представьте, что готовите этикетку дивана. Отметьте отдельно адрес и событие последних дней. Дата на карточке отмечает день смерти поэта.",
+            "en": "At 12 Moika open the description of Pushkin’s study. Draft a label for the sofa. Note the address and the event of his final days separately. The date marks the poet’s death."
+          },
+          "prompt": {
+            "ru": "Чем подтверждается связь вещи с человеком?",
+            "en": "What connects the object to the person?"
+          },
+          "answer": {
+            "ru": "Музей указывает диван, на котором поэт скончался в 1837 году. Запишите музей как источник атрибуции.",
+            "en": "The museum identifies the sofa on which the poet died in 1837. Credit the museum for the attribution."
+          },
+          "sources": [
+            "letters-src-last",
+            "institutions-src-pushkin-apartment"
+          ],
+          "links": [
+            "letters-last-day"
+          ],
+          "grade": "S",
+          "date": {
+            "os": "1837-01-29",
+            "ns": "1837-02-10"
+          }
+        },
+        {
+          "place": "collectors-staff",
+          "minutes": 14,
+          "title": {
+            "ru": "Проверка номера",
+            "en": "Checking the number"
+          },
+          "text": {
+            "ru": "Выйдите по набережной к Певческому мосту и на Дворцовую площадь. У Главного штаба откройте каталог Моне на с. 266–267 и карточку петербургского «Стога».",
+            "en": "Follow the embankment to Pevchesky Bridge and Palace Square. By the General Staff Building open the Monet catalogue at pp. 266–67 and the Hermitage Haystack record."
+          },
+          "prompt": {
+            "ru": "Что означают 208, 6563 и 403?",
+            "en": "What do 208, 6563 and 403 identify?"
+          },
+          "answer": {
+            "ru": "Позицию печатного каталога, числовую часть инвентарного номера ГЭ-6563 и зал, указанный в электронной записи. Перед визитом зал нужно перепроверить.",
+            "en": "Printed entry, numeric part of inventory ГЭ-6563, and the room in the online record. Recheck the room before a visit."
+          },
+          "sources": [
+            "collectors-entry",
+            "collectors-cat-s",
+            "collectors-book"
+          ],
+          "links": [
+            "collectors-hay-s",
+            "collectors-trail-hay-s"
+          ],
+          "grade": "S"
+        },
+        {
+          "place": "inst-hermitage",
+          "minutes": 12,
+          "title": {
+            "ru": "Два похожих стога",
+            "en": "Two similar haystacks"
+          },
+          "text": {
+            "ru": "Посмотрите через площадь на Зимний дворец. Сопоставьте у фасада этикетки двух пейзажей из Москвы и Петербурга. Отметьте хранителя каждого и адрес, указанный для показа.",
+            "en": "Look across the square toward the Winter Palace. At its façade compare the Moscow and St Petersburg landscape labels. Mark each custodian and listed display address."
+          },
+          "prompt": {
+            "ru": "В какое здание нужно вернуться за петербургской версией?",
+            "en": "Which building would you return to for the St Petersburg picture?"
+          },
+          "answer": {
+            "ru": "По карточке Эрмитажа в Главный штаб. Ж-3398 принадлежит ГМИИ в Москве. Обе вещи надо искать по их собственным номерам.",
+            "en": "The Hermitage record points back to the General Staff Building. Ж-3398 belongs to Moscow’s Pushkin Museum. Use separate inventory numbers."
+          },
+          "sources": [
+            "institutions-src-hermitage",
+            "collectors-cat-s",
+            "collectors-cat-m",
+            "collectors-list"
+          ],
+          "links": [
+            "collectors-hay-m",
+            "collectors-hay-s",
+            "inst-pushkin-museum"
+          ],
+          "grade": "S"
+        }
+      ],
+      "title": {
+        "ru": "Дворцовая площадь. В каком здании искать «Стог»?",
+        "en": "Palace Square. Which building holds the Haystack?"
+      },
+      "text": {
+        "ru": "От Мойки к двум зданиям Эрмитажа. Проверьте разницу между адресом мемориальной вещи и местом показа картины. Время без входа в залы.",
+        "en": "From the Moika to two Hermitage buildings. Compare a memorial object’s address with a painting’s display location. Time excludes admission."
+      },
+      "bridge": {
+        "ru": "Мост на выставку. В «Стоге сена в Живерни» ГЭ-6563 найдите цифры 86 рядом с подписью Моне. Пройдите по провенансу до Щукина и сопоставьте с московским пейзажем Морозова Ж-3398.",
+        "en": "Exhibition link. On Haystack at Giverny ГЭ-6563 find 86 by Monet’s signature. Follow its provenance to Shchukin and compare Morozov’s Moscow painting Ж-3398."
+      },
+      "past": {
+        "ru": "Для площади 1876 года используйте как поздний ориентир фотографию Козлова и Зверинцева 1888 года, на 12 лет позже. Найдите Александровскую колонну. Эрмитажный «Стог» в 1876-м ещё не написан, он датирован 1886 годом.",
+        "en": "Use Kozlov and Zverintsev’s 1888 photograph as a reference twelve years after 1876. Locate the Alexander Column. The Hermitage Haystack had yet to be painted in 1876. It dates to 1886."
+      },
+      "pastSources": [
+        "walk-src-palace",
+        "collectors-book",
+        "collectors-cat-s"
+      ],
+      "grade": "U",
+      "basis": "reconstruction",
+      "sources": [
+        "walk-src-palace",
+        "collectors-book",
+        "collectors-cat-s",
+        "letters-src-last",
+        "institutions-src-pushkin-apartment",
+        "collectors-entry",
+        "institutions-src-hermitage",
+        "collectors-cat-m",
+        "collectors-list"
+      ],
+      "links": [
+        "collectors-hay-s",
+        "inst-pushkin-apartment",
+        "collectors-staff",
+        "inst-hermitage",
+        "collectors-hay-m",
+        "collectors-trail-hay-s",
+        "inst-pushkin-museum",
+        "art-monet",
+        "letters-last-day"
+      ]
+    }
+  ]
+}

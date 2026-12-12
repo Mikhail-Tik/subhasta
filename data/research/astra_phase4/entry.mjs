@@ -7,11 +7,15 @@ import letters from './letters.json' with { type: 'json' };
 import state from './state.json' with { type: 'json' };
 import institutions from './institutions.json' with { type: 'json' };
 import quests from './sandbox_primitives.json' with { type: 'json' };
+import exam_mappings from './exam_mappings.json' with { type: 'json' };
+import exam_quests from './exam_quests.json' with { type: 'json' };
+import city_walks from './city_walks.json' with { type: 'json' };
+import painting_evidence from './painting_evidence.json' with { type: 'json' };
 import { makeAtlas } from './atlas.mjs';
 import { mountSandbox } from './sandbox.mjs';
 
 let cached;
 export function openSandbox(container, options = {}) {
-  cached ??= makeAtlas([art, collectors, science, letters, state, institutions, quests]);
+  cached ??= makeAtlas([art, collectors, science, letters, state, institutions, quests, exam_mappings, exam_quests, city_walks, painting_evidence]);
   return mountSandbox(container, cached, options);
 }

@@ -35,11 +35,21 @@ try {
       window.api=openSandbox(host,{lang,teacher,onFocus:pt=>window.focused=pt});
       const root=host.firstElementChild.shadowRoot;
       let overflow=0;
+      let checked=0;
       const qs=a.list('quest_hooks');
       for(const q of qs){
         api.open(q.id);
         root.querySelector('button.accent').click();
         if(api.exportRoute().steps.length!==q.steps.length)throw Error(q.id);
+        if(q.steps[0].choices) {
+          const choices=root.querySelectorAll('.pick'),key=q.steps[0].correct;
+          if(choices.length<3 || root.querySelector('.feedback').textContent)throw Error('initial options '+q.id);
+          choices[(key+1)%3].click();
+          if(!root.querySelector('.pick[data-checked=false]') || root.querySelector('.feedback').textContent.includes(q.steps[0].answer[lang]))throw Error('incorrect answer '+q.id);
+          choices[key].click();
+          if(!root.querySelector('.pick[data-checked=true]') || !root.querySelector('.feedback').textContent.includes(q.steps[0].answer[lang]))throw Error('answer feedback '+q.id);
+          checked++;
+        }
         if(root.querySelectorAll('.answer').length!==(teacher?q.steps.length:0))throw Error('key '+q.id);
         if(root.querySelector('main').scrollWidth>root.querySelector('main').clientWidth+1)overflow++;
       }
@@ -50,12 +60,15 @@ try {
         if(main.scrollWidth>main.clientWidth+1)overflow++;
         main.querySelector('button').click();
       }
-      return {items:a.list().length,quests:qs.length,overflow};
+      return {items:a.list().length,quests:qs.length,checked,overflow};
     },{lang,teacher});
     console.log(browser.version(),lang,result);
     assert.equal(result.overflow,0);
-    assert.ok(result.quests>=10);
+    assert.ok(result.quests>=40 && result.checked>=30);
     const shot=async name=>{if(out)await page.screenshot({path:join(out,name+'-'+lang+'.png'),fullPage:true});};
+    await page.evaluate(()=>api.open('forensic-korsun'));
+    await page.locator('button.accent').click();
+    await shot('forensics');
     await page.evaluate(()=>api.open('sandbox-1869'));
     await page.locator('button.accent').click();
     await shot('quest');
@@ -64,7 +77,7 @@ try {
     assert.equal((await page.evaluate(()=>api.exportRoute())).steps[0].target,old.steps[1].target);
     await page.locator('article').first().getByText(teacher?'Убрать':'Remove',{exact:true}).click();
     await page.locator('nav button').first().click();
-    await page.locator('select').selectOption('artifacts');
+    await page.locator('select').first().selectOption('artifacts');
     await page.locator('input[type=search]').fill('Ж-3398');
     await page.locator('main .row').first().click();
     await shot('object');

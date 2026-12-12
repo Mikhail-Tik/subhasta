@@ -42,6 +42,20 @@ const metrics={counts,actors,grades,geo,withInventory:works.filter(x=>x.inventor
   distinctUrls:new Set(references.map(s=>s.url)).size,hostSummary,tracked:tracked.length,
   paintingsWithTrail:paintings.length,allPaintings:works.filter(r=>r.medium==='painting').length,
   paintingsWithId:paintings.filter(r=>inventory.includes(r)).length,questions,dates:dates.length,doubleDates};
+const cases=atlas.list('quest_hooks').filter(q=>q.id.startsWith('forensic-'));
+const mappingTargets=[...cases,...atlas.list('walking_routes').filter(r=>r.skill)];
+const alignment=Object.fromEntries(mappingTargets.map(r=>[r.id,
+  atlas.examLinks(r.id).filter(m=>m.mapping).map(m=>({id:m.mapping.id,shared:m.shared}))]));
+Object.assign(metrics,{
+  forensics:cases.length,
+  assessed:cases.flatMap(q=>q.steps).filter(s=>s.choices).length,
+  cityWalks:atlas.list('walking_routes').filter(w=>w.city).length,
+  regionalRoutes:atlas.list('walking_routes').filter(w=>w.id.startsWith('region-')).length,
+  examBreakdown:sum(atlas.list('mappings').map(m=>m.exam)),
+  topicMatches:cases.filter(q=>alignment[q.id].length).length,
+  assessedBySkill:sum(cases.map(q=>q.skill)),
+  evidence:packs.flatMap(p=>p.evidence??[]).length
+});
 const targetMap={};
 const pools={};
 for (const table of ['HISTORY','RUSSIA']){
@@ -81,7 +95,7 @@ join('RUSSIA.stories.decembrists-1825','letters-gospel-trail');
 for(const [name,item] of Object.entries({'government-inspector':'inspector','war-and-peace':'war-peace',
   'crime-and-punishment':'crime','dead-souls':'souls'}))join('RUSSIA.works.'+name,'letters-'+item);
 const institutions=Object.fromEntries(atlas.list('institutions').map(r=>[r.id,atlas.nearby(r.id).map(x=>x.id).sort()]));
-const index={version:'1.0',files,metrics,targetMap,institutions,hosts:Object.fromEntries(Object.entries(hosts).sort(([a],[b])=>a<b?-1:a>b?1:0))};
+const index={version:'1.0',files,metrics,targetMap,alignment,institutions,hosts:Object.fromEntries(Object.entries(hosts).sort(([a],[b])=>a<b?-1:a>b?1:0))};
 const raw=JSON.stringify(index,null,2)+'\n';
 if(process.argv.includes('--write')) await writeFile(new URL('index.json',here),raw);
 else assert.ok(await file('index.json')===raw,'Stale index, run node build-index.mjs --write');

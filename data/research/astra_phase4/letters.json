@@ -1923,7 +1923,8 @@
       "sources": [
         "letters-src-hugo",
         "letters-src-lookout",
-        "institutions-geo-hugo"
+        "institutions-geo-hugo",
+        "address-hugo"
       ],
       "links": [
         "letters-hugo",
@@ -1935,6 +1936,10 @@
       "date": {
         "year": 1856,
         "endYear": 1870
+      },
+      "positionNote": {
+        "ru": "Адрес подтверждён. Для самой точки нужна вторая карта.",
+        "en": "Address corroborated. The pin still needs a second map."
       }
     },
     {
@@ -1958,7 +1963,8 @@
       "sources": [
         "letters-src-dickens",
         "letters-src-letter",
-        "institutions-geo-dickens"
+        "institutions-geo-dickens",
+        "address-dickens"
       ],
       "links": [
         "letters-dickens",
@@ -2355,7 +2361,7 @@
         "ru": "Томик 1823 года жёны декабристов передали Достоевскому в Тобольске. На полях остались пометы, часть которых специалисты РГБ выявили средствами оптической текстологии. Архивный шифр указывает на подлинник в отделе рукописей РГБ.",
         "en": "The Decembrists’ wives gave Dostoevsky this 1823 volume in Tobolsk. Russian State Library researchers recovered some of its marginal marks through optical examination. The archival reference identifies the original."
       },
-      "grade": "S",
+      "grade": "V",
       "sources": [
         "letters-src-gospel",
         "letters-src-petrsu",
@@ -2375,7 +2381,8 @@
         "room": null,
         "live": false,
         "sources": []
-      }
+      },
+      "verificationScope": "catalogued-copy"
     },
     {
       "id": "letters-crime",

@@ -1,0 +1,2060 @@
+{
+  "version": "1.0",
+  "module": "exam_mappings",
+  "scope": {
+    "ru": "История. Версии документов 2026 года по титульным листам и заголовкам. Даты публикации файлов не установлены. Каждая привязка S представляет авторскую практику. Поле official передаёт смысл проверенного умения, text содержит упражнение атласа. Исторические утверждения проверяются по источникам в links. Включение предмета, картины или имени в упражнение само по себе не означает требования ФИПИ или Рособрнадзора.",
+    "en": "History, 2026 editions as identified by covers and headings. File release dates are unconfirmed. Each S mapping is an editorial application. The official field paraphrases the documented skill. The text field is an atlas exercise. Consult the linked records for historical evidence. Inclusion of an object, artwork or name in an activity does not make it a prescribed exam topic."
+  },
+  "notation": {
+    "ru": "code — основная тема из навигатора ФИПИ или код элемента содержания ВПР данного класса. В навигаторе ЕГЭ темы 1–6 заимствованы из кодификатора ОГЭ. task — номер задания по указанному пособию, варианту или описанию. Значение null означает опору на раздел «Уметь» без номера. Сочетание темы с заданием, метки skill и дополнительные действия принадлежат атласу. Зеркала PDF отмечены отдельно. ВПР ограничены 6–8 классами, для XIX века используются ЕГЭ и ОГЭ.",
+    "en": "The code is the principal topic in a FIPI guide or the content code in a grade-specific VPR description. The EGE guide reuses OGE topics 1–6. The task field identifies the item in the cited guide, paper or description. Null marks a general skill with no item number. Pairings, skill tags and extensions are editorial. PDF mirrors are flagged. VPR covers grades 6–8 here. Nineteenth-century practice uses EGE and OGE."
+  },
+  "sources": [
+    {
+      "id": "exam-src-e1",
+      "title": "ФИПИ. Навигатор самостоятельной подготовки к ЕГЭ-2026. История. От Руси к Российскому государству",
+      "url": "https://doc.fipi.ru/navigator-podgotovki/navigator-ege/2026/is-1-istorija-do-16v.pdf",
+      "locator": "С. 1, темы 1.4, 1.6 и 1.8. С. 4–5, даты 988 и 1242. Номера тем 1–6 взяты из кодификатора ОГЭ для повторения на ЕГЭ, как оговорено на с. 1.",
+      "access": "pdf"
+    },
+    {
+      "id": "exam-src-e2",
+      "title": "ФИПИ. Навигатор самостоятельной подготовки к ЕГЭ-2026. История. Россия в 1533–1682 гг.",
+      "url": "https://doc.fipi.ru/navigator-podgotovki/navigator-ege/2026/is-2-istorija-rossii-16-17.pdf",
+      "locator": "С. 1, темы 2.1, 2.2. С. 2, принятие царского титула и Казанское ханство. С. 4, даты 1547 и 1552. Номера тем 1–6 взяты из кодификатора ОГЭ для повторения на ЕГЭ, как оговорено на с. 1.",
+      "access": "pdf"
+    },
+    {
+      "id": "exam-src-e3",
+      "title": "ФИПИ. Навигатор самостоятельной подготовки к ЕГЭ-2026. История. Россия с 1682 до 1825 г.",
+      "url": "https://doc.fipi.ru/navigator-podgotovki/navigator-ege/2026/is-3-istorija-rossii-do-1801.pdf",
+      "locator": "С. 1–2, темы 3.1, 3.2, 3.8, 4.1 и 4.2. С. 2–3, Санкт-Петербург. С. 5, Сперанский. С. 6, даты 1703, 1709 и 1721. С. 7, Государственный совет, война 1812 г., Венский конгресс. Номера тем 1–6 взяты из кодификатора ОГЭ для повторения на ЕГЭ, как оговорено на с. 1.",
+      "access": "pdf"
+    },
+    {
+      "id": "exam-src-e4",
+      "title": "ФИПИ. Навигатор самостоятельной подготовки к ЕГЭ-2026. История. Россия с 1825 до 1914 г.",
+      "url": "https://doc.fipi.ru/navigator-podgotovki/navigator-ege/2026/is-4-istorija-rossii-do-1914.pdf",
+      "locator": "С. 1–2, темы 4.4–4.6, 4.9, 4.11. С. 3, культура, наука и реформы. С. 5, оборона Севастополя, 1861, 1864 и 1869 гг. С. 6, Транссиб, 1895 г. С. 7, деятели культуры и науки. С. 8, раздел «Уметь». Номера тем 1–6 взяты из кодификатора ОГЭ для повторения на ЕГЭ, как оговорено на с. 1.",
+      "access": "pdf"
+    },
+    {
+      "id": "exam-src-e6",
+      "title": "ФИПИ. Навигатор самостоятельной подготовки к ЕГЭ-2026. История. Всеобщая история с древнейших времён до настоящего времени",
+      "url": "https://doc.fipi.ru/navigator-podgotovki/navigator-ege/2026/is-6-vseobshaya-istoriya.pdf",
+      "locator": "С. 2, темы 5.16, 5.19, 5.20. С. 9–10, Венская система, европейские революции, Германия и Италия. Номера тем 1–6 взяты из кодификатора ОГЭ для повторения на ЕГЭ, как оговорено на с. 1.",
+      "access": "pdf"
+    },
+    {
+      "id": "exam-src-et",
+      "title": "ФИПИ. История. Методические рекомендации обучающимся по организации самостоятельной подготовки к ЕГЭ 2026 года. Москва, 2026",
+      "url": "https://doc.fipi.ru/navigator-podgotovki/navigator-ege/MR_istoriya_ege_2026.pdf",
+      "locator": "С. 4–5, задание 7. С. 5–7, задания 9–12, пример 3 и его разбор. В пособии разобраны задания 2025 года.",
+      "access": "pdf"
+    },
+    {
+      "id": "exam-src-ec",
+      "title": "ФИПИ. Материалы для предметных комиссий. История. ЕГЭ 2026 года. Проверка развёрнутых ответов",
+      "url": "https://doc.fipi.ru/ege/dlya-predmetnyh-komissiy-subektov-rf/2026/istoriya_mr_ege_2026.pdf",
+      "locator": "С. 4, задания 13–16. С. 6–7, задания 13 и 14. С. 9–10, разбор заданий 15 и 16.",
+      "access": "pdf"
+    },
+    {
+      "id": "exam-src-o1",
+      "title": "ФИПИ. Навигатор самостоятельной подготовки к ОГЭ-2026. История. От Руси к Российскому государству",
+      "url": "https://doc.fipi.ru/navigator-podgotovki/navigator-oge/is-9_1_istorija_do_16v.pdf",
+      "locator": "С. 1, темы 1.4, 1.6 и 1.8. С. 4, даты 988 и 1242.",
+      "access": "pdf"
+    },
+    {
+      "id": "exam-src-o2",
+      "title": "ФИПИ. Навигатор самостоятельной подготовки к ОГЭ-2026. История. Россия в 1533–1682 гг.",
+      "url": "https://doc.fipi.ru/navigator-podgotovki/navigator-oge/is-9_2_istorija_16-17v.pdf",
+      "locator": "С. 1, темы 2.1, 2.2. С. 2, принятие царского титула и Казанское ханство. С. 4, даты 1547 и 1552.",
+      "access": "pdf"
+    },
+    {
+      "id": "exam-src-o3",
+      "title": "ФИПИ. Навигатор самостоятельной подготовки к ОГЭ-2026. История. Россия с 1682 до 1825 г.",
+      "url": "https://doc.fipi.ru/navigator-podgotovki/navigator-oge/is-9_3_istorija_18_v.pdf",
+      "locator": "С. 1–2, темы 3.1, 3.2, 3.8, 4.1 и 4.2. С. 2–3, Санкт-Петербург. С. 5, Сперанский. С. 6, даты 1703, 1709 и 1721. С. 7, Государственный совет, война 1812 г., Венский конгресс.",
+      "access": "pdf"
+    },
+    {
+      "id": "exam-src-o4",
+      "title": "ФИПИ. Навигатор самостоятельной подготовки к ОГЭ-2026. История. Россия с 1825 до 1914 г.",
+      "url": "https://doc.fipi.ru/navigator-podgotovki/navigator-oge/is-9_4__istorija_19_v.pdf",
+      "locator": "С. 1–2, темы 4.4–4.6, 4.9, 4.11. С. 3, культура, наука и реформы. С. 5, оборона Севастополя, 1861, 1864 и 1869 гг. С. 6, Транссиб, 1895 г. С. 7, деятели культуры и науки. С. 8, раздел «Уметь».",
+      "access": "pdf"
+    },
+    {
+      "id": "exam-src-o5",
+      "title": "ФИПИ. Навигатор самостоятельной подготовки к ОГЭ-2026. История. Всеобщая история с древнейших времён до 1914 г.",
+      "url": "https://doc.fipi.ru/navigator-podgotovki/navigator-oge/is-9_5-vseobshaya-istoriya.pdf",
+      "locator": "С. 2, темы 5.16, 5.19, 5.20. С. 9–10, Венская система, европейские революции, Германия и Италия.",
+      "access": "pdf"
+    },
+    {
+      "id": "exam-src-ot",
+      "title": "ФИПИ. История. Методические рекомендации обучающимся по организации самостоятельной подготовки к ОГЭ 2026 года. Москва, 2026",
+      "url": "https://doc.fipi.ru/navigator-podgotovki/navigator-oge/MR_istoriya_oge_2026.pdf",
+      "locator": "С. 3, задание 2. С. 4–5, задания 8, 9. С. 6–7, задания 13, 14. С. 9, задания 15–17 (пример 9). С. 12–13, задания 18–20. Это разбор примеров для подготовки.",
+      "access": "pdf"
+    },
+    {
+      "id": "exam-src-oc",
+      "title": "ФИПИ. Материалы для предметных комиссий. История. ОГЭ 2026 года. Проверка развёрнутых ответов",
+      "url": "https://doc.fipi.ru/oge/dlya-predmetnyh-komissiy-subektov-rf/2026/mr_oge_istoriya_2026.pdf",
+      "locator": "С. 10–12, задания 18–20. С. 11, атрибуция. С. 12, извлечение сведений и знание контекста.",
+      "access": "pdf"
+    },
+    {
+      "id": "exam-src-fipivar",
+      "title": "ФИПИ. Открытые варианты КИМ ЕГЭ 2026",
+      "url": "https://fipi.ru/ege/otkrytyy-bank-zadaniy-ege/otkrytyye-varianty-kim-ege",
+      "locator": "Блок «КИМ ЕГЭ по истории 2026». Каталог открыт. Архив ZIP с сайта ФИПИ получить не удалось, номер задания 2 проверен по PDF на зеркале.",
+      "access": "opened"
+    },
+    {
+      "id": "exam-src-evar",
+      "title": "Рособрнадзор. История. Открытый вариант ЕГЭ 2026. Копия на vpr-ege.ru",
+      "url": "https://vpr-ege.ru/z/ov-ege26-is.pdf",
+      "locator": "С. 1 из 9, задание 2. В примере упорядочивают события российской и зарубежной истории. Сверено по тексту PDF, совпадение с ZIP ФИПИ побайтно не проверено.",
+      "access": "variant",
+      "mirror": true
+    },
+    {
+      "id": "exam-src-vdoc",
+      "title": "Рособрнадзор. Письмо от 09.02.2026 № 02-8. О проведении ВПР в 2025/2026 учебном году",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_526256/",
+      "locator": "Заголовок и реквизиты по карточке «КонсультантПлюс». Дата письма не датирует описания КИМ.",
+      "access": "opened"
+    },
+    {
+      "id": "exam-src-vprorder",
+      "title": "Рособрнадзор. О проведении ВПР в 2025/2026 учебном году. Копия письма",
+      "url": "https://xn--d1ashm6d.xn--p1ai/files/907/pismo-ot-09-02-2026-02-8.pdf",
+      "locator": "С. 1, приказ Рособрнадзора от 07.05.2025 № 991. С. 2, координатор и раздел навигатора ФИОКО. По адресу https://fioco.ru/nav-vpr-oo содержимое проверить не удалось, ниже приведены прочитанные копии описаний.",
+      "access": "pdf",
+      "mirror": true
+    },
+    {
+      "id": "exam-src-v6",
+      "title": "Рособрнадзор. ВПР. Описание контрольных измерительных материалов по истории. 6 класс. 2026. Копия на kpcdn.net",
+      "url": "https://s15.stc.all.kpcdn.net/edu/wp-content/uploads/2026/04/vpr_istoria-6_opisanie_2026.pdf",
+      "locator": "С. 11, ПЭС 3.3. С. 12, ПЭС 5.4. С. 15, раздел 8, задания 2–5.",
+      "access": "pdf",
+      "mirror": true
+    },
+    {
+      "id": "exam-src-v7",
+      "title": "Рособрнадзор. ВПР. Описание контрольных измерительных материалов по истории. 7 класс. 2026. Копия на vpr-ege.ru",
+      "url": "https://vpr-ege.ru/z6/vpr2026-7kl-is-opisanie.pdf",
+      "locator": "С. 4, ПЭС 1.8. С. 5, ПЭС 2.4 и 2.5. С. 7, ПЭС 4.10. С. 13–14, раздел 8, задания 1, 4, 5, 7–9.",
+      "access": "pdf",
+      "mirror": true
+    },
+    {
+      "id": "exam-src-v8",
+      "title": "Рособрнадзор. ВПР. Описание контрольных измерительных материалов по истории. 8 класс. 2026. Копия на argun5.educhr.ru",
+      "url": "https://argun5.educhr.ru/index.php?component=download&file=92be70308c9cd4f8d6462d32bb2636d8d2e40b7ef8d8916cfba30d580f1a584a&view=1",
+      "locator": "С. 11, ПЭС 2.4 и 2.7. С. 13, ПЭС 4.8. С. 15–16, раздел 8, задания 1–6, 7–8.",
+      "access": "pdf",
+      "mirror": true
+    },
+    {
+      "id": "exam-src-edd",
+      "title": "The Royal Family. Edward VI (r.1547–1553)",
+      "url": "https://www.royal.uk/edward-vi",
+      "locator": "Заголовок и первый абзац. Факт для авторской пары к заданию 7 ВПР. В описании ВПР персонально Эдуард VI в ПЭС 1.8 не назван.",
+      "access": "opened"
+    }
+  ],
+  "mappings": [
+    {
+      "id": "map-e-baptism",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "1.4",
+      "task": 13,
+      "official": {
+        "ru": "Установить происхождение или исторический контекст письменного источника.",
+        "en": "Identify a written source or its historical setting."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Кто и где принял крещение?",
+        "en": "Who was baptised, and where?"
+      },
+      "text": {
+        "ru": "В рассказе под 6496 годом назовите князя и два города. Какая дата относится к летописному сюжету, а какая к рукописи Лаврентия?",
+        "en": "Name the prince and the two cities in the entry for 6496. Which date belongs to the narrative and which to the manuscript copied by Lavrentii?"
+      },
+      "sources": [
+        "exam-src-e1",
+        "exam-src-ec"
+      ],
+      "links": [
+        "state-baptism",
+        "state-vladimir",
+        "state-laurentian",
+        "state-cherson",
+        "state-kyiv"
+      ]
+    },
+    {
+      "id": "map-e-ice",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "1.8",
+      "task": 14,
+      "official": {
+        "ru": "Извлечь явно сообщённые в тексте сведения.",
+        "en": "Retrieve information stated in a text."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Два счёта на Чудском озере",
+        "en": "Two counts at Lake Peipus"
+      },
+      "text": {
+        "ru": "На л. 129 об. найдите группы, которых считает новгородский летописец. Проверьте на с. 31–32 английского перевода ливонской хроники, кого считает второй автор. Почему эти числа нельзя складывать?",
+        "en": "Find the groups counted on fol. 129v of the Novgorod chronicle. Compare them with the categories on pp. 31–32 of the English translation of the Livonian chronicle. Why would addition mislead?"
+      },
+      "sources": [
+        "exam-src-e1",
+        "exam-src-ec"
+      ],
+      "links": [
+        "state-ice",
+        "state-novgorod",
+        "state-livonian",
+        "state-nevsky"
+      ]
+    },
+    {
+      "id": "map-e-crown",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "2.1",
+      "task": 15,
+      "official": {
+        "ru": "Сделать и обосновать вывод по изображению в блоке 15–16.",
+        "en": "Use an image to draw and justify a conclusion in the task 15–16 pair."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Какой век у царской регалии?",
+        "en": "How old is the royal regalia?"
+      },
+      "text": {
+        "ru": "Рассмотрите Шапку Мономаха. Свяжите её с церемонией 1547 года и укажите деталь, появившуюся позднее по музейному описанию. Можно ли датировать вещь по одному снимку?",
+        "en": "Examine the Cap of Monomakh. Connect it with the 1547 ceremony and identify a later addition from the catalogue. Can a photograph alone date the object?"
+      },
+      "sources": [
+        "exam-src-e2",
+        "exam-src-ec"
+      ],
+      "links": [
+        "state-crowning",
+        "state-ivan",
+        "state-cap",
+        "state-dormition"
+      ]
+    },
+    {
+      "id": "map-e-kazan",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "2.2",
+      "task": 15,
+      "official": {
+        "ru": "Сделать и обосновать вывод по изображению в блоке 15–16.",
+        "en": "Use an image to draw and justify a conclusion in the task 15–16 pair."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Казань на нераскрашенном листе",
+        "en": "Kazan on an uncoloured leaf"
+      },
+      "text": {
+        "ru": "Откройте л. 554 Царственной книги и назовите событие и город. Разделите наблюдение по миниатюре и название из указателя. Что остаётся неизвестным о цвете построек?",
+        "en": "Open fol. 554 of the Book of Tsars. Name the event and city. Distinguish what the miniature shows from what the index supplies. What remains unknown about the colours of the buildings?"
+      },
+      "sources": [
+        "exam-src-e2",
+        "exam-src-ec"
+      ],
+      "links": [
+        "state-kazan",
+        "state-illustrated",
+        "state-kazan-site",
+        "state-ivan"
+      ]
+    },
+    {
+      "id": "map-e-petersburg",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "map",
+      "code": "3.1",
+      "task": 10,
+      "official": {
+        "ru": "Прочесть информацию на карте или схеме.",
+        "en": "Read information shown on a map or diagram."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Остров раньше столицы",
+        "en": "The island before the capital"
+      },
+      "text": {
+        "ru": "Найдите крепость на плане Рота, назовите остров и год закладки. На сколько лет план отстоит от 1703 года? Почему по нему трудно восстановить первые улицы?",
+        "en": "Find the fortress on Roth’s plan, identify the island and date the foundation. How many years separate the plan from 1703? Why is it hard to recover the first streets from it?"
+      },
+      "sources": [
+        "exam-src-e3",
+        "exam-src-et"
+      ],
+      "links": [
+        "state-founding",
+        "state-hare",
+        "state-roth",
+        "state-petersburg"
+      ]
+    },
+    {
+      "id": "map-e-poltava",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "3.2",
+      "task": 13,
+      "official": {
+        "ru": "Установить происхождение или исторический контекст письменного источника.",
+        "en": "Identify a written source or its historical setting."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Письмо из-под Полтавы",
+        "en": "A letter from Poltava"
+      },
+      "text": {
+        "ru": "По записи о письме Ромодановскому установите автора и событие. Объясните, почему 27 июня и 8 июля 1709 года в календаре атласа обозначают один день.",
+        "en": "Use the letter to Romodanovsky to identify the author and event. Explain why 27 June and 8 July 1709 are one day in the atlas calendars."
+      },
+      "sources": [
+        "exam-src-e3",
+        "exam-src-ec"
+      ],
+      "links": [
+        "state-poltava",
+        "state-letter",
+        "state-peter",
+        "state-poltava-city"
+      ]
+    },
+    {
+      "id": "map-e-council",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.1",
+      "task": 13,
+      "official": {
+        "ru": "Установить происхождение или исторический контекст письменного источника.",
+        "en": "Identify a written source or its historical setting."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Проект или манифест?",
+        "en": "Draft or manifesto?"
+      },
+      "text": {
+        "ru": "Из двух архивных описаний выберите то, которое подтверждает учреждение Государственного совета в 1810 году. Назовите императора и объясните роль Сперанского. Какие решения оставались у монарха?",
+        "en": "Choose the archival record that establishes the creation of the Council in 1810. Identify the emperor, explain Speransky’s role and say who retained final authority."
+      },
+      "sources": [
+        "exam-src-e3",
+        "exam-src-ec"
+      ],
+      "links": [
+        "state-council",
+        "state-council-drafts",
+        "state-council-paper",
+        "state-speransky",
+        "state-alexander-i"
+      ]
+    },
+    {
+      "id": "map-e-vienna",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.2",
+      "task": 14,
+      "official": {
+        "ru": "Извлечь явно сообщённые в тексте сведения.",
+        "en": "Retrieve information stated in a text."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Вена после войны 1812 года",
+        "en": "Vienna after the campaign of 1812"
+      },
+      "text": {
+        "ru": "В статье 1 Заключительного акта найдите территорию, о которой договорились в Вене, и условие её управления. Покажите, чем день подписания отличается от дат конгресса.",
+        "en": "In Article 1 of the Final Act, find the territory discussed in Vienna and a provision on its administration. Distinguish the signing date from the duration of the congress."
+      },
+      "sources": [
+        "exam-src-e3",
+        "exam-src-ec"
+      ],
+      "links": [
+        "state-vienna",
+        "state-vienna-sign",
+        "state-vienna-act",
+        "state-metternich"
+      ]
+    },
+    {
+      "id": "map-e-war",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.11",
+      "task": 7,
+      "official": {
+        "ru": "Соотнести произведение с его характеристикой.",
+        "en": "Match a work of culture with a description."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Толстой приезжает в Бородино",
+        "en": "Tolstoy visits Borodino"
+      },
+      "text": {
+        "ru": "Соотнесите 1812, 1867 и 1868 годы с сюжетом, поездкой автора и томом «Войны и мира». Откуда писатель мог узнать рельеф поля?",
+        "en": "Match 1812, 1867 and 1868 to the setting, the writer’s visit and a volume of War and Peace. How could he have learned the terrain?"
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-et",
+        "exam-src-e3"
+      ],
+      "links": [
+        "letters-war-peace",
+        "letters-war-volume",
+        "letters-tolstoy"
+      ]
+    },
+    {
+      "id": "map-e-spring",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "chronology",
+      "code": "5.16",
+      "task": 2,
+      "official": {
+        "ru": "Определить последовательность событий российской и всеобщей истории по образцу открытого варианта.",
+        "en": "Order events from Russian and world history as in the published paper."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Из Парижа во Франкфурт",
+        "en": "From Paris to Frankfurt"
+      },
+      "text": {
+        "ru": "Что было раньше? Расположите по времени открытие собрания во Франкфурте, образование Временного правительства в Париже и речь Фишхофа в Вене. Какой документ следующего года продолжает эту историю?",
+        "en": "Order the Frankfurt assembly opening, the provisional government in Paris and Fischhof’s speech in Vienna. Which document from the following year continues the story?"
+      },
+      "sources": [
+        "exam-src-e6",
+        "exam-src-evar",
+        "exam-src-fipivar"
+      ],
+      "links": [
+        "state-spring",
+        "state-february",
+        "state-vienna-rising",
+        "state-assembly",
+        "state-frankfurt"
+      ]
+    },
+    {
+      "id": "map-e-crimea",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "chronology",
+      "code": "4.4",
+      "task": 2,
+      "official": {
+        "ru": "Определить последовательность событий российской и всеобщей истории по образцу открытого варианта.",
+        "en": "Order events from Russian and world history as in the published paper."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Когда закончилась оборона?",
+        "en": "When did the defence end?"
+      },
+      "text": {
+        "ru": "Расположите по времени начало осады, переход на Северную сторону и Парижский мир. В атласе переход начат 27 августа (8 сентября) 1855 года. ФИПИ на с. 5 завершает период обороны 28 августа (9 сентября). Подпишите оба маркера.",
+        "en": "Order the onset of the siege, the crossing to the North Side and the Treaty of Paris. The atlas dates the start of the crossing to 27 August (8 September) 1855. FIPI ends the defence on 28 August (9 September), p. 5. Label both markers."
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-evar",
+        "exam-src-fipivar"
+      ],
+      "links": [
+        "state-crimea",
+        "state-sevastopol",
+        "state-evacuation",
+        "state-peace"
+      ]
+    },
+    {
+      "id": "map-e-sevastopol",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.4",
+      "task": 15,
+      "official": {
+        "ru": "Сделать и обосновать вывод по изображению в блоке 15–16.",
+        "en": "Use an image to draw and justify a conclusion in the task 15–16 pair."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Устье реки на лондонском листе",
+        "en": "A river mouth on a London print"
+      },
+      "text": {
+        "ru": "По печатному ключу к литографии Симпсона укажите реку и бухту. Сравните дату издания с прибытием Пирогова. Можно ли тем же числом датировать зарисовку?",
+        "en": "Use the lithograph key to identify the river and bay. Compare the publication date with Pirogov’s arrival. Can the original sketch be dated to the same day as the print?"
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec"
+      ],
+      "links": [
+        "state-simpson",
+        "state-sevastopol",
+        "state-sevastopol-bay",
+        "science-pirogov",
+        "science-crimea-care"
+      ]
+    },
+    {
+      "id": "map-e-emancipation",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.6",
+      "task": 13,
+      "official": {
+        "ru": "Установить происхождение или исторический контекст письменного источника.",
+        "en": "Identify a written source or its historical setting."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Дата в конце манифеста",
+        "en": "The date at the end of the manifesto"
+      },
+      "text": {
+        "ru": "Сравните заглавие, концовку и поле дат архивной записи. Какой император подписал акт? Проверьте пару 19 февраля и 3 марта 1861 года по с. 5 навигатора, отметьте разночтение каталога.",
+        "en": "Compare the heading, closing date and date field in the record. Which emperor signed the act? Check 19 February and 3 March 1861 against p. 5 of the guide and flag the catalogue discrepancy."
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec"
+      ],
+      "links": [
+        "state-emancipation",
+        "state-manifesto",
+        "state-manifesto-print",
+        "state-alexander-ii"
+      ]
+    },
+    {
+      "id": "map-e-reforms",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "chronology",
+      "code": "4.6",
+      "task": 2,
+      "official": {
+        "ru": "Определить последовательность событий российской и всеобщей истории по образцу открытого варианта.",
+        "en": "Order events from Russian and world history as in the published paper."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Две реформы и второе издание",
+        "en": "Two reforms and a second edition"
+      },
+      "text": {
+        "ru": "Расставьте по времени земское положение, судебные уставы и второе издание устава уголовного судопроизводства. Различите два акта 1864 года по месяцу.",
+        "en": "Order the zemstvo regulation, the judicial statutes and the second edition of the criminal procedure statute. Use the months to distinguish the two acts of 1864."
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-evar",
+        "exam-src-fipivar"
+      ],
+      "links": [
+        "state-zemstvo",
+        "state-zem-text",
+        "state-justice",
+        "state-criminal"
+      ]
+    },
+    {
+      "id": "map-e-italy",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "sync",
+      "code": "4.6",
+      "task": null,
+      "official": {
+        "ru": "Раздел «Уметь», с. 8. Хронология, современники и связи событий.",
+        "en": "Skills section, p. 8. Chronology, contemporaries and relations between events."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Меняется статус. Что меняет закон?",
+        "en": "A change of status. What does the law change?"
+      },
+      "text": {
+        "ru": "Сопоставьте российский манифест об освобождении крестьян и закон № 4671 об итальянском королевском титуле. После перевода дат на один календарь какой акт появился раньше в марте 1861 года? Чей статус изменял каждый?",
+        "en": "Compare the Russian emancipation manifesto and Italian Law 4671 on the royal title. Using one calendar, which came first in March 1861? Whose status changed under each act?"
+      },
+      "sources": [
+        "exam-src-e6",
+        "exam-src-e4"
+      ],
+      "links": [
+        "state-emancipation",
+        "state-manifesto",
+        "state-italy",
+        "state-king-act",
+        "state-victor"
+      ]
+    },
+    {
+      "id": "map-e-suez",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "sync",
+      "code": "4.11",
+      "task": null,
+      "official": {
+        "ru": "Раздел «Уметь», с. 8. Хронология, современники и связи событий.",
+        "en": "Skills section, p. 8. Chronology, contemporaries and relations between events."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Петербург и Порт-Саид в 1869 году",
+        "en": "St Petersburg and Port Said in 1869"
+      },
+      "text": {
+        "ru": "Соотнесите сдачу первой таблицы Менделеева в набор и открытие канала. Какой масштаб объединяет события? Дату газетного листа проверьте отдельно. Канал выбран редакцией для сравнения.",
+        "en": "Match the typesetting of Mendeleev’s first table with the canal opening. At what time scale do they coincide? Check the newspaper date separately. The canal is an editorial comparison."
+      },
+      "sources": [
+        "exam-src-e4"
+      ],
+      "links": [
+        "science-periodic-law",
+        "science-periodic-table",
+        "science-mendeleev",
+        "state-suez",
+        "state-suez-print"
+      ]
+    },
+    {
+      "id": "map-e-capitals",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "sync",
+      "code": "5.16",
+      "task": null,
+      "official": {
+        "ru": "Раздел «Уметь», с. 8. Хронология, современники и связи событий.",
+        "en": "Skills section, p. 8. Chronology, contemporaries and relations between events."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Версаль и Рим. Две даты 1871 года",
+        "en": "Versailles and Rome. Two dates in 1871"
+      },
+      "text": {
+        "ru": "Что произошло раньше, провозглашение Германской империи или принятие закона о столице Италии? Объясните, почему королевский титул Виктора Эммануила II отмечен на шкале на десять лет раньше.",
+        "en": "Which came first, the proclamation of the German Empire or the Italian capital law? Why does Victor Emmanuel II’s royal title appear a decade earlier on the timeline?"
+      },
+      "sources": [
+        "exam-src-e6",
+        "exam-src-e4"
+      ],
+      "links": [
+        "state-germany",
+        "state-versailles",
+        "state-rome",
+        "state-capital-act",
+        "state-italy"
+      ]
+    },
+    {
+      "id": "map-e-transsib",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "map",
+      "code": "4.9",
+      "task": 9,
+      "official": {
+        "ru": "Определить, к чему относится историческая карта.",
+        "en": "Identify the historical setting of a map."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Линия на бумаге и начало стройки",
+        "en": "A line on paper and a construction site"
+      },
+      "text": {
+        "ru": "Снимите подпись с плана. По названиям мест вдоль линии определите магистраль. Отметьте город, рядом с которым прошла церемония 1891 года. Можно ли датировать сам лист этим годом?",
+        "en": "Cover the title and identify the railway from place names along the route. Mark the city near the 1891 ceremony. Can the sheet itself be securely dated to that year?"
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-et"
+      ],
+      "links": [
+        "state-transsib",
+        "state-railway-map",
+        "state-vladivostok",
+        "state-wheelbarrow"
+      ]
+    },
+    {
+      "id": "map-e-godunov",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.5",
+      "task": 7,
+      "official": {
+        "ru": "Соотнести произведение с его характеристикой.",
+        "en": "Match a work of culture with a description."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Трагедия или опера?",
+        "en": "A tragedy or an opera?"
+      },
+      "text": {
+        "ru": "Две карточки с названием «Борис Годунов» потеряли подписи. К какой относятся Михайловское и 1825 год, к какой Мариинский театр и 1874 год? Назовите обоих авторов.",
+        "en": "Two works called Boris Godunov have lost their labels. Which belongs with Mikhailovskoye in 1825 and which with the Mariinsky in 1874? Name the authors."
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-et"
+      ],
+      "links": [
+        "letters-boris",
+        "letters-opera",
+        "letters-opera-first",
+        "letters-pushkin",
+        "letters-mussorgsky"
+      ]
+    },
+    {
+      "id": "map-e-portrait",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.11",
+      "task": 16,
+      "official": {
+        "ru": "Применить знания истории культуры для объяснения вывода в блоке 15–16.",
+        "en": "Use cultural history to explain a conclusion in the task 15–16 pair."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Писатель и художник",
+        "en": "Whose work is on the wall?"
+      },
+      "text": {
+        "ru": "Узнайте писателя на портрете Перова. Из двух книг, «Преступление и наказание» и «Мёртвые души», выберите произведение модели. Что появилось раньше, журнальная публикация романа или портрет?",
+        "en": "Identify the sitter in Perov’s portrait. Which did he write, Crime and Punishment or Dead Souls? Which came first, serialisation of the novel or the portrait?"
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec"
+      ],
+      "links": [
+        "art-dostoevsky",
+        "art-perov",
+        "letters-dostoevsky",
+        "letters-crime",
+        "letters-souls"
+      ]
+    },
+    {
+      "id": "map-e-surikov",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.11",
+      "task": 15,
+      "official": {
+        "ru": "Сделать и обосновать вывод по изображению в блоке 15–16.",
+        "en": "Use an image to draw and justify a conclusion in the task 15–16 pair."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Жест, который повторили",
+        "en": "An answering gesture"
+      },
+      "text": {
+        "ru": "Сравните две толпы на полотнах Сурикова. На какой картине один из зрителей повторяет жест героини? Объясните, какой спор в истории церкви помогает прочесть этот жест.",
+        "en": "Compare the crowds in two paintings by Surikov. In which does a spectator repeat the central figure’s gesture? Explain which dispute in church history helps interpret it."
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-ec"
+      ],
+      "links": [
+        "art-morozova",
+        "art-streltsy",
+        "art-surikov"
+      ]
+    },
+    {
+      "id": "map-e-repin",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.11",
+      "task": 7,
+      "official": {
+        "ru": "Соотнести произведение с его характеристикой.",
+        "en": "Match a work of culture with a description."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Год в названии картины",
+        "en": "The year in the title"
+      },
+      "text": {
+        "ru": "Свяжите автора «Бурлаков» с исторической картиной о царевиче Иване. Если выставочный каталог упоминает 1885 год, а название картины 1581-й, какую дату вы внесёте в биографию художника?",
+        "en": "Match the painter of the Volga haulers with the historical picture of Tsarevich Ivan. The exhibition entry gives 1885 and the title says 1581. Which year belongs in the artist’s biography?"
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-et"
+      ],
+      "links": [
+        "art-haulers",
+        "art-ivan",
+        "art-repin",
+        "state-ivan"
+      ]
+    },
+    {
+      "id": "map-e-seagull",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "chronology",
+      "code": "4.11",
+      "task": 2,
+      "official": {
+        "ru": "Определить последовательность событий российской и всеобщей истории по образцу открытого варианта.",
+        "en": "Order events from Russian and world history as in the published paper."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Две премьеры «Чайки»",
+        "en": "Two premieres of The Seagull"
+      },
+      "text": {
+        "ru": "Установите порядок петербургской постановки, открытия Художественного театра и первого московского показа пьесы в нём. Какая афиша помогает проверить первую дату?",
+        "en": "Order the St Petersburg production, the opening of the Moscow Art Theatre and its first performance of the play. Which playbill verifies the earliest date?"
+      },
+      "sources": [
+        "exam-src-e4",
+        "exam-src-evar",
+        "exam-src-fipivar"
+      ],
+      "links": [
+        "letters-seagull-first",
+        "letters-opening",
+        "letters-seagull-mht",
+        "letters-chekhov",
+        "letters-stanislavsky"
+      ]
+    },
+    {
+      "id": "map-e-popov",
+      "exam": "ege",
+      "year": 2026,
+      "grade": "S",
+      "skill": "sync",
+      "code": "4.11",
+      "task": null,
+      "official": {
+        "ru": "Раздел «Уметь», с. 8. Хронология, современники и связи событий.",
+        "en": "Skills section, p. 8. Chronology, contemporaries and relations between events."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "1895 год. Два показа",
+        "en": "Two demonstrations in 1895"
+      },
+      "text": {
+        "ru": "Сравните демонстрацию прибора Попова в Петербурге с парижским кинопоказом братьев Люмьер. Укажите аудиторию каждого показа. Каких доказательств не хватает, чтобы объявить мировое первенство по одной дате?",
+        "en": "Compare Popov’s instrument demonstration in St Petersburg with the Lumière screening in Paris. Identify each audience. What evidence beyond a single date would be needed to establish priority?"
+      },
+      "sources": [
+        "exam-src-e6",
+        "exam-src-e4"
+      ],
+      "links": [
+        "science-receiver-demo",
+        "science-receiver",
+        "science-popov",
+        "science-screening",
+        "science-cinematographe"
+      ]
+    },
+    {
+      "id": "map-o-baptism",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "1.4",
+      "task": 18,
+      "official": {
+        "ru": "Атрибутировать текст по его содержанию.",
+        "en": "Identify a written source from its contents."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Корсунь и Киев",
+        "en": "Korsun and Kyiv"
+      },
+      "text": {
+        "ru": "По летописному рассказу о Днепре укажите князя и век. Определите, где в повествовании крестился князь и где собрались горожане. Какой год принят традиционно?",
+        "en": "Use the chronicle passage about the Dnieper to name the prince and century. In the narrative, where was the prince baptised and where did the townspeople gather? What is the traditional year?"
+      },
+      "sources": [
+        "exam-src-o1",
+        "exam-src-oc"
+      ],
+      "links": [
+        "state-baptism",
+        "state-laurentian",
+        "state-vladimir",
+        "state-cherson",
+        "state-kyiv"
+      ]
+    },
+    {
+      "id": "map-o-gospel",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "1.6",
+      "task": 13,
+      "official": {
+        "ru": "Распознать произведения заданного периода.",
+        "en": "Recognise works belonging to a given period."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Рукопись и книга в типографии",
+        "en": "A manuscript and a printed book"
+      },
+      "text": {
+        "ru": "Из карточек Евангелия, летописи и московской миниатюры выберите две работы, чьи тексты восходят к домонгольской Руси. Определите, почему в каталоге стоит также 1843 год.",
+        "en": "From the Gospel, chronicle and Moscow miniature, choose two works whose texts go back to pre-Mongol Rus’. Why does the catalogue also give 1843?"
+      },
+      "sources": [
+        "exam-src-o1",
+        "exam-src-ot"
+      ],
+      "links": [
+        "institutions-print",
+        "state-laurentian",
+        "state-illustrated"
+      ]
+    },
+    {
+      "id": "map-o-ice",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "map",
+      "code": "1.8",
+      "task": 9,
+      "official": {
+        "ru": "Привлечь контекст для чтения карты по образцу задания 9.",
+        "en": "Use historical context to interpret a map as in the task 9 example."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Озеро, хроника, князь",
+        "en": "Lake, chronicle and prince"
+      },
+      "text": {
+        "ru": "По карте северо-западных земель и ориентиру у Вороньего камня укажите озеро и имя князя. Какой год даёт навигатор для этого события? Объясните, почему маркер озера не задаёт точное место столкновения.",
+        "en": "Use the northwestern map and the chronicle’s Raven Stone landmark to identify the lake and prince. Which year does the guide give? Why is the lake pin insufficient to locate the encounter precisely?"
+      },
+      "sources": [
+        "exam-src-o1",
+        "exam-src-ot"
+      ],
+      "links": [
+        "state-peipus",
+        "state-ice",
+        "state-novgorod",
+        "state-nevsky"
+      ]
+    },
+    {
+      "id": "map-o-ice-text",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "1.8",
+      "task": 19,
+      "official": {
+        "ru": "Найти сведения, прямо сообщённые в тексте.",
+        "en": "Find information explicitly given in a passage."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Кого взяли в плен?",
+        "en": "Who was counted as captured?"
+      },
+      "text": {
+        "ru": "По Новгородской первой летописи выпишите два сведения о месте и пленных. Сверьте со вторым текстом, к какой группе относится его число. Не переносите дату современного перевода на событие.",
+        "en": "Extract two details about location and captives from the First Novgorod Chronicle. Which group does the second text count? Separate the date of the modern translation from the event."
+      },
+      "sources": [
+        "exam-src-o1",
+        "exam-src-oc"
+      ],
+      "links": [
+        "state-ice",
+        "state-novgorod",
+        "state-livonian"
+      ]
+    },
+    {
+      "id": "map-o-crown",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "chronology",
+      "code": "2.1",
+      "task": 2,
+      "official": {
+        "ru": "Расположить события по времени.",
+        "en": "Place events in chronological order."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Кремль до похода на Казань",
+        "en": "The Kremlin before Kazan"
+      },
+      "text": {
+        "ru": "Упорядочите венчание Ивана IV, взятие Казани и создание картины Репина об Иване. Укажите, сколько лет прошло между двумя первыми событиями.",
+        "en": "Order Ivan IV’s coronation, the capture of Kazan and the creation of Repin’s painting of Ivan. How many years separate the first two events?"
+      },
+      "sources": [
+        "exam-src-o2",
+        "exam-src-ot"
+      ],
+      "links": [
+        "state-crowning",
+        "state-ivan",
+        "state-kazan",
+        "art-ivan"
+      ]
+    },
+    {
+      "id": "map-o-kazan",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "map",
+      "code": "2.2",
+      "task": 8,
+      "official": {
+        "ru": "Опознать объект на исторической карте по образцу задания 8.",
+        "en": "Identify a location on a historical map as in the task 8 example."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Город на Волге",
+        "en": "A city on the Volga"
+      },
+      "text": {
+        "ru": "Скройте подпись точки на Волге. Определите город по походу 1552 года и назовите ханство. Где хранится летописная миниатюра об этом событии?",
+        "en": "Hide the Volga pin label. Identify the city from the 1552 campaign and name the khanate. Where is the chronicle illustration of this event held?"
+      },
+      "sources": [
+        "exam-src-o2",
+        "exam-src-ot"
+      ],
+      "links": [
+        "state-kazan-site",
+        "state-kazan",
+        "state-illustrated"
+      ]
+    },
+    {
+      "id": "map-o-founding",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "map",
+      "code": "3.1",
+      "task": 8,
+      "official": {
+        "ru": "Опознать объект на исторической карте по образцу задания 8.",
+        "en": "Identify a location on a historical map as in the task 8 example."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Петербург на плане Рота",
+        "en": "St Petersburg in Roth’s plan"
+      },
+      "text": {
+        "ru": "На плане 1776 года найдите остров с крепостью и назовите город в XVIII веке. К чему относятся даты 16 и 27 мая 1703 года?",
+        "en": "Locate the fortress island on the 1776 plan and give the city’s eighteenth-century name. What do the dates 16 and 27 May 1703 signify?"
+      },
+      "sources": [
+        "exam-src-o3",
+        "exam-src-ot"
+      ],
+      "links": [
+        "state-founding",
+        "state-hare",
+        "state-roth",
+        "state-petersburg"
+      ]
+    },
+    {
+      "id": "map-o-poltava",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "3.2",
+      "task": 18,
+      "official": {
+        "ru": "Атрибутировать текст по его содержанию.",
+        "en": "Identify a written source from its contents."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Кто написал Ромодановскому?",
+        "en": "Whose news did Romodanovsky receive?"
+      },
+      "text": {
+        "ru": "Определите по письму Ромодановскому отправителя и сражение. Сверьте дату корреспонденции со с. 6 навигатора. В какой войне произошло событие?",
+        "en": "Identify the sender and battle from the letter to Romodanovsky. Check the date against p. 6 of the guide. In which war did this take place?"
+      },
+      "sources": [
+        "exam-src-o3",
+        "exam-src-oc"
+      ],
+      "links": [
+        "state-letter",
+        "state-poltava",
+        "state-peter"
+      ]
+    },
+    {
+      "id": "map-o-council",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.1",
+      "task": 20,
+      "official": {
+        "ru": "Объяснить ситуацию с привлечением знаний за пределами отрывка.",
+        "en": "Explain the situation using historical knowledge beyond the passage."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Кто решал судьбу законопроекта?",
+        "en": "Who decided a bill’s fate?"
+      },
+      "text": {
+        "ru": "Прочитайте заглавие манифеста 1810 года. Назовите государственного деятеля, готовившего проекты преобразований, и объясните, какие полномочия сохранял император.",
+        "en": "Read the title of the 1810 manifesto. Name the reform planner and explain what power the emperor retained."
+      },
+      "sources": [
+        "exam-src-o3",
+        "exam-src-oc"
+      ],
+      "links": [
+        "state-council-paper",
+        "state-council",
+        "state-speransky",
+        "state-alexander-i"
+      ]
+    },
+    {
+      "id": "map-o-vienna",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "chronology",
+      "code": "4.2",
+      "task": 2,
+      "official": {
+        "ru": "Расположить события по времени.",
+        "en": "Place events in chronological order."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "От Совета до Вены",
+        "en": "From the Council to Vienna"
+      },
+      "text": {
+        "ru": "Поставьте в правильном порядке учреждение Государственного совета, войну 1812 года и подписание Заключительного акта. Какой временной отрезок занимал сам конгресс?",
+        "en": "Order the establishment of the State Council, the war of 1812 and the signing of the Final Act. What span did the congress itself cover?"
+      },
+      "sources": [
+        "exam-src-o3",
+        "exam-src-ot"
+      ],
+      "links": [
+        "state-council",
+        "state-vienna",
+        "state-vienna-act",
+        "state-vienna-sign"
+      ]
+    },
+    {
+      "id": "map-o-spring",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "5.16",
+      "task": 17,
+      "official": {
+        "ru": "Соотнести текст с процессом или событием зарубежной истории.",
+        "en": "Match a source passage to an event or process in world history."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Чей парламент говорил о равенстве?",
+        "en": "Which assembly wrote about equality?"
+      },
+      "text": {
+        "ru": "Сопоставьте § 137 конституции с одним из трёх эпизодов. Варианты — февраль в Париже, созыв парламента в Вене или работа собрания во Франкфурте. Какое слово в параграфе помогает выбрать?",
+        "en": "Match section 137 of the constitution to February in Paris, the Vienna parliament or the Frankfurt assembly. Which word in the passage helps you decide?"
+      },
+      "sources": [
+        "exam-src-o5",
+        "exam-src-ot"
+      ],
+      "links": [
+        "state-frank-text",
+        "state-february",
+        "state-reichstag-vienna",
+        "state-frankfurt"
+      ]
+    },
+    {
+      "id": "map-o-crimea",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "chronology",
+      "code": "4.4",
+      "task": 2,
+      "official": {
+        "ru": "Расположить события по времени.",
+        "en": "Place events in chronological order."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Пирогов в Севастополе",
+        "en": "Pirogov in Sevastopol"
+      },
+      "text": {
+        "ru": "Что было раньше, прибытие Пирогова, объявление осадного положения или выпуск лондонской литографии? Укажите, что можно датировать по подписи издателя.",
+        "en": "Order Pirogov’s arrival, the declaration of a state of siege and the London publication of the lithograph. What can the publisher’s imprint date?"
+      },
+      "sources": [
+        "exam-src-o4",
+        "exam-src-ot"
+      ],
+      "links": [
+        "state-sevastopol",
+        "science-crimea-care",
+        "state-simpson",
+        "science-pirogov"
+      ]
+    },
+    {
+      "id": "map-o-emancipation",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "source",
+      "code": "4.6",
+      "task": 20,
+      "official": {
+        "ru": "Объяснить ситуацию с привлечением знаний за пределами отрывка.",
+        "en": "Explain the situation using historical knowledge beyond the passage."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Кому принадлежала земля?",
+        "en": "Who owned the land?"
+      },
+      "text": {
+        "ru": "После чтения манифеста перечислите два права бывшего крепостного. Зачем историку ещё нужны Положение о крестьянах и книга платежей для разговора о земле?",
+        "en": "After reading the manifesto, identify two rights of a former serf. Why would a historian also need the peasant regulation and a payment ledger to discuss land tenure?"
+      },
+      "sources": [
+        "exam-src-o4",
+        "exam-src-oc"
+      ],
+      "links": [
+        "state-emancipation",
+        "state-regulations",
+        "state-ledger",
+        "state-manifesto"
+      ]
+    },
+    {
+      "id": "map-o-reforms",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "chronology",
+      "code": "4.6",
+      "task": 2,
+      "official": {
+        "ru": "Расположить события по времени.",
+        "en": "Place events in chronological order."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Как различить реформы 1864 года?",
+        "en": "How can we distinguish the reforms of 1864?"
+      },
+      "text": {
+        "ru": "Расставьте по времени освобождение крестьян, создание выборных земств и изменение судопроизводства. Назовите время каждого акта по одному календарю.",
+        "en": "Order emancipation, the creation of elected zemstvos and the overhaul of court procedure. Give dates in one calendar throughout."
+      },
+      "sources": [
+        "exam-src-o4",
+        "exam-src-ot"
+      ],
+      "links": [
+        "state-emancipation",
+        "state-zemstvo",
+        "state-justice",
+        "state-alexander-ii"
+      ]
+    },
+    {
+      "id": "map-o-suez",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "sync",
+      "code": "4.11",
+      "task": null,
+      "official": {
+        "ru": "Раздел «Уметь», с. 8. Соотнести события разных стран по времени.",
+        "en": "Skills section, p. 8. Relate events in different countries across time."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "В один год, на разных берегах",
+        "en": "One year, distant shores"
+      },
+      "text": {
+        "ru": "По с. 5 установите год открытия периодического закона. Найдите в атласе совпадающее по году открытие канала. Почему нью-йоркскую публикацию о нём надо поместить в следующем году?",
+        "en": "Use p. 5 to find the year of the periodic law. Find the canal opening in the same year in the atlas. Why must the New York report go in the following year?"
+      },
+      "sources": [
+        "exam-src-o4"
+      ],
+      "links": [
+        "science-mendeleev",
+        "science-periodic-law",
+        "state-suez",
+        "state-suez-print"
+      ]
+    },
+    {
+      "id": "map-o-germany",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "sync",
+      "code": "4.11",
+      "task": null,
+      "official": {
+        "ru": "Раздел «Уметь», с. 8. Соотнести события разных стран по времени.",
+        "en": "Skills section, p. 8. Relate events in different countries across time."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "В одном году с «Грачами»",
+        "en": "In the year of The Rooks"
+      },
+      "text": {
+        "ru": "Сравните датировку картины Саврасова, провозглашения Германской империи и закона о Риме. Какие три события объединяет один год? Можно ли поставить их на шкалу с точностью до дня?",
+        "en": "Compare the date of Savrasov’s painting, the proclamation of the German Empire and the Rome capital law. What year connects the three? Can each be placed to the day?"
+      },
+      "sources": [
+        "exam-src-o5",
+        "exam-src-o4"
+      ],
+      "links": [
+        "art-rooks",
+        "art-savrasov",
+        "state-germany",
+        "state-rome",
+        "state-capital-act"
+      ]
+    },
+    {
+      "id": "map-o-transsib",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "map",
+      "code": "4.9",
+      "task": 9,
+      "official": {
+        "ru": "Привлечь контекст для чтения карты по образцу задания 9.",
+        "en": "Use historical context to interpret a map as in the task 9 example."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Владивосток и линия проекта",
+        "en": "Vladivostok and a proposed line"
+      },
+      "text": {
+        "ru": "На плане восстановите название магистрали. Какой город связан с церемонией на востоке? Почему нанесённая линия сама по себе не подтверждает, что по всей дороге уже ходили поезда?",
+        "en": "Recover the railway’s name from the plan. Which city is linked to the eastern ceremony? Why does a drawn line alone fail to prove that trains already ran the full route?"
+      },
+      "sources": [
+        "exam-src-o4",
+        "exam-src-ot"
+      ],
+      "links": [
+        "state-transsib",
+        "state-railway-map",
+        "state-vladivostok"
+      ]
+    },
+    {
+      "id": "map-o-bryullov",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.5",
+      "task": 13,
+      "official": {
+        "ru": "Распознать произведения заданного периода.",
+        "en": "Recognise works belonging to a given period."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Первая половина века",
+        "en": "The first half of the century"
+      },
+      "text": {
+        "ru": "Из картины о Помпеях, «Девочки с персиками» и «Ревизора» выберите два произведения первой половины XIX века. Каким документом можно подтвердить дату первого спектакля?",
+        "en": "Choose the two works that belong to the first half of the nineteenth century from The Last Day of Pompeii, Girl with Peaches and The Government Inspector. Which record dates the first performance?"
+      },
+      "sources": [
+        "exam-src-o4",
+        "exam-src-ot"
+      ],
+      "links": [
+        "art-pompeii",
+        "art-bryullov",
+        "art-peaches",
+        "letters-inspector",
+        "letters-inspector-premiere"
+      ]
+    },
+    {
+      "id": "map-o-pushkin",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.5",
+      "task": 14,
+      "official": {
+        "ru": "Выбрать памятник культуры по признаку, например по его сюжету.",
+        "en": "Select a cultural work by a given criterion such as subject."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Наводнение в поэме",
+        "en": "A flood in a poem"
+      },
+      "text": {
+        "ru": "Какая из двух работ Пушкина связана с петербургским наводнением, «Борис Годунов» или «Медный всадник»? Объясните, почему год основания города не даёт даты поэмы.",
+        "en": "Which Pushkin work deals with the St Petersburg flood, Boris Godunov or The Bronze Horseman? Why does the city’s founding year fail to date the poem?"
+      },
+      "sources": [
+        "exam-src-o4",
+        "exam-src-ot"
+      ],
+      "links": [
+        "letters-pushkin",
+        "letters-boris",
+        "letters-horseman",
+        "state-founding"
+      ]
+    },
+    {
+      "id": "map-o-tolstoy",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.11",
+      "task": 14,
+      "official": {
+        "ru": "Выбрать памятник культуры по признаку, например по его сюжету.",
+        "en": "Select a cultural work by a given criterion such as subject."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Две войны Толстого",
+        "en": "Tolstoy and two wars"
+      },
+      "text": {
+        "ru": "Для какой книги писатель приехал на Бородинское поле, а какой цикл связан с его личным опытом? Проверьте вывод по датам войн и биографии.",
+        "en": "For which book did the writer visit Borodino? Which cycle drew on his own wartime experience? Check the dates of the wars against his biography."
+      },
+      "sources": [
+        "exam-src-o4",
+        "exam-src-ot",
+        "exam-src-o3"
+      ],
+      "links": [
+        "letters-tolstoy",
+        "letters-sketches",
+        "letters-war-peace",
+        "state-sevastopol"
+      ]
+    },
+    {
+      "id": "map-o-surikov",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.11",
+      "task": 14,
+      "official": {
+        "ru": "Выбрать памятник культуры по признаку, например по его сюжету.",
+        "en": "Select a cultural work by a given criterion such as subject."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Какой век изображён?",
+        "en": "Which century is pictured?"
+      },
+      "text": {
+        "ru": "Узнайте по сцене с санями полотно о церковном расколе. Назовите художника и разведите эпоху героини и дату завершения картины.",
+        "en": "Identify the painting of the church schism by its sleigh scene. Name the painter and distinguish the sitter’s historical period from the date of completion."
+      },
+      "sources": [
+        "exam-src-o4",
+        "exam-src-ot"
+      ],
+      "links": [
+        "art-morozova",
+        "art-surikov",
+        "art-streltsy"
+      ]
+    },
+    {
+      "id": "map-o-patron",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.11",
+      "task": 13,
+      "official": {
+        "ru": "Распознать произведения заданного периода.",
+        "en": "Recognise works belonging to a given period."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Лицо и имя модели",
+        "en": "Faces and names"
+      },
+      "text": {
+        "ru": "Из трёх работ выберите два портрета второй половины XIX века. На одном Вера Мамонтова, на другом автор «Преступления и наказания». Кто написал каждый портрет?",
+        "en": "Select the two portraits from the second half of the nineteenth century. One shows Vera Mamontova, the other the author of Crime and Punishment. Who painted each?"
+      },
+      "sources": [
+        "exam-src-o4",
+        "exam-src-ot"
+      ],
+      "links": [
+        "art-peaches",
+        "art-dostoevsky",
+        "art-pompeii",
+        "art-serov",
+        "art-perov",
+        "art-mamontov"
+      ]
+    },
+    {
+      "id": "map-o-ballet",
+      "exam": "oge",
+      "year": 2026,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.11",
+      "task": 14,
+      "official": {
+        "ru": "Выбрать памятник культуры по признаку, например по его сюжету.",
+        "en": "Select a cultural work by a given criterion such as subject."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Один балет в двух театрах",
+        "en": "One ballet in two theatres"
+      },
+      "text": {
+        "ru": "Найдите балет Чайковского с постановками 1877 и 1895 годов. Какому городу соответствует каждая дата? Почему у одного произведения меняются имена балетмейстеров?",
+        "en": "Find Tchaikovsky’s ballet with productions in 1877 and 1895. Which city goes with each year? Why do different choreographers appear in records for the same work?"
+      },
+      "sources": [
+        "exam-src-o4",
+        "exam-src-ot"
+      ],
+      "links": [
+        "letters-swan",
+        "letters-swan-first",
+        "letters-swan-revival",
+        "letters-tchaikovsky"
+      ]
+    },
+    {
+      "id": "map-v6-baptism",
+      "exam": "vpr",
+      "year": 2026,
+      "class": 6,
+      "grade": "S",
+      "skill": "source",
+      "code": "3.3",
+      "task": 4,
+      "official": {
+        "ru": "Связать письменный источник с событием или процессом.",
+        "en": "Match a written source to a historical event or process."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Кто вошёл в Днепр?",
+        "en": "Who entered the Dnieper?"
+      },
+      "text": {
+        "ru": "С каким событием связан рассказ о выходе киевлян к Днепру? Назовите князя и традиционный год. Отдельно отметьте год сохранившегося списка.",
+        "en": "Which event is described in the account of Kyiv’s people gathering by the Dnieper? Give the prince’s name, the traditional year and the surviving copy’s date separately."
+      },
+      "sources": [
+        "exam-src-v6",
+        "exam-src-vprorder",
+        "exam-src-vdoc"
+      ],
+      "links": [
+        "state-baptism",
+        "state-laurentian",
+        "state-vladimir"
+      ]
+    },
+    {
+      "id": "map-v6-two-cities",
+      "exam": "vpr",
+      "year": 2026,
+      "class": 6,
+      "grade": "S",
+      "skill": "map",
+      "code": "3.3",
+      "task": 3,
+      "official": {
+        "ru": "Нанести два объекта на контурную карту.",
+        "en": "Plot two locations on an outline map."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Два места летописного рассказа",
+        "en": "Two places in a chronicle"
+      },
+      "text": {
+        "ru": "Нанесите на контурную карту Корсунь и Киев. Подпишите, какое событие летописец связывает с каждым городом.",
+        "en": "Mark Korsun and Kyiv on an outline map. Label the event the chronicler associates with each place."
+      },
+      "sources": [
+        "exam-src-v6",
+        "exam-src-vprorder",
+        "exam-src-vdoc"
+      ],
+      "links": [
+        "state-cherson",
+        "state-kyiv",
+        "state-baptism"
+      ]
+    },
+    {
+      "id": "map-v6-ice",
+      "exam": "vpr",
+      "year": 2026,
+      "class": 6,
+      "grade": "S",
+      "skill": "map",
+      "code": "5.4",
+      "task": 2,
+      "official": {
+        "ru": "Установить, какой период или объект показан на карте.",
+        "en": "Identify the period or location represented on a map."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Озеро на западной границе",
+        "en": "The lake on the western frontier"
+      },
+      "text": {
+        "ru": "Узнайте на карте озеро, с которым связано событие 1242 года. Назовите князя и укажите, какую часть ответа подсказала карта, а какую вы знали из истории.",
+        "en": "Identify the lake associated with 1242 on a map. Name the prince and distinguish what the map showed from what you knew from history."
+      },
+      "sources": [
+        "exam-src-v6",
+        "exam-src-vprorder",
+        "exam-src-vdoc"
+      ],
+      "links": [
+        "state-peipus",
+        "state-nevsky",
+        "state-ice"
+      ]
+    },
+    {
+      "id": "map-v6-chronicles",
+      "exam": "vpr",
+      "year": 2026,
+      "class": 6,
+      "grade": "S",
+      "skill": "source",
+      "code": "5.4",
+      "task": 5,
+      "official": {
+        "ru": "Выписать из источника запрошенные сведения.",
+        "en": "Extract the requested information from a source."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Что сообщает летописец?",
+        "en": "What does the chronicler report?"
+      },
+      "text": {
+        "ru": "Из отрывка Новгородской первой летописи выпишите ориентир и число пленных. Как летописец называет людей, которых он считает?",
+        "en": "From the First Novgorod Chronicle extract the landmark and the number of captives. What term does the author use for those being counted?"
+      },
+      "sources": [
+        "exam-src-v6",
+        "exam-src-vprorder",
+        "exam-src-vdoc"
+      ],
+      "links": [
+        "state-novgorod",
+        "state-ice",
+        "state-nevsky"
+      ]
+    },
+    {
+      "id": "map-v7-tudors",
+      "exam": "vpr",
+      "year": 2026,
+      "class": 7,
+      "grade": "S",
+      "skill": "sync",
+      "code": "2.4",
+      "task": 7,
+      "official": {
+        "ru": "Сопоставить по времени российское и зарубежное события.",
+        "en": "Match events in Russian and world history by date."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Москва и Англия Тюдоров",
+        "en": "Moscow and Tudor England"
+      },
+      "text": {
+        "ru": "Выберите событие одного года с восшествием Эдуарда VI на английский престол. Венчание Ивана IV или взятие Казани? Английский пример подобран по справке королевского дома к теме 1.8.",
+        "en": "Which event shares the year Edward VI became king of England, Ivan IV’s coronation or the capture of Kazan? The English example comes from the royal biography alongside topic 1.8."
+      },
+      "sources": [
+        "exam-src-v7",
+        "exam-src-edd",
+        "exam-src-vprorder",
+        "exam-src-vdoc"
+      ],
+      "links": [
+        "state-crowning",
+        "state-kazan",
+        "state-ivan"
+      ]
+    },
+    {
+      "id": "map-v7-kazan",
+      "exam": "vpr",
+      "year": 2026,
+      "class": 7,
+      "grade": "S",
+      "skill": "map",
+      "code": "2.5",
+      "task": 5,
+      "official": {
+        "ru": "Нанести два объекта на контурную карту.",
+        "en": "Plot two locations on an outline map."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Два кремля на карте",
+        "en": "Two kremlins on a map"
+      },
+      "text": {
+        "ru": "Отметьте на карте Москву и Казань. У какого города поставите подпись «царский титул», а у какого «1552»? Подписи дополнительно связывают карту с биографией Ивана IV.",
+        "en": "Mark Moscow and Kazan. Which city gets the label “tsar’s title” and which gets “1552”? The labels link the map to Ivan IV’s biography."
+      },
+      "sources": [
+        "exam-src-v7",
+        "exam-src-vprorder",
+        "exam-src-vdoc"
+      ],
+      "links": [
+        "state-dormition",
+        "state-crowning",
+        "state-kazan-site",
+        "state-kazan"
+      ]
+    },
+    {
+      "id": "map-v7-cathedral",
+      "exam": "vpr",
+      "year": 2026,
+      "class": 7,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.10",
+      "task": 9,
+      "official": {
+        "ru": "Опознать памятник культуры по заданному признаку.",
+        "en": "Recognise a work of culture by a given criterion."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Собор на площади Кремля",
+        "en": "The cathedral in the Kremlin"
+      },
+      "text": {
+        "ru": "Среди видов Кремля найдите собор, в котором венчали на царство Ивана IV. Объясните, как проверили название по карточке музея.",
+        "en": "From views of the Kremlin identify the cathedral of Ivan IV’s coronation. Explain how you checked its name in the museum record."
+      },
+      "sources": [
+        "exam-src-v7",
+        "exam-src-vprorder",
+        "exam-src-vdoc"
+      ],
+      "links": [
+        "state-crowning",
+        "state-dormition",
+        "inst-kremlin"
+      ]
+    },
+    {
+      "id": "map-v8-order",
+      "exam": "vpr",
+      "year": 2026,
+      "class": 8,
+      "grade": "S",
+      "skill": "chronology",
+      "code": "2.7",
+      "task": 1,
+      "official": {
+        "ru": "Упорядочить события отечественной и зарубежной истории.",
+        "en": "Order events in Russian and world history."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "1703 и 1709 годы на шкале войны",
+        "en": "1703 and 1709 in the course of the war"
+      },
+      "text": {
+        "ru": "Расположите на шкале закладку крепости в устье Невы, Полтавскую битву и Ништадтский мир. В описании ВПР упомянуты также зарубежные события. Здесь отрабатывается часть шкалы, связанная с Россией.",
+        "en": "Order the foundation of the Neva fortress, Poltava and the Treaty of Nystad. The assessment also includes foreign events. This practice uses the Russian part of the timeline."
+      },
+      "sources": [
+        "exam-src-v8",
+        "exam-src-vprorder",
+        "exam-src-vdoc",
+        "exam-src-e3"
+      ],
+      "links": [
+        "state-founding",
+        "state-hare",
+        "state-poltava",
+        "state-peter"
+      ]
+    },
+    {
+      "id": "map-v8-places",
+      "exam": "vpr",
+      "year": 2026,
+      "class": 8,
+      "grade": "S",
+      "skill": "map",
+      "code": "2.7",
+      "task": 4,
+      "official": {
+        "ru": "Нанести два объекта на контурную карту.",
+        "en": "Plot two locations on an outline map."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "От Невы до Полтавы",
+        "en": "From the Neva to Poltava"
+      },
+      "text": {
+        "ru": "Отметьте Петербург и Полтаву на контурной карте. Объясните, почему обе точки относятся к периоду Северной войны.",
+        "en": "Plot St Petersburg and Poltava on an outline map. Why do both places matter for the Great Northern War?"
+      },
+      "sources": [
+        "exam-src-v8",
+        "exam-src-vprorder",
+        "exam-src-vdoc"
+      ],
+      "links": [
+        "state-petersburg",
+        "state-poltava-city",
+        "state-founding",
+        "state-poltava"
+      ]
+    },
+    {
+      "id": "map-v8-letter",
+      "exam": "vpr",
+      "year": 2026,
+      "class": 8,
+      "grade": "S",
+      "skill": "source",
+      "code": "2.7",
+      "task": 5,
+      "official": {
+        "ru": "Связать письменный источник с его историческим контекстом.",
+        "en": "Identify a written source and its context."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Весть Ромодановскому",
+        "en": "News for Romodanovsky"
+      },
+      "text": {
+        "ru": "По дате и имени адресата в описании письма определите отправителя и победу, о которой он сообщил. Какая календарная дата на шкале соответствует июньской дате письма?",
+        "en": "Use the date and recipient in the letter record to identify the writer and the victory he reported. What date on the other calendar matches the June date?"
+      },
+      "sources": [
+        "exam-src-v8",
+        "exam-src-vprorder",
+        "exam-src-vdoc"
+      ],
+      "links": [
+        "state-letter",
+        "state-poltava",
+        "state-peter"
+      ]
+    },
+    {
+      "id": "map-v8-plan",
+      "exam": "vpr",
+      "year": 2026,
+      "class": 8,
+      "grade": "S",
+      "skill": "culture",
+      "code": "4.8",
+      "task": 2,
+      "official": {
+        "ru": "Определить, что показано на иллюстрации, с опорой на контекст.",
+        "en": "Use context to identify the subject of an image."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Петербург глазами гравёра",
+        "en": "St Petersburg through an engraver’s eyes"
+      },
+      "text": {
+        "ru": "Узнайте город по расположению островов и крепости на плане Рота. Проверьте по выходным данным, мог ли этот лист появиться в год закладки крепости.",
+        "en": "Identify the city by its islands and fortress on Roth’s plan. Does the imprint allow the sheet to be dated to the fortress’s founding year?"
+      },
+      "sources": [
+        "exam-src-v8",
+        "exam-src-vprorder",
+        "exam-src-vdoc"
+      ],
+      "links": [
+        "state-petersburg",
+        "state-roth",
+        "state-founding",
+        "state-hare"
+      ]
+    }
+  ]
+}

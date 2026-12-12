@@ -120,7 +120,7 @@
       "id": "state-src-vienna",
       "title": "UNESCO Memory of the World. Austria. Final Document of the Congress of Vienna",
       "url": "https://media.unesco.org/sites/default/files/webform/mow001/final_document_of_the_congress_of_vienna_nomination_form.pdf",
-      "locator": "Nomination form, Part A. Austrian copy dated 9 June 1815"
+      "locator": "Nomination form, p. 1 · Austrian copy · Description, Inventory. Сопоставить с ID 1839393"
     },
     {
       "id": "state-src-act",
@@ -493,6 +493,20 @@
       "title": "Президентская библиотека. Печатание и рассылка Положений 19 февраля 1861 года",
       "url": "https://www.prlib.ru/node/849776",
       "locator": "Рубрики 2 и 4 каталожной записи 849776 о рассылке и продаже"
+    },
+    {
+      "id": "state-src-oesta",
+      "title": "Österreichisches Staatsarchiv · Schlussakten des Wiener Kongresses (Österreichisches Exemplar)",
+      "url": "https://www.archivinformationssystem.at/detail.aspx?ID=1839393",
+      "locator": "ID 1839393 · AT-OeStA/HHStA UR AUR, 1815 VI 9 · Ref. code, Umfang/Format",
+      "access": "opened"
+    },
+    {
+      "id": "state-src-oesta-pdf",
+      "title": "Österreichisches Staatsarchiv · Findbuchauszug, ID 1839393",
+      "url": "https://www.archivinformationssystem.at/report.aspx?id=1839393&rpt=1#page=2",
+      "locator": "S. 1–2 · Österreichisches Exemplar · S. 2, Umfang/Format. Описание футляра и переплёта",
+      "access": "opened"
     }
   ],
   "actors": [
@@ -988,7 +1002,7 @@
         "ru": "Шифр указывает два листа, 171 и 172. В качестве отправителя назван Пётр, адресат — Фёдор Ромодановский. Известие о победе датировано днём сражения.",
         "en": "The archival reference identifies two leaves, 171 and 172. It names Peter as sender and Fyodor Romodanovsky as recipient. The report of victory bears the date of the battle."
       },
-      "grade": "S",
+      "grade": "V",
       "sources": [
         "state-src-poltava"
       ],
@@ -1006,7 +1020,8 @@
       "holder": null,
       "catalog": "state-src-poltava",
       "creation": null,
-      "repository": "РГАДА"
+      "repository": "РГАДА",
+      "verificationScope": "archival-identity-and-date"
     },
     {
       "id": "state-council-drafts",
@@ -1080,13 +1095,15 @@
         "en": "Final Act of the Congress of Vienna"
       },
       "text": {
-        "ru": "Венский экземпляр переплетён в красный бархат. В статье 1 перечислены условия соединения большей части герцогства Варшавского с Российской империей. Текст статьи доступен в научной публикации отдельно от описания переплёта.",
-        "en": "The Austrian copy is bound in red velvet. Article 1 sets out the terms uniting most of the Duchy of Warsaw with the Russian Empire. A scholarly edition supplies the article separately from the description of the binding."
+        "ru": "В австрийском архиве откройте запись 1839393 с пометой Österreichisches Exemplar. Она датирует акт 9 июня 1815 года. В статье 1 изложены условия соединения большей части герцогства Варшавского с Российской империей.",
+        "en": "Open Austrian archival record 1839393, marked Österreichisches Exemplar. It dates the act to 9 June 1815. Article 1 sets out terms for uniting most of the Duchy of Warsaw with the Russian Empire."
       },
-      "grade": "S",
+      "grade": "V",
       "sources": [
         "state-src-act",
-        "state-src-vienna"
+        "state-src-vienna",
+        "state-src-oesta",
+        "state-src-oesta-pdf"
       ],
       "links": [
         "state-vienna",
@@ -1098,11 +1115,15 @@
         "ns": "1815-06-09"
       },
       "medium": "treaty",
-      "inventory": null,
+      "inventory": "AT-OeStA/HHStA UR AUR, 1815 VI 9",
       "holder": null,
-      "catalog": null,
+      "catalog": "state-src-oesta",
       "creation": "state-vienna-city",
-      "repository": "Österreichisches Staatsarchiv, Haus-, Hof- und Staatsarchiv"
+      "repository": "Österreichisches Staatsarchiv, Haus-, Hof- und Staatsarchiv",
+      "gaps": {
+        "ru": "Опись указывает 218 листов, красную кожу и зелёный бархат внутри футляра. Номинационное досье ЮНЕСКО указывает 220 листов и красный бархат переплёта. Причина расхождения не установлена. V относится к идентификации архивной единицы и дате.",
+        "en": "The finding aid describes 218 folios, red leather and green velvet inside the case. The UNESCO nomination lists 220 folios and a red velvet binding. The reason remains unresolved. V applies to the archival identity and date."
+      }
     },
     {
       "id": "state-medal-fr",

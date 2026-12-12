@@ -91,3 +91,65 @@ test('rejection of broken URLs, duplicate IDs, missing references and tampered t
   out.steps[0].index=999;
   assert.throws(()=>a.compose().restore(out));
 });
+
+test('learner feedback checks every answer without embedding the key in the portable file',()=>{
+  const q=a.list('quest_hooks').filter(x=>x.id.startsWith('forensic-'));
+  assert.ok(q.length>=30);
+  for(const item of q){
+    const d=a.compose(item.id);
+    const step=item.steps[0];
+    assert.equal(step.choices.length,3);
+    for(const lang of ['ru','en']){
+      assert.equal(new Set(d.view(lang)[0].choices).size,3);
+      assert.ok(!Object.hasOwn(d.view(lang)[0],'correct'));
+      for(let i=0;i<3;i++){
+        const result=d.assess(0,i,lang);
+        assert.deepEqual(result,i===step.correct?{ok:true,explanation:step.answer[lang]}:{ok:false});
+      }
+    }
+    assert.throws(()=>d.assess(0,-1));
+    assert.throws(()=>d.assess(0,'1'));
+    assert.doesNotMatch(JSON.stringify(d.export()),/"(?:choices|correct|answer)":/);
+    const copy=a.compose();copy.restore(d.export());copy.move(0,1);
+    assert.ok(copy.assess(1,step.correct).ok);
+  }
+});
+test('evidence agrees with each work, and topic-level matches must share a real node',()=>{
+  for(const p of a.list('artifacts').filter(x=>x.medium==='painting')){
+    const e=a.evidence(p.id);
+    assert.equal(a.get(e.trail).artifact,p.id);
+    assert.equal(a.evidence(e.trail),e);
+    assert.ok(e.sources.length && e.sources.every(id=>a.source(id).locator));
+  }
+  for(const task of [...a.list('quest_hooks'),...a.list('walking_routes')]){
+    for(const match of a.examLinks(task.id)){
+      if(!match.mapping)continue;
+      const m=match.mapping;
+      assert.ok(match.shared.length && match.shared.every(x=>m.links.includes(x)));
+      assert.equal(m.skill,task.skill);
+      assert.ok(a.nearby(m.id).includes(task));
+    }
+  }
+});
+test('all ten urban walks distinguish the source of the historic view from the exhibit',()=>{
+  const walks=a.list('walking_routes').filter(w=>w.city);
+  assert.equal(walks.length,10);
+  for(const w of walks){
+    assert.equal(a.kind(w.exhibit),'artifacts');
+    assert.ok(a.stops(w.id).every(s=>s.pin));
+    assert.ok(w.pastSources.length && w.pastSources.every(x=>a.source(x).url));
+    for(const lang of ['ru','en'])assert.ok(w.past[lang] && w.bridge[lang]);
+  }
+});
+
+test('walk stops keep their questions, map pins and references after a round trip',()=>{
+  for(const w of a.list('walking_routes').filter(x=>x.city)){
+    assert.ok(a.canCompose(w.id));
+    const d=a.compose(w.id),copy=a.compose();
+    copy.restore(d.export());
+    assert.deepEqual(d.view('ru',true),copy.view('ru',true));
+    assert.equal(w.minutes,w.steps.reduce((n,s)=>n+s.minutes,0));
+    assert.ok(copy.view('en').every(s=>s.prompt && a.pin(s.target) && !s.answer));
+    assert.doesNotMatch(JSON.stringify(copy.export()),/"answer":/);
+  }
+});

@@ -1062,11 +1062,12 @@
             "en": "What does the 1946 record establish and which interval still needs work?"
           },
           "answer": {
-            "ru": "Комиссия вернула картину семье Линдон. В карточке маршрута не прослежены все перемещения в 1940–1946 годах и дальнейшая цепочка до покупки музеем в 1959-м.",
-            "en": "The commission returned the work to the Lindon family. The route leaves the full 1940–46 movements and the chain up to the 1959 purchase open."
+            "ru": "В Риме 28 ноября 1946 года полотно приняла комиссия. К 4 декабря досье относит возврат семье. Для обмена 1942–1943 годов приводятся разные даты.",
+            "en": "The commission received the canvas in Rome on 28 November 1946. The dossier dates restitution to 4 December. It gives competing dates for the 1942–43 exchange."
           },
           "sources": [
-            "institutions-src-parc"
+            "institutions-src-parc",
+            "painting-src-parc"
           ],
           "place": "inst-met",
           "placeRole": "custodian"

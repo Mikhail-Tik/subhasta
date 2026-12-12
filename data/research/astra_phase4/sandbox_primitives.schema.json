@@ -106,6 +106,15 @@
         "locator": {
           "type": "string",
           "pattern": "\\S"
+        },
+        "access": {
+          "enum": [
+            "opened",
+            "indexed",
+            "variant",
+            "pdf",
+            "manual"
+          ]
         }
       },
       "required": [
@@ -323,7 +332,15 @@
         "prompt",
         "answer",
         "sources"
-      ]
+      ],
+      "dependentSchemas": {
+        "choices": {
+          "$ref": "#/$defs/choice"
+        },
+        "correct": {
+          "$ref": "#/$defs/choice"
+        }
+      }
     },
     "point": {
       "allOf": [
@@ -577,6 +594,226 @@
           ]
         }
       ]
+    },
+    "mapping": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/card"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "exam": {
+              "enum": [
+                "oge",
+                "ege",
+                "vpr"
+              ]
+            },
+            "year": {
+              "type": "integer",
+              "minimum": 2020,
+              "maximum": 2035
+            },
+            "skill": {
+              "enum": [
+                "sync",
+                "culture",
+                "source",
+                "map",
+                "chronology"
+              ]
+            },
+            "code": {
+              "type": [
+                "null",
+                "string"
+              ],
+              "minLength": 1
+            },
+            "task": {
+              "type": [
+                "null",
+                "integer"
+              ],
+              "minimum": 1
+            },
+            "official": {
+              "$ref": "#/$defs/bilingual"
+            },
+            "editorial": {
+              "const": true
+            }
+          },
+          "required": [
+            "exam",
+            "year",
+            "skill",
+            "code",
+            "task",
+            "official",
+            "editorial"
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "artifact": {
+          "$ref": "#/$defs/id"
+        },
+        "trail": {
+          "$ref": "#/$defs/id"
+        },
+        "grade": {
+          "enum": [
+            "V",
+            "S",
+            "U"
+          ]
+        },
+        "text": {
+          "$ref": "#/$defs/bilingual"
+        },
+        "gap": {
+          "$ref": "#/$defs/bilingual"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "artifact",
+        "trail",
+        "grade",
+        "text",
+        "gap",
+        "sources"
+      ]
+    },
+    "choice": {
+      "type": "object",
+      "properties": {
+        "choices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bilingual"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "correct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        }
+      },
+      "required": [
+        "choices",
+        "correct"
+      ]
+    },
+    "forensic": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/quest"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "enum": [
+                "sync",
+                "culture",
+                "source",
+                "map",
+                "chronology"
+              ]
+            },
+            "steps": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/choice"
+                }
+              ],
+              "items": {
+                "$ref": "#/$defs/prompt"
+              }
+            }
+          },
+          "required": [
+            "skill",
+            "steps"
+          ]
+        }
+      ]
+    },
+    "walk": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/route"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "walk"
+            },
+            "city": {
+              "enum": [
+                "moscow",
+                "petersburg"
+              ]
+            },
+            "minutes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "exhibit": {
+              "$ref": "#/$defs/id"
+            },
+            "bridge": {
+              "$ref": "#/$defs/bilingual"
+            },
+            "past": {
+              "$ref": "#/$defs/bilingual"
+            },
+            "pastSources": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/step"
+              },
+              "minItems": 3
+            }
+          },
+          "required": [
+            "mode",
+            "city",
+            "minutes",
+            "exhibit",
+            "bridge",
+            "past",
+            "pastSources",
+            "steps"
+          ]
+        }
+      ]
     }
   },
   "properties": {
@@ -595,7 +832,11 @@
         "letters",
         "state",
         "institutions",
-        "sandbox_primitives"
+        "sandbox_primitives",
+        "exam_mappings",
+        "exam_quests",
+        "city_walks",
+        "painting_evidence"
       ]
     },
     "sources": {
@@ -651,6 +892,26 @@
       "items": {
         "$ref": "#/$defs/quest"
       }
+    },
+    "mappings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/mapping"
+      },
+      "minItems": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      },
+      "minItems": 1
+    },
+    "scope": {
+      "$ref": "#/$defs/bilingual"
+    },
+    "notation": {
+      "$ref": "#/$defs/bilingual"
     }
   },
   "required": [
@@ -675,5 +936,103 @@
         "minItems": 10
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "module": {
+            "const": "exam_mappings"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "mappings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/mapping"
+            },
+            "minItems": 3
+          }
+        },
+        "required": [
+          "mappings"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "module": {
+            "const": "exam_quests"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "quest_hooks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/forensic"
+            },
+            "minItems": 30
+          }
+        },
+        "required": [
+          "quest_hooks"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "module": {
+            "const": "city_walks"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "walking_routes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/walk"
+            },
+            "minItems": 10
+          }
+        },
+        "required": [
+          "walking_routes"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "module": {
+            "const": "painting_evidence"
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/evidence"
+            },
+            "minItems": 23
+          }
+        },
+        "required": [
+          "evidence"
+        ]
+      }
+    }
+  ]
 }

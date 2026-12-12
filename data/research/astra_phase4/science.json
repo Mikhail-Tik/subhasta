@@ -1044,7 +1044,8 @@
       "gaps": {
         "ru": "Экземпляр хранится в Смоленской областной универсальной научной библиотеке им. А. Т. Твардовского. В атласе отмечен город хранения.",
         "en": "The copy is held by the Tvardovsky Regional Library in Smolensk. The map identifies the city."
-      }
+      },
+      "repository": "Смоленская областная универсальная научная библиотека имени А. Т. Твардовского"
     },
     {
       "id": "science-reflexes",
@@ -1461,7 +1462,7 @@
         "ru": "В лондонском издании 1859 года напротив страницы 117 разворачивается схема. Буквы обозначают виды одного рода. Часть ветвей на схеме обрывается, другие продолжают разветвляться.",
         "en": "A plate unfolds opposite page 117 in the 1859 London edition. Letters stand for species in one genus. Some branches terminate while others continue to divide."
       },
-      "grade": "S",
+      "grade": "V",
       "sources": [
         "science-src-origin",
         "science-src-origin-text",
@@ -1482,9 +1483,10 @@
       "catalog": "science-src-origin",
       "creation": "inst-darwin",
       "gaps": {
-        "ru": "Код F373 обозначает издание. Шифр конкретного экземпляра не установлен. Место работы автора — Даун-хаус, место издания книги — Лондон.",
-        "en": "F373 identifies the edition. The shelfmark of a particular copy remains unknown. Darwin wrote at Down House. The book appeared in London."
-      }
+        "ru": "F373 обозначает издание в библиографии Фримена. Шифр отдельного экземпляра не установлен.",
+        "en": "F373 identifies an edition in the Freeman bibliography. No individual copy shelfmark is asserted."
+      },
+      "verificationScope": "edition-only"
     },
     {
       "id": "science-ring",

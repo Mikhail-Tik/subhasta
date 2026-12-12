@@ -18,9 +18,10 @@ import sys
 from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
-MODULES = ('art', 'collectors', 'science', 'letters', 'state', 'institutions', 'sandbox_primitives')
+MODULES = ('art', 'collectors', 'science', 'letters', 'state', 'institutions', 'sandbox_primitives',
+           'exam_mappings', 'exam_quests', 'city_walks', 'painting_evidence')
 KINDS = ('sources', 'actors', 'artifacts', 'places', 'events', 'institutions',
-         'provenance_trails', 'walking_routes', 'quest_hooks')
+         'provenance_trails', 'walking_routes', 'mappings', 'quest_hooks')
 ROLES = {'artist', 'patron', 'scientist', 'explorer', 'writer', 'composer',
          'theatre', 'statesman', 'other'}
 POINTS = ('places', 'institutions')
@@ -130,6 +131,8 @@ class Gate:
         self.western = set()
         self.urls = set()
         self.inventory = {}
+        self.evidence = []
+        self.packs = {}
         self.trails = defaultdict(list)
         self.grades = Counter()
         self.geo_grades = Counter()
@@ -152,6 +155,8 @@ class Gate:
             if not isinstance(pack, dict) or pack.get('version') != '1.0' or pack.get('module') != module:
                 self.fail(module, 'wrong module, package format or version')
                 continue
+            self.packs[module] = pack
+            self.evidence.extend(pack.get('evidence', []))
             if 'sources' not in pack:
                 self.fail(module, 'missing sources array')
             for kind in KINDS:
@@ -362,6 +367,55 @@ class Gate:
                         self.fail(path, 'provenance out of order')
                     last = max(last, span[0])
 
+    def expansion(self):
+        ids = set()
+        for entry in self.evidence:
+            obj, trail = entry.get('artifact'), entry.get('trail')
+            self.ref('evidence', obj, ('artifacts',))
+            self.ref('evidence', trail, ('provenance_trails',))
+            if obj in ids or (trail in self.records and self.records[trail].get('artifact') != obj):
+                self.fail(obj, 'duplicate or incorrect evidence chain')
+            ids.add(obj)
+            self.refs(obj, entry, 'sources', required=True)
+            self.local(obj, entry, 'gap', 'text')
+        self.counts['painting_reviews'] = len(ids)
+        paintings = {k for k, o in self.records.items() if o.get('medium') == 'painting'}
+        if not self.draft and not paintings <= ids:
+            self.fail('evidence', 'missing reviews ' + str(sorted(paintings - ids)))
+        subjects = self.packs.get('exam_mappings', {}).get('mappings', [])
+        if not self.draft and {m.get('exam') for m in subjects} != {'ege', 'oge', 'vpr'}:
+            self.fail('exam_mappings', 'missing exam authority')
+        for m in subjects:
+            if not m.get('links') or not m.get('sources'):
+                self.fail(m['id'], 'exam mapping requires a target and a source')
+        quests = self.packs.get('exam_quests', {}).get('quest_hooks', [])
+        self.counts['forensics'] = len(quests)
+        for lang in ['ru', 'en']:
+            titles = [q['title'][lang].casefold().strip() for q in quests]
+            if len(titles) != len(set(titles)):
+                self.fail('exam_quests', 'duplicate investigation title in '+lang)
+        for q in quests:
+            k = q['id']
+            if sum(s.get('minutes', 0) for s in q['steps']) != q.get('minutes'):
+                self.fail(k, 'step minutes differ from duration')
+            for i, step in enumerate(q['steps']):
+                if i == 0 or 'choices' in step:
+                    choices, correct = step.get('choices', []), step.get('correct')
+                    if len(choices) != 3 or type(correct) != int or correct not in range(3):
+                        self.fail(k, 'three options and a zero-based key required')
+                    for lang in ['ru', 'en']:
+                        if len({v.get(lang, '').strip().casefold() for v in choices}) != 3:
+                            self.fail(k, 'repeated choice in '+lang)
+        walks = self.packs.get('city_walks', {}).get('walking_routes', [])
+        if not self.draft and Counter(x.get('city') for x in walks) != {'moscow':5, 'petersburg':5}:
+            self.fail('city_walks', 'expected five routes per city')
+        for w in walks:
+            self.ref(w['id'], w.get('exhibit'), ('artifacts',))
+            self.refs(w['id'], {'sources':w.get('pastSources')}, 'sources', required=True)
+            if any(not s.get('place') for s in w['steps']):
+                self.fail(w['id'], 'walking stop missing from map')
+        self.counts['city_walks'] = len(walks)
+
     def check_inventory(self):
         seen = set()
         try:
@@ -430,6 +484,7 @@ class Gate:
                 self.artifact(key, row)
             if kind in ROUTES:
                 self.route(key, row, kind)
+        self.expansion()
         if self.draft:
             for host in sorted(self.hosts):
                 print('HOST', host)

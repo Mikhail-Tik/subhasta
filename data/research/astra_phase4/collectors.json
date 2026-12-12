@@ -1380,7 +1380,8 @@
       "sources": [
         "collectors-rg",
         "collectors-addr-rg",
-        "collectors-geo-rg"
+        "collectors-geo-rg",
+        "address-rg"
       ],
       "links": [
         "state-manifesto"
@@ -1397,6 +1398,10 @@
       },
       "date": {
         "year": 1925
+      },
+      "positionNote": {
+        "ru": "Две привязки расходятся на 77 м. Метка обозначает территорию, вход нужно уточнить.",
+        "en": "The two reference points are 77 m apart. This is a site marker. Check the visitor entrance."
       }
     },
     {
@@ -1414,7 +1419,8 @@
         "collectors-gm2",
         "collectors-geo-gm",
         "collectors-cat-s",
-        "collectors-cat-m"
+        "collectors-cat-m",
+        "address-gm"
       ],
       "links": [
         "art-monet",
