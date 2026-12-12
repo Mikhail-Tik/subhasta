@@ -6,24 +6,24 @@
       "bytes": 247269
     },
     "collectors": {
-      "sha256": "a593a862e1c8e59bfa9b43ab638aead6ee7a40c401fa452f2f46983dffe03a71",
-      "bytes": 55922
+      "sha256": "e214c2fefd2c57a0b7c09f53ea83ab70cec6550dc694d78376d3b5c6cd27363d",
+      "bytes": 56419
     },
     "science": {
       "sha256": "98b78389cee237b878f73fdb5d0c5d98bdb3d96d92f08d3835582d4c3be9bb09",
       "bytes": 172891
     },
     "letters": {
-      "sha256": "3bd0a18f43d8f55c3c53c106acb258769dbada248b0f4ece0e9f8d5373772589",
-      "bytes": 189461
+      "sha256": "f2e553f333ed25d1e155cb938fb174b5d8e8876311a31b9525e434a361131c93",
+      "bytes": 190926
     },
     "state": {
       "sha256": "1299b4bff321bb7e484228a1a37159a02e6f63c34e49c59523c324ba9c4e187a",
       "bytes": 167851
     },
     "institutions": {
-      "sha256": "aa024e590ed211bf0879aa974a7f7fd018424186efb9b8098a083101026b0bd9",
-      "bytes": 141819
+      "sha256": "aeece1553c1745b84ee6005949a8a0b4a3b533fabd4893368fa600ca0873d410",
+      "bytes": 159276
     },
     "sandbox_primitives": {
       "sha256": "4fd08d2ef9185daa86c23185b4060dbd9f7046619e9af8fb60fd587901bd4b4e",
@@ -96,16 +96,17 @@
       "V": 88
     },
     "geo": {
-      "S": 130,
-      "U": 89
+      "S": 103,
+      "U": 111,
+      "V": 5
     },
     "withInventory": 82,
     "withInventoryHolderAndCatalogue": 77,
-    "sourceRecords": 730,
-    "distinctUrls": 726,
+    "sourceRecords": 722,
+    "distinctUrls": 718,
     "hostSummary": {
       "trusted": 35,
-      "unknown": 233
+      "unknown": 235
     },
     "tracked": 49,
     "paintingsWithTrail": 25,
@@ -1756,6 +1757,11 @@
       "example": "duel-src-pin-rennes",
       "records": 1
     },
+    "denkmaldatenbank.berlin.de": {
+      "verdict": "unknown",
+      "example": "institutions-geo-dhm",
+      "records": 1
+    },
     "dickensmuseum.com": {
       "verdict": "unknown",
       "example": "letters-src-dickens",
@@ -1823,8 +1829,8 @@
     },
     "fgurgia.ru": {
       "verdict": "unknown",
-      "example": "address-rg",
-      "records": 1
+      "example": "collectors-geo-rg",
+      "records": 2
     },
     "fipi.ru": {
       "verdict": "trusted",
@@ -1875,6 +1881,11 @@
       "verdict": "trusted",
       "example": "collectors-cat-s",
       "records": 3
+    },
+    "historicengland.org.uk": {
+      "verdict": "unknown",
+      "example": "institutions-geo-british-museum",
+      "records": 4
     },
     "i-z-o.art": {
       "verdict": "unknown",
@@ -2051,6 +2062,11 @@
       "example": "institutions-src-nlr",
       "records": 3
     },
+    "npgallery.nps.gov": {
+      "verdict": "unknown",
+      "example": "institutions-geo-met",
+      "records": 1
+    },
     "old-imli.imli.ru": {
       "verdict": "unknown",
       "example": "letters-src-return",
@@ -2104,7 +2120,7 @@
     "pop.culture.gouv.fr": {
       "verdict": "unknown",
       "example": "art-src-rodin",
-      "records": 3
+      "records": 11
     },
     "prepod.nspu.ru": {
       "verdict": "unknown",
@@ -2269,7 +2285,7 @@
     "spbcult.ru": {
       "verdict": "unknown",
       "example": "institutions-geo-russian-museum",
-      "records": 1
+      "records": 6
     },
     "sramakvvl.be": {
       "verdict": "unknown",
@@ -2534,7 +2550,7 @@
     "www.geonames.org": {
       "verdict": "unknown",
       "example": "art-src-geo-spb",
-      "records": 77
+      "records": 64
     },
     "www.gutenberg.org": {
       "verdict": "unknown",
@@ -2634,7 +2650,7 @@
     "www.mos.ru": {
       "verdict": "unknown",
       "example": "institutions-geo-msu",
-      "records": 5
+      "records": 7
     },
     "www.mosgorsad.ru": {
       "verdict": "unknown",
@@ -2685,11 +2701,6 @@
       "verdict": "unknown",
       "example": "museum-src-wax",
       "records": 1
-    },
-    "www.openstreetmap.org": {
-      "verdict": "unknown",
-      "example": "collectors-geo-rg",
-      "records": 17
     },
     "www.paris.fr": {
       "verdict": "unknown",

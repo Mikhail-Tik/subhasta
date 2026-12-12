@@ -47,9 +47,10 @@
     },
     {
       "id": "institutions-geo-hermitage",
-      "title": "GeoNames. State Hermitage Museum",
-      "url": "https://www.geonames.org/12047391",
-      "locator": "GeoNames ID 12047391, WGS 84, точка объекта"
+      "title": "Культура Петербурга · Государственный Эрмитаж, главный музейный комплекс",
+      "url": "https://spbcult.ru/places/gosudarstvennyy-ermitazh-glavnyy-muzeynyy-kompleks/",
+      "locator": "Раздел «Информация», геометка 59.939789483356, 30.314699952404. Широта и долгота в десятичных градусах перенесены без пересчёта. Точность до комплекса. Система отсчёта и погрешность на странице не указаны.",
+      "access": "opened"
     },
     {
       "id": "institutions-src-pushkin-museum",
@@ -125,9 +126,10 @@
     },
     {
       "id": "institutions-geo-nlr",
-      "title": "GeoNames. National Library of Russia",
-      "url": "https://www.geonames.org/11874026",
-      "locator": "GeoNames ID 11874026, WGS 84, точка объекта"
+      "title": "Культура Петербурга · Российская национальная библиотека, главное здание",
+      "url": "https://spbcult.ru/places/rossiyskaya-natsionalnaya-biblioteka-glavnoe-zdanie/",
+      "locator": "Раздел «Информация», пл. Островского, 1/3. Координаты учреждения 59.933492, 30.335604. Широта и долгота в десятичных градусах перенесены без пересчёта. Ориентир здания, без привязки к входу. Система отсчёта и погрешность на странице не указаны.",
+      "access": "opened"
     },
     {
       "id": "institutions-src-msu",
@@ -221,9 +223,10 @@
     },
     {
       "id": "institutions-geo-british-museum",
-      "title": "© OpenStreetMap contributors. British Museum",
-      "url": "https://www.openstreetmap.org/relation/177044",
-      "locator": "ODbL, relation 177044 · ориентир внутри контура"
+      "title": "Historic England · The British Museum, NHLE 1130404",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1130404",
+      "locator": "Location, National Grid Reference TQ 30054 81721 (OSGB36, EPSG:27700). Details, Great Russell Street, Camden. PROJ, EPSG:27700 → 4326, E 530054 м, N 181721 м. OSGB36 → WGS 84 (6), заявленная точность преобразования 2 м. Обратный контроль округлённых координат < 1 см. Это сходимость расчёта, точка относится к зданию.",
+      "access": "opened"
     },
     {
       "id": "institutions-src-met",
@@ -233,9 +236,10 @@
     },
     {
       "id": "institutions-geo-met",
-      "title": "GeoNames. Metropolitan Museum of Art",
-      "url": "https://www.geonames.org/11874039",
-      "locator": "GeoNames ID 11874039, WGS 84, точка объекта"
+      "title": "National Park Service · Metropolitan Museum of Art, NRIS 86003556",
+      "url": "https://npgallery.nps.gov/AssetDetail/0fd04f26-474e-4342-bdac-193fc1793837/",
+      "locator": "NPGallery, Asset Metadata. National Register Information System ID 86003556. Address, Fifth Ave. at Eighty-second St., New York.",
+      "access": "opened"
     },
     {
       "id": "institutions-src-national-gallery",
@@ -256,22 +260,10 @@
       "locator": "History, first paragraph, original trustees and 1929"
     },
     {
-      "id": "institutions-geo-moma",
-      "title": "GeoNames. The Museum of Modern Art",
-      "url": "https://www.geonames.org/5128211",
-      "locator": "GeoNames ID 5128211, WGS 84, точка объекта"
-    },
-    {
       "id": "institutions-src-marmottan",
       "title": "Musée Marmottan Monet. Dossier pédagogique",
       "url": "https://www.marmottan.fr/wp-content/uploads/2024/11/Dossier-pedago-BM-et-lart-du-18e.pdf#page=16",
       "locator": "p. 16. L’ouverture du musée et la reconnaissance de l’impressionnisme"
-    },
-    {
-      "id": "institutions-geo-marmottan",
-      "title": "GeoNames. Musée Marmottan Monet",
-      "url": "https://www.geonames.org/8030044",
-      "locator": "GeoNames ID 8030044, WGS 84, точка объекта"
     },
     {
       "id": "institutions-src-rodin",
@@ -290,12 +282,6 @@
       "title": "Abramtsevo Museum-Reserve. News",
       "url": "https://www.abramtsevo.net/eng/forvisitors/news.html",
       "locator": "Anniversary note, 10 October 2020. Purchase in 1870 and Alexandra Mamontova in 1918"
-    },
-    {
-      "id": "institutions-geo-abramtsevo",
-      "title": "© OpenStreetMap contributors. Abramtsevo Museum-Reserve",
-      "url": "https://www.openstreetmap.org/way/172453067",
-      "locator": "ODbL, way 172453067 · ориентир внутри контура"
     },
     {
       "id": "institutions-src-mariinsky",
@@ -323,9 +309,10 @@
     },
     {
       "id": "institutions-geo-bolshoi",
-      "title": "GeoNames. Bolshoi Theatre",
-      "url": "https://www.geonames.org/6956693",
-      "locator": "GeoNames ID 6956693, WGS 84, точка объекта"
+      "title": "Москва · Акт государственной историко-культурной экспертизы от 5 ноября 2026 года",
+      "url": "https://www.mos.ru/upload/documents/files/8645/AktGIKE37PZO.pdf#page=17",
+      "locator": "С. 17–18, памятник «Большой театр», Театральная пл., д. 1, приказ Минкультуры России от 05.12.2014 № 2095. Адрес повторён на с. 82, п. 3.",
+      "access": "opened"
     },
     {
       "id": "institutions-src-mht",
@@ -341,9 +328,10 @@
     },
     {
       "id": "institutions-geo-mht",
-      "title": "GeoNames. Chekhov Moscow Art Theatre",
-      "url": "https://www.geonames.org/6956711",
-      "locator": "GeoNames ID 6956711, WGS 84, точка объекта"
+      "title": "Департамент культурного наследия Москвы · распоряжение № 303/25 от 28 марта 2025 года",
+      "url": "https://www.mos.ru/upload/documents/files/692/7a691b12-0093-4d91-82b5-047227b30c47.pdf#page=1",
+      "locator": "С. 1 и 3. Здание Художественного театра с барельефом на фасаде, Камергерский пер., д. 3, стр. 1. Регистрационный номер объекта 772311382320006.",
+      "access": "opened"
     },
     {
       "id": "institutions-src-yasnaya",
@@ -371,9 +359,10 @@
     },
     {
       "id": "institutions-geo-dostoevsky",
-      "title": "© OpenStreetMap contributors. Dostoevsky Literary Memorial Museum",
-      "url": "https://www.openstreetmap.org/node/507091461",
-      "locator": "ODbL, node 507091461"
+      "title": "Культура Петербурга · Литературно-мемориальный музей Ф. М. Достоевского",
+      "url": "https://spbcult.ru/places/literaturno-memorialnyy-muzey-f-m-dostoevskogo/",
+      "locator": "Раздел «Информация», пер. Кузнечный, 5/2. Геометка 59.927333, 30.350813. Широта и долгота в десятичных градусах перенесены без пересчёта. Ориентир здания, без привязки к входу. Система отсчёта и погрешность на странице не указаны.",
+      "access": "opened"
     },
     {
       "id": "institutions-src-darwin",
@@ -389,9 +378,10 @@
     },
     {
       "id": "institutions-geo-darwin",
-      "title": "© OpenStreetMap contributors. Down House, home of Charles Darwin",
-      "url": "https://www.openstreetmap.org/way/120876216",
-      "locator": "ODbL, way 120876216 · ориентир внутри контура"
+      "title": "Historic England · Down House, NHLE 1038325",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1038325",
+      "locator": "Location, National Grid Reference TQ 43154 61150 (OSGB36, EPSG:27700). Details, Luxted Road, Downe. PROJ, EPSG:27700 → 4326, E 543154 м, N 161150 м. OSGB36 → WGS 84 (6), заявленная точность преобразования 2 м. Обратный контроль округлённых координат < 1 см. Это сходимость расчёта, точка относится к зданию.",
+      "access": "opened"
     },
     {
       "id": "institutions-src-ri",
@@ -401,9 +391,10 @@
     },
     {
       "id": "institutions-geo-ri",
-      "title": "© OpenStreetMap contributors. Royal Institution of Great Britain",
-      "url": "https://www.openstreetmap.org/way/128812567",
-      "locator": "ODbL, way 128812567 · ориентир внутри контура"
+      "title": "Historic England · The Royal Institution, NHLE 1066521",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1066521",
+      "locator": "Location, National Grid Reference TQ 29004 80621 (OSGB36, EPSG:27700). Details, No. 21 Albemarle Street, Westminster. PROJ, EPSG:27700 → 4326, E 529004 м, N 180621 м. OSGB36 → WGS 84 (6), заявленная точность преобразования 2 м. Обратный контроль округлённых координат < 1 см. Это сходимость расчёта, точка относится к зданию.",
+      "access": "opened"
     },
     {
       "id": "institutions-src-curie",
@@ -419,9 +410,10 @@
     },
     {
       "id": "institutions-geo-curie",
-      "title": "© OpenStreetMap contributors. Musée Curie",
-      "url": "https://www.openstreetmap.org/node/11259580512",
-      "locator": "ODbL, node 11259580512"
+      "title": "Ministère de la Culture · Musée Curie, MDI179",
+      "url": "https://pop.culture.gouv.fr/notice/merimee/MDI179",
+      "locator": "POP, Mérimée MDI179, Localisation. Paris, 1 rue Pierre et Marie Curie.",
+      "access": "opened"
     },
     {
       "id": "institutions-src-pasteur",
@@ -431,9 +423,10 @@
     },
     {
       "id": "institutions-geo-pasteur",
-      "title": "© OpenStreetMap contributors. Institut Pasteur",
-      "url": "https://www.openstreetmap.org/node/252855046",
-      "locator": "ODbL, node 252855046"
+      "title": "Ministère de la Culture · Institut Pasteur, PA00086655",
+      "url": "https://pop.culture.gouv.fr/notice/merimee/PA00086655",
+      "locator": "POP, Mérimée PA00086655, Localisation. Paris 15e, 25, 28 rue du Docteur-Roux.",
+      "access": "opened"
     },
     {
       "id": "institutions-src-pushkin-apartment",
@@ -443,9 +436,10 @@
     },
     {
       "id": "institutions-geo-pushkin-apartment",
-      "title": "© OpenStreetMap contributors. Pushkin Memorial Apartment",
-      "url": "https://www.openstreetmap.org/way/100549426",
-      "locator": "ODbL, way 100549426 · ориентир внутри контура"
+      "title": "Культура Петербурга · Мемориальный музей-квартира А. С. Пушкина",
+      "url": "https://spbcult.ru/places/memorialnyy-muzey-kvartira-a-s-pushkina/",
+      "locator": "Раздел «Информация», наб. реки Мойки, 12. Геометка 59.941209, 30.32124. Широта и долгота в десятичных градусах перенесены без пересчёта. Ориентир здания, без привязки к входу. Система отсчёта и погрешность на странице не указаны.",
+      "access": "opened"
     },
     {
       "id": "institutions-src-rgo",
@@ -473,9 +467,10 @@
     },
     {
       "id": "institutions-geo-bnf",
-      "title": "GeoNames. Bibliothèque nationale de France, Richelieu",
-      "url": "https://www.geonames.org/12508955",
-      "locator": "GeoNames ID 12508955, WGS 84, точка объекта"
+      "title": "Ministère de la Culture · Bibliothèque Nationale de France, PA00086009",
+      "url": "https://pop.culture.gouv.fr/notice/merimee/PA00086009",
+      "locator": "POP, Mérimée PA00086009, Adresse de l’édifice. Richelieu (rue de) 58, Petits-Champs (rue des) 8, Colbert (rue).",
+      "access": "opened"
     },
     {
       "id": "institutions-src-lumiere",
@@ -485,9 +480,10 @@
     },
     {
       "id": "institutions-geo-lumiere",
-      "title": "© OpenStreetMap contributors. Institut Lumière",
-      "url": "https://www.openstreetmap.org/node/4485572406",
-      "locator": "ODbL, node 4485572406"
+      "title": "Ministère de la Culture · Villa des Frères Lumière, PA00117993",
+      "url": "https://pop.culture.gouv.fr/notice/merimee/PA00117993",
+      "locator": "POP, Mérimée PA00117993, Adresse de l’édifice. Lyon 08, 25 rue du Premier-Film, place Ambroise-Courtois.",
+      "access": "opened"
     },
     {
       "id": "institutions-src-carnavalet",
@@ -503,9 +499,10 @@
     },
     {
       "id": "institutions-geo-carnavalet",
-      "title": "© OpenStreetMap contributors. Musée Carnavalet, History of Paris",
-      "url": "https://www.openstreetmap.org/node/5163834230",
-      "locator": "ODbL, node 5163834230"
+      "title": "Ministère de la Culture · Musée Carnavalet, M1104",
+      "url": "https://pop.culture.gouv.fr/notice/museo/M1104",
+      "locator": "POP, Muséofile M1104. Adresse, 23 rue de Sévigné. В истории здания указан hôtel des Ligneris.",
+      "access": "opened"
     },
     {
       "id": "institutions-src-loc",
@@ -520,12 +517,6 @@
       "locator": "Thomas Jefferson Building, 1897"
     },
     {
-      "id": "institutions-geo-loc",
-      "title": "GeoNames. Library of Congress",
-      "url": "https://www.geonames.org/4140722",
-      "locator": "GeoNames ID 4140722, WGS 84, точка объекта"
-    },
-    {
       "id": "institutions-src-telecom",
       "title": "Центральный музей связи. История музея",
       "url": "https://www.rustelecom-museum.ru/about/istoriya/istoriya-muzeya/",
@@ -533,9 +524,10 @@
     },
     {
       "id": "institutions-geo-telecom",
-      "title": "© OpenStreetMap contributors. A. S. Popov Central Museum of Communications",
-      "url": "https://www.openstreetmap.org/way/61650354",
-      "locator": "ODbL, way 61650354 · ориентир внутри контура"
+      "title": "Культура Петербурга · Центральный музей связи имени А. С. Попова",
+      "url": "https://spbcult.ru/places/tsentralnyy-muzey-svyazi-imeni-a-s-popova/",
+      "locator": "Раздел «Информация», геометка 59.932531, 30.301881. Широта и долгота в десятичных градусах перенесены без пересчёта. Ориентир здания, без привязки к входу. Система отсчёта и погрешность на странице не указаны.",
+      "access": "opened"
     },
     {
       "id": "institutions-src-cnam",
@@ -545,9 +537,10 @@
     },
     {
       "id": "institutions-geo-cnam",
-      "title": "© OpenStreetMap contributors. Musée des Arts et Métiers",
-      "url": "https://www.openstreetmap.org/node/247618453",
-      "locator": "ODbL, node 247618453"
+      "title": "Ministère de la Culture · Musée des arts et métiers, M5065",
+      "url": "https://pop.culture.gouv.fr/notice/museo/M5065",
+      "locator": "POP, Muséofile M5065, Adresse. 60 rue Réaumur, Paris.",
+      "access": "opened"
     },
     {
       "id": "institutions-src-dhm",
@@ -557,9 +550,10 @@
     },
     {
       "id": "institutions-geo-dhm",
-      "title": "GeoNames. Deutsches Historisches Museum",
-      "url": "https://www.geonames.org/6695215",
-      "locator": "GeoNames ID 6695215, WGS 84, точка объекта"
+      "title": "Landesdenkmalamt Berlin · Zeughaus, 09095948,T",
+      "url": "https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09095948",
+      "locator": "Denkmaldatenbank Berlin. Obj.-Dok.-Nr. 09095948,T. Adressen, Unter den Linden 2, Mitte.",
+      "access": "opened"
     },
     {
       "id": "institutions-src-dickens",
@@ -569,9 +563,10 @@
     },
     {
       "id": "institutions-geo-dickens",
-      "title": "© OpenStreetMap contributors. Charles Dickens Museum",
-      "url": "https://www.openstreetmap.org/node/334631276",
-      "locator": "ODbL, node 334631276"
+      "title": "Historic England · Charles Dickens House and Attached Railings, NHLE 1356735",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1356735",
+      "locator": "Location, National Grid Reference TQ 30780 82201 (OSGB36, EPSG:27700). Details, No. 48 Doughty Street, Camden. PROJ, EPSG:27700 → 4326, E 530780 м, N 182201 м. OSGB36 → WGS 84 (6), заявленная точность преобразования 2 м. Обратный контроль округлённых координат < 1 см. Это сходимость расчёта, точка относится к зданию.",
+      "access": "opened"
     },
     {
       "id": "institutions-src-rnmm",
@@ -604,12 +599,6 @@
       "locator": "Presseinformation, S. 1. Eröffnung am Karlsplatz 1959"
     },
     {
-      "id": "institutions-geo-wien",
-      "title": "© OpenStreetMap contributors. Wien Museum",
-      "url": "https://www.openstreetmap.org/way/8097153",
-      "locator": "ODbL, way 8097153 · ориентир внутри контура"
-    },
-    {
       "id": "institutions-src-tomsk",
       "title": "Томский краеведческий музей. 105 лет со времени основания",
       "url": "https://tomskmuseum.ru/plan/news-planets/105-let-nazad-v-1920-godu-byl-osnovan-nash-muzej/",
@@ -632,12 +621,6 @@
       "title": "Maisons Victor Hugo. The house",
       "url": "https://maisonsvictorhugo.paris.fr/en/guernesey/house",
       "locator": "Donation of Hauteville House to Paris in 1927"
-    },
-    {
-      "id": "institutions-geo-hugo",
-      "title": "© OpenStreetMap contributors. Hauteville House, Victor Hugo’s home on Guernsey",
-      "url": "https://www.openstreetmap.org/node/274837958",
-      "locator": "ODbL, node 274837958"
     },
     {
       "id": "institutions-src-parc",
@@ -684,15 +667,10 @@
     },
     {
       "id": "institutions-geo-saint-lazare",
-      "title": "GeoNames. Gare Saint-Lazare",
-      "url": "https://www.geonames.org/2978860",
-      "locator": "GeoNames ID 2978860, WGS 84, точка объекта"
-    },
-    {
-      "id": "institutions-geo-lux",
-      "title": "GeoNames. Musée du Luxembourg",
-      "url": "https://www.geonames.org/9409870",
-      "locator": "GeoNames ID 9409870, WGS 84, точка объекта"
+      "title": "Ministère de la Culture · Gare Saint-Lazare, PA00088816",
+      "url": "https://pop.culture.gouv.fr/notice/merimee/PA00088816",
+      "locator": "POP, Mérimée PA00088816, Localisation. 9, 11, 13, 15 rue d’Amsterdam, 108, 110 rue Saint-Lazare, rue de Rome.",
+      "access": "opened"
     },
     {
       "id": "institutions-geo-jeu",
@@ -702,9 +680,10 @@
     },
     {
       "id": "institutions-geo-monceau",
-      "title": "GeoNames. Parc Monceau",
-      "url": "https://www.geonames.org/6452791",
-      "locator": "GeoNames ID 6452791, WGS 84, точка объекта"
+      "title": "Ministère de la Culture · Parc Monceau, PA00088879",
+      "url": "https://pop.culture.gouv.fr/notice/merimee/PA00088879",
+      "locator": "POP, Mérimée PA00088879, Adresse de l’édifice. Boulevard de Courcelles, boulevard Malesherbes, place Rio-de-Janeiro.",
+      "access": "opened"
     },
     {
       "id": "institutions-src-sncf",
@@ -1031,14 +1010,20 @@
         "address-hermitage"
       ],
       "geo": {
-        "lat": 59.94048,
-        "lon": 30.31377,
+        "lat": 59.939789483356,
+        "lon": 30.314699952404,
         "precision": "site",
-        "grade": "S"
+        "grade": "S",
+        "source": "institutions-geo-hermitage"
       },
       "positionNote": {
-        "ru": "Две привязки расходятся на 93 м. Метка обозначает территорию, вход нужно уточнить.",
-        "en": "The two reference points are 93 m apart. This is a site marker. Check the visitor entrance."
+        "ru": "Это ориентир главного комплекса. Он примерно в 93 м от прежней метки Зимнего дворца. Сохраняйте масштаб комплекса, если используете эту пару чисел.",
+        "en": "This is a site marker for the main complex, about 93 m from the former Winter Palace pin. Keep site-level precision if using this pair."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-hermitage",
+        "scope": "coordinates",
+        "grade": "S"
       }
     },
     {
@@ -1195,9 +1180,19 @@
         "address-nlr"
       ],
       "geo": {
-        "lat": 59.93322,
-        "lon": 30.33495,
+        "lat": 59.933492,
+        "lon": 30.335604,
         "precision": "site",
+        "grade": "S",
+        "source": "institutions-geo-nlr"
+      },
+      "positionNote": {
+        "ru": "Опубликован ориентир главного здания со стороны площади Островского. Садовая, 18 — почтовый адрес библиотеки. Точка не фиксирует положение двери или читального места.",
+        "en": "The public pin locates the main building on Ostrovsky Square. Sadovaya 18 is the postal address. The pin does not resolve an entrance or a reader’s seat."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-nlr",
+        "scope": "coordinates",
         "grade": "S"
       }
     },
@@ -1402,14 +1397,20 @@
         "address-british-museum"
       ],
       "geo": {
-        "lat": 51.51882,
-        "lon": -0.12624,
+        "lat": 51.5194444,
+        "lon": -0.1269421,
         "precision": "site",
-        "grade": "S"
+        "grade": "V",
+        "source": "institutions-geo-british-museum"
       },
       "positionNote": {
-        "ru": "Две привязки расходятся на 85 м. Метка обозначает территорию, вход нужно уточнить.",
-        "en": "The two reference points are 85 m apart. This is a site marker. Check the visitor entrance."
+        "ru": "Координаты здания в реестре. Для привязки взято поле National Grid Reference, в тексте описания стоит TQ 30059 81712. После пересчёта в WGS 84 до прежней точки около 85 м. Вход этой меткой не установлен.",
+        "en": "The current National Grid Reference is distinct from TQ 30059 81712 in the listing text. After approximate conversion to WGS 84 the record lies about 85 m from the previous pin. It does not indicate a doorway."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-british-museum",
+        "scope": "coordinates",
+        "grade": "V"
       }
     },
     {
@@ -1441,8 +1442,17 @@
       "geo": {
         "lat": 40.7794,
         "lon": -73.9631,
-        "precision": "building",
-        "grade": "S"
+        "precision": "site",
+        "grade": "U"
+      },
+      "positionNote": {
+        "ru": "Реестр фиксирует участок музея у пересечения Пятой авеню и 82-й улицы. Номер 1000 и точку входа по этой строке установить нельзя.",
+        "en": "The register places the museum at Fifth Avenue and 82nd Street. The entry gives neither the street number 1000 nor a doorway coordinate."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-met",
+        "scope": "address",
+        "grade": "V"
       }
     },
     {
@@ -1499,14 +1509,22 @@
       ],
       "sources": [
         "institutions-src-moma",
-        "institutions-geo-moma",
-        "art-src-starry",
-        "address-moma"
+        "address-moma",
+        "art-src-starry"
       ],
       "geo": {
         "lat": 40.76161,
         "lon": -73.97755,
-        "precision": "building",
+        "precision": "site",
+        "grade": "U"
+      },
+      "positionNote": {
+        "ru": "Проверен современный вход на Манхэттене. Для иных зданий и прежних площадок музея используйте их собственные адреса.",
+        "en": "This confirms the present Manhattan entrance. Other buildings and earlier MoMA venues need their own addresses."
+      },
+      "locationEvidence": {
+        "source": "address-moma",
+        "scope": "address",
         "grade": "S"
       }
     },
@@ -1533,13 +1551,21 @@
       ],
       "sources": [
         "institutions-src-marmottan",
-        "institutions-geo-marmottan",
         "address-marmottan"
       ],
       "geo": {
         "lat": 48.8594,
         "lon": 2.26726,
         "precision": "site",
+        "grade": "U"
+      },
+      "positionNote": {
+        "ru": "Подтверждён адрес музея Мармоттан Моне. Фасад, выставочный зал и место написания картины требуют разных привязок.",
+        "en": "The museum confirms its address. The façade, gallery and place where a picture was painted require separate pins."
+      },
+      "locationEvidence": {
+        "source": "address-marmottan",
+        "scope": "address",
         "grade": "S"
       }
     },
@@ -1599,13 +1625,21 @@
       ],
       "sources": [
         "institutions-src-abramtsevo",
-        "institutions-geo-abramtsevo",
         "address-abramtsevo"
       ],
       "geo": {
         "lat": 56.23439,
         "lon": 37.96855,
-        "precision": "building",
+        "precision": "site",
+        "grade": "U"
+      },
+      "positionNote": {
+        "ru": "Усадьба объединяет несколько построек. Адрес на странице музея не даёт точных координат главного дома или столовой.",
+        "en": "Several buildings share the estate address. The contacts page provides no separate coordinates for the main house or dining room."
+      },
+      "locationEvidence": {
+        "source": "address-abramtsevo",
+        "scope": "address",
         "grade": "S"
       }
     },
@@ -1679,8 +1713,17 @@
       "geo": {
         "lat": 55.76013,
         "lon": 37.61861,
-        "precision": "building",
-        "grade": "S"
+        "precision": "site",
+        "grade": "U"
+      },
+      "positionNote": {
+        "ru": "Установлен адрес исторического здания, восстановленного в 1856 году. Название театра объединяет несколько сцен. Координаты главного входа в этом фрагменте отсутствуют.",
+        "en": "The document identifies the historic building restored in 1856. The company performs at several venues. The passage supplies no coordinates for the main entrance."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-bolshoi",
+        "scope": "address",
+        "grade": "V"
       }
     },
     {
@@ -1717,7 +1760,16 @@
         "lat": 55.7602,
         "lon": 37.613,
         "precision": "site",
-        "grade": "S"
+        "grade": "U"
+      },
+      "positionNote": {
+        "ru": "Уточнён корпус театра в Камергерском переулке. Московская постановка «Чайки» 1898 года шла на другой площадке.",
+        "en": "This identifies the theatre building on Kamergersky Lane. Its 1898 Moscow production of The Seagull took place at a different venue."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-mht",
+        "scope": "address",
+        "grade": "V"
       }
     },
     {
@@ -1782,9 +1834,19 @@
         "address-dostoevsky"
       ],
       "geo": {
-        "lat": 59.92737,
-        "lon": 30.35068,
-        "precision": "building",
+        "lat": 59.927333,
+        "lon": 30.350813,
+        "precision": "site",
+        "grade": "S",
+        "source": "institutions-geo-dostoevsky"
+      },
+      "positionNote": {
+        "ru": "Ориентир углового дома. От новой точки до прежней около 8 м. Для квартиры и кабинета нужен план этажа.",
+        "en": "The public pin represents the corner building, about 8 m from the former point. The apartment and study require a floor plan."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-dostoevsky",
+        "scope": "coordinates",
         "grade": "S"
       }
     },
@@ -1816,10 +1878,20 @@
         "address-darwin"
       ],
       "geo": {
-        "lat": 51.33144,
-        "lon": 0.05342,
-        "precision": "building",
-        "grade": "S"
+        "lat": 51.3314329,
+        "lon": 0.0534377,
+        "precision": "site",
+        "grade": "V",
+        "source": "institutions-geo-darwin"
+      },
+      "positionNote": {
+        "ru": "В реестре указан лондонский округ Бромли. Использовано поле National Grid Reference. В тексте охранного описания стоит TQ 43178 61121. Пересчёт в WGS 84 приблизителен.",
+        "en": "The register assigns the house to the London Borough of Bromley. The current National Grid Reference differs from TQ 43178 61121 in the listing text. The conversion to WGS 84 is approximate."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-darwin",
+        "scope": "coordinates",
+        "grade": "V"
       }
     },
     {
@@ -1850,10 +1922,20 @@
         "address-ri"
       ],
       "geo": {
-        "lat": 51.50981,
-        "lon": -0.14239,
-        "precision": "building",
-        "grade": "S"
+        "lat": 51.5097996,
+        "lon": -0.1424692,
+        "precision": "site",
+        "grade": "V",
+        "source": "institutions-geo-ri"
+      },
+      "positionNote": {
+        "ru": "Зарегистрировано здание. В описании названа лаборатория Фарадея, её положение внутри здания здесь не размечено. Перевод координат в WGS 84 приблизителен.",
+        "en": "The record locates the building and mentions Faraday’s laboratory without mapping it inside. The conversion to WGS 84 is approximate."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-ri",
+        "scope": "coordinates",
+        "grade": "V"
       }
     },
     {
@@ -1892,8 +1974,17 @@
       "geo": {
         "lat": 48.84424,
         "lon": 2.34479,
-        "precision": "building",
-        "grade": "S"
+        "precision": "site",
+        "grade": "U"
+      },
+      "positionNote": {
+        "ru": "Паспорт относится к нынешнему музею. Этот адрес не даёт основания помещать сюда открытие радия в 1898 году.",
+        "en": "The record identifies the present museum. Its address does not establish the site of the 1898 discovery of radium."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-curie",
+        "scope": "address",
+        "grade": "V"
       }
     },
     {
@@ -1925,8 +2016,17 @@
       "geo": {
         "lat": 48.84038,
         "lon": 2.31137,
-        "precision": "building",
-        "grade": "S"
+        "precision": "site",
+        "grade": "U"
+      },
+      "positionNote": {
+        "ru": "В паспорте значатся два номера. Дом 25 относится к участку института. Определить конкретную лабораторию по общему адресу нельзя.",
+        "en": "The designation lists two street numbers. No. 25 belongs to the institute site. The address alone cannot resolve an individual laboratory."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-pasteur",
+        "scope": "address",
+        "grade": "V"
       }
     },
     {
@@ -1957,9 +2057,19 @@
         "address-pushkin-apartment"
       ],
       "geo": {
-        "lat": 59.94103,
-        "lon": 30.3215,
-        "precision": "building",
+        "lat": 59.941209,
+        "lon": 30.32124,
+        "precision": "site",
+        "grade": "S",
+        "source": "institutions-geo-pushkin-apartment"
+      },
+      "positionNote": {
+        "ru": "Ориентир дома на Мойке примерно в 25 м от прежней точки. Положение входа во двор и комнаты по метке неизвестно.",
+        "en": "The building marker on the Moika is about 25 m from the previous pin. The courtyard entrance and room positions remain unresolved."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-pushkin-apartment",
+        "scope": "coordinates",
         "grade": "S"
       }
     },
@@ -2035,11 +2145,16 @@
         "lat": 48.86724,
         "lon": 2.33883,
         "precision": "site",
-        "grade": "S"
+        "grade": "U"
       },
       "positionNote": {
-        "ru": "Две привязки расходятся на 88 м. Метка обозначает территорию, вход нужно уточнить.",
-        "en": "The two reference points are 88 m apart. This is a site marker. Check the visitor entrance."
+        "ru": "Речь о комплексе Ришельё. Адрес на улице Ришельё не устанавливает положение входа в конкретный зал.",
+        "en": "This identifies the Richelieu complex. The street address does not locate a particular reading room entrance."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-bnf",
+        "scope": "address",
+        "grade": "V"
       }
     },
     {
@@ -2076,11 +2191,16 @@
         "lat": 45.74509,
         "lon": 4.87062,
         "precision": "site",
-        "grade": "S"
+        "grade": "U"
       },
       "positionNote": {
-        "ru": "Адрес подтверждён. Для самой точки нужна вторая карта.",
-        "en": "Address corroborated. The pin still needs a second map."
+        "ru": "Закреплён адрес виллы Люмьер. Ворота фабрики и место киносъёмки требуют отдельных точек.",
+        "en": "The record identifies the Lumière villa. The factory gate and filming location need separate pins."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-lumiere",
+        "scope": "address",
+        "grade": "V"
       }
     },
     {
@@ -2114,8 +2234,17 @@
       "geo": {
         "lat": 48.857,
         "lon": 2.36284,
-        "precision": "building",
-        "grade": "S"
+        "precision": "site",
+        "grade": "U"
+      },
+      "positionNote": {
+        "ru": "В паспорте улица записана в краткой форме. Дом 23 соответствует основному историческому особняку, положение экспонатов по адресу неизвестно.",
+        "en": "The register uses the short street name. No. 23 identifies the original mansion. It supplies no object-level positions."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-carnavalet",
+        "scope": "address",
+        "grade": "V"
       }
     },
     {
@@ -2142,15 +2271,23 @@
       "sources": [
         "institutions-src-loc",
         "institutions-src-loc-2",
-        "institutions-geo-loc",
+        "address-loc",
         "state-src-suezphoto",
-        "letters-src-memoirs",
-        "address-loc"
+        "letters-src-memoirs"
       ],
       "geo": {
         "lat": 38.88872,
         "lon": -77.00553,
-        "precision": "building",
+        "precision": "site",
+        "grade": "U"
+      },
+      "positionNote": {
+        "ru": "Указан адрес здания Томаса Джефферсона. Он не указывает точку хранения отдельной книги или местонахождение читального стола.",
+        "en": "The address locates the Thomas Jefferson Building. A specific volume or reading desk requires a finer record."
+      },
+      "locationEvidence": {
+        "source": "address-loc",
+        "scope": "address",
         "grade": "S"
       }
     },
@@ -2181,9 +2318,19 @@
         "address-telecom"
       ],
       "geo": {
-        "lat": 59.93265,
-        "lon": 30.30226,
-        "precision": "building",
+        "lat": 59.932531,
+        "lon": 30.301881,
+        "precision": "site",
+        "grade": "S",
+        "source": "institutions-geo-telecom"
+      },
+      "positionNote": {
+        "ru": "Ориентир музея примерно в 25 м от прежней метки. Почтовый адрес и адрес для посетителей нужно сверять по сайту самого музея.",
+        "en": "The museum marker is about 25 m from the former pin. Consult the museum’s own site to distinguish postal and visitor addresses."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-telecom",
+        "scope": "coordinates",
         "grade": "S"
       }
     },
@@ -2217,11 +2364,16 @@
         "lat": 48.8661,
         "lon": 2.35541,
         "precision": "site",
-        "grade": "S"
+        "grade": "U"
       },
       "positionNote": {
-        "ru": "Две привязки расходятся на 78 м. Метка обозначает территорию, вход нужно уточнить.",
-        "en": "The two reference points are 78 m apart. This is a site marker. Check the visitor entrance."
+        "ru": "Указан адрес музея. Где хранят и показывают отдельный прибор, следует сверять по его карточке.",
+        "en": "This identifies the museum. A particular instrument’s storage and display locations require its object record."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-cnam",
+        "scope": "address",
+        "grade": "V"
       }
     },
     {
@@ -2257,11 +2409,16 @@
         "lat": 52.51775,
         "lon": 13.39702,
         "precision": "site",
-        "grade": "S"
+        "grade": "U"
       },
       "positionNote": {
-        "ru": "Адрес подтверждён. Для самой точки нужна вторая карта.",
-        "en": "Address corroborated. The pin still needs a second map."
+        "ru": "Зафиксировано здание Цейхгауза. Перед посещением надо сверить вход в отдельный корпус Пея с актуальной схемой музея.",
+        "en": "The record identifies the Zeughaus. For a visit, check the current museum plan for the separate Pei building entrance."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-dhm",
+        "scope": "address",
+        "grade": "V"
       }
     },
     {
@@ -2293,10 +2450,20 @@
         "address-dickens"
       ],
       "geo": {
-        "lat": 51.52359,
-        "lon": -0.11632,
-        "precision": "building",
-        "grade": "S"
+        "lat": 51.5235905,
+        "lon": -0.1163064,
+        "precision": "site",
+        "grade": "V",
+        "source": "institutions-geo-dickens"
+      },
+      "positionNote": {
+        "ru": "Знак относится к дому № 48 с оградой. Взято поле National Grid Reference. В историческом описании есть другая привязка TQ 30782 82203. Перевод в WGS 84 приблизителен.",
+        "en": "The listing covers No. 48 and its railings. The current National Grid Reference differs from TQ 30782 82203 in the older listing text. The conversion to WGS 84 is approximate."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-dickens",
+        "scope": "coordinates",
+        "grade": "V"
       }
     },
     {
@@ -2400,14 +2567,22 @@
       "sources": [
         "institutions-src-wien",
         "institutions-src-wien-2",
-        "institutions-geo-wien",
-        "state-src-wien-art",
-        "address-wien"
+        "address-wien",
+        "state-src-wien-art"
       ],
       "geo": {
         "lat": 48.19921,
         "lon": 16.37295,
-        "precision": "building",
+        "precision": "site",
+        "grade": "U"
+      },
+      "positionNote": {
+        "ru": "Подтверждён адрес основного здания на Карлсплац. Павильон Отто Вагнера относится к другому пункту списка.",
+        "en": "This is the main building on Karlsplatz. The Otto Wagner Pavilion has a separate entry."
+      },
+      "locationEvidence": {
+        "source": "address-wien",
+        "scope": "address",
         "grade": "S"
       }
     },
@@ -2477,18 +2652,22 @@
       "sources": [
         "institutions-src-hugo",
         "institutions-src-hugo-2",
-        "institutions-geo-hugo",
         "address-hugo"
       ],
       "geo": {
         "lat": 49.4513,
         "lon": -2.53766,
-        "precision": "building",
-        "grade": "S"
+        "precision": "site",
+        "grade": "U"
       },
       "positionNote": {
-        "ru": "Адрес подтверждён. Для самой точки нужна вторая карта.",
-        "en": "Address corroborated. The pin still needs a second map."
+        "ru": "Дом Гюго находится на Гернси. Адрес подтверждает дом, а положение комнаты с видом на море требует отдельного плана.",
+        "en": "Hugo’s house is on Guernsey. A floor plan is needed to locate the room overlooking the sea within the house."
+      },
+      "locationEvidence": {
+        "source": "address-hugo",
+        "scope": "address",
+        "grade": "S"
       }
     }
   ],
@@ -2516,12 +2695,17 @@
         "lat": 48.87703,
         "lon": 2.32503,
         "precision": "site",
-        "grade": "S"
+        "grade": "U"
       },
       "grade": "S",
       "positionNote": {
-        "ru": "Две привязки расходятся на 72 м. Метка обозначает территорию, вход нужно уточнить.",
-        "en": "The two reference points are 72 m apart. This is a site marker. Check the visitor entrance."
+        "ru": "Вокзал выходит на несколько улиц. Адрес SNCF на rue d’Amsterdam, 13 и фасад на rue Saint-Lazare совместимы. Точка, откуда писал Моне, требует отдельной привязки.",
+        "en": "The station spans several streets. The SNCF address at 13 rue d’Amsterdam is consistent with a rue Saint-Lazare frontage. Monet’s viewpoint requires separate evidence."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-saint-lazare",
+        "scope": "address",
+        "grade": "V"
       }
     },
     {
@@ -2536,7 +2720,6 @@
       },
       "sources": [
         "institutions-src-pushkin-museum-3",
-        "institutions-geo-lux",
         "address-lux",
         "institutions-src-lux-history"
       ],
@@ -2548,12 +2731,17 @@
         "lat": 48.84825,
         "lon": 2.33443,
         "precision": "site",
-        "grade": "S"
+        "grade": "U"
       },
       "grade": "S",
       "positionNote": {
-        "ru": "Две привязки расходятся на 95 м. Метка обозначает территорию, вход нужно уточнить.",
-        "en": "The two reference points are 95 m apart. This is a site marker. Check the visitor entrance."
+        "ru": "Современный адрес музея. Исторический показ в Люксембургском дворце нельзя помещать в нынешнее выставочное здание только по названию учреждения.",
+        "en": "This is the museum’s current address. Its name alone cannot locate a historical display in the Luxembourg Palace within the present exhibition building."
+      },
+      "locationEvidence": {
+        "source": "address-lux",
+        "scope": "address",
+        "grade": "S"
       }
     },
     {
@@ -2605,12 +2793,17 @@
         "lat": 48.87893,
         "lon": 2.30863,
         "precision": "site",
-        "grade": "S"
+        "grade": "U"
       },
       "grade": "S",
       "positionNote": {
-        "ru": "Две привязки расходятся на 51 м. Метка обозначает территорию, вход нужно уточнить.",
-        "en": "The two reference points are 51 m apart. This is a site marker. Check the visitor entrance."
+        "ru": "Паспорт относит бульвар Курсель к границам парка и перечисляет охраняемые части. По одному адресу нельзя указать место мольберта.",
+        "en": "The designation associates boulevard de Courcelles with the park and describes its protected features. The artist’s easel position remains unknown."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-monceau",
+        "scope": "address",
+        "grade": "V"
       }
     }
   ],

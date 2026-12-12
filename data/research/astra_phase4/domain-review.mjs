@@ -19,7 +19,7 @@ const scopes={
   mariinsky.ru marmottan.fr metmuseum.org moma.org musee-orsay.fr musee-rodin.fr museumpushkin.ru
   nationalgallery.org.uk philharmonia.spb.ru pushkinland.ru rustelecom-museum.ru
   wienmuseum.at ypmuseum.ru artmuseumnn.ru museeduluxembourg.fr yarartmuseum.ru i-z-o.art tarhany.ru mahj.org`,
-  records:`ccfr.bnf.fr archives.gov.ru expositions.nlr.ru gis.spbiiran.ru media.unesco.org nlr.ru
+  records:`denkmaldatenbank.berlin.de historicengland.org.uk npgallery.nps.gov spbcult.ru ccfr.bnf.fr archives.gov.ru expositions.nlr.ru gis.spbiiran.ru media.unesco.org nlr.ru
   whc.unesco.org archivinformationssystem.at assemblee-nationale.fr bnf.fr bundestag.de camera.it
   gazzettaufficiale.it loc.gov parlament.gv.at senato.it smolensklib.ru archives-rennes.fr api.parliament.uk hansard.parliament.uk`,
   research:`academiarah.ru eurasia-art.ru pan-art-journal.ru roerich.spb.ru cnb.uran.ru conf-ntores.etu.ru darwin-online.org.uk em.lpem.espci.fr ex.spbu.ru

@@ -104,6 +104,12 @@ export function mountSandbox(container, atlas, options={}) {
     const scale={building:t('здание','building'),site:t('территория','site'),city:t('город','city'),
       region:t('регион','region'),sea:t('акватория','sea')};
     node(p,'div',[location.address,pt.lat+'°, '+pt.lng+'°',scale[pt.precision]??pt.precision,pt.grade].join(' · '),'meta');
+    if(location.locationEvidence){
+      const proof=location.locationEvidence;
+      const what=proof.scope==='address'?t('Документ об адресе','Address record'):t('Источник координат','Coordinate source');
+      const a=node(p,'a',what+' · '+proof.grade+' ↗');
+      a.href=atlas.source(proof.source).url;a.rel='noopener noreferrer';a.target='_blank';
+    }
     if(location.positionNote)node(p,'div',location.positionNote[lang],'meta');
     if(options.onFocus) button(p,t('Показать на глобусе','Show on globe'),()=>options.onFocus(pt));
   }

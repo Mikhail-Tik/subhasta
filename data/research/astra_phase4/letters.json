@@ -1915,8 +1915,8 @@
       "geo": {
         "lat": 49.4513,
         "lon": -2.53766,
-        "precision": "building",
-        "grade": "S"
+        "precision": "site",
+        "grade": "U"
       },
       "title": {
         "ru": "Отвиль-Хаус",
@@ -1930,7 +1930,6 @@
       "sources": [
         "letters-src-hugo",
         "letters-src-lookout",
-        "institutions-geo-hugo",
         "address-hugo"
       ],
       "links": [
@@ -1945,18 +1944,24 @@
         "endYear": 1870
       },
       "positionNote": {
-        "ru": "Адрес подтверждён. Для самой точки нужна вторая карта.",
-        "en": "Address corroborated. The pin still needs a second map."
+        "ru": "Дом Гюго находится на Гернси. Адрес подтверждает дом, а положение комнаты с видом на море требует отдельного плана.",
+        "en": "Hugo’s house is on Guernsey. A floor plan is needed to locate the room overlooking the sea within the house."
+      },
+      "locationEvidence": {
+        "source": "address-hugo",
+        "scope": "address",
+        "grade": "S"
       }
     },
     {
       "id": "letters-doughty",
       "address": "48 Doughty Street, London WC1N 2LX",
       "geo": {
-        "lat": 51.52359,
-        "lon": -0.11632,
-        "grade": "S",
-        "precision": "building"
+        "lat": 51.5235905,
+        "lon": -0.1163064,
+        "grade": "V",
+        "precision": "site",
+        "source": "institutions-geo-dickens"
       },
       "title": {
         "ru": "Лондон. Дом на Даути-стрит",
@@ -1982,6 +1987,15 @@
       "date": {
         "year": 1837,
         "endYear": 1839
+      },
+      "positionNote": {
+        "ru": "Знак относится к дому № 48 с оградой. Взято поле National Grid Reference. В историческом описании есть другая привязка TQ 30782 82203. Перевод в WGS 84 приблизителен.",
+        "en": "The listing covers No. 48 and its railings. The current National Grid Reference differs from TQ 30782 82203 in the older listing text. The conversion to WGS 84 is approximate."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-dickens",
+        "scope": "coordinates",
+        "grade": "V"
       }
     },
     {
@@ -3450,6 +3464,15 @@
       "date": {
         "os": "1902-10-26",
         "ns": "1902-11-08"
+      },
+      "positionNote": {
+        "ru": "Уточнён корпус театра в Камергерском переулке. Московская постановка «Чайки» 1898 года шла на другой площадке.",
+        "en": "This identifies the theatre building on Kamergersky Lane. Its 1898 Moscow production of The Seagull took place at a different venue."
+      },
+      "locationEvidence": {
+        "source": "institutions-geo-mht",
+        "scope": "address",
+        "grade": "V"
       }
     }
   ],

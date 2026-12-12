@@ -1,0 +1,514 @@
+{
+  "version": "1.0",
+  "origin": "data/nga_subset.json",
+  "field": "p",
+  "base": "65ef8cb38b03664d247e4492b97ffb3ede4976db3936af805e8ca8f8641b4232",
+  "target": "281d3a07d67258497a0e892a0795a35e5b35bcca954c3fea2dde8360cef04e2c",
+  "rows": [
+    {
+      "id": "46547",
+      "kind": "notes",
+      "sha256": "d6447ed9b939b6867de76f3a6b583dac215494b35e5c5afddde29e0406be4192",
+      "bytesDelta": 0,
+      "splices": [
+        [
+          278,
+          279,
+          "P"
+        ],
+        [
+          303,
+          304,
+          "i"
+        ],
+        [
+          316,
+          317,
+          "F"
+        ]
+      ]
+    },
+    {
+      "id": "46680",
+      "kind": "trail",
+      "sha256": "f37a431fcef503f3381d2292193780a9b530e610bea8056adf34a58ecec9c066",
+      "bytesDelta": 246,
+      "splices": [
+        [
+          512,
+          512,
+          "Ches"
+        ],
+        [
+          513,
+          513,
+          "er [1882-1962] and Maud [1875-1953] Dale, New Y"
+        ],
+        [
+          514,
+          514,
+          "rk;[3]"
+        ],
+        [
+          527,
+          550,
+          ""
+        ],
+        [
+          1182,
+          1182,
+          " [3] The invoice from Bignou, dated November 1932, was written out to Mrs. Chester Dale. (NGA Gallery Archives, Chester and Maud Dale Papers, Artist & Dealer Files, Box 3, Folder 1, copy in NGA curatorial files)."
+        ]
+      ],
+      "url": "https://www.nga.gov/artworks/46680-diana"
+    },
+    {
+      "id": "46682",
+      "kind": "trail",
+      "sha256": "33c3b612ad53fb9918d267ea04a566f9f088d6278483ee8f03dc6d64f47f7aca",
+      "bytesDelta": 159,
+      "splices": [
+        [
+          275,
+          276,
+          ""
+        ],
+        [
+          352,
+          352,
+          "by April "
+        ],
+        [
+          395,
+          395,
+          "[5]"
+        ],
+        [
+          1288,
+          1288,
+          " [5] See documentation in NGA Gallery Archives Chester and Maud Dale Papers, Artist & Daler Files, Box 3, Folder 5 (copies in NGA curatorial files)."
+        ]
+      ],
+      "url": "https://www.nga.gov/artworks/46682-odalisque"
+    },
+    {
+      "id": "46681",
+      "kind": "notes",
+      "sha256": "fe20d520f9359a1fb08f6bf4ced9e99d0f92981625ffc191bba9095b73ac8965",
+      "bytesDelta": 4,
+      "splices": [
+        [
+          861,
+          861,
+          " "
+        ],
+        [
+          880,
+          880,
+          " a"
+        ],
+        [
+          937,
+          938,
+          "P"
+        ],
+        [
+          962,
+          963,
+          "i"
+        ],
+        [
+          989,
+          990,
+          "F"
+        ],
+        [
+          1020,
+          1020,
+          "l"
+        ]
+      ]
+    },
+    {
+      "id": "46534",
+      "kind": "notes",
+      "sha256": "2d56b86dfe19c7033f2e768ca3c65ac3354beff904a1ab11e58966c05cced6e4",
+      "bytesDelta": 0,
+      "splices": [
+        [
+          478,
+          479,
+          "i"
+        ],
+        [
+          491,
+          492,
+          "F"
+        ]
+      ]
+    },
+    {
+      "id": "232378",
+      "kind": "trail",
+      "sha256": "cda5d1a3679b1a703fbbdcc5d619ee538ac375ce894f7731bbe0e2bc96e24162",
+      "bytesDelta": 0,
+      "splices": [
+        [
+          39,
+          41,
+          "29"
+        ]
+      ],
+      "url": "https://www.nga.gov/artworks/232378-peasant-woman-pond"
+    },
+    {
+      "id": "46661",
+      "kind": "notes",
+      "sha256": "cd9704e029a0ba3af8cb8ecc2cc42186c4de0d89fc1b210bb1e9d3607174374c",
+      "bytesDelta": 1,
+      "splices": [
+        [
+          250,
+          251,
+          "P"
+        ],
+        [
+          275,
+          276,
+          "i"
+        ],
+        [
+          288,
+          289,
+          "F"
+        ],
+        [
+          319,
+          319,
+          "l"
+        ]
+      ]
+    },
+    {
+      "id": "46523",
+      "kind": "trail",
+      "sha256": "6f131171111539010cb68a5bcafbc4178665ff11e95057ca5e054f2f6e5c5c9a",
+      "bytesDelta": 217,
+      "splices": [
+        [
+          209,
+          209,
+          "(Etienne Bignou, Paris) for "
+        ],
+        [
+          244,
+          244,
+          "[2]"
+        ],
+        [
+          269,
+          269,
+          " "
+        ],
+        [
+          345,
+          345,
+          " [2] See letter from Bignou to Dale, dated 17 December 1929, in NGA Gallery Archives, Chester and Maud Dale Papers, Artist & Dealer Files, Box 1, Folder 6, copy in NGA curatorial files."
+        ]
+      ],
+      "url": "https://www.nga.gov/artworks/46523-houses-parliament-sunset"
+    },
+    {
+      "id": "46566",
+      "kind": "notes",
+      "sha256": "a038ab9af81edf653afe555a598e8c2acf92588e2c2163fdf1e78f1114a9358c",
+      "bytesDelta": 1,
+      "splices": [
+        [
+          227,
+          228,
+          "i"
+        ],
+        [
+          240,
+          241,
+          "F"
+        ],
+        [
+          271,
+          271,
+          "l"
+        ]
+      ]
+    },
+    {
+      "id": "46516",
+      "kind": "notes",
+      "sha256": "946c24fb1cf0b73ee2f2cdf4e403ebdab08bfb2aebd81ca43f19a903c39da9d3",
+      "bytesDelta": 1,
+      "splices": [
+        [
+          475,
+          475,
+          " "
+        ],
+        [
+          869,
+          870,
+          "o"
+        ],
+        [
+          872,
+          873,
+          ""
+        ],
+        [
+          984,
+          985,
+          "ed"
+        ],
+        [
+          1476,
+          1477,
+          "P"
+        ],
+        [
+          1501,
+          1502,
+          "i"
+        ],
+        [
+          1514,
+          1515,
+          "F"
+        ]
+      ]
+    },
+    {
+      "id": "46514",
+      "kind": "trail",
+      "sha256": "5e0f41a93dd7b2449028d22e2cc5226551a7164f517b2d25801d9cdcd1a815dc",
+      "bytesDelta": 179,
+      "splices": [
+        [
+          241,
+          241,
+          "October "
+        ],
+        [
+          284,
+          284,
+          "[2]"
+        ],
+        [
+          383,
+          383,
+          " [2] See bill of sale dated 23 October 1952 in NGA Gallery Archives, Chester and Maud Dale Papers, Artist & Dealer Files, Box 3, Folder 6, copy in NGA curatorial files."
+        ]
+      ],
+      "url": "https://www.nga.gov/artworks/46514-lorette-turban-yellow-jacket"
+    },
+    {
+      "id": "46643",
+      "kind": "notes",
+      "sha256": "173408e9dcca23c34f65ac5103c65dd5fa1c470d935dc64b096e31294d491ff8",
+      "bytesDelta": 0,
+      "splices": [
+        [
+          309,
+          310,
+          "P"
+        ],
+        [
+          334,
+          335,
+          "i"
+        ],
+        [
+          347,
+          348,
+          "F"
+        ]
+      ]
+    },
+    {
+      "id": "96999",
+      "kind": "trail",
+      "sha256": "5af42f60a83480d0cff19921db8ddf6a08a40f1221fa8245519425bab50c2596",
+      "bytesDelta": 8,
+      "splices": [
+        [
+          77,
+          77,
+          " Rebecca"
+        ],
+        [
+          608,
+          608,
+          "s"
+        ],
+        [
+          609,
+          610,
+          ""
+        ]
+      ],
+      "url": "https://www.nga.gov/artworks/96999-miss-beatrice-townsend"
+    },
+    {
+      "id": "46571",
+      "kind": "trail",
+      "sha256": "cd14d9d2ce8fd062bd3aa75237552703143f5f0c383248d3baff68d3dcd3badd",
+      "bytesDelta": 93,
+      "splices": [
+        [
+          206,
+          206,
+          "(Paul"
+        ],
+        [
+          207,
+          208,
+          "Rosenberg, Paris); s"
+        ],
+        [
+          472,
+          473,
+          "See bill of sale from Rosenberg to Dale dated 19 December 1929 in NGA Gallery Arc"
+        ],
+        [
+          474,
+          474,
+          "iv"
+        ],
+        [
+          475,
+          475,
+          "s,"
+        ],
+        [
+          484,
+          484,
+          "and Maud "
+        ],
+        [
+          489,
+          490,
+          "P"
+        ],
+        [
+          495,
+          495,
+          ", Artist & Dealer Files, Box 3, Folder 4, copy"
+        ],
+        [
+          519,
+          589,
+          ""
+        ]
+      ],
+      "url": "https://www.nga.gov/artworks/46571-loge"
+    },
+    {
+      "id": "46669",
+      "kind": "notes",
+      "sha256": "9195df8d953458c41660c06757da693ffba549bff0fbf303a2fc0a1c4b4046f0",
+      "bytesDelta": 72,
+      "splices": [
+        [
+          136,
+          140,
+          "S"
+        ],
+        [
+          141,
+          142,
+          "e "
+        ],
+        [
+          144,
+          148,
+          "n"
+        ],
+        [
+          149,
+          167,
+          "t"
+        ],
+        [
+          173,
+          174,
+          "o"
+        ],
+        [
+          176,
+          176,
+          "bill "
+        ],
+        [
+          177,
+          179,
+          "f sal"
+        ],
+        [
+          180,
+          180,
+          " to Chester Dale, Gallery Ar"
+        ],
+        [
+          181,
+          181,
+          "hives, Chester & Maud Dale Papers, Artis"
+        ],
+        [
+          183,
+          184,
+          "& Dealer F"
+        ],
+        [
+          187,
+          187,
+          "s, Box 3, folder 4"
+        ],
+        [
+          189,
+          201,
+          "copy"
+        ],
+        [
+          220,
+          221,
+          "fil"
+        ],
+        [
+          222,
+          226,
+          ""
+        ],
+        [
+          227,
+          227,
+          ")"
+        ]
+      ]
+    },
+    {
+      "id": "46627",
+      "kind": "notes",
+      "sha256": "d1097b2fd50cc2edf00b6845d08b8e99bce4ea941df5c421bc6c014c334aba4b",
+      "bytesDelta": 0,
+      "splices": [
+        [
+          1535,
+          1535,
+          "also "
+        ],
+        [
+          1595,
+          1600,
+          ""
+        ]
+      ]
+    }
+  ]
+}

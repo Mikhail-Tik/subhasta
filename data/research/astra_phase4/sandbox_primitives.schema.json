@@ -196,6 +196,32 @@
         },
         "id": {
           "$ref": "#/$defs/id"
+        },
+        "locationEvidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "scope",
+            "grade"
+          ],
+          "properties": {
+            "source": {
+              "$ref": "#/$defs/id"
+            },
+            "scope": {
+              "enum": [
+                "coordinates",
+                "address"
+              ]
+            },
+            "grade": {
+              "enum": [
+                "V",
+                "S"
+              ]
+            }
+          }
         }
       },
       "required": [

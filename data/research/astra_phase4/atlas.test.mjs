@@ -234,7 +234,22 @@ test('the geolocation audit reproduces its offset measurements and flags distant
   let compared=0,distant=0;
   const rad=x=>Math.PI*x/180;
   for(const row of g.records){
-    assert.equal(a.source(row.sourceId).url,row.url);
+    const next=row.replacement;
+    assert.notEqual(next.url,row.url);
+    assert.ok(['opened','pdf'].includes(next.access));
+    assert.equal(a.source(next.sourceId).url,next.url);
+    for(const id of row.recordIds){
+      const card=a.get(id), pin=a.pin(card.place??id);
+      assert.ok(card.sources.includes(next.sourceId));
+      assert.deepEqual(card.locationEvidence,{source:next.sourceId,grade:next.grade,scope:next.scope});
+      if(next.scope==='coordinates'){
+        assert.deepEqual(pin.ll,[next.lon,next.lat]);
+        assert.equal(pin.grade,next.grade);
+      }else{
+        assert.equal(next.scope,'address');
+        assert.equal(pin.grade,'U');
+      }
+    }
     const p=row.independent.position,b=row.input;
     // An event such as the theatre move is mapped through the venue it references.
     for(const id of row.recordIds)assert.ok(a.pin(id)||a.pin(a.get(id).place),id);
@@ -250,6 +265,8 @@ test('the geolocation audit reproduces its offset measurements and flags distant
       for(const id of row.recordIds)assert.ok(a.get(id).positionNote?.ru && a.get(id).positionNote?.en,id);
     }
   }
+  assert.equal(g.records.filter(x=>x.replacement.scope==='coordinates').length,9);
+  assert.equal(g.records.filter(x=>x.replacement.grade==='V').length,16);
   assert.equal(compared,g.summary.comparisonPoints);
   assert.equal(distant,g.summary.offsetAbove50m);
 });

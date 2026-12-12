@@ -2,10 +2,10 @@
   "version": "1.0",
   "policy": "Advisory only. Each proposed suffix also admits subdomains. Check ownership and permitted scope before approval.",
   "totals": {
-    "manual": 102,
-    "candidate": 116,
+    "manual": 100,
+    "candidate": 121,
     "existing": 35,
-    "map-only": 15
+    "map-only": 14
   },
   "proposedSuffixes": [
     "abramtsevo.net",
@@ -38,6 +38,7 @@
     "curiotheque.musee.curie.fr",
     "darwin-online.org.uk",
     "darwinproject.ac.uk",
+    "denkmaldatenbank.berlin.de",
     "dhm.de",
     "dickensmuseum.com",
     "domgogolya.ru",
@@ -55,6 +56,7 @@
     "gis.spbiiran.ru",
     "gmgs.ru",
     "hansard.parliament.uk",
+    "historicengland.org.uk",
     "i-z-o.art",
     "institut-lumiere.org",
     "jour.vsu.ru",
@@ -72,6 +74,7 @@
     "media.unesco.org",
     "metmuseum.org",
     "moma.org",
+    "mos.ru",
     "muma-lehavre.fr",
     "musee-orsay.fr",
     "musee-rodin.fr",
@@ -83,6 +86,7 @@
     "nationalgallery.org.uk",
     "nelson-atkins.org",
     "newsteadabbey.org.uk",
+    "npgallery.nps.gov",
     "old-imli.imli.ru",
     "pan-art-journal.ru",
     "parlament.gv.at",
@@ -105,6 +109,7 @@
     "sammlung.wienmuseum.at",
     "senato.it",
     "sevmuseum.ru",
+    "spbcult.ru",
     "surikov.kkkm.ru",
     "tarhany.ru",
     "tchaikovsky.house",
@@ -638,6 +643,19 @@
       "action": "manual"
     },
     {
+      "host": "denkmaldatenbank.berlin.de",
+      "suffix": "denkmaldatenbank.berlin.de",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "institutions-geo-dhm"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
       "host": "dickensmuseum.com",
       "suffix": "dickensmuseum.com",
       "verdict": "unknown",
@@ -837,10 +855,11 @@
       "verdict": "unknown",
       "group": "review",
       "ids": [
+        "collectors-geo-rg",
         "address-rg"
       ],
       "access": {
-        "opened": 1
+        "opened": 2
       },
       "action": "manual"
     },
@@ -977,6 +996,22 @@
         "indexed": 3
       },
       "action": "existing"
+    },
+    {
+      "host": "historicengland.org.uk",
+      "suffix": "historicengland.org.uk",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "institutions-geo-british-museum",
+        "institutions-geo-darwin",
+        "institutions-geo-ri",
+        "institutions-geo-dickens"
+      ],
+      "access": {
+        "opened": 4
+      },
+      "action": "candidate"
     },
     {
       "host": "i-z-o.art",
@@ -1483,6 +1518,19 @@
       "action": "existing"
     },
     {
+      "host": "npgallery.nps.gov",
+      "suffix": "npgallery.nps.gov",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "institutions-geo-met"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
       "host": "old-imli.imli.ru",
       "suffix": "old-imli.imli.ru",
       "verdict": "unknown",
@@ -1622,10 +1670,18 @@
       "ids": [
         "art-src-rodin",
         "letters-src-bougival",
+        "institutions-geo-curie",
+        "institutions-geo-pasteur",
+        "institutions-geo-bnf",
+        "institutions-geo-lumiere",
+        "institutions-geo-carnavalet",
+        "institutions-geo-cnam",
+        "institutions-geo-saint-lazare",
+        "institutions-geo-monceau",
         "painting-src-rail"
       ],
       "access": {
-        "opened": 3
+        "opened": 11
       },
       "action": "candidate"
     },
@@ -2091,14 +2147,19 @@
       "host": "spbcult.ru",
       "suffix": "spbcult.ru",
       "verdict": "unknown",
-      "group": "review",
+      "group": "records",
       "ids": [
-        "institutions-geo-russian-museum"
+        "institutions-geo-russian-museum",
+        "institutions-geo-hermitage",
+        "institutions-geo-nlr",
+        "institutions-geo-dostoevsky",
+        "institutions-geo-pushkin-apartment",
+        "institutions-geo-telecom"
       ],
       "access": {
-        "opened": 1
+        "opened": 6
       },
-      "action": "manual"
+      "action": "candidate"
     },
     {
       "host": "sramakvvl.be",
@@ -2888,27 +2949,14 @@
         "state-src-geo-berlin",
         "state-src-geo-trans",
         "institutions-geo-tretyakov",
-        "institutions-geo-hermitage",
         "institutions-geo-pushkin-museum",
-        "institutions-geo-nlr",
         "institutions-geo-kfu",
         "institutions-geo-louvre",
         "institutions-geo-orsay",
-        "institutions-geo-met",
         "institutions-geo-national-gallery",
-        "institutions-geo-moma",
-        "institutions-geo-marmottan",
         "institutions-geo-rodin",
         "institutions-geo-mariinsky",
-        "institutions-geo-bolshoi",
-        "institutions-geo-mht",
-        "institutions-geo-bnf",
-        "institutions-geo-loc",
-        "institutions-geo-dhm",
-        "institutions-geo-saint-lazare",
-        "institutions-geo-lux",
         "institutions-geo-jeu",
-        "institutions-geo-monceau",
         "region-src-nizhny-map",
         "region-src-tula-map",
         "museum-src-geo-vladimir",
@@ -2923,8 +2971,7 @@
         "duel-src-pin-tula"
       ],
       "access": {
-        "opened": 64,
-        "manual": 13
+        "opened": 64
       },
       "action": "map-only"
     },
@@ -3224,15 +3271,18 @@
       "group": "context",
       "ids": [
         "institutions-geo-msu",
+        "institutions-geo-bolshoi",
+        "institutions-geo-mht",
         "walk-src-kadashi",
         "walk-src-opekushin",
         "walk-src-wedding",
         "walk-src-stage-print"
       ],
       "access": {
-        "pdf": 5
+        "pdf": 5,
+        "opened": 2
       },
-      "action": "manual"
+      "action": "candidate"
     },
     {
       "host": "www.mosgorsad.ru",
@@ -3382,35 +3432,6 @@
         "opened": 1
       },
       "action": "manual"
-    },
-    {
-      "host": "www.openstreetmap.org",
-      "suffix": "openstreetmap.org",
-      "verdict": "unknown",
-      "group": "geography",
-      "ids": [
-        "collectors-geo-rg",
-        "collectors-geo-gm",
-        "institutions-geo-british-museum",
-        "institutions-geo-abramtsevo",
-        "institutions-geo-dostoevsky",
-        "institutions-geo-darwin",
-        "institutions-geo-ri",
-        "institutions-geo-curie",
-        "institutions-geo-pasteur",
-        "institutions-geo-pushkin-apartment",
-        "institutions-geo-lumiere",
-        "institutions-geo-carnavalet",
-        "institutions-geo-telecom",
-        "institutions-geo-cnam",
-        "institutions-geo-dickens",
-        "institutions-geo-wien",
-        "institutions-geo-hugo"
-      ],
-      "access": {
-        "manual": 17
-      },
-      "action": "map-only"
     },
     {
       "host": "www.paris.fr",

@@ -36,6 +36,7 @@ curiotheque.musee.curie.fr
 darwin-online.org.uk
 data.decalog.net
 data.education.gouv.fr
+denkmaldatenbank.berlin.de
 dickensmuseum.com
 djvu.online
 doc.fipi.ru
@@ -60,6 +61,7 @@ gis.spbiiran.ru
 gmgs.ru
 hansard.parliament.uk
 hermitagemuseum.org
+historicengland.org.uk
 i-z-o.art
 imha.ru
 imwerden.de
@@ -95,6 +97,7 @@ nav.shm.ru
 nelson-atkins.org
 newsteadabbey.org.uk
 nlr.ru
+npgallery.nps.gov
 old-imli.imli.ru
 old.bigenc.ru
 old.knpam.rusneb.ru
@@ -222,7 +225,6 @@ www.napoleon.org
 www.nationalgallery.org.uk
 www.newestmuseum.ru
 www.nga.gov
-www.openstreetmap.org
 www.paris.fr
 www.parismuseescollections.paris.fr
 www.parlament.gv.at

@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "checkedOnUTC": "2026-12-12",
-  "scope": "review-links.tsv · исходные 30 manual в начале перепроверки",
+  "scope": "Historical baseline of 30 former manual links. Use replacement for current evidence. Original rows remain solely for reproducibility.",
   "summary": {
     "urls": 30,
     "originalsRead": 0,
@@ -70,7 +70,16 @@
       },
       "recommendedPrecision": "site",
       "action": "annotate",
-      "note": "Развести почтовый адрес Садовая, 18 и вход в главное здание со стороны пл. Островского, 1–3."
+      "note": "Развести почтовый адрес Садовая, 18 и вход в главное здание со стороны пл. Островского, 1–3.",
+      "replacement": {
+        "sourceId": "institutions-geo-nlr",
+        "url": "https://spbcult.ru/places/rossiyskaya-natsionalnaya-biblioteka-glavnoe-zdanie/",
+        "access": "opened",
+        "scope": "coordinates",
+        "grade": "S",
+        "lat": 59.933492,
+        "lon": 30.335604
+      }
     },
     {
       "sourceId": "institutions-geo-met",
@@ -111,7 +120,14 @@
       },
       "recommendedPrecision": "building",
       "action": "retain",
-      "note": "Точка нынешнего здания на Пятой авеню. Вход у 82-й улицы из этой карточки не следует."
+      "note": "Точка нынешнего здания на Пятой авеню. Вход у 82-й улицы из этой карточки не следует.",
+      "replacement": {
+        "sourceId": "institutions-geo-met",
+        "url": "https://npgallery.nps.gov/AssetDetail/0fd04f26-474e-4342-bdac-193fc1793837/",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
     },
     {
       "sourceId": "institutions-geo-hermitage",
@@ -152,7 +168,16 @@
       },
       "recommendedPrecision": "complex",
       "action": "annotate",
-      "note": "У главного комплекса и Зимнего дворца разные реперные точки. Не переносить сюда координату Главного штаба."
+      "note": "У главного комплекса и Зимнего дворца разные реперные точки. Не переносить сюда координату Главного штаба.",
+      "replacement": {
+        "sourceId": "institutions-geo-hermitage",
+        "url": "https://spbcult.ru/places/gosudarstvennyy-ermitazh-glavnyy-muzeynyy-kompleks/",
+        "access": "opened",
+        "scope": "coordinates",
+        "grade": "S",
+        "lat": 59.939789483356,
+        "lon": 30.314699952404
+      }
     },
     {
       "sourceId": "institutions-geo-bnf",
@@ -203,7 +228,14 @@
       },
       "recommendedPrecision": "complex",
       "action": "annotate",
-      "note": "Ришельё. Выбор входа зависит от задачи. Не подменять адресом площадки Франсуа Миттерана."
+      "note": "Ришельё. Выбор входа зависит от задачи. Не подменять адресом площадки Франсуа Миттерана.",
+      "replacement": {
+        "sourceId": "institutions-geo-bnf",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/PA00086009",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
     },
     {
       "sourceId": "institutions-geo-saint-lazare",
@@ -245,7 +277,14 @@
       "recommendedPrecision": "complex",
       "action": "correct_address",
       "note": "rue Saint-Lazare оставить для фасада либо автобусной остановки. Современный адрес станции и точка наблюдения художника в 1877 году требуют отдельных меток.",
-      "suggestedAddress": "Paris, Gare Saint-Lazare, 13 rue d’Amsterdam, 75008"
+      "suggestedAddress": "Paris, Gare Saint-Lazare, 13 rue d’Amsterdam, 75008",
+      "replacement": {
+        "sourceId": "institutions-geo-saint-lazare",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/PA00088816",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
     },
     {
       "sourceId": "institutions-geo-loc",
@@ -286,7 +325,14 @@
       },
       "recommendedPrecision": "building",
       "action": "retain",
-      "note": "Точка здания Джефферсона, без локализации читального места."
+      "note": "Точка здания Джефферсона, без локализации читального места.",
+      "replacement": {
+        "sourceId": "address-loc",
+        "url": "https://www.loc.gov/visit/",
+        "access": "opened",
+        "scope": "address",
+        "grade": "S"
+      }
     },
     {
       "sourceId": "institutions-geo-moma",
@@ -327,7 +373,14 @@
       },
       "recommendedPrecision": "building",
       "action": "retain",
-      "note": "Главная площадка на Манхэттене. Данные не относятся к MoMA PS1."
+      "note": "Главная площадка на Манхэттене. Данные не относятся к MoMA PS1.",
+      "replacement": {
+        "sourceId": "address-moma",
+        "url": "https://www.moma.org/visit/",
+        "access": "opened",
+        "scope": "address",
+        "grade": "S"
+      }
     },
     {
       "sourceId": "institutions-geo-monceau",
@@ -368,7 +421,14 @@
       },
       "recommendedPrecision": "park",
       "action": "annotate",
-      "note": "Тип site подходит парку. Для входа с бульвара можно добавить номер 35."
+      "note": "Тип site подходит парку. Для входа с бульвара можно добавить номер 35.",
+      "replacement": {
+        "sourceId": "institutions-geo-monceau",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/PA00088879",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
     },
     {
       "sourceId": "institutions-geo-dhm",
@@ -401,7 +461,14 @@
       },
       "recommendedPrecision": "address",
       "action": "annotate",
-      "note": "Адрес арсенала оставить. Для посещения указывать отдельное здание Пея по текущему плану музея."
+      "note": "Адрес арсенала оставить. Для посещения указывать отдельное здание Пея по текущему плану музея.",
+      "replacement": {
+        "sourceId": "institutions-geo-dhm",
+        "url": "https://denkmaldatenbank.berlin.de/daobj.php?obj_dok_nr=09095948",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
     },
     {
       "sourceId": "institutions-geo-bolshoi",
@@ -442,7 +509,14 @@
       },
       "recommendedPrecision": "building",
       "action": "retain",
-      "note": "Справочник Tripster также указывает на историческую сцену по этому адресу. Новая сцена размещена отдельно."
+      "note": "Справочник Tripster также указывает на историческую сцену по этому адресу. Новая сцена размещена отдельно.",
+      "replacement": {
+        "sourceId": "institutions-geo-bolshoi",
+        "url": "https://www.mos.ru/upload/documents/files/8645/AktGIKE37PZO.pdf#page=17",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
     },
     {
       "sourceId": "institutions-geo-mht",
@@ -484,7 +558,14 @@
       },
       "recommendedPrecision": "building",
       "action": "retain",
-      "note": "Сверена адресная точка 3, стр. 1. Нельзя переносить нынешнюю площадку на премьеру 1898 года."
+      "note": "Сверена адресная точка 3, стр. 1. Нельзя переносить нынешнюю площадку на премьеру 1898 года.",
+      "replacement": {
+        "sourceId": "institutions-geo-mht",
+        "url": "https://www.mos.ru/upload/documents/files/692/7a691b12-0093-4d91-82b5-047227b30c47.pdf#page=1",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
     },
     {
       "sourceId": "institutions-geo-marmottan",
@@ -525,7 +606,14 @@
       },
       "recommendedPrecision": "building",
       "action": "retain",
-      "note": "Точка музея. Зал и нахождение картины в данный момент требуют отдельной сверки."
+      "note": "Точка музея. Зал и нахождение картины в данный момент требуют отдельной сверки.",
+      "replacement": {
+        "sourceId": "address-marmottan",
+        "url": "https://www.marmottan.fr/preparer-sa-visite/informations-pratiques/",
+        "access": "opened",
+        "scope": "address",
+        "grade": "S"
+      }
     },
     {
       "sourceId": "institutions-geo-lux",
@@ -566,7 +654,14 @@
       },
       "recommendedPrecision": "site",
       "action": "annotate",
-      "note": "Сверен современный адрес. Для маршрута XIX века необходимо различать дворец и позднее музейное здание."
+      "note": "Сверен современный адрес. Для маршрута XIX века необходимо различать дворец и позднее музейное здание.",
+      "replacement": {
+        "sourceId": "address-lux",
+        "url": "https://museeduluxembourg.fr/fr/horaires-et-acces",
+        "access": "opened",
+        "scope": "address",
+        "grade": "S"
+      }
     },
     {
       "sourceId": "institutions-geo-curie",
@@ -612,7 +707,14 @@
       },
       "recommendedPrecision": "building",
       "action": "retain",
-      "note": "Точка нынешнего музея, отдельно от места опытов 1898 года."
+      "note": "Точка нынешнего музея, отдельно от места опытов 1898 года.",
+      "replacement": {
+        "sourceId": "institutions-geo-curie",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/MDI179",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
     },
     {
       "sourceId": "collectors-geo-gm",
@@ -653,7 +755,14 @@
       },
       "recommendedPrecision": "estate",
       "action": "annotate",
-      "note": "Метка территории дома и сада. Местоположение мастерской внутри усадьбы по ней не определяется."
+      "note": "Метка территории дома и сада. Местоположение мастерской внутри усадьбы по ней не определяется.",
+      "replacement": {
+        "sourceId": "address-gm",
+        "url": "https://claudemonetgiverny.fr/informations-pratiques/",
+        "access": "opened",
+        "scope": "address",
+        "grade": "S"
+      }
     },
     {
       "sourceId": "institutions-geo-cnam",
@@ -694,7 +803,14 @@
       },
       "recommendedPrecision": "complex",
       "action": "annotate",
-      "note": "Привязка к музейному комплексу бывшего аббатства, без предположения о входе или зале."
+      "note": "Привязка к музейному комплексу бывшего аббатства, без предположения о входе или зале.",
+      "replacement": {
+        "sourceId": "institutions-geo-cnam",
+        "url": "https://pop.culture.gouv.fr/notice/museo/M5065",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
     },
     {
       "sourceId": "institutions-geo-pasteur",
@@ -740,7 +856,14 @@
       },
       "recommendedPrecision": "complex",
       "action": "annotate",
-      "note": "Почтовый адрес института. Не переносить в отдельную лабораторию или на вход для посетителей."
+      "note": "Почтовый адрес института. Не переносить в отдельную лабораторию или на вход для посетителей.",
+      "replacement": {
+        "sourceId": "institutions-geo-pasteur",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/PA00086655",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
     },
     {
       "sourceId": "institutions-geo-hugo",
@@ -779,7 +902,14 @@
       },
       "recommendedPrecision": "address",
       "action": "retain",
-      "note": "Проверен адрес на Гернси. Геокопия с тем же номером OSM не составляет независимой проверки координат."
+      "note": "Проверен адрес на Гернси. Геокопия с тем же номером OSM не составляет независимой проверки координат.",
+      "replacement": {
+        "sourceId": "address-hugo",
+        "url": "https://www.maisonsvictorhugo.paris.fr/guernesey/informations-pratiques",
+        "access": "opened",
+        "scope": "address",
+        "grade": "S"
+      }
     },
     {
       "sourceId": "institutions-geo-dickens",
@@ -826,7 +956,16 @@
       },
       "recommendedPrecision": "building",
       "action": "retain",
-      "note": "Жилой дом № 48. Фасад и ограда внесены в один объект Historic England."
+      "note": "Жилой дом № 48. Фасад и ограда внесены в один объект Historic England.",
+      "replacement": {
+        "sourceId": "institutions-geo-dickens",
+        "url": "https://historicengland.org.uk/listing/the-list/list-entry/1356735",
+        "access": "opened",
+        "scope": "coordinates",
+        "grade": "V",
+        "lat": 51.5235905,
+        "lon": -0.1163064
+      }
     },
     {
       "sourceId": "institutions-geo-lumiere",
@@ -864,7 +1003,14 @@
       },
       "recommendedPrecision": "address",
       "action": "annotate",
-      "note": "Почтовый адрес института и виллы. Не использовать для места съёмки у заводских ворот."
+      "note": "Почтовый адрес института и виллы. Не использовать для места съёмки у заводских ворот.",
+      "replacement": {
+        "sourceId": "institutions-geo-lumiere",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/PA00117993",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
     },
     {
       "sourceId": "institutions-geo-dostoevsky",
@@ -905,7 +1051,16 @@
       },
       "recommendedPrecision": "building",
       "action": "retain",
-      "note": "Музей и квартира в угловом доме. Улица Достоевского, 2/5 — другая адресная сторона."
+      "note": "Музей и квартира в угловом доме. Улица Достоевского, 2/5 — другая адресная сторона.",
+      "replacement": {
+        "sourceId": "institutions-geo-dostoevsky",
+        "url": "https://spbcult.ru/places/literaturno-memorialnyy-muzey-f-m-dostoevskogo/",
+        "access": "opened",
+        "scope": "coordinates",
+        "grade": "S",
+        "lat": 59.927333,
+        "lon": 30.350813
+      }
     },
     {
       "sourceId": "institutions-geo-carnavalet",
@@ -946,7 +1101,14 @@
       },
       "recommendedPrecision": "complex",
       "action": "retain",
-      "note": "Музейный комплекс. В городских указателях также встречается сокращённое название rue de Sévigné."
+      "note": "Музейный комплекс. В городских указателях также встречается сокращённое название rue de Sévigné.",
+      "replacement": {
+        "sourceId": "institutions-geo-carnavalet",
+        "url": "https://pop.culture.gouv.fr/notice/museo/M1104",
+        "access": "opened",
+        "scope": "address",
+        "grade": "V"
+      }
     },
     {
       "sourceId": "institutions-geo-british-museum",
@@ -992,7 +1154,16 @@
       },
       "recommendedPrecision": "complex",
       "action": "annotate",
-      "note": "Граница музейного комплекса и точка здания из реестра Historic England описывают разные геометрии."
+      "note": "Граница музейного комплекса и точка здания из реестра Historic England описывают разные геометрии.",
+      "replacement": {
+        "sourceId": "institutions-geo-british-museum",
+        "url": "https://historicengland.org.uk/listing/the-list/list-entry/1130404",
+        "access": "opened",
+        "scope": "coordinates",
+        "grade": "V",
+        "lat": 51.5194444,
+        "lon": -0.1269421
+      }
     },
     {
       "sourceId": "institutions-geo-pushkin-apartment",
@@ -1033,7 +1204,16 @@
       },
       "recommendedPrecision": "building",
       "action": "retain",
-      "note": "Дом на Мойке. Номер помещения и вход во двор по координатам не определены."
+      "note": "Дом на Мойке. Номер помещения и вход во двор по координатам не определены.",
+      "replacement": {
+        "sourceId": "institutions-geo-pushkin-apartment",
+        "url": "https://spbcult.ru/places/memorialnyy-muzey-kvartira-a-s-pushkina/",
+        "access": "opened",
+        "scope": "coordinates",
+        "grade": "S",
+        "lat": 59.941209,
+        "lon": 30.32124
+      }
     },
     {
       "sourceId": "institutions-geo-darwin",
@@ -1079,7 +1259,16 @@
       },
       "recommendedPrecision": "building",
       "action": "annotate",
-      "note": "Kent дан как почтовая форма. Historic England указывает административный округ Bromley в Большом Лондоне."
+      "note": "Kent дан как почтовая форма. Historic England указывает административный округ Bromley в Большом Лондоне.",
+      "replacement": {
+        "sourceId": "institutions-geo-darwin",
+        "url": "https://historicengland.org.uk/listing/the-list/list-entry/1038325",
+        "access": "opened",
+        "scope": "coordinates",
+        "grade": "V",
+        "lat": 51.3314329,
+        "lon": 0.0534377
+      }
     },
     {
       "sourceId": "institutions-geo-ri",
@@ -1125,7 +1314,16 @@
       },
       "recommendedPrecision": "building",
       "action": "retain",
-      "note": "Точка здания. Для лаборатории Фарадея нужен план этажей."
+      "note": "Точка здания. Для лаборатории Фарадея нужен план этажей.",
+      "replacement": {
+        "sourceId": "institutions-geo-ri",
+        "url": "https://historicengland.org.uk/listing/the-list/list-entry/1066521",
+        "access": "opened",
+        "scope": "coordinates",
+        "grade": "V",
+        "lat": 51.5097996,
+        "lon": -0.1424692
+      }
     },
     {
       "sourceId": "collectors-geo-rg",
@@ -1166,7 +1364,14 @@
       },
       "recommendedPrecision": "complex",
       "action": "annotate",
-      "note": "Справочная точка для навигатора и исходная метка здания разнесены. Для выбора входа нужен план посетителя."
+      "note": "Справочная точка для навигатора и исходная метка здания разнесены. Для выбора входа нужен план посетителя.",
+      "replacement": {
+        "sourceId": "collectors-geo-rg",
+        "url": "https://fgurgia.ru/info/1507907",
+        "access": "opened",
+        "scope": "address",
+        "grade": "S"
+      }
     },
     {
       "sourceId": "institutions-geo-abramtsevo",
@@ -1207,7 +1412,14 @@
       },
       "recommendedPrecision": "estate",
       "action": "annotate",
-      "note": "Независимо проверен адрес усадьбы. Привязка к главному дому по одному почтовому адресу не доказана."
+      "note": "Независимо проверен адрес усадьбы. Привязка к главному дому по одному почтовому адресу не доказана.",
+      "replacement": {
+        "sourceId": "address-abramtsevo",
+        "url": "https://abramtsevo.net/kontakti/kontakti.html",
+        "access": "opened",
+        "scope": "address",
+        "grade": "S"
+      }
     },
     {
       "sourceId": "institutions-geo-telecom",
@@ -1248,7 +1460,16 @@
       },
       "recommendedPrecision": "building",
       "action": "annotate",
-      "note": "Сохранить посетительский адрес и различать его с почтовым."
+      "note": "Сохранить посетительский адрес и различать его с почтовым.",
+      "replacement": {
+        "sourceId": "institutions-geo-telecom",
+        "url": "https://spbcult.ru/places/tsentralnyy-muzey-svyazi-imeni-a-s-popova/",
+        "access": "opened",
+        "scope": "coordinates",
+        "grade": "S",
+        "lat": 59.932531,
+        "lon": 30.301881
+      }
     },
     {
       "sourceId": "institutions-geo-wien",
@@ -1289,7 +1510,14 @@
       },
       "recommendedPrecision": "building",
       "action": "retain",
-      "note": "Основное здание на Карлсплац, отдельно от других площадок Wien Museum."
+      "note": "Основное здание на Карлсплац, отдельно от других площадок Wien Museum.",
+      "replacement": {
+        "sourceId": "address-wien",
+        "url": "https://www.wienmuseum.at/eintrittspreise",
+        "access": "opened",
+        "scope": "address",
+        "grade": "S"
+      }
     }
   ]
 }
