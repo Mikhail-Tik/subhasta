@@ -14,8 +14,8 @@
       "bytes": 172891
     },
     "letters": {
-      "sha256": "f2e553f333ed25d1e155cb938fb174b5d8e8876311a31b9525e434a361131c93",
-      "bytes": 190926
+      "sha256": "1c45cf301230134e3828aab539764abe4a0b24321e8e16d92b1b6e44c6224865",
+      "bytes": 191061
     },
     "state": {
       "sha256": "0b1231439772a8556b5cd3b677dd3e8e854da187c56631ae6386660002b07728",
@@ -30,8 +30,8 @@
       "bytes": 52735
     },
     "exam_mappings": {
-      "sha256": "8025419c6d9350c6eb977ee08ee3a45a12e5baaf066f20b165b25f290146dec8",
-      "bytes": 342450
+      "sha256": "b33bd37e85ea3c2c9aed0e22d888435124e878dd861e4b93095d445886098ea1",
+      "bytes": 344095
     },
     "exam_quests": {
       "sha256": "0680f8f273ba5de4e9cff1bebbbd013bcd7dddfd9705c0f7dc1a568ad6393d9d",
@@ -66,8 +66,8 @@
       "bytes": 324238
     },
     "museum_catalogue": {
-      "sha256": "7258e33cf0b86e572cfed6e389fcd04383ca0e6437a2def45ca6bf9334677e6e",
-      "bytes": 291143
+      "sha256": "fb6a2259e268408302767da19d47f63206c08614dbba0633a67badcb7293745e",
+      "bytes": 291428
     }
   },
   "metrics": {
@@ -79,7 +79,7 @@
       "events": 68,
       "provenance_trails": 49,
       "walking_routes": 36,
-      "mappings": 240,
+      "mappings": 241,
       "duels": 54,
       "quest_hooks": 165,
       "catalogue": 56
@@ -96,7 +96,7 @@
       "writer": 11
     },
     "grades": {
-      "S": 790,
+      "S": 791,
       "U": 233,
       "V": 126
     },
@@ -106,7 +106,7 @@
       "V": 5
     },
     "withInventory": 83,
-    "withInventoryHolderAndCatalogue": 79,
+    "withInventoryHolderAndCatalogue": 77,
     "sourceRecords": 976,
     "distinctUrls": 955,
     "hostSummary": {
@@ -120,7 +120,7 @@
     "questions": 352,
     "dates": 870,
     "doubleDates": 138,
-    "totalRecords": 1149,
+    "totalRecords": 1150,
     "trailSteps": 310,
     "trackedWithIdentifier": 47,
     "sourceComparisons": {
@@ -137,16 +137,16 @@
     "regionalRoutes": 9,
     "examBreakdown": {
       "ege": 133,
-      "oge": 96,
+      "oge": 97,
       "vpr": 11
     },
-    "fipiWithTask": 152,
+    "fipiWithTask": 153,
     "collectionExercises": 16,
     "fipiTopics": {
-      "history": 189,
+      "history": 190,
       "literature": 40
     },
-    "artsTopics": 124,
+    "artsTopics": 125,
     "topicMatches": 155,
     "assessedBySkill": {
       "chronology": 31,
@@ -163,9 +163,9 @@
     },
     "labelsWithNumbers": 55,
     "visits": 79,
-    "holdings": 146,
-    "withNumberAndCatalogue": 134,
-    "institutionsWithNumbers": 76,
+    "holdings": 144,
+    "withNumberAndCatalogue": 132,
+    "institutionsWithNumbers": 75,
     "institutionsWithLinkedRoutes": 23,
     "institutionsWithGuidedRoutes": 20
   },
@@ -2418,7 +2418,18 @@
         ]
       }
     ],
-    "walk-red-square": [],
+    "walk-red-square": [
+      {
+        "id": "map-next-red-square-layers",
+        "shared": [
+          "walk-red-square",
+          "inst-msu",
+          "inst-shm",
+          "walk-intercession",
+          "art-streltsy"
+        ]
+      }
+    ],
     "walk-dostoevsky": [
       {
         "id": "map-next-sonya-reading",
@@ -3054,6 +3065,7 @@
     ],
     "inst-shm": [
       "map-next-kazan-colour",
+      "map-next-red-square-layers",
       "museum-trail-novgorod",
       "museum-trail-tsar",
       "sandbox-chronicles",
@@ -3110,6 +3122,7 @@
     "inst-msu": [
       "inst-pushkin-museum",
       "map-collection-msu",
+      "map-next-red-square-layers",
       "museum-trail-laurentian",
       "venue-item-msu",
       "walk-red-square",
@@ -3791,8 +3804,8 @@
   },
   "collections": {
     "file": "collection_showcases.json",
-    "sha256": "df2af7e3e34dc92f37802bb8886e6c7c52d41e0dbb72171123819f4dbfa65d07",
-    "bytes": 339783
+    "sha256": "eda522438fa12de9a15c45a52f35b9341515c653a08e255d27cd612fb8805dbe",
+    "bytes": 345326
   },
   "hosts": {
     "1851.fr": {

@@ -74,6 +74,8 @@
         ],
         "separationM": 650,
         "focus": "state-manifesto",
+        "focusHolder": "inst-rgia",
+        "peer": "inst-nlr",
         "related": false,
         "steps": [
           {
@@ -156,7 +158,7 @@
           "id": "venue-item-giverny",
           "grade": "S",
           "inventory": "276",
-          "identifierType": null,
+          "identifierType": "museum-number",
           "catalog": "venue-src-art-giverny",
           "url": "https://www.mdig.fr/wp-content/uploads/2020/05/dossier-presse-exposition-hiramatsu-bassin-nympheas-hommage-monet-musee-giverny.pdf#page=7",
           "custodian": null
@@ -175,6 +177,8 @@
         ],
         "separationM": 300,
         "focus": "venue-item-giverny",
+        "focusHolder": "inst-giverny",
+        "peer": "inst-van-gogh",
         "related": false,
         "steps": [
           {
@@ -263,6 +267,8 @@
         ],
         "separationM": 650,
         "focus": "collectors-hay-s",
+        "focusHolder": "inst-hermitage",
+        "peer": "inst-pushkin-museum",
         "related": true,
         "steps": [
           {
@@ -308,17 +314,18 @@
             }
           },
           {
-            "target": "inst-hermitage",
-            "place": "inst-hermitage",
+            "target": "inst-pushkin-museum",
+            "place": "inst-pushkin-museum",
             "sources": [
-              "institutions-src-hermitage",
-              "institutions-geo-hermitage",
-              "address-hermitage"
+              "institutions-src-pushkin-museum",
+              "institutions-src-pushkin-museum-2",
+              "institutions-src-pushkin-museum-3",
+              "institutions-geo-pushkin-museum"
             ],
             "minutes": 3,
             "prompt": {
-              "ru": "Сопоставьте с точкой «Государственный Эрмитаж». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
-              "en": "Compare with State Hermitage Museum. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
+              "ru": "Сопоставьте с точкой «ГМИИ имени А. С. Пушкина». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
+              "en": "Compare with Pushkin State Museum of Fine Arts. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
             }
           }
         ]
@@ -474,6 +481,8 @@
         ],
         "separationM": 250,
         "focus": "art-peaches",
+        "focusHolder": "inst-tretyakov",
+        "peer": "inst-abramtsevo",
         "related": false,
         "steps": [
           {
@@ -646,6 +655,8 @@
         ],
         "separationM": 600,
         "focus": "art-pompeii",
+        "focusHolder": "inst-russian-museum",
+        "peer": "inst-louvre",
         "related": false,
         "steps": [
           {
@@ -753,6 +764,8 @@
         ],
         "separationM": 250,
         "focus": "collectors-hay-s",
+        "focusHolder": "inst-hermitage",
+        "peer": "inst-pushkin-museum",
         "related": false,
         "steps": [
           {
@@ -869,6 +882,8 @@
         ],
         "separationM": 200,
         "focus": "collectors-hay-m",
+        "focusHolder": "inst-pushkin-museum",
+        "peer": "inst-hermitage",
         "related": false,
         "steps": [
           {
@@ -985,6 +1000,8 @@
         ],
         "separationM": 400,
         "focus": "state-novgorod",
+        "focusHolder": "inst-shm",
+        "peer": "inst-nlr",
         "related": false,
         "steps": [
           {
@@ -1084,7 +1101,7 @@
           "id": "letters-hunter",
           "grade": "V",
           "inventory": "FB F 91/5",
-          "identifierType": null,
+          "identifierType": "shelfmark",
           "catalog": "letters-src-hunter",
           "url": "https://search.rsl.ru/ru/record/01003600027",
           "custodian": null
@@ -1093,7 +1110,7 @@
           "id": "letters-gospel",
           "grade": "V",
           "inventory": "ф. 93/I, к. 5в., ед. хр. 1",
-          "identifierType": null,
+          "identifierType": "archival-reference",
           "catalog": "letters-src-gospel",
           "url": "https://www.rsl.ru/fondy-i-katalogi/fondy-spetsializirovannyh-otdelov/fond-rukopisey/otdel-rukopisey/evangelie-dostoevskogo-v-tryoh-tomah/",
           "custodian": null
@@ -1102,7 +1119,7 @@
           "id": "letters-war-volume",
           "grade": "V",
           "inventory": "MK МК XII.А.7 / 8",
-          "identifierType": null,
+          "identifierType": "shelfmark",
           "catalog": "letters-src-war",
           "url": "https://search.rsl.ru/ru/record/01003850999",
           "custodian": null
@@ -1111,7 +1128,7 @@
           "id": "letters-anna-volume",
           "grade": "V",
           "inventory": "FB W 510/697",
-          "identifierType": null,
+          "identifierType": "shelfmark",
           "catalog": "letters-src-anna",
           "url": "https://search.rsl.ru/ru/record/01008862634",
           "custodian": null
@@ -1159,6 +1176,8 @@
         ],
         "separationM": 300,
         "focus": "institutions-print",
+        "focusHolder": "inst-rsl",
+        "peer": "inst-nlr",
         "related": false,
         "steps": [
           {
@@ -1257,7 +1276,7 @@
           "id": "letters-boris-edition",
           "grade": "V",
           "inventory": "Пушкин/2-Б-82-1",
-          "identifierType": null,
+          "identifierType": "shelfmark",
           "catalog": "letters-src-godunov-edition",
           "url": "https://search.rsl.ru/ru/record/01003558539",
           "custodian": null
@@ -1333,6 +1352,8 @@
         ],
         "separationM": 150,
         "focus": "institutions-codex",
+        "focusHolder": "inst-nlr",
+        "peer": "inst-rsl",
         "related": false,
         "steps": [
           {
@@ -1440,6 +1461,8 @@
         ],
         "separationM": 400,
         "focus": "venue-item-msu",
+        "focusHolder": "inst-msu",
+        "peer": "inst-dostoevsky",
         "related": false,
         "steps": [
           {
@@ -1536,6 +1559,8 @@
         ],
         "separationM": 300,
         "focus": "venue-item-spbu",
+        "focusHolder": "inst-spbu",
+        "peer": "inst-rgo",
         "related": false,
         "steps": [
           {
@@ -1636,6 +1661,8 @@
         ],
         "separationM": 250,
         "focus": "venue-item-kfu",
+        "focusHolder": "inst-kfu",
+        "peer": "inst-tatarstan",
         "related": false,
         "steps": [
           {
@@ -1785,6 +1812,8 @@
         ],
         "separationM": 250,
         "focus": "art-liberty",
+        "focusHolder": "inst-louvre",
+        "peer": "inst-carnavalet",
         "related": false,
         "steps": [
           {
@@ -1932,6 +1961,8 @@
         ],
         "separationM": 150,
         "focus": "collectors-letter",
+        "focusHolder": "inst-orsay",
+        "peer": "inst-louvre",
         "related": false,
         "steps": [
           {
@@ -2029,6 +2060,8 @@
         ],
         "separationM": 850,
         "focus": "institutions-leaf",
+        "focusHolder": "inst-british-museum",
+        "peer": "inst-national-gallery",
         "related": false,
         "steps": [
           {
@@ -2108,7 +2141,7 @@
           "id": "letters-peale",
           "grade": "V",
           "inventory": "23.69.4",
-          "identifierType": null,
+          "identifierType": "museum-number",
           "catalog": "letters-src-peale",
           "url": "https://www.metmuseum.org/art/collection/search/899488",
           "custodian": null
@@ -2117,7 +2150,7 @@
           "id": "letters-jennings",
           "grade": "V",
           "inventory": "1987.1194",
-          "identifierType": null,
+          "identifierType": "museum-number",
           "catalog": "letters-src-jennings",
           "url": "https://www.metmuseum.org/art/collection/search/265873",
           "custodian": null
@@ -2147,6 +2180,8 @@
         ],
         "separationM": 200,
         "focus": "institutions-parc",
+        "focusHolder": "inst-met",
+        "peer": "inst-marmottan",
         "related": false,
         "steps": [
           {
@@ -2245,6 +2280,8 @@
         ],
         "separationM": 1000,
         "focus": "art-temeraire",
+        "focusHolder": "inst-national-gallery",
+        "peer": "inst-british-museum",
         "related": false,
         "steps": [
           {
@@ -2346,6 +2383,8 @@
         ],
         "separationM": 350,
         "focus": "art-starry",
+        "focusHolder": "inst-moma",
+        "peer": "inst-van-gogh",
         "related": false,
         "steps": [
           {
@@ -2442,6 +2481,8 @@
         ],
         "separationM": 1100,
         "focus": "art-impression",
+        "focusHolder": "inst-marmottan",
+        "peer": "inst-radishchev",
         "related": false,
         "steps": [
           {
@@ -2517,7 +2558,7 @@
           "id": "venue-item-rodin",
           "grade": "V",
           "inventory": "Ph.00179",
-          "identifierType": null,
+          "identifierType": "museum-number",
           "catalog": "venue-src-art-rodin",
           "url": "https://collections.musee-rodin.fr/en/document/rodin-assis-dans-son-atelier-devant-le-monument-a-victor-hugo-platre/6385d6b105c32181005b5bb8?pos=924&s=auteur&so=desc&v=mosaic",
           "custodian": null
@@ -2536,6 +2577,8 @@
         ],
         "separationM": 950,
         "focus": "venue-item-rodin",
+        "focusHolder": "inst-rodin",
+        "peer": "inst-orsay",
         "related": false,
         "steps": [
           {
@@ -2612,7 +2655,7 @@
           "id": "venue-item-abramtsevo",
           "grade": "S",
           "inventory": "К 313",
-          "identifierType": null,
+          "identifierType": "museum-number",
           "catalog": "venue-src-art-abramtsevo",
           "url": "https://artculturestudies.sias.ru/upload/hudojest_kultura/hk_2026_4_compressed.pdf#page=187",
           "custodian": null
@@ -2637,6 +2680,8 @@
         ],
         "separationM": 200,
         "focus": "venue-item-abramtsevo",
+        "focusHolder": "inst-abramtsevo",
+        "peer": "inst-tretyakov",
         "related": false,
         "steps": [
           {
@@ -2712,7 +2757,7 @@
           "id": "venue-item-caliph",
           "grade": "S",
           "inventory": "I4A724/о.Кал. № 18459",
-          "identifierType": null,
+          "identifierType": "shelfmark",
           "catalog": "venue-src-caliph",
           "url": "https://uz.gnesin-academy.ru/wp-content/uploads/2023/02/14-25.pdf#page=12",
           "custodian": null
@@ -2737,6 +2782,8 @@
         ],
         "separationM": 100,
         "focus": "venue-item-caliph",
+        "focusHolder": "inst-mariinsky",
+        "peer": "inst-bolshoi",
         "related": false,
         "steps": [
           {
@@ -2815,7 +2862,7 @@
           "id": "venue-item-bolshoi",
           "grade": "S",
           "inventory": "ГАБТ КП-3205/131",
-          "identifierType": null,
+          "identifierType": "accession",
           "catalog": "venue-src-bolshoi",
           "url": "https://archive.bolshoi.ru/entity/OBJECT/2406?index=4&sa-balet=103537",
           "custodian": null
@@ -2840,6 +2887,8 @@
         ],
         "separationM": 350,
         "focus": "venue-item-bolshoi",
+        "focusHolder": "inst-bolshoi",
+        "peer": "inst-mariinsky",
         "related": false,
         "steps": [
           {
@@ -2936,6 +2985,8 @@
         ],
         "separationM": 350,
         "focus": "venue-item-geltzer",
+        "focusHolder": "inst-mhat-museum",
+        "peer": "inst-mariinsky",
         "related": true,
         "steps": [
           {
@@ -2982,18 +3033,17 @@
             }
           },
           {
-            "target": "inst-mhat-museum",
-            "place": "inst-mhat-museum",
+            "target": "inst-mariinsky",
+            "place": "inst-mariinsky",
             "sources": [
-              "venue-src-mhat-museum",
-              "venue-src-mhat-charter",
-              "venue-src-moskvin",
-              "institutions-geo-mht"
+              "institutions-src-mariinsky",
+              "institutions-geo-mariinsky",
+              "letters-src-history"
             ],
             "minutes": 3,
             "prompt": {
-              "ru": "Сопоставьте с точкой «Музей МХАТ». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
-              "en": "Compare with Moscow Art Theatre Museum. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
+              "ru": "Сопоставьте с точкой «Мариинский театр». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
+              "en": "Compare with Mariinsky Theatre. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
             }
           }
         ]
@@ -3056,6 +3106,8 @@
         ],
         "separationM": 1000,
         "focus": "venue-item-anna",
+        "focusHolder": "inst-yasnaya",
+        "peer": "inst-rsl",
         "related": false,
         "steps": [
           {
@@ -3152,6 +3204,8 @@
         ],
         "separationM": 650,
         "focus": "venue-item-sennaya",
+        "focusHolder": "inst-dostoevsky",
+        "peer": "inst-msu",
         "related": false,
         "steps": [
           {
@@ -3267,6 +3321,8 @@
         ],
         "separationM": 500,
         "focus": "venue-item-darwin",
+        "focusHolder": "inst-darwin",
+        "peer": "inst-ri",
         "related": false,
         "steps": [
           {
@@ -3375,6 +3431,8 @@
         ],
         "separationM": 1000,
         "focus": "venue-item-ri",
+        "focusHolder": "inst-ri",
+        "peer": "inst-darwin",
         "related": false,
         "steps": [
           {
@@ -3492,6 +3550,8 @@
         ],
         "separationM": 250,
         "focus": "science-curie-shed",
+        "focusHolder": "inst-curie",
+        "peer": "inst-pasteur",
         "related": false,
         "steps": [
           {
@@ -3591,6 +3651,8 @@
         ],
         "separationM": 1600,
         "focus": "venue-item-pasteur",
+        "focusHolder": "inst-pasteur",
+        "peer": "inst-curie",
         "related": false,
         "steps": [
           {
@@ -3671,7 +3733,7 @@
           "id": "venue-item-pushkin-waistcoat",
           "grade": "V",
           "inventory": "КП-8101/1",
-          "identifierType": null,
+          "identifierType": "accession",
           "catalog": "venue-src-moika",
           "url": "https://www.museumpushkin.ru/vserossijskij_muzej_a._s._pushkina/muzej-kvartira_a.s.pushkina/relikvii.html",
           "custodian": null
@@ -3680,7 +3742,7 @@
           "id": "venue-item-pushkin-inkstand",
           "grade": "V",
           "inventory": "КП-8105",
-          "identifierType": null,
+          "identifierType": "accession",
           "catalog": "venue-src-moika",
           "url": "https://www.museumpushkin.ru/vserossijskij_muzej_a._s._pushkina/muzej-kvartira_a.s.pushkina/relikvii.html",
           "custodian": null
@@ -3689,7 +3751,7 @@
           "id": "venue-item-pushkin-chair",
           "grade": "V",
           "inventory": "КП-8120",
-          "identifierType": null,
+          "identifierType": "accession",
           "catalog": "venue-src-moika",
           "url": "https://www.museumpushkin.ru/vserossijskij_muzej_a._s._pushkina/muzej-kvartira_a.s.pushkina/relikvii.html",
           "custodian": null
@@ -3698,7 +3760,7 @@
           "id": "venue-item-pushkin-lamp",
           "grade": "V",
           "inventory": "КП-8112",
-          "identifierType": null,
+          "identifierType": "accession",
           "catalog": "venue-src-moika",
           "url": "https://www.museumpushkin.ru/vserossijskij_muzej_a._s._pushkina/muzej-kvartira_a.s.pushkina/relikvii.html",
           "custodian": null
@@ -3728,6 +3790,8 @@
         ],
         "separationM": 350,
         "focus": "venue-item-pushkin-inkstand",
+        "focusHolder": "inst-pushkin-apartment",
+        "peer": "region-inst-mikhailovskoe",
         "related": false,
         "steps": [
           {
@@ -3823,6 +3887,8 @@
         ],
         "separationM": 200,
         "focus": "venue-item-rgo",
+        "focusHolder": "inst-rgo",
+        "peer": "inst-tomsk",
         "related": false,
         "steps": [
           {
@@ -3909,7 +3975,7 @@
           "id": "venue-item-bnf",
           "grade": "V",
           "inventory": "NAF 13379",
-          "identifierType": null,
+          "identifierType": "shelfmark",
           "catalog": "venue-src-art-bnf",
           "url": "https://expositions.bnf.fr/brouillons/grand/36.htm",
           "custodian": null
@@ -3930,6 +3996,8 @@
         ],
         "separationM": 700,
         "focus": "venue-item-bnf",
+        "focusHolder": "inst-bnf",
+        "peer": "inst-hugo",
         "related": false,
         "steps": [
           {
@@ -3969,8 +4037,8 @@
             ],
             "minutes": 6,
             "prompt": {
-              "ru": "Сопоставьте рукопись «Отверженных» и музейный предмет из дома Гюго. Какую стадию работы обозначает каждый шифр?",
-              "en": "Compare the Les Misérables manuscript with the record in Hugo’s house museum. Which stage does each identifier capture?"
+              "ru": "Сопоставьте рукопись «Отверженных» и дом Гюго на Гернси. Что подтверждает шифр рукописи и чего он не говорит о месте работы писателя?",
+              "en": "Compare the Les Misérables manuscript with Hugo's house on Guernsey. What does the manuscript shelfmark establish, and what does it not say about the writer's workplace?"
             }
           },
           {
@@ -4027,6 +4095,8 @@
         ],
         "separationM": 850,
         "focus": "venue-item-lumiere",
+        "focusHolder": "inst-lumiere",
+        "peer": "inst-lyon-archives",
         "related": false,
         "steps": [
           {
@@ -4134,6 +4204,8 @@
         ],
         "separationM": 1150,
         "focus": "state-suez-medal",
+        "focusHolder": "inst-carnavalet",
+        "peer": "inst-loc",
         "related": false,
         "steps": [
           {
@@ -4215,7 +4287,7 @@
           "id": "letters-memoirs",
           "grade": "V",
           "inventory": "PG3422.Z3 C5",
-          "identifierType": null,
+          "identifierType": "shelfmark",
           "catalog": "letters-src-memoirs",
           "url": "https://www.loc.gov/item/55053029/",
           "custodian": null
@@ -4272,6 +4344,8 @@
         ],
         "separationM": 1300,
         "focus": "state-suez-print",
+        "focusHolder": "inst-loc",
+        "peer": "inst-carnavalet",
         "related": false,
         "steps": [
           {
@@ -4372,6 +4446,8 @@
         ],
         "separationM": 300,
         "focus": "science-receiver",
+        "focusHolder": "inst-telecom",
+        "peer": "inst-spbu",
         "related": false,
         "steps": [
           {
@@ -4470,6 +4546,8 @@
         ],
         "separationM": 1150,
         "focus": "science-cinematographe",
+        "focusHolder": "inst-cnam",
+        "peer": "inst-lumiere",
         "related": false,
         "steps": [
           {
@@ -4584,6 +4662,8 @@
         ],
         "separationM": 350,
         "focus": "state-poster",
+        "focusHolder": "inst-dhm",
+        "peer": "inst-wien",
         "related": false,
         "steps": [
           {
@@ -4664,7 +4744,7 @@
           "id": "letters-letter",
           "grade": "V",
           "inventory": "A401",
-          "identifierType": null,
+          "identifierType": "museum-number",
           "catalog": "letters-src-letter",
           "url": "https://www.collections.dickensmuseum.com/object-a401",
           "custodian": null
@@ -4683,6 +4763,8 @@
         ],
         "separationM": 850,
         "focus": "letters-letter",
+        "focusHolder": "inst-dickens",
+        "peer": "inst-hugo",
         "related": false,
         "steps": [
           {
@@ -4763,7 +4845,7 @@
           "id": "letters-portrait",
           "grade": "V",
           "inventory": "398/II",
-          "identifierType": null,
+          "identifierType": "museum-number",
           "catalog": "letters-src-portrait",
           "url": "https://music-museum.ru/images/naushdeyat/publications/prezentacziya-avtografyi-musorgskogo.pdf#page=3",
           "custodian": null
@@ -4782,6 +4864,8 @@
         ],
         "separationM": 650,
         "focus": "letters-portrait",
+        "focusHolder": "inst-rnmm",
+        "peer": "inst-bolshoi",
         "related": false,
         "steps": [
           {
@@ -4876,6 +4960,8 @@
         ],
         "separationM": 250,
         "focus": "state-cap",
+        "focusHolder": "inst-kremlin",
+        "peer": "inst-shm",
         "related": false,
         "steps": [
           {
@@ -4971,6 +5057,8 @@
         ],
         "separationM": 700,
         "focus": "state-fischhof-pencil",
+        "focusHolder": "inst-wien",
+        "peer": "inst-dhm",
         "related": false,
         "steps": [
           {
@@ -5076,6 +5164,8 @@
         ],
         "separationM": 650,
         "focus": "state-railway-map",
+        "focusHolder": "inst-tomsk",
+        "peer": "inst-loc",
         "related": false,
         "steps": [
           {
@@ -5150,26 +5240,7 @@
         "lat": 49.4513,
         "lng": -2.53766
       },
-      "inventory": [
-        {
-          "id": "letters-miserables",
-          "grade": "V",
-          "inventory": "2017.0.4033",
-          "identifierType": null,
-          "catalog": "letters-src-miserables",
-          "url": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/les-miserables-theatre-royal-guernesey-6-et-7-avril-1868",
-          "custodian": null
-        },
-        {
-          "id": "letters-lookout",
-          "grade": "V",
-          "inventory": "3757",
-          "identifierType": null,
-          "catalog": "letters-src-attic",
-          "url": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/hauteville-house-le-look-out-1",
-          "custodian": null
-        }
-      ],
+      "inventory": [],
       "custody": [],
       "routes": [],
       "trails": [],
@@ -5182,8 +5253,10 @@
           "inst-hugo"
         ],
         "separationM": 850,
-        "focus": "letters-miserables",
-        "related": false,
+        "focus": "venue-item-bnf",
+        "focusHolder": "inst-bnf",
+        "peer": "inst-dickens",
+        "related": true,
         "steps": [
           {
             "target": "near-candie-gardens",
@@ -5213,30 +5286,31 @@
             }
           },
           {
-            "target": "letters-miserables",
-            "place": "inst-hugo",
+            "target": "venue-item-bnf",
+            "place": "inst-bnf",
             "sources": [
-              "letters-src-miserables"
+              "venue-src-art-bnf",
+              "venue-src-art-bnf-binding"
             ],
             "minutes": 6,
             "prompt": {
-              "ru": "Как связаны афиша с Гернси и рукопись в Париже? Выделите два этапа жизни романа.",
-              "en": "How does the Guernsey playbill relate to the manuscript in Paris? Identify two stages in the novel’s life."
+              "ru": "Как дом на Гернси связан с рукописью в Париже? Отделите место работы писателя от места хранения рукописи и сравните с домом другого романиста.",
+              "en": "How does the Guernsey house relate to the manuscript in Paris? Distinguish the writer's workplace from the manuscript repository, then compare it with another novelist's house."
             }
           },
           {
-            "target": "inst-bnf",
-            "place": "inst-bnf",
+            "target": "inst-dickens",
+            "place": "inst-dickens",
             "sources": [
-              "institutions-src-bnf",
-              "institutions-src-bnf-2",
-              "institutions-geo-bnf",
-              "address-bnf"
+              "institutions-src-dickens",
+              "institutions-geo-dickens",
+              "letters-src-letter",
+              "address-dickens"
             ],
             "minutes": 3,
             "prompt": {
-              "ru": "Сопоставьте с точкой «Национальная библиотека Франции, Ришельё». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
-              "en": "Compare with Bibliothèque nationale de France, Richelieu. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
+              "ru": "Сопоставьте с точкой «Музей Чарльза Диккенса». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.",
+              "en": "Compare with Charles Dickens Museum. Choose one more source for the display, name its custodian and explain what it adds to your first observation."
             }
           }
         ]
@@ -5296,6 +5370,8 @@
         ],
         "separationM": 200,
         "focus": "venue-item-nizhny",
+        "focusHolder": "region-inst-nizhny",
+        "peer": "inst-ngiamz",
         "related": false,
         "steps": [
           {
@@ -5397,6 +5473,8 @@
         ],
         "separationM": 950,
         "focus": "venue-item-yaroslavl",
+        "focusHolder": "region-inst-yaroslavl",
+        "peer": "inst-yar-reserve",
         "related": false,
         "steps": [
           {
@@ -5507,6 +5585,8 @@
         ],
         "separationM": 600,
         "focus": "venue-item-yekaterinburg",
+        "focusHolder": "region-inst-yekaterinburg",
+        "peer": "inst-sokm",
         "related": false,
         "steps": [
           {
@@ -5617,6 +5697,8 @@
         ],
         "separationM": 350,
         "focus": "venue-item-sevastopol",
+        "focusHolder": "region-inst-sevastopol",
+        "peer": "inst-russian-museum",
         "related": false,
         "steps": [
           {
@@ -5717,6 +5799,8 @@
         ],
         "separationM": 1000,
         "focus": "venue-item-mikhailovskoe",
+        "focusHolder": "region-inst-mikhailovskoe",
+        "peer": "inst-pushkin-apartment",
         "related": false,
         "steps": [
           {
@@ -5817,6 +5901,8 @@
         ],
         "separationM": 100,
         "focus": "venue-item-boldino",
+        "focusHolder": "region-inst-boldino",
+        "peer": "region-inst-mikhailovskoe",
         "related": false,
         "steps": [
           {
@@ -5914,6 +6000,8 @@
         ],
         "separationM": 450,
         "focus": "venue-item-tatarstan",
+        "focusHolder": "inst-tatarstan",
+        "peer": "inst-izo-rt",
         "related": false,
         "steps": [
           {
@@ -6008,6 +6096,8 @@
         ],
         "separationM": 950,
         "focus": "venue-item-izo-rt",
+        "focusHolder": "inst-izo-rt",
+        "peer": "inst-tatarstan",
         "related": false,
         "steps": [
           {
@@ -6101,6 +6191,8 @@
         ],
         "separationM": 200,
         "focus": "venue-item-ngiamz",
+        "focusHolder": "inst-ngiamz",
+        "peer": "region-inst-nizhny",
         "related": false,
         "steps": [
           {
@@ -6207,6 +6299,8 @@
         ],
         "separationM": 950,
         "focus": "venue-item-yar-sled",
+        "focusHolder": "inst-yar-reserve",
+        "peer": "region-inst-yaroslavl",
         "related": false,
         "steps": [
           {
@@ -6304,6 +6398,8 @@
         ],
         "separationM": 600,
         "focus": "venue-item-sokm",
+        "focusHolder": "inst-sokm",
+        "peer": "inst-perm-local",
         "related": false,
         "steps": [
           {
@@ -6398,6 +6494,8 @@
         ],
         "separationM": 700,
         "focus": "venue-item-perm-art",
+        "focusHolder": "inst-perm-art",
+        "peer": "inst-perm-local",
         "related": false,
         "steps": [
           {
@@ -6492,6 +6590,8 @@
         ],
         "separationM": 700,
         "focus": "venue-item-perm-local",
+        "focusHolder": "inst-perm-local",
+        "peer": "inst-sokm",
         "related": false,
         "steps": [
           {
@@ -6586,6 +6686,8 @@
         ],
         "separationM": 1550,
         "focus": "venue-item-radishchev",
+        "focusHolder": "inst-radishchev",
+        "peer": "inst-marmottan",
         "related": false,
         "steps": [
           {
@@ -6680,6 +6782,8 @@
         ],
         "separationM": 1550,
         "focus": "venue-item-saratov-local",
+        "focusHolder": "inst-saratov-local",
+        "peer": "inst-radishchev",
         "related": false,
         "steps": [
           {
@@ -6773,6 +6877,8 @@
         ],
         "separationM": 200,
         "focus": "venue-item-arseniev",
+        "focusHolder": "inst-arseniev",
+        "peer": "inst-primorye-art",
         "related": false,
         "steps": [
           {
@@ -6863,6 +6969,8 @@
         ],
         "separationM": 200,
         "focus": "venue-item-primorye-art",
+        "focusHolder": "inst-primorye-art",
+        "peer": "inst-arseniev",
         "related": false,
         "steps": [
           {
@@ -6953,6 +7061,8 @@
         ],
         "separationM": 400,
         "focus": "venue-item-vrubel-omsk",
+        "focusHolder": "inst-vrubel-omsk",
+        "peer": "inst-perm-art",
         "related": false,
         "steps": [
           {
@@ -7048,6 +7158,8 @@
         ],
         "separationM": 350,
         "focus": "venue-work-van-gogh",
+        "focusHolder": "inst-van-gogh",
+        "peer": "inst-getty",
         "related": false,
         "steps": [
           {
@@ -7139,6 +7251,8 @@
         ],
         "separationM": 350,
         "focus": "venue-work-rijks",
+        "focusHolder": "inst-rijks",
+        "peer": "inst-louvre",
         "related": false,
         "steps": [
           {
@@ -7231,6 +7345,8 @@
         ],
         "separationM": 600,
         "focus": "venue-work-tate",
+        "focusHolder": "inst-tate",
+        "peer": "inst-va",
         "related": false,
         "steps": [
           {
@@ -7321,6 +7437,8 @@
         ],
         "separationM": 300,
         "focus": "venue-work-va",
+        "focusHolder": "inst-va",
+        "peer": "inst-tate",
         "related": false,
         "steps": [
           {
@@ -7412,6 +7530,8 @@
         ],
         "separationM": 1100,
         "focus": "venue-work-wallace",
+        "focusHolder": "inst-wallace",
+        "peer": "inst-louvre",
         "related": false,
         "steps": [
           {
@@ -7506,6 +7626,8 @@
         ],
         "separationM": 700,
         "focus": "venue-work-albertina",
+        "focusHolder": "inst-albertina",
+        "peer": "inst-belvedere",
         "related": false,
         "steps": [
           {
@@ -7602,6 +7724,8 @@
         ],
         "separationM": 1050,
         "focus": "venue-work-belvedere",
+        "focusHolder": "inst-belvedere",
+        "peer": "inst-albertina",
         "related": false,
         "steps": [
           {
@@ -7698,6 +7822,8 @@
         ],
         "separationM": 350,
         "focus": "venue-work-prado",
+        "focusHolder": "inst-prado",
+        "peer": "inst-rijks",
         "related": false,
         "steps": [
           {
@@ -7789,6 +7915,8 @@
         ],
         "separationM": 1300,
         "focus": "venue-work-nga",
+        "focusHolder": "inst-nga",
+        "peer": "inst-loc",
         "related": false,
         "steps": [
           {
@@ -7887,6 +8015,8 @@
         ],
         "separationM": 500,
         "focus": "venue-work-aic",
+        "focusHolder": "inst-aic",
+        "peer": "inst-nga",
         "related": false,
         "steps": [
           {
@@ -7979,6 +8109,8 @@
         ],
         "separationM": 450,
         "focus": "venue-work-mfa-boston",
+        "focusHolder": "inst-mfa-boston",
+        "peer": "inst-giverny",
         "related": false,
         "steps": [
           {
@@ -8075,6 +8207,8 @@
         ],
         "separationM": 500,
         "focus": "venue-work-cleveland",
+        "focusHolder": "inst-cleveland",
+        "peer": "inst-radishchev",
         "related": false,
         "steps": [
           {
@@ -8168,6 +8302,8 @@
         ],
         "separationM": 150,
         "focus": "venue-work-getty",
+        "focusHolder": "inst-getty",
+        "peer": "inst-van-gogh",
         "related": false,
         "steps": [
           {
@@ -8242,7 +8378,7 @@
           "id": "venue-item-moskvin",
           "grade": "S",
           "inventory": "ИМ, № 7165",
-          "identifierType": null,
+          "identifierType": "archival-reference",
           "catalog": "venue-src-moskvin",
           "url": "https://mxat.ru/library/books/40/ivan_moskvin.html",
           "custodian": null
@@ -8251,7 +8387,7 @@
           "id": "venue-item-stanislavski",
           "grade": "S",
           "inventory": "КС, № 18945/1–5",
-          "identifierType": null,
+          "identifierType": "archival-reference",
           "catalog": "venue-src-moskvin",
           "url": "https://mxat.ru/library/books/40/ivan_moskvin.html",
           "custodian": null
@@ -8260,7 +8396,7 @@
           "id": "venue-item-geltzer",
           "grade": "S",
           "inventory": "ИМ, № 17219",
-          "identifierType": null,
+          "identifierType": "archival-reference",
           "catalog": "venue-src-moskvin",
           "url": "https://mxat.ru/library/books/40/ivan_moskvin.html",
           "custodian": null
@@ -8279,6 +8415,8 @@
         ],
         "separationM": 350,
         "focus": "venue-item-geltzer",
+        "focusHolder": "inst-mhat-museum",
+        "peer": "inst-mht",
         "related": false,
         "steps": [
           {
@@ -8379,6 +8517,8 @@
         ],
         "separationM": 200,
         "focus": "venue-item-usines",
+        "focusHolder": "inst-lyon-archives",
+        "peer": "inst-lumiere",
         "related": false,
         "steps": [
           {

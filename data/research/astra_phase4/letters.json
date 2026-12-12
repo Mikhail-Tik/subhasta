@@ -2126,7 +2126,7 @@
       "inventory": "Пушкин/2-Б-82-1",
       "holder": "inst-nlr",
       "scope": "copy",
-      "inventoryKind": "shelfmark",
+      "identifierType": "shelfmark",
       "catalog": "letters-src-godunov-edition",
       "title": {
         "ru": "Борис Годунов. Экземпляр РНБ",
@@ -2302,7 +2302,7 @@
       "inventory": "FB F 91/5",
       "holder": "inst-rsl",
       "scope": "copy",
-      "inventoryKind": "shelfmark",
+      "identifierType": "shelfmark",
       "catalog": "letters-src-hunter",
       "title": {
         "ru": "Записки охотника. Часть первая",
@@ -2337,7 +2337,7 @@
       "inventory": "PG3422.Z3 C5",
       "holder": "inst-loc",
       "scope": "copy",
-      "inventoryKind": "shelfmark",
+      "identifierType": "shelfmark",
       "catalog": "letters-src-memoirs",
       "title": {
         "ru": "Mémoires d’un seigneur russe. Париж, 1854",
@@ -2372,7 +2372,7 @@
       "inventory": "ф. 93/I, к. 5в., ед. хр. 1",
       "holder": "inst-rsl",
       "scope": "copy",
-      "inventoryKind": "archival_reference",
+      "identifierType": "archival-reference",
       "catalog": "letters-src-gospel",
       "title": {
         "ru": "Евангелие Достоевского",
@@ -2500,7 +2500,7 @@
       "inventory": "MK МК XII.А.7 / 8",
       "holder": "inst-rsl",
       "scope": "copy",
-      "inventoryKind": "shelfmark",
+      "identifierType": "shelfmark",
       "catalog": "letters-src-war",
       "title": {
         "ru": "Война и мир. Том четвёртый, 1868",
@@ -2564,7 +2564,7 @@
       "inventory": "FB W 510/697",
       "holder": "inst-rsl",
       "scope": "copy",
-      "inventoryKind": "shelfmark",
+      "identifierType": "shelfmark",
       "catalog": "letters-src-anna",
       "title": {
         "ru": "Анна Каренина. Второй том издания 1878 года",
@@ -2795,7 +2795,7 @@
         "live": false,
         "sources": []
       },
-      "inventoryKind": "museum_number",
+      "identifierType": "museum-number",
       "dateQualifier": {
         "ru": "Конец 1870-х, по музейной подписи",
         "en": "Late 1870s, according to the museum label"
@@ -2838,7 +2838,7 @@
         "live": false,
         "sources": []
       },
-      "inventoryKind": "museum_number"
+      "identifierType": "museum-number"
     },
     {
       "id": "letters-swan-page",
@@ -2903,7 +2903,7 @@
         "live": false,
         "sources": []
       },
-      "inventoryKind": "museum_number"
+      "identifierType": "museum-number"
     },
     {
       "id": "letters-jennings",
@@ -2943,13 +2943,13 @@
         "live": false,
         "sources": []
       },
-      "inventoryKind": "museum_number"
+      "identifierType": "museum-number"
     },
     {
       "id": "letters-miserables",
       "medium": "playbill",
       "inventory": "2017.0.4033",
-      "holder": "inst-hugo",
+      "holder": null,
       "scope": "object",
       "catalog": "letters-src-miserables",
       "imageRights": "CC0 Paris Musées / Maisons de Victor Hugo Paris-Guernesey",
@@ -2958,8 +2958,8 @@
         "en": "Les Misérables in Guernsey. Playbill"
       },
       "text": {
-        "ru": "Афиша объявляет спектакли Королевского театра на Гернси 6 и 7 апреля 1868 года. Имя печатника неизвестно. Маркер ведёт к собранию музея. Адрес театра в этом маршруте не локализован.",
-        "en": "The playbill announces performances at the Theatre Royal in Guernsey on 6 and 7 April 1868. The printer is unidentified. The pin links to the museum collection. This route has no separate position for the theatre."
+        "ru": "Афиша объявляет спектакли Королевского театра на Гернси 6 и 7 апреля 1868 года. Имя печатника неизвестно. Общий каталог домов Виктора Гюго не устанавливает место хранения этого листа. Адрес театра в этом маршруте не локализован.",
+        "en": "The playbill announces performances at the Theatre Royal in Guernsey on 6 and 7 April 1868. The printer is unidentified. The joint catalogue of Victor Hugo's houses does not establish where this sheet is kept. This route has no separate position for the theatre."
       },
       "grade": "V",
       "sources": [
@@ -2979,14 +2979,14 @@
         "live": false,
         "sources": []
       },
-      "inventoryKind": "museum_number",
+      "identifierType": "museum-number",
       "dateRole": "playbill_print_year"
     },
     {
       "id": "letters-lookout",
       "medium": "photograph",
       "inventory": "3757",
-      "holder": "inst-hugo",
+      "holder": null,
       "scope": "object",
       "catalog": "letters-src-attic",
       "creation": "letters-hauteville",
@@ -3018,7 +3018,7 @@
         "live": false,
         "sources": []
       },
-      "inventoryKind": "museum_number"
+      "identifierType": "museum-number"
     }
   ],
   "events": [

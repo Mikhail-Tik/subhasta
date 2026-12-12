@@ -3369,7 +3369,7 @@
         "sources": []
       },
       "repository": "Всероссийский музей А. С. Пушкина",
-      "inventoryKind": "accession"
+      "identifierType": "accession"
     },
     {
       "id": "venue-item-pushkin-inkstand",
@@ -3404,7 +3404,7 @@
         "sources": []
       },
       "repository": "Всероссийский музей А. С. Пушкина",
-      "inventoryKind": "accession",
+      "identifierType": "accession",
       "dateQualifier": "catalogue-range"
     },
     {
@@ -3440,7 +3440,7 @@
         "sources": []
       },
       "repository": "Всероссийский музей А. С. Пушкина",
-      "inventoryKind": "accession",
+      "identifierType": "accession",
       "dateQualifier": "catalogue-range"
     },
     {
@@ -3478,7 +3478,7 @@
         "sources": []
       },
       "repository": "Всероссийский музей А. С. Пушкина",
-      "inventoryKind": "accession",
+      "identifierType": "accession",
       "dateQualifier": "catalogue-range"
     },
     {
@@ -3552,7 +3552,7 @@
         "live": false,
         "sources": []
       },
-      "inventoryKind": "shelfmark",
+      "identifierType": "shelfmark",
       "dateQualifier": "production",
       "gaps": {
         "ru": "1818 год датирует балет. Время изготовления этого комплекта партий не установлено.",
@@ -3594,7 +3594,7 @@
         "live": false,
         "sources": []
       },
-      "inventoryKind": "accession",
+      "identifierType": "accession",
       "dateQualifier": "programme-start",
       "gaps": {
         "ru": "Дата начала афишного периода. Дни отдельных спектаклей по описанию не восстановлены.",
@@ -3677,7 +3677,7 @@
         "live": false,
         "sources": []
       },
-      "inventoryKind": "archival-reference",
+      "identifierType": "archival-reference",
       "dateQualifier": "production",
       "gaps": {
         "ru": "1900 год относится к постановке. Точное время записи в экземпляре остаётся открытым.",
@@ -3718,7 +3718,7 @@
         "live": false,
         "sources": []
       },
-      "inventoryKind": "archival-reference",
+      "identifierType": "archival-reference",
       "dateQualifier": "production",
       "gaps": {
         "ru": "1900 год относится к постановке. Точное время записи в экземпляре остаётся открытым.",
@@ -3760,7 +3760,7 @@
         "live": false,
         "sources": []
       },
-      "inventoryKind": "archival-reference"
+      "identifierType": "archival-reference"
     },
     {
       "id": "venue-item-rodin",
@@ -3792,7 +3792,7 @@
       "inventory": "Ph.00179",
       "catalog": "venue-src-art-rodin",
       "scope": "object",
-      "inventoryKind": "museum_number",
+      "identifierType": "museum-number",
       "dateQualifier": {
         "ru": "Около июля 1898 года",
         "en": "Around July 1898"
@@ -3834,7 +3834,7 @@
       "inventory": "NAF 13379",
       "catalog": "venue-src-art-bnf",
       "scope": "object",
-      "inventoryKind": "shelfmark",
+      "identifierType": "shelfmark",
       "creator": "letters-hugo",
       "dateQualifier": {
         "ru": "Два этапа работы, 1845–1848 и 1860–1862 годы",
@@ -3870,7 +3870,7 @@
       "inventory": "К 313",
       "catalog": "venue-src-art-abramtsevo",
       "scope": "object",
-      "inventoryKind": "museum_number",
+      "identifierType": "museum-number",
       "creator": "art-vrubel",
       "creation": "art-moscow-city"
     },
@@ -3899,7 +3899,7 @@
       "inventory": "276",
       "catalog": "venue-src-art-giverny",
       "scope": "object",
-      "inventoryKind": "museum_number",
+      "identifierType": "museum-number",
       "dateQualifier": {
         "ru": "Оттиск не датирован",
         "en": "Impression undated"
@@ -4002,7 +4002,7 @@
     {
       "institution": "inst-potanin",
       "focus": "collectors-hay-s",
-      "peer": "inst-hermitage",
+      "peer": "inst-pushkin-museum",
       "prompt": {
         "ru": "Как отличить поддержку сотрудников Эрмитажа от покупки картины? Проверьте, назван ли фонд в цепочке владения этим стогом Моне.",
         "en": "How does supporting Hermitage staff differ from buying a painting? Check whether the foundation appears in this Monet’s ownership history."
@@ -4222,7 +4222,7 @@
     {
       "institution": "inst-mht",
       "focus": "venue-item-geltzer",
-      "peer": "inst-mhat-museum",
+      "peer": "inst-mariinsky",
       "prompt": {
         "ru": "Что актриса могла знать о будущем театре за два месяца до открытия? Где искать её письмо сегодня?",
         "en": "What could an actress know about a theatre two months before it opened? Who preserves her letter today?"
@@ -4324,8 +4324,8 @@
       "focus": "venue-item-bnf",
       "peer": "inst-hugo",
       "prompt": {
-        "ru": "Сопоставьте рукопись «Отверженных» и музейный предмет из дома Гюго. Какую стадию работы обозначает каждый шифр?",
-        "en": "Compare the Les Misérables manuscript with the record in Hugo’s house museum. Which stage does each identifier capture?"
+        "ru": "Сопоставьте рукопись «Отверженных» и дом Гюго на Гернси. Что подтверждает шифр рукописи и чего он не говорит о месте работы писателя?",
+        "en": "Compare the Les Misérables manuscript with Hugo's house on Guernsey. What does the manuscript shelfmark establish, and what does it not say about the writer's workplace?"
       },
       "start": "inst-louvre"
     },
@@ -4441,11 +4441,11 @@
     },
     {
       "institution": "inst-hugo",
-      "focus": "letters-miserables",
-      "peer": "inst-bnf",
+      "focus": "venue-item-bnf",
+      "peer": "inst-dickens",
       "prompt": {
-        "ru": "Как связаны афиша с Гернси и рукопись в Париже? Выделите два этапа жизни романа.",
-        "en": "How does the Guernsey playbill relate to the manuscript in Paris? Identify two stages in the novel’s life."
+        "ru": "Как дом на Гернси связан с рукописью в Париже? Отделите место работы писателя от места хранения рукописи и сравните с домом другого романиста.",
+        "en": "How does the Guernsey house relate to the manuscript in Paris? Distinguish the writer's workplace from the manuscript repository, then compare it with another novelist's house."
       },
       "start": "near-candie-gardens"
     },

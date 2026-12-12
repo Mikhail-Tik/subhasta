@@ -442,6 +442,17 @@
                 }
               ]
             },
+            "identifierType": {
+              "enum": [
+                "inventory",
+                "accession",
+                "shelfmark",
+                "archival-reference",
+                "museum-number",
+                "collection-reference",
+                "group"
+              ]
+            },
             "holder": {
               "anyOf": [
                 {

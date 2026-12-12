@@ -15,7 +15,7 @@ const scopes={
     old.museumperm.ru old2.arseniev.org permartmuseum.ru radmuseumart.ru rijksmuseum.nl
     rtgmii.museum.tatar.ru sammlung.belvedere.at sammlungenonline.albertina.at saratovmer.ru
     servicios.museodelprado.es sibmincult.ru tatmuseum.ru uole-museum.ru vam.ac.uk
-    vangoghmuseum.nl wallacecollection.org wallacelive.wallacecollection.org yarkremlin.ru
+    vangoghmuseum.nl wallacecollection.org wallacelive.wallacecollection.org yarkremlin.ru nga.gov
     alexandrinsky.ru ar.culture.ru archive.bolshoi.ru artmus.ru boldinomuzey.ru carnavalet.paris.fr
   chekhovmuseum.com collection.alexandrinsky.ru collections.louvre.fr curiotheque.musee.curie.fr
   dickensmuseum.com en.chateauversailles.fr fondpotanin.ru gmgs.ru lavrus.tretyakov.ru
@@ -27,10 +27,12 @@ const scopes={
   artsacademy.ru britishmuseum.org collections.dickensmuseum.com dhm.de domgogolya.ru institut-lumiere.org
   mariinsky.ru marmottan.fr metmuseum.org moma.org musee-orsay.fr musee-rodin.fr museumpushkin.ru
   nationalgallery.org.uk philharmonia.spb.ru pushkinland.ru rustelecom-museum.ru
-  wienmuseum.at ypmuseum.ru artmuseumnn.ru museeduluxembourg.fr yarartmuseum.ru i-z-o.art tarhany.ru mahj.org`,
+  wienmuseum.at ypmuseum.ru artmuseumnn.ru museeduluxembourg.fr yarartmuseum.ru i-z-o.art tarhany.ru mahj.org
+  museum.tretyakov.ru sculptures-polychromes.musee-orsay.fr smolensk-museum.ru pushkinmuseum.ru old.pushkinmuseum.ru`,
   records:`archives-lyon.fr webapps1.chicago.gov expositions.bnf.fr multimedia-ext.bnf.fr fgurgia.ru pbio.akademia.mil.pl spl.cde.state.co.us tile.loc.gov denkmaldatenbank.berlin.de historicengland.org.uk npgallery.nps.gov spbcult.ru ccfr.bnf.fr archives.gov.ru expositions.nlr.ru gis.spbiiran.ru media.unesco.org nlr.ru
   whc.unesco.org archivinformationssystem.at assemblee-nationale.fr bnf.fr bundestag.de camera.it
-  gazzettaufficiale.it loc.gov parlament.gv.at senato.it smolensklib.ru archives-rennes.fr api.parliament.uk hansard.parliament.uk`,
+  gazzettaufficiale.it loc.gov parlament.gv.at senato.it smolensklib.ru archives-rennes.fr api.parliament.uk hansard.parliament.uk
+  statearchive.ru catalogue.bnf.fr cdn.nationalarchives.gov.uk`,
   research:`pdn-patrimonia.unicaen.fr academie-agriculture.fr artculturestudies.sias.ru grimh.org journal-gosniir.ru
     journals.openedition.org media.kpfu.ru nasledie-iljina.srcc.msu.ru nv.mosconsv.ru
     open.ac.uk orientalstudies.ru pureportal.spbu.ru uz.gnesin-academy.ru peterloo1819.co.uk librarycollections.law.umn.edu digitalhistory.uh.edu feb-web.ru niph.go.jp chicagohistoryresources.org academiarah.ru eurasia-art.ru pan-art-journal.ru roerich.spb.ru cnb.uran.ru conf-ntores.etu.ru darwin-online.org.uk em.lpem.espci.fr ex.spbu.ru
@@ -40,7 +42,7 @@ const scopes={
   sechenov.ru ucl.ac.uk litnasledstvo.imli.ru germanhistorydocs.org persee.fr`,
   exams:`doc.fipi.ru fipi.ru fioco.ru`,
   context:`centralparknyc.org grandlyon.com bromley.gov.uk gov.spb.ru nyc.gov visitguernsey.com aius.tatarstan.ru defensa.gob.es nps.gov english-heritage.org.uk suezcanal.gov.eg royal.uk culture.ru mos.ru frankfurt.de
-  economie.gouv.fr justice.gouv.fr garesetconnexions.sncf`,
+  economie.gouv.fr justice.gouv.fr garesetconnexions.sncf nn-gov.ru`,
   geography:`yandex.com yandex.tj geonames.org gazetteer.org.uk openstreetmap.org info.roma.it
   cirkwi.com runcity.org tourister.ru mapcarta.com komandirovka.ru autotravel.ru urbanplaces.su
   moy-region.ru pskov.bebeshka.info`,

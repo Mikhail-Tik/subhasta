@@ -1,6 +1,10 @@
 {
   "base": "05b4e30972fc5323cd65fc0c021bc782548374ec",
   "command": "node tools/lint_data.js --json",
+  "environmentNote": {
+    "ru": "Реестр фиксирует 51 предупреждение из изолированной проверки, где папки build/img и build/img/t отсутствовали. В полном checkout build/img указывает на docs/img, поэтому два предупреждения о папках исчезают и активный итог равен 49. Это различие среды, а не исправление данных.",
+    "en": "The ledger preserves 51 warnings from an isolated checkout where build/img and build/img/t were absent. In a full checkout build/img points to docs/img, so the two missing-folder warnings disappear and the active total is 49. This is an environment difference, not a data correction."
+  },
   "actions": {
     "assets": "Восстановить build/img и build/img/t штатным сборщиком в рабочей копии интегратора. После повторного запуска проверить несовпадения ID. Не создавать пустых папок.",
     "turnover": "Запросить у дома оборот именно за 2024 или 2025 год с валютой и оговоркой о премии. При отсутствии публикации оставить отсутствие числа. Не подменять нулём.",

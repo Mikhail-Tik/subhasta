@@ -29,6 +29,8 @@ ROLES = {'artist', 'patron', 'scientist', 'explorer', 'writer', 'composer',
          'theatre', 'statesman', 'other'}
 POINTS = ('places', 'institutions')
 ROUTES = ('provenance_trails', 'walking_routes', 'quest_hooks')
+IDENTIFIER_TYPES = {'inventory', 'accession', 'shelfmark', 'archival-reference',
+                    'museum-number', 'collection-reference', 'group'}
 
 
 def reject_constant(s):
@@ -300,6 +302,10 @@ class Gate:
 
     def artifact(self, key, row):
         inventory, holder, cat = (row.get(x) for x in ('inventory', 'holder', 'catalog'))
+        if 'inventoryKind' in row:
+            self.fail(key, 'use identifierType instead of inventoryKind')
+        if row.get('identifierType') is not None and row['identifierType'] not in IDENTIFIER_TYPES:
+            self.fail(key, 'unexpected identifier type')
         if holder is not None:
             self.ref(key, holder, ('institutions',))
         if cat is not None:
@@ -545,7 +551,9 @@ class Gate:
                 if plan.get('start') == k:
                     self.fail(k, 'two distinct local anchors required')
                 self.ref(k, focus, ('artifacts', 'catalogue'))
-                if k == peer or self.records.get(focus, {}).get('holder') not in (k, peer):
+                holder = self.records.get(focus, {}).get('holder')
+                if (k == peer or self.kinds.get(holder) != 'institutions'
+                        or (holder != k and holder == peer)):
                     self.fail(k, 'incorrect visit target')
         if self.draft:
             for host in sorted(self.hosts):

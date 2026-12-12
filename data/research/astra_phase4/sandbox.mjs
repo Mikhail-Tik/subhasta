@@ -86,6 +86,11 @@ export function mountSandbox(container, atlas, options={}) {
     }
   }
   const examLabel=key=>({ege:t('ЕГЭ','EGE'),oge:t('ОГЭ','OGE'),vpr:t('ВПР','VPR')})[key];
+  const identifierLabel=key=>({inventory:t('Инвентарный номер','Inventory number'),
+    accession:t('Номер поступления','Accession number'),shelfmark:t('Шифр хранения','Shelfmark'),
+    'archival-reference':t('Архивный шифр','Archival reference'),'museum-number':t('Музейный номер','Museum number'),
+    'collection-reference':t('Шифр собрания','Collection reference'),group:t('Общий шифр','Group reference')})[key]
+    ??t('Тип номера не указан','Identifier type not recorded');
   const skillLabel=key=>({source:t('Работа с источником','Read the record'),culture:t('Атрибуция','Attribution'),
     sync:t('Россия и мир','Russia and the world'),chronology:t('Хронология','Chronology'),map:t('Карта','Maps')})[key];
   function challenge(box,i,options){
@@ -229,7 +234,7 @@ export function mountSandbox(container, atlas, options={}) {
       const item=atlas.get(row.id), tile=node(section,'div','','holding');
       tile.dataset.holding=row.id;
       const showItem=button(tile,item.title[lang],()=>show(row.id),'object');
-      node(showItem,'small',(row.identifierType==='group'?t('Общий шифр · ','Group reference · '):'')+
+      node(showItem,'small',identifierLabel(row.identifierType)+' · '+
         (row.inventory||t('Номер не установлен','No confirmed number'))+' · '+row.grade);
       if(row.url){
         const link=node(tile,'a',t('Источник ↗','Source ↗'));

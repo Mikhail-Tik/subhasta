@@ -142,7 +142,9 @@ export function makeAtlas(packs) {
     must(categories.get(id)==='institutions' && !visits.has(id),'Invalid or duplicate venue '+id);
     const venue=get(id), focus=get(plan.focus), peer=get(plan.peer);
     must(categories.get(peer.id)==='institutions' && id!==peer.id,'Invalid peer '+id);
-    must(works.includes(focus) && [id,peer.id].includes(focus.holder),'Unsupported object for '+id);
+    const focusHolder=focus.holder, related=focusHolder!==id;
+    must(works.includes(focus) && categories.get(focusHolder)==='institutions','Unsupported object for '+id);
+    must(!related || focusHolder!==peer.id,'Related visit needs a separate comparison venue '+id);
     const held=works.filter(w=>w.holder===id);
     const inventory=held.map(w=>({
       id:w.id,grade:w.grade,inventory:w.inventory??null,identifierType:w.identifierType??null,
@@ -178,7 +180,7 @@ export function makeAtlas(packs) {
     for(const s of steps)must(pin(s.place) && s.sources.length && s.prompt.ru && s.prompt.en,'Invalid visit stop '+id);
     visits.set(id,freeze({institution:id,pin:pin(id),inventory,custody,routes,trails,
       visit:{format:'walk-and-compare',grade:'U',minutes:15,walk:[a.id,b.id],separationM:Math.round(meters/50)*50||50,
-        focus:focus.id,related:focus.holder!==id,steps}}));
+        focus:focus.id,focusHolder,peer:peer.id,related,steps}}));
   }
   must(list('institutions').length===visits.size,'Every institution needs a visit plan');
   function showcase(id) {

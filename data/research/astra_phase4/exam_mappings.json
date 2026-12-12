@@ -7682,6 +7682,41 @@
       ],
       "subject": "history",
       "arts": true
+    },
+    {
+      "id": "map-next-red-square-layers",
+      "exam": "oge",
+      "subject": "history",
+      "arts": true,
+      "year": 2026,
+      "grade": "S",
+      "skill": "map",
+      "code": "4.11",
+      "task": 9,
+      "official": {
+        "ru": "Прочитать карту с привлечением исторического контекста.",
+        "en": "Interpret a map using historical context."
+      },
+      "editorial": true,
+      "title": {
+        "ru": "Три времени Красной площади",
+        "en": "Three times on Red Square"
+      },
+      "text": {
+        "ru": "На схеме прогулки расположите старое здание Московского университета, Исторический музей и Покровский собор. Какой остановке соответствует проект 1875 года, а не вид реально завершённого здания в 1876-м? Почему картина Сурикова 1881 года не служит точным планом площади 1698 года?",
+        "en": "Place the old Moscow University building, the Historical Museum and the Intercession Cathedral on the walk map. Which stop uses an 1875 design rather than evidence of the completed building in 1876? Why is Surikov’s 1881 painting not an exact plan of the square in 1698?"
+      },
+      "sources": [
+        "exam-src-o4",
+        "exam-src-ot"
+      ],
+      "links": [
+        "walk-red-square",
+        "inst-msu",
+        "inst-shm",
+        "walk-intercession",
+        "art-streltsy"
+      ]
     }
   ]
 }

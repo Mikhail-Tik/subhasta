@@ -88,8 +88,11 @@ def lint():
     require(len(baseline) == 51 and all(x['action'] in ref['actions'] for x in ref['warnings']), 'Review incomplete')
     actual = Counter(key(x) for x in current['findings'] if x['sev'] == 'WARN')
     added = actual - baseline
-    print('Stock lint', current['counts'], 'new warnings', sum(added.values()),
-          'baseline warnings gone', sum((baseline-actual).values()))
+    gone = baseline - actual
+    print('Stock lint', current['counts'], 'portable baseline', sum(baseline.values()),
+          'new warnings', sum(added.values()), 'baseline warnings inactive here', sum(gone.values()))
+    for issue in gone:
+        print('INACTIVE', issue)
     for issue in added:
         print('NEW', issue)
     require(not result.returncode and not current['counts']['ERROR'] and not added, 'See stock lint')

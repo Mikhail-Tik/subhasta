@@ -377,7 +377,11 @@ test('keep funding, physical custody and unresolved serial numbers distinct',()=
   for(const id of ['inst-potanin','inst-mht']){
     assert.equal(a.showcase(id).inventory.length,0);
     assert.ok(a.showcase(id).visit.related);
+    assert.notEqual(a.showcase(id).visit.focusHolder,a.showcase(id).visit.peer);
   }
+  assert.equal(a.showcase('inst-hugo').inventory.length,0);
+  assert.equal(a.get('letters-miserables').holder,null);
+  assert.equal(a.get('letters-lookout').holder,null);
   assert.ok(a.showcase('inst-louvre').custody.includes('collectors-letter'));
   assert.ok(!a.showcase('inst-louvre').inventory.some(r=>r.id==='collectors-letter'));
   assert.equal(a.get('venue-item-lumiere').inventory,null);
@@ -386,6 +390,21 @@ test('keep funding, physical custody and unresolved serial numbers distinct',()=
   assert.equal(a.search('Ж-240','ru','institutions')[0].id,'inst-radishchev');
   for(const r of a.list('artifacts').filter(x=>x.verifiedScope && x.grade==='V')){
     assert.ok(r.verifiedScope.en && r.verifiedScope.ru && r.inventory && r.catalog && r.sources.includes(r.catalog));
+  }
+});
+
+test('museum identifier types survive the collection export without legacy names',()=>{
+  const allowed=new Set(['inventory','accession','shelfmark','archival-reference','museum-number',
+    'collection-reference','group']);
+  const typed=a.list().filter(r=>r.identifierType);
+  assert.ok(typed.length>=25);
+  for(const r of typed)assert.ok(allowed.has(r.identifierType),r.id);
+  assert.equal(a.get('venue-item-geltzer').identifierType,'archival-reference');
+  assert.equal(a.get('letters-miserables').identifierType,'museum-number');
+  for(const venue of a.list('institutions')){
+    for(const row of a.showcase(venue.id).inventory){
+      assert.equal(row.identifierType,a.get(row.id).identifierType??null,row.id);
+    }
   }
 });
 
