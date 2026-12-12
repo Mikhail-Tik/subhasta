@@ -1,0 +1,2957 @@
+{
+  "$schema": "./sandbox_primitives.schema.json",
+  "version": "1.0",
+  "module": "institutions",
+  "sources": [
+    {
+      "id": "institutions-src-tretyakov",
+      "title": "ГТГ. Здание в Лаврушинском переулке",
+      "url": "https://www.tretyakovgallery.ru/about/history/zdanie-v-lavrushinskom-pereulke/",
+      "locator": "Покупка дома в 1851 году, первые картины и пристройки"
+    },
+    {
+      "id": "institutions-src-tretyakov-2",
+      "title": "ГТГ. Передача Галереи в дар Москве",
+      "url": "https://www.tretyakovgallery.ru/about/history/peredacha-galerei-p-m-tretyakova-v-dar-moskve/",
+      "locator": "Заявление в городскую думу, 1892"
+    },
+    {
+      "id": "institutions-geo-tretyakov",
+      "title": "GeoNames. State Tretyakov Gallery",
+      "url": "https://www.geonames.org/6956709",
+      "locator": "GeoNames ID 6956709, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-src-russian-museum",
+      "title": "Президентская библиотека. Первый государственный музей национального искусства",
+      "url": "https://www.prlib.ru/history/619105",
+      "locator": "Именной указ Николая II, 13 (25) апреля 1895"
+    },
+    {
+      "id": "institutions-src-russian-museum-2",
+      "title": "Русский музей. Михайловский дворец",
+      "url": "https://rmgallery.rusmuseumvrm.ru/ru/about",
+      "locator": "Перестройка 1895–1898 годов"
+    },
+    {
+      "id": "institutions-geo-russian-museum",
+      "title": "Культура Петербурга. Михайловский дворец",
+      "url": "https://spbcult.ru/places/mikhaylovskiy-dvorets/",
+      "locator": "Адрес, координаты здания"
+    },
+    {
+      "id": "institutions-src-hermitage",
+      "title": "Эрмитаж в цифрах и фактах",
+      "url": "https://hermitagemuseum.org/about/facts_and_figures",
+      "locator": "Дата основания и приобретение коллекции Гоцковского"
+    },
+    {
+      "id": "institutions-geo-hermitage",
+      "title": "GeoNames. State Hermitage Museum",
+      "url": "https://www.geonames.org/12047391",
+      "locator": "GeoNames ID 12047391, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-src-pushkin-museum",
+      "title": "ГМИИ. День рождения музея",
+      "url": "https://pushkinmuseum.art/news/archive/2021/05/birhday/index.php?lang=en",
+      "locator": "Открытие в 1912 году и роль И. В. Цветаева"
+    },
+    {
+      "id": "institutions-src-pushkin-museum-2",
+      "title": "ГМИИ. История строительства",
+      "url": "https://pushkinmuseum.art/museum/documents/stroika/16617_file_1.pdf#page=70",
+      "locator": "Хронология, с. 70. Записи 1898 и 1912 годов"
+    },
+    {
+      "id": "institutions-src-pushkin-museum-3",
+      "title": "Musée d’Orsay. Claude Monet, La Gare Saint-Lazare",
+      "url": "https://www.musee-orsay.fr/en/artworks/la-gare-saint-lazare-10897",
+      "locator": "RF 2775, inventory, signature, History – Provenance, Exhibitions (Paris 1877, New York 1886, Moscow 1971)"
+    },
+    {
+      "id": "institutions-geo-pushkin-museum",
+      "title": "GeoNames. Pushkin State Museum of Fine Arts",
+      "url": "https://www.geonames.org/6956704",
+      "locator": "GeoNames ID 6956704, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-src-shm",
+      "title": "Президентская библиотека. Учреждён Государственный исторический музей",
+      "url": "https://www.prlib.ru/history/619045",
+      "locator": "Указ Александра II, 9 (21) февраля 1872"
+    },
+    {
+      "id": "institutions-src-shm-2",
+      "title": "ГИМ. Исторический музей",
+      "url": "https://shm.ru/museum/gim/",
+      "locator": "Главное здание на Красной площади, 1875–1883"
+    },
+    {
+      "id": "institutions-src-shm-3",
+      "title": "Императорский Российский исторический музей. Указатель к первым десяти залам",
+      "url": "https://www.prlib.ru/item/1493036",
+      "locator": "Москва, 1883, 133 с. Описание экземпляра Президентской библиотеки"
+    },
+    {
+      "id": "institutions-src-rsl",
+      "title": "Президентская библиотека. Основана Российская государственная библиотека",
+      "url": "https://www.prlib.ru/history/1889667",
+      "locator": "Дом Пашкова, положение о музеях, обязательный экземпляр"
+    },
+    {
+      "id": "institutions-src-rsl-2",
+      "title": "РГБ. Московский период",
+      "url": "https://www.rsl.ru/fondy-i-katalogi/fondy-spetsializirovannyh-otdelov/fond-rukopisey/otdel-rukopisey/moskovskiy-period/",
+      "locator": "История отдела рукописей, 1862"
+    },
+    {
+      "id": "institutions-src-nlr",
+      "title": "РНБ. Архив, фонд 1",
+      "url": "https://nlr.ru/nlr_visit/RA2442/arhiv-fond-1",
+      "locator": "Начало ведомственной истории, 16 (27) мая 1795"
+    },
+    {
+      "id": "institutions-src-nlr-2",
+      "title": "РНБ. Открытие Императорской публичной библиотеки",
+      "url": "https://nlr.ru/cms_nlr/vid_news_str.php?id=3048",
+      "locator": "2 (14) января 1814"
+    },
+    {
+      "id": "institutions-src-nlr-3",
+      "title": "РНБ. Остромирово Евангелие",
+      "url": "https://expositions.nlr.ru/facsimile/OstromirGospel/RA5320/prosmotr",
+      "locator": "F.п.I.5, 294 л., почерки, л. 25 и 294 об."
+    },
+    {
+      "id": "institutions-geo-nlr",
+      "title": "GeoNames. National Library of Russia",
+      "url": "https://www.geonames.org/11874026",
+      "locator": "GeoNames ID 11874026, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-src-msu",
+      "title": "Президентская библиотека. Основан Московский университет",
+      "url": "https://www.prlib.ru/node/618970",
+      "locator": "Указ Елизаветы Петровны, 12 (23) января 1755"
+    },
+    {
+      "id": "institutions-src-msu-2",
+      "title": "Летопись МГУ. Старое здание Московского университета на Моховой",
+      "url": "https://www.letopis.msu.ru/content/staroe-zdanie-moskovskogo-universiteta-na-mohovoy",
+      "locator": "Акварель неизвестного художника, 1790-е, подпись"
+    },
+    {
+      "id": "institutions-geo-msu",
+      "title": "Департамент культурного наследия города Москвы. Предмет охраны",
+      "url": "https://www.mos.ru/upload/documents/files/4733/08122021_16-31-1304_21_Emelyanov_AA_Kondrashev_LV.pdf#page=1",
+      "locator": "Моховая, д. 11, стр. 1. Адрес без координат"
+    },
+    {
+      "id": "institutions-src-spbu",
+      "title": "Издательство СПбГУ. Основные вехи",
+      "url": "https://publishing.spbu.ru/ob-izdatelstve/osnovnye-vehi/",
+      "locator": "Запись за 1724 год"
+    },
+    {
+      "id": "institutions-src-spbu-2",
+      "title": "СПбГУ. Классический университет. История и современность",
+      "url": "https://pure.spbu.ru/ws/files/85009304/_2.pdf#page=62",
+      "locator": "PDF, с. 62. Переезд на Васильевский остров в 1838 году"
+    },
+    {
+      "id": "institutions-geo-spbu",
+      "title": "Книга Памяти СЗФО. Доска памяти сотрудников СПбГУ",
+      "url": "https://memgid.ru/object/2181",
+      "locator": "Объект 2181. Здание Двенадцати коллегий, координаты WGS 84, переведены из градусов, минут и секунд"
+    },
+    {
+      "id": "institutions-src-kfu",
+      "title": "КФУ. Отчёт о самообследовании, 2017",
+      "url": "https://kpfu.ru/portal/docs/F1888927541/Otchet_o_samoobsledovanii_14.04.2017.pdf#page=2",
+      "locator": "С. 2. Грамота и устав, 5 (17) ноября 1804"
+    },
+    {
+      "id": "institutions-src-kfu-2",
+      "title": "КФУ. Историческая справка",
+      "url": "https://kpfu.ru/about_university/istoriya-universiteta/istoricheskaya-spravka/istoricheskaya-spravka-136827.html",
+      "locator": "Здание гимназии и главный корпус П. Г. Пятницкого"
+    },
+    {
+      "id": "institutions-geo-kfu",
+      "title": "GeoNames. Kazan Federal University",
+      "url": "https://www.geonames.org/12129111",
+      "locator": "GeoNames ID 12129111, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-src-louvre",
+      "title": "Louvre. The Palace and its Collections",
+      "url": "https://presse.louvre.fr/the-palace-and-its-collections/?lang=en",
+      "locator": "Fortress and residence, decree in 1791, opening in 1793"
+    },
+    {
+      "id": "institutions-geo-louvre",
+      "title": "GeoNames. Louvre Museum",
+      "url": "https://www.geonames.org/2997319",
+      "locator": "GeoNames ID 2997319, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-src-orsay",
+      "title": "Musée d’Orsay. De la gare au musée",
+      "url": "https://www.musee-orsay.fr/en/node/283773",
+      "locator": "Histoire du bâtiment, 1900 et 1986"
+    },
+    {
+      "id": "institutions-geo-orsay",
+      "title": "GeoNames. Musée d’Orsay",
+      "url": "https://www.geonames.org/6452693",
+      "locator": "GeoNames ID 6452693, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-src-british-museum",
+      "title": "British Museum. Local history, eighteenth century",
+      "url": "https://www.britishmuseum.org/sites/default/files/2019-09/Localhist_18thC_presnotes_KS2c.pdf#page=4",
+      "locator": "Teacher notes, p. 4. Sloane, Montagu House and the 1759 opening"
+    },
+    {
+      "id": "institutions-src-british-museum-2",
+      "title": "British Museum. Report and Accounts 2023–24",
+      "url": "https://www.britishmuseum.org/sites/default/files/2024-09/Annual_Report_and_Accounts_2023-2024.pdf#page=24",
+      "locator": "p. 24. Founding collection and public opening"
+    },
+    {
+      "id": "institutions-geo-british-museum",
+      "title": "© OpenStreetMap contributors. British Museum",
+      "url": "https://www.openstreetmap.org/relation/177044",
+      "locator": "ODbL, relation 177044 · ориентир внутри контура"
+    },
+    {
+      "id": "institutions-src-met",
+      "title": "The Metropolitan Museum of Art. History of The Met",
+      "url": "https://www.metmuseum.org/about-the-met/history",
+      "locator": "1866 proposal, 1870 incorporation, 1880 site and west façade"
+    },
+    {
+      "id": "institutions-geo-met",
+      "title": "GeoNames. Metropolitan Museum of Art",
+      "url": "https://www.geonames.org/11874039",
+      "locator": "GeoNames ID 11874039, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-src-national-gallery",
+      "title": "National Gallery, London. History of the Building",
+      "url": "https://www.nationalgallery.org.uk/research/library-and-archive/research-guides/history-of-the-building",
+      "locator": "First paragraphs. Pall Mall and Trafalgar Square"
+    },
+    {
+      "id": "institutions-geo-national-gallery",
+      "title": "GeoNames. National Gallery, London",
+      "url": "https://www.geonames.org/6619833",
+      "locator": "GeoNames ID 6619833, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-src-moma",
+      "title": "MoMA. Mission Statement",
+      "url": "https://www.moma.org/about/mission-statement",
+      "locator": "History, first paragraph, original trustees and 1929"
+    },
+    {
+      "id": "institutions-geo-moma",
+      "title": "GeoNames. The Museum of Modern Art",
+      "url": "https://www.geonames.org/5128211",
+      "locator": "GeoNames ID 5128211, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-src-marmottan",
+      "title": "Musée Marmottan Monet. Dossier pédagogique",
+      "url": "https://www.marmottan.fr/wp-content/uploads/2024/11/Dossier-pedago-BM-et-lart-du-18e.pdf#page=16",
+      "locator": "p. 16. L’ouverture du musée et la reconnaissance de l’impressionnisme"
+    },
+    {
+      "id": "institutions-geo-marmottan",
+      "title": "GeoNames. Musée Marmottan Monet",
+      "url": "https://www.geonames.org/8030044",
+      "locator": "GeoNames ID 8030044, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-src-rodin",
+      "title": "Musée Rodin. Le musée Rodin, héritier",
+      "url": "https://www.musee-rodin.fr/musee/institution/musee-rodin-heritier",
+      "locator": "Donation de 1916, ouvertures de Paris et Meudon"
+    },
+    {
+      "id": "institutions-geo-rodin",
+      "title": "GeoNames. Musée Rodin",
+      "url": "https://www.geonames.org/10279061",
+      "locator": "GeoNames ID 10279061, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-src-abramtsevo",
+      "title": "Abramtsevo Museum-Reserve. News",
+      "url": "https://www.abramtsevo.net/eng/forvisitors/news.html",
+      "locator": "Anniversary note, 10 October 2020. Purchase in 1870 and Alexandra Mamontova in 1918"
+    },
+    {
+      "id": "institutions-geo-abramtsevo",
+      "title": "© OpenStreetMap contributors. Abramtsevo Museum-Reserve",
+      "url": "https://www.openstreetmap.org/way/172453067",
+      "locator": "ODbL, way 172453067 · ориентир внутри контура"
+    },
+    {
+      "id": "institutions-src-mariinsky",
+      "title": "Мариинский театр. К 165-летию премьеры «Жизни за царя» на исторической сцене",
+      "url": "https://www.mariinsky.ru/news1/2025/september/19/",
+      "locator": "Карусельная площадь, Большой театр 1783 года и новая сцена 1860 года"
+    },
+    {
+      "id": "institutions-geo-mariinsky",
+      "title": "GeoNames. Mariinsky Theatre",
+      "url": "https://www.geonames.org/7602712",
+      "locator": "GeoNames ID 7602712, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-src-bolshoi",
+      "title": "Президентская библиотека. К юбилею Большого театра России",
+      "url": "https://www.prlib.ru/news/2088594",
+      "locator": "Князь Пётр Урусов, привилегия, 1776"
+    },
+    {
+      "id": "institutions-src-bolshoi-2",
+      "title": "Большой театр. Электронный архив",
+      "url": "https://archive.bolshoi.ru/about-project",
+      "locator": "О проекте. Постановки, хронология спектаклей и исполнители"
+    },
+    {
+      "id": "institutions-geo-bolshoi",
+      "title": "GeoNames. Bolshoi Theatre",
+      "url": "https://www.geonames.org/6956693",
+      "locator": "GeoNames ID 6956693, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-src-mht",
+      "title": "МХТ. Столетие переезда в Камергерский переулок",
+      "url": "https://mxat.ru/o-teatre/novosti/material/100-letie-so-dnya-pereezda-v-zdanie-v-kamergerskom-pereulke/",
+      "locator": "Четыре первых сезона и перестройка 1902 года"
+    },
+    {
+      "id": "institutions-src-mht-2",
+      "title": "МХТ. Чайка, постановка 1898 года",
+      "url": "https://stage.mxat.ru/repertuar/show/1898_the_seagull/",
+      "locator": "Описание спектакля, 17 (29) декабря 1898 года"
+    },
+    {
+      "id": "institutions-geo-mht",
+      "title": "GeoNames. Chekhov Moscow Art Theatre",
+      "url": "https://www.geonames.org/6956711",
+      "locator": "GeoNames ID 6956711, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-src-yasnaya",
+      "title": "Ясная Поляна. К 100-летию музея",
+      "url": "https://ypmuseum.ru/event/629?lang=ru",
+      "locator": "Постановление ВЦИК и назначение А. Л. Толстой"
+    },
+    {
+      "id": "institutions-src-yasnaya-2",
+      "title": "Ясная Поляна. О музее",
+      "url": "https://ypmuseum.ru/about?lang=ru",
+      "locator": "Задачи хранителя по постановлению 1921 года"
+    },
+    {
+      "id": "institutions-geo-yasnaya",
+      "title": "Ясная Поляна. Посетителям",
+      "url": "https://www.ypmuseum.ru/contact",
+      "locator": "Координаты музея-заповедника"
+    },
+    {
+      "id": "institutions-src-dostoevsky",
+      "title": "Музей Ф. М. Достоевского. Музей",
+      "url": "https://md.spb.ru/muzej/",
+      "locator": "Кузнечный переулок, краткая история дома и открытие музея"
+    },
+    {
+      "id": "institutions-geo-dostoevsky",
+      "title": "© OpenStreetMap contributors. Dostoevsky Literary Memorial Museum",
+      "url": "https://www.openstreetmap.org/node/507091461",
+      "locator": "ODbL, node 507091461"
+    },
+    {
+      "id": "institutions-src-darwin",
+      "title": "ICOMOS. Down House, evaluation and history",
+      "url": "https://whc.unesco.org/archive/2007/whc07-31com-inf8b1e.pdf#page=322",
+      "locator": "UNESCO WHC-07/31.COM/INF.8B1, PDF p. 322. Museum opening"
+    },
+    {
+      "id": "institutions-src-darwin-2",
+      "title": "English Heritage. Significance of Down House",
+      "url": "https://www.english-heritage.org.uk/visit/places/home-of-charles-darwin-down-house/history/significance/",
+      "locator": "Authenticity of Darwin’s Old Study"
+    },
+    {
+      "id": "institutions-geo-darwin",
+      "title": "© OpenStreetMap contributors. Down House, home of Charles Darwin",
+      "url": "https://www.openstreetmap.org/way/120876216",
+      "locator": "ODbL, way 120876216 · ориентир внутри контура"
+    },
+    {
+      "id": "institutions-src-ri",
+      "title": "Royal Institution. Building a home of science",
+      "url": "https://www.rigb.org/explore-science/explore/blog/building-home-science-history-ri-theatre",
+      "locator": "Purchase of 21 Albemarle Street and appointment of Thomas Webster"
+    },
+    {
+      "id": "institutions-geo-ri",
+      "title": "© OpenStreetMap contributors. Royal Institution of Great Britain",
+      "url": "https://www.openstreetmap.org/way/128812567",
+      "locator": "ODbL, way 128812567 · ориентир внутри контура"
+    },
+    {
+      "id": "institutions-src-curie",
+      "title": "Musée Curie. Rapport d’activités 2024",
+      "url": "https://musee.curie.fr/.uploads/2025-06/20250528_museecurie_ra_a4_12p_08_web-8cd8b37f.pdf#page=2",
+      "locator": "p. 2. Les missions du Musée Curie, création en 1994"
+    },
+    {
+      "id": "institutions-src-curie-2",
+      "title": "Musée Curie. Un lieu de mémoire et d’histoires",
+      "url": "https://musee.curie.fr/.uploads/2022-09/20220906_museecurie_brochure_21x21cm_17_web_hd-77441ae2.pdf#page=18",
+      "locator": "p. 18. Direction du laboratoire en 1914"
+    },
+    {
+      "id": "institutions-geo-curie",
+      "title": "© OpenStreetMap contributors. Musée Curie",
+      "url": "https://www.openstreetmap.org/node/11259580512",
+      "locator": "ODbL, node 11259580512"
+    },
+    {
+      "id": "institutions-src-pasteur",
+      "title": "Institut Pasteur. Du vaccin contre la rage à la création de l’Institut",
+      "url": "https://www.pasteur.fr/fr/nous-connaitre/du-vaccin-contre-la-rage-la-creation-de-linstitut",
+      "locator": "Souscription internationale, décret du 4 juin 1887 et inauguration du 14 novembre 1888"
+    },
+    {
+      "id": "institutions-geo-pasteur",
+      "title": "© OpenStreetMap contributors. Institut Pasteur",
+      "url": "https://www.openstreetmap.org/node/252855046",
+      "locator": "ODbL, node 252855046"
+    },
+    {
+      "id": "institutions-src-pushkin-apartment",
+      "title": "Всероссийский музей А. С. Пушкина. История музея-квартиры",
+      "url": "https://www.museumpushkin.ru/vserossijskij_muzej_a._s._pushkina/muzej-kvartira_a.s.pushkina/memorialnyj_muzej-kvartira_pushkina._istoriya.html",
+      "locator": "Письмо 1836 года, нумерация дома, события 1925 и 1927 годов"
+    },
+    {
+      "id": "institutions-geo-pushkin-apartment",
+      "title": "© OpenStreetMap contributors. Pushkin Memorial Apartment",
+      "url": "https://www.openstreetmap.org/way/100549426",
+      "locator": "ODbL, way 100549426 · ориентир внутри контура"
+    },
+    {
+      "id": "institutions-src-rgo",
+      "title": "Президентская библиотека. Основано Русское географическое общество",
+      "url": "https://www.prlib.ru/node/619469",
+      "locator": "Событие 18 августа 1845 года, первый абзац. Старый и новый стиль"
+    },
+    {
+      "id": "institutions-src-rgo-2",
+      "title": "РГО. Штаб-квартира в Санкт-Петербурге",
+      "url": "https://rgo.ru/legacy/headquarters/shtab-kvartira-rgo-v-sankt-peterburge/?PAGEN_3=2",
+      "locator": "Адрес и история здания, найм первого помещения в 1846 году"
+    },
+    {
+      "id": "institutions-src-bnf",
+      "title": "BnF. Richelieu 2022",
+      "url": "https://www.bnf.fr/sites/default/files/2021-09/Richelieu-2022.pdf#page=10",
+      "locator": "p. 10. Collection de Charles V et installation à Richelieu"
+    },
+    {
+      "id": "institutions-src-bnf-2",
+      "title": "BnF. La BnF François-Mitterrand célèbre ses 30 ans",
+      "url": "https://www.bnf.fr/sites/default/files/2025-03/DP-%20La-BnF-Fran%C3%A7ois-Mitterrand-c%C3%A9l%C3%A8bre-ses-30ans.pdf#page=8",
+      "locator": "p. 8. Chronologie, décret du 3 janvier 1994"
+    },
+    {
+      "id": "institutions-geo-bnf",
+      "title": "GeoNames. Bibliothèque nationale de France, Richelieu",
+      "url": "https://www.geonames.org/12508955",
+      "locator": "GeoNames ID 12508955, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-src-lumiere",
+      "title": "Institut Lumière. Mentions légales",
+      "url": "https://www.institut-lumiere.org/mentions-legales",
+      "locator": "Adresse et implantation à Monplaisir depuis 1982"
+    },
+    {
+      "id": "institutions-geo-lumiere",
+      "title": "© OpenStreetMap contributors. Institut Lumière",
+      "url": "https://www.openstreetmap.org/node/4485572406",
+      "locator": "ODbL, node 4485572406"
+    },
+    {
+      "id": "institutions-src-carnavalet",
+      "title": "Musée Carnavalet. L’histoire",
+      "url": "https://carnavalet.paris.fr/le-musee/lhistoire",
+      "locator": "Acquisition par la Ville en 1866, ouverture en 1880"
+    },
+    {
+      "id": "institutions-src-carnavalet-2",
+      "title": "Musée Carnavalet. Informations pratiques",
+      "url": "https://carnavalet.paris.fr/visiter/informations-pratiques",
+      "locator": "Entrée du musée, 23 rue Madame de Sévigné"
+    },
+    {
+      "id": "institutions-geo-carnavalet",
+      "title": "© OpenStreetMap contributors. Musée Carnavalet, History of Paris",
+      "url": "https://www.openstreetmap.org/node/5163834230",
+      "locator": "ODbL, node 5163834230"
+    },
+    {
+      "id": "institutions-src-loc",
+      "title": "Library of Congress. A Timeline",
+      "url": "https://www.loc.gov/about/history-of-the-library/timeline/",
+      "locator": "For the Congress, 1800–1897. Entries for 1800 and 1814"
+    },
+    {
+      "id": "institutions-src-loc-2",
+      "title": "Library of Congress. General Information",
+      "url": "https://www.loc.gov/about/general-information/",
+      "locator": "Thomas Jefferson Building, 1897"
+    },
+    {
+      "id": "institutions-geo-loc",
+      "title": "GeoNames. Library of Congress",
+      "url": "https://www.geonames.org/4140722",
+      "locator": "GeoNames ID 4140722, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-src-telecom",
+      "title": "Центральный музей связи. История музея",
+      "url": "https://www.rustelecom-museum.ru/about/istoriya/istoriya-muzeya/",
+      "locator": "Выставка 1872 года, учреждение и открытие Телеграфного музея"
+    },
+    {
+      "id": "institutions-geo-telecom",
+      "title": "© OpenStreetMap contributors. A. S. Popov Central Museum of Communications",
+      "url": "https://www.openstreetmap.org/way/61650354",
+      "locator": "ODbL, way 61650354 · ориентир внутри контура"
+    },
+    {
+      "id": "institutions-src-cnam",
+      "title": "Musée des Arts et Métiers. Le MuAM",
+      "url": "https://www.arts-et-metiers.net/musee/le-muam-musee-des-arts-et-metiers",
+      "locator": "Grégoire, fondation en 1794 et musée en 1802"
+    },
+    {
+      "id": "institutions-geo-cnam",
+      "title": "© OpenStreetMap contributors. Musée des Arts et Métiers",
+      "url": "https://www.openstreetmap.org/node/247618453",
+      "locator": "ODbL, node 247618453"
+    },
+    {
+      "id": "institutions-src-dhm",
+      "title": "Deutsches Historisches Museum. About us",
+      "url": "https://www.dhm.de/en/museum/about-us/?act=about&mod=home",
+      "locator": "Foundation in 1987 and transfer in 1990"
+    },
+    {
+      "id": "institutions-geo-dhm",
+      "title": "GeoNames. Deutsches Historisches Museum",
+      "url": "https://www.geonames.org/6695215",
+      "locator": "GeoNames ID 6695215, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-src-dickens",
+      "title": "Charles Dickens Museum. Dickens in Doughty Street",
+      "url": "https://dickensmuseum.com/blogs/explore/dickens-in-doughty-street-100-years-of-the-charles-dickens-museum",
+      "locator": "Opening on 9 June 1925 and the Dickens Fellowship"
+    },
+    {
+      "id": "institutions-geo-dickens",
+      "title": "© OpenStreetMap contributors. Charles Dickens Museum",
+      "url": "https://www.openstreetmap.org/node/334631276",
+      "locator": "ODbL, node 334631276"
+    },
+    {
+      "id": "institutions-src-rnmm",
+      "title": "Российский национальный музей музыки. История",
+      "url": "https://music-museum.ru/about/history.html",
+      "locator": "Март 1912 года и хронология переезда, 1981 и 1985"
+    },
+    {
+      "id": "institutions-src-kremlin",
+      "title": "Музеи Московского Кремля. История Оружейной палаты",
+      "url": "https://kreml.ru/ru/museums/oruzeinaia-palata/istoriia-1",
+      "locator": "Первая половина XIX столетия. Указ Александра I"
+    },
+    {
+      "id": "institutions-src-kremlin-2",
+      "title": "Президентская библиотека. Оружейная палата приобрела статус музея",
+      "url": "https://www.prlib.ru/node/619110",
+      "locator": "10 (22) марта 1806 года"
+    },
+    {
+      "id": "institutions-src-wien",
+      "title": "Wien Museum. Geschichte des Wien Museums",
+      "url": "https://www.wienmuseum.at/geschichte_des_wien_museums",
+      "locator": "Gründung 1887 und erste Schausammlung im Rathaus"
+    },
+    {
+      "id": "institutions-src-wien-2",
+      "title": "Wien Museum. Fifty Fifty",
+      "url": "https://www.wienmuseum.at/fileadmin/user_upload/Presse/Fifty_Fifty/Presseinformation_Fifty.pdf#page=1",
+      "locator": "Presseinformation, S. 1. Eröffnung am Karlsplatz 1959"
+    },
+    {
+      "id": "institutions-geo-wien",
+      "title": "© OpenStreetMap contributors. Wien Museum",
+      "url": "https://www.openstreetmap.org/way/8097153",
+      "locator": "ODbL, way 8097153 · ориентир внутри контура"
+    },
+    {
+      "id": "institutions-src-tomsk",
+      "title": "Томский краеведческий музей. 105 лет со времени основания",
+      "url": "https://tomskmuseum.ru/plan/news-planets/105-let-nazad-v-1920-godu-byl-osnovan-nash-muzej/",
+      "locator": "Основание в 1920 году, особняк Асташева и адрес"
+    },
+    {
+      "id": "institutions-src-tomsk-2",
+      "title": "Томский краеведческий музей. Посетителям",
+      "url": "https://tomskmuseum.ru/p/",
+      "locator": "Первая экспозиция, 18 марта 1922 года"
+    },
+    {
+      "id": "institutions-src-hugo",
+      "title": "Maisons Victor Hugo. History of the House",
+      "url": "https://maisonsvictorhugo.paris.fr/en/guernesey/house/history-house",
+      "locator": "Purchase in 1856 from proceeds of Les Contemplations"
+    },
+    {
+      "id": "institutions-src-hugo-2",
+      "title": "Maisons Victor Hugo. The house",
+      "url": "https://maisonsvictorhugo.paris.fr/en/guernesey/house",
+      "locator": "Donation of Hauteville House to Paris in 1927"
+    },
+    {
+      "id": "institutions-geo-hugo",
+      "title": "© OpenStreetMap contributors. Hauteville House, Victor Hugo’s home on Guernsey",
+      "url": "https://www.openstreetmap.org/node/274837958",
+      "locator": "ODbL, node 274837958"
+    },
+    {
+      "id": "institutions-src-parc",
+      "title": "The Metropolitan Museum of Art. The Parc Monceau",
+      "url": "https://www.metmuseum.org/art/collection/search/437108",
+      "locator": "59.142, Gallery 818, curator note on seizure and restitution, credit line 1959"
+    },
+    {
+      "id": "institutions-src-parc-diff",
+      "title": "The Metropolitan Museum of Art. Landscape, The Parc Monceau",
+      "url": "https://www.metmuseum.org/art/collection/search/437107",
+      "locator": "59.206, 1876, exhibited in 1877. Compare the house at left with 59.142"
+    },
+    {
+      "id": "institutions-src-parc-tour",
+      "title": "The Metropolitan Museum of Art. The Monuments Men at the Met",
+      "url": "https://www.metmuseum.org/pt/-/media/files/about-the-met/provenance-research/monument-men-at-met-brochure.pdf?sc_lang=en#page=1",
+      "locator": "Gallery itinerary, item 10, gallery 818. Purchase fund, 1959"
+    },
+    {
+      "id": "institutions-src-ostromir",
+      "title": "СПбИИ РАН. Евангелие апракос Остромирово",
+      "url": "https://gis.spbiiran.ru/cyrillic/cyrillic-alphabet-codices/codexes/219",
+      "locator": "Карточка 219. Шифр РНБ F.п.I.5, история рукописи"
+    },
+    {
+      "id": "institutions-src-ostromir-unesco",
+      "title": "UNESCO Memory of the World. Ostromir Gospel, nomination file",
+      "url": "https://media.unesco.org/sites/default/files/webform/mow001/russian_federation_ostromir_gospel.pdf",
+      "locator": "PDF pp. 2–3, sections 3.1–3.3. F.п.I.5, fol. 294r–v, custody to 1806, 1843 edition"
+    },
+    {
+      "id": "institutions-src-print",
+      "title": "РГБ. Остромирово Евангелие 1056–57 года. Издание А. Х. Востокова",
+      "url": "https://search.rsl.ru/ru/record/01003543020",
+      "locator": "Запись 01003543020. Шифр хранения FB Z 31/38, одно из мест хранения"
+    },
+    {
+      "id": "institutions-src-leaf",
+      "title": "British Museum. British drawings with uncertain 1933–45 provenance",
+      "url": "https://www.britishmuseum.org/sites/default/files/2019-11/British_drawings_with_uncertain_1933-45_prov_020316.pdf#page=267",
+      "locator": "PDF p. 267. J. M. W. Turner, graphite. 1946,1109.4, PRN PDB10147, entry above the sheet attributed to Henry Raeburn"
+    },
+    {
+      "id": "institutions-geo-saint-lazare",
+      "title": "GeoNames. Gare Saint-Lazare",
+      "url": "https://www.geonames.org/2978860",
+      "locator": "GeoNames ID 2978860, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-geo-lux",
+      "title": "GeoNames. Musée du Luxembourg",
+      "url": "https://www.geonames.org/9409870",
+      "locator": "GeoNames ID 9409870, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-geo-jeu",
+      "title": "GeoNames. Jeu de Paume",
+      "url": "https://www.geonames.org/10279011",
+      "locator": "GeoNames ID 10279011, WGS 84, точка объекта"
+    },
+    {
+      "id": "institutions-geo-monceau",
+      "title": "GeoNames. Parc Monceau",
+      "url": "https://www.geonames.org/6452791",
+      "locator": "GeoNames ID 6452791, WGS 84, точка объекта"
+    }
+  ],
+  "institutions": [
+    {
+      "id": "inst-tretyakov",
+      "kind": "gallery",
+      "date": {
+        "year": 1856
+      },
+      "dateBasis": "collection",
+      "address": "Москва, Лаврушинский переулок, 10",
+      "title": {
+        "ru": "Государственная Третьяковская галерея",
+        "en": "State Tretyakov Gallery"
+      },
+      "text": {
+        "ru": "Галерея росла из жилого дома. Третьяковы купили его в 1851 году, первые картины будущего собрания Павел приобрёл в 1856-м. В пристройках к дому стали появляться выставочные залы. В 1892 году Павел предложил городу коллекции обоих братьев вместе с домом.",
+        "en": "A family house grew into a gallery. The Tretyakovs bought it in 1851. Pavel began the collection in 1856, and galleries were added to the living quarters. In 1892 he offered Moscow the house and both brothers’ collections."
+      },
+      "grade": "S",
+      "links": [
+        "art-tretyakov",
+        "art-appearance",
+        "art-dostoevsky",
+        "art-unknown",
+        "art-rooks",
+        "art-ivan",
+        "art-morozova",
+        "art-streltsy",
+        "art-peace",
+        "art-peaches",
+        "art-demon"
+      ],
+      "sources": [
+        "institutions-src-tretyakov",
+        "institutions-src-tretyakov-2",
+        "institutions-geo-tretyakov"
+      ],
+      "geo": {
+        "lat": 55.7414,
+        "lon": 37.6203,
+        "precision": "site",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-russian-museum",
+      "kind": "museum",
+      "date": {
+        "os": "1895-04-13",
+        "ns": "1895-04-25"
+      },
+      "dateBasis": "decree",
+      "address": "Санкт-Петербург, Инженерная улица, 4",
+      "title": {
+        "ru": "Государственный Русский музей",
+        "en": "State Russian Museum"
+      },
+      "text": {
+        "ru": "Николай II отвёл музею Михайловский дворец со службами и садом. Публика вошла в залы в 1898 году, после перестройки дворцовых интерьеров. Во времена Брюллова эти комнаты ещё принадлежали великокняжеской резиденции.",
+        "en": "Nicholas II assigned the Mikhailovsky Palace, its outbuildings and garden to the museum. Visitors entered the remodelled galleries in 1898. In Briullov’s lifetime these rooms still belonged to a grand ducal residence."
+      },
+      "grade": "S",
+      "links": [
+        "art-pompeii",
+        "art-ninth-wave",
+        "art-haulers",
+        "art-cossacks"
+      ],
+      "sources": [
+        "institutions-src-russian-museum",
+        "institutions-src-russian-museum-2",
+        "institutions-geo-russian-museum"
+      ],
+      "geo": {
+        "lat": 59.938775,
+        "lon": 30.332604,
+        "grade": "S",
+        "precision": "building"
+      }
+    },
+    {
+      "id": "inst-hermitage",
+      "kind": "museum",
+      "date": {
+        "year": 1764
+      },
+      "dateBasis": "collection",
+      "address": "Санкт-Петербург, Дворцовая площадь, 2. Зимний дворец",
+      "title": {
+        "ru": "Государственный Эрмитаж",
+        "en": "State Hermitage Museum"
+      },
+      "text": {
+        "ru": "От площади видно одно из зданий огромного комплекса. Для Эрмитажа отсчёт ведётся от сделки Екатерины II с берлинским купцом Иоганном Гоцковским в 1764 году. Покупку собрания и путь конкретного полотна нужно устанавливать по разным документам.",
+        "en": "The square faces one building in a much larger complex. The Hermitage traces its origins to Catherine II’s purchase of a collection from the Berlin merchant Johann Gotzkowsky in 1764. A bulk purchase and the history of one canvas require different records."
+      },
+      "grade": "S",
+      "links": [
+        "art-shchukin",
+        "art-morozov",
+        "collectors-hay-s"
+      ],
+      "sources": [
+        "institutions-src-hermitage",
+        "institutions-geo-hermitage"
+      ],
+      "geo": {
+        "lat": 59.94048,
+        "lon": 30.31377,
+        "precision": "site",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-pushkin-museum",
+      "kind": "museum",
+      "date": {
+        "os": "1912-05-31",
+        "ns": "1912-06-13"
+      },
+      "dateBasis": "public-opening",
+      "address": "Москва, улица Волхонка, 12",
+      "title": {
+        "ru": "ГМИИ имени А. С. Пушкина",
+        "en": "Pushkin State Museum of Fine Arts"
+      },
+      "text": {
+        "ru": "В 1898 году на бывшем Колымажном дворе заложили музей. Его основателем и первым директором стал профессор Московского университета Иван Цветаев. В 1971-м здесь показывали «Вокзал Сен-Лазар» Моне. В каталоге Орсе у московской выставки стоит номер 56.",
+        "en": "Building work began on the former carriage yard in 1898. Moscow University professor Ivan Tsvetaev founded the museum and became its first director. In 1971 it showed Monet’s Gare Saint-Lazare. Orsay’s exhibition list gives the Moscow exhibit number as 56."
+      },
+      "grade": "S",
+      "links": [
+        "inst-msu",
+        "art-shchukin",
+        "art-morozov",
+        "institutions-rail",
+        "collectors-hay-m",
+        "collectors-boulevard"
+      ],
+      "sources": [
+        "institutions-src-pushkin-museum",
+        "institutions-src-pushkin-museum-2",
+        "institutions-src-pushkin-museum-3",
+        "institutions-geo-pushkin-museum"
+      ],
+      "geo": {
+        "lat": 55.7472,
+        "lon": 37.605,
+        "precision": "site",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-shm",
+      "kind": "museum",
+      "date": {
+        "os": "1872-02-09",
+        "ns": "1872-02-21"
+      },
+      "dateBasis": "decree",
+      "address": "Москва, Красная площадь, 1",
+      "title": {
+        "ru": "Государственный исторический музей",
+        "en": "State Historical Museum"
+      },
+      "text": {
+        "ru": "Указ о музее появился раньше красного здания у входа на площадь. Его возводили с 1875 по 1883 год. В год открытия уже был напечатан путеводитель по первым десяти залам. По нему можно восстановить маршрут посетителя.",
+        "en": "The decree predates the red building at the edge of the square. Construction ran from 1875 to 1883. A guide to the first ten rooms appeared in the opening year and lets readers retrace a visitor’s route."
+      },
+      "grade": "S",
+      "links": [
+        "state-novgorod",
+        "state-illustrated"
+      ],
+      "sources": [
+        "institutions-src-shm",
+        "institutions-src-shm-2",
+        "institutions-src-shm-3"
+      ],
+      "geo": {
+        "lat": 55.7552,
+        "lon": 37.61814,
+        "grade": "U",
+        "precision": "site",
+        "basis": "reconstruction"
+      },
+      "geoNote": {
+        "ru": "Приблизительный ориентир на карте. Требуется проверка по плану здания.",
+        "en": "Approximate map marker. Verify against a building plan before use at street level."
+      }
+    },
+    {
+      "id": "inst-rsl",
+      "kind": "library",
+      "date": {
+        "os": "1862-06-19",
+        "ns": "1862-07-01"
+      },
+      "dateBasis": "charter",
+      "address": "Москва, улица Воздвиженка, 3/5, стр. 1. Дом Пашкова",
+      "title": {
+        "ru": "Российская государственная библиотека",
+        "en": "Russian State Library"
+      },
+      "text": {
+        "ru": "На Ваганьковском холме разместили перевезённое в Москву Румянцевское собрание. Положение 1862 года закрепило за библиотекой музеев право на обязательный экземпляр. Сравните шифры печатного Остромирова Евангелия с шифром рукописи в Петербурге.",
+        "en": "The Rumyantsev collection moved to a hill overlooking the Kremlin. The museums’ library gained legal deposit rights in 1862. Compare its shelfmarks for the printed Ostromir Gospel with the manuscript shelfmark in St Petersburg."
+      },
+      "grade": "S",
+      "links": [
+        "institutions-print",
+        "inst-nlr",
+        "science-lisyansky-portrait",
+        "letters-boris-edition",
+        "letters-hunter",
+        "letters-war-volume"
+      ],
+      "sources": [
+        "institutions-src-rsl",
+        "institutions-src-rsl-2",
+        "institutions-src-print"
+      ],
+      "geo": {
+        "lat": 55.74978,
+        "lon": 37.60845,
+        "grade": "U",
+        "precision": "site",
+        "basis": "reconstruction"
+      },
+      "geoNote": {
+        "ru": "Приблизительный ориентир на карте. Требуется проверка по плану здания.",
+        "en": "Approximate map marker. Verify against a building plan before use at street level."
+      }
+    },
+    {
+      "id": "inst-nlr",
+      "kind": "library",
+      "date": {
+        "os": "1795-05-16",
+        "ns": "1795-05-27"
+      },
+      "dateBasis": "foundation",
+      "address": "Санкт-Петербург, Садовая улица, 18",
+      "title": {
+        "ru": "Российская национальная библиотека",
+        "en": "National Library of Russia"
+      },
+      "text": {
+        "ru": "Архив Императорской публичной библиотеки начинается в 1795 году. Первые читатели пришли в 1814-м. В цифровой копии Остромирова Евангелия на листе 25 можно сверить начало почерка диакона Григория с описанием хранителей.",
+        "en": "The Imperial Public Library’s records begin in 1795. Readers entered in 1814. On folio 25 of the digitised Ostromir Gospel you can compare the start of Deacon Gregory’s hand with the curators’ description."
+      },
+      "grade": "S",
+      "links": [
+        "institutions-codex",
+        "state-laurentian",
+        "inst-rsl",
+        "science-neva-book"
+      ],
+      "sources": [
+        "institutions-src-nlr",
+        "institutions-src-nlr-2",
+        "institutions-src-nlr-3",
+        "institutions-geo-nlr",
+        "institutions-src-ostromir"
+      ],
+      "geo": {
+        "lat": 59.93322,
+        "lon": 30.33495,
+        "precision": "site",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-msu",
+      "kind": "university",
+      "date": {
+        "os": "1755-01-12",
+        "ns": "1755-01-23"
+      },
+      "dateBasis": "decree",
+      "address": "Москва, Моховая улица, 11, стр. 1. Старое здание",
+      "title": {
+        "ru": "Московский государственный университет имени М. В. Ломоносова",
+        "en": "Lomonosov Moscow State University"
+      },
+      "text": {
+        "ru": "Между указом Елизаветы и видом университета на акварели 1790-х прошли десятилетия. Корпус Матвея Казакова на Моховой сгорел в 1812 году. Акварель даёт возможность прочитать фасад, каким его видели до пожара.",
+        "en": "Decades separate Empress Elizabeth’s decree from the university seen in a 1790s watercolour. Matvey Kazakov’s building on Mokhovaya burnt in 1812. The watercolour preserves the elevation as it stood before the fire."
+      },
+      "grade": "S",
+      "links": [
+        "inst-pushkin-museum"
+      ],
+      "sources": [
+        "institutions-src-msu",
+        "institutions-src-msu-2",
+        "institutions-geo-msu"
+      ],
+      "geo": {
+        "lat": 55.75567,
+        "lon": 37.61178,
+        "grade": "U",
+        "precision": "site",
+        "basis": "reconstruction"
+      },
+      "geoNote": {
+        "ru": "Приблизительный ориентир на карте. Требуется проверка по плану здания.",
+        "en": "Approximate map marker. Verify against a building plan before use at street level."
+      }
+    },
+    {
+      "id": "inst-spbu",
+      "kind": "university",
+      "date": {
+        "year": 1724
+      },
+      "dateBasis": "institutional-tradition",
+      "address": "Санкт-Петербург, Университетская набережная, 7–9. Двенадцать коллегий",
+      "title": {
+        "ru": "Санкт-Петербургский государственный университет",
+        "en": "St Petersburg State University"
+      },
+      "text": {
+        "ru": "В собственной летописи университет начинает отсчёт в 1724 году. В здание Двенадцати коллегий он окончательно переехал в 1838-м. В XIX веке один комплекс делили университет и Главный педагогический институт.",
+        "en": "The university dates its origins to 1724. It completed its move to the Twelve Collegia in 1838 and for a time shared the building with the Main Pedagogical Institute."
+      },
+      "grade": "S",
+      "links": [
+        "science-mendeleev",
+        "science-periodic-table"
+      ],
+      "sources": [
+        "institutions-src-spbu",
+        "institutions-src-spbu-2",
+        "institutions-geo-spbu"
+      ],
+      "geo": {
+        "lat": 59.941485,
+        "lon": 30.299518,
+        "grade": "S",
+        "precision": "site"
+      }
+    },
+    {
+      "id": "inst-kfu",
+      "kind": "university",
+      "date": {
+        "os": "1804-11-05",
+        "ns": "1804-11-17"
+      },
+      "dateBasis": "charter",
+      "address": "Казань, Кремлёвская улица, 18",
+      "title": {
+        "ru": "Казанский федеральный университет",
+        "en": "Kazan Federal University"
+      },
+      "text": {
+        "ru": "Первые университетские занятия проходили в стенах гимназии. В 1820-х годах Пётр Пятницкий придал главному корпусу фасад с тремя портиками. У этого фасада начинается рассказ о геометрии Лобачевского.",
+        "en": "The university first occupied a grammar school. In the 1820s Pyotr Pyatnitsky gave the main building its three porticoes. This façade is a starting point for a journey into Lobachevsky’s geometry."
+      },
+      "grade": "S",
+      "links": [
+        "science-lobachevsky",
+        "science-parallels"
+      ],
+      "sources": [
+        "institutions-src-kfu",
+        "institutions-src-kfu-2",
+        "institutions-geo-kfu"
+      ],
+      "geo": {
+        "lat": 55.79,
+        "lon": 49.12177,
+        "precision": "site",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-louvre",
+      "kind": "museum",
+      "date": {
+        "year": 1793
+      },
+      "dateBasis": "public-opening",
+      "address": "Paris, Palais du Louvre, Cour Napoléon",
+      "title": {
+        "ru": "Музей Лувра",
+        "en": "Louvre Museum"
+      },
+      "text": {
+        "ru": "Средневековая крепость Лувр стала королевской резиденцией в XIV веке. В 1791 году дворец отвели искусствам, в 1793-м открылся Центральный музей искусств.",
+        "en": "Read the layers beneath the courtyard. A medieval fortress became a royal residence in the fourteenth century. An Assembly decree devoted the Louvre to the arts in 1791 and the Central Museum of Arts opened in 1793."
+      },
+      "grade": "S",
+      "links": [
+        "art-liberty",
+        "institutions-rail",
+        "inst-bnf"
+      ],
+      "sources": [
+        "institutions-src-louvre",
+        "institutions-geo-louvre"
+      ],
+      "geo": {
+        "lat": 48.86102,
+        "lon": 2.33587,
+        "precision": "site",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-orsay",
+      "kind": "museum",
+      "date": {
+        "year": 1986
+      },
+      "dateBasis": "public-opening",
+      "address": "Paris, Esplanade Valéry Giscard d’Estaing",
+      "title": {
+        "ru": "Музей Орсе",
+        "en": "Musée d’Orsay"
+      },
+      "text": {
+        "ru": "Над залами сохранился свод вокзала Всемирной выставки 1900 года. Картина Моне тоже показывает железнодорожное движение. Проверьте название в каталоге. Художник работал на другом парижском вокзале, Сен-Лазар.",
+        "en": "A station built for the 1900 World’s Fair shelters these galleries. Monet’s painting also shows trains in Paris. Check the catalogue title. He worked at a different railway terminal, Saint-Lazare."
+      },
+      "grade": "S",
+      "links": [
+        "art-bronze",
+        "art-rodin",
+        "institutions-rail"
+      ],
+      "sources": [
+        "institutions-src-orsay",
+        "institutions-src-pushkin-museum-3",
+        "institutions-geo-orsay"
+      ],
+      "geo": {
+        "lat": 48.85992,
+        "lon": 2.32653,
+        "precision": "building",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-british-museum",
+      "kind": "museum",
+      "date": {
+        "year": 1753
+      },
+      "dateBasis": "statute",
+      "address": "London, Great Russell Street, WC1B 3DG",
+      "title": {
+        "ru": "Британский музей",
+        "en": "British Museum"
+      },
+      "text": {
+        "ru": "От парламентского акта до первого приёма публики прошло шесть лет. Собрание Ханса Слоуна стало ядром нового музея. Первых посетителей в 1759 году принимали в Монтегю-хаусе. Сегодня историю коллекционирования можно изучать даже по одному листу из разъятого альбома Тёрнера.",
+        "en": "Six years separated the Act of Parliament from the public opening. Hans Sloane’s collection formed the nucleus of the museum. The first visitors entered Montagu House in 1759. Even a loose page from Turner’s sketchbook now offers a lesson in collecting."
+      },
+      "grade": "S",
+      "links": [
+        "institutions-leaf",
+        "art-turner"
+      ],
+      "sources": [
+        "institutions-src-british-museum",
+        "institutions-src-british-museum-2",
+        "institutions-geo-british-museum",
+        "institutions-src-leaf"
+      ],
+      "geo": {
+        "lat": 51.51882,
+        "lon": -0.12624,
+        "precision": "building",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-met",
+      "kind": "museum",
+      "date": {
+        "ns": "1870-04-13"
+      },
+      "dateBasis": "incorporation",
+      "address": "New York, 1000 Fifth Avenue at 82nd Street",
+      "title": {
+        "ru": "Метрополитен-музей",
+        "en": "Metropolitan Museum of Art"
+      },
+      "text": {
+        "ru": "План американского художественного музея обсуждали в Париже ещё в 1866 году. В Нью-Йорке музей учредили в 1870-м. На нынешнем участке он открылся в 1880-м. Западный фасад первоначального здания виден из крыла Роберта Лемана.",
+        "en": "A group of Americans discussed their museum in Paris in 1866. The Met was incorporated in New York in 1870 and opened on this site in 1880. Look for the original west façade inside the Robert Lehman Wing."
+      },
+      "grade": "S",
+      "links": [
+        "institutions-parc",
+        "art-monet"
+      ],
+      "sources": [
+        "institutions-src-met",
+        "institutions-geo-met"
+      ],
+      "geo": {
+        "lat": 40.7794,
+        "lon": -73.9631,
+        "precision": "building",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-national-gallery",
+      "kind": "gallery",
+      "date": {
+        "year": 1824
+      },
+      "dateBasis": "collection",
+      "address": "London, Trafalgar Square, WC2N 5DN",
+      "title": {
+        "ru": "Национальная галерея Лондона",
+        "en": "National Gallery, London"
+      },
+      "text": {
+        "ru": "Сначала для посещения открыли дом Джона Джулиуса Ангерстайна на Пэлл-Мэлл, 100. Ядром собрания стали 38 его картин. В 1838 году галерея приняла первых посетителей на Трафальгарской площади.",
+        "en": "The story begins at John Julius Angerstein’s house at 100 Pall Mall. His 38 paintings formed the nucleus of the collection. In 1838 the gallery welcomed the public to Trafalgar Square."
+      },
+      "grade": "S",
+      "links": [
+        "art-temeraire",
+        "art-turner"
+      ],
+      "sources": [
+        "institutions-src-national-gallery",
+        "institutions-geo-national-gallery"
+      ],
+      "geo": {
+        "lat": 51.50872,
+        "lon": -0.12841,
+        "precision": "building",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-moma",
+      "kind": "museum",
+      "date": {
+        "year": 1929
+      },
+      "dateBasis": "foundation",
+      "address": "New York, 11 West 53rd Street",
+      "title": {
+        "ru": "Нью-Йоркский музей современного искусства",
+        "en": "The Museum of Modern Art"
+      },
+      "text": {
+        "ru": "Лилли Блисс, Мэри Куинн Салливан и Эбби Олдрич Рокфеллер вместе с другими попечителями учредили музей современного искусства. Сопоставьте дату основания с датой «Звёздной ночи» Ван Гога.",
+        "en": "Lillie P. Bliss, Mary Quinn Sullivan and Abby Aldrich Rockefeller worked with fellow trustees to establish a museum for modern art. Compare the founding year with the date of Van Gogh’s The Starry Night."
+      },
+      "grade": "S",
+      "links": [
+        "art-starry"
+      ],
+      "sources": [
+        "institutions-src-moma",
+        "institutions-geo-moma",
+        "art-src-starry"
+      ],
+      "geo": {
+        "lat": 40.76161,
+        "lon": -73.97755,
+        "precision": "building",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-marmottan",
+      "kind": "museum",
+      "date": {
+        "ns": "1934-06-21"
+      },
+      "dateBasis": "public-opening",
+      "address": "Paris, 2 rue Louis-Boilly",
+      "title": {
+        "ru": "Музей Мармоттан Моне",
+        "en": "Musée Marmottan Monet"
+      },
+      "text": {
+        "ru": "Музей открылся после смерти Поля Мармоттана. Собрание импрессионистов меняло его профиль постепенно. В 1957 году поступил дар Викторины Доноп де Монши, в 1966-м Мишель Моне завещал Академии изящных искусств коллекцию отца.",
+        "en": "The museum opened after Paul Marmottan’s death. Impressionist works gradually changed its identity. Victorine Donop de Monchy donated her collection in 1957. In 1966 Michel Monet bequeathed his father’s collection to the Académie des Beaux-Arts."
+      },
+      "grade": "S",
+      "links": [
+        "art-monet",
+        "art-impression"
+      ],
+      "sources": [
+        "institutions-src-marmottan",
+        "institutions-geo-marmottan"
+      ],
+      "geo": {
+        "lat": 48.8594,
+        "lon": 2.26726,
+        "precision": "site",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-rodin",
+      "kind": "museum",
+      "date": {
+        "year": 1916
+      },
+      "dateBasis": "donation",
+      "address": "Paris, Hôtel Biron, 77 rue de Varenne",
+      "title": {
+        "ru": "Музей Родена",
+        "en": "Musée Rodin"
+      },
+      "text": {
+        "ru": "Роден передал государству собственные работы и коллекции. У дара было встречное условие. Государство должно было посвятить скульптору музей в особняке Бирон. Парижские залы открылись в 1919 году, музей в Мёдоне в 1948-м.",
+        "en": "Rodin gave his own work and collections to the French state. The gift came with a condition. The state would devote the Hôtel Biron to a museum of his work. The Paris site opened in 1919, Meudon in 1948."
+      },
+      "grade": "S",
+      "links": [
+        "art-rodin",
+        "inst-orsay"
+      ],
+      "sources": [
+        "institutions-src-rodin",
+        "institutions-geo-rodin"
+      ],
+      "geo": {
+        "lat": 48.85465,
+        "lon": 2.31592,
+        "precision": "site",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-abramtsevo",
+      "kind": "estate",
+      "date": {
+        "ns": "1918-10-10"
+      },
+      "dateBasis": "museum-origin",
+      "address": "Московская область, Абрамцево, Музейная улица, 1. Главный дом",
+      "title": {
+        "ru": "Музей-заповедник «Абрамцево»",
+        "en": "Abramtsevo Museum-Reserve"
+      },
+      "text": {
+        "ru": "На карте отмечен главный усадебный дом. В 1870 году Савва Мамонтов приобрёл имение Аксаковых. То, что начиналось как семейная жизнь среди художников, дочь Мамонтова Александра помогла сохранить в качестве музея.",
+        "en": "The pin marks the manor house. Savva Mamontov acquired the Aksakov estate in 1870. His daughter Alexandra helped preserve the setting of a family life shared with artists as a museum."
+      },
+      "grade": "S",
+      "links": [
+        "art-mamontov",
+        "art-peaches",
+        "art-serov"
+      ],
+      "sources": [
+        "institutions-src-abramtsevo",
+        "institutions-geo-abramtsevo"
+      ],
+      "geo": {
+        "lat": 56.23439,
+        "lon": 37.96855,
+        "precision": "building",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-mariinsky",
+      "kind": "theatre",
+      "date": {
+        "year": 1783
+      },
+      "dateBasis": "institutional-tradition",
+      "address": "Санкт-Петербург, Театральная площадь, 1",
+      "title": {
+        "ru": "Мариинский театр",
+        "en": "Mariinsky Theatre"
+      },
+      "text": {
+        "ru": "С этой площади можно рассказать историю двух сцен. Большой Каменный театр открылся в 1783 году. В 1860-м напротив появилось здание Мариинского. Дата премьеры оперы Глинки помогает выбрать правильную сторону площади.",
+        "en": "One square holds the story of two stages. The Bolshoi Kamenny Theatre opened in 1783. The Mariinsky building appeared opposite in 1860. The date of Glinka’s opera premiere tells you which side of the square to look at."
+      },
+      "grade": "S",
+      "links": [
+        "letters-glinka",
+        "letters-life-tsar",
+        "letters-rimsky",
+        "letters-theatre-walk",
+        "letters-glinka-first",
+        "letters-glinka-second",
+        "letters-stone"
+      ],
+      "sources": [
+        "institutions-src-mariinsky",
+        "institutions-geo-mariinsky",
+        "letters-src-history"
+      ],
+      "geo": {
+        "lat": 59.92556,
+        "lon": 30.29611,
+        "precision": "site",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-bolshoi",
+      "kind": "theatre",
+      "date": {
+        "os": "1776-03-17",
+        "ns": "1776-03-28"
+      },
+      "dateBasis": "privilege",
+      "address": "Москва, Театральная площадь, 1",
+      "title": {
+        "ru": "Большой театр России",
+        "en": "Bolshoi Theatre"
+      },
+      "text": {
+        "ru": "У истоков театра стоит привилегия, выданная Екатериной II князю Петру Урусову. Для истории отдельного вечера перейдите в электронный архив. Там можно отличить постановку от конкретного представления и восстановить состав исполнителей.",
+        "en": "The theatre traces its origins to a privilege Catherine II granted to Prince Pyotr Urusov. To reconstruct an individual evening, consult the digital archive. It separates a production from a particular performance and records the cast."
+      },
+      "grade": "S",
+      "links": [
+        "letters-tchaikovsky",
+        "letters-swan",
+        "letters-swan-first"
+      ],
+      "sources": [
+        "institutions-src-bolshoi",
+        "institutions-src-bolshoi-2",
+        "institutions-geo-bolshoi"
+      ],
+      "geo": {
+        "lat": 55.76013,
+        "lon": 37.61861,
+        "precision": "building",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-mht",
+      "kind": "theatre",
+      "date": {
+        "year": 1898
+      },
+      "dateBasis": "first-season",
+      "address": "Москва, Камергерский переулок, 3",
+      "title": {
+        "ru": "Московский Художественный театр имени А. П. Чехова",
+        "en": "Chekhov Moscow Art Theatre"
+      },
+      "text": {
+        "ru": "В 1898 году зрители «Чайки» шли в сад «Эрмитаж». В Камергерский переулок театр переехал только в 1902-м. Перестройку нового здания оплатил Савва Тимофеевич Морозов, работал над ней Фёдор Шехтель.",
+        "en": "In 1898 the audience for The Seagull went to the Hermitage Garden. The theatre moved to Kamergersky Lane in 1902. Savva Timofeyevich Morozov financed the remodelling by Fyodor Schechtel."
+      },
+      "grade": "S",
+      "links": [
+        "letters-mht-stage",
+        "letters-chekhov",
+        "letters-seagull",
+        "letters-stanislavsky",
+        "letters-nemirovich"
+      ],
+      "sources": [
+        "institutions-src-mht",
+        "institutions-src-mht-2",
+        "institutions-geo-mht"
+      ],
+      "geo": {
+        "lat": 55.7602,
+        "lon": 37.613,
+        "precision": "site",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-yasnaya",
+      "kind": "estate",
+      "date": {
+        "ns": "1921-06-10"
+      },
+      "dateBasis": "decree",
+      "address": "Тульская область, Щёкинский район, Ясная Поляна. Территория музея",
+      "title": {
+        "ru": "Музей-усадьба «Ясная Поляна»",
+        "en": "Yasnaya Polyana Museum Estate"
+      },
+      "text": {
+        "ru": "В 1921 году музей доверили Александре Львовне Толстой, дочери писателя. Хранителю предстояло организовать библиотеку, школу, чтения и спектакли. Сохранение дома связывали с тем, кто будет приходить сюда учиться.",
+        "en": "In 1921 the estate became a museum in the care of Tolstoy’s daughter Alexandra. The curator was to organise a library, a school, lectures and performances. Preserving the house went hand in hand with educating its future visitors."
+      },
+      "grade": "S",
+      "links": [
+        "letters-tolstoy",
+        "letters-war-peace",
+        "letters-anna"
+      ],
+      "sources": [
+        "institutions-src-yasnaya",
+        "institutions-src-yasnaya-2",
+        "institutions-geo-yasnaya"
+      ],
+      "geo": {
+        "lat": 54.072993,
+        "lon": 37.530206,
+        "grade": "S",
+        "precision": "site"
+      }
+    },
+    {
+      "id": "inst-dostoevsky",
+      "kind": "house-museum",
+      "date": {
+        "ns": "1971-11-13"
+      },
+      "dateBasis": "public-opening",
+      "address": "Санкт-Петербург, Кузнечный переулок, 5/2",
+      "title": {
+        "ru": "Литературно-мемориальный музей Ф. М. Достоевского",
+        "en": "Dostoevsky Literary Memorial Museum"
+      },
+      "text": {
+        "ru": "На Кузнечном Достоевский снимал жильё дважды. Он ненадолго заезжал сюда в 1846 году и вернулся осенью 1878-го. Открывая карту «Преступления и наказания», оставьте этот адрес на биографическом слое.",
+        "en": "Dostoevsky rented rooms here twice. He stayed briefly in 1846 and returned in autumn 1878. When mapping Crime and Punishment, keep this address on the author’s biographical layer."
+      },
+      "grade": "S",
+      "links": [
+        "letters-dostoevsky",
+        "letters-crime",
+        "letters-walk-45"
+      ],
+      "sources": [
+        "institutions-src-dostoevsky",
+        "institutions-geo-dostoevsky"
+      ],
+      "geo": {
+        "lat": 59.92737,
+        "lon": 30.35068,
+        "precision": "building",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-darwin",
+      "kind": "house-museum",
+      "date": {
+        "year": 1929
+      },
+      "dateBasis": "public-opening",
+      "address": "Downe, Luxted Road, Down House, Kent",
+      "title": {
+        "ru": "Даун-хаус, дом Чарльза Дарвина",
+        "en": "Down House, home of Charles Darwin"
+      },
+      "text": {
+        "ru": "Положение мебели в старом кабинете восстановили по фотографии 1870-х годов и сведениям Леонарда, сына Дарвина. Музей открылся в 1929 году. Фотография здесь служит инструкцией для того, кто собирает комнату заново.",
+        "en": "An 1870s photograph and information from Darwin’s son Leonard guided the arrangement of the Old Study. The museum opened in 1929. Here a photograph became a set of instructions for putting a room back together."
+      },
+      "grade": "S",
+      "links": [
+        "science-darwin",
+        "science-origin"
+      ],
+      "sources": [
+        "institutions-src-darwin",
+        "institutions-src-darwin-2",
+        "institutions-geo-darwin"
+      ],
+      "geo": {
+        "lat": 51.33144,
+        "lon": 0.05342,
+        "precision": "building",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-ri",
+      "kind": "institute",
+      "date": {
+        "year": 1799
+      },
+      "dateBasis": "foundation",
+      "address": "London, 21 Albemarle Street",
+      "title": {
+        "ru": "Королевский институт Великобритании",
+        "en": "Royal Institution of Great Britain"
+      },
+      "text": {
+        "ru": "В 1799 году под одним номером на Олбемарл-стрит купили три отдельных дома. Томас Уэбстер проектировал здесь лекционный зал. Поставьте на плане рядом два места научной жизни Фарадея, лабораторию и место встречи с публикой.",
+        "en": "Three separate houses shared the Albemarle Street address bought in 1799. Thomas Webster designed a lecture theatre here. Put two parts of Faraday’s scientific life on the same plan, the laboratory and the space where he addressed an audience."
+      },
+      "grade": "S",
+      "links": [
+        "science-faraday",
+        "science-ring"
+      ],
+      "sources": [
+        "institutions-src-ri",
+        "institutions-geo-ri",
+        "science-src-lab"
+      ],
+      "geo": {
+        "lat": 51.50981,
+        "lon": -0.14239,
+        "precision": "building",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-curie",
+      "kind": "museum",
+      "date": {
+        "year": 1994
+      },
+      "dateBasis": "museum-organisation",
+      "address": "Paris, 1 rue Pierre-et-Marie-Curie",
+      "title": {
+        "ru": "Музей Кюри",
+        "en": "Musée Curie"
+      },
+      "text": {
+        "ru": "Музей хранит рабочий кабинет Марии Кюри. В 1914 году она возглавила здесь лабораторию. Для открытий 1898-го выберите на карте Школу промышленной физики и химии Парижа.",
+        "en": "The museum preserves Marie Curie’s office. In 1914 she took charge of the laboratory here. For the discoveries of 1898, select the Paris School of Industrial Physics and Chemistry on the map."
+      },
+      "grade": "S",
+      "links": [
+        "science-marie-curie",
+        "science-pierre-curie",
+        "science-curie-carnet",
+        "inst-bnf",
+        "science-espci",
+        "science-polonium"
+      ],
+      "sources": [
+        "institutions-src-curie",
+        "institutions-src-curie-2",
+        "institutions-geo-curie",
+        "science-src-espci",
+        "science-src-academy"
+      ],
+      "geo": {
+        "lat": 48.84424,
+        "lon": 2.34479,
+        "precision": "building",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-pasteur",
+      "kind": "institute",
+      "date": {
+        "ns": "1887-06-04"
+      },
+      "dateBasis": "decree",
+      "address": "Paris, 25 rue du Docteur-Roux",
+      "title": {
+        "ru": "Институт Пастера",
+        "en": "Institut Pasteur"
+      },
+      "text": {
+        "ru": "Международная подписка позволила приобрести участок бывших огородов на улице Дюто. Новый институт учредили декретом в 1887 году. На торжественное открытие в 1888-м пришёл президент Франции Сади Карно.",
+        "en": "An international subscription allowed the founders to buy former market gardens on rue Dutot. A decree established the institute in 1887. French president Sadi Carnot attended its inauguration in 1888."
+      },
+      "grade": "S",
+      "links": [
+        "science-pasteur",
+        "science-mechnikov"
+      ],
+      "sources": [
+        "institutions-src-pasteur",
+        "institutions-geo-pasteur"
+      ],
+      "geo": {
+        "lat": 48.84038,
+        "lon": 2.31137,
+        "precision": "building",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-pushkin-apartment",
+      "kind": "house-museum",
+      "date": {
+        "ns": "1927-02-13"
+      },
+      "dateBasis": "first-exhibition",
+      "address": "Санкт-Петербург, набережная реки Мойки, 12",
+      "title": {
+        "ru": "Мемориальный музей-квартира А. С. Пушкина",
+        "en": "Pushkin Memorial Apartment"
+      },
+      "text": {
+        "ru": "В 1836 году Пушкин описывал свой адрес по мосту и имени хозяйки. Номер 12 закрепился за домом в 1880 году. В 1925-м здесь провели памятное собрание, два года спустя открыли первую музейную экспозицию.",
+        "en": "In 1836 Pushkin identified his address by the bridge and his landlady. The house acquired number 12 in 1880. A memorial gathering took place in 1925 and the first exhibition opened two years later."
+      },
+      "grade": "S",
+      "links": [
+        "letters-pushkin",
+        "letters-pushkin-route",
+        "letters-duel"
+      ],
+      "sources": [
+        "institutions-src-pushkin-apartment",
+        "institutions-geo-pushkin-apartment"
+      ],
+      "geo": {
+        "lat": 59.94103,
+        "lon": 30.3215,
+        "precision": "building",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-rgo",
+      "kind": "society",
+      "date": {
+        "os": "1845-08-06",
+        "ns": "1845-08-18"
+      },
+      "dateBasis": "decree",
+      "address": "Санкт-Петербург, переулок Гривцова, 10А",
+      "title": {
+        "ru": "Русское географическое общество",
+        "en": "Russian Geographical Society"
+      },
+      "text": {
+        "ru": "К тому времени, когда Крузенштерн стал одним из основателей Общества, со дня окончания кругосветки прошли десятилетия. В 1846 году для заседаний сняли помещение на Мойке.",
+        "en": "Ivan Krusenstern became a founder decades after his circumnavigation. In 1846 the society rented its first quarters on the Moika."
+      },
+      "grade": "S",
+      "links": [
+        "science-kruzenshtern",
+        "science-circumnavigation",
+        "science-kru-book"
+      ],
+      "sources": [
+        "institutions-src-rgo",
+        "institutions-src-rgo-2",
+        "science-src-kru-rgo"
+      ],
+      "geo": {
+        "lat": 59.93046,
+        "lon": 30.31414,
+        "grade": "U",
+        "precision": "site",
+        "basis": "reconstruction"
+      },
+      "geoNote": {
+        "ru": "Приблизительный ориентир на карте. Требуется проверка по плану здания.",
+        "en": "Approximate map marker. Verify against a building plan before use at street level."
+      }
+    },
+    {
+      "id": "inst-bnf",
+      "kind": "library",
+      "date": {
+        "ns": "1994-01-03"
+      },
+      "dateBasis": "legal-merger",
+      "address": "Paris, site Richelieu, 58 rue de Richelieu",
+      "title": {
+        "ru": "Национальная библиотека Франции, Ришельё",
+        "en": "Bibliothèque nationale de France, Richelieu"
+      },
+      "text": {
+        "ru": "В Лувре Карл V разместил книги в 1368 году. Это собрание распалось. Королевскую библиотеку перевезли на улицу Ришельё в 1721 году. Нынешняя BnF создана слиянием в 1994-м. У названия, здания и коллекции разные даты.",
+        "en": "Charles V placed his books in the Louvre in 1368. That collection dispersed. The royal library moved to rue de Richelieu in 1721. A merger in 1994 created the present BnF. Name, site and collection each have their own dates."
+      },
+      "grade": "S",
+      "links": [
+        "inst-louvre",
+        "science-curie-carnet",
+        "inst-curie"
+      ],
+      "sources": [
+        "institutions-src-bnf",
+        "institutions-src-bnf-2",
+        "institutions-geo-bnf"
+      ],
+      "geo": {
+        "lat": 48.86724,
+        "lon": 2.33883,
+        "precision": "site",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-lumiere",
+      "kind": "institute",
+      "date": {
+        "year": 1982
+      },
+      "dateBasis": "institutional-site",
+      "address": "Lyon, 25 rue du Premier Film",
+      "title": {
+        "ru": "Институт Люмьер",
+        "en": "Institut Lumière"
+      },
+      "text": {
+        "ru": "Точка на карте Лиона отмечает квартал Монплезир. Здесь сняли выход рабочих с фабрики Люмьер в 1895 году. С 1982 года в этом районе работает институт. Место съёмки и место показа фильма в Париже образуют разные остановки.",
+        "en": "The pin marks Lyon’s Monplaisir district, where workers leaving the Lumière factory were filmed in 1895. The institute has occupied this neighbourhood since 1982. A film’s shooting location and its Paris screening venue make two separate stops."
+      },
+      "grade": "S",
+      "links": [
+        "science-louis-lumiere",
+        "science-auguste-lumiere",
+        "science-cinematographe",
+        "inst-cnam",
+        "science-grand-cafe"
+      ],
+      "sources": [
+        "institutions-src-lumiere",
+        "institutions-geo-lumiere",
+        "science-src-grand-cafe"
+      ],
+      "geo": {
+        "lat": 45.74509,
+        "lon": 4.87062,
+        "precision": "site",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-carnavalet",
+      "kind": "museum",
+      "date": {
+        "year": 1866
+      },
+      "dateBasis": "site-acquisition",
+      "address": "Paris, 23 rue Madame-de-Sévigné",
+      "title": {
+        "ru": "Музей истории Парижа Карнавале",
+        "en": "Musée Carnavalet, History of Paris"
+      },
+      "text": {
+        "ru": "Пока Париж расширялся, город в 1866 году приобрёл особняк Карнавале. Посетители впервые вошли в музей в 1880-м. Среди предметов, связывающих историю Парижа с другими частями света, найдите медаль к открытию Суэцкого канала.",
+        "en": "As Paris expanded, the city acquired the Hôtel Carnavalet in 1866. Visitors first entered the museum in 1880. One object that links Paris to a wider world is a medal commemorating the opening of the Suez Canal."
+      },
+      "grade": "S",
+      "links": [
+        "state-suez-medal",
+        "state-suez"
+      ],
+      "sources": [
+        "institutions-src-carnavalet",
+        "institutions-src-carnavalet-2",
+        "institutions-geo-carnavalet",
+        "state-src-suezdoc"
+      ],
+      "geo": {
+        "lat": 48.857,
+        "lon": 2.36284,
+        "precision": "building",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-loc",
+      "kind": "library",
+      "date": {
+        "ns": "1800-04-24"
+      },
+      "dateBasis": "statute",
+      "address": "Washington, DC, 10 First Street SE, Thomas Jefferson Building",
+      "title": {
+        "ru": "Библиотека Конгресса США",
+        "en": "Library of Congress"
+      },
+      "text": {
+        "ru": "Пожар Капитолия в 1814 году уничтожил библиотеку Конгресса. Отдельное здание для собрания открылось в 1897-м. Сейчас в Вашингтоне можно сопоставить гравюру Суэцкого канала с переводом книги Тургенева.",
+        "en": "The 1814 Capitol fire destroyed the congressional library. A separate library building opened in 1897. Today its holdings let a reader compare a Suez Canal print with a translation of Turgenev."
+      },
+      "grade": "S",
+      "links": [
+        "state-suez-print",
+        "letters-memoirs"
+      ],
+      "sources": [
+        "institutions-src-loc",
+        "institutions-src-loc-2",
+        "institutions-geo-loc",
+        "state-src-suezphoto",
+        "letters-src-memoirs"
+      ],
+      "geo": {
+        "lat": 38.88872,
+        "lon": -77.00553,
+        "precision": "building",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-telecom",
+      "kind": "museum",
+      "date": {
+        "year": 1872
+      },
+      "dateBasis": "foundation",
+      "address": "Санкт-Петербург, Почтамтский переулок, 4",
+      "title": {
+        "ru": "Центральный музей связи имени А. С. Попова",
+        "en": "A. S. Popov Central Museum of Communications"
+      },
+      "text": {
+        "ru": "Исток коллекции находится в Москве. Там в 1872 году показывали почтовые и телеграфные экспонаты Политехнической выставки. В конце года в Петербурге учредили Телеграфный музей. Двери для посетителей открылись в 1877-м.",
+        "en": "The collection began in Moscow with postal and telegraph exhibits at the 1872 Polytechnic Exhibition. A telegraph museum was established in St Petersburg later that year and opened to visitors in 1877."
+      },
+      "grade": "S",
+      "links": [
+        "science-popov",
+        "science-receiver"
+      ],
+      "sources": [
+        "institutions-src-telecom",
+        "institutions-geo-telecom"
+      ],
+      "geo": {
+        "lat": 59.93265,
+        "lon": 30.30226,
+        "precision": "building",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-cnam",
+      "kind": "museum",
+      "date": {
+        "year": 1794
+      },
+      "dateBasis": "parent-foundation",
+      "address": "Paris, 60 rue Réaumur",
+      "title": {
+        "ru": "Парижский музей искусств и ремёсел",
+        "en": "Musée des Arts et Métiers"
+      },
+      "text": {
+        "ru": "В бывшем приорате Сен-Мартен-де-Шан собрали модели изобретений для обучения. В 1794 году Анри Грегуар основал Консерваторию искусств и ремёсел. В 1802-м её техническое собрание стало музеем.",
+        "en": "Models of inventions were brought together at the former priory of Saint-Martin-des-Champs for teaching. Henri Grégoire founded the Conservatoire in 1794. Its technical repository became a museum in 1802."
+      },
+      "grade": "S",
+      "links": [
+        "science-cinematographe",
+        "inst-lumiere"
+      ],
+      "sources": [
+        "institutions-src-cnam",
+        "institutions-geo-cnam"
+      ],
+      "geo": {
+        "lat": 48.8661,
+        "lon": 2.35541,
+        "precision": "building",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-dhm",
+      "kind": "museum",
+      "date": {
+        "year": 1987
+      },
+      "dateBasis": "foundation",
+      "address": "Berlin, Zeughaus, Unter den Linden 2",
+      "title": {
+        "ru": "Немецкий исторический музей",
+        "en": "Deutsches Historisches Museum"
+      },
+      "text": {
+        "ru": "Федеративная Республика Германия и земля Берлин основали музей к 750-летию города. В 1990 году к нему перешли здания и коллекции исторического музея ГДР. На шкале времени отдельно отметьте 1871 год, к которому относятся документы об объединении Германии.",
+        "en": "The Federal Republic and the Land of Berlin founded the museum for the city’s 750th anniversary. It received the buildings and collections of the GDR’s history museum in 1990. Keep 1871, the subject of the unification records, separate on the timeline."
+      },
+      "grade": "S",
+      "links": [
+        "state-germany",
+        "state-poster",
+        "state-drawing"
+      ],
+      "sources": [
+        "institutions-src-dhm",
+        "institutions-geo-dhm",
+        "state-src-proclaim",
+        "state-src-werner"
+      ],
+      "geo": {
+        "lat": 52.51775,
+        "lon": 13.39702,
+        "precision": "site",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-dickens",
+      "kind": "house-museum",
+      "date": {
+        "ns": "1925-06-09"
+      },
+      "dateBasis": "public-opening",
+      "address": "London, 48 Doughty Street",
+      "title": {
+        "ru": "Музей Чарльза Диккенса",
+        "en": "Charles Dickens Museum"
+      },
+      "text": {
+        "ru": "Участники Dickens Fellowship превратили лондонский дом писателя в музей. В карточке его письма A401 расходятся месяц создания и месяц в кратком описании. Начните проверку с адреса в начале письма.",
+        "en": "The Dickens Fellowship turned the writer’s London home into a museum. The summary and production date of letter A401 disagree about the month. Start your investigation with the address at the head of the letter."
+      },
+      "grade": "S",
+      "links": [
+        "letters-dickens",
+        "letters-letter",
+        "letters-doughty"
+      ],
+      "sources": [
+        "institutions-src-dickens",
+        "institutions-geo-dickens",
+        "letters-src-letter"
+      ],
+      "geo": {
+        "lat": 51.52359,
+        "lon": -0.11632,
+        "precision": "building",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-rnmm",
+      "kind": "museum",
+      "date": {
+        "os": "1912-03-11",
+        "ns": "1912-03-24"
+      },
+      "dateBasis": "public-opening",
+      "address": "Москва, улица Фадеева, 4",
+      "title": {
+        "ru": "Российский национальный музей музыки",
+        "en": "Russian National Museum of Music"
+      },
+      "text": {
+        "ru": "В Московской консерватории открыли музей имени Николая Рубинштейна. Коллекция получила новый адрес на улице Фадеева в 1981 году. Здесь в 1985-м открылась постоянная экспозиция музыкальных инструментов народов мира.",
+        "en": "A museum commemorating Nikolai Rubinstein first opened at the Moscow Conservatory. The collection moved to Fadeyeva Street in 1981. A permanent exhibition of musical instruments from around the world opened here in 1985."
+      },
+      "grade": "S",
+      "links": [
+        "letters-mussorgsky",
+        "letters-portrait"
+      ],
+      "sources": [
+        "institutions-src-rnmm"
+      ],
+      "geo": {
+        "lat": 55.77446,
+        "lon": 37.59963,
+        "grade": "U",
+        "precision": "site",
+        "basis": "reconstruction"
+      },
+      "geoNote": {
+        "ru": "Приблизительный ориентир на карте. Требуется проверка по плану здания.",
+        "en": "Approximate map marker. Verify against a building plan before use at street level."
+      }
+    },
+    {
+      "id": "inst-kremlin",
+      "kind": "museum",
+      "date": {
+        "os": "1806-03-10",
+        "ns": "1806-03-22"
+      },
+      "dateBasis": "museum-status",
+      "address": "Москва, Кремль, Оружейная палата",
+      "title": {
+        "ru": "Музеи Московского Кремля, Оружейная палата",
+        "en": "Moscow Kremlin Museums, Armoury Chamber"
+      },
+      "text": {
+        "ru": "Царскую казну собирали задолго до того, как у хранилища появился статус музея. По указу Александра I в 1806 году были закреплены правила сбережения ценностей. Сравните место венчания государя с местом хранения регалий.",
+        "en": "The royal treasury predates its museum status by centuries. Alexander I’s 1806 decree set out how its treasures were to be preserved. Compare the site of a coronation with the place where the regalia are held."
+      },
+      "grade": "S",
+      "links": [
+        "state-crowning",
+        "state-ivan",
+        "state-cap"
+      ],
+      "sources": [
+        "institutions-src-kremlin",
+        "institutions-src-kremlin-2"
+      ],
+      "geo": {
+        "lat": 55.74986,
+        "lon": 37.61356,
+        "grade": "U",
+        "precision": "site",
+        "basis": "reconstruction"
+      },
+      "geoNote": {
+        "ru": "Приблизительный ориентир на карте. Требуется проверка по плану здания.",
+        "en": "Approximate map marker. Verify against a building plan before use at street level."
+      }
+    },
+    {
+      "id": "inst-wien",
+      "kind": "museum",
+      "date": {
+        "year": 1887
+      },
+      "dateBasis": "foundation",
+      "address": "Wien, Karlsplatz 8",
+      "title": {
+        "ru": "Музей Вены",
+        "en": "Wien Museum"
+      },
+      "text": {
+        "ru": "Первые посетители увидели городское собрание в ратуше в 1888 году. В 1959-м музей получил здание на Карлсплац. Показывая Вену 1848 года, отделите адрес нынешнего хранителя от двора, где выступал Адольф Фишхоф.",
+        "en": "The first visitors saw the municipal collection at City Hall in 1888. After decades of planning, the museum opened a building on Karlsplatz in 1959. For Vienna in 1848, keep the custodian’s present site distinct from the courtyard where Adolf Fischhof spoke."
+      },
+      "grade": "S",
+      "links": [
+        "state-spring",
+        "state-fischhof-pencil",
+        "state-vienna-rising"
+      ],
+      "sources": [
+        "institutions-src-wien",
+        "institutions-src-wien-2",
+        "institutions-geo-wien",
+        "state-src-wien-art"
+      ],
+      "geo": {
+        "lat": 48.19921,
+        "lon": 16.37295,
+        "precision": "building",
+        "grade": "S"
+      }
+    },
+    {
+      "id": "inst-tomsk",
+      "kind": "museum",
+      "date": {
+        "year": 1920
+      },
+      "dateBasis": "foundation",
+      "address": "Томск, проспект Ленина, 75",
+      "title": {
+        "ru": "Томский областной краеведческий музей имени М. Б. Шатилова",
+        "en": "Shatilov Tomsk Regional Museum"
+      },
+      "text": {
+        "ru": "Музей основали в 1920 году. Два года спустя появилась первая экспозиция в особняке Ивана Асташева. Ищите в каталоге два экземпляра одной железнодорожной карты и сравните их описание с листом из Вашингтона.",
+        "en": "Founded in 1920, the museum opened its first display two years later in Ivan Astashev’s former mansion. Find two copies of the same railway map in the catalogue and compare their description with the sheet in Washington."
+      },
+      "grade": "S",
+      "links": [
+        "state-railway-map",
+        "state-transsib",
+        "inst-loc"
+      ],
+      "sources": [
+        "institutions-src-tomsk",
+        "institutions-src-tomsk-2",
+        "state-src-tomsk",
+        "state-src-transmap"
+      ],
+      "geo": {
+        "lat": 56.4768,
+        "lon": 84.9503,
+        "grade": "U",
+        "precision": "site",
+        "basis": "reconstruction"
+      },
+      "geoNote": {
+        "ru": "Приблизительный ориентир на карте. Требуется проверка по плану здания.",
+        "en": "Approximate map marker. Verify against a building plan before use at street level."
+      }
+    },
+    {
+      "id": "inst-hugo",
+      "kind": "house-museum",
+      "date": {
+        "year": 1927
+      },
+      "dateBasis": "donation",
+      "address": "Guernsey, St Peter Port, 38 Hauteville",
+      "title": {
+        "ru": "Дом Виктора Гюго на Гернси",
+        "en": "Hauteville House, Victor Hugo’s home on Guernsey"
+      },
+      "text": {
+        "ru": "В 1856 году Виктор Гюго купил дом на доход от сборника «Созерцания». Писатель сам переделывал и украшал комнаты. В 1927 году его потомки передали дом городу Парижу. У собственника и здания разные точки на карте.",
+        "en": "Victor Hugo bought this house in 1856 with the proceeds of Les Contemplations. He designed and decorated its rooms. In 1927 his descendants gave the house to the City of Paris. Owner and building occupy different points on the map."
+      },
+      "grade": "S",
+      "links": [
+        "letters-hugo",
+        "letters-hauteville",
+        "letters-miserables",
+        "letters-lookout"
+      ],
+      "sources": [
+        "institutions-src-hugo",
+        "institutions-src-hugo-2",
+        "institutions-geo-hugo"
+      ],
+      "geo": {
+        "lat": 49.4513,
+        "lon": -2.53766,
+        "precision": "building",
+        "grade": "S"
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "institutions-saint-lazare",
+      "title": {
+        "ru": "Вокзал Сен-Лазар",
+        "en": "Gare Saint-Lazare"
+      },
+      "text": {
+        "ru": "Парижский вокзал, где Моне попросил разрешения работать. На плане отмечен комплекс. Место мольберта менялось от холста к холсту.",
+        "en": "Monet asked for permission to work in this Paris station. The pin marks the complex. His viewpoint changed across the series."
+      },
+      "sources": [
+        "institutions-src-pushkin-museum-3",
+        "institutions-geo-saint-lazare"
+      ],
+      "links": [
+        "institutions-rail"
+      ],
+      "address": "Paris, Gare Saint-Lazare, rue Saint-Lazare",
+      "geo": {
+        "lat": 48.87703,
+        "lon": 2.32503,
+        "precision": "site",
+        "grade": "S"
+      },
+      "grade": "S"
+    },
+    {
+      "id": "institutions-lux",
+      "title": {
+        "ru": "Люксембургский музей",
+        "en": "Musée du Luxembourg"
+      },
+      "text": {
+        "ru": "В 1896 году музей получил «Вокзал Сен-Лазар» из завещанного государству собрания Кайботта.",
+        "en": "The 1896 allocation brought Monet’s La Gare Saint-Lazare to the museum through the Caillebotte bequest."
+      },
+      "sources": [
+        "institutions-src-pushkin-museum-3",
+        "institutions-geo-lux"
+      ],
+      "links": [
+        "institutions-rail"
+      ],
+      "address": "Paris, 19 rue de Vaugirard",
+      "geo": {
+        "lat": 48.84825,
+        "lon": 2.33443,
+        "precision": "site",
+        "grade": "S"
+      },
+      "grade": "S"
+    },
+    {
+      "id": "institutions-jeu",
+      "title": {
+        "ru": "Же-де-Пом",
+        "en": "Jeu de Paume"
+      },
+      "text": {
+        "ru": "В музейной истории «Вокзала Сен-Лазар» эта точка отмечает галерею Лувра в 1947–1986 годах.",
+        "en": "In the history of La Gare Saint-Lazare, this pin marks the Louvre’s gallery between 1947 and 1986."
+      },
+      "sources": [
+        "institutions-src-pushkin-museum-3",
+        "institutions-geo-jeu"
+      ],
+      "links": [
+        "institutions-rail"
+      ],
+      "address": "Paris, jardin des Tuileries, place de la Concorde",
+      "geo": {
+        "lat": 48.86582,
+        "lon": 2.32408,
+        "precision": "building",
+        "grade": "S"
+      },
+      "grade": "S"
+    },
+    {
+      "id": "institutions-monceau",
+      "title": {
+        "ru": "Парк Монсо",
+        "en": "Parc Monceau"
+      },
+      "text": {
+        "ru": "Моне возвращался в парк. Каталог Метрополитен-музея связывает виды 1876 и 1878 годов по зданию слева. Координаты показывают мотив, точная позиция художника неизвестна.",
+        "en": "Monet kept returning here. The Met connects views from 1876 and 1878 through a building on the left. The pin identifies the motif, while the painter’s exact position remains uncertain."
+      },
+      "sources": [
+        "institutions-src-parc-diff",
+        "institutions-geo-monceau"
+      ],
+      "links": [
+        "institutions-parc"
+      ],
+      "address": "Paris, boulevard de Courcelles",
+      "geo": {
+        "lat": 48.87893,
+        "lon": 2.30863,
+        "precision": "site",
+        "grade": "S"
+      },
+      "grade": "S"
+    }
+  ],
+  "actors": [
+    {
+      "id": "institutions-caillebotte",
+      "title": {
+        "ru": "Гюстав Кайботт",
+        "en": "Gustave Caillebotte"
+      },
+      "role": "patron",
+      "text": {
+        "ru": "В 1878 году Кайботт заплатил Моне за вокзал 685 франков. Через восемнадцать лет государство приняло эту картину по завещанию покупателя.",
+        "en": "In 1878 Caillebotte paid Monet 685 francs for the station painting. Eighteen years later the French state accepted the work through his bequest."
+      },
+      "grade": "V",
+      "links": [
+        "art-monet",
+        "institutions-rail",
+        "institutions-lux"
+      ],
+      "sources": [
+        "institutions-src-pushkin-museum-3"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "institutions-rail",
+      "title": {
+        "ru": "Вокзал Сен-Лазар",
+        "en": "La Gare Saint-Lazare"
+      },
+      "text": {
+        "ru": "Из-за облаков пара хуже видны дальние дома, чем металл крыши. В серии много видов вокзала. Ищите горизонтальное полотно 75 × 105 см с подписью Моне справа внизу.",
+        "en": "Steam softens the distant buildings while the iron roof remains distinct. Among the station views, look for the horizontal canvas measuring 75 × 105 cm, signed at lower right."
+      },
+      "grade": "V",
+      "medium": "painting",
+      "date": {
+        "year": 1877
+      },
+      "inventory": "RF 2775",
+      "otherInventory": [
+        "INV 363"
+      ],
+      "holder": "inst-orsay",
+      "catalog": "institutions-src-pushkin-museum-3",
+      "creation": "institutions-saint-lazare",
+      "creationPrecision": "site",
+      "links": [
+        "art-monet",
+        "institutions-caillebotte",
+        "institutions-trail-rail"
+      ],
+      "sources": [
+        "institutions-src-pushkin-museum-3"
+      ],
+      "gaps": {
+        "ru": "Зал в просмотренной записи не указан. Точки мольберта и сделки не локализованы.",
+        "en": "The record consulted gives no room number. Easel and transaction locations are unresolved."
+      }
+    },
+    {
+      "id": "institutions-parc",
+      "title": {
+        "ru": "Парк Монсо",
+        "en": "The Parc Monceau"
+      },
+      "text": {
+        "ru": "У Моне шесть видов парка. В Метрополитен-музее дом слева позволяет связать два из них. Вид 1876 года, № 59.206, показывали в 1877-м. Этот холст, № 59.142, написан только год спустя.",
+        "en": "Monet made six views of the park. A house on the left links two versions in The Met. The 1876 painting, 59.206, was exhibited in 1877. The present work, 59.142, dates from the following year."
+      },
+      "grade": "V",
+      "medium": "painting",
+      "date": {
+        "year": 1878
+      },
+      "inventory": "59.142",
+      "holder": "inst-met",
+      "catalog": "institutions-src-parc",
+      "creation": "institutions-monceau",
+      "creationPrecision": "motif-only",
+      "links": [
+        "art-monet",
+        "institutions-trail-parc"
+      ],
+      "sources": [
+        "institutions-src-parc",
+        "institutions-src-parc-diff",
+        "institutions-src-parc-tour"
+      ],
+      "display": {
+        "place": "inst-met",
+        "room": "818",
+        "status": "published-listing",
+        "live": false,
+        "sources": [
+          "institutions-src-parc",
+          "institutions-src-parc-tour"
+        ]
+      },
+      "gaps": {
+        "ru": "Ранние владельцы, первый показ, перемещения между изъятием и возвратом и продавец 1959 года требуют отдельной сверки. Привязка к парку обозначает мотив.",
+        "en": "Early owners, the first exhibition, moves between seizure and return and the 1959 seller await verification. The park is a motif reference."
+      }
+    },
+    {
+      "id": "institutions-codex",
+      "title": {
+        "ru": "Остромирово Евангелие. Рукопись",
+        "en": "Ostromir Gospel, manuscript"
+      },
+      "text": {
+        "ru": "Откройте последний лист. В записи на обеих его сторонах диакон Григорий оставил даты работы. Все 294 листа составляют рукописный кодекс, у которого в Петербурге свой шифр.",
+        "en": "Turn to the last leaf. Deacon Gregory recorded the dates of his work in a note spanning both sides. The 294 leaves belong to a manuscript codex with its own St Petersburg shelfmark."
+      },
+      "grade": "V",
+      "medium": "manuscript",
+      "date": {
+        "year": 1056,
+        "endYear": 1057
+      },
+      "inventory": "F.п.I.5",
+      "holder": "inst-nlr",
+      "catalog": "institutions-src-nlr-3",
+      "links": [
+        "institutions-print",
+        "institutions-trail-codex"
+      ],
+      "sources": [
+        "institutions-src-nlr-3",
+        "institutions-src-ostromir",
+        "institutions-src-ostromir-unesco"
+      ]
+    },
+    {
+      "id": "institutions-print",
+      "title": {
+        "ru": "Остромирово Евангелие. Издание А. Х. Востокова",
+        "en": "Ostromir Gospel, A. Kh. Vostokov edition"
+      },
+      "text": {
+        "ru": "На титуле стоят XI век и год выхода из печати, 1843-й. Издатель добавил греческий текст и грамматические объяснения. В РГБ книга хранится в нескольких экземплярах. Выбран один шифр.",
+        "en": "The title page points to the eleventh century and to publication in 1843. The editor supplied Greek text and grammatical notes. The Russian State Library lists several copies. One shelfmark is selected here."
+      },
+      "grade": "V",
+      "medium": "book",
+      "date": {
+        "year": 1843
+      },
+      "inventory": "FB Z 31/38",
+      "holder": "inst-rsl",
+      "catalog": "institutions-src-print",
+      "links": [
+        "institutions-codex",
+        "inst-nlr"
+      ],
+      "sources": [
+        "institutions-src-print",
+        "institutions-src-ostromir-unesco"
+      ]
+    },
+    {
+      "id": "institutions-leaf",
+      "title": {
+        "ru": "Уильям Тёрнер. Лист из альбома Smaller Fonthill",
+        "en": "J. M. W. Turner, leaf from the Smaller Fonthill Sketchbook"
+      },
+      "text": {
+        "ru": "На листе видны лодка и подъёмные механизмы. Куратор поставил вопросительный знак и после описания причала, и после имени предполагаемого владельца Джона Рёскина. Уверенно назван даритель, Александр Джозеф Финберг.",
+        "en": "The sheet shows a boat and lifting gear. The catalogue places question marks by both the quay and a possible former owner, John Ruskin. It identifies Alexander Joseph Finberg as the donor."
+      },
+      "grade": "S",
+      "medium": "drawing",
+      "inventory": "1946,1109.4",
+      "holder": "inst-british-museum",
+      "catalog": "institutions-src-leaf",
+      "links": [
+        "art-turner"
+      ],
+      "sources": [
+        "institutions-src-leaf"
+      ],
+      "gaps": {
+        "ru": "Точная дата и место рисунка не установлены по этой описи.",
+        "en": "This inventory does not establish a precise drawing date or location."
+      }
+    }
+  ],
+  "provenance_trails": [
+    {
+      "id": "institutions-trail-rail",
+      "artifact": "institutions-rail",
+      "title": {
+        "ru": "Как вокзал путешествовал",
+        "en": "The station that travelled"
+      },
+      "text": {
+        "ru": "Каталог Орсе разделяет историю собрания и выставки. Показ в Москве оставил след в списке экспозиций, сохранив принадлежность полотна французскому государству.",
+        "en": "Orsay separates collection history from exhibitions. The Moscow showing appears in the exhibition list while the French state retained title."
+      },
+      "grade": "V",
+      "sources": [
+        "institutions-src-pushkin-museum-3"
+      ],
+      "links": [
+        "art-monet",
+        "institutions-caillebotte",
+        "inst-pushkin-museum",
+        "inst-orsay"
+      ],
+      "steps": [
+        {
+          "type": "creation",
+          "date": {
+            "year": 1877
+          },
+          "place": "institutions-saint-lazare",
+          "title": {
+            "ru": "Под сводом вокзала",
+            "en": "Under the station roof"
+          },
+          "text": {
+            "ru": "Моне добился доступа на вокзал и работал с разных точек. Угол обзора отдельного полотна требует проверки.",
+            "en": "Monet arranged access to the station and worked from several viewpoints. The exact viewpoint of this canvas needs checking."
+          },
+          "grade": "V",
+          "sources": [
+            "institutions-src-pushkin-museum-3"
+          ]
+        },
+        {
+          "type": "exhibition",
+          "date": {
+            "year": 1877
+          },
+          "place": "collectors-paris",
+          "title": {
+            "ru": "Париж, номер 97",
+            "en": "Paris, no. 97"
+          },
+          "text": {
+            "ru": "В перечне выставок Орсе картина отмечена под номером 97 на третьей выставке импрессионистов.",
+            "en": "Orsay lists the canvas as number 97 in the third Impressionist exhibition."
+          },
+          "grade": "V",
+          "sources": [
+            "institutions-src-pushkin-museum-3"
+          ]
+        },
+        {
+          "type": "acquisition",
+          "date": {
+            "ns": "1878-03-10"
+          },
+          "place": null,
+          "title": {
+            "ru": "Покупка у автора",
+            "en": "Bought from the artist"
+          },
+          "text": {
+            "ru": "Кайботт купил полотно у Моне за 685 франков. Каталог ссылается на посмертную опись покупателя. Адрес сделки не установлен.",
+            "en": "Caillebotte paid Monet 685 francs. The catalogue cites the purchaser’s estate inventory. No sale address has been established."
+          },
+          "grade": "V",
+          "sources": [
+            "institutions-src-pushkin-museum-3"
+          ]
+        },
+        {
+          "type": "exhibition",
+          "date": {
+            "year": 1886
+          },
+          "place": null,
+          "title": {
+            "ru": "Нью-Йорк, номер 203",
+            "en": "New York, no. 203"
+          },
+          "text": {
+            "ru": "National Academy of Design показала холст на выставке парижских импрессионистов. Точный исторический адрес зала не установлен.",
+            "en": "The National Academy of Design showed the work in an exhibition of Paris Impressionists. Its exact historic gallery address is unresolved."
+          },
+          "grade": "V",
+          "sources": [
+            "institutions-src-pushkin-museum-3"
+          ]
+        },
+        {
+          "type": "bequest",
+          "date": {
+            "year": 1896
+          },
+          "place": "institutions-lux",
+          "title": {
+            "ru": "Государство принимает дар",
+            "en": "State acceptance"
+          },
+          "text": {
+            "ru": "После смерти Кайботта государство приняло завещанное полотно в 1896 году и передало его Люксембургскому музею.",
+            "en": "In 1896 France accepted the painting under Caillebotte’s will and allocated it to the Musée du Luxembourg."
+          },
+          "grade": "V",
+          "sources": [
+            "institutions-src-pushkin-museum-3"
+          ]
+        },
+        {
+          "type": "transfer",
+          "date": {
+            "year": 1929
+          },
+          "place": "inst-louvre",
+          "title": {
+            "ru": "Лувр",
+            "en": "Louvre"
+          },
+          "text": {
+            "ru": "С 1929 года полотно числилось в Лувре.",
+            "en": "The Louvre held the painting from 1929."
+          },
+          "grade": "V",
+          "sources": [
+            "institutions-src-pushkin-museum-3"
+          ]
+        },
+        {
+          "type": "transfer",
+          "date": {
+            "year": 1947
+          },
+          "place": "institutions-jeu",
+          "title": {
+            "ru": "Галерея в Тюильри",
+            "en": "Gallery in the Tuileries"
+          },
+          "text": {
+            "ru": "Запись указывает галерею Же-де-Пом в составе Лувра.",
+            "en": "The record identifies the Jeu de Paume gallery as part of the Louvre."
+          },
+          "grade": "V",
+          "sources": [
+            "institutions-src-pushkin-museum-3"
+          ]
+        },
+        {
+          "type": "exhibition",
+          "date": {
+            "year": 1971
+          },
+          "place": "inst-pushkin-museum",
+          "title": {
+            "ru": "Москва, номер 56",
+            "en": "Moscow, no. 56"
+          },
+          "text": {
+            "ru": "ГМИИ принял полотно на выставке французской живописи. Номер 56 относится к показу, RF 2775 к музейному учёту.",
+            "en": "The Pushkin Museum hosted the work in a French painting exhibition. Number 56 identifies the exhibit, RF 2775 the museum record."
+          },
+          "grade": "V",
+          "sources": [
+            "institutions-src-pushkin-museum-3"
+          ]
+        },
+        {
+          "type": "transfer",
+          "date": {
+            "year": 1986
+          },
+          "place": "inst-orsay",
+          "title": {
+            "ru": "Новый музей в бывшем вокзале",
+            "en": "A museum in a former station"
+          },
+          "text": {
+            "ru": "Картину передали Орсе. Получается пара вокзалов, один внутри картины и другой вокруг неё.",
+            "en": "The painting was allocated to Orsay. One station sits inside the picture, another surrounds it."
+          },
+          "grade": "V",
+          "sources": [
+            "institutions-src-pushkin-museum-3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "institutions-trail-parc",
+      "artifact": "institutions-parc",
+      "title": {
+        "ru": "Изъятие и реституция «Парка Монсо»",
+        "en": "Seizure and restitution of The Parc Monceau"
+      },
+      "text": {
+        "ru": "Цепочка начинается с парижского мотива. Музей документирует изъятие и возврат семье. Без данных о промежуточных владельцах этот маршрут остаётся открытым.",
+        "en": "The chain begins with a Paris motif. The museum documents seizure and return to the family. Gaps in ownership keep this itinerary open."
+      },
+      "grade": "S",
+      "links": [
+        "art-monet",
+        "inst-met"
+      ],
+      "sources": [
+        "institutions-src-parc",
+        "institutions-src-parc-diff",
+        "institutions-src-parc-tour"
+      ],
+      "steps": [
+        {
+          "type": "motif",
+          "date": {
+            "year": 1878
+          },
+          "place": "institutions-monceau",
+          "title": {
+            "ru": "Другой вид парка",
+            "en": "Another view of the park"
+          },
+          "text": {
+            "ru": "Дом виден на двух холстах. Выставочная запись 1877 года относится к картине 59.206.",
+            "en": "The building appears in two works. The exhibition entry for 1877 belongs to 59.206."
+          },
+          "grade": "V",
+          "sources": [
+            "institutions-src-parc-diff",
+            "institutions-src-parc"
+          ]
+        },
+        {
+          "type": "seizure",
+          "date": {
+            "year": 1940
+          },
+          "place": "collectors-paris",
+          "title": {
+            "ru": "Насильственное изъятие",
+            "en": "Forced seizure"
+          },
+          "text": {
+            "ru": "Нацисты изъяли полотно у Альфреда Линденбаума, впоследствии носившего фамилию Линдон.",
+            "en": "The Nazis seized the painting in Paris from Alfred Lindenbaum, later Lindon."
+          },
+          "grade": "V",
+          "sources": [
+            "institutions-src-parc"
+          ]
+        },
+        {
+          "type": "restitution",
+          "date": {
+            "year": 1946
+          },
+          "place": null,
+          "title": {
+            "ru": "Возвращение семье",
+            "en": "Return to the family"
+          },
+          "text": {
+            "ru": "Комиссия по возвращению художественных ценностей вернула картину семье Линдон. Место передачи остаётся открытым.",
+            "en": "The Commission de Récupération Artistique returned the work to the Lindon family. The handover location remains unresolved."
+          },
+          "grade": "V",
+          "sources": [
+            "institutions-src-parc"
+          ]
+        },
+        {
+          "type": "acquisition",
+          "date": {
+            "year": 1959
+          },
+          "place": "inst-met",
+          "title": {
+            "ru": "Покупка для Метрополитен-музея",
+            "en": "Purchase for The Met"
+          },
+          "text": {
+            "ru": "Музей указывает фонд покупки Генри Иттлсона-младшего и его супруги и год поступления, 1959.",
+            "en": "The museum credits the Mr. and Mrs. Henry Ittleson Jr. Purchase Fund and gives 1959 as the acquisition year."
+          },
+          "grade": "V",
+          "sources": [
+            "institutions-src-parc"
+          ]
+        },
+        {
+          "type": "display",
+          "place": "inst-met",
+          "title": {
+            "ru": "Проверка по залу",
+            "en": "A gallery cross-check"
+          },
+          "text": {
+            "ru": "В музейном маршруте The Monuments Men at the Met это экспонат 10 в зале 818. Перед визитом сверьтесь с текущей карточкой.",
+            "en": "In The Monuments Men at the Met it is stop 10 in Gallery 818. Check the current object page before visiting."
+          },
+          "grade": "V",
+          "sources": [
+            "institutions-src-parc-tour",
+            "institutions-src-parc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "institutions-trail-codex",
+      "artifact": "institutions-codex",
+      "title": {
+        "ru": "Пробелы в судьбе Остромирова Евангелия",
+        "en": "Gaps in the history of the Ostromir Gospel"
+      },
+      "text": {
+        "ru": "Первая надёжная опись появляется через столетия после переписки книги. Места, известные лишь предположительно, оставлены вне линии.",
+        "en": "The first reliable inventory postdates the copying of the book by centuries. Conjectural locations are left off the line."
+      },
+      "grade": "S",
+      "links": [
+        "inst-nlr",
+        "institutions-print"
+      ],
+      "sources": [
+        "institutions-src-ostromir",
+        "institutions-src-ostromir-unesco"
+      ],
+      "steps": [
+        {
+          "type": "commission",
+          "date": {
+            "year": 1056,
+            "endYear": 1057
+          },
+          "place": null,
+          "title": {
+            "ru": "Запись писца",
+            "en": "A scribe’s note"
+          },
+          "text": {
+            "ru": "Заказчик и датировка известны. Вероятное хранение в Софии Новгородской до XVIII века не опирается на непрерывную цепь документов.",
+            "en": "The patron and dates are known. There is no continuous documentary chain for the probable custody at St Sophia in Novgorod before the eighteenth century."
+          },
+          "grade": "S",
+          "sources": [
+            "institutions-src-ostromir",
+            "institutions-src-ostromir-unesco"
+          ]
+        },
+        {
+          "type": "inventory",
+          "date": {
+            "year": 1701
+          },
+          "place": "art-moscow",
+          "title": {
+            "ru": "Московская опись",
+            "en": "A Moscow inventory"
+          },
+          "text": {
+            "ru": "Кодекс упомянут в описи Воскресенской церкви Московского Кремля.",
+            "en": "An inventory places the codex at the Resurrection Church in the Moscow Kremlin."
+          },
+          "grade": "S",
+          "sources": [
+            "institutions-src-ostromir",
+            "institutions-src-ostromir-unesco"
+          ]
+        },
+        {
+          "type": "transfer",
+          "date": {
+            "year": 1720
+          },
+          "place": "art-petersburg",
+          "title": {
+            "ru": "Отправка в Петербург",
+            "en": "Sent to St Petersburg"
+          },
+          "text": {
+            "ru": "После известия об отправке рукопись надолго исчезает из поля зрения.",
+            "en": "Evidence of shipment is followed by a long documentary gap."
+          },
+          "grade": "S",
+          "sources": [
+            "institutions-src-ostromir",
+            "institutions-src-ostromir-unesco"
+          ]
+        },
+        {
+          "type": "rediscovery",
+          "date": {
+            "year": 1805
+          },
+          "place": null,
+          "title": {
+            "ru": "Среди вещей императрицы",
+            "en": "Among an empress’s possessions"
+          },
+          "text": {
+            "ru": "Яков Дружинин обнаружил книгу среди вещей покойной Екатерины II.",
+            "en": "Yakov Druzhinin found the book among the late Catherine II’s possessions."
+          },
+          "grade": "S",
+          "sources": [
+            "institutions-src-ostromir",
+            "institutions-src-ostromir-unesco"
+          ]
+        },
+        {
+          "type": "deposit",
+          "date": {
+            "year": 1806
+          },
+          "place": "inst-nlr",
+          "title": {
+            "ru": "В Публичной библиотеке",
+            "en": "Public Library deposit"
+          },
+          "text": {
+            "ru": "По распоряжению Александра I рукопись оказалась в Императорской публичной библиотеке. В 1843 году появился печатный текст Востокова.",
+            "en": "By order of Alexander I the manuscript entered the Imperial Public Library. Vostokov’s printed text followed in 1843."
+          },
+          "grade": "S",
+          "sources": [
+            "institutions-src-ostromir",
+            "institutions-src-ostromir-unesco",
+            "institutions-src-print"
+          ]
+        }
+      ]
+    }
+  ]
+}

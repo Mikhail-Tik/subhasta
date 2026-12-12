@@ -1,0 +1,93 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {dateLabel,modules,makeAtlas,loadAtlas} from './atlas.mjs';
+
+const read = async id=>JSON.parse(await readFile(new URL(id+'.json',import.meta.url),'utf8'));
+const a=await loadAtlas(read);
+test('the catalogue links work from either end and canonical records cannot be edited',()=>{
+  for(const item of a.list()) {
+    assert.ok(Object.isFrozen(item));
+    for(const edge of a.nearby(item.id)) assert.ok(a.nearby(edge.id).includes(item));
+    for(const id of item.sources) assert.ok(a.source(id).url.startsWith('https://'));
+    for (const lang of ['ru','en']) assert.ok(item.title[lang] && item.text[lang]);
+    if(item.geo){
+      const pin=a.pin(item.id);
+      assert.deepEqual(pin.ll,[item.geo.lon,item.geo.lat]);
+      assert.equal(pin.lng,item.geo.lon);
+      assert.equal(pin.grade,item.geo.grade);
+    }
+  }
+  for (const venue of a.list('institutions')) assert.ok(a.nearby(venue.id).length,venue.id);
+  assert.throws(()=>{a.get('art-ivanov').title.ru='test';});
+});
+test('each painting has a cited, ordered route, a physical collection and a separate creation pin',()=>{
+  const paintings=a.list('artifacts').filter(o=>o.medium==='painting');
+  assert.ok(paintings.length>=18);
+  for(const p of paintings){
+    assert.ok(p.inventory && a.source(p.catalog).url,p.id);
+    assert.equal(a.kind(p.holder),'institutions',p.id);
+    assert.ok(a.pin(p.creation),p.id);
+    if(p.creationGrade==='U')assert.equal(a.stops(p.id)[0].pin.grade,'U');
+    const trails=a.nearby(p.id,'provenance_trails').filter(t=>t.artifact===p.id);
+    assert.equal(trails.length,1,p.id);
+    assert.ok(a.stops(trails[0].id).length>=2,p.id);
+    assert.notEqual(p.display?.live,true);
+  }
+});
+test('two haystacks, two museums, no invented sale price',()=>{
+  assert.equal(a.search('Ж-3398','ru','artifacts')[0].id,'collectors-hay-m');
+  assert.equal(a.get('collectors-hay-m').holder,'inst-pushkin-museum');
+  assert.equal(a.get('collectors-hay-s').holder,'inst-hermitage');
+  const dispute=a.get('collectors-discrepancy').transaction;
+  assert.equal(dispute.settledAmount,null);
+  assert.equal(dispute.publishAsPrice,false);
+  assert.equal(dispute.valuesForReview.length,3);
+  assert.equal(a.get('collectors-letter').custodian,'inst-louvre');
+  assert.equal(a.get('collectors-letter').holder,'inst-orsay');
+});
+test('one year is not one day and projected dates are labelled',()=>{
+  const m=a.get('science-periodic-law'), s=a.get('state-suez');
+  assert.equal(m.date.os,'1869-02-17');
+  assert.equal(m.date.ns,'1869-03-01');
+  assert.equal(s.date.ns,'1869-11-17');
+  assert.match(dateLabel(a.get('state-ice').date,'en'),/proleptic/);
+  assert.equal(dateLabel({year:988}),'988');
+  assert.equal(dateLabel({year:1830,endYear:1833}),'1830–1833');
+  assert.equal(a.stops(s.id)[0].pin.id,'state-port-said');
+});
+test('all quests can be edited and shared without embedding teacher keys',()=>{
+  const qs=a.list('quest_hooks');
+  assert.ok(qs.length>=10);
+  for(const q of qs){
+    const d=a.compose(q.id);
+    assert.equal(q.steps.reduce((n,s)=>n+s.minutes,0),q.minutes);
+    for(const lang of ['ru','en']) {
+      assert.ok(d.view(lang,true).every(c=>c.answer && c.prompt && c.sources.length));
+      assert.ok(d.view(lang).every(c=>!Object.hasOwn(c,'answer')));
+    }
+    const pristine=d.export();
+    d.move(0,1); d.remove(0);
+    d.add('collectors-letter','Which archive stores the autograph?');
+    const json=JSON.stringify(d.export());
+    assert.ok(!json.includes('"answer"'));
+    const second=a.compose();
+    second.restore(JSON.parse(json));
+    assert.deepEqual(d.view('en'),second.view('en'));
+    assert.deepEqual(a.compose(q.id).export(),pristine);
+    assert.throws(()=>second.restore({...pristine,steps:[pristine.steps[0],{target:'invalid'}]}));
+    assert.deepEqual(d.view('ru'),second.view('ru'));
+  }
+  assert.throws(()=>a.compose().export());
+  assert.throws(()=>a.compose().add('art-ivanov','   '));
+});
+test('rejection of broken URLs, duplicate IDs, missing references and tampered templates',async()=>{
+  const docs=await Promise.all(modules.map(read));
+  const bad=fn=>{const copy=structuredClone(docs);fn(copy[0]);assert.throws(()=>makeAtlas(copy));};
+  bad(d=>{d.sources[0].url='javascript:void(0)';});
+  bad(d=>d.actors.push(d.artifacts[0]));
+  bad(d=>d.actors[0].links.push('unknown-key'));
+  const out=a.compose(a.list('quest_hooks')[0].id).export();
+  out.steps[0].index=999;
+  assert.throws(()=>a.compose().restore(out));
+});

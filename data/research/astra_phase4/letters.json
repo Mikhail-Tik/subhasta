@@ -1,0 +1,4333 @@
+{
+  "version": "1.0",
+  "module": "letters",
+  "sources": [
+    {
+      "id": "letters-src-lyceum",
+      "title": "Всероссийский музей А. С. Пушкина. Мемориальный Музей-Лицей",
+      "url": "https://www.museumpushkin.ru/vserossijskij_muzej_a._s._pushkina/memorialnyj_muzej-licej.html",
+      "locator": "Садовая, 2. Год основания и адрес"
+    },
+    {
+      "id": "letters-src-lyceum-day",
+      "title": "Президентская библиотека. Открыт Императорский Царскосельский лицей",
+      "url": "https://www.prlib.ru/history/619677",
+      "locator": "День в истории, 19 (31) октября 1811",
+      "accessNote": {
+        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
+        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
+      }
+    },
+    {
+      "id": "letters-src-exile",
+      "title": "Президентская библиотека. А. С. Пушкин в Михайловском",
+      "url": "https://static.prlib.ru/site_Pushkin_v_Mikhaylovskom/",
+      "locator": "Август 1824 — сентябрь 1826, произведения ссылки"
+    },
+    {
+      "id": "letters-src-godunov",
+      "title": "«Михайловское». История народа принадлежит Поэту",
+      "url": "https://www.pushkinland.ru/2018/exh/exh25/exhf267.php",
+      "locator": "К двухсотлетию трагедии. Замыслы конца 1824 и начала 1825 года"
+    },
+    {
+      "id": "letters-src-godunov-edition",
+      "title": "РГБ. Пушкин, Борис Годунов. СПб., 1831",
+      "url": "https://search.rsl.ru/ru/record/01003558539",
+      "locator": "Запись 01003558539. Экземпляр РНБ Пушкин/2-Б-82-1, без обложки"
+    },
+    {
+      "id": "letters-src-boldino",
+      "title": "Музей-заповедник «Болдино». Болдинская осень, день за днём",
+      "url": "https://boldinomuzey.ru/index.php/home/about-pooshkin/boldinskaya-osen/607-30-oktyabrya-1830-goda",
+      "locator": "30 октября 1830 по ст. ст. (11 ноября по н. ст.), работа над циклом и первое издание"
+    },
+    {
+      "id": "letters-src-boldino-place",
+      "title": "Музей-заповедник «Болдино». Контакты",
+      "url": "https://boldinomuzey.ru/index.php/info/contacts-3",
+      "locator": "Большое Болдино, Пушкинская, 144"
+    },
+    {
+      "id": "letters-src-last",
+      "title": "Всероссийский музей А. С. Пушкина. Мемориальная квартира",
+      "url": "https://www.museumpushkin.ru/vserossijskij_muzej_a._s._pushkina/muzej-kvartira_a.s.pushkina.html",
+      "locator": "Дом Волконских, кабинет и последние дни поэта",
+      "accessNote": {
+        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
+        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
+      }
+    },
+    {
+      "id": "letters-src-duel",
+      "title": "Президентская библиотека. Родился Александр Пушкин",
+      "url": "https://www.prlib.ru/history/619292",
+      "locator": "Поединок, 27 января (8 февраля) 1837",
+      "accessNote": {
+        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
+        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
+      }
+    },
+    {
+      "id": "letters-src-memorial",
+      "title": "Всероссийский музей А. С. Пушкина. Память места",
+      "url": "https://www.museumpushkin.ru/pamyat_mesta/",
+      "locator": "Рассказ о поездке Данзаса и Исакова в 1858 году",
+      "accessNote": {
+        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
+        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
+      }
+    },
+    {
+      "id": "letters-src-plaque",
+      "title": "Музей городской скульптуры. Мемориальная доска М. Ю. Лермонтову",
+      "url": "https://gmgs.ru/post/18581",
+      "locator": "Садовая, 61. Надпись и обстоятельства демонтажа"
+    },
+    {
+      "id": "letters-src-caucasus",
+      "title": "Культура.РФ. Музей-заповедник М. Ю. Лермонтова в Пятигорске",
+      "url": "https://www.culture.ru/institutes/10306/gosudarstvennyi-muzei-zapovednik-m-yu-lermontova-v-pyatigorske",
+      "locator": "Последние месяцы жизни в 1841 году",
+      "accessNote": {
+        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
+        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
+      }
+    },
+    {
+      "id": "letters-src-cottage",
+      "title": "Домик Лермонтова. Контакты",
+      "url": "https://lermontovdomik.ru/kontakty/",
+      "locator": "Пятигорск, ул. Лермонтова, 4"
+    },
+    {
+      "id": "letters-src-inspector",
+      "title": "Александринский театр. Ревизор",
+      "url": "https://collection.alexandrinsky.ru/entity/SPEKTACL/3625081",
+      "locator": "Спектакль 3625081. Дата премьеры, роли и исполнители"
+    },
+    {
+      "id": "letters-src-alex",
+      "title": "Александринский театр. Адреса и проезд",
+      "url": "https://alexandrinsky.ru/vizit-v-teatr/adresa-i-proezd/",
+      "locator": "Основная сцена, площадь Островского, 6"
+    },
+    {
+      "id": "letters-src-rome",
+      "title": "Roma Capitale. Artists’ homes in Rome",
+      "url": "https://www.turismoroma.it/en/page/%E2%80%9Chomes%E2%80%9D-artists-rome",
+      "locator": "Via Sistina, 126"
+    },
+    {
+      "id": "letters-src-gogol",
+      "title": "Дом Гоголя. Гоголь и Рим",
+      "url": "https://www.domgogolya.ru/recital/21445/",
+      "locator": "Работа над первым томом поэмы во время нескольких приездов"
+    },
+    {
+      "id": "letters-src-souls",
+      "title": "Дом Гоголя. Прижизненные издания Н. В. Гоголя",
+      "url": "https://www.domgogolya.ru/exhibitions/20629/",
+      "locator": "М. П. Погодин, типография и тираж 1842 года"
+    },
+    {
+      "id": "letters-src-spasskoe",
+      "title": "Спасское-Лутовиново. И. С. Тургенев в Спасском",
+      "url": "https://spasskoye-lutovinovo.ru/i-s-turgenev/i-s-turgenev-v-spasskom-lutovinove/",
+      "locator": "Хронология, 1852–1853",
+      "accessNote": {
+        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
+        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
+      }
+    },
+    {
+      "id": "letters-src-hunter",
+      "title": "РГБ. Тургенев, Записки охотника. Ч. 1. СПб., 1852",
+      "url": "https://search.rsl.ru/ru/record/01003600027",
+      "locator": "Запись 01003600027, 314 с., FB F 91/5"
+    },
+    {
+      "id": "letters-src-paris",
+      "title": "Президентская библиотека. К 205-летию И. С. Тургенева",
+      "url": "https://www.prlib.ru/sites/default/files/u535/205_let_so_dnya_rozhdeniya_i.s._turgeneva.pdf#page=9",
+      "locator": "Слайд 9. Виардо и переезд в Париж в 1870-е годы"
+    },
+    {
+      "id": "letters-src-bougival",
+      "title": "Ministère de la Culture. Chalet d’Ivan Tourgueniev et pavillon Viardot",
+      "url": "https://pop.culture.gouv.fr/notice/merimee/PA00087380",
+      "locator": "Mérimée PA00087380. Adresse et habitant célèbre"
+    },
+    {
+      "id": "letters-src-bougival-map",
+      "title": "Route des maisons d’écrivains. Ivan Tourguéniev",
+      "url": "https://www.routecrivains.fr/ecrivains/en/ivan-tourgueniev/",
+      "locator": "Bougival, 16 rue Ivan Tourguéniev, GPS"
+    },
+    {
+      "id": "letters-src-dostoevsky",
+      "title": "Президентская библиотека. Ф. М. Достоевский, к 200-летию со дня рождения",
+      "url": "https://www.prlib.ru/sites/default/files/u535/f._m._dostoevskiy_k_200-letiyu_so_dnya_rozhdeniya.pdf#page=11",
+      "locator": "Слайд 11. 22 декабря 1849 по ст. ст. / 3 января 1850 по н. ст."
+    },
+    {
+      "id": "letters-src-semyonov",
+      "title": "Энциклопедия Санкт-Петербурга. Пионерская площадь",
+      "url": "https://encspb.ru/object/2804005163?dv=1000000000&lc=ru",
+      "locator": "Границы бывшего плаца Семёновского полка"
+    },
+    {
+      "id": "letters-src-omsk",
+      "title": "Музей Достоевского. Омск",
+      "url": "https://www.md.spb.ru/dostoevskij/drugie_muzei_pisatelya/omsk/",
+      "locator": "Четыре года в остроге, описание казармы"
+    },
+    {
+      "id": "letters-src-dost-years",
+      "title": "Музей Достоевского. Хронология жизни и творчества",
+      "url": "https://md.spb.ru/dostoevskij/biografiya/",
+      "locator": "Омский острог, 1850–1854. В годовой хронологии есть разночтение по дню инсценировки казни"
+    },
+    {
+      "id": "letters-src-crime",
+      "title": "Президентская библиотека. Преступление и наказание, первая публикация",
+      "url": "https://www.prlib.ru/section/1326343",
+      "locator": "Русский вестник, т. 61, № 1/2, 1866. Часть I, главы I–VII, с. 35–120, сканы 37–122",
+      "accessNote": {
+        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
+        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
+      }
+    },
+    {
+      "id": "letters-src-tour",
+      "title": "Музей Достоевского. Петербург в романе «Преступление и наказание»",
+      "url": "https://www.md.spb.ru/posetitelyam/ekskursii/ulichnye_ekskursii_po_peterburgu_dostoevskogo/peterburg_v_romane_prestuplenie_i_nakazanie/",
+      "locator": "Экскурсия по Сенной, Столярному переулку и адресам героев, 730 шагов"
+    },
+    {
+      "id": "letters-src-map",
+      "title": "Погружаясь в мир Достоевского. Маршрут по Петербургу",
+      "url": "https://sammk.ru/wp-content/uploads/2025/01/%D0%9F%D0%BE%D0%B3%D1%80%D1%83%D0%B6%D0%B0%D1%8F%D1%81%D1%8C-%D0%B2-%D0%BC%D0%B8%D1%80-min-1.pdf#page=27",
+      "locator": "Лист PDF 27, пункты 1, 5, 8. Литературные адреса имеют статус гипотезы"
+    },
+    {
+      "id": "letters-src-rask-map",
+      "title": "Яндекс Карты. Гражданская улица, 19",
+      "url": "https://yandex.com/maps/2/saint-petersburg/house/Z0kYdQZgQEECQFtjfXVzdnRqZg%3D%3D/",
+      "locator": "Центр современного здания, без литературной атрибуции",
+      "accessNote": {
+        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
+        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
+      }
+    },
+    {
+      "id": "letters-src-pawn-map",
+      "title": "Яндекс Карты. Набережная канала Грибоедова, 104",
+      "url": "https://yandex.tj/maps/2/saint-petersburg/house/naberezhnaya_kanala_griboyedova_104/Z0kYdQdjSUwDQFtjfXVzdXRiZg%3D%3D/",
+      "locator": "Центр современного здания, без литературной атрибуции"
+    },
+    {
+      "id": "letters-src-sev",
+      "title": "Государственный музей Л. Н. Толстого. Толстой на бастионах Севастополя",
+      "url": "https://tolstoymuseum.ru/news/2025/02/10/76368/",
+      "locator": "Четвёртый бастион и «Севастопольские рассказы»"
+    },
+    {
+      "id": "letters-src-beginnings",
+      "title": "Государственный музей Л. Н. Толстого. Пятнадцать начал романа «Война и мир»",
+      "url": "https://tolstoymuseum.ru/news/2025/09/25/80115/",
+      "locator": "Работа в 1863–1869 годах, участие Софьи Андреевны"
+    },
+    {
+      "id": "letters-src-chronicle",
+      "title": "Лев Толстой. Краткая канва жизни и творчества",
+      "url": "https://old.tolstoy.ru/way/html/kanva.html",
+      "locator": "1867, 1867–1869 и 1873–1877",
+      "accessNote": {
+        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
+        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
+      }
+    },
+    {
+      "id": "letters-src-house",
+      "title": "Музей «Ясная Поляна». Дом Л. Н. Толстого",
+      "url": "https://www.ypmuseum.ru/object/dom-ln-tolstogo?lang=ru",
+      "locator": "Правый флигель и кабинет, в котором создана «Анна Каренина»"
+    },
+    {
+      "id": "letters-src-war",
+      "title": "РГБ. Л. Н. Толстой, Война и мир. Москва, Т. Рис, 1868–1869",
+      "url": "https://search.rsl.ru/ru/record/01003850999",
+      "locator": "Запись 01003850999. Т. 4, 1868, 336 с., MK МК XII.А.7 / 8"
+    },
+    {
+      "id": "letters-src-anna",
+      "title": "РГБ. Л. Н. Толстой, Анна Каренина. Москва, 1878",
+      "url": "https://search.rsl.ru/ru/record/01008862634",
+      "locator": "Запись 01008862634. Т. 2, ч. 3–5, 493 с., FB W 510/697"
+    },
+    {
+      "id": "letters-src-sakhalin",
+      "title": "Президентская библиотека. А. П. Чехов. К 160-летию со дня рождения",
+      "url": "https://www.prlib.ru/sites/default/files/u535/a._p._chehov_k_160_letiyu_so_dnya_rozhdeniya-2.pdf#page=4",
+      "locator": "Слайд 4, поездка на Сахалин и перепись в 1890 году"
+    },
+    {
+      "id": "letters-src-return",
+      "title": "ИМЛИ РАН. Литературное наследство, т. 87. К истории работы над «Островом Сахалином»",
+      "url": "https://old-imli.imli.ru/old.old.imli.ru/litnasledstvo/Tom%2087/LN87_18_%D0%9A%20%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D0%B8.pdf#page=2",
+      "locator": "С. 264, пост Александровский, документы и фотографии"
+    },
+    {
+      "id": "letters-src-mel",
+      "title": "Музей-заповедник А. П. Чехова «Мелихово». Флигель",
+      "url": "https://chekhovmuseum.com/museum/objects/17/871?type=section",
+      "locator": "Раздел 871, работа над пьесой осенью 1895 года"
+    },
+    {
+      "id": "letters-src-cherry",
+      "title": "Музей-заповедник «Мелихово». Открытие флигеля «Чайка» после реставрации",
+      "url": "https://chekhovmuseum.com/en/news/3697",
+      "locator": "Строительство в яблоневом саду летом 1894 года"
+    },
+    {
+      "id": "letters-src-seagull",
+      "title": "Александринский театр. Чайка. Е. П. Карпов",
+      "url": "https://collection.alexandrinsky.ru/entity/SPEKTACL/3544268",
+      "locator": "Спектакль 3544268, афиша первого представления"
+    },
+    {
+      "id": "letters-src-seagull-mht",
+      "title": "МХТ имени А. П. Чехова. Чайка, 1898",
+      "url": "https://mxat.ru/repertuar/show/1898_the_seagull/",
+      "locator": "Дата премьеры по обоим стилям, создатели и исполнители"
+    },
+    {
+      "id": "letters-src-mht",
+      "title": "МХТ имени А. П. Чехова. Становление театра",
+      "url": "https://mxat.ru/o-teatre/istoriya/stanovlenie-teatra/",
+      "locator": "Встреча в «Славянском базаре» и открытие сезона 1898 года"
+    },
+    {
+      "id": "letters-src-garden",
+      "title": "Московский сад «Эрмитаж». История сада",
+      "url": "https://www.mosgorsad.ru/garden/",
+      "locator": "Каретный Ряд, 3. Первый спектакль МХТ и «Чайка»"
+    },
+    {
+      "id": "letters-src-glinka",
+      "title": "Мариинский театр. Жизнь за царя",
+      "url": "https://www.mariinsky.ru/playbill/playbill/2023/4/10/1_1900/",
+      "locator": "Поля мировой премьеры и премьеры в Мариинском театре",
+      "accessNote": {
+        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
+        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
+      }
+    },
+    {
+      "id": "letters-src-history",
+      "title": "Мариинский театр. История театра",
+      "url": "https://www.mariinsky.ru/ru/about/history/mariinsky_theatre/",
+      "locator": "Перестройка Большого театра в 1836 году и премьера Глинки",
+      "accessNote": {
+        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
+        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
+      }
+    },
+    {
+      "id": "letters-src-stone",
+      "title": "Санкт-Петербургская консерватория. История зданий",
+      "url": "https://www.conservatory.ru/sites/default/files/uploads/biblio/%D0%91%D1%83%D0%BA%D0%BB%D0%B5%D1%82%20%D0%9D%D0%9E%D0%92%D0%AB%D0%99.pdf#page=10",
+      "locator": "Лист PDF 10. Театральная площадь, 3. Сохранение фундамента и стен Большого Каменного театра"
+    },
+    {
+      "id": "letters-src-swan",
+      "title": "Электронный архив Большого театра. Лебединое озеро",
+      "url": "https://archive.bolshoi.ru/entity/BALET/103537?index=1&sa-avtlibr=3775086",
+      "locator": "Балет 103537. Дата первой постановки в Большом театре"
+    },
+    {
+      "id": "letters-src-klin",
+      "title": "Музей П. И. Чайковского. Последние гости П. И. Чайковского",
+      "url": "https://tchaikovsky.house/exhibition/poslednie-gosti-p-i-chajkovskogo/",
+      "locator": "Гостевые комнаты, Брандуков и Поплавский, 1893 год"
+    },
+    {
+      "id": "letters-src-klin-map",
+      "title": "Музей П. И. Чайковского. Контакты",
+      "url": "https://tchaikovsky.house/kontakty/contacts/",
+      "locator": "Клин, ул. Чайковского, 48"
+    },
+    {
+      "id": "letters-src-opera",
+      "title": "Мариинский театр. Борис Годунов",
+      "url": "https://www.mariinsky.ru/playbill/repertoire/opera/bg_tarkovsky1/",
+      "locator": "Мировая премьера, авторская редакция 1872 года",
+      "accessNote": {
+        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
+        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
+      }
+    },
+    {
+      "id": "letters-src-gallery",
+      "title": "Санкт-Петербургская филармония. Модест Мусоргский",
+      "url": "https://www.philharmonia.spb.ru/persons/events/4168/?past=1",
+      "locator": "Программы концертов, цикл «Картинки с выставки», «Прогулка»"
+    },
+    {
+      "id": "letters-src-five",
+      "title": "Санкт-Петербургская филармония. Милий Балакирев",
+      "url": "https://www.philharmonia.spb.ru/persons/biography/7800/",
+      "locator": "Состав и название петербургского кружка"
+    },
+    {
+      "id": "letters-src-rimsky",
+      "title": "Музей театрального и музыкального искусства. Музей-квартира Н. А. Римского-Корсакова",
+      "url": "https://theatremuseum.ru/filial/memorialnyy_muzey_kvartira_rimskogo_korsakova",
+      "locator": "Загородный проспект, 28. Жизнь в квартире с 1893 года, сохранение вещей семьёй"
+    },
+    {
+      "id": "letters-src-portrait",
+      "title": "Российский национальный музей музыки. Автографы М. П. Мусоргского",
+      "url": "https://music-museum.ru/images/naushdeyat/publications/prezentacziya-avtografyi-musorgskogo.pdf#page=3",
+      "locator": "Лист PDF 3. Портрет работы С. Ф. Александровского. КП 2704, инв. №398/II",
+      "accessNote": {
+        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
+        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
+      }
+    },
+    {
+      "id": "letters-src-byron",
+      "title": "Newstead Abbey. House & Abbey",
+      "url": "https://newsteadabbey.org.uk/house-and-abbey",
+      "locator": "Byron at the former monastic site, 1808–1814"
+    },
+    {
+      "id": "letters-src-hugo",
+      "title": "Maisons Victor Hugo. Hauteville House",
+      "url": "https://www.maisonsvictorhugo.paris.fr/en/guernesey/house",
+      "locator": "Exile on Guernsey, decoration and works written in the house"
+    },
+    {
+      "id": "letters-src-dickens",
+      "title": "Charles Dickens Museum. Who is Charles Dickens?",
+      "url": "https://dickensmuseum.com/pages/about-us",
+      "locator": "Doughty Street, 1837–1839 and Oliver Twist"
+    },
+    {
+      "id": "letters-src-letter",
+      "title": "Charles Dickens Museum. Letter to George Cruikshank",
+      "url": "https://www.collections.dickensmuseum.com/object-a401",
+      "locator": "A401. Brief description, production date, inscription and label"
+    },
+    {
+      "id": "letters-src-verne",
+      "title": "Amiens Métropole. Maison de Jules Verne",
+      "url": "https://www.amiens.fr/Vivre-a-Amiens/Tourisme/Aronnax/Etapes/etape-5/Maison-de-Jules-Verne-anglais",
+      "locator": "Aronnax, étape 5. Jules Verne’s everyday life"
+    },
+    {
+      "id": "letters-src-quarantine",
+      "title": "Президентская библиотека. Александр Пушкин и русский язык",
+      "url": "https://www.prlib.ru/news/1298722",
+      "locator": "Письма о поездке в Болдино и карантинах 1830 года",
+      "accessNote": {
+        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
+        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
+      }
+    },
+    {
+      "id": "letters-src-horse",
+      "title": "Музей-заповедник «Болдино». Болдинская осень 1833 года",
+      "url": "https://www.boldinomuzey.ru/index.php/home/about-pooshkin/letters/500-boldinskaya-osen-1833-goda",
+      "locator": "Пушкин в письмах, сочинения второй осени"
+    },
+    {
+      "id": "letters-src-flood",
+      "title": "Музей-заповедник «Болдино». Что мы знаем о «Медном всаднике»?",
+      "url": "https://boldinomuzey.ru/index.php/sobytiya-20233/sobytiya-2019/392-chto-my-znaem-o-mednom-vsadnike",
+      "locator": "Евгений и наводнение 1824 года"
+    },
+    {
+      "id": "letters-src-nikitsky",
+      "title": "Дом Гоголя. Дом Гоголя на Никитском бульваре",
+      "url": "https://www.domgogolya.ru/science/researches/1686/",
+      "locator": "Никитский бульвар, 7а. Рукопись второго тома и камин в приёмной"
+    },
+    {
+      "id": "letters-src-memoirs",
+      "title": "Library of Congress. I. Turgenev, Mémoires d’un seigneur russe. Paris, Hachette, 1854",
+      "url": "https://www.loc.gov/item/55053029/",
+      "locator": "LCCN 55053029, PG3422.Z3 C5. Translator, notes, page images",
+      "accessNote": {
+        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
+        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
+      }
+    },
+    {
+      "id": "letters-src-crimea",
+      "title": "Президентская библиотека. Лев Николаевич Толстой",
+      "url": "https://www.prlib.ru/history/1909746",
+      "locator": "Оборона Севастополя 1854–1855 годов",
+      "accessNote": {
+        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
+        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
+      }
+    },
+    {
+      "id": "letters-src-lookout",
+      "title": "Maisons Victor Hugo. Visit Hauteville House in the days of Victor Hugo",
+      "url": "https://www.maisonsvictorhugo.paris.fr/en/guernesey/house/visit-hauteville-house-days-victor-hugo",
+      "locator": "38 Hauteville, St Peter Port. The first Look-out"
+    },
+    {
+      "id": "letters-src-spasskoe-map",
+      "title": "Спасское-Лутовиново. Администрация и контакты",
+      "url": "https://spasskoye-lutovinovo.ru/administratsiya-i-kontakty/",
+      "locator": "Почтовый адрес усадьбы, Музейная, 3",
+      "accessNote": {
+        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
+        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
+      }
+    },
+    {
+      "id": "letters-src-mel-map",
+      "title": "Музей-заповедник «Мелихово». Контакты",
+      "url": "https://chekhovmuseum.com/contacts",
+      "locator": "Село Мелихово, территория музея-заповедника, дом 1"
+    },
+    {
+      "id": "letters-src-sev-map",
+      "title": "Музей обороны Севастополя. К 195-летию Н. А. Бирилёва",
+      "url": "https://sevmuseum.ru/scientific-activity/article/litsa-goroda/195-let-so-dnya-rozhdeniya-kontr-admirala-nikolaya-alekseevicha-birileva-/?ELEMENT_CODE=195-let-so-dnya-rozhdeniya-kontr-admirala-nikolaya-alekseevicha-birileva-&SECTION_CODE=litsa-goroda",
+      "locator": "Подпись к виду с третьего бастиона, исторический и современный топонимы"
+    },
+    {
+      "id": "letters-src-klin-geo",
+      "title": "Яндекс Карты. Клин, Чайковского, 48",
+      "url": "https://yandex.com/maps/10733/klin/house/ulitsa_chaykovskogo_48/Z08YcQNlT00BQFtsfX9zeXhibQ%3D%3D/gallery/",
+      "locator": "Современный дом, координатная привязка"
+    },
+    {
+      "id": "letters-src-zag-geo",
+      "title": "Яндекс Карты. Санкт-Петербург, Загородный проспект, 28",
+      "url": "https://yandex.com/maps/2/saint-petersburg/house/zagorodny_prospekt_28/Z0kYdQNgSUMOQFtjfXVzdHxjZg%3D%3D/",
+      "locator": "Современный адрес без привязки к комнате"
+    },
+    {
+      "id": "letters-src-stone-geo",
+      "title": "Яндекс Карты. Санкт-Петербург, Театральная площадь, 3",
+      "url": "https://yandex.com/maps/2/saint-petersburg/house/teatralnaya_ploshchad_3/Z0kYdA5nT0UCQFtjfXVzdHRlYw%3D%3D/",
+      "locator": "Современное здание консерватории, без контура исторической сцены"
+    },
+    {
+      "id": "letters-src-nik-geo",
+      "title": "Яндекс Карты. Москва, Никитский бульвар, 7а",
+      "url": "https://yandex.com/maps/213/moscow/house/nikitskiy_bulvar_7a/Z04Ycw5pQUYGQFtvfXt0dX1nZg%3D%3D/",
+      "locator": "Современный дом, координатная привязка"
+    },
+    {
+      "id": "letters-src-py-geo",
+      "title": "Яндекс Карты. Пятигорск, Лермонтова, 4",
+      "url": "https://yandex.com/maps/?text=44.040204%2C43.078548",
+      "locator": "Современный адрес, координатная привязка"
+    },
+    {
+      "id": "letters-src-newstead-geo",
+      "title": "Gazetteer of British Place Names. Newstead Abbey",
+      "url": "https://gazetteer.org.uk/place/Newstead_Abbey%2C_Nottinghamshire_319829",
+      "locator": "Gazetteer 319829. Lat, Long"
+    },
+    {
+      "id": "letters-src-gospel",
+      "title": "РГБ. «Евангелие Достоевского» в трёх томах",
+      "url": "https://www.rsl.ru/fondy-i-katalogi/fondy-spetsializirovannyh-otdelov/fond-rukopisey/otdel-rukopisey/evangelie-dostoevskogo-v-tryoh-tomah/",
+      "locator": "Личный архив писателя, ф. 93/I, к. 5в., ед. хр. 1. Архивный шифр, передача в Тобольске и пометы"
+    },
+    {
+      "id": "letters-src-petrsu",
+      "title": "Петрозаводский государственный университет. Евангелие Достоевского",
+      "url": "https://philolog.petrsu.ru/fmdost/Gospel/index.htm",
+      "locator": "Академический электронный проект, начальная страница"
+    },
+    {
+      "id": "letters-src-tobolsk",
+      "title": "Президентская библиотека. Ф. М. Достоевский. К 200-летию со дня рождения",
+      "url": "https://www.prlib.ru/sites/default/files/u535/f._m._dostoevskiy_k_200-letiyu_so_dnya_rozhdeniya.pdf#page=12",
+      "locator": "Слайд 12. Тобольск, подарок и Омский острог"
+    },
+    {
+      "id": "letters-src-swan-calendar",
+      "title": "Российский национальный музей музыки. «Неправильный» балет",
+      "url": "https://music-museum.ru/about/news/nepravilnyij-balet.html",
+      "locator": "Премьера в Москве по обоим стилям. Иллюстрации из «Всемирной иллюстрации», 1877, № 434, с. 340"
+    },
+    {
+      "id": "letters-src-swan-stages",
+      "title": "Мариинский театр. Лебединое озеро",
+      "url": "https://www.mariinsky.ru/playbill/playbill/2024/9/29/1_1300/",
+      "locator": "Даты постановок Рейзингера, Петипа и Иванова, Сергеева"
+    },
+    {
+      "id": "letters-src-peale",
+      "title": "The Metropolitan Museum of Art. Rembrandt Peale after Richard Westall, Lord Byron",
+      "url": "https://www.metmuseum.org/art/collection/search/899488",
+      "locator": "1825, lithograph, 23.69.4. Printer and credit line"
+    },
+    {
+      "id": "letters-src-jennings",
+      "title": "The Metropolitan Museum of Art. The Poetical Works of Lord Byron, With Photographic Illustrations by Payne Jennings",
+      "url": "https://www.metmuseum.org/art/collection/search/265873",
+      "locator": "1987.1194. Authorship, date range, medium and purchase"
+    },
+    {
+      "id": "letters-src-miserables",
+      "title": "Paris Musées. Les Misérables, Théâtre Royal, Guernesey, 6 et 7 avril 1868",
+      "url": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/les-miserables-theatre-royal-guernesey-6-et-7-avril-1868",
+      "locator": "Maison de Victor Hugo – Hauteville House. Affiche, gravure sur bois, 2017.0.4033",
+      "accessNote": {
+        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
+        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
+      }
+    },
+    {
+      "id": "letters-src-attic",
+      "title": "Paris Musées. Hauteville House, le look-out",
+      "url": "https://www.parismuseescollections.paris.fr/fr/maison-de-victor-hugo/oeuvres/hauteville-house-le-look-out-1",
+      "locator": "Maison de Victor Hugo – Hauteville House. Tirage sur papier albuminé, 3757, avant 1927",
+      "accessNote": {
+        "ru": "Текст записи сверялся по поисковому индексу сайта. Прямой просмотр при повторной проверке был ограничен. Перед показом посетителям проверьте ссылку в сети учреждения.",
+        "en": "The entry was checked in the site’s indexed text. Direct access was restricted on recheck. Test the link on the institution’s network before a public presentation."
+      }
+    },
+    {
+      "id": "letters-src-pictures",
+      "title": "San Francisco Symphony. Music Notes, Music Talks!, 2014",
+      "url": "https://www.sfsymphony.org/sanfranciscosymphony/media/library/pdfs/cfk-study-guide-14-15.pdf#page=32",
+      "locator": "P. 30, PDF 32, The Hut on Fowls’ Legs. Hartmann’s memorial exhibition and the piano suite of 1874"
+    },
+    {
+      "id": "letters-src-academy",
+      "title": "Санкт-Петербургская академия художеств имени Ильи Репина. Основные сведения",
+      "url": "https://www.artsacademy.ru/sveden/common/",
+      "locator": "Адрес основной площадки, Университетская наб., 17"
+    },
+    {
+      "id": "letters-src-kuz",
+      "title": "Ясная Поляна. Флигель Кузминских",
+      "url": "https://ypmuseum.ru/object/13?lang=ru",
+      "locator": "Объект 8. Школа 1859–1862 годов, состав ансамбля"
+    },
+    {
+      "id": "letters-src-volkonsky",
+      "title": "Ясная Поляна. Дом Волконского",
+      "url": "https://ypmuseum.ru/object/dom-volkonskogo?lang=ru",
+      "locator": "Объект 13. Мастерские, прачечная и кухня"
+    }
+  ],
+  "actors": [
+    {
+      "id": "letters-pushkin",
+      "role": "writer",
+      "title": {
+        "ru": "Александр Пушкин",
+        "en": "Alexander Pushkin"
+      },
+      "text": {
+        "ru": "На Мойке стоят письменный стол и кресло Пушкина. Чтобы найти место, где он писал о петербургском наводнении, придётся ехать за сотни километров от Невы, в Болдино.",
+        "en": "Pushkin’s desk and chair are on the Moika. The place where he wrote about the Petersburg flood lies hundreds of kilometres from the Neva, at Boldino."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-last",
+        "letters-src-horse",
+        "letters-src-flood"
+      ],
+      "links": [
+        "letters-pushkin-route",
+        "letters-boris",
+        "letters-belkin",
+        "letters-horseman",
+        "inst-pushkin-apartment",
+        "letters-lermontov"
+      ]
+    },
+    {
+      "id": "letters-lermontov",
+      "role": "writer",
+      "title": {
+        "ru": "Михаил Лермонтов",
+        "en": "Mikhail Lermontov"
+      },
+      "text": {
+        "ru": "Надпись о создании «Смерти Поэта» на Садовой пришлось снять из-за состояния дома. У доски и у адреса теперь разная история. Пятигорский домик хранит память о последних месяцах поэта.",
+        "en": "A plaque marking the writing of “Death of the Poet” came down when the façade on Sadovaya became unsafe. Plaque and house now have separate histories. A cottage in Pyatigorsk recalls the poet’s final months."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-plaque",
+        "letters-src-caucasus"
+      ],
+      "links": [
+        "letters-sadovaya",
+        "letters-pyatigorsk",
+        "letters-death-poet",
+        "letters-pushkin",
+        "art-demon"
+      ]
+    },
+    {
+      "id": "letters-gogol",
+      "role": "writer",
+      "title": {
+        "ru": "Николай Гоголь",
+        "en": "Nikolai Gogol"
+      },
+      "text": {
+        "ru": "Из римских комнат Гоголь мысленно отправлял Чичикова в российские губернии. За печать первой части взялась типография в долг, а бумагу оплатил историк Михаил Погодин.",
+        "en": "From rooms in Rome Gogol imagined Chichikov travelling through the Russian provinces. A printer extended him credit for the first volume, and the historian Mikhail Pogodin paid for paper."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-gogol",
+        "letters-src-souls",
+        "letters-src-rome"
+      ],
+      "links": [
+        "letters-inspector",
+        "letters-souls",
+        "letters-rome",
+        "letters-nikitsky",
+        "art-appearance"
+      ]
+    },
+    {
+      "id": "letters-turgenev",
+      "role": "writer",
+      "title": {
+        "ru": "Иван Тургенев",
+        "en": "Ivan Turgenev"
+      },
+      "text": {
+        "ru": "Возьмите «Записки охотника» и откройте французский титульный лист. В переводе Эрнеста Шаррьера на первое место вынесен русский помещик. Книга попала в Париж задолго до переезда туда Тургенева вслед за Виардо.",
+        "en": "Open the French title page of A Sportsman’s Sketches. Ernest Charrière puts a Russian landowner in the title. The book reached Paris well before Turgenev followed the Viardots there."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-hunter",
+        "letters-src-memoirs",
+        "letters-src-paris"
+      ],
+      "links": [
+        "letters-hunter",
+        "letters-memoirs",
+        "letters-spasskoe",
+        "letters-paris",
+        "letters-bougival"
+      ]
+    },
+    {
+      "id": "letters-dostoevsky",
+      "role": "writer",
+      "title": {
+        "ru": "Фёдор Достоевский",
+        "en": "Fyodor Dostoevsky"
+      },
+      "text": {
+        "ru": "В биографии есть плац и омская казарма, в романе — Сенная и улицы с усечёнными названиями. Указать точку на карте в каждом из этих случаев означает решить разную задачу.",
+        "en": "The biography places him on a parade ground and in an Omsk barrack. The novel gives us Sennaya and abbreviated street names. Each pin on this map makes a different kind of claim."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-dostoevsky",
+        "letters-src-omsk",
+        "letters-src-tour"
+      ],
+      "links": [
+        "letters-parade",
+        "letters-omsk",
+        "letters-crime",
+        "letters-walk-45",
+        "inst-dostoevsky",
+        "art-dostoevsky",
+        "letters-gospel-trail"
+      ]
+    },
+    {
+      "id": "letters-tolstoy",
+      "role": "writer",
+      "title": {
+        "ru": "Лев Толстой",
+        "en": "Leo Tolstoy"
+      },
+      "text": {
+        "ru": "За стенами севастопольского бастиона Толстой узнал осаду как участник. Годы спустя он приехал на Бородинское поле уже как романист, чтобы представить бой, которого сам не видел.",
+        "en": "Tolstoy knew the siege of Sevastopol firsthand. Years later he went to Borodino as a novelist, trying to imagine a battle he had never seen."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-sev",
+        "letters-src-chronicle"
+      ],
+      "links": [
+        "letters-sevastopol",
+        "letters-war-peace",
+        "letters-anna",
+        "inst-yasnaya",
+        "letters-tolstaya",
+        "letters-tolstoy-route"
+      ]
+    },
+    {
+      "id": "letters-tolstaya",
+      "role": "other",
+      "title": {
+        "ru": "Софья Толстая",
+        "en": "Sophia Tolstaya"
+      },
+      "text": {
+        "ru": "Рукописи «Войны и мира» уходили в издательство в копиях, сделанных в том числе Софьей Андреевной. Почерк на листе позволяет увидеть работу, которая исчезает за печатной строкой.",
+        "en": "Sophia copied manuscripts of War and Peace for the publisher. A hand on a manuscript page can reveal labour that disappears from the printed line."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-beginnings"
+      ],
+      "links": [
+        "letters-tolstoy",
+        "letters-war-peace",
+        "inst-yasnaya"
+      ]
+    },
+    {
+      "id": "letters-chekhov",
+      "role": "writer",
+      "title": {
+        "ru": "Антон Чехов",
+        "en": "Anton Chekhov"
+      },
+      "text": {
+        "ru": "На Сахалине Чехов собирал сведения о людях, попавших на каторгу. В Мелихове между яблонями стоял его рабочий флигель. Там завершилась работа над «Чайкой», которой предстояли две очень разные премьеры.",
+        "en": "On Sakhalin Chekhov documented the lives of convicts. At Melikhovo he worked in a cottage among apple trees. He finished The Seagull there before its productions in two different theatres."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-sakhalin",
+        "letters-src-mel",
+        "letters-src-cherry",
+        "letters-src-seagull",
+        "letters-src-seagull-mht"
+      ],
+      "links": [
+        "letters-sakhalin",
+        "letters-melikhovo",
+        "letters-seagull",
+        "letters-seagull-route",
+        "inst-mht"
+      ]
+    },
+    {
+      "id": "letters-byron",
+      "role": "writer",
+      "title": {
+        "ru": "Джордж Гордон Байрон",
+        "en": "George Gordon, Lord Byron"
+      },
+      "text": {
+        "ru": "У Ньюстеда есть и монастырские стены, и письменный стол поэта. Сопоставьте размах бывшего аббатства с тем небольшим пространством, которое занимал на столе лист бумаги.",
+        "en": "At Newstead, the remains of an abbey share a site with the poet’s desk. Compare the scale of this former monastery with the small space a sheet of paper occupied on the desk."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-byron"
+      ],
+      "links": [
+        "letters-newstead",
+        "letters-hugo",
+        "letters-european-houses",
+        "letters-peale",
+        "letters-jennings"
+      ]
+    },
+    {
+      "id": "letters-hugo",
+      "role": "writer",
+      "title": {
+        "ru": "Виктор Гюго",
+        "en": "Victor Hugo"
+      },
+      "text": {
+        "ru": "В изгнании на Гернси Гюго переделывал интерьер дома собственными руками. Поднимитесь мысленно к стеклянной надстройке и сравните этот вид с Парижем, который возникает в «Отверженных».",
+        "en": "In exile on Guernsey Hugo designed the interiors of his own house. Climb in your imagination to the glass lookout and compare its view with the Paris of Les Misérables."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-hugo",
+        "letters-src-lookout"
+      ],
+      "links": [
+        "letters-hauteville",
+        "letters-byron",
+        "letters-european-houses",
+        "letters-lookout",
+        "letters-miserables",
+        "inst-hugo"
+      ]
+    },
+    {
+      "id": "letters-dickens",
+      "role": "writer",
+      "title": {
+        "ru": "Чарльз Диккенс",
+        "en": "Charles Dickens"
+      },
+      "text": {
+        "ru": "Пока читатель ждал продолжения «Оливера Твиста», иллюстратору Джорджу Крукшенку был нужен текст. Письмо Диккенса сохранило следы обеих рук — на обороте остались пометы и рисунки адресата.",
+        "en": "As readers waited for more Oliver Twist, illustrator George Cruikshank needed the next instalment. A letter from Dickens bears both men’s marks. Turn it over and there are the recipient’s notes and sketches."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-letter",
+        "letters-src-dickens"
+      ],
+      "links": [
+        "letters-doughty",
+        "letters-letter",
+        "letters-european-houses"
+      ]
+    },
+    {
+      "id": "letters-verne",
+      "role": "writer",
+      "title": {
+        "ru": "Жюль Верн",
+        "en": "Jules Verne"
+      },
+      "text": {
+        "ru": "В Амьене гостей поражал контраст между большой библиотекой и скромным кабинетом автора «Необыкновенных путешествий». Адрес в городе менялся. Дом с башней относится к позднему периоду его работы.",
+        "en": "Visitors to Amiens remarked on the large library and the modest study of the author of Extraordinary Voyages. Verne had several addresses here. The turreted house belongs to his later career."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-verne"
+      ],
+      "links": [
+        "letters-amiens",
+        "letters-european-houses"
+      ]
+    },
+    {
+      "id": "letters-glinka",
+      "role": "composer",
+      "title": {
+        "ru": "Михаил Глинка",
+        "en": "Mikhail Glinka"
+      },
+      "text": {
+        "ru": "Историю оперы «Жизнь за царя» можно пройти пешком поперёк Театральной площади. Одна и та же партитура связала два петербургских театра и две даты открытия.",
+        "en": "You can trace A Life for the Tsar on foot across Theatre Square. The same opera links two Petersburg theatres and two opening nights."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-history",
+        "letters-src-glinka"
+      ],
+      "links": [
+        "letters-life-tsar",
+        "letters-stone",
+        "inst-mariinsky",
+        "letters-theatre-walk"
+      ]
+    },
+    {
+      "id": "letters-tchaikovsky",
+      "role": "composer",
+      "title": {
+        "ru": "Пётр Чайковский",
+        "en": "Pyotr Tchaikovsky"
+      },
+      "text": {
+        "ru": "Между московской премьерой «Лебединого озера» и последними гостями клинского дома прошло шестнадцать лет. Две гостевые комнаты напоминают о музыкантах, приезжавших сюда к композитору.",
+        "en": "Sixteen years separate the Moscow premiere of Swan Lake from the last guests at Klin. Two guest rooms recall the musicians who came here to see Tchaikovsky."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-swan",
+        "letters-src-klin"
+      ],
+      "links": [
+        "letters-swan",
+        "inst-bolshoi",
+        "letters-klin"
+      ]
+    },
+    {
+      "id": "letters-mussorgsky",
+      "role": "composer",
+      "title": {
+        "ru": "Модест Мусоргский",
+        "en": "Modest Mussorgsky"
+      },
+      "text": {
+        "ru": "В один год зритель Мариинского театра услышал на сцене «Бориса Годунова», а сам композитор побывал на посмертной выставке Виктора Гартмана. Впечатления от неё легли в основу фортепианного цикла.",
+        "en": "In the same year that the Mariinsky audience heard Boris Godunov on stage, the composer visited a memorial exhibition of Viktor Hartmann’s work. His visit inspired a piano suite."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-opera",
+        "letters-src-pictures"
+      ],
+      "links": [
+        "letters-opera",
+        "letters-pictures",
+        "letters-portrait",
+        "letters-five",
+        "inst-mariinsky"
+      ]
+    },
+    {
+      "id": "letters-rimsky",
+      "role": "composer",
+      "title": {
+        "ru": "Николай Римский-Корсаков",
+        "en": "Nikolai Rimsky-Korsakov"
+      },
+      "text": {
+        "ru": "Жизнь кружка Балакирева и жизнь квартиры на Загородном относятся к разным главам биографии. Вещи композитора сохранили потомки, пока в комнатах жили другие семьи.",
+        "en": "Balakirev’s circle and the apartment on Zagorodny belong to different chapters. The family kept the composer’s belongings safe while other families occupied the rooms."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-five",
+        "letters-src-rimsky"
+      ],
+      "links": [
+        "letters-zagorodny",
+        "letters-five",
+        "letters-mussorgsky"
+      ]
+    },
+    {
+      "id": "letters-stanislavsky",
+      "role": "theatre",
+      "title": {
+        "ru": "Константин Станиславский",
+        "en": "Konstantin Stanislavski"
+      },
+      "text": {
+        "ru": "Встреча за ресторанным столом в Москве привела к созданию театра. В первом сезоне его труппа играла в саду «Эрмитаж».",
+        "en": "A conversation over a restaurant table in Moscow led to a new theatre. In its first season the company performed at the Hermitage Garden."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-mht",
+        "letters-src-garden"
+      ],
+      "links": [
+        "letters-nemirovich",
+        "letters-mht-stage",
+        "letters-opening",
+        "inst-mht"
+      ]
+    },
+    {
+      "id": "letters-nemirovich",
+      "role": "theatre",
+      "title": {
+        "ru": "Владимир Немирович-Данченко",
+        "en": "Vladimir Nemirovich-Danchenko"
+      },
+      "text": {
+        "ru": "Педагог и драматург Немирович-Данченко пригласил Станиславского в «Славянский базар». Инициативу 1897 года и первый спектакль в 1898-м театр датирует отдельно.",
+        "en": "The playwright and teacher Nemirovich-Danchenko invited Stanislavski to the Slavyansky Bazar. The theatre distinguishes this meeting in 1897 from the first performance in 1898."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-mht"
+      ],
+      "links": [
+        "letters-stanislavsky",
+        "letters-opening",
+        "inst-mht",
+        "letters-seagull-mht"
+      ]
+    },
+    {
+      "id": "letters-savva-morozov",
+      "role": "patron",
+      "title": {
+        "ru": "Савва Тимофеевич Морозов",
+        "en": "Savva Timofeyevich Morozov"
+      },
+      "text": {
+        "ru": "Морозов оплатил перестройку дома в Камергерском переулке для Художественного театра. У здания есть и второй участник этой истории — архитектор Фёдор Шехтель. Укажите в этикетке их разные роли.",
+        "en": "Morozov financed the remodelling of the building in Kamergersky Lane for the Moscow Art Theatre. Architect Fyodor Shekhtel designed the changes. Give each man his own credit on the label."
+      },
+      "grade": "S",
+      "sources": [
+        "institutions-src-mht"
+      ],
+      "links": [
+        "letters-move",
+        "inst-mht",
+        "letters-stanislavsky",
+        "letters-nemirovich"
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "letters-lyceum",
+      "address": "Пушкин, Садовая ул., 2",
+      "geo": {
+        "lat": 59.71747,
+        "lon": 30.39699,
+        "precision": "building",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Царскосельский лицей",
+        "en": "Tsarskoye Selo Lyceum"
+      },
+      "text": {
+        "ru": "В этом здании учился Александр Пушкин. Для старта маршрута возьмите дату открытия учебного заведения, а год открытия мемориального музея оставьте на другой шкале.",
+        "en": "Pushkin studied in this building. Begin the route with the opening of the school. The date the memorial museum opened belongs on a separate timeline."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-lyceum",
+        "letters-src-lyceum-day"
+      ],
+      "links": [
+        "letters-pushkin",
+        "letters-admission",
+        "letters-pushkin-route"
+      ]
+    },
+    {
+      "id": "letters-mikhailovskoe",
+      "address": "Пушкиногорский район, усадьба Михайловское",
+      "geo": {
+        "lat": 57.0572,
+        "lon": 28.9451,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Михайловское",
+        "en": "Mikhailovskoye"
+      },
+      "text": {
+        "ru": "В ссылке, с августа 1824-го по сентябрь 1826-го, Пушкин одновременно работал над трагедией и над главами «Евгения Онегина». Два рукописных мира помещаются в одной точке атласа.",
+        "en": "In exile from August 1824 to September 1826 Pushkin worked both on his historical tragedy and on chapters of Eugene Onegin. Two very different manuscripts belong at one map pin."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-exile",
+        "letters-src-godunov"
+      ],
+      "links": [
+        "letters-pushkin",
+        "letters-boris",
+        "letters-pushkin-route"
+      ]
+    },
+    {
+      "id": "letters-boldino",
+      "address": "Большое Болдино, Пушкинская ул., 144",
+      "geo": {
+        "lat": 55.0025,
+        "lon": 45.3088,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Усадьба Болдино",
+        "en": "Boldino estate"
+      },
+      "text": {
+        "ru": "Одна усадьба, две осени. В 1830 году карантины задержали здесь Пушкина. В 1833-м он вернулся и написал «Медного всадника».",
+        "en": "One estate, two autumns. Quarantine barriers delayed Pushkin here in 1830. He returned in 1833 and wrote The Bronze Horseman."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-boldino-place",
+        "letters-src-quarantine",
+        "letters-src-horse"
+      ],
+      "links": [
+        "letters-pushkin",
+        "letters-belkin",
+        "letters-horseman",
+        "letters-pushkin-route"
+      ]
+    },
+    {
+      "id": "letters-duel",
+      "address": "Санкт-Петербург, Чёрная речка, мемориальное место близ Коломяжского проспекта",
+      "geo": {
+        "lat": 60.003,
+        "lon": 30.298,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Чёрная речка. Память о месте дуэли",
+        "en": "Black River. Remembering the duel site"
+      },
+      "text": {
+        "ru": "В 1858 году Константин Данзас указал место по памяти. За прошедшие годы местность изменилась. Точка показывает мемориальную зону, точное место участников остаётся неизвестным.",
+        "en": "In 1858 Konstantin Danzas identified the site from memory. The landscape had changed. The pin indicates the memorial area. The participants’ exact positions remain unknown."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-duel",
+        "letters-src-memorial"
+      ],
+      "links": [
+        "letters-pushkin",
+        "letters-pushkin-route",
+        "inst-pushkin-apartment"
+      ]
+    },
+    {
+      "id": "letters-sadovaya",
+      "address": "Санкт-Петербург, Садовая ул., 61",
+      "geo": {
+        "lat": 59.9225,
+        "lon": 30.3064,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Садовая. Дом Лермонтова",
+        "en": "Lermontov’s house on Sadovaya"
+      },
+      "text": {
+        "ru": "Памятную доску из красного гранита, связывавшую дом со стихотворением, передали на хранение в музей. На прогулке рассматривайте фасад, а надпись читайте по публикации музея.",
+        "en": "The red granite plaque connecting the house to the poem was taken into museum storage. Study the façade on the walk and read the inscription on the museum website."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-plaque"
+      ],
+      "links": [
+        "letters-lermontov",
+        "letters-death-poet"
+      ]
+    },
+    {
+      "id": "letters-pyatigorsk",
+      "address": "Пятигорск, ул. Лермонтова, 4",
+      "geo": {
+        "lat": 44.0402,
+        "lon": 43.07855,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Домик Лермонтова",
+        "en": "Lermontov’s cottage"
+      },
+      "text": {
+        "ru": "В 1841 году поэт снял жильё на окраине Пятигорска. Летний адрес стал местом памяти о его последних месяцах.",
+        "en": "The poet rented rooms on the edge of Pyatigorsk in 1841. This summer address commemorates his final months."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-caucasus",
+        "letters-src-cottage",
+        "letters-src-py-geo"
+      ],
+      "links": [
+        "letters-lermontov"
+      ]
+    },
+    {
+      "id": "letters-alex",
+      "address": "Санкт-Петербург, площадь Островского, 6",
+      "geo": {
+        "lat": 59.932,
+        "lon": 30.3364,
+        "precision": "building",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Александринский театр",
+        "en": "Alexandrinsky Theatre"
+      },
+      "text": {
+        "ru": "У этой сцены есть два документированных адреса во времени. Сопоставьте имена исполнителей «Ревизора» в карточке 1836 года с афишей «Чайки» 1896-го.",
+        "en": "This stage has two well-documented dates on the atlas. Compare the cast list of The Government Inspector in 1836 with the playbill for The Seagull in 1896."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-alex",
+        "letters-src-inspector",
+        "letters-src-seagull"
+      ],
+      "links": [
+        "letters-gogol",
+        "letters-inspector-premiere",
+        "letters-chekhov",
+        "letters-seagull-first"
+      ]
+    },
+    {
+      "id": "letters-rome",
+      "address": "Roma, Via Sistina 126",
+      "geo": {
+        "lat": 41.9044,
+        "lon": 12.4868,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Рим. Адрес Гоголя на виа Систина",
+        "en": "Rome. Gogol on Via Sistina"
+      },
+      "text": {
+        "ru": "Городской путеводитель отмечает этот дом среди римских адресов Гоголя. Во время нескольких приездов в Рим писатель работал над первым томом «Мёртвых душ». Неизвестно, какие именно страницы написаны в этом доме.",
+        "en": "Rome’s municipal guide records this address. Gogol worked on the first volume of Dead Souls during repeated visits to the city. The sources do not place individual pages in a specific room."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-rome",
+        "letters-src-gogol"
+      ],
+      "links": [
+        "letters-gogol",
+        "letters-souls",
+        "letters-nikitsky"
+      ]
+    },
+    {
+      "id": "letters-nikitsky",
+      "address": "Москва, Никитский бульвар, 7а",
+      "geo": {
+        "lat": 55.75414,
+        "lon": 37.59983,
+        "precision": "building",
+        "grade": "S"
+      },
+      "title": {
+        "ru": "Дом Гоголя в Москве",
+        "en": "Gogol’s house in Moscow"
+      },
+      "text": {
+        "ru": "Здесь, в 1848–1852 годах, Гоголь работал над вторым томом. Музей связывает уничтожение рукописи с камином в приёмной. Когда писатель поселился в этом доме, первый том уже был напечатан.",
+        "en": "Gogol worked on volume two here between 1848 and 1852. The museum links the destruction of a manuscript to the fireplace in the reception room. Volume one was already in print when he moved in."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-nikitsky",
+        "letters-src-nik-geo",
+        "letters-src-souls"
+      ],
+      "links": [
+        "letters-gogol",
+        "letters-souls",
+        "letters-rome"
+      ]
+    },
+    {
+      "id": "letters-spasskoe",
+      "address": "Орловская область, Спасское-Лутовиново, Музейная ул., 3",
+      "geo": {
+        "lat": 53.37,
+        "lon": 36.63,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Спасское-Лутовиново",
+        "en": "Spasskoye-Lutovinovo"
+      },
+      "text": {
+        "ru": "В год выхода «Записок охотника» отдельной книгой Тургенева отправили в ссылку в родовое имение. Сопоставьте дату петербургского издания с усадебной хроникой.",
+        "en": "The year A Sportsman’s Sketches appeared in book form, Turgenev was exiled to the family estate. Compare the Petersburg imprint with the estate chronology."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-spasskoe",
+        "letters-src-spasskoe-map",
+        "letters-src-hunter"
+      ],
+      "links": [
+        "letters-turgenev",
+        "letters-hunter",
+        "letters-bougival"
+      ]
+    },
+    {
+      "id": "letters-paris",
+      "address": "Paris, France",
+      "geo": {
+        "lat": 48.857,
+        "lon": 2.352,
+        "precision": "city",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Париж. Перевод и переезд",
+        "en": "Paris. Publication and relocation"
+      },
+      "text": {
+        "ru": "В 1854 году здесь напечатали французский перевод «Записок охотника». В 1870-е Тургенев сам перебрался в Париж. Место издания указано с точностью до города.",
+        "en": "A French translation appeared here in 1854. Turgenev himself moved to Paris in the 1870s. The imprint locates the book at city level."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-memoirs",
+        "letters-src-paris"
+      ],
+      "links": [
+        "letters-turgenev",
+        "letters-hunter",
+        "letters-memoirs",
+        "letters-bougival"
+      ]
+    },
+    {
+      "id": "letters-bougival",
+      "address": "Bougival, 16 rue Ivan-Tourguéniev",
+      "geo": {
+        "lat": 48.86607,
+        "lon": 2.147006,
+        "precision": "site",
+        "grade": "S"
+      },
+      "title": {
+        "ru": "Буживаль. Шале Тургенева",
+        "en": "Bougival. Turgenev’s chalet"
+      },
+      "text": {
+        "ru": "В реестре французской архитектуры шале Тургенева и павильон Виардо описаны под одним номером. Из Парижа перенесите маркер к этому отдельному адресу.",
+        "en": "The French architectural register lists Turgenev’s chalet and the Viardot pavilion under a single record. Move the pin out of Paris to this separate address."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-bougival",
+        "letters-src-bougival-map"
+      ],
+      "links": [
+        "letters-turgenev",
+        "letters-paris",
+        "letters-spasskoe"
+      ]
+    },
+    {
+      "id": "letters-parade",
+      "address": "Санкт-Петербург, район Пионерской площади",
+      "geo": {
+        "lat": 59.921,
+        "lon": 30.334,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Семёновский плац",
+        "en": "Semyonovsky parade ground"
+      },
+      "text": {
+        "ru": "Нынешняя Пионерская площадь занимает часть бывшего плаца. Отметка относится к территории, на которой петрашевцам объявили приговор.",
+        "en": "Pionerskaya Square occupies part of the former parade ground. The pin marks the area where members of the Petrashevsky circle heard their sentence."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-semyonov",
+        "letters-src-dostoevsky"
+      ],
+      "links": [
+        "letters-dostoevsky",
+        "letters-sentence",
+        "letters-omsk"
+      ]
+    },
+    {
+      "id": "letters-omsk",
+      "address": "Омск, район Омской крепости",
+      "geo": {
+        "lat": 54.986,
+        "lon": 73.368,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Омский острог",
+        "en": "Omsk prison camp"
+      },
+      "text": {
+        "ru": "В 1850–1854 годах Достоевский отбывал каторгу в Омске. В воспоминании о казарме меняются духота и холод, а теснота остаётся. Отметка даёт район острога.",
+        "en": "Dostoevsky served his sentence in Omsk from 1850 to 1854. In his description of the barrack, heat gives way to cold while the crowding remains. The pin indicates the vicinity."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-omsk",
+        "letters-src-dost-years"
+      ],
+      "links": [
+        "letters-dostoevsky",
+        "letters-sentence"
+      ]
+    },
+    {
+      "id": "letters-sennaya",
+      "address": "Санкт-Петербург, Сенная площадь",
+      "geo": {
+        "lat": 59.92691,
+        "lon": 30.31821,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Сенная площадь",
+        "en": "Sennaya Square"
+      },
+      "text": {
+        "ru": "Площадь даёт общую точку отсчёта для нескольких версий литературной карты. Запишите её название до того, как начнёте разгадывать сокращения в первой главе.",
+        "en": "Several readings of the novel’s geography share this starting point. Write the square’s name down before trying to decode the abbreviations in the first chapter."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-tour",
+        "letters-src-crime",
+        "letters-src-map"
+      ],
+      "links": [
+        "letters-crime",
+        "letters-walk-45"
+      ]
+    },
+    {
+      "id": "letters-raskolnikov",
+      "address": "Санкт-Петербург, Гражданская ул., 19",
+      "geo": {
+        "lat": 59.927892,
+        "lon": 30.310945,
+        "precision": "building",
+        "grade": "S"
+      },
+      "title": {
+        "ru": "Предполагаемый «дом Раскольникова»",
+        "en": "A proposed “Raskolnikov house”"
+      },
+      "text": {
+        "ru": "На Гражданской покажите фасад и отдельно запишите, какие признаки дома есть в тексте. Современный номер — гипотеза литературной экскурсии. Доступ во двор и подъезд для задания не нужен.",
+        "en": "Examine the façade and list details the novel supplies. The modern number is a literary-tour attribution. The exercise takes place on the street, with no need to enter a courtyard or stairwell."
+      },
+      "grade": "U",
+      "sources": [
+        "letters-src-tour",
+        "letters-src-map",
+        "letters-src-rask-map"
+      ],
+      "links": [
+        "letters-crime",
+        "letters-walk-45"
+      ],
+      "basis": "reconstruction"
+    },
+    {
+      "id": "letters-pawnbroker",
+      "address": "Санкт-Петербург, набережная канала Грибоедова, 104",
+      "geo": {
+        "lat": 59.924813,
+        "lon": 30.303094,
+        "precision": "building",
+        "grade": "S"
+      },
+      "title": {
+        "ru": "Предполагаемый «дом процентщицы»",
+        "en": "A proposed “pawnbroker’s house”"
+      },
+      "text": {
+        "ru": "У канала сопоставьте число шагов героя с выбранной вами дорогой. Совпадение длины не доказывает номер дома, который не назван в романе.",
+        "en": "At the canal compare the character’s count with your chosen route. A matching distance cannot establish a street number the text leaves out."
+      },
+      "grade": "U",
+      "sources": [
+        "letters-src-tour",
+        "letters-src-map",
+        "letters-src-pawn-map"
+      ],
+      "links": [
+        "letters-crime",
+        "letters-walk-45"
+      ],
+      "basis": "reconstruction"
+    },
+    {
+      "id": "letters-sevastopol",
+      "address": "Севастополь, Исторический бульвар, район четвёртого бастиона",
+      "geo": {
+        "lat": 44.595,
+        "lon": 33.522,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Севастополь. Четвёртый бастион",
+        "en": "Sevastopol. Fourth Bastion"
+      },
+      "text": {
+        "ru": "В 1854–1855 годах Толстой участвовал в обороне Севастополя. Исторический бульвар помогает найти на сегодняшней карте район, знакомый ему по службе.",
+        "en": "Tolstoy took part in the defence of Sevastopol in 1854–55. Historical Boulevard places the area he knew from his service on a present-day map."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-sev",
+        "letters-src-crimea",
+        "letters-src-sev-map"
+      ],
+      "links": [
+        "letters-tolstoy",
+        "letters-sketches",
+        "state-sevastopol"
+      ]
+    },
+    {
+      "id": "letters-borodino",
+      "address": "Московская область, Бородинское поле",
+      "geo": {
+        "lat": 55.517,
+        "lon": 35.819,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Бородинское поле. Поездка писателя",
+        "en": "Borodino. The writer’s visit"
+      },
+      "text": {
+        "ru": "Толстой приехал на поле в 1867 году, когда уже шла работа над «Войной и миром». На шкале времени это отдельная остановка после самого сражения.",
+        "en": "Tolstoy visited in 1867 while working on War and Peace. On the timeline this visit occupies its own point long after the battle."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-chronicle",
+        "letters-src-beginnings"
+      ],
+      "links": [
+        "letters-war-peace",
+        "letters-tolstoy"
+      ],
+      "date": {
+        "year": 1867
+      }
+    },
+    {
+      "id": "letters-tobolsk",
+      "address": "Тобольск, место встречи указано до города",
+      "geo": {
+        "lat": 58.2,
+        "lon": 68.26,
+        "precision": "city",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Тобольск. Встреча на пути в Омск",
+        "en": "Tobolsk. A meeting en route to Omsk"
+      },
+      "text": {
+        "ru": "Жёны декабристов передали Достоевскому книгу и деньги. Хронология музея объединяет прибытие и встречу под одной датой. РГБ даёт для визита следующий день. До сверки первичных записей на шкале оставлен месяц.",
+        "en": "The Decembrists’ wives gave Dostoevsky a book and money. The museum groups his arrival and the meeting under one date, while the Russian State Library places the visit a day later. The timeline gives only the month pending further evidence."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-gospel",
+        "letters-src-dost-years",
+        "letters-src-tobolsk"
+      ],
+      "links": [
+        "letters-gospel",
+        "letters-gospel-trail",
+        "letters-dostoevsky"
+      ],
+      "date": {
+        "year": 1850,
+        "month": 1
+      },
+      "dateVariants": [
+        {
+          "date": {
+            "os": "1850-01-09",
+            "ns": "1850-01-21"
+          },
+          "sources": [
+            "letters-src-dost-years"
+          ],
+          "context": {
+            "ru": "Дата записи о прибытии и посещении в хронологии музея.",
+            "en": "The date heading over the arrival and visit in the museum chronology."
+          }
+        },
+        {
+          "date": {
+            "os": "1850-01-10",
+            "ns": "1850-01-22"
+          },
+          "sources": [
+            "letters-src-gospel"
+          ],
+          "context": {
+            "ru": "Дата визита по описанию РГБ.",
+            "en": "Visit date in the Russian State Library description."
+          }
+        }
+      ]
+    },
+    {
+      "id": "letters-sakhalin",
+      "address": "Сахалин, Александровский пост, ныне Александровск-Сахалинский",
+      "geo": {
+        "lat": 50.896,
+        "lon": 142.159,
+        "precision": "city",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Александровский пост",
+        "en": "Alexandrovsky Post"
+      },
+      "text": {
+        "ru": "Осенью 1890 года Чехов выехал из Александровского поста на юг острова. Знакомые продолжали собирать для него документы и фотографии. На карте остановка путешествия соседствует с историей движения материалов.",
+        "en": "In autumn 1890 Chekhov left Alexandrovsky Post for the south of the island. Contacts continued collecting documents and photographs for him. The traveller and the papers did not always take the same route."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-sakhalin",
+        "letters-src-return"
+      ],
+      "links": [
+        "letters-chekhov",
+        "letters-island"
+      ],
+      "date": {
+        "year": 1890
+      }
+    },
+    {
+      "id": "letters-melikhovo",
+      "address": "Московская область, с. Мелихово, территория музея-заповедника А. П. Чехова, 1",
+      "geo": {
+        "lat": 55.112,
+        "lon": 37.65,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Флигель в Мелихове",
+        "en": "Melikhovo cottage"
+      },
+      "text": {
+        "ru": "Флигель поставили среди яблонь летом 1894 года. Следующей осенью Чехов закончил здесь «Чайку». Сопоставьте возраст постройки и дату пьесы.",
+        "en": "The cottage went up among the apple trees in the summer of 1894. The following autumn Chekhov completed The Seagull here. Compare the age of the building with the date of the play."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-mel",
+        "letters-src-cherry",
+        "letters-src-mel-map"
+      ],
+      "links": [
+        "letters-chekhov",
+        "letters-seagull",
+        "letters-seagull-route"
+      ]
+    },
+    {
+      "id": "letters-mht-stage",
+      "address": "Москва, Каретный Ряд, 3, сад «Эрмитаж»",
+      "geo": {
+        "lat": 55.7707,
+        "lon": 37.6093,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Первая сцена Художественного театра",
+        "en": "First home of the Moscow Art Theatre"
+      },
+      "text": {
+        "ru": "Первые четыре сезона труппа арендовала сцену в саду «Эрмитаж» на улице Каретный Ряд. На «Чайку» в 1898 году шли сюда. Здание в Камергерском переулке появилось в истории труппы в 1902-м.",
+        "en": "The company rented a theatre in the Hermitage Garden on Karetny Ryad for its first four seasons. Audiences came here for The Seagull in 1898. The building in Kamergersky Lane entered the company’s history in 1902."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-garden",
+        "letters-src-mht",
+        "letters-src-seagull-mht",
+        "institutions-src-mht"
+      ],
+      "links": [
+        "letters-opening",
+        "letters-seagull-mht",
+        "inst-mht",
+        "letters-move"
+      ]
+    },
+    {
+      "id": "letters-stone",
+      "address": "Санкт-Петербург, Театральная площадь, 3",
+      "geo": {
+        "lat": 59.92587,
+        "lon": 30.29761,
+        "precision": "site",
+        "grade": "S"
+      },
+      "title": {
+        "ru": "Место Большого Каменного театра",
+        "en": "Site of the Bolshoi Kamenny Theatre"
+      },
+      "text": {
+        "ru": "В здание консерватории вошли фундамент и стены прежнего театра. В 1836 году здесь возобновили спектакли после перестройки зала, открыв сезон музыкой Глинки.",
+        "en": "The conservatory incorporated the foundations and walls of the old theatre. In 1836 performances resumed after alterations to the auditorium with an opera by Glinka."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-stone",
+        "letters-src-stone-geo",
+        "letters-src-history"
+      ],
+      "links": [
+        "letters-glinka",
+        "letters-glinka-first",
+        "letters-life-tsar",
+        "letters-theatre-walk"
+      ]
+    },
+    {
+      "id": "letters-klin",
+      "address": "Клин, ул. Чайковского, 48",
+      "geo": {
+        "lat": 56.32842,
+        "lon": 36.74569,
+        "precision": "building",
+        "grade": "S"
+      },
+      "title": {
+        "ru": "Клин. Две гостевые комнаты",
+        "en": "Klin. Two guest rooms"
+      },
+      "text": {
+        "ru": "Загляните в историю двух комнат рядом с покоями композитора. В 1893 году Чайковский пригласил виолончелистов Брандукова и Поплавского. Их приезд восстанавливается по письму и телеграмме.",
+        "en": "Look into two rooms next to the composer’s quarters. In 1893 Tchaikovsky invited the cellists Brandukov and Poplavsky. A letter and a telegram help reconstruct the visit."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-klin",
+        "letters-src-klin-map",
+        "letters-src-klin-geo"
+      ],
+      "links": [
+        "letters-tchaikovsky",
+        "letters-swan"
+      ]
+    },
+    {
+      "id": "letters-zagorodny",
+      "address": "Санкт-Петербург, Загородный проспект, 28, дворовый флигель",
+      "geo": {
+        "lat": 59.925,
+        "lon": 30.34007,
+        "precision": "site",
+        "grade": "S"
+      },
+      "title": {
+        "ru": "Квартира Римского-Корсакова",
+        "en": "Rimsky-Korsakov’s apartment"
+      },
+      "text": {
+        "ru": "Римский-Корсаков жил во флигеле с 1893 года. За сохранёнными в квартире вещами стоит семейная история. Пока комнаты были коммунальными, предметы сберегали потомки композитора.",
+        "en": "Rimsky-Korsakov lived in the courtyard wing from 1893. The objects tell a family story. Descendants kept the furnishings safe while the rooms were shared by other families."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-rimsky",
+        "letters-src-zag-geo"
+      ],
+      "links": [
+        "letters-rimsky",
+        "letters-five"
+      ]
+    },
+    {
+      "id": "letters-newstead",
+      "address": "Newstead Abbey, Nottinghamshire, England",
+      "geo": {
+        "lat": 53.07842,
+        "lon": -1.19294,
+        "precision": "site",
+        "grade": "S"
+      },
+      "title": {
+        "ru": "Ньюстедское аббатство",
+        "en": "Newstead Abbey"
+      },
+      "text": {
+        "ru": "Байрон жил здесь в разные периоды между 1808 и 1814 годами. В аббатстве сохранились его письма и письменный стол.",
+        "en": "Byron lived here at intervals between 1808 and 1814. The abbey preserves letters and his desk."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-byron",
+        "letters-src-newstead-geo"
+      ],
+      "links": [
+        "letters-byron",
+        "letters-european-houses"
+      ],
+      "date": {
+        "year": 1808,
+        "endYear": 1814
+      }
+    },
+    {
+      "id": "letters-hauteville",
+      "address": "38 Hauteville, St Peter Port, Guernsey",
+      "geo": {
+        "lat": 49.4513,
+        "lon": -2.53766,
+        "precision": "building",
+        "grade": "S"
+      },
+      "title": {
+        "ru": "Отвиль-Хаус",
+        "en": "Hauteville House"
+      },
+      "text": {
+        "ru": "В годы изгнания, с 1856-го по 1870-й, здесь жил Гюго. Дом с застеклённой надстройкой стал одновременно мастерской и одним из произведений писателя.",
+        "en": "Hugo lived here in exile from 1856 to 1870. The house with its glass lookout became both his workshop and one of his creative works."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-hugo",
+        "letters-src-lookout",
+        "institutions-geo-hugo"
+      ],
+      "links": [
+        "letters-hugo",
+        "letters-european-houses",
+        "letters-lookout",
+        "letters-miserables",
+        "inst-hugo"
+      ],
+      "date": {
+        "year": 1856,
+        "endYear": 1870
+      }
+    },
+    {
+      "id": "letters-doughty",
+      "address": "48 Doughty Street, London WC1N 2LX",
+      "geo": {
+        "lat": 51.52359,
+        "lon": -0.11632,
+        "grade": "S",
+        "precision": "building"
+      },
+      "title": {
+        "ru": "Лондон. Дом на Даути-стрит",
+        "en": "London. Doughty Street"
+      },
+      "text": {
+        "ru": "На письме к иллюстратору стоит адрес дома, где Диккенс жил в 1837–1839 годах. Теперь это адрес его музея.",
+        "en": "The heading on a letter to the illustrator identifies the house where Dickens lived from 1837 to 1839. It is now the address of his museum."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-dickens",
+        "letters-src-letter",
+        "institutions-geo-dickens"
+      ],
+      "links": [
+        "letters-dickens",
+        "letters-letter",
+        "inst-dickens",
+        "letters-european-houses"
+      ],
+      "date": {
+        "year": 1837,
+        "endYear": 1839
+      }
+    },
+    {
+      "id": "letters-amiens",
+      "address": "Amiens, 2 rue Charles-Dubois",
+      "geo": {
+        "lat": 49.8865,
+        "lon": 2.30237,
+        "precision": "building",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Амьен. Дом с башней",
+        "en": "Amiens. The turreted house"
+      },
+      "text": {
+        "ru": "Верн переехал в этот дом в октябре 1882 года и прожил в нём до 1900-го. Отделите этот период от времени, когда он только поселился в Амьене, в 1871 году.",
+        "en": "Verne moved into this house in October 1882 and stayed until 1900. Distinguish this period from his arrival in Amiens in 1871."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-verne"
+      ],
+      "links": [
+        "letters-verne",
+        "letters-european-houses"
+      ],
+      "date": {
+        "year": 1882,
+        "endYear": 1900
+      }
+    },
+    {
+      "id": "letters-petersburg",
+      "address": "Санкт-Петербург",
+      "geo": {
+        "lat": 59.9343,
+        "lon": 30.3351,
+        "precision": "city",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Петербург. Музыкальные связи",
+        "en": "Petersburg. Musical networks"
+      },
+      "text": {
+        "ru": "Для творческого объединения масштаб города уместнее, чем точка внутри здания. Чтобы увидеть конкретную площадку, выберите премьеру или квартиру.",
+        "en": "A city pin suits a creative circle better than a point inside a building. Choose a premiere or an apartment to study a single location."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-five",
+        "letters-src-rimsky",
+        "letters-src-opera"
+      ],
+      "links": [
+        "letters-five",
+        "inst-mariinsky",
+        "letters-zagorodny"
+      ]
+    },
+    {
+      "id": "letters-academy",
+      "address": "Санкт-Петербург, Университетская набережная, 17",
+      "geo": {
+        "lat": 59.9386,
+        "lon": 30.2901,
+        "precision": "site",
+        "grade": "U",
+        "basis": "reconstruction"
+      },
+      "title": {
+        "ru": "Академия художеств. Выставка Гартмана",
+        "en": "Academy of Arts. The Hartmann exhibition"
+      },
+      "text": {
+        "ru": "Акварели и рисунки Гартмана были выставлены в Петербурге после его смерти. На выставке побывал Мусоргский. Найдите в описании часы в виде избушки и решите, что можно передать звуком. Номер зала не установлен.",
+        "en": "After Hartmann died, his watercolours and drawings went on show in Petersburg. Mussorgsky attended. Look for the design of a clock shaped like a hut. Which features might translate into sound? The room is unconfirmed."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-pictures",
+        "letters-src-academy"
+      ],
+      "links": [
+        "letters-mussorgsky",
+        "letters-pictures"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "letters-boris",
+      "medium": "play",
+      "inventory": null,
+      "holder": null,
+      "scope": "work",
+      "creation": "letters-mikhailovskoe",
+      "title": {
+        "ru": "Борис Годунов. Трагедия",
+        "en": "Boris Godunov. The tragedy"
+      },
+      "text": {
+        "ru": "Работа над исторической драмой пришлась на михайловскую ссылку. Завершённый в 1825 году текст и книга с 1831 годом на титуле получают разные карточки.",
+        "en": "Pushkin worked on this historical drama in exile at Mikhailovskoye. The text completed in 1825 and a volume dated 1831 on its title page have separate records."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-exile",
+        "letters-src-godunov",
+        "letters-src-godunov-edition"
+      ],
+      "links": [
+        "letters-pushkin",
+        "letters-mikhailovskoe",
+        "letters-boris-edition",
+        "letters-opera"
+      ],
+      "date": {
+        "year": 1825
+      }
+    },
+    {
+      "id": "letters-boris-edition",
+      "medium": "book",
+      "inventory": "Пушкин/2-Б-82-1",
+      "holder": "inst-nlr",
+      "scope": "copy",
+      "inventoryKind": "shelfmark",
+      "catalog": "letters-src-godunov-edition",
+      "title": {
+        "ru": "Борис Годунов. Экземпляр РНБ",
+        "en": "Boris Godunov. National Library of Russia copy"
+      },
+      "text": {
+        "ru": "На титуле петербургского издания стоит 1831 год. В объединённой записи РГБ для этого экземпляра отмечена утрата обложки. Шифр относится к фонду РНБ.",
+        "en": "The Petersburg edition bears the year 1831. The Russian State Library record notes the missing cover on this particular copy. Its shelfmark belongs to the National Library of Russia."
+      },
+      "grade": "V",
+      "sources": [
+        "letters-src-godunov-edition"
+      ],
+      "links": [
+        "letters-pushkin",
+        "letters-boris",
+        "inst-nlr"
+      ],
+      "date": {
+        "year": 1831
+      },
+      "display": {
+        "room": null,
+        "live": false,
+        "sources": []
+      }
+    },
+    {
+      "id": "letters-belkin",
+      "medium": "prose",
+      "inventory": null,
+      "holder": null,
+      "scope": "work",
+      "creation": "letters-boldino",
+      "title": {
+        "ru": "Повести Белкина",
+        "en": "The Tales of Belkin"
+      },
+      "text": {
+        "ru": "Осенью 1830 года Пушкин написал в Болдине пять повестей. В 1831-м они вышли под именем вымышленного рассказчика. Сопоставьте подпись автора в письме и имя на книжном титуле.",
+        "en": "In autumn 1830 Pushkin wrote five tales at Boldino. They appeared in 1831 under the name of a fictional storyteller. Compare the signature in a letter with the name on the title page."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-boldino",
+        "letters-src-quarantine"
+      ],
+      "links": [
+        "letters-pushkin",
+        "letters-boldino"
+      ],
+      "date": {
+        "year": 1830
+      }
+    },
+    {
+      "id": "letters-horseman",
+      "medium": "poem",
+      "inventory": null,
+      "holder": null,
+      "scope": "work",
+      "creation": "letters-boldino",
+      "title": {
+        "ru": "Медный всадник",
+        "en": "The Bronze Horseman"
+      },
+      "text": {
+        "ru": "Петербургская катастрофа 1824 года в поэме становится личной бедой Евгения. Переключите шкалу между основанием Петербурга, наводнением в городе и работой над поэмой в Болдине в 1833 году.",
+        "en": "The Petersburg flood of 1824 becomes a personal tragedy for Yevgeny. Move the timeline between the founding of Petersburg, the flood in the city and Pushkin’s work on the poem at Boldino in 1833."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-horse",
+        "letters-src-flood"
+      ],
+      "links": [
+        "letters-pushkin",
+        "letters-boldino",
+        "state-founding"
+      ],
+      "date": {
+        "year": 1833
+      }
+    },
+    {
+      "id": "letters-death-poet",
+      "medium": "poem",
+      "inventory": null,
+      "holder": null,
+      "scope": "work",
+      "creation": "letters-sadovaya",
+      "title": {
+        "ru": "Смерть Поэта",
+        "en": "Death of the Poet"
+      },
+      "text": {
+        "ru": "На мемориальной доске отмечен дом, где Лермонтов написал стихотворение в связи с гибелью Пушкина. В музейном описании можно сравнить надпись и портрет поэта.",
+        "en": "The memorial plaque identifies the house where Lermontov wrote the poem in response to Pushkin’s death. The museum record places its inscription alongside the poet’s portrait."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-plaque",
+        "letters-src-last"
+      ],
+      "links": [
+        "letters-lermontov",
+        "letters-pushkin",
+        "letters-sadovaya"
+      ],
+      "date": {
+        "year": 1837
+      }
+    },
+    {
+      "id": "letters-inspector",
+      "medium": "play",
+      "inventory": null,
+      "holder": null,
+      "scope": "work",
+      "title": {
+        "ru": "Ревизор",
+        "en": "The Government Inspector"
+      },
+      "text": {
+        "ru": "Комедия Гоголя в пяти действиях впервые вышла на петербургскую сцену в 1836 году. По списку исполнителей можно проследить, как роль городничего переходила к другим актёрам.",
+        "en": "Gogol’s five-act comedy reached the Petersburg stage in 1836. The cast list lets us follow the role of the mayor as it passed to different actors."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-inspector"
+      ],
+      "links": [
+        "letters-gogol",
+        "letters-inspector-premiere",
+        "letters-alex"
+      ],
+      "date": {
+        "year": 1836
+      }
+    },
+    {
+      "id": "letters-souls",
+      "medium": "book",
+      "inventory": null,
+      "holder": null,
+      "scope": "work",
+      "dateRole": "first_volume_publication",
+      "title": {
+        "ru": "Мёртвые души. Первый том",
+        "en": "Dead Souls. Volume one"
+      },
+      "text": {
+        "ru": "При подготовке книги цензура потребовала изменить заглавие. Бумагу оплатил Погодин, типография согласилась дать кредит. В 1842 году напечатали 2400 экземпляров. Рим обозначает один из этапов работы над рукописью.",
+        "en": "The censor required a change of title. Pogodin paid for paper and the printer offered credit. The print run in 1842 was 2,400 copies. Rome marks one phase of work on the manuscript."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-souls",
+        "letters-src-gogol"
+      ],
+      "links": [
+        "letters-gogol",
+        "letters-rome",
+        "letters-nikitsky"
+      ],
+      "date": {
+        "year": 1842
+      }
+    },
+    {
+      "id": "letters-hunter",
+      "medium": "book",
+      "inventory": "FB F 91/5",
+      "holder": "inst-rsl",
+      "scope": "copy",
+      "inventoryKind": "shelfmark",
+      "catalog": "letters-src-hunter",
+      "title": {
+        "ru": "Записки охотника. Часть первая",
+        "en": "A Sportsman’s Sketches. Part one"
+      },
+      "text": {
+        "ru": "На титуле издания 1852 года указана Университетская типография в Санкт-Петербурге. В первой части 314 страниц. Шифр выделяет один из экземпляров, перечисленных в записи РГБ.",
+        "en": "This 1852 edition names the University Printing House in St Petersburg. Part one runs to 314 pages. The shelfmark selects one of the copies listed in the library record."
+      },
+      "grade": "V",
+      "sources": [
+        "letters-src-hunter"
+      ],
+      "links": [
+        "letters-turgenev",
+        "letters-spasskoe",
+        "letters-memoirs",
+        "inst-rsl"
+      ],
+      "date": {
+        "year": 1852
+      },
+      "display": {
+        "room": null,
+        "live": false,
+        "sources": []
+      }
+    },
+    {
+      "id": "letters-memoirs",
+      "medium": "book",
+      "inventory": "PG3422.Z3 C5",
+      "holder": "inst-loc",
+      "scope": "copy",
+      "inventoryKind": "shelfmark",
+      "catalog": "letters-src-memoirs",
+      "title": {
+        "ru": "Mémoires d’un seigneur russe. Париж, 1854",
+        "en": "Mémoires d’un seigneur russe. Paris, 1854"
+      },
+      "text": {
+        "ru": "Примечание Библиотеки Конгресса раскрывает исходное произведение за новым заглавием. Эрнест Шаррьер перевёл «Записки охотника». Откройте оцифрованный том Hachette и найдите имена автора и переводчика.",
+        "en": "A Library of Congress note identifies the original behind the new title. Ernest Charrière translated A Sportsman’s Sketches. Open the Hachette volume and find the names of the author and translator."
+      },
+      "grade": "V",
+      "sources": [
+        "letters-src-memoirs"
+      ],
+      "links": [
+        "letters-turgenev",
+        "letters-hunter",
+        "letters-paris",
+        "inst-loc"
+      ],
+      "date": {
+        "year": 1854
+      },
+      "display": {
+        "room": null,
+        "live": false,
+        "sources": []
+      }
+    },
+    {
+      "id": "letters-gospel",
+      "medium": "book",
+      "inventory": "ф. 93/I, к. 5в., ед. хр. 1",
+      "holder": "inst-rsl",
+      "scope": "copy",
+      "inventoryKind": "archival_reference",
+      "catalog": "letters-src-gospel",
+      "title": {
+        "ru": "Евангелие Достоевского",
+        "en": "Dostoevsky’s Gospel"
+      },
+      "text": {
+        "ru": "Томик 1823 года жёны декабристов передали Достоевскому в Тобольске. На полях остались пометы, часть которых специалисты РГБ выявили средствами оптической текстологии. Архивный шифр указывает на подлинник в отделе рукописей РГБ.",
+        "en": "The Decembrists’ wives gave Dostoevsky this 1823 volume in Tobolsk. Russian State Library researchers recovered some of its marginal marks through optical examination. The archival reference identifies the original."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-gospel",
+        "letters-src-petrsu",
+        "letters-src-tobolsk"
+      ],
+      "links": [
+        "letters-dostoevsky",
+        "letters-tobolsk",
+        "letters-omsk",
+        "letters-gospel-trail",
+        "inst-rsl"
+      ],
+      "date": {
+        "year": 1823
+      },
+      "display": {
+        "room": null,
+        "live": false,
+        "sources": []
+      }
+    },
+    {
+      "id": "letters-crime",
+      "medium": "serial",
+      "inventory": null,
+      "holder": null,
+      "scope": "publication",
+      "catalog": "letters-src-crime",
+      "title": {
+        "ru": "Преступление и наказание. Начало журнальной публикации",
+        "en": "Crime and Punishment. First serial instalment"
+      },
+      "text": {
+        "ru": "Откройте страницу 35 «Русского вестника» на скане 37. Первые семь глав занимают страницы 35–120. Найдите сокращения в названии переулка и моста до того, как посмотрите маршрут.",
+        "en": "Open page 35 of The Russian Messenger, scan 37. The first seven chapters occupy pages 35–120. Look for the abbreviated lane and bridge names before opening the tour map."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-crime",
+        "letters-src-tour"
+      ],
+      "links": [
+        "letters-dostoevsky",
+        "letters-sennaya",
+        "letters-walk-45"
+      ],
+      "date": {
+        "year": 1866
+      }
+    },
+    {
+      "id": "letters-sketches",
+      "medium": "prose",
+      "inventory": null,
+      "holder": null,
+      "scope": "work",
+      "title": {
+        "ru": "Севастопольские рассказы",
+        "en": "Sevastopol Sketches"
+      },
+      "text": {
+        "ru": "За этим циклом стоит личный опыт обороны города. Сравните положение участника осады и работу романиста, собирающего материал о Бородине спустя десятилетия.",
+        "en": "The stories draw on the writer’s own experience of the siege. Compare his position as a participant with his work gathering evidence about Borodino decades after the battle."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-sev",
+        "letters-src-crimea",
+        "letters-src-chronicle"
+      ],
+      "links": [
+        "letters-tolstoy",
+        "letters-sevastopol",
+        "letters-war-peace"
+      ]
+    },
+    {
+      "id": "letters-war-peace",
+      "medium": "novel",
+      "inventory": null,
+      "holder": null,
+      "scope": "work",
+      "creation": "inst-yasnaya",
+      "dateRole": "composition_to_publication",
+      "title": {
+        "ru": "Война и мир",
+        "en": "War and Peace"
+      },
+      "text": {
+        "ru": "Музей насчитывает пятнадцать начал романа. В семье Толстых готовили копии для издательства, а в 1867 году Лев Николаевич выехал на Бородинское поле. Печатные тома выходили в 1868–1869 годах.",
+        "en": "The museum identifies fifteen beginnings for the novel. The Tolstoys prepared copies for the publisher, and in 1867 Leo visited Borodino. The printed set came out in 1868–69."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-beginnings",
+        "letters-src-chronicle",
+        "letters-src-war"
+      ],
+      "links": [
+        "letters-tolstoy",
+        "letters-tolstaya",
+        "inst-yasnaya",
+        "letters-borodino",
+        "letters-war-volume"
+      ],
+      "date": {
+        "year": 1863,
+        "endYear": 1869
+      }
+    },
+    {
+      "id": "letters-war-volume",
+      "medium": "book",
+      "inventory": "MK МК XII.А.7 / 8",
+      "holder": "inst-rsl",
+      "scope": "copy",
+      "inventoryKind": "shelfmark",
+      "catalog": "letters-src-war",
+      "title": {
+        "ru": "Война и мир. Том четвёртый, 1868",
+        "en": "War and Peace. Volume four, 1868"
+      },
+      "text": {
+        "ru": "Типография Т. Рис в Москве. В записи на том значатся 336 страниц и год 1868. У издания в целом другой диапазон дат, 1868–1869. Сравните два поля каталога.",
+        "en": "The T. Ris printing house in Moscow issued this 336-page volume in 1868. The record for the set spans 1868–69. Compare the two catalogue fields."
+      },
+      "grade": "V",
+      "sources": [
+        "letters-src-war"
+      ],
+      "links": [
+        "letters-tolstoy",
+        "letters-war-peace",
+        "inst-rsl"
+      ],
+      "date": {
+        "year": 1868
+      },
+      "display": {
+        "room": null,
+        "live": false,
+        "sources": []
+      }
+    },
+    {
+      "id": "letters-anna",
+      "medium": "novel",
+      "inventory": null,
+      "holder": null,
+      "scope": "work",
+      "creation": "inst-yasnaya",
+      "title": {
+        "ru": "Анна Каренина",
+        "en": "Anna Karenina"
+      },
+      "text": {
+        "ru": "В яснополянском доме менялись комнаты и пристройки. Сотрудники музея указывают конкретный кабинет, в котором Толстой написал весь роман. Работа шла с 1873 по 1877 год.",
+        "en": "Rooms and extensions at Yasnaya Polyana changed over time. Museum staff identify the particular study in which Tolstoy wrote the novel from start to finish between 1873 and 1877."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-house",
+        "letters-src-chronicle"
+      ],
+      "links": [
+        "letters-tolstoy",
+        "inst-yasnaya",
+        "letters-anna-volume"
+      ],
+      "date": {
+        "year": 1873,
+        "endYear": 1877
+      }
+    },
+    {
+      "id": "letters-anna-volume",
+      "medium": "book",
+      "inventory": "FB W 510/697",
+      "holder": "inst-rsl",
+      "scope": "copy",
+      "inventoryKind": "shelfmark",
+      "catalog": "letters-src-anna",
+      "title": {
+        "ru": "Анна Каренина. Второй том издания 1878 года",
+        "en": "Anna Karenina. Volume two of the 1878 edition"
+      },
+      "text": {
+        "ru": "На 493 страницах этого тома расположены части с третьей по пятую. Попробуйте восстановить структуру романа, различая число частей и число переплётов.",
+        "en": "This 493-page volume contains parts three through five. Reconstruct the structure of the novel by distinguishing the number of parts from the number of bindings."
+      },
+      "grade": "V",
+      "sources": [
+        "letters-src-anna"
+      ],
+      "links": [
+        "letters-anna",
+        "letters-tolstoy",
+        "inst-rsl"
+      ],
+      "date": {
+        "year": 1878
+      },
+      "display": {
+        "room": null,
+        "live": false,
+        "sources": []
+      }
+    },
+    {
+      "id": "letters-island",
+      "medium": "book",
+      "inventory": null,
+      "holder": null,
+      "scope": "work",
+      "title": {
+        "ru": "Остров Сахалин",
+        "en": "Sakhalin Island"
+      },
+      "text": {
+        "ru": "Записи о быте каторжан и поселенцев, собранные во время поездки 1890 года, вошли в книгу. К источникам полевой работы относятся также документы, которые для Чехова готовили местные знакомые.",
+        "en": "Notes on convicts and settlers gathered during the 1890 journey informed this book. Local contacts also assembled documentary material for Chekhov."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-sakhalin",
+        "letters-src-return"
+      ],
+      "links": [
+        "letters-chekhov",
+        "letters-sakhalin"
+      ]
+    },
+    {
+      "id": "letters-seagull",
+      "medium": "play",
+      "inventory": null,
+      "holder": null,
+      "scope": "work",
+      "creation": "letters-melikhovo",
+      "title": {
+        "ru": "Чайка",
+        "en": "The Seagull"
+      },
+      "text": {
+        "ru": "Пьеса закончена в мелиховском флигеле осенью 1895 года. Записи двух театров дают разные годы премьер. Поставьте между ними границу между произведением и постановкой.",
+        "en": "Chekhov completed the play in the Melikhovo cottage in autumn 1895. The two theatres record different premiere years. Separate the written work from each production."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-mel",
+        "letters-src-seagull",
+        "letters-src-seagull-mht"
+      ],
+      "links": [
+        "letters-chekhov",
+        "letters-melikhovo",
+        "letters-seagull-first",
+        "letters-seagull-mht",
+        "letters-seagull-route"
+      ],
+      "date": {
+        "year": 1895
+      }
+    },
+    {
+      "id": "letters-life-tsar",
+      "medium": "opera",
+      "inventory": null,
+      "holder": null,
+      "scope": "work",
+      "title": {
+        "ru": "Жизнь за царя",
+        "en": "A Life for the Tsar"
+      },
+      "text": {
+        "ru": "Для оперы Глинки Мариинский театр приводит две даты. Первая относится к Большому Каменному театру, вторая к открытию новой сцены напротив в 1860 году.",
+        "en": "The Mariinsky lists two dates for Glinka’s opera. The first belongs to the Bolshoi Kamenny Theatre and the second to the opening of the new house across the square in 1860."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-glinka",
+        "letters-src-history"
+      ],
+      "links": [
+        "letters-glinka",
+        "letters-glinka-first",
+        "letters-glinka-second",
+        "letters-stone",
+        "inst-mariinsky"
+      ]
+    },
+    {
+      "id": "letters-swan",
+      "medium": "ballet",
+      "inventory": null,
+      "holder": null,
+      "scope": "work",
+      "dateRole": "first_performance",
+      "title": {
+        "ru": "Лебединое озеро",
+        "en": "Swan Lake"
+      },
+      "text": {
+        "ru": "На афише московской премьеры 1877 года Рейзингер назван автором балета, а Чайковский — автором музыки. В Петербурге в 1895 году балет поставили другие хореографы. Что сохранится, если одну и ту же музыку станцуют по-разному?",
+        "en": "The 1877 Moscow playbill credited ballet master Reisinger as the author of the ballet and Tchaikovsky as the composer. Other choreographers staged it in Petersburg in 1895. What remains when dancers move differently to the same score?"
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-swan",
+        "letters-src-swan-calendar",
+        "letters-src-swan-stages"
+      ],
+      "links": [
+        "letters-tchaikovsky",
+        "letters-swan-first",
+        "inst-bolshoi",
+        "letters-swan-revival",
+        "letters-swan-page"
+      ],
+      "date": {
+        "year": 1877
+      }
+    },
+    {
+      "id": "letters-opera",
+      "medium": "opera",
+      "inventory": null,
+      "holder": null,
+      "scope": "version",
+      "dateRole": "author_revision",
+      "title": {
+        "ru": "Борис Годунов. Опера, редакция 1872 года",
+        "en": "Boris Godunov. The 1872 operatic version"
+      },
+      "text": {
+        "ru": "В афише, где указана премьера 1874 года, найдите год авторской редакции. Рядом положите петербургское издание пушкинской трагедии. Три даты относятся к трём разным предметам сравнения.",
+        "en": "The performance record lists a premiere in 1874. Look for the year of the composer’s revision. Add the Petersburg edition of Pushkin’s tragedy. Each of the three dates identifies a different stage."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-opera",
+        "letters-src-godunov-edition"
+      ],
+      "links": [
+        "letters-mussorgsky",
+        "letters-boris",
+        "letters-boris-edition",
+        "letters-opera-first",
+        "inst-mariinsky"
+      ],
+      "date": {
+        "year": 1872
+      }
+    },
+    {
+      "id": "letters-pictures",
+      "medium": "piano-suite",
+      "inventory": null,
+      "holder": null,
+      "scope": "work",
+      "title": {
+        "ru": "Картинки с выставки",
+        "en": "Pictures at an Exhibition"
+      },
+      "text": {
+        "ru": "На выставке памяти Виктора Гартмана Мусоргский был зрителем. В фортепианной сюите между пьесами о картинах возникает тема «Прогулки». Сравните её с музыкальной «Избушкой на курьих ножках», вдохновлённой рисунком часов.",
+        "en": "Mussorgsky visited a memorial exhibition of Viktor Hartmann’s art. In the piano suite the Promenade theme returns between pictures. Compare it with The Hut on Fowls’ Legs, inspired by a drawing of a clock."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-pictures",
+        "letters-src-gallery"
+      ],
+      "links": [
+        "letters-mussorgsky",
+        "letters-portrait",
+        "letters-academy"
+      ],
+      "date": {
+        "year": 1874
+      }
+    },
+    {
+      "id": "letters-portrait",
+      "medium": "drawing",
+      "inventory": "398/II",
+      "holder": "inst-rnmm",
+      "catalog": "letters-src-portrait",
+      "scope": "object",
+      "title": {
+        "ru": "С. Ф. Александровский. Портрет Мусоргского",
+        "en": "S. F. Aleksandrovsky. Portrait of Mussorgsky"
+      },
+      "text": {
+        "ru": "На листе музейной публикации указаны карандаш, бумага и размер 23,5 × 15,5 см. Датировка приблизительна, конец 1870-х. Номер книги поступлений КП 2704 и инвентарный номер выполняют разные функции.",
+        "en": "The museum identifies a pencil drawing on paper measuring 23.5 × 15.5 cm. The dating is approximate, late 1870s. The museum gives an accession ledger entry, KP 2704, as well as a separate inventory number."
+      },
+      "grade": "V",
+      "sources": [
+        "letters-src-portrait"
+      ],
+      "links": [
+        "letters-mussorgsky",
+        "letters-pictures",
+        "inst-rnmm"
+      ],
+      "display": {
+        "room": null,
+        "live": false,
+        "sources": []
+      },
+      "inventoryKind": "museum_number",
+      "dateQualifier": {
+        "ru": "Конец 1870-х, по музейной подписи",
+        "en": "Late 1870s, according to the museum label"
+      }
+    },
+    {
+      "id": "letters-letter",
+      "medium": "letter",
+      "inventory": "A401",
+      "holder": "inst-dickens",
+      "catalog": "letters-src-letter",
+      "scope": "object",
+      "creation": "letters-doughty",
+      "title": {
+        "ru": "Чарльз Диккенс — Джорджу Крукшенку",
+        "en": "Charles Dickens to George Cruikshank"
+      },
+      "text": {
+        "ru": "В одном каталожном описании поле Brief description датирует письмо 20 мая, а поле Production date указывает 20 апреля 1837 года. Текст начинается лондонским адресом и днём недели. До сверки датировки оставлен только год.",
+        "en": "The brief description dates this letter to 20 May, while the Production date field gives 20 April 1837. The transcription starts with a London address and a weekday. Only the year is retained pending review."
+      },
+      "grade": "V",
+      "sources": [
+        "letters-src-letter"
+      ],
+      "links": [
+        "letters-dickens",
+        "letters-doughty",
+        "inst-dickens"
+      ],
+      "date": {
+        "year": 1837
+      },
+      "dateQualifier": {
+        "ru": "Месяц в каталоге указан противоречиво",
+        "en": "Catalogue fields disagree about the month"
+      },
+      "display": {
+        "room": null,
+        "live": false,
+        "sources": []
+      },
+      "inventoryKind": "museum_number"
+    },
+    {
+      "id": "letters-swan-page",
+      "medium": "periodical-illustration",
+      "inventory": null,
+      "holder": null,
+      "scope": "publication",
+      "catalog": "letters-src-swan-calendar",
+      "title": {
+        "ru": "«Лебединое озеро» на журнальной полосе",
+        "en": "Swan Lake on a magazine page"
+      },
+      "text": {
+        "ru": "В номере 434 «Всемирной иллюстрации» на странице 340 воспроизведены сцены второго и четвёртого действий московской постановки. Разделите дату выпуска журнала и дату первого спектакля.",
+        "en": "Page 340 of Vsemirnaya Illyustratsiya, issue 434, shows scenes from acts two and four of the Moscow production. Distinguish the date of this issue from the premiere."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-swan-calendar"
+      ],
+      "links": [
+        "letters-swan-first",
+        "letters-swan",
+        "inst-rnmm"
+      ],
+      "date": {
+        "os": "1877-04-23",
+        "ns": "1877-05-05"
+      },
+      "dateRole": "publication"
+    },
+    {
+      "id": "letters-peale",
+      "medium": "lithograph",
+      "inventory": "23.69.4",
+      "holder": "inst-met",
+      "scope": "object",
+      "catalog": "letters-src-peale",
+      "title": {
+        "ru": "Рембрандт Пил. Лорд Байрон",
+        "en": "Rembrandt Peale. Lord Byron"
+      },
+      "text": {
+        "ru": "На листе работа сразу нескольких участников. Пил выполнил литографию по образцу Ричарда Уэстолла, отпечатала её мастерская Пендлтона. Поэт умер в 1824 году, лист датирован 1825-м. Перед вами посмертный образ.",
+        "en": "Several people stand behind this sheet. Peale made a lithograph after Richard Westall, and Pendleton’s workshop printed it. The poet died in 1824. The print dates to 1825, making this a posthumous image."
+      },
+      "grade": "V",
+      "sources": [
+        "letters-src-peale"
+      ],
+      "links": [
+        "letters-byron",
+        "letters-newstead",
+        "letters-jennings",
+        "inst-met"
+      ],
+      "date": {
+        "year": 1825
+      },
+      "display": {
+        "room": null,
+        "live": false,
+        "sources": []
+      },
+      "inventoryKind": "museum_number"
+    },
+    {
+      "id": "letters-jennings",
+      "medium": "book",
+      "inventory": "1987.1194",
+      "holder": "inst-met",
+      "scope": "object",
+      "catalog": "letters-src-jennings",
+      "dateQualifier": {
+        "ru": "1880–1890-е, интервал округлён до десятилетий",
+        "en": "1880s–1890s, range given by decade"
+      },
+      "title": {
+        "ru": "Стихи Байрона с фотоиллюстрациями Пейна Дженнингса",
+        "en": "The Poetical Works of Lord Byron, illustrated by Payne Jennings"
+      },
+      "text": {
+        "ru": "В переплёте соединены литографии и альбуминовые фотоотпечатки. В музее книга числится за отделом фотографии. Контраст между датировкой издания, 1880–1890-е, и покупкой в 1987 году показывает, какую часть биографии предмета кодирует музейный номер.",
+        "en": "The volume brings together lithographs and albumen silver prints. It belongs to the museum’s Department of Photographs. Compare the dating to the 1880s–90s with the purchase in 1987 and the accession number."
+      },
+      "grade": "V",
+      "sources": [
+        "letters-src-jennings"
+      ],
+      "links": [
+        "letters-byron",
+        "letters-newstead",
+        "letters-peale",
+        "inst-met"
+      ],
+      "date": {
+        "year": 1880,
+        "endYear": 1899
+      },
+      "display": {
+        "room": null,
+        "live": false,
+        "sources": []
+      },
+      "inventoryKind": "museum_number"
+    },
+    {
+      "id": "letters-miserables",
+      "medium": "playbill",
+      "inventory": "2017.0.4033",
+      "holder": "inst-hugo",
+      "scope": "object",
+      "catalog": "letters-src-miserables",
+      "imageRights": "CC0 Paris Musées / Maisons de Victor Hugo Paris-Guernesey",
+      "title": {
+        "ru": "«Отверженные» на сцене Гернси. Афиша",
+        "en": "Les Misérables in Guernsey. Playbill"
+      },
+      "text": {
+        "ru": "Афиша объявляет спектакли Королевского театра на Гернси 6 и 7 апреля 1868 года. Имя печатника неизвестно. Маркер ведёт к собранию музея. Адрес театра в этом маршруте не локализован.",
+        "en": "The playbill announces performances at the Theatre Royal in Guernsey on 6 and 7 April 1868. The printer is unidentified. The pin links to the museum collection. This route has no separate position for the theatre."
+      },
+      "grade": "V",
+      "sources": [
+        "letters-src-miserables"
+      ],
+      "links": [
+        "letters-hugo",
+        "letters-hauteville",
+        "letters-lookout",
+        "inst-hugo"
+      ],
+      "date": {
+        "year": 1868
+      },
+      "display": {
+        "room": null,
+        "live": false,
+        "sources": []
+      },
+      "inventoryKind": "museum_number",
+      "dateRole": "playbill_print_year"
+    },
+    {
+      "id": "letters-lookout",
+      "medium": "photograph",
+      "inventory": "3757",
+      "holder": "inst-hugo",
+      "scope": "object",
+      "catalog": "letters-src-attic",
+      "creation": "letters-hauteville",
+      "dateQualifier": {
+        "ru": "XX век, до 1927 года",
+        "en": "Twentieth century, before 1927"
+      },
+      "imageRights": "CC0 Paris Musées / Maisons de Victor Hugo Paris-Guernesey",
+      "title": {
+        "ru": "Отвиль-Хаус. Вид застеклённой надстройки",
+        "en": "Hauteville House. The glazed lookout"
+      },
+      "text": {
+        "ru": "На альбуминовом отпечатке видна стеклянная надстройка. Автор неизвестен. Каталог датирует снимок XX веком, до 1927 года. По нему нельзя безоговорочно восстанавливать комнату в годы изгнания писателя.",
+        "en": "An anonymous photographer recorded the glazed lookout in an albumen print. The catalogue dates it to the twentieth century, before 1927. This later view alone cannot establish how the room looked during Hugo’s exile."
+      },
+      "grade": "V",
+      "sources": [
+        "letters-src-attic"
+      ],
+      "links": [
+        "letters-hugo",
+        "letters-hauteville",
+        "letters-miserables",
+        "inst-hugo"
+      ],
+      "display": {
+        "room": null,
+        "live": false,
+        "sources": []
+      },
+      "inventoryKind": "museum_number"
+    }
+  ],
+  "events": [
+    {
+      "id": "letters-admission",
+      "place": "letters-lyceum",
+      "title": {
+        "ru": "Открытие Лицея",
+        "en": "The Lyceum opens"
+      },
+      "text": {
+        "ru": "В Царском Селе открылся Императорский лицей. Пушкин вошёл в его первый набор. Какое образование мог получить будущий поэт в заведении, где готовили государственных служащих?",
+        "en": "The Imperial Lyceum opened at Tsarskoye Selo. Pushkin belonged to its first intake. Consider what an institution created to educate future civil servants offered a poet."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-lyceum-day",
+        "letters-src-lyceum"
+      ],
+      "links": [
+        "letters-pushkin",
+        "letters-lyceum"
+      ],
+      "date": {
+        "os": "1811-10-19",
+        "ns": "1811-10-31"
+      }
+    },
+    {
+      "id": "letters-black-river",
+      "place": "letters-duel",
+      "title": {
+        "ru": "Дуэль у Чёрной речки",
+        "en": "The duel near the Black River"
+      },
+      "text": {
+        "ru": "Пушкин был смертельно ранен на дуэли с Дантесом. Позднейшее указание места Данзасом и сама дуэль разделены более чем двумя десятилетиями.",
+        "en": "Pushkin was mortally wounded in the duel with d’Anthès. More than two decades separated the encounter and Danzas’s later identification of the site."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-duel",
+        "letters-src-memorial"
+      ],
+      "links": [
+        "letters-pushkin",
+        "letters-duel",
+        "letters-last-day"
+      ],
+      "date": {
+        "os": "1837-01-27",
+        "ns": "1837-02-08"
+      }
+    },
+    {
+      "id": "letters-last-day",
+      "place": "inst-pushkin-apartment",
+      "title": {
+        "ru": "Последний день на Мойке",
+        "en": "Last day on the Moika"
+      },
+      "text": {
+        "ru": "Через два дня после дуэли Пушкин умер в квартире на набережной Мойки, 12. В музее сохранился диван, на котором он скончался.",
+        "en": "Two days after the duel Pushkin died in his home at 12 Moika Embankment. The museum preserves the couch on which he died."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-last",
+        "letters-src-duel"
+      ],
+      "links": [
+        "letters-pushkin",
+        "letters-black-river",
+        "inst-pushkin-apartment"
+      ],
+      "date": {
+        "os": "1837-01-29",
+        "ns": "1837-02-10"
+      }
+    },
+    {
+      "id": "letters-inspector-premiere",
+      "place": "letters-alex",
+      "title": {
+        "ru": "Первое представление «Ревизора»",
+        "en": "Opening night of The Government Inspector"
+      },
+      "text": {
+        "ru": "В записи Александринского театра найдите Ивана Сосницкого. У его роли городничего есть собственная дата начала. Она совпадает с премьерой комедии.",
+        "en": "Find Ivan Sosnitsky in the Alexandrinsky cast list. His first appearance as the mayor has a date of its own. It coincides with the opening of the comedy."
+      },
+      "grade": "V",
+      "sources": [
+        "letters-src-inspector"
+      ],
+      "links": [
+        "letters-gogol",
+        "letters-inspector",
+        "letters-alex"
+      ],
+      "date": {
+        "os": "1836-04-19",
+        "ns": "1836-05-01"
+      }
+    },
+    {
+      "id": "letters-sentence",
+      "place": "letters-parade",
+      "title": {
+        "ru": "Несостоявшаяся казнь петрашевцев",
+        "en": "The mock execution of the Petrashevsky circle"
+      },
+      "text": {
+        "ru": "Достоевский на плацу ожидал исполнения смертного приговора. Президентская библиотека датирует этот день 22 декабря 1849 года по старому стилю. Разница в двенадцать дней переносит событие в 1850 год по новому стилю. В календаре музея указано 2 января, при пересчёте получается 3 января.",
+        "en": "Dostoevsky stood on the parade ground expecting execution. The Presidential Library gives 22 December 1849 Old Style. The twelve-day difference carries this event into 1850. The museum chronology lists 2 January, while calendar conversion gives 3 January."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-dostoevsky",
+        "letters-src-dost-years",
+        "letters-src-semyonov"
+      ],
+      "links": [
+        "letters-dostoevsky",
+        "letters-parade",
+        "letters-gospel-trail"
+      ],
+      "date": {
+        "os": "1849-12-22",
+        "ns": "1850-01-03"
+      }
+    },
+    {
+      "id": "letters-omsk-start",
+      "place": "letters-omsk",
+      "title": {
+        "ru": "Прибытие Достоевского в Омск",
+        "en": "Dostoevsky reaches Omsk"
+      },
+      "text": {
+        "ru": "Достоевский и Сергей Дуров прибыли в Омскую крепость. С этой даты отсчитываются четыре года пребывания писателя в остроге.",
+        "en": "Dostoevsky and Sergei Durov reached Omsk Fortress. This is the start of the writer’s four years in the prison camp."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-dost-years",
+        "letters-src-omsk"
+      ],
+      "links": [
+        "letters-dostoevsky",
+        "letters-omsk",
+        "letters-gospel"
+      ],
+      "date": {
+        "os": "1850-01-23",
+        "ns": "1850-02-04"
+      }
+    },
+    {
+      "id": "letters-omsk-end",
+      "place": "letters-omsk",
+      "title": {
+        "ru": "Выход из Омского острога",
+        "en": "Leaving Omsk prison"
+      },
+      "text": {
+        "ru": "По хронологии музея Достоевский вышел из острога в тот же календарный день, что и прибыл, четырьмя годами позднее. Впереди была служба в Семипалатинске.",
+        "en": "The museum dates his release to the same calendar day as his arrival, four years later. Military service in Semipalatinsk lay ahead."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-dost-years",
+        "letters-src-tobolsk"
+      ],
+      "links": [
+        "letters-dostoevsky",
+        "letters-omsk",
+        "letters-omsk-start"
+      ],
+      "date": {
+        "os": "1854-01-23",
+        "ns": "1854-02-04"
+      }
+    },
+    {
+      "id": "letters-seagull-first",
+      "place": "letters-alex",
+      "title": {
+        "ru": "Петербургская премьера «Чайки»",
+        "en": "The Seagull opens in Petersburg"
+      },
+      "text": {
+        "ru": "В каталоге Александринского театра к постановке Евтихия Карпова прикреплена афиша первого представления. Найдите на ней фамилию автора и проверьте число действий.",
+        "en": "The Alexandrinsky record for Yevtikhy Karpov’s production includes the opening-night playbill. Look for the author’s surname and check the number of acts."
+      },
+      "grade": "V",
+      "sources": [
+        "letters-src-seagull"
+      ],
+      "links": [
+        "letters-chekhov",
+        "letters-alex",
+        "letters-seagull",
+        "letters-seagull-mht"
+      ],
+      "date": {
+        "os": "1896-10-17",
+        "ns": "1896-10-29"
+      }
+    },
+    {
+      "id": "letters-opening",
+      "place": "letters-mht-stage",
+      "title": {
+        "ru": "Первый спектакль Художественного театра",
+        "en": "The Moscow Art Theatre opens"
+      },
+      "text": {
+        "ru": "Первый сезон в саду «Эрмитаж» открылся «Царём Фёдором Иоанновичем». Переговоры о новом театре начались годом раньше со встречи Немировича-Данченко и Станиславского.",
+        "en": "Tsar Fyodor Ioannovich opened the first season in the Hermitage Garden. The talks about a new theatre had begun the previous year at a meeting between Nemirovich-Danchenko and Stanislavski."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-mht",
+        "letters-src-garden"
+      ],
+      "links": [
+        "letters-nemirovich",
+        "letters-stanislavsky",
+        "letters-mht-stage",
+        "inst-mht"
+      ],
+      "date": {
+        "os": "1898-10-14",
+        "ns": "1898-10-26"
+      }
+    },
+    {
+      "id": "letters-seagull-mht",
+      "place": "letters-mht-stage",
+      "title": {
+        "ru": "Московская премьера «Чайки»",
+        "en": "The Seagull at the Moscow Art Theatre"
+      },
+      "text": {
+        "ru": "Позже Станиславский вспоминал запах валериановых капель, исходивший от актёров в тот вечер. Дата спектакля и этот штрих из позднего рассказа имеют разное происхождение.",
+        "en": "Stanislavski later recalled the smell of valerian drops on the actors that evening. The performance date and this detail from a later memoir come from different kinds of evidence."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-seagull-mht",
+        "letters-src-garden"
+      ],
+      "links": [
+        "letters-chekhov",
+        "letters-seagull",
+        "letters-opening",
+        "letters-stanislavsky",
+        "letters-nemirovich",
+        "letters-mht-stage",
+        "inst-mht"
+      ],
+      "date": {
+        "os": "1898-12-17",
+        "ns": "1898-12-29"
+      }
+    },
+    {
+      "id": "letters-glinka-first",
+      "place": "letters-stone",
+      "title": {
+        "ru": "Премьера «Жизни за царя»",
+        "en": "Premiere of A Life for the Tsar"
+      },
+      "text": {
+        "ru": "Большой Каменный театр в Петербурге возобновил работу после перестройки оперой Глинки. Среди изменений ради акустики были новый потолок и другая форма зала.",
+        "en": "The Bolshoi Kamenny Theatre in Petersburg reopened with Glinka’s opera. Alterations for better acoustics included a new ceiling and a differently shaped auditorium."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-glinka",
+        "letters-src-history"
+      ],
+      "links": [
+        "letters-glinka",
+        "letters-life-tsar",
+        "letters-stone"
+      ],
+      "date": {
+        "os": "1836-11-27",
+        "ns": "1836-12-09"
+      }
+    },
+    {
+      "id": "letters-glinka-second",
+      "place": "inst-mariinsky",
+      "title": {
+        "ru": "Та же опера открывает Мариинский театр",
+        "en": "The same opera opens the Mariinsky"
+      },
+      "text": {
+        "ru": "Для нового театра выбрали оперу, уже знакомую петербургской публике. С одной стороны площади на другую переходит произведение, а у каждого здания остаётся своя дата.",
+        "en": "A work already familiar to Petersburg audiences opened the new theatre. The opera crosses the square while the two buildings keep their separate dates."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-glinka",
+        "letters-src-history"
+      ],
+      "links": [
+        "letters-glinka",
+        "letters-life-tsar",
+        "inst-mariinsky"
+      ],
+      "date": {
+        "os": "1860-10-02",
+        "ns": "1860-10-14"
+      }
+    },
+    {
+      "id": "letters-opera-first",
+      "place": "inst-mariinsky",
+      "title": {
+        "ru": "«Борис Годунов» в Мариинском театре",
+        "en": "Boris Godunov at the Mariinsky"
+      },
+      "text": {
+        "ru": "Зрители услышали оперу в авторской редакции 1872 года. В театральной записи рядом с премьерой оперы есть и дата поздней постановки. Они относятся к разным событиям.",
+        "en": "The audience heard the composer’s 1872 revision. The theatre record also lists the premiere date of a later production. These are different events."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-opera"
+      ],
+      "links": [
+        "letters-mussorgsky",
+        "letters-opera",
+        "inst-mariinsky"
+      ],
+      "date": {
+        "os": "1874-01-27",
+        "ns": "1874-02-08"
+      }
+    },
+    {
+      "id": "letters-swan-first",
+      "place": "inst-bolshoi",
+      "title": {
+        "ru": "Первая постановка «Лебединого озера»",
+        "en": "Swan Lake first staged"
+      },
+      "text": {
+        "ru": "Откройте запись 103537 в архиве Большого театра. Здесь хранится дата первой московской постановки. Номер записи обозначает балет в базе театра.",
+        "en": "Open record 103537 in the Bolshoi archive to find the date of the first Moscow production. This number identifies the ballet in the theatre’s database."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-swan",
+        "letters-src-swan-calendar"
+      ],
+      "links": [
+        "letters-tchaikovsky",
+        "letters-swan",
+        "inst-bolshoi"
+      ],
+      "date": {
+        "os": "1877-02-20",
+        "ns": "1877-03-04"
+      }
+    },
+    {
+      "id": "letters-five",
+      "place": "letters-petersburg",
+      "title": {
+        "ru": "Могучая кучка",
+        "en": "The Five"
+      },
+      "text": {
+        "ru": "Милий Балакирев объединил Цезаря Кюи, Модеста Мусоргского, Николая Римского-Корсакова и Александра Бородина. Для кружка выбран город. Закрепить все встречи за одним кабинетом значило бы приписать им вымышленный адрес.",
+        "en": "Mily Balakirev brought together César Cui, Modest Mussorgsky, Nikolai Rimsky-Korsakov and Alexander Borodin. The pin marks the city because the circle’s meetings cannot all be assigned to one study."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-five"
+      ],
+      "links": [
+        "letters-mussorgsky",
+        "letters-rimsky",
+        "letters-petersburg"
+      ],
+      "kind": "circle"
+    },
+    {
+      "id": "letters-swan-revival",
+      "place": "inst-mariinsky",
+      "title": {
+        "ru": "Хореография Петипа и Иванова",
+        "en": "Petipa and Ivanov’s choreography"
+      },
+      "text": {
+        "ru": "В Петербурге «Лебединое озеро» показали в хореографии Мариуса Петипа и Льва Иванова. Сравните её с московской постановкой Рейзингера 1877 года. Меняются театр и авторы сценического рисунка.",
+        "en": "The Mariinsky presented Swan Lake in the choreography of Marius Petipa and Lev Ivanov. Compare the theatre and the choreographers with Reisinger’s Moscow production in 1877."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-swan-stages",
+        "letters-src-swan-calendar"
+      ],
+      "links": [
+        "letters-swan",
+        "letters-swan-first",
+        "letters-tchaikovsky",
+        "inst-bolshoi",
+        "inst-mariinsky"
+      ],
+      "date": {
+        "os": "1895-01-15",
+        "ns": "1895-01-27"
+      }
+    },
+    {
+      "id": "letters-move",
+      "place": "inst-mht",
+      "title": {
+        "ru": "Переезд в Камергерский переулок",
+        "en": "The move to Kamergersky Lane"
+      },
+      "text": {
+        "ru": "В перестроенном Шехтелем здании на Камергерском, 3 сыграли «Мещан» Горького. Для московской премьеры «Чайки» надо вернуться на четыре года назад и сменить адрес.",
+        "en": "Gorky’s The Philistines opened the remodelled theatre at 3 Kamergersky Lane. To visit the Moscow premiere of The Seagull, go back four years and change the address."
+      },
+      "grade": "S",
+      "sources": [
+        "institutions-src-mht",
+        "institutions-geo-mht"
+      ],
+      "links": [
+        "letters-savva-morozov",
+        "letters-mht-stage",
+        "inst-mht",
+        "letters-seagull-mht"
+      ],
+      "date": {
+        "os": "1902-10-26",
+        "ns": "1902-11-08"
+      }
+    }
+  ],
+  "walking_routes": [
+    {
+      "id": "letters-walk-45",
+      "mode": "walk",
+      "steps": [
+        {
+          "place": "letters-sennaya",
+          "title": {
+            "ru": "Сенная. Открываем первую главу",
+            "en": "Sennaya. Open chapter one"
+          },
+          "text": {
+            "ru": "Останьтесь на площади. Найдите на скане 37 начальную строку романа и выпишите два сокращённых топонима.",
+            "en": "Stay on the square. On scan 37 locate the opening sentence and copy the two abbreviated place names."
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-crime",
+            "letters-src-tour",
+            "letters-src-map"
+          ],
+          "links": [
+            "letters-crime"
+          ],
+          "minutes": 10,
+          "prompt": {
+            "ru": "Что даёт сам текст до появления карты?",
+            "en": "What does the text provide before we use the map?"
+          },
+          "answer": {
+            "ru": "Переулок и мост обозначены сокращённо. Точного номера дома в этой фразе нет.",
+            "en": "A lane and a bridge are abbreviated. The sentence gives no house number."
+          }
+        },
+        {
+          "place": "letters-raskolnikov",
+          "title": {
+            "ru": "Угол Гражданской. Ищем улику",
+            "en": "At Grazhdanskaya. Look for a clue"
+          },
+          "text": {
+            "ru": "Дойдите по общедоступному тротуару до перекрёстка со Столярным переулком. Рассмотрите фасад с улицы и нарисуйте угол дома.",
+            "en": "Walk on public pavements to the corner with Stolyarny Lane. Sketch the corner of the building from the street."
+          },
+          "grade": "U",
+          "sources": [
+            "letters-src-tour",
+            "letters-src-map",
+            "letters-src-rask-map"
+          ],
+          "links": [
+            "letters-raskolnikov"
+          ],
+          "minutes": 15,
+          "prompt": {
+            "ru": "На чём основан номер 19?",
+            "en": "Where does number 19 come from?"
+          },
+          "answer": {
+            "ru": "Это адрес из литературного путеводителя. Здание существует, а выбор квартиры героя остаётся интерпретацией.",
+            "en": "A literary guide proposes that address. The building is real. The character’s lodging is an interpretation."
+          },
+          "basis": "reconstruction"
+        },
+        {
+          "place": "letters-pawnbroker",
+          "title": {
+            "ru": "У канала. Проверяем 730 шагов",
+            "en": "At the canal. Testing 730 steps"
+          },
+          "text": {
+            "ru": "Выберите безопасный путь к набережной канала Грибоедова, 104, через общедоступные переходы. Зафиксируйте ваш вариант на карте. Подсчёт можно заменить измерением по плану.",
+            "en": "Choose a public route to 104 Griboyedov Canal Embankment using pedestrian crossings. Trace it on your map. Measuring the map route can replace counting steps."
+          },
+          "grade": "U",
+          "sources": [
+            "letters-src-tour",
+            "letters-src-map",
+            "letters-src-pawn-map"
+          ],
+          "links": [
+            "letters-pawnbroker"
+          ],
+          "minutes": 20,
+          "prompt": {
+            "ru": "Чем могут объясняться два разных результата?",
+            "en": "Why might two groups get different results?"
+          },
+          "answer": {
+            "ru": "Участники выбирают разные улицы, точки начала и длину шага. Даже ровно 730 шагов не докажут эту атрибуцию.",
+            "en": "The route, starting point and stride vary. Even an exact count of 730 cannot establish the address."
+          },
+          "basis": "reconstruction"
+        }
+      ],
+      "title": {
+        "ru": "Петербург Достоевского за 45 минут",
+        "en": "Dostoevsky’s Petersburg in 45 minutes"
+      },
+      "text": {
+        "ru": "От Сенной к каналу. Составьте карту в двух слоях. Сплошной линией покажите пройденное, пунктиром — гипотезы о романе. Время включает переходы и обсуждение, это оценка для урока. Во дворы не заходим.",
+        "en": "From Sennaya to the canal. Draw a two-layer map with your actual walk in solid lines and hypotheses about the book in dashes. The estimated time includes walking and discussion. Stay in public spaces."
+      },
+      "grade": "U",
+      "sources": [
+        "letters-src-tour",
+        "letters-src-crime",
+        "letters-src-map"
+      ],
+      "links": [
+        "letters-dostoevsky",
+        "letters-sennaya",
+        "letters-raskolnikov",
+        "letters-pawnbroker",
+        "letters-crime"
+      ],
+      "minutes": 45,
+      "outcome": {
+        "ru": "Схема пути с легендой и двумя альтернативными объяснениями.",
+        "en": "An annotated route map with two possible explanations."
+      },
+      "routing": "public-space-waypoints",
+      "basis": "reconstruction"
+    },
+    {
+      "id": "letters-theatre-walk",
+      "mode": "walk",
+      "steps": [
+        {
+          "place": "letters-stone",
+          "title": {
+            "ru": "Консерватория. Прежняя сцена",
+            "en": "Conservatory. The earlier stage"
+          },
+          "text": {
+            "ru": "С Театральной площади рассмотрите дом 3. В буклете консерватории найдите сведения о том, что вошло в новое здание.",
+            "en": "From Theatre Square examine number 3. Use the conservatory booklet to find out which parts of the old theatre survived."
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-stone",
+            "letters-src-history"
+          ],
+          "links": [
+            "letters-stone",
+            "letters-glinka-first"
+          ],
+          "minutes": 12,
+          "prompt": {
+            "ru": "Какие части здания унаследовала консерватория?",
+            "en": "Which parts did the conservatory inherit?"
+          },
+          "answer": {
+            "ru": "Фундамент и стены прежнего Большого Каменного театра.",
+            "en": "The foundations and walls of the old Bolshoi Kamenny Theatre."
+          }
+        },
+        {
+          "place": "inst-mariinsky",
+          "title": {
+            "ru": "Мариинский. Сверяем две премьеры",
+            "en": "Mariinsky. Compare two premieres"
+          },
+          "text": {
+            "ru": "Пройдите к исторической сцене Мариинского театра по разрешённым переходам. Сопоставьте карточки Глинки и Мусоргского.",
+            "en": "Walk to the historic Mariinsky stage using marked crossings. Compare the records for Glinka and Mussorgsky."
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-glinka",
+            "letters-src-opera"
+          ],
+          "links": [
+            "letters-glinka-second",
+            "letters-opera-first"
+          ],
+          "minutes": 13,
+          "prompt": {
+            "ru": "Как одно название оказалось напротив двух театров?",
+            "en": "Why does one opera appear alongside two theatres?"
+          },
+          "answer": {
+            "ru": "«Жизнь за царя» впервые прозвучала в Большом Каменном в 1836 году и открыла Мариинский в 1860-м.",
+            "en": "A Life for the Tsar premiered at the Bolshoi Kamenny in 1836 and opened the Mariinsky in 1860."
+          }
+        }
+      ],
+      "title": {
+        "ru": "Два театра на одной площади",
+        "en": "Two theatres on one square"
+      },
+      "text": {
+        "ru": "Две остановки и две партитуры. Сделайте для посетителя этикетку, по которой можно найти место первой постановки каждой оперы.",
+        "en": "Two stops and two scores. Design a visitor label locating the first staging of each opera."
+      },
+      "grade": "U",
+      "sources": [
+        "letters-src-glinka",
+        "letters-src-opera",
+        "letters-src-stone"
+      ],
+      "links": [
+        "letters-glinka",
+        "letters-life-tsar",
+        "letters-mussorgsky",
+        "letters-opera",
+        "inst-mariinsky"
+      ],
+      "minutes": 25,
+      "routing": "public-space-waypoints",
+      "basis": "reconstruction"
+    },
+    {
+      "id": "letters-pushkin-route",
+      "mode": "journey",
+      "steps": [
+        {
+          "place": "letters-lyceum",
+          "title": {
+            "ru": "Лицей. Первый набор",
+            "en": "The Lyceum. First intake"
+          },
+          "text": {
+            "ru": "Откройте историческую справку и сравните дату открытия с годом создания музея.",
+            "en": "Compare the date the school opened with the year its memorial museum began."
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-lyceum-day",
+            "letters-src-lyceum"
+          ],
+          "links": [
+            "letters-admission"
+          ],
+          "date": {
+            "os": "1811-10-19",
+            "ns": "1811-10-31"
+          }
+        },
+        {
+          "place": "letters-mikhailovskoe",
+          "title": {
+            "ru": "Трагедия в ссылке",
+            "en": "A tragedy in exile"
+          },
+          "text": {
+            "ru": "Сопоставьте замысел «Бориса Годунова» с тиражной книгой 1831 года. Какой из двух годов принадлежит работе над текстом?",
+            "en": "Compare Boris Godunov in progress with the printed book dated 1831. Which year belongs to the writing?"
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-godunov",
+            "letters-src-godunov-edition"
+          ],
+          "links": [
+            "letters-boris",
+            "letters-boris-edition"
+          ],
+          "date": {
+            "year": 1825
+          }
+        },
+        {
+          "place": "letters-boldino",
+          "title": {
+            "ru": "Первая осень",
+            "en": "The first autumn"
+          },
+          "text": {
+            "ru": "Определите, почему Пушкин остался в имении дольше, чем собирался.",
+            "en": "Find out why Pushkin stayed longer than he intended."
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-quarantine",
+            "letters-src-boldino"
+          ],
+          "links": [
+            "letters-belkin"
+          ],
+          "date": {
+            "year": 1830
+          }
+        },
+        {
+          "place": "letters-boldino",
+          "title": {
+            "ru": "Вторая осень",
+            "en": "The second autumn"
+          },
+          "text": {
+            "ru": "Метка остаётся в Болдине, а действие поэмы возвращает читателя к Неве.",
+            "en": "The pin stays at Boldino as the poem takes the reader to the Neva."
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-horse",
+            "letters-src-flood"
+          ],
+          "links": [
+            "letters-horseman"
+          ],
+          "date": {
+            "year": 1833
+          }
+        },
+        {
+          "place": "inst-pushkin-apartment",
+          "title": {
+            "ru": "Мойка, 12",
+            "en": "12 Moika Embankment"
+          },
+          "text": {
+            "ru": "В музее найдите описание стола и кресла в кабинете. Какое свидетельство даёт каждая вещь?",
+            "en": "Find the museum descriptions of the study desk and chair. What can each object tell you?"
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-last"
+          ],
+          "links": [
+            "letters-last-day"
+          ],
+          "date": {
+            "year": 1836,
+            "month": 9
+          }
+        },
+        {
+          "place": "letters-duel",
+          "title": {
+            "ru": "Чёрная речка",
+            "en": "Black River"
+          },
+          "text": {
+            "ru": "Разделите дату поединка и дату, когда Данзас указал место по памяти.",
+            "en": "Separate the day of the encounter from the year when Danzas recalled the spot."
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-memorial",
+            "letters-src-duel"
+          ],
+          "links": [
+            "letters-black-river"
+          ],
+          "date": {
+            "os": "1837-01-27",
+            "ns": "1837-02-08"
+          }
+        },
+        {
+          "place": "inst-pushkin-apartment",
+          "title": {
+            "ru": "Возвращение на Мойку",
+            "en": "Return to the Moika"
+          },
+          "text": {
+            "ru": "Как две отметки 1837 года связаны с одним адресом? В квартиру поэта привезли раненым, здесь он умер.",
+            "en": "How do the two dates in 1837 relate to one address? The poet was brought home wounded and died here."
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-last",
+            "letters-src-duel"
+          ],
+          "links": [
+            "letters-last-day"
+          ],
+          "date": {
+            "os": "1837-01-29",
+            "ns": "1837-02-10"
+          }
+        }
+      ],
+      "title": {
+        "ru": "Пушкин. Как датировать место",
+        "en": "Pushkin. Dating a place"
+      },
+      "text": {
+        "ru": "Путь для работы с глобусом. Выберите одну точку, к которой поэт возвращался, и подпишите на карте два разных текста или события.",
+        "en": "A globe-based itinerary. Choose a place the poet returned to and label it with two different texts or events."
+      },
+      "grade": "U",
+      "sources": [
+        "letters-src-lyceum",
+        "letters-src-exile",
+        "letters-src-boldino",
+        "letters-src-horse",
+        "letters-src-last",
+        "letters-src-memorial"
+      ],
+      "links": [
+        "letters-pushkin",
+        "letters-admission",
+        "letters-boris",
+        "letters-belkin",
+        "letters-horseman",
+        "letters-black-river",
+        "letters-last-day"
+      ],
+      "basis": "reconstruction"
+    },
+    {
+      "id": "letters-seagull-route",
+      "mode": "journey",
+      "steps": [
+        {
+          "place": "letters-melikhovo",
+          "title": {
+            "ru": "Пьеса",
+            "en": "The play"
+          },
+          "text": {
+            "ru": "В музейном описании найдите сезон завершения «Чайки». Какая деталь выдаёт назначение флигеля?",
+            "en": "Find the season when Chekhov completed The Seagull. What details indicate the use of the cottage?"
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-mel"
+          ],
+          "links": [
+            "letters-seagull"
+          ],
+          "date": {
+            "year": 1895
+          }
+        },
+        {
+          "place": "letters-alex",
+          "title": {
+            "ru": "Афиша",
+            "en": "The playbill"
+          },
+          "text": {
+            "ru": "Проверьте дату премьерного вечера по петербургской афише. Запишите имя постановщика.",
+            "en": "Check the Petersburg playbill for the opening date. Record the director’s name."
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-seagull"
+          ],
+          "links": [
+            "letters-seagull-first"
+          ],
+          "date": {
+            "os": "1896-10-17",
+            "ns": "1896-10-29"
+          }
+        },
+        {
+          "place": "letters-mht-stage",
+          "title": {
+            "ru": "Спектакль и воспоминание",
+            "en": "Performance and recollection"
+          },
+          "text": {
+            "ru": "Поставьте на карту сад «Эрмитаж». Что мы узнали о вечере из воспоминаний Станиславского и чего нет в афише?",
+            "en": "Locate the Hermitage Garden. What does Stanislavski’s memoir tell us about the evening that a playbill cannot?"
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-seagull-mht",
+            "letters-src-garden"
+          ],
+          "links": [
+            "letters-seagull-mht"
+          ],
+          "date": {
+            "os": "1898-12-17",
+            "ns": "1898-12-29"
+          }
+        }
+      ],
+      "title": {
+        "ru": "Чья премьера у «Чайки»?",
+        "en": "Whose premiere was The Seagull?"
+      },
+      "text": {
+        "ru": "Назначьте трём точкам три карточки. Разделите завершение текста, петербургскую премьеру и первую постановку МХТ.",
+        "en": "Match three records to three places. Distinguish the completed play from its Petersburg premiere and its first Moscow Art Theatre production."
+      },
+      "grade": "U",
+      "sources": [
+        "letters-src-mel",
+        "letters-src-seagull",
+        "letters-src-seagull-mht"
+      ],
+      "links": [
+        "letters-chekhov",
+        "letters-seagull",
+        "letters-alex",
+        "letters-mht-stage",
+        "inst-mht"
+      ],
+      "basis": "reconstruction"
+    },
+    {
+      "id": "letters-european-houses",
+      "mode": "journey",
+      "steps": [
+        {
+          "place": "letters-newstead",
+          "title": {
+            "ru": "Стол в аббатстве",
+            "en": "A desk in an abbey"
+          },
+          "text": {
+            "ru": "Сравните годы жизни Байрона и дату литографии Пила. Почему фотографические иллюстрации в книге Дженнингса нельзя принять за свидетельство встречи с автором?",
+            "en": "Compare Byron’s dates with Peale’s lithograph. Why can the photographs in Jennings’s book offer no evidence that he met the author?"
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-byron",
+            "letters-src-peale",
+            "letters-src-jennings"
+          ],
+          "links": [
+            "letters-byron",
+            "letters-peale",
+            "letters-jennings"
+          ],
+          "date": {
+            "year": 1808,
+            "endYear": 1814
+          }
+        },
+        {
+          "place": "letters-doughty",
+          "title": {
+            "ru": "Адрес в письме",
+            "en": "An address on a letter"
+          },
+          "text": {
+            "ru": "Сверьте шапку письма A401 с адресом музея. Какие данные внутри каталога расходятся?",
+            "en": "Compare the heading of letter A401 with the museum address. Which catalogue fields disagree?"
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-letter",
+            "letters-src-dickens"
+          ],
+          "links": [
+            "letters-letter"
+          ],
+          "date": {
+            "year": 1837
+          }
+        },
+        {
+          "place": "letters-hauteville",
+          "title": {
+            "ru": "Комната под стеклом",
+            "en": "A room under glass"
+          },
+          "text": {
+            "ru": "Сравните музейное описание стеклянной надстройки со снимком № 3757. Можно ли датировать обстановку временем Гюго?",
+            "en": "Compare the museum description with photograph 3757. Does this evidence date the furnishings to Hugo’s lifetime?"
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-lookout",
+            "letters-src-hugo",
+            "letters-src-attic"
+          ],
+          "links": [
+            "letters-hugo",
+            "letters-lookout",
+            "letters-miserables"
+          ],
+          "date": {
+            "year": 1856,
+            "endYear": 1870
+          }
+        },
+        {
+          "place": "letters-amiens",
+          "title": {
+            "ru": "Размер кабинета",
+            "en": "The size of a study"
+          },
+          "text": {
+            "ru": "У Верна сравните впечатления гостей от библиотеки и рабочего места. Что может рассказать масштаб помещения?",
+            "en": "Compare visitors’ impressions of Verne’s library and study. What can the size of a room tell us?"
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-verne"
+          ],
+          "links": [
+            "letters-verne"
+          ],
+          "date": {
+            "year": 1882,
+            "endYear": 1900
+          }
+        }
+      ],
+      "title": {
+        "ru": "Дома европейских писателей",
+        "en": "Homes of European writers"
+      },
+      "text": {
+        "ru": "Четыре остановки виртуальной экскурсии. Напишите этикетки для двух предметов — письменного стола и иллюстрированного тома с каталожным номером. В чём различаются ваши источники?",
+        "en": "Four stops on a virtual tour. Prepare a label for a writing desk and another for an illustrated volume with a catalogue number. How do your sources differ?"
+      },
+      "grade": "U",
+      "sources": [
+        "letters-src-byron",
+        "letters-src-letter",
+        "letters-src-hugo",
+        "letters-src-verne"
+      ],
+      "links": [
+        "letters-byron",
+        "letters-dickens",
+        "letters-hugo",
+        "letters-verne"
+      ],
+      "basis": "reconstruction"
+    },
+    {
+      "id": "letters-tolstoy-route",
+      "mode": "walk",
+      "steps": [
+        {
+          "place": "inst-yasnaya",
+          "title": {
+            "ru": "13 · Дом Волконского",
+            "en": "13 · Volkonsky House"
+          },
+          "text": {
+            "ru": "Рассмотрите старейшее каменное здание усадьбы. Музей осторожно говорит о проживании здесь деда писателя, но уверенно указывает на прачечную и кухню при Толстом.",
+            "en": "Study the oldest stone building on the estate. The museum is cautious about the grandfather’s residence here, but records a laundry and kitchen in Tolstoy’s day."
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-volkonsky"
+          ],
+          "links": [
+            "inst-yasnaya"
+          ],
+          "siteNumber": 13,
+          "minutes": 10,
+          "prompt": {
+            "ru": "Какое слово на музейной странице отмечает гипотезу?",
+            "en": "Which wording marks a hypothesis on the museum page?"
+          },
+          "answer": {
+            "ru": "«Предполагается» относится к проживанию деда.",
+            "en": "The account qualifies the suggestion that the grandfather lived here."
+          }
+        },
+        {
+          "place": "inst-yasnaya",
+          "title": {
+            "ru": "8 · Флигель Кузминских",
+            "en": "8 · Kuzminsky Wing"
+          },
+          "text": {
+            "ru": "Найдите левый флигель по схеме музея. В нём Толстой открыл школу для крестьянских детей.",
+            "en": "Find the left wing on the museum map. Here Tolstoy opened a school for peasant children."
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-kuz",
+            "letters-src-beginnings"
+          ],
+          "links": [
+            "letters-tolstoy"
+          ],
+          "date": {
+            "year": 1859,
+            "endYear": 1862
+          },
+          "siteNumber": 8,
+          "minutes": 10,
+          "prompt": {
+            "ru": "Работала ли эта школа в год начала «Войны и мира»?",
+            "en": "Was this school still running when work on War and Peace began?"
+          },
+          "answer": {
+            "ru": "Музей датирует школу 1859–1862 годами. К роману Толстой приступил в 1863-м.",
+            "en": "The museum dates the school to 1859–62. Tolstoy started the novel in 1863."
+          }
+        },
+        {
+          "place": "inst-yasnaya",
+          "title": {
+            "ru": "7 · Дом Толстого",
+            "en": "7 · Tolstoy House"
+          },
+          "text": {
+            "ru": "У правого флигеля обратитесь к музейному описанию дома. Отыщите упоминание пристройки и нового кабинета. Войдите в дом только в составе разрешённой музеем экскурсии.",
+            "en": "At the right wing consult the museum’s house description. Locate the extension and new study. Entry to the house is by museum tour."
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-house",
+            "letters-src-chronicle"
+          ],
+          "links": [
+            "letters-anna",
+            "letters-anna-volume",
+            "letters-tolstoy"
+          ],
+          "siteNumber": 7,
+          "minutes": 10,
+          "prompt": {
+            "ru": "Для какого романа известно, что автор написал его здесь от начала до конца?",
+            "en": "Which novel was written in this study from beginning to end?"
+          },
+          "answer": {
+            "ru": "«Анна Каренина», 1873–1877. Нынешняя обстановка дома отражает 1910 год.",
+            "en": "Anna Karenina, 1873–77. Today’s house arrangement reflects 1910."
+          }
+        },
+        {
+          "place": "inst-yasnaya",
+          "title": {
+            "ru": "7 · Из дома в книжный каталог",
+            "en": "7 · From the house to the catalogue"
+          },
+          "text": {
+            "ru": "У дома откройте две карточки РГБ. Сравните четвёртый том «Войны и мира» с томом «Анны Карениной». Разделите год окончания текста и год выпуска конкретной книги.",
+            "en": "At the house, open the two library records. Compare volume four of War and Peace with the volume of Anna Karenina. Separate completion of the text from the publication of a particular volume."
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-war",
+            "letters-src-anna",
+            "letters-src-beginnings",
+            "letters-src-chronicle"
+          ],
+          "links": [
+            "letters-war-volume",
+            "letters-anna-volume",
+            "inst-rsl",
+            "letters-tolstaya"
+          ],
+          "siteNumber": 7,
+          "minutes": 10,
+          "prompt": {
+            "ru": "Почему 1868 у четвёртого тома и 1869 у всего издания могут быть верны одновременно?",
+            "en": "How can 1868 on volume four and 1869 for the completed edition both be right?"
+          },
+          "answer": {
+            "ru": "Тома выходили в разные годы. Дата одного тома не обязана совпадать с выходом последнего.",
+            "en": "Publication spanned more than one year. A volume can predate the completion of the set."
+          }
+        }
+      ],
+      "title": {
+        "ru": "Ясная Поляна. Как дом становится книгой",
+        "en": "Yasnaya Polyana. From house to book"
+      },
+      "text": {
+        "ru": "Маршрут рассчитан на осмотр снаружи с музейной схемой или работу в классе. Точки внутри усадьбы отмечены номерами музейных объектов. Время на вход и экскурсию не включено.",
+        "en": "Follow the estate map outside or study it in class. Each stop uses the museum’s own site number. The estimate excludes admission and an indoor tour."
+      },
+      "grade": "U",
+      "sources": [
+        "letters-src-volkonsky",
+        "letters-src-kuz",
+        "letters-src-house",
+        "letters-src-beginnings",
+        "letters-src-war",
+        "letters-src-anna"
+      ],
+      "links": [
+        "inst-yasnaya",
+        "letters-tolstoy",
+        "letters-tolstaya",
+        "letters-war-peace",
+        "letters-anna",
+        "inst-rsl"
+      ],
+      "minutes": 40,
+      "routing": "museum-site-numbers",
+      "outcome": {
+        "ru": "Подписи к двум томам с указанием даты, шифра и роли жилья в истории текста.",
+        "en": "Two volume labels with dates, shelfmarks and the role of the house in each text’s history."
+      },
+      "basis": "reconstruction"
+    }
+  ],
+  "provenance_trails": [
+    {
+      "id": "letters-gospel-trail",
+      "artifact": "letters-gospel",
+      "title": {
+        "ru": "Из тобольской тюрьмы в архив РГБ",
+        "en": "From Tobolsk prison to the Russian State Library"
+      },
+      "text": {
+        "ru": "Отделите печать тома в 1823-м от вручения в 1850-м. Известный дальнейший путь книги прослеживается по биографии владельца. Не каждый этап передачи в архив документирован здесь.",
+        "en": "Separate the 1823 imprint from the 1850 gift. The owner’s biography helps trace the book’s later movements. The records here do not document every transfer to the archive."
+      },
+      "grade": "S",
+      "sources": [
+        "letters-src-gospel",
+        "letters-src-tobolsk",
+        "letters-src-dost-years"
+      ],
+      "links": [
+        "letters-gospel",
+        "letters-tobolsk",
+        "letters-omsk",
+        "letters-dostoevsky",
+        "inst-rsl"
+      ],
+      "steps": [
+        {
+          "place": "letters-tobolsk",
+          "title": {
+            "ru": "Подарок жён декабристов",
+            "en": "Gift from the Decembrists’ wives"
+          },
+          "text": {
+            "ru": "В тюрьме Достоевскому передали том Евангелия. Месяц установлен по трём источникам, сведения о точном дне разнятся.",
+            "en": "Dostoevsky received the volume in prison. The three sources agree on the month, but their accounts differ on the day."
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-gospel",
+            "letters-src-dost-years",
+            "letters-src-tobolsk"
+          ],
+          "links": [
+            "letters-dostoevsky"
+          ],
+          "date": {
+            "year": 1850,
+            "month": 1
+          },
+          "type": "gift"
+        },
+        {
+          "place": "letters-omsk",
+          "title": {
+            "ru": "С владельцем в остроге",
+            "en": "In prison with the owner"
+          },
+          "text": {
+            "ru": "Библиотека пишет, что Достоевский сохранил книгу до конца жизни. Наличие её в Омске следует из этого сообщения и биографии. Отдельной описи его вещей здесь нет.",
+            "en": "The library says Dostoevsky kept the book for life. Its presence in Omsk is inferred from that statement and his biography. A separate prison inventory is unavailable here."
+          },
+          "grade": "U",
+          "sources": [
+            "letters-src-gospel",
+            "letters-src-omsk",
+            "letters-src-dost-years"
+          ],
+          "links": [
+            "letters-omsk-start",
+            "letters-omsk-end"
+          ],
+          "date": {
+            "year": 1850,
+            "endYear": 1854
+          },
+          "type": "inferred-presence",
+          "basis": "reconstruction"
+        },
+        {
+          "place": "inst-rsl",
+          "title": {
+            "ru": "Личный архив",
+            "en": "Personal papers"
+          },
+          "text": {
+            "ru": "В отделе рукописей книга описана в составе личного фонда. Год выхода факсимиле не датирует её поступление в библиотеку.",
+            "en": "The manuscripts department records the book among the writer’s personal papers. The publication year of a facsimile cannot date the library’s acquisition."
+          },
+          "grade": "S",
+          "sources": [
+            "letters-src-gospel",
+            "letters-src-petrsu"
+          ],
+          "links": [
+            "letters-gospel"
+          ],
+          "type": "holding"
+        }
+      ],
+      "gaps": {
+        "ru": "Дата поступления и промежуточные хранители до РГБ требуют отдельной описи.",
+        "en": "The date of accession and intervening custodians require further archival evidence."
+      }
+    }
+  ]
+}

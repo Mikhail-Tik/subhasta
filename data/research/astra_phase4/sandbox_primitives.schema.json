@@ -1,0 +1,679 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Subhasta · Cultural atlas research module v1.0",
+  "description": "One document per module. Validate references, calendar pairs, source hosts and inventories across the full set with verify.py.",
+  "type": "object",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)+$"
+    },
+    "bilingual": {
+      "type": "object",
+      "properties": {
+        "ru": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "en": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "ru",
+        "en"
+      ],
+      "additionalProperties": false
+    },
+    "date": {
+      "description": "NS is Gregorian (proleptic before 1582-10-15), OS is Julian. Year-only and month-only records retain the precision of the source.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "ns": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "format": "date"
+            },
+            "os": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          },
+          "required": [
+            "ns"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "year": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9999
+            },
+            "month": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            }
+          },
+          "required": [
+            "year"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "year": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9999
+            },
+            "endYear": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9999
+            }
+          },
+          "required": [
+            "year",
+            "endYear"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "url": {
+          "type": "string",
+          "format": "iri",
+          "pattern": "^https://[^\\s]+"
+        },
+        "locator": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "url",
+        "locator"
+      ]
+    },
+    "geo": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "precision": {
+          "enum": [
+            "site",
+            "building",
+            "city",
+            "region",
+            "sea"
+          ]
+        },
+        "grade": {
+          "enum": [
+            "V",
+            "S",
+            "U"
+          ]
+        }
+      },
+      "required": [
+        "lat",
+        "lon",
+        "precision",
+        "grade"
+      ]
+    },
+    "card": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/bilingual"
+        },
+        "text": {
+          "$ref": "#/$defs/bilingual"
+        },
+        "grade": {
+          "enum": [
+            "V",
+            "S",
+            "U"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "title",
+        "text",
+        "grade",
+        "sources",
+        "id",
+        "links"
+      ],
+      "if": {
+        "properties": {
+          "grade": {
+            "enum": [
+              "S",
+              "V"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/id"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/bilingual"
+        },
+        "text": {
+          "$ref": "#/$defs/bilingual"
+        },
+        "grade": {
+          "enum": [
+            "V",
+            "S",
+            "U"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "place": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "text",
+        "grade",
+        "sources",
+        "place"
+      ],
+      "if": {
+        "properties": {
+          "grade": {
+            "enum": [
+              "S",
+              "V"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/id"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "prompt": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "$ref": "#/$defs/id"
+        },
+        "prompt": {
+          "$ref": "#/$defs/bilingual"
+        },
+        "answer": {
+          "$ref": "#/$defs/bilingual"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        }
+      },
+      "required": [
+        "target",
+        "prompt",
+        "answer",
+        "sources"
+      ]
+    },
+    "point": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/card"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "address": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "geo": {
+              "$ref": "#/$defs/geo"
+            }
+          },
+          "required": [
+            "address",
+            "geo"
+          ]
+        }
+      ]
+    },
+    "actor": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/card"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "role": {
+              "enum": [
+                "artist",
+                "patron",
+                "scientist",
+                "explorer",
+                "writer",
+                "composer",
+                "theatre",
+                "statesman",
+                "other"
+              ]
+            }
+          },
+          "required": [
+            "role"
+          ]
+        }
+      ]
+    },
+    "artifact": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/card"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "medium": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "inventory": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "holder": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "creation": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "catalog": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [],
+          "if": {
+            "required": [
+              "medium"
+            ],
+            "properties": {
+              "medium": {
+                "enum": [
+                  "painting",
+                  "sculpture"
+                ]
+              },
+              "grade": {
+                "const": "V"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "holder": {
+                "$ref": "#/$defs/id"
+              },
+              "inventory": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "catalog": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "required": [
+              "holder",
+              "inventory",
+              "catalog"
+            ]
+          }
+        }
+      ]
+    },
+    "institution": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/point"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "date": {
+              "$ref": "#/$defs/date"
+            }
+          },
+          "required": [
+            "date"
+          ]
+        }
+      ]
+    },
+    "trail": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/card"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "artifact": {
+              "$ref": "#/$defs/id"
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/step"
+              },
+              "minItems": 2
+            }
+          },
+          "required": [
+            "artifact",
+            "steps"
+          ]
+        }
+      ]
+    },
+    "route": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/card"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "walk",
+                "journey",
+                "voyage"
+              ]
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/step"
+              },
+              "minItems": 2
+            }
+          },
+          "required": [
+            "mode",
+            "steps"
+          ]
+        }
+      ]
+    },
+    "quest": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/card"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "grade": {
+              "const": "U"
+            },
+            "minutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1440
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/prompt"
+              },
+              "minItems": 2
+            },
+            "outcome": {
+              "$ref": "#/$defs/bilingual"
+            }
+          },
+          "required": [
+            "minutes",
+            "steps"
+          ]
+        }
+      ]
+    }
+  },
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "version": {
+      "const": "1.0"
+    },
+    "module": {
+      "enum": [
+        "art",
+        "collectors",
+        "science",
+        "letters",
+        "state",
+        "institutions",
+        "sandbox_primitives"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "actors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/actor"
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifact"
+      }
+    },
+    "places": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point"
+      }
+    },
+    "institutions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/institution"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/card"
+      }
+    },
+    "provenance_trails": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/trail"
+      }
+    },
+    "walking_routes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/route"
+      }
+    },
+    "quest_hooks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/quest"
+      }
+    }
+  },
+  "required": [
+    "version",
+    "module",
+    "sources"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "module": {
+        "const": "sandbox_primitives"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "quest_hooks"
+    ],
+    "properties": {
+      "quest_hooks": {
+        "minItems": 10
+      }
+    }
+  }
+}

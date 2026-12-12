@@ -1,0 +1,1450 @@
+{
+  "version": "1.0",
+  "files": {
+    "art": {
+      "sha256": "db381b8590a55cf425f2fb94597d01d39ad5d37ef921b6214b57f9f3cdb6b6f8",
+      "bytes": 233407
+    },
+    "collectors": {
+      "sha256": "3a789d7289ff4c9b3a7837822fdd6879c0866fd434e0043d197253ad92afa751",
+      "bytes": 55571
+    },
+    "science": {
+      "sha256": "f28ee00bedd8e96040179d11369d770ca4874c6726dec29748039d494e63d907",
+      "bytes": 172086
+    },
+    "letters": {
+      "sha256": "4bdf08f16437bf7d5f6c94de79017946d9de7b4a386f07f1d2033f9a9b226e5b",
+      "bytes": 188621
+    },
+    "state": {
+      "sha256": "c5e7bf91fef23bbba0244640c0447ea70720027bf54a9d75d602341fa2666f88",
+      "bytes": 166090
+    },
+    "institutions": {
+      "sha256": "1aec662f88ac3fe398cd5ed216bcacc0be41d144546d3fd6422eb51ba4f20ca5",
+      "bytes": 125323
+    },
+    "sandbox_primitives": {
+      "sha256": "8d2117ce19da3d3e77002f4636b542892b392fb32efa2c2773124943e98b7ce5",
+      "bytes": 52710
+    }
+  },
+  "metrics": {
+    "counts": {
+      "actors": 71,
+      "artifacts": 110,
+      "places": 133,
+      "institutions": 46,
+      "events": 59,
+      "provenance_trails": 33,
+      "walking_routes": 16,
+      "quest_hooks": 10
+    },
+    "actors": {
+      "artist": 17,
+      "composer": 4,
+      "explorer": 4,
+      "other": 1,
+      "patron": 6,
+      "scientist": 14,
+      "statesman": 12,
+      "theatre": 2,
+      "writer": 11
+    },
+    "grades": {
+      "S": 387,
+      "U": 23,
+      "V": 68
+    },
+    "geo": {
+      "S": 112,
+      "U": 67
+    },
+    "withInventory": 70,
+    "withInventoryHolderAndCatalogue": 66,
+    "sourceRecords": 464,
+    "distinctUrls": 463,
+    "hostSummary": {
+      "trusted": 26,
+      "unknown": 139
+    },
+    "tracked": 33,
+    "paintingsWithTrail": 23,
+    "allPaintings": 23,
+    "paintingsWithId": 23,
+    "questions": 42,
+    "dates": 485,
+    "doubleDates": 71
+  },
+  "targetMap": {
+    "RUSSIA.authors.pushkin": [
+      "letters-pushkin"
+    ],
+    "RUSSIA.authors.gogol": [
+      "letters-gogol"
+    ],
+    "RUSSIA.authors.turgenev": [
+      "letters-turgenev"
+    ],
+    "RUSSIA.authors.dostoevsky": [
+      "letters-dostoevsky"
+    ],
+    "RUSSIA.authors.tolstoy": [
+      "letters-tolstoy"
+    ],
+    "RUSSIA.authors.lermontov": [
+      "letters-lermontov"
+    ],
+    "RUSSIA.authors.chekhov": [
+      "letters-chekhov"
+    ],
+    "HISTORY.people.pushkin": [
+      "letters-pushkin"
+    ],
+    "HISTORY.people.gogol": [
+      "letters-gogol"
+    ],
+    "HISTORY.people.dostoevsky": [
+      "letters-dostoevsky"
+    ],
+    "HISTORY.people.tolstoy": [
+      "letters-tolstoy"
+    ],
+    "HISTORY.people.chekhov": [
+      "letters-chekhov"
+    ],
+    "HISTORY.people.glinka": [
+      "letters-glinka"
+    ],
+    "HISTORY.people.tchaikovsky": [
+      "letters-tchaikovsky"
+    ],
+    "HISTORY.people.dickens": [
+      "letters-dickens"
+    ],
+    "HISTORY.people.hugo": [
+      "letters-hugo"
+    ],
+    "HISTORY.people.darwin": [
+      "science-darwin"
+    ],
+    "HISTORY.people.faraday": [
+      "science-faraday"
+    ],
+    "HISTORY.people.mendeleev": [
+      "science-mendeleev"
+    ],
+    "HISTORY.people.marie-curie": [
+      "science-marie-curie"
+    ],
+    "HISTORY.events.kiev-988": [
+      "state-baptism"
+    ],
+    "HISTORY.events.kazan-1552": [
+      "state-kazan"
+    ],
+    "HISTORY.events.st-petersburg-1703": [
+      "state-founding"
+    ],
+    "HISTORY.events.poltava-1709": [
+      "state-poltava"
+    ],
+    "HISTORY.events.revolutions-1848": [
+      "state-spring",
+      "state-frankfurt"
+    ],
+    "HISTORY.events.serfs-1861": [
+      "state-emancipation",
+      "state-manifesto"
+    ],
+    "HISTORY.events.crimean-war": [
+      "state-crimea",
+      "state-sevastopol",
+      "science-pirogov"
+    ],
+    "HISTORY.events.german-unification-1871": [
+      "state-germany"
+    ],
+    "HISTORY.events.italian-unification": [
+      "state-italy",
+      "state-rome"
+    ],
+    "HISTORY.events.origin-1859": [
+      "science-origin"
+    ],
+    "HISTORY.events.darwin-beagle": [
+      "science-darwin"
+    ],
+    "HISTORY.events.radio-1895": [
+      "science-popov"
+    ],
+    "HISTORY.events.decembrists-1825": [
+      "letters-gospel"
+    ],
+    "RUSSIA.rulers.vladimir-i": [
+      "state-vladimir"
+    ],
+    "RUSSIA.rulers.alexander-nevsky": [
+      "state-nevsky"
+    ],
+    "RUSSIA.rulers.ivan-iv": [
+      "state-ivan"
+    ],
+    "RUSSIA.rulers.peter-i": [
+      "state-peter"
+    ],
+    "RUSSIA.rulers.alexander-i": [
+      "state-alexander-i"
+    ],
+    "RUSSIA.rulers.alexander-ii": [
+      "state-alexander-ii"
+    ],
+    "RUSSIA.stories.nevsky-1240-1242": [
+      "state-ice",
+      "state-novgorod",
+      "state-livonian"
+    ],
+    "RUSSIA.stories.ivan-the-terrible": [
+      "state-crowning",
+      "state-kazan"
+    ],
+    "RUSSIA.stories.emancipation-1861": [
+      "state-emancipation",
+      "state-zemstvo",
+      "state-justice"
+    ],
+    "RUSSIA.stories.peter-and-his-city": [
+      "state-founding",
+      "state-roth"
+    ],
+    "RUSSIA.stories.decembrists-1825": [
+      "letters-gospel-trail"
+    ],
+    "RUSSIA.works.government-inspector": [
+      "letters-inspector"
+    ],
+    "RUSSIA.works.war-and-peace": [
+      "letters-war-peace"
+    ],
+    "RUSSIA.works.crime-and-punishment": [
+      "letters-crime"
+    ],
+    "RUSSIA.works.dead-souls": [
+      "letters-souls"
+    ]
+  },
+  "institutions": {
+    "inst-rgia": [
+      "state-council-drafts",
+      "state-council-paper",
+      "state-ledger",
+      "state-manifesto",
+      "state-regulations"
+    ],
+    "inst-giverny": [
+      "art-monet",
+      "collectors-giverny",
+      "collectors-hay-m",
+      "collectors-hay-s",
+      "collectors-letter"
+    ],
+    "inst-potanin": [
+      "inst-hermitage"
+    ],
+    "inst-tretyakov": [
+      "art-appearance",
+      "art-demon",
+      "art-dostoevsky",
+      "art-ivan",
+      "art-ivanov",
+      "art-kramskoi",
+      "art-levitan",
+      "art-morozova",
+      "art-peace",
+      "art-peaches",
+      "art-perov",
+      "art-repin",
+      "art-rooks",
+      "art-savrasov",
+      "art-serov",
+      "art-streltsy",
+      "art-surikov",
+      "art-trail-appearance",
+      "art-trail-demon",
+      "art-trail-dostoevsky",
+      "art-trail-ivan",
+      "art-trail-morozova",
+      "art-trail-peace",
+      "art-trail-peaches",
+      "art-trail-rooks",
+      "art-trail-streltsy",
+      "art-trail-unknown",
+      "art-tretyakov",
+      "art-unknown",
+      "art-vrubel",
+      "sandbox-ivanov"
+    ],
+    "inst-russian-museum": [
+      "art-aivazovsky",
+      "art-bryullov",
+      "art-cossacks",
+      "art-haulers",
+      "art-ninth-wave",
+      "art-pompeii",
+      "art-repin",
+      "art-trail-cossacks",
+      "art-trail-haulers",
+      "art-trail-ninth-wave",
+      "art-trail-pompeii"
+    ],
+    "inst-hermitage": [
+      "art-aivazovsky",
+      "art-cossacks",
+      "art-morozov",
+      "art-ninth-wave",
+      "art-pompeii",
+      "art-shchukin",
+      "art-trail-cossacks",
+      "art-trail-ninth-wave",
+      "art-trail-pompeii",
+      "collectors-hay-s",
+      "collectors-staff",
+      "collectors-trail-hay-s",
+      "inst-potanin",
+      "science-neva-book-trail"
+    ],
+    "inst-pushkin-museum": [
+      "art-morozov",
+      "art-shchukin",
+      "collectors-boulevard",
+      "collectors-gallery",
+      "collectors-hay-m",
+      "collectors-trail-boulevard",
+      "collectors-trail-hay-m",
+      "inst-msu",
+      "institutions-rail",
+      "institutions-trail-rail",
+      "sandbox-monet"
+    ],
+    "inst-shm": [
+      "sandbox-chronicles",
+      "state-illustrated",
+      "state-novgorod"
+    ],
+    "inst-rsl": [
+      "art-moscow",
+      "inst-nlr",
+      "institutions-print",
+      "letters-anna-volume",
+      "letters-boris-edition",
+      "letters-gospel",
+      "letters-gospel-trail",
+      "letters-hunter",
+      "letters-tolstoy-route",
+      "letters-war-volume",
+      "sandbox-ivanov",
+      "sandbox-manuscript",
+      "science-lisyansky-portrait",
+      "science-reflexes",
+      "science-sechenov",
+      "state-criminal",
+      "state-zem-text"
+    ],
+    "inst-nlr": [
+      "inst-rsl",
+      "institutions-codex",
+      "institutions-print",
+      "institutions-trail-codex",
+      "letters-boris-edition",
+      "sandbox-manuscript",
+      "sandbox-voyage",
+      "science-kru-book",
+      "science-kru-book-trail",
+      "science-neva-book",
+      "science-neva-book-trail",
+      "state-laurentian",
+      "state-rail",
+      "state-wheelbarrow",
+      "state-workers"
+    ],
+    "inst-msu": [
+      "inst-pushkin-museum"
+    ],
+    "inst-spbu": [
+      "sandbox-1869",
+      "science-mendeleev",
+      "science-periodic-table",
+      "science-popov",
+      "science-receiver-demo",
+      "science-receiver-trail",
+      "science-study"
+    ],
+    "inst-kfu": [
+      "science-kazan-report",
+      "science-lobachevsky",
+      "science-parallels"
+    ],
+    "inst-louvre": [
+      "art-delacroix",
+      "art-liberty",
+      "art-pompeii",
+      "art-trail-bronze",
+      "art-trail-liberty",
+      "art-trail-pompeii",
+      "collectors-letter",
+      "collectors-trail-letter",
+      "inst-bnf",
+      "institutions-rail",
+      "institutions-trail-rail",
+      "sandbox-monet"
+    ],
+    "inst-orsay": [
+      "art-bronze",
+      "art-rodin",
+      "art-trail-bronze",
+      "collectors-letter",
+      "collectors-trail-letter",
+      "inst-rodin",
+      "institutions-rail",
+      "institutions-trail-rail",
+      "sandbox-monet"
+    ],
+    "inst-british-museum": [
+      "art-turner",
+      "institutions-leaf"
+    ],
+    "inst-met": [
+      "art-monet",
+      "institutions-parc",
+      "institutions-trail-parc",
+      "letters-jennings",
+      "letters-peale",
+      "sandbox-restoration"
+    ],
+    "inst-national-gallery": [
+      "art-temeraire",
+      "art-trail-temeraire",
+      "art-turner"
+    ],
+    "inst-moma": [
+      "art-starry",
+      "art-trail-starry",
+      "art-van-gogh"
+    ],
+    "inst-marmottan": [
+      "art-impression",
+      "art-monet",
+      "art-trail-impression"
+    ],
+    "inst-rodin": [
+      "art-rodin",
+      "inst-orsay"
+    ],
+    "inst-abramtsevo": [
+      "art-mamontov",
+      "art-peaches",
+      "art-serov",
+      "art-trail-peaches"
+    ],
+    "inst-mariinsky": [
+      "letters-glinka",
+      "letters-glinka-first",
+      "letters-glinka-second",
+      "letters-life-tsar",
+      "letters-mussorgsky",
+      "letters-opera",
+      "letters-opera-first",
+      "letters-petersburg",
+      "letters-rimsky",
+      "letters-stone",
+      "letters-swan-revival",
+      "letters-theatre-walk"
+    ],
+    "inst-bolshoi": [
+      "letters-swan",
+      "letters-swan-first",
+      "letters-swan-revival",
+      "letters-tchaikovsky"
+    ],
+    "inst-mht": [
+      "letters-chekhov",
+      "letters-mht-stage",
+      "letters-move",
+      "letters-nemirovich",
+      "letters-opening",
+      "letters-savva-morozov",
+      "letters-seagull",
+      "letters-seagull-mht",
+      "letters-seagull-route",
+      "letters-stanislavsky",
+      "sandbox-seagull"
+    ],
+    "inst-yasnaya": [
+      "letters-anna",
+      "letters-tolstaya",
+      "letters-tolstoy",
+      "letters-tolstoy-route",
+      "letters-war-peace"
+    ],
+    "inst-dostoevsky": [
+      "letters-crime",
+      "letters-dostoevsky",
+      "letters-walk-45",
+      "sandbox-dostoevsky"
+    ],
+    "inst-darwin": [
+      "science-chair",
+      "science-darwin",
+      "science-microscope",
+      "science-origin"
+    ],
+    "inst-ri": [
+      "science-faraday",
+      "science-induction",
+      "science-london",
+      "science-ring"
+    ],
+    "inst-curie": [
+      "inst-bnf",
+      "science-curie-carnet",
+      "science-curie-exhibition",
+      "science-curie-photo",
+      "science-curie-shed",
+      "science-espci",
+      "science-marie-curie",
+      "science-pierre-curie",
+      "science-polonium"
+    ],
+    "inst-pasteur": [
+      "science-mechnikov",
+      "science-pasteur",
+      "science-phagocytes",
+      "science-wine-patent"
+    ],
+    "inst-pushkin-apartment": [
+      "letters-duel",
+      "letters-last-day",
+      "letters-pushkin",
+      "letters-pushkin-route"
+    ],
+    "inst-rgo": [
+      "science-antarctic-atlas",
+      "science-circumnavigation",
+      "science-kru-book",
+      "science-kruzenshtern"
+    ],
+    "inst-bnf": [
+      "inst-curie",
+      "inst-louvre",
+      "science-carnet-trail",
+      "science-curie-carnet",
+      "science-curie-exhibition",
+      "science-marie-curie"
+    ],
+    "inst-lumiere": [
+      "inst-cnam",
+      "sandbox-lumiere",
+      "science-auguste-lumiere",
+      "science-cinematographe",
+      "science-grand-cafe",
+      "science-louis-lumiere"
+    ],
+    "inst-carnavalet": [
+      "sandbox-1869",
+      "state-medal-fr",
+      "state-suez",
+      "state-suez-medal"
+    ],
+    "inst-loc": [
+      "inst-tomsk",
+      "letters-memoirs",
+      "sandbox-1869",
+      "state-rail",
+      "state-railway-map",
+      "state-roth",
+      "state-simpson",
+      "state-suez-print",
+      "state-witnesses"
+    ],
+    "inst-telecom": [
+      "science-popov",
+      "science-receiver",
+      "science-receiver-trail"
+    ],
+    "inst-cnam": [
+      "inst-lumiere",
+      "sandbox-lumiere",
+      "science-auguste-lumiere",
+      "science-cinema-trail",
+      "science-cinematographe"
+    ],
+    "inst-dhm": [
+      "state-berlin",
+      "state-capitals",
+      "state-drawing",
+      "state-germany",
+      "state-poster",
+      "state-werner"
+    ],
+    "inst-dickens": [
+      "letters-dickens",
+      "letters-doughty",
+      "letters-letter"
+    ],
+    "inst-rnmm": [
+      "letters-mussorgsky",
+      "letters-portrait",
+      "letters-swan-page"
+    ],
+    "inst-kremlin": [
+      "state-cap",
+      "state-crowning",
+      "state-ivan"
+    ],
+    "inst-wien": [
+      "state-fischhof-pencil",
+      "state-spring",
+      "state-vienna-rising"
+    ],
+    "inst-tomsk": [
+      "inst-loc",
+      "state-rail",
+      "state-railway-map",
+      "state-transsib"
+    ],
+    "inst-hugo": [
+      "letters-hauteville",
+      "letters-hugo",
+      "letters-lookout",
+      "letters-miserables"
+    ]
+  },
+  "hosts": {
+    "alexander2.rsl.ru": {
+      "verdict": "trusted",
+      "example": "art-src-opening",
+      "records": 1
+    },
+    "alexandrinsky.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-alex",
+      "records": 1
+    },
+    "ar.culture.ru": {
+      "verdict": "unknown",
+      "example": "art-src-sadovaya",
+      "records": 2
+    },
+    "archive.bolshoi.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-swan",
+      "records": 2
+    },
+    "archives.gov.ru": {
+      "verdict": "unknown",
+      "example": "collectors-addr-rg",
+      "records": 1
+    },
+    "artmaecenas.pushkinmuseum.art": {
+      "verdict": "trusted",
+      "example": "art-src-patrons",
+      "records": 5
+    },
+    "artmus.ru": {
+      "verdict": "unknown",
+      "example": "art-src-volga",
+      "records": 1
+    },
+    "boldinomuzey.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-boldino",
+      "records": 3
+    },
+    "carnavalet.paris.fr": {
+      "verdict": "unknown",
+      "example": "institutions-src-carnavalet",
+      "records": 2
+    },
+    "catalog.shm.ru": {
+      "verdict": "trusted",
+      "example": "state-src-nov",
+      "records": 1
+    },
+    "chekhovmuseum.com": {
+      "verdict": "unknown",
+      "example": "letters-src-mel",
+      "records": 3
+    },
+    "cnb.uran.ru": {
+      "verdict": "unknown",
+      "example": "science-src-draft",
+      "records": 1
+    },
+    "collection.alexandrinsky.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-inspector",
+      "records": 2
+    },
+    "collection.pushkinmuseum.art": {
+      "verdict": "trusted",
+      "example": "collectors-cat-b",
+      "records": 2
+    },
+    "collectiononline.kreml.ru": {
+      "verdict": "trusted",
+      "example": "state-src-regalia",
+      "records": 1
+    },
+    "collections.louvre.fr": {
+      "verdict": "unknown",
+      "example": "art-src-liberty",
+      "records": 2
+    },
+    "conf-ntores.etu.ru": {
+      "verdict": "unknown",
+      "example": "science-src-pop-history",
+      "records": 1
+    },
+    "curiotheque.musee.curie.fr": {
+      "verdict": "unknown",
+      "example": "science-src-curie-image",
+      "records": 3
+    },
+    "darwin-online.org.uk": {
+      "verdict": "unknown",
+      "example": "science-src-origin",
+      "records": 2
+    },
+    "dickensmuseum.com": {
+      "verdict": "unknown",
+      "example": "letters-src-dickens",
+      "records": 2
+    },
+    "docs.historyrussia.org": {
+      "verdict": "trusted",
+      "example": "state-src-poltava",
+      "records": 1
+    },
+    "em.lpem.espci.fr": {
+      "verdict": "unknown",
+      "example": "science-src-espci-address",
+      "records": 1
+    },
+    "en.chateauversailles.fr": {
+      "verdict": "unknown",
+      "example": "state-src-ger",
+      "records": 1
+    },
+    "encspb.ru": {
+      "verdict": "unknown",
+      "example": "art-src-kramskoi-home",
+      "records": 2
+    },
+    "ex.spbu.ru": {
+      "verdict": "unknown",
+      "example": "science-src-mflat",
+      "records": 1
+    },
+    "expositions.nlr.ru": {
+      "verdict": "trusted",
+      "example": "state-src-vlad",
+      "records": 5
+    },
+    "fondpotanin.ru": {
+      "verdict": "unknown",
+      "example": "collectors-pot",
+      "records": 2
+    },
+    "frankfurt.de": {
+      "verdict": "unknown",
+      "example": "state-src-geo-frankfurt",
+      "records": 1
+    },
+    "gazetteer.org.uk": {
+      "verdict": "unknown",
+      "example": "letters-src-newstead-geo",
+      "records": 1
+    },
+    "geoportal.rgo.ru": {
+      "verdict": "unknown",
+      "example": "science-src-ant-leaf",
+      "records": 1
+    },
+    "gis.spbiiran.ru": {
+      "verdict": "unknown",
+      "example": "institutions-src-ostromir",
+      "records": 1
+    },
+    "gmgs.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-plaque",
+      "records": 1
+    },
+    "hermitagemuseum.org": {
+      "verdict": "trusted",
+      "example": "collectors-cat-s",
+      "records": 3
+    },
+    "inslav.ru": {
+      "verdict": "unknown",
+      "example": "state-src-illfolio",
+      "records": 1
+    },
+    "jour.vsu.ru": {
+      "verdict": "unknown",
+      "example": "science-src-journal-city",
+      "records": 1
+    },
+    "kp.rusneb.ru": {
+      "verdict": "trusted",
+      "example": "science-src-lis-print",
+      "records": 3
+    },
+    "kpfu.ru": {
+      "verdict": "unknown",
+      "example": "science-src-lob",
+      "records": 4
+    },
+    "kreml.ru": {
+      "verdict": "trusted",
+      "example": "state-src-ivan",
+      "records": 3
+    },
+    "lavrus.tretyakov.ru": {
+      "verdict": "unknown",
+      "example": "art-src-bryullov",
+      "records": 8
+    },
+    "lermontovdomik.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-cottage",
+      "records": 1
+    },
+    "libweb.kpfu.ru": {
+      "verdict": "unknown",
+      "example": "science-src-lobold",
+      "records": 1
+    },
+    "litopys.org.ua": {
+      "verdict": "unknown",
+      "example": "state-src-ice2",
+      "records": 1
+    },
+    "maisonsvictorhugo.paris.fr": {
+      "verdict": "unknown",
+      "example": "institutions-src-hugo",
+      "records": 2
+    },
+    "md.rgo.ru": {
+      "verdict": "unknown",
+      "example": "science-src-ant-home",
+      "records": 1
+    },
+    "md.spb.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-dost-years",
+      "records": 2
+    },
+    "media.kalugahouse.ru": {
+      "verdict": "unknown",
+      "example": "science-src-kaluga",
+      "records": 1
+    },
+    "media.unesco.org": {
+      "verdict": "unknown",
+      "example": "state-src-vienna",
+      "records": 2
+    },
+    "memgid.ru": {
+      "verdict": "unknown",
+      "example": "institutions-geo-spbu",
+      "records": 1
+    },
+    "muma-lehavre.fr": {
+      "verdict": "unknown",
+      "example": "art-src-levoyage",
+      "records": 1
+    },
+    "musee.curie.fr": {
+      "verdict": "unknown",
+      "example": "institutions-src-curie",
+      "records": 2
+    },
+    "music-museum.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-portrait",
+      "records": 3
+    },
+    "mxat.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-seagull-mht",
+      "records": 3
+    },
+    "my.tretyakov.ru": {
+      "verdict": "unknown",
+      "example": "art-src-studio",
+      "records": 11
+    },
+    "nelson-atkins.org": {
+      "verdict": "unknown",
+      "example": "collectors-nadar",
+      "records": 1
+    },
+    "newsteadabbey.org.uk": {
+      "verdict": "unknown",
+      "example": "letters-src-byron",
+      "records": 1
+    },
+    "nlr.ru": {
+      "verdict": "trusted",
+      "example": "institutions-src-nlr",
+      "records": 2
+    },
+    "old-imli.imli.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-return",
+      "records": 1
+    },
+    "old.knpam.rusneb.ru": {
+      "verdict": "trusted",
+      "example": "science-src-surgery",
+      "records": 2
+    },
+    "old.tolstoy.ru": {
+      "verdict": "trusted",
+      "example": "letters-src-chronicle",
+      "records": 1
+    },
+    "parismuseescollections.paris.fr": {
+      "verdict": "unknown",
+      "example": "state-src-garnier",
+      "records": 2
+    },
+    "philolog.petrsu.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-petrsu",
+      "records": 1
+    },
+    "pop.culture.gouv.fr": {
+      "verdict": "unknown",
+      "example": "art-src-rodin",
+      "records": 2
+    },
+    "presse.louvre.fr": {
+      "verdict": "unknown",
+      "example": "institutions-src-louvre",
+      "records": 1
+    },
+    "prussia.online": {
+      "verdict": "unknown",
+      "example": "state-src-liv",
+      "records": 1
+    },
+    "pskoviana.ru": {
+      "verdict": "unknown",
+      "example": "state-src-icefield",
+      "records": 1
+    },
+    "publishing.spbu.ru": {
+      "verdict": "unknown",
+      "example": "institutions-src-spbu",
+      "records": 1
+    },
+    "pure.spbu.ru": {
+      "verdict": "unknown",
+      "example": "institutions-src-spbu-2",
+      "records": 1
+    },
+    "pushkinmuseum.art": {
+      "verdict": "trusted",
+      "example": "collectors-list",
+      "records": 4
+    },
+    "radium.net.espci.fr": {
+      "verdict": "unknown",
+      "example": "science-src-espci",
+      "records": 1
+    },
+    "rgo.ru": {
+      "verdict": "unknown",
+      "example": "science-src-ant-nav",
+      "records": 4
+    },
+    "rmgallery.rusmuseumvrm.ru": {
+      "verdict": "trusted",
+      "example": "art-src-memory",
+      "records": 2
+    },
+    "rumyancev.pushkinmuseum.art": {
+      "verdict": "trusted",
+      "example": "art-src-heirs",
+      "records": 1
+    },
+    "rusmuseum.ru": {
+      "verdict": "trusted",
+      "example": "art-src-academy",
+      "records": 2
+    },
+    "rusmuseumvrm.ru": {
+      "verdict": "trusted",
+      "example": "art-src-pompeii",
+      "records": 4
+    },
+    "rusneb.ru": {
+      "verdict": "trusted",
+      "example": "science-src-reflexes",
+      "records": 1
+    },
+    "sammk.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-map",
+      "records": 1
+    },
+    "sammlung.wienmuseum.at": {
+      "verdict": "unknown",
+      "example": "state-src-wien-art",
+      "records": 1
+    },
+    "search.rsl.ru": {
+      "verdict": "trusted",
+      "example": "letters-src-godunov-edition",
+      "records": 5
+    },
+    "sevmuseum.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-sev-map",
+      "records": 1
+    },
+    "shm.ru": {
+      "verdict": "trusted",
+      "example": "state-src-ill",
+      "records": 2
+    },
+    "sobory.ru": {
+      "verdict": "unknown",
+      "example": "art-src-molvitino",
+      "records": 1
+    },
+    "spasskoye-lutovinovo.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-spasskoe",
+      "records": 2
+    },
+    "spbcult.ru": {
+      "verdict": "unknown",
+      "example": "institutions-geo-russian-museum",
+      "records": 1
+    },
+    "stage.mxat.ru": {
+      "verdict": "unknown",
+      "example": "institutions-src-mht-2",
+      "records": 1
+    },
+    "static.prlib.ru": {
+      "verdict": "trusted",
+      "example": "collectors-rg",
+      "records": 2
+    },
+    "surikov.kkkm.ru": {
+      "verdict": "unknown",
+      "example": "art-src-addresses",
+      "records": 1
+    },
+    "tchaikovsky.house": {
+      "verdict": "unknown",
+      "example": "letters-src-klin",
+      "records": 2
+    },
+    "theatremuseum.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-rimsky",
+      "records": 1
+    },
+    "tolstoymuseum.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-sev",
+      "records": 2
+    },
+    "tomskmuseum.ru": {
+      "verdict": "unknown",
+      "example": "state-src-tomsk",
+      "records": 3
+    },
+    "tretyakovgallerymagazine.ru": {
+      "verdict": "unknown",
+      "example": "art-src-ninth",
+      "records": 2
+    },
+    "whc.unesco.org": {
+      "verdict": "unknown",
+      "example": "art-src-pompeii-map",
+      "records": 10
+    },
+    "worldjpn.net": {
+      "verdict": "unknown",
+      "example": "state-src-act",
+      "records": 1
+    },
+    "www.abramtsevo.net": {
+      "verdict": "unknown",
+      "example": "institutions-src-abramtsevo",
+      "records": 1
+    },
+    "www.academie-sciences.fr": {
+      "verdict": "unknown",
+      "example": "science-src-academy",
+      "records": 3
+    },
+    "www.academiedesbeauxarts.fr": {
+      "verdict": "unknown",
+      "example": "collectors-gm",
+      "records": 2
+    },
+    "www.amiens.fr": {
+      "verdict": "unknown",
+      "example": "letters-src-verne",
+      "records": 1
+    },
+    "www.arts-et-metiers.net": {
+      "verdict": "unknown",
+      "example": "science-src-cinema",
+      "records": 2
+    },
+    "www.artsacademy.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-academy",
+      "records": 1
+    },
+    "www.assemblee-nationale.fr": {
+      "verdict": "unknown",
+      "example": "state-src-fr",
+      "records": 1
+    },
+    "www.bnf.fr": {
+      "verdict": "unknown",
+      "example": "science-src-curie-archive",
+      "records": 3
+    },
+    "www.boldinomuzey.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-horse",
+      "records": 1
+    },
+    "www.britishmuseum.org": {
+      "verdict": "unknown",
+      "example": "institutions-src-british-museum",
+      "records": 3
+    },
+    "www.bundestag.de": {
+      "verdict": "unknown",
+      "example": "state-src-frank",
+      "records": 4
+    },
+    "www.camera.it": {
+      "verdict": "unknown",
+      "example": "state-src-italian",
+      "records": 1
+    },
+    "www.cirkwi.com": {
+      "verdict": "unknown",
+      "example": "art-src-remy",
+      "records": 1
+    },
+    "www.collections.dickensmuseum.com": {
+      "verdict": "unknown",
+      "example": "letters-src-letter",
+      "records": 1
+    },
+    "www.conservatory.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-stone",
+      "records": 1
+    },
+    "www.culture.ru": {
+      "verdict": "unknown",
+      "example": "art-src-guide",
+      "records": 2
+    },
+    "www.darwinproject.ac.uk": {
+      "verdict": "unknown",
+      "example": "science-src-darwin-log",
+      "records": 3
+    },
+    "www.dhm.de": {
+      "verdict": "unknown",
+      "example": "state-src-werner",
+      "records": 3
+    },
+    "www.domgogolya.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-gogol",
+      "records": 3
+    },
+    "www.encspb.ru": {
+      "verdict": "unknown",
+      "example": "art-src-repin-home",
+      "records": 1
+    },
+    "www.english-heritage.org.uk": {
+      "verdict": "unknown",
+      "example": "science-src-darwin-home",
+      "records": 2
+    },
+    "www.fetedeslumieres.lyon.fr": {
+      "verdict": "unknown",
+      "example": "science-src-lyon-site",
+      "records": 1
+    },
+    "www.gazzettaufficiale.it": {
+      "verdict": "unknown",
+      "example": "state-src-gazette",
+      "records": 1
+    },
+    "www.geonames.org": {
+      "verdict": "unknown",
+      "example": "art-src-geo-spb",
+      "records": 65
+    },
+    "www.hermitagemuseum.org": {
+      "verdict": "trusted",
+      "example": "collectors-book",
+      "records": 1
+    },
+    "www.info.roma.it": {
+      "verdict": "unknown",
+      "example": "art-src-plaque",
+      "records": 1
+    },
+    "www.institut-lumiere.org": {
+      "verdict": "unknown",
+      "example": "science-src-paris",
+      "records": 3
+    },
+    "www.letopis.msu.ru": {
+      "verdict": "unknown",
+      "example": "institutions-src-msu-2",
+      "records": 1
+    },
+    "www.loc.gov": {
+      "verdict": "unknown",
+      "example": "letters-src-memoirs",
+      "records": 8
+    },
+    "www.lyon.fr": {
+      "verdict": "unknown",
+      "example": "science-src-lyon",
+      "records": 1
+    },
+    "www.maisonsvictorhugo.paris.fr": {
+      "verdict": "unknown",
+      "example": "letters-src-hugo",
+      "records": 2
+    },
+    "www.mariinsky.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-glinka",
+      "records": 5
+    },
+    "www.marmottan.fr": {
+      "verdict": "unknown",
+      "example": "art-src-impression",
+      "records": 2
+    },
+    "www.md.spb.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-omsk",
+      "records": 2
+    },
+    "www.metmuseum.org": {
+      "verdict": "unknown",
+      "example": "letters-src-peale",
+      "records": 6
+    },
+    "www.moma.org": {
+      "verdict": "unknown",
+      "example": "art-src-loan",
+      "records": 3
+    },
+    "www.mos.ru": {
+      "verdict": "unknown",
+      "example": "institutions-geo-msu",
+      "records": 1
+    },
+    "www.mosgorsad.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-garden",
+      "records": 1
+    },
+    "www.musee-orsay.fr": {
+      "verdict": "unknown",
+      "example": "art-src-bronze",
+      "records": 4
+    },
+    "www.musee-rodin.fr": {
+      "verdict": "unknown",
+      "example": "institutions-src-rodin",
+      "records": 1
+    },
+    "www.museumpushkin.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-lyceum",
+      "records": 4
+    },
+    "www.nationalgallery.org.uk": {
+      "verdict": "unknown",
+      "example": "art-src-temeraire",
+      "records": 3
+    },
+    "www.newestmuseum.ru": {
+      "verdict": "unknown",
+      "example": "collectors-new-b",
+      "records": 3
+    },
+    "www.openstreetmap.org": {
+      "verdict": "unknown",
+      "example": "collectors-geo-rg",
+      "records": 17
+    },
+    "www.parismuseescollections.paris.fr": {
+      "verdict": "unknown",
+      "example": "letters-src-miserables",
+      "records": 2
+    },
+    "www.parlament.gv.at": {
+      "verdict": "unknown",
+      "example": "state-src-vien48",
+      "records": 2
+    },
+    "www.pasteur.fr": {
+      "verdict": "unknown",
+      "example": "science-src-mech",
+      "records": 5
+    },
+    "www.philharmonia.spb.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-gallery",
+      "records": 2
+    },
+    "www.prlib.ru": {
+      "verdict": "trusted",
+      "example": "science-src-mend",
+      "records": 49
+    },
+    "www.pushkinland.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-godunov",
+      "records": 1
+    },
+    "www.rigb.org": {
+      "verdict": "unknown",
+      "example": "science-src-ring",
+      "records": 3
+    },
+    "www.routecrivains.fr": {
+      "verdict": "unknown",
+      "example": "letters-src-bougival-map",
+      "records": 1
+    },
+    "www.rsl.ru": {
+      "verdict": "trusted",
+      "example": "art-src-gift",
+      "records": 3
+    },
+    "www.runcity.org": {
+      "verdict": "unknown",
+      "example": "science-src-kaluga-map",
+      "records": 1
+    },
+    "www.rustelecom-museum.ru": {
+      "verdict": "unknown",
+      "example": "institutions-src-telecom",
+      "records": 1
+    },
+    "www.sechenov.ru": {
+      "verdict": "unknown",
+      "example": "science-src-sech",
+      "records": 1
+    },
+    "www.senato.it": {
+      "verdict": "unknown",
+      "example": "state-src-ita",
+      "records": 3
+    },
+    "www.sevmuseum.ru": {
+      "verdict": "unknown",
+      "example": "science-src-pirog",
+      "records": 1
+    },
+    "www.sfsymphony.org": {
+      "verdict": "unknown",
+      "example": "letters-src-pictures",
+      "records": 1
+    },
+    "www.smolensklib.ru": {
+      "verdict": "unknown",
+      "example": "science-src-surgery-address",
+      "records": 1
+    },
+    "www.sobory.ru": {
+      "verdict": "unknown",
+      "example": "state-src-geo-msk",
+      "records": 1
+    },
+    "www.suezcanal.gov.eg": {
+      "verdict": "unknown",
+      "example": "state-src-suez",
+      "records": 1
+    },
+    "www.tg-m.ru": {
+      "verdict": "unknown",
+      "example": "art-src-ivanov-brother",
+      "records": 1
+    },
+    "www.tretyakovgallery.ru": {
+      "verdict": "trusted",
+      "example": "art-src-tretyakov",
+      "records": 3
+    },
+    "www.tretyakovgallerymagazine.ru": {
+      "verdict": "unknown",
+      "example": "art-src-repin-letter",
+      "records": 1
+    },
+    "www.turismoroma.it": {
+      "verdict": "unknown",
+      "example": "letters-src-rome",
+      "records": 1
+    },
+    "www.ucl.ac.uk": {
+      "verdict": "unknown",
+      "example": "art-src-turner",
+      "records": 1
+    },
+    "www.wienmuseum.at": {
+      "verdict": "unknown",
+      "example": "institutions-src-wien",
+      "records": 2
+    },
+    "www.ypmuseum.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-house",
+      "records": 2
+    },
+    "yandex.com": {
+      "verdict": "unknown",
+      "example": "letters-src-rask-map",
+      "records": 6
+    },
+    "yandex.tj": {
+      "verdict": "unknown",
+      "example": "letters-src-pawn-map",
+      "records": 1
+    },
+    "ypmuseum.ru": {
+      "verdict": "unknown",
+      "example": "letters-src-kuz",
+      "records": 4
+    }
+  }
+}
