@@ -73,3 +73,4 @@ duel-1871-extra.witness 1871-05-21
 duel-1881-extra 1888-09-13
 duel-1881-extra.official 1888-11-12
 duel-1881-extra.witness 1888-11-13
+art-trail-impression.4 1878-06-06

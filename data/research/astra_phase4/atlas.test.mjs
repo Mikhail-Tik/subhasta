@@ -253,3 +253,21 @@ test('the geolocation audit reproduces its offset measurements and flags distant
   assert.equal(compared,g.summary.comparisonPoints);
   assert.equal(distant,g.summary.offsetAbove50m);
 });
+
+test('artist receipts, sale lots and custody records preserve their distinct dates and meanings',()=>{
+  const history=id=>a.nearby(id,'provenance_trails').find(r=>r.artifact===id).steps;
+  const receipt=history('art-morozova').find(s=>s.sources.includes('painting-src-surikov-letters'));
+  assert.equal(receipt.type,'document');
+  assert.deepEqual(receipt.date,{os:'1887-05-21',ns:'1887-06-02'});
+  const offer=history('art-haulers').find(s=>s.sources.includes('painting-src-repin-offer'));
+  assert.equal(offer.type,'document');
+  const sale=history('art-impression').find(s=>s.sources.includes('painting-src-ccfr-1878'));
+  assert.equal(sale.date.ns,'1878-06-06');
+  const dispute=a.get('collectors-discrepancy').transaction;
+  assert.equal(dispute.settledAmount,null);
+  assert.equal(dispute.publishAsPrice,false);
+  const ivanov=history('art-appearance');
+  assert.equal(ivanov.filter(s=>s.sources.some(id=>id.startsWith('painting-src-botkin'))&&s.type==='document').length,2);
+  assert.equal(ivanov.find(s=>s.type==='accession').date.year,1925);
+  assert.ok(history('art-demon').some(s=>s.type==='custody'&&!s.date));
+});

@@ -1,6 +1,7 @@
 # Exact source hosts reviewed for this data pack only. See review.md for limits.
 1851.fr
 abramtsevo.net
+academiarah.ru
 alexander2.rsl.ru
 alexandrinsky.ru
 api.parliament.uk
@@ -19,6 +20,7 @@ bolshoi.ru
 carnavalet.paris.fr
 catalog.shm.ru
 catalogue.bnf.fr
+ccfr.bnf.fr
 cdn.nationalarchives.gov.uk
 chekhovmuseum.com
 claudemonetgiverny.fr
@@ -28,6 +30,7 @@ collection.nam.ac.uk
 collection.pushkinmuseum.art
 collectiononline.kreml.ru
 collections.louvre.fr
+commons.hayazg.info
 conf-ntores.etu.ru
 curiotheque.musee.curie.fr
 darwin-online.org.uk
@@ -42,6 +45,7 @@ em.lpem.espci.fr
 en.chateauversailles.fr
 encspb.ru
 eupress.ru
+eurasia-art.ru
 ex.spbu.ru
 expositions.nlr.ru
 faireundon.pasteur.fr
@@ -58,6 +62,7 @@ hansard.parliament.uk
 hermitagemuseum.org
 i-z-o.art
 imha.ru
+imwerden.de
 inslav.ru
 istmat.org
 jour.vsu.ru
@@ -95,6 +100,7 @@ old.bigenc.ru
 old.knpam.rusneb.ru
 old.pushkinmuseum.ru
 old.tolstoy.ru
+pan-art-journal.ru
 parisjetaime.com
 parismuseescollections.paris.fr
 pedagogie.ac-clermont.fr
@@ -113,6 +119,8 @@ pushkinskijdom.ru
 radium.net.espci.fr
 rgo.ru
 rmgallery.rusmuseumvrm.ru
+roerich.spb.ru
+ru.djvu.online
 rummuseum.ru
 rumyancev.pushkinmuseum.art
 rusiskusstvo.ru
@@ -180,6 +188,7 @@ www.elysee.fr
 www.encspb.ru
 www.english-heritage.org.uk
 www.fetedeslumieres.lyon.fr
+www.france-memoire.fr
 www.garesetconnexions.sncf
 www.gazzettaufficiale.it
 www.geonames.org

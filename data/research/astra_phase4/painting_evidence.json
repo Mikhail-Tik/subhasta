@@ -183,6 +183,139 @@
       "url": "https://www.lootedart.com/web_images/artwork/impressionist_gardens_immunity_from_seizure_8th_july.pdf#page=2",
       "locator": "Pages 2–3 of 19, The Parc Monceau, 1878, 72.7 × 54.3 cm. Provenance, exhibition history and French docket 457-08-36. PDF archived by the Commission for Looted Art in Europe.",
       "access": "pdf"
+    },
+    {
+      "id": "painting-src-surikov-letters",
+      "title": "В. И. Суриков. Письма. Воспоминания о художнике. Л., Искусство, 1977",
+      "url": "https://djvu.online/file/dzeUJdmSQLIL2",
+      "locator": "С. 73, № 73, П. М. Третьякову. Две расписки под одной датой публикации. С. 305, прим. 1. С. 300, прим. 1 к № 47, свидетельство Н. А. Александрова о мастерской. Распознанный текст издания.",
+      "access": "opened"
+    },
+    {
+      "id": "painting-src-levitan-chronology",
+      "title": "Исаак Ильич Левитан. Документы, материалы, библиография. М., Искусство, 1966",
+      "url": "https://imwerden.de/pdf/levitan_dokumenty_materialy_bibliografiya_1966__ocr.pdf#page=61",
+      "locator": "С. 48, кадр 61. Хронология 1894 года. «Март, ранее 6 числа» и XXII Передвижная выставка. Сверено по индексированному тексту.",
+      "access": "indexed"
+    },
+    {
+      "id": "painting-src-rooks-churak",
+      "title": "Г. Чурак. Павел Третьяков и его галерея. Третьяковская галерея, 2006, № 2",
+      "url": "https://www.tg-m.ru/img/mag/2006/2/006-023.pdf#page=5",
+      "locator": "С. 15, разворот PDF 5. О покупке с первой выставки передвижников.",
+      "access": "opened"
+    },
+    {
+      "id": "painting-src-rooks-tregulova",
+      "title": "З. Трегулова, Т. Юденкова. Третьяковская галерея вчера, сегодня и завтра. Третьяковская галерея, 2017, № 3 (56)",
+      "url": "https://www.tg-m.ru/articles/3-2017-56/tretyakovskaya-galereya-vchera-segodnya-i-zavtra",
+      "locator": "Абзац о покупках в 1870-е годы. В перечне приобретений до открытия выставки названы «Грачи прилетели».",
+      "access": "opened"
+    },
+    {
+      "id": "painting-src-vrubel-catalogue",
+      "title": "Н. М. Васильева, О. А. Туминская. Издательская деятельность С. П. Дягилева в ранний (русский) период его жизни. Pan-Art, 2024, 4 (2)",
+      "url": "https://pan-art-journal.ru/article/pa20240017/pdf#page=2",
+      "locator": "С. 116. Сектор редкой книги Научной библиотеки ГРМ. Москва, 1902, каталог выставки журнала «Мир искусства». Шифр VI C 936.",
+      "access": "opened"
+    },
+    {
+      "id": "painting-src-vrubel-owners",
+      "title": "Д. А. Манучарова. М. А. Врубель и коллекционеры конца XIX – начала XX века. Academia, 2022, № 4, с. 439–454",
+      "url": "https://academiarah.ru/magazines/2022/4/ma-vrubel-i-kollektsionery-kontsa-xix-nachala-xx-veka",
+      "locator": "Ил. 12, инв. 5600, соседние абзацы и прим. 11–13. Список поступлений, ОР ГТГ, ф. IV.1, ед. хр. 19. Указание на каталог 1902 года дано исследователем.",
+      "access": "opened"
+    },
+    {
+      "id": "painting-src-botkin-ii",
+      "title": "М. П. Боткин — С. А. Иванову. Публикация Л. А. Маркиной. Исторические Боткинские чтения, VII. СПб., 2024",
+      "url": "https://roerich.spb.ru/doc/ibch/IBCH-7-.pdf#page=86",
+      "locator": "Письмо II, 27 июля / 8 августа 1858 года, начало на с. 82, назначенная сумма и второе предложение на с. 86.",
+      "access": "opened"
+    },
+    {
+      "id": "painting-src-botkin-iv",
+      "title": "М. П. Боткин — С. А. Иванову. Исторические Боткинские чтения, VII. СПб., 2024",
+      "url": "https://roerich.spb.ru/doc/ibch/IBCH-7-.pdf#page=90",
+      "locator": "Письмо IV, 1 / 13 сентября 1858 года, с. 90, деньги в казначействе до явки наследников. С. 93, прим. 36 об архиве.",
+      "access": "opened"
+    },
+    {
+      "id": "painting-src-rumyantsev-ru",
+      "title": "ГМИИ им. А. С. Пушкина. История Румянцевского музея",
+      "url": "https://rumyancev.pushkinmuseum.art/museum/history/index.php",
+      "locator": "Самый крупный дар императора. В разделе о расформировании собрания указано перемещение полотна с 228 эскизами и этюдами в начале 1930-х.",
+      "access": "opened"
+    },
+    {
+      "id": "painting-src-ivanov-evacuation",
+      "title": "Л. Четверухина. История эвакуации картины Александра Иванова. ГТГ",
+      "url": "https://museum.tretyakov.ru/publications/istoriya-evakuatsii-kartina-yavlenie-khrista-narodu-yavlenie-messii-ivanova/",
+      "locator": "Спецификация на вал № 11. Новосибирский оперный театр, постановление 4 октября 1944 года, возвращение в ноябре и подпись к фото 1945 года.",
+      "access": "opened"
+    },
+    {
+      "id": "painting-src-churak-wave",
+      "title": "Г. Чурак. Иван Айвазовский. М., Белый город, 2000. ISBN 5-7793-0217-0",
+      "url": "https://commons.hayazg.info/images/1/12/%D0%A7%D1%83%D1%80%D0%B0%D0%BA_%D0%93.%D0%A1._-_%D0%98%D0%B2%D0%B0%D0%BD_%D0%90%D0%B9%D0%B2%D0%B0%D0%B7%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_-_2000.pdf#page=63",
+      "locator": "С. 63. Хронология, блок 1850 года, порядок показов в Петербурге и Москве.",
+      "access": "opened"
+    },
+    {
+      "id": "painting-src-repin-offer",
+      "title": "И. Е. Репин и П. М. Третьяков. Переписка 1873–1898. М.–Л., Искусство, 1946",
+      "url": "https://djvu.online/file/0fvWwcneBu8ih",
+      "locator": "№ 2, с. 17–18, условная сумма. № 4, с. 19, о завершении работы. № 7, с. 22, об осмотре картины. На с. 23 речь о другой отправке.",
+      "access": "opened"
+    },
+    {
+      "id": "painting-src-repin-vienna",
+      "title": "И. Е. Репин. Избранные письма. Т. I, 1969",
+      "url": "https://ru.djvu.online/file/BFszVzOydoYa0",
+      "locator": "С. 64–65. Письмо Стасову из Рима, июнь 1873 года, с. 65 и примечание 1 о показе в Вене. Стиль даты в издании не уточнён.",
+      "access": "opened"
+    },
+    {
+      "id": "painting-src-rosenberg-find",
+      "title": "MoMA Archives. The Paul Rosenberg Archives",
+      "url": "https://www.moma.org/research/archives/finding-aids/PaulRosenbergb",
+      "locator": "III.A.2.22.53, La Nuit Étoilée, photographic file. III.B.1.321, print from the Rosenberg negative and departmental research copies. These are not entries in a sales ledger.",
+      "access": "opened"
+    },
+    {
+      "id": "painting-src-starry-release",
+      "title": "The Museum of Modern Art. Museum of Modern Art Acquires Important Van Gogh, 1941",
+      "url": "https://www.moma.org/documents/moma_press-release_325262.pdf",
+      "locator": "P. 1 and footnote. Painting from June 1889, January 1937 display, Lillie P. Bliss Bequest and the relative date for Miss G. P. van Stolk.",
+      "access": "opened"
+    },
+    {
+      "id": "painting-src-marmottan-1878",
+      "title": "Musée Marmottan Monet. Impression, soleil levant. Dossier de presse",
+      "url": "https://www.france-memoire.fr/wp-content/uploads/2022/05/DP.pdf#page=23",
+      "locator": "Introduction des commissaires, acquisition en mai 1874. P. 22, vente Hoschedé, et p. 23, Marianne Mathieu, VIII, Un tableau de famille, no 55, 6 juin 1878, 210 francs.",
+      "access": "opened"
+    },
+    {
+      "id": "painting-src-ccfr-1878",
+      "title": "Catalogue collectif de France. Vente judiciaire de la collection Hoschedé. Paris, 1878",
+      "url": "https://ccfr.bnf.fr/portailccfr/ark:/16871/0014250947",
+      "locator": "Notice 0014250947. Hôtel Drouot, 5 et 6 juin 1878. Source pour les dates de la vente, pas pour le prix du lot.",
+      "access": "opened"
+    },
+    {
+      "id": "painting-src-morozov-margins",
+      "title": "Н. В. Александрова. Искусство Евразии, 2021, № 1 (20)",
+      "url": "https://eurasia-art.ru/art/article/download/170/315#page=5",
+      "locator": "С. 93–94, прим. 7 на с. 104, позиция 5 на с. 105. ОР ГМИИ, коллекция XII, разд. I, ед. хр. 3, л. 2. Пометы И. А. Морозова у № 7 и 17.",
+      "access": "opened"
+    },
+    {
+      "id": "painting-src-shchukin-1904",
+      "title": "ГМИИ. Хронология, 1904. Приобретения С. И. Щукина",
+      "url": "https://www.newestmuseum.ru/history/chronology/1892-1917/1904/index.php",
+      "locator": "Приобретения С. И. Щукина. «Стог сена в Живерни» выделен отдельно от «Чаек». Продавец «Стога» в этой записи не указан.",
+      "access": "opened"
     }
   ],
   "evidence": [
@@ -229,12 +362,14 @@
         "en": "According to Culture.ru, Tretyakov bought the landscape, completed in Moscow, before its first exhibition in 1871. Empress Maria Alexandrovna acquired a copy. For the original, no. 828, the purchase precedes the exhibition."
       },
       "gap": {
-        "ru": "Порядок следует из вторичного источника. День договора и фактическая передача холста покупателю требуют расписки или письма.",
-        "en": "This sequence rests on a secondary source. A receipt or letter is still needed to date the agreement and physical delivery."
+        "ru": "Трегулова и Юденкова относят покупку к периоду до открытия. У Чурак менее точная формула о покупке с выставки. День договора, оплаты и передачи не установлен.",
+        "en": "Tregulova and Yudenkova place the purchase before opening. Churak’s account links it to the exhibition without the same precision. Contract, payment and delivery dates remain unknown."
       },
       "sources": [
         "painting-src-rooks",
-        "art-src-rooks"
+        "art-src-rooks",
+        "painting-src-rooks-churak",
+        "painting-src-rooks-tregulova"
       ]
     },
     {
@@ -259,8 +394,8 @@
       "trail": "art-trail-streltsy",
       "grade": "S",
       "text": {
-        "ru": "1 / 13 марта 1881 года Суриков выставил «Утро стрелецкой казни». Красноярский музей указывает цену покупки Третьяковым — 8 000 рублей. Та же хроника датирует этим днём гибель Александра II.",
-        "en": "Surikov exhibited Morning of the Streltsy Execution on 1 / 13 March 1881. The Krasnoyarsk museum gives Tretyakov’s purchase price as 8,000 roubles. Its timeline records the assassination of Alexander II on the same day."
+        "ru": "1 / 13 марта 1881 года Суриков выставил «Утро стрелецкой казни». Красноярский музей указывает цену покупки Третьяковым — 8 000 рублей. Та же хроника датирует этим днём гибель Александра II. Н. А. Александров видел холст в квартире на Зубовском бульваре. Он стоял почти по диагонали. Чтобы увидеть картину целиком, нужно было смотреть из соседней комнаты. Свидетельство воспроизведено в примечании к письму № 47.",
+        "en": "Surikov exhibited Morning of the Streltsy Execution on 1 / 13 March 1881. The Krasnoyarsk museum gives Tretyakov’s purchase price as 8,000 roubles. Its timeline records the assassination of Alexander II on the same day. N. A. Aleksandrov saw the canvas in the flat on Zubovsky Boulevard. It stood almost diagonally. Seeing the whole painting required looking in from the next room. See the note to letter 47."
       },
       "gap": {
         "ru": "Дата дана для показа. По хронике нельзя назначить на тот же день расчёт с художником или доставку в Москву.",
@@ -269,7 +404,8 @@
       "sources": [
         "painting-src-surikov",
         "art-src-streltsy",
-        "art-src-ninth"
+        "art-src-ninth",
+        "painting-src-surikov-letters"
       ]
     },
     {
@@ -277,18 +413,19 @@
       "trail": "art-trail-morozova",
       "grade": "S",
       "text": {
-        "ru": "«Боярыня Морозова» появилась на XV Передвижной выставке 25 февраля / 9 марта 1887 года. Музейная хроника указывает уплаченные Третьяковым 15 000 рублей. Сравните с 8 000 за «Утро стрелецкой казни» шестью годами ранее.",
-        "en": "Boyarynya Morozova appeared at the fifteenth travelling exhibition on 25 February / 9 March 1887. The museum chronology gives Tretyakov’s price as 15,000 roubles. Compare this with the 8,000 he paid for Morning of the Streltsy Execution six years earlier."
+        "ru": "«Боярыня Морозова» появилась на XV Передвижной выставке 25 февраля / 9 марта 1887 года. Музейная хроника указывает уплаченные Третьяковым 15 000 рублей. Сравните с 8 000 за «Утро стрелецкой казни» шестью годами ранее. На с. 73 опубликованы два подтверждения Сурикова, на 5 000 и 10 000 рублей. У второго нет отдельной даты.",
+        "en": "Boyarynya Morozova appeared at the fifteenth travelling exhibition on 25 February / 9 March 1887. The museum chronology gives Tretyakov’s price as 15,000 roubles. Compare this with the 8,000 he paid for Morning of the Streltsy Execution six years earlier. Page 73 prints two acknowledgments by Surikov for 5,000 and 10,000 roubles. The second has no independent date."
       },
       "gap": {
-        "ru": "Хроника даёт день показа и сумму. Для датировки платежа и прибытия картины в галерею по-прежнему нужны расчётные и транспортные документы.",
-        "en": "The chronology gives the show date and price. Payment and transport records are still needed to date settlement and delivery."
+        "ru": "Дата над текстом № 73 не даёт самостоятельной даты второй выплаты, заключения договора или доставки в галерею.",
+        "en": "The heading of no. 73 cannot independently date the second payment, contract or delivery to the gallery."
       },
       "sources": [
         "painting-src-fifteenth",
         "painting-src-surikov",
         "art-src-morozova",
-        "art-src-fifteenth"
+        "art-src-fifteenth",
+        "painting-src-surikov-letters"
       ]
     },
     {
@@ -296,8 +433,8 @@
       "trail": "art-trail-peace",
       "grade": "S",
       "text": {
-        "ru": "Уже 18 / 30 мая 1894 года Левитан пишет Третьякову, как рад, что последняя работа попадёт именно к нему. Название устанавливает редакционное примечание Галереи. Сам художник объясняет, почему так дорожит судьбой этого пейзажа.",
-        "en": "By 18 / 30 May 1894 Levitan was telling Tretyakov how delighted he was that his latest work would enter this collection. The gallery’s editorial note identifies the painting. Levitan explains why its destination mattered to him."
+        "ru": "Уже 18 / 30 мая 1894 года Левитан пишет Третьякову, как рад, что последняя работа попадёт именно к нему. Название устанавливает редакционное примечание Галереи. Сам художник объясняет, почему так дорожит судьбой этого пейзажа. Научная хроника 1966 года относит покупку к марту до открытия выставки 6 (18) марта 1894 года. Рядом в хронике есть сумма за другую работу.",
+        "en": "By 18 / 30 May 1894 Levitan was telling Tretyakov how delighted he was that his latest work would enter this collection. The gallery’s editorial note identifies the painting. Levitan explains why its destination mattered to him. The 1966 chronology places the purchase in March before the exhibition opened on 6 March OS (18 March NS) 1894. A nearby sum concerns a different work."
       },
       "gap": {
         "ru": "Письмо датирует осведомлённость автора о покупке. В нём нет расписки, цены или отметки о приёме полотна в галерею.",
@@ -305,7 +442,8 @@
       },
       "sources": [
         "painting-src-levitan",
-        "art-src-peace"
+        "art-src-peace",
+        "painting-src-levitan-chronology"
       ]
     },
     {
@@ -317,13 +455,18 @@
         "en": "Before entering a museum, Ivanov’s canvas filled the assembly hall of Moscow’s First Gymnasium opposite the Cathedral of Christ the Saviour. The Moscow Society of Art Lovers took in 3,664 roubles from the March 1861 exhibition. The painting was already in Moscow when the imperial gift was announced on 30 July / 11 August 1861."
       },
       "gap": {
-        "ru": "Доход от выставки и цена покупки у наследников относятся к разным операциям. Не найдены накладная на отправку из Рима и точный день переноса из гимназии.",
-        "en": "Exhibition income and the payment to the heirs are separate amounts. The Rome shipping note and the move date from the gymnasium remain untraced."
+        "ru": "Боткин называет серебро и картину, ГМИИ — золото и группу работ. Нужен документ об окончательном расчёте с наследниками. Выручка от показа к оплате покупки не относится. Не найдены накладная из Рима и день переноса из гимназии.",
+        "en": "Botkin names silver and the painting. The Pushkin Museum names gold and a group of works. Final settlement with the heirs requires independent evidence. Exhibition receipts are separate. The Roman shipping note and transfer day from the school are still missing."
       },
       "sources": [
         "painting-src-gymnasium",
         "art-src-gift",
-        "art-src-appearance"
+        "art-src-appearance",
+        "painting-src-botkin-ii",
+        "painting-src-botkin-iv",
+        "painting-src-rumyantsev-ru",
+        "painting-src-ivanov-evacuation",
+        "art-src-heirs"
       ]
     },
     {
@@ -335,13 +478,14 @@
         "en": "On 2 August 2024 the Russian Museum announced the move of The Ninth Wave and the Zaporozhian Cossacks to the Benois Wing for the exhibition “Весть” (The Message). Its 16 October 2026 Aivazovsky exhibition announcement names the same seascape after four months of conservation."
       },
       "gap": {
-        "ru": "По номеру зала в виртуальном туре нельзя установить развеску на любой день. Даты первой сделки и первого публичного показа в XIX веке остаются открытыми.",
-        "en": "The virtual tour room number cannot establish the hang on any given day. The first sale and first public showing in the nineteenth century remain undated."
+        "ru": "Порядок первых показов дан по хронологии Чурак. Дни и списки экспонатов требуют сверки по каталогам. Виртуальный зал не гарантирует текущую развеску.",
+        "en": "The early shows follow Churak’s chronology. Exhibition days and checklists need catalogue verification. A virtual gallery does not establish current display."
       },
       "sources": [
         "painting-src-benois",
         "painting-src-aivazovsky",
-        "art-src-ninth-wave"
+        "art-src-ninth-wave",
+        "painting-src-churak-wave"
       ]
     },
     {
@@ -368,8 +512,8 @@
       "trail": "art-trail-haulers",
       "grade": "S",
       "text": {
-        "ru": "В 1957 году реставраторы сравнили трещины на холсте Ж-4056 с его состоянием в год поступления, 1918-й. В 1968 году А. Б. Бриндаров укрепил живопись и дублировал холст. Для выставки в Национальном музее Китая в 2025 году ГРМ передал изображение «Бурлаков» для постера.",
-        "en": "In 1957 conservators compared the cracks on Ж-4056 with its condition on accession in 1918. A. B. Brindarov secured the paint and lined the canvas in 1968. For a 2025 exhibition at the National Museum of China the Russian Museum supplied an image of the painting for a poster."
+        "ru": "В 1957 году реставраторы сравнили трещины на холсте Ж-4056 с его состоянием в год поступления, 1918-й. В 1968 году А. Б. Бриндаров укрепил живопись и дублировал холст. Для выставки в Национальном музее Китая в 2025 году ГРМ передал изображение «Бурлаков» для постера. В апреле 1873 года Репин ещё не знал исхода переговоров. Январские 4 000 рублей из переписки с Третьяковым относятся к условному предложению.",
+        "en": "In 1957 conservators compared the cracks on Ж-4056 with its condition on accession in 1918. A. B. Brindarov secured the paint and lined the canvas in 1968. For a 2025 exhibition at the National Museum of China the Russian Museum supplied an image of the painting for a poster. In April 1873 Repin still did not know the outcome. The 4,000 roubles in his January correspondence with Tretyakov were conditional."
       },
       "gap": {
         "ru": "Показ репродукции не даёт основания переносить оригинал в Китай. Архивный шифр относится к реставрации, расписку великого князя о покупке ещё предстоит найти.",
@@ -379,7 +523,9 @@
         "painting-src-lining",
         "painting-src-return",
         "painting-src-copies",
-        "art-src-haulers"
+        "art-src-haulers",
+        "painting-src-repin-offer",
+        "painting-src-repin-vienna"
       ]
     },
     {
@@ -425,18 +571,20 @@
       "trail": "art-trail-demon",
       "grade": "S",
       "text": {
-        "ru": "Ирина Шуманова разделяет две остановки «Мира искусства». «Демона сидящего» показали в Москве в ноябре 1902 года и в Петербурге в феврале 1903-го. Так можно уточнить справку «Тархан», в которой первый показ датирован 1903 годом. Более ранняя выставка 1902 года у Шумановой относится к «Демону поверженному».",
-        "en": "Curator Irina Shumanova distinguishes two World of Art stops for the Seated Demon, Moscow in November 1902 and St Petersburg in February 1903. This refines the Tarkhany museum’s first-show date of 1903. The earlier 1902 exhibition she describes featured the Demon Downcast."
+        "ru": "Ирина Шуманова разделяет две остановки «Мира искусства». «Демона сидящего» показали в Москве в ноябре 1902 года и в Петербурге в феврале 1903-го. Так можно уточнить справку «Тархан», в которой первый показ датирован 1903 годом. Более ранняя выставка 1902 года у Шумановой относится к «Демону поверженному». Манучарова указывает, что в московском каталоге 1902 года Гиршман уже назван владельцем. Шифр каталога в ГРМ VI C 936.",
+        "en": "Curator Irina Shumanova distinguishes two World of Art stops for the Seated Demon, Moscow in November 1902 and St Petersburg in February 1903. This refines the Tarkhany museum’s first-show date of 1903. The earlier 1902 exhibition she describes featured the Demon Downcast. Manucharova reports that the 1902 Moscow catalogue already named Hirschman as owner. The Russian Museum library shelfmark is VI C 936."
       },
       "gap": {
-        "ru": "Для окончательной сверки нужны московский выставочный каталог и документ о покупке Владимиром Гиршманом.",
-        "en": "The Moscow exhibition catalogue and a record of Vladimir Girshman’s purchase would complete these checks."
+        "ru": "Не сверены непосредственно лист каталога, день покупки и дата перехода на постоянное хранение. Письма 1901 года могут относиться к акварели.",
+        "en": "The catalogue leaf, purchase day and date of permanent custody remain to be checked. The 1901 correspondence may concern a watercolour."
       },
       "sources": [
         "painting-src-shumanova",
         "painting-src-tarkhany",
         "art-src-demon",
-        "art-src-demon-house"
+        "art-src-demon-house",
+        "painting-src-vrubel-catalogue",
+        "painting-src-vrubel-owners"
       ]
     },
     {
@@ -478,8 +626,8 @@
       "trail": "art-trail-impression",
       "grade": "S",
       "text": {
-        "ru": "В досье MuMa, кадры PDF 9 и 17, различаются две продажи и дар. В 1874 году Ошеде заплатил 800 франков. На публичных торгах 1878 года де Беллио приобрёл пейзаж за 210. В 1925 году его упоминали под лунным названием Effet de lune dans le brouillard. Карточка 4014 датирует приём дара Эжена и Викторины Доноп де Монши 23 мая 1940 года.",
-        "en": "MuMa’s dossier, PDF frames 9 and 17, distinguishes two sales and a gift. Hoschedé paid 800 francs in 1874. De Bellio bought the painting at public auction for 210 in 1878. In 1925 it was even described as Effet de lune dans le brouillard. Record 4014 dates the gift from Eugène and Victorine Donop de Monchy to 23 May 1940."
+        "ru": "В досье MuMa, кадры PDF 9 и 17, различаются две продажи и дар. В 1874 году Ошеде заплатил 800 франков. На публичных торгах 1878 года де Беллио приобрёл пейзаж за 210. В 1925 году его упоминали под лунным названием Effet de lune dans le brouillard. Карточка 4014 датирует приём дара Эжена и Викторины Доноп де Монши 23 мая 1940 года. На торгах в Париже 6 июня 1878 года картина проходила под № 55 как закат, soleil couchant. Номер лота и современный инвентарный номер 4014 относятся к одному холсту.",
+        "en": "MuMa’s dossier, PDF frames 9 and 17, distinguishes two sales and a gift. Hoschedé paid 800 francs in 1874. De Bellio bought the painting at public auction for 210 in 1878. In 1925 it was even described as Effet de lune dans le brouillard. Record 4014 dates the gift from Eugène and Victorine Donop de Monchy to 23 May 1940. At the Paris sale on 6 June 1878 the picture was lot 55, described as a sunset, soleil couchant. Auction number 55 and museum inventory 4014 refer to the same canvas."
       },
       "gap": {
         "ru": "Суммы нельзя использовать как меру рыночной доходности без условий торгов. Смена названия сама по себе не доказывает смены владельца.",
@@ -487,7 +635,9 @@
       },
       "sources": [
         "art-src-impression",
-        "art-src-levoyage"
+        "art-src-levoyage",
+        "painting-src-marmottan-1878",
+        "painting-src-ccfr-1878"
       ]
     },
     {
@@ -495,8 +645,8 @@
       "trail": "art-trail-starry",
       "grade": "S",
       "text": {
-        "ru": "Сама MoMA даёт две даты покупки Розенбергом. В разделе Provenance Research Project у № 472.1941 переход от Жоржетты ван Столк через де ла Фая датирован 1938 годом. В архивной выставке MoMA о галерее Розенберга назван 1939-й. Оба источника подтверждают обмен с музеем в 1941 году.",
-        "en": "MoMA gives two dates for Rosenberg’s purchase. Its Provenance Research Project for no. 472.1941 places the transfer from Georgette van Stolk through de la Faille in 1938. The MoMA Archives exhibition on Rosenberg gives 1939. Both confirm the museum’s exchange in 1941."
+        "ru": "Сама MoMA даёт две даты покупки Розенбергом. В разделе Provenance Research Project у № 472.1941 переход от Жоржетты ван Столк через де ла Фая датирован 1938 годом. В архивной выставке MoMA о галерее Розенберга назван 1939-й. Оба источника подтверждают обмен с музеем в 1941 году. В сноске к пресс-релизу о приобретении 1941 года музей относит конец владения ван Столк примерно на три года назад. Это поддерживает 1938 год, но не даёт дня сделки. В архиве Розенберга III.A.2.22.53 и III.B.1.321 обозначают фотоматериалы.",
+        "en": "MoMA gives two dates for Rosenberg’s purchase. Its Provenance Research Project for no. 472.1941 places the transfer from Georgette van Stolk through de la Faille in 1938. The MoMA Archives exhibition on Rosenberg gives 1939. Both confirm the museum’s exchange in 1941. A footnote in the museum’s 1941 acquisition release dates the end of van Stolk’s ownership to about three years earlier. This favours 1938 without giving a sale date. Rosenberg Archives III.A.2.22.53 and III.B.1.321 are photographic records."
       },
       "gap": {
         "ru": "Для маршрута взята датировка предметной записи. Требуется книга покупок галереи, чтобы снять расхождение 1938 и 1939 годов.",
@@ -504,7 +654,9 @@
       },
       "sources": [
         "painting-src-rosenberg",
-        "art-src-starry"
+        "art-src-starry",
+        "painting-src-rosenberg-find",
+        "painting-src-starry-release"
       ]
     },
     {
@@ -512,8 +664,8 @@
       "trail": "collectors-trail-boulevard",
       "grade": "S",
       "text": {
-        "ru": "Первый покупатель московского варианта — Жан-Батист Фор. В исследовании Нельсона-Аткинса, примечание 5, весенняя покупка 1874 года охватывает четыре работы за 4 000 франков. В NeWestMuseum названы сентябрь и 300 франков за этот холст. Для сделки Морозова 1907 года две публикации ГМИИ дают 40 000 и 25 000 франков.",
-        "en": "The first buyer of the Moscow version was Jean-Baptiste Faure. The Nelson-Atkins study, note 5, describes a spring 1874 purchase of four works for 4,000 francs. NeWestMuseum gives September and 300 francs for this canvas. For Morozov’s 1907 transaction the two Pushkin publications give 40,000 and 25,000 francs."
+        "ru": "Первый покупатель московского варианта — Жан-Батист Фор. В исследовании Нельсона-Аткинса, примечание 5, весенняя покупка 1874 года охватывает четыре работы за 4 000 франков. В NeWestMuseum названы сентябрь и 300 франков за этот холст. В каталоге 1906 года рядом с № 7 Морозов записал 40 000. В трёх музейных публикациях о покупке 1907 года фигурируют 25 000, 40 000 и 50 000 франков. Помета к выставке не удостоверяет оплату.",
+        "en": "Jean-Baptiste Faure was the first buyer of the Moscow version. Nelson-Atkins, note 5, discusses four works bought in spring 1874 for 4,000 francs. NeWestMuseum gives September and 300 francs for this canvas. Morozov noted 40,000 beside no. 7 in a 1906 catalogue. Three institutional accounts give 25,000, 40,000 and 50,000 francs for the 1907 purchase. The annotation cannot prove payment."
       },
       "gap": {
         "ru": "Нужны две сверки по отдельному холсту Ж-3397 — с записями Моне за 1874 год и счётом Дюран-Рюэля за 1907-й. Цену группы нельзя автоматически делить поровну.",
@@ -524,7 +676,9 @@
         "collectors-new-b",
         "collectors-nadar",
         "collectors-cat-b",
-        "collectors-archive"
+        "collectors-archive",
+        "painting-src-morozov-margins",
+        "collectors-year"
       ]
     },
     {
@@ -532,8 +686,8 @@
       "trail": "collectors-trail-hay-m",
       "grade": "S",
       "text": {
-        "ru": "Проверьте размер 64,5 × 87 см. В проекте ГМИИ «Меценаты современного искусства» версия Ж-3398 в 1906 году находится у Фора, в 1907-м у Дюран-Рюэля и в том же году у Морозова. Музей связал с ней и помету № 17 в парижском каталоге 1906 года.",
-        "en": "Check the dimensions, 64.5 × 87 cm. The Pushkin Museum’s patrons project places Ж-3398 with Faure in 1906, then with Durand-Ruel and Morozov in 1907. The museum also connects the work to entry 17 marked in the 1906 Paris catalogue."
+        "ru": "Проверьте размер 64,5 × 87 см. В проекте ГМИИ «Меценаты современного искусства» версия Ж-3398 в 1906 году находится у Фора, в 1907-м у Дюран-Рюэля и в том же году у Морозова. Музей связал с ней и помету № 17 в парижском каталоге 1906 года. У № 17 Морозов отметил 25 000. Эта цифра относится к каталогу 1906 года. В NeWestMuseum для этого полотна стоит 64,5 × 81 см, тогда как в действующем каталоге ГМИИ — 64,5 × 87 см.",
+        "en": "Check the dimensions, 64.5 × 87 cm. The Pushkin Museum’s patrons project places Ж-3398 with Faure in 1906, then with Durand-Ruel and Morozov in 1907. The museum also connects the work to entry 17 marked in the 1906 Paris catalogue. Morozov wrote 25,000 beside no. 17 in the 1906 catalogue. NeWestMuseum lists this painting as 64.5 × 81 cm, while the current Pushkin Museum record gives 64.5 × 87 cm."
       },
       "gap": {
         "ru": "Датировка «до 1906» в NeWestMuseum требует сопоставления с самой описью Фора. Точные даты обеих передач 1907 года и расчёт с галереей ещё не установлены.",
@@ -543,7 +697,8 @@
         "painting-src-haystack-m",
         "collectors-archive",
         "collectors-cat-m",
-        "collectors-new-m"
+        "collectors-new-m",
+        "painting-src-morozov-margins"
       ]
     },
     {
@@ -551,8 +706,8 @@
       "trail": "collectors-trail-hay-s",
       "grade": "S",
       "text": {
-        "ru": "Щукин приобрёл версию 1886 года в 1904-м. Сверка идёт по записи Эрмитажа № 208, инв. ГЭ-6563, и отдельной карточке ГМИИ с размерами 60,5 × 81,5 см. В 1931 году картина перешла в Эрмитаж. В сопровождающем тексте «Артефакта» речь об этой же покупке.",
-        "en": "Shchukin bought the 1886 version in 1904. Hermitage catalogue entry 208, inv. ГЭ-6563, can be checked against the separate Pushkin project record giving 60.5 × 81.5 cm. The painting reached the Hermitage in 1931. The Artefact guide describes the same purchase."
+        "ru": "Щукин приобрёл версию 1886 года в 1904-м. Сверка идёт по записи Эрмитажа № 208, инв. ГЭ-6563, и отдельной карточке ГМИИ с размерами 60,5 × 81,5 см. В 1931 году картина перешла в Эрмитаж. В сопровождающем тексте «Артефакта» речь об этой же покупке. Хронология ГМИИ за 1904 год отдельно называет «Стог». Имя продавца другой покупки нельзя переносить на эту картину.",
+        "en": "Shchukin bought the 1886 version in 1904. Hermitage catalogue entry 208, inv. ГЭ-6563, can be checked against the separate Pushkin project record giving 60.5 × 81.5 cm. The painting reached the Hermitage in 1931. The Artefact guide describes the same purchase. The Pushkin Museum’s 1904 timeline lists the haystack separately. The seller of another acquisition cannot be assumed to have sold this work."
       },
       "gap": {
         "ru": "В полях «Артефакта» стоят 1889, ГМИИ и 64,5 × 81 см. Этот набор расходится с обеими карточками. По нему нельзя устанавливать местонахождение оригинала. Продавец 1904 года не установлен.",
@@ -563,7 +718,8 @@
         "painting-src-haystack-ar",
         "collectors-book",
         "collectors-cat-s",
-        "collectors-cat-m"
+        "collectors-cat-m",
+        "painting-src-shchukin-1904"
       ]
     },
     {

@@ -2,8 +2,8 @@
   "version": "1.0",
   "files": {
     "art": {
-      "sha256": "456520be9cee3be2a69d26bdf112aa150bb5f4252bd619d07075998ef0729cac",
-      "bytes": 233751
+      "sha256": "5f3d681a33cf7130950147b73dfeb75ee59edb8e74f8c475a7161d67049c98ee",
+      "bytes": 247269
     },
     "collectors": {
       "sha256": "a593a862e1c8e59bfa9b43ab638aead6ee7a40c401fa452f2f46983dffe03a71",
@@ -34,16 +34,16 @@
       "bytes": 89319
     },
     "exam_quests": {
-      "sha256": "0a3a97452149ec95250b9802a4f067cf5c63d00efbf071fc31bf7087d943f468",
-      "bytes": 300915
+      "sha256": "9df2449309dc21c637b71781cb0491b4c5c67ecc9a8f84fce8b9d8d9ce09c6f4",
+      "bytes": 301520
     },
     "city_walks": {
       "sha256": "ec2993daa6c32fc6f05ea558e04c469c64b74e1d7dce3187f5ceaa5828226ff4",
       "bytes": 111244
     },
     "painting_evidence": {
-      "sha256": "72389de9b0168f94ae02d748dd442f1b01ec16709e1afe7a294504b96a008feb",
-      "bytes": 47605
+      "sha256": "af1a5b7954193cf4d4791d70065af1470a8cb115bbf023fd0f166cf88085e387",
+      "bytes": 62789
     },
     "regions": {
       "sha256": "65a7cfbbe8cde96086d0138377dc5fba2a41eb84a154e6c155acc5176b8a5bc2",
@@ -101,21 +101,21 @@
     },
     "withInventory": 82,
     "withInventoryHolderAndCatalogue": 77,
-    "sourceRecords": 711,
-    "distinctUrls": 707,
+    "sourceRecords": 730,
+    "distinctUrls": 726,
     "hostSummary": {
-      "trusted": 34,
-      "unknown": 225
+      "trusted": 35,
+      "unknown": 233
     },
     "tracked": 49,
     "paintingsWithTrail": 25,
     "allPaintings": 25,
     "paintingsWithId": 24,
     "questions": 222,
-    "dates": 673,
-    "doubleDates": 106,
+    "dates": 684,
+    "doubleDates": 111,
     "totalRecords": 767,
-    "trailSteps": 298,
+    "trailSteps": 310,
     "trackedWithIdentifier": 47,
     "sourceComparisons": {
       "contradiction": 10,
@@ -1581,6 +1581,11 @@
       "example": "address-abramtsevo",
       "records": 2
     },
+    "academiarah.ru": {
+      "verdict": "unknown",
+      "example": "painting-src-vrubel-owners",
+      "records": 1
+    },
     "alexander2.rsl.ru": {
       "verdict": "trusted",
       "example": "art-src-opening",
@@ -1671,6 +1676,11 @@
       "example": "duel-src-niboyet-bnf",
       "records": 1
     },
+    "ccfr.bnf.fr": {
+      "verdict": "unknown",
+      "example": "painting-src-ccfr-1878",
+      "records": 1
+    },
     "cdn.nationalarchives.gov.uk": {
       "verdict": "unknown",
       "example": "duel-src-scutari-report",
@@ -1716,6 +1726,11 @@
       "example": "art-src-liberty",
       "records": 7
     },
+    "commons.hayazg.info": {
+      "verdict": "unknown",
+      "example": "painting-src-churak-wave",
+      "records": 1
+    },
     "conf-ntores.etu.ru": {
       "verdict": "unknown",
       "example": "science-src-pop-history",
@@ -1748,8 +1763,8 @@
     },
     "djvu.online": {
       "verdict": "unknown",
-      "example": "region-src-ilevsky",
-      "records": 1
+      "example": "painting-src-surikov-letters",
+      "records": 3
     },
     "doc.fipi.ru": {
       "verdict": "trusted",
@@ -1784,6 +1799,11 @@
     "eupress.ru": {
       "verdict": "unknown",
       "example": "duel-src-nikolai-1825",
+      "records": 1
+    },
+    "eurasia-art.ru": {
+      "verdict": "unknown",
+      "example": "painting-src-morozov-margins",
       "records": 1
     },
     "ex.spbu.ru": {
@@ -1864,6 +1884,11 @@
     "imha.ru": {
       "verdict": "unknown",
       "example": "duel-src-1801-manifesto",
+      "records": 1
+    },
+    "imwerden.de": {
+      "verdict": "trusted",
+      "example": "painting-src-levitan-chronology",
       "records": 1
     },
     "inslav.ru": {
@@ -1984,7 +2009,7 @@
     "museum.tretyakov.ru": {
       "verdict": "unknown",
       "example": "painting-src-ivachev",
-      "records": 1
+      "records": 2
     },
     "music-museum.ru": {
       "verdict": "unknown",
@@ -2049,6 +2074,11 @@
     "old.tolstoy.ru": {
       "verdict": "trusted",
       "example": "letters-src-chronicle",
+      "records": 1
+    },
+    "pan-art-journal.ru": {
+      "verdict": "unknown",
+      "example": "painting-src-vrubel-catalogue",
       "records": 1
     },
     "parisjetaime.com": {
@@ -2141,6 +2171,16 @@
       "example": "art-src-memory",
       "records": 2
     },
+    "roerich.spb.ru": {
+      "verdict": "unknown",
+      "example": "painting-src-botkin-ii",
+      "records": 2
+    },
+    "ru.djvu.online": {
+      "verdict": "unknown",
+      "example": "painting-src-repin-vienna",
+      "records": 1
+    },
     "rummuseum.ru": {
       "verdict": "unknown",
       "example": "duel-src-rosen-book",
@@ -2149,7 +2189,7 @@
     "rumyancev.pushkinmuseum.art": {
       "verdict": "trusted",
       "example": "art-src-heirs",
-      "records": 2
+      "records": 3
     },
     "rusiskusstvo.ru": {
       "verdict": "unknown",
@@ -2476,6 +2516,11 @@
       "example": "science-src-lyon-site",
       "records": 1
     },
+    "www.france-memoire.fr": {
+      "verdict": "unknown",
+      "example": "painting-src-marmottan-1878",
+      "records": 1
+    },
     "www.garesetconnexions.sncf": {
       "verdict": "unknown",
       "example": "institutions-src-sncf",
@@ -2584,7 +2629,7 @@
     "www.moma.org": {
       "verdict": "unknown",
       "example": "art-src-loan",
-      "records": 4
+      "records": 6
     },
     "www.mos.ru": {
       "verdict": "unknown",
@@ -2634,7 +2679,7 @@
     "www.newestmuseum.ru": {
       "verdict": "unknown",
       "example": "collectors-new-b",
-      "records": 3
+      "records": 4
     },
     "www.nga.gov": {
       "verdict": "unknown",
@@ -2774,7 +2819,7 @@
     "www.tg-m.ru": {
       "verdict": "unknown",
       "example": "art-src-ivanov-brother",
-      "records": 1
+      "records": 3
     },
     "www.thegazette.co.uk": {
       "verdict": "unknown",

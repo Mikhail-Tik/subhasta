@@ -3375,7 +3375,8 @@
       },
       "sources": [
         "art-src-appearance",
-        "art-src-unknown"
+        "art-src-unknown",
+        "painting-src-rumyantsev-ru"
       ],
       "links": [
         "art-appearance",
@@ -3386,15 +3387,16 @@
           "target": "art-appearance",
           "minutes": 5,
           "prompt": {
-            "ru": "Из какого собрания в 1925 году поступило «Явление Христа народу» № 8016?",
-            "en": "From which collection did The Appearance of Christ Before the People, no. 8016, arrive in 1925?"
+            "ru": "Из какого собрания ГТГ учитывает поступление «Явления Христа народу» № 8016 в 1925 году?",
+            "en": "Which previous collection does the Tretyakov identify in its 1925 accession record for The Appearance of Christ Before the People, no. 8016?"
           },
           "answer": {
-            "ru": "Из Московского Публичного и Румянцевского музея. Это поздний музейный переход после работы Иванова в Риме.",
-            "en": "From the Moscow Public and Rumyantsev Museum. This museum transfer came long after Ivanov’s work in Rome."
+            "ru": "Из Московского Публичного и Румянцевского музея. ГТГ указывает 1925 год поступления. По истории ГМИИ, физическая перевозка произошла в начале 1930-х.",
+            "en": "From the Moscow Public and Rumyantsev Museum. The Tretyakov records accession in 1925. The Pushkin Museum places physical removal in the early 1930s."
           },
           "sources": [
-            "art-src-appearance"
+            "art-src-appearance",
+            "painting-src-rumyantsev-ru"
           ],
           "choices": [
             {
@@ -3683,7 +3685,8 @@
       "sources": [
         "art-src-demon-house",
         "art-src-sadovaya",
-        "art-src-demon"
+        "art-src-demon",
+        "painting-src-vrubel-owners"
       ],
       "links": [
         "art-demon",
@@ -3729,12 +3732,13 @@
             "en": "Whose name appears in the acquisition history of no. 5600, and what should remain unspecified?"
           },
           "answer": {
-            "ru": "В 1917 году полотно поступило из собрания В. О. Гиршмана. Без документа передачи нельзя выбрать между даром и другими способами поступления.",
-            "en": "The work arrived from V. O. Girshman’s collection in 1917. Without transfer documentation one cannot choose between a gift and other acquisition methods."
+            "ru": "В 1917 году полотно поступило от В. О. Гиршмана. Сначала его приняли для временного показа до востребования. Манучарова описывает дальнейшее постоянное хранение, но дата и юридическая форма его оформления остаются открытыми.",
+            "en": "The work came from V. O. Hirschman in 1917 for temporary display pending recall. Manucharova describes later permanent custody. Its precise date and legal form are still open."
           },
           "sources": [
             "art-src-demon",
-            "art-src-demon-house"
+            "art-src-demon-house",
+            "painting-src-vrubel-owners"
           ]
         }
       ]
@@ -6422,7 +6426,8 @@
       },
       "sources": [
         "art-src-starry",
-        "art-src-loan"
+        "art-src-loan",
+        "painting-src-starry-release"
       ],
       "links": [
         "art-starry",
@@ -6472,7 +6477,8 @@
           },
           "sources": [
             "art-src-starry",
-            "art-src-loan"
+            "art-src-loan",
+            "painting-src-starry-release"
           ]
         }
       ]

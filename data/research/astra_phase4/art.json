@@ -3423,7 +3423,11 @@
         "art-src-academy",
         "art-src-heirs",
         "art-src-gift",
-        "art-src-opening"
+        "art-src-opening",
+        "painting-src-botkin-ii",
+        "painting-src-botkin-iv",
+        "painting-src-rumyantsev-ru",
+        "painting-src-ivanov-evacuation"
       ],
       "links": [
         "art-appearance",
@@ -3477,18 +3481,61 @@
           "grade": "S"
         },
         {
+          "type": "document",
+          "place": null,
+          "title": {
+            "ru": "Предложение и назначенная сумма",
+            "en": "Offer and allocation"
+          },
+          "text": {
+            "ru": "Боткин сообщает брату художника о 15 000 рублей серебром, назначенных за картину. За полотно вместе с непроданными этюдами другой покупатель предлагал 30 000. Предложение не подтверждает продажу.",
+            "en": "Botkin tells the artist’s brother that 15,000 silver roubles were allotted for the painting. A separate bidder offered 30,000 including the unsold studies. An offer is no evidence of sale."
+          },
+          "sources": [
+            "painting-src-botkin-ii"
+          ],
+          "grade": "V",
+          "date": {
+            "os": "1858-07-27",
+            "ns": "1858-08-08"
+          }
+        },
+        {
+          "type": "document",
+          "place": null,
+          "title": {
+            "ru": "Деньги ждут наследников",
+            "en": "The money awaits the heirs"
+          },
+          "text": {
+            "ru": "По письму Боткина, 15 000 рублей ещё хранились в казначействе. Указание на резервирование средств не подтверждает их получение.",
+            "en": "Botkin reports that 15,000 roubles were still at the treasury. Setting the money aside does not establish receipt."
+          },
+          "sources": [
+            "painting-src-botkin-iv"
+          ],
+          "grade": "V",
+          "date": {
+            "os": "1858-09-01",
+            "ns": "1858-09-13"
+          }
+        },
+        {
           "type": "acquisition",
           "place": null,
           "title": {
-            "ru": "Покупка у наследников",
-            "en": "Purchase from the heirs"
+            "ru": "Две версии расчёта с наследниками",
+            "en": "Two accounts of settlement with the heirs"
           },
           "text": {
-            "ru": "ГМИИ сообщает о покупке Александром II картины и этюдов за 15 тысяч рублей золотом. Сумма относится ко всему приобретению.",
-            "en": "The Pushkin Museum reports that Alexander II bought the painting and studies for 15,000 gold roubles. This amount covers the group."
+            "ru": "ГМИИ сообщает о покупке Александром II картины и этюдов за 15 000 рублей золотом. В письмах Боткина иные единица и состав. Итоговая сумма расчёта остаётся открытой.",
+            "en": "The Pushkin Museum gives 15,000 gold roubles for the painting and studies. Botkin describes another unit and scope. The final settlement is unresolved."
           },
           "sources": [
-            "art-src-heirs"
+            "art-src-heirs",
+            "painting-src-botkin-ii",
+            "painting-src-botkin-iv",
+            "painting-src-rumyantsev-ru"
           ],
           "grade": "S"
         },
@@ -3543,13 +3590,53 @@
             "en": "Tretyakov accession"
           },
           "text": {
-            "ru": "Галерея получает полотно из Московского публичного и Румянцевского музея. Инв.8016.",
-            "en": "The Moscow Public and Rumyantsev Museum transfers the painting to the gallery. Inv. 8016."
+            "ru": "1925 — год поступления по учёту ГТГ, инв. 8016. ГМИИ описывает физическое перемещение картины с 228 эскизами и этюдами в начале 1930-х.",
+            "en": "The Tretyakov records accession in 1925, inv. 8016. The Pushkin Museum dates physical removal with 228 sketches and studies to the early 1930s."
           },
           "sources": [
-            "art-src-appearance"
+            "art-src-appearance",
+            "painting-src-rumyantsev-ru"
           ],
           "grade": "V"
+        },
+        {
+          "type": "evacuation",
+          "place": null,
+          "title": {
+            "ru": "Новосибирск. Вал № 11",
+            "en": "Novosibirsk. Roller no. 11"
+          },
+          "text": {
+            "ru": "Холст эвакуировали из Москвы. ГТГ публикует спецификацию на вал № 11. Картины хранили в здании Новосибирского оперного театра.",
+            "en": "The painting left Moscow during the evacuation. The gallery reproduces the specification for roller no. 11. The Novosibirsk opera house sheltered works of art."
+          },
+          "sources": [
+            "painting-src-ivanov-evacuation"
+          ],
+          "grade": "S",
+          "date": {
+            "year": 1941
+          }
+        },
+        {
+          "type": "return",
+          "place": "inst-tretyakov",
+          "title": {
+            "ru": "Возвращение в Лаврушинский",
+            "en": "Back to Lavrushinsky Lane"
+          },
+          "text": {
+            "ru": "Постановление о возврате датировано 4 октября. Произведения вернулись в ноябре. Опубликованная фотография распаковки относится к 1945 году.",
+            "en": "The return order dates to 4 October. The works returned in November. The published unpacking photograph dates to 1945."
+          },
+          "sources": [
+            "painting-src-ivanov-evacuation"
+          ],
+          "grade": "S",
+          "date": {
+            "year": 1944,
+            "month": 11
+          }
         }
       ]
     },
@@ -3565,21 +3652,24 @@
         "en": "From a Crimean studio to two St Petersburg collections."
       },
       "gaps": {
-        "ru": "Дату первой покупки, место первого показа и точный адрес мастерской выбранные записи не дают.",
-        "en": "The selected records do not establish the first purchase date, first exhibition or exact studio address."
+        "ru": "День первой покупки, её порядок относительно выставок и точный адрес мастерской остаются открытыми.",
+        "en": "The first sale date, its sequence relative to the exhibitions and the precise studio address remain open."
       },
       "grade": "S",
       "sources": [
         "art-src-ninth-wave",
         "art-src-feodosia",
-        "art-src-memory"
+        "art-src-memory",
+        "painting-src-churak-wave"
       ],
       "links": [
         "art-ninth-wave",
         "art-aivazovsky",
         "inst-russian-museum",
         "art-feodosia",
-        "inst-hermitage"
+        "inst-hermitage",
+        "art-petersburg",
+        "art-moscow-city"
       ],
       "steps": [
         {
@@ -3602,6 +3692,44 @@
             "art-src-memory"
           ],
           "grade": "S"
+        },
+        {
+          "type": "exhibition",
+          "place": "art-petersburg",
+          "title": {
+            "ru": "Первый показ по Чурак",
+            "en": "First showing in Churak’s chronology"
+          },
+          "text": {
+            "ru": "Хронология помещает первый показ в петербургской Академии художеств в раздел 1850 года.",
+            "en": "The chronology places the first exhibition at the St Petersburg Academy of Arts under 1850."
+          },
+          "sources": [
+            "painting-src-churak-wave"
+          ],
+          "grade": "S",
+          "date": {
+            "year": 1850
+          }
+        },
+        {
+          "type": "exhibition",
+          "place": "art-moscow-city",
+          "title": {
+            "ru": "Следующий год в Москве",
+            "en": "Moscow the following year"
+          },
+          "text": {
+            "ru": "Тот же источник называет Москву, не уточняя зал и дату прибытия.",
+            "en": "The same source gives Moscow without identifying a room or an arrival date."
+          },
+          "sources": [
+            "painting-src-churak-wave"
+          ],
+          "grade": "S",
+          "date": {
+            "year": 1851
+          }
         },
         {
           "type": "acquisition",
@@ -3892,14 +4020,16 @@
         "en": "Why does one landscape need three geographical markers?"
       },
       "gaps": {
-        "ru": "Сделка и показ датированы одним годом. Порядок этих двух событий требует сверки.",
-        "en": "The purchase and exhibition fall in the same year. Their relative order remains open."
+        "ru": "Трегулова и Юденкова относят покупку к периоду до открытия. У Чурак менее точная формула о покупке с выставки. День договора, оплаты и передачи не установлен.",
+        "en": "Tregulova and Yudenkova place the purchase before opening. Churak’s account links it to the exhibition without the same precision. Contract, payment and delivery dates remain unknown."
       },
       "grade": "S",
       "sources": [
         "art-src-rooks",
         "art-src-molvitino",
-        "art-src-tretyakov"
+        "art-src-tretyakov",
+        "painting-src-rooks-churak",
+        "painting-src-rooks-tregulova"
       ],
       "links": [
         "art-rooks",
@@ -3965,7 +4095,9 @@
             "en": "Tretyakov buys the painting directly from its maker."
           },
           "sources": [
-            "art-src-rooks"
+            "art-src-rooks",
+            "painting-src-rooks-churak",
+            "painting-src-rooks-tregulova"
           ],
           "grade": "V",
           "links": [
@@ -4036,7 +4168,9 @@
       "sources": [
         "art-src-haulers",
         "art-src-volga",
-        "art-src-repin"
+        "art-src-repin",
+        "painting-src-repin-offer",
+        "painting-src-repin-vienna"
       ],
       "links": [
         "art-haulers",
@@ -4109,6 +4243,26 @@
           "basis": "reconstruction"
         },
         {
+          "type": "document",
+          "place": null,
+          "title": {
+            "ru": "Цена в условном предложении",
+            "en": "A conditional price"
+          },
+          "text": {
+            "ru": "Репин был готов просить об освобождении от заказа, если Третьяков даст 4 000 рублей. Эти деньги нельзя записать в оплату великого князя.",
+            "en": "Repin was prepared to seek release from the commission if Tretyakov would offer 4,000 roubles. This figure cannot be charged to the grand duke."
+          },
+          "sources": [
+            "painting-src-repin-offer"
+          ],
+          "grade": "V",
+          "date": {
+            "os": "1873-01-17",
+            "ns": "1873-01-29"
+          }
+        },
+        {
           "type": "exhibition",
           "place": "art-petersburg",
           "date": {
@@ -4140,11 +4294,12 @@
             "en": "World’s Fair"
           },
           "text": {
-            "ru": "Русский музей отмечает бронзовую медаль в Вене.",
-            "en": "The Russian Museum records a bronze medal at Vienna."
+            "ru": "На Всемирной выставке в Вене полотно находилось в русском отделе. В июне Репин писал Стасову, как сам пытался отмыть вертикальные потёки грязи. Связь с трещинами, отмеченными позднейшими реставраторами, не установлена. Русский музей отмечает бронзовую медаль в Вене.",
+            "en": "The canvas was in the Russian section of the Vienna World’s Fair. In June Repin told Stasov how he had tried to clean vertical streaks of dirt himself. No connection to later conservation reports of cracking has been established. The Russian Museum records a bronze medal in Vienna."
           },
           "sources": [
-            "art-src-haulers"
+            "art-src-haulers",
+            "painting-src-repin-vienna"
           ],
           "grade": "S"
         },
@@ -4593,15 +4748,16 @@
         "en": "Compare the address of the studio with the street depicted."
       },
       "gaps": {
-        "ru": "Привязка к улице приблизительна. Даты расчёта с покупателем и доставки в галерею остаются открытыми.",
-        "en": "The street location is approximate. The settlement and delivery dates remain open."
+        "ru": "Привязка к улице приблизительна. Отдельная дата второго платежа и день доставки не установлены.",
+        "en": "The street pin is approximate. The second payment has no separate date and the delivery date remains unknown."
       },
       "grade": "S",
       "sources": [
         "art-src-addresses",
         "art-src-morozova",
         "art-src-fifteenth",
-        "art-src-tretyakov"
+        "art-src-tretyakov",
+        "painting-src-surikov-letters"
       ],
       "links": [
         "art-morozova",
@@ -4674,6 +4830,26 @@
           ]
         },
         {
+          "type": "document",
+          "place": null,
+          "title": {
+            "ru": "Две подписи на одной странице",
+            "en": "Two signatures on one page"
+          },
+          "text": {
+            "ru": "Суриков подтверждает получение 5 000 из 15 000 рублей за картину. Ниже он подтверждает ещё 10 000. В издании одна дата над обеими записями.",
+            "en": "Surikov acknowledges 5,000 of the 15,000 roubles due for this painting. Below he acknowledges a further 10,000. The edition gives a single heading date for both entries."
+          },
+          "sources": [
+            "painting-src-surikov-letters"
+          ],
+          "grade": "V",
+          "date": {
+            "os": "1887-05-21",
+            "ns": "1887-06-02"
+          }
+        },
+        {
           "type": "gift",
           "place": "inst-tretyakov",
           "date": {
@@ -4718,7 +4894,8 @@
         "art-src-surikov",
         "art-src-streltsy",
         "art-src-ninth",
-        "art-src-tretyakov"
+        "art-src-tretyakov",
+        "painting-src-surikov-letters"
       ],
       "links": [
         "art-streltsy",
@@ -4853,7 +5030,8 @@
       "grade": "S",
       "sources": [
         "art-src-levitan",
-        "art-src-peace"
+        "art-src-peace",
+        "painting-src-levitan-chronology"
       ],
       "links": [
         "art-peace",
@@ -4861,7 +5039,8 @@
         "inst-tretyakov",
         "art-plyos",
         "art-udomlya",
-        "art-tretyakov"
+        "art-tretyakov",
+        "art-spb"
       ],
       "steps": [
         {
@@ -4930,16 +5109,37 @@
             "en": "Pavel Tretyakov buys the work"
           },
           "text": {
-            "ru": "Третьяков приобретает полотно у автора.",
-            "en": "Tretyakov buys the painting directly from its maker."
+            "ru": "По хронике покупка у автора состоялась до 6 (18) марта. Дата более позднего письма Левитана не определяет день расчёта.",
+            "en": "According to the chronology, Tretyakov bought the work directly from Levitan before 6 March OS (18 March NS). A later letter cannot date settlement."
           },
           "sources": [
-            "art-src-peace"
+            "art-src-peace",
+            "painting-src-levitan-chronology"
           ],
           "grade": "V",
           "links": [
             "art-tretyakov"
           ]
+        },
+        {
+          "type": "exhibition",
+          "place": "art-spb",
+          "title": {
+            "ru": "XXII Передвижная выставка",
+            "en": "Twenty-second travelling exhibition"
+          },
+          "text": {
+            "ru": "Открытие в Петербурге задаёт верхнюю границу для датировки покупки по хронике. Петербургский показ продолжался до 10 (22) апреля.",
+            "en": "The St Petersburg opening sets an upper bound on the purchase date in the chronology. The local exhibition ran until 10 April OS (22 April NS)."
+          },
+          "sources": [
+            "painting-src-levitan-chronology"
+          ],
+          "grade": "S",
+          "date": {
+            "os": "1894-03-06",
+            "ns": "1894-03-18"
+          }
         },
         {
           "type": "collection",
@@ -5064,21 +5264,25 @@
         "en": "The patron’s home and the buyer’s collection play different roles."
       },
       "gaps": {
-        "ru": "Не проверены дата покупки Гиршманом и первый публичный показ.",
-        "en": "The date of Hirschman’s purchase and the first public showing remain unverified."
+        "ru": "Не сверены непосредственно лист каталога, день покупки и дата перехода на постоянное хранение. Письма 1901 года могут относиться к акварели.",
+        "en": "The catalogue leaf, purchase day and date of permanent custody remain to be checked. The 1901 correspondence may concern a watercolour."
       },
       "grade": "S",
       "sources": [
         "art-src-demon-house",
         "art-src-sadovaya",
-        "art-src-demon"
+        "art-src-demon",
+        "painting-src-vrubel-catalogue",
+        "painting-src-vrubel-owners"
       ],
       "links": [
         "art-demon",
         "art-vrubel",
         "inst-tretyakov",
         "art-sadovaya",
-        "art-mamontov"
+        "art-mamontov",
+        "art-moscow-city",
+        "art-spb"
       ],
       "steps": [
         {
@@ -5121,23 +5325,81 @@
           "grade": "S"
         },
         {
+          "type": "exhibition",
+          "place": "art-moscow-city",
+          "title": {
+            "ru": "Московский «Мир искусства»",
+            "en": "World of Art in Moscow"
+          },
+          "text": {
+            "ru": "Каталог выставки уже называет Гиршмана владельцем, согласно исследованию Манучаровой.",
+            "en": "According to Manucharova, the exhibition catalogue already lists Hirschman as owner."
+          },
+          "sources": [
+            "painting-src-vrubel-owners",
+            "painting-src-vrubel-catalogue",
+            "painting-src-shumanova"
+          ],
+          "grade": "S",
+          "date": {
+            "year": 1902,
+            "month": 11
+          }
+        },
+        {
+          "type": "exhibition",
+          "place": "art-spb",
+          "title": {
+            "ru": "Петербургский показ",
+            "en": "St Petersburg display"
+          },
+          "text": {
+            "ru": "Шуманова отделяет этот показ от более раннего московского.",
+            "en": "Shumanova distinguishes this showing from the earlier one in Moscow."
+          },
+          "sources": [
+            "painting-src-shumanova"
+          ],
+          "grade": "S",
+          "date": {
+            "year": 1903,
+            "month": 2
+          }
+        },
+        {
           "type": "accession",
           "place": "inst-tretyakov",
           "date": {
             "year": 1917
           },
           "title": {
-            "ru": "Собрание ГТГ",
-            "en": "Tretyakov Gallery collection"
+            "ru": "Передача в галерею",
+            "en": "Transfer to the gallery"
           },
           "text": {
-            "ru": "Музей получает полотно из собрания В. О. Гиршмана. Форма передачи не уточняется.",
-            "en": "The work enters from V. O. Hirschman’s collection. The form of transfer is unspecified."
+            "ru": "Из собрания В. О. Гиршмана. В 1917 году картина принята в галерею. Инв. 5600.",
+            "en": "From V. O. Hirschman’s collection. The gallery received the work in 1917. Inv. 5600."
           },
           "sources": [
             "art-src-demon"
           ],
           "grade": "V"
+        },
+        {
+          "type": "custody",
+          "place": "inst-tretyakov",
+          "title": {
+            "ru": "Два режима хранения",
+            "en": "Two stages of custody"
+          },
+          "text": {
+            "ru": "Манучарова описывает первоначальный приём на временную выставку до востребования и последующее постоянное хранение. Шифр списка поступлений в отделе рукописей ГТГ — ф. IV.1, ед. хр. 19.",
+            "en": "Manucharova describes an initial temporary exhibition pending recall, followed by permanent custody. The Gallery’s Manuscript Department lists the relevant record under fond IV.1, unit 19."
+          },
+          "sources": [
+            "painting-src-vrubel-owners"
+          ],
+          "grade": "S"
         }
       ]
     },
@@ -5774,7 +6036,9 @@
       "grade": "S",
       "sources": [
         "art-src-impression",
-        "art-src-levoyage"
+        "art-src-levoyage",
+        "painting-src-marmottan-1878",
+        "painting-src-ccfr-1878"
       ],
       "links": [
         "art-impression",
@@ -5826,7 +6090,8 @@
           "type": "acquisition",
           "place": null,
           "date": {
-            "year": 1874
+            "year": 1874,
+            "month": 5
           },
           "title": {
             "ru": "Эрнест Ошеде",
@@ -5837,26 +6102,29 @@
             "en": "MuMa records a purchase price of 800 francs."
           },
           "sources": [
-            "art-src-levoyage"
+            "art-src-levoyage",
+            "painting-src-marmottan-1878"
           ],
           "grade": "S"
         },
         {
           "type": "acquisition",
-          "place": null,
+          "place": "art-paris",
           "date": {
-            "year": 1878
+            "ns": "1878-06-06"
           },
           "title": {
-            "ru": "Жорж де Беллио",
-            "en": "Georges de Bellio"
+            "ru": "Париж. Лот № 55 на торгах в Друо",
+            "en": "Paris. Lot 55 at Drouot"
           },
           "text": {
-            "ru": "Следующая покупка обходится в 210 франков. Условия двух продаж требуют отдельного сравнения.",
-            "en": "The next purchase cost 210 francs. The circumstances of the two sales merit separate comparison."
+            "ru": "Де Беллио заплатил 210 франков за картину, которую в ходе продажи назвали закатом. Карточка CCFr датирует двухдневные торги 5–6 июня. День отдельного лота и цену уточняет досье музея.",
+            "en": "De Bellio paid 210 francs for the painting listed as a sunset. The CCFr record dates the two-day auction to 5–6 June. The museum dossier identifies the day and price of this lot."
           },
           "sources": [
-            "art-src-levoyage"
+            "art-src-levoyage",
+            "painting-src-marmottan-1878",
+            "painting-src-ccfr-1878"
           ],
           "grade": "S"
         },
@@ -5956,7 +6224,9 @@
       "grade": "S",
       "sources": [
         "art-src-starry",
-        "art-src-loan"
+        "art-src-loan",
+        "painting-src-rosenberg-find",
+        "painting-src-starry-release"
       ],
       "links": [
         "art-starry",
@@ -6138,11 +6408,13 @@
             "en": "Paul Rosenberg"
           },
           "text": {
-            "ru": "Париж и Нью-Йорк указаны вместе. Розенберг покупает полотно у ван Столк через Якоба-Барта де ла Фая. Маркер относится к галерее.",
-            "en": "Paris and New York are listed together. Rosenberg buys from Van Stolk through Jacob-Baart de la Faille. The marker represents the gallery."
+            "ru": "Париж и Нью-Йорк указаны вместе. Розенберг покупает полотно у ван Столк через Якоба-Барта де ла Фая. Маркер относится к галерее. Фотодосье Розенберга не заменяет запись о покупке.",
+            "en": "Paris and New York are listed together. Rosenberg buys from Van Stolk through Jacob-Baart de la Faille. The marker represents the gallery. The Rosenberg photographic file cannot substitute for a purchase record."
           },
           "sources": [
-            "art-src-starry"
+            "art-src-starry",
+            "painting-src-rosenberg-find",
+            "painting-src-starry-release"
           ],
           "grade": "V"
         },
@@ -6162,7 +6434,8 @@
           },
           "sources": [
             "art-src-starry",
-            "art-src-loan"
+            "art-src-loan",
+            "painting-src-starry-release"
           ],
           "grade": "V"
         }

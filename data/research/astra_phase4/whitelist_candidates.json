@@ -2,13 +2,14 @@
   "version": "1.0",
   "policy": "Advisory only. Each proposed suffix also admits subdomains. Check ownership and permitted scope before approval.",
   "totals": {
-    "manual": 99,
-    "candidate": 111,
-    "existing": 34,
+    "manual": 102,
+    "candidate": 116,
+    "existing": 35,
     "map-only": 15
   },
   "proposedSuffixes": [
     "abramtsevo.net",
+    "academiarah.ru",
     "academie-sciences.fr",
     "academiedesbeauxarts.fr",
     "alexandrinsky.ru",
@@ -26,6 +27,7 @@
     "bundestag.de",
     "camera.it",
     "carnavalet.paris.fr",
+    "ccfr.bnf.fr",
     "chekhovmuseum.com",
     "cnb.uran.ru",
     "collection.alexandrinsky.ru",
@@ -43,6 +45,7 @@
     "em.lpem.espci.fr",
     "en.chateauversailles.fr",
     "english-heritage.org.uk",
+    "eurasia-art.ru",
     "ex.spbu.ru",
     "fondpotanin.ru",
     "frankfurt.de",
@@ -81,6 +84,7 @@
     "nelson-atkins.org",
     "newsteadabbey.org.uk",
     "old-imli.imli.ru",
+    "pan-art-journal.ru",
     "parlament.gv.at",
     "pasteur.fr",
     "persee.fr",
@@ -95,6 +99,7 @@
     "radium.net.espci.fr",
     "rgo.ru",
     "rigb.org",
+    "roerich.spb.ru",
     "royal.uk",
     "rustelecom-museum.ru",
     "sammlung.wienmuseum.at",
@@ -137,6 +142,19 @@
       ],
       "access": {
         "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "academiarah.ru",
+      "suffix": "academiarah.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "painting-src-vrubel-owners"
+      ],
+      "access": {
+        "opened": 1
       },
       "action": "candidate"
     },
@@ -397,6 +415,19 @@
       "action": "manual"
     },
     {
+      "host": "ccfr.bnf.fr",
+      "suffix": "ccfr.bnf.fr",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "painting-src-ccfr-1878"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
       "host": "cdn.nationalarchives.gov.uk",
       "suffix": "cdn.nationalarchives.gov.uk",
       "verdict": "unknown",
@@ -524,6 +555,19 @@
       "action": "candidate"
     },
     {
+      "host": "commons.hayazg.info",
+      "suffix": "commons.hayazg.info",
+      "verdict": "unknown",
+      "group": "mirror",
+      "ids": [
+        "painting-src-churak-wave"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "conf-ntores.etu.ru",
       "suffix": "conf-ntores.etu.ru",
       "verdict": "unknown",
@@ -614,10 +658,12 @@
       "verdict": "unknown",
       "group": "mirror",
       "ids": [
+        "painting-src-surikov-letters",
+        "painting-src-repin-offer",
         "region-src-ilevsky"
       ],
       "access": {
-        "opened": 1
+        "opened": 3
       },
       "action": "manual"
     },
@@ -725,6 +771,19 @@
         "opened": 1
       },
       "action": "manual"
+    },
+    {
+      "host": "eurasia-art.ru",
+      "suffix": "eurasia-art.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "painting-src-morozov-margins"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
     },
     {
       "host": "ex.spbu.ru",
@@ -946,6 +1005,19 @@
         "opened": 1
       },
       "action": "manual"
+    },
+    {
+      "host": "imwerden.de",
+      "suffix": "imwerden.de",
+      "verdict": "trusted",
+      "group": "mirror",
+      "ids": [
+        "painting-src-levitan-chronology"
+      ],
+      "access": {
+        "indexed": 1
+      },
+      "action": "existing"
     },
     {
       "host": "inslav.ru",
@@ -1276,10 +1348,11 @@
       "verdict": "unknown",
       "group": "review",
       "ids": [
-        "painting-src-ivachev"
+        "painting-src-ivachev",
+        "painting-src-ivanov-evacuation"
       ],
       "access": {
-        "opened": 1
+        "opened": 2
       },
       "action": "manual"
     },
@@ -1474,6 +1547,19 @@
         "indexed": 1
       },
       "action": "existing"
+    },
+    {
+      "host": "pan-art-journal.ru",
+      "suffix": "pan-art-journal.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "painting-src-vrubel-catalogue"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
     },
     {
       "host": "parisjetaime.com",
@@ -1725,6 +1811,33 @@
       "action": "existing"
     },
     {
+      "host": "roerich.spb.ru",
+      "suffix": "roerich.spb.ru",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "painting-src-botkin-ii",
+        "painting-src-botkin-iv"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "ru.djvu.online",
+      "suffix": "ru.djvu.online",
+      "verdict": "unknown",
+      "group": "mirror",
+      "ids": [
+        "painting-src-repin-vienna"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "rummuseum.ru",
       "suffix": "rummuseum.ru",
       "verdict": "unknown",
@@ -1744,10 +1857,11 @@
       "group": "review",
       "ids": [
         "art-src-heirs",
-        "painting-src-gymnasium"
+        "painting-src-gymnasium",
+        "painting-src-rumyantsev-ru"
       ],
       "access": {
-        "opened": 2
+        "opened": 3
       },
       "action": "existing"
     },
@@ -2686,6 +2800,19 @@
       "action": "manual"
     },
     {
+      "host": "www.france-memoire.fr",
+      "suffix": "france-memoire.fr",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "painting-src-marmottan-1878"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "www.garesetconnexions.sncf",
       "suffix": "garesetconnexions.sncf",
       "verdict": "unknown",
@@ -3081,10 +3208,12 @@
         "art-src-loan",
         "art-src-starry",
         "institutions-src-moma",
-        "address-moma"
+        "address-moma",
+        "painting-src-rosenberg-find",
+        "painting-src-starry-release"
       ],
       "access": {
-        "opened": 4
+        "opened": 6
       },
       "action": "candidate"
     },
@@ -3233,10 +3362,11 @@
       "ids": [
         "collectors-new-b",
         "collectors-new-m",
-        "collectors-year"
+        "collectors-year",
+        "painting-src-shchukin-1904"
       ],
       "access": {
-        "opened": 3
+        "opened": 4
       },
       "action": "manual"
     },
@@ -3696,10 +3826,12 @@
       "verdict": "unknown",
       "group": "review",
       "ids": [
-        "art-src-ivanov-brother"
+        "art-src-ivanov-brother",
+        "painting-src-rooks-churak",
+        "painting-src-rooks-tregulova"
       ],
       "access": {
-        "opened": 1
+        "opened": 3
       },
       "action": "manual"
     },
