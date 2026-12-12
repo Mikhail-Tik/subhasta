@@ -34,6 +34,14 @@ try {
       document.body.style.cssText='background:#10161c;margin:0;--sandbox-height:76vh';
       window.api=openSandbox(host,{lang,teacher,onFocus:pt=>window.focused=pt});
       const root=host.firstElementChild.shadowRoot;
+      const dropdown=root.querySelector('select');
+      dropdown.value='duels';dropdown.dispatchEvent(new Event('change'));
+      root.querySelectorAll('.filters button')[1].click();
+      const conflicts=a.list('duels').filter(p=>p.relation==='contradiction');
+      const shown=[...root.querySelectorAll('main .row')];
+      if(shown.length!==conflicts.length || !conflicts.every(p=>shown.some(el=>el.textContent.includes(p.title[lang]))))
+        throw Error('missing comparison filter');
+      dropdown.value='quest_hooks';dropdown.dispatchEvent(new Event('change'));
       let overflow=0;
       let checked=0;
       const qs=a.list('quest_hooks');
@@ -90,8 +98,10 @@ try {
     },{lang,teacher});
     console.log(browser.version(),lang,result);
     assert.equal(result.overflow,0);
-    assert.ok(result.quests>=40 && result.checked>=30);
+    assert.ok(result.quests>=100 && result.checked>=90 && result.duels>=18);
     const shot=async name=>{if(out)await page.screenshot({path:join(out,name+'-'+lang+'.png'),fullPage:true});};
+    await page.evaluate(()=>api.open('duel-1831-extra'));
+    await shot('pushkin');
     await page.evaluate(()=>api.open('duel-1831'));
     await shot('duel');
     await page.evaluate(()=>api.open('region-yaroslavl'));

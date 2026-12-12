@@ -3,6 +3,7 @@
 abramtsevo.net
 alexander2.rsl.ru
 alexandrinsky.ru
+api.parliament.uk
 ar.culture.ru
 archi.ru
 archive.bolshoi.ru
@@ -33,6 +34,7 @@ darwin-online.org.uk
 data.decalog.net
 data.education.gouv.fr
 dickensmuseum.com
+djvu.online
 doc.fipi.ru
 docs.historyrussia.org
 ebooks-bnr.com
@@ -49,10 +51,13 @@ fondpotanin.ru
 frankfurt.de
 gazetteer.org.uk
 geoportal.rgo.ru
+germanhistorydocs.org
 gis.spbiiran.ru
 gmgs.ru
+hansard.parliament.uk
 hermitagemuseum.org
 i-z-o.art
+imha.ru
 inslav.ru
 istmat.org
 jour.vsu.ru
@@ -115,6 +120,7 @@ rusmuseum.ru
 rusmuseumvrm.ru
 rusneb.ru
 rustelecom-museum.ru
+rvb.ru
 s15.stc.all.kpcdn.net
 sammk.ru
 sammlung.wienmuseum.at
@@ -212,6 +218,7 @@ www.paris.fr
 www.parismuseescollections.paris.fr
 www.parlament.gv.at
 www.pasteur.fr
+www.persee.fr
 www.philharmonia.spb.ru
 www.prlib.ru
 www.pushkinland.ru
@@ -241,6 +248,7 @@ www.tretyakovgallerymagazine.ru
 www.turismoroma.it
 www.ucl.ac.uk
 www.vie-publique.fr
+www.vostlit.info
 www.wienmuseum.at
 www.yarartmuseum.ru
 www.ypmuseum.ru

@@ -378,6 +378,8 @@ class Gate:
         duels = self.packs.get('source_duels', {}).get('duels', [])
         if not self.draft and {d.get('decade') for d in duels} != set(range(1801, 1901, 10)):
             self.fail('duels', 'missing or invalid decade')
+        if not self.draft and {d.get('decade') for d in duels if d.get('relation') == 'contradiction'} != set(range(1801, 1901, 10)):
+            self.fail('duels', 'each decade must retain at least one explicit conflict')
         for d in duels:
             key = d['id']
             self.local(key, d, 'prompt', 'answer', 'limit')

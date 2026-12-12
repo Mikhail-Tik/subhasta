@@ -519,6 +519,13 @@
       "url": "https://www.geonames.org/2193505/bay-of-islands.html",
       "locator": "WGS 84. Bay of Islands, NZ. Залив, обобщённая позиция",
       "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-curie-group",
+      "title": "Michèle Sacquin-Moulin. Le fonds Curie à la Bibliothèque nationale. La Gazette des archives, 145, 1989",
+      "url": "https://www.persee.fr/doc/gazar_0016-5522_1989_num_145_1_4137?pageId=T1_174",
+      "locator": "P. 174, fig. 5. Fonds Curie, les carnets de la découverte. Nouvelles acquisitions françaises 18379–18381. Référence du groupe.",
+      "access": "opened"
     }
   ],
   "actors": [
@@ -1565,7 +1572,8 @@
       "grade": "S",
       "sources": [
         "science-src-curie-archive",
-        "science-src-academy"
+        "science-src-academy",
+        "science-src-curie-group"
       ],
       "links": [
         "science-marie-curie",
@@ -1584,8 +1592,8 @@
       "catalog": "science-src-curie-archive",
       "creation": null,
       "gaps": {
-        "ru": "Учётный шифр тетради не установлен. У музейного изображения есть собственный шифр.",
-        "en": "The notebook’s shelfmark remains unknown. The museum image carries a separate identifier."
+        "ru": "Подпись к рис. 5 на с. 174 указывает шифры группы тетрадей NAF 18379–18381. Нужна отдельная запись на тетрадь № 1. У музейной фотографии собственный номер.",
+        "en": "Figure 5 on p. 174 identifies the group of notebooks as NAF 18379–18381. Notebook 1 still needs an individual catalogue record. The museum photograph carries its own number."
       }
     },
     {
@@ -3266,7 +3274,8 @@
       "grade": "S",
       "sources": [
         "science-src-curie-archive",
-        "science-src-curie-exhibition"
+        "science-src-curie-exhibition",
+        "science-src-curie-group"
       ],
       "links": [
         "science-curie-carnet",

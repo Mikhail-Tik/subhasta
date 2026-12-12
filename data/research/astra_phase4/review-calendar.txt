@@ -62,3 +62,14 @@ museum-trail-psyche.6 1809-03-28
 museum-trail-psyche.7 1809-04-10
 museum-trail-psyche.8 1822-11-13
 museum-trail-sketch.2 1864-02-22
+duel-1841-extra 1848-04-13
+duel-1841-extra.official 1848-04-13
+duel-1841-extra.witness 1848-04-13
+duel-1861-extra 1870-07-13
+duel-1861-extra.official 1870-07-13
+duel-1871-extra 1871-05-19
+duel-1871-extra.official 1871-05-19
+duel-1871-extra.witness 1871-05-21
+duel-1881-extra 1888-09-13
+duel-1881-extra.official 1888-11-12
+duel-1881-extra.witness 1888-11-13

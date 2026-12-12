@@ -2,9 +2,9 @@
   "version": "1.0",
   "policy": "Advisory only. Each proposed suffix also admits subdomains. Check ownership and permitted scope before approval.",
   "totals": {
-    "manual": 98,
-    "candidate": 105,
-    "existing": 33,
+    "manual": 99,
+    "candidate": 111,
+    "existing": 34,
     "map-only": 15
   },
   "proposedSuffixes": [
@@ -12,6 +12,7 @@
     "academie-sciences.fr",
     "academiedesbeauxarts.fr",
     "alexandrinsky.ru",
+    "api.parliament.uk",
     "ar.culture.ru",
     "archive.bolshoi.ru",
     "archives-rennes.fr",
@@ -21,6 +22,7 @@
     "assemblee-nationale.fr",
     "bnf.fr",
     "boldinomuzey.ru",
+    "britishmuseum.org",
     "bundestag.de",
     "camera.it",
     "carnavalet.paris.fr",
@@ -46,8 +48,10 @@
     "frankfurt.de",
     "garesetconnexions.sncf",
     "gazzettaufficiale.it",
+    "germanhistorydocs.org",
     "gis.spbiiran.ru",
     "gmgs.ru",
+    "hansard.parliament.uk",
     "i-z-o.art",
     "institut-lumiere.org",
     "jour.vsu.ru",
@@ -68,6 +72,7 @@
     "muma-lehavre.fr",
     "musee-orsay.fr",
     "musee-rodin.fr",
+    "museeduluxembourg.fr",
     "museumpushkin.ru",
     "music-museum.ru",
     "mxat.ru",
@@ -78,6 +83,7 @@
     "old-imli.imli.ru",
     "parlament.gv.at",
     "pasteur.fr",
+    "persee.fr",
     "philharmonia.spb.ru",
     "philolog.petrsu.ru",
     "pop.culture.gouv.fr",
@@ -161,6 +167,21 @@
       "action": "candidate"
     },
     {
+      "host": "api.parliament.uk",
+      "suffix": "api.parliament.uk",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "duel-src-1841-oconnor",
+        "duel-src-1881-matthews",
+        "duel-src-1881-schumacher"
+      ],
+      "access": {
+        "opened": 3
+      },
+      "action": "candidate"
+    },
+    {
       "host": "ar.culture.ru",
       "suffix": "ar.culture.ru",
       "verdict": "unknown",
@@ -168,10 +189,11 @@
       "ids": [
         "art-src-sadovaya",
         "science-src-pop",
+        "walk-src-chekhov-1880",
         "painting-src-haystack-ar"
       ],
       "access": {
-        "opened": 3
+        "opened": 4
       },
       "action": "candidate"
     },
@@ -221,10 +243,12 @@
       "verdict": "unknown",
       "group": "review",
       "ids": [
-        "duel-src-vendome-act"
+        "duel-src-vendome-act",
+        "duel-src-1871-durand-report",
+        "duel-src-1871-durand-protest"
       ],
       "access": {
-        "opened": 1
+        "opened": 3
       },
       "action": "manual"
     },
@@ -585,6 +609,19 @@
       "action": "candidate"
     },
     {
+      "host": "djvu.online",
+      "suffix": "djvu.online",
+      "verdict": "unknown",
+      "group": "mirror",
+      "ids": [
+        "region-src-ilevsky"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "doc.fipi.ru",
       "suffix": "doc.fipi.ru",
       "verdict": "trusted",
@@ -815,6 +852,20 @@
       "action": "manual"
     },
     {
+      "host": "germanhistorydocs.org",
+      "suffix": "germanhistorydocs.org",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "duel-src-1861-ems",
+        "duel-src-1861-bismarck"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "candidate"
+    },
+    {
       "host": "gis.spbiiran.ru",
       "suffix": "gis.spbiiran.ru",
       "verdict": "unknown",
@@ -834,6 +885,19 @@
       "group": "collections",
       "ids": [
         "letters-src-plaque"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
+      "host": "hansard.parliament.uk",
+      "suffix": "hansard.parliament.uk",
+      "verdict": "unknown",
+      "group": "records",
+      "ids": [
+        "duel-src-1841-report"
       ],
       "access": {
         "opened": 1
@@ -869,6 +933,19 @@
         "opened": 3
       },
       "action": "candidate"
+    },
+    {
+      "host": "imha.ru",
+      "suffix": "imha.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-1801-manifesto"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
     },
     {
       "host": "inslav.ru",
@@ -917,10 +994,11 @@
       "ids": [
         "science-src-lis-print",
         "science-src-lis-book",
-        "science-src-krubook"
+        "science-src-krubook",
+        "duel-src-1801-ban"
       ],
       "access": {
-        "opened": 3
+        "opened": 4
       },
       "action": "existing"
     },
@@ -1182,14 +1260,15 @@
       "host": "museeduluxembourg.fr",
       "suffix": "museeduluxembourg.fr",
       "verdict": "unknown",
-      "group": "review",
+      "group": "collections",
       "ids": [
-        "address-lux"
+        "address-lux",
+        "institutions-src-lux-history"
       ],
       "access": {
-        "opened": 1
+        "opened": 2
       },
-      "action": "manual"
+      "action": "candidate"
     },
     {
       "host": "museum.tretyakov.ru",
@@ -1593,10 +1672,12 @@
       "group": "review",
       "ids": [
         "duel-src-third-section-1837",
-        "duel-src-zhukovsky-draft"
+        "duel-src-zhukovsky-draft",
+        "duel-src-1831-buturlin",
+        "duel-src-1831-kokoshkin"
       ],
       "access": {
-        "opened": 2
+        "opened": 4
       },
       "action": "existing"
     },
@@ -1753,6 +1834,20 @@
         "opened": 1
       },
       "action": "candidate"
+    },
+    {
+      "host": "rvb.ru",
+      "suffix": "rvb.ru",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "duel-src-1831-simbirsk",
+        "duel-src-1831-nizhny"
+      ],
+      "access": {
+        "opened": 2
+      },
+      "action": "existing"
     },
     {
       "host": "s15.stc.all.kpcdn.net",
@@ -1923,10 +2018,14 @@
       "verdict": "unknown",
       "group": "review",
       "ids": [
-        "duel-src-garf-1825"
+        "duel-src-garf-1825",
+        "duel-src-1821-somov-questions",
+        "duel-src-1821-somov-reply",
+        "duel-src-1821-somov-review",
+        "duel-src-1821-somov-notes"
       ],
       "access": {
-        "opened": 1
+        "opened": 5
       },
       "action": "manual"
     },
@@ -2327,9 +2426,10 @@
         "address-british-museum"
       ],
       "access": {
-        "indexed": 4
+        "indexed": 3,
+        "opened": 1
       },
-      "action": "manual"
+      "action": "candidate"
     },
     {
       "host": "www.bundestag.de",
@@ -2549,10 +2649,11 @@
       "verdict": "unknown",
       "group": "review",
       "ids": [
-        "art-src-repin-home"
+        "art-src-repin-home",
+        "walk-src-garden-1874"
       ],
       "access": {
-        "opened": 1
+        "opened": 2
       },
       "action": "manual"
     },
@@ -3241,6 +3342,19 @@
       "action": "candidate"
     },
     {
+      "host": "www.persee.fr",
+      "suffix": "persee.fr",
+      "verdict": "unknown",
+      "group": "research",
+      "ids": [
+        "science-src-curie-group"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "candidate"
+    },
+    {
       "host": "www.philharmonia.spb.ru",
       "suffix": "philharmonia.spb.ru",
       "verdict": "unknown",
@@ -3317,10 +3431,12 @@
         "walk-src-bianki",
         "walk-src-bianki-group",
         "walk-src-quay",
-        "walk-src-palace"
+        "walk-src-palace",
+        "walk-src-bolshoi-1855",
+        "walk-src-bolshoi-reopening"
       ],
       "access": {
-        "indexed": 46,
+        "indexed": 48,
         "variant": 1,
         "opened": 11
       },
@@ -3691,6 +3807,19 @@
       "group": "review",
       "ids": [
         "duel-src-sand-reply"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "www.vostlit.info",
+      "suffix": "vostlit.info",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "duel-src-1801-bennigsen"
       ],
       "access": {
         "opened": 1

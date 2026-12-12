@@ -1633,12 +1633,12 @@
     {
       "id": "art-luxembourg",
       "title": {
-        "ru": "Париж · Люксембургский музей и сад",
-        "en": "Paris · Luxembourg museum and garden"
+        "ru": "Париж · Люксембургский дворец и сад",
+        "en": "Paris · Luxembourg Palace and garden"
       },
       "text": {
-        "ru": "Историческая точка показа французского искусства. Судьбу конкретного произведения смотрите по этапам.",
-        "en": "A historic venue for French art. The trail distinguishes the garden from the museum."
+        "ru": "Во времена показов Делакруа музей занимал часть дворца. Раннее размещение бронзы Родена относится к саду. Площадка на карте условная. В 1886 году музей переехал.",
+        "en": "The museum occupied part of the palace during the Delacroix displays. Rodin’s bronze initially stood in the garden. The pin is approximate. The museum relocated in 1886."
       },
       "address": "Musée et jardin du Luxembourg, Paris",
       "geo": {
@@ -1650,7 +1650,8 @@
       },
       "sources": [
         "art-src-liberty",
-        "art-src-bronze"
+        "art-src-bronze",
+        "institutions-src-lux-history"
       ],
       "grade": "S",
       "links": [
@@ -6185,7 +6186,8 @@
       "grade": "S",
       "sources": [
         "art-src-bronze",
-        "art-src-rodin"
+        "art-src-rodin",
+        "institutions-src-lux-history"
       ],
       "links": [
         "art-bronze",
@@ -6198,7 +6200,8 @@
         "art-luxembourg",
         "inst-louvre",
         "art-new-york",
-        "art-dallas"
+        "art-dallas",
+        "institutions-lux"
       ],
       "steps": [
         {
@@ -6376,7 +6379,7 @@
         },
         {
           "type": "collection",
-          "place": "art-luxembourg",
+          "place": "institutions-lux",
           "date": {
             "year": 1901
           },
@@ -6389,7 +6392,8 @@
             "en": "A separate record places it inside the Luxembourg museum."
           },
           "sources": [
-            "art-src-bronze"
+            "art-src-bronze",
+            "institutions-src-lux-history"
           ],
           "grade": "V"
         },

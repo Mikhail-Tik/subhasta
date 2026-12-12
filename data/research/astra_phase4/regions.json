@@ -247,6 +247,13 @@
       "url": "https://my.tretyakov.ru/app/masterpiece/10855",
       "locator": "Инв. 24226 относится к эскизу. Два последних абзаца описывают работу над большим полотном в 1890-е годы.",
       "access": "opened"
+    },
+    {
+      "id": "region-src-ilevsky",
+      "title": "А. В. Илевский. «Воззвание Минина». Картина художника К. Е. Маковского. 4-е изд. Горький, Волго-Вятское книжное издательство, 1970",
+      "url": "https://djvu.online/file/xTLOIsWq1hT0N",
+      "locator": "С. 29–31. Петербургские показы, просмотр в музее Александра III, Париж, дар городу и доставка. Открыт распознанный текст оцифрованного издания. Для российских дат 1901 и 1908 годов принят старый стиль, к нему прибавлено 13 дней. Стиль в книге прямо не обозначен.",
+      "access": "opened"
     }
   ],
   "institutions": [
@@ -759,7 +766,8 @@
       "sources": [
         "region-src-appeal",
         "region-src-sirotkin",
-        "region-src-gtg-sketch"
+        "region-src-gtg-sketch",
+        "region-src-ilevsky"
       ],
       "links": [
         "region-inst-nizhny",
@@ -776,8 +784,8 @@
       "catalog": "region-src-appeal",
       "creation": null,
       "gaps": {
-        "ru": "ГТГ помещает мастерскую в Сен-Жермен под Парижем. Точный адрес и номер большого полотна не установлены. 24226 относится к эскизу ГТГ. Не прослежено хранение между выставкой и покупкой.",
-        "en": "The Tretyakov Gallery places the studio in Saint-Germain near Paris. Its street address and the number of the large canvas remain unresolved. 24226 identifies the Tretyakov study. Custody between exhibition and purchase remains open."
+        "ru": "ГТГ помещает мастерскую в Сен-Жермен под Парижем. Точный адрес и инвентарный номер большого полотна НГХМ не установлены. № 24226 относится к эскизу ГТГ. Между отдельными показами и покупкой остаются пробелы в истории хранения.",
+        "en": "The Tretyakov Gallery places the studio in Saint-Germain near Paris. The street address and Nizhny Novgorod inventory number remain unknown. No. 24226 identifies the Tretyakov study. Custody between individual shows and the purchase remains incomplete."
       }
     },
     {
@@ -1083,12 +1091,13 @@
         "en": "The buyer and the recipient"
       },
       "text": {
-        "ru": "Министерство императорского двора приобрело картину и подарило её городу. Первым названным городским помещением стал Гербовый зал думы.",
-        "en": "The Ministry of the Imperial Court purchased the painting and presented it to the city. The first municipal venue named by the museum is the City Duma’s Armorial Hall."
+        "ru": "Министерство императорского двора приобрело картину и подарило её Нижнему Новгороду. По Илевскому дар состоялся в феврале 1908 года, а в мае на вокзале вскрыли ящик с холстом. НГХМ называет первым городским залом Гербовый зал думы.",
+        "en": "The Ministry of the Imperial Court bought the painting and gave it to Nizhny Novgorod. Ilevsky dates the gift to February 1908 and the inspection of the crate at the station to May. The art museum identifies the first municipal venue as the City Duma’s Armorial Hall."
       },
       "grade": "S",
       "sources": [
-        "region-src-appeal"
+        "region-src-appeal",
+        "region-src-ilevsky"
       ],
       "links": [
         "region-appeal",
@@ -1280,19 +1289,23 @@
         "en": "Minin’s Appeal. From pavilion to gallery"
       },
       "text": {
-        "ru": "В одном городе у картины сменилось несколько адресов и несколько правовых статусов. Два ранних эпизода нанесены с точностью до города.",
-        "en": "The work changed both venue and legal status within one city. Its first two episodes use a city-scale marker."
+        "ru": "На железнодорожной платформе стояли два ящика длиной по 10,7 метра. В одном лежал холст на валу, во втором — разобранная рама. Чтобы понять, почему груз пришёл в мае, хотя дар датирован февралём, разделите решение о передаче и саму перевозку.",
+        "en": "Two crates, each 10.7 metres long, shared a railway flatcar. One held the rolled canvas, the other the dismantled frame. Follow the February gift and the May shipment as separate events."
       },
       "grade": "S",
       "sources": [
         "region-src-appeal",
         "region-src-sirotkin",
-        "region-src-gtg-sketch"
+        "region-src-gtg-sketch",
+        "region-src-ilevsky"
       ],
       "links": [
         "region-appeal",
         "region-appeal-gift",
-        "region-inst-nizhny"
+        "region-inst-nizhny",
+        "region-nizhny-city",
+        "art-spb",
+        "art-paris"
       ],
       "artifact": "region-appeal",
       "steps": [
@@ -1331,27 +1344,231 @@
           "date": {
             "year": 1896
           },
-          "place": "region-nizhny-city"
+          "place": "region-nizhny-city",
+          "type": "exhibition"
         },
         {
+          "type": "exhibition",
           "title": {
-            "ru": "Дар городу",
-            "en": "Gift to the city"
+            "ru": "Вторая народная выставка",
+            "en": "Second People’s Exhibition"
           },
           "text": {
-            "ru": "Покупка министерством и дар Нижнему Новгороду предшествуют поступлению в музей.",
-            "en": "The ministry’s purchase and gift to Nizhny Novgorod preceded the museum transfer."
+            "ru": "По Илевскому, в 1897 году картину перевезли в Петербург. Один из двух показов прошёл в Конногвардейском манеже.",
+            "en": "Ilevsky records that the painting travelled to St Petersburg in 1897. The Horse Guards Riding Hall hosted one of the two displays."
           },
           "grade": "S",
           "sources": [
+            "region-src-ilevsky"
+          ],
+          "links": [
+            "region-appeal"
+          ],
+          "place": "art-spb",
+          "date": {
+            "year": 1897
+          }
+        },
+        {
+          "type": "exhibition",
+          "title": {
+            "ru": "Полотно и 38 этюдов",
+            "en": "The canvas and 38 studies"
+          },
+          "text": {
+            "ru": "В залах Общества поощрения художников выставили также 38 этюдов. Илевский называет обе площадки за один год без точных дат.",
+            "en": "The Society for the Encouragement of the Arts also displayed 38 studies. Ilevsky names both venues for the year without individual dates."
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-ilevsky"
+          ],
+          "links": [
+            "region-appeal"
+          ],
+          "place": "art-spb",
+          "date": {
+            "year": 1897
+          }
+        },
+        {
+          "type": "viewing",
+          "title": {
+            "ru": "Просмотр в музее Александра III",
+            "en": "Viewing at the Alexander III Museum"
+          },
+          "text": {
+            "ru": "После переписки Академии художеств с музеем картину осмотрели в Петербурге. Вопрос о приобретении остался открытым.",
+            "en": "After correspondence between the Academy of Arts and the museum, the painting was examined in St Petersburg. No purchase was agreed."
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-ilevsky"
+          ],
+          "links": [
+            "region-appeal"
+          ],
+          "place": "art-spb",
+          "date": {
+            "os": "1901-02-19",
+            "ns": "1901-03-04"
+          }
+        },
+        {
+          "type": "exhibition",
+          "title": {
+            "ru": "Предложение из Парижа",
+            "en": "An offer from Paris"
+          },
+          "text": {
+            "ru": "Маковский увёз полотно в Париж. В письме и телеграмме он предложил министерству его купить. В телеграмме художник назвал возможного получателя дара — Нижний Новгород.",
+            "en": "Makovsky took the painting to Paris. By letter and telegram he offered it to the ministry. In the telegram he suggested Nizhny Novgorod as recipient of a possible gift."
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-ilevsky"
+          ],
+          "links": [
+            "region-appeal"
+          ],
+          "place": "art-paris",
+          "date": {
+            "year": 1907
+          }
+        },
+        {
+          "type": "acquisition",
+          "title": {
+            "ru": "Покупка министерством",
+            "en": "The ministry buys the painting"
+          },
+          "text": {
+            "ru": "НГХМ датирует покупку Министерством императорского двора 1908 годом. По Илевскому, художника известили телеграммой.",
+            "en": "The art museum dates the Ministry of the Imperial Court’s purchase to 1908. Ilevsky says a telegram notified the artist."
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-ilevsky",
             "region-src-appeal"
           ],
           "links": [
             "region-appeal-gift"
           ],
+          "place": null,
           "date": {
             "year": 1908
+          }
+        },
+        {
+          "type": "gift",
+          "title": {
+            "ru": "Дар городу",
+            "en": "Gift to the city"
           },
+          "text": {
+            "ru": "Илевский указывает день дарения. Городская отметка обозначает получателя дара. Сама картина прибыла позднее.",
+            "en": "Ilevsky specifies the gift date. The city pin identifies the recipient. The canvas arrived later."
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-ilevsky",
+            "region-src-appeal"
+          ],
+          "links": [
+            "region-appeal-gift"
+          ],
+          "place": "region-nizhny-city",
+          "date": {
+            "os": "1908-02-02",
+            "ns": "1908-02-15"
+          }
+        },
+        {
+          "type": "delivery",
+          "title": {
+            "ru": "Два ящика на отдельной платформе",
+            "en": "Two crates on a dedicated flatcar"
+          },
+          "text": {
+            "ru": "Груз доставили из Петербурга по железной дороге. Холст намотали на вал. В соседнем ящике ехала разобранная рама весом более полутора тонн.",
+            "en": "The shipment arrived by rail from St Petersburg. The canvas was rolled around a cylinder. A second crate held the dismantled frame weighing over a tonne and a half."
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-ilevsky"
+          ],
+          "links": [
+            "region-appeal"
+          ],
+          "place": "region-nizhny-city",
+          "date": {
+            "os": "1908-05-12",
+            "ns": "1908-05-25"
+          }
+        },
+        {
+          "type": "inspection",
+          "title": {
+            "ru": "Приём на вокзале",
+            "en": "Inspection at the station"
+          },
+          "text": {
+            "ru": "На следующий день представители города проверили ящик с картиной. Упаковка оказалась цела. Ящик снова заколотили.",
+            "en": "City representatives inspected the crate the following day. They found the packing intact and had the crate nailed shut again."
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-ilevsky"
+          ],
+          "links": [
+            "region-appeal"
+          ],
+          "place": "region-nizhny-city",
+          "date": {
+            "os": "1908-05-13",
+            "ns": "1908-05-26"
+          }
+        },
+        {
+          "type": "transport",
+          "title": {
+            "ru": "Баржа «Окарь»",
+            "en": "The barge Okar"
+          },
+          "text": {
+            "ru": "Шестнадцать рабочих на руках перенесли ящик к пристани. После переправы на паровой барже его доставили в городскую управу, где ждали приезда Маковского.",
+            "en": "Sixteen workers carried the crate to the landing. A steam barge took it across the river. The crate then went to the municipal offices to await Makovsky."
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-ilevsky"
+          ],
+          "links": [
+            "region-appeal"
+          ],
+          "place": "region-nizhny-city",
+          "date": {
+            "year": 1908
+          }
+        },
+        {
+          "type": "display",
+          "title": {
+            "ru": "В городском зале",
+            "en": "In the municipal hall"
+          },
+          "text": {
+            "ru": "После приезда художника картину разместили в здании, позднее известном как Дворец труда. Илевский называет помещение Большим залом управы, НГХМ — Гербовым залом думы. Отдельный переезд между залами не установлен.",
+            "en": "After the artist arrived, the painting went on display in what later became the Palace of Labour. Ilevsky calls the room the municipal administration’s Great Hall. The museum calls it the City Duma’s Armorial Hall. A move between rooms is unconfirmed."
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-ilevsky",
+            "region-src-appeal"
+          ],
+          "links": [
+            "region-appeal"
+          ],
           "place": "region-nizhny-city"
         },
         {
@@ -1360,13 +1577,14 @@
             "en": "Museum transfer"
           },
           "text": {
-            "ru": "Год относится к передаче музею. Отметка показывает известный по описанию зал у дома Сироткина. Дата появления картины в нём требует отдельной проверки.",
-            "en": "The year dates the transfer. The pin marks the documented gallery beside Sirotkin House. When the painting first entered this room needs separate verification."
+            "ru": "Илевский в 1970 году писал о намерении перевезти картину в музей. Сам музей датирует передачу 1972 годом. Маркер ведёт к выставочному залу при доме Сироткина. Дата первой развески там требует отдельной сверки.",
+            "en": "Ilevsky wrote in 1970 that a move to the museum was planned. The museum dates the actual transfer to 1972. The pin leads to the gallery beside Sirotkin House. The first hanging date there is still unknown."
           },
           "grade": "S",
           "sources": [
             "region-src-appeal",
-            "region-src-sirotkin"
+            "region-src-sirotkin",
+            "region-src-ilevsky"
           ],
           "links": [
             "region-appeal"
@@ -1374,12 +1592,13 @@
           "date": {
             "year": 1972
           },
-          "place": "region-inst-nizhny"
+          "place": "region-inst-nizhny",
+          "type": "accession"
         }
       ],
       "gaps": {
-        "ru": "В описании нет инвентарного номера и адреса мастерской. Между первым показом и покупкой цепочка хранения не установлена.",
-        "en": "The account supplies neither an inventory number nor a studio address. Custody between the first display and purchase remains untraced."
+        "ru": "Илевский не прослеживает непрерывное хранение между показами или возвращение из Парижа в Петербург. Точный день покупки не указан. Даты 1901 и 1908 годов из его книги приняты за старый стиль, новый вычислен. Необходима сверка с актом дарения и железнодорожной накладной.",
+        "en": "Ilevsky does not give continuous custody between shows or document the return from Paris to St Petersburg. The purchase day is unknown. His 1901 and 1908 dates are treated as Julian with calculated Gregorian equivalents. Check the gift deed and railway waybill for confirmation."
       }
     },
     {
@@ -1482,17 +1701,18 @@
       "trail": "region-trail-appeal",
       "grade": "S",
       "text": {
-        "ru": "НГХМ различает покупку и дар городу в 1908 году и передачу музею в 1972-м.",
-        "en": "The museum distinguishes the 1908 purchase and gift to the city from the 1972 transfer to the museum."
+        "ru": "Илевский датирует дар городу 2 / 15 февраля 1908 года, прибытие картины по железной дороге — 12 / 25 мая. В 1970 году он писал ещё о планах передачи в художественный музей. НГХМ датирует состоявшуюся передачу 1972 годом.",
+        "en": "Ilevsky dates the gift to the city to 2 / 15 February 1908 and the arrival by rail to 12 / 25 May. In 1970 the transfer to the art museum was still a plan in his account. The museum dates the actual handover to 1972."
       },
       "gap": {
-        "ru": "ГТГ помещает мастерскую в Сен-Жермен под Парижем. Точный адрес и номер большого полотна не установлены. 24226 относится к эскизу ГТГ. Не прослежено хранение между выставкой и покупкой.",
-        "en": "The Tretyakov Gallery places the studio in Saint-Germain near Paris. Its street address and the number of the large canvas remain unresolved. 24226 identifies the Tretyakov study. Custody between exhibition and purchase remains open."
+        "ru": "Шифр 24226 относится к московскому эскизу. Номер большого холста НГХМ и день покупки остаются неизвестными. Для российских дат у Илевского принят старый стиль, прямо в издании он не указан.",
+        "en": "No. 24226 belongs to the Moscow study. The large canvas’s inventory number and purchase day remain unknown. Ilevsky’s Russian dates are treated as Julian. The edition does not specify the calendar."
       },
       "sources": [
         "region-src-appeal",
         "region-src-sirotkin",
-        "region-src-gtg-sketch"
+        "region-src-gtg-sketch",
+        "region-src-ilevsky"
       ]
     },
     {

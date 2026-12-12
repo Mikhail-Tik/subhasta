@@ -36,6 +36,7 @@ export function mountSandbox(container, atlas, options={}) {
     .voices{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin:14px 0}
     .voices article{padding:13px;border-top:2px solid #e5bb78;background:#1c242c}
     .voices article+article{border-color:#85c5c2}.voices article+article small{color:#a6d4d3}
+    .voices small{display:block;letter-spacing:.015em;font-variant-numeric:tabular-nums}
     .voices h3{line-height:1.16;font-size:21px}.voices p{font-size:14px;line-height:1.55}
     .verdict{border:1px solid var(--edge);padding:14px;margin:12px 0 18px}.verdict summary{font-size:15px}
     .pick{display:flex;width:100%;align-items:baseline;gap:9px;margin:6px 0;padding:10px 11px;border-color:#e5daba42}
@@ -100,7 +101,9 @@ export function mountSandbox(container, atlas, options={}) {
     const pt=atlas.pin(id); if(!pt)return;
     const location=atlas.get(id);
     if(uncertain)pt.grade='U';
-    node(p,'div',[location.address,pt.lat+'°, '+pt.lng+'°',pt.precision,pt.grade].join(' · '),'meta');
+    const scale={building:t('здание','building'),site:t('территория','site'),city:t('город','city'),
+      region:t('регион','region'),sea:t('акватория','sea')};
+    node(p,'div',[location.address,pt.lat+'°, '+pt.lng+'°',scale[pt.precision]??pt.precision,pt.grade].join(' · '),'meta');
     if(location.positionNote)node(p,'div',location.positionNote[lang],'meta');
     if(options.onFocus) button(p,t('Показать на глобусе','Show on globe'),()=>options.onFocus(pt));
   }
@@ -130,12 +133,15 @@ export function mountSandbox(container, atlas, options={}) {
         walking_routes:[['msk',t('Москва','Moscow'),r=>r.city==='moscow'],
           ['spb',t('Петербург','St Petersburg'),r=>r.city==='petersburg'],
           ['regional',t('Регионы','Regions'),r=>r.id.startsWith('region-')]],
+        duels:[['opposed',t('Прямые противоречия','Conflicting claims'),r=>r.relation==='contradiction'],
+          ['other',t('Другие расхождения','Other differences'),r=>r.relation!=='contradiction']],
         mappings:['ege','oge','vpr'].map(k=>[k,examLabel(k),r=>r.exam===k])
       };
       const options=byGroup[state.kind]??[], pool=atlas.list(state.kind);
       const groups=options.length ? [['',t('Все','All'),()=>true],...options.filter(([, ,test])=>pool.some(test))] : [];
-      for (const [k,label] of groups){
-        const b=button(filters,label,()=>{state.filter=k;filter();});
+      for (const [k,label,accept] of groups){
+        const total=pool.filter(accept).length;
+        const b=button(filters,label+' · '+total,()=>{state.filter=k;filter();});
         b.setAttribute('aria-pressed',String(k===state.filter));
       }
       const predicate=groups.find(([k])=>k===state.filter)?.[2];
@@ -151,7 +157,7 @@ export function mountSandbox(container, atlas, options={}) {
     const sides=node(main,'div','','voices');
     for(const [i,voice] of [r.official,r.witness].entries()){
       const panel=node(sides,'article');
-      node(panel,'small',String.fromCharCode(65+i)+'  ·  '+dateLabel(voice.date,lang)+'  ·  '+voice.grade);
+      node(panel,'small',String.fromCharCode(65+i)+' · '+voice.grade+' · '+dateLabel(voice.date,lang));
       node(panel,'h3',voice.title[lang]);node(panel,'p',voice.text[lang]);
       cite(panel,voice.sources.map(atlas.source));
     }
@@ -215,7 +221,7 @@ export function mountSandbox(container, atlas, options={}) {
     } else if(r.gaps?.[lang]) node(main,'p',r.gaps[lang],'meta');
     if (r.city && r.past && r.bridge){
       node(main,'small',r.minutes+t(' мин · городская прогулка',' min · city walk'));
-      node(main,'h3',t('Вид в прошлом','Historical view'));
+      node(main,'h3',t('Как представить это место в 1876 году','Reconstructing this place in 1876'));
       node(main,'p',r.past[lang]);cite(main,r.pastSources.map(atlas.source));
       node(main,'h3',t('Мост на выставку','From the street to the collection'));
       node(main,'p',r.bridge[lang]);peek(main,atlas.get(r.exhibit));

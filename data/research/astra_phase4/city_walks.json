@@ -246,6 +246,34 @@
       "url": "https://visit-petersburg.ru/leisure/places/sfinksy-na-universitetskoy-naberezhnoy/",
       "locator": "Местоположение пары сфинксов на пристани. Геопривязка ориентировочная.",
       "access": "opened"
+    },
+    {
+      "id": "walk-src-bolshoi-1855",
+      "title": "Президентская библиотека. Проект восстановления Большого театра в Москве, А. К. Кавос",
+      "url": "https://www.prlib.ru/item/1814038",
+      "locator": "[1855]. 17 л., главный фасад. Оригинал в БАН. По индексированному описанию, просмотр листа не подтверждён.",
+      "access": "indexed"
+    },
+    {
+      "id": "walk-src-bolshoi-reopening",
+      "title": "Президентская библиотека. Из истории Большого театра",
+      "url": "https://www.prlib.ru/news/2088594",
+      "locator": "Пожар в 1853 году и открытие после перестройки в 1856-м. Доступен индексированный текст.",
+      "access": "indexed"
+    },
+    {
+      "id": "walk-src-chekhov-1880",
+      "title": "Таганрогский музей-заповедник. Н. П. Чехов. Открытие памятника А. С. Пушкину в Москве",
+      "url": "https://ar.culture.ru/ru/subject/otkrytie-pamyatnika-as-pushkinu-v-moskve",
+      "locator": "Москва, 1880. Бумага, акварель, карандаш. 36,5 × 29 см. Автор и описание момента открытия.",
+      "access": "opened"
+    },
+    {
+      "id": "walk-src-garden-1874",
+      "title": "Энциклопедия Санкт-Петербурга. Декабристов площадь",
+      "url": "https://www.encspb.ru/object/2804018820?dv=2853951676&lc=ru",
+      "locator": "Абзац об ансамбле Сената и Синода и Александровском саде вдоль западного и южного фасадов Адмиралтейства в 1872–1874 гг.",
+      "access": "opened"
     }
   ],
   "places": [
@@ -1056,10 +1084,11 @@
         "en": "Exhibition link. Pair the model with a digital label for Boris Godunov, St Petersburg, 1831. The Russian State Library record lists National Library copy Пушкин/2-Б-82-1 as lacking its cover. No link between that copy and the apartment is established."
       },
       "past": {
-        "ru": "В 1876 году памятника в начале бульвара ещё не было. Рисунок открытия относится к 1880-му, на четыре года позже. В Президентской библиотеке описано его воспроизведение на открытке 1963 года, доступной в электронных читальных залах.",
-        "en": "The boulevard had no monument in 1876. The unveiling drawing dates to 1880, four years later. The Presidential Library catalogues a 1963 postcard reproduction for use in its electronic reading rooms."
+        "ru": "В 1876 году памятника на бульваре ещё нет. На рисунке Николая Чехова 1880 года с фигуры падает ткань. Сравните сцену с другим изображением открытия на открытке 1963 года из каталога Президентской библиотеки. Что позволяет датировать саму сцену?",
+        "en": "There was no monument on the boulevard in 1876. In Nikolai Chekhov’s 1880 drawing the cloth falls away from the figure. Compare it with another depiction of the unveiling on a 1963 postcard in the Presidential Library catalogue. What dates the scene itself?"
       },
       "pastSources": [
+        "walk-src-chekhov-1880",
         "walk-src-unveiling",
         "walk-src-opekushin"
       ],
@@ -1071,7 +1100,8 @@
         "walk-src-wedding",
         "walk-src-khitrovo",
         "walk-src-arbat",
-        "letters-src-godunov-edition"
+        "letters-src-godunov-edition",
+        "walk-src-chekhov-1880"
       ],
       "links": [
         "letters-boris-edition",
@@ -1229,10 +1259,12 @@
         "en": "Exhibition link. Place Vsemirnaya Illyustratsiya, 1877, no. 434, p. 340, beside the ticket. Separate movements visible in the drawing from those requiring a record of the dance."
       },
       "past": {
-        "ru": "На гравюре из путеводителя, датированного издателями 1824 годом, ищите очертания площади за 52 года до 1876-го. Для 1876 года пока уберите из афиши «Лебединое озеро». Московская премьера пройдёт через год.",
-        "en": "Use the engraving attributed by the editors to an 1824 guide to trace the square 52 years before 1876. Leave Swan Lake off the 1876 bill. The Moscow premiere was still a year away."
+        "ru": "Сравните гравюру из путеводителя, датированного 1824 годом, с проектом Кавоса 1855 года. После пожара 1853 года Большой вновь открылся в 1856-м. Для вида 1876 года берите за основу перестроенный театр. До премьеры «Лебединого озера» ещё год.",
+        "en": "Compare the engraving from the guide dated 1824 with Cavos’s design of 1855. After the 1853 fire the Bolshoi reopened in 1856. Use the rebuilt theatre for 1876. Swan Lake was still a year away."
       },
       "pastSources": [
+        "walk-src-bolshoi-reopening",
+        "walk-src-bolshoi-1855",
         "walk-src-stage-print",
         "letters-src-swan-calendar"
       ],
@@ -1249,7 +1281,9 @@
         "institutions-src-mht-2",
         "letters-src-garden",
         "letters-src-seagull-mht",
-        "letters-src-seagull"
+        "letters-src-seagull",
+        "walk-src-bolshoi-1855",
+        "walk-src-bolshoi-reopening"
       ],
       "links": [
         "letters-swan-page",
@@ -1684,18 +1718,19 @@
         "en": "Senate Square. What must leave the 1825 frame?"
       },
       "text": {
-        "ru": "Одним взглядом охватите три постройки разных лет. Сделайте на бумаге два вида с одной точки, для 1825 и 1876 годов. Прогулка проходит снаружи.",
-        "en": "Take in three structures of different dates. Sketch two views from one position for 1825 and 1876. All stops are outdoors."
+        "ru": "Выберите на площади точку для сравнения. Сделайте две схемы по ориентирам для 1825 и 1876 годов. Отметьте, что закрыто от наблюдателя. Все остановки на улице.",
+        "en": "Choose one point on the square. Use landmarks to sketch two plans for 1825 and 1876. Mark what is hidden from the observer. All stops are outdoors."
       },
       "bridge": {
         "ru": "Мост на выставку. Рядом с поэмой Пушкина 1833 года откройте «Декабристов» Френца из Русского музея. РС-1825 — номер эскиза 1920 года. Попросите класс объяснить по этикетке, мог ли его автор быть очевидцем восстания.",
         "en": "Exhibition link. Pair Pushkin’s 1833 poem with Frentz’s Decembrists at the Russian Museum. РС-1825 is the number of a 1920 sketch. Use the artist’s dates on the label to decide whether he could have witnessed the uprising."
       },
       "past": {
-        "ru": "Вид открытия на рисунке Давыдова 1782 года старше среза на 94 года. Бианки снимал площадь в серии 1852–1855 годов, точный год кадра не указан. К 1876-му уже закончены и ансамбль Росси, и собор. Сравните с двумя документами 1874 года в истории Синода.",
-        "en": "Davydov’s 1782 unveiling predates the walk by 94 years. Bianki’s view belongs to the 1852–55 series, with no individual year given. Both Rossi’s ensemble and the cathedral were complete by 1876. Compare two documents dated 1874 in the Synod history."
+        "ru": "Сравните рисунок Давыдова 1782 года со снимком Бианки из серии 1852–1855 годов. К 1876-му закончены ансамбль Росси и собор. В 1872–1874 годах у Адмиралтейства разбили Александровский сад. Нанесите молодые посадки условно. Точные линии видимости неизвестны.",
+        "en": "Compare Davydov’s 1782 drawing with Bianki’s photograph from the 1852–55 series. By 1876 Rossi’s ensemble and the cathedral were complete. Alexander Garden had been laid out beside the Admiralty in 1872–74. Sketch the young trees provisionally. Exact sightlines are unknown."
       },
       "pastSources": [
+        "walk-src-garden-1874",
         "walk-src-davydov",
         "walk-src-bianki",
         "walk-src-bianki-group",
@@ -1716,7 +1751,8 @@
         "letters-src-horse",
         "walk-src-synod",
         "walk-src-davydov",
-        "walk-src-frentz"
+        "walk-src-frentz",
+        "walk-src-garden-1874"
       ],
       "links": [
         "letters-horseman",

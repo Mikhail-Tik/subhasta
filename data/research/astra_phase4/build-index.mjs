@@ -36,7 +36,7 @@ for(const s of references){
 }
 const hostSummary=sum(Object.values(hosts).map(v=>v.verdict));
 const questions=atlas.list('quest_hooks').reduce((n,q)=>n+q.steps.length,0);
-const dates=atlas.list().flatMap(r=>[r,...(r.steps??[]),r.official,r.witness].filter(Boolean)).map(r=>r.date).filter(Boolean);
+const dates=atlas.list().flatMap(r=>[r,...(r.steps??[]),r.official,r.witness,r.display,...(r.transaction?.valuesForReview??[])].filter(Boolean)).map(r=>r.date).filter(Boolean);
 const doubleDates=dates.filter(x=>x.os).length;
 const metrics={counts,actors,grades,geo,withInventory:works.filter(x=>x.inventory).length,withInventoryHolderAndCatalogue:inventory.length,sourceRecords:references.length,
   distinctUrls:new Set(references.map(s=>s.url)).size,hostSummary,tracked:tracked.length,
@@ -47,6 +47,10 @@ const mappingTargets=[...cases,...atlas.list('walking_routes').filter(r=>r.skill
 const alignment=Object.fromEntries(mappingTargets.map(r=>[r.id,
   atlas.examLinks(r.id).filter(m=>m.mapping).map(m=>({id:m.mapping.id,shared:m.shared}))]));
 Object.assign(metrics,{
+  totalRecords:atlas.list().length,trailSteps:atlas.list('provenance_trails').reduce((n,t)=>n+t.steps.length,0),
+  trackedWithIdentifier:tracked.filter(r=>r.inventory).length,
+  sourceComparisons:sum(atlas.list('duels').map(r=>r.relation)),
+  conflictingDecades:new Set(atlas.list('duels').filter(r=>r.relation==='contradiction').map(r=>r.decade)).size,
   forensics:cases.length,duelDecades:new Set(atlas.list('duels').map(r=>r.decade)).size,
   assessed:cases.flatMap(q=>q.steps).filter(s=>s.choices).length,
   cityWalks:atlas.list('walking_routes').filter(w=>w.city).length,

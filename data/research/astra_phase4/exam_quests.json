@@ -2390,16 +2390,16 @@
           ],
           "choices": [
             {
-              "ru": "Normalexemplar",
-              "en": "Normalexemplar"
+              "ru": "Imitationsband",
+              "en": "Imitationsband"
             },
             {
               "ru": "Österreichisches Exemplar",
               "en": "Österreichisches Exemplar"
             },
             {
-              "ru": "Imitationsband",
-              "en": "Imitationsband"
+              "ru": "Normalexemplar",
+              "en": "Normalexemplar"
             }
           ],
           "correct": 1
@@ -2467,19 +2467,19 @@
           ],
           "choices": [
             {
-              "ru": "Вклад студентов",
-              "en": "The students’ contribution"
-            },
-            {
               "ru": "Цена постамента",
               "en": "Cost of the pedestal"
+            },
+            {
+              "ru": "Вклад студентов",
+              "en": "The students’ contribution"
             },
             {
               "ru": "Полная стоимость памятника",
               "en": "Total cost of the memorial"
             }
           ],
-          "correct": 0
+          "correct": 1
         },
         {
           "target": "region-bust-opening",
@@ -2544,19 +2544,19 @@
           ],
           "choices": [
             {
-              "ru": "В 1896 году",
-              "en": "1896"
+              "ru": "В 1908 году",
+              "en": "1908"
             },
             {
               "ru": "В 1972 году",
               "en": "1972"
             },
             {
-              "ru": "В 1908 году",
-              "en": "1908"
+              "ru": "В 1896 году",
+              "en": "1896"
             }
           ],
-          "correct": 2
+          "correct": 0
         },
         {
           "target": "region-appeal",
@@ -2621,16 +2621,16 @@
           ],
           "choices": [
             {
-              "ru": "2 из Русского музея и 19 из Ярославля",
-              "en": "2 from the Russian Museum and 19 from Yaroslavl"
+              "ru": "21 из Русского музея",
+              "en": "21 from the Russian Museum"
             },
             {
               "ru": "19 из Русского музея и 2 из Ярославля",
               "en": "19 from the Russian Museum and 2 from Yaroslavl"
             },
             {
-              "ru": "21 из Русского музея",
-              "en": "21 from the Russian Museum"
+              "ru": "2 из Русского музея и 19 из Ярославля",
+              "en": "2 from the Russian Museum and 19 from Yaroslavl"
             }
           ],
           "correct": 1
@@ -2775,19 +2775,19 @@
           ],
           "choices": [
             {
-              "ru": "В 1901–1902 годах",
-              "en": "1901–1902"
+              "ru": "В 1954 году",
+              "en": "1954"
             },
             {
               "ru": "В 1854–1855 годах",
               "en": "1854–1855"
             },
             {
-              "ru": "В 1954 году",
-              "en": "1954"
+              "ru": "В 1901–1902 годах",
+              "en": "1901–1902"
             }
           ],
-          "correct": 0
+          "correct": 2
         },
         {
           "target": "region-panorama-opening",
@@ -2855,12 +2855,12 @@
               "en": "South"
             },
             {
-              "ru": "На западную",
-              "en": "West"
-            },
-            {
               "ru": "На восточную",
               "en": "East"
+            },
+            {
+              "ru": "На западную",
+              "en": "West"
             }
           ],
           "correct": 0
@@ -3005,19 +3005,19 @@
           ],
           "choices": [
             {
-              "ru": "Михайловское",
-              "en": "Mikhailovskoye"
-            },
-            {
               "ru": "Тригорское",
               "en": "Trigorskoye"
             },
             {
               "ru": "Болдино",
               "en": "Boldino"
+            },
+            {
+              "ru": "Михайловское",
+              "en": "Mikhailovskoye"
             }
           ],
-          "correct": 1
+          "correct": 0
         },
         {
           "target": "region-house-recovery",
@@ -3083,19 +3083,19 @@
           ],
           "choices": [
             {
-              "ru": "Создание рисунка кабинета Пушкиным",
-              "en": "Pushkin drew his study"
+              "ru": "Открытие музея",
+              "en": "The museum opened"
             },
             {
               "ru": "Второй приезд поэта",
               "en": "The poet’s second visit"
             },
             {
-              "ru": "Открытие музея",
-              "en": "The museum opened"
+              "ru": "Создание рисунка кабинета Пушкиным",
+              "en": "Pushkin drew his study"
             }
           ],
-          "correct": 2
+          "correct": 0
         },
         {
           "target": "region-inst-mikhailovskoe",
@@ -3162,19 +3162,19 @@
           ],
           "choices": [
             {
+              "ru": "К фотографии павильона",
+              "en": "A photograph of the pavilion"
+            },
+            {
               "ru": "К эскизу «Воззвания Минина»",
               "en": "The sketch for Minin’s Appeal"
             },
             {
               "ru": "К большому полотну",
               "en": "The large painting"
-            },
-            {
-              "ru": "К фотографии павильона",
-              "en": "A photograph of the pavilion"
             }
           ],
-          "correct": 0
+          "correct": 1
         },
         {
           "target": "region-inst-nizhny",
@@ -3243,16 +3243,16 @@
           ],
           "choices": [
             {
-              "ru": "1850",
-              "en": "1850"
+              "ru": "1875",
+              "en": "1875"
             },
             {
               "ru": "1897",
               "en": "1897"
             },
             {
-              "ru": "1875",
-              "en": "1875"
+              "ru": "1850",
+              "en": "1850"
             }
           ],
           "correct": 1
@@ -3310,31 +3310,31 @@
           "target": "state-reichstag",
           "minutes": 5,
           "prompt": {
-            "ru": "Где 21 марта 1871 года состоялось торжественное заседание рейхстага?",
-            "en": "Where did the ceremonial sitting of the Reichstag take place on 21 March 1871?"
+            "ru": "Где 21 марта 1871 года Вильгельм I произнёс тронную речь на церемонии открытия рейхстага?",
+            "en": "Where did Wilhelm I deliver his speech from the throne at the opening of the Reichstag on 21 March 1871?"
           },
           "answer": {
-            "ru": "В Белом зале Берлинского дворца. Проходившая в январе церемония в Версале относится к другой странице истории империи.",
-            "en": "In the White Hall of the Berlin Palace. The January ceremony in Versailles was a different event in the empire’s history."
+            "ru": "Церемония состоялась в Белом зале Берлинского дворца. Первое заседание прошло в здании прусской Палаты господ. Сравните первый абзац с подписью под гравюрой.",
+            "en": "The ceremony took place in the White Hall of the Berlin Palace. The first sitting was in the Prussian House of Lords. Compare the opening paragraph with the engraving caption."
           },
           "sources": [
             "state-src-germ"
           ],
           "choices": [
             {
-              "ru": "Зеркальная галерея Версаля",
-              "en": "Hall of Mirrors at Versailles"
+              "ru": "Белый зал Берлинского дворца",
+              "en": "White Hall of the Berlin Palace"
             },
             {
               "ru": "Церковь Святого Павла во Франкфурте",
               "en": "St Paul’s Church in Frankfurt"
             },
             {
-              "ru": "Белый зал Берлинского дворца",
-              "en": "White Hall of the Berlin Palace"
+              "ru": "Зеркальная галерея Версаля",
+              "en": "Hall of Mirrors at Versailles"
             }
           ],
-          "correct": 2
+          "correct": 0
         },
         {
           "target": "art-rooks",
@@ -3398,19 +3398,19 @@
           ],
           "choices": [
             {
+              "ru": "Из Музея новой западной живописи",
+              "en": "The Museum of Modern Western Art"
+            },
+            {
               "ru": "Из Эрмитажа",
               "en": "The Hermitage"
             },
             {
               "ru": "Из Румянцевского музея",
               "en": "The Rumyantsev Museum"
-            },
-            {
-              "ru": "Из Музея новой западной живописи",
-              "en": "The Museum of Modern Western Art"
             }
           ],
-          "correct": 1
+          "correct": 2
         },
         {
           "target": "art-trail-unknown",
@@ -3475,19 +3475,19 @@
           ],
           "choices": [
             {
-              "ru": "На Неве",
-              "en": "On the Neva"
-            },
-            {
               "ru": "На Волге",
               "en": "On the Volga"
+            },
+            {
+              "ru": "На Неве",
+              "en": "On the Neva"
             },
             {
               "ru": "На Дунае",
               "en": "On the Danube"
             }
           ],
-          "correct": 0
+          "correct": 1
         },
         {
           "target": "art-haulers",
@@ -3553,19 +3553,19 @@
           ],
           "choices": [
             {
+              "ru": "Имение Гарусово",
+              "en": "The Garusovo estate"
+            },
+            {
               "ru": "Озеро Удомля",
               "en": "Lake Udomlya"
             },
             {
               "ru": "Церковь",
               "en": "The church"
-            },
-            {
-              "ru": "Имение Гарусово",
-              "en": "The Garusovo estate"
             }
           ],
-          "correct": 1
+          "correct": 2
         },
         {
           "target": "art-trail-peace",
@@ -3629,19 +3629,19 @@
           ],
           "choices": [
             {
-              "ru": "Павел Третьяков",
-              "en": "Pavel Tretyakov"
-            },
-            {
               "ru": "Савва Мамонтов",
               "en": "Savva Mamontov"
+            },
+            {
+              "ru": "Павел Третьяков",
+              "en": "Pavel Tretyakov"
             },
             {
               "ru": "Владимир Гиршман",
               "en": "Vladimir Girshman"
             }
           ],
-          "correct": 0
+          "correct": 1
         },
         {
           "target": "art-dostoevsky",
@@ -3707,12 +3707,12 @@
           ],
           "choices": [
             {
-              "ru": "С домом в Абрамцеве",
-              "en": "The house at Abramtsevo"
-            },
-            {
               "ru": "С усадьбой в Ясной Поляне",
               "en": "The Yasnaya Polyana estate"
+            },
+            {
+              "ru": "С домом в Абрамцеве",
+              "en": "The house at Abramtsevo"
             },
             {
               "ru": "С московской усадьбой",
@@ -3860,19 +3860,19 @@
           ],
           "choices": [
             {
-              "ru": "В музейном поле размеров холста",
-              "en": "The museum’s dimensions field"
-            },
-            {
               "ru": "В дневнике, приведённом в примечании 4",
               "en": "The diary quoted in note 4"
+            },
+            {
+              "ru": "В музейном поле размеров холста",
+              "en": "The museum’s dimensions field"
             },
             {
               "ru": "В перечне выставочных наград",
               "en": "The list of exhibition awards"
             }
           ],
-          "correct": 1
+          "correct": 0
         },
         {
           "target": "art-trail-cossacks",
@@ -3937,19 +3937,19 @@
           ],
           "choices": [
             {
-              "ru": "В размерах доходов",
-              "en": "Equality of incomes"
-            },
-            {
               "ru": "В площади земельных участков",
               "en": "Equality of landholdings"
             },
             {
               "ru": "Перед законом",
               "en": "Equality before the law"
+            },
+            {
+              "ru": "В размерах доходов",
+              "en": "Equality of incomes"
             }
           ],
-          "correct": 2
+          "correct": 1
         },
         {
           "target": "state-frankfurt",
@@ -4017,19 +4017,19 @@
           ],
           "choices": [
             {
-              "ru": "Избрание председателя",
-              "en": "Election of a presiding officer"
-            },
-            {
               "ru": "Роспуск парламента",
               "en": "Dissolution of parliament"
+            },
+            {
+              "ru": "Избрание председателя",
+              "en": "Election of a presiding officer"
             },
             {
               "ru": "Открытие первой сессии",
               "en": "Opening of the first session"
             }
           ],
-          "correct": 1
+          "correct": 0
         },
         {
           "target": "state-frankfurt",
@@ -4172,19 +4172,19 @@
           ],
           "choices": [
             {
-              "ru": "Манифест об освобождении крестьян",
-              "en": "Emancipation manifesto"
-            },
-            {
               "ru": "Книга выкупных платежей",
               "en": "Redemption payment ledger"
             },
             {
               "ru": "Положение в тиснёном футляре",
               "en": "Regulations in an embossed case"
+            },
+            {
+              "ru": "Манифест об освобождении крестьян",
+              "en": "Emancipation manifesto"
             }
           ],
-          "correct": 0
+          "correct": 2
         },
         {
           "target": "state-regulations",
@@ -4251,19 +4251,19 @@
           ],
           "choices": [
             {
+              "ru": "Земское положение и правила введения",
+              "en": "Zemstvo regulations and implementation rules"
+            },
+            {
               "ru": "Устав уголовного судопроизводства",
               "en": "The criminal procedure statute"
             },
             {
               "ru": "Манифест об освобождении",
               "en": "The emancipation manifesto"
-            },
-            {
-              "ru": "Земское положение и правила введения",
-              "en": "Zemstvo regulations and implementation rules"
             }
           ],
-          "correct": 2
+          "correct": 0
         },
         {
           "target": "state-justice",
@@ -4330,19 +4330,19 @@
           ],
           "choices": [
             {
-              "ru": "Плебисцит",
-              "en": "The plebiscite"
-            },
-            {
               "ru": "Вступление войск в город",
               "en": "The entry of troops"
+            },
+            {
+              "ru": "Плебисцит",
+              "en": "The plebiscite"
             },
             {
               "ru": "Издание закона № 33",
               "en": "The enactment of Law 33"
             }
           ],
-          "correct": 0
+          "correct": 1
         },
         {
           "target": "state-rome",
@@ -4570,15 +4570,15 @@
               "en": "One"
             },
             {
-              "ru": "Сорок",
-              "en": "Forty"
-            },
-            {
               "ru": "Два",
               "en": "Two"
+            },
+            {
+              "ru": "Сорок",
+              "en": "Forty"
             }
           ],
-          "correct": 2
+          "correct": 1
         },
         {
           "target": "state-transsib",
@@ -4649,15 +4649,15 @@
               "en": "Extension of voting rights"
             },
             {
-              "ru": "Образование временного правительства",
-              "en": "Formation of the provisional government"
-            },
-            {
               "ru": "Официальное провозглашение Второй республики",
               "en": "Formal proclamation of the Second Republic"
+            },
+            {
+              "ru": "Образование временного правительства",
+              "en": "Formation of the provisional government"
             }
           ],
-          "correct": 1
+          "correct": 2
         },
         {
           "target": "state-spring",
@@ -4725,19 +4725,19 @@
           ],
           "choices": [
             {
-              "ru": "11 и 12 февраля",
-              "en": "11 and 12 February"
-            },
-            {
               "ru": "11 и 23 февраля",
               "en": "11 and 23 February"
             },
             {
               "ru": "11 и 24 февраля",
               "en": "11 and 24 February"
+            },
+            {
+              "ru": "11 и 12 февраля",
+              "en": "11 and 12 February"
             }
           ],
-          "correct": 1
+          "correct": 0
         },
         {
           "target": "science-parallels",
@@ -4802,19 +4802,19 @@
           ],
           "choices": [
             {
-              "ru": "Сооружение трубы",
-              "en": "Construction of the wind tunnel"
+              "ru": "Установку доски",
+              "en": "Installation of the plaque"
             },
             {
               "ru": "Переезд в дом",
               "en": "Moving into the house"
             },
             {
-              "ru": "Установку доски",
-              "en": "Installation of the plaque"
+              "ru": "Сооружение трубы",
+              "en": "Construction of the wind tunnel"
             }
           ],
-          "correct": 0
+          "correct": 2
         },
         {
           "target": "science-kaluga-house",
@@ -4879,19 +4879,19 @@
           ],
           "choices": [
             {
-              "ru": "«Русский вестник»",
-              "en": "Russky Vestnik"
-            },
-            {
               "ru": "«Всемирная иллюстрация»",
               "en": "Vsemirnaya Illyustratsiya"
             },
             {
               "ru": "«Медицинский вестник»",
               "en": "Meditsinsky Vestnik"
+            },
+            {
+              "ru": "«Русский вестник»",
+              "en": "Russky Vestnik"
             }
           ],
-          "correct": 2
+          "correct": 1
         },
         {
           "target": "science-reflexes",
@@ -5035,19 +5035,19 @@
           ],
           "choices": [
             {
+              "ru": "Три",
+              "en": "Three"
+            },
+            {
               "ru": "Один",
               "en": "One"
             },
             {
               "ru": "Два",
               "en": "Two"
-            },
-            {
-              "ru": "Три",
-              "en": "Three"
             }
           ],
-          "correct": 2
+          "correct": 0
         },
         {
           "target": "science-study",
@@ -5111,19 +5111,19 @@
           ],
           "choices": [
             {
-              "ru": "Новая Зеландия",
-              "en": "New Zealand"
+              "ru": "Таити",
+              "en": "Tahiti"
             },
             {
               "ru": "Галапагосские острова",
               "en": "Galápagos Islands"
             },
             {
-              "ru": "Таити",
-              "en": "Tahiti"
+              "ru": "Новая Зеландия",
+              "en": "New Zealand"
             }
           ],
-          "correct": 0
+          "correct": 2
         },
         {
           "target": "science-beagle-route",
@@ -5133,8 +5133,8 @@
             "en": "How do the Galápagos, Tahiti and New Zealand fit together, and which leg took 25 days?"
           },
           "answer": {
-            "ru": "Предыдущее письмо отправлено с Галапагосов. До Таити плыли 25 дней, там провели десять. Затем в Новой Зеландии Дарвин написал разбираемое письмо.",
-            "en": "The previous letter went from the Galápagos. The passage to Tahiti took 25 days, followed by a ten-day stay. In New Zealand Darwin wrote the letter under examination."
+            "ru": "Предыдущее письмо написано на Галапагосах. До Таити плыли 25 дней, там провели десять. Затем в Новой Зеландии Дарвин написал разбираемое письмо.",
+            "en": "The previous letter was written in the Galápagos. The passage to Tahiti took 25 days, followed by a ten-day stay. In New Zealand Darwin wrote the letter under examination."
           },
           "sources": [
             "science-src-darwin-sea",
@@ -5191,19 +5191,19 @@
           ],
           "choices": [
             {
-              "ru": "К Камчатке",
-              "en": "Kamchatka"
-            },
-            {
               "ru": "К Кадьяку",
               "en": "Kodiak"
             },
             {
               "ru": "К Санта-Катарине",
               "en": "Santa Catarina"
+            },
+            {
+              "ru": "К Камчатке",
+              "en": "Kamchatka"
             }
           ],
-          "correct": 0
+          "correct": 2
         },
         {
           "target": "science-neva-route",
@@ -5272,19 +5272,19 @@
           ],
           "choices": [
             {
-              "ru": "27 декабря",
-              "en": "27 December"
+              "ru": "29 августа",
+              "en": "29 August"
             },
             {
               "ru": "2 октября",
               "en": "2 October"
             },
             {
-              "ru": "29 августа",
-              "en": "29 August"
+              "ru": "27 декабря",
+              "en": "27 December"
             }
           ],
-          "correct": 2
+          "correct": 0
         },
         {
           "target": "science-beagle-route",
@@ -5353,16 +5353,16 @@
           ],
           "choices": [
             {
-              "ru": "19 декабря",
-              "en": "19 December"
+              "ru": "18 июля",
+              "en": "18 July"
             },
             {
               "ru": "26 декабря",
               "en": "26 December"
             },
             {
-              "ru": "18 июля",
-              "en": "18 July"
+              "ru": "19 декабря",
+              "en": "19 December"
             }
           ],
           "correct": 1
@@ -5429,12 +5429,12 @@
           ],
           "choices": [
             {
-              "ru": "Хранение карт в обивке",
-              "en": "Keeping maps inside the upholstery"
-            },
-            {
               "ru": "Установка полки для книг",
               "en": "Fitting a bookshelf"
+            },
+            {
+              "ru": "Хранение карт в обивке",
+              "en": "Keeping maps inside the upholstery"
             },
             {
               "ru": "Письмо на переносной доске",
@@ -5505,19 +5505,19 @@
           ],
           "choices": [
             {
+              "ru": "Владелец издательства",
+              "en": "Owner of the publishing firm"
+            },
+            {
               "ru": "Переводчик",
               "en": "Translator"
             },
             {
               "ru": "Автор оригинала",
               "en": "Author of the original"
-            },
-            {
-              "ru": "Владелец издательства",
-              "en": "Owner of the publishing firm"
             }
           ],
-          "correct": 0
+          "correct": 1
         },
         {
           "target": "letters-hunter",
@@ -5584,16 +5584,16 @@
           ],
           "choices": [
             {
-              "ru": "Лев Иванов",
-              "en": "Lev Ivanov"
+              "ru": "Мариус Петипа",
+              "en": "Marius Petipa"
             },
             {
               "ru": "Рейзингер",
               "en": "Reisinger"
             },
             {
-              "ru": "Мариус Петипа",
-              "en": "Marius Petipa"
+              "ru": "Лев Иванов",
+              "en": "Lev Ivanov"
             }
           ],
           "correct": 1
@@ -5660,12 +5660,12 @@
           ],
           "choices": [
             {
-              "ru": "Мировую премьеру",
-              "en": "The world premiere"
-            },
-            {
               "ru": "Печать трагедии Пушкина",
               "en": "Printing of Pushkin’s tragedy"
+            },
+            {
+              "ru": "Мировую премьеру",
+              "en": "The world premiere"
             },
             {
               "ru": "Авторскую редакцию оперы",
@@ -5738,19 +5738,19 @@
           ],
           "choices": [
             {
-              "ru": "Хлестаков",
-              "en": "Khlestakov"
-            },
-            {
               "ru": "Городничий",
               "en": "The mayor"
+            },
+            {
+              "ru": "Хлестаков",
+              "en": "Khlestakov"
             },
             {
               "ru": "Осип",
               "en": "Osip"
             }
           ],
-          "correct": 1
+          "correct": 0
         },
         {
           "target": "letters-glinka-first",
@@ -5819,12 +5819,12 @@
               "en": "6 and 7 April 1868"
             },
             {
-              "ru": "6 и 7 апреля 2017 года",
-              "en": "6 and 7 April 2017"
-            },
-            {
               "ru": "6 и 7 апреля 1878 года",
               "en": "6 and 7 April 1878"
+            },
+            {
+              "ru": "6 и 7 апреля 2017 года",
+              "en": "6 and 7 April 2017"
             }
           ],
           "correct": 0
@@ -5892,16 +5892,16 @@
           ],
           "choices": [
             {
-              "ru": "Страница 37, скан 35",
-              "en": "Page 37, scan 35"
+              "ru": "Страница 35, скан 35",
+              "en": "Page 35, scan 35"
             },
             {
               "ru": "Страница 35, скан 37",
               "en": "Page 35, scan 37"
             },
             {
-              "ru": "Страница 35, скан 35",
-              "en": "Page 35, scan 35"
+              "ru": "Страница 37, скан 35",
+              "en": "Page 37, scan 35"
             }
           ],
           "correct": 1
@@ -5977,12 +5977,12 @@
               "en": "Gogol worked on volume one in Rome"
             },
             {
-              "ru": "Там напечатали тираж второго тома",
-              "en": "Volume two was printed there"
-            },
-            {
               "ru": "Там сохранился полный автограф второго тома",
               "en": "The complete volume-two manuscript survives there"
+            },
+            {
+              "ru": "Там напечатали тираж второго тома",
+              "en": "Volume two was printed there"
             }
           ],
           "correct": 0
@@ -6132,19 +6132,19 @@
           ],
           "choices": [
             {
-              "ru": "Каретный Ряд, 3",
-              "en": "3 Karetny Ryad"
-            },
-            {
               "ru": "Камергерский переулок, 3",
               "en": "3 Kamergersky Lane"
             },
             {
               "ru": "Набережная Мойки, 12",
               "en": "12 Moika Embankment"
+            },
+            {
+              "ru": "Каретный Ряд, 3",
+              "en": "3 Karetny Ryad"
             }
           ],
-          "correct": 0
+          "correct": 2
         },
         {
           "target": "letters-move",
@@ -6211,19 +6211,19 @@
           ],
           "choices": [
             {
-              "ru": "Точно 1927 год",
-              "en": "Precisely 1927"
-            },
-            {
               "ru": "XX век, до 1927 года",
               "en": "Twentieth century, before 1927"
+            },
+            {
+              "ru": "Точно 1927 год",
+              "en": "Precisely 1927"
             },
             {
               "ru": "С 1856 по 1870 год",
               "en": "1856–1870"
             }
           ],
-          "correct": 1
+          "correct": 0
         },
         {
           "target": "letters-hauteville",
@@ -6287,12 +6287,12 @@
           ],
           "choices": [
             {
-              "ru": "Джон Рёскин",
-              "en": "John Ruskin"
-            },
-            {
               "ru": "Уильям Тёрнер",
               "en": "J. M. W. Turner"
+            },
+            {
+              "ru": "Джон Рёскин",
+              "en": "John Ruskin"
             },
             {
               "ru": "Александр Джозеф Финберг",
@@ -6370,15 +6370,15 @@
               "en": "Full payment in March"
             },
             {
-              "ru": "Интерес к картине",
-              "en": "Interest in the painting"
-            },
-            {
               "ru": "Доставку в Москву в марте",
               "en": "Delivery to Moscow in March"
+            },
+            {
+              "ru": "Интерес к картине",
+              "en": "Interest in the painting"
             }
           ],
-          "correct": 1
+          "correct": 2
         },
         {
           "target": "collectors-discrepancy",
@@ -6445,12 +6445,12 @@
           ],
           "choices": [
             {
-              "ru": "Железнодорожный вокзал",
-              "en": "Railway station"
-            },
-            {
               "ru": "Корабельную мачту",
               "en": "Ship’s mast"
+            },
+            {
+              "ru": "Железнодорожный вокзал",
+              "en": "Railway station"
             },
             {
               "ru": "Кипарис",
@@ -6598,12 +6598,12 @@
           ],
           "choices": [
             {
-              "ru": "Шамбор",
-              "en": "Chambord"
-            },
-            {
               "ru": "Сурш",
               "en": "Sourches"
+            },
+            {
+              "ru": "Шамбор",
+              "en": "Chambord"
             },
             {
               "ru": "Тулуза",
@@ -6673,19 +6673,19 @@
           ],
           "choices": [
             {
+              "ru": "RF 676",
+              "en": "RF 676"
+            },
+            {
               "ru": "RF 2775",
               "en": "RF 2775"
             },
             {
               "ru": "RF 129",
               "en": "RF 129"
-            },
-            {
-              "ru": "RF 676",
-              "en": "RF 676"
             }
           ],
-          "correct": 0
+          "correct": 1
         },
         {
           "target": "institutions-trail-rail",
@@ -6893,31 +6893,31 @@
           "target": "art-trail-liberty",
           "minutes": 5,
           "prompt": {
-            "ru": "Под каким номером «Свобода, ведущая народ» значилась в парижском Салоне, открывшемся 1 мая 1831 года?",
-            "en": "Which number identified Liberty Leading the People at the Paris Salon opening on 1 May 1831?"
+            "ru": "Какой номер у «Свободы, ведущей народ» в печатном каталоге (livret) парижского Салона, открывшегося 1 мая 1831 года?",
+            "en": "Which number identified Liberty Leading the People in the printed catalogue (livret) of the Paris Salon that opened on 1 May 1831?"
           },
           "answer": {
-            "ru": "№ 511. В августе государство купило картину за 3000 франков. Выставочная запись и платёж относятся к разным эпизодам.",
-            "en": "No. 511. In August the state bought the painting for 3,000 francs. The exhibition entry and payment record represent distinct events."
+            "ru": "В печатном каталоге это № 511, в реестре поступлений на выставку № 1380. Государство купило картину за 3000 франков в августе. Запись на выставку и покупка относятся к разным эпизодам.",
+            "en": "The printed catalogue gives no. 511 and the Salon entry register gives no. 1380. The state bought the painting in August for 3,000 francs. Exhibition and purchase were distinct events."
           },
           "sources": [
             "art-src-liberty"
           ],
           "choices": [
             {
-              "ru": "2926",
-              "en": "2926"
+              "ru": "511",
+              "en": "511"
             },
             {
               "ru": "RF 129",
               "en": "RF 129"
             },
             {
-              "ru": "511",
-              "en": "511"
+              "ru": "2926",
+              "en": "2926"
             }
           ],
-          "correct": 2
+          "correct": 0
         },
         {
           "target": "letters-boris-edition",
@@ -6983,16 +6983,16 @@
           ],
           "choices": [
             {
-              "ru": "1897",
-              "en": "1897"
+              "ru": "1898",
+              "en": "1898"
             },
             {
               "ru": "1895",
               "en": "1895"
             },
             {
-              "ru": "1898",
-              "en": "1898"
+              "ru": "1897",
+              "en": "1897"
             }
           ],
           "correct": 1

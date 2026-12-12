@@ -2,28 +2,28 @@
   "version": "1.0",
   "files": {
     "art": {
-      "sha256": "db381b8590a55cf425f2fb94597d01d39ad5d37ef921b6214b57f9f3cdb6b6f8",
-      "bytes": 233407
+      "sha256": "456520be9cee3be2a69d26bdf112aa150bb5f4252bd619d07075998ef0729cac",
+      "bytes": 233751
     },
     "collectors": {
       "sha256": "a593a862e1c8e59bfa9b43ab638aead6ee7a40c401fa452f2f46983dffe03a71",
       "bytes": 55922
     },
     "science": {
-      "sha256": "d0c9216d6c0a44717be92bc82d8073f37e8d9c7ef3bda673e6a5b68983d9df1d",
-      "bytes": 172178
+      "sha256": "98b78389cee237b878f73fdb5d0c5d98bdb3d96d92f08d3835582d4c3be9bb09",
+      "bytes": 172891
     },
     "letters": {
       "sha256": "3bd0a18f43d8f55c3c53c106acb258769dbada248b0f4ece0e9f8d5373772589",
       "bytes": 189461
     },
     "state": {
-      "sha256": "fa4515f5850cdbab798f4d3c630dcb02cf8cf6ffd0aec837ce54e7c6b0900653",
-      "bytes": 167674
+      "sha256": "1299b4bff321bb7e484228a1a37159a02e6f63c34e49c59523c324ba9c4e187a",
+      "bytes": 167851
     },
     "institutions": {
-      "sha256": "5dcb74b0e7d9685c6c36df421302f6f36d0af81bda75e2893c6bb90843cd8bc7",
-      "bytes": 140745
+      "sha256": "aa024e590ed211bf0879aa974a7f7fd018424186efb9b8098a083101026b0bd9",
+      "bytes": 141819
     },
     "sandbox_primitives": {
       "sha256": "4fd08d2ef9185daa86c23185b4060dbd9f7046619e9af8fb60fd587901bd4b4e",
@@ -34,27 +34,27 @@
       "bytes": 89319
     },
     "exam_quests": {
-      "sha256": "716886d5c63396f6008a2c1ba730c7c031c567c61932202c0f23079056c75490",
-      "bytes": 300499
+      "sha256": "0a3a97452149ec95250b9802a4f067cf5c63d00efbf071fc31bf7087d943f468",
+      "bytes": 300915
     },
     "city_walks": {
-      "sha256": "0e1b7ad8f975d6fafba017edfffb900acb6688476dc1a99734ad8c89832df9ad",
-      "bytes": 108779
+      "sha256": "ec2993daa6c32fc6f05ea558e04c469c64b74e1d7dce3187f5ceaa5828226ff4",
+      "bytes": 111244
     },
     "painting_evidence": {
       "sha256": "72389de9b0168f94ae02d748dd442f1b01ec16709e1afe7a294504b96a008feb",
       "bytes": 47605
     },
     "regions": {
-      "sha256": "257c4a52ef0d1f17024398fc217ca20e703d4aca01050efa8b247ef19038ab44",
-      "bytes": 123713
+      "sha256": "65a7cfbbe8cde96086d0138377dc5fba2a41eb84a154e6c155acc5176b8a5bc2",
+      "bytes": 135006
     },
     "regional_alignment": {
       "sha256": "793d62267fb04b5d1fce6128aaca6409ed84bd1fd00d7f98e496902dc8a0e0da",
       "bytes": 35183
     },
     "museum_trails": {
-      "sha256": "8df1c0f28fd5d9adfdc5ef949d94ff93ef23387c268d560afdcc86a52cdca0bf",
+      "sha256": "f080a11abc6531c52cf91e01c109d17f9723a3c727b9bb107ab009a53fbde310",
       "bytes": 98108
     },
     "dillon": {
@@ -62,8 +62,8 @@
       "bytes": 25122
     },
     "source_duels": {
-      "sha256": "336138c29ec60f3c335b42a1ea919d111653d3e487937f6d62fe962a72196a4f",
-      "bytes": 86764
+      "sha256": "78a41c3504b6feeb86e5c2ef2b3a71743ad06874fd41a030cfbabb3be87cd61f",
+      "bytes": 137177
     }
   },
   "metrics": {
@@ -76,7 +76,7 @@
       "provenance_trails": 49,
       "walking_routes": 36,
       "mappings": 76,
-      "duels": 11,
+      "duels": 18,
       "quest_hooks": 100
     },
     "actors": {
@@ -91,9 +91,9 @@
       "writer": 11
     },
     "grades": {
-      "S": 539,
+      "S": 545,
       "U": 134,
-      "V": 87
+      "V": 88
     },
     "geo": {
       "S": 130,
@@ -101,19 +101,29 @@
     },
     "withInventory": 82,
     "withInventoryHolderAndCatalogue": 77,
-    "sourceRecords": 685,
-    "distinctUrls": 682,
+    "sourceRecords": 711,
+    "distinctUrls": 707,
     "hostSummary": {
-      "trusted": 33,
-      "unknown": 218
+      "trusted": 34,
+      "unknown": 225
     },
     "tracked": 49,
     "paintingsWithTrail": 25,
     "allPaintings": 25,
     "paintingsWithId": 24,
     "questions": 222,
-    "dates": 643,
-    "doubleDates": 94,
+    "dates": 673,
+    "doubleDates": 106,
+    "totalRecords": 767,
+    "trailSteps": 298,
+    "trackedWithIdentifier": 47,
+    "sourceComparisons": {
+      "contradiction": 10,
+      "exclusion": 1,
+      "interpretation": 4,
+      "scope": 3
+    },
+    "conflictingDecades": 10,
     "forensics": 90,
     "duelDecades": 10,
     "assessed": 90,
@@ -1435,6 +1445,7 @@
     ],
     "inst-carnavalet": [
       "duel-1871",
+      "duel-1871-extra",
       "sandbox-1869",
       "state-medal-fr",
       "state-suez",
@@ -1580,10 +1591,15 @@
       "example": "letters-src-alex",
       "records": 1
     },
+    "api.parliament.uk": {
+      "verdict": "unknown",
+      "example": "duel-src-1841-oconnor",
+      "records": 3
+    },
     "ar.culture.ru": {
       "verdict": "unknown",
       "example": "art-src-sadovaya",
-      "records": 3
+      "records": 4
     },
     "archi.ru": {
       "verdict": "unknown",
@@ -1603,7 +1619,7 @@
     "archivesautonomies.org": {
       "verdict": "unknown",
       "example": "duel-src-vendome-act",
-      "records": 1
+      "records": 3
     },
     "argun5.educhr.ru": {
       "verdict": "unknown",
@@ -1730,6 +1746,11 @@
       "example": "letters-src-dickens",
       "records": 3
     },
+    "djvu.online": {
+      "verdict": "unknown",
+      "example": "region-src-ilevsky",
+      "records": 1
+    },
     "doc.fipi.ru": {
       "verdict": "trusted",
       "example": "exam-src-e1",
@@ -1810,6 +1831,11 @@
       "example": "science-src-ant-leaf",
       "records": 1
     },
+    "germanhistorydocs.org": {
+      "verdict": "unknown",
+      "example": "duel-src-1861-ems",
+      "records": 2
+    },
     "gis.spbiiran.ru": {
       "verdict": "unknown",
       "example": "institutions-src-ostromir",
@@ -1818,6 +1844,11 @@
     "gmgs.ru": {
       "verdict": "unknown",
       "example": "letters-src-plaque",
+      "records": 1
+    },
+    "hansard.parliament.uk": {
+      "verdict": "unknown",
+      "example": "duel-src-1841-report",
       "records": 1
     },
     "hermitagemuseum.org": {
@@ -1829,6 +1860,11 @@
       "verdict": "unknown",
       "example": "region-src-emii",
       "records": 3
+    },
+    "imha.ru": {
+      "verdict": "unknown",
+      "example": "duel-src-1801-manifesto",
+      "records": 1
     },
     "inslav.ru": {
       "verdict": "unknown",
@@ -1848,7 +1884,7 @@
     "kp.rusneb.ru": {
       "verdict": "trusted",
       "example": "science-src-lis-print",
-      "records": 3
+      "records": 4
     },
     "kpfu.ru": {
       "verdict": "unknown",
@@ -1943,7 +1979,7 @@
     "museeduluxembourg.fr": {
       "verdict": "unknown",
       "example": "address-lux",
-      "records": 1
+      "records": 2
     },
     "museum.tretyakov.ru": {
       "verdict": "unknown",
@@ -2088,7 +2124,7 @@
     "pushkinskijdom.ru": {
       "verdict": "trusted",
       "example": "duel-src-third-section-1837",
-      "records": 2
+      "records": 4
     },
     "radium.net.espci.fr": {
       "verdict": "unknown",
@@ -2139,6 +2175,11 @@
       "verdict": "unknown",
       "example": "address-telecom",
       "records": 1
+    },
+    "rvb.ru": {
+      "verdict": "trusted",
+      "example": "duel-src-1831-simbirsk",
+      "records": 2
     },
     "s15.stc.all.kpcdn.net": {
       "verdict": "unknown",
@@ -2203,7 +2244,7 @@
     "statearchive.ru": {
       "verdict": "unknown",
       "example": "duel-src-garf-1825",
-      "records": 1
+      "records": 5
     },
     "static.prlib.ru": {
       "verdict": "trusted",
@@ -2423,7 +2464,7 @@
     "www.encspb.ru": {
       "verdict": "unknown",
       "example": "art-src-repin-home",
-      "records": 1
+      "records": 2
     },
     "www.english-heritage.org.uk": {
       "verdict": "unknown",
@@ -2625,6 +2666,11 @@
       "example": "science-src-mech",
       "records": 5
     },
+    "www.persee.fr": {
+      "verdict": "unknown",
+      "example": "science-src-curie-group",
+      "records": 1
+    },
     "www.philharmonia.spb.ru": {
       "verdict": "unknown",
       "example": "letters-src-gallery",
@@ -2633,7 +2679,7 @@
     "www.prlib.ru": {
       "verdict": "trusted",
       "example": "science-src-mend",
-      "records": 58
+      "records": 60
     },
     "www.pushkinland.ru": {
       "verdict": "unknown",
@@ -2768,6 +2814,11 @@
     "www.vie-publique.fr": {
       "verdict": "unknown",
       "example": "duel-src-sand-reply",
+      "records": 1
+    },
+    "www.vostlit.info": {
+      "verdict": "unknown",
+      "example": "duel-src-1801-bennigsen",
       "records": 1
     },
     "www.wienmuseum.at": {

@@ -208,3 +208,48 @@ test('count different objects in provenance, including reference numbers and unc
   for(const m of ['painting','sculpture','book','instrument'])assert.ok(objects.some(o=>o.medium===m));
   for(const item of trails)assert.ok(item.steps.length>=2 && item.steps.every(s=>s.sources.length));
 });
+
+test('conflicting claims cover each decade even if broader comparisons are removed',()=>{
+  const decades=new Set(a.list('duels').filter(d=>d.relation==='contradiction').map(d=>d.decade));
+  for(let year=1801;year<=1891;year+=10)assert.ok(decades.has(year),String(year));
+});
+
+test('investigations have unique questions and no repeated thirty-answer sequence',()=>{
+  const cases=a.list('quest_hooks').filter(r=>r.mode==='source-forensics');
+  assert.ok(cases.length>=90);
+  for(const lang of ['ru','en']){
+    const prompts=cases.flatMap(c=>c.steps.map(s=>s.prompt[lang].trim()));
+    assert.equal(new Set(prompts).size,prompts.length);
+    for(const c of cases)assert.equal(new Set(c.steps[0].choices.map(s=>s[lang])).size,3);
+  }
+  const seq=cases.map(c=>c.steps[0].correct);
+  const blocks=[0,30,60].map(i=>seq.slice(i,i+30).join(''));
+  assert.equal(new Set(blocks).size,blocks.length);
+  for(let i=0;i<3;i++)assert.equal(seq.slice(0,90).filter(x=>x===i).length,30);
+});
+
+test('the geolocation audit reproduces its offset measurements and flags distant reference points',async()=>{
+  const g=await read('geo-audit');
+  assert.equal(new Set(g.records.map(r=>r.url)).size,g.summary.urls);
+  let compared=0,distant=0;
+  const rad=x=>Math.PI*x/180;
+  for(const row of g.records){
+    assert.equal(a.source(row.sourceId).url,row.url);
+    const p=row.independent.position,b=row.input;
+    // An event such as the theatre move is mapped through the venue it references.
+    for(const id of row.recordIds)assert.ok(a.pin(id)||a.pin(a.get(id).place),id);
+    if(!p)continue;
+    const h=Math.sin(rad(p.lat-b.lat)/2)**2+
+      Math.cos(rad(b.lat))*Math.cos(rad(p.lat))*Math.sin(rad(p.lon-b.lon)/2)**2;
+    const meters=Math.round(2*6371008.8*Math.asin(Math.sqrt(h)));
+    assert.ok(Math.abs(meters-p.offsetM)<=1,row.sourceId);
+    compared++;
+    if(p.offsetM>50){
+      distant++;
+      assert.equal(row.independent.positionStatus,'review_offset');
+      for(const id of row.recordIds)assert.ok(a.get(id).positionNote?.ru && a.get(id).positionNote?.en,id);
+    }
+  }
+  assert.equal(compared,g.summary.comparisonPoints);
+  assert.equal(distant,g.summary.offsetAbove50m);
+});

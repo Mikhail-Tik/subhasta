@@ -679,7 +679,8 @@
       "id": "institutions-src-leaf",
       "title": "British Museum. British drawings with uncertain 1933–45 provenance",
       "url": "https://www.britishmuseum.org/sites/default/files/2019-11/British_drawings_with_uncertain_1933-45_prov_020316.pdf#page=267",
-      "locator": "PDF p. 267. J. M. W. Turner, graphite. 1946,1109.4, PRN PDB10147, entry above the sheet attributed to Henry Raeburn"
+      "locator": "PDF p. 267. J. M. W. Turner, graphite. 1946,1109.4, PRN PDB10147, entry above the sheet attributed to Henry Raeburn",
+      "access": "opened"
     },
     {
       "id": "institutions-geo-saint-lazare",
@@ -914,6 +915,13 @@
       "url": "https://www.wienmuseum.at/eintrittspreise",
       "access": "opened",
       "locator": "1040 Wien, Karlsplatz 8."
+    },
+    {
+      "id": "institutions-src-lux-history",
+      "title": "Musée du Luxembourg. Histoire du Musée du Luxembourg",
+      "url": "https://museeduluxembourg.fr/fr/histoire-du-musee-du-luxembourg",
+      "locator": "Le premier musée des artistes vivants. Deux ailes du palais, orangerie et nouvelle aile, transfert en 1886.",
+      "access": "opened"
     }
   ],
   "institutions": [
@@ -2523,13 +2531,14 @@
         "en": "Musée du Luxembourg"
       },
       "text": {
-        "ru": "В 1896 году музей получил «Вокзал Сен-Лазар» из завещанного государству собрания Кайботта.",
-        "en": "The 1896 allocation brought Monet’s La Gare Saint-Lazare to the museum through the Caillebotte bequest."
+        "ru": "В 1886 году музей переехал из двух крыльев дворца в переоборудованную оранжерею и новый корпус. Десять лет спустя сюда передали «Вокзал Сен-Лазар» Моне. Точка обозначает территорию музея.",
+        "en": "In 1886 the museum moved from two wings of the palace to the converted orangery and a new wing. Ten years later it received Monet’s La Gare Saint-Lazare. The pin covers the museum site."
       },
       "sources": [
         "institutions-src-pushkin-museum-3",
         "institutions-geo-lux",
-        "address-lux"
+        "address-lux",
+        "institutions-src-lux-history"
       ],
       "links": [
         "institutions-rail"
@@ -2775,7 +2784,7 @@
         "ru": "На листе видны лодка и подъёмные механизмы. Куратор поставил вопросительный знак и после описания причала, и после имени предполагаемого владельца Джона Рёскина. Уверенно назван даритель, Александр Джозеф Финберг.",
         "en": "The sheet shows a boat and lifting gear. The catalogue places question marks by both the quay and a possible former owner, John Ruskin. It identifies Alexander Joseph Finberg as the donor."
       },
-      "grade": "S",
+      "grade": "V",
       "medium": "drawing",
       "inventory": "1946,1109.4",
       "holder": "inst-british-museum",
@@ -2806,7 +2815,8 @@
       },
       "grade": "V",
       "sources": [
-        "institutions-src-pushkin-museum-3"
+        "institutions-src-pushkin-museum-3",
+        "institutions-src-lux-history"
       ],
       "links": [
         "art-monet",
@@ -2902,12 +2912,13 @@
             "en": "State acceptance"
           },
           "text": {
-            "ru": "После смерти Кайботта государство приняло завещанное полотно в 1896 году и передало его Люксембургскому музею.",
-            "en": "In 1896 France accepted the painting under Caillebotte’s will and allocated it to the Musée du Luxembourg."
+            "ru": "В 1896 году государство приняло полотно по завещанию Кайботта для Люксембургского музея. Орсе указывает поступление 23 марта и получение от Марсиаля Кайботта в ноябре. По этой записи нельзя установить день перевозки.",
+            "en": "In 1896 the state accepted the Caillebotte bequest for the Luxembourg museum. Orsay lists entry on 23 March and collection from Martial Caillebotte in November. The transport date cannot be inferred from these entries."
           },
           "grade": "V",
           "sources": [
-            "institutions-src-pushkin-museum-3"
+            "institutions-src-pushkin-museum-3",
+            "institutions-src-lux-history"
           ]
         },
         {

@@ -295,6 +295,139 @@
       "url": "https://1851.fr/un-proces-verbal-du-plebiscite-de-1851/",
       "locator": "Только примечание 5 к свидетельству Фрона. Histoire d’un crime, Paris, Ollendorff, 1907, p. 439–443. В статье тот же эпизод пересказывает Виктор Конрад. В примечании 4 указана казарма Пуасси в Париже.",
       "access": "opened"
+    },
+    {
+      "id": "duel-src-1801-manifesto",
+      "title": "Манифест Александра I о смерти Павла I и вступлении на престол · 12/24 марта 1801 года",
+      "url": "https://imha.ru/1144524408-pavel-i-imperator.html",
+      "locator": "Международная военно-историческая ассоциация. В статье «Павел I, Император» найдите заголовок «Манифест Императора Александра I». Причина смерти в первом абзаце после титула. Место и дата печати при Сенате под подписью.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-1801-ban",
+      "title": "НЭБ · Книжные памятники · московский оттиск манифеста о кончине Павла I",
+      "url": "https://kp.rusneb.ru/item/material/5fcf8bd1991f3b9142344d30",
+      "locator": "Библиотека Российской академии наук, НИОРК 35182д (л. 2), [2] с. В карточке экземпляра стоит дата московской печати [15 марта 1801] по старому стилю, 27 марта по новому.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-1801-bennigsen",
+      "title": "Л. Л. Беннигсен. Кончина императора Павла I · Исторический вестник, 1906",
+      "url": "https://www.vostlit.info/Texts/Dokumenty/Russ/XVIII/1780-1800/Bennigsen_L_L/text1.htm",
+      "locator": "С. 79, между пометами [79] и [80]. Эпизод с Бибиковым в соседней комнате и следующий абзац. В предисловии Т. Шимана, с. 72–74, описано происхождение семейной копии и предположение издателя о письме А. Б. фон Фоку.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-1821-somov-questions",
+      "title": "ГА РФ. Вопросы Комитета О. М. Сомову",
+      "url": "https://statearchive.ru/assets/files/Decabristy/02.pdf#page=142",
+      "locator": "Ф. 48, д. 164. Восстание декабристов. Документы. Т. XXI. М., РОССПЭН, 2008. С. 170, № 3 (2), вопрос 1, л. 2.",
+      "access": "pdf"
+    },
+    {
+      "id": "duel-src-1821-somov-reply",
+      "title": "ГА РФ. Собственноручные ответы Ореста Сомова",
+      "url": "https://statearchive.ru/assets/files/Decabristy/02.pdf#page=143",
+      "locator": "Ф. 48, д. 164. Т. XXI, с. 171–172, № 4 (3). Ответ 1, заключительные абзацы о Рылееве и Бестужеве, дата под подписью.",
+      "access": "pdf"
+    },
+    {
+      "id": "duel-src-1821-somov-review",
+      "title": "ГА РФ. Показания о Сомове и докладная записка Николаю I",
+      "url": "https://statearchive.ru/assets/files/Decabristy/02.pdf#page=145",
+      "locator": "Ф. 48, д. 164. Т. XXI, с. 173–175, № 5 (4), 6 (5), 9 (8) и 10 (9). Рылеев, А. Бестужев, доклад о XIX заседании с резолюцией, выписка из показаний Бригина.",
+      "access": "pdf"
+    },
+    {
+      "id": "duel-src-1821-somov-notes",
+      "title": "ГА РФ. О следственном деле О. М. Сомова",
+      "url": "https://statearchive.ru/assets/files/Decabristy/02-spr.pdf#page=12",
+      "locator": "Т. XXI, с. 485–486. Даты заседания, освобождения и шифр дела.",
+      "access": "pdf"
+    },
+    {
+      "id": "duel-src-1831-buturlin",
+      "title": "М. П. Бутурлин — В. А. Перовскому. Секретное отношение № 337 от 9 (21) октября 1833 года. А. С. Пушкин. Документы к биографии. 1830–1837. Сост. С. В. Березкина, В. П. Старк. СПб., Пушкинский Дом, 2010.",
+      "url": "https://pushkinskijdom.ru/wp-content/uploads/2018/02/Pushkin.-Dokumenty-k-biografii-1.pdf#page=329",
+      "locator": "Документ № 899, с. 329–330. ПД, ф. 244, оп. 16, № 169, л. 6, отпуск. Начало текста, ссылка на № 264 и дата выезда. На с. 330 редакторы отдельно указывают ошибку.",
+      "access": "pdf"
+    },
+    {
+      "id": "duel-src-1831-kokoshkin",
+      "title": "С. А. Кокошкин — М. П. Бутурлину. Секретное отношение № 264 от 20 сентября (2 октября) 1833 года. А. С. Пушкин. Документы к биографии. 1830–1837. Сост. С. В. Березкина, В. П. Старк. СПб., Пушкинский Дом, 2010.",
+      "url": "https://pushkinskijdom.ru/wp-content/uploads/2018/02/Pushkin.-Dokumenty-k-biografii-1.pdf#page=325",
+      "locator": "Документ № 893, с. 324–325. ПД, ф. 244, оп. 16, № 169, л. 2. С. 325, сообщение со слов пристава и примечание о действительном маршруте.",
+      "access": "pdf"
+    },
+    {
+      "id": "duel-src-1831-simbirsk",
+      "title": "А. С. Пушкин — Н. Н. Пушкиной. Из Симбирска в Петербург. А. С. Пушкин. Собрание сочинений в 10 томах. М., ГИХЛ, 1959–1962. Т. 10. Письма 1831–1837. Электронная публикация РВБ.",
+      "url": "https://rvb.ru/pushkin/01text/10letters/1831_37/01text/1833/1720_532.htm",
+      "locator": "№ 532, с. 140. 14 (26) сентября 1833 года. Датировка с названием города и первые два абзаца о возвращении.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-1831-nizhny",
+      "title": "А. С. Пушкин — Н. Н. Пушкиной. Из Нижнего Новгорода в Петербург. А. С. Пушкин. Собрание сочинений в 10 томах. М., ГИХЛ, 1959–1962. Т. 10. Письма 1831–1837. Электронная публикация РВБ.",
+      "url": "https://rvb.ru/pushkin/01text/10letters/1831_37/01text/1833/1716_528.htm",
+      "locator": "№ 528, с. 135–137. 2 (14) сентября 1833 года. Заключительный абзац о визите к Бутурлину, приглашении на обед и опустевших лавках.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-1841-report",
+      "title": "House of Commons · Select Committee on Public Petitions. Special report on the Chartist petition, read on 13 April 1848",
+      "url": "https://hansard.parliament.uk/Commons/1848-04-13/debates/f40511a0-3d77-4e55-a557-6183c404cdfb/TheChartistPetition%E2%80%94MessrsOConnorAndCripps",
+      "locator": "Hansard, HC Deb 13 April 1848, vol. 98, cols. 284–285. Начало раздела The Chartist Petition. Доклад, внесённый Томасом Торнли и зачитанный клерком. В столбце 285 рядом стоят исходное заявление о 5 706 000 и итог подсчёта 1 975 496. В последующих репликах встречаются иные цифры.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-1841-oconnor",
+      "title": "Feargus O’Connor · Reply to the Special Report on the Chartist Petition, House of Commons, 13 April 1848",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1848/apr/13/the-chartist-petition-messrs-oconnor-and",
+      "locator": "Hansard, HC Deb 13 April 1848, vol. 98, cols. 285–286. Первая реплика MR. F. O’CONNOR после оглашения доклада. В столбце 286 сообщения организаторов, четыре рулона и оценка в пять миллионов действительных подписей. До ответа председателя комитета.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-1861-ems",
+      "title": "GHDI · Die ursprüngliche und bearbeitete Fassung der Emser Depesche",
+      "url": "https://germanhistorydocs.org/de/reichsgruendung-bismarcks-deutschland-1866-1890/die-urspruengliche-und-bearbeitete-fassung-der-emser-depesche-13-juli-1870",
+      "locator": "Otto von Bismarck, Die gesammelten Werke, Bd. 6b, Nr. 1612, S. 369, 371. E. R. Huber, Dokumente zur Deutschen Verfassungsgeschichte, Bd. 2, 1986, S. 324–325. Die beiden deutschen Texte vom 13. Juli 1870.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-1861-bismarck",
+      "title": "GHDI · Bismarcks Erinnerungen des Abends, an dem die Emser Depesche redigiert wurde",
+      "url": "https://germanhistorydocs.org/de/reichsgruendung-bismarcks-deutschland-1866-1890/bismarcks-erinnerungen-an-die-ereignisse-des-abend-an-dem-die-emser-depesche-redigiert-wurde-13-juli-1870",
+      "locator": "Otto von Bismarck, Gedanken und Erinnerungen. Stuttgart, J. G. Cotta, 1898, Bd. 2, S. 87–92. Absatz unmittelbar vor der mit Nachdem beginnenden Fassung.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-1871-durand-report",
+      "title": "Procès-verbaux de la Commune de Paris · séance du 19 mai 1871",
+      "url": "https://archivesautonomies.org/IMG/pdf/commune/communedeparis/proces-verbaux/seance-1871-05-19.pdf#page=2",
+      "locator": "P. 411, Durand, membre de la Commission de Justice, deuxième alinéa et notes 5–6. Pour la publication du compte rendu, voir également p. 471, note 5.",
+      "access": "pdf"
+    },
+    {
+      "id": "duel-src-1871-durand-protest",
+      "title": "Procès-verbaux de la Commune de Paris · séance du 21 mai 1871",
+      "url": "https://archivesautonomies.org/IMG/pdf/commune/communedeparis/proces-verbaux/seance-1871-05-21.pdf#page=3",
+      "locator": "P. 470, note 1 sur le manuscrit incomplet. P. 471–472, Durand, Longuet et note 1 de la p. 472 sur la variante du Journal Officiel.",
+      "access": "pdf"
+    },
+    {
+      "id": "duel-src-1881-matthews",
+      "title": "Hansard. HC Deb, 12 November 1888, vol. 330. Metropolitan Police — Arrest of Friedrich Schumacher",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1888/nov/12/metropolitan-police-arrest-of-friedrich",
+      "locator": "Столбец 888. Вопрос Чарльза Брэдлоу с датой и местом ареста. Ответ министра внутренних дел Генри Мэтьюза, второй абзац о подписи, заключительный абзац о служебной проверке.",
+      "access": "opened"
+    },
+    {
+      "id": "duel-src-1881-schumacher",
+      "title": "Hansard. HC Deb, 13 November 1888, vol. 330. Class III — Law and Justice",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1888/nov/13/class-iii-law-and-justice",
+      "locator": "Столбцы 1132–1133. Брэдлоу передаёт рассказ Шумахера сразу после обсуждения дела Гринвуда. Столбцы 1142–1143. Мэтьюз отвечает по существу условия освобождения. Поиск по фамилии Schumacher.",
+      "access": "opened"
     }
   ],
   "places": [
@@ -510,6 +643,81 @@
       "relation": "scope"
     },
     {
+      "id": "duel-1801-extra",
+      "decade": 1801,
+      "title": {
+        "ru": "Павел I. Как объяснили его смерть?",
+        "en": "Paul I. How was his death explained?"
+      },
+      "text": {
+        "ru": "Петербург, ночь с 11 на 12 марта 1801 года по старому стилю, с 23 на 24 марта по новому. В Михайловском замке генерал Беннигсен на несколько минут выходит из комнаты императора. 12/24 марта в сенатской типографии печатают манифест о перемене на престоле. На карте отмечено начало ночи.",
+        "en": "St Petersburg, the night of 11–12 March 1801 Old Style, 23–24 March New Style. At St Michael’s Castle, General Bennigsen steps out of the emperor’s room for a few minutes. On 12/24 March the Senate press prints an accession manifesto. The map marks the start of the night."
+      },
+      "links": [
+        "state-alexander-i"
+      ],
+      "place": "state-petersburg",
+      "date": {
+        "os": "1801-03-11",
+        "ns": "1801-03-23"
+      },
+      "grade": "S",
+      "sources": [
+        "duel-src-1801-manifesto",
+        "duel-src-1801-ban",
+        "duel-src-1801-bennigsen"
+      ],
+      "official": {
+        "title": {
+          "ru": "Манифест Александра I",
+          "en": "Alexander I’s accession manifesto"
+        },
+        "text": {
+          "ru": "В первом абзаце Александр сообщает подданным, что его отец скоропостижно скончался от апоплексического удара. Далее он объявляет о наследовании престола. Петербургская печать датирована 12/24 марта. В НЭБ представлен московский экземпляр от 15/27 марта того же года.",
+          "en": "In the opening paragraph Alexander tells his subjects that his father died suddenly of apoplexy. He then announces his succession. The St Petersburg printing is dated 12/24 March. The National Electronic Library presents a Moscow printing dated 15/27 March that year."
+        },
+        "date": {
+          "os": "1801-03-12",
+          "ns": "1801-03-24"
+        },
+        "grade": "S",
+        "sources": [
+          "duel-src-1801-manifesto",
+          "duel-src-1801-ban"
+        ]
+      },
+      "witness": {
+        "title": {
+          "ru": "Рассказ участника переворота Л. Л. Беннигсена",
+          "en": "An account by coup participant L. L. Bennigsen"
+        },
+        "text": {
+          "ru": "Беннигсен видел, как офицеры схватили Павла. По его словам, он вышел в соседнюю комнату и, вернувшись, увидел государя на полу. Об исходе ему сказал офицер. Генерал прямо пишет, что Павла лишили жизни. Дата здесь относится к русской журнальной публикации по копии. Точный день составления рассказа неизвестен.",
+          "en": "Bennigsen saw officers seize Paul. He says he stepped into the next room and on returning saw the emperor on the floor. An officer told him the outcome. The general explicitly states that Paul was killed. The date here refers to the Russian journal publication based on a copy. The exact date of composition is unknown."
+        },
+        "date": {
+          "year": 1906
+        },
+        "grade": "S",
+        "sources": [
+          "duel-src-1801-bennigsen"
+        ]
+      },
+      "prompt": {
+        "ru": "Какие два объяснения смерти Павла несовместимы? Разделите рассказ генерала на увиденное, услышанное и его собственный вывод.",
+        "en": "Which two explanations of Paul’s death conflict? Separate what the general saw from what he heard and what he concluded."
+      },
+      "answer": {
+        "ru": "Манифест объясняет смерть приступом болезни. Беннигсен сообщает об убийстве. Он описывает, как Павла схватили и как он лежал на полу после возвращения генерала. Слова о гибели принадлежат офицеру. Вывод о насильственной смерти делает сам Беннигсен.",
+        "en": "The manifesto attributes the death to a sudden illness. Bennigsen reports a killing. He describes seeing Paul seized and later lying on the floor when he returned. An officer told him Paul was dead. Bennigsen himself concludes that the death was violent."
+      },
+      "limit": {
+        "ru": "Манифест устанавливает публичную версию двора. Беннигсен участвовал в перевороте и утверждал, что его организаторы хотели добиться отречения. По его же рассказу, самого момента смерти он не видел. Эта пара не устанавливает, кто именно убил Павла.",
+        "en": "The manifesto establishes the court’s public account. Bennigsen took part in the coup and argued that its planners sought an abdication. By his own account he missed the moment of death. These two texts cannot establish who killed Paul."
+      },
+      "relation": "contradiction"
+    },
+    {
       "id": "duel-1811",
       "decade": 1811,
       "title": {
@@ -668,6 +876,83 @@
       "relation": "interpretation"
     },
     {
+      "id": "duel-1821-extra",
+      "decade": 1821,
+      "relation": "contradiction",
+      "title": {
+        "ru": "Орест Сомов. Что следователь уже решил за допрашиваемого?",
+        "en": "Orest Somov. What had the investigator already decided?"
+      },
+      "text": {
+        "ru": "Петербург после восстания на Сенатской площади. В квартире литератора Ореста Сомова жил Александр Бестужев. На службе в Российско-Американской компании Сомов почти каждое утро встречал Кондратия Рылеева. Можно ли по этим встречам установить членство в тайном обществе?",
+        "en": "St Petersburg after the Senate Square uprising. Alexander Bestuzhev lived in the writer Orest Somov’s flat. Somov saw Kondraty Ryleyev at the Russian-American Company almost every morning. Could these contacts establish membership in a secret society?"
+      },
+      "links": [
+        "state-petersburg",
+        "duel-1821"
+      ],
+      "place": "state-petersburg",
+      "date": {
+        "os": "1825-12-29",
+        "ns": "1826-01-10"
+      },
+      "grade": "S",
+      "sources": [
+        "duel-src-1821-somov-questions",
+        "duel-src-1821-somov-reply",
+        "duel-src-1821-somov-review",
+        "duel-src-1821-somov-notes"
+      ],
+      "official": {
+        "title": {
+          "ru": "Следственный комитет. Первый вопрос",
+          "en": "Investigating committee. Question one"
+        },
+        "text": {
+          "ru": "Комитет утверждает, что показания других лиц доказывают членство Сомова в обществе. От него требуют назвать, кто и когда его принял и кого он сам выбрал.",
+          "en": "The committee states that other people’s testimony proves Somov was a member. It asks who admitted him, when, and whom he himself selected."
+        },
+        "date": {
+          "os": "1825-12-29",
+          "ns": "1826-01-10"
+        },
+        "sources": [
+          "duel-src-1821-somov-questions"
+        ],
+        "grade": "V"
+      },
+      "witness": {
+        "title": {
+          "ru": "Орест Сомов. Ответ за собственной подписью",
+          "en": "Orest Somov. His signed reply"
+        },
+        "text": {
+          "ru": "На следующий день Сомов письменно отрицает, что когда-либо состоял в тайном обществе. Он объясняет, как мог близко знать двух участников. С Рылеевым говорил о делах компании, а с Бестужевым делил жильё.",
+          "en": "The next day Somov denies in writing that he has ever belonged to a secret society. He explains how he knew two members well. He discussed company affairs with Ryleyev and shared his home with Bestuzhev."
+        },
+        "date": {
+          "os": "1825-12-30",
+          "ns": "1826-01-11"
+        },
+        "sources": [
+          "duel-src-1821-somov-reply"
+        ],
+        "grade": "V"
+      },
+      "prompt": {
+        "ru": "Какое утверждение зашито в вопрос о дате приёма? Сопоставьте его с ответом Сомова и проверьте, сохранил ли Комитет эту версию в докладе № 9 (8).",
+        "en": "What claim does the question about the date of admission assume? Compare it with Somov’s reply and check whether the committee retained its claim in report no. 9 (8)."
+      },
+      "answer": {
+        "ru": "Комитет сначала счёл членство доказанным, Сомов его прямо отрицал. Рылеев и Александр Бестужев подтвердили версию Сомова. В докладе о заседании 4/16 января 1826 года Комитет сам признал, что Сомов в обществе не состоял. 7/19 января его освободили из крепости.",
+        "en": "The committee initially treated membership as proven. Somov denied it outright. Ryleyev and Alexander Bestuzhev supported his account. In its report on the meeting of 4/16 January 1826 the committee itself concluded that Somov had not been a member. He was released from the fortress on 7/19 January."
+      },
+      "limit": {
+        "ru": "Вопросный лист фиксирует позицию следствия до проверки. В выписке № 10 (9) Бригин действительно называет Сомова среди членов. Вопрос 1 не устанавливает, на кого именно ссылался Комитет. Все тексты читаем по изданию 2008 года.",
+        "en": "The questionnaire records the investigators’ initial position. In extract no. 10 (9) Brigin does list Somov as a member. Question one does not identify the people the committee relied on. All texts are read in the 2008 edition."
+      }
+    },
+    {
       "id": "duel-1831",
       "decade": 1831,
       "title": {
@@ -741,6 +1026,87 @@
         "en": "Zhukovsky worked on the letter in February and March 1837 and left it unfinished. The headcount is a friend’s estimate. The report survives here as an extract in the notes to the letter. Both texts were checked in the 2010 Pushkin House edition."
       },
       "relation": "scope"
+    },
+    {
+      "id": "duel-1831-extra",
+      "decade": 1831,
+      "relation": "contradiction",
+      "grade": "S",
+      "place": "region-nizhny-city",
+      "date": {
+        "os": "1833-09-14",
+        "ns": "1833-09-26"
+      },
+      "links": [
+        "letters-pushkin",
+        "region-nizhny-city",
+        "state-petersburg",
+        "region-second-autumn"
+      ],
+      "sources": [
+        "duel-src-1831-buturlin",
+        "duel-src-1831-kokoshkin",
+        "duel-src-1831-simbirsk",
+        "duel-src-1831-nizhny"
+      ],
+      "title": {
+        "ru": "Пушкин уже в Симбирске или только выезжает из Петербурга?",
+        "en": "Was Pushkin in Simbirsk or just leaving St Petersburg?"
+      },
+      "text": {
+        "ru": "На карте отмечен Нижний Новгород. Здесь губернатор Бутурлин принял Пушкина, а позднее переслал в Оренбург сведения о его поездке. Сравните два рассказа об одном дне, 14 (26) сентября 1833 года.",
+        "en": "The map marks Nizhny Novgorod. Governor Buturlin received Pushkin here and later forwarded news of his journey to Orenburg. Compare two accounts of 14 September OS (26 September NS) 1833."
+      },
+      "official": {
+        "title": {
+          "ru": "Губернатор пересылает сведения полиции",
+          "en": "A governor relays a police report"
+        },
+        "date": {
+          "os": "1833-10-09",
+          "ns": "1833-10-21"
+        },
+        "grade": "V",
+        "sources": [
+          "duel-src-1831-buturlin",
+          "duel-src-1831-kokoshkin"
+        ],
+        "text": {
+          "ru": "В письме от 9 (21) октября Бутурлин сообщает, что 14 (26) сентября Пушкин выехал из Петербурга в своё нижегородское имение. Он ссылается на бумагу обер-полицмейстера Кокошкина № 264. В ней тот передавал сведения пристава.",
+          "en": "Writing on 9 October OS (21 October NS), Buturlin reports that Pushkin left St Petersburg for his Nizhny Novgorod estate on 14 September OS (26 September NS). He cites police chief Kokoshkin’s dispatch no. 264, which relayed a district officer’s information."
+        }
+      },
+      "witness": {
+        "title": {
+          "ru": "Пушкин пишет жене с дороги",
+          "en": "Pushkin writes to his wife on the road"
+        },
+        "date": {
+          "os": "1833-09-14",
+          "ns": "1833-09-26"
+        },
+        "grade": "V",
+        "sources": [
+          "duel-src-1831-simbirsk",
+          "duel-src-1831-nizhny"
+        ],
+        "text": {
+          "ru": "В письме за тот же сентябрьский день поэт сам называет Симбирск. Он успел выехать в сторону Оренбурга и вернуться из-за дорожных неурядиц. Ещё 2 (14) сентября он писал из Нижнего Новгорода о встрече с самим Бутурлиным.",
+          "en": "In his letter for that September day Pushkin names Simbirsk himself. He had already set out toward Orenburg and turned back after trouble on the road. On 2 September OS (14 September NS) he had written from Nizhny Novgorod about meeting Buturlin himself."
+        }
+      },
+      "prompt": {
+        "ru": "В двух письмах встречается число 14. Выпишите даты только по старому стилю. Какой документ исключает выезд из Петербурга в указанный чиновниками день? Дают ли два служебных письма два независимых подтверждения?",
+        "en": "The number 14 appears in two letter dates. List all dates in Old Style only. Which document rules out leaving St Petersburg on the day officials give? Are the two dispatches independent confirmations?"
+      },
+      "answer": {
+        "ru": "По старому стилю 2 сентября Пушкин уже в Нижнем Новгороде, а 14-го пишет из Симбирска. В тот же день начать эту поездку из Петербурга он не мог. Бутурлин повторяет дату из № 264. Редакторы на с. 325 датируют действительный отъезд 17 (29) августа 1833 года.",
+        "en": "In Old Style Pushkin was already in Nizhny Novgorod on 2 September and wrote from Simbirsk on 14 September. He could not have started this journey from St Petersburg that day. Buturlin repeats the date in no. 264. The editors on p. 325 place the actual departure on 17 August OS (29 August NS) 1833."
+      },
+      "limit": {
+        "ru": "Составители отмечают, что исходное донесение пристава неизвестно. Можно установить ошибку в дате и путь её передачи. Кто первым ошибся и почему, эти бумаги не показывают.",
+        "en": "The editors could not locate the district officer’s original report. The surviving records establish a wrong date and trace its transmission. They cannot tell us who first made the mistake or why."
+      }
     },
     {
       "id": "duel-1841",
@@ -822,6 +1188,79 @@
       "relation": "exclusion"
     },
     {
+      "id": "duel-1841-extra",
+      "decade": 1841,
+      "relation": "contradiction",
+      "place": "art-london",
+      "links": [
+        "art-london",
+        "duel-1841",
+        "state-spring"
+      ],
+      "date": {
+        "ns": "1848-04-13"
+      },
+      "grade": "S",
+      "sources": [
+        "duel-src-1841-report",
+        "duel-src-1841-oconnor"
+      ],
+      "title": {
+        "ru": "Лондон. Могло ли быть пять миллионов подлинных подписей?",
+        "en": "London. Could there have been five million genuine signatures?"
+      },
+      "text": {
+        "ru": "10 апреля 1848 года Фергюс О’Коннор представил Палате общин петицию чартистов за расширение избирательного права. Бумагу свернули в четыре рулона. Три дня спустя в парламенте спорили о том, сколько подписей стояло на этих листах. Участник подачи петиции и парламентский комитет дали несовместимые ответы.",
+        "en": "On 10 April 1848 Feargus O’Connor presented the Chartist petition for wider suffrage to the House of Commons. The sheets formed four rolls. Three days later Parliament debated how many signatures they carried. The presenter and a parliamentary committee gave incompatible answers."
+      },
+      "official": {
+        "title": {
+          "ru": "Специальный доклад комитета Палаты общин по петициям",
+          "en": "Special report of the Commons Select Committee on Public Petitions"
+        },
+        "date": {
+          "ns": "1848-04-13"
+        },
+        "grade": "S",
+        "sources": [
+          "duel-src-1841-report"
+        ],
+        "text": {
+          "ru": "При подаче петиции депутат назвал 5 706 000 имён. Комитет сообщил о 1 975 496 подписях по итогам подсчёта. Среди них он отметил вымышленные имена и целые серии записей одним почерком. Поэтому число в докладе охватывает и спорные записи.",
+          "en": "The MP had announced 5,706,000 names when presenting the petition. The committee reported counting 1,975,496 signatures. It noted invented names and successive entries in the same handwriting. Its total therefore includes disputed entries."
+        }
+      },
+      "witness": {
+        "title": {
+          "ru": "Ответ Фергюса О’Коннора, подавшего петицию",
+          "en": "Reply by Feargus O’Connor, who presented the petition"
+        },
+        "date": {
+          "ns": "1848-04-13"
+        },
+        "grade": "S",
+        "sources": [
+          "duel-src-1841-oconnor"
+        ],
+        "text": {
+          "ru": "О’Коннор вспоминал размеры четырёх рулонов и сравнивал их с другой петицией, которую мог поднять сам. Он сослался на сведения организаторов из разных городов и утверждал, что даже после исключения вымышленных имён осталось бы пять миллионов действительных подписей.",
+          "en": "O’Connor recalled the bulk of the four rolls and compared them with another petition he had lifted himself. Citing returns from local organisers, he maintained that five million legitimate signatures would remain even after fictitious names were removed."
+        }
+      },
+      "prompt": {
+        "ru": "Выпишите три числа отдельно. Какое из них назвали при подаче, какое получили при подсчёте и какое защищал О’Коннор в ответе? Могут ли последние два числа быть верны для одних и тех же листов?",
+        "en": "Record the three figures separately. Which was announced at presentation, which resulted from the count, and which did O’Connor defend in reply? Can the last two both hold for the same sheets?"
+      },
+      "answer": {
+        "ru": "При подаче прозвучало 5 706 000. Комитет насчитал всего 1 975 496 подписей. О’Коннор настаивал на пяти миллионах действительных. Это на 3 024 504 больше, чем все записи по докладу. При одинаковом составе листов число подлинных подписей не может превышать общее число подписей.",
+        "en": "The initial claim was 5,706,000. The committee counted 1,975,496 signatures in all. O’Connor maintained there were five million genuine signatures, exceeding the reported total by 3,024,504. On the same sheets a genuine subset cannot exceed the entire count."
+      },
+      "limit": {
+        "ru": "О’Коннор лично подал петицию. Его оценка опиралась на сообщения с мест и впечатление от объёма бумаги. В докладе нет окончательного числа уникальных подписантов. Оба текста опубликованы в записи одних прений в Hansard. Два адреса ведут к двум представлениям этой публикации.",
+        "en": "O’Connor personally presented the petition. His estimate relied on local reports and his impression of the bulk of paper. The committee gives no final count of distinct signers. Hansard publishes both texts in the same debate. The two links are separate views of that publication."
+      }
+    },
+    {
       "id": "duel-1851",
       "decade": 1851,
       "title": {
@@ -888,8 +1327,8 @@
         "en": "A museum caption reads “Care problems solved. Four people worked permanently in two wards.” Which three details call for a rewrite?"
       },
       "answer": {
-        "ru": "Четыре — число сестёр, на которых приходились ещё и пациенты в коридоре. Отчёт говорит об обычном распределении. Письмо касается сменяемости другой группы, санитаров. Положительная оценка сестёр совместима с потерей опыта при каждой замене санитара.",
-        "en": "Four is a count of nurses. They also covered a corridor. The report describes a usual allocation. The letter concerns turnover among a different group, the orderlies. Valuable nursing work could coexist with repeated losses of experience when orderlies changed."
+        "ru": "Четыре — число сестёр, на которых приходились ещё и пациенты в коридоре. Отчёт говорит об обычном распределении. Письмо касается сменяемости другой группы, санитаров. Даже при хорошей работе сестёр отделение могло терять опытных работников из-за частой смены санитаров.",
+        "en": "Four is a count of nurses. They also covered a corridor. The report describes a usual allocation. The letter concerns turnover among a different group, the orderlies. Even with good nursing, high turnover among orderlies could cost the ward experienced staff."
       },
       "limit": {
         "ru": "Сведения о прибытии относятся к 1854 году. Лондонское издание отчёта и письмо датированы 1855-м. День письма в записи музея не указан. По двум фрагментам нельзя вычислить смертность или распространить положение в Скутари на госпитали Севастополя.",
@@ -1056,6 +1495,79 @@
       "relation": "interpretation"
     },
     {
+      "id": "duel-1861-extra",
+      "decade": 1861,
+      "place": "state-berlin",
+      "grade": "S",
+      "date": {
+        "ns": "1870-07-13"
+      },
+      "links": [
+        "state-berlin",
+        "state-germany",
+        "state-reichstag"
+      ],
+      "sources": [
+        "duel-src-1861-ems",
+        "duel-src-1861-bismarck"
+      ],
+      "relation": "contradiction",
+      "title": {
+        "ru": "Эмсская депеша. Можно ли получить этот текст одними вычёркиваниями?",
+        "en": "The Ems dispatch. Could deleting words alone produce the press release?"
+      },
+      "text": {
+        "ru": "В Берлине на стол Бисмарка ложится телеграмма из Эмса. Дипломаты спорят о том, может ли Гогенцоллерн вновь стать кандидатом на испанский престол. Попробуйте восстановить работу редактора над первой фразой для печати.",
+        "en": "A telegram from Ems reaches Bismarck in Berlin. Diplomats are disputing whether a Hohenzollern could again be a candidate for the Spanish throne. Try to reconstruct the editor’s work on the first sentence for the press."
+      },
+      "official": {
+        "grade": "V",
+        "date": {
+          "ns": "1870-07-13"
+        },
+        "sources": [
+          "duel-src-1861-ems"
+        ],
+        "title": {
+          "ru": "Телеграмма Абекена и официальное сообщение",
+          "en": "Abeken’s telegram and the official release"
+        },
+        "text": {
+          "ru": "В телеграмме Вильгельм передаёт слова французского посла на прогулке. Сообщение для печати открывается целой фразой об официальном уведомлении французского правительства испанским. Сравните обе версии по-немецки.",
+          "en": "In the telegram Wilhelm recalls what the French ambassador asked on the promenade. The release opens with a clause about Spain officially notifying the French government. Compare both German texts."
+        }
+      },
+      "witness": {
+        "grade": "V",
+        "date": {
+          "year": 1898
+        },
+        "sources": [
+          "duel-src-1861-bismarck"
+        ],
+        "title": {
+          "ru": "Воспоминания редактора",
+          "en": "The editor remembers"
+        },
+        "text": {
+          "ru": "В воспоминаниях Бисмарк утверждает, что сократил телеграмму при двух гостях и обошёлся одними вычёркиваниями. Дальше он сам печатает новую редакцию.",
+          "en": "In his memoirs Bismarck claims that he shortened the telegram in front of two guests by deletion alone. He then prints his own version."
+        }
+      },
+      "prompt": {
+        "ru": "Попробуйте составить начало сообщения, зачёркивая слова в телеграмме. Найдите хотя бы одно немецкое слово из первого предложения, которого в ней нет.",
+        "en": "Try crossing out words in the telegram to produce the opening of the release. Find a German word in its first sentence absent from the telegram."
+      },
+      "answer": {
+        "ru": "Даже первое слово Nachdem отсутствует в переданном тексте. Слово Entsagung тоже новое. Чтобы вывести на первое место официальное уведомление, редактор добавил слова. Утверждение о способе сокращения не выдерживает проверки.",
+        "en": "Even the opening word Nachdem is missing from the transmitted text. Entsagung is new too. Putting the official notification first required additions. The editor’s claim about his method fails this test."
+      },
+      "limit": {
+        "ru": "Проверяйте корпус немецкого текста, без заголовков, примечаний и перевода. 1898 год относится к изданию воспоминаний. Расхождение в формулировках само по себе не устанавливает мотив и не объясняет все причины войны. Берлин обозначает место редактирования, разговор состоялся в Эмсе.",
+        "en": "Compare the German body texts, excluding headings, notes and translations. The memoir edition dates to 1898. The wording alone cannot establish motives or explain every cause of war. Berlin marks the editing, while the conversation took place in Ems."
+      }
+    },
+    {
       "id": "duel-1871",
       "decade": 1871,
       "title": {
@@ -1131,6 +1643,78 @@
       "relation": "interpretation"
     },
     {
+      "id": "duel-1871-extra",
+      "decade": 1871,
+      "relation": "contradiction",
+      "title": {
+        "ru": "Париж. Что приписали сапожнику Жаку Дюрану?",
+        "en": "Paris. What did the report put in the mouth of Jacques Durand, a shoemaker?"
+      },
+      "text": {
+        "ru": "Два члена Парижской коммуны могли обменяться местами в комиссиях. Через два дня автор предложения потребовал слова. В утреннем отчёте он увидел намёк в адрес коллеги.",
+        "en": "Two members of the Paris Commune might swap committee seats. Two days later the proposer took the floor. He had spotted a dig at his colleague in the morning report."
+      },
+      "links": [
+        "art-paris",
+        "inst-carnavalet"
+      ],
+      "place": "art-paris",
+      "date": {
+        "ns": "1871-05-19"
+      },
+      "grade": "S",
+      "sources": [
+        "duel-src-1871-durand-report",
+        "duel-src-1871-durand-protest"
+      ],
+      "official": {
+        "title": {
+          "ru": "Заседание 19 мая. Официальный отчёт",
+          "en": "19 May session. Official report"
+        },
+        "text": {
+          "ru": "В отчёте Дюран предлагает обмен и допускает, что Лонге, возможно, не по душе работа в комиссии труда и обмена. Обе части мысли приписаны одному оратору.",
+          "en": "In the report Durand proposes a swap and suggests that Longuet might have little taste for work on the Labour and Exchange Commission. Both statements are attributed to the same speaker."
+        },
+        "date": {
+          "ns": "1871-05-19"
+        },
+        "grade": "S",
+        "sources": [
+          "duel-src-1871-durand-report"
+        ]
+      },
+      "witness": {
+        "title": {
+          "ru": "21 мая. Публичное возражение самого Дюрана",
+          "en": "21 May. Durand’s own public objection"
+        },
+        "text": {
+          "ru": "Дюран подтверждает предложение обменяться местами, но отвергает приписанный ему намёк и отрицает намерение задеть Лонге. Лонге отвечает, что сам не счёл услышанное обидным.",
+          "en": "Durand confirms proposing a swap but disowns the insinuation attributed to him and denies intending offence. Longuet replies that he took no offence at what he heard."
+        },
+        "date": {
+          "ns": "1871-05-21"
+        },
+        "grade": "S",
+        "sources": [
+          "duel-src-1871-durand-protest"
+        ]
+      },
+      "prompt": {
+        "ru": "Какую часть высказывания Дюран признаёт, а какую прямо оспаривает? Найдите на с. 472 два противоположных прочтения его ответа.",
+        "en": "Which part does Durand acknowledge and which does he expressly dispute? Find two opposite readings of his reply on page 472."
+      },
+      "answer": {
+        "ru": "Спор касается приписанного Дюрану суждения о склонностях Лонге. Противоречие видно даже в записи возражения. В основном тексте Дюран называет себя incapable, неспособным на такой намёк. В примечании 1 указано чтение Journal Officiel — capable, способным.",
+        "en": "The dispute concerns the judgement about Longuet’s inclinations attributed to Durand. Even the printed objection contains a conflict. The edited text has Durand say he is incapable of such an insinuation. Footnote 1 records the opposite reading in the Journal Officiel, capable."
+      },
+      "limit": {
+        "ru": "Это спор об авторстве намёка. Дословную речь восстановить нельзя. Обе стороны читаем в одном научном издании. Рукопись начала заседания 21 мая не сохранилась в использованном редакторами экземпляре.",
+        "en": "The dispute is about who supplied the insinuation. We cannot recover the exact words. Both accounts come through one scholarly edition. The editors’ manuscript lacks the opening of the 21 May session."
+      }
+    },
+    {
       "id": "duel-1881",
       "decade": 1881,
       "grade": "S",
@@ -1148,8 +1732,8 @@
         "duel-src-temps"
       ],
       "title": {
-        "ru": "Кому нужна башня, которой ещё нет?",
-        "en": "Who needs a tower that is still on paper?"
+        "ru": "Кому нужна недостроенная башня?",
+        "en": "Who needs an unfinished tower?"
       },
       "text": {
         "ru": "На Марсовом поле начинается стройка. Предстоит решить, что считать пользой монумента, пока Париж ещё не видел законченной башни.",
@@ -1204,6 +1788,78 @@
       "relation": "interpretation"
     },
     {
+      "id": "duel-1881-extra",
+      "decade": 1881,
+      "relation": "contradiction",
+      "title": {
+        "ru": "Лондон. Можно ли было выйти без подписи?",
+        "en": "London. Could he leave without signing?"
+      },
+      "text": {
+        "ru": "13 сентября 1888 года Фридриха Шумахера задержали в полицейском участке на Леман-стрит. Он подписал письменное объяснение и вышел на свободу. В ноябре депутаты спорили об одном условии, которое нельзя увидеть на самом листе.",
+        "en": "On 13 September 1888 Friedrich Schumacher was arrested at Leman Street police station. He signed a written statement and was released. In November MPs disputed a condition that the signature itself could never reveal."
+      },
+      "links": [
+        "art-london"
+      ],
+      "place": "art-london",
+      "date": {
+        "ns": "1888-09-13"
+      },
+      "grade": "S",
+      "sources": [
+        "duel-src-1881-matthews",
+        "duel-src-1881-schumacher"
+      ],
+      "official": {
+        "title": {
+          "ru": "Ответ министра внутренних дел",
+          "en": "The Home Secretary’s reply"
+        },
+        "text": {
+          "ru": "12 ноября Генри Мэтьюз по сведениям руководства полиции отрицал, что освобождение поставили в зависимость от подписи. На следующий день он пояснил, что инспектора удовлетворило объяснение Шумахера. По версии министра, письменное подтверждение тот дал добровольно.",
+          "en": "On 12 November Henry Matthews reported the police account. He denied that release had been made conditional on signing. The next day he explained that Schumacher’s account had satisfied the inspector. According to the minister, the written confirmation was voluntary."
+        },
+        "date": {
+          "ns": "1888-11-12"
+        },
+        "sources": [
+          "duel-src-1881-matthews",
+          "duel-src-1881-schumacher"
+        ],
+        "grade": "V"
+      },
+      "witness": {
+        "title": {
+          "ru": "Рассказ задержанного в передаче Чарльза Брэдлоу",
+          "en": "The detainee’s account as reported by Charles Bradlaugh"
+        },
+        "text": {
+          "ru": "13 ноября Брэдлоу передал в Палате общин противоположную версию самого Шумахера. По словам задержанного, чтобы выйти на свободу, ему пришлось подписать заявление. Депутат попросил сверить ответ министра с протоколом проверки. Дата относится к выступлению Брэдлоу. Когда именно Шумахер сообщил свою версию, не установлено.",
+          "en": "On 13 November Bradlaugh reported Schumacher’s contrary account to the Commons. The detainee said that he had to sign in order to be released. The MP asked about the minutes of the inquiry. The date is that of Bradlaugh’s speech. When Schumacher first gave his account is unknown."
+        },
+        "date": {
+          "ns": "1888-11-13"
+        },
+        "sources": [
+          "duel-src-1881-schumacher"
+        ],
+        "grade": "S"
+      },
+      "prompt": {
+        "ru": "Разберите три утверждения. Шумахера попросили подписать объяснение. Он подписал его до освобождения. Без подписи его не выпустили бы. В каком пункте версии несовместимы?",
+        "en": "Consider three claims. Schumacher was asked to sign. He signed before he left. He could not have left without signing. On which point are the two accounts incompatible?"
+      },
+      "answer": {
+        "ru": "Противоречие в третьем пункте. Шумахер, как передаёт Брэдлоу, считал подпись обязательным условием выхода. Министр это прямо отрицал. Просьбу подписать бумагу и последовательность событий допускают обе версии.",
+        "en": "They conflict on the third point. In Bradlaugh’s account Schumacher had to sign to go free. The minister explicitly denied that condition. Both accounts allow for a request to sign and agree on the order of events."
+      },
+      "limit": {
+        "ru": "Оба рассказа дошли через парламентские выступления. Брэдлоу передаёт слова Шумахера, Мэтьюз опирается на доклад полиции. Получить просьбу и услышать условие освобождения — разные вещи. Эти записи не воспроизводят беседу в участке дословно.",
+        "en": "Both accounts reach us through parliamentary speeches. Bradlaugh relays Schumacher’s words and Matthews relies on a police report. A request and a condition of release are different things. These records do not reproduce the conversation at the station verbatim."
+      }
+    },
+    {
       "id": "duel-1891",
       "decade": 1891,
       "grade": "S",
@@ -1234,16 +1890,15 @@
           "en": "The Rennes court martial"
         },
         "text": {
-          "ru": "Суд вновь признал Дрейфуса виновным, на этот раз со смягчающими обстоятельствами. После помилования президентом Лубе министр Галифе считал инцидент исчерпанным.",
-          "en": "The court again found Dreyfus guilty, this time allowing mitigating circumstances. After President Loubet granted a pardon, Minister Galliffet considered the incident over."
+          "ru": "9 сентября военный суд вновь признал Дрейфуса виновным, на этот раз со смягчающими обстоятельствами. Зафиксируйте, в чём именно заключался приговор, прежде чем переходить к дальнейшим решениям.",
+          "en": "On 9 September the court martial again convicted Dreyfus, this time allowing mitigating circumstances. Record the verdict before turning to the later decisions."
         },
         "date": {
           "ns": "1899-09-09"
         },
         "sources": [
           "duel-src-rennes",
-          "duel-src-justice",
-          "duel-src-dreyfus"
+          "duel-src-justice"
         ],
         "grade": "S"
       },
@@ -1266,16 +1921,16 @@
         "grade": "S"
       },
       "prompt": {
-        "ru": "В чём расходятся министр и Дрейфус? Расположите три документа в порядке, который объяснит спор.",
-        "en": "Where did the minister and Dreyfus disagree? Order the three decisions that explain their dispute."
+        "ru": "С чем в приговоре не согласен Дрейфус? Расположите по времени три решения и укажите, какое из них вернуло свободу и какое отменило приговор.",
+        "en": "What part of the verdict did Dreyfus dispute? Put the three decisions in order. Which restored his freedom and which quashed the conviction?"
       },
       "answer": {
-        "ru": "9 сентября 1899 года суд признал вину. 19 сентября президент подписал помилование. Лишь 12 июля 1906 года Кассационный суд отменил приговор без передачи дела на новое рассмотрение. Освобождение и отмена обвинительного решения произошли в разное время.",
-        "en": "The conviction came on 9 September 1899. The president signed the pardon on 19 September. Only on 12 July 1906 did the Court of Cassation quash the judgment without a retrial. Release and reversal were separated by years."
+        "ru": "Дрейфус настаивал на своей невиновности. 9 сентября 1899 года суд признал вину. 19 сентября президент подписал помилование. Лишь 12 июля 1906 года Кассационный суд отменил приговор без передачи дела на новое рассмотрение. Освобождение и отмена обвинительного решения произошли в разное время.",
+        "en": "Dreyfus maintained his innocence. The conviction came on 9 September 1899. The president signed the pardon on 19 September. Only on 12 July 1906 did the Court of Cassation quash the judgment without a retrial. Release and reversal were separated by years."
       },
       "limit": {
-        "ru": "В заголовке документа 12 архива Рена и его шифре стоит 1899, в пояснении опечатка «2019». Год проверен по хронологии Минюста. Слова участников приведены в пересказе по публикации музея. Показана территория лицея, без привязки к месту в зале.",
-        "en": "The heading and shelfmark of Rennes document 12 give 1899. Its commentary has a 2019 typo. The Ministry of Justice chronology confirms the year. Both voices are paraphrased from the museum publication. The pin covers the campus, not a seat in the hearing room."
+        "ru": "В заголовке документа 12 архива Рена и его шифре стоит 1899, в пояснении опечатка «2019». Год проверен по хронологии Минюста. Заявление Дрейфуса дано в пересказе по публикации музея. Показана территория лицея, без привязки к месту в зале.",
+        "en": "The heading and shelfmark of Rennes document 12 give 1899. Its commentary has a 2019 typo. The Ministry of Justice chronology confirms the year. The paraphrase of Dreyfus’s statement follows the museum publication. The pin covers the campus, not a seat in the hearing room."
       },
       "relation": "contradiction"
     }
