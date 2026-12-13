@@ -2395,7 +2395,10 @@
         "live": false,
         "sources": []
       },
-      "verificationScope": "catalogued-copy"
+      "verifiedScope": {
+        "ru": "V относится к описанному в каталоге экземпляру Евангелия; история его вручения и использования опирается на отдельные источники.",
+        "en": "V applies to the catalogued Gospel copy; its presentation and use depend on separate sources."
+      }
     },
     {
       "id": "letters-crime",

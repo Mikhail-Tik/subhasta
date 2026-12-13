@@ -222,7 +222,13 @@
       "id": "art-src-haulers",
       "title": "ГРМ · Бурлаки на Волге",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4056/index.php?design=old",
-      "locator": "Ж-4056 · Атрибуция, размеры, поступление и комментарий"
+      "locator": "Ж-4056 · Михайловский дворец, виртуальный зал 33 · завершена в марте 1873 года · приобретена великим князем Владимиром Александровичем за 3 000 рублей"
+    },
+    {
+      "id": "art-src-haulers-letters-1873",
+      "title": "И. Е. Репин. Избранные письма. Том 1. Москва, 1969",
+      "url": "https://djvu.online/file/BFszVzOydoYa0",
+      "locator": "Письмо В. В. Стасову 15 марта 1873 года ст. ст., с. 55; письмо П. М. Третьякову 24 марта, с. 56"
     },
     {
       "id": "art-src-ivan",
@@ -234,7 +240,7 @@
       "id": "art-src-cossacks",
       "title": "ГРМ · Запорожцы",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4005/index.php?design=old",
-      "locator": "Ж-4005 · Атрибуция, размеры, поступление и комментарий"
+      "locator": "Ж-4005 · Михайловский дворец, виртуальный зал 34 · 1880–1891 · приобретена Александром III · в Русском музее с 1897 года"
     },
     {
       "id": "art-src-morozova",
@@ -277,6 +283,12 @@
       "title": "National Gallery, London · The Fighting Temeraire",
       "url": "https://www.nationalgallery.org.uk/paintings/joseph-mallord-william-turner-the-fighting-temeraire",
       "locator": "NG524 · Details, provenance, exhibition history, location"
+    },
+    {
+      "id": "art-src-temeraire-studio",
+      "title": "The Chelsea Society. Annual Report 1954",
+      "url": "https://chelseasociety.org.uk/wp-content/uploads/2022/01/1954-Annual-Report-1.pdf#page=26",
+      "locator": "Printed p. 27, note 1. Leopold Martin’s diary, quoted from Thomas Balston, records Turner painting the Temeraire in his Queen Anne Street studio"
     },
     {
       "id": "art-src-impression",
@@ -609,6 +621,7 @@
       "grade": "S",
       "sources": [
         "art-src-haulers",
+        "art-src-haulers-letters-1873",
         "art-src-cossacks",
         "art-src-repin",
         "art-src-volga",
@@ -2204,6 +2217,7 @@
       "creator": "art-ivanov",
       "holder": "inst-tretyakov",
       "inventory": "Инв.8016",
+      "identifierType": "inventory",
       "catalog": "art-src-appearance",
       "creation": "art-rome",
       "display": {
@@ -2316,6 +2330,7 @@
       "creator": "art-perov",
       "holder": "inst-tretyakov",
       "inventory": "Инв.386",
+      "identifierType": "inventory",
       "catalog": "art-src-dostoevsky",
       "creation": "art-spb",
       "display": {
@@ -2367,6 +2382,7 @@
       "creator": "art-kramskoi",
       "holder": "inst-tretyakov",
       "inventory": "Инв.5893",
+      "identifierType": "inventory",
       "catalog": "art-src-unknown",
       "creation": "art-kramskoi-home",
       "display": {
@@ -2528,6 +2544,7 @@
       "creator": "art-repin",
       "holder": "inst-tretyakov",
       "inventory": "Инв.743",
+      "identifierType": "inventory",
       "catalog": "art-src-ivan",
       "creation": "art-repin-home",
       "display": {
@@ -2643,6 +2660,7 @@
       "creator": "art-surikov",
       "holder": "inst-tretyakov",
       "inventory": "Инв.781",
+      "identifierType": "inventory",
       "catalog": "art-src-morozova",
       "creation": "art-dolgorukov",
       "display": {
@@ -2746,6 +2764,7 @@
       "creator": "art-levitan",
       "holder": "inst-tretyakov",
       "inventory": "Инв.1486",
+      "identifierType": "inventory",
       "catalog": "art-src-peace",
       "creation": "art-udomlya",
       "display": {
@@ -2796,6 +2815,7 @@
       "creator": "art-serov",
       "holder": "inst-tretyakov",
       "inventory": "Инв.13011",
+      "identifierType": "inventory",
       "catalog": "art-src-peaches",
       "creation": "inst-abramtsevo",
       "display": {
@@ -2942,6 +2962,7 @@
       "grade": "V",
       "sources": [
         "art-src-temeraire",
+        "art-src-temeraire-studio",
         "art-src-turner"
       ],
       "links": [
@@ -2980,7 +3001,7 @@
           "en": "Catalogue listing. Confirm the current hang before visiting."
         }
       },
-      "creationGrade": "U"
+      "creationGrade": "S"
     },
     {
       "id": "art-impression",
@@ -4229,23 +4250,23 @@
           "type": "creation",
           "place": "art-spb",
           "date": {
-            "year": 1870,
-            "endYear": 1873
+            "os": "1873-03-14",
+            "ns": "1873-03-26"
           },
           "title": {
             "ru": "От этюдов к картине",
             "en": "From studies to painting"
           },
           "text": {
-            "ru": "Холст завершён в марте 1873 года. Привязка завершения к Петербургу следует из биографии и близости первой выставки.",
-            "en": "The work was finished in March 1873. The proposed city of completion is inferred from the biography and first exhibition."
+            "ru": "В письме из Петербурга от 15/27 марта Репин сообщил, что накануне закончил картину и поставил её на выставку; затем назвал помещение своей «казарменной мастерской».",
+            "en": "In a letter sent from St Petersburg on 15/27 March, Repin wrote that he had finished the painting and placed it on exhibition the previous day; he then referred to his “barracks studio.”"
           },
           "sources": [
             "art-src-haulers",
-            "art-src-repin"
+            "art-src-repin",
+            "art-src-haulers-letters-1873"
           ],
-          "grade": "U",
-          "basis": "reconstruction"
+          "grade": "V"
         },
         {
           "type": "document",
@@ -5855,15 +5876,15 @@
             "en": "London studio"
           },
           "text": {
-            "ru": "В этот период у Тёрнера была мастерская на Куин-Энн-стрит. Место создания именно этого холста требует прямого свидетельства.",
-            "en": "Turner had a studio on Queen Anne Street at the time. The precise location of work on this canvas needs direct evidence."
+            "ru": "Дневник Леопольда Мартина в поздней публикации описывает визит в мастерскую на Куин-Энн-стрит, где Тёрнера застали за работой над «Темерером».",
+            "en": "Leopold Martin’s diary, as quoted in a later publication, describes a visit to the Queen Anne Street studio where Turner was found painting the Temeraire."
           },
           "sources": [
             "art-src-turner",
-            "art-src-temeraire"
+            "art-src-temeraire",
+            "art-src-temeraire-studio"
           ],
-          "grade": "U",
-          "basis": "reconstruction"
+          "grade": "S"
         },
         {
           "type": "exhibition",

@@ -349,7 +349,7 @@
           "id": "art-appearance",
           "grade": "V",
           "inventory": "Инв.8016",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "art-src-appearance",
           "url": "https://my.tretyakov.ru/app/masterpiece/8710/",
           "custodian": null
@@ -358,7 +358,7 @@
           "id": "art-dostoevsky",
           "grade": "V",
           "inventory": "Инв.386",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "art-src-dostoevsky",
           "url": "https://my.tretyakov.ru/app/masterpiece/8429/",
           "custodian": null
@@ -367,7 +367,7 @@
           "id": "art-unknown",
           "grade": "V",
           "inventory": "Инв.5893",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "art-src-unknown",
           "url": "https://my.tretyakov.ru/app/masterpiece/8396/",
           "custodian": null
@@ -385,7 +385,7 @@
           "id": "art-ivan",
           "grade": "V",
           "inventory": "Инв.743",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "art-src-ivan",
           "url": "https://my.tretyakov.ru/app/masterpiece/8408",
           "custodian": null
@@ -394,7 +394,7 @@
           "id": "art-morozova",
           "grade": "V",
           "inventory": "Инв.781",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "art-src-morozova",
           "url": "https://my.tretyakov.ru/app/masterpiece/8452",
           "custodian": null
@@ -412,7 +412,7 @@
           "id": "art-peace",
           "grade": "V",
           "inventory": "Инв.1486",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "art-src-peace",
           "url": "https://my.tretyakov.ru/app/masterpiece/9903/",
           "custodian": null
@@ -421,7 +421,7 @@
           "id": "art-peaches",
           "grade": "V",
           "inventory": "Инв.13011",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "art-src-peaches",
           "url": "https://my.tretyakov.ru/app/masterpiece/8394/",
           "custodian": null
@@ -864,7 +864,7 @@
           "id": "collectors-hay-m",
           "grade": "V",
           "inventory": "Ж-3398",
-          "identifierType": null,
+          "identifierType": "museum-number",
           "catalog": "collectors-cat-m",
           "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78226",
           "custodian": null
@@ -1795,7 +1795,7 @@
           "id": "museum-moscow",
           "grade": "V",
           "inventory": "INV 27025, Recto",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "museum-src-moscow",
           "url": "https://collections.louvre.fr/ark:/53355/cl020212835",
           "custodian": null
@@ -1804,7 +1804,7 @@
           "id": "museum-tilsit",
           "grade": "V",
           "inventory": "RFML.AG.2019.33.26, Recto",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "museum-src-tilsit",
           "url": "https://collections.louvre.fr/ark:/53355/cl020626103",
           "custodian": null
@@ -1813,7 +1813,7 @@
           "id": "museum-technology",
           "grade": "V",
           "inventory": "OAP 3683",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "museum-src-technology",
           "url": "https://collections.louvre.fr/ark:/53355/cl010369756",
           "custodian": null
@@ -1831,7 +1831,7 @@
           "id": "museum-sketch",
           "grade": "V",
           "inventory": "RF 39050, 8",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "museum-src-sketch",
           "url": "https://collections.louvre.fr/ark:/53355/cl020135626",
           "custodian": null
@@ -1946,7 +1946,7 @@
           "id": "collectors-letter",
           "grade": "V",
           "inventory": "A 3225",
-          "identifierType": null,
+          "identifierType": "accession",
           "catalog": "collectors-ors",
           "url": "https://www.musee-orsay.fr/en/artworks/17-fevrier-1886-giverny-theodore-duret-255307",
           "custodian": "inst-louvre"
@@ -1955,7 +1955,7 @@
           "id": "institutions-rail",
           "grade": "V",
           "inventory": "RF 2775",
-          "identifierType": null,
+          "identifierType": "accession",
           "catalog": "institutions-src-pushkin-museum-3",
           "url": "https://www.musee-orsay.fr/en/artworks/la-gare-saint-lazare-10897",
           "custodian": null
@@ -1964,7 +1964,7 @@
           "id": "museum-album",
           "grade": "V",
           "inventory": "PHO 1995 20 (1 à 162)",
-          "identifierType": null,
+          "identifierType": "inventory",
           "catalog": "museum-src-album",
           "url": "https://www.musee-orsay.fr/fr/oeuvres/collection-disderi-la-russie-personnalites-1858-1867-1-77245-0",
           "custodian": null
@@ -1973,7 +1973,7 @@
           "id": "museum-visit",
           "grade": "V",
           "inventory": "RF MO PHO 2014 2 173",
-          "identifierType": null,
+          "identifierType": "accession",
           "catalog": "museum-src-visit",
           "url": "https://www.musee-orsay.fr/en/artworks/visite-en-france-du-tsar-nicolas-ii-de-russie-et-de-la-tsarine-alexandra-172600",
           "custodian": null
@@ -2364,6 +2364,7 @@
             "place": "inst-national-gallery",
             "sources": [
               "art-src-temeraire",
+              "art-src-temeraire-studio",
               "art-src-turner"
             ],
             "minutes": 6,
@@ -3471,9 +3472,9 @@
       "inventory": [
         {
           "id": "science-ring",
-          "grade": "S",
-          "inventory": null,
-          "identifierType": null,
+          "grade": "V",
+          "inventory": "RIAC 00020",
+          "identifierType": "museum-number",
           "catalog": "science-src-ring",
           "url": "https://www.rigb.org/explore-science/explore/collection/michael-faradays-ring-coil-apparatus",
           "custodian": null
@@ -4040,11 +4041,11 @@
       "inventory": [
         {
           "id": "science-curie-carnet",
-          "grade": "S",
-          "inventory": null,
-          "identifierType": null,
-          "catalog": "science-src-curie-archive",
-          "url": "https://www.bnf.fr/fr/les-cahiers-de-marie-curie-conserves-la-bnf-sont-ils-radioactifs",
+          "grade": "V",
+          "inventory": "NAF 18379",
+          "identifierType": "shelfmark",
+          "catalog": "science-src-curie-bnf-catalog",
+          "url": "https://archivesetmanuscrits.bnf.fr/ark:/12148/cc7376q/cd0e1355",
           "custodian": null
         },
         {

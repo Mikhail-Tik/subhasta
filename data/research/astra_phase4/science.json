@@ -234,6 +234,13 @@
       "retrieval": "opened"
     },
     {
+      "id": "science-src-ring-ref",
+      "title": "Royal Institution. Catalogue of the apparatus used by Michael Faraday",
+      "url": "https://www.rigb.org/sites/default/files/attachments/Ri%20BCMP%20book%20v4-compressed_0.pdf#page=14",
+      "locator": "Printed p. 13, fig. 3.16. Induction ring, 29 August 1831, museum number RIAC 00020",
+      "retrieval": "opened"
+    },
+    {
       "id": "science-src-lab",
       "title": "Royal Institution. Michael Faraday’s Magnetic Laboratory",
       "url": "https://www.rigb.org/explore-science/explore/collection/michael-faradays-magnetic-laboratory",
@@ -252,6 +259,13 @@
       "title": "Institut Pasteur. Louis Pasteur et la conservation des vins",
       "url": "https://www.pasteur.fr/fr/file/42145/download#page=3",
       "locator": "PDF, p. 3. Dépôt du brevet du 11 avril 1865",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-patent-inpi",
+      "title": "Archives historiques de l’INPI. Procédé relatif à la conservation des vins",
+      "url": "https://archives.inpi.fr/brevets?detail=536271",
+      "locator": "Dossier 1BB67006, brevet 67006, dépôt 11 avril 1865, Louis Pasteur, Paris, 45 rue d’Ulm; additions des 27 mai et 26 octobre 1865",
       "retrieval": "opened"
     },
     {
@@ -294,6 +308,27 @@
       "title": "BnF. Les cahiers de Marie Curie conservés à la BnF sont-ils radioactifs ?",
       "url": "https://www.bnf.fr/fr/les-cahiers-de-marie-curie-conserves-la-bnf-sont-ils-radioactifs",
       "locator": "Département des Manuscrits, légendes des carnets 1 et 3. Dons des héritiers et dons ultérieurs",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-curie-bnf-catalog",
+      "title": "BnF Archives et manuscrits. Carnet de la découverte 1. Étude Uranium I",
+      "url": "https://archivesetmanuscrits.bnf.fr/ark:/12148/cc7376q/cd0e1355",
+      "locator": "NAF 18379 · XV Carnet de la découverte 1 · Étude Uranium I · 15 septembre 1897–18 mars 1898",
+      "retrieval": "indexed-record"
+    },
+    {
+      "id": "science-src-ant-calendar",
+      "title": "Российское историческое общество. К земле Южной неведомой",
+      "url": "https://historyrussia.org/sobytiya/k-zemle-yuzhnoj-nevedomoj",
+      "locator": "Раздел о 15/27 и 16/28 января 1820 года: гражданская реконструкция М. И. Белова и дата в письме М. П. Лазарева",
+      "retrieval": "opened"
+    },
+    {
+      "id": "science-src-ant-rgavmf",
+      "title": "РГАВМФ. Уникальные документы Морского архива",
+      "url": "https://rgavmf.ru/virtualnye-vystavki/unikalnye-dokumenty-morskogo-arkhiva",
+      "locator": "Ф. 1331. Оп. 4. Д. 536. Л. 6. Карта маршрута 16–22 января 1820 года; помета Беллинсгаузена «Увидели сплошной лед», 16 января по морскому счислению",
       "retrieval": "opened"
     },
     {
@@ -1166,8 +1201,8 @@
       "catalog": null,
       "creation": "science-kaluga-house",
       "gaps": {
-        "ru": "О месте постройки говорит памятная доска. Где находится сама установка, установить не удалось.",
-        "en": "A plaque identifies where the wind tunnel was built. Its present location has yet to be established."
+        "ru": "Подлинная труба, показанная в Доме-музее к 1940 году, погибла во время войны. Современная экспозиция показывает трубу или реконструкцию без опубликованного учётного номера; её нельзя выдавать за оригинал 1897 года.",
+        "en": "The original tunnel displayed in the house museum by 1940 was lost during the war. The current exhibition shows a tunnel or reconstruction without a published registration number; it must not be presented as the 1897 original."
       }
     },
     {
@@ -1511,7 +1546,10 @@
         "ru": "F373 обозначает издание в библиографии Фримена. Шифр отдельного экземпляра не установлен.",
         "en": "F373 identifies an edition in the Freeman bibliography. No individual copy shelfmark is asserted."
       },
-      "verificationScope": "edition-only"
+      "verifiedScope": {
+        "ru": "V подтверждает первое лондонское издание 1859 года и его библиографическую идентификацию, но не шифр отдельного экземпляра.",
+        "en": "V confirms the 1859 first London edition and its bibliographic identity, not the shelfmark of an individual copy."
+      }
     },
     {
       "id": "science-ring",
@@ -1523,9 +1561,10 @@
         "ru": "Диаметр кольца — 170 мм. Музей перечисляет медь, хлопок и железо. Рассмотреть эти материалы можно сейчас, а краткость сигнала приходится восстанавливать по описанию наблюдения.",
         "en": "The ring measures 170 mm across. The museum lists copper, cotton and iron. The materials are visible today. The brief duration of the signal survives in the account of the observation."
       },
-      "grade": "S",
+      "grade": "V",
       "sources": [
-        "science-src-ring"
+        "science-src-ring",
+        "science-src-ring-ref"
       ],
       "links": [
         "science-faraday",
@@ -1538,12 +1577,26 @@
       },
       "medium": "instrument",
       "holder": "inst-ri",
-      "inventory": null,
+      "inventory": "RIAC 00020",
+      "identifierType": "museum-number",
       "catalog": "science-src-ring",
       "creation": "inst-ri",
-      "gaps": {
-        "ru": "В открытом описании Королевского института номер не приведён.",
-        "en": "The Royal Institution’s public description lists no inventory number."
+      "display": {
+        "label": {
+          "ru": "Музей Фарадея · нижний этаж",
+          "en": "Faraday Museum · lower ground floor"
+        },
+        "grade": "V",
+        "live": false,
+        "sources": ["science-src-ring"],
+        "note": {
+          "ru": "Текущее описание Королевского института. Перед визитом проверить.",
+          "en": "Current Royal Institution listing. Confirm before visiting."
+        }
+      },
+      "verifiedScope": {
+        "ru": "V подтверждает номер RIAC 00020, дату опыта 29 августа 1831 года и изготовление кольца в подвальной лаборатории; текущую экспозицию следует перепроверять перед визитом.",
+        "en": "V confirms RIAC 00020, the experiment date of 29 August 1831 and manufacture in the basement laboratory; current display should be reconfirmed before a visit."
       }
     },
     {
@@ -1556,9 +1609,10 @@
         "ru": "В 1865 году Пастер подал заявку, связанную с сохранностью вина. Этот документ позволяет проследить, как проблема из торгового погреба попала в историю науки и промышленности.",
         "en": "Pasteur filed a patent application concerning the preservation of wine in 1865. It connects a problem for wine merchants to the history of science and industry."
       },
-      "grade": "S",
+      "grade": "V",
       "sources": [
-        "science-src-patent"
+        "science-src-patent",
+        "science-src-patent-inpi"
       ],
       "links": [
         "science-pasteur",
@@ -1569,12 +1623,13 @@
       },
       "medium": "document",
       "holder": null,
-      "inventory": null,
-      "catalog": null,
+      "inventory": "1BB67006",
+      "identifierType": "archival-reference",
+      "catalog": "science-src-patent-inpi",
       "creation": null,
-      "gaps": {
-        "ru": "Историческая справка института. Шифр патентного дела не установлен.",
-        "en": "This comes from the institute’s historical account. The patent file reference remains unconfirmed."
+      "verifiedScope": {
+        "ru": "V подтверждает первоначальную заявку № 67006 от 11 апреля 1865 года и шифр дела 1BB67006. Два дела от 27 мая и 26 октября являются дополнениями к тому же патенту, а не датами первоначальной заявки.",
+        "en": "V confirms initial application no. 67006 of 11 April 1865 and file reference 1BB67006. The files dated 27 May and 26 October are additions to the same patent, not dates of the original application."
       }
     },
     {
@@ -1587,9 +1642,10 @@
         "ru": "Рукописная тетрадь Пьера и Марии Кюри начинается 15 сентября 1897 года и заканчивается 18 марта 1898 года. Оба публичных сообщения о новых элементах появились позже.",
         "en": "Pierre and Marie Curie’s manuscript notebook begins on 15 September 1897 and ends on 18 March 1898. Both public reports on the new elements came later."
       },
-      "grade": "S",
+      "grade": "V",
       "sources": [
         "science-src-curie-archive",
+        "science-src-curie-bnf-catalog",
         "science-src-academy",
         "science-src-curie-group"
       ],
@@ -1606,12 +1662,17 @@
       },
       "medium": "manuscript",
       "holder": "inst-bnf",
-      "inventory": null,
-      "catalog": "science-src-curie-archive",
+      "inventory": "NAF 18379",
+      "identifierType": "shelfmark",
+      "catalog": "science-src-curie-bnf-catalog",
       "creation": null,
       "gaps": {
-        "ru": "Подпись к рис. 5 на с. 174 указывает шифры группы тетрадей NAF 18379–18381. Нужна отдельная запись на тетрадь № 1. У музейной фотографии собственный номер.",
-        "en": "Figure 5 on p. 174 identifies the group of notebooks as NAF 18379–18381. Notebook 1 still needs an individual catalogue record. The museum photograph carries its own number."
+        "ru": "Точное помещение, где велась тетрадь, не установлено. MCP75_03 — номер музейного изображения отдельной страницы, а не шифр рукописи.",
+        "en": "The exact room in which the notebook was kept remains unidentified. MCP75_03 identifies a museum image of a page, not the manuscript shelfmark."
+      },
+      "verifiedScope": {
+        "ru": "V подтверждает отдельный шифр NAF 18379, заглавие первой тетради и диапазон дат 15 сентября 1897 — 18 марта 1898 года.",
+        "en": "V confirms the individual shelfmark NAF 18379, the title of notebook 1 and its date range, 15 September 1897 to 18 March 1898."
       }
     },
     {
@@ -2354,7 +2415,9 @@
       "grade": "S",
       "sources": [
         "science-src-ant-nav",
-        "science-src-ant-dep"
+        "science-src-ant-dep",
+        "science-src-ant-calendar",
+        "science-src-ant-rgavmf"
       ],
       "links": [
         "science-antarctica",
@@ -2370,7 +2433,11 @@
         "precision": "sea",
         "grade": "S"
       },
-      "address": "Южный океан, сектор к западу от Гринвичского меридиана"
+      "address": "Южный океан, сектор к западу от Гринвичского меридиана",
+      "gaps": {
+        "ru": "Рукописная карта фиксирует 16 января по морскому счислению. М. И. Белов реконструировал гражданскую дату как 15/27 января; письмо Лазарева и устойчивая памятная традиция дают 16/28 января. Структурированная пара сохранена как историографически принятая, но не объявляется бесспорной гражданской датой.",
+        "en": "The manuscript chart records 16 January by nautical reckoning. M. I. Belov reconstructed the civil date as 15/27 January; Lazarev’s letter and the established commemorative tradition give 16/28 January. The structured pair follows that tradition but is not asserted as an uncontested civil date."
+      }
     },
     {
       "id": "science-port-jackson",
@@ -2827,7 +2894,9 @@
       "sources": [
         "science-src-ant",
         "science-src-ant-dep",
-        "science-src-ant-nav"
+        "science-src-ant-nav",
+        "science-src-ant-calendar",
+        "science-src-ant-rgavmf"
       ],
       "links": [
         "science-ice-edge",
@@ -2840,7 +2909,11 @@
         "os": "1820-01-16",
         "ns": "1820-01-28"
       },
-      "place": "science-ice-edge"
+      "place": "science-ice-edge",
+      "gaps": {
+        "ru": "16 января прямо отмечено на карте как дата по морскому счислению. Гражданская реконструкция 15/27 января и традиционная дата 16/28 января должны показываться как разные способы датировки.",
+        "en": "The chart explicitly labels 16 January as a nautical-reckoning date. The civil reconstruction 15/27 January and traditional 16/28 January date must be presented as distinct dating conventions."
+      }
     },
     {
       "id": "science-induction",
@@ -2895,7 +2968,10 @@
         "ns": "1898-07-18"
       },
       "place": "science-academy",
-      "verificationScope": "session-date-authorship"
+      "verifiedScope": {
+        "ru": "V подтверждает дату заседания и авторство печатного сообщения о полонии; оно не распространяется на все обстоятельства открытия.",
+        "en": "V confirms the session date and authorship of the printed polonium note; it does not cover every circumstance of the discovery."
+      }
     },
     {
       "id": "science-radium",
@@ -2925,7 +3001,10 @@
         "ns": "1898-12-26"
       },
       "place": "science-academy",
-      "verificationScope": "session-date-authorship"
+      "verifiedScope": {
+        "ru": "V подтверждает дату заседания и авторство печатного сообщения о радии; дата 19 декабря из хронологии ESPCI остаётся отдельным расхождением.",
+        "en": "V confirms the session date and authorship of the printed radium note; the ESPCI timeline's 19 December date remains a separate discrepancy."
+      }
     },
     {
       "id": "science-screening",
@@ -4042,7 +4121,9 @@
           "grade": "S",
           "sources": [
             "science-src-ant-dep",
-            "science-src-ant-nav"
+            "science-src-ant-nav",
+            "science-src-ant-calendar",
+            "science-src-ant-rgavmf"
           ],
           "links": [
             "science-ice-sighting"
@@ -4052,7 +4133,11 @@
             "ns": "1820-01-28"
           },
           "place": "science-ice-edge",
-          "type": "observation"
+          "type": "observation",
+          "gaps": {
+            "ru": "Морское счисление даёт 16 января; гражданская реконструкция М. И. Белова — 15/27 января. Здесь сохранена традиционная пара 16/28 января с явной оговоркой.",
+            "en": "Nautical reckoning gives 16 January; M. I. Belov’s civil reconstruction gives 15/27 January. The traditional 16/28 January pair is retained here with an explicit caveat."
+          }
         },
         {
           "title": {

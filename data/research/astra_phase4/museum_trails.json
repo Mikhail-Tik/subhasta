@@ -188,6 +188,7 @@
         "en": "Antoine-Jean Gros, pen, ink, black chalk and wash"
       },
       "inventory": "INV 27025, Recto",
+      "identifierType": "inventory",
       "holder": "inst-louvre",
       "creation": null,
       "date": {
@@ -229,6 +230,7 @@
         "en": "Benjamin Zix, pen and ink with wash"
       },
       "inventory": "RFML.AG.2019.33.26, Recto",
+      "identifierType": "inventory",
       "holder": "inst-louvre",
       "creation": null,
       "date": {
@@ -268,6 +270,7 @@
         "en": "Vladimir Alexeiev, copper"
       },
       "inventory": "OAP 3683",
+      "identifierType": "inventory",
       "holder": "inst-louvre",
       "creation": null,
       "date": {
@@ -303,6 +306,7 @@
         "en": "André Adolphe Eugène Disdéri, photograph album, card and leather"
       },
       "inventory": "PHO 1995 20 (1 à 162)",
+      "identifierType": "inventory",
       "holder": "inst-orsay",
       "creation": null,
       "date": {
@@ -341,6 +345,7 @@
         "en": "Joseph Kuhn, Aaron Gerschel. Aristotype"
       },
       "inventory": "RF MO PHO 2014 2 173",
+      "identifierType": "accession",
       "holder": "inst-orsay",
       "creation": null,
       "date": {
@@ -437,6 +442,7 @@
         "en": "Eugène Delacroix, pen and ink"
       },
       "inventory": "RF 39050, 8",
+      "identifierType": "inventory",
       "holder": "inst-louvre",
       "creation": null,
       "catalog": "museum-src-sketch",

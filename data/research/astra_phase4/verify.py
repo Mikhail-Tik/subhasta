@@ -171,6 +171,9 @@ class Gate:
                     continue
                 for i, row in enumerate(rows):
                     key = row.get('id') if isinstance(row, dict) else None
+                    if isinstance(row, dict) and 'verificationScope' in row:
+                        self.fail(key or f'{module}.{kind}[{i}]',
+                                  'use bilingual verifiedScope, not verificationScope')
                     if not nonempty(key) or not re.fullmatch(r'[a-z][a-z0-9]*(?:-[a-z0-9]+)+', key):
                         self.fail(f'{module}.{kind}[{i}]', 'invalid id')
                     elif key in self.records:

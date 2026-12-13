@@ -264,7 +264,7 @@
       "id": "state-src-germ",
       "title": "Deutscher Bundestag. Vor 150 Jahren. Konstituierende Sitzung des ersten Reichstages",
       "url": "https://www.bundestag.de/dokumente/textarchiv/2021/kw11-kalenderblatt-150jahre-reichstag-828278",
-      "locator": "Dates 1 and 18 January and 21 March 1871"
+      "locator": "Sections ‘Eröffnungssitzung im Berliner Stadtschloss’ and ‘Konstituierende Sitzung im preußischen Abgeordnetenhaus’ · 21 March 1871 · 13:00 and 15:05"
     },
     {
       "id": "state-src-werner",
@@ -1045,7 +1045,10 @@
       "catalog": "state-src-poltava",
       "creation": null,
       "repository": "РГАДА",
-      "verificationScope": "archival-identity-and-date"
+      "verifiedScope": {
+        "ru": "V подтверждает архивную идентификацию письма, шифр и двойную дату; не реконструирует обстоятельства его написания.",
+        "en": "V confirms the letter's archival identity, reference and dual date; it does not reconstruct the circumstances in which it was written."
+      }
     },
     {
       "id": "state-council-drafts",
@@ -1154,6 +1157,10 @@
       "gaps": {
         "ru": "Опись австрийского экземпляра указывает 218 листов, красную кожу и футляр с зелёным бархатом; Normalexemplar — 220 листов, бархат и золочёные гербы. Физическое описание в номинации ЮНЕСКО совпадает со вторым, хотя заголовок называет Austrian copy. Причина смешения не установлена. Испанский посланник акт не подписал: нельзя называть все восемь представленных держав подписавшими. V относится к архивной идентификации, дате и прямо прочитанным статьям.",
         "en": "The Austrian-copy record lists 218 folios, red leather and a case lined in green velvet; the Normalexemplar has 220 leaves, velvet and gilded arms. The UNESCO nomination’s physical description matches the latter although its heading says Austrian copy. The reason for the conflation is unresolved. The Spanish envoy did not sign, so all eight represented powers cannot be called signatories. V applies to archival identity, date and the clauses read directly."
+      },
+      "verifiedScope": {
+        "ru": "V подтверждает шифр, дату и физическое описание австрийского экземпляра, а также отдельно шифр Normalexemplar. Оно не снимает расхождение досье ЮНЕСКО и не расширяет круг подписантов.",
+        "en": "V confirms the reference, date and physical description of the Austrian copy and, separately, the Normalexemplar reference. It does not resolve the UNESCO dossier discrepancy or enlarge the set of signatories."
       }
     },
     {
@@ -3106,8 +3113,8 @@
         "en": "Opening of the first imperial Reichstag"
       },
       "text": {
-        "ru": "Прочтите подпись под гравюрой. Тронная речь на открытии рейхстага прозвучала в Белом зале Берлинского дворца. Первое заседание депутатов в тот же день прошло в здании прусской Палаты господ.",
-        "en": "Read the caption under the engraving. The opening speech from the throne was delivered in the White Hall of the Berlin Palace. The deputies held their first sitting in the Prussian House of Lords later that day."
+        "ru": "Тронная речь на открытии рейхстага прозвучала в Белом зале Берлинского дворца. Затем депутаты перешли в прусскую Палату депутатов (Abgeordnetenhaus) на Дёнхофплац; конституирующее заседание началось в 15:05. Подпись к иллюстрации на той же странице противоречиво называет Палату господ.",
+        "en": "The speech from the throne was delivered in the White Hall of the Berlin Palace. Deputies then moved to the Prussian House of Representatives (Abgeordnetenhaus) at Dönhoffplatz; the constituent sitting opened at 3:05 p.m. A caption on the same page inconsistently names the House of Lords."
       },
       "grade": "S",
       "sources": [

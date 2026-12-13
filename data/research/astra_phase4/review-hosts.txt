@@ -320,7 +320,6 @@ www.nhm.ac.uk
 www.niph.go.jp
 www.nps.gov
 www.nyc.gov
-www.open.ac.uk
 www.orientalstudies.ru
 www.paris.fr
 www.parismuseescollections.paris.fr
@@ -378,3 +377,8 @@ yarartmuseum.ru
 yarkremlin.ru
 ypmuseum.ru
 zabytki.in.ua
+archives.inpi.fr
+archivesetmanuscrits.bnf.fr
+chelseasociety.org.uk
+historyrussia.org
+rgavmf.ru

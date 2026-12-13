@@ -71,6 +71,12 @@
       "locator": "RF 2775, inventory, signature, History – Provenance, Exhibitions (Paris 1877, New York 1886, Moscow 1971)"
     },
     {
+      "id": "institutions-src-caillebotte-bequest",
+      "title": "Musée d’Orsay. Le legs Caillebotte, une affaire délicate",
+      "url": "https://www.musee-orsay.fr/fr/magazine/2024-10-03/le-legs-caillebotte-une-affaire-delicate",
+      "locator": "Section « Janvier 1895 – novembre 1896 ». Décret du 25 février 1896; remise des œuvres par Martial Caillebotte à Léonce Bénédite le 23 novembre 1896; dossier AN 20144790/80"
+    },
+    {
       "id": "institutions-geo-pushkin-museum",
       "title": "GeoNames. Pushkin State Museum of Fine Arts",
       "url": "https://www.geonames.org/6956704",
@@ -2851,6 +2857,7 @@
         "year": 1877
       },
       "inventory": "RF 2775",
+      "identifierType": "accession",
       "otherInventory": [
         "INV 363"
       ],
@@ -2867,8 +2874,8 @@
         "institutions-src-pushkin-museum-3"
       ],
       "gaps": {
-        "ru": "Зал в просмотренной записи не указан. Точки мольберта и сделки не локализованы.",
-        "en": "The record consulted gives no room number. Easel and transaction locations are unresolved."
+        "ru": "Карточка Орсе помечает работу как не выставленную в настоящее время. Точки мольберта и сделки не локализованы.",
+        "en": "The Orsay record marks the work as not currently on display. Easel and transaction locations remain unresolved."
       }
     },
     {
@@ -3015,7 +3022,8 @@
       "grade": "V",
       "sources": [
         "institutions-src-pushkin-museum-3",
-        "institutions-src-lux-history"
+        "institutions-src-lux-history",
+        "institutions-src-caillebotte-bequest"
       ],
       "links": [
         "art-monet",
@@ -3103,7 +3111,7 @@
         {
           "type": "bequest",
           "date": {
-            "year": 1896
+            "ns": "1896-11-23"
           },
           "place": "institutions-lux",
           "title": {
@@ -3111,13 +3119,14 @@
             "en": "State acceptance"
           },
           "text": {
-            "ru": "В 1896 году государство приняло полотно по завещанию Кайботта для Люксембургского музея. Орсе указывает поступление 23 марта и получение от Марсиаля Кайботта в ноябре. По этой записи нельзя установить день перевозки.",
-            "en": "In 1896 the state accepted the Caillebotte bequest for the Luxembourg museum. Orsay lists entry on 23 March and collection from Martial Caillebotte in November. The transport date cannot be inferred from these entries."
+            "ru": "После декрета от 25 февраля Марсиаль Кайботт передал принятые государством работы Леонсу Бенедиту 23 ноября 1896 года. Карточка RF 2775 отдельно содержит дату входа в Люксембургский музей 23 марта; административный смысл этой даты требует журнала поступлений.",
+            "en": "Following the decree of 25 February, Martial Caillebotte handed the works accepted by the state to Léonce Bénédite on 23 November 1896. Record RF 2775 separately gives 23 March as the Luxembourg Museum entry date; the administrative meaning of that date still requires the intake register."
           },
           "grade": "V",
           "sources": [
             "institutions-src-pushkin-museum-3",
-            "institutions-src-lux-history"
+            "institutions-src-lux-history",
+            "institutions-src-caillebotte-bequest"
           ]
         },
         {

@@ -2,9 +2,9 @@
   "version": "1.0",
   "policy": "Advisory only. Each proposed suffix also admits subdomains. Check ownership and permitted scope before approval.",
   "totals": {
-    "manual": 112,
-    "candidate": 215,
-    "existing": 37,
+    "manual": 115,
+    "candidate": 216,
+    "existing": 38,
     "map-only": 14
   },
   "proposedSuffixes": [
@@ -149,6 +149,7 @@
     "old2.arseniev.org",
     "orientalstudies.ru",
     "pan-art-journal.ru",
+    "parismuseescollections.paris.fr",
     "parlament.gv.at",
     "pasteur.fr",
     "pbio.akademia.mil.pl",
@@ -458,6 +459,19 @@
       "action": "manual"
     },
     {
+      "host": "archives.inpi.fr",
+      "suffix": "archives.inpi.fr",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "science-src-patent-inpi"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "archivesautonomies.org",
       "suffix": "archivesautonomies.org",
       "verdict": "unknown",
@@ -469,6 +483,19 @@
       ],
       "access": {
         "opened": 3
+      },
+      "action": "manual"
+    },
+    {
+      "host": "archivesetmanuscrits.bnf.fr",
+      "suffix": "archivesetmanuscrits.bnf.fr",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "science-src-curie-bnf-catalog"
+      ],
+      "access": {
+        "indexed": 1
       },
       "action": "manual"
     },
@@ -792,6 +819,19 @@
       "action": "candidate"
     },
     {
+      "host": "chelseasociety.org.uk",
+      "suffix": "chelseasociety.org.uk",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "art-src-temeraire-studio"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
       "host": "claudemonetgiverny.fr",
       "suffix": "claudemonetgiverny.fr",
       "verdict": "unknown",
@@ -1061,12 +1101,13 @@
       "verdict": "unknown",
       "group": "mirror",
       "ids": [
+        "art-src-haulers-letters-1873",
         "painting-src-surikov-letters",
         "painting-src-repin-offer",
         "region-src-ilevsky"
       ],
       "access": {
-        "opened": 3
+        "opened": 4
       },
       "action": "manual"
     },
@@ -1508,6 +1549,19 @@
         "opened": 7
       },
       "action": "candidate"
+    },
+    {
+      "host": "historyrussia.org",
+      "suffix": "historyrussia.org",
+      "verdict": "trusted",
+      "group": "review",
+      "ids": [
+        "science-src-ant-calendar"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "existing"
     },
     {
       "host": "hurlus.fr",
@@ -2669,6 +2723,19 @@
         "opened": 1
       },
       "action": "candidate"
+    },
+    {
+      "host": "rgavmf.ru",
+      "suffix": "rgavmf.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "science-src-ant-rgavmf"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
     },
     {
       "host": "rgo.ru",
@@ -4687,13 +4754,14 @@
         "art-src-bronze",
         "collectors-ors",
         "institutions-src-pushkin-museum-3",
+        "institutions-src-caillebotte-bequest",
         "institutions-src-orsay",
         "museum-src-album",
         "museum-src-visit",
         "museum-src-dancer"
       ],
       "access": {
-        "opened": 7
+        "opened": 8
       },
       "action": "candidate"
     },
@@ -4926,9 +4994,10 @@
         "duel-src-girardet"
       ],
       "access": {
-        "indexed": 3
+        "opened": 2,
+        "indexed": 1
       },
-      "action": "manual"
+      "action": "candidate"
     },
     {
       "host": "www.parlament.gv.at",
@@ -5124,13 +5193,14 @@
       "group": "research",
       "ids": [
         "science-src-ring",
+        "science-src-ring-ref",
         "science-src-lab",
         "institutions-src-ri",
         "address-ri",
         "venue-src-obj-ri-guide"
       ],
       "access": {
-        "opened": 5
+        "opened": 6
       },
       "action": "candidate"
     },

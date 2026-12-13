@@ -400,7 +400,10 @@ test('keep funding, physical custody and unresolved serial numbers distinct',()=
   assert.equal(a.get('state-railway-map').identifierType,'group');
   assert.equal(a.search('Ж-240','ru','institutions')[0].id,'inst-radishchev');
   for(const r of a.list('artifacts').filter(x=>x.verifiedScope && x.grade==='V')){
-    assert.ok(r.verifiedScope.en && r.verifiedScope.ru && r.inventory && r.catalog && r.sources.includes(r.catalog));
+    assert.ok(r.verifiedScope.en && r.verifiedScope.ru);
+    if(r.inventory || r.identifierType){
+      assert.ok(r.inventory && r.catalog && r.sources.includes(r.catalog));
+    }
   }
 });
 

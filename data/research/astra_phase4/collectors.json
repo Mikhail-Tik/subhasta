@@ -429,6 +429,7 @@
       "holder": "inst-pushkin-museum",
       "creation": "collectors-giverny",
       "inventory": "Ж-3398",
+      "identifierType": "museum-number",
       "catalog": "collectors-cat-m",
       "formerInventory": {
         "GMNZI": "370"
@@ -512,6 +513,7 @@
       "holder": "inst-orsay",
       "creation": "collectors-giverny",
       "inventory": "A 3225",
+      "identifierType": "accession",
       "catalog": "collectors-ors",
       "custodian": "inst-louvre",
       "display": {

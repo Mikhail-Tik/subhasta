@@ -2,28 +2,28 @@
   "version": "1.0",
   "files": {
     "art": {
-      "sha256": "6c7d757414c0a9075efbe99431415bc97d886d60695a6f7e916f283f3ce11ff8",
-      "bytes": 247564
+      "sha256": "ad1428c377d4576097512ecb3513f5e4a1b8bfe2ad76c09986dd33cb92c7aad4",
+      "bytes": 249180
     },
     "collectors": {
-      "sha256": "e214c2fefd2c57a0b7c09f53ea83ab70cec6550dc694d78376d3b5c6cd27363d",
-      "bytes": 56419
+      "sha256": "d5fa0dc25d2d1885f8ea6817a090e5058a4fe5df75064fd3dd7fca1cf4ff186f",
+      "bytes": 56497
     },
     "science": {
-      "sha256": "d490d2230273abf01641055e021534c08e4ccc09be8b1f6e47ff79041c2a4a7c",
-      "bytes": 174647
+      "sha256": "97308d7a11ebb0031bfd2933371db100ca8ee6e1f967c22116395744304d3be3",
+      "bytes": 182258
     },
     "letters": {
-      "sha256": "0b0069f65b60c7546bc82b63873b2f1b7a690fc03ad974546ba129f479234218",
-      "bytes": 190252
+      "sha256": "4af4004909479c40f4355ba66b63b876e59b223592a41bbbb2a8a620604e7376",
+      "bytes": 190605
     },
     "state": {
-      "sha256": "191596b266336c9db11daa698c13877d5eb2fbaac075c8df90d4d8d45ae3734d",
-      "bytes": 177086
+      "sha256": "cc00e2eea03e1d3132b0bc591d2590e7e44383aa2af0f311e43cb75e484f21ac",
+      "bytes": 178403
     },
     "institutions": {
-      "sha256": "2eeadd3adc87c6495a7efc326bb807695473995eb9b5fbc8c95927bd18d30f5e",
-      "bytes": 159865
+      "sha256": "caca16ed89bb1a52228eb618c8945aa8f3893f7ffc0ba92bc5d9e3f2308d3ef3",
+      "bytes": 160686
     },
     "sandbox_primitives": {
       "sha256": "4fd08d2ef9185daa86c23185b4060dbd9f7046619e9af8fb60fd587901bd4b4e",
@@ -54,8 +54,8 @@
       "bytes": 35807
     },
     "museum_trails": {
-      "sha256": "d206b267633df4b80f7e33fa39e8da1e888f0cf42fdb782ad088eb46918f451b",
-      "bytes": 98145
+      "sha256": "334f52a99f9cb7f91ff80dee0ceb2fc9097c1a33c9458a6cd4df0fcb05839e55",
+      "bytes": 98367
     },
     "dillon": {
       "sha256": "76a62e3df84b15272abe42815df660ffb996fdb4846b2a8ee71477e13dd1bd30",
@@ -96,22 +96,22 @@
       "writer": 11
     },
     "grades": {
-      "S": 789,
+      "S": 786,
       "U": 233,
-      "V": 128
+      "V": 131
     },
     "geo": {
       "S": 103,
       "U": 172,
       "V": 5
     },
-    "withInventory": 83,
-    "withInventoryHolderAndCatalogue": 77,
-    "sourceRecords": 984,
-    "distinctUrls": 963,
+    "withInventory": 86,
+    "withInventoryHolderAndCatalogue": 79,
+    "sourceRecords": 992,
+    "distinctUrls": 971,
     "hostSummary": {
-      "trusted": 37,
-      "unknown": 341
+      "trusted": 38,
+      "unknown": 345
     },
     "tracked": 49,
     "paintingsWithTrail": 25,
@@ -119,10 +119,10 @@
     "paintingsWithId": 24,
     "questions": 352,
     "dates": 871,
-    "doubleDates": 138,
+    "doubleDates": 139,
     "totalRecords": 1150,
     "trailSteps": 310,
-    "trackedWithIdentifier": 47,
+    "trackedWithIdentifier": 48,
     "sourceComparisons": {
       "contradiction": 42,
       "exclusion": 2,
@@ -164,7 +164,7 @@
     "labelsWithNumbers": 55,
     "visits": 79,
     "holdings": 144,
-    "withNumberAndCatalogue": 132,
+    "withNumberAndCatalogue": 134,
     "institutionsWithNumbers": 75,
     "institutionsWithLinkedRoutes": 31,
     "institutionsWithGuidedRoutes": 23
@@ -3808,8 +3808,8 @@
   },
   "collections": {
     "file": "collection_showcases.json",
-    "sha256": "8417b67292e981e9eb25f0fe68d04a97eda9d6746fa231fd99715f06f3a70c7d",
-    "bytes": 347963
+    "sha256": "03939b7ed963dc14da5f40ace7a6a523c6c0dca4e86a07d439a333ce44bc948b",
+    "bytes": 348135
   },
   "hosts": {
     "1851.fr": {
@@ -3892,10 +3892,20 @@
       "example": "collectors-addr-rg",
       "records": 1
     },
+    "archives.inpi.fr": {
+      "verdict": "unknown",
+      "example": "science-src-patent-inpi",
+      "records": 1
+    },
     "archivesautonomies.org": {
       "verdict": "unknown",
       "example": "duel-src-vendome-act",
       "records": 3
+    },
+    "archivesetmanuscrits.bnf.fr": {
+      "verdict": "unknown",
+      "example": "science-src-curie-bnf-catalog",
+      "records": 1
     },
     "archivinformationssystem.at": {
       "verdict": "unknown",
@@ -4012,6 +4022,11 @@
       "example": "letters-src-mel",
       "records": 3
     },
+    "chelseasociety.org.uk": {
+      "verdict": "unknown",
+      "example": "art-src-temeraire-studio",
+      "records": 1
+    },
     "claudemonetgiverny.fr": {
       "verdict": "unknown",
       "example": "address-gm",
@@ -4109,8 +4124,8 @@
     },
     "djvu.online": {
       "verdict": "unknown",
-      "example": "painting-src-surikov-letters",
-      "records": 3
+      "example": "art-src-haulers-letters-1873",
+      "records": 4
     },
     "doc.fipi.ru": {
       "verdict": "trusted",
@@ -4256,6 +4271,11 @@
       "verdict": "unknown",
       "example": "institutions-geo-british-museum",
       "records": 7
+    },
+    "historyrussia.org": {
+      "verdict": "trusted",
+      "example": "science-src-ant-calendar",
+      "records": 1
     },
     "hurlus.fr": {
       "verdict": "unknown",
@@ -4670,6 +4690,11 @@
     "radium.net.espci.fr": {
       "verdict": "unknown",
       "example": "science-src-espci",
+      "records": 1
+    },
+    "rgavmf.ru": {
+      "verdict": "unknown",
+      "example": "science-src-ant-rgavmf",
       "records": 1
     },
     "rgo.ru": {
@@ -5345,7 +5370,7 @@
     "www.musee-orsay.fr": {
       "verdict": "unknown",
       "example": "art-src-bronze",
-      "records": 7
+      "records": 8
     },
     "www.musee-rodin.fr": {
       "verdict": "unknown",
@@ -5475,7 +5500,7 @@
     "www.rigb.org": {
       "verdict": "unknown",
       "example": "science-src-ring",
-      "records": 5
+      "records": 6
     },
     "www.rijksmuseum.nl": {
       "verdict": "unknown",
