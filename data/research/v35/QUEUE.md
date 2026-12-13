@@ -11,9 +11,12 @@ commits and pushes. Owners add items at the end or reorder; the desk never delet
   - Added: story time-of-troubles-1598-1613 in stories_c.json, 14 steps (Uglich 1591 to the election of 1613), no pictures.
 - [x] Pugachev's rebellion, 1773–1775 (the road of the rising, Pushkin's "The Captain's Daughter" and "A History of Pugachev") — 2026-11-30
   - Added: story pugachev-1773-1775 in stories_c.json, 12 steps (the Don to Bolotnaya Square, then Pushkin's two books), one Pushkin quotation, no pictures; Pushkin's 1833 journey still to be sourced.
-- [ ] The Crimean War, 1853–1856 (Sevastopol, Tolstoy's Sevastopol Sketches, Roubaud's panorama)
-- [ ] The Russo-Japanese War, 1904–1905 (Port Arthur, Tsushima)
-- [ ] The Eastern Front, 1914–1917 (Tannenberg, the Brusilov offensive)
+- [x] The Crimean War, 1853–1856 (Sevastopol, Tolstoy's Sevastopol Sketches, Roubaud's panorama) — 2026-12-13
+  - Added: story crimean-war-1853-1856 in stories_c.json, 16 steps (Menshikov's mission to Roubaud's panorama, 1905), no pictures (Commons not reachable), no Tolstoy quotation (Russian text not opened).
+- [x] The Russo-Japanese War, 1904–1905 (Port Arthur, Tsushima) — 2026-12-13
+  - Added: story russo-japanese-war-1904-1905 in stories_c.json, 11 steps (the lease of 1898 to the Peace of Portsmouth), the Baltic Fleet's route, no pictures.
+- [x] The Eastern Front, 1914–1917 (Tannenberg, the Brusilov offensive) — 2026-12-13
+  - Added: story eastern-front-1914-1917 in stories_c.json, 9 steps (mobilisation to Brest-Litovsk), no pictures; Romania's entry and Germany's declaration of war not dated (no opened page).
 - [ ] The Civil War, 1918–1922 (the fronts, the emigration)
 - [ ] The Siege of Leningrad, 1941–1944 (the Road of Life, Tanya Savicheva's diary)
 - [ ] Stalingrad, 1942–1943

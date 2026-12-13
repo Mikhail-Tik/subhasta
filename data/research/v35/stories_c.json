@@ -1567,10 +1567,1393 @@
      "https://www.britannica.com/biography/Aleksandr-Sergeyevich-Pushkin/Return-from-exile"
     ]
    ]
+  },
+  {
+   "id": "crimean-war-1853-1856",
+   "n": {
+    "en": "The Crimean War, 1853–1856",
+    "ru": "Крымская война, 1853–1856"
+   },
+   "years": [
+    1853,
+    1905
+   ],
+   "grades": [
+    9
+   ],
+   "lede": {
+    "en": "A quarrel over the holy places of Palestine became a war of Russia against the Ottoman Empire, Britain, France and Piedmont. Its heart was the eleven-month siege of Sevastopol. A young artillery officer, Leo Tolstoy, wrote it from the bastions, and fifty years later Franz Roubaud painted one of its days on a canvas 115 metres long.",
+    "ru": "Спор о святых местах Палестины обернулся войной России против Османской империи, Британии, Франции и Пьемонта. Её сердце — одиннадцатимесячная осада Севастополя. Молодой артиллерийский офицер Лев Толстой писал о ней с бастионов, а через полвека Франц Рубо написал один её день на холсте длиной 115 метров."
+   },
+   "steps": [
+    {
+     "y": 1853,
+     "ll": [
+      41.0122,
+      28.976
+     ],
+     "z": 4,
+     "h": {
+      "en": "Menshikov in Constantinople",
+      "ru": "Меншиков в Константинополе"
+     },
+     "t": {
+      "en": "France won from the Sultan a leading role for Catholics at the Christian holy places, among them the Church of the Nativity. In February 1853 Nicholas I sent Prince Alexander Menshikov to the Porte. He demanded a Russian protectorate over all 12 million Orthodox Christians of the empire. The Sultan refused the widest demands. Most historians see the holy places as a pretext.",
+      "ru": "Франция добилась от султана первенства католиков в христианских святых местах, в том числе в храме Рождества. В феврале 1853 года Николай I отправил к Порте князя Александра Меншикова. Тот потребовал русского покровительства над всеми 12 миллионами православных подданных империи. Султан отверг самые широкие требования. Большинство историков считает святые места лишь поводом."
+     },
+     "wiki": {
+      "en": "Crimean War"
+     },
+     "people": [
+      "nicholas-i"
+     ],
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Crimean War",
+       "https://en.wikipedia.org/wiki/Crimean_War"
+      ]
+     ]
+    },
+    {
+     "y": 1853,
+     "ll": [
+      44.4268,
+      26.1025
+     ],
+     "z": 4,
+     "h": {
+      "en": "Across the Prut",
+      "ru": "За Прут"
+     },
+     "t": {
+      "en": "In July 1853 Russian troops crossed the Prut and occupied the Danubian Principalities, Moldavia and Wallachia. The Ottomans declared war on Russia in October.",
+      "ru": "В июле 1853 года русские войска перешли Прут и заняли Дунайские княжества — Молдавию и Валахию. В октябре Османская империя объявила России войну."
+     },
+     "wiki": {
+      "en": "Danubian Principalities"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Crimean War",
+       "https://en.wikipedia.org/wiki/Crimean_War"
+      ]
+     ]
+    },
+    {
+     "y": 1853,
+     "date": "1853-11-30",
+     "date_os": "1853-11-18",
+     "ll": [
+      42.0264,
+      35.1551
+     ],
+     "z": 5,
+     "h": {
+      "en": "Sinop, 30 November 1853",
+      "ru": "Синоп, 18 (30) ноября 1853 года"
+     },
+     "t": {
+      "en": "Admiral Pavel Nakhimov’s squadron destroyed Osman Pasha’s Ottoman squadron in the harbour of Sinop. The Russians lost 37 killed and 229 wounded. About 2,700 of 4,200 Ottoman sailors were killed, and the town burned under Russian fire. The British press called it the “Massacre of Sinope”. The battle strengthened the war parties in Britain and France.",
+      "ru": "Эскадра адмирала Павла Нахимова уничтожила османскую эскадру Осман-паши в Синопской бухте. Русские потеряли 37 человек убитыми и 229 ранеными. Из 4200 османских моряков погибли около 2700, город горел под русским огнём. Британские газеты назвали бой «Синопской резнёй». Сражение усилило партии войны в Британии и Франции."
+     },
+     "wiki": {
+      "en": "Battle of Sinop",
+      "ru": "Синопское сражение"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Battle of Sinop",
+       "https://en.wikipedia.org/wiki/Battle_of_Sinop"
+      ]
+     ]
+    },
+    {
+     "y": 1854,
+     "date": "1854-03-28",
+     "ll": [
+      51.5034,
+      -0.1276
+     ],
+     "z": 3,
+     "h": {
+      "en": "Britain and France at war",
+      "ru": "Британия и Франция вступают в войну"
+     },
+     "t": {
+      "en": "France declared war on Russia on 27 March 1854 and Britain on 28 March. The allies first sent troops to the Danube. Then they chose Sevastopol, the base of Russia’s Black Sea Fleet, as their target.",
+      "ru": "Франция объявила войну России 27 марта 1854 года, Британия — 28 марта. Сначала союзники послали войска на Дунай. Затем целью стал Севастополь — база русского Черноморского флота."
+     },
+     "wiki": {
+      "en": "Crimean War"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Crimean War",
+       "https://en.wikipedia.org/wiki/Crimean_War"
+      ],
+      [
+       "Wikipedia (en): Siege of Sevastopol (1854–1855)",
+       "https://en.wikipedia.org/wiki/Siege_of_Sevastopol_(1854%E2%80%931855)"
+      ]
+     ]
+    },
+    {
+     "y": 1854,
+     "date": "1854-09-14",
+     "ll": [
+      45.19,
+      33.37
+     ],
+     "z": 5,
+     "h": {
+      "en": "The landing at Eupatoria",
+      "ru": "Высадка у Евпатории"
+     },
+     "t": {
+      "en": "On 14 September 1854 the British, French and Ottoman armies landed near Eupatoria on the west coast of the Crimea. About 50,000 men were to march south on Sevastopol.",
+      "ru": "14 сентября 1854 года британская, французская и османская армии высадились у Евпатории на западном берегу Крыма. Около 50 000 человек должны были идти на юг, к Севастополю."
+     },
+     "route": [
+      [
+       45.19,
+       33.37
+      ],
+      [
+       44.83,
+       33.67
+      ],
+      [
+       44.6,
+       33.53
+      ]
+     ],
+     "wiki": {
+      "en": "Siege of Sevastopol (1854–1855)"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Siege of Sevastopol (1854–1855)",
+       "https://en.wikipedia.org/wiki/Siege_of_Sevastopol_(1854%E2%80%931855)"
+      ]
+     ]
+    },
+    {
+     "y": 1854,
+     "date": "1854-09-20",
+     "date_os": "1854-09-08",
+     "ll": [
+      44.83,
+      33.67
+     ],
+     "z": 5,
+     "h": {
+      "en": "The Alma",
+      "ru": "Альма"
+     },
+     "t": {
+      "en": "On 20 September 1854 the Anglo-French army under Saint-Arnaud and Raglan defeated Menshikov’s army on the river Alma. The Russians lost about 6,000 men and fell back on Sevastopol.",
+      "ru": "20 сентября 1854 года англо-французская армия Сент-Арно и Раглана разбила армию Меншикова на реке Альме. Русские потеряли около 6000 человек и отошли к Севастополю."
+     },
+     "wiki": {
+      "en": "Battle of the Alma",
+      "ru": "Сражение на Альме"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Siege of Sevastopol (1854–1855)",
+       "https://en.wikipedia.org/wiki/Siege_of_Sevastopol_(1854%E2%80%931855)"
+      ]
+     ]
+    },
+    {
+     "y": 1854,
+     "date": "1854-10-17",
+     "date_os": "1854-10-05",
+     "ll": [
+      44.6167,
+      33.5254
+     ],
+     "z": 5,
+     "h": {
+      "en": "The siege begins",
+      "ru": "Начало осады"
+     },
+     "t": {
+      "en": "The Russians scuttled their own ships at the mouth of the harbour to bar the way to the allied fleets. The garrison counted about 36,600 men in October. On 5 (17) October 1854 the first bombardment began. Vice-Admiral Vladimir Kornilov was killed on the Malakhov Kurgan that day.",
+      "ru": "Русские затопили свои корабли у входа в бухту, чтобы закрыть путь союзным флотам. В октябре гарнизон насчитывал около 36 600 человек. 5 (17) октября 1854 года началась первая бомбардировка. В этот день на Малаховом кургане погиб вице-адмирал Владимир Корнилов."
+     },
+     "wiki": {
+      "en": "Siege of Sevastopol (1854–1855)",
+      "ru": "Оборона Севастополя (1854—1855)"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Siege of Sevastopol (1854–1855)",
+       "https://en.wikipedia.org/wiki/Siege_of_Sevastopol_(1854%E2%80%931855)"
+      ],
+      [
+       "Harvard, Imperiia Project: The Crimean War and the Siege of Sevastopol",
+       "https://scalar.fas.harvard.edu/imperiia/the-crimean-war-and-the-siege-of-sevastopol"
+      ]
+     ]
+    },
+    {
+     "y": 1854,
+     "date": "1854-10-25",
+     "ll": [
+      44.5,
+      33.6
+     ],
+     "z": 5,
+     "h": {
+      "en": "Balaclava and Inkerman",
+      "ru": "Балаклава и Инкерман"
+     },
+     "t": {
+      "en": "The Russian field army struck at the allied base. At Balaclava on 25 October 1854 the British Light Brigade charged the Russian guns and lost 278 of about 700 men. At Inkerman on 5 November the Russian attack failed. The allies did not storm the city before winter.",
+      "ru": "Русская полевая армия ударила по базе союзников. Под Балаклавой 25 октября 1854 года британская лёгкая кавалерийская бригада атаковала русские батареи и потеряла 278 человек из примерно 700. Под Инкерманом 5 ноября русская атака не удалась. До зимы союзники город не штурмовали."
+     },
+     "route": [
+      [
+       44.5,
+       33.6
+      ],
+      [
+       44.6,
+       33.61
+      ]
+     ],
+     "wiki": {
+      "en": "Battle of Balaclava",
+      "ru": "Балаклавское сражение"
+     },
+     "vf": "U",
+     "src": [
+      [
+       "Wikipedia (en): Siege of Sevastopol (1854–1855)",
+       "https://en.wikipedia.org/wiki/Siege_of_Sevastopol_(1854%E2%80%931855)"
+      ],
+      [
+       "Wikipedia (en): Crimean War",
+       "https://en.wikipedia.org/wiki/Crimean_War"
+      ]
+     ]
+    },
+    {
+     "y": 1854,
+     "ll": [
+      44.6,
+      33.53
+     ],
+     "z": 5,
+     "h": {
+      "en": "Tolstoy on the bastions",
+      "ru": "Толстой на бастионах"
+     },
+     "t": {
+      "en": "The young officer Leo Tolstoy came to Sevastopol in November 1854. He wrote three sketches: “Sevastopol in December”, “Sevastopol in May” and “Sevastopol in August”. The first appeared in 1855. The May sketch ends by naming its only hero: the truth. Isabel Hapgood’s English translation came out in 1888.",
+      "ru": "Молодой офицер Лев Толстой прибыл в Севастополь в ноябре 1854 года. Он написал три рассказа: «Севастополь в декабре месяце», «Севастополь в мае» и «Севастополь в августе 1855 года». Первый вышел в 1855 году. Майский рассказ заканчивается словами о единственном его герое — правде. Английский перевод Изабел Хэпгуд вышел в 1888 году."
+     },
+     "wiki": {
+      "en": "Sevastopol Sketches",
+      "ru": "Севастопольские рассказы"
+     },
+     "people": [
+      "tolstoy"
+     ],
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Sevastopol Sketches",
+       "https://en.wikipedia.org/wiki/Sevastopol_Sketches"
+      ],
+      [
+       "Project Gutenberg: Tolstoy, “Sevastopol”, tr. Isabel F. Hapgood (1888)",
+       "https://gutenberg.org/cache/epub/47197/pg47197-images.html"
+      ]
+     ]
+    },
+    {
+     "y": 1855,
+     "date": "1855-03-02",
+     "ll": [
+      59.9398,
+      30.3146
+     ],
+     "z": 3,
+     "h": {
+      "en": "A new tsar",
+      "ru": "Новый царь"
+     },
+     "t": {
+      "en": "Nicholas I died in March 1855, in the middle of the siege. His son Alexander II inherited the war.",
+      "ru": "Николай I умер в марте 1855 года, в разгар осады. Войну унаследовал его сын Александр II."
+     },
+     "people": [
+      "nicholas-i",
+      "alexander-ii"
+     ],
+     "wiki": {
+      "en": "Nicholas I of Russia"
+     },
+     "vf": "U",
+     "src": [
+      [
+       "Wikipedia (en): Crimean War",
+       "https://en.wikipedia.org/wiki/Crimean_War"
+      ]
+     ]
+    },
+    {
+     "y": 1855,
+     "date": "1855-06-18",
+     "date_os": "1855-06-06",
+     "ll": [
+      44.6085,
+      33.5585
+     ],
+     "z": 6,
+     "h": {
+      "en": "The Malakhov Kurgan, 6 (18) June 1855",
+      "ru": "Малахов курган, 6 (18) июня 1855 года"
+     },
+     "t": {
+      "en": "After a fourth bombardment the French and British stormed the Malakhov Kurgan and the Great Redan on 6 (18) June 1855. The assault was beaten off. This is the day Franz Roubaud chose for his panorama.",
+      "ru": "После четвёртой бомбардировки французы и британцы 6 (18) июня 1855 года пошли на штурм Малахова кургана и Большого редана. Штурм был отбит. Именно этот день Франц Рубо выбрал для своей панорамы."
+     },
+     "wiki": {
+      "en": "Malakoff tower",
+      "ru": "Малахов курган"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Siege of Sevastopol (1854–1855)",
+       "https://en.wikipedia.org/wiki/Siege_of_Sevastopol_(1854%E2%80%931855)"
+      ],
+      [
+       "Wikipedia (en): Siege of Sevastopol (panorama)",
+       "https://en.wikipedia.org/wiki/Siege_of_Sevastopol_(panorama)"
+      ]
+     ]
+    },
+    {
+     "y": 1855,
+     "date": "1855-07-12",
+     "date_os": "1855-06-30",
+     "ll": [
+      44.6155,
+      33.5225
+     ],
+     "z": 6,
+     "h": {
+      "en": "Nakhimov falls",
+      "ru": "Гибель Нахимова"
+     },
+     "t": {
+      "en": "On 28 June (10 July) 1855 an allied sniper wounded Admiral Nakhimov in the head. He died two days later. He was buried in St Vladimir’s Cathedral in Sevastopol beside Lazarev, Kornilov and Istomin.",
+      "ru": "28 июня (10 июля) 1855 года пуля союзного стрелка ранила адмирала Нахимова в голову. Через два дня он умер. Его похоронили во Владимирском соборе Севастополя рядом с Лазаревым, Корниловым и Истоминым."
+     },
+     "wiki": {
+      "en": "Pavel Nakhimov",
+      "ru": "Нахимов, Павел Степанович"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Pavel Nakhimov",
+       "https://en.wikipedia.org/wiki/Pavel_Nakhimov"
+      ],
+      [
+       "Wikipedia (en): Siege of Sevastopol (1854–1855)",
+       "https://en.wikipedia.org/wiki/Siege_of_Sevastopol_(1854%E2%80%931855)"
+      ]
+     ]
+    },
+    {
+     "y": 1855,
+     "date": "1855-09-08",
+     "date_os": "1855-08-27",
+     "ll": [
+      44.6085,
+      33.5585
+     ],
+     "z": 5,
+     "h": {
+      "en": "The fall of the Malakhov",
+      "ru": "Падение Малахова кургана"
+     },
+     "t": {
+      "en": "A Russian attack on the river Chernaya failed on 16 August 1855. The sixth bombardment followed: 307 guns fired 150,000 rounds, and the defenders lost 2,000 to 3,000 men a day. On 27 August (8 September) French troops under MacMahon took the Malakhov. By the morning of 28 August (9 September) the Russians had left the south side of the city by a bridge across the bay.",
+      "ru": "16 августа 1855 года русская атака на речке Чёрной не удалась. Затем последовала шестая бомбардировка: 307 орудий выпустили 150 000 снарядов, защитники теряли от 2000 до 3000 человек в день. 27 августа (8 сентября) французы Мак-Магона взяли Малахов курган. К утру 28 августа (9 сентября) русские оставили Южную сторону города по мосту через бухту."
+     },
+     "route": [
+      [
+       44.52,
+       33.66
+      ],
+      [
+       44.6085,
+       33.5585
+      ],
+      [
+       44.62,
+       33.53
+      ]
+     ],
+     "wiki": {
+      "en": "Battle of Malakoff",
+      "ru": "Штурм Малахова кургана"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Siege of Sevastopol (1854–1855)",
+       "https://en.wikipedia.org/wiki/Siege_of_Sevastopol_(1854%E2%80%931855)"
+      ],
+      [
+       "Harvard, Imperiia Project: The Crimean War and the Siege of Sevastopol",
+       "https://scalar.fas.harvard.edu/imperiia/the-crimean-war-and-the-siege-of-sevastopol"
+      ]
+     ]
+    },
+    {
+     "y": 1855,
+     "date": "1855-11-28",
+     "ll": [
+      40.6085,
+      43.0975
+     ],
+     "z": 5,
+     "h": {
+      "en": "Kars",
+      "ru": "Карс"
+     },
+     "t": {
+      "en": "In the Caucasus the Russian army took the Ottoman fortress of Kars in November 1855. It gave Russia something to trade at the peace table.",
+      "ru": "На Кавказе русская армия в ноябре 1855 года взяла османскую крепость Карс. Это дало России предмет для торга на мирных переговорах."
+     },
+     "wiki": {
+      "en": "Siege of Kars (1855)"
+     },
+     "vf": "U",
+     "src": [
+      [
+       "Wikipedia (en): Crimean War",
+       "https://en.wikipedia.org/wiki/Crimean_War"
+      ]
+     ]
+    },
+    {
+     "y": 1856,
+     "date": "1856-03-30",
+     "ll": [
+      48.8566,
+      2.3522
+     ],
+     "z": 3,
+     "h": {
+      "en": "The Peace of Paris, 30 March 1856",
+      "ru": "Парижский мир, 18 (30) марта 1856 года"
+     },
+     "t": {
+      "en": "The treaty was signed in Paris on 30 March 1856. Russia could no longer base warships in the Black Sea. It gave up the Danube Delta and southern Bessarabia and returned Kars. Sevastopol was returned to Russia. Moldavia and Wallachia became largely independent.",
+      "ru": "Договор подписали в Париже 30 марта 1856 года. Россия лишилась права держать военный флот на Чёрном море. Она уступила дельту Дуная и юг Бессарабии и вернула Карс. Севастополь возвращался России. Молдавия и Валахия получили широкую самостоятельность."
+     },
+     "wiki": {
+      "en": "Treaty of Paris (1856)",
+      "ru": "Парижский мир (1856)"
+     },
+     "people": [
+      "alexander-ii"
+     ],
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Crimean War",
+       "https://en.wikipedia.org/wiki/Crimean_War"
+      ]
+     ]
+    },
+    {
+     "y": 1905,
+     "date": "1905-05-14",
+     "ll": [
+      44.5952,
+      33.5233
+     ],
+     "z": 6,
+     "h": {
+      "en": "Roubaud’s panorama",
+      "ru": "Панорама Рубо"
+     },
+     "t": {
+      "en": "Franz Roubaud (1856–1928), born in Odessa, painted the panorama in 1902–1904 with assistants and students of the Bavarian Academy. The canvas is 115 metres long and 14 metres high. It opened in Sevastopol on 14 May 1905, fifty years after the defence. It was damaged in the siege of 1942; the original was carried out by sea. A Soviet team under Vasily Yakovlev recreated it in 1951–1954.",
+      "ru": "Франц Рубо (1856–1928), уроженец Одессы, написал панораму в 1902–1904 годах вместе с помощниками и студентами Баварской академии. Холст длиной 115 и высотой 14 метров. Панорама открылась в Севастополе 14 мая 1905 года, к пятидесятилетию обороны. В осаду 1942 года она пострадала; подлинник вывезли морем. Советские художники под руководством Василия Яковлева воссоздали её в 1951–1954 годах."
+     },
+     "wiki": {
+      "en": "Siege of Sevastopol (panorama)",
+      "ru": "Оборона Севастополя (панорама)"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Siege of Sevastopol (panorama)",
+       "https://en.wikipedia.org/wiki/Siege_of_Sevastopol_(panorama)"
+      ],
+      [
+       "Wikipedia (en): Franz Roubaud",
+       "https://en.wikipedia.org/wiki/Franz_Roubaud"
+      ]
+     ]
+    }
+   ],
+   "src": [
+    [
+     "Wikipedia (en): Crimean War",
+     "https://en.wikipedia.org/wiki/Crimean_War"
+    ],
+    [
+     "Wikipedia (en): Siege of Sevastopol (1854–1855)",
+     "https://en.wikipedia.org/wiki/Siege_of_Sevastopol_(1854%E2%80%931855)"
+    ],
+    [
+     "Wikipedia (en): Battle of Sinop",
+     "https://en.wikipedia.org/wiki/Battle_of_Sinop"
+    ],
+    [
+     "Wikipedia (en): Pavel Nakhimov",
+     "https://en.wikipedia.org/wiki/Pavel_Nakhimov"
+    ],
+    [
+     "Wikipedia (en): Sevastopol Sketches",
+     "https://en.wikipedia.org/wiki/Sevastopol_Sketches"
+    ],
+    [
+     "Wikipedia (en): Siege of Sevastopol (panorama)",
+     "https://en.wikipedia.org/wiki/Siege_of_Sevastopol_(panorama)"
+    ],
+    [
+     "Wikipedia (en): Franz Roubaud",
+     "https://en.wikipedia.org/wiki/Franz_Roubaud"
+    ],
+    [
+     "Harvard, Imperiia Project: The Crimean War and the Siege of Sevastopol",
+     "https://scalar.fas.harvard.edu/imperiia/the-crimean-war-and-the-siege-of-sevastopol"
+    ],
+    [
+     "Project Gutenberg: Tolstoy, “Sevastopol”, tr. Isabel F. Hapgood (1888)",
+     "https://gutenberg.org/cache/epub/47197/pg47197-images.html"
+    ]
+   ]
+  },
+  {
+   "id": "russo-japanese-war-1904-1905",
+   "n": {
+    "en": "The Russo-Japanese War, 1904–1905",
+    "ru": "Русско-японская война, 1904–1905"
+   },
+   "years": [
+    1898,
+    1905
+   ],
+   "grades": [
+    9
+   ],
+   "lede": {
+    "en": "Russia leased Port Arthur and ran a railway across Manchuria. Japan wanted Korea and Manchuria for itself. The war began with a night torpedo attack, ground through a five-month siege and the largest land battle before 1914, and ended when the Baltic Fleet, after sailing halfway round the world, was destroyed at Tsushima.",
+    "ru": "Россия взяла в аренду Порт-Артур и провела железную дорогу через Маньчжурию. Япония хотела Кореи и Маньчжурии для себя. Война началась ночной торпедной атакой, прошла через пятимесячную осаду и крупнейшее сухопутное сражение до 1914 года и кончилась, когда Балтийский флот, обогнув полсвета, погиб при Цусиме."
+   },
+   "steps": [
+    {
+     "y": 1898,
+     "ll": [
+      38.8122,
+      121.2611
+     ],
+     "z": 4,
+     "h": {
+      "en": "Port Arthur and the railway",
+      "ru": "Порт-Артур и железная дорога"
+     },
+     "t": {
+      "en": "In December 1897 a Russian squadron appeared off Port Arthur. In 1898 China leased Port Arthur and Talienwan to Russia. Between 1897 and 1903 the Russians built the Chinese Eastern Railway across Manchuria to link the Trans-Siberian line with Vladivostok and the new naval base.",
+      "ru": "В декабре 1897 года у Порт-Артура появилась русская эскадра. В 1898 году Китай сдал России в аренду Порт-Артур и Талиенвань. В 1897–1903 годах русские построили через Маньчжурию Китайско-Восточную железную дорогу, связавшую Транссибирскую магистраль с Владивостоком и новой военно-морской базой."
+     },
+     "route": [
+      [
+       45.75,
+       126.65
+      ],
+      [
+       41.8,
+       123.43
+      ],
+      [
+       38.8122,
+       121.2611
+      ]
+     ],
+     "wiki": {
+      "en": "Port Arthur, China"
+     },
+     "people": [
+      "nicholas-ii"
+     ],
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Russo-Japanese War",
+       "https://en.wikipedia.org/wiki/Russo-Japan_War"
+      ]
+     ]
+    },
+    {
+     "y": 1904,
+     "date": "1904-02-09",
+     "date_os": "1904-01-27",
+     "ll": [
+      38.8,
+      121.27
+     ],
+     "z": 5,
+     "h": {
+      "en": "The night attack",
+      "ru": "Ночная атака"
+     },
+     "t": {
+      "en": "Shortly after midnight on 9 February 1904 Japanese destroyers attacked the Russian squadron in the outer roads of Port Arthur with torpedoes. The formal declaration of war came on 10 February, a day after the attack.",
+      "ru": "Вскоре после полуночи 9 февраля (27 января) 1904 года японские миноносцы атаковали торпедами русскую эскадру на внешнем рейде Порт-Артура. Официальное объявление войны последовало 10 февраля, на следующий день после атаки."
+     },
+     "wiki": {
+      "en": "Battle of Port Arthur",
+      "ru": "Бой у Порт-Артура"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Battle of Port Arthur",
+       "https://en.wikipedia.org/wiki/Battle_of_Port_Arthur"
+      ],
+      [
+       "Wikipedia (en): Russo-Japanese War",
+       "https://en.wikipedia.org/wiki/Russo-Japan_War"
+      ]
+     ]
+    },
+    {
+     "y": 1904,
+     "date": "1904-04-13",
+     "ll": [
+      38.79,
+      121.27
+     ],
+     "z": 5,
+     "h": {
+      "en": "Makarov and the Petropavlovsk",
+      "ru": "Макаров и «Петропавловск»"
+     },
+     "t": {
+      "en": "On 13 April 1904 the flagship Petropavlovsk struck mines off Port Arthur, exploded and sank within two minutes. Admiral Stepan Makarov died with 635 officers and men. The fleet lost its most able commander.",
+      "ru": "13 апреля 1904 года флагманский броненосец «Петропавловск» подорвался на минах у Порт-Артура, взорвался и затонул за две минуты. Вместе с 635 офицерами и матросами погиб адмирал Степан Макаров. Флот лишился самого способного командующего."
+     },
+     "wiki": {
+      "en": "Stepan Makarov",
+      "ru": "Макаров, Степан Осипович"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Battle of Port Arthur",
+       "https://en.wikipedia.org/wiki/Battle_of_Port_Arthur"
+      ],
+      [
+       "Wikipedia (en): Battle of Tsushima",
+       "https://en.wikipedia.org/wiki/Battle_of_Tsushima"
+      ]
+     ]
+    },
+    {
+     "y": 1904,
+     "date": "1904-08-10",
+     "ll": [
+      37.9,
+      122.4
+     ],
+     "z": 4,
+     "h": {
+      "en": "The Yellow Sea",
+      "ru": "Бой в Жёлтом море"
+     },
+     "t": {
+      "en": "Japanese troops cut Port Arthur off by land, and the siege began on 1 August 1904. On 10 August Admiral Vitgeft led the squadron out to break through to Vladivostok. The battle in the Yellow Sea forced it back into the harbour.",
+      "ru": "Японские войска отрезали Порт-Артур с суши, и 1 августа 1904 года началась осада. 10 августа адмирал Витгефт вывел эскадру на прорыв во Владивосток. Бой в Жёлтом море загнал её обратно в гавань."
+     },
+     "wiki": {
+      "en": "Battle of the Yellow Sea",
+      "ru": "Бой в Жёлтом море"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Siege of Port Arthur",
+       "https://en.wikipedia.org/wiki/Siege_of_Port_Arthur"
+      ],
+      [
+       "Wikipedia (en): Battle of Port Arthur",
+       "https://en.wikipedia.org/wiki/Battle_of_Port_Arthur"
+      ]
+     ]
+    },
+    {
+     "y": 1904,
+     "date": "1904-08-25",
+     "ll": [
+      41.2717,
+      123.1731
+     ],
+     "z": 4,
+     "h": {
+      "en": "Liaoyang",
+      "ru": "Ляоян"
+     },
+     "t": {
+      "en": "In Manchuria the Japanese armies advanced north along the railway. At Liaoyang, from 25 August to 4 September 1904, they won the first great land battle of the war, and the Russians fell back on Mukden.",
+      "ru": "В Маньчжурии японские армии наступали на север вдоль железной дороги. Под Ляояном с 25 августа по 4 сентября 1904 года они выиграли первое большое сухопутное сражение войны, и русские отошли к Мукдену."
+     },
+     "wiki": {
+      "en": "Battle of Liaoyang",
+      "ru": "Ляоянское сражение"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Battle of Mukden",
+       "https://en.wikipedia.org/wiki/Battle_of_Mukden"
+      ]
+     ]
+    },
+    {
+     "y": 1904,
+     "date": "1904-10-15",
+     "ll": [
+      56.5047,
+      21.0108
+     ],
+     "z": 2,
+     "h": {
+      "en": "The Baltic Fleet sails",
+      "ru": "Балтийский флот уходит в поход"
+     },
+     "t": {
+      "en": "On 15–16 October 1904 Admiral Rozhestvensky’s Second Pacific Squadron left Reval and Libau. In the North Sea it fired on British fishing trawlers at the Dogger Bank. It split at Tangier, gathered again off Madagascar and waited at Cam Ranh Bay. The voyage took over seven months and 18,000 nautical miles.",
+      "ru": "15–16 октября 1904 года Вторая Тихоокеанская эскадра адмирала Рожественского вышла из Ревеля и Либавы. В Северном море она обстреляла британские рыболовные траулеры у Доггер-банки. В Танжере эскадра разделилась, снова соединилась у Мадагаскара и ждала в бухте Камрань. Поход занял больше семи месяцев и 18 000 морских миль."
+     },
+     "route": [
+      [
+       56.5047,
+       21.0108
+      ],
+      [
+       54.75,
+       2.0
+      ],
+      [
+       35.7767,
+       -5.8039
+      ],
+      [
+       -13.4,
+       48.27
+      ],
+      [
+       11.9,
+       109.2
+      ],
+      [
+       34.3,
+       129.5
+      ]
+     ],
+     "wiki": {
+      "en": "Battle of Tsushima"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Battle of Tsushima",
+       "https://en.wikipedia.org/wiki/Battle_of_Tsushima"
+      ]
+     ]
+    },
+    {
+     "y": 1904,
+     "date": "1904-12-05",
+     "ll": [
+      38.8326,
+      121.2253
+     ],
+     "z": 6,
+     "h": {
+      "en": "203 Metre Hill",
+      "ru": "Высота 203"
+     },
+     "t": {
+      "en": "General Nogi’s Third Army, about 150,000 men with 474 guns, faced almost 50,000 defenders with 506 guns. The first assault, on 19 August, failed. On 5 December 1904 the Japanese took 203 Metre Hill. On 15 December General Roman Kondratenko was killed at Fort Tongchikuan.",
+      "ru": "Третья армия генерала Ноги — около 150 000 человек и 474 орудия — стояла против почти 50 000 защитников с 506 орудиями. Первый штурм, 19 августа, провалился. 5 декабря 1904 года японцы взяли высоту 203. 15 декабря в форте Тунчикуань погиб генерал Роман Кондратенко."
+     },
+     "wiki": {
+      "en": "Siege of Port Arthur",
+      "ru": "Оборона Порт-Артура"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Siege of Port Arthur",
+       "https://en.wikipedia.org/wiki/Siege_of_Port_Arthur"
+      ]
+     ]
+    },
+    {
+     "y": 1905,
+     "date": "1905-01-02",
+     "ll": [
+      38.8122,
+      121.2611
+     ],
+     "z": 5,
+     "h": {
+      "en": "The surrender",
+      "ru": "Сдача крепости"
+     },
+     "t": {
+      "en": "On 1 January 1905 Generals Stessel and Fok offered to surrender. The capitulation was signed at Shuishiying; the article gives both 2 and 5 January. The Russian land forces had lost 31,306 men, at least 6,000 of them killed. Over 24,000 soldiers and 8,956 seamen went into captivity. Japan lost 57,780, of whom 14,000 were killed.",
+      "ru": "1 января 1905 года генералы Стессель и Фок предложили сдачу. Капитуляцию подписали в Шуйшиине; в источнике названы и 2, и 5 января. Сухопутные войска потеряли 31 306 человек, из них не менее 6000 убитыми. В плен попали более 24 000 солдат и офицеров и 8956 моряков. Япония потеряла 57 780 человек, из них 14 000 убитыми."
+     },
+     "wiki": {
+      "en": "Siege of Port Arthur"
+     },
+     "vf": "U",
+     "src": [
+      [
+       "Wikipedia (en): Siege of Port Arthur",
+       "https://en.wikipedia.org/wiki/Siege_of_Port_Arthur"
+      ]
+     ]
+    },
+    {
+     "y": 1905,
+     "date": "1905-03-10",
+     "date_os": "1905-02-25",
+     "ll": [
+      41.8057,
+      123.4315
+     ],
+     "z": 4,
+     "h": {
+      "en": "Mukden",
+      "ru": "Мукден"
+     },
+     "t": {
+      "en": "From 6 (19) February to 25 February (10 March) 1905 close to 550,000 men fought around Mukden: about 292,000 Russians and 250,000 Japanese. The Russians lost 89,423, among them 20,000–25,000 captured; the Japanese 70,029. The Japanese entered Mukden at 10 a.m. on 10 March. At home, Bloody Sunday in January had set off unrest.",
+      "ru": "С 6 (19) февраля по 25 февраля (10 марта) 1905 года под Мукденом сражались почти 550 000 человек: около 292 000 русских и 250 000 японцев. Русские потеряли 89 423 человека, из них 20–25 тысяч пленными; японцы — 70 029. В 10 часов утра 10 марта японцы вошли в Мукден. Дома после январского Кровавого воскресенья нарастали волнения."
+     },
+     "wiki": {
+      "en": "Battle of Mukden",
+      "ru": "Мукденское сражение"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Battle of Mukden",
+       "https://en.wikipedia.org/wiki/Battle_of_Mukden"
+      ]
+     ]
+    },
+    {
+     "y": 1905,
+     "date": "1905-05-27",
+     "ll": [
+      34.3,
+      129.5
+     ],
+     "z": 4,
+     "h": {
+      "en": "Tsushima, 27–28 May 1905",
+      "ru": "Цусима, 14–15 (27–28) мая 1905 года"
+     },
+     "t": {
+      "en": "Admiral Togo’s fleet, led by the flagship Mikasa, met the Russian squadron in the Tsushima Strait. Rozhestvensky was wounded early in the battle. Admiral Nebogatov surrendered on the morning of 28 May. All 11 Russian battleships were lost, seven sunk and four captured; 5,045 Russians died and 6,016 were taken prisoner. Japan lost 117 men and three torpedo boats.",
+      "ru": "Флот адмирала Того во главе с флагманом «Микаса» встретил русскую эскадру в Цусимском проливе. Рожественский был ранен в начале боя. Утром 28 мая адмирал Небогатов сдался. Россия потеряла все 11 броненосцев: семь потоплены, четыре захвачены; погибли 5045 русских моряков, 6016 попали в плен. Япония потеряла 117 человек и три миноносца."
+     },
+     "wiki": {
+      "en": "Battle of Tsushima",
+      "ru": "Цусимское сражение"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Battle of Tsushima",
+       "https://en.wikipedia.org/wiki/Battle_of_Tsushima"
+      ]
+     ]
+    },
+    {
+     "y": 1905,
+     "date": "1905-09-05",
+     "date_os": "1905-08-23",
+     "ll": [
+      43.0806,
+      -70.7417
+     ],
+     "z": 4,
+     "h": {
+      "en": "The Peace of Portsmouth",
+      "ru": "Портсмутский мир"
+     },
+     "t": {
+      "en": "Theodore Roosevelt brought the two sides to the Portsmouth Naval Shipyard in Kittery, Maine. Sergei Witte and Komura Jutaro signed the treaty on 5 September 1905. Japan got a free hand in Korea, the lease of Port Arthur and the South Manchuria Railway, and the southern half of Sakhalin. Russia paid no indemnity. Roosevelt received the Nobel Peace Prize in 1906.",
+      "ru": "Теодор Рузвельт свёл стороны на военно-морской верфи Портсмута в Киттери, штат Мэн. Сергей Витте и Комура Дзютаро подписали договор 23 августа (5 сентября) 1905 года. Япония получила свободу рук в Корее, аренду Порт-Артура, Южно-Маньчжурскую железную дорогу и южную половину Сахалина. Контрибуции Россия не платила. Рузвельт получил Нобелевскую премию мира 1906 года."
+     },
+     "wiki": {
+      "en": "Treaty of Portsmouth",
+      "ru": "Портсмутский мирный договор"
+     },
+     "people": [
+      "nicholas-ii"
+     ],
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Treaty of Portsmouth",
+       "https://en.wikipedia.org/wiki/Treaty_of_Portsmouth"
+      ],
+      [
+       "US Office of the Historian: The Treaty of Portsmouth and the Russo-Japanese War, 1904–1905",
+       "https://history.state.gov/milestones/1899-1913/portsmouth-treaty"
+      ],
+      [
+       "Wikipedia (en): Russo-Japanese War",
+       "https://en.wikipedia.org/wiki/Russo-Japan_War"
+      ]
+     ]
+    }
+   ],
+   "src": [
+    [
+     "Wikipedia (en): Russo-Japanese War",
+     "https://en.wikipedia.org/wiki/Russo-Japan_War"
+    ],
+    [
+     "Wikipedia (en): Siege of Port Arthur",
+     "https://en.wikipedia.org/wiki/Siege_of_Port_Arthur"
+    ],
+    [
+     "Wikipedia (en): Battle of Port Arthur",
+     "https://en.wikipedia.org/wiki/Battle_of_Port_Arthur"
+    ],
+    [
+     "Wikipedia (en): Battle of Tsushima",
+     "https://en.wikipedia.org/wiki/Battle_of_Tsushima"
+    ],
+    [
+     "Wikipedia (en): Battle of Mukden",
+     "https://en.wikipedia.org/wiki/Battle_of_Mukden"
+    ],
+    [
+     "Wikipedia (en): Treaty of Portsmouth",
+     "https://en.wikipedia.org/wiki/Treaty_of_Portsmouth"
+    ],
+    [
+     "US Office of the Historian: The Treaty of Portsmouth and the Russo-Japanese War, 1904–1905",
+     "https://history.state.gov/milestones/1899-1913/portsmouth-treaty"
+    ]
+   ]
+  },
+  {
+   "id": "eastern-front-1914-1917",
+   "n": {
+    "en": "The Eastern Front, 1914–1917",
+    "ru": "Восточный фронт, 1914–1917"
+   },
+   "years": [
+    1914,
+    1918
+   ],
+   "grades": [
+    10
+   ],
+   "lede": {
+    "en": "Russia entered the First World War in the summer of 1914. Its armies invaded East Prussia and were destroyed at Tannenberg; they took Galicia and lost it, gave up Poland in the Great Retreat, struck back in Brusilov’s offensive of 1916, and broke apart in the summer of 1917. The war ended for Russia at Brest-Litovsk.",
+    "ru": "Летом 1914 года Россия вступила в Первую мировую войну. Её армии вторглись в Восточную Пруссию и погибли под Танненбергом; взяли Галицию и потеряли её, оставили Польшу в Великом отступлении, нанесли ответный удар в Брусиловском прорыве 1916 года и распались летом 1917-го. Для России война кончилась в Брест-Литовске."
+   },
+   "steps": [
+    {
+     "y": 1914,
+     "date": "1914-07-30",
+     "date_os": "1914-07-17",
+     "ll": [
+      59.9398,
+      30.3146
+     ],
+     "z": 3,
+     "h": {
+      "en": "Mobilisation",
+      "ru": "Мобилизация"
+     },
+     "t": {
+      "en": "Russia began to mobilise in secret on 25 July 1914, before the Tsar’s proclamation of general mobilisation on 30 July. France expected Russia to strike at once, and the plan was to invade East Prussia with two armies.",
+      "ru": "Россия начала тайно мобилизоваться 25 июля 1914 года, ещё до царского указа о всеобщей мобилизации 30 июля. Франция ждала от России немедленного удара, и по плану две армии должны были вторгнуться в Восточную Пруссию."
+     },
+     "people": [
+      "nicholas-ii"
+     ],
+     "wiki": {
+      "en": "Battle of Tannenberg"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Battle of Tannenberg",
+       "https://en.wikipedia.org/wiki/Battle_of_Tannenberg"
+      ]
+     ]
+    },
+    {
+     "y": 1914,
+     "date": "1914-08-20",
+     "date_os": "1914-08-07",
+     "ll": [
+      54.5935,
+      22.2008
+     ],
+     "z": 5,
+     "h": {
+      "en": "Gumbinnen",
+      "ru": "Гумбиннен"
+     },
+     "t": {
+      "en": "Rennenkampf’s First Army crossed the frontier on 17 August 1914. On 20 August it beat the German Eighth Army at Gumbinnen, today Gusev. The Germans fell back, and their commander Prittwitz was replaced by Hindenburg, with Ludendorff as chief of staff.",
+      "ru": "Первая армия Ренненкампфа перешла границу 17 августа 1914 года. 20 августа она разбила германскую Восьмую армию под Гумбинненом, нынешним Гусевом. Немцы отступили, и их командующего Притвица сменили Гинденбург и начальник штаба Людендорф."
+     },
+     "wiki": {
+      "en": "Battle of Gumbinnen",
+      "ru": "Гумбиннен-Гольдапское сражение"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Battle of Tannenberg",
+       "https://en.wikipedia.org/wiki/Battle_of_Tannenberg"
+      ]
+     ]
+    },
+    {
+     "y": 1914,
+     "date": "1914-08-30",
+     "date_os": "1914-08-17",
+     "ll": [
+      53.4917,
+      20.1361
+     ],
+     "z": 5,
+     "h": {
+      "en": "Tannenberg",
+      "ru": "Танненберг"
+     },
+     "t": {
+      "en": "Samsonov’s Second Army crossed the border on 21 August. Between 26 and 30 August 1914 the Germans encircled and almost destroyed it. The army lost about 120,000 men; at least 92,000 were taken prisoner. In the night of 30 August Samsonov walked into the forest near Willenberg, today Wielbark, and took his own life. Soon after, the First Army was driven out of East Prussia at the Masurian Lakes.",
+      "ru": "Вторая армия Самсонова перешла границу 21 августа. С 26 по 30 августа 1914 года немцы окружили и почти уничтожили её. Армия потеряла около 120 000 человек, не менее 92 000 попали в плен. В ночь на 30 августа Самсонов ушёл в лес под Вилленбергом, нынешним Вельбарком, и покончил с собой. Вскоре у Мазурских озёр из Восточной Пруссии вытеснили и Первую армию."
+     },
+     "route": [
+      [
+       53.2,
+       20.4
+      ],
+      [
+       53.4917,
+       20.1361
+      ],
+      [
+       53.4,
+       20.82
+      ]
+     ],
+     "wiki": {
+      "en": "Battle of Tannenberg",
+      "ru": "Битва при Танненберге (1914)"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Battle of Tannenberg",
+       "https://en.wikipedia.org/wiki/Battle_of_Tannenberg"
+      ],
+      [
+       "Wikipedia (en): Alexander Samsonov",
+       "https://en.wikipedia.org/wiki/Alexander_Samsonov"
+      ]
+     ]
+    },
+    {
+     "y": 1915,
+     "date": "1915-05-02",
+     "date_os": "1915-04-19",
+     "ll": [
+      49.6547,
+      21.1597
+     ],
+     "z": 5,
+     "h": {
+      "en": "Gorlice",
+      "ru": "Горлице"
+     },
+     "t": {
+      "en": "Russia had taken Galicia in 1914. On 2 May 1915 Mackensen’s German Eleventh Army broke the Russian line between Gorlice and Tarnów. The Central Powers retook Przemyśl on 3 June and Lemberg, today Lviv, on 22 June. They claimed 445,622 Russian prisoners by early July.",
+      "ru": "В 1914 году Россия заняла Галицию. 2 мая 1915 года германская Одиннадцатая армия Макензена прорвала русский фронт между Горлице и Тарновом. Центральные державы вернули Перемышль 3 июня и Львов 22 июня. К началу июля они заявили о 445 622 русских пленных."
+     },
+     "route": [
+      [
+       49.6547,
+       21.1597
+      ],
+      [
+       49.7838,
+       22.7678
+      ],
+      [
+       49.8397,
+       24.0297
+      ]
+     ],
+     "wiki": {
+      "en": "Gorlice–Tarnów offensive",
+      "ru": "Горлицкий прорыв"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Gorlice–Tarnów offensive",
+       "https://en.wikipedia.org/wiki/Gorlice%E2%80%93Tarn%C3%B3w_offensive"
+      ]
+     ]
+    },
+    {
+     "y": 1915,
+     "date": "1915-08-05",
+     "date_os": "1915-07-23",
+     "ll": [
+      52.2297,
+      21.0122
+     ],
+     "z": 4,
+     "h": {
+      "en": "The Great Retreat",
+      "ru": "Великое отступление"
+     },
+     "t": {
+      "en": "The army gave up the Polish salient. The Germans marched into Warsaw on 5 August 1915. Novogeorgievsk surrendered with almost 90,000 men. The citadel of Brest-Litovsk fell on 26 August and Vilna on 17 September. Russia lost up to 1,006,000 men in 45 days.",
+      "ru": "Армия оставила польский выступ. 5 августа 1915 года немцы вошли в Варшаву. Новогеоргиевск сдался с почти 90 000 человек. Брест-Литовская крепость пала 26 августа, Вильна — 17 сентября. За 45 дней Россия потеряла до 1 006 000 человек."
+     },
+     "route": [
+      [
+       52.2297,
+       21.0122
+      ],
+      [
+       52.0976,
+       23.6877
+      ],
+      [
+       54.6872,
+       25.2797
+      ]
+     ],
+     "wiki": {
+      "en": "Great Retreat (Russia)",
+      "ru": "Великое отступление (1915)"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Great Retreat (Russia)",
+       "https://en.wikipedia.org/wiki/Great_Retreat_(Russia)"
+      ]
+     ]
+    },
+    {
+     "y": 1915,
+     "date": "1915-09-05",
+     "date_os": "1915-08-23",
+     "ll": [
+      53.9006,
+      30.3311
+     ],
+     "z": 4,
+     "h": {
+      "en": "The Tsar takes command",
+      "ru": "Царь во главе армии"
+     },
+     "t": {
+      "en": "On 23 August (5 September) 1915 Nicholas II dismissed Grand Duke Nikolai Nikolaevich and took supreme command himself, with Mikhail Alekseyev as his chief of staff. From now on the defeats would be his own.",
+      "ru": "23 августа (5 сентября) 1915 года Николай II отстранил великого князя Николая Николаевича и сам принял верховное командование; начальником штаба стал Михаил Алексеев. Отныне поражения становились его собственными."
+     },
+     "people": [
+      "nicholas-ii"
+     ],
+     "wiki": {
+      "en": "Great Retreat (Russia)"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Great Retreat (Russia)",
+       "https://en.wikipedia.org/wiki/Great_Retreat_(Russia)"
+      ]
+     ]
+    },
+    {
+     "y": 1916,
+     "date": "1916-06-04",
+     "date_os": "1916-05-22",
+     "ll": [
+      50.7472,
+      25.3254
+     ],
+     "z": 5,
+     "h": {
+      "en": "Brusilov’s offensive",
+      "ru": "Брусиловский прорыв"
+     },
+     "t": {
+      "en": "On 4 June 1916 General Alexei Brusilov’s Southwestern Front attacked along its whole length. Kaledin’s Eighth Army took Lutsk by 7 June. Brusilov stopped the attacks on Kovel on 9 August, and the offensive ended in September. Austria-Hungary lost about 616,000 men, Russia between 500,000 and 1,000,000. The success brought Romania into the war on the Entente’s side.",
+      "ru": "4 июня 1916 года Юго-Западный фронт генерала Алексея Брусилова перешёл в наступление по всей длине. Восьмая армия Каледина к 7 июня взяла Луцк. 9 августа Брусилов прекратил атаки на Ковель, в сентябре наступление закончилось. Австро-Венгрия потеряла около 616 000 человек, Россия — от 500 000 до 1 000 000. Успех привёл Румынию в войну на стороне Антанты."
+     },
+     "wiki": {
+      "en": "Brusilov offensive",
+      "ru": "Брусиловский прорыв"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Brusilov offensive",
+       "https://en.wikipedia.org/wiki/Brusilov_offensive"
+      ]
+     ]
+    },
+    {
+     "y": 1917,
+     "date": "1917-07-01",
+     "date_os": "1917-06-18",
+     "ll": [
+      49.5535,
+      25.5948
+     ],
+     "z": 5,
+     "h": {
+      "en": "The last offensive",
+      "ru": "Последнее наступление"
+     },
+     "t": {
+      "en": "After the February Revolution the Provisional Government kept fighting. Kerensky, the war minister, urged the troops on. The offensive opened on 18 June (1 July) 1917 and took over 18,000 prisoners on the first day. After 6 (19) July the German counter-attack turned the retreat into a rout. By 5 August nearly all of Eastern Galicia was lost again.",
+      "ru": "После Февральской революции Временное правительство продолжало войну. Военный министр Керенский сам поднимал войска в атаку. Наступление началось 18 июня (1 июля) 1917 года, в первый день взяли более 18 000 пленных. После 6 (19) июля германский контрудар превратил отход в бегство. К 5 августа почти вся Восточная Галиция была снова потеряна."
+     },
+     "people": [
+      "kerensky"
+     ],
+     "wiki": {
+      "en": "Kerensky offensive",
+      "ru": "Июньское наступление"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Kerensky offensive",
+       "https://en.wikipedia.org/wiki/Kerensky_offensive"
+      ]
+     ]
+    },
+    {
+     "y": 1918,
+     "date": "1918-03-03",
+     "ll": [
+      52.0976,
+      23.6877
+     ],
+     "z": 4,
+     "h": {
+      "en": "Brest-Litovsk",
+      "ru": "Брест-Литовск"
+     },
+     "t": {
+      "en": "After the October Revolution the Bolsheviks concluded an armistice on 15 December 1917. Grigori Sokolnikov signed the peace at Brest-Litovsk at 17:50 on 3 March 1918. Russia lost 34% of its population, 54% of its industrial land, 89% of its coalfields and 26% of its railways.",
+      "ru": "После Октябрьской революции большевики 15 декабря 1917 года заключили перемирие. Мир в Брест-Литовске подписал Григорий Сокольников 3 марта 1918 года в 17:50. Россия потеряла 34 % населения, 54 % промышленных земель, 89 % угольных месторождений и 26 % железных дорог."
+     },
+     "people": [
+      "lenin"
+     ],
+     "wiki": {
+      "en": "Treaty of Brest-Litovsk",
+      "ru": "Брестский мир"
+     },
+     "vf": "S",
+     "src": [
+      [
+       "Wikipedia (en): Treaty of Brest-Litovsk",
+       "https://en.wikipedia.org/wiki/Treaty_of_Brest-Litovsk"
+      ],
+      [
+       "History.com: Treaty of Brest-Litovsk concluded",
+       "https://www.history.com/this-day-in-history/March-3/treaty-of-brest-litovsk-concluded"
+      ]
+     ]
+    }
+   ],
+   "src": [
+    [
+     "Wikipedia (en): Battle of Tannenberg",
+     "https://en.wikipedia.org/wiki/Battle_of_Tannenberg"
+    ],
+    [
+     "Wikipedia (en): Alexander Samsonov",
+     "https://en.wikipedia.org/wiki/Alexander_Samsonov"
+    ],
+    [
+     "Wikipedia (en): Gorlice–Tarnów offensive",
+     "https://en.wikipedia.org/wiki/Gorlice%E2%80%93Tarn%C3%B3w_offensive"
+    ],
+    [
+     "Wikipedia (en): Great Retreat (Russia)",
+     "https://en.wikipedia.org/wiki/Great_Retreat_(Russia)"
+    ],
+    [
+     "Wikipedia (en): Brusilov offensive",
+     "https://en.wikipedia.org/wiki/Brusilov_offensive"
+    ],
+    [
+     "Wikipedia (en): Kerensky offensive",
+     "https://en.wikipedia.org/wiki/Kerensky_offensive"
+    ],
+    [
+     "Wikipedia (en): Treaty of Brest-Litovsk",
+     "https://en.wikipedia.org/wiki/Treaty_of_Brest-Litovsk"
+    ],
+    [
+     "History.com: Treaty of Brest-Litovsk concluded",
+     "https://www.history.com/this-day-in-history/March-3/treaty-of-brest-litovsk-concluded"
+    ]
+   ]
   }
  ],
  "notes": {
-  "en": "Archive desk, 30 November 2026: three stories from QUEUE.md (Kulikovo; the Time of Troubles; Pugachev). Searches 16 of 40; fetches about 30 of 60. Pages opened: en Wikipedia Battle of Kulikovo, Kulikovo Field, Dmitry Donskoy, Alexander Peresvet, Time of Troubles, False Dmitry I, Boris Godunov, Vasili IV (address Vasily_Shuysky), Battle of Klushino, Uglich, Pugachev’s Rebellion, Yemelyan Pugachev, The Captain’s Daughter; Britannica (Battle of Kulikovo; Pushkin, Return from exile); the Granat encyclopaedia article on the Troubles (Russian Wikisource); Krugosvet; Harvard Imperiia. PICTURES: none. commons.wikimedia.org could not be opened from this session (the category page and every file page refused), so no licence could be read and no pic object was written; steps carry `wiki` titles for the lead picture instead. Wanted when Commons opens: Yvon’s Battle of Kulikovo (1850), Vasnetsov’s Duel of Peresvet and Chelubey (1914), Makovsky’s murder of Feodor Godunov (1862), Perov’s Pugachev’s Judgement (1875), the 1774 Simbirsk portrait. NOT OPENED: the Zadonshchina text (azbyka.ru refused; no quotation from it), Russian Wikisource pages of “The Captain’s Daughter” and Belinsky’s review, culture.ru, the Gutenberg text of the 1877 translation (only its catalogue page), Russian Wikipedia. So Pushkin’s “senseless and merciless” sentence is not quoted; the one Pushkin quotation is as quoted by Krugosvet, English by the compiler. THIN: Pushkin’s journey of 1833 (Kazan, Simbirsk, Orenburg, Berda, Uralsk) and the tsar’s change of the title to “History of the Pugachev Rebellion” were not found on any opened page and are not stated; Zadonshchina and the road of Dmitry’s return; Skopin-Shuysky’s death; the Sejm of 1611; synchrony rows (none written). `wiki.ru` titles are the Russian names given in the English articles’ text, not opened. Dates: `date_os` as the sources give; `date` Gregorian computed (+8 days in the 14th century, +10 in the 17th, +11 in the 18th). Unlabelled days in Russian events are taken as old style and mostly left in the text only; Klushino’s 4 July 1610 is new style (Granat gives 24 June). Sources disagree and the text follows: Dobrynichi 20 January 1605 (Granat); Shuysky deposed 17 July 1610 (two sources; his article says 19 July); Kazan “July 1774” (23 July in the English article, calendar unlabelled); Tsaritsyn 21–24 August (Krugosvet; the English article gives 5 September); Pugachev’s birth about 1742 (Harvard gives 1740); the Deulino truce is left undated (the opened page says 1619, the usual date is 1618). Coordinates are standard points for the named places, not read from a page; approximate (±15 km) for Lopasnya, the points on Kulikovo Field, Red Hill, Monastyrshchino, Zimoveyskaya (the old site), Tatishcheva and Berda; the Dobrynichi step’s route ends at Sevsk; the Horde step stands on the lower Volga. people ids: dmitry-donskoy, feodor-i, boris-godunov, feodor-ii, false-dmitry-i, vasily-iv, seven-boyars, michael-i, catherine-ii, pushkin.",
-  "ru": "Архивный стол, 30 ноября 2026 года: три рассказа из очереди (Куликовская битва, Смутное время, восстание Пугачёва). Иллюстраций нет: Викисклад из этой сессии не открывался, лицензии прочитать не удалось, поэтому шаги используют заглавные иллюстрации статей Википедии. Не открылись: текст «Задонщины», страницы «Капитанской дочки» в Викитеке, русская Википедия. Не найдено на открытых страницах и потому не утверждается: поездка Пушкина 1833 года и перемена заглавия «Истории Пугачёва». Даты: date_os — как в источниках, date — пересчёт на григорианский календарь. Координаты — стандартные точки мест; для Лопасни, точек Куликова поля, Зимовейской, Татищевой и Берды — приблизительные."
+  "en": "Archive desk, 30 November 2026: three stories from QUEUE.md (Kulikovo; the Time of Troubles; Pugachev). Searches 16 of 40; fetches about 30 of 60. Pages opened: en Wikipedia Battle of Kulikovo, Kulikovo Field, Dmitry Donskoy, Alexander Peresvet, Time of Troubles, False Dmitry I, Boris Godunov, Vasili IV (address Vasily_Shuysky), Battle of Klushino, Uglich, Pugachev’s Rebellion, Yemelyan Pugachev, The Captain’s Daughter; Britannica (Battle of Kulikovo; Pushkin, Return from exile); the Granat encyclopaedia article on the Troubles (Russian Wikisource); Krugosvet; Harvard Imperiia. PICTURES: none. commons.wikimedia.org could not be opened from this session (the category page and every file page refused), so no licence could be read and no pic object was written; steps carry `wiki` titles for the lead picture instead. Wanted when Commons opens: Yvon’s Battle of Kulikovo (1850), Vasnetsov’s Duel of Peresvet and Chelubey (1914), Makovsky’s murder of Feodor Godunov (1862), Perov’s Pugachev’s Judgement (1875), the 1774 Simbirsk portrait. NOT OPENED: the Zadonshchina text (azbyka.ru refused; no quotation from it), Russian Wikisource pages of “The Captain’s Daughter” and Belinsky’s review, culture.ru, the Gutenberg text of the 1877 translation (only its catalogue page), Russian Wikipedia. So Pushkin’s “senseless and merciless” sentence is not quoted; the one Pushkin quotation is as quoted by Krugosvet, English by the compiler. THIN: Pushkin’s journey of 1833 (Kazan, Simbirsk, Orenburg, Berda, Uralsk) and the tsar’s change of the title to “History of the Pugachev Rebellion” were not found on any opened page and are not stated; Zadonshchina and the road of Dmitry’s return; Skopin-Shuysky’s death; the Sejm of 1611; synchrony rows (none written). `wiki.ru` titles are the Russian names given in the English articles’ text, not opened. Dates: `date_os` as the sources give; `date` Gregorian computed (+8 days in the 14th century, +10 in the 17th, +11 in the 18th). Unlabelled days in Russian events are taken as old style and mostly left in the text only; Klushino’s 4 July 1610 is new style (Granat gives 24 June). Sources disagree and the text follows: Dobrynichi 20 January 1605 (Granat); Shuysky deposed 17 July 1610 (two sources; his article says 19 July); Kazan “July 1774” (23 July in the English article, calendar unlabelled); Tsaritsyn 21–24 August (Krugosvet; the English article gives 5 September); Pugachev’s birth about 1742 (Harvard gives 1740); the Deulino truce is left undated (the opened page says 1619, the usual date is 1618). Coordinates are standard points for the named places, not read from a page; approximate (±15 km) for Lopasnya, the points on Kulikovo Field, Red Hill, Monastyrshchino, Zimoveyskaya (the old site), Tatishcheva and Berda; the Dobrynichi step’s route ends at Sevsk; the Horde step stands on the lower Volga. people ids: dmitry-donskoy, feodor-i, boris-godunov, feodor-ii, false-dmitry-i, vasily-iv, seven-boyars, michael-i, catherine-ii, pushkin. | Archive desk, 13 December 2026: three stories (the Crimean War; the Russo-Japanese War; the Eastern Front 1914–1917). Searches 17 of 40; fetches about 30 of 60. Pages opened: en Wikipedia Crimean War, Siege of Sevastopol (1854–1855), Battle of Sinop, Pavel Nakhimov, Sevastopol Sketches, Siege of Sevastopol (panorama), Franz Roubaud, Russo-Japanese War, Siege of Port Arthur, Battle of Port Arthur, Battle of Tsushima, Battle of Mukden, Treaty of Portsmouth, Battle of Tannenberg, Alexander Samsonov, Gorlice–Tarnów offensive, Great Retreat (Russia), Brusilov offensive, Kerensky offensive, Treaty of Brest-Litovsk; Harvard Imperiia; US Office of the Historian; History.com; Project Gutenberg (Tolstoy, tr. Hapgood). PICTURES: none again; commons.wikimedia.org refused every fetch (url_not_found). Wanted: Roubaud’s panorama, Fenton’s and Simpson’s Crimean photographs and lithographs, Vereshchagin, Russian photographs of Port Arthur 1904, Prokudin-Gorsky. NO QUOTATION: Tolstoy’s ‘the hero of my tale … is the truth’ (Hapgood, 1888) was read in English, but the Russian original could not be opened, so no quote object was written. vf U steps: Balaclava/Inkerman (the 278 of ~700 figure came from a page summary), Nicholas I’s death (2 March 1855 from a page summary; day not in the opened text), Kars (28 November 1855 from a page summary), the Port Arthur surrender (the article gives 2 and 5 January 1905). Dates: date_os as the sources give, or computed (−12 days in the 19th century, −13 in the 20th) where the page gave only one style; 17 October 1854 is the first bombardment (infobox start of the siege). Not stated for lack of an opened page: Germany’s declaration of war (1 August 1914), the date Romania entered the war, Chemulpo and the Varyag, the Dogger Bank date, Tolstoy’s 4th bastion, the Stavka at Mogilev (the step’s point at Mogilev is the compiler’s, not from an opened page). The 10 June 2026 fire at the Sevastopol panorama museum, reported in the panorama article with contested attributions, is left out (after the project’s 2022 frame). Coordinates are standard points; approximate (±20 km) for the Alma, Balaclava, the Yellow Sea battle, the Dogger Bank, Nosy Be, Cam Ranh, the Tsushima battle area, the border crossing point and Samsonov’s death place. No synchrony rows.",
+  "ru": "Архивный стол, 30 ноября 2026 года: три рассказа из очереди (Куликовская битва, Смутное время, восстание Пугачёва). Иллюстраций нет: Викисклад из этой сессии не открывался, лицензии прочитать не удалось, поэтому шаги используют заглавные иллюстрации статей Википедии. Не открылись: текст «Задонщины», страницы «Капитанской дочки» в Викитеке, русская Википедия. Не найдено на открытых страницах и потому не утверждается: поездка Пушкина 1833 года и перемена заглавия «Истории Пугачёва». Даты: date_os — как в источниках, date — пересчёт на григорианский календарь. Координаты — стандартные точки мест; для Лопасни, точек Куликова поля, Зимовейской, Татищевой и Берды — приблизительные. | Архивный стол, 13 декабря 2026 года: три рассказа (Крымская война, Русско-японская война, Восточный фронт 1914–1917). Иллюстраций снова нет: Викисклад не открывался. Цитата Толстого («Герой же моей повести… — правда») не приведена: русский текст открыть не удалось. С отметкой U: Балаклава и Инкерман, смерть Николая I, Карс, дата капитуляции Порт-Артура (в источнике 2 и 5 января). Не утверждается за отсутствием открытой страницы: объявление войны Германией 1 августа 1914 года, дата вступления Румынии, «Варяг», 4-й бастион Толстого. Пожар в музее панорамы в июне 2026 года не включён (за рамкой 2022 года). Координаты — стандартные точки, для полей сражений и морских районов приблизительные."
  }
 }
