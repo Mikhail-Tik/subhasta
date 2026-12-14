@@ -72,7 +72,7 @@ try {
   };
   const jump = async (id, capture) => {
     const btn = f.locator('.cg-switch [data-ground="'+id+'"]');
-    if (!await btn.isVisible()) await f.locator('.cg-switch-more').click();
+    if (!await btn.isVisible()) await f.locator('.cg-switch-toggle:visible, .cg-switch-more:visible').click();
     await btn.click();
     await check(id,capture);
   };
@@ -89,10 +89,18 @@ try {
   await shot(f,'tactics');
   await eu('walk').click();
   await jump('petersburg',true);
+  const card = f.locator('.eu-card');
+  assert.equal(await card.locator('.eu-links button:visible').count(), 2);
+  assert.equal(await card.locator('details[open] > p').count(), 2);
+  assert.equal(await card.locator('.eu-cite:visible').count(), 0);
+  await card.locator('.eu-source summary').click();
+  await card.locator('.eu-source [data-level=S]').waitFor();
+  await card.locator('.eu-source summary').click();
   await eu('audio').click();
   assert.equal(await eu('audio').getAttribute('aria-pressed'),'true');
   await eu('audio').click();
   await f.locator('.eu-marks button:visible').first().click();
+  await f.locator('.eu-panel .eu-source summary').first().click();
   await f.locator('.eu-panel .eu-cite').first().waitFor();
   await shot(f,'sources');
   await eu('tab-day').click();
@@ -101,6 +109,7 @@ try {
   await eu('tab-century').click();
   await eu('visit-senate-1825').click();
   await check('senate-1825',true);
+  await eu('study').click();
   await eu('film').click();
   await eu('phase-660').click();
   await f.waitForFunction(() => Math.floor(__chrono.stage.battleMinutes) === 660);
@@ -141,6 +150,7 @@ try {
   for (const key of ['tilsit','vienna','sevastopol','emancipation']) {
     await eu('tab-century').click();
     await eu('read-'+key).click();
+    await f.locator('.eu-panel[data-place="'+key+'"] .eu-source:has(.eu-cite) summary').first().click();
     await f.locator('.eu-panel[data-place="'+key+'"] .eu-cite').first().waitFor();
     await eu('tab-film').click();
     await f.locator('.eu-panel article section').first().waitFor();

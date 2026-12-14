@@ -262,7 +262,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     dock.close();
     /* ▶ on the strip plays the ground's own clock (it runs in real time from the start) */
     fieldBar.setLive({ toggle: () => ground?.toggleLive() });
-    selection(b.id);
+    selection(b.id, !film && !eyes && !sceneWant);
     ground = new fieldEngine.FieldView({
       onFrame: calls => shown(b.id, calls),
       study: comparing === b.id && ['moscow','smolensk','petersburg'].includes(b.id),
@@ -972,7 +972,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     visit: (route, action) => void switchTo(route, undefined, action),
     sound: on => ground?.sound(on),
     walk, film: playBattle,
-    clear: () => dock.close(),
+    clear: () => dock.close(), layout: remeasure,
     address: page => {
       if (page) relink(page);
       else if (ground) {
@@ -992,8 +992,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       touched();
     },
   });
-  function selection(id: string) {
-    guide.select(id, !!id && comparing === id);
+  function selection(id: string, walking = true) {
+    guide.select(id, !!id && comparing === id, walking);
     picker.active(id);
     peak = 0;
     rail.dataset.active = id;

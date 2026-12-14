@@ -4,6 +4,7 @@
  * 15:30. No later national tricolour, red liberty caps or 1793 uniforms here. */
 import * as THREE from 'three';
 import { B, Builder, JOINT, manHead, manLegs, P } from '../geometry';
+import { skirtShoes, SKIRT_STRIDE, STRIDE, WALK_GLSL } from './walk';
 import { alignWinding } from './procession';
 import { characterFinish } from './finish';
 
@@ -26,7 +27,8 @@ function costume(role: Role, far: boolean): Builder {
   const braid = official ? brass : uniform ? ivory : 0x765039;
   const body = B.torso, head = B.head;
   manHead(b, far ? 'far' : 'near');
-  manLegs(b, far ? 'far' : 'near');
+  if (market || cleric) skirtShoes(b, far);
+  else manLegs(b, far ? 'far' : 'near');
   for (let i = 0; i < b.part.length; i++) {
     const part = b.part[i], bone = b.bone[i];
     if (part === P.skin) b.part[i] = skin;
@@ -38,7 +40,7 @@ function costume(role: Role, far: boolean): Builder {
     b.lathe([[.87,.19,.13], [1.4,.2,.12], [1.47,.1,.08]], 0, body, sleeve, 6);
     if (market) {
       b.lathe([[.09,.31,.26], [1.03,.17,.13]], 0, B.tails, dye, 7);
-      b.box(.329,.694,.016, [0,.655,-.201], B.tails, linen, [.67,1], .153);
+      b.box(.329,.694,.016, [0,.655,-.214], B.tails, linen, [.67,1], .153);
       b.ell([0,1.656,.026], [.125,.1,.135], head, linen, 6, 3);
     } else {
       b.lathe([[1.638,.181,.171], [1.685,.174,.16], [1.764,.103,.1]], 0, head, felt, 6);
@@ -59,7 +61,7 @@ function costume(role: Role, far: boolean): Builder {
       b.ell([.045 * s, 1.574, -.07], [.027,.021,.021], head, 0xc48360, 6, 3);
       b.ell([.07 * s, 1.621, -.042], [.019,.045,.025], head, official ? linen : hair, 6, 4);
     }
-    b.box(.044, .012, .033, [.095 * s, .084, -.11], s < 0 ? B.footL : B.footR, brass);
+    if (!market && !cleric) b.box(.044, .012, .033, [.095 * s, .084, -.11], s < 0 ? B.footL : B.footR, brass);
     if (!market && !cleric) {
       const k = uniform ? felt : 0x614942;
       b.lathe([[.33, .059, .061], [.367, .064, .065], [.405, .061, .066]],
@@ -109,8 +111,8 @@ function costume(role: Role, far: boolean): Builder {
   if (market || cleric) {
     b.lathe([[.092, .31, .259], [.45, .266, .224], [.901, .196, .157], [1.05, .155, .112]], 0, B.tails, cleric ? sleeve : dye, 12);
     if (market) {
-      b.box(.329, .694, .016, [0, .655, -.201], B.tails, linen, [.67, 1], .153);
-      for (const y of [.328,.352]) b.box(.33, .012, .019, [0,y,-.253], B.tails, indigo, [1,1], .153);
+      b.box(.329, .694, .016, [0, .655, -.214], B.tails, linen, [.67, 1], .153);
+      for (const y of [.328,.352]) b.box(.33, .012, .019, [0,y,-.269], B.tails, indigo, [1,1], .153);
       for (const s of [-1, 1]) {
         b.ell([s*.06,.97,.143], [.071,.036,.041], body, linen, 6, 3);
         b.box(.05,.308,.018, [s*.073,.813,.185], B.tails, linen, [.8,1], -.16, 0, s*.16);
@@ -159,7 +161,7 @@ function costume(role: Role, far: boolean): Builder {
     const forearm = raised || carrying || pole || role === 'press' ? arm : s > 0 ? B.foreArmR : B.foreArmL;
     const elbow: Point = raised ? [.249, 1.382, -.267] : [s * .231, 1.146, carrying || pole ? -.132 : -.023];
     let hand: Point = [s * .229, .869, -.097];
-    if (role === 'basket') hand = [s * .205, 1.063, -.369];
+    if (role === 'basket') hand = [s * .205, 1.05, -.357];
     if (role === 'fruit') hand = [s * .262, 1.063, -.328];
     if (role === 'carrier') hand = [s * .458, 1.27, -.03];
     if (pole) hand = [.276, 1.209, -.39];
@@ -244,6 +246,7 @@ function streetCloth(): THREE.MeshLambertMaterial {
   const material = new THREE.MeshLambertMaterial({ vertexColors: true });
   material.onBeforeCompile = shader => {
     shader.vertexShader = /* glsl */ `
+      ${WALK_GLSL}
       attribute float bone;
       attribute vec4 motion;
       attribute vec4 pose;
@@ -257,6 +260,9 @@ function streetCloth(): THREE.MeshLambertMaterial {
       .replace('#include <beginnormal_vertex>', /* glsl */ `
         vec3 objectNormal=normal;
         vec3 point=position;
+        float reach=cos(6.2831853*motion.x);
+        float stride=motion.y, swingAngle=.204*stride*reach;
+        float dip=pelvisDip(stride,reach);
         if(bone==${B.head}.0) {
           mat2 nod=rotation2(pose.z);
           point.yz=nod*(point.yz-vec2(1.47,0.0))+vec2(1.47,0.0);
@@ -272,37 +278,25 @@ function streetCloth(): THREE.MeshLambertMaterial {
             point.yz=fold*(point.yz-elbow)+elbow;
             objectNormal.yz=fold*objectNormal.yz;
           }
-          mat2 swing=rotation2(left ? -motion.x : motion.x+motion.w);
+          mat2 swing=rotation2(left ? -swingAngle : swingAngle+motion.w);
           point.yz=swing*(point.yz-vec2(1.41,0.0))+vec2(1.41,0.0);
           objectNormal.yz=swing*objectNormal.yz;
-        } else if((bone>=${B.thighL}.0 && bone<=${B.shinR}.0) || bone==${B.footL}.0 || bone==${B.footR}.0) {
-          float s=(bone<=${B.shinL}.0 || bone==${B.footL}.0) ? 1.0 : -1.0;
-          float flex=max(0.0,s*motion.y);
-          if(bone==${B.footL}.0 || bone==${B.footR}.0) {
-            mat2 sole=rotation2(.38*flex-s*motion.x);
-            point.yz=sole*(point.yz-vec2(.08,0.0))+vec2(.08,0.0);
-            objectNormal.yz=sole*objectNormal.yz;
-          }
-          if(bone!=${B.thighL}.0 && bone!=${B.thighR}.0) {
-            mat2 bend=rotation2(-flex);
-            point.yz=bend*(point.yz-vec2(.48,0.0))+vec2(.48,0.0);
-            objectNormal.yz=bend*objectNormal.yz;
-          }
-          mat2 stride=rotation2(s*motion.x);
-          point.yz=stride*(point.yz-vec2(.9,0.0))+vec2(.9,0.0);
-          objectNormal.yz=stride*objectNormal.yz;
-          point.xz+=s*vec2(-stance.x,stance.y)*(1.-smoothstep(.08,.94,point.y));
+        } else if(stepLeg(point,objectNormal,bone,motion.x,stride,dip)) {
+          point.xz+=sign(point.x)*vec2(stance.x,-stance.y)*(1.-smoothstep(.08,.94,point.y));
         } else if(bone==${B.tails}.0) {
-          point.z+=.17*motion.x*(1.-point.y);
+          point.z+=.24*swingAngle*(1.-point.y)*clamp(3.*point.x,-1.,1.);
         } else if(bone==${B.root}.0) {
           point.z+=.08*(point.x-.29)*sin(22.*motion.w+8.*point.x);
         }
         // Resting weight shifts and a little counter-sway on the forward foot.
         // Keep carried goods and hands rigidly together above the waist.
         float upper=smoothstep(.4,.91,point.y);
+        mat2 twist=rotation2(-.28*swingAngle*upper);
+        point.xz=twist*point.xz;
+        objectNormal.xz=twist*objectNormal.xz;
         point.x+=pose.w*upper;
         point.z+=stance.z*(point.y-.91)*upper;
-        point.y-=.4*motion.x*motion.x;
+        point.y-=dip;
       `)
       .replace('#include <begin_vertex>', 'vec3 transformed=point;');
     characterFinish(shader, false);
@@ -343,8 +337,8 @@ function casting(bastille: boolean): Actor[] {
     add('basket', -13.4, 22.5, -1.47, { name: 'bread', tint: 0x9e4b36, size: 1 });
     for (let i = 0; i < 10; i++) add(i % 3 ? 'apron' : 'coat', -12.65 + .207 * i, 23.57 + i * .812, .79 - i * .062, { queue: i });
   } else {
-    add('cleric', -1.3, 5.83, -1.48);
-    add('cleric', -.44, 5.62, 2.24);
+    add('cleric', -2.41, 5.83, -1.48);
+    add('cleric', -1.54, 5.62, 2.24);
     add('cleric', -7.36, 15, -.15, { range: 6 });
     add('basket', -4.66, 11.27, -2.83, { name: 'bread' });
   }
@@ -367,8 +361,8 @@ function casting(bastille: boolean): Actor[] {
     // Small knots of listeners turn towards one another as well as the gate.
     add('apron', 2.4, 13.72, .97, { tint: 0x954438 });
     add('coat', 1.48, 13.04, -2.29, { tint: 0x977746 });
-    add('guard', .78, 15.97, -.92);
-    add('artisan', -1.17, 14.52, 1.21, { tint: 0x2d5958 });
+    add('guard', 1.46, 15.97, -.92);
+    add('artisan', -1.52, 14.52, 1.21, { tint: 0x2d5958 });
     add('basket', -3.82, 16.93, -1.99, { tint: 0x7a3c45 });
   }
   // Seeded, separated groups leave the bridge and camera axis, cart lane,
@@ -376,6 +370,8 @@ function casting(bastille: boolean): Actor[] {
   function group(x: number, z: number, width: number, depth: number, count: number, rally = false) {
     for (let i = 0, attempts = 0; i < count && attempts < 160; attempts++) {
       const px = x + width * random(), pz = z + depth * random();
+      // Leave a continuous sightline through the crowd to the entrance.
+      if (Math.abs(px) < 1.27 && pz < 44) continue;
       if (bastille && ((px < -3 && pz < 15.4) || Math.hypot(px + 4.4, pz - 24.7) < 1.61
           || Math.hypot(px + 2.3, pz - 12.8) < 1.68)) continue;
       if (actors.some(a => Math.hypot(a.x - px, Math.max(0, Math.abs(a.z - pz) - (a.range ?? 0))) < (a.role === 'carrier' ? 1.01 : .89))) continue;
@@ -506,7 +502,7 @@ export function buildCitizens(parent: THREE.Group, place: 'bastille' | 'cathedra
       for (const a of people) {
         if (!visible(a, hour)) continue;
         const t = seconds * (.87+.045*a.seed) + a.seed, sway = Math.sin(.67 * t);
-        let z = a.z, yaw = a.yaw, step = 0, bend = 0;
+        let z = a.z, yaw = a.yaw, cycle = 0, stride = 0;
         if (a.range) {
           const guard = a.role === 'guard';
           const active = guard || (hour >= 5 && hour < 20);
@@ -514,10 +510,16 @@ export function buildCitizens(parent: THREE.Group, place: 'bastille' | 'cathedra
           const phase = active ? seconds * (guard ? .39 : .95 / a.range) + a.seed + (guard ? Math.floor(hour / 2) * Math.PI : 0) : 0;
           const speed = active ? Math.cos(phase) : 0;
           z += a.range * Math.sin(phase);
-          yaw += Math.PI * (.5 + THREE.MathUtils.clamp(speed * 2.9, -.5, .5));
-          const gait = 6.12 * a.range * Math.sin(phase), stride = Math.abs(speed) * (guard ? .105 : .221);
-          step = stride * Math.sin(gait);
-          bend = stride * 1.48 * Math.cos(gait) * Math.sign(speed);
+          if (active) {
+            yaw += Math.PI * THREE.MathUtils.smoothstep(speed, -.24, .24);
+            // Path distance always increases, including the return walk.
+            const leg = Math.floor(phase / Math.PI + .5);
+            const distance = 2 * a.range * leg + (leg % 2 ? -1 : 1) * (z - a.z);
+            const skirt = a.role === 'basket' || a.role === 'apron' || a.role === 'cleric';
+            const length = skirt ? SKIRT_STRIDE : guard ? .91 : STRIDE;
+            cycle = distance / (a.size * length);
+            stride = length * THREE.MathUtils.smoothstep(Math.abs(speed), .03, .28);
+          }
         }
         if (a.queue !== undefined) z += .093 * Math.sin(.43 * t);
         if (a.name) positions[a.name].set(a.x, a.y + a.size * (a.name === 'bread' ? 1.12 : 1.636), z);
@@ -535,7 +537,7 @@ export function buildCitizens(parent: THREE.Group, place: 'bastille' | 'cathedra
         const { mesh, motion, pose, stance } = batch;
         const i = mesh.count++;
         const build = Math.cos(3.3*a.seed), feet = a.range ? 0 : Math.sin(a.seed);
-        scale.set(1+.095*build,1,1+.057*build).multiplyScalar(a.size);
+        scale.set(1+.069*build,1,1+.049*build).multiplyScalar(a.size);
         matrix.makeRotationY(yaw).scale(scale).setPosition(a.x, a.y, z);
         mesh.setMatrixAt(i, matrix);
         mesh.setColorAt(i, colour.setHex(a.tint));
@@ -545,9 +547,9 @@ export function buildCitizens(parent: THREE.Group, place: 'bastille' | 'cathedra
         const speech = a.range ? 0 : (.5+.5*Math.sin(.88*t + a.seed)) ** 3;
         const left = a.seed > 3 ? speech : 0, right = a.seed > 3 ? 0 : speech;
         const nod = .048*sway + speech*.086*beat;
-        motion.setXYZW(i, step, bend, .285*look+.08*sway, rest + gesture*beat);
-        pose.setXYZW(i, .18 + left*1.27, .21 + right*1.21, nod, .024*look-.072*step+.032*feet);
-        stance.setXYZ(i, a.range ? 0 : .048+.042*build, .126*feet, -.036-.048*feet-.035*speech);
+        motion.setXYZW(i, cycle, stride, (a.range ? .109 : .23)*look+.073*sway, rest + gesture*beat);
+        pose.setXYZW(i, .18 + left*1.27, .21 + right*1.21, nod, .017*look+.022*stride*Math.sin(2*Math.PI*cycle)+.029*feet);
+        stance.setXYZ(i, a.range ? -.036 : .029+.023*build, .094*feet, -.036-.048*feet-.035*speech);
         shadows.setMatrixAt(contacts++, matrix);
       }
       upload(near);

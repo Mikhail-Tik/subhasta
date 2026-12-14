@@ -59,6 +59,7 @@ try {
   await page.locator('.cg-switch-toggle').click();
   const jump = async id => {
     const ground = page.locator(`.cg-switch [data-ground="${id}"]`);
+    if (!await ground.isVisible()) await page.locator('.cg-switch-toggle').click();
     await ground.click();
     await page.waitForFunction(id => document.querySelector('.cg-switch').dataset.ready === id, id);
     const row = await page.evaluate(id => {
@@ -88,6 +89,7 @@ try {
     for (const id of ['moscow','bastille-1789']) document.querySelector('[data-ground="' + id + '"]').click();
   });
   await page.waitForSelector('.pg canvas[data-view=street][data-moving=false]');
+  await page.locator('.cg-switch-toggle').click();
   await page.locator('.cg-switch [data-globe]').click();
   await page.waitForFunction(() => !document.querySelector('.pg') &&
     window.firstCanvas === document.querySelector('.cg-gl') && !window.__chrono.stage.battle);

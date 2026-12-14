@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import type { Ground } from '../ground';
 import type { Builder } from '../geometry';
 import { alignWinding } from '../shared/procession';
+import { SKIRT_STRIDE, STRIDE } from '../shared/walk';
 import { contacts } from './contact';
 import { person, goods, dray } from './figures';
 import { streetMaterial } from './material';
@@ -17,9 +18,9 @@ const suits = [[0x375265,0x86362c],[0x913927,0x4e593e],[0xe5c48e,0x295166],[0x53
   [0x425343,0x872e2c],[0x814733,0xc4b186],[0x5e3844,0x385465],[0x262f37,0xbd7050]];
 const pi = Math.PI;
 type Actor = {
-  right:number; forward:number; face:number; suit?:number; size?:number; speak?:number;
+  right:number; forward:number; face:number; suit?:number; size?:number; speak?:number; carry?:boolean;
   // Pedestrians on the loop start a fraction of its length apart.
-  loop?:number;
+  loop?:number; stride?:number;
   daytimeOnly?:boolean;
 };
 const tint = (hex:number) => [(hex>>16)/255, ((hex>>8)&255)/255, (hex&255)/255];
@@ -65,10 +66,10 @@ export function buildRoutine(scene:THREE.Scene, g:Ground, id:string, light?:Reco
       let n=0;
       // The nocturnal roster is a prefix, keeping the palette aligned.
       for (const actor of actors) {
-        const {suit=0,size=1,speak=0,loop}=actor;
+        const {suit=0,size=1,speak=0,loop,stride=STRIDE}=actor;
         if (actor.daytimeOnly&&!daytime) continue;
         let {right,forward,face}=actor;
-        let phase=sec*.83+suit*1.32;
+        let phase=(sec*.83+suit*1.32)/(2*pi);
         if (loop!==undefined) {
           if (!daytime) continue;
           // Racetrack with round ends: turn naturally instead of reversing or
@@ -80,14 +81,14 @@ export function buildRoutine(scene:THREE.Scene, g:Ground, id:string, light?:Reco
           right=leg*radius*Math.cos(bend);
           forward=leg*(Math.min(along,straight)-straight/2+radius*Math.sin(bend))+15.3;
           face=(leg===1?0:pi)-bend;
-          phase=(sec*1.11+loop*2*half)*5;
+          phase=(sec*1.11+loop*2*half)/(size*stride);
         }
         const x=start.x+right,z=start.z-forward*start.side;
         const yaw=moscow?pi-face:face;
         place.setXYZW(n,x,g.heightAt(x,z),z,yaw);
         const [rx,rz,offset]=footprint;
         shadows?.add(x-Math.sin(yaw)*offset,z+Math.cos(yaw)*offset,yaw,rx,rz);
-        pose.setXYZW(n,phase,loop===undefined?0:1,speak,size);
+        pose.setXYZW(n,phase,loop===undefined?0:stride,actor.carry?-1:speak,size);
         n++;
       }
       geo.instanceCount=n;
@@ -101,23 +102,23 @@ export function buildRoutine(scene:THREE.Scene, g:Ground, id:string, light?:Reco
     batch('Подвода',dray(moscow),[{right:-3.03,forward:6.55,face:pi-.31}],[1.22,3.64,1.28]);
     batch(moscow?'Укладка вещей':'Хлебный лоток',goods(moscow),[{right:3.1,forward:5.9,face:.31,daytimeOnly:!moscow}],[1.43,.78,0]);
     batch('Горожане',person(false,false),[
-      {right:-1.89,forward:5.56,face:-1.86,suit:0,speak:.89},
-      {right:moscow?2.16:2.02,forward:moscow?6.03:5.13,face:moscow?1.59:.91,suit:4,speak:.63,daytimeOnly:!moscow},
-      {right:-3.7,forward:12,face:1.33,suit:7,size:1.039,speak:1,daytimeOnly:true},
-      {right:3.31,forward:15,face:-1.86,suit:1,daytimeOnly:true},
+      {right:-2.14,forward:5.56,face:-1.86,suit:0,speak:.89},
+      {right:moscow?2.55:2.06,forward:moscow?5.32:5.13,face:moscow?1.59:.91,suit:4,speak:.63,daytimeOnly:!moscow},
+      {right:-4.02,forward:11.6,face:1.33,suit:7,size:1.039,speak:1,daytimeOnly:true},
+      {right:3.93,forward:moscow?9.4:15,face:-1.86,suit:1,daytimeOnly:true},
       ...(moscow?[.08,.7]:[.01,.36,.69]).map((loop,i)=>({right:0,forward:0,face:0,suit:2+i*2,loop})),
     ]);
     batch('В платках',person(true,false),[
       {right:moscow?3.65:3.12,forward:6.67,face:pi+.47,suit:2,speak:1,size:.972,daytimeOnly:!moscow},
-      {right:-2.7,forward:12.2,face:-1.63,suit:6,size:.976,daytimeOnly:true},
-      {right:2.72,forward:14.1,face:.6,suit:1,size:.96,speak:.8,daytimeOnly:true},
-      {right:0,forward:0,face:0,suit:0,loop:.21,size:.98},
+      {right:-3.13,forward:11.1,face:-1.63,suit:6,size:.976,daytimeOnly:true},
+      {right:moscow?3.3:2.72,forward:moscow?8.63:14.1,face:.6,suit:1,size:.96,speak:.8,daytimeOnly:true},
+      {right:0,forward:0,face:0,suit:0,loop:.21,stride:SKIRT_STRIDE,size:.98},
     ]);
     batch('С корзинами',person(true,true),[
-      {right:0,forward:0,face:0,suit:1,loop:.53,size:.957},
-      {right:0,forward:0,face:0,suit:4,loop:.85,size:.949},
+      {right:0,forward:0,face:0,suit:1,loop:.53,stride:SKIRT_STRIDE,size:.957,carry:true},
+      {right:0,forward:0,face:0,suit:4,loop:.85,stride:SKIRT_STRIDE,size:.949,carry:true},
     ]);
-    shadows=contacts(g,maxContacts);
+    shadows=contacts(g,maxContacts,light?.uSun?.value);
     group.add(shadows.mesh);
     ox=start.x-3.03; oz=start.z-6.55*start.side;
   }

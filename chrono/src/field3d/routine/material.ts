@@ -1,13 +1,14 @@
 import * as THREE from 'three';
 import { B, JOINT, P } from '../geometry';
 import { AIR_GLSL } from '../common';
+import { WALK_GLSL } from '../shared/walk';
 import { CHARACTER_GLSL } from '../shared/finish';
 
 const vertexShader = /* glsl */ `
 attribute float bone, part;
 attribute vec3 aHue, aTrim, aPaint;
 attribute vec4 aPlace; // east, height, south, bearing in radians
-attribute vec4 aPose;  // phase, stride, gesture, height ratio
+attribute vec4 aPose;  // phase (cycles), stride in local metres, gesture (negative for a load), height ratio
 varying vec3 vWorld, vNorm;
 varying vec4 vColour;
 vec3 swing(vec3 p,vec3 origin,float a) {
@@ -16,40 +17,49 @@ vec3 swing(vec3 p,vec3 origin,float a) {
   return q+origin;
 }
 mat2 bearing(float a) { return mat2(cos(a),sin(a),-sin(a),cos(a)); }
+${WALK_GLSL}
 void main() {
   vec3 p=position,n=normal;
-  float phase=aPose.x, stride=aPose.y, gesture=aPose.z;
-  float stepCycle=sin(phase)*stride;
+  float phase=aPose.x*6.2831853, stride=aPose.y, gesture=max(aPose.z,0.);
+  float reach=cos(phase), stepCycle=reach*stride;
+  float dip=pelvisDip(stride,reach);
+  float rest=stride==0. ? sin(phase+.6) : 0.;
   if (bone==${B.head}.0) {
     // A nod on the forward beat of the hand.
     float nod=sin(phase*1.7)*.08*gesture;
     p=swing(p,vec3(${JOINT.neck}),nod);
     n=swing(n,vec3(0.),nod);
-    mat2 look=bearing(sin(phase*.52)*.26);
+    mat2 look=bearing(sin(phase*.52)*(stride>0.?.064:.215));
     p.xz=look*p.xz; n.xz=look*n.xz;
-  } else if ((bone>=${B.thighL}.0&&bone<=${B.shinR}.0)||bone==${B.footL}.0||bone==${B.footR}.0) {
-    bool left=bone==${B.thighL}.0||bone==${B.shinL}.0||bone==${B.footL}.0;
-    float s=left?1.:-1.;
-    float hip=.33*stepCycle*s;
-    float bend=bone==${B.thighL}.0||bone==${B.thighR}.0?0.:-.51*max(0.,s*cos(phase))*stride;
-    p=swing(swing(p,vec3(${JOINT.kneeL}),bend),vec3(${JOINT.hipL}),hip);
-    n=swing(n,vec3(0.),hip+bend);
+  } else if (stepLeg(p,n,bone,aPose.x,stride,dip)) {
+    float ankleWeight=1.-smoothstep(.08,.9,p.y);
+    float side=sign(p.x);
+    // Feet close to the line of travel, an uneven stance at rest.
+    p.x+=side*ankleWeight*(stride>0.?-.037:.026);
+    if (stride==0.) p.z+=side*ankleWeight*.075*sin(aPlace.x);
   } else if (bone>=${B.upperArmL}.0&&bone<=${B.foreArmR}.0) {
     bool left=bone==${B.upperArmL}.0||bone==${B.foreArmL}.0;
     float raise=left?0.:gesture*(.7+.3*sin(phase*1.7));
-    float arm=stepCycle*(left?-.28:.24)+.04*sin(phase*.83)+raise*.63;
-    float elbow=bone==${B.foreArmL}.0||bone==${B.foreArmR}.0?.11+raise*1.04:0.;
+    float arm=stepCycle*(left?-.205:(aPose.z<0.?.042:.205))+.032*rest+raise*.63;
+    float elbow=bone==${B.foreArmL}.0||bone==${B.foreArmR}.0?.17+.06*abs(stepCycle)+raise*.92:0.;
     p=swing(swing(p,vec3(${JOINT.elbowL}),elbow),vec3(${JOINT.shoulderL}),arm);
     n=swing(n,vec3(0.),elbow+arm);
   } else if (bone==${B.tails}.0) {
-    p.z+=.039*stepCycle*(1.-p.y);
+    p.z+=.058*stepCycle*(1.-p.y)*clamp(3.*p.x,-1.,1.);
   } else if (bone==${B.neck}.0||bone==${B.hhead}.0) {
     float dip=-.10-.13*sin(phase);
     p=swing(p,vec3(0.,1.26,-.58),dip);
     n=swing(n,vec3(0.),dip);
   } else if (bone==${B.body}.0) p.x*=1.+.014*sin(phase*2.2);
   else if (bone==${B.tail}.0) p.x+=.22*sin(phase*3.)*(1.42-p.y);
-  p.y-=.023*stepCycle*stepCycle;
+  if (bone!=${B.root}.0 && (bone<=${B.foreArmR}.0 || bone==${B.tails}.0)) {
+    float upper=smoothstep(.42,1.03,p.y);
+    mat2 twist=bearing(-.069*stepCycle*upper);
+    p.xz=twist*p.xz; n.xz=twist*n.xz;
+    p.x+=upper*(.023*sin(phase)*stride+.021*rest);
+    p.z-=upper*(p.y-.91)*(.051*stride+.018*rest);
+  }
+  p.y-=dip;
   mat2 yaw=bearing(aPlace.w);
   p.xz=yaw*p.xz; n.xz=yaw*n.xz;
   vWorld=p*aPose.w+aPlace.xyz;

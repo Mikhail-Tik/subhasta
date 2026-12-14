@@ -72,11 +72,19 @@ try {
     el.dispatchEvent(new Event('input', { bubbles: true }));
   });
   await shoot('street');
+  assert.equal(await p.locator('.eu-card .eu-links button:visible').count(), 2);
+  assert.equal(await p.locator('.pg nav button:visible').count(), 0);
+  assert.equal(await p.locator('.eu-card .eu-source[open]').count(), 0);
+  await p.locator('.eu-card .eu-source summary').click();
+  await p.locator('.eu-card .eu-source a').first().waitFor();
+  await p.locator('.eu-card .eu-source summary').click();
   await p.locator('.pg-pins [data-note=plan]').click();
   assert.ok(await p.locator('dialog article a[href^="https://"]').count());
+  await p.locator('dialog .eu-source summary').click();
   await shoot('reader');
   await p.keyboard.press('Escape');
   await p.emulateMedia({ reducedMotion: 'reduce' });
+  await p.locator('[data-eu=study]').click();
   for (const id of await p.locator('.pg nav button').evaluateAll(bs => bs.map(b => b.dataset.view))) {
     if (id === 'street') continue;
     await p.locator(`.pg nav [data-view="${id}"]`).click();
@@ -107,6 +115,15 @@ try {
     }, m);
     await p.waitForSelector(`canvas[data-hour="${m / 60}"]`);
     await shoot('clock-' + m);
+  }
+  // While paused only the tier's pixel budget applies. Exercise the actual
+  // selector, then use Lite for the phone (Auto caps software GPUs at 220k).
+  const quality = p.locator('.pg-bar select');
+  for (const [tier, label, pixels] of [['high','High',2100000], ['mid','Balanced',1350000], ['low','Lite',800000]]) {
+    await quality.selectOption(tier);
+    assert.equal(await quality.locator('option:checked').textContent(), label);
+    const width = Math.floor(1280 * Math.min(1, Math.sqrt(pixels / (1280 * 800))));
+    assert.equal(await canvas.evaluate(c => c.width), width);
   }
   await p.setViewportSize({ width: 390, height: 844 });
   await p.waitForFunction(() => document.querySelector('.pg canvas').width === 390);

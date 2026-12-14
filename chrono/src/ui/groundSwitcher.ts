@@ -57,7 +57,8 @@ export function groundSwitcher(host: HTMLElement, routes: GroundRoute[], choose:
     rail.dataset.mode = routes.find(r => r.id === id)?.engine ?? (id ? 'field' : 'globe');
     for (const b of entries) b.setAttribute('aria-pressed', String(b.dataset.ground === id));
     const here = entries.find(b => b.dataset.ground === id);
-    toggle.textContent = here ? '1:1 · ' + here.title + '  ▾' : '1:1 · Города  ▾';
+    toggle.textContent = here && host.classList.contains('eu-city') ? here.title :
+      here ? '1:1 · ' + here.title + '  ▾' : '1:1 · Города  ▾';
   }
   active('');
   return { rail, active };

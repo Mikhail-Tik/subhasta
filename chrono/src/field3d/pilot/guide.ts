@@ -1,4 +1,6 @@
 import { Vector3, type Camera } from 'three';
+import { sourceDrawer, streetCard } from '../../ui/street';
+import { parisStreets } from '../../data/eras/europe/streets';
 import { judgeHost } from '../../core/whitelist';
 import { notes, sources } from './evidence';
 import { maxMarkers, worldMarkers } from './markers';
@@ -47,12 +49,13 @@ export function guide(host: HTMLElement, signal: AbortSignal, actions: Actions) 
       <button data-act="index" aria-label="Путеводитель и источники">${icon('book')}<span>Путеводитель</span></button>
     </div>
     <div class="pg-pins"></div>
+    <div class="eu-story"></div>
     <footer>
       <div class="pg-bar">
         ${toggle('pause','Пауза',actions.paused)}
         <output for="pg-day">15:30</output>
         <input id="pg-day" type="range" min="360" max="1260" step="15" value="930" aria-label="Время суток в реконструкции">
-        <small>Реконструкция · U</small>
+
       </div>
       <nav aria-label="Ракурсы Парижа">${views.map(v => `<button data-view="${v.id}">${v.name}</button>`).join('')}</nav>
     </footer>
@@ -76,47 +79,55 @@ export function guide(host: HTMLElement, signal: AbortSignal, actions: Actions) 
     pins.append(b);
     return { n, b, raised: raised.has(n.id), x: NaN, y: NaN };
   });
-  function line(tag: string, copy: string) {
+  function line(tag: string, copy: string, target: HTMLElement = article) {
     const el = document.createElement(tag);
     el.textContent = copy;
-    article.append(el);
+    target.append(el);
     return el;
+  }
+  function references(note: typeof notes[number], drawer: HTMLElement) {
+    for (const ref of note.sourceIds) {
+      const s = sources.find(x => x.id === ref)!;
+      const text = s.authorOrInstitution + '. ' + s.title;
+      if (s.url && judgeHost(s.url) === 'trusted') {
+        const a = line('a', text + ' ↗', drawer) as HTMLAnchorElement;
+        a.href = s.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      } else line('p', text, drawer);
+      if (s.note) line('p', s.note, drawer).className = 'pg-ref';
+    }
   }
   function open(id?: string) {
     article.replaceChildren();
     const note = notes.find(n => n.id === id);
     if (note) {
-      line('small', `${note.category} · ${note.evidence} · ${badges[note.evidence]}`);
+      line('small', note.category);
       line('h2', note.title);
       line('strong', note.brief);
-      line('p', note.text);
+      // Keep the original annotated text, including every uncertainty, in the drawer.
+      const lead = note.text.split(/ [VSU] · /)[0];
+      if (lead !== note.text && !/^[VSU] · /.test(lead)) line('p', lead);
       const shot = details.find(v => v.id === note.id) ?? views.find(v => v.id === ({
         bread: 'bread', water: 'moat', rose: 'organ', sentry: 'bridge', crowd: 'square', guard: 'bridge',
       } as Record<string,string>)[note.id]) ?? views.find(v => v.pins.includes(note.id));
       if (shot && view.id !== shot.id) line('button', 'Показать · ' + shot.name).dataset.view = shot.id;
-      if (note.sourceIds.length) line('h3', 'Свидетельства и контекст');
-      for (const ref of note.sourceIds) {
-        const s = sources.find(x => x.id === ref)!;
-        const text = s.authorOrInstitution + '. ' + s.title;
-        if (s.url && judgeHost(s.url) === 'trusted') {
-          const a = line('a', text + ' ↗') as HTMLAnchorElement;
-          a.href = s.url;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-        } else line('p', text);
-        if (s.note) line('p', s.note).className = 'pg-ref';
-      }
+      const drawer = sourceDrawer(article);
+      line('small', note.evidence + ' · ' + badges[note.evidence], drawer);
+      if (lead === note.text || /^[VSU] · /.test(lead)) line('p', note.text, drawer);
+      else line('p', note.text.slice(lead.length).trim(), drawer);
+      references(note, drawer);
     } else {
       line('small', 'Париж · от плана к улице');
       line('h2', 'Что мы знаем');
-      line('p', 'V — сверено по документу. S — сведения из публикации или косвенная оценка. U — реконструкция. Метка указывает на сюжет. Точные места людей, звуки, погода и ход дня условны.');
+      line('p', 'V — сверено по документу. S — сведения из публикации или косвенная оценка. U — реконструкция. Метка указывает на сюжет. Точные места людей, звуки, погода и ход дня условны.',sourceDrawer(article));
       line('p', 'Поверните камеру пальцем или мышью. Сведите пальцы или прокрутите колесо для смены масштаба. Стрелки и WASD — шаг. Капля переключает влажный и сухой варианты.');
       const painting = line('a', 'Сравнить с гравюрой Приёра и Берто →') as HTMLAnchorElement;
       painting.href = '#scene-bastille-1789';
       for (const category of new Set(notes.map(n => n.category))) {
         line('h3', category);
         for (const n of notes.filter(n => n.category === category))
-          line('button', n.evidence + '  ·  ' + n.title).dataset.note = n.id;
+          line('button', n.title).dataset.note = n.id;
       }
     }
     if (!sheet.open) sheet.showModal();
@@ -186,6 +197,23 @@ export function guide(host: HTMLElement, signal: AbortSignal, actions: Actions) 
       markers.reset();
       view = next;
       const church = view.place === 'cathedral';
+      const story = get('.eu-story');
+      const page = parisStreets[view.id];
+      if (page) {
+        const next = views[(views.indexOf(view) + 1) % views.length];
+        const source = streetCard(story, page, [
+          [next.name, () => { actions.go(next); story.querySelector('summary')?.focus({preventScroll:true}); }],
+          ['Путеводитель', () => open()],
+        ]);
+        const note = notes.find(n => n.id === page[3])!;
+        line('p', 'U · Расстановка людей, погода и освещение в выбранный час условны.', source);
+        line('p', note.evidence + ' · ' + note.title, source);
+        references(note, source);
+      } else {
+        story.replaceChildren();
+        const back = line('button', 'К улице', story);
+        back.dataset.view = 'street';
+      }
       get('.pg-date').textContent = church ? 'Париж   /   1789–1793' : 'Париж   /   14 июля 1789';
       get('h1').textContent = church ? 'Нотр-Дам' : 'Бастилия';
       get('.pg-sub').textContent = (church ? 'Остров Сите' : 'Сент-Антуан') + '   ·   1:1';

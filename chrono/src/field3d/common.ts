@@ -167,15 +167,20 @@ uniform sampler2D uSunShadow; uniform mat4 uSunShadowMat;
 uniform vec4 uSunShadowK;  // x how dark a full shadow is (0: no map), y the depth bias, z a texel (uv), w unused
 /* the share of the sun's direct light that reaches a point past what casts (field3d/sunshadow.ts): 1 in the sun, 1 − x in a
    building's or a tree's shadow; five taps, soft towards the edge of the mapped square */
+float shadeAt(vec2 uv, float z) {
+  float delta = z - texture(uSunShadow, uv).r;
+  return smoothstep(-.55 * uSunShadowK.y, .55 * uSunShadowK.y, delta);
+}
 float sunShadow(vec3 p) {
   if (uSunShadowK.x <= 0.0) return 1.0;
   vec4 q = uSunShadowMat * vec4(p, 1.0);
   vec3 s = q.xyz / q.w * 0.5 + 0.5;
   if (s.x <= 0.0 || s.y <= 0.0 || s.x >= 1.0 || s.y >= 1.0 || s.z >= 1.0) return 1.0;
-  float z = s.z - uSunShadowK.y, t = uSunShadowK.z * 1.5, o = 0.0;
-  o += step(texture(uSunShadow, s.xy).r, z);
-  o += step(texture(uSunShadow, s.xy + vec2(t, 0.0)).r, z); o += step(texture(uSunShadow, s.xy - vec2(t, 0.0)).r, z);
-  o += step(texture(uSunShadow, s.xy + vec2(0.0, t)).r, z); o += step(texture(uSunShadow, s.xy - vec2(0.0, t)).r, z);
+  float z = s.z - uSunShadowK.y;
+  // Rotate the existing taps off the texel axes to break up stair steps.
+  vec2 v = uSunShadowK.z * vec2(1.32, .72), w = vec2(-v.y, v.x);
+  float o = shadeAt(s.xy, z) + shadeAt(s.xy + v, z) + shadeAt(s.xy - v, z)
+          + shadeAt(s.xy + w, z) + shadeAt(s.xy - w, z);
   float edge = 1.0 - smoothstep(0.4, 0.49, max(abs(s.x - 0.5), abs(s.y - 0.5)));
   return 1.0 - uSunShadowK.x * (o / 5.0) * edge;
 }

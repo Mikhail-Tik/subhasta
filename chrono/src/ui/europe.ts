@@ -5,7 +5,10 @@ import type { FieldView } from '../field3d/view';
 import { formatDualDay, isoToJdn } from '../core/calendar';
 import { knownOf } from '../field3d/when';
 import { judgeHost } from '../core/whitelist';
+import { streets } from '../data/eras/europe/streets';
+import { sourceDrawer, streetCard } from './street';
 import './styles/europe.css';
+import './styles/street.css';
 
 type Screen = 'read' | 'film' | 'century' | 'day';
 export const isBattle = (id: string) => ['borodino','smolensk','austerlitz'].includes(id);
@@ -44,7 +47,7 @@ export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], o
   visit: (route: GroundRoute, action?: Screen) => void;
   film: () => void; above: () => void; walk: (view?: NonNullable<GroundRoute['views']>[number]) => void; sound: (on: boolean) => void;
   address: (route?: string) => void;
-  seek: (min: number) => void; clear: () => void;
+  seek: (min: number) => void; clear: () => void; layout: () => void;
 }) {
   const bar = el('nav', host, '', 'eu-bar'), marks = el('div', host, '', 'eu-marks');
   const panel = el('aside', host, '', 'eu-panel');
@@ -54,6 +57,22 @@ export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], o
   let aligned = false;
   let active = '', seq = 0, audio = false, current = '', mode: Screen | undefined;
   const route = (id: string) => routes.find(r => r.id === id);
+  const story = el('div', host, '', 'eu-story');
+  const modes = el('div', host, '', 'eu-modes');
+  modes.setAttribute('role','group');
+  modes.setAttribute('aria-label','Режим просмотра');
+  const street = button(modes, 'Современник', () => setMode(false), 'street');
+  const studyMode = button(modes, 'Исследователь', () => setMode(true), 'study');
+  let researcher = false;
+  function setMode(on: boolean) {
+    if (researcher !== on) ops.clear();
+    researcher = on;
+    host.classList.toggle('eu-immersive', !on && !modes.hidden);
+    street.setAttribute('aria-pressed', String(!on));
+    studyMode.setAttribute('aria-pressed', String(on));
+    ops.layout();
+  }
+  modes.hidden = true;
   const upper = el('header', panel);
   const back = button(upper, '← К сцене', () => close(), 'close');
   const tabs = el('div', upper);
@@ -66,10 +85,13 @@ export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], o
     const previous = mode;
     mode = undefined;
     if (previous) ops.address();
-    if (active && bar.contains(document.activeElement) === false && panel.contains(document.activeElement)) read.focus();
+    if (active && panel.contains(document.activeElement)) {
+      (host.classList.contains('eu-immersive') ? host.querySelector<HTMLElement>('.eu-card summary') ?? street : read).focus();
+    }
   }
   function cite(grade: string, text: string, url?: string, target = content) {
-    const box = el('div', target, '', 'eu-cite');
+    const source = target instanceof HTMLDetailsElement ? target : sourceDrawer(target);
+    const box = el('div', source, '', 'eu-cite');
     el('b', box, grade).dataset.level = grade;
     if (url?.startsWith('https://') && judgeHost(url) === 'trusted') {
       const a = el('a', box, text + ' ↗');
@@ -95,7 +117,6 @@ export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], o
     if (isBattle(id)) button(where, '▷ Сражение', () => {
       if (!aligned && active === id) { close(); ops.film(); } else ground(id, 'film');
     }, 'battle');
-    if (isBattle(id) && id === active && !aligned) button(where, 'Тактика сверху', () => { close(); ops.above(); }, 'tactics');
   }
   async function open(id: string, screen: Screen, spot?: Spot) {
     const nonce = ++seq;
@@ -123,7 +144,8 @@ export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], o
         if (seq !== nonce) return;
         el('small',content,'В один день · новый стиль');
         el('h2',content,'7 сентября 1812');
-        el('p',content,'Сравните пять мест в один момент. Мы выбрали 10 утра по Гринвичу. На земле часы показывают приближённое местное солнечное время. Датировки документов указаны отдельно.');
+        el('p',content,'Что происходило в этот час на улицах городов и на поле сражения?');
+        el('p',sourceDrawer(content),'10 утра по Гринвичу. На земле часы показывают приближённое местное солнечное время. Датировки документов указаны отдельно.');
         for (const [key, entry] of Object.entries(sameDay)) {
           const d = el('section',content);
           el('h3',d,entry.title); el('p',d,entry.text);
@@ -139,7 +161,7 @@ export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], o
       const entry = readings[current];
       if (!entry) { el('p',content,'Для этой точки нет очерка.'); return; }
       panel.dataset.place = current;
-      if (current === 'paris-1812' && screen === 'read') el('p', content,'Вид города · 7 сентября 1812. Документ относится к октябрю.', 'eu-method');
+      if (current === 'paris-1812' && screen === 'read') el('p', sourceDrawer(content),'Вид города · 7 сентября 1812. Документ относится к октябрю.', 'eu-method');
       el('small',content,screen === 'film' && current === 'paris-1812' ? '7 сентября 1812' : entry.date);
       el('h2',content,entry.title);
       const links = el('div',content,'','eu-actions');
@@ -147,16 +169,17 @@ export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], o
       const field = ix.battles.get(current);
       if (spot) {
         el('h3',content,spot[0]);
+        const source = sourceDrawer(content);
         const feature = field?.features.find(f => f.id === spot[4]);
         if (feature) {
           const p = feature.provenance, doc = ix.source(p.sourceId);
-          cite(p.certainty,[doc?.title, p.citationDetail].filter(Boolean).join(' · '),doc?.url);
+          cite(p.certainty,[doc?.title, p.citationDetail].filter(Boolean).join(' · '),doc?.url,source);
         }
-        cite('U',model);
+        cite('U', model, undefined, source);
       }
       if (screen !== 'film' || !field) el('p',content,entry.subtitle,'eu-sub');
       if (screen === 'film' && field?.phases.length) {
-        el('p',content,field.method,'eu-method');
+        el('p',sourceDrawer(content),field.method,'eu-method');
         for (const p of field.phases) {
           const doc = ix.source(p.provenance.sourceId);
           const mins = (isoToJdn(p.date ?? field.date.start) - isoToJdn(field.date.start)) * 1440
@@ -186,8 +209,9 @@ export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], o
         el('h3',cap,item.name);
         cite('S',item.title,item.url,cap);
       }
-      if (route(current) && !spot) cite('U',model);
-      el('small',content,'V · сверено   /   S · по источнику   /   U · допущение');
+      const key = sourceDrawer(content);
+      if (route(current) && !spot) cite('U',model,undefined,key);
+      el('small',key,'V · сверено   /   S · по источнику   /   U · допущение');
       el('h3',content,'Сцены 1812 года');
       for (const g of routes.filter(r => r.year === 1812)) row(g.id,g.title,'1812');
     } catch {
@@ -204,30 +228,69 @@ export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], o
     audio = !audio;
     sound.setAttribute('aria-pressed', String(audio)); ops.sound(audio);
   }, 'audio');
-  const walk = button(bar,'↓ 1:1', () => { close(); ops.walk(); }, 'walk');
+  sound.setAttribute('aria-label','Звук');
+  const walk = button(bar,'К началу', () => { close(); ops.walk(); const here = route(active); if (here) showStreet(here); }, 'walk');
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !panel.hidden) { e.preventDefault(); e.stopImmediatePropagation(); close(); }
   },true);
-  function select(id: string, comparison = false) {
+  function showStreet(here: GroundRoute, view?: NonNullable<GroundRoute['views']>[number]) {
+    const book = streets[here.id];
+    const page = book?.[view?.title ?? 'start'];
+    if (!page) return;
+    const views = here.views ?? [];
+    const next = views[view ? views.indexOf(view) + 1 : 0];
+    const links: [string, () => void][] = [];
+    if (views.length) links.push([next?.title ?? book.start[0], () => {
+      ops.walk(next);
+      showStreet(here, next);
+      story.querySelector('summary')?.focus({preventScroll:true});
+    }]);
+    links.push(['История', () => void open(here.id, 'read')]);
+    const source = streetCard(story, page, links);
+    cite('U', 'Облик улицы, прохожие и звуки воссозданы художниками. Свет рассчитан по местному солнечному времени.', undefined, source);
+    // The archive is a separate chunk, fetched only if the viewer asks for it.
+    source.addEventListener('toggle', async () => {
+      if (!source.open || source.dataset.loaded) return;
+      source.dataset.loaded = 'true';
+      try {
+        const { readings } = await import('../data/eras/europe/reading');
+        if (!source.isConnected) return;
+        source.querySelector('.eu-method')?.remove();
+        const ref = readings[here.id].sections.find(section => section.title === page[3]);
+        if (ref) cite(ref.grade, ref.source, ref.url, source);
+      } catch {
+        delete source.dataset.loaded;
+        source.querySelector('.eu-method') ?? el('p',source,'Архив недоступен. Откройте источник ещё раз.', 'eu-method');
+      }
+    });
+  }
+
+  function select(id: string, comparison = false, walking = true) {
     aligned = comparison;
     active = id; close();
     audio = false; sound.setAttribute('aria-pressed','false');
     points.length = 0; marks.replaceChildren();
     const here = route(id);
     bar.hidden = !here;
+    story.replaceChildren();
+    modes.hidden = !here || !walking || aligned || !(streets[id] || here.engine === 'paris');
+    host.classList.toggle('eu-city', !modes.hidden);
+    setMode(researcher);
+    if (here && !modes.hidden) showStreet(here);
     caption.textContent = here ? here.title + ' · ' + (comparison ? '07.09.1812' : here.year) : '';
     moment.hidden = here?.year !== 1812;
     moment.textContent = aligned ? 'К событию' : '7 сентября';
     moment.title = aligned ? 'К дате местной сцены' : 'Сравнить пять мест в один момент · 7 сентября 1812';
     moment.setAttribute('aria-pressed',String(aligned));
     bar.querySelectorAll('[data-eu=vista]').forEach(b => b.remove());
-    for (const v of here?.views ?? []) button(bar,v.title,() => { close(); ops.walk(v); },'vista');
+    for (const v of here?.views ?? []) button(bar,v.title,() => { close(); ops.walk(v); showStreet(here!,v); },'vista');
     top.hidden = aligned || !isBattle(id);
     sound.hidden = walk.hidden = id === 'bastille-1789';
     movie.textContent = aligned ? 'Один день' : isBattle(id) ? '▷ Сражение' : 'Хронология';
     for (const spot of places[id] ?? []) {
       if (aligned && spot[0] === 'Обоз') continue;
       const b = button(marks, spot[0], () => void open(id,'read',spot), 'spot');
+      b.setAttribute('aria-label',spot[0]);
       b.hidden = true;
       points.push({pos:spot,b});
     }
@@ -239,10 +302,11 @@ export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], o
     if (marks.hidden || !world?.relief) return;
     taken.length = 0;
     const w = marks.clientWidth, h = marks.clientHeight;
+    const right = host.classList.contains('eu-immersive') ? 34 : 140;
     for (const {pos:[,x,lift,z],b} of points) {
       u.set(x,world.relief.heightAt(x,z)+lift,z).project(world.camera);
       const a = (u.x+1)*w/2, t = (1-u.y)*h/2;
-      let skip = Math.hypot(world.camera.position.x-x, world.camera.position.z-z)>1300 || Math.abs(u.z) > 1 || a < 34 || a > w - 140 || t < 138 || t > h - 95;
+      let skip = Math.hypot(world.camera.position.x-x, world.camera.position.z-z)>1300 || Math.abs(u.z) > 1 || a < 34 || a > w - right || t < 138 || t > h - 95;
       for (let i = 0; !skip && i < taken.length; i += 2) skip = Math.abs(a-taken[i]) < 150 && Math.abs(t-taken[i+1]) < 55;
       if (b.hidden !== skip) b.hidden = skip;
       if (!skip) { b.style.transform = `translate(${Math.round(a)}px,${Math.round(t)}px)`; taken.push(a,t); }

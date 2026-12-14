@@ -1683,8 +1683,16 @@ function cityMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMater
           float fl = 0.6 + 0.4 * mn2(vec2(vW.x + vW.z, vW.y) * 0.8 + uMinute * 0.9);
           col += vec3(1.0, 0.36, 0.08) * burning * fl * (vWood > 0.5 ? 0.9 : 0.35) * (1.0 - 0.6 * vUp);
         }
+        // The panes pick up a narrow band of horizon even in the shade.
+        // Keep the candle mask independent of the view and the glass response.
+        bool pane = vK > 3.5 && vK < 4.5 && abs(n.y) < .3 && vC.b > vC.r + .025 && dot(vC,vec3(1.)) < .45 && vB < .05;
+        if (pane && d < 300.) {
+          vec3 ray = reflect((vW-uEye)/max(.001,d),n);
+          float reflected = smoothstep(-.12,.24,ray.y) * (1.-smoothstep(110.,300.,d));
+          col = mix(col,mix(uFog,uSky,.62),.34*reflected);
+        }
         /* a candle in a window at night, where the street's record leaves people in the houses (field3d/life.ts, windows) */
-        if (uWinLit > 0.001 && vK > 3.5 && vK < 4.5 && abs(n.y) < 0.3 && vC.b > vC.r + 0.025 && dot(vC, vec3(1.0)) < 0.45 && vB < 0.05) {
+        if (uWinLit > .001 && pane) {
           vec2 t2 = normalize(vec2(-n.z, n.x) + 1e-5); float up2 = vW.y - groundUnder(vW.xz);
           float h = fract(sin(dot(floor(vec2(dot(vW.xz, t2) / 1.7, up2 / 3.7)) + floor(vW.xz / 30.0) * 0.37, vec2(127.1, 311.7))) * 43758.5453);
           if (h < uWinLit) col += vec3(1.0, 0.64, 0.28) * (0.4 + 0.06 * sin(uMinute * 3.0 + h * 50.0));
@@ -1777,19 +1785,34 @@ export function buildWater(g: Ground, shared: Record<string, THREE.IUniform>, S 
         /* small slow ripples: a function of the clock (uTime is the battle's own seconds), so a frame is the same however it was reached */
         vec2 p = vW.xz;
         vec2 grad = riverNormal(p, uTime) * (1.0 - smoothstep(40.0, 700.0, d));
+        // Broad swells remain visible beyond the fine, filtered capillary waves.
+        float swell = surfNoise(p * vec2(.094,.32) - vec2(.06,.18)*uTime)-.5;
+        grad += vec2(.037,.081)*swell*(1.-smoothstep(1.,22.,length(fwidth(p))));
         vec3 n = normalize(vec3(grad.x, 1.0, grad.y));
         vec3 v = normalize(uEye - vW);
-        float fres = 0.04 + 0.96 * pow(1.0 - max(dot(n, v), 0.0), 5.0);
-        vec3 deep = vec3(0.1, 0.17, 0.2), sky = mix(uSky, uFog, 0.35);
-        vec3 col = mix(deep * (0.6 + 0.4 * max(uSun.y, 0.0)), sky, fres);
-        vec3 h = normalize(uSun + v);
-        col += uSunColour * pow(max(dot(n, h), 0.0), 220.0) * 1.4 * step(0.0, uSun.y);
+        // The sky is lighter at the horizon, darkening towards the
+        // zenith. A ripple moves both its reflection and the sun streak.
+        vec3 ray = reflect(-v,n);
+        float fres = .046 + .954 * pow(1. - clamp(dot(n,v),0.,1.),4.);
+        float facing = clamp(.5+.5*dot(ray.xz,uSun.xz),0.,1.);
+        vec3 horizon = mix(uFarAir,uFog,facing);
+        vec3 sky = mix(horizon,uSky*vec3(.67,.84,1.),smoothstep(.0,.62,abs(ray.y)));
+        // Approximate the opposite bank at grazing angles without a reflection pass.
+        float bankLine = surfNoise(ray.xz*72.);
+        float skyline = 1.-smoothstep(.004, .025+.025*bankLine,abs(ray.y));
+        sky = mix(sky, mix(uGround,uFarAir,.32+.23*bankLine), skyline*.72);
+        float shelter = 1.-smoothstep(.38,.82,vS);
+        vec3 deep = vec3(.14,.25,.26) * uSky;
+        float shine = clamp(dot(ray,uSun),0.,1.);
+        float glitter = pow(shine,720.)*2.8 + pow(shine,44.)*.22;
+        vec3 col = mix(deep,sky,fres) * (1.-.32*shelter);
+        col += uSunColour * glitter * sunShadow(vW+n*.2) * smoothstep(-.01,.05,uSun.y);
         /* Shoreline inferred from the blurred river mask. Approximate its width in
            metres from the local coverage gradient; no extra geometry or surveyed edge. */
         float rate = length(vec2(dFdx(vS), dFdy(vS))) / max(0.001, length(fwidth(p)));
         float bank = abs(vS - 0.48) / max(rate, 0.002);
         float foam = foamEdge(bank, surfNoise(p * 1.15 - vec2(uTime * 0.1, 0.0)));
-        col = mix(col, sky * 0.90 + uSunColour * 0.24, foam * (1.0 - smoothstep(25.0, 170.0, d)));
+        col = mix(col, sky * 0.90 + uSunColour * 0.24, .42 * foam * (1.0 - smoothstep(25.0, 170.0, d)));
         float a = smoothstep(0.3, 0.55, vS);
         gl_FragColor = vec4(inAir(col, vW, d), a * 0.96);
       }`,

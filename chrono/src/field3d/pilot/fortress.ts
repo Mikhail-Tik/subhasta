@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { D2R } from '../../core/math';
 import { readMasonry, type Castle } from '../plan1812';
 import { buildWorks } from '../works';
-import { stoneMaterial, woodMaterial } from '../shared/surfaces';
+import { paintedMaterial, stoneMaterial, woodMaterial } from '../shared/surfaces';
 
 type Point = { x: number; z: number };
 type Site = {
@@ -97,7 +97,7 @@ function gable() {
 class Mason {
   readonly stone = new Batch('Limestone · mouldings & revetment', stoneMaterial(0xffffff));
   readonly wood = new Batch('Oak · bridge, shutters & frames', woodMaterial(0xffffff));
-  readonly paint = new Batch('Slate · plaster, iron & glass', new THREE.MeshStandardMaterial({ roughness: 0.68 }));
+  readonly paint = new Batch('Slate · plaster, iron & glass', paintedMaterial());
   readonly bread = new Batch('Loaves · bakery', new THREE.MeshStandardMaterial({ roughness: 0.9 }), new THREE.SphereGeometry(0.5, 14, 8));
   readonly roofs = new Batch('Mansard · slate courses', roofFinish());
   readonly gables = new Batch('Mansard · gable ends', this.paint.material, gable());
@@ -539,7 +539,7 @@ export function buildFortress(parent: THREE.Group, raw: unknown): Site {
   // For this sightline use a low coping and the down position of the same bridge.
   const study = { ...c, outerWall: -0.04, bridges: c.bridges.map(v => ({ ...v, up: false })) };
   const base = buildWorks({ heightAt: () => 0 }, [], [], { walls: [], towers: [], buildings: [], castles: [study] });
-  const finish = stoneMaterial(0xd2c7b6);
+  const finish = stoneMaterial(0xd2c7b6, c.height);
   finish.vertexColors = true;
   const fortress = new THREE.Mesh(base, finish);
   fortress.name = c.name;

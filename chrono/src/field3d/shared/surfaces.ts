@@ -61,11 +61,6 @@ export const SURFACE_GLSL = /* glsl */ `
     vec2 slope=(sign(tile)*bevel*1.62*top+rough)*detail;
     return vec4(mix(.83,stone,detail)*(.87+.25*basin),pooled,slope);
   }
-  vec3 cobbleFinish(vec3 base, vec2 worldXZ, float wetness) {
-    vec4 stone=pavingSample(worldXZ);
-    vec3 tint=base*(.26+.85*stone.x)*(1.-wetness*(.14+.36*stone.y));
-    return mix(tint,vec3(.57,.66,.72),wetness*stone.y*.23);
-  }
   vec2 riverNormal(vec2 worldXZ, float seconds) {
     vec2 st=worldXZ-vec2(.038,.145)*seconds;
     float span=length(fwidth(st));
@@ -133,21 +128,58 @@ function finish(f: Finish): THREE.MeshStandardMaterial {
 }
 
 /** Staggered ashlar with recessed joints, broad staining and low-frequency colour variation. */
-export function stoneMaterial(color: THREE.ColorRepresentation): THREE.MeshStandardMaterial {
-  return finish({ key: 'ashlar', color, roughness: .87, tint: /* glsl */ `
+export function stoneMaterial(color: THREE.ColorRepresentation, parapet?: number): THREE.MeshStandardMaterial {
+  // On the fortress the coping shelters a darker strip of stone. Use the
+  // same elevation as the model, leaving the merlons above it in full light.
+  const coping = parapet === undefined ? '' : /* glsl */ `
+    float belowCoping=${parapet.toFixed(3)}-surfPos.y;
+    diffuseColor.rgb*=1.-.36*smoothstep(.0,.75,belowCoping)*
+      (1.-smoothstep(1.,3.4,belowCoping+.6*stain));
+  `;
+  return finish({ key: 'ashlar' + (parapet ?? ''), color, roughness: .87, tint: /* glsl */ `
     vec2 st=surfPlane();
     vec2 block=st/vec2(.74,.35);
     float pixelSpan=length(fwidth(block));
+    float relief=1.-smoothstep(.12,.82,pixelSpan);
     block.x+=.5*mod(floor(block.y),2.);
     vec2 inset=(.5-abs(fract(block)-.5))*vec2(.74,.35);
-    float joint=smoothstep(.001,.017,min(inset.x,inset.y));
-    float wear=surfNoise(st*1.1)*.17+surfNoise(st*7.)*.13;
-    float shade=.67+.23*surfHash(floor(block))+wear;
-    diffuseColor.rgb*=mix(.98,shade*(.71+.29*joint),1.-smoothstep(.15,1.1,pixelSpan));
-    float stain=surfNoise(st*vec2(1.7,.23)+.18*wear);
-    diffuseColor.rgb*=(.82+.19*surfNoise(surfPos.xz*.22+surfPos.y*.15))*(.84+.26*stain);
-    diffuseColor.rgb*=.74+.26*smoothstep(-.85,3.1,surfPos.y+1.33*stain);
+    float joint=smoothstep(.001,.022,min(inset.x,inset.y));
+    float grit=surfNoise(st*11.);
+    float wear=surfNoise(st*1.1)*.18+grit*.12;
+    float shade=.68+.23*surfHash(floor(block))+wear;
+    diffuseColor.rgb*=mix(.96,shade*(.66+.34*joint),relief);
+    float stain=surfNoise(st*vec2(2.85,.27)+.31*wear);
+    diffuseColor.rgb*=(.76+.29*surfNoise(surfPos.xz*.22+surfPos.y*.15))*(.80+.35*stain);
+    diffuseColor.rgb*=.58+.42*smoothstep(-1.1,5.1,surfPos.y+1.33*stain);
     diffuseColor.rgb*=mix(vec3(.66,.69,.59),vec3(1.),smoothstep(-2.,.66,surfPos.y+wear));
+    ${coping}
+  `, normal: /* glsl */ `
+    // Worn chamfer on each block, lit from the same side as its wall.
+    vec2 lip=(fract(block)-.5)*(1.-smoothstep(vec2(.0),vec2(.034),inset))*.52;
+    lip=(lip+(grit-.5)*vec2(.08,-.06))*relief;
+    vec3 axis=abs(inverseTransformDirection(normal,viewMatrix));
+    vec3 slope=axis.y>max(axis.x,axis.z) ? vec3(lip.x,0.,lip.y)
+      : axis.x>axis.z ? vec3(0.,lip.y,lip.x) : vec3(lip,0.);
+    normal=normalize(normal+mat3(viewMatrix)*slope);
+  ` });
+}
+
+/** Limewash on the broad street fronts. The same batch contains the dark
+ * enamel and panes, which pick up a cool strip of sky at grazing angles. */
+export function paintedMaterial(): THREE.MeshStandardMaterial {
+  return finish({ key: 'limewash', color: 0xffffff, roughness: .8, tint: /* glsl */ `
+    vec2 st=surfPlane();
+    float streak=surfNoise(st*vec2(3.4,.34));
+    float wash=surfNoise(st*.94+.18*streak);
+    float glaze=1.-smoothstep(.055,.17,diffuseColor.r);
+    diffuseColor.rgb*=.76+.21*streak+.22*wash;
+    diffuseColor.rgb*=.56+.44*smoothstep(-.4,3.1,surfPos.y+wash);
+  `, polish: 'roughnessFactor-=.44*glaze;', reflection: /* glsl */ `
+    vec3 gaze=normalize(vViewPosition);
+    vec3 reflected=inverseTransformDirection(reflect(-gaze,normal),viewMatrix);
+    float edge=1.-max(0.,dot(gaze,normal));
+    float sky=smoothstep(.06,.45,reflected.y+.12*(streak-.5));
+    outgoingLight+=vec3(.075,.13,.18)*sky*glaze*(.25+edge*edge);
   ` });
 }
 
@@ -161,32 +193,66 @@ export function woodMaterial(color: THREE.ColorRepresentation): THREE.MeshStanda
   ` });
 }
 
-// View-dependent sky, silhouette and sun glint. A single pass and no capture textures.
-// The horizon is an approximation, not the silhouette of a particular recorded building.
-const reflection = /* glsl */ `
-  vec3 eye=normalize(vViewPosition);
-  float fresnel=pow(1.-clamp(dot(normal,eye),0.,1.),3.7);
-  vec3 ray=inverseTransformDirection(reflect(-eye,normal),viewMatrix);
-  vec3 horizon=mix(vec3(.42,.22,.12),vec3(.73,.77,.78),surfLight);
-  vec3 sky=mix(horizon,vec3(.135,.31,.47),smoothstep(.0,.64,ray.y))*(.10+.9*surfLight);
-  float sparkle=pow(max(0.,dot(ray,surfSun)),162.)*surfLight;
-  float silhouette=.07+.13*surfNoise(ray.xz*15.);
-  sky*=.44+.56*smoothstep(silhouette-.06,silhouette+.09,ray.y);
-  outgoingLight=mix(outgoingLight,sky+totalSpecular+sparkle*vec3(.66,.48,.31),
-                     reflectivityWet*(.16+.76*fresnel));
+const reach = 350, nearShore = 62, farShore = 137;
+
+// Approximate the Seine's two banks in world space. Ripples deflect the
+// reflected sight line, but a building stays anchored as the camera moves.
+// The silhouette stands in for the rows along the quays in pilot/distance.
+const quays = /* glsl */ `
+  float bankX=ray.x>0. ? ${farShore}. : ${nearShore}.;
+  float run=abs(bankX-surfPos.x)/max(.035,abs(ray.x));
+  float along=surfPos.z+run*ray.z;
+  float block=surfHash(vec2(floor(along/12.),bankX));
+  float height=surfPos.y+ray.y*run;
+  float rim=11.+9.*block;
+  float towers=1.-smoothstep(rim-2.,rim+2.,height);
+  float fade=1.-smoothstep(58.,205.,run);
+  vec3 wall=mix(vec3(.24,.188,.135),vec3(.40,.345,.287),block);
+  wall*=.44+.56*smoothstep(.2,3.,height);
+  wall*=1.-.52*smoothstep(rim-5.,rim-3.,height);
+  sky=mix(sky,wall*surfLight,fade*towers);
 `;
 
-export function cobbleMaterial(weather: Weather): THREE.MeshStandardMaterial {
-  return finish({ key: 'cobbles', color: 0xada79d, roughness: .86, weather, reflection,
+// Puddle, ditch and river share the same sky. Only sunlit fragments
+// pick up the narrow gold highlights, using the standard material's PCF.
+function reflection(surface: 'moat' | 'river' | 'street') {
+  return /* glsl */ `
+  vec3 eye=normalize(vViewPosition);
+  float grazing=1.-clamp(dot(normal,eye),0.,1.);
+  float fresnel=grazing*grazing*grazing*grazing;
+  vec3 ray=inverseTransformDirection(reflect(-eye,normal),viewMatrix);
+  vec3 horizon=mix(vec3(.61,.285,.14),vec3(.70,.74,.72),surfLight);
+  vec3 sky=mix(horizon,vec3(.092,.246,.43),smoothstep(.0,.58,ray.y))*(.10+.9*surfLight);
+  ${surface === 'river' ? quays : surface === 'moat' ? `
+    float opening=smoothstep(.60,.95,ray.y)*smoothstep(0.,4.,surfBank);
+    sky=mix(vec3(.126,.103,.074)*surfLight,sky,opening);
+  ` : `
+    float roofs=.14+.24*surfNoise(ray.xz*10.);
+    sky=mix(vec3(.165,.126,.085)*surfLight,sky,smoothstep(roofs-.11,roofs+.09,ray.y));
+  `}
+  float lit=smoothstep(.0,.018,reflectedLight.directDiffuse.g);
+  float sparkle=pow(max(0.,dot(ray,surfSun)),240.)*lit*surfLight;
+  outgoingLight=mix(outgoingLight,sky+totalSpecular+sparkle*vec3(1.9,1.52,.95),
+                     reflectivityWet*(.15+.82*fresnel));
+  `;
+}
+
+export function cobbleMaterial(weather: Weather, street = false): THREE.MeshStandardMaterial {
+  return finish({ key: street ? 'cobbles' : 'parvis', color: 0xada79d, roughness: .86, weather, reflection: reflection('street'),
     tint: /* glsl */ `
       vec2 st=surfPos.xz;
       vec4 paving=pavingSample(st);
       float puddle=surfWet*paving.y;
-      float damp=surfWet*.38+.62*puddle;
-      diffuseColor.rgb*=paving.x*(1.-damp*.57);
-      float reflectivityWet=.31*damp+.62*puddle;
+      float damp=surfWet*.31+.69*puddle;
+      // Occlusion and staining at the plinths of the shops and church.
+      float plinth=${street ? 'max(abs(abs(st.x)-15.5),max(9.-st.y,st.y-86.))'
+                            : 'max(abs(st.y),abs(st.x)-20.5)'};
+      float contact=smoothstep(.12,1.62,plinth);
+      diffuseColor.rgb*=paving.x*(1.-damp*.53)*(.56+.44*contact);
+      diffuseColor.rgb*=mix(vec3(.83,.91,1.),vec3(1.08,1.,.91),smoothstep(.42,1.06,paving.x));
+      float reflectivityWet=(.19*damp+.66*puddle)*(.53+.47*contact);
     `,
-    polish: 'roughnessFactor=mix(roughnessFactor,.125,damp);',
+    polish: 'roughnessFactor=mix(roughnessFactor,.16,damp);',
     normal: /* glsl */ `
       vec2 slope=paving.zw*(1.-.96*puddle);
       slope+=sin(st.yx*vec2(18.,23.)+surfTime*2.1)*.019*puddle*
@@ -226,7 +292,8 @@ export function waterSurface(weather: Weather, perimeter: THREE.Vector2[], islan
   }
   grid.setAttribute('bankDistance', new THREE.BufferAttribute(d, 1));
   const material = finish({
-    key: island ? 'moat' : 'river', color: island ? 0x626d51 : 0x47696b, roughness: .23, weather, reflection,
+    key: island ? 'moat' : 'river', color: island ? 0x555d46 : 0x35585d, roughness: .21, weather,
+    reflection: reflection(island ? 'moat' : 'river'),
     ripple: /* glsl */ `
       surfBank=bankDistance;
       float swell=sin(position.x*.85+position.z*.37-surfTime*1.24)
@@ -244,7 +311,7 @@ export function waterSurface(weather: Weather, perimeter: THREE.Vector2[], islan
       vec2 wind=riverNormal(surfPos.xz,surfTime)*${island ? '.77' : '1.'};
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.14,.12,.073),.55*shallows)*(.59+.38*eddy+.24*rip);
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.7,.73,.63),froth*.84);
-      float reflectivityWet=(.78+.2*eddy)*(1.-.42*shallows)*(1.-froth*.87);
+      float reflectivityWet=(.84+.16*eddy)*(1.-.26*shallows)*(1.-froth*.87);
     `,
     normal: /* glsl */ `
       normal=normalize(normal+mat3(viewMatrix)*vec3(wind.x,0.,wind.y));
@@ -253,7 +320,6 @@ export function waterSurface(weather: Weather, perimeter: THREE.Vector2[], islan
   return new THREE.Mesh(grid, material);
 }
 
-const reach = 350, nearShore = 62, farShore = 137;
 function strip(x0: number, x1: number): THREE.Vector2[] {
   return [new THREE.Vector2(x0, -reach), new THREE.Vector2(x1, -reach),
           new THREE.Vector2(x1, reach), new THREE.Vector2(x0, reach)];
@@ -286,7 +352,7 @@ export function buildSurfaces(parent: THREE.Group, castle?: Castle) {
     shapes.push(new THREE.Shape(xy(strip(farShore, reach))));
     quay(parent);
   }
-  const street = new THREE.Mesh(new THREE.ShapeGeometry(shapes).rotateX(-Math.PI / 2), cobbleMaterial(weather));
+  const street = new THREE.Mesh(new THREE.ShapeGeometry(shapes).rotateX(-Math.PI / 2), cobbleMaterial(weather, !!castle));
   const water = waterSurface(weather, castle?.moat ?? strip(nearShore, farShore), castle?.body);
   water.position.y = castle ? castle.floor + .19 : -2.65;
   street.receiveShadow = water.receiveShadow = true;

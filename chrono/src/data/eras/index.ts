@@ -47,7 +47,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
       arrival: { date: '1812-08-01', time: '1100' },
       eye: { x: 52, z: 110, bearing: 351, tilt: 14 },
       views: [
-        { title: 'Нева', x: -327, z: 29, bearing: 24, tilt: 2, fov: 50 },
+        { title: 'Нева', x: -327, z: 29, bearing: 11, tilt: -4, fov: 45 },
         { title: 'Собор', x: 111, z: -342, bearing: 20, tilt: 1, fov: 28 },
       ] },
     { id: 'paris-1812', title: 'Париж', year: 1812, engine: 'field',

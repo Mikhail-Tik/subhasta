@@ -372,6 +372,7 @@ void main() {
     /* the ground's own grain close by, so distance and size read at a man's height (it fades before it could shimmer) */
     float nearGrain = 1.0 - smoothstep(20.0, 220.0, d);
     base *= 0.96 + 0.08 * n2(p * 0.07) + 0.2 * nearGrain * (n2(p * 0.37) * 0.3 + n2(p * 1.3) * 0.35 + n2(p * 4.7) * 0.2 + n2(p * 13.0) * 0.15 - 0.5);
+    float pavingGlint = 0.0;
     /* a town: cobbles on the plan's streets and squares, trodden earth at a street's edge and in the yards (reconstruction) */
     if (uCityOn > 0.5) {
       vec2 cuv = (p - uCityRect.xy) / (uCityRect.zw - uCityRect.xy);
@@ -381,7 +382,6 @@ void main() {
            farther), the stone's average colour beyond */
         float nearC = 1.0 - smoothstep(10.0, 60.0, d);
         vec3 cob = vec3(0.5, 0.47, 0.42) * (0.92 + 0.1 * n2(p * 0.9)) * (0.94 + 0.12 * n2(p * 0.13));
-        if (nearC > 0.0) cob = mix(cob, cobbleFinish(cob, p, uRainFilm), nearC);
         vec3 earth = vec3(0.47, 0.41, 0.32) * (0.88 + 0.2 * n2(p * 0.45) + 0.06 * n2(p * 3.1));
         float street = smoothstep(0.3, 0.6, m.r), sq = smoothstep(0.3, 0.6, m.g);
         float edgeK = 1.0;
@@ -390,6 +390,24 @@ void main() {
           float de = min(dd.x, dd.y) + (n2(p * 0.004) - 0.5) * 220.0 + (n2(p * 0.021) - 0.5) * 70.0;
           edgeK = smoothstep(10.0, uCityFade, de);
           street *= edgeK; sq *= edgeK;
+        }
+        float paved = max(street * smoothstep(.55,.95,m.r),sq) * nearC;
+        if (paved > 0.) {
+          // Reuse the same bevel for colour and light. The puddles in
+          // the joints follow the rain track and flatten the local slope.
+          vec4 stone = pavingSample(p);
+          float pool = uRainFilm * stone.y;
+          vec2 slope = stone.zw * (1. - .92 * pool);
+          vec3 crown = normalize(n + vec3(slope.x,0.,slope.y));
+          vec3 eye = normalize(uEye - vW);
+          float side = dot(slope,uSun.xz);
+          vec3 face = cob * (.16 + .98 * stone.x) * (1. - .15*uRainFilm - .33*pool);
+          face *= 1. + .48 * side;
+          cob = mix(cob,face,nearC);
+          n = normalize(mix(n,crown,paved));
+          float glint = max(0.,dot(reflect(-eye,crown),uSun));
+          pavingGlint = paved * (.045 + .38*pool) * pow(glint, 45.);
+          cob = mix(cob,uSky,pool*nearC*(.12 + .48*pow(1.-clamp(dot(n,eye),0.,1.),4.)));
         }
         base = mix(base, mix(earth, cob, smoothstep(0.55, 0.95, m.r)), street * 0.96);
         base = mix(base, cob * vec3(1.02, 1.0, 0.97), sq);
@@ -449,6 +467,7 @@ void main() {
     float under = woodK * (1.0 - clamp(vCan / 10.0, 0.0, 1.0));
     vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
     col = base * (amb * (0.85 - 0.35 * under) + uSunColour * rel * 0.55 * (1.0 - 0.75 * under));
+    col += uSunColour * lit * pavingGlint;
     /* a river of the time: water, a mirror of the hour's sky (field3d/materials.ts) */
     if (uRiver > 0.5 && mk.g > 0.05) col = mix(col, riverWater(vW, d, lit), smoothstep(0.3, 0.7, mk.g));
   }

@@ -56,8 +56,8 @@ void main() {
   if (uRaysK > 0.0) lin += texture(uRays, vUv).r * uRaysColour * uRaysK;
   vec3 o = pow(aces(lin * uExposure), vec3(1.0 / 2.2));
   float l = dot(o, vec3(0.299, 0.587, 0.114));
-  /* soft contrast: a little of the curve's own S taken back (the toe and the shoulder eased towards the middle) */
-  o = mix(o, o * o * (3.0 - 2.0 * o), -0.12);
+  /* Add separation in sunlit masonry without crushing low light detail. */
+  o += vec3(.16 * l * (1.0 - l) * (l - .31));
   /* the loudest colours held back: chroma over a quarter is compressed by half, the quiet ones keep theirs */
   vec3 ch = o - vec3(l); float cs = length(ch);
   if (cs > 0.25) o = vec3(l) + ch * ((0.25 + (cs - 0.25) * 0.5) / cs);
@@ -67,7 +67,7 @@ void main() {
   o *= mix(vec3(1.0), vec3(1.16, 1.01, 0.62), 0.07 * smoothstep(0.45, 1.0, l));
   /* the lens: corners a little darker */
   vec2 q = (vUv - 0.5) * vec2(1.0, 0.82);
-  o *= 1.0 - dot(q, q) * 0.62;
+  o *= 1.0 - dot(q, q) * 0.38;
   /* the blacks: the obsidian of the night, never a dead black */
   o = vec3(0.027, 0.035, 0.051) + o * (1.0 - vec3(0.027, 0.035, 0.051));
   /* grain: 24 frames a second of the battle's own time */
@@ -109,7 +109,7 @@ export class Post {
     this.blur = m(BLUR_FS, { uSrc: { value: null }, uStep: { value: new THREE.Vector2() } });
     this.rays = m(RAYS_FS, { uSrc: { value: null }, uSunUv: { value: new THREE.Vector2() }, uAspect: { value: 1 } });
     this.final = m(FINAL_FS, {
-      uScene: { value: null }, uBloom: { value: null }, uExposure: { value: 0.82 }, uBloomK: { value: 0.55 }, uTime: { value: 0 }, uGrain: { value: 0.028 },
+      uScene: { value: null }, uBloom: { value: null }, uExposure: { value: 0.82 }, uBloomK: { value: 0.55 }, uTime: { value: 0 }, uGrain: { value: 0.018 },
       uRays: { value: null }, uRaysColour: { value: new THREE.Color() }, uRaysK: { value: 0 },
     });
     const tri = new THREE.BufferGeometry();

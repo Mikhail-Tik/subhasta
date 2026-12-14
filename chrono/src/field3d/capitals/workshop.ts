@@ -1,10 +1,15 @@
 import * as THREE from 'three';
 import type { Ground } from '../ground';
 import { CASTS } from '../sunshadow';
-import { CHARACTER_GLSL } from '../shared/finish';
+import { AIR_GLSL } from '../common';
+import { SURFACE_GLSL } from '../shared/surfaces';
 
 import { graniteWave, horseman } from './monument';
 
+// A material tag on the existing instance, so panes, stucco and stone
+// still share the same box draw. The tag stays with the geometry at disposal.
+const finish = { plain: 0, plaster: 1, ashlar: 2, glass: 3, timber: 4 };
+type Finish = keyof typeof finish;
 type Form = keyof typeof shape;
 const shape = {
   graniteWave, horseman,
@@ -19,7 +24,7 @@ const shape = {
 /** Local frame follows plan1812.ts: positive X along the facade, +Z out.
  * Every shape is one instanced batch across the whole district. */
 export class Workshop {
-  private readonly batches = new Map<Form, { matrix: THREE.Matrix4; tint: number }[]>();
+  private readonly batches = new Map<Form, { matrix: THREE.Matrix4; tint: number; surface: Finish }[]>();
   private readonly frame = new THREE.Matrix4();
   private readonly part = new THREE.Object3D();
   constructor(readonly ground: Ground) {}
@@ -28,19 +33,19 @@ export class Workshop {
     this.frame.makeRotationY(-yaw).setPosition(x, y, z);
   }
 
-  put(type: Form, tint: number, x: number, y: number, z: number, w: number, h: number, d: number, lean = 0, pitch = 0): void {
+  put(type: Form, tint: number, x: number, y: number, z: number, w: number, h: number, d: number, lean = 0, pitch = 0, surface: Finish = 'plain'): void {
     const p = this.part;
     p.position.set(x, y, z);
     p.rotation.set(pitch, 0, lean);
     p.scale.set(w, h, d);
     p.updateMatrix();
     const batch = this.batches.get(type) ?? [];
-    batch.push({ matrix: new THREE.Matrix4().multiplyMatrices(this.frame, p.matrix), tint });
+    batch.push({ matrix: new THREE.Matrix4().multiplyMatrices(this.frame, p.matrix), tint, surface });
     this.batches.set(type, batch);
   }
 
-  box(tint: number, x: number, y: number, z: number, w: number, h: number, d: number, lean = 0): void {
-    this.put('box', tint, x, y, z, w, h, d, lean);
+  box(tint: number, x: number, y: number, z: number, w: number, h: number, d: number, lean = 0, surface: Finish = 'plain'): void {
+    this.put('box', tint, x, y, z, w, h, d, lean, 0, surface);
   }
 
   addTo(scene: THREE.Scene, winter: boolean, light?: Record<string, THREE.IUniform>) {
@@ -50,38 +55,87 @@ export class Workshop {
     const meshes: THREE.InstancedMesh[] = [];
     const material = new THREE.ShaderMaterial({
       uniforms: {
-        sun: light?.uSun ?? { value: new THREE.Vector3(.5, .65, .4) },
-        sky: light?.uSky ?? { value: new THREE.Vector3(.78, .8, .86) },
-        sunTint: light?.uSunColour ?? { value: new THREE.Vector3(1, .92, .84) },
-        fog: light?.uFog ?? { value: new THREE.Vector3(.7, .76, .8) },
+        ...light,
+        uSun: light?.uSun ?? { value: new THREE.Vector3(.5, .65, .4) },
+        uSky: light?.uSky ?? { value: new THREE.Vector3(.78, .8, .86) },
+        uSunColour: light?.uSunColour ?? { value: new THREE.Vector3(1, .92, .84) },
+        uFog: light?.uFog ?? { value: new THREE.Vector3(.7, .76, .8) },
         winter: { value: winter ? 1 : 0 },
       },
       vertexShader: /* glsl */ `
-        uniform vec3 sun, sky, sunTint, fog;
-        uniform float winter;
-        varying vec3 colour;
-        ${CHARACTER_GLSL}
+        attribute float aFinish;
+        varying vec3 vW, vN, vTint, vPanel;
+        varying vec2 vUV;
         void main(){
           vec4 p = instanceMatrix * vec4(position, 1.);
-          vec3 n = normalize(mat3(instanceMatrix) * normal);
-          vec3 eye = cameraPosition - p.xyz;
-          float d = length(eye);
-          float facing = max(dot(sun, n), 0.);
-          vec3 hemi = sky * mix(.46, .93, n.y * .5 + .5);
-          vec3 c = instanceColor * (hemi + sunTint * (.13 + .57 * facing));
-          c = fibreFinish(c, n, eye, .0);
-          c *= mix(vec3(1.), vec3(.94, .99, 1.08), winter);
-          float haze = 1. - exp(-d * mix(.00063, .0018, winter));
-          colour = mix(c, fog, haze);
+          mat3 m = mat3(instanceMatrix);
+          vec3 scale2 = vec3(dot(m[0],m[0]), dot(m[1],m[1]), dot(m[2],m[2]));
+          vN = normalize(m * (normal / max(scale2, vec3(.000001))));
+          vW = p.xyz;
+          vTint = instanceColor;
+          vPanel = vec3((position.xy + vec2(0.,.5)) * sqrt(scale2.xy), aFinish);
+          vUV = uv;
           gl_Position = projectionMatrix * viewMatrix * p;
         }`,
-      fragmentShader: 'varying vec3 colour; void main(){gl_FragColor = vec4(colour, 1.);}',
+      fragmentShader: /* glsl */ `
+        uniform vec3 uSun, uSunColour, uSky, uFog, uEye;
+        uniform float uFogDensity, winter;
+        varying vec3 vW, vN, vTint, vPanel;
+        varying vec2 vUV;
+        ${AIR_GLSL}
+        ${SURFACE_GLSL}
+        void main(){
+          vec3 n = normalize(vN), eye = cameraPosition - vW;
+          float d = length(eye);
+          vec3 base = vTint;
+          float ao = 1.;
+          if (vPanel.z > .5) {
+            // Metre-space finish, with the fine grain and mortar fading
+            // before their width drops below one pixel.
+            vec2 st = vPanel.xy;
+            float pixel = length(fwidth(st));
+            float grain = surfNoise(st * 3.2) - .5;
+            if (vPanel.z < 2.5) {
+              float wash = surfNoise(st * vec2(.82,.16)) - .5;
+              base *= .97 + .19 * wash + .12 * grain * (1. - smoothstep(.08,.42,pixel));
+              ao = .69 + .31 * smoothstep(0.,2.8,st.y + wash*.6);
+              ao *= 1. - .27 * smoothstep(.91,1.,vUV.y);
+              if (vPanel.z > 1.5) {
+                vec2 block = st / vec2(1.34,.59);
+                block.x += .5 * mod(floor(block.y),2.);
+                vec2 edge = (.5 - abs(fract(block)-.5)) * vec2(1.34,.59);
+                float mortar = 1. - smoothstep(.003,.022+pixel*.3,min(edge.x,edge.y));
+                base *= 1. + (.15*(surfHash(floor(block))-.5)-.3*mortar)*(1.-smoothstep(.04,.28,pixel));
+              }
+            } else if (vPanel.z < 3.5) {
+              // Deep reveal and the sky catching in uneven, small panes.
+              vec2 inset = min(vUV,1.-vUV);
+              float glass = smoothstep(.01,.14,min(inset.x,inset.y));
+              float lift = smoothstep(-.16,.3,reflect(-eye/max(.01,d),n).y+.08*grain);
+              base = mix(.49*base,uSky,glass*(.07+.54*lift));
+              ao = .61 + .39 * glass;
+            } else {
+              float board = surfHash(vec2(floor(st.x * 5.),1.));
+              base *= .82 + .22*board + .18*surfNoise(st*vec2(26.,.53));
+            }
+          }
+          float facing = max(dot(uSun,n),0.);
+          vec3 ambient = uSky * mix(.39,.97,n.y*.5+.5);
+          vec3 direct = uSunColour * (.07 + .71*facing*sunShadow(vW+n*.2));
+          vec3 c = base * (ambient + direct) * ao;
+          c *= mix(vec3(1.), vec3(.94, .99, 1.08), winter);
+          float haze = 1. - exp(-d * mix(.00063, .0018, winter));
+          gl_FragColor = vec4(mix(c, uFog, haze),1.);
+        }`,
     });
     const tint = new THREE.Color();
     for (const [type, parts] of this.batches) {
       const mesh = new THREE.InstancedMesh(shape[type](), material, parts.length);
       mesh.layers.enable(CASTS);
-      parts.forEach(({ matrix, tint: hex }, i) => {
+      const surfaces = new Uint8Array(parts.length);
+      mesh.geometry.setAttribute('aFinish', new THREE.InstancedBufferAttribute(surfaces, 1));
+      parts.forEach(({ matrix, tint: hex, surface }, i) => {
+        surfaces[i] = finish[surface];
         mesh.setMatrixAt(i, matrix);
         // The measured grounds use display-space RGB up to the post pass.
         mesh.setColorAt(i, tint.setHex(hex, THREE.LinearSRGBColorSpace));

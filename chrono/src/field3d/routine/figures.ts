@@ -1,6 +1,7 @@
 /** Two reconstructed (U) street vignettes. Dress follows the kaftan, sash and
  * kerchief silhouettes used in life.ts. Neither the colours, goods nor the
  * positions of individual people are observations from the historical plans. */
+import { skirtShoes } from '../shared/walk';
 import { B, Builder, horseBody, manArms, manHead, manLegs, P } from '../geometry';
 
 function basket(b: Builder, x: number, y: number, z: number, bone: number) {
@@ -13,16 +14,28 @@ function basket(b: Builder, x: number, y: number, z: number, bone: number) {
 
 export function person(dress: boolean, load: boolean) {
   const b = new Builder();
-  manLegs(b, 'near');
+  if (dress) skirtShoes(b);
+  else manLegs(b, 'near');
   manHead(b, 'hero');
   manArms(b, 'near');
-  b.lathe([[.88,.18,.14],[1.04,.158,.118],[1.29,.19,.13],[1.41,.205,.109],[1.46,.095,.077]], 0, B.torso, P.coat, 14);
+  // Ease the shoulders down from the neck and give the sleeve a little room
+  // around the hips. Move the hand and basket handle together.
+  for (let i=0;i<b.bone.length;i++) {
+    const bone=b.bone[i];
+    if (bone===B.foreArmL || bone===B.foreArmR) {
+      const k=3*i, t=Math.max(0,1.12-b.pos[k+1]);
+      b.pos[k]+=(bone===B.foreArmR ? 1 : -1)*t*(load && bone===B.foreArmR ? .31 : .087);
+      b.pos[k+1]-=t*.09;
+    }
+  }
+  b.lathe([[.87,.18,.14],[1.04,.158,.118],[1.29,.187,.133,-.008],
+    [1.38,dress?.19:.206,.113],[1.43,.157,.086],[1.46,.095,.077]], 0, B.torso, P.coat, 14);
   if (dress) {
     // Bound skirt, apron over the front, crossed fichu, tied kerchief.
-    b.lathe([[.12,.34,.31],[.23,.34,.292],[.87,.222,.172],[1.11,.16,.126]], 0, B.tails, P.trousers, 18);
+    b.lathe([[.12,.34,.31],[.23,.34,.292],[.63,.273,.236],[.87,.222,.172],[1.11,.16,.126]], 0, B.tails, P.trousers, 18);
     for (const h of [.15,.2]) b.cyl(.345, .344, .014, [0,h,0], B.tails, P.cuffs, 18);
-    b.box(.32,.69,.018,[0,.61,-.232], B.tails,P.cloth,[.76,1],.22);
-    for (const y of [.30,.34]) b.box(.316,.016,.019,[0,y,-.234+(y-.61)*.224],B.tails,P.collar,[1,1],.22);
+    b.box(.32,.69,.018,[0,.61,-.249], B.tails,P.cloth,[.76,1],.203);
+    for (const y of [.30,.34]) b.box(.316,.016,.019,[0,y,-.252+(y-.61)*.206],B.tails,P.collar,[1,1],.203);
     b.ell([0,1.663,.017],[.113,.096,.123], B.head, P.headgear, 14,7);
     b.ell([0,1.586,.075],[.116,.129,.06], B.head, P.headgear);
     for (const s of [-1,1]) {
@@ -42,8 +55,8 @@ export function person(dress: boolean, load: boolean) {
     for (let k=0;k<5;k++) b.ell([.044,1.079+.069*k,-.122],[.01,.01,.012],B.torso,P.metal,6,4);
   }
   if (load) {
-    basket(b,.323,.65,-.01,B.foreArmR);
-    for (const s of [-1,1]) b.cap([.31,.75,s*.14],[.22,.83,-.01],.012,.012,B.foreArmR,P.wood,5);
+    basket(b,.47,.63,-.01,B.foreArmR);
+    for (const s of [-1,1]) b.cap([.443,.73,s*.14],[.303,.804,-.01],.012,.012,B.foreArmR,P.wood,5);
   }
   return b;
 }

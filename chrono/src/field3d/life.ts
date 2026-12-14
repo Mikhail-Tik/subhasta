@@ -17,6 +17,7 @@
    skirt over them; carts, kibitkas, droshkies and carriages from the same builder's boxes and wheels. One instanced mesh a model
    (seven), one draw call for the chimneys' smoke; only the lanes within 350 m of the eye are walked. */
 import * as THREE from 'three';
+import { skirtShoes, SKIRT_STRIDE, STRIDE, WALK_GLSL } from './shared/walk';
 import { CHARACTER_GLSL } from './shared/finish';
 import { AIR_GLSL } from './common';
 import { B, Builder, headgear, horseBody, JOINT, manArms, manHead, manLegs, manTrunk, P, PLAIN } from './geometry';
@@ -45,7 +46,8 @@ const CIVIL = { ...PLAIN, tails: true };
 
 function figure(kind: 'man' | 'woman' | 'soldier' | 'monk'): THREE.InstancedBufferGeometry {
   const b = new Builder(), soldier = kind === 'soldier';
-  manLegs(b, 'near');
+  if (kind === 'woman' || kind === 'monk') skirtShoes(b);
+  else manLegs(b, 'near');
   manTrunk(b, 'near', soldier ? PLAIN : CIVIL, { pack: soldier });
   manArms(b, 'near');
   manHead(b, 'hero');
@@ -121,29 +123,43 @@ function vehicle(kind: 'telega' | 'kibitka' | 'droshky' | 'carriage'): THREE.Ins
 const VS = /* glsl */ `
 attribute float bone; attribute float part;
 attribute vec4 aAt;     // x, y, z, yaw (clockwise from north)
-attribute vec4 aDo;     // x: the phase of the step (radians), y: pose (0 stand or walk, 1 sit), z: walking (0..1), w: the colours' row
+attribute vec4 aDo;     // x: walking cycles (horse phase in radians), y: pose (0 stand or walk, 1 sit), z: walking (0..1), w: the colours' row
 attribute vec3 aC0; attribute vec3 aC1; attribute vec3 aC2;
 uniform float uHorse;
 varying vec3 vN; varying vec3 vW; varying vec4 vC;
+${WALK_GLSL}
 vec3 rx(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(p.x, p.y * c - p.z * s, p.y * s + p.z * c); }
 vec3 aboutX(vec3 p, vec3 o, float a) { return rx(p - o, a) + o; }
 void main() {
   vec3 p = position, n = normal; float b = bone + 0.5;
   float ph = aDo.x, walk = aDo.z, sit = aDo.y;
   if (uHorse < 0.5) {
-    /* a man's step: the thighs swing, the knee bends in the swing, the arms swing against the legs; sitting: thighs forward */
-    float sL = sin(ph), sR = -sin(ph);
-    float tL = mix(0.42 * sL * walk, 1.45, sit), tR = mix(0.42 * sR * walk, 1.45, sit);
-    float kL = mix(0.6 * max(0.0, -cos(ph)) * walk, -1.45, sit), kR = mix(0.6 * max(0.0, cos(ph)) * walk, -1.45, sit);
-    vec3 hipL = vec3(${JOINT.hipL.join(', ')}), hipR = vec3(${JOINT.hipR.join(', ')}), kneeL = vec3(${JOINT.kneeL.join(', ')}), kneeR = vec3(${JOINT.kneeR.join(', ')});
-    vec3 shL = vec3(${JOINT.shoulderL.join(', ')}), shR = vec3(${JOINT.shoulderR.join(', ')});
-    if (b > ${B.thighL}.0 && b < ${B.thighL + 1}.0) { p = aboutX(p, hipL, tL); n = rx(n, tL); }
-    else if ((b > ${B.shinL}.0 && b < ${B.shinL + 1}.0) || (b > ${B.footL}.0 && b < ${B.footL + 1}.0)) { p = aboutX(aboutX(p, kneeL, -kL), hipL, tL); n = rx(rx(n, -kL), tL); }
-    else if (b > ${B.thighR}.0 && b < ${B.thighR + 1}.0) { p = aboutX(p, hipR, tR); n = rx(n, tR); }
-    else if ((b > ${B.shinR}.0 && b < ${B.shinR + 1}.0) || (b > ${B.footR}.0 && b < ${B.footR + 1}.0)) { p = aboutX(aboutX(p, kneeR, -kR), hipR, tR); n = rx(rx(n, -kR), tR); }
-    else if (b > ${B.upperArmL}.0 && b < ${B.foreArmL + 1}.0) { float a = -0.34 * sL * walk + 0.5 * sit; p = aboutX(p, shL, a); n = rx(n, a); }
-    else if (b > ${B.upperArmR}.0 && b < ${B.foreArmR + 1}.0) { float a = -0.34 * sR * walk + 0.5 * sit; p = aboutX(p, shR, a); n = rx(n, a); }
-    p.y -= 0.42 * sit;
+    float reach = cos(6.2831853 * ph), stride = walk * ${STRIDE};
+    float dip = pelvisDip(stride, reach);
+    bool thigh = bone == ${B.thighL}. || bone == ${B.thighR}.;
+    if (sit > .5) {
+      // The driver rests on the seat with both shins hanging down.
+      if (thigh) {
+        p = aboutX(p, vec3(${JOINT.hipL}), 1.45); n = rx(n, 1.45);
+      } else if (bone == ${B.shinL}. || bone == ${B.shinR}. || bone == ${B.footL}. || bone == ${B.footR}.) {
+        vec3 knee = vec3(${JOINT.kneeL});
+        p += aboutX(knee, vec3(${JOINT.hipL}), 1.45) - knee;
+      }
+    } else if (walk > .0 && stepLeg(p,n,bone,ph,stride,dip)) {
+      p.x -= .034 * sign(p.x) * (1. - smoothstep(.08,.9,p.y));
+    }
+    if (bone >= ${B.upperArmL}. && bone <= ${B.foreArmR}.) {
+      float arm = (bone <= ${B.foreArmL}. ? -.23 : .23) * reach * walk + .5 * sit;
+      if (bone == ${B.foreArmL}. || bone == ${B.foreArmR}.) {
+        p = aboutX(p, vec3(${JOINT.elbowL}), .17); n = rx(n, .17);
+      }
+      p = aboutX(p, vec3(${JOINT.shoulderL}), arm); n = rx(n, arm);
+    }
+    if (walk > .0) {
+      p.x += .022 * sin(6.2831853 * ph) * smoothstep(.35, .93, p.y);
+      p.z -= .043 * max(0.,p.y-.9);
+    }
+    p.y -= .42 * sit + dip;
   } else {
     /* a horse at the walk: the four legs in the lateral sequence; standing, a slow nod of the head */
     float off = b > ${B.legFL}.0 && b < ${B.hoofHR + 1}.0 ? 0.0 : -1.0;
@@ -509,7 +525,7 @@ export class Life {
               const w = along(L, sj), lat = col ? (fl - 1) * 0.85 : (fl - (files - 1) / 2) * 0.9;
               const x = w.x - w.fz * lat, z = w.z + w.fx * lat;
               if (Math.hypot(x - eye.x, z - eye.z) > REACH) continue;
-              out.push({ model: 'soldier', type: 'french-soldier', x, z, yaw: w.yaw, ph: (anim * sv) / 0.75 + (col ? 0 : seed * 6.28 + fl), walk: 1, sit: 0, col: cc, carry: !col && q === 'occupation' && h1(seed, fl, 8) > 0.5 ? 'узел с добром' : '', r: 0.5 });
+              out.push({ model: 'soldier', type: 'french-soldier', x, z, yaw: w.yaw, ph: (anim * sv) / STRIDE + (col ? 0 : seed + fl * .17), walk: 1, sit: 0, col: cc, carry: !col && q === 'occupation' && h1(seed, fl, 8) > 0.5 ? 'узел с добром' : '', r: 0.5 });
             }
           } else {
             if (head > L.len) continue;
@@ -518,7 +534,9 @@ export class Life {
             const type = dq.mix[Math.floor(seed * dq.mix.length)]!;
             const t = this.data.types[type];
             const col = (t?.colours.length ? t.colours[Math.floor(h1(seed, 2) * t.colours.length)]! : ['#6a5a4a', '#cfc8b8', '#3a3028']).map(hex);
-            out.push({ model: type === 'baba' || type === 'merchant-wife' ? 'woman' : type === 'monk' ? 'monk' : 'man', type, x: w.x, z: w.z, yaw: w.yaw, ph: (anim * sv) / 0.75 + seed * 6.28, walk: 1, sit: 0, col, carry: '', r: 0.5 });
+            const model = type === 'baba' || type === 'merchant-wife' ? 'woman' : type === 'monk' ? 'monk' : 'man';
+            const stride = model === 'man' ? STRIDE : SKIRT_STRIDE;
+            out.push({ model, type, x: w.x, z: w.z, yaw: w.yaw, ph: head / stride + seed, walk: stride / STRIDE, sit: 0, col, carry: '', r: 0.5 });
           }
         }
       }
