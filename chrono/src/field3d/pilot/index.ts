@@ -4,7 +4,8 @@ import * as THREE from 'three';
 import { buildCitizens } from '../shared/citizens';
 import { buildProcession } from '../shared/procession';
 import { buildSurfaces } from '../shared/surfaces';
-import { createSoundscape } from '../shared/soundscape';
+import { preference, remember, Resolution, tiers, type Quality } from '../shared/quality';
+import { createSoundscape, type SoundFrame } from '../shared/soundscape';
 import { buildFortress } from './fortress';
 import { buildCathedral } from './cathedral';
 import { buildQuarter } from './distance';
@@ -85,26 +86,33 @@ export function mountParis(parent: HTMLElement, renderer: THREE.WebGLRenderer, p
   const eye = pilotCamera(canvas, view, signal), camera = eye.camera;
   let sound: ReturnType<typeof createSoundscape> | undefined;
   const software = softwareRenderer(renderer.getContext());
-  let dirty = true, slow = 0, quality = software ? .62 : 1;
+  const touch = matchMedia('(pointer: coarse)').matches;
+  let resolution = new Resolution(preference(), software, touch);
+  let dirty = true, reading = false;
+  const listener: SoundFrame = { seconds: 0, walking: false, church: false, indoors: false, reports: false, crowd: Infinity, wheels: Infinity, water: Infinity };
   // Limit the GPU queue to a single submitted frame on slow WebGL devices.
   const gate = new FrameGate(renderer.getContext() as WebGL2RenderingContext, onFrame);
   let switching = false;
   let wet = true, audible = false, paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let hour = 15.5, seconds = 0, previous = 0, frame = 0, raf = 0, maxCalls = 0;
+  let hour = 15.5, seconds = 0, previous = 0, frame = 0, maxCalls = 0;
   const mix = () => {
     if (!sound) return;
-    if (!audible || paused || document.hidden) void sound.pause();
+    if (!audible || paused || reading || document.hidden) void sound.pause();
     else void sound.play();
   };
+  let shadowHour = -1;
   function light() {
     dirty = true;
-    renderer.shadowMap.needsUpdate = true;
+    // Static casters only. Camera movement within the quarter changes no shadow.
+    if (shadowHour !== hour) renderer.shadowMap.needsUpdate = true;
+    shadowHour = hour;
     sky.set(hour, view.place === 'cathedral', interior(view));
     set.setLight?.(hour);
     set.surfaces.setWet(wet);
   }
   function go(next: View) {
     if (view.place !== next.place) {
+      shadowHour = -1;
       set.dispose();
       set = quarter(next.place, plan);
       scene.add(set.root);
@@ -127,6 +135,22 @@ export function mountParis(parent: HTMLElement, renderer: THREE.WebGLRenderer, p
       mix();
     },
   });
+  const quality = document.createElement('select');
+  quality.setAttribute('aria-label', 'Качество картинки');
+  quality.add(new Option('Авто', 'auto'));
+  for (const [key, profile] of Object.entries(tiers)) quality.add(new Option(profile.label, key));
+  quality.value = preference();
+  host.querySelector('.pg-bar')!.append(quality);
+  const sheet = host.querySelector('dialog')!;
+  function setQuality() {
+    const q = quality.value as Quality;
+    remember(q);
+    resolution = new Resolution(q, software, touch);
+    sky.shadowSize(tiers[resolution.tier].shadow);
+    renderer.shadowMap.needsUpdate = true;
+    resize();
+  }
+  quality.addEventListener('change', setQuality, { signal });
   ui.attach(scene);
   ui.show(view);
   light();
@@ -134,18 +158,23 @@ export function mountParis(parent: HTMLElement, renderer: THREE.WebGLRenderer, p
     const w = Math.max(1, host.clientWidth), h = Math.max(1, host.clientHeight);
     camera.aspect = w / h;
     dirty = true;
-    const pixels = Math.min(1.75, devicePixelRatio, Math.sqrt(2150000 / (w * h)));
-    renderer.setPixelRatio(paused ? pixels : Math.min(pixels, quality * Math.min(1.45, Math.sqrt(1550000 / (w * h)))));
+    const pixels = resolution.ratio(w, h, window.devicePixelRatio);
+    renderer.setPixelRatio(pixels * (paused ? 1 : resolution.scale));
     renderer.setSize(w, h, false);
   }
-  resize();
+  setQuality();
   window.addEventListener('resize', resize, { signal });
   canvas.addEventListener('pointermove', e => { if (e.buttons) dirty = true; }, { signal });
   for (const event of ['wheel', 'pointerdown', 'keydown', 'click'])
     host.addEventListener(event, () => { dirty = true; }, { signal });
-  function draw(now: number) {
-    raf = requestAnimationFrame(draw);
-    if (switching || !gate.ready()) return;
+  function draw(now: number, covered: boolean) {
+    if (signal.aborted || switching || document.hidden) return;
+    if (reading !== (covered || sheet.open)) {
+      reading = covered || sheet.open;
+      previous = 0;
+      mix();
+    }
+    if (!gate.ready() || reading) return;
     const dt = previous ? Math.min(1, (now - previous) / 1000) : 0;
     previous = now;
     const { walking, moving } = eye.update(now, Math.min(.125, dt));
@@ -153,22 +182,22 @@ export function mountParis(parent: HTMLElement, renderer: THREE.WebGLRenderer, p
     dirty = moving || walking;
     if (!paused) {
       seconds += dt;
-      // Adapt in motion only. A paused view is always a full-resolution still.
-      if (dt > .055 && quality > .56 && ++slow >= 3) {
-        quality = Math.max(.55, quality * .71);
-        resize();
-        slow = 0;
-      }
+      if (resolution.sample(dt * 1000)) resize();
     }
     set.update(seconds, hour, camera);
     sky.update(seconds);
     const church = view.place === 'cathedral', indoors = interior(view), p = camera.position;
-    if (sound && audible && !paused) sound.update({
-      seconds, walking, church, indoors, reports: !church && hour >= 13 && hour < 17.5,
-      crowd: indoors ? Infinity : Math.hypot(p.x, p.y, p.z - 18),
-      wheels: indoors ? Infinity : p.distanceTo(set.anchors.cart),
-      water: church ? Math.abs(62 - p.x) : wet ? p.distanceTo(set.anchors.water) : Infinity,
-    });
+    if (sound && audible && !paused) {
+      listener.seconds = seconds;
+      listener.walking = walking;
+      listener.church = church;
+      listener.indoors = indoors;
+      listener.reports = !church && hour >= 13 && hour < 17.5;
+      listener.crowd = indoors ? Infinity : Math.hypot(p.x, p.y, p.z - 18);
+      listener.wheels = indoors ? Infinity : p.distanceTo(set.anchors.cart);
+      listener.water = church ? Math.abs(62 - p.x) : wet ? p.distanceTo(set.anchors.water) : Infinity;
+      sound.update(listener);
+    }
     camera.updateMatrixWorld();
     ui.project(camera, set.anchors, moving);
     renderer.info.autoReset = false;
@@ -177,19 +206,26 @@ export function mountParis(parent: HTMLElement, renderer: THREE.WebGLRenderer, p
     const { calls, triangles } = renderer.info.render;
     gate.submit(calls);
     maxCalls = Math.max(maxCalls, calls);
-    Object.assign(canvas.dataset, { calls, maxCalls, triangles, frame: ++frame, view: view.id, moving, hour, paused, audible, wet });
+    const data = canvas.dataset;
+    data.frame = String(++frame);
+    if (data.calls !== String(calls)) data.calls = String(calls);
+    if (data.maxCalls !== String(maxCalls)) data.maxCalls = String(maxCalls);
+    if (data.triangles !== String(triangles)) data.triangles = String(triangles);
+    if (data.view !== view.id) data.view = view.id;
+    if (data.moving !== String(moving)) data.moving = String(moving);
+    if (data.hour !== String(hour)) data.hour = String(hour);
+    if (data.paused !== String(paused)) data.paused = String(paused);
+    if (data.audible !== String(audible)) data.audible = String(audible);
+    if (data.wet !== String(wet)) data.wet = String(wet);
   }
   function visibility() {
-    cancelAnimationFrame(raf);
     previous = 0;
     mix();
-    if (!document.hidden) raf = requestAnimationFrame(draw);
   }
   document.addEventListener('visibilitychange', visibility, { signal });
   function dispose() {
     if (signal.aborted) return;
     lifetime.abort();
-    cancelAnimationFrame(raf);
     gate.dispose();
     sound?.dispose();
     set.dispose();
@@ -197,6 +233,8 @@ export function mountParis(parent: HTMLElement, renderer: THREE.WebGLRenderer, p
     scene.traverse(o => { if (o instanceof THREE.DirectionalLight) o.shadow.dispose(); });
     renderer.info.autoReset = true;
     renderer.setRenderTarget(null);
+    scene.clear();
+    renderer.renderLists.dispose();
     Object.assign(renderer.shadowMap, { enabled, type, autoUpdate, needsUpdate });
     canvas.className = classes;
     for (const [name, value] of [['aria-label', label], ['tabindex', tab]] as const)
@@ -209,5 +247,5 @@ export function mountParis(parent: HTMLElement, renderer: THREE.WebGLRenderer, p
   }
   window.addEventListener('pagehide', e => { if (!e.persisted) dispose(); }, { signal });
   visibility();
-  return { dispose, wait: (on: boolean) => { switching = on; }, route: () => go(fromHash()) };
+  return { draw, dispose, wait: (on: boolean) => { switching = on; }, route: () => go(fromHash()) };
 }

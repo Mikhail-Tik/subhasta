@@ -68,7 +68,7 @@ export class Stage {
   private readonly glow: Glow;
   private readonly light: boolean;
   private width = 1; private height = 1;
-  private basePixelRatio = 1; private renderScale = 1;
+  private renderScale = 1;
   private slow = 0; private fast = 0;
   /* a change of the drawing's size clears the canvas: one more frame is owed, or a resting page would stay blank */
   private owed = false;
@@ -121,7 +121,6 @@ export class Stage {
     this.light = matchMedia('(pointer: coarse)').matches || ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 4;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setClearColor(PALETTE.obsidian);
-    this.basePixelRatio = Math.min(devicePixelRatio || 1, this.light ? 1.75 : 2);
     this.theatre = theatreOf(ix);
     this.air = new Air();
     this.rivers = new Linework(opts.rivers, this.theatre);
@@ -356,8 +355,8 @@ export class Stage {
   resize(): void {
     const w = Math.max(1, this.canvas.clientWidth), h = Math.max(1, this.canvas.clientHeight);
     this.width = w; this.height = h;
-    const pr = this.basePixelRatio * this.renderScale;
-    this.renderer.setPixelRatio(pr);
+    const pr = Math.min(window.devicePixelRatio, 1.5) * Math.min(1, this.renderScale);
+    if (this.renderer.getPixelRatio() !== pr) this.renderer.setPixelRatio(pr);
     this.renderer.setSize(w, h, false);
   }
 
@@ -410,7 +409,8 @@ export class Stage {
     const flags = this.pins.update(this.camera, this.width, this.height, onField || this.lesson ? 0 : frame.titles, keep.concat(spots));
     const marks = this.figures.update(frame, this.camera, this.width, this.height, pose.distance, keep.concat(flags, spots), onField, this.lesson ? 2 : Infinity);
     this.labels.update(this.camera, this.width, this.height, pose.distance, frame.chapterIndex, place, all.concat(flags, marks, spots), this.lesson ? Math.max(1, 5 - marks.length) : Infinity);
-    this.frameInfo = { calls: this.renderer.info.render.calls, triangles: this.renderer.info.render.triangles };
+    this.frameInfo.calls = this.renderer.info.render.calls;
+    this.frameInfo.triangles = this.renderer.info.render.triangles;
     this.pace(dt);
   }
 

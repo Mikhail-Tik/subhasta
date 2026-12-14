@@ -232,16 +232,20 @@ export function europe(host: HTMLElement, ix: EraIndex, routes: GroundRoute[], o
       points.push({pos:spot,b});
     }
   }
-  function project(world: FieldView['world'] | undefined, hidden: boolean) {
-    marks.hidden = hidden || !world || !panel.hidden;
+  const taken: number[] = [];
+  function project(world: FieldView['projection'] | undefined, hidden: boolean) {
+    const hide = hidden || !world || !panel.hidden;
+    if (marks.hidden !== hide) marks.hidden = hide;
     if (marks.hidden || !world?.relief) return;
-    const taken: [number,number][] = [];
-    for (const {pos:[,x,h,z],b} of points) {
-      u.set(x,world.relief.heightAt(x,z)+h,z).project(world.camera);
-      const a = (u.x+1)*marks.clientWidth/2, t = (1-u.y)*marks.clientHeight/2;
-      b.hidden = Math.hypot(world.camera.position.x-x, world.camera.position.z-z)>1300 || Math.abs(u.z) > 1 || a < 34 || a > marks.clientWidth - 140 || t < 138 || t > marks.clientHeight - 95
-        || taken.some(([px,py]) => Math.abs(a-px)<150 && Math.abs(t-py)<55);
-      if (!b.hidden) { b.style.transform = `translate(${Math.round(a)}px,${Math.round(t)}px)`; taken.push([a,t]); }
+    taken.length = 0;
+    const w = marks.clientWidth, h = marks.clientHeight;
+    for (const {pos:[,x,lift,z],b} of points) {
+      u.set(x,world.relief.heightAt(x,z)+lift,z).project(world.camera);
+      const a = (u.x+1)*w/2, t = (1-u.y)*h/2;
+      let skip = Math.hypot(world.camera.position.x-x, world.camera.position.z-z)>1300 || Math.abs(u.z) > 1 || a < 34 || a > w - 140 || t < 138 || t > h - 95;
+      for (let i = 0; !skip && i < taken.length; i += 2) skip = Math.abs(a-taken[i]) < 150 && Math.abs(t-taken[i+1]) < 55;
+      if (b.hidden !== skip) b.hidden = skip;
+      if (!skip) { b.style.transform = `translate(${Math.round(a)}px,${Math.round(t)}px)`; taken.push(a,t); }
     }
   }
   return { select, project, open, close, get reading() { return mode !== undefined; } };

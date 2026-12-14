@@ -243,7 +243,7 @@ export class ShadowMap {
   private readonly material: THREE.ShaderMaterial;
   private readonly last = new THREE.Vector3(0, -1, 0);
 
-  constructor(ground: Ground, scale = 1) {
+  constructor(private readonly ground: Ground, scale = 1) {
     this.target = new THREE.WebGLRenderTarget(Math.ceil(ground.cols * scale), Math.ceil(ground.rows * scale), { depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
     this.material = new THREE.ShaderMaterial({
       uniforms: { uCell: { value: new THREE.Vector2(ground.cols / this.target.width, ground.rows / this.target.height) }, uHeight: { value: ground.heightTex }, uGrid: { value: ground.grid }, uCurve: { value: ground.curve }, uSun: { value: new THREE.Vector3(0, 1, 0) } },
@@ -283,6 +283,15 @@ export class ShadowMap {
     const mesh = new THREE.Mesh(tri, this.material);
     mesh.frustumCulled = false;
     this.scene.add(mesh);
+  }
+
+  resize(scale: number): void {
+    const { cols, rows } = this.ground;
+    const w = Math.ceil(cols * scale), h = Math.ceil(rows * scale);
+    if (this.target.width === w && this.target.height === h) return;
+    this.target.setSize(w, h);
+    (this.material.uniforms.uCell!.value as THREE.Vector2).set(cols / w, rows / h);
+    this.last.set(0, 0, 0);
   }
 
   /** Bakes the map for a sun, when the sun has moved by more than a tenth of a degree since the last time. */

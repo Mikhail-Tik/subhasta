@@ -909,9 +909,17 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     requestAnimationFrame(tick);
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
-    shotTick(dt);
-    if (ground) guide.project(ground.world, filming || !!tactics?.open || !!pending || !!dock.current);
-    if (ground || paris || pending) return;
+    // The globe and both ground engines borrow this single animation loop.
+    // Even a direct #read link needs one completed frame under the sheet.
+    const reading = guide.reading && !pending && !!rail.dataset.ready;
+    if (paris) { paris.draw(now, reading); return; }
+    if (ground) {
+      if (!reading) shotTick(dt);
+      ground.frame(now, reading);
+      guide.project(ground.projection, filming || !!tactics?.open || !!pending || !!dock.current);
+      return;
+    }
+    if (pending) return;
     if (!stage.ready) { if (!globe) void ensureGlobe(); return; }
     /* «Смотреть фильм»: the flight back to the beginning first, then the film plays */
     if (wantPlay && !clock.busy) { wantPlay = false; clock.play(); dirty = true; }
@@ -995,8 +1003,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   }
   function shown(id: string, calls: number) {
     if (rail.dataset.active !== id || pending && pending !== id) return;
-    peak = Math.max(peak, calls);
-    rail.dataset.maxCalls = String(peak);
+    if (calls > peak) { peak = calls; rail.dataset.maxCalls = String(peak); }
     if (rail.dataset.ready === id) return;
     if (pending === id) rail.dataset.ms = String(Math.round(performance.now() - started));
     pending = '';

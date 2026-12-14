@@ -6,8 +6,7 @@
    the filmic curve (ACES, Narkowicz's fit) gives the highlights a shoulder instead of a hard clip. Four draw calls on top of the
    scene's. The grain is a function of the battle's time, so a still frame is the same frame each time it is drawn.
 
-   The resolution follows the frame's cost: when frames run long, the scene is drawn smaller (down to 0.6 of the screen) and
-   scaled up; it creeps back when there is room. Three settings the page may fix instead: 'high' (1), 'mid' (0.8), 'low' (0.6).
+   The active quality profile bounds the output resolution. The field adapts the scene scale before the print.
 
    The print is graded in the project's palette: the blacks lifted to the obsidian of the night (#07090D), the shadows a breath
    of lazurite (#7FA6C9), the highlights a breath of gold (#D4AF37), the contrast soft and the loudest colours held back (an oil
@@ -16,8 +15,6 @@
    screen and the air holds something to light. */
 import * as THREE from 'three';
 
-const TRI = new THREE.BufferGeometry();
-TRI.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
 const VS = 'varying vec2 vUv; void main(){ vUv = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }';
 
 const BRIGHT_FS = /* glsl */ `
@@ -79,8 +76,6 @@ void main() {
   gl_FragColor = vec4(o, 1.0);
 }`;
 
-export type Quality = 'auto' | 'high' | 'mid' | 'low';
-
 export class Post {
   private scene: THREE.WebGLRenderTarget;
   private a: THREE.WebGLRenderTarget;
@@ -102,10 +97,6 @@ export class Post {
   exposure = 0.82;
   /** the share of the screen's pixels the scene is drawn at */
   scale = 1;
-  quality: Quality = 'auto';
-  private slow = 0;
-  private fast = 0;
-
   constructor() {
     const opts = { type: THREE.HalfFloatType, depthBuffer: true, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter } as const;
     this.scene = new THREE.WebGLRenderTarget(4, 4, { ...opts, samples: 4 });
@@ -121,17 +112,11 @@ export class Post {
       uScene: { value: null }, uBloom: { value: null }, uExposure: { value: 0.82 }, uBloomK: { value: 0.55 }, uTime: { value: 0 }, uGrain: { value: 0.028 },
       uRays: { value: null }, uRaysColour: { value: new THREE.Color() }, uRaysK: { value: 0 },
     });
-    this.quad = new THREE.Mesh(TRI, this.final);
+    const tri = new THREE.BufferGeometry();
+    tri.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
+    this.quad = new THREE.Mesh(tri, this.final);
     this.quad.frustumCulled = false;
     this.quadScene.add(this.quad);
-  }
-
-  /** Tells the frame's cost (ms); with 'auto' the scale follows it. */
-  cost(ms: number): void {
-    if (this.quality !== 'auto') { this.scale = this.quality === 'high' ? 1 : this.quality === 'mid' ? 0.8 : 0.6; return; }
-    if (ms > 19) { this.slow++; this.fast = 0; } else if (ms < 13) { this.fast++; this.slow = 0; } else { this.slow = 0; this.fast = 0; }
-    if (this.slow > 20) { this.scale = Math.max(0.6, this.scale - 0.1); this.slow = 0; }
-    if (this.fast > 90) { this.scale = Math.min(1, this.scale + 0.1); this.fast = 0; }
   }
 
   render(r: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, time: number): void {
@@ -182,6 +167,7 @@ export class Post {
   }
 
   dispose(): void {
+    this.quad.geometry.dispose();
     this.scene.dispose(); this.a.dispose(); this.b.dispose(); this.r.dispose();
     this.bright.dispose(); this.blur.dispose(); this.final.dispose(); this.rays.dispose();
   }

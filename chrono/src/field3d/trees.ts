@@ -202,6 +202,8 @@ export class Trees {
     }
     const n = out.length / 4;
     if (this.attr.array.length < out.length) {
+      // Retire the old GPU buffer and instance limit before replacing the attribute.
+      this.geometry.dispose();
       this.attr = new THREE.InstancedBufferAttribute(new Float32Array(Math.ceil(n * 1.3) * 4), 4);
       this.geometry.setAttribute('aTree', this.attr);
     }

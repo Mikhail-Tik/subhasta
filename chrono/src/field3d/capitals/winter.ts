@@ -102,10 +102,11 @@ export function winterSquare(g: Ground, scene: THREE.Scene, light?: Record<strin
   return {
     update(seconds: number, camera: THREE.Camera, minute = 780) {
       const near = Math.hypot(camera.position.x + 300, camera.position.z - 100) < 680;
-      rebels.visible(near && minute >= 660 && minute < 990);
-      guards.visible(near && minute >= 780 && minute < 990);
+      const rebelsChanged = rebels.visible(near && minute >= 660 && minute < 990);
+      const guardsChanged = guards.visible(near && minute >= 780 && minute < 990);
       snow.uniforms.seconds!.value = seconds;
       veil.visible = camera.position.y < 70;
+      return rebelsChanged || guardsChanged;
     },
     dispose() {
       restore(); guards.dispose(); rebels.dispose(); scene.remove(veil); snow.dispose(); flakes.dispose();

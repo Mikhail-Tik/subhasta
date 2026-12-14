@@ -8,6 +8,16 @@ export interface SoundFrame {
 export function createSoundscape() {
   const ctx = new AudioContext();
   const main = ctx.createGain(), tail = ctx.createDelay(1), feedback = ctx.createGain();
+  // Looping beds and scheduled voices (including delayed starts) belong to
+  // this visit. Retire short voices as they end, even on a long walk.
+  const active = new Map<AudioScheduledSourceNode, AudioNode[]>();
+  let disposed = false;
+  function release(src: AudioScheduledSourceNode) {
+    src.onended = null;
+    src.disconnect();
+    for (const node of active.get(src)!) node.disconnect();
+    active.delete(src);
+  }
   main.gain.value = .55;
   main.connect(ctx.destination);
   tail.delayTime.value = .19;
@@ -32,6 +42,7 @@ export function createSoundscape() {
     filter.Q.value = q;
     v.gain.value = 0;
     src.connect(filter).connect(v).connect(main);
+    active.set(src, [filter, v]);
     src.start(0, freq % 1.3);
     return v.gain;
   }
@@ -48,37 +59,52 @@ export function createSoundscape() {
       f.frequency.value = freq;
       n.connect(f).connect(level);
       src = n;
+      active.set(src, [f, level]);
     } else {
       const osc = ctx.createOscillator();
       osc.frequency.value = freq;
       osc.connect(level);
       src = osc;
+      active.set(src, [level]);
     }
     level.gain.setValueAtTime(0, t);
     level.gain.linearRampToValueAtTime(amp, t + attack);
     level.gain.exponentialRampToValueAtTime(.0001, t + duration);
     level.connect(main);
     level.connect(tail);
+    src.onended = () => release(src);
     src.start(t);
     src.stop(t + duration + .05);
   }
-  let last = -1;
+  let last = -1, t = 0, time = 0;
   const near = (d: number) => 1 / (1 + (d / 12) ** 2);
+  const beat = (p: number, shift = 0) => Math.floor((t + shift) / p) > Math.floor((last + shift) / p);
+  function mix(gain: AudioParam, v: number) { gain.setTargetAtTime(v, time, .15); }
   return {
-    async play() { await ctx.resume(); },
-    async pause() { await ctx.suspend(); },
-    dispose() { void ctx.close(); },
+    async play() { if (!disposed) await ctx.resume(); },
+    async pause() { if (!disposed) await ctx.suspend(); },
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      main.disconnect();
+      tail.disconnect();
+      feedback.disconnect();
+      for (const src of active.keys()) {
+        src.stop();
+        release(src);
+      }
+      void ctx.close();
+    },
     update(f: SoundFrame) {
-      if (ctx.state !== 'running') return;
-      const t = f.seconds, time = ctx.currentTime;
-      function mix(gain: AudioParam, v: number) { gain.setTargetAtTime(v, time, .15); }
+      if (disposed || ctx.state !== 'running') return;
+      t = f.seconds;
+      time = ctx.currentTime;
       const hub = near(f.crowd) * (.85 + .15 * Math.sin(t * 2.1));
       mix(low, .47 * hub);
       mix(high, .23 * hub * (1 + .4 * Math.sin(t * 3.3)));
       mix(swell, near(f.water) * (.09 + .036 * Math.sin(t * 2.7) + .018 * Math.sin(t * 4.7)));
       mix(rumble, .37 * near(f.wheels));
       mix(feedback.gain, f.indoors ? .49 : .21);
-      const beat = (p: number, shift = 0) => Math.floor((t + shift) / p) > Math.floor((last + shift) / p);
       if (last < 0 || Math.abs(last - t) > 2) last = t - .01;
       if (f.walking && beat(.43)) voice(830, .27, .16, 0, true);
       if (beat(.34)) {

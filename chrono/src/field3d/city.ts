@@ -170,8 +170,8 @@ export class City {
 
   /** the near detail (window frames and reveals, sills, drainpipes, quoins, rustication, shutters, yards' wells, woodpiles and
    *  carts, the shops' awnings): drawn per 120 m tile, only the tiles within 150 m of the eye (one draw call each) */
-  private readonly jobs = new Map<number, { x0: number; z0: number; list: ((geo: Geo) => void)[] }>();
-  private readonly tiles = new Map<number, THREE.Mesh>();
+  private readonly jobs = new Map<number, { x0: number; z0: number; list: ((geo: Geo) => void)[]; mesh?: THREE.Mesh }>();
+  private readonly detailEyes: XZ[] = [];
   private job(x: number, z: number, f: (geo: Geo) => void): void {
     const i = Math.floor(x / TILE), j = Math.floor(z / TILE), key = i * 100003 + j;
     let t = this.jobs.get(key);
@@ -179,25 +179,29 @@ export class City {
     t.list.push(f);
   }
   /** The eye's place: the near tiles are built (once, kept) and shown, the others hidden — the frame is a function of the eye. */
-  near3d(eye: THREE.Vector3, ahead: readonly { x: number; y: number; z: number }[] = []): void {
+  near3d(eye: THREE.Vector3, ahead?: readonly { x: number; y: number; z: number }[]): void {
     /* near the eye — and, in a film, near where the eye will stand in this shot and the next (Director.eyesAhead), so the detail
        is there before the shot and no house sharpens while it runs; a function of the film's minute, the same on a rewind */
-    const near = (e: { x: number; y: number; z: number }, t: { x0: number; z0: number }): boolean => {
-      const dx = Math.max(t.x0 - e.x, 0, e.x - (t.x0 + TILE)), dz = Math.max(t.z0 - e.z, 0, e.z - (t.z0 + TILE));
-      return Math.hypot(dx, dz) < NEAR && e.y - this.g.heightAt(e.x, e.z) < 260;
-    };
-    for (const [key, t] of this.jobs) {
-      const want = near(eye, t) || ahead.some((e) => near(e, t));
-      let m = this.tiles.get(key);
-      if (want && !m) {
+    const eyes = this.detailEyes;
+    eyes.length = 0;
+    if (eye.y - this.g.heightAt(eye.x, eye.z) < 260) eyes.push(eye);
+    if (ahead) for (const e of ahead) if (e.y - this.g.heightAt(e.x, e.z) < 260) eyes.push(e);
+    for (const t of this.jobs.values()) {
+      let want = false;
+      for (let i = 0; i < eyes.length; i++) {
+        const e = eyes[i]!;
+        const dx = Math.max(t.x0 - e.x, 0, e.x - (t.x0 + TILE)), dz = Math.max(t.z0 - e.z, 0, e.z - (t.z0 + TILE));
+        if (dx < NEAR && dz < NEAR && Math.hypot(dx, dz) < NEAR) { want = true; break; }
+      }
+      if (want && !t.mesh) {
         const geo = new Geo();
         for (const f of t.list) f(geo);
         if (!geo.pos.length) continue;
-        m = new THREE.Mesh(geo.build(), this.material);
-        m.frustumCulled = true;
-        this.tiles.set(key, m); this.group.add(m); this.owned.push(m.geometry);
+        t.list.length = 0;
+        t.mesh = new THREE.Mesh(geo.build(), this.material);
+        this.group.add(t.mesh); this.owned.push(t.mesh.geometry);
       }
-      if (m) m.visible = want;
+      if (t.mesh) t.mesh.visible = want;
     }
   }
   /** The middle of a named street where houses stand on both hands: an eye on its axis and the way along it. */
@@ -1060,7 +1064,12 @@ export class City {
       { head: 'Мостовая', text: this.c.paving?.note ?? 'реконструкция' }], evidence: 'reconstruction', evidenceText: 'место — по плану; имя и мостовая — реконструкция с основанием' };
   }
 
-  dispose(): void { for (const o of this.owned) o.dispose(); this.group.clear(); }
+  dispose(): void {
+    for (const o of this.owned) o.dispose();
+    this.owned.length = this.detailEyes.length = 0;
+    this.jobs.clear();
+    this.group.clear();
+  }
 }
 
 /* ───────── shapes ───────── */

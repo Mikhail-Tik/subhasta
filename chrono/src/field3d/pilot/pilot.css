@@ -7,7 +7,7 @@
 .pg .cg-grade{background:linear-gradient(180deg,#071015a6,transparent 23%,transparent 68%,#060c10eb),radial-gradient(ellipse at 53% 44%,transparent 43%,#0b151c40 98%)}
 .pg button,.pg a{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:none;border:0;padding:0;cursor:pointer;font:600 13px/1.35 var(--sans);color:inherit;text-decoration:none}
 .pg button:hover,.pg a:hover{color:var(--warm)}
-.pg :is(a,button,input):focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+.pg :is(a,button,input,select):focus-visible{outline:2px solid var(--warm);outline-offset:2px}
 .pg header,.pg-tools{position:absolute;top:max(29px,env(safe-area-inset-top));z-index:1;display:flex;align-items:flex-start;gap:19px}
 .pg header{left:var(--edge);text-shadow:0 2px 12px #0f0b06a6}
 .pg header a,.pg-tools button,.pg-bar button,.pg dialog [data-act=close]{width:40px;height:40px;border:1px solid #ffeed042;border-radius:50%;background:#10161861}
@@ -51,7 +51,7 @@
 .pg article .pg-ref{font-size:13px;color:#c0c1ba;margin:0 0 12px}
 @media(max-width:1170px){
   .pg footer{align-items:stretch;flex-direction:column;gap:8px;bottom:max(12px,env(safe-area-inset-bottom))}
-  .pg-bar{grid-template-columns:auto auto 1fr auto}
+  .pg-bar{grid-template-columns:auto auto 1fr auto auto}
   .pg-bar small{grid-column:auto}
   .pg-bar button{grid-row:auto}
   .pg nav{gap:22px;justify-content:safe space-between}
@@ -72,3 +72,6 @@
 }
 @media(max-width:375px){.pg-tools{display:grid;grid-template-columns:1fr 1fr}.pg-bar small{display:none}.pg-bar{grid-template-columns:auto auto 1fr}}
 @media(max-height:490px){.pg header a,.pg-sub{display:none}.pg h1{font-size:30px}.pg footer{gap:0}}
+.pg-bar select{grid-column:4;grid-row:1/3;border:1px solid #ffeed042;background:#101618bb;color:inherit;font:inherit;padding:5px;max-width:96px}
+@media(max-width:1170px){.pg-bar select{grid-column:5;grid-row:1}}
+@media(max-width:680px){.pg-bar{grid-template-columns:auto auto 1fr auto}.pg-bar select{grid-column:4;grid-row:1;font-size:12px}.pg-bar small{display:none}}

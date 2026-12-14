@@ -107,6 +107,7 @@ export class Army {
   readonly units: ArmyUnit[] = [];
   /** the guns' shots of the last update still followed in the air (field3d/fire.ts) */
   readonly shots: Shot[] = [];
+  private readonly atFrame = new Map<string, UnitAt>();
   private readonly byId = new Map<string, ArmyUnit>();
   private readonly plans = new Map<string, Plan>();
   private readonly index = new Map<ArmyUnit, number>();
@@ -521,10 +522,10 @@ export class Army {
 
   /** Sets every part's pose for the battle's second `sec`; returns the smoke of the volleys and shots still in the air near
    *  the eye (within `reach` metres). */
-  update(sec: number, eye: THREE.Vector3, reach = 3200): Emission[] {
-    const g = this.g, min = sec / 60;
-    const now = unitsAt(this.b, min);
-    const here = new Map(now.map((x) => [x.u.id, x]));
+  update(sec: number, eye: THREE.Vector3, reach = 3200, now = unitsAt(this.b, sec / 60)): Emission[] {
+    const g = this.g, here = this.atFrame;
+    here.clear();
+    for (const x of now) here.set(x.u.id, x);
     const pts = now.map((x) => ({ x, p: g.toLocal(x.lat, x.lng) }));
     const out: Emission[] = [];
     this.shots.length = 0;

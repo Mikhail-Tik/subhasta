@@ -44,7 +44,7 @@ export class Workshop {
   }
 
   addTo(scene: THREE.Scene, winter: boolean, light?: Record<string, THREE.IUniform>) {
-    if (!this.batches.size) return { visible(_on: boolean) {}, dispose() {} };
+    if (!this.batches.size) return { visible(_on: boolean) { return false; }, dispose() {} };
     const group = new THREE.Group();
     group.name = 'Capital · reconstruction U';
     const meshes: THREE.InstancedMesh[] = [];
@@ -91,10 +91,17 @@ export class Workshop {
     }
     this.batches.clear();
     scene.add(group);
-    return { visible(on: boolean) { group.visible = on; }, dispose() {
-      scene.remove(group);
-      for (const mesh of meshes) { mesh.geometry.dispose(); mesh.dispose(); }
-      material.dispose();
-    } };
+    return {
+      visible(on: boolean) {
+        const changed = group.visible !== on;
+        group.visible = on;
+        return changed;
+      },
+      dispose() {
+        scene.remove(group);
+        for (const mesh of meshes) { mesh.geometry.dispose(); mesh.dispose(); }
+        material.dispose();
+      },
+    };
   }
 }

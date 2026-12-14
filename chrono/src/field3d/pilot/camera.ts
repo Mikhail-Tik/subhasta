@@ -22,6 +22,9 @@ export function pilotCamera(canvas: HTMLCanvasElement, initial: View, signal: Ab
   const origin = new THREE.Vector3(), target = new THREE.Vector3();
   const start = new THREE.Quaternion(), end = new THREE.Quaternion();
   const velocity = new THREE.Vector2(), desired = new THREE.Vector2();
+  const stepXZ: [number, number] = [0, 0];
+  const motion = { walking: false, moving: false };
+  let projectedAspect = camera.aspect;
   function go(to: View) {
     const changeSet = interior(view) !== interior(to) || view.place !== to.place ||
       [view.id, to.id].some(id => ['arch','launay'].includes(id));
@@ -57,14 +60,19 @@ export function pilotCamera(canvas: HTMLCanvasElement, initial: View, signal: Ab
     const old = pointers.get(e.pointerId);
     if (!old) return;
     if (pointers.size > 1) {
-      const [, [x, y]] = [...pointers].find(([id]) => id !== e.pointerId)!;
-      zoom(.15 * (Math.hypot(old[0] - x, old[1] - y) - Math.hypot(e.clientX - x, e.clientY - y)));
+      for (const point of pointers.values()) {
+        if (point === old) continue;
+        const [x, y] = point;
+        zoom(.15 * (Math.hypot(old[0] - x, old[1] - y) - Math.hypot(e.clientX - x, e.clientY - y)));
+        break;
+      }
     } else {
       const rate = .0027 * lens / 50;
       camera.rotation.y += (e.clientX - old[0]) * rate;
       camera.rotation.x = THREE.MathUtils.clamp(camera.rotation.x + (e.clientY - old[1]) * rate, -1.49, 1.49);
     }
-    pointers.set(e.pointerId, [e.clientX, e.clientY]);
+    old[0] = e.clientX;
+    old[1] = e.clientY;
   }, { signal });
   canvas.addEventListener('wheel', e => {
     if (!e.ctrlKey) { e.preventDefault(); land(); zoom(e.deltaY * .033); }
@@ -103,15 +111,21 @@ export function pilotCamera(canvas: HTMLCanvasElement, initial: View, signal: Ab
         const a = camera.rotation.y, c = Math.cos(a), s = Math.sin(a), p = camera.position;
         const step = (view.id === 'air' ? 12 : 3.7) * dt;
         let x = p.x + (right * c - fwd * s) * step;
-        let z = p.z - (fwd * c + right * s) * step;
+        const z = p.z - (fwd * c + right * s) * step;
         if (view.place === 'bastille' && view.id !== 'air' && view.id !== 'launay' && p.z < 10 && z < 10)
           x = THREE.MathUtils.clamp(x, -1.45, 1.45);
-        [x, z] = constrain(x, z, view);
-        p.set(x, p.y, z);
+        constrain(x, z, view, stepXZ);
+        p.set(stepXZ[0], p.y, stepXZ[1]);
       }
-      camera.fov = Math.min(88, lens * Math.max(1, Math.min(1.48, .92 / camera.aspect)));
-      camera.updateProjectionMatrix();
-      return { walking, moving: !!until };
+      const fov = Math.min(88, lens * Math.max(1, Math.min(1.48, .92 / camera.aspect)));
+      if (camera.fov !== fov || projectedAspect !== camera.aspect) {
+        projectedAspect = camera.aspect;
+        camera.fov = fov;
+        camera.updateProjectionMatrix();
+      }
+      motion.walking = walking;
+      motion.moving = !!until;
+      return motion;
     },
   };
 }

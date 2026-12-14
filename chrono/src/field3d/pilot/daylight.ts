@@ -9,7 +9,7 @@ export function daylight(scene: THREE.Scene) {
   const fill = new THREE.HemisphereLight(0xfff9f1, 0xbca890, 1.8);
   const sun = new THREE.DirectionalLight(0xffecd0, 2.45);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1536, 1536);
+
   sun.shadow.normalBias = .035;
   sun.shadow.bias = -.00018;
   const uniforms = {
@@ -112,6 +112,12 @@ export function daylight(scene: THREE.Scene) {
   scene.add(shafts);
   scene.add(sky, sun, sun.target, fill);
   return {
+    shadowSize(size: number) {
+      if (sun.shadow.mapSize.x === size) return;
+      sun.shadow.dispose();
+      sun.shadow.map = null;
+      sun.shadow.mapSize.set(size, size);
+    },
     update(seconds: number) { uniforms.time.value = seconds; },
     set(hour: number, church: boolean, inside: boolean) {
       shafts.visible = !inside;

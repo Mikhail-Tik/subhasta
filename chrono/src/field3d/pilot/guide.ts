@@ -63,6 +63,7 @@ export function guide(host: HTMLElement, signal: AbortSignal, actions: Actions) 
   const get = <T extends HTMLElement = HTMLElement>(sel: string) => host.querySelector<T>(sel)!;
   const sheet = get<HTMLDialogElement>('dialog'), article = get('article'), pins = get('.pg-pins');
   let view = views[0];
+  const raised = new Set(['launay', 'thuriot', 'hulin', 'desmoulins', 'sentry', 'horse', 'press', 'carrier']);
   const list = notes.map(n => {
     const b = document.createElement('button');
     b.hidden = true;
@@ -73,7 +74,7 @@ export function guide(host: HTMLElement, signal: AbortSignal, actions: Actions) 
     text.textContent = labels[n.id] ?? n.title;
     b.append(text);
     pins.append(b);
-    return { n, b };
+    return { n, b, raised: raised.has(n.id), x: NaN, y: NaN };
   });
   function line(tag: string, copy: string) {
     const el = document.createElement(tag);
@@ -169,7 +170,16 @@ export function guide(host: HTMLElement, signal: AbortSignal, actions: Actions) 
   }, { signal });
   const markers = worldMarkers(signal);
   const pos = new Vector3(), projected = new Vector3();
-  const byId = new Map(list.map(item => [item.n.id, item.b]));
+  const byId = new Map(list.map(item => [item.n.id, item]));
+  // Reuse the visible pins for hit testing and skip unchanged DOM transforms.
+  const placed = new Array<typeof list[number]>(maxMarkers);
+  function overlaps(count: number, x: number, y: number) {
+    for (let i = 0; i < count; i++) {
+      const other = placed[i];
+      if (Math.abs(other.x - x) < 120 && Math.abs(other.y - y) < 65) return true;
+    }
+    return false;
+  }
   return {
     attach: markers.attach,
     show(next: View) {
@@ -189,30 +199,38 @@ export function guide(host: HTMLElement, signal: AbortSignal, actions: Actions) 
       markers.reset();
       if (pins.hidden) return;
       const w = host.clientWidth, h = host.clientHeight;
-      const placed: [number, number][] = [];
+      let count = 0;
       for (const id of view.pins) {
-        const b = byId.get(id);
-        if (!b) continue;
-        if (moving || !anchors[id]) { b.hidden = true; continue; }
+        const pin = byId.get(id);
+        if (!pin) continue;
+        const { b } = pin;
+        if (moving || !anchors[id] || count >= (w < 660 ? 3 : maxMarkers)) {
+          if (!b.hidden) b.hidden = true;
+          continue;
+        }
         pos.copy(anchors[id]);
         // Keep the hit circle clear of the face, rose glass and basket itself.
-        if (['launay', 'thuriot', 'hulin', 'desmoulins', 'sentry', 'horse', 'press', 'carrier'].includes(id))
-          pos.y += .62;
+        if (pin.raised) pos.y += .62;
         if (id === 'sentry') pos.x += .75;
         if (id === 'rose') pos.x -= 6.6;
         if (id === 'bread') pos.z -= .71;
         projected.copy(pos).applyMatrix4(camera.matrixWorldInverse);
         const depth = -projected.z;
-        if (depth <= 0) { b.hidden = true; continue; }
+        if (depth <= 0) { if (!b.hidden) b.hidden = true; continue; }
         projected.applyMatrix4(camera.projectionMatrix);
         const x = Math.round((1 + projected.x) * w * .5), y = Math.round((1 - projected.y) * h * .5);
-        b.hidden = Math.abs(projected.z) > 1 || y < (x < 350 ? 153 : 110) || y > h - 125 || x < 28 || x > w - 28 ||
-          placed.length >= (w < 660 ? 3 : maxMarkers) || placed.some(([u, v]) => Math.abs(u - x) < 120 && Math.abs(v - y) < 65);
-        if (b.hidden) continue;
+        const hidden = Math.abs(projected.z) > 1 || y < (x < 350 ? 153 : 110) || y > h - 125 || x < 28 || x > w - 28 ||
+          overlaps(count, x, y);
+        if (b.hidden !== hidden) b.hidden = hidden;
+        if (hidden) continue;
         markers.add(camera, pos, depth, h);
-        b.classList.toggle('pg-labelled', placed.length < (w < 660 ? 1 : 2) && x > 89 && x < w - 89);
-        b.style.transform = `translate(${x}px,${y}px)`;
-        placed.push([x, y]);
+        b.classList.toggle('pg-labelled', count < (w < 660 ? 1 : 2) && x > 89 && x < w - 89);
+        if (pin.x !== x || pin.y !== y) {
+          pin.x = x;
+          pin.y = y;
+          b.style.transform = `translate(${x}px,${y}px)`;
+        }
+        placed[count++] = pin;
       }
     },
   };

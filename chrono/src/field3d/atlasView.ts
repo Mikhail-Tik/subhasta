@@ -15,7 +15,6 @@ export class FieldView extends BaseView {
   private readonly visit: CityVisit;
   private decor?: ReturnType<typeof buildCapitals>;
   private streets?: ReturnType<typeof buildRoutine>;
-  private detach?: () => void;
   private elapsed = 0;
   private localMinute = 0;
   private retired = false;
@@ -39,7 +38,7 @@ export class FieldView extends BaseView {
   override async load() {
     await super.load();
     if (this.retired) return;
-    const { scene, relief, shared, camera } = this.world;
+    const { scene, relief, shared } = this.world;
     if (!relief) return;
     const { battle: { id }, study, eye } = this.options;
     const light = shared ?? undefined;
@@ -48,20 +47,14 @@ export class FieldView extends BaseView {
     }
     this.streets = buildRoutine(scene,relief,study && id === 'moscow' ? 'comparison' : id,light);
     if (eye) this.returnToStreet();
-    const before = scene.onBeforeRender;
-    let last = performance.now();
-    // Animate once per scene frame even when the campaign clock is stopped.
-    scene.onBeforeRender = (...args) => {
-      before.call(scene,...args);
-      if (args[2] !== camera) return;
-      const t = performance.now();
-      this.elapsed += Math.min(.1,(t-last)/1000);
-      last = t;
-      const m = ((this.localMinute % 1440) + 1440) % 1440;
-      this.decor?.update(this.elapsed,camera,m);
-      this.streets?.update(this.elapsed,camera,m*60);
-    };
-    this.detach = () => { scene.onBeforeRender = before; };
+  }
+
+  // Once per frame, before either the shadow or the colour pass sees the street.
+  protected override updateStreet(dt: number): void {
+    this.elapsed += dt;
+    const m = ((this.localMinute % 1440) + 1440) % 1440;
+    if (this.decor?.update(this.elapsed, this.camera, m)) this.invalidateShadow();
+    this.streets?.update(this.elapsed, this.camera, m * 60);
   }
 
   override setMinutes(m: number) {
@@ -69,7 +62,12 @@ export class FieldView extends BaseView {
     super.setMinutes(m);
   }
 
-  sound(on: boolean) { this.streets?.sound(on); }
+  private audible = false;
+  sound(on: boolean) {
+    this.audible = on;
+    this.streets?.sound(on && !this.reading);
+  }
+  protected override onReading(on: boolean) { this.streets?.sound(this.audible && !on); }
 
   returnToStreet(view?: NonNullable<GroundRoute['views']>[number]) {
     const at = view ?? this.options.eye, relief = this.world.relief;
@@ -84,8 +82,8 @@ export class FieldView extends BaseView {
   }
 
   override dispose() {
+    if (this.retired) return;
     this.retired = true;
-    this.detach?.();
     this.streets?.dispose();
     this.decor?.dispose();
     super.dispose();

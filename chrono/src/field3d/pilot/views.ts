@@ -32,14 +32,22 @@ export const details = [
 export const interior = (v: View) => v.id === 'nave' || v.id === 'organ';
 export const pilotHash = (p: Place) => p === 'bastille' ? '#ground-bastille-1789' : '#ground-notre-dame-1789';
 export const fromHash = () => views.find(v => pilotHash(v.place) === location.hash) ?? views[0];
-export function constrain(x: number, z: number, view: View) {
-  const limit = (a: number, min: number, max: number) => Math.max(min, Math.min(max, a));
-  if (view.id === 'launay') return [limit(x, -5, 5), limit(z, -18, -15.1)];
-  if (interior(view)) return [limit(x, -4.7, 4.7), limit(z, -58, -6)];
-  if (view.id === 'arch') return [limit(x, 41, 60), limit(z, -80, 45)];
-  if (view.place === 'cathedral') return [limit(x, -40, 60), limit(z, 5, 92)];
-  if (view.id === 'air') return [limit(x, -65, 65), limit(z, -64, 65)];
+type Bounds = [number, number, number, number];
+const tower: Bounds = [-5, 5, -18, -15.1], nave: Bounds = [-4.7, 4.7, -58, -6];
+const arch: Bounds = [41, 60, -80, 45], parvis: Bounds = [-40, 60, 5, 92];
+const air: Bounds = [-65, 65, -64, 65], bridge: Bounds = [-1.45, 1.45, -12.5, 10], street: Bounds = [-13, 13, 10, 72];
+function bounds(x: number, z: number, view: View): Bounds {
+  if (view.id === 'launay') return tower;
+  if (interior(view)) return nave;
+  if (view.id === 'arch') return arch;
+  if (view.place === 'cathedral') return parvis;
+  if (view.id === 'air') return air;
   // Leave the bridge only at its street end. No sideways teleport over the ditch.
-  return z < 10 && Math.abs(x) <= 1.45
-    ? [x, limit(z, -12.5, 10)] : [limit(x, -13, 13), limit(z, 10, 72)];
+  return z < 10 && Math.abs(x) <= 1.45 ? bridge : street;
+}
+export function constrain(x: number, z: number, view: View, out: [number, number] = [0, 0]) {
+  const [minX, maxX, minZ, maxZ] = bounds(x, z, view);
+  out[0] = Math.max(minX, Math.min(maxX, x));
+  out[1] = Math.max(minZ, Math.min(maxZ, z));
+  return out;
 }
