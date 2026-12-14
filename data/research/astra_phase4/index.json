@@ -10,8 +10,8 @@
       "bytes": 56497
     },
     "science": {
-      "sha256": "97308d7a11ebb0031bfd2933371db100ca8ee6e1f967c22116395744304d3be3",
-      "bytes": 182258
+      "sha256": "64dfd98ac291c921bc630a95dbb2f5a3975e908efaa2840abeadfe1413039603",
+      "bytes": 183590
     },
     "letters": {
       "sha256": "4af4004909479c40f4355ba66b63b876e59b223592a41bbbb2a8a620604e7376",
@@ -107,11 +107,11 @@
     },
     "withInventory": 86,
     "withInventoryHolderAndCatalogue": 79,
-    "sourceRecords": 992,
-    "distinctUrls": 971,
+    "sourceRecords": 994,
+    "distinctUrls": 973,
     "hostSummary": {
       "trusted": 38,
-      "unknown": 345
+      "unknown": 347
     },
     "tracked": 49,
     "paintingsWithTrail": 25,
@@ -4252,6 +4252,11 @@
       "example": "letters-src-plaque",
       "records": 1
     },
+    "gmik.ru": {
+      "verdict": "unknown",
+      "example": "science-src-wind-display",
+      "records": 1
+    },
     "gutnoff.ru": {
       "verdict": "unknown",
       "example": "duel-src-museum-rost",
@@ -5725,6 +5730,11 @@
     "zabytki.in.ua": {
       "verdict": "unknown",
       "example": "region-src-malakhov-map",
+      "records": 1
+    },
+    "zhukovskymuseum.ru": {
+      "verdict": "unknown",
+      "example": "science-src-wind-loss",
       "records": 1
     }
   }

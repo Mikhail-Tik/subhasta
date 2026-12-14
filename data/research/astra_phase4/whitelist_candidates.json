@@ -2,7 +2,7 @@
   "version": "1.0",
   "policy": "Advisory only. Each proposed suffix also admits subdomains. Check ownership and permitted scope before approval.",
   "totals": {
-    "manual": 115,
+    "manual": 117,
     "candidate": 216,
     "existing": 38,
     "map-only": 14
@@ -1482,6 +1482,19 @@
         "opened": 1
       },
       "action": "candidate"
+    },
+    {
+      "host": "gmik.ru",
+      "suffix": "gmik.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "science-src-wind-display"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
     },
     {
       "host": "gutnoff.ru",
@@ -5824,6 +5837,19 @@
       "group": "review",
       "ids": [
         "region-src-malakhov-map"
+      ],
+      "access": {
+        "opened": 1
+      },
+      "action": "manual"
+    },
+    {
+      "host": "zhukovskymuseum.ru",
+      "suffix": "zhukovskymuseum.ru",
+      "verdict": "unknown",
+      "group": "review",
+      "ids": [
+        "science-src-wind-loss"
       ],
       "access": {
         "opened": 1
