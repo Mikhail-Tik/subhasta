@@ -6,6 +6,7 @@ import { D2R } from '../../core/math';
 import { readMasonry, type Castle } from '../plan1812';
 import { buildWorks } from '../works';
 import { paintedMaterial, stoneMaterial, woodMaterial } from '../shared/surfaces';
+import { Footings } from './footings';
 
 type Point = { x: number; z: number };
 type Site = {
@@ -79,7 +80,12 @@ function roofFinish() {
         vec2 v=fract(s);
         float slab=fract(52.983*fract(dot(floor(s),vec2(.06711,.005837))));
         float bevel=smoothstep(.0,.08,v.x)*smoothstep(.0,.2,v.y);
-        diffuseColor.rgb*=mix(1.,.54+.25*slab+.37*bevel,fade);
+        float lip=smoothstep(.89,1.,v.y);
+        diffuseColor.rgb*=mix(1.,.50+.28*slab+.39*bevel+.22*lip,fade);
+        diffuseColor.b*=1.+.10*(slab-.5)*fade;
+      `).replace('#include <roughnessmap_fragment>', /* glsl */ `
+        #include <roughnessmap_fragment>
+        roughnessFactor-=fade*(.17*slab+.13*lip);
       `);
   };
   return mat;
@@ -340,11 +346,16 @@ function house(m: Mason, b: Front, id: number, width: number, floors: number): v
       const y = 5.04 + row * 3.08;
       const n = bay + row * 2 + id * 3;
       b(timber ? wood : stone, timber ? beam : cream, x, y, 0.02, 1.46, 2.29, 0.1);
-      b(paint, [shade, 0x495359, 0x3a4040, 0x293541, 0x766c5a, 0xaa7953, 0x3e3831][n % 7], x, y, 0.09, 1.18, 2, 0.05);
+      const glass = [shade, 0x48555d, 0x414844, 0x293541, 0x665c50, 0x775342, 0x403c37][n % 7];
+      b(paint, glass, x, y, .09, 1.18, 2, .05);
+      // Sky on the upper lights. Dark, deep-set jambs keep the opening
+      // readable even when the sun strikes the façade squarely.
+      b(paint, n % 7 === 5 ? 0xa17756 : 0x657581, x, y + .681, .121, 1.12, .62, .011);
       b(stone, timber ? 0xa68b6e : 0xe3cda9, x, y + 1.089, .108, 1.56, .156, .29);
-      b(wood, cream, x, y, 0.14, 0.07, 2.04, 0.08);
+      b(wood, cream, x, y, .153, .055, 2.04, .066);
       for (const s of sides) {
-        b(wood, cream, x, y + s * 0.355, 0.14, 1.19, 0.046, 0.07);
+        b(wood, 0x736552, x + s * .58, y, .132, .057, 2, .128);
+        b(wood, cream, x, y + s * .355, .14, 1.16, .043, .07);
         if (n % 5 === 1) continue;
         const a = [.052, .13, .47, 1.28, 2.83, .27, .02, .075][(n * 11 + 3 * s + 3) % 8];
         const sn = Math.sin(a), cs = Math.cos(a);
@@ -502,7 +513,13 @@ function shop(m: Mason, b: Front, id: number, width: number): void {
       b(paint, gold, u, 2.68 + j * 0.19, 1.27 + t * 0.15, 0.157, 0.099, 0.34, 0, -t * 0.59);
     }
   } else {
+    // Wall plate, folded canopy, vent and pendant of a glazed lantern.
+    b(paint, iron, u, 3.79, .18, .18, .71, .12);
+    for (const s of sides) b(paint, iron, u + s * .105, 3.245, 1.77,
+      .314, .037, .46, -.66 * s);
+    b(m.turned, 0x605449, u, 3.34, 1.77, .123, .098, .123);
     b(paint, iron, u, 3.42, 1.77, 0.04, 0.65, 0.04);
+    b(m.turned, iron, u, 2.527, 1.77, .106, .15, .106);
     b(paint, 0xe7c588, u, 2.89, 1.77, 0.34, 0.5, 0.34);
     for (const t of sides) {
       b(paint, iron, u, 2.89 + t * 0.27, 1.77, 0.48, 0.065, 0.48);
@@ -511,14 +528,34 @@ function shop(m: Mason, b: Front, id: number, width: number): void {
   }
 }
 
-function street(m: Mason): void {
+function street(m: Mason, parent: THREE.Group): void {
   const { wood, stone } = m;
+  const feet = new Footings();
   for (const side of sides) {
     let z = side < 0 ? 9 : 11;
     for (let j = 0; j < shopWidths.length; j++) {
       const id = j + (side < 0 ? 0 : 8);
       const width = shopWidths[j];
       house(m, m.frame(side * 15.5, z + width / 2, -side * Math.PI / 2), id, width, shopFloors[id]);
+      // Short, uneven runs of dressed stone protect the edge of the shops.
+      // Leave breaks for deliveries and the line outside the baker's.
+      if (j !== 1) {
+        const edge = m.frame(side * 13.58, z);
+        const count = Math.floor((width - 1.7) / .89);
+        for (let k = 0; k < count; k++) {
+          const wear = Math.sin(id * 31 + k * 7.1);
+          edge(stone, wear > .1 ? 0xa09989 : 0x877d71, .019 * wear, .024,
+            1.7 + k * .89, .31, .107 + .021 * wear, .875, .025 * wear);
+        }
+        // Rounded stone wheel guards with iron hoops at the ends.
+        for (const dz of [1.17, width - .69]) {
+          edge(stone, 0x726653, 0, .075, dz, .412, .184, .412);
+          edge(m.turned, ash, 0, .389, dz, .33, .45, .33);
+          edge(m.turned, iron, 0, .55, dz, .349, .053, .349);
+          edge(m.turned, 0xb9ab91, 0, .633, dz, .29, .051, .29);
+          feet.shade(side * 13.58, z + dz, 1.14, 1.18);
+        }
+      }
       z += width;
     }
     const at = m.frame(side * 11.8, 12, side * 0.35);
@@ -530,6 +567,7 @@ function street(m: Mason): void {
     for (let j = 0; j < 22; j++) at(stone, j % 2 ? ash : 0x918472, Math.sin(j * 2.34) * 1.71, 0.075 + j % 3 * 0.045,
       0.6 + Math.cos(j * 2.3) * 0.37, 0.29, 0.23, 0.27, j * 0.8, j * 0.55);
   }
+  feet.add(parent);
 }
 
 export function buildFortress(parent: THREE.Group, raw: unknown): Site {
@@ -549,7 +587,7 @@ export function buildFortress(parent: THREE.Group, raw: unknown): Site {
   parapets(m, c);
   approach(m, c);
   portal(m, gateZ);
-  street(m);
+  street(m, parent);
   for (const batch of [m.stone, m.wood, m.paint, m.roofs]) batch.add(parent);
   for (const detail of [m.bread, m.turned, m.goods, m.gables]) detail.add(parent, false);
   return { moat: c.moat.map(vec), body: c.body.map(vec), floor: -c.moatDepth, outer: 0.845, gateZ, shopWidths, shopFloors };

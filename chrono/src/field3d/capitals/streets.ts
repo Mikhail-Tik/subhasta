@@ -6,19 +6,45 @@ import type { Workshop } from './workshop';
 const cream = 0xffefd1, granite = 0x94877d, yellow = 0xefbe69;
 const iron = 0x292c33, gilt = 0xf8c359, glass = 0x354150, stone = 0xc3b39d;
 
+// Oil lanterns share the existing batches. Glass warms as daylight fades.
+function lantern(k: Workshop, x: number, h: number, z: number) {
+  k.box(0xb8a887, x, h, z, .37, .57, .37, 0, 'lantern');
+  for (const a of [-1, 1]) {
+    k.box(iron, x, h + .3 * a, z, .51, .052, .51, 0, 'iron');
+    for (const b of [-1, 1]) k.box(iron, x + a * .19, h, z + b * .19, .032, .6, .032, 0, 'iron');
+    k.box(gilt, x, h - .24, z + a * .2, .38, .027, .025, 0, 'brass');
+  }
+  k.put('cone', iron, x, h + .47, z, .74, .34, .74, 0, 0, 'iron');
+  k.put('ball', gilt, x, h + .65, z, .105, .125, .105, 0, 0, 'brass');
+}
+
 function lamp(k: Workshop, x: number, z: number, h = 3.55) {
   k.at(x, z);
-  k.put('post', granite, 0, .19, 0, .51, .58, .51);
-  k.put('coat', iron, 0, .61, 0, .29, .38, .29);
-  k.put('post', iron, 0, h * .5, 0, .101, h, .101);
-  k.put('post', gilt, 0, h - .4, 0, .17, .083, .17);
-  k.box(0xffd582, 0, h, 0, .37, .57, .37);
-  for (const a of [-1, 1]) {
-    k.box(iron, 0, h + .3 * a, 0, .51, .052, .51);
-    for (const b of [-1, 1]) k.box(iron, a * .19, h, b * .19, .044, .6, .044);
-  }
-  k.put('cone', iron, 0, h + .47, 0, .74, .34, .74);
-  k.put('ball', gilt, 0, h + .65, 0, .105, .125, .105);
+  k.put('post', granite, 0, .19, 0, .51, .58, .51, 0, 0, 'limestone');
+  k.put('coat', iron, 0, .61, 0, .29, .38, .29, 0, 0, 'iron');
+  k.put('post', iron, 0, h * .5, 0, .101, h, .101, 0, 0, 'iron');
+  for (const y of [.47, .81, h - .4]) k.put('post', gilt, 0, y, 0, y < .5 ? .39 : .17, .057, y < .5 ? .39 : .17, 0, 0, 'brass');
+  lantern(k, 0, h, 0);
+}
+
+function bollard(k: Workshop, x: number, z: number) {
+  k.at(x, z);
+  k.put('post', granite, 0, .08, 0, .41, .29, .41, 0, 0, 'limestone');
+  k.put('post', iron, 0, .44, 0, .23, .54, .23, 0, 0, 'iron');
+  k.put('post', gilt, 0, .62, 0, .25, .037, .25, 0, 0, 'brass');
+  k.put('ball', iron, 0, .73, 0, .32, .23, .32, 0, 0, 'iron');
+}
+
+// Both axes follow the local slope. The paving sits just above the
+// measured relief, leaving its height field and the walking path intact.
+function kerb(k: Workshop, x: number, z: number, yaw: number, w: number, d = .33, winter = false) {
+  const g = k.ground, dx = Math.cos(yaw), dz = Math.sin(yaw);
+  const at = (a: number, b: number) => g.heightAt(x + dx * a - dz * b, z + dz * a + dx * b);
+  const rise = at(w / 2, 0) - at(-w / 2, 0), fall = at(0, d / 2) - at(0, -d / 2);
+  const cap = d > 1 ? .057 : .132;
+  k.at(x, z, yaw);
+  k.put('box', winter ? 0xbcc3c4 : granite, 0, cap - .14, 0, Math.hypot(w, rise) - .018, .28, Math.hypot(d, fall),
+    Math.atan2(rise, w), -Math.atan2(fall, d), d > 1 ? 'ashlar' : 'limestone');
 }
 
 /** Dark recessed reveal, keyed arch and voussoirs at the existing entrance. */
@@ -32,9 +58,13 @@ function entrance(k: Workshop, face: number, radius: number, spring: number) {
   }
   for (const s of [-1, 1]) {
     const x = s * (radius + .21);
-    k.box(cream, x, spring / 2, face + .24, .72, spring, 1.13);
+    k.box(cream, x, spring / 2, face + .24, .72, spring, 1.13, 0, 'limestone');
     for (const y of [.54, spring]) k.box(stone, x, y, face + .34, 1.13, .48, 1.31);
     k.box(0x48372f, s * radius * .77, spring * .45, face + .33, radius * .43, spring * 1.1, .16, 0, 'timber');
+    for (const y of [.86, spring * .75]) {
+      k.box(iron, s * radius * .81, y, face + .45, radius * .38, .14, .08, 0, 'iron');
+      for (const u of [.65, .88]) k.put('ball', gilt, s * radius * u, y, face + .505, .09, .09, .055, 0, 0, 'brass');
+    }
   }
 }
 
@@ -44,7 +74,7 @@ function portico(k: Workshop, x: number, z: number, h: number, n: number) {
   for (let i = 0; i < 4; i++) k.box(stone, x, .61 - .21 * i, z + 4.65 + .46 * i, run + 4.7, .44, .71, 0, 'ashlar');
   for (let i = 0; i < n; i++) {
     const u = x - run * .5 + i * 3.84;
-    k.put('coat', cream, u, h * .5, z + 3, 1.68, h - 1.2, 1.68);
+    k.put('coat', cream, u, h * .5, z + 3, 1.68, h - 1.2, 1.68, 0, 0, 'limestone');
     for (const y of [1.05, h - .65]) {
       k.put('post', stone, u, y, z + 3, 1.86, .43, 1.86);
       k.box(cream, u, y > 2 ? y + .36 : y - .38, z + 3, 1.96, .39, 1.96);
@@ -61,7 +91,7 @@ function portico(k: Workshop, x: number, z: number, h: number, n: number) {
     k.box(cream, x + half / 2 * s, h + 2.89, z + 2.28, Math.hypot(half, 3.55) + .27, .53, 5.85, -s * Math.atan2(3.55, half));
     k.put('bronze', cream, x + s * 2.62, h + 2.36, z + 4.52, 4.8, .83, .51, -s * .15);
   }
-  k.put('post', gilt, x, h + 2.68, z + 4.58, 1.66, .27, 1.66, 0, Math.PI / 2);
+  k.put('post', gilt, x, h + 2.68, z + 4.58, 1.66, .27, 1.66, 0, Math.PI / 2, 'brass');
 }
 
 function admiralty(k: Workshop, b: Masonry['buildings'][number], winter: boolean) {
@@ -82,13 +112,14 @@ function admiralty(k: Workshop, b: Masonry['buildings'][number], winter: boolean
         const h = y === 3.64 ? 2.6 : y < 13 ? 4.26 : 1.28;
         // Recess the glazing behind the outer moulding and a projecting sill.
         k.box(0xb08858, x, y - .1, z + .08, 2.63, h + .62, .14);
-        k.box(cream, x, y, z + .09, 2.32, h + .39, .39);
-        k.box(stone, x, y - h * .5 - .17, z + .22, 2.59, .21, .74);
+        k.box(cream, x, y, z + .09, 2.32, h + .39, .2, 0, 'limestone');
+        for (const side of [-1, 1]) k.box(cream, x + side * 1.06, y, z + .28, .2, h + .32, .34, 0, 'limestone');
+        k.box(stone, x, y - h * .5 - .17, z + .22, 2.59, .21, .74, 0, 'limestone');
         const shutter = (i * 3 + Math.floor(y)) % 8 === 0;
-        k.box(shutter ? 0x754f39 : glass, x, y, z + .34, 1.92, h, .16, 0, shutter ? 'timber' : 'glass');
-        k.box(stone, x, y, z + .43, .09, h, .12);
-        if (!shutter && h > 3) k.box(stone, x, y - h * .17, z + .44, 1.92, .065, .11);
-        k.box(stone, x, y + h * .16, z + .44, 1.92, .11, .13);
+        k.box(shutter ? 0x754f39 : glass, x, y, z + .19, 1.92, h, .09, 0, shutter ? 'timber' : 'glass');
+        k.box(stone, x, y, z + .26, .09, h, .12, 0, 'timber');
+        if (!shutter && h > 3) k.box(stone, x, y - h * .17, z + .27, 1.92, .065, .11, 0, 'timber');
+        k.box(stone, x, y + h * .16, z + .27, 1.92, .11, .13, 0, 'timber');
         if (y < 13) k.box(cream, x, y + h / 2 + .24, z + .15, 2.64, .29, .88);
       }
       if (i % 5 === 1) k.box(cream, x + s * 2.36, 10.8, z + .18, .94, 9.26, .72);
@@ -105,10 +136,10 @@ function admiralty(k: Workshop, b: Masonry['buildings'][number], winter: boolean
   }
   entrance(k, z + 2.93, 4.93, 7.28);
   // Gilt ship silhouette, static like the monument and the sculpted frieze.
-  k.box(gilt, 0, 70.08, 0, 3.64, .47, .63);
+  k.box(gilt, 0, 70.08, 0, 3.64, .47, .63, 0, 'brass');
   for (let i = -1; i < 2; i++) {
-    k.box(gilt, i * 1.14, 71, 0, .12, 2.27, .1);
-    k.box(gilt, i * 1.14, 71 + .09 * i, 0, .86, .78, .15, .13);
+    k.box(gilt, i * 1.14, 71, 0, .12, 2.27, .1, 0, 'brass');
+    k.box(gilt, i * 1.14, 71 + .09 * i, 0, .86, .78, .15, .13, 'brass');
   }
 }
 
@@ -119,11 +150,11 @@ function monument(k: Workshop, winter: boolean) {
   k.at(p.x, p.z, -1.79);
   k.box(granite, 0, .14, 0, 12.6, .62, 6.77);
   k.box(winter ? 0xd5dde5 : stone, 0, .47, 0, 12.32, .17, 6.53);
-  k.put('graniteWave', 0xa49181, 0, 0, 0, 1, 1, 1);
-  k.put('horseman', 0x32473e, 0, 0, 0, 1, 1, 1);
+  k.put('graniteWave', 0x99877b, 0, 0, 0, 1, 1, 1, 0, 0, 'granite');
+  k.put('horseman', 0x496158, 0, 0, 0, 1, 1, 1, 0, 0, 'patina');
 }
 
-function embankment(k: Workshop) {
+function embankment(k: Workshop, winter: boolean) {
   const g = k.ground;
   // Follow the southern edge of the same Neva mask used by buildWater.
   // The stone coping, lamp spacing and mooring bollards are U.
@@ -142,17 +173,19 @@ function embankment(k: Workshop) {
     const a = bank[i - 1]!, b = bank[i]!, dx = b.x - a.x, dz = b.z - a.z;
     const length = Math.hypot(dx, dz);
     if (length > 87) continue;
-    const n = Math.ceil(length / 3.8);
+    const n = Math.ceil(length / 3.8), yaw = Math.atan2(dz, dx);
     for (let j = 0; j < n; j++) {
       const t = (j + .5) / n, x = a.x + t * dx, z = a.z + t * dz;
-      k.at(x, z, Math.atan2(dz, dx));
+      k.at(x, z, yaw);
       k.box(j % 2 ? granite : 0x88786e, 0, -1.67, 0, length / n + .025, 4.73, 1.38, 0, 'ashlar');
-      k.box(stone, 0, .71, 0, length / n - .03, .28, 1.65);
+      k.box(stone, 0, .71, 0, length / n - .03, .28, 1.65, 0, 'limestone');
       if (j % 4 === 0) {
-        k.put('post', iron, 0, 1.02, 0, .31, .5, .31);
-        k.put('post', 0x454044, 0, 1.26, 0, .49, .11, .49);
-        k.put('post', 0x50474a, 0, .91, 0, .49, .12, .49);
+        k.put('post', iron, 0, 1.02, 0, .31, .5, .31, 0, 0, 'iron');
+        k.put('post', 0x454044, 0, 1.26, 0, .49, .11, .49, 0, 0, 'iron');
+        k.put('post', 0x50474a, 0, .91, 0, .49, .12, .49, 0, 0, 'iron');
       }
+      kerb(k, x - dz / length * 2.19, z + dx / length * 2.19, yaw, length / n, 3.03, winter);
+      kerb(k, x - dz / length * 3.86, z + dx / length * 3.86, yaw, length / n, .34, winter);
     }
     lamp(k, a.x - dz / length * 2.4, a.z + dx / length * 2.4, 4.1);
   }
@@ -170,7 +203,8 @@ function wing(k: Workshop, b: Masonry['buildings'][number], senate: boolean) {
     const x = -b.l / 2 + 2 + (j + .5) * pitch;
     for (let i = 0; i < floors; i++) {
       const h = 2.9 + i * 5 + (b.h - floors * 5) * .5;
-      k.box(stone, x, h, z + .12, .087, 2.67, .16);
+      k.box(glass, x, h, z + .112, 1.19, 2.59, .036, 0, 'glass');
+      k.box(stone, x, h, z + .155, .087, 2.67, .16, 0, 'timber');
       k.box(stone, x, h + .39, z + .11, 1.26, .096, .24);
       k.box(cream, x, h - 1.58, z + .12, 2.19, .29, .69);
     }
@@ -191,13 +225,17 @@ export function petersburg(k: Workshop, m: Masonry, winter: boolean): void {
     if (b.name === 'Адмиралтейство, западный корпус') wing(k, b, false);
     if (b.name === 'Колокольня Петропавловского собора') {
       k.at(b.x, b.z, b.yaw);
-      k.put('ball', gilt, 0, b.h - 1.1, 0, 1.89, 1.95, 1.89);
-      k.box(gilt, 0, b.h + 1.4, 0, .29, 4.31, .27);
-      k.box(gilt, 0, b.h + 2.31, 0, 2.41, .28, .27);
+      k.put('ball', gilt, 0, b.h - 1.1, 0, 1.89, 1.95, 1.89, 0, 0, 'brass');
+      k.box(gilt, 0, b.h + 1.4, 0, .29, 4.31, .27, 0, 'brass');
+      k.box(gilt, 0, b.h + 2.31, 0, 2.41, .28, .27, 0, 'brass');
     }
   }
   monument(k, winter);
-  embankment(k);
+  embankment(k, winter);
+  for (const s of [-1, 1]) {
+    for (let i = 0; i < 56; i++) kerb(k, 52 + s * 6.06, 35 + i * 1.86, Math.PI / 2, 1.86, .32, winter);
+    for (let i = 0; i < 7; i++) bollard(k, 52 + s * 6.42, 94 - i * 8);
+  }
   for (let i = 0; i < 4; i++) for (const s of [-1, 1]) lamp(k, 52 + s * 7.98, 101 - i * 20);
   for (let i = 0; i < 5; i++) lamp(k, -334 + 17 * i, 55 - 4 * i);
 }
@@ -222,9 +260,9 @@ function spasskaya(k: Workshop, t: Masonry['towers'][number]) {
     const h = H + T * .26;
     for (let i = 0; i < 12; i++) {
       const a = i * Math.PI / 6;
-      k.box(gilt, -3.18 * Math.sin(a), h + 3.18 * Math.cos(a), 5.99, .146, .56, .11, a);
+      k.box(gilt, -3.18 * Math.sin(a), h + 3.18 * Math.cos(a), 5.99, .146, .56, .11, a, 'brass');
     }
-    k.put('post', gilt, 0, h, 6.03, .42, .17, .42, 0, Math.PI / 2);
+    k.put('post', gilt, 0, h, 6.03, .42, .17, .42, 0, Math.PI / 2, 'brass');
   }
 }
 
@@ -239,7 +277,8 @@ function shutters(k: Workshop, p: NonNullable<Masonry['buildings'][number]['poly
   const g = k.ground, r = length / 2;
   let y = g.heightAt(cx, cz);
   for (let i = 0; i < 8; i++) y = Math.min(y, g.heightAt(cx + r * Math.cos(i * Math.PI / 4), cz + r * Math.sin(i * Math.PI / 4)));
-  k.at(cx, cz, Math.atan2(a.z - b.z, a.x - b.x), y - .15);
+  const yaw = Math.atan2(a.z - b.z, a.x - b.x);
+  k.at(cx, cz, yaw, y - .15);
   const z = width / 2;
   k.box(stone, 0, 4.58, z + .23, length, .26, .63);
   for (let i = 0; i < nb; i++) {
@@ -248,13 +287,26 @@ function shutters(k: Workshop, p: NonNullable<Masonry['buildings'][number]['poly
     k.box(cream, x - stride / 2, 2.76, z + .17, 1.08, .31, .83);
     k.box(granite, x - stride / 2, .36, z + .17, .99, .56, .77);
     for (const s of [-1, 1]) k.box(0x805438, x + 1.21 * s, 1.43, z + .26, .44, 2.75, .13, 0, 'timber');
+    if (i % 6 === 1) {
+      k.box(iron, x, 4.7, z + .63, .068, .085, 1.32, 0, 'iron');
+      k.box(iron, x, 4.54, z + 1.18, .049, .36, .049, 0, 'iron');
+      lantern(k, x, 3.74, z + 1.18);
+    }
     if (i % 4 === 0) {
       for (let j = 0; j < 7; j++) k.put('box', j % 2 ? 0xb44e2e : 0xd7be92,
         x + (j - 3) * .54, 3.35, z + 1.45, .54, .089, 2.97, 0, .33);
-      for (const s of [-1, 1]) k.box(0x59311e, x + s * 1.73, 1.48, z + 2.71, .11, 3.06, .11);
+      for (const s of [-1, 1]) k.box(0x59311e, x + s * 1.73, 1.48, z + 2.71, .11, 3.06, .11, 0, 'timber');
       k.box(0x86523c, x, .65, z + 1.63, 2.69, 1.24, .84, 0, 'timber');
       for (let j = 0; j < 4; j++) k.put('post', j % 2 ? 0xc99760 : 0xb26139, x + j * .56 - .84, 1.46, z + 1.62, .51, .41, .51);
     }
+  }
+  // Uninterrupted access to the arcade from the open side of the square.
+  const ux = Math.cos(yaw), uz = Math.sin(yaw);
+  for (let i = 0; i < nb * 2; i++) {
+    const u = (i + .5) * stride * .5 - length * .5;
+    const x = cx + ux * u - uz * (z + 3.45), pz = cz + uz * u + ux * (z + 3.45);
+    kerb(k, x, pz, yaw, stride * .5);
+    if (i % 8 === 3) bollard(k, x - uz * .49, pz + ux * .49);
   }
 }
 
@@ -269,17 +321,17 @@ export function moscow(k: Workshop, m: Masonry, manors: City['manors']): void {
     k.at(x, z, Math.atan2(-p.nx, p.nz));
     for (const s of [-1, 1]) {
       k.put('post', granite, s * 1.94, .21, -.78, .4, 1.02, .4);
-      k.put('ball', iron, s * 1.94, .73, -.78, .41, .19, .41);
+      k.put('ball', iron, s * 1.94, .73, -.78, .41, .19, .41, 0, 0, 'iron');
       k.box(stone, s * 2.39, 1.69, -.35, .62, 4.13, .56, 0, 'ashlar');
       k.box(cream, s * 2.39, 3.63, -.35, .95, .22, .94);
       k.put('post', granite, s * 2.39, 3.86, -.35, .5, .36, .5);
       k.put('bronze', stone, s * 2.39, 4.13, -.35, .71, .76, .71);
       for (let i = 0; i < 19; i++) {
         const u = s * (3 + .26 * i);
-        k.box(iron, u, .99, -.25, .044, 2.23, .07);
-        k.put('cone', gilt, u, 2.17, -.25, .09, .17, .09);
+        k.box(iron, u, .99, -.25, .044, 2.23, .07, 0, 'iron');
+        k.put('cone', gilt, u, 2.17, -.25, .09, .17, .09, 0, 0, 'brass');
       }
-      for (const y of [.58, 1.87]) k.box(iron, s * 5.36, y, -.25, 4.97, .074, .063);
+      for (const y of [.58, 1.87]) k.box(iron, s * 5.36, y, -.25, 4.97, .074, .063, 0, 'iron');
     }
   }
 }

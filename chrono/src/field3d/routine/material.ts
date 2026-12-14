@@ -6,7 +6,9 @@ import { CHARACTER_GLSL } from '../shared/finish';
 
 const vertexShader = /* glsl */ `
 attribute float bone, part;
-attribute vec3 aHue, aTrim, aPaint;
+attribute vec3 aTrim, aPaint;
+attribute vec4 aHue;  // coat dye and cut
+attribute vec4 aMood; // gaze, nod, breath, pause
 attribute vec4 aPlace; // east, height, south, bearing in radians
 attribute vec4 aPose;  // phase (cycles), stride in local metres, gesture (negative for a load), height ratio
 varying vec3 vWorld, vNorm;
@@ -20,32 +22,38 @@ mat2 bearing(float a) { return mat2(cos(a),sin(a),-sin(a),cos(a)); }
 ${WALK_GLSL}
 void main() {
   vec3 p=position,n=normal;
-  float phase=aPose.x*6.2831853, stride=aPose.y, gesture=max(aPose.z,0.);
-  float reach=cos(phase), stepCycle=reach*stride;
-  float dip=pelvisDip(stride,reach);
-  float rest=stride==0. ? sin(phase+.6) : 0.;
+  float phase=aPose.x*6.2831853, stride=aPose.y*(1.-aMood.w), gesture=max(aPose.z,0.);
+  vec2 beat=vec2(cos(phase),sin(phase))*stride;
+  float dip=pelvisDip(stride,cos(phase));
+  float rest=aPose.y==0. ? sin(phase*.56+.6) : aMood.w*.6;
   if (bone==${B.head}.0) {
-    // A nod on the forward beat of the hand.
-    float nod=sin(phase*1.7)*.08*gesture;
+    if (part==${P.headgear}.0 || part==${P.belts}.0) {
+      p.xz*=1.+.16*aHue.w;
+      p.y+=max(0.,p.y-1.66)*aHue.w*.39;
+    }
+    float nod=aMood.y-.021*beat.x;
     p=swing(p,vec3(${JOINT.neck}),nod);
     n=swing(n,vec3(0.),nod);
-    mat2 look=bearing(sin(phase*.52)*(stride>0.?.064:.215));
+    mat2 look=bearing(aMood.x);
     p.xz=look*p.xz; n.xz=look*n.xz;
   } else if (stepLeg(p,n,bone,aPose.x,stride,dip)) {
     float ankleWeight=1.-smoothstep(.08,.9,p.y);
     float side=sign(p.x);
     // Feet close to the line of travel, an uneven stance at rest.
-    p.x+=side*ankleWeight*(stride>0.?-.037:.026);
-    if (stride==0.) p.z+=side*ankleWeight*.075*sin(aPlace.x);
+    p.x+=side*ankleWeight*(aPose.y>0.?-.037:.026);
+    if (aPose.y==0.) p.z+=side*ankleWeight*.075*sin(aPlace.x);
   } else if (bone>=${B.upperArmL}.0&&bone<=${B.foreArmR}.0) {
     bool left=bone==${B.upperArmL}.0||bone==${B.foreArmL}.0;
     float raise=left?0.:gesture*(.7+.3*sin(phase*1.7));
-    float arm=stepCycle*(left?-.205:(aPose.z<0.?.042:.205))+.032*rest+raise*.63;
-    float elbow=bone==${B.foreArmL}.0||bone==${B.foreArmR}.0?.17+.06*abs(stepCycle)+raise*.92:0.;
+    bool loaded=!left && aPose.z<0.;
+    float arm=(beat.x+.27*beat.y)*(left?-.19:(loaded?.047:.19))+.04*rest+raise*.63;
+    float flex=loaded?.092:.214+(left?-1.:1.)*(.052*beat.x+.084*beat.y)+raise*.92;
+    float elbow=bone==${B.foreArmL}.0||bone==${B.foreArmR}.0?flex:0.;
     p=swing(swing(p,vec3(${JOINT.elbowL}),elbow),vec3(${JOINT.shoulderL}),arm);
     n=swing(n,vec3(0.),elbow+arm);
   } else if (bone==${B.tails}.0) {
-    p.z+=.058*stepCycle*(1.-p.y)*clamp(3.*p.x,-1.,1.);
+    p.z+=(.057*beat.x-.026*beat.y)*(1.-p.y)*clamp(3.*p.x,-1.,1.);
+    if (part==${P.coat}.0) p.y+=.23*aHue.w*max(0.,.9-p.y);
   } else if (bone==${B.neck}.0||bone==${B.hhead}.0) {
     float dip=-.10-.13*sin(phase);
     p=swing(p,vec3(0.,1.26,-.58),dip);
@@ -53,11 +61,8 @@ void main() {
   } else if (bone==${B.body}.0) p.x*=1.+.014*sin(phase*2.2);
   else if (bone==${B.tail}.0) p.x+=.22*sin(phase*3.)*(1.42-p.y);
   if (bone!=${B.root}.0 && (bone<=${B.foreArmR}.0 || bone==${B.tails}.0)) {
-    float upper=smoothstep(.42,1.03,p.y);
-    mat2 twist=bearing(-.069*stepCycle*upper);
-    p.xz=twist*p.xz; n.xz=twist*n.xz;
-    p.x+=upper*(.023*sin(phase)*stride+.021*rest);
-    p.z-=upper*(p.y-.91)*(.051*stride+.018*rest);
+    float lean=-.051*stride-.048*gesture-.024*rest+.033*aHue.w;
+    balanceBody(p,n,beat,aMood.z,.031*rest,lean);
   }
   p.y-=dip;
   mat2 yaw=bearing(aPlace.w);
@@ -65,7 +70,7 @@ void main() {
   vWorld=p*aPose.w+aPlace.xyz;
   vNorm=n;
   vec3 c=aPaint;
-  if (part==${P.coat}.0) c=aHue;
+  if (part==${P.coat}.0) c=aHue.rgb;
   if (part==${P.trousers}.0 || part==${P.belts}.0 || part==${P.headgear}.0 && bone==${B.head}.0 && aPose.w<1.) c=aTrim;
   vColour=vec4(c, part==${P.hide}.0?1.:0.);
   gl_Position=projectionMatrix*viewMatrix*vec4(vWorld,1.);

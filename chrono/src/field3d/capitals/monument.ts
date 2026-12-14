@@ -35,9 +35,9 @@ export function graniteWave() {
     const end = (profile.length - 1) * 10;
     triangles.push(0, i, i + 1, end, end + i + 1, end + i);
   }
-  const stone = mesh(vertices, triangles).toNonIndexed();
-  stone.computeVertexNormals();
-  return stone;
+  // Share the contour normals across faces so the polished granite rolls
+  // into the lip. The shader supplies the shallow fractures in the stone.
+  return mesh(vertices, triangles);
 }
 
 type Ring = [number, number, number, number, number?];

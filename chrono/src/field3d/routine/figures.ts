@@ -36,6 +36,9 @@ export function person(dress: boolean, load: boolean) {
     for (const h of [.15,.2]) b.cyl(.345, .344, .014, [0,h,0], B.tails, P.cuffs, 18);
     b.box(.32,.69,.018,[0,.61,-.249], B.tails,P.cloth,[.76,1],.203);
     for (const y of [.30,.34]) b.box(.316,.016,.019,[0,y,-.252+(y-.61)*.206],B.tails,P.collar,[1,1],.203);
+    // The shawl falls to a point behind the crossed front.
+    b.lathe([[1.245,.2,.141],[1.377,.226,.141],[1.428,.187,.119],[1.465,.09,.085]],0,B.torso,load?P.cuffs:P.cloth,12,false,false);
+    b.box(.047,.306,.022,[0,1.161,.134],B.torso,load?P.cuffs:P.cloth,[6.85,1],.038);
     b.ell([0,1.663,.017],[.113,.096,.123], B.head, P.headgear, 14,7);
     b.ell([0,1.586,.075],[.116,.129,.06], B.head, P.headgear);
     for (const s of [-1,1]) {
@@ -52,6 +55,10 @@ export function person(dress: boolean, load: boolean) {
     for (const s of [-1,1]) b.ell([s*.071,1.62,-.019],[.02,.056,.044],B.head,P.plume,8,4);
     b.ell([0,1.484,-.048],[.067,.077,.051],B.head,P.plume);
     b.cyl(.102,.085,.056,[0,1.454,0],B.torso,P.cloth);
+    for (const side of [-1,1]) {
+      b.box(.041,.32,.019,[side*.073,1.241,-.117],B.torso,P.coat,[1.49,1],.024,-.34*side,-.27*side);
+      b.box(.042,.22,.012,[.151+side*.019,.892,-.109],B.tails,P.belts,[1.26,1],.25,-.4,side*.17);
+    }
     for (let k=0;k<5;k++) b.ell([.044,1.079+.069*k,-.122],[.01,.01,.012],B.torso,P.metal,6,4);
   }
   if (load) {

@@ -2,6 +2,7 @@
    host scene. No reflection camera, textures, clock loop or network. The scene owns disposal.
    Surfaces are reconstructions (U): neither rainfall nor the water level is a historical claim. */
 import * as THREE from 'three';
+import { NOISE_GLSL } from './finish';
 import { buildLanterns, type Frontages } from './lanterns';
 
 export function surfaceWeather() {
@@ -27,17 +28,7 @@ type Weather = ReturnType<typeof surfaceWeather>;
  * Coordinates and distance to bank in metres. The clock must be the scene's own.
  * The stone sample packs reflectance, pooled water and the face gradient in xyzw. */
 export const SURFACE_GLSL = /* glsl */ `
-  float surfHash(vec2 p) {
-    vec3 q = fract(p.xyx * vec3(.1031,.1030,.0973));
-    q += dot(q,q.yzx+33.33);
-    return fract((q.x+q.y)*q.z);
-  }
-  float surfNoise(vec2 p) {
-    vec2 a=floor(p), f=fract(p);
-    f=f*f*(3.-2.*f);
-    return mix(mix(surfHash(a),surfHash(a+vec2(1,0)),f.x),
-               mix(surfHash(a+vec2(0,1)),surfHash(a+1.),f.x),f.y);
-  }
+  ${NOISE_GLSL}
   vec4 pavingSample(vec2 st) {
     vec2 footprint=fwidth(st);
     float detail=1.-smoothstep(.034,.34,max(footprint.x,footprint.y));
@@ -69,7 +60,24 @@ export const SURFACE_GLSL = /* glsl */ `
     float coarse=1.-smoothstep(.19,.96,span), fine=1.-smoothstep(.04,.29,span);
     float rip=sin(24.*st.y+6.*st.x+wave*5.-seconds)*fine;
     curl+=.12*sin(36.*st.x+9.*st.y-2.*seconds+curl*11.)*fine;
-    return vec2(wave*.14+curl*.05, wave*.17*coarse+curl*.26+.028*rip)*vec2(coarse,coarse);
+    // Crossing wave trains travel at different phase speeds. The slope of
+    // each long wave persists after the short capillary pattern filters out.
+    vec2 slope=vec2(wave*.14+curl*.05, wave*.17*coarse+curl*.26+.028*rip)*coarse;
+    float a=cos(dot(worldXZ,vec2(.85,.37))-seconds*1.24);
+    float b=cos(dot(worldXZ,vec2(-.67,.58))-seconds*.83);
+    slope-=(a*vec2(.044,.019)+b*vec2(-.021,.018))*(1.-smoothstep(.6,4.5,span));
+    return slope;
+  }
+  // Schlick for a water/air interface, plus the diffuse sky contribution
+  // from wavelets too small to resolve at grazing incidence.
+  float waterFresnel(float ndv) {
+    float edge=1.-clamp(ndv,0.,1.);
+    float f=edge*edge;
+    return .021+.979*f*f*edge;
+  }
+  float waterGlint(float facing) {
+    float s=clamp(facing,0.,1.);
+    return 2.1*pow(s,480.)+.32*pow(s,46.);
   }
   float foamEdge(float distanceFromBank, float foamNoise) {
     float d=distanceFromBank;
@@ -152,8 +160,12 @@ export function stoneMaterial(color: THREE.ColorRepresentation, parapet?: number
     diffuseColor.rgb*=(.76+.29*surfNoise(surfPos.xz*.22+surfPos.y*.15))*(.80+.35*stain);
     diffuseColor.rgb*=.58+.42*smoothstep(-1.1,5.1,surfPos.y+1.33*stain);
     diffuseColor.rgb*=mix(vec3(.66,.69,.59),vec3(1.),smoothstep(-2.,.66,surfPos.y+wear));
+    // Surface crust is bleached on the exposed ashlar. The darker,
+    // sheltered streaks and water line keep a smoother film.
+    float patina=(1.-smoothstep(.05,1.8,surfPos.y+stain))*.35 + .17*(1.-stain);
+    diffuseColor.rgb*=mix(vec3(.89,.94,.93),vec3(1.09,1.04,.95),stain);
     ${coping}
-  `, normal: /* glsl */ `
+  `, polish: 'roughnessFactor=clamp(.9-patina+.10*(grit-.5)*relief,.38,.98);', normal: /* glsl */ `
     // Worn chamfer on each block, lit from the same side as its wall.
     vec2 lip=(fract(block)-.5)*(1.-smoothstep(vec2(.0),vec2(.034),inset))*.52;
     lip=(lip+(grit-.5)*vec2(.08,-.06))*relief;
@@ -172,9 +184,13 @@ export function paintedMaterial(): THREE.MeshStandardMaterial {
     float streak=surfNoise(st*vec2(3.4,.34));
     float wash=surfNoise(st*.94+.18*streak);
     float glaze=1.-smoothstep(.055,.17,diffuseColor.r);
+    float fleck=(surfNoise(st*17.)-.5)*(1.-smoothstep(.018,.11,length(fwidth(st))));
+    diffuseColor.rgb*=1.+.16*fleck*(1.-glaze);
     diffuseColor.rgb*=.76+.21*streak+.22*wash;
     diffuseColor.rgb*=.56+.44*smoothstep(-.4,3.1,surfPos.y+wash);
-  `, polish: 'roughnessFactor-=.44*glaze;', reflection: /* glsl */ `
+  `, polish: 'roughnessFactor=mix(.87+.12*fleck,.19,glaze);',
+    normal: `normal=normalize(normal+mat3(viewMatrix)*vec3(fleck,streak-.5,0.)*(.06-.046*glaze));`,
+    reflection: /* glsl */ `
     vec3 gaze=normalize(vViewPosition);
     vec3 reflected=inverseTransformDirection(reflect(-gaze,normal),viewMatrix);
     float edge=1.-max(0.,dot(gaze,normal));
@@ -189,8 +205,10 @@ export function woodMaterial(color: THREE.ColorRepresentation): THREE.MeshStanda
     float grain=st.x+surfNoise(st*vec2(2.,.47))*.046;
     float strand=surfNoise(vec2(grain*83.,st.y*.94));
     float plank=surfHash(vec2(floor(st.x*5.),floor(st.y*.26)));
-    diffuseColor.rgb*=.73+.26*plank+mix(.13,.3*strand,1.-smoothstep(.01,.065,fwidth(grain)));
-  ` });
+    float cut=(strand-.5)*(1.-smoothstep(.01,.065,fwidth(grain)));
+    diffuseColor.rgb*=.86+.26*plank+.36*cut;
+  `, polish: 'roughnessFactor=clamp(.69+.24*cut+.12*plank,.48,.95);',
+    normal: 'normal=normalize(normal+mat3(viewMatrix)*vec3(.08*cut,.013*cut,-.08*cut));' });
 }
 
 const reach = 350, nearShore = 62, farShore = 137;
@@ -210,6 +228,10 @@ const quays = /* glsl */ `
   vec3 wall=mix(vec3(.24,.188,.135),vec3(.40,.345,.287),block);
   wall*=.44+.56*smoothstep(.2,3.,height);
   wall*=1.-.52*smoothstep(rim-5.,rim-3.,height);
+  // Break up the reflected quay into the dark windows of successive storeys.
+  vec2 bay=abs(fract(vec2(along/3.2,height/3.5))-.5);
+  float panes=1.-smoothstep(.11,.27,max(bay.x,bay.y*.72));
+  wall*=1.-.45*panes*smoothstep(1.,3.,height);
   sky=mix(sky,wall*surfLight,fade*towers);
 `;
 
@@ -218,8 +240,7 @@ const quays = /* glsl */ `
 function reflection(surface: 'moat' | 'river' | 'street') {
   return /* glsl */ `
   vec3 eye=normalize(vViewPosition);
-  float grazing=1.-clamp(dot(normal,eye),0.,1.);
-  float fresnel=grazing*grazing*grazing*grazing;
+  float fresnel=waterFresnel(dot(normal,eye));
   vec3 ray=inverseTransformDirection(reflect(-eye,normal),viewMatrix);
   vec3 horizon=mix(vec3(.61,.285,.14),vec3(.70,.74,.72),surfLight);
   vec3 sky=mix(horizon,vec3(.092,.246,.43),smoothstep(.0,.58,ray.y))*(.10+.9*surfLight);
@@ -231,9 +252,10 @@ function reflection(surface: 'moat' | 'river' | 'street') {
     sky=mix(vec3(.165,.126,.085)*surfLight,sky,smoothstep(roofs-.11,roofs+.09,ray.y));
   `}
   float lit=smoothstep(.0,.018,reflectedLight.directDiffuse.g);
-  float sparkle=pow(max(0.,dot(ray,surfSun)),240.)*lit*surfLight;
-  outgoingLight=mix(outgoingLight,sky+totalSpecular+sparkle*vec3(1.9,1.52,.95),
-                     reflectivityWet*(.15+.82*fresnel));
+  float sparkle=waterGlint(dot(ray,surfSun))*lit*surfLight;
+  float weight=reflectivityWet*(.105+.88*fresnel);
+  outgoingLight=mix(outgoingLight,sky+totalSpecular,weight)
+                + sparkle*vec3(.97,.83,.59)*weight;
   `;
 }
 
@@ -242,7 +264,15 @@ export function cobbleMaterial(weather: Weather, street = false): THREE.MeshStan
     tint: /* glsl */ `
       vec2 st=surfPos.xz;
       vec4 paving=pavingSample(st);
-      float puddle=surfWet*paving.y;
+      float pool=paving.y;
+      ${street ? `
+      // Parallel wheel tracks bend around the approach to the bridge.
+      float rut=abs(abs(st.x-.32*sin(st.y*.18))-.73);
+      float wear=(1.-smoothstep(.042,.163,rut))*smoothstep(6.,13.,st.y);
+      pool=max(pool,wear*smoothstep(.38,.72,surfNoise(st*vec2(1.4,.33))));
+      paving.x*=1.-.18*wear;
+      ` : ''}
+      float puddle=surfWet*pool;
       float damp=surfWet*.31+.69*puddle;
       // Occlusion and staining at the plinths of the shops and church.
       float plinth=${street ? 'max(abs(abs(st.x)-15.5),max(9.-st.y,st.y-86.))'
@@ -252,7 +282,7 @@ export function cobbleMaterial(weather: Weather, street = false): THREE.MeshStan
       diffuseColor.rgb*=mix(vec3(.83,.91,1.),vec3(1.08,1.,.91),smoothstep(.42,1.06,paving.x));
       float reflectivityWet=(.19*damp+.66*puddle)*(.53+.47*contact);
     `,
-    polish: 'roughnessFactor=mix(roughnessFactor,.16,damp);',
+    polish: 'roughnessFactor=mix(.9-.2*paving.x,.105,damp);',
     normal: /* glsl */ `
       vec2 slope=paving.zw*(1.-.96*puddle);
       slope+=sin(st.yx*vec2(18.,23.)+surfTime*2.1)*.019*puddle*
@@ -308,11 +338,13 @@ export function waterSurface(weather: Weather, perimeter: THREE.Vector2[], islan
       float rip=mix(surfNoise(flow*vec2(2.8,7.4)+eddy),.5,smoothstep(.09,.40,footprint));
       float shallows=1.-smoothstep(0.,2.4,surfBank);
       float froth=foamEdge(surfBank,.54*rip+.46*eddy);
-      vec2 wind=riverNormal(surfPos.xz,surfTime)*${island ? '.77' : '1.'};
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.14,.12,.073),.55*shallows)*(.59+.38*eddy+.24*rip);
+      vec2 wind=riverNormal(surfPos.xz,surfTime)*${island ? '.60' : '1.'}*(1.-.48*shallows);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.062,.055,.036),.64*shallows)*(.59+.38*eddy+.24*rip);
+      diffuseColor.rgb*=1.-.54*shallows;
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.7,.73,.63),froth*.84);
       float reflectivityWet=(.84+.16*eddy)*(1.-.26*shallows)*(1.-froth*.87);
     `,
+    polish: 'roughnessFactor=.105+.11*rip+.24*froth;',
     normal: /* glsl */ `
       normal=normalize(normal+mat3(viewMatrix)*vec3(wind.x,0.,wind.y));
     `,

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { stoneMaterial, woodMaterial } from '../shared/surfaces';
+import { Footings } from './footings';
 
 /**
  * Western front, looking down the nave towards −Z. Metres.
@@ -682,14 +683,31 @@ export function buildCathedral(parent: THREE.Group): (hour: number) => void {
           if (j > 0 && (j + k) % 3) {
             for (const t of sides) box(u + t * 1.1, y, .13, .61, 2.12, .11, k % 2 ? 0x5a685c : 0x795a42, wooden);
           }
-          box(u, y, .13, 1.47, 2.12, .12, 0x424440);
-          box(u, y, .23, .11, 2.15, .11, buff);
+          box(u, y, .13, 1.47, 2.12, .12, 0x393737);
+          box(u, y + .63, .196, 1.41, .76, .02, (j+k)%3 ? 0x626f77 : 0x766246);
+          for (const s of sides) box(u + s * .728, y, .205, .1, 2.18, .21, limestone);
+          box(u, y, .23, .088, 2.15, .11, buff);
           box(u, y + .23, .21, 1.45, .1, .1, buff);
           box(u, y - 1.11, .2, 1.79, .15, .28, trim);
         }
       }
     }
   }
+  // Stone piers and worn timber mooring posts follow the near quay. The
+  // passage between the posts and the cathedral stays open along its length.
+  frame(0, 0);
+  const feet = new Footings();
+  for (const z of [-93, -72, -51, -31, -9, 13, 37, 58, 79]) {
+    box(61.56, .46, z, 1.16, .96, .99, limestone, shell);
+    box(61.56, .944, z, 1.22, .118, 1.06, buff);
+    box(61.56, 1.034, z, 1.11, .084, .94, trim);
+    box(60.72, .105, z - .11, .53, .236, .53, shade);
+    box(60.72, .557, z - .11, .32, .76, .32, oak, wooden);
+    for (const y of [.28, .814]) box(60.72, y, z - .11, .347, .076, .347, 0x3a3430);
+    box(60.72, .698, z - .11, .137, .115, .757, 0x624633, wooden);
+    feet.shade(60.85, z, 1.57, 1.68);
+  }
+  feet.add(parent);
   // Instanced colour is multiplied by the geometry's vertex colour. Only the
   // uninstanced masonry needs a vertex attribute of its own.
   for (const b of batches) {

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import type { Ground } from '../ground';
 import type { Builder } from '../geometry';
 import { alignWinding } from '../shared/procession';
-import { SKIRT_STRIDE, STRIDE } from '../shared/walk';
+import { exchange, SKIRT_STRIDE, STRIDE } from '../shared/walk';
 import { contacts } from './contact';
 import { person, goods, dray } from './figures';
 import { streetMaterial } from './material';
@@ -20,7 +20,7 @@ const pi = Math.PI;
 type Actor = {
   right:number; forward:number; face:number; suit?:number; size?:number; speak?:number; carry?:boolean;
   // Pedestrians on the loop start a fraction of its length apart.
-  loop?:number; stride?:number;
+  loop?:number; stride?:number; pair?:number;
   daytimeOnly?:boolean;
 };
 const tint = (hex:number) => [(hex>>16)/255, ((hex>>8)&255)/255, (hex&255)/255];
@@ -52,10 +52,10 @@ export function buildRoutine(scene:THREE.Scene, g:Ground, id:string, light?:Reco
       geo.setAttribute(name,a);
       return a;
     };
-    const place=attr('aPlace',4), pose=attr('aPose',4), hue=attr('aHue',3), trim=attr('aTrim',3);
+    const place=attr('aPlace',4), pose=attr('aPose',4), mood=attr('aMood',4), hue=attr('aHue',4), trim=attr('aTrim',3);
     actors.forEach(({suit=0},i)=>{
       const [a,b]=suits[moscow?(suit+3)%suits.length:suit];
-      hue.set(tint(a),3*i);
+      hue.set([...tint(a),suit/3.5-1],4*i);
       trim.set(tint(b),3*i);
     });
     const mesh=new THREE.Mesh(geo,material!);
@@ -66,33 +66,49 @@ export function buildRoutine(scene:THREE.Scene, g:Ground, id:string, light?:Reco
       let n=0;
       // The nocturnal roster is a prefix, keeping the palette aligned.
       for (const actor of actors) {
-        const {suit=0,size=1,speak=0,loop,stride=STRIDE}=actor;
+        const {suit=0,size=1,speak=0,loop,stride=STRIDE,pair}=actor;
         if (actor.daytimeOnly&&!daytime) continue;
         let {right,forward,face}=actor;
-        let phase=(sec*.83+suit*1.32)/(2*pi);
+        const t=sec*(.8+.042*suit)+suit*2.26+right;
+        let phase=t/(2*pi), pause=0;
         if (loop!==undefined) {
           if (!daytime) continue;
           // Racetrack with round ends: turn naturally instead of reversing or
           // teleporting in view. The centre line stays clear at the entrance.
           const radius=1.33, straight=10, half=straight+pi*radius;
-          const progress=(sec*1.11+loop*2*half)%(2*half);
+          // Bounded variations in pace keep neighbours separated over many
+          // laps. Ease into a brief stop to look up the street, then rejoin.
+          let travel=sec*1.04+loop*2*half+.21*Math.sin(t*.81);
+          if (!actor.carry) {
+            const offset=THREE.MathUtils.euclideanModulo(travel-5.5+half,2*half)-half;
+            const d=Math.abs(offset), brake=Math.min(1.15,d);
+            const lag=brake-Math.max(0,brake-.45)**2/1.4;
+            travel-=Math.sign(offset)*lag*(1-THREE.MathUtils.smoothstep(d,1.15,6));
+            pause=1-THREE.MathUtils.smoothstep(d,.45,1.26);
+          }
+          const progress=THREE.MathUtils.euclideanModulo(travel,2*half);
           const leg=progress>=half?-1:1, along=progress%half;
           const bend=Math.max(0,along-straight)/radius;
-          right=leg*radius*Math.cos(bend);
+          right=leg*radius*Math.cos(bend)+(moscow?-.8:.86);
           forward=leg*(Math.min(along,straight)-straight/2+radius*Math.sin(bend))+15.3;
           face=(leg===1?0:pi)-bend;
-          phase=(sec*1.11+loop*2*half)/(size*stride);
+          phase=travel/(size*stride);
         }
         const x=start.x+right,z=start.z-forward*start.side;
         const yaw=moscow?pi-face:face;
         place.setXYZW(n,x,g.heightAt(x,z),z,yaw);
         const [rx,rz,offset]=footprint;
         shadows?.add(x-Math.sin(yaw)*offset,z+Math.cos(yaw)*offset,yaw,rx,rz);
-        pose.setXYZW(n,phase,loop===undefined?0:stride,actor.carry?-1:speak,size);
+        const cue=pair ? exchange(sec,pair) : Math.sin(t*.81);
+        const gesture=speak*Math.max(0,cue), listen=pair ? Math.max(0,-cue) : 0;
+        const look=.105*Math.sin(t*.73)+.042*Math.sin(t*1.32)-(moscow?.25:.16)*pause;
+        const nod=(listen*.12+gesture*.056)*Math.sin(3.9*t)+.023*Math.cos(t)+.31*pause;
+        mood.setXYZW(n,look,nod,Math.sin(t*1.69+.27*Math.cos(t*.61)),pause);
+        pose.setXYZW(n,phase,loop===undefined?0:stride,actor.carry?-1:gesture,size);
         n++;
       }
       geo.instanceCount=n;
-      place.needsUpdate=pose.needsUpdate=true;
+      place.needsUpdate=pose.needsUpdate=mood.needsUpdate=true;
     });
   }
   if (capital) {
@@ -103,15 +119,15 @@ export function buildRoutine(scene:THREE.Scene, g:Ground, id:string, light?:Reco
     batch(moscow?'Укладка вещей':'Хлебный лоток',goods(moscow),[{right:3.1,forward:5.9,face:.31,daytimeOnly:!moscow}],[1.43,.78,0]);
     batch('Горожане',person(false,false),[
       {right:-2.14,forward:5.56,face:-1.86,suit:0,speak:.89},
-      {right:moscow?2.55:2.06,forward:moscow?5.32:5.13,face:moscow?1.59:.91,suit:4,speak:.63,daytimeOnly:!moscow},
-      {right:-4.02,forward:11.6,face:1.33,suit:7,size:1.039,speak:1,daytimeOnly:true},
-      {right:3.93,forward:moscow?9.4:15,face:-1.86,suit:1,daytimeOnly:true},
+      {right:moscow?2.55:2.06,forward:moscow?5.32:5.13,face:moscow?.81:.65,suit:4,speak:.63,pair:1,daytimeOnly:!moscow},
+      {right:-4.02,forward:11.6,face:1.94,suit:7,size:1.039,speak:1,pair:2,daytimeOnly:true},
+      {right:3.93,forward:moscow?9.4:15,face:-2.32,suit:1,speak:.85,pair:3,daytimeOnly:true},
       ...(moscow?[.08,.7]:[.01,.36,.69]).map((loop,i)=>({right:0,forward:0,face:0,suit:2+i*2,loop})),
     ]);
     batch('В платках',person(true,false),[
-      {right:moscow?3.65:3.12,forward:6.67,face:pi+.47,suit:2,speak:1,size:.972,daytimeOnly:!moscow},
-      {right:-3.13,forward:11.1,face:-1.63,suit:6,size:.976,daytimeOnly:true},
-      {right:moscow?3.3:2.72,forward:moscow?8.63:14.1,face:.6,suit:1,size:.96,speak:.8,daytimeOnly:true},
+      {right:moscow?3.65:3.12,forward:6.67,face:pi+.62,suit:2,speak:1,pair:-1,size:.972,daytimeOnly:!moscow},
+      {right:-3.13,forward:11.1,face:-1.11,suit:6,size:.976,speak:.87,pair:-2,daytimeOnly:true},
+      {right:moscow?3.3:3.05,forward:moscow?8.63:14.1,face:.72,suit:1,size:.96,speak:.8,pair:-3,daytimeOnly:true},
       {right:0,forward:0,face:0,suit:0,loop:.21,stride:SKIRT_STRIDE,size:.98},
     ]);
     batch('С корзинами',person(true,true),[

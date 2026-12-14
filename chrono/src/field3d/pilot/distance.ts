@@ -40,7 +40,7 @@ export function buildQuarter(parent: THREE.Group, place: 'bastille' | 'cathedral
     if (cap) panel(b[0], b[1], b[2], b[3], color);
   }
 
-  function house(width: number, distant: boolean) {
+  function house(width: number, distant: boolean, end: number) {
     const wall = pick(walls), slate = pick(roofs);
     const w = width / 2, d = 4.1 + random(), floors = 2 + Math.floor(random() * 3);
     const h = 3.4 + floors * (2.85 + .34 * random()) + (distant ? 3 : 0);
@@ -66,12 +66,33 @@ export function buildQuarter(parent: THREE.Group, place: 'bastille' | 'cathedral
       front((a+b)/2, 2.16, d+1.4, b-a, .19, trim);
     }
     const bays = Math.floor(width / 2.48);
-    // Gables become visible across the river and through gaps in the rows.
-    for (const s of [-1, 1]) for (let k = 0; k < floors; k++) {
-      const u = s*(w+.01), v = s*(d-1.73), y = 3.87 + k*(h-3.4)/floors;
-      for (const z of [-v, v]) {
-        const a = z + .55*s, b = z - .55*s;
-        panel([u,y,a], [u,y,b], [u,y+1.85,b], [u,y+1.85,a], 0x4a4845, .5);
+    // Detail the exposed gable at each corner. The party walls within a
+    // row need no windows. Keep the distant trim in the same vertex batch.
+    if (end) {
+      function side(v: number, y: number, depth: number, width: number, height: number, color: number) {
+        const u = end * (w + depth), a = v + end * width / 2, b = v - end * width / 2;
+        panel([u,y,a], [u,y,b], [u,y+height,b], [u,y+height,a], color, .73);
+      }
+      side(0, 0, .05, d * 2, .53, 0x857667);
+      side(0, 3.07, .13, d * 2, .19, 0xe5d2b9);
+      side(0, h - .42, .1, d * 2, .22, 0x796c60);
+      side(0, h - .24, .15, d * 2, .24, 0xead9bd);
+      side(0, 0, .08, 1.94, 2.87, 0xbda485);
+      side(0, 0, .11, 1.62, 2.66, 0x523b2d);
+      side(0, 2.73, .18, 2.16, .18, 0xe2c39d);
+      for (const v of [1.72-d, d-1.72]) {
+        side(v, .69, .11, 1.73, 2.12, trim);
+        side(v, .85, .16, 1.52, 1.77, 0x4a4845);
+        side(v, .71, .2, .09, 2.05, trim);
+        for (let k = 0; k < floors; k++) {
+          const y = 3.87 + k * (h - 3.4) / floors;
+          side(v, y, .05, 1.25, 1.88, 0x383c42);
+          side(v, y + 1.12, .07, 1.24, .76, 0x525f65);
+          side(v, y, .11, .084, 1.88, 0xd5c09c);
+          side(v, y + 1.12, .1, 1.25, .087, 0xd5c09c);
+          side(v, y - .15, .17, 1.58, .16, 0xe9cfab);
+          if (k % 2 === 0) for (const s of [-1, 1]) side(v + s * .963, y, .09, .559, 1.89, trim);
+        }
       }
     }
     for (let j = 0; j < bays; j++) {
@@ -106,7 +127,7 @@ export function buildQuarter(parent: THREE.Group, place: 'bastille' | 'cathedral
       const setback = random() * 1.4;
       x = x0 + (offset+size/2)*dx + setback*dz;
       z = z0 + (offset+size/2)*dz - setback*dx;
-      house(size-.04, distant);
+      house(size-.04, distant, i === 0 ? -1 : i === n-1 ? 1 : 0);
       offset += size;
     }
   }
@@ -145,7 +166,7 @@ export function buildQuarter(parent: THREE.Group, place: 'bastille' | 'cathedral
     // The two banks are kept open along the Seine, x=62..137.
     row(-57, 104, -53, -152);
     row(-47, -160, 47, -159);
-    row(49, -144, 50, -11);
+    row(50, -11, 49, -144); // shopfronts face east towards the water
     row(51, 114, -53, 114);
     row(158, -234, 155, 230);
     row(192, -245, 190, 248, true);

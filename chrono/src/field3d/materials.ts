@@ -20,7 +20,7 @@ float mn2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f)
 
 /** GLSL for the land's fragment shader, after AIR_GLSL (it reads the fog's floor): `landMaterial(base, p, h, n, woodK, d)` —
  *  `p` the point's x, z; `h` its height on the flat (the earth's curve added back); `n` the normal; `woodK` how much of it is a
- *  wood's floor. And `riverWater(w, d, lit)` — the colour of a river's surface at a point. Needs uSun, uSunColour, uSky, uEye. */
+ *  wood's floor. And `riverWater(w, d, lit, coverage)` — the colour of a river's surface at a point. Needs uSun, uSunColour, uSky, uEye. */
 export const LAND_MATERIAL_GLSL = /* glsl */ `
 ${NOISE}
 ${PILOT_SURFACES}
@@ -76,21 +76,21 @@ vec3 skyIn(vec3 r, vec2 from) {
   }
   return c;
 }
-vec3 riverWater(vec3 w, float d, float lit) {
+vec3 riverWater(vec3 w, float d, float lit, float coverage) {
   vec2 q = w.xz;
   /* a slow ripple close by, dying away into a still mirror far off */
   float near = 1.0 - smoothstep(30.0, 700.0, d);
-  vec2 g = riverNormal(q, uWaterTime) * near;
+  float bank = 1. - smoothstep(.42, .95, coverage);
+  vec2 g = riverNormal(q, uWaterTime) * near * (1. - .55*bank);
   vec3 n = normalize(vec3(g.x, 1.0, g.y));
   vec3 v = normalize(w - uEye);
   vec3 r = reflect(v, n); r.y = abs(r.y);
   /* Fresnel, a little stronger than glass-smooth water's: a river seen from a height reads as a band of the sky's light */
-  float cosi = max(dot(-v, n), 0.0), F = 0.05 + 0.95 * pow(1.0 - cosi, 3.5);
+  float F = waterFresnel(dot(-v,n));
   /* the river's own body: dark, a little green-brown, lit by the sky above it */
   vec3 body = vec3(0.12, 0.15, 0.14) * (uSky * 1.1 + uSunColour * 0.25 * max(uSun.y, 0.0));
-  float s = max(dot(r, uSun), 0.0);
-  vec3 c = mix(body, skyIn(r, q) * 0.95, F) + uSunColour * lit * (pow(s, 900.0) * 5.0 + pow(s, 60.0) * 0.18) * (0.3 + 0.7 * near);
-  return c;
+  vec3 c = mix(body, skyIn(r,q), F) * (1. - bank*.39);
+  return c + uSunColour * lit * waterGlint(dot(r,uSun)) * (.22 + .78*near) * (1.-.62*bank);
 }`;
 
 /** GLSL for the works' fragment shader (walls, towers, houses, roofs), after its own declarations of uHRect and AIR_GLSL:
@@ -107,7 +107,7 @@ float groundUnder(vec2 xz) {
   float h = f.x + f.y < 1.0 ? h00 + (h10 - h00) * f.x + (h01 - h00) * f.y : h11 + (h01 - h11) * (1.0 - f.x) + (h10 - h11) * (1.0 - f.y);
   return h - uCurve * dot(xz, xz);
 }
-vec3 weathered(vec3 c, vec3 n, vec3 w, float kind, float d) {
+vec3 weathered(vec3 c, inout vec3 n, vec3 w, float kind, float d) {
   float near = 1.0 - smoothstep(40.0, 700.0, d);
   float up = w.y - groundUnder(w.xz);
   float wall = 1.0 - smoothstep(0.55, 0.85, abs(n.y));
@@ -124,6 +124,20 @@ vec3 weathered(vec3 c, vec3 n, vec3 w, float kind, float d) {
     c *= 0.9 + 0.12 * mn2(vec2(w.x * 3.1 - w.z * 2.3, w.y * 9.0)) * near;
   }
   /* every surface: a breath of variation over the building, so two walls of one kind are not one paint */
+  // A grazing highlight breaks up on hewn timber and lime mortar. Taper
+  // grooves before their projected width falls below a pixel.
+  if (wall > .01 && d < 90. && kind > .5) {
+    vec3 tangent = normalize(vec3(-n.z,0.,n.x));
+    float along = dot(w,tangent);
+    bool logWall = kind < 2.5;
+    vec2 face = vec2(along,w.y);
+    float flake = mn2(face * (logWall ? vec2(2.1,22.) : vec2(7.,5.))) - .5;
+    float groove = fract(w.y/(logWall ? .24 : .32)) - .5;
+    float relief = (1.-smoothstep(24.,90.,d))*wall;
+    float slope = groove * smoothstep(.32,.49,abs(groove));
+    n = normalize(n + (tangent * flake*.125 + vec3(0.,slope*(logWall ? .78 : .29)+.08*flake,0.))*relief);
+    c *= 1.+relief*(.16*flake-.22*abs(slope));
+  }
   c *= 0.95 + 0.1 * mn2(w.xz * 0.045 + kind);
   return c;
 }
@@ -134,5 +148,5 @@ vec3 matt(vec3 c, vec3 n, vec3 w, float lit) {
   /* the foot of a wall sees less sky: the ground's own shade, half a metre to two */
   float ao = mix(0.72, 1.0, smoothstep(0.0, 2.2, up));
   vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5) * ao;
-  return c * (amb * 0.92 + uSunColour * sun * 0.88 * lit);
+  return c * (amb * .96 + (uSunColour * sun * .88 + edgeLight(n,w)) * lit);
 }`;

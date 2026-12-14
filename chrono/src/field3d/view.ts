@@ -123,6 +123,8 @@ export class FieldView {
   private readonly inspectBox = document.createElement('aside');
   private readonly readout = document.createElement('p');
   private readonly scene = new THREE.Scene();
+  private readonly fog = new THREE.FogExp2(0xadb8ca);
+  private seaLevelDensity = 0;
   protected readonly camera = new THREE.PerspectiveCamera(45, 1, 0.3, 70000);
   private ground: Ground | null = null;
   private shadow: ShadowMap | null = null;
@@ -250,6 +252,7 @@ export class FieldView {
     this.software = softwareRenderer(gl);
     this.gate = new FrameGate(gl, o.onFrame);
     this.o = o;
+    this.scene.fog = this.fog;
     this.minutes = o.minutes;
     this.sec = o.minutes * 60;
     /* a ground whose manifest says it has no recorded voice asks for none (no request for a file that is not there) */
@@ -528,7 +531,7 @@ export class FieldView {
         }
       }
       if (this.plan?.roads.length) {
-        const rg = buildRoads(g, this.plan.roads.map((r) => ({ pts: r.pts, width: r.id.startsWith('new') ? 12 : 8 }))), rm = roadMaterial(lightShared);
+        const rg = buildRoads(g, this.plan.roads.map((r) => ({ pts: r.pts, width: r.id.startsWith('new') ? 12 : 8 }))), rm = roadMaterial({ ...lightShared, uRainFilm: terrainUniforms.uRainFilm });
         const roads = new THREE.Mesh(rg, rm);
         roads.renderOrder = 1;
         this.scene.add(roads);
@@ -619,7 +622,16 @@ export class FieldView {
     const air = airOf(this.sunNow, { smoke: this.airNow.smoke, haze: this.airNow.haze, rain: this.airNow.rain, fire: this.fireNow.k });
     if (this.terrainMat) this.terrainMat.uniforms.uRainFilm!.value = Math.min(1, Math.max(0, this.airNow.rain));
     this.lightNow = air;
-    crowd.light(this.sunNow, air.sky, air.bounce, air.fog, 0.00011);
+    // Distances are metres. The shorter urban sightlines need more separation
+    // than the kilometres of open land. Recorded valley fog remains a separate layer.
+    const winter = b.id === 'senate-1825';
+    const density = winter ? .00074 : b.id === 'moscow' || b.id === 'smolensk' ? .00055
+      : b.id === 'petersburg' ? .0004 : b.id === 'austerlitz' ? .00029 : .00023;
+    this.seaLevelDensity = density * (1 + 1.35 * this.airNow.rain + .76 * this.airNow.smoke + .44 * this.airNow.haze);
+    // A snow field returns a much cooler, brighter fill to the underside of forms.
+    if (winter) air.bounce.lerp(air.sky, .68);
+    this.fog.color.copy(air.fog);
+    crowd.light(this.sunNow, air.sky, air.bounce, this.fog.color, this.seaLevelDensity);
     (crowd.uniforms.uSunColour!.value as THREE.Color).copy(air.sunColour);
     (crowd.uniforms.uFarAir!.value as THREE.Color).copy(air.far);
     (crowd.uniforms.uFire!.value as THREE.Vector4).set(this.fireNow.x, this.fireNow.z, this.fireNow.r, this.fireNow.k * (0.3 + 0.7 * air.night));
@@ -746,7 +758,10 @@ export class FieldView {
         + haze.z * haze.x * Math.exp(-Math.max(-3, (flat - haze.w) / haze.y)) * 1500;
       this.sky.veil(1 - Math.exp(-inside), (mist.z >= haze.z ? crowd.uniforms.uMistColour!.value : crowd.uniforms.uHazeColour!.value) as THREE.Color);
     }
-    crowd.uniforms.uFogDensity!.value = 0.00012 * (1 + 2.2 * (this.airNow?.rain ?? 0)) * (1 - 0.7 * Math.min(1, Math.max(0, (above - 200) / 3500)));
+    // The aerial camera moves above the boundary layer. Share the depth
+    // falloff between Three materials and the custom directional air shader.
+    this.fog.density = .000065 + (this.seaLevelDensity - .000065) * Math.exp(-Math.max(0, above - 25) / 815);
+    crowd.uniforms.uFogDensity!.value = this.fog.density;
     {
       /* the town's fire on the low sky, in its direction from the eye; fainter from far off and by day */
       const f = this.fireNow, cp = this.camera.position, dx = f.x - cp.x, dz = f.z - cp.z, dd = Math.hypot(dx, dz) || 1;
@@ -804,7 +819,7 @@ export class FieldView {
   private castShadows(r: THREE.WebGLRenderer, above: number): void {
     const sh = this.sunShadow, crowd = this.crowd, sun = this.sunNow;
     if (!sh || !crowd || !this.ground) return;
-    const now = this.airNow, k = Math.min(1, Math.max(0, (sun.y + 0.005) / 0.04)) * (1 - 0.85 * (now?.rain ?? 0)) * (1 - 0.5 * (now?.smoke ?? 0)) * 0.92;
+    const now = this.airNow, k = Math.min(1, Math.max(0, (sun.y + 0.005) / 0.04)) * (1 - 0.85 * (now?.rain ?? 0)) * (1 - 0.5 * (now?.smoke ?? 0)) * 0.82;
     /* at a man's height the square lies ahead of him; from the air it lies round what the camera looks at */
     const cp = this.camera.position, c = this.tmpV;
     let R: number;

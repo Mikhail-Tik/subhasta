@@ -1663,8 +1663,9 @@ function cityMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMater
         vec3 n = normalize(vN), c = vC;
         if (!gl_FrontFacing) n = -n;
         float d = length(vW - uEye);
-        c = weathered(c, n, vW, vK, d);
+        // Project wall courses using the geometric normal, before adding relief.
         c = aged(c, n, vW, vK, vWood, d, vUp);
+        c = weathered(c, n, vW, vK, d);
         /* soot and char: the wood goes black, the stone sooted from the windows up */
         float charK = vWood > 0.5 ? smoothstep(0.08, 0.6, vB) : 0.7 * smoothstep(0.15, 0.8, vB) * (0.45 + 0.55 * smoothstep(0.2, 0.9, vUp));
         /* a burnt stone house: soot in plumes up the face from the windows the fire came out of */
@@ -1689,7 +1690,12 @@ function cityMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMater
         if (pane && d < 300.) {
           vec3 ray = reflect((vW-uEye)/max(.001,d),n);
           float reflected = smoothstep(-.12,.24,ray.y) * (1.-smoothstep(110.,300.,d));
-          col = mix(col,mix(uFog,uSky,.62),.34*reflected);
+          vec2 face = vec2(dot(vW.xz,normalize(vec2(-n.z,n.x))), vW.y);
+          vec2 paneUV = abs(fract(face*vec2(2.25,1.72))-.5);
+          float frame = smoothstep(.40,.49,max(paneUV.x,paneUV.y)) * (1.-smoothstep(24.,68.,d));
+          float gleam = pow(max(dot(ray,uSun),0.),104.)*lit;
+          col = mix(col,mix(uFog,uSky,.62),.43*reflected);
+          col = mix(col + uSunColour*.55*gleam, uSky*.62, .68*frame);
         }
         /* a candle in a window at night, where the street's record leaves people in the houses (field3d/life.ts, windows) */
         if (uWinLit > .001 && pane) {
@@ -1793,7 +1799,7 @@ export function buildWater(g: Ground, shared: Record<string, THREE.IUniform>, S 
         // The sky is lighter at the horizon, darkening towards the
         // zenith. A ripple moves both its reflection and the sun streak.
         vec3 ray = reflect(-v,n);
-        float fres = .046 + .954 * pow(1. - clamp(dot(n,v),0.,1.),4.);
+        float fres = waterFresnel(dot(n,v));
         float facing = clamp(.5+.5*dot(ray.xz,uSun.xz),0.,1.);
         vec3 horizon = mix(uFarAir,uFog,facing);
         vec3 sky = mix(horizon,uSky*vec3(.67,.84,1.),smoothstep(.0,.62,abs(ray.y)));
@@ -1804,7 +1810,7 @@ export function buildWater(g: Ground, shared: Record<string, THREE.IUniform>, S 
         float shelter = 1.-smoothstep(.38,.82,vS);
         vec3 deep = vec3(.14,.25,.26) * uSky;
         float shine = clamp(dot(ray,uSun),0.,1.);
-        float glitter = pow(shine,720.)*2.8 + pow(shine,44.)*.22;
+        float glitter = waterGlint(shine);
         vec3 col = mix(deep,sky,fres) * (1.-.32*shelter);
         col += uSunColour * glitter * sunShadow(vW+n*.2) * smoothstep(-.01,.05,uSun.y);
         /* Shoreline inferred from the blurred river mask. Approximate its width in
@@ -1812,6 +1818,7 @@ export function buildWater(g: Ground, shared: Record<string, THREE.IUniform>, S 
         float rate = length(vec2(dFdx(vS), dFdy(vS))) / max(0.001, length(fwidth(p)));
         float bank = abs(vS - 0.48) / max(rate, 0.002);
         float foam = foamEdge(bank, surfNoise(p * 1.15 - vec2(uTime * 0.1, 0.0)));
+        col *= .69 + .31*smoothstep(.1,2.9,bank);
         col = mix(col, sky * 0.90 + uSunColour * 0.24, .42 * foam * (1.0 - smoothstep(25.0, 170.0, d)));
         float a = smoothstep(0.3, 0.55, vS);
         gl_FragColor = vec4(inAir(col, vW, d), a * 0.96);

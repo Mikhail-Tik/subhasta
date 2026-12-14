@@ -3,6 +3,20 @@
  * These modify light only. They do not supply an era's undocumented colours. */
 import { Mesh, ShaderMaterial, type Group, type WebGLProgramParametersWithUniforms } from 'three';
 
+export const NOISE_GLSL = /* glsl */ `
+  float surfHash(vec2 p) {
+    vec3 q = fract(p.xyx * vec3(.1031,.1030,.0973));
+    q += dot(q,q.yzx+33.33);
+    return fract((q.x+q.y)*q.z);
+  }
+  float surfNoise(vec2 p) {
+    vec2 a=floor(p), f=fract(p);
+    f=f*f*(3.-2.*f);
+    return mix(mix(surfHash(a),surfHash(a+vec2(1,0)),f.x),
+               mix(surfHash(a+vec2(0,1)),surfHash(a+1.),f.x),f.y);
+  }
+`;
+
 export const SUN_GLSL = /* glsl */ `
   // The forward-scattering lobe broadens at low sun angles. Its colour
   // comes from the host sky, including the attenuation by smoke and rain.

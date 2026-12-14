@@ -35,6 +35,9 @@ export class SunShadow {
     this.target = new THREE.WebGLRenderTarget(size, size, { depthBuffer: true, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
     this.target.depthTexture = new THREE.DepthTexture(size, size);
     this.target.depthTexture.type = THREE.UnsignedIntType;
+    // WebGL2 compares before filtering, preserving occlusion at depth edges.
+    this.target.depthTexture.compareFunction = THREE.LessEqualCompare;
+    this.target.depthTexture.magFilter = this.target.depthTexture.minFilter = THREE.LinearFilter;
     this.camera.layers.set(CASTS);
   }
 
@@ -79,8 +82,10 @@ export class SunShadow {
     this.lastSun.copy(sun);
     this.radius = R;
     (u.uSunShadowMat!.value as THREE.Matrix4).copy(this.matrix);
-    /* the bias: about 0.35 m of depth over the camera's 3 km; a texel, for the five taps */
-    sm.set(k, 0.35 / 2999, 1 / this.size, 0);
+    // Bias follows the world-space texel, not a fixed gap under every
+    // object. Widen the penumbra towards grazing light on the same map.
+    const bias = Math.min(.65, texel * (.65 + .56 * (1 - sun.y)));
+    sm.set(k, bias / (cam.far - cam.near), 1 / this.size, 1 + .48 * (1 - sun.y));
   }
 
   dispose(): void { this.target.dispose(); }

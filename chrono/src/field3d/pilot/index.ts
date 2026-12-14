@@ -202,7 +202,17 @@ export function mountParis(parent: HTMLElement, renderer: THREE.WebGLRenderer, p
     ui.project(camera, set.anchors, moving);
     renderer.info.autoReset = false;
     renderer.info.reset();
-    renderer.render(scene, camera);
+    // The atlas applies its own print pass. Scope the filmic response to
+    // this draw, including the case where rendering a material throws.
+    const { toneMapping, toneMappingExposure } = renderer;
+    try {
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = sky.exposure;
+      renderer.render(scene, camera);
+    } finally {
+      renderer.toneMapping = toneMapping;
+      renderer.toneMappingExposure = toneMappingExposure;
+    }
     const { calls, triangles } = renderer.info.render;
     gate.submit(calls);
     maxCalls = Math.max(maxCalls, calls);

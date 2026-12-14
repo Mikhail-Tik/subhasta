@@ -123,9 +123,9 @@ function vehicle(kind: 'telega' | 'kibitka' | 'droshky' | 'carriage'): THREE.Ins
 const VS = /* glsl */ `
 attribute float bone; attribute float part;
 attribute vec4 aAt;     // x, y, z, yaw (clockwise from north)
-attribute vec4 aDo;     // x: walking cycles (horse phase in radians), y: pose (0 stand or walk, 1 sit), z: walking (0..1), w: the colours' row
+attribute vec4 aDo;     // x: walking cycles (horse phase in radians), y: pose (0 stand or walk, 1 sit), z: walking (0..1), w: local gesture clock
 attribute vec3 aC0; attribute vec3 aC1; attribute vec3 aC2;
-uniform float uHorse;
+uniform float uFigure;
 varying vec3 vN; varying vec3 vW; varying vec4 vC;
 ${WALK_GLSL}
 vec3 rx(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(p.x, p.y * c - p.z * s, p.y * s + p.z * c); }
@@ -133,8 +133,9 @@ vec3 aboutX(vec3 p, vec3 o, float a) { return rx(p - o, a) + o; }
 void main() {
   vec3 p = position, n = normal; float b = bone + 0.5;
   float ph = aDo.x, walk = aDo.z, sit = aDo.y;
-  if (uHorse < 0.5) {
+  if (uFigure < 0.5) {
     float reach = cos(6.2831853 * ph), stride = walk * ${STRIDE};
+    vec2 beat = vec2(reach, sin(6.2831853 * ph))*stride;
     float dip = pelvisDip(stride, reach);
     bool thigh = bone == ${B.thighL}. || bone == ${B.thighR}.;
     if (sit > .5) {
@@ -149,14 +150,24 @@ void main() {
       p.x -= .034 * sign(p.x) * (1. - smoothstep(.08,.9,p.y));
     }
     if (bone >= ${B.upperArmL}. && bone <= ${B.foreArmR}.) {
-      float arm = (bone <= ${B.foreArmL}. ? -.23 : .23) * reach * walk + .5 * sit;
+      float side = bone <= ${B.foreArmL}. ? -1. : 1.;
+      float arm = side * (.19*beat.x + .053*beat.y) + .5 * sit;
       if (bone == ${B.foreArmL}. || bone == ${B.foreArmR}.) {
-        p = aboutX(p, vec3(${JOINT.elbowL}), .17); n = rx(n, .17);
+        float flex = .19 + side * (.056*beat.x+.09*beat.y);
+        p = aboutX(p, vec3(${JOINT.elbowL}), flex); n = rx(n, flex);
       }
       p = aboutX(p, vec3(${JOINT.shoulderL}), arm); n = rx(n, arm);
     }
-    if (walk > .0) {
-      p.x += .022 * sin(6.2831853 * ph) * smoothstep(.35, .93, p.y);
+    if (uFigure < -.5) {
+      float rest = sin(.63*aDo.w)*(1.-walk)*(1.-sit);
+      if (bone == ${B.head}.) {
+        float look = .148*sin(.81*aDo.w) + .11*rest;
+        mat2 turn = mat2(cos(look),sin(look),-sin(look),cos(look));
+        p.xz = turn*p.xz; n.xz = turn*n.xz;
+      }
+      balanceBody(p,n,beat,sin(1.53*aDo.w),.028*rest,-.044*walk+.025*rest);
+    } else if (walk > .0) {
+      p.x += .022 * beat.y * smoothstep(.35, .93, p.y);
       p.z -= .043 * max(0.,p.y-.9);
     }
     p.y -= .42 * sit + dip;
@@ -188,7 +199,7 @@ void main() {
   else if (pt > ${P.belts}.0 && pt < ${P.belts + 1}.0) col = aC1 * 0.6 + vec3(0.25, 0.08, 0.05);
   else if (pt > ${P.wood}.0 && pt < ${P.wood + 1}.0) col = vec3(0.42, 0.31, 0.2);
   else if (pt > ${P.steel}.0 && pt < ${P.steel + 1}.0) col = vec3(0.22, 0.22, 0.23);
-  else if (pt > ${P.cloth}.0 && pt < ${P.cloth + 1}.0) col = uHorse > 0.5 ? vec3(0.18, 0.13, 0.1) : aC1;
+  else if (pt > ${P.cloth}.0 && pt < ${P.cloth + 1}.0) col = uFigure > 0.5 ? vec3(0.18, 0.13, 0.1) : aC1;
   else if (pt > ${P.pack}.0 && pt < ${P.pack + 1}.0) col = aC2;
   else if (pt > ${P.hide}.0 && pt < ${P.hide + 1}.0) col = aC0;
   /* w: wool 0, hide 1. Other materials keep their own finish. */
@@ -296,7 +307,7 @@ export class Life {
       const at = mk(4), doo = mk(4), c0 = mk(3), c1 = mk(3), c2 = mk(3);
       geo.setAttribute('aAt', at); geo.setAttribute('aDo', doo); geo.setAttribute('aC0', c0); geo.setAttribute('aC1', c1); geo.setAttribute('aC2', c2);
       geo.instanceCount = 0;
-      const mat = new THREE.ShaderMaterial({ uniforms: { ...shared, uHorse: { value: m === 'horse' ? 1 : 0 } }, vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide });
+      const mat = new THREE.ShaderMaterial({ uniforms: { ...shared, uFigure: { value: m === 'horse' ? 1 : m === 'man' || m === 'woman' || m === 'monk' ? -1 : 0 } }, vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide });
       this.materials.push(mat);
       const mesh = new THREE.Mesh(geo, mat);
       mesh.frustumCulled = false;
@@ -573,7 +584,7 @@ export class Life {
       out.push({ model: 'dog', type: 'dog', x, z, yaw: Math.atan2(-M.nx, M.nz), ph: 0, walk: 0, sit: 0, col, carry: '', r: 0.45 });
     }
     this.agents = out;
-    this.fill(eye);
+    this.fill(anim);
     /* the chimneys: the morning's and the evening's stoves (reconstruction), none in a burnt house, few in the occupied town */
     const hour = (((m % 1440) + 1440) % 1440) / 60;
     const stove = Math.max(Math.exp(-(((hour - 7.5) / 1.6) ** 2)), Math.exp(-(((hour - 18.5) / 1.8) ** 2))) * 0.9 + 0.12;
@@ -608,14 +619,14 @@ export class Life {
   }
 
   /** the instances from the agents of this frame: each on the ground under it */
-  private fill(eye: THREE.Vector3): void {
+  private fill(anim: number): void {
     const n = new Map<Model, number>();
     for (const m of MODELS) n.set(m, 0);
     for (const a of this.agents) {
       const M = this.meshes.get(a.model)!, i = n.get(a.model)!;
       if (i >= M.cap) continue;
       M.at.setXYZW(i, a.x, this.g.heightAt(a.x, a.z) + (a.lift ?? 0), a.z, a.yaw);
-      M.doo.setXYZW(i, a.ph, a.sit, a.walk, 0);
+      M.doo.setXYZW(i, a.ph, a.sit, a.walk, anim + a.yaw + .047 * a.ph);
       M.c0.setXYZ(i, a.col[0]![0]!, a.col[0]![1]!, a.col[0]![2]!); M.c1.setXYZ(i, a.col[1]![0]!, a.col[1]![1]!, a.col[1]![2]!); M.c2.setXYZ(i, a.col[2]![0]!, a.col[2]![1]!, a.col[2]![2]!);
       n.set(a.model, i + 1);
     }
@@ -623,7 +634,6 @@ export class Life {
       M.geo.instanceCount = n.get(m)!;
       for (const at of [M.at, M.doo, M.c0, M.c1, M.c2]) at.needsUpdate = true;
     }
-    void eye;
   }
 
   /** The figure or cart a ray from the eye meets first (within 80 m), as a card. */

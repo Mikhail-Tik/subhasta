@@ -1,4 +1,4 @@
-/** Close-range details for the two plan-based cities. All additions are
+/** Close-range details for the plan-based cities. All additions are
  * editorial reconstructions (U). Keep the original masonry for picking,
  * sources, measurements and the city generator. */
 import * as THREE from 'three';
@@ -8,6 +8,7 @@ import type { City } from '../city';
 import { Workshop } from './workshop';
 import { petersburg, moscow, approach } from './streets';
 import { winterSquare } from './winter';
+import { smolensk } from './smolensk';
 
 /** The plan indexes each spire separately. The high-detail models already
  * include it, and the two side wings aren't copies of the main tower. */
@@ -40,7 +41,8 @@ export function buildCapitals(scene: THREE.Scene, g: Ground, id: string, m?: Mas
   const kit = new Workshop(g);
   if (m && (winter || id === 'petersburg')) petersburg(kit, m, winter);
   if (m && id === 'moscow') moscow(kit, m, manors);
-  const unpave = id === 'petersburg' ? approach(scene) : null;
+  const unpave = id === 'petersburg' ? approach(scene) :
+    id === 'smolensk' && m ? smolensk(scene, kit, m) : null;
   const frost = winter ? winterSquare(g, scene, light) : null;
   const fabric = kit.addTo(scene, winter, light);
   return {

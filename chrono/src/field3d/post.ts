@@ -3,7 +3,7 @@
    light through a filmic curve, warms the highlights a little, darkens the corners and lays a fine grain.
 
    The field's shaders light in display values (common.ts): the last pass takes them back to linear light, exposes them, and
-   the filmic curve (ACES, Narkowicz's fit) gives the highlights a shoulder instead of a hard clip. Four draw calls on top of the
+   the filmic curve (Three's ACES filmic transform) gives the highlights a shoulder instead of a hard clip. Four draw calls on top of the
    scene's. The grain is a function of the battle's time, so a still frame is the same frame each time it is drawn.
 
    The active quality profile bounds the output resolution. The field adapts the scene scale before the print.
@@ -45,19 +45,22 @@ void main() {
   gl_FragColor = vec4(vec3(sum / 14.0) * exp(-dot(q, q) * 1.6), 1.0);
 }`;
 const FINAL_FS = /* glsl */ `
-uniform sampler2D uScene; uniform sampler2D uBloom; uniform float uExposure; uniform float uBloomK; uniform float uTime; uniform float uGrain;
+uniform sampler2D uScene; uniform sampler2D uBloom; uniform float uBloomK; uniform float uTime; uniform float uGrain;
 uniform sampler2D uRays; uniform vec3 uRaysColour; uniform float uRaysK;
 varying vec2 vUv;
-vec3 aces(vec3 x) { return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 void main() {
   vec3 c = texture(uScene, vUv).rgb;
   vec3 lin = pow(max(c, vec3(0.0)), vec3(2.2)) + pow(texture(uBloom, vUv).rgb, vec3(2.2)) * uBloomK;
   if (uRaysK > 0.0) lin += texture(uRays, vUv).r * uRaysColour * uRaysK;
-  vec3 o = pow(aces(lin * uExposure), vec3(1.0 / 2.2));
+  // A small lift before the toe preserves dark timber and shaded folds.
+  #ifdef TONE_MAPPING
+    lin = toneMapping(lin + .004);
+  #endif
+  vec3 o = pow(lin, vec3(1.0 / 2.2));
   float l = dot(o, vec3(0.299, 0.587, 0.114));
   /* Add separation in sunlit masonry without crushing low light detail. */
-  o += vec3(.16 * l * (1.0 - l) * (l - .31));
+  o += vec3(.12 * l * (1.0 - l) * (l - .36));
   /* the loudest colours held back: chroma over a quarter is compressed by half, the quiet ones keep theirs */
   vec3 ch = o - vec3(l); float cs = length(ch);
   if (cs > 0.25) o = vec3(l) + ch * ((0.25 + (cs - 0.25) * 0.5) / cs);
@@ -67,7 +70,7 @@ void main() {
   o *= mix(vec3(1.0), vec3(1.16, 1.01, 0.62), 0.07 * smoothstep(0.45, 1.0, l));
   /* the lens: corners a little darker */
   vec2 q = (vUv - 0.5) * vec2(1.0, 0.82);
-  o *= 1.0 - dot(q, q) * 0.38;
+  o *= 1.0 - dot(q, q) * 0.29;
   /* the blacks: the obsidian of the night, never a dead black */
   o = vec3(0.027, 0.035, 0.051) + o * (1.0 - vec3(0.027, 0.035, 0.051));
   /* grain: 24 frames a second of the battle's own time */
@@ -109,7 +112,7 @@ export class Post {
     this.blur = m(BLUR_FS, { uSrc: { value: null }, uStep: { value: new THREE.Vector2() } });
     this.rays = m(RAYS_FS, { uSrc: { value: null }, uSunUv: { value: new THREE.Vector2() }, uAspect: { value: 1 } });
     this.final = m(FINAL_FS, {
-      uScene: { value: null }, uBloom: { value: null }, uExposure: { value: 0.82 }, uBloomK: { value: 0.55 }, uTime: { value: 0 }, uGrain: { value: 0.018 },
+      uScene: { value: null }, uBloom: { value: null }, uBloomK: { value: 0.39 }, uTime: { value: 0 }, uGrain: { value: 0.018 },
       uRays: { value: null }, uRaysColour: { value: new THREE.Color() }, uRaysK: { value: 0 },
     });
     const tri = new THREE.BufferGeometry();
@@ -156,14 +159,22 @@ export class Post {
     this.final.uniforms.uRays!.value = this.r.texture;
     this.final.uniforms.uRaysK!.value = rk > 0.002 ? rk : 0;
     (this.final.uniforms.uRaysColour!.value as THREE.Color).copy(this.sun.colour);
-    this.final.uniforms.uExposure!.value = this.exposure;
     /* the print */
     this.quad.material = this.final;
     this.final.uniforms.uScene!.value = this.scene.texture;
     this.final.uniforms.uBloom!.value = this.a.texture;
     this.final.uniforms.uTime!.value = time;
     r.setRenderTarget(was);
-    r.render(this.quadScene, this.cam);
+    // Tone-map the combined HDR light once. The globe shares the renderer.
+    const curve = r.toneMapping, exposure = r.toneMappingExposure;
+    try {
+      r.toneMapping = THREE.ACESFilmicToneMapping;
+      r.toneMappingExposure = this.exposure * 1.22;
+      r.render(this.quadScene, this.cam);
+    } finally {
+      r.toneMapping = curve;
+      r.toneMappingExposure = exposure;
+    }
   }
 
   dispose(): void {

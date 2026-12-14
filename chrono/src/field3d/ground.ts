@@ -370,9 +370,23 @@ void main() {
     float woodK;
     vec3 base = landPaint(p, uv, d, vCan, woodK);
     /* the ground's own grain close by, so distance and size read at a man's height (it fades before it could shimmer) */
-    float nearGrain = 1.0 - smoothstep(20.0, 220.0, d);
-    base *= 0.96 + 0.08 * n2(p * 0.07) + 0.2 * nearGrain * (n2(p * 0.37) * 0.3 + n2(p * 1.3) * 0.35 + n2(p * 4.7) * 0.2 + n2(p * 13.0) * 0.15 - 0.5);
-    float pavingGlint = 0.0;
+    float span = length(fwidth(p));
+    float detail = 1. - smoothstep(.035,.24,span);
+    float closeUp = 1. - smoothstep(20.,95.,d);
+    float patchTone = n2(p * .07);
+    vec4 grain = vec4(.5);
+    if (d < 220.) grain = vec4(n2(p*.37),n2(p*1.3),n2(p*4.7),surfNoise(p*13.));
+    float grit = dot(grain-.5, vec4(.3,.35,.2*detail,.15*detail));
+    base *= .96 + .08 * patchTone + .26 * (1.-smoothstep(20.,220.,d)) * grit;
+    float hard = 0., polish = 0.;
+#ifndef WINTER_SQUARE
+    // Damp soil catches the sky where rain collects in shallow hollows.
+    // Exclude the modern reservoir, steep slopes and the floor under trees.
+    float bank = uRiver * smoothstep(.015,.48,mk.g);
+    float hollow = smoothstep(.12,.32,grit) * smoothstep(.986,.999,n.y);
+    float dew = .13*uMist.z*(1.-smoothstep(.09,.36,uSun.y));
+    float pool = (1.-woodK) * max(.34*bank,max(dew,uRainFilm)*hollow);
+    base *= 1. - .25 * bank - .32 * dew * closeUp;
     /* a town: cobbles on the plan's streets and squares, trodden earth at a street's edge and in the yards (reconstruction) */
     if (uCityOn > 0.5) {
       vec2 cuv = (p - uCityRect.xy) / (uCityRect.zw - uCityRect.xy);
@@ -391,23 +405,23 @@ void main() {
           edgeK = smoothstep(10.0, uCityFade, de);
           street *= edgeK; sq *= edgeK;
         }
-        float paved = max(street * smoothstep(.55,.95,m.r),sq) * nearC;
+        hard = max(street * smoothstep(.55,.95,m.r),sq);
+        float paved = hard * nearC;
         if (paved > 0.) {
           // Reuse the same bevel for colour and light. The puddles in
           // the joints follow the rain track and flatten the local slope.
           vec4 stone = pavingSample(p);
-          float pool = uRainFilm * stone.y;
+          // Darker grit between the polished crowns, wet only in the
+          // deepest pockets in dry weather. Rain joins these into puddles.
+          float low = smoothstep(.78,.99,stone.y);
+          pool = mix(pool, stone.y * mix(.23*low,1.,uRainFilm),paved);
+          polish = paved * (.17 + .54*stone.y);
           vec2 slope = stone.zw * (1. - .92 * pool);
-          vec3 crown = normalize(n + vec3(slope.x,0.,slope.y));
-          vec3 eye = normalize(uEye - vW);
           float side = dot(slope,uSun.xz);
-          vec3 face = cob * (.16 + .98 * stone.x) * (1. - .15*uRainFilm - .33*pool);
+          vec3 face = cob * (.16 + .98 * stone.x) * (1. - .15*uRainFilm);
           face *= 1. + .48 * side;
           cob = mix(cob,face,nearC);
-          n = normalize(mix(n,crown,paved));
-          float glint = max(0.,dot(reflect(-eye,crown),uSun));
-          pavingGlint = paved * (.045 + .38*pool) * pow(glint, 45.);
-          cob = mix(cob,uSky,pool*nearC*(.12 + .48*pow(1.-clamp(dot(n,eye),0.,1.),4.)));
+          n = normalize(n + vec3(slope.x,0.,slope.y)*paved);
         }
         base = mix(base, mix(earth, cob, smoothstep(0.55, 0.95, m.r)), street * 0.96);
         base = mix(base, cob * vec3(1.02, 1.0, 0.97), sq);
@@ -435,7 +449,31 @@ void main() {
     }
     /* steep banks show their earth */
     base = mix(base, vec3(0.45, 0.38, 0.28), clamp((1.0 - n.y) * 3.0 - 0.25, 0.0, 0.45) * (1.0 - woodK));
+#else
+    // Drifting snow bridges the joints in the stone. Two worn grooves
+    // about 1.35 m apart bend along the square, revealing slush and grit.
+    vec2 lane = vec2(dot(p,vec2(.986,-.167)),dot(p,vec2(.167,.986)));
+    float bend = n2(p*.055)-.5;
+    float across = mod(lane.y + 1.36*bend + 4.5, 9.) - 4.5;
+    float groove = abs(abs(across + .1*grit)-.675);
+    float rut = (1.-smoothstep(.047,.139 + .13*grain.z, groove))*closeUp
+                * (1.-smoothstep(.18,.46,fwidth(lane.y)));
+    // An alternating line of boot prints, partly filled by drifting snow.
+    float foot = lane.x*1.52 + bend;
+    vec2 sole = vec2((fract(foot)-.5)*.66,across-1.35-.19*mod(floor(foot),2.)-.18*grit);
+    float printK = (1.-smoothstep(.58,1.25,length(sole*vec2(7.,16.)))) * detail;
+    float packedSnow = max(rut,printK) * (.48 + .52*grain.x);
+    vec3 powder = vec3(.77,.837,.90) + .20*grit + .13*(patchTone-.5);
+    vec3 ice = mix(vec3(.52,.60,.67),vec3(.37,.315,.27),grain.y);
+    base = mix(powder,ice,packedSnow*.82);
+    polish = .13+.68*packedSnow;
+    float pool = .38*packedSnow*smoothstep(.34,.75,grain.z);
+#endif
+    // Shared micro-slope for earth and snow. Do not displace the surveyed mesh.
+    float relief = (1.-hard)*detail*(1.-woodK)*(1.-pool)*.115;
+    n = normalize(n+vec3(grain.z-.5,0.,grain.w-.5)*relief);
     base = landMaterial(base, p, vW.y - vCan + uCurveK * dot(vW.xz, vW.xz), n, woodK, d);
+    base *= 1.-.35*pool*closeUp;
     /* lines of equal height (off unless asked): thin every 2.5 m, firmer every 10 m; they fade where they would crowd */
     float hAbs = vW.y - vCan + uYRef + uCurveK * dot(vW.xz, vW.xz);
     float fade = 1.0 - smoothstep(0.35, 0.9, fwidth(hAbs) / 2.5);
@@ -450,6 +488,7 @@ void main() {
       float hw = 1.0 - smoothstep(0.30, 0.42, abs(fract((p.x + p.y) / 22.0) - 0.5));
       base = mix(vec3(0.70, 0.72, 0.72), vec3(0.47, 0.53, 0.58), hw * (1.0 - far_ * 0.7));
       lit = 1.0;
+      pool = polish = 0.;
     }
     /* the ring of a place the sources put only roughly: dashed, on the ground */
     if (uRing.z > 0.0) {
@@ -467,9 +506,21 @@ void main() {
     float under = woodK * (1.0 - clamp(vCan / 10.0, 0.0, 1.0));
     vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
     col = base * (amb * (0.85 - 0.35 * under) + uSunColour * rel * 0.55 * (1.0 - 0.75 * under));
-    col += uSunColour * lit * pavingGlint;
+    // Environment reflection is already lit. Apply it after diffuse shading.
+    if (closeUp > 0. && polish+pool > .001) {
+      vec3 view = (uEye-vW)/max(d,.001);
+      vec3 normal = normalize(mix(n,vec3(0.,1.,0.),pool*.95));
+      vec3 ray = reflect(-view,normal);
+      float grazing = 1.-clamp(dot(normal,view),0.,1.);
+      float fresnel = .025+.85*pow(grazing,5.);
+      float roughness = mix(.82-.35*polish,.18,pool);
+      float sun = pow(max(0.,dot(ray,uSun)), 12./(roughness*roughness));
+      float sheen = closeUp * (.15*polish + .76*pool);
+      col = mix(col,skyIn(ray,p),sheen*fresnel);
+      col += uSunColour * lit * sun * sheen;
+    }
     /* a river of the time: water, a mirror of the hour's sky (field3d/materials.ts) */
-    if (uRiver > 0.5 && mk.g > 0.05) col = mix(col, riverWater(vW, d, lit), smoothstep(0.3, 0.7, mk.g));
+    if (uRiver > 0.5 && mk.g > 0.05) col = mix(col, riverWater(vW, d, lit, mk.g), smoothstep(0.3, 0.7, mk.g));
   }
   col = inAir(col, vW, d);
   gl_FragColor = vec4(col, 1.0);

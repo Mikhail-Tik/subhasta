@@ -4,16 +4,18 @@ import { SUN_GLSL } from '../shared/finish';
 /** An illustrative July day, not a weather observation. A sky dome keeps the
  * horizon matched to distance fog even when the camera turns or enters the nave. */
 export function daylight(scene: THREE.Scene) {
-  const fog = new THREE.FogExp2(0xf6debd, .006);
+  const fog = new THREE.FogExp2(0xc9d4dc, .005);
   scene.fog = fog;
-  const fill = new THREE.HemisphereLight(0xdbeafa, 0xc09b7d, 1.6);
-  const sun = new THREE.DirectionalLight(0xffecd0, 2.45);
+  const fill = new THREE.HemisphereLight(0xc5dfff, 0xcfad93, 1.9);
+  const sun = new THREE.DirectionalLight(0xffe6c1, 3.25);
   sun.castShadow = true;
 
-  sun.shadow.normalBias = .035;
-  sun.shadow.bias = -.00018;
+  const afternoon = new THREE.Color(0xffeacb), bounce = new THREE.Color(0xcfad93);
+  const skylight = new THREE.Color(0xc5dfff), blue = new THREE.Color(0x5389bf);
+  const amber = new THREE.Color(0xe6b281), silver = new THREE.Color(0xc9d4dc);
   const uniforms = {
     haze: { value: fog.color }, zenith: { value: new THREE.Color() },
+    sunlight: { value: sun.color },
     sunDir: { value: new THREE.Vector3() }, time: { value: 0 },
     church: { value: 0 },
   };
@@ -28,7 +30,7 @@ export function daylight(scene: THREE.Scene) {
     `,
     fragmentShader: /* glsl */`
       varying vec3 v;
-      uniform vec3 haze,zenith,sunDir;
+      uniform vec3 haze,zenith,sunDir,sunlight;
       uniform float time;
       ${SUN_GLSL}
       float hash(vec2 p){
@@ -45,13 +47,22 @@ export function daylight(scene: THREE.Scene) {
       void main(){
         vec3 r=normalize(v);
         float g=max(0.,dot(sunDir,r));
-        float h=smoothstep(-.03,.55,r.y);
-        vec2 p=r.xz*1.6/(.15+max(.0,r.y))+vec2(.003*time,0.);
+        float h=smoothstep(-.02,.57,r.y);
+        vec2 p=r.xz*vec2(1.48,2.19)/(.13+max(.0,r.y))+vec2(.003*time,0.);
         float n=noise(p)*.52+noise(2.3*p)*.26+noise(5.4*p)*.14+noise(13.*p)*.08;
-        vec3 air=mix(haze,zenith,pow(h,.54));
-        air=mix(air,haze*1.26,smoothstep(.4,.8,n)*smoothstep(.0,.22,r.y));
-        air+=sunlitHaze(r,sunDir,haze,sunDir.y);
-        gl_FragColor=vec4(air+haze*(.35*pow(g,12.)+1.3*pow(g,600.)),1.);
+        float day=smoothstep(0.,.44,sunDir.y);
+        float cloud=smoothstep(.44,.70,n)*smoothstep(.01,.22,r.y);
+        float aureole=pow(g,12.);
+        vec3 air=mix(haze,zenith,sqrt(h));
+        // Warm, sun-facing edge and cooler, denser underside in one layer.
+        vec3 vapour=haze*(.46+day*.33)+sunlight*(1.-smoothstep(.46,.86,n))*(.9+aureole)*day;
+        air=mix(air,vapour,cloud);
+        air+=sunlitHaze(r,sunDir,sunlight,sunDir.y);
+        air+=sunlight*(.22*aureole+2.8*pow(g,760.))*(1.-.81*cloud);
+        gl_FragColor=vec4(air,1.);
+        #include <tonemapping_fragment>
+        // Three mixes FogExp2 after tone mapping. Meet it at the horizon.
+        gl_FragColor.rgb=mix(haze,gl_FragColor.rgb,smoothstep(-.02,.14,r.y));
         #include <colorspace_fragment>
       }
     `,
@@ -112,10 +123,13 @@ export function daylight(scene: THREE.Scene) {
   scene.add(shafts);
   scene.add(sky, sun, sun.target, fill);
   return {
+    exposure: 1,
     shadowSize(size: number) {
-      // Same five PCF samples. Widen the penumbra on dense maps only,
-      // leaving railings and fine reveals legible on the coarse map.
-      sun.shadow.radius = 1 + .7 * (size / 1536);
+      // Scale the bias down with a finer texel so the foot of a wall
+      // stays attached. The five-tap PCF kernel still costs the same.
+      sun.shadow.radius = .96 + 1.02 * (size / 1536);
+      sun.shadow.normalBias = .009 + 16 / size;
+      sun.shadow.bias = -.000055 - .066 / size;
       if (sun.shadow.mapSize.x === size) return;
       sun.shadow.dispose();
       sun.shadow.map = null;
@@ -128,18 +142,20 @@ export function daylight(scene: THREE.Scene) {
       const angle = (hour - 13) * Math.PI / 16;
       const high = Math.max(.025, Math.cos(angle));
       const day = Math.min(1, high * 1.6);
-      fog.color.set(0x655c6e).lerp(new THREE.Color(0xf3c596), day).lerp(new THREE.Color(0xdadfdc), high);
-      fog.density = inside ? .0027 : .0053 + (1 - high) * .004;
-      uniforms.zenith.value.set(0x202542).lerp(new THREE.Color(0x5688af), day);
+      this.exposure = (inside ? 1.24 : .94) + .17 * (1 - day);
+      fog.color.set(0x655c6e).lerp(amber, day).lerp(silver, high);
+      fog.density = inside ? .0019 : (church ? .00455 : .00515) + (1 - high) * .0038;
+      uniforms.zenith.value.set(0x202542).lerp(blue, day);
       sun.target.position.set(0, 4, church ? -28 : -10);
       const ray = uniforms.sunDir.value.set(-Math.sin(angle), high, .68).normalize();
       sun.position.copy(sun.target.position).addScaledVector(ray, 156);
       // Warm direct light, cool open shade and a weaker ochre bounce
       // from the paving. The nave receives diffuse light through glass.
-      sun.color.set(0xff9b5b).lerp(new THREE.Color(0xffedd4), high);
-      sun.intensity = (inside ? .81 : 2.94) * day;
-      fill.intensity = (inside ? 1.16 : 1.64) * (.37 + .63 * day);
-      fill.color.set(0x919ecb).lerp(new THREE.Color(0xdbeafa), day);
+      sun.color.set(0xff9651).lerp(afternoon, high);
+      sun.intensity = (inside ? .9 : 3.25) * day;
+      fill.intensity = (inside ? 1.3 : 1.94) * (.4 + .6 * day);
+      fill.color.set(0x8c9bd6).lerp(skylight, day);
+      fill.groundColor.set(0x80615e).lerp(bounce, day);
       const q = church ? 95 : 58;
       Object.assign(sun.shadow.camera, { near: 1, far: 320, left: -q, right: q, top: q, bottom: -q });
       sun.shadow.camera.updateProjectionMatrix();

@@ -484,8 +484,16 @@ void main() {
   }
   /* the coat's tails swing with the stride */
   if (b == ${B.tails}) limb(p, n, vec3(0.0, 0.98, 0.1), 0.1 * swing + (run ? 0.25 : 0.0));
-  /* the head: looks about a little when the men stand at ease */
-  if (b == ${B.head}) limbY(p, n, vec3(0.0, 1.47, 0.0), idle * (hash11(seed * 9.9) - 0.5) * 0.7 * sin(uTime * (0.05 + 0.05 * hash11(seed * 3.3)) + seed * 40.0));
+  /* A glance settles for a moment before the eyes return to the front.
+     Only standing figures close enough to see a face need this motion. */
+  if (b == ${B.head} && !goes && (gait < .5 || idle > .5) && distance(at, uEye) < 60.) {
+    float pace = hash11(seed * 3.3);
+    float look = sin(uTime * (.26 + .19 * pace) + seed * 40.);
+    float turn = look * smoothstep(.76, .94, abs(look));
+    vec3 neck = vec3(0., 1.47, 0.);
+    limbY(p, n, neck, turn * (.17 + .22 * idle));
+    limb(p, n, neck, .009 * breath - .045 * abs(turn));
+  }
   /* the upper body leans over the hips: forward at the run; it rides on the hips */
   bool upper = b == ${B.torso} || b == ${B.head} || b == ${B.tails} || (b >= ${B.upperArmL} && b <= ${B.musket});
   if (upper || b == ${B.root}) {
@@ -752,7 +760,8 @@ void main() {
   vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
   /* sky light all round, the low sun on one side, a little light back from the ground on the shaded side; a soft dark at the
      feet, where the ground and the man's own body shade him */
-  vec3 col = base * (amb * 1.05 + uSunColour * sun * 0.95 * sunlit(vW.xz) * sunShadow(vW + vN * 0.08));
+  vec3 key = uSunColour * sun * 0.95 * sunShadow(vW + vN * 0.08);
+  vec3 col = base * (amb * 1.05 + (key + edgeLight(n, vW)) * sunlit(vW.xz));
   if (vPart > ${P.flash - 0.5} && vPart < ${P.flash + 0.5}) col = vec3(1.0, 0.78, 0.38) * 1.6;
   float d = length(vW - uEye);
   col = inAir(col, vW, d);

@@ -229,7 +229,7 @@ void main() {
   vec3 col = c * (amb * (0.85 - 0.3 * woodK) + uSunColour * rel * 0.55 * (1.0 - 0.6 * woodK));
   /* water: the hour's sky in it */
   float wat = smoothstep(0.35, 0.65, vClass.y) * (1.0 - seamK);
-  if (wat > 0.0) col = mix(col, riverWater(vW, d, 1.0), wat);
+  if (wat > 0.0) col = mix(col, riverWater(vW, d, 1.0, wat), wat);
   col = inAir(col, vW, d);
   /* the end of the data: the fog's own colour, never an edge */
   col = mix(col, uFog, vSeam.y);
