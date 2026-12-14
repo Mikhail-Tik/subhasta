@@ -82,6 +82,30 @@ export function mountSandbox(container, atlas, options={}) {
   const nav=node(base,'nav'), main=node(base,'main'), notice=node(base,'footer');
   notice.setAttribute('role','status');
   main.tabIndex=-1;
+  // Opt in at the host boundary. No WebGL context or world import for the
+  // catalogue on its own. The same reader, itinerary and camera survive a visit.
+  const slot=options.world?node(root,'div'):null;
+  let world,disposed=false;
+  function read(){
+    if(world){world.pause();slot.hidden=true;base.hidden=false;}
+    main.focus({preventScroll:true});
+  }
+  function openWorld(patch){
+    if(!slot||disposed)return null;
+    slot.hidden=false;base.hidden=true;
+    try{
+      if(!world)world=options.world(slot,{lang,initial:patch,onClose:read,
+        onRecord:id=>{atlas.get(id);read();if(state.path.at(-1)?.id!==id)show(id);}});
+      else{if(patch)world.set(patch);world.resume();}
+      return world;
+    }catch(error){
+      slot.hidden=true;base.hidden=false;
+      if(error instanceof RangeError)throw error;
+      message(t('Для прогулки нужен WebGL 2. Каталог остаётся доступен.',
+        'The walk requires WebGL 2. You can still use the catalogue.'));
+      return null;
+    }
+  }
   const draft=atlas.compose(), state={tab:'shelf',kind:'quest_hooks',term:'',filter:'',path:[]};
   const meta=r=>[labels[kinds.indexOf(atlas.kind(r.id))],dateLabel(r.date,lang),r.inventory,r.grade].filter(Boolean).join(' · ');
   const stepTitle=(i,n)=>String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
@@ -323,6 +347,11 @@ export function mountSandbox(container, atlas, options={}) {
       node(main,'p',t('Авторская связь с материалами экзамена. Сверьте класс и год по документу.',
         'Editorial alignment. Check the grade and edition in the linked specification.'),'meta');
     }
+    if(slot){
+      const city=['near-demidov','walk-dostoevsky','letters-crime','letters-sennaya'].includes(r.id)?'spb':
+        ['inst-tretyakov','walk-tolmachi','walk-kadashi','walk-zamoskvorechye'].includes(r.id)?'moscow':null;
+      if(city)button(main,t('Прогулка по району · 3D · U','Walk the neighbourhood · 3D · U'),()=>openWorld({city}),'accent');
+    }
     if (r.geo)point(main,atlas.pin(r.id));
     const presented=atlas.kind(r.id)==='institutions'?collection(r):new Set();
     if (r.verifiedScope)node(main,'p',r.verifiedScope[lang],'evidence');
@@ -457,6 +486,7 @@ export function mountSandbox(container, atlas, options={}) {
     nav.replaceChildren();main.replaceChildren();main.scrollTop=0;
     const tab=(text,key)=>button(nav,text,()=>go(key)).setAttribute('aria-pressed',String(state.tab===key && !state.path.length));
     tab(t('Каталог','Catalogue'),'shelf');tab(t('Мой маршрут','My itinerary')+' · '+draft.view().length,'draft');
+    if(slot)button(nav,t('День в городе · 3D','A day in town · 3D'),()=>openWorld());
     message(t('V — проверенный документ или музейная запись с номером · S — справочный источник · U — реконструкция или авторский материал',
       'V — verified document or numbered museum record · S — reference source · U — reconstruction or authored material'));
     const current=state.path.at(-1);
@@ -467,6 +497,6 @@ export function mountSandbox(container, atlas, options={}) {
     if(Number.isInteger(scroll))main.querySelectorAll('article')[scroll]?.scrollIntoView({block:'nearest'});
   }
   render();
-  return {open(id){atlas.get(id);show(id);},exportRoute:()=>draft.export(),
-    loadRoute(data){draft.restore(data);go('draft');},dispose(){notes.clear();parent.remove();}};
+  return {openWorld,open(id){atlas.get(id);if(world)read();show(id);},exportRoute:()=>draft.export(),
+    loadRoute(data){draft.restore(data);if(world)read();go('draft');},dispose(){disposed=true;world?.dispose();notes.clear();parent.remove();}};
 }
