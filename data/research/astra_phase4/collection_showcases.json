@@ -305,7 +305,8 @@
             "sources": [
               "collectors-cat-s",
               "collectors-book",
-              "collectors-cat-m"
+              "collectors-cat-m",
+              "painting-src-haystack-s"
             ],
             "minutes": 6,
             "prompt": {
@@ -811,7 +812,8 @@
             "sources": [
               "collectors-cat-s",
               "collectors-book",
-              "collectors-cat-m"
+              "collectors-cat-m",
+              "painting-src-haystack-s"
             ],
             "minutes": 6,
             "prompt": {
@@ -935,7 +937,8 @@
             "sources": [
               "collectors-cat-m",
               "collectors-new-m",
-              "collectors-archive"
+              "collectors-archive",
+              "painting-src-haystack-m"
             ],
             "minutes": 6,
             "prompt": {

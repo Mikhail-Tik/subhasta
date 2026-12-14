@@ -6,19 +6,19 @@
       "id": "collectors-cat-b",
       "title": "ГМИИ им. А. С. Пушкина. Клод Моне. Бульвар Капуцинок в Париже",
       "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78223",
-      "locator": "Ж-3397 · музейный номер, датировка, материал, поступление"
+      "locator": "Ж-3397 · музейный номер, датировка, материал, размеры 61 × 80 см, поступление"
     },
     {
       "id": "collectors-cat-m",
       "title": "ГМИИ им. А. С. Пушкина. Клод Моне. Стог сена около Живерни",
       "url": "https://collection.pushkinmuseum.art/entity/OBJECT/78226",
-      "locator": "Ж-3398 · датировка 1884–1889, поступление"
+      "locator": "Ж-3398 · датировка 1884–1889, размеры 64,5 × 87 см, поступление"
     },
     {
       "id": "collectors-cat-s",
       "title": "Государственный Эрмитаж. Клод Моне. Стог сена в Живерни",
       "url": "https://hermitagemuseum.org/digital-collection/28486",
-      "locator": "ГЭ-6563 · поступление и местоположение. Индексированная запись, печатная сверка № 208"
+      "locator": "ГЭ-6563 · размер 60,5 × 81,5 см, поступление и местоположение. Индексированная запись, печатная сверка № 208"
     },
     {
       "id": "collectors-book",
@@ -42,13 +42,13 @@
       "id": "collectors-new-b",
       "title": "Музей нового западного искусства. Бульвар капуцинок",
       "url": "https://www.newestmuseum.ru/data/authors/m/monet_claude/boulevar_des_capucines.php",
-      "locator": "ГМНЗИ 369. Происхождение и последний абзац описания"
+      "locator": "Ж-3397, ГМНЗИ 369. Под заголовком 60,5 × 80 см. Происхождение и последний абзац описания"
     },
     {
       "id": "collectors-new-m",
       "title": "Музей нового западного искусства. Стог сена около Живерни",
       "url": "https://www.newestmuseum.ru/data/authors/m/monet_claude/haystack_at_giverny.php",
-      "locator": "ГМНЗИ 370. Происхождение и датировка"
+      "locator": "Ж-3398, ГМНЗИ 370. Под заголовком 64,5 × 81 см. Происхождение и датировка"
     },
     {
       "id": "collectors-year",
@@ -367,13 +367,14 @@
         "en": "Boulevard des Capucines, Paris"
       },
       "text": {
-        "ru": "Край холста обрезает две фигуры на балконе. Чтобы отличить московскую версию от картины в Канзас-Сити, проверьте и направление холста, и номер.",
-        "en": "Two figures on the balcony are cut by the frame. To distinguish the Moscow version from the one in Kansas City, check both orientation and inventory number."
+        "ru": "У правого края холста два человека в цилиндрах смотрят с балкона на толпу. Моне дважды написал этот вид. В Москве хранится горизонтальное полотно, в Канзас-Сити — вертикальное.",
+        "en": "At the right edge, two men in top hats look down from a balcony at the crowd. Monet painted this view twice. The horizontal canvas is in Moscow, the vertical one in Kansas City."
       },
       "sources": [
         "collectors-cat-b",
         "collectors-nadar",
-        "collectors-old"
+        "collectors-old",
+        "collectors-new-b"
       ],
       "links": [
         "art-monet",
@@ -401,6 +402,18 @@
       },
       "date": {
         "year": 1873
+      },
+      "material": {
+        "ru": "Холст, масло",
+        "en": "Oil on canvas"
+      },
+      "dimensionsCm": {
+        "height": 61,
+        "width": 80
+      },
+      "gaps": {
+        "ru": "Для схемы взяты 61 × 80 см из каталога ГМИИ. Те же размеры указаны в подписи к ил. 1 музея Нельсона — Аткинса. Для того же Ж-3397 в NeWestMuseum приведены 60,5 × 80 см. Причина расхождения неизвестна.",
+        "en": "The diagram uses the Pushkin Museum’s 61 × 80 cm, also given in fig. 1 of the Nelson-Atkins catalogue. NeWestMuseum lists 60.5 × 80 cm for the same Ж-3397. The difference remains unexplained."
       }
     },
     {
@@ -410,13 +423,14 @@
         "en": "Haystack near Giverny"
       },
       "text": {
-        "ru": "У Морозова это № 17 в каталоге выставки, позднее № 370 в ГМНЗИ. В музейной базе дата шире, чем в описи выставочного каталога.",
-        "en": "Morozov marked no. 17 in an exhibition catalogue. Later the painting was no. 370 at the State Museum of New Western Art. The museum record gives a broader date range than the exhibition inventory."
+        "ru": "Стог отбрасывает на луг длинную тень. В каталоге выставки 1906 года Морозов отметил эту работу под № 17. В описи возле номера стоит 1889 год. Позднее в ГМНЗИ картина получила № 370. ГМИИ датирует холст шире, 1884–1889 годами.",
+        "en": "A haystack casts a long shadow across the meadow. Morozov marked no. 17 in the 1906 exhibition catalogue. The archival list dates the painting to 1889. It later became no. 370 at the State Museum of New Western Art. The Pushkin Museum gives a wider date range of 1884–89."
       },
       "sources": [
         "collectors-cat-m",
         "collectors-new-m",
-        "collectors-archive"
+        "collectors-archive",
+        "painting-src-haystack-m"
       ],
       "links": [
         "art-monet",
@@ -446,6 +460,18 @@
       "date": {
         "year": 1884,
         "endYear": 1889
+      },
+      "material": {
+        "ru": "Холст, масло",
+        "en": "Oil on canvas"
+      },
+      "dimensionsCm": {
+        "height": 64.5,
+        "width": 87
+      },
+      "gaps": {
+        "ru": "Для схемы взята ширина 87 см по каталогу ГМИИ. В NeWestMuseum у того же Ж-3398 указана ширина 81 см. Обе записи дают высоту 64,5 см.",
+        "en": "The diagram follows the Pushkin Museum’s width of 87 cm. NeWestMuseum gives 81 cm for the same Ж-3398. Both sources put the height at 64.5 cm."
       }
     },
     {
@@ -455,19 +481,21 @@
         "en": "Haystack at Giverny"
       },
       "text": {
-        "ru": "Вглядитесь в цвет пасмурного дня. Дальше проследите пейзаж через собрание Сергея Щукина. В Эрмитаж он поступил за семнадцать лет до передачи другого «Стога» в ГМИИ.",
-        "en": "Study the colours of an overcast day. Trace the landscape through Sergei Shchukin’s collection. It entered the Hermitage seventeen years before the other Haystack came to the Pushkin."
+        "ru": "Справа от стога видна вторая, меньшая копна. Сравните холст Щукина с московским «Стогом» Морозова. По каталогам Эрмитажа и ГМИИ первый на 4 см ниже и на 5,5 см уже. В Эрмитаж он поступил в 1931 году, за семнадцать лет до передачи московской картины в ГМИИ.",
+        "en": "A smaller stack stands to the right of the large one. Compare Shchukin’s canvas with Morozov’s Haystack in Moscow. According to the Hermitage and Pushkin Museum catalogues, Shchukin’s is 4 cm shorter and 5.5 cm narrower. It entered the Hermitage in 1931, seventeen years before the Moscow painting reached the Pushkin Museum."
       },
       "sources": [
         "collectors-cat-s",
         "collectors-book",
-        "collectors-cat-m"
+        "collectors-cat-m",
+        "painting-src-haystack-s"
       ],
       "links": [
         "art-monet",
         "inst-hermitage",
         "collectors-giverny",
-        "collectors-trail-hay-s"
+        "collectors-trail-hay-s",
+        "collectors-hay-m"
       ],
       "grade": "V",
       "medium": "painting",
@@ -486,6 +514,14 @@
       },
       "date": {
         "year": 1886
+      },
+      "material": {
+        "ru": "Холст, масло",
+        "en": "Oil on canvas"
+      },
+      "dimensionsCm": {
+        "height": 60.5,
+        "width": 81.5
       }
     },
     {

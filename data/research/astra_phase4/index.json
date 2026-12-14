@@ -6,8 +6,8 @@
       "bytes": 249180
     },
     "collectors": {
-      "sha256": "d5fa0dc25d2d1885f8ea6817a090e5058a4fe5df75064fd3dd7fca1cf4ff186f",
-      "bytes": 56497
+      "sha256": "1acb730c83849d89748aa89d87365e389c1c0afee0b4d5f6d62cd56d1c5e75b5",
+      "bytes": 58984
     },
     "science": {
       "sha256": "64dfd98ac291c921bc630a95dbb2f5a3975e908efaa2840abeadfe1413039603",
@@ -22,8 +22,8 @@
       "bytes": 178403
     },
     "institutions": {
-      "sha256": "caca16ed89bb1a52228eb618c8945aa8f3893f7ffc0ba92bc5d9e3f2308d3ef3",
-      "bytes": 160686
+      "sha256": "0d3a671519b83b164a0481844385cc5d88db05c461dc4310ac8f030a8afc4ee6",
+      "bytes": 161756
     },
     "sandbox_primitives": {
       "sha256": "4fd08d2ef9185daa86c23185b4060dbd9f7046619e9af8fb60fd587901bd4b4e",
@@ -46,8 +46,8 @@
       "bytes": 62883
     },
     "regions": {
-      "sha256": "9539921529aaabd83fb4bf1eb64994745e9f780fa6e2e1ac73db1ee58c2de469",
-      "bytes": 136170
+      "sha256": "987565a5c7734568736b09f16cde6a8e5bfe2ff1abf38b8e953189bf7c35007f",
+      "bytes": 136553
     },
     "regional_alignment": {
       "sha256": "1110696449131c4b15c5ec0e58aab0b7e44ed53e1bdd3fd88390d1e3cd84f32a",
@@ -66,8 +66,8 @@
       "bytes": 324542
     },
     "museum_catalogue": {
-      "sha256": "748004f97c9eac43175ef127621d02e523ad9f563aae593c0b06ba3fa9cabfa0",
-      "bytes": 293673
+      "sha256": "c42d2665727799dffebcbaab897cb0c5c650b00e8d31b1edcceb979965d12af5",
+      "bytes": 293972
     }
   },
   "metrics": {
@@ -156,6 +156,13 @@
       "sync": 31
     },
     "evidence": 25,
+    "scale": {
+      "objects": 35,
+      "catalogueLabels": 3,
+      "paintingsWithTrail": 24,
+      "withDepth": 4,
+      "orderedPairs": 1190
+    },
     "museumLabels": 56,
     "labelsByGrade": {
       "S": 26,
@@ -3808,8 +3815,8 @@
   },
   "collections": {
     "file": "collection_showcases.json",
-    "sha256": "03939b7ed963dc14da5f40ace7a6a523c6c0dca4e86a07d439a333ce44bc948b",
-    "bytes": 348135
+    "sha256": "07730c2815912d6cec02c8e581d2e608338f34905e26d21d7b6e045a4b32e778",
+    "bytes": 348258
   },
   "hosts": {
     "1851.fr": {

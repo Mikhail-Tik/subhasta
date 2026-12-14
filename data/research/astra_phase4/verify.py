@@ -13,6 +13,7 @@ from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 import json
+import math
 import re
 import sys
 from urllib.parse import urlsplit
@@ -305,6 +306,16 @@ class Gate:
 
     def artifact(self, key, row):
         inventory, holder, cat = (row.get(x) for x in ('inventory', 'holder', 'catalog'))
+        if 'dimensionsCm' in row:
+            dims = row['dimensionsCm']
+            if (not isinstance(dims, dict)
+                    or not {'height', 'width'} <= dims.keys() <= {'height', 'width', 'depth'}
+                    or not all(type(n) in (float, int) and 0 < n < math.inf for n in dims.values())):
+                self.fail(key, 'dimensionsCm needs positive numeric axes in centimetres')
+            elif not nonempty(cat) or cat not in (row.get('sources') or []):
+                self.fail(key, 'dimensionsCm needs a cited catalogue')
+            else:
+                self.counts['measured_objects'] += 1
         if 'inventoryKind' in row:
             self.fail(key, 'use identifierType instead of inventoryKind')
         if row.get('identifierType') is not None and row['identifierType'] not in IDENTIFIER_TYPES:

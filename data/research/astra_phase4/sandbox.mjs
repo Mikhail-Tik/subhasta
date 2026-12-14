@@ -1,6 +1,9 @@
 /* Optional research inspector. Mount in an empty div. No global handlers,
  * external assets or implicit publication. The host decides how to focus the map. */
 import {dateLabel,kinds} from './atlas.mjs';
+import {basisLabel} from './date-basis.mjs';
+import {hasScale} from './object-scale.mjs';
+import {mountScale,compareStyles} from './scale-compare.mjs';
 
 export function mountSandbox(container, atlas, options={}) {
   const lang=options.lang==='en'?'en':'ru', t=(ru,en)=>lang==='ru'?ru:en;
@@ -56,6 +59,21 @@ export function mountSandbox(container, atlas, options={}) {
     footer,summary,.meta,a,.ref{font-size:13px}.ref{padding:5px 0;color:#d9d4c8}.answer{padding-left:12px;border-left:2px solid var(--ink)}
     h2,h3{font:normal 28px/1.12 'Cormorant Garamond',Georgia,serif;margin:10px 0}h3{font-size:22px}
     .line input{flex:1 1 140px}label{display:block;margin:12px 0 6px}
+    .object-scale{margin:16px 0 8px;padding:10px 14px;background:radial-gradient(ellipse at 36% 45%,#223640,#182630 54%,#14212a);border:1px solid #a8d4cf38;font-variant-numeric:tabular-nums}
+    .object-scale svg{display:block;width:100%;height:auto;max-height:270px;margin:4px auto 8px}
+    .scale-title{display:block;font-size:12px;letter-spacing:.085em;color:#a8d4cf;text-transform:uppercase}
+    .object-scale figcaption{border-top:1px solid #a8d4cf38;padding-top:7px}
+    .dimensions{display:block;font:normal 22px/1.25 'Cormorant Garamond',Georgia,serif;color:#f2ca87}
+    .dimensions.second{color:#a8d4cf;margin-top:5px}.measures{display:inline-block}
+    ${compareStyles}
+    @media(max-width:360px){.object-scale{padding:10px 6px}}
+    .axes,.material,.scale-key{font-size:13px;color:#d7dfe0}
+    .material::before{content:' · '}.scale-key{display:block;color:#a9c3c6;margin-top:4px}
+    .display{border-left:2px solid #84b8bf;padding-left:12px;margin:16px 0}
+    .display-label{margin:4px 0}.display-note{margin:4px 0 6px;color:#c6d5dd;font-size:14px}
+    .object-trail{display:block;margin:12px 0;border-color:#7b9ea4;color:#bde1dc}
+    .object-trail small{display:block;letter-spacing:normal}
+    .out::after{content:'';display:inline-block;width:.43em;height:.43em;border-top:1px solid;border-right:1px solid;margin-left:.35em;vertical-align:.19em;background:linear-gradient(135deg,transparent 43%,currentColor 45%,currentColor 55%,transparent 57%)}
     @media(max-width:420px){header,nav,main,footer{padding:10px 12px}:host{font-size:14px}.row{display:block}.row small{display:block;margin-top:4px}}
   `);
   const base=node(root,'section');base.lang=lang;
@@ -75,7 +93,12 @@ export function mountSandbox(container, atlas, options={}) {
       rights.append('  ');
     }
   }
-  function show(id){state.path.push(id);render();}
+  function show(id){
+    const current=state.path.at(-1);
+    if(current)current.top=main.scrollTop;
+    state.path.push({id});
+    render();
+  }
   function cite(p,items) {
     if(!items.length)return;
     const box=node(p,'details');node(box,'summary',t('Источники','Sources')+' · '+items.length);
@@ -108,17 +131,19 @@ export function mountSandbox(container, atlas, options={}) {
       b.dataset.n=String(number+1).padStart(2,'0');return b;
     });
   }
-  function point(p,id,uncertain=false){
-    const pt=atlas.pin(id); if(!pt)return;
-    const location=atlas.get(id);
-    if(uncertain)pt.grade='U';
+  function point(p,pt,linkGrade){
+    if(!pt)return;
+    // One object may have distinct places of production, use and display.
+    // A verified building alone does not verify the object's link to it.
+    if(linkGrade==='U' || (linkGrade==='S' && pt.grade==='V'))pt={...pt,grade:linkGrade};
+    const location=atlas.get(pt.id);
     const scale={building:t('здание','building'),site:t('территория','site'),city:t('город','city'),
       region:t('регион','region'),sea:t('акватория','sea')};
     node(p,'div',[location.address,pt.lat+'°, '+pt.lng+'°',scale[pt.precision]??pt.precision,pt.grade].join(' · '),'meta');
     if(location.locationEvidence){
       const proof=location.locationEvidence;
       const what=proof.scope==='address'?t('Документ об адресе','Address record'):t('Источник координат','Coordinate source');
-      const a=node(p,'a',what+' · '+proof.grade+' ↗');
+      const a=node(p,'a',what+' · '+proof.grade,'out');
       a.href=atlas.source(proof.source).url;a.rel='noopener noreferrer';a.target='_blank';
     }
     if(location.positionNote)node(p,'div',location.positionNote[lang],'meta');
@@ -143,10 +168,12 @@ export function mountSandbox(container, atlas, options={}) {
       if(state.kind!==select.value){state.filter='';state.term=input.value='';}
       state.term=input.value;state.kind=select.value;
       target.replaceChildren();filters.replaceChildren();
+      const measured=['measured',t('С размерами','With dimensions'),hasScale];
       const byGroup={
+        artifacts:[measured],
         institutions:[['holdings',t('С номером','With references'),r=>atlas.showcase(r.id).inventory.some(o=>o.inventory)],
           ['walks',t('С маршрутами','Linked routes'),r=>atlas.showcase(r.id).routes.length>0]],
-        catalogue:[['v',t('Проверено V','Verified V'),r=>r.grade==='V'],['s',t('По описанию S','Catalogue S'),r=>r.grade==='S']],
+        catalogue:[['v',t('Проверено V','Verified V'),r=>r.grade==='V'],['s',t('По описанию S','Catalogue S'),r=>r.grade==='S'],measured],
         quest_hooks:[['base',t('Уроки','Lessons'),r=>r.id.startsWith('sandbox-')],
           ['cases',t('Расследования','Source forensics'),r=>r.id.startsWith('forensic-')],
           ...['source','culture','sync','chronology','map'].map(k=>[k,skillLabel(k),r=>r.skill===k])],
@@ -204,20 +231,20 @@ export function mountSandbox(container, atlas, options={}) {
     const data=atlas.showcase(r.id), study=data.visit;
     const section=node(main,'div','','collection');
     node(section,'small',t('Коллекция на карте','Collection on the map'));
-    const focus=atlas.get(study.focus), peer=atlas.get(study.steps[2].target);
+    const focus=atlas.get(study.focus), peer=atlas.get(study.peer);
     const intro=node(section,'div','','visit');
     node(intro,'small',t('Прогулка и каталог · ','Walk and catalogue · ')+(focus.inventory??t('без номера','unconfirmed number'))+' · '+focus.grade);
     node(intro,'h3',focus.title[lang]);
     node(intro,'div',t('Отправная точка · ','Start · ')+atlas.get(study.walk[0]).title[lang],'meta');
-    if(study.related) node(intro,'div',t('По теме · хранитель ','Related object · held by ')+atlas.get(focus.holder).title[lang],'meta');
+    if(study.related) node(intro,'div',t('Связанное собрание · ','Related collection · ')+atlas.get(focus.holder).title[lang],'meta');
     node(intro,'p',study.steps[2].prompt[lang]);
-    node(intro,'div',t('Сравнить на глобусе · ','Compare on the globe · ')+peer.title[lang],'meta');
+    node(intro,'div',t('Сравнить на глобусе · ','Compare on the globe · ')+peer.title[lang],'meta peer');
     const start=button(intro,draft.references().length?t('Заменить маршрут этим визитом','Replace itinerary with this visit'):t('Начать визит','Start visit'),()=>{
       draft.restore(atlas.compose(r.id).export());go('draft');
     },'accent');
     start.dataset.visit=r.id;
     if(focus.catalog){
-      const a=node(intro,'a',t('Открыть источник ↗','Open source ↗'));
+      const a=node(intro,'a',t('Открыть источник','Open source'),'out');
       a.href=atlas.source(focus.catalog).url;a.target='_blank';a.rel='noreferrer noopener';
     }
     node(section,'div',t('Две местные точки · около ','Two local stops · about ')+study.separationM+
@@ -237,7 +264,7 @@ export function mountSandbox(container, atlas, options={}) {
       node(showItem,'small',identifierLabel(row.identifierType)+' · '+
         (row.inventory||t('Номер не установлен','No confirmed number'))+' · '+row.grade);
       if(row.url){
-        const link=node(tile,'a',t('Источник ↗','Source ↗'));
+        const link=node(tile,'a',t('Источник','Source'),'out');
         link.rel='noopener noreferrer';link.target='_blank';link.href=row.url;
         link.setAttribute('aria-label',t('Источник · ','Source · ')+item.title[lang]);
       }
@@ -253,9 +280,37 @@ export function mountSandbox(container, atlas, options={}) {
     }
     return new Set([study.focus,...data.inventory.map(x=>x.id),...data.custody,...data.routes.map(w=>w.id),...data.trails]);
   }
+  function displayRecord(record){
+    const d=record.display;
+    if(!d || !(d.label || d.room || d.place || d.note || d.sources?.length || d.status))return;
+    const box=node(main,'div','','display');
+    const heading=d.status==='by-appointment'?t('По предварительной записи','By appointment'):
+      t('Сведения об экспозиции','Display information');
+    node(box,'small',[heading,dateLabel(d.date,lang),d.grade].filter(Boolean).join(' · '));
+    const label=d.label?.[lang] || (d.room && t('Зал ','Room ')+d.room);
+    if(label)node(box,'p',label,'display-label');
+    if(d.note)node(box,'p',d.note[lang],'display-note');
+    else node(box,'p',t('Перед визитом уточните условия доступа.','Check access before visiting.'),'meta');
+    if(d.place && d.place!==record.holder)point(box,atlas.pin(d.place),d.grade);
+    cite(box,(d.sources??[]).map(atlas.source));
+  }
+  const dateQualifications=new Map([
+    ['circa',t('Приблизительная датировка','Approximate date')],
+    ['attributed',t('Предполагаемая датировка','Attributed date')],
+    ['catalogue-range',t('Интервал по каталогу','Catalogue date range')],
+    ['production',t('Год постановки','Year of the production')],
+    ['programme-start',t('Первый день программы','First day of the programme')],
+    ['accession',t('Год поступления в музей','Accession year')]
+  ]);
   function detail(r){
     button(main,t('← Назад','← Back'),()=>{state.path.pop();render();});
-    node(main,'div',meta(r),'meta');node(main,'h2',r.title[lang]);node(main,'p',r.text[lang]);
+    node(main,'div',meta(r),'meta');node(main,'h2',r.title[lang]);
+    const basis=basisLabel(r.dateBasis,lang);
+    if(basis)node(main,'div',basis,'meta date-basis');
+    const qualifier=r.dateQualifier?.[lang] ?? dateQualifications.get(r.dateQualifier);
+    if(qualifier)node(main,'div',qualifier,'meta date-qualifier');
+    node(main,'p',r.text[lang]);
+    if(r.dimensionsCm)mountScale(main,r,lang,atlas,show,state.path.at(-1));
     if(atlas.kind(r.id)==='duels')duel(r);
     if (r.exam) {
       const level=r.class && (t('Класс ','Grade ')+r.class);
@@ -268,40 +323,45 @@ export function mountSandbox(container, atlas, options={}) {
       node(main,'p',t('Авторская связь с материалами экзамена. Сверьте класс и год по документу.',
         'Editorial alignment. Check the grade and edition in the linked specification.'),'meta');
     }
-    if (r.geo)point(main,r.id);
+    if (r.geo)point(main,atlas.pin(r.id));
     const presented=atlas.kind(r.id)==='institutions'?collection(r):new Set();
     if (r.verifiedScope)node(main,'p',r.verifiedScope[lang],'evidence');
     if (r.manufacturerNumber)node(main,'div',t('Заводское обозначение · ','Factory mark · ')+r.manufacturerNumber,'meta');
-    if (r.place)point(main,r.place,r.locationGrade==='U');
+    if(['artifacts','catalogue'].includes(atlas.kind(r.id))){
+      for(const trail of atlas.nearby(r.id,'provenance_trails')){
+        if(trail.artifact!==r.id)continue;
+        const jump=button(main,t('История предмета','Object history'),()=>show(trail.id),'object-trail');
+        jump.dataset.trail=trail.id;
+        node(jump,'small',trail.title[lang]+' · '+trail.steps.length);
+        presented.add(trail.id);
+      }
+    }
+    if (r.place && r.place!==r.creation)point(main,atlas.pin(r.place),r.locationGrade);
     if (r.creation) {
       node(main,'small',t('Место создания','Creation site')+(r.creationGrade?' · '+r.creationGrade:''));
       peek(main,atlas.get(r.creation));
-      point(main,r.creation,r.creationGrade==='U');
+      point(main,atlas.pin(r.creation),r.creationGrade);
     }
+    if (r.creationNote)node(main,'p',r.creationNote[lang],'meta creation-note');
     if (r.holder)node(main,'small',t('Собрание','Collection'));
     if (r.holder)peek(main,atlas.get(r.holder));
     if (r.catalog) {
-      const a=node(main,'a',t('Источник атрибуции ↗','Identification source ↗'));a.href=atlas.source(r.catalog).url;
+      const a=node(main,'a',t('Источник атрибуции','Identification source'),'out');a.href=atlas.source(r.catalog).url;
       a.rel='noopener noreferrer';a.target='_blank';
     }
     if(r.custodian){
       node(main,'small',t('Хранение','Custody'));
       peek(main,atlas.get(r.custodian));
     }
-    const display=r.display;
-    if(display?.label || display?.room){
-      const label=display.label?.[lang] ?? (t('Зал ','Room ')+display.room);
-      node(main,'p',label+' · '+t('по каталогу, уточните перед посещением','listed, check before a visit'),'meta');
-      if(display.place && display.place!==r.holder)point(main,display.place);
-      cite(main,(display.sources??[]).map(atlas.source));
-    } else if(display?.note) node(main,'p',display.note[lang],'meta');
+    displayRecord(r);
     const rec=atlas.evidence(r.id);
     if(rec){
       const box=node(main,'div','','evidence');
       node(box,'small',t('Сверка провенанса','Provenance review')+' · '+rec.grade);
       node(box,'p',rec.text[lang]);node(box,'p',rec.gap[lang],'meta');
       cite(box,rec.sources.map(atlas.source));
-    } else if(r.gaps?.[lang]) node(main,'p',r.gaps[lang],'meta');
+    }
+    if(r.gaps?.[lang] && r.gaps[lang]!==rec?.gap?.[lang])node(main,'p',r.gaps[lang],'meta gaps');
     if (r.city && r.past && r.bridge){
       node(main,'small',r.minutes+t(' мин · городская прогулка',' min · city walk'));
       node(main,'h3',t('Как представить это место в 1876 году','Reconstructing this place in 1876'));
@@ -334,13 +394,13 @@ export function mountSandbox(container, atlas, options={}) {
       },'accent');
       if(r.outcome)node(main,'p',r.outcome[lang]);
     }else{
-      if (r.steps) for(const [i,s] of r.steps.entries()){
+      if (r.steps) for(const {i,step:s,pin,sources} of atlas.stops(r.id)){
         const part=node(main,'article');
         node(part,'small',[stepTitle(i,r.steps.length),dateLabel(s.date,lang),s.grade].filter(Boolean).join(' · '));
         node(part,'h3',s.title[lang]);node(part,'p',s.text[lang]);
         if (s.prompt)node(part,'p',s.prompt[lang],'answer');
-        if (s.place)point(part,s.place,s.grade==='U');
-        cite(part,s.sources.map(atlas.source));
+        if (s.place)point(part,pin);
+        cite(part,sources);
       }
       const label=node(main,'label',t('Задание на остановке','Question for this stop'));
       label.htmlFor='question';
@@ -381,7 +441,7 @@ export function mountSandbox(container, atlas, options={}) {
       node(box,'small',stepTitle(i,items.length)+(minutes?' · '+minutes+t(' мин',' min'):''));button(box,item.title,()=>show(item.target),'row');
       if(item.instructions){
         node(box,'h3',item.stopTitle);
-        if(item.pin)point(box,item.pin.id,item.pin.grade==='U');
+        if(item.pin)point(box,item.pin);
         node(box,'p',item.instructions);
       }
       node(box,'p',item.prompt);cite(box,item.sources);
@@ -397,9 +457,13 @@ export function mountSandbox(container, atlas, options={}) {
     nav.replaceChildren();main.replaceChildren();main.scrollTop=0;
     const tab=(text,key)=>button(nav,text,()=>go(key)).setAttribute('aria-pressed',String(state.tab===key && !state.path.length));
     tab(t('Каталог','Catalogue'),'shelf');tab(t('Мой маршрут','My itinerary')+' · '+draft.view().length,'draft');
-    message(t('V — первоисточник · S — справочные данные · U — авторский материал или реконструкция','V — primary record · S — reference · U — authored or reconstructed'));
-    if(state.path.length)detail(atlas.get(state.path.at(-1)));
-    else if(state.tab==='shelf')shelf();else edit();
+    message(t('V — проверенный документ или музейная запись с номером · S — справочный источник · U — реконструкция или авторский материал',
+      'V — verified document or numbered museum record · S — reference source · U — reconstruction or authored material'));
+    const current=state.path.at(-1);
+    if(current){
+      detail(atlas.get(current.id));
+      main.scrollTop=current.top??0;
+    }else if(state.tab==='shelf')shelf();else edit();
     if(Number.isInteger(scroll))main.querySelectorAll('article')[scroll]?.scrollIntoView({block:'nearest'});
   }
   render();

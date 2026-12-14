@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { modules, kinds, makeAtlas } from './atlas.mjs';
+import { hasScale } from './object-scale.mjs';
 import { judgeHost, namesBannedSource } from '../../../chrono/src/core/whitelist.ts';
 
 const here = new URL('.',import.meta.url);
@@ -66,6 +67,13 @@ Object.assign(metrics,{
 });
 const views=atlas.list('institutions').map(r=>atlas.showcase(r.id));
 const labels=atlas.list('catalogue');
+const measured=[...works,...labels].filter(hasScale);
+metrics.scale={
+  objects:measured.length, catalogueLabels:labels.filter(hasScale).length,
+  paintingsWithTrail:paintings.filter(hasScale).length,
+  withDepth:measured.filter(r=>r.dimensionsCm.depth).length,
+  orderedPairs:measured.length*Math.max(0,measured.length-1)
+};
 const inventoryRows=views.flatMap(v=>v.inventory);
 Object.assign(metrics,{
   museumLabels:labels.length,labelsByGrade:sum(labels.map(x=>x.grade)),

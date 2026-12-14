@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {dateLabel,modules,makeAtlas,loadAtlas} from './atlas.mjs';
+import {dateLabel,modules,kinds,makeAtlas,loadAtlas} from './atlas.mjs';
+import {basisLabel} from './date-basis.mjs';
+import {hasScale} from './object-scale.mjs';
 
 const read = async id=>JSON.parse(await readFile(new URL(id+'.json',import.meta.url),'utf8'));
 const a=await loadAtlas(read);
@@ -20,6 +22,58 @@ test('the catalogue links work from either end and canonical records cannot be e
   }
   for (const venue of a.list('institutions')) assert.ok(a.nearby(venue.id).length,venue.id);
   assert.throws(()=>{a.get('art-ivanov').title.ru='test';});
+});
+test('catalogue indexes preserve import order and never expose mutable cache arrays',()=>{
+  const all=a.list();
+  for(const kind of [undefined,...kinds,'unknown']){
+    const expected=all.filter(r=>!kind || a.kind(r.id)===kind);
+    a.list(kind).reverse();
+    a.search('  ','en',kind).splice(0);
+    assert.deepEqual(a.list(kind),expected);
+    assert.deepEqual(a.search('','ru',kind),expected);
+  }
+  const ids=(...args)=>a.search(...args).map(r=>r.id);
+  for(const lang of ['ru','en']){
+    assert.deepEqual(ids('  ж‑3398  ',lang),['collectors-hay-m','inst-pushkin-museum']);
+    assert.deepEqual(ids('Ж—3398',lang),ids('Ж-3398',lang));
+    assert.deepEqual(ids('ФЁДОР',lang),ids('федор',lang));
+    assert.ok(ids('федор',lang,'actors').includes('letters-dostoevsky'));
+    assert.ok(ids('Alexander Ivanov',lang,'actors').includes('art-ivanov'));
+    assert.ok(ids('Александр Иванов',lang,'actors').includes('art-ivanov'));
+    assert.ok(ids(a.get('map-e-baptism').code,lang,'mappings').includes('map-e-baptism'));
+    a.search('A 3225',lang,'institutions').pop();
+    // The same letter has two links, only the holder is indexed by inventory.
+    assert.deepEqual(ids('A 3225',lang,'institutions'),['inst-orsay']);
+    assert.ok(a.showcase('inst-louvre').custody.includes('collectors-letter'));
+  }
+});
+test('each date basis distinguishes the dated milestone in both languages',()=>{
+  const codes=new Set(a.list().map(r=>r.dateBasis).filter(Boolean));
+  assert.ok(codes.size);
+  for(const key of codes){
+    const ru=basisLabel(key,'ru'),en=basisLabel(key,'en');
+    assert.ok(ru.trim() && en.trim(),key);
+    assert.notEqual(ru,en,key);
+  }
+  for(const lang of ['ru','en'])assert.equal(basisLabel('not-a-milestone',lang),'');
+});
+test('an S link keeps a verified address at S for that stop alone',()=>{
+  const stop=a.stops('letters-european-houses')[1];
+  assert.equal(stop.step.grade,'S');
+  assert.equal(stop.pin.grade,'S');
+  assert.equal(a.pin(stop.pin.id).grade,'V');
+});
+test('scale rejects missing evidence or axes and preserves independent versions of works',()=>{
+  const d=(height,width,depth)=>({catalog:'source',dimensionsCm:{height,width,depth}});
+  for(const invalid of [d(0,12),d(-1,5),d(10),d(10,2,0),d(Infinity,20),d(10,'23'),{dimensionsCm:d(20,25).dimensionsCm}])
+    assert.equal(hasScale(invalid),false);
+  assert.equal(hasScale(a.get('region-appeal')),false);
+  for(const [id,h,w] of [['collectors-boulevard',61,80],['collectors-hay-m',64.5,87],
+    ['collectors-hay-s',60.5,81.5],['institutions-rail',75,105],['institutions-parc',72.7,54.3]]){
+    const item=a.get(id);
+    assert.ok(hasScale(item) && item.sources.includes(item.catalog),id);
+    assert.deepEqual(item.dimensionsCm,{height:h,width:w});
+  }
 });
 test('each painting has a cited route and collection, with explicit regional exceptions',()=>{
   const paintings=a.list('artifacts').filter(o=>o.medium==='painting');
@@ -133,6 +187,20 @@ test('evidence agrees with each work, and topic-level matches must share a real 
       assert.equal(m.skill,task.skill);
       assert.ok(a.nearby(m.id).includes(task));
     }
+  }
+});
+test('indexed exam links agree with direct overlap, tie order and skill-only fallback',()=>{
+  const mappings=a.list('mappings');
+  for (const r of [...a.list('quest_hooks'),...a.list('walking_routes')]) {
+    if(!r.skill)continue;
+    const ids=new Set([r.id,...(r.links??[]),...r.steps.flatMap(s=>[s.target,s.place,...(s.links??[])])]);
+    const expected=['ege','oge','vpr'].flatMap(exam=>{
+      const group=mappings.filter(m=>m.exam===exam && m.skill===r.skill);
+      const exact=group.map(mapping=>({mapping,shared:mapping.links.filter(id=>ids.has(id))}))
+        .filter(x=>x.shared.length).sort((a,b)=>b.shared.length-a.shared.length);
+      return group.length && !exact.length ? [{mapping:null,exam,skill:r.skill}] : exact;
+    });
+    assert.deepEqual(a.examLinks(r.id),expected,r.id);
   }
 });
 test('all ten urban walks distinguish the source of the historic view from the exhibit',()=>{
@@ -332,6 +400,8 @@ test('every collection visit distinguishes the street, holder and peer after exp
     assert.ok(Object.isFrozen(v.visit.steps));
     assert.deepEqual(v.pin,a.pin(venue.id));
     assert.deepEqual(v.inventory.map(x=>x.id),all.filter(x=>x.holder===venue.id).map(x=>x.id));
+    assert.deepEqual(v.custody,all.filter(x=>x.custodian===venue.id && x.holder!==venue.id).map(x=>x.id));
+    assert.deepEqual(v.trails,a.list('provenance_trails').filter(t=>a.get(t.artifact).holder===venue.id).map(t=>t.id));
     for(const row of v.inventory){
       assert.ok(!seen.has(row.id));seen.add(row.id);
       const item=a.get(row.id);

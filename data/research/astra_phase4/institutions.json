@@ -68,7 +68,7 @@
       "id": "institutions-src-pushkin-museum-3",
       "title": "Musée d’Orsay. Claude Monet, La Gare Saint-Lazare",
       "url": "https://www.musee-orsay.fr/en/artworks/la-gare-saint-lazare-10897",
-      "locator": "RF 2775, inventory, signature, History – Provenance, Exhibitions (Paris 1877, New York 1886, Moscow 1971)"
+      "locator": "RF 2775, Dimensions (75 × 105 cm, framed 95.5 × 121 cm), signature, History – Provenance, Exhibitions (Paris 1877, New York 1886, Moscow 1971)"
     },
     {
       "id": "institutions-src-caillebotte-bequest",
@@ -632,13 +632,13 @@
       "id": "institutions-src-parc",
       "title": "The Metropolitan Museum of Art. The Parc Monceau",
       "url": "https://www.metmuseum.org/art/collection/search/437108",
-      "locator": "59.142, Gallery 818, curator note on seizure and restitution, credit line 1959"
+      "locator": "Object Number 59.142, Dimensions (72.7 × 54.3 cm), Gallery 818, curator note on seizure and restitution, credit line 1959"
     },
     {
       "id": "institutions-src-parc-diff",
       "title": "The Metropolitan Museum of Art. Landscape, The Parc Monceau",
       "url": "https://www.metmuseum.org/art/collection/search/437107",
-      "locator": "59.206, 1876, exhibited in 1877. Compare the house at left with 59.142"
+      "locator": "Object Number 59.206, Dimensions (59.7 × 82.6 cm), 1876, exhibited in 1877. Compare the house at left with 59.142"
     },
     {
       "id": "institutions-src-parc-tour",
@@ -2848,8 +2848,8 @@
         "en": "La Gare Saint-Lazare"
       },
       "text": {
-        "ru": "Из-за облаков пара хуже видны дальние дома, чем металл крыши. В серии много видов вокзала. Ищите горизонтальное полотно 75 × 105 см с подписью Моне справа внизу.",
-        "en": "Steam softens the distant buildings while the iron roof remains distinct. Among the station views, look for the horizontal canvas measuring 75 × 105 cm, signed at lower right."
+        "ru": "Пар скрывает дальние дома, но сквозь него ещё видны линии металлической крыши. Внизу справа найдите дату и подпись Моне. Схема показывает холст по каталогу Орсе, 75 × 105 см. У того же RF 2775 в реестре Joconde в поле Mesures стоят 75,5 × 104.",
+        "en": "Steam veils the distant buildings, but the lines of the iron roof still show through. Look for the date and Monet’s signature at lower right. The diagram uses the Musée d’Orsay’s canvas dimensions of 75 × 105 cm. The Mesures field in Joconde gives 75.5 × 104 for the same RF 2775."
       },
       "grade": "V",
       "medium": "painting",
@@ -2871,11 +2871,20 @@
         "institutions-trail-rail"
       ],
       "sources": [
-        "institutions-src-pushkin-museum-3"
+        "institutions-src-pushkin-museum-3",
+        "painting-src-rail"
       ],
       "gaps": {
-        "ru": "Карточка Орсе помечает работу как не выставленную в настоящее время. Точки мольберта и сделки не локализованы.",
-        "en": "The Orsay record marks the work as not currently on display. Easel and transaction locations remain unresolved."
+        "ru": "Размер с рамой в Орсе — 95,5 × 121 см. Он не объясняет расхождение двух записей. Музей помечает работу как не выставленную. Точки мольберта и сделки не локализованы.",
+        "en": "Orsay gives the framed size as 95.5 × 121 cm. This does not explain the difference between the records. The museum lists the work as off view. The easel and sale locations remain unknown."
+      },
+      "material": {
+        "ru": "Холст, масло",
+        "en": "Oil on canvas"
+      },
+      "dimensionsCm": {
+        "height": 75,
+        "width": 105
       }
     },
     {
@@ -2885,8 +2894,8 @@
         "en": "The Parc Monceau"
       },
       "text": {
-        "ru": "У Моне шесть видов парка. В Метрополитен-музее дом слева позволяет связать два из них. Вид 1876 года, № 59.206, показывали в 1877-м. Этот холст, № 59.142, написан только год спустя.",
-        "en": "Monet made six views of the park. A house on the left links two versions in The Met. The 1876 painting, 59.206, was exhibited in 1877. The present work, 59.142, dates from the following year."
+        "ru": "Слева между деревьями виден дом. Найдите его на двух картинах Моне в Метрополитен-музее. В 1876 году художник выбрал горизонтальный холст (59.206). Его показали в 1877-м. Перед вами вертикальная версия 1878 года (59.142), один из шести видов парка.",
+        "en": "A house shows through the trees on the left. Look for it in two of Monet’s paintings at The Met. He chose a horizontal canvas in 1876 (59.206), shown in 1877. This vertical version from 1878 (59.142) is one of six views of the park."
       },
       "grade": "V",
       "medium": "painting",
@@ -2921,6 +2930,14 @@
       "gaps": {
         "ru": "Ранние имена и точная дата обмена в 1942–1943 годах требуют сверки. Координаты парка указывают на мотив.",
         "en": "The early names and the date of the 1942–43 exchange require further evidence. The park pin marks the motif."
+      },
+      "material": {
+        "ru": "Холст, масло",
+        "en": "Oil on canvas"
+      },
+      "dimensionsCm": {
+        "height": 72.7,
+        "width": 54.3
       }
     },
     {

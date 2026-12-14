@@ -427,6 +427,20 @@
         {
           "type": "object",
           "properties": {
+            "dimensionsCm": {
+              "type": "object",
+              "description": "Catalogue dimensions in centimetres, explicitly assigned to axes. Omit when the axes are uncertain.",
+              "required": ["height", "width"],
+              "properties": {
+                "height": {"type": "number", "exclusiveMinimum": 0},
+                "width": {"type": "number", "exclusiveMinimum": 0},
+                "depth": {"type": "number", "exclusiveMinimum": 0}
+              },
+              "additionalProperties": false
+            },
+            "material": {
+              "$ref": "#/$defs/bilingual"
+            },
             "medium": {
               "type": "string",
               "pattern": "\\S"

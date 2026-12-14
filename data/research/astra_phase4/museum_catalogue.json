@@ -3851,6 +3851,10 @@
         "en": "Around July 1898"
       },
       "creation": "art-paris",
+      "material": {
+        "ru": "Альбуминовый отпечаток на бумаге",
+        "en": "Albumen print on paper"
+      },
       "dimensionsCm": {
         "height": 22.7,
         "width": 29.7
@@ -3956,6 +3960,10 @@
       "dateQualifier": {
         "ru": "Оттиск не датирован",
         "en": "Impression undated"
+      },
+      "material": {
+        "ru": "Эстамп, вертикальный формат обан",
+        "en": "Print, vertical ōban format"
       },
       "dimensionsCm": {
         "height": 32.7,

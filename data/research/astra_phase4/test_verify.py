@@ -46,6 +46,25 @@ class PhaseFourChecks(unittest.TestCase):
                              'address': 'Петербург'})
         self.assertEqual(len(gate.errors), 4)
 
+    def test_scale_requires_explicit_axes_and_catalogue(self):
+        def errors(dims, cited=True):
+            gate = Gate(False)
+            gate.kinds = {'s': 'sources'}
+            gate.records = {'s': {}}
+            gate.artifact('item', {'dimensionsCm': dims, 'catalog': 's',
+                                   'sources': ['s'] if cited else []})
+            return gate.errors
+        valid = {'height': 72.7, 'width': 54.3}
+        self.assertFalse(errors(valid))
+        self.assertFalse(errors(dict(valid, depth=6)))
+        self.assertTrue(errors(valid, cited=False))
+        for invalid in (None, [100, 120], {'width': 20}, dict(valid, size=33),
+                        dict(valid, depth=False), dict(valid, height='100'),
+                        dict(valid, height=0), dict(valid, width=-20),
+                        dict(valid, width=float('inf'))):
+            with self.subTest(invalid=invalid):
+                self.assertTrue(errors(invalid))
+
     def test_artwork_without_number(self):
         gate = Gate(False)
         gate.artifact('art-a', {'medium': 'painting', 'grade': 'V'})

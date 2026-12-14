@@ -11,6 +11,11 @@ const freeze = obj => {
   return obj;
 };
 function must(ok, message) { if (!ok) throw new Error(message); }
+function append(index,key,value) {
+  if (!index.has(key)) index.set(key,[]);
+  index.get(key).push(value);
+}
+const fold = s => s.normalize('NFKC').toLowerCase().replaceAll('ё','е').replace(/[‐‑–—]/g,'-');
 export function dateLabel(date, lang='ru') {
   if (!date) return '';
   if (date.os) {
@@ -25,6 +30,7 @@ export function makeAtlas(packs) {
   must(Array.isArray(packs) && packs.length === modules.length,'Expected '+modules.length+' research modules');
   const docs = new Map(packs.map(pack => [pack.module, pack]));
   const rows = new Map(), categories = new Map(), edges = new Map(), sources = new Map();
+  const byKind = new Map();
   const register = (entry, type) => {
     must(entry.id && !rows.has(entry.id) && !sources.has(entry.id),'Duplicate or missing ID '+entry.id);
     const value = freeze(structuredClone(entry));
@@ -35,6 +41,7 @@ export function makeAtlas(packs) {
     } else {
       rows.set(value.id,value);
       categories.set(value.id,type);
+      append(byKind,type,value);
       edges.set(value.id,new Set());
     }
   };
@@ -70,7 +77,10 @@ export function makeAtlas(packs) {
       }
     }
   }
-  function list(kind) { return [...rows.values()].filter(r => !kind || categories.get(r.id) === kind); }
+  // Keep import order. The public list is mutable, the index stays private.
+  const all = [...rows.values()];
+  const group = kind => kind ? (byKind.get(kind) ?? []) : all;
+  function list(kind) { return group(kind).slice(); }
   function nearby(id,kind) {
     get(id);
     return [...edges.get(id)].map(get).filter(r => !kind || categories.get(r.id) === kind);
@@ -90,32 +100,62 @@ export function makeAtlas(packs) {
       const target = s.target ? get(s.target) : null;
       const spot = s.place || (target?.geo ? target.id : (target?.place ?? target?.creation));
       const mapPoint = spot ? pin(spot) : null;
-      if (mapPoint && (s.grade==='U' || (target ?? r).creationGrade==='U')) mapPoint.grade='U';
+      if (mapPoint) {
+        // An address may be verified even when the link to a particular stop is weaker.
+        const record = target ?? r;
+        const linkGrade = spot===record.creation ? record.creationGrade : spot===record.place ? record.locationGrade : null;
+        const grades = [mapPoint.grade,s.grade,linkGrade];
+        if (grades.includes('U')) mapPoint.grade='U';
+        else if (grades.includes('S')) mapPoint.grade='S';
+      }
       return {i,record:target ?? r,step:s,pin:mapPoint,sources:s.sources.map(source)};
     });
   }
+  // A query should not normalize the whole catalogue on every keystroke.
+  // Cache only visited rows of supported languages, never arbitrary search terms.
+  const searchKeys = new Map([['ru',new Map()],['en',new Map()]]);
   function search(term,lang='ru',kind) {
-    const fold = s => s.normalize('NFKC').toLowerCase().replaceAll('ё','е').replace(/[‐‑–—]/g,'-');
     const q = fold(term).trim();
-    return list(kind).filter(r => !q || fold([r.id,r.inventory,pick(r.title,lang),pick(r.text,lang),r.address,visits.get(r.id)?.inventory.map(x=>x.inventory).join(' '),r.exam,r.subject,r.arts?'МХК art history':'',r.code,r.skill,r.decade,r.official?.title?.[lang],r.witness?.title?.[lang],
-      pick(r.title,lang==='ru'?'en':'ru'),dateLabel(r.date,lang)].join(' ')).includes(q));
+    if (!q) return list(kind);
+    const cache = searchKeys.get(lang);
+    return group(kind).filter(r=>{
+      let key = cache?.get(r.id);
+      if (key===undefined) {
+        key = fold([r.id,r.inventory,pick(r.title,lang),pick(r.text,lang),r.address,
+          visits.get(r.id)?.inventory.map(x=>x.inventory).join(' '),r.exam,r.subject,
+          r.arts?'МХК art history':'',r.code,r.skill,r.decade,r.official?.title?.[lang],
+          r.witness?.title?.[lang],pick(r.title,lang==='ru'?'en':'ru'),dateLabel(r.date,lang)].join(' '));
+        cache?.set(r.id,key);
+      }
+      return key.includes(q);
+    });
   }
-  // Exam formats are editorial associations. Topic matches and skill-only parallels
-  // must never be rendered as official endorsement of an authored question.
-  const match = new Map();
-  for (const card of [...list('quest_hooks'), ...list('walking_routes')]) {
+  // Index only direct exam references. Neighbourhood edges also contain inferred quests.
+  const topics=new Map(), formats=new Map(), order=new Map(), match=new Map();
+  for(const mapping of group('mappings')){
+    order.set(mapping.id,order.size);
+    if(!formats.has(mapping.skill))formats.set(mapping.skill,new Set());
+    formats.get(mapping.skill).add(mapping.exam);
+    for(const id of new Set(mapping.links))append(topics,id,{mapping,shared:[id]});
+  }
+  for(const v of topics.values())freeze(v);
+  for (const card of [...group('quest_hooks'), ...group('walking_routes')]) {
     if (!card.skill) continue;
     const ids = new Set([card.id,...(card.links??[]), ...card.steps.flatMap(s=>[s.target,s.place,...(s.links??[])])].filter(Boolean));
-    const candidates = list('mappings').filter(m=>m.skill===card.skill).map(m=>({
+    const matches = new Set();
+    for(const id of ids)for(const {mapping} of topics.get(id)??[]){
+      if(mapping.skill===card.skill)matches.add(mapping);
+    }
+    // Rank by overlap. Ties follow catalogue order regardless of which node matched first.
+    const candidates = [...matches].map(m=>({
       mapping:m, shared:m.links.filter(id=>ids.has(id))
-    })).sort((a,b)=>b.shared.length-a.shared.length);
+    })).sort((a,b)=>b.shared.length-a.shared.length || order.get(a.mapping.id)-order.get(b.mapping.id));
     const selected=[];
     for(const exam of ['ege','oge','vpr']){
-      const group=candidates.filter(m=>m.mapping.exam===exam);
-      // Do not guess a specific code from skill alone. Keep generic parallels separate.
-      const exact=group.filter(m=>m.shared.length);
+      const exact=candidates.filter(m=>m.mapping.exam===exam);
+      // A matching skill alone cannot justify a specific exam code.
       if (exact.length) selected.push(...exact);
-      else if(group.length) selected.push({mapping:null,exam,skill:card.skill});
+      else if(formats.get(card.skill)?.has(exam)) selected.push({mapping:null,exam,skill:card.skill});
     }
     match.set(card.id,freeze(selected));
     for(const {mapping:m} of selected){
@@ -123,19 +163,39 @@ export function makeAtlas(packs) {
       edges.get(card.id).add(m.id); edges.get(m.id).add(card.id);
     }
   }
-  // Allow a curator to go straight from an event or artwork to its practice topics.
-  // Neighbourhood edges also contain inferred quests. Use only the named targets here.
-  const topics=new Map();
-  for(const mapping of list('mappings'))for(const id of new Set(mapping.links)){
-    if(!topics.has(id))topics.set(id,[]);
-    topics.get(id).push({mapping,shared:[id]});
-  }
-  for(const v of topics.values())freeze(v);
   function examLinks(id) { get(id); return match.get(id)??(['quest_hooks','walking_routes'].includes(categories.get(id))?[]:topics.get(id)??[]); }
   function evidence(id) { get(id); return evidenceById.get(id)??null; }
   // Only the explicit holder relationship assigns a collection item.
   // Proximity, a related exhibition and a custody record remain independent.
-  const visits=new Map(), works=[...list('artifacts'),...list('catalogue')];
+  const visits=new Map(), works=new Set([...group('artifacts'),...group('catalogue')]);
+  const holdings=new Map(), custodians=new Map(), trailsByHolder=new Map();
+  for(const work of works){
+    if(work.holder)append(holdings,work.holder,work);
+    if(work.custodian && work.custodian!==work.holder)append(custodians,work.custodian,work.id);
+  }
+  for(const trail of group('provenance_trails')){
+    const work=get(trail.artifact);
+    if(works.has(work) && work.holder)append(trailsByHolder,work.holder,trail.id);
+  }
+  // Index both directions of explicit references without promoting mere graph
+  // neighbours. A physical stop outranks an exhibit, which outranks a thematic link.
+  const linkedVenues=new Map(), routesByVenue=new Map();
+  function linkRoutes(venue,record) {
+    for(const id of record.links??[])if(categories.get(id)==='walking_routes')append(linkedVenues,id,venue);
+  }
+  for(const venue of group('institutions'))linkRoutes(venue.id,venue);
+  for(const work of works)if(work.holder)linkRoutes(work.holder,work);
+  for(const route of group('walking_routes')){
+    const reasons=new Map();
+    for(const id of [...(linkedVenues.get(route.id)??[]),...(route.links??[])])reasons.set(id,'linked');
+    const exhibit=rows.get(route.exhibit);
+    if(works.has(exhibit))reasons.set(exhibit.holder,'exhibit');
+    for(const step of route.steps)reasons.set(step.place,'stop');
+    const guided=canCompose(route.id);
+    for(const [id,reason] of reasons)if(categories.get(id)==='institutions'){
+      append(routesByVenue,id,{id:route.id,reason,guided});
+    }
+  }
   const plans=docs.get('museum_catalogue').visits;
   for (const plan of plans) {
     const id=plan.institution;
@@ -143,31 +203,24 @@ export function makeAtlas(packs) {
     const venue=get(id), focus=get(plan.focus), peer=get(plan.peer);
     must(categories.get(peer.id)==='institutions' && id!==peer.id,'Invalid peer '+id);
     const focusHolder=focus.holder, related=focusHolder!==id;
-    must(works.includes(focus) && categories.get(focusHolder)==='institutions','Unsupported object for '+id);
+    must(works.has(focus) && categories.get(focusHolder)==='institutions','Unsupported object for '+id);
     must(!related || focusHolder!==peer.id,'Related visit needs a separate comparison venue '+id);
-    const held=works.filter(w=>w.holder===id);
+    const held=holdings.get(id)??[];
     const inventory=held.map(w=>({
       id:w.id,grade:w.grade,inventory:w.inventory??null,identifierType:w.identifierType??null,
       catalog:w.catalog??null,url:w.catalog?source(w.catalog).url:null,
       custodian:w.custodian??null
     }));
-    const custody=works.filter(w=>w.custodian===id && w.holder!==id).map(x=>x.id);
-    const explicitRoutes=new Set([...(venue.links??[]),...held.flatMap(w=>w.links??[])]);
-    const routes=list('walking_routes').flatMap(r=>{
-      const stop=r.steps.some(s=>s.place===id);
-      const exhibit=held.some(w=>w.id===r.exhibit);
-      const linked=explicitRoutes.has(r.id)||(r.links??[]).includes(id);
-      if(!stop&&!exhibit&&!linked)return [];
-      return [{id:r.id,reason:stop?'stop':exhibit?'exhibit':'linked',guided:canCompose(r.id)}];
-    });
-    const trails=list('provenance_trails').filter(t=>held.some(w=>w.id===t.artifact)).map(t=>t.id);
+    const custody=custodians.get(id)??[];
+    const routes=routesByVenue.get(id)??[];
+    const trails=trailsByHolder.get(id)??[];
     const start=get(plan.start);
     must(start.id!==id && pin(start.id) && ['building','site'].includes(start.geo.precision),'Invalid local stop '+id);
     const a=pin(start.id), b=pin(id), rad=Math.PI/180;
     // Approximate, straight-line only. Never derive travel times or street directions from pins.
     const meters=6371008.8*rad*Math.hypot(a.lat-b.lat,(a.lng-b.lng)*Math.cos((a.lat+b.lat)*rad/2));
     must(meters>10 && meters<2200,'Check walking anchors '+id);
-    const peerHasObjects=works.some(w=>w.holder===peer.id);
+    const peerHasObjects=holdings.has(peer.id);
     const peerPrompt=peerHasObjects
       ? {ru:'Сопоставьте с точкой «'+peer.title.ru+'». Подберите для общего стенда ещё один источник. Назовите его хранителя и сформулируйте, что он добавляет к первому наблюдению.',
          en:'Compare with '+peer.title.en+'. Choose one more source for the display, name its custodian and explain what it adds to your first observation.'}
@@ -188,7 +241,7 @@ export function makeAtlas(packs) {
       visit:{format:'walk-and-compare',grade:'U',minutes:15,walk:[a.id,b.id],separationM:Math.round(meters/50)*50||50,
         focus:focus.id,focusHolder,peer:peer.id,related,steps}}));
   }
-  must(list('institutions').length===visits.size,'Every institution needs a visit plan');
+  must(group('institutions').length===visits.size,'Every institution needs a visit plan');
   function showcase(id) {
     must(visits.has(id),'No institution '+id);
     return visits.get(id);
