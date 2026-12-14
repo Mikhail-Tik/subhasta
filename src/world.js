@@ -22,6 +22,7 @@
              players by kind with whom they represent, and its flows; a player opens its own card
    Test hooks: window.__WORLD = {mode, year, state, project, pinAt, events, rebuild}. Without a 2D canvas (jsdom) the
    overlay renders, the card works from the list, and the globe is omitted. Names here are prefixed wd/WD_. */
+const WD_FIELD_LESSONS = /*__FIELD_LESSONS__*/[];
 const WD_ZMAX=16;   /* v36: 16× — inside a country to a city's quarter; the relief's fine tiles carry it, the place cards the rest (was 6) */   /* v30.1: the globe zooms to 6× (was 3.2), smoothly — geometric steps eased out, so a city can be read */
 const WD_MODES=[['now','Now'],['eye','The Eye'],['net','Net'],['then','Then'],['shifts','Shifts'],['notes','Notes']];
 /* the Net’s lenses: a centre, a zoom and a reach in degrees; a city belongs to the lens within its reach */
@@ -101,7 +102,7 @@ function renderWorld(el){if(!el)return;if(wdTeardown){try{wdTeardown();}catch(e)
   const G={mode:'now',lon0:tzLon,lat0:22,auto:true,hover:null,hovering:false,focused:false,hidden:!!document.hidden,visible:true,reduced:!!(mqReduce&&mqReduce.matches),w:0,h:0,dpr:1,R:0,cx:0,cy:0,k:1,fly:null,vel:0,raf:0,last:0,phase:0,ctx:null,T:null,suppressClick:false,idleAt:0,
     year:1874,playing:false,playT:0,born:new Map(),t0:performance.now(),pins:[],events:[],notes:[],placing:false,place:null,era:null,sel:null};
   wdState=G;
-  G.jump=()=>{const j=wdPending;if(!j)return;wdPending=null;if(j.mode==='net'){setMode('net');if(j.lens)setLens(j.lens);if(j.lot){G.net.lot=j.lot;const f=NFL.find(x=>x.id===j.lot);if(f){flyTo(f.rl[0],f.rl[1],900,false);if(!G.reduced)zoomTo(Math.max(G.zoom,1.6),900);}}if(j.layer==='ocean'){['money','vaults','currents','temps'].forEach(k=>{G.net[k]=true;});drawNetCtl();drawLegend();drawLead();}else if(j.layer){G.net[j.layer]=true;drawNetCtl();drawLegend();drawLead();}if(j.stone)openStone(j.stone);else if(j.player)openPlayer(j.player);else if(j.vault)openVault(j.vault);else if(j.city){const ck=wdRouteKey(j.city)||j.city;const ll=wdLL(ck);if(ll&&!NCITY.some(x=>x.c===ck))flyTo(ll[0],ll[1],900,false);openNetCity(ck,j.focus);}redraw();return;}const ll=j.city&&wdLL(j.city);if(j.mode==='then'&&Number.isFinite(+j.year)){G.year=Math.max(-43000,Math.min(2026,Math.round(+j.year)));setMode('then');if(ll)flyTo(ll[0],ll[1],1200,true);openYear(false);}else{setMode(j.mode||'now');if(ll)flyTo(ll[0],ll[1],1200,true);const p=j.city&&G.pins.find(x=>x.c===j.city);if(p)openPin(p);}};
+  G.jump=()=>{const j=wdPending;if(!j)return;wdPending=null;if(j.mode==='net'){setMode('net');if(j.lens)setLens(j.lens);if(j.lot){G.net.lot=j.lot;const f=NFL.find(x=>x.id===j.lot);if(f){flyTo(f.rl[0],f.rl[1],900,false);if(!G.reduced)zoomTo(Math.max(G.zoom,1.6),900);}}if(j.layer==='ocean'){['money','vaults','currents','temps'].forEach(k=>{G.net[k]=true;});drawNetCtl();drawLegend();drawLead();}else if(j.layer){G.net[j.layer]=true;drawNetCtl();drawLegend();drawLead();}if(j.stone)openStone(j.stone);else if(j.player)openPlayer(j.player);else if(j.vault)openVault(j.vault);else if(j.city){const ck=wdRouteKey(j.city)||j.city;const ll=wdLL(ck);if(ll&&!NCITY.some(x=>x.c===ck))flyTo(ll[0],ll[1],900,false);openNetCity(ck,j.focus);}redraw();return;}const ll=j.city&&wdLL(j.city);if(j.mode==='then'&&Number.isFinite(+j.year)){G.year=Math.max(-43000,Math.min(2026,Math.round(+j.year)));setMode('then');const site=fieldLessons.find(s=>s.id===j.fieldSite);if(site)flyTo(site.lon,site.lat,0,false);else if(ll)flyTo(ll[0],ll[1],1200,true);openYear(false);}else{setMode(j.mode||'now');if(ll)flyTo(ll[0],ll[1],1200,true);const p=j.city&&G.pins.find(x=>x.c===j.city);if(p)openPin(p);}};
   /* ---- the plate, prepared once (v26): the land hatched along the parallels like a copperplate map, the borders as hairlines ---- */
   const NAMES=Array.isArray(GLOBE_COUNTRIES)?GLOBE_COUNTRIES:[];const PLATE=glbPlate(NAMES);
   /* ---- the time layer ---- */
@@ -161,6 +162,58 @@ function renderWorld(el){if(!el)return;if(wdTeardown){try{wdTeardown();}catch(e)
   </div>`;
   const wrap=$('.wd',el),stage=$('.wd-stage',el),cv=$('.wd-cv',el),pl=$('.wd-pl',el),card=$('.wd-card',el),cardB=$('.wd-cb',el),cardH=$('.wd-ch',el),cardK=$('.wd-ck',el),rail=$('.wd-rail',el),range=$('.wd-range',el),playBtn=$('.wd-play',el),yrEl=$('.wd-yr',el);
   const listeners=[];const on=(t,ev,f,o)=>{t.addEventListener(ev,f,o);listeners.push([t,ev,f,o]);};
+  const fieldLessons = inArtifact() ? [] : WD_FIELD_LESSONS.map(s => ({...s, position:glbVec(s.lon,s.lat)}));
+  let fieldHits = [], fieldHitYear = null;
+  const fieldAt = year => fieldLessons.filter(s => s.startYear <= year && year <= s.endYear);
+  function fieldHref(site) {
+    const params = new URLSearchParams({from:'terminal', year:String(G.year)});
+    if(site) params.set('site',site.id);
+    return 'chrono/field/index.html?' + params + (site ? '#field-' + site.id : '#world');
+  }
+  function fieldRows(sites) {
+    return sites.map(s => `<a class="wd-ev wd-field-enter" href="${esc(fieldHref(s))}" lang="ru"><span class="tt"><b>${esc(s.title)}</b><small>${esc(s.place)} · ${esc(s.date)}</small></span><span aria-hidden="true">↗</span></a>`).join('');
+  }
+  function enterFieldGroup(group) {
+    if(group.sites.length === 1) {
+      const site=group.sites[0];
+      setHash('world-year-'+G.year+'-at-'+site.id,false);
+      location.assign(fieldHref(site));
+      return;
+    }
+    play(false);
+    openCard(wdRu() ? wdYearRu(G.year) : wdYear(G.year),
+      wdRu() ? 'Наземные уроки поблизости' : 'Field lessons nearby',fieldRows(group.sites));
+  }
+  function drawFieldSites(c,T,year) {
+    fieldHits=[];
+    fieldHitYear=year;
+    for(const site of fieldAt(year)){
+      const [x,y,depth]=proj(site.position);
+      if(depth<=0) continue;
+      const near=fieldHits.find(g=>Math.hypot(g.x-x,g.y-y)<25);
+      if(near) near.sites.push(site);
+      else fieldHits.push({x,y,sites:[site]});
+    }
+    for(const g of fieldHits){
+      c.save();c.translate(g.x,g.y);
+      c.beginPath();c.arc(0,0,9,0,TAU);c.fillStyle=glbCss(T.ink,1);c.fill();
+      c.strokeStyle=glbCss(T.paper,1);c.lineWidth=1.5;c.stroke();
+      if(g.sites.length>1){
+        c.font='bold 11px '+T.ui;c.textAlign='center';c.textBaseline='middle';
+        c.fillStyle=c.strokeStyle;c.fillText(String(g.sites.length),0,.5);
+      }else{
+        c.beginPath();c.moveTo(-4,-3);c.lineTo(0,-2);c.lineTo(4,-3);c.lineTo(4,3);c.lineTo(0,4);c.lineTo(-4,3);c.closePath();c.stroke();
+        c.beginPath();c.moveTo(0,-2);c.lineTo(0,4);c.stroke();
+      }
+      c.restore();
+    }
+  }
+  on(wrap,'click',e=>{
+    const link=e.target.closest('a.wd-field-enter,a.wd-field-index');
+    if(!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const site=new URL(link.href).searchParams.get('site');
+    setHash('world-year-'+G.year+(site ? '-at-'+site : ''),false);
+  });
   /* ---- the lead, per mode ---- */
   function lead(){const P=G.pins;
     if(G.mode==='now'){const sold=G.events.filter(e=>e.k==='lot'||e.k==='sale'),coming=G.events.filter(e=>e.k==='coming'),cities=new Set(sold.map(e=>e.c)),tot=sold.reduce((s,e)=>s+e.v,0);const top=sold.filter(e=>e.k==='lot').sort((a,b)=>b.v-a.v)[0]||sold.slice().sort((a,b)=>b.v-a.v)[0];const next=coming.slice().sort((a,b)=>String(a.d).localeCompare(String(b.d))||b.v-a.v)[0];const since=['January','February','March','April','May','June','July','August','September','October','November','December'][+glbAddDays(NOW,-WD_BACK).slice(5,7)-1];
@@ -214,7 +267,7 @@ function renderWorld(el){if(!el)return;if(wdTeardown){try{wdTeardown();}catch(e)
     $$('[data-rdgo]',cardB).forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.rdgo;if(id==='all')return openReadings('all');const r=R.find(x=>x.id===id);if(!r)return;if(r.ref)return wdOpen(r.ref);if(r.city){const p=G.pins.find(x=>x.c===r.city);if(p)return openPin(p);}if(r.open==='all')return openAll();if(r.go){go(r.go);if(r.anchor)setTimeout(()=>{const t=$(r.anchor);if(t)scrollToEl(t);},120);}}));}
   function drawLegend(){const lg=$('.wd-legend',el);if(G.mode==='now'){const s=G.pins.filter(p=>p.kind==='sold').length,n=G.events.filter(e=>e.k==='news').length,f=G.events.filter(e=>e.k==='fair').length;const c2=G.pins.filter(p=>p.E.some(e=>e.k==='coming')).length;const fr=G.pins.filter(p=>p.fresh).length;lg.innerHTML=`<span><i class="sold"></i>${s} ${s===1?'city':'cities'} with sales</span>${fr?`<span><i class="fresh"></i>${fr} sold this week</span>`:''}<span><i class="coming"></i>${c2} with sales to come</span><span><i class="fair"></i>${f} fairs and shows</span><span><i class="news"></i>${n} news</span>${OB.objects.length?`<button class="wd-lay${(G.layers||{}).objects===false?'':' on'}" data-wlay="objects"><i class="obj"></i>${OB.objects.length} objects of value</button><button class="lk wd-objs" data-wobjs>the list</button>`:''}${(TD.conflicts||[]).length?`<button class="wd-lay${(G.layers||{}).conflicts===false?'':' on'}" data-wlay="conflicts"><i class="con"></i>${TD.conflicts.length} armed conflicts today</button>`:''}`;}
     else if(G.mode==='then'){const open=!!store.get('wd.key.then',false);const items=`<span><i class="mv"></i>a movement at its centre</span><span><i class="ar"></i>a painter, at their birthplace</span>${HD.events.length?`<span><i class="ev"></i>an event; a road travelled by the year</span>`:''}${HD.wonders.length?`<span><i class="won"></i>a wonder standing</span>`:''}${HD.people.length?`<span><i class="per"></i>a thinker or a ruler alive</span>`:''}${(HD.cities||[]).length?`<span><i class="cty"></i>a city through time</span>`:''}${HD.events.some(e=>e.kind==='migration')?`<button class="wd-lay${(G.layers||{}).migration===false?'':' on'}" data-wlay="migration"><i class="mig"></i>a people on the move</button>`:''}${HD.events.some(e=>e.kind==='plague')?`<button class="wd-lay${(G.layers||{}).plague===false?'':' on'}" data-wlay="plague"><i class="plg"></i>an epidemic spreading</button>`:''}${HD.events.some(e=>e.kind==='journey'||e.kind==='voyage')?`<button class="wd-lay${(G.layers||{}).journey===false?'':' on'}" data-wlay="journey"><i class="jny"></i>a journey, a voyage</button>`:''}${histYears().length?`<span><i class="pol"></i>a state of the year</span><span><i class="folk"></i>a people or a culture without a state</span>`:''}${typeof GEO_NE==='object'&&GEO_NE?`<button class="wd-lay${(G.layers||{}).geo===false?'':' on'}" data-wlay="geo"><i class="riv"></i>rivers, lakes, mountains</button>`:''}${typeof ECON==='object'&&ECON&&(ECON.sites||[]).length?`<button class="wd-lay${(G.layers||{}).econ===false?'':' on'}" data-wlay="econ"><i class="eco"></i>works, mines, dams, canals</button>`:''}<p class="faint wd-keyn">${HD.licence?`Borders: historical-basemaps, ${esc(HD.licence)}. `:''}The map ends with 2022: the years since are being prepared.</p>`;   /* v36: the key folds away — one line on the map until the reader opens it */
-      lg.innerHTML=`<button class="wd-keyb" type="button" aria-expanded="${open}">${open?'Hide the key':'The key to the map'}</button><div class="wd-keyp"${open?'':' hidden'}>${items}</div>`;
+      lg.innerHTML=`${fieldLessons.length ? `<a class="wd-field-index" href="${esc(fieldHref())}">${wdRu()?'Глобус уроков':'Field atlas'} ↗</a>` : ''}<button class="wd-keyb" type="button" aria-expanded="${open}">${open?'Hide the key':'The key to the map'}</button><div class="wd-keyp"${open?'':' hidden'}>${items}</div>`;
       const kb=$('.wd-keyb',lg);if(kb)kb.addEventListener('click',()=>{store.set('wd.key.then',!open);drawLegend();G.uiB=null;redraw();});}
     else if(G.mode==='shifts')lg.innerHTML=`<span><i class="ce"></i>the centre, by era</span><span><i class="rise"></i>rising now</span>`;
     else if(G.mode==='eye')lg.innerHTML=`<span><i class="ar"></i>where a work in the Eye’s pool was made</span>`;
@@ -249,12 +302,13 @@ function renderWorld(el){if(!el)return;if(wdTeardown){try{wdTeardown();}catch(e)
     else if(G.mode==='then')openYear();else if(G.mode==='shifts')openEras();else if(G.mode==='net')netAll();else openNotes();}
   /* ---- then: the year ---- */
   function setYear(y,fly){y=Math.max(-43000,Math.min(WD_END,Math.round(y)));if(y===G.year&&!fly)return;const dy=y-(G.year||0);G.year=y;const held=(G.zoom||1)>1.15||!G.auto||G.focused;   /* v34: a reader who has come close to a place, or has taken hold of the globe, keeps the view while the years run */
-    if(!G.reduced&&!held&&Math.abs(dy)<4000&&!G.fly&&!drag)G.vel=Math.max(-70,Math.min(70,-dy*.9));histGet(y);if((G.zoom||1)>=1.5)histFineGet(y);const ny=histSnapYear(y+100);if(ny!=null)histGet(ny);range.value=String(Math.round(wdY2T(y)*1000));range.setAttribute('aria-valuetext',wdYear(y));yrEl.textContent=wdYear(y);drawLead();if(!card.hidden&&G.mode==='then'&&!G.ruCard)openYear(false);   /* v35: a card of the Russia layer stays while its story sets the year */
+    if(!G.reduced&&!held&&Math.abs(dy)<4000&&!G.fly&&!drag)G.vel=Math.max(-70,Math.min(70,-dy*.9));histGet(y);if((G.zoom||1)>=1.5)histFineGet(y);const ny=histSnapYear(y+100);if(ny!=null)histGet(ny);range.value=String(Math.round(wdY2T(y)*1000));range.setAttribute('aria-valuetext',wdYear(y));yrEl.textContent=wdYear(y);const atlasLink=$('.wd-field-index',el);if(atlasLink)atlasLink.href=fieldHref();drawLead();if(!card.hidden&&G.mode==='then'&&!G.ruCard)openYear(false);   /* v35: a card of the Russia layer stays while its story sets the year */
     if(fly!==false&&!held){const am=activeMv(y);if(am.length){let sx=0,sy=0,sz=0;am.forEach(x=>x.centres.forEach(c=>{sx+=c.v[0];sy+=c.v[1];sz+=c.v[2];}));const lon=Math.atan2(sy,sx)*180/Math.PI,lat=Math.atan2(sz,Math.hypot(sx,sy))*180/Math.PI;if(Math.abs(wrapLon(lon-G.lon0))>18||Math.abs(lat-G.lat0)>12)flyTo(lon,lat,fly===true?900:1600,true);}}
     redraw();}
   function openYear(focus){const y=G.year,am=activeMv(y).sort((a,b)=>b.from-a.from),al=alive(y);const pics=[];const painters=al.filter(x=>x.pics.length).sort((a,b)=>(b.lot?1:0)-(a.lot?1:0)||b.b-a.b);for(let round=0;pics.length<8&&painters.some(x=>x.pics.length>round);round++)painters.forEach(x=>{const id=x.pics[round];if(id&&pics.length<8&&!pics.includes(id))pics.push(id);});   /* one picture per painter first */
     const lots=RESULTS.filter(r=>{const b=ARTIST_BORN[r.artist];return b&&b[1]+18<=y&&(b[2]==null?2027:b[2])>=y;}).sort((a,b)=>b.price-a.price).slice(0,3);
     openCard(`${am.length} ${am.length===1?'movement':'movements'} · ${al.length} painters`,wdYear(y),`${pics.length?`<div class="wd-pics">${pics.map(id=>`<a href="#" data-lb="${esc(id)}" class="wd-pic" title="${esc(IMG[id].a+', '+IMG[id].t+', '+IMG[id].y)}"><img src="img/t/${esc(id)}.jpg" alt="${esc(IMG[id].a+', '+IMG[id].t)}" loading="lazy"></a>`).join('')}</div><div class="wd-sub">Painted by artists alive in ${esc(wdYear(y))}; click for the full picture and its credit.</div>`:''}
+      ${fieldAt(y).length ? `<div class="wd-sec"><span class="label cap">${wdRu()?'Уроки, чья датировка включает этот год':'Field lessons whose date range includes this year'}</span>${fieldRows(fieldAt(y))}</div>` : ''}
       ${centuryHTML(y)}
       ${am.length?`<div class="wd-sec"><span class="label cap">Alive this year</span>${am.map(x=>`<button class="wd-ev mv" data-wmove="${esc(x.m.id)}"><span class="kk">${x.from>=y-12?'New':''}</span><span class="tt"><b>${esc(x.m.n)}</b><small>${esc(x.m.place)} · ${esc(wdYear(x.from))}–${x.m.to==null?'now':esc(wdYear(x.to))}</small></span></button>`).join('')}</div>`:'<div class="wd-sub">No movement in the terminal’s list is alive this year; the painters below were.</div>'}
       ${al.length?`<div class="wd-sec"><span class="label cap">At work</span><p class="wd-names">${al.sort((a,b)=>(b.lot?1:0)-(a.lot?1:0)||a.b-b.b).slice(0,24).map(x=>x.lot?`<button class="ref" data-ref="artist:${esc(x.a)}">${esc(x.a)}</button>`:esc(x.a)).join(', ')}${al.length>24?` and ${al.length-24} more`:''}.</p></div>`:''}
@@ -807,6 +861,7 @@ function renderWorld(el){if(!el)return;if(wdTeardown){try{wdTeardown();}catch(e)
     for(const x of named){const nm=typeof L10N==='object'&&L10N.name?L10N.name(x.a):x.a;const put=placeLabel(c,nm,x.sx,x.sy,5*G.k,15);if(!put)continue;text(c,nm,put[0],put[1],T.ink2,.95);}
     drawEcon(c,T);if(HD.wonders.length)drawWonders(c,T,y);
     drawGeoLabels(c,T);   /* v36: the physical names last — they give way to history */
+    drawFieldSites(c,T,y);
   }
   function drawShifts(c,T,now){CE.forEach(e=>{const q=proj(e.v);e.sx=q[0];e.sy=q[1];e.d=q[2];});
     c.lineCap='round';CEARCS.forEach(a=>{const lit=G.era==null||G.era===a.i||G.era===a.i-1;c.beginPath();polyline(c,a.pts,lifted);c.setLineDash([]);c.lineWidth=(lit?1.8:1.1)*G.k;c.strokeStyle=glbCss(T.live,lit?.55:.18);c.stroke();if(lit&&!G.reduced){c.setLineDash([5*G.k,11*G.k]);c.lineDashOffset=-G.phase*24*G.k;c.strokeStyle=glbCss(T.live2,.9);c.stroke();c.setLineDash([]);}});c.lineCap='butt';
@@ -907,7 +962,12 @@ function renderWorld(el){if(!el)return;if(wdTeardown){try{wdTeardown();}catch(e)
   function redraw(){if(!G.ctx)return;if(!G.w&&!fit())return;if(animating())kick();else draw();}
   function flyTo(lon,lat,dur,resume){lat=clampLat(lat==null?G.lat0:lat);G.vel=0;if(!resume){G.auto=false;}if(G.reduced||!G.ctx){G.lon0=wrapLon(lon);G.lat0=lat;redraw();return;}const dlon=wrapLon(lon-G.lon0);G.fly={lon:G.lon0,lat:G.lat0,dlon,dlat:lat-G.lat0,t0:performance.now(),dur:dur||Math.min(1500,500+Math.abs(dlon)*4),resume:!!resume};kick();}
   /* ---- pointer, keyboard, observers ---- */
-  function hitAt(x,y){let best=null,bd=1e9;const test=(sx,sy,d,reach,ref)=>{if(d<=0)return;const dd=Math.hypot(sx-x,sy-y);if(dd<reach&&dd<bd){bd=dd;best=ref;}};
+  function hitAt(x,y){
+    if(G.mode==='then' && fieldHitYear===G.year){
+      const field=fieldHits.find(g=>Math.hypot(x-g.x,y-g.y)<=12);
+      if(field) return {t:'fieldLesson',group:field};
+    }
+    let best=null,bd=1e9;const test=(sx,sy,d,reach,ref)=>{if(d<=0)return;const dd=Math.hypot(sx-x,sy-y);if(dd<reach&&dd<bd){bd=dd;best=ref;}};
     if(G.mode==='now'){G.pins.forEach(p=>test(p.sx,p.sy,p.d,Math.max(12,p.r+6),{t:'pin',p}));if((G.layers||{}).objects!==false)OB.objects.forEach(o=>{if(o.sx!=null)test(o.sx,o.sy,o.d,9*G.k,{t:'obj',o});});if((G.layers||{}).conflicts!==false)todayAt(WD_NOW).forEach(k=>{if(k.sx!=null)test(k.sx,k.sy,k.d,10*G.k,{t:'con',k});});}
     else if(G.mode==='then'){activeMv(G.year).forEach(x=>x.centres.forEach(cc=>test(cc.sx,cc.sy,cc.d,12*G.k,{t:'mv',x,cc})));const y=G.year;eventsAt(y).forEach(e=>{if(e.sx!=null)test(e.sx,e.sy,e.d,11*G.k,{t:'ev',e});});wondersAt(y).forEach(({w})=>{if(w.sx!=null)test(w.sx,w.sy-8*G.k,w.d,14*G.k,{t:'won',w});});peopleAt(y).forEach(p=>{if(p.sx!=null)test(p.sx,p.sy,p.d,7*G.k,{t:'per',p});});citiesAt(y).forEach(x=>{if(x.sx!=null)test(x.sx,x.sy,x.d,9*G.k,{t:'cty',x});});if(typeof ruHits==='function')ruHits(test);(G.ecHits||[]).forEach(h=>test(h.sx,h.sy,h.d,(h.kind==='site'?7:10)*G.k,{t:'ec',h}));(G.geoHits||[]).forEach(g=>test((g.bx[0]+g.bx[2])/2,(g.bx[1]+g.bx[3])/2,g.d,Math.max(8*G.k,(g.bx[3]-g.bx[1])*.9),{t:'geo',x:g.x}));}
     else if(G.mode==='shifts')CE.forEach(e=>test(e.sx,e.sy,e.d,14*G.k,{t:'era',e}));
@@ -920,8 +980,11 @@ function renderWorld(el){if(!el)return;if(wdTeardown){try{wdTeardown();}catch(e)
     return best;}
   function localXY(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
   function lonlatAt(x,y){const X=(x-G.cx)/G.R,Y=-(y-G.cy)/G.R;const r2=X*X+Y*Y;if(r2>1)return null;const Z=Math.sqrt(1-r2);const lam=G.lon0*Math.PI/180,phi=G.lat0*Math.PI/180;const cp2=Math.cos(phi),sp2=Math.sin(phi);const x1=Z*cp2-Y*sp2,up=Z*sp2+Y*cp2,y1=X;const vx=x1*Math.cos(lam)-y1*Math.sin(lam),vy=x1*Math.sin(lam)+y1*Math.cos(lam),vz=up;return [Math.atan2(vy,vx)*180/Math.PI,Math.atan2(vz,Math.hypot(vx,vy))*180/Math.PI];}
-  const hitKey=h=>h?(h.t==='pin'?h.p.c:h.t==='mv'?'mv:'+h.x.m.id:h.t==='ev'?'ev:'+h.e.id:h.t==='won'?'won:'+h.w.id:h.t==='per'?'per:'+h.p.id:h.t==='cty'?'cty:'+h.x.id:h.t==='obj'?'obj:'+h.o.id:h.t==='con'?'con:'+h.k.id:h.t==='era'?'era:'+h.e.i:h.t==='city'?'city:'+h.n.c:h.t==='stone'?'stone:'+h.n.c:h.t==='arc'?'arc:'+h.f.id+':'+h.leg:h.t==='trade'?'trade:'+h.f.from+h.f.to+h.f.year:h.t==='ru'?'ru:'+(h.ref&&h.ref.kind)+':'+(h.ref&&h.ref.id):h.t==='geo'?'geo:'+h.x.n:h.t==='ec'?(h.h.kind==='site'?'ecs:':'ect:')+h.h.x.id:h.p.id):null;
-  function tipFor(h){if(h.t==='arc'){const f=h.f;return `<div class=k>${esc(f.r.artist)}, ${esc(cut(f.r.title,40))} · ${esc(mm(f.v))}</div><div class=v>${h.leg==='in'?`${esc(f.from)} → ${esc(f.room)}: consigned${f.fromWho?' by '+esc(cut(f.fromWho,50)):''}`:`${esc(f.room)} → ${esc(f.to)}: bought${f.toWho?' by '+esc(cut(f.toWho,50)):''}`} · ${esc(fdate(f.d))}</div><div class="faint">click for the lot and its money</div>`;}
+  const hitKey=h=>h?(h.t==='fieldLesson'?'field:'+h.group.sites[0].id:h.t==='pin'?h.p.c:h.t==='mv'?'mv:'+h.x.m.id:h.t==='ev'?'ev:'+h.e.id:h.t==='won'?'won:'+h.w.id:h.t==='per'?'per:'+h.p.id:h.t==='cty'?'cty:'+h.x.id:h.t==='obj'?'obj:'+h.o.id:h.t==='con'?'con:'+h.k.id:h.t==='era'?'era:'+h.e.i:h.t==='city'?'city:'+h.n.c:h.t==='stone'?'stone:'+h.n.c:h.t==='arc'?'arc:'+h.f.id+':'+h.leg:h.t==='trade'?'trade:'+h.f.from+h.f.to+h.f.year:h.t==='ru'?'ru:'+(h.ref&&h.ref.kind)+':'+(h.ref&&h.ref.id):h.t==='geo'?'geo:'+h.x.n:h.t==='ec'?(h.h.kind==='site'?'ecs:':'ect:')+h.h.x.id:h.p.id):null;
+  function tipFor(h){if(h.t==='fieldLesson'){
+    const sites=h.group.sites;
+    return '<div class="k">'+esc(wdRu()?'С земли':'Field lesson · RU')+'</div><div class="v">'+esc(sites[0].title)+'</div><div class="faint">'+esc(sites[0].date)+(sites.length>1?' · +'+(sites.length-1):'')+'</div>';
+  }if(h.t==='arc'){const f=h.f;return `<div class=k>${esc(f.r.artist)}, ${esc(cut(f.r.title,40))} · ${esc(mm(f.v))}</div><div class=v>${h.leg==='in'?`${esc(f.from)} → ${esc(f.room)}: consigned${f.fromWho?' by '+esc(cut(f.fromWho,50)):''}`:`${esc(f.room)} → ${esc(f.to)}: bought${f.toWho?' by '+esc(cut(f.toWho,50)):''}`} · ${esc(fdate(f.d))}</div><div class="faint">click for the lot and its money</div>`;}
     if(h.t==='trade'){const f=h.f;return `<div class=k>${esc(f.a[0])} → ${esc(f.b[0])} · ${esc(mm(f.v))}</div><div class=v>works of art, HS ${esc(f.hs)}, ${esc(String(f.year))} · as ${esc(f.from)} reports it</div><div class="faint">click for the corridor’s record</div>`;}
     if(h.t==='pin'){const p=h.p;const top=p.E.filter(e=>e.k==='lot'||e.k==='sale').sort((a,b)=>b.v-a.v)[0]||p.E[0];return `<div class=k>${esc(p.c)}</div><div class=v>${p.n} ${p.n===1?'event':'events'}${p.sold?` · ${esc(mm(p.sold))} sold`:''}${p.coming?` · ${esc(mm(p.coming))} to come`:''}</div><div class="gl-tipw">${esc(top.t)}${top.v?` · ${esc(mm(top.v))}`:''}</div>`;}
     if(h.t==='mv')return `<div class=k>${esc(h.x.m.n)}</div><div class=v>${esc(h.cc.c)} · ${esc(wdYear(h.x.from))}–${h.x.m.to==null?'now':esc(wdYear(h.x.to))}</div>`;
@@ -938,7 +1001,7 @@ function renderWorld(el){if(!el)return;if(wdTeardown){try{wdTeardown();}catch(e)
     if(h.t==='geo'){const x=h.x,kd=geoKind(x);return `<div class=k>${esc((wdRu()&&x.ru)||x.n)}</div><div class=v>${esc((GEO_KIND_T[kd]||GEO_KIND_T.region)[wdRu()?1:0])}${x.y?` · ${x.y}`:''}${x.e?` · ${x.e} ${wdRu()?'м':'m'}`:''}</div>`;}
     if(h.t==='era')return `<div class=k>${esc(h.e.t)}</div><div class=v>${esc(wdYear(h.e.from))}–${h.e.to>=2027?'now':esc(wdYear(h.e.to))}</div><div class="gl-tipw">${esc(h.e.why)}</div>`;
     return `<div class=k>${esc(h.p.t)}</div><div class=v>${esc(WD_KINDS[h.p.k]||'')}${h.p.city?` · ${esc(h.p.city)}`:''}</div>${h.p.n?`<div class="gl-tipw">${esc(h.p.n)}</div>`:''}`;}
-  function clickHit(h){if(!h)return;hideTip();if(h.t==='ru'&&typeof ruClick==='function'){ruClick(h);return;}if(h.t==='geo'){openGeo(h.x);return;}if(h.t==='ec'){openEcon(h.h.x,h.h.kind);return;}if(h.t==='arc'){G.net.lot=h.f.id;if(typeof openLot==='function')openLot(h.f.r);redraw();return;}if(h.t==='trade'){openTrade(h.f);return;}if(h.t==='stone'){if(h.n.stones.length===1)openStone(h.n.stones[0].cs.id);else openNetCity(h.n.c,'stones');return;}if(h.t==='city'){openNetCity(h.n.c);return;}if(h.t==='pin'){openPin(h.p);}else if(h.t==='mv'){trailAdd({k:'movement',id:h.x.m.id,t:h.x.m.n,sub:wdYear(h.x.from)});openMovement(h.x.m.id);}else if(h.t==='ev'){openEvent(h.e);}else if(h.t==='won'){openWonder(h.w);}else if(h.t==='per'){openPerson(h.p);}else if(h.t==='cty'){openCityHist(h.x);}else if(h.t==='obj'){openObject(h.o);}else if(h.t==='con'){openConflict(h.k);}else if(h.t==='era'){selectEra(h.e.i);}else{openNotes(true,[h.p]);}}
+  function clickHit(h){if(!h)return;hideTip();if(h.t==='fieldLesson'){enterFieldGroup(h.group);return;}if(h.t==='ru'&&typeof ruClick==='function'){ruClick(h);return;}if(h.t==='geo'){openGeo(h.x);return;}if(h.t==='ec'){openEcon(h.h.x,h.h.kind);return;}if(h.t==='arc'){G.net.lot=h.f.id;if(typeof openLot==='function')openLot(h.f.r);redraw();return;}if(h.t==='trade'){openTrade(h.f);return;}if(h.t==='stone'){if(h.n.stones.length===1)openStone(h.n.stones[0].cs.id);else openNetCity(h.n.c,'stones');return;}if(h.t==='city'){openNetCity(h.n.c);return;}if(h.t==='pin'){openPin(h.p);}else if(h.t==='mv'){trailAdd({k:'movement',id:h.x.m.id,t:h.x.m.n,sub:wdYear(h.x.from)});openMovement(h.x.m.id);}else if(h.t==='ev'){openEvent(h.e);}else if(h.t==='won'){openWonder(h.w);}else if(h.t==='per'){openPerson(h.p);}else if(h.t==='cty'){openCityHist(h.x);}else if(h.t==='obj'){openObject(h.o);}else if(h.t==='con'){openConflict(h.k);}else if(h.t==='era'){selectEra(h.e.i);}else{openNotes(true,[h.p]);}}
   if(cv&&canCanvas){G.ctx=cv.getContext('2d');tokens();
     const PTS=new Map();let pinch=null,lastTap=0;
     on(cv,'pointerdown',e=>{G.touched=performance.now();if(e.pointerType==='mouse'&&e.button!==0)return;try{cv.setPointerCapture(e.pointerId);}catch(x){}const [x,y]=localXY(e);PTS.set(e.pointerId,[x,y]);

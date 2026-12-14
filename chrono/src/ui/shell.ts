@@ -1,7 +1,7 @@
 /* ui/shell.ts — the titles over the globe. The globe is the screen; the interface is a film's titling: a kicker, a title,
    one line of story, the three answers every second of the film can give — what, where, when — and, where a scene has them,
    the words of someone who was there, coming up word by word while the scene is held. */
-import { PRODUCT_NAME } from '../brand';
+import { FIELD_ATLAS, PRODUCT_NAME } from '../brand';
 import { formatDual, formatMonths } from '../core/calendar';
 import type { EraIndex } from '../core/era';
 import type { Frame } from '../core/frame';
@@ -65,10 +65,13 @@ export class Shell {
     this.canvas.setAttribute('aria-label', 'Глобус: ход кампании на карте');
     this.title.append(this.kick, this.h1, this.sub);
     const top = h('nav', 'cg-top');
-    /* on the site (…/chrono/), a way back to the terminal and its atlas, in place of the word «Эпоха» (the bar keeps its length);
-       a single-page preview has no site to go back to */
+    /* On the site, offer the way back to the terminal as well as the field lessons. */
     const onSite = /\/chrono\/(?:index\.html)?$/.test(location.pathname);
-    top.append(h('span', 'cg-era', onSite ? ix.pkg.title : `Эпоха · ${ix.pkg.title}`), h('i', ''), this.synchronyButton, this.sourcesButton, this.lessonButton);
+    const fieldAtlas = h('a', 'cg-link cg-field-atlas', 'Эпохи');
+    fieldAtlas.href = FIELD_ATLAS.href;
+    fieldAtlas.title = `${FIELD_ATLAS.title}. Сейчас на глобусе: ${ix.pkg.title}`;
+    fieldAtlas.setAttribute('aria-label', 'Эпохи · ' + FIELD_ATLAS.title);
+    top.append(fieldAtlas, this.synchronyButton, this.sourcesButton, this.lessonButton);
     this.lessonButton.type = 'button'; this.lessonButton.title = 'Урок: крупно и без панелей (клавиша H)'; this.lessonButton.setAttribute('aria-pressed', 'false');
     this.lessonExit.type = 'button';
     if (onSite) {
@@ -91,7 +94,9 @@ export class Shell {
 
     const loadTitle = h('div', 'cg-load-in');
     const track = h('div', 'cg-load-bar'); track.append(this.bar);
-    loadTitle.append(h('div', 'cg-kick', PRODUCT_NAME), h('div', 'cg-load-name', ix.pkg.title), track, this.loadNote);
+    const fallback = h('a', 'cg-link cg-field-atlas', FIELD_ATLAS.title);
+    fallback.href = FIELD_ATLAS.href;
+    loadTitle.append(h('div', 'cg-kick', PRODUCT_NAME), h('div', 'cg-load-name', ix.pkg.title), track, this.loadNote, fallback);
     this.loader.append(loadTitle);
     this.hint.textContent = matchMedia('(pointer: coarse)').matches ? 'Листайте вверх · линия времени внизу' : 'Крутите колесо или тяните линию времени · пробел — пуск';
 
@@ -105,8 +110,17 @@ export class Shell {
   stale(): void { this.rectsStale = true; }
 
   progress(done: number): void { this.bar.style.transform = `scaleX(${Math.min(1, Math.max(0.04, done)).toFixed(3)})`; }
-  ready(): void { this.root.classList.add('cg-ready'); setTimeout(() => this.loader.remove(), 900); this.rectsStale = true; }
-  fail(message: string): void { this.loader.classList.add('cg-failed'); this.loadNote.textContent = message; }
+  ready(): void {
+    this.root.classList.add('cg-ready');
+    setTimeout(() => { if (this.root.classList.contains('cg-ready')) this.loader.remove(); }, 900);
+    this.rectsStale = true;
+  }
+  fail(message: string): void {
+    this.loader.classList.add('cg-failed');
+    this.loadNote.textContent = message;
+    this.root.classList.remove('cg-ready');
+    this.root.append(this.loader);
+  }
   touched(): void { this.hint.classList.add('cg-off'); }
 
   private set(el: HTMLElement, text: string): void {

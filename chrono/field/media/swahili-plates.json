@@ -1,0 +1,86 @@
+[
+  {
+    "theme": "swahili",
+    "scenes": [
+      "husuni-kubwa"
+    ],
+    "file": "swahili-pool.jpg",
+    "title": "Уступы купальни Хусуни-Кубва",
+    "credit": "British Institute in Eastern Africa · коллекция Kilwa Kisiwani, Archaeology Data Service · объект 1213468, оцифровка 2006 года · уменьшенная копия",
+    "license": "CC BY 4.0",
+    "url": "https://archaeologydataservice.ac.uk/archives/collections/view/object.cfm?object_id=1213468",
+    "reading": "Вид с востока. По сторонам чаши видны выемки и спуски. Проследите форму бортика. Размеры купальни и расположение слива даёт архитектурный обмер.",
+    "rightsUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "ca130aff2ed7e6029422c2f0503777de1ee8e1d8d9729334a198294fcd1d0d33"
+  },
+  {
+    "theme": "swahili",
+    "scenes": [
+      "husuni-kubwa"
+    ],
+    "file": "swahili-stair.jpg",
+    "title": "К дворцу со стороны берега",
+    "credit": "British Institute in Eastern Africa · коллекция Kilwa Kisiwani, Archaeology Data Service · объект 1213464, оцифровка 2006 года · уменьшенная копия",
+    "license": "CC BY 4.0",
+    "url": "https://archaeologydataservice.ac.uk/archives/collections/view/object.cfm?object_id=1213464",
+    "reading": "Фотограф стоял внизу северного пролёта. Обратите внимание на разную ширину ступеней. Следующий поворот лестницы остаётся за верхним краем снимка.",
+    "rightsUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "514a9efb22116a8631ea1fca0325f2516693f2b5bf053cac7309e25fe5c90b78"
+  },
+  {
+    "theme": "swahili",
+    "scenes": [
+      "kilwa-mosque"
+    ],
+    "file": "swahili-mosque-plan.jpg",
+    "title": "Большая мечеть. Обмерный план",
+    "credit": "British Institute in Eastern Africa · коллекция Kilwa Kisiwani, Archaeology Data Service · объект 1214316, оцифровка 2006 года · уменьшенная копия",
+    "license": "CC BY 4.0",
+    "url": "https://archaeologydataservice.ac.uk/archives/collections/view/object.cfm?object_id=1214316",
+    "reading": "Найдите северную часть и южный зал. Отметьте место, где меняется ширина здания. Пользуйтесь стрелкой севера справа и условными знаками в верхнем углу.",
+    "rightsUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "bf46b3435be63d9499aa8fa03a061c13804989c40ba58e01029e04b2eb8819ea"
+  },
+  {
+    "theme": "swahili",
+    "scenes": [
+      "kilwa-mosque"
+    ],
+    "file": "swahili-mosque-hall.jpg",
+    "title": "Между опорами южного зала",
+    "credit": "British Institute in Eastern Africa · коллекция Kilwa Kisiwani, Archaeology Data Service · объект 1214438, оцифровка 2006 года · уменьшенная копия",
+    "license": "CC BY 4.0",
+    "url": "https://archaeologydataservice.ac.uk/archives/collections/view/object.cfm?object_id=1214438",
+    "reading": "Камера направлена к югу. Проследите обе арки, расходящиеся над ближайшей опорой. Затем найдите на плане ряды опор, между которыми мог находиться фотограф.",
+    "rightsUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "b13a92b2538dec4acaa0ab79820f127e786017160ff0fe0cd000546aa87458c4"
+  },
+  {
+    "theme": "swahili",
+    "scenes": [
+      "songo-house"
+    ],
+    "file": "swahili-house-plan.jpg",
+    "title": "План раскопанного дома № 44",
+    "credit": "Stephanie Wynne-Jones · 2013 · The public life of the Swahili stonehouse, рис. 9 · DOI 10.1016/j.jaa.2013.05.003 · иллюстрация извлечена из статьи, копия для экрана",
+    "license": "CC BY 3.0",
+    "url": "https://eprints.whiterose.ac.uk/id/eprint/81561/1/1_s2.0_S0278416513000329_main.pdf#page=9",
+    "reading": "Найдите проём в правой стене верхней комнаты. Проследите путь из передней SM008 в заднюю комнату SM010. Направление и расстояния можно проверить по стрелке севера и линейке на четыре метра.",
+    "rightsUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "sha256": "884d0f9c4339897217dcbefef6a2f365bdfa36ccca20ab240b742ee61a54f618"
+  },
+  {
+    "theme": "swahili",
+    "scenes": [
+      "songo-house"
+    ],
+    "file": "swahili-whorls.jpg",
+    "title": "Пряслица из дома № 44",
+    "credit": "Stephanie Wynne-Jones · 2013 · The public life of the Swahili stonehouse, рис. 11 · DOI 10.1016/j.jaa.2013.05.003 · иллюстрация извлечена из статьи, копия для экрана",
+    "license": "CC BY 3.0",
+    "url": "https://eprints.whiterose.ac.uk/id/eprint/81561/1/1_s2.0_S0278416513000329_main.pdf#page=10",
+    "reading": "Сопоставьте целый диск с одной из сломанных находок. Центральное отверстие предназначалось для веретена. Линейка на фотографии помогает оценить размер находок.",
+    "rightsUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "sha256": "6dcf8daa34175d8443c159166fe52d37fb8d96e82b90e8cd99a47ab2f00135bd"
+  }
+]
