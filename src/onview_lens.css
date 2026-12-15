@@ -120,6 +120,11 @@
 #ol-map:has(.ov-dense){padding-inline:8px}
 .ol-left:has(.ov-dense){min-height:364px}
 #ol-map .ov-inset .ov-hit{pointer-events:all}
+#ol-map:has(.ol-indexed){position:relative;min-height:100%;padding-block:10px}
+#ol-map .ol-indexed{flex:none;height:auto;max-height:none;max-width:360px}
+#ol-map .ol-indexed [data-ov-marker] text{font-size:14px;letter-spacing:0}
+#ol-map .ol-site{opacity:.72}
+#ol-map .ol-fix{stroke:#fff6e7}
 #v-onview #ol-tip:not(:empty){font:19px/1.4 var(--read);padding:12px 0;border-bottom:1px solid var(--rule2)}
 #ol-leg:empty,#ol-tip:empty{display:none}
 #ol-leg{border-top:1px solid #ebd29f5c;padding-top:10px;letter-spacing:.03em}

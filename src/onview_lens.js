@@ -444,9 +444,9 @@ function ovFieldView(el){
     if(!s.local){ovScene?.showCity(s.city);return;}
     const focused=map.contains(document.activeElement)?document.activeElement?.getAttribute('data-ov-marker'):'';
     const ids=local.map(v=>v.venueId);
-    map.innerHTML=`<div class="ow-row"><span>${esc(ovCity(s.city))}</span><span>${t('Схема','Diagram')} · ${ids.length}</span></div>${ovInset(ids,s.target,new Set(ids),!!s.route)||
+    map.innerHTML=`<div class="ow-row"><span>${esc(ovCity(s.city))}</span><span>${t('Схема','Diagram')} · ${ids.length}</span></div>${ovInset(ids,s.target,new Set(ids),!!s.route,true)||
       `<p>${target?esc(ovVenueName(target)):t('Смените линзу или город.','Try another lens or city.')}</p>`}
-      <div class="ow-row">${target?esc(ovVenueName(target)):''}</div>${s.route?ovTrailKey(s.route):''}`;
+      <div class="ow-row">${target?`${ids.length>12?(ids.indexOf(s.target)+1)+' · ':''}${esc(ovVenueName(target))}`:''}</div>${s.route?ovTrailKey(s.route):''}`;
     // A single Tab stop for the whole diagram. Arrow keys move focus in
     // numbered order. A venue is selected only on Enter or Space.
     const markers=Array.from(map.querySelectorAll('g[data-ov-marker]'));

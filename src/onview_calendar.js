@@ -650,7 +650,7 @@ function ovMuseumRecord(el,w){
 // Local tangent-plane diagram in kilometres. Keep the anchor at the true
 // coordinate, then move overlapping number labels onto short leaders.
 /** @param {string[]} ids @param {string} selected @param {Set<string>} live */
-function ovInset(ids,selected,live,route=false){
+function ovInset(ids,selected,live,route=false,indexed=false){
   if(ids.length<2)return '';
   const sites=ids.map(ovVenue),track=route?OV_PATHS[ovRouteId({stops:ids})]:undefined;
   const segments=route&&!track?ovSections(ids):[];
@@ -663,9 +663,13 @@ function ovInset(ids,selected,live,route=false){
   const bounds=[...points,...path];
   const dx=Math.max(...bounds.map(p=>p.x)),dy=Math.max(...bounds.map(p=>p.y));
   const dense=points.length>12;
-  const height=dense?Math.max(240,Math.ceil(points.length/8)*30+58):170;
-  const cy=(height-14)/2;
-  const k=Math.min(244/(dx||1),(height-58)/(dy||1));
+  // In a dense viewfinder, put the numbered index clockwise outside the
+  // projection. Only the selected address needs a line to its true position.
+  const rim=indexed&&dense&&!route;
+  const rows=Math.max(9,Math.ceil((points.length-20)/2)+2);
+  const height=rim?36+(rows-1)*28:dense?Math.max(240,Math.ceil(points.length/8)*30+58):170;
+  const cy=rim?height/2:(height-14)/2;
+  const k=rim?Math.min(192/(dx||1),(height-140)/(dy||1)):Math.min(244/(dx||1),(height-58)/(dy||1));
   // Dense districts get independent, non-overlapping label slots. The
   // leader still terminates at the true location, even in a shared courtyard.
   const slots=Array.from({length:8*Math.floor((height-34)/30)},(_,i)=>[27+i%8*33,19+Math.floor(i/8)*30]);
@@ -685,10 +689,18 @@ function ovInset(ids,selected,live,route=false){
       return `<polyline class="ow-trail" points="${trace.join(' ')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
         <path d="M${a}L${trace[0]}M${b}L${trace[trace.length-1]}" stroke="currentColor" stroke-dasharray="1 2"/>`;
     }).join('');
+  let callout='';
   const labels=points.map(({x,y,id},i)=>{
     x=150+(x-dx/2)*k;y=cy+(y-dy/2)*k;
     let a=x,b=y;
-    if(dense){
+    if(rim){
+      // One label per slot. Keep the existing keyboard and list order.
+      const side=rows-2,m=20+side*2,j=Math.floor(i*m/points.length);
+      if(j<10){a=19.5+j*29;b=18;}
+      else if(j<10+side){a=280.5;b=18+(j-9)*28;}
+      else if(j<20+side){a=280.5-(j-10-side)*29;b=height-18;}
+      else{a=19.5;b=18+(m-j)*28;}
+    }else if(dense){
       const closest=slots.reduce((best,[u,v],j)=>Math.hypot(u-x,v-y)<Math.hypot(slots[best][0]-x,slots[best][1]-y)?j:best,0);
       [a,b]=slots.splice(closest,1)[0];
     }else for(let j=1;j<=600;j++){
@@ -697,15 +709,32 @@ function ovInset(ids,selected,live,route=false){
       a=x+Math.cos(angle)*8*Math.sqrt(j);b=y+Math.sin(angle)*8*Math.sqrt(j);
     }
     occupied.push([a,b]);
-    leaders.push(`<path d="M${x} ${y}L${a} ${b}" stroke="currentColor" stroke-dasharray="2 2"/>
+    if(rim){
+      leaders.push(`<circle class="ol-site" cx="${x}" cy="${y}" r="2.25" fill="currentColor"/>`);
+      if(id===selected){
+        // Enter through the nearest frame edge, clear of adjacent labels.
+        const elbow=[ovLimit(a,40,260),ovLimit(b,40,height-40)];
+        callout=`<path fill="none" d="M${x} ${y}L${elbow.join(' ')}L${a} ${b}" stroke="currentColor" stroke-dasharray="2 2" stroke-width="1.6"/>
+        <circle class="ol-fix" cx="${x}" cy="${y}" r="7" stroke="currentColor" stroke-width="1.6" fill="none"/>
+        <circle cx="${x}" cy="${y}" r="3" fill="white" stroke="var(--ov-night)"/>`;
+      }
+    }else leaders.push(`<path d="M${x} ${y}L${a} ${b}" stroke="currentColor" stroke-dasharray="2 2"/>
       <circle cx="${x}" cy="${y}" r="2" fill="currentColor"/>`);
     return `<g data-ov-marker="${id}" class="${live.has(id)?'live':''} ${selected===id?'picked':''}"><title>${esc(ovVenueName(sites[i]))}</title>
-      <circle class="ov-hit" cx="${a}" cy="${b}" r="14" fill="transparent"/><circle class="ov-locator" cx="${a}" cy="${b}" r="11.5"/><text x="${a}" y="${b+4}">${i+1}</text></g>`;
+      <circle class="ov-hit" cx="${a}" cy="${b}" r="14" fill="transparent"/><circle class="ov-locator" cx="${a}" cy="${b}" r="11.5"/><text x="${a}" y="${b+(rim?5:4)}">${i+1}</text></g>`;
   });
-  return `<svg viewBox="0 0 300 ${height}" class="ov-inset${dense?' ov-dense':''}" role="img" aria-label="${ovText('Схема площадок, север сверху','Venue map, north up')}">
+  return `<svg viewBox="0 0 300 ${height}" class="ov-inset${dense?' ov-dense':''}${rim?' ol-indexed':''}" role="img" aria-label="${ovText('Схема площадок, север сверху','Venue map, north up')}">
+    ${rim?`<path class="ov-grid" d="M37 38H263V${height-38}H37ZM37 ${cy}H263M150 38V${height-38}"/>
+    ${leaders.join('')}${callout}
+    <path fill="var(--ov-night)" d="M227 40h34v18h-34Z"/>
+    <path d="M251 55v-12l-4 6m4-6 4 6" stroke="currentColor" fill="none"/>
+    <text x="237" y="54">N</text>
+    <path fill="var(--ov-night)" d="M43 ${height-60}h${55+k*scale}v18H43Z"/>
+    <path class="ov-ruler" d="M45 ${height-55}v5h${k*scale}v-5" stroke="currentColor" fill="none"/>
+    <text class="ov-scale" x="${53+k*scale}" y="${height-47}">${ovLength(scale*1000)}</text>`:`
     <path class="ov-grid" d="M0 42.5H300M0 85H300M0 127.5H300M75 0V${height}M150 0V${height}M225 0V${height}"/>
     <path d="M283 29v-17l-4 6m4-6 4 6" stroke="currentColor" fill="none"/>
     <path class="ov-ruler" d="M12 ${height-21}v5h${k*scale}v-5" stroke="currentColor" fill="none"/>
     <text x="283" y="41">N</text><text class="ov-scale" x="${21+k*scale}" y="${height-13}">${ovLength(scale*1000)}</text>
-    ${trail}${leaders.join('')}${labels.join('')}</svg>`;
+    ${trail}${leaders.join('')}`}${labels.join('')}</svg>`;
 }
