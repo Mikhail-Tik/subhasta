@@ -136,6 +136,7 @@ interface OnViewBridge {
   lon:number
 }
 interface OnViewQuiz {
+  events?:string[]
   works:string[]
   question:OnViewText
   choices:OnViewText[]

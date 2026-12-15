@@ -158,9 +158,36 @@ async function audit(){
         if(i<n-1)await click('[data-ol-next]');
       }
       assert.deepEqual(tasks,['0','1','2']);
-      await click('#ol-tip a');
+      await click('#ol-tip > a');
       await p.waitForSelector('#ow-score');
       assert.match(await get('#ow-score').textContent(),/3 \/ 3/);
+    }
+    const {OV_QUIZZES,OV_EVENTS}=require('./check_onview');
+    for(const [slug,questions] of Object.entries(OV_QUIZZES).filter(([,qs])=>qs[0].events)){
+      await p.goto(url+'plan/'+slug);
+      await p.waitForFunction(id=>document.querySelector('#ow-template')?.value===id,slug);
+      await click('.ol-enter');
+      await p.waitForSelector('#ol-jump');
+      const visited=[];
+      for(let index=0;index<4;index++){
+        const current=await get('#ol-place article').getAttribute('data-venue-id');
+        if(await get('.ol-quiz').count()){
+          await click('.ol-quiz summary');
+          const rows=await get('.ol-quiz [data-question]').evaluateAll(rows=>rows.map(r=>Number(r.dataset.question)));
+          for(const i of rows){
+            const q=questions[i];
+            assert.equal(OV_EVENTS.find(e=>e.id===q.events[0]).venueId,current);
+            await click('[data-question="'+i+'"] [data-answer="'+q.correct+'"]');
+            visited.push(i);
+          }
+        }
+        if(!await get('[data-ol-next]').count())break;
+        await click('[data-ol-next]');
+      }
+      assert.deepEqual(visited.sort(),[0,1,2]);
+      await click('#ol-tip > a');
+      await p.waitForSelector('#ow-quiz-score');
+      assert.match(await get('#ow-quiz-score').textContent(),/3 \/ 3/);
     }
     assert.deepEqual(errors,[]);
     console.log('PASS · '+samples+' field layouts, permission denial, GPS, true bearing, video tracks, deferred grant, route pins, 4 lenses, axe');

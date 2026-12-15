@@ -195,8 +195,16 @@ function ovFieldView(el){
       // The final stop always has the last prompt. For two stops the first
       // has one and the last has two. Four stops leave the meeting point free.
       const slots=ids.length===2?[0,1,1]:ids.length===3?[0,1,2]:[1,2,3];
+      const routeId=ovRouteId(s.route),quiz=OV_QUIZZES[routeId];
+      // An event question follows the venue that supplied the document.
+      // Other questions follow the same three stops as the observation cards.
+      const subset=quiz?.flatMap((q,i)=>{
+        const at=q.events?.[0]?ovEventIndex.get(q.events[0])?.venueId:ids[slots[i]];
+        return at===v.venueId?[i]:[];
+      });
       tip.innerHTML=`<div class="ow-row"><span>${t('Наблюдения','Observations')}</span><output>${done.size} / 3</output></div>
         ${slots.map((at,i)=>at!==idx?'':`<button data-ol-task="${i}" aria-pressed="${done.has(String(i))}"><span>0${i+1}</span> ${esc(t(...tasks[i]))}</button>`).join('')}
+        ${subset?.length?`<details class="ol-quiz"><summary>${t('Разобрать источник','Read the source')} · ${subset.length}</summary>${ovQuizMarkup(quiz,subset)}</details>`:''}
         ${idx+1<ids.length?`<button data-ol-next>${t('Дальше','Next')} · ${esc(ovVenueName(ovVenue(ids[idx+1])))} · ${ovLeg(OV_FOOT[v.venueId][ids[idx+1]])} →</button>`:
           `<a href="#onview/${s.guest?'join':'walk'}/${ovEncode(s.route)}">${t('К заданиям прогулки','Back to challenges')} →</a>`}`;
       $$('[data-ol-task]',tip).forEach(b=>b.onclick=()=>{
@@ -205,6 +213,9 @@ function ovFieldView(el){
         if(!ovKeep(key,[...done]))notice.textContent=t('Прогресс сохранится до перезагрузки.','Progress lasts until reload.');
         pressed(b,done.has(i));$('output',tip).textContent=done.size+' / 3';
       });
+      if(subset?.length)ovQuizBind(tip,quiz,ovWalkKey+'.quiz.'+routeId,()=>{
+        notice.textContent=t('Ответы сохранятся до перезагрузки.','Answers last until reload.');
+      },()=>{});
       const next=$('[data-ol-next]',tip);
       if(next)next.onclick=()=>{choose(ids[idx+1]);focusEl(slider);scrollToEl($('.ol-scope',el));};
     }

@@ -399,14 +399,20 @@ function ovCalendarFile(p){
   const url=anchor.href;
   anchor.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
-/** @param {OnViewQuiz[]} quiz */
-function ovQuizMarkup(quiz){
+/** @param {OnViewQuiz[]} quiz @param {number[]} [subset] */
+function ovQuizMarkup(quiz,subset){
   const t=ovText;
   return `<section class="ow-quiz">
     <div class="ow-bar"><h3>${t('Сверка в паре','Compare in pairs')}</h3><output id="ow-quiz-score"></output></div>
     <p>${t('Один читает документ, другой отвечает. После каждого вопроса меняйтесь ролями. Играть можно с улицы.','One person reads the record, the other answers. Swap roles after each question. You can play outdoors.')}</p>
-    ${quiz.map((q,i)=>`<div class="ow-question" data-question="${i}">
+    ${quiz.map((q,i)=>subset&&!subset.includes(i)?'':`<div class="ow-question" data-question="${i}">
       <div><span class="ov-caption">0${i+1}</span><h4>${esc(t(...q.question))}</h4>
+        ${(q.events||[]).map(id=>{
+          const e=ovEventIndex.get(id);
+          if(!e)return '';
+          return `<div class="ow-quiz-doc">${ovSource(e.url,ovVenueName(ovVenue(e.venueId))+' ↗')}
+            <a href="#onview/events/${e.id}">${esc(t(...e.title))} · ${esc(ovPeriod(e))} →</a></div>`;
+        }).join('')}
         ${q.works.map(id=>{
           const w=ovWorks.get(id);
           if(!w?.collection)return '';
@@ -415,18 +421,17 @@ function ovQuizMarkup(quiz){
         }).join(' ')}</div>
       <div>${q.choices.map((a,j)=>`<button data-answer="${j}" aria-pressed="false">${esc(t(...a))}</button>`).join('')}<p role="status"></p></div>
     </div>`).join('')}
-    <button id="ow-retry">${t('Начать заново','Play again')}</button>
+    ${subset?'':`<button id="ow-retry">${t('Начать заново','Play again')}</button>`}
   </section>`;
 }
 /** @param {HTMLElement} el @param {OnViewQuiz[]} quiz @param {string} key @param {()=>void} fail @param {()=>void} refresh */
 function ovQuizBind(el,quiz,key,fail,refresh){
   const t=ovText,answers=ovLocal(key);
   function show(){
-    let score=0;
-    $$('.ow-question',el).forEach((row,i)=>{
-      const q=quiz[i],value=answers[i];
+    const score=quiz.filter((q,i)=>answers[i]===String(q.correct)).length;
+    $$('.ow-question',el).forEach(row=>{
+      const i=Number(row.dataset.question),q=quiz[i],value=answers[i];
       const right=value===String(q.correct);
-      if(right)score++;
       $$('[data-answer]',row).forEach((b,j)=>{
         b.setAttribute('aria-pressed',String(String(j)===value));
         b.onclick=()=>{
@@ -441,7 +446,8 @@ function ovQuizBind(el,quiz,key,fail,refresh){
     $('#ow-quiz-score',el).textContent=score+' / 3'+(score===3?t(' · Знатоки маршрута',' · Route experts'):'');
   }
   function persist(){if(!ovKeep(key,answers))fail();show();refresh();}
-  $('#ow-retry',el).onclick=()=>{answers.length=0;persist();focusEl($('[data-answer]',el));};
+  const reset=$('#ow-retry',el);
+  if(reset)reset.onclick=()=>{answers.length=0;persist();focusEl($('[data-answer]',el));};
   show();
 }
 

@@ -270,3 +270,12 @@ test('the literary district has measured legs and archival loans never imply acc
     assert(Object.values(w.eventSources).some(url=>url.includes('rusmuseumvrm.ru')));
   }
 });
+
+test('a field question must have a source and its event must belong to this itinerary',()=>{
+  const {OV_QUIZZES}=require('./check_onview');
+  const subset={'poets-fontanka':structuredClone(OV_QUIZZES['poets-fontanka'])};
+  for(const invalid of [[],['missing'],['msk-lito-diary']]){
+    subset['poets-fontanka'][0].events=invalid;
+    assert.throws(()=>validateWalks(undefined,undefined,undefined,subset),/quiz/);
+  }
+});

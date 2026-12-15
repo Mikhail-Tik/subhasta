@@ -204,12 +204,18 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     assert(Array.isArray(e.workIds)&&e.workIds.every(id=>catalogue.has(id))&&new Set(e.workIds).size===e.workIds.length,e.id+' invalid related work');
   }
 }
-function validateWalks(routes=OV_WALKS,lenses=OV_LENSES,foot=OV_FOOT){
+function validateWalks(routes=OV_WALKS,lenses=OV_LENSES,foot=OV_FOOT,quizzes=OV_QUIZZES){
   const workIds=new Set([...ON_VIEW,...OV_COLLECTION].map(w=>w.id));
-  for(const [route,qs] of Object.entries(OV_QUIZZES)){
+  for(const [route,qs] of Object.entries(quizzes)){
     assert(OV_WALKS.some(r=>r.routeId===route)&&qs.length===3,'quiz route');
     for(const q of qs){
-      assert(q.works.length&&new Set(q.works).size===q.works.length&&q.works.every(id=>workIds.has(id)&&OV_COLLECTION.some(w=>w.id===id&&w.collection.inventory)),'quiz evidence');
+      assert(q.works.length||q.events?.length,'quiz requires evidence');
+      if(q.events){
+        const stops=OV_WALKS.find(r=>r.routeId===route).stops;
+        assert(Array.isArray(q.events)&&q.events.length&&new Set(q.events).size===q.events.length
+          &&q.events.every(id=>OV_EVENTS.some(e=>e.id===id&&stops.includes(e.venueId))),'quiz outside route');
+      }
+      assert(new Set(q.works).size===q.works.length&&q.works.every(id=>workIds.has(id)&&OV_COLLECTION.some(w=>w.id===id&&w.collection.inventory)),'quiz evidence');
       assert(Number.isInteger(q.correct)&&[0,1].every(l=>new Set(q.choices.map(p=>p[l])).size===q.choices.length),'quiz choices');
       assert(q.choices.length>=2&&q.choices[q.correct]&&[q.question,q.why,...q.choices].every(p=>p.length===2&&p.every(nonempty)),'quiz answers');
     }

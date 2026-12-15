@@ -87,10 +87,15 @@
 #ol-tip:not(:empty){display:grid;gap:10px}
 #ol-tip button{text-align:left;font:17px/1.35 var(--read)}
 #ol-tip button span{color:var(--gilt);font:14px var(--mono);margin-right:8px}
-#ol-tip button[aria-pressed=true]::after{content:' ✓';font:16px var(--ui);color:var(--verd)}
+#ol-tip [data-ol-task][aria-pressed=true]::after{content:' ✓';font:16px var(--ui);color:var(--verd)}
 #ol-tip [data-ol-next]{font:15px/1.4 var(--ui);color:var(--gilt);border:none;padding:0}
 @media(max-width:800px){
  .ol-stage:has(#ol-leg:not(:empty)) .ol-radar svg{height:158px}
  .ol-stage:has(#ol-leg:not(:empty)) .ol-reticle{padding:16px;gap:6px}
  #ol-leg{font-size:11px}
 }
+
+.ol-quiz summary{cursor:pointer;padding:12px 0;font:15px/1.4 var(--ui);color:var(--gilt)}
+.ol-quiz .ow-question{grid-template-columns:1fr;gap:12px}
+.ol-quiz .ow-question button{display:inline-block}
+.ow-quiz-doc a{display:inline-block;max-width:100%}
