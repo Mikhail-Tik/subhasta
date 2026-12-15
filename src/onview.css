@@ -434,3 +434,11 @@
   .oc-choose label,.oc .ov-modes{width:100%;max-width:100%}
   .oc-stage{font-size:22px}
 }
+
+/* Keep every link addressable, but lay out long lists close to the viewport. */
+@media screen{
+  .ov-table li{content-visibility:auto;contain-intrinsic-size:auto 93px}
+}
+@media screen and (max-width:800px){
+  .ov-table li{contain-intrinsic-size:auto 173px}
+}

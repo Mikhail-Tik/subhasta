@@ -36,6 +36,21 @@ async function audit(){
     };
     const domestic=OV_COLLECTION.filter(w=>['Moscow','Saint Petersburg'].includes(OV_VENUES.find(v=>v.venueId===w.collection.venueId).city)||['Moscow','Saint Petersburg'].includes(w.show?.city));
     assert.equal(await find('.ov-row').count(),domestic.length);
+    for(const mode of ['1','0']){
+      await click('[data-ov-mode="'+mode+'"]');
+      const order=()=>find('[data-ov-work]').evaluateAll(rows=>rows.map(row=>row.dataset.ovWork));
+      const original=await order();
+      const id='ru-repin-storm-volga-1873';
+      await page.evaluate(key=>window.previousWork=document.getElementById('ov-'+key),id);
+      await page.fill('#ov-q','VƵƵZ empty');
+      assert.equal(await find('.ov-empty').count(),1);
+      await page.fill('#ov-q','Шторм на Волге');
+      assert((await order()).includes(id));
+      assert(await page.evaluate(key=>window.previousWork===document.getElementById('ov-'+key),id));
+      await page.fill('#ov-q','');
+      assert.deepEqual(await order(),original);
+      assert.equal(await find('#ov-list .selected').count(),mode==='0'?1:0);
+    }
     if(shots)fs.mkdirSync(shots,{recursive:true});
     let samples=0;
     const settle=async()=>{
@@ -132,6 +147,10 @@ async function audit(){
     await page.fill('#ov-event-day','2026-12-26');
     assert.equal(await find('[data-ov-programme="msk-ges2-masquerade"]').count(),1);
     await click('[data-ov-reset]');
+    const agendaSequence=()=>find('[data-ov-programme]').evaluateAll(rows=>rows.map(row=>row.dataset.ovProgramme));
+    const originalAgenda=await agendaSequence();
+    await page.fill('#ov-event-search','No-matching-event-ZZ');
+    assert.equal(await find('#ov-agenda .ov-empty').count(),1);
     await page.fill('#ov-event-search','ГЭС-2');
     assert(await find('[data-ov-programme="msk-ges2-after-genre"]').count());
     await page.fill('#ov-event-day','2027-04-26');
@@ -139,6 +158,8 @@ async function audit(){
     await page.fill('#ov-event-day','2027-04-25');
     assert.equal(await find('[data-ov-programme="msk-ges2-after-genre"]').count(),1);
     await click('[data-ov-reset]');
+    assert.deepEqual(await agendaSequence(),originalAgenda);
+    assert.equal(await find('[data-ov-programme][aria-pressed="true"]').count(),1);
     await click('[data-ov-live]');
     assert.equal(await find('#ov-agenda li').count(),OV_EVENTS.filter(e=>now(e)&&OV_VENUES.find(v=>v.venueId===e.venueId).city==='Moscow').length);
     await click('[data-ov-live]');

@@ -227,6 +227,8 @@ function ovConnections(event){
       return work?`<a href="#onview/${id}">${esc(ovArtist(work))} · <i>${esc(ovTitle(work))}</i> →</a>`:'';
     }).join('')}</div>`;
 }
+/** @type {WeakMap<OnViewEvent,string>} */
+const ovProgramTerms=new WeakMap();
 /** @param {HTMLElement} el */
 function ovCalendar(el){
   const t=ovText,diary=ovDiary;
@@ -247,7 +249,16 @@ function ovCalendar(el){
   ovBindLayers(el);
   const query=/** @type {HTMLInputElement} */($('#ov-event-search',el));
   const day=/** @type {HTMLInputElement} */($('#ov-event-day',el));
-  const index=new Map(OV_EVENTS.map(e=>[e,norm([...e.title,...ovVenue(e.venueId).name,...e.description.flat()].join(' '))]));
+  // The index contains both languages. Build it only for actual text searches.
+  /** @param {OnViewEvent} e */
+  const terms=e=>{
+    let value=ovProgramTerms.get(e);
+    if(value===undefined){
+      value=norm([...e.title,...ovVenue(e.venueId).name,...e.description.flat()].join(' '));
+      ovProgramTerms.set(e,value);
+    }
+    return value;
+  };
   const select=/** @type {HTMLSelectElement} */($('#ov-event-city',el));
   /** @type {OnViewEvent[]} */
   let visible=[];
@@ -256,7 +267,10 @@ function ovCalendar(el){
     diary.event=e;
     if(diary.direct)setHash(ovHash());
     ovScene?.set(e,diary.city,diary.city);
-    $$('[data-ov-programme]',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ovProgramme===e?.id)));
+    $$('[data-ov-programme]',el).forEach(b=>{
+      const selected=String(b.dataset.ovProgramme===e?.id);
+      if(b.getAttribute('aria-pressed')!==selected)b.setAttribute('aria-pressed',selected);
+    });
     $$('.ov-step button',el).forEach(b=>{if(b instanceof HTMLButtonElement)b.disabled=visible.length<2;});
     $('.ov-number',el).textContent=e?ovCity(ovOrigin(e))+' · '+(visible.indexOf(e)+1)+' / '+visible.length:t('Афиша','City calendar');
     const panel=$('#ov-feature',el);
@@ -279,7 +293,7 @@ function ovCalendar(el){
     $$('[data-ov-focus]',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ovFocus===diary.city)));
     $('[data-ov-live]',el).setAttribute('aria-pressed',String(!!diary.live));
     const q=norm(diary.query);
-    const matches=OV_EVENTS.filter(e=>(!q||index.get(e)?.includes(q))&&(!diary.day||ovOnDay(e,diary.day))&&(!diary.live||ovEventStatus(e)==='current')&&(diary.category==='all'||e.category===diary.category));
+    const matches=OV_EVENTS.filter(e=>(!q||terms(e).includes(q))&&(!diary.day||ovOnDay(e,diary.day))&&(!diary.live||ovEventStatus(e)==='current')&&(diary.category==='all'||e.category===diary.category));
     ovScene?.filter(matches);
     const local=matches.filter(e=>!diary.city||ovOrigin(e)===diary.city);
     ovBuildings(diary.city,local,diary.venue,id=>{diary.venue=id;refresh();});
@@ -289,19 +303,14 @@ function ovCalendar(el){
       return order[aState]-order[bState]||(aState==='ended'?b.to.localeCompare(a.to):aState==='current'?a.to.localeCompare(b.to):a.from.localeCompare(b.from));
     });
     $('#ov-count',el).textContent=visible.length+' / '+OV_EVENTS.length;
-    $('#ov-agenda',el).innerHTML=visible.map(e=>{
+    ovRows($('#ov-agenda',el),visible,e=>{
       const v=ovVenue(e.venueId);
       return `<li><div>${ovEventLabel(e)}<p>${ovPeriod(e)}</p></div>
         <div><span class="ov-caption">${t(...ovCategories[e.category])}</span>
           <button data-ov-programme="${e.id}">${esc(t(...e.title))} ${ovIcon('next')}</button>
           ${ovConnections(e)}</div><div>${esc(ovCity(v.city))} · ${esc(ovVenueName(v))}${ovAddress(v,e.id)}
           ${ovSource(e.url,t('Страница события →','Event page →'))}${e.dateUrl?' · '+ovSource(e.dateUrl,t('Даты →','Dates →')):''}</div></li>`;
-    }).join('')||`<li class="ov-empty">${t('Попробуйте другой город или категорию.','Try a different city or category.')}</li>`;
-    $$('[data-ov-programme]',el).forEach(b=>b.onclick=()=>{
-      diary.direct=true;pick(visible.find(e=>e.id===b.dataset.ovProgramme));
-      const target=$('#ov-feature',el);
-      target.tabIndex=-1;focusEl(target);scrollToEl(innerWidth<=800?target:$('.ov-atlas',el));
-    });
+    },`<li class="ov-empty">${t('Попробуйте другой город или категорию.','Try a different city or category.')}</li>`);
     pick(visible.find(e=>e===diary.event)||visible[0]);
   }
   /** @param {string} city */
@@ -309,6 +318,13 @@ function ovCalendar(el){
     diary.direct=false;diary.city=city;diary.venue='';diary.event=undefined;
     setHash(ovHash());refresh();
   }
+  $('#ov-agenda',el).onclick=event=>{
+    const b=event.target instanceof Element?event.target.closest('[data-ov-programme]'):null;
+    if(!(b instanceof HTMLElement))return;
+    diary.direct=true;pick(visible.find(e=>e.id===b.dataset.ovProgramme));
+    const target=$('#ov-feature',el);
+    target.tabIndex=-1;focusEl(target);scrollToEl(innerWidth<=800?target:$('.ov-atlas',el));
+  };
   select.onchange=()=>focusCity(select.value);
   query.oninput=()=>{diary.query=query.value;diary.venue='';refresh();};
   day.onchange=()=>{diary.day=day.value;diary.live=false;diary.venue='';refresh();};

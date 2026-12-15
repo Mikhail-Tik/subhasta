@@ -21,12 +21,18 @@ const ovYear=w=>w.year==='XVIII'?ovText('XVIII век','18th century'):ovText(w.
 const ovSize=w=>ovText(w.size.replaceAll('.',',').replaceAll('cm','см'),w.size);
 /** @param {OnViewSale} s */
 const ovLot=s=>ovText('Лот ','Lot ')+s.lot;
-/** @param {string} iso */
+/** @type {Map<string,Intl.DateTimeFormat>} */
+const ovDateFormats=new Map();
+/** @param {string} iso @param {boolean} [omitYear] */
 function ovDate(iso,omitYear=false){
   const date=new Date(iso+'T12:00:00Z');
-  return date.toLocaleDateString(ovText('ru-RU','en-GB'),{
-    day:'numeric',month:'long',year:omitYear?undefined:'numeric',timeZone:'UTC'
-  }).replace(/\sг\.$/,'');
+  const lang=ovText('ru-RU','en-GB'),key=lang+(omitYear?'-short':'');
+  let formatter=ovDateFormats.get(key);
+  if(!formatter){
+    formatter=new Intl.DateTimeFormat(lang,{day:'numeric',month:'long',year:omitYear?undefined:'numeric',timeZone:'UTC'});
+    ovDateFormats.set(key,formatter);
+  }
+  return formatter.format(date).replace(/\sг\.$/,'');
 }
 /** @param {OnViewShow} show */
 function ovDates(show){
@@ -235,6 +241,53 @@ function ovIndex(w){
       w.collection?.inventory,...(w.collection?[...ovVenue(w.collection.venueId).name,...w.collection.provenance]:[])].join(' '));
   ovTerms.set(w,text);return text;
 }
+// Retain rows only for the lifetime of this list. Each search applies a
+// stable subsequence, so removing 5 rows does not reconstruct the other 700.
+// A local day change invalidates date-dependent badges and programme order.
+/** @type {WeakMap<HTMLElement,{stamp:string,rows:Map<string,Element>}>} */
+const ovListCache=new WeakMap();
+/** @template {{id:string}} T
+ * @param {HTMLElement} list @param {T[]} items @param {(w:T)=>string} render @param {string} empty */
+function ovRows(list,items,render,empty){
+  const stamp=L10N.lang+'|'+[...ovDays.values()].join('|');
+  let cache=ovListCache.get(list);
+  if(cache?.stamp!==stamp){
+    cache={stamp,rows:new Map()};
+    ovListCache.set(list,cache);
+    list.replaceChildren();
+  }
+  const {rows}=cache;
+  list.querySelector('.selected')?.classList.remove('selected');
+  if(!items.length){list.innerHTML=empty;return;}
+  // Clear in one operation when a query removes most of the list.
+  if(list.childElementCount>items.length*3)list.replaceChildren();
+  else{
+    const desired=new Set(items.map(i=>i.id));
+    for(const [id,node] of rows)if(node.parentNode===list&&!desired.has(id))node.remove();
+    list.querySelector('.ov-empty')?.remove();
+  }
+  const missing=items.filter(item=>!rows.has(item.id));
+  if(missing.length){
+    const buffer=rows.size?document.createElement('ul'):list;
+    buffer.innerHTML=missing.map(render).join('');
+    Array.from(buffer.children).forEach((node,i)=>rows.set(missing[i].id,node));
+    if(buffer===list)return;
+  }
+  if(!list.childElementCount){
+    list.append(...items.map(item=>/** @type {Element} */(rows.get(item.id))));
+    return;
+  }
+  let next=list.firstElementChild;
+  for(const item of items){
+    const node=rows.get(item.id);
+    if(!node)continue;
+    if(next===node)next=next.nextElementSibling;
+    else{
+      node.classList.remove('selected');
+      list.insertBefore(node,next);
+    }
+  }
+}
 /** @param {boolean} [fromMap] */
 function ovResults(fromMap=false){
   ovRefreshDays();
@@ -251,8 +304,8 @@ function ovResults(fromMap=false){
   ovScene?.filter(matches,status==='current');
   $$('.ov-pills button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ovFilter===(pilot?'pilot':status))));
   $('#ov-count').textContent=ovText('Работ','Works')+' · '+ovVisible.length+' / '+ovAll.length;
-  $('#ov-list').innerHTML=ovVisible.map(ovRow).join('')||`<li class="ov-empty">${ovText('Нет работ с такими условиями. Измените поиск или сбросьте фильтры.',
-    'No works match. Change your search or reset the filters.')}</li>`;
+  ovRows($('#ov-list'),ovVisible,ovRow,`<li class="ov-empty">${ovText('Нет работ с такими условиями. Измените поиск или сбросьте фильтры.',
+    'No works match. Change your search or reset the filters.')}</li>`);
   ovPick(ovVisible.find(w=>w===ovState.pick)||ovVisible[0],fromMap);
 }
 /** @param {HTMLElement} el */
