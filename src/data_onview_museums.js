@@ -44668,7 +44668,11 @@ const OV_EVENTS=[
     "from": "2026-12-02",
     "to": "2027-03-14",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "entrance": [
+      "Выставка во флигеле «Руина».",
+      "The exhibition is in the Ruin Wing."
+    ]
   },
   {
     "id": "msk-new-arbat",
@@ -44745,7 +44749,11 @@ const OV_EVENTS=[
       "2026-12-09": [
         "19:00"
       ]
-    }
+    },
+    "entrance": [
+      "Лекторий во флигеле «Руина».",
+      "The lecture hall is in the Ruin Wing."
+    ]
   },
   {
     "id": "msk-melnikov-building",
@@ -44774,7 +44782,11 @@ const OV_EVENTS=[
       "2026-12-15": [
         "19:00"
       ]
-    }
+    },
+    "entrance": [
+      "Лекторий во флигеле «Руина».",
+      "The lecture hall is in the Ruin Wing."
+    ]
   },
   {
     "id": "msk-melnikov-restoration",
@@ -44803,7 +44815,11 @@ const OV_EVENTS=[
       "2026-12-22": [
         "19:00"
       ]
-    }
+    },
+    "entrance": [
+      "Лекторий во флигеле «Руина».",
+      "The lecture hall is in the Ruin Wing."
+    ]
   },
   {
     "id": "msk-vitberg-lodges",
@@ -44832,7 +44848,11 @@ const OV_EVENTS=[
       "2026-12-19": [
         "16:00"
       ]
-    }
+    },
+    "entrance": [
+      "Лекторий во флигеле «Руина».",
+      "The lecture hall is in the Ruin Wing."
+    ]
   },
   {
     "id": "msk-vitberg-herzen",
@@ -44861,7 +44881,11 @@ const OV_EVENTS=[
       "2027-01-19": [
         "19:00"
       ]
-    }
+    },
+    "entrance": [
+      "Лекторий во флигеле «Руина».",
+      "The lecture hall is in the Ruin Wing."
+    ]
   },
   {
     "id": "msk-zotov-bread",
@@ -45729,7 +45753,11 @@ const OV_EVENTS=[
           "url": "https://dombulgakova.ru/events/sobachie-serdce-21-06-26-347-627/"
         }
       }
-    }
+    },
+    "entrance": [
+      "Большая Садовая, 10. Пройдите через арку к подъезду № 1.",
+      "At 10 Bolshaya Sadovaya Street, go through the archway to entrance 1."
+    ]
   },
   {
     "id": "msk-dead-souls",
@@ -45766,7 +45794,11 @@ const OV_EVENTS=[
           "url": "https://dombulgakova.ru/events/karamazovy-21-03-25-952-711-573-441-254-328-288/"
         }
       }
-    }
+    },
+    "entrance": [
+      "Большая Садовая, 10. Пройдите через арку к подъезду № 1.",
+      "At 10 Bolshaya Sadovaya Street, go through the archway to entrance 1."
+    ]
   },
   {
     "id": "msk-fatal-eggs",
@@ -45838,7 +45870,11 @@ const OV_EVENTS=[
     "from": "2025-11-18",
     "to": "2026-01-25",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "entrance": [
+      "Большая Садовая, 10. Через арку к подъезду № 6, затем на 4-й этаж, в квартиру № 50.",
+      "At 10 Bolshaya Sadovaya Street, go through the archway to entrance 6. Flat 50 is on level 4."
+    ]
   },
   {
     "id": "msk-fantastic-bulgakov",
@@ -45862,7 +45898,11 @@ const OV_EVENTS=[
     "from": "2025-05-29",
     "to": "2026-01-25",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "entrance": [
+      "Большая Садовая, 10. Через арку к подъезду № 6, затем на 4-й этаж, в квартиру № 50.",
+      "At 10 Bolshaya Sadovaya Street, go through the archway to entrance 6. Flat 50 is on level 4."
+    ]
   },
   {
     "id": "msk-bulgakov-twenties",
@@ -45886,7 +45926,11 @@ const OV_EVENTS=[
     "from": "2025-05-15",
     "to": "2026-01-25",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "entrance": [
+      "Большая Садовая, 10. Через арку к подъезду № 6, затем на 4-й этаж, в квартиру № 50.",
+      "At 10 Bolshaya Sadovaya Street, go through the archway to entrance 6. Flat 50 is on level 4."
+    ]
   },
   {
     "id": "msk-catiere",
@@ -46695,7 +46739,11 @@ const OV_EVENTS=[
       "2026-11-19": [
         "19:00"
       ]
-    }
+    },
+    "entrance": [
+      "Лекторий во флигеле «Руина».",
+      "The lecture hall is in the Ruin Wing."
+    ]
   },
   {
     "id": "msk-vitberg-fire",
@@ -46724,7 +46772,11 @@ const OV_EVENTS=[
       "2026-11-29": [
         "17:00"
       ]
-    }
+    },
+    "entrance": [
+      "Лекторий во флигеле «Руина».",
+      "The lecture hall is in the Ruin Wing."
+    ]
   },
   {
     "id": "spb-harley",
@@ -47847,7 +47899,11 @@ const OV_EVENTS=[
         "2027-01-04"
       ],
       "url": "https://theatremuseum.ru/exposition/dmitriev"
-    }
+    },
+    "entrance": [
+      "Выставка в Полярном флигеле Шереметевского дворца.",
+      "The exhibition is in the Polar Wing of Sheremetev Palace."
+    ]
   },
   {
     "id": "spb-music-collection",
@@ -48033,7 +48089,11 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://theatremuseum.ru/exposition"
+    "dateUrl": "https://theatremuseum.ru/exposition",
+    "entrance": [
+      "Вход с площади Островского.",
+      "Enter from Ostrovsky Square."
+    ]
   },
   {
     "id": "spb-ballet-earthly-gods",
@@ -48057,7 +48117,11 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "entrance": [
+      "Вход с площади Островского.",
+      "Enter from Ostrovsky Square."
+    ]
   },
   {
     "id": "spb-video-lecture",
@@ -48086,7 +48150,11 @@ const OV_EVENTS=[
       "2026-12-16": [
         "18:00"
       ]
-    }
+    },
+    "entrance": [
+      "Вход с площади Островского.",
+      "Enter from Ostrovsky Square."
+    ]
   },
   {
     "id": "spb-theatre-scents",
@@ -48115,7 +48183,11 @@ const OV_EVENTS=[
       "2026-12-16": [
         "19:00"
       ]
-    }
+    },
+    "entrance": [
+      "Вход с площади Островского.",
+      "Enter from Ostrovsky Square."
+    ]
   },
   {
     "id": "spb-ballet-walk",
@@ -48144,7 +48216,11 @@ const OV_EVENTS=[
       "2026-12-17": [
         "17:00"
       ]
-    }
+    },
+    "entrance": [
+      "Вход с площади Островского.",
+      "Enter from Ostrovsky Square."
+    ]
   },
   {
     "id": "spb-vertov",
@@ -48181,7 +48257,11 @@ const OV_EVENTS=[
           "url": "https://theatremuseum.ru/event"
         }
       }
-    }
+    },
+    "entrance": [
+      "Вход с площади Островского.",
+      "Enter from Ostrovsky Square."
+    ]
   },
   {
     "id": "spb-rex",
@@ -48453,7 +48533,11 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "entrance": [
+      "«Дом 12», вход под козырьком. Поднимитесь на лифте на третий этаж.",
+      "House 12, entrance under the canopy. Take the lift to level 3."
+    ]
   },
   {
     "id": "spb-nightingale",
@@ -53775,7 +53859,11 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "entrance": [
+      "С Литейного проспекта, 53, пройдите через арку и Шереметевский сад.",
+      "At 53 Liteyny Avenue, go through the archway and Sheremetev Garden."
+    ]
   },
   {
     "id": "spb-integral-patterns",
@@ -61413,7 +61501,11 @@ const OV_EVENTS=[
           "url": "https://theatremuseum.ru/index.php?p=event&list=2"
         }
       }
-    }
+    },
+    "entrance": [
+      "Вход с площади Островского.",
+      "Enter from Ostrovsky Square."
+    ]
   },
   {
     "id": "spb-sheremetev-honey",
@@ -61576,7 +61668,11 @@ const OV_EVENTS=[
           "url": "https://theatremuseum.ru/index.php?p=event&list=2"
         }
       }
-    }
+    },
+    "entrance": [
+      "Вход с площади Островского.",
+      "Enter from Ostrovsky Square."
+    ]
   },
   {
     "id": "spb-stage-directorate",
@@ -61613,7 +61709,11 @@ const OV_EVENTS=[
           "url": "https://theatremuseum.ru/index.php?p=event&list=2"
         }
       }
-    }
+    },
+    "entrance": [
+      "Вход с площади Островского.",
+      "Enter from Ostrovsky Square."
+    ]
   },
   {
     "id": "spb-sheremetev-rhythms",
@@ -61724,7 +61824,11 @@ const OV_EVENTS=[
           "url": "https://theatremuseum.ru/index.php?p=event&list=2"
         }
       }
-    }
+    },
+    "entrance": [
+      "Вход в Южный / Галерейный флигель. Домовая церковь.",
+      "Use the entrance to the South / Gallery Wing. Palace Church."
+    ]
   },
   {
     "id": "spb-stage-women",
@@ -61760,6 +61864,10 @@ const OV_EVENTS=[
     "sessionDates": [
       "2026-12-21",
       "2026-12-28"
+    ],
+    "entrance": [
+      "Вход с площади Островского.",
+      "Enter from Ostrovsky Square."
     ]
   },
   {
@@ -61789,7 +61897,11 @@ const OV_EVENTS=[
       ]
     },
     "from": "2026-12-21",
-    "to": "2026-12-21"
+    "to": "2026-12-21",
+    "entrance": [
+      "Вход с площади Островского.",
+      "Enter from Ostrovsky Square."
+    ]
   },
   {
     "id": "spb-rimsky-colours",
@@ -61900,7 +62012,11 @@ const OV_EVENTS=[
           "url": "https://theatremuseum.ru/index.php?p=event&list=3"
         }
       }
-    }
+    },
+    "entrance": [
+      "Вход в Южный / Галерейный флигель. Домовая церковь.",
+      "Use the entrance to the South / Gallery Wing. Palace Church."
+    ]
   },
   {
     "id": "spb-sheremetev-gusli",
@@ -62022,7 +62138,11 @@ const OV_EVENTS=[
           "url": "https://theatremuseum.ru/index.php?p=event&list=3"
         }
       }
-    }
+    },
+    "entrance": [
+      "Вход с площади Островского.",
+      "Enter from Ostrovsky Square."
+    ]
   },
   {
     "id": "spb-stage-lantern",
@@ -62060,7 +62180,11 @@ const OV_EVENTS=[
           "url": "https://theatremuseum.ru/index.php?p=event&list=3"
         }
       }
-    }
+    },
+    "entrance": [
+      "Вход с площади Островского.",
+      "Enter from Ostrovsky Square."
+    ]
   },
   {
     "id": "spb-sheremetev-fir",
@@ -62115,7 +62239,11 @@ const OV_EVENTS=[
           "url": "https://theatremuseum.ru/index.php?p=event&list=4"
         }
       }
-    }
+    },
+    "entrance": [
+      "Вход в Южный / Галерейный флигель. Белый зал.",
+      "Use the entrance to the South / Gallery Wing. White Hall."
+    ]
   },
   {
     "id": "spb-samoilov-ball",
@@ -62181,7 +62309,11 @@ const OV_EVENTS=[
       ]
     },
     "from": "2026-12-27",
-    "to": "2026-12-27"
+    "to": "2026-12-27",
+    "entrance": [
+      "Вход с площади Островского.",
+      "Enter from Ostrovsky Square."
+    ]
   },
   {
     "id": "spb-stage-success",
@@ -62218,7 +62350,11 @@ const OV_EVENTS=[
           "url": "https://theatremuseum.ru/index.php?p=event&list=4"
         }
       }
-    }
+    },
+    "entrance": [
+      "Вход с площади Островского.",
+      "Enter from Ostrovsky Square."
+    ]
   },
   {
     "id": "spb-samoilov-visitor",
@@ -62276,7 +62412,11 @@ const OV_EVENTS=[
       ]
     },
     "from": "2026-12-30",
-    "to": "2026-12-30"
+    "to": "2026-12-30",
+    "entrance": [
+      "Вход в Южный / Галерейный флигель. Домовая церковь.",
+      "Use the entrance to the South / Gallery Wing. Palace Church."
+    ]
   },
   {
     "id": "spb-samoilov-concert",
@@ -62343,7 +62483,11 @@ const OV_EVENTS=[
       ]
     },
     "from": "2027-01-04",
-    "to": "2027-01-04"
+    "to": "2027-01-04",
+    "entrance": [
+      "Вход в Южный / Галерейный флигель. Домовая церковь.",
+      "Use the entrance to the South / Gallery Wing. Palace Church."
+    ]
   },
   {
     "id": "spb-sheremetev-star",
@@ -62372,7 +62516,11 @@ const OV_EVENTS=[
       ]
     },
     "from": "2027-01-06",
-    "to": "2027-01-06"
+    "to": "2027-01-06",
+    "entrance": [
+      "Вход в Южный / Галерейный флигель. Домовая церковь.",
+      "Use the entrance to the South / Gallery Wing. Palace Church."
+    ]
   },
   {
     "id": "spb-sheremetev-album",
@@ -62401,7 +62549,11 @@ const OV_EVENTS=[
       ]
     },
     "from": "2027-01-10",
-    "to": "2027-01-10"
+    "to": "2027-01-10",
+    "entrance": [
+      "Вход в Южный / Галерейный флигель. Белый зал.",
+      "Use the entrance to the South / Gallery Wing. White Hall."
+    ]
   },
   {
     "id": "spb-sheremetev-fantasy",
@@ -62430,7 +62582,11 @@ const OV_EVENTS=[
       ]
     },
     "from": "2027-01-13",
-    "to": "2027-01-13"
+    "to": "2027-01-13",
+    "entrance": [
+      "Вход в Южный / Галерейный флигель. Белый зал.",
+      "Use the entrance to the South / Gallery Wing. White Hall."
+    ]
   },
   {
     "id": "spb-sheremetev-vysotsky",
@@ -62467,7 +62623,11 @@ const OV_EVENTS=[
           "url": "https://theatremuseum.ru/index.php?p=event&list=5"
         }
       }
-    }
+    },
+    "entrance": [
+      "Вход в Южный / Галерейный флигель. Белый зал.",
+      "Use the entrance to the South / Gallery Wing. White Hall."
+    ]
   },
   {
     "id": "spb-sheremetev-winter",
@@ -62496,7 +62656,11 @@ const OV_EVENTS=[
       ]
     },
     "from": "2027-01-31",
-    "to": "2027-01-31"
+    "to": "2027-01-31",
+    "entrance": [
+      "Вход в Южный / Галерейный флигель. Белый зал.",
+      "Use the entrance to the South / Gallery Wing. White Hall."
+    ]
   },
   {
     "id": "spb-sheremetev-tango",
@@ -62525,7 +62689,11 @@ const OV_EVENTS=[
       ]
     },
     "from": "2027-02-28",
-    "to": "2027-02-28"
+    "to": "2027-02-28",
+    "entrance": [
+      "Вход в Южный / Галерейный флигель. Домовая церковь.",
+      "Use the entrance to the South / Gallery Wing. Palace Church."
+    ]
   },
   {
     "id": "par-cog-merciers",

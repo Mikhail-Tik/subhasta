@@ -1582,3 +1582,11 @@ test('Chelyabinsk keeps the opera calendar separate from the gallery and from da
   assert(!calendar.closedDates.includes('2027-01-03'));
   assert.equal(calendar.through,'2027-01-10');
 });
+test('only bilingual and bounded entrance instructions can appear against a listing',()=>{
+  const listings=events.filter(e=>e.entrance);
+  assert(listings.length>=42);
+  assert.equal(listings.find(e=>e.id==='spb-sheremetev-fir').entrance[1],'Use the entrance to the South / Gallery Wing. White Hall.');
+  for(const invalid of [['Вход'],['',''],['Вход','<hidden>'],['Вход','x'.repeat(201)]]){
+    rejectMutation(data=>{data.events.find(e=>e.id==='spb-sheremetev-fir').entrance=invalid;});
+  }
+});

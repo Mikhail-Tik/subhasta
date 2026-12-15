@@ -204,6 +204,26 @@ async function audit(){
     await p.goto(base+'walk/'+overnight);
     await p.waitForSelector('.ow-arrivals[open] .ow-later');
     assert.match(await get('.ow-later').innerText(),/20 December 2026.*10:34/);
+    const wings='spb-samoilov.spb-sheremetev-palace~history~4~2026-12-27T14:40~spb-samoilov-ball~p1:spb-sheremetev-fir';
+    await p.setViewportSize({width:390,height:844});
+    for(const lang of ['en','ru']){
+      await p.goto(base+'join/'+wings);
+      const sel='[data-selected-event=spb-sheremetev-fir] .ov-door';
+      await p.waitForSelector(sel);
+      if(!(await p.getAttribute('html','lang')).startsWith(lang))await click('#langBtn');
+      await p.waitForSelector('html[lang|='+lang+'] '+sel);
+      const text=lang==='ru'?'Белый зал':'White Hall';
+      assert((await get(sel).innerText()).includes(text));
+      assert.equal(await get(sel+' a').getAttribute('href'),'https://theatremuseum.ru/event/2712ShDK');
+      if(directory)await get('[data-selected-event=spb-sheremetev-fir]').screenshot({path:directory+'/entrance-'+lang+'.jpg',quality:93});
+      await click('.ol-enter');
+      await click('[data-ol-next]');
+      await p.waitForSelector('.ol-facts .ov-door');
+      assert((await get('.ol-facts .ov-door').innerText()).includes(text));
+      await p.goto(base+'events/spb-dmitriev');
+      await p.waitForSelector('#ov-feature .ov-door');
+      assert(!(await get('#ov-feature .ov-door').innerText()).includes(text));
+    }
     assert.deepEqual(errors,[]);
     console.log('PASS · '+layouts+' performance layouts, RU/EN, axe, arrows, invitations, calendar, HUD, fork and reset');
   }finally{await browser.close();}

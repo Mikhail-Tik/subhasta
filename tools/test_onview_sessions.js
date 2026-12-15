@@ -326,3 +326,20 @@ test('the guest draft follows only the full join code and evicts old offers in t
   for(const v of plans)pick(v,-1);
   assert.equal(ovVolunteer.size,0);
 });
+
+test('the theatre entrance travels with the performance and never applies to the whole palace',async()=>{
+  const code='spb-samoilov.spb-sheremetev-palace~history~4~2026-12-27T14:40~spb-samoilov-ball~p1:spb-sheremetev-fir';
+  const plan=parse(code);
+  try{
+    for(const lang of ['ru','en']){
+      locale.lang=lang;
+      const phrase=lang==='ru'?'Белый зал':'White Hall';
+      assert(ov.ovInviteText(plan).text.includes(phrase));
+      assert(!ov.ovInviteText({...plan,programmes:[]}).text.includes(phrase));
+      assert(!ov.ovInviteText({...plan,when:'2026-12-28T14:40'}).text.includes(phrase));
+      assert.equal(ov.ovEncode(plan),code);
+      ov.ovCalendarFile(plan);
+      assert((await download.text()).replaceAll('\r\n ','').includes(phrase));
+    }
+  }finally{locale.lang='ru';}
+});

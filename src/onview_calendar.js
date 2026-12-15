@@ -105,6 +105,13 @@ function ovAddress(v,subject='',walk=true){
   return `<span class="ov-address" data-ov-venue="${v.venueId}">${esc(t(...v.address))}
     ${walk?`<a class="ov-walk-link" href="#onview/plan/${v.venueId}${subject?'~'+subject:''}">${t('Начать прогулку здесь','Start a walk here')} →</a>`:''}</span>`;
 }
+/** A programme may use a side entrance. Never move the shared venue marker.
+ * @param {OnViewEvent} e @param {string} [day] */
+function ovDoor(e,day){
+  if(!e.entrance||day&&!ovOnDay(e,day))return '';
+  const source=day&&e.startUrls?.[day]||e.url;
+  return `<small class="ov-door">${esc(ovText(...e.entrance))} ${ovSource(source,ovText('Указания организатора →','Organiser’s entrance details →'))}</small>`;
+}
 /** @param {string} [path] */
 function ovOpen(path=''){
   const fromDay=ovDayDraft?.back===path&&ovDayDraft.event===ovDiary.event&&
@@ -517,7 +524,7 @@ function ovCalendar(el){
   const terms=e=>{
     let value=ovProgramTerms.get(e);
     if(value===undefined){
-      value=norm([...e.title,...ovVenue(e.venueId).name,...e.description.flat()].join(' '));
+      value=norm([...e.title,...ovVenue(e.venueId).name,...e.description.flat(),...(e.entrance||[])].join(' '));
       ovProgramTerms.set(e,value);
     }
     return value;
@@ -552,6 +559,7 @@ function ovCalendar(el){
       ${starts?ovDayPanel(e,diary.day,starts):''}
       <a class="ov-event-lens" href="#${ovEventLens(e)}">City Lens · ${t('Показать площадку','Show venue')} →</a>
       ${ovExtendWalk(v.venueId,e.id)}
+      ${ovDoor(e,diary.day)}
       ${e.description.map(par=>`<p class="ov-blurb">${esc(t(...par))}</p>`).join('')}
       ${visit>=e.from&&visit<=e.to?ovVisitWarning(v,visit,e):''}
       ${e.category==='exhibition'&&ovEventStatus(e)!=='ended'?`<p class="ov-history-note">${ovOpeningCaveat()}</p>`:''}

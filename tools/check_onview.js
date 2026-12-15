@@ -377,6 +377,11 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     unique(programmes,[e.venueId,e.from,e.title[0]].join('|'),'event');
     assert(Array.isArray(e.description)&&e.description.length===2,e.id+' two paragraphs');
     e.description.forEach(p=>bilingual(p,e.id));
+    if(e.entrance!==undefined){
+      bilingual(e.entrance,e.id+' programme entrance');
+      assert(!e.bySchedule&&e.sourceKind!=='exhibitionHistory'&&e.entrance.every(line=>
+        line.length<=200&&!/[<>\r\n]/.test(line)),e.id+' invalid programme entrance');
+    }
     assert(e.description[0].every((p,i)=>p!==e.description[1][i]),e.id+' duplicate paragraph');
     assert(Array.isArray(e.workIds)&&e.workIds.every(id=>catalogue.has(id))&&new Set(e.workIds).size===e.workIds.length,e.id+' invalid related work');
   }

@@ -115,6 +115,8 @@ interface OnViewVenue {
   url:string
 }
 interface OnViewEvent {
+  /** Arrival instructions for this programme only. No change to the venue pin. */
+  entrance?:OnViewText
   calendar?:OnViewCalendar
   sourceKind?:'exhibitionHistory'
   id:string

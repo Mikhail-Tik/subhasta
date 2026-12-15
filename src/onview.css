@@ -720,3 +720,5 @@
 .on-more div>a{display:block;width:fit-content;padding:5px 0;font:15px/1.45 var(--ui);color:#efd098}
 .on-more .on-same-scale{margin-top:8px}
 @media(max-width:740px){.on-more li{grid-template-columns:minmax(0,1fr);gap:6px}}
+#v-onview .ov-door{display:block;padding:6px 0 6px 12px;margin:12px 0;border-left:2px solid var(--gilt);font:16px/1.5 var(--read);color:inherit;overflow-wrap:anywhere}
+#v-onview .ov-door a{display:block;width:fit-content;font:14px/1.5 var(--ui);color:inherit;text-decoration:underline;text-underline-offset:3px}
