@@ -449,7 +449,7 @@ function ovWalkView(el,p){
       <div>${lens.prompts.map((prompt,i)=>btn('task',`<span>0${i+1}</span>${esc(t(...prompt))}`,`data-i="${i}" aria-pressed="${done.has(String(i))}"`)).join('')}</div>
     </section>
     ${core&&core.stops.length<stops.length?`<p class="ow-note">${t('Вопросы и ответы сохранены для части маршрута «','Questions and answers follow the original walk “')}${esc(t(...core.title))}${t('».','”.')}</p>`:''}
-    ${quiz?ovQuizMarkup(quiz):''}
+    ${quiz?ovQuizMarkup(quiz):ovEventQuestions(p)}
     ${saved.length?`<div class="ow-saved"><h3>${t('Мои прогулки','My walks')}</h3>${saved.map(s=>{
       const incoming=s.startsWith('join/');
       const a=/** @type {OnViewPlan} */(ovDecode(s.replace(/^join\//,'')));
@@ -497,6 +497,7 @@ function ovWalkView(el,p){
   }
   score();
   if(quiz)ovQuizBind(el,quiz,quizKey,fail,refresh);
+  else ovBindEventQuestions(el,fail);
   if(!join){
     const routes=OV_WALKS.filter(r=>ovVenue(r.stops[0]).city===city).map(r=>{
       const plan=ovStart(r.routeId);
@@ -804,6 +805,64 @@ function ovCalendarFile(p){
   anchor.href=URL.createObjectURL(blob);anchor.download='on-view-'+p.when.slice(0,10)+'.ics';
   const url=anchor.href;
   anchor.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+// Single-source questions keep an independent answer per programme. They
+// do not earn a route stamp or populate the three-question route score.
+const ovEventQuestionIndex=new Map();
+for(const q of [...Object.values(OV_QUIZZES).flat(),...OV_EVENT_QUESTIONS]){
+  if(!q.works.length&&q.events?.length===1&&!ovEventQuestionIndex.has(q.events[0]))
+    ovEventQuestionIndex.set(q.events[0],q);
+}
+/** @param {OnViewPlan} plan @param {string} [only] */
+function ovEventQuestions(plan,only){
+  const t=ovText;
+  const questions=plan.stops.map((id,i)=>{
+    if(only&&only!==id)return '';
+    const event=ovStopProgramme(plan,id);
+    if(!event)return '';
+    const q=/** @type {OnViewQuiz|undefined} */(ovEventQuestionIndex.get(event.id));
+    if(!q)return '';
+    return `<div class="ow-question" data-check-event="${event.id}">
+      <div><span class="ov-caption">0${i+1} · ${esc(ovVenueName(ovVenue(id)))}</span>
+        <h4>${esc(t(...q.question))}</h4>
+        <div class="ow-quiz-doc">${ovSource(event.url,t('Документ организатора →','Organiser’s record →'))}
+        <a href="#onview/events/${event.id}">${esc(t(...event.title))} · ${esc(ovPeriod(event))} →</a></div>
+      </div>
+      <div>${q.choices.map((a,j)=>`<button data-check-choice="${j}" aria-pressed="false">${esc(t(...a))}</button>`).join('')}
+        <p role="status"></p></div>
+    </div>`;
+  }).join('');
+  if(!questions)return '';
+  return `<section class="ow-quiz ow-event-check">
+    <div class="ow-bar"><h3>${t('Сверка по афише','Programme questions')}</h3></div>
+    <p>${t('Один читает анонс, другой отвечает. Меняйтесь ролями на каждой остановке. Эти ответы хранятся отдельно от отметок за маршрут.','One reads the listing, the other answers. Swap roles at each stop. These answers are separate from route stamps.')}</p>
+    ${questions}</section>`;
+}
+/** @param {HTMLElement} el @param {()=>void} fail */
+function ovBindEventQuestions(el,fail){
+  const t=ovText;
+  const rows=$$('[data-check-event]',el);
+  /** @param {string|null} [changed] */
+  function render(changed){
+    for(const row of rows){
+      const id=row.dataset.checkEvent||'',key=ovWalkKey+'.listing.'+id;
+      if(changed&&key!==changed)continue;
+      const q=/** @type {OnViewQuiz} */(ovEventQuestionIndex.get(id));
+      const value=ovLocal(key)[0],right=value===String(q.correct);
+      $$('[data-check-choice]',row).forEach(b=>{
+        const option=b.dataset.checkChoice||'';
+        b.setAttribute('aria-pressed',String(option===value));
+        b.onclick=()=>{
+          if(!ovKeep(key,ovLocal(key)[0]===option?[]:[option]))fail();
+          render(key);
+        };
+      });
+      const answer=$('p',row);
+      answer.textContent=!value?'':(right?t('Верно. ','Correct. '):t('Сверьте ещё раз. ','Check again. '))+t(...q.why);
+      answer.classList.toggle('right',right);
+    }
+  }
+  render();return render;
 }
 /** @param {OnViewQuiz[]} quiz @param {number[]} [subset] */
 function ovQuizMarkup(quiz,subset){

@@ -53385,6 +53385,28 @@ function ovFriendPairs(city,first,second,day,budget,pinned=''){
   return {pairs,minimum};
 }
 
+/** @type {OnViewQuiz[]} */
+const OV_EVENT_QUESTIONS=[
+  {"works":[],"events":["tretyakov-bakst-2026"],"question":["Какие два вида работ Бакста показаны в Инженерном корпусе рядом с портретами и театральными эскизами?","Which two kinds of work by Bakst appear alongside portraits and stage designs in the Engineering Building?"],"choices":[["Книжные заставки и афиши","Book ornaments and posters"],["Рисунки для тканей и проекты интерьеров","Textile patterns and interior designs"],["Эскизы мебели и витражей","Furniture and stained-glass designs"]],"correct":1,"why":["В описании названы ткани и интерьеры. Придумайте вдвоём, где в комнате мог бы повториться узор с платья.","The exhibition text names textiles and interiors. Where in a room might you repeat a pattern from a dress?"]},
+  {"works":[],"events":["tretyakov-polenov-2026"],"question":["Один из вас описывает «Московский дворик», другой — «Бабушкин сад». Какие части одного дома видны на картинах в этом порядке?","Describe Moscow Courtyard and Grandmother’s Garden to each other. Which two views of the same house did Polenov paint, in that order?"],"choices":[["Крыльцо и ворота","Porch and gate"],["Фасад и торец","Façade and end wall"],["Торец и фасад","End wall and façade"]],"correct":2,"why":["В «Московском дворике» виден торец дома, а в «Бабушкином саду» — фасад. Обе картины написаны в 1878 году.","Moscow Courtyard shows the end wall and Grandmother’s Garden the façade. Both paintings date to 1878."]},
+  {"works":[],"events":["tretyakov-collectors-choice-2026"],"question":["Сведите две подписи 1848 года. В чьём собрании встретились автопортрет Брюллова и «Сватовство майора» Федотова?","Match two labels dated 1848. Whose collection included both Bryullov’s self-portrait and Fedotov’s The Major’s Marriage Proposal?"],"choices":[["Фёдора Прянишникова","Fyodor Pryanishnikov’s"],["Козьмы Солдатёнкова","Kozma Soldatyonkov’s"],["Павла Третьякова","Pavel Tretyakov’s"]],"correct":0,"why":["Обе картины принадлежали Прянишникову. Сравните, как Брюллов выделяет одну фигуру, а Федотов распределяет действие между несколькими.","Pryanishnikov owned both. Compare Bryullov’s focus on a single figure with the way Fedotov shares the action among several people."]},
+  {"works":[],"events":["tretyakov-icon-symbolism-2026"],"question":["Один рисует в воздухе линию горизонта, другой добавляет листья. Для какого пейзажа в тексте отмечено пересечение листьев с этой линией?","Trace the horizon in the air and ask your partner to add leaves. Which description mentions leaves crossing that line?"],"choices":[["В «Аричче близ Рима»","Ariccia near Rome"],["В обоих пейзажах","Both, according to the text"],["В «Ветке»","Branch"]],"correct":2,"why":["В «Ветке» листья пересекают горизонт. В описании «Ариччи близ Рима» крона дуба обрамляет вид на далёкие постройки.","In Branch the leaves cross the horizon. The account of Ariccia near Rome describes an oak canopy framing distant buildings."]},
+  {"works":[],"events":["pushkin-pompadour"],"question":["Загадайте друг другу два театральных жанра без слов. Какую пару Карл Ван Лоо изобразил в аллегориях 1752 года?","Mime two theatrical genres for each other. Which pair did Carle van Loo depict in his allegories of 1752?"],"choices":[["Комедию и трагедию","Comedy and tragedy"],["Оперу и балет","Opera and ballet"],["Комедию и оперу","Comedy and opera"]],"correct":0,"why":["Музей датирует и «Аллегорию комедии», и «Аллегорию трагедии» одним годом. По какому жесту вы угадали жанр?","The museum dates both Allegory of Comedy and Allegory of Tragedy to the same year. Which gesture gave the genre away?"]},
+  {"works":[],"events":["pushkin-japonism"],"question":["Прочтите вслух название пролива Наруто, а напарник пусть покажет рукой движение воды. Что изобразил там Хокусай?","Read out the name Naruto Strait and ask your partner to trace the water’s movement. What did Hokusai depict there?"],"choices":[["Струи водопада","Cascades of a waterfall"],["Водовороты","Whirlpools"],["След лодки","A boat’s wake"]],"correct":1,"why":["Рассказ о воде начинается с водоворотов Хокусая в проливе Наруто. Дальше в описании появляются лодки и мосты.","The account of water begins with Hokusai’s whirlpools in the Naruto Strait. Boats and bridges appear later in the text."]},
+  {"works":[],"events":["ovcharenko-kulkov-trivium"],"question":["Попробуйте поставить крошечную сцену по рассказу Влада Кулькова. Кто прячется за кулисами заброшенной сцены?","Stage a miniature scene from Vlad Kulkov’s account. Who is behind the scenes of the abandoned stage?"],"choices":[["Пекарь","A baker"],["Суфлёр","A prompter"],["Паук","A spider"]],"correct":2,"why":["За кулисами появляется паук. Пекари в том же рассказе связаны с городом Экло.","A spider appears backstage. The bakers in the same account are associated with Eeklo."]},
+  {"works":[],"events":["pop-off-art-grigoryev-polyphony"],"question":["Один описывает силуэт скульптуры Григорьева, другой угадывает, как её собрали. Какие детали отмечены в описании фигур?","One describes the outline of a Grigoriev sculpture, the other guesses how it was assembled. Which details does the gallery mention?"],"choices":[["Арматура и сварные швы","Reinforcing bars and weld seams"],["Ряды заклёпок и петли","Rows of rivets and hinges"],["Проволока и узлы","Wire and knots"]],"correct":0,"why":["На металле видны арматура и швы сварки. Придумайте, какой звук мог бы сопровождать каждую из этих линий.","The metal figures reveal reinforcing bars and weld seams. Imagine a sound to go with each of those lines."]},
+  {"works":[],"events":["msk-berezovsky-pupils"],"question":["Разделите список исполнителей в Музее Скрябина на 26 декабря 2026 года. Как ученики Бориса Березовского делят инструмент?","Read the Scriabin Museum programme for 26 December 2026 together. How do Boris Berezovsky’s pupils share the instrument?"],"choices":[["Двое играют в четыре руки","Two play a four-hand duet"],["Четверо играют по очереди","Four take turns"],["Две пары сменяют друг друга","Two duos alternate"]],"correct":1,"why":["В программе четыре имени — Артамонов, Куклин, Кутузов и Улуханов. За рояль они садятся по очереди.","The programme names Artamonov, Kuklin, Kutuzov and Ulukhanov. Each takes a turn at the piano."]},
+  {"works":[],"events":["msk-nature-rights"],"question":["Два защитника «патентов» природы уже найдены — Кашалот и Гепард. Кто третий в рассказе о бионике?","You have found two defenders of nature’s “patents” — Sperm Whale and Cheetah. Who is the third in this story of bionics?"],"choices":[["Мартышка","Monkey"],["Белка","Squirrel"],["Выдра","Otter"]],"correct":0,"why":["Вместе с Кашалотом и Гепардом выступает Мартышка. Выберите одного героя и предложите друг другу идею изобретения.","Monkey joins Sperm Whale and Cheetah. Pick a character and suggest an invention it might inspire."]},
+  {"works":[],"events":["ru-great-women-mikhailovsky"],"question":["Распределите между собой портреты Зинаиды Юсуповой и Ольги Орловой. Какой промежуток разделяет две работы Серова?","Take one Serov portrait each, Zinaida Yusupova or Olga Orlova. How far apart did he paint them?"],"choices":[["Пять лет","Five years"],["Один год","One year"],["Девять лет","Nine years"]],"correct":2,"why":["Серов написал портреты с интервалом в девять лет. Сравните, как каждая модель занимает пространство комнаты.","Serov painted them nine years apart. Compare how each sitter occupies the space of the room."]},
+  {"works":[],"events":["ru-kandinsky-160-benois"],"question":["В одной работе Кандинского цвет держится очертаний здания. В другой взгляд ведут пятна и линии. К какой работе относится 1919 год?","In one Kandinsky work colour follows a building’s outline. In another, patches of colour and lines guide the eye. Which work does the text date to 1919?"],"choices":[["«Красная церковь»","Red Church"],["«Два овала»","Two Ovals"],["Обе работы","Both works"]],"correct":1,"why":["Дата стоит у «Двух овалов». В ранней «Красной церкви» ориентиром остаётся силуэт здания.","The date belongs to Two Ovals. The outline of a building still anchors the earlier Red Church."]},
+  {"works":[],"events":["spb-bdt-human-voice"],"question":["Прочтите описание «Человеческого голоса» в БДТ. Какой инструмент звучит в паре с драматической актрисой?","Read the theatre’s description of The Human Voice. Which instrument is paired with the actress?"],"choices":[["Фортепиано","Piano"],["Виолончель","Cello"],["Кларнет","Clarinet"]],"correct":0,"why":["Елизавета Мороз написала монооперу для актрисы и фортепиано по пьесе Жана Кокто. Попробуйте передать паузу между двумя репликами.","Elizaveta Moroz adapted Jean Cocteau’s play for actress and piano. Try holding a pause between two lines."]},
+  {"works":[],"events":["spb-stage-magic"],"question":["За кулисами Красного зала ваш партнёр изображает голосом два шума. Какую пару звуков воспроизводили театральные механизмы из описания музея?","Your partner imitates two sounds backstage at the Red Hall. Which pair did the stage devices in the museum text recreate?"],"choices":[["Аплодисменты и смех","Applause and laughter"],["Хор и оркестр","Choir and orchestra"],["Звуки природы и шум машин","Natural sounds and machinery"]],"correct":2,"why":["Музей предлагает найти устройства, которые подражали природе и машинам. По какому ритму вы различили бы эти эффекты?","The museum points to devices mimicking nature and machinery. What rhythm might help you tell them apart?"]},
+  {"works":[],"events":["spb-ballet-earthly-gods"],"question":["Гладиатор и революционер уже заняли позы. Кто третий в описании выставки о мужских партиях в балете?","A gladiator and a revolutionary have struck their poses. Who else appears in the exhibition text about male ballet roles?"],"choices":[["Тореро","A bullfighter"],["Покорителя космоса","A space explorer"],["Моряка","A sailor"]],"correct":1,"why":["Третий герой — покоритель космоса. Попробуйте сменить роль, двигая только плечами и руками.","The third figure is a space explorer. Try changing roles by moving only your shoulders and arms."]},
+  {"works":[],"events":["spb-dmitriev"],"question":["Владимир Дмитриев работал с Мейерхольдом. С проектами для какого театра музей предлагает сравнить эти опыты?","Vladimir Dmitriev worked with Meyerhold. The museum compares those experiments to Dmitriev’s later opera designs. For which theatre?"],"choices":[["Большого","The Bolshoi"],["Мариинского","The Mariinsky"],["Михайловского","The Mikhailovsky"]],"correct":0,"why":["Для сравнения выбраны поздние оперные проекты Дмитриева для Большого театра. Покажите руками, сколько места вы оставили бы актёру.","The museum chooses Dmitriev’s later opera designs for the Bolshoi. Use your hands to frame the space you would leave for a performer."]},
+  {"works":[],"events":["spb-electricity"],"question":["Представьте, что один из вас — датчик в лаборатории на Невском, 62. Во что он превращает ультразвук и вибрации?","Pretend one of you is a sensor in the laboratory at 62 Nevsky. What does it turn ultrasound and vibrations into?"],"choices":[["Световые вспышки","Flashes of light"],["Графики на экране","Graphs on a screen"],["Слышимые сигналы","Audible signals"]],"correct":2,"why":["Датчики делают колебания слышимыми. Один из вас может придумать движение, второй — звук в ответ.","The sensors make oscillations audible. One of you can invent a movement and the other a sound in reply."]},
+  {"works":[],"events":["spb-paperno"],"question":["Выставка Александры Паперно проходит в музее Бродского. Откуда взята фраза «Доверяй только твоей тревоге»?","Alexandra Paperno’s exhibition takes place at the Brodsky Museum. Where did the phrase “Trust Only Your Anxiety” come from?"],"choices":[["Из стихотворения Бродского","A poem by Brodsky"],["Из эссе Рида Грачёва","An essay by Rid Grachyov"],["Из письма Паперно","A letter by Paperno"]],"correct":1,"why":["Паперно взяла название из эссе Рида Грачёва середины 1970-х годов. Именно ему посвящена выставка.","Paperno borrowed the title from a mid-1970s essay by Rid Grachyov. The exhibition is dedicated to him."]}
+];
+
 // Foot profile, routing.openstreetmap.de (OSRM) · 2026-12-15. Metres, minutes between network snaps.
 // Contains information from OpenStreetMap © contributors, ODbL 1.0 · https://www.openstreetmap.org/copyright
 /** @type {Record<string,Record<string,[number,number]>>} */
@@ -63368,7 +63390,7 @@ function ovWalkView(el,p){
       <div>${lens.prompts.map((prompt,i)=>btn('task',`<span>0${i+1}</span>${esc(t(...prompt))}`,`data-i="${i}" aria-pressed="${done.has(String(i))}"`)).join('')}</div>
     </section>
     ${core&&core.stops.length<stops.length?`<p class="ow-note">${t('Вопросы и ответы сохранены для части маршрута «','Questions and answers follow the original walk “')}${esc(t(...core.title))}${t('».','”.')}</p>`:''}
-    ${quiz?ovQuizMarkup(quiz):''}
+    ${quiz?ovQuizMarkup(quiz):ovEventQuestions(p)}
     ${saved.length?`<div class="ow-saved"><h3>${t('Мои прогулки','My walks')}</h3>${saved.map(s=>{
       const incoming=s.startsWith('join/');
       const a=/** @type {OnViewPlan} */(ovDecode(s.replace(/^join\//,'')));
@@ -63416,6 +63438,7 @@ function ovWalkView(el,p){
   }
   score();
   if(quiz)ovQuizBind(el,quiz,quizKey,fail,refresh);
+  else ovBindEventQuestions(el,fail);
   if(!join){
     const routes=OV_WALKS.filter(r=>ovVenue(r.stops[0]).city===city).map(r=>{
       const plan=ovStart(r.routeId);
@@ -63723,6 +63746,64 @@ function ovCalendarFile(p){
   anchor.href=URL.createObjectURL(blob);anchor.download='on-view-'+p.when.slice(0,10)+'.ics';
   const url=anchor.href;
   anchor.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+// Single-source questions keep an independent answer per programme. They
+// do not earn a route stamp or populate the three-question route score.
+const ovEventQuestionIndex=new Map();
+for(const q of [...Object.values(OV_QUIZZES).flat(),...OV_EVENT_QUESTIONS]){
+  if(!q.works.length&&q.events?.length===1&&!ovEventQuestionIndex.has(q.events[0]))
+    ovEventQuestionIndex.set(q.events[0],q);
+}
+/** @param {OnViewPlan} plan @param {string} [only] */
+function ovEventQuestions(plan,only){
+  const t=ovText;
+  const questions=plan.stops.map((id,i)=>{
+    if(only&&only!==id)return '';
+    const event=ovStopProgramme(plan,id);
+    if(!event)return '';
+    const q=/** @type {OnViewQuiz|undefined} */(ovEventQuestionIndex.get(event.id));
+    if(!q)return '';
+    return `<div class="ow-question" data-check-event="${event.id}">
+      <div><span class="ov-caption">0${i+1} · ${esc(ovVenueName(ovVenue(id)))}</span>
+        <h4>${esc(t(...q.question))}</h4>
+        <div class="ow-quiz-doc">${ovSource(event.url,t('Документ организатора →','Organiser’s record →'))}
+        <a href="#onview/events/${event.id}">${esc(t(...event.title))} · ${esc(ovPeriod(event))} →</a></div>
+      </div>
+      <div>${q.choices.map((a,j)=>`<button data-check-choice="${j}" aria-pressed="false">${esc(t(...a))}</button>`).join('')}
+        <p role="status"></p></div>
+    </div>`;
+  }).join('');
+  if(!questions)return '';
+  return `<section class="ow-quiz ow-event-check">
+    <div class="ow-bar"><h3>${t('Сверка по афише','Programme questions')}</h3></div>
+    <p>${t('Один читает анонс, другой отвечает. Меняйтесь ролями на каждой остановке. Эти ответы хранятся отдельно от отметок за маршрут.','One reads the listing, the other answers. Swap roles at each stop. These answers are separate from route stamps.')}</p>
+    ${questions}</section>`;
+}
+/** @param {HTMLElement} el @param {()=>void} fail */
+function ovBindEventQuestions(el,fail){
+  const t=ovText;
+  const rows=$$('[data-check-event]',el);
+  /** @param {string|null} [changed] */
+  function render(changed){
+    for(const row of rows){
+      const id=row.dataset.checkEvent||'',key=ovWalkKey+'.listing.'+id;
+      if(changed&&key!==changed)continue;
+      const q=/** @type {OnViewQuiz} */(ovEventQuestionIndex.get(id));
+      const value=ovLocal(key)[0],right=value===String(q.correct);
+      $$('[data-check-choice]',row).forEach(b=>{
+        const option=b.dataset.checkChoice||'';
+        b.setAttribute('aria-pressed',String(option===value));
+        b.onclick=()=>{
+          if(!ovKeep(key,ovLocal(key)[0]===option?[]:[option]))fail();
+          render(key);
+        };
+      });
+      const answer=$('p',row);
+      answer.textContent=!value?'':(right?t('Верно. ','Correct. '):t('Сверьте ещё раз. ','Check again. '))+t(...q.why);
+      answer.classList.toggle('right',right);
+    }
+  }
+  render();return render;
 }
 /** @param {OnViewQuiz[]} quiz @param {number[]} [subset] */
 function ovQuizMarkup(quiz,subset){
@@ -64324,10 +64405,12 @@ function ovFieldView(el){
         const at=q.events?.[0]?ovEventIndex.get(q.events[0])?.venueId:stops[questionSlots[i]];
         return at===v.venueId?[i]:[];
       });
+      const listing=!quiz?ovEventQuestions(s.route,v.venueId):'';
       tip.innerHTML=`<div class="ow-row"><span>${t('Наблюдения','Observations')}</span><output>${done.size} / 3</output></div>
         ${s.guest&&s.lensId!==s.route.lensId?`<p class="ol-personal">${t('Личная линза. Отметки останутся в дневнике. В приглашении выбрана линза «','Personal lens. Marks stay in your journal. The invitation uses “')}${esc(t(...ovLens(s.route.lensId).name))}${t('».','”.')}</p>`:''}
         ${slots.map((at,i)=>at!==idx?'':`<button data-ol-task="${i}" aria-pressed="${done.has(String(i))}"><span>0${i+1}</span> ${esc(t(...tasks[i]))}</button>`).join('')}
         ${quiz&&subset?.length?`<details class="ol-quiz"><summary>${t('Разобрать источник','Read the source')} · ${subset.length}</summary>${ovQuizMarkup(quiz,subset)}</details>`:''}
+        ${listing?`<details class="ol-quiz ol-listing"><summary>${t('Задание на этой остановке','Challenge at this stop')}</summary>${listing}</details>`:''}
         ${idx+1<ids.length?`<button data-ol-next>${t('Дальше','Next')} · ${esc(ovVenueName(ovVenue(ids[idx+1])))} · ${ovLeg(OV_FOOT[v.venueId][ids[idx+1]])} →</button>`:
           `<a href="#onview/${s.guest?'join':'walk'}/${ovEncode(s.route)}">${t('К заданиям прогулки','Back to challenges')} →</a>`}`;
       $$('[data-ol-task]',tip).forEach(b=>b.onclick=()=>{
@@ -64339,7 +64422,11 @@ function ovFieldView(el){
       const syncQuiz=quiz&&subset?.length?ovQuizBind(tip,quiz,quizKey,()=>{
         notice.textContent=t('Ответы сохранятся до перезагрузки.','Answers last until reload.');
       },()=>{}):undefined;
+      const syncListing=listing?ovBindEventQuestions(tip,()=>{
+        notice.textContent=t('Ответ сохранится до перезагрузки.','Your answer lasts until reload.');
+      }):undefined;
       syncTip=changed=>{
+        syncListing?.(changed);
         if(!changed||changed===quizKey)syncQuiz?.();
         if(changed&&changed!==key)return;
         const current=ovObservations(key);

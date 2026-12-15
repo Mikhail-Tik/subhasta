@@ -262,10 +262,12 @@ function ovFieldView(el){
         const at=q.events?.[0]?ovEventIndex.get(q.events[0])?.venueId:stops[questionSlots[i]];
         return at===v.venueId?[i]:[];
       });
+      const listing=!quiz?ovEventQuestions(s.route,v.venueId):'';
       tip.innerHTML=`<div class="ow-row"><span>${t('Наблюдения','Observations')}</span><output>${done.size} / 3</output></div>
         ${s.guest&&s.lensId!==s.route.lensId?`<p class="ol-personal">${t('Личная линза. Отметки останутся в дневнике. В приглашении выбрана линза «','Personal lens. Marks stay in your journal. The invitation uses “')}${esc(t(...ovLens(s.route.lensId).name))}${t('».','”.')}</p>`:''}
         ${slots.map((at,i)=>at!==idx?'':`<button data-ol-task="${i}" aria-pressed="${done.has(String(i))}"><span>0${i+1}</span> ${esc(t(...tasks[i]))}</button>`).join('')}
         ${quiz&&subset?.length?`<details class="ol-quiz"><summary>${t('Разобрать источник','Read the source')} · ${subset.length}</summary>${ovQuizMarkup(quiz,subset)}</details>`:''}
+        ${listing?`<details class="ol-quiz ol-listing"><summary>${t('Задание на этой остановке','Challenge at this stop')}</summary>${listing}</details>`:''}
         ${idx+1<ids.length?`<button data-ol-next>${t('Дальше','Next')} · ${esc(ovVenueName(ovVenue(ids[idx+1])))} · ${ovLeg(OV_FOOT[v.venueId][ids[idx+1]])} →</button>`:
           `<a href="#onview/${s.guest?'join':'walk'}/${ovEncode(s.route)}">${t('К заданиям прогулки','Back to challenges')} →</a>`}`;
       $$('[data-ol-task]',tip).forEach(b=>b.onclick=()=>{
@@ -277,7 +279,11 @@ function ovFieldView(el){
       const syncQuiz=quiz&&subset?.length?ovQuizBind(tip,quiz,quizKey,()=>{
         notice.textContent=t('Ответы сохранятся до перезагрузки.','Answers last until reload.');
       },()=>{}):undefined;
+      const syncListing=listing?ovBindEventQuestions(tip,()=>{
+        notice.textContent=t('Ответ сохранится до перезагрузки.','Your answer lasts until reload.');
+      }):undefined;
       syncTip=changed=>{
+        syncListing?.(changed);
         if(!changed||changed===quizKey)syncQuiz?.();
         if(changed&&changed!==key)return;
         const current=ovObservations(key);

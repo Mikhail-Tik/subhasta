@@ -504,3 +504,13 @@ test('a four-stop programme fits the canonical plan and guest QR size limits',()
   assert(code+17<=480);
   assert(code+'https://mikhail-tik.github.io/subhasta/#onview/join/'.length<=550);
 });
+
+test('a single listing question cannot borrow evidence or score from another stop',()=>{
+  const {OV_EVENT_QUESTIONS:q,validateListingQuestions:check}=require('./check_onview');
+  check();
+  assert(q.length>0);
+  assert.throws(()=>check([q[0],q[0]]));
+  for(const patch of [{correct:4},{events:['missing']},{events:q[0].events.concat(q[1].events)},{works:['ru-benois-trianon']},{why:['why','']}]){
+    assert.throws(()=>check([{...q[0],...patch}]));
+  }
+});

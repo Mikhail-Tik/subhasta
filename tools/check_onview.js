@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const source = ['data_onview.js','data_onview_museums.js','data_onview_walks.js','data_onview_foot.js','data_onview_people.js'].map(f=>fs.readFileSync(path.join(__dirname,'../src',f),'utf8')).join('\n');
-const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt, ovICalLine,ovInstants,ovFriendPairs,ovSections,ovQuizRoute,ovVisitOptions,OV_PATHS,OV_QUIZZES, OV_LENSES, OV_WALKS, OV_FOOT } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt,ovICalLine,ovInstants,ovFriendPairs,ovSections,ovQuizRoute,ovVisitOptions,OV_PATHS,OV_QUIZZES,OV_LENSES,OV_WALKS,OV_FOOT})',{TextEncoder});
+const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt, ovICalLine,ovInstants,ovFriendPairs,ovSections,ovQuizRoute,ovVisitOptions,OV_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES, OV_LENSES, OV_WALKS, OV_FOOT } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt,ovICalLine,ovInstants,ovFriendPairs,ovSections,ovQuizRoute,ovVisitOptions,OV_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_LENSES,OV_WALKS,OV_FOOT})',{TextEncoder});
 
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s))
@@ -264,7 +264,20 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     assert(events.some(e=>e.venueId===show.venueId&&e.from===show.from&&e.to===show.to&&e.workIds.includes(id)),id+' display missing in calendar');
   }
 }
+function validateListingQuestions(questions=OV_EVENT_QUESTIONS){
+  const known=new Set(Object.values(OV_QUIZZES).flat().filter(q=>!q.works.length&&q.events?.length===1).map(q=>q.events[0]));
+  for(const q of questions){
+    const id=q.events?.[0];
+    assert(Array.isArray(q.events)&&q.events.length===1&&Array.isArray(q.works)&&!q.works.length&&
+      OV_EVENTS.some(e=>e.id===id)&&!known.has(id),'invalid or repeated listing question');
+    known.add(id);
+    assert(Array.isArray(q.choices)&&q.choices.length===3&&Number.isInteger(q.correct)&&q.choices[q.correct],'listing question answer');
+    assert([q.question,q.why,...q.choices].every(p=>Array.isArray(p)&&p.length===2&&p.every(nonempty))&&
+      [0,1].every(i=>new Set(q.choices.map(p=>p[i])).size===3),'listing question text');
+  }
+}
 function validateWalks(routes=OV_WALKS,lenses=OV_LENSES,foot=OV_FOOT,quizzes=OV_QUIZZES){
+  validateListingQuestions();
   const workIds=new Set([...ON_VIEW,...OV_COLLECTION].map(w=>w.id));
   for(const [route,qs] of Object.entries(quizzes)){
     assert(OV_WALKS.some(r=>r.routeId===route)&&qs.length===3,'quiz route');
@@ -348,5 +361,5 @@ if (require.main === module) {
   link(ON_VIEW_PILOT);
   console.log('ON VIEW · '+ON_VIEW.length+' lots, '+OV_COLLECTION.length+' collection records, '+OV_EVENTS.length+' events, '+OV_VENUES.length+' venues checked');
 }
-module.exports = {ovFriendPairs,ovSections,ovQuizRoute,ovVisitOptions,validatePeople,ovICalLine,ovInstants,validatePaths,validateWalks,validateMuseums,validate,ovDimensions,ovStatusAt,ovVenueDay,
-  ...structuredClone({ON_VIEW,ON_VIEW_PILOT,ON_VIEW_PLACES,OV_VENUES,OV_COLLECTION,OV_EVENTS,OV_PEOPLE,OV_QUIZZES,OV_PATHS,OV_LENSES,OV_WALKS,OV_FOOT})};
+module.exports = {validateListingQuestions,ovFriendPairs,ovSections,ovQuizRoute,ovVisitOptions,validatePeople,ovICalLine,ovInstants,validatePaths,validateWalks,validateMuseums,validate,ovDimensions,ovStatusAt,ovVenueDay,
+  ...structuredClone({ON_VIEW,ON_VIEW_PILOT,ON_VIEW_PLACES,OV_VENUES,OV_COLLECTION,OV_EVENTS,OV_PEOPLE,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_PATHS,OV_LENSES,OV_WALKS,OV_FOOT})};

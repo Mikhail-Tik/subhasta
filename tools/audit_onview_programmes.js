@@ -43,6 +43,16 @@ async function audit(){
       assert.deepEqual(await selected(),ids);
       await click('[data-ow=save]');
       await click('[data-ow=share]');
+      if(count===3){
+        assert.equal(await get('.ow-event-check [data-check-event]').count(),2);
+        assert.equal(await get('#ow-quiz-score').count(),0);
+        await click('[data-check-event="spb-smirnov"] [data-check-choice="0"]');
+        assert.equal(await get('[data-check-event="spb-smirnov"] .right').count(),1);
+        await p.reload();
+        await p.waitForSelector('[data-check-event="spb-smirnov"] .right');
+        assert.equal(await get('#ow-score').textContent(),'0 / 3');
+        await click('[data-ow=share]');
+      }
       const sent=await p.evaluate(()=>window.sent);
       assert.equal(sent.url,base+'join/'+code);
       for(const e of records)assert(e.title.some(t=>sent.text.includes(t)));
@@ -61,7 +71,18 @@ async function audit(){
       assert.equal(await get('[data-show-at]').count(),0);
       await click('.ol-enter');
       await p.waitForSelector('.ol-facts [href$="/'+ids[0]+'"]');
+      if(count===3){
+        await click('.ol-listing summary');
+        assert.equal(await get('#ol-tip [data-check-event="spb-smirnov"] .right').count(),1);
+        assert.equal(await get('#ol-tip [data-check-event="spb-gart-native-soil"]').count(),0);
+      }
       await click('[data-ol-next]');
+      if(count===3){
+        await click('.ol-listing summary');
+        assert.equal(await get('#ol-tip [data-check-event="spb-gart-native-soil"]').count(),1);
+        assert.equal(await get('#ol-tip [data-check-event="spb-smirnov"]').count(),0);
+        if(directory)await get('#ol-tip').screenshot({path:directory+'/listing-quiz.jpg',quality:90});
+      }
       await p.waitForSelector('.ol-facts [href$="/'+ids[1]+'"]');
       await p.reload();
       await p.waitForSelector('.ol-facts [href$="/'+ids[1]+'"]');
