@@ -484,7 +484,7 @@ function ovMuseumRecord(el,w){
       </div><p class="ov-evidence" role="status"></p></section>
     <div class="ov-docs">
       <section><h2 class="ov-caption">${t('Собрание и провенанс','Collection and provenance')}</h2>
-        <h3>${museum}, ${city}</h3>${m.venueId?ovAddress(ovVenue(m.venueId),'',false):`<p class="ov-owner-note">${t('В каталоге указано собрание. Корпус и зал для этой работы не подтверждены.','The catalogue identifies the collection. No building or gallery has been confirmed for this work.')}</p>`}<p>${esc(t(...m.provenance))}</p>
+        <h3>${museum}, ${city}</h3>${m.venueId?ovAddress(ovVenue(m.venueId),'',false):`<p class="ov-owner-note">${t('Ссылка ведёт в каталог музея. В этой записи нет проверенного адреса для начала прогулки.','The link leads to the museum catalogue. This record has no verified starting address for a walk.')}</p>`}<p>${esc(t(...m.provenance))}</p>
         ${sale?`<small>${t('Архивные торги','Historical sale')} · ${esc(t(...sale.label))} · ${t('Лот ','Lot ')}${sale.lot} · ${ovDate(sale.date)}. ${t('Сведения о комиссии отсутствуют.','Buyer’s premium undocumented.')}</small>`:''}
         ${m.url.startsWith('https://yarartmuseum.ru/about/collections/')?`<p class="ov-owner-note ov-find-record">${t(
           'В каталоге ЯХМ откройте изображение под названием «'+esc(w.titleRu)+'». В карточке можно сверить технику и размеры.',

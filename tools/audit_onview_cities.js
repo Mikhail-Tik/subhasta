@@ -206,7 +206,8 @@ async function audit(){
     assert(decodeURIComponent(record).includes('#:~:text=Балерина.'));
     await nav('onview/events/yar-repin','#ov-feature .ov-artlist summary');
     assert.equal(await find('#ov-event-city').inputValue(),'Yaroslavl');
-    assert.equal(await find('#ov-feature .ov-artlist a').count(),2);
+    assert.deepEqual((await find('#ov-feature .ov-artlist a').evaluateAll(links=>links.map(a=>a.hash))).sort(),
+      ['#onview/ru-repin-barge-haulers','#onview/ru-repin-self-1878','#onview/ru-repin-volost-office']);
     await click('#ov-feature .ov-artlist summary');
     await click('#ov-feature a[href="#onview/ru-repin-self-1878"]');
     await page.waitForSelector('#ov-record .ov-history');
@@ -268,7 +269,7 @@ async function audit(){
     assert(match.includes('Ж-4303')&&match.includes('Ж-4304'));
     assert.match(await find('.oc-delta').innerText(),/0 cm.*0 cm/);
     await nav('onview/ru-aivazovsky-rainbow','#ov-record .ov-owner-note');
-    assert.match(await find('.ov-owner-note').innerText(),/No building/);
+    assert.match(await find('.ov-owner-note').innerText(),/no verified starting address/);
     assert.equal(await find('#ov-record .ov-address,#ov-record .ov-point').count(),0);
     assert.equal(await find('#ov-record .ov-walk-link').getAttribute('href'),'#onview/plan/three-doors~ru-aivazovsky-rainbow');
     await click('#ov-record .ov-walk-link');
@@ -276,6 +277,16 @@ async function audit(){
     assert.match(await find('.ow-subject').innerText(),/does not guarantee/);
     await nav('onview/ru-shishkin-rye','#ov-record [data-ov-venue="msk-tretyakov-lavrushinsky"]');
     assert.equal(await find('#ov-record .ov-point').count(),0);
+    for(const [id,route] of [['ru-serebryakova-snowflakes','ink'],['ru-matisse-collioure','palace-square']]){
+      await nav('onview/'+id,'#ov-record .ov-owner-note');
+      assert.equal(await find('#ov-record .ov-work-lens,#ov-record .ov-address').count(),0);
+      assert.equal(await find('#ov-record .ov-walk-link').getAttribute('href'),'#onview/plan/'+route+'~'+id);
+    }
+    await nav('onview/ru-aivazovsky-wave','#ov-record .ov-work-lens');
+    assert.match(await find('#ov-record .ov-work-lens').getAttribute('href'),/spb-rusmuseum-benois\/work/);
+    assert(await find('#ov-record .ov-address[data-ov-venue="spb-rusmuseum-mikhailovsky"]').count());
+    await nav('onview/ru-repin-volost-office','#ov-record .ov-work-lens');
+    assert.match(await find('#ov-record .ov-work-lens').getAttribute('href'),/yar-governor\/work/);
     await nav('onview/ru-kustodiev-roerich','#ov-record .ov-owner-note');
     assert.match(await find('.ov-medium').innerText(),/sight size/);
     assert.match(await find('.ov-plate').innerText(),/sight size/i);

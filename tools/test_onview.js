@@ -1291,3 +1291,40 @@ test('Samoilov apartment, Radio House and Theatre Museum have separate programme
   assert(concert.description[1].every(text=>text.includes('2026')&&text.includes('2027')));
   assert.equal(ovArrivalCheck(venue,'2027-01-09','12:00').status,'unknown');
 });
+
+test('Hermitage collection references do not invent a palace and four Russian loans have separate evidence',()=>{
+  const {OV_COLLECTION_OWNERS,OV_WALKS}=require('./check_onview');
+  const owner=OV_COLLECTION_OWNERS.hermitage;
+  assert.equal(owner.routeId,'palace-square');
+  assert(OV_WALKS.some(r=>r.routeId===owner.routeId));
+  const local=works.filter(w=>w.collection.institutionId==='hermitage');
+  assert(local.length>=20);
+  const collioure=local.find(w=>w.id==='ru-matisse-collioure');
+  assert.equal(collioure.collection.inventory,'8997');
+  assert(!collioure.collection.venueId&&!collioure.show);
+  const cow=works.find(w=>w.id==='ru-malevich-cow-violin');
+  assert.equal(cow.collection.inventory,'ЖБ-1550');
+  assert.match(cow.note[0],/холст/);
+  assert.match(cow.note[1],/canvas/);
+  for(const [id,day] of [['ru-rokotov-senyavin','rm-catherine-2018'],['ru-benois-interior','rm-benois-2020'],
+    ['ru-kurdov-lanterns','rm-filonov-school-2023'],['ru-repin-volost-office','yar-repin']]){
+    const event=events.find(e=>e.id===day),work=works.find(w=>w.id===id);
+    assert(event.workIds.includes(id));
+    assert.equal(event.venueId,work.show.venueId);
+    assert.equal(event.from,work.show.from);
+    assert.equal(event.to,work.show.to);
+    assert.notEqual(work.collection.url,work.show.url);
+  }
+});
+
+test('Russian Museum buildings stay separate from historic events and unpinned wings',()=>{
+  const wave=works.find(w=>w.id==='ru-aivazovsky-wave');
+  assert.equal(wave.collection.venueId,'spb-rusmuseum-mikhailovsky');
+  const wing=works.find(w=>w.id==='ru-roerich-overseas');
+  assert.equal(wing.collection.institutionId,'rusmuseum');
+  assert(!wing.collection.venueId);
+  assert(wing.note.every(text=>text.includes('41')));
+  const verified=works.filter(w=>w.collection.institutionId==='rusmuseum'&&w.show?.venueId);
+  assert(verified.length>=5);
+  for(const w of verified)assert(!w.collection.venueId&&w.show.url);
+});

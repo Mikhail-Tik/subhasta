@@ -2,6 +2,7 @@
 // or a display. Institution-only works produce city counts but no street pin.
 /** @type {Record<string,OnViewInstitution>} */
 const OV_COLLECTION_OWNERS={
+  "hermitage":{"catalogueHost":"newestmuseum.ru","routeId":"palace-square","name":["Государственный Эрмитаж","State Hermitage Museum"],"city":"Saint Petersburg","url":"https://www.newestmuseum.ru/about/authors/index.php"},
   "yarartmuseum":{"catalogueHost":"yarartmuseum.ru","routeId":"yar-volga","name":["Ярославский художественный музей","Yaroslavl Art Museum"],"city":"Yaroslavl","url":"https://yarartmuseum.ru/"},
   pushkin:{routeId:'volkhonka',catalogueHost:'collection.pushkinmuseum.art',name:['ГМИИ им. А. С. Пушкина','Pushkin State Museum of Fine Arts'],city:'Moscow',url:'https://pushkinmuseum.art/'},
   rusmuseum:{catalogueHost:'rusmuseumvrm.ru',routeId:'ink',name:['Государственный Русский музей','State Russian Museum'],city:'Saint Petersburg',url:'https://rusmuseum.ru/'},
@@ -4651,7 +4652,7 @@ const OV_COLLECTION=[
     ],
     "size": "304 × 505 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
+      "venueId": "spb-rusmuseum-mikhailovsky",
       "inventory": "Ж-2200",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_2200/index.php",
       "provenance": [
@@ -4762,7 +4763,7 @@ const OV_COLLECTION=[
     ],
     "size": "123.5 × 190 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
+      "venueId": "spb-rusmuseum-mikhailovsky",
       "inventory": "Ж-2209",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/ayvazovskiy_ik_brig_merkuriy_1848_zh_2209/index.php",
       "provenance": [
@@ -4910,7 +4911,7 @@ const OV_COLLECTION=[
     ],
     "size": "181.5 × 133 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-mikhailovsky",
+      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4307",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/serov_va_portret_knyagini_zn_yusupovoy_1902_zh_4307/index.php",
       "provenance": [
@@ -4947,7 +4948,7 @@ const OV_COLLECTION=[
     ],
     "size": "237.5 × 160 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-mikhailovsky",
+      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4289",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4289/index.php",
       "provenance": [
@@ -4984,7 +4985,7 @@ const OV_COLLECTION=[
     ],
     "size": "175 × 86.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-mikhailovsky",
+      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4336",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4336/index.php",
       "provenance": [
@@ -11724,13 +11725,13 @@ const OV_COLLECTION=[
     ],
     "size": "105 × 85 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-8427",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/serebryakova_z._e._baletnaya_ubornaya._snezhinki_balet_p.i.chaykovskogo_schelkunchik._1923._zh-8427/index.php",
       "provenance": [
         "В 1966 году музей купил картину у сына художницы Е. Б. Серебрякова в Ленинграде.",
         "The museum bought the painting from the artist’s son, E. B. Serebryakov, in Leningrad in 1966."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -11789,13 +11790,13 @@ const OV_COLLECTION=[
     ],
     "size": "51.5 × 70 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-2009",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/korovin_k._a._posad_berendeev._1914._zh-2009/index.php",
       "provenance": [
         "Русский музей, инв. Ж-2009. В карточке нет даты поступления.",
         "State Russian Museum, inv. Ж-2009. The record gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -11846,13 +11847,13 @@ const OV_COLLECTION=[
     ],
     "size": "69 × 101 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4347",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/golovin_a._ya._ulica_sevili._deystvie_i._1908._zh-4347/index.php",
       "provenance": [
         "Русский музей, инв. Ж-4347. В карточке нет даты поступления.",
         "State Russian Museum, inv. Ж-4347. The record gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -11875,13 +11876,13 @@ const OV_COLLECTION=[
     ],
     "size": "66.5 × 98 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1939",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/golovin_a._ya._kabachok_lilas-pastya._deystvie_2-e._1908._zh-1939/index.php",
       "provenance": [
         "Русский музей, инв. Ж-1939. В карточке нет даты поступления.",
         "State Russian Museum, inv. Ж-1939. The record gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -11933,13 +11934,13 @@ const OV_COLLECTION=[
     ],
     "size": "80 × 119 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1934",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/golovin_a._ya._stolovaya_u_don-zhuana._1910._zh-1934/index.php",
       "provenance": [
         "Русский музей, инв. Ж-1934. В карточке нет даты поступления.",
         "State Russian Museum, inv. Ж-1934. The record gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -11962,13 +11963,13 @@ const OV_COLLECTION=[
     ],
     "size": "77 × 99.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1932",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/golovin_a._ya._eskiz_dekoraciy_k_komedii_zh._b._molera_don-zhuan_dlya_aleksandrinskogo_teatra._obsch/index.php",
       "provenance": [
         "Русский музей, инв. Ж-1932. В карточке нет даты поступления.",
         "State Russian Museum, inv. Ж-1932. The record gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -11990,13 +11991,13 @@ const OV_COLLECTION=[
     ],
     "size": "41 × 52 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-8768",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/golovin_a._ya._grobnica_evridiki._deystvie_i._1911._zh-8768/index.php",
       "provenance": [
         "Русский музей, инв. Ж-8768. В карточке нет даты поступления.",
         "State Russian Museum, inv. Ж-8768. The record gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -12047,13 +12048,13 @@ const OV_COLLECTION=[
     ],
     "size": "79 × 115 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1940",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/golovin_a._ya._mogila_komandora._1917._zh-1940/index.php",
       "provenance": [
         "В 1919 году работа поступила из собрания П. П. Сувчинского в Петрограде.",
         "The design came from P. P. Suvchinsky’s collection in Petrograd in 1919."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -12076,13 +12077,13 @@ const OV_COLLECTION=[
     ],
     "size": "71 × 84.2 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1945",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/golovin_a._ya._ispanskiy_tanec._1916._zh-1945/index.php",
       "provenance": [
         "Русский музей, инв. Ж-1945. В карточке нет даты поступления.",
         "State Russian Museum, inv. Ж-1945. The record gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -12179,13 +12180,13 @@ const OV_COLLECTION=[
     ],
     "size": "70 × 70 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1937",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/golovin_a._ya._ispanka_v_krasnom._1906-1907._zh-1937/index.php",
       "provenance": [
         "Русский музей, инв. Ж-1937. В карточке нет даты поступления.",
         "State Russian Museum, inv. Ж-1937. The record gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -12208,13 +12209,13 @@ const OV_COLLECTION=[
     ],
     "size": "85 × 68 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4348",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/golovin_a._ya._ispanka_v_zelenom._19061907._zh-4348/index.php",
       "provenance": [
         "Русский музей, инв. Ж-4348. В карточке нет даты поступления.",
         "State Russian Museum, inv. Ж-4348. The record gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -12237,13 +12238,13 @@ const OV_COLLECTION=[
     ],
     "size": "141.5 × 88.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4346",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/golovin_a._ya._ispanka_na_balkone._1911._zh-4346/index.php",
       "provenance": [
         "В 1927 году картина поступила из Государственного музейного фонда в Ленинграде.",
         "The painting came from the State Museum Fund in Leningrad in 1927."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -12571,13 +12572,13 @@ const OV_COLLECTION=[
     ],
     "size": "79 × 100 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1974",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_nk_zamorskie_gosti_1902_zh_1974/index.php",
       "provenance": [
         "Поступили в 1927 году из Государственного музейного фонда в Москве.",
         "The painting came from the State Museum Fund in Moscow in 1927."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -12591,8 +12592,8 @@ const OV_COLLECTION=[
       "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh_1974/index.php"
     },
     "note": [
-      "Пейзаж на картоне имеет ширину ровно метр. В каталоге «Иноземные гости» 1901 года значительно меньше и написаны на холсте.",
-      "This painting on cardboard measures exactly one metre across. The 1901 Foreign Guests is considerably smaller and is painted on canvas."
+      "Пейзаж на картоне имеет ширину ровно метр. В каталоге «Иноземные гости» 1901 года значительно меньше и написаны на холсте. В музейной записи указан флигель Росси, зал 41. Перед визитом уточните размещение.",
+      "This painting on cardboard measures exactly one metre across. The 1901 Foreign Guests is considerably smaller and is painted on canvas. The museum record lists room 41 in the Rossi Wing. Check the current display before visiting."
     ],
     "checked": "2026-12-15",
     "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._inozemnie_gosti._1901._zh-1964/index.php"
@@ -12647,13 +12648,13 @@ const OV_COLLECTION=[
     ],
     "size": "116 × 73 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-11121",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/bakst_l._s._osen_vaza._1906._zh-11121/index.php",
       "provenance": [
         "Дар семьи Б. Н. Окунева, Ленинград, 1985 год.",
         "A gift from the family of B. N. Okunev in Leningrad in 1985."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -12675,13 +12676,13 @@ const OV_COLLECTION=[
     ],
     "size": "68.5 × 101 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-2102",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/benua_an_italyanskaya_komediya_1906_zh_2102/index.php",
       "provenance": [
         "В 1920 году музей принял работу из коллекции А. А. Коровина в Петрограде.",
         "The work came from A. A. Korovin’s collection in Petrograd in 1920."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-engineers-castle",
@@ -12694,8 +12695,8 @@ const OV_COLLECTION=[
       "to": "2021-05-31"
     },
     "note": [
-      "Место действия — Версаль времён Людовика XIV. На выставке 2020 года картина отличалась от эскиза декораций к «Петрушке» и названием, и датой.",
-      "The setting is Versailles under Louis XIV. The 2020 exhibition checklist distinguishes the painting from the Petrushka stage design by both title and date."
+      "Место действия — Версаль времён Людовика XIV. На выставке 2020 года картина отличалась от эскиза декораций к «Петрушке» и названием, и датой. В музейной записи указан флигель Росси, зал 43. Перед визитом уточните размещение.",
+      "The setting is Versailles under Louis XIV. The 2020 exhibition checklist distinguishes the painting from the Petrushka stage design by both title and date. The museum record lists room 43 in the Rossi Wing. Check the current display before visiting."
     ],
     "checked": "2026-12-15"
   },
@@ -12712,13 +12713,13 @@ const OV_COLLECTION=[
     ],
     "size": "53 × 65 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-2094",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/benua_an_basseyn_flori_v_versale_19051906_zh_2094/index.php",
       "provenance": [
         "Картину приобрели в Петрограде у Л. П. Гриценко в 1919 году.",
         "The work was purchased from L. P. Gritsenko in Petrograd in 1919."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-engineers-castle",
@@ -12732,8 +12733,8 @@ const OV_COLLECTION=[
       "extraUrl": "https://rusmuseumvrm.ru/data/vtours/a_benua/items/zh_2094/index.php"
     },
     "note": [
-      "В аннотации музея Версаль безлюден. Зимний вид написан маслом на холсте, а у «Итальянской комедии» с её открытой сценой — бумага на холсте.",
-      "The museum describes a deserted Versailles. The winter view is painted directly on canvas, while Italian Comedy with its outdoor stage uses paper mounted on canvas."
+      "В аннотации музея Версаль безлюден. Зимний вид написан маслом на холсте, а у «Итальянской комедии» с её открытой сценой — бумага на холсте. В музейной записи указан флигель Росси, зал 43. Перед визитом уточните размещение.",
+      "The museum describes a deserted Versailles. The winter view is painted directly on canvas, while Italian Comedy with its outdoor stage uses paper mounted on canvas. The museum record lists room 43 in the Rossi Wing. Check the current display before visiting."
     ],
     "checked": "2026-12-15"
   },
@@ -12750,18 +12751,18 @@ const OV_COLLECTION=[
     ],
     "size": "70.5 × 103 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-5552",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/benua_an_apollon_i_dafna_1908_zh_5552/index.php",
       "provenance": [
         "Картина была в собрании Бенуа. В каталоге указан год поступления в Русский музей, 1933.",
         "The work belonged to Benois. The Russian Museum lists 1933 as its accession year."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
-      "Музей описывает летний пейзаж и мифологических персонажей. Здесь Бенуа работал гуашью по картону.",
-      "The museum identifies a summer landscape with mythological figures. Benois worked in gouache on cardboard."
+      "Музей описывает летний пейзаж и мифологических персонажей. Здесь Бенуа работал гуашью по картону. В музейной записи указан флигель Росси, зал 43. Перед визитом уточните размещение.",
+      "The museum identifies a summer landscape with mythological figures. Benois worked in gouache on cardboard. The museum record lists room 43 in the Rossi Wing. Check the current display before visiting."
     ],
     "checked": "2026-12-15"
   },
@@ -12966,13 +12967,13 @@ const OV_COLLECTION=[
     ],
     "size": "63.7 × 51.6 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-8043",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/somov_k._a._portret_kompozitora_s._v._rahmaninova._1925._zh-8043/index.php",
       "provenance": [
         "В 1964 году портрет поступил от М. В. и С. А. Брайкевичей из Лондона через Министерство культуры СССР.",
         "In 1964 the portrait came from M. V. and S. A. Braikevich in London via the Soviet Ministry of Culture."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -12994,18 +12995,18 @@ const OV_COLLECTION=[
     ],
     "size": "49 × 58 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-2112",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/somov_ka_osmeyanniy_poceluy_1908_zh_2112/index.php",
       "provenance": [
         "Музей получил картину из собрания А. А. Коровина в 1920 году.",
         "The museum received the painting from A. A. Korovin’s collection in 1920."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
-      "Летняя сцена в парке написана маслом на холсте. В отличие от «Поцелуя Земле» Рериха здесь нет указания на театральный эскиз.",
-      "This summer scene in a park is painted in oil on canvas. Unlike Roerich’s Kiss to the Earth, it has no designation as a stage design."
+      "Летняя сцена в парке написана маслом на холсте. В отличие от «Поцелуя Земле» Рериха здесь нет указания на театральный эскиз. В музейной записи указан флигель Росси, зал 44. Перед визитом уточните размещение.",
+      "This summer scene in a park is painted in oil on canvas. Unlike Roerich’s Kiss to the Earth, it has no designation as a stage design. The museum record lists room 44 in the Rossi Wing. Check the current display before visiting."
     ],
     "checked": "2026-12-15"
   },
@@ -13022,13 +13023,13 @@ const OV_COLLECTION=[
     ],
     "size": "75.5 × 59.2 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-2139",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/dobuzhinskiy_m._v._peterburg._1914._zh-2139/index.php",
       "provenance": [
         "В 1920 году картина поступила из собрания А. А. Коровина в Петрограде.",
         "The painting came from A. A. Korovin’s collection in Petrograd in 1920."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -13050,13 +13051,13 @@ const OV_COLLECTION=[
     ],
     "size": "105.5 × 89 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-9056",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/bilibin_iya_korabl_eskiz_1926_zh_9056/index.php",
       "provenance": [
         "Музей приобрёл эскиз у Н. Л. Ребровой в Ленинграде в 1974 году.",
         "The museum bought the sketch from N. L. Rebrova in Leningrad in 1974."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -13116,13 +13117,13 @@ const OV_COLLECTION=[
     ],
     "size": "55.5 × 48.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-2178",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/sapunov_n._n._portret_hudozhnika_n._d._milioti._1908._zh-2178/index.php",
       "provenance": [
         "Русский музей, инв. Ж-2178. В карточке нет даты поступления.",
         "State Russian Museum, inv. Ж-2178. The record gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -13145,13 +13146,13 @@ const OV_COLLECTION=[
     ],
     "size": "65 × 75.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-6634",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/serebryakova_z.e._kartochniy_domik._1919/index.php",
       "provenance": [
         "Картина поступила в 1957 году от сына художницы Е. Б. Серебрякова в Ленинграде.",
         "The painting came from the artist’s son, E. B. Serebryakov, in Leningrad in 1957."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -13211,14 +13212,14 @@ const OV_COLLECTION=[
     ],
     "size": "16 × 21 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-mikhailovsky",
       "inventory": "Ж-1155",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/perov_v.g._troyka_etyud._1866/index.php",
       "provenance": [
         "Эскиз поступил в Русский музей в 1932 году из Третьяковской галереи.",
         "The study came from the Tretyakov Gallery in 1932."
       ],
-      "extraUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/perov_v._g._troyka._seredina_1860-h._zh-1155/index.php"
+      "extraUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/perov_v._g._troyka._seredina_1860-h._zh-1155/index.php",
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -13377,13 +13378,13 @@ const OV_COLLECTION=[
     ],
     "size": "74 × 64.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-mikhailovsky",
       "inventory": "Ж-4966",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/losenko_a._p._portret_a._p._sumarokova._1760._zh-4966/index.php",
       "provenance": [
         "Русский музей, инв. Ж-4966. В карточке нет даты поступления.",
         "State Russian Museum, inv. Ж-4966. The record gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -13482,13 +13483,13 @@ const OV_COLLECTION=[
     ],
     "size": "134 × 102 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-mikhailovsky",
       "inventory": "Ж-4985",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/levickiy_d._g._portret_a._f._kokorinova._1769._zh-4985/index.php",
       "provenance": [
         "Русский музей, инв. Ж-4985. В карточке нет даты поступления.",
         "State Russian Museum, inv. Ж-4985. The record gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -13510,13 +13511,13 @@ const OV_COLLECTION=[
     ],
     "size": "63 × 49.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-mikhailovsky",
       "inventory": "Ж-4993",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/levickiy_d._g._portret_m._f._poltorackogo._1780._zh-4993/index.php",
       "provenance": [
         "Русский музей, инв. Ж-4993. В карточке нет даты поступления.",
         "State Russian Museum, inv. Ж-4993. The record gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -13538,13 +13539,13 @@ const OV_COLLECTION=[
     ],
     "size": "71 × 55.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-mikhailovsky",
       "inventory": "Ж-5002",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/levickiy_d._g._portret_n._a._lvova_arhitektora_hudozhnika_i_poeta._1780-e._zh-5002/index.php",
       "provenance": [
         "Русский музей, инв. Ж-5002. В карточке нет даты поступления.",
         "State Russian Museum, inv. Ж-5002. The record gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -13746,13 +13747,13 @@ const OV_COLLECTION=[
     ],
     "size": "102 × 80 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-mikhailovsky",
       "inventory": "Ж-4090",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/perov_v._g._portret_i._s.turgeneva._1872._zh-4090/index.php",
       "provenance": [
         "Русский музей, инв. Ж-4090. В карточке нет даты поступления.",
         "State Russian Museum, inv. Ж-4090. The record gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -13811,18 +13812,18 @@ const OV_COLLECTION=[
     ],
     "size": "96 × 128 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-mikhailovsky",
       "inventory": "Ж-4276",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/levitan_ii_tishina_1898_zh_4276/index.php",
       "provenance": [
         "Картина из собрания Ивана Морозова поступила из Государственного музейного фонда в 1927 году.",
         "The painting came from Ivan Morozov’s collection via the State Museum Fund in 1927."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
-      "Музей связывает картину с подмосковной усадьбой Богородское. Упоминание Ивана Морозова фиксирует историю владения. Оно не подтверждает участие в конкретной выставке его собрания.",
-      "The museum connects the painting with the Bogorodskoye estate near Moscow. The reference to Ivan Morozov documents ownership. A particular exhibition of his collection would need separate evidence."
+      "Музей связывает картину с подмосковной усадьбой Богородское. Упоминание Ивана Морозова фиксирует историю владения. Оно не подтверждает участие в конкретной выставке его собрания. В музейной записи указан флигель Росси, зал 40. Перед визитом уточните размещение.",
+      "The museum connects the painting with the Bogorodskoye estate near Moscow. The reference to Ivan Morozov documents ownership. A particular exhibition of his collection would need separate evidence. The museum record lists room 40 in the Rossi Wing. Check the current display before visiting."
     ],
     "checked": "2026-12-15"
   },
@@ -13988,7 +13989,7 @@ const OV_COLLECTION=[
     ],
     "size": "141.1 × 104.8 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-mikhailovsky",
+      "venueId": "spb-rusmuseum-engineers-castle",
       "inventory": "Ж-4076",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_ie__portret_hudozhnika_arhipa_ivanovicha_kuindzhi_18421910_1877_zh_4076/index.php",
       "provenance": [
@@ -14140,13 +14141,13 @@ const OV_COLLECTION=[
     ],
     "size": "106 × 106.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-9485",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_9485/index.php",
       "provenance": [
         "В 1936 году работа поступила от наследников в Ленинграде. Каталог упоминает передачу Министерством культуры СССР в 1977 году.",
         "The work came from the heirs in Leningrad in 1936. The catalogue also records a transfer by the Soviet Ministry of Culture in 1977."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -14170,13 +14171,13 @@ const OV_COLLECTION=[
     ],
     "size": "105.5 × 106 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-9472",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/malevich_ks_cherniy_krug_okolo_1923_zh_9472/index.php",
       "provenance": [
         "Поступил от наследников в 1936 году. В записи также указана передача Министерством культуры СССР в 1977 году.",
         "The work came from the heirs in 1936. The record also notes a transfer by the Soviet Ministry of Culture in 1977."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -14239,13 +14240,13 @@ const OV_COLLECTION=[
     ],
     "size": "62.5 × 49.3 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "ЖС-440",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/malevich_k.s._kompoziciya_s_dzhokondoy_chastichnoe_zatmenie._1914._zhs-440/index.php",
       "provenance": [
         "В 1991 году работа поступила от Н. Н. Суетиной в Ленинграде.",
         "The work came from N. N. Suetina in Leningrad in 1991."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -14471,13 +14472,13 @@ const OV_COLLECTION=[
     ],
     "size": "75 × 62 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1862",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kustodiev_b._m._portret_k._a._somova._1914._zh-1862/index.php",
       "provenance": [
         "Музей приобрёл портрет у художника в Петрограде в 1920 году.",
         "The museum bought the portrait from the artist in Petrograd in 1920."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": null,
     "note": [
@@ -22147,7 +22148,7 @@ const OV_COLLECTION=[
     ],
     "size": "140.9 × 97.3 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
+      "venueId": "spb-rusmuseum-mikhailovsky",
       "inventory": "Ж-4252",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/surikov_vi_starik_ogorodnik_1882_zh_4252/index.php",
       "provenance": [
@@ -22337,7 +22338,7 @@ const OV_COLLECTION=[
     ],
     "size": "119 × 90.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
+      "venueId": "spb-rusmuseum-mikhailovsky",
       "inventory": "Ж-4014",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_a._k._glazunova._1887._zh-4014/index.php",
       "provenance": [
@@ -22375,7 +22376,7 @@ const OV_COLLECTION=[
     ],
     "size": "110 × 85 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
+      "venueId": "spb-rusmuseum-mikhailovsky",
       "inventory": "Ж-4074",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_a._g._rubinshteyna._1887._zh-4074/index.php",
       "provenance": [
@@ -22413,7 +22414,7 @@ const OV_COLLECTION=[
     ],
     "size": "209 × 138.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
+      "venueId": "spb-rusmuseum-mikhailovsky",
       "inventory": "Ж-4011",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_kompozitora_i_uchenogo-himika_a._p._borodina._1888._zh-4011/index.php",
       "provenance": [
@@ -25014,13 +25015,13 @@ const OV_COLLECTION=[
     ],
     "size": "70 × 105 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1980",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_nk_prokopiy_pravedniy_za_nevedomih_plavayuschih_molitsya_1914_zh_1980/index.php",
       "provenance": [
         "В 1919 году поступила из собрания М. В. Слепцовой.",
         "From M. V. Sleptsova’s collection in 1919."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -25034,8 +25035,8 @@ const OV_COLLECTION=[
       "to": "2021-05-10"
     },
     "note": [
-      "У двух работ в собрании Слепцовой разное назначение. «Мельница в горах» связана с театром, а здесь музей рассказывает о житии святого из Великого Устюга.",
-      "Two works from the Sleptsova collection tell different stories. A Mill in the Mountains was designed for the stage. Here the label recounts the life of a saint in Veliky Ustyug."
+      "У двух работ в собрании Слепцовой разное назначение. «Мельница в горах» связана с театром, а здесь музей рассказывает о житии святого из Великого Устюга. В музейной записи указан флигель Росси, зал 41. Перед визитом уточните размещение.",
+      "Two works from the Sleptsova collection tell different stories. A Mill in the Mountains was designed for the stage. Here the label recounts the life of a saint in Veliky Ustyug. The museum record lists room 41 in the Rossi Wing. Check the current display before visiting."
     ],
     "checked": "2026-12-15",
     "eventSources": {
@@ -28497,13 +28498,13 @@ const OV_COLLECTION=[
     ],
     "size": "66 × 95 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1978",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_1978/index.php",
       "provenance": [
         "В 1920 году поступил из собрания А. А. Коровина.",
         "From A. A. Korovin’s collection in 1920."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28517,8 +28518,8 @@ const OV_COLLECTION=[
       "to": "2021-05-10"
     },
     "note": [
-      "В «Небесном бое» из второго зала найдите клубящиеся облака. Проверьте основу и формат — картон шириной 95 см.",
-      "Find the billowing clouds in Battle in the Heavens in room two. Check the support and format. Roerich painted on cardboard 95 cm wide."
+      "В «Небесном бое» из второго зала найдите клубящиеся облака. Проверьте основу и формат — картон шириной 95 см. В музейной записи указан флигель Росси, зал 41. Перед визитом уточните размещение.",
+      "Find the billowing clouds in Battle in the Heavens in room two. Check the support and format. Roerich painted on cardboard 95 cm wide. The museum record lists room 41 in the Rossi Wing. Check the current display before visiting."
     ],
     "checked": "2026-12-15",
     "eventSources": {
@@ -37210,6 +37211,1362 @@ const OV_COLLECTION=[
     ],
     "checked": "2026-12-15",
     "comparisonUrl": "https://my.tretyakov.ru/app/masterpiece/20400"
+  },
+  {
+    "id": "ru-matisse-collioure",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "View of Collioure",
+    "titleRu": "Вид Коллиура",
+    "year": "1905",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "59.4 × 73.1 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "8997",
+      "url": "https://www.newestmuseum.ru/data/authors/m/matisse_henri/view_of_collioure.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Сергея Щукина. В Эрмитаже с 1948 года.",
+        "The 1918 entry names the collection of Sergei Shchukin. The painting entered the Hermitage in 1948."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Сравните формат с «Мартигом» Дерена. Один приморский пейзаж вытянут в ширину, другой — в высоту.",
+      "Compare the format with Derain’s Martigues. One coastal view runs horizontally, the other vertically."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/d/deren_a/martigues.php"
+  },
+  {
+    "id": "ru-matisse-arab-coffeehouse",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "Arab Coffee House",
+    "titleRu": "Арабская кофейня",
+    "year": "1913",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "176 × 210 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "9661",
+      "url": "https://www.newestmuseum.ru/data/authors/m/matisse_henri/arabic_coffee.php",
+      "provenance": [
+        "Эрмитаж, инв. 9661. В каталоге ГМНЗИ указан номер 233. Сведений о поступлении в этой записи нет.",
+        "Hermitage, inv. 9661. The former State Museum of New Western Art lists it as 233. This record gives no accession details."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Два номера в карточке относятся к одному полотну. Эрмитаж учитывает его под номером 9661, а ГМНЗИ указывал 233.",
+      "The two numbers in the entry refer to a single canvas. The Hermitage lists it as 9661 and the former museum as 233."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/m/matisse_henri/bowling.php"
+  },
+  {
+    "id": "ru-matisse-game-bowls",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "The Game of Bowls (Ball Game)",
+    "titleRu": "Игра в шары (Игра в мяч)",
+    "year": "1908",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "115 × 146.6 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "9154",
+      "url": "https://www.newestmuseum.ru/data/authors/m/matisse_henri/bowling.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Сергея Щукина. В Эрмитаже с 1948 года.",
+        "The 1918 entry names the collection of Sergei Shchukin. The painting entered the Hermitage in 1948."
+      ]
+    },
+    "show": null,
+    "note": [
+      "«Игра в шары» и «Игра в мяч» в каталоге стоят рядом. Второе название дано в скобках у того же полотна 1908 года.",
+      "The catalogue lists The Game of Bowls and Ball Game together. The second title appears in brackets for the same 1908 canvas."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/m/matisse_henri/arabic_coffee.php"
+  },
+  {
+    "id": "ru-matisse-amido",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "Amido the Moroccan (The Moroccan)",
+    "titleRu": "Марокканец Амидо (Марокканец)",
+    "year": "1912",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "147 × 61.3 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "7699",
+      "url": "https://www.newestmuseum.ru/data/authors/m/matisse_henri/marokkanets_amida.php",
+      "provenance": [
+        "За 1918 год каталог отмечает собрание Сергея Щукина, за 1932 год Наркомпрос. В Эрмитаже с 1934 года.",
+        "The catalogue names Sergei Shchukin’s collection in 1918 and the People’s Commissariat for Education in 1932. In the Hermitage since 1934."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Короткий вариант заглавия опускает имя модели. Сверьте также высоту холста — 147 см при ширине всего 61,3 см.",
+      "The shorter title omits the sitter’s name. Compare the proportions too. The canvas is 147 cm tall and just 61.3 cm wide."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/m/matisse_henri/girl_with_tulips.php"
+  },
+  {
+    "id": "ru-matisse-tulips",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "Girl with Tulips",
+    "titleRu": "Девушка с тюльпанами",
+    "year": "1910",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "92 × 73.3 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "9056",
+      "url": "https://www.newestmuseum.ru/data/authors/m/matisse_henri/girl_with_tulips.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Сергея Щукина. В Эрмитаже с 1948 года.",
+        "The 1918 entry names the collection of Sergei Shchukin. The painting entered the Hermitage in 1948."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Сопоставьте два вертикальных портрета Матисса. Какой из двух холстов ближе к квадрату?",
+      "Compare Matisse’s two upright portraits. Which canvas is closer to a square?"
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/m/matisse_henri/marokkanets_amida.php"
+  },
+  {
+    "id": "ru-matisse-blue-cloth",
+    "artist": "Henri Matisse",
+    "artistRu": "Анри Матисс",
+    "title": "Still Life with a Blue Tablecloth (Still Life. Fruit Bowl, Jug and Glass Decanter on a Blue Tablecloth with a Dark Blue Pattern)",
+    "titleRu": "Натюрморт с голубой скатертью (Натюрморт. Ваза с фруктами, кувшин и стеклянный графин на голубой с синим узором скатерти)",
+    "year": "1909",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "88 × 118 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "6569",
+      "url": "https://www.newestmuseum.ru/data/authors/m/matisse_henri/still_life_with_blue_cloth.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Сергея Щукина. В Эрмитаже с 1930 года.",
+        "The 1918 entry names the collection of Sergei Shchukin. The painting entered the Hermitage in 1930."
+      ]
+    },
+    "show": null,
+    "note": [
+      "У Матисса есть и другой натюрморт с посудой и фруктами. В развёрнутом названии здесь перечислены кувшин и стеклянный графин, а также цвета скатерти.",
+      "Matisse also painted another still life with tableware and fruit. Here the longer title identifies a jug, a glass decanter and the colours of the tablecloth."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/m/matisse_henri/dishes_and_fruit_on_a_red_black_carpet.php"
+  },
+  {
+    "id": "ru-picasso-fan-hermitage",
+    "artist": "Pablo Picasso",
+    "artistRu": "Пабло Пикассо",
+    "title": "Woman with a Fan",
+    "titleRu": "Женщина с веером",
+    "year": "1907",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "150 × 100 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "7705",
+      "url": "https://www.newestmuseum.ru/data/authors/p/picasso_pablo/woman_with_fan.php",
+      "provenance": [
+        "Эрмитаж, инв. 7705. В каталоге ГМНЗИ указан номер 163. Сведений о поступлении в этой записи нет.",
+        "Hermitage, inv. 7705. The former State Museum of New Western Art lists it as 163. This record gives no accession details."
+      ]
+    },
+    "show": null,
+    "note": [
+      "У Пикассо «Женщина с веером», у Ренуара «Девушка с веером». Одного предмета в руках модели недостаточно для поиска нужного портрета.",
+      "Picasso’s title names a woman with a fan, Renoir’s a girl with a fan. The object in the sitter’s hand alone cannot identify the portrait."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/r/renoir_pierre_auguste/girl_with_a_fan.php"
+  },
+  {
+    "id": "ru-picasso-benet-soler",
+    "artist": "Pablo Picasso",
+    "artistRu": "Пабло Пикассо",
+    "title": "Portrait of Benet Soler (Portrait of an Unknown Man in a Black Frock Coat)",
+    "titleRu": "Портрет Бенета Солера (Портрет неизвестного в чёрном сюртуке)",
+    "year": "1903",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "100 × 70.5 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "6528",
+      "url": "https://www.newestmuseum.ru/data/authors/p/picasso_pablo/portrait_of_bennett_soler.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Сергея Щукина. В Эрмитаже с 1930 года.",
+        "The 1918 entry names the collection of Sergei Shchukin. The painting entered the Hermitage in 1930."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В одной строке встречаются два способа назвать модель. Рядом с именем Бенета Солера сохранилось описание неизвестного мужчины в чёрном сюртуке.",
+      "The catalogue preserves two ways of identifying the sitter. Benet Soler’s name appears alongside the description of an unknown man in a black frock coat."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/p/picasso_pablo/absinthe_drinker/index.php"
+  },
+  {
+    "id": "ru-picasso-absinthe",
+    "artist": "Pablo Picasso",
+    "artistRu": "Пабло Пикассо",
+    "title": "The Absinthe Drinker",
+    "titleRu": "Любительница абсента",
+    "year": "1901",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "73 × 54 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "9045",
+      "url": "https://www.newestmuseum.ru/data/authors/p/picasso_pablo/absinthe_drinker/index.php",
+      "provenance": [
+        "В 1911 году картину купил Сергей Щукин. В 1918 году собрание национализировали. В 1928 году работа поступила в ГМНЗИ, в 1948 году в Эрмитаж.",
+        "Sergei Shchukin bought the painting in 1911. His collection was nationalised in 1918. The painting entered the State Museum of New Western Art in 1928 and the Hermitage in 1948."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Историю картины можно проследить по хронологии в конце карточки. Там разделены покупка Щукиным, национализация и поступление в Эрмитаж.",
+      "The timeline in the catalogue distinguishes Shchukin’s purchase, nationalisation and the painting’s later transfer to the Hermitage."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/p/picasso_pablo/portrait_of_bennett_soler.php"
+  },
+  {
+    "id": "ru-monet-poppies",
+    "artist": "Claude Monet",
+    "artistRu": "Клод Моне",
+    "title": "Poppy Field",
+    "titleRu": "Поле маков",
+    "year": "1890–1891",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "59 × 90 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "9004",
+      "url": "https://www.newestmuseum.ru/data/authors/m/monet_claude/poppy_field.php",
+      "provenance": [
+        "В истории картины до 1910 года названы Михаил Морозов и Маргарита Морозова (с 1903 года). Для 1925 года источник даёт помету «из ГТ». В Эрмитаже с 1948 года.",
+        "The record names Mikhail Morozov and, from 1903, Margarita Morozova as owners before 1910. The 1925 entry reads “из ГТ”. The painting entered the Hermitage in 1948."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Два года в датировке картины образуют интервал. Годы в строке происхождения относятся к истории коллекции.",
+      "The two years in the painting’s date form a range. The dates under provenance refer to its collection history."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/m/monet_claude/corner_of_the_garden_in_montgeron.php"
+  },
+  {
+    "id": "ru-renoir-whip",
+    "artist": "Pierre-Auguste Renoir",
+    "artistRu": "Пьер Огюст Ренуар",
+    "title": "Child with a Whip",
+    "titleRu": "Ребенок с кнутиком",
+    "year": "1885",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "105 × 75 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "9006",
+      "url": "https://www.newestmuseum.ru/data/authors/r/renoir_pierre_auguste/child_with_a_whip.php",
+      "provenance": [
+        "Эрмитаж, инв. 9006. В каталоге ГМНЗИ указан номер 391. Сведений о поступлении в этой записи нет.",
+        "Hermitage, inv. 9006. The former State Museum of New Western Art lists it as 391. This record gives no accession details."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Положите рядом две каталожные карточки Ренуара и сравните высоты. Ребёнок с кнутиком написан на холсте высотой 105 см.",
+      "Compare the heights in the two Renoir entries. The canvas for Child with a Whip is 105 cm high."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/r/renoir_pierre_auguste/lady_in_black.php"
+  },
+  {
+    "id": "ru-renoir-lady-black",
+    "artist": "Pierre-Auguste Renoir",
+    "artistRu": "Пьер Огюст Ренуар",
+    "title": "Lady in Black",
+    "titleRu": "Дама в черном",
+    "year": "c. 1876",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "65.5 × 55.5 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "6506",
+      "url": "https://www.newestmuseum.ru/data/authors/r/renoir_pierre_auguste/lady_in_black.php",
+      "provenance": [
+        "Эрмитаж, инв. 6506. В каталоге ГМНЗИ указан номер 195. Сведений о поступлении в этой записи нет.",
+        "Hermitage, inv. 6506. The former State Museum of New Western Art lists it as 195. This record gives no accession details."
+      ]
+    },
+    "show": null,
+    "note": [
+      "«Ок.» перед 1876 годом оставляет датировку открытой. Для сравнения выберите портрет Ренуара с годом без этой оговорки.",
+      "The qualifier before 1876 marks an approximate date. Compare this entry with a Renoir portrait dated to a single year."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Ок. 1876",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/r/renoir_pierre_auguste/child_with_a_whip.php"
+  },
+  {
+    "id": "ru-gauguin-baby",
+    "artist": "Paul Gauguin",
+    "artistRu": "Поль Гоген",
+    "title": "The Baby (Nativity)",
+    "titleRu": "Младенец (Рождество)",
+    "year": "1896",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "65.5 × 75 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "6568",
+      "url": "https://www.newestmuseum.ru/data/authors/g/gauguin_paul/baby/index.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Сергея Щукина. В Эрмитаже с 1930 года.",
+        "The 1918 entry names the collection of Sergei Shchukin. The painting entered the Hermitage in 1930."
+      ]
+    },
+    "show": null,
+    "note": [
+      "К названию «Младенец» каталог добавляет в скобках «Рождество». Оба заглавия относятся к записи 6568.",
+      "The catalogue adds Nativity in brackets after The Baby. Both titles refer to entry 6568."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/g/gauguin_paul/sunflowers.php"
+  },
+  {
+    "id": "ru-vangogh-bush",
+    "artist": "Vincent van Gogh",
+    "artistRu": "Винсент ван Гог",
+    "title": "The Bush",
+    "titleRu": "Куст",
+    "year": "1889",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "72 × 92 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "6511",
+      "url": "https://www.newestmuseum.ru/data/authors/g/gogh_vincent_van/bush.php",
+      "provenance": [
+        "Эрмитаж, инв. 6511. В каталоге ГМНЗИ указан номер 36. Сведений о поступлении в этой записи нет.",
+        "Hermitage, inv. 6511. The former State Museum of New Western Art lists it as 36. This record gives no accession details."
+      ]
+    },
+    "show": null,
+    "note": [
+      "У картины короткое название. Для точного поиска добавьте 1889 год и старый номер ГМНЗИ 36.",
+      "This painting has a short title. Use the year 1889 and the former museum’s inventory number 36 to narrow the search."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/g/gogh_vincent_van/reminiscence_of_the_garden_at_etten.php"
+  },
+  {
+    "id": "ru-gauguin-sunflowers",
+    "artist": "Paul Gauguin",
+    "artistRu": "Поль Гоген",
+    "title": "Sunflowers",
+    "titleRu": "Подсолнечники",
+    "year": "1901",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "71.6 × 91 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "6516",
+      "url": "https://www.newestmuseum.ru/data/authors/g/gauguin_paul/sunflowers.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Сергея Щукина. В Эрмитаже с 1930 года.",
+        "The 1918 entry names the collection of Sergei Shchukin. The painting entered the Hermitage in 1930."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Проверьте имя художника прежде, чем искать знаменитый сюжет. Этот холст с подсолнухами Гоген написал в 1901 году.",
+      "Check the artist’s name before searching for the familiar subject. Gauguin painted this canvas of sunflowers in 1901."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/g/gauguin_paul/baby/index.php"
+  },
+  {
+    "id": "ru-cezanne-tannhauser",
+    "artist": "Paul Cézanne",
+    "artistRu": "Поль Сезанн",
+    "title": "Girl at the Piano. Overture to Tannhäuser",
+    "titleRu": "Девушка у пианино. Увертюра к «Тангейзеру»",
+    "year": "c. 1869",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "57.8 × 92.5 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "9166",
+      "url": "https://www.newestmuseum.ru/data/authors/s/cezanne_paul/the_girl_at_the_piano_overture_to_tannhauser.php",
+      "provenance": [
+        "Эрмитаж, инв. 9166. В каталоге ГМНЗИ указан номер 396. Сведений о поступлении в этой записи нет.",
+        "Hermitage, inv. 9166. The former State Museum of New Western Art lists it as 396. This record gives no accession details."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Вторая часть названия подсказывает, какая музыка звучит в сцене. При поиске пригодится и автор, и слово «Тангейзер».",
+      "The second part of the title identifies the music in the scene. Try looking up the artist’s name together with Tannhäuser."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Ок. 1869",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/s/cezanne_paul/a_large_pine_tree_near_aix.php"
+  },
+  {
+    "id": "ru-cezanne-pine-aix",
+    "artist": "Paul Cézanne",
+    "artistRu": "Поль Сезанн",
+    "title": "The Great Pine near Aix",
+    "titleRu": "Большая сосна близ Экса",
+    "year": "between 1895 and 1897",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "71.5 × 90.5 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "8963",
+      "url": "https://www.newestmuseum.ru/data/authors/s/cezanne_paul/a_large_pine_tree_near_aix.php",
+      "provenance": [
+        "Эрмитаж, инв. 8963. В каталоге ГМНЗИ указан номер 409. Сведений о поступлении в этой записи нет.",
+        "Hermitage, inv. 8963. The former State Museum of New Western Art lists it as 409. This record gives no accession details."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Каталог даёт две границы датировки. При сравнении с другим пейзажем Сезанна обратите внимание на указание места в заглавии.",
+      "The catalogue gives a date range. When comparing this work with another Cézanne landscape, check the place named in the title."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Между 1895 – 1897",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/s/cezanne_paul/mount_st_victoria.php"
+  },
+  {
+    "id": "ru-cezanne-drapery",
+    "artist": "Paul Cézanne",
+    "artistRu": "Поль Сезанн",
+    "title": "Still Life with Drapery",
+    "titleRu": "Натюрморт с драпировкой",
+    "year": "c. 1894–1895",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "53 × 72 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "6514",
+      "url": "https://www.newestmuseum.ru/data/authors/s/cezanne_paul/still_life_with_drapery.php",
+      "provenance": [
+        "Эрмитаж, инв. 6514. В каталоге ГМНЗИ указан номер 399. Сведений о поступлении в этой записи нет.",
+        "Hermitage, inv. 6514. The former State Museum of New Western Art lists it as 399. This record gives no accession details."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В карточке приблизительно датирован весь интервал 1894–1895 годов. У натюрморта Матисса в заглавии также есть ткань, но ширина холста больше на 46 см.",
+      "The qualifier applies to the full 1894–95 date range. The Matisse still life also names a fabric, but its canvas is 46 cm wider."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Ок.1894- 1895",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/m/matisse_henri/still_life_with_blue_cloth.php"
+  },
+  {
+    "id": "ru-derain-road",
+    "artist": "André Derain",
+    "artistRu": "Андре Дерен",
+    "title": "Road in the Mountains",
+    "titleRu": "Дорога среди гор",
+    "year": "1907",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "82 × 100 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "9126",
+      "url": "https://www.newestmuseum.ru/data/authors/d/deren_a/road_in_the_mountains.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Ивана Морозова. В Эрмитаже с 1948 года.",
+        "The 1918 entry names the collection of Ivan Morozov. The painting entered the Hermitage in 1948."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Два пейзажа Дерена поступили в Эрмитаж в 1948 году. В начале их каталожных историй стоят разные имена коллекционеров.",
+      "Two landscapes by Derain entered the Hermitage in 1948. The earlier collectors named in their catalogue entries differ."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/d/deren_a/martigues.php"
+  },
+  {
+    "id": "ru-derain-martigues",
+    "artist": "André Derain",
+    "artistRu": "Андре Дерен",
+    "title": "Martigues (Harbour in Provence)",
+    "titleRu": "Мартиг (Гавань в Провансе)",
+    "year": "1913",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "141.2 × 89.5 cm",
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "9101",
+      "url": "https://www.newestmuseum.ru/data/authors/d/deren_a/martigues.php",
+      "provenance": [
+        "В записи за 1918 год указано собрание Сергея Щукина. В Эрмитаже с 1948 года.",
+        "The 1918 entry names the collection of Sergei Shchukin. The painting entered the Hermitage in 1948."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Название города и второе заглавие «Гавань в Провансе» относятся к одному полотну. При сопоставлении с «Дорогой среди гор» проверьте направление длинной стороны.",
+      "The place name and the alternative title Harbour in Provence identify one canvas. Compare the direction of the longer side with Road in the Mountains."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.newestmuseum.ru/data/authors/d/deren_a/road_in_the_mountains.php"
+  },
+  {
+    "id": "ru-malevich-cow-violin",
+    "artist": "Kazimir Malevich",
+    "artistRu": "Казимир Малевич",
+    "title": "Cow and Violin",
+    "titleRu": "Корова и скрипка",
+    "year": "1913",
+    "medium": [
+      "Дерево, масло",
+      "oil on wood"
+    ],
+    "size": "48.8 × 25.8 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "ЖБ-1550",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/malevich_k.s._korova_i_skripka._1913._zhb-1550/index.php",
+      "provenance": [
+        "Русский музей, инв. ЖБ-1550. В карточке нет сведений о поступлении.",
+        "Russian Museum, inv. ЖБ-1550. The catalogue entry gives no accession details."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Русский музей указывает дерево в поле материала и в цифровом описании. В комментарии к надписи на обороте встречается слово «холст». Для карточки приняты учётные данные.",
+      "The Russian Museum lists wood in both the medium field and structured data. The commentary on the reverse inscription mentions canvas. This record uses the catalogue’s medium field."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://my.tretyakov.ru/app/masterpiece/8850"
+  },
+  {
+    "id": "ru-vishnyakov-anna-orange",
+    "artist": "Ivan Vishnyakov",
+    "artistRu": "Иван Вишняков",
+    "title": "Portrait of Anna Leopoldovna in an Orange Dress",
+    "titleRu": "Портрет Анны Леопольдовны в оранжевом платье",
+    "year": "between 1740 and 1746",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "107 × 87 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-3999",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/vishnyakov_i._ya._._portret_anni_leopoldovni_v_oranzhevom_plate._mezhdu_1740_i_1746._zh-3999/index.php",
+      "provenance": [
+        "Русский музей, инв. Ж-3999. В карточке нет сведений о поступлении.",
+        "Russian Museum, inv. Ж-3999. The catalogue entry gives no accession details."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В заглавии указаны имя модели и цвет платья. Дата ограничена двумя годами, между которыми музей помещает работу.",
+      "The title gives the sitter’s name and the colour of her dress. The museum dates the work within a six-year interval."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Между 1740 и 1746",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/18_19/vishnyakov_se_fermor_portrait/index.php"
+  },
+  {
+    "id": "ru-rokotov-zagryazhskaya",
+    "artist": "Fyodor Rokotov",
+    "artistRu": "Фёдор Рокотов",
+    "title": "Portrait of A. M. Zagryazhskaya",
+    "titleRu": "Портрет А. М. Загряжской",
+    "year": "late 1760s",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "62 × 50 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-28",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/rokotov_f._s._portret_a._m._zagryazhskoy._konec_1760-h._zh-28/index.php",
+      "provenance": [
+        "Русский музей, инв. Ж-28. В карточке нет сведений о поступлении.",
+        "Russian Museum, inv. Ж-28. The catalogue entry gives no accession details."
+      ]
+    },
+    "show": null,
+    "note": [
+      "За инициалами А. М. стоит Анастасия Михайловна. В биографической справке названа и её девичья фамилия — Голицына.",
+      "The initials stand for Anastasia Mikhailovna. The museum’s biographical note also records her maiden name, Golitsyna."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Конец 1760-х",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/rokotov_f.s._portret_ekaterini_ii._1779._zh-4949/index.php"
+  },
+  {
+    "id": "ru-mayr-mars",
+    "artist": "Johann Georg Mayr",
+    "artistRu": "Иоганн-Георг Майр",
+    "title": "The Field of Mars with the Obelisk “To Rumyantsev’s Victories”",
+    "titleRu": "Марсово поле с обелиском \"Румянцева победам\"",
+    "year": "not before 1799",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "76.5 × 117 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-3150",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/mayr_ig_marsovo_pole_s_obeliskom_rumyanceva_pobedam_ne_ranee_1799_zh_3150/index.php",
+      "provenance": [
+        "Русский музей, инв. Ж-3150. В карточке нет сведений о поступлении.",
+        "Russian Museum, inv. Ж-3150. The catalogue entry gives no accession details."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Обелиск вынесен в полное название городского пейзажа. Слова «не ранее» устанавливают только нижнюю границу датировки.",
+      "The cityscape’s full title names the obelisk. The date places a lower limit on when the painting could have been made."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Не ранее 1799",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/belskiy_i.i._gatchinskie_orlovskie_vorota_i_ruina_v_carskom_sele._1788._zh-3148/index.php"
+  },
+  {
+    "id": "ru-rokotov-dolgorukov",
+    "artist": "Fyodor Rokotov",
+    "artistRu": "Фёдор Рокотов",
+    "title": "Portrait of Lieutenant General Prince V. S. Dolgorukov",
+    "titleRu": "Портрет генерал-поручика князя В.С. Долгорукова",
+    "year": "not before 1787",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "74 × 57.5 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-5415",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/rokotov_f.s._portret_general-poruchika_knyazya_v.s._dolgorukova._ne_ranee_1787._zh-5415/index.php",
+      "provenance": [
+        "Русский музей, инв. Ж-5415. В карточке нет сведений о поступлении.",
+        "Russian Museum, inv. Ж-5415. The catalogue entry gives no accession details."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Не ранее 1787 года — так датирует портрет музей. Справка о модели раскрывает инициалы князя Владимира Сергеевича.",
+      "The museum dates the portrait no earlier than 1787. Its biographical entry gives the prince’s full first name and patronymic, Vladimir Sergeyevich."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Не ранее 1787",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/rokotov_f.s._portret_admirala_a.n._senyavina._1770-e._zh-4951_/index.php"
+  },
+  {
+    "id": "ru-rokotov-senyavin",
+    "artist": "Fyodor Rokotov",
+    "artistRu": "Фёдор Рокотов",
+    "title": "Portrait of Admiral A. N. Senyavin",
+    "titleRu": "Портрет адмирала А. Н. Сенявина",
+    "year": "1770s",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "56 × 43.5 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-4951",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/rokotov_f.s._portret_admirala_a.n._senyavina._1770-e._zh-4951_/index.php",
+      "provenance": [
+        "Русский музей, инв. Ж-4951. В карточке нет сведений о поступлении.",
+        "Russian Museum, inv. Ж-4951. The catalogue entry gives no accession details."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Catherine the Great at Home and Abroad",
+      "titleRu": "Екатерина Великая в стране и мире",
+      "url": "https://rusmuseum.ru/exhibitions/archive/catherine-the-great-in-the-country-and-the-world/",
+      "from": "2018-02-15",
+      "to": "2018-05-28",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/rokotov_f.s._portret_admirala_a.n._senyavina._1770-e._zh-4951_/index.php"
+    },
+    "note": [
+      "На выставочной этикетке указан седьмой зал. Сопоставьте дату портрета с годом, когда Алексей Сенявин стал адмиралом. В биографии назван 1775 год.",
+      "The exhibition label places the portrait in Room 7. Compare its date with the year Alexei Senyavin became an admiral. The biography gives 1775."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "1770-е",
+    "eventSources": {
+      "rm-catherine-2018": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/rokotov_f.s._portret_admirala_a.n._senyavina._1770-e._zh-4951_/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/rokotov_f.s._portret_general-poruchika_knyazya_v.s._dolgorukova._ne_ranee_1787._zh-5415/index.php"
+  },
+  {
+    "id": "ru-benois-interior",
+    "artist": "Alexandre Benois",
+    "artistRu": "Александр Бенуа",
+    "title": "Interior",
+    "titleRu": "Интерьер",
+    "year": "1900s",
+    "medium": [
+      "Бумага на картоне, темпера",
+      "tempera on paper mounted on cardboard"
+    ],
+    "size": "46 × 62 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-2134",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-2134/index.php",
+      "provenance": [
+        "Русский музей, инв. Ж-2134. В карточке нет сведений о поступлении.",
+        "Russian Museum, inv. Ж-2134. The catalogue entry gives no accession details."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Alexandre Benois. The 150th Anniversary of His Birth",
+      "titleRu": "Александр Бенуа. К 150-летию со дня рождения",
+      "url": "https://rusmuseum.ru/exhibitions/archive/aleksandr-benua-k-150-letiyu-so-dnya-rozhdeniya-/",
+      "from": "2020-12-09",
+      "to": "2021-05-31",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/a_benua/items/zh-2134/index.php"
+    },
+    "note": [
+      "Музей предполагает, что Бенуа написал семейную столовую на Никольской улице. Размер относится к видимой части листа.",
+      "The museum suggests this may be the family dining room on Nikolskaya Street. The measurements refer to the visible area of the sheet."
+    ],
+    "checked": "2026-12-15",
+    "sizeScope": "sight",
+    "yearRu": "1900-е",
+    "eventSources": {
+      "rm-benois-2020": "https://rusmuseumvrm.ru/data/vtours/a_benua/items/zh-2134/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-2101/index.php"
+  },
+  {
+    "id": "ru-kurdov-lanterns",
+    "artist": "Valentin Kurdov",
+    "artistRu": "Валентин Курдов",
+    "title": "Chinese Lanterns",
+    "titleRu": "Китайский фонари",
+    "year": "1926–1927",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "116 × 98.7 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-10643",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-10643/index.php",
+      "provenance": [
+        "Русский музей указывает поступление от самого Валентина Курдова в Ленинграде в 1980–1983 годах.",
+        "The Russian Museum records receipt from Valentin Kurdov in Leningrad between 1980 and 1983."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-marble",
+      "venue": "State Russian Museum, Marble Palace",
+      "city": "Saint Petersburg",
+      "title": "The Filonov School",
+      "titleRu": "Школа Филонова",
+      "url": "https://rusmuseum.ru/exhibitions/archive/shkola-filonova/",
+      "from": "2023-10-06",
+      "to": "2024-04-14",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/shkola_filonova/items/zh-10643/index.php"
+    },
+    "note": [
+      "Форма «Китайский фонари» сохранена по двум музейным документам. Зал 5 посвящён «Ревизору», но из названия зала нельзя заключить, что картина служила декорацией.",
+      "Both the catalogue and the exhibition label use the same unusual Russian wording. Room 5 explores The Government Inspector. Its title alone cannot establish that the painting was stage scenery."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-filonov-school-2023": "https://rusmuseumvrm.ru/data/vtours/shkola_filonova/items/zh-10643/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/filonov_p.n._udarniki_mastera_analiticheskogo_iskusstva._19341935._zh-9610/index.php"
+  },
+  {
+    "id": "ru-repin-armyak",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Peasant in an Armyak. Woman in a Headscarf",
+    "titleRu": "Крестьянин в армяке. Женщина в платке",
+    "year": "1880",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "33.5 × 28 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-12181",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-12181/index.php",
+      "provenance": [
+        "В 2007 году работа поступила от Н. П. Ивашкевич, Санкт-Петербург.",
+        "Received in 2007 from N. P. Ivashkevich, Saint Petersburg."
+      ]
+    },
+    "show": null,
+    "note": [
+      "У двух частей названия один номер Ж-12181 и общий размер 33,5 × 28 см.",
+      "The two parts of the title share one inventory number, Ж-12181, and one set of dimensions, 33.5 × 28 cm."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-repin-recruit",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Seeing off a Recruit",
+    "titleRu": "Проводы новобранца",
+    "year": "1879",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "143 × 225 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-4061",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4061/index.php",
+      "provenance": [
+        "В 1918 году картина поступила из бывшего дворца великого князя Владимира Александровича в Петрограде.",
+        "Received in 1918 from the former palace of Grand Duke Vladimir Alexandrovich in Petrograd."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Сверьте историю поступления с «Бурлаками на Волге». Обе картины передали из одного дворца в 1918 году.",
+      "Compare the accession history with Barge Haulers on the Volga. Both paintings came from the same palace in 1918."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4056/index.php"
+  },
+  {
+    "id": "ru-repin-bridge",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Landscape with a Little Bridge",
+    "titleRu": "Пейзаж с мостиком",
+    "year": "1881",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "42 × 65 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-2784",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-2784/index.php",
+      "provenance": [
+        "Русский музей, инв. Ж-2784. В карточке нет сведений о поступлении.",
+        "Russian Museum, inv. Ж-2784. The catalogue entry gives no accession details."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Каталог датирует пейзаж 1881 годом. Название не уточняет, где находился мостик.",
+      "The catalogue dates the landscape to 1881. The title gives no location for the bridge."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-repin-stasova",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Portrait of the Social Activist Poliksena Stepanovna Stasova, née Kuznetsova (1839–1918), Wife of D. V. Stasov",
+    "titleRu": "Портрет общественной деятельницы Поликсены Степановны Стасовой, рожд. Кузнецовой (1839-1918), жены Д. В. Стасова",
+    "year": "1879",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "74.5 × 66 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-4044",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4044/index.php",
+      "provenance": [
+        "Русский музей, инв. Ж-4044. В карточке нет сведений о поступлении.",
+        "Russian Museum, inv. Ж-4044. The catalogue entry gives no accession details."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Поликсена Стасова преподавала в женской воскресной школе в Петербурге. В скобках указаны годы её жизни. Сам портрет написан в 1879 году.",
+      "Poliksena Stasova taught at a Sunday school for women in Saint Petersburg. The dates in parentheses are her lifetime. Repin painted the portrait in 1879."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-repin-peasant-1878",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Peasant",
+    "titleRu": "Крестьянин",
+    "year": "1878",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "41 × 33 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-9269",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-9269/index.php",
+      "provenance": [
+        "Поступил в 1977 году из финансового отдела Куйбышевского района Ленинграда.",
+        "Received in 1977 from the Finance Department of the Kuybyshev District of Leningrad."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Музей различает две надписи. Подпись с датой 1878 внизу по центру процарапана по сырой краске, посвящение Табурину внизу слева нанесено по сухой.",
+      "The museum distinguishes two inscriptions. Repin scratched the signature dated 1878 into wet paint at lower centre. The dedication to Taburin at lower left was made after the paint had dried."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-repin-volost-office",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "In the Volost Office",
+    "titleRu": "В волостном правлении",
+    "year": "1877",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "47.5 × 80 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-4060",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4060/index.php",
+      "provenance": [
+        "Из собрания Н. Д. Ермакова. Дата поступления в этой записи не указана.",
+        "From the collection of N. D. Ermakov. The entry gives no accession date."
+      ]
+    },
+    "show": {
+      "venueId": "yar-governor",
+      "venue": "Governor’s House",
+      "city": "Yaroslavl",
+      "title": "Ilya Repin",
+      "titleRu": "Илья Репин",
+      "url": "https://yarartmuseum.ru/exhibitions/ilya-repin/",
+      "from": "2026-10-24",
+      "to": "2027-02-14",
+      "extraUrl": "https://yarartmuseum.ru/exhibitions/sbornye-ekskursii-repin/"
+    },
+    "note": [
+      "Ярославский музей указывает название, год и собрание Русского музея. Размер и номер Ж-4060 взяты из каталога владельца. У «Приёма волостных старшин» из Третьяковки другая дата — 1886 год.",
+      "The Yaroslavl museum gives the title, year and lending collection. The Russian Museum provides the dimensions and inventory number Ж-4060. The Tretyakov Gallery’s painting of Alexander III receiving district elders dates to 1886."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://my.tretyakov.ru/app/masterpiece/10939"
+  },
+  {
+    "id": "ru-repin-jairus",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "The Raising of Jairus’s Daughter",
+    "titleRu": "Воскрешение дочери Иаира",
+    "year": "1871",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "229 × 382 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-4050",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4050/index.php",
+      "provenance": [
+        "Картина поступила из Академии художеств в 1923 году.",
+        "Received from the Academy of Arts in 1923."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В Русском музее это дипломное полотно Репина. Евангельский сюжет выпускникам задала Академия художеств.",
+      "The Russian Museum identifies this as Repin’s graduation painting. The Academy of Arts assigned the Gospel subject to its graduating students."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-repin-vasily",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Portrait of Vasily Repin",
+    "titleRu": "Портрет Василия Репина",
+    "year": "late 1860s – early 1870s",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "40.5 × 33 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-2497",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-2497/index.php",
+      "provenance": [
+        "В 1951 году портрет поступил из ЛГЗК. Ранее он находился в собрании Б. А. Кособрюхова.",
+        "Received from LGZK in 1951. Previously in the collection of B. A. Kosobryukhov."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Василий, брат художника, учился у Римского-Корсакова и играл в оркестре Мариинского театра. Музей датирует портрет рубежом двух десятилетий.",
+      "The artist’s brother Vasily studied with Rimsky-Korsakov and played in the Mariinsky Theatre orchestra. The museum dates the portrait to the turn of two decades."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Конец 1860-х — начало 1870-х"
+  },
+  {
+    "id": "ru-repin-job",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Job and His Friends",
+    "titleRu": "Иов и его друзья",
+    "year": "1869",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "133 × 199 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-4079",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4079/index.php",
+      "provenance": [
+        "В 1924 году картина поступила из 33-й трудовой школы в Ленинграде.",
+        "Received in 1924 from the 33rd Labour School in Leningrad."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В 1869 году Репин получил малую золотую медаль за эту картину. В том же году он работал и над эскизом «Избиение первенцев египетских».",
+      "Repin received a small gold medal for this painting in 1869. His sketch of the death of the Egyptian firstborn dates to the same year."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-2769/index.php"
+  },
+  {
+    "id": "ru-repin-firstborn",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "The Slaying of the Egyptian Firstborn",
+    "titleRu": "Избиение первенцев египетских",
+    "year": "1869",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "83 × 118 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-2769",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-2769/index.php",
+      "provenance": [
+        "В 1923 году эскиз поступил из Академии художеств.",
+        "Received from the Academy of Arts in 1923."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В пояснении к Ж-2769 музей называет эту работу эскизом, вариантом первой академической программы Репина.",
+      "The museum describes Ж-2769 as a sketch, a variant of Repin’s first Academy assignment."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-repin-shevtsova",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Portrait of Vera Shevtsova",
+    "titleRu": "Портрет Веры Шевцовой",
+    "year": "1869",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "83 × 67 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-4047",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4047/index.php",
+      "provenance": [
+        "В 1920 году портрет поступил из Общества поощрения художеств в Петрограде.",
+        "Received from the Society for the Encouragement of the Arts in Petrograd in 1920."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Репин написал Веру Шевцову за три года до их свадьбы в 1872 году. В названии портрета 1876 года у неё уже фамилия Репина.",
+      "Repin painted Vera Shevtsova three years before their marriage in 1872. In the title of her 1876 portrait she appears as Vera Repina."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_veri_repinoy._1876._zh-4086/index.php"
+  },
+  {
+    "id": "ru-repin-heads-of-men",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Heads of Men",
+    "titleRu": "Головы мужчин",
+    "year": "1873–1875",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "38.5 × 49 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-4057",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4057/index.php",
+      "provenance": [
+        "Работа поступила из собрания А. А. Коровина в Петрограде в 1920 году.",
+        "Received from A. A. Korovin’s collection in Petrograd in 1920."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Музей связывает ракурсы мужских голов с работой над «Парижским кафе». Из того же собрания Коровина в 1920 году поступил и «Бурлак».",
+      "The museum relates these views of men’s heads to Repin’s work on A Parisian Café. Barge Hauler came from the same Korovin collection in 1920."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._burlak._1870._zh-4055/index.php"
+  },
+  {
+    "id": "ru-ge-anna-children",
+    "artist": "Nikolai Ge",
+    "artistRu": "Николай Ге",
+    "title": "Portrait of A. P. Ge with Her Children",
+    "titleRu": "Портрет А. П. Ге с детьми",
+    "year": "1861–1866",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "137 × 98 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-10117",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-10117/index.php",
+      "provenance": [
+        "Дар В. Д. Головчинер в 1980 году, Ленинград. Среди прежних владельцев музей называет С. П. Яремича и П. Н. Ге.",
+        "Gift of V. D. Golovchiner in 1980, Leningrad. The museum names S. P. Yaremich and P. N. Ge as earlier owners."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В музейной записи раскрыты инициалы модели. Анна Петровна Ге, жена художника, изображена с сыновьями Николаем и Петром.",
+      "The museum identifies the sitter by her full name. Anna Petrovna Ge, the artist’s wife, appears with their sons Nikolai and Pyotr."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-ge-st-john",
+    "artist": "Nikolai Ge",
+    "artistRu": "Николай Ге",
+    "title": "Head of St John the Theologian",
+    "titleRu": "Голова Иоанна Богослова",
+    "year": "1862–1863",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "36 × 31 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-4148",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4148/index.php",
+      "provenance": [
+        "Поступил в 1920 году из собрания А. А. Коровина.",
+        "Received from A. A. Korovin’s collection in 1920."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Этот этюд к «Тайной вечере» художник писал в 1862–1863 годах. У самой картины 1863 года в том же музее свой номер Ж-4141.",
+      "Ge painted this study for The Last Supper in 1862–1863. The finished painting of 1863 has its own inventory number at the same museum, Ж-4141."
+    ],
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4141/index.php"
+  },
+  {
+    "id": "ru-ge-mountain-brook",
+    "artist": "Nikolai Ge",
+    "artistRu": "Николай Ге",
+    "title": "Mountain Brook",
+    "titleRu": "Горный ручей",
+    "year": "1859",
+    "medium": [
+      "Холст на картоне, масло",
+      "oil on canvas mounted on cardboard"
+    ],
+    "size": "24.4 × 30.6 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-8517",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-8517/index.php",
+      "provenance": [
+        "В 1969 году работа поступила от Н. А. Соколова.",
+        "Received from N. A. Sokolov in 1969."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В записи Ж-8517 музей уточняет основу пейзажа. Холст размером 24,4 × 30,6 см наклеен на картон.",
+      "The entry for Ж-8517 specifies the support. The 24.4 × 30.6 cm canvas is mounted on cardboard."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-ge-marble-carrara",
+    "artist": "Nikolai Ge",
+    "artistRu": "Николай Ге",
+    "title": "Transporting Marble in Carrara",
+    "titleRu": "Перевозка мрамора в Карраре",
+    "year": "1868",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "58 × 45 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-4150",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4150/index.php",
+      "provenance": [
+        "Поступила из Аничкова дворца в Ленинграде в 1928 году.",
+        "Received from the Anichkov Palace in Leningrad in 1928."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Ге написал несколько пейзажей Каррары у подножия Апуанских Альп. В названии этого полотна есть ключ к сюжету — перевозка мрамора.",
+      "Ge painted several views of Carrara at the foot of the Apuan Alps. The title singles out this scene of marble in transit."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-ge-gethsemane",
+    "artist": "Nikolai Ge",
+    "artistRu": "Николай Ге",
+    "title": "The Prayer in Gethsemane",
+    "titleRu": "Моление о чаше",
+    "year": "Between 1867 and 1869",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "44.5 × 35.5 cm",
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-1130",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-1130/index.php",
+      "provenance": [
+        "Поступила от Васильевой в 1945 году. В записи указана только фамилия.",
+        "Received from Vasilyeva in 1945. The record gives only the surname."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Музей относит сцену молитвы в Гефсиманском саду к периоду между 1867 и 1869 годами. Точный год в каталоге не назван.",
+      "The museum dates the scene in the Garden of Gethsemane to between 1867 and 1869, without specifying a single year."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Между 1867 и 1869"
   }
 ];
 /** @type {OnViewEvent[]} */
@@ -45313,7 +46670,8 @@ const OV_EVENTS=[
       "ru-benois-harlequinade",
       "ru-benois-trianon",
       "ru-benois-time-labour-trade",
-      "ru-benois-breton-dances"
+      "ru-benois-breton-dances",
+      "ru-benois-interior"
     ],
     "checked": "2026-12-15"
   },
@@ -45480,7 +46838,8 @@ const OV_EVENTS=[
       "ru-filonov-mosaic",
       "ru-kuptsov-maxim-gorky",
       "ru-zaklikovskaya-composition",
-      "ru-evgrafov-composition"
+      "ru-evgrafov-composition",
+      "ru-kurdov-lanterns"
     ],
     "checked": "2026-12-15"
   },
@@ -48481,7 +49840,8 @@ const OV_EVENTS=[
       "ru-buchholz-catherine",
       "ru-voille-vorontsov",
       "ru-fontebasso-catherine-accession",
-      "ru-belsky-gatchina-gates"
+      "ru-belsky-gatchina-gates",
+      "ru-rokotov-senyavin"
     ],
     "checked": "2026-12-15",
     "from": "2018-02-15",
@@ -52692,7 +54052,8 @@ const OV_EVENTS=[
     ],
     "workIds": [
       "ru-repin-barge-haulers",
-      "ru-repin-self-1878"
+      "ru-repin-self-1878",
+      "ru-repin-volost-office"
     ],
     "checked": "2026-12-15"
   },
