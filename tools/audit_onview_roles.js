@@ -37,7 +37,7 @@ async function audit(){
         for(const [i,[work,right,wrong,,prompt]] of d.rounds.entries()){
           await page.waitForFunction(q=>document.querySelector('#or-question')?.textContent===q,prompt[li]);
           const pick=(li+i)%2?wrong:right;
-          if(dir&&li===0&&i===0&&['gifts','sitters','scenery','music-in-the-studio','portraits-and-studies'].includes(d.id)){
+          if(dir&&li===0&&i===0&&['gifts','sitters','scenery','music-in-the-studio','portraits-and-studies','studio','records'].includes(d.id)){
             await page.setViewportSize({width:1440,height:1700});
             await get('.or-game').screenshot({path:dir+'/'+d.id+'.jpg',quality:91});
           }

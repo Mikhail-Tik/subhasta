@@ -39,7 +39,15 @@ async function audit(){
     assert.equal(await get('.on-proof h2 a').getAttribute('href'),'#onview/'+ids[2]);
     await get('#on-last').selectOption('leo-tolstoy');
     await page.waitForFunction(()=>document.querySelector('#on-last')?.value==='leo-tolstoy');
-    assert.equal(await get('.on-tabs a').count(),5);
+    // Kustodiev's work on Repin's Council now connects the two in one step.
+    const pathToTolstoy=['ru-kustodiev-bilibin','ru-repin-council','ru-repin-tolstoy-barefoot'];
+    assert.equal(await get('.on-tabs a').count(),pathToTolstoy.length);
+    assert.deepEqual(await get('.on-names a').evaluateAll(links=>links.map(a=>a.hash.split('/')[2])),
+      ['ivan-bilibin','boris-kustodiev','ilya-repin','leo-tolstoy']);
+    for(const [index,work] of pathToTolstoy.entries()){
+      await get('.on-tabs a').nth(index).click();
+      await page.waitForSelector('.on-proof h2 a[href="#onview/'+work+'"]');
+    }
     await page.goto(base+'connections/vsevolod-meyerhold/natalia-nordman/1');
     await page.waitForSelector('.on-credit');
     for(const index of ['0','1']){

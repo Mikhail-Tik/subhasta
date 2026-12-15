@@ -497,7 +497,7 @@ function validatePeople(people=OV_PEOPLE){
     ['mikhail-morozov',['Михаил Морозов','Mikhail Morozov',/Михаила? Морозов/]]
   ]);
   const ids=new Set(),works=new Map(OV_COLLECTION.map(w=>[w.id,w]));
-  const types=new Set(['artist','designer','performed-during-painting','composer','literary-author','depicted','critic','monument','interpretation','namesake','theatre','backstage-access','exhibition-context','production-context','donor','bequest','former-collection']);
+  const types=new Set(['artist','studio-assistant','designer','performed-during-painting','composer','literary-author','depicted','critic','monument','interpretation','namesake','theatre','backstage-access','exhibition-context','production-context','donor','bequest','former-collection']);
   const bilingual=p=>Array.isArray(p)&&p.length===2&&p.every(nonempty);
   for(const p of people){
     assert(/^[a-z][a-z0-9-]*$/.test(p.id)&&!ids.has(p.id)&&bilingual(p.name)&&bilingual(p.role),'person identifier');
@@ -515,6 +515,18 @@ function validatePeople(people=OV_PEOPLE){
           p.links.some(e=>e.kind==='depicted'&&e.workId==='ru-repin-vasily'&&
             works.get(e.workId)?.collection.inventory==='Ж-2497'&&e.url===works.get(e.workId)?.collection.url),
           'unsupported studio performance');
+      }
+      // The same canvas documents three different roles. A critic quoted
+      // by the museum is not one of the painter’s assistants.
+      if (l.kind==='studio-assistant'||w.id==='ru-repin-council') {
+        const role=new Map([
+          ['boris-kustodiev',['Борис Кустодиев','Boris Kustodiev','studio-assistant']],
+          ['ilya-repin',['Илья Репин','Ilya Repin','artist']],
+          ['igor-grabar',['Игорь Грабарь','Igor Grabar','critic']]
+        ]).get(p.id);
+        assert(w.id==='ru-repin-council'&&w.collection.inventory==='Ж-4088'&&
+          w.artistRu==='Илья Репин'&&l.url===w.collection.url&&role&&
+          p.name[0]===role[0]&&p.name[1]===role[1]&&l.kind===role[2],'State Council role');
       }
       const collector=collectors.get(p.id);
       if(collector){

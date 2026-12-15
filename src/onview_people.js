@@ -5,6 +5,7 @@
 let ovPerson;
 /** @type {Record<string,OnViewText>} */
 const ovRelationLabels={
+  'studio-assistant':['Помощник художника','Artist’s assistant'],
   artist:['Автор работы','Artist'],designer:['Сценография','Stage design'],
   'performed-during-painting':['Музыка в мастерской','Music in the studio'],
   composer:['Музыка','Music'], 'literary-author':['Автор текста','Writer'],

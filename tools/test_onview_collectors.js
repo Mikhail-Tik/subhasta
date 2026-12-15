@@ -47,7 +47,7 @@ test('collector and artist registers bind each link to an individual work',()=>{
 });
 test('collector names, supporting pages and exhibition context are not interchangeable',()=>{
   const all=new Set();
-  for(const [who,count] of [[sergei,30],[ivan,25],[mikhail,5]]){
+  for(const [who,count] of [[sergei,38],[ivan,33],[mikhail,6]]){
     const p=person(who);
     assert.equal(p.links.length,count);
     validatePeople([p]);

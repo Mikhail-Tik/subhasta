@@ -298,7 +298,12 @@ test('a portrait sitter, critic or composer cannot be substituted for the artist
   const {validatePeople,OV_PEOPLE}=require('./check_onview');
   validatePeople();
   const gogol=OV_PEOPLE.find(p=>p.id==='nikolai-gogol');
-  assert.deepEqual(gogol.links.map(l=>l.kind).sort(),['critic','literary-author']);
+  const roles=new Map(gogol.links.map(l=>[l.workId,l.kind]));
+  assert.equal(roles.get('ru-bakst-nose'),'literary-author');
+  assert.equal(roles.get('ru-bryullov-pompeii'),'critic');
+  assert.equal(roles.get('yar-mikeshin-viy'),'literary-author');
+  assert.equal(roles.get('ru-moller-gogol'),'depicted');
+  assert.equal(roles.get('ru-bulgakova-gogol'),'depicted');
   for(const obj of [{kind:'artist'},{kind:'friend'},{url:gogol.links[1].url},{workId:'missing'}]){
     const copy=structuredClone(gogol);
     Object.assign(copy.links[0],obj);
@@ -1707,3 +1712,4 @@ test('session calendars cannot silently replace complete programme documents',()
   rejectMutation(data=>{get(data,dated).fullRecordsByDay='true';});
 });
 require('./test_onview_reverse');
+require('./test_onview_petersburg_people');
