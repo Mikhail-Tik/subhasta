@@ -38,6 +38,14 @@ function samples(){
     plans.push({code,ids:[e.id]});
     seen.add(e.id);
   }
+  // All Chelyabinsk listings, including the gallery archive.
+  for(const e of OV_EVENTS.filter(e=>e.id.startsWith('chel-'))){
+    if(seen.has(e.id))continue;
+    const other=e.venueId==='chelyabinsk-opera'?'chelyabinsk-art-gallery':'chelyabinsk-opera';
+    const code=e.venueId+'.'+other+'~art~4~'+e.from+'T09:30~~p1:'+e.id;
+    plans.push({code,ids:[e.id]});
+    seen.add(e.id);
+  }
   return plans;
 }
 async function audit(){
@@ -138,6 +146,10 @@ async function audit(){
         await page.waitForFunction(pair=>[...document.querySelectorAll('[data-selected-event]')].map(e=>e.dataset.selectedEvent).join('.')===pair,ids.join('.'));
         for(const id of ids){
           if(done.has(id))continue;
+          if(id==='chel-carmen'&&process.env.OV_SHOTS){
+            require('node:fs').mkdirSync(process.env.OV_SHOTS,{recursive:true});
+            await get('[data-selected-event="chel-carmen"]').screenshot({path:process.env.OV_SHOTS+'/carmen-'+lang+'.jpg',quality:93});
+          }
           const q=questions.get(id);
           assert(q,id);
           const core=ovQuizRoute(code.split('~')[0].split('.'));

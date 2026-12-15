@@ -1562,3 +1562,23 @@ test('five regional walks compare two independent local records',()=>{
   }
   assert.equal(seen.size,15);
 });
+
+test('Chelyabinsk keeps the opera calendar separate from the gallery and from days without performances',()=>{
+  const {OV_VENUES,OV_EVENTS,ovVisitOptions}=require('./check_onview');
+  const sample=OV_EVENTS.filter(e=>e.id.startsWith('chel-'));
+  assert.equal(sample.length,20);
+  const shows=sample.filter(e=>e.venueId==='chelyabinsk-opera');
+  assert.equal(shows.length,17);
+  const times=items=>items.flatMap(e=>Object.values(e.starts).flat()).length;
+  assert.equal(times(shows),54);
+  assert.equal(times(sample),73);
+  const tour=sample.find(e=>e.id==='chel-gallery-tours');
+  assert.equal(tour.venueId,'chelyabinsk-art-gallery');
+  assert.equal(times([tour]),17);
+  const play=day=>ovVisitOptions('chelyabinsk-opera',day).some(e=>e.id==='chel-twelve-months');
+  assert(play('2026-12-25')&&!play('2026-12-26')&&play('2026-12-27'));
+  const {calendar}=OV_VENUES.find(v=>v.venueId===tour.venueId);
+  assert(calendar.closedDates.includes('2027-01-02'));
+  assert(!calendar.closedDates.includes('2027-01-03'));
+  assert.equal(calendar.through,'2027-01-10');
+});

@@ -799,7 +799,69 @@ const OV_VENUES=[
     "lensIds": [
       "art",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "url": "https://chelmusart.ru/node/20205",
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-16",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-17",
+          "to": "2026-12-17",
+          "open": "12:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-18",
+          "to": "2026-12-20",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-23",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "open": "12:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-27",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-29",
+          "to": "2026-12-30",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2027-01-03",
+          "to": "2027-01-10",
+          "open": "10:00",
+          "close": "18:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "spb-erarta",
@@ -64532,6 +64594,766 @@ const OV_EVENTS=[
           "url": "https://www.carnavalet.paris.fr/evenements-et-activites/evenements/programmation-culturelle-autour-de-lexposition-paris-larrache#agenda1244-1795716900"
         }
       }
+    }
+  },
+  {
+    "id": "chel-carmen",
+    "venueId": "chelyabinsk-opera",
+    "category": "performance",
+    "title": [
+      "Кармен. Балет на музыку Бизе",
+      "Carmen. A ballet to music by Bizet"
+    ],
+    "description": [
+      [
+        "На сцене возвышается подобие Колизея. В центре этой арены танцуют артисты балета, а в списке исполнителей Кармен и Хозе названы также солисты оперы.",
+        "A structure resembling the Colosseum fills the stage. Ballet dancers take the centre of the arena, and the cast list also includes opera singers for Carmen and José."
+      ],
+      [
+        "Хореограф Надежда Калинина написала и либретто. Выберите одного героя и проследите, что в его характере передаёт голос, а что — движение.",
+        "Choreographer Nadezhda Kalinina also wrote the libretto. Follow one character and listen for what the voice reveals alongside the dancer’s movements."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.chelopera.ru/performances/gastrole/3430/",
+    "from": "2026-12-16",
+    "to": "2027-02-10",
+    "sessionDates": [
+      "2026-12-16",
+      "2027-02-10"
+    ],
+    "starts": {
+      "2026-12-16": [
+        "18:30"
+      ],
+      "2027-02-10": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "chel-pagliacci",
+    "venueId": "chelyabinsk-opera",
+    "category": "performance",
+    "title": [
+      "Леонкавалло. Паяцы",
+      "Leoncavallo. Pagliacci"
+    ],
+    "description": [
+      [
+        "В списке персонажей у Недды возникает второе имя — Коломбина. Канио выступает как Паяц, а Беппо как Арлекин. Так в опере появляется ещё один спектакль.",
+        "The cast list gives Nedda a second name, Colombina. Canio plays Pagliaccio and Beppe plays Arlecchino. A second performance takes shape inside the opera."
+      ],
+      [
+        "В постановке Павла Сорокина за декорации отвечает Степан Зограбян, за костюмы — София Зограбян. В какой момент сценическая маска перестаёт скрывать переживания героя?",
+        "Stepan Zograbyan designed the sets and Sofia Zograbyan the costumes for Pavel Sorokin’s production. When does the stage mask cease to hide what a character feels?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.chelopera.ru/performances/gastrole/3431/",
+    "from": "2026-12-17",
+    "to": "2026-12-17",
+    "starts": {
+      "2026-12-17": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "chel-paquita",
+    "venueId": "chelyabinsk-opera",
+    "category": "performance",
+    "title": [
+      "Пахита. Большое па Петипа",
+      "Paquita. Petipa’s Grand Pas"
+    ],
+    "description": [
+      [
+        "Челябинская «Пахита» переносит на сцену Испанию XIX века. Хореограф Юрий Клевцов особо выделяет гран па Мариуса Петипа, которое стремился вернуть в спектакль.",
+        "Chelyabinsk’s Paquita brings 19th-century Spain to the stage. Choreographer Yuri Klevtsov singles out Marius Petipa’s Grand Pas as a sequence he wanted to restore."
+      ],
+      [
+        "За четыре картины сменяется несколько сценических образов. Сравните рисунок кордебалета и орнамент костюмов. И декорации, и костюмы создал Дмитрий Чербаджи.",
+        "Across four scenes, compare the patterns made by the corps de ballet with the ornament on the costumes. Dmitry Cherbadzhi designed both sets and costumes."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.chelopera.ru/performances/gastrole/3432/",
+    "from": "2026-12-18",
+    "to": "2026-12-18",
+    "starts": {
+      "2026-12-18": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "chel-mary-poppins",
+    "venueId": "chelyabinsk-opera",
+    "category": "performance",
+    "title": [
+      "Мэри Поппинс, до свидания!",
+      "Goodbye, Mary Poppins!"
+    ],
+    "description": [
+      [
+        "Мэри Поппинс спускается с облаков в семейном мюзикле Максима Дунаевского. Режиссёр Тимофей Соколов разделил действие на две части.",
+        "Mary Poppins descends from the clouds in this family musical by Maxim Dunayevsky. Timofey Sokolov directs the two-act production."
+      ],
+      [
+        "За сценографию и видео отвечает Елена Вершинина. Найдите переход, где движущееся изображение меняет пространство вокруг исполнителей.",
+        "Elena Vershinina designed both the sets and the video. Look for a moment when a moving image alters the space around the performers."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.chelopera.ru/performances/gastrole/3433/",
+    "from": "2026-12-19",
+    "to": "2027-01-31",
+    "sessionDates": [
+      "2026-12-19",
+      "2027-01-31"
+    ],
+    "starts": {
+      "2026-12-19": [
+        "18:00"
+      ],
+      "2027-01-31": [
+        "18:00"
+      ]
+    }
+  },
+  {
+    "id": "chel-snow-maiden",
+    "venueId": "chelyabinsk-opera",
+    "category": "performance",
+    "title": [
+      "Римский-Корсаков. Снегурочка",
+      "Rimsky-Korsakov. The Snow Maiden"
+    ],
+    "description": [
+      [
+        "Уральские самоцветы и народные костюмы подсказали постановщикам оперы облик сказочного мира. Эти мотивы можно искать и в нарядах персонажей, и в оформлении сцены.",
+        "Ural gemstones and traditional costumes inspired this opera’s fairy-tale world. Look for their influence in the characters’ clothes and in the scenery."
+      ],
+      [
+        "В постановке Анны Моторной декорации создал Андрей Меренков, костюмы — Татьяна Лисовенко. Как связаны цвета Весны и Мороза с тем, что их окружает?",
+        "Andrey Merenkov designed the sets and Tatiana Lisovenko the costumes for Anna Motornaya’s production. How do the colours of Spring and Frost relate to their surroundings?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.chelopera.ru/performances/gastrole/3434/",
+    "from": "2026-12-20",
+    "to": "2027-02-06",
+    "sessionDates": [
+      "2026-12-20",
+      "2027-02-06"
+    ],
+    "starts": {
+      "2026-12-20": [
+        "18:00"
+      ],
+      "2027-02-06": [
+        "18:00"
+      ]
+    }
+  },
+  {
+    "id": "chel-twelve-months",
+    "venueId": "chelyabinsk-opera",
+    "category": "performance",
+    "title": [
+      "Двенадцать месяцев. Мюзикл Владимира Баскина",
+      "The Twelve Months. A musical by Vladimir Baskin"
+    ],
+    "description": [
+      [
+        "Девочка Марушка отправляется в волшебный лес. В челябинской версии словацкой сказки на её пути появляются Снежный человек и целая компания Бабок Ёжек с электрогитарами.",
+        "Marushka sets out into a magical forest. In this Chelyabinsk version of a Slovak tale, she encounters a yeti and a company of Baba Yagas carrying electric guitars."
+      ],
+      [
+        "Сергей Маковский написал либретто и слова песен. Обсудите после встречи, какой персонаж узнаётся по одному музыкальному инструменту ещё до начала песни.",
+        "Sergey Makovsky wrote the book and lyrics. Afterwards, compare notes on which character you could recognise from an instrument before the song even began."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.chelopera.ru/performances/gastrole/3435/",
+    "from": "2026-12-24",
+    "to": "2027-01-08",
+    "sessionDates": [
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-27",
+      "2026-12-28",
+      "2027-01-02",
+      "2027-01-03",
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-08"
+    ],
+    "starts": {
+      "2026-12-24": [
+        "11:00",
+        "14:00"
+      ],
+      "2026-12-25": [
+        "11:00",
+        "14:00"
+      ],
+      "2026-12-27": [
+        "11:00",
+        "14:00"
+      ],
+      "2026-12-28": [
+        "11:00",
+        "14:00",
+        "17:00"
+      ],
+      "2027-01-02": [
+        "11:00",
+        "14:00"
+      ],
+      "2027-01-03": [
+        "11:00",
+        "14:00"
+      ],
+      "2027-01-04": [
+        "11:00",
+        "14:00"
+      ],
+      "2027-01-05": [
+        "11:00",
+        "14:00"
+      ],
+      "2027-01-06": [
+        "11:00",
+        "14:00"
+      ],
+      "2027-01-08": [
+        "11:00",
+        "14:00"
+      ]
+    }
+  },
+  {
+    "id": "chel-nutcracker",
+    "venueId": "chelyabinsk-opera",
+    "category": "performance",
+    "title": [
+      "Чайковский. Щелкунчик",
+      "Tchaikovsky. The Nutcracker"
+    ],
+    "description": [
+      [
+        "В постановке Татьяны Предеиной Щелкунчика играет живой танцовщик вместо куклы. В первой картине есть детский галоп, танец родителей и битва мышей с солдатиками.",
+        "In Tatyana Predeina’s production a dancer plays the Nutcracker. The first scene includes a children’s gallop, a parents’ dance and a battle between mice and toy soldiers."
+      ],
+      [
+        "Дмитрий Чербаджи придумал декорации, костюмы и свет. Какой из этих трёх элементов первым выдаёт переход от домашнего праздника к сказке?",
+        "Dmitry Cherbadzhi designed the sets, costumes and lighting. Which of the three first signals the change from a family celebration to a fairy tale?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.chelopera.ru/performances/gastrole/3437/",
+    "from": "2026-12-24",
+    "to": "2027-01-06",
+    "sessionDates": [
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-27",
+      "2026-12-29",
+      "2026-12-30",
+      "2027-01-02",
+      "2027-01-03",
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06"
+    ],
+    "starts": {
+      "2026-12-24": [
+        "18:30"
+      ],
+      "2026-12-25": [
+        "18:30"
+      ],
+      "2026-12-27": [
+        "18:00"
+      ],
+      "2026-12-29": [
+        "14:00",
+        "18:30"
+      ],
+      "2026-12-30": [
+        "14:00",
+        "18:30"
+      ],
+      "2027-01-02": [
+        "18:00"
+      ],
+      "2027-01-03": [
+        "18:00"
+      ],
+      "2027-01-04": [
+        "18:00"
+      ],
+      "2027-01-05": [
+        "18:00"
+      ],
+      "2027-01-06": [
+        "18:00"
+      ]
+    }
+  },
+  {
+    "id": "chel-christmas-ball",
+    "venueId": "chelyabinsk-opera",
+    "category": "concert",
+    "title": [
+      "Рождественский бал. Концерт",
+      "Christmas Ball. A concert"
+    ],
+    "description": [
+      [
+        "Арии и дуэты из оперетт соседствуют в программе с музыкой из фильма «Карнавальная ночь». Среди танцевальных номеров театр называет «Тико-Тико» в инструментальной обработке.",
+        "Operetta arias and duets share the programme with music from the film Carnival Night. The theatre singles out an instrumental arrangement of Tico-Tico among the dance numbers."
+      ],
+      [
+        "Попробуйте узнать знакомую мелодию по ритму до появления главной темы. После концерта сравните, кто из друзей первым услышал музыку из кино.",
+        "Try to recognise a familiar melody from its rhythm before the main theme arrives. Compare notes afterwards on who first recognised the film music."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.chelopera.ru/performances/gastrole/3393/",
+    "from": "2027-01-07",
+    "to": "2027-01-08",
+    "sessionDates": [
+      "2027-01-07",
+      "2027-01-08"
+    ],
+    "starts": {
+      "2027-01-07": [
+        "19:00"
+      ],
+      "2027-01-08": [
+        "18:00"
+      ]
+    }
+  },
+  {
+    "id": "chel-mister-x",
+    "venueId": "chelyabinsk-opera",
+    "category": "performance",
+    "title": [
+      "Кальман. Мистер Икс",
+      "Kálmán. Mister X"
+    ],
+    "description": [
+      [
+        "Герой оперетты выступает на арене в маске. Вячеслав Окунев меняет привычный облик цирка с помощью вращающихся дверей и подвижных сценических площадок.",
+        "The hero of this operetta performs in a mask. Vyacheslav Okunev uses revolving doors and moving stage platforms to transform the familiar circus setting."
+      ],
+      [
+        "Юрий Крылов превратил увертюру в попурри из мелодий Кальмана. Удастся ли на слух различить танго и чарльстон?",
+        "Yuri Krylov turned the overture into a medley of Kálmán tunes. Can you pick out the tango and the Charleston?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.chelopera.ru/performances/gastrole/3441/",
+    "from": "2027-01-09",
+    "to": "2027-02-24",
+    "sessionDates": [
+      "2027-01-09",
+      "2027-02-24"
+    ],
+    "starts": {
+      "2027-01-09": [
+        "18:00"
+      ],
+      "2027-02-24": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "chel-queen-spades",
+    "venueId": "chelyabinsk-opera",
+    "category": "performance",
+    "title": [
+      "Чайковский. Пиковая дама",
+      "Tchaikovsky. The Queen of Spades"
+    ],
+    "description": [
+      [
+        "Старинный Петербург появляется на мультимедийном экране. В опере Алексея Степанюка это изображение соседствует с историческими костюмами, которые придумал сам режиссёр.",
+        "Old Saint Petersburg appears on a multimedia screen. Director Alexey Stepanyuk pairs the images with period costumes of his own design."
+      ],
+      [
+        "В отдельных сценах хор переходит в зрительный зал. Прислушайтесь, как меняется ощущение расстояния между вами и героями.",
+        "In some scenes the chorus moves into the auditorium. Listen for the change in the apparent distance between you and the characters."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.chelopera.ru/performances/gastrole/3442/",
+    "from": "2027-01-16",
+    "to": "2027-01-16",
+    "starts": {
+      "2027-01-16": [
+        "18:00"
+      ]
+    }
+  },
+  {
+    "id": "chel-hoffmann",
+    "venueId": "chelyabinsk-opera",
+    "category": "performance",
+    "title": [
+      "Оффенбах. Сказки Гофмана",
+      "Offenbach. The Tales of Hoffmann"
+    ],
+    "description": [
+      [
+        "Путь Гофмана от Мюнхена до Венеции поставлен как балет-феерия. В нём заняты солисты оперы и балета, хор и оркестр.",
+        "Hoffmann’s journey from Munich to Venice unfolds as a ballet féerie, with opera and ballet soloists, chorus and orchestra."
+      ],
+      [
+        "Гондола превращается то в огромную люстру, то в праздничный торт. Заметьте, что остаётся неизменным в её силуэте при каждой перемене.",
+        "A gondola turns into an enormous chandelier and a celebration cake. Watch for the part of its outline that survives each transformation."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.chelopera.ru/performances/gastrole/3443/",
+    "from": "2027-01-17",
+    "to": "2027-01-17",
+    "starts": {
+      "2027-01-17": [
+        "18:00"
+      ]
+    }
+  },
+  {
+    "id": "chel-swan-lake",
+    "venueId": "chelyabinsk-opera",
+    "category": "performance",
+    "title": [
+      "Чайковский. Лебединое озеро",
+      "Tchaikovsky. Swan Lake"
+    ],
+    "description": [
+      [
+        "В сценической редакции Юрия Клевцова использована хореография Мариуса Петипа и Льва Иванова. Декорации и костюмы создал Дмитрий Чербаджи.",
+        "Yuri Klevtsov’s staging draws on choreography by Marius Petipa and Lev Ivanov. Dmitry Cherbadzhi designed both the scenery and the costumes."
+      ],
+      [
+        "Чтобы придать сцене глубину, художник сочетает несколько слоёв декораций и мягкие переходы цвета. Попробуйте определить, сколько планов видно из вашего ряда.",
+        "Layers of scenery and subtle shifts in colour give the stage depth. How many distinct planes can you make out from your row?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.chelopera.ru/performances/gastrole/3445/",
+    "from": "2027-01-21",
+    "to": "2027-02-27",
+    "sessionDates": [
+      "2027-01-21",
+      "2027-02-27"
+    ],
+    "starts": {
+      "2027-01-21": [
+        "18:30"
+      ],
+      "2027-02-27": [
+        "18:00"
+      ]
+    }
+  },
+  {
+    "id": "chel-prince-igor",
+    "venueId": "chelyabinsk-opera",
+    "category": "performance",
+    "title": [
+      "Бородин. Князь Игорь",
+      "Borodin. Prince Igor"
+    ],
+    "description": [
+      [
+        "За деревянными кулисами меняется небо и растёт луна. Оформление спектакля даёт повод проследить, как свет меняет очертания предметов.",
+        "A changing sky and a waxing moon appear beyond wooden stage flats. Watch how the lighting changes the outlines of objects."
+      ],
+      [
+        "В редакции Юрия Клевцова усложнился рисунок «Половецких плясок». Выберите одну группу танцовщиков и проследите её путь среди остальных.",
+        "Yuri Klevtsov’s version of the Polovtsian Dances introduces more intricate formations. Choose one group and trace its path through the others."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.chelopera.ru/performances/gastrole/3448/",
+    "from": "2027-01-24",
+    "to": "2027-01-24",
+    "starts": {
+      "2027-01-24": [
+        "18:00"
+      ]
+    }
+  },
+  {
+    "id": "chel-sleeping-beauty",
+    "venueId": "chelyabinsk-opera",
+    "category": "performance",
+    "title": [
+      "Чайковский. Спящая красавица",
+      "Tchaikovsky. The Sleeping Beauty"
+    ],
+    "description": [
+      [
+        "Сказка Шарля Перро разворачивается в двух действиях. На сцене сменяют друг друга дворец в бархате и позолоте и заколдованный лес.",
+        "Charles Perrault’s tale unfolds in two acts. A palace decked in velvet and gilt gives way to an enchanted forest."
+      ],
+      [
+        "Сравните, как движется кордебалет во время торжественного шествия и бала-маскарада. В каком эпизоде лучше видна симметрия групп?",
+        "Compare the dancers’ movements in the ceremonial procession and the masked ball. In which scene is the symmetry of the groups easier to see?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.chelopera.ru/performances/gastrole/3453/",
+    "from": "2027-02-03",
+    "to": "2027-02-03",
+    "starts": {
+      "2027-02-03": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "chel-traviata",
+    "venueId": "chelyabinsk-opera",
+    "category": "performance",
+    "title": [
+      "Верди. Травиата",
+      "Verdi. La traviata"
+    ],
+    "description": [
+      [
+        "В опере Луки Джиберти у каждого действия свои свет и цвет. Специально для постановки изготовили зеркальные декорации и дополнительный занавес с металлическим отливом.",
+        "Each act of Luca Giberti’s production has a distinct palette and lighting scheme. The designers made mirrored scenery and an extra curtain with a metallic sheen."
+      ],
+      [
+        "Действие происходит в XIX веке. Обратите внимание, как отражения меняют цвет костюмов. Театр насчитал их около двухсот.",
+        "The story takes place in the 19th century. Watch how reflections alter the colours of the costumes. The theatre counts nearly two hundred of them."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.chelopera.ru/performances/gastrole/3454/",
+    "from": "2027-02-04",
+    "to": "2027-02-04",
+    "starts": {
+      "2027-02-04": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "chel-raymonda",
+    "venueId": "chelyabinsk-opera",
+    "category": "performance",
+    "title": [
+      "Глазунов. Раймонда",
+      "Glazunov. Raymonda"
+    ],
+    "description": [
+      [
+        "Исполнительнице заглавной партии предстоит семь вариаций. Юрий Клевцов добавил новые технические элементы и в партии Жана де Бриена и Абдерахмана.",
+        "The ballerina dancing Raymonda performs seven variations. Yuri Klevtsov also added technical challenges to the roles of Jean de Brienne and Abderakhman."
+      ],
+      [
+        "За оформление отвечал петербургский художник Олег Молчанов. Вглядитесь в отделку костюмов. Как бисер и пайетки ловят свет при повороте танцовщика?",
+        "Saint Petersburg artist Oleg Molchanov designed the production. Look closely at the costumes. How do beads and sequins catch the light as a dancer turns?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.chelopera.ru/performances/gastrole/3455/",
+    "from": "2027-02-05",
+    "to": "2027-02-05",
+    "starts": {
+      "2027-02-05": [
+        "18:30"
+      ]
+    }
+  },
+  {
+    "id": "chel-aida",
+    "venueId": "chelyabinsk-opera",
+    "category": "performance",
+    "title": [
+      "Верди. Аида",
+      "Verdi. Aida"
+    ],
+    "description": [
+      [
+        "В сценографии «Аиды» масштаб задают массивные колонны египетского храма и царский трон. В дворцовых комнатах видна позолоченная мебель.",
+        "Massive columns in an Egyptian temple and a royal throne set the scale for Aida. Gilded furniture fills the palace rooms."
+      ],
+      [
+        "Оперу исполняют на итальянском языке с русскими субтитрами. Выберите одну реплику и сравните, как слова, музыка и жест передают отношение героев к власти.",
+        "The opera is sung in Italian with Russian surtitles. Choose a line and compare how words, music and gesture convey the characters’ attitudes to power."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.chelopera.ru/performances/gastrole/3461/",
+    "from": "2027-02-13",
+    "to": "2027-02-13",
+    "starts": {
+      "2027-02-13": [
+        "18:00"
+      ]
+    }
+  },
+  {
+    "id": "chel-gallery-tours",
+    "venueId": "chelyabinsk-art-gallery",
+    "category": "tour",
+    "title": [
+      "По залам Картинной галереи",
+      "A tour of the Picture Gallery"
+    ],
+    "description": [
+      [
+        "В декабре музей приглашал на сборные экскурсии по постоянной экспозиции. Вход в здание на улице Труда — со стороны набережной, место встречи группы — у кассы.",
+        "In December the museum offered group tours of its permanent displays. Visitors entered the Truda Street building from the embankment and met at the ticket desk."
+      ],
+      [
+        "Среди предметов на первом этаже были иконы и скульптура. На втором этаже можно было сопоставить европейские пейзажи и городские виды. Для присоединения к группе предварительная запись не требовалась.",
+        "The ground floor featured icons and sculpture. Upstairs, visitors could compare European landscapes with city views. The museum required no advance registration to join a group."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://chelmusart.ru/node/20203",
+    "dateUrl": "https://chelmusart.ru/node/20201",
+    "startUrls": {
+      "2026-12-03": "https://chelmusart.ru/node/20201",
+      "2026-12-04": "https://chelmusart.ru/node/20201",
+      "2026-12-05": "https://chelmusart.ru/node/20201",
+      "2026-12-06": "https://chelmusart.ru/node/20201"
+    },
+    "from": "2026-12-03",
+    "to": "2026-12-13",
+    "sessionDates": [
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-12",
+      "2026-12-13"
+    ],
+    "starts": {
+      "2026-12-03": [
+        "17:30"
+      ],
+      "2026-12-04": [
+        "17:00"
+      ],
+      "2026-12-05": [
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00"
+      ],
+      "2026-12-06": [
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00"
+      ],
+      "2026-12-10": [
+        "18:00"
+      ],
+      "2026-12-11": [
+        "16:30"
+      ],
+      "2026-12-12": [
+        "12:00",
+        "14:00",
+        "16:00"
+      ],
+      "2026-12-13": [
+        "15:00"
+      ]
+    }
+  },
+  {
+    "id": "chel-vanitas",
+    "venueId": "chelyabinsk-art-gallery",
+    "category": "performance",
+    "title": [
+      "Ночь искусств. Показ VANITAS",
+      "Night of the Arts. VANITAS"
+    ],
+    "description": [
+      [
+        "Программу «Ночи искусств» в Картинной галерее открыл показ коллекции одежды VANITAS дизайнера Евгения Синицы.",
+        "A presentation of designer Evgeny Sinitsa’s VANITAS clothing collection opened the Night of the Arts programme at the Picture Gallery."
+      ],
+      [
+        "У музея в этот вечер работали две площадки. Найдите в афише строку с улицей Труда и посмотрите, как после модного показа начались мастер-классы по рисунку.",
+        "The museum ran events at two addresses that evening. Find the Truda Street entry in the programme and see how drawing workshops followed the fashion show."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://chelmusart.ru/node/20186",
+    "from": "2026-11-04",
+    "to": "2026-11-04",
+    "starts": {
+      "2026-11-04": [
+        "17:10"
+      ]
+    }
+  },
+  {
+    "id": "chel-figure-studies",
+    "venueId": "chelyabinsk-art-gallery",
+    "category": "workshop",
+    "title": [
+      "Ночь искусств. Советская скульптура в набросках",
+      "Night of the Arts. Sketching Soviet sculpture"
+    ],
+    "description": [
+      [
+        "На мастер-классе в Картинной галерее участникам предложили сделать быстрые наброски советской скульптуры. Параллельно другая группа рисовала интерьеры Пассажа Яушевых.",
+        "Participants in a Picture Gallery workshop made quick sketches of Soviet sculpture. At the same time, another group drew the interiors of the Yaushev Arcade."
+      ],
+      [
+        "Попробуйте повторить упражнение вдвоём. Один рисует силуэт фигуры, другой отмечает только освещённые участки. Сравните, какой рисунок точнее передаёт объём.",
+        "Try the exercise in pairs. One person draws the outline of a figure, the other marks only the areas touched by light. Which drawing conveys volume more clearly?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://chelmusart.ru/node/20186",
+    "from": "2026-11-04",
+    "to": "2026-11-04",
+    "starts": {
+      "2026-11-04": [
+        "18:00"
+      ]
     }
   }
 ];

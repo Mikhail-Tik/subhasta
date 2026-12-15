@@ -47,7 +47,9 @@ async function audit(){
           if((await get('html').getAttribute('data-theme')||'light')!==theme)await click('#themeBtn');
           for(const width of [320,390,834,1440]){
             await p.setViewportSize({width,height:width<390?690:900});
-            const bad=await p.evaluate(()=>[...document.querySelectorAll('body,#ov-next,#ov-next *')]
+            // Synchronise the new viewport and responsive typography before reading geometry.
+            await p.evaluate(async()=>{await document.fonts.ready;await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok())));});
+            const bad=await p.evaluate(()=>[...document.querySelectorAll('body,.ov-head,.ov-head p,.ov-head h1,#ov-next,#ov-next *')]
               .filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+2).map(n=>[n.id||n.tagName,n.scrollWidth,n.clientWidth]));
             assert.deepEqual(bad,[],id+'/'+lang+'/'+width+' '+JSON.stringify(bad));
             if(shots&&(width===390||width===1440))await get(panel).screenshot({path:shots+'/clock-'+id+'-'+width+'-'+lang+'-'+theme+'.jpg',quality:93});

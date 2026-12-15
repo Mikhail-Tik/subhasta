@@ -270,6 +270,9 @@
 }
 @media(prefers-reduced-motion:reduce){
   .ov-pulse{animation:none;transform:translate(-50%,-50%)}
+  /* The site-wide minimum duration otherwise animates responsive typography
+     from the previous width when the viewport changes. */
+  #v-onview .ov-head,#v-onview .ov-head *{transition-property:none}
   .ov-frame{transition:none}
 }
 
@@ -371,8 +374,9 @@
   .ov-head .ov-modes button{font-size:13px;white-space:normal;justify-content:center;padding:8px 3px;min-height:42px;line-height:1.25}
   .ov-head .ov-modes svg{flex:none}
   #v-onview .ov-head h1{font-size:42px}
-  #v-onview .ov-head p{font-size:16px}
-  #v-onview .ov-head>div:first-child{display:flex;flex-direction:row;align-items:center;gap:16px}
+  #v-onview .ov-head p{font-size:16px;min-width:0;overflow-wrap:anywhere}
+  /* Size the title against the new viewport even before web fonts settle. */
+  #v-onview .ov-head>div:first-child{display:flex;flex-direction:row;align-items:center;gap:16px;min-width:0;width:100%}
   .ov-controls{margin:10px 0 13px}
   .ov-places button,#ov-event-city,.ov-controls>[data-ov-russia]{font-size:13px}
   .ov-controls>[data-ov-russia]{width:100%;text-align:center}
@@ -392,6 +396,9 @@
   .ov-city-pin b{margin-left:1px}
 }
 @media(max-width:365px){
+  #v-onview .ov-head h1{font-size:34px}
+  #v-onview .ov-head p{font-size:15px}
+  #v-onview .ov-head>div:first-child{gap:12px}
   .ov-head .ov-modes button{font-size:12px}
   .ov-head .ov-modes button svg{display:none}
   .ov-places{gap:6px}
