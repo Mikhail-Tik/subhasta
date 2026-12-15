@@ -148,7 +148,7 @@ function ovBindLayers(el){
       return;
     }
     if(b.dataset.ovLayer==='2'){
-      if(ovTrip.plan&&!ovTrip.invite)return;
+      if(ovTrip.plan)return;
       const city=ovState.calendar?ovDiary.city:ovState.city;
       const route=OV_WALKS.find(r=>ovVenue(r.stops[0]).city===city);
       const venue=OV_VENUES.find(v=>v.city===city);
@@ -156,8 +156,8 @@ function ovBindLayers(el){
       return;
     }
     if(calendar===ovState.calendar&&!ovTrip.plan)return;
+    const city=ovTrip.plan?ovVenue(ovTrip.plan.stops[0]).city:calendar?ovState.city:ovDiary.city;
     ovTrip.plan=undefined;
-    const city=calendar?ovState.city:ovDiary.city;
     if(calendar){
       if(!city||OV_EVENTS.some(e=>ovOrigin(e)===city))Object.assign(ovDiary,{city,category:'all',event:undefined,venue:'',live:false,direct:false,day:'',query:''});
     }else if(ovAllCities.includes(city)){

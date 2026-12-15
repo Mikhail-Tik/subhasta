@@ -231,3 +231,18 @@ test('an exhibition dossier belongs to this work and remains distinct from the p
     });
   }
 });
+
+test('civil meeting times distinguish daylight saving gaps, folds and offsets outside the visitor zone',()=>{
+  const {ovInstants,ovICalLine}=require('./check_onview');
+  function utc(city,when){return Array.from(ovInstants(city,when),n=>new Date(n).toISOString().slice(0,16));}
+  assert.deepEqual(utc('London','2027-03-28T01:30'),[]);
+  assert.deepEqual(utc('London','2027-10-31T01:30'),['2027-10-31T00:30','2027-10-31T01:30']);
+  assert.deepEqual(utc('New York','2027-03-14T02:15'),[]);
+  assert.deepEqual(utc('New York','2027-07-14T02:15'),['2027-07-14T06:15']);
+  assert.deepEqual(utc('Moscow','2030-06-05T00:15'),['2030-06-04T21:15']);
+  assert.deepEqual(utc('Tokyo','2030-02-30T10:00'),[]);
+  const line='LOCATION:'+'Санкт-Петербург · 𝄞 '.repeat(10);
+  const folded=ovICalLine(line);
+  assert.equal(folded.replaceAll('\r\n ',''),line);
+  for(const part of folded.split('\r\n'))assert(Buffer.byteLength(part)<=75&&!part.includes('�'));
+});

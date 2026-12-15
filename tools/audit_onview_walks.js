@@ -12,7 +12,8 @@ async function audit(){
   const errors=[];
   let samples=0;
   try{
-    const page=await browser.newPage({reducedMotion:'reduce',colorScheme:'light',viewport:{width:1440,height:900}});
+    const context=await browser.newContext({reducedMotion:'reduce',colorScheme:'light',viewport:{width:1440,height:900}});
+    const page=await context.newPage();
     page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
     page.on('pageerror',e=>errors.push(e.stack));
     page.setDefaultTimeout(7000);
@@ -144,8 +145,43 @@ async function audit(){
         }
       }
     }
+    await get('#ow-template').selectOption('tate-thames');
+    await get('#ow-when').fill('2027-03-28T01:30');
+    assert(await get('[data-ow=share]').isDisabled());
+    assert.equal(await get('[data-ow=ical]').count(),0);
+    await get('#ow-when').fill('2027-10-31T01:30');
+    assert(await get('[data-ow=share]').isDisabled());
+    await get('#ow-when').fill('2030-06-05T13:30');
+    await get('#ow-size').selectOption('2');
+    await click('[data-ow=save]');
+    const [file]=await Promise.all([page.waitForEvent('download'),click('[data-ow=ical]')]);
+    const text=fs.readFileSync(await file.path(),'utf8').replaceAll('\r\n ','');
+    assert.match(text,/DTSTART:20300605T123000Z/);
+    assert.match(text,/URL:.+join\/london-tate-britain.london-tate-modern/);
+    assert(!text.includes('DTEND:'));
+    const tab=await page.context().newPage();
+    await tab.goto(url+'plan/ueno');
+    await tab.locator('[data-ow=save]').click();
+    await page.waitForFunction(()=>document.querySelectorAll('.ow-saved div').length===2);
+    await tab.goto(page.url());
+    await tab.waitForFunction(()=>document.querySelector('#ow-city')?.value==='London');
+    await click('[data-ow=plus]');
+    await tab.waitForSelector('[data-ow=share]:disabled');
+    await tab.close();
+    const london=page.url().replace('/walk/','/join/');
+    await page.goto(london);
+    await page.waitForSelector('.ow-bar a');
+    await click('[data-ov-layer="2"]');
+    assert.equal(page.url(),london);
+    await click('.ow-bar a');
+    await page.waitForSelector('.ow-attend');
+    assert.equal(await get('.ow-attend output').textContent(),'1 / 2');
+    assert.match(page.url(),/~[0-9a-f]{16}$/);
+    await click('[data-ow=share]');
+    assert.equal(await page.evaluate(()=>window.shared.url),london);
     await click('[data-ov-layer="1"]');
     await page.waitForSelector('#ov-agenda');
+    assert.equal(await get('#ov-event-city').inputValue(),'London');
     await click('[data-ov-layer="2"]');
     await page.waitForSelector('.ow');
     assert.deepEqual(errors,[]);

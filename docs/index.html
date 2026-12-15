@@ -42072,6 +42072,35 @@ const OV_PATHS={
   "miass":{"via":[0,26],"line":[[61.40175,55.16833],[61.40201,55.16838],[61.40214,55.16852],[61.40256,55.16857],[61.40296,55.16849],[61.40308,55.16836],[61.40335,55.16827],[61.40332,55.16836],[61.40327,55.16838],[61.40324,55.16885],[61.40226,55.1687],[61.40184,55.16859],[61.40183,55.16851],[61.40159,55.16842],[61.4007,55.16833],[61.4007,55.16829],[61.40061,55.16829],[61.40063,55.16809],[61.40069,55.16804],[61.40067,55.16776],[61.40072,55.16768],[61.40079,55.16767],[61.40079,55.16758],[61.40167,55.1676],[61.40168,55.16752],[61.40174,55.16753],[61.40175,55.16742]]}
 };
 
+// The meeting time belongs to the destination city. A wall clock can skip
+// one hour or repeat it. Only export a time that denotes one instant.
+/** @param {string} city @param {string} civil @returns {number[]} */
+function ovInstants(city,civil){
+  const clock=Date.parse(civil+'Z'),zone=OV_TIME_ZONES[city];
+  if(!zone||!Number.isFinite(clock)||new Date(clock).toISOString().slice(0,16)!==civil)return [];
+  const format=new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  /** @param {number} utc */
+  function local(utc){
+    const fields=Object.fromEntries(format.formatToParts(utc).map(p=>[p.type,p.value]));
+    return Date.UTC(+fields.year,+fields.month-1,+fields.day,+fields.hour,+fields.minute);
+  }
+  const offsets=new Set([clock-86400000,clock,clock+86400000].map(utc=>local(utc)-utc));
+  return [...offsets].map(o=>clock-o).filter(ms=>local(ms)===clock).sort((a,b)=>a-b);
+}
+
+/** RFC 5545, including the leading space in folded continuation lines.
+ * @param {string} line */
+function ovICalLine(line){
+  const encoder=new TextEncoder();
+  let out='',used=0;
+  for(const ch of line){
+    const bytes=encoder.encode(ch).length;
+    if(used+bytes>75){out+='\r\n ';used=1;}
+    out+=ch;used+=bytes;
+  }
+  return out;
+}
+
 // Foot profile, routing.openstreetmap.de (OSRM) · 2026-12-15. Metres, minutes between network snaps.
 // Contains information from OpenStreetMap © contributors, ODbL 1.0 · https://www.openstreetmap.org/copyright
 /** @type {Record<string,Record<string,[number,number]>>} */
@@ -49217,7 +49246,7 @@ function ovBindLayers(el){
       return;
     }
     if(b.dataset.ovLayer==='2'){
-      if(ovTrip.plan&&!ovTrip.invite)return;
+      if(ovTrip.plan)return;
       const city=ovState.calendar?ovDiary.city:ovState.city;
       const route=OV_WALKS.find(r=>ovVenue(r.stops[0]).city===city);
       const venue=OV_VENUES.find(v=>v.city===city);
@@ -49225,8 +49254,8 @@ function ovBindLayers(el){
       return;
     }
     if(calendar===ovState.calendar&&!ovTrip.plan)return;
+    const city=ovTrip.plan?ovVenue(ovTrip.plan.stops[0]).city:calendar?ovState.city:ovDiary.city;
     ovTrip.plan=undefined;
-    const city=calendar?ovState.city:ovDiary.city;
     if(calendar){
       if(!city||OV_EVENTS.some(e=>ovOrigin(e)===city))Object.assign(ovDiary,{city,category:'all',event:undefined,venue:'',live:false,direct:false,day:'',query:''});
     }else if(ovAllCities.includes(city)){
@@ -49918,6 +49947,15 @@ function ovMakeGlobe(host,works,onCity){
 const ovSession=new Map();
 let ovBudget=30;
 const ovWalkKey='subhasta.ov.walks.v1';
+// Do not replace a draft while a field is being edited. The action handlers
+// also read the latest list and group size at the time of the click.
+window.addEventListener('storage',event=>{
+  if(event.key!==null&&!event.key.startsWith(ovWalkKey))return;
+  const view=document.getElementById('v-onview');
+  if(!ovTrip.plan||!view?.querySelector('.ow-ticket')||!view.getClientRects().length)return;
+  if(document.activeElement?.matches('.ow :is(select,input,textarea)'))return;
+  ovWalkView(view,ovTrip.plan);
+});
 /** @param {string[]} ids @param {string} lens */
 const ovTaskKey=(ids,lens)=>ovWalkKey+'.'+ids.join('.')+'.'+lens;
 const ovEventIndex=new Map(OV_EVENTS.map(e=>[e.id,e]));
@@ -49931,18 +49969,19 @@ function ovBridge(p,venueId){
   return {venueId,lat,lon,lensId:p.lensId,routeId:ovRouteId(p)};
 }
 /** @param {OnViewPlan} p */
-const ovEncode=p=>[p.stops.join('.'),p.lensId,p.capacity,p.when,p.subject].join('~');
+const ovEncode=p=>[p.stops.join('.'),p.lensId,p.capacity,p.when,p.subject].join('~')+(p.copyId?'~'+p.copyId:'');
 /** @param {string} code @returns {OnViewPlan|undefined} */
 function ovDecode(code){
   if(typeof code!=='string'||code.length>480)return;
-  const [path,lensId,n,when,subject]=code.split('~'),capacity=Number(n);
+  const [path,lensId,n,when,subject,copyId]=code.split('~'),capacity=Number(n);
+  if(copyId&&!/^[a-f0-9]{16}$/.test(copyId))return;
   const stops=path.split('.');
   if(stops.length<2||stops.length>4||new Set(stops).size!==stops.length||!stops.every(id=>ovVenues.has(id)))return;
   if(stops.some((id,i)=>i&&(!OV_FOOT[stops[i-1]]?.[id]||ovVenue(id).city!==ovVenue(stops[0]).city)))return;
   if(ovLens(lensId).lensId!==lensId||!Number.isInteger(capacity)||capacity<2||capacity>10)return;
   if(when&&(!/^\d{4}-\d\d-\d\dT[0-2]\d:[0-5]\d$/.test(when)||!Number.isFinite(Date.parse(when+'Z'))||new Date(when+'Z').toISOString().slice(0,16)!==when))return;
   if(subject&&!ovWorks.has(subject)&&!stops.includes(ovEventIndex.get(subject)?.venueId||''))return;
-  const plan={stops,lensId,capacity,when,subject};
+  const plan={stops,lensId,capacity,when,subject,copyId};
   return ovEncode(plan)===code?plan:undefined;
 }
 /** @param {string} id */
@@ -49971,7 +50010,7 @@ function ovWalkOpen(path){
   ovTrip.invite=key==='join';
   ovTrip.invalid=false;
   ovTrip.plan=key==='plan'?ovStart(arg):key==='walk'||ovTrip.invite?ovDecode(arg):undefined;
-  if((key==='walk'||ovTrip.invite)&&!ovTrip.plan){
+  if((key==='walk'||ovTrip.invite)&&(!ovTrip.plan||ovTrip.invite&&ovTrip.plan.copyId)){
     ovTrip.invalid=true;ovTrip.plan=ovStart('');ovTrip.invite=false;
   }
   return !!ovTrip.plan;
@@ -50044,12 +50083,12 @@ function ovSubject(p){
 /** @param {OnViewPlan} p */
 function ovInviteText(p){
   const v=ovVenue(p.stops[0]),t=ovText;
-  const link=location.origin+location.pathname+'#onview/join/'+ovEncode(p);
+  const link=location.origin+location.pathname+'#onview/join/'+ovEncode({...p,copyId:undefined});
   const event=ovEventIndex.get(p.subject),work=ovWorks.get(p.subject);
   const context=event?t(...event.title)+' · '+ovPeriod(event)+(event.bySchedule||p.when&&!ovOnDay(event,p.when.slice(0,10))?
     t(' · Проверьте сеанс. В этот день он не подтверждён.',' · Check the schedule. The session is unconfirmed.'):''):
     work?t('Тема прогулки, без гарантии показа','Walk theme, display not guaranteed')+' · '+ovArtist(work)+' · '+ovTitle(work):'';
-  return {title:'ON VIEW · '+ovWalkTitle(p),text:[context,ovCity(v.city)+' · '+ovTime(p),t(...v.address),p.stops.map(id=>ovVenueName(ovVenue(id))).join(' → '),ovDistance(p)+' · '+t('до ','up to ')+p.capacity+t(' человек',' people'),t('Подтверди участие ответом в чат.','Reply in the chat to confirm.')].filter(Boolean).join('\n'),url:link};
+  return {title:'ON VIEW · '+ovWalkTitle(p),text:[context,ovCity(v.city)+' · '+ovTime(p)+(p.when?' · '+OV_TIME_ZONES[v.city]:''),t(...v.address),p.stops.map(id=>ovVenueName(ovVenue(id))).join(' → '),ovDistance(p)+' · '+t('до ','up to ')+p.capacity+t(' человек',' people'),t('Подтверди участие ответом в чат.','Reply in the chat to confirm.')].filter(Boolean).join('\n'),url:link};
 }
 /** @param {ShareData} data @param {HTMLElement} root */
 async function ovSend(data,root){
@@ -50073,7 +50112,9 @@ function ovWalkView(el,p){
   const t=ovText,code=ovEncode(p),join=ovTrip.invite;
   const stops=p.stops,first=ovVenue(stops[0]),city=first.city,lens=ovLens(p.lensId);
   const entry=join?'join/'+code:code;
-  const saved=ovLocal(ovWalkKey).filter(s=>ovDecode(s.replace(/^join\//,''))),isSaved=saved.includes(entry);
+  const clone=join?ovEncode({...p,copyId:Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('')}):'';
+  const currentList=()=>ovLocal(ovWalkKey).filter(s=>ovDecode(s.replace(/^join\//,'')));
+  const saved=currentList(),isSaved=saved.includes(entry);
   const progressKey=ovTaskKey(stops,p.lensId);
   const quiz=OV_QUIZZES[ovRouteId(p)];
   const quizKey=ovWalkKey+'.quiz.'+ovRouteId(p);
@@ -50083,9 +50124,10 @@ function ovWalkView(el,p){
   const available=[...new Set(OV_VENUES.map(v=>v.city))];
   const options=OV_VENUES.filter(v=>v.city===city);
   const day=ovDays.get(city)||NOW;
-  const expired=ovTooLate(p);
-  const slotsKey=ovWalkKey+'.group.'+[p.stops.join('.'),p.when,p.subject].join('~');
-  const confirmed=Math.max(1,Math.min(p.capacity,Number(ovLocal(slotsKey)[0])||1));
+  const timeIssue=ovMeetingIssue(p);
+  const slotsKey=ovWalkKey+'.group.'+[p.stops.join('.'),p.when,p.subject].join('~')+(p.copyId?'~'+p.copyId:'');
+  const latestCount=()=>Math.max(1,Math.min(p.capacity,Math.trunc(Number(ovLocal(slotsKey)[0]))||1));
+  const confirmed=latestCount();
   /** @param {string} action @param {string} label @param {string} [attrs] */
   const btn=(action,label,attrs='')=>`<button data-ow="${action}" ${attrs}>${label}</button>`;
   /** @param {string} id @param {string} label @param {string} selected */
@@ -50097,7 +50139,7 @@ function ovWalkView(el,p){
   el.innerHTML=ovHeader()+`<div class="ow">
     ${ovTrip.invalid?`<p role="alert">${t('Ссылка повреждена. Открыт пример прогулки.','Invalid link. Showing a sample walk.')}</p>`:''}
     <div class="ow-bar"><span class="ov-caption">${join?t('Приглашение в группу','Group invitation'):t('Прогулки с друзьями','Walks with friends')}</span>
-      ${join?`<a href="#onview/walk/${code}">${t('Изменить копию','Edit a copy')} →</a>`:`<select id="ow-city" aria-label="${t('Город прогулки','Walk city')}">${available.sort((a,b)=>Number(ovRussia.includes(b))-Number(ovRussia.includes(a))).map(c=>opt(c,ovCity(c),city)).join('')}</select>
+      ${join?`<a href="#onview/walk/${clone}">${t('Изменить копию','Edit a copy')} →</a>`:`<select id="ow-city" aria-label="${t('Город прогулки','Walk city')}">${available.sort((a,b)=>Number(ovRussia.includes(b))-Number(ovRussia.includes(a))).map(c=>opt(c,ovCity(c),city)).join('')}</select>
       <select id="ow-template" aria-label="${t('Готовые прогулки','Curated walks')}"><option value="">${t('Выбрать маршрут','Choose itinerary')} · ${OV_WALKS.length}</option>${OV_WALKS.map(r=>opt(r.routeId,ovCity(ovVenue(r.stops[0]).city)+' · '+t(...r.title),ovRouteId(p))).join('')}</select>`}
     </div>
     ${join?'':`<details class="ow-find"><summary>${t('Выбрать по времени в пути','Find a walk by duration')} · ${esc(ovCity(city))}</summary>
@@ -50129,9 +50171,10 @@ function ovWalkView(el,p){
         <div class="ow-ticket">
           ${join?'':`<div class="ow-controls"><label>${t('Время в городе встречи','Local meeting time')}<input id="ow-when" type="datetime-local" min="${day}T00:00" value="${p.when}"></label>
             <label>${t('Человек','Group size')}<select id="ow-size">${Array.from({length:9},(_,i)=>opt(String(i+2),String(i+2),String(p.capacity))).join('')}</select></label></div>`}
-          ${expired?`<p role="alert">${t('Дата встречи прошла. Выберите новую дату.','This date has passed. Choose another date.')}</p>`:''}
+          ${p.when?`<small>${t('Местное время','Local time')} · ${esc(ovCity(city))} · ${esc(OV_TIME_ZONES[city])}</small>`:''}
+          ${timeIssue?`<p role="alert">${timeIssue} ${join?t('Уточните время у организатора.','Ask the host to confirm the time.'):t('Выберите другое время.','Choose another time.')}</p>`:''}
           <div class="ow-actions">${btn('save',isSaved?t('Убрать из моих','Unsave'):join?t('Сохранить встречу','Save meeting'):t('Сохранить','Save'))}
-            ${btn('share',join?t('Я иду · ответить','Count me in · reply'):t('Пригласить друзей','Invite friends'),'class="ow-primary"'+(expired||!join&&confirmed===p.capacity?' disabled':''))}</div>
+            ${btn('share',join?t('Я иду · ответить','Count me in · reply'):t('Пригласить друзей','Invite friends'),'class="ow-primary"'+(timeIssue||!join&&confirmed===p.capacity?' disabled':''))}${p.when&&!timeIssue?btn('ical',t('В календарь · .ics','Add to calendar · .ics')):''}</div>
           <small>${join?t('Отправьте ответ организатору в чат. Место подтверждает организатор.','Share your reply in the group chat. The host confirms your spot.'):t('Согласуйте участие в чате. Отмечайте ответы здесь. Счётчик виден только вам, отправленные ссылки не обновляются.','Confirm attendance in chat. Track replies on this device. The count is private and sent links do not update.')}</small>
           ${join?'':`<div class="ow-attend"><span>${t('Подтвердили в чате, со мной','Confirmed in chat, including me')}</span>${btn('minus','−','aria-label="'+t('На одного меньше','One fewer')+'"'+(confirmed<=1?' disabled':''))}<output>${confirmed} / ${p.capacity}</output>${btn('plus','+','aria-label="'+t('На одного больше','One more')+'"'+(confirmed>=p.capacity?' disabled':''))}</div>`}
           ${!join&&confirmed===p.capacity?`<small>${t('Группа набрана. Счётчик доступен только вам.','Group full. Only you see this count.')}</small>`:''}
@@ -50222,7 +50265,9 @@ function ovWalkView(el,p){
       dest.tabIndex=-1;focusEl(dest);scrollToEl(dest);return;
     }
     if(ow==='minus'||ow==='plus'){
-      if(!ovKeep(slotsKey,[String(confirmed+(ow==='plus'?1:-1))]))return fail();
+      const next=Math.min(p.capacity,Math.max(1,latestCount()+(ow==='plus'?1:-1)));
+      const stored=ovKeep(slotsKey,[String(next)]);
+      if(!stored){update('[data-ow="save"]');return fail();}
       update('[data-ow="'+ow+'"]:not(:disabled),[data-ow="'+(ow==='plus'?'minus':'plus')+'"]:enabled');return;
     }
     if(ow==='task'){
@@ -50230,18 +50275,23 @@ function ovWalkView(el,p){
       if(!ovKeep(progressKey,[...done]))fail();
       b.setAttribute('aria-pressed',String(done.has(i)));score();return;
     }
+    if(ow==='ical'){
+      if(ovMeetingIssue(p)){update('[data-ow="save"]');return;}
+      ovCalendarFile(p);return;
+    }
     if(ow==='share'){
-      if(ovTooLate(p)){update('[data-ow="save"]');return;}
+      if(ovMeetingIssue(p)||!join&&latestCount()>=p.capacity){update('[data-ow="save"]');return;}
       const data=ovInviteText(p);
       if(join)data.text=t('Я иду! Подтверди, пожалуйста, моё место.','I’m in! Please confirm my spot.')+'\n'+ovTime(p);
       return ovSend(data,el);
     }
     if(ow==='save'||ow==='delete'){
-      const next=key||isSaved?saved.filter(s=>s!==(key||entry)):[entry,...saved];
+      const now=currentList();
+      const next=key||isSaved?now.filter(s=>s!==(key||entry)):[entry,...now.filter(s=>s!==entry)];
       const persisted=ovKeep(ovWalkKey,next);
       update('[data-ow="save"]');
       if(!persisted)return fail();
-      notify(next.length>saved.length?t('Сохранено на этом устройстве.','Saved on this device.'):t('Удалено из моих прогулок.','Removed from your walks.'));
+      notify(!key&&!isSaved?t('Сохранено на этом устройстве.','Saved on this device.'):t('Удалено из моих прогулок.','Removed from your walks.'));
       return;
     }
     if(ow==='lens'&&id)p.lensId=id;
@@ -50252,11 +50302,35 @@ function ovWalkView(el,p){
 }
 
 /** @param {OnViewPlan} p @param {Date} [now] */
-function ovTooLate(p,now=new Date()){
-  if(!p.when)return false;
-  const city=ovVenue(p.stops[0]).city;
-  const clock=new Intl.DateTimeFormat('en-GB',{timeZone:OV_TIME_ZONES[city],hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-  return p.when<=ovVenueDay(city,now)+'T'+clock.format(now);
+function ovMeetingIssue(p,now=new Date()){
+  if(!p.when)return '';
+  const moments=ovInstants(ovVenue(p.stops[0]).city,p.when);
+  if(!moments.length)return ovText('Такого местного времени нет.','This local time does not exist.');
+  if(moments.length>1)return ovText('При переводе часов это время повторяется.','This time occurs twice when the clocks change.');
+  return moments[0]<=now.getTime()?ovText('Время встречи прошло.','The meeting time has passed.'):'';
+}
+/** Export just the rendezvous. Visiting times and end times are unknown.
+ * @param {OnViewPlan} p */
+function ovCalendarFile(p){
+  const first=ovVenue(p.stops[0]),moments=ovInstants(first.city,p.when);
+  if(moments.length!==1)return;
+  /** @param {Date} at */
+  const stamp=at=>at.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  /** @param {string} text */
+  const value=text=>text.replace(/([\\;,])/g,'\\$1').replace(/\r\n?|\n/g,'\\n');
+  const start=stamp(new Date(moments[0])),invite=ovInviteText(p);
+  const date=stamp(new Date());
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Subhasta//ON VIEW//EN','CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT','UID:'+start+'-'+p.stops.join('.')+'-'+p.subject+'@onview.subhasta',
+    'DTSTAMP:'+date,'DTSTART:'+start,'SUMMARY:'+value(invite.title),
+    'LOCATION:'+value([ovVenueName(first),ovText(...first.address),ovCity(first.city)].join(', ')),
+    'DESCRIPTION:'+value([ovText('Встреча у входа','Meet at the entrance'),ovTime(p),ovCity(first.city),invite.url].join('\n')),
+    'URL:'+invite.url,'END:VEVENT','END:VCALENDAR'];
+  const blob=new Blob([lines.map(ovICalLine).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'});
+  const anchor=document.createElement('a');
+  anchor.href=URL.createObjectURL(blob);anchor.download='on-view-'+p.when.slice(0,10)+'.ics';
+  const url=anchor.href;
+  anchor.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 /** @param {OnViewQuiz[]} quiz */
 function ovQuizMarkup(quiz){
@@ -50348,7 +50422,7 @@ function ovFieldHash(){
   return 'onview/lens/'+ovSlugs[s.city]+'/'+s.lensId+'/'+s.target+(s.route?'/'+ovEncode(s.route)+(s.guest?'/guest':''):'');
 }
 /** @param {OnViewPlan} p */
-const ovFieldLink=p=>'#onview/lens/'+ovSlugs[ovVenue(p.stops[0]).city]+'/'+p.lensId+'/'+p.stops[1]+'/'+ovEncode(p)+(ovTrip.invite?'/guest':'');
+const ovFieldLink=p=>'#onview/lens/'+ovSlugs[ovVenue(p.stops[0]).city]+'/'+p.lensId+'/'+p.stops[0]+'/'+ovEncode(p)+(ovTrip.invite?'/guest':'');
 /** @param {OnViewVenue} v */
 function ovFieldNote(v){
   const t=ovText;

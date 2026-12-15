@@ -71,6 +71,9 @@ async function audit(){
     await click('.ol-enter');
     await p.waitForSelector('#ol-map:visible');
     assert.equal(await get('#ol-map .ov-locator').count(),3);
+    assert.equal(await get('#ol-place article').getAttribute('data-venue-id'),'msk-pushkin-museum');
+    assert.equal(await get('#ol-map .ow-trail').count(),1);
+    await click('[data-ol-next]');
     assert.equal(await get('#ol-place article').getAttribute('data-venue-id'),'msk-pushkin-gallery');
     await click('[data-ol-step="1"]');
     await click('[data-ol-lens="books"]');
@@ -146,7 +149,7 @@ async function audit(){
       await click('.ol-enter');
       await p.waitForSelector('#ol-jump');
       assert.equal(await get('#ol-list button').count(),n);
-      await click('#ol-map [data-ov-marker]');
+      assert.match(await get('#ol-leg').textContent(),/^1 \//);
       const tasks=[];
       for(let i=0;i<n;i++){
         const ids=await get('[data-ol-task]').evaluateAll(bs=>bs.map(b=>b.dataset.olTask));

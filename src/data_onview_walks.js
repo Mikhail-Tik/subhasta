@@ -124,3 +124,32 @@ const OV_PATHS={
   "ueno":{"via":[0,23],"line":[[139.7756,35.71541],[139.77548,35.71522],[139.77522,35.71535],[139.77516,35.71528],[139.77513,35.71536],[139.77516,35.71561],[139.77507,35.71568],[139.77505,35.71589],[139.775,35.71599],[139.77487,35.71605],[139.77538,35.71682],[139.77543,35.71685],[139.77539,35.71697],[139.77556,35.71718],[139.77555,35.71721],[139.77563,35.71733],[139.77548,35.71742],[139.77561,35.71761],[139.77556,35.71763],[139.77567,35.71777],[139.77599,35.71764],[139.776,35.7176],[139.77641,35.71741],[139.77644,35.71745]]},
   "miass":{"via":[0,26],"line":[[61.40175,55.16833],[61.40201,55.16838],[61.40214,55.16852],[61.40256,55.16857],[61.40296,55.16849],[61.40308,55.16836],[61.40335,55.16827],[61.40332,55.16836],[61.40327,55.16838],[61.40324,55.16885],[61.40226,55.1687],[61.40184,55.16859],[61.40183,55.16851],[61.40159,55.16842],[61.4007,55.16833],[61.4007,55.16829],[61.40061,55.16829],[61.40063,55.16809],[61.40069,55.16804],[61.40067,55.16776],[61.40072,55.16768],[61.40079,55.16767],[61.40079,55.16758],[61.40167,55.1676],[61.40168,55.16752],[61.40174,55.16753],[61.40175,55.16742]]}
 };
+
+// The meeting time belongs to the destination city. A wall clock can skip
+// one hour or repeat it. Only export a time that denotes one instant.
+/** @param {string} city @param {string} civil @returns {number[]} */
+function ovInstants(city,civil){
+  const clock=Date.parse(civil+'Z'),zone=OV_TIME_ZONES[city];
+  if(!zone||!Number.isFinite(clock)||new Date(clock).toISOString().slice(0,16)!==civil)return [];
+  const format=new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  /** @param {number} utc */
+  function local(utc){
+    const fields=Object.fromEntries(format.formatToParts(utc).map(p=>[p.type,p.value]));
+    return Date.UTC(+fields.year,+fields.month-1,+fields.day,+fields.hour,+fields.minute);
+  }
+  const offsets=new Set([clock-86400000,clock,clock+86400000].map(utc=>local(utc)-utc));
+  return [...offsets].map(o=>clock-o).filter(ms=>local(ms)===clock).sort((a,b)=>a-b);
+}
+
+/** RFC 5545, including the leading space in folded continuation lines.
+ * @param {string} line */
+function ovICalLine(line){
+  const encoder=new TextEncoder();
+  let out='',used=0;
+  for(const ch of line){
+    const bytes=encoder.encode(ch).length;
+    if(used+bytes>75){out+='\r\n ';used=1;}
+    out+=ch;used+=bytes;
+  }
+  return out;
+}

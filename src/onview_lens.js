@@ -44,7 +44,7 @@ function ovFieldHash(){
   return 'onview/lens/'+ovSlugs[s.city]+'/'+s.lensId+'/'+s.target+(s.route?'/'+ovEncode(s.route)+(s.guest?'/guest':''):'');
 }
 /** @param {OnViewPlan} p */
-const ovFieldLink=p=>'#onview/lens/'+ovSlugs[ovVenue(p.stops[0]).city]+'/'+p.lensId+'/'+p.stops[1]+'/'+ovEncode(p)+(ovTrip.invite?'/guest':'');
+const ovFieldLink=p=>'#onview/lens/'+ovSlugs[ovVenue(p.stops[0]).city]+'/'+p.lensId+'/'+p.stops[0]+'/'+ovEncode(p)+(ovTrip.invite?'/guest':'');
 /** @param {OnViewVenue} v */
 function ovFieldNote(v){
   const t=ovText;

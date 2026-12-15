@@ -120,6 +120,7 @@ interface OnViewRoute {
   title:OnViewText
 }
 interface OnViewPlan {
+  copyId?:string
   lensId:string
   stops:string[]
   capacity:number
