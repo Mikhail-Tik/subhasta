@@ -30,7 +30,10 @@ async function audit(){
     await nav('onview/russia','.ov-gallery');
     await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
     const instant=new Date();
-    const now=e=>ovStatusAt(e,ovVenueDay(OV_VENUES.find(v=>v.venueId===e.venueId).city,instant))==='current';
+    const now=e=>{
+      const day=ovVenueDay(OV_VENUES.find(v=>v.venueId===e.venueId).city,instant);
+      return !e.bySchedule&&(!e.sessionDates||e.sessionDates.includes(day))&&ovStatusAt(e,day)==='current';
+    };
     const domestic=OV_COLLECTION.filter(w=>['Moscow','Saint Petersburg'].includes(OV_VENUES.find(v=>v.venueId===w.collection.venueId).city)||['Moscow','Saint Petersburg'].includes(w.show?.city));
     assert.equal(await find('.ov-row').count(),domestic.length);
     if(shots)fs.mkdirSync(shots,{recursive:true});
@@ -124,7 +127,11 @@ async function audit(){
       assert.deepEqual(listed,OV_EVENTS.filter(e=>category==='all'||e.category===category).map(e=>e.id).sort());
     }
     await page.selectOption('#ov-event-city','Moscow');
-    await page.fill('#ov-event-search','Береж');
+    await page.fill('#ov-event-day','2026-12-15');
+    assert.equal(await find('[data-ov-programme="msk-ges2-masquerade"]').count(),0);
+    await page.fill('#ov-event-day','2026-12-26');
+    assert.equal(await find('[data-ov-programme="msk-ges2-masquerade"]').count(),1);
+    await click('[data-ov-reset]');
     await page.fill('#ov-event-search','ГЭС-2');
     assert(await find('[data-ov-programme="msk-ges2-after-genre"]').count());
     await page.fill('#ov-event-day','2027-04-26');

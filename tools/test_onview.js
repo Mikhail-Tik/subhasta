@@ -181,3 +181,11 @@ test('a gallery observed on a single date cannot become a perpetual recommendati
   }
   assert(works.length+ON_VIEW.length>=360);
 });
+
+test('programme gaps require dates and comparison links require a museum',()=>{
+  rejectMutation(d=>d.works[0].comparisonUrl='https://example.com/fake');
+  rejectMutation(d=>d.events[0].sessionDates=['2026-01-01']);
+  rejectMutation(d=>d.events.find(e=>e.sessionDates).bySchedule=true);
+  const dance=events.find(e=>e.id==='msk-ges2-masquerade');
+  assert.deepEqual(dance.sessionDates,['2026-12-12','2026-12-26']);
+});

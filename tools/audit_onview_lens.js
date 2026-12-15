@@ -71,6 +71,14 @@ async function audit(){
     await click('.ol-enter');
     await p.waitForSelector('#ol-map:visible');
     assert.equal(await get('#ol-map .ov-locator').count(),3);
+    assert.equal(await get('#ol-place article').getAttribute('data-venue-id'),'msk-pushkin-gallery');
+    await click('[data-ol-step="1"]');
+    await click('[data-ol-lens="books"]');
+    assert.equal(await get('#ol-map .ov-locator').count(),3);
+    assert.equal(await get('#ol-place article').getAttribute('data-venue-id'),'msk-ges-2');
+    await click('#ol-geo');
+    await p.waitForFunction(()=>document.querySelector('#ol-mode').textContent.includes('GPS'));
+    assert.equal(await get('#ol-place article').getAttribute('data-venue-id'),'msk-ges-2');
     await click('#ol-map [data-ov-marker="msk-ges-2"]');
     assert.equal(await get('#ol-place article').getAttribute('data-venue-id'),'msk-ges-2');
     await p.evaluate(()=>window.delayed=true);

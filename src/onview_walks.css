@@ -107,3 +107,15 @@
 #ov-buildings .ov-venues button{min-height:64px}
 @media(max-width:800px){#ov-buildings .ov-venues{max-height:290px}}
 #v-onview .ov-schedule-note{font:14px/1.45 var(--ui);margin:18px 0 0;color:var(--ink2)}
+.ow-jumps,.ow-attend{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 0}
+.ow-attend span{flex:1 1 120px;font:14px/1.4 var(--ui)}
+.ow-attend button{min-width:42px}
+.ow-attend output,.ow-quiz output{font:14px var(--mono)}
+.ow-jumps button{padding:6px 10px;color:var(--gilt);border:0;border-bottom:1px solid var(--rule2);background:none}
+.ow-question{display:grid;grid-template-columns:1fr 1fr;gap:22px;border-top:1px solid var(--rule2);padding:18px 0}
+.ow-question h4{font:normal 22px/1.3 var(--read);margin:8px 0}
+.ow-question button,.ow-question a{margin:0 8px 8px 0;font:15px/1.4 var(--ui)}
+.ow-question button[aria-pressed=true]{box-shadow:inset 0 -3px var(--gilt)}
+.ow-question .right{color:var(--verd)}
+#v-onview .ow-quiz>p{margin:18px 0}
+@media(max-width:680px){.ow-question{grid-template-columns:1fr;gap:8px}.ow-quiz{font-size:17px}}

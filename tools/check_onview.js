@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const source = ['data_onview.js','data_onview_museums.js','data_onview_walks.js','data_onview_foot.js'].map(f=>fs.readFileSync(path.join(__dirname,'../src',f),'utf8')).join('\n');
-const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt, OV_LENSES, OV_WALKS, OV_FOOT } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt,OV_LENSES,OV_WALKS,OV_FOOT})');
+const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt, OV_QUIZZES, OV_LENSES, OV_WALKS, OV_FOOT } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt,OV_QUIZZES,OV_LENSES,OV_WALKS,OV_FOOT})');
 
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s))
@@ -140,6 +140,7 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
       assert(nonempty(m.inventory),id+' inventory');
       unique(objects,m.venueId+'/'+m.inventory,'inventory');
     }
+    if(w.comparisonUrl!==undefined)institutional(w.comparisonUrl);
     institutional(m.url);
     unique(sources,m.url,'catalogue entry');
     if(m.extraUrl!==undefined)link(m.extraUrl);
@@ -173,6 +174,11 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     assert(!['lat','lon','address','city'].some(k=>k in e),e.id+' use the venue address');
     assert(['exhibition','premiere','date','lecture','auction','performance','concert','tour','workshop'].includes(e.category),e.id+' event category');
     bilingual(e.title,e.id);dates(e,e.id);
+    if(e.bySchedule!==undefined)assert(e.bySchedule===true&&!e.sessionDates,e.id+' schedule');
+    if(e.sessionDates!==undefined){
+      const days=e.sessionDates;
+      assert(Array.isArray(days)&&days.length>=2&&days[0]===e.from&&days.at(-1)===e.to&&days.every((d,i)=>isDay(d)&&(!i||d>days[i-1])),e.id+' session dates');
+    }
     institutional(e.url,programmeHosts);
     if(e.dateUrl!==undefined){institutional(e.dateUrl,programmeHosts);assert(e.dateUrl!==e.url,e.id+' duplicate date URL');}
     unique(programmes,[e.venueId,e.from,e.title[0]].join('|'),'event');
@@ -183,6 +189,14 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
   }
 }
 function validateWalks(routes=OV_WALKS,lenses=OV_LENSES,foot=OV_FOOT){
+  const workIds=new Set([...ON_VIEW,...OV_COLLECTION].map(w=>w.id));
+  for(const [route,qs] of Object.entries(OV_QUIZZES)){
+    assert(OV_WALKS.some(r=>r.routeId===route)&&qs.length===3,'quiz route');
+    for(const q of qs){
+      assert(q.works.length&&q.works.every(id=>workIds.has(id)),'quiz evidence');
+      assert(q.choices.length>=2&&q.choices[q.correct]&&[q.question,q.why,...q.choices].every(p=>p.length===2&&p.every(nonempty)),'quiz answers');
+    }
+  }
   const buildings=new Map(OV_VENUES.map(v=>[v.venueId,v.city]));
   const ids=new Set();
   const pair=p=>Array.isArray(p)&&p.length===2&&p.every(nonempty);

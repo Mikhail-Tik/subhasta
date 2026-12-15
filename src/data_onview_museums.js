@@ -17170,7 +17170,19 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "sessionDates": [
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-10",
+      "2026-12-19"
+    ]
   },
   {
     "id": "maslyaev-art-system-lecture",
@@ -20510,7 +20522,8 @@ const OV_EVENTS=[
     "from": "2026-12-12",
     "to": "2027-01-30",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "bySchedule": true
   },
   {
     "id": "msk-ges2-tree",
@@ -20558,7 +20571,12 @@ const OV_EVENTS=[
     "from": "2026-12-04",
     "to": "2026-12-18",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "sessionDates": [
+      "2026-12-04",
+      "2026-12-11",
+      "2026-12-18"
+    ]
   },
   {
     "id": "msk-ges2-lost",
@@ -20582,7 +20600,8 @@ const OV_EVENTS=[
     "from": "2026-11-20",
     "to": "2026-12-29",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "bySchedule": true
   },
   {
     "id": "msk-ges2-masquerade",
@@ -20606,7 +20625,11 @@ const OV_EVENTS=[
     "from": "2026-12-12",
     "to": "2026-12-26",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "sessionDates": [
+      "2026-12-12",
+      "2026-12-26"
+    ]
   },
   {
     "id": "msk-ges2-cleaning",
@@ -20630,7 +20653,8 @@ const OV_EVENTS=[
     "from": "2026-12-07",
     "to": "2027-04-04",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "bySchedule": true
   },
   {
     "id": "msk-ges2-attention",
@@ -20654,7 +20678,8 @@ const OV_EVENTS=[
     "from": "2026-12-05",
     "to": "2027-04-17",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "bySchedule": true
   },
   {
     "id": "msk-ges2-seventh",
@@ -20678,7 +20703,8 @@ const OV_EVENTS=[
     "from": "2026-11-20",
     "to": "2027-01-29",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "bySchedule": true
   },
   {
     "id": "msk-garage-forms",
@@ -20702,7 +20728,8 @@ const OV_EVENTS=[
     "from": "2026-12-19",
     "to": "2027-01-10",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "bySchedule": true
   },
   {
     "id": "msk-garage-paper",
@@ -20726,7 +20753,8 @@ const OV_EVENTS=[
     "from": "2026-05-23",
     "to": "2026-12-25",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "bySchedule": true
   },
   {
     "id": "msk-garage-jam",
@@ -20750,7 +20778,12 @@ const OV_EVENTS=[
     "from": "2027-01-17",
     "to": "2027-02-07",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "sessionDates": [
+      "2027-01-17",
+      "2027-01-24",
+      "2027-02-07"
+    ]
   },
   {
     "id": "msk-garage-rowe",
@@ -23048,7 +23081,8 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "bySchedule": true
   },
   {
     "id": "spb-karplus",

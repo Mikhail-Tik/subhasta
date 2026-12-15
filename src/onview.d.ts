@@ -93,6 +93,8 @@ interface OnViewEvent {
   venueId:string
   category:'exhibition'|'premiere'|'auction'|'date'|'lecture'|'performance'|'concert'|'tour'|'workshop'
   dateUrl?:string
+  sessionDates?:string[]
+  bySchedule?:true
   title:OnViewText
   from:string
   to:string
@@ -129,4 +131,11 @@ interface OnViewBridge {
   venueId:string
   lat:number
   lon:number
+}
+interface OnViewQuiz {
+  works:string[]
+  question:OnViewText
+  choices:OnViewText[]
+  correct:number
+  why:OnViewText
 }
