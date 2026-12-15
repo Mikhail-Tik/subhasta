@@ -46,6 +46,14 @@ function samples(){
     plans.push({code,ids:[e.id]});
     seen.add(e.id);
   }
+  // Include programmes before the winter break and the final January session.
+  const local=OV_EVENTS.filter(e=>e.venueId==='ekb-yeltsin'&&questions.has(e.id));
+  for(const e of local){
+    if(seen.has(e.id))continue;
+    const code='ekb-yeltsin.ekb-fine-arts~art~4~'+e.from+'T09:30~~p1:'+e.id;
+    plans.push({code,ids:[e.id]});
+    seen.add(e.id);
+  }
   return plans;
 }
 async function audit(){
@@ -149,6 +157,10 @@ async function audit(){
           if(id==='chel-carmen'&&process.env.OV_SHOTS){
             require('node:fs').mkdirSync(process.env.OV_SHOTS,{recursive:true});
             await get('[data-selected-event="chel-carmen"]').screenshot({path:process.env.OV_SHOTS+'/carmen-'+lang+'.jpg',quality:93});
+          }
+          if(id==='ekb-clown-cabaret'&&process.env.OV_SHOTS){
+            require('node:fs').mkdirSync(process.env.OV_SHOTS,{recursive:true});
+            await get('[data-selected-event="ekb-clown-cabaret"]').screenshot({path:process.env.OV_SHOTS+'/ekb-clown-'+lang+'.jpg',quality:93});
           }
           const q=questions.get(id);
           assert(q,id);

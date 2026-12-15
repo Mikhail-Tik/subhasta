@@ -66957,6 +66957,1338 @@ const OV_EVENTS=[
         "18:00"
       ]
     }
+  },
+  {
+    "id": "ekb-clown-cabaret",
+    "venueId": "ekb-yeltsin",
+    "category": "performance",
+    "title": [
+      "Клоунское кабаре «Да. Мы.»",
+      "Yes. We. A Clown Cabaret"
+    ],
+    "to": "2026-12-18",
+    "url": "https://yeltsin.ru/affair/klounskoe-kabare-da-my/?id=56594",
+    "description": [
+      [
+        "Три месяца участницы Клуба Старших осваивали пантомиму и театральную клоунаду. Вместе с Полей Ладиной и Сашей Султановым они собрали из своих номеров первое кабаре.",
+        "Members of the Seniors’ Club spent three months practising mime and theatrical clowning. They put together their first cabaret with Polya Ladina and Sasha Sultanov."
+      ],
+      [
+        "В программе есть и песни, и танцы. Попробуйте заметить момент, когда один жест заменяет целую реплику. Кабаре для зрителей от 18 лет пройдёт в аудитории 603. Нужна регистрация.",
+        "Songs and dances share the bill. Watch for the moment a single gesture does the work of a whole line of dialogue. The cabaret takes place in Room 603. Registration is required. Ages 18 and up."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-18": [
+        "18:30"
+      ]
+    },
+    "finishes": {
+      "2026-12-18": {
+        "18:30": {
+          "at": "20:00",
+          "url": "https://yeltsin.ru/affair/klounskoe-kabare-da-my/?id=56594"
+        }
+      }
+    },
+    "from": "2026-12-18"
+  },
+  {
+    "id": "ekb-architecture-code",
+    "venueId": "ekb-yeltsin",
+    "category": "workshop",
+    "title": [
+      "Архитектурный код · Цвет",
+      "The Architectural Code · Colour"
+    ],
+    "to": "2026-12-19",
+    "url": "https://yeltsin.ru/affair/arhitekturnyj-kod/?id=56478",
+    "description": [
+      [
+        "Занятие 19 декабря в Детском центре посвящено цвету. На курсе архитектуры и макетирования дети от восьми до двенадцати лет сделают новогодний адвент-календарь.",
+        "The children’s centre explores colour on 19 December. In this architecture and model-making class, children aged eight to twelve make a New Year advent calendar."
+      ],
+      [
+        "Попробуйте с помощью цвета подсказать, в каком порядке открывать окошки. Проверьте на друге, можно ли прочитать ваш замысел без цифр.",
+        "Try using colour to suggest the order in which the windows should open. Ask a friend to read your design without the numbers."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "12:00"
+      ]
+    },
+    "finishes": {
+      "2026-12-19": {
+        "12:00": {
+          "at": "13:00",
+          "url": "https://yeltsin.ru/affair/arhitekturnyj-kod/?id=56478"
+        }
+      }
+    },
+    "from": "2026-12-19"
+  },
+  {
+    "id": "ekb-sandarina",
+    "venueId": "ekb-yeltsin",
+    "category": "auction",
+    "title": [
+      "«САНДАРИНА». Маркет новогодних подарков",
+      "Sandarina New Year Gift Market"
+    ],
+    "to": "2026-12-20",
+    "url": "https://yeltsin.ru/affair/sandarina-market-novogodnih-podarkov/?id=56576",
+    "description": [
+      [
+        "Более ста марок соберутся на два дня в атриуме Ельцин Центра. Рядом с посудой ручной работы и домашним текстилем ищите ёлочные игрушки, свечи и украшения.",
+        "More than a hundred brands will fill the Yeltsin Center atrium for two days. Look for tree ornaments, candles and jewellery alongside handmade tableware and home textiles."
+      ],
+      [
+        "Сравните две вещи с похожим узором из разных материалов. Как рисунок меняется на ткани и на изгибе чашки? Вход свободный.",
+        "Try comparing a pattern across two materials. How does it change from a flat piece of fabric to the curve of a cup? Admission is free."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "12:00"
+      ],
+      "2026-12-20": [
+        "11:00"
+      ]
+    },
+    "finishes": {
+      "2026-12-19": {
+        "12:00": {
+          "at": "22:00",
+          "url": "https://yeltsin.ru/affair/sandarina-market-novogodnih-podarkov/?id=56576"
+        }
+      },
+      "2026-12-20": {
+        "11:00": {
+          "at": "21:00",
+          "url": "https://yeltsin.ru/affair/sandarina-market-novogodnih-podarkov/?id=56576"
+        }
+      }
+    },
+    "from": "2026-12-19",
+    "sessionDates": [
+      "2026-12-19",
+      "2026-12-20"
+    ]
+  },
+  {
+    "id": "ekb-clay-wonders",
+    "venueId": "ekb-yeltsin",
+    "category": "workshop",
+    "title": [
+      "Мастерская глиняных чудес",
+      "Clay Wonders Workshop"
+    ],
+    "to": "2026-12-20",
+    "url": "https://yeltsin.ru/affair/masterskaya-glinyanyh-chudes/?id=56485",
+    "description": [
+      [
+        "В Детском центре участники осваивают ручную лепку. Каждый придумывает и лепит собственную вещь под руководством мастерицы.",
+        "At the children’s centre, a ceramics teacher introduces hand-building techniques. Each participant designs and shapes an object of their own."
+      ],
+      [
+        "Работы можно будет забрать после обжига в муфельной печи. Детям младше шести лет понадобится сопровождение родителей.",
+        "The pieces will be ready for collection after firing in a muffle kiln. Children under six must be accompanied by a parent."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "13:30"
+      ],
+      "2026-12-20": [
+        "12:30"
+      ]
+    },
+    "finishes": {
+      "2026-12-19": {
+        "13:30": {
+          "at": "14:15",
+          "url": "https://yeltsin.ru/affair/masterskaya-glinyanyh-chudes/?id=56485"
+        }
+      },
+      "2026-12-20": {
+        "12:30": {
+          "at": "13:15",
+          "url": "https://yeltsin.ru/affair/masterskaya-glinyanyh-chudes/?id=56485"
+        }
+      }
+    },
+    "from": "2026-12-19",
+    "sessionDates": [
+      "2026-12-19",
+      "2026-12-20"
+    ]
+  },
+  {
+    "id": "ekb-holiday-melodies",
+    "venueId": "ekb-yeltsin",
+    "category": "tour",
+    "title": [
+      "Интерактивная экскурсия «Новогодние мелодии»",
+      "New Year Melodies · Interactive Tour"
+    ],
+    "to": "2027-01-05",
+    "url": "https://yeltsin.ru/affair/interaktivnaya-ekskursiya-novogodnie-melodii/?id=56351",
+    "description": [
+      [
+        "От рождественских гимнов и колядок экскурсия ведёт к советским новогодним песням. Ребята узнают, как кино и телевидение помогли этим мелодиям стать частью праздника.",
+        "The tour moves from Christmas hymns and carols to Soviet New Year songs. Children discover how film and television made these tunes part of the festivities."
+      ],
+      [
+        "В конце участники послушают виниловые пластинки и нарисуют свои обложки для песен. Музей рекомендует программу детям восьми–двенадцати лет.",
+        "At the end, participants listen to vinyl records and draw their own sleeves for the songs. The museum recommends the tour for ages eight to twelve."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "14:30"
+      ],
+      "2027-01-02": [
+        "13:00"
+      ],
+      "2027-01-05": [
+        "13:00"
+      ]
+    },
+    "finishes": {
+      "2026-12-19": {
+        "14:30": {
+          "at": "16:00",
+          "url": "https://yeltsin.ru/affair/interaktivnaya-ekskursiya-novogodnie-melodii/?id=56351"
+        }
+      },
+      "2027-01-02": {
+        "13:00": {
+          "at": "14:30",
+          "url": "https://yeltsin.ru/affair/interaktivnaya-ekskursiya-novogodnie-melodii/?id=56351"
+        }
+      },
+      "2027-01-05": {
+        "13:00": {
+          "at": "14:30",
+          "url": "https://yeltsin.ru/affair/interaktivnaya-ekskursiya-novogodnie-melodii/?id=56351"
+        }
+      }
+    },
+    "from": "2026-12-19",
+    "sessionDates": [
+      "2026-12-19",
+      "2027-01-02",
+      "2027-01-05"
+    ]
+  },
+  {
+    "id": "ekb-artist-path",
+    "venueId": "ekb-yeltsin",
+    "category": "workshop",
+    "title": [
+      "Путь художника · Дед Мороз, выходи!",
+      "The Artist’s Path · A Portrait of Father Frost"
+    ],
+    "to": "2026-12-19",
+    "url": "https://yeltsin.ru/affair/put-hudozhnika/?id=56487",
+    "description": [
+      [
+        "Тема встречи 19 декабря на курсе «Путь художника» — портрет Деда Мороза. В Детском центре его сделают в смешанной технике.",
+        "The 19 December session of The Artist’s Path takes Father Frost as its portrait subject. Young artists at the children’s centre will work in mixed media."
+      ],
+      [
+        "Участники вырежут, раскрасят и склеят детали, чтобы портрет стал объёмным. Решите, какой фрагмент должен первым выступить из плоскости листа.",
+        "Participants cut, colour and glue separate parts to build a portrait in relief. Decide which feature should stand furthest out from the page."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "15:00"
+      ]
+    },
+    "finishes": {
+      "2026-12-19": {
+        "15:00": {
+          "at": "15:55",
+          "url": "https://yeltsin.ru/affair/put-hudozhnika/?id=56487"
+        }
+      }
+    },
+    "from": "2026-12-19"
+  },
+  {
+    "id": "ekb-monologues",
+    "venueId": "ekb-yeltsin",
+    "category": "workshop",
+    "title": [
+      "В смысле. Монология",
+      "Finding Your Voice · Monologues"
+    ],
+    "to": "2026-12-26",
+    "url": "https://yeltsin.ru/affair/v-smysle-monologiya/?id=56513",
+    "description": [
+      [
+        "На курсе сценической речи для подростков школьное сочинение, эссе или личная история могут стать монологом. Как удержать внимание с первой фразы?",
+        "A stage speech course for teenagers turns school essays and personal stories into monologues. How do you hold an audience’s attention from the very first line?"
+      ],
+      [
+        "19 декабря ребята репетируют рождественские монологи. Через неделю, 26 декабря, они выступят перед слушателями и обменяются любимыми произведениями.",
+        "On 19 December the group rehearses Christmas monologues. A week later, on 26 December, the teenagers perform for an audience and share favourite works."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "15:00"
+      ],
+      "2026-12-26": [
+        "15:00"
+      ]
+    },
+    "finishes": {
+      "2026-12-19": {
+        "15:00": {
+          "at": "16:30",
+          "url": "https://yeltsin.ru/affair/v-smysle-monologiya/?id=56513"
+        }
+      },
+      "2026-12-26": {
+        "15:00": {
+          "at": "16:30",
+          "url": "https://yeltsin.ru/affair/v-smysle-monologiya/?id=56513"
+        }
+      }
+    },
+    "from": "2026-12-19",
+    "sessionDates": [
+      "2026-12-19",
+      "2026-12-26"
+    ]
+  },
+  {
+    "id": "ekb-bridget-jones",
+    "venueId": "ekb-yeltsin",
+    "category": "performance",
+    "title": [
+      "Дневник Бриджит Джонс. Специальный показ",
+      "Bridget Jones’s Diary · Special Screening"
+    ],
+    "to": "2026-12-19",
+    "url": "https://yeltsin.ru/affair/dnevnik-bridzhit-dzhons-specialnyj-pokaz/?id=56564",
+    "description": [
+      [
+        "Перед сеансом Елена Родионова, Алина Черныш и Лиза Журавлёва обсудят четверть века экранной истории Бриджит Джонс. Фильм Шэрон Магуайр 2001 года покажут на английском с русскими субтитрами.",
+        "Elena Rodionova, Alina Chernysh and Liza Zhuravlyova will mark 25 years of Bridget Jones on screen with a talk before the film. Sharon Maguire’s 2001 comedy screens in English with Russian subtitles."
+      ],
+      [
+        "В основе комедии с Рене Зеллвегер лежит роман Хелен Филдинг. Прислушайтесь к голосу героини и сравните её дневниковые записи с тем, что видит зритель. Сеанс для зрителей от 18 лет.",
+        "Renée Zellweger plays the heroine of Helen Fielding’s novel. Listen to the voice-over and compare the diary entries with what the camera shows. The screening is for ages 18 and up."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "18:00"
+      ]
+    },
+    "finishes": {
+      "2026-12-19": {
+        "18:00": {
+          "at": "21:00",
+          "url": "https://yeltsin.ru/affair/dnevnik-bridzhit-dzhons-specialnyj-pokaz/?id=56564"
+        }
+      }
+    },
+    "from": "2026-12-19"
+  },
+  {
+    "id": "ekb-inventing-traditions",
+    "venueId": "ekb-yeltsin",
+    "category": "lecture",
+    "title": [
+      "Марьяна Архипова. Новый год: как изобретают традиции",
+      "Maryana Arkhipova · How New Year Traditions Are Invented"
+    ],
+    "to": "2026-12-22",
+    "url": "https://yeltsin.ru/affair/maryana-arhipova-novyj-god-kak-izobretayut-tradicii/",
+    "description": [
+      [
+        "Историк Марьяна Архипова проследит, как менялся праздник после указа Петра I 1699 года и календарной реформы 1918 года. У старого Нового года и у ёлки разные истории.",
+        "Historian Maryana Arkhipova traces the holiday through Peter I’s decree of 1699 and the calendar reform of 1918. Old New Year and the festive tree each have a history of their own."
+      ],
+      [
+        "В XIX веке ёлку наряжали к Рождеству. В середине 1930-х она вернулась после запрета уже как новогодняя. Какие приметы обеих традиций сохранились в вашей семье?",
+        "In the nineteenth century the tree was decorated for Christmas. When the ban ended in the mid-1930s, it returned as a New Year tree. Which traces of each tradition survive in your family?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-22": [
+        "19:00"
+      ]
+    },
+    "finishes": {
+      "2026-12-22": {
+        "19:00": {
+          "at": "21:00",
+          "url": "https://yeltsin.ru/affair/maryana-arhipova-novyj-god-kak-izobretayut-tradicii/"
+        }
+      }
+    },
+    "from": "2026-12-22"
+  },
+  {
+    "id": "ekb-accidental-discoveries",
+    "venueId": "ekb-yeltsin",
+    "category": "lecture",
+    "title": [
+      "Алексей Паевский. Открытия по ошибке. Как случайности меняли науку",
+      "Alexey Paevsky · How Accidents Changed Science"
+    ],
+    "to": "2026-12-24",
+    "url": "https://yeltsin.ru/affair/aleksej-paevskij-otkrytiya-po-oshibke-kak-sluchajnosti-menyali-nauku/",
+    "description": [
+      [
+        "Алексей Паевский сопоставит три истории научных открытий. В одной из них Анри Беккерель обнаружил след солей урана на фотопластинке, которую защитили от света.",
+        "Alexey Paevsky brings together three stories of discovery. In one, Henri Becquerel found a mark left by uranium salts on a photographic plate shielded from light."
+      ],
+      [
+        "В двух других историях подсказками стали плесень в лабораторной чашке и шум радиоантенны. Попробуйте угадать, какой из этих следов привёл учёных к реликтовому излучению.",
+        "In the other two stories, the clues were mould in a laboratory dish and noise from a radio antenna. Which clue led researchers to the cosmic microwave background?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-24": [
+        "19:00"
+      ]
+    },
+    "finishes": {
+      "2026-12-24": {
+        "19:00": {
+          "at": "21:00",
+          "url": "https://yeltsin.ru/affair/aleksej-paevskij-otkrytiya-po-oshibke-kak-sluchajnosti-menyali-nauku/"
+        }
+      }
+    },
+    "from": "2026-12-24"
+  },
+  {
+    "id": "ekb-nutcracker-secret",
+    "venueId": "ekb-yeltsin",
+    "category": "workshop",
+    "title": [
+      "С мира по сказке · Секрет Щелкунчика",
+      "Tales from Around the World · The Nutcracker’s Secret"
+    ],
+    "to": "2026-12-26",
+    "url": "https://yeltsin.ru/affair/s-mira-po-skazke/?id=55966",
+    "description": [
+      [
+        "Встреча 26 декабря в цикле «С мира по сказке» посвящена Германии. Детям от шести до десяти лет предлагают вспомнить Мари и победителя Мышиного короля.",
+        "The 26 December session of Tales from Around the World turns to Germany. Children aged six to ten revisit Marie and the hero who defeats the Mouse King."
+      ],
+      [
+        "Рядом со сказкой в программе звучит имя Чайковского. Вспомните одну мелодию из «Щелкунчика» и попробуйте передать её характер рисунком.",
+        "The programme pairs the tale with Tchaikovsky. Think of a tune from The Nutcracker and try to capture its character in a drawing."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-26": [
+        "11:00"
+      ]
+    },
+    "finishes": {
+      "2026-12-26": {
+        "11:00": {
+          "at": "12:00",
+          "url": "https://yeltsin.ru/affair/s-mira-po-skazke/?id=55966"
+        }
+      }
+    },
+    "from": "2026-12-26"
+  },
+  {
+    "id": "ekb-nureyev-nutcracker",
+    "venueId": "ekb-yeltsin",
+    "category": "performance",
+    "title": [
+      "Нуреев: Щелкунчик. Theatre HD",
+      "Nureyev’s Nutcracker · Theatre HD"
+    ],
+    "to": "2027-01-09",
+    "url": "https://yeltsin.ru/affair/nureev-shelkunchik-theatrehd/",
+    "description": [
+      [
+        "В кинозале показывают австрийскую запись «Щелкунчика» 2012 года с Людмилой Коноваловой и Владимиром Шишовым. В основе спектакля лежит парижская редакция Рудольфа Нуреева 1985 года.",
+        "The cinema screens a 2012 Austrian recording of The Nutcracker with Liudmila Konovalova and Vladimir Shishov. The production draws on Rudolf Nureyev’s 1985 Paris version."
+      ],
+      [
+        "Художник Николас Георгиадис изменил привычные пропорции сказочного мира Гофмана. Понаблюдайте, как декорации передают тревогу до появления опасности.",
+        "Designer Nicholas Georgiadis plays with scale in Hoffmann’s fairy-tale world. Look for ways the scenery hints at danger before it arrives."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-26": [
+        "12:00"
+      ],
+      "2027-01-09": [
+        "13:00"
+      ]
+    },
+    "finishes": {
+      "2026-12-26": {
+        "12:00": {
+          "at": "13:50",
+          "url": "https://yeltsin.ru/affair/nureev-shelkunchik-theatrehd/"
+        }
+      },
+      "2027-01-09": {
+        "13:00": {
+          "at": "14:50",
+          "url": "https://yeltsin.ru/affair/nureev-shelkunchik-theatrehd/"
+        }
+      }
+    },
+    "from": "2026-12-26",
+    "sessionDates": [
+      "2026-12-26",
+      "2027-01-09"
+    ]
+  },
+  {
+    "id": "ekb-little-gifts",
+    "venueId": "ekb-yeltsin",
+    "category": "tour",
+    "title": [
+      "Большая история маленьких подарков",
+      "The Big Story of Little Gifts"
+    ],
+    "to": "2027-01-30",
+    "url": "https://yeltsin.ru/affair/bolshaya-istoriya-malenkih-podarkov/?id=56371",
+    "description": [
+      [
+        "Экскурсия по выставке «Под ёлкой» посвящена новогодним подаркам в России XX века. Группа собирается в фойе Музея Бориса Ельцина.",
+        "A tour of Under the Tree follows the history of New Year gifts in twentieth-century Russia. The group meets in the foyer of the Boris Yeltsin Museum."
+      ],
+      [
+        "Как с помощью подарка воспитывали детей и вели агитацию? Попробуйте отделить замысел дарителя от того, о чём мог мечтать ребёнок в годы дефицита.",
+        "How could a gift serve both education and propaganda? Compare the giver’s intentions with what a child might have wished for in times of shortage."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-26": [
+        "14:00"
+      ],
+      "2027-01-02": [
+        "14:00",
+        "16:00"
+      ],
+      "2027-01-03": [
+        "14:00",
+        "16:00"
+      ],
+      "2027-01-04": [
+        "16:00"
+      ],
+      "2027-01-05": [
+        "16:00"
+      ],
+      "2027-01-06": [
+        "16:00"
+      ],
+      "2027-01-07": [
+        "14:00",
+        "16:00"
+      ],
+      "2027-01-08": [
+        "14:00",
+        "16:00"
+      ],
+      "2027-01-09": [
+        "14:00",
+        "16:00"
+      ],
+      "2027-01-30": [
+        "14:00"
+      ]
+    },
+    "finishes": {
+      "2026-12-26": {
+        "14:00": {
+          "at": "15:30",
+          "url": "https://yeltsin.ru/affair/bolshaya-istoriya-malenkih-podarkov/?id=56371"
+        }
+      },
+      "2027-01-02": {
+        "14:00": {
+          "at": "15:30",
+          "url": "https://yeltsin.ru/affair/bolshaya-istoriya-malenkih-podarkov/?id=56371"
+        },
+        "16:00": {
+          "at": "17:30",
+          "url": "https://yeltsin.ru/affair/bolshaya-istoriya-malenkih-podarkov/?id=56371"
+        }
+      },
+      "2027-01-03": {
+        "14:00": {
+          "at": "15:30",
+          "url": "https://yeltsin.ru/affair/bolshaya-istoriya-malenkih-podarkov/?id=56371"
+        },
+        "16:00": {
+          "at": "17:30",
+          "url": "https://yeltsin.ru/affair/bolshaya-istoriya-malenkih-podarkov/?id=56371"
+        }
+      },
+      "2027-01-04": {
+        "16:00": {
+          "at": "17:30",
+          "url": "https://yeltsin.ru/affair/bolshaya-istoriya-malenkih-podarkov/?id=56371"
+        }
+      },
+      "2027-01-05": {
+        "16:00": {
+          "at": "17:30",
+          "url": "https://yeltsin.ru/affair/bolshaya-istoriya-malenkih-podarkov/?id=56371"
+        }
+      },
+      "2027-01-06": {
+        "16:00": {
+          "at": "17:30",
+          "url": "https://yeltsin.ru/affair/bolshaya-istoriya-malenkih-podarkov/?id=56371"
+        }
+      },
+      "2027-01-07": {
+        "14:00": {
+          "at": "15:30",
+          "url": "https://yeltsin.ru/affair/bolshaya-istoriya-malenkih-podarkov/?id=56371"
+        },
+        "16:00": {
+          "at": "17:30",
+          "url": "https://yeltsin.ru/affair/bolshaya-istoriya-malenkih-podarkov/?id=56371"
+        }
+      },
+      "2027-01-08": {
+        "14:00": {
+          "at": "15:30",
+          "url": "https://yeltsin.ru/affair/bolshaya-istoriya-malenkih-podarkov/?id=56371"
+        },
+        "16:00": {
+          "at": "17:30",
+          "url": "https://yeltsin.ru/affair/bolshaya-istoriya-malenkih-podarkov/?id=56371"
+        }
+      },
+      "2027-01-09": {
+        "14:00": {
+          "at": "15:30",
+          "url": "https://yeltsin.ru/affair/bolshaya-istoriya-malenkih-podarkov/?id=56371"
+        },
+        "16:00": {
+          "at": "17:30",
+          "url": "https://yeltsin.ru/affair/bolshaya-istoriya-malenkih-podarkov/?id=56371"
+        }
+      },
+      "2027-01-30": {
+        "14:00": {
+          "at": "15:00",
+          "url": "https://yeltsin.ru/affair/bolshaya-istoriya-malenkih-podarkov/?id=56371"
+        }
+      }
+    },
+    "from": "2026-12-26",
+    "sessionDates": [
+      "2026-12-26",
+      "2027-01-02",
+      "2027-01-03",
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-07",
+      "2027-01-08",
+      "2027-01-09",
+      "2027-01-30"
+    ]
+  },
+  {
+    "id": "ekb-keeper-lantern",
+    "venueId": "ekb-yeltsin",
+    "category": "tour",
+    "title": [
+      "Экскурсия-сказка «Новогодний переполох»",
+      "New Year Mix-up · A Storytelling Tour"
+    ],
+    "to": "2027-01-07",
+    "url": "https://yeltsin.ru/affair/ekskursiya-skazka-novogodnij-perepoloh/?id=56340",
+    "description": [
+      [
+        "На экскурсии дети помогают Хранителю найти дом для новых экспонатов. По пути они узнают, как в музее заботятся о вещах из прошлого.",
+        "On this storytelling tour children help the Keeper find a home for new exhibits. Along the way they discover how a museum cares for objects from the past."
+      ],
+      [
+        "Путь освещает волшебный фонарь Хранителя. В мастерской каждый сделает собственный фонарь. Программа рассчитана на детей от четырёх до семи лет.",
+        "The Keeper’s magic lantern lights the way. In the workshop each child makes a lantern of their own. The tour is designed for ages four to seven."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-26": [
+        "14:30"
+      ],
+      "2027-01-02": [
+        "11:00"
+      ],
+      "2027-01-03": [
+        "11:00"
+      ],
+      "2027-01-04": [
+        "11:00"
+      ],
+      "2027-01-05": [
+        "11:00"
+      ],
+      "2027-01-07": [
+        "11:00"
+      ]
+    },
+    "finishes": {
+      "2026-12-26": {
+        "14:30": {
+          "at": "15:30",
+          "url": "https://yeltsin.ru/affair/ekskursiya-skazka-novogodnij-perepoloh/?id=56340"
+        }
+      },
+      "2027-01-02": {
+        "11:00": {
+          "at": "12:00",
+          "url": "https://yeltsin.ru/affair/ekskursiya-skazka-novogodnij-perepoloh/?id=56340"
+        }
+      },
+      "2027-01-03": {
+        "11:00": {
+          "at": "12:00",
+          "url": "https://yeltsin.ru/affair/ekskursiya-skazka-novogodnij-perepoloh/?id=56340"
+        }
+      },
+      "2027-01-04": {
+        "11:00": {
+          "at": "12:00",
+          "url": "https://yeltsin.ru/affair/ekskursiya-skazka-novogodnij-perepoloh/?id=56340"
+        }
+      },
+      "2027-01-05": {
+        "11:00": {
+          "at": "12:00",
+          "url": "https://yeltsin.ru/affair/ekskursiya-skazka-novogodnij-perepoloh/?id=56340"
+        }
+      },
+      "2027-01-07": {
+        "11:00": {
+          "at": "12:00",
+          "url": "https://yeltsin.ru/affair/ekskursiya-skazka-novogodnij-perepoloh/?id=56340"
+        }
+      }
+    },
+    "from": "2026-12-26",
+    "sessionDates": [
+      "2026-12-26",
+      "2027-01-02",
+      "2027-01-03",
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-07"
+    ]
+  },
+  {
+    "id": "ekb-miracle-under-tree",
+    "venueId": "ekb-yeltsin",
+    "category": "tour",
+    "title": [
+      "Интерактивная экскурсия «Чудо под ёлкой»",
+      "A Miracle Under the Tree · Interactive Tour"
+    ],
+    "to": "2027-01-08",
+    "url": "https://yeltsin.ru/affair/interaktivnaya-ekskursiya-chudo-pod-yolkoj/?id=56356",
+    "description": [
+      [
+        "Бумажные открытки, самодельные гирлянды и игрушки помогают проследить, как в XX веке менялись новогодние подарки. Экскурсия рассчитана на детей от восьми до двенадцати лет.",
+        "Paper cards, homemade garlands and toys help trace the changing fashions in New Year gifts over the twentieth century. The tour is designed for ages eight to twelve."
+      ],
+      [
+        "В финале участники сделают новогодний фотоальбом. Какую вещь со старой семейной фотографии вы узнали бы среди музейных предметов?",
+        "Participants finish by making a New Year photo album. Which object from an old family photograph would you recognise among the museum pieces?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-27": [
+        "14:30"
+      ],
+      "2027-01-03": [
+        "13:00"
+      ],
+      "2027-01-04": [
+        "13:00"
+      ],
+      "2027-01-06": [
+        "13:00"
+      ],
+      "2027-01-08": [
+        "13:00"
+      ]
+    },
+    "finishes": {
+      "2026-12-27": {
+        "14:30": {
+          "at": "16:00",
+          "url": "https://yeltsin.ru/affair/interaktivnaya-ekskursiya-chudo-pod-yolkoj/?id=56356"
+        }
+      },
+      "2027-01-03": {
+        "13:00": {
+          "at": "14:30",
+          "url": "https://yeltsin.ru/affair/interaktivnaya-ekskursiya-chudo-pod-yolkoj/?id=56356"
+        }
+      },
+      "2027-01-04": {
+        "13:00": {
+          "at": "14:30",
+          "url": "https://yeltsin.ru/affair/interaktivnaya-ekskursiya-chudo-pod-yolkoj/?id=56356"
+        }
+      },
+      "2027-01-06": {
+        "13:00": {
+          "at": "14:30",
+          "url": "https://yeltsin.ru/affair/interaktivnaya-ekskursiya-chudo-pod-yolkoj/?id=56356"
+        }
+      },
+      "2027-01-08": {
+        "13:00": {
+          "at": "14:30",
+          "url": "https://yeltsin.ru/affair/interaktivnaya-ekskursiya-chudo-pod-yolkoj/?id=56356"
+        }
+      }
+    },
+    "from": "2026-12-27",
+    "sessionDates": [
+      "2026-12-27",
+      "2027-01-03",
+      "2027-01-04",
+      "2027-01-06",
+      "2027-01-08"
+    ]
+  },
+  {
+    "id": "ekb-snow-story",
+    "venueId": "ekb-yeltsin",
+    "category": "performance",
+    "title": [
+      "Детский спектакль «Снежная история»",
+      "A Snow Story · A Play for Young Children"
+    ],
+    "to": "2027-01-05",
+    "url": "https://yeltsin.ru/affair/detskij-spektakl-snezhnaya-istoriya/?id=56273",
+    "description": [
+      [
+        "Вместо кресел в зале разложены подушки и коврики. В «Снежной истории» короткие игровые эпизоды перемежаются с действием спектакля.",
+        "Cushions and mats take the place of seats. In A Snow Story, the action alternates with games for the youngest spectators."
+      ],
+      [
+        "Малыши могут потрогать кукол и реквизит. Детский центр просит взять сменную обувь для детей и взрослых.",
+        "Young children can touch the puppets and props. The children’s centre asks adults and children to bring indoor shoes."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-02": [
+        "10:30"
+      ],
+      "2027-01-03": [
+        "10:30"
+      ],
+      "2027-01-05": [
+        "10:30"
+      ]
+    },
+    "finishes": {
+      "2027-01-02": {
+        "10:30": {
+          "at": "11:30",
+          "url": "https://yeltsin.ru/affair/detskij-spektakl-snezhnaya-istoriya/?id=56273"
+        }
+      },
+      "2027-01-03": {
+        "10:30": {
+          "at": "11:30",
+          "url": "https://yeltsin.ru/affair/detskij-spektakl-snezhnaya-istoriya/?id=56273"
+        }
+      },
+      "2027-01-05": {
+        "10:30": {
+          "at": "11:30",
+          "url": "https://yeltsin.ru/affair/detskij-spektakl-snezhnaya-istoriya/?id=56273"
+        }
+      }
+    },
+    "from": "2027-01-02",
+    "sessionDates": [
+      "2027-01-02",
+      "2027-01-03",
+      "2027-01-05"
+    ]
+  },
+  {
+    "id": "ekb-barrel-organ",
+    "venueId": "ekb-yeltsin",
+    "category": "performance",
+    "title": [
+      "Детский спектакль «Сказки из шарманки»",
+      "Tales from a Barrel Organ · A Puppet Show"
+    ],
+    "to": "2027-01-05",
+    "url": "https://yeltsin.ru/affair/detskij-spektakl-skazki-iz-sharmanki/?id=56276",
+    "description": [
+      [
+        "Дед отправляется в лес за ёлкой, а в доме появляется капризное Чучело-Приживало. Из Екатеринбурга на выручку Бабе с Дедом спешит их внук Петрушка.",
+        "Grandfather goes to the forest for a tree and a demanding scarecrow moves in. The couple’s grandson Petrushka hurries from Yekaterinburg to rescue his grandparents."
+      ],
+      [
+        "Петрушке понадобятся помощники в зале. Кукольный спектакль длится 40 минут. На всю программу с подарком Детский центр отвёл час, с 12:00 до 13:00.",
+        "Petrushka will need help from the audience. The puppet show runs for 40 minutes. The centre lists a full hour, from noon to 1 pm, for the programme including a gift."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-02": [
+        "12:00"
+      ],
+      "2027-01-03": [
+        "12:00"
+      ],
+      "2027-01-05": [
+        "12:00"
+      ]
+    },
+    "finishes": {
+      "2027-01-02": {
+        "12:00": {
+          "at": "13:00",
+          "url": "https://yeltsin.ru/affair/detskij-spektakl-skazki-iz-sharmanki/?id=56276"
+        }
+      },
+      "2027-01-03": {
+        "12:00": {
+          "at": "13:00",
+          "url": "https://yeltsin.ru/affair/detskij-spektakl-skazki-iz-sharmanki/?id=56276"
+        }
+      },
+      "2027-01-05": {
+        "12:00": {
+          "at": "13:00",
+          "url": "https://yeltsin.ru/affair/detskij-spektakl-skazki-iz-sharmanki/?id=56276"
+        }
+      }
+    },
+    "from": "2027-01-02",
+    "sessionDates": [
+      "2027-01-02",
+      "2027-01-03",
+      "2027-01-05"
+    ]
+  },
+  {
+    "id": "ekb-cinema-dances",
+    "venueId": "ekb-yeltsin",
+    "category": "workshop",
+    "title": [
+      "Танцы старого кинематографа: новогодний мастер-класс",
+      "Dances from Old Films · New Year Workshop"
+    ],
+    "to": "2027-01-08",
+    "url": "https://yeltsin.ru/affair/tancy-starogo-kinematografa-novogodnij-master-klass/?id=56382",
+    "description": [
+      [
+        "В зале Свободы будут разучивать парные танцы начала XX века, знакомые по праздничным фильмам. В программе есть тустеп, краковяк и полька-бабочка.",
+        "In Freedom Hall, participants learn early twentieth-century partner dances familiar from holiday films. The programme includes the two-step, the krakowiak and the butterfly polka."
+      ],
+      [
+        "Можно прийти одному. Ведущие помогут найти партнёра среди участников. Попробуйте после занятия узнать один из шагов на экране.",
+        "You can come on your own. The organisers will help you find a partner in the group. Afterwards, try spotting one of the steps on screen."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-02": [
+        "17:00"
+      ],
+      "2027-01-05": [
+        "17:00"
+      ],
+      "2027-01-08": [
+        "17:00"
+      ]
+    },
+    "finishes": {
+      "2027-01-02": {
+        "17:00": {
+          "at": "18:00",
+          "url": "https://yeltsin.ru/affair/tancy-starogo-kinematografa-novogodnij-master-klass/?id=56382"
+        }
+      },
+      "2027-01-05": {
+        "17:00": {
+          "at": "18:00",
+          "url": "https://yeltsin.ru/affair/tancy-starogo-kinematografa-novogodnij-master-klass/?id=56382"
+        }
+      },
+      "2027-01-08": {
+        "17:00": {
+          "at": "18:00",
+          "url": "https://yeltsin.ru/affair/tancy-starogo-kinematografa-novogodnij-master-klass/?id=56382"
+        }
+      }
+    },
+    "from": "2027-01-02",
+    "sessionDates": [
+      "2027-01-02",
+      "2027-01-05",
+      "2027-01-08"
+    ]
+  },
+  {
+    "id": "ekb-new-year-trail",
+    "venueId": "ekb-yeltsin",
+    "category": "tour",
+    "title": [
+      "Квест «По следам Нового года»",
+      "On the Trail of New Year · Museum Quest"
+    ],
+    "to": "2027-01-09",
+    "url": "https://yeltsin.ru/affair/kvest-po-sledam-novogo-goda/",
+    "description": [
+      [
+        "Когда в России стали встречать Новый год первого января? В поисках ответа участники квеста в Музее Бориса Ельцина исследуют историю обычаев, новогодних блюд и нарядов.",
+        "When did Russia start marking New Year on 1 January? A quest in the Boris Yeltsin Museum explores the history of festive customs, food and dress."
+      ],
+      [
+        "В финале участники сами станут фигурами в напольной игре в зале Свободы. Организаторы рекомендуют удобную обувь без каблуков.",
+        "In the finale, participants become the pieces in a floor game in Freedom Hall. The organisers recommend comfortable flat shoes."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-03": [
+        "17:00"
+      ],
+      "2027-01-04": [
+        "17:00"
+      ],
+      "2027-01-09": [
+        "17:00"
+      ]
+    },
+    "finishes": {
+      "2027-01-03": {
+        "17:00": {
+          "at": "18:30",
+          "url": "https://yeltsin.ru/affair/kvest-po-sledam-novogo-goda/"
+        }
+      },
+      "2027-01-04": {
+        "17:00": {
+          "at": "18:30",
+          "url": "https://yeltsin.ru/affair/kvest-po-sledam-novogo-goda/"
+        }
+      },
+      "2027-01-09": {
+        "17:00": {
+          "at": "18:30",
+          "url": "https://yeltsin.ru/affair/kvest-po-sledam-novogo-goda/"
+        }
+      }
+    },
+    "from": "2027-01-03",
+    "sessionDates": [
+      "2027-01-03",
+      "2027-01-04",
+      "2027-01-09"
+    ]
+  },
+  {
+    "id": "ekb-memory-box",
+    "venueId": "ekb-yeltsin",
+    "category": "workshop",
+    "title": [
+      "Коробка воспоминаний",
+      "A Box of Memories"
+    ],
+    "to": "2027-01-05",
+    "url": "https://yeltsin.ru/affair/korobka-vospominanij/",
+    "description": [
+      [
+        "Сначала участники пройдут по залам музея и проследят, как в XX веке менялись новогодние подарки. Для второй части встречи стоит захватить собственные памятные мелочи 2026 года.",
+        "The group starts in the galleries with a look at how New Year gifts changed over the twentieth century. Bring a few personal mementos from 2026 for the second part."
+      ],
+      [
+        "Из билетов, бирок, обрезков ткани и бумажных фотографий сложится джанк-коллаж. Попробуйте расположить рядом две вещи, связанные с одним и тем же днём.",
+        "Tickets, tags, fabric scraps and printed photographs become a junk collage. Try placing two objects from the same day side by side."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-04": [
+        "14:00"
+      ],
+      "2027-01-05": [
+        "14:00"
+      ]
+    },
+    "finishes": {
+      "2027-01-04": {
+        "14:00": {
+          "at": "16:00",
+          "url": "https://yeltsin.ru/affair/korobka-vospominanij/"
+        }
+      },
+      "2027-01-05": {
+        "14:00": {
+          "at": "16:00",
+          "url": "https://yeltsin.ru/affair/korobka-vospominanij/"
+        }
+      }
+    },
+    "from": "2027-01-04",
+    "sessionDates": [
+      "2027-01-04",
+      "2027-01-05"
+    ]
+  },
+  {
+    "id": "ekb-krich-quest",
+    "venueId": "ekb-yeltsin",
+    "category": "tour",
+    "title": [
+      "«Новогоднее Всёчество». Квест по выставке «Крич. Всёчество и разборчивость»",
+      "A New Year Quest through Krich · Everythingism and Discernment"
+    ],
+    "to": "2027-01-06",
+    "url": "https://yeltsin.ru/affair/novogodnee-vsyochestvo-kvest-po-vystavke-krich-vsyochestvo-i-razborchivost/",
+    "description": [
+      [
+        "В галерее ищут подсказки среди работ книжного дизайнера Владимира Кричевского и собранной им тиражной графики. Помогут цитаты из его книг и детали, которые легко пропустить.",
+        "The gallery quest looks for clues in book designer Vladimir Krichevsky’s work and the prints he collected. Quotations from his books and easily overlooked details point the way."
+      ],
+      [
+        "Кричевский создал журнал о дизайне «Да!». Словом «всёчество» он называл интерес ко всему на свете. Какая мелочь в коллекции объясняет этот принцип лучше всего?",
+        "Krichevsky founded the design magazine Da! His idea of “everythingism” meant taking an interest in everything. Which small detail in his collection captures that principle best?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-05": [
+        "15:00"
+      ],
+      "2027-01-06": [
+        "15:00"
+      ]
+    },
+    "finishes": {
+      "2027-01-05": {
+        "15:00": {
+          "at": "16:00",
+          "url": "https://yeltsin.ru/affair/novogodnee-vsyochestvo-kvest-po-vystavke-krich-vsyochestvo-i-razborchivost/"
+        }
+      },
+      "2027-01-06": {
+        "15:00": {
+          "at": "16:00",
+          "url": "https://yeltsin.ru/affair/novogodnee-vsyochestvo-kvest-po-vystavke-krich-vsyochestvo-i-razborchivost/"
+        }
+      }
+    },
+    "from": "2027-01-05",
+    "sessionDates": [
+      "2027-01-05",
+      "2027-01-06"
+    ]
+  },
+  {
+    "id": "ekb-danilova-box",
+    "venueId": "ekb-yeltsin",
+    "category": "lecture",
+    "title": [
+      "Александра Данилова. Что внутри? Коробка как материал и метафора в современном искусстве",
+      "Alexandra Danilova · The Box as Material and Metaphor in Contemporary Art"
+    ],
+    "to": "2027-01-05",
+    "url": "https://yeltsin.ru/affair/aleksandra-danilova-chto-vnutri-korobka-kak-material-i-metafora-v-sovremennom-iskusstve/",
+    "description": [
+      [
+        "Искусствовед Александра Данилова из Пушкинского музея предлагает заглянуть в «Коробку в чемодане» Марселя Дюшана. За её створками разворачивается целая выставка в миниатюре.",
+        "Alexandra Danilova of the Pushkin Museum invites listeners to look inside Marcel Duchamp’s Box in a Valise. Its folding panels reveal a miniature exhibition."
+      ],
+      [
+        "Курт Швиттерс собирал для коллажей конфетные обёртки, а Энди Уорхол повторял коробки Brillo в фанере. Проследите, как художники меняют назначение упаковки.",
+        "Kurt Schwitters collected sweet wrappers for collages, while Andy Warhol remade Brillo cartons in plywood. Trace how each artist gives packaging a different purpose."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-05": [
+        "17:00"
+      ]
+    },
+    "finishes": {
+      "2027-01-05": {
+        "17:00": {
+          "at": "19:00",
+          "url": "https://yeltsin.ru/affair/aleksandra-danilova-chto-vnutri-korobka-kak-material-i-metafora-v-sovremennom-iskusstve/"
+        }
+      }
+    },
+    "from": "2027-01-05"
+  },
+  {
+    "id": "ekb-yel-jazz",
+    "venueId": "ekb-yeltsin",
+    "category": "concert",
+    "title": [
+      "Йель. Авторский джаз",
+      "Yel · Original Jazz"
+    ],
+    "to": "2027-01-05",
+    "url": "https://yeltsin.ru/affair/jel-avtorskij-dzhaz/",
+    "description": [
+      [
+        "Проект «Йель» соединяет современный джаз и электронику в атриуме Ельцин Центра. Акустические инструменты звучат вместе с синтезаторами и семплами.",
+        "Yel brings contemporary jazz and electronics to the Yeltsin Center atrium. Acoustic instruments play alongside synthesisers and samples."
+      ],
+      [
+        "Попробуйте уловить переход от заготовленной темы к импровизации. Вход свободный по регистрации, которая не гарантирует сидячего места.",
+        "Listen for the point where a written theme gives way to improvisation. Entry is free with registration. Seats are not guaranteed."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-05": [
+        "19:00"
+      ]
+    },
+    "finishes": {
+      "2027-01-05": {
+        "19:00": {
+          "at": "20:30",
+          "url": "https://yeltsin.ru/affair/jel-avtorskij-dzhaz/"
+        }
+      }
+    },
+    "from": "2027-01-05"
+  },
+  {
+    "id": "ekb-kickin-jass",
+    "venueId": "ekb-yeltsin",
+    "category": "concert",
+    "title": [
+      "«Кикин Джасс Оркестра» (Kickin' Jass Orchestra). Новоорлеанский джаз",
+      "Kickin’ Jass Orchestra · New Orleans Jazz"
+    ],
+    "to": "2027-01-07",
+    "url": "https://yeltsin.ru/affair/kikin-dzhass-orkestra-kickin-jass-orchestra-novoorleanskij-dzhaz/",
+    "description": [
+      [
+        "Екатеринбургский диксиленд Kickin’ Jass Orchestra играет в атриуме программу к Рождеству и Новому году. Традиционный джаз чередуется со знакомыми праздничными песнями.",
+        "Yekaterinburg’s Kickin’ Jass Orchestra plays a Christmas and New Year programme in the atrium. The Dixieland band pairs traditional jazz with familiar holiday songs."
+      ],
+      [
+        "Проверьте, сколько тактов понадобится, чтобы узнать мелодию в новой аранжировке. Вход свободный по регистрации, без гарантии сидячего места.",
+        "Count how many bars it takes you to recognise a tune in a new arrangement. Admission is free with registration. Seats are not guaranteed."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-07": [
+        "19:00"
+      ]
+    },
+    "finishes": {
+      "2027-01-07": {
+        "19:00": {
+          "at": "20:30",
+          "url": "https://yeltsin.ru/affair/kikin-dzhass-orkestra-kickin-jass-orchestra-novoorleanskij-dzhaz/"
+        }
+      }
+    },
+    "from": "2027-01-07"
+  },
+  {
+    "id": "ekb-horizons-dialogue",
+    "venueId": "ekb-yeltsin",
+    "category": "tour",
+    "title": [
+      "Медиация по выставке «Сближение горизонтов»",
+      "Converging Horizons · A Gallery Conversation"
+    ],
+    "to": "2027-01-10",
+    "url": "https://yeltsin.ru/affair/mediaciya-po-vystavke-sblizhenie-gorizontov/",
+    "description": [
+      [
+        "На встрече в галерее посетители обсуждают, как уральские художники работали вместе с 1990-х до 2020-х годов. Отправной точкой служит неформальный «Союз хороших художников».",
+        "Visitors discuss how artists in the Urals worked together from the 1990s to the 2020s. The starting point is an informal group called the Union of Good Artists."
+      ],
+      [
+        "Выберите одну работу и предложите группе свою версию её связи с соседней. По каким следам можно распознать временный творческий союз? Встреча рассчитана на участников от 16 лет.",
+        "Pick a work and suggest to the group how it might relate to its neighbour. What clues could reveal a short-lived collaboration? The conversation is for ages 16 and up."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-10": [
+        "17:00"
+      ]
+    },
+    "finishes": {
+      "2027-01-10": {
+        "17:00": {
+          "at": "18:00",
+          "url": "https://yeltsin.ru/affair/mediaciya-po-vystavke-sblizhenie-gorizontov/"
+        }
+      }
+    },
+    "from": "2027-01-10"
   }
 ];
 

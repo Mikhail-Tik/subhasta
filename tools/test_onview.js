@@ -1673,3 +1673,26 @@ test('Kazan calendars respect late days, closures and the limit of the published
   }
 });
 require('./test_onview_petersburg_art');
+
+test('Yeltsin Centre slots follow each programme and its local date',()=>{
+  const {OV_EVENTS,ovVisitOptions,ovInstants}=require('./check_onview');
+  const fs=require('node:fs');
+  const records=fs.readFileSync(require('node:path').join(__dirname,'../audit/on-view/evidence/yeltsin-controls.csv'),'utf8').trim().split(/\r?\n/).slice(1);
+  assert.equal(records.length,64);
+  const matched=new Set();
+  for(const row of records){
+    const id=row.split(',')[0],e=OV_EVENTS.find(x=>x.id===id);
+    assert.equal(e.venueId,'ekb-yeltsin');
+    matched.add(id);
+    const [start,end,utcStart,utcEnd]=row.match(/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ?/g);
+    const day=start.slice(0,10),slot=start.slice(11,16);
+    assert(e.starts[day].includes(slot));
+    assert.equal(e.finishes[day][slot].at,end.slice(11,16));
+    assert.equal(ovInstants('Yekaterinburg',start.slice(0,16))[0],Date.parse(utcStart+'Z'));
+    assert.equal(ovInstants('Yekaterinburg',end.slice(0,16))[0],Date.parse(utcEnd+'Z'));
+    assert(ovVisitOptions(e.venueId,day).some(x=>x.id===id));
+  }
+  assert.equal(matched.size,25);
+  const gifts=OV_EVENTS.find(e=>e.id==='ekb-little-gifts');
+  assert.equal(gifts.finishes['2027-01-30']['14:00'].at,'15:00');
+});
