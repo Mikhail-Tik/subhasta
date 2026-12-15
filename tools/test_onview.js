@@ -975,3 +975,22 @@ test('regional winter pairs have questions at both stops, including the eight Ye
   }
   assert(total>=295&&combinations>=832);
 });
+
+test('the new portrait, bequest and design rounds cite distinct works and preserve credit dates',()=>{
+  const {OV_PEOPLE,OV_ROLE_DECKS,validatePeople}=require('./check_onview');
+  assert(OV_ROLE_DECKS.length>=9);
+  assert.deepEqual(['gifts','sitters','scenery'].map(id=>OV_ROLE_DECKS.find(d=>d.id===id).rounds.length),[3,3,3]);
+  const owner=OV_PEOPLE.find(p=>p.id==='aa-korovin');
+  for(const n of ['1633','1634']){
+    const item=structuredClone(owner);
+    const link=item.links.find(l=>l.workId==='ru-kandinsky-summer-'+n);
+    assert(link.relation.every(s=>s.includes('1926')));
+    link.relation[0]=link.relation[0].replace('1926','1920');
+    assert.throws(()=>validatePeople([item]),/previous collection/);
+  }
+  const other=structuredClone(owner);
+  const lilac=other.links.find(l=>l.workId==='ru-vrubel-lilac');
+  assert(lilac.url.endsWith('/zh-1833/index.php'));
+  lilac.url=works.find(w=>w.id===lilac.workId).collection.url;
+  assert.throws(()=>validatePeople([other]),/previous collection/);
+});

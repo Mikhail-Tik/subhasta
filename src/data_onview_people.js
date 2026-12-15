@@ -3305,6 +3305,168 @@ const OV_PEOPLE=[
         ],
         "kind": "bequest",
         "url": "https://www.metmuseum.org/art/collection/search/436149"
+      },
+      {
+        "workId": "met-435802",
+        "relation": [
+          "«Портрет молодого человека» Бронзино поступил в Метрополитен-музей по завещанию Луизины Хавемайер в 1929 году.",
+          "Bronzino’s Portrait of a Young Man entered The Met through Louisine Havemeyer’s bequest in 1929."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/435802"
+      },
+      {
+        "workId": "met-435984",
+        "relation": [
+          "В 1929 году Метрополитен-музей получил «Сивиллу» Камиля Коро по завещанию Луизины Хавемайер.",
+          "In 1929 The Met received Camille Corot’s Sibylle through Louisine Havemeyer’s bequest."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/435984"
+      },
+      {
+        "workId": "met-436095",
+        "relation": [
+          "«Вагон третьего класса» Домье поступил в Метрополитен-музей по завещанию Луизины Хавемайер в 1929 году.",
+          "Daumier’s The Third-Class Carriage entered The Met through Louisine Havemeyer’s bequest in 1929."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436095"
+      },
+      {
+        "workId": "met-436121",
+        "relation": [
+          "В 1929 году Метрополитен-музей получил картину Дега «Женщина, сидящая у вазы с цветами» по завещанию Луизины Хавемайер.",
+          "In 1929 The Met received Degas’s A Woman Seated beside a Vase of Flowers through Louisine Havemeyer’s bequest."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436121"
+      },
+      {
+        "workId": "met-436123",
+        "relation": [
+          "Балетная сцена из оперы «Роберт-Дьявол» кисти Дега поступила в Метрополитен-музей по завещанию Луизины Хавемайер в 1929 году.",
+          "Degas’s The Ballet from “Robert le Diable” entered The Met through Louisine Havemeyer’s bequest in 1929."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436123"
+      },
+      {
+        "workId": "met-436135",
+        "relation": [
+          "Пастель Дега «Танцовщица с веером» (около 1880 года) поступила в Метрополитен-музей по завещанию Луизины Хавемайер в 1929 году.",
+          "Degas’s pastel Dancer with a Fan, dated around 1880, entered The Met through Louisine Havemeyer’s bequest in 1929."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436135"
+      },
+      {
+        "workId": "met-436136",
+        "relation": [
+          "В 1929 году Метрополитен-музей получил по завещанию Луизины Хавемайер «Танцовщицу с веером» Дега на кальке.",
+          "In 1929 The Met received Degas’s Dancer with a Fan on tracing paper through Louisine Havemeyer’s bequest."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436136"
+      },
+      {
+        "workId": "met-436138",
+        "relation": [
+          "«Танцовщицы в репетиционном зале с контрабасом» Дега поступили в Метрополитен-музей по завещанию Луизины Хавемайер в 1929 году.",
+          "Degas’s Dancers in the Rehearsal Room with a Double Bass entered The Met through Louisine Havemeyer’s bequest in 1929."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436138"
+      },
+      {
+        "workId": "met-436140",
+        "relation": [
+          "В 1929 году Метрополитен-музей получил по завещанию Луизины Хавемайер картину Дега «Танцовщицы в розовом и зелёном».",
+          "In 1929 The Met received Degas’s Dancers, Pink and Green through Louisine Havemeyer’s bequest."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436140"
+      },
+      {
+        "workId": "met-436141",
+        "relation": [
+          "Дега написал «Класс танцев» на дереве. В 1929 году картина поступила в Метрополитен-музей по завещанию Луизины Хавемайер.",
+          "Degas painted The Dancing Class on wood. In 1929 it entered The Met through Louisine Havemeyer’s bequest."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436141"
+      },
+      {
+        "workId": "met-436143",
+        "relation": [
+          "Шёлковый экран веера с балетной сценой Дега поступил в Метрополитен-музей по завещанию Луизины Хавемайер в 1929 году.",
+          "Degas’s silk fan mount with a ballet scene entered The Met through Louisine Havemeyer’s bequest in 1929."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436143"
+      },
+      {
+        "workId": "met-436145",
+        "relation": [
+          "В 1929 году Метрополитен-музей получил портрет Жозефа Анри Альтеса кисти Дега по завещанию Луизины Хавемайер.",
+          "In 1929 The Met received Degas’s portrait of Joseph-Henri Altès through Louisine Havemeyer’s bequest."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436145"
+      },
+      {
+        "workId": "met-436122",
+        "relation": [
+          "«Коллекционер эстампов» Дега поступил в Метрополитен-музей по завещанию Луизины Хавемайер в 1929 году.",
+          "Degas’s The Collector of Prints entered The Met through Louisine Havemeyer’s bequest in 1929."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436122"
+      },
+      {
+        "workId": "met-436125",
+        "relation": [
+          "В 1929 году Метрополитен-музей получил по завещанию Луизины Хавемайер работу Дега «Женщина на диване».",
+          "In 1929 The Met received Degas’s Woman on a Sofa through Louisine Havemeyer’s bequest."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436125"
+      },
+      {
+        "workId": "met-436124",
+        "relation": [
+          "В 1873 году Дега написал пастелью портрет своей кузины. В 1929 году он поступил в Метрополитен-музей по завещанию Луизины Хавемайер.",
+          "Degas’s 1873 pastel portrait of his cousin entered The Met through Louisine Havemeyer’s bequest in 1929."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436124"
+      },
+      {
+        "workId": "met-333942",
+        "relation": [
+          "Рисунок Дега «Танцовщица, поправляющая туфельку» поступил в Метрополитен-музей по завещанию Луизины Хавемайер в 1929 году.",
+          "Degas’s drawing Dancer Adjusting Her Slipper entered The Met through Louisine Havemeyer’s bequest in 1929."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/333942"
+      },
+      {
+        "workId": "met-333943",
+        "relation": [
+          "В 1929 году Метрополитен-музей получил рисунок Дега «Сидящая танцовщица» по завещанию Луизины Хавемайер.",
+          "In 1929 The Met received Degas’s drawing Seated Dancer through Louisine Havemeyer’s bequest."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/333943"
+      },
+      {
+        "workId": "met-333944",
+        "relation": [
+          "Рисунок Дега «Девочка у балетного станка» поступил в Метрополитен-музей по завещанию Луизины Хавемайер в 1929 году.",
+          "Degas’s drawing Little Girl Practicing at the Bar entered The Met through Louisine Havemeyer’s bequest in 1929."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/333944"
       }
     ]
   },
@@ -3474,6 +3636,69 @@ const OV_PEOPLE=[
         ],
         "kind": "former-collection",
         "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n.k._slavyane_na_dnepre._1905._zh-1975/index.php"
+      },
+      {
+        "workId": "ru-somov-kiss",
+        "relation": [
+          "В 1920 году Русский музей получил «Осмеянный поцелуй» Сомова из собрания А. А. Коровина.",
+          "In 1920 the Russian Museum received Somov’s The Mocked Kiss from A. A. Korovin’s collection."
+        ],
+        "kind": "former-collection",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/somov_ka_osmeyanniy_poceluy_1908_zh_2112/index.php"
+      },
+      {
+        "workId": "ru-repin-hauler-study",
+        "relation": [
+          "Этюд Репина «Бурлак» поступил в Русский музей в 1920 году из петроградского собрания А. А. Коровина.",
+          "Repin’s study Barge Hauler came to the Russian Museum in 1920 from A. A. Korovin’s collection in Petrograd."
+        ],
+        "kind": "former-collection",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._burlak._1870._zh-4055/index.php"
+      },
+      {
+        "workId": "ru-roerich-heavens",
+        "relation": [
+          "В 1920 году «Небесный бой» Рериха поступил в Русский музей из собрания А. А. Коровина.",
+          "In 1920 Roerich’s Battle in the Heavens entered the Russian Museum from A. A. Korovin’s collection."
+        ],
+        "kind": "former-collection",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_1978/index.php"
+      },
+      {
+        "workId": "ru-kustodiev-merchant-wife-1915",
+        "relation": [
+          "Кустодиев написал «Купчиху» в 1915 году. В 1920 году картина поступила в Русский музей из собрания А. А. Коровина.",
+          "Kustodiev painted The Merchant’s Wife in 1915. In 1920 it entered the Russian Museum from A. A. Korovin’s collection."
+        ],
+        "kind": "former-collection",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_1870/index.php"
+      },
+      {
+        "workId": "ru-kandinsky-summer-1633",
+        "relation": [
+          "«Летний пейзаж» Кандинского размером 34 × 46 см поступил в Русский музей в 1926 году из собрания А. А. Коровина.",
+          "Kandinsky’s Summer Landscape measuring 34 × 46 cm entered the Russian Museum in 1926 from A. A. Korovin’s collection."
+        ],
+        "kind": "former-collection",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kandinskiy_vv_murnau_letniy_peyzazh_1909_zhb_1633/index.php"
+      },
+      {
+        "workId": "ru-kandinsky-summer-1634",
+        "relation": [
+          "«Летний пейзаж» Кандинского размером 33,5 × 46 см поступил в Русский музей в 1926 году из собрания А. А. Коровина.",
+          "Kandinsky’s Summer Landscape measuring 33.5 × 46 cm entered the Russian Museum in 1926 from A. A. Korovin’s collection."
+        ],
+        "kind": "former-collection",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kandinskiy_vv_murnau_letniy_peyzazh_1909_zhb_1634/index.php"
+      },
+      {
+        "workId": "ru-vrubel-lilac",
+        "relation": [
+          "В 1920 году «Дама в лиловом» Врубеля поступила в Русский музей из петроградского собрания А. А. Коровина.",
+          "In 1920 Vrubel’s Lady in Lilac entered the Russian Museum from A. A. Korovin’s collection in Petrograd."
+        ],
+        "kind": "former-collection",
+        "url": "https://rusmuseumvrm.ru/data/vtours/vrubel/items/zh-1833/index.php"
       }
     ]
   }
@@ -3559,5 +3784,20 @@ const OV_ROLE_DECKS=[
     ['ru-golovin-seville','georges-bizet','alexander-golovin','composer',['Чью музыку слышит зритель в первом действии «Кармен»?','Whose music does the audience hear in Act I of Carmen?']],
     ['ru-golovin-madrid','alexander-golovin','alexander-dargomyzhsky','designer',['Кто написал маслом на фанере эскиз декорации к «Каменному гостю»?','Who painted this set design for The Stone Guest in oils on plywood?']],
     ['ru-vrubel-swan-princess','nadezhda-zabela-vrubel','mikhail-vrubel','production-context',['Кто исполнил партию Царевны-Лебеди в опере?','Who sang the Swan Princess in the opera?']]
+  ]},
+  {id:"gifts",title:["Дары и завещания","Gifts and bequests"],rounds:[
+    ["ru-kandinsky-crinolines-glass","george-costakis","wassily-kandinsky","donor",["Кто в 1977 году подарил Третьяковской галерее «Дам в кринолинах» на стекле?","Who gave this version of Ladies in Crinolines on glass to the Tretyakov Gallery in 1977?"]],
+    ["met-436532","vincent-van-gogh","adelaide-milton-de-groot","artist",["В 1967 году музей получил этот холст по завещанию. Кто написал автопортрет на обороте более раннего этюда?","The Met received this canvas by bequest in 1967. Who painted the self-portrait on the back of an earlier study?"]],
+    ["met-436142","louisine-havemeyer","mary-cassatt","bequest",["Обе женщины владели этим веером. По чьему завещанию он поступил в Метрополитен-музей в 1929 году?","Both women owned this fan. Whose bequest brought it to The Met in 1929?"]]
+  ]},
+  {id:"sitters",title:["Модель, художник, коллекционер","Sitter, artist, collector"],rounds:[
+    ["met-436126","mary-cassatt","louisine-havemeyer","depicted",["С кого Дега рисовал покупательницу в шляпной лавке?","Who posed for Degas as the customer in the milliner’s shop?"]],
+    ["ru-kustodiev-somov","boris-kustodiev","konstantin-somov","artist",["Оба были художниками. Кто в 1926 году заново прописал повреждённый портрет?","Both were artists. Who reworked the damaged portrait in 1926?"]],
+    ["ru-repin-nordman-1911","aa-korovin","ilya-repin","former-collection",["В 1920 году Русский музей получил этот портрет 1911 года. Из чьего собрания он поступил?","The Russian Museum received this 1911 portrait in 1920. Whose collection did it come from?"]]
+  ]},
+  {id:"scenery",title:["Пьеса, труппа, декорация","Play, company, set"],rounds:[
+    ["ru-golovin-dining-room","moliere","alexander-golovin","literary-author",["Эту столовую художник придумал для четвёртого действия комедии. Кто написал пьесу?","This dining room was designed for Act IV of a comedy. Who wrote the play?"]],
+    ["met-698632","sergei-diaghilev","leon-bakst","production-context",["Эскиз костюма датирован 1912 годом. Кто возглавлял труппу, представившую «Шехеразаду» в Париже в 1910-м?","The costume design dates to 1912. Who led the company that premiered Schéhérazade in Paris in 1910?"]],
+    ["ru-korovin-berendeys","konstantin-korovin","nikolai-rimsky-korsakov","designer",["Кто придумал, как будет выглядеть посад Берендеев на сцене Большого театра в опере «Снегурочка»?","Who designed the Berendeys’ settlement for the Bolshoi Theatre’s production of the opera The Snow Maiden?"]]
   ]}
 ];

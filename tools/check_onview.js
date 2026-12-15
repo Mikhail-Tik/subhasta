@@ -423,9 +423,15 @@ function validatePeople(people=OV_PEOPLE){
           en.includes(p.name[1].split(' ').at(-1)),'unsupported bequest');
       }
       if(l.kind==='former-collection'){
-        assert(l.url===w.collection.url&&p.id==='aa-korovin'&&p.name[1].includes('A. A. Korovin')&&
-          /A\. A\. Korovin/.test(en)&&en.includes('collection')&&en.includes('1920')&&
-          /из (собрания|коллекции) А\. А\. Коровина/.test(ru)&&ru.includes('1920'),'unsupported previous collection');
+        const received=['Жб-1633','Жб-1634'].includes(w.collection.inventory)?'1926':'1920';
+        // The catalogue lacks the acquisition credit for Lady in Lilac.
+        // Here the Russian Museum gives it in the individual exhibition label.
+        const label='https://rusmuseumvrm.ru/data/vtours/vrubel/items/zh-1833/index.php';
+        const evidence=w.id==='ru-vrubel-lilac'?w.collection.inventory==='Ж-1833'&&l.url===label&&l.url===w.show?.extraUrl:l.url===w.collection.url;
+        assert(evidence&&p.id==='aa-korovin'&&p.name[1].includes('A. A. Korovin')&&
+          /A\. A\. Korovin/.test(en)&&en.includes('collection')&&en.includes(received)&&
+          /из (собрания|коллекции) А\. А\. Коровина/.test(ru)&&ru.includes(received)&&
+          l.relation.every(s=>!s.includes(received==='1926'?'1920':'1926')),'unsupported previous collection');
       }
       if(l.kind==='donor'){
         const surname=p.name[1].trim().split(/\s+/).at(-1);

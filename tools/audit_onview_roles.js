@@ -37,6 +37,10 @@ async function audit(){
         for(const [i,[work,right,wrong,,prompt]] of d.rounds.entries()){
           await page.waitForFunction(q=>document.querySelector('#or-question')?.textContent===q,prompt[li]);
           const pick=(li+i)%2?wrong:right;
+          if(dir&&li===0&&i===0&&['gifts','sitters','scenery'].includes(d.id)){
+            await page.setViewportSize({width:1440,height:1700});
+            await get('.or-game').screenshot({path:dir+'/'+d.id+'.jpg',quality:91});
+          }
           assert.equal(await get('.or-answers button').count(),2);
           const url=page.url();
           const proof=id=>OV_PEOPLE.find(p=>p.id===id).links.find(e=>e.workId===work);
