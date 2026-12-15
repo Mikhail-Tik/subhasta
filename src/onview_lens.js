@@ -21,10 +21,52 @@ function ovSimOrigin(city){
 }
 /** @type {{active:boolean,guest:boolean,eventId?:string,city:string,lensId:string,target:string,heading:number,local:boolean,route?:OnViewPlan,stop?:()=>void}} */
 const ovField={active:false,guest:false,city:'Moscow',lensId:'art',target:'',heading:0,local:false};
+// Retain only expansion flags and a return link while this tab is open.
+// A passage through an event card never needs the user's position or answers.
+/** @type {Map<string,Set<string>>} */
+const ovTipPanels=new Map();
+/** @type {{key:string,href:string,at:number}|undefined} */
+let ovTipReturn;
+/** @param {HTMLElement} tip @param {string} key */
+function ovTipRestore(tip,key){
+  const groups=Array.from(tip.querySelectorAll('details'));
+  const links=Array.from(tip.querySelectorAll('a[href^="#onview/"]'));
+  for(const panel of groups){
+    const kind=panel.classList.contains('ol-listing')?'listing':'route';
+    panel.open=!!ovTipPanels.get(key)?.has(kind);
+    panel.ontoggle=()=>{
+      if(!panel.isConnected)return;
+      const open=ovTipPanels.get(key)||new Set();
+      if(panel.open)open.add(kind);else open.delete(kind);
+      ovTipPanels.delete(key);
+      if(open.size)ovTipPanels.set(key,open);
+      if(ovTipPanels.size>32)ovTipPanels.delete([...ovTipPanels.keys()][0]);
+    };
+  }
+  links.forEach((link,at)=>link.addEventListener('click',event=>{
+    if(!(link instanceof HTMLAnchorElement)||!link.closest('details')||!(event instanceof MouseEvent)||
+      event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button)return;
+    ovTipReturn={key,href:link.hash,at};
+  }));
+  const pending=ovTipReturn;
+  ovTipReturn=undefined;
+  if(!pending||pending.key!==key)return;
+  const back=links[pending.at];
+  if(!(back instanceof HTMLAnchorElement)||back.hash!==pending.href)return;
+  const panel=back.closest('details');
+  if(panel)panel.open=true;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(!back.isConnected||!back.getClientRects().length)return;
+    focusEl(back);
+    const r=back.getBoundingClientRect();
+    if(r.top<92||r.bottom>innerHeight-16)back.scrollIntoView({block:'center',behavior:'instant'});
+  }));
+}
 /** @param {string} path */
 function ovFieldOpen(path){
   const [mode,slug,lens,target,code,role,rest]=path.split('/');
   ovField.active=mode==='lens';
+  if(!ovField.active&&ovTipReturn?.href!=='#onview/'+path)ovTipReturn=undefined;
   if(!ovField.active)return false;
   ovField.city=Object.keys(ovSlugs).find(c=>ovSlugs[c]===slug)||'Moscow';
   ovField.lensId=ovLens(lens).lensId;
@@ -251,11 +293,42 @@ function ovFieldView(el){
     $('.ol-left .ov-map',el).hidden=s.local;map.hidden=!s.local;
     pressed($('[data-ol-layer=globe]',el),!s.local);pressed($('[data-ol-layer=map]',el),s.local);
     if(!s.local){ovScene?.set(undefined,s.city,s.city);return;}
+    const focused=map.contains(document.activeElement)?document.activeElement?.getAttribute('data-ov-marker'):'';
     const ids=local.map(v=>v.venueId);
     map.innerHTML=`<div class="ow-row"><span>${esc(ovCity(s.city))}</span><span>${t('Схема','Diagram')} · ${ids.length}</span></div>${ovInset(ids,s.target,new Set(ids),!!s.route)||
       `<p>${target?esc(ovVenueName(target)):t('Смените линзу или город.','Try another lens or city.')}</p>`}
       <div class="ow-row">${target?esc(ovVenueName(target)):''}</div>${s.route?ovTrailKey(s.route):''}`;
-    $$('[data-ov-marker]',map).forEach(g=>g.onclick=()=>choose(g.dataset.ovMarker||''));
+    // A single Tab stop for the whole diagram. Arrow keys move focus in
+    // numbered order. A venue is selected only on Enter or Space.
+    const markers=Array.from(map.querySelectorAll('g[data-ov-marker]'));
+    const graphic=map.querySelector('svg.ov-inset');
+    if(!graphic||!markers.length)return;
+    graphic.setAttribute('role','group');
+    graphic.setAttribute('aria-label',t('Площадки. Стрелки для перехода, Enter для выбора.','Venues. Arrow keys to move, Enter to select.'));
+    const cursor=focused&&ids.includes(focused)?focused:s.target;
+    /** @param {number} at */
+    function moveTo(at){
+      const point=markers[(at+markers.length)%markers.length];
+      markers.forEach(m=>m.setAttribute('tabindex',m===point?'0':'-1'));
+      if(point instanceof SVGElement)point.focus({preventScroll:true});
+    }
+    markers.forEach((g,i)=>{
+      const id=ids[i];
+      g.setAttribute('role','button');
+      g.setAttribute('aria-label',(i+1)+' · '+ovVenueName(local[i]));
+      g.setAttribute('aria-pressed',String(id===s.target));
+      g.setAttribute('tabindex',cursor===id?'0':'-1');
+      g.addEventListener('click',()=>choose(id));
+      g.addEventListener('keydown',e=>{
+        if(!(e instanceof KeyboardEvent)||e.metaKey||e.ctrlKey||e.altKey)return;
+        const key=e.key;
+        if(!['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','Home','End','Enter',' '].includes(key))return;
+        e.preventDefault();e.stopPropagation();
+        if(key==='Enter'||key===' '){choose(id);return;}
+        moveTo(key==='Home'?0:key==='End'?markers.length-1:i+(key==='ArrowRight'||key==='ArrowDown'?1:-1));
+      });
+    });
+    if(focused&&ids.includes(focused))moveTo(ids.indexOf(focused));
   }
   /** @type {((key:string|null)=>void)|undefined} */
   let syncTip;
@@ -288,12 +361,14 @@ function ovFieldView(el){
         return at===v.venueId?[i]:[];
       });
       const listing=ovEventQuestions(s.route,v.venueId);
-      tip.innerHTML=`<div class="ow-row"><span>${t('Наблюдения','Observations')}</span><output>${done.size} / 3</output></div>
+      tip.innerHTML=`<h2 class="ol-tasks-heading">${t('Задания на остановке','At this stop')}</h2>
+        <div class="ow-row"><span>${t('Наблюдения','Observations')}</span><output>${done.size} / 3</output></div>
         ${slots.map((at,i)=>at!==idx?'':`<button data-ol-task="${i}" aria-pressed="${done.has(String(i))}"><span>0${i+1}</span> ${esc(t(...tasks[i]))}</button>`).join('')}
         ${quiz&&subset?.length?`<details class="ol-quiz"><summary>${t('Разобрать источник','Read the source')} · ${subset.length}</summary>${ovQuizMarkup(quiz,subset)}</details>`:''}
         ${listing?`<details class="ol-quiz ol-listing"><summary>${t('Задание на этой остановке','Challenge at this stop')}</summary>${listing}</details>`:''}
         ${idx+1<ids.length?`<button data-ol-next>${t('Дальше','Next')} · ${esc(ovVenueName(ovVenue(ids[idx+1])))} · ${ovLeg(OV_FOOT[v.venueId][ids[idx+1]])} →</button>`:
           `<a href="#onview/${s.guest?'join':'walk'}/${ovEncode(s.route)}">${t('К заданиям прогулки','Back to challenges')} →</a>`}`;
+      ovTipRestore(tip,(s.guest?'guest/':'host/')+ovEncode(s.route)+'/'+v.venueId);
       $$('[data-ol-task]',tip).forEach(b=>b.onclick=()=>{
         const i=b.dataset.olTask||'0';
         if(!ovMark(key,i,b.getAttribute('aria-pressed')!=='true'))notice.textContent=t('Прогресс сохранится до перезагрузки.','Progress lasts until reload.');
@@ -320,7 +395,11 @@ function ovFieldView(el){
     $('#ol-target',el).textContent=v?ovVenueName(v):t('Выберите другую линзу','Try another lens');
     if(!v){
       panel.innerHTML=`<h2>${t('У этой линзы пока нет адресов в городе','No venues for this lens in this city yet')}</h2><button id="ol-all">${t('Все площадки города','All city venues')}</button>`;
-      $('#ol-all',el).onclick=()=>changeLens('history');
+      $('#ol-all',el).onclick=()=>{
+        changeLens('history');
+        focusEl($('[data-ol-lens="history"]',el));
+        scrollToEl($('.ol .ow-bar',el));
+      };
       return;
     }
     const p=s.route||ovFieldPlan(v.venueId,s);
@@ -350,6 +429,31 @@ function ovFieldView(el){
       else button.removeAttribute('aria-describedby');
     });
   }
+  // Scroll only the venue rail, never the page. Preserve keyboard focus
+  // when GPS changes the order beneath a reader.
+  const rail=$('#ol-list',el);
+  let followSelection=true,railWidth=rail.clientWidth;
+  // An intentional scroll away from the selection must survive reflow.
+  rail.onscroll=()=>{
+    if(rail.clientWidth!==railWidth)return;
+    const row=$('[aria-pressed="true"]',rail);
+    if(!row)return;
+    const view=rail.getBoundingClientRect(),item=row.getBoundingClientRect();
+    followSelection=item.top>=view.top-1&&item.bottom<=view.bottom+1;
+  };
+  const railResize=new ResizeObserver(()=>{
+    if(rail.clientWidth===railWidth||!rail.clientWidth)return;
+    railWidth=rail.clientWidth;
+    if(alive&&followSelection)revealVenue();
+  });
+  railResize.observe(rail);
+  function revealVenue(){
+    const list=$('#ol-list',el),row=$('[aria-pressed="true"]',list);
+    if(!row||!list.clientHeight||list.contains(document.activeElement)&&document.activeElement!==row)return;
+    const view=list.getBoundingClientRect(),item=row.getBoundingClientRect();
+    if(item.top<view.top)list.scrollTop+=Math.floor(item.top-view.top);
+    else if(item.bottom>view.bottom)list.scrollTop+=Math.ceil(item.bottom-view.bottom);
+  }
   /** @param {string} id */
   function choose(id,manual=true){
     target=local.find(v=>v.venueId===id)||local[0];s.target=target?.venueId||'';
@@ -362,7 +466,9 @@ function ovFieldView(el){
     }
     explainChoice();
     if(s===ovField)setHash(ovFieldHash());
-    showMap();detail();project();
+    followSelection=true;
+    showMap();detail();project();revealVenue();
+    requestAnimationFrame(()=>{if(alive)revealVenue();});
   }
   function populate(){
     city.value=s.city;
@@ -389,9 +495,12 @@ function ovFieldView(el){
   /** @param {string} lensId */
   function changeLens(lensId){
     if(s.route&&!s.guest)s.route.lensId=lensId;
-    else if(!s.route&&s.lensId!==lensId&&(!s.eventId||!s.target||!ovThrough(ovVenue(s.target),lensId))){
-      if(accuracy)s={...s};
-      s.target='';
+    else if(!s.route&&s.lensId!==lensId){
+      // Keep the chosen venue across compatible lenses. A live location
+      // preview remains local even if the suggested venue fits both lenses.
+      const compatible=s.target&&ovThrough(ovVenue(s.target),lensId);
+      if(accuracy&&(!s.eventId||!compatible))s={...s};
+      if(!compatible)s.target='';
     }
     s.lensId=lensId;
     if(!accuracy)origin=site();
@@ -471,6 +580,7 @@ function ovFieldView(el){
               if(b&&b.firstElementChild){b.firstElementChild.textContent=String(i+1).padStart(2,'0');list.append(b);}
             });
             if(active){active.focus({preventScroll:true});active.scrollIntoView({block:'nearest'});}
+            if(!active)revealVenue();
             if(s.local)showMap();
           }
         }
@@ -551,7 +661,7 @@ function ovFieldView(el){
   document.addEventListener('visibilitychange',visibility);
   window.addEventListener('pagehide',suspend);
   s.stop=()=>{
-    alive=false;suspend();observer.disconnect();
+    alive=false;suspend();observer.disconnect();railResize.disconnect();
     document.removeEventListener('visibilitychange',visibility);
     window.removeEventListener('pagehide',suspend);
     window.removeEventListener('storage',syncProgress);

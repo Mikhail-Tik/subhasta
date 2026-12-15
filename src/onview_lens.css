@@ -35,7 +35,7 @@
 #ol-choice button{font-size:14px;text-align:left}
 .ol-policy{margin:12px 0 22px;color:var(--ink2)}
 .ol-lower{border-block:1px solid var(--rule2);padding:24px 0;grid-template-columns:minmax(300px,.75fr) minmax(0,1.25fr);gap:var(--ov-gap)}
-#ol-list{display:grid;margin-top:12px;max-height:380px;overflow:auto;overscroll-behavior:contain}
+#ol-list{overflow-anchor:none;display:grid;margin-top:12px;max-height:380px;overflow:auto;overscroll-behavior:contain}
 #ol-list button{display:grid;grid-template-columns:2ch 1fr auto;gap:12px;align-items:baseline;text-align:left;border:none;border-top:1px solid var(--rule2);background:transparent;font:18px/1.28 var(--read);padding:14px 10px}
 #ol-list button:is(:hover,[aria-pressed=true]){background:var(--paper2);box-shadow:inset 2px 0 var(--gilt)}
 #ol-list button:focus-visible{outline-offset:-3px}
@@ -107,3 +107,7 @@
 #ol-precision{color:var(--ov-brass);font:14px/1.4 var(--ui);max-width:44ch;text-align:center;margin:0 auto}
 #ol-precision:empty{display:none}
 #ol-compass[aria-busy=true]{border-style:dashed}
+
+#ol-map [data-ov-marker]:focus-visible{outline:none}
+#ol-map [data-ov-marker]:focus-visible .ov-hit{stroke:#fff;stroke-width:2.25;stroke-dasharray:4 2}
+#v-onview .ol-tasks-heading{margin:0;font:inherit;font-size:25px}
