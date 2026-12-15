@@ -3884,6 +3884,75 @@ const OV_VENUES=[
       "art",
       "history"
     ]
+  },
+  {
+    "venueId": "spb-samoilov",
+    "city": "Saint Petersburg",
+    "name": [
+      "Музей-квартира актёров Самойловых",
+      "Samoilov Family Museum Flat"
+    ],
+    "address": [
+      "улица Стремянная, 8",
+      "8 Stremyannaya Street"
+    ],
+    "lat": 59.931191,
+    "lon": 30.350568,
+    "url": "https://theatremuseum.ru/filial/memorialnyy_muzey_kvartira_akterov_samoylovyh",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-30",
+      "closedDates": [
+        "2026-12-15",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "url": "https://theatremuseum.ru/filial/memorialnyy_muzey_kvartira_akterov_samoylovyh",
+      "hours": [
+        {
+          "from": "2026-12-16",
+          "to": "2026-12-16",
+          "open": "13:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2026-12-17",
+          "to": "2026-12-20",
+          "open": "11:00",
+          "close": "19:00",
+          "lastEntry": "18:00"
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "open": "13:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-27",
+          "open": "11:00",
+          "close": "19:00",
+          "lastEntry": "18:00"
+        },
+        {
+          "from": "2026-12-30",
+          "to": "2026-12-30",
+          "open": "13:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        }
+      ]
+    }
   }
 ];
 /** @type {OnViewMuseum[]} */
@@ -54087,6 +54156,2983 @@ const OV_EVENTS=[
         "18:30"
       ]
     }
+  },
+  {
+    "id": "msk-bulgakov-night",
+    "venueId": "msk-bulgakov-house",
+    "category": "performance",
+    "title": [
+      "Попутчики в ночи, или С наступающим",
+      "Fellow Travellers at Night, or Happy New Year"
+    ],
+    "description": [
+      [
+        "Алексей Беклемышев поставил спектакль по собственным пьесам. Среди исполнителей Владимир Торсуев и Екатерина Яцына.",
+        "Alexey Beklemyshev directs his own plays, with Vladimir Torsuyev and Ekaterina Yatsyna among the cast."
+      ],
+      [
+        "Действие происходит в новогоднюю ночь. Зрители увидят историю 8 января, в двух действиях с антрактом.",
+        "The story takes place on New Year’s Eve. The performance on 8 January has two acts with an interval."
+      ]
+    ],
+    "url": "https://dombulgakova.ru/events/lection-232-253246-881-790-971-339-549-910-741-697/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-08": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-08",
+    "to": "2027-01-08"
+  },
+  {
+    "id": "msk-bulgakov-manuscripts",
+    "venueId": "msk-bulgakov-house",
+    "category": "performance",
+    "title": [
+      "Мастер и Маргарита 2.0. Рукописи не горят",
+      "The Master and Margarita 2.0. Manuscripts Don’t Burn"
+    ],
+    "description": [
+      [
+        "Сергей Алдонин отводит свите Воланда второй план. В центре его новой версии романа Михаила Булгакова остаются Мастер и Маргарита.",
+        "Sergey Aldonin moves Woland’s entourage into the background. His new version of Mikhail Bulgakov’s novel centres on the Master and Margarita."
+      ],
+      [
+        "Спектакль идёт два часа без антракта. Вспомните эпизод из книги, в котором героев окружают другие люди. Что меняется, когда пара остаётся вдвоём?",
+        "The performance runs for two hours without an interval. Think of a scene in the book where other people surround the couple. What changes when they are alone?"
+      ]
+    ],
+    "url": "https://dombulgakova.ru/events/rukopisi-154556-25-882-752-243-214-678-592-511-973-237-967-859/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-15": [
+        "19:00"
+      ]
+    },
+    "from": "2026-12-15",
+    "to": "2026-12-15"
+  },
+  {
+    "id": "msk-bulgakov-life-zh",
+    "venueId": "msk-bulgakov-house",
+    "category": "performance",
+    "title": [
+      "Жизнь Ж",
+      "Life of Zh"
+    ],
+    "description": [
+      [
+        "Виктория Мустафина и Ольга Аничкова поставили и сыграли историю двух женщин от детства до старости. За весь спектакль не звучит ни слова.",
+        "Viktoria Mustafina and Olga Anichkova stage and perform the story of two women from childhood to old age without a single spoken word."
+      ],
+      [
+        "Среди вещей в этой истории есть старые чемоданы и пластмассовые куклы. Каким жестом актрисы показывают возраст своих героинь?",
+        "Look for old suitcases and plastic dolls. Which gesture tells you how old each character is?"
+      ]
+    ],
+    "url": "https://dombulgakova.ru/events/zhizn-zh-304/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-18": [
+        "19:00"
+      ]
+    },
+    "from": "2026-12-18",
+    "to": "2026-12-18"
+  },
+  {
+    "id": "spb-akhmatova-chest",
+    "venueId": "spb-akhmatova",
+    "category": "workshop",
+    "title": [
+      "Рождественский сундук",
+      "The Christmas Chest"
+    ],
+    "description": [
+      [
+        "Музей Анны Ахматовой приглашает детей от шести лет на занятие с мастер-классом в мемориальной экспозиции Фонтанного дома.",
+        "The Anna Akhmatova Museum offers children aged six and over a hands-on workshop in the memorial rooms of the Fountain House."
+      ],
+      [
+        "Выберите вещь, которую хотелось бы положить в праздничный сундук. По какой детали вы догадались, как ею пользовались?",
+        "Choose an object you would put in a Christmas chest. Which detail tells you how it was used?"
+      ]
+    ],
+    "url": "https://www.akhmatova.spb.ru/afisha#rec1897185941",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-19": [
+        "16:00"
+      ]
+    },
+    "from": "2026-12-19",
+    "to": "2026-12-19"
+  },
+  {
+    "id": "spb-akhmatova-magi",
+    "venueId": "spb-akhmatova",
+    "category": "workshop",
+    "title": [
+      "«В Рождество все немного волхвы…»",
+      "“At Christmas we are all a little like the Magi…”"
+    ],
+    "description": [
+      [
+        "В мемориальной экспозиции Фонтанного дома пройдёт мастерская медленного чтения. В программе стихи Анны Ахматовой, Бориса Пастернака и Иосифа Бродского. Возраст участников от 16 лет.",
+        "A slow reading workshop in the memorial rooms of the Fountain House brings together poems by Anna Akhmatova, Boris Pasternak and Joseph Brodsky. Ages 16 and over."
+      ],
+      [
+        "Прочитайте одну строку про себя, затем вслух. На каком слове вам захотелось задержаться?",
+        "Read a line silently, then aloud. Which word made you pause?"
+      ]
+    ],
+    "url": "https://www.akhmatova.spb.ru/afisha#rec1897185941",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-24": [
+        "16:00"
+      ]
+    },
+    "from": "2026-12-24",
+    "to": "2026-12-24"
+  },
+  {
+    "id": "spb-akhmatova-gordin",
+    "venueId": "spb-akhmatova",
+    "category": "lecture",
+    "title": [
+      "Яков Гордин. Русская литература — пространство тревоги",
+      "Yakov Gordin. Russian Literature as a Space of Anxiety"
+    ],
+    "description": [
+      [
+        "В афише встреч Музея Анны Ахматовой Яков Гордин дал своему выступлению название «Русская литература — пространство тревоги». Встреча рассчитана на слушателей от 16 лет.",
+        "The Anna Akhmatova Museum lists a talk by Yakov Gordin called Russian Literature as a Space of Anxiety. Ages 16 and over."
+      ],
+      [
+        "Какое произведение вам напомнило слово «тревога»? Сравните свои ассоциации с примерами, которые прозвучат на встрече.",
+        "What work comes to mind when you hear the word “anxiety”? Compare your choice with the examples in the talk."
+      ]
+    ],
+    "url": "https://www.akhmatova.spb.ru/afisha#rec481348539",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-17": [
+        "18:30"
+      ]
+    },
+    "from": "2026-12-17",
+    "to": "2026-12-17"
+  },
+  {
+    "id": "msk-nations-wise",
+    "venueId": "msk-theatre-of-nations",
+    "category": "performance",
+    "title": [
+      "На всякого мудреца",
+      "Enough Stupidity in Every Wise Man"
+    ],
+    "description": [
+      [
+        "Константин Богомолов взял за основу комедию Александра Островского «На всякого мудреца довольно простоты». В центре истории молодой Егор Глумов.",
+        "Konstantin Bogomolov’s production draws on Alexander Ostrovsky’s comedy Enough Stupidity in Every Wise Man. The central figure is young Yegor Glumov."
+      ],
+      [
+        "Сравните, как Глумов держится с разными собеседниками. Кто первым замечает перемену?",
+        "Compare Glumov’s manner with different people. Who notices the change first?"
+      ]
+    ],
+    "url": "https://theatreofnations.ru/performances/na-vsyakogo-mudretsa",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-20": [
+        "19:00"
+      ],
+      "2026-12-21": [
+        "19:00"
+      ]
+    },
+    "from": "2026-12-20",
+    "to": "2026-12-21",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "На всякого мудреца · Основная сцена · 2026-12-20 19:00, 2026-12-21 19:00"
+    },
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+    "startUrls": {
+      "2026-12-20": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+      "2026-12-21": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31"
+    },
+    "sessionDates": [
+      "2026-12-20",
+      "2026-12-21"
+    ]
+  },
+  {
+    "id": "msk-nations-visits",
+    "venueId": "msk-theatre-of-nations",
+    "category": "performance",
+    "title": [
+      "Десять посещений моей возлюбленной",
+      "Ten Visits to My Beloved"
+    ],
+    "description": [
+      [
+        "Мурат Абулкатинов поставил роман Василия Аксёнова о первой любви. Олег Истомин встречается с Таней, девочкой из соседней деревни.",
+        "Murat Abulkatinov stages Vasily Aksyonov’s novel about first love. Oleg Istomin meets Tanya, a girl from a neighbouring village."
+      ],
+      [
+        "Как между двумя встречами меняется представление Олега о Тане? Найдите реплику, в которой это слышно.",
+        "How does Oleg’s idea of Tanya change between two visits? Listen for a line that gives it away."
+      ]
+    ],
+    "url": "https://theatreofnations.ru/performances/desyat-poseschenij-moej-vozlyublennoj",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-22": [
+        "20:00"
+      ]
+    },
+    "from": "2026-12-22",
+    "to": "2026-12-22",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Десять посещений моей возлюбленной · Малая сцена · 2026-12-22 20:00"
+    },
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+    "startUrls": {
+      "2026-12-22": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31"
+    }
+  },
+  {
+    "id": "msk-nations-woolf",
+    "venueId": "msk-theatre-of-nations",
+    "category": "performance",
+    "title": [
+      "Кто боится Вирджинии Вулф?",
+      "Who’s Afraid of Virginia Woolf?"
+    ],
+    "description": [
+      [
+        "Данил Чащин ставит пьесу Эдварда Олби. Джорджа и Марту играют Евгений Миронов и Агриппина Стеклова.",
+        "Danil Chashchin directs Edward Albee’s play. Yevgeny Mironov and Agrippina Steklova play George and Martha."
+      ],
+      [
+        "Прислушайтесь, как меняется тон хозяев при гостях. В какой момент шутка становится угрозой?",
+        "Listen to how the hosts speak in front of their guests. When does a joke become a threat?"
+      ]
+    ],
+    "url": "https://theatreofnations.ru/performances/kto-boitsya-virdzhinii-vulf",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-23": [
+        "19:00"
+      ],
+      "2026-12-24": [
+        "19:00"
+      ]
+    },
+    "from": "2026-12-23",
+    "to": "2026-12-24",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Кто боится Вирджинии Вулф? · Основная сцена · 2026-12-23 19:00, 2026-12-24 19:00"
+    },
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+    "startUrls": {
+      "2026-12-23": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+      "2026-12-24": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31"
+    },
+    "sessionDates": [
+      "2026-12-23",
+      "2026-12-24"
+    ]
+  },
+  {
+    "id": "msk-nations-ghosts",
+    "venueId": "msk-theatre-of-nations",
+    "category": "performance",
+    "title": [
+      "Призраки",
+      "Ghosts"
+    ],
+    "description": [
+      [
+        "В постановке Дениса Азарова по пьесе Генрика Ибсена «Привидения» вдова Элена Алвинг открывает приют. В роли фру Алвинг Сати Спивакова.",
+        "In Denis Azarov’s production of Henrik Ibsen’s Ghosts, the widowed Helene Alving opens an orphanage. Sati Spivakova plays Mrs Alving."
+      ],
+      [
+        "Какой разговор впервые ставит под сомнение благополучие семьи? Обратите внимание на то, о чём герои умалчивают.",
+        "Which conversation first casts doubt on the family’s apparent happiness? Listen for what the characters leave unsaid."
+      ]
+    ],
+    "url": "https://theatreofnations.ru/performances/prizraki",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-23": [
+        "20:00"
+      ]
+    },
+    "from": "2026-12-23",
+    "to": "2026-12-23",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Призраки · Малая сцена · 2026-12-23 20:00"
+    },
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+    "startUrls": {
+      "2026-12-23": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31"
+    }
+  },
+  {
+    "id": "msk-nations-sato",
+    "venueId": "msk-theatre-of-nations",
+    "category": "performance",
+    "title": [
+      "Сато",
+      "Sato"
+    ],
+    "description": [
+      [
+        "Пятилетний Костя утверждает, что в нём живёт пленный контр-адмирал инопланетной цивилизации. Филипп Гуревич перенёс на сцену роман Рагима Джафарова.",
+        "Five-year-old Kostya says that a captive rear admiral from an alien civilisation lives inside him. Filipp Gurevich adapts Ragim Dzhafarov’s novel for the stage."
+      ],
+      [
+        "Сравните словарь ребёнка и речь его собеседницы, психолога Даши. Кто из них чаще задаёт вопросы?",
+        "Compare the boy’s vocabulary with that of Dasha, his psychologist. Which of them asks more questions?"
+      ]
+    ],
+    "url": "https://theatreofnations.ru/performances/sato",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-24": [
+        "20:00"
+      ],
+      "2026-12-25": [
+        "20:00"
+      ]
+    },
+    "from": "2026-12-24",
+    "to": "2026-12-25",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Сато · Малая сцена · 2026-12-24 20:00, 2026-12-25 20:00"
+    },
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+    "startUrls": {
+      "2026-12-24": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+      "2026-12-25": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31"
+    },
+    "sessionDates": [
+      "2026-12-24",
+      "2026-12-25"
+    ]
+  },
+  {
+    "id": "msk-nations-nasreddin",
+    "venueId": "msk-theatre-of-nations",
+    "category": "performance",
+    "title": [
+      "Ходжа Насреддин",
+      "Hodja Nasreddin"
+    ],
+    "description": [
+      [
+        "В кукольном спектакле о приключениях Ходжи рассказывает его Ишак. Ходжу озвучил Константин Хабенский, Ишака — Евгений Миронов.",
+        "In this puppet production, the donkey tells the story of his master’s adventures. Konstantin Khabensky voices Hodja and Yevgeny Mironov voices the donkey."
+      ],
+      [
+        "Посмотрите, как кукла начинает фразу ещё до первого слова. Что успевает сообщить движение головы?",
+        "Watch how the puppet begins a sentence before the first word. What does a tilt of the head already tell you?"
+      ]
+    ],
+    "url": "https://theatreofnations.ru/performances/hodzha-nasreddin",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-26": [
+        "18:00"
+      ],
+      "2026-12-27": [
+        "14:00",
+        "18:00"
+      ]
+    },
+    "from": "2026-12-26",
+    "to": "2026-12-27",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Ходжа Насреддин · Малая сцена · 2026-12-26 18:00, 2026-12-27 14:00, 2026-12-27 18:00"
+    },
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+    "startUrls": {
+      "2026-12-26": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+      "2026-12-27": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31"
+    },
+    "sessionDates": [
+      "2026-12-26",
+      "2026-12-27"
+    ]
+  },
+  {
+    "id": "msk-nations-daughter",
+    "venueId": "msk-theatre-of-nations",
+    "category": "performance",
+    "title": [
+      "Взрослая дочь молодого человека",
+      "A Young Man’s Grown-Up Daughter"
+    ],
+    "description": [
+      [
+        "В основе спектакля пьеса Виктора Славкина «Дочь стиляги». Через двадцать лет бывшие однокурсники встречаются в одной квартире.",
+        "Based on Viktor Slavkin’s A Stilyaga’s Daughter, the play brings former classmates together in a flat twenty years later."
+      ],
+      [
+        "Кто из героев пробует заговорить на языке своей молодости и как на это реагирует следующее поколение?",
+        "Who tries to speak the language of their youth, and how does the next generation respond?"
+      ]
+    ],
+    "url": "https://theatreofnations.ru/performances/vzroslaya-doch-molodogo-cheloveka",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-29": [
+        "20:00"
+      ],
+      "2026-12-30": [
+        "20:00"
+      ]
+    },
+    "from": "2026-12-29",
+    "to": "2026-12-30",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Взрослая дочь молодого человека · Малая сцена · 2026-12-29 20:00, 2026-12-30 20:00"
+    },
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+    "startUrls": {
+      "2026-12-29": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31",
+      "2026-12-30": "https://theatreofnations.ru/events/?date_start=2026-12-01&date_end=2026-12-31"
+    },
+    "sessionDates": [
+      "2026-12-29",
+      "2026-12-30"
+    ]
+  },
+  {
+    "id": "msk-nations-artist",
+    "venueId": "msk-theatre-of-nations",
+    "category": "performance",
+    "title": [
+      "Как я стал художником",
+      "How I Became an Artist"
+    ],
+    "description": [
+      [
+        "На семейном спектакле-променаде зрители идут за Никитой. Малая сцена превращается из мастерской художника в квартиру мальчика.",
+        "In this family promenade performance the audience follows Nikita as the Small Stage changes from an artist’s studio into a boy’s flat."
+      ],
+      [
+        "Театр просит принести сменную обувь или надеть бахилы. Заметьте, какой предмет первым вызывает у Никиты воспоминание.",
+        "The theatre asks visitors to bring indoor shoes or wear shoe covers. Which object first stirs a memory for Nikita?"
+      ]
+    ],
+    "url": "https://theatreofnations.ru/performances/kak-ya-stal-hudozhnikom",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-03": [
+        "15:00",
+        "18:00"
+      ],
+      "2027-01-04": [
+        "12:00",
+        "15:00",
+        "18:00"
+      ],
+      "2027-01-05": [
+        "12:00",
+        "15:00",
+        "18:00"
+      ],
+      "2027-01-06": [
+        "12:00",
+        "15:00",
+        "18:00"
+      ],
+      "2027-01-07": [
+        "12:00",
+        "15:00",
+        "18:00"
+      ]
+    },
+    "from": "2027-01-03",
+    "to": "2027-01-07",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Малая сцена · 2027-01-03 15:00, 18:00 · 2027-01-04 12:00, 15:00, 18:00 · 2027-01-05 12:00, 15:00, 18:00 · 2027-01-06 12:00, 15:00, 18:00 · 2027-01-07 12:00, 15:00, 18:00"
+    },
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+    "startUrls": {
+      "2027-01-03": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+      "2027-01-04": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+      "2027-01-05": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+      "2027-01-06": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+      "2027-01-07": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31"
+    },
+    "sessionDates": [
+      "2027-01-03",
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-07"
+    ]
+  },
+  {
+    "id": "msk-nations-julie",
+    "venueId": "msk-theatre-of-nations",
+    "category": "performance",
+    "title": [
+      "Жюли",
+      "Julie"
+    ],
+    "description": [
+      [
+        "Режиссёр из Южной Африки Джеймс Нобо обращается к пьесе Августа Стриндберга «Фрёкен Жюли». Жюли, дочь аристократа, играет Ольга Лерман. Её партнёр по этой истории — лакей Жан.",
+        "South African director James Ngcobo stages August Strindberg’s Miss Julie, with Olga Lerman as the aristocrat’s daughter. Jean, a valet, is at the heart of her story."
+      ],
+      [
+        "Проследите за расстоянием между Жюли и Жаном. Когда один из них вынуждает другого отступить?",
+        "Watch the distance between Julie and Jean. When does one force the other to step back?"
+      ]
+    ],
+    "url": "https://theatreofnations.ru/performances/zhyuli",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-12": [
+        "20:00"
+      ],
+      "2027-01-13": [
+        "20:00"
+      ]
+    },
+    "from": "2027-01-12",
+    "to": "2027-01-13",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Жюли · Малая сцена · 2027-01-12 20:00, 2027-01-13 20:00"
+    },
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+    "startUrls": {
+      "2027-01-12": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+      "2027-01-13": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31"
+    },
+    "sessionDates": [
+      "2027-01-12",
+      "2027-01-13"
+    ]
+  },
+  {
+    "id": "msk-nations-summer",
+    "venueId": "msk-theatre-of-nations",
+    "category": "performance",
+    "title": [
+      "Последнее лето",
+      "The Last Summer"
+    ],
+    "description": [
+      [
+        "Данил Чащин переносит действие в дачную Куоккалу, нынешнее Репино. В кругу Анны, жены офицера, говорят о поэтах, бывавших здесь летом.",
+        "Danil Chashchin takes the audience to the summer resort of Kuokkala, now Repino. Anna, an officer’s wife, and her circle talk about poets who spent time here."
+      ],
+      [
+        "Какое имя помогает вам определить эпоху? Сравните догадки до и после разговора о будущем.",
+        "Which name helped you place the story in time? Compare your guesses before and after the conversation about the future."
+      ]
+    ],
+    "url": "https://theatreofnations.ru/performances/poslednee-leto",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-13": [
+        "19:00"
+      ],
+      "2027-01-14": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-13",
+    "to": "2027-01-14",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Последнее лето · Основная сцена · 2027-01-13 19:00, 2027-01-14 19:00"
+    },
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+    "startUrls": {
+      "2027-01-13": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+      "2027-01-14": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31"
+    },
+    "sessionDates": [
+      "2027-01-13",
+      "2027-01-14"
+    ]
+  },
+  {
+    "id": "msk-nations-gorky",
+    "venueId": "msk-theatre-of-nations",
+    "category": "performance",
+    "title": [
+      "Горький. Любовь",
+      "Gorky. Love"
+    ],
+    "description": [
+      [
+        "Филипп Гуревич рассказывает о Максиме Горьком голосами четырёх близких ему женщин. Среди героинь Мария Андреева и Мария Будберг.",
+        "Filipp Gurevich tells the story of Maxim Gorky through four women close to him, including Maria Andreyeva and Maria Budberg."
+      ],
+      [
+        "Найдите деталь, которую две героини запомнили по-разному. Чей голос меняет ваше отношение к писателю?",
+        "Look for a detail two women remember differently. Whose voice changes how you see the writer?"
+      ]
+    ],
+    "url": "https://theatreofnations.ru/performances/gorkij-lyubov",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-14": [
+        "20:00"
+      ]
+    },
+    "from": "2027-01-14",
+    "to": "2027-01-14",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Горький. Любовь · Малая сцена · 2027-01-14 20:00"
+    },
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+    "startUrls": {
+      "2027-01-14": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31"
+    }
+  },
+  {
+    "id": "msk-nations-shepherd",
+    "venueId": "msk-theatre-of-nations",
+    "category": "performance",
+    "title": [
+      "Пастух и пастушка",
+      "The Shepherd and the Shepherdess"
+    ],
+    "description": [
+      [
+        "Сергей Сотников поставил на Малой сцене военную повесть Виктора Астафьева. Подзаголовок истории Бориса — «современная пастораль».",
+        "Sergey Sotnikov stages Viktor Astafyev’s wartime novella on the Small Stage. The author subtitled Boris’s story “a modern pastoral”."
+      ],
+      [
+        "Выберите момент тишины. Что говорит о состоянии Бориса пауза между репликами?",
+        "Choose a moment of silence. What does a pause between lines reveal about Boris?"
+      ]
+    ],
+    "url": "https://theatreofnations.ru/performances/pastuh-i-pastushka",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-15": [
+        "20:00"
+      ],
+      "2027-01-16": [
+        "20:00"
+      ]
+    },
+    "from": "2027-01-15",
+    "to": "2027-01-16",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Пастух и пастушка · Малая сцена · 2027-01-15 20:00, 2027-01-16 20:00"
+    },
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+    "startUrls": {
+      "2027-01-15": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+      "2027-01-16": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31"
+    },
+    "sessionDates": [
+      "2027-01-15",
+      "2027-01-16"
+    ]
+  },
+  {
+    "id": "msk-nations-don",
+    "venueId": "msk-theatre-of-nations",
+    "category": "performance",
+    "title": [
+      "Тихий Дон",
+      "And Quiet Flows the Don"
+    ],
+    "description": [
+      [
+        "Команда из России и Китая ставит сагу о казачестве по роману Михаила Шолохова. Судьба Григория Мелехова переплетена с историями нескольких семей.",
+        "A Russian and Chinese team stages a Cossack saga based on Mikhail Sholokhov’s novel. Grigory Melekhov’s fate is bound up with the stories of several families."
+      ],
+      [
+        "В какой семейной сцене вы впервые замечаете, как война меняет отношения между близкими?",
+        "In which family scene do you first notice the war changing relationships?"
+      ]
+    ],
+    "url": "https://theatreofnations.ru/performances/tihij-don",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-17": [
+        "18:00"
+      ],
+      "2027-01-18": [
+        "18:00"
+      ],
+      "2027-01-19": [
+        "18:00"
+      ]
+    },
+    "from": "2027-01-17",
+    "to": "2027-01-19",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Тихий Дон · Основная сцена · 2027-01-17 18:00, 2027-01-18 18:00, 2027-01-19 18:00"
+    },
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+    "startUrls": {
+      "2027-01-17": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+      "2027-01-18": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+      "2027-01-19": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31"
+    },
+    "sessionDates": [
+      "2027-01-17",
+      "2027-01-18",
+      "2027-01-19"
+    ]
+  },
+  {
+    "id": "msk-nations-husband",
+    "venueId": "msk-theatre-of-nations",
+    "category": "performance",
+    "title": [
+      "Я не убивала своего мужа",
+      "I Did Not Kill My Husband"
+    ],
+    "description": [
+      [
+        "Мария Смольникова играет Ли Сюэлянь, решившуюся на фиктивный развод. Первоисточник спектакля — роман Лю Чжэньюня «Я не Пань Цзиньлянь».",
+        "Maria Smolnikova plays Li Xuelian, who agrees to a sham divorce. The production is based on Liu Zhenyun’s novel I Am Not Pan Jinlian."
+      ],
+      [
+        "Прочитайте оба названия. Какая из двух фраз точнее передаёт то, в чём героиня пытается убедить окружающих?",
+        "Read both titles. Which phrase better captures what the heroine is trying to convince others of?"
+      ]
+    ],
+    "url": "https://theatreofnations.ru/performances/ya-ne-ubivala-svoego-muzha",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-18": [
+        "20:00"
+      ],
+      "2027-01-19": [
+        "20:00"
+      ]
+    },
+    "from": "2027-01-18",
+    "to": "2027-01-19",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Я не убивала своего мужа · Малая сцена · 2027-01-18 20:00, 2027-01-19 20:00"
+    },
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+    "startUrls": {
+      "2027-01-18": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+      "2027-01-19": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31"
+    },
+    "sessionDates": [
+      "2027-01-18",
+      "2027-01-19"
+    ]
+  },
+  {
+    "id": "msk-nations-living",
+    "venueId": "msk-theatre-of-nations",
+    "category": "performance",
+    "title": [
+      "Живой Т.",
+      "The Living T."
+    ],
+    "description": [
+      [
+        "Данил Чащин обращается к пьесе Льва Толстого «Живой труп». Рядом с историей Фёдора Протасова развивается вторая линия — отношения Толстого и его жены Софьи Андреевны.",
+        "Danil Chashchin turns to Leo Tolstoy’s The Living Corpse. A second strand alongside Fyodor Protasov’s story follows Tolstoy and his wife Sofya Andreyevna."
+      ],
+      [
+        "Услышите ли вы в речи Протасова слова, которые могли бы принадлежать самому Толстому?",
+        "Can you hear words in Protasov’s speech that might belong to Tolstoy himself?"
+      ]
+    ],
+    "url": "https://theatreofnations.ru/performances/zhivoy-t",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-20": [
+        "20:00"
+      ]
+    },
+    "from": "2027-01-20",
+    "to": "2027-01-20",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Живой Т. · Малая сцена · 2027-01-20 20:00"
+    },
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+    "startUrls": {
+      "2027-01-20": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31"
+    }
+  },
+  {
+    "id": "msk-nations-voznesensky",
+    "venueId": "msk-theatre-of-nations",
+    "category": "performance",
+    "title": [
+      "«Наше всё…» Вознесенский. Цветёт миндаль",
+      "Our Everything. Voznesensky. The Almond Tree Is in Bloom"
+    ],
+    "description": [
+      [
+        "Роман Шаляпин ставит спектакль по стихам и биографии Андрея Вознесенского. В программке напоминают, что поэт написал либретто «Юноны и Авось» и слова песни «Миллион алых роз».",
+        "Roman Shalyapin draws on Andrey Voznesensky’s poetry and life. The programme recalls that the poet wrote the libretto for Juno and Avos and the lyrics to A Million Scarlet Roses."
+      ],
+      [
+        "Выберите строку с особенно чётким ритмом. Какую мелодию вы слышите в ней без музыки?",
+        "Choose a line with a strong rhythm. What melody do you hear in the words alone?"
+      ]
+    ],
+    "url": "https://theatreofnations.ru/performances/nashe-vsyo-voznesenskij-tsvetyot-mindal",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-21": [
+        "20:00"
+      ]
+    },
+    "from": "2027-01-21",
+    "to": "2027-01-21",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "«Наше всё…» Вознесенский. Цветёт миндаль · Малая сцена · 2027-01-21 20:00"
+    },
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+    "startUrls": {
+      "2027-01-21": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31"
+    }
+  },
+  {
+    "id": "msk-nations-vanya",
+    "venueId": "msk-theatre-of-nations",
+    "category": "performance",
+    "title": [
+      "Дядя Ваня",
+      "Uncle Vanya"
+    ],
+    "description": [
+      [
+        "Стефан Брауншвейг поставил пьесу Антона Чехова. В роли Ивана Петровича Войницкого Евгений Миронов. В 2020 году спектакль показали в парижском театре «Одеон».",
+        "Stéphane Braunschweig directs Anton Chekhov’s play, with Yevgeny Mironov as Ivan Petrovich Voynitsky. The production travelled to the Odéon in Paris in 2020."
+      ],
+      [
+        "Режиссёр обращает внимание на экологическую тему пьесы. Как герои говорят о будущем лесов?",
+        "The director draws attention to the play’s environmental concerns. How do the characters speak about the future of the forests?"
+      ]
+    ],
+    "url": "https://theatreofnations.ru/performances/dyadya-vanya",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-22": [
+        "19:00"
+      ],
+      "2027-01-23": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-22",
+    "to": "2027-01-23",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Дядя Ваня · Основная сцена · 2027-01-22 19:00, 2027-01-23 19:00"
+    },
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+    "startUrls": {
+      "2027-01-22": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+      "2027-01-23": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31"
+    },
+    "sessionDates": [
+      "2027-01-22",
+      "2027-01-23"
+    ]
+  },
+  {
+    "id": "msk-nations-mumu",
+    "venueId": "msk-theatre-of-nations",
+    "category": "performance",
+    "title": [
+      "Му-Му",
+      "Mu-Mu"
+    ],
+    "description": [
+      [
+        "Персонажи Ивана Тургенева встречаются на Основной сцене в комедии дель арте. Среди героев Охотник и Герасим.",
+        "Characters from Ivan Turgenev’s writing meet in a commedia dell’arte production on the Main Stage. They include the Hunter and Gerasim."
+      ],
+      [
+        "Как меняется знакомая история, когда её рассказывают средствами комедии? В какой момент перестаёт быть смешно?",
+        "How does comedy change a familiar story? At what point does it stop being funny?"
+      ]
+    ],
+    "url": "https://theatreofnations.ru/performances/mu-mu",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-24": [
+        "19:00"
+      ],
+      "2027-01-25": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-24",
+    "to": "2027-01-25",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Му-Му · Основная сцена · 2027-01-24 19:00, 2027-01-25 19:00"
+    },
+    "dateUrl": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+    "startUrls": {
+      "2027-01-24": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31",
+      "2027-01-25": "https://theatreofnations.ru/events/?date_start=2027-01-01&date_end=2027-01-31"
+    },
+    "sessionDates": [
+      "2027-01-24",
+      "2027-01-25"
+    ]
+  },
+  {
+    "id": "spb-mk-cinderella",
+    "venueId": "spb-mikhailovsky",
+    "category": "performance",
+    "title": [
+      "Золушка",
+      "Cinderella"
+    ],
+    "description": [
+      [
+        "В балете Сергея Прокофьева на помощь Золушке приходят феи времён года. Именно они одевают её к балу.",
+        "In Sergey Prokofiev’s ballet the fairies of the seasons come to Cinderella’s aid and dress her for the ball."
+      ],
+      [
+        "Попробуйте узнать каждое время года по движению танцовщицы, затем по оркестровой краске.",
+        "Try to recognise each season first by the dancer’s movements, then by the sound of the orchestra."
+      ]
+    ],
+    "url": "https://mikhailovsky.ru/afisha/performances/detail/2835092/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-03": [
+        "13:00"
+      ]
+    },
+    "from": "2027-01-03",
+    "to": "2027-01-03"
+  },
+  {
+    "id": "spb-mk-bat",
+    "venueId": "spb-mikhailovsky",
+    "category": "performance",
+    "title": [
+      "Летучая мышь",
+      "Die Fledermaus"
+    ],
+    "description": [
+      [
+        "В оперетте Иоганна Штрауса горничная Адель получает письмо от сестры, танцовщицы Иды. Появляется шанс попасть на бал к князю Орловскому.",
+        "In Johann Strauss’s operetta the maid Adele receives a letter from her sister Ida, a dancer. It brings a chance to attend Prince Orlofsky’s ball."
+      ],
+      [
+        "Проследите, как Адель меняет манеру держаться. Что в её поведении остаётся прежним?",
+        "Watch Adele change her manner. What stays the same about her behaviour?"
+      ]
+    ],
+    "url": "https://mikhailovsky.ru/afisha/performances/detail/2835647/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-05": [
+        "13:00"
+      ]
+    },
+    "from": "2027-01-05",
+    "to": "2027-01-05"
+  },
+  {
+    "id": "spb-mk-queen",
+    "venueId": "spb-mikhailovsky",
+    "category": "performance",
+    "title": [
+      "Пиковая дама",
+      "The Queen of Spades"
+    ],
+    "description": [
+      [
+        "Первое действие оперы Петра Чайковского начинается в Летнем саду ранней петербургской весной. Аллеи полны гуляющих.",
+        "Pyotr Tchaikovsky’s opera opens in the Summer Garden in early spring. The avenues are crowded with people out for a walk."
+      ],
+      [
+        "Как среди голосов гуляющих выделяется голос Германа? Заметьте, что в этот момент играет оркестр.",
+        "How does Hermann’s voice stand out from the crowd? Notice what the orchestra plays at that moment."
+      ]
+    ],
+    "url": "https://mikhailovsky.ru/afisha/performances/detail/2870527/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-12": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-12",
+    "to": "2027-01-12"
+  },
+  {
+    "id": "spb-mk-quixote",
+    "venueId": "spb-mikhailovsky",
+    "category": "performance",
+    "title": [
+      "Дон Кихот",
+      "Don Quixote"
+    ],
+    "description": [
+      [
+        "Балет Людвига Минкуса начинается с пролога. В любовной истории Китри и цирюльника Базиля немалую роль играет отец девушки Лоренцо.",
+        "Ludwig Minkus’s ballet opens with a prologue. Kitri’s father Lorenzo plays a considerable part in her love story with Basilio, the barber."
+      ],
+      [
+        "По какому жесту зритель понимает, что Базиль затеял розыгрыш?",
+        "Which gesture lets the audience in on Basilio’s trick?"
+      ]
+    ],
+    "url": "https://mikhailovsky.ru/afisha/performances/detail/2870538/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-14": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-14",
+    "to": "2027-01-14"
+  },
+  {
+    "id": "spb-mk-giselle",
+    "venueId": "spb-mikhailovsky",
+    "category": "performance",
+    "title": [
+      "Жизель, или Вилисы",
+      "Giselle, or The Wilis"
+    ],
+    "description": [
+      [
+        "В балете Адольфа Адана граф скрывает свой титул. Он надевает крестьянское платье и ухаживает за Жизелью.",
+        "In Adolphe Adam’s ballet a count hides his rank, puts on peasant clothes and courts Giselle."
+      ],
+      [
+        "Какая деталь осанки или поклона может выдать происхождение графа раньше, чем раскроется обман?",
+        "Which detail of his posture or bow might betray his rank before the deception comes to light?"
+      ]
+    ],
+    "url": "https://mikhailovsky.ru/afisha/performances/detail/2870540/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-16": [
+        "12:00"
+      ]
+    },
+    "from": "2027-01-16",
+    "to": "2027-01-16"
+  },
+  {
+    "id": "spb-mk-tosca",
+    "venueId": "spb-mikhailovsky",
+    "category": "performance",
+    "title": [
+      "Тоска",
+      "Tosca"
+    ],
+    "description": [
+      [
+        "В начале оперы Джакомо Пуччини художник Каварадосси пишет Марию Магдалину. В её чертах Тоска замечает сходство со знакомой маркизой.",
+        "In the opening scene of Giacomo Puccini’s opera, Cavaradossi is painting Mary Magdalene. Tosca notices a resemblance to a marchioness she knows."
+      ],
+      [
+        "Уловите переход от разговора о живописи к ревности. Кто первым выдаёт перемену настроения — певица или оркестр?",
+        "Listen for the moment a conversation about painting turns to jealousy. Who signals the change first, the singer or the orchestra?"
+      ]
+    ],
+    "url": "https://mikhailovsky.ru/afisha/performances/detail/2870542/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-16": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-16",
+    "to": "2027-01-16"
+  },
+  {
+    "id": "spb-mk-pony",
+    "venueId": "spb-mikhailovsky",
+    "category": "performance",
+    "title": [
+      "Конёк-Горбунок",
+      "The Little Humpbacked Horse"
+    ],
+    "description": [
+      [
+        "В оформлении балета Родиона Щедрина по сказке Петра Ершова использованы мотивы палехских росписей.",
+        "The designs for Rodion Shchedrin’s ballet, based on Pyotr Yershov’s fairy tale, draw on Palekh painting."
+      ],
+      [
+        "Выберите одну линию орнамента и проследите, как она читается на расстоянии театрального зала.",
+        "Choose one ornamental line and see how it reads from across the auditorium."
+      ]
+    ],
+    "url": "https://mikhailovsky.ru/afisha/performances/detail/2870546/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-17": [
+        "13:00"
+      ]
+    },
+    "from": "2027-01-17",
+    "to": "2027-01-17"
+  },
+  {
+    "id": "spb-mk-masked-ball",
+    "venueId": "spb-mikhailovsky",
+    "category": "performance",
+    "title": [
+      "Бал-маскарад",
+      "Un ballo in maschera"
+    ],
+    "description": [
+      [
+        "В опере Джузеппе Верди король Густаво предлагает отправиться к предсказательнице Ульрике. Встреча с ней меняет ход истории.",
+        "In Giuseppe Verdi’s opera King Gustavo proposes a visit to the fortune teller Ulrica. Their meeting changes the course of the story."
+      ],
+      [
+        "Кто принимает предсказание всерьёз? Сравните реакции героев в ансамбле.",
+        "Who takes the prophecy seriously? Compare the characters’ reactions in the ensemble."
+      ]
+    ],
+    "url": "https://mikhailovsky.ru/afisha/performances/detail/2870550/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-19": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-19",
+    "to": "2027-01-19"
+  },
+  {
+    "id": "spb-mk-barber",
+    "venueId": "spb-mikhailovsky",
+    "category": "performance",
+    "title": [
+      "Севильский цирюльник",
+      "The Barber of Seville"
+    ],
+    "description": [
+      [
+        "Граф Альмавива нанимает музыкантов для серенады Розине. Так начинается ухаживание за воспитанницей доктора Бартоло в комической опере Джоаккино Россини.",
+        "Count Almaviva hires musicians to accompany his serenade to Rosina. So begins his courtship of Dr Bartolo’s ward in Gioachino Rossini’s comic opera."
+      ],
+      [
+        "Когда аккомпанемент помогает графу, а когда привлекает слишком много внимания?",
+        "When does the accompaniment help the count, and when does it draw too much attention?"
+      ]
+    ],
+    "url": "https://mikhailovsky.ru/afisha/performances/detail/2870556/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-22": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-22",
+    "to": "2027-01-22"
+  },
+  {
+    "id": "spb-mk-corsair",
+    "venueId": "spb-mikhailovsky",
+    "category": "performance",
+    "title": [
+      "Корсар",
+      "Le Corsaire"
+    ],
+    "description": [
+      [
+        "Корабль Конрада терпит крушение. В балете Михайловского театра капитан оказывается у рыбачьей деревни без сознания.",
+        "Conrad’s ship is wrecked. In the Mikhailovsky’s ballet the captain lies unconscious near a fishing village."
+      ],
+      [
+        "Следите за группой танцовщиков. Как движение нескольких людей передаёт силу волны?",
+        "Watch the ensemble. How do several bodies moving together convey the force of a wave?"
+      ]
+    ],
+    "url": "https://mikhailovsky.ru/afisha/performances/detail/2870559/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-23": [
+        "13:00"
+      ]
+    },
+    "from": "2027-01-23",
+    "to": "2027-01-23"
+  },
+  {
+    "id": "spb-mk-paris",
+    "venueId": "spb-mikhailovsky",
+    "category": "performance",
+    "title": [
+      "Пламя Парижа",
+      "The Flames of Paris"
+    ],
+    "description": [
+      [
+        "Первая картина балета Бориса Асафьева переносит нас в предместье Марселя летом 1792 года. У замка появляются Гаспар и его дети Жанна и Жак.",
+        "Boris Asafyev’s ballet opens on the outskirts of Marseille in the summer of 1792. Gaspard and his children Jeanne and Jacques appear near the castle."
+      ],
+      [
+        "Заметьте, как меняется шаг отдельного героя, когда к нему присоединяется толпа.",
+        "Notice how an individual dancer’s stride changes as the crowd joins in."
+      ]
+    ],
+    "url": "https://mikhailovsky.ru/afisha/performances/detail/2870563/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-24": [
+        "13:00"
+      ]
+    },
+    "from": "2027-01-24",
+    "to": "2027-01-24"
+  },
+  {
+    "id": "spb-mk-swan",
+    "venueId": "spb-mikhailovsky",
+    "category": "performance",
+    "title": [
+      "Лебединое озеро",
+      "Swan Lake"
+    ],
+    "description": [
+      [
+        "В балете Петра Чайковского гости празднуют совершеннолетие принца Зигфрида. Королева дарит сыну арбалет.",
+        "In Pyotr Tchaikovsky’s ballet guests celebrate Prince Siegfried’s coming of age. The queen gives him a crossbow."
+      ],
+      [
+        "Сравните придворные поклоны и движения у озера. Где меняется рисунок рук Зигфрида?",
+        "Compare the bows at court with the movements by the lake. Where do Siegfried’s arm gestures change?"
+      ]
+    ],
+    "url": "https://mikhailovsky.ru/afisha/performances/detail/2870567/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-26": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-26",
+    "to": "2027-01-26"
+  },
+  {
+    "id": "spb-mk-traviata",
+    "venueId": "spb-mikhailovsky",
+    "category": "performance",
+    "title": [
+      "Травиата",
+      "La traviata"
+    ],
+    "description": [
+      [
+        "В опере Джузеппе Верди гостей развлекает Альфред. По их просьбе он поёт застольную песню в честь Виолетты.",
+        "In Giuseppe Verdi’s opera Alfredo entertains the guests. At their request he sings a drinking song in Violetta’s honour."
+      ],
+      [
+        "Проследите, как Виолетта подхватывает мелодию. Меняется ли смысл музыкальной фразы, когда её повторяет хор?",
+        "Listen as Violetta takes up the tune. Does the musical phrase mean something different when the chorus repeats it?"
+      ]
+    ],
+    "url": "https://mikhailovsky.ru/afisha/performances/detail/2870575/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-30": [
+        "18:00"
+      ]
+    },
+    "from": "2027-01-30",
+    "to": "2027-01-30"
+  },
+  {
+    "id": "spb-mk-cipollino",
+    "venueId": "spb-mikhailovsky",
+    "category": "performance",
+    "title": [
+      "Чиполлино",
+      "Cipollino"
+    ],
+    "description": [
+      [
+        "В сказочном городе балета Карэна Хачатуряна профессор Груша играет на скрипке. Жители города пускаются в пляс.",
+        "In the fairy-tale town of Karen Khachaturian’s ballet Professor Pear plays the violin. The townspeople begin to dance."
+      ],
+      [
+        "Какие движения напоминают игру скрипача? Попробуйте узнать героя по ним, даже когда он поворачивается спиной.",
+        "Which gestures resemble a violinist’s movements? Try recognising the character from behind."
+      ]
+    ],
+    "url": "https://mikhailovsky.ru/afisha/performances/detail/2870579/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-31": [
+        "13:00"
+      ]
+    },
+    "from": "2027-01-31",
+    "to": "2027-01-31"
+  },
+  {
+    "id": "spb-mk-stabat",
+    "venueId": "spb-mikhailovsky",
+    "category": "concert",
+    "title": [
+      "Дж. Россини Stabat Mater «Стояла мать скорбящая…»",
+      "Gioachino Rossini. Stabat Mater"
+    ],
+    "description": [
+      [
+        "Михайловский театр исполняет Stabat Mater Джоаккино Россини в День полного освобождения Ленинграда от блокады.",
+        "The Mikhailovsky Theatre performs Gioachino Rossini’s Stabat Mater on the anniversary of the complete lifting of the Siege of Leningrad."
+      ],
+      [
+        "Прислушайтесь к тому, как после сольного голоса вступает хор. Что меняется в звучании общего текста?",
+        "Listen as the chorus enters after a solo voice. How does that change the way you hear the shared text?"
+      ]
+    ],
+    "url": "https://mikhailovsky.ru/afisha/performances/detail/2884098/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-27": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-27",
+    "to": "2027-01-27"
+  },
+  {
+    "id": "spb-bdt-hat",
+    "venueId": "spb-bdt-fontanka",
+    "category": "performance",
+    "title": [
+      "Человек, который принял жену за шляпу",
+      "The Man Who Mistook His Wife for a Hat"
+    ],
+    "description": [
+      [
+        "Галина Зальцман написала и поставила спектакль по книге британского невролога и писателя Оливера Сакса.",
+        "Galina Zaltsman wrote and directed this adaptation of a book by British neurologist and writer Oliver Sacks."
+      ],
+      [
+        "В какой момент вы начинаете видеть знакомый предмет глазами другого человека? Опишите, что для этого сделал актёр.",
+        "When do you begin to see a familiar object through another person’s eyes? Describe what the actor did to make it happen."
+      ]
+    ],
+    "url": "https://bdt.spb.ru/spektakli/chelovek-kotoryy-prinyal-zhenu-za-shlyapu/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-06": [
+        "19:00"
+      ],
+      "2027-01-07": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-06",
+    "to": "2027-01-07",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Человек, который принял жену за шляпу · МАЛАЯ СЦЕНА БДТ наб. Фонтанки, 65 · 2027-01-06 19:00 · 2027-01-07 19:00"
+    },
+    "dateUrl": "https://bdt.spb.ru/afisha/?month=1",
+    "startUrls": {
+      "2027-01-06": "https://bdt.spb.ru/afisha/?month=1",
+      "2027-01-07": "https://bdt.spb.ru/afisha/?month=1"
+    },
+    "sessionDates": [
+      "2027-01-06",
+      "2027-01-07"
+    ]
+  },
+  {
+    "id": "spb-bdt-dog",
+    "venueId": "spb-bdt-fontanka",
+    "category": "performance",
+    "title": [
+      "Дама с собачкой",
+      "The Lady with the Dog"
+    ],
+    "description": [
+      [
+        "Анатолий Праудин поставил рассказ Антона Чехова. В 2008 году постановка получила «Золотой софит» как лучший спектакль на малой сцене.",
+        "Anatoly Praudin’s staging of Anton Chekhov’s story won the Golden Soffit for best small-stage production in 2008."
+      ],
+      [
+        "Как близость зрительного зала влияет на разговор Гурова и Анны Сергеевны? Заметьте самый тихий обмен репликами.",
+        "How does the audience’s proximity affect the conversation between Gurov and Anna Sergeyevna? Notice their quietest exchange."
+      ]
+    ],
+    "url": "https://bdt.spb.ru/spektakli/dama-s-sobachkoy/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-02": [
+        "19:00"
+      ],
+      "2027-01-08": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-02",
+    "to": "2027-01-08",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Дама с собачкой · МАЛАЯ СЦЕНА БДТ наб. Фонтанки, 65 · 2027-01-02 19:00 · 2027-01-08 19:00"
+    },
+    "dateUrl": "https://bdt.spb.ru/afisha/?month=1",
+    "startUrls": {
+      "2027-01-02": "https://bdt.spb.ru/afisha/?month=1",
+      "2027-01-08": "https://bdt.spb.ru/afisha/?month=1"
+    },
+    "sessionDates": [
+      "2027-01-02",
+      "2027-01-08"
+    ]
+  },
+  {
+    "id": "spb-bdt-morning",
+    "venueId": "spb-bdt-fontanka",
+    "category": "performance",
+    "title": [
+      "Утренний предшественник",
+      "The Morning Predecessor"
+    ],
+    "description": [
+      [
+        "В спектакле Романа Михайлова герой каждый вечер ждёт на станции прибытия электричек, чтобы смешаться с толпой.",
+        "In Roman Mikhailov’s production a man waits at the station each evening for the suburban trains to arrive so he can merge with the crowd."
+      ],
+      [
+        "Выберите одно повторяющееся движение. В какой момент повседневная привычка начинает напоминать сказочный ритуал?",
+        "Follow a repeated gesture. When does an everyday habit start to look like a ritual from a fairy tale?"
+      ]
+    ],
+    "url": "https://bdt.spb.ru/spektakli/utrenniy-predshestvennik/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-06": [
+        "19:00"
+      ],
+      "2027-01-07": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-06",
+    "to": "2027-01-07",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Утренний предшественник · ОСНОВНАЯ СЦЕНА БДТ наб. Фонтанки, 65 · 2027-01-06 19:00 · 2027-01-07 19:00"
+    },
+    "dateUrl": "https://bdt.spb.ru/afisha/?month=1",
+    "startUrls": {
+      "2027-01-06": "https://bdt.spb.ru/afisha/?month=1",
+      "2027-01-07": "https://bdt.spb.ru/afisha/?month=1"
+    },
+    "sessionDates": [
+      "2027-01-06",
+      "2027-01-07"
+    ]
+  },
+  {
+    "id": "spb-bdt-storm",
+    "venueId": "spb-bdt-fontanka",
+    "category": "performance",
+    "title": [
+      "Гроза",
+      "The Storm"
+    ],
+    "description": [
+      [
+        "Андрей Могучий обращается к музыкальному строю пьесы Александра Островского. Важную часть спектакля составляет ритм русского речитатива.",
+        "Andrey Moguchy explores the musical structure of Alexander Ostrovsky’s play. The rhythm of Russian recitative is central to the production."
+      ],
+      [
+        "Попробуйте уловить, на каком слоге обычная речь переходит в распев.",
+        "Can you hear the exact syllable on which speech begins to turn into song?"
+      ]
+    ],
+    "url": "https://bdt.spb.ru/spektakli/groza/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-10": [
+        "18:00"
+      ],
+      "2027-01-12": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-10",
+    "to": "2027-01-12",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Гроза · ОСНОВНАЯ СЦЕНА БДТ наб. Фонтанки, 65 · 2027-01-10 18:00 · 2027-01-12 19:00"
+    },
+    "dateUrl": "https://bdt.spb.ru/afisha/?month=1",
+    "startUrls": {
+      "2027-01-10": "https://bdt.spb.ru/afisha/?month=1",
+      "2027-01-12": "https://bdt.spb.ru/afisha/?month=1"
+    },
+    "sessionDates": [
+      "2027-01-10",
+      "2027-01-12"
+    ]
+  },
+  {
+    "id": "spb-bdt-hunt",
+    "venueId": "spb-bdt-fontanka",
+    "category": "performance",
+    "title": [
+      "Утиная охота",
+      "Duck Hunting"
+    ],
+    "description": [
+      [
+        "Виктор Зилов, герой пьесы Александра Вампилова, оказывается в пространстве собственных воспоминаний. Зилова играет Григорий Чабан.",
+        "Viktor Zilov, the central figure in Alexander Vampilov’s play, finds himself inside his own memories. Grigory Chaban plays Zilov."
+      ],
+      [
+        "По какой сценической примете удаётся отличить нынешний день от прошлого героя?",
+        "What detail on stage tells you whether you are seeing the present or Zilov’s past?"
+      ]
+    ],
+    "url": "https://bdt.spb.ru/spektakli/utinaya-okhota/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-08": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-08",
+    "to": "2027-01-08",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Утиная охота · ОСНОВНАЯ СЦЕНА БДТ наб. Фонтанки, 65 · 2027-01-08 19:00"
+    },
+    "dateUrl": "https://bdt.spb.ru/afisha/?month=1",
+    "startUrls": {
+      "2027-01-08": "https://bdt.spb.ru/afisha/?month=1"
+    }
+  },
+  {
+    "id": "spb-bdt-inishmaan",
+    "venueId": "spb-bdt-kamenny",
+    "category": "performance",
+    "title": [
+      "Калека с острова Инишмаан",
+      "The Cripple of Inishmaan"
+    ],
+    "description": [
+      [
+        "Жители ирландского острова Инишмаан почти отрезаны от внешнего мира. У Билли внезапно появляется шанс сняться в голливудском фильме.",
+        "The residents of the Irish island of Inishmaan live in near isolation. Billy suddenly gets a chance to appear in a Hollywood film."
+      ],
+      [
+        "Какую подробность о жизни острова зритель узнаёт только благодаря разговорам о кино?",
+        "What detail of island life comes out only when people start talking about the film?"
+      ]
+    ],
+    "url": "https://bdt.spb.ru/spektakli/kaleka-s-ostrova-inishmaan/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-16": [
+        "19:00"
+      ],
+      "2027-01-19": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-16",
+    "to": "2027-01-19",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Калека с острова Инишмаан · ВТОРАЯ СЦЕНА БДТ (Каменноостровский театр) пл. Старого Театра, 13 · 2027-01-16 19:00 · 2027-01-19 19:00"
+    },
+    "dateUrl": "https://bdt.spb.ru/afisha/?month=1",
+    "startUrls": {
+      "2027-01-16": "https://bdt.spb.ru/afisha/?month=1",
+      "2027-01-19": "https://bdt.spb.ru/afisha/?month=1"
+    },
+    "sessionDates": [
+      "2027-01-16",
+      "2027-01-19"
+    ]
+  },
+  {
+    "id": "spb-bdt-little",
+    "venueId": "spb-bdt-fontanka",
+    "category": "performance",
+    "title": [
+      "Когда я снова стану маленьким",
+      "When I Am Little Again"
+    ],
+    "description": [
+      [
+        "В спектакле по произведениям Януша Корчака целая Варшава спрятана в десятке потёртых чемоданов.",
+        "In this production based on Janusz Korczak’s writing, the city of Warsaw lies hidden in about ten battered suitcases."
+      ],
+      [
+        "Проследите, как из одного чемодана возникает дом. В какой момент вы перестаёте замечать его настоящий размер?",
+        "Watch a house emerge from a suitcase. At what point do you lose track of its actual scale?"
+      ]
+    ],
+    "url": "https://bdt.spb.ru/spektakli/kogda-ya-snova-stanu-malenkim-general/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-23": [
+        "14:00",
+        "19:00"
+      ],
+      "2027-01-24": [
+        "18:00"
+      ],
+      "2027-01-27": [
+        "19:00"
+      ],
+      "2027-01-28": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-23",
+    "to": "2027-01-28",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Когда я снова стану маленьким · МАЛАЯ СЦЕНА БДТ наб. Фонтанки, 65 · 2027-01-23 14:00, 19:00 · 2027-01-24 18:00 · 2027-01-27 19:00 · 2027-01-28 19:00"
+    },
+    "dateUrl": "https://bdt.spb.ru/afisha/?month=1",
+    "startUrls": {
+      "2027-01-23": "https://bdt.spb.ru/afisha/?month=1",
+      "2027-01-24": "https://bdt.spb.ru/afisha/?month=1",
+      "2027-01-27": "https://bdt.spb.ru/afisha/?month=1",
+      "2027-01-28": "https://bdt.spb.ru/afisha/?month=1"
+    },
+    "sessionDates": [
+      "2027-01-23",
+      "2027-01-24",
+      "2027-01-27",
+      "2027-01-28"
+    ]
+  },
+  {
+    "id": "spb-bdt-family",
+    "venueId": "spb-bdt-fontanka",
+    "category": "performance",
+    "title": [
+      "МамаПапаСестрыБрат",
+      "MumDadSistersBrother"
+    ],
+    "description": [
+      [
+        "Сергей Ларионов переводит «Три сестры» Антона Чехова на язык театра танца. Спектакль идёт на Малой сцене БДТ.",
+        "Sergey Larionov translates Anton Chekhov’s Three Sisters into dance theatre on the BDT’s Small Stage."
+      ],
+      [
+        "Кто из героев держится ближе всех к другим членам семьи? Попробуйте восстановить родственные связи по расположению актёров.",
+        "Who stays closest to the rest of the family? Try reconstructing family ties from where the performers stand."
+      ]
+    ],
+    "url": "https://bdt.spb.ru/spektakli/mamapapasestrybrat/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-21": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-21",
+    "to": "2027-01-21",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "МамаПапаСестрыБрат · МАЛАЯ СЦЕНА БДТ наб. Фонтанки, 65 · 2027-01-21 19:00"
+    },
+    "dateUrl": "https://bdt.spb.ru/afisha/?month=1",
+    "startUrls": {
+      "2027-01-21": "https://bdt.spb.ru/afisha/?month=1"
+    }
+  },
+  {
+    "id": "spb-bdt-disappearance",
+    "venueId": "spb-bdt-kamenny",
+    "category": "performance",
+    "title": [
+      "Исчезновение",
+      "Disappearance"
+    ],
+    "description": [
+      [
+        "Арсений Бехтерев обращается к «Поэтическому миру» Андрея Монастырского. Большинство этих текстов художник написал в 1976 году.",
+        "Arseny Bekhterev draws on Andrey Monastyrsky’s Poetic World. The artist wrote most of these texts in 1976."
+      ],
+      [
+        "Какую сцену вы могли бы описать одним неподвижным кадром? Что осталось бы за его границами?",
+        "Which scene could you describe in a single still image? What would be left outside the frame?"
+      ]
+    ],
+    "url": "https://bdt.spb.ru/spektakli/ischeznovenie/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-05": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-05",
+    "to": "2027-01-05",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Исчезновение · ВТОРАЯ СЦЕНА БДТ (Каменноостровский театр) пл. Старого Театра, 13 · 2027-01-05 19:00"
+    },
+    "dateUrl": "https://bdt.spb.ru/afisha/?month=1",
+    "startUrls": {
+      "2027-01-05": "https://bdt.spb.ru/afisha/?month=1"
+    }
+  },
+  {
+    "id": "spb-bdt-erendira",
+    "venueId": "spb-bdt-kamenny",
+    "category": "performance",
+    "title": [
+      "Эрендира",
+      "Eréndira"
+    ],
+    "description": [
+      [
+        "Героиня новеллы Габриэля Гарсиа Маркеса оказывается в долгу у бабушки после пожара, уничтожившего её дом и имущество.",
+        "The heroine of Gabriel García Márquez’s novella becomes indebted to her grandmother after a fire destroys the house and its contents."
+      ],
+      [
+        "Когда в разговоре родственниц впервые начинает звучать язык сделки?",
+        "When does the language of a business transaction first enter the conversation between the two women?"
+      ]
+    ],
+    "url": "https://bdt.spb.ru/spektakli/erendira/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-12": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-12",
+    "to": "2027-01-12",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Эрендира · ВТОРАЯ СЦЕНА БДТ (Каменноостровский театр) пл. Старого Театра, 13 · 2027-01-12 19:00"
+    },
+    "dateUrl": "https://bdt.spb.ru/afisha/?month=1",
+    "startUrls": {
+      "2027-01-12": "https://bdt.spb.ru/afisha/?month=1"
+    }
+  },
+  {
+    "id": "spb-bdt-au",
+    "venueId": "spb-bdt-fontanka",
+    "category": "performance",
+    "title": [
+      "Ау",
+      "Calling Out"
+    ],
+    "description": [
+      [
+        "БДТ называет «Ау» инклюзивным спектаклем-лабораторией. Участники проекта выходят на Малую сцену вместе с профессиональными актёрами.",
+        "The BDT describes this inclusive work as a performance laboratory. Project participants share the Small Stage with professional actors."
+      ],
+      [
+        "Найдите момент, когда ответ на обращение звучит без слов. Кто первым замечает его на сцене?",
+        "Look for a moment when someone responds without words. Who on stage notices first?"
+      ]
+    ],
+    "url": "https://bdt.spb.ru/spektakli/au/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-20": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-20",
+    "to": "2027-01-20",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Ау · МАЛАЯ СЦЕНА БДТ наб. Фонтанки, 65 · 2027-01-20 19:00"
+    },
+    "dateUrl": "https://bdt.spb.ru/afisha/?month=1",
+    "startUrls": {
+      "2027-01-20": "https://bdt.spb.ru/afisha/?month=1"
+    }
+  },
+  {
+    "id": "spb-bdt-human",
+    "venueId": "spb-bdt-fontanka",
+    "category": "performance",
+    "title": [
+      "Человек",
+      "A Human Being"
+    ],
+    "description": [
+      [
+        "Спектакль обращается к книге Виктора Франкла «Скажи жизни “Да!”». Её автор, австрийский психолог, пережил заключение в концлагере.",
+        "The production draws on Man’s Search for Meaning by Viktor Frankl, an Austrian psychologist and concentration camp survivor."
+      ],
+      [
+        "Как на сцене передана граница между личным свидетельством автора и размышлением о человеческом опыте?",
+        "How does the production distinguish between Frankl’s personal testimony and his reflections on human experience?"
+      ]
+    ],
+    "url": "https://bdt.spb.ru/spektakli/chelovek/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-26": [
+        "19:00"
+      ],
+      "2027-01-27": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-26",
+    "to": "2027-01-27",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Человек · ОСНОВНАЯ СЦЕНА БДТ наб. Фонтанки, 65 · 2027-01-26 19:00 · 2027-01-27 19:00"
+    },
+    "dateUrl": "https://bdt.spb.ru/afisha/?month=1",
+    "startUrls": {
+      "2027-01-26": "https://bdt.spb.ru/afisha/?month=1",
+      "2027-01-27": "https://bdt.spb.ru/afisha/?month=1"
+    },
+    "sessionDates": [
+      "2027-01-26",
+      "2027-01-27"
+    ]
+  },
+  {
+    "id": "spb-bdt-serfs",
+    "venueId": "spb-bdt-fontanka",
+    "category": "performance",
+    "title": [
+      "Холопы",
+      "The Serfs"
+    ],
+    "description": [
+      [
+        "Андрей Могучий ставит пьесу Петра Гнедича о петербургском дворе императора Павла I. В 2024 году «Холопы» получили «Золотой софит» как лучший спектакль на большой сцене.",
+        "Andrey Moguchy stages Pyotr Gnedich’s play set at the St Petersburg court of Emperor Paul I. The Serfs won the 2024 Golden Soffit for best large-stage production."
+      ],
+      [
+        "По какому обращению можно сразу определить положение человека при дворе?",
+        "Which form of address immediately tells you someone’s rank at court?"
+      ]
+    ],
+    "url": "https://bdt.spb.ru/spektakli/kholopy/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-29": [
+        "19:00"
+      ],
+      "2027-01-30": [
+        "18:00"
+      ],
+      "2027-01-31": [
+        "15:00"
+      ]
+    },
+    "from": "2027-01-29",
+    "to": "2027-01-31",
+    "scheduleEntry": {
+      "lang": "ru",
+      "text": "Холопы · ОСНОВНАЯ СЦЕНА БДТ наб. Фонтанки, 65 · 2027-01-29 19:00 · 2027-01-30 18:00 · 2027-01-31 15:00"
+    },
+    "dateUrl": "https://bdt.spb.ru/afisha/?month=1",
+    "startUrls": {
+      "2027-01-29": "https://bdt.spb.ru/afisha/?month=1",
+      "2027-01-30": "https://bdt.spb.ru/afisha/?month=1",
+      "2027-01-31": "https://bdt.spb.ru/afisha/?month=1"
+    },
+    "sessionDates": [
+      "2027-01-29",
+      "2027-01-30",
+      "2027-01-31"
+    ]
+  },
+  {
+    "id": "spb-stage-anecdotes",
+    "venueId": "spb-theatre-museum",
+    "category": "tour",
+    "title": [
+      "Театральные байки и анекдоты",
+      "Theatre Tales and Jokes"
+    ],
+    "description": [
+      [
+        "На экскурсии Полины Лесниковой героями театральных историй становятся актёры, драматурги, режиссёры, суфлёры и даже капельдинеры.",
+        "On Polina Lesnikova’s tour the stories feature actors, playwrights, directors, prompters and even ushers."
+      ],
+      [
+        "Перескажите один случай глазами зрителя, а затем суфлёра. В какой версии шутка срабатывает лучше?",
+        "Retell one incident from the audience’s point of view, then from the prompter’s. Which version makes for a better joke?"
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/TM-teatralnye-baiki",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-18": [
+        "18:00"
+      ]
+    },
+    "from": "2026-12-18",
+    "to": "2026-12-18"
+  },
+  {
+    "id": "spb-sheremetev-honey",
+    "venueId": "spb-sheremetev-palace",
+    "category": "performance",
+    "title": [
+      "Новогодний мёд для Пуха",
+      "New Year’s Honey for Pooh"
+    ],
+    "description": [
+      [
+        "В Белом зале дети от трёх до десяти лет помогают героям сказки Алана Милна. Среди заданий — песня для Совы и загадки.",
+        "Children aged three to ten help the characters in A. A. Milne’s story in the White Hall. The activities include riddles and a song for Owl."
+      ],
+      [
+        "После спектакля у ёлки начнутся игры. Музей просит взять сменную обувь. Каждому зрителю нужен отдельный билет независимо от возраста.",
+        "Games around the tree follow the performance. Bring indoor shoes. Every visitor needs a ticket, regardless of age."
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/19120601ShDDE",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-19": [
+        "11:30",
+        "14:00"
+      ],
+      "2026-12-20": [
+        "11:30",
+        "14:00"
+      ],
+      "2026-12-26": [
+        "11:30",
+        "14:00"
+      ],
+      "2026-12-27": [
+        "11:30",
+        "14:00"
+      ],
+      "2026-12-30": [
+        "13:30",
+        "16:00"
+      ],
+      "2027-01-03": [
+        "11:30",
+        "14:00"
+      ],
+      "2027-01-04": [
+        "11:30",
+        "14:00"
+      ],
+      "2027-01-06": [
+        "13:30",
+        "16:00"
+      ]
+    },
+    "from": "2026-12-19",
+    "to": "2027-01-06",
+    "sessionDates": [
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-26",
+      "2026-12-27",
+      "2026-12-30",
+      "2027-01-03",
+      "2027-01-04",
+      "2027-01-06"
+    ]
+  },
+  {
+    "id": "spb-sheremetev-instruments",
+    "venueId": "spb-sheremetev-palace",
+    "category": "tour",
+    "title": [
+      "Звучащий мир музыкальных инструментов",
+      "The Sound World of Musical Instruments"
+    ],
+    "description": [
+      [
+        "На первом этаже Шереметевского дворца экскурсия ведёт от свистульки к органу и от ложек к барабану. Интерактивные модели показывают, как рождается звук.",
+        "On the palace’s ground floor the tour goes from a whistle to an organ and from spoons to a drum. Interactive models show how each produces sound."
+      ],
+      [
+        "Выберите два инструмента разного размера. Какая часть у каждого из них вибрирует?",
+        "Pick two instruments of different sizes. Which part of each vibrates?"
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/mir-instrumentov",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-19": [
+        "12:00"
+      ]
+    },
+    "from": "2026-12-19",
+    "to": "2026-12-19"
+  },
+  {
+    "id": "spb-samoilov-ballet",
+    "venueId": "spb-samoilov",
+    "category": "tour",
+    "title": [
+      "Звёзды петербургского балета XX века. От Анны Павловой до Рудольфа Нуреева",
+      "St Petersburg Ballet Stars of the Twentieth Century. From Anna Pavlova to Rudolf Nureyev"
+    ],
+    "description": [
+      [
+        "В квартире Самойловых историю балета рассказывают по фотографиям, костюмам и эскизам. Гости увидят короткометражный фильм с фрагментами съёмок из фондов Театрального музея.",
+        "At the Samoilov family flat, photographs, costumes and designs tell the history of ballet. A short film draws on footage from the Theatre Museum’s collection."
+      ],
+      [
+        "Найдите на фотографии момент движения. Какой шаг мог предшествовать этой позе?",
+        "Look for a photograph that catches a dancer in motion. Which step might have led into this pose?"
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/Samoilov-balletexcursion",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-19": [
+        "14:00"
+      ]
+    },
+    "from": "2026-12-19",
+    "to": "2026-12-19"
+  },
+  {
+    "id": "spb-stage-costumes",
+    "venueId": "spb-theatre-museum",
+    "category": "tour",
+    "title": [
+      "Магия театрального костюма",
+      "The Magic of Stage Costume"
+    ],
+    "description": [
+      [
+        "На экскурсии разбирают, как менялся сценический костюм и в каких нарядах выходили к публике звёзды императорских театров.",
+        "This tour explores changes in stage costume and the clothes the stars of the Imperial Theatres chose to wear in public performances."
+      ],
+      [
+        "Какая деталь выдаёт моду эпохи, а какая помогает зрителю узнавать персонажа из последнего ряда?",
+        "Which detail reflects the fashion of the day? Which helps someone in the back row recognise the character?"
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/13-12-2026-excursionTM",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-20": [
+        "12:00"
+      ]
+    },
+    "from": "2026-12-20",
+    "to": "2026-12-20"
+  },
+  {
+    "id": "spb-stage-directorate",
+    "venueId": "spb-theatre-museum",
+    "category": "tour",
+    "title": [
+      "От Дирекции до музея",
+      "From Directorate to Museum"
+    ],
+    "description": [
+      [
+        "До 1917 года в здании музея находилась Дирекция императорских театров. Здесь заключали контракты, сюда приходили Фёдор Шаляпин и Матильда Кшесинская.",
+        "Until 1917 this building housed the Directorate of the Imperial Theatres. Contracts were signed here, and visitors included Feodor Chaliapin and Mathilde Kschessinska."
+      ],
+      [
+        "Какая подробность деловой жизни театра меняет ваше представление о карьере артиста?",
+        "Which detail of theatre administration changes how you think about a performer’s career?"
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/fromdirection-excursionTM",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-20": [
+        "14:00"
+      ]
+    },
+    "from": "2026-12-20",
+    "to": "2026-12-20"
+  },
+  {
+    "id": "spb-sheremetev-rhythms",
+    "venueId": "spb-sheremetev-palace",
+    "category": "tour",
+    "title": [
+      "С миру по нотке",
+      "Notes from around the World"
+    ],
+    "description": [
+      [
+        "Дети знакомятся с разными тембрами, придумывают ритмы и в финале импровизируют вместе на ударных и шумовых инструментах.",
+        "Children explore timbre and invent rhythms before a group improvisation using percussion instruments and noisemakers."
+      ],
+      [
+        "Попробуйте удержать собственный ритм и одновременно услышать, что играет сосед.",
+        "Try to keep your own rhythm while listening to the person next to you."
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/po-notke",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-20": [
+        "16:00"
+      ]
+    },
+    "from": "2026-12-20",
+    "to": "2026-12-20"
+  },
+  {
+    "id": "spb-sheremetev-orchestra",
+    "venueId": "spb-sheremetev-palace",
+    "category": "tour",
+    "title": [
+      "Старинные музыкальные инструменты. Метаморфозы от барокко до симфонического оркестра",
+      "Historic Instruments. From the Baroque to the Symphony Orchestra"
+    ],
+    "description": [
+      [
+        "В витрине экспозиции «Симфонический оркестр» собрано 120 инструментов разных эпох, от Моцарта до Малера.",
+        "A single showcase in the Symphony Orchestra display brings together 120 instruments from the time of Mozart to that of Mahler."
+      ],
+      [
+        "Выберите одно семейство инструментов. Как менялись форма корпуса и размер за этот период?",
+        "Follow a single family of instruments. How did the shape and size of the body change?"
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/kabinet_glazunova",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-20": [
+        "17:00"
+      ]
+    },
+    "from": "2026-12-20",
+    "to": "2026-12-20"
+  },
+  {
+    "id": "spb-sheremetev-weiss",
+    "venueId": "spb-sheremetev-palace",
+    "category": "concert",
+    "title": [
+      "Приношение Вайсу",
+      "A Tribute to Weiss"
+    ],
+    "description": [
+      [
+        "В домовой церкви Шереметевского дворца исполнят сочинения лютниста Сильвиуса Леопольда Вайса и его современников. Концерт посвящён 340-летию со дня рождения композитора.",
+        "The palace chapel hosts works by lutenist Silvius Leopold Weiss and his contemporaries to mark the 340th anniversary of his birth."
+      ],
+      [
+        "Прислушайтесь к затуханию лютневой струны. Слышна ли ещё предыдущая нота, когда начинается новая фраза?",
+        "Listen to a plucked lute string fade. Can you still hear the previous note as a new phrase begins?"
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/20122026-concertShD",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-20": [
+        "17:00"
+      ]
+    },
+    "from": "2026-12-20",
+    "to": "2026-12-20"
+  },
+  {
+    "id": "spb-stage-women",
+    "venueId": "spb-theatre-museum",
+    "category": "tour",
+    "title": [
+      "За кулисами. Женская история театра",
+      "Backstage. A Women’s History of Theatre"
+    ],
+    "description": [
+      [
+        "Экскурсия в Театральном музее посвящена драматическим актрисам XVIII и XIX веков. Одна из тем — путь крепостной девушки на императорскую сцену.",
+        "The Theatre Museum looks at dramatic actresses of the eighteenth and nineteenth centuries, including the path from serfdom to the imperial stage."
+      ],
+      [
+        "Узнайте, кто мог помочь актрисе получить первую роль и от кого зависела следующая.",
+        "Find out who could help an actress secure a first role, and who decided whether she got another."
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/20042026-excursionTM",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-21": [
+        "18:00"
+      ],
+      "2026-12-28": [
+        "18:00"
+      ]
+    },
+    "from": "2026-12-21",
+    "to": "2026-12-28",
+    "sessionDates": [
+      "2026-12-21",
+      "2026-12-28"
+    ]
+  },
+  {
+    "id": "spb-stage-going-out",
+    "venueId": "spb-theatre-museum",
+    "category": "performance",
+    "title": [
+      "Выход в свет",
+      "Stepping Out"
+    ],
+    "description": [
+      [
+        "Дмитрий Мульков объединил в спектакле семь историй о театральном закулисье. Драматург — Константин Шевкин, художник по свету — Виктория Фадеева.",
+        "Dmitry Mulkov brings together seven backstage stories by playwright Konstantin Shevkin, with lighting by Viktoria Fadeyeva."
+      ],
+      [
+        "На переходах между историями следите за светом. Когда он меняет место действия раньше, чем это выдают слова?",
+        "Watch the light between stories. When does it reveal a change of scene before the dialogue does?"
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/25-05-2026-TTM",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-21": [
+        "19:00"
+      ]
+    },
+    "from": "2026-12-21",
+    "to": "2026-12-21"
+  },
+  {
+    "id": "spb-rimsky-colours",
+    "venueId": "spb-rimsky-korsakov",
+    "category": "tour",
+    "title": [
+      "Цвет и звук",
+      "Colour and Sound"
+    ],
+    "description": [
+      [
+        "У Николая Римского-Корсакова слуховые и цветовые впечатления были связаны. В квартире композитора на Загородном проспекте участники узнают о синестезии и попробуют «раскрасить» музыку.",
+        "Nikolai Rimsky-Korsakov associated sound with colour. At his flat on Zagorodny Avenue visitors learn about synaesthesia and try colouring a piece of music."
+      ],
+      [
+        "Каждый выберите цвет для одного фрагмента, затем сравните ответы. Какой звук повлиял на выбор?",
+        "Choose a colour for the same passage independently, then compare. Which sound influenced your choice?"
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/214343678uihj5trfg34wer",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-23": [
+        "16:00"
+      ]
+    },
+    "from": "2026-12-23",
+    "to": "2026-12-23"
+  },
+  {
+    "id": "spb-samoilov-wednesday",
+    "venueId": "spb-samoilov",
+    "category": "concert",
+    "title": [
+      "Музыкальные среды в доме Самойлова",
+      "Musical Wednesdays at the Samoilov House"
+    ],
+    "description": [
+      [
+        "После экскурсии по квартире актёрской семьи в музыкальной гостиной состоится вечер музыки для флейты. В программе Бах, Телеман, Шуберт и Сен-Санс.",
+        "A tour of the acting family’s flat precedes an evening of flute music in the music room. The programme includes Bach, Telemann, Schubert and Saint-Saëns."
+      ],
+      [
+        "Как слышен вдох флейтиста в небольшой комнате? Попробуйте по нему предугадать начало фразы.",
+        "How audible is the flautist’s breath in a small room? Try using it to anticipate the next phrase."
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/Samoilov-music-wednesday",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-23": [
+        "18:30"
+      ]
+    },
+    "from": "2026-12-23",
+    "to": "2026-12-23"
+  },
+  {
+    "id": "spb-sheremetev-christmas",
+    "venueId": "spb-sheremetev-palace",
+    "category": "concert",
+    "title": [
+      "Встречаем Рождество",
+      "Welcoming Christmas"
+    ],
+    "description": [
+      [
+        "В домовой церкви цикл «Новогодняя шкатулка» открывает программа к католическому Рождеству. Она соединяет фрагменты кантат и ораторий с чтением евангельского повествования.",
+        "The palace chapel opens its New Year’s Music Box series with a Catholic Christmas programme combining excerpts from cantatas and oratorios with a Gospel reading."
+      ],
+      [
+        "Сопоставьте интонацию чтения с первой музыкальной фразой после него. Вход через Южный, или Галерейный, флигель.",
+        "Compare the inflection of the reading with the first musical phrase that follows. Enter through the South Wing, also known as the Gallery Wing."
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/23122026ShDC",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-23": [
+        "19:00"
+      ]
+    },
+    "from": "2026-12-23",
+    "to": "2026-12-23"
+  },
+  {
+    "id": "spb-sheremetev-gusli",
+    "venueId": "spb-sheremetev-palace",
+    "category": "tour",
+    "title": [
+      "Гусельная родословная",
+      "A Family Tree of the Gusli"
+    ],
+    "description": [
+      [
+        "Хранитель Варвара Летягина знакомит с историей гуслей в экспозиции «Музыкальные инструменты народов мира». Слушателям дадут услышать звучание копий музейных инструментов.",
+        "Curator Varvara Letyagina introduces the history of the gusli in the Musical Instruments of the World display. Visitors will hear replicas of instruments in the museum collection."
+      ],
+      [
+        "Сравните очертания двух инструментов. Подсказывает ли форма, как музыкант держал гусли?",
+        "Compare the outlines of two instruments. Does their shape suggest how a musician would hold them?"
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/excursionShD-guselnaya",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-23": [
+        "19:00"
+      ]
+    },
+    "from": "2026-12-23",
+    "to": "2026-12-23"
+  },
+  {
+    "id": "spb-sheremetev-wings",
+    "venueId": "spb-sheremetev-palace",
+    "category": "tour",
+    "title": [
+      "Рождества крылатый дух",
+      "The Winged Spirit of Christmas"
+    ],
+    "description": [
+      [
+        "Семейная экскурсия начинается среди музыкальных инструментов и ведёт в домовую церковь Святой Варвары. В парадных залах дети и взрослые попробуют колядовать.",
+        "This family tour begins among the musical instruments and leads to the Chapel of St Barbara. Children and adults try carolling in the state rooms."
+      ],
+      [
+        "Во время прогулки собирайте стихи и картинки. В конце из них сложится короткая театральная сценка.",
+        "Collect poems and pictures as you go. At the end they become a short theatrical scene."
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/ShD-christmasspirit",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-24": [
+        "17:00"
+      ],
+      "2026-12-26": [
+        "13:00"
+      ],
+      "2026-12-27": [
+        "13:00"
+      ],
+      "2026-12-28": [
+        "17:00"
+      ],
+      "2026-12-30": [
+        "17:00"
+      ]
+    },
+    "from": "2026-12-24",
+    "to": "2026-12-30",
+    "sessionDates": [
+      "2026-12-24",
+      "2026-12-26",
+      "2026-12-27",
+      "2026-12-28",
+      "2026-12-30"
+    ]
+  },
+  {
+    "id": "spb-stage-vanished",
+    "venueId": "spb-theatre-museum",
+    "category": "tour",
+    "title": [
+      "Путеводитель по исчезнувшим театрам",
+      "A Guide to Vanished Theatres"
+    ],
+    "description": [
+      [
+        "Алиса Хворостян составила экскурсию о петербургских сценах, которых больше нет. Восстановить облик зрительных залов помогают старинные гравюры и литографии.",
+        "Alisa Khvorostyan’s tour traces St Petersburg stages that have vanished. Old engravings and lithographs help reconstruct their auditoriums."
+      ],
+      [
+        "Выберите на изображении место для зрителя. Что могло помешать ему видеть всю сцену?",
+        "Choose a seat in one of the pictures. What might have blocked part of the spectator’s view?"
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/12102026-excursionTM",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-24": [
+        "18:00"
+      ]
+    },
+    "from": "2026-12-24",
+    "to": "2026-12-24"
+  },
+  {
+    "id": "spb-stage-lantern",
+    "venueId": "spb-theatre-museum",
+    "category": "performance",
+    "title": [
+      "Красный фонарь",
+      "The Red Lantern"
+    ],
+    "description": [
+      [
+        "Дмитрий Крестьянкин поставил спектакль по письмам и дневникам Владимира Теляковского, последнего директора императорских театров. Здание музея когда-то занимала сама Дирекция.",
+        "Dmitry Krestyankin stages the letters and diaries of Vladimir Telyakovsky, the last director of the Imperial Theatres, in the Directorate’s former home."
+      ],
+      [
+        "Сравните обращение к адресату с записью для себя. Условия входа на вечерний спектакль уточните в музее.",
+        "Compare a passage addressed to someone else with a private diary entry. Check evening admission arrangements with the museum."
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/TTM-krasny-fonar",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-24": [
+        "19:00",
+        "21:30"
+      ]
+    },
+    "from": "2026-12-24",
+    "to": "2026-12-24"
+  },
+  {
+    "id": "spb-sheremetev-fir",
+    "venueId": "spb-sheremetev-palace",
+    "category": "performance",
+    "title": [
+      "Ёлочкин сон",
+      "The Fir Tree’s Dream"
+    ],
+    "description": [
+      [
+        "Александр Гречанинов написал эту детскую оперу в 1911 году по заказу Елены Гнесиной. В Шереметевском дворце её исполняют в Белом зале.",
+        "Alexander Gretchaninov wrote this children’s opera in 1911 at the request of Elena Gnesina. The palace presents it in the White Hall."
+      ],
+      [
+        "Как музыка даёт понять, что начался сон? Назовите первый услышанный вами признак.",
+        "How does the music tell you that a dream has begun? Name the first clue you hear."
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/2612ShDK",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-26": [
+        "17:00"
+      ],
+      "2026-12-27": [
+        "17:00"
+      ]
+    },
+    "from": "2026-12-26",
+    "to": "2026-12-27",
+    "dateUrl": "https://theatremuseum.ru/event/2712ShDK",
+    "startUrls": {
+      "2026-12-26": "https://theatremuseum.ru/event/2612ShDK",
+      "2026-12-27": "https://theatremuseum.ru/event/2712ShDK"
+    },
+    "sessionDates": [
+      "2026-12-26",
+      "2026-12-27"
+    ]
+  },
+  {
+    "id": "spb-samoilov-ball",
+    "venueId": "spb-samoilov",
+    "category": "workshop",
+    "title": [
+      "Вы поедете на бал?",
+      "Will You Go to the Ball?"
+    ],
+    "description": [
+      [
+        "В квартире Самойловых расскажут о бальных книжках, языке веера и правилах маскарада. После экскурсии участники разучат танцы XIX века.",
+        "At the Samoilov flat visitors explore dance cards, the language of fans and masquerade etiquette before learning nineteenth-century dances."
+      ],
+      [
+        "Можно прийти без пары. Организаторы советуют удобную обувь. Попробуйте запомнить приглашение на танец без слов.",
+        "You can come without a partner. The organisers suggest comfortable shoes. Try to remember a wordless invitation to dance."
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/poedete-na-bal",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-27": [
+        "15:00"
+      ]
+    },
+    "from": "2026-12-27",
+    "to": "2026-12-27"
+  },
+  {
+    "id": "spb-stage-book-club",
+    "venueId": "spb-theatre-museum",
+    "category": "lecture",
+    "title": [
+      "Книжный клуб в Театральном музее. «Синяя птица»",
+      "Theatre Museum Book Club. The Blue Bird"
+    ],
+    "description": [
+      [
+        "На декабрьской встрече клуба читают и обсуждают пьесу Мориса Метерлинка «Синяя птица». Программа рассчитана на участников от 18 лет.",
+        "The December meeting explores Maurice Maeterlinck’s play The Blue Bird. The discussion is for readers aged eighteen and over."
+      ],
+      [
+        "Выберите ремарку, которую трудно представить на сцене. Как бы каждый из вас решил эту задачу?",
+        "Pick a stage direction that seems hard to realise. How would each of you stage it?"
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/knizhniy-klub",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-27": [
+        "16:00"
+      ]
+    },
+    "from": "2026-12-27",
+    "to": "2026-12-27"
+  },
+  {
+    "id": "spb-stage-success",
+    "venueId": "spb-theatre-museum",
+    "category": "performance",
+    "title": [
+      "Феномен успеха",
+      "The Phenomenon of Success"
+    ],
+    "description": [
+      [
+        "Герои музыкально-пластического спектакля в Театральном музее — звёзды сцены. Среди них Вацлав Нижинский и Всеволод Мейерхольд.",
+        "Vaslav Nijinsky and Vsevolod Meyerhold are among the figures brought to life in the Theatre Museum’s movement and music performance."
+      ],
+      [
+        "Понаблюдайте, как актёр меняет походку. В какой момент вы узнаёте героя?",
+        "Watch the performer change their gait. When do you recognise the character?"
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/TTM-successphenomenon",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-27": [
+        "17:00"
+      ]
+    },
+    "from": "2026-12-27",
+    "to": "2026-12-27"
+  },
+  {
+    "id": "spb-samoilov-visitor",
+    "venueId": "spb-samoilov",
+    "category": "tour",
+    "title": [
+      "Визит театралки",
+      "A Theatregoer Calls"
+    ],
+    "description": [
+      [
+        "Экскурсия по квартире Самойловых превращается в спектакль о карьере актрисы XIX века. В центре рассказа — первые шаги артистки и подготовка к дебюту.",
+        "A tour of the Samoilov flat becomes a performance about a nineteenth-century actress, following her first steps on stage and preparations for her debut."
+      ],
+      [
+        "Кому доверяли распознать талант? Сравните, что об этом говорят музейные предметы и рассказчица.",
+        "Who was trusted to spot talent? Compare the narrator’s account with the evidence in the rooms."
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/visit-teatralki",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-27": [
+        "17:00"
+      ]
+    },
+    "from": "2026-12-27",
+    "to": "2026-12-27"
+  },
+  {
+    "id": "spb-sheremetev-mood",
+    "venueId": "spb-sheremetev-palace",
+    "category": "concert",
+    "title": [
+      "Новогоднее настроение",
+      "A New Year’s Mood"
+    ],
+    "description": [
+      [
+        "В домовой церкви Шереметевского дворца прозвучат музыка династии Штраусов и струнный квартет соль мажор Йозефа Гайдна.",
+        "The palace chapel hosts music by the Strauss family and a string quartet in G major by Joseph Haydn."
+      ],
+      [
+        "Уловите момент, когда мелодия переходит от одного инструмента к другому. Сохраняется ли характер фразы?",
+        "Catch the moment a melody passes from one instrument to another. Does the character of the phrase stay the same?"
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/3012ShDC",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-30": [
+        "19:00"
+      ]
+    },
+    "from": "2026-12-30",
+    "to": "2026-12-30"
+  },
+  {
+    "id": "spb-samoilov-concert",
+    "venueId": "spb-samoilov",
+    "category": "concert",
+    "title": [
+      "Новогодний концерт в квартире Самойловых",
+      "New Year Concert at the Samoilov Flat"
+    ],
+    "description": [
+      [
+        "Вечер в духе петербургского салона XIX века объединяет арии, романсы, дуэты и музыку из кинофильмов. В программе есть сочинения для скрипки и фортепиано.",
+        "This evening in the spirit of a nineteenth-century St Petersburg salon includes arias, romances, duets, film songs and works for violin and piano."
+      ],
+      [
+        "Афиша и страница концерта указывают 31 декабря 2026 года, праздничный обзор музея — 2027 год. Уточните дату перед покупкой билета. В этот день свободного входа в экспозицию нет.",
+        "The calendar and concert page give 31 December 2026, while the museum’s holiday guide lists 2027. Check the date before buying a ticket. The galleries are closed to general visitors that day."
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/SM-nyconcert2026",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2026-12-31": [
+        "17:00"
+      ]
+    },
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "dateUrl": "https://theatremuseum.ru/index.php?p=event&list=4"
+  },
+  {
+    "id": "spb-sheremetev-magic",
+    "venueId": "spb-sheremetev-palace",
+    "category": "concert",
+    "title": [
+      "Волшебная встреча",
+      "A Magical Encounter"
+    ],
+    "description": [
+      [
+        "Ансамбль старинной музыки «Возрождение» играет в домовой церкви дворца. В этой программе соединяются виолончель, фортепиано и человеческий голос.",
+        "The Vozrozhdenie early music ensemble brings cello, piano and voice together in the palace chapel."
+      ],
+      [
+        "Какая фраза виолончели больше всего напоминает вам пение? Сравните её с мелодией вокалиста.",
+        "Which cello phrase sounds most like singing to you? Compare it with the vocal line."
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/0401ShDK",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-04": [
+        "17:00"
+      ]
+    },
+    "from": "2027-01-04",
+    "to": "2027-01-04"
+  },
+  {
+    "id": "spb-sheremetev-star",
+    "venueId": "spb-sheremetev-palace",
+    "category": "concert",
+    "title": [
+      "До первой звезды",
+      "Until the First Star"
+    ],
+    "description": [
+      [
+        "Вечером 6 января в домовой церкви выступает дуэт Capriccio Romantica. Музыканты исполнят рождественские мелодии и виртуозные миниатюры для арфы и скрипки.",
+        "On 6 January the duo Capriccio Romantica plays Christmas melodies and virtuoso miniatures for harp and violin in the palace chapel."
+      ],
+      [
+        "Каким звуком скрипка отвечает на короткую арфовую ноту? На концерт заходят через Южный, или Галерейный, флигель.",
+        "How does the violin answer a short harp note? Enter through the South Wing, also known as the Gallery Wing."
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/0601ShDK",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-06": [
+        "17:00"
+      ]
+    },
+    "from": "2027-01-06",
+    "to": "2027-01-06"
+  },
+  {
+    "id": "spb-sheremetev-album",
+    "venueId": "spb-sheremetev-palace",
+    "category": "concert",
+    "title": [
+      "Рождественский альбом",
+      "A Christmas Album"
+    ],
+    "description": [
+      [
+        "В Белом зале проект МИРС даёт концерт-лекцию. За названием «Музыкальные инструменты разных стран» стоит собранная музыкантами коллекция гимнов, песен и архивных материалов.",
+        "The MIRS project presents a lecture concert in the White Hall. The group’s name means Musical Instruments of Different Countries, and its collection brings together hymns, songs and archival material."
+      ],
+      [
+        "Выберите две обработки. Какая деталь помогает услышать в них разные традиции празднования Рождества?",
+        "Pick two arrangements. Which detail helps you hear the different Christmas traditions behind them?"
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/1010ShDK",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-10": [
+        "16:00"
+      ]
+    },
+    "from": "2027-01-10",
+    "to": "2027-01-10"
+  },
+  {
+    "id": "spb-sheremetev-fantasy",
+    "venueId": "spb-sheremetev-palace",
+    "category": "concert",
+    "title": [
+      "Сказочные фантазии",
+      "Fairy-Tale Fantasies"
+    ],
+    "description": [
+      [
+        "К Старому Новому году в Белом зале собрали программу из сочинений Шуберта, Чайковского, Прокофьева и Мусоргского. В ней звучат четыре фортепианных экспромта Шуберта.",
+        "For the Old New Year the White Hall brings together Schubert, Tchaikovsky, Prokofiev and Mussorgsky. The programme includes four piano impromptus by Schubert."
+      ],
+      [
+        "Какой образ возникает у вас в первых тактах каждого экспромта? Сравните свои четыре названия.",
+        "What image comes to mind as each impromptu begins? Compare the four titles you would give them."
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/13012027-ShD-concert",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-13": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-13",
+    "to": "2027-01-13"
+  },
+  {
+    "id": "spb-sheremetev-vysotsky",
+    "venueId": "spb-sheremetev-palace",
+    "category": "concert",
+    "title": [
+      "Владимир Высоцкий. Известный и неизвестный",
+      "Vladimir Vysotsky. Known and Unknown"
+    ],
+    "description": [
+      [
+        "В день рождения Владимира Высоцкого в Белом зале представят концертную версию спектакля о нём. Знакомые и редко исполняемые песни прозвучат в новых аранжировках.",
+        "A concert version of a production about Vladimir Vysotsky marks his birthday in the White Hall. New arrangements bring together familiar songs and rarely performed pieces."
+      ],
+      [
+        "Попробуйте узнать песню по первым тактам. Какая черта нового сопровождения больше всего меняет звучание слов?",
+        "Try to recognise a song from the opening bars. Which feature of the accompaniment most changes the way you hear the words?"
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/25012027ShDK",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-25": [
+        "19:00"
+      ]
+    },
+    "from": "2027-01-25",
+    "to": "2027-01-25"
+  },
+  {
+    "id": "spb-sheremetev-winter",
+    "venueId": "spb-sheremetev-palace",
+    "category": "concert",
+    "title": [
+      "Зимний путь Шуберта",
+      "Schubert’s Winter Journey"
+    ],
+    "description": [
+      [
+        "В день рождения Франца Шуберта Антон Болдырев играет на рояле в Белом зале. В программе немецкий танец, экспромт и фантазия.",
+        "On Franz Schubert’s birthday Anton Boldyrev gives a piano recital in the White Hall. The programme explores the German dance, the impromptu and the fantasia."
+      ],
+      [
+        "В финале прозвучит четырёхчастная фантазия «Скиталец». По какому мотиву вы узнаёте переход из одной части в другую?",
+        "The four-movement Wanderer Fantasy closes the programme. Which motif helps you follow the transition between movements?"
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/3101ShDK",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-01-31": [
+        "17:00"
+      ]
+    },
+    "from": "2027-01-31",
+    "to": "2027-01-31"
+  },
+  {
+    "id": "spb-sheremetev-tango",
+    "venueId": "spb-sheremetev-palace",
+    "category": "concert",
+    "title": [
+      "Путь танго. Традиция и нуэво",
+      "The Path of Tango. Tradition and Nuevo"
+    ],
+    "description": [
+      [
+        "В домовой церкви Шереметевского дворца выступает гитарист Илья Филюков. В рамках цикла Sonata da chiesa он прослеживает историю танго.",
+        "Guitarist Ilya Filyukov traces the history of tango in the palace chapel as part of the Sonata da chiesa series."
+      ],
+      [
+        "Как на одной гитаре отделить танцевальный пульс от мелодии? Попробуйте по очереди следить за каждым.",
+        "How does a single guitar separate the dance pulse from the tune? Try following each in turn."
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/280227ShDK",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "starts": {
+      "2027-02-28": [
+        "17:00"
+      ]
+    },
+    "from": "2027-02-28",
+    "to": "2027-02-28"
   }
 ];
 

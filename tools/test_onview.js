@@ -1264,3 +1264,30 @@ test('Russian catalogue numbers distinguish the study, cast, painting and two pu
   assert.equal(fruit.collection.extraUrl,'https://morozov.pushkinmuseum.art/');
   for(const item of [study,cast,fruit])assert.equal(item.show,null);
 });
+
+test('Samoilov apartment, Radio House and Theatre Museum have separate programmes and two-way streets',()=>{
+  const {OV_FOOT,OV_QUIZZES,OV_WALKS,OV_EVENT_QUESTIONS,ovVisitOptions,ovWalkArrivals}=require('./check_onview');
+  const {stops}=OV_WALKS.find(w=>w.routeId==='spb-actors');
+  const [a,b,c]=stops;
+  assert.equal(a,'spb-samoilov');
+  assert.equal(OV_QUIZZES['spb-actors'].length,3);
+  for(const v of venues.filter(v=>v.city==='Saint Petersburg'&&v.venueId!==a)){
+    assert(OV_FOOT[a][v.venueId][0]>0&&OV_FOOT[v.venueId][a][0]>0);
+  }
+  assert.deepEqual(OV_FOOT[a][b].map((v,i)=>v+OV_FOOT[b][c][i]),[1322,18]);
+  const local=events.filter(e=>e.venueId===a);
+  assert(local.length>=5);
+  for(const e of local)assert(OV_EVENT_QUESTIONS.some(q=>q.events[0]===e.id));
+  const subject='spb-samoilov-wednesday';
+  const at=when=>ovWalkArrivals({stops,when,subject})[0].status;
+  assert.equal(at('2026-12-23T18:30'),'at-start');
+  assert.equal(at('2026-12-24T18:30'),'unconfirmed');
+  const concert=ovVisitOptions(a,'2026-12-31').find(e=>e.id==='spb-samoilov-concert');
+  assert.deepEqual([...concert.starts['2026-12-31']],['17:00']);
+  const venue=venues.find(v=>v.venueId===a);
+  const {ovArrivalCheck}=require('./check_onview');
+  assert.equal(ovArrivalCheck(venue,'2026-12-31','17:00').status,'unknown');
+  assert.equal(ovArrivalCheck(venue,'2026-12-31','17:00',concert).status,'at-start');
+  assert(concert.description[1].every(text=>text.includes('2026')&&text.includes('2027')));
+  assert.equal(ovArrivalCheck(venue,'2027-01-09','12:00').status,'unknown');
+});
