@@ -4080,6 +4080,26 @@ const OV_VENUES=[
         }
       ]
     }
+  },
+  {
+    "venueId": "par-carnavalet-orangerie",
+    "city": "Paris",
+    "name": [
+      "Оранжерея музея Карнавале",
+      "Musée Carnavalet · Orangerie"
+    ],
+    "address": [
+      "Улица Пайен, 14",
+      "14 rue Payenne, 75003 Paris"
+    ],
+    "lat": 48.858367,
+    "lon": 2.362641,
+    "url": "https://www.carnavalet.paris.fr/evenements-et-activites/evenements/programmation-culturelle-autour-de-lexposition-paris-larrache",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   }
 ];
 /** @type {OnViewMuseum[]} */
@@ -60553,6 +60573,343 @@ const OV_EVENTS=[
       ],
       "2027-02-20": [
         "11:45"
+      ]
+    }
+  },
+  {
+    "id": "par-car-domus",
+    "venueId": "paris-carnavalet",
+    "category": "workshop",
+    "title": [
+      "Дом в Лютеции. Римская фреска",
+      "A house in Lutetia. A Roman fresco"
+    ],
+    "description": [
+      [
+        "Археологическая коллекция Карнавале знакомит с бытом галло-римской Лютеции. Какой рисунок мог встречать хозяина дома у порога?",
+        "The archaeological collection at Carnavalet introduces daily life in Gallo-Roman Lutetia. What design might have greeted someone coming home?"
+      ],
+      [
+        "После экскурсии дети придумают украшение для дома по мотивам античной фрески. На осмотр залов и на мастерскую отведено по 45 минут.",
+        "After the tour, children create a decoration inspired by an ancient fresco. The gallery visit and the workshop each last 45 minutes."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/agenda/visite-atelier-la-domus-romaine-decorer-une-maison-lutece?datetime=1800111600",
+    "from": "2027-01-16",
+    "to": "2027-01-30",
+    "sessionDates": [
+      "2027-01-16",
+      "2027-01-30"
+    ],
+    "starts": {
+      "2027-01-16": [
+        "16:00"
+      ],
+      "2027-01-30": [
+        "16:00"
+      ]
+    }
+  },
+  {
+    "id": "par-car-queer",
+    "venueId": "paris-carnavalet",
+    "category": "tour",
+    "title": [
+      "Квир-история Парижа",
+      "Queer Paris"
+    ],
+    "description": [
+      [
+        "Алекс и Дойна, основатели Queer Tours France, подготовили маршрут по коллекциям Карнавале и сами проведут его. Тема встречи — история ЛГБТКИА+ в Париже.",
+        "Alex and Doïna, founders of Queer Tours France, designed and lead this tour of Carnavalet’s collections. It traces LGBTQIA+ history in Paris."
+      ],
+      [
+        "Выберите один экспонат, о котором вам хотелось бы расспросить гидов. Как узнать, кто пользовался этой вещью и что она значила для владельца? Экскурсия длится полтора часа.",
+        "Choose an object to ask the guides about. How might you find out who used it and what it meant to them? The tour lasts 90 minutes."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/agenda/visite-le-paris-queer?datetime=1800196200",
+    "from": "2027-01-17",
+    "to": "2027-02-21",
+    "sessionDates": [
+      "2027-01-17",
+      "2027-02-21"
+    ],
+    "starts": {
+      "2027-01-17": [
+        "15:30"
+      ],
+      "2027-02-21": [
+        "15:30"
+      ]
+    }
+  },
+  {
+    "id": "par-car-construction",
+    "venueId": "par-carnavalet-orangerie",
+    "category": "lecture",
+    "title": [
+      "Париж на стройке. Город в словах и образах",
+      "Paris under construction. The city in words and images"
+    ],
+    "description": [
+      [
+        "Отправная точка разговора о парижских стройках — тексты художника Жака Виллегле. Участники обсудят, как меняются планировка города и жизнь его жителей.",
+        "Texts by artist Jacques Villeglé open a conversation about the building sites of Paris. The discussion considers shifts in the city’s layout and in the lives of its inhabitants."
+      ],
+      [
+        "С чем из сегодняшних парижских новостей перекликаются наблюдения художника? Встреча пройдёт с 19:00 до 20:30 в Оранжерее Карнавале на улице Пайен, 14.",
+        "What recent Paris news echoes the artist’s observations? The discussion runs from 19:00 to 20:30 at the Carnavalet Orangerie, 14 rue Payenne."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda/soiree-rencontre-paris-en-chantier-les-evolutions-de-la-ville-en?datetime=1800554400",
+    "dateUrl": "https://www.carnavalet.paris.fr/evenements-et-activites/evenements/programmation-culturelle-autour-de-lexposition-paris-larrache",
+    "from": "2027-01-21",
+    "to": "2027-01-21",
+    "starts": {
+      "2027-01-21": [
+        "19:00"
+      ]
+    }
+  },
+  {
+    "id": "par-car-women",
+    "venueId": "paris-carnavalet",
+    "category": "tour",
+    "title": [
+      "Париж глазами женщин",
+      "Women’s Paris"
+    ],
+    "description": [
+      [
+        "Екатерина Медичи, мадам де Севинье и простые горожанки оказываются героинями одной экскурсии. Какую роль играли женщины в истории столицы?",
+        "Catherine de’ Medici, Madame de Sévigné and ordinary Parisians share the stage on this tour. What part did women play in the history of the capital?"
+      ],
+      [
+        "Гид проследит их путь от городских улиц и салонов до политической жизни времён Французской революции. На экскурсию приглашают взрослых и подростков.",
+        "The guide follows women from the streets and salons into political life during the French Revolution. The tour welcomes adults and teenagers."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/agenda/le-paris-des-femmes?datetime=1801305900",
+    "from": "2027-01-30",
+    "to": "2027-02-27",
+    "sessionDates": [
+      "2027-01-30",
+      "2027-02-27"
+    ],
+    "starts": {
+      "2027-01-30": [
+        "11:45"
+      ],
+      "2027-02-27": [
+        "11:45"
+      ]
+    }
+  },
+  {
+    "id": "par-car-water",
+    "venueId": "paris-carnavalet",
+    "category": "workshop",
+    "title": [
+      "Париж на воде",
+      "Paris on the water"
+    ],
+    "description": [
+      [
+        "Где парижане брали воду и как менялись их отношения с Сеной? На экскурсии рядом с большой рекой появляются колодцы и фонтаны.",
+        "Where did Parisians get their water, and how did their relationship with the Seine change? The tour brings wells and fountains into the story of the river."
+      ],
+      [
+        "Во второй половине встречи семьи поработают в мастерской. Им предстоит представить Сену вместе с её мостами и набережными. Занятие рассчитано на детей от пяти лет.",
+        "In the second half, families head to the workshop to reimagine the Seine with its bridges and quays. Children can take part from the age of five."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/agenda/visite-atelier-paris-sur-leau?datetime=1801665000",
+    "from": "2027-02-03",
+    "to": "2027-02-27",
+    "sessionDates": [
+      "2027-02-03",
+      "2027-02-13",
+      "2027-02-27"
+    ],
+    "starts": {
+      "2027-02-03": [
+        "15:30"
+      ],
+      "2027-02-13": [
+        "16:00"
+      ],
+      "2027-02-27": [
+        "16:00"
+      ]
+    }
+  },
+  {
+    "id": "par-car-street-art",
+    "venueId": "par-carnavalet-orangerie",
+    "category": "lecture",
+    "title": [
+      "Уличное искусство Парижа от Виллегле до наших дней",
+      "Urban art in Paris from Villeglé to today"
+    ],
+    "description": [
+      [
+        "Виллегле забирал материал с городских улиц. Сегодня художники оставляют на стенах новые работы. Что меняет в городе каждое из этих действий?",
+        "Villeglé took material from the streets. Artists today add new works to the walls. How does each of these gestures change the city?"
+      ],
+      [
+        "Вечернюю беседу приурочили к выставке «Paris à l’arraché». Она пройдёт с 19:00 до 20:30 в Оранжерее Карнавале на улице Пайен, 14.",
+        "The evening discussion accompanies the exhibition Paris à l’arraché. It runs from 19:00 to 20:30 at the Carnavalet Orangerie, 14 rue Payenne."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda/soiree-rencontre-lart-urbain-paris-de-villegle-au-street-art?datetime=1801764000",
+    "dateUrl": "https://www.carnavalet.paris.fr/evenements-et-activites/evenements/programmation-culturelle-autour-de-lexposition-paris-larrache",
+    "from": "2027-02-04",
+    "to": "2027-02-04",
+    "starts": {
+      "2027-02-04": [
+        "19:00"
+      ]
+    }
+  },
+  {
+    "id": "par-car-details",
+    "venueId": "paris-carnavalet",
+    "category": "workshop",
+    "title": [
+      "Париж в деталях",
+      "Paris in detail"
+    ],
+    "description": [
+      [
+        "Найдите в двух музейных работах детали, которые связывают их друг с другом. На этой игре с гидом семьи изучают повседневную жизнь парижан XIX века.",
+        "Find details in two museum works that connect them to one another. This guided family game explores everyday life in 19th-century Paris."
+      ],
+      [
+        "Идею игры предложили магистранты программы по наследию и музеям университета Пантеон-Сорбонна. На поиск подсказок и обсуждение отведено полтора часа.",
+        "Master’s students in heritage and museum studies at Panthéon-Sorbonne University proposed the idea for the game. Families have 90 minutes to look for clues and compare notes."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda/visite-active-paris-ci-par-la?datetime=1801926000",
+    "from": "2027-02-06",
+    "to": "2027-02-24",
+    "sessionDates": [
+      "2027-02-06",
+      "2027-02-20",
+      "2027-02-24"
+    ],
+    "starts": {
+      "2027-02-06": [
+        "16:00"
+      ],
+      "2027-02-20": [
+        "16:00"
+      ],
+      "2027-02-24": [
+        "14:30"
+      ]
+    }
+  },
+  {
+    "id": "par-car-marquise",
+    "venueId": "paris-carnavalet",
+    "category": "tour",
+    "title": [
+      "Перо маркизы де Севинье",
+      "The pen of Madame de Sévigné"
+    ],
+    "description": [
+      [
+        "Маркиза де Севинье жила в особняке Карнавале. Семейная встреча приглашает представить, как она описала бы свой квартал и обычный день.",
+        "Madame de Sévigné lived in the Hôtel Carnavalet. This family visit asks how she might have described her neighbourhood and a day in her life."
+      ],
+      [
+        "Письма, басни и волшебные сказки сопровождают рассказ об эпохе Людовика XIV в залах музея. Встреча для детей от пяти лет продлится час.",
+        "Letters, fables and fairy tales bring the age of Louis XIV into conversation with objects in the museum. The hour of storytelling is for children aged five and up."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/agenda/conte-la-plume-de-la-marquise?datetime=1802271600",
+    "from": "2027-02-10",
+    "to": "2027-02-10",
+    "starts": {
+      "2027-02-10": [
+        "16:00"
+      ]
+    }
+  },
+  {
+    "id": "par-car-villegle-film",
+    "venueId": "par-carnavalet-orangerie",
+    "category": "lecture",
+    "title": [
+      "Жак Виллегле за работой. От снимка до документального кино",
+      "Jacques Villeglé at work. From photographs to documentary film"
+    ],
+    "description": [
+      [
+        "Виллегле бродил по Парижу и снимал со стен афиши. Фотографы и операторы следовали за художником и запечатлели его работу на улицах.",
+        "Villeglé roamed Paris, lifting posters from its walls. Photographers and filmmakers followed him and recorded his work on the streets."
+      ],
+      [
+        "В программе круглого стола в Оранжерее названы фотограф Франсуа Пуавре и режиссёр Сильви Буллу. Какую часть этой истории можно передать одним кадром?",
+        "The Orangerie listed photographer François Poivret and filmmaker Sylvie Boulloud among the speakers. How much of that story could a single photograph tell?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda/soiree-rencontre-jacques-villegle-au-travail-de-la-photographie-au",
+    "dateUrl": "https://www.carnavalet.paris.fr/evenements-et-activites/evenements/programmation-culturelle-autour-de-lexposition-paris-larrache",
+    "from": "2026-11-12",
+    "to": "2026-11-12",
+    "starts": {
+      "2026-11-12": [
+        "19:00"
+      ]
+    }
+  },
+  {
+    "id": "par-car-paris-walls",
+    "venueId": "par-carnavalet-orangerie",
+    "category": "lecture",
+    "title": [
+      "Жизнь парижских стен. Афиша как свидетельство",
+      "The life of Paris walls. Posters as evidence"
+    ],
+    "description": [
+      [
+        "Объявления, реклама, политические призывы. На встрече в Оранжерее предложили прочесть историю города по афишам, сменявшим друг друга на его стенах.",
+        "Notices, advertisements and political appeals once shared the same walls. This Orangerie discussion looked at ways to read the city’s history through successive layers of posters."
+      ],
+      [
+        "В афише указаны историк Лоран Кювелье и сокуратор выставки Виллегле Дженнифер Хайм. Вечер иллюстрирует фотография Робера Дуано «Площадь Аббес» 1957 года.",
+        "The programme lists historian Laurent Cuvelier and Jennifer Heim, co-curator of the Villeglé exhibition. Its illustration is Robert Doisneau’s 1957 photograph Place des Abbesses."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda/soiree-rencontre-la-vie-des-murs-de-paris-les-affiches-marqueurs-de",
+    "dateUrl": "https://www.carnavalet.paris.fr/evenements-et-activites/evenements/programmation-culturelle-autour-de-lexposition-paris-larrache",
+    "from": "2026-11-26",
+    "to": "2026-11-26",
+    "starts": {
+      "2026-11-26": [
+        "19:15"
       ]
     }
   }

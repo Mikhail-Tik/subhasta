@@ -1,0 +1,2 @@
+venueId,city,title,address,lat,lon,source,map,sourceSha256,mapSha256,banId,match
+par-carnavalet-orangerie,Paris,Оранжерея музея Карнавале,14 Rue Payenne 75003 Paris,48.858367,2.362641,https://www.carnavalet.paris.fr/evenements-et-activites/evenements/programmation-culturelle-autour-de-lexposition-paris-larrache,https://data.geopf.fr/geocodage/search?q=14+rue+Payenne+75003+Paris&index=address&limit=1,32f0d40c60aa1e1e1b1481f9ab0cfe5ea63323004d64c1f78b44b3f3b66e03d3,ff1c93db1ff4a1d9a38661c10033a9067ebbfd0787cdf8c236e49160455f0422,f20d7e37-6ffc-4fd4-b1c2-df769fbefcab,housenumber

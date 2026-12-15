@@ -1,0 +1,8 @@
+venueId,name,city,address,lat,lon,sourceUrl
+par-carnavalet-orangerie,Оранжерея музея Карнавале,Paris,"14 rue Payenne, 75003 Paris",48.858367,2.362641,https://data.geopf.fr/geocodage/search?q=14+rue+Payenne+75003+Paris&index=address&limit=1
+par-cognacq-jay,Музей Коньяк-Же,Paris,8 Rue Elzévir 75003 Paris,48.858202,2.361468,https://data.geopf.fr/geocodage/search?q=8+rue+Elz%C3%A9vir+75003+Paris&index=address&limit=1
+par-hugo-vosges,Дом-музей Виктора Гюго,Paris,6 Place des Vosges 75004 Paris,48.854821,2.366132,https://data.geopf.fr/geocodage/search?q=6+place+des+Vosges+75004+Paris&index=address&limit=1
+paris-carnavalet,Музей Карнавале · История Парижа,Paris,"23 rue Madame de Sévigné, 75003 Paris",48.8574,2.36214,https://www.carnavalet.paris.fr/visiter/informations-pratiques
+paris-fondation-louis-vuitton,Фонд Louis Vuitton,Paris,"8 avenue du Mahatma Gandhi, Bois de Boulogne",48.87667,2.26333,https://www.fondationlouisvuitton.fr/en/visit
+paris-jardin-acclimatation,Сад Акклиматасьон,Paris,"Carrefour des Sablons, Bois de Boulogne",48.87775,2.26912,https://www.jardindacclimatation.fr/
+paris-petit-palais,Пти-Пале · Музей изящных искусств Парижа,Paris,"Avenue Winston-Churchill, 75008 Paris",48.86604,2.31453,https://www.petitpalais.paris.fr/visiter/preparer-votre-visite

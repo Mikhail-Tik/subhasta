@@ -1419,3 +1419,32 @@ test('the catalogue can name the Rossi Wing without inventing a nearby entrance'
   assert(wings.every(w=>!w.collection.venueId&&w.collection.institutionId==='rusmuseum'));
   rejectMutation(({works})=>{works.find(w=>w.collection.venueId).collection.catalogueWing=['Флигель Росси','Rossi Wing'];});
 });
+
+test('Carnavalet evening talks use the Orangerie door on rue Payenne, independent of daytime museum hours',()=>{
+  const {OV_FOOT,OV_LINK_PATHS,ovVisitOptions,ovWalkArrivals}=require('./check_onview');
+  const a='paris-carnavalet',b='par-carnavalet-orangerie';
+  const v=venues.find(v=>v.venueId===b);
+  assert(v.address[1].startsWith('14 rue Payenne'));
+  assert(!v.hours);
+  for(const [from,to] of [[a,b],[b,a]]){
+    assert.deepEqual(OV_FOOT[from][to],[113,2]);
+    assert(OV_LINK_PATHS[from+'.'+to]);
+  }
+  assert.equal(events.filter(e=>e.venueId===b).length,4);
+  for(const [date,id,time] of [
+    ['2026-11-12','par-car-villegle-film','19:00'],
+    ['2026-11-26','par-car-paris-walls','19:15'],
+    ['2027-01-21','par-car-construction','19:00'],
+    ['2027-02-04','par-car-street-art','19:00']
+  ]){
+    const e=events.find(e=>e.id===id);
+    assert.equal(e.venueId,b);
+    assert.deepEqual(e.starts[date],[time]);
+    assert(!ovVisitOptions(a,date).some(e=>e.id===id));
+    if(date>'2027'){
+      const [,arrival]=ovWalkArrivals({stops:[a,b],when:date+'T18:53',programmes:[id]});
+      assert.equal(arrival.time,'18:55');
+      assert.equal(arrival.status,'before-start');
+    }
+  }
+});

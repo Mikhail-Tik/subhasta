@@ -29,6 +29,15 @@ function samples(){
       }
     }
   }
+  // Test each Marais listing once, including the two archived evening
+  // lectures whose dates fall outside the winter friends window.
+  for(const e of OV_EVENTS.filter(e=>/^par-(car|hugo|cog)-/.test(e.id))){
+    if(seen.has(e.id))continue;
+    const other=e.venueId==='paris-carnavalet'?'par-carnavalet-orangerie':'paris-carnavalet';
+    const code=e.venueId+'.'+other+'~art~4~'+e.from+'T09:30~~p1:'+e.id;
+    plans.push({code,ids:[e.id]});
+    seen.add(e.id);
+  }
   return plans;
 }
 async function audit(){
@@ -95,7 +104,19 @@ async function audit(){
           await page.waitForSelector('[data-selected-event]');
         }
       }
+      assert([...done].filter(id=>/^par-(car|hugo|cog)-/.test(id)).length>=39);
       assert(done.size>=125);total+=done.size;
+      const orangery=events.get('par-car-construction'),door='par-carnavalet-orangerie';
+      await page.goto(base.replace('/walk/','/events/')+orangery.id);
+      await page.waitForSelector('#ov-feature [data-ov-venue="'+door+'"]');
+      assert.match(await get('#ov-feature .ov-dates').innerText(),/19:00/);
+      assert.match(await get('#ov-feature .ov-address').first().innerText(),/14/);
+      assert.equal(await get('#ov-feature .ov-end a').first().getAttribute('href'),orangery.url);
+      assert.match(await get('#ov-feature .ov-walk-link').first().getAttribute('href'),/par-carnavalet-orangerie~par-car-construction/);
+      if(process.env.OV_SHOTS){
+        require('node:fs').mkdirSync(process.env.OV_SHOTS,{recursive:true});
+        await get('#ov-feature').screenshot({path:process.env.OV_SHOTS+'/orangerie-'+lang+'.jpg',quality:92});
+      }
       for(const e of OV_EVENTS.filter(item=>item.scheduleEntry)){
         await page.goto(base.replace('/walk/','/events/')+e.id);
         await page.waitForFunction(text=>document.querySelector('.ov-dated-listing [lang]')?.textContent===text,e.scheduleEntry.text);
