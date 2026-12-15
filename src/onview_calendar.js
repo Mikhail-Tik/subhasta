@@ -63,14 +63,14 @@ function ovVisitNotice(v,day,event){
   if(ovClosedDays.get(v.venueId)?.has(day)){
     const special=v.calendar?.exceptions?.find(x=>x.day===day);
     return special?{text:t(...special.note),url:special.url}:
-      {text:t('По расписанию выходной.','Scheduled closure.'),url:v.calendar?.url||v.url};
+      {text:t('По расписанию выходной.','Scheduled closure.'),url:v.calendar?.dateSources?.[day]||v.calendar?.url||v.url};
   }
   if(event?.venueId===v.venueId&&event.calendar?.closedDates.includes(day))
     return {text:t('В этот день выставка закрыта. У других залов своё расписание.','This exhibition is closed on this date. Other galleries have separate hours.'),url:event.calendar.url||event.url};
   const interval=v.calendar?.hours?.find(r=>r.from<=day&&day<=r.to);
   if(interval&&(!event||v.venueId!==event.venueId||event.category==='exhibition')){
     const entry=interval.lastEntry?t(' · вход до ',' · last entry ')+interval.lastEntry:'';
-    return {hours:true,text:t('Часы посещения ','Visiting hours ')+interval.open+'–'+interval.close+entry,url:v.calendar?.url||v.url};
+    return {hours:true,text:t('Часы посещения ','Visiting hours ')+interval.open+'–'+interval.close+entry,url:v.calendar?.dateSources?.[day]||v.calendar?.url||v.url};
   }
 }
 /** @param {OnViewVenue} v @param {string} day @param {OnViewEvent} [event] */

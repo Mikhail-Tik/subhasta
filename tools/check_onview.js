@@ -121,7 +121,7 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
   function calendar(schedule,key){
     const {checked,through,closedDates,exceptions,url}=schedule;
     assert(isDay(checked)&&isDay(through)&&checked<=new Date().toISOString().slice(0,10)&&through>=checked,key+' schedule window');
-    assert(Array.isArray(closedDates)&&closedDates.length&&closedDates.every((day,i)=>
+    assert(Array.isArray(closedDates)&&(closedDates.length||schedule.hours?.length)&&closedDates.every((day,i)=>
       isDay(day)&&day>=checked&&day<=through&&(!i||day>closedDates[i-1])),key+' closure dates');
     if(url!==undefined)institutional(url,programmeHosts);
     if(schedule.hours!==undefined){
@@ -133,6 +133,19 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
         assert(r.from>=checked&&r.to<=through&&(!i||ranges[i-1].to<r.from),key+' hours window');
         assert(time(r.open)&&time(r.close)&&r.open<r.close,key+' inconsistent hours');
         if(r.lastEntry!==undefined)assert(time(r.lastEntry)&&r.open<=r.lastEntry&&r.lastEntry<=r.close,key+' last entry');
+      }
+    }
+    if(schedule.dateSources!==undefined){
+      const docs=schedule.dateSources;
+      assert(docs&&typeof docs==='object'&&!Array.isArray(docs)&&Object.keys(docs).length,key+' sources by day');
+      for(const [on,link] of Object.entries(docs)){
+        assert(isDay(on)&&on>=checked&&on<=through&&(closedDates.includes(on)||
+          schedule.hours?.some(r=>r.from<=on&&on<=r.to)),key+' no schedule for source date');
+        // The December closure is published as a status banner on the
+        // museum homepage, preserved with its exact text and SHA in the register.
+        const notice=key==='msk-bulgakov-flat'&&on>='2026-12-15'&&on<='2026-12-21'&&
+          closedDates.includes(on)&&link==='https://bulgakovmuseum.ru/';
+        institutional(link,programmeHosts,notice);
       }
     }
     if(exceptions!==undefined){

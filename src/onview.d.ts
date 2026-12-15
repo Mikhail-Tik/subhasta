@@ -85,6 +85,7 @@ interface OnViewCalendar {
   checked:string
   through:string
   closedDates:string[]
+  dateSources?:Record<string,string>
   hours?:{from:string,to:string,open:string,close:string,lastEntry?:string}[]
   url?:string
   exceptions?:{day:string,url:string,note:OnViewText}[]

@@ -266,8 +266,6 @@ function ovArrivalLabel(row){
     default:return t('Уточните часы работы','Check opening hours');
   }
 }
-/** @param {OvArrival} row */
-const ovEntryRisk=row=>['at-last-entry','after-last-entry','at-close','after-close','venue-closed','event-closed','unconfirmed'].includes(row.status);
 /** @param {OvArrival} row @param {string} day */
 const ovArrivalClock=(row,day)=>(row.day!==day?ovDate(row.day)+' · ':'')+row.time;
 /** @param {OvArrival[]} rows */
@@ -674,7 +672,7 @@ function ovWalkView(el,p){
       const pinned=locked?.venueId||'';
       const info=$('#ow-keep-info',el);
       if(info)info.textContent=locked?ovVenueName(ovVenue(pinned))+' · '+t(...locked.title):'';
-      const {pairs:all,minimum}=ovFriendPairs(city,ovTaste.first,ovTaste.second,visit,budget,pinned,true,p.when);
+      const {pairs:all,minimum}=ovFriendPairs(city,ovTaste.first,ovTaste.second,visit,budget,pinned,true,p.when,fixedEvents.map(e=>e.id));
       const offset=ovTaste.offset>=all.length?0:ovTaste.offset;
       const pairs=all.slice(offset,offset+3);
       ovTaste.offset=offset;
@@ -694,7 +692,9 @@ function ovWalkView(el,p){
       }
       /** @type {Map<string,OnViewPlan>} */
       const plans=new Map();
-      results.innerHTML=pager+pairs.map(({stops:ids,leg,secondDay})=>{
+      const timing=p.when?`<small>${t('Время у дверей учитывает только переходы. При одинаковом числе остановок с программой сначала показываем варианты без известного опоздания.',
+        'Arrival times include walking only. For equal listing coverage, options at risk of late entry come later.')}</small>`:'';
+      results.innerHTML=pager+timing+pairs.map(({stops:ids,leg,secondDay})=>{
         const tag=ids.join('.');
         const subject=event&&!ids.includes(event.venueId)?'':p.subject;
         /** @type {OnViewPlan} */
@@ -731,6 +731,7 @@ function ovWalkView(el,p){
             const missed=skipped.get(id);
             return `<div><small>0${i+1} · ${esc(t(...ovLens(i?ovTaste.second:ovTaste.first).name))}${day!==visit?' · '+ovDate(day):''}</small>
               <span>${esc(ovVenueName(ovVenue(id)))}</span>
+              ${p.when?`<div class="ow-pair-time" data-eta="${id}" aria-live="polite"></div>`:''}
               ${missed?`<small class="ow-omitted">${esc(t(...missed.title))} · ${t('На эту дату нет подтверждения. Программа не добавлена.','Not confirmed for this date. This option leaves the programme out.')}</small>`:''}
               ${menu.length?`<details class="ow-pick" data-pick-at="${id}" data-pick-day="${day}">
                 <summary>${t('Афиша','Listings')} · ${entries.length}</summary>
@@ -756,6 +757,21 @@ function ovWalkView(el,p){
         const link=/** @type {HTMLAnchorElement} */($('[data-friend-pair]',box));
         const tag=link.dataset.friendPair||'',draft=plans.get(tag);
         if(!draft)return;
+        // Repaint in place after a deliberate change, without reshuffling
+        // options under the visitor's pointer or closing the disclosure.
+        const paintTimes=()=>{
+          if(!draft.when)return;
+          for(const row of ovWalkArrivals(draft)){
+            const marker=$('[data-eta="'+row.venueId+'"]',box);
+            if(!marker)continue;
+            const label=ovArrivalLabel(row);
+            marker.dataset.arrival=row.status;
+            marker.toggleAttribute('data-risk',ovEntryRisk(row));
+            marker.innerHTML=`<time datetime="${row.day}T${row.time}">${row.time}</time>
+              ${row.url?ovSource(row.url,label+' →'):esc(label)}`;
+          }
+        };
+        paintTimes();
         $$('.ow-pick',box).forEach(picker=>{
           const id=picker.dataset.pickAt||'',day=picker.dataset.pickDay||visit;
           const caption=/** @type {HTMLElement} */(picker.nextElementSibling);
@@ -774,7 +790,7 @@ function ovWalkView(el,p){
             ovTaste.choices[tag+'/'+id+'/'+day]=value;
             picker.parentElement?.querySelector('.ow-omitted')?.remove();
             ovRememberMatch(code,ovTaste);
-            paint();
+            paintTimes();paint();
           });
           paint();
         });

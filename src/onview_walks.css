@@ -259,3 +259,9 @@
 #v-onview .ow-arrival small{display:block;margin-top:4px;font:14px/1.45 var(--ui)}
 .ow-arrival a{color:var(--gilt);text-decoration:underline}
 .ow-arrival:last-child{margin-bottom:14px}
+.ow-pair-time{color:var(--ink2);font:14px/1.45 var(--ui);padding:4px 0 4px 9px;border-left:2px solid var(--rule2);margin-bottom:6px}
+.ow-pair-time:empty{display:none}
+.ow-pair-time time{font:14px var(--mono);margin-inline-end:4px}
+.ow-pair-time[data-risk]{border-color:var(--gilt);color:var(--ink)}
+.ow-pair-time[data-risk] time{font-weight:bold}
+.ow-pair-time a{font:inherit;padding:0;text-decoration:underline}

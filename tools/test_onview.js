@@ -567,7 +567,8 @@ test('holiday walks with programmes at both stops have a question for each selec
       }
     }
   }
-  assert(total>=1118);
+  // Monday and holiday closures are excluded even when a show spans the day.
+  assert(total>=1067);
 });
 
 test('the two Roerich sheets require separate museum numbers and matching labels',()=>{
@@ -701,7 +702,7 @@ test('all winter page combinations have an individual source question at each st
     }
     if(i===0)assert(pairs>=115&&entries>=485);
   }
-  assert(pairs>=1508&&entries>=5684);
+  assert(pairs>=1426&&entries>=5406);
 });
 
 test('linked walks use both existing pedestrian legs in order and keep original programme answers',()=>{
@@ -865,7 +866,8 @@ test('winter suggestions use measured street lines without inferring a reverse p
   });
 
   test('Absence of a calendar or hours never creates a visit window',()=>{
-    assert.deepEqual(states('2026-12-26T15:00',['msk-ges-2','msk-pushkin-gallery']),['unknown','unknown']);
+    assert.deepEqual(states('2026-12-26T15:00',['msk-ges-2','msk-pushkin-gallery']),['within-hours','within-hours']);
+    assert.deepEqual(states('2027-01-11T15:00',['msk-ges-2','msk-pushkin-gallery']),['unknown','unknown']);
     const v=venue(doors[0]);
     assert.equal(ovArrivalCheck({...v,calendar:{...v.calendar,url:undefined}},'2026-12-26','22:00').status,'unknown');
     assert.equal(ovArrivalCheck(venue('venice-punta-dogana'),'2026-12-26','12:00').status,'outdoor');
@@ -880,14 +882,14 @@ test('winter suggestions use measured street lines without inferring a reverse p
     const [building,gallery]=rows('2026-12-18T19:00',['msk-pushkin-museum','msk-pushkin-gallery'],'pushkin-pompadour');
     assert.equal(building.status,'venue-closed');
     assert.equal(building.url,venue('msk-pushkin-museum').calendar.exceptions[0].url);
-    assert.equal(gallery.status,'unknown');
+    assert.equal(gallery.status,'within-hours');
   });
 
   test('An exhibition-only closure is neither a building closure nor a different programme',()=>{
     const pair=['spb-sheremetev-palace','spb-theatre-museum'];
     const row=rows('2026-12-21T12:00',pair,'',['spb-dmitriev'])[0];
     assert.equal(row.status,'event-closed');assert.equal(row.url,event('spb-dmitriev').calendar.url);
-    assert.equal(states('2026-12-21T12:00',pair)[0],'unknown');
+    assert.equal(states('2026-12-21T12:00',pair)[0],'within-hours');
     assert.equal(states('2026-12-18T12:00',pair,'spb-dmitriev-walk')[0],'special');
     assert.equal(states('2026-12-21T12:00',pair,'spb-dmitriev-walk')[0],'unconfirmed');
   });
@@ -898,7 +900,7 @@ test('winter suggestions use measured street lines without inferring a reverse p
     assert.equal(states('2026-12-25T12:00',stops,id)[1],'unconfirmed');
     assert.equal(states('2026-12-26T23:59',stops,id)[1],'unconfirmed');
     assert.equal(states('2026-12-26T12:00',stops,'msk-ges2-braille')[1],'unconfirmed');
-    assert.equal(states('2026-12-26T12:00',stops,'ru-monet-luncheon-pushkin')[1],'unknown');
+    assert.equal(states('2026-12-26T12:00',stops,'ru-monet-luncheon-pushkin')[1],'within-hours');
   });
 
   test('An exhibition window must not apply to a separately timed performance',()=>{
@@ -1025,4 +1027,109 @@ test('Yaroslavl distinguishes a dated loan, a study and the institution without 
     for(const v of stops)for(const dest of stops)if(v!==dest)assert(OV_FOOT[v][dest][0]>0);
     assert.deepEqual(OV_FOOT[a][b].map((v,i)=>v+OV_FOOT[b][c][i]),[m,minutes]);
   }
+});
+
+test('late arrival ranks below equally covered options without hiding doors or inventing hours',()=>{
+  const {ovFriendPairs,ovWalkArrivals,OV_LENSES}=require('./check_onview');
+  const day='2026-12-26',late=day+'T19:59';
+  let affected=0,unknown=0;
+  for(const a of OV_LENSES)for(const b of OV_LENSES){
+    const list=when=>ovFriendPairs('Moscow',a.lensId,b.lensId,day,30,'',true,when).pairs;
+    const keys=xs=>xs.map(p=>p.stops.slice().sort().join('.')).sort();
+    const pairs=list(late);
+    assert.deepEqual(keys(pairs),keys(list(day+'T12:00')));
+    for(const [i,pair] of pairs.entries()){
+      const {stops,conflicts,coverage}=pair;
+      const rows=ovWalkArrivals({stops,when:late,subject:''});
+      assert.equal(conflicts,rows.filter(r=>['after-last-entry','at-last-entry','after-close','at-close'].includes(r.status)).length);
+      if(conflicts)affected++;
+      if(rows.some(r=>r.status==='unknown'))unknown++;
+      if(i&&pairs[i-1].coverage===coverage)assert(conflicts>=pairs[i-1].conflicts);
+    }
+  }
+  assert(affected>0&&unknown>0);
+});
+
+test('Saint Petersburg distinguishes holiday hours, conflicting notices and an exhibition closure',()=>{
+  const {OV_VENUES,OV_EVENTS,ovArrivalCheck}=require('./check_onview');
+  const at=(id,day,time,subject)=>ovArrivalCheck(OV_VENUES.find(v=>v.venueId===id),day,time,OV_EVENTS.find(e=>e.id===subject));
+  const palace='spb-sheremetev-palace',flat='spb-rimsky-korsakov',theatre='spb-theatre-museum';
+  assert.equal(at(palace,'2026-12-25','14:00').status,'venue-closed');
+  assert.equal(at(flat,'2026-12-25','14:00').status,'within-hours');
+  assert.equal(at(palace,'2027-01-04','14:00').status,'within-hours');
+  assert.equal(at(palace,'2027-01-04','14:00','spb-dmitriev').status,'event-closed');
+  assert.equal(at(palace,'2027-01-06','19:00').status,'at-last-entry');
+  assert.equal(at(palace,'2027-01-06','19:01').status,'after-last-entry');
+  assert.equal(at(palace,'2027-01-06','20:00').status,'at-close');
+  assert.equal(at(flat,'2027-01-06','14:00').status,'venue-closed');
+  const conflict=at(theatre,'2027-01-06','14:00');
+  assert.equal(conflict.status,'unknown');
+  assert.equal(conflict.hours,undefined);
+  assert.equal(at(theatre,'2027-01-05','14:00').status,'venue-closed');
+  assert.equal(at(theatre,'2027-01-07','14:00').status,'venue-closed');
+  assert.equal(at(theatre,'2027-01-08','18:00').status,'at-last-entry');
+  assert.equal(at(theatre,'2026-12-16','19:15','spb-video-lecture').status,'special');
+});
+test('Saint Petersburg ticket sales times do not establish a last admission',()=>{
+  const {OV_VENUES,ovArrivalCheck}=require('./check_onview');
+  for(const [key,time,close] of [
+    ['spb-rusmuseum-marble','18:01','19:00'],['spb-rusmuseum-engineers-castle','18:01','19:00'],
+    ['spb-anna-nova','19:31','20:00'],['spb-myth-gallery','18:30','19:00'],['spb-erarta','22:00','23:00']
+  ]){
+    const v=OV_VENUES.find(v=>v.venueId===key);
+    const row=ovArrivalCheck(v,'2026-12-19',time);
+    assert.equal(row.hours.close,close);
+    assert.equal(row.hours.lastEntry,undefined);
+    assert.equal(ovArrivalCheck(v,'2026-12-19',close).status,'at-close');
+    assert.equal(ovArrivalCheck(v,'2026-12-31',time).status,'unknown');
+  }
+});
+test('Saint Petersburg pairs exclude scheduled closures on the actual date',()=>{
+  const {OV_VENUES,OV_LENSES,ovFriendPairs,ovVisitOptions}=require('./check_onview');
+  for(const [day,ids] of [
+    ['2026-12-28',['spb-anna-nova','spb-myth-gallery']],
+    ['2026-12-29',['spb-erarta','spb-sheremetev-palace','spb-rusmuseum-marble','spb-rusmuseum-engineers-castle']],
+    ['2027-01-03',['spb-theatre-museum']]
+  ]){
+    for(const id of ids){
+      assert(OV_VENUES.find(v=>v.venueId===id).calendar.closedDates.includes(day));
+      assert.equal(ovVisitOptions(id,day).length,0);
+    }
+    for(const a of OV_LENSES)for(const b of OV_LENSES){
+      const {pairs}=ovFriendPairs('Saint Petersburg',a.lensId,b.lensId,day,30,'',true);
+      assert(pairs.every(p=>p.stops.every(id=>!ids.includes(id))));
+    }
+  }
+});
+
+test('a daily opening calendar requires actual hours and a source when no closure is listed',()=>{
+  const {validateMuseums}=require('./check_onview');
+  const v=structuredClone(venues);
+  const target=v.find(v=>v.venueId==='spb-erarta');
+  const day='2026-12-19';
+  target.calendar={checked:'2026-12-15',through:day,closedDates:[],url:target.calendar.url,hours:[{from:day,to:day,open:'11:00',close:'23:00'}]};
+  validateMuseums(works,events,v);
+  delete target.calendar.hours;
+  assert.throws(()=>validateMuseums(works,events,v),/closure dates/);
+});
+
+test('special December hours cite the announcement for that date and building',()=>{
+  const {ovArrivalCheck}=require('./check_onview');
+  const at=(id,day,time)=>ovArrivalCheck(venues.find(v=>v.venueId===id),day,time);
+  for(const date of ['2026-12-22','2026-12-24']){
+    const main=at('msk-pushkin-museum',date,'17:01');
+    const gallery=at('msk-pushkin-gallery',date,'17:01');
+    assert.equal(main.status,'after-last-entry');
+    assert.match(main.url,/december_evenin/);
+    assert.equal(gallery.status,'within-hours');
+    assert.notEqual(main.url,gallery.url);
+  }
+  assert.match(at('msk-pushkin-gallery','2026-12-31','16:01').url,/new_year/);
+  for(const d of ['2026-12-22','2026-12-29'])assert.equal(at('msk-zotov',d,'13:00').status,'unknown');
+  for(const id of ['msk-scriabin','msk-bulgakov-flat']){
+    const date=id==='msk-scriabin'?'2026-12-25':'2026-12-19';
+    assert.equal(at(id,date,'13:00').status,'venue-closed');
+  }
+  rejectMutation(data=>data.venues.find(v=>v.venueId==='msk-ges-2').calendar.dateSources={'2028-12-22':'https://ges-2.org/'});
+  rejectMutation(data=>data.venues.find(v=>v.venueId==='msk-ges-2').calendar.dateSources={'2026-12-22':'https://example.org/'});
 });

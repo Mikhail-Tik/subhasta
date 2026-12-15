@@ -183,7 +183,21 @@ const OV_VENUES=[
       "art",
       "books",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-29",
+      "url": "https://ges-2.org/contacts",
+      "closedDates": [],
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-29",
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "msk-garage",
@@ -203,7 +217,21 @@ const OV_VENUES=[
       "art",
       "books",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-29",
+      "url": "https://garagemca.org/visit",
+      "closedDates": [],
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-29",
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "msk-sovcom",
@@ -272,7 +300,104 @@ const OV_VENUES=[
         "2026-12-28",
         "2027-01-01"
       ],
-      "url": "https://pushkinmuseum.art/news/archive/2026/12_/new_year/index.php?lang=ru"
+      "url": "https://pushkinmuseum.art/news/archive/2026/12_/new_year/index.php?lang=ru",
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-16",
+          "open": "11:00",
+          "close": "20:00",
+          "lastEntry": "19:00"
+        },
+        {
+          "from": "2026-12-17",
+          "to": "2026-12-18",
+          "open": "11:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2026-12-19",
+          "to": "2026-12-19",
+          "open": "10:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2026-12-20",
+          "to": "2026-12-20",
+          "open": "10:00",
+          "close": "20:00",
+          "lastEntry": "19:00"
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-23",
+          "open": "11:00",
+          "close": "20:00",
+          "lastEntry": "19:00"
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-25",
+          "open": "11:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "open": "10:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2026-12-27",
+          "to": "2026-12-27",
+          "open": "10:00",
+          "close": "20:00",
+          "lastEntry": "19:00"
+        },
+        {
+          "from": "2026-12-29",
+          "to": "2026-12-30",
+          "open": "11:00",
+          "close": "20:00",
+          "lastEntry": "19:00"
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "open": "10:00",
+          "close": "17:00",
+          "lastEntry": "16:00"
+        },
+        {
+          "from": "2027-01-02",
+          "to": "2027-01-10",
+          "open": "10:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        }
+      ],
+      "dateSources": {
+        "2026-12-15": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-16": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-17": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-18": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-19": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-20": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-21": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-22": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-23": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-24": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-25": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-26": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-27": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-28": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-29": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-30": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru"
+      }
     }
   },
   {
@@ -312,7 +437,118 @@ const OV_VENUES=[
             "The main building is closed for general visits. From 19:00 only concert ticket holders may enter. Their ticket includes the Madame de Pompadour exhibition."
           ]
         }
-      ]
+      ],
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-16",
+          "open": "11:00",
+          "close": "20:00",
+          "lastEntry": "19:00"
+        },
+        {
+          "from": "2026-12-17",
+          "to": "2026-12-17",
+          "open": "11:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2026-12-19",
+          "to": "2026-12-19",
+          "open": "10:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2026-12-20",
+          "to": "2026-12-20",
+          "open": "10:00",
+          "close": "20:00",
+          "lastEntry": "19:00"
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-22",
+          "open": "11:00",
+          "close": "18:00",
+          "lastEntry": "17:00"
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "open": "11:00",
+          "close": "20:00",
+          "lastEntry": "19:00"
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "open": "11:00",
+          "close": "18:00",
+          "lastEntry": "17:00"
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-25",
+          "open": "11:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-26",
+          "open": "10:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2026-12-27",
+          "to": "2026-12-27",
+          "open": "10:00",
+          "close": "20:00",
+          "lastEntry": "19:00"
+        },
+        {
+          "from": "2026-12-29",
+          "to": "2026-12-30",
+          "open": "11:00",
+          "close": "20:00",
+          "lastEntry": "19:00"
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "open": "10:00",
+          "close": "17:00",
+          "lastEntry": "16:00"
+        },
+        {
+          "from": "2027-01-02",
+          "to": "2027-01-10",
+          "open": "10:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        }
+      ],
+      "dateSources": {
+        "2026-12-15": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-16": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-17": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-18": "https://pushkinmuseum.art/news/archive/2026/12_/11_12/index.php?lang=ru",
+        "2026-12-19": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-20": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-21": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-22": "https://pushkinmuseum.art/news/archive/2026/11_/december_evenings/index.php?lang=ru",
+        "2026-12-23": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-24": "https://pushkinmuseum.art/news/archive/2026/11_/december_evenings/index.php?lang=ru",
+        "2026-12-25": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-26": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-27": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-28": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-29": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru",
+        "2026-12-30": "https://pushkinmuseum.art/visitors/opening_hours/index.php?lang=ru"
+      }
     }
   },
   {
@@ -517,7 +753,31 @@ const OV_VENUES=[
     "lensIds": [
       "art",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-29",
+      "closedDates": [
+        "2026-12-15",
+        "2026-12-22",
+        "2026-12-29"
+      ],
+      "url": "https://rusmuseum.ru/museums/marble-palace/",
+      "hours": [
+        {
+          "from": "2026-12-16",
+          "to": "2026-12-21",
+          "open": "10:00",
+          "close": "19:00"
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-28",
+          "open": "10:00",
+          "close": "19:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "chelyabinsk-art-gallery",
@@ -555,7 +815,31 @@ const OV_VENUES=[
     "lensIds": [
       "art",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-29",
+      "closedDates": [
+        "2026-12-15",
+        "2026-12-22",
+        "2026-12-29"
+      ],
+      "url": "https://www.erarta.com/ru/visit/",
+      "hours": [
+        {
+          "from": "2026-12-16",
+          "to": "2026-12-21",
+          "open": "11:00",
+          "close": "23:00"
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-28",
+          "open": "11:00",
+          "close": "23:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "msk-russian-impressionism",
@@ -574,7 +858,45 @@ const OV_VENUES=[
     "lensIds": [
       "art",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-29",
+      "url": "https://www.rusimp.su/guest#schedule",
+      "closedDates": [],
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-15",
+          "open": "11:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-16",
+          "to": "2026-12-17",
+          "open": "12:00",
+          "close": "21:00"
+        },
+        {
+          "from": "2026-12-18",
+          "to": "2026-12-22",
+          "open": "11:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-24",
+          "open": "12:00",
+          "close": "21:00"
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-29",
+          "open": "11:00",
+          "close": "20:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "msk-mamm",
@@ -594,7 +916,36 @@ const OV_VENUES=[
       "art",
       "books",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-29",
+      "url": "https://mamm.art/museum/",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28"
+      ],
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-20",
+          "open": "12:00",
+          "close": "21:00"
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-27",
+          "open": "12:00",
+          "close": "21:00"
+        },
+        {
+          "from": "2026-12-29",
+          "to": "2026-12-29",
+          "open": "12:00",
+          "close": "21:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "msk-ekaterina",
@@ -966,7 +1317,31 @@ const OV_VENUES=[
       "art",
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-29",
+      "url": "https://centrezotov.ru/contacts/",
+      "closedDates": [
+        "2026-12-15",
+        "2026-12-21",
+        "2026-12-28"
+      ],
+      "hours": [
+        {
+          "from": "2026-12-16",
+          "to": "2026-12-20",
+          "open": "11:00",
+          "close": "22:00"
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-27",
+          "open": "11:00",
+          "close": "22:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "msk-shchusev",
@@ -985,7 +1360,72 @@ const OV_VENUES=[
     "lensIds": [
       "art",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-29",
+      "url": "https://muar.ru/posetitelyam/",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28"
+      ],
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-15",
+          "open": "13:00",
+          "close": "21:00"
+        },
+        {
+          "from": "2026-12-16",
+          "to": "2026-12-16",
+          "open": "11:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-17",
+          "to": "2026-12-17",
+          "open": "13:00",
+          "close": "21:00"
+        },
+        {
+          "from": "2026-12-18",
+          "to": "2026-12-20",
+          "open": "11:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-22",
+          "open": "13:00",
+          "close": "21:00"
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "open": "11:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "open": "13:00",
+          "close": "21:00"
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-27",
+          "open": "11:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-29",
+          "to": "2026-12-29",
+          "open": "13:00",
+          "close": "21:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "msk-melnikov-house",
@@ -1024,7 +1464,58 @@ const OV_VENUES=[
       "art",
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-29",
+      "url": "https://scriabinmuseum.ru/contacts/",
+      "closedDates": [
+        "2026-12-15",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-25",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "hours": [
+        {
+          "from": "2026-12-16",
+          "to": "2026-12-16",
+          "open": "12:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-17",
+          "to": "2026-12-17",
+          "open": "13:00",
+          "close": "21:00"
+        },
+        {
+          "from": "2026-12-18",
+          "to": "2026-12-20",
+          "open": "12:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "open": "12:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "open": "13:00",
+          "close": "21:00"
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-27",
+          "open": "12:00",
+          "close": "20:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "msk-voznesensky",
@@ -1045,7 +1536,21 @@ const OV_VENUES=[
       "books",
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-29",
+      "url": "https://www.voznesenskycenter.ru/visit/",
+      "closedDates": [],
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-29",
+          "open": "13:00",
+          "close": "21:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "msk-bulgakov-flat",
@@ -1066,7 +1571,57 @@ const OV_VENUES=[
       "books",
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-29",
+      "url": "https://bulgakovmuseum.ru/contacts",
+      "closedDates": [
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-21",
+        "2026-12-28"
+      ],
+      "hours": [
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-23",
+          "open": "12:00",
+          "close": "19:00"
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "open": "14:00",
+          "close": "21:00"
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-27",
+          "open": "12:00",
+          "close": "19:00"
+        },
+        {
+          "from": "2026-12-29",
+          "to": "2026-12-29",
+          "open": "12:00",
+          "close": "19:00"
+        }
+      ],
+      "dateSources": {
+        "2026-12-15": "https://bulgakovmuseum.ru/",
+        "2026-12-16": "https://bulgakovmuseum.ru/",
+        "2026-12-17": "https://bulgakovmuseum.ru/",
+        "2026-12-18": "https://bulgakovmuseum.ru/",
+        "2026-12-19": "https://bulgakovmuseum.ru/",
+        "2026-12-20": "https://bulgakovmuseum.ru/",
+        "2026-12-21": "https://bulgakovmuseum.ru/"
+      }
+    }
   },
   {
     "venueId": "msk-bulgakov-pirogovskaya",
@@ -1087,7 +1642,60 @@ const OV_VENUES=[
       "books",
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-29",
+      "url": "https://bulgakovmuseum.ru/contacts",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28"
+      ],
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-16",
+          "open": "12:00",
+          "close": "19:00"
+        },
+        {
+          "from": "2026-12-17",
+          "to": "2026-12-17",
+          "open": "14:00",
+          "close": "21:00"
+        },
+        {
+          "from": "2026-12-18",
+          "to": "2026-12-20",
+          "open": "12:00",
+          "close": "19:00"
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-23",
+          "open": "12:00",
+          "close": "19:00"
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "open": "14:00",
+          "close": "21:00"
+        },
+        {
+          "from": "2026-12-25",
+          "to": "2026-12-27",
+          "open": "12:00",
+          "close": "19:00"
+        },
+        {
+          "from": "2026-12-29",
+          "to": "2026-12-29",
+          "open": "12:00",
+          "close": "19:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "msk-bulgakov-arbat",
@@ -1107,7 +1715,36 @@ const OV_VENUES=[
       "books",
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-29",
+      "url": "https://bulgakovmuseum.ru/contacts",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28"
+      ],
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-20",
+          "open": "12:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-27",
+          "open": "12:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-29",
+          "to": "2026-12-29",
+          "open": "12:00",
+          "close": "20:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "msk-peredelkino",
@@ -1267,7 +1904,86 @@ const OV_VENUES=[
       "art",
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-15",
+        "2026-12-22",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-05",
+        "2027-01-07"
+      ],
+      "url": "https://theatremuseum.ru/filial/muzey_teatralnogo_i_muzykalnogo_iskusstva",
+      "hours": [
+        {
+          "from": "2026-12-16",
+          "to": "2026-12-16",
+          "open": "13:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2026-12-17",
+          "to": "2026-12-21",
+          "open": "11:00",
+          "close": "19:00",
+          "lastEntry": "18:00"
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "open": "13:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-28",
+          "open": "11:00",
+          "close": "19:00",
+          "lastEntry": "18:00"
+        },
+        {
+          "from": "2026-12-30",
+          "to": "2026-12-30",
+          "open": "13:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2027-01-04",
+          "to": "2027-01-04",
+          "open": "11:00",
+          "close": "19:00",
+          "lastEntry": "18:00"
+        },
+        {
+          "from": "2027-01-08",
+          "to": "2027-01-10",
+          "open": "11:00",
+          "close": "19:00",
+          "lastEntry": "18:00"
+        }
+      ],
+      "dateSources": {
+        "2026-12-31": "https://theatremuseum.ru/news/newyear",
+        "2027-01-01": "https://theatremuseum.ru/news/newyear",
+        "2027-01-02": "https://theatremuseum.ru/news/newyear",
+        "2027-01-03": "https://theatremuseum.ru/news/newyear",
+        "2027-01-04": "https://theatremuseum.ru/news/newyear",
+        "2027-01-05": "https://theatremuseum.ru/news/newyear",
+        "2027-01-07": "https://theatremuseum.ru/news/newyear",
+        "2027-01-08": "https://theatremuseum.ru/news/newyear",
+        "2027-01-09": "https://theatremuseum.ru/news/newyear",
+        "2027-01-10": "https://theatremuseum.ru/news/newyear"
+      }
+    }
   },
   {
     "venueId": "spb-sheremetev-palace",
@@ -1302,7 +2018,85 @@ const OV_VENUES=[
         "2027-01-05",
         "2027-01-07"
       ],
-      "url": "https://theatremuseum.ru/filial/sheremetevskiy_dvorec_muzey_muzyki"
+      "url": "https://theatremuseum.ru/filial/sheremetevskiy_dvorec_muzey_muzyki",
+      "hours": [
+        {
+          "from": "2026-12-16",
+          "to": "2026-12-16",
+          "open": "13:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2026-12-17",
+          "to": "2026-12-21",
+          "open": "11:00",
+          "close": "19:00",
+          "lastEntry": "18:00"
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "open": "13:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "open": "11:00",
+          "close": "19:00",
+          "lastEntry": "18:00"
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-28",
+          "open": "11:00",
+          "close": "19:00",
+          "lastEntry": "18:00"
+        },
+        {
+          "from": "2026-12-30",
+          "to": "2026-12-30",
+          "open": "13:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2027-01-03",
+          "to": "2027-01-04",
+          "open": "11:00",
+          "close": "19:00",
+          "lastEntry": "18:00"
+        },
+        {
+          "from": "2027-01-06",
+          "to": "2027-01-06",
+          "open": "13:00",
+          "close": "20:00",
+          "lastEntry": "19:00"
+        },
+        {
+          "from": "2027-01-08",
+          "to": "2027-01-10",
+          "open": "11:00",
+          "close": "19:00",
+          "lastEntry": "18:00"
+        }
+      ],
+      "dateSources": {
+        "2026-12-31": "https://theatremuseum.ru/news/newyear",
+        "2027-01-01": "https://theatremuseum.ru/news/newyear",
+        "2027-01-02": "https://theatremuseum.ru/news/newyear",
+        "2027-01-03": "https://theatremuseum.ru/news/newyear",
+        "2027-01-04": "https://theatremuseum.ru/news/newyear",
+        "2027-01-05": "https://theatremuseum.ru/news/newyear",
+        "2027-01-06": "https://theatremuseum.ru/news/newyear",
+        "2027-01-07": "https://theatremuseum.ru/news/newyear",
+        "2027-01-08": "https://theatremuseum.ru/news/newyear",
+        "2027-01-09": "https://theatremuseum.ru/news/newyear",
+        "2027-01-10": "https://theatremuseum.ru/news/newyear"
+      }
     }
   },
   {
@@ -1340,7 +2134,71 @@ const OV_VENUES=[
         "2027-01-07",
         "2027-01-08"
       ],
-      "url": "https://theatremuseum.ru/filial/memorialnyy_muzey_kvartira_rimskogo_korsakova"
+      "url": "https://theatremuseum.ru/filial/memorialnyy_muzey_kvartira_rimskogo_korsakova",
+      "hours": [
+        {
+          "from": "2026-12-16",
+          "to": "2026-12-16",
+          "open": "13:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2026-12-17",
+          "to": "2026-12-20",
+          "open": "11:00",
+          "close": "19:00",
+          "lastEntry": "18:00"
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-23",
+          "open": "13:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-27",
+          "open": "11:00",
+          "close": "19:00",
+          "lastEntry": "18:00"
+        },
+        {
+          "from": "2026-12-30",
+          "to": "2026-12-30",
+          "open": "13:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2027-01-02",
+          "to": "2027-01-03",
+          "open": "11:00",
+          "close": "19:00",
+          "lastEntry": "18:00"
+        },
+        {
+          "from": "2027-01-09",
+          "to": "2027-01-10",
+          "open": "11:00",
+          "close": "19:00",
+          "lastEntry": "18:00"
+        }
+      ],
+      "dateSources": {
+        "2026-12-31": "https://theatremuseum.ru/news/newyear",
+        "2027-01-01": "https://theatremuseum.ru/news/newyear",
+        "2027-01-02": "https://theatremuseum.ru/news/newyear",
+        "2027-01-03": "https://theatremuseum.ru/news/newyear",
+        "2027-01-04": "https://theatremuseum.ru/news/newyear",
+        "2027-01-05": "https://theatremuseum.ru/news/newyear",
+        "2027-01-06": "https://theatremuseum.ru/news/newyear",
+        "2027-01-07": "https://theatremuseum.ru/news/newyear",
+        "2027-01-08": "https://theatremuseum.ru/news/newyear",
+        "2027-01-09": "https://theatremuseum.ru/news/newyear",
+        "2027-01-10": "https://theatremuseum.ru/news/newyear"
+      }
     }
   },
   {
@@ -1361,7 +2219,36 @@ const OV_VENUES=[
       "art",
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-29",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28"
+      ],
+      "url": "https://mythgallery.art/kontaktyi",
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-20",
+          "open": "11:00",
+          "close": "19:00"
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-27",
+          "open": "11:00",
+          "close": "19:00"
+        },
+        {
+          "from": "2026-12-29",
+          "to": "2026-12-29",
+          "open": "11:00",
+          "close": "19:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "spb-dom-radio-nevsky",
@@ -1518,7 +2405,36 @@ const OV_VENUES=[
       "art",
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-29",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28"
+      ],
+      "url": "https://www.annanova-gallery.ru/contacts/",
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-20",
+          "open": "12:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-27",
+          "open": "12:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-29",
+          "to": "2026-12-29",
+          "open": "12:00",
+          "close": "20:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "msk-tretyakov-engineering",
@@ -1641,7 +2557,31 @@ const OV_VENUES=[
     "lensIds": [
       "art",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-29",
+      "closedDates": [
+        "2026-12-15",
+        "2026-12-22",
+        "2026-12-29"
+      ],
+      "url": "https://rusmuseum.ru/museums/mikhailovsky-castle/",
+      "hours": [
+        {
+          "from": "2026-12-16",
+          "to": "2026-12-21",
+          "open": "10:00",
+          "close": "19:00"
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-28",
+          "open": "10:00",
+          "close": "19:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "new-york-isaw",
@@ -2210,7 +3150,57 @@ const OV_VENUES=[
         "2027-01-09",
         "2027-01-10"
       ],
-      "url": "https://pushkinmuseum.art/news/archive/2026/12_/new_year/index.php?lang=ru"
+      "url": "https://pushkinmuseum.art/news/archive/2026/12_/new_year/index.php?lang=ru",
+      "hours": [
+        {
+          "from": "2026-12-16",
+          "to": "2026-12-19",
+          "open": "14:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-20",
+          "to": "2026-12-20",
+          "open": "12:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-23",
+          "to": "2026-12-26",
+          "open": "14:00",
+          "close": "20:00"
+        },
+        {
+          "from": "2026-12-27",
+          "to": "2026-12-27",
+          "open": "12:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-30",
+          "to": "2026-12-30",
+          "open": "14:00",
+          "close": "20:00"
+        }
+      ],
+      "dateSources": {
+        "2026-12-15": "https://pushkinmuseum.art/museum/buildings/richter/index.php?lang=ru",
+        "2026-12-16": "https://pushkinmuseum.art/museum/buildings/richter/index.php?lang=ru",
+        "2026-12-17": "https://pushkinmuseum.art/museum/buildings/richter/index.php?lang=ru",
+        "2026-12-18": "https://pushkinmuseum.art/museum/buildings/richter/index.php?lang=ru",
+        "2026-12-19": "https://pushkinmuseum.art/museum/buildings/richter/index.php?lang=ru",
+        "2026-12-20": "https://pushkinmuseum.art/museum/buildings/richter/index.php?lang=ru",
+        "2026-12-21": "https://pushkinmuseum.art/museum/buildings/richter/index.php?lang=ru",
+        "2026-12-22": "https://pushkinmuseum.art/museum/buildings/richter/index.php?lang=ru",
+        "2026-12-23": "https://pushkinmuseum.art/museum/buildings/richter/index.php?lang=ru",
+        "2026-12-24": "https://pushkinmuseum.art/museum/buildings/richter/index.php?lang=ru",
+        "2026-12-25": "https://pushkinmuseum.art/museum/buildings/richter/index.php?lang=ru",
+        "2026-12-26": "https://pushkinmuseum.art/museum/buildings/richter/index.php?lang=ru",
+        "2026-12-27": "https://pushkinmuseum.art/museum/buildings/richter/index.php?lang=ru",
+        "2026-12-28": "https://pushkinmuseum.art/museum/buildings/richter/index.php?lang=ru",
+        "2026-12-29": "https://pushkinmuseum.art/museum/buildings/richter/index.php?lang=ru",
+        "2026-12-30": "https://pushkinmuseum.art/museum/buildings/richter/index.php?lang=ru"
+      }
     }
   },
   {

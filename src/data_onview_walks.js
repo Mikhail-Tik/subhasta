@@ -435,15 +435,53 @@ function ovVisitOptions(venueId,day){
  * @param {number} length */
 const ovTaskSlots=length=>length===2?[0,1,1]:length===3?[0,1,2]:[1,2,3];
 
+/** @param {OvArrivalCheck} row */
+const ovEntryRisk=row=>['at-last-entry','after-last-entry','at-close','after-close','venue-closed','event-closed','unconfirmed'].includes(row.status);
+
+/** Project both stops to the same civil clock. Work in elapsed minutes so
+ * offset changes and midnight are handled consistently with the invite.
+ * @param {string} city @param {number} instant */
+function ovWalkClock(city,instant){
+  const clock=new Intl.DateTimeFormat('en-GB',{timeZone:OV_TIME_ZONES[city],
+    year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  /** @param {number} minutes */
+  return minutes=>{
+    const at=Object.fromEntries(clock.formatToParts(instant+minutes*60000).map(part=>[part.type,part.value]));
+    return {day:at.year+'-'+at.month+'-'+at.day,time:at.hour+':'+at.minute};
+  };
+}
+
 /** One stop per interest. Both directions must be scored before removing
  * mirror pairs, since the street graph is directed. Programmes measure
  * coverage of the two stops, never popularity or ticket availability.
  * @param {string} city @param {string} first @param {string} second
- * @param {string} day @param {number} budget @param {string} [pinned] @param {boolean} [complete] @param {string} [when] */
-function ovFriendPairs(city,first,second,day,budget,pinned='',complete=false,when=''){
+ * @param {string} day @param {number} budget @param {string} [pinned] @param {boolean} [complete] @param {string} [when]
+ * @param {string[]} [selected] Programmes already chosen on the original plan. */
+function ovFriendPairs(city,first,second,day,budget,pinned='',complete=false,when='',selected=[]){
   const places=OV_VENUES.filter(v=>v.city===city&&!v.outdoorStop);
   const start=when?ovInstants(city,when):[];
+  const project=start.length===1?ovWalkClock(city,start[0]):undefined;
+  const selectedEvents=selected.map(id=>OV_EVENTS.find(e=>e.id===id));
+  /** @type {Map<number,{day:string,time:string}>} */
   const byDuration=new Map();
+  /** @param {number} minutes */
+  function clock(minutes){
+    let at=byDuration.get(minutes);
+    if(!at){
+      at=project?project(minutes):{day,time:''};
+      byDuration.set(minutes,at);
+    }
+    return at;
+  }
+  /** Compare the venue only until an actual programme is selected. Unknown
+   * hours neither establish admission nor supply a reason to discard a pair.
+   * @param {OnViewVenue} v @param {number} minutes */
+  function conflict(v,minutes){
+    if(!project)return 0;
+    const at=clock(minutes);
+    const e=selectedEvents.find(e=>e?.venueId===v.venueId);
+    return Number(ovEntryRisk(ovArrivalCheck(v,at.day,at.time,e)));
+  }
   const programmes=new Map([[day,new Set(OV_EVENTS.filter(e=>ovOnDay(e,day)).map(e=>e.venueId))]]);
   /** @param {string} stopDay @param {string} id */
   function listed(stopDay,id){
@@ -458,16 +496,15 @@ function ovFriendPairs(city,first,second,day,budget,pinned='',complete=false,whe
       if(pinned&&a.venueId!==pinned&&b.venueId!==pinned)continue;
       const leg=OV_FOOT[a.venueId]?.[b.venueId];
       if(!leg)continue;
-      if(start.length===1&&!byDuration.has(leg[1]))byDuration.set(leg[1],ovVenueDay(city,new Date(start[0]+leg[1]*60000)));
-      const secondDay=String(byDuration.get(leg[1])||day);
+      const secondDay=clock(leg[1]).day;
       if(ovClosedDays.get(b.venueId)?.has(secondDay))continue;
       minimum=Math.min(minimum,leg[1]);
       if(budget&&leg[1]>budget)continue;
       const stops=[a.venueId,b.venueId];
-      choices.push({stops,leg,secondDay,coverage:listed(day,a.venueId)+listed(secondDay,b.venueId)});
+      choices.push({stops,leg,secondDay,conflicts:conflict(a,0)+conflict(b,leg[1]),coverage:listed(day,a.venueId)+listed(secondDay,b.venueId)});
     }
   }
-  choices.sort((a,b)=>b.coverage-a.coverage||a.leg[1]-b.leg[1]||a.leg[0]-b.leg[0]);
+  choices.sort((a,b)=>b.coverage-a.coverage||a.conflicts-b.conflicts||a.leg[1]-b.leg[1]||a.leg[0]-b.leg[0]);
   const seen=new Set(),pairs=[];
   for(const entry of choices){
     const key=entry.stops.slice().sort().join('.');
@@ -634,7 +671,7 @@ function ovArrivalCheck(v,day,time,event){
   }
   if(!c||day<c.checked||day>c.through)return {status:'unknown'};
   if(c.closedDates.includes(day)){
-    return {status:'venue-closed',url:exception?.url||c.url||v.url,note:exception?.note};
+    return {status:'venue-closed',url:exception?.url||c.dateSources?.[day]||c.url||v.url,note:exception?.note};
   }
   const hours=c.hours?.find(r=>r.from<=day&&day<=r.to);
   if(!hours||!c.url)return {status:'unknown'};
@@ -643,7 +680,7 @@ function ovArrivalCheck(v,day,time,event){
     time>close?'after-close':time===close?'at-close':
     lastEntry&&time>lastEntry?'after-last-entry':
     time===lastEntry?'at-last-entry':'within-hours';
-  return {status,hours,url:c.url};
+  return {status,hours,url:c.dateSources?.[day]||c.url};
 }
 
 /** Input is a decoded plan. No timeline for missing, skipped or repeated
@@ -656,8 +693,7 @@ function ovWalkArrivals(p){
   if(!first)return [];
   const start=ovInstants(first.city,p.when);
   if(start.length!==1)return [];
-  const clock=new Intl.DateTimeFormat('en-GB',{timeZone:OV_TIME_ZONES[first.city],
-    year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const clock=ovWalkClock(first.city,start[0]);
   const chosen=[p.subject,...(p.programmes||[])].map(id=>OV_EVENTS.find(e=>e.id===id));
   /** @type {OvArrival[]} */
   const rows=[];
@@ -667,8 +703,7 @@ function ovWalkArrivals(p){
     const leg=index?OV_FOOT[p.stops[index-1]]?.[venueId]?.[1]:0;
     if(!venue||venue.city!==first.city||!Number.isSafeInteger(leg)||leg<0)return [];
     minutes+=leg;
-    const at=Object.fromEntries(clock.formatToParts(start[0]+minutes*60000).map(part=>[part.type,part.value]));
-    const day=at.year+'-'+at.month+'-'+at.day,time=at.hour+':'+at.minute;
+    const {day,time}=clock(minutes);
     const event=chosen.find(e=>e?.venueId===venueId);
     rows.push({venueId,minutes,day,time,...ovArrivalCheck(venue,day,time,event)});
   }

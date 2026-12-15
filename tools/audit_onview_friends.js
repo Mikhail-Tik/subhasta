@@ -156,6 +156,51 @@ async function audit(){
       assert(!(await firstPair.locator('[data-friend-pair]').getAttribute('href')).includes('pushkin-japonism'));
       assert.equal(page.url(),url);
     }
+    // Last entry is visible in recommendations before creating a plan.
+    for(const lang of ['ru','en']){
+      if(await page.getAttribute('html','lang')!==lang)await page.click('#langBtn');
+      const id='msk-tretyakov-lavrushinsky.msk-tretyakov-engineering';
+      const url=base.replace('/plan/','/walk/')+id+'~art~4~2026-12-26T19:59~tretyakov-polenov-2026';
+      await page.goto(url);
+      await page.waitForSelector('#ow-pin',{state:'attached'});
+      const pane=page.locator('.ow-find').first();
+      if(!await pane.evaluate(el=>el.open))await pane.locator('summary').first().click();
+      await page.click('[data-find=friends]');
+      await page.selectOption('#ow-first','art');
+      await page.selectOption('#ow-second','art');
+      await page.click('[data-budget="30"]');
+      const example=page.locator('.ow-pair').filter({has:page.locator('[data-friend-pair="'+id+'"]')});
+      for(let pageNo=0;pageNo<25&&!await example.count();pageNo++)await page.click('[data-ow-page="3"]:enabled');
+      const rows=example.locator('.ow-pair-time');
+      assert.equal(await rows.count(),2);
+      assert.deepEqual(await example.locator('time').allTextContents(),['19:59','20:01']);
+      const risk=example.locator('.ow-pair-time[data-risk]');
+      assert.equal(await risk.count(),1);
+      assert.equal(await risk.getAttribute('data-arrival'),'after-last-entry');
+      assert.match(await risk.locator('a').innerText(),/20:00/);
+      const keys=()=>pane.locator('[data-friend-pair]').evaluateAll(as=>as.map(a=>a.dataset.friendPair));
+      const list=await keys();
+      const pick=example.locator('[data-pick-at="msk-tretyakov-engineering"]');
+      await pick.locator('summary').click();
+      const choice=pick.locator('[data-choose-event="tretyakov-bakst-2026"]');
+      // Reopening the same host link restores the previous language's choices.
+      if(await choice.getAttribute('aria-pressed')==='true')await choice.click();
+      for(const active of [true,false,true]){
+        await choice.click();
+        assert.deepEqual(await keys(),list);
+        assert.equal(await risk.count(),1);
+        assert.equal((await example.locator('[data-friend-pair]').getAttribute('href')).includes('tretyakov-bakst-2026'),active);
+      }
+      await pick.locator('summary').click();
+      for(const [width,height] of sizes){
+        await page.setViewportSize({width,height});
+        assert(await example.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
+        if(width===390&&process.env.OV_SHOTS)await example.screenshot({path:process.env.OV_SHOTS+'/arrival-'+lang+'.jpg',quality:92});
+      }
+      assert.equal(page.url(),url);
+      await example.locator('[data-friend-pair]').click();
+      await page.waitForSelector('.ow-arrival[data-risk] time[datetime="2026-12-26T20:01"]');
+    }
     // All three suggested pairs can be compared before the host leaves the current plan.
     for(const id of ['msk-tretyakov-lavrushinsky.msk-tretyakov-engineering','spb-rusmuseum-mikhailovsky.spb-rusmuseum-benois','kzn-hermitage.kzn-khazine','nn-art-xx.nn-gorky-drama']){
       const url=base.replace('/plan/','/walk/')+id+'~art~4~2026-12-26T12:00~';
