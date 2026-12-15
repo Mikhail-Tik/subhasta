@@ -2,13 +2,14 @@
    No visitor names, answers, sensor readings or arbitrary URLs are accepted. */
 /** @type {Map<string,string[]>} */
 const ovSession=new Map();
+let ovBudget=30;
 const ovWalkKey='subhasta.ov.walks.v1';
 /** @param {string[]} ids @param {string} lens */
 const ovTaskKey=(ids,lens)=>ovWalkKey+'.'+ids.join('.')+'.'+lens;
 const ovEventIndex=new Map(OV_EVENTS.map(e=>[e.id,e]));
 /** @param {string} lensId */
 const ovLens=lensId=>OV_LENSES.find(l=>l.lensId===lensId)||OV_LENSES[0];
-/** @param {OnViewPlan} p */
+/** @param {Pick<OnViewPlan,'stops'>} p */
 const ovRouteId=p=>OV_WALKS.find(r=>r.stops.join('.')===p.stops.join('.'))?.routeId||'via-'+p.stops.join('.');
 /** @param {OnViewPlan} p @param {string} venueId @returns {OnViewBridge} */
 function ovBridge(p,venueId){
@@ -100,13 +101,18 @@ function ovWalkingURL(p){
   }).join('|').replace(/\|([^|]+)$/,'&destination=$1').replace('|','&waypoints=').replace('|','%7C');
 }
 /** @param {OnViewPlan} p */
+function ovTrailKey(p){
+  const t=ovText;
+  return `<div class="ow-row ow-key"><span>${OV_PATHS[ovRouteId(p)]?t('Путь по улицам · пунктир до здания','Street path · dotted line to venue'):t('Схема остановок · без пути','Stops only · no street path')}</span>${ovSource('https://www.openstreetmap.org/copyright','OSRM · © OpenStreetMap')}</div>`;
+}
+/** @param {OnViewPlan} p */
 function ovWalkMap(p){
   const t=ovText,first=ovVenue(p.stops[0]);
   const inset=ovInset(p.stops,first.venueId,new Set(p.stops),true);
   return `<div class="ow-chart">
     <div class="ow-row"><span>${esc(ovCity(first.city))}</span><span>${first.lat.toFixed(4)}° · ${first.lon.toFixed(4)}°</span></div>
     ${inset}
-    <div class="ow-row"><span>${t('Схема остановок','Stop diagram')}</span>${ovSource('https://www.openstreetmap.org/copyright','OSRM · © OpenStreetMap')}</div>
+    ${ovTrailKey(p)}
     <div class="ow-meet"><span>01 · ${t('Встреча у входа','Meet at the entrance')}</span>
       <h3>${esc(ovVenueName(first))}</h3>${ovSource('https://www.openstreetmap.org/?mlat='+first.lat+'&mlon='+first.lon+'#map=18/'+first.lat+'/'+first.lon,t(...first.address)+' →')}</div>
   </div>`;
@@ -171,12 +177,19 @@ function ovWalkView(el,p){
   /** @param {string} id @param {string} label @param {string} selected */
   const opt=(id,label,selected)=>`<option value="${id}"${id===selected?' selected':''}>${esc(label)}</option>`;
   const title=ovWalkTitle(p);
+  const visit=p.when.slice(0,10)||day;
+  const programme=OV_EVENTS.filter(e=>ovVenue(e.venueId).city===city&&ovOnDay(e,visit));
+  const onRoute=stops.flatMap(id=>programme.filter(e=>e.venueId===id));
   el.innerHTML=ovHeader()+`<div class="ow">
     ${ovTrip.invalid?`<p role="alert">${t('Ссылка повреждена. Открыт пример прогулки.','Invalid link. Showing a sample walk.')}</p>`:''}
     <div class="ow-bar"><span class="ov-caption">${join?t('Приглашение в группу','Group invitation'):t('Прогулки с друзьями','Walks with friends')}</span>
       ${join?`<a href="#onview/walk/${code}">${t('Изменить копию','Edit a copy')} →</a>`:`<select id="ow-city" aria-label="${t('Город прогулки','Walk city')}">${available.sort((a,b)=>Number(ovRussia.includes(b))-Number(ovRussia.includes(a))).map(c=>opt(c,ovCity(c),city)).join('')}</select>
       <select id="ow-template" aria-label="${t('Готовые прогулки','Curated walks')}"><option value="">${t('Выбрать маршрут','Choose itinerary')} · ${OV_WALKS.length}</option>${OV_WALKS.map(r=>opt(r.routeId,ovCity(ovVenue(r.stops[0]).city)+' · '+t(...r.title),ovRouteId(p))).join('')}</select>`}
     </div>
+    ${join?'':`<details class="ow-find"><summary>${t('Выбрать по времени в пути','Find a walk by duration')} · ${esc(ovCity(city))}</summary>
+      <div class="ow-lenses">${[15,30,60,0].map(n=>`<button data-budget="${n}">${n?t('До '+n+' мин','Up to '+n+' min'):t('Любая длина','Any length')}</button>`).join('')}</div>
+      <small>${t('Только переходы пешком. Афиша на ','Walking time only. Listings for ')}${ovDate(visit)}</small><div class="ow-results" aria-live="polite"></div>
+    </details>`}
     <div class="ow-jumps">${btn('meet',t('К встрече','Meeting'))}${btn('play',t('Задания','Challenges'))}${saved.length?btn('saved',t('Мои прогулки','My walks')):''}</div>
     <div class="ow-layout">
       <section><div class="ow-row"><span>${t('Пешком','On foot')} · ${ovDistance(p)}</span><span>${t('Остановки','Stops')} · 0${stops.length}</span></div>
@@ -194,6 +207,9 @@ function ovWalkView(el,p){
           ${list.length&&stops.length<4?`<select id="ow-add" aria-label="${t('Добавить остановку','Add a stop')}"><option value="">＋ ${t('Добавить остановку','Add a stop')}</option>${list.map(id=>opt(id,ovLeg(OV_FOOT[last][id])+' · '+ovVenueName(ovVenue(id)),'')).join('')}</select>`:''}
           <select id="ow-start" aria-label="${t('Начать у другой площадки','Start from another venue')}"><option value="">${t('Выбрать новую точку старта','Pick a new starting point')}</option>${options.map(v=>opt(v.venueId,ovVenueName(v),'')).join('')}</select></div>`}
         <small class="ow-note">${t('Пешком по сети улиц, без времени на посещение. Проверьте входы, часы работы и билеты.','Estimates follow pedestrian paths and exclude visits. Check entrances, opening times and tickets.')} ${ovSource(ovWalkingURL(p),t('Открыть путь на карте →','Walking directions →'))}</small>
+        ${onRoute.length?`<details class="ow-find ow-agenda"><summary>${t('По пути','Along the way')} · ${ovDate(visit)} · ${onRoute.length}</summary>
+          <small>${t('Уточните часы работы в этот день у площадки.','Check opening hours for your date with the venue.')}</small>
+          ${onRoute.map(e=>`<div><a href="#onview/events/${e.id}">${esc(t(...e.title))}</a><small>${ovSource(e.url,ovVenueName(ovVenue(e.venueId))+' ↗')}</small></div>`).join('')}</details>`:''}
       </section>
       <div>${ovWalkMap(p)}<a class="ol-enter" href="${ovFieldLink(p)}">City Lens · ${t("Открыть визир маршрута","Open route viewfinder")} →</a>
         <div class="ow-ticket">
@@ -237,6 +253,30 @@ function ovWalkView(el,p){
   }
   score();
   if(quiz)ovQuizBind(el,quiz,quizKey,fail);
+  if(!join){
+    const routes=OV_WALKS.filter(r=>ovVenue(r.stops[0]).city===city).map(r=>{
+      const plan=ovStart(r.routeId);
+      const mins=ovLegs(plan).reduce((sum,leg)=>sum+leg[1],0);
+      return {r,plan,mins,count:programme.filter(e=>r.stops.includes(e.venueId)).length};
+    }).sort((a,b)=>a.mins-b.mins);
+    const filters=$$('[data-budget]',el);
+    /** @param {number} budget */
+    function find(budget){
+      ovBudget=budget;
+      filters.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.budget)===budget)));
+      const results=$('.ow-results',el);
+      results.innerHTML=routes.filter(a=>!budget||a.mins<=budget).map(({r,plan,mins,count})=>
+        `<button data-itinerary="${r.routeId}" data-minutes="${mins}" aria-pressed="${r.routeId===ovRouteId(p)}">
+          <span>${esc(t(...r.title))}</span><small>${ovDistance(plan)} · ${t(...ovLens(r.lensId).name)}${count?t(' · В афише ',' · Events ')+count:''}</small>
+        </button>`).join('')||`<p>${t('Коротких маршрутов пока нет. Увеличьте время или соберите свой.','No matches. Allow more time or plan your own walk.')}</p>`;
+      $$('[data-itinerary]',results).forEach(button=>button.onclick=()=>{
+        const route=ovStart(button.dataset.itinerary||'');
+        p.stops=route.stops;p.lensId=route.lensId;update('#ow-template');
+      });
+    }
+    filters.forEach(b=>b.onclick=()=>find(Number(b.dataset.budget)));
+    find(ovBudget);
+  }
   $$('.ow select,.ow input',el).forEach(node=>{
     if(!(node instanceof HTMLInputElement||node instanceof HTMLSelectElement))return;
     node.onchange=()=>{

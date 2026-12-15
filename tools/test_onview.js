@@ -207,3 +207,14 @@ test('regional programmes use local days and separate collections from touring w
     assert(!events.find(e=>e.id==='nsk-kuindzhi').workIds.includes(id));
   }
 });
+
+test('street paths meet each public stop in order and match the walking matrix',()=>{
+  const {validatePaths,OV_PATHS,OV_VENUES,OV_WALKS}=require('./check_onview');
+  validatePaths();
+  for(const {city} of OV_VENUES)assert(OV_WALKS.some(r=>OV_VENUES.find(v=>v.venueId===r.stops[0]).city===city));
+  const p=structuredClone(OV_PATHS);
+  p.volkhonka.line[1]=[25,66];
+  assert.throws(()=>validatePaths(p),/length inconsistent/);
+  p.volkhonka.line[0]=[25,66];
+  assert.throws(()=>validatePaths(p),/off-site/);
+});

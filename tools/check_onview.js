@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const source = ['data_onview.js','data_onview_museums.js','data_onview_walks.js','data_onview_foot.js'].map(f=>fs.readFileSync(path.join(__dirname,'../src',f),'utf8')).join('\n');
-const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt, OV_QUIZZES, OV_LENSES, OV_WALKS, OV_FOOT } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt,OV_QUIZZES,OV_LENSES,OV_WALKS,OV_FOOT})');
+const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt, OV_PATHS,OV_QUIZZES, OV_LENSES, OV_WALKS, OV_FOOT } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt,OV_PATHS,OV_QUIZZES,OV_LENSES,OV_WALKS,OV_FOOT})');
 
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s))
@@ -227,12 +227,32 @@ function validateWalks(routes=OV_WALKS,lenses=OV_LENSES,foot=OV_FOOT){
     assert(r.stops.every((s,i)=>buildings.has(s)&&(!i||foot[r.stops[i-1]][s])),'missing walking leg');
   }
 }
+function validatePaths(paths=OV_PATHS){
+  const distance=([lon,lat],[x,y])=>Math.hypot((lon-x)*Math.cos((lat+y)*Math.PI/360),lat-y)*111195;
+  assert.equal(Object.keys(paths).length,OV_WALKS.length,'one street path per itinerary');
+  for(const {routeId,stops} of OV_WALKS){
+    const {line,via}=paths[routeId]||{};
+    assert(line&&via&&via.length===stops.length&&via[0]===0&&via.at(-1)===line.length-1,'path endpoints '+routeId);
+    assert(line.every(p=>p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90),'invalid path vertex');
+    for(let i=0;i<stops.length;i++){
+      const {lon,lat}=OV_VENUES.find(v=>v.venueId===stops[i]);
+      assert(Number.isInteger(via[i])&&line[via[i]]&&distance([lon,lat],line[via[i]])<=80,'off-site waypoint '+stops[i]);
+      if(!i)continue;
+      assert(via[i]>via[i-1],'wrong stop order');
+      let m=0;
+      for(let n=via[i-1];n<via[i];n++)m+=distance(line[n],line[n+1]);
+      const expected=OV_FOOT[stops[i-1]][stops[i]][0];
+      assert(Math.abs(m-expected)<=Math.max(2,expected*.02),'path length inconsistent with estimate '+routeId);
+    }
+  }
+}
 if (require.main === module) {
+  validatePaths();
   validateWalks();
   validateMuseums(OV_COLLECTION, OV_EVENTS, OV_VENUES);
   validate(ON_VIEW);
   link(ON_VIEW_PILOT);
   console.log('ON VIEW · '+ON_VIEW.length+' lots, '+OV_COLLECTION.length+' collection records, '+OV_EVENTS.length+' events, '+OV_VENUES.length+' venues checked');
 }
-module.exports = {validateWalks,validateMuseums,validate,ovDimensions,ovStatusAt,ovVenueDay,
-  ...structuredClone({ON_VIEW,ON_VIEW_PILOT,ON_VIEW_PLACES,OV_VENUES,OV_COLLECTION,OV_EVENTS,OV_LENSES,OV_WALKS,OV_FOOT})};
+module.exports = {validatePaths,validateWalks,validateMuseums,validate,ovDimensions,ovStatusAt,ovVenueDay,
+  ...structuredClone({ON_VIEW,ON_VIEW_PILOT,ON_VIEW_PLACES,OV_VENUES,OV_COLLECTION,OV_EVENTS,OV_PATHS,OV_LENSES,OV_WALKS,OV_FOOT})};

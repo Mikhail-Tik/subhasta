@@ -119,3 +119,15 @@
 .ow-question .right{color:var(--verd)}
 #v-onview .ow-quiz>p{margin:18px 0}
 @media(max-width:680px){.ow-question{grid-template-columns:1fr;gap:8px}.ow-quiz{font-size:17px}}
+
+.ow-find{border-bottom:1px solid var(--rule2);padding:4px 0}
+.ow-find summary{cursor:pointer;font:15px/1.35 var(--ui);padding:12px 0}
+.ow-find .ow-lenses{padding:6px 0 12px}
+.ow-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px;margin:12px 0}
+.ow .ow-results button{text-align:left;padding:14px}
+.ow-results span{font:21px/1.2 var(--read)}
+.ow-results small,.ow-agenda small{display:block;padding-top:4px}
+.ow-agenda{margin-top:12px;border-block:1px solid var(--rule2)}
+.ow-agenda div{padding:12px 0}
+.ow-key{letter-spacing:.02em;flex-wrap:wrap;text-transform:none}
+.ow-key a{font:12px/1.4 var(--mono);color:inherit}

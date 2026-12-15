@@ -3670,6 +3670,18 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
 #v-onview .ow-quiz>p{margin:18px 0}
 @media(max-width:680px){.ow-question{grid-template-columns:1fr;gap:8px}.ow-quiz{font-size:17px}}
 
+.ow-find{border-bottom:1px solid var(--rule2);padding:4px 0}
+.ow-find summary{cursor:pointer;font:15px/1.35 var(--ui);padding:12px 0}
+.ow-find .ow-lenses{padding:6px 0 12px}
+.ow-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px;margin:12px 0}
+.ow .ow-results button{text-align:left;padding:14px}
+.ow-results span{font:21px/1.2 var(--read)}
+.ow-results small,.ow-agenda small{display:block;padding-top:4px}
+.ow-agenda{margin-top:12px;border-block:1px solid var(--rule2)}
+.ow-agenda div{padding:12px 0}
+.ow-key{letter-spacing:.02em;flex-wrap:wrap;text-transform:none}
+.ow-key a{font:12px/1.4 var(--mono);color:inherit}
+
 /* The camera, if enabled, is a local video behind the compass. */
 .ol-enter{display:block;padding:14px 16px;color:var(--gilt);border:1px solid var(--rule2);font:15px var(--ui);text-align:center}
 .ol .ow-bar{border-bottom:0}
@@ -39229,6 +39241,10 @@ const OV_WALKS=[
   {routeId:'moscow-stage',title:['От Камергерского до Большого','From Kamergersky to the Bolshoi'],lensId:'books',stops:['msk-mhat-chekhov', 'msk-theatre-of-nations', 'msk-bolshoi-historic']},
   {routeId:'moscow-avant-garde',title:['Архитектурный авангард Москвы','Moscow’s architectural avant-garde'],lensId:'history',stops:['msk-melnikov-house', 'msk-shchusev', 'msk-ges-2']},
   {routeId:'winzavod',title:['Соседи по Винзаводу','Neighbours at Winzavod'],lensId:'hidden',stops:['msk-ovcharenko-winzavod', 'msk-pop-off-art-winzavod']},
+  {routeId:'basel-rhine',title:['По двум берегам Рейна','Both banks of the Rhine'],lensId:'art',stops:['basel-kunstmuseum','basel-tinguely']},
+  {routeId:'lagoon',title:['От Джардини до Арсенала','From the Giardini to the Arsenale'],lensId:'history',stops:['venice-giardini','venice-arsenale']},
+  {routeId:'ueno',title:['Два музея парка Уэно','Two museums in Ueno Park'],lensId:'art',stops:['tokyo-nmwa','tokyo-national-museum']},
+  {routeId:'miass',title:['От картинной галереи к опере','From painting to opera'],lensId:'art',stops:['chelyabinsk-art-gallery','chelyabinsk-opera']},
   {routeId:'spb-fontanka',title:['С Фонтанки к Новой Голландии','From the Fontanka to New Holland'],lensId:'history',stops:['spb-bdt-fontanka', 'spb-marina-gisich', 'spb-mariinsky', 'spb-new-holland']}
 ];
 
@@ -39279,6 +39295,36 @@ const OV_QUIZZES={
       choices:[['Оба листа можно увидеть сейчас','Both designs are on view now'],['Их показывали вместе в 2019 году','They were shown together in 2019']],correct:1,
       why:['Выставка NYU «Гимн Аполлону» шла с 6 марта по 2 июня 2019 года. Нынешний показ требует нового документа.','Hymn to Apollo ran at NYU from 6 March to 2 June 2019. Present display requires a new record.']}
   ]
+};
+
+// Pedestrian network geometry, OSRM routed-foot · 2026-12-15 · [longitude, latitude].
+// © OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright
+// The indices are road network snaps. Venue coordinates remain independent.
+/** @type {Record<string,{via:number[],line:[number,number][]}>} */
+const OV_PATHS={
+  "three-doors":{"via":[0,5,10],"line":[[37.61923,55.74305],[37.61928,55.74294],[37.62005,55.74309],[37.62065,55.74218],[37.62032,55.74212],[37.62058,55.74173],[37.62072,55.7415],[37.62108,55.74157],[37.62133,55.74121],[37.62116,55.74118],[37.62132,55.74092]]},
+  "before-the-bell":{"via":[0,11,18],"line":[[30.29632,59.92545],[30.29679,59.92556],[30.29682,59.92567],[30.2964,59.92607],[30.29585,59.92595],[30.29568,59.92614],[30.29506,59.926],[30.29496,59.92617],[30.29458,59.92608],[30.29451,59.92602],[30.29306,59.9257],[30.29356,59.92512],[30.29306,59.9257],[30.29022,59.92506],[30.29003,59.92527],[30.28896,59.92503],[30.28887,59.92512],[30.28834,59.92527],[30.28737,59.92524]]},
+  "bakst-ny":{"via":[0,4],"line":[[-73.96237,40.7791],[-73.96201,40.77959],[-73.96179,40.77949],[-73.96124,40.78024],[-73.96032,40.77985]]},
+  "volkhonka":{"via":[0,6,24],"line":[[37.60483,55.74746],[37.60495,55.74757],[37.60455,55.74771],[37.60396,55.74726],[37.60411,55.74717],[37.60406,55.74712],[37.60517,55.74671],[37.60578,55.74646],[37.60541,55.74628],[37.60572,55.7461],[37.60445,55.74544],[37.60519,55.74512],[37.60577,55.74512],[37.60625,55.74495],[37.60648,55.74469],[37.60649,55.74452],[37.60633,55.74426],[37.60979,55.74297],[37.61162,55.74203],[37.6118,55.74212],[37.61229,55.74189],[37.61245,55.74201],[37.61257,55.74195],[37.61331,55.74249],[37.61313,55.74256]]},
+  "palace-square":{"via":[0,11,35],"line":[[30.31408,59.93998],[30.31422,59.93998],[30.31498,59.93947],[30.31368,59.93899],[30.31429,59.93856],[30.3146,59.93844],[30.31503,59.93835],[30.31622,59.93817],[30.31671,59.93819],[30.31696,59.93828],[30.31717,59.93814],[30.31731,59.9382],[30.31689,59.93804],[30.31639,59.93798],[30.31479,59.93815],[30.31273,59.93734],[30.31266,59.93714],[30.31286,59.93708],[30.31277,59.9369],[30.31199,59.93699],[30.31172,59.93697],[30.30867,59.93579],[30.30865,59.93555],[30.30836,59.93556],[30.30828,59.93561],[30.30815,59.9356],[30.30768,59.93537],[30.30642,59.93491],[30.30638,59.93469],[30.30608,59.93466],[30.30499,59.93425],[30.30489,59.93413],[30.30471,59.93412],[30.30412,59.93391],[30.30343,59.93446],[30.30226,59.93411]]},
+  "krymsky":{"via":[0,21],"line":[[37.60633,55.73473],[37.60648,55.73465],[37.6063,55.73455],[37.60638,55.73451],[37.60615,55.73439],[37.60595,55.7345],[37.60455,55.7338],[37.60476,55.73315],[37.60434,55.73268],[37.60461,55.73259],[37.60396,55.73195],[37.6054,55.73147],[37.60514,55.73118],[37.60352,55.72984],[37.60474,55.7294],[37.60432,55.72905],[37.6035,55.72885],[37.60314,55.72857],[37.6032,55.72825],[37.60274,55.72815],[37.60245,55.72816],[37.60196,55.72775]]},
+  "ink":{"via":[0,10,42],"line":[[30.32811,59.93872],[30.32852,59.93971],[30.32905,59.93971],[30.32935,59.93975],[30.32957,59.93986],[30.32965,59.93998],[30.33042,59.9399],[30.33028,59.93961],[30.33203,59.93944],[30.33258,59.93924],[30.33243,59.93894],[30.33258,59.93924],[30.33238,59.93929],[30.33203,59.93944],[30.33028,59.93961],[30.33042,59.9399],[30.32965,59.93998],[30.32965,59.94009],[30.32953,59.94024],[30.32928,59.94033],[30.32891,59.94038],[30.32897,59.94054],[30.32922,59.94054],[30.32929,59.94071],[30.32898,59.94078],[30.32928,59.94151],[30.32878,59.94163],[30.32884,59.94192],[30.32833,59.942],[30.32835,59.9421],[30.3279,59.94297],[30.32762,59.94293],[30.32545,59.9443],[30.32607,59.94456],[30.32608,59.94461],[30.32636,59.9447],[30.32797,59.94505],[30.32774,59.94533],[30.3274,59.94528],[30.32722,59.94533],[30.32698,59.94526],[30.32715,59.94507],[30.32661,59.94494]]},
+  "nn-kremlin":{"via":[0,17,23],"line":[[44.00634,56.32819],[44.00579,56.32765],[44.00551,56.3277],[44.00528,56.32758],[44.0054,56.32732],[44.00555,56.32712],[44.0058,56.32698],[44.00589,56.32701],[44.00623,56.32682],[44.00623,56.32676],[44.00593,56.32665],[44.00592,56.32662],[44.00581,56.3266],[44.00516,56.32621],[44.00508,56.3262],[44.00467,56.32595],[44.00436,56.32581],[44.00491,56.32579],[44.00436,56.32581],[44.00241,56.32397],[44.00201,56.3241],[44.00178,56.32387],[44.00164,56.32386],[44.0013,56.32398]]},
+  "kazan-light":{"via":[0,7,10],"line":[[49.12511,55.79533],[49.12532,55.796],[49.12544,55.79599],[49.12545,55.79603],[49.1258,55.796],[49.12587,55.79604],[49.1353,55.79517],[49.1352,55.79495],[49.1353,55.79517],[49.13561,55.79514],[49.1357,55.79549]]},
+  "ural-collectors":{"via":[0,16,27],"line":[[60.59664,56.83301],[60.59697,56.83327],[60.59718,56.83321],[60.59759,56.83329],[60.59768,56.83319],[60.59792,56.83323],[60.59801,56.8333],[60.59798,56.8334],[60.59809,56.83345],[60.59797,56.83379],[60.59962,56.83398],[60.59954,56.8342],[60.59972,56.83427],[60.60304,56.83461],[60.60296,56.83482],[60.60379,56.83491],[60.60372,56.83525],[60.60368,56.83539],[60.60376,56.8354],[60.60378,56.83534],[60.60484,56.83545],[60.60613,56.8352],[60.60672,56.83498],[60.60709,56.83502],[60.6072,56.83475],[60.61158,56.83524],[60.61166,56.83519],[60.61225,56.8335]]},
+  "nsk-prospect":{"via":[0,5,21],"line":[[82.92221,55.02186],[82.92226,55.02207],[82.92192,55.02346],[82.92091,55.02689],[82.92096,55.02692],[82.92051,55.02873],[82.92035,55.02927],[82.9202,55.02925],[82.92022,55.02919],[82.92079,55.02926],[82.9212,55.02925],[82.92118,55.02935],[82.92137,55.02937],[82.92133,55.02945],[82.92158,55.02991],[82.92152,55.03022],[82.92188,55.03025],[82.92187,55.03031],[82.92237,55.03108],[82.92458,55.03126],[82.92468,55.03086],[82.92453,55.03085]]},
+  "saransk-theatre":{"via":[0,4],"line":[[45.17936,54.18507],[45.17934,54.18491],[45.18051,54.18487],[45.18061,54.18606],[45.18052,54.18612]]},
+  "paris-gardens":{"via":[0,12],"line":[[2.26317,48.87635],[2.26349,48.87629],[2.26377,48.87635],[2.26383,48.87628],[2.26567,48.87665],[2.26657,48.87678],[2.26654,48.87684],[2.26914,48.87721],[2.26964,48.87738],[2.26986,48.87757],[2.27026,48.87822],[2.26946,48.87833],[2.26928,48.87776]]},
+  "tate-thames":{"via":[0,80],"line":[[-0.12686,51.49094],[-0.12682,51.49099],[-0.12664,51.49093],[-0.12668,51.49089],[-0.12657,51.49085],[-0.12646,51.49099],[-0.12627,51.49099],[-0.12625,51.49102],[-0.12611,51.49098],[-0.12605,51.49106],[-0.12589,51.49101],[-0.12546,51.49156],[-0.12501,51.49257],[-0.12507,51.49435],[-0.12505,51.49446],[-0.12493,51.49459],[-0.12493,51.49484],[-0.12486,51.49482],[-0.12479,51.49485],[-0.12469,51.49481],[-0.12133,51.49445],[-0.12113,51.49446],[-0.12074,51.49568],[-0.12056,51.496],[-0.11968,51.49731],[-0.11918,51.49769],[-0.11912,51.49768],[-0.11799,51.49814],[-0.11747,51.49851],[-0.11722,51.49884],[-0.11693,51.49878],[-0.11683,51.49896],[-0.11654,51.49891],[-0.11646,51.49892],[-0.11625,51.49931],[-0.11455,51.49982],[-0.11437,51.49972],[-0.11423,51.49983],[-0.11428,51.49986],[-0.11349,51.50041],[-0.1131,51.50063],[-0.11133,51.50138],[-0.11088,51.50162],[-0.11066,51.50164],[-0.11065,51.50169],[-0.11035,51.50164],[-0.11027,51.50182],[-0.11015,51.50195],[-0.11002,51.502],[-0.1099,51.50199],[-0.10964,51.5021],[-0.10967,51.50219],[-0.10747,51.50297],[-0.10634,51.50334],[-0.10477,51.50364],[-0.1048,51.50379],[-0.10471,51.50381],[-0.10471,51.50387],[-0.10437,51.50386],[-0.10434,51.50478],[-0.10404,51.50478],[-0.10403,51.50482],[-0.10301,51.5048],[-0.10182,51.50486],[-0.10157,51.50484],[-0.10096,51.50576],[-0.10093,51.50584],[-0.10098,51.50588],[-0.10089,51.50603],[-0.10078,51.50606],[-0.10069,51.50637],[-0.10037,51.50659],[-0.10041,51.50672],[-0.10032,51.50678],[-0.10133,51.5075],[-0.10134,51.50754],[-0.10116,51.50774],[-0.10064,51.50774],[-0.10057,51.50803],[-0.09946,51.50798],[-0.09947,51.50789]]},
+  "after-brodsky":{"via":[0,21,65],"line":[[30.35032,59.94274],[30.35029,59.94303],[30.35059,59.94304],[30.3519,59.94347],[30.35218,59.9435],[30.35264,59.9435],[30.35303,59.94343],[30.35326,59.94332],[30.35349,59.94331],[30.35354,59.94389],[30.35362,59.94391],[30.35362,59.94407],[30.35888,59.94402],[30.35895,59.94408],[30.3592,59.94408],[30.35925,59.94502],[30.35956,59.94505],[30.35958,59.94529],[30.3595,59.94532],[30.35955,59.94634],[30.36071,59.94632],[30.3607,59.9463],[30.36071,59.94632],[30.36145,59.94631],[30.36144,59.94609],[30.36124,59.94609],[30.36123,59.94594],[30.36121,59.94554],[30.36138,59.94554],[30.36137,59.94528],[30.36126,59.94528],[30.36125,59.94507],[30.36124,59.94503],[30.36136,59.94502],[30.36131,59.94401],[30.36103,59.94401],[30.36102,59.9438],[30.36093,59.9438],[30.36085,59.9425],[30.36091,59.94247],[30.3609,59.94233],[30.36086,59.9423],[30.36082,59.94177],[30.36085,59.94175],[30.36078,59.94104],[30.36081,59.94101],[30.36081,59.94089],[30.36077,59.94087],[30.36073,59.94032],[30.36077,59.94029],[30.36076,59.94017],[30.36072,59.94013],[30.36069,59.93958],[30.36075,59.93954],[30.36074,59.93943],[30.36068,59.93941],[30.36067,59.93869],[30.36062,59.93865],[30.36028,59.93865],[30.3602,59.9374],[30.36015,59.93738],[30.36015,59.93726],[30.36019,59.9372],[30.36012,59.93598],[30.36005,59.93594],[30.35969,59.93595]]},
+  "moscow-stage":{"via":[0,11,31],"line":[[37.61339,55.75989],[37.61536,55.76061],[37.61176,55.76452],[37.6119,55.76458],[37.61181,55.76467],[37.61207,55.76483],[37.61194,55.76495],[37.61202,55.76502],[37.61193,55.76511],[37.61241,55.7653],[37.61231,55.76538],[37.61302,55.76574],[37.61305,55.76572],[37.61337,55.76586],[37.6135,55.76576],[37.61356,55.76579],[37.61371,55.76568],[37.61447,55.766],[37.61482,55.76608],[37.61513,55.76606],[37.61536,55.76612],[37.61542,55.76607],[37.61628,55.76502],[37.61705,55.76394],[37.61721,55.76367],[37.61718,55.76348],[37.6179,55.762],[37.61817,55.76164],[37.61848,55.76138],[37.61936,55.75986],[37.61882,55.75977],[37.61881,55.7598]]},
+  "moscow-avant-garde":{"via":[0,16,35],"line":[[37.58918,55.74803],[37.58901,55.74798],[37.5892,55.74779],[37.59114,55.74839],[37.59087,55.74928],[37.5949,55.75047],[37.59706,55.75135],[37.59824,55.75177],[37.60013,55.75223],[37.60013,55.75227],[37.60034,55.75228],[37.60032,55.75275],[37.60132,55.75275],[37.60167,55.75265],[37.60185,55.75286],[37.60193,55.75288],[37.6073,55.75258],[37.60789,55.75254],[37.60796,55.7525],[37.60733,55.75071],[37.60672,55.7498],[37.6087,55.74927],[37.60857,55.74911],[37.60883,55.74888],[37.60936,55.7487],[37.60951,55.74871],[37.61055,55.74843],[37.61374,55.74453],[37.6136,55.74466],[37.61319,55.74453],[37.61417,55.7436],[37.61458,55.74312],[37.6139,55.74275],[37.61375,55.7428],[37.61331,55.74249],[37.61313,55.74256]]},
+  "winzavod":{"via":[0,1],"line":[[37.6654,55.75623],[37.66548,55.7558]]},
+  "spb-fontanka":{"via":[0,9,28,58],"line":[[30.33125,59.92763],[30.33169,59.92741],[30.32728,59.92572],[30.32654,59.92549],[30.32639,59.92539],[30.3244,59.92462],[30.3182,59.92227],[30.31752,59.9221],[30.31737,59.92201],[30.31153,59.92066],[30.30823,59.9199],[30.30776,59.91995],[30.30741,59.91985],[30.30749,59.91975],[30.30504,59.91919],[30.30509,59.91923],[30.30471,59.91985],[30.30334,59.9215],[30.30316,59.92146],[30.30277,59.92204],[30.3024,59.92231],[30.30229,59.92229],[30.30092,59.92379],[30.29908,59.92339],[30.29771,59.92493],[30.29758,59.9249],[30.29746,59.92504],[30.29683,59.92489],[30.29632,59.92545],[30.29679,59.92556],[30.29682,59.92567],[30.29638,59.92609],[30.29636,59.92627],[30.29602,59.92663],[30.29616,59.92666],[30.29508,59.92786],[30.295,59.92787],[30.29492,59.92796],[30.29423,59.9278],[30.29398,59.9281],[30.29386,59.92808],[30.29376,59.92812],[30.29215,59.93129],[30.29204,59.93138],[30.2919,59.93139],[30.2919,59.93149],[30.29042,59.93105],[30.29082,59.93073],[30.29119,59.93059],[30.2914,59.93017],[30.28978,59.92967],[30.29014,59.92913],[30.29026,59.92909],[30.29035,59.92917],[30.29019,59.92922],[30.29011,59.92934],[30.29019,59.92932],[30.29058,59.92939],[30.2905,59.92951]]},
+  "basel-rhine":{"via":[0,34],"line":[[7.59407,47.55399],[7.59395,47.55417],[7.59408,47.55421],[7.59397,47.55437],[7.59436,47.55449],[7.5946,47.55448],[7.59474,47.55451],[7.59489,47.55469],[7.59495,47.5547],[7.59499,47.55478],[7.59491,47.55482],[7.59499,47.55496],[7.59695,47.55734],[7.59717,47.55737],[7.59712,47.5573],[7.59707,47.55732],[7.59701,47.55727],[7.59726,47.5572],[7.59723,47.55714],[7.59737,47.55711],[7.59881,47.55697],[7.59967,47.55695],[7.6025,47.55702],[7.60514,47.55729],[7.60527,47.55736],[7.60529,47.55745],[7.60617,47.55755],[7.60936,47.55815],[7.60935,47.55823],[7.61022,47.55834],[7.61083,47.55849],[7.61179,47.55865],[7.61198,47.55874],[7.61221,47.55872],[7.61254,47.55879]]},
+  "lagoon":{"via":[0,6],"line":[[12.35704,45.42931],[12.35699,45.42936],[12.35624,45.42899],[12.35555,45.42966],[12.35049,45.43207],[12.34986,45.43242],[12.34968,45.43276]]},
+  "ueno":{"via":[0,23],"line":[[139.7756,35.71541],[139.77548,35.71522],[139.77522,35.71535],[139.77516,35.71528],[139.77513,35.71536],[139.77516,35.71561],[139.77507,35.71568],[139.77505,35.71589],[139.775,35.71599],[139.77487,35.71605],[139.77538,35.71682],[139.77543,35.71685],[139.77539,35.71697],[139.77556,35.71718],[139.77555,35.71721],[139.77563,35.71733],[139.77548,35.71742],[139.77561,35.71761],[139.77556,35.71763],[139.77567,35.71777],[139.77599,35.71764],[139.776,35.7176],[139.77641,35.71741],[139.77644,35.71745]]},
+  "miass":{"via":[0,26],"line":[[61.40175,55.16833],[61.40201,55.16838],[61.40214,55.16852],[61.40256,55.16857],[61.40296,55.16849],[61.40308,55.16836],[61.40335,55.16827],[61.40332,55.16836],[61.40327,55.16838],[61.40324,55.16885],[61.40226,55.1687],[61.40184,55.16859],[61.40183,55.16851],[61.40159,55.16842],[61.4007,55.16833],[61.4007,55.16829],[61.40061,55.16829],[61.40063,55.16809],[61.40069,55.16804],[61.40067,55.16776],[61.40072,55.16768],[61.40079,55.16767],[61.40079,55.16758],[61.40167,55.1676],[61.40168,55.16752],[61.40174,55.16753],[61.40175,55.16742]]}
 };
 
 // Foot profile, routing.openstreetmap.de (OSRM) · 2026-12-15. Metres, minutes between network snaps.
@@ -46686,10 +46732,13 @@ function ovMuseumRecord(el,w){
 /** @param {string[]} ids @param {string} selected @param {Set<string>} live */
 function ovInset(ids,selected,live,route=false){
   if(ids.length<2)return '';
-  const sites=ids.map(ovVenue),north=Math.max(...sites.map(v=>v.lat));
-  const west=Math.min(...sites.map(v=>v.lon));
+  const sites=ids.map(ovVenue),track=route?OV_PATHS[ovRouteId({stops:ids})]:undefined;
+  const line=track?.line||[],north=Math.max(...sites.map(v=>v.lat),...line.map(p=>p[1]));
+  const west=Math.min(...sites.map(v=>v.lon),...line.map(p=>p[0]));
   const points=sites.map(v=>({id:v.venueId,x:(v.lon-west)*111.32*Math.cos(north*ovRad),y:(north-v.lat)*111.13}));
-  const dx=Math.max(...points.map(p=>p.x)),dy=Math.max(...points.map(p=>p.y));
+  const path=line.map(([lon,lat])=>({x:(lon-west)*111.32*Math.cos(north*ovRad),y:(north-lat)*111.13}));
+  const bounds=[...points,...path];
+  const dx=Math.max(...bounds.map(p=>p.x)),dy=Math.max(...bounds.map(p=>p.y));
   const dense=points.length>12;
   const height=dense?Math.max(240,Math.ceil(points.length/8)*30+58):170;
   const cy=(height-14)/2;
@@ -46702,6 +46751,11 @@ function ovInset(ids,selected,live,route=false){
   const scale=[2,1,.5,.2,.1,.05,.01].find(d=>k*d<84)||.001;
   /** @type {string[]} */
   const leaders=[];
+  /** @param {{x:number,y:number}} point */
+  const xy=point=>[150+(point.x-dx/2)*k,cy+(point.y-dy/2)*k].map(n=>+n.toFixed(2)).join(',');
+  const trail=track?`<polyline class="ow-trail" points="${path.map(xy).join(' ')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    ${track.via.map((j,i)=>`<path d="M${xy(path[j])}L${xy(points[i])}" stroke="currentColor" stroke-dasharray="1 2"/>`).join('')}`:
+    route?`<polyline class="ow-guide" points="${points.map(xy).join(' ')}" fill="none" stroke="currentColor" stroke-dasharray="4 3" stroke-width="1.4"/>`:'';
   const labels=points.map(({x,y,id},i)=>{
     x=150+(x-dx/2)*k;y=cy+(y-dy/2)*k;
     let a=x,b=y;
@@ -46723,7 +46777,7 @@ function ovInset(ids,selected,live,route=false){
     <path class="ov-grid" d="M0 42.5H300M0 85H300M0 127.5H300M75 0V${height}M150 0V${height}M225 0V${height}"/>
     <path d="M283 29v-17l-4 6m4-6 4 6M12 ${height-21}v5h${k*scale}v-5" stroke="currentColor" fill="none"/>
     <text x="283" y="41">N</text><text x="${38+k*scale}" y="${height-13}">${ovText(String(scale).replace('.',',')+' км',scale+' km')}</text>
-    ${route?`<polyline points="${points.map(p=>[150+(p.x-dx/2)*k,78+(p.y-dy/2)*k].join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-dasharray="4 3" stroke-width="1.4"/>`:''}${leaders.join('')}${labels.join('')}</svg>`;
+    ${trail}${leaders.join('')}${labels.join('')}</svg>`;
 }
 
 /* ON VIEW shares the World’s orthographic coordinates, geodesics, engraved borders and
@@ -47078,13 +47132,14 @@ function ovMakeGlobe(host,works,onCity){
    No visitor names, answers, sensor readings or arbitrary URLs are accepted. */
 /** @type {Map<string,string[]>} */
 const ovSession=new Map();
+let ovBudget=30;
 const ovWalkKey='subhasta.ov.walks.v1';
 /** @param {string[]} ids @param {string} lens */
 const ovTaskKey=(ids,lens)=>ovWalkKey+'.'+ids.join('.')+'.'+lens;
 const ovEventIndex=new Map(OV_EVENTS.map(e=>[e.id,e]));
 /** @param {string} lensId */
 const ovLens=lensId=>OV_LENSES.find(l=>l.lensId===lensId)||OV_LENSES[0];
-/** @param {OnViewPlan} p */
+/** @param {Pick<OnViewPlan,'stops'>} p */
 const ovRouteId=p=>OV_WALKS.find(r=>r.stops.join('.')===p.stops.join('.'))?.routeId||'via-'+p.stops.join('.');
 /** @param {OnViewPlan} p @param {string} venueId @returns {OnViewBridge} */
 function ovBridge(p,venueId){
@@ -47176,13 +47231,18 @@ function ovWalkingURL(p){
   }).join('|').replace(/\|([^|]+)$/,'&destination=$1').replace('|','&waypoints=').replace('|','%7C');
 }
 /** @param {OnViewPlan} p */
+function ovTrailKey(p){
+  const t=ovText;
+  return `<div class="ow-row ow-key"><span>${OV_PATHS[ovRouteId(p)]?t('Путь по улицам · пунктир до здания','Street path · dotted line to venue'):t('Схема остановок · без пути','Stops only · no street path')}</span>${ovSource('https://www.openstreetmap.org/copyright','OSRM · © OpenStreetMap')}</div>`;
+}
+/** @param {OnViewPlan} p */
 function ovWalkMap(p){
   const t=ovText,first=ovVenue(p.stops[0]);
   const inset=ovInset(p.stops,first.venueId,new Set(p.stops),true);
   return `<div class="ow-chart">
     <div class="ow-row"><span>${esc(ovCity(first.city))}</span><span>${first.lat.toFixed(4)}° · ${first.lon.toFixed(4)}°</span></div>
     ${inset}
-    <div class="ow-row"><span>${t('Схема остановок','Stop diagram')}</span>${ovSource('https://www.openstreetmap.org/copyright','OSRM · © OpenStreetMap')}</div>
+    ${ovTrailKey(p)}
     <div class="ow-meet"><span>01 · ${t('Встреча у входа','Meet at the entrance')}</span>
       <h3>${esc(ovVenueName(first))}</h3>${ovSource('https://www.openstreetmap.org/?mlat='+first.lat+'&mlon='+first.lon+'#map=18/'+first.lat+'/'+first.lon,t(...first.address)+' →')}</div>
   </div>`;
@@ -47247,12 +47307,19 @@ function ovWalkView(el,p){
   /** @param {string} id @param {string} label @param {string} selected */
   const opt=(id,label,selected)=>`<option value="${id}"${id===selected?' selected':''}>${esc(label)}</option>`;
   const title=ovWalkTitle(p);
+  const visit=p.when.slice(0,10)||day;
+  const programme=OV_EVENTS.filter(e=>ovVenue(e.venueId).city===city&&ovOnDay(e,visit));
+  const onRoute=stops.flatMap(id=>programme.filter(e=>e.venueId===id));
   el.innerHTML=ovHeader()+`<div class="ow">
     ${ovTrip.invalid?`<p role="alert">${t('Ссылка повреждена. Открыт пример прогулки.','Invalid link. Showing a sample walk.')}</p>`:''}
     <div class="ow-bar"><span class="ov-caption">${join?t('Приглашение в группу','Group invitation'):t('Прогулки с друзьями','Walks with friends')}</span>
       ${join?`<a href="#onview/walk/${code}">${t('Изменить копию','Edit a copy')} →</a>`:`<select id="ow-city" aria-label="${t('Город прогулки','Walk city')}">${available.sort((a,b)=>Number(ovRussia.includes(b))-Number(ovRussia.includes(a))).map(c=>opt(c,ovCity(c),city)).join('')}</select>
       <select id="ow-template" aria-label="${t('Готовые прогулки','Curated walks')}"><option value="">${t('Выбрать маршрут','Choose itinerary')} · ${OV_WALKS.length}</option>${OV_WALKS.map(r=>opt(r.routeId,ovCity(ovVenue(r.stops[0]).city)+' · '+t(...r.title),ovRouteId(p))).join('')}</select>`}
     </div>
+    ${join?'':`<details class="ow-find"><summary>${t('Выбрать по времени в пути','Find a walk by duration')} · ${esc(ovCity(city))}</summary>
+      <div class="ow-lenses">${[15,30,60,0].map(n=>`<button data-budget="${n}">${n?t('До '+n+' мин','Up to '+n+' min'):t('Любая длина','Any length')}</button>`).join('')}</div>
+      <small>${t('Только переходы пешком. Афиша на ','Walking time only. Listings for ')}${ovDate(visit)}</small><div class="ow-results" aria-live="polite"></div>
+    </details>`}
     <div class="ow-jumps">${btn('meet',t('К встрече','Meeting'))}${btn('play',t('Задания','Challenges'))}${saved.length?btn('saved',t('Мои прогулки','My walks')):''}</div>
     <div class="ow-layout">
       <section><div class="ow-row"><span>${t('Пешком','On foot')} · ${ovDistance(p)}</span><span>${t('Остановки','Stops')} · 0${stops.length}</span></div>
@@ -47270,6 +47337,9 @@ function ovWalkView(el,p){
           ${list.length&&stops.length<4?`<select id="ow-add" aria-label="${t('Добавить остановку','Add a stop')}"><option value="">＋ ${t('Добавить остановку','Add a stop')}</option>${list.map(id=>opt(id,ovLeg(OV_FOOT[last][id])+' · '+ovVenueName(ovVenue(id)),'')).join('')}</select>`:''}
           <select id="ow-start" aria-label="${t('Начать у другой площадки','Start from another venue')}"><option value="">${t('Выбрать новую точку старта','Pick a new starting point')}</option>${options.map(v=>opt(v.venueId,ovVenueName(v),'')).join('')}</select></div>`}
         <small class="ow-note">${t('Пешком по сети улиц, без времени на посещение. Проверьте входы, часы работы и билеты.','Estimates follow pedestrian paths and exclude visits. Check entrances, opening times and tickets.')} ${ovSource(ovWalkingURL(p),t('Открыть путь на карте →','Walking directions →'))}</small>
+        ${onRoute.length?`<details class="ow-find ow-agenda"><summary>${t('По пути','Along the way')} · ${ovDate(visit)} · ${onRoute.length}</summary>
+          <small>${t('Уточните часы работы в этот день у площадки.','Check opening hours for your date with the venue.')}</small>
+          ${onRoute.map(e=>`<div><a href="#onview/events/${e.id}">${esc(t(...e.title))}</a><small>${ovSource(e.url,ovVenueName(ovVenue(e.venueId))+' ↗')}</small></div>`).join('')}</details>`:''}
       </section>
       <div>${ovWalkMap(p)}<a class="ol-enter" href="${ovFieldLink(p)}">City Lens · ${t("Открыть визир маршрута","Open route viewfinder")} →</a>
         <div class="ow-ticket">
@@ -47313,6 +47383,30 @@ function ovWalkView(el,p){
   }
   score();
   if(quiz)ovQuizBind(el,quiz,quizKey,fail);
+  if(!join){
+    const routes=OV_WALKS.filter(r=>ovVenue(r.stops[0]).city===city).map(r=>{
+      const plan=ovStart(r.routeId);
+      const mins=ovLegs(plan).reduce((sum,leg)=>sum+leg[1],0);
+      return {r,plan,mins,count:programme.filter(e=>r.stops.includes(e.venueId)).length};
+    }).sort((a,b)=>a.mins-b.mins);
+    const filters=$$('[data-budget]',el);
+    /** @param {number} budget */
+    function find(budget){
+      ovBudget=budget;
+      filters.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.budget)===budget)));
+      const results=$('.ow-results',el);
+      results.innerHTML=routes.filter(a=>!budget||a.mins<=budget).map(({r,plan,mins,count})=>
+        `<button data-itinerary="${r.routeId}" data-minutes="${mins}" aria-pressed="${r.routeId===ovRouteId(p)}">
+          <span>${esc(t(...r.title))}</span><small>${ovDistance(plan)} · ${t(...ovLens(r.lensId).name)}${count?t(' · В афише ',' · Events ')+count:''}</small>
+        </button>`).join('')||`<p>${t('Коротких маршрутов пока нет. Увеличьте время или соберите свой.','No matches. Allow more time or plan your own walk.')}</p>`;
+      $$('[data-itinerary]',results).forEach(button=>button.onclick=()=>{
+        const route=ovStart(button.dataset.itinerary||'');
+        p.stops=route.stops;p.lensId=route.lensId;update('#ow-template');
+      });
+    }
+    filters.forEach(b=>b.onclick=()=>find(Number(b.dataset.budget)));
+    find(ovBudget);
+  }
   $$('.ow select,.ow input',el).forEach(node=>{
     if(!(node instanceof HTMLInputElement||node instanceof HTMLSelectElement))return;
     node.onchange=()=>{
@@ -47605,7 +47699,7 @@ function ovFieldView(el){
     const ids=local.map(v=>v.venueId);
     map.innerHTML=`<div class="ow-row"><span>${esc(ovCity(s.city))}</span><span>${t('Схема','Diagram')} · ${ids.length}</span></div>${ovInset(ids,s.target,new Set(ids),!!s.route)||
       `<p>${target?esc(ovVenueName(target)):t('Смените линзу или город.','Try another lens or city.')}</p>`}
-      <div class="ow-row">${target?esc(ovVenueName(target)):''}</div>`;
+      <div class="ow-row">${target?esc(ovVenueName(target)):''}</div>${s.route?ovTrailKey(s.route):''}`;
     $$('[data-ov-marker]',map).forEach(g=>g.onclick=()=>choose(g.dataset.ovMarker||''));
   }
   function detail(){

@@ -409,10 +409,13 @@ function ovMuseumRecord(el,w){
 /** @param {string[]} ids @param {string} selected @param {Set<string>} live */
 function ovInset(ids,selected,live,route=false){
   if(ids.length<2)return '';
-  const sites=ids.map(ovVenue),north=Math.max(...sites.map(v=>v.lat));
-  const west=Math.min(...sites.map(v=>v.lon));
+  const sites=ids.map(ovVenue),track=route?OV_PATHS[ovRouteId({stops:ids})]:undefined;
+  const line=track?.line||[],north=Math.max(...sites.map(v=>v.lat),...line.map(p=>p[1]));
+  const west=Math.min(...sites.map(v=>v.lon),...line.map(p=>p[0]));
   const points=sites.map(v=>({id:v.venueId,x:(v.lon-west)*111.32*Math.cos(north*ovRad),y:(north-v.lat)*111.13}));
-  const dx=Math.max(...points.map(p=>p.x)),dy=Math.max(...points.map(p=>p.y));
+  const path=line.map(([lon,lat])=>({x:(lon-west)*111.32*Math.cos(north*ovRad),y:(north-lat)*111.13}));
+  const bounds=[...points,...path];
+  const dx=Math.max(...bounds.map(p=>p.x)),dy=Math.max(...bounds.map(p=>p.y));
   const dense=points.length>12;
   const height=dense?Math.max(240,Math.ceil(points.length/8)*30+58):170;
   const cy=(height-14)/2;
@@ -425,6 +428,11 @@ function ovInset(ids,selected,live,route=false){
   const scale=[2,1,.5,.2,.1,.05,.01].find(d=>k*d<84)||.001;
   /** @type {string[]} */
   const leaders=[];
+  /** @param {{x:number,y:number}} point */
+  const xy=point=>[150+(point.x-dx/2)*k,cy+(point.y-dy/2)*k].map(n=>+n.toFixed(2)).join(',');
+  const trail=track?`<polyline class="ow-trail" points="${path.map(xy).join(' ')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    ${track.via.map((j,i)=>`<path d="M${xy(path[j])}L${xy(points[i])}" stroke="currentColor" stroke-dasharray="1 2"/>`).join('')}`:
+    route?`<polyline class="ow-guide" points="${points.map(xy).join(' ')}" fill="none" stroke="currentColor" stroke-dasharray="4 3" stroke-width="1.4"/>`:'';
   const labels=points.map(({x,y,id},i)=>{
     x=150+(x-dx/2)*k;y=cy+(y-dy/2)*k;
     let a=x,b=y;
@@ -446,5 +454,5 @@ function ovInset(ids,selected,live,route=false){
     <path class="ov-grid" d="M0 42.5H300M0 85H300M0 127.5H300M75 0V${height}M150 0V${height}M225 0V${height}"/>
     <path d="M283 29v-17l-4 6m4-6 4 6M12 ${height-21}v5h${k*scale}v-5" stroke="currentColor" fill="none"/>
     <text x="283" y="41">N</text><text x="${38+k*scale}" y="${height-13}">${ovText(String(scale).replace('.',',')+' км',scale+' km')}</text>
-    ${route?`<polyline points="${points.map(p=>[150+(p.x-dx/2)*k,78+(p.y-dy/2)*k].join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-dasharray="4 3" stroke-width="1.4"/>`:''}${leaders.join('')}${labels.join('')}</svg>`;
+    ${trail}${leaders.join('')}${labels.join('')}</svg>`;
 }

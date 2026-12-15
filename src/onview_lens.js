@@ -179,7 +179,7 @@ function ovFieldView(el){
     const ids=local.map(v=>v.venueId);
     map.innerHTML=`<div class="ow-row"><span>${esc(ovCity(s.city))}</span><span>${t('Схема','Diagram')} · ${ids.length}</span></div>${ovInset(ids,s.target,new Set(ids),!!s.route)||
       `<p>${target?esc(ovVenueName(target)):t('Смените линзу или город.','Try another lens or city.')}</p>`}
-      <div class="ow-row">${target?esc(ovVenueName(target)):''}</div>`;
+      <div class="ow-row">${target?esc(ovVenueName(target)):''}</div>${s.route?ovTrailKey(s.route):''}`;
     $$('[data-ov-marker]',map).forEach(g=>g.onclick=()=>choose(g.dataset.ovMarker||''));
   }
   function detail(){
