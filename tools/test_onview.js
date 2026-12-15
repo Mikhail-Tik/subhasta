@@ -1909,3 +1909,4 @@ require('./test_onview_russian_folio');
 require('./test_onview_studios');
 require('./test_onview_dated_access');
 require('./test_onview_music_poster');
+require('./test_onview_markers');

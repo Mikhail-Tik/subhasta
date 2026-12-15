@@ -99827,6 +99827,29 @@ function ovTexture(){
   });
   return ovSurface;
 }
+// A collection, sale and display can share a city. Count the work once
+// there while retaining both roles for the marker in the current filter.
+/** @param {OnViewPin[]} works */
+function ovGlobeCounts(works,displaysOnly=false){
+  /** @type {Map<string,{count:number,sale:boolean,display:boolean}>} */
+  const cities=new Map();
+  /** @param {string} name @param {boolean} sale @param {boolean} display */
+  function add(name,sale,display){
+    if(!name)return;
+    const row=cities.get(name);
+    if(row){row.count++;row.sale||=sale;row.display||=display;}
+    else cities.set(name,{count:1,sale,display});
+  }
+  for(const item of works){
+    const end=ovDestination(item);
+    if(displaysOnly){add(end,false,true);continue;}
+    const from=ovOrigin(item),start=ovRouteStart(item);
+    add(from,true,from===end);
+    if(start!==from)add(start,true,start===end);
+    if(end!==from&&end!==start)add(end,false,true);
+  }
+  return cities;
+}
 /** @param {HTMLElement} host @param {OnViewPin[]} works @param {(name:string)=>void} [onCity] */
 function ovMakeGlobe(host,works,onCity){
   const cv=/** @type {HTMLCanvasElement} */($('canvas',host));
@@ -99846,15 +99869,7 @@ function ovMakeGlobe(host,works,onCity){
   let work;
   let city='',selectedCity='',pointer=-1,lon=-32,lat=24,zoom=1,cl=1,sl=0,cp=1,sp=0,w=0,h=0,r=0,cx=0,cy=0;
   let alive=true,raf=0,drag=false,sx=0,sy=0,baseLon=0,baseLat=0,moved=false,fly=false,started=false;
-  /** @type {Map<string, {count:number,sale:boolean,display:boolean}>} */
-  const cities=new Map();
-  for(const item of works){
-    for(const key of new Set([ovOrigin(item),ovRouteStart(item),ovDestination(item)].filter(Boolean))){
-      const record=cities.get(key)||{count:0,sale:false,display:false};
-      record.count++;record.sale||=ovOrigin(item)===key||ovRouteStart(item)===key;record.display||=ovDestination(item)===key;
-      cities.set(key,record);
-    }
-  }
+  const cities=ovGlobeCounts(works);
   const labels=$('.ov-pins',host),touch=matchMedia('(max-width:800px),(pointer:coarse)');
   const pins=[...cities].map(([name,info])=>{
     const el=document.createElement(onCity?'button':'span');
@@ -100150,8 +100165,13 @@ function ovMakeGlobe(host,works,onCity){
   return {
     /** @param {OnViewPin[]} records */
     filter(records,displaysOnly=false){
+      const current=ovGlobeCounts(records,displaysOnly);
       for(const p of pins){
-        const count=records.filter(w=>(!displaysOnly&&(ovOrigin(w)===p.name||ovRouteStart(w)===p.name))||ovDestination(w)===p.name).length;
+        const row=current.get(p.name),count=row?.count||0;
+        if(row&&(row.sale!==p.sale||row.display!==p.display)){
+          p.sale=row.sale;p.display=row.display;
+          lastScene=''; // Same count, different role and colour.
+        }
         if(count!==p.count){
           p.count=count;p.width=0;
           if(!mini)$('b',p.el).textContent=String(count);
