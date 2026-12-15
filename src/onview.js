@@ -292,6 +292,10 @@ function ovIndex(w){
 // A local day change invalidates date-dependent badges and programme order.
 /** @type {WeakMap<HTMLElement,{stamp:string,rows:Map<string,Element>}>} */
 const ovListCache=new WeakMap();
+// Reuse the immediately preceding work list when navigating back. Let the
+// browser reclaim detached rows under memory pressure, especially on phones.
+/** @type {WeakMap<HTMLElement,WeakRef<HTMLElement>>} */
+const ovPreviousList=new WeakMap();
 /** @template {{id:string}} T
  * @param {HTMLElement} list @param {T[]} items @param {(w:T)=>string} render @param {string} empty */
 function ovRows(list,items,render,empty){
@@ -360,6 +364,7 @@ function ovCatalogue(el){
   ovScene?.destroy();ovScene=undefined;
   if(ovState.calendar){ovCalendar(el);return;}
   const compact=ovState.catalogue;
+  const previous=$('#ov-list',el)||ovPreviousList.get($('#ov-record',el))?.deref();
   el.innerHTML=ovHeader()+ovMethod()+`<div class="ov-controls">
     <button data-ov-russia>${t('Россия · Москва и Петербург','Russia · Moscow & St Petersburg')}</button>
     ${ovCities(ovState.city)}
@@ -367,6 +372,18 @@ function ovCatalogue(el){
       `<button aria-pressed="${compact===!!i}" data-ov-mode="${i}">${ovIcon(i?'list':'globe')} ${name}</button>`).join('')}</div>
     </div>${compact?'':ovAtlas()}<section id="ov-buildings" hidden></section>
     ${ovFilters()}<ul id="ov-list" class="${compact?'ov-table':'ov-gallery'}"></ul>`;
+  const nextList=$('#ov-list',el);
+  if(previous&&previous.className===nextList.className){
+    const cache=ovListCache.get(previous);
+    if(cache){
+      // ovRows rechecks the language and local date before using the rows.
+      for(const node of cache.rows.values()){
+        const state=node.getAttribute('class');
+        if(state==='selected'||state==='')node.removeAttribute('class');
+      }
+      ovListCache.set(nextList,cache);
+    }
+  }
   ovBindLayers(el);
   /** @param {string} city @param {boolean} russia */
   function focusRegion(city,russia){
@@ -516,6 +533,7 @@ function renderOnView(){
   ovRefreshDays();
   ovScene?.destroy();ovScene=undefined;
   const el=$('#v-onview');
+  const list=ovState.work&&$('#ov-list',el);
   if(ovRoleGame)ovRoleView(el,ovRoleGame.deck,ovRoleGame.index);
   else if(ovPerson?.story)ovConnectionView(el,ovPerson.person,ovPerson.story.to,ovPerson.story.index);
   else if(ovPerson)ovPersonView(el,ovPerson.person,ovPerson.link);
@@ -525,4 +543,6 @@ function renderOnView(){
   else if(ovState.work?.collection)ovMuseumRecord(el,ovState.work);
   else if(ovState.work)ovRecord(el,ovState.work);
   else ovCatalogue(el);
+  const record=list&&$('#ov-record',el);
+  if(record&&typeof WeakRef==='function')ovPreviousList.set(record,new WeakRef(list));
 }
