@@ -574,6 +574,15 @@ const OV_PEOPLE=[
         ],
         "kind": "production-context",
         "url": "https://my.tretyakov.ru/app/masterpiece/8395"
+      },
+      {
+        "workId": "yar-roerich-yarilo",
+        "kind": "composer",
+        "url": "https://yarartmuseum.ru/about/collections/illustration/#:~:text=%D0%AF%D1%80%D0%B8%D0%BB%D0%B8%D0%BD%D0%B0%20%D0%B4%D0%BE%D0%BB%D0%B8%D0%BD%D0%B0.%20%D0%AD%D1%81%D0%BA%D0%B8%D0%B7%20%D0%B4%D0%B5%D0%BA%D0%BE%D1%80%D0%B0%D1%86%D0%B8%D0%B8%20%D0%BA%20%D0%BE%D0%BF%D0%B5%D1%80%D0%B5%20%D0%9D.%D0%90.%20%D0%A0%D0%B8%D0%BC%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2D%D0%9A%D0%BE%D1%80%D1%81%D0%B0%D0%BA%D0%BE%D0%B2%D0%B0%20%C2%AB%D0%A1%D0%BD%D0%B5%D0%B3%D1%83%D1%80%D0%BE%D1%87%D0%BA%D0%B0%C2%BB.",
+        "relation": [
+          "В названии эскиза Ярославский художественный музей указывает оперу Римского-Корсакова «Снегурочка».",
+          "The Yaroslavl Art Museum names Rimsky-Korsakov’s opera The Snow Maiden in the title of this set design."
+        ]
       }
     ]
   },
@@ -2092,6 +2101,15 @@ const OV_PEOPLE=[
         ],
         "kind": "artist",
         "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n.k._slavyane_na_dnepre._1905._zh-1975/index.php"
+      },
+      {
+        "workId": "yar-roerich-yarilo",
+        "kind": "designer",
+        "url": "https://yarartmuseum.ru/about/collections/illustration/#:~:text=%D0%AF%D1%80%D0%B8%D0%BB%D0%B8%D0%BD%D0%B0%20%D0%B4%D0%BE%D0%BB%D0%B8%D0%BD%D0%B0.%20%D0%AD%D1%81%D0%BA%D0%B8%D0%B7%20%D0%B4%D0%B5%D0%BA%D0%BE%D1%80%D0%B0%D1%86%D0%B8%D0%B8%20%D0%BA%20%D0%BE%D0%BF%D0%B5%D1%80%D0%B5%20%D0%9D.%D0%90.%20%D0%A0%D0%B8%D0%BC%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2D%D0%9A%D0%BE%D1%80%D1%81%D0%B0%D0%BA%D0%BE%D0%B2%D0%B0%20%C2%AB%D0%A1%D0%BD%D0%B5%D0%B3%D1%83%D1%80%D0%BE%D1%87%D0%BA%D0%B0%C2%BB.",
+        "relation": [
+          "Рерих изобразил Ярилину долину в эскизе декорации 1908 года. В Ярославском художественном музее лист записан под номером Р-5389.",
+          "Roerich depicted Yarilo’s Valley in his 1908 set design. The Yaroslavl Art Museum lists the sheet as Р-5389."
+        ]
       }
     ]
   },
@@ -5863,5 +5881,44 @@ const OV_ROLE_DECKS=[
     ["ru-bonnard-paris-morning","ivan-morozov","pierre-bonnard","former-collection",["Эрмитаж учитывает «Утро в Париже» под номером 9107. Чьё собрание названо в строке за 1918 год?","The Hermitage lists Morning in Paris under number 9107. Whose collection is named in the 1918 entry?"]],
     ["ru-samokhvalov-blok","alexander-samokhvalov","alexander-blok","artist",["Сцену у костра художник знал по рассказу Маяковского. Кто написал её в 1964 году?","The artist knew the scene by the fire from Mayakovsky’s account. Who painted it in 1964?"]],
     ["ru-gauguin-month-of-mary","sergei-shchukin","paul-gauguin","former-collection",["В истории «Месяца Марии» есть опечатка. Чьё полное имя подтверждает поле «Собиратель»?","The provenance of The Month of Mary contains a typo. Whose full name does the separate collector field confirm?"]]
-  ]}
+  ]},
+  {
+    "id": "winter-stage",
+    "title": [
+      "От «Снегурочки» до «Золотого петушка»",
+      "From The Snow Maiden to The Golden Cockerel"
+    ],
+    "rounds": [
+      [
+        "ru-vasnetsov-snow-maiden",
+        "alexander-ostrovsky",
+        "viktor-vasnetsov",
+        "literary-author",
+        [
+          "В Третьяковской галерее есть «Снегурочка» 1899 года. Чью пьесу играли в домашнем спектакле, вдохновившем художника?",
+          "The Tretyakov Gallery holds an 1899 painting of the Snow Maiden. Who wrote the play whose private performance inspired the painter?"
+        ]
+      ],
+      [
+        "yar-roerich-yarilo",
+        "nikolai-rimsky-korsakov",
+        "nicholas-roerich",
+        "composer",
+        [
+          "Теперь перед вами Ярилина долина на ярославском листе Р-5389. Кто сочинил музыку к опере «Снегурочка»?",
+          "Now look at Yarilo’s Valley on sheet Р-5389 in Yaroslavl. Who composed the opera The Snow Maiden?"
+        ]
+      ],
+      [
+        "met-492554",
+        "alexander-benois",
+        "nikolai-rimsky-korsakov",
+        "designer",
+        [
+          "В истории выставок Метрополитен-музея найдите городскую площадь из третьего действия «Золотого петушка». Кто нарисовал эскиз декорации?",
+          "In The Met’s exhibition history, find the city square in Act III of The Golden Cockerel. Who drew the set design?"
+        ]
+      ]
+    ]
+  }
 ];

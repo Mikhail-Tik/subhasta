@@ -41,6 +41,10 @@ async function audit(){
             await page.setViewportSize({width:1440,height:1700});
             await get('.or-game').screenshot({path:dir+'/'+d.id+'.jpg',quality:91});
           }
+          if(dir&&i===1&&d.id==='winter-stage'){
+            await page.setViewportSize({width:390,height:1610});
+            await get('.or-game').screenshot({path:dir+'/winter-stage-'+lang+'.jpg',quality:93});
+          }
           assert.equal(await get('.or-answers button').count(),2);
           const url=page.url();
           const proof=id=>OV_PEOPLE.find(p=>p.id===id).links.find(e=>e.workId===work);

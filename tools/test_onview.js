@@ -1799,3 +1799,19 @@ test('Nizhny calendars respect late days, closures and the limit of the publishe
     assert(rows.every(r=>r.status===(d===21?'venue-closed':'within-hours')));
   }
 });
+
+test('The Snow Maiden has separate literary, musical and visual evidence',()=>{
+  const {OV_ROLE_DECKS,OV_PEOPLE,OV_COLLECTION}=require('./check_onview');
+  const {rounds}=OV_ROLE_DECKS.find(d=>d.id==='winter-stage');
+  assert.deepEqual(Array.from(rounds,r=>r[3]),['literary-author','composer','designer']);
+  assert.deepEqual(Array.from(rounds,r=>r[1]),['alexander-ostrovsky','nikolai-rimsky-korsakov','alexander-benois']);
+  const [id,composer,painter]=rounds[1];
+  assert.equal(id,'yar-roerich-yarilo');
+  const link=person=>OV_PEOPLE.find(x=>x.id===person).links.find(x=>x.workId===id);
+  assert.equal(link(composer).url,link(painter).url);
+  assert.equal(link(painter).kind,'designer');
+  assert.equal(link(composer).kind,'composer');
+  assert.match(link(composer).url,/^https:\/\/yarartmuseum\.ru\//);
+  assert.match(link(painter).relation[0],/Р-5389/);
+  assert(OV_COLLECTION.find(w=>w.id===id));
+});
