@@ -112,7 +112,15 @@
   .ol-switches{gap:4px}
   .ol-switches button{font-size:12px}
 }
-#ol-cardinals text{fill:currentColor;text-anchor:middle;stroke:none;font:12px var(--mono)}
+#ol-cardinals text{fill:#fff6df;text-anchor:middle;stroke:#10191e;stroke-width:3px;paint-order:stroke;vector-effect:non-scaling-stroke;
+  font:600 16px var(--mono);dominant-baseline:central;transform:translateY(-4px)}
+.ol-radar svg{overflow:visible}
+@media(max-width:800px){
+  .ol-reticle:has(#ol-leg:not(:empty),#ol-back:not([hidden])) #ol-cardinals text{font-size:clamp(21px,42px - 2.55vh,28px)}
+  .ol .ol-switches button,#v-onview input#ol-heading{min-height:44px}
+  .ol .ol-target-nav{grid-template-columns:44px minmax(0,1fr) 44px}
+  .ol-target-nav button{height:44px}
+}
 #ol-target{color:#fff5df;font:21px/1.16 var(--read);text-align:center;text-wrap:balance}
 .ol-target-nav{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px}
 .ol-target-nav button{color:var(--ov-brass);border:1px solid #efd09866;background:transparent;border-radius:50%;padding:4px;font-size:19px}

@@ -86,12 +86,12 @@ function ovMakeGlobe(host,works,onCity){
       cities.set(key,record);
     }
   }
-  const labels=$('.ov-pins',host);
+  const labels=$('.ov-pins',host),touch=matchMedia('(max-width:800px),(pointer:coarse)');
   const pins=[...cities].map(([name,info])=>{
     const el=document.createElement(onCity?'button':'span');
     el.className='ov-city-pin';
     el.dataset.ovCity=name;
-    el.innerHTML=`${esc(ovCity(name))}${mini?'':` <b>${info.count}</b>`}`;
+    el.innerHTML=mini?esc(ovCity(name)):`<span class="ov-pin-key"><span>${esc(ovCity(name))}</span> <b>${info.count}</b></span>`;
     if(onCity){
       el.setAttribute('type','button');
       el.addEventListener('click',()=>onCity(name));
@@ -205,6 +205,25 @@ function ovMakeGlobe(host,works,onCity){
     const left=[];
     /** @type {typeof pins} */
     const right=[];
+    const large=!mini&&touch.matches;
+    /** @type {typeof pins} */
+    const featured=[];
+    /** @param {typeof pins[number]} pin */
+    function plot(pin){
+      const [x,y]=pin.p,selected=pin.name===selectedCity;
+      const active=pin.name===ovRouteStart(work)||pin.name===ovDestination(work);
+      const isShow=active?ovDestination(work)===pin.name:pin.display&&!pin.sale;
+      const color=isShow?'#b8e4cf':'#ffda8e';
+      c.save();c.fillStyle=color;
+      if(active||selected){
+        // The route and city filter remain legible over a dense group of pins.
+        circle(x,y,selected?10:9);
+        c.lineWidth=3.5;c.strokeStyle='#111b20';c.stroke();
+        c.lineWidth=1.6;c.strokeStyle=selected?'#fff6df':color;c.stroke();
+        circle(x,y,4.4);c.lineWidth=2.5;c.strokeStyle='#111b20';c.stroke();
+      }else circle(x,y,2.65);
+      c.fill();c.restore();
+    }
     for(const pin of pins){
       project(...pin.v,pin.p);
       const [x,y,d]=pin.p;
@@ -212,35 +231,34 @@ function ovMakeGlobe(host,works,onCity){
       const active=pin.name===ovRouteStart(work)||pin.name===ovDestination(work);
       const selected=pin.name===selectedCity;
       pin.score=(selected?500:0)+(active?250:0)+Math.min(120,pin.count*2)+d;
+      if(pin.el.classList.contains('active')!==active)pin.width=0;
       pin.el.classList.toggle('active',active);
       pin.el.classList.toggle('chosen',selected);
       if(onCity)pin.el.setAttribute('aria-pressed',String(selected));
       (x<cx-.5?left:right).push(pin);
-      const isShow=active?ovDestination(work)===pin.name:pin.display&&!pin.sale;
-      const color=isShow?'#b8e4cf':'#ffda8e';
-      c.save();c.strokeStyle=color;c.fillStyle=color;c.lineWidth=1.2;
-      if(active||selected){circle(x,y,9);c.stroke();c.shadowBlur=9;c.shadowColor=color;}
-      circle(x,y,active?4.4:2.9);c.fill();c.restore();
+      if(active||selected)featured.push(pin);
+      else plot(pin);
     }
     // Put the labels in two gutters. Stacking them leaves London and Paris independently clickable.
     const visible=new Set();
-    /** @type {Array<{pin:typeof pins[number],side:number,tx:number,ty:number}>} */
+    /** @type {Array<{pin:typeof pins[number],side:number,tx:number,ty:number,ceiling:number}>} */
     const leaders=[];
     for(const [side,group] of [left,right].entries()){
-      const narrow=w<480,step=narrow?30:33;
+      const narrow=w<480,step=large?41:narrow?30:33;
       const limit=Math.max(1,Math.min(mini?2:narrow?4:6,Math.floor((h-110)/step)));
       const sorted=group.sort((a,b)=>b.score-a.score).slice(0,limit).sort((a,b)=>a.p[1]-b.p[1]);
-      let prev=36;
+      let prev=large?15:36;
       sorted.forEach((pin,i)=>{
         const y=pin.p[1],el=pin.el;
-        const ty=ovLimit(y,prev+step,h-73-step*(sorted.length-i-1));
+        const ceiling=h-(large?78:73)-step*(sorted.length-i-1);
+        const ty=ovLimit(y,prev+step,ceiling);
         prev=ty;
         const tx=side?w-(narrow?10:23):(narrow?10:23);
         visible.add(pin);
         if(el.hidden)el.hidden=false;
         el.style.top=ty+'px';
         el.style.left=side?'auto':tx+'px';el.style.right=side?w-tx+'px':'auto';
-        leaders.push({pin,side,tx,ty});
+        leaders.push({pin,side,tx,ty,ceiling});
       });
     }
     for(const pin of pins)if(!visible.has(pin)&&!pin.el.hidden){
@@ -248,14 +266,33 @@ function ovMakeGlobe(host,works,onCity){
       if(onCity)pin.el.setAttribute('aria-pressed','false');
     }
     // Measure after all the text and position updates, never between writes.
-    for(const {pin,side,tx,ty} of leaders){
+    for(const {pin} of leaders)pin.width||=pin.el.offsetWidth;
+    const floor=[56,56];
+    for(const lead of leaders){
+      const {pin,side,tx}=lead;
+      let {ty}=lead;
       const [x,y]=pin.p,el=pin.el;
-      const end=tx+(side?-1:1)*((pin.width||=el.offsetWidth)+5);
+      const end=tx+(side?-1:1)*(pin.width+5);
+      if(large){
+        const low=floor[side],high=lead.ceiling;
+        ty=ovLimit(ty,low,high);
+        for(const other of featured){
+          const [u,v]=other.p;
+          if((side?u>end-7:u<end+7)&&Math.abs(ty-v)<32){
+            if(v+32<=high)ty=v+32;
+            else if(v-32>=low)ty=v-32;
+          }
+        }
+        floor[side]=ty+41;
+        if(ty!==lead.ty)el.style.top=ty+'px';
+      }
       c.beginPath();c.moveTo(x,y);
       const turn=end+(side?-1:1)*Math.min(Math.abs(end-x)*.42,30);
       c.lineTo(turn,ty);c.lineTo(end,ty);
-      c.lineWidth=pin.score>=250?.95:.65;c.strokeStyle=pin.score>=250?'#fbe3adbb':'#d9d1bd77';c.stroke();
+      c.lineWidth=pin.score>=500?1.5:pin.score>=250?1.1:.65;
+      c.strokeStyle=pin.score>=500?'#fff6df':pin.score>=250?'#fbe3adcc':'#d9d1bd77';c.stroke();
     }
+    featured.sort((a,b)=>a.score-b.score).forEach(plot);
     $$('.ov-pulse',host).forEach((el,i)=>{
       const name=i?ovDestination(work):ovRouteStart(work);
       const pt=pins.find(p=>p.name===name&&p.count)?.p;

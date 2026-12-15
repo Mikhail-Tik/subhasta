@@ -3159,6 +3159,9 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
 .ov-city-pin.chosen,button.ov-city-pin:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--ov-brass);text-underline-offset:5px}
 .ov-pins{position:absolute;inset:0;pointer-events:none}
 .ov-pins button{pointer-events:auto}
+.ov-pins button.ov-city-pin.chosen{background:#f2d293;text-shadow:none;color:#10191e;text-decoration:none;box-shadow:0 0 0 1px #10191e}
+.ov-pins button.ov-city-pin.chosen b{color:inherit}
+.ov-pins button.ov-city-pin.chosen:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .ov-pulse{position:absolute;pointer-events:none;width:17px;height:17px;border:1.3px solid var(--ov-brass);border-radius:50%;animation:ov-wave 2.6s ease-out infinite}
 .ov-pulse.show{border-color:var(--ov-mint);animation-delay:-1.3s}
 @keyframes ov-wave{0%{opacity:.95;transform:translate(-50%,-50%) scale(.8)}88%,100%{opacity:0;transform:translate(-50%,-50%) scale(2.15)}}
@@ -3759,6 +3762,18 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
 .ov-archive-stop details a{display:block;min-height:44px;box-sizing:border-box;padding:10px 0;border-top:1px solid var(--rule2);font:17px/1.45 var(--read)}
 .ov-archive-stop details span{display:inline-block;min-width:48px;margin-right:6px}
 .ov-archive-stop>div{min-width:0;overflow-wrap:anywhere}
+
+@media(max-width:800px),(pointer:coarse){
+  .ov-zoom button,.ov-step button{width:44px;height:44px}
+  .ov-pins button.ov-city-pin:not([hidden]){display:flex;align-items:center;justify-content:center;
+    max-width:calc(50% - 25px);min-width:52px;height:39px;padding:0;font-size:clamp(12px,1.5vw,13px);line-height:1.12;white-space:normal;background:transparent;box-shadow:none}
+  .ov-pin-key{display:flex;align-items:center;gap:4px;min-width:0;background:#111b21e5;padding:4px 5px;border-radius:2px}
+  .ov-city-pin.chosen .ov-pin-key{background:#f2d293;box-shadow:0 0 0 1px #10191e}
+  .ov-pins button.ov-city-pin b{margin:0;font-size:clamp(11px,1.4vw,12px);flex:none}
+  .ov-pin-key>span{min-width:0;overflow-wrap:anywhere}
+  .ov-pins span.ov-city-pin{font-size:12px}
+  .ov-legend{font-size:clamp(12px,1.5vw,13px)}
+}
 .on-more{margin-top:20px;border-top:1px solid #9d8f7569;padding-top:12px}
 .on-more summary{padding:6px 0;font:16px/1.5 var(--ui);color:#efd098;cursor:pointer}
 .on-more ul{list-style:none;padding:0;margin:0}
@@ -4277,7 +4292,15 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
   .ol-switches{gap:4px}
   .ol-switches button{font-size:12px}
 }
-#ol-cardinals text{fill:currentColor;text-anchor:middle;stroke:none;font:12px var(--mono)}
+#ol-cardinals text{fill:#fff6df;text-anchor:middle;stroke:#10191e;stroke-width:3px;paint-order:stroke;vector-effect:non-scaling-stroke;
+  font:600 16px var(--mono);dominant-baseline:central;transform:translateY(-4px)}
+.ol-radar svg{overflow:visible}
+@media(max-width:800px){
+  .ol-reticle:has(#ol-leg:not(:empty),#ol-back:not([hidden])) #ol-cardinals text{font-size:clamp(21px,42px - 2.55vh,28px)}
+  .ol .ol-switches button,#v-onview input#ol-heading{min-height:44px}
+  .ol .ol-target-nav{grid-template-columns:44px minmax(0,1fr) 44px}
+  .ol-target-nav button{height:44px}
+}
 #ol-target{color:#fff5df;font:21px/1.16 var(--read);text-align:center;text-wrap:balance}
 .ol-target-nav{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px}
 .ol-target-nav button{color:var(--ov-brass);border:1px solid #efd09866;background:transparent;border-radius:50%;padding:4px;font-size:19px}
@@ -89215,12 +89238,12 @@ function ovMakeGlobe(host,works,onCity){
       cities.set(key,record);
     }
   }
-  const labels=$('.ov-pins',host);
+  const labels=$('.ov-pins',host),touch=matchMedia('(max-width:800px),(pointer:coarse)');
   const pins=[...cities].map(([name,info])=>{
     const el=document.createElement(onCity?'button':'span');
     el.className='ov-city-pin';
     el.dataset.ovCity=name;
-    el.innerHTML=`${esc(ovCity(name))}${mini?'':` <b>${info.count}</b>`}`;
+    el.innerHTML=mini?esc(ovCity(name)):`<span class="ov-pin-key"><span>${esc(ovCity(name))}</span> <b>${info.count}</b></span>`;
     if(onCity){
       el.setAttribute('type','button');
       el.addEventListener('click',()=>onCity(name));
@@ -89334,6 +89357,25 @@ function ovMakeGlobe(host,works,onCity){
     const left=[];
     /** @type {typeof pins} */
     const right=[];
+    const large=!mini&&touch.matches;
+    /** @type {typeof pins} */
+    const featured=[];
+    /** @param {typeof pins[number]} pin */
+    function plot(pin){
+      const [x,y]=pin.p,selected=pin.name===selectedCity;
+      const active=pin.name===ovRouteStart(work)||pin.name===ovDestination(work);
+      const isShow=active?ovDestination(work)===pin.name:pin.display&&!pin.sale;
+      const color=isShow?'#b8e4cf':'#ffda8e';
+      c.save();c.fillStyle=color;
+      if(active||selected){
+        // The route and city filter remain legible over a dense group of pins.
+        circle(x,y,selected?10:9);
+        c.lineWidth=3.5;c.strokeStyle='#111b20';c.stroke();
+        c.lineWidth=1.6;c.strokeStyle=selected?'#fff6df':color;c.stroke();
+        circle(x,y,4.4);c.lineWidth=2.5;c.strokeStyle='#111b20';c.stroke();
+      }else circle(x,y,2.65);
+      c.fill();c.restore();
+    }
     for(const pin of pins){
       project(...pin.v,pin.p);
       const [x,y,d]=pin.p;
@@ -89341,35 +89383,34 @@ function ovMakeGlobe(host,works,onCity){
       const active=pin.name===ovRouteStart(work)||pin.name===ovDestination(work);
       const selected=pin.name===selectedCity;
       pin.score=(selected?500:0)+(active?250:0)+Math.min(120,pin.count*2)+d;
+      if(pin.el.classList.contains('active')!==active)pin.width=0;
       pin.el.classList.toggle('active',active);
       pin.el.classList.toggle('chosen',selected);
       if(onCity)pin.el.setAttribute('aria-pressed',String(selected));
       (x<cx-.5?left:right).push(pin);
-      const isShow=active?ovDestination(work)===pin.name:pin.display&&!pin.sale;
-      const color=isShow?'#b8e4cf':'#ffda8e';
-      c.save();c.strokeStyle=color;c.fillStyle=color;c.lineWidth=1.2;
-      if(active||selected){circle(x,y,9);c.stroke();c.shadowBlur=9;c.shadowColor=color;}
-      circle(x,y,active?4.4:2.9);c.fill();c.restore();
+      if(active||selected)featured.push(pin);
+      else plot(pin);
     }
     // Put the labels in two gutters. Stacking them leaves London and Paris independently clickable.
     const visible=new Set();
-    /** @type {Array<{pin:typeof pins[number],side:number,tx:number,ty:number}>} */
+    /** @type {Array<{pin:typeof pins[number],side:number,tx:number,ty:number,ceiling:number}>} */
     const leaders=[];
     for(const [side,group] of [left,right].entries()){
-      const narrow=w<480,step=narrow?30:33;
+      const narrow=w<480,step=large?41:narrow?30:33;
       const limit=Math.max(1,Math.min(mini?2:narrow?4:6,Math.floor((h-110)/step)));
       const sorted=group.sort((a,b)=>b.score-a.score).slice(0,limit).sort((a,b)=>a.p[1]-b.p[1]);
-      let prev=36;
+      let prev=large?15:36;
       sorted.forEach((pin,i)=>{
         const y=pin.p[1],el=pin.el;
-        const ty=ovLimit(y,prev+step,h-73-step*(sorted.length-i-1));
+        const ceiling=h-(large?78:73)-step*(sorted.length-i-1);
+        const ty=ovLimit(y,prev+step,ceiling);
         prev=ty;
         const tx=side?w-(narrow?10:23):(narrow?10:23);
         visible.add(pin);
         if(el.hidden)el.hidden=false;
         el.style.top=ty+'px';
         el.style.left=side?'auto':tx+'px';el.style.right=side?w-tx+'px':'auto';
-        leaders.push({pin,side,tx,ty});
+        leaders.push({pin,side,tx,ty,ceiling});
       });
     }
     for(const pin of pins)if(!visible.has(pin)&&!pin.el.hidden){
@@ -89377,14 +89418,33 @@ function ovMakeGlobe(host,works,onCity){
       if(onCity)pin.el.setAttribute('aria-pressed','false');
     }
     // Measure after all the text and position updates, never between writes.
-    for(const {pin,side,tx,ty} of leaders){
+    for(const {pin} of leaders)pin.width||=pin.el.offsetWidth;
+    const floor=[56,56];
+    for(const lead of leaders){
+      const {pin,side,tx}=lead;
+      let {ty}=lead;
       const [x,y]=pin.p,el=pin.el;
-      const end=tx+(side?-1:1)*((pin.width||=el.offsetWidth)+5);
+      const end=tx+(side?-1:1)*(pin.width+5);
+      if(large){
+        const low=floor[side],high=lead.ceiling;
+        ty=ovLimit(ty,low,high);
+        for(const other of featured){
+          const [u,v]=other.p;
+          if((side?u>end-7:u<end+7)&&Math.abs(ty-v)<32){
+            if(v+32<=high)ty=v+32;
+            else if(v-32>=low)ty=v-32;
+          }
+        }
+        floor[side]=ty+41;
+        if(ty!==lead.ty)el.style.top=ty+'px';
+      }
       c.beginPath();c.moveTo(x,y);
       const turn=end+(side?-1:1)*Math.min(Math.abs(end-x)*.42,30);
       c.lineTo(turn,ty);c.lineTo(end,ty);
-      c.lineWidth=pin.score>=250?.95:.65;c.strokeStyle=pin.score>=250?'#fbe3adbb':'#d9d1bd77';c.stroke();
+      c.lineWidth=pin.score>=500?1.5:pin.score>=250?1.1:.65;
+      c.strokeStyle=pin.score>=500?'#fff6df':pin.score>=250?'#fbe3adcc':'#d9d1bd77';c.stroke();
     }
+    featured.sort((a,b)=>a.score-b.score).forEach(plot);
     $$('.ov-pulse',host).forEach((el,i)=>{
       const name=i?ovDestination(work):ovRouteStart(work);
       const pt=pins.find(p=>p.name===name&&p.count)?.p;
