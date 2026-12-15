@@ -127,6 +127,12 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     const [lon,lat]=places[v.city].ll;
     assert(Number.isFinite(v.lon)&&Number.isFinite(v.lat)&&Math.abs(v.lat)<=90&&Math.abs(v.lon)<=180
       &&Math.hypot((v.lon-lon)*Math.cos(lat*Math.PI/180),v.lat-lat)<.55,key+' invalid building coordinates');
+    if(v.calendar!==undefined){
+      const {checked,through,closedDates}=v.calendar;
+      assert(isDay(checked)&&isDay(through)&&checked<=new Date().toISOString().slice(0,10)&&through>=checked,key+' schedule window');
+      assert(Array.isArray(closedDates)&&closedDates.length&&closedDates.every((day,i)=>
+        isDay(day)&&day>=checked&&day<=through&&(!i||day>closedDates[i-1])),key+' closure dates');
+    }
     if(v.outdoorStop!==undefined)bilingual(v.outdoorStop,key);
     bilingual(v.name,key);bilingual(v.address,key);institutional(v.url,programmeHosts,true);
     buildings.set(key,v);

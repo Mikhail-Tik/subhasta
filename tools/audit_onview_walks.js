@@ -415,6 +415,16 @@ async function audit(){
     await click('[data-ov-layer="2"]');
     await page.waitForSelector('.ow-subject [href$="perm-minerals"]');
     assert.equal(await get('#ow-city').inputValue(),'Perm');
+    await nav('plan/accademia-bridge','#ow-when');
+    await get('#ow-when').fill('2026-12-29T13:00');
+    assert.equal(await get('.ow li .ov-day-off').count(),2);
+    await click('.ol-enter');
+    await page.waitForSelector('#ol-place .ov-day-off');
+    await click('[data-ol-id=venice-accademia]');
+    assert.equal(await get('#ol-place .ov-day-off').count(),0);
+    await click('#ol-route a');
+    await get('#ow-when').fill('2026-12-30T13:00');
+    assert.equal(await get('.ow li .ov-day-off').count(),0);
     assert.deepEqual(errors,[]);
     console.log('PASS · walk builder, reload, invite and RSVP, invalid hash, event and work entry, axe, '+samples+' layouts');
   }finally{await browser.close();}

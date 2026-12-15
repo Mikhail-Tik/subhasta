@@ -398,3 +398,19 @@ test('every Met exhibition-history link identifies a specific documented sheet',
   rejectMutation(d=>delete d.events.find(e=>e.id==='moma-1973-theatre').dateUrl);
   rejectMutation(d=>{d.events.find(e=>e.id==='moma-1973-theatre').dateUrl='https://raw.githubusercontent.com/other/archive.csv';});
 });
+
+test('winter closures and exceptional Tuesdays are bounded by the published programme',()=>{
+  const {ovVisitOptions}=require('./check_onview');
+  const has=(v,id,day)=>ovVisitOptions(v,day).some(e=>e.id===id);
+  for(const day of ['2026-12-15','2026-12-22'])assert(!has('venice-rezzonico','venice-rubelli',day));
+  for(const day of ['2026-12-29','2027-01-05']){
+    assert(has('venice-rezzonico','venice-rubelli',day));
+    assert(!has('venice-guggenheim','venice-fucina',day));
+    assert(!has('venice-palazzo-grassi','venice-kanwar',day));
+  }
+  assert(!has('perm-gallery','perm-emotions','2027-01-01'));
+  assert(has('perm-gallery','perm-emotions','2027-01-02'));
+  assert(!has('venice-palazzo-grassi','venice-armitage','2026-12-25'));
+  assert(has('venice-rezzonico','venice-rubelli','2026-12-25'));
+  rejectMutation(d=>{d.venues.find(v=>v.calendar).calendar.closedDates.push('2030-01-01');});
+});

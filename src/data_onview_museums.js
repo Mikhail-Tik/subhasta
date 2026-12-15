@@ -2081,7 +2081,17 @@ const OV_VENUES=[
       "art",
       "history",
       "books"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28",
+        "2027-01-01",
+        "2027-01-04"
+      ]
+    }
   },
   {
     "venueId": "venice-palazzo-grassi",
@@ -2100,7 +2110,18 @@ const OV_VENUES=[
     "lensIds": [
       "art",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-15",
+        "2026-12-22",
+        "2026-12-25",
+        "2026-12-29",
+        "2027-01-05"
+      ]
+    }
   },
   {
     "venueId": "venice-accademia",
@@ -2139,7 +2160,18 @@ const OV_VENUES=[
       "art",
       "hidden",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-15",
+        "2026-12-22",
+        "2026-12-25",
+        "2026-12-29",
+        "2027-01-05"
+      ]
+    }
   },
   {
     "venueId": "venice-punta-dogana",
@@ -2182,7 +2214,15 @@ const OV_VENUES=[
       "art",
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-15",
+        "2026-12-22"
+      ]
+    }
   }
 ];
 /** @type {OnViewMuseum[]} */

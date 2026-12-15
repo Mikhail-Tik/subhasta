@@ -53,11 +53,17 @@ function ovPeriod(event){
   if(event.from===event.to)return ovDate(event.from);
   return ovDate(event.from,event.from.slice(0,4)===event.to.slice(0,4))+' — '+ovDate(event.to);
 }
+/** @param {OnViewVenue} v @param {string} day */
+function ovVisitWarning(v,day){
+  if(!ovClosedDays.get(v.venueId)?.has(day))return '';
+  return `<small class="ov-day-off">${ovDate(day)} · ${ovText('По расписанию выходной.','Scheduled closure.')} ${ovSource(v.url,ovText('Часы работы →','Opening hours →'))}</small>`;
+}
 const ovOpeningCaveat=()=>ovText('Указан период выставки. Проверьте часы работы и выходные у организатора.','Dates show the exhibition period. Check opening hours and closure days with the organiser.');
 /** @param {OnViewEvent} event */
 function ovEventLabel(event){
   const status=ovEventStatus(event);
-  const label=status==='scheduled'?ovText('По расписанию','Selected dates'):status==='current'?ovText('Идёт сейчас','On now'):status==='upcoming'?ovText('Впереди','Coming up'):ovText('Архив','Archive');
+  const closed=status==='scheduled'&&ovDayOff(event,ovDays.get(ovOrigin(event))||NOW);
+  const label=closed?ovText('Сегодня выходной','Closed today'):status==='scheduled'?ovText('По расписанию','Selected dates'):status==='current'?ovText('Идёт сейчас','On now'):status==='upcoming'?ovText('Впереди','Coming up'):ovText('Архив','Archive');
   return `<span class="ov-badge ${status}">${label}</span>`;
 }
 /** @param {OnViewVenue} v */
@@ -293,6 +299,7 @@ function ovCalendar(el){
       <a class="ov-event-lens" href="#${ovEventLens(e)}">City Lens · ${t('Показать площадку','Show venue')} →</a>
       ${ovExtendWalk(v.venueId,e.id)}
       ${e.description.map(par=>`<p class="ov-blurb">${esc(t(...par))}</p>`).join('')}
+      ${ovDayOff(e,diary.day||ovDays.get(v.city)||NOW)?ovVisitWarning(v,diary.day||ovDays.get(v.city)||NOW):''}
       ${e.category==='exhibition'&&ovEventStatus(e)!=='ended'?`<p class="ov-history-note">${ovOpeningCaveat()}</p>`:''}
       ${e.sourceKind?`<p class="ov-history-note">${t('Сверка по разделу Exhibition History в карточке каждой работы. Отдельной страницы этой выставки в нашей подборке нет.','Verified against the Exhibition History section of each object record. This edition has no separate exhibition page.')}</p>`:''}
       ${e.workIds.length?`<details class="ov-artlist"><summary>${t('Связанные работы','Related works')} · ${e.workIds.length}</summary>${ovConnections(e)}</details>`:''}

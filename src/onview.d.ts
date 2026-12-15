@@ -82,6 +82,7 @@ interface OnViewMuseum extends OnViewIdentity {
 type OnViewItem = OnViewWork | OnViewMuseum
 interface OnViewVenue {
   outdoorStop?:OnViewText
+  calendar?:{checked:string,through:string,closedDates:string[]}
   lensIds?:string[]
   venueId:string
   city:string

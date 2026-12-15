@@ -296,9 +296,17 @@ function ovQuizRoute(ids){
     r.stops.every((id,i)=>ids[ids.indexOf(r.stops[0])+i]===id))
     .sort((a,b)=>b.stops.length-a.stops.length||ids.indexOf(a.stops[0])-ids.indexOf(b.stops[0]))[0];
 }
+// Apply only explicit day exceptions inside a checked window. A dated
+// performance or a special opening takes precedence over regular hours.
+const ovClosedDays=new Map(OV_VENUES.map(v=>[v.venueId,new Set(v.calendar?.closedDates)]));
+/** @param {OnViewEvent} e @param {string} day */
+function ovDayOff(e,day){
+  return e.category==='exhibition'&&e.from<e.to&&!e.sessionDates&&day>=e.from&&day<=e.to&&
+    !!ovClosedDays.get(e.venueId)?.has(day);
+}
 /** @param {OnViewEvent} event @param {string} day */
 function ovOnDay(event,day){
-  return event.from<=day&&event.to>=day&&!event.bySchedule&&(!event.sessionDates||event.sessionDates.includes(day));
+  return event.from<=day&&event.to>=day&&!event.bySchedule&&!ovDayOff(event,day)&&(!event.sessionDates||event.sessionDates.includes(day));
 }
 /** @param {string} venueId @param {string} day */
 function ovVisitOptions(venueId,day){
