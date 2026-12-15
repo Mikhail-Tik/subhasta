@@ -1833,6 +1833,40 @@ test('Petersburg winter listings separate a cast, city programme, rink schedule 
   assert.deepEqual(Object.keys(tour.starts),['2027-01-23','2027-01-30']);
   assert(!ovVisitOptions(tour.venueId,'2027-01-24').some(e=>e.id===tour.id));
 });
+test('two three-stop walks keep all four directed lines and check each comparison against its last source',()=>{
+  const {OV_WALKS,OV_QUIZZES,OV_EVENTS,OV_FOOT,OV_LINK_PATHS,ovSections,ovQuizRoute,ovWalkArrivals}=require('./check_onview');
+  const hash=line=>require('node:crypto').createHash('sha256').update(JSON.stringify(line)).digest('hex').slice(0,16);
+  const examples=[
+    ['msk-labels',['msk-pushkin-museum','msk-bulgakov-arbat','msk-scriabin'],['pushkin-japonism','msk-bulgakov-moscow','msk-sperling'],
+      ['f617d643d537e2cc','bae0d7dc0365ca71'],[1530,20]],
+    ['spb-last-scene',['spb-sheremetev-palace','spb-samoilov','spb-anna-nova'],['spb-dmitriev','spb-samoilov-visitor','spb-ozymandias'],
+      ['a3b1613621999376','a9d816c6bc4a9c8f'],[2021,27]]
+  ];
+  for(const [id,stops,events,hashes,totals] of examples){
+    assert.deepEqual([...OV_WALKS.find(w=>w.routeId===id).stops],stops);
+    assert.equal(ovQuizRoute(stops).routeId,id);
+    const legs=ovSections(stops);
+    assert.deepEqual(Array.from(legs,hash),hashes);
+    assert.deepEqual(legs[0].at(-1),legs[1][0]);
+    assert.deepEqual([0,1].map(j=>stops.slice(1).reduce((n,b,i)=>n+OV_FOOT[stops[i]][b][j],0)),totals);
+    stops.slice(1).forEach((b,i)=>assert(!OV_LINK_PATHS[stops[i]+'.'+b]));
+    OV_QUIZZES[id].forEach((q,i)=>{
+      assert.deepEqual(Array.from(q.extracts,t=>t[0]),Array.from(q.events));
+      assert.equal(q.events.at(-1),events[i]);
+      assert.equal(Math.max(...q.events.map(event=>stops.indexOf(OV_EVENTS.find(e=>e.id===event).venueId))),i);
+      if(q.events.length===1)assert(q.routeOnly);
+    });
+    const p={stops,when:'2026-12-27T14:00',subject:events[0],programmes:events.slice(1)};
+    const rows=ovWalkArrivals(p);
+    assert.deepEqual(Array.from(rows,r=>r.status),['within-hours',id==='msk-labels'?'within-hours':'before-start','within-hours']);
+    assert.equal(rows[2].minutes,totals[1]);
+    if(id==='spb-last-scene'){
+      assert.deepEqual(Array.from(rows[1].starts),['17:00']);
+      assert.equal(ovWalkArrivals({...p,when:'2026-12-26T14:00'})[1].status,'unconfirmed');
+    }
+  }
+});
+
 test('walk excerpts follow the event and are backed by a dated quotation',()=>{
   const {OV_QUIZZES,OV_EVENTS,validateWalks}=require('./check_onview');
   const text=require('node:fs').readFileSync(require('node:path').join(__dirname,'../audit/on-view/evidence/walk-extracts.csv'),'utf8');
@@ -1845,7 +1879,8 @@ test('walk excerpts follow the event and are backed by a dated quotation',()=>{
       count++;
     }
   }
-  assert.equal(count,16);
+  assert(count>=23);
+  assert.equal(count,text.trimEnd().split('\n').length-1);
   for(const bad of [[],[['fake','цитата','source']],[['nn-leger','цитата','']],[['nn-leger','<br>','line']]]){
     const edit=structuredClone(OV_QUIZZES);
     edit['nn-original'][0].extracts=bad;
