@@ -121,10 +121,13 @@ function ovEventLabel(event){
   return `<span class="ov-badge ${status}">${label}</span>`;
 }
 /** @param {OnViewVenue} v */
-function ovAddress(v,subject='',walk=true){
+function ovAddress(v,subject='',walk=true,preview=false){
   const t=ovText;
+  const event=subject&&ovEventIndex.get(subject);
+  const archive=event&&ovEventStatus(event)==='ended';
   return `<span class="ov-address" data-ov-venue="${v.venueId}">${esc(t(...v.address))}
-    ${walk?`<a class="ov-walk-link" href="#onview/plan/${v.venueId}${subject?'~'+subject:''}">${t('Начать прогулку здесь','Start a walk here')} →</a>`:''}</span>`;
+    ${walk?`<a class="ov-walk-link" href="#onview/plan/${v.venueId}${subject?'~'+subject:''}">${archive?t('Прогулка от места прошедшего события','Walk from this past event’s venue'):t('Начать прогулку здесь','Start a walk here')} →</a>`:''}
+    ${walk&&preview&&archive?ovWalkPreview(ovStart(v.venueId+'~'+subject)):''}</span>`;
 }
 // Programme terms have their own source. A session calendar or a
 // building entrance cannot substitute for the programme document.
@@ -141,8 +144,19 @@ function ovDoor(e,day){
   const source=day&&e.startUrls?.[day]||e.url;
   return `<small class="ov-door">${esc(ovText(...e.entrance))} ${ovSource(source,ovText('Указания организатора →','Organiser’s entrance details →'))}</small>`;
 }
+// Focus only on a routed entry. Search, language and timer refreshes can
+// render this calendar again without moving the reader to a different control.
+/** @type {'heading'|'walk'|'submit'|undefined} */
+let ovEventFocus;
+/** @type {{event:OnViewEvent,path:string}|undefined} */
+let ovWalkBackToEvent;
 /** @param {string} [path] */
 function ovOpen(path=''){
+  ovEventFocus=undefined;
+  const back=ovWalkBackToEvent;
+  const fromLink=back?.path===path&&back.event===ovDiary.event&&
+    !ovTrip.invite&&ovTrip.plan?.subject===back.event.id;
+  if(back&&path!=='plan/'+back.event.venueId+'~'+back.event.id)ovWalkBackToEvent=undefined;
   const fromDay=ovDayDraft?.back===path&&ovDayDraft.event===ovDiary.event&&
     !ovTrip.invite&&ovTrip.plan?.subject===ovDayDraft.event.id;
   ovOpenPair(path);
@@ -160,7 +174,10 @@ function ovOpen(path=''){
     return;
   }
   if(layer==='events'||layer==='russia'){
-    if(layer==='events'&&fromDay){ovState.calendar=true;return;}
+    if(layer==='events'&&(fromLink||fromDay)){
+      ovEventFocus=fromLink?'walk':'submit';
+      ovState.calendar=true;return;
+    }
     // Returning from this event's own viewfinder keeps the visitor's filters
     // in the current tab. The public event URL contains no search terms.
     if(layer==='events'&&ovSourceReturn&&ovDiary.event?.id===ovSourceReturn&&
@@ -172,6 +189,7 @@ function ovOpen(path=''){
     if(layer==='events'&&slug){
       const entry=OV_EVENTS.find(e=>e.id===slug);
       if(entry){
+        if(ovSourceReturn!==entry.id)ovEventFocus='heading';
         ovState.calendar=true;
         Object.assign(ovDiary,{event:entry,direct:true,live:false,city:ovOrigin(entry),category:'all',venue:''});
         return;
@@ -527,9 +545,44 @@ function ovBindNext(el,matches,choose){
 
 /** @type {WeakMap<OnViewEvent,string>} */
 const ovProgramTerms=new WeakMap();
+// The site shell settles its own heading and scroll after rendering. A
+// later navigation, a new selection or a focused control wins over this jump.
+/** @param {HTMLElement} el */
+function ovRevealEvent(el){
+  const intent=ovEventFocus,selected=ovDiary.event;
+  ovEventFocus=undefined;
+  if(!intent||!selected)return;
+  // A masthead control can retain focus from the previous hash.
+  const previous=document.activeElement?.closest('.mast button');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(!ovState.calendar||ovDiary.event!==selected)return;
+    const story=$('.ov-calendar .ov-story',el);
+    if(!story?.getClientRects().length)return;
+    const panel=$('#ov-feature',story),title=$('h2',panel),walk=$('.ov-walk-link',panel);
+    const target=(intent==='walk'?walk:intent==='submit'?$('#ov-day-plan button[type=submit]',panel):title)||title;
+    if(!target)return;
+    const active=document.activeElement;
+    if(active&&active!==previous&&active!==document.body&&active!==$('.ov-head h1',el)&&active!==target)return;
+    focusEl(target);
+    const top=(document.querySelector('.mast')?.getBoundingClientRect().bottom||0)+8;
+    const end=(target===title&&walk?walk:target).getBoundingClientRect().bottom;
+    if(story.getBoundingClientRect().top>=top&&end<=innerHeight-12)return;
+    const anchor=[story,panel].find(n=>end-n.getBoundingClientRect().top<=innerHeight-top-20);
+    (anchor||target).scrollIntoView({behavior:'instant',block:anchor||target===title?'start':'center'});
+  }));
+}
 /** @param {HTMLElement} el */
 function ovCalendar(el){
   const t=ovText,diary=ovDiary;
+  // The initial language pack can arrive after the first paint. Preserve
+  // the active control across that redraw, never override a manual switch.
+  const prior=el.querySelector('#ov-feature :focus');
+  if(prior&&diary.event&&!ovEventFocus){
+    if(prior.matches('h2'))ovEventFocus='heading';
+    if(prior.matches('.ov-walk-link'))ovEventFocus='walk';
+    if(prior.matches('#ov-day-plan button[type=submit]'))ovEventFocus='submit';
+  }
+  const editing=el.querySelector('#ov-event-search:focus');
   const cities=[...new Set(OV_EVENTS.map(ovOrigin))].sort((a,b)=>ovCity(a).localeCompare(ovCity(b),L10N.lang));
   el.innerHTML=ovHeader()+`<div class="ov-controls">${ovCities(diary.city)}
     <select id="ov-event-city" aria-label="${t('Город события','Event city')}">
@@ -584,8 +637,8 @@ function ovCalendar(el){
     const visit=diary.day||ovDays.get(v.city)||NOW;
     const starts=ovDayStarts(e,diary.day);
     const period=starts?ovDate(diary.day):ovPeriod(e);
-    panel.innerHTML=`<p class="ov-dates">${ovEventLabel(e)} · ${period}</p>
-      <h2>${esc(t(...e.title))}</h2><h3>${esc(ovVenueName(v))}</h3>${ovAddress(v,e.id,!starts)}
+    panel.innerHTML=`<p id="ov-programme-dates" class="ov-dates">${ovEventLabel(e)} · ${period}</p>
+      <h2 tabindex="-1" aria-describedby="ov-programme-dates ov-programme-venue">${esc(t(...e.title))}</h2><h3 id="ov-programme-venue">${esc(ovVenueName(v))}</h3>${ovAddress(v,e.id,!starts,true)}
       ${ovProgrammeTerms(e,true)}
       ${starts?ovDayPanel(e,diary.day,starts):''}
       ${ovCastList(e,diary.day)}
@@ -604,6 +657,11 @@ function ovCalendar(el){
       ${ovShowPair(e)}
       ${e.workIds.length?`<details class="ov-artlist"><summary>${t('Связанные работы','Related works')} · ${e.workIds.length}</summary>${ovConnections(e)}</details>`:''}
       <div class="ov-end">${ovProgrammeSource(e,t('У организатора →','Organiser’s page →'))}${e.dateUrl?ovSource(e.dateUrl,e.sourceKind?t('Реестр MoMA · № 1048, CSV →','MoMA register · 1048, CSV →'):t('Афиша с датами →','Schedule →')):''}<time datetime="${e.checked}">${ovChecked(e)}</time></div>`;
+    const walk=$('.ov-walk-link',panel);
+    if(walk)walk.onclick=ev=>{
+      if(ev.defaultPrevented||ev.button||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;
+      ovWalkBackToEvent={event:e,path:ovHash().slice('onview/'.length)};
+    };
     ovLensShortcut(panel,e.id);
     ovBindDayPlan(panel);
   }
@@ -683,6 +741,16 @@ function ovCalendar(el){
   });
   ovScene=ovMakeGlobe($('.ov-map',el),OV_EVENTS,name=>focusCity(name===diary.city?'':name));
   refresh();
+  if(!ovEventFocus&&editing instanceof HTMLInputElement&&editing.value===query.value){
+    focusEl(query);
+    query.setSelectionRange(editing.selectionStart,editing.selectionEnd);
+    requestAnimationFrame(()=>{
+      if(document.activeElement!==query)return;
+      const box=query.getBoundingClientRect();
+      if(box.top<(document.querySelector('.mast')?.getBoundingClientRect().bottom||0)||box.bottom>innerHeight)
+        query.scrollIntoView({behavior:'instant',block:'center'});
+    });
+  }else ovRevealEvent(el);
 }
 
 /** @param {OnViewEvent} e @param {string} primary */
@@ -778,7 +846,8 @@ function ovMuseumRecord(el,w){
       <p class="ov-caption">${esc(ovArtist(w))} · ${esc(ovYear(w))}</p>
       <h1>${esc(ovTitle(w))}</h1><p class="ov-medium">${esc(t(...w.medium))} · ${esc(ovSize(w))}${m.inventory?' · '+t('Инв. ','Inv. ')+esc(m.inventory):''}</p>
       ${ovSizeNote(w)}
-      ${site?`<a class="ov-work-lens" href="#${ovVenueLens(ovVenue(site))}/work/${w.id}">City Lens · ${exhibition?t('Адрес показа','Display venue'):t('Адрес собрания','Collection venue')} →</a>`:''}
+      <div class="ow-entry-line">${ovWalkJump()}
+      ${site?`<a class="ov-work-lens" href="#${ovVenueLens(ovVenue(site))}/work/${w.id}">City Lens · ${exhibition?t('Адрес показа','Display venue'):t('Адрес собрания','Collection venue')} →</a>`:''}</div>
     </header>
     <div class="ov-diptych">
       <div class="ov-object">${ovFrame(w)}${ovCredit(w,true)}</div>

@@ -1,6 +1,8 @@
 /* Field notes and invitations reuse the paper and engraved plate colours. */
 .ov-walk-link{display:block;width:fit-content;margin:6px 0 12px;font:500 14px/1.5 var(--ui);color:var(--gilt);text-underline-offset:4px}
 .ov-calendar .ov-walk-link{color:var(--ov-brass)}
+#ov-feature .ov-address .ov-walk-link{display:flex;align-items:center;min-height:44px;margin:0}
+.ov-calendar #ov-feature h2:focus-visible{outline:2px solid var(--ov-brass);outline-offset:3px}
 .ov-head .ov-modes button{white-space:normal;justify-content:center;min-height:42px;padding-inline:12px}
 .ov-head .ov-modes svg{flex:none}
 .ow{font:16px/1.45 var(--read)}
@@ -284,7 +286,17 @@
 .ow-pair-time[data-risk]{border-color:var(--gilt);color:var(--ink)}
 .ow-pair-time[data-risk] time{font-weight:bold}
 .ow-pair-time a{font:inherit;padding:0;text-decoration:underline}
-.ow-origins{border-block:1px solid var(--rule2);padding-block:20px;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ow-entry-line{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px}
+.ow-entry-toggle{min-height:44px;padding:8px 0;color:var(--gilt);font:500 16px/1.35 var(--ui);text-decoration:underline;text-underline-offset:4px}
+.ow-leg-preview{display:grid;gap:4px;margin-top:8px;font:15px/1.4 var(--ui);overflow-wrap:anywhere}
+.ow-leg-preview>span:nth-child(2){font-variant-numeric:tabular-nums}
+.ow-origins [data-start-kind]{min-width:0;overflow-wrap:anywhere}
+.ow-origins [data-start-kind] .ov-walk-link{min-height:44px;box-sizing:border-box;text-wrap:balance}
+.ow-origins [data-start-kind]+[data-start-kind]{border-left:1px solid var(--rule2);padding-left:20px}
+@media(max-width:720px){
+  .ow-origins [data-start-kind]+[data-start-kind]{border-left:0;border-top:1px solid var(--rule2);padding:12px 0 0}
+}
+.ow-origins{border-block:1px solid var(--rule2);padding-block:20px;margin-bottom:20px;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .ow-origins>*:not([data-start-kind]),.ow-origins [data-start-kind]:only-of-type{grid-column:1/-1}
 .ow-origins small{font:15px/1.45 var(--ui);color:var(--ink2)}
 .ow-origins .ov-walk-link{margin:0;font:21px/1.4 var(--read);padding:6px 0}

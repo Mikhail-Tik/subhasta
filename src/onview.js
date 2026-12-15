@@ -558,6 +558,7 @@ function ovRecord(el,w){
       ${ovBadge(w)}</div>
       <p class="ov-caption">${esc(ovArtist(w))} · ${esc(ovYear(w))}</p>
       <h1>${esc(ovTitle(w))}</h1><p class="ov-medium">${esc(t(...w.medium))} · ${esc(ovSize(w))}</p>
+      ${ovWalkJump()}
     </header>
     <div class="ov-diptych">
       <div class="ov-object">${ovFrame(w)}${ovCredit(w,true)}</div>
@@ -610,6 +611,7 @@ function renderOnView(){
   else if(ovState.work?.collection)ovMuseumRecord(el,ovState.work);
   else if(ovState.work)ovRecord(el,ovState.work);
   else ovCatalogue(el);
-  const record=list&&$('#ov-record',el);
-  if(record&&typeof WeakRef==='function')ovPreviousList.set(record,new WeakRef(list));
+  const record=$('#ov-record',el);
+  if(record)ovBindWalkJump(record);
+  if(list&&record&&typeof WeakRef==='function')ovPreviousList.set(record,new WeakRef(list));
 }

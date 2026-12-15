@@ -107,3 +107,62 @@ test('catalogue and field note respect local closure days while retaining exhibi
     L10N.lang=lang;
   }
 });
+
+test('every museum record offers distinct starts with the same subject, traceable source and walking time',t=>{
+  const api=vm.runInContext('({ovMuseumStarts,ovWorkWalk,ovEncode,ovDecode,ovDistance,OV_FOOT,OV_COLLECTION_OWNERS})',site);
+  let dual=0,cross=0,theme=0;
+  for(const w of ov.OV_COLLECTION){
+    const items=api.ovMuseumStarts(w),html=api.ovWorkWalk(w),gallery=w.show?.venueId,m=w.collection;
+    const home=m.venueId||api.OV_COLLECTION_OWNERS[m.institutionId].routeId;
+    const starts=[...new Set([gallery,ov.ovStart(home+'~'+w.id).stops[0]].filter(Boolean))];
+    assert.deepEqual(Array.from(items,r=>r.plan.stops[0]),starts,w.id);
+    assert.equal(items[0].key,gallery||home,w.id);
+    if(items.length===2)dual++;
+    if(new Set(starts.map(id=>ov.ovVenue(id).city)).size===2)cross++;
+    for(const {key,kind,plan} of items){
+      if(kind==='theme'){
+        theme++;assert.equal(m.venueId,undefined);assert.equal(key,home);
+        assert.equal(ov.ovFieldMuseum(w.id,plan.stops[0]),undefined);
+      }
+      if(kind==='collection')assert.equal(key,m.venueId);
+      if(kind==='show')assert.equal(key,gallery);
+      assert.equal(api.ovDecode(api.ovEncode(plan)).subject,w.id);
+      assert.equal(plan.when,'');
+      assert(html.includes('href="#onview/plan/'+key+'~'+w.id+'"'));
+      assert(html.includes(site.esc(kind==='show'?w.show.url:m.url)));
+      assert(html.includes(api.ovDistance(plan)));
+      for(const [i,b] of plan.stops.slice(1).entries())assert(api.OV_FOOT[plan.stops[i]][b][1]>0);
+    }
+  }
+  assert(dual>=138&&cross>=58&&theme>=320);
+  t.diagnostic(dual+' dual, '+cross+' different cities, '+theme+' institution routes');
+});
+test('archive actions retain the subject without scheduling a past session or assuming admission',()=>{
+  const api=vm.runInContext('({OV_EVENTS,ovAddress,ovEventStatus,ovSubject,ovDays,ovWorkWalk,ovProgramLines,ovReplyText})',site);
+  const e=api.OV_EVENTS.find(e=>e.id==='exhibition-hockney-pool'),id=e.venueId;
+  const old=L10N.lang,prior=api.ovDays.get('Saint Petersburg');
+  try{
+    for(const lang of ['ru','en']){
+      L10N.lang=lang;
+      const html=api.ovAddress(ov.ovVenue(id),e.id,true,true);
+      assert.match(html,lang==='ru'?/прошедшего события/:/past event/);
+      assert(html.includes('href="#onview/plan/'+id+'~'+e.id+'"'));
+      const plan=ov.ovStart(id+'~'+e.id);
+      assert.equal(plan.when,'');assert.equal(plan.sessionChoice,undefined);
+      assert.match(api.ovSubject(plan),lang==='ru'?/Событие завершилось/:/This event has ended/);
+      const invite=api.ovProgramLines(plan).join(' ');
+      assert.match(invite,lang==='ru'?/Прошедшее событие/:/Past event/);
+      assert.doesNotMatch(invite,/билеты|tickets/);
+      assert.match(api.ovReplyText(plan),lang==='ru'?/Архив/:/Past event/);
+      assert.doesNotMatch(api.ovAddress(ov.ovVenue(id),e.id,false,true),/ow-leg-preview|ov-walk-link/);
+      api.ovDays.set('Saint Petersburg','2026-12-15');
+      const work=ov.ovWorks.get('ru-kustodiev-mirror');
+      assert.match(api.ovWorkWalk(work),/ov-day-off/);
+      api.ovDays.set('Saint Petersburg','2026-12-16');
+      assert.doesNotMatch(api.ovWorkWalk(work),/ov-day-off/);
+    }
+  }finally{
+    L10N.lang=old;
+    if(prior)api.ovDays.set('Saint Petersburg',prior);else api.ovDays.delete('Saint Petersburg');
+  }
+});
