@@ -364,6 +364,12 @@ async function audit(){
     await p.waitForSelector(section+'[open]');
     assert.deepEqual(await p.evaluate(async()=>(
       await axe.run({include:['#v-onview']},{runOnly:['heading-order']})).violations.map(v=>v.id)),[]);
+    await p.setViewportSize({width:320,height:680});
+    await p.goto(url+'lens/moscow/art/msk-pushkin-gallery/event/pushkin-food');
+    await p.waitForSelector('#ol-jump:only-child');
+    await click('#ol-jump');
+    await p.waitForFunction(()=>document.activeElement.id==='ol-heading'&&document.querySelector('#ol-street').getBoundingClientRect().bottom<innerHeight);
+    assert(p.url().endsWith('/event/pushkin-food'));
     const guest='join/spb-bdt-fontanka.spb-marina-gisich.spb-mariinsky.spb-new-holland~books~5~2026-12-26T13:00~~p1:spb-bdt-happiness.gisich-ragimov-dream.spb-zifergauz';
     await p.goto(url+guest);
     await click('.ol-enter');

@@ -575,7 +575,8 @@ function ovInset(ids,selected,live,route=false){
   });
   return `<svg viewBox="0 0 300 ${height}" class="ov-inset${dense?' ov-dense':''}" role="img" aria-label="${ovText('Схема площадок, север сверху','Venue map, north up')}">
     <path class="ov-grid" d="M0 42.5H300M0 85H300M0 127.5H300M75 0V${height}M150 0V${height}M225 0V${height}"/>
-    <path d="M283 29v-17l-4 6m4-6 4 6M12 ${height-21}v5h${k*scale}v-5" stroke="currentColor" fill="none"/>
-    <text x="283" y="41">N</text><text x="${38+k*scale}" y="${height-13}">${ovText(String(scale).replace('.',',')+' км',scale+' km')}</text>
+    <path d="M283 29v-17l-4 6m4-6 4 6" stroke="currentColor" fill="none"/>
+    <path class="ov-ruler" d="M12 ${height-21}v5h${k*scale}v-5" stroke="currentColor" fill="none"/>
+    <text x="283" y="41">N</text><text class="ov-scale" x="${21+k*scale}" y="${height-13}">${ovLength(scale*1000)}</text>
     ${trail}${leaders.join('')}${labels.join('')}</svg>`;
 }

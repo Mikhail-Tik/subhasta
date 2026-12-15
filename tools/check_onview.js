@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const source = ['data_onview.js','data_onview_museums.js','data_onview_walks.js','data_onview_foot.js','data_onview_people.js'].map(f=>fs.readFileSync(path.join(__dirname,'../src',f),'utf8')).join('\n');
-const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION_OWNERS, OV_COLLECTION, OV_EVENTS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt, ovICalLine,ovInstants,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,OV_ROLE_DECKS,ovVisitOptions,OV_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES, OV_LENSES, OV_WALKS, OV_FOOT } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION_OWNERS, OV_COLLECTION, OV_EVENTS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt,ovICalLine,ovInstants,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,OV_ROLE_DECKS,ovVisitOptions,OV_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_LENSES,OV_WALKS,OV_FOOT})',{TextEncoder});
+const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION_OWNERS, OV_COLLECTION, OV_EVENTS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt, ovICalLine,ovInstants,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,OV_ROLE_DECKS,ovVisitOptions,OV_PATHS,OV_LINK_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES, OV_LENSES, OV_WALKS, OV_FOOT } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION_OWNERS, OV_COLLECTION, OV_EVENTS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt,ovICalLine,ovInstants,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,OV_ROLE_DECKS,ovVisitOptions,OV_PATHS,OV_LINK_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_LENSES,OV_WALKS,OV_FOOT})',{TextEncoder});
 
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s))
@@ -369,11 +369,17 @@ function validateWalks(routes=OV_WALKS,lenses=OV_LENSES,foot=OV_FOOT,quizzes=OV_
     assert(r.stops.every((s,i)=>buildings.has(s)&&(!i||foot[r.stops[i-1]][s])),'missing walking leg');
   }
 }
-function validatePaths(paths=OV_PATHS){
+function validatePaths(paths=OV_PATHS,links=OV_LINK_PATHS){
   const distance=([lon,lat],[x,y])=>Math.hypot((lon-x)*Math.cos((lat+y)*Math.PI/360),lat-y)*111195;
   assert.equal(Object.keys(paths).length,OV_WALKS.length,'one street path per itinerary');
-  for(const {routeId,stops} of OV_WALKS){
-    const {line,via}=paths[routeId]||{};
+  const included=new Set(OV_WALKS.flatMap(r=>r.stops.slice(1).map((v,i)=>r.stops[i]+'.'+v)));
+  const extra=Object.keys(links).map(routeId=>{
+    const stops=routeId.split('.');
+    assert(stops.length===2&&!included.has(routeId)&&OV_FOOT[stops[0]]?.[stops[1]],'invalid additional walking leg');
+    return {routeId,stops};
+  });
+  for(const {routeId,stops} of [...OV_WALKS,...extra]){
+    const {line,via}=paths[routeId]||links[routeId]||{};
     assert(line&&via&&via.length===stops.length&&via[0]===0&&via.at(-1)===line.length-1,'path endpoints '+routeId);
     assert(line.every(p=>p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90),'invalid path vertex');
     for(let i=0;i<stops.length;i++){
@@ -459,4 +465,4 @@ if (require.main === module) {
   console.log('ON VIEW · '+ON_VIEW.length+' lots, '+OV_COLLECTION.length+' collection records, '+OV_EVENTS.length+' events, '+OV_VENUES.length+' venues checked');
 }
 module.exports = {validateRoles,validateListingQuestions,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,OV_ROLE_DECKS,ovVisitOptions,validatePeople,ovICalLine,ovInstants,validatePaths,validateWalks,validateMuseums,validate,ovDimensions,ovStatusAt,ovVenueDay,
-  ...structuredClone({ON_VIEW,ON_VIEW_PILOT,ON_VIEW_PLACES,OV_VENUES,OV_COLLECTION_OWNERS,OV_COLLECTION,OV_EVENTS,OV_PEOPLE,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_PATHS,OV_LENSES,OV_WALKS,OV_FOOT})};
+  ...structuredClone({ON_VIEW,ON_VIEW_PILOT,ON_VIEW_PLACES,OV_VENUES,OV_COLLECTION_OWNERS,OV_COLLECTION,OV_EVENTS,OV_PEOPLE,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_PATHS,OV_LINK_PATHS,OV_LENSES,OV_WALKS,OV_FOOT})};

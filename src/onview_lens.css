@@ -125,3 +125,5 @@
  #ol-reference{font-size:13px}
  .ol-stage:has(#ol-leg:not(:empty)) .ol-radar svg{height:clamp(116px,19vh,158px)}
 }
+
+@media(min-width:801px){#ol-route:has(#ol-jump:only-child){display:none}}

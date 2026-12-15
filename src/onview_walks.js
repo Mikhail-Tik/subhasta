@@ -645,7 +645,12 @@ function ovWalkView(el,p){
         }
         plans.set(tag,draft);
         return `<article class="ow-pair">
-          <div class="ow-row">${esc(ovLeg(leg))}</div>
+          <div class="ow-row ow-option-leg">${esc(ovLeg(leg))}
+            ${ovSections(ids)[0]?`<details><summary>${t('Путь по улицам','Street route')}</summary>
+              <div class="ow-chart">${ovInset(ids,ids[0],new Set(ids),true)}
+                <div class="ow-row">${t('Пунктир до здания','Dotted line to venue')} ${ovSource('https://www.openstreetmap.org/copyright','OSRM · © OpenStreetMap')}</div>
+              </div></details>`:`<small>${t('Без уличного трека','Street route unavailable')}</small>`}
+          </div>
           ${ids.map((id,i)=>{
             const active=ovStopProgramme(draft,id);
             const entries=ovVisitOptions(id,visit);

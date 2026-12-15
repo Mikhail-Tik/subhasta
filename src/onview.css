@@ -328,6 +328,7 @@
 #ov-buildings>div>small span{margin-left:9px;color:var(--verd)}
 .ov-inset{display:block;margin-top:10px;width:100%;max-width:300px;background:var(--paper2);color:var(--ink2)}
 .ov-inset text{pointer-events:none;font:12px var(--mono);fill:currentColor;text-anchor:middle}
+.ov-inset text.ov-scale{text-anchor:start;text-transform:none;letter-spacing:0}
 .ov-grid{fill:none;stroke:var(--rule);stroke-width:.7}
 .ov-locator{stroke:currentColor;fill:var(--paper)}
 .ov-inset .live{color:var(--verd)}

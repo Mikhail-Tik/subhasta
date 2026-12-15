@@ -497,8 +497,8 @@ function ovFieldView(el){
     });
     const bar=$('#ol-route',el);$('#ol-tip',el).textContent='';
     bar.innerHTML=s.route?`<a href="#onview/${s.guest?'join':'walk'}/${ovEncode(s.route)}" >← ${esc(ovWalkTitle(s.route))}</a><button>${t('Показать весь город','Explore the city')}</button>`:'';
-    if(s.route){
-      $('button',bar).onclick=()=>{s.route=undefined;s.guest=false;changeLens(s.lensId);};
+    if(s.route)$('button',bar).onclick=()=>{s.route=undefined;s.guest=false;changeLens(s.lensId);};
+    if(local.length){
       bar.insertAdjacentHTML('beforeend',`<button id="ol-jump">${t('К визиру','Viewfinder')} ↓</button>`);
       $('#ol-jump',bar).onclick=()=>{focusEl(slider);scrollToEl($('.ol-scope',el));};
     }

@@ -785,3 +785,26 @@ test('Met exhibition histories stay object-specific and future checklists are no
     rejectMutation(d=>d.events.find(e=>e.id===id).from='2001-01-01');
   }
 });
+
+test('winter suggestions use measured street lines without inferring a reverse path',()=>{
+  const {ovFriendPairs,OV_LENSES,ovSections,OV_LINK_PATHS,OV_PATHS,validatePaths}=require('./check_onview');
+  let sample=0;
+  const distinct=new Set();
+  for(const city of ['Moscow','Saint Petersburg','Kazan','Nizhny Novgorod']){
+    for(const a of OV_LENSES)for(const b of OV_LENSES){
+      const {pairs}=ovFriendPairs(city,a.lensId,b.lensId,'2026-12-26',30);
+      for(const pair of pairs.filter(p=>p.coverage===2)){
+        sample++;
+        distinct.add(pair.stops.join('.'));
+        assert(ovSections(pair.stops)[0]?.length>=2,pair.stops.join('.'));
+      }
+    }
+  }
+  assert(sample>=160&&distinct.size>=44);
+  const key='spb-bdt-fontanka.spb-theatre-museum';
+  const changed=structuredClone(OV_LINK_PATHS);
+  assert.deepEqual(structuredClone(ovSections(key.split('.'))[0]),changed[key].line);
+  changed[key].line.reverse();
+  assert.throws(()=>validatePaths(OV_PATHS,changed),/off-site/);
+  assert.throws(()=>validatePaths(OV_PATHS,{...OV_LINK_PATHS,'unknown.venue':changed[key]}),/additional walking leg/);
+});

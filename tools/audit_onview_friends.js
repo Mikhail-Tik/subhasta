@@ -107,6 +107,45 @@ async function audit(){
     await date('2026-12-26');
     assert.equal(await card.locator('.ow-omitted').count(),0);
     assert.match(await draft.getAttribute('href'),/msk-berezovsky-pupils/);
+    // All three suggested pairs can be compared before the host leaves the current plan.
+    for(const id of ['msk-tretyakov-lavrushinsky.msk-tretyakov-engineering','spb-rusmuseum-mikhailovsky.spb-rusmuseum-benois','kzn-hermitage.kzn-khazine','nn-art-xx.nn-gorky-drama']){
+      const url=base.replace('/plan/','/walk/')+id+'~art~4~2026-12-26T12:00~';
+      await page.goto(url);
+      await page.waitForFunction(key=>document.querySelector('.ol-enter')?.getAttribute('href')?.includes(key),id);
+      const pane=page.locator('.ow-find').first();
+      await pane.locator('summary').first().click();
+      await page.click('[data-find=friends]');
+      await page.selectOption('#ow-first','art');
+      await page.selectOption('#ow-second','art');
+      await page.click('[data-budget="30"]');
+      const previews=page.locator('.ow-option-leg details');
+      assert.equal(await previews.count(),3);
+      const links=()=>pane.locator('[data-friend-pair]').evaluateAll(rows=>rows.map(a=>a.hash));
+      const before=await links();
+      for(const item of await previews.all()){
+        await item.locator('summary').click();
+        assert.equal(await item.locator('.ow-trail').count(),1);
+        assert.equal(await item.locator('.ow-guide').count(),0);
+        const scale=item.locator('.ov-scale');
+        assert.match(await scale.textContent(),/^\d+ [мm]$/);
+        assert(await scale.evaluate(el=>{
+          const line=el.ownerSVGElement.querySelector('.ov-ruler').getBBox();
+          return el.getBBox().x>line.x+line.width+4;
+        }));
+        assert.equal(await item.locator('[data-ov-marker]').count(),2);
+      }
+      assert.deepEqual(await links(),before);
+      assert.equal(page.url(),url);
+      for(const [width,height] of sizes){
+        await page.setViewportSize({width,height});
+        assert(await previews.evaluateAll(rows=>rows.every(el=>el.scrollWidth<=el.clientWidth+1&&
+          el.getBoundingClientRect().right<=innerWidth+1)));
+      }
+      await page.setViewportSize({width:1440,height:1900});
+      const defects=await page.evaluate(async()=>(await axe.run({include:['.ow-find[open]']})).violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>[v.id,v.nodes[0].target]));
+      assert.deepEqual(defects,[]);
+      if(process.env.OV_SHOTS)await pane.screenshot({path:process.env.OV_SHOTS+'/streets-'+id.slice(0,3).replace('-','')+'.jpg',quality:91});
+    }
     assert.deepEqual(errors,[]);
     console.log('PASS · '+count+' two-interest layouts, Moscow and Saint Petersburg, RU/EN, both themes, axe');
   }finally{await browser.close();}

@@ -238,3 +238,10 @@
 .ow .ow-pages button{font:23px/1 var(--ui);min-width:46px;min-height:46px;padding:5px 12px;text-align:center;scroll-margin-top:100px;border:1px solid var(--rule2);color:var(--gilt)}
 .ow .ow-pages button:disabled{opacity:.45;cursor:default}
 .ow .ow-pages button:focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
+
+.ow-option-leg{display:block}
+.ow-option-leg summary,.ow-option-leg small{color:var(--gilt);font:15px/1.4 var(--ui);letter-spacing:0;text-transform:none}
+.ow-option-leg summary{cursor:pointer;padding:8px 0 5px}
+.ow-option-leg .ow-chart{padding:10px;max-width:520px;margin-inline:auto}
+.ow-option-leg .ow-chart .ow-row{flex-wrap:wrap;gap:4px}
+.ow-option-leg .ow-chart a{color:var(--ov-brass);padding:5px 0;font-size:12px;text-transform:none;letter-spacing:0}
