@@ -1449,3 +1449,20 @@ test('Carnavalet evening talks use the Orangerie door on rue Payenne, independen
   }
 });
 require('./test_onview_field_works');
+
+test('regional listings and London talks distinguish reception from performance time',()=>{
+  const {ovArrivalCheck}=require('./check_onview');
+  for(const [id,day,time] of [
+    ['yar-film-music','2026-12-31','18:30'],
+    ['london-dickens-hawksley','2026-12-23','17:15'],
+    ['kzn-butterfly','2026-12-16','18:00']
+  ]){
+    const e=events.find(e=>e.id===id),v=venues.find(v=>v.venueId===e.venueId);
+    assert.equal(ovArrivalCheck(v,day,time,e).status,'at-start');
+    assert.equal(ovArrivalCheck(v,day,time.slice(0,3)+'00',e).status,time.endsWith('00')?'at-start':'before-start');
+  }
+  const e=events.find(e=>e.id==='ekb-snow-queen'),v=venues.find(v=>v.venueId===e.venueId);
+  const day='2026-12-20';
+  assert.equal(ovArrivalCheck(v,day,'12:00',e).status,'before-start');
+  assert.equal(ovArrivalCheck(v,day,'12:00',e,day+'T11:00').status,'after-start');
+});

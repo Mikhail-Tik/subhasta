@@ -39251,7 +39251,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-17": [
+        "19:30"
+      ]
+    }
   },
   {
     "id": "sovcom-auction-203",
@@ -39323,7 +39328,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-11": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "meyerhold-masquerade-lecture",
@@ -39347,7 +39357,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-16": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "night-at-manege-2026",
@@ -41616,7 +41631,19 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://electrotheatre.ru/playbill/?month=2026-12#day-2026-12-03"
+    "dateUrl": "https://electrotheatre.ru/playbill/?month=2026-12#day-2026-12-03",
+    "starts": {
+      "2026-12-03": [
+        "19:00"
+      ],
+      "2026-12-04": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-03": "https://electrotheatre.ru/playbill/?month=2026-12#day-2026-12-03",
+      "2026-12-04": "https://electrotheatre.ru/playbill/?month=2026-12#day-2026-12-03"
+    }
   },
   {
     "id": "msk-ostrovsky-cat",
@@ -41641,7 +41668,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://electrotheatre.ru/playbill/?month=2026-12#day-2026-12-06"
+    "dateUrl": "https://electrotheatre.ru/playbill/?month=2026-12#day-2026-12-06",
+    "starts": {
+      "2026-12-06": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-06": "https://electrotheatre.ru/playbill/?month=2026-12#day-2026-12-06"
+    }
   },
   {
     "id": "msk-mother-and-me",
@@ -41666,7 +41701,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://electrotheatre.ru/playbill/?month=2026-12#day-2026-12-12"
+    "dateUrl": "https://electrotheatre.ru/playbill/?month=2026-12#day-2026-12-12",
+    "starts": {
+      "2026-12-12": [
+        "20:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-12": "https://electrotheatre.ru/playbill/?month=2026-12#day-2026-12-12"
+    }
   },
   {
     "id": "msk-idiotology",
@@ -48681,7 +48724,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "11:00"
+      ]
+    }
   },
   {
     "id": "nn-tsarskoye-selo",
@@ -48802,7 +48850,12 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://drama.nnov.ru/anonsy/cpart-1249"
+    "dateUrl": "https://drama.nnov.ru/anonsy/cpart-1249",
+    "starts": {
+      "2026-12-16": [
+        "18:30"
+      ]
+    }
   },
   {
     "id": "nn-island",
@@ -48827,7 +48880,12 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://drama.nnov.ru/anonsy/cpart-1249"
+    "dateUrl": "https://drama.nnov.ru/anonsy/cpart-1249",
+    "starts": {
+      "2026-12-17": [
+        "18:30"
+      ]
+    }
   },
   {
     "id": "nn-wife",
@@ -48852,7 +48910,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://drama.nnov.ru/anonsy/cpart-1249"
+    "dateUrl": "https://drama.nnov.ru/anonsy/cpart-1249",
+    "starts": {
+      "2026-12-18": [
+        "18:30"
+      ],
+      "2026-12-19": [
+        "11:00"
+      ]
+    }
   },
   {
     "id": "nn-angel",
@@ -48877,7 +48943,12 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://drama.nnov.ru/anonsy/cpart-1249"
+    "dateUrl": "https://drama.nnov.ru/anonsy/cpart-1249",
+    "starts": {
+      "2026-12-19": [
+        "18:30"
+      ]
+    }
   },
   {
     "id": "nn-three-sisters",
@@ -48902,7 +48973,12 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://drama.nnov.ru/anonsy/cpart-1249"
+    "dateUrl": "https://drama.nnov.ru/anonsy/cpart-1249",
+    "starts": {
+      "2026-12-20": [
+        "18:30"
+      ]
+    }
   },
   {
     "id": "kzn-nicholas",
@@ -49049,7 +49125,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-16": [
+        "18:00"
+      ]
+    }
   },
   {
     "id": "kzn-caucasus",
@@ -49073,7 +49154,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-17": [
+        "18:30"
+      ]
+    }
   },
   {
     "id": "kzn-masked-ball",
@@ -49097,7 +49183,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-30": [
+        "18:00"
+      ]
+    }
   },
   {
     "id": "kzn-trovatore",
@@ -49121,7 +49212,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-02-10": [
+        "18:00"
+      ]
+    }
   },
   {
     "id": "kzn-tosca",
@@ -49145,7 +49241,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-02-15": [
+        "18:00"
+      ]
+    }
   },
   {
     "id": "kzn-life-for-tsar",
@@ -49169,7 +49270,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-02-18": [
+        "18:00"
+      ]
+    }
   },
   {
     "id": "ekb-romanticism",
@@ -49241,7 +49347,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-15": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "ekb-krich",
@@ -49373,7 +49484,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-15": [
+        "18:30"
+      ]
+    }
   },
   {
     "id": "ekb-romeo-juliet",
@@ -49397,7 +49513,15 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-16": [
+        "18:30"
+      ],
+      "2026-12-17": [
+        "18:30"
+      ]
+    }
   },
   {
     "id": "ekb-morozko",
@@ -49421,7 +49545,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "11:00"
+      ]
+    }
   },
   {
     "id": "ekb-snow-queen",
@@ -49445,7 +49574,13 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-20": [
+        "11:00",
+        "18:00"
+      ]
+    }
   },
   {
     "id": "ekb-vienna",
@@ -49469,7 +49604,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-18": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "ekb-irony-of-fate",
@@ -49493,7 +49633,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-20": [
+        "20:00"
+      ]
+    }
   },
   {
     "id": "ekb-lebedev",
@@ -49857,7 +50002,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-22": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "nsk-cipollino",
@@ -49881,7 +50031,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-03": [
+        "13:00"
+      ]
+    }
   },
   {
     "id": "nsk-humpbacked-horse",
@@ -49905,7 +50060,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-30": [
+        "13:00"
+      ]
+    }
   },
   {
     "id": "nsk-nutcracker",
@@ -49929,7 +50089,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-15": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "nsk-novo-nikolayevsk",
@@ -52013,7 +52178,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-15": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "perm-dorian-gray",
@@ -52037,7 +52207,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-17": [
+        "18:00"
+      ]
+    }
   },
   {
     "id": "perm-sixteenth-century",
@@ -52061,7 +52236,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-17": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "perm-jianzhi",
@@ -52085,7 +52265,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-23": [
+        "18:00"
+      ]
+    }
   },
   {
     "id": "perm-meshkov-letters",
@@ -52109,7 +52294,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "15:00"
+      ]
+    }
   },
   {
     "id": "perm-family-rituals",
@@ -52133,7 +52323,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-17": [
+        "18:30"
+      ]
+    }
   },
   {
     "id": "perm-mammoth",
@@ -52241,7 +52436,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://permtuz.ru/afisha/"
+    "dateUrl": "https://permtuz.ru/afisha/",
+    "starts": {
+      "2026-12-18": [
+        "18:00"
+      ]
+    },
+    "startUrls": {
+      "2026-12-18": "https://permtuz.ru/afisha/"
+    }
   },
   {
     "id": "perm-snow-queen",
@@ -52266,7 +52469,16 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://permtuz.ru/afisha/january/"
+    "dateUrl": "https://permtuz.ru/afisha/january/",
+    "starts": {
+      "2027-01-04": [
+        "14:00",
+        "17:00"
+      ]
+    },
+    "startUrls": {
+      "2027-01-04": "https://permtuz.ru/afisha/january/"
+    }
   },
   {
     "id": "perm-lapteva-reading",
@@ -52291,7 +52503,15 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://permtuz.ru/afisha/february/"
+    "dateUrl": "https://permtuz.ru/afisha/february/",
+    "starts": {
+      "2027-02-02": [
+        "19:00"
+      ]
+    },
+    "startUrls": {
+      "2027-02-02": "https://permtuz.ru/afisha/february/"
+    }
   },
   {
     "id": "rm-petrov-vodkin-2018",
@@ -52502,7 +52722,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-16": [
+        "18:30"
+      ]
+    }
   },
   {
     "id": "venice-calder-mobile",
@@ -52526,7 +52751,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-20": [
+        "15:00"
+      ]
+    }
   },
   {
     "id": "venice-picasso-views",
@@ -52550,7 +52780,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-27": [
+        "15:00"
+      ]
+    }
   },
   {
     "id": "venice-double-meaning",
@@ -52574,7 +52809,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-16": [
+        "14:30"
+      ]
+    }
   },
   {
     "id": "venice-guggenheim-london",
@@ -53013,7 +53253,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "17:30"
+      ]
+    }
   },
   {
     "id": "london-soane-twilight",
@@ -53037,7 +53282,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-23": [
+        "18:00"
+      ]
+    }
   },
   {
     "id": "london-magic-lantern-city",
@@ -53085,7 +53335,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-17": [
+        "16:00"
+      ]
+    }
   },
   {
     "id": "london-dickens-hawksley",
@@ -53109,7 +53364,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-23": [
+        "17:15"
+      ]
+    }
   },
   {
     "id": "london-dickens-christmas-eve",
@@ -53157,7 +53417,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-06": [
+        "17:00"
+      ]
+    }
   },
   {
     "id": "london-where-we-grow",
@@ -53229,7 +53494,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-18": [
+        "18:30"
+      ]
+    }
   },
   {
     "id": "london-gatti-comini",
@@ -53253,7 +53523,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-07": [
+        "13:00"
+      ]
+    }
   },
   {
     "id": "london-foundling-gardens",
@@ -53277,7 +53552,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-22": [
+        "15:00"
+      ]
+    }
   },
   {
     "id": "london-beniston",
@@ -53301,7 +53581,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-02-04": [
+        "13:00"
+      ]
+    }
   },
   {
     "id": "london-christie-mystery",
@@ -53481,7 +53766,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-02": [
+        "17:00"
+      ]
+    }
   },
   {
     "id": "msk-zaryadye-bat",
@@ -53505,7 +53795,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-03": [
+        "18:00"
+      ]
+    }
   },
   {
     "id": "msk-scriabin-candles",
@@ -53690,7 +53985,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-25": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-scriabin-nutcracker",
@@ -53714,7 +54014,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-12": [
+        "18:00"
+      ]
+    }
   },
   {
     "id": "msk-letov-fireworks",
@@ -53738,7 +54043,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-08": [
+        "19:30"
+      ]
+    }
   },
   {
     "id": "msk-pushkin-aulnoy",
@@ -53863,7 +54173,12 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://drama.nnov.ru/posters/"
+    "dateUrl": "https://drama.nnov.ru/posters/",
+    "starts": {
+      "2026-12-22": [
+        "18:30"
+      ]
+    }
   },
   {
     "id": "nn-love-lessons",
@@ -53892,7 +54207,12 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://drama.nnov.ru/posters/"
+    "dateUrl": "https://drama.nnov.ru/posters/",
+    "starts": {
+      "2026-12-23": [
+        "18:30"
+      ]
+    }
   },
   {
     "id": "nn-marriage-contract",
@@ -53921,7 +54241,12 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://drama.nnov.ru/posters/"
+    "dateUrl": "https://drama.nnov.ru/posters/",
+    "starts": {
+      "2026-12-24": [
+        "18:30"
+      ]
+    }
   },
   {
     "id": "ekb-under-the-dome",
@@ -53949,7 +54274,15 @@ const OV_EVENTS=[
     "sessionDates": [
       "2026-12-20",
       "2026-12-27"
-    ]
+    ],
+    "starts": {
+      "2026-12-20": [
+        "17:00"
+      ],
+      "2026-12-27": [
+        "17:00"
+      ]
+    }
   },
   {
     "id": "spb-bdt-japanese-tales",
@@ -54053,7 +54386,27 @@ const OV_EVENTS=[
       "2026-12-08",
       "2026-12-10",
       "2026-12-16"
-    ]
+    ],
+    "starts": {
+      "2026-12-02": [
+        "16:00"
+      ],
+      "2026-12-03": [
+        "16:00"
+      ],
+      "2026-12-04": [
+        "16:00"
+      ],
+      "2026-12-08": [
+        "16:00"
+      ],
+      "2026-12-10": [
+        "16:00"
+      ],
+      "2026-12-16": [
+        "16:00"
+      ]
+    }
   },
   {
     "id": "london-dickens-carol",
@@ -54099,7 +54452,78 @@ const OV_EVENTS=[
       "2026-12-20",
       "2026-12-22",
       "2026-12-23"
-    ]
+    ],
+    "starts": {
+      "2026-12-01": [
+        "16:00",
+        "18:00"
+      ],
+      "2026-12-02": [
+        "18:00"
+      ],
+      "2026-12-03": [
+        "18:00"
+      ],
+      "2026-12-04": [
+        "18:00"
+      ],
+      "2026-12-05": [
+        "16:00",
+        "18:00"
+      ],
+      "2026-12-06": [
+        "18:00"
+      ],
+      "2026-12-08": [
+        "18:00"
+      ],
+      "2026-12-09": [
+        "18:00"
+      ],
+      "2026-12-10": [
+        "18:00"
+      ],
+      "2026-12-11": [
+        "16:00",
+        "18:00"
+      ],
+      "2026-12-12": [
+        "16:00",
+        "18:00"
+      ],
+      "2026-12-13": [
+        "16:00",
+        "18:00"
+      ],
+      "2026-12-15": [
+        "18:00"
+      ],
+      "2026-12-16": [
+        "18:00"
+      ],
+      "2026-12-17": [
+        "18:00"
+      ],
+      "2026-12-18": [
+        "18:00"
+      ],
+      "2026-12-19": [
+        "16:00",
+        "18:00"
+      ],
+      "2026-12-20": [
+        "16:00",
+        "18:00"
+      ],
+      "2026-12-22": [
+        "16:00",
+        "18:00"
+      ],
+      "2026-12-23": [
+        "16:00",
+        "18:00"
+      ]
+    }
   },
   {
     "id": "london-soane-georgian",
@@ -54157,7 +54581,13 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://foundlingmuseum.org.uk/whats-on/"
+    "dateUrl": "https://foundlingmuseum.org.uk/whats-on/",
+    "starts": {
+      "2027-01-10": [
+        "11:30",
+        "12:30"
+      ]
+    }
   },
   {
     "id": "london-soane-spotlight",
@@ -54461,7 +54891,15 @@ const OV_EVENTS=[
       "lang": "ru",
       "text": "Декабрь 2026. 25 декабря (Пт) 18:30 Энергичные люди (18+) Пушкинская карта"
     },
-    "dateUrl": "https://drama.nnov.ru/posters/"
+    "dateUrl": "https://drama.nnov.ru/posters/",
+    "starts": {
+      "2026-12-25": [
+        "18:30"
+      ]
+    },
+    "startUrls": {
+      "2026-12-25": "https://drama.nnov.ru/posters/"
+    }
   },
   {
     "id": "nn-truth",
@@ -54490,7 +54928,15 @@ const OV_EVENTS=[
       "lang": "ru",
       "text": "Декабрь 2026. 26 декабря (Сб) 18:30 Правда – хорошо, а счастье лучше (12+) Пушкинская карта"
     },
-    "dateUrl": "https://drama.nnov.ru/posters/"
+    "dateUrl": "https://drama.nnov.ru/posters/",
+    "starts": {
+      "2026-12-26": [
+        "18:30"
+      ]
+    },
+    "startUrls": {
+      "2026-12-26": "https://drama.nnov.ru/posters/"
+    }
   },
   {
     "id": "exhibition-warhol-marilyn",
@@ -55031,7 +55477,28 @@ const OV_EVENTS=[
       "2026-12-27",
       "2026-12-30"
     ],
-    "dateUrl": "https://yarartmuseum.ru/exhibitions/meropriyatiya-v-muzee-dekabr-2026/"
+    "dateUrl": "https://yarartmuseum.ru/exhibitions/meropriyatiya-v-muzee-dekabr-2026/",
+    "starts": {
+      "2026-12-25": [
+        "11:00",
+        "15:00"
+      ],
+      "2026-12-26": [
+        "11:00",
+        "13:00",
+        "15:00"
+      ],
+      "2026-12-27": [
+        "11:00",
+        "13:00",
+        "15:00"
+      ],
+      "2026-12-30": [
+        "11:00",
+        "13:00",
+        "15:00"
+      ]
+    }
   },
   {
     "id": "yar-film-music",
@@ -55056,7 +55523,12 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://yarartmuseum.ru/exhibitions/meropriyatiya-v-muzee-dekabr-2026/"
+    "dateUrl": "https://yarartmuseum.ru/exhibitions/meropriyatiya-v-muzee-dekabr-2026/",
+    "starts": {
+      "2026-12-31": [
+        "18:30"
+      ]
+    }
   },
   {
     "id": "yar-moonlight",
@@ -55080,7 +55552,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-08": [
+        "16:00"
+      ]
+    }
   },
   {
     "id": "yar-dutch",
@@ -55157,7 +55634,15 @@ const OV_EVENTS=[
       "2026-12-19",
       "2026-12-26"
     ],
-    "dateUrl": "https://yarartmuseum.ru/exhibitions/meropriyatiya-v-muzee-dekabr-2026/"
+    "dateUrl": "https://yarartmuseum.ru/exhibitions/meropriyatiya-v-muzee-dekabr-2026/",
+    "starts": {
+      "2026-12-19": [
+        "17:00"
+      ],
+      "2026-12-26": [
+        "17:00"
+      ]
+    }
   },
   {
     "id": "yar-monastery-icons",
@@ -55181,7 +55666,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "15:00"
+      ]
+    }
   },
   {
     "id": "yar-icons-tour",
@@ -55217,7 +55707,30 @@ const OV_EVENTS=[
       "2026-12-26",
       "2026-12-27"
     ],
-    "dateUrl": "https://yarartmuseum.ru/exhibitions/meropriyatiya-v-muzee-dekabr-2026/"
+    "dateUrl": "https://yarartmuseum.ru/exhibitions/meropriyatiya-v-muzee-dekabr-2026/",
+    "starts": {
+      "2026-12-05": [
+        "13:00"
+      ],
+      "2026-12-06": [
+        "13:00"
+      ],
+      "2026-12-12": [
+        "13:00"
+      ],
+      "2026-12-13": [
+        "13:00"
+      ],
+      "2026-12-20": [
+        "13:00"
+      ],
+      "2026-12-26": [
+        "13:00"
+      ],
+      "2026-12-27": [
+        "13:00"
+      ]
+    }
   },
   {
     "id": "tul-silver",
