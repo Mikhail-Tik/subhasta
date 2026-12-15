@@ -83,6 +83,38 @@ async function audit(){
         }
       }
     }
+    // The same guest link should be readable at phone, tablet and desktop sizes.
+    const guestLink=page.url();
+    const screens=[];
+    for(const lang of ['ru','en']){
+      if(lang==='en'){await page.click('#langBtn');await page.waitForSelector('html:not([lang=ru]) .ow');}
+      for(const theme of ['light','dark']){
+        if(await page.evaluate(()=>document.documentElement.dataset.theme||'light')!==theme)await page.click('#themeBtn');
+        await page.goto(base+'walk/msk-tretyakov-kadashi.msk-tretyakov-lavrushinsky.msk-tretyakov-engineering.msk-pushkin-gallery~art~10~2030-06-05T16:30~ru-vangogh-prison-courtyard~1234567890abcdef');
+        await page.waitForSelector('#ow-when');
+        await page.click('[data-ow=share]');
+        const link=await page.evaluate(()=>window.sends.at(-1).url);
+        assert(!link.includes('1234567890abcdef'));
+        if(!await page.locator('.ow-zoom-qr').isVisible())await page.click('[data-ow=postcard]');
+        await page.click('.ow-zoom-qr');
+        for(const width of [320,390,834,1440,1920]){
+          await page.setViewportSize({width,height:width<500?844:1000});
+          const qr=page.locator('.ow-scan svg');
+          const geometry=await qr.boundingBox();
+          assert(geometry.width>190&&Math.abs(geometry.width-geometry.height)<=1);
+          assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+          const name=[lang,theme,width].join('-')+'.png';
+          if(dir)await qr.screenshot({path:dir+'/'+name});
+          screens.push({name,link});
+        }
+        await page.click('[data-ow=postcard]');
+        await page.setViewportSize({width:390,height:844});
+      }
+    }
+    if(dir)fs.writeFileSync(dir+'/scan.json',JSON.stringify(screens));
+    await page.goto(guestLink);
+    await page.click('.ow-offer summary');
+    await page.locator('.ow-offer input[value="2"]').check();
     const send=()=>page.click('[data-ow=share]');
     await page.evaluate(()=>{window.failure='AbortError';});
     await send();
@@ -96,7 +128,7 @@ async function audit(){
     await page.waitForSelector('.ow-ticket textarea:visible');
     assert.equal(await page.locator('.ow-ticket textarea').inputValue(),fallback);
     assert.deepEqual(errors,[]);
-    console.log('PASS · '+replies+' invitation replies, opt-in, unchanged URL and storage, accessibility, cancel, copy, manual fallback');
+    console.log('PASS · '+replies+' invitation replies, '+screens.length+' scan views, opt-in, unchanged URL and storage, accessibility, cancel, copy, manual fallback');
   }finally{await browser.close();}
 }
 audit().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

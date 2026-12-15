@@ -487,6 +487,25 @@ function ovWalkView(el,p){
       download.textContent=t('Скачать PNG','Download PNG');
       actions.append(download);
       box.replaceChildren(card,actions);
+      const scan=ovScanView(p,invite.url);
+      if(scan){
+        const toggle=document.createElement('button');
+        toggle.className='ow-zoom-qr';
+        toggle.setAttribute('aria-controls','ow-scan');
+        toggle.setAttribute('aria-expanded','false');
+        const zoom=t('Увеличить QR-код','Enlarge QR code');
+        toggle.textContent=zoom;
+        scan.hidden=true;
+        box.prepend(toggle,scan);
+        toggle.onclick=()=>{
+          if(ovMeetingIssue(p)||latestCount()>=p.capacity){update('[data-ow="save"]');return;}
+          scan.hidden=!scan.hidden;
+          card.hidden=!scan.hidden;
+          toggle.setAttribute('aria-expanded',String(!scan.hidden));
+          toggle.textContent=scan.hidden?zoom:t('К открытке','Back to postcard');
+          if(!scan.hidden)scan.scrollIntoView({block:'center',behavior:'instant'});
+        };
+      }
       if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
         const help=document.createElement('small');
         help.textContent=t('Локальная копия. На другом устройстве потребуется тот же адрес сайта.','Local preview. Other devices need access to the same site address.');
@@ -499,6 +518,7 @@ function ovWalkView(el,p){
         const data={files:[file],title:invite.title};
         if(!navigator.canShare(data))return;
         const send=document.createElement('button');
+        send.className='ow-share-image';
         send.textContent=t('Отправить открытку','Share postcard');
         send.onclick=async()=>{
           if(ovMeetingIssue(p)||latestCount()>=p.capacity){update('[data-ow="save"]');return;}

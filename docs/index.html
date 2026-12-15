@@ -3813,7 +3813,7 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
 #ov-feature .ow-extend :is(summary,a span){color:var(--ov-brass)}
 
 #ow-postcard{margin-top:16px;border-top:1px solid var(--rule2);padding-top:18px}
-#ow-postcard canvas{display:block;width:min(100%,390px);height:auto;margin:auto;border:1px solid #92794e}
+#ow-postcard canvas:not([hidden]){display:block;width:min(100%,390px);height:auto;margin:auto;border:1px solid #92794e}
 #ow-postcard .ow-actions{justify-content:center;gap:18px}
 #ow-postcard a{color:var(--ink);font:15px/1.35 var(--ui);padding:10px 0}
 
@@ -3833,6 +3833,11 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
 .ow .ow-offer input[type=radio]{appearance:auto;flex:none;min-height:18px;height:18px;width:18px;margin:2px 0 0;padding:0;accent-color:var(--gilt)}
 .ow-offer label:has(:checked){background:var(--paper2)}
 #v-onview .ow-offer small{margin-top:6px;line-height:1.45}
+
+#ow-postcard .ow-zoom-qr{display:block;margin:0 auto 16px}
+.ow-scan{text-align:center;overflow-wrap:anywhere}
+#v-onview .ow-scan h3{margin:8px 0}
+.ow-scan svg{display:block;width:min(100%,450px,60svh);height:auto;aspect-ratio:1;margin:16px auto}
 
 /* The camera, if enabled, is a local video behind the compass. */
 .ol-enter{display:block;padding:14px 16px;color:var(--gilt);border:1px solid var(--rule2);font:15px var(--ui);text-align:center}
@@ -62232,6 +62237,25 @@ function ovWalkView(el,p){
       download.textContent=t('Скачать PNG','Download PNG');
       actions.append(download);
       box.replaceChildren(card,actions);
+      const scan=ovScanView(p,invite.url);
+      if(scan){
+        const toggle=document.createElement('button');
+        toggle.className='ow-zoom-qr';
+        toggle.setAttribute('aria-controls','ow-scan');
+        toggle.setAttribute('aria-expanded','false');
+        const zoom=t('Увеличить QR-код','Enlarge QR code');
+        toggle.textContent=zoom;
+        scan.hidden=true;
+        box.prepend(toggle,scan);
+        toggle.onclick=()=>{
+          if(ovMeetingIssue(p)||latestCount()>=p.capacity){update('[data-ow="save"]');return;}
+          scan.hidden=!scan.hidden;
+          card.hidden=!scan.hidden;
+          toggle.setAttribute('aria-expanded',String(!scan.hidden));
+          toggle.textContent=scan.hidden?zoom:t('К открытке','Back to postcard');
+          if(!scan.hidden)scan.scrollIntoView({block:'center',behavior:'instant'});
+        };
+      }
       if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
         const help=document.createElement('small');
         help.textContent=t('Локальная копия. На другом устройстве потребуется тот же адрес сайта.','Local preview. Other devices need access to the same site address.');
@@ -62244,6 +62268,7 @@ function ovWalkView(el,p){
         const data={files:[file],title:invite.title};
         if(!navigator.canShare(data))return;
         const send=document.createElement('button');
+        send.className='ow-share-image';
         send.textContent=t('Отправить открытку','Share postcard');
         send.onclick=async()=>{
           if(ovMeetingIssue(p)||latestCount()>=p.capacity){update('[data-ow="save"]');return;}
@@ -62624,6 +62649,27 @@ function ovPostcard(p){
   label(t('Подтверди участие в чате.','Confirm in the group chat.'),76,1394,519,30);
   label(t('Проверь часы работы и билеты.','Check hours and tickets.'),76,1458,519,27,brass);
   return canvas;
+}
+
+/** A separate scan view keeps the full quiet zone at phone widths.
+ * @param {OnViewPlan} p @param {string} url */
+function ovScanView(p,url){
+  const grid=ovQr(url);
+  if(!grid)return;
+  const extent=grid.length+8;
+  const path=grid.map((row,i)=>row.map((dark,j)=>dark?'M'+(j+4)+' '+(i+4)+'h1v1h-1z':'').join('')).join('');
+  const holder=document.createElement('div');
+  holder.className='ow-scan';
+  holder.id='ow-scan';
+  const first=ovVenue(p.stops[0]),t=ovText;
+  holder.innerHTML=`<div class="ov-caption">ON VIEW · ${esc(ovCity(first.city))}</div>
+    <h3>${esc(ovWalkTitle(p))}</h3>
+    <small>${esc(ovTime(p))} · ${esc(t(...first.address))}</small>
+    <svg width="${extent}" height="${extent}" viewBox="0 0 ${extent} ${extent}" shape-rendering="crispEdges"
+      role="img" aria-label="${t('QR-код гостевого приглашения','Guest invitation QR code')}">
+      <rect width="100%" height="100%" fill="white"/><path fill="#10191b" d="${path}"/></svg>
+    <small>${t('Откройте приглашение камерой телефона. Подтвердите участие в чате.','Use your phone camera to open the invitation. Confirm in chat.')}</small>`;
+  return holder;
 }
 
 /* City Lens. A bearing is a line of sight, never a walking instruction.

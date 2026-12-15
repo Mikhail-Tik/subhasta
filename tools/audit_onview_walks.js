@@ -60,7 +60,13 @@ async function audit(){
     assert.match(png.suggestedFilename(),/\.png$/);
     const bytes=fs.readFileSync(await png.path());
     assert.equal(bytes.subarray(1,4).toString(),'PNG');
-    await click('#ow-postcard button');
+    await click('.ow-zoom-qr');
+    assert(await card.isHidden());
+    assert(await get('.ow-scan svg').isVisible());
+    await click('.ow-zoom-qr');
+    assert(await card.isVisible());
+    assert(await get('.ow-scan svg').isHidden());
+    await click('.ow-share-image');
     assert.equal(await page.evaluate(()=>window.shared.files[0].size),bytes.length);
     await click('[data-ow=postcard]');
     assert.equal(await card.count(),0);

@@ -199,3 +199,24 @@ function ovPostcard(p){
   label(t('Проверь часы работы и билеты.','Check hours and tickets.'),76,1458,519,27,brass);
   return canvas;
 }
+
+/** A separate scan view keeps the full quiet zone at phone widths.
+ * @param {OnViewPlan} p @param {string} url */
+function ovScanView(p,url){
+  const grid=ovQr(url);
+  if(!grid)return;
+  const extent=grid.length+8;
+  const path=grid.map((row,i)=>row.map((dark,j)=>dark?'M'+(j+4)+' '+(i+4)+'h1v1h-1z':'').join('')).join('');
+  const holder=document.createElement('div');
+  holder.className='ow-scan';
+  holder.id='ow-scan';
+  const first=ovVenue(p.stops[0]),t=ovText;
+  holder.innerHTML=`<div class="ov-caption">ON VIEW · ${esc(ovCity(first.city))}</div>
+    <h3>${esc(ovWalkTitle(p))}</h3>
+    <small>${esc(ovTime(p))} · ${esc(t(...first.address))}</small>
+    <svg width="${extent}" height="${extent}" viewBox="0 0 ${extent} ${extent}" shape-rendering="crispEdges"
+      role="img" aria-label="${t('QR-код гостевого приглашения','Guest invitation QR code')}">
+      <rect width="100%" height="100%" fill="white"/><path fill="#10191b" d="${path}"/></svg>
+    <small>${t('Откройте приглашение камерой телефона. Подтвердите участие в чате.','Use your phone camera to open the invitation. Confirm in chat.')}</small>`;
+  return holder;
+}
