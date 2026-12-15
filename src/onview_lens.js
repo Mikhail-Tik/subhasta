@@ -527,7 +527,7 @@ function ovFieldView(el){
       tip.innerHTML=`<h2 class="ol-tasks-heading">${t('Задания на остановке','At this stop')}</h2>
         <div class="ow-row"><span>${t('Наблюдения','Observations')}</span><output>${done.size} / 3</output></div>
         ${slots.map((at,i)=>at!==idx?'':`<button data-ol-task="${i}" aria-pressed="${done.has(String(i))}"><span>0${i+1}</span> ${esc(t(...tasks[i]))}</button>`).join('')}
-        ${quiz&&subset?.length?`<details class="ol-quiz"><summary>${t('Разобрать источник','Read the source')} · ${subset.length}</summary>${ovQuizMarkup(quiz,subset)}</details>`:''}
+        ${quiz&&subset?.length?`<details class="ol-quiz"><summary>${t('Разобрать источник','Read the source')} · ${subset.length}</summary>${ovQuizMarkup(quiz,s.route,subset)}</details>`:''}
         ${listing?`<details class="ol-quiz ol-listing"><summary>${t('Задание на этой остановке','Challenge at this stop')}</summary>${listing}</details>`:''}
         ${idx+1<ids.length?`<button data-ol-next>${t('Дальше','Next')} · ${esc(ovVenueName(ovVenue(ids[idx+1])))} · ${ovLeg(OV_FOOT[v.venueId][ids[idx+1]])} →</button>`:
           `<a href="#onview/${s.guest?'join':'walk'}/${ovEncode(s.route)}">${t('К заданиям прогулки','Back to challenges')} →</a>`}`;

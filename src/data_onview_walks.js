@@ -502,14 +502,23 @@ function ovWalkClock(city,instant){
   };
 }
 
+// Apply only after all calendar and walking costs match. Keep the
+// comparison transitive when unrelated pairs also share the same cost.
+const ovTwoStopGames=new Set(OV_WALKS.filter(w=>w.stops.length===2&&OV_QUIZZES[w.routeId]).map(w=>w.stops.join('.')));
+/** @param {string[]} stops @param {string} meeting */
+function ovPairPreference(stops,meeting){
+  const key=stops.join('.');
+  return (meeting&&meeting===stops[0]?4:0)+(ovTwoStopGames.has(key)?2:0)+(ovStreetLegs.has(key)?1:0);
+}
 /** One stop per interest. Both directions must be scored before removing
  * mirror pairs, since the street graph is directed. Programmes measure
  * coverage of the two stops, never popularity or ticket availability.
  * @param {string} city @param {string} first @param {string} second
  * @param {string} day @param {number} budget @param {string} [pinned] @param {boolean} [complete] @param {string} [when]
  * @param {string[]} [selected] Programmes already chosen on the original plan.
- * @param {OnViewPlan['sessionChoice']} [sessions] */
-function ovFriendPairs(city,first,second,day,budget,pinned='',complete=false,when='',selected=[],sessions=undefined){
+ * @param {OnViewPlan['sessionChoice']} [sessions]
+ * @param {string} [meeting] The existing start is independent of the programme kept at either stop. */
+function ovFriendPairs(city,first,second,day,budget,pinned='',complete=false,when='',selected=[],sessions=undefined,meeting=pinned){
   const places=OV_VENUES.filter(v=>v.city===city&&!v.outdoorStop);
   const start=when?ovInstants(city,when):[];
   const project=start.length===1?ovWalkClock(city,start[0]):undefined;
@@ -564,7 +573,8 @@ function ovFriendPairs(city,first,second,day,budget,pinned='',complete=false,whe
       choices.push({stops,leg,secondDay,conflicts,coverage:listed(day,a.venueId)+listed(secondDay,b.venueId)});
     }
   }
-  choices.sort((a,b)=>b.coverage-a.coverage||a.conflicts-b.conflicts||a.leg[1]-b.leg[1]||a.leg[0]-b.leg[0]);
+  choices.sort((a,b)=>b.coverage-a.coverage||a.conflicts-b.conflicts||a.leg[1]-b.leg[1]||a.leg[0]-b.leg[0]||
+    ovPairPreference(b.stops,meeting)-ovPairPreference(a.stops,meeting));
   const seen=new Set(),pairs=[];
   for(const entry of choices){
     const key=entry.stops.slice().sort().join('.');

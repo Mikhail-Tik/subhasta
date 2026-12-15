@@ -308,3 +308,7 @@
 .ow-listing-diary strong{display:block;font:21px/1.25 var(--display);margin:6px 0}
 #v-onview .ow-listing-diary a{display:block;font:inherit;min-height:44px;padding:6px 0;text-decoration:underline;text-decoration-color:var(--gilt)}
 .ow-listing-diary button{display:block;margin-top:14px}
+.ow-alternatives{display:flex;gap:8px;flex-wrap:wrap}
+.ow-alternatives small{flex-basis:100%}
+.ow-alternatives button{min-height:44px;white-space:normal;text-align:left;overflow-wrap:anywhere}
+#v-onview .ow-pair .ow-pair-game{font:19px/1.35 var(--read);margin:4px 0 10px;color:var(--ink)}

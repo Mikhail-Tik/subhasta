@@ -240,6 +240,69 @@ async function audit(){
       assert.deepEqual(defects,[]);
       if(process.env.OV_SHOTS)await pane.screenshot({path:process.env.OV_SHOTS+'/streets-'+id.slice(0,3).replace('-','')+'.jpg',quality:91});
     }
+    // A pinned start with an unavailable second interest offers a deliberate
+    // switch. The earlier meeting, group size and first programme must survive.
+    const venice=base.replace('/plan/','/walk/')+'venice-rezzonico.venice-guggenheim~art~4~2026-12-26T11:00~venice-rubelli';
+    const panelV=page.locator('.ow-find').first();
+    for(const lang of ['en','ru']){
+      await page.goto(venice);
+      await page.waitForSelector('[data-selected-event=venice-rubelli]');
+      if(!(await page.getAttribute('html','lang')).startsWith(lang))await page.click('#langBtn');
+      await page.waitForSelector('html[lang|='+lang+'] #ow-size');
+      if(!await panelV.evaluate(el=>el.open))await panelV.locator('summary').first().click();
+      await page.click('[data-find=friends]');
+      await page.selectOption('#ow-first','art');
+      await page.selectOption('#ow-second','books');
+      await page.click('[data-budget="15"]');
+      assert.equal(await panelV.locator('[data-friend-pair]').count(),0);
+      assert.equal(await page.locator('#ow-second').inputValue(),'books');
+      assert.doesNotMatch(await panelV.innerText(),/открепите|unpin the event/i);
+      await page.setViewportSize({width:390,height:844});
+      await panelV.locator('[data-switch-interest=second][data-interest=history]').click();
+      assert.equal(await page.locator('#ow-second').inputValue(),'history');
+      assert(await page.locator('#ow-pin').isChecked());
+      assert.equal(page.url(),venice);
+      const first=panelV.locator('.ow-pair').first();
+      assert.equal(await panelV.locator('.ow-pair:focus').count(),1);
+      await page.waitForFunction(()=>{
+        const card=document.querySelector('.ow-pair:focus');
+        if(!card)return false;
+        const y=card.getBoundingClientRect().top;
+        return y>=0&&y<150;
+      });
+      assert.equal(await first.evaluate(el=>el.getAttribute('aria-labelledby').split(' ').filter(id=>el.contains(document.getElementById(id))).length),2);
+      if(process.env.OV_SHOTS)await page.screenshot({path:process.env.OV_SHOTS+'/first-venice-'+lang+'.jpg',quality:92});
+      for(const end of ['venice-guggenheim','venice-palazzo-grassi']){
+        const key='venice-rezzonico.'+end;
+        const link=page.locator('[data-friend-pair="'+key+'"]');
+        assert((await link.getAttribute('href')).includes(key+'~art~4~2026-12-26T11:00~venice-rubelli'));
+        const card=panelV.locator('.ow-pair').filter({has:link});
+        assert.equal(await card.locator('.ow-pair-game').count(),1);
+        assert.equal(await card.locator('.ow-chart').count(),1);
+        for(const [width,height] of sizes){
+          await page.setViewportSize({width,height});
+          assert(await card.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+        }
+      }
+      if(process.env.OV_SHOTS){
+        await page.setViewportSize({width:390,height:3100});
+        await page.evaluate(()=>window.scrollTo(0,0));
+        await panelV.screenshot({path:process.env.OV_SHOTS+'/venice-'+lang+'.jpg',quality:92});
+      }
+      await panelV.locator('[data-friend-pair="venice-rezzonico.venice-palazzo-grassi"]').click();
+      await page.waitForSelector('.ow-question[data-question="2"]');
+      assert.equal(await page.locator('[data-question]').count(),3);
+      for(const event of ['armitage','kanwar']){
+        await page.goto(base.replace('/plan/','/join/')+'venice-rezzonico.venice-palazzo-grassi~hidden~4~2026-12-26T11:00~venice-rubelli~p1:venice-'+event);
+        await page.waitForSelector('[data-selected-event=venice-'+event+']');
+        assert.equal(await page.locator('.ow-route-note').count(),Number(event==='armitage'));
+        assert.equal(await page.locator('[data-question] a[href$="/venice-kanwar"]').count(),2);
+        if(event==='armitage'){
+          assert.equal(await page.locator('[data-check-event="venice-armitage"]').count(),1);
+          if(process.env.OV_SHOTS)await page.locator('.ow-route-note').locator('..').screenshot({path:process.env.OV_SHOTS+'/two-listings-'+lang+'.jpg',quality:92});
+        }
+      }
+    }
     assert.deepEqual(errors,[]);
     console.log('PASS · '+count+' two-interest layouts, Moscow and Saint Petersburg, RU/EN, both themes, axe');
   }finally{await browser.close();}

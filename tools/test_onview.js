@@ -1590,3 +1590,29 @@ test('only bilingual and bounded entrance instructions can appear against a list
     rejectMutation(data=>{data.events.find(e=>e.id==='spb-sheremetev-fir').entrance=invalid;});
   }
 });
+
+test('equal Venice walks keep the meeting point and the two document games',()=>{
+  const {ovFriendPairs,ovQuizRoute,ovSections}=require('./check_onview');
+  const start='venice-rezzonico',a='venice-guggenheim',b='venice-palazzo-grassi';
+  const get=(pin,taste='history',budget=15)=>ovFriendPairs('Venice','art',taste,'2026-12-26',budget,pin,true,
+    '2026-12-26T11:00',['venice-rubelli']).pairs;
+  assert.equal(get(start,'books').length,0);
+  const routes=get(start);
+  for(const [end,id] of [[a,'venice-drawing-glass'],[b,'venice-two-views']]){
+    const pair=routes.find(r=>r.stops.includes(end));
+    assert.deepEqual([...pair.stops],[start,end]);
+    assert(ovSections(pair.stops)[0]);
+    assert.equal(ovQuizRoute(pair.stops).routeId,id);
+    assert.equal(get(end).find(r=>r.stops.includes(start)).stops[0],end);
+    assert(!get(start,'history',12).some(r=>r.stops.includes(end)));
+    assert.equal(get('').find(r=>r.stops.includes(end)&&r.stops.includes(start)).stops[0],start);
+  }
+});
+
+test('keeping the second exhibition does not turn it into a new meeting point on equal legs',()=>{
+  const {ovFriendPairs}=require('./check_onview');
+  const a='msk-pushkin-gallery',b='msk-pushkin-museum';
+  const {pairs}=ovFriendPairs('Moscow','art','art','2026-12-26',30,b,true,'2026-12-26T12:00',
+    ['pushkin-food','pushkin-japonism'],undefined,a);
+  assert.deepEqual([...pairs.find(p=>p.stops.includes(a)).stops],[a,b]);
+});

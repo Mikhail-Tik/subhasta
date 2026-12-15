@@ -848,7 +848,7 @@ function ovWalkView(el,p){
       <div>${lens.prompts.map((prompt,i)=>btn('task',`<span>0${i+1}</span>${esc(t(...prompt))}`,`data-i="${i}" aria-pressed="${done.has(String(i))}"`)).join('')}</div>
     </section>
     ${core&&core.stops.length<stops.length?`<p class="ow-note">${t('Вопросы и ответы сохранены для части маршрута «','Questions and answers follow the original walk “')}${esc(t(...core.title))}${t('».','”.')}</p>`:''}
-    ${quiz?ovQuizMarkup(quiz):''}${ovEventQuestions(p)}
+    ${quiz?ovQuizMarkup(quiz,p):''}${ovEventQuestions(p)}
     ${saved.length?`<div class="ow-saved"><h3>${t('Мои прогулки','My walks')}</h3>${saved.map(s=>{
       const incoming=s.startsWith('join/');
       const a=/** @type {OnViewPlan} */(ovDecode(s.replace(/^join\//,'')));
@@ -965,7 +965,7 @@ function ovWalkView(el,p){
       const pinned=locked?.venueId||'';
       const info=$('#ow-keep-info',el);
       if(info)info.textContent=locked?ovVenueName(ovVenue(pinned))+' · '+t(...locked.title):'';
-      const {pairs:all,minimum}=ovFriendPairs(city,ovTaste.first,ovTaste.second,visit,budget,pinned,true,p.when,fixedEvents.map(e=>e.id),p.sessionChoice);
+      const {pairs:all,minimum}=ovFriendPairs(city,ovTaste.first,ovTaste.second,visit,budget,pinned,true,p.when,fixedEvents.map(e=>e.id),p.sessionChoice,p.stops[0]);
       const offset=ovTaste.offset>=all.length?0:ovTaste.offset;
       const pairs=all.slice(offset,offset+3);
       ovTaste.offset=offset;
@@ -979,9 +979,34 @@ function ovWalkView(el,p){
         const hint=Number.isFinite(minimum)?
           t('Самый короткий переход занимает '+minimum+' мин. ','The shortest walk takes '+minimum+' min. ')+
           (next?t('Выберите лимит '+next+' мин.','Choose up to '+next+' min.'):t('Выберите «Любая длина».','Choose “Any length”.')):
-          pinned?t('С этой площадкой пары нет. Измените интерес или открепите событие.','No pair includes this venue. Change an interest or unpin the event.'):
+          pinned?t('Для этой площадки и двух выбранных интересов нет подходящей пары.','No match for this venue and your two interests.'):
           t('На эту дату в городе нет такой пары. Выберите другой интерес или дату.','No matching pair in this city on this date. Change an interest or date.');
-        results.innerHTML=`<p>${esc(hint)}</p>`;return;
+        // Preserve the visitor's choices. Offer a one-interest switch only
+        // if the same date, walk budget and pinned programme still work.
+        const options=[];
+        for(const side of ['second','first']){
+          for(const lens of OV_LENSES){
+            const first=side==='first'?lens.lensId:ovTaste.first;
+            const second=side==='second'?lens.lensId:ovTaste.second;
+            if(first===second||first===ovTaste.first&&second===ovTaste.second)continue;
+            const {pairs}=ovFriendPairs(city,first,second,visit,budget,pinned,false,p.when,fixedEvents.map(e=>e.id),p.sessionChoice,p.stops[0]);
+            if(!pairs.length||pairs.every(x=>x.conflicts))continue;
+            options.push(`<button data-switch-interest="${side}" data-interest="${lens.lensId}">${esc(t(...ovLens(first).name))} → ${esc(t(...ovLens(second).name))}</button>`);
+          }
+          if(options.length)break;
+        }
+        results.innerHTML=`<p>${esc(hint)}</p>${options.length?`<div class="ow-alternatives">
+          <small>${t('Сменить один интерес и сохранить остальные условия','Change one interest and keep the other filters')}</small>
+          ${options.join('')}</div>`:''}`;
+        $$('[data-switch-interest]',results).forEach(b=>b.onclick=()=>{
+          const control=b.dataset.switchInterest==='first'?firstChoice:secondChoice;
+          control.value=String(b.dataset.interest);
+          control.dispatchEvent(new Event('change'));
+          const first=$('.ow-pair',results)||control;
+          focusEl(first);
+          scrollToEl(first);
+        });
+        return;
       }
       /** @type {Map<string,OnViewPlan>} */
       const plans=new Map();
@@ -1010,7 +1035,10 @@ function ovWalkView(el,p){
         }
         ovPruneSessions(draft);
         plans.set(tag,draft);
-        return `<article class="ow-pair">
+        const game=ovQuizRoute(ids);
+        const names=ids.map((id,i)=>'ow-pair-'+tag+'-'+i);
+        return `<article class="ow-pair" tabindex="-1" aria-labelledby="${names.join(' ')}">
+          ${game?`<p class="ow-pair-game">${esc(t(...game.title))} · ${t('3 задания по документам','3 document challenges')}</p>`:''}
           <div class="ow-row ow-option-leg">${esc(ovLeg(leg))}
             ${ovSections(ids)[0]?`<details><summary>${t('Путь по улицам','Street route')}</summary>
               <div class="ow-chart">${ovInset(ids,ids[0],new Set(ids),true)}
@@ -1024,7 +1052,7 @@ function ovWalkView(el,p){
             const menu=active&&!entries.includes(active)?[active,...entries]:entries;
             const missed=skipped.get(id);
             return `<div><small>0${i+1} · ${esc(t(...ovLens(i?ovTaste.second:ovTaste.first).name))}${day!==visit?' · '+ovDate(day):''}</small>
-              <span>${esc(ovVenueName(ovVenue(id)))}</span>
+              <span id="${names[i]}">${esc(ovVenueName(ovVenue(id)))}</span>
               ${p.when?`<div class="ow-pair-time" data-eta="${id}" aria-live="polite"></div>`:''}
               ${missed?`<small class="ow-omitted">${esc(t(...missed.title))} · ${t('На эту дату нет подтверждения. Программа не добавлена.','Not confirmed for this date. This option leaves the programme out.')}</small>`:''}
               ${menu.length?`<details class="ow-pick" data-pick-at="${id}" data-pick-day="${day}">
@@ -1398,11 +1426,18 @@ function ovBindEventQuestions(el,fail,onAnswer){
   }
   render();return render;
 }
-/** @param {OnViewQuiz[]} quiz @param {number[]} [subset] */
-function ovQuizMarkup(quiz,subset){
+/** @param {OnViewQuiz[]} quiz @param {OnViewPlan} plan @param {number[]} [subset] */
+function ovQuizMarkup(quiz,plan,subset){
   const t=ovText;
+  // The walk and its sources are fixed even when a guest chooses another listing.
+  const otherProgramme=quiz.some((q,i)=>(!subset||subset.includes(i))&&q.events?.some(id=>{
+    const event=ovEventIndex.get(id);
+    const choice=event&&ovStopProgramme(plan,event.venueId);
+    return choice&&choice.id!==id;
+  }));
   return `<section class="ow-quiz">
     <div class="ow-bar"><h3>${t('Сверка в паре','Compare in pairs')}</h3><output id="ow-quiz-score"></output></div>
+    ${otherProgramme?`<p class="ow-route-note">${t('В этой игре встречается другая афиша. Откройте документ под вопросом. Ваша встреча и выбранные события остаются в плане.','This game also uses a different listing. Use the source under each question. Your meeting and selected events stay in the plan.')}</p>`:''}
     ${quiz.some(q=>q.works.length)?`<small>${t('Для сверки откройте музейные карточки. Работа может находиться в другом городе.','Use the museum records for comparison. The work may be in a different city.')}</small>`:''}
     <p>${t('Один читает документ, другой отвечает. После каждого вопроса меняйтесь ролями. Играть можно с улицы.','One person reads the record, the other answers. Swap roles after each question. You can play outdoors.')}</p>
     ${quiz.map((q,i)=>subset&&!subset.includes(i)?'':`<div class="ow-question" data-question="${i}">
