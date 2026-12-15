@@ -8,7 +8,7 @@ const {ovQuizRoute,OV_LENSES,OV_QUIZZES,OV_EVENT_QUESTIONS,OV_EVENTS,ovFriendPai
 const events=new Map(OV_EVENTS.map(e=>[e.id,e]));
 const questions=new Map();
 for(const q of [...Object.values(OV_QUIZZES).flat(),...OV_EVENT_QUESTIONS]){
-  if(q.events?.length===1&&!q.works.length&&!questions.has(q.events[0]))questions.set(q.events[0],q);
+  if(!q.routeOnly&&q.events?.length===1&&!q.works.length&&!questions.has(q.events[0]))questions.set(q.events[0],q);
 }
 function samples(){
   const seen=new Set(),plans=[];

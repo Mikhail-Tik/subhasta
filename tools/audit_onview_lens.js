@@ -272,6 +272,10 @@ async function audit(){
       const slots=stops.length===2?[0,1,1]:stops.length===3?[0,1,2]:[1,2,3];
       await p.goto(url+'plan/'+slug);
       await p.waitForFunction(id=>document.querySelector('#ow-template')?.value===id,slug);
+      if(shots&&['moscow-room-memory','petersburg-set-design'].includes(slug)){
+        await p.setViewportSize({width:1440,height:2000});
+        await get('.ow-layout').screenshot({path:shots+'/'+slug+'.jpg',quality:90});
+      }
       await click('.ol-enter');
       await p.waitForSelector('#ol-jump');
       const visited=[];

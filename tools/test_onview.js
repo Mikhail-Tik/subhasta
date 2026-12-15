@@ -551,7 +551,7 @@ test('institution records carry an inventory, without assigning a street address
 test('holiday walks with programmes at both stops have a question for each selection',()=>{
   const {OV_LENSES,OV_QUIZZES,OV_EVENT_QUESTIONS,ovFriendPairs,ovVisitOptions}=require('./check_onview');
   const covered=new Set([...Object.values(OV_QUIZZES).flat(),...OV_EVENT_QUESTIONS]
-    .filter(q=>q.events?.length===1&&!q.works.length).map(q=>q.events[0]));
+    .filter(q=>!q.routeOnly&&q.events?.length===1&&!q.works.length).map(q=>q.events[0]));
   let total=0;
   for(let i=0;i<16;i++){
     const day=new Date(Date.UTC(2026,11,26+i)).toISOString().slice(0,10);
@@ -676,7 +676,7 @@ test('literary context cannot substitute for an explicit shared credit in a game
 test('all winter page combinations have an individual source question at each stop',()=>{
   const {OV_QUIZZES,OV_EVENT_QUESTIONS,ovFriendPairs,ovVisitOptions}=require('./check_onview');
   const covered=new Set([...Object.values(OV_QUIZZES).flat(),...OV_EVENT_QUESTIONS]
-    .filter(q=>q.events?.length===1&&!q.works.length).map(q=>q.events[0]));
+    .filter(q=>!q.routeOnly&&q.events?.length===1&&!q.works.length).map(q=>q.events[0]));
   let pairs=0,entries=0;
   for(let i=0;i<16;i++){
     const day=new Date(Date.UTC(2026,11,26+i)).toISOString().slice(0,10);
@@ -702,4 +702,29 @@ test('all winter page combinations have an individual source question at each st
     if(i===0)assert(pairs>=115&&entries>=485);
   }
   assert(pairs>=1508&&entries>=5684);
+});
+
+test('linked walks use both existing pedestrian legs in order and keep original programme answers',()=>{
+  const {OV_PATHS,OV_QUIZZES,OV_EVENTS,ovQuizRoute,OV_FOOT}=require('./check_onview');
+  const names=[
+    ['moscow-room-memory',['keys',1],['arbat',1]],
+    ['petersburg-set-design',['spb-fontanka',1],['before-the-bell',0]]
+  ];
+  for(const [id,...parts] of names){
+    const walk=OV_WALKS.find(w=>w.routeId===id);
+    const legs=parts.map(([source,n])=>{
+      const p=OV_PATHS[source];
+      return p.line.slice(p.via[n],p.via[n+1]+1);
+    });
+    assert.deepEqual(legs[0].at(-1),legs[1][0]);
+    assert.deepEqual(OV_PATHS[id].line,[...legs[0],...legs[1].slice(1)]);
+    assert.equal(ovQuizRoute(walk.stops).routeId,id);
+    for(const next of Object.keys(OV_FOOT[walk.stops.at(-1)])){
+      if(!walk.stops.includes(next))assert.equal(ovQuizRoute([...walk.stops,next]).routeId,id);
+    }
+    OV_QUIZZES[id].forEach((q,i)=>q.events.forEach(event=>
+      assert.equal(OV_EVENTS.find(e=>e.id===event).venueId,walk.stops[i])));
+  }
+  const variations=Object.values(OV_QUIZZES).flat().filter(q=>q.routeOnly);
+  assert(variations.length>=3);
 });

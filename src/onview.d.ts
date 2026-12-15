@@ -159,6 +159,7 @@ interface OnViewBridge {
   lon:number
 }
 interface OnViewQuiz {
+  routeOnly?:boolean
   events?:string[]
   works:string[]
   question:OnViewText

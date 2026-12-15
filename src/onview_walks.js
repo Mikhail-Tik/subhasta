@@ -923,7 +923,7 @@ function ovCalendarFile(p){
 // do not earn a route stamp or populate the three-question route score.
 const ovEventQuestionIndex=new Map();
 for(const q of [...Object.values(OV_QUIZZES).flat(),...OV_EVENT_QUESTIONS]){
-  if(!q.works.length&&q.events?.length===1&&!ovEventQuestionIndex.has(q.events[0]))
+  if(!q.routeOnly&&!q.works.length&&q.events?.length===1&&!ovEventQuestionIndex.has(q.events[0]))
     ovEventQuestionIndex.set(q.events[0],q);
 }
 /** @param {OnViewPlan} plan @param {string} [only] */

@@ -272,6 +272,16 @@ async function audit(){
       await click('[data-keep]');
       await p.waitForSelector('.ow-change',{state:'detached'});
     }
+    // One archive can support two questions. Replaying a route must not clear the listing.
+    await p.goto(base+'walk/spb-marina-gisich.spb-mariinsky.spb-mariinsky-2~art~4~2026-12-26T12:00~~p1:gisich-ragimov-dream');
+    await p.waitForSelector('[data-check-event="gisich-ragimov-dream"]');
+    const routeQuestion=get('[data-question="0"]'),single=get('[data-check-event="gisich-ragimov-dream"]');
+    assert.notEqual(await routeQuestion.locator('h4').textContent(),await single.locator('h4').textContent());
+    await click('[data-question="0"] [data-answer="0"]');
+    await click('[data-check-event="gisich-ragimov-dream"] [data-check-choice="1"]');
+    await click('#ow-retry');
+    assert.equal(await single.locator('[aria-pressed=true]').count(),1);
+    assert.equal(await routeQuestion.locator('[aria-pressed=true]').count(),0);
     assert.deepEqual(errors,[]);
     console.log('PASS · four programme pairs, invitation, QR view, calendar, guest, copy, reload, lens, dates, order, removal and malformed codes');
   }finally{await browser.close();}

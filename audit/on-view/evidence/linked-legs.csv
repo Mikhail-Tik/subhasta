@@ -1,0 +1,5 @@
+routeId,leg,from,to,metres,sourceRouteId,sourceLeg,sourceSHA256
+moscow-room-memory,1,msk-pushkin-richter,msk-scriabin,1483,keys,2,d030864a06b8ae5a71c085141e2410d95453c68b86f37f927683b69cae25f1b1
+moscow-room-memory,2,msk-scriabin,msk-bulgakov-arbat,760,arbat,2,cbd4ba4f665753addb237fa77c8f3e0697dc6c6ec214e1ced345ce8b87f89c44
+petersburg-set-design,1,spb-marina-gisich,spb-mariinsky,1434,spb-fontanka,2,98afeb15aa9b3796fa5f3d6b2d17a7212b1ffb152c3b599869085f73745eab0b
+petersburg-set-design,2,spb-mariinsky,spb-mariinsky-2,396,before-the-bell,1,dfcd8377029f9b88ad604ede3425c237a0513333fb91fcd14f68a63481048133

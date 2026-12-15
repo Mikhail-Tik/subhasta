@@ -297,10 +297,10 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
 }
 function validateListingQuestions(questions=OV_EVENT_QUESTIONS){
   const titles=[0,1].map(i=>new Set(Object.values(OV_QUIZZES).flat().map(q=>q.question[i].normalize('NFC').trim().toLowerCase())));
-  const known=new Set(Object.values(OV_QUIZZES).flat().filter(q=>!q.works.length&&q.events?.length===1).map(q=>q.events[0]));
+  const known=new Set(Object.values(OV_QUIZZES).flat().filter(q=>!q.routeOnly&&!q.works.length&&q.events?.length===1).map(q=>q.events[0]));
   for(const q of questions){
     const id=q.events?.[0];
-    assert(Array.isArray(q.events)&&q.events.length===1&&Array.isArray(q.works)&&!q.works.length&&
+    assert(q.routeOnly===undefined&&Array.isArray(q.events)&&q.events.length===1&&Array.isArray(q.works)&&!q.works.length&&
       OV_EVENTS.some(e=>e.id===id)&&!known.has(id),'invalid or repeated listing question');
     known.add(id);
     assert(Array.isArray(q.choices)&&q.choices.length===3&&Number.isInteger(q.correct)&&q.choices[q.correct],'listing question answer');
@@ -321,6 +321,12 @@ function validateWalks(routes=OV_WALKS,lenses=OV_LENSES,foot=OV_FOOT,quizzes=OV_
     assert([0,1].every(l=>new Set(qs.map(q=>q.question[l])).size===3),'three distinct quiz questions');
     for(const q of qs){
       assert(q.works.length||q.events?.length,'quiz requires evidence');
+      if(q.routeOnly!==undefined){
+        const programmes=[...Object.values(quizzes).flat(),...OV_EVENT_QUESTIONS];
+        assert(q.routeOnly===true&&!q.works.length&&q.events?.length===1&&programmes.some(item=>
+          !item.routeOnly&&!item.works.length&&item.events?.length===1&&item.events[0]===q.events[0]&&
+          [0,1].every(i=>item.question[i]!==q.question[i])),'route variation needs an independent listing question');
+      }
       if(q.events){
         const stops=OV_WALKS.find(r=>r.routeId===route).stops;
         assert(Array.isArray(q.events)&&q.events.length&&new Set(q.events).size===q.events.length
