@@ -290,3 +290,6 @@
 #v-onview .ow .ow-to-stops{background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px;
   min-height:44px;margin-block:-10px;padding:0 2px;font:inherit;text-transform:inherit;letter-spacing:inherit}
 .ow-layout section>ol:focus-visible{outline:2px solid var(--gilt);outline-offset:3px}
+#v-onview .ow .ow-bound{display:block;max-width:100%;margin:8px 0;font:14px/1.45 var(--ui);color:var(--ink)}
+#v-onview .ow-bound a{display:block;width:fit-content;text-decoration:underline;text-underline-offset:3px}
+#v-onview [data-risk] .ow-bound{padding-left:9px;border-left:2px solid var(--gilt)}

@@ -352,9 +352,16 @@ function ovSubject(p){
     <small>${t('Работа задаёт тему. Маршрут не гарантирует её присутствия в зале.','A theme for the walk. A stop does not guarantee the work is on view.')}</small></p>`;
   return '';
 }
-/** @param {OvArrival} row */
-function ovArrivalLabel(row){
+/** A later advertised performance is still an open choice.
+ * @param {OvArrival} row @param {OvVisitBound|undefined} bound */
+function ovWaitShiftsSession(row,bound){
+  return !!bound?.limit&&!!row.starts&&row.starts.length>1&&row.status!=='after-start'&&
+    row.starts.find(at=>at>=row.time)!==bound.limit;
+}
+/** @param {OvArrival} row @param {OvVisitBound} [bound] */
+function ovArrivalLabel(row,bound){
   const t=ovText,h=row.hours;
+  if(row.starts&&ovWaitShiftsSession(row,bound))return t('Сеансы ','Performances ')+row.starts.join(' / ');
   if(row.agreed){
     const chosen=t('Выбрано ','Selected ')+row.agreed;
     return chosen+(row.status==='after-start'?t(' · После начала',' · Already started'):
@@ -383,18 +390,45 @@ function ovArrivalLabel(row){
 }
 /** @param {OvArrival} row @param {string} day */
 const ovArrivalClock=(row,day)=>(row.day!==day?ovDate(row.day)+' · ':'')+row.time;
-/** @param {OvArrival[]} rows */
-function ovArrivalPanel(rows){
+/** Keep time on foot and the earliest possible time after waiting distinct.
+ * The recorded event date stays fixed even if the walk crosses midnight.
+ * @param {OvVisitBound} bound @param {OvArrival[]} rows */
+function ovWaitText(bound,rows){
+  const t=ovText,origin=rows[bound.from],dest=rows[bound.index];
+  const next=bound.day!==origin.day?ovDate(bound.day)+' · ':'';
+  const time=next+bound.time;
+  const prefix=t('Если дождаться ','Waiting until ')+bound.since+t(' в точке ',' at stop ')+
+    '0'+(bound.from+1)+t(', здесь не раньше ',', here no earlier than ')+time;
+  const limit=bound.limit?(bound.day!==dest.day?ovDate(dest.day)+' · ':'')+bound.limit:'';
+  const issue=bound.status==='after-start'?t('Позже начала в','After the start'):
+    bound.status==='after-close'?t('После закрытия в','After closing at'):
+    bound.status==='after-last-entry'?t('После последнего входа в','After last entry at'):
+    bound.status==='at-start'||bound.status==='at-close'||bound.status==='at-last-entry'?t('Без запаса','No margin'):
+    bound.status==='before-start'&&dest.starts&&dest.starts.length>1?t('Следующий сеанс в','Next performance at'):'';
+  return prefix+(issue?' · '+issue+' '+limit:'');
+}
+/** @param {OvVisitBound|undefined} bound @param {OvArrival[]} rows */
+function ovWaitLine(bound,rows){
+  if(!bound)return '';
+  const url=rows[bound.from].url;
+  return `<small class="ow-bound" data-bound="${bound.status}">${esc(ovWaitText(bound,rows))}
+    ${url?ovSource(url,ovText('Время в точке ','Time at stop ')+'0'+(bound.from+1)+' →'):''}</small>`;
+}
+/** @param {OnViewPlan} plan @param {OvArrival[]} rows */
+function ovArrivalPanel(plan,rows){
   if(!rows.length)return '';
-  const t=ovText,risk=rows.some(ovEntryRisk);
-  const title=risk?t('Проверьте время входа','Check admission times'):t('Время у каждой остановки','Arrival times');
-  return `<details class="ow-arrivals"${risk?' open':''}>
+  const bounds=ovVisitBounds(plan,rows);
+  const t=ovText,risk=rows.some(ovEntryRisk)||bounds.some(ovEntryRisk);
+  const shift=bounds.some(b=>ovWaitShiftsSession(rows[b.index],b));
+  const title=risk?t('Проверьте время входа','Check admission times'):shift?
+    t('Сверьте сеанс после ожидания','Check the performance after waiting'):t('Время у каждой остановки','Arrival times');
+  return `<details class="ow-arrivals"${risk||shift?' open':''}>
     <summary>${title} · ${rows[0].time} → ${ovArrivalClock(rows[rows.length-1],rows[0].day)}</summary>
     <p>${t('От встречи до каждого адреса только пешком. Добавьте время на залы, ожидание и очереди.','Walking from the meeting point only. Allow additional time for visits, waits and queues.')}</p>
-    ${rows.map((row,i)=>`<div class="ow-arrival" data-arrival="${row.status}"${ovEntryRisk(row)?' data-risk':''}>
+    ${rows.map((row,i)=>`<div class="ow-arrival" data-arrival="${row.status}"${ovEntryRisk(row)||bounds.some(b=>b.index===i&&ovEntryRisk(b))?' data-risk':''}>
       <time datetime="${row.day}T${row.time}">${row.time}</time>
       <div>${row.day!==rows[0].day?`<small>${ovDate(row.day)}</small>`:''}0${i+1} · ${esc(ovVenueName(ovVenue(row.venueId)))}
-        <small>${row.url?ovSource(row.url,ovArrivalLabel(row)+' →'):esc(ovArrivalLabel(row))}</small></div>
+        <small>${row.url?ovSource(row.url,ovArrivalLabel(row,bounds.find(b=>b.index===i))+' →'):esc(ovArrivalLabel(row))}</small>${ovWaitLine(bounds.find(b=>b.index===i),rows)}</div>
     </div>`).join('')}
   </details>`;
 }
@@ -402,14 +436,17 @@ function ovArrivalPanel(rows){
 function ovPlanNotices(p){
   if(!p.when)return [];
   const rows=ovWalkArrivals(p);
-  const notes=rows.flatMap(row=>{
+  const bounds=ovVisitBounds(p,rows);
+  const notes=rows.flatMap((row,i)=>{
+    const bound=bounds.find(b=>b.index===i);
     const v=ovVenue(row.venueId);
     const note=ovVisitNotice(v,row.day,ovStopProgramme(p,v.venueId));
     const alert=ovEntryRisk(row)||row.status==='before-open';
     const overnight=row.day!==p.when.slice(0,10);
-    if(!note&&!alert&&!overnight&&!row.starts)return [];
+    if(!note&&!alert&&!overnight&&!row.starts&&!bound)return [];
     const text=[ovVenueName(v),ovArrivalClock(row,p.when.slice(0,10)),note?.text];
-    if(!note||row.starts||alert&&row.status!=='venue-closed'&&row.status!=='event-closed')text.push(ovArrivalLabel(row));
+    if(!note||row.starts||alert&&row.status!=='venue-closed'&&row.status!=='event-closed')text.push(ovArrivalLabel(row,bound));
+    if(bound)text.push(ovWaitText(bound,rows));
     return [text.filter(Boolean).join(' · ')];
   });
   if(notes.length)notes.unshift(ovText('Расчёт по времени ходьбы, без посещений и очередей.','Walking estimates exclude visits and queues.'));
@@ -699,7 +736,7 @@ function ovWalkView(el,p){
             <label>${t('Человек','Group size')}<select id="ow-size">${Array.from({length:9},(_,i)=>opt(String(i+2),String(i+2),String(p.capacity))).join('')}</select></label></div>`}
           ${p.when?`<small>${esc(ovTime(p))} · ${esc(ovCity(city))} · ${esc(OV_TIME_ZONES[city])}</small>`:''}
           ${timeIssue?`<p role="alert">${timeIssue} ${join?t('Уточните время у организатора.','Ask the host to confirm the time.'):t('Выберите другое время.','Choose another time.')}</p>`:''}
-          ${ovArrivalPanel(arrivals)}
+          ${ovArrivalPanel(p,arrivals)}
           ${join&&!timeIssue?ovOffer(p):''}
           <div class="ow-actions">${btn('save',isSaved?t('Убрать из моих','Unsave'):join?t('Сохранить встречу','Save meeting'):t('Сохранить','Save'))}
             ${btn('share',join?t('Я иду · ответить','Count me in · reply'):t('Пригласить друзей','Invite friends'),'class="ow-primary"'+(timeIssue||!join&&confirmed>=p.capacity?' disabled':''))}${join?'':btn('postcard',t('Открытка · QR','Postcard · QR'),'aria-expanded="false" aria-controls="ow-postcard"'+(timeIssue||confirmed>=p.capacity?' disabled':''))}${p.when&&!timeIssue?btn('ical',t('В календарь · .ics','Add to calendar · .ics')):''}</div>
@@ -900,14 +937,16 @@ function ovWalkView(el,p){
         // options under the visitor's pointer or closing the disclosure.
         const paintTimes=()=>{
           if(!draft.when)return;
-          for(const row of ovWalkArrivals(draft)){
+          const rows=ovWalkArrivals(draft),bounds=ovVisitBounds(draft,rows);
+          for(const [i,row] of rows.entries()){
+            const bound=bounds.find(b=>b.index===i);
             const marker=$('[data-eta="'+row.venueId+'"]',box);
             if(!marker)continue;
-            const label=ovArrivalLabel(row);
+            const label=ovArrivalLabel(row,bound);
             marker.dataset.arrival=row.status;
-            marker.toggleAttribute('data-risk',ovEntryRisk(row));
+            marker.toggleAttribute('data-risk',ovEntryRisk(row)||!!bound&&ovEntryRisk(bound));
             marker.innerHTML=`<time datetime="${row.day}T${row.time}">${row.time}</time>
-              ${row.url?ovSource(row.url,label+' →'):esc(label)}`;
+              ${row.url?ovSource(row.url,label+' →'):esc(label)}${ovWaitLine(bound,rows)}`;
           }
         };
         paintTimes();

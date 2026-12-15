@@ -551,14 +551,18 @@ function ovFieldView(el){
     }
     const p=s.route||ovFieldPlan(v.venueId,s);
     const bridge=ovBridge({...p,lensId:s.lensId},v.venueId);
-    const arrival=ovWalkArrivals(p).find(row=>row.venueId===v.venueId);
-    if(arrival&&(ovEntryRisk(arrival)||arrival.starts)){
+    const times=ovWalkArrivals(p),at=times.findIndex(row=>row.venueId===v.venueId);
+    const arrival=times[at],bound=ovVisitBounds(p,times).find(b=>b.index===at);
+    if(bound&&(ovEntryRisk(bound)||ovWaitShiftsSession(arrival,bound))){
+      $('#ol-arrival',el).textContent=ovWaitText(bound,times);
+    }else if(arrival&&(ovEntryRisk(arrival)||arrival.starts)){
       $('#ol-arrival',el).textContent=t('По плану ','Planned ')+ovArrivalClock(arrival,p.when.slice(0,10))+' · '+ovArrivalLabel(arrival);
     }
     panel.innerHTML=`<article data-venue-id="${bridge.venueId}" data-route-id="${bridge.routeId}" data-lens-id="${bridge.lensId}" data-lat="${bridge.lat}" data-lon="${bridge.lon}">
       <div class="ow-row"><span>${esc(ovCity(v.city))}</span><span>${bridge.lat.toFixed(5)}° · ${bridge.lon.toFixed(5)}°</span></div>
       <h2>${esc(ovVenueName(v))}</h2>${ovSource(v.url,t(...v.address)+' →')}
       ${ovVisitWarning(v,arrival?.day||p.when.slice(0,10)||ovDays.get(v.city)||NOW,s.eventId?ovEventIndex.get(s.eventId):ovStopProgramme(p,v.venueId))}
+      ${ovWaitLine(bound,times)}
       ${arrival&&ovEntryRisk(arrival)?`<p class="ow-unconfirmed">${t('Пешком без остановок','Walking without stops')} · ${esc(ovArrivalClock(arrival,p.when.slice(0,10)))} · ${esc(ovArrivalLabel(arrival))}</p>`:''}
       ${v.outdoorStop?`<p>${esc(t(...v.outdoorStop))}</p>`:''}
       <div class="ol-links">${s.point?'':`<a href="#onview/${s.guest?'join':'walk'}/${ovEncode(p)}" >${s.route?t('К прогулке','Back to walk'):t('Собрать прогулку','Plan a walk')} →</a>`}

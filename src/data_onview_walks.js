@@ -520,7 +520,15 @@ function ovFriendPairs(city,first,second,day,budget,pinned='',complete=false,whe
       minimum=Math.min(minimum,leg[1]);
       if(budget&&leg[1]>budget)continue;
       const stops=[a.venueId,b.venueId];
-      choices.push({stops,leg,secondDay,conflicts:conflict(a,0)+conflict(b,leg[1]),coverage:listed(day,a.venueId)+listed(secondDay,b.venueId)});
+      let conflicts=conflict(a,0)+conflict(b,leg[1]);
+      // Compare the selected programmes in both directions before deduplication.
+      // A choice made later in the widget must not reorder it under the pointer.
+      if(!conflicts&&project&&selectedEvents.some(e=>e?.venueId===a.venueId)&&
+        (b.calendar?.hours||selectedEvents.some(e=>e?.venueId===b.venueId))){
+        const [bound]=ovVisitBounds({when,stops,subject:'',programmes:selected,sessionChoice:sessions});
+        if(bound&&ovEntryRisk(bound))conflicts++;
+      }
+      choices.push({stops,leg,secondDay,conflicts,coverage:listed(day,a.venueId)+listed(secondDay,b.venueId)});
     }
   }
   choices.sort((a,b)=>b.coverage-a.coverage||a.conflicts-b.conflicts||a.leg[1]-b.leg[1]||a.leg[0]-b.leg[0]);
@@ -854,4 +862,71 @@ function ovWalkArrivals(p){
     rows.push({venueId,minutes,day,time,...ovArrivalCheck(venue,day,time,event,event&&p.sessionChoice?.[event.id])});
   }
   return rows;
+}
+
+// Independent lower bound if the group attends the selected programmes.
+// Keep the original arrival day as the date of each document and selection.
+// Only a later bound is returned. No visit, queue or show duration is assumed.
+/** @typedef {{index:number,from:number,since:string,day:string,time:string,
+ * delay:number,limit?:string,status:OvArrivalCheck['status']}} OvVisitBound */
+/** @param {Parameters<typeof ovWalkArrivals>[0]} p
+ * @param {OvArrival[]} [rows] @returns {OvVisitBound[]} */
+function ovVisitBounds(p,rows=ovWalkArrivals(p)){
+  if(rows.length<2||!p.when||rows.length!==p.stops.length)return [];
+  const selected=[p.subject,...(p.programmes||[])].filter(Boolean);
+  if(!selected.length)return [];
+  const included=new Set(OV_EVENTS.filter(e=>selected.includes(e.id)).map(e=>e.venueId));
+  if(!rows.slice(0,-1).some(r=>r.url&&(r.starts||r.hours)&&included.has(r.venueId)))return [];
+  const city=OV_VENUES.find(v=>v.venueId===p.stops[0])?.city;
+  if(!city)return [];
+  const meeting=ovInstants(city,p.when);
+  if(meeting.length!==1)return [];
+  const project=ovWalkClock(city,meeting[0]);
+  /** @type {OvVisitBound[]} */
+  const bounds=[];
+  let delay=0,from=-1,since='';
+  for(const [index,row] of rows.entries()){
+    if(!delay&&index===rows.length-1)break;
+    const arrival=row.minutes+delay;
+    // A missing or repeated local time is not an unambiguous constraint.
+    /** @param {string} at */
+    const instant=at=>{
+      const times=ovInstants(city,row.day+'T'+at);
+      return times.length===1?(times[0]-meeting[0])/60000:NaN;
+    };
+    /** @type {OvArrivalCheck['status']} */
+    let status='unknown';
+    let limit,waitFor,waitUntil=NaN;
+    if(row.url&&row.starts?.length){
+      const slots=row.starts.map(at=>({at,minute:instant(at)}));
+      if(slots.every(s=>Number.isFinite(s.minute))){
+        // Earliest reachable listed start, or the one explicitly agreed to.
+        // Do not select it on behalf of the group.
+        const next=slots.find(s=>s.minute>=arrival);
+        limit=(next||slots[slots.length-1]).at;
+        status=!next?'after-start':next.minute===arrival?'at-start':'before-start';
+        if(next){waitFor=next.at;waitUntil=next.minute;}
+      }
+    }else if(row.url&&row.hours){
+      const {open,close,lastEntry}=row.hours;
+      // An outdoor rendezvous alone does not imply waiting for admission.
+      const opening=instant(open);
+      if(included.has(row.venueId)){waitFor=open;waitUntil=opening;}
+      if(delay){
+        const end=instant(close),last=lastEntry?instant(lastEntry):end;
+        if(Number.isFinite(end)&&Number.isFinite(last)){
+          if(arrival>=end){limit=close;status=arrival>end?'after-close':'at-close';}
+          else if(lastEntry&&arrival>=last){
+            limit=lastEntry;status=arrival>last?'after-last-entry':'at-last-entry';
+          }else if(arrival<opening){limit=open;status='before-open';}
+          else if(Number.isFinite(opening)){limit=lastEntry||close;status='within-hours';}
+        }
+      }
+    }
+    if(delay)bounds.push({index,from,since,...project(arrival),delay,status,limit});
+    if(waitFor&&waitUntil>arrival){
+      delay=waitUntil-row.minutes;from=index;since=waitFor;
+    }
+  }
+  return bounds;
 }

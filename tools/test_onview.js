@@ -1328,3 +1328,5 @@ test('Russian Museum buildings stay separate from historic events and unpinned w
   assert(verified.length>=5);
   for(const w of verified)assert(!w.collection.venueId&&w.show.url);
 });
+
+require('./test_onview_bounds');
