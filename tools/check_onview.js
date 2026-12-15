@@ -120,6 +120,8 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
   for(const v of venues){
     const key=v.venueId;
     assert(nonempty(key)&&/^[a-z0-9-]+$/.test(key)&&!buildings.has(key),'invalid or duplicate venue ID');
+    if(v.lensIds!==undefined)assert(Array.isArray(v.lensIds)&&v.lensIds.length&&new Set(v.lensIds).size===v.lensIds.length
+      &&v.lensIds.every(id=>OV_LENSES.some(l=>l.lensId===id)),key+' invalid venue lens');
     checkCity(v.city,places);
     assert(OV_TIME_ZONES[v.city]&&isDay(ovVenueDay(v.city,new Date())),key+' invalid local time zone');
     const [lon,lat]=places[v.city].ll;
@@ -207,7 +209,8 @@ function validateWalks(routes=OV_WALKS,lenses=OV_LENSES,foot=OV_FOOT){
   for(const [route,qs] of Object.entries(OV_QUIZZES)){
     assert(OV_WALKS.some(r=>r.routeId===route)&&qs.length===3,'quiz route');
     for(const q of qs){
-      assert(q.works.length&&q.works.every(id=>workIds.has(id)),'quiz evidence');
+      assert(q.works.length&&new Set(q.works).size===q.works.length&&q.works.every(id=>workIds.has(id)&&OV_COLLECTION.some(w=>w.id===id&&w.collection.inventory)),'quiz evidence');
+      assert(Number.isInteger(q.correct)&&[0,1].every(l=>new Set(q.choices.map(p=>p[l])).size===q.choices.length),'quiz choices');
       assert(q.choices.length>=2&&q.choices[q.correct]&&[q.question,q.why,...q.choices].every(p=>p.length===2&&p.every(nonempty)),'quiz answers');
     }
   }
@@ -261,4 +264,4 @@ if (require.main === module) {
   console.log('ON VIEW · '+ON_VIEW.length+' lots, '+OV_COLLECTION.length+' collection records, '+OV_EVENTS.length+' events, '+OV_VENUES.length+' venues checked');
 }
 module.exports = {ovICalLine,ovInstants,validatePaths,validateWalks,validateMuseums,validate,ovDimensions,ovStatusAt,ovVenueDay,
-  ...structuredClone({ON_VIEW,ON_VIEW_PILOT,ON_VIEW_PLACES,OV_VENUES,OV_COLLECTION,OV_EVENTS,OV_PATHS,OV_LENSES,OV_WALKS,OV_FOOT})};
+  ...structuredClone({ON_VIEW,ON_VIEW_PILOT,ON_VIEW_PLACES,OV_VENUES,OV_COLLECTION,OV_EVENTS,OV_QUIZZES,OV_PATHS,OV_LENSES,OV_WALKS,OV_FOOT})};

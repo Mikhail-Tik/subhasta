@@ -203,7 +203,8 @@ function ovWalkView(el,p){
       <div class="ow-lenses">${[15,30,60,0].map(n=>`<button data-budget="${n}">${n?t('До '+n+' мин','Up to '+n+' min'):t('Любая длина','Any length')}</button>`).join('')}</div>
       <small>${t('Только переходы пешком. Афиша на ','Walking time only. Listings for ')}${ovDate(visit)}</small><div class="ow-results" aria-live="polite"></div>
     </details>`}
-    <div class="ow-jumps">${btn('meet',t('К встрече','Meeting'))}${btn('play',t('Задания','Challenges'))}${saved.length?btn('saved',t('Мои прогулки','My walks')):''}</div>
+    <div class="ow-jumps">${btn('meet',t('К встрече','Meeting'))}${btn('play',t('Задания','Challenges'))}${btn('journal',t('Полевой дневник','Field journal'),'aria-expanded="false" aria-controls="ow-journal"')}${saved.length?btn('saved',t('Мои прогулки','My walks')):''}</div>
+    <section id="ow-journal" hidden></section>
     <div class="ow-layout">
       <section><div class="ow-row"><span>${t('Пешком','On foot')} · ${ovDistance(p)}</span><span>${t('Остановки','Stops')} · 0${stops.length}</span></div>
         <h2>${esc(title)}</h2>${ovSubject(p)}
@@ -262,11 +263,16 @@ function ovWalkView(el,p){
   /** @param {string} text */
   const notify=text=>{$('.ow-notice',el).textContent=text;};
   const fail=()=>notify(t('Сохранено до перезагрузки. Браузер запретил постоянное хранение.','Kept until reload. Browser storage is unavailable.'));
+  const journal=$('#ow-journal',el);
+  function refresh(){
+    if(!journal.hidden)journal.innerHTML=ovJournal(p,saved);
+  }
   function score(){
+    refresh();
     $('#ow-score',el).textContent=done.size+' / 3'+(done.size===3?t(' · Пройдено',' · Complete'):'');
   }
   score();
-  if(quiz)ovQuizBind(el,quiz,quizKey,fail);
+  if(quiz)ovQuizBind(el,quiz,quizKey,fail,refresh);
   if(!join){
     const routes=OV_WALKS.filter(r=>ovVenue(r.stops[0]).city===city).map(r=>{
       const plan=ovStart(r.routeId);
@@ -281,7 +287,7 @@ function ovWalkView(el,p){
       const results=$('.ow-results',el);
       results.innerHTML=routes.filter(a=>!budget||a.mins<=budget).map(({r,plan,mins,count})=>
         `<button data-itinerary="${r.routeId}" data-minutes="${mins}" aria-pressed="${r.routeId===ovRouteId(p)}">
-          <span>${esc(t(...r.title))}</span><small>${ovDistance(plan)} · ${t(...ovLens(r.lensId).name)}${count?t(' · В афише ',' · Events ')+count:''}</small>
+          <span>${esc(t(...r.title))}</span><small>${ovDistance(plan)} · ${t(...ovLens(r.lensId).name)}${count?t(' · В афише ',' · Events ')+count:''}${OV_QUIZZES[r.routeId]?t(' · Сверка в паре',' · Pair quiz'):''}</small>
         </button>`).join('')||`<p>${t('Коротких маршрутов пока нет. Увеличьте время или соберите свой.','No matches. Allow more time or plan your own walk.')}</p>`;
       $$('[data-itinerary]',results).forEach(button=>button.onclick=()=>{
         const route=ovStart(button.dataset.itinerary||'');
@@ -317,6 +323,10 @@ function ovWalkView(el,p){
   });
   $$('[data-ow]',el).forEach(b=>b.onclick=()=>{
     const {ow,i='0',id,key}=b.dataset,j=Number(i);
+    if(ow==='journal'){
+      journal.hidden=!journal.hidden;
+      b.setAttribute('aria-expanded',String(!journal.hidden));refresh();return;
+    }
     if(ow==='play'||ow==='meet'||ow==='saved'){
       const dest=$(ow==='play'?'.ow-play':ow==='meet'?'.ow-ticket':'.ow-saved',el);
       dest.tabIndex=-1;focusEl(dest);scrollToEl(dest);return;
@@ -399,15 +409,17 @@ function ovQuizMarkup(quiz){
       <div><span class="ov-caption">0${i+1}</span><h4>${esc(t(...q.question))}</h4>
         ${q.works.map(id=>{
           const w=ovWorks.get(id);
-          return w?.collection?ovSource(w.collection.url,ovArtist(w)+' · '+w.collection.inventory+' →')+(w.show?ovSource(w.show.extraUrl||w.show.url,t('Показ →','Display →')):''):'';
+          if(!w?.collection)return '';
+          const details=w.eventSources?.['flv-paris-morozov']||[w.show?.url,w.show?.extraUrl].find(url=>url?.includes('#page='))||w.show?.extraUrl||w.show?.url;
+          return `<div>${ovSource(w.collection.url,ovArtist(w)+' · '+w.collection.inventory+' →')}${details?ovSource(details,t('Показ →','Display →')):''}<a href="#onview/${w.id}">${t('Карточка','Work record')} →</a></div>`;
         }).join(' ')}</div>
       <div>${q.choices.map((a,j)=>`<button data-answer="${j}" aria-pressed="false">${esc(t(...a))}</button>`).join('')}<p role="status"></p></div>
     </div>`).join('')}
     <button id="ow-retry">${t('Начать заново','Play again')}</button>
   </section>`;
 }
-/** @param {HTMLElement} el @param {OnViewQuiz[]} quiz @param {string} key @param {()=>void} fail */
-function ovQuizBind(el,quiz,key,fail){
+/** @param {HTMLElement} el @param {OnViewQuiz[]} quiz @param {string} key @param {()=>void} fail @param {()=>void} refresh */
+function ovQuizBind(el,quiz,key,fail,refresh){
   const t=ovText,answers=ovLocal(key);
   function show(){
     let score=0;
@@ -428,7 +440,51 @@ function ovQuizBind(el,quiz,key,fail){
     });
     $('#ow-quiz-score',el).textContent=score+' / 3'+(score===3?t(' · Знатоки маршрута',' · Route experts'):'');
   }
-  function persist(){if(!ovKeep(key,answers))fail();show();}
+  function persist(){if(!ovKeep(key,answers))fail();show();refresh();}
   $('#ow-retry',el).onclick=()=>{answers.length=0;persist();focusEl($('[data-answer]',el));};
   show();
+}
+
+/** Read on demand. Earned marks follow the current local answers, never GPS.
+ * @param {OnViewPlan} plan @param {string[]} saved */
+function ovJournal(plan,saved){
+  const t=ovText;
+  const templates=OV_WALKS.map(r=>ovStart(r.routeId));
+  const personal=saved.map(s=>ovDecode(s.replace(/^join\//,''))).filter(p=>!!p);
+  const all=[plan,...personal,...templates];
+  const stops=new Map(all.map(p=>[p.stops.join('.'),p.stops]));
+  /** @type {string[]} */
+  const pages=[];
+  const cities=new Set(),topics=new Set();
+  let complete=0,solved=0;
+  for(const ids of stops.values()){
+    const id=ovRouteId({stops:ids}),test=OV_QUIZZES[id];
+    const answers=test?ovLocal(ovWalkKey+'.quiz.'+id):[];
+    const right=test?test.filter((q,i)=>String(q.correct)===answers[i]).length:0;
+    if(right===3)solved++;
+    const city=ovVenue(ids[0]).city;
+    const first=all.find(p=>p.stops.join('.')===ids.join('.'));
+    for(const lens of OV_LENSES){
+      const progress=ovLocal(ovTaskKey(ids,lens.lensId));
+      const n=['0','1','2'].filter(i=>progress.includes(i)).length;
+      const questions=!!test&&first?.lensId===lens.lensId;
+      if(!n&&!(questions&&answers.length))continue;
+      if(n===3){cities.add(city);topics.add(lens.lensId);complete++;}
+      const route={stops:ids,lensId:lens.lensId,when:'',capacity:4,subject:''};
+      const award=n===3||questions&&right===3;
+      pages.push(`<a class="ow-stamp" data-earned="${award}" href="#onview/walk/${ovEncode(route)}">
+        <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" fill="none" stroke="currentColor">
+          <circle cx="24" cy="24" r="22"/><circle cx="24" cy="24" r="18" stroke-dasharray="1 3"/>
+          <path d="M14 34L20 20L34 14L28 28ZM20 20L28 28M14 34L34 14"/></svg>
+        <span><small>${esc(ovCity(city))} · ${esc(t(...lens.name))}</small>
+          <strong>${esc(ovWalkTitle(route))} →</strong>
+          <small>${t('Наблюдения','Observations')} ${n}/3${questions?t(' · Сверка ',' · Quiz ')+right+'/3':''}</small>
+        </span></a>`);
+    }
+  }
+  return `<h3>${t('Полевой дневник','Field journal')}</h3>
+    <div class="ow-totals">${[t('Серии наблюдений','Observation sets'),t('Линзы','Lenses'),t('Города','Cities'),t('Сверки в паре','Pair quizzes')].map((label,i)=>`<span>${label}<b>${[complete,topics.size,cities.size,solved][i]}</b></span>`).join('')}</div>
+    <p>${t('Отметьте три наблюдения или верно ответьте на все вопросы, чтобы получить золотой оттиск. Здесь видны готовые, сохранённые и текущая прогулки на этом устройстве. Отметки не подтверждают посещение.',
+      'Complete three observations or answer every question correctly to earn a gold stamp. Includes curated, saved and current walks on this device. Marks do not verify attendance.')}</p>
+    ${pages.length?`<p>${t('Откройте маршрут для новой встречи.','Open an itinerary to plan a new meeting.')}</p><div class="ow-stamps">${pages.join('')}</div>`:''}`;
 }

@@ -10,11 +10,9 @@ function ovBearing(from,to){
 }
 /** @param {OnViewVenue} v @param {string} lensId */
 function ovThrough(v,lensId){
-  const id=v.venueId;
-  if(lensId==='books')return /bulgakov|peredelkino|brodsky|voznesensky|mhat|nations|bdt-|fomenko|opera|drama|theatre|shakespeare|carnavalet|gorky|novat/.test(id);
-  if(lensId==='hidden')return /gisich|anna-nova|myth|brodsky|winzavod|triumph|ekaterina|zotov|melnikov|scriabin|radio|sevcable|holland|peredelkino|sovcom|isaw|ton-centre|tinguely|jardin|naive|arsenal|sandetsky|khazine|nsk-local|srn-local|petit-palais|carnavalet/.test(id);
-  if(lensId==='art')return !/theatre|mariinsky|concert|philharmoni|mhat|novat|gorky|bdt-|fomenko|tchaikovsky|opera|brodsky|bulgakov|radio|zaryadye/.test(id);
-  return true;
+  // The topics come from exhibition programmes and venue histories.
+  // A legacy venue without tags remains visible through the city history lens.
+  return v.lensIds?v.lensIds.includes(lensId):lensId==='history';
 }
 /** @param {string} city @returns {OvPosition} */
 function ovSimOrigin(city){

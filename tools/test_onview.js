@@ -246,3 +246,13 @@ test('civil meeting times distinguish daylight saving gaps, folds and offsets ou
   assert.equal(folded.replaceAll('\r\n ',''),line);
   for(const part of folded.split('\r\n'))assert(Buffer.byteLength(part)<=75&&!part.includes('�'));
 });
+
+test('venue topics are explicit and pair exercises trace back to distinct museum objects',()=>{
+  assert(venues.every(v=>v.lensIds?.length));
+  assert(venues.find(v=>v.venueId==='spb-dom-radio-nevsky').lensIds.includes('books'));
+  assert(!venues.find(v=>v.venueId==='venice-arsenale').lensIds.includes('hidden'));
+  for(const lensIds of [[],['books','books'],['not-a-lens']])rejectMutation(d=>d.venues[0].lensIds=lensIds);
+  const {OV_QUIZZES}=require('./check_onview');
+  assert(Object.keys(OV_QUIZZES).length>=12);
+  for(const questions of Object.values(OV_QUIZZES))assert.equal(new Set(questions.map(q=>q.question[0])).size,3);
+});

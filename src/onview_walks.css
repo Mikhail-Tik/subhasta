@@ -131,3 +131,16 @@
 .ow-agenda div{padding:12px 0}
 .ow-key{letter-spacing:.02em;flex-wrap:wrap;text-transform:none}
 .ow-key a{font:12px/1.4 var(--mono);color:inherit}
+
+#ow-journal{padding:20px clamp(14px,3vw,40px);background:var(--paper2);border-block:1px solid var(--rule2);margin:12px 0}
+#v-onview #ow-journal p{font:15px/1.55 var(--ui);max-width:68ch;margin:12px 0}
+.ow-totals,.ow-stamps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin:18px 0}
+.ow-totals{grid-template-columns:repeat(4,1fr)}
+.ow-totals span{font:14px var(--ui);display:flex;flex-direction:column;justify-content:space-between;padding:9px 0;border-top:1px solid var(--rule2)}
+.ow-totals b{font:36px var(--display)}
+.ow-stamp{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--rule2);text-decoration:none;background:var(--paper)}
+.ow-stamp svg{flex:none;color:var(--ink2)}
+.ow-stamp[data-earned=true] svg{color:var(--gilt);stroke-width:1.5}
+.ow-stamp:hover,.ow-stamp[data-earned=true]{border-color:var(--gilt)}
+.ow-stamp strong{display:block;font:22px/1.2 var(--display);margin:6px 0}
+@media(max-width:690px){.ow-totals{grid-template-columns:repeat(2,1fr)}}

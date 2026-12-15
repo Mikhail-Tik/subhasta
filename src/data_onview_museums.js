@@ -15,7 +15,11 @@ const OV_VENUES=[
     ],
     "lat": 48.87667,
     "lon": 2.26333,
-    "url": "https://www.fondationlouisvuitton.fr/en/visit"
+    "url": "https://www.fondationlouisvuitton.fr/en/visit",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "london-royal-academy",
@@ -30,7 +34,11 @@ const OV_VENUES=[
     ],
     "lat": 51.50917,
     "lon": -0.13944,
-    "url": "https://www.royalacademy.org.uk/plan-your-visit"
+    "url": "https://www.royalacademy.org.uk/plan-your-visit",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "new-york-met-fifth-avenue",
@@ -45,7 +53,12 @@ const OV_VENUES=[
     ],
     "lat": 40.7794,
     "lon": -73.9631,
-    "url": "https://www.metmuseum.org/plan-your-visit"
+    "url": "https://www.metmuseum.org/plan-your-visit",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "new-york-christies",
@@ -60,7 +73,11 @@ const OV_VENUES=[
     ],
     "lat": 40.758575,
     "lon": -73.980023,
-    "url": "https://www.christies.com/en/locations/new-york"
+    "url": "https://www.christies.com/en/locations/new-york",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "basel-kunstmuseum",
@@ -75,7 +92,11 @@ const OV_VENUES=[
     ],
     "lat": 47.554032,
     "lon": 7.594193,
-    "url": "https://kunstmuseumbasel.ch/en/visit/plan-your-visit"
+    "url": "https://kunstmuseumbasel.ch/en/visit/plan-your-visit",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "venice-giardini",
@@ -90,7 +111,11 @@ const OV_VENUES=[
     ],
     "lat": 45.429291,
     "lon": 12.356997,
-    "url": "https://www.labiennale.org/en/art/2026/prepare-your-visit"
+    "url": "https://www.labiennale.org/en/art/2026/prepare-your-visit",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "tokyo-nmwa",
@@ -105,7 +130,11 @@ const OV_VENUES=[
     ],
     "lat": 35.71556,
     "lon": 139.77583,
-    "url": "https://www.nmwa.go.jp/en/visit/map.html"
+    "url": "https://www.nmwa.go.jp/en/visit/map.html",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "msk-ton-centre",
@@ -120,7 +149,12 @@ const OV_VENUES=[
     ],
     "lat": 55.781164,
     "lon": 37.653135,
-    "url": "https://ton-center.ru/"
+    "url": "https://ton-center.ru/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-ges-2",
@@ -135,7 +169,12 @@ const OV_VENUES=[
     ],
     "lat": 55.742628,
     "lon": 37.612764,
-    "url": "https://ges-2.org/contacts"
+    "url": "https://ges-2.org/contacts",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-garage",
@@ -150,7 +189,12 @@ const OV_VENUES=[
     ],
     "lat": 55.727875,
     "lon": 37.60164,
-    "url": "https://garagemca.org/visit"
+    "url": "https://garagemca.org/visit",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-sovcom",
@@ -165,7 +209,12 @@ const OV_VENUES=[
     ],
     "lat": 55.779008,
     "lon": 37.629484,
-    "url": "https://sovcom.ru/galereya/contacts/"
+    "url": "https://sovcom.ru/galereya/contacts/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-manege",
@@ -180,7 +229,12 @@ const OV_VENUES=[
     ],
     "lat": 59.934,
     "lon": 30.3024,
-    "url": "https://manege.spb.ru/contacts/"
+    "url": "https://manege.spb.ru/contacts/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-pushkin-gallery",
@@ -195,7 +249,12 @@ const OV_VENUES=[
     ],
     "lat": 55.746668,
     "lon": 37.605123,
-    "url": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    "url": "https://pushkinmuseum.art/museum/buildings/gallery/index.php",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-pushkin-museum",
@@ -210,7 +269,11 @@ const OV_VENUES=[
     ],
     "lat": 55.7473,
     "lon": 37.6053,
-    "url": "https://pushkinmuseum.art/museum/buildings/main/index.php"
+    "url": "https://pushkinmuseum.art/museum/buildings/main/index.php",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "spb-hermitage-general-staff",
@@ -225,7 +288,12 @@ const OV_VENUES=[
     ],
     "lat": 59.938175,
     "lon": 30.317354,
-    "url": "https://visit-petersburg.ru/leisure/places/tp-194587-ermitazh-glavnyy-shtab/"
+    "url": "https://visit-petersburg.ru/leisure/places/tp-194587-ermitazh-glavnyy-shtab/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "spb-hermitage-winter-palace",
@@ -240,7 +308,11 @@ const OV_VENUES=[
     ],
     "lat": 59.939845,
     "lon": 30.314021,
-    "url": "https://visit-petersburg.ru/leisure/places/zimniy-dvorets-gosudarstvennyy-ermitazh/"
+    "url": "https://visit-petersburg.ru/leisure/places/zimniy-dvorets-gosudarstvennyy-ermitazh/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "msk-tretyakov-lavrushinsky",
@@ -255,7 +327,12 @@ const OV_VENUES=[
     ],
     "lat": 55.741641254077,
     "lon": 37.620162382126,
-    "url": "https://www.tretyakovgallery.ru/for-visitors/museums/istoricheskoe-zdanie/"
+    "url": "https://www.tretyakovgallery.ru/for-visitors/museums/istoricheskoe-zdanie/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-tretyakov-krymsky",
@@ -270,7 +347,12 @@ const OV_VENUES=[
     ],
     "lat": 55.7349699579,
     "lon": 37.605693398148,
-    "url": "https://www.tretyakovgallery.ru/for-visitors/museums/novaya-tretyakovka/"
+    "url": "https://www.tretyakovgallery.ru/for-visitors/museums/novaya-tretyakovka/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "spb-rusmuseum-mikhailovsky",
@@ -285,7 +367,12 @@ const OV_VENUES=[
     ],
     "lat": 59.938832156832,
     "lon": 30.331950114206,
-    "url": "https://rusmuseum.ru/museums/mikhailovsky-palace/"
+    "url": "https://rusmuseum.ru/museums/mikhailovsky-palace/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "spb-rusmuseum-benois",
@@ -300,7 +387,12 @@ const OV_VENUES=[
     ],
     "lat": 59.938648300375,
     "lon": 30.328825505279,
-    "url": "https://rusmuseum.ru/museums/benois-wing/"
+    "url": "https://rusmuseum.ru/museums/benois-wing/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "spb-rusmuseum-marble",
@@ -315,7 +407,11 @@ const OV_VENUES=[
     ],
     "lat": 59.944853857472,
     "lon": 30.32659047803,
-    "url": "https://rusmuseum.ru/museums/marble-palace/"
+    "url": "https://rusmuseum.ru/museums/marble-palace/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "chelyabinsk-art-gallery",
@@ -330,7 +426,11 @@ const OV_VENUES=[
     ],
     "lat": 55.1682091,
     "lon": 61.4018364,
-    "url": "https://chelmusart.ru/node/17701"
+    "url": "https://chelmusart.ru/node/17701",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "spb-erarta",
@@ -345,7 +445,11 @@ const OV_VENUES=[
     ],
     "lat": 59.932206,
     "lon": 30.25144,
-    "url": "https://www.erarta.com/ru/visit/contacts/"
+    "url": "https://www.erarta.com/ru/visit/contacts/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "msk-russian-impressionism",
@@ -360,7 +464,11 @@ const OV_VENUES=[
     ],
     "lat": 55.780328,
     "lon": 37.570409,
-    "url": "https://www.rusimp.su/guest#schedule"
+    "url": "https://www.rusimp.su/guest#schedule",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "msk-mamm",
@@ -375,7 +483,12 @@ const OV_VENUES=[
     ],
     "lat": 55.741545,
     "lon": 37.598576,
-    "url": "https://mamm.art/museum/"
+    "url": "https://mamm.art/museum/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-ekaterina",
@@ -390,7 +503,12 @@ const OV_VENUES=[
     ],
     "lat": 55.762004,
     "lon": 37.626448,
-    "url": "https://ekaterina-foundation.ru/rus/contacts/"
+    "url": "https://ekaterina-foundation.ru/rus/contacts/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-ovcharenko-winzavod",
@@ -405,7 +523,12 @@ const OV_VENUES=[
     ],
     "lat": 55.756259,
     "lon": 37.665714,
-    "url": "https://ovcharenko.art/ru/contact/"
+    "url": "https://ovcharenko.art/ru/contact/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-triumph",
@@ -420,7 +543,12 @@ const OV_VENUES=[
     ],
     "lat": 55.754843,
     "lon": 37.624357,
-    "url": "https://triumph.gallery/about/"
+    "url": "https://triumph.gallery/about/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-marina-gisich",
@@ -435,7 +563,12 @@ const OV_VENUES=[
     ],
     "lat": 59.920683,
     "lon": 30.311508,
-    "url": "https://www.gisich.com/ru/contacts/"
+    "url": "https://www.gisich.com/ru/contacts/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-pop-off-art-winzavod",
@@ -450,7 +583,12 @@ const OV_VENUES=[
     ],
     "lat": 55.755807,
     "lon": 37.665661,
-    "url": "https://popoffart.com/contacts"
+    "url": "https://popoffart.com/contacts",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "paris-jardin-acclimatation",
@@ -465,7 +603,11 @@ const OV_VENUES=[
     ],
     "lat": 48.87775,
     "lon": 2.26912,
-    "url": "https://www.jardindacclimatation.fr/"
+    "url": "https://www.jardindacclimatation.fr/",
+    "lensIds": [
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "london-tate-modern",
@@ -480,7 +622,11 @@ const OV_VENUES=[
     ],
     "lat": 51.50765,
     "lon": -0.09935,
-    "url": "https://www.tate.org.uk/visit/tate-modern"
+    "url": "https://www.tate.org.uk/visit/tate-modern",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "basel-tinguely",
@@ -495,7 +641,12 @@ const OV_VENUES=[
     ],
     "lat": 47.55887,
     "lon": 7.61246,
-    "url": "https://www.tinguely.ch/en.html"
+    "url": "https://www.tinguely.ch/en.html",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "venice-arsenale",
@@ -510,7 +661,11 @@ const OV_VENUES=[
     ],
     "lat": 45.43276,
     "lon": 12.34963,
-    "url": "https://www.labiennale.org/en/venues/arsenale"
+    "url": "https://www.labiennale.org/en/venues/arsenale",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "tokyo-national-museum",
@@ -525,7 +680,11 @@ const OV_VENUES=[
     ],
     "lat": 35.71754,
     "lon": 139.77645,
-    "url": "https://www.tnm.jp/?lang=en"
+    "url": "https://www.tnm.jp/?lang=en",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "chelyabinsk-opera",
@@ -540,7 +699,11 @@ const OV_VENUES=[
     ],
     "lat": 55.16742,
     "lon": 61.4017,
-    "url": "https://www.chelopera.ru/"
+    "url": "https://www.chelopera.ru/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "msk-tchaikovsky-hall",
@@ -555,7 +718,11 @@ const OV_VENUES=[
     ],
     "lat": 55.768919,
     "lon": 37.596348,
-    "url": "https://meloman.ru/hall/koncertnyj-zal-chajkovskogo/"
+    "url": "https://meloman.ru/hall/koncertnyj-zal-chajkovskogo/",
+    "lensIds": [
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-mhat-chekhov",
@@ -570,7 +737,12 @@ const OV_VENUES=[
     ],
     "lat": 55.760236,
     "lon": 37.612991,
-    "url": "https://mxat.ru/o-teatre/contacti/"
+    "url": "https://mxat.ru/o-teatre/contacti/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-theatre-of-nations",
@@ -585,7 +757,12 @@ const OV_VENUES=[
     ],
     "lat": 55.765773,
     "lon": 37.612971,
-    "url": "https://theatreofnations.ru/contacts/"
+    "url": "https://theatreofnations.ru/contacts/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-stanislavsky-electrotheatre",
@@ -600,7 +777,12 @@ const OV_VENUES=[
     ],
     "lat": 55.766761,
     "lon": 37.600899,
-    "url": "https://electrotheatre.ru/theatre/contacts/"
+    "url": "https://electrotheatre.ru/theatre/contacts/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-fomenko-new",
@@ -615,7 +797,12 @@ const OV_VENUES=[
     ],
     "lat": 55.743437,
     "lon": 37.535257,
-    "url": "https://fomenki.ru/way/"
+    "url": "https://fomenki.ru/way/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-zaryadye-hall",
@@ -630,7 +817,11 @@ const OV_VENUES=[
     ],
     "lat": 55.751287,
     "lon": 37.631405,
-    "url": "https://zaryadyehall.ru/contacts/"
+    "url": "https://zaryadyehall.ru/contacts/",
+    "lensIds": [
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-bolshoi-historic",
@@ -645,7 +836,11 @@ const OV_VENUES=[
     ],
     "lat": 55.760056,
     "lon": 37.618672,
-    "url": "https://benois.theatre.ru/massmedia/news/#36622"
+    "url": "https://benois.theatre.ru/massmedia/news/#36622",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "msk-zotov",
@@ -660,7 +855,12 @@ const OV_VENUES=[
     ],
     "lat": 55.770304,
     "lon": 37.564608,
-    "url": "https://centrezotov.ru/contacts/"
+    "url": "https://centrezotov.ru/contacts/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-shchusev",
@@ -675,7 +875,11 @@ const OV_VENUES=[
     ],
     "lat": 55.752475,
     "lon": 37.607278,
-    "url": "https://muar.ru/posetitelyam/"
+    "url": "https://muar.ru/posetitelyam/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "msk-melnikov-house",
@@ -690,7 +894,11 @@ const OV_VENUES=[
     ],
     "lat": 55.747988286046,
     "lon": 37.58921723677,
-    "url": "https://muar.ru/dom-melnikova/"
+    "url": "https://muar.ru/dom-melnikova/",
+    "lensIds": [
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-scriabin",
@@ -705,7 +913,12 @@ const OV_VENUES=[
     ],
     "lat": 55.750779,
     "lon": 37.590069,
-    "url": "https://scriabinmuseum.ru/contacts/"
+    "url": "https://scriabinmuseum.ru/contacts/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-voznesensky",
@@ -720,7 +933,13 @@ const OV_VENUES=[
     ],
     "lat": 55.73556,
     "lon": 37.624013,
-    "url": "https://www.voznesenskycenter.ru/visit/"
+    "url": "https://www.voznesenskycenter.ru/visit/",
+    "lensIds": [
+      "art",
+      "books",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-bulgakov-flat",
@@ -735,7 +954,13 @@ const OV_VENUES=[
     ],
     "lat": 55.766928,
     "lon": 37.593881,
-    "url": "https://bulgakovmuseum.ru/contacts"
+    "url": "https://bulgakovmuseum.ru/contacts",
+    "lensIds": [
+      "art",
+      "books",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-bulgakov-pirogovskaya",
@@ -750,7 +975,13 @@ const OV_VENUES=[
     ],
     "lat": 55.729251,
     "lon": 37.565658,
-    "url": "https://bulgakovmuseum.ru/contacts"
+    "url": "https://bulgakovmuseum.ru/contacts",
+    "lensIds": [
+      "art",
+      "books",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-bulgakov-arbat",
@@ -765,7 +996,12 @@ const OV_VENUES=[
     ],
     "lat": 55.748062,
     "lon": 37.59727,
-    "url": "https://bulgakovmuseum.ru/contacts"
+    "url": "https://bulgakovmuseum.ru/contacts",
+    "lensIds": [
+      "books",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-peredelkino",
@@ -780,7 +1016,12 @@ const OV_VENUES=[
     ],
     "lat": 55.657311,
     "lon": 37.334352,
-    "url": "https://pro-peredelkino.org/events/masterskaya-ekslibrisa"
+    "url": "https://pro-peredelkino.org/events/masterskaya-ekslibrisa",
+    "lensIds": [
+      "books",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-peredelkino-library",
@@ -795,7 +1036,12 @@ const OV_VENUES=[
     ],
     "lat": 55.656966,
     "lon": 37.333875,
-    "url": "https://pro-peredelkino.org/events/klub-chteniya-poezii"
+    "url": "https://pro-peredelkino.org/events/klub-chteniya-poezii",
+    "lensIds": [
+      "books",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-bulgakov-house",
@@ -810,7 +1056,12 @@ const OV_VENUES=[
     ],
     "lat": 55.7672422,
     "lon": 37.5936706,
-    "url": "https://dombulgakova.ru/kontakty/"
+    "url": "https://dombulgakova.ru/kontakty/",
+    "lensIds": [
+      "books",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-bdt-fontanka",
@@ -825,7 +1076,12 @@ const OV_VENUES=[
     ],
     "lat": 59.927467,
     "lon": 30.33092,
-    "url": "https://bdt.spb.ru/kak-doekhat/"
+    "url": "https://bdt.spb.ru/kak-doekhat/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "spb-bdt-kamenny",
@@ -840,7 +1096,12 @@ const OV_VENUES=[
     ],
     "lat": 59.976703,
     "lon": 30.275421,
-    "url": "https://bdt.spb.ru/kak-doekhat/"
+    "url": "https://bdt.spb.ru/kak-doekhat/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "spb-sevcable-port",
@@ -855,7 +1116,12 @@ const OV_VENUES=[
     ],
     "lat": 59.924172,
     "lon": 30.240778,
-    "url": "https://sevcableport.ru/"
+    "url": "https://sevcableport.ru/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-new-holland",
@@ -870,7 +1136,12 @@ const OV_VENUES=[
     ],
     "lat": 59.92952572373,
     "lon": 30.290452212622,
-    "url": "https://www.newhollandsp.ru/visitors/"
+    "url": "https://www.newhollandsp.ru/visitors/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-theatre-museum",
@@ -885,7 +1156,12 @@ const OV_VENUES=[
     ],
     "lat": 59.931031,
     "lon": 30.336675,
-    "url": "https://theatremuseum.ru/page/contact"
+    "url": "https://theatremuseum.ru/page/contact",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-sheremetev-palace",
@@ -900,7 +1176,12 @@ const OV_VENUES=[
     ],
     "lat": 59.936539,
     "lon": 30.345436,
-    "url": "https://theatremuseum.ru/page/contact"
+    "url": "https://theatremuseum.ru/page/contact",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-rimsky-korsakov",
@@ -915,7 +1196,11 @@ const OV_VENUES=[
     ],
     "lat": 59.924576,
     "lon": 30.340921,
-    "url": "https://theatremuseum.ru/page/contact"
+    "url": "https://theatremuseum.ru/page/contact",
+    "lensIds": [
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-myth-gallery",
@@ -930,7 +1215,12 @@ const OV_VENUES=[
     ],
     "lat": 59.946295,
     "lon": 30.360736,
-    "url": "https://mythgallery.art/kontaktyi"
+    "url": "https://mythgallery.art/kontaktyi",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-dom-radio-nevsky",
@@ -945,7 +1235,12 @@ const OV_VENUES=[
     ],
     "lat": 59.933974,
     "lon": 30.339763,
-    "url": "https://dom.radio/"
+    "url": "https://dom.radio/",
+    "lensIds": [
+      "books",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-mikhailovsky",
@@ -960,7 +1255,12 @@ const OV_VENUES=[
     ],
     "lat": 59.937891,
     "lon": 30.329244,
-    "url": "https://mikhailovsky.ru/contacts/"
+    "url": "https://mikhailovsky.ru/contacts/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "spb-mariinsky",
@@ -975,7 +1275,12 @@ const OV_VENUES=[
     ],
     "lat": 59.92566,
     "lon": 30.295962,
-    "url": "https://visit-petersburg.ru/leisure/places/tp-194413-mariinskiy-teatr/"
+    "url": "https://visit-petersburg.ru/leisure/places/tp-194413-mariinskiy-teatr/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "spb-mariinsky-2",
@@ -990,7 +1295,12 @@ const OV_VENUES=[
     ],
     "lat": 59.925258,
     "lon": 30.29418,
-    "url": "https://visit-petersburg.ru/leisure/places/tp-197104-teatr-mariinskiy-2/"
+    "url": "https://visit-petersburg.ru/leisure/places/tp-197104-teatr-mariinskiy-2/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "spb-mariinsky-concert",
@@ -1005,7 +1315,10 @@ const OV_VENUES=[
     ],
     "lat": 59.925236,
     "lon": 30.287374,
-    "url": "https://visit-petersburg.ru/leisure/places/kontsertnyy-zal-mariinskogo-teatra/"
+    "url": "https://visit-petersburg.ru/leisure/places/kontsertnyy-zal-mariinskogo-teatra/",
+    "lensIds": [
+      "history"
+    ]
   },
   {
     "venueId": "spb-philharmonia",
@@ -1020,7 +1333,10 @@ const OV_VENUES=[
     ],
     "lat": 59.936061,
     "lon": 30.331481,
-    "url": "https://spbcult.ru/places/bolshoy-zal-sankt-peterburgskoy-akademicheskoy-filarmonii-im-d-d-shostakovicha/"
+    "url": "https://spbcult.ru/places/bolshoy-zal-sankt-peterburgskoy-akademicheskoy-filarmonii-im-d-d-shostakovicha/",
+    "lensIds": [
+      "history"
+    ]
   },
   {
     "venueId": "spb-brodsky",
@@ -1035,7 +1351,13 @@ const OV_VENUES=[
     ],
     "lat": 59.942744,
     "lon": 30.350289,
-    "url": "https://brodsky.online/"
+    "url": "https://brodsky.online/",
+    "lensIds": [
+      "art",
+      "books",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-anna-nova",
@@ -1050,7 +1372,12 @@ const OV_VENUES=[
     ],
     "lat": 59.936039,
     "lon": 30.359697,
-    "url": "https://www.annanova-gallery.ru/contacts/"
+    "url": "https://www.annanova-gallery.ru/contacts/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-tretyakov-engineering",
@@ -1065,7 +1392,11 @@ const OV_VENUES=[
     ],
     "lat": 55.740879373723,
     "lon": 37.621100628851,
-    "url": "https://www.tretyakovgallery.ru/for-visitors/museums/inzhenernyy-korpus/"
+    "url": "https://www.tretyakovgallery.ru/for-visitors/museums/inzhenernyy-korpus/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "msk-tretyakov-kadashi",
@@ -1080,7 +1411,11 @@ const OV_VENUES=[
     ],
     "lat": 55.74301,
     "lon": 37.618767,
-    "url": "https://www.tretyakovgallery.ru/for-visitors/museums/korpus-na-kadashevskoi-naberejnoi/"
+    "url": "https://www.tretyakovgallery.ru/for-visitors/museums/korpus-na-kadashevskoi-naberejnoi/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "spb-rusmuseum-engineers-castle",
@@ -1095,7 +1430,11 @@ const OV_VENUES=[
     ],
     "lat": 59.941587,
     "lon": 30.337257,
-    "url": "https://rusmuseum.ru/museums/mikhailovsky-castle/"
+    "url": "https://rusmuseum.ru/museums/mikhailovsky-castle/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "new-york-isaw",
@@ -1110,7 +1449,13 @@ const OV_VENUES=[
     ],
     "lat": 40.7800127,
     "lon": -73.9601947,
-    "url": "https://isaw.nyu.edu/exhibitions/visit"
+    "url": "https://isaw.nyu.edu/exhibitions/visit",
+    "lensIds": [
+      "art",
+      "books",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "new-york-moma",
@@ -1125,7 +1470,11 @@ const OV_VENUES=[
     ],
     "lat": 40.76118664,
     "lon": -73.97700363,
-    "url": "https://data.cityofnewyork.us/resource/fn6f-htvy.json?name=Museum%20of%20Modern%20Art%20%28MoMA%29"
+    "url": "https://data.cityofnewyork.us/resource/fn6f-htvy.json?name=Museum%20of%20Modern%20Art%20%28MoMA%29",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "nn-arsenal",
@@ -1140,7 +1489,12 @@ const OV_VENUES=[
     ],
     "lat": 56.328139,
     "lon": 44.0065,
-    "url": "https://arsenal-museum.art/posetiteli/"
+    "url": "https://arsenal-museum.art/posetiteli/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "nn-art-west",
@@ -1155,7 +1509,11 @@ const OV_VENUES=[
     ],
     "lat": 56.329382,
     "lon": 44.012698,
-    "url": "https://artmuseumnn.ru/dept/"
+    "url": "https://artmuseumnn.ru/dept/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "nn-art-xx",
@@ -1170,7 +1528,11 @@ const OV_VENUES=[
     ],
     "lat": 56.325716,
     "lon": 44.004898,
-    "url": "https://artmuseumnn.ru/dept/"
+    "url": "https://artmuseumnn.ru/dept/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "nn-gorky-drama",
@@ -1185,7 +1547,12 @@ const OV_VENUES=[
     ],
     "lat": 56.324128,
     "lon": 44.001458,
-    "url": "https://drama.nnov.ru/about/kontakty"
+    "url": "https://drama.nnov.ru/about/kontakty",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "kzn-hermitage",
@@ -1200,7 +1567,11 @@ const OV_VENUES=[
     ],
     "lat": 55.798487,
     "lon": 49.106111,
-    "url": "https://kazan-kremlin.ru/museums/czentr-ermitazh-kazan"
+    "url": "https://kazan-kremlin.ru/museums/czentr-ermitazh-kazan",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "kzn-annunciation",
@@ -1215,7 +1586,12 @@ const OV_VENUES=[
     ],
     "lat": 55.799916,
     "lon": 49.105851,
-    "url": "https://kazan-kremlin.ru/museums/muzej-istorii-blagoveshhenskogo-sobora"
+    "url": "https://kazan-kremlin.ru/museums/muzej-istorii-blagoveshhenskogo-sobora",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "kzn-opera",
@@ -1230,7 +1606,11 @@ const OV_VENUES=[
     ],
     "lat": 55.795367,
     "lon": 49.124724,
-    "url": "https://kazan-opera.ru/contacts/"
+    "url": "https://kazan-opera.ru/contacts/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "kzn-sandetsky",
@@ -1245,7 +1625,12 @@ const OV_VENUES=[
     ],
     "lat": 55.794902,
     "lon": 49.134946,
-    "url": "https://izo-museum.ru/museum/usadba-sandetskogo/"
+    "url": "https://izo-museum.ru/museum/usadba-sandetskogo/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "kzn-modern",
@@ -1260,7 +1645,12 @@ const OV_VENUES=[
     ],
     "lat": 55.795481,
     "lon": 49.135803,
-    "url": "https://izo-museum.ru/museum/galereya-sovremennogo-iskusstva/"
+    "url": "https://izo-museum.ru/museum/galereya-sovremennogo-iskusstva/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "kzn-khazine",
@@ -1275,7 +1665,12 @@ const OV_VENUES=[
     ],
     "lat": 55.798669,
     "lon": 49.105983,
-    "url": "https://izo-museum.ru/museum/natsionalnaya-khudozhestvennaya-galereya/"
+    "url": "https://izo-museum.ru/museum/natsionalnaya-khudozhestvennaya-galereya/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "ekb-yeltsin",
@@ -1290,7 +1685,12 @@ const OV_VENUES=[
     ],
     "lat": 56.844913,
     "lon": 60.591528,
-    "url": "https://yeltsin.ru/artgallery/"
+    "url": "https://yeltsin.ru/artgallery/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "ekb-opera",
@@ -1305,7 +1705,12 @@ const OV_VENUES=[
     ],
     "lat": 56.838934,
     "lon": 60.616702,
-    "url": "https://uralopera.ru/contacts"
+    "url": "https://uralopera.ru/contacts",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "ekb-philharmonic",
@@ -1320,7 +1725,10 @@ const OV_VENUES=[
     ],
     "lat": 56.842727,
     "lon": 60.610768,
-    "url": "https://sgaf.ru/contacts"
+    "url": "https://sgaf.ru/contacts",
+    "lensIds": [
+      "history"
+    ]
   },
   {
     "venueId": "ekb-fine-arts",
@@ -1335,7 +1743,12 @@ const OV_VENUES=[
     ],
     "lat": 56.835213,
     "lon": 60.60338,
-    "url": "https://i-z-o.art/about/kontakty/voevodina-5/"
+    "url": "https://i-z-o.art/about/kontakty/voevodina-5/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "ekb-hermitage",
@@ -1350,7 +1763,11 @@ const OV_VENUES=[
     ],
     "lat": 56.833025,
     "lon": 60.596432,
-    "url": "https://i-z-o.art/about/kontakty/vainera-11/"
+    "url": "https://i-z-o.art/about/kontakty/vainera-11/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "ekb-naive",
@@ -1365,7 +1782,12 @@ const OV_VENUES=[
     ],
     "lat": 56.833488,
     "lon": 60.612138,
-    "url": "https://i-z-o.art/about/kontakty/naive-art/"
+    "url": "https://i-z-o.art/about/kontakty/naive-art/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "nsk-art",
@@ -1380,7 +1802,11 @@ const OV_VENUES=[
     ],
     "lat": 55.021789,
     "lon": 82.921812,
-    "url": "https://nsartmuseum.ru/buildings/vystavochnye-zaly/"
+    "url": "https://nsartmuseum.ru/buildings/vystavochnye-zaly/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "nsk-novat",
@@ -1395,7 +1821,12 @@ const OV_VENUES=[
     ],
     "lat": 55.030425,
     "lon": 82.924605,
-    "url": "https://novat.ru/theatre/contacts/"
+    "url": "https://novat.ru/theatre/contacts/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "nsk-local",
@@ -1410,7 +1841,11 @@ const OV_VENUES=[
     ],
     "lat": 55.028706,
     "lon": 82.920302,
-    "url": "https://youmuseum.ru/contacts/information/"
+    "url": "https://youmuseum.ru/contacts/information/",
+    "lensIds": [
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "srn-erzia",
@@ -1425,7 +1860,11 @@ const OV_VENUES=[
     ],
     "lat": 54.185195,
     "lon": 45.179702,
-    "url": "https://erzia-museum.ru/kontakty/"
+    "url": "https://erzia-museum.ru/kontakty/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "srn-opera",
@@ -1440,7 +1879,12 @@ const OV_VENUES=[
     ],
     "lat": 54.186125,
     "lon": 45.180141,
-    "url": "https://muzteatr-saransk.ru/contacts"
+    "url": "https://muzteatr-saransk.ru/contacts",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "srn-local",
@@ -1455,7 +1899,12 @@ const OV_VENUES=[
     ],
     "lat": 54.177573,
     "lon": 45.179874,
-    "url": "https://mrkm.ru/kontakty/"
+    "url": "https://mrkm.ru/kontakty/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "paris-petit-palais",
@@ -1470,7 +1919,11 @@ const OV_VENUES=[
       "Авеню Уинстона Черчилля, 8-й округ",
       "Avenue Winston-Churchill, 75008 Paris"
     ],
-    "url": "https://www.petitpalais.paris.fr/visiter/preparer-votre-visite"
+    "url": "https://www.petitpalais.paris.fr/visiter/preparer-votre-visite",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "paris-carnavalet",
@@ -1485,7 +1938,12 @@ const OV_VENUES=[
       "Улица Мадам де Севинье, 23",
       "23 rue Madame de Sévigné, 75003 Paris"
     ],
-    "url": "https://www.carnavalet.paris.fr/visiter/informations-pratiques"
+    "url": "https://www.carnavalet.paris.fr/visiter/informations-pratiques",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "london-tate-britain",
@@ -1500,7 +1958,11 @@ const OV_VENUES=[
       "Миллбанк, Лондон, SW1P 4RG",
       "Millbank, London SW1P 4RG"
     ],
-    "url": "https://www.tate.org.uk/visit/tate-britain"
+    "url": "https://www.tate.org.uk/visit/tate-britain",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "msk-pushkin-richter",
@@ -1515,7 +1977,11 @@ const OV_VENUES=[
     ],
     "lat": 55.760106,
     "lon": 37.59748,
-    "url": "https://pushkinmuseum.art/museum/buildings/index.php"
+    "url": "https://pushkinmuseum.art/museum/buildings/index.php",
+    "lensIds": [
+      "history",
+      "hidden"
+    ]
   }
 ];
 /** @type {OnViewMuseum[]} */

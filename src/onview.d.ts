@@ -81,6 +81,7 @@ interface OnViewMuseum extends OnViewIdentity {
 }
 type OnViewItem = OnViewWork | OnViewMuseum
 interface OnViewVenue {
+  lensIds?:string[]
   venueId:string
   city:string
   name:OnViewText

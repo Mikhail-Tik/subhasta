@@ -3697,6 +3697,19 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
 .ow-key{letter-spacing:.02em;flex-wrap:wrap;text-transform:none}
 .ow-key a{font:12px/1.4 var(--mono);color:inherit}
 
+#ow-journal{padding:20px clamp(14px,3vw,40px);background:var(--paper2);border-block:1px solid var(--rule2);margin:12px 0}
+#v-onview #ow-journal p{font:15px/1.55 var(--ui);max-width:68ch;margin:12px 0}
+.ow-totals,.ow-stamps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin:18px 0}
+.ow-totals{grid-template-columns:repeat(4,1fr)}
+.ow-totals span{font:14px var(--ui);display:flex;flex-direction:column;justify-content:space-between;padding:9px 0;border-top:1px solid var(--rule2)}
+.ow-totals b{font:36px var(--display)}
+.ow-stamp{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--rule2);text-decoration:none;background:var(--paper)}
+.ow-stamp svg{flex:none;color:var(--ink2)}
+.ow-stamp[data-earned=true] svg{color:var(--gilt);stroke-width:1.5}
+.ow-stamp:hover,.ow-stamp[data-earned=true]{border-color:var(--gilt)}
+.ow-stamp strong{display:block;font:22px/1.2 var(--display);margin:6px 0}
+@media(max-width:690px){.ow-totals{grid-template-columns:repeat(2,1fr)}}
+
 /* The camera, if enabled, is a local video behind the compass. */
 .ol-enter{display:block;padding:14px 16px;color:var(--gilt);border:1px solid var(--rule2);font:15px var(--ui);text-align:center}
 .ol .ow-bar{border-bottom:0}
@@ -9385,7 +9398,11 @@ const OV_VENUES=[
     ],
     "lat": 48.87667,
     "lon": 2.26333,
-    "url": "https://www.fondationlouisvuitton.fr/en/visit"
+    "url": "https://www.fondationlouisvuitton.fr/en/visit",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "london-royal-academy",
@@ -9400,7 +9417,11 @@ const OV_VENUES=[
     ],
     "lat": 51.50917,
     "lon": -0.13944,
-    "url": "https://www.royalacademy.org.uk/plan-your-visit"
+    "url": "https://www.royalacademy.org.uk/plan-your-visit",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "new-york-met-fifth-avenue",
@@ -9415,7 +9436,12 @@ const OV_VENUES=[
     ],
     "lat": 40.7794,
     "lon": -73.9631,
-    "url": "https://www.metmuseum.org/plan-your-visit"
+    "url": "https://www.metmuseum.org/plan-your-visit",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "new-york-christies",
@@ -9430,7 +9456,11 @@ const OV_VENUES=[
     ],
     "lat": 40.758575,
     "lon": -73.980023,
-    "url": "https://www.christies.com/en/locations/new-york"
+    "url": "https://www.christies.com/en/locations/new-york",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "basel-kunstmuseum",
@@ -9445,7 +9475,11 @@ const OV_VENUES=[
     ],
     "lat": 47.554032,
     "lon": 7.594193,
-    "url": "https://kunstmuseumbasel.ch/en/visit/plan-your-visit"
+    "url": "https://kunstmuseumbasel.ch/en/visit/plan-your-visit",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "venice-giardini",
@@ -9460,7 +9494,11 @@ const OV_VENUES=[
     ],
     "lat": 45.429291,
     "lon": 12.356997,
-    "url": "https://www.labiennale.org/en/art/2026/prepare-your-visit"
+    "url": "https://www.labiennale.org/en/art/2026/prepare-your-visit",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "tokyo-nmwa",
@@ -9475,7 +9513,11 @@ const OV_VENUES=[
     ],
     "lat": 35.71556,
     "lon": 139.77583,
-    "url": "https://www.nmwa.go.jp/en/visit/map.html"
+    "url": "https://www.nmwa.go.jp/en/visit/map.html",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "msk-ton-centre",
@@ -9490,7 +9532,12 @@ const OV_VENUES=[
     ],
     "lat": 55.781164,
     "lon": 37.653135,
-    "url": "https://ton-center.ru/"
+    "url": "https://ton-center.ru/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-ges-2",
@@ -9505,7 +9552,12 @@ const OV_VENUES=[
     ],
     "lat": 55.742628,
     "lon": 37.612764,
-    "url": "https://ges-2.org/contacts"
+    "url": "https://ges-2.org/contacts",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-garage",
@@ -9520,7 +9572,12 @@ const OV_VENUES=[
     ],
     "lat": 55.727875,
     "lon": 37.60164,
-    "url": "https://garagemca.org/visit"
+    "url": "https://garagemca.org/visit",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-sovcom",
@@ -9535,7 +9592,12 @@ const OV_VENUES=[
     ],
     "lat": 55.779008,
     "lon": 37.629484,
-    "url": "https://sovcom.ru/galereya/contacts/"
+    "url": "https://sovcom.ru/galereya/contacts/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-manege",
@@ -9550,7 +9612,12 @@ const OV_VENUES=[
     ],
     "lat": 59.934,
     "lon": 30.3024,
-    "url": "https://manege.spb.ru/contacts/"
+    "url": "https://manege.spb.ru/contacts/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-pushkin-gallery",
@@ -9565,7 +9632,12 @@ const OV_VENUES=[
     ],
     "lat": 55.746668,
     "lon": 37.605123,
-    "url": "https://pushkinmuseum.art/museum/buildings/gallery/index.php"
+    "url": "https://pushkinmuseum.art/museum/buildings/gallery/index.php",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-pushkin-museum",
@@ -9580,7 +9652,11 @@ const OV_VENUES=[
     ],
     "lat": 55.7473,
     "lon": 37.6053,
-    "url": "https://pushkinmuseum.art/museum/buildings/main/index.php"
+    "url": "https://pushkinmuseum.art/museum/buildings/main/index.php",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "spb-hermitage-general-staff",
@@ -9595,7 +9671,12 @@ const OV_VENUES=[
     ],
     "lat": 59.938175,
     "lon": 30.317354,
-    "url": "https://visit-petersburg.ru/leisure/places/tp-194587-ermitazh-glavnyy-shtab/"
+    "url": "https://visit-petersburg.ru/leisure/places/tp-194587-ermitazh-glavnyy-shtab/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "spb-hermitage-winter-palace",
@@ -9610,7 +9691,11 @@ const OV_VENUES=[
     ],
     "lat": 59.939845,
     "lon": 30.314021,
-    "url": "https://visit-petersburg.ru/leisure/places/zimniy-dvorets-gosudarstvennyy-ermitazh/"
+    "url": "https://visit-petersburg.ru/leisure/places/zimniy-dvorets-gosudarstvennyy-ermitazh/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "msk-tretyakov-lavrushinsky",
@@ -9625,7 +9710,12 @@ const OV_VENUES=[
     ],
     "lat": 55.741641254077,
     "lon": 37.620162382126,
-    "url": "https://www.tretyakovgallery.ru/for-visitors/museums/istoricheskoe-zdanie/"
+    "url": "https://www.tretyakovgallery.ru/for-visitors/museums/istoricheskoe-zdanie/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-tretyakov-krymsky",
@@ -9640,7 +9730,12 @@ const OV_VENUES=[
     ],
     "lat": 55.7349699579,
     "lon": 37.605693398148,
-    "url": "https://www.tretyakovgallery.ru/for-visitors/museums/novaya-tretyakovka/"
+    "url": "https://www.tretyakovgallery.ru/for-visitors/museums/novaya-tretyakovka/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "spb-rusmuseum-mikhailovsky",
@@ -9655,7 +9750,12 @@ const OV_VENUES=[
     ],
     "lat": 59.938832156832,
     "lon": 30.331950114206,
-    "url": "https://rusmuseum.ru/museums/mikhailovsky-palace/"
+    "url": "https://rusmuseum.ru/museums/mikhailovsky-palace/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "spb-rusmuseum-benois",
@@ -9670,7 +9770,12 @@ const OV_VENUES=[
     ],
     "lat": 59.938648300375,
     "lon": 30.328825505279,
-    "url": "https://rusmuseum.ru/museums/benois-wing/"
+    "url": "https://rusmuseum.ru/museums/benois-wing/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "spb-rusmuseum-marble",
@@ -9685,7 +9790,11 @@ const OV_VENUES=[
     ],
     "lat": 59.944853857472,
     "lon": 30.32659047803,
-    "url": "https://rusmuseum.ru/museums/marble-palace/"
+    "url": "https://rusmuseum.ru/museums/marble-palace/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "chelyabinsk-art-gallery",
@@ -9700,7 +9809,11 @@ const OV_VENUES=[
     ],
     "lat": 55.1682091,
     "lon": 61.4018364,
-    "url": "https://chelmusart.ru/node/17701"
+    "url": "https://chelmusart.ru/node/17701",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "spb-erarta",
@@ -9715,7 +9828,11 @@ const OV_VENUES=[
     ],
     "lat": 59.932206,
     "lon": 30.25144,
-    "url": "https://www.erarta.com/ru/visit/contacts/"
+    "url": "https://www.erarta.com/ru/visit/contacts/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "msk-russian-impressionism",
@@ -9730,7 +9847,11 @@ const OV_VENUES=[
     ],
     "lat": 55.780328,
     "lon": 37.570409,
-    "url": "https://www.rusimp.su/guest#schedule"
+    "url": "https://www.rusimp.su/guest#schedule",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "msk-mamm",
@@ -9745,7 +9866,12 @@ const OV_VENUES=[
     ],
     "lat": 55.741545,
     "lon": 37.598576,
-    "url": "https://mamm.art/museum/"
+    "url": "https://mamm.art/museum/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-ekaterina",
@@ -9760,7 +9886,12 @@ const OV_VENUES=[
     ],
     "lat": 55.762004,
     "lon": 37.626448,
-    "url": "https://ekaterina-foundation.ru/rus/contacts/"
+    "url": "https://ekaterina-foundation.ru/rus/contacts/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-ovcharenko-winzavod",
@@ -9775,7 +9906,12 @@ const OV_VENUES=[
     ],
     "lat": 55.756259,
     "lon": 37.665714,
-    "url": "https://ovcharenko.art/ru/contact/"
+    "url": "https://ovcharenko.art/ru/contact/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-triumph",
@@ -9790,7 +9926,12 @@ const OV_VENUES=[
     ],
     "lat": 55.754843,
     "lon": 37.624357,
-    "url": "https://triumph.gallery/about/"
+    "url": "https://triumph.gallery/about/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-marina-gisich",
@@ -9805,7 +9946,12 @@ const OV_VENUES=[
     ],
     "lat": 59.920683,
     "lon": 30.311508,
-    "url": "https://www.gisich.com/ru/contacts/"
+    "url": "https://www.gisich.com/ru/contacts/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-pop-off-art-winzavod",
@@ -9820,7 +9966,12 @@ const OV_VENUES=[
     ],
     "lat": 55.755807,
     "lon": 37.665661,
-    "url": "https://popoffart.com/contacts"
+    "url": "https://popoffart.com/contacts",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "paris-jardin-acclimatation",
@@ -9835,7 +9986,11 @@ const OV_VENUES=[
     ],
     "lat": 48.87775,
     "lon": 2.26912,
-    "url": "https://www.jardindacclimatation.fr/"
+    "url": "https://www.jardindacclimatation.fr/",
+    "lensIds": [
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "london-tate-modern",
@@ -9850,7 +10005,11 @@ const OV_VENUES=[
     ],
     "lat": 51.50765,
     "lon": -0.09935,
-    "url": "https://www.tate.org.uk/visit/tate-modern"
+    "url": "https://www.tate.org.uk/visit/tate-modern",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "basel-tinguely",
@@ -9865,7 +10024,12 @@ const OV_VENUES=[
     ],
     "lat": 47.55887,
     "lon": 7.61246,
-    "url": "https://www.tinguely.ch/en.html"
+    "url": "https://www.tinguely.ch/en.html",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "venice-arsenale",
@@ -9880,7 +10044,11 @@ const OV_VENUES=[
     ],
     "lat": 45.43276,
     "lon": 12.34963,
-    "url": "https://www.labiennale.org/en/venues/arsenale"
+    "url": "https://www.labiennale.org/en/venues/arsenale",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "tokyo-national-museum",
@@ -9895,7 +10063,11 @@ const OV_VENUES=[
     ],
     "lat": 35.71754,
     "lon": 139.77645,
-    "url": "https://www.tnm.jp/?lang=en"
+    "url": "https://www.tnm.jp/?lang=en",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "chelyabinsk-opera",
@@ -9910,7 +10082,11 @@ const OV_VENUES=[
     ],
     "lat": 55.16742,
     "lon": 61.4017,
-    "url": "https://www.chelopera.ru/"
+    "url": "https://www.chelopera.ru/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "msk-tchaikovsky-hall",
@@ -9925,7 +10101,11 @@ const OV_VENUES=[
     ],
     "lat": 55.768919,
     "lon": 37.596348,
-    "url": "https://meloman.ru/hall/koncertnyj-zal-chajkovskogo/"
+    "url": "https://meloman.ru/hall/koncertnyj-zal-chajkovskogo/",
+    "lensIds": [
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-mhat-chekhov",
@@ -9940,7 +10120,12 @@ const OV_VENUES=[
     ],
     "lat": 55.760236,
     "lon": 37.612991,
-    "url": "https://mxat.ru/o-teatre/contacti/"
+    "url": "https://mxat.ru/o-teatre/contacti/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-theatre-of-nations",
@@ -9955,7 +10140,12 @@ const OV_VENUES=[
     ],
     "lat": 55.765773,
     "lon": 37.612971,
-    "url": "https://theatreofnations.ru/contacts/"
+    "url": "https://theatreofnations.ru/contacts/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-stanislavsky-electrotheatre",
@@ -9970,7 +10160,12 @@ const OV_VENUES=[
     ],
     "lat": 55.766761,
     "lon": 37.600899,
-    "url": "https://electrotheatre.ru/theatre/contacts/"
+    "url": "https://electrotheatre.ru/theatre/contacts/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-fomenko-new",
@@ -9985,7 +10180,12 @@ const OV_VENUES=[
     ],
     "lat": 55.743437,
     "lon": 37.535257,
-    "url": "https://fomenki.ru/way/"
+    "url": "https://fomenki.ru/way/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-zaryadye-hall",
@@ -10000,7 +10200,11 @@ const OV_VENUES=[
     ],
     "lat": 55.751287,
     "lon": 37.631405,
-    "url": "https://zaryadyehall.ru/contacts/"
+    "url": "https://zaryadyehall.ru/contacts/",
+    "lensIds": [
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "msk-bolshoi-historic",
@@ -10015,7 +10219,11 @@ const OV_VENUES=[
     ],
     "lat": 55.760056,
     "lon": 37.618672,
-    "url": "https://benois.theatre.ru/massmedia/news/#36622"
+    "url": "https://benois.theatre.ru/massmedia/news/#36622",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "msk-zotov",
@@ -10030,7 +10238,12 @@ const OV_VENUES=[
     ],
     "lat": 55.770304,
     "lon": 37.564608,
-    "url": "https://centrezotov.ru/contacts/"
+    "url": "https://centrezotov.ru/contacts/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-shchusev",
@@ -10045,7 +10258,11 @@ const OV_VENUES=[
     ],
     "lat": 55.752475,
     "lon": 37.607278,
-    "url": "https://muar.ru/posetitelyam/"
+    "url": "https://muar.ru/posetitelyam/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "msk-melnikov-house",
@@ -10060,7 +10277,11 @@ const OV_VENUES=[
     ],
     "lat": 55.747988286046,
     "lon": 37.58921723677,
-    "url": "https://muar.ru/dom-melnikova/"
+    "url": "https://muar.ru/dom-melnikova/",
+    "lensIds": [
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-scriabin",
@@ -10075,7 +10296,12 @@ const OV_VENUES=[
     ],
     "lat": 55.750779,
     "lon": 37.590069,
-    "url": "https://scriabinmuseum.ru/contacts/"
+    "url": "https://scriabinmuseum.ru/contacts/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-voznesensky",
@@ -10090,7 +10316,13 @@ const OV_VENUES=[
     ],
     "lat": 55.73556,
     "lon": 37.624013,
-    "url": "https://www.voznesenskycenter.ru/visit/"
+    "url": "https://www.voznesenskycenter.ru/visit/",
+    "lensIds": [
+      "art",
+      "books",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-bulgakov-flat",
@@ -10105,7 +10337,13 @@ const OV_VENUES=[
     ],
     "lat": 55.766928,
     "lon": 37.593881,
-    "url": "https://bulgakovmuseum.ru/contacts"
+    "url": "https://bulgakovmuseum.ru/contacts",
+    "lensIds": [
+      "art",
+      "books",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-bulgakov-pirogovskaya",
@@ -10120,7 +10358,13 @@ const OV_VENUES=[
     ],
     "lat": 55.729251,
     "lon": 37.565658,
-    "url": "https://bulgakovmuseum.ru/contacts"
+    "url": "https://bulgakovmuseum.ru/contacts",
+    "lensIds": [
+      "art",
+      "books",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-bulgakov-arbat",
@@ -10135,7 +10379,12 @@ const OV_VENUES=[
     ],
     "lat": 55.748062,
     "lon": 37.59727,
-    "url": "https://bulgakovmuseum.ru/contacts"
+    "url": "https://bulgakovmuseum.ru/contacts",
+    "lensIds": [
+      "books",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-peredelkino",
@@ -10150,7 +10399,12 @@ const OV_VENUES=[
     ],
     "lat": 55.657311,
     "lon": 37.334352,
-    "url": "https://pro-peredelkino.org/events/masterskaya-ekslibrisa"
+    "url": "https://pro-peredelkino.org/events/masterskaya-ekslibrisa",
+    "lensIds": [
+      "books",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-peredelkino-library",
@@ -10165,7 +10419,12 @@ const OV_VENUES=[
     ],
     "lat": 55.656966,
     "lon": 37.333875,
-    "url": "https://pro-peredelkino.org/events/klub-chteniya-poezii"
+    "url": "https://pro-peredelkino.org/events/klub-chteniya-poezii",
+    "lensIds": [
+      "books",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-bulgakov-house",
@@ -10180,7 +10439,12 @@ const OV_VENUES=[
     ],
     "lat": 55.7672422,
     "lon": 37.5936706,
-    "url": "https://dombulgakova.ru/kontakty/"
+    "url": "https://dombulgakova.ru/kontakty/",
+    "lensIds": [
+      "books",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-bdt-fontanka",
@@ -10195,7 +10459,12 @@ const OV_VENUES=[
     ],
     "lat": 59.927467,
     "lon": 30.33092,
-    "url": "https://bdt.spb.ru/kak-doekhat/"
+    "url": "https://bdt.spb.ru/kak-doekhat/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "spb-bdt-kamenny",
@@ -10210,7 +10479,12 @@ const OV_VENUES=[
     ],
     "lat": 59.976703,
     "lon": 30.275421,
-    "url": "https://bdt.spb.ru/kak-doekhat/"
+    "url": "https://bdt.spb.ru/kak-doekhat/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "spb-sevcable-port",
@@ -10225,7 +10499,12 @@ const OV_VENUES=[
     ],
     "lat": 59.924172,
     "lon": 30.240778,
-    "url": "https://sevcableport.ru/"
+    "url": "https://sevcableport.ru/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-new-holland",
@@ -10240,7 +10519,12 @@ const OV_VENUES=[
     ],
     "lat": 59.92952572373,
     "lon": 30.290452212622,
-    "url": "https://www.newhollandsp.ru/visitors/"
+    "url": "https://www.newhollandsp.ru/visitors/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-theatre-museum",
@@ -10255,7 +10539,12 @@ const OV_VENUES=[
     ],
     "lat": 59.931031,
     "lon": 30.336675,
-    "url": "https://theatremuseum.ru/page/contact"
+    "url": "https://theatremuseum.ru/page/contact",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-sheremetev-palace",
@@ -10270,7 +10559,12 @@ const OV_VENUES=[
     ],
     "lat": 59.936539,
     "lon": 30.345436,
-    "url": "https://theatremuseum.ru/page/contact"
+    "url": "https://theatremuseum.ru/page/contact",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-rimsky-korsakov",
@@ -10285,7 +10579,11 @@ const OV_VENUES=[
     ],
     "lat": 59.924576,
     "lon": 30.340921,
-    "url": "https://theatremuseum.ru/page/contact"
+    "url": "https://theatremuseum.ru/page/contact",
+    "lensIds": [
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-myth-gallery",
@@ -10300,7 +10598,12 @@ const OV_VENUES=[
     ],
     "lat": 59.946295,
     "lon": 30.360736,
-    "url": "https://mythgallery.art/kontaktyi"
+    "url": "https://mythgallery.art/kontaktyi",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-dom-radio-nevsky",
@@ -10315,7 +10618,12 @@ const OV_VENUES=[
     ],
     "lat": 59.933974,
     "lon": 30.339763,
-    "url": "https://dom.radio/"
+    "url": "https://dom.radio/",
+    "lensIds": [
+      "books",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-mikhailovsky",
@@ -10330,7 +10638,12 @@ const OV_VENUES=[
     ],
     "lat": 59.937891,
     "lon": 30.329244,
-    "url": "https://mikhailovsky.ru/contacts/"
+    "url": "https://mikhailovsky.ru/contacts/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "spb-mariinsky",
@@ -10345,7 +10658,12 @@ const OV_VENUES=[
     ],
     "lat": 59.92566,
     "lon": 30.295962,
-    "url": "https://visit-petersburg.ru/leisure/places/tp-194413-mariinskiy-teatr/"
+    "url": "https://visit-petersburg.ru/leisure/places/tp-194413-mariinskiy-teatr/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "spb-mariinsky-2",
@@ -10360,7 +10678,12 @@ const OV_VENUES=[
     ],
     "lat": 59.925258,
     "lon": 30.29418,
-    "url": "https://visit-petersburg.ru/leisure/places/tp-197104-teatr-mariinskiy-2/"
+    "url": "https://visit-petersburg.ru/leisure/places/tp-197104-teatr-mariinskiy-2/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "spb-mariinsky-concert",
@@ -10375,7 +10698,10 @@ const OV_VENUES=[
     ],
     "lat": 59.925236,
     "lon": 30.287374,
-    "url": "https://visit-petersburg.ru/leisure/places/kontsertnyy-zal-mariinskogo-teatra/"
+    "url": "https://visit-petersburg.ru/leisure/places/kontsertnyy-zal-mariinskogo-teatra/",
+    "lensIds": [
+      "history"
+    ]
   },
   {
     "venueId": "spb-philharmonia",
@@ -10390,7 +10716,10 @@ const OV_VENUES=[
     ],
     "lat": 59.936061,
     "lon": 30.331481,
-    "url": "https://spbcult.ru/places/bolshoy-zal-sankt-peterburgskoy-akademicheskoy-filarmonii-im-d-d-shostakovicha/"
+    "url": "https://spbcult.ru/places/bolshoy-zal-sankt-peterburgskoy-akademicheskoy-filarmonii-im-d-d-shostakovicha/",
+    "lensIds": [
+      "history"
+    ]
   },
   {
     "venueId": "spb-brodsky",
@@ -10405,7 +10734,13 @@ const OV_VENUES=[
     ],
     "lat": 59.942744,
     "lon": 30.350289,
-    "url": "https://brodsky.online/"
+    "url": "https://brodsky.online/",
+    "lensIds": [
+      "art",
+      "books",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "spb-anna-nova",
@@ -10420,7 +10755,12 @@ const OV_VENUES=[
     ],
     "lat": 59.936039,
     "lon": 30.359697,
-    "url": "https://www.annanova-gallery.ru/contacts/"
+    "url": "https://www.annanova-gallery.ru/contacts/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "msk-tretyakov-engineering",
@@ -10435,7 +10775,11 @@ const OV_VENUES=[
     ],
     "lat": 55.740879373723,
     "lon": 37.621100628851,
-    "url": "https://www.tretyakovgallery.ru/for-visitors/museums/inzhenernyy-korpus/"
+    "url": "https://www.tretyakovgallery.ru/for-visitors/museums/inzhenernyy-korpus/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "msk-tretyakov-kadashi",
@@ -10450,7 +10794,11 @@ const OV_VENUES=[
     ],
     "lat": 55.74301,
     "lon": 37.618767,
-    "url": "https://www.tretyakovgallery.ru/for-visitors/museums/korpus-na-kadashevskoi-naberejnoi/"
+    "url": "https://www.tretyakovgallery.ru/for-visitors/museums/korpus-na-kadashevskoi-naberejnoi/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "spb-rusmuseum-engineers-castle",
@@ -10465,7 +10813,11 @@ const OV_VENUES=[
     ],
     "lat": 59.941587,
     "lon": 30.337257,
-    "url": "https://rusmuseum.ru/museums/mikhailovsky-castle/"
+    "url": "https://rusmuseum.ru/museums/mikhailovsky-castle/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "new-york-isaw",
@@ -10480,7 +10832,13 @@ const OV_VENUES=[
     ],
     "lat": 40.7800127,
     "lon": -73.9601947,
-    "url": "https://isaw.nyu.edu/exhibitions/visit"
+    "url": "https://isaw.nyu.edu/exhibitions/visit",
+    "lensIds": [
+      "art",
+      "books",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "new-york-moma",
@@ -10495,7 +10853,11 @@ const OV_VENUES=[
     ],
     "lat": 40.76118664,
     "lon": -73.97700363,
-    "url": "https://data.cityofnewyork.us/resource/fn6f-htvy.json?name=Museum%20of%20Modern%20Art%20%28MoMA%29"
+    "url": "https://data.cityofnewyork.us/resource/fn6f-htvy.json?name=Museum%20of%20Modern%20Art%20%28MoMA%29",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "nn-arsenal",
@@ -10510,7 +10872,12 @@ const OV_VENUES=[
     ],
     "lat": 56.328139,
     "lon": 44.0065,
-    "url": "https://arsenal-museum.art/posetiteli/"
+    "url": "https://arsenal-museum.art/posetiteli/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "nn-art-west",
@@ -10525,7 +10892,11 @@ const OV_VENUES=[
     ],
     "lat": 56.329382,
     "lon": 44.012698,
-    "url": "https://artmuseumnn.ru/dept/"
+    "url": "https://artmuseumnn.ru/dept/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "nn-art-xx",
@@ -10540,7 +10911,11 @@ const OV_VENUES=[
     ],
     "lat": 56.325716,
     "lon": 44.004898,
-    "url": "https://artmuseumnn.ru/dept/"
+    "url": "https://artmuseumnn.ru/dept/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "nn-gorky-drama",
@@ -10555,7 +10930,12 @@ const OV_VENUES=[
     ],
     "lat": 56.324128,
     "lon": 44.001458,
-    "url": "https://drama.nnov.ru/about/kontakty"
+    "url": "https://drama.nnov.ru/about/kontakty",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "kzn-hermitage",
@@ -10570,7 +10950,11 @@ const OV_VENUES=[
     ],
     "lat": 55.798487,
     "lon": 49.106111,
-    "url": "https://kazan-kremlin.ru/museums/czentr-ermitazh-kazan"
+    "url": "https://kazan-kremlin.ru/museums/czentr-ermitazh-kazan",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "kzn-annunciation",
@@ -10585,7 +10969,12 @@ const OV_VENUES=[
     ],
     "lat": 55.799916,
     "lon": 49.105851,
-    "url": "https://kazan-kremlin.ru/museums/muzej-istorii-blagoveshhenskogo-sobora"
+    "url": "https://kazan-kremlin.ru/museums/muzej-istorii-blagoveshhenskogo-sobora",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "kzn-opera",
@@ -10600,7 +10989,11 @@ const OV_VENUES=[
     ],
     "lat": 55.795367,
     "lon": 49.124724,
-    "url": "https://kazan-opera.ru/contacts/"
+    "url": "https://kazan-opera.ru/contacts/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "kzn-sandetsky",
@@ -10615,7 +11008,12 @@ const OV_VENUES=[
     ],
     "lat": 55.794902,
     "lon": 49.134946,
-    "url": "https://izo-museum.ru/museum/usadba-sandetskogo/"
+    "url": "https://izo-museum.ru/museum/usadba-sandetskogo/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "kzn-modern",
@@ -10630,7 +11028,12 @@ const OV_VENUES=[
     ],
     "lat": 55.795481,
     "lon": 49.135803,
-    "url": "https://izo-museum.ru/museum/galereya-sovremennogo-iskusstva/"
+    "url": "https://izo-museum.ru/museum/galereya-sovremennogo-iskusstva/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "kzn-khazine",
@@ -10645,7 +11048,12 @@ const OV_VENUES=[
     ],
     "lat": 55.798669,
     "lon": 49.105983,
-    "url": "https://izo-museum.ru/museum/natsionalnaya-khudozhestvennaya-galereya/"
+    "url": "https://izo-museum.ru/museum/natsionalnaya-khudozhestvennaya-galereya/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "ekb-yeltsin",
@@ -10660,7 +11068,12 @@ const OV_VENUES=[
     ],
     "lat": 56.844913,
     "lon": 60.591528,
-    "url": "https://yeltsin.ru/artgallery/"
+    "url": "https://yeltsin.ru/artgallery/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "ekb-opera",
@@ -10675,7 +11088,12 @@ const OV_VENUES=[
     ],
     "lat": 56.838934,
     "lon": 60.616702,
-    "url": "https://uralopera.ru/contacts"
+    "url": "https://uralopera.ru/contacts",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "ekb-philharmonic",
@@ -10690,7 +11108,10 @@ const OV_VENUES=[
     ],
     "lat": 56.842727,
     "lon": 60.610768,
-    "url": "https://sgaf.ru/contacts"
+    "url": "https://sgaf.ru/contacts",
+    "lensIds": [
+      "history"
+    ]
   },
   {
     "venueId": "ekb-fine-arts",
@@ -10705,7 +11126,12 @@ const OV_VENUES=[
     ],
     "lat": 56.835213,
     "lon": 60.60338,
-    "url": "https://i-z-o.art/about/kontakty/voevodina-5/"
+    "url": "https://i-z-o.art/about/kontakty/voevodina-5/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "ekb-hermitage",
@@ -10720,7 +11146,11 @@ const OV_VENUES=[
     ],
     "lat": 56.833025,
     "lon": 60.596432,
-    "url": "https://i-z-o.art/about/kontakty/vainera-11/"
+    "url": "https://i-z-o.art/about/kontakty/vainera-11/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "ekb-naive",
@@ -10735,7 +11165,12 @@ const OV_VENUES=[
     ],
     "lat": 56.833488,
     "lon": 60.612138,
-    "url": "https://i-z-o.art/about/kontakty/naive-art/"
+    "url": "https://i-z-o.art/about/kontakty/naive-art/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "nsk-art",
@@ -10750,7 +11185,11 @@ const OV_VENUES=[
     ],
     "lat": 55.021789,
     "lon": 82.921812,
-    "url": "https://nsartmuseum.ru/buildings/vystavochnye-zaly/"
+    "url": "https://nsartmuseum.ru/buildings/vystavochnye-zaly/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "nsk-novat",
@@ -10765,7 +11204,12 @@ const OV_VENUES=[
     ],
     "lat": 55.030425,
     "lon": 82.924605,
-    "url": "https://novat.ru/theatre/contacts/"
+    "url": "https://novat.ru/theatre/contacts/",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "nsk-local",
@@ -10780,7 +11224,11 @@ const OV_VENUES=[
     ],
     "lat": 55.028706,
     "lon": 82.920302,
-    "url": "https://youmuseum.ru/contacts/information/"
+    "url": "https://youmuseum.ru/contacts/information/",
+    "lensIds": [
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "srn-erzia",
@@ -10795,7 +11243,11 @@ const OV_VENUES=[
     ],
     "lat": 54.185195,
     "lon": 45.179702,
-    "url": "https://erzia-museum.ru/kontakty/"
+    "url": "https://erzia-museum.ru/kontakty/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "srn-opera",
@@ -10810,7 +11262,12 @@ const OV_VENUES=[
     ],
     "lat": 54.186125,
     "lon": 45.180141,
-    "url": "https://muzteatr-saransk.ru/contacts"
+    "url": "https://muzteatr-saransk.ru/contacts",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "srn-local",
@@ -10825,7 +11282,12 @@ const OV_VENUES=[
     ],
     "lat": 54.177573,
     "lon": 45.179874,
-    "url": "https://mrkm.ru/kontakty/"
+    "url": "https://mrkm.ru/kontakty/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   },
   {
     "venueId": "paris-petit-palais",
@@ -10840,7 +11302,11 @@ const OV_VENUES=[
       "Авеню Уинстона Черчилля, 8-й округ",
       "Avenue Winston-Churchill, 75008 Paris"
     ],
-    "url": "https://www.petitpalais.paris.fr/visiter/preparer-votre-visite"
+    "url": "https://www.petitpalais.paris.fr/visiter/preparer-votre-visite",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "paris-carnavalet",
@@ -10855,7 +11321,12 @@ const OV_VENUES=[
       "Улица Мадам де Севинье, 23",
       "23 rue Madame de Sévigné, 75003 Paris"
     ],
-    "url": "https://www.carnavalet.paris.fr/visiter/informations-pratiques"
+    "url": "https://www.carnavalet.paris.fr/visiter/informations-pratiques",
+    "lensIds": [
+      "art",
+      "books",
+      "history"
+    ]
   },
   {
     "venueId": "london-tate-britain",
@@ -10870,7 +11341,11 @@ const OV_VENUES=[
       "Миллбанк, Лондон, SW1P 4RG",
       "Millbank, London SW1P 4RG"
     ],
-    "url": "https://www.tate.org.uk/visit/tate-britain"
+    "url": "https://www.tate.org.uk/visit/tate-britain",
+    "lensIds": [
+      "art",
+      "history"
+    ]
   },
   {
     "venueId": "msk-pushkin-richter",
@@ -10885,7 +11360,11 @@ const OV_VENUES=[
     ],
     "lat": 55.760106,
     "lon": 37.59748,
-    "url": "https://pushkinmuseum.art/museum/buildings/index.php"
+    "url": "https://pushkinmuseum.art/museum/buildings/index.php",
+    "lensIds": [
+      "history",
+      "hidden"
+    ]
   }
 ];
 /** @type {OnViewMuseum[]} */
@@ -41996,6 +42475,46 @@ const OV_WALKS=[
 // A document question stays attached to its sources, not to the visitor's location.
 /** @type {Record<string,OnViewQuiz[]>} */
 const OV_QUIZZES={
+  'palace-square':[
+    {"works":["ru-rembrandt-sacrifice-isaac"],"question":["Зимний дворец. Откуда подлетает ангел на эрмитажном «Жертвоприношении Авраама»?","Winter Palace. Where does the angel enter in the Hermitage version of Abraham’s Sacrifice?"],"choices":[["Из-за спины Авраама","From behind Abraham"],["Слева","From the left"]],"correct":1,"why":["В каталоге под № 24 описан холст 1635 года. Ангел появляется слева. Из-за спины он подлетает в мюнхенской версии 1636 года.","Catalogue entry 24 describes the 1635 canvas. The angel enters from the left. In the 1636 Munich version he approaches Abraham from behind."]},
+    {"works":["ru-rubens-stone-carriers"],"question":["В статье о «Пейзаже с возчиками камней» упомянуты торги Christie’s 1984 года. Что выставили на продажу?","The entry for Landscape with Stone Carriers mentions a 1984 Christie’s auction. What went under the hammer?"],"choices":[["Рисунок с повозкой","A drawing of a wagon"],["Сам пейзаж","The landscape painting"]],"correct":0,"why":["В статье № 46 речь идёт о двух вещах. На торги попал рисунок. Эрмитаж приобрёл пейзаж из собрания Уолпола в 1779 году.","Entry 46 discusses two objects. The auction reference belongs to the drawing. The Hermitage acquired the painting from the Walpole collection in 1779."]},
+    {"works":["ru-matisse-music","ru-matisse-dance"],"question":["У Главного штаба сравните два панно Щукина. Какое на два сантиметра выше и на сантиметр уже?","By the General Staff Building, compare Shchukin’s two panels. Which is two centimetres taller and one centimetre narrower?"],"choices":[["«Музыка»","Music"],["«Танец»","Dance"]],"correct":0,"why":["Музей указывает высоту первой. У «Музыки» размеры 260 × 389 см, у «Танца» — 258 × 390 см. В 1910 году их показали вместе в Осеннем салоне.","The museum lists height first. Music measures 260 × 389 cm and Dance 258 × 390 cm. They appeared together at the 1910 Salon d’Automne."]}
+  ],
+  'krymsky':[
+    {"works":["ru-kandinsky-crinolines-canvas","ru-kandinsky-crinolines-glass"],"question":["В собрании Третьяковки две работы «Дамы в кринолинах». Какую подарил Георгий Костаки?","The Tretyakov has two versions of Ladies in Crinolines. Which did George Costakis give the gallery?"],"choices":[["На стекле, ширина 42 см","On glass, 42 cm wide"],["На холсте, ширина 129,5 см","On canvas, 129.5 cm wide"]],"correct":0,"why":["Костаки передал работу на стекле в 1977 году. Одноимённый холст 1909 года поступил из Музея нового западного искусства в 1929-м.","Costakis gave the work on glass in 1977. The 1909 canvas came from the Museum of New Western Art in 1929."]},
+    {"works":["ru-malevich-black-square"],"question":["В карточке «Квадрата» со стороной 79,5 см встречаются два года. В каком году Малевич написал этот холст?","Two dates appear in the record for the square with 79.5 cm sides. When did Malevich paint this canvas?"],"choices":[["1929","1929"],["1915","1915"]],"correct":1,"why":["Версию 1915 года передали в галерею в 1929-м. Сверяйте инвентарный номер 11925, ведь 1929 годом музей датирует и второй «Квадрат».","The 1915 version entered the gallery in 1929. Check inventory number 11925, since the museum also dates a second Square to 1929."]},
+    {"works":["ru-mironenko-farewell"],"question":["У «Гаража» отмерьте шагами шесть метров. Где впервые показали столь длинный холст «Прощай, исполком»?","Outside Garage, pace out six metres. Where did the canvas Farewell, Executive Committee first go on view?"],"choices":[["В музее «Гараж»","At Garage Museum"],["В Битцевском парке","In Bittsevsky Park"]],"correct":1,"why":["Мироненко выбрал крупные фигуры для показа под открытым небом 30 ноября 1986 года. «Гараж» купил у автора полотно шириной 605 см в 2026-м.","Mironenko painted large figures for an outdoor showing on 30 November 1986. Garage bought the 605 cm wide canvas from him in 2026."]}
+  ],
+  'ink':[
+    {"works":["ru-aivazovsky-pushkin"],"question":["Айвазовский поместил Пушкина на вершину Ай-Петри. Какое время суток нужно оставить в полной подписи?","Aivazovsky placed Pushkin on the summit of Ai-Petri. Which time of day belongs in the full caption?"],"choices":[["Восход солнца","Sunrise"],["Закат солнца","Sunset"]],"correct":0,"why":["Слова «при восходе солнца» есть в названии картины 1899 года. Проверьте, как эта деталь повторяется в подписи к выставке и в каталоге.","The 1899 painting’s title specifies sunrise. Look for that detail in both the exhibition caption and the collection record."]},
+    {"works":["ru-roerich-volga","ru-roerich-mikula"],"question":["У двух героев «Богатырского фриза» соседние номера. Кому досталось более широкое панно?","Two heroes in the Bogatyr Frieze have consecutive inventory numbers. Who got the wider panel?"],"choices":[["Микуле Селяниновичу","Mikula Selyaninovich"],["Вольге Святославовичу","Volga Svyatoslavich"]],"correct":1,"why":["Высота обоих панно 203 см. У «Вольги» ширина 495 см, у «Микулы» — 494. Оба поступили в 1964 году из библиотеки имени Чехова.","Both panels are 203 cm high. Volga is 495 cm wide and Mikula 494 cm. The Chekhov Library transferred both in 1964."]},
+    {"works":["ru-vrubel-hamlet","ru-vrubel-bogatyrs"],"question":["Сложите из ладоней вертикальную рамку. Какой сюжет Врубеля подходит к этому формату?","Make a vertical frame with your hands. Which of Vrubel’s scenes fits that shape?"],"choices":[["«Гамлет и Офелия»","Hamlet and Ophelia"],["«Тридцать три богатыря»","Thirty-Three Bogatyrs"]],"correct":0,"why":["В архиве ретроспективы у шекспировской сцены указаны 120 × 89 см. Полотно с богатырями вытянуто по горизонтали, 180,5 × 230 см.","The retrospective archive gives 120 × 89 cm for the Shakespeare scene. The canvas with the bogatyrs stretches horizontally at 180.5 × 230 cm."]}
+  ],
+  'kazan-light':[
+    {"works":["ru-kuindzhi-night-grazing","ru-kuindzhi-rainbow"],"question":["В усадьбе Сандецкого ищите на афише 1905 год. У какой картины он открывает диапазон дат?","At the Sandetsky Estate, look for 1905 in the exhibition notice. Which painting’s date range starts that year?"],"choices":[["«Радуга»","Rainbow"],["«Ночное»","Night Grazing"]],"correct":1,"why":["Казанский музей датирует «Ночное» 1905–1908 годами. Для «Радуги» 1905-й завершает диапазон 1900–1905.","The Kazan museum dates Night Grazing to 1905–1908. For Rainbow, 1905 closes the range 1900–1905."]},
+    {"works":["ru-kuindzhi-rainbow","ru-kuindzhi-night-grazing"],"question":["Какой пейзаж передало Русскому музею Общество имени Куинджи в 1914 году согласно карточке собрания?","Which landscape does the collection record trace to a 1914 transfer from the Kuindzhi Society?"],"choices":[["«Радуга»","Rainbow"],["«Ночное»","Night Grazing"]],"correct":0,"why":["У «Радуги» музей называет и год, и общество. У «Ночного» дата поступления пропущена. Общая выставка в Казани оставляет этот вопрос открытым.","The museum gives both the year and the society for Rainbow. Night Grazing has no recorded accession date. Their joint showing in Kazan leaves that question open."]},
+    {"works":["ru-kuindzhi-night-grazing"],"question":["Друг записал «Ночное, 107 × 169 см». Какая страница позволяет сверить оба числа с инвентарным номером?","A friend writes down “Night Grazing, 107 × 169 cm”. Which page lets you check both numbers against the inventory number?"],"choices":[["Карточка Русского музея","The Russian Museum collection record"],["Афиша «Абсолютного света»","The Absolute Light exhibition notice"]],"correct":0,"why":["Размеры и номер Ж-4196 даёт Русский музей. В афише Казани сверяем название, годы создания и собрание, из которого приехала работа.","The Russian Museum gives the measurements and number Ж-4196. The Kazan notice identifies the title, date range and lending collection."]}
+  ],
+  'paris-gardens':[
+    {"works":["ru-vangogh-seascape-saintes-maries","ru-vangogh-prison-courtyard"],"question":["У здания Fondation Louis Vuitton откройте досье выставки Морозовых. Какому Ван Гогу отвели зал 10?","Outside the Fondation Louis Vuitton, open the Morozov exhibition dossier. Which Van Gogh had room 10 to itself?"],"choices":[["«Море в Сент-Мари»","Seascape at Saintes-Maries"],["«Прогулка заключенных»","The Prison Courtyard"]],"correct":1,"why":["В зале 10 показали холст 1890 года из собрания Ивана Морозова. Морской пейзаж 1888 года принадлежал Михаилу Морозову.","Room 10 held the 1890 painting from Ivan Morozov’s collection. The 1888 seascape belonged to Mikhail Morozov."]},
+    {"works":["ru-gauguin-cafe-arles"],"question":["На странице 40 досье найдите Café at Arles. Когда картина вошла в собрание Ивана Морозова?","Find Café at Arles on page 40 of the dossier. When did the painting enter Ivan Morozov’s collection?"],"choices":[["В 1908 году","In 1908"],["В 1948 году","In 1948"]],"correct":0,"why":["Размеры 72 × 92 см помогают опознать картину Гогена. У Морозова она была с 10 октября 1908 года. В 1948-м холст поступил в ГМИИ.","The dimensions, 72 × 92 cm, identify Gauguin’s canvas. Morozov owned it from 10 October 1908. It entered the Pushkin Museum in 1948."]},
+    {"works":["ru-monet-montgeron-pond","ru-monet-montgeron-garden"],"question":["У двух видов Монжерона одинаковая ширина. Для какого из них парижский каталог и ГМНЗИ расходятся на сантиметр в высоте?","Both Montgeron views have the same width. For which one do the Paris and Moscow catalogues differ by a centimetre in height?"],"choices":[["«Уголок сада»","Corner of the Garden"],["«Берег пруда»","Pond at Montgeron"]],"correct":1,"why":["Для «Пруда» ГМНЗИ даёт 174 см, Париж — 175 см. Сверьте сюжет и историю покупки. Морозов купил «Сад» в 1907 году, «Пруд» — в 1908-м.","For the pond, Moscow gives 174 cm and Paris 175 cm. Compare the subjects and purchase dates. Morozov bought the garden in 1907 and the pond in 1908."]}
+  ],
+  'tate-thames':[
+    {"works":["tate-n06039","tate-t12617"],"question":["У Тейт Бритен сравните два портрета Китти Гарман. На каком из них рамку придётся повернуть горизонтально?","At Tate Britain, compare two portraits of Kitty Garman. Which needs a landscape frame?"],"choices":[["«Девушка с белой собакой»","Girl with a White Dog"],["«Девушка с котёнком»","Girl with a Kitten"]],"correct":0,"why":["Ширина портрета с собакой 101,6 см при высоте 76,2 см. Ранний портрет с котёнком устроен наоборот, 41 см в высоту и 30,7 см в ширину.","The portrait with the dog is 101.6 cm wide and 76.2 cm high. The earlier portrait with the kitten is 41 cm high and just 30.7 cm wide."]},
+    {"works":["tate-n04719","tate-n04720"],"question":["У двух картин Пикассо похожие названия и одно завещание. Для какой позировала балерина Ольга Хохлова?","Two Picassos share similar titles and a bequest. Which one did the dancer Olga Khokhlova pose for?"],"choices":[["«Девушка в сорочке»","Girl in a Chemise"],["«Сидящая женщина в сорочке»","Seated Woman in a Chemise"]],"correct":1,"why":["Тейт называет Хохлову в описании полотна 1923 года. «Девушку» музей датирует примерно 1905 годом. Оба полотна завещал Ч. Фрэнк Ступ в 1933-м.","Tate identifies Khokhlova in the entry for the 1923 canvas. It dates Girl in a Chemise to about 1905. C. Frank Stoop bequeathed both in 1933."]},
+    {"works":["tate-n04924"],"question":["Когда Тейт получила в дар «Читающую женщину с зонтиком» Матисса?","When did Tate receive Matisse’s Reading Woman with Parasol as a gift?"],"choices":[["В 1926 году","In 1926"],["В 1938 году","In 1938"]],"correct":1,"why":["Общество современного искусства купило картину в 1926 году с намерением передать её Тейт. Между покупкой и даром прошло двенадцать лет.","The Contemporary Art Society bought the painting in 1926 with Tate in mind. Twelve years passed between the purchase and the gift."]}
+  ],
+  'moscow-stage':[
+    {"works":["ru-kustodiev-katerina"],"question":["В руках эскиз костюма Катерины для «Грозы». Что можно датировать 1920 годом по записи Третьяковки?","You have Katerina’s costume design for The Storm. What does the Tretyakov record date to 1920?"],"choices":[["Премьеру в Пскове","The Pskov premiere"],["Передачу эскиза художником","The artist’s transfer of the design"]],"correct":1,"why":["Кустодиев передал эскиз в 1920 году. Псковский театр готовил спектакль с 1918 года, но премьера так и не состоялась.","Kustodiev handed over the design in 1920. The Pskov theatre had been preparing the production since 1918, but it never opened."]},
+    {"works":["ru-vasnetsov-snow-maiden","ru-korovin-berendeys"],"question":["У Большого театра подберите иллюстрацию к его постановке «Снегурочки». Что каталог прямо связывает с этой сценой?","Outside the Bolshoi, choose an illustration for its production of The Snow Maiden. Which work does the catalogue link to this stage?"],"choices":[["«Посад Берендеев» Коровина","Korovin’s The Berendeys’ Settlement"],["«Снегурочку» Васнецова","Vasnetsov’s The Snow Maiden"]],"correct":0,"why":["Коровин сделал эскиз декорации к опере Римского-Корсакова в 1914 году. Васнецову сюжет подсказал домашний спектакль по пьесе Островского.","Korovin designed the set for Rimsky-Korsakov’s opera in 1914. A private performance of Ostrovsky’s play inspired Vasnetsov’s painting."]},
+    {"works":["ru-mayr-bolshoi"],"question":["Друг выбрал вид Большого театра работы Майра для открытки из Москвы. Какая деталь выдаёт другой город?","A friend picks Mayr’s view of the Bolshoi Theatre for a Moscow postcard. Which feature gives away a different city?"],"choices":[["Набережная Крюкова канала","The Kryukov Canal embankment"],["Набережная Москвы-реки","The Moskva River embankment"]],"correct":0,"why":["На переднем плане видна набережная Крюкова канала. Майр изобразил Большой Каменный театр в Петербурге. На его месте сейчас консерватория.","The Kryukov Canal runs across the foreground. Mayr painted the Bolshoi Kamenny Theatre in St Petersburg, where the conservatory stands today."]}
+  ],
+  'spb-fontanka':[
+    {"works":["ru-golovin-spanish-dance","ru-golovin-spanish-peasant"],"question":["По пути к Мариинскому найдите эскиз к «Арагонской хоте» на музыку Глинки. Как он называется?","On the way to the Mariinsky, find the design for the ballet set to Glinka’s Jota Aragonesa. What is its title?"],"choices":[["«Испанский танец»","Spanish Dance"],["«Испанская крестьянка»","Spanish Peasant Woman"]],"correct":0,"why":["«Испанский танец» Головин написал на картоне в 1916 году. «Испанская крестьянка» — портрет на холсте высотой 146 см.","Golovin painted Spanish Dance on cardboard in 1916. Spanish Peasant Woman is a portrait on a canvas 146 cm high."]},
+    {"works":["ru-golovin-eurydice","ru-golovin-commander"],"question":["В архиве две гробницы работы Головина. Какая относится к первому действию в эскизах к опере Глюка?","The archive has two tombs by Golovin. Which one belongs to Act I of Gluck’s opera?"],"choices":[["Могила командора","The Commander’s Tomb"],["Гробница Эвридики","The Tomb of Eurydice"]],"correct":1,"why":["Гробница Эвридики появляется в эскизе 1911 года для Мариинского театра. Могила командора относится к третьему действию «Каменного гостя» Даргомыжского.","The Tomb of Eurydice appears in the 1911 Mariinsky design. The Commander’s Tomb belongs to Act III of Dargomyzhsky’s The Stone Guest."]},
+    {"works":["ru-golovin-madrid","ru-golovin-commander"],"question":["Два эскиза к «Каменному гостю» выполнены на фанере в 1917 году. В каком Головин использовал масло?","Both designs for The Stone Guest are on plywood and date to 1917. Which one did Golovin paint in oils?"],"choices":[["«У стен Мадрида»","Outside the Walls of Madrid"],["«Могила командора»","The Commander’s Tomb"]],"correct":0,"why":["Вид Мадрида написан маслом, могила командора — темперой. При почти одинаковой ширине эскизов эту пару удобно различать по технике.","Golovin used oils for Madrid and tempera for the Commander’s tomb. The designs are nearly identical in width, so the medium helps tell them apart."]}
+  ],
   volkhonka:[
     {works:['ru-gauguin-nave-nave-moe'],question:['Главное здание. Кто купил «Чудесный источник» Гогена на торгах в 1895 году?','Main building. Who bought Gauguin’s Nave nave moe at the 1895 auction?'],
       choices:[['Иван Морозов','Ivan Morozov'],['Эмиль Шуффенекер','Émile Schuffenecker']],correct:1,
@@ -50146,7 +50665,8 @@ function ovWalkView(el,p){
       <div class="ow-lenses">${[15,30,60,0].map(n=>`<button data-budget="${n}">${n?t('До '+n+' мин','Up to '+n+' min'):t('Любая длина','Any length')}</button>`).join('')}</div>
       <small>${t('Только переходы пешком. Афиша на ','Walking time only. Listings for ')}${ovDate(visit)}</small><div class="ow-results" aria-live="polite"></div>
     </details>`}
-    <div class="ow-jumps">${btn('meet',t('К встрече','Meeting'))}${btn('play',t('Задания','Challenges'))}${saved.length?btn('saved',t('Мои прогулки','My walks')):''}</div>
+    <div class="ow-jumps">${btn('meet',t('К встрече','Meeting'))}${btn('play',t('Задания','Challenges'))}${btn('journal',t('Полевой дневник','Field journal'),'aria-expanded="false" aria-controls="ow-journal"')}${saved.length?btn('saved',t('Мои прогулки','My walks')):''}</div>
+    <section id="ow-journal" hidden></section>
     <div class="ow-layout">
       <section><div class="ow-row"><span>${t('Пешком','On foot')} · ${ovDistance(p)}</span><span>${t('Остановки','Stops')} · 0${stops.length}</span></div>
         <h2>${esc(title)}</h2>${ovSubject(p)}
@@ -50205,11 +50725,16 @@ function ovWalkView(el,p){
   /** @param {string} text */
   const notify=text=>{$('.ow-notice',el).textContent=text;};
   const fail=()=>notify(t('Сохранено до перезагрузки. Браузер запретил постоянное хранение.','Kept until reload. Browser storage is unavailable.'));
+  const journal=$('#ow-journal',el);
+  function refresh(){
+    if(!journal.hidden)journal.innerHTML=ovJournal(p,saved);
+  }
   function score(){
+    refresh();
     $('#ow-score',el).textContent=done.size+' / 3'+(done.size===3?t(' · Пройдено',' · Complete'):'');
   }
   score();
-  if(quiz)ovQuizBind(el,quiz,quizKey,fail);
+  if(quiz)ovQuizBind(el,quiz,quizKey,fail,refresh);
   if(!join){
     const routes=OV_WALKS.filter(r=>ovVenue(r.stops[0]).city===city).map(r=>{
       const plan=ovStart(r.routeId);
@@ -50224,7 +50749,7 @@ function ovWalkView(el,p){
       const results=$('.ow-results',el);
       results.innerHTML=routes.filter(a=>!budget||a.mins<=budget).map(({r,plan,mins,count})=>
         `<button data-itinerary="${r.routeId}" data-minutes="${mins}" aria-pressed="${r.routeId===ovRouteId(p)}">
-          <span>${esc(t(...r.title))}</span><small>${ovDistance(plan)} · ${t(...ovLens(r.lensId).name)}${count?t(' · В афише ',' · Events ')+count:''}</small>
+          <span>${esc(t(...r.title))}</span><small>${ovDistance(plan)} · ${t(...ovLens(r.lensId).name)}${count?t(' · В афише ',' · Events ')+count:''}${OV_QUIZZES[r.routeId]?t(' · Сверка в паре',' · Pair quiz'):''}</small>
         </button>`).join('')||`<p>${t('Коротких маршрутов пока нет. Увеличьте время или соберите свой.','No matches. Allow more time or plan your own walk.')}</p>`;
       $$('[data-itinerary]',results).forEach(button=>button.onclick=()=>{
         const route=ovStart(button.dataset.itinerary||'');
@@ -50260,6 +50785,10 @@ function ovWalkView(el,p){
   });
   $$('[data-ow]',el).forEach(b=>b.onclick=()=>{
     const {ow,i='0',id,key}=b.dataset,j=Number(i);
+    if(ow==='journal'){
+      journal.hidden=!journal.hidden;
+      b.setAttribute('aria-expanded',String(!journal.hidden));refresh();return;
+    }
     if(ow==='play'||ow==='meet'||ow==='saved'){
       const dest=$(ow==='play'?'.ow-play':ow==='meet'?'.ow-ticket':'.ow-saved',el);
       dest.tabIndex=-1;focusEl(dest);scrollToEl(dest);return;
@@ -50342,15 +50871,17 @@ function ovQuizMarkup(quiz){
       <div><span class="ov-caption">0${i+1}</span><h4>${esc(t(...q.question))}</h4>
         ${q.works.map(id=>{
           const w=ovWorks.get(id);
-          return w?.collection?ovSource(w.collection.url,ovArtist(w)+' · '+w.collection.inventory+' →')+(w.show?ovSource(w.show.extraUrl||w.show.url,t('Показ →','Display →')):''):'';
+          if(!w?.collection)return '';
+          const details=w.eventSources?.['flv-paris-morozov']||[w.show?.url,w.show?.extraUrl].find(url=>url?.includes('#page='))||w.show?.extraUrl||w.show?.url;
+          return `<div>${ovSource(w.collection.url,ovArtist(w)+' · '+w.collection.inventory+' →')}${details?ovSource(details,t('Показ →','Display →')):''}<a href="#onview/${w.id}">${t('Карточка','Work record')} →</a></div>`;
         }).join(' ')}</div>
       <div>${q.choices.map((a,j)=>`<button data-answer="${j}" aria-pressed="false">${esc(t(...a))}</button>`).join('')}<p role="status"></p></div>
     </div>`).join('')}
     <button id="ow-retry">${t('Начать заново','Play again')}</button>
   </section>`;
 }
-/** @param {HTMLElement} el @param {OnViewQuiz[]} quiz @param {string} key @param {()=>void} fail */
-function ovQuizBind(el,quiz,key,fail){
+/** @param {HTMLElement} el @param {OnViewQuiz[]} quiz @param {string} key @param {()=>void} fail @param {()=>void} refresh */
+function ovQuizBind(el,quiz,key,fail,refresh){
   const t=ovText,answers=ovLocal(key);
   function show(){
     let score=0;
@@ -50371,9 +50902,53 @@ function ovQuizBind(el,quiz,key,fail){
     });
     $('#ow-quiz-score',el).textContent=score+' / 3'+(score===3?t(' · Знатоки маршрута',' · Route experts'):'');
   }
-  function persist(){if(!ovKeep(key,answers))fail();show();}
+  function persist(){if(!ovKeep(key,answers))fail();show();refresh();}
   $('#ow-retry',el).onclick=()=>{answers.length=0;persist();focusEl($('[data-answer]',el));};
   show();
+}
+
+/** Read on demand. Earned marks follow the current local answers, never GPS.
+ * @param {OnViewPlan} plan @param {string[]} saved */
+function ovJournal(plan,saved){
+  const t=ovText;
+  const templates=OV_WALKS.map(r=>ovStart(r.routeId));
+  const personal=saved.map(s=>ovDecode(s.replace(/^join\//,''))).filter(p=>!!p);
+  const all=[plan,...personal,...templates];
+  const stops=new Map(all.map(p=>[p.stops.join('.'),p.stops]));
+  /** @type {string[]} */
+  const pages=[];
+  const cities=new Set(),topics=new Set();
+  let complete=0,solved=0;
+  for(const ids of stops.values()){
+    const id=ovRouteId({stops:ids}),test=OV_QUIZZES[id];
+    const answers=test?ovLocal(ovWalkKey+'.quiz.'+id):[];
+    const right=test?test.filter((q,i)=>String(q.correct)===answers[i]).length:0;
+    if(right===3)solved++;
+    const city=ovVenue(ids[0]).city;
+    const first=all.find(p=>p.stops.join('.')===ids.join('.'));
+    for(const lens of OV_LENSES){
+      const progress=ovLocal(ovTaskKey(ids,lens.lensId));
+      const n=['0','1','2'].filter(i=>progress.includes(i)).length;
+      const questions=!!test&&first?.lensId===lens.lensId;
+      if(!n&&!(questions&&answers.length))continue;
+      if(n===3){cities.add(city);topics.add(lens.lensId);complete++;}
+      const route={stops:ids,lensId:lens.lensId,when:'',capacity:4,subject:''};
+      const award=n===3||questions&&right===3;
+      pages.push(`<a class="ow-stamp" data-earned="${award}" href="#onview/walk/${ovEncode(route)}">
+        <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" fill="none" stroke="currentColor">
+          <circle cx="24" cy="24" r="22"/><circle cx="24" cy="24" r="18" stroke-dasharray="1 3"/>
+          <path d="M14 34L20 20L34 14L28 28ZM20 20L28 28M14 34L34 14"/></svg>
+        <span><small>${esc(ovCity(city))} · ${esc(t(...lens.name))}</small>
+          <strong>${esc(ovWalkTitle(route))} →</strong>
+          <small>${t('Наблюдения','Observations')} ${n}/3${questions?t(' · Сверка ',' · Quiz ')+right+'/3':''}</small>
+        </span></a>`);
+    }
+  }
+  return `<h3>${t('Полевой дневник','Field journal')}</h3>
+    <div class="ow-totals">${[t('Серии наблюдений','Observation sets'),t('Линзы','Lenses'),t('Города','Cities'),t('Сверки в паре','Pair quizzes')].map((label,i)=>`<span>${label}<b>${[complete,topics.size,cities.size,solved][i]}</b></span>`).join('')}</div>
+    <p>${t('Отметьте три наблюдения или верно ответьте на все вопросы, чтобы получить золотой оттиск. Здесь видны готовые, сохранённые и текущая прогулки на этом устройстве. Отметки не подтверждают посещение.',
+      'Complete three observations or answer every question correctly to earn a gold stamp. Includes curated, saved and current walks on this device. Marks do not verify attendance.')}</p>
+    ${pages.length?`<p>${t('Откройте маршрут для новой встречи.','Open an itinerary to plan a new meeting.')}</p><div class="ow-stamps">${pages.join('')}</div>`:''}`;
 }
 
 /* City Lens. A bearing is a line of sight, never a walking instruction.
@@ -50388,11 +50963,9 @@ function ovBearing(from,to){
 }
 /** @param {OnViewVenue} v @param {string} lensId */
 function ovThrough(v,lensId){
-  const id=v.venueId;
-  if(lensId==='books')return /bulgakov|peredelkino|brodsky|voznesensky|mhat|nations|bdt-|fomenko|opera|drama|theatre|shakespeare|carnavalet|gorky|novat/.test(id);
-  if(lensId==='hidden')return /gisich|anna-nova|myth|brodsky|winzavod|triumph|ekaterina|zotov|melnikov|scriabin|radio|sevcable|holland|peredelkino|sovcom|isaw|ton-centre|tinguely|jardin|naive|arsenal|sandetsky|khazine|nsk-local|srn-local|petit-palais|carnavalet/.test(id);
-  if(lensId==='art')return !/theatre|mariinsky|concert|philharmoni|mhat|novat|gorky|bdt-|fomenko|tchaikovsky|opera|brodsky|bulgakov|radio|zaryadye/.test(id);
-  return true;
+  // The topics come from exhibition programmes and venue histories.
+  // A legacy venue without tags remains visible through the city history lens.
+  return v.lensIds?v.lensIds.includes(lensId):lensId==='history';
 }
 /** @param {string} city @returns {OvPosition} */
 function ovSimOrigin(city){
