@@ -40,6 +40,10 @@ async function audit(){
         assert.equal(await page.locator('.op-text p').textContent(),edge.relation[1]);
         assert.equal(await page.locator('.op-text > div > a[href^="https"]').getAttribute('href'),edge.url);
         if(OV_COLLECTION.find(w=>w.id===edge.workId).image)await page.locator('.op img').evaluate(img=>img.decode());
+        if(edge.contextWorkId){
+          const context=OV_COLLECTION.find(w=>w.id===edge.contextWorkId);
+          assert.equal(await page.getAttribute('.or-context a','href'),context.collection.url);
+        }
         n++;
       }
     }

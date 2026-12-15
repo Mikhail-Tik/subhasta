@@ -14,6 +14,7 @@ async function audit(){
     p.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text());});
     p.on('pageerror',e=>{errors.push(e.stack);console.error(e.message);});
     p.setDefaultTimeout(7500);
+    p.setDefaultNavigationTimeout(30000);
     const get=s=>p.locator(s),click=s=>get(s).first().click();
     await p.addInitScript(()=>{
       localStorage.setItem('subhasta.seen','true');

@@ -92,11 +92,12 @@ const OV_PEOPLE=[
       {
         "workId": "ru-vrubel-hamlet",
         "relation": [
-          "Врубель изобразил Гамлета и Офелию из трагедии Шекспира.",
-          "Vrubel paired Hamlet and Ophelia from Shakespeare’s tragedy."
+          "Русский музей называет героев Врубеля в заглавии картины. В названии другой работы в Метрополитен-музее Офелия прямо связана с четвёртым действием «Гамлета» Шекспира.",
+          "The Russian Museum names Vrubel’s characters in the painting’s title. The Met’s title for a separate print explicitly links Ophelia to Act IV of Shakespeare’s Hamlet."
         ],
         "kind": "literary-author",
-        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/vrubel_m._a._gamlet_i_ofeliya._1884._zh-1839/index.php"
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/vrubel_m._a._gamlet_i_ofeliya._1884._zh-1839/index.php",
+        "contextWorkId": "met-376854"
       },
       {
         "workId": "met-337352",
@@ -110,8 +111,8 @@ const OV_PEOPLE=[
       {
         "workId": "met-436178",
         "relation": [
-          "В сцене Шекспира у Делакруа Гамлет замечает фигуру за занавесом.",
-          "In Delacroix’s painting of Shakespeare’s scene, Hamlet spots a figure behind the curtain."
+          "В трагедии Шекспира Гамлет замечает фигуру за занавесом во время разговора с матерью. Делакруа выбрал именно этот момент.",
+          "In Shakespeare’s tragedy, Hamlet notices a figure behind the curtains as he speaks to his mother. Delacroix painted that moment."
         ],
         "kind": "literary-author",
         "url": "https://www.metmuseum.org/art/collection/search/436178"
@@ -937,8 +938,8 @@ const OV_PEOPLE=[
       {
         "workId": "met-333812",
         "relation": [
-          "Дега нарисовал профиль Мане. Волосы растрепались, когда Мане снял шляпу.",
-          "Degas draws Manet in profile, his hair tousled by his hat."
+          "Дега нарисовал профиль Мане. У Мане растрепались волосы, когда он снял шляпу.",
+          "Degas drew Manet in profile. Taking off his hat had tousled Manet’s hair."
         ],
         "kind": "depicted",
         "url": "https://www.metmuseum.org/art/collection/search/333812"
@@ -2515,3 +2516,40 @@ function ovConnection(from,to){
   return from<=to?ovReachable(from).get(to):
     ovReachable(to).get(from)?.slice().reverse().map(e=>({from:e.to,to:e.from,workId:e.workId}));
 }
+
+// The two candidates must have evidence in the very same museum document.
+// A question identifies one role in this object, not a general occupation.
+/** @typedef {{id:string,title:OnViewText,rounds:[string,string,string,string,OnViewText][]}} OvRoleDeck */
+/** @type {OvRoleDeck[]} */
+const OV_ROLE_DECKS=[
+  {id:'stage',title:['За кулисами','Behind the curtain'],rounds:[
+    ['ru-roerich-kiss','igor-stravinsky','vaslav-nijinsky','composer',['Кто написал музыку к балету, для которого сделан этот эскиз?','Who composed the ballet for which this set was designed?']],
+    ['ru-roerich-polovtsian','nicholas-roerich','alexander-borodin','designer',['Кто создал эскиз декорации для танцевальной сцены в 1909 году?','Who designed the set for the dance scene in 1909?']],
+    ['ru-serebryakova-snowflakes','alexander-benois','zinaida-serebryakova','backstage-access',['Кто помог художнице получить разрешение бывать за кулисами театра?','Who helped the artist get permission to go backstage at the theatre?']]
+  ]},
+  {id:'museum',title:['Из мастерской в музей','From studio to museum'],rounds:[
+    ['ru-petrov-vodkin-dream','kuzma-petrov-vodkin','ilya-repin','artist',['Кто написал «Сон», вызвавший споры в печати при показе на выставке Союза русских художников?','Who painted Dream, the work that stirred debate in the press when the Union of Russian Artists exhibited it?']],
+    ['ru-filonov-glebova','pavel-filonov','evdokia-glebova','artist',['Кто написал этот портрет в 1915 году?','Who painted this portrait in 1915?']],
+    ['ru-filonov-feast','evdokia-glebova','pavel-filonov','donor',['Чьё имя стоит в строке о даре музею в 1977 году?','Who is named in the 1977 gift credit?']]
+  ]},
+  {id:'writers',title:['С книжной страницы','From the printed page'],rounds:[
+    ['ru-bakst-nose','nikolai-gogol','leon-bakst','literary-author',['Кто написал повесть «Нос», к которой сделана эта иллюстрация?','Who wrote The Nose, the story illustrated here?']],
+    ['met-436178','eugene-delacroix','william-shakespeare','artist',['Кто в 1849 году написал сцену, где Гамлет замечает фигуру за занавесом?','Who painted the 1849 scene in which Hamlet notices a figure behind the curtains?']],
+    ['ru-benois-feast-plague','alexander-benois','alexander-pushkin','designer',['Кто создал пастелью эскиз декорации к «Пиру во время чумы»?','Who drew the set design for A Feast in Time of Plague in pastel?']]
+  ]},
+  {id:'portraits',title:['По обе стороны мольберта','On either side of the easel'],rounds:[
+    ['ru-sapunov-milioti','nikolai-sapunov','nikolai-milioti','artist',['Оба писали портреты. Кто работал темперой над этим холстом?','Both painted portraits. Who used tempera on this canvas?']],
+    ['ru-kustodiev-chaliapin','boris-kustodiev','feodor-chaliapin','artist',['Кто выполнил уменьшенное повторение портрета в 1922 году?','Who produced the smaller version of the portrait in 1922?']],
+    ['ru-repin-october','vladimir-stasov','vasily-rozanov','depicted',['Кого музей узнаёт в толпе на картине Репина?','Who does the museum identify in the crowd in Repin’s painting?']]
+  ]},
+  {id:'met',title:['На бумаге в Метрополитен-музее','On paper at The Met'],rounds:[
+    ['met-333812','edgar-degas','edouard-manet','artist',['Кто рисовал профиль чёрным мелом на розовой бумаге?','Who drew the profile in black chalk on pink paper?']],
+    ['met-336615','eugene-delacroix','johann-wolfgang-von-goethe','artist',['Кто создал литографию по сцене из «Фауста»?','Who created the lithograph based on this scene from Faust?']],
+    ['met-489364','ida-rubinstein','leon-bakst','depicted',['Кто изображён на листе 1917 года?','Who is portrayed on the sheet from 1917?']]
+  ]},
+  {id:'opera',title:['Опера в красках','Opera in colour'],rounds:[
+    ['ru-golovin-seville','georges-bizet','alexander-golovin','composer',['Чью музыку слышит зритель в первом действии «Кармен»?','Whose music does the audience hear in Act I of Carmen?']],
+    ['ru-golovin-madrid','alexander-golovin','alexander-dargomyzhsky','designer',['Кто написал маслом на фанере эскиз декорации к «Каменному гостю»?','Who painted this set design for The Stone Guest in oils on plywood?']],
+    ['ru-vrubel-swan-princess','nadezhda-zabela-vrubel','mikhail-vrubel','production-context',['Кто исполнил партию Царевны-Лебеди в опере?','Who sang the Swan Princess in the opera?']]
+  ]}
+];

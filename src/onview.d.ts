@@ -171,5 +171,5 @@ interface OnViewPerson {
   id:string
   name:OnViewText
   role:OnViewText
-  links:{workId:string,kind:string,relation:OnViewText,url:string}[]
+  links:{workId:string,kind:string,relation:OnViewText,url:string,contextWorkId?:string}[]
 }

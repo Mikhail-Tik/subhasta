@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const source = ['data_onview.js','data_onview_museums.js','data_onview_walks.js','data_onview_foot.js','data_onview_people.js'].map(f=>fs.readFileSync(path.join(__dirname,'../src',f),'utf8')).join('\n');
-const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION_OWNERS, OV_COLLECTION, OV_EVENTS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt, ovICalLine,ovInstants,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,ovVisitOptions,OV_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES, OV_LENSES, OV_WALKS, OV_FOOT } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION_OWNERS, OV_COLLECTION, OV_EVENTS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt,ovICalLine,ovInstants,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,ovVisitOptions,OV_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_LENSES,OV_WALKS,OV_FOOT})',{TextEncoder});
+const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION_OWNERS, OV_COLLECTION, OV_EVENTS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt, ovICalLine,ovInstants,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,OV_ROLE_DECKS,ovVisitOptions,OV_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES, OV_LENSES, OV_WALKS, OV_FOOT } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION_OWNERS, OV_COLLECTION, OV_EVENTS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt,ovICalLine,ovInstants,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,OV_ROLE_DECKS,ovVisitOptions,OV_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_LENSES,OV_WALKS,OV_FOOT})',{TextEncoder});
 
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s))
@@ -384,6 +384,11 @@ function validatePeople(people=OV_PEOPLE){
       const w=works.get(l.workId);
       assert(w&&types.has(l.kind)&&bilingual(l.relation),'person connection');
       assert([w.collection.url,w.show?.extraUrl,w.show?.url].includes(l.url)&&nonempty(l.url),'connection source');
+      if(l.contextWorkId!==undefined){
+        assert(l.kind==='literary-author'&&l.workId!==l.contextWorkId&&
+          p.links.some(ref=>ref.workId===l.contextWorkId&&ref.kind===l.kind&&!ref.contextWorkId&&
+            ref.url===works.get(l.contextWorkId)?.collection.url),'literary context must have separate evidence');
+      }
       if(l.kind==='donor'){
         const surname=p.name[1].trim().split(/\s+/).at(-1);
         assert(l.url===w.collection.url&&w.collection.provenance[1].includes(surname)&&
@@ -394,8 +399,26 @@ function validatePeople(people=OV_PEOPLE){
     }
   }
 }
+function validateRoles(decks=OV_ROLE_DECKS,people=OV_PEOPLE){
+  const seen=new Set(),ids=new Set();
+  const text=t=>Array.isArray(t)&&t.length===2&&t.every(nonempty);
+  for(const d of decks){
+    assert(/^[a-z][a-z-]+$/.test(d.id)&&!ids.has(d.id)&&d.rounds.length===3&&text(d.title),'role deck');
+    ids.add(d.id);
+    for(const [work,correct,other,kind,question] of d.rounds){
+      const record=OV_COLLECTION.find(w=>w.id===work);
+      assert(record&&record.collection.inventory&&!seen.has(work)&&text(question),'role prompt');
+      seen.add(work);
+      const [a,b]=[correct,other].map(id=>people.find(p=>p.id===id)?.links.find(l=>l.workId===work));
+      assert(a&&b&&!a.contextWorkId&&!b.contextWorkId&&a.kind===kind&&b.kind!==kind&&a.url===b.url&&
+        [record.collection.url,record.show?.extraUrl,record.show?.url].includes(a.url),'roles require one record and distinct evidence');
+      institutional(a.url);
+    }
+  }
+}
 if (require.main === module) {
   validatePeople();
+  validateRoles();
   validatePaths();
   validateWalks();
   validateMuseums(OV_COLLECTION, OV_EVENTS, OV_VENUES);
@@ -403,5 +426,5 @@ if (require.main === module) {
   link(ON_VIEW_PILOT);
   console.log('ON VIEW · '+ON_VIEW.length+' lots, '+OV_COLLECTION.length+' collection records, '+OV_EVENTS.length+' events, '+OV_VENUES.length+' venues checked');
 }
-module.exports = {validateListingQuestions,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,ovVisitOptions,validatePeople,ovICalLine,ovInstants,validatePaths,validateWalks,validateMuseums,validate,ovDimensions,ovStatusAt,ovVenueDay,
+module.exports = {validateRoles,validateListingQuestions,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,OV_ROLE_DECKS,ovVisitOptions,validatePeople,ovICalLine,ovInstants,validatePaths,validateWalks,validateMuseums,validate,ovDimensions,ovStatusAt,ovVenueDay,
   ...structuredClone({ON_VIEW,ON_VIEW_PILOT,ON_VIEW_PLACES,OV_VENUES,OV_COLLECTION_OWNERS,OV_COLLECTION,OV_EVENTS,OV_PEOPLE,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_PATHS,OV_LENSES,OV_WALKS,OV_FOOT})};

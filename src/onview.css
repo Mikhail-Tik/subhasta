@@ -570,3 +570,57 @@
 #v-onview .on-steps .ow-extend :is(summary,a span){color:#efd098}
 #v-onview .on-tabs a:focus-visible{outline:2px solid #f6d289;outline-offset:3px}
 .on-tabs a,.on-endpoints select{scroll-margin-top:90px}
+/* One shared screen. No score or answer in the link. */
+.or-top,.or-turns,.or-end{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center}
+.or-top{align-items:end;margin:26px 0 16px}
+#v-onview .or-top h1{font:normal clamp(38px,5.7vw,80px)/1.05 var(--read);margin:0}
+.or-top label,.or-evidence,.or-game footer,.or-kicker,.or-proof span,.or-work>span:last-child{font:15px/1.45 var(--ui);color:var(--ink2)}
+.or-top label{min-width:0;max-width:100%}
+#or-set{display:block;color:var(--ink);background:var(--paper);font:17px var(--ui);width:100%;margin-top:6px;border:1px solid var(--rule2);padding:8px;min-height:46px}
+#v-onview .or-lead{max-width:68ch;margin:0 0 22px;font:21px/1.36 var(--read)}
+.or-turns{gap:0}
+.or-turns a{flex:1;min-width:0;text-decoration:none;border-top:1px solid var(--rule2);font:16px/1.4 var(--ui);padding:11px 6px 15px;color:var(--ink2)}
+.or-turns a[aria-current]{box-shadow:0 -2px var(--gilt);color:var(--gilt);border-color:var(--gilt)}
+.or-turns a:hover{text-decoration:underline}
+.or-scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;background:var(--ov-night);color:#f4eddf;gap:clamp(24px,4vw,65px);padding:clamp(18px,3.1vw,48px)}
+.or-work .ov-room{height:clamp(228px,25vw,375px)}
+.or-work>div{margin:19px 0 5px;font:italic clamp(21px,2vw,30px)/1.15 var(--read)}
+#v-onview .or-work .ov-credit,.or-work>span:last-child,.or-evidence,.or-proof span{color:#ded6c6}
+.or-scene a,.or-kicker,.or-end button{color:#f0d097}
+.or-scene a:focus-visible,.or-scene button:focus-visible{outline:2px solid #f3d89e;outline-offset:3px}
+#v-onview #or-question{font:normal clamp(26px,2.5vw,40px)/1.13 var(--read);margin:14px 0 21px;color:#f4eddf;text-wrap:pretty}
+.or-answers{display:grid;gap:10px}
+.or-answers button,.or-end button{border:1px solid #b09468;text-align:left;padding:14px 17px;color:#f8e9cd;font:22px/1.24 var(--read)}
+.or-answers button:hover,.or-end button:hover{background:#30353b}
+#or-question,#or-result{scroll-margin-top:100px}
+#v-onview #or-verdict{border-top:1px solid #84765a;font:normal 20px/1.4 var(--ui);color:#f3d89e;padding:16px 0 0;margin:0}
+.or-proof{margin-top:16px}
+.or-proof a{font:18px/1.45 var(--read);margin-right:12px}
+#v-onview .or-proof p{font:20px/1.38 var(--read);color:#f4eddf;margin-top:5px}
+.or-evidence{margin-top:18px}
+.or-next,.or-end{margin-top:16px;border-top:1px solid #84765a;padding:14px 0 5px}
+.or-next{display:block;width:fit-content;font:20px/1.4 var(--read)}
+.or-end strong{font:23px/1.25 var(--read)}
+.or-end button{padding:11px 16px;font:16px/1.4 var(--ui)}
+.or-game footer{margin:16px 0 26px}
+@media(max-width:760px){
+ .or-top label{width:100%}
+ .or-scene{grid-template-columns:minmax(0,1fr);gap:19px}
+ .or-work .ov-room{height:190px}
+ .or-work>div{margin:10px 0 4px}
+ .or-turns a{font-size:14px;padding-inline:2px}
+ .or-answers button{font-size:19px}
+ #v-onview .or-lead{font-size:19px}
+}
+
+.op-open-game{font:15px/1.4 var(--ui);color:var(--gilt);text-underline-offset:4px;margin-right:7px}
+.or-context a{display:inline-block;font:15px/1.45 var(--ui);color:#efd098;margin-top:8px}
+@media(max-width:600px){
+ .or-game .or-top{margin:15px 0 11px;gap:8px}
+ #v-onview .or-lead{font-size:17px;margin-bottom:14px}
+ .or-turns a{padding-block:11px}
+ .or-work .ov-room{height:clamp(142px,21vh,186px)}
+ .or-scene{padding:15px;gap:14px}
+ .or-proof span{display:block;margin-top:4px}
+ #v-onview #or-question{margin:9px 0 14px;font-size:24px}
+}

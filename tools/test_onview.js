@@ -642,3 +642,33 @@ test('each path step names the same object on both sides and works in reverse',(
   const example=ovConnection('igor-stravinsky','ivan-bilibin');
   assert.deepEqual(Array.from(example,e=>e.workId),['ru-roerich-kiss','ru-kustodiev-roerich','ru-kustodiev-bilibin']);
 });
+
+test('shared role game requires two roles with the same inventory record and URL',()=>{
+  const {OV_ROLE_DECKS,validateRoles}=require('./check_onview');
+  validateRoles();
+  assert(OV_ROLE_DECKS.length>=6);
+  const [d]=structuredClone(OV_ROLE_DECKS);
+  const trial=(i,v)=>{
+    const copy=structuredClone(d);
+    copy.rounds[0][i]=v;
+    assert.throws(()=>validateRoles([copy]));
+  };
+  trial(1,'unknown-person');
+  trial(2,'igor-stravinsky');
+  trial(2,'sergei-diaghilev');
+  trial(3,'designer');
+  trial(4,['Question','']);
+  assert.throws(()=>validateRoles([d,d]));
+});
+
+test('literary context cannot substitute for an explicit shared credit in a game',()=>{
+  const {OV_PEOPLE,OV_ROLE_DECKS,validatePeople,validateRoles}=require('./check_onview');
+  const author=structuredClone(OV_PEOPLE.find(p=>p.id==='william-shakespeare'));
+  const role=author.links.find(l=>l.workId==='ru-vrubel-hamlet');
+  assert.equal(role.contextWorkId,'met-376854');
+  const deck=structuredClone(OV_ROLE_DECKS[0]);
+  deck.rounds[0]=[role.workId,'mikhail-vrubel',author.id,'artist',['Вопрос','Question']];
+  assert.throws(()=>validateRoles([deck]));
+  role.contextWorkId=role.workId;
+  assert.throws(()=>validatePeople([author]));
+});

@@ -178,12 +178,12 @@ function ovPick(w,fromMap=false){
     </div>
     <div class="ov-end">${ovBadge(w)}<a href="#onview/${w.id}">${t('Открыть карточку','View work')} ${ovIcon('next')}</a></div>`;
 }
-/** @param {OnViewItem} w */
-function ovFrame(w){
+/** @param {OnViewItem} w @param {boolean} [hideArtist] */
+function ovFrame(w,hideArtist=false){
   const dim=ovDimensions(w.size);
   if(!dim)return '';
   const {panels,ratio}=dim;
-  const label=esc(ovArtist(w)+' · '+ovTitle(w));
+  const label=esc(hideArtist?ovTitle(w):ovArtist(w)+' · '+ovTitle(w));
   const image=w.image?`<img alt="${label}" loading="lazy" decoding="async" src="img/onview/${w.image.file}">`:'';
   const plate=w.collection?`<span class="ov-plate ov-inventory"><span>${esc(ovCity(ovOrigin(w)))}</span><b>${esc(w.collection.inventory||ovYear(w))}</b><span>${esc(ovSize(w))}</span></span>`:`<span class="ov-plate"><span>${esc(w.sale.house)}</span><b>${esc(ovLot(w.sale))}</b><span>${esc(ovSize(w))}</span></span>`;
   return `<span class="ov-room ${image?'ov-picture':'ov-model'}" style="--ratio:${ratio};--pieces:${panels}">
@@ -225,7 +225,7 @@ function ovFilters(){
   if(ovAll.some(w=>ovStatus(w)==='snapshot'))pills.splice(3,0,['snapshot',ovLabel('snapshot')]);
   if(ovAll.some(w=>ovStatus(w)==='upcoming'))pills.splice(3,0,['upcoming',ovLabel('upcoming')]);
   return `<form class="ov-filters" role="search">
-    <div class="ov-pills"><a class="op-open" href="#onview/people/nikolai-gogol">${t('Люди и произведения','People & works')} →</a>${pills.map(([key,title])=>`<button type="button" data-ov-filter="${key}">${title}</button>`).join('')}</div>
+    <div class="ov-pills"><a class="op-open" href="#onview/people/nikolai-gogol">${t('Люди и произведения','People & works')} →</a><a class="op-open-game" href="#onview/roles/stage">${t('Игра «Кто здесь кто?»','Play Who’s who?')} →</a>${pills.map(([key,title])=>`<button type="button" data-ov-filter="${key}">${title}</button>`).join('')}</div>
     <div class="ov-line">
       <label>${ovIcon('find')}<input type="search" name="q" id="ov-q" value="${esc(ovState.q)}" aria-label="${t('Поиск','Search')}" placeholder="${t('Художник или название','Artist or title')}"></label>
       ${select('city',t('Город собрания, торгов или показа','Collection, sale or exhibition city'),[['',t('Все города','All cities')],...ovAllCities.map(c=>[c,ovCity(c)]).sort((a,b)=>a[1].localeCompare(b[1],L10N.lang))])}
@@ -475,7 +475,8 @@ function renderOnView(){
   ovRefreshDays();
   ovScene?.destroy();ovScene=undefined;
   const el=$('#v-onview');
-  if(ovPerson?.story)ovConnectionView(el,ovPerson.person,ovPerson.story.to,ovPerson.story.index);
+  if(ovRoleGame)ovRoleView(el,ovRoleGame.deck,ovRoleGame.index);
+  else if(ovPerson?.story)ovConnectionView(el,ovPerson.person,ovPerson.story.to,ovPerson.story.index);
   else if(ovPerson)ovPersonView(el,ovPerson.person,ovPerson.link);
   else if(ovPair)ovCompareView(el,ovPair);
   else if(ovField.active)ovFieldView(el);

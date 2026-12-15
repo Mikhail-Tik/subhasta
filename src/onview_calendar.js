@@ -134,6 +134,7 @@ function ovOpen(path=''){
   }
 }
 function ovHash(){
+  if(ovRoleGame)return ovRolePath(ovRoleGame.deck,ovRoleGame.index);
   if(ovPerson?.story)return 'onview/connections/'+ovPerson.person.id+'/'+ovPerson.story.to.id+'/'+(ovPerson.story.index+1);
   if(ovPerson)return 'onview/people/'+ovPerson.person.id+'/'+ovPerson.link.workId;
   if(ovPair)return 'onview/compare/'+ovPair.map(w=>w.id).join('/');
@@ -458,7 +459,7 @@ function ovMuseumRecord(el,w){
       <div class="ov-object">${ovFrame(w)}${ovCredit(w,true)}</div>
       <div class="ov-mini">${ovMapShell(false,!sale)}<p>${sale?t('Архивные торги и музейный показ. Маршрут перевозки неизвестен.','Historic auction and museum display. Transport route unknown.'):t('Город собрания и документированные показы. Перед визитом уточните доступность зала.','Collection and confirmed displays. Check gallery access before visiting.')}</p></div>
     </div>
-    <div class="op-related">${ovCompareLink(w)}${ovPeopleLinks(w.id)}</div>
+    <div class="op-related">${ovCompareLink(w)}${ovPeopleLinks(w.id)}${ovRoleLink(w.id)}</div>
     <section class="ov-timeline"><h2 class="ov-caption">${t('История произведения','Object history')}</h2>
       <div class="ov-track">
         <button data-ov-event="source">${sale?ovDate(sale.date):city}<small>${sale?esc(ovCity(sale.city))+' · '+esc(t(...sale.label)):museum}</small></button>

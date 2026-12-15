@@ -17,6 +17,7 @@ const ovRelationLabels={
 /** @param {string} path */
 function ovOpenPerson(path){
   ovPerson=undefined;
+  ovOpenRoles(path);
   const [layer,id,work,rest,extra]=path.split('/');
   if(layer==='connections'&&extra===undefined){
     const person=OV_PEOPLE.find(p=>p.id===id),to=OV_PEOPLE.find(p=>p.id===work);
@@ -85,10 +86,11 @@ function ovPersonView(el,person,active){
         <div class="ov-caption">${label(position)} · ${t(...ovRelationLabels[edge.kind])}</div>
         <p>${esc(t(...edge.relation))}</p>
         <div>${ovSource(edge.url,(edge.url===w.show?.extraUrl?t('Документ выставки','Exhibition record'):t('Проверить по музею','Museum evidence'))+' →')} · ${ovChecked(w)}</div>
+        ${ovContextSource(edge)}
         <h2><a href="#onview/${w.id}">${esc(ovTitle(w))} →</a></h2>
         <small>${esc(ovArtist(w))} · ${esc(ovYear(w))} · ${esc(ovSize(w))}${w.collection.inventory?' · '+esc(w.collection.inventory):''}</small>
         ${edge.kind==='donor'?`<blockquote class="op-gift">${esc(t(...w.collection.provenance))}</blockquote>`:''}
-        <div class="op-more">${ovPeopleLinks(w.id,person.id)}${ovCompareLink(w)}${ovWorkWalk(w)}</div>
+        <div class="op-more">${ovPeopleLinks(w.id,person.id)}${ovCompareLink(w)}${ovRoleLink(w.id)}${ovWorkWalk(w)}</div>
       </div>`;
   }
   choose(active);
@@ -115,6 +117,7 @@ function ovPersonView(el,person,active){
       }
     }
   });
+  ovReturnToProof(el,ovHash());
   const menu=/** @type {HTMLSelectElement} */($('#op-name',el));
   menu.onchange=()=>{location.hash='onview/people/'+menu.value;};
 }
@@ -182,7 +185,7 @@ function ovConnectionView(el,from,to,index){
       return `<section><span>${t(...ovRelationLabels[role.kind])}</span>
         <h3><a href="#onview/people/${id}/${w.id}">${name(id)} →</a></h3>
         <p>${esc(t(...role.relation))}</p>
-        ${ovSource(role.url,role.url===w.collection.url?t('Каталог музея','Museum catalogue'):t('Документ выставки','Exhibition record'))}
+        ${ovSource(role.url,role.url===w.collection.url?t('Каталог музея','Museum catalogue'):t('Документ выставки','Exhibition record'))}${ovContextSource(role)}
       </section>`;
     });
     $('.on-proof',el).innerHTML=`<header><span>${at+1} / ${route.length} · ${esc(ovArtist(w))} · ${esc(ovYear(w))}</span>
@@ -191,7 +194,8 @@ function ovConnectionView(el,from,to,index){
     </header>
     <div class="on-docs">${parts[0]}<div class="on-object">${ovFrame(w)}${ovCredit(w)}</div>${parts[1]}</div>
     <div class="on-actions">${at?`<a href="${link(at-1)}" data-on-index="${at-1}">← ${t('Назад','Previous')}</a>`:''}
-      ${ovWorkWalk(w)}${at+1<route.length?`<a href="${link(at+1)}" data-on-index="${at+1}">${t('Дальше','Next')} →</a>`:''}</div>`;
+      ${ovRoleLink(w.id)}${ovWorkWalk(w)}${at+1<route.length?`<a href="${link(at+1)}" data-on-index="${at+1}">${t('Дальше','Next')} →</a>`:''}</div>`;
+    ovReturnToProof(el,link(at).slice(1));
     $$('[data-on-index]',el).forEach(a=>{
       const next=Number(a.dataset.onIndex);
       if(at===next)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');
@@ -207,4 +211,180 @@ function ovConnectionView(el,from,to,index){
     });
   }
   show(index);
+}
+
+/** @type {{deck:OvRoleDeck,index:number}|undefined} */
+let ovRoleGame;
+/** @param {string} path */
+function ovOpenRoles(path){
+  ovRoleGame=undefined;
+  const [layer,key,work,extra]=path.split('/');
+  if(layer!=='roles'||extra!==undefined)return;
+  const deck=OV_ROLE_DECKS.find(d=>d.id===key);
+  if(!deck)return;
+  const index=work?deck.rounds.findIndex(r=>r[0]===work):0;
+  if(index>=0)ovRoleGame={deck,index};
+}
+/** @param {OvRoleDeck} deck @param {number} i */
+function ovRolePath(deck,i){
+  return 'onview/roles/'+deck.id+'/'+deck.rounds[i][0];
+}
+/** @param {string} work */
+function ovRoleLink(work){
+  const deck=OV_ROLE_DECKS.find(d=>d.rounds.some(r=>r[0]===work));
+  if(!deck)return '';
+  const n=deck.rounds.findIndex(r=>r[0]===work);
+  return `<a class="oc-entry or-open" href="#${ovRolePath(deck,n)}">${ovText('Кто здесь кто? · Сыграть вдвоём','Who’s who? · Play together')} →</a>`;
+}
+// Answers are scoped to this tab. Changing either candidate or the role invalidates the old key.
+/** @type {Map<string,string>} */
+const ovRoleMemory=new Map();
+/** @param {OvRoleDeck['rounds'][number]} round @param {string} [answer] */
+function ovRoleAnswer(round,answer){
+  const key='subhasta.ov.roles.'+round.slice(0,4).join('.');
+  if(answer!==undefined){
+    ovRoleMemory.set(key,answer);
+    try{if(answer)sessionStorage.setItem(key,answer);else sessionStorage.removeItem(key);}catch{}
+  }
+  let saved=ovRoleMemory.get(key);
+  if(saved===undefined)try{saved=sessionStorage.getItem(key)||'';}catch{}
+  return saved===round[1]||saved===round[2]?saved:'';
+}
+/** @param {HTMLElement} el @param {OvRoleDeck} deck @param {number} index */
+function ovRoleView(el,deck,index){
+  const t=ovText,round=deck.rounds[index];
+  const [work,correct,other,,question]=round;
+  const w=/** @type {OnViewMuseum} */(ovWorks.get(work));
+  const answer=ovRoleAnswer(round);
+  const candidates=[correct,other].map(id=>{
+    const p=ovPersonById(id);
+    return {p,role:/** @type {OnViewConnection} */(p.links.find(l=>l.workId===work))};
+  });
+  const source=candidates[0].role.url;
+  const n=deck.rounds.length;
+  const answers=deck.rounds.map(r=>ovRoleAnswer(r));
+  const score=deck.rounds.filter((r,i)=>r[1]===answers[i]).length;
+  const left=answers.filter(a=>!a).length;
+  const next=Array.from({length:n},(_,i)=>(index+i+1)%n).find(i=>!answers[i]);
+  // Vary the order without moving choices when switching language.
+  if((OV_ROLE_DECKS.indexOf(deck)+index+work.length)%2)candidates.reverse();
+  const marks=answers.map((reply,i)=>`<a href="#${ovRolePath(deck,i)}"${index===i?' aria-current="step"':''}>
+    0${i+1} · ${!reply?t('Вопрос','Question'):reply===deck.rounds[i][1]?t('Верно','Correct'):t('Разбор','Review')}</a>`).join('');
+  el.innerHTML=`<article class="op or-game">
+    <nav class="ov-rail"><a href="#onview">← ON VIEW</a><a href="#onview/${work}">${t('Карточка работы','Work record')} →</a></nav>
+    <div class="or-top">
+      <h1>${t('Кто здесь кто?','Who’s who?')}</h1>
+      <label>${t('Выберите тему','Choose a theme')}<select id="or-set">${OV_ROLE_DECKS.map(d=>`<option value="${d.id}"${d===deck?' selected':''}>${esc(t(...d.title))}</option>`).join('')}</select></label>
+    </div>
+    <p class="or-lead">${t('Прочтите вопрос вслух. Пусть друг выберет имя, затем поменяйтесь ролями. Играть можно и одному по музейным документам.',
+      'Read the question aloud. Let a friend choose a name, then swap roles. You can also play solo using museum records.')}</p>
+    <nav class="or-turns" aria-label="${t('Раунды','Rounds')}">${marks}</nav>
+    <div class="or-scene">
+      <div class="or-work">${ovFrame(w,true)}${ovCredit(w)}
+        <div>${esc(ovTitle(w))} · ${esc(ovYear(w))}</div>
+        <span>${esc(ovVenueName(ovCollectionOwner(w.collection)))} · ${esc(w.collection.inventory||'')}</span>
+      </div>
+      <section class="or-panel">
+        <div class="or-kicker">${esc(t(...deck.title))} · ${index+1} / ${n}</div>
+        <h2 tabindex="-1" id="or-question">${esc(t(...question))}</h2>
+        ${answer?`<section id="or-result" tabindex="-1" aria-labelledby="or-verdict">
+          <h3 id="or-verdict">${answer===correct?t('Верно','Correct'):t('Посмотрим на роли','Look at the roles')} · ${esc(t(...ovPersonById(correct).name))}</h3>
+          ${candidates.map(({p,role})=>`<div class="or-proof"><a href="#onview/people/${p.id}/${work}">${esc(t(...p.name))} →</a>
+            <span>${t(...ovRelationLabels[role.kind])}${p.id===answer?t(' · Ваш ответ',' · Your answer'):''}</span>
+            <p>${esc(t(...role.relation))}</p></div>`).join('')}
+        </section>`:`<div class="or-answers" role="group" aria-labelledby="or-question">
+          ${candidates.map(({p})=>`<button data-or-pick="${p.id}">${esc(t(...p.name))}</button>`).join('')}
+        </div>`}
+        <div class="or-evidence">${ovSource(source,source===w.collection.url?t('Сверить по каталогу','Check the catalogue'):t('Сверить по этикетке','Check the label'))} · ${ovChecked(w)}</div>
+        ${answer&&next!==undefined?`<a class="or-next" href="#${ovRolePath(deck,next)}">${t('Передайте ход','Pass the turn')} →</a>`:''}
+        ${!left?`<div class="or-end"><strong>${t('Общий результат','Team score')} · ${score} / ${n}</strong>
+          <button id="or-again">${t('Повторить тему','Replay this set')}</button></div>`:''}
+      </section>
+    </div>
+    <footer>${t('Ответы остаются в этой вкладке. Ссылка открывает вопрос без ваших результатов. Сведения о показе — в карточке работы.',
+      'Answers stay in this tab. The link contains no scores or answers. See the work record for display information.')}</footer>
+  </article>`;
+  ovReturnToProof(el,ovRolePath(deck,index));
+  // Text can shorten on a language change. Keep the start of the question
+  // clear of the sticky header without taking focus from the language button.
+  if(document.activeElement?.id==='langBtn'){
+    const heading=$('#or-question',el);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(!heading.isConnected)return;
+      const r=heading.getBoundingClientRect();
+      if(r.bottom>0&&r.top<80)heading.scrollIntoView({block:'start',behavior:'instant'});
+    }));
+  }
+  const select=/** @type {HTMLSelectElement} */($('#or-set',el));
+  select.onchange=()=>{
+    const chosen=OV_ROLE_DECKS.find(d=>d.id===select.value);
+    if(!chosen||chosen===deck)return;
+    const start=chosen.rounds.findIndex(r=>!ovRoleAnswer(r));
+    ovNextQuestion=ovRolePath(chosen,Math.max(0,start));
+    location.hash=ovNextQuestion;
+  };
+  for(const button of $$('[data-or-pick]',el))button.onclick=()=>{
+    const pick=button.dataset.orPick;
+    if((pick!==correct&&pick!==other)||ovRoleAnswer(round))return;
+    ovNextQuestion='';
+    ovRoleAnswer(round,pick);
+    ovRoleView(el,deck,index);
+    const result=$('#or-result',el);
+    focusEl(result);
+    if(innerWidth<=600)$('#or-question',el).scrollIntoView({block:'start',behavior:'instant'});
+    else scrollToEl(result);
+  };
+  if(!left)$('#or-again',el).onclick=()=>{
+    deck.rounds.forEach((r,i)=>{
+      ovRoleAnswer(r,'');
+      ovProofReturns.delete(ovRolePath(deck,i));
+    });
+    ovNextQuestion='';
+    ovRoleGame={deck,index:0};setHash(ovHash());
+    ovRoleView(el,deck,0);
+    const question=$('#or-question',el);
+    focusEl(question);scrollToEl(question);
+  };
+}
+
+
+/** @param {OnViewConnection} role */
+function ovContextSource(role){
+  const w=role.contextWorkId&&ovWorks.get(role.contextWorkId);
+  return w&&w.collection?`<aside class="or-context">${ovSource(w.collection.url,ovText('Литературный контекст · другая работа','Literary context · separate work'))}</aside>`:'';
+}
+
+// A visit to a proof can itself contain a visit to a person. Keep a
+// bounded return target per step, without putting UI state in a shared link.
+/** @type {Map<string,string>} */
+const ovProofReturns=new Map();
+let ovNextQuestion='';
+/** @param {HTMLElement} el @param {string} key */
+function ovReturnToProof(el,key){
+  const root=$('.op',el);
+  const next=ovNextQuestion===key;
+  ovNextQuestion='';
+  const hash=ovProofReturns.get(key);
+  ovProofReturns.delete(key);
+  root.onclick=event=>{
+    if(event.button||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey||event.defaultPrevented)return;
+    const a=event.target instanceof Element&&event.target.closest('a');
+    if(!(a instanceof HTMLAnchorElement)||!a.hash.startsWith('#onview/'))return;
+    if(!a.matches('.or-next,.or-turns a,.or-open,.or-game .ov-rail a,.or-proof a,.on-proof a,.op-more a'))return;
+    const page=ovHash();
+    if(a.hash==='#'+page)return;
+    if(a.matches('.or-next,.or-turns a'))ovNextQuestion=a.hash.slice(1);
+    ovProofReturns.delete(page);ovProofReturns.set(page,a.matches('.or-next')?'next'+a.hash:a.hash);
+    if(ovProofReturns.size>32)ovProofReturns.delete([...ovProofReturns.keys()][0]);
+  };
+  // The next unanswered round can change while the reader is away.
+  const target=next?$('#or-question',root):hash?.startsWith('next#')?$('.or-next,#or-again',root):
+    hash?$$('a',root).find(a=>a.getAttribute('href')===hash):null;
+  if(!target)return;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(!target.isConnected||!target.getClientRects().length)return;
+    focusEl(target);
+    const r=target.getBoundingClientRect();
+    if(next||r.top<88||r.bottom>innerHeight-16)target.scrollIntoView({block:next?'start':'center',behavior:'instant'});
+  }));
 }
