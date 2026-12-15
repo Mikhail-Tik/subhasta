@@ -241,7 +241,7 @@ const ovTerms=new WeakMap();
 function ovIndex(w){
   const cached=ovTerms.get(w);
   if(cached)return cached;
-  const text=norm([w.artist,w.artistRu,w.title,w.titleRu,w.year,...w.medium,w.sale?.lot,w.collection?.historicSale?.lot,w.show?.venue,w.show?.title,w.show?.titleRu,
+  const text=norm([w.artist,w.artistRu,w.title,w.titleRu,w.year,w.yearRu,...w.medium,w.sale?.lot,w.collection?.historicSale?.lot,w.show?.venue,w.show?.title,w.show?.titleRu,
       w.collection?.inventory,...(w.collection?[...ovCollectionOwner(w.collection).name,...w.collection.provenance]:[])].join(' '));
   ovTerms.set(w,text);return text;
 }

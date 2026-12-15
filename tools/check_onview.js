@@ -216,6 +216,10 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
         events.some(e=>e.id==='rm-roerich-2020'&&e.url===x.url&&e.workIds.includes(id)&&e.scalePair?.includes(id)),id+' sheet evidence');
     }
     unique(objects,signature+(sheet==='1982'?'|Ж-1982':''),'object');
+    if(m.catalogueWing!==undefined){
+      bilingual(m.catalogueWing,id);
+      assert(m.institutionId==='rusmuseum'&&!m.venueId&&m.catalogueWing[0]==='Флигель Росси'&&m.catalogueWing[1]==='Rossi Wing',id+' unverified wing');
+    }
     if(m.inventory!==undefined){
       assert(nonempty(m.inventory),id+' inventory');
       const issuer=m.venueId?.startsWith('msk-tretyakov-')?'tretyakov':

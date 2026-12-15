@@ -4097,7 +4097,7 @@ const OV_COLLECTION=[
     ],
     "size": "221 × 332 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
+      "venueId": "spb-rusmuseum-mikhailovsky",
       "inventory": "Ж-2202",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/18_19/zh_2202/index.php",
       "provenance": [
@@ -4815,13 +4815,13 @@ const OV_COLLECTION=[
     ],
     "size": "195 × 236 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1789",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/ayvazovskiy_ik_sotvorenie_mira_1864_zh_1789/index.php",
       "provenance": [
         "Дар императора Николая II в 1897 году.",
         "A gift from Emperor Nicholas II in 1897."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -4852,13 +4852,13 @@ const OV_COLLECTION=[
     ],
     "size": "135 × 250 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-11746",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/ayvazovskiy_ik_as_pushkin_na_vershine_ay_petri_pri_voshode_solnca_1899_zh_11746/index.php",
       "provenance": [
         "Музей получил картину в 1988 году от Н. О. Анкудиновой из Ленинграда.",
         "The museum received the painting from N. O. Ankudinova in Leningrad in 1988."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -4926,13 +4926,13 @@ const OV_COLLECTION=[
     ],
     "size": "28 × 19.2 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "ЖБ-1163",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kandinskiy_v._v._krasnaya_cerkov._mezhdu_1901_i_1903._zhb-1163/index.php",
       "provenance": [
         "В 1930 году поступила из Третьяковской галереи.",
         "Transferred from the Tretyakov Gallery in 1930."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -5000,13 +5000,13 @@ const OV_COLLECTION=[
     ],
     "size": "107 × 95.2 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Жб-1698",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kandinskiy_vv_svyatoy_georgiy_ii_1911_zhb_1698/index.php",
       "provenance": [
         "Поступила в 1926–1928 годах из Музея художественной культуры через ГИНХУК в Ленинграде.",
         "Received in 1926–28 from the Museum of Artistic Culture via the State Institute of Artistic Culture in Leningrad."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -7871,13 +7871,13 @@ const OV_COLLECTION=[
     ],
     "size": "141 × 108 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-7654",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kustodiev_b._m._kupchiha_s_zerkalom._1920._zh-7654/index.php",
       "provenance": [
         "В 1962 году поступила из ленинградского клуба МВД имени Ф. Э. Дзержинского.",
         "Received in 1962 from the Dzerzhinsky Club of the Ministry of Internal Affairs in Leningrad."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-marble",
@@ -11879,13 +11879,13 @@ const OV_COLLECTION=[
     ],
     "size": "65 × 81 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4332",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/korovin_k._a._portret_artista_f._i._shalyapina._1911._zh-4332/index.php",
       "provenance": [
         "Русский музей, инв. Ж-4332. В карточке нет даты поступления.",
         "State Russian Museum, inv. Ж-4332. The record gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -12231,13 +12231,13 @@ const OV_COLLECTION=[
     ],
     "size": "89 × 89 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1931",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/golovin_a._ya._portret_vladimira_kankrina._1909._zh-1931/index.php",
       "provenance": [
         "В 1909 году портрет поступил от художника в Петербурге.",
         "The portrait came from the artist in Saint Petersburg in 1909."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -12268,13 +12268,13 @@ const OV_COLLECTION=[
     ],
     "size": "146 × 108 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1957",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/golovin_a._ya._ispanskaya_krestyanka._nachalo_1910-h._zh-1957/index.php",
       "provenance": [
         "Русский музей, инв. Ж-1957. В карточке нет даты поступления.",
         "State Russian Museum, inv. Ж-1957. The record gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -12392,13 +12392,13 @@ const OV_COLLECTION=[
     ],
     "size": "62 × 94 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1979",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._poceluy_zemle._1912._zh-1979/index.php",
       "provenance": [
         "В 1920 году эскиз поступил из собрания Ж. Л. Румановой в Петрограде.",
         "The design came from Zh. L. Rumanova’s collection in Petrograd in 1920."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -12431,13 +12431,13 @@ const OV_COLLECTION=[
     ],
     "size": "43 × 60 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1983",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._poloveckiy_stan._1909._zh-1983/index.php",
       "provenance": [
         "Собрание В. Н. Аргутинского-Долгорукова, Петроград. Год поступления в каталоге указан предположительно, 1919.",
         "Formerly in V. N. Argutinsky-Dolgorukov’s collection in Petrograd. The catalogue gives 1919 as a tentative accession year."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -12469,13 +12469,13 @@ const OV_COLLECTION=[
     ],
     "size": "203 × 700 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-7958",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._sadko._1910._zh-7958/index.php",
       "provenance": [
         "Рерих создал панно для столовой дома Ф. Г. Бажанова в Петербурге.",
         "Roerich made the panel for the dining room of F. G. Bazhanov’s house in Saint Petersburg."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -12622,13 +12622,13 @@ const OV_COLLECTION=[
     ],
     "size": "67 × 89 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1975",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n.k._slavyane_na_dnepre._1905._zh-1975/index.php",
       "provenance": [
         "Музей получил картину из собрания А. А. Коровина в 1920 году.",
         "The work came from A. A. Korovin’s collection in 1920."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -12659,13 +12659,13 @@ const OV_COLLECTION=[
     ],
     "size": "40.5 × 65 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1964",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._inozemnie_gosti._1901._zh-1964/index.php",
       "provenance": [
         "В 1920 году работа поступила из собрания А. А. Коровина в Петрограде.",
         "The work came from A. A. Korovin’s collection in Petrograd in 1920."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -12704,7 +12704,11 @@ const OV_COLLECTION=[
         "Поступили в 1927 году из Государственного музейного фонда в Москве.",
         "The painting came from the State Museum Fund in Moscow in 1927."
       ],
-      "institutionId": "rusmuseum"
+      "institutionId": "rusmuseum",
+      "catalogueWing": [
+        "Флигель Росси",
+        "Rossi Wing"
+      ]
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -12737,13 +12741,13 @@ const OV_COLLECTION=[
     ],
     "size": "34 × 21 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-2119",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/bakst_l._s._avtoportret._1893._zh-2119/index.php",
       "provenance": [
         "Портрет поступил из Эрмитажа в 1928 году.",
         "The Hermitage transferred the portrait in 1928."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -12808,7 +12812,11 @@ const OV_COLLECTION=[
         "В 1920 году музей принял работу из коллекции А. А. Коровина в Петрограде.",
         "The work came from A. A. Korovin’s collection in Petrograd in 1920."
       ],
-      "institutionId": "rusmuseum"
+      "institutionId": "rusmuseum",
+      "catalogueWing": [
+        "Флигель Росси",
+        "Rossi Wing"
+      ]
     },
     "show": {
       "venueId": "spb-rusmuseum-engineers-castle",
@@ -12845,7 +12853,11 @@ const OV_COLLECTION=[
         "Картину приобрели в Петрограде у Л. П. Гриценко в 1919 году.",
         "The work was purchased from L. P. Gritsenko in Petrograd in 1919."
       ],
-      "institutionId": "rusmuseum"
+      "institutionId": "rusmuseum",
+      "catalogueWing": [
+        "Флигель Росси",
+        "Rossi Wing"
+      ]
     },
     "show": {
       "venueId": "spb-rusmuseum-engineers-castle",
@@ -12883,7 +12895,11 @@ const OV_COLLECTION=[
         "Картина была в собрании Бенуа. В каталоге указан год поступления в Русский музей, 1933.",
         "The work belonged to Benois. The Russian Museum lists 1933 as its accession year."
       ],
-      "institutionId": "rusmuseum"
+      "institutionId": "rusmuseum",
+      "catalogueWing": [
+        "Флигель Росси",
+        "Rossi Wing"
+      ]
     },
     "show": null,
     "note": [
@@ -12905,13 +12921,13 @@ const OV_COLLECTION=[
     ],
     "size": "120 × 89 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1839",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/vrubel_m._a._gamlet_i_ofeliya._1884._zh-1839/index.php",
       "provenance": [
         "Русский музей, инв. Ж-1839. В карточке нет даты поступления.",
         "State Russian Museum, inv. Ж-1839. The record gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -12942,13 +12958,13 @@ const OV_COLLECTION=[
     ],
     "size": "180.5 × 230 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1832",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/vrubel_m._a._tridcat_tri_bogatirya._1901._zh-1832/index.php",
       "provenance": [
         "Русский музей, инв. Ж-1832. В карточке нет даты поступления.",
         "State Russian Museum, inv. Ж-1832. The record gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -13054,14 +13070,14 @@ const OV_COLLECTION=[
     ],
     "size": "160 × 130 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1833",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/vrubel_m._a._dama_v_lilovom_portret_n._i._zabeli-vrubel._19041905._zh-1833/index.php",
       "provenance": [
         "В 1920 году портрет поступил из собрания А. А. Коровина в Петрограде. Ранее он принадлежал Н. И. Забеле-Врубель.",
         "The portrait came from A. A. Korovin’s Petrograd collection in 1920. It previously belonged to Nadezhda Zabela-Vrubel."
       ],
-      "extraUrl": "https://rusmuseum.ru/exhibitions/archive/mikhail-vrubel-k-165-letiyu-so-dnya-rozhdeniya/"
+      "extraUrl": "https://rusmuseum.ru/exhibitions/archive/mikhail-vrubel-k-165-letiyu-so-dnya-rozhdeniya/",
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -13127,7 +13143,11 @@ const OV_COLLECTION=[
         "Музей получил картину из собрания А. А. Коровина в 1920 году.",
         "The museum received the painting from A. A. Korovin’s collection in 1920."
       ],
-      "institutionId": "rusmuseum"
+      "institutionId": "rusmuseum",
+      "catalogueWing": [
+        "Флигель Росси",
+        "Rossi Wing"
+      ]
     },
     "show": null,
     "note": [
@@ -13300,13 +13320,13 @@ const OV_COLLECTION=[
     ],
     "size": "246.5 × 319.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-2203",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/ayvazovskiy_ik_vsemirniy_potop_1864_zh_2203/index.php",
       "provenance": [
         "Дар императора Николая II в 1897 году.",
         "A gift from Emperor Nicholas II in 1897."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -13694,13 +13714,13 @@ const OV_COLLECTION=[
     ],
     "size": "165 × 132 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-mikhailovsky",
       "inventory": "Ж-41",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/levickiy_d.g._portret_ekaterini_ii._1782._zh-41/index.php",
       "provenance": [
         "В 1923 году портрет поступил из Музея Академии художеств.",
         "The portrait came from the Museum of the Academy of Arts in 1923."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-engineers-castle",
@@ -13733,13 +13753,13 @@ const OV_COLLECTION=[
     ],
     "size": "82.5 × 64.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-mikhailovsky",
       "inventory": "Ж-4949",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/rokotov_f.s._portret_ekaterini_ii._1779._zh-4949/index.php",
       "provenance": [
         "В 1906 году портрет поступил от А. И. Циммермана.",
         "The portrait came from A. I. Zimmermann in 1906."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-engineers-castle",
@@ -13944,7 +13964,11 @@ const OV_COLLECTION=[
         "Картина из собрания Ивана Морозова поступила из Государственного музейного фонда в 1927 году.",
         "The painting came from Ivan Morozov’s collection via the State Museum Fund in 1927."
       ],
-      "institutionId": "rusmuseum"
+      "institutionId": "rusmuseum",
+      "catalogueWing": [
+        "Флигель Росси",
+        "Rossi Wing"
+      ]
     },
     "show": null,
     "note": [
@@ -13966,13 +13990,13 @@ const OV_COLLECTION=[
     ],
     "size": "41.5 × 66.3 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-mikhailovsky",
       "inventory": "Ж-4260",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/levitan_i._i._rannyaya_vesna._1898_9._zh-4260/index.php",
       "provenance": [
         "В 1899 году картина поступила с выставки передвижников.",
         "The work came from a Wanderers exhibition in 1899."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -14422,13 +14446,13 @@ const OV_COLLECTION=[
     ],
     "size": "116.5 × 154 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-8911",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/filonov_p.n._pererozhdenie_intelligenta._19141915._zh-8911/index.php",
       "provenance": [
         "В 1973 году картина поступила от Е. Н. Глебовой, сестры художника.",
         "The painting came from the artist’s sister, E. N. Glebova, in 1973."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -14459,13 +14483,13 @@ const OV_COLLECTION=[
     ],
     "size": "69.5 × 53 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-9585",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/filonov_p._n._kolhoznik._1931._zh-9585/index.php",
       "provenance": [
         "В 1978 году портрет подарила музею сестра художника Е. Н. Глебова.",
         "The artist’s sister, E. N. Glebova, donated the portrait in 1978."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -14561,13 +14585,13 @@ const OV_COLLECTION=[
     ],
     "size": "175 × 215 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-9575",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/filonov_pn_pir_koroley_1912_1913_zh_9575/index.php",
       "provenance": [
         "В 1977 году полотно подарила Е. Н. Глебова, сестра художника.",
         "The artist’s sister, E. N. Glebova, donated the canvas in 1977."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -14626,13 +14650,13 @@ const OV_COLLECTION=[
     ],
     "size": "88 × 70 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1882",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kustodiev_b._m._portret_n._d._milioti._1916._zh-1882/index.php",
       "provenance": [
         "В 1938 году портрет приобрели у вдовы художника Ю. Е. Кустодиевой в Ленинграде.",
         "The portrait was bought from the artist’s widow, Yu. E. Kustodieva, in Leningrad in 1938."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -20351,7 +20375,7 @@ const OV_COLLECTION=[
     "artistRu": "Неизвестный художник, возможно голландская школа",
     "title": "Woman at an Easel",
     "titleRu": "Женщина за мольбертом",
-    "year": "XVII",
+    "year": "second half of the 17th century",
     "medium": [
       "холст, масло",
       "oil on canvas"
@@ -20379,7 +20403,8 @@ const OV_COLLECTION=[
       "galleryAsOf": "2026-12-15",
       "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xviie-siecle/femme-au-chevalet"
     },
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "yearRu": "вторая половина XVII века"
   },
   {
     "id": "paris-pdut954",
@@ -20883,7 +20908,7 @@ const OV_COLLECTION=[
     "artistRu": "Каролюс-Дюран",
     "title": "Portrait of Mademoiselle de Lancey",
     "titleRu": "Портрет мадемуазель де Ланси",
-    "year": "1876",
+    "year": "May 1876",
     "medium": [
       "холст, масло",
       "oil on canvas"
@@ -20911,7 +20936,8 @@ const OV_COLLECTION=[
       "galleryAsOf": "2026-12-15",
       "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/portrait-de-mademoiselle-de-lancey"
     },
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "yearRu": "май 1876 года"
   },
   {
     "id": "paris-ppp3587",
@@ -21083,7 +21109,7 @@ const OV_COLLECTION=[
     "artistRu": "Новгородская школа",
     "title": "Mother of God, the Uncut Mountain",
     "titleRu": "Богоматерь Гора Нерукосечная",
-    "year": "XVI",
+    "year": "early 16th century",
     "medium": [
       "дерево, темпера",
       "tempera on panel"
@@ -21103,7 +21129,8 @@ const OV_COLLECTION=[
       "The museum dates the icon to the early sixteenth century and traces the mountain motif to Nebuchadnezzar’s dream in the Book of Daniel."
     ],
     "show": null,
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "yearRu": "начало XVI века"
   },
   {
     "id": "paris-ppp4900",
@@ -21111,7 +21138,7 @@ const OV_COLLECTION=[
     "artistRu": "Греческая школа",
     "title": "Saint Simeon Stylites",
     "titleRu": "Святой Симеон Столпник",
-    "year": "1807",
+    "year": "20 June 1807",
     "medium": [
       "дерево, темпера",
       "tempera on panel"
@@ -21131,7 +21158,8 @@ const OV_COLLECTION=[
       "A Greek inscription at upper left identifies the saint. The catalogue gives an exact date for the icon, 20 June 1807."
     ],
     "show": null,
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "yearRu": "20 июня 1807 года"
   },
   {
     "id": "paris-ppp4936",
@@ -21139,7 +21167,7 @@ const OV_COLLECTION=[
     "artistRu": "Среднерусская школа",
     "title": "The Creation of the World",
     "titleRu": "Сотворение мира",
-    "year": "XVIII",
+    "year": "late 18th century",
     "medium": [
       "дерево, темпера",
       "tempera on panel"
@@ -21159,7 +21187,8 @@ const OV_COLLECTION=[
       "Scenes beside the central circle run from Creation to the death of Abel. The icon dates to the late eighteenth century."
     ],
     "show": null,
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "yearRu": "конец XVIII века"
   },
   {
     "id": "paris-ppp4889",
@@ -21195,7 +21224,7 @@ const OV_COLLECTION=[
     "artistRu": "Московская школа",
     "title": "Head of Saint John the Baptist in a Bowl",
     "titleRu": "Глава Иоанна Предтечи в чаше",
-    "year": "XVI",
+    "year": "late 16th century",
     "medium": [
       "дерево, темпера",
       "tempera on panel"
@@ -21223,7 +21252,8 @@ const OV_COLLECTION=[
       "galleryAsOf": "2026-12-15",
       "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/icones-orient-chretien/tete-de-saint-jean-baptiste"
     },
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "yearRu": "конец XVI века"
   },
   {
     "id": "paris-ppp4891",
@@ -21315,7 +21345,7 @@ const OV_COLLECTION=[
     "artistRu": "Критская школа",
     "title": "Lamentation over the Dead Christ",
     "titleRu": "Оплакивание Христа",
-    "year": "XVII",
+    "year": "17th century",
     "medium": [
       "грунтованная доска, темпера и золото",
       "tempera and gold on prepared panel"
@@ -21335,7 +21365,8 @@ const OV_COLLECTION=[
       "The pink marble slab at the centre of the composition recalls the Stone of Anointing in Jerusalem, according to the catalogue."
     ],
     "show": null,
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "yearRu": "XVII век"
   },
   {
     "id": "paris-ptuck1",
@@ -22122,13 +22153,13 @@ const OV_COLLECTION=[
     ],
     "size": "70.5 × 56 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4963",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/shibanov_m._portret_ekaterini_ii_v_dorozhnom_kostyume._1787._zh-4963/index.php",
       "provenance": [
         "В 1924 году портрет поступил из Государственного музейного фонда. Ранее он находился в Романовской галерее Зимнего дворца.",
         "The portrait entered from the State Museum Fund in 1924. It was previously in the Romanov Gallery at the Winter Palace."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-engineers-castle",
@@ -22160,13 +22191,13 @@ const OV_COLLECTION=[
     ],
     "size": "72 × 55 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-5380",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/eriksen_v._portret_ekaterini_ii_pered_zerkalom._1779._zh-5380/index.php",
       "provenance": [
         "В 1926 году поступила из Эрмитажа. Ранее находилась в Романовской галерее Зимнего дворца.",
         "Transferred from the Hermitage in 1926, previously in the Romanov Gallery at the Winter Palace."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-engineers-castle",
@@ -22198,13 +22229,13 @@ const OV_COLLECTION=[
     ],
     "size": "74 × 54 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-5424",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/schukin_s._s._portret_imperatora_pavla_i._1799._zh-5424/index.php",
       "provenance": [
         "В 1920 году поступил из собрания М. П. Гренстранда в Петрограде.",
         "From M. P. Grenstrand’s Petrograd collection in 1920."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -22236,13 +22267,13 @@ const OV_COLLECTION=[
     ],
     "size": "86.5 × 69 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-5230",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/tropinin_v._a._gitarist._1839._zh-5230/index.php",
       "provenance": [
         "В 1897 году портрет поступил из Александровского дворца в Царском Селе.",
         "Transferred from the Alexander Palace in Tsarskoye Selo in 1897."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -22312,13 +22343,13 @@ const OV_COLLECTION=[
     ],
     "size": "112 × 91.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4052",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_ivana_shishkina._1876._zh-4052/index.php",
       "provenance": [
         "В 1925 году портрет передал Ленинградский отдел Главнауки.",
         "Transferred by the Leningrad branch of Glavnauka in 1925."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -22350,13 +22381,13 @@ const OV_COLLECTION=[
     ],
     "size": "38.5 × 31 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4055",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._burlak._1870._zh-4055/index.php",
       "provenance": [
         "Поступил в 1920 году из собрания А. А. Коровина в Петрограде.",
         "From A. A. Korovin’s Petrograd collection in 1920."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -22388,13 +22419,13 @@ const OV_COLLECTION=[
     ],
     "size": "43 × 60.7 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-2776",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._aleksandr_pushkin_na_akte_v_licee_8_yanvarya_1815_goda._1910._zh-2776/index.php",
       "provenance": [
         "В 1918 году поступил из собрания Н. Д. Ермакова в Петрограде.",
         "From N. D. Ermakov’s Petrograd collection in 1918."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -22426,13 +22457,13 @@ const OV_COLLECTION=[
     ],
     "size": "207 × 73 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4010",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._lev_tolstoy_bosoy._1901._zh-4010/index.php",
       "provenance": [
         "Портрет поступил от Репина в Петербурге в 1901 году.",
         "Received from Repin in St Petersburg in 1901."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -22578,13 +22609,13 @@ const OV_COLLECTION=[
     ],
     "size": "49 × 56 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1961",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._idoli._eskiz._1901._zh-1961/index.php",
       "provenance": [
         "В 1910 году княгиня М. К. Тенишева подарила эскиз музею.",
         "Princess M. K. Tenisheva gave the sketch to the museum in 1910."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -22692,13 +22723,13 @@ const OV_COLLECTION=[
     ],
     "size": "129 × 97 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-10561",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-10561/index.php",
       "provenance": [
         "В 1982 году художник подарил портрет музею. Место дара по каталогу — Париж.",
         "The artist gave the portrait to the museum in 1982. The catalogue records the gift in Paris."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-engineers-castle",
@@ -24393,13 +24424,13 @@ const OV_COLLECTION=[
     ],
     "size": "74 × 60 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4043",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_v._v._stasova._1883._zh-4043/index.php",
       "provenance": [
         "Музей приобрёл портрет у А. Д. Стасова в Петрограде в 1918 году.",
         "Purchased from A. D. Stasov in Petrograd in 1918."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -24434,13 +24465,13 @@ const OV_COLLECTION=[
     ],
     "size": "38 × 55 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4072",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._shtorm_na_volge._1873._zh-4072/index.php",
       "provenance": [
         "В 1925 году поступила из Гатчинского дворца-музея.",
         "Transferred from the Gatchina Palace Museum in 1925."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -24518,13 +24549,13 @@ const OV_COLLECTION=[
     ],
     "size": "125 × 89 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4012",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_mitrofana_belyaeva._1886._zh-4012/index.php",
       "provenance": [
         "Поступил в 1904 году по завещанию М. П. Беляева в Петербурге.",
         "Entered in 1904 through M. P. Belyayev’s bequest in St Petersburg."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -24560,13 +24591,13 @@ const OV_COLLECTION=[
     ],
     "size": "76 × 65 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-5540",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_natalii_nordman-severovoy._1911._zh-5540/index.php",
       "provenance": [
         "В 1920 году поступил из собрания А. А. Коровина в Петрограде.",
         "From A. A. Korovin’s Petrograd collection in 1920."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -24602,13 +24633,13 @@ const OV_COLLECTION=[
     ],
     "size": "96.5 × 68.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4078",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_natalii_nordman-severovoy._1905._zh-4078/index.php",
       "provenance": [
         "В 1931 году поступил из собрания Е. П. Тархановой-Антокольской в Ленинграде.",
         "From E. P. Tarkhanova-Antokolskaya’s Leningrad collection in 1931."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -24644,13 +24675,13 @@ const OV_COLLECTION=[
     ],
     "size": "35 × 49 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4073",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._piknik._1875._zh-4073/index.php",
       "provenance": [
         "В 1929 году поступил от С. П. Тюнина в Москве.",
         "Received from S. P. Tyunin in Moscow in 1929."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -24685,13 +24716,13 @@ const OV_COLLECTION=[
     ],
     "size": "65 × 51 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4006",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_lyudmili_shestakovoy._1899._zh-4006/index.php",
       "provenance": [
         "В 1900 году портрет передали И. Е. Репин и Л. И. Шестакова в Петербурге.",
         "Received from Ilya Repin and Lyudmila Shestakova in St Petersburg in 1900."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -24726,13 +24757,13 @@ const OV_COLLECTION=[
     ],
     "size": "102 × 80 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4085",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_vasiliya_schegolenka._1879._zh-4085/index.php",
       "provenance": [
         "Поступил в 1937 году. Ранее находился в собрании А. С. Жигалко в Москве.",
         "Entered in 1937, previously in A. S. Zhigalko’s Moscow collection."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -24767,13 +24798,13 @@ const OV_COLLECTION=[
     ],
     "size": "112 × 85 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4071",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_aleksandri_molas._1883._zh-4071/index.php",
       "provenance": [
         "В 1933 году портрет поступил от В. О. Нордгейм в Ленинграде.",
         "Received from V. O. Nordheim in Leningrad in 1933."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -24850,13 +24881,13 @@ const OV_COLLECTION=[
     ],
     "size": "75 × 57 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-8471",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_m._gorkogo._1899._zh-8471/index.php",
       "provenance": [
         "В 1906 году поступил от Э. И. Блэка в Петербурге.",
         "Received from E. I. Black in St Petersburg in 1906."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -24891,13 +24922,13 @@ const OV_COLLECTION=[
     ],
     "size": "28.7 × 42 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-7928",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._burlaki_na_volge._1870._zh-7928/index.php",
       "provenance": [
         "В 1963 году музей получил эскиз от И. В. Павлова в Ленинграде.",
         "Received from I. V. Pavlov in Leningrad in 1963."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -24975,13 +25006,13 @@ const OV_COLLECTION=[
     ],
     "size": "184 × 323 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-6666",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i.e._17_oktyabrya_1905_goda._1907._zh-6666/index.php",
       "provenance": [
         "В 1938 году поступила из Музея революции. Ранее принадлежала В. Г. Винтерфельду.",
         "Transferred from the Museum of the Revolution in 1938. Previously owned by V. G. Winterfeld."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -25017,13 +25048,13 @@ const OV_COLLECTION=[
     ],
     "size": "75.5 × 86 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1981",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-1981/index.php",
       "provenance": [
         "В 1918 году эскиз поступил из собрания Е. М. Терещенко в Петрограде.",
         "From E. M. Tereshchenko’s Petrograd collection in 1918."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -25058,13 +25089,13 @@ const OV_COLLECTION=[
     ],
     "size": "66 × 88 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1965",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-1965/index.php",
       "provenance": [
         "В 1919 году поступила из собрания М. В. Слепцовой в Петрограде.",
         "From M. V. Sleptsova’s Petrograd collection in 1919."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -25099,13 +25130,13 @@ const OV_COLLECTION=[
     ],
     "size": "75 × 89 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1976",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-1976/index.php",
       "provenance": [
         "В 1920 году поступил из собрания Ж. Л. Румановой в Петрограде.",
         "From Zh. L. Rumanova’s Petrograd collection in 1920."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -25147,7 +25178,11 @@ const OV_COLLECTION=[
         "В 1919 году поступила из собрания М. В. Слепцовой.",
         "From M. V. Sleptsova’s collection in 1919."
       ],
-      "institutionId": "rusmuseum"
+      "institutionId": "rusmuseum",
+      "catalogueWing": [
+        "Флигель Росси",
+        "Rossi Wing"
+      ]
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -25183,13 +25218,13 @@ const OV_COLLECTION=[
     ],
     "size": "61 × 123 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-7089",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._boris_i_gleb._1942._zh-7089/index.php",
       "provenance": [
         "В 1960 году Ю. Н. Рерих передал полотно по завещанию художника.",
         "Transferred by Yuri Roerich in 1960 under the artist’s will."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -25225,13 +25260,13 @@ const OV_COLLECTION=[
     ],
     "size": "62 × 122 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-7092",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._pohod_igorya._1942._zh-7092/index.php",
       "provenance": [
         "В 1960 году Ю. Н. Рерих передал полотно по завещанию художника.",
         "Transferred by Yuri Roerich in 1960 under the artist’s will."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -25309,13 +25344,13 @@ const OV_COLLECTION=[
     ],
     "size": "33 × 25.9 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-8117",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-8117/index.php",
       "provenance": [
         "В 1965 году поступил от внука художника М. П. Кончаловского в Москве.",
         "Received from the artist’s grandson, M. P. Konchalovsky, in Moscow in 1965."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -25350,13 +25385,13 @@ const OV_COLLECTION=[
     ],
     "size": "52 × 71 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4241",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4241/index.php",
       "provenance": [
         "В 1928 году поступил из Государственного музейного фонда.",
         "From the State Museum Fund in 1928."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -25391,13 +25426,13 @@ const OV_COLLECTION=[
     ],
     "size": "69 × 49.8 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-8118",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-8118/index.php",
       "provenance": [
         "В 1965 году поступил от внука художника М. П. Кончаловского в Москве.",
         "Received from the artist’s grandson, M. P. Konchalovsky, in Moscow in 1965."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -25433,13 +25468,13 @@ const OV_COLLECTION=[
     ],
     "size": "30.5 × 32.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4254",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4254/index.php",
       "provenance": [
         "В 1923 году поступил из Академии художеств в Петрограде.",
         "From the Academy of Arts in Petrograd in 1923."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -25474,13 +25509,13 @@ const OV_COLLECTION=[
     ],
     "size": "25.2 × 17 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4250",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4250/index.php",
       "provenance": [
         "Музей датирует поступление этюда 1940 годом.",
         "The museum dates the study’s accession to 1940."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -25559,13 +25594,13 @@ const OV_COLLECTION=[
     ],
     "size": "46 × 36 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4232",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4232/index.php",
       "provenance": [
         "В 1904 году поступил от художника в Москве.",
         "Received from the artist in Moscow in 1904."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -25641,13 +25676,13 @@ const OV_COLLECTION=[
     ],
     "size": "81 × 140 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4259",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4259/index.php",
       "provenance": [
         "В 1930 году поступил из Академии художеств в Ленинграде.",
         "From the Academy of Arts in Leningrad in 1930."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -25682,13 +25717,13 @@ const OV_COLLECTION=[
     ],
     "size": "121 × 282 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-9777",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-9777/index.php",
       "provenance": [
         "В 1978 году полотно передала дочь художницы в Ленинграде.",
         "Received from the artist’s daughter in Leningrad in 1978."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-marble",
@@ -25724,13 +25759,13 @@ const OV_COLLECTION=[
     ],
     "size": "415 × 275 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-9194",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-9194/index.php",
       "provenance": [
         "В 1973 году Мордвинова передала полотно музею.",
         "Received from Mordvinova in 1973."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-marble",
@@ -25766,13 +25801,13 @@ const OV_COLLECTION=[
     ],
     "size": "81.5 × 62.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-9000",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-9000/index.php",
       "provenance": [
         "Музей указывает поступление в 1969–1974 годах от вдовы художника А. Е. Мордвиновой в Ленинграде.",
         "The museum records receipt from the artist’s widow, A. E. Mordvinova, in Leningrad between 1969 and 1974."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-marble",
@@ -25808,13 +25843,13 @@ const OV_COLLECTION=[
     ],
     "size": "87 × 125 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-9001",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-9001/index.php",
       "provenance": [
         "В 1969–1974 годах поступила от вдовы художника А. Е. Мордвиновой в Ленинграде.",
         "Received from the artist’s widow, A. E. Mordvinova, in Leningrad between 1969 and 1974."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-marble",
@@ -25850,13 +25885,13 @@ const OV_COLLECTION=[
     ],
     "size": "88 × 64 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-9598",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-9598/index.php",
       "provenance": [
         "Дар сестры художника Е. Н. Глебовой в Ленинграде в 1978 году.",
         "A gift from the artist’s sister, E. N. Glebova, in Leningrad in 1978."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-marble",
@@ -25934,13 +25969,13 @@ const OV_COLLECTION=[
     ],
     "size": "121.2 × 100 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-5506",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-5506/index.php",
       "provenance": [
         "Русский музей, Ж-5506. Дата поступления в карточке не указана.",
         "Russian Museum, Ж-5506. The catalogue gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-engineers-castle",
@@ -25975,13 +26010,13 @@ const OV_COLLECTION=[
     ],
     "size": "99.5 × 70 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-2133",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-2133/index.php",
       "provenance": [
         "Русский музей, Ж-2133. Дата поступления в карточке не указана.",
         "Russian Museum, Ж-2133. The catalogue gives no accession date."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-engineers-castle",
@@ -26017,13 +26052,13 @@ const OV_COLLECTION=[
     ],
     "size": "45 × 61 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-8006",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-8006/index.php",
       "provenance": [
         "В 1964 году поступила из Эрмитажа. Ранее находилась в собрании Ф. Ф. Нотгафта в Петрограде.",
         "Transferred from the Hermitage in 1964. Previously in F. F. Notgaft’s Petrograd collection."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-engineers-castle",
@@ -27912,13 +27947,13 @@ const OV_COLLECTION=[
     ],
     "size": "60 × 49.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-8789",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._portret_l.m._erenburg._1924._zh-8789_/index.php",
       "provenance": [
         "Поступил в 1971 году из собрания Б. А. Бланкштейна в Ленинграде.",
         "From B. A. Blankstein’s collection in Leningrad in 1971."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -27996,13 +28031,13 @@ const OV_COLLECTION=[
     ],
     "size": "80.5 × 65 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-2414",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._avtoportret._1926-1927._zh-2414/index.php",
       "provenance": [
         "В 1932 году портрет поступил из Академии художеств.",
         "From the Academy of Arts in 1932."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28038,13 +28073,13 @@ const OV_COLLECTION=[
     ],
     "size": "47 × 37 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-2430",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._avtoportret._1929._zh-2430/index.php",
       "provenance": [
         "В 1945 году приобретён у вдовы художника М. Ф. Петровой-Водкиной в Ленинграде.",
         "Purchased from the artist’s widow, M. F. Petrova-Vodkina, in Leningrad in 1945."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28080,13 +28115,13 @@ const OV_COLLECTION=[
     ],
     "size": "65 × 49 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "ЖБ-1241",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._vid_muzeya_klyuni_v_parizhe._1908._zhb-1241/index.php",
       "provenance": [
         "Приобретён у художника в Петрограде в 1920 году.",
         "Purchased from the artist in Petrograd in 1920."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28122,13 +28157,13 @@ const OV_COLLECTION=[
     ],
     "size": "60 × 50 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "ЖБ-1273",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._parizh._notr-dam._1924._zhb-1273/index.php",
       "provenance": [
         "В 1945 году приобретена у вдовы художника М. Ф. Петровой-Водкиной в Ленинграде.",
         "Purchased from the artist’s widow, M. F. Petrova-Vodkina, in Leningrad in 1945."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28164,13 +28199,13 @@ const OV_COLLECTION=[
     ],
     "size": "41.5 × 58 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-8014",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._yabloki._1917._zh-8014/index.php",
       "provenance": [
         "В 1964 году поступили из Эрмитажа. Ранее принадлежали Ф. Ф. Нотгафту.",
         "Transferred from the Hermitage in 1964. Previously owned by F. F. Notgaft."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28206,13 +28241,13 @@ const OV_COLLECTION=[
     ],
     "size": "48 × 37 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "ЖБ-1270",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._natyurmort__s_chernilnicey._1934._zhb-1270/index.php",
       "provenance": [
         "В 1935 году поступил с Первой выставки ленинградских художников через Ленсовет.",
         "Received through the Leningrad City Soviet in 1935 from the First Exhibition of Leningrad Artists."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28247,13 +28282,13 @@ const OV_COLLECTION=[
     ],
     "size": "97 × 106.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "ЖБ-1256",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._rabochie._1926._zhb-1256_/index.php",
       "provenance": [
         "В 1933 году поступила от автора с выставки «Художники РСФСР за 15 лет» в Ленинграде.",
         "Received from the artist in 1933 at the exhibition in Leningrad marking fifteen years of art in the Russian republic."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28375,13 +28410,13 @@ const OV_COLLECTION=[
     ],
     "size": "64 × 75.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4046",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._yabloki_i_listya._1879._zh-4046/index.php",
       "provenance": [
         "Поступили в дар в 1919 году в Петрограде. Ранее находились в собрании семьи Добычиных.",
         "Received as a gift in Petrograd in 1919. Previously in the Dobychin family collection."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28459,13 +28494,13 @@ const OV_COLLECTION=[
     ],
     "size": "107 × 78 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-6545",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_vladimira_behtereva._1913._zh-6545/index.php",
       "provenance": [
         "В 1956 году поступил из Института физиологии имени И. П. Павлова в Ленинграде.",
         "From the Pavlov Institute of Physiology in Leningrad in 1956."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28500,13 +28535,13 @@ const OV_COLLECTION=[
     ],
     "size": "88.5 × 124.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-2777",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._v_osazhdennoy_moskve._1912._zh-2777/index.php",
       "provenance": [
         "В 1918 году поступила из собрания Н. Д. Ермакова в Петрограде.",
         "From N. D. Ermakov’s Petrograd collection in 1918."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28541,13 +28576,13 @@ const OV_COLLECTION=[
     ],
     "size": "59 × 49 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4086",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_veri_repinoy._1876._zh-4086/index.php",
       "provenance": [
         "Музей получил портрет в 1937 году. Ранее он находился в собрании В. А. Фролова в Ленинграде.",
         "Entered the museum in 1937. Previously in V. A. Frolov’s collection in Leningrad."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28583,13 +28618,13 @@ const OV_COLLECTION=[
     ],
     "size": "28 × 24 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-6276",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._poyuschiy_krestyanin._1879._zh-6276/index.php",
       "provenance": [
         "В 1924 году поступил из Академии художеств.",
         "From the Academy of Arts in 1924."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28630,7 +28665,11 @@ const OV_COLLECTION=[
         "В 1920 году поступил из собрания А. А. Коровина.",
         "From A. A. Korovin’s collection in 1920."
       ],
-      "institutionId": "rusmuseum"
+      "institutionId": "rusmuseum",
+      "catalogueWing": [
+        "Флигель Росси",
+        "Rossi Wing"
+      ]
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28665,13 +28704,13 @@ const OV_COLLECTION=[
     ],
     "size": "46 × 83 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1977",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-1977/index.php",
       "provenance": [
         "В 1920 году поступил из собрания Ж. Л. Румановой в Петрограде.",
         "From Zh. L. Rumanova’s collection in Petrograd in 1920."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28706,13 +28745,13 @@ const OV_COLLECTION=[
     ],
     "size": "104 × 233.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1958",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-1958/index.php",
       "provenance": [
         "В 1902 году музей купил картину у Рериха на Весенней выставке Императорской Академии художеств.",
         "Purchased from Roerich at the Imperial Academy of Arts Spring Exhibition in 1902."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28747,13 +28786,13 @@ const OV_COLLECTION=[
     ],
     "size": "50 × 39 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1962",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._zmievna._1906._zh-1962/index.php",
       "provenance": [
         "Дар М. К. Тенишевой в Петербурге в 1910 году.",
         "A gift from M. K. Tenisheva in St Petersburg in 1910."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28789,13 +28828,13 @@ const OV_COLLECTION=[
     ],
     "size": "28 × 45 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1960",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._aleksandr_nevskiy_porazhaet_yarla_birgera._1904._zh-1960/index.php",
       "provenance": [
         "В 1910 году поступила от М. К. Тенишевой.",
         "Received from M. K. Tenisheva in 1910."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28831,13 +28870,13 @@ const OV_COLLECTION=[
     ],
     "size": "26 × 33.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4251",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4251/index.php",
       "provenance": [
         "Музей датирует поступление 1940 годом. Источник — Комитет по делам искусств в Москве.",
         "Transferred by the Committee for Arts in Moscow in 1940."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28874,13 +28913,13 @@ const OV_COLLECTION=[
     ],
     "size": "65.5 × 99 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4244",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4244/index.php",
       "provenance": [
         "Поступили в 1937 году из Комитета по делам искусств в Москве.",
         "Transferred by the Committee for Arts in Moscow in 1937."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28917,13 +28956,13 @@ const OV_COLLECTION=[
     ],
     "size": "32 × 24 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4247",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4247/index.php",
       "provenance": [
         "Поступил в 1939 году. Среди прежних владельцев музей указывает И. П. Киселёва в Ленинграде.",
         "Entered in 1939. The museum lists I. P. Kiselyov in Leningrad among the former owners."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -28960,13 +28999,13 @@ const OV_COLLECTION=[
     ],
     "size": "61 × 47.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4239",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4239/index.php",
       "provenance": [
         "В 1927 году поступил от К. Ф. Арнинг в Ленинграде.",
         "Received from K. F. Arning in Leningrad in 1927."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -29002,13 +29041,13 @@ const OV_COLLECTION=[
     ],
     "size": "51 × 44 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4243",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4243/index.php",
       "provenance": [
         "В 1926 году поступил от дочери художника О. В. Кончаловской в Москве.",
         "Received from the artist’s daughter O. V. Konchalovskaya in Moscow in 1926."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -29044,13 +29083,13 @@ const OV_COLLECTION=[
     ],
     "size": "68.5 × 53 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-4240",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4240/index.php",
       "provenance": [
         "В 1928 году поступил от дочери художника О. В. Кончаловской в Москве.",
         "Received from the artist’s daughter O. V. Konchalovskaya in Moscow in 1928."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -29085,13 +29124,13 @@ const OV_COLLECTION=[
     ],
     "size": "90 × 136 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-11319",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-11319/index.php",
       "provenance": [
         "В 1978–1985 годах поступила от дочери художницы в Ленинграде.",
         "Received from the artist’s daughter in Leningrad between 1978 and 1985."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-marble",
@@ -29127,13 +29166,13 @@ const OV_COLLECTION=[
     ],
     "size": "296 × 200 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-10202",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-10202/index.php",
       "provenance": [
         "Дар вдовы художника А. Е. Мордвиновой в Ленинграде в 1980 году.",
         "A gift from the artist’s widow A. E. Mordvinova in Leningrad in 1980."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-marble",
@@ -29170,13 +29209,13 @@ const OV_COLLECTION=[
     ],
     "size": "244 × 178 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-5808",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/torelli_s._portret_ekaterini_ii._mezhdu_1763_i_1766._zh-5808/index.php",
       "provenance": [
         "В 1918 году поступил из собрания Синода в Петрограде.",
         "From the Synod collection in Petrograd in 1918."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-engineers-castle",
@@ -29213,13 +29252,13 @@ const OV_COLLECTION=[
     ],
     "size": "245 × 176 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-14",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/argunov_i.p._portret_ekaterini_ii._1762._zh-14/index.php",
       "provenance": [
         "Русский музей, Ж-14. В записи каталога год поступления не указан.",
         "Russian Museum, Ж-14. The catalogue gives no accession year."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-engineers-castle",
@@ -29255,13 +29294,13 @@ const OV_COLLECTION=[
     ],
     "size": "318 × 207 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-5490",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/torelli_s._ekaterina_ii_v_obraze_minervi_pokrovitelnici_iskusstv._1770._zh-5490/index.php",
       "provenance": [
         "В 1923 году поступила из Музея Академии художеств. В 1770 году картину передал туда И. Бецкой.",
         "From the Academy of Arts Museum in 1923. Ivan Betskoy had transferred the painting there in 1770."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-engineers-castle",
@@ -29297,13 +29336,13 @@ const OV_COLLECTION=[
     ],
     "size": "98 × 89 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-5378",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/eriksen_v._portret_ekaterini_ii_v_gvardeyskom_mundire_na_kone_brilliante._1778._zh-5378/index.php",
       "provenance": [
         "В 1930 году поступил из Елагиноостровского дворца-музея в Ленинграде.",
         "Transferred from Yelagin Island Palace Museum in Leningrad in 1930."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-engineers-castle",
@@ -29382,13 +29421,13 @@ const OV_COLLECTION=[
     ],
     "size": "196.5 × 177.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-5047",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/alekseev_f.ya._vid_goroda_nikolaeva._mezhdu_1798_i_1800._zh-5047/index.php",
       "provenance": [
         "По этикетке восьмого зала поступил в 1923 году из Академии художеств.",
         "The room eight label records a transfer from the Academy of Arts in 1923."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-engineers-castle",
@@ -29425,13 +29464,13 @@ const OV_COLLECTION=[
     ],
     "size": "76.5 × 63.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-5222",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/tropinin_v._a._portret_n._a._maykova._1821._zh-5222/index.php",
       "provenance": [
         "Поступил в 1924 году из Общества поощрения художеств. Ранее принадлежал В. Г. Дружинину.",
         "Transferred by the Society for the Encouragement of the Arts in 1924. Previously owned by V. G. Druzhinin."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -29466,13 +29505,13 @@ const OV_COLLECTION=[
     ],
     "size": "67 × 102 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-5184",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/soroka_g._v._ribaki._vtoraya_polovina_1840-h._zh-5184/index.php",
       "provenance": [
         "В 1929 году поступили из Тверского музея.",
         "From the Tver Museum in 1929."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -29508,13 +29547,13 @@ const OV_COLLECTION=[
     ],
     "size": "39 × 53 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-1532",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kuindzhi_a.i._ay-petri._krim._1890-e._zh-1532/index.php",
       "provenance": [
         "В 1930 году поступила из Общества имени Куинджи в Ленинграде.",
         "From the Kuindzhi Society in Leningrad in 1930."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -29550,13 +29589,13 @@ const OV_COLLECTION=[
     ],
     "size": "161 × 117 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-5346",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/groot_g_k__portret_ekaterini_alekseevni_s_veerom_v_ruke_vtoraya_polovina_1740_h__zh_5346/index.php",
       "provenance": [
         "В 1930 году поступил из Эрмитажа.",
         "Transferred from the Hermitage in 1930."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -29593,13 +29632,13 @@ const OV_COLLECTION=[
     ],
     "size": "65 × 51 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-8380",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/groot_g_k__portret_velikoy_knyagini_ekaterini_alekseevni_1740_e__zh_8380/index.php",
       "provenance": [
         "В 1967 году поступил от Е. Г. Арендт.",
         "Received from E. G. Arendt in 1967."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -29636,13 +29675,13 @@ const OV_COLLECTION=[
     ],
     "size": "125 × 102.5 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-5336",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/groot_g.-k._portret_velikogo_knyazya_petra_fedorovicha._1740-e_._zh-5336/index.php",
       "provenance": [
         "В 1910 году портрет поступил от С. П. Дягилева.",
         "Received from Sergei Diaghilev in 1910."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -29678,13 +29717,13 @@ const OV_COLLECTION=[
     ],
     "size": "199 × 187 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-9536",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/savinov_g._a._den_pobedi._19721975._zh-9536/index.php",
       "provenance": [
         "По этикетке выставки поступил в 1978 году от художника.",
         "The exhibition label records receipt from the artist in 1978."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -29720,13 +29759,13 @@ const OV_COLLECTION=[
     ],
     "size": "114 × 125 cm",
     "collection": {
-      "venueId": "spb-rusmuseum-benois",
       "inventory": "Ж-10144",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/sidorov_v._m._den_pobedi._1975._zh-10144/index.php",
       "provenance": [
         "По этикетке выставки в 1980 году поступил из фондов центра «Росизопропаганда».",
         "The exhibition label records a transfer from the Rosizopropaganda centre in 1980."
-      ]
+      ],
+      "institutionId": "rusmuseum"
     },
     "show": {
       "venueId": "spb-rusmuseum-benois",
@@ -32550,6 +32589,10 @@ const OV_COLLECTION=[
       "provenance": [
         "В 1920 году картина поступила из собрания А. А. Коровина.",
         "From the collection of A. A. Korovin in 1920."
+      ],
+      "catalogueWing": [
+        "Флигель Росси",
+        "Rossi Wing"
       ]
     },
     "show": null,
@@ -34436,6 +34479,10 @@ const OV_COLLECTION=[
       "provenance": [
         "Русский музей, инв. Ж-2101. В каталоге нет сведений о поступлении.",
         "Russian Museum, inv. Ж-2101. The catalogue gives no accession details."
+      ],
+      "catalogueWing": [
+        "Флигель Росси",
+        "Rossi Wing"
       ]
     },
     "show": {
@@ -38241,13 +38288,13 @@ const OV_COLLECTION=[
     ],
     "size": "143 × 225 cm",
     "collection": {
-      "institutionId": "rusmuseum",
       "inventory": "Ж-4061",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4061/index.php",
       "provenance": [
         "В 1918 году картина поступила из бывшего дворца великого князя Владимира Александровича в Петрограде.",
         "Received in 1918 from the former palace of Grand Duke Vladimir Alexandrovich in Petrograd."
-      ]
+      ],
+      "venueId": "spb-rusmuseum-mikhailovsky"
     },
     "show": null,
     "note": [
@@ -38354,13 +38401,13 @@ const OV_COLLECTION=[
     ],
     "size": "47.5 × 80 cm",
     "collection": {
-      "institutionId": "rusmuseum",
       "inventory": "Ж-4060",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4060/index.php",
       "provenance": [
         "Из собрания Н. Д. Ермакова. Дата поступления в этой записи не указана.",
         "From the collection of N. D. Ermakov. The entry gives no accession date."
-      ]
+      ],
+      "venueId": "spb-rusmuseum-mikhailovsky"
     },
     "show": {
       "venueId": "yar-governor",
@@ -38393,13 +38440,13 @@ const OV_COLLECTION=[
     ],
     "size": "229 × 382 cm",
     "collection": {
-      "institutionId": "rusmuseum",
       "inventory": "Ж-4050",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4050/index.php",
       "provenance": [
         "Картина поступила из Академии художеств в 1923 году.",
         "Received from the Academy of Arts in 1923."
-      ]
+      ],
+      "venueId": "spb-rusmuseum-mikhailovsky"
     },
     "show": null,
     "note": [
@@ -38507,13 +38554,13 @@ const OV_COLLECTION=[
     ],
     "size": "83 × 67 cm",
     "collection": {
-      "institutionId": "rusmuseum",
       "inventory": "Ж-4047",
       "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4047/index.php",
       "provenance": [
         "В 1920 году портрет поступил из Общества поощрения художеств в Петрограде.",
         "Received from the Society for the Encouragement of the Arts in Petrograd in 1920."
-      ]
+      ],
+      "venueId": "spb-rusmuseum-mikhailovsky"
     },
     "show": null,
     "note": [

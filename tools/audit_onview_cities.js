@@ -275,6 +275,9 @@ async function audit(){
     await click('#ov-record .ov-walk-link');
     await page.waitForSelector('.ow-subject a[href="#onview/ru-aivazovsky-rainbow"]');
     assert.match(await find('.ow-subject').innerText(),/does not guarantee/);
+    await nav('onview/ru-roerich-overseas','#ov-record .ov-owner-note');
+    assert.match(await find('.ov-owner-note').first().innerText(),/Rossi Wing/);
+    assert.equal(await find('.ov-docs section:first-child .ov-address').count(),0);
     await nav('onview/ru-shishkin-rye','#ov-record [data-ov-venue="msk-tretyakov-lavrushinsky"]');
     assert.equal(await find('#ov-record .ov-point').count(),0);
     for(const [id,route] of [['ru-serebryakova-snowflakes','ink'],['ru-matisse-collioure','palace-square']]){

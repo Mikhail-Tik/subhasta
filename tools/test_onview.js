@@ -1401,3 +1401,21 @@ test('The Marais uses local time and real street lengths, with separate records 
   assert.equal(rows[2].time,'14:31');
   assert.equal(rows[2].status,'after-start');
 });
+
+test('separate locations survive a visiting loan and dates retain the language of the inventory',()=>{
+  const byId=id=>works.find(w=>w.id===id);
+  const loan=byId('ru-repin-volost-office');
+  assert.equal(loan.collection.venueId,'spb-rusmuseum-mikhailovsky');
+  assert.equal(loan.show.venueId,'yar-governor');
+  assert.equal(byId('ru-aivazovsky-ninth-wave').collection.venueId,'spb-rusmuseum-mikhailovsky');
+  const later=byId('paris-pdut941');
+  assert.equal(later.yearRu,'вторая половина XVII века');
+  assert.equal(byId('paris-ppp4900').yearRu,'20 июня 1807 года');
+});
+
+test('the catalogue can name the Rossi Wing without inventing a nearby entrance',()=>{
+  const wings=works.filter(w=>w.collection.catalogueWing);
+  assert(wings.length>=10);
+  assert(wings.every(w=>!w.collection.venueId&&w.collection.institutionId==='rusmuseum'));
+  rejectMutation(({works})=>{works.find(w=>w.collection.venueId).collection.catalogueWing=['Флигель Росси','Rossi Wing'];});
+});

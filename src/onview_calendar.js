@@ -484,7 +484,10 @@ function ovMuseumRecord(el,w){
       </div><p class="ov-evidence" role="status"></p></section>
     <div class="ov-docs">
       <section><h2 class="ov-caption">${t('Собрание и провенанс','Collection and provenance')}</h2>
-        <h3>${museum}, ${city}</h3>${m.venueId?ovAddress(ovVenue(m.venueId),'',false):`<p class="ov-owner-note">${t('Ссылка ведёт в каталог музея. В этой записи нет проверенного адреса для начала прогулки.','The link leads to the museum catalogue. This record has no verified starting address for a walk.')}</p>`}<p>${esc(t(...m.provenance))}</p>
+        <h3>${museum}, ${city}</h3>${m.venueId?ovAddress(ovVenue(m.venueId),'',false):`<p class="ov-owner-note">${m.catalogueWing?
+          t('В каталоге указан ','The catalogue lists the ')+esc(t(...m.catalogueWing))+t('. Перед визитом уточните вход и расположение работы.','. Check the entrance and the work’s location before visiting.'):
+          x?.venueId?t('У собрания здесь нет отдельного адреса корпуса. Адрес показа приведён отдельно.','The collection record has no building address. See the display record for its venue.'):
+          t('В записи собрания нет проверенного адреса для начала прогулки.','The collection record has no verified starting address for a walk.')}</p>`}<p>${esc(t(...m.provenance))}</p>
         ${sale?`<small>${t('Архивные торги','Historical sale')} · ${esc(t(...sale.label))} · ${t('Лот ','Lot ')}${sale.lot} · ${ovDate(sale.date)}. ${t('Сведения о комиссии отсутствуют.','Buyer’s premium undocumented.')}</small>`:''}
         ${m.url.startsWith('https://yarartmuseum.ru/about/collections/')?`<p class="ov-owner-note ov-find-record">${t(
           'В каталоге ЯХМ откройте изображение под названием «'+esc(w.titleRu)+'». В карточке можно сверить технику и размеры.',

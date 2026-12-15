@@ -79,7 +79,7 @@ interface OnViewMuseum extends OnViewIdentity {
   titleRu: string
   collection: {
     historicSale?: {date:string, city:string, label:OnViewText, url:string, lot:string}
-    inventory?:string, url:string, provenance:OnViewText, extraUrl?:string
+    inventory?:string, url:string, provenance:OnViewText, extraUrl?:string, catalogueWing?:OnViewText
   } & ({venueId:string,institutionId?:never}|{institutionId:string,venueId?:never})
 }
 type OnViewItem = OnViewWork | OnViewMuseum
