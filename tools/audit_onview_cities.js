@@ -188,6 +188,13 @@ async function audit(){
     await page.fill('#ov-q','Nave nave moe');
     assert.equal(await find('.ov-map').getAttribute('data-origin'),'Paris');
     assert.equal(await find('.ov-map').getAttribute('data-destination'),'Moscow');
+    await nav('onview/events/moma-1973-theatre','#ov-feature .ov-history-note');
+    assert.match(await find('#ov-feature .ov-artlist').textContent(),/2007\.49\.35/);
+    await click('#ov-feature .ov-artlist summary');
+    await click('#ov-feature a[href="#onview/met-492558"]');
+    await page.waitForSelector('.ov-history [href$="/492558"]');
+    assert.equal(await find('.ov-history [href$="/492554"]').count(),0);
+    assert.equal(await find('.ov-history [href$="MoMAExhibitions1929to1989.csv"]').count(),1);
     await nav('onview/events/met-2000-fireworks','.ov-history-note');
     const fireworks=OV_EVENTS.find(e=>e.id==='met-2000-fireworks').workIds;
     assert(fireworks.length>=6&&fireworks.includes('met-338393'));

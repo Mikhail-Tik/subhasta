@@ -376,3 +376,25 @@ test('a second exhibition in the Met catalogue needs a record for the very same 
   rejectMutation(d=>delete d.works.find(w=>w.id===id).eventSources[show.id]);
   rejectMutation(d=>{d.works.find(w=>w.id===id).eventSources[show.id]=works.find(w=>w.id==='met-359815').collection.url;});
 });
+
+test('every Met exhibition-history link identifies a specific documented sheet',()=>{
+  const fs=require('node:fs'),path=require('node:path');
+  // Only the first three columns are IDs and a URL. Later free text can contain commas.
+  const pairs=new Map();
+  for(const name of ['met-exhibitions','met-stage-eventproof','met-paper-eventproof']){
+    const text=fs.readFileSync(path.join(__dirname,'../audit/on-view/evidence/'+name+'.csv'),'utf8');
+    for(const line of text.split(/\r?\n/).slice(1)){
+      const [eventId,workId,url]=line.split(',',3);
+      if(eventId&&workId&&url)pairs.set(eventId+'/'+workId,url);
+    }
+  }
+  for(const e of events.filter(e=>e.url.startsWith('https://www.metmuseum.org/art/collection/search/'))){
+    assert.equal(e.sourceKind,'exhibitionHistory');
+    for(const id of e.workIds){
+      const w=works.find(w=>w.id===id);
+      assert.equal(pairs.get(e.id+'/'+id),w.collection.url,id);
+    }
+  }
+  rejectMutation(d=>delete d.events.find(e=>e.id==='moma-1973-theatre').dateUrl);
+  rejectMutation(d=>{d.events.find(e=>e.id==='moma-1973-theatre').dateUrl='https://raw.githubusercontent.com/other/archive.csv';});
+});

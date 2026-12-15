@@ -13012,6 +13012,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/435728",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/435728"
     }
   },
   {
@@ -13056,6 +13059,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/435739",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/435739"
     }
   },
   {
@@ -13103,7 +13109,8 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/435802"
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/435802",
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/435802"
     }
   },
   {
@@ -13149,6 +13156,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/435809",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/435809"
     }
   },
   {
@@ -13327,6 +13337,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/435844",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/435844"
     }
   },
   {
@@ -13372,6 +13385,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/435851",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/435851"
     }
   },
   {
@@ -13552,6 +13568,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/435882",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/435882"
     }
   },
   {
@@ -13957,6 +13976,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/436105",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/436105"
     }
   },
   {
@@ -14048,7 +14070,9 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436121"
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436121",
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/436121",
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436121"
     }
   },
   {
@@ -14094,6 +14118,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/436244",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/436244"
     }
   },
   {
@@ -14319,6 +14346,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/436528",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/436528"
     }
   },
   {
@@ -14548,7 +14578,8 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436575"
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436575",
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/436575"
     }
   },
   {
@@ -14593,6 +14624,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/436579",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/436579"
     }
   },
   {
@@ -14906,6 +14940,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/436851",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/436851"
     }
   },
   {
@@ -15086,7 +15123,8 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436947"
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436947",
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/436947"
     }
   },
   {
@@ -15131,6 +15169,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/436964",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/436964"
     }
   },
   {
@@ -15176,6 +15217,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/436966",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/436966"
     }
   },
   {
@@ -15378,7 +15422,10 @@ const OV_COLLECTION=[
       "Летом 1867 года художник привлёк к работе родных. Отец Моне сидит в панаме на террасе.",
       "Monet enlisted his family as models in the summer of 1867. His father sits on the terrace wearing a Panama hat."
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/437133"
+    }
   },
   {
     "id": "met-437153",
@@ -15504,6 +15551,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/437299",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/437299"
     }
   },
   {
@@ -15593,6 +15643,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/437329",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/437329"
     }
   },
   {
@@ -15681,6 +15734,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/437394",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/437394"
     }
   },
   {
@@ -15816,6 +15872,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/437447",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/437447"
     }
   },
   {
@@ -15996,6 +16055,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/437549",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/437549"
     }
   },
   {
@@ -16041,6 +16103,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/437609",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/437609"
     }
   },
   {
@@ -16085,6 +16150,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/437654",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/437654"
     }
   },
   {
@@ -16492,6 +16560,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/437881",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/437881"
     }
   },
   {
@@ -16537,6 +16608,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/437891",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/437891"
     }
   },
   {
@@ -16582,6 +16656,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/437926",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/437926"
     }
   },
   {
@@ -16671,6 +16748,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/438814",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/438814"
     }
   },
   {
@@ -16715,6 +16795,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/438815",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/438815"
     }
   },
   {
@@ -16807,6 +16890,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/438820",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/438820"
     }
   },
   {
@@ -16851,6 +16937,9 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/438821",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "eventSources": {
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/438821"
     }
   },
   {
@@ -16971,7 +17060,10 @@ const OV_COLLECTION=[
       "В названии стоит год премьеры, а в поле датировки рисунка музей указывает 1922 год. Между этими датами десять лет.",
       "The title gives the year of the premiere. The museum’s date field for the drawing reads 1922, ten years later."
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "eventSources": {
+      "met-2017-bakst": "https://www.metmuseum.org/art/collection/search/335000"
+    }
   },
   {
     "id": "met-335002",
@@ -17010,7 +17102,10 @@ const OV_COLLECTION=[
       "Акварель датирована 1911 годом. В 1912 году «Русские балеты» показали в Париже спектакль на музыку Мориса Равеля.",
       "The watercolour is dated 1911. The Ballets Russes staged the work to Maurice Ravel’s score in Paris in 1912."
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "eventSources": {
+      "met-2017-bakst": "https://www.metmuseum.org/art/collection/search/335002"
+    }
   },
   {
     "id": "met-335856",
@@ -17103,7 +17198,10 @@ const OV_COLLECTION=[
       "По записи куратора музея, Эрте узнал в наряде слева модель Поля Пуаре. Сам рисунок каталог относит к работам Бакста.",
       "A curator’s note records that Erté recognised a Paul Poiret ensemble on the left. The catalogue attributes the drawing itself to Bakst."
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "eventSources": {
+      "met-2017-bakst": "https://www.metmuseum.org/art/collection/search/336946"
+    }
   },
   {
     "id": "met-382183",
@@ -17168,7 +17266,10 @@ const OV_COLLECTION=[
       "В этом портрете Бакст соединил акварель и гуашь. Музей отдельно отмечает, что бумагу закрепили на холсте.",
       "Bakst combined watercolour and gouache in this portrait. The catalogue specifies that the paper was mounted on canvas."
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "eventSources": {
+      "met-2017-bakst": "https://www.metmuseum.org/art/collection/search/489364"
+    }
   },
   {
     "id": "met-698630",
@@ -17237,7 +17338,10 @@ const OV_COLLECTION=[
       "Сопоставьте вертикальный лист с пейзажем Бакста для того же балета Фокина. Эскиз декорации имеет горизонтальный формат.",
       "Compare this upright sheet with Bakst’s landscape for the same Fokine ballet. The set design has a horizontal format."
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "eventSources": {
+      "met-2017-bakst": "https://www.metmuseum.org/art/collection/search/698631"
+    }
   },
   {
     "id": "met-698632",
@@ -17274,7 +17378,10 @@ const OV_COLLECTION=[
       "Парижская премьера балета состоялась в 1910 году. Лист с золотыми бликами на гуаши датирован 1912 годом.",
       "The ballet premiered in Paris in 1910. This gouache with highlights in gold paint dates to 1912."
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "eventSources": {
+      "met-2017-bakst": "https://www.metmuseum.org/art/collection/search/698632"
+    }
   },
   {
     "id": "met-698633",
@@ -17313,7 +17420,10 @@ const OV_COLLECTION=[
       "Женский костюм записан под номером 2015.787.7. Его связь с последней совместной работой Бакста и Дягилева пока предположительна.",
       "The female courtier is catalogued as 2015.787.7. Its connection with the last collaboration between Bakst and Diaghilev remains tentative."
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "eventSources": {
+      "met-2017-bakst": "https://www.metmuseum.org/art/collection/search/698633"
+    }
   },
   {
     "id": "met-698634",
@@ -17352,7 +17462,10 @@ const OV_COLLECTION=[
       "По русской надписи под рисунком музей относит кушетку к парижской постановке 1909 года. Спектакль в Мариинском театре состоялся годом ранее.",
       "A Russian inscription identifies the daybed with the 1909 Paris production. The staging at the Mariinsky Theatre had taken place a year earlier."
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "eventSources": {
+      "met-2017-bakst": "https://www.metmuseum.org/art/collection/search/698634"
+    }
   },
   {
     "id": "met-492554",
@@ -17390,7 +17503,8 @@ const OV_COLLECTION=[
       "В разделе Exhibition History музей приводит название из списка MoMA. Это городская площадь в третьем действии «Золотого петушка» Римского-Корсакова. Даты проверены по реестру MoMA, выставка № 1048.",
       "The Exhibition History tab gives MoMA’s checklist title. It places the town square in Act III of Rimsky-Korsakov’s The Golden Cockerel. Dates follow MoMA’s register, exhibition 1048."
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "comparisonUrl": "https://www.metmuseum.org/art/collection/search/492558"
   },
   {
     "id": "met-492558",
@@ -17430,7 +17544,11 @@ const OV_COLLECTION=[
       "После пожара 1917 года балет оформили заново. Робер Делоне работал над декорациями, Соня Делоне создала костюмы. Для листа 2007.49.35 The Met даёт высоту 34,6 см, NYU — 34,9 см и дополнительно указывает акварель. Пропорции взяты у The Met.",
       "The ballet needed new designs after a fire in 1917. Robert Delaunay took on the sets and Sonia Delaunay created the costumes. For sheet 2007.49.35 The Met gives a height of 34.6 cm. NYU gives 34.9 cm and also lists watercolour. The proportions follow The Met."
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "eventSources": {
+      "moma-1973-theatre": "https://www.metmuseum.org/art/collection/search/492558"
+    },
+    "comparisonUrl": "https://www.metmuseum.org/art/collection/search/492554"
   },
   {
     "id": "met-343025",
@@ -17505,7 +17623,8 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436123"
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436123",
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436123"
     }
   },
   {
@@ -17553,7 +17672,8 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436132"
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436132",
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436132"
     }
   },
   {
@@ -17648,7 +17768,8 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436135"
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436135",
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436135"
     }
   },
   {
@@ -17697,7 +17818,8 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436136"
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436136",
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436136"
     }
   },
   {
@@ -17745,7 +17867,8 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436138"
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436138",
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436138"
     }
   },
   {
@@ -17792,7 +17915,9 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436139"
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436139",
+      "met-1970-fifty": "https://www.metmuseum.org/art/collection/search/436139",
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436139"
     }
   },
   {
@@ -17840,7 +17965,8 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436140"
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436140",
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436140"
     }
   },
   {
@@ -17889,7 +18015,8 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436141"
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436141",
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436141"
     }
   },
   {
@@ -17941,7 +18068,8 @@ const OV_COLLECTION=[
       ]
     },
     "eventSources": {
-      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436142"
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436142",
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436142"
     }
   },
   {
@@ -17993,7 +18121,8 @@ const OV_COLLECTION=[
       ]
     },
     "eventSources": {
-      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436143"
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436143",
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436143"
     }
   },
   {
@@ -18040,7 +18169,8 @@ const OV_COLLECTION=[
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "eventSources": {
-      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436145"
+      "met-1993-havemeyer": "https://www.metmuseum.org/art/collection/search/436145",
+      "met-1977-degas": "https://www.metmuseum.org/art/collection/search/436145"
     }
   },
   {
@@ -28040,7 +28170,8 @@ const OV_COLLECTION=[
       "met-1997-degas-private": "https://www.metmuseum.org/art/collection/search/333812",
       "met-1977-degas": "https://www.metmuseum.org/art/collection/search/333812",
       "met-2023-manet-degas": "https://www.metmuseum.org/art/collection/search/333812"
-    }
+    },
+    "comparisonUrl": "https://www.metmuseum.org/art/collection/search/333813"
   },
   {
     "id": "met-333813",
@@ -28092,7 +28223,8 @@ const OV_COLLECTION=[
       "met-1997-degas-private": "https://www.metmuseum.org/art/collection/search/333813",
       "met-1977-degas": "https://www.metmuseum.org/art/collection/search/333813",
       "met-2023-manet-degas": "https://www.metmuseum.org/art/collection/search/333813"
-    }
+    },
+    "comparisonUrl": "https://www.metmuseum.org/art/collection/search/333812"
   },
   {
     "id": "met-333814",
@@ -28743,7 +28875,8 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/333859",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
-    }
+    },
+    "comparisonUrl": "https://www.metmuseum.org/art/collection/search/333861"
   },
   {
     "id": "met-333860",
@@ -28825,7 +28958,8 @@ const OV_COLLECTION=[
       "url": "https://www.metmuseum.org/art/collection/search/333861",
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
-    }
+    },
+    "comparisonUrl": "https://www.metmuseum.org/art/collection/search/333859"
   },
   {
     "id": "met-333862",
@@ -37316,7 +37450,8 @@ const OV_EVENTS=[
       "met-436139",
       "met-333815"
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "sourceKind": "exhibitionHistory"
   },
   {
     "id": "moma-1973-theatre",
@@ -37343,7 +37478,9 @@ const OV_EVENTS=[
       "met-492554",
       "met-492558"
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "sourceKind": "exhibitionHistory",
+    "dateUrl": "https://raw.githubusercontent.com/MuseumofModernArt/exhibitions/master/MoMAExhibitions1929to1989.csv"
   },
   {
     "id": "met-1977-degas",
@@ -37398,7 +37535,8 @@ const OV_EVENTS=[
       "met-333944",
       "met-334311"
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "sourceKind": "exhibitionHistory"
   },
   {
     "id": "met-2001-friedrich",
@@ -37485,7 +37623,8 @@ const OV_EVENTS=[
       "met-698633",
       "met-698634"
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "sourceKind": "exhibitionHistory"
   },
   {
     "id": "nyu-2019-hymn",

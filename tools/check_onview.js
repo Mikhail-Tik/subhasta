@@ -179,6 +179,7 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     }
   }
   const catalogue=new Set(ids),programmes=new Set();
+  const momaRegister='https://raw.githubusercontent.com/MuseumofModernArt/exhibitions/master/MoMAExhibitions1929to1989.csv';
   for(const e of events){
     identity(e);
     assert(buildings.has(e.venueId),e.id+' event venue');
@@ -198,7 +199,8 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
         const w=works.find(w=>w.id===id);
         const direct=w?.show?.from===e.from&&w.show?.to===e.to&&w.show?.venueId===e.venueId
           &&w.collection.url===w.show.url;
-        const dossier=w?.eventSources?.[e.id]===w?.collection.url&&w?.collection.venueId===e.venueId;
+        const loan=e.venueId==='new-york-moma'&&e.dateUrl===momaRegister;
+        const dossier=w?.eventSources?.[e.id]===w?.collection.url&&(w?.collection.venueId===e.venueId||loan);
         assert(w&&(direct||dossier),e.id+' work exhibition history');
       }
     }
@@ -206,7 +208,9 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
       // Saransk's December calendar is on the theatre's front page.
       // Its production record must still be a separate, direct URL.
       const playbill=e.venueId==='srn-opera'&&e.dateUrl==='https://muzteatr-saransk.ru/';
-      institutional(e.dateUrl,programmeHosts,playbill);
+      if(e.venueId==='new-york-moma'&&e.dateUrl===momaRegister){
+        assert(e.id==='moma-1973-theatre'&&e.from==='1973-11-19'&&e.to==='1974-01-13','MoMA register 1048');
+      }else institutional(e.dateUrl,programmeHosts,playbill);
       assert(e.dateUrl!==e.url,e.id+' duplicate date URL');
     }
     unique(programmes,[e.venueId,e.from,e.title[0]].join('|'),'event');

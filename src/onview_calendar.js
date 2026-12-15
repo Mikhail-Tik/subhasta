@@ -223,7 +223,7 @@ function ovConnections(event){
   return `<div class="ov-links"><span>${event.category==='auction'?t('Лоты торгов','Auction lots'):t('Работы в каталоге','Related works')} · ${event.workIds.length}</span>
     ${event.workIds.map(id=>{
       const work=ovWorks.get(id);
-      return work?`<a href="#onview/${id}">${esc(ovArtist(work))} · <i>${esc(ovTitle(work))}</i> →</a>`:'';
+      return work?`<a href="#onview/${id}">${esc(ovArtist(work))} · <i>${esc(ovTitle(work))}</i>${event.sourceKind&&work.collection?.inventory?' · '+esc(work.collection.inventory):''} →</a>`:'';
     }).join('')}</div>`;
 }
 /** @type {WeakMap<OnViewEvent,string>} */
@@ -285,7 +285,7 @@ function ovCalendar(el){
       ${e.category==='exhibition'&&ovEventStatus(e)!=='ended'?`<p class="ov-history-note">${ovOpeningCaveat()}</p>`:''}
       ${e.sourceKind?`<p class="ov-history-note">${t('Сверка по разделу Exhibition History в карточке каждой работы. Отдельной страницы этой выставки в нашей подборке нет.','Verified against the Exhibition History section of each object record. This edition has no separate exhibition page.')}</p>`:''}
       ${e.workIds.length?`<details class="ov-artlist"><summary>${t('Связанные работы','Related works')} · ${e.workIds.length}</summary>${ovConnections(e)}</details>`:''}
-      <div class="ov-end">${ovProgrammeSource(e,t('У организатора →','Organiser’s page →'))}${e.dateUrl?ovSource(e.dateUrl,t('Афиша с датами →','Schedule →')):''}<time datetime="${e.checked}">${ovChecked(e)}</time></div>`;
+      <div class="ov-end">${ovProgrammeSource(e,t('У организатора →','Organiser’s page →'))}${e.dateUrl?ovSource(e.dateUrl,e.sourceKind?t('Реестр MoMA · № 1048, CSV →','MoMA register · 1048, CSV →'):t('Афиша с датами →','Schedule →')):''}<time datetime="${e.checked}">${ovChecked(e)}</time></div>`;
   }
   function refresh(){
     ovRefreshDays();
@@ -368,7 +368,7 @@ function ovLinkedEvents(w){
           <div class="ov-stop">
             <div><span>${ovPeriod(e)}</span><b>${esc(city)}</b></div>
             <div><a href="#onview/events/${e.id}">${esc(t(...e.title))} →</a><small>${esc(ovVenueName(ovVenue(e.venueId)))}</small>
-            <div>${e.sourceKind?ovSource(w.collection.url,t('История выставок в каталоге','Catalogue exhibition history')):ovSource(e.url,t('Организатор','Organiser'))}${supplement?ovSource(supplement,supplement===w.collection.url?t('История выставок в каталоге','Catalogue exhibition history'):t('Документ о работе','Object documentation')):''}</div></div>
+            <div>${e.sourceKind?ovSource(w.collection.url,t('История выставок в каталоге','Catalogue exhibition history')):ovSource(e.url,t('Организатор','Organiser'))}${e.sourceKind&&e.dateUrl?ovSource(e.dateUrl,t('Реестр MoMA · № 1048, CSV','MoMA register · 1048, CSV')):''}${supplement?ovSource(supplement,supplement===w.collection.url?t('История выставок в каталоге','Catalogue exhibition history'):t('Документ о работе','Object documentation')):''}</div></div>
             ${events.length>1?`<button data-ov-visit="${e.id}" aria-label="${esc(t('Показать на глобусе','Show on globe')+' · '+city+' · '+t(...e.title))}">${t('На глобусе','On globe')} ↗</button>`:''}
           </div>`;
       }).join('')}</section>`;
