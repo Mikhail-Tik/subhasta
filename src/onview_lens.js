@@ -43,12 +43,14 @@ function ovFieldHash(){
 }
 /** @param {OnViewPlan} p */
 const ovFieldLink=p=>'#onview/lens/'+ovSlugs[ovVenue(p.stops[0]).city]+'/'+p.lensId+'/'+p.stops[0]+'/'+ovEncode(p)+(ovTrip.invite?'/guest':'');
-/** @param {OnViewVenue} v */
-function ovFieldNote(v){
+/** @param {OnViewVenue} v @param {OnViewPlan} [plan] */
+function ovFieldNote(v,plan){
   const t=ovText;
   const all=OV_EVENTS.filter(e=>e.venueId===v.venueId);
   const order={current:0,scheduled:1,upcoming:2,ended:3};
-  const e=all.sort((a,b)=>order[ovEventStatus(a)]-order[ovEventStatus(b)]||(ovEventStatus(a)==='ended'?b.to.localeCompare(a.to):a.from.localeCompare(b.from)))[0];
+  const picked=all.find(e=>e.id===plan?.subject);
+  const visit=plan?.when.slice(0,10);
+  const e=picked||all.sort((a,b)=>order[ovEventStatus(a)]-order[ovEventStatus(b)]||(ovEventStatus(a)==='ended'?b.to.localeCompare(a.to):a.from.localeCompare(b.from)))[0];
   const linked=e?.workIds.map(id=>ovWorks.get(id)).find(w=>w?.collection&&w.show?.venueId===v.venueId);
   const match=linked||ovAll.find(w=>w.show?.venueId===v.venueId&&ovAvailable(w)&&w.collection)||
     ovAll.find(w=>w.collection?.venueId===v.venueId);
@@ -58,6 +60,7 @@ function ovFieldNote(v){
       <p>${esc(t(...match.collection.provenance))}</p>${match.show?esc(ovCity(match.show.city))+' · '+esc(ovHall(match.show))+' · ':''}${ovBadge(match)}</div>`:''}
     ${e?`<div><span class="ov-caption">${ovEventLabel(e)} · ${ovPeriod(e)}</span>
       <a href="#onview/events/${e.id}">${esc(t(...e.title))} →</a>
+      ${picked?`<p>${t('В приглашении','Walk selection')}${visit?' · '+ovDate(visit)+' · '+(ovOnDay(e,visit)?t('В программе. Уточните время.','Listed. Check the time.'):t('Сеанс не подтверждён.','Session unconfirmed.')):''}</p>`:''}
       <p>${esc(t(...e.description[0]))}</p></div>`:''}
     ${!match&&!e?`<p>${t('Программы с подтверждёнными датами пока нет. Сверьте время визита с площадкой.','No dated programme in this edition. Check visiting hours with the venue.')}</p>`:''}
   </div>`;
@@ -180,7 +183,13 @@ function ovFieldView(el){
       <div class="ow-row">${target?esc(ovVenueName(target)):''}</div>${s.route?ovTrailKey(s.route):''}`;
     $$('[data-ov-marker]',map).forEach(g=>g.onclick=()=>choose(g.dataset.ovMarker||''));
   }
+  /** @type {((key:string|null)=>void)|undefined} */
+  let syncTip;
+  /** @param {StorageEvent} event */
+  const syncProgress=event=>syncTip?.(event.key);
+  window.addEventListener('storage',syncProgress);
   function detail(){
+    syncTip=undefined;
     const panel=$('#ol-place',el);
     $$('[data-ol-step]',el).forEach(b=>{if(b instanceof HTMLButtonElement)b.disabled=local.length<2;});
     const v=target;
@@ -190,7 +199,7 @@ function ovFieldView(el){
       const ids=s.route.stops,idx=ids.indexOf(v.venueId);
       const legText=idx>0?t('От предыдущей пешком','Walk from previous')+' · '+ovLeg(OV_FOOT[ids[idx-1]][ids[idx]]):t('Место встречи','Meeting point');
       leg.innerHTML=`<span>${idx+1} / ${ids.length}</span><span>${legText}</span>`;
-      const key=ovTaskKey(ids,s.lensId),done=new Set(ovLocal(key).filter(i=>['0','1','2'].includes(i)));
+      const key=ovTaskKey(ids,s.lensId),done=ovObservations(key);
       const tasks=ovLens(s.lensId).prompts;
       // The final stop always has the last prompt. For two stops the first
       // has one and the last has two. Four stops leave the meeting point free.
@@ -203,19 +212,27 @@ function ovFieldView(el){
         return at===v.venueId?[i]:[];
       });
       tip.innerHTML=`<div class="ow-row"><span>${t('Наблюдения','Observations')}</span><output>${done.size} / 3</output></div>
+        ${s.guest&&s.lensId!==s.route.lensId?`<p class="ol-personal">${t('Личная линза. Отметки останутся в дневнике. В приглашении выбрана линза «','Personal lens. Marks stay in your journal. The invitation uses “')}${esc(t(...ovLens(s.route.lensId).name))}${t('».','”.')}</p>`:''}
         ${slots.map((at,i)=>at!==idx?'':`<button data-ol-task="${i}" aria-pressed="${done.has(String(i))}"><span>0${i+1}</span> ${esc(t(...tasks[i]))}</button>`).join('')}
         ${subset?.length?`<details class="ol-quiz"><summary>${t('Разобрать источник','Read the source')} · ${subset.length}</summary>${ovQuizMarkup(quiz,subset)}</details>`:''}
         ${idx+1<ids.length?`<button data-ol-next>${t('Дальше','Next')} · ${esc(ovVenueName(ovVenue(ids[idx+1])))} · ${ovLeg(OV_FOOT[v.venueId][ids[idx+1]])} →</button>`:
           `<a href="#onview/${s.guest?'join':'walk'}/${ovEncode(s.route)}">${t('К заданиям прогулки','Back to challenges')} →</a>`}`;
       $$('[data-ol-task]',tip).forEach(b=>b.onclick=()=>{
         const i=b.dataset.olTask||'0';
-        if(done.has(i))done.delete(i);else done.add(i);
-        if(!ovKeep(key,[...done]))notice.textContent=t('Прогресс сохранится до перезагрузки.','Progress lasts until reload.');
-        pressed(b,done.has(i));$('output',tip).textContent=done.size+' / 3';
+        if(!ovMark(key,i,b.getAttribute('aria-pressed')!=='true'))notice.textContent=t('Прогресс сохранится до перезагрузки.','Progress lasts until reload.');
+        syncTip?.(key);
       });
-      if(subset?.length)ovQuizBind(tip,quiz,ovWalkKey+'.quiz.'+routeId,()=>{
+      const quizKey=ovWalkKey+'.quiz.'+routeId;
+      const syncQuiz=subset?.length?ovQuizBind(tip,quiz,quizKey,()=>{
         notice.textContent=t('Ответы сохранятся до перезагрузки.','Answers last until reload.');
-      },()=>{});
+      },()=>{}):undefined;
+      syncTip=changed=>{
+        if(!changed||changed===quizKey)syncQuiz?.();
+        if(changed&&changed!==key)return;
+        const current=ovObservations(key);
+        $$('[data-ol-task]',tip).forEach(b=>pressed(b,current.has(b.dataset.olTask||'')));
+        $('output',tip).textContent=current.size+' / 3';
+      };
       const next=$('[data-ol-next]',tip);
       if(next)next.onclick=()=>{choose(ids[idx+1]);focusEl(slider);scrollToEl($('.ol-scope',el));};
     }
@@ -233,7 +250,7 @@ function ovFieldView(el){
       <div class="ol-links"><a href="#onview/${s.guest?'join':'walk'}/${ovEncode(p)}" >${s.route?t('К прогулке','Back to walk'):t('Собрать прогулку','Plan a walk')} →</a>
         <button disabled>${t('На улицу 1:1 · Chrono · скоро','Street 1:1 · Chrono · soon')}</button>
         <button disabled>${t('Виртуальный зал · скоро','Virtual gallery · soon')}</button></div>
-      ${s.route?'':ovExtendWalk(v.venueId)}${ovFieldNote(v)}
+      ${s.route?'':ovExtendWalk(v.venueId)}${ovFieldNote(v,s.route)}
     </article>`;
   }
   /** @param {string} id */
@@ -267,7 +284,7 @@ function ovFieldView(el){
   /** @param {string} lensId */
   function changeLens(lensId){
     if(s.route&&!s.guest)s.route.lensId=lensId;
-    else if(s.lensId!==lensId)s.target='';
+    else if(!s.route&&s.lensId!==lensId)s.target='';
     s.lensId=lensId;
     if(!accuracy)origin=site();
     populate();
@@ -409,6 +426,7 @@ function ovFieldView(el){
     alive=false;suspend();observer.disconnect();
     document.removeEventListener('visibilitychange',visibility);
     window.removeEventListener('pagehide',suspend);
+    window.removeEventListener('storage',syncProgress);
     s.stop=undefined;
   };
 }
