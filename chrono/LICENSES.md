@@ -8,18 +8,18 @@
 | Что | Версия | Лицензия | Где условие выполнено |
 | --- | --- | --- | --- |
 | three.js | 0.187.0 | MIT | текст лицензии — в начале собранной страницы и в `licenses/three-MIT.txt` |
-| Cormorant Garamond (через `@fontsource/cormorant-garamond`) | 5.3.0 | SIL OFL 1.1 | авторство и лицензия — в самих файлах шрифта; `licenses/cormorant-garamond-OFL.txt` |
-| Manrope (через `@fontsource-variable/manrope`) | 5.3.0 | SIL OFL 1.1 | то же; `licenses/manrope-OFL.txt` |
-| JetBrains Mono (через `@fontsource-variable/jetbrains-mono`) | 5.3.0 | SIL OFL 1.1 | то же; `licenses/jetbrains-mono-OFL.txt` |
+| Cormorant Garamond (через `@fontsource/cormorant-garamond`) | 5.3.0 | SIL OFL 1.1 | авторство и лицензия — в самих файлах шрифта; файлы WOFF2 и текст `cormorant-garamond-OFL.txt` лежат рядом со страницей (`assets/`); копия — `licenses/` |
+| Manrope (через `@fontsource-variable/manrope`) | 5.3.0 | SIL OFL 1.1 | то же; `assets/manrope-OFL.txt` |
+| JetBrains Mono (через `@fontsource-variable/jetbrains-mono`) | 5.3.0 | SIL OFL 1.1 | то же; `assets/jetbrains-mono-OFL.txt` |
 
-В страницу попадают только кириллические и латинские начертания, которые она использует; шрифты встроены, наружу страница
-не обращается.
+Рядом со страницей лежат только кириллические и латинские начертания, которые она использует; браузер читает файл начертания,
+когда экрану нужен его знак (`unicode-range`). Наружу страница не обращается.
 
 ## Данные и изображения
 
 | Что | Откуда | Условия |
 | --- | --- | --- |
-| Рельеф и крупные плитки (`docs/img/relief/`) | Natural Earth II и серый рельеф Natural Earth | общественное достояние |
+| Рельеф и крупные плитки (`docs/img/relief/`, и нарезанная из них пирамида глобуса `globe/`, `tools/globe_tiles.py`) | Natural Earth II и серый рельеф Natural Earth | общественное достояние |
 | Реки и береговая линия | Natural Earth, векторные данные | общественное достояние |
 | Числа Великой армии | Ш. Ж. Минар, «Carte figurative…», Париж, 1869 | общественное достояние |
 | Оцифровка карты Минара (`data/research/v38/minard/*.csv`) | пакет R HistData (М. Френдли); исходный файл — Л. Уилкинсон, «The Grammar of Graphics» | пакет распространяется под GPL-2 \| GPL-3 |

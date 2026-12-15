@@ -7,9 +7,12 @@
    drawn to its dimensions beside its counterpart, a battle with its hours. Pages link to one another and to the globe: show a
    place, follow a person or a column, go down onto a field, go to a day of the film. A page has its own address (#p-kutuzov), so
    a link to it can be sent. On a wide screen the room stands at the right and the globe keeps answering at the left; on a phone
-   it takes the screen. Nothing is typed here that is not read from the cartridge. */
+   it takes the screen. Nothing is typed here that is not read from the cartridge. The room is a part of its own, with its styles:
+   the first frame does not wait for it (main.ts reads it on first use or when the browser is idle; roomdoor.ts answers the
+   address and the pins before it comes). */
 import { formatDual, formatMonths, isoToJdn, jdnToIso } from '../core/calendar';
 import type { EraIndex } from '../core/era';
+import { SHELF_NAMES, type ShelfName } from '../core/shelves';
 import type { Frame } from '../core/frame';
 import type { PinSpec } from '../globe/pins';
 import type {
@@ -17,12 +20,14 @@ import type {
   StrengthFigure, SynchronyNode, TacticalBattle, UniformPlate, UniformPartName,
 } from '../types/chronoglobe';
 import { uniformSvg, weaponSvg } from './drawings';
+import { type IndexKind, type Route, hashOf, pinsOf, routeOfHash } from './roomdoor';
+export type { Route } from './roomdoor';
+import { lifeText } from './lifetext';
+import { sourceButton } from './source';
+import './styles/room.css';
 
-type IndexKind = 'home' | 'people' | 'forces' | 'weapons' | 'uniforms' | 'docs' | 'battles' | 'chronicle' | 'sources' | 'textbook' | 'articles' | 'archive';
-export type Route =
-  | { kind: 'day'; region?: string; lens?: Lens | 'all' } | { kind: 'doc'; id: string } | { kind: 'person'; id: string } | { kind: 'unit'; id: string }
-  | { kind: 'weapon'; id: string; with?: string } | { kind: 'uniform'; id: string; with?: string } | { kind: 'battle'; id: string }
-  | { kind: 'event'; id: string } | { kind: 'index'; what: IndexKind } | { kind: 'exam' };
+
+
 /** What the room may ask of the globe and the film. */
 export interface RoomActions {
   glance(lat: number, lng: number): void;
@@ -37,6 +42,10 @@ export interface RoomActions {
   route(points: { lat: number; lng: number }[] | null): void;
   /** Down onto a battlefield at an hour. */
   battle(id: string, time?: string): void;
+  /** 2.3 — a lesson on the ground: the battle, the hour, whose eyes */
+  ground?(battleId: string, time: string, eyes: string): void;
+  /** where the page's archive copies are */
+  textures?: string;
 }
 
 const LENSES: readonly Lens[] = ['geopolitics', 'literature', 'arts', 'everyday'];
@@ -75,11 +84,11 @@ const PART_NAME: Record<UniformPartName, string> = {
 };
 /* five shelves, one row: what is happening now, the school's textbook and programme, the scholars, the archive, the atlas of everything */
 const SECTIONS: [IndexKind | 'day', string][] = [
-  ['day', 'Сейчас'], ['textbook', 'Учебник'], ['articles', 'Статьи'], ['archive', 'Архив'], ['home', 'Атлас'],
+  ['day', 'Сейчас'], ['lessons', 'Уроки'], ['textbook', 'Учебник'], ['articles', 'Статьи'], ['archive', 'Архив'], ['home', 'Атлас'],
 ];
 const SHELF_NAME: Partial<Record<IndexKind, string>> = {
   home: 'Атлас', people: 'Люди', forces: 'Войска', weapons: 'Оружие', uniforms: 'Мундиры', battles: 'Сражения', chronicle: 'Хроника',
-  docs: 'Документы', sources: 'Источники', textbook: 'Учебник', articles: 'Статьи', archive: 'Архив',
+  docs: 'Документы', sources: 'Источники', textbook: 'Учебник', articles: 'Статьи', archive: 'Архив', lessons: 'Уроки',
 };
 const MAX_TABS = 6;
 const TABS_KEY = 'cg-room-tabs';
@@ -95,30 +104,8 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text?: stri
 export function sentences(...parts: string[]): string {
   return parts.map((p) => p.trim()).filter(Boolean).map((p) => p.charAt(0).toUpperCase() + p.slice(1)).map((p) => (/[.!?…]$/.test(p) ? p : `${p}.`)).join(' ');
 }
+const LOC_NAME: Record<string, string> = { point: 'точка', quarter: 'квартал', district: 'часть города', city: 'город целиком', unknown: 'неизвестно' };
 const thousands = (n: number): string => n.toLocaleString('ru-RU').replace(/ /g, ' ');
-
-/* a page's address: one letter and the id, the only kind of fragment an artifact keeps */
-function hashOf(r: Route): string {
-  switch (r.kind) {
-    case 'day': return 'v'; case 'exam': return 'x'; case 'doc': return `n-${r.id}`; case 'person': return `p-${r.id}`; case 'unit': return `u-${r.id}`;
-    case 'weapon': return `w-${r.id}`; case 'uniform': return `f-${r.id}`; case 'battle': return `b-${r.id}`; case 'event': return `e-${r.id}`;
-    case 'index': return `i-${r.what}`;
-  }
-}
-export function routeOfHash(hash: string): Route | null {
-  const h = hash.replace(/^#/, '');
-  if (h === 'v') return { kind: 'day' };
-  if (h === 'x') return { kind: 'exam' };
-  const m = /^([nupwfbei])-(.+)$/.exec(h);
-  if (!m) return null;
-  const id = m[2]!;
-  switch (m[1]) {
-    case 'n': return { kind: 'doc', id }; case 'p': return { kind: 'person', id }; case 'u': return { kind: 'unit', id }; case 'w': return { kind: 'weapon', id };
-    case 'f': return { kind: 'uniform', id }; case 'b': return { kind: 'battle', id }; case 'e': return { kind: 'event', id };
-    case 'i': return { kind: 'index', what: id as IndexKind };
-  }
-  return null;
-}
 
 export class Room {
   private readonly panel = el('aside', 'cg-panel cg-room');
@@ -134,11 +121,13 @@ export class Room {
   private cur = 0;
   private readonly strip = el('div', 'cg-r-tabs');
   private chapter = -1; private key = -1; private day = 0;
-  private opener: HTMLElement | null = null;
   private refs: Map<string, number> | null = null;
-  private readonly narrow = matchMedia('(max-width:760px),(max-aspect-ratio:4/5)');
+  /** Told whenever the room opens, closes or turns to another page: the main window's strip marks its tab (ui/dock.ts). */
+  onState: (open: boolean, route: Route) => void = () => {};
 
-  constructor(private readonly host: HTMLElement, private readonly button: HTMLButtonElement, private readonly ix: EraIndex, private readonly act: RoomActions) {
+  /** `button`: the tab «В это же время», which carries the count of the moment's documents. The main window opens and closes
+   *  the room (its tabs and its one sheet, ui/dock.ts); the room frames nothing itself. */
+  constructor(host: HTMLElement, private readonly button: HTMLButtonElement, private readonly ix: EraIndex, private readonly act: RoomActions) {
     this.panel.hidden = true;
     this.panel.setAttribute('role', 'complementary'); this.panel.setAttribute('aria-label', 'Читальный зал эпохи');
     this.backBtn.type = 'button'; this.close.type = 'button';
@@ -151,8 +140,6 @@ export class Room {
     this.panel.append(head, this.body);
     host.append(this.panel);
     button.append(this.count);
-    button.setAttribute('aria-expanded', 'false');
-    button.addEventListener('click', () => this.toggle(undefined, button, { kind: 'day' }));
     this.close.addEventListener('click', () => this.toggle(false));
     this.backBtn.addEventListener('click', () => this.back());
     /* a link inside the room: the address changes, the page is drawn here */
@@ -169,24 +156,22 @@ export class Room {
       else if (e.key === 'Backspace' && this.open && this.history.length) { this.back(); e.preventDefault(); }
       else if (e.key === 's' || e.key === 'S' || e.key === 'ы' || e.key === 'Ы') { this.toggle(undefined, button, { kind: 'day' }); e.preventDefault(); }
     });
-    addEventListener('resize', () => this.sizeChanged());
   }
 
   get open(): boolean { return !this.panel.hidden; }
+  /** The room's own panel, for the main window to frame as its sheet. */
+  get element(): HTMLElement { return this.panel; }
   /** The room's box, for the names on the globe to keep clear of. */
   get rect(): DOMRect | null { return this.open ? this.panel.getBoundingClientRect() : null; }
 
-  toggle(on: boolean = !this.open, opener?: HTMLElement, route?: Route): void {
-    if (opener) this.opener = opener;
+  /** Opens or closes the room; `opener` stays in the signature for the callers that name the door they came by. */
+  toggle(on: boolean = !this.open, _opener?: HTMLElement, route?: Route): void {
     if (on && route && (!this.open || hashOf(route) !== hashOf(this.route))) { this.history = []; this.place(route); }
     if (on === this.open) { if (on) this.render(); return; }
     this.panel.hidden = !on;
-    this.button.setAttribute('aria-expanded', String(on));
-    this.button.classList.toggle('cg-link-on', on && this.route.kind === 'day');
     this.act.touched();
-    if (on) { this.render(); this.close.focus({ preventScroll: true }); }
-    else { this.history = []; this.act.route(null); this.opener?.focus({ preventScroll: true }); this.setHash(null); }
-    this.sizeChanged();
+    if (on) this.render();
+    else { this.history = []; this.act.route(null); this.setHash(null); this.onState(false, this.route); }
     this.sendPins();
   }
   /** Opens a page, remembering the one it came from. */
@@ -272,12 +257,15 @@ export class Room {
 
   /** Follows the film: another chapter brings another day's page; the day moves the mark of «now». */
   update(frame: Frame): void {
+    /* the day's page follows the date (a day is its Julian number with the hour as a fraction: the date is its whole part) */
+    const date = Math.floor(frame.day) !== Math.floor(this.day);
     this.day = frame.day;
+    if (date && this.open && this.route.kind === 'day' && frame.chapterIndex === this.chapter && frame.key.index === this.key) this.render();
     if (frame.chapterIndex !== this.chapter) {
       this.chapter = frame.chapterIndex; this.key = -1;
-      const n = this.ix.nodesOf(this.chapter).length;
+      const n = this.ix.gridOf(this.chapter).length;
       this.count.textContent = n ? String(n) : '';
-      this.button.classList.toggle('cg-link-empty', n === 0);
+      this.button.classList.toggle('cg-dt-empty', n === 0);
       this.sendPins();
       if (this.open && this.route.kind === 'day') this.render();
     }
@@ -294,28 +282,21 @@ export class Room {
   }
 
   private sendPins(): void {
-    const by = new Map<string, number>();
-    for (const n of this.ix.nodesOf(this.chapter)) by.set(n.regionId, (by.get(n.regionId) ?? 0) + 1);
-    const specs: PinSpec[] = [];
-    for (const r of this.ix.regions) {
-      const count = by.get(r.id), place = this.ix.regionPlace(r.id, this.chapter);
-      if (count && place) specs.push({ id: r.id, name: r.name, count, lat: place.coord.lat, lng: place.coord.lng });
-    }
-    this.act.pins(specs, this.open && this.route.kind === 'day' ? this.route.region ?? null : null);
-  }
-
-  private sizeChanged(): void {
-    if (!this.open) { this.host.classList.remove('cg-open-panel', 'cg-open-sheet'); this.host.style.removeProperty('--panel'); this.act.inset(0, 0); return; }
-    this.host.classList.toggle('cg-open-panel', !this.narrow.matches);
-    this.host.classList.toggle('cg-open-sheet', this.narrow.matches);
-    const r = this.panel.getBoundingClientRect();
-    this.host.style.setProperty('--panel', this.narrow.matches ? '0px' : `${r.width.toFixed(0)}px`);
-    if (this.narrow.matches) this.act.inset(0, r.height); else this.act.inset(r.width, 0);
+    this.act.pins(pinsOf(this.ix, this.chapter), this.open && this.route.kind === 'day' ? this.route.region ?? null : null);
   }
 
   /* ───────── drawing a page ───────── */
   private render(): void {
     const r = this.route;
+    /* the records of a page stand on the cartridge's shelves (core/shelves.ts): the shelves its page and its open tabs need are read
+       first, with one line in the page meanwhile */
+    const want = [...new Set([r, ...this.tabs].flatMap(shelvesOf))];
+    if (!this.ix.has(...want)) {
+      this.body.replaceChildren(el('p', 'cg-r-wait', 'Загружается…'));
+      this.ix.need(...want).then(() => { if (this.route === r && this.open) this.render(); })
+        .catch(() => { if (this.route === r) this.body.replaceChildren(el('p', 'cg-r-wait', 'Страница не загрузилась: проверьте соединение и откройте её снова.')); });
+      return;
+    }
     this.backBtn.hidden = !this.history.length;
     this.nav.replaceChildren();
     this.drawTabs();
@@ -343,8 +324,8 @@ export class Room {
       case 'index': this.pageIndex(r.what); break;
     }
     this.setHash(r);
-    this.button.classList.toggle('cg-link-on', r.kind === 'day');
     this.sendPins();
+    this.onState(true, r);
   }
 
   private link(text: string, r: Route, cls = 'cg-a'): HTMLAnchorElement {
@@ -376,6 +357,9 @@ export class Room {
     return m;
   }
   private source(p: Provenance, full = false): HTMLElement {
+    /* under a line of the story: one touch, unfolding under it (решение автора проекта 8 декабря 2026 г.); the full lines stand
+       only in a page's own «Источники» */
+    if (!full) { const line = el('p', 'cg-card-src'); line.append(sourceButton(this.ix, { provenance: [p] })); return line; }
     const s = this.ix.provenance(p), line = el('p', 'cg-card-src');
     line.append(el('b', '', SOURCE_NAME[s.source_type]), document.createTextNode(sentences(s.author_or_institution, s.title, s.citation_detail)), this.mark(s.certainty));
     if (full && s.url) { const a = el('a', 'cg-a cg-r-out', 'Где прочитано'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; line.append(a); }
@@ -393,7 +377,7 @@ export class Room {
   private pageDay(regionId: string | undefined, lens: Lens | 'all'): void {
     const chapter = this.ix.chapters[this.chapter];
     if (!chapter) return;
-    const iso = jdnToIso(Math.floor(this.day + 0.5)), beat = this.ix.beats[Math.max(0, this.key)];
+    const iso = jdnToIso(Math.floor(this.day)), beat = this.ix.beats[Math.max(0, this.key)];
     const weekday = WEEKDAY[new Date(`${iso}T12:00:00Z`).getUTCDay()]!;
     this.head('В это же время', formatDual(iso, undefined, ' г.', this.ix.dual), `${beat?.what ?? chapter.title} · ${weekday}`);
     /* who was where on this day, what was fought, and the field to go down onto */
@@ -409,7 +393,7 @@ export class Room {
       }
       here.append(ul);
     }
-    const d = Math.floor(this.day + 0.5);
+    const d = Math.floor(this.day);
     const fights = this.ix.chronicle.filter((e) => (e.kind === 'battle' || e.kind === 'combat' || e.kind === 'siege') && isoToJdn(e.date.start) <= d && isoToJdn(e.date.end ?? e.date.start) >= d - 1);
     if (fights.length) {
       here.append(el('h2', '', 'Бои этих дней'));
@@ -417,7 +401,7 @@ export class Room {
       for (const e of fights) { const li = el('li', ''); li.append(this.link(e.title, { kind: 'event', id: e.id }), el('span', '', e.place?.name ?? '')); ul.append(li); }
       here.append(ul);
     }
-    const field = [...this.ix.battles.values()].find((b) => b.chapterId === chapter.id);
+    const field = [...this.ix.fields.values()].find((b) => b.chapterId === chapter.id);
     if (field) here.append(this.action(`Спуститься на поле: ${field.name}`, () => this.act.battle(field.id), 'cg-r-cta'));
     if (here.childElementCount) this.body.append(here);
 
@@ -452,7 +436,7 @@ export class Room {
   /** One line of the day's page: date, kind, headline, the first words, who to whom. Opens the document. */
   private item(n: SynchronyNode): HTMLElement {
     const a = this.link('', { kind: 'doc', id: n.id }, `cg-r-item cg-r-item-${n.kind}`);
-    const now = Math.floor(this.day + 0.5), from = isoToJdn(n.date.start), to = isoToJdn(n.date.end ?? n.date.start);
+    const now = Math.floor(this.day), from = isoToJdn(n.date.start), to = isoToJdn(n.date.end ?? n.date.start);
     if (!n.later && now >= from - 1 && now <= to + 1) a.classList.add('cg-r-now-item');
     a.append(el('span', 'cg-r-meta', `${this.whenOf(n)} · ${KIND_NAME[n.kind]} · ${FORM_NAME[n.form]}`), el('b', 'cg-r-hl', n.headline));
     const words = n.excerpt ? (n.excerpt.translation?.text ?? n.excerpt.text) : n.context;
@@ -523,12 +507,19 @@ export class Room {
     const p = this.ix.people.get(id);
     if (!p) return this.missing();
     this.head(this.side(p.side), p.name, [p.nameOriginal, p.rank].filter(Boolean).join(' · ') || undefined);
-    const life = [p.born && `род. ${p.born}`, p.died && `ум. ${p.died}`].filter(Boolean).join(' — ');
-    if (life) this.body.append(el('p', 'cg-r-life', life));
+    const life = [p.born && `род. ${lifeText(p.born)}`, p.died && `ум. ${lifeText(p.died)}`].filter(Boolean).join(' — ');
+    if (life) {
+      const row = el('p', 'cg-r-life', life);
+      /* the dates as the research reads them, with where they were read and where sources part: behind «Источник» */
+      if (lifeText(p.born ?? '') !== (p.born ?? '') || lifeText(p.died ?? '') !== (p.died ?? '')) {
+        row.append(' ', sourceButton(this.ix, { about: p.name, provenance: [p.roleProvenance], note: [p.born && `Рождение: ${p.born}.`, p.died && `Смерть: ${p.died}.`].filter(Boolean).join(' ') }));
+      }
+      this.body.append(row);
+    }
     const fix = this.ix.personAt(p.id, this.day);
     const acts = el('div', 'cg-r-acts');
     if (fix) {
-      this.body.append(el('p', 'cg-r-nowline', `${formatDual(jdnToIso(Math.floor(this.day + 0.5)), undefined, '', this.ix.dual)}: ${fix.moving ? `в пути — ${fix.stop.place.name} → ${fix.next?.place.name ?? ''}` : `${fix.stop.place.name}, ${fix.stop.what}`}`));
+      this.body.append(el('p', 'cg-r-nowline', `${formatDual(jdnToIso(Math.floor(this.day)), undefined, '', this.ix.dual)}: ${fix.moving ? `в пути — ${fix.stop.place.name} → ${fix.next?.place.name ?? ''}` : `${fix.stop.place.name}, ${fix.stop.what}`}`));
     }
     if (p.stops?.length) {
       acts.append(this.action('Следовать за ним', () => this.act.follow({ kind: 'person', id: p.id }), 'cg-r-cta'));
@@ -911,6 +902,7 @@ export class Room {
         });
         return;
       }
+      case 'lessons': { this.pageLessons(); return; }
       case 'archive': {
         this.head('Архив', 'Документы, свидетели, карты, образы', 'Подлинные тексты эпохи — с изданием и страницей; карты и планы, по которым поставлено поле; полотна и гравюры с музейным титром.');
         const kinds: [EvidenceKind, string][] = [['official', 'Документы эпохи: приказы, донесения, манифесты'], ['witness', 'Свидетели: письма, дневники, воспоминания'], ['reflection', 'Отклики: стихи, проза, гравюры']];
@@ -1060,6 +1052,75 @@ export class Room {
     }
   }
   /** A book, an article or a museum's record, as one line of a shelf: who, what, how often the screen leans on it, and the way to it. */
+  /* ───────── 2.3: lessons ───────── */
+  private pageLessons(): void {
+    const pkg = this.ix.pkg, sheets = pkg.archive ?? [], fires = pkg.fires ?? [];
+    this.head('Уроки', 'Урок за три минуты', 'Вид с земли → другой взгляд в тот же час → оригинал → вывод учеников. Каждая строка — с изданием и страницей.');
+    for (const l of pkg.lessons ?? []) {
+      const s = this.section(l.title, 'cg-r-lesson');
+      const q = el('div', 'cg-r-lq');
+      q.append(el('p', '', `Средняя школа: ${l.questions.middle}`), el('p', '', `Старшие классы: ${l.questions.senior}`));
+      if (l.kind === 'ground' && l.battleId) {
+        const time = l.minute ?? '10:00';
+        s.append(el('p', 'cg-r-sub', `Бородино, ${time}: встаньте на землю и смените взгляд — час останется тем же.`));
+        const row = el('div', 'cg-r-acts');
+        for (const p of l.perspectives ?? []) row.append(this.action(p.label, () => this.act.ground?.(l.battleId!, time, p.id)));
+        s.append(row, q);
+      } else {
+        s.append(q);
+        const pts: { lat: number; lng: number }[] = [];
+        const ol = el('ol', 'cg-r-steps');
+        for (const st of l.steps ?? []) {
+          const li = el('li');
+          const node = st.nodeId ? pkg.synchrony.find((n) => n.id === st.nodeId) : undefined;
+          const f = st.fireId ? fires.find((x) => x.id === st.fireId) : undefined;
+          if (node) {
+            li.append(el('span', 'cg-r-meta', `${this.dateText(node.date)} · ${node.place?.name ?? ''}`), el('b', 'cg-r-hl', st.title));
+            if (node.excerpt) li.append(el('q', 'cg-r-lede', node.excerpt.text));
+            const src = this.ix.provenance(node.provenance);
+            li.append(el('span', 'cg-r-by', `${node.excerpt?.speaker ?? ''} · ${src.title}, ${src.citation_detail} · ${src.certainty}`));
+            if (node.place?.coord) pts.push(node.place.coord);
+            const go = this.link('Открыть запись', { kind: 'doc', id: node.id }); li.append(go);
+          } else if (f) {
+            li.append(el('span', 'cg-r-meta', `${f.when.label} · ${f.kind === 'observation' ? 'наблюдение огня' : 'итоговый учёт'} · локализация: ${LOC_NAME[f.localisation]}`), el('b', 'cg-r-hl', st.title));
+            li.append(el('q', 'cg-r-lede', f.observed));
+            if (f.observer) { li.append(el('span', 'cg-r-by', `Откуда видел: ${f.observer.name}; ${f.observer.placed}`)); pts.push(f.observer.coord); }
+            if (f.note) li.append(el('span', 'cg-r-by', f.note));
+            const src = this.ix.provenance(f.provenance);
+            li.append(el('span', 'cg-r-by', `${src.author_or_institution ? `${src.author_or_institution}. ` : ''}${src.title}, ${src.citation_detail} · ${src.certainty}`));
+          }
+          if (st.note) li.append(el('p', 'cg-r-note', st.note));
+          ol.append(li);
+        }
+        if (pts.length > 1) s.append(this.action('Показать путь на глобусе', () => this.act.route(pts)));
+        s.append(ol);
+        if (l.map) {
+          const m = el('div', 'cg-r-map');
+          m.append(el('h3', '', `Оригинал: ${l.map.title}`));
+          for (const c of l.map.copies) {
+            const a = el('a', 'cg-a', `${c.holder}${c.callNumber ? `, шифр ${c.callNumber}` : ''}`) as HTMLAnchorElement;
+            a.href = c.url; a.target = '_blank'; a.rel = 'noopener';
+            const p = el('p', ''); p.append(a, el('span', 'cg-r-by', ` — ${c.note}`)); m.append(p);
+          }
+          if (l.map.status) m.append(el('p', 'cg-r-note', l.map.status));
+          const tasks = el('ol', ''); for (const t of l.map.legendTasks) tasks.append(el('li', '', t));
+          m.append(el('p', 'cg-r-meta', 'Чтение легенды'), tasks);
+          s.append(m);
+        }
+      }
+      for (const id of l.archive ?? []) {
+        const a = sheets.find((x) => x.id === id);
+        if (!a) continue;
+        const fig = el('figure', 'cg-r-sheet');
+        const img = el('img') as HTMLImageElement; img.src = `${this.act.textures ?? 'tex/'}${a.file}`; img.alt = `${a.title}, ${a.date}`; img.loading = 'lazy';
+        const cap = el('figcaption');
+        const card = el('a', 'cg-a', 'Карточка предмета') as HTMLAnchorElement; card.href = a.itemUrl; card.target = '_blank'; card.rel = 'noopener';
+        cap.append(el('b', '', a.title), el('span', 'cg-r-meta', a.shot), el('span', 'cg-r-by', `${a.creator}, ${a.date} · ${a.institution} · ${a.callNumber} · ${a.rights}`), card);
+        fig.append(img, cap); s.append(fig);
+      }
+    }
+  }
+
   private sourceRow(x: (typeof this.ix.pkg.sources)[number], refs: number): HTMLElement {
     const p = el('p', 'cg-card-src cg-r-srcrow');
     p.append(el('b', '', x.authorOrInstitution), document.createTextNode(` ${sentences(x.title)}${refs ? ` Ссылок на экране: ${refs}.` : ''}`));
@@ -1084,11 +1145,15 @@ export class Room {
 }
 
 /** Which of the five shelves a page belongs to. */
+/** The shelves a page reads: the day and a document — the grid and the people; any other page may name anything. */
+function shelvesOf(r: Route): ShelfName[] {
+  return r.kind === 'day' || r.kind === 'doc' ? ['synchrony', 'people'] : SHELF_NAMES;
+}
 function sectionOf(r: Route): IndexKind | 'day' | null {
   switch (r.kind) {
     case 'person': case 'unit': case 'weapon': case 'uniform': case 'battle': case 'event': return 'home';
     case 'doc': return 'archive'; case 'exam': return 'textbook'; case 'day': return 'day';
-    case 'index': return r.what === 'docs' ? 'archive' : r.what === 'sources' ? 'articles' : r.what === 'textbook' || r.what === 'articles' || r.what === 'archive' ? r.what : 'home';
+    case 'index': return r.what === 'docs' ? 'archive' : r.what === 'sources' ? 'articles' : r.what === 'textbook' || r.what === 'articles' || r.what === 'archive' || r.what === 'lessons' ? r.what : 'home';
   }
 }
 const FAMILY: Record<EquipmentItem['kind'], string> = {

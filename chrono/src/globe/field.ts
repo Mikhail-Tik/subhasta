@@ -13,7 +13,10 @@ import * as THREE from 'three';
 import type { EraIndex } from '../core/era';
 import { battleClock, unitsAt } from '../core/battle';
 import { llToVec } from '../core/math';
+import { readTactics, type Tactics } from '../core/tactics';
 import type { BattleUnit, FieldFeature, TacticalBattle } from '../types/chronoglobe';
+import { planTactics } from './plantactics';
+import { tacticsSvg } from './tactics';
 import { PALETTE } from './tokens';
 
 const KM_LAT = 110.57;
@@ -39,10 +42,12 @@ export class Field {
   battle: TacticalBattle | null = null;
   private readonly v = new THREE.Vector3();
   private shown = '';
+  private tactics: Tactics | null = null;
   private facing: Pt = [-1, 0];
   private faceAngle = Math.PI;
 
-  constructor(host: HTMLElement, private readonly ix: EraIndex, private readonly pick: (u: BattleUnit, b: TacticalBattle) => void) {
+  /** `slot`: the place among the globe's titles the plan takes (the stage keeps it from the start, so the order of the layers holds). */
+  constructor(slot: ChildNode, private readonly ix: EraIndex, private readonly pick: (u: BattleUnit, b: TacticalBattle) => void) {
     const e = this.element;
     e.setAttribute('class', 'cg-field');
     e.setAttribute('aria-hidden', 'true');
@@ -53,13 +58,14 @@ export class Field {
       const u = b.units.find((x) => x.id === g.getAttribute('data-unit'));
       if (u) this.pick(u, b);
     });
-    host.append(e);
+    slot.replaceWith(e);
   }
 
   /** Lays the plan of a battle over the globe (or takes it away). */
   set(battle: TacticalBattle | null): void {
     if (this.battle?.id === battle?.id) return;
     this.battle = battle;
+    this.tactics = null;
     this.shown = '';
     this.element.replaceChildren();
     if (!battle) return;
@@ -127,6 +133,10 @@ export class Field {
     const taken: Rect[] = [];
     if (s0 && s2) taken.push({ x: Math.min(s0[0], s2[0]) - 6, y: Math.min(s0[1], s2[1]) - 20, w: Math.abs(s2[0] - s0[0]) + 40, h: 26 });
     if (n0) taken.push({ x: n0[0] - 16, y: n0[1] - 44, w: 32, h: 52 });
+    /* «Тактика сверху» takes its room before the names of the ground: while it is on, its texts come first */
+    const colourOf = (side: string): string => hex(PALETTE[this.ix.pkg.factions.find((s) => s.id === side)?.color ?? 'parchment']);
+    const tac = planTactics.on ? tacticsSvg(this.tactics ??= readTactics(b, this.ix), { project: ll, colour: colourOf, minutes, focus: planTactics.focus }, taken) : null;
+    if (tac) taken.push(...tac.boxes);
     const names: string[] = [];
     for (const f of features) out.push(this.feature(f, ll, km));
     for (const f of features) {
@@ -136,10 +146,12 @@ export class Field {
       const water = f.kind === 'river' || f.kind === 'stream', work = f.kind === 'redoubt' || f.kind === 'fleche' || f.kind === 'battery';
       const size = f.kind === 'town' ? 16 : work ? 10 : 13.5;
       const tw = f.name.length * size * (work ? 0.62 : 0.46), dx = work ? km * 0.13 + 4 : km * 0.2 + 5;
-      const box = { x: p[0] + dx, y: p[1] - size * 0.6, w: tw, h: size * 1.2 };
-      if (taken.some((r) => hits(r, box))) continue;
+      /* a name that would run off the right edge stands to the left of its place; one that fits neither way is not written */
+      const left = p[0] + dx + tw > w - 4;
+      const box = { x: left ? p[0] - dx - tw : p[0] + dx, y: p[1] - size * 0.6, w: tw, h: size * 1.2 };
+      if (box.x < 4 || box.x + box.w > w - 4 || taken.some((r) => hits(r, box))) continue;
       taken.push(box);
-      names.push(`<text class="cg-f-name ${water ? 'cg-f-water' : work ? 'cg-f-work' : ''}" x="${f1(p[0] + dx)}" y="${f1(p[1])}" style="font-size:${size}px">${esc(f.name)}</text>`);
+      names.push(`<text class="cg-f-name ${water ? 'cg-f-water' : work ? 'cg-f-work' : ''}"${left ? ' text-anchor="end"' : ''} x="${f1(left ? p[0] - dx : p[0] + dx)}" y="${f1(p[1])}" style="font-size:${size}px">${esc(f.name)}</text>`);
     }
 
     /* the units at this hour: where the sources put them, the road they came by, an arrow to the next place */
@@ -153,9 +165,10 @@ export class Field {
       units.push({ u: x.u, p, trail, next: x.next ? ll(x.next.lat, x.next.lng) : null, back: x.back, state: x.state, stale: x.stale });
     }
     units.sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
-    const colourOf = (side: string): string => hex(PALETTE[this.ix.pkg.factions.find((s) => s.id === side)?.color ?? 'parchment']);
     for (const x of units) {
       const col = colourOf(x.u.side);
+      /* under «Тактика сверху» the layer's own numbered arrows stand in for the road and the next step of each unit */
+      if (planTactics.on) continue;
       if (x.trail.length) out.push(`<path class="cg-f-trail" d="${path([...x.trail, x.p])}" stroke="${col}"/>`);
       if (x.next && Math.hypot(x.next[0] - x.p[0], x.next[1] - x.p[1]) > 14) out.push(this.arrow(x.p, x.next, col, x.back));
     }
@@ -210,7 +223,8 @@ export class Field {
     /* the names of the units: beside the block where there is room, the biggest first; a name with no room is left to the touch */
     const labels: string[] = [];
     const room = [...taken, ...busy, ...blocks];
-    for (const [i, x] of units.entries()) {
+    /* under «Тактика сверху» the names step back (a touch still names a block): the sheet says one thing at a time */
+    for (const [i, x] of planTactics.on ? [] : units.entries()) {
       const r = blocks[i]!, text = x.u.name.length > 42 ? `${x.u.name.slice(0, 41)}…` : x.u.name, tw = text.length * 6.45 + 6, th = 13;
       const my = r.y + r.h / 2, mx = r.x + r.w / 2;
       const tries: [number, number, 'start' | 'end' | 'middle'][] = [[r.x + r.w + 5, my, 'start'], [r.x - 5, my, 'end'], [mx, r.y + r.h + 9, 'middle'], [mx, r.y - 8, 'middle']];
@@ -234,7 +248,7 @@ export class Field {
       out.push(`<path class="cg-f-north" d="M${f1(n0[0] - Math.sin(a) * 5)} ${f1(n0[1] + Math.cos(a) * 5)}L${f1(tip[0])} ${f1(tip[1])}L${f1(n0[0] + Math.sin(a) * 5)} ${f1(n0[1] - Math.cos(a) * 5)}Z"/>`
         + `<text class="cg-f-km" x="${f1(tip[0] + Math.cos(a) * 9)}" y="${f1(tip[1] + Math.sin(a) * 9 + 4)}" text-anchor="middle">С</text>`);
     }
-    const svg = out.join('') + marks.join('') + names.join('') + labels.join('') + flags.join('');
+    const svg = out.join('') + marks.join('') + (tac?.svg ?? '') + names.join('') + labels.join('') + flags.join('');
     if (svg !== this.shown) { this.element.innerHTML = svg; this.shown = svg; }
     this.element.style.opacity = opacity.toFixed(3);
   }
@@ -274,6 +288,12 @@ export class Field {
         return `<path d="${t.join('')}" stroke="${INK}" stroke-opacity=".45" stroke-width="1"/>`;
       }
       case 'village': case 'town': {
+        /* a town drawn by its outline is its wall (Smolensk, 1595–1602): a dark rampart line with the teeth of its crenellation */
+        if (f.kind === 'town' && line.length >= 3) {
+          const wd = Math.max(2.2, km * 0.022);
+          return `<path d="${d}" fill="${INK}" fill-opacity=".06" stroke="${INK}" stroke-width="${f1(wd * 1.7)}" stroke-linejoin="round"/>`
+            + `<path d="${d}" fill="none" stroke="${PAPER}" stroke-width="${f1(wd * 0.6)}" stroke-dasharray="${f1(wd * 0.9)} ${f1(wd * 0.9)}" stroke-linejoin="round"/>`;
+        }
         if (!at) return '';
         let seed = [...f.name].reduce((s, ch) => (s * 31 + ch.charCodeAt(0)) % 2147483647, 11) || 3;
         const rnd = (): number => (seed = (seed * 16807) % 2147483647) / 2147483647;

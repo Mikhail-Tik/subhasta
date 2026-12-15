@@ -1,0 +1,91 @@
+[
+ {
+  "id": "bogdanovich-alexander-t1",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "М. И. Богданович",
+  "title": "История царствования императора Александра I и России в его время. Т. 1. СПб., 1869",
+  "year": 1869,
+  "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand85",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по счёту копии."
+ },
+ {
+  "id": "bogdanovich-alexander-t2",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "М. И. Богданович",
+  "title": "История царствования императора Александра I и России в его время. Т. 2. СПб., 1869",
+  "year": 1869,
+  "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand2",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive. Страницы названы по колонтитулу там, где страница просмотрена в изображении (с. 300); в остальных ссылках — глава и счёт страниц копии, который в этом томе опережает печатный на четыре."
+ },
+ {
+  "id": "bogdanovich-alexander-t3",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "М. И. Богданович",
+  "title": "История царствования императора Александра I и России в его время. Т. 3. СПб., 1869",
+  "year": 1869,
+  "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand75",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страницы — по счёту копии, с печатным экземпляром не сверены."
+ },
+ {
+  "id": "bogdanovich-alexander-t4",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "М. И. Богданович",
+  "title": "История царствования императора Александра I и России в его время. Т. 4. СПб., 1869",
+  "year": 1869,
+  "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand60",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; с. 501 просмотрена в изображении, остальные — по счёту копии."
+ },
+ {
+  "id": "bogdanovich-alexander-t5",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "М. И. Богданович",
+  "title": "История царствования императора Александра I и России в его время. Т. 5. СПб., 1871",
+  "year": 1871,
+  "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand47",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страницы — по счёту копии, с печатным экземпляром не сверены."
+ },
+ {
+  "id": "fondation-napoleon-timeline",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Fondation Napoléon (Париж)",
+  "title": "Timeline: Consulate / 1st French Empire (хронология на сайте фонда)",
+  "url": "https://www.napoleon.org/en/young-historians/napodoc/timeline-consulate1st-french-empire/",
+  "host": "official_site",
+  "note": "Прочитана 7 декабря 2026 г.; даты — по новому стилю."
+ },
+ {
+  "id": "md-1841-finland",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "А. И. Михайловский-Данилевский",
+  "title": "Описание Финляндской войны на сухом пути и на море, в 1808 и 1809 годах. СПб., 1841",
+  "year": 1841,
+  "url": "https://archive.org/details/opisaniefinljandskojvojnynasuhomputiinam2",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; страница — по счёту копии."
+ },
+ {
+  "id": "md-1844-1805",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "А. И. Михайловский-Данилевский",
+  "title": "Описание первой войны императора Александра с Наполеоном в 1805 году. СПб., 1844",
+  "year": 1844,
+  "url": "https://archive.org/details/1805-.-bmk-brz",
+  "host": "facsimile",
+  "note": "По регистру v52 (data/research/v52/austerlitz_1805.json): печатные номера — по колонтитулам распознанного текста."
+ },
+ {
+  "id": "md-zapiski-1814-1815",
+  "sourceType": "memoir",
+  "authorOrInstitution": "А. И. Михайловский-Данилевский",
+  "title": "Записки 1814 и 1815 годов. СПб., 1832",
+  "year": 1832,
+  "url": "https://archive.org/details/zapiski1814i1815godov29",
+  "host": "facsimile",
+  "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы, орфография осовременена."
+ }
+]

@@ -4,8 +4,8 @@
   "title": "Отечественная война 1812 года",
   "curriculumStandard": "ФГОС ООО / СОО, Историко-культурный стандарт РФ",
   "globalTimelineRange": {
-    "startDate": "1812-06-24",
-    "endDate": "1813-01-06"
+    "startDate": "1789-08-04",
+    "endDate": "1815-09-26"
   },
   "locale": "ru",
   "factions": [
@@ -193,6 +193,84 @@
       "audio": {
         "wind": 0.8,
         "blizzard": 0.9
+      }
+    },
+    {
+      "id": "winter-fog",
+      "label": "Зимний туман",
+      "air": {
+        "haze": "#9AA3AD",
+        "rim": "#C9D2DC",
+        "exposure": 0.9
+      },
+      "ground": {
+        "tint": "#8C8F8A",
+        "snow": 0.12,
+        "saturation": 0.7
+      },
+      "particles": {
+        "smoke": 0,
+        "embers": 0,
+        "snowfall": 0,
+        "rain": 0,
+        "dust": 0,
+        "windBearing": 250,
+        "windForce": 0.2
+      },
+      "audio": {
+        "wind": 0.3
+      }
+    },
+    {
+      "id": "northern-ice",
+      "label": "Лёд и снег Севера",
+      "air": {
+        "haze": "#A9BED6",
+        "rim": "#B7D2F2",
+        "exposure": 1.0
+      },
+      "ground": {
+        "tint": "#A6B3C2",
+        "snow": 0.55,
+        "saturation": 0.65
+      },
+      "particles": {
+        "smoke": 0,
+        "embers": 0,
+        "snowfall": 0.3,
+        "rain": 0,
+        "dust": 0,
+        "windBearing": 250,
+        "windForce": 0.2
+      },
+      "audio": {
+        "wind": 0.3
+      }
+    },
+    {
+      "id": "spring-light",
+      "label": "Ясный свет",
+      "air": {
+        "haze": "#C8B48A",
+        "rim": "#F4D9A0",
+        "exposure": 1.02
+      },
+      "ground": {
+        "tint": "#929064",
+        "snow": 0,
+        "saturation": 1.05
+      },
+      "particles": {
+        "smoke": 0,
+        "embers": 0,
+        "snowfall": 0,
+        "rain": 0,
+        "dust": 0,
+        "windBearing": 250,
+        "windForce": 0.2
+      },
+      "audio": {
+        "wind": 0.3
       }
     }
   ],

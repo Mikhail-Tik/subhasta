@@ -38,20 +38,32 @@ describe('the 1812 package', () => {
     const pkg = verdict.pkg!;
     for (const n of pkg.synchrony ?? []) expect(pkg.sources.some((s) => s.id === n.provenance.sourceId), n.id).toBe(true);
   });
-  it('has seven chapters that tile the timeline', () => {
+  it('has the seven chapters of 1812 inside a wider frame — a prologue from 1789, an epilogue to 1815 — and they tile the timeline', () => {
     const ix = indexEra(verdict.pkg!);
-    expect(ix.chapters.map((c) => c.id)).toEqual(['neman', 'smolensk', 'borodino', 'moscow', 'tarutino', 'maloyaroslavets', 'berezina']);
-    expect(ix.beats.length).toBe(18);
+    const ids = ix.chapters.map((c) => c.id), first = ids.indexOf('neman');
+    expect(ids.slice(first, first + 7)).toEqual(['neman', 'smolensk', 'borodino', 'moscow', 'tarutino', 'maloyaroslavets', 'berezina']);
+    expect(ids.slice(0, first)).toEqual(['roots', 'austerlitz', 'tilsit', 'finland', 'eve']);
+    expect(ids.slice(first + 7)).toEqual(['campaign-1813', 'leipzig', 'paris', 'vienna']);
+    expect(ix.beats.length).toBe(41);
+    /* every scene of the frame is an event of the chronicle that names the cartridge's people by id */
+    const frame = ix.chronicle.filter((e) => e.id.startsWith('frame-'));
+    expect(frame.length).toBe(23);
+    for (const e of frame) for (const id of e.personIds ?? []) expect(ix.people.has(id), `${e.id}: ${id}`).toBe(true);
     expect(ix.seconds).toBeGreaterThan(200);
   });
   it('counts the Grande Armée as Minard did', () => {
     const ix = loadEra(era1812);
-    expect(strengthAt(ix, 0)).toEqual({ total: 422000, main: 340000 });
-    expect(strengthAt(ix, 1)).toEqual({ total: 10000, main: 4000 });
-    const moscow = strengthAt(ix, ix.chapters[3]!.timelineStart + 0.07)!;
-    expect(moscow.main).toBe(100000);
+    const ch = (id: string) => ix.chapters.find((c) => c.id === id)!;
+    const from = ch('neman').timelineStart, to = ch('berezina').timelineEnd;
+    expect(strengthAt(ix, from)).toEqual({ total: 422000, main: 340000 });
+    expect(strengthAt(ix, to - 1e-6)).toEqual({ total: 10000, main: 4000 });
+    const fili = ix.beats.find((b) => b.chapter.id === 'moscow')!, fire = ix.beats[fili.index + 1]!;
+    expect(strengthAt(ix, fili.t + (fire.t - fili.t) * 0.3)!.main).toBe(100000);
+    /* outside the counted war the counter is not shown: no count of 1812 stands over 1805 or 1814 */
+    expect(strengthAt(ix, 0)).toBeNull(); expect(strengthAt(ix, ch('eve').timelineStart)).toBeNull();
+    expect(strengthAt(ix, ch('campaign-1813').timelineStart + 1e-6)).toBeNull(); expect(strengthAt(ix, 1)).toBeNull();
     let last = Infinity;                                    // the count never grows, but for Minard's own bump at Smorgon
-    for (let i = 0; i <= 400; i++) { const s = strengthAt(ix, i / 400)!; expect(s.total).toBeLessThanOrEqual(last + 2500); last = s.total; }
+    for (let i = 0; i <= 400; i++) { const s = strengthAt(ix, from + (to - from - 1e-6) * i / 400)!; expect(s.total).toBeLessThanOrEqual(last + 2500); last = s.total; }
   });
   it('keeps every line still while the date on the screen stands still', () => {
     const ix = loadEra(era1812);
@@ -99,5 +111,27 @@ describe('the 1812 package', () => {
     const typo = JSON.parse(JSON.stringify(era1812));
     typo.chapters[0].titel = 'Неман';
     expect(checkEra(typo).errors.length).toBeGreaterThan(0);
+  });
+  /* schema 2.4 (a proposal): the look of a person */
+  it('draws a person only from the sources: a colour needs the words for it, a rider a horse, a suite its battle', () => {
+    const pkg = verdict.pkg!;
+    const nap = pkg.people!.find((p) => p.id === 'napoleon')!, kut = pkg.people!.find((p) => p.id === 'kutuzov')!;
+    expect(nap.figure?.drawing.headgear).toBe('bicorne');
+    expect(kut.figure?.drawing.coat).toBe('unknown');           // no witness names the colour of his frock coat
+    for (const p of pkg.people!) for (const q of p.figure?.parts ?? []) expect(['documented', 'mentioned', 'reconstruction']).toContain(q.evidence);
+    for (const id of ['francis-i', 'frederick-william-iii', 'charles-xiii', 'karl-johan', 'mahmud-ii', 'prince-regent', 'madison']) expect(pkg.people!.find((p) => p.id === id)?.realm, id).toBeTruthy();
+    const edit = (f: (p: Record<string, any>) => void): string => { const c = JSON.parse(JSON.stringify(era1812)); f(c.people.find((p: { id: string }) => p.id === 'kutuzov')); return checkEra(c).errors.join(' '); };
+    expect(edit((p) => { p.figure.drawing.coat = '#1f3d2b'; p.figure.parts = p.figure.parts.filter((q: { part: string }) => q.part !== 'coat'); })).toMatch(/цвет мундира без слов источника/);
+    expect(edit((p) => { delete p.figure.horse; })).toMatch(/верхом, а конь не описан/);
+    expect(edit((p) => { p.figure.suite[0].battleId = 'nowhere'; })).toMatch(/нет сражения «nowhere»/);
+    expect(edit((p) => { p.figure.postures[0].to = '04:00'; })).toMatch(/конец не позже начала/);
+    expect(edit((p) => { p.figure.parts[0].provenance.sourceId = 'no-such-book'; })).not.toBe('');
+  });
+  it('still reads a cartridge of 2.3 without a look', () => {
+    const c = JSON.parse(JSON.stringify(era1812));
+    c.schemaVersion = '2.3';
+    for (const p of c.people) { delete p.figure; delete p.realm; }
+    expect(checkEra(c).errors).toEqual([]);
+    expect(loadEra(c).people.size).toBe(c.people.length);
   });
 });

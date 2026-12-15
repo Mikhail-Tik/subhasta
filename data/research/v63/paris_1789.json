@@ -1,0 +1,588 @@
+{
+ "asof": "2026-12-09",
+ "what": "Париж 14 июля 1789 г.: Бастилия и улицы вокруг, на одной земле с Парижем 1814 г.",
+ "rules": "Место — по плану Парижа 1705 г. (де Фер) в пикселях скана, привязанному к рельефу по Сене (tools/tie_paris.py), либо по рельефу (высоты). Замок — по плану и тексту 1789 г. Чего на плане 1705 г. нет (позже построенного), то ставится только по источнику с местом в издании.",
+ "plans": {
+  "defer-1705": {
+   "title": "Huitième plan de Paris divisé en ses vingt quartiers (Н. де Фер, для «Traité de la police» Н. Деламара, с. 17)",
+   "in": "Library of Congress, Geography and Map Division, G5834.P3 1705 .F4",
+   "item": "https://www.loc.gov/item/2001620493/",
+   "scan": {
+    "url": "https://tile.loc.gov/storage-services/service/gmd/gmd5/g5834/g5834p/ct000646.jp2",
+    "size": [
+     6946,
+     5633
+    ],
+    "sha256": "1ff62800696be47a3b79f9e3207203494bd4ae96440e9c638c5f7ee33bf1fed0"
+   },
+   "date": "1705 (Paris: J.-B. Cot, по карточке LOC)",
+   "author": "Nicolas de Fer (1646–1720), по карточке LOC",
+   "rights": "The content of the Library of Congress Geography and Map Division digitized collections is free to use and reuse unless a Rights Advisory statement is present that indicates otherwise; Rights Advisory у предмета нет.",
+   "limits": "План 1705 г. — за 84 года до 1789 г. и за 109 лет до 1814 г.: Бастилия на нём есть, а того, что построено и перестроено позже, нет. Линейка плана («400 pas géométriques» = 833 пикселя) с его рисунком не сходится: масштаб взят по Сене."
+  },
+  "bastille-1789": {
+   "title": "Plan du Château de la Bastille (вклейка к «Remarques historiques, et anecdotes sur le château de la Bastille, avec le plan», Paris: Le Clere, 1789)",
+   "in": "The Newberry Library (French Revolution collection), копия Internet Archive case_frc_15446, лист n54",
+   "item": "https://archive.org/details/case_frc_15446",
+   "scan": {
+    "url": "https://archive.org/download/case_frc_15446/case_frc_15446_jp2.zip/case_frc_15446_jp2%2Fcase_frc_15446_0054.jp2",
+    "size": [
+     2716,
+     3600
+    ]
+   },
+   "date": "1789",
+   "author": "Brossais Du Perray (по карточке Internet Archive)",
+   "scale": "по тексту: большой двор — около 120 × 80 футов (с. 3); на плане 489 × 286 пикселей → 3,83 пикселя на фут (0,0848 м); подпись линейки «Echelle de 2 Toises» с этим сходится, если читать деления её как десятки туазов",
+   "orientation": "по тексту: четыре башни «vers Paris», четыре «vers le Faux-Bourg» (с. 7); башня № 1 (du Puits) — со стороны улицы des Tournelles, вход — между башнями № 4 и № 5 (с. 7): верх листа — восток (предместье), низ — запад (Париж), левый край — север"
+  }
+ },
+ "editions": {},
+ "editions_battle": {
+  "defer-1705": {
+   "source_type": "map_dataset",
+   "author_or_institution": "Н. де Фер (Nicolas de Fer); экземпляр Библиотеки Конгресса",
+   "title": "Huitième plan de Paris divisé en ses vingt quartiers. Paris: J.-B. Cot, 1705 (LOC 2001620493)",
+   "read_url": "https://www.loc.gov/item/2001620493/"
+  },
+  "brossais-1789-plan": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Brossais Du Perray",
+   "title": "Remarques historiques, et anecdotes sur le château de la Bastille, avec le plan. Paris: Le Clere, 1789 (экземпляр Newberry Library, копия Internet Archive)",
+   "read_url": "https://archive.org/details/case_frc_15446"
+  },
+  "brossais-1789-siege": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Brossais Du Perray",
+   "title": "Remarques et anecdotes sur le château de la Bastille, suivies d’un détail historique du siège, de la prise & de la démolition de cette forteresse. Paris: Grange, 1789 (экземпляр Newberry Library, копия Internet Archive)",
+   "read_url": "https://archive.org/details/case_frc_15445"
+  },
+  "bogdanovich-alexander-t4": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "М. И. Богданович",
+   "title": "История царствования императора Александра I и России в его время. Т. 4. СПб., 1869",
+   "read_url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand60"
+  },
+  "md-zapiski-1814-1815": {
+   "source_type": "memoir",
+   "author_or_institution": "А. И. Михайловский-Данилевский",
+   "title": "Записки 1814 и 1815 годов. СПб., 1832",
+   "read_url": "https://archive.org/details/zapiski1814i1815godov29"
+  },
+  "fondation-napoleon-timeline": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Timeline: Consulate / 1st French Empire (хронология на сайте фонда)",
+   "read_url": "https://www.napoleon.org/en/young-historians/napodoc/timeline-consulate1st-french-empire/"
+  }
+ },
+ "castle": {
+  "plan": "bastille-1789",
+  "px_per_foot": 3.83,
+  "foot_m": 0.3248,
+  "towers": [
+   {
+    "n": 1,
+    "name": "Tour du Puits (Колодезная)",
+    "px": [
+     527,
+     2676
+    ]
+   },
+   {
+    "n": 2,
+    "name": "Tour de la Liberté (Свободы)",
+    "px": [
+     848,
+     2687
+    ]
+   },
+   {
+    "n": 3,
+    "name": "Tour de la Bertaudière",
+    "px": [
+     1180,
+     2692
+    ]
+   },
+   {
+    "n": 4,
+    "name": "Tour de la Bazinière",
+    "px": [
+     1496,
+     2703
+    ]
+   },
+   {
+    "n": 5,
+    "name": "Tour de la Comté",
+    "px": [
+     1501,
+     2303
+    ]
+   },
+   {
+    "n": 6,
+    "name": "Tour du Trésor (Казны)",
+    "px": [
+     1180,
+     2203
+    ]
+   },
+   {
+    "n": 7,
+    "name": "Tour de la Chapelle (Часовни)",
+    "px": [
+     875,
+     2171
+    ]
+   },
+   {
+    "n": 8,
+    "name": "Tour du Coin (Угловая)",
+    "px": [
+     533,
+     2266
+    ]
+   }
+  ],
+  "tower_r_px": 84,
+  "courts": {
+   "great": [
+    [
+     896,
+     2266
+    ],
+    [
+     1390,
+     2266
+    ],
+    [
+     1390,
+     2555
+    ],
+    [
+     896,
+     2555
+    ]
+   ],
+   "well": [
+    [
+     560,
+     2290
+    ],
+    [
+     748,
+     2290
+    ],
+    [
+     748,
+     2575
+    ],
+    [
+     560,
+     2575
+    ]
+   ]
+  },
+  "moat_outer_px": [
+   [
+    230,
+    2200
+   ],
+   [
+    640,
+    1860
+   ],
+   [
+    1560,
+    1880
+   ],
+   [
+    1810,
+    2420
+   ],
+   [
+    1760,
+    2560
+   ],
+   [
+    1760,
+    3040
+   ],
+   [
+    280,
+    3030
+   ],
+   [
+    230,
+    2900
+   ]
+  ],
+  "bastion_px": [
+   [
+    640,
+    1860
+   ],
+   [
+    560,
+    1550
+   ],
+   [
+    350,
+    1450
+   ],
+   [
+    330,
+    1250
+   ],
+   [
+    1000,
+    930
+   ],
+   [
+    1840,
+    1500
+   ],
+   [
+    1700,
+    1560
+   ],
+   [
+    1560,
+    1880
+   ]
+  ],
+  "garden_px": [
+   1000,
+   1220
+  ],
+  "gate_px": [
+   1545,
+   2476
+  ],
+  "bridge_outer_px": [
+   1700,
+   2476
+  ],
+  "street_px": [
+   1560,
+   3230
+  ],
+  "first_bridge_px": [
+   1870,
+   2990
+  ],
+  "governor_px": [
+   2130,
+   2650
+  ],
+  "west_face_mid_px": [
+   1012,
+   2770
+  ],
+  "placed_on_defer": {
+   "west_face_mid_px": [
+    5268,
+    2442
+   ],
+   "east_px": [
+    5440,
+    2442
+   ]
+  },
+  "heights": {
+   "moat_depth_ft": 25,
+   "outer_wall_ft": 60,
+   "tower_m": 24
+  },
+  "read": "контуры прочитаны на глаз по листу (±15 пикселей, ≈ ±1,3 м); башни — центр и внешний радиус круга"
+ },
+ "battle": {
+  "id": "bastille",
+  "name": "Взятие Бастилии",
+  "chapter": "roots",
+  "date_ns": "1789-07-14",
+  "date_os": "1789-07-03",
+  "features": [
+   {
+    "id": "bastille",
+    "kind": "town",
+    "name": "Бастилия",
+    "px": [
+     5290,
+     2442
+    ],
+    "evidence": "documented",
+    "placed_extra": "место — по плану Парижа 1705 г.: у конца улицы Сент-Антуан; план самого замка — 1789 г.",
+    "sources": [
+     {
+      "edition": "defer-1705",
+      "page": "лист плана; надпись «Bastille»",
+      "flag": "S"
+     },
+     {
+      "edition": "brossais-1789-plan",
+      "page": "7",
+      "flag": "S",
+      "quote": "La façade du Chateau en dehors présente 4 tours vers Paris, & 4 vers le Faux-Bourg"
+     },
+     {
+      "edition": "brossais-1789-plan",
+      "page": "3",
+      "flag": "S",
+      "note": "вход — в конце улицы Сент-Антуан, справа; два подъёмных моста и пять ворот до большого двора"
+     }
+    ]
+   },
+   {
+    "id": "rue-saint-antoine",
+    "kind": "road",
+    "name": "Улица Сент-Антуан",
+    "line_px": [
+     [
+      4560,
+      2470
+     ],
+     [
+      4800,
+      2468
+     ],
+     [
+      5050,
+      2462
+     ],
+     [
+      5268,
+      2442
+     ]
+    ],
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "defer-1705",
+      "page": "лист плана; надпись «R. St Antoine»",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "id": "faubourg-saint-antoine",
+    "kind": "road",
+    "name": "Улица Сент-Антуанского предместья",
+    "line_px": [
+     [
+      5440,
+      2330
+     ],
+     [
+      5700,
+      2318
+     ],
+     [
+      6000,
+      2290
+     ]
+    ],
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "defer-1705",
+      "page": "лист плана; надпись «Rue du Faubourg St Antoine»",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "id": "arsenal",
+    "kind": "town",
+    "name": "Арсенал",
+    "px": [
+     5330,
+     2660
+    ],
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "defer-1705",
+      "page": "лист плана; надпись «Arcenal»",
+      "flag": "S"
+     },
+     {
+      "edition": "brossais-1789-siege",
+      "page": "72",
+      "flag": "S",
+      "note": "осаждающие проходят первый и второй дворы Арсенала"
+     }
+    ]
+   }
+  ],
+  "units": [],
+  "hq": [],
+  "strengths": [],
+  "losses": [],
+  "phases": [
+   {
+    "date_ns": "1789-07-14",
+    "time": "14:00",
+    "time_label": "около двух часов пополудни",
+    "title": "Гвардейцы выступают к Бастилии",
+    "text": "Около двух часов пополудни отряд французских гвардейцев с горожанами выступает к Бастилии с тремя пушками; по дороге к ним подходят ещё пять. Вести их берётся горожанин Юлен.",
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "brossais-1789-siege",
+      "page": "71–72",
+      "flag": "S",
+      "quote": "environ deux heures après midi"
+     }
+    ]
+   },
+   {
+    "date_ns": "1789-07-14",
+    "time": "14:40",
+    "time_label": "после двух часов; часа источник не называет",
+    "title": "Через дворы Арсенала",
+    "text": "Колонна идёт набережной к Арсеналу; инвалиды, стоящие там, не мешают — осаждающие проходят первый и второй дворы. Горожане без командиров собираются под стенами с улицы и из предместья.",
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "brossais-1789-siege",
+      "page": "72–73",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "date_ns": "1789-07-14",
+    "time": "15:30",
+    "time_label": "во время осады; часа источник не называет",
+    "title": "Пушка против моста",
+    "text": "Пушку ставят против подъёмного моста, чтобы перебить его цепи; подожжённый навоз застилает дымом то, что делают осаждающие. Из окон соседних домов стреляют по бойницам.",
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "brossais-1789-siege",
+      "page": "76–77",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "date_ns": "1789-07-14",
+    "time": "16:30",
+    "time_label": "к концу осады; часа источник не называет",
+    "title": "Белый флаг и записка",
+    "text": "На башне поднимают белый флаг; из щели подъёмного моста показывают записку: гарнизон грозит взорвать двадцать тысяч фунтов пороха вместе с кварталом (перевод редакции).",
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "brossais-1789-siege",
+      "page": "77–78",
+      "flag": "S",
+      "quote": "Nous avons vingt milliers de poudre"
+     }
+    ]
+   },
+   {
+    "date_ns": "1789-07-14",
+    "time": "17:00",
+    "time_label": "после двух с половиной часов осады",
+    "title": "Бастилия пала",
+    "text": "Опущен малый мост, затем большой. Первыми входят Эли, Юлен и Майяр; комендант де Лоне схвачен во дворе. Крепость пала после двух с половиной часов осады (перевод редакции).",
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "brossais-1789-siege",
+      "page": "79–80",
+      "flag": "S",
+      "quote": "après deux heures & demie de siège"
+     }
+    ]
+   }
+  ],
+  "method": "Не битва армий, а день 14 июля 1789 г. у одной крепости: как его описал парижский памфлет того же года (Brossais Du Perray). Место — по плану Парижа 1705 г., привязанному к рельефу по Сене; план и размеры замка — по плану и тексту 1789 г.; облик — реконструкция."
+ },
+ "tie": {
+  "plan": "defer-1705",
+  "kind": "relief",
+  "anchor_px": [
+   4155.0,
+   3134.0
+  ],
+  "anchor_ll": [
+   48.853084,
+   2.350592
+  ],
+  "scale_m_per_px": 0.995,
+  "turn_deg": -27.907,
+  "error_m": 70,
+  "river_fit": {
+   "gcp": {
+    "cite-w": [
+     [
+      3175,
+      3070
+     ],
+     [
+      410.5,
+      170.5
+     ]
+    ],
+    "cite-e": [
+     [
+      4304,
+      3196
+     ],
+     [
+      459,
+      191
+     ]
+    ],
+    "stlouis-e": [
+     [
+      4986,
+      3136
+     ],
+     [
+      487,
+      199
+     ]
+    ]
+   },
+   "gcp_residuals_m": [
+    15,
+    38,
+    26
+   ],
+   "axis_points": 22,
+   "axis_off_water_m": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    31,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    37,
+    68
+   ],
+   "scale_bar_m_per_px": 0.7798
+  },
+  "how": "план 1705 г. привязан к рельефу Copernicus по Сене: середина реки на листе (22 точки) уложена в измеренную воду, оконечности островов Сите и Сен-Луи сведены с измеренными (расхождение 15, 38, 26 м); масштаб 0.995 м/пиксель найден по реке — линейка плана (0.78) с его рисунком не сходится; поворот -27.9°",
+  "placed": "по плану Парижа 1705 г. (де Фер), привязанному к рельефу Copernicus по Сене: ±70 м у реки; вдали от реки план не проверен"
+ }
+}

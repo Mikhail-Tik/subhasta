@@ -620,7 +620,39 @@ export interface Person {
   posts?: PersonPost[];          // должности и командования с датами
   stops?: PersonStop[];          // маршрут: где он был (ставка, ночлег), по датам
   portrait?: PortraitRecord;     // портрет эпохи в музее: запись, а не картинка
+  /** 2.4 (предложение) — облик: во что одет, конь, телосложение; чего источник не называет, то не раскрашено */
+  figure?: PersonFigure;
+  /** 2.4 (предложение) — глава державы: титул, держава, столица двора */
+  realm?: PersonRealm;
   provenance: Provenance[];      // общая опора записи
+}
+/** Глава державы в эпоху. `seat` — столица двора (справочная точка): где сам государь был в названный день, говорят `stops`. */
+export interface PersonRealm { title: string; realm: string; seat: PlaceRef; provenance: Provenance }
+
+/* ───────── 2.4 (предложение, 7 декабря 2026 г.): облик человека ─────────
+   Рисунок фигуры — реконструкция по словам источников, как рисунок мундира в альбоме. Цвет стоит только там, где его называет
+   источник; иначе 'unknown' — часть рисуется нераскрашенной. Слова источников лежат рядом по частям (`parts`), каждая деталь —
+   со своей меткой достоверности и ссылкой. */
+export type FigurePartName = UniformPartName | 'overcoat' | 'sash' | 'orders' | 'hair' | 'face' | 'build' | 'horse' | 'saddlecloth';
+export interface FigurePart { part: FigurePartName; text: string; evidence: Evidence; provenance: Provenance }
+/** Как он был в названные часы сражения: верхом, стоя или сидя — по записи; `text` — экранная строка, до 320 знаков. */
+export interface FigurePosture { battleId: Id; from: ClockTime; to: ClockTime; pose: 'mounted' | 'standing' | 'seated'; text: string; evidence: Evidence; provenance: Provenance }
+/** Кто был при нём в эти часы: названный источником человек (`personId`, если он есть в пакете) или безымянные офицеры (`count`). */
+export interface FigureCompanion { battleId: Id; from: ClockTime; to: ClockTime; name: string; personId?: Id; count?: number; text: string; evidence: Evidence; provenance: Provenance }
+export interface PersonFigure {
+  basis: 'reconstruction';
+  drawing: UniformDrawing;       // мундир под верхним платьем: покрой и цвета по словам источников
+  over?: { kind: 'redingote' | 'surtout' | 'greatcoat' | 'cloak'; colour: string };   // верхнее платье и его цвет
+  sash?: { colour: string; worn: 'waist' | 'shoulder' };                              // шарф
+  stars?: number;                // звёзды орденов на груди
+  carried?: 'nagaika' | 'telescope' | 'cane';
+  hair?: { colour: string; style: 'short' | 'thin' | 'bald' | 'long' };
+  build?: { heightCm?: number; tall?: boolean; girth?: 'slender' | 'average' | 'stout' };
+  horse?: { coat: string; colour: string; name?: string; marks?: string; bridle?: 'snaffle' | 'curb'; saddlecloth?: string };
+  postures?: FigurePosture[];
+  suite?: FigureCompanion[];
+  parts: FigurePart[];           // слова источников по частям
+  provenance: Provenance[];
 }
 export interface PersonPost {
   from?: IsoDate; to?: IsoDate;
@@ -820,8 +852,8 @@ export interface ChronicleEvent {
 }
 
 export interface SynchronyCartridge {
-  schemaVersion: '2.0' | '2.1' | '2.2';  // меняется только вместе с миграцией картриджей; 2.1 добавляет глубину эпохи, 2.2 — метку
-                                         // достоверности и воздух сражения; ни одна не отнимает прежнего
+  schemaVersion: '2.0' | '2.1' | '2.2' | '2.3' | '2.4';  // 2.4 — облик человека и глава державы (предложение); меняется только вместе с миграцией картриджей; 2.1 добавляет глубину эпохи, 2.2 — метку
+                                         // достоверности и воздух сражения, 2.3 — уроки, пожары и архивные листы; ни одна не отнимает прежнего
   eraId: string;
   title: string;
   curriculumStandard: string;    // «ФГОС ООО / СОО, Историко-культурный стандарт РФ»
@@ -852,6 +884,10 @@ export interface SynchronyCartridge {
   uniforms?: UniformPlate[];
   battles?: TacticalBattle[];
   chronicle?: ChronicleEvent[];
+  /* 2.3 (решения автора проекта 6 декабря 2026 г.): все три поля необязательны, прежние картриджи читаются как были */
+  lessons?: Lesson[];
+  fires?: FireRecord[];
+  archive?: ArchiveSheet[];
 }
 
 /** Прежнее имя типа: пакет эпохи. */
@@ -908,3 +944,52 @@ export interface PersonalAtlas {
  *  8. У сцены может быть кинетическая цитата: выдержка узла синхронии на главном экране (pullQuoteNodeId).
  *  9. Личный атлас ссылается на узел сетки (`node`) вместо карточки главы; версия его схемы — 2.0.
  */
+
+/* ───────── 2.3: уроки, пожары, архивные листы ───────── */
+
+/** Урок: на земле (перспективы с одной даты и часа) или маршрут по записям одного очевидца. */
+export interface Lesson {
+  id: Id;
+  kind: 'ground' | 'route';
+  title: string;
+  battleId?: Id;
+  minute?: ClockTime;            // час, с которого урок открывается
+  perspectives?: LessonPerspective[];
+  steps?: LessonStep[];
+  questions: { middle: string; senior: string };
+  archive?: Id[];                // листы `archive`, которые урок кладёт рядом с реконструкцией
+  map?: LessonMap;
+}
+/** Чьими глазами: место по записи (ставка `who` или укрепление `featureId`), высота глаза, как получено место. */
+export interface LessonPerspective { id: Id; label: string; who?: string; featureId?: Id; back?: number; eye: number; placed: string; evidence: Evidence }
+export interface LessonStep { nodeId?: Id; fireId?: Id; title: string; note?: string }
+/** Оригинал карты: экземпляры у держателей, что из него читать; пока изображения нет в сборке — `status` так и говорит. */
+export interface LessonMap { title: string; copies: { holder: string; callNumber?: string; url: string; note: string }[]; status?: string; legendTasks: string[] }
+
+/** Пожар: наблюдение огня в названный день (откуда и что видели) отдельно от итогового учёта ущерба. */
+export interface FireRecord {
+  id: Id;
+  kind: 'observation' | 'damage-tally';
+  place: { name: string; coord?: GeoCoordinate; area?: GeoCoordinate[] };
+  /** насколько точно источник локализует огонь: точка, квартал, часть города, город, неизвестно */
+  localisation: 'point' | 'quarter' | 'district' | 'city' | 'unknown';
+  /** дата так, как её пишет источник, в названном календаре */
+  when: { calendar: 'julian' | 'gregorian'; start: IsoDate; end?: IsoDate; label: string };
+  date: HistoricalDate;          // то же по новому стилю — для движка
+  observed: string;              // что именно видели или сосчитали
+  observer?: { name: string; coord: GeoCoordinate; placed: string };
+  evidence: Evidence;
+  note?: string;
+  provenance: Provenance;
+}
+
+/** Архивный лист рядом с реконструкцией: карточка предмета, автор, шифр, дата оригинала, условия цифровой копии. */
+export interface ArchiveSheet {
+  id: Id; title: string; titleOriginal: string; creator: string;
+  date: string;                  // дата оригинала (съёмки, издания)
+  shot: string;                  // что этот лист показывает и чего не показывает: позднейший вид места подписан датой
+  institution: string; callNumber: string; itemUrl: string; rights: string; rightsUrl: string;
+  file: string;                  // копия в сборке, от папки текстур
+  featureId?: Id; place?: string;
+  provenance: Provenance;
+}

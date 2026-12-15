@@ -17,12 +17,25 @@ import type { Ground } from './ground';
 import type { PlanLayer } from './plan1812';
 
 export interface CoverPlace { x: number; z: number; r: number }
-export interface CoverInput { villages: CoverPlace[]; works: CoverPlace[] }
+export interface CoverInput { villages: CoverPlace[]; works: CoverPlace[]; /** a town's rectangle (west, north, east, south): no wood, shrub, meadow or village yards there — and so no lone trees on its squares and embankments (field3d/trees.ts plants them by the yards and the meadows); the town paints its own ground (field3d/ground.ts) and its gardens are not in the sources */ clear?: [number, number, number, number];
+  /** the band (metres) in from the town's rectangle where the clearing ends along a ragged line, not the rectangle's ruled edge — a
+   *  plan cut by its sheet's frame (Paris, 1705), field3d/city.ts City.fringe; reconstruction. 0 or none: the rectangle itself */
+  fade?: number }
+
+/** a value noise 0..1 on a unit lattice, the same for the same point on every load */
+function vnoise(x: number, z: number): number {
+  const hash = (i: number, j: number): number => { const v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return v - Math.floor(v); };
+  const i = Math.floor(x), j = Math.floor(z), fx = x - i, fz = z - j, sx = fx * fx * (3 - 2 * fx), sz = fz * fz * (3 - 2 * fz);
+  const a = hash(i, j), b = hash(i + 1, j), c = hash(i, j + 1), d = hash(i + 1, j + 1);
+  return a + (b - a) * sx + (c - a) * sz + (a - b - c + d) * sx * sz;
+}
 
 export class Cover {
   readonly tex: THREE.DataTexture;
   /** wood, meadow, shrub, yard, 0..1, one value a grid point */
   readonly wood: Float32Array; readonly meadow: Float32Array; readonly shrub: Float32Array; readonly yard: Float32Array;
+  /** a town's orchards behind its houses (City.yardMask, b), 0..1 a grid point, or null: field3d/trees.ts plants fruit trees there */
+  garden: Float32Array | null = null;
   /** the share of the land drawn as wood, meadow, shrub and yard (for the card) */
   readonly shares: { wood: number; meadow: number; shrub: number; yard: number };
   /** the same shares on the land the plan covers (null without a plan) */
@@ -79,11 +92,22 @@ export class Cover {
       const a = plan.covered[k] ? plan.wood[k]! : -1, b = sv && sv.covered[k] ? sv.wood[k]! : -1;
       if (a < 0 && b < 0) continue;
       const tall = Math.max(a, b, 0);
-      shrub[k] = Math.max(shrub[k]!, wood[k]! * (1 - tall) * 0.9 * (1 - smooth(0.5, 0.9, meadow[k]!)));
+      /* (a city's roofs are not young growth: the plan's file says when today's cover is a city) */
+      if (plan.meta.todayCover !== 'city') shrub[k] = Math.max(shrub[k]!, wood[k]! * (1 - tall) * 0.9 * (1 - smooth(0.5, 0.9, meadow[k]!)));
       wood[k] = tall;
       if (a >= 0 && b >= 0 && !(mk[k]! & 4)) { if (a > 0.5 && b > 0.5) ev.both++; else if (a > 0.5) ev.planOnly++; else if (b > 0.5) ev.surveyOnly++; }
     }
     if (sv) { const ha = (g.dx * g.dz) / 1e4; this.woodEvidence = { both: ev.both * ha, planOnly: ev.planOnly * ha, surveyOnly: ev.surveyOnly * ha }; }
+    /* a town one walks in: no wood and no shrub over its streets and quarters (field3d/city.ts) */
+    const cl = input.clear;
+    if (cl) for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const x = g.x0 + i * g.dx, z = g.z0 + j * g.dz;
+      if (!(x > cl[0] && x < cl[2] && z > cl[1] && z < cl[3])) continue;
+      const k = j * cols + i, fade = input.fade ?? 0;
+      /* how cleared: wholly, or towards the frame less and less along a ragged line (two scales of a fixed value noise) */
+      const keep = fade > 0 ? smooth(0, fade, Math.min(x - cl[0], cl[2] - x, z - cl[1], cl[3] - z) + (vnoise(x / 320, z / 320) - 0.5) * 260 + (vnoise(x / 90 + 7, z / 90) - 0.5) * 80) : 1;
+      wood[k] *= 1 - keep; shrub[k] *= 1 - keep; yard[k] *= 1 - keep; meadow[k] *= 1 - keep;
+    }
     /* soft edges: one pass of a 3×3 mean */
     this.wood = blur(wood, cols, rows); this.meadow = blur(meadow, cols, rows); this.shrub = blur(shrub, cols, rows); this.yard = blur(yard, cols, rows);
     const px = new Uint8Array(n * 4);
@@ -124,6 +148,26 @@ export class Cover {
     return a + (b - a) * fz;
   }
 
+  /** The town's orchards (the b of a yards' mask over its rectangle): a grid point in an orchard gets its fruit trees. */
+  setGardens(mask: Uint8Array, n: number, rect: [number, number, number, number]): void {
+    const g = this.g, out = new Float32Array(g.cols * g.rows);
+    for (let j = 0; j < g.rows; j++) for (let i = 0; i < g.cols; i++) {
+      const x = g.x0 + i * g.dx, z = g.z0 + j * g.dz;
+      const u = Math.floor(((x - rect[0]) / (rect[2] - rect[0])) * n), v = Math.floor(((z - rect[1]) / (rect[3] - rect[1])) * n);
+      if (u < 0 || v < 0 || u >= n || v >= n) continue;
+      out[j * g.cols + i] = mask[(v * n + u) * 4 + 2]! / 255;
+    }
+    this.garden = out;
+    this.orchards = { mask, n, rect };
+  }
+  private orchards: { mask: Uint8Array; n: number; rect: [number, number, number, number] } | null = null;
+  /** whether a point is in a town's orchard (a tree's own place, finer than the grid) */
+  inOrchard(x: number, z: number): boolean {
+    const o = this.orchards;
+    if (!o) return false;
+    const u = Math.floor(((x - o.rect[0]) / (o.rect[2] - o.rect[0])) * o.n), v = Math.floor(((z - o.rect[1]) / (o.rect[3] - o.rect[1])) * o.n);
+    return u >= 0 && v >= 0 && u < o.n && v < o.n && o.mask[(v * o.n + u) * 4 + 2]! > 128;
+  }
   dispose(): void { this.tex.dispose(); }
 }
 

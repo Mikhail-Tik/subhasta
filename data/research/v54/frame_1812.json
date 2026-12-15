@@ -1,0 +1,3005 @@
+{
+ "asof": "2026-12-07",
+ "what": "Пролог и эпилог пакета 1812 года: главы от революции 1789 г. до Священного союза 1815 г. Каждая сцена — с изданием и местом в нём; выдержки — после второго чтения по изображению страницы. Собирает tools/gen_frame_1812.py.",
+ "textbook": "История. История России. XVIII — начало XIX в. 8 класс / В. Р. Мединский, А. В. Торкунов. М.: Просвещение, 2026",
+ "editions": {
+  "bogdanovich-alexander-t2": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "М. И. Богданович",
+   "title": "История царствования императора Александра I и России в его время. Т. 2. СПб., 1869",
+   "year": 1869,
+   "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand2",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive. Страницы названы по колонтитулу там, где страница просмотрена в изображении (с. 300); в остальных ссылках — глава и счёт страниц копии, который в этом томе опережает печатный на четыре."
+  },
+  "bogdanovich-alexander-t3": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "М. И. Богданович",
+   "title": "История царствования императора Александра I и России в его время. Т. 3. СПб., 1869",
+   "year": 1869,
+   "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand75",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страницы — по счёту копии, с печатным экземпляром не сверены."
+  },
+  "bogdanovich-alexander-t4": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "М. И. Богданович",
+   "title": "История царствования императора Александра I и России в его время. Т. 4. СПб., 1869",
+   "year": 1869,
+   "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand60",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; с. 501 просмотрена в изображении, остальные — по счёту копии."
+  },
+  "bogdanovich-alexander-t5": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "М. И. Богданович",
+   "title": "История царствования императора Александра I и России в его время. Т. 5. СПб., 1871",
+   "year": 1871,
+   "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand47",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страницы — по счёту копии, с печатным экземпляром не сверены."
+  },
+  "fondation-napoleon-timeline": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Timeline: Consulate / 1st French Empire (хронология на сайте фонда)",
+   "url": "https://www.napoleon.org/en/young-historians/napodoc/timeline-consulate1st-french-empire/",
+   "host": "official_site",
+   "note": "Прочитана 7 декабря 2026 г.; даты — по новому стилю."
+  },
+  "md-zapiski-1814-1815": {
+   "source_type": "memoir",
+   "author_or_institution": "А. И. Михайловский-Данилевский",
+   "title": "Записки 1814 и 1815 годов. СПб., 1832",
+   "year": 1832,
+   "url": "https://archive.org/details/zapiski1814i1815godov29",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы, орфография осовременена."
+  },
+  "md-1844-1805": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "А. И. Михайловский-Данилевский",
+   "title": "Описание первой войны императора Александра с Наполеоном в 1805 году. СПб., 1844",
+   "year": 1844,
+   "url": "https://archive.org/details/1805-.-bmk-brz",
+   "host": "facsimile",
+   "note": "По регистру v52 (data/research/v52/austerlitz_1805.json): печатные номера — по колонтитулам распознанного текста."
+  },
+  "tilsit-treaty-1807": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Россия и Франция",
+   "title": "Тильзитский мирный трактат 25 июня (7 июля) 1807 г., ст. IV — в русском изложении М. И. Богдановича (История царствования императора Александра I. Т. 2. СПб., 1869)",
+   "year": 1807,
+   "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand2",
+   "host": "facsimile",
+   "note": "Текст статьи приведён так, как его даёт Богданович; орфография осовременена."
+  },
+  "paris-capitulation-1814": {
+   "source_type": "archival_doc",
+   "author_or_institution": "М. Ф. Орлов; маршалы Мармон и Мортье",
+   "title": "Условия конвенции о сдаче Парижа, ночь на 19 (31) марта 1814 г., ст. 1–2 — по М. И. Богдановичу (История царствования императора Александра I. Т. 4. СПб., 1869)",
+   "year": 1814,
+   "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand60",
+   "host": "facsimile",
+   "note": "Текст условий приведён так, как его даёт Богданович; орфография осовременена."
+  },
+  "bogdanovich-alexander-t1": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "М. И. Богданович",
+   "title": "История царствования императора Александра I и России в его время. Т. 1. СПб., 1869",
+   "year": 1869,
+   "url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand85",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страница — по счёту копии."
+  },
+  "md-1841-finland": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "А. И. Михайловский-Данилевский",
+   "title": "Описание Финляндской войны на сухом пути и на море, в 1808 и 1809 годах. СПб., 1841",
+   "year": 1841,
+   "url": "https://archive.org/details/opisaniefinljandskojvojnynasuhomputiinam2",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страница — по счёту копии."
+  },
+  "psz-1-t32": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Российская империя",
+   "title": "Полное собрание законов Российской империи, с 1649 года. Т. 32. 1812–1814. СПб., 1830",
+   "year": 1830,
+   "url": "https://archive.org/details/polnoesobraniezakonovrossijskojimperiis40",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страница сверена по изображению, орфография осовременена."
+  },
+  "psz-1-t33": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Российская империя",
+   "title": "Полное собрание законов Российской империи, с 1649 года. Т. 33. 1815–1816. СПб., 1830",
+   "year": 1830,
+   "url": "https://archive.org/details/PolnoesobraniezakonovRossijskojimperiis88",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; страница сверена по изображению, орфография осовременена."
+  },
+  "pushkin-soch-1903-t1": {
+   "source_type": "literary_work",
+   "author_or_institution": "А. С. Пушкин",
+   "title": "Сочинения А. С. Пушкина. Т. 1. Лирические стихотворения (1812–1824). 1903 — экземпляр в Internet Archive",
+   "year": 1903,
+   "url": "https://archive.org/details/sochinenijaaspushkinat1liricheskies0",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; строки сверены по изображению страницы, орфография осовременена. Редактор издания по копии не установлен."
+  },
+  "hansard-23": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Парламент Соединённого Королевства",
+   "title": "The Parliamentary Debates from the Year 1803 to the Present Time. Vol. XXIII (May–July 1812). London: T. C. Hansard",
+   "year": 1812,
+   "url": "https://archive.org/details/parliamentary-debates_may-july-1812_23",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Ссылка — по столбцам издания."
+  },
+  "hansard-24": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Парламент Соединённого Королевства",
+   "title": "The Parliamentary Debates from the Year 1803 to the Present Time. Vol. XXIV (November 1812 – March 1813). London: T. C. Hansard",
+   "year": 1813,
+   "url": "https://archive.org/details/parliamentary-debates_november-1812-march-1813_24",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Ссылка — по столбцам издания."
+  },
+  "moore-byron-1830-v1": {
+   "source_type": "memoir",
+   "author_or_institution": "Дж. Г. Байрон; Т. Мур",
+   "title": "Letters and Journals of Lord Byron: with Notices of His Life, by Thomas Moore. Vol. 1. New York: J. & J. Harper, 1830",
+   "year": 1830,
+   "url": "https://archive.org/details/lettersjournalso01byro",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение)."
+  },
+  "jqa-memoirs-v2": {
+   "source_type": "memoir",
+   "author_or_institution": "Дж. К. Адамс (посланник США в Петербурге); изд. Ч. Ф. Адамс",
+   "title": "Memoirs of John Quincy Adams, Comprising Portions of His Diary from 1795 to 1848. Vol. II. Philadelphia: J. B. Lippincott, 1874",
+   "year": 1874,
+   "url": "https://archive.org/details/memoirsofjohnqui02adam",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Даты дневника — по новому стилю."
+  },
+  "richardson-messages-v2": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Президент Соединённых Штатов; сост. Дж. Д. Ричардсон",
+   "title": "A Compilation of the Messages and Papers of the Presidents. Vol. 2. New York: Bureau of National Literature, [1897]",
+   "year": 1897,
+   "url": "https://archive.org/details/messagespaperspr02unitiala",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Сквозная пагинация томов; текст прокламации — по Annals of Congress, как указано в издании."
+  },
+  "wellington-dispatches-v9": {
+   "source_type": "archival_doc",
+   "author_or_institution": "А. Уэлсли, граф Веллингтон; сост. Дж. Гарвуд",
+   "title": "The Dispatches of Field Marshal the Duke of Wellington… Vol. IX. London: J. Murray, 1834–1839",
+   "url": "https://archive.org/details/dispatchesoffie09welluoft",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение)."
+  },
+  "rostopchin-afishi-1889": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Ф. В. Ростопчин; ред. В. И. Саитов",
+   "title": "Ростопчинские афиши 1812 года. СПб., 1889",
+   "year": 1889,
+   "url": "https://archive.org/details/rostopchinskieafishi1812goda66",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; выдержка сверена по изображению страницы (второе чтение). Орфография осовременена."
+  },
+  "the-annual-register-4c4ab7": {
+   "source_type": "archival_doc",
+   "author_or_institution": "The Annual Register",
+   "title": "The Annual Register, or a View of the History, Politics, and Literature, for the Year 1812. London, 1813",
+   "year": 1813,
+   "url": "https://archive.org/details/s25id13211900",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive. Раздел «State Papers» имеет свою пагинацию со звёздочкой (*324, *326…); выдержки сверены по изображению страницы."
+  },
+  "m-i-bogdanovich-3cb636": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "М. И. Богданович",
+   "title": "История Отечественной войны 1812 года, по достоверным источникам. Т. 2. СПб., 1859",
+   "year": 1859,
+   "url": "https://archive.org/details/istorijaotechestvennojvojny1812godapodo72",
+   "host": "facsimile"
+  },
+  "metternich-papiere-1880-1": {
+   "source_type": "memoir",
+   "author_or_institution": "К. В. Л. фон Меттерних; изд. Р. Меттерних-Виннебург, сост. А. фон Клинковстрём",
+   "title": "Aus Metternich's nachgelassenen Papieren. Th. 1, Bd. 1. Wien: W. Braumüller, 1880 (Autobiographische Denkschrift)",
+   "year": 1880,
+   "url": "https://archive.org/details/ausmetternichsna01mettuoft",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive (экземпляр Университета Торонто); выдержка сверена по изображению страницы. Слова Наполеона в издании приведены по-французски."
+  },
+  "andreossy-constantinople-1828": {
+   "source_type": "memoir",
+   "author_or_institution": "А.-Ф. Андреосси, посол Франции в Константинополе",
+   "title": "Constantinople et le Bosphore de Thrace, pendant les années 1812, 1813 et 1814, et pendant l'année 1826. Paris: Th. Barrois et B. Duprat; J. S. Merlin, 1828",
+   "year": 1828,
+   "url": "https://books.google.com/books?id=S2IOAAAAQAAJ",
+   "host": "facsimile",
+   "note": "Постраничная копия Google Books; выдержка сверена по изображению страницы."
+  },
+  "batyushkov-opyty-1817-2": {
+   "source_type": "literary_work",
+   "author_or_institution": "К. Н. Батюшков",
+   "title": "Опыты в стихах и прозе. Ч. 2. Стихи. СПб.: в типографии Н. Греча, 1817",
+   "year": 1817,
+   "url": "https://archive.org/details/opytyvstihahiprozech2stihi30",
+   "host": "facsimile",
+   "note": "Постраничная копия Internet Archive; строки сверены по изображению страницы, орфография осовременена."
+  },
+  "loc-2006684701": {
+   "source_type": "museum_catalog",
+   "author_or_institution": "Library of Congress, Prints and Photographs Division",
+   "title": "An imperial Bonne Bouche or the dinner at Tilsit. [England]: Pubd. July 1807 by Walker, No. 7 Cornhill — запись собрания (British Cartoon Prints Collection)",
+   "url": "https://www.loc.gov/pictures/item/2006684701/",
+   "host": "museum",
+   "note": "Запись Библиотеки Конгресса; описание — по каталогу М. Д. Джордж (British Museum, Catalogue of Political and Personal Satires, v. 8, no. 10751), сама библиотека помечает его как непроверенное. Лист не оцифрован: изображения нет. «No known restrictions on publication»."
+  },
+  "loc-2006687884": {
+   "source_type": "museum_catalog",
+   "author_or_institution": "Library of Congress, Prints and Photographs Division",
+   "title": "The allies entering Paris and downfall of tyranney. [England]: Pub April 20 1814 by S W Fores, 50 Picadilli — запись собрания (British Cartoon Prints Collection)",
+   "url": "https://www.loc.gov/pictures/item/2006687884/",
+   "host": "museum",
+   "note": "Запись Библиотеки Конгресса; описание — по каталогу М. Д. Джордж (v. 9, no. 12228), помеченное библиотекой как непроверенное. Лист не оцифрован: изображения нет. «No known restrictions on publication»."
+  },
+  "loc-2003665068": {
+   "source_type": "museum_catalog",
+   "author_or_institution": "Library of Congress, Prints and Photographs Division",
+   "title": "Entrevue de Napoleon et de François II après la bataille d'Austerlitz (4 décembre 1805). Гравюра Ф. Делануа по рисунку Жирарде, [1838–1841] — запись собрания",
+   "url": "https://www.loc.gov/pictures/item/2003665068/",
+   "host": "museum",
+   "note": "Запись Библиотеки Конгресса (заглавие — по листу; «Galeries historiques de Versailles», Paris: Ch. Gavard, 1838–1841). Изображение (LC-DIG-pga-08760) не открыто: подпись листа — по записи. «No known restrictions on publication»."
+  },
+  "us-statutes-2-755": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Конгресс США",
+   "title": "The Public Statutes at Large of the United States of America. Vol. II. 12th Congress, Session I, ch. CII",
+   "url": "https://tile.loc.gov/storage-services/service/ll/llsl/llsl-c12/llsl-c12.pdf#page=89",
+   "host": "facsimile",
+   "note": "На печатной с. 755 тома II отдельный заголовок главы CII и строка утверждения под её текстом. Постраничный скан того же закона на GovInfo: https://www.govinfo.gov/content/pkg/STATUTE-2/pdf/STATUTE-2-Pg755.pdf"
+  },
+  "madison-broadside-1812": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Джеймс Мэдисон. Библиотека Конгресса США",
+   "title": "By the President of the United States of America, a Proclamation. Washington, 1812",
+   "year": 1812,
+   "url": "https://www.loc.gov/item/rbpe.22800800/",
+   "host": "facsimile",
+   "note": "Печатный лист, 1 с. Printed Ephemera Collection, Portfolio 228, Folder 8 (imprint 2). На лицевой стороне под текстом стоят дата и имена президента и государственного секретаря. LCCN 2020768103."
+  }
+ },
+ "chapters": [
+  {
+   "id": "roots",
+   "part": "prologue",
+   "title": "Корни",
+   "subtitle": "Пролог. Революция и восхождение Наполеона",
+   "mood": "autumn-maneuver",
+   "place": {
+    "name": "Париж",
+    "coord": {
+     "lat": 48.8566,
+     "lng": 2.3522
+    }
+   },
+   "places": [
+    {
+     "id": "paris",
+     "name": "Париж",
+     "lat": 48.8566,
+     "lng": 2.3522,
+     "kind": "city",
+     "rank": 1,
+     "emphasis": true
+    },
+    {
+     "id": "london",
+     "name": "Лондон",
+     "lat": 51.5074,
+     "lng": -0.1278,
+     "kind": "city",
+     "rank": 2
+    },
+    {
+     "id": "vienna",
+     "name": "Вена",
+     "lat": 48.2082,
+     "lng": 16.3738,
+     "kind": "city",
+     "rank": 1
+    }
+   ],
+   "beats": [
+    {
+     "caption": "1789 год, Париж. Революция ломает старый порядок: 4 августа отменены сословные привилегии. С неё начинается путь офицера Бонапарта.",
+     "what": "Французская революция",
+     "where": {
+      "name": "Париж",
+      "coord": {
+       "lat": 48.8566,
+       "lng": 2.3522
+      }
+     },
+     "date": "1789-08-04",
+     "time": "12:00",
+     "camera": {
+      "target": {
+       "lat": 48.86,
+       "lng": 2.35
+      },
+      "distance": 1500,
+      "pitch": 52,
+      "bearing": 70,
+      "transitionMs": 3500
+     },
+     "durationSec": 16,
+     "sources": [
+      {
+       "edition": "fondation-napoleon-timeline",
+       "cite": "раздел «1789 – Napoleon and the French Revolution»",
+       "flag": "S"
+      }
+     ],
+     "people": [],
+     "kind": "people"
+    },
+    {
+     "caption": "9 ноября 1799 года переворот делает Бонапарта первым консулом. 2 декабря 1804 года он коронован в соборе Парижской Богоматери: император французов.",
+     "what": "Коронация Наполеона",
+     "where": {
+      "name": "Париж, собор Парижской Богоматери",
+      "coord": {
+       "lat": 48.853,
+       "lng": 2.3499
+      }
+     },
+     "date": "1804-12-02",
+     "time": "12:00",
+     "camera": {
+      "target": {
+       "lat": 48.85,
+       "lng": 2.35
+      },
+      "distance": 820,
+      "pitch": 58,
+      "bearing": 75,
+      "transitionMs": 3500
+     },
+     "durationSec": 18,
+     "sources": [
+      {
+       "edition": "fondation-napoleon-timeline",
+       "cite": "разделы «The coup d’État of 18 Brumaire Year VIII» и «1804 – A year of contrasts»",
+       "flag": "S"
+      },
+      {
+       "edition": "bogdanovich-alexander-t1",
+       "cite": "с. 350 по счёту копии: «первым консулом, принявшим сан императора французов»",
+       "flag": "S"
+      }
+     ],
+     "people": [
+      "napoleon"
+     ],
+     "kind": "decision"
+    }
+   ],
+   "exam": {
+    "dates": [
+     "1789 г. — начало революции во Франции",
+     "1799 г. — Наполеон Бонапарт — первый консул",
+     "1804 г. — Наполеон — император французов"
+    ],
+    "figures": [
+     "Наполеон I"
+    ],
+    "terms": [
+     "революция",
+     "консульство",
+     "империя"
+    ],
+    "takeaway": "Революция 1789 года и приход Наполеона к власти (1799, 1804) открыли эпоху войн, в которые Россия вступила в составе антифранцузских коалиций.",
+    "refs": [
+     {
+      "subject": "история",
+      "wording": "Поход армии Наполеона в Россию и крушение Французской империи.",
+      "provenance": {
+       "sourceId": "frp-history",
+       "citationDetail": "8 класс, всеобщая история, раздел «Начало революционной эпохи»",
+       "certainty": "V"
+      }
+     }
+    ],
+    "src": [
+     [
+      "fondation-napoleon-timeline",
+      "хронология: 1789, 1799, 1804"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "austerlitz",
+   "part": "prologue",
+   "title": "Аустерлиц",
+   "subtitle": "Пролог. Россия в третьей коалиции",
+   "mood": "winter-fog",
+   "place": {
+    "name": "Аустерлиц",
+    "coord": {
+     "lat": 49.153,
+     "lng": 16.876
+    },
+    "modernName": "Славков-у-Брна"
+   },
+   "places": [
+    {
+     "id": "austerlitz",
+     "name": "Аустерлиц",
+     "lat": 49.153,
+     "lng": 16.876,
+     "kind": "field",
+     "rank": 1,
+     "modern": "Славков-у-Брна",
+     "emphasis": true
+    },
+    {
+     "id": "pressburg",
+     "name": "Пресбург",
+     "lat": 48.1486,
+     "lng": 17.1077,
+     "kind": "city",
+     "rank": 2,
+     "modern": "Братислава"
+    }
+   ],
+   "beats": [
+    {
+     "caption": "Год спустя — 20 ноября (2 декабря) 1805 года, Моравия. Перед зарёй туман. Русские и австрийцы сходят с Праценских высот навстречу Наполеону.",
+     "what": "Аустерлицкое сражение",
+     "where": {
+      "name": "Праценские высоты",
+      "coord": {
+       "lat": 49.128,
+       "lng": 16.762
+      }
+     },
+     "date": "1805-12-02",
+     "time": "07:30",
+     "camera": {
+      "target": {
+       "lat": 49.2,
+       "lng": 16.9
+      },
+      "distance": 700,
+      "pitch": 60,
+      "bearing": 60,
+      "transitionMs": 3500
+     },
+     "durationSec": 16,
+     "sources": [
+      {
+       "edition": "bogdanovich-alexander-t2",
+       "cite": "«Сражение при Аустерлице»: «на рассвете 20-го ноября (2-го декабря)»",
+       "flag": "S"
+      },
+      {
+       "edition": "md-1844-1805",
+       "cite": "с. 175, 177: туман перед зарёй; колонны сходят с высот",
+       "flag": "S"
+      }
+     ],
+     "people": [
+      "napoleon",
+      "alexander-i",
+      "kutuzov",
+      "miloradovich"
+     ],
+     "kind": "battle"
+    },
+    {
+     "caption": "К вечеру союзники разбиты; отступающих теснят на узкую плотину между озёрами. 14 (26) декабря Австрия подписывает Пресбургский мир.",
+     "what": "Поражение союзников",
+     "where": {
+      "name": "Аугест",
+      "coord": {
+       "lat": 49.105,
+       "lng": 16.757
+      },
+      "modernName": "Уезд-у-Брна"
+     },
+     "date": "1805-12-02",
+     "time": "16:30",
+     "camera": {
+      "target": {
+       "lat": 49.0,
+       "lng": 16.9
+      },
+      "distance": 560,
+      "pitch": 62,
+      "bearing": 40,
+      "transitionMs": 3500
+     },
+     "durationSec": 16,
+     "sources": [
+      {
+       "edition": "bogdanovich-alexander-t2",
+       "cite": "отступление «на узкую плотину» между озёрами; Пресбургский трактат, 14 (26) декабря",
+       "flag": "S"
+      },
+      {
+       "edition": "fondation-napoleon-timeline",
+       "cite": "раздел «1805 – Victory at Austerlitz»",
+       "flag": "S"
+      }
+     ],
+     "people": [],
+     "kind": "battle"
+    }
+   ],
+   "exam": {
+    "dates": [
+     "20 ноября (2 декабря) 1805 г. — сражение при Аустерлице"
+    ],
+    "figures": [
+     "Александр I",
+     "М. И. Кутузов",
+     "Наполеон I"
+    ],
+    "terms": [
+     "третья антифранцузская коалиция"
+    ],
+    "takeaway": "В 1805 году Россия воевала с Францией в составе третьей коалиции. Поражение союзников при Аустерлице вывело из войны Австрию.",
+    "refs": [
+     {
+      "subject": "история",
+      "wording": "Участие России в 3-й и 4-й антинаполеоновских коалициях.",
+      "provenance": {
+       "sourceId": "frp-history",
+       "citationDetail": "8 класс, раздел «Политика правительства Александра I»",
+       "certainty": "V"
+      }
+     },
+     {
+      "exam": "ОГЭ",
+      "subject": "история",
+      "code": "4.2",
+      "wording": "Внешняя политика России. Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в. Россия – великая мировая держава",
+      "provenance": {
+       "sourceId": "fipi-oge-2026-history",
+       "citationDetail": "элемент содержания 4.2; прочитан повторно 8 декабря 2026 г.",
+       "certainty": "V"
+      }
+     }
+    ],
+    "src": [
+     [
+      "bogdanovich-alexander-t2",
+      "по оглавлению тома"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tilsit",
+   "part": "prologue",
+   "title": "Тильзит",
+   "subtitle": "Пролог. Четвёртая коалиция и мир с Наполеоном",
+   "mood": "spring-light",
+   "place": {
+    "name": "Тильзит",
+    "coord": {
+     "lat": 55.081,
+     "lng": 21.888
+    },
+    "modernName": "Советск"
+   },
+   "places": [
+    {
+     "id": "tilsit",
+     "name": "Тильзит",
+     "lat": 55.081,
+     "lng": 21.888,
+     "kind": "city",
+     "rank": 1,
+     "modern": "Советск",
+     "emphasis": true
+    },
+    {
+     "id": "friedland",
+     "name": "Фридланд",
+     "lat": 54.443,
+     "lng": 21.013,
+     "kind": "field",
+     "rank": 2,
+     "modern": "Правдинск"
+    },
+    {
+     "id": "konigsberg",
+     "name": "Кёнигсберг",
+     "lat": 54.71,
+     "lng": 20.51,
+     "kind": "city",
+     "rank": 2,
+     "modern": "Калининград"
+    }
+   ],
+   "beats": [
+    {
+     "caption": "2 (14) июня 1807 года, Восточная Пруссия. Под Фридландом Наполеон разбивает армию Беннигсена. Война четвёртой коалиции проиграна.",
+     "what": "Сражение при Фридланде",
+     "where": {
+      "name": "Фридланд",
+      "coord": {
+       "lat": 54.443,
+       "lng": 21.013
+      },
+      "modernName": "Правдинск"
+     },
+     "date": "1807-06-14",
+     "time": "17:00",
+     "camera": {
+      "target": {
+       "lat": 54.5,
+       "lng": 21.2
+      },
+      "distance": 620,
+      "pitch": 60,
+      "bearing": 70,
+      "transitionMs": 3500
+     },
+     "durationSec": 14,
+     "sources": [
+      {
+       "edition": "bogdanovich-alexander-t2",
+       "cite": "«Сражение при Фридланде»: «на рассвете 2 (14) июня»",
+       "flag": "S"
+      },
+      {
+       "edition": "fondation-napoleon-timeline",
+       "cite": "«victory over Russia at Friedland on 14 June 1807»",
+       "flag": "S"
+      }
+     ],
+     "people": [
+      "napoleon",
+      "bennigsen",
+      "bagration"
+     ],
+     "kind": "battle"
+    },
+    {
+     "caption": "После перемирия — Тильзит. На большом плоту посреди Немана ставят два павильона; в час пополудни лодки двух императоров отчаливают навстречу.",
+     "what": "Свидание на Немане",
+     "where": {
+      "name": "Тильзит",
+      "coord": {
+       "lat": 55.081,
+       "lng": 21.888
+      },
+      "modernName": "Советск"
+     },
+     "date": "1807-06-25",
+     "time": "13:00",
+     "camera": {
+      "target": {
+       "lat": 55.08,
+       "lng": 21.9
+      },
+      "distance": 420,
+      "pitch": 62,
+      "bearing": 80,
+      "transitionMs": 3500
+     },
+     "durationSec": 14,
+     "sources": [
+      {
+       "edition": "bogdanovich-alexander-t2",
+       "cite": "«Тильзитский мир», с. 296–297 по счёту копии: «на большом плоту посреди Немана два павильона»; «в час по полудни отчалили обе лодки»",
+       "flag": "S"
+      }
+     ],
+     "people": [
+      "napoleon",
+      "alexander-i"
+     ],
+     "kind": "diplomacy"
+    },
+    {
+     "caption": "25 июня (7 июля) 1807 года подписан Тильзитский мир. Из польских земель Пруссии создано герцогство Варшавское; Россия входит в континентальную систему.",
+     "what": "Тильзитский мир",
+     "where": {
+      "name": "Тильзит",
+      "coord": {
+       "lat": 55.081,
+       "lng": 21.888
+      },
+      "modernName": "Советск"
+     },
+     "date": "1807-07-07",
+     "time": "12:00",
+     "camera": {
+      "target": {
+       "lat": 54.6,
+       "lng": 21.5
+      },
+      "distance": 900,
+      "pitch": 56,
+      "bearing": 95,
+      "transitionMs": 3500
+     },
+     "durationSec": 16,
+     "sources": [
+      {
+       "edition": "bogdanovich-alexander-t2",
+       "cite": "с. 300: трактат, «подписанный 25-го (7-го) и ратификованный 27-го июня (9-го июля)»; герцогство Варшавское; континентальная система",
+       "flag": "S"
+      }
+     ],
+     "people": [
+      "napoleon",
+      "alexander-i"
+     ],
+     "kind": "diplomacy"
+    }
+   ],
+   "exam": {
+    "dates": [
+     "2 (14) июня 1807 г. — сражение при Фридланде",
+     "25 июня (7 июля) 1807 г. — Тильзитский мир"
+    ],
+    "figures": [
+     "Александр I",
+     "Наполеон I",
+     "Л. Л. Беннигсен"
+    ],
+    "terms": [
+     "четвёртая антифранцузская коалиция",
+     "Тильзитский мир",
+     "континентальная блокада",
+     "герцогство Варшавское"
+    ],
+    "takeaway": "После поражения при Фридланде Россия заключила Тильзитский мир и союз с Францией и была втянута в континентальную блокаду Англии.",
+    "refs": [
+     {
+      "subject": "история",
+      "wording": "Участие России в 3-й и 4-й антинаполеоновских коалициях.",
+      "provenance": {
+       "sourceId": "frp-history",
+       "citationDetail": "8 класс, раздел «Политика правительства Александра I»",
+       "certainty": "V"
+      }
+     },
+     {
+      "exam": "ОГЭ",
+      "subject": "история",
+      "code": "4.2",
+      "wording": "Внешняя политика России. Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в. Россия – великая мировая держава",
+      "provenance": {
+       "sourceId": "fipi-oge-2026-history",
+       "citationDetail": "элемент содержания 4.2; прочитан повторно 8 декабря 2026 г.",
+       "certainty": "V"
+      }
+     }
+    ],
+    "src": [
+     [
+      "bogdanovich-alexander-t2",
+      "по оглавлению тома"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "finland",
+   "part": "prologue",
+   "title": "Эрфурт. Финляндия",
+   "subtitle": "Пролог. Союз с Наполеоном, война со Швецией",
+   "mood": "northern-ice",
+   "place": {
+    "name": "Або",
+    "coord": {
+     "lat": 60.4518,
+     "lng": 22.2666
+    },
+    "modernName": "Турку"
+   },
+   "places": [
+    {
+     "id": "erfurt",
+     "name": "Эрфурт",
+     "lat": 50.978,
+     "lng": 11.029,
+     "kind": "city",
+     "rank": 2
+    },
+    {
+     "id": "abo",
+     "name": "Або",
+     "lat": 60.4518,
+     "lng": 22.2666,
+     "kind": "city",
+     "rank": 1,
+     "modern": "Турку",
+     "emphasis": true
+    },
+    {
+     "id": "stockholm",
+     "name": "Стокгольм",
+     "lat": 59.3293,
+     "lng": 18.0686,
+     "kind": "city",
+     "rank": 2
+    },
+    {
+     "id": "fredrikshamn",
+     "name": "Фридрихсгам",
+     "lat": 60.569,
+     "lng": 27.198,
+     "kind": "city",
+     "rank": 2,
+     "modern": "Хамина"
+    }
+   ],
+   "beats": [
+    {
+     "caption": "Эрфурт, осень 1808 года. Александр I и Наполеон встречаются снова: 30 сентября (12 октября) союз скреплён конвенцией.",
+     "what": "Свидание в Эрфурте",
+     "where": {
+      "name": "Эрфурт",
+      "coord": {
+       "lat": 50.978,
+       "lng": 11.029
+      }
+     },
+     "date": "1808-10-12",
+     "time": "12:00",
+     "camera": {
+      "target": {
+       "lat": 51.0,
+       "lng": 11.2
+      },
+      "distance": 760,
+      "pitch": 58,
+      "bearing": 60,
+      "transitionMs": 3500
+     },
+     "durationSec": 20,
+     "sources": [
+      {
+       "edition": "bogdanovich-alexander-t2",
+       "cite": "«Свидание в Эрфурте (1808 г.)»: конвенция «30-го сентября (12-го октября)»",
+       "flag": "S"
+      }
+     ],
+     "people": [
+      "napoleon",
+      "alexander-i"
+     ],
+     "kind": "diplomacy"
+    },
+    {
+     "caption": "Зима 1809 года. 26 февраля (10 марта) корпус Багратиона выходит из окрестностей Або на лёд Ботнического залива — к Аландам, к шведскому берегу.",
+     "what": "Ледовый поход",
+     "where": {
+      "name": "Аландские острова",
+      "coord": {
+       "lat": 60.26,
+       "lng": 20.78
+      }
+     },
+     "date": "1809-03-10",
+     "time": "09:00",
+     "camera": {
+      "target": {
+       "lat": 60.3,
+       "lng": 21.3
+      },
+      "distance": 520,
+      "pitch": 60,
+      "bearing": 265,
+      "transitionMs": 3500
+     },
+     "durationSec": 16,
+     "sources": [
+      {
+       "edition": "bogdanovich-alexander-t2",
+       "cite": "«Фридрихсгамский мир (1809 г.)»: «26-го февраля (10-го марта) корпус князя Багратиона выступил из окрестностей Або… по ледяной пустыне»; переход через Кваркен",
+       "flag": "S"
+      }
+     ],
+     "people": [
+      "bagration"
+     ],
+     "kind": "movement"
+    },
+    {
+     "caption": "Фридрихсгамский мир 1809 года завершает войну. Финляндия, объявленная российской ещё манифестом 1808 года, остаётся за Россией.",
+     "what": "Фридрихсгамский мир",
+     "where": {
+      "name": "Фридрихсгам",
+      "coord": {
+       "lat": 60.569,
+       "lng": 27.198
+      },
+      "modernName": "Хамина"
+     },
+     "date": "1809-09-17",
+     "time": "12:00",
+     "camera": {
+      "target": {
+       "lat": 60.9,
+       "lng": 25.5
+      },
+      "distance": 900,
+      "pitch": 56,
+      "bearing": 100,
+      "transitionMs": 3500
+     },
+     "durationSec": 18,
+     "sources": [
+      {
+       "edition": "bogdanovich-alexander-t2",
+       "cite": "«Фридрихсгамский мир (1809 г.)»",
+       "flag": "S"
+      },
+      {
+       "edition": "md-1841-finland",
+       "cite": "с. 66: манифест «о признании шведской Финляндии российскою областью»",
+       "flag": "S"
+      }
+     ],
+     "people": [],
+     "kind": "diplomacy"
+    }
+   ],
+   "exam": {
+    "dates": [
+     "1808 г. — свидание Александра I и Наполеона в Эрфурте",
+     "1808–1809 гг. — русско-шведская война",
+     "1809 г. — Фридрихсгамский мир: Финляндия в составе России"
+    ],
+    "figures": [
+     "Александр I",
+     "П. И. Багратион",
+     "М. Б. Барклай-де-Толли"
+    ],
+    "terms": [
+     "Эрфуртская конвенция",
+     "Фридрихсгамский мир"
+    ],
+    "takeaway": "Союз с Наполеоном дал России свободу рук на севере: по итогам войны со Швецией 1808–1809 гг. к России отошла Финляндия.",
+    "refs": [
+     {
+      "subject": "история",
+      "wording": "Участие России в 3-й и 4-й антинаполеоновских коалициях.",
+      "provenance": {
+       "sourceId": "frp-history",
+       "citationDetail": "8 класс, раздел «Политика правительства Александра I»",
+       "certainty": "V"
+      }
+     },
+     {
+      "exam": "ОГЭ",
+      "subject": "история",
+      "code": "4.2",
+      "wording": "Внешняя политика России. Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в. Россия – великая мировая держава",
+      "provenance": {
+       "sourceId": "fipi-oge-2026-history",
+       "citationDetail": "элемент содержания 4.2; прочитан повторно 8 декабря 2026 г.",
+       "certainty": "V"
+      }
+     }
+    ],
+    "src": [
+     [
+      "bogdanovich-alexander-t2",
+      "по оглавлению тома"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "eve",
+   "part": "prologue",
+   "title": "Канун",
+   "subtitle": "Пролог. Разрыв с Наполеоном и два мира на флангах",
+   "mood": "spring-light",
+   "place": {
+    "name": "Петербург",
+    "coord": {
+     "lat": 59.94,
+     "lng": 30.31
+    },
+    "modernName": "Санкт-Петербург"
+   },
+   "places": [
+    {
+     "id": "bucharest",
+     "name": "Бухарест",
+     "lat": 44.4268,
+     "lng": 26.1025,
+     "kind": "city",
+     "rank": 1,
+     "emphasis": true
+    }
+   ],
+   "beats": [
+    {
+     "caption": "1810 год. Континентальная система тяготит Россию. Её новый тариф вызывает неудовольствие Наполеона; он начинает готовиться к войне.",
+     "what": "Тариф 1810 года",
+     "where": {
+      "name": "Петербург",
+      "coord": {
+       "lat": 59.94,
+       "lng": 30.31
+      },
+      "modernName": "Санкт-Петербург"
+     },
+     "date": "1810-12-31",
+     "time": "12:00",
+     "camera": {
+      "target": {
+       "lat": 58.5,
+       "lng": 29.0
+      },
+      "distance": 1200,
+      "pitch": 54,
+      "bearing": 250,
+      "transitionMs": 3500
+     },
+     "durationSec": 20,
+     "sources": [
+      {
+       "edition": "bogdanovich-alexander-t3",
+       "cite": "с. 102–108: «Континентальная система и переговоры о ней. Неудовольствие Наполеона по поводу тарифа 1810 года. Приготовления его к войне»",
+       "flag": "S"
+      }
+     ],
+     "people": [
+      "alexander-i"
+     ],
+     "kind": "decision"
+    },
+    {
+     "caption": "24 марта (5 апреля) 1812 года подписан союзный трактат России со Швецией — за три месяца до вторжения.",
+     "what": "Союз со Швецией",
+     "where": {
+      "name": "Петербург",
+      "coord": {
+       "lat": 59.94,
+       "lng": 30.31
+      },
+      "modernName": "Санкт-Петербург"
+     },
+     "date": "1812-04-05",
+     "time": "12:00",
+     "camera": {
+      "target": {
+       "lat": 59.9,
+       "lng": 27.5
+      },
+      "distance": 820,
+      "pitch": 58,
+      "bearing": 275,
+      "transitionMs": 3500
+     },
+     "durationSec": 20,
+     "sources": [
+      {
+       "edition": "bogdanovich-alexander-t3",
+       "cite": "с. 155–161: «Союз России с Швецией»; прим. 11: союзный трактат 24-го марта (5-го апреля) за подписью графа Румянцева и графа Левенгельма",
+       "flag": "S"
+      }
+     ],
+     "people": [
+      "alexander-i"
+     ],
+     "kind": "diplomacy"
+    },
+    {
+     "caption": "16 (28) мая 1812 года в Бухаресте подписан мир с Турцией: Россия получает Бессарабию. До вторжения Наполеона — 27 дней.",
+     "what": "Бухарестский мир",
+     "where": {
+      "name": "Бухарест",
+      "coord": {
+       "lat": 44.4268,
+       "lng": 26.1025
+      }
+     },
+     "date": "1812-05-28",
+     "time": "12:00",
+     "camera": {
+      "target": {
+       "lat": 45.0,
+       "lng": 26.5
+      },
+      "distance": 760,
+      "pitch": 58,
+      "bearing": 330,
+      "transitionMs": 3500
+     },
+     "durationSec": 20,
+     "sources": [
+      {
+       "edition": "bogdanovich-alexander-t3",
+       "cite": "с. 161–164: «по условиям трактата, подписанного 16-го (28-го) мая, в Бухаресте, Россия получила Бессарабию»",
+       "flag": "S"
+      }
+     ],
+     "people": [
+      "kutuzov"
+     ],
+     "kind": "diplomacy"
+    }
+   ],
+   "exam": {
+    "dates": [
+     "1810 г. — новый таможенный тариф России",
+     "24 марта (5 апреля) 1812 г. — союз со Швецией",
+     "16 (28) мая 1812 г. — Бухарестский мир с Турцией"
+    ],
+    "figures": [
+     "М. И. Кутузов",
+     "Александр I"
+    ],
+    "terms": [
+     "континентальная блокада",
+     "Бухарестский мир",
+     "Бессарабия"
+    ],
+    "takeaway": "К лету 1812 года союз с Францией распался. Россия успела обезопасить фланги: союз со Швецией и Бухарестский мир с Турцией.",
+    "refs": [
+     {
+      "subject": "история",
+      "wording": "Участие России в 3-й и 4-й антинаполеоновских коалициях.",
+      "provenance": {
+       "sourceId": "frp-history",
+       "citationDetail": "8 класс, раздел «Политика правительства Александра I»",
+       "certainty": "V"
+      }
+     },
+     {
+      "exam": "ОГЭ",
+      "subject": "история",
+      "code": "4.2",
+      "wording": "Внешняя политика России. Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в. Россия – великая мировая держава",
+      "provenance": {
+       "sourceId": "fipi-oge-2026-history",
+       "citationDetail": "элемент содержания 4.2; прочитан повторно 8 декабря 2026 г.",
+       "certainty": "V"
+      }
+     }
+    ],
+    "src": [
+     [
+      "bogdanovich-alexander-t3",
+      "по оглавлению тома"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "campaign-1813",
+   "part": "epilogue",
+   "title": "За Неман",
+   "subtitle": "Эпилог. Заграничный поход: 1813 год",
+   "mood": "spring-light",
+   "place": {
+    "name": "Калиш",
+    "coord": {
+     "lat": 51.762,
+     "lng": 18.091
+    }
+   },
+   "places": [
+    {
+     "id": "merech",
+     "name": "Мереч",
+     "lat": 54.163,
+     "lng": 24.185,
+     "kind": "village",
+     "rank": 2,
+     "modern": "Меркине"
+    },
+    {
+     "id": "kalisz",
+     "name": "Калиш",
+     "lat": 51.762,
+     "lng": 18.091,
+     "kind": "city",
+     "rank": 1,
+     "emphasis": true
+    },
+    {
+     "id": "lutzen",
+     "name": "Люцен",
+     "lat": 51.258,
+     "lng": 12.139,
+     "kind": "field",
+     "rank": 2
+    },
+    {
+     "id": "bautzen",
+     "name": "Бауцен",
+     "lat": 51.181,
+     "lng": 14.424,
+     "kind": "field",
+     "rank": 2
+    },
+    {
+     "id": "berlin",
+     "name": "Берлин",
+     "lat": 52.52,
+     "lng": 13.405,
+     "kind": "city",
+     "rank": 2
+    }
+   ],
+   "beats": [
+    {
+     "caption": "1 (13) января 1813 года русская армия с главной квартирой переходит Неман у Мереча. Теперь река — начало похода на запад.",
+     "what": "Переход через Неман",
+     "where": {
+      "name": "Мереч",
+      "coord": {
+       "lat": 54.163,
+       "lng": 24.185
+      },
+      "modernName": "Меркине"
+     },
+     "date": "1813-01-13",
+     "time": "10:00",
+     "camera": {
+      "target": {
+       "lat": 54.2,
+       "lng": 24.0
+      },
+      "distance": 620,
+      "pitch": 60,
+      "bearing": 255,
+      "transitionMs": 3500
+     },
+     "durationSec": 16,
+     "sources": [
+      {
+       "edition": "bogdanovich-alexander-t4",
+       "cite": "с. 5: «войска Тормасова, перейдя через Неман у Мереча, 1 (13) января, прибыли вместе с главною квартирою…»",
+       "flag": "S"
+      }
+     ],
+     "people": [
+      "kutuzov",
+      "tormasov"
+     ],
+     "kind": "movement"
+    },
+    {
+     "caption": "16 (28) февраля 1813 года в Калише Россия и Пруссия заключают союзный трактат против Наполеона.",
+     "what": "Калишский союз",
+     "where": {
+      "name": "Калиш",
+      "coord": {
+       "lat": 51.762,
+       "lng": 18.091
+      }
+     },
+     "date": "1813-02-28",
+     "time": "12:00",
+     "camera": {
+      "target": {
+       "lat": 51.8,
+       "lng": 18.0
+      },
+      "distance": 700,
+      "pitch": 58,
+      "bearing": 260,
+      "transitionMs": 3500
+     },
+     "durationSec": 16,
+     "sources": [
+      {
+       "edition": "bogdanovich-alexander-t4",
+       "cite": "с. 10–14; прим. 5: «союзный трактат, заключённый в Бреславле и Калише, 15 (27) и 16 (28) февраля 1813 года»",
+       "flag": "S"
+      }
+     ],
+     "people": [
+      "kutuzov",
+      "alexander-i"
+     ],
+     "kind": "diplomacy"
+    },
+    {
+     "caption": "Весной 1813 года Наполеон с новой армией наступает: 20 апреля (2 мая) — сражение при Люцене, 8–9 (20–21) мая — при Бауцене.",
+     "what": "Люцен и Бауцен",
+     "where": {
+      "name": "Бауцен",
+      "coord": {
+       "lat": 51.181,
+       "lng": 14.424
+      }
+     },
+     "date": "1813-05-21",
+     "time": "15:00",
+     "camera": {
+      "target": {
+       "lat": 51.2,
+       "lng": 13.4
+      },
+      "distance": 560,
+      "pitch": 60,
+      "bearing": 270,
+      "transitionMs": 3500
+     },
+     "durationSec": 14,
+     "sources": [
+      {
+       "edition": "bogdanovich-alexander-t4",
+       "cite": "«Сражения при Люцене и Бауцене», с. 45, 61–75; с. 66–67: «в ночи на 9-е (21-е) мая», «утром 9-го (21-го) мая»",
+       "flag": "S"
+      }
+     ],
+     "people": [
+      "napoleon",
+      "wittgenstein",
+      "miloradovich"
+     ],
+     "kind": "battle"
+    }
+   ],
+   "exam": {
+    "dates": [
+     "1 (13) января 1813 г. — русская армия переходит Неман",
+     "16 (28) февраля 1813 г. — Калишский союзный договор с Пруссией"
+    ],
+    "figures": [
+     "М. И. Кутузов",
+     "Александр I",
+     "П. Х. Витгенштейн"
+    ],
+    "terms": [
+     "Заграничные походы русской армии",
+     "шестая антифранцузская коалиция"
+    ],
+    "takeaway": "Изгнав неприятеля, русская армия в январе 1813 года перешла Неман. К России присоединилась Пруссия: началось освобождение Германии.",
+    "refs": [
+     {
+      "subject": "история",
+      "wording": "Заграничные походы Русской армии в 1813–1814 гг.",
+      "provenance": {
+       "sourceId": "frp-history",
+       "citationDetail": "8 класс, раздел «Политика правительства Александра I»",
+       "certainty": "V"
+      }
+     },
+     {
+      "subject": "история",
+      "wording": "Заграничные походы русской армии. Венский конгресс",
+      "provenance": {
+       "sourceId": "frp-history",
+       "citationDetail": "8 класс, поурочное планирование, урок 96",
+       "certainty": "V"
+      }
+     },
+     {
+      "subject": "история",
+      "wording": "1813 – 1814 гг. – Заграничные походы русской армии",
+      "provenance": {
+       "sourceId": "iks-2014",
+       "citationDetail": "раздел IV, «События/даты»; даты стандарта — по старому стилю",
+       "certainty": "V"
+      }
+     },
+     {
+      "exam": "ОГЭ",
+      "subject": "история",
+      "code": "4.2",
+      "wording": "Внешняя политика России. Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в. Россия – великая мировая держава",
+      "provenance": {
+       "sourceId": "fipi-oge-2026-history",
+       "citationDetail": "элемент содержания 4.2; прочитан повторно 8 декабря 2026 г.",
+       "certainty": "V"
+      }
+     }
+    ],
+    "src": [
+     [
+      "bogdanovich-alexander-t4",
+      "по оглавлению тома"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "leipzig",
+   "part": "epilogue",
+   "title": "Лейпциг",
+   "subtitle": "Эпилог. «Битва народов»",
+   "mood": "autumn-sleet",
+   "place": {
+    "name": "Лейпциг",
+    "coord": {
+     "lat": 51.34,
+     "lng": 12.375
+    }
+   },
+   "places": [
+    {
+     "id": "kulm",
+     "name": "Кульм",
+     "lat": 50.699,
+     "lng": 13.939,
+     "kind": "field",
+     "rank": 2,
+     "modern": "Хлумец"
+    },
+    {
+     "id": "leipzig",
+     "name": "Лейпциг",
+     "lat": 51.34,
+     "lng": 12.375,
+     "kind": "city",
+     "rank": 1,
+     "emphasis": true
+    },
+    {
+     "id": "dresden",
+     "name": "Дрезден",
+     "lat": 51.05,
+     "lng": 13.74,
+     "kind": "city",
+     "rank": 2
+    }
+   ],
+   "beats": [
+    {
+     "caption": "17 (29) августа 1813 года у Кульма гвардия графа Остермана-Толстого с восьмого часа утра держит позицию против корпуса Вандама.",
+     "what": "Сражение при Кульме",
+     "where": {
+      "name": "Кульм",
+      "coord": {
+       "lat": 50.699,
+       "lng": 13.939
+      },
+      "modernName": "Хлумец"
+     },
+     "date": "1813-08-29",
+     "time": "08:00",
+     "camera": {
+      "target": {
+       "lat": 50.75,
+       "lng": 13.9
+      },
+      "distance": 420,
+      "pitch": 62,
+      "bearing": 200,
+      "transitionMs": 3500
+     },
+     "durationSec": 14,
+     "sources": [
+      {
+       "edition": "bogdanovich-alexander-t4",
+       "cite": "с. 187–194: «Дело при Кульме, 17 (29) августа»; «в 8-м часу утра»",
+       "flag": "S"
+      }
+     ],
+     "people": [
+      "osterman"
+     ],
+     "kind": "battle"
+    },
+    {
+     "caption": "Октябрь 1813 года, Лейпциг — «Битва народов». Союзники атакуют 4 (16) октября; 7 (19) октября город взят.",
+     "what": "Битва народов",
+     "where": {
+      "name": "Лейпциг",
+      "coord": {
+       "lat": 51.34,
+       "lng": 12.375
+      }
+     },
+     "date": "1813-10-19",
+     "time": "12:00",
+     "camera": {
+      "target": {
+       "lat": 51.3,
+       "lng": 12.5
+      },
+      "distance": 460,
+      "pitch": 62,
+      "bearing": 280,
+      "transitionMs": 3500
+     },
+     "durationSec": 16,
+     "sources": [
+      {
+       "edition": "bogdanovich-alexander-t4",
+       "cite": "с. 262–304: атака назначена на 4 (16) октября; «в „битве народов“ 1813 года»; взятие Лейпцига 7 (19) октября",
+       "flag": "S"
+      },
+      {
+       "edition": "fondation-napoleon-timeline",
+       "cite": "раздел «1813 – The Battle of Leipzig»",
+       "flag": "S"
+      }
+     ],
+     "people": [
+      "napoleon",
+      "alexander-i",
+      "schwarzenberg",
+      "barclay",
+      "bennigsen"
+     ],
+     "kind": "battle"
+    }
+   ],
+   "exam": {
+    "dates": [
+     "17 (29) августа 1813 г. — сражение при Кульме",
+     "4–7 (16–19) октября 1813 г. — битва при Лейпциге («Битва народов»)"
+    ],
+    "figures": [
+     "Александр I",
+     "М. Б. Барклай-де-Толли",
+     "А. И. Остерман-Толстой"
+    ],
+    "terms": [
+     "«Битва народов»"
+    ],
+    "takeaway": "Осенью 1813 года армии коалиции разбили Наполеона под Лейпцигом; Германия была освобождена, война перешла во Францию.",
+    "refs": [
+     {
+      "subject": "история",
+      "wording": "Заграничные походы Русской армии в 1813–1814 гг.",
+      "provenance": {
+       "sourceId": "frp-history",
+       "citationDetail": "8 класс, раздел «Политика правительства Александра I»",
+       "certainty": "V"
+      }
+     },
+     {
+      "subject": "история",
+      "wording": "4-7 октября 1813 г. – битва при Лейпциге",
+      "provenance": {
+       "sourceId": "iks-2014",
+       "citationDetail": "раздел IV, «События/даты»; даты стандарта — по старому стилю",
+       "certainty": "V"
+      }
+     },
+     {
+      "exam": "ОГЭ",
+      "subject": "история",
+      "code": "4.2",
+      "wording": "Внешняя политика России. Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в. Россия – великая мировая держава",
+      "provenance": {
+       "sourceId": "fipi-oge-2026-history",
+       "citationDetail": "элемент содержания 4.2; прочитан повторно 8 декабря 2026 г.",
+       "certainty": "V"
+      }
+     }
+    ],
+    "src": [
+     [
+      "bogdanovich-alexander-t4",
+      "по оглавлению тома"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "paris",
+   "part": "epilogue",
+   "title": "Париж",
+   "subtitle": "Эпилог. Вступление союзников в Париж",
+   "mood": "spring-light",
+   "place": {
+    "name": "Париж",
+    "coord": {
+     "lat": 48.8566,
+     "lng": 2.3522
+    }
+   },
+   "places": [
+    {
+     "id": "fontainebleau",
+     "name": "Фонтенбло",
+     "lat": 48.402,
+     "lng": 2.7,
+     "kind": "city",
+     "rank": 2
+    }
+   ],
+   "beats": [
+    {
+     "caption": "19 (31) марта 1814 года. В семь утра французские войска оставляют Париж; в девять русские у его предместий. Александр I вступает в город.",
+     "what": "Вступление в Париж",
+     "where": {
+      "name": "Париж",
+      "coord": {
+       "lat": 48.8566,
+       "lng": 2.3522
+      }
+     },
+     "date": "1814-03-31",
+     "time": "09:00",
+     "camera": {
+      "target": {
+       "lat": 48.9,
+       "lng": 2.5
+      },
+      "distance": 420,
+      "pitch": 62,
+      "bearing": 250,
+      "transitionMs": 3500
+     },
+     "durationSec": 18,
+     "sources": [
+      {
+       "edition": "bogdanovich-alexander-t4",
+       "cite": "с. 501–502: условия сдачи — войска маршалов выступят из Парижа 19 (31) марта в семь часов утра",
+       "flag": "S"
+      },
+      {
+       "edition": "md-zapiski-1814-1815",
+       "cite": "«Утро 19-го марта», с. 35: «В девять часов утра мы прибыли к предместиям Парижа»",
+       "flag": "S"
+      },
+      {
+       "edition": "fondation-napoleon-timeline",
+       "cite": "раздел «1814 – The French campaign»: вступление коалиции в Париж 31 марта 1814 г.",
+       "flag": "S"
+      }
+     ],
+     "people": [
+      "alexander-i",
+      "barclay",
+      "schwarzenberg"
+     ],
+     "kind": "movement",
+     "pullQuote": "pushkin-v-parizhe-ross"
+    },
+    {
+     "caption": "Через шесть дней в Фонтенбло Наполеон отрекается от престола. Его ждёт остров Эльба.",
+     "what": "Отречение Наполеона",
+     "where": {
+      "name": "Фонтенбло",
+      "coord": {
+       "lat": 48.402,
+       "lng": 2.7
+      }
+     },
+     "date": "1814-04-06",
+     "time": "12:00",
+     "camera": {
+      "target": {
+       "lat": 48.5,
+       "lng": 2.7
+      },
+      "distance": 560,
+      "pitch": 60,
+      "bearing": 200,
+      "transitionMs": 3500
+     },
+     "durationSec": 18,
+     "sources": [
+      {
+       "edition": "fondation-napoleon-timeline",
+       "cite": "раздел «1814 – The French campaign»: отречение в Фонтенбло, безусловное к 6 апреля; ссылка на Эльбу",
+       "flag": "S"
+      }
+     ],
+     "people": [
+      "napoleon"
+     ],
+     "kind": "decision"
+    }
+   ],
+   "exam": {
+    "dates": [
+     "18–19 (30–31) марта 1814 г. — капитуляция Парижа и вступление союзных войск",
+     "1814 г. — отречение Наполеона"
+    ],
+    "figures": [
+     "Александр I",
+     "Наполеон I"
+    ],
+    "terms": [
+     "Заграничные походы русской армии"
+    ],
+    "takeaway": "В марте 1814 года русская армия с союзниками вступила в Париж; Наполеон отрёкся от престола.",
+    "refs": [
+     {
+      "subject": "история",
+      "wording": "Заграничные походы Русской армии в 1813–1814 гг.",
+      "provenance": {
+       "sourceId": "frp-history",
+       "citationDetail": "8 класс, раздел «Политика правительства Александра I»",
+       "certainty": "V"
+      }
+     },
+     {
+      "subject": "история",
+      "wording": "1813 – 1814 гг. – Заграничные походы русской армии",
+      "provenance": {
+       "sourceId": "iks-2014",
+       "citationDetail": "раздел IV, «События/даты»; даты стандарта — по старому стилю",
+       "certainty": "V"
+      }
+     },
+     {
+      "exam": "ОГЭ",
+      "subject": "история",
+      "code": "4.2",
+      "wording": "Внешняя политика России. Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в. Россия – великая мировая держава",
+      "provenance": {
+       "sourceId": "fipi-oge-2026-history",
+       "citationDetail": "элемент содержания 4.2; прочитан повторно 8 декабря 2026 г.",
+       "certainty": "V"
+      }
+     }
+    ],
+    "src": [
+     [
+      "bogdanovich-alexander-t4",
+      "по оглавлению тома"
+     ],
+     [
+      "fondation-napoleon-timeline",
+      "1814"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "vienna",
+   "part": "epilogue",
+   "title": "Вена",
+   "subtitle": "Эпилог. Венский конгресс и Священный союз",
+   "mood": "autumn-maneuver",
+   "place": {
+    "name": "Вена",
+    "coord": {
+     "lat": 48.2082,
+     "lng": 16.3738
+    }
+   },
+   "places": [],
+   "beats": [
+    {
+     "caption": "Вена. Державы-победительницы делят Европу заново: 28 мая (9 июня) 1815 года подписан главный акт конгресса. Через девять дней — Ватерлоо.",
+     "what": "Венский конгресс",
+     "where": {
+      "name": "Вена",
+      "coord": {
+       "lat": 48.2082,
+       "lng": 16.3738
+      }
+     },
+     "date": "1815-06-09",
+     "time": "12:00",
+     "camera": {
+      "target": {
+       "lat": 48.3,
+       "lng": 16.2
+      },
+      "distance": 820,
+      "pitch": 58,
+      "bearing": 80,
+      "transitionMs": 3500
+     },
+     "durationSec": 20,
+     "sources": [
+      {
+       "edition": "bogdanovich-alexander-t5",
+       "cite": "с. 42: «28 мая (9 июня), главный акт конгресса»",
+       "flag": "S"
+      },
+      {
+       "edition": "fondation-napoleon-timeline",
+       "cite": "раздел «1815 – A year like no other»: поражение 18 июня",
+       "flag": "S"
+      }
+     ],
+     "people": [
+      "alexander-i"
+     ],
+     "kind": "diplomacy"
+    },
+    {
+     "caption": "Перед отъездом из Парижа, 14 (26) сентября 1815 года, Александр I, император австрийский и король прусский заключают акт Священного союза.",
+     "what": "Священный союз",
+     "where": {
+      "name": "Париж",
+      "coord": {
+       "lat": 48.8566,
+       "lng": 2.3522
+      }
+     },
+     "date": "1815-09-26",
+     "time": "12:00",
+     "camera": {
+      "target": {
+       "lat": 48.9,
+       "lng": 4.5
+      },
+      "distance": 1300,
+      "pitch": 52,
+      "bearing": 75,
+      "transitionMs": 3500
+     },
+     "durationSec": 18,
+     "sources": [
+      {
+       "edition": "bogdanovich-alexander-t5",
+       "cite": "с. 94: «При отбытии из Парижа, император Александр с императором австрийским и королём прусским заключили акт, известный под именем „Священного союза“»; с. 389: «акт 14 (26) сентября»",
+       "flag": "S"
+      }
+     ],
+     "people": [
+      "alexander-i",
+      "francis-i",
+      "frederick-william-iii"
+     ],
+     "kind": "diplomacy"
+    }
+   ],
+   "exam": {
+    "dates": [
+     "1814–1815 гг. — Венский конгресс",
+     "14 (26) сентября 1815 г. — акт Священного союза"
+    ],
+    "figures": [
+     "Александр I"
+    ],
+    "terms": [
+     "Венский конгресс",
+     "Священный союз"
+    ],
+    "takeaway": "Венский конгресс закрепил новый порядок в Европе; по почину Александра I монархи России, Австрии и Пруссии заключили Священный союз.",
+    "refs": [
+     {
+      "subject": "история",
+      "wording": "Заграничные походы русской армии. Венский конгресс",
+      "provenance": {
+       "sourceId": "frp-history",
+       "citationDetail": "8 класс, поурочное планирование, урок 96",
+       "certainty": "V"
+      }
+     },
+     {
+      "subject": "история",
+      "wording": "1815 г. – Венский конгресс",
+      "provenance": {
+       "sourceId": "iks-2014",
+       "citationDetail": "раздел IV, «События/даты»; даты стандарта — по старому стилю",
+       "certainty": "V"
+      }
+     },
+     {
+      "exam": "ОГЭ",
+      "subject": "история",
+      "code": "4.2",
+      "wording": "Внешняя политика России. Отечественная война 1812 г. – важнейшее событие отечественной и мировой истории XIX в. Россия – великая мировая держава",
+      "provenance": {
+       "sourceId": "fipi-oge-2026-history",
+       "citationDetail": "элемент содержания 4.2; прочитан повторно 8 декабря 2026 г.",
+       "certainty": "V"
+      }
+     }
+    ],
+    "src": [
+     [
+      "bogdanovich-alexander-t5",
+      "по оглавлению тома"
+     ]
+    ]
+   }
+  }
+ ],
+ "insert": [
+  {
+   "chapter": "smolensk",
+   "beat": {
+    "caption": "В эти же дни, 15–18 (27–30) августа, Александр I в Або встречается с наследным принцем Швеции. Союз подтверждён конвенцией 18 (30) августа.",
+    "what": "Свидание в Або",
+    "where": {
+     "name": "Або",
+     "coord": {
+      "lat": 60.4518,
+      "lng": 22.2666
+     },
+     "modernName": "Турку"
+    },
+    "date": "1812-08-28",
+    "time": "12:00",
+    "camera": {
+     "target": {
+      "lat": 60.2,
+      "lng": 23.5
+     },
+     "distance": 760,
+     "pitch": 58,
+     "bearing": 300,
+     "transitionMs": 3500
+    },
+    "durationSec": 20,
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t3",
+      "cite": "с. 269–276: «Свидание государя с принцем в Або. Конвенция 18-го (30-го) августа»",
+      "flag": "S"
+     }
+    ],
+    "people": [
+     "alexander-i",
+     "karl-johan"
+    ],
+    "kind": "diplomacy"
+   }
+  }
+ ],
+ "nodes": [
+  {
+   "id": "tilsit-treaty-art-4",
+   "chapter": "tilsit",
+   "region": "army",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1807-07-07",
+   "headline": "Статья IV Тильзитского трактата",
+   "context": "Мир России с Францией: Наполеон «из уважения к императору всероссийскому» возвращает прусскому королю часть завоёванного. Русский текст статьи — как его приводит историк М. И. Богданович (1869).",
+   "excerpt": {
+    "text": "Император Наполеон, из уважения к Императору Всероссийскому и во изъявление своего искреннего желания соединить обе нации узами доверенности и непоколебимой дружбы, соглашается возвратить Королю Прусскому […] все завоёванные страны, города и земли, ниже сего означенные.",
+    "lang": "ru"
+   },
+   "source": "tilsit-treaty-1807",
+   "citation_detail": "т. 2, с. 300 (ст. IV)",
+   "flag": "V",
+   "place": {
+    "name": "Тильзит",
+    "lat": 55.081,
+    "lng": 21.888,
+    "modern": "Советск"
+   },
+   "people": [
+    "napoleon",
+    "alexander-i"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст копии и изображение страницы (лист 311, колонтитул «300»): слова совпали; пропуск […] — «союзнику Его Величества Императора Всероссийского,». Дата подписания на той же странице: «25-го (7-го)… июня (… июля)»."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "md-paris-19-march-1814",
+   "chapter": "paris",
+   "region": "paris",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "memoir",
+   "date_ns": "1814-03-31",
+   "later": true,
+   "headline": "«Недоставало только быть в Париже»",
+   "context": "Александр Михайловский-Данилевский, флигель-адъютант Александра I, едет в свите государя из Бонди к Парижу утром 19 (31) марта. Записки изданы в 1832 году.",
+   "excerpt": {
+    "text": "К довершению двухлетних побед, недоставало Русским только быть в Париже […]. В девять часов утра мы прибыли к предместиям Парижа",
+    "lang": "ru",
+    "speaker": "А. И. Михайловский-Данилевский"
+   },
+   "source": "md-zapiski-1814-1815",
+   "citation_detail": "«Утро 19-го марта», с. 35",
+   "flag": "V",
+   "place": {
+    "name": "Париж",
+    "lat": 48.8566,
+    "lng": 2.3522
+   },
+   "people": [
+    "alexander-i"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст копии и изображение страницы (лист 43, колонтитул «1814 года. 35»): слова совпали; пропуск […] — от «; до сей желанной минуты» до конца абзаца."
+   },
+   "evidence": "mentioned"
+  },
+  {
+   "id": "paris-capitulation-art-1",
+   "chapter": "paris",
+   "region": "paris",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1814-03-31",
+   "headline": "Условия сдачи Парижа",
+   "context": "Ночью на 19 (31) марта полковник М. Ф. Орлов в доме маршала Мармона пишет проект конвенции о сдаче города. Условия — как их приводит М. И. Богданович (1869).",
+   "excerpt": {
+    "text": "Французские войска, состоящие под командою маршалов герцогов Тревизского и Рагузского, выступят из Парижа, 19 (31) марта, в семь часов утра, и вывезут с собою весь свой обоз",
+    "lang": "ru"
+   },
+   "source": "paris-capitulation-1814",
+   "citation_detail": "т. 4, с. 501 (ст. 1-я и 2-я)",
+   "flag": "V",
+   "place": {
+    "name": "Париж",
+    "lat": 48.8566,
+    "lng": 2.3522
+   },
+   "people": [],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст копии и изображение страницы (лист 511, колонтитул «501»): слова совпали."
+   },
+   "evidence": "documented"
+  },
+  {
+   "id": "bucharest-treaty-1812",
+   "chapter": "eve",
+   "region": "army",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1812-05-28",
+   "evidence": "documented",
+   "headline": "«Учинено в Бухаресте мая 16 дня 1812 года»",
+   "context": "Заключительные строки мирного трактата с Турцией и начало его ратификации Александром I — по Полному собранию законов. Через 27 дней Великая армия перейдёт Неман.",
+   "excerpt": {
+    "text": "Учинено в Бухаресте Маия 16 дня 1812 года. Ратификация. Того ради Наше Императорское Величество, по довольном рассмотрении вышепрописанного договора вечного мира, подтвердили и ратификовали оный",
+    "lang": "ru"
+   },
+   "source": "psz-1-t32",
+   "citation_detail": "т. 32, с. 322",
+   "flag": "V",
+   "place": {
+    "name": "Бухарест",
+    "lat": 44.4268,
+    "lng": 26.1025
+   },
+   "people": [
+    "alexander-i",
+    "kutuzov"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (лист 322, колонтитул «322»): слова совпали."
+   }
+  },
+  {
+   "id": "holy-alliance-art-2",
+   "chapter": "vienna",
+   "region": "paris",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1815-09-26",
+   "evidence": "documented",
+   "headline": "Акт Священного союза: статья II",
+   "context": "Акт трёх монархов — Франца I, Фридриха-Вильгельма III и Александра I, — подписанный в Париже; русский текст по Полному собранию законов.",
+   "excerpt": {
+    "text": "Их Величества с нежнейшим попечением убеждают Своих подданных, со дня на день утверждаться в правилах и деятельном исполнении обязанностей, в которых наставил человеков Божественный Спаситель",
+    "lang": "ru"
+   },
+   "source": "psz-1-t33",
+   "citation_detail": "т. 33, с. 280 (ст. II)",
+   "flag": "V",
+   "place": {
+    "name": "Париж",
+    "lat": 48.8566,
+    "lng": 2.3522
+   },
+   "people": [
+    "alexander-i"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение верхней части страницы (лист 279, колонтитул «280»): слова совпали. Строка о месте и дне подписания («в Париже… сентября») прочитана только в распознанном тексте той же страницы."
+   }
+  },
+  {
+   "id": "pushkin-v-parizhe-ross",
+   "chapter": "paris",
+   "region": "paris",
+   "lens": "literature",
+   "kind": "reflection",
+   "form": "poem",
+   "date_ns": "1814-01-01",
+   "date_precision": "year",
+   "evidence": "documented",
+   "headline": "«В Париже росс!» — лицеист Пушкин, 1814",
+   "context": "«Воспоминания в Царском Селе»: пятнадцатилетний Пушкин пишет о пожаре Москвы и о русских в Париже. «Герой с улыбкой примиренья» — Александр I.",
+   "excerpt": {
+    "text": "В Париже росс! Где факел мщенья?\nПоникни, Галлия, главой!\nНо что я зрю? Герой с улыбкой примиренья\nГрядет с оливою златой.",
+    "lang": "ru",
+    "speaker": "А. С. Пушкин"
+   },
+   "source": "pushkin-soch-1903-t1",
+   "citation_detail": "«Воспоминания в Царском Селе», с. 84",
+   "flag": "V",
+   "place": {
+    "name": "Царское Село",
+    "lat": 59.7163,
+    "lng": 30.3956
+   },
+   "people": [
+    "alexander-i"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (лист 103, колонтитул «84»): строки совпали; заглавие — на листе 98 (распознанный текст). Год 1814 — по разделу тома, на странице не напечатан."
+   }
+  },
+  {
+   "id": "pushkin-napoleon-tilsit",
+   "chapter": "tilsit",
+   "region": "army",
+   "lens": "literature",
+   "kind": "reflection",
+   "form": "poem",
+   "date_ns": "1821-01-01",
+   "date_precision": "year",
+   "later": true,
+   "evidence": "documented",
+   "headline": "«Тильзит — при звуке сем обидном…»",
+   "context": "Стихотворение Пушкина «Наполеон», написанное на смерть императора: Тильзит как последняя слава «надменного героя» и обида, которую Россия смыла 1812 годом.",
+   "excerpt": {
+    "text": "Тильзит — при звуке сем обидном\nТеперь не побледнеет росс —\nТильзит надменного героя\nПоследней славою венчал",
+    "lang": "ru",
+    "speaker": "А. С. Пушкин"
+   },
+   "source": "pushkin-soch-1903-t1",
+   "citation_detail": "«Наполеон», с. 416",
+   "flag": "V",
+   "place": {
+    "name": "Тильзит",
+    "lat": 55.081,
+    "lng": 21.888,
+    "modern": "Советск"
+   },
+   "people": [
+    "napoleon"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (лист 435, колонтитул «416»): строки совпали; заглавие «Наполеон» — на с. 414 (распознанный текст). Год 1821 на странице не напечатан: по положению в томе, требует сверки."
+   }
+  },
+  {
+   "id": "md-vienna-etiquette",
+   "chapter": "vienna",
+   "region": "vienna",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "memoir",
+   "date_ns": "1815-06-09",
+   "later": true,
+   "evidence": "mentioned",
+   "headline": "Конгресс: монархи садятся по старшинству лет",
+   "context": "Михайловский-Данилевский был в Вене при Александре I. Один очевидец: как государь решил спор об этикете при открытии конгресса. Записки изданы в 1832 году.",
+   "excerpt": {
+    "text": "Когда, при открытии Конгресса, дошло до Его сведения, что рассуждаемо было об этикете […], то Он, будучи летами моложе всех из них, предложил […]: чтобы Монархи занимали места по летам своим",
+    "lang": "ru",
+    "speaker": "А. И. Михайловский-Данилевский"
+   },
+   "source": "md-zapiski-1814-1815",
+   "citation_detail": "с. 150",
+   "flag": "V",
+   "place": {
+    "name": "Вена",
+    "lat": 48.2082,
+    "lng": 16.3738
+   },
+   "people": [
+    "alexander-i"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (лист 158, колонтитул «150 Записки»): слова совпали; пропуски — «который надлежало наблюдать в собраниях Коронованных Глав» и «для избежания могущих возникнуть недоразумений, каковым в прежние времена бывало много примеров»."
+   }
+  },
+  {
+   "id": "hansard-perceval-11-may-1812",
+   "chapter": "eve",
+   "region": "london",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1812-05-11",
+   "evidence": "documented",
+   "headline": "Лондон: в палате общин застрелен первый министр",
+   "context": "11 мая 1812 года, вестибюль палаты общин: убит Спенсер Персиваль, глава правительства, которое ведёт войну с Наполеоном. Запись парламентских прений того же дня.",
+   "excerpt": {
+    "text": "…at about a quarter past five o’clock the report of a pistol shot was heard in the House and Gallery […]. It was immediately discovered that Mr. Perceval, on entering the lobby of the House, was shot by a person of the name of Bellingham",
+    "lang": "en",
+    "translation": "…около четверти шестого в зале и на галерее раздался пистолетный выстрел […]. Тотчас выяснилось, что в мистера Персиваля, входившего в вестибюль палаты, стрелял человек по имени Беллингем",
+    "translator": "перевод редакции"
+   },
+   "source": "hansard-23",
+   "citation_detail": "т. XXIII, стб. 165",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.4995,
+    "lng": -0.1248
+   },
+   "people": [],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (лист 94, столбцы 165–166, «May 11, 1812»): слова совпали; пропуск — описание шума в зале."
+   }
+  },
+  {
+   "id": "byron-awoke-famous-1812",
+   "chapter": "eve",
+   "region": "london",
+   "lens": "literature",
+   "kind": "witness",
+   "form": "memoir",
+   "date_ns": "1812-01-01",
+   "date_precision": "year",
+   "evidence": "mentioned",
+   "headline": "Байрон: «Проснулся знаменитым»",
+   "context": "1812 год: в Лондоне выходят первые песни «Паломничества Чайльд-Гарольда». Т. Мур в жизнеописании поэта приводит его собственную запись. Один очевидец — сам поэт.",
+   "excerpt": {
+    "text": "I awoke one morning and found myself famous.",
+    "lang": "en",
+    "speaker": "Дж. Г. Байрон",
+    "translation": "Однажды утром я проснулся и узнал, что знаменит.",
+    "translator": "перевод редакции"
+   },
+   "source": "moore-byron-1830-v1",
+   "citation_detail": "т. 1, с. 255",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.5074,
+    "lng": -0.1278
+   },
+   "people": [],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (/page/255): слова совпали. Год — по колонтитулу «A. D. 1812» соседней страницы."
+   }
+  },
+  {
+   "id": "us-congress-war-act-1812",
+   "chapter": "neman",
+   "region": "washington",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1812-06-18",
+   "date_precision": "day",
+   "evidence": "documented",
+   "headline": "Утверждён закон Конгресса США о войне с Великобританией",
+   "context": "На странице 755 открывается глава CII. Конгресс объявляет о состоянии войны с Великобританией и разрешает президенту использовать сухопутные и морские силы США. Мэдисон подписал закон 18 июня, за шесть дней до переправы Наполеона через Неман 24 июня.",
+   "excerpt": {
+    "text": "the whole land and naval force of the United States",
+    "lang": "en",
+    "translation": "все сухопутные и морские силы Соединённых Штатов",
+    "translator": "перевод редакции"
+   },
+   "source": "us-statutes-2-755",
+   "citation_detail": "The Public Statutes at Large, т. II, с. 755, 12-й Конгресс, 1-я сессия, гл. CII, строка утверждения.",
+   "place": {
+    "name": "Вашингтон",
+    "lat": 38.8899,
+    "lng": -77.009
+   },
+   "people": [
+    "madison"
+   ],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "сверка страницы закона в GovInfo и Библиотеке Конгресса",
+    "note": "Глава CII (102), утверждена 18 июня 1812 г. Дата 17 июня вверху страницы завершает предыдущий акт. Прокламация следующего дня также прямо называет 18-е числом акта.",
+    "scan": "https://www.govinfo.gov/content/pkg/STATUTE-2/pdf/STATUTE-2-Pg755.pdf",
+    "related_proclamation": "madison-proclamation-war-1812"
+   }
+  },
+  {
+   "id": "madison-proclamation-war-1812",
+   "chapter": "neman",
+   "region": "washington",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "manifesto",
+   "date_ns": "1812-06-19",
+   "date_precision": "day",
+   "evidence": "documented",
+   "headline": "Мэдисон обнародует прокламацию о войне с Великобританией",
+   "context": "На листе, напечатанном в Вашингтоне, стоят имена Мэдисона и госсекретаря Джеймса Монро. Президент ссылается на закон Конгресса от 18 июня. Закон утверждён за шесть дней, а прокламация датирована за пять дней до переправы Наполеона через Неман 24 июня.",
+   "excerpt": {
+    "text": "the nineteenth day of June, one thousand eight hundred and twelve",
+    "lang": "en",
+    "translation": "девятнадцатого дня июня тысяча восемьсот двенадцатого года",
+    "translator": "перевод редакции"
+   },
+   "source": "madison-broadside-1812",
+   "citation_detail": "Washington, 1812, 1 ненумерованный лист, лицевая сторона, строка DONE. Printed Ephemera Collection, Portfolio 228, Folder 8.",
+   "place": {
+    "name": "Вашингтон",
+    "lat": 38.8899,
+    "lng": -77.009
+   },
+   "people": [
+    "madison"
+   ],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "сверка издания и транскрипции Библиотеки Конгресса",
+    "note": "Прокламация называет 18-е числом акта; её собственная заключительная строка даёт 19 июня 1812 г. Дата относится к изданию прокламации президентом. День появления экземпляров в разных городах по ней не устанавливается. Прежняя ссылка на Richardson, т. II, с. 497, указывала лишь начало документа.",
+    "scan": "https://tile.loc.gov/storage-services/service/rbc/rbpe/rbpe22/rbpe228/22800800/001dr.jpg",
+    "transcription": "https://tile.loc.gov/storage-services/service/rbc/rbpe/rbpe22/rbpe228/22800800/22800800.pdf",
+    "related_act": "us-congress-war-act-1812"
+   }
+  },
+  {
+   "id": "jqa-niemen-news-28-june-1812",
+   "chapter": "neman",
+   "region": "petersburg",
+   "lens": "geopolitics",
+   "kind": "witness",
+   "form": "diary",
+   "date_ns": "1812-06-28",
+   "evidence": "mentioned",
+   "headline": "Петербург узнаёт: французы перешли Неман",
+   "context": "Американский посланник Джон Куинси Адамс записывает, что сказал ему секретарь французского посольства перед отъездом: курьер из Вильны доскакал за 47 часов.",
+   "excerpt": {
+    "text": "He told me that a courier had arrived last night from Wilna in forty-seven hours, with the news that hostilities had commenced—that the French had crossed the Niemen or Memel River at Kovno, which we found upon the great Russian map.",
+    "lang": "en",
+    "translation": "Он сказал мне, что вчера вечером из Вильны за сорок семь часов прибыл курьер с вестью, что военные действия начались: французы перешли Неман, или Мемель, у Ковно, — мы нашли его на большой русской карте.",
+    "translator": "перевод редакции"
+   },
+   "source": "jqa-memoirs-v2",
+   "citation_detail": "т. II, с. 382 (запись 28 июня)",
+   "place": {
+    "name": "Петербург",
+    "lat": 59.94,
+    "lng": 30.31,
+    "modern": "Санкт-Петербург"
+   },
+   "people": [
+    "napoleon"
+   ],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (/page/382): слова совпали."
+   }
+  },
+  {
+   "id": "wellington-salamanca-24-july-1812",
+   "chapter": "smolensk",
+   "region": "spain",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "report",
+   "date_ns": "1812-07-24",
+   "evidence": "documented",
+   "headline": "Испания: Веллингтон доносит о победе при Саламанке",
+   "context": "Пока русские армии идут на соединение к Смоленску, в Испании союзная армия разбивает маршала Мармона. Донесение Веллингтона военному министру лорду Батерсту.",
+   "excerpt": {
+    "text": "My aide de camp, Captain Lord Clinton, will present to your Lordship this account of a victory which the allied troops under my command gained in a general action, fought near Salamanca on the evening of the 22nd instant",
+    "lang": "en",
+    "translation": "Мой адъютант капитан лорд Клинтон представит вашей светлости это донесение о победе, которую союзные войска под моим начальством одержали в генеральном сражении под Саламанкой вечером 22-го сего месяца",
+    "translator": "перевод редакции"
+   },
+   "source": "wellington-dispatches-v9",
+   "citation_detail": "т. IX, с. 301",
+   "place": {
+    "name": "Саламанка",
+    "lat": 40.9651,
+    "lng": -5.664
+   },
+   "people": [],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (лист 308, колонтитул «Flores de Avila. 301»): слова совпали."
+   }
+  },
+  {
+   "id": "jqa-te-deum-bucharest-26-july-1812",
+   "chapter": "smolensk",
+   "region": "petersburg",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "diary",
+   "date_ns": "1812-07-26",
+   "evidence": "mentioned",
+   "headline": "Казанский собор: молебен о мире с Турцией, рядом Кутузов",
+   "context": "Армии отходят, но в Петербурге служат благодарственный молебен о Бухарестском мире. Адамс видит в соборе того, кто этот мир подписал.",
+   "excerpt": {
+    "text": "At ten this morning, the hour appointed for the celebration of the Te Deum for the peace concluded with the Ottoman Porte, I went with Mr. Smith to the Kazan Church […]. I saw there General Koutouzof, who signed the peace",
+    "lang": "en",
+    "translation": "В десять утра, в час, назначенный для благодарственного молебна о мире с Оттоманской Портой, я с мистером Смитом пошёл в Казанский собор […]. Я видел там генерала Кутузова, который подписал этот мир",
+    "translator": "перевод редакции"
+   },
+   "source": "jqa-memoirs-v2",
+   "citation_detail": "т. II, с. 393 (запись 26 июля)",
+   "place": {
+    "name": "Петербург, Казанский собор",
+    "lat": 59.9342,
+    "lng": 30.3245,
+    "modern": "Санкт-Петербург"
+   },
+   "people": [
+    "kutuzov"
+   ],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (/page/393; месяц — по колонтитулу «[July» с. 392): слова совпали."
+   }
+  },
+  {
+   "id": "jqa-us-war-news-6-aug-1812",
+   "chapter": "smolensk",
+   "region": "petersburg",
+   "lens": "geopolitics",
+   "kind": "witness",
+   "form": "diary",
+   "date_ns": "1812-08-06",
+   "evidence": "mentioned",
+   "headline": "Через шесть недель: весть о войне Америки доходит до Петербурга",
+   "context": "В Петербург привозят нью-йоркскую газету от 22 июня с посланием президента Мэдисона Конгрессу. Американский посланник узнаёт о войне своей страны с Британией.",
+   "excerpt": {
+    "text": "Mr. Proud dined with us, and brought with him the New York Commercial Advertiser of 22d June, containing the message from the President of the United States to Congress […] recommending a declaration of war",
+    "lang": "en",
+    "translation": "Мистер Прауд обедал у нас и привёз «Нью-Йорк коммершл эдвертайзер» от 22 июня с посланием президента Соединённых Штатов Конгрессу […], где он советует объявить войну",
+    "translator": "перевод редакции"
+   },
+   "source": "jqa-memoirs-v2",
+   "citation_detail": "т. II, с. 396 (запись 6 августа)",
+   "place": {
+    "name": "Петербург",
+    "lat": 59.94,
+    "lng": 30.31,
+    "modern": "Санкт-Петербург"
+   },
+   "people": [
+    "madison"
+   ],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (/page/396, колонтитул «[August»): слова совпали."
+   }
+  },
+  {
+   "id": "rostopchin-afisha-16-31-aug-1812",
+   "chapter": "moscow",
+   "region": "moscow",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "broadsheet",
+   "date_ns": "1812-09-12",
+   "evidence": "documented",
+   "headline": "Афиша Ростопчина: «Я завтра рано еду к светлейшему князю»",
+   "context": "Главнокомандующий в Москве граф Ф. В. Ростопчин накануне оставления города обещает москвичам скорую битву. «Светлейший князь» — М. И. Кутузов. Афиша от 31 августа (12 сентября).",
+   "excerpt": {
+    "text": "Я завтра рано еду к светлейшему князю, чтобы с ним переговорить, действовать и помогать войскам истреблять злодеев. Станем и мы из них дух искоренять и этих гостей к чорту отправлять.",
+    "lang": "ru",
+    "speaker": "Ф. В. Ростопчин"
+   },
+   "source": "rostopchin-afishi-1889",
+   "citation_detail": "№ XVI, с. 48",
+   "place": {
+    "name": "Москва",
+    "lat": 55.752,
+    "lng": 37.6175
+   },
+   "people": [
+    "rostopchin",
+    "kutuzov"
+   ],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (лист 57: «XVI», «31-го августа, 1812. Суббота.», номер страницы 48 в распознанном тексте): слова совпали."
+   }
+  },
+  {
+   "id": "jqa-moscow-rumours-25-sept-1812",
+   "chapter": "moscow",
+   "region": "petersburg",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "diary",
+   "date_ns": "1812-09-25",
+   "evidence": "mentioned",
+   "headline": "Петербург молчит о Москве: за слух метут улицы",
+   "context": "Через две недели после оставления Москвы правительство ещё ничего не объявило. Американский посланник записывает слухи и страх говорить.",
+   "excerpt": {
+    "text": "Nothing official has yet been published by the Government concerning the occupation of Moscow, and the rumors are innumerable. Several persons, it is said, have been made to sweep the streets for having said that Moscow was taken; so that the people are afraid of talking.",
+    "lang": "en",
+    "translation": "Правительство ещё ничего не объявило о занятии Москвы, а слухам нет числа. Говорят, нескольких человек заставили мести улицы за то, что они сказали, будто Москва взята; так что люди боятся говорить.",
+    "translator": "перевод редакции"
+   },
+   "source": "jqa-memoirs-v2",
+   "citation_detail": "т. II, с. 405 (запись 25 сентября)",
+   "place": {
+    "name": "Петербург",
+    "lat": 59.94,
+    "lng": 30.31,
+    "modern": "Санкт-Петербург"
+   },
+   "people": [
+    "kutuzov"
+   ],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (/page/405): слова совпали; день записи — по метке «25th.» распознанного текста, за ней — «27th.» (годовщина коронации)."
+   }
+  },
+  {
+   "id": "prince-regent-speech-30-nov-1812",
+   "chapter": "berezina",
+   "region": "london",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1812-11-30",
+   "evidence": "documented",
+   "headline": "Лондон: принц-регент о «воодушевлении русского народа»",
+   "context": "Речь принца-регента при открытии парламента. В той же речи — о войне, объявленной Соединёнными Штатами: три войны 1812 года в одном документе.",
+   "excerpt": {
+    "text": "The enthusiasm of the Russian nation has increased with the difficulties of the contest, and with the dangers with which they were surrounded. They have submitted to sacrifices of which there are few examples in the history of the world",
+    "lang": "en",
+    "translation": "Воодушевление русского народа росло вместе с трудностями борьбы и опасностями, которые его окружали. Он пошёл на жертвы, которым немного примеров в истории мира",
+    "translator": "перевод редакции"
+   },
+   "source": "hansard-24",
+   "citation_detail": "т. XXIV, стб. 13",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.4995,
+    "lng": -0.1248
+   },
+   "people": [
+    "prince-regent",
+    "alexander-i",
+    "madison"
+   ],
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (лист 26, столбцы 13–14, «Nov. 30, 1812»): слова совпали; о войне с США — стб. 14 той же страницы."
+   }
+  },
+  {
+   "id": "jqa-leipzig-news-2-nov-1813",
+   "chapter": "leipzig",
+   "region": "petersburg",
+   "lens": "geopolitics",
+   "kind": "witness",
+   "form": "diary",
+   "date_ns": "1813-11-02",
+   "evidence": "mentioned",
+   "headline": "Петербург: первая весть о победе под Лейпцигом",
+   "context": "Через две недели после «Битвы народов» американский посланник записывает первые цифры — со слов, идущих от вдовствующей императрицы. Это слух, а не учёт: цифры не проверены.",
+   "excerpt": {
+    "text": "Mr. Lewis gave me the first news of the great victory of the allies over Napoleon and his army near Leipsic—there had been a rumor of this battle yesterday.",
+    "lang": "en",
+    "translation": "Мистер Льюис принёс мне первую весть о великой победе союзников над Наполеоном и его армией под Лейпцигом — слух об этой битве ходил ещё вчера.",
+    "translator": "перевод редакции"
+   },
+   "source": "jqa-memoirs-v2",
+   "citation_detail": "т. II, с. 539 (запись 2 ноября)",
+   "flag": "V",
+   "place": {
+    "name": "Петербург",
+    "lat": 59.94,
+    "lng": 30.31,
+    "modern": "Санкт-Петербург"
+   },
+   "people": [
+    "napoleon"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Распознанный текст и изображение страницы (/page/539; месяц — по колонтитулу «[November» с. 538): слова совпали."
+   }
+  },
+  {
+   "id": "austro-french-alliance-14-march-1812",
+   "chapter": "eve",
+   "region": "vienna",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1812-03-14",
+   "evidence": "documented",
+   "headline": "Австрия обещает Наполеону тридцать тысяч солдат",
+   "context": "Союзный договор Австрии с Францией подписали в Париже герцог Бассано и князь Шварценберг. Статья VIII велит держать союз в тайне, ратификации — обменять в Вене. Английский текст — по Annual Register за 1812 год.",
+   "excerpt": {
+    "text": "Art. 4. The succour stipulated by the preceding article shall be composed of 30,000 men (24,000 infantry, and 6,000 cavalry,) constantly kept up to the war establishment, and of a park of 60 pieces of cannon.",
+    "lang": "en",
+    "translation": "Ст. 4. Помощь, условленная предыдущей статьёй, составит 30 000 человек (24 000 пехоты и 6 000 конницы), постоянно содержимых по военному штату, и парк из 60 орудий.",
+    "translator": "перевод редакции"
+   },
+   "source": "the-annual-register-4c4ab7",
+   "citation_detail": "State Papers, с. *326 (ст. 4); подписи и дата «Done and signed at Paris, March 14, 1812» — с. *327",
+   "flag": "V",
+   "people": [
+    "napoleon",
+    "francis-i",
+    "schwarzenberg"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Изображение страниц (листы 629–630 копии, колонтитулы «*326», «*327»): слова статьи 4 и строка даты совпали с распознанным текстом. Издание даёт дату только по новому стилю; старый стиль — расчёт календаря."
+   }
+  },
+  {
+   "id": "metternich-dresden-may-1812",
+   "chapter": "eve",
+   "region": "vienna",
+   "lens": "geopolitics",
+   "kind": "witness",
+   "form": "memoir",
+   "date_ns": "1812-05-17",
+   "date_ns_end": "1812-05-28",
+   "later": true,
+   "evidence": "mentioned",
+   "headline": "Дрезден: Наполеон открывает Меттерниху план войны",
+   "context": "В Дрезден к Наполеону съехались император Франц и князья Рейнского союза; с Францем — министр Меттерних. Его записка о беседе издана в Вене в 1880 году. Дни в Дрездене — 5 (17) — 16 (28) мая, по Богдановичу.",
+   "excerpt": {
+    "text": "Mon entreprise est une de celles dont la patience renferme la solution. Le triomphe appartiendra au plus patient. Je vais ouvrir la campagne en passant le Niemen. Elle aura son terme à Smolensk et à Minsk. C'est là que je m'arrêterai.",
+    "lang": "fr",
+    "speaker": "Наполеон",
+    "addressee": "К. фон Меттерних",
+    "translation": "Моё предприятие из тех, разгадка которых — в терпении. Победа достанется самому терпеливому. Я открою кампанию переходом через Неман. Окончится она в Смоленске и Минске. Там я остановлюсь.",
+    "translator": "перевод редакции"
+   },
+   "source": "metternich-papiere-1880-1",
+   "citation_detail": "Th. 1, Bd. 1, с. 125. Подтверждений нет, кроме записки самого Меттерниха. Даты: М. И. Богданович, История Отечественной войны 1812 года, т. 1 (СПб., 1859), с. 86 — Франц и Меттерних в Дрездене на другой день после Наполеона, 5 (17) мая; с. 88 — Наполеон выехал 28 мая н. ст.",
+   "flag": "V",
+   "place": {
+    "name": "Дрезден",
+    "lat": 51.0504,
+    "lng": 13.7373
+   },
+   "people": [
+    "napoleon",
+    "francis-i"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Изображение страницы (лист 146 копии, колонтитул «125»): французские слова совпали. Даты — по изображениям страниц 86 и 88 т. 1 Богдановича (archive.org, istorijaotechestvennojvojny1812godapodo6, листы 105 и 107). День беседы в записке не назван: узел охватывает дни встречи."
+   }
+  },
+  {
+   "id": "orebro-sweden-britain-18-july-1812",
+   "chapter": "neman",
+   "region": "stockholm",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1812-07-18",
+   "evidence": "documented",
+   "headline": "Эребро: Швеция и Англия заключают мир",
+   "context": "В тот же день и там же, в Эребро, подписан мир России с Англией — «6th (18) July, 1812»: за спиной Наполеона складывается союз. Статья III шведско-английского договора — по английскому тексту Annual Register.",
+   "excerpt": {
+    "text": "III. If, in resentment of the present pacification […], any power whatsoever make war upon Sweden, his majesty the king of the united kingdom of Great Britain and Ireland, engages to take measures, in concert with his majesty the king of Sweden, for the security and independence of his states.",
+    "lang": "en",
+    "translation": "III. Если в отместку за настоящее замирение […] какая бы то ни было держава начнёт войну против Швеции, его величество король Соединённого королевства Великобритании и Ирландии обязуется принять меры, в согласии с его величеством королём шведским, для безопасности и независимости его владений.",
+    "translator": "перевод редакции"
+   },
+   "source": "the-annual-register-4c4ab7",
+   "citation_detail": "State Papers, с. *324 (ст. III); «Done at Orebro, on the 18th of July, 1812» — с. *325; русско-английский мир «Done at Orebro, the 6th (18) July, 1812» — с. *324",
+   "flag": "V",
+   "place": {
+    "name": "Эребро",
+    "lat": 59.2741,
+    "lng": 15.2066,
+    "modern": "Эребру"
+   },
+   "people": [
+    "charles-xiii",
+    "prince-regent"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Изображение страниц (листы 627–628 копии, колонтитулы «324*», «*325»): слова статьи III (пропуск […] — «and the re-establishment of the good intercourse between the two countries»), строка «Done at Orebro, on the 18th of July, 1812» и дата русско-английского договора в двух стилях совпали."
+   }
+  },
+  {
+   "id": "abo-karl-johan-alexander-1812",
+   "chapter": "smolensk",
+   "region": "stockholm",
+   "lens": "geopolitics",
+   "kind": "context",
+   "form": "record",
+   "date_ns": "1812-08-27",
+   "date_ns_end": "1812-08-31",
+   "evidence": "mentioned",
+   "headline": "Або: Александр I и шведский принц скрепляют союз",
+   "context": "15 (27) августа в Або на фрегате приходит наследный принц шведский, 18 (30) августа подписана конвенция. Наутро, на смотре русских войск, принц говорит царю — так в пересказе историка М. И. Богдановича (1859).",
+   "excerpt": {
+    "text": "Если же Вы будете побеждены, Европа подвергнется порабощению; все государи будут подчинены произволу Наполеона; лучше быть простым пахарем, нежели властвовать на таких унизительных условиях",
+    "lang": "ru",
+    "speaker": "Карл Юхан, наследный принц шведский",
+    "addressee": "Александр I"
+   },
+   "source": "m-i-bogdanovich-3cb636",
+   "citation_detail": "т. 2, с. 27 (прибытие принца 15 (27) августа), с. 28 (конвенция 18 (30) августа), с. 29 (слова принца, примеч. 19). Подтверждений нет, кроме: пересказ Богдановича по источнику его примечания 19",
+   "flag": "V",
+   "place": {
+    "name": "Або",
+    "lat": 60.4518,
+    "lng": 22.2666,
+    "modern": "Турку"
+   },
+   "people": [
+    "alexander-i",
+    "karl-johan"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Изображение страниц (листы 36 и 38 копии, колонтитулы «27», «29»): даты и слова принца совпали с распознанным текстом."
+   }
+  },
+  {
+   "id": "andreossy-plague-constantinople-1812",
+   "chapter": "maloyaroslavets",
+   "region": "constantinople",
+   "lens": "everyday",
+   "kind": "witness",
+   "form": "memoir",
+   "date_ns": "1812-10-01",
+   "date_precision": "month",
+   "date_ns_end": "1812-11-30",
+   "later": true,
+   "evidence": "mentioned",
+   "headline": "Константинополь: чума уносит две тысячи жизней в день",
+   "context": "Французский посол граф Андреосси прибыл в столицу султана 25 июля 1812 года и застал чуму. Пока Великая армия уходит от Москвы, Константинополь хоронит своих мёртвых. Записки изданы в Париже в 1828 году.",
+   "excerpt": {
+    "text": "La contagion fit depuis des progrès si rapides, que, pendant les mois d'octobre et de novembre, le nombre des Turcs seulement, morts victimes de ce fléau, fut de deux mille environ par jour : cet état violent de la maladie dura soixante-dix jours.",
+    "lang": "fr",
+    "speaker": "А.-Ф. Андреосси",
+    "translation": "С тех пор зараза шла так быстро, что в октябре и ноябре одних только турок умирало от этого бедствия около двух тысяч в день; такое неистовство болезни длилось семьдесят дней.",
+    "translator": "перевод редакции"
+   },
+   "source": "andreossy-constantinople-1828",
+   "citation_detail": "гл. XIII «De la Peste qui a régné à Constantinople en 1812», с. 178. Подтверждений нет, кроме записок Андреосси",
+   "flag": "V",
+   "place": {
+    "name": "Константинополь",
+    "lat": 41.0082,
+    "lng": 28.9784,
+    "modern": "Стамбул"
+   },
+   "people": [
+    "mahmud-ii"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Изображение страницы (лист 229 копии Google Books, колонтитул «178»): слова совпали; день прибытия посла на той же странице — «25 juillet 1812»."
+   }
+  },
+  {
+   "id": "vienna-congress-act-art-1",
+   "chapter": "vienna",
+   "region": "vienna",
+   "lens": "geopolitics",
+   "kind": "official",
+   "form": "record",
+   "date_ns": "1815-06-09",
+   "evidence": "documented",
+   "headline": "Акт Венского конгресса: герцогство Варшавское — России",
+   "context": "28 мая (9 июня) 1815 года в Вене подписан главный трактат конгресса. Первая же статья отдаёт России бóльшую часть герцогства Варшавского. Русский текст — по Полному собранию законов.",
+   "excerpt": {
+    "text": "Герцогство Варшавское, за исключением тех областей и округов, коим в нижеследующих статьях положено иное назначение, навсегда присоединяется к Российской Империи. Оно в силу своей Конституции будет в неразрывной с Россиею связи, и во владении Его Величества Императора Всероссийского, Наследников Его и преемников на вечные времена.",
+    "lang": "ru"
+   },
+   "source": "psz-1-t33",
+   "citation_detail": "т. 33, № 25863, с. 146 (ст. 1); заглавие и дата «Мая 28 / Июня 9» — с. 144",
+   "flag": "V",
+   "place": {
+    "name": "Вена",
+    "lat": 48.2082,
+    "lng": 16.3738
+   },
+   "people": [
+    "alexander-i",
+    "francis-i"
+   ],
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Изображение страниц (листы 143 и 145 копии, колонтитулы «144», «146»): заглавие акта, дата в двух стилях и слова статьи 1 совпали."
+   }
+  },
+  {
+   "id": "batyushkov-perekhod-cherez-rein",
+   "chapter": "leipzig",
+   "region": "army",
+   "lens": "literature",
+   "kind": "reflection",
+   "form": "poem",
+   "date_ns": "1814-01-01",
+   "date_precision": "year",
+   "later": true,
+   "evidence": "documented",
+   "headline": "Батюшков: «Мы здесь, о Реин, здесь!»",
+   "context": "Издатель «Опытов» (1817) предупреждает: многие стихи написаны «посреди шума лагерей». «Переход через Рейн», помеченный 1814 годом, — голос всадника, чей конь отделился от строя к реке.",
+   "excerpt": {
+    "text": "Мы здесь, о Реин, здесь! ты видишь блеск мечей!\nТы слышишь шум полков, и новых коней ржанье,\nУра победы и взыванье\nИдущих, скачущих к тебе богатырей.",
+    "lang": "ru",
+    "speaker": "К. Н. Батюшков"
+   },
+   "source": "batyushkov-opyty-1817-2",
+   "citation_detail": "ч. 2, с. 238; заглавие «Переход через Рейн, 1814» — оглавление, с. 233; «посреди шума лагерей» — предуведомление издателя",
+   "flag": "V",
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Изображение страниц (листы 253, 248 и 15 копии; колонтитул «238», оглавление): строки, заглавие и год совпали. В строке 2 — «шум полков» (распознанный текст давал «подков»)."
+   }
+  },
+  {
+   "id": "london-dinner-at-tilsit-1807",
+   "chapter": "tilsit",
+   "region": "london",
+   "lens": "arts",
+   "kind": "reflection",
+   "form": "print",
+   "date_ns": "1807-07-01",
+   "date_precision": "month",
+   "evidence": "documented",
+   "headline": "Лондон смеётся над Тильзитом",
+   "context": "Мир ещё свеж, а лондонский издатель Уокер уже продаёт сатиру: Наполеон и Александр в мундирах за круглым обеденным столом, у француза — огромная треуголка, шляпа русского лежит на полу.",
+   "source": "loc-2006684701",
+   "citation_detail": "шифр PC 1 - 10751 (A size); выходные данные листа «Pubd. July 1807 by Walker, No. 7 Cornhill» — по записи",
+   "flag": "S",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.5074,
+    "lng": -0.1278
+   },
+   "people": [
+    "napoleon",
+    "alexander-i"
+   ],
+   "artwork": {
+    "maker": "Неизвестный художник; издатель Уокер (Walker), Лондон",
+    "title": "An imperial Bonne Bouche or the dinner at Tilsit («Императорское лакомство, или Обед в Тильзите»)",
+    "date": "июль 1807",
+    "medium": "Сатирический печатный лист",
+    "collection": "Библиотека Конгресса (США), отдел эстампов и фотографий",
+    "inventory": "PC 1 - 10751 (A size)",
+    "kind": "print"
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Запись Библиотеки Конгресса прочитана дважды (заглавие, выходные данные, шифр, условия публикации). Сам лист не оцифрован и не просмотрен."
+   }
+  },
+  {
+   "id": "london-allies-entering-paris-1814",
+   "chapter": "paris",
+   "region": "london",
+   "lens": "arts",
+   "kind": "reflection",
+   "form": "print",
+   "date_ns": "1814-04-20",
+   "evidence": "documented",
+   "headline": "Лондон, 20 апреля: лист «Союзники входят в Париж»",
+   "context": "Через три недели после взятия Парижа лавка Форса на Пикадилли продаёт новый лист: царь въезжает в город верхом, рядом скачет офицер с обнажённой саблей, похожий на Блюхера.",
+   "source": "loc-2006687884",
+   "citation_detail": "шифр PC 1 - 12228 (A size); выходные данные «Pub April 20 1814 by S W Fores, 50 Picadilli» — по записи",
+   "flag": "S",
+   "place": {
+    "name": "Лондон",
+    "lat": 51.5074,
+    "lng": -0.1278
+   },
+   "people": [
+    "alexander-i"
+   ],
+   "artwork": {
+    "maker": "Неизвестный художник; издатель С. У. Форс (S. W. Fores), Лондон",
+    "title": "The allies entering Paris and downfall of tyranney («Союзники входят в Париж, и тирания пала»)",
+    "date": "20 апреля 1814",
+    "medium": "Сатирический печатный лист",
+    "collection": "Библиотека Конгресса (США), отдел эстампов и фотографий",
+    "inventory": "PC 1 - 12228 (A size)",
+    "kind": "print"
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Запись Библиотеки Конгресса прочитана дважды (заглавие, выходные данные, шифр, описание по Джордж). Сам лист не оцифрован и не просмотрен."
+   }
+  },
+  {
+   "id": "versailles-entrevue-austerlitz-1805",
+   "chapter": "austerlitz",
+   "region": "army",
+   "lens": "arts",
+   "kind": "reflection",
+   "form": "print",
+   "date_ns": "1805-12-04",
+   "later": true,
+   "evidence": "documented",
+   "headline": "Наполеон и Франц II: свидание после Аустерлица",
+   "context": "Через два дня после битвы Наполеон принимает побеждённого императора Франца. Лист из «Исторических галерей Версаля» (1838–1841): гравировал Ф. Делануа по рисунку Жирарде.",
+   "source": "loc-2003665068",
+   "citation_detail": "шифр PGA - Delannoy (F.)--Entrevue de Napoleon ... (B size); LC-DIG-pga-08760; надписи листа «Galrie. histque. de Versailles», «Dessiné par Girardet» — по записи",
+   "flag": "S",
+   "people": [
+    "napoleon",
+    "francis-i"
+   ],
+   "artwork": {
+    "maker": "Ф. Делануа (гравюра) по рисунку Жирарде",
+    "title": "Entrevue de Napoleon et de François II après la bataille d'Austerlitz (4 décembre 1805)",
+    "date": "1838–1841",
+    "medium": "Гравюра, лист «Galeries historiques de Versailles»",
+    "collection": "Библиотека Конгресса (США), отдел эстампов и фотографий",
+    "inventory": "LC-DIG-pga-08760",
+    "kind": "print"
+   },
+   "check": {
+    "status": "confirmed",
+    "by": "second reading",
+    "note": "Запись Библиотеки Конгресса прочитана дважды (заглавие, гравёр, надписи листа, шифр, условия публикации). Изображение листа не открыто."
+   }
+  }
+ ],
+ "discrepancies": [
+  "Тильзитский мир с Россией: 25 июня (7 июля) 1807 г. — Богданович, т. 2, с. 300; хронология Fondation Napoléon называет 8 июля (день общего подписания с Пруссией по её счёту). На экране — дата по Богдановичу.",
+  "Свидание в Або (15–18 (27–30) августа 1812 г.) идёт после перехода через Неман, а не до него: в прологе стоит союзный трактат 24 марта (5 апреля) 1812 г., а Або — сценой главы «Смоленск», где ему место по календарю.",
+  "Счёт страниц копии т. 2 Богдановича опережает печатный на четыре (лист 311: счёт «304», колонтитул «300»): ссылки на т. 2, кроме с. 300, даны по главам."
+ ],
+ "not_found": [
+  "Оглавление учебника 8 класса (Мединский, Торкунов): номера и названия параграфов о внешней политике Александра I в законной копии не прочитаны — textbookRefs без параграфа, verified: false.",
+  "День подписания Фридрихсгамского мира (5 (17) сентября 1809 г.) на странице издания не прочитан: сцена датирована этим днём условно, титр называет только год.",
+  "Корни (1789, 1799, 1804) опираются на одну хронологию Fondation Napoléon; русского академического источника не прочитано.",
+  "Номера глав в томах Богдановича по распознанному оглавлению читаются ненадёжно: ссылки названы по заголовкам глав и страницам.",
+  "День свидания на Немане (13 (25) июня 1807 г.) на странице не прочитан; час («в час пополудни») и плот прочитаны (Богданович, т. 2). Второй день Бауцена, 9 (21) мая, прочитан (т. 4, с. 66–67).",
+  "Узлы столиц Петербург, Москва, Лондон (и Берлин, Стокгольм, Константинополь) для пролога и эпилога не собраны: в доступных копиях не найдено текстов, которые можно сверить по странице. Вена — один очевидец; Париж закрыт по правилу трёх в главе «Париж»."
+ ],
+ "notes": [
+  "Люди сцены (`people`) — те, кто был на её месте в её день: из них строятся personIds событий хроники и остановки людей. Названный в титре, но отсутствующий (Наполеон в сцене «Тариф 1810 года») в список не входит."
+ ]
+}

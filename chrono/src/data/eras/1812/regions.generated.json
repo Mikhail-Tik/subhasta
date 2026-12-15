@@ -11,13 +11,17 @@
    }
   },
   "activeIn": [
+   "austerlitz",
+   "tilsit",
+   "eve",
    "neman",
    "smolensk",
    "borodino",
    "moscow",
    "tarutino",
    "maloyaroslavets",
-   "berezina"
+   "berezina",
+   "leipzig"
   ],
   "stands": [
    {
@@ -90,7 +94,185 @@
       "lng": 28.3547
      }
     }
+   },
+   {
+    "chapterId": "austerlitz",
+    "place": {
+     "name": "Аустерлиц",
+     "coord": {
+      "lat": 49.153,
+      "lng": 16.876
+     },
+     "modernName": "Славков-у-Брна"
+    }
+   },
+   {
+    "chapterId": "tilsit",
+    "place": {
+     "name": "Тильзит",
+     "coord": {
+      "lat": 55.081,
+      "lng": 21.888
+     },
+     "modernName": "Советск"
+    }
+   },
+   {
+    "chapterId": "eve",
+    "place": {
+     "name": "Бухарест",
+     "coord": {
+      "lat": 44.4268,
+      "lng": 26.1025
+     }
+    }
+   },
+   {
+    "chapterId": "leipzig",
+    "place": {
+     "name": "Лейпциг",
+     "coord": {
+      "lat": 51.34,
+      "lng": 12.375
+     }
+    }
    }
+  ]
+ },
+ {
+  "id": "paris",
+  "name": "Париж",
+  "kind": "capital",
+  "place": {
+   "name": "Париж",
+   "coord": {
+    "lat": 48.8566,
+    "lng": 2.3522
+   }
+  },
+  "activeIn": [
+   "paris",
+   "vienna"
+  ]
+ },
+ {
+  "id": "vienna",
+  "name": "Вена",
+  "kind": "capital",
+  "place": {
+   "name": "Вена",
+   "coord": {
+    "lat": 48.2082,
+    "lng": 16.3738
+   }
+  },
+  "activeIn": [
+   "eve",
+   "vienna"
+  ],
+  "stands": [
+   {
+    "chapterId": "eve",
+    "place": {
+     "name": "Дрезден",
+     "coord": {
+      "lat": 51.0504,
+      "lng": 13.7373
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "london",
+  "name": "Лондон",
+  "kind": "capital",
+  "place": {
+   "name": "Лондон",
+   "coord": {
+    "lat": 51.5074,
+    "lng": -0.1278
+   }
+  },
+  "activeIn": [
+   "tilsit",
+   "eve",
+   "berezina",
+   "paris"
+  ]
+ },
+ {
+  "id": "washington",
+  "name": "Вашингтон",
+  "kind": "capital",
+  "place": {
+   "name": "Вашингтон",
+   "coord": {
+    "lat": 38.8899,
+    "lng": -77.009
+   }
+  },
+  "activeIn": [
+   "neman"
+  ]
+ },
+ {
+  "id": "spain",
+  "name": "Испания",
+  "kind": "abroad",
+  "place": {
+   "name": "Кадис",
+   "coord": {
+    "lat": 36.5271,
+    "lng": -6.2886
+   }
+  },
+  "activeIn": [
+   "smolensk"
+  ],
+  "stands": [
+   {
+    "chapterId": "smolensk",
+    "place": {
+     "name": "Саламанка",
+     "coord": {
+      "lat": 40.9651,
+      "lng": -5.664
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "stockholm",
+  "name": "Стокгольм",
+  "kind": "capital",
+  "place": {
+   "name": "Стокгольм",
+   "coord": {
+    "lat": 59.3293,
+    "lng": 18.0686
+   }
+  },
+  "activeIn": [
+   "neman",
+   "smolensk"
+  ]
+ },
+ {
+  "id": "constantinople",
+  "name": "Константинополь",
+  "kind": "capital",
+  "place": {
+   "name": "Константинополь",
+   "coord": {
+    "lat": 41.0082,
+    "lng": 28.9784
+   },
+   "modernName": "Стамбул"
+  },
+  "activeIn": [
+   "maloyaroslavets"
   ]
  },
  {
@@ -109,9 +291,11 @@
    "neman",
    "smolensk",
    "borodino",
+   "moscow",
    "tarutino",
    "maloyaroslavets",
-   "berezina"
+   "berezina",
+   "leipzig"
   ]
  },
  {

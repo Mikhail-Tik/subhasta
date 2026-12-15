@@ -57,14 +57,17 @@ export class Pins {
       if (show) {
         /* the flag stands above its point; two regions that stand close on a far view stack their flags, the later one higher,
            each on a longer staff; a pin under the titles would be a pin no finger can find */
-        const box: Box = { x: x - pin.w / 2, y: y - pin.h - 14, w: pin.w, h: pin.h + 6 };
+        /* a flag near the screen's edge stays whole on the screen: it slides inward and its staff still meets the point */
+        const half = pin.w / 2, cx = Math.min(width - 4 - half, Math.max(4 + half, x));
+        const box: Box = { x: cx - half, y: y - pin.h - 14, w: pin.w, h: pin.h + 6 };
         const hits = (k: Box): boolean => box.x < k.x + k.w && box.x + box.w > k.x && box.y < k.y + k.h && box.y + box.h > k.y;
         let lift = 0;
         while (lift < 3 && taken.some(hits)) { lift++; box.y -= pin.h + 5; }
         if (taken.some(hits) || keep.some(hits)) show = false;
         else {
           taken.push(box);
-          pin.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+          pin.el.style.transform = `translate3d(${cx.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+          pin.el.style.setProperty('--staff', `${(half + x - cx).toFixed(1)}px`);
           if (lift !== pin.lift) { pin.lift = lift; pin.el.style.setProperty('--lift', `${(lift * (pin.h + 5)).toFixed(0)}px`); }
         }
       }

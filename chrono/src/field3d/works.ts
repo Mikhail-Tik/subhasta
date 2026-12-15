@@ -14,7 +14,10 @@
    The land under each vertex is the measured ground (Ground.heightAt), so the works sit on the relief. */
 import * as THREE from 'three';
 import { AIR_GLSL } from './common';
+import { SURFACE_GLSL } from './materials';
+import { isLandmark } from './landmarks';
 import type { Ground } from './ground';
+import type { Masonry } from './plan1812';
 
 export interface Work {
   kind: 'fleche' | 'lunette' | 'redoubt'; x: number; z: number; yaw: number;
@@ -23,15 +26,19 @@ export interface Work {
   /** the record says the gorge was closed by a palisade */
   palisade?: boolean;
 }
-export interface Village { x: number; z: number; houses: number; church: boolean; /** the street's direction (radians from north), when a road gives it */ yaw?: number }
+export interface Village { x: number; z: number; houses: number; church: boolean; /** the share of stone houses (0..1) and a town's plank roofs instead of thatch */ stone?: number; town?: boolean; /** the street's direction (radians from north), when a road gives it */ yaw?: number }
 
 const EARTH: [number, number, number] = [0.52, 0.42, 0.3], DITCH: [number, number, number] = [0.3, 0.25, 0.19];
 const LOGS: [number, number, number] = [0.4, 0.34, 0.27], THATCH: [number, number, number] = [0.5, 0.44, 0.31];
 const PLASTER: [number, number, number] = [0.86, 0.85, 0.8], ROOF: [number, number, number] = [0.28, 0.36, 0.3];
+const BRICK: [number, number, number] = [0.58, 0.33, 0.25], PLANK: [number, number, number] = [0.33, 0.27, 0.21];
+/* the project's palette on stone: parchment plaster, leaf gold, cinnabar, lazurite; green-glazed tiles and iron roofs */
+const WHITE: [number, number, number] = [0.9, 0.87, 0.8], GOLD: [number, number, number] = [0.83, 0.69, 0.22], RED: [number, number, number] = [0.72, 0.26, 0.19];
+const BLUE: [number, number, number] = [0.5, 0.65, 0.79], TILE: [number, number, number] = [0.2, 0.36, 0.28], IRON: [number, number, number] = [0.3, 0.37, 0.33];
 
 class Mesh {
   readonly pos: number[] = []; readonly nor: number[] = []; readonly col: number[] = []; readonly kind: number[] = [];
-  /* kind: 0 earth, 1 logs, 2 thatch, 3 plaster, 4 metal roof */
+  /* kind: 0 earth, 1 logs, 2 thatch, 3 plaster, 4 metal roof, 5 brick */
   tri(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, rgb: [number, number, number], k: number): void {
     const n = new THREE.Vector3().subVectors(b, a).cross(new THREE.Vector3().subVectors(c, a)).normalize();
     for (const p of [a, b, c]) { this.pos.push(p.x, p.y, p.z); this.nor.push(n.x, n.y, n.z); this.col.push(...rgb); this.kind.push(k); }
@@ -39,7 +46,7 @@ class Mesh {
   quad(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3, rgb: [number, number, number], k: number): void { this.tri(a, b, c, rgb, k); this.tri(a, c, d, rgb, k); }
 }
 
-export function buildWorks(g: Ground, works: Work[], villages: Village[]): THREE.BufferGeometry {
+export function buildWorks(g: Ground, works: Work[], villages: Village[], masonry: Masonry | null = null): THREE.BufferGeometry {
   const m = new Mesh();
   const V = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
   /* a rampart along a polyline: a trapezoid in section, its outer side to the front, the ditch a dark band before it */
@@ -140,7 +147,8 @@ export function buildWorks(g: Ground, works: Work[], villages: Village[]): THREE
     }
   }
   /* a house: walls of logs, a gable roof of thatch, the ridge along its long side */
-  const house = (x: number, z: number, yaw: number, L: number, Wd: number, H: number): void => {
+  const house = (x: number, z: number, yaw: number, L: number, Wd: number, H: number, town = false): void => {
+    const ROOF_ = town ? PLANK : THATCH, tk = town ? 1 : 2;
     const c = Math.cos(yaw), s = Math.sin(yaw);
     const y0 = Math.min(g.heightAt(x - c * L / 2, z - s * L / 2), g.heightAt(x + c * L / 2, z + s * L / 2), g.heightAt(x, z)) - 0.2;
     const P = (a: number, b: number, h: number): THREE.Vector3 => V(x + c * a - s * b, y0 + h, z + s * a + c * b);
@@ -150,9 +158,20 @@ export function buildWorks(g: Ground, works: Work[], villages: Village[]): THREE
     m.quad(a, b, B, A, LOGS, 1); m.quad(b, cc, C, B, LOGS, 1); m.quad(cc, d, D, C, LOGS, 1); m.quad(d, a, A, D, LOGS, 1);
     const r0 = P(-l - 0.4, 0, R), r1 = P(l + 0.4, 0, R);
     const e = (q: THREE.Vector3, dx: number, dz: number): THREE.Vector3 => V(q.x + c * dx - s * dz, q.y - 0.35, q.z + s * dx + c * dz);
-    m.quad(e(A, -0.4, -0.5), e(B, 0.4, -0.5), r1, r0, THATCH, 2);
-    m.quad(e(C, 0.4, 0.5), e(D, -0.4, 0.5), r0, r1, THATCH, 2);
+    m.quad(e(A, -0.4, -0.5), e(B, 0.4, -0.5), r1, r0, ROOF_, tk);
+    m.quad(e(C, 0.4, 0.5), e(D, -0.4, 0.5), r0, r1, ROOF_, tk);
     m.tri(A, D, P(-l, 0, R - 0.3), LOGS, 1); m.tri(C, B, P(l, 0, R - 0.3), LOGS, 1);
+  };
+  /* a town's stone house: plastered walls under a hipped iron roof, one or two storeys (a scheme, not a surveyed house) */
+  const stoneHouse = (x: number, z: number, yaw: number, l: number, w: number, h: number): void => {
+    const c = Math.cos(yaw), sn = Math.sin(yaw), y0 = g.heightAt(x, z) - 0.4;
+    const P = (a: number, b: number, hh: number): THREE.Vector3 => V(x + c * a - sn * b, y0 + hh, z + sn * a + c * b);
+    const q = [P(-l / 2, -w / 2, 0), P(l / 2, -w / 2, 0), P(l / 2, w / 2, 0), P(-l / 2, w / 2, 0)], Q = [P(-l / 2, -w / 2, h), P(l / 2, -w / 2, h), P(l / 2, w / 2, h), P(-l / 2, w / 2, h)];
+    for (let i = 0; i < 4; i++) m.quad(q[i]!, q[(i + 1) % 4]!, Q[(i + 1) % 4]!, Q[i]!, WHITE, 3);
+    const hw = Math.min(l, w) / 2, along = l >= w;
+    const r0 = along ? P(-l / 2 + hw, 0, h + hw * 0.6) : P(0, -w / 2 + hw, h + hw * 0.6), r1 = along ? P(l / 2 - hw, 0, h + hw * 0.6) : P(0, w / 2 - hw, h + hw * 0.6);
+    if (along) { m.quad(Q[0]!, Q[1]!, r1, r0, IRON, 4); m.quad(Q[2]!, Q[3]!, r0, r1, IRON, 4); m.tri(Q[1]!, Q[2]!, r1, IRON, 4); m.tri(Q[3]!, Q[0]!, r0, IRON, 4); }
+    else { m.quad(Q[1]!, Q[2]!, r1, r0, IRON, 4); m.quad(Q[3]!, Q[0]!, r0, r1, IRON, 4); m.tri(Q[0]!, Q[1]!, r0, IRON, 4); m.tri(Q[2]!, Q[3]!, r1, IRON, 4); }
   };
   /* a stone church: nave, apse, a bell tower with its spire, a dome on a drum */
   const church = (x: number, z: number, yaw: number): void => {
@@ -193,10 +212,309 @@ export function buildWorks(g: Ground, works: Work[], villages: Village[]): THREE
       const along = (i - (per - 1) / 2) * 24 + (r - 0.5) * 6 + (v.church ? Math.sign(i - (per - 1) / 2 || 1) * 45 : 0);
       const across = side * (13 + r * 3);
       const x = v.x + sx * along - sz * across, z = v.z + sz * along + sx * across;
-      house(x, z, yaw + Math.PI / 2 + (r - 0.5) * 0.12, 7 + r * 1.5, 5.4, 2.6);
+      const h2 = Math.sin(k * 78.233 + v.z) * 43758.5453, r2 = h2 - Math.floor(h2);
+      if (r2 < (v.stone ?? 0)) stoneHouse(x, z, yaw + Math.PI / 2 + (r - 0.5) * 0.06, 13 + r * 7, 9 + r2 * 20, r > 0.45 ? 8.5 : 5.2);
+      else house(x, z, yaw + Math.PI / 2 + (r - 0.5) * 0.12, 7 + r * 1.5, 5.4, 2.6, v.town);
     }
     /* an Orthodox church stands with its altar (the apse) to the east */
     if (v.church) church(v.x, v.z, 0);
+  }
+  /* stone: a fortress wall along its trace and the towers on it (the plan's file: field3d/plan1812.ts). The wall stands on the
+     measured ground point by point, its top stepping with the slope; a walk behind the teeth, the teeth every 2.4 m (a scheme);
+     a tower is a round or a four-sided shaft with a plank tent roof. Heights and thickness are the file's. */
+  if (masonry) {
+    for (const w of masonry.walls) {
+      const pts: { x: number; z: number }[] = [];
+      for (let k = 0; k < w.pts.length - 1; k++) {
+        const a = w.pts[k]!, b = w.pts[k + 1]!, n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 12));
+        for (let i = 0; i < n; i++) pts.push({ x: a.x + ((b.x - a.x) * i) / n, z: a.z + ((b.z - a.z) * i) / n });
+      }
+      pts.push(w.pts[w.pts.length - 1]!);
+      let cx = 0, cz = 0;
+      for (const q of w.pts) { cx += q.x / w.pts.length; cz += q.z / w.pts.length; }
+      const half = w.thickness / 2, H = w.height, tooth = 1.6;
+      const side = (k: number): { ox: number; oz: number } => {
+        const a = pts[Math.max(0, k - 1)]!, b = pts[Math.min(pts.length - 1, k + 1)]!, len = Math.hypot(b.x - a.x, b.z - a.z) || 1;
+        let ox = -(b.z - a.z) / len, oz = (b.x - a.x) / len;
+        if (ox * (pts[k]!.x - cx) + oz * (pts[k]!.z - cz) < 0) { ox = -ox; oz = -oz; }
+        return { ox, oz };
+      };
+      for (let k = 0; k < pts.length - 1; k++) {
+        const a = pts[k]!, b = pts[k + 1]!, sa = side(k), sb = side(k + 1);
+        const ya = g.heightAt(a.x, a.z), yb = g.heightAt(b.x, b.z), top = Math.max(ya, yb) + H;
+        const o0 = V(a.x + sa.ox * half, ya - 1, a.z + sa.oz * half), o1 = V(b.x + sb.ox * half, yb - 1, b.z + sb.oz * half);
+        const i0 = V(a.x - sa.ox * half, ya - 1, a.z - sa.oz * half), i1 = V(b.x - sb.ox * half, yb - 1, b.z - sb.oz * half);
+        const O0 = V(o0.x, top, o0.z), O1 = V(o1.x, top, o1.z), I0 = V(i0.x, top, i0.z), I1 = V(i1.x, top, i1.z);
+        m.quad(o1, o0, O0, O1, BRICK, 5); m.quad(i0, i1, I1, I0, BRICK, 5); m.quad(O0, I0, I1, O1, BRICK, 5);
+        /* the teeth on the outer edge: every other stretch of the segment */
+        if (k % 2 === 0) {
+          const t0 = V(o0.x - sa.ox * 0.9, top, o0.z - sa.oz * 0.9), t1 = V(o1.x - sb.ox * 0.9, top, o1.z - sb.oz * 0.9);
+          const up = (q: THREE.Vector3): THREE.Vector3 => V(q.x, q.y + tooth, q.z);
+          m.quad(O1, O0, up(O0), up(O1), BRICK, 5); m.quad(t0, t1, up(t1), up(t0), BRICK, 5); m.quad(up(O0), up(t0), up(t1), up(O1), BRICK, 5);
+          m.quad(O0, t0, up(t0), up(O0), BRICK, 5); m.quad(t1, O1, up(O1), up(t1), BRICK, 5);
+        }
+      }
+    }
+    /* a body of revolution on n sides: rings of (radius, height) from the ground up; the last ring may close to a point */
+    const lathe = (cx: number, cz: number, y0: number, prof: [number, number][], n: number, rgb: [number, number, number], k: number, turn = 0): void => {
+      const ring = (r: number, h: number): THREE.Vector3[] => Array.from({ length: n }, (_, i) => { const a = turn + (i / n) * Math.PI * 2; return V(cx + Math.cos(a) * r, y0 + h, cz + Math.sin(a) * r); });
+      let prev = ring(prof[0]![0], prof[0]![1]);
+      for (let q = 1; q < prof.length; q++) {
+        const cur = ring(prof[q]![0], prof[q]![1]);
+        for (let i = 0; i < n; i++) { const j = (i + 1) % n; if (prof[q]![0] < 0.01) m.tri(prev[j]!, prev[i]!, cur[0]!, rgb, k); else m.quad(prev[j]!, prev[i]!, cur[i]!, cur[j]!, rgb, k); }
+        prev = cur;
+      }
+    };
+    /* an onion dome on its drum */
+    const dome = (cx: number, cz: number, y: number, r: number, rgb: [number, number, number], drum = r * 1.5): void => {
+      lathe(cx, cz, y, [[r * 0.78, 0], [r * 0.78, drum]], 10, WHITE, 3);
+      lathe(cx, cz, y + drum, [[r * 0.8, 0], [r * 1.08, r * 0.45], [r * 0.95, r * 0.95], [r * 0.5, r * 1.45], [r * 0.12, r * 1.95], [0, r * 2.5]], 10, rgb, 4);
+    };
+    const boxOn = (x: number, z: number, yaw: number, a0: number, a1: number, b0: number, b1: number, y0: number, h0: number, h1: number, rgb: [number, number, number], k: number, roof: [number, number, number] | null = null): void => {
+      const c = Math.cos(yaw), sn = Math.sin(yaw);
+      const P = (a: number, b: number, hh: number): THREE.Vector3 => V(x + c * a - sn * b, y0 + hh, z + sn * a + c * b);
+      const q = [P(a0, b0, h0), P(a1, b0, h0), P(a1, b1, h0), P(a0, b1, h0)], Q = [P(a0, b0, h1), P(a1, b0, h1), P(a1, b1, h1), P(a0, b1, h1)];
+      for (let i = 0; i < 4; i++) { m.quad(q[i]!, q[(i + 1) % 4]!, Q[(i + 1) % 4]!, Q[i]!, rgb, k); m.quad(q[(i + 1) % 4]!, q[i]!, Q[i]!, Q[(i + 1) % 4]!, rgb, k); }
+      if (!roof) { m.quad(Q[0]!, Q[1]!, Q[2]!, Q[3]!, rgb, k); m.quad(Q[3]!, Q[2]!, Q[1]!, Q[0]!, rgb, k); return; }
+      const wd = Math.min(a1 - a0, b1 - b0), along = a1 - a0 >= b1 - b0, rise = wd * 0.3;
+      const r0 = along ? P(a0 + wd / 2, (b0 + b1) / 2, h1 + rise) : P((a0 + a1) / 2, b0 + wd / 2, h1 + rise), r1 = along ? P(a1 - wd / 2, (b0 + b1) / 2, h1 + rise) : P((a0 + a1) / 2, b1 - wd / 2, h1 + rise);
+      const two = (a: THREE.Vector3, b: THREE.Vector3, c2: THREE.Vector3, d?: THREE.Vector3): void => { if (d) { m.quad(a, b, c2, d, roof, 4); m.quad(d, c2, b, a, roof, 4); } else { m.tri(a, b, c2, roof, 4); m.tri(c2, b, a, roof, 4); } };
+      if (along) { two(Q[0]!, Q[1]!, r1, r0); two(Q[2]!, Q[3]!, r0, r1); two(Q[1]!, Q[2]!, r1); two(Q[3]!, Q[0]!, r0); }
+      else { two(Q[1]!, Q[2]!, r1, r0); two(Q[3]!, Q[0]!, r0, r1); two(Q[0]!, Q[1]!, r0); two(Q[2]!, Q[3]!, r1); }
+    };
+    for (const b of masonry.buildings) {
+      /* a landmark in high detail (field3d/landmarks.ts, drawn there): nothing of its own here */
+      if (isLandmark(b.name)) continue;
+      const y0 = g.heightAt(b.x, b.z) - 0.6;
+      if (b.kind === 'cathedral') {
+        /* a cross-in-square church: the white cube divided by pilasters into three bays a side, each bay crowned by a rounded gable
+           (zakomara), a slit window in each bay; three apses to the east; five gilt domes on drums */
+        boxOn(b.x, b.z, b.yaw, -b.l / 2, b.l / 2, -b.w / 2, b.w / 2, y0, 0, b.h, WHITE, 3);
+        const c = Math.cos(b.yaw), sn = Math.sin(b.yaw), at = (a: number, d: number): [number, number] => [b.x + c * a - sn * d, b.z + sn * a + c * d];
+        const P3 = (a: number, d: number, h: number): THREE.Vector3 => { const [x, z] = at(a, d); return V(x, y0 + h, z); };
+        /* each façade: [its middle along a or d, its half-length, which axis it runs along, its outward sign] */
+        for (const [axis, half, side] of [['a', b.l / 2, -1], ['a', b.l / 2, 1], ['d', b.w / 2, -1], ['d', b.w / 2, 1]] as const) {
+          const span = axis === 'a' ? b.l : b.w, off = axis === 'a' ? b.w / 2 : b.l / 2, bay = span / 3;
+          const F = (u: number, h: number, out = 0): THREE.Vector3 => axis === 'a' ? P3(u, side * (off + out), h) : P3(side * (off + out), u, h);
+          const quad = (p0: THREE.Vector3, p1: THREE.Vector3, p2: THREE.Vector3, p3: THREE.Vector3, rgb: [number, number, number], k: number): void => { m.quad(p0, p1, p2, p3, rgb, k); m.quad(p3, p2, p1, p0, rgb, k); };
+          for (let i = 0; i < 3; i++) {
+            const u0 = -span / 2 + i * bay, u1 = u0 + bay, uc = (u0 + u1) / 2, r = bay / 2;
+            /* the zakomara: a half-disc over the bay, its rim a little proud of the wall */
+            const ring: THREE.Vector3[] = [];
+            for (let q = 0; q <= 10; q++) { const t = Math.PI - (q / 10) * Math.PI; ring.push(F(uc + Math.cos(t) * r, b.h + Math.sin(t) * r * 0.9, 0.05)); }
+            for (let q = 0; q < 10; q++) m.tri(F(uc, b.h, 0.05), ring[q]!, ring[q + 1]!, WHITE, 3), m.tri(F(uc, b.h, 0.05), ring[q + 1]!, ring[q]!, WHITE, 3);
+            /* the rim's lead roof over the zakomara, from the rim back to the drum */
+            for (let q = 0; q < 10; q++) quad(ring[q]!, ring[q + 1]!, P3(0, 0, b.h + r * 0.55), P3(0, 0, b.h + r * 0.55), [0.7, 0.62, 0.36], 4);
+            /* the slit window, dark, at two thirds of the height */
+            quad(F(uc - 0.45, b.h * 0.52, 0.06), F(uc + 0.45, b.h * 0.52, 0.06), F(uc + 0.45, b.h * 0.76, 0.06), F(uc - 0.45, b.h * 0.76, 0.06), [0.1, 0.09, 0.09], 4);
+            /* the pilaster at the bay's edge */
+            if (i > 0) quad(F(u0 - 0.6, 0, 0.12), F(u0 + 0.6, 0, 0.12), F(u0 + 0.6, b.h, 0.12), F(u0 - 0.6, b.h, 0.12), [0.95, 0.93, 0.87], 3);
+          }
+          void half;
+        }
+        for (const d of [-b.w * 0.3, 0, b.w * 0.3]) { const [ax, az] = at(b.l / 2, d); lathe(ax, az, y0, [[b.w * 0.16, 0], [b.w * 0.16, b.h * 0.8], [b.w * 0.12, b.h * 0.86], [0, b.h * 0.95]], 12, WHITE, 3); }
+        const r = b.w * 0.14;
+        { const [ax, az] = at(0, 0); dome(ax, az, y0 + b.h + r * 0.4, r * 1.35, GOLD, r * 2.6); }
+        for (const [a, d] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) { const [ax, az] = at(a * b.l * 0.3, d * b.w * 0.3); dome(ax, az, y0 + b.h + r * 0.3, r, GOLD, r * 1.7); }
+      } else if (b.kind === 'belltower') {
+        /* a pillar of eight-sided tiers narrowing upward under one gilt dome (b.h — the whole height); the two upper tiers are the
+           belfries, open in an arch on each of their eight faces */
+        const r = b.w / 2, H = b.h;
+        lathe(b.x, b.z, y0, [[r, 0], [r * 0.94, H * 0.45], [r * 0.78, H * 0.46], [r * 0.72, H * 0.66], [r * 0.58, H * 0.67], [r * 0.52, H * 0.8]], 8, WHITE, 3, Math.PI / 8);
+        for (const [h0, h1, rr] of [[H * 0.36, H * 0.44, r * 0.95], [H * 0.56, H * 0.645, r * 0.74], [H * 0.71, H * 0.775, r * 0.57]] as const) {
+          for (let i = 0; i < 8; i++) {
+            const a = (i / 8) * Math.PI * 2, nx = Math.cos(a), nz = Math.sin(a), tx = -nz, tz = nx, half = rr * 0.26;
+            const ap = (u: number, h: number): THREE.Vector3 => V(b.x + nx * (rr * 0.93 + 0.08) + tx * u, y0 + h, b.z + nz * (rr * 0.93 + 0.08) + tz * u);
+            const top = h1 - half;
+            const D: [number, number, number] = [0.08, 0.07, 0.07];
+            m.quad(ap(-half, h0), ap(half, h0), ap(half, top), ap(-half, top), D, 4); m.quad(ap(-half, top), ap(half, top), ap(half, h0), ap(-half, h0), D, 4);
+            for (let q = 0; q < 6; q++) {
+              const t0 = Math.PI - (q / 6) * Math.PI, t1 = Math.PI - ((q + 1) / 6) * Math.PI, A = ap(0, top), B = ap(Math.cos(t0) * half, top + Math.sin(t0) * half), C = ap(Math.cos(t1) * half, top + Math.sin(t1) * half);
+              m.tri(A, B, C, D, 4); m.tri(A, C, B, D, 4);
+            }
+          }
+        }
+        dome(b.x, b.z, y0 + H * 0.8, r * 0.5, GOLD, H * 0.07);
+      } else if (b.kind === 'tentchurch') {
+        /* a tall tent over the middle and eight chapels round it, each under its own coloured dome */
+        const r = b.w / 2, H = b.h;
+        lathe(b.x, b.z, y0, [[r * 0.42, 0], [r * 0.42, H * 0.42], [r * 0.3, H * 0.5], [r * 0.07, H * 0.9]], 8, RED, 5, Math.PI / 8);
+        dome(b.x, b.z, y0 + H * 0.9, r * 0.09, GOLD, r * 0.1);
+        for (let i = 0; i < 8; i++) {
+          const a = b.yaw + (i / 8) * Math.PI * 2, rr = r * (i % 2 ? 0.62 : 0.82), hh = H * (i % 2 ? 0.3 : 0.4), cx = b.x + Math.cos(a) * rr, cz = b.z + Math.sin(a) * rr;
+          lathe(cx, cz, y0, [[r * 0.17, 0], [r * 0.17, hh]], 8, RED, 5);
+          dome(cx, cz, y0 + hh, r * 0.15, [GOLD, BLUE, TILE, RED][i % 4]!, r * 0.2);
+        }
+      } else if (b.kind === 'rotunda' && b.h < 4) {
+        /* a low round stone platform (Лобное место): its wall, a parapet round the top with a gap for the steps, the flight down */
+        const r = b.w / 2;
+        lathe(b.x, b.z, y0, [[r, 0], [r, b.h + 0.6], [r - 0.6, b.h + 0.6], [0, b.h + 0.6]], 24, WHITE, 3);
+        for (let i = 0; i < 24; i++) {
+          if (i >= 22) continue;
+          const a0 = (i / 24) * Math.PI * 2 + b.yaw, a1 = ((i + 1) / 24) * Math.PI * 2 + b.yaw, P = (a: number, rr: number, h: number): THREE.Vector3 => V(b.x + Math.cos(a) * rr, y0 + h, b.z + Math.sin(a) * rr);
+          for (const [r0, r1] of [[r, r], [r - 0.45, r - 0.45]] as const) { m.quad(P(a1, r1, b.h + 0.6), P(a0, r0, b.h + 0.6), P(a0, r0, b.h + 1.6), P(a1, r1, b.h + 1.6), WHITE, 3); m.quad(P(a0, r0, b.h + 0.6), P(a1, r1, b.h + 0.6), P(a1, r1, b.h + 1.6), P(a0, r0, b.h + 1.6), WHITE, 3); }
+          m.quad(P(a0, r, b.h + 1.6), P(a1, r, b.h + 1.6), P(a1, r - 0.45, b.h + 1.6), P(a0, r - 0.45, b.h + 1.6), WHITE, 3);
+        }
+        const a = (23 / 24) * Math.PI * 2 + b.yaw, ca = Math.cos(a), sa = Math.sin(a);
+        for (let k = 0; k < 6; k++) boxOn(b.x + ca * (r + 0.5 + k * 0.45), b.z + sa * (r + 0.5 + k * 0.45), a, -0.25, 0.25, -1.4, 1.4, y0, 0, b.h + 0.6 - k * (b.h + 0.6) / 6, WHITE, 3);
+      } else if (b.kind === 'rotunda') {
+        lathe(b.x, b.z, y0, [[b.w / 2, 0], [b.w / 2, b.h], [b.w * 0.46, b.h * 1.05], [b.w * 0.3, b.h * 1.3], [0, b.h * 1.42]], 16, WHITE, 3);
+      } else if (b.kind === 'spire') {
+        /* a Petersburg tower under a gilt needle: a square shaft in three narrowing tiers, a small cupola, the needle to b.h
+           (a reconstruction: the plan gives the place, not the height) */
+        const r = (b.w / 2) * Math.SQRT2, H = b.h, t = b.yaw + Math.PI / 4, OCH: [number, number, number] = [0.86, 0.76, 0.55];
+        lathe(b.x, b.z, y0, [[r, 0], [r, H * 0.2], [r * 0.82, H * 0.2], [r * 0.82, H * 0.3], [r * 0.62, H * 0.3], [r * 0.62, H * 0.38]], 4, OCH, 3, t);
+        lathe(b.x, b.z, y0 + H * 0.38, [[r * 0.5, 0], [r * 0.42, H * 0.03], [r * 0.24, H * 0.06]], 8, IRON, 4, t);
+        lathe(b.x, b.z, y0 + H * 0.44, [[r * 0.24, 0], [r * 0.2, H * 0.08], [r * 0.05, H * 0.5], [0, H * 0.56]], 8, GOLD, 4, t);
+      } else if (b.kind === 'domed') {
+        /* a classical church: a plastered body under an iron roof, a drum and a low dome over its middle, a gilt lantern
+           (a reconstruction: the plan gives the place and the size of the sign, not the building of 1812) */
+        boxOn(b.x, b.z, b.yaw, -b.l / 2, b.l / 2, -b.w / 2, b.w / 2, y0, 0, b.h, WHITE, 3, IRON);
+        const R = b.w * 0.28, yd = y0 + b.h, top = yd + b.w * 0.12 + R * 1.1, COP: [number, number, number] = [0.36, 0.45, 0.42];
+        lathe(b.x, b.z, yd, [[R, 0], [R, top - yd]], 16, WHITE, 3);
+        lathe(b.x, b.z, top, [[R * 1.04, 0], [R, R * 0.35], [R * 0.85, R * 0.68], [R * 0.55, R * 0.9], [R * 0.2, R], [0, R * 1.02]], 16, COP, 4);
+        lathe(b.x, b.z, top + R * 0.98, [[R * 0.13, 0], [R * 0.13, R * 0.35], [0, R * 0.75]], 8, GOLD, 4);
+      } else if (b.kind === 'gothic') {
+        /* a Gothic cathedral (reconstruction): a tall nave under a lead roof between lower aisles, a transept, a half-octagonal apse
+           to the east, two square towers at the west front (b.h the nave's eaves; the towers twice as high); no spire */
+        const STO: [number, number, number] = [0.8, 0.76, 0.67], LEAD: [number, number, number] = [0.42, 0.45, 0.47];
+        const nw = b.w * 0.36, H = b.h, L = b.l, tw = b.w * 0.42;
+        boxOn(b.x, b.z, b.yaw, -L / 2 + tw, L / 2 - b.w * 0.25, -nw / 2, nw / 2, y0, 0, H, STO, 3, LEAD);
+        for (const sd of [-1, 1]) boxOn(b.x, b.z, b.yaw, -L / 2 + tw, L / 2 - b.w * 0.25, sd > 0 ? nw / 2 : -b.w / 2, sd > 0 ? b.w / 2 : -nw / 2, y0, 0, H * 0.55, STO, 3, LEAD);
+        boxOn(b.x, b.z, b.yaw, L * 0.05 - b.w * 0.12, L * 0.05 + b.w * 0.12, -b.w * 0.62, b.w * 0.62, y0, 0, H * 0.95, STO, 3, LEAD);
+        { const c = Math.cos(b.yaw), sn = Math.sin(b.yaw), ax = b.x + c * (L / 2 - b.w * 0.25), az = b.z + sn * (L / 2 - b.w * 0.25);
+          lathe(ax, az, y0, [[b.w * 0.25, 0], [b.w * 0.25, H * 0.9], [0, H * 1.25]], 8, STO, 3, b.yaw); }
+        for (const sd of [-1, 1]) boxOn(b.x, b.z, b.yaw, -L / 2, -L / 2 + tw, sd > 0 ? 0.5 : -b.w / 2, sd > 0 ? b.w / 2 : -0.5, y0, 0, H * 2.05, STO, 3);
+        boxOn(b.x, b.z, b.yaw, -L / 2, -L / 2 + tw * 0.9, -0.6, 0.6, y0, 0, H * 1.45, STO, 3);
+      } else if (b.kind === 'column') {
+        /* a column on its pedestal, a statue on top (reconstruction: the source names the column and the statue, not their size) */
+        const BRONZE: [number, number, number] = [0.33, 0.3, 0.24], ped = 6;
+        boxOn(b.x, b.z, b.yaw, -3.2, 3.2, -3.2, 3.2, y0, 0, ped, [0.7, 0.68, 0.62], 3);
+        lathe(b.x, b.z, y0 + ped, [[2.1, 0], [1.85, (b.h - ped) * 0.85], [2.3, (b.h - ped) * 0.86], [2.3, (b.h - ped) * 0.9], [1.4, (b.h - ped) * 0.92]], 16, BRONZE, 4);
+        lathe(b.x, b.z, y0 + ped + (b.h - ped) * 0.92, [[0.9, 0], [0.75, 2.2], [0.55, 3.6], [0.3, 4.1], [0, 4.3]], 8, BRONZE, 4);
+      } else if (b.arcade) {
+        /* trading rows with an arcade: field3d/city.ts draws them with the town */
+      } else if (b.kind === 'bridge' && b.to) {
+        /* a deck from bank to bank on piers every ≈ 28 m (the number of spans is a scheme) */
+        const dxx = b.to.x - b.x, dzz = b.to.z - b.z, len = Math.hypot(dxx, dzz) || 1, yaw = Math.atan2(dzz, dxx), n = Math.max(2, Math.round(len / 28));
+        const top = Math.max(g.heightAt(b.x, b.z), g.heightAt(b.to.x, b.to.z)) + 1.5, low = Math.min(g.heightAt(b.x + dxx / 2, b.z + dzz / 2), top - 6) - 2;
+        const stone = b.h > 0;
+        boxOn(b.x + dxx / 2, b.z + dzz / 2, yaw, -len / 2, len / 2, -b.w / 2, b.w / 2, 0, top - 1.6, top, stone ? WHITE : PLANK, stone ? 3 : 1);
+        for (let i = 1; i < n; i++) boxOn(b.x + (dxx * i) / n, b.z + (dzz * i) / n, yaw, -2.2, 2.2, -b.w / 2 - 1.5, b.w / 2 + 1.5, 0, low, top - 1.6, stone ? WHITE : LOGS, stone ? 3 : 1);
+      } else if (b.poly && b.poly.length >= 3) {
+        /* a hall on the plan's own footprint: plastered walls, an iron roof gathered to the middle */
+        const n = b.poly.length;
+        let cx = 0, cz = 0;
+        for (const q of b.poly) { cx += q.x / n; cz += q.z / n; }
+        const top = V(cx, y0 + b.h * 1.22, cz), wall: [number, number, number] = b.kind === 'rows' ? WHITE : [0.87, 0.8, 0.62];
+        for (let i = 0; i < n; i++) {
+          const a = b.poly[i]!, c2 = b.poly[(i + 1) % n]!;
+          const A0 = V(a.x, y0, a.z), B0 = V(c2.x, y0, c2.z), A1 = V(a.x, y0 + b.h, a.z), B1 = V(c2.x, y0 + b.h, c2.z);
+          m.quad(B0, A0, A1, B1, wall, 3); m.quad(A0, B0, B1, A1, wall, 3);
+          m.tri(A1, B1, top, IRON, 4); m.tri(B1, A1, top, IRON, 4);
+        }
+      } else {
+        boxOn(b.x, b.z, b.yaw, -b.l / 2, b.l / 2, -b.w / 2, b.w / 2, y0, 0, b.h, b.kind === 'rows' ? WHITE : [0.87, 0.8, 0.62], 3, IRON);
+        /* the windows of a hall: rows of tall dark windows in white surrounds, a storey every ≈ 5 m (a scheme: the plan gives
+           the footprint, not the façade) */
+        const c = Math.cos(b.yaw), sn = Math.sin(b.yaw), storeys = Math.max(1, Math.floor(b.h / 5));
+        const P = (a: number, d: number, h: number): THREE.Vector3 => V(b.x + c * a - sn * d, y0 + h, b.z + sn * a + c * d);
+        const both = (p0: THREE.Vector3, p1: THREE.Vector3, p2: THREE.Vector3, p3: THREE.Vector3, rgb: [number, number, number], k: number): void => { m.quad(p0, p1, p2, p3, rgb, k); m.quad(p3, p2, p1, p0, rgb, k); };
+        for (const [along, half, off] of [[true, b.l / 2, b.w / 2], [false, b.w / 2, b.l / 2]] as const) for (const sd of [-1, 1]) {
+          const n = Math.floor((half * 2 - 4) / 4.2);
+          for (let i = 0; i < n; i++) for (let st = 0; st < storeys; st++) {
+            const u = -half + 2 + (i + 0.5) * ((half * 2 - 4) / n), h0 = 1.6 + st * 5 + (b.h - storeys * 5) / 2, h1 = h0 + 2.6;
+            const Q = (uu: number, hh: number, o: number): THREE.Vector3 => along ? P(uu, sd * (off + o), hh) : P(sd * (off + o), uu, hh);
+            both(Q(u - 0.85, h0 - 0.2, 0.06), Q(u + 0.85, h0 - 0.2, 0.06), Q(u + 0.85, h1 + 0.25, 0.06), Q(u - 0.85, h1 + 0.25, 0.06), WHITE, 3);
+            both(Q(u - 0.6, h0, 0.09), Q(u + 0.6, h0, 0.09), Q(u + 0.6, h1, 0.09), Q(u - 0.6, h1, 0.09), [0.1, 0.11, 0.13], 4);
+          }
+        }
+      }
+    }
+    /* a castle (the plan's file: field3d/plan1812.ts) — the Bastille: the dry moat under the street (the land is cut away over it, field3d/
+       ground.ts), the outer wall from the moat's floor up past the street, the towers and the curtains from the moat's floor to their
+       height round the open courts, a parapet of merlons on their terraces, the bastion's revetment and its garden, the drawbridge raised
+       before the gate. Outlines and heights are the file's; the stone's colour and the merlons are reconstruction. */
+    for (const c of masonry.castles ?? []) {
+      const n = c.body.length;
+      const cx = c.body.reduce((a, p) => a + p.x, 0) / n, cz = c.body.reduce((a, p) => a + p.z, 0) / n;
+      const street = g.heightAt(cx, cz), floor = street - c.moatDepth, top = street + c.height;
+      const STO: [number, number, number] = [0.74, 0.71, 0.63], STO_D: [number, number, number] = [0.6, 0.58, 0.53], GRASS: [number, number, number] = [0.36, 0.43, 0.24];
+      const both = (a: THREE.Vector3, b: THREE.Vector3, d: THREE.Vector3, e: THREE.Vector3, rgb: [number, number, number], k: number): void => { m.quad(a, b, d, e, rgb, k); m.quad(e, d, b, a, rgb, k); };
+      const flat = (outer: { x: number; z: number }[], holes: { x: number; z: number }[][], y: number, rgb: [number, number, number], k: number): void => {
+        const all = [...outer, ...holes.flat()];
+        for (const [i, j, q] of THREE.ShapeUtils.triangulateShape(outer.map((p) => new THREE.Vector2(p.x, p.z)), holes.map((h) => h.map((p) => new THREE.Vector2(p.x, p.z))))) {
+          const A = all[i]!, B = all[j]!, C = all[q]!;
+          m.tri(V(A.x, y, A.z), V(B.x, y, B.z), V(C.x, y, C.z), rgb, k); m.tri(V(C.x, y, C.z), V(B.x, y, B.z), V(A.x, y, A.z), rgb, k);
+        }
+      };
+      /* the moat's floor round the body, and the outer wall: its inner face from the floor, its top, its outer face from the street */
+      flat(c.moat, [c.body], floor, DITCH, 0);
+      for (let i = 0; i < c.moat.length; i++) {
+        const a = c.moat[i]!, b = c.moat[(i + 1) % c.moat.length]!, L = Math.hypot(b.x - a.x, b.z - a.z) || 1;
+        let ox = -(b.z - a.z) / L, oz = (b.x - a.x) / L;
+        if (ox * ((a.x + b.x) / 2 - cx) + oz * ((a.z + b.z) / 2 - cz) < 0) { ox = -ox; oz = -oz; }
+        const wt = street + c.outerWall, t = 1.8;
+        both(V(a.x, floor, a.z), V(b.x, floor, b.z), V(b.x, wt, b.z), V(a.x, wt, a.z), STO_D, 3);
+        both(V(a.x + ox * t, street - 0.5, a.z + oz * t), V(b.x + ox * t, street - 0.5, b.z + oz * t), V(b.x + ox * t, wt, b.z + oz * t), V(a.x + ox * t, wt, a.z + oz * t), STO_D, 3);
+        both(V(a.x, wt, a.z), V(b.x, wt, b.z), V(b.x + ox * t, wt, b.z + oz * t), V(a.x + ox * t, wt, a.z + oz * t), STO_D, 3);
+      }
+      /* the curtains from the moat's floor, the terrace round the courts, the courts' walls from the street */
+      for (let i = 0; i < n; i++) {
+        const a = c.body[i]!, b = c.body[(i + 1) % n]!;
+        both(V(a.x, floor, a.z), V(b.x, floor, b.z), V(b.x, top - 0.6, b.z), V(a.x, top - 0.6, a.z), STO, 3);
+      }
+      flat(c.body, c.courts, top - 0.6, STO_D, 3);
+      for (const q of c.courts) for (let i = 0; i < q.length; i++) {
+        const a = q[i]!, b = q[(i + 1) % q.length]!;
+        both(V(a.x, street - 0.3, a.z), V(b.x, street - 0.3, b.z), V(b.x, top - 0.6, b.z), V(a.x, top - 0.6, a.z), STO, 3);
+      }
+      /* the towers: a shaft from the moat's floor, a slight batter at its foot, a parapet of merlons round its terrace */
+      for (const t of c.towers) {
+        const H = top - floor;
+        lathe(t.x, t.z, floor, [[t.r * 1.06, 0], [t.r, H * 0.18], [t.r, H], [t.r * 0.86, H], [0, H]], 20, STO, 3);
+        for (let i = 0; i < 12; i++) {
+          const a0 = (i / 12) * Math.PI * 2, a1 = a0 + (Math.PI * 2) / 24, r0 = t.r * 0.86, r1 = t.r;
+          const P = (a: number, r: number, h: number): THREE.Vector3 => V(t.x + Math.cos(a) * r, top + h, t.z + Math.sin(a) * r);
+          both(P(a0, r1, 0), P(a1, r1, 0), P(a1, r1, 1.5), P(a0, r1, 1.5), STO, 3);
+          both(P(a0, r0, 0), P(a1, r0, 0), P(a1, r0, 1.5), P(a0, r0, 1.5), STO, 3);
+          both(P(a0, r0, 1.5), P(a1, r0, 1.5), P(a1, r1, 1.5), P(a0, r1, 1.5), STO, 3);
+        }
+      }
+      /* the bastion: its revetment from the moat's floor to two metres over the street, its garden on top */
+      for (let i = 0; i < c.bastion.length; i++) {
+        const a = c.bastion[i]!, b = c.bastion[(i + 1) % c.bastion.length]!;
+        both(V(a.x, floor, a.z), V(b.x, floor, b.z), V(b.x, street + 2, b.z), V(a.x, street + 2, a.z), STO_D, 3);
+      }
+      flat(c.bastion, [], street + 2, GRASS, 0);
+      /* the drawbridge before the gate, raised: its deck stands up against the gate */
+      for (const br of c.bridges) {
+        const dx = br.b.x - br.a.x, dz = br.b.z - br.a.z, L = Math.hypot(dx, dz) || 1, ux = dx / L, uz = dz / L, px = -uz * br.width / 2, pz = ux * br.width / 2;
+        if (br.up) both(V(br.a.x + px, street, br.a.z + pz), V(br.a.x - px, street, br.a.z - pz), V(br.a.x - px + ux * 0.4, street + L, br.a.z - pz + uz * 0.4), V(br.a.x + px + ux * 0.4, street + L, br.a.z + pz + uz * 0.4), PLANK, 1);
+        else both(V(br.a.x + px, street, br.a.z + pz), V(br.a.x - px, street, br.a.z - pz), V(br.b.x - px, street, br.b.z - pz), V(br.b.x + px, street, br.b.z + pz), PLANK, 1);
+      }
+    }
+    for (const t of masonry.towers) {
+      /* a landmark tower (field3d/landmarks.ts): drawn there */
+      if (isLandmark(t.name)) continue;
+      if (t.tent !== undefined) {
+        /* a tower under its 17th-century top: the shaft, a narrower tier, a tiled tent; a tent of 0 — a low round barbican */
+        const y0 = g.heightAt(t.x, t.z) - 1.5, n = t.shape === 'round' ? 16 : 4, turn = t.shape === 'round' ? 0 : Math.PI / 4, r = (t.gate ? 8.5 : 6) * (t.shape === 'round' ? 1 : 1.414);
+        if (t.tent <= 0) { lathe(t.x, t.z, y0, [[r * 1.3, 0], [r * 1.3, t.height], [0, t.height]], 16, WHITE, 3); continue; }
+        lathe(t.x, t.z, y0, [[r, 0], [r, t.height], [r * 1.1, t.height], [r * 1.1, t.height + 2.2], [r * 0.62, t.height + 2.2], [r * 0.62, t.height + t.tent * 0.34]], n, BRICK, 5, turn);
+        lathe(t.x, t.z, y0 + t.height + t.tent * 0.34, [[r * 0.7, 0], [r * 0.2, t.tent * 0.56], [0, t.tent * 0.66]], t.shape === 'round' ? 16 : 8, TILE, 4, turn);
+        continue;
+      }
+      const y0 = g.heightAt(t.x, t.z) - 1.5, r = t.shape === 'round' ? 6.5 : 5.5, n = t.shape === 'round' ? 16 : 4, turn = t.shape === 'round' ? 0 : Math.PI / 4;
+      const ring = (h: number, rr: number): THREE.Vector3[] => Array.from({ length: n }, (_, i) => { const a = turn + (i / n) * Math.PI * 2; return V(t.x + Math.cos(a) * rr, y0 + h, t.z + Math.sin(a) * rr); });
+      const R0 = ring(0, r * (t.shape === 'round' ? 1 : 1.414)), R1 = ring(t.height, r * (t.shape === 'round' ? 1 : 1.414)), R2 = ring(t.height, r * (t.shape === 'round' ? 1.12 : 1.58));
+      const apex = V(t.x, y0 + t.height + r * 1.25, t.z);
+      for (let i = 0; i < n; i++) {
+        const j = (i + 1) % n;
+        m.quad(R0[j]!, R0[i]!, R1[i]!, R1[j]!, BRICK, 5);
+        m.tri(R2[j]!, R2[i]!, apex, PLANK, 1);
+      }
+    }
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(m.pos, 3));
@@ -205,6 +523,31 @@ export function buildWorks(g: Ground, works: Work[], villages: Village[]): THREE
   geo.setAttribute('aKind', new THREE.Float32BufferAttribute(m.kind, 1));
   geo.computeBoundingSphere();
   return geo;
+}
+
+/** Where the land is cut away over a castle's dry moat (field3d/ground.ts discards it): the moat's outline less the castle's body and
+    towers, as a byte mask over their rectangle (256 texels a side). Null without a castle. */
+export function castleCut(masonry: Masonry | null): { data: Uint8Array; n: number; rect: [number, number, number, number] } | null {
+  const cs = masonry?.castles ?? [];
+  if (!cs.length) return null;
+  let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+  for (const c of cs) for (const p of c.moat) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); z0 = Math.min(z0, p.z); z1 = Math.max(z1, p.z); }
+  x0 -= 4; z0 -= 4; x1 += 4; z1 += 4;
+  const n = 256, data = new Uint8Array(n * n * 4);
+  const inside = (x: number, z: number, P: { x: number; z: number }[]): boolean => {
+    let on = false;
+    for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i]!, b = P[j]!; if ((a.z > z) !== (b.z > z) && x < ((b.x - a.x) * (z - a.z)) / (b.z - a.z) + a.x) on = !on; }
+    return on;
+  };
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const x = x0 + ((i + 0.5) / n) * (x1 - x0), z = z0 + ((j + 0.5) / n) * (z1 - z0);
+    for (const c of cs) {
+      if (!inside(x, z, c.moat) || inside(x, z, c.body)) continue;
+      if (c.towers.some((t) => Math.hypot(x - t.x, z - t.z) < t.r - 0.3)) continue;
+      data[(j * n + i) * 4] = 255; data[(j * n + i) * 4 + 3] = 255;
+    }
+  }
+  return { data, n, rect: [x0, z0, x1, z1] };
 }
 
 export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.ShaderMaterial {
@@ -216,6 +559,7 @@ export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
       uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
       uniform sampler2D uShade; uniform float uShadeOn; uniform vec4 uHRect;
       ${AIR_GLSL}
+      ${SURFACE_GLSL}
       varying vec3 vC; varying vec3 vN; varying vec3 vW; varying float vK;
       float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
@@ -225,11 +569,17 @@ export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
         if (vK < 0.5) c *= 0.85 + 0.3 * n2(vW.xz * 0.7) * near_ + 0.1 * n2(vW.xz * 0.08);                  /* clods of earth */
         else if (vK < 1.5) c *= 1.0 - 0.28 * near_ * smoothstep(0.35, 0.5, abs(fract(vW.y / 0.24) - 0.5));  /* log courses */
         else if (vK < 2.5) c *= 0.82 + 0.3 * n2(vec2(vW.x + vW.z, vW.y * 6.0) * 3.0) * near_;                /* thatch */
+        else if (vK > 3.5 && vK < 4.5) c *= 0.9 + 0.35 * pow(max(dot(n, normalize(uSun + normalize(uEye - vW))), 0.0), 12.0);     /* metal and glaze catch the sun */
+        else if (vK > 2.5 && vK < 3.5) c *= 0.93 + 0.1 * n2(vW.xz * 0.2 + vW.y * 0.3);                                         /* limewash */
+        else if (vK > 4.5) {                                                                                 /* brick: courses, stains of three centuries */
+          c *= 0.8 + 0.25 * n2(vec2(vW.x + vW.z, vW.y) * 0.35) + 0.12 * n2(vec2(vW.x - vW.z, vW.y * 3.0) * 2.0) * near_;
+          c *= 1.0 - 0.22 * near_ * smoothstep(0.4, 0.5, abs(fract(vW.y / 0.32) - 0.5));
+          c = mix(c, vec3(0.62, 0.6, 0.54), 0.35 * smoothstep(0.55, 0.8, n2(vW.xz * 0.05 + vW.y * 0.11)));     /* lime wash left in patches */
+        }
+        c = weathered(c, n, vW, vK, d);
         float lit = 1.0;
         if (uShadeOn > 0.5) { vec2 s = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((vW.xz - uHRect.xy) / uHRect.zw + 0.5) / s).r; }
-        float sun = max(dot(n, uSun), 0.0);
-        vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
-        vec3 col = c * (amb * 0.9 + uSunColour * sun * 0.85 * lit);
+        vec3 col = matt(c, n, vW, lit);
         gl_FragColor = vec4(inAir(col, vW, d), 1.0);
       }`,
   });

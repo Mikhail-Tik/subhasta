@@ -13,46 +13,25 @@ import * as THREE from 'three';
 import { poolFloor } from '../core/air';
 import { D2R } from '../core/math';
 import { AIR_GLSL } from './common';
+import { isGridFile, readGridFile } from './gridfile';
 import { LAND_GLSL, STRIP_GLSL } from './cover';
+import { LAND_MATERIAL_GLSL } from './materials';
 
 const R_EARTH = 6371008.8;
 
-export interface GroundManifest {
-  battleId: string;
-  name: string;
-  /** `ground`: JSON with the heights and the marks as base64 (uint16 little-endian, and one byte a point) */
-  files: { ground: string; streams: string };
-  grid: { cols: number; rows: number; north: number; west: number; stepLat: number; stepLng: number; pixel: string; cellMetres: [number, number] };
-  origin: { lat: number; lng: number };
-  heights: { base: number; unit: number; min: number; max: number; datum: string; encoding: string };
-  marks: Record<string, string>;
-  stats: { coverShare: number; waterShare: number; stepMedian: number | null; stepIQR: [number, number] | null; stepSamples: number; streamKm2: number };
-  source: { title: string; author: string; kind: string; url: string; licence: string; sha256: string; notice: string; disclaimer: string; what: string };
-  method: string[];
-  sha256: Record<string, string>;
-}
-
-const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
-const str = (v: unknown): v is string => typeof v === 'string' && v.length > 0;
-/** The grounds of a cartridge, those whose manifest is whole; a broken one is left out (and said so in the console). */
-export function readGrounds(raw: unknown): GroundManifest[] {
-  const list = (raw as { grounds?: unknown } | null)?.grounds;
-  if (!Array.isArray(list)) return [];
-  return list.filter((g): g is GroundManifest => {
-    const m = g as Partial<GroundManifest>;
-    const good = !!m && str(m.battleId) && !!m.files && str(m.files.ground) && str(m.files.streams)
-      && !!m.grid && num(m.grid.cols) && num(m.grid.rows) && num(m.grid.north) && num(m.grid.west) && num(m.grid.stepLat) && num(m.grid.stepLng)
-      && !!m.origin && num(m.origin.lat) && num(m.origin.lng) && !!m.heights && num(m.heights.base) && num(m.heights.unit)
-      && !!m.source && str(m.source.notice) && str(m.source.url);
-    if (!good) console.warn('ground manifest skipped', m?.battleId);
-    return good;
-  });
-}
+import type { GroundManifest } from './manifest';
+export { type GroundManifest, readGrounds } from './manifest';
 
 export interface Stream { cls: number; pts: THREE.Vector3[] }
 
-/** The bytes of the ground file: heights and marks, from base64. */
-export function groundBytes(raw: unknown): { heights: ArrayBuffer; marks: ArrayBuffer } {
+/** The bytes of the ground file: heights (uint16, centimetres above the base) and marks (a byte a point) — from its grid file
+ *  (field3d/gridfile.ts), or from the older JSON with both in base64. */
+export async function groundBytes(raw: unknown): Promise<{ heights: ArrayBuffer; marks: ArrayBuffer }> {
+  if (raw instanceof ArrayBuffer && isGridFile(raw)) {
+    const g = await readGridFile(raw), h = g.layers.get('heights'), m = g.layers.get('marks');
+    if (!h || !m || !(h.data instanceof Uint16Array)) throw new Error('ground file without heights or marks');
+    return { heights: h.data.buffer as ArrayBuffer, marks: m.data.buffer as ArrayBuffer };
+  }
   const r = raw as { heights?: unknown; marks?: unknown } | null;
   if (!r || typeof r.heights !== 'string' || typeof r.marks !== 'string') throw new Error('ground file without heights or marks');
   const bytes = (b64: string): ArrayBuffer => {
@@ -246,6 +225,13 @@ export class Ground {
     return out;
   }
 
+  /** A town that draws its own river (field3d/city.ts, buildWater): the relief's water is not hatched as a reservoir. */
+  plainWater(): void {
+    const d = this.coverTex.image.data as Uint8Array;
+    for (let k = 0; k < this.cols * this.rows; k++) d[k * 2 + 1] = 0;
+    this.coverTex.needsUpdate = true;
+  }
+
   dispose(): void { this.heightTex.dispose(); this.coverTex.dispose(); this.poolTex.dispose(); }
 }
 
@@ -337,11 +323,21 @@ uniform sampler2D uShadeMap; uniform sampler2D uCover; uniform vec4 uGrid; unifo
 uniform float uShowCover; uniform float uContours;
 uniform vec4 uRing; uniform vec3 uRingColour;
 uniform float uSide;
+/* a town's paving (field3d/city.ts): r the plan's streets, g its squares, b inside a quarter; over the rectangle uCityRect */
+uniform sampler2D uCity; uniform vec4 uCityRect; uniform float uCityOn;
+/* a plan that stops at its sheet's frame (Paris, 1705): over this many metres in from the frame its streets and squares melt into
+   the fields along a ragged line (0: no melting) — reconstruction, field3d/city.ts City.fringe */
+uniform float uCityFade;
+/* the yards behind the houses (City.yardMask): r a trodden yard, g a kitchen garden's beds, b an orchard, a the lot's direction */
+uniform sampler2D uYard; uniform float uYardOn;
+/* a castle's dry moat (field3d/works.ts draws it under the street): the land is cut away where uCut's r is set, over uCutRect */
+uniform sampler2D uCut; uniform vec4 uCutRect; uniform float uCutOn;
 varying vec3 vW; varying vec3 vN; varying float vCan;
 float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
 ${STRIP_GLSL}
 ${LAND_GLSL}
+${LAND_MATERIAL_GLSL}
 float line(float v, float stepv, float w) { float fw = max(fwidth(v), 1e-4); float d = abs(fract(v / stepv + 0.5) - 0.5) * stepv; return 1.0 - smoothstep(w * fw, (w + 1.2) * fw, d); }
 void main() {
   vec2 size = vec2(textureSize(uCover, 0));
@@ -353,6 +349,10 @@ void main() {
     /* the cut side of the block: plain, darker, so the edge of the measured land reads as an edge */
     col = vec3(0.42, 0.39, 0.33) * (0.55 + 0.45 * max(dot(n, uSun), 0.0));
   } else {
+    if (uCutOn > 0.5) {
+      vec2 cu = (vW.xz - uCutRect.xy) / (uCutRect.zw - uCutRect.xy);
+      if (cu.x > 0.0 && cu.y > 0.0 && cu.x < 1.0 && cu.y < 1.0 && texture(uCut, cu).r > 0.5) discard;
+    }
     vec2 mk = texture(uCover, uv).rg;
     float lit = texture(uShadeMap, uv).r;
     vec2 p = vW.xz;
@@ -363,8 +363,63 @@ void main() {
     /* the ground's own grain close by, so distance and size read at a man's height (it fades before it could shimmer) */
     float nearGrain = 1.0 - smoothstep(20.0, 220.0, d);
     base *= 0.96 + 0.08 * n2(p * 0.07) + 0.2 * nearGrain * (n2(p * 0.37) * 0.3 + n2(p * 1.3) * 0.35 + n2(p * 4.7) * 0.2 + n2(p * 13.0) * 0.15 - 0.5);
+    /* a town: cobbles on the plan's streets and squares, trodden earth at a street's edge and in the yards (reconstruction) */
+    if (uCityOn > 0.5) {
+      vec2 cuv = (p - uCityRect.xy) / (uCityRect.zw - uCityRect.xy);
+      if (cuv.x > 0.0 && cuv.y > 0.0 && cuv.x < 1.0 && cuv.y < 1.0) {
+        vec3 m = texture(uCity, cuv).rgb;
+        /* cobbles: rounded stones of ≈ 22 cm, each its own shade, the joints dark with sand; near the eye only (they would shimmer
+           farther), the stone's average colour beyond */
+        float nearC = 1.0 - smoothstep(10.0, 60.0, d);
+        vec3 cob = vec3(0.5, 0.47, 0.42) * (0.92 + 0.1 * n2(p * 0.9)) * (0.94 + 0.12 * n2(p * 0.13));
+        if (nearC > 0.0) {
+          vec2 q = p * 4.4, ci = floor(q), cf = fract(q);
+          float f1 = 9.0, f2 = 9.0, idn = 0.0;
+          for (int jj = -1; jj <= 1; jj++) for (int ii = -1; ii <= 1; ii++) {
+            vec2 o = vec2(float(ii), float(jj)), r = o + 0.15 + 0.7 * vec2(h1(ci + o), h1(ci + o + 17.3)) - cf;
+            float dd = dot(r, r);
+            if (dd < f1) { f2 = f1; f1 = dd; idn = h1(ci + o + 3.1); } else if (dd < f2) f2 = dd;
+          }
+          float joint = 1.0 - smoothstep(0.03, 0.14, sqrt(f2) - sqrt(f1));
+          vec3 st = cob * (0.86 + 0.26 * idn) + vec3(0.03, 0.02, 0.0) * (1.0 - sqrt(f1) * 2.0);
+          cob = mix(cob, mix(st, cob * 0.62, joint * 0.8), nearC);
+        }
+        vec3 earth = vec3(0.47, 0.41, 0.32) * (0.88 + 0.2 * n2(p * 0.45) + 0.06 * n2(p * 3.1));
+        float street = smoothstep(0.3, 0.6, m.r), sq = smoothstep(0.3, 0.6, m.g);
+        float edgeK = 1.0;
+        if (uCityFade > 0.0) {
+          vec2 dd = min(p - uCityRect.xy, uCityRect.zw - p);
+          float de = min(dd.x, dd.y) + (n2(p * 0.004) - 0.5) * 220.0 + (n2(p * 0.021) - 0.5) * 70.0;
+          edgeK = smoothstep(10.0, uCityFade, de);
+          street *= edgeK; sq *= edgeK;
+        }
+        base = mix(base, mix(earth, cob, smoothstep(0.55, 0.95, m.r)), street * 0.96);
+        base = mix(base, cob * vec3(1.02, 1.0, 0.97), sq);
+        /* the town's open land that is neither street, square nor quarter (a bank, a waste, a garden's edge): grass, not fields */
+        vec3 grass = mix(vec3(0.47, 0.52, 0.31), vec3(0.4, 0.47, 0.29), n2(p * 0.03)) * (0.92 + 0.16 * n2(p * 0.6));
+        /* inside a quarter: trodden yards and kitchen gardens, patchy — not the furrows of a field */
+        vec3 yard = mix(earth * 1.04, grass * 0.95, smoothstep(0.35, 0.75, n2(p * 0.045) * 0.7 + n2(p * 0.21) * 0.3));
+        base = mix(base, yard, 0.92 * smoothstep(0.4, 0.75, m.b) * (1.0 - street) * (1.0 - sq) * mix(0.35, 1.0, edgeK));
+        if (uYardOn > 0.5) {
+          vec4 y4 = texture(uYard, cuv);
+          float inQ = smoothstep(0.4, 0.75, m.b) * (1.0 - street) * (1.0 - sq);
+          /* a yard: trodden earth, a little straw and grass at its edges */
+          base = mix(base, earth * (0.97 + 0.08 * n2(p * 1.3)), y4.r * inQ * 0.9);
+          /* a kitchen garden: beds across the lot, soil and greens in turn, the rows melting into their average far off */
+          float th = y4.a * 3.14159265, s = dot(p, vec2(cos(th), sin(th)));
+          float rowK = 1.0 - smoothstep(60.0, 220.0, d);
+          float bed = mix(0.5, smoothstep(0.3, 0.55, abs(fract(s / 1.8) - 0.5) * 2.0), rowK);
+          vec3 soil = vec3(0.34, 0.28, 0.2) * (0.9 + 0.2 * n2(p * 0.8)), greens = mix(vec3(0.3, 0.4, 0.18), vec3(0.42, 0.46, 0.22), n2(p * 0.11 + 3.0));
+          base = mix(base, mix(soil, greens, bed), y4.g * inQ * 0.95);
+          /* an orchard: mown grass under the trees */
+          base = mix(base, grass * vec3(0.88, 0.98, 0.86), y4.b * inQ * 0.9);
+        }
+        base = mix(base, grass, (1.0 - smoothstep(0.3, 0.7, m.b)) * (1.0 - street) * (1.0 - sq));
+      }
+    }
     /* steep banks show their earth */
     base = mix(base, vec3(0.45, 0.38, 0.28), clamp((1.0 - n.y) * 3.0 - 0.25, 0.0, 0.45) * (1.0 - woodK));
+    base = landMaterial(base, p, vW.y - vCan + uCurveK * dot(vW.xz, vW.xz), n, woodK, d);
     /* lines of equal height (off unless asked): thin every 2.5 m, firmer every 10 m; they fade where they would crowd */
     float hAbs = vW.y - vCan + uYRef + uCurveK * dot(vW.xz, vW.xz);
     float fade = 1.0 - smoothstep(0.35, 0.9, fwidth(hAbs) / 2.5);
@@ -375,7 +430,7 @@ void main() {
     float hatch = 1.0 - smoothstep(0.42, 0.5, abs(fract((p.x - p.y) / 18.0) - 0.5));
     base = mix(base, mix(vec3(0.62, 0.66, 0.52), vec3(0.42, 0.48, 0.36), hatch * (1.0 - far_)), est * 0.55);
     /* the reservoir of 1960: hatched, the valley under it unknown */
-    if (mk.g > 0.5) {
+    if (mk.g > 0.5 && uRiver < 0.5) {
       float hw = 1.0 - smoothstep(0.30, 0.42, abs(fract((p.x + p.y) / 22.0) - 0.5));
       base = mix(vec3(0.70, 0.72, 0.72), vec3(0.47, 0.53, 0.58), hw * (1.0 - far_ * 0.7));
       lit = 1.0;
@@ -396,6 +451,8 @@ void main() {
     float under = woodK * (1.0 - clamp(vCan / 10.0, 0.0, 1.0));
     vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
     col = base * (amb * (0.85 - 0.35 * under) + uSunColour * rel * 0.55 * (1.0 - 0.75 * under));
+    /* a river of the time: water, a mirror of the hour's sky (field3d/materials.ts) */
+    if (uRiver > 0.5 && mk.g > 0.05) col = mix(col, riverWater(vW, d, lit), smoothstep(0.3, 0.7, mk.g));
   }
   col = inAir(col, vW, d);
   gl_FragColor = vec4(col, 1.0);

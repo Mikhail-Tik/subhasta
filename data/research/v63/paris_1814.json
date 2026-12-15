@@ -1,0 +1,740 @@
+{
+ "asof": "2026-12-09",
+ "what": "Париж 30–31 марта 1814 г.: высоты, заставы, вступление союзников, на одной земле с Парижем 1789 г.",
+ "not_on_the_ground": [
+  {
+   "what": "заставы городской ограды: «у Тронной заставы» 28 орудий (с. 488, примечание), застава де л’Этуаль (с. 493), пантенская застава (с. 500), «ближайшие городские заставы» под караулами Ланжерона (с. 499); оборона «городской ограды» — национальная гвардия под начальством Монсея (с. 487)",
+   "sources": [{"edition": "bogdanovich-alexander-t4", "page": "487, 488, 493, 499, 500", "flag": "S"}],
+   "why": "где стояли заставы, источники пакета не говорят, а план 1705 г. их ещё не знает: заставы названы в событиях, на земле не ставятся"
+  }
+ ],
+ "rules": "Место — по плану Парижа 1705 г. (де Фер) в пикселях скана, привязанному к рельефу по Сене (tools/tie_paris.py), либо по рельефу (высоты). Замок — по плану и тексту 1789 г. Чего на плане 1705 г. нет (позже построенного), то ставится только по источнику с местом в издании.",
+ "plans": {
+  "defer-1705": {
+   "title": "Huitième plan de Paris divisé en ses vingt quartiers (Н. де Фер, для «Traité de la police» Н. Деламара, с. 17)",
+   "in": "Library of Congress, Geography and Map Division, G5834.P3 1705 .F4",
+   "item": "https://www.loc.gov/item/2001620493/",
+   "scan": {
+    "url": "https://tile.loc.gov/storage-services/service/gmd/gmd5/g5834/g5834p/ct000646.jp2",
+    "size": [
+     6946,
+     5633
+    ],
+    "sha256": "1ff62800696be47a3b79f9e3207203494bd4ae96440e9c638c5f7ee33bf1fed0"
+   },
+   "date": "1705 (Paris: J.-B. Cot, по карточке LOC)",
+   "author": "Nicolas de Fer (1646–1720), по карточке LOC",
+   "rights": "The content of the Library of Congress Geography and Map Division digitized collections is free to use and reuse unless a Rights Advisory statement is present that indicates otherwise; Rights Advisory у предмета нет.",
+   "limits": "План 1705 г. — за 84 года до 1789 г. и за 109 лет до 1814 г.: Бастилия на нём есть, а того, что построено и перестроено позже, нет. Линейка плана («400 pas géométriques» = 833 пикселя) с его рисунком не сходится: масштаб взят по Сене."
+  },
+  "bastille-1789": {
+   "title": "Plan du Château de la Bastille (вклейка к «Remarques historiques, et anecdotes sur le château de la Bastille, avec le plan», Paris: Le Clere, 1789)",
+   "in": "The Newberry Library (French Revolution collection), копия Internet Archive case_frc_15446, лист n54",
+   "item": "https://archive.org/details/case_frc_15446",
+   "scan": {
+    "url": "https://archive.org/download/case_frc_15446/case_frc_15446_jp2.zip/case_frc_15446_jp2%2Fcase_frc_15446_0054.jp2",
+    "size": [
+     2716,
+     3600
+    ]
+   },
+   "date": "1789",
+   "author": "Brossais Du Perray (по карточке Internet Archive)",
+   "scale": "по тексту: большой двор — около 120 × 80 футов (с. 3); на плане 489 × 286 пикселей → 3,83 пикселя на фут (0,0848 м); подпись линейки «Echelle de 2 Toises» с этим сходится, если читать деления её как десятки туазов",
+   "orientation": "по тексту: четыре башни «vers Paris», четыре «vers le Faux-Bourg» (с. 7); башня № 1 (du Puits) — со стороны улицы des Tournelles, вход — между башнями № 4 и № 5 (с. 7): верх листа — восток (предместье), низ — запад (Париж), левый край — север"
+  }
+ },
+ "editions": {},
+ "editions_battle": {
+  "defer-1705": {
+   "source_type": "map_dataset",
+   "author_or_institution": "Н. де Фер (Nicolas de Fer); экземпляр Библиотеки Конгресса",
+   "title": "Huitième plan de Paris divisé en ses vingt quartiers. Paris: J.-B. Cot, 1705 (LOC 2001620493)",
+   "read_url": "https://www.loc.gov/item/2001620493/"
+  },
+  "brossais-1789-plan": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Brossais Du Perray",
+   "title": "Remarques historiques, et anecdotes sur le château de la Bastille, avec le plan. Paris: Le Clere, 1789 (экземпляр Newberry Library, копия Internet Archive)",
+   "read_url": "https://archive.org/details/case_frc_15446"
+  },
+  "brossais-1789-siege": {
+   "source_type": "archival_doc",
+   "author_or_institution": "Brossais Du Perray",
+   "title": "Remarques et anecdotes sur le château de la Bastille, suivies d’un détail historique du siège, de la prise & de la démolition de cette forteresse. Paris: Grange, 1789 (экземпляр Newberry Library, копия Internet Archive)",
+   "read_url": "https://archive.org/details/case_frc_15445"
+  },
+  "bogdanovich-alexander-t4": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "М. И. Богданович",
+   "title": "История царствования императора Александра I и России в его время. Т. 4. СПб., 1869",
+   "read_url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand60"
+  },
+  "md-zapiski-1814-1815": {
+   "source_type": "memoir",
+   "author_or_institution": "А. И. Михайловский-Данилевский",
+   "title": "Записки 1814 и 1815 годов. СПб., 1832",
+   "read_url": "https://archive.org/details/zapiski1814i1815godov29"
+  },
+  "fondation-napoleon-timeline": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Fondation Napoléon (Париж)",
+   "title": "Timeline: Consulate / 1st French Empire (хронология на сайте фонда)",
+   "read_url": "https://www.napoleon.org/en/young-historians/napodoc/timeline-consulate1st-french-empire/"
+  }
+ },
+ "castle": {
+  "plan": "bastille-1789",
+  "px_per_foot": 3.83,
+  "foot_m": 0.3248,
+  "towers": [
+   {
+    "n": 1,
+    "name": "Tour du Puits (Колодезная)",
+    "px": [
+     527,
+     2676
+    ]
+   },
+   {
+    "n": 2,
+    "name": "Tour de la Liberté (Свободы)",
+    "px": [
+     848,
+     2687
+    ]
+   },
+   {
+    "n": 3,
+    "name": "Tour de la Bertaudière",
+    "px": [
+     1180,
+     2692
+    ]
+   },
+   {
+    "n": 4,
+    "name": "Tour de la Bazinière",
+    "px": [
+     1496,
+     2703
+    ]
+   },
+   {
+    "n": 5,
+    "name": "Tour de la Comté",
+    "px": [
+     1501,
+     2303
+    ]
+   },
+   {
+    "n": 6,
+    "name": "Tour du Trésor (Казны)",
+    "px": [
+     1180,
+     2203
+    ]
+   },
+   {
+    "n": 7,
+    "name": "Tour de la Chapelle (Часовни)",
+    "px": [
+     875,
+     2171
+    ]
+   },
+   {
+    "n": 8,
+    "name": "Tour du Coin (Угловая)",
+    "px": [
+     533,
+     2266
+    ]
+   }
+  ],
+  "tower_r_px": 84,
+  "courts": {
+   "great": [
+    [
+     896,
+     2266
+    ],
+    [
+     1390,
+     2266
+    ],
+    [
+     1390,
+     2555
+    ],
+    [
+     896,
+     2555
+    ]
+   ],
+   "well": [
+    [
+     560,
+     2290
+    ],
+    [
+     748,
+     2290
+    ],
+    [
+     748,
+     2575
+    ],
+    [
+     560,
+     2575
+    ]
+   ]
+  },
+  "moat_outer_px": [
+   [
+    230,
+    2200
+   ],
+   [
+    640,
+    1860
+   ],
+   [
+    1560,
+    1880
+   ],
+   [
+    1810,
+    2420
+   ],
+   [
+    1760,
+    2560
+   ],
+   [
+    1760,
+    3040
+   ],
+   [
+    280,
+    3030
+   ],
+   [
+    230,
+    2900
+   ]
+  ],
+  "bastion_px": [
+   [
+    640,
+    1860
+   ],
+   [
+    560,
+    1550
+   ],
+   [
+    350,
+    1450
+   ],
+   [
+    330,
+    1250
+   ],
+   [
+    1000,
+    930
+   ],
+   [
+    1840,
+    1500
+   ],
+   [
+    1700,
+    1560
+   ],
+   [
+    1560,
+    1880
+   ]
+  ],
+  "garden_px": [
+   1000,
+   1220
+  ],
+  "gate_px": [
+   1545,
+   2476
+  ],
+  "bridge_outer_px": [
+   1700,
+   2476
+  ],
+  "street_px": [
+   1560,
+   3230
+  ],
+  "first_bridge_px": [
+   1870,
+   2990
+  ],
+  "governor_px": [
+   2130,
+   2650
+  ],
+  "west_face_mid_px": [
+   1012,
+   2770
+  ],
+  "placed_on_defer": {
+   "west_face_mid_px": [
+    5268,
+    2442
+   ],
+   "east_px": [
+    5440,
+    2442
+   ]
+  },
+  "heights": {
+   "moat_depth_ft": 25,
+   "outer_wall_ft": 60,
+   "tower_m": 24
+  },
+  "read": "контуры прочитаны на глаз по листу (±15 пикселей, ≈ ±1,3 м); башни — центр и внешний радиус круга"
+ },
+ "battle": {
+  "id": "paris",
+  "name": "Взятие Парижа",
+  "chapter": "paris",
+  "date_ns": "1814-03-30",
+  "date_os": "1814-03-18",
+  "date_end_ns": "1814-03-31",
+  "date_end_os": "1814-03-19",
+  "features": [
+   {
+    "id": "montmartre",
+    "kind": "height",
+    "name": "Монмартр",
+    "ll": [
+     48.887222,
+     2.341389
+    ],
+    "evidence": "documented",
+    "placed": "вершина холма по рельефу Copernicus (высшая точка в 700 м вокруг)",
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t4",
+      "page": "499",
+      "flag": "S",
+      "note": "Ланжерон взвёз на гребень Монмартра 84 орудия, обращённые жерлами к Парижу"
+     }
+    ]
+   },
+   {
+    "id": "montmartre-battery",
+    "kind": "battery",
+    "name": "Батарея Ланжерона на Монмартре (84 орудия)",
+    "ll": [
+     48.886667,
+     2.341389
+    ],
+    "evidence": "mentioned",
+    "placed": "на гребне у вершины по рельефу; точное место орудий источник не называет",
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t4",
+      "page": "499",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "id": "belleville",
+    "kind": "height",
+    "name": "Бельвильская высота",
+    "ll": [
+     48.873889,
+     2.398333
+    ],
+    "evidence": "documented",
+    "placed": "высшая точка Бельвиля по рельефу Copernicus; где именно стояла батарея, источник не говорит",
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t4",
+      "page": "498",
+      "flag": "S",
+      "note": "Император Александр сам расположил на бельвильской высоте 24-пушечную батарею"
+     }
+    ]
+   },
+   {
+    "id": "belleville-battery",
+    "kind": "battery",
+    "name": "24-пушечная батарея на Бельвильской высоте",
+    "ll": [
+     48.873611,
+     2.397778
+    ],
+    "evidence": "mentioned",
+    "placed": "у высшей точки Бельвиля по рельефу; место орудий — допущение",
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t4",
+      "page": "498",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "id": "tuileries",
+    "kind": "town",
+    "name": "Дворец Тюильри",
+    "px": [
+     2347,
+     2873
+    ],
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "defer-1705",
+      "page": "лист плана; надпись «Palais des Tuilleries»",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "id": "louvre",
+    "kind": "town",
+    "name": "Лувр",
+    "px": [
+     2871,
+     2824
+    ],
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "defer-1705",
+      "page": "лист плана; надпись «Chateau du Louvre»",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "id": "notre-dame",
+    "kind": "town",
+    "name": "Собор Парижской Богоматери",
+    "px": [
+     4100,
+     3188
+    ],
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "defer-1705",
+      "page": "лист плана; надпись «N. Dame»",
+      "flag": "S"
+     },
+     {
+      "edition": "fondation-napoleon-timeline",
+      "page": "раздел «1804 – A year of contrasts»",
+      "flag": "S",
+      "note": "коронация 2 декабря 1804 г. в соборе"
+     }
+    ]
+   },
+   {
+    "id": "vendome-column",
+    "kind": "town",
+    "name": "Вандомская колонна",
+    "px": [
+     1890,
+     2385
+    ],
+    "evidence": "documented",
+    "placed_extra": "посреди площади Людовика Великого (Вандомской) на плане 1705 г.; колонны на плане ещё нет",
+    "sources": [
+     {
+      "edition": "md-zapiski-1814-1815",
+      "page": "58",
+      "flag": "S",
+      "quote": "Проезжая по Вандомской площади, на которой воздвигнута огромная колонна со статуею Наполеона…"
+     }
+    ]
+   },
+   {
+    "id": "bastille-site",
+    "kind": "town",
+    "name": "Место Бастилии",
+    "px": [
+     5290,
+     2442
+    ],
+    "evidence": "documented",
+    "placed_extra": "место крепости — по плану 1705 г.; что стояло на нём в марте 1814 г., источники пакета не говорят",
+    "sources": [
+     {
+      "edition": "brossais-1789-siege",
+      "page": "94",
+      "flag": "S",
+      "note": "«mille ouvriers y sont employés» — снос начат в 1789 г."
+     }
+    ]
+   }
+  ],
+  "units": [],
+  "hq": [],
+  "strengths": [],
+  "losses": [
+   {
+    "side": "russia",
+    "men": 8400,
+    "what": "союзники убитыми и ранеными (6000 русских, около 2000 пруссаков, до 200 баденцев и 180 вюртембержцев)",
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t4",
+      "page": "499–500",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "side": "fr",
+    "men": 4000,
+    "what": "французы убитыми и ранеными — «более 4000»",
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t4",
+      "page": "500",
+      "flag": "S"
+     }
+    ]
+   }
+  ],
+  "phases": [
+   {
+    "date_ns": "1814-03-30",
+    "time": "06:00",
+    "time_label": "на рассвете 18 (30) марта",
+    "title": "Канонада у Раевского",
+    "text": "На рассвете у Пантена и Роменвиля начинается бой: корпус Раевского против войск Мармона, вышедших к высотам Монтрёя и Роменвиля.",
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t4",
+      "page": "488",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "date_ns": "1814-03-30",
+    "time": "12:00",
+    "time_label": "к полудню",
+    "title": "Силезская армия опаздывает",
+    "text": "Приказ Блюхеру — атаковать Монмартр в пять часов утра — запоздал: офицер сбился ночью с дороги, и Силезская армия не могла подойти к Монмартру прежде полудня.",
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t4",
+      "page": "487",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "date_ns": "1814-03-30",
+    "time": "16:30",
+    "time_label": "в пятом часу пополудни",
+    "title": "Мармон просит переговоров",
+    "text": "Мармон шлёт парламентёров с предложением сдать Париж. Флигель-адъютант Орлов скачет к нему под картечью: «Его Величество желает сохранить Париж для Франции и для всего света».",
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t4",
+      "page": "497–498",
+      "flag": "S",
+      "quote": "Его Величество желает сохранить Париж для Франции и для всего света"
+     }
+    ]
+   },
+   {
+    "date_ns": "1814-03-30",
+    "time": "17:00",
+    "time_label": "около пяти часов",
+    "title": "Монмартр взят",
+    "text": "Полки генерала Рудзевича взбираются на вершину Монмартра. Ланжерон ставит на гребне 84 орудия, обращённые к Парижу; парижане толпятся у застав, махая белыми платками.",
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t4",
+      "page": "498–499",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "date_ns": "1814-03-30",
+    "time": "19:00",
+    "time_label": "в семь часов вечера",
+    "title": "Переговоры у заставы Ла-Виллет",
+    "text": "В Ла-Виллет, у заставы, в одной из гостиниц, уполномоченные союзников и маршалы спорят о сдаче Парижа.",
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t4",
+      "page": "500",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "date_ns": "1814-03-31",
+    "time": "02:00",
+    "time_label": "в два часа ночи",
+    "title": "Капитуляция",
+    "text": "В два часа ночи приходит разрешение императора Александра. Орлов пишет проект конвенции: французские войска выйдут из Парижа 19 (31) марта в семь часов утра.",
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t4",
+      "page": "501",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "date_ns": "1814-03-31",
+    "time": "09:00",
+    "time_label": "в девять часов утра",
+    "title": "У предместий Парижа",
+    "text": "«В девять часов утра мы прибыли к предместиям Парижа».",
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "md-zapiski-1814-1815",
+      "page": "35",
+      "flag": "S",
+      "quote": "В девять часов утра мы прибыли к предместиям Парижа"
+     }
+    ]
+   },
+   {
+    "date_ns": "1814-03-31",
+    "time": "11:00",
+    "time_label": "днём 19 (31) марта; часа автор не называет",
+    "title": "По бульварам — к Елисейским полям",
+    "text": "Союзники проходят Монмартрское предместье и сворачивают на бульвары; у Елисейских полей император Александр смотрит войска, идущие церемониальным маршем.",
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "md-zapiski-1814-1815",
+      "page": "57–58",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "date_ns": "1814-03-31",
+    "time": "12:00",
+    "time_label": "днём; часа автор не называет",
+    "title": "У Вандомской колонны",
+    "text": "Проезжая Вандомскую площадь, где стоит колонна со статуей Наполеона, Александр I говорит: «Если б Я стоял так высоко, то боялся бы, что у Меня закружится голова».",
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "md-zapiski-1814-1815",
+      "page": "58",
+      "flag": "S",
+      "quote": "Если б Я стоял так высоко, то боялся бы, что у Меня закружится голова"
+     }
+    ]
+   }
+  ],
+  "method": "Последний бой похода 1813–1814 гг. — за высоты Монмартра и Бельвиля 18 (30) марта — и вступление союзников в Париж 19 (31) марта: по Богдановичу (1869) и запискам Михайловского-Данилевского (1832). Высоты — по рельефу; здания — по плану Парижа 1705 г., привязанному по Сене; облик — реконструкция."
+ },
+ "tie": {
+  "plan": "defer-1705",
+  "kind": "relief",
+  "anchor_px": [
+   4155.0,
+   3134.0
+  ],
+  "anchor_ll": [
+   48.853084,
+   2.350592
+  ],
+  "scale_m_per_px": 0.995,
+  "turn_deg": -27.907,
+  "error_m": 70,
+  "river_fit": {
+   "gcp": {
+    "cite-w": [
+     [
+      3175,
+      3070
+     ],
+     [
+      410.5,
+      170.5
+     ]
+    ],
+    "cite-e": [
+     [
+      4304,
+      3196
+     ],
+     [
+      459,
+      191
+     ]
+    ],
+    "stlouis-e": [
+     [
+      4986,
+      3136
+     ],
+     [
+      487,
+      199
+     ]
+    ]
+   },
+   "gcp_residuals_m": [
+    15,
+    38,
+    26
+   ],
+   "axis_points": 22,
+   "axis_off_water_m": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    31,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    37,
+    68
+   ],
+   "scale_bar_m_per_px": 0.7798
+  },
+  "how": "план 1705 г. привязан к рельефу Copernicus по Сене: середина реки на листе (22 точки) уложена в измеренную воду, оконечности островов Сите и Сен-Луи сведены с измеренными (расхождение 15, 38, 26 м); масштаб 0.995 м/пиксель найден по реке — линейка плана (0.78) с его рисунком не сходится; поворот -27.9°",
+  "placed": "по плану Парижа 1705 г. (де Фер), привязанному к рельефу Copernicus по Сене: ±70 м у реки; вдали от реки план не проверен"
+ }
+}

@@ -12,26 +12,41 @@
    - the figures: one battalion of five hundred men to measure the field by, said to be what it is (a scale, not a unit
      of the battle), which can be set down anywhere, formed in line, column or square, and marched.
    It draws with the globe's renderer (one WebGL context for the page) while the globe waits. */
+import type { Pose } from './sceneshot';
 import * as THREE from 'three';
 import { airAt, type AirNow } from '../core/air';
 import { battleClock, unitsAt, type UnitAt } from '../core/battle';
 import type { EraIndex } from '../core/era';
 import { D2R } from '../core/math';
 import { PALETTE } from '../globe/tokens';
-import { foldable } from '../ui/fold';
-import type { AtmosphereSpan, BattleUnit, Evidence, FieldFeature, LiteraryLine, TacticalBattle } from '../types/chronoglobe';
-import { AIR_GLSL, airOf, dayOfYear, localSun, MATERIAL, skyDome } from './common';
+import type { ArchiveSheet, AtmosphereSpan, BattleUnit, Evidence, FieldFeature, Lesson, LessonPerspective, LiteraryLine, TacticalBattle } from '../types/chronoglobe';
+import { GroundLesson, type Seen } from './lesson';
+import { GroundTactics } from './tactics';
+import { sight } from './sight';
+import { AIR_GLSL, type Air, airOf, dayOfYear, localSun, MATERIAL, skyDome } from './common';
 import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from './crowd';
-import { Army } from './army';
+import { ARMY_NOTES, Army } from './army';
+import { builtFrom, CityCut, fireGlow } from './citycut';
+import { bodiesOf } from './cut';
+import { Director } from './director';
 import { Cover } from './cover';
 import { Ground, groundBytes, type GroundManifest, ShadowMap, type Stream, TERRAIN_FS, TERRAIN_VS } from './ground';
 import { Narrator, type Voice } from './narrator';
 import { Post, type Quality } from './post';
+import { Rain } from './rain';
 import { Smoke } from './smoke';
 import { Fire } from './fire';
+import { Blaze } from './blaze';
 import { Grass, Trees } from './trees';
-import { readPlan, type PlanLayer } from './plan1812';
-import { buildRoads, buildWorks, roadMaterial, type Village, worksMaterial, type Work } from './works';
+import { City, type CityCard, FRINGE } from './city';
+import { Life, type LifeCard, type LifeFile } from './life';
+import { buildLandmarks, landmarkNote } from './landmarks';
+import { CASTS, contactTexture, SunShadow } from './sunshadow';
+import { Horizon, readFar } from './horizon';
+import { readPlan, type CityView, type PlanLayer } from './plan1812';
+import { evidenceRu, Persons } from './persons';
+import { sourceButton } from '../ui/source';
+import { buildRoads, buildWorks, castleCut, roadMaterial, type Village, worksMaterial, type Work } from './works';
 import './view.css';
 
 export interface FieldViewOptions {
@@ -48,12 +63,33 @@ export interface FieldViewOptions {
   onMinute?: (m: number) => void;
   /** where the narrator's recordings are (tools/narrate.py writes them), when the page has them */
   audio?: string;
-  /** the room the panels take: the view centres itself in the rest */
-  inset(): { left: number; bottom: number };
+  /** the room the sheet and the strips take: the view centres itself in the rest (the picture still fills the screen) */
+  inset(): { left: number; bottom: number; right?: number };
   /** the lesson (H): the page puts every panel away; without an argument it toggles */
   lesson?(on?: boolean): void;
   /** to the next or the previous phase the sources name (a presenter's remote: PageDown, PageUp) */
   phase?(dir: 1 | -1): void;
+  /** 2.3 — the lesson on the ground opens with these eyes (a perspective's id from the permanent link) */
+  perspective?: string;
+  /** the eyes changed: the page writes the permanent link to this moment */
+  onPerspective?(id: string): void;
+  /* the main window (ui/dock.ts): the view's controls live in the page's strips, its panels in the page's one sheet */
+  /** the time strip's place for the clock's speed and the way down and up */
+  strip?: HTMLElement;
+  /** where the live clock's seconds are written */
+  seconds?: HTMLElement;
+  /** the top strip's switches: «Только поле» goes there */
+  tools?: HTMLElement;
+  /** the clock runs or holds (▶ on the strip shows which) */
+  playing?(on: boolean): void;
+  /** a picked record opens (true) or its sheet is put away (false) */
+  sheet?(open: boolean): void;
+  /** «Только поле» turned on or off: the page puts its sheet away */
+  onClean?(on: boolean): void;
+  /** the film paused: the synchrony of the minute's day («В это же время») */
+  sameTime?(m: number): void;
+  /** the film began (true) or ended (false): the page's hours strip and tabs give way to the film's own bar */
+  onFilm?(on: boolean): void;
 }
 
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -76,6 +112,8 @@ export class FieldView {
   private readonly marks = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   private readonly card = document.createElement('section');
   private readonly pickCard = document.createElement('aside');
+  /** on the paused field, a figure touched: its unit, dress, weapon (field3d/army.ts, inspect) */
+  private readonly inspectBox = document.createElement('aside');
   private readonly readout = document.createElement('p');
   private readonly scene = new THREE.Scene();
   private readonly camera = new THREE.PerspectiveCamera(45, 1, 0.3, 70000);
@@ -90,6 +128,21 @@ export class FieldView {
   private army: Army | null = null;
   private smoke: Smoke | null = null;
   private fire: Fire | null = null;
+  /** a town's fire by its records (the plan's file brings the seats) */
+  private blaze: Blaze | null = null;
+  /** the rain of the air of the hour (core/air.ts), round the eye */
+  private readonly rain = new Rain();
+  /** the town one walks in (field3d/city.ts), where the plan's file brings one */
+  private city: City | null = null;
+  /** the light, the air and the clock every figure on this ground is drawn with: kept for a layer another module adds (a scene) */
+  private light: Record<string, THREE.IUniform> | null = null;
+  /** the life of its streets by the date (field3d/life.ts), from the file beside the page */
+  private life: Life | null = null;
+  /** «тогда»: an archive sheet beside the reconstruction from the same point */
+  private readonly thenBox = document.createElement('figure');
+  private tapTimer = 0;
+  /** the commanders themselves where the records put their headquarters, and those beside them (field3d/persons.ts) */
+  private persons: Persons | null = null;
   /** the battle's time in seconds: everything on the ground is a function of it; it runs at `rate` × real time when live */
   private sec = 0;
   private rate = 1;
@@ -107,8 +160,44 @@ export class FieldView {
   private sunNow = new THREE.Vector3(0, 1, 0);
   /** the air of the hour: the sources' fog, haze, smoke and rain (core/air.ts) */
   private airNow: AirNow | null = null;
+  /** the light of the hour (common.ts airOf), and the town's fire as one glow: its centre, radius and strength (0..1) */
+  private lightNow: Air | null = null;
+  private fireNow = { x: 0, z: 0, r: 1000, k: 0 };
   /* the camera: what is wanted (rig), and where it is (pos, look), brought together on a damped spring */
-  private rig = { mode: 'orbit' as 'orbit' | 'walk', tx: 0, tz: 0, dist: 6000, pitch: 34, bearing: 290, wx: 0, wz: 0, wb: 0, wt: -2 };
+  private rig = { mode: 'orbit' as 'orbit' | 'walk', tx: 0, tz: 0, dist: 6000, pitch: 34, bearing: 290, wx: 0, wz: 0, wb: 0, wt: -2, eye: 1.7 };
+  /** 2.3 — the lesson on the ground, where the cartridge has one for this battle */
+  private groundLesson: GroundLesson | null = null;
+  /** the film of the battle (field3d/director.ts): while it directs, its camera stands over the rig and its pace over the clock */
+  private film: Director | null = null;
+  private villages: Village[] = [];
+  /** what the works drew (walls, towers, houses): a town's film finds its streets and walls' walks in it */
+  private worksGeo: THREE.BufferGeometry | null = null;
+  private heroGeo: THREE.BufferGeometry | null = null;
+  /** the sun's shadow map of buildings and trees (field3d/sunshadow.ts): the top tier only */
+  private sunShadow: SunShadow | null = null;
+  /** «Тактика сверху» (field3d/tactics.ts): while it is on, the camera stands straight over the field, north up */
+  private tactics: GroundTactics | null = null;
+  private rigBefore: typeof this.rig | null = null;
+  /** «Глаз картины» (field3d/sceneshot.ts): while a scene after a painting opens, its curve holds the camera — a function of its clock */
+  private shotPose: Pose | null = null;
+  private readonly cleanButton = document.createElement('button');
+  private clean = false;
+  private setClean(on: boolean): void {
+    this.clean = on;
+    this.o.host.classList.toggle('cg-clean', on);
+    this.cleanButton.textContent = on ? 'Показать всё' : 'Только поле';
+    this.cleanButton.setAttribute('aria-pressed', String(on));
+    this.cleanButton.title = on ? 'Вернуть вкладки, время и подписи (Esc)' : 'Убрать вкладки, время и подписи: только земля и картина (Esc — вернуть)';
+    this.o.onClean?.(on);
+  }
+  /* the controls the view puts in the page's time strip: the clock's speed, and the way down to a man's height and back up */
+  private readonly live = document.createElement('div');
+  private readonly standButton = document.createElement('button');
+  private standMode = '';
+  /* the room the sheet takes, eased: the picture's centre glides aside rather than jumps */
+  private readonly insetNow = { x: 0, y: 0 };
+  /* a double tap: two taps within a third of a second, close together */
+  private lastTap = { t: -1e9, x: 0, y: 0 };
   private readonly pos = new THREE.Vector3(0, 4000, 6000);
   private readonly look = new THREE.Vector3();
   private readonly keys = new Set<string>();
@@ -120,6 +209,9 @@ export class FieldView {
   private batRow = 0;
   private readonly batSpec: UnitSpec = { id: 'scale', name: 'Мерка', kind: 'foot', men: 500, files: 167, ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: 36, headgear: 'kiver', palette: 0, stride: 0.7 };
   private readonly size = new THREE.Vector2();
+  private readonly tmpV = new THREE.Vector3();
+  private readonly tmpW = new THREE.Vector3();
+  private readonly tmpC = new THREE.Color(0.6, 0.62, 0.65);
   private readonly want = new THREE.Vector3();
   private readonly at = new THREE.Vector3();
   /* the lesson: only the field, the hour and one line; at most five names on the ground */
@@ -135,26 +227,36 @@ export class FieldView {
     this.o = o;
     this.minutes = o.minutes;
     this.sec = o.minutes * 60;
-    this.narrator = o.audio ? new Narrator(o.audio, o.battle) : null;
+    /* a ground whose manifest says it has no recorded voice asks for none (no request for a file that is not there) */
+    this.narrator = o.audio && o.ground.voice !== false ? new Narrator(o.audio, o.battle) : null;
     this.layer.className = 'cg-g';
     this.marks.setAttribute('class', 'cg-g-marks');
     this.marks.setAttribute('aria-hidden', 'true');
     this.layer.append(this.marks);
     this.buildCard();
     this.pickCard.className = 'cg-g-pick'; this.pickCard.hidden = true;
-    const credit = document.createElement('p');
-    credit.className = 'cg-g-credit';
-    credit.textContent = `Рельеф: ${o.ground.source.notice}`;
+    this.inspectBox.className = 'cg-g-inspect'; this.inspectBox.hidden = true; this.layer.append(this.inspectBox);
+    /* the relief's notice and disclaimer, as its licence asks them, stand in full in «О проекте и источниках» (ui/about.ts): the
+       picture carries only the story (решение автора проекта 8 декабря 2026 г.) */
     const loading = document.createElement('p');
     loading.className = 'cg-g-loading'; loading.textContent = 'Поднимается рельеф поля…';
     this.lessonBox.className = 'cg-g-lesson';
     this.lessonBox.setAttribute('aria-live', 'polite');
     this.verse.className = 'cg-g-verse'; this.verse.hidden = true;
-    this.layer.append(this.card, this.pickCard, credit, loading, this.lessonBox, this.verse);
+    /* «Только поле»: every tab, strip, name and caption away — the land and the picture alone; the same button (or Esc) brings
+       them back. It stands among the top strip's switches (in the layer when the page gives no strip). */
+    this.cleanButton.type = 'button'; this.cleanButton.className = 'cg-g-clean cg-tool';
+    this.cleanButton.addEventListener('click', () => this.setClean(!this.clean));
+    this.setClean(false);
+    (o.tools ?? this.layer).append(this.cleanButton);
+    /* the card («Вид и слои») and a picked record are the page's sheets (ui/dock.ts): the page frames them; here they wait */
+    this.layer.append(loading, this.lessonBox, this.verse);
     if (this.narrator) this.layer.append(this.narrator.caption);
     o.host.append(this.layer);
-    foldable(this.card, { key: 'card', label: 'Вид и слои', host: this.layer, edge: 'right' });
-    this.scene.add(this.sky.mesh);
+    this.buildLive();
+    (o.strip ?? this.card).append(this.live);
+    this.scene.add(this.sky.mesh, this.rain.mesh);
+    this.owned.push(this.rain);
     this.listen();
   }
 
@@ -162,14 +264,18 @@ export class FieldView {
   async load(): Promise<void> {
     const base = this.o.textures, f = this.o.ground.files;
     /* the plan of the time tied to this ground, when tools/plans_1812.py made one (named after the ground's file) */
-    const planFile = f.ground.replace(/-ground\.json$/, '-plan1812.json');
+    const planFile = f.ground.replace(/-ground\.(json|png)$/, '-plan1812.json');
+    /* the land beyond the square, to the horizon (tools/horizon.py, field3d/horizon.ts); a grid in a PNG is read as bytes (gridfile.ts) */
+    const farFile = f.ground.replace(/-ground\.(json|png)$/, '-far.$1');
+    const body = (r: Response, file: string): Promise<unknown> => (file.endsWith('.png') ? r.arrayBuffer() : r.json());
+    const farRaw = farFile !== f.ground ? fetch(base + farFile).then((r) => (r.ok ? body(r, farFile) : null)).catch(() => null) : Promise.resolve(null);
     const [raw, s, planRaw] = await Promise.all([
-      fetch(base + f.ground).then((r) => { if (!r.ok) throw new Error(f.ground); return r.json(); }),
+      fetch(base + f.ground).then((r) => { if (!r.ok) throw new Error(f.ground); return body(r, f.ground); }),
       fetch(base + f.streams).then((r) => (r.ok ? r.json() : null)).catch(() => null),
       planFile !== f.ground ? fetch(base + planFile).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null),
     ]);
     if (this.dead) return;
-    const { heights, marks } = groundBytes(raw);
+    const { heights, marks } = await groundBytes(raw);
     const g = new Ground(this.o.ground, heights, marks);
     this.ground = g;
     this.owned.push(g);
@@ -192,6 +298,7 @@ export class FieldView {
     });
     /* the armies of the records, and the smoke of their fire */
     this.army = new Army(this.o.battle, g, crowd, this.o.ix, 1, works);
+    for (const t of this.army.ledgerNotes()) { const p = document.createElement('p'); p.textContent = t; this.card.querySelector('.cg-g-how')?.append(p); }
     this.smoke = new Smoke(crowd.uniforms, 14000);
     this.scene.add(this.smoke.mesh);
     this.owned.push(this.smoke);
@@ -203,8 +310,10 @@ export class FieldView {
     /* what grew on it: the reconstruction (cover.ts), cleared at the works and round the villages */
     const local = (f: FieldFeature): { x: number; z: number } => g.toLocal(f.point!.lat, f.point!.lng);
     const placed = this.o.battle.features.filter((f) => f.point);
-    const plan: PlanLayer | null = planRaw ? readPlan(planRaw, g) : null;
+    /* both moments of one ground (Paris: 1789 and 1814) read one file: what stood only for a while is kept if it stood on the battle's day */
+    const plan: PlanLayer | null = planRaw ? readPlan(planRaw, g, this.o.battle.date.start) : null;
     this.plan = plan;
+    if (plan?.blazes.length) { this.blaze = new Blaze(g, plan.blazes); this.scene.add(this.blaze.mesh); this.owned.push(this.blaze); }
     /* villages: where the plan puts them, else where the cartridge does */
     const villagePts = [
       ...(plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, r: 200 })),
@@ -213,6 +322,8 @@ export class FieldView {
     const cover = new Cover(g, {
       villages: villagePts,
       works: placed.filter((f) => ['fleche', 'redoubt', 'battery', 'height'].includes(f.kind)).map((f) => ({ ...local(f), r: 260 })),
+      clear: plan?.city?.paving?.rect,
+      ...(plan?.city?.style === 'paris' ? { fade: FRINGE } : {}),
     }, plan);
     this.cover = cover;
     this.owned.push(cover);
@@ -221,7 +332,12 @@ export class FieldView {
       const p = document.createElement('p');
       p.textContent = `Доли на всей измеренной суше: лес ${pc(sh.wood)}, луга ${pc(sh.meadow)}, кусты ${pc(sh.shrub)}, дворы ${pc(sh.yard)}, остальное — пашня.`;
       how?.append(p);
-      if (plan && this.cover.planShares) {
+      if (plan?.meta.note) {
+        /* a ground whose plan file brings its own words (what was tied, how well, what is reconstruction) */
+        const q = document.createElement('p');
+        q.textContent = plan.meta.note;
+        how?.append(q);
+      } else if (plan && this.cover.planShares) {
         const m = plan.meta, ps = this.cover.planShares, q = document.createElement('p');
         q.textContent = `Документ: «${m.title}», ${m.author}, ${m.year} (${m.in}); скан экземпляра Библиотеки Конгресса — ${m.scan.read_url}. `
           + `Привязка к рельефу: ${m.tie.method}; ${m.tie.pairs} пар, ошибка ±${m.tie.rmsMetres} м (проверка по газетирной точке села Бородино — ${Math.round(m.tie.checkMetres)} м). `
@@ -238,6 +354,8 @@ export class FieldView {
             + 'На земле лес стоит там, где его рисует хоть один документ. Набросок Лабома (5–6 сентября 1812 г.) искажён и к рельефу не привязан: он сверяет крупные массивы, но не контуры.';
           how?.append(r);
         }
+        /* the works and the land of 1812 on this plan: words the plan file does not bring yet (tools/plans_1812.py) */
+        for (const t of ['Укрепления: батарея Раевского — люнет по размерам французского плана 1812 г. в разборе А. А. Парамоновой и А. Л. Александровского (2023, с. 132): фасы по 72 м, фланки по 19 м, горжа закрыта двойным бревенчатым палисадом, 18 орудий; угол на исходящем — реконструкция. Флеши и Шевардинский редут — пока схема в справочной точке (±1 км).', 'Покров 1812 года в рамке плана Неелова (1839) — леса, дороги и сёла с плана (привязка ±68 м); вне рамки и под ней — реконструкция. План Лабома (1814) — полевой набросок 5–6 сентября; к рельефу пока не привязан. Правила реконструкции: лес — где радарная съёмка видит полог сегодня (участки от гектара), но не у укреплений и не в деревнях; луга — на днищах долин, куда стекает утренний туман, и вдоль ручьёв; кусты — на крутых склонах оврагов; у деревень — дворы и огороды; остальное — пашня трёх полей полосами: рожь сжата (жнивьё), озимое поле вспахано и засеяно, овёс убирают (конец августа по старому стилю). Деревья в лесу — ель, берёза, сосна, осина, дуб в долях смешанного леса; трава и жнивьё у ног. Всё это — допущение, не съёмка 1812 года.']) { const w = document.createElement('p'); w.textContent = t; how?.append(w); }
       }
     }
 
@@ -254,22 +372,42 @@ export class FieldView {
       ...airOfCrowd(u),
       uShadeMap: { value: this.shadow.target.texture }, uCover: { value: g.coverTex }, uGrid: { value: g.grid }, uYRef: { value: g.yRef }, uCurveK: { value: g.curve },
       uLand: { value: cover.tex }, uTreeR: { value: 1100 },
+      uCity: { value: CITY_NONE }, uCityRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uCityOn: { value: 0 }, uCityFade: { value: 0 }, uYard: { value: CITY_NONE }, uYardOn: { value: 0 }, uCut: { value: CITY_NONE }, uCutRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uCutOn: { value: 0 },
       uShowCover: { value: 0 }, uContours: { value: 0 }, uRing: { value: new THREE.Vector4(0, 0, 0, 0) }, uRingColour: { value: new THREE.Color('#7a2418') }, uSide: { value: 0 },
+      /* the marked water: a river of the time is drawn as water; a modern reservoir (the manifest says «водохранилище») stays hatched */
+      uRiver: { value: this.o.ground.method.some((t) => /водохранил/i.test(t)) ? 0 : 1 },
+      uSkyTop: this.sky.u.uTop!, uSkyHor: this.sky.u.uHor!, uSkyAnti: this.sky.u.uAnti!, uWaterTime: u.uTime!,
+      uContact: { value: u.uPool!.value }, uContactRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uContactK: { value: 0 },
     };
     this.terrainMat = new THREE.ShaderMaterial({ uniforms: terrainUniforms, vertexShader: TERRAIN_VS, fragmentShader: TERRAIN_FS });
     const sideMat = new THREE.ShaderMaterial({ uniforms: { ...terrainUniforms, uSide: { value: 1 } }, vertexShader: TERRAIN_VS, fragmentShader: TERRAIN_FS, side: THREE.DoubleSide });
     const land = new THREE.Mesh(g.surface(), this.terrainMat);
-    const sides = new THREE.Mesh(g.sides(40), sideMat);
-    this.scene.add(land, sides);
-    this.owned.push(land.geometry, sides.geometry, this.terrainMat, sideMat);
+    /* the land to the horizon round the square; where there is none, the square's cut sides, as on a museum's relief model */
+    const far = await readFar(await farRaw);
+    if (this.dead) return;
+    if (far) {
+      const hz = new Horizon(g, far, terrainUniforms);
+      this.scene.add(land, hz.mesh);
+      this.owned.push(land.geometry, this.terrainMat, sideMat, hz);
+      const q = document.createElement('p'); q.textContent = far.note; this.card.querySelector('.cg-g-how')?.append(q);
+    } else {
+      const sides = new THREE.Mesh(g.sides(40), sideMat);
+      this.scene.add(land, sides);
+      this.owned.push(land.geometry, sides.geometry, this.terrainMat, sideMat);
+    }
     /* the woods near the eye, tree by tree, and the grass at its feet */
     const lightShared = {
       uHeight: u.uHeight!, uHRect: u.uHRect!, uCurve: u.uCurve!, uSun: u.uSun!, uSunColour: u.uSunColour!, uSky: u.uSky!, uGround: u.uGround!,
       uFog: u.uFog!, uFogDensity: u.uFogDensity!, uEye: u.uEye!, uShade: u.uShade!, uShadeOn: u.uShadeOn!, uTime: u.uTime!, ...airOfCrowd(u),
     };
+    this.light = lightShared;
     this.trees = new Trees(g, cover, lightShared, 1100);
     this.grass = new Grass(lightShared, cover.tex, g.grid);
     this.scene.add(this.trees.mesh, this.grass.mesh);
+    this.trees.mesh.layers.enable(CASTS);
+    this.persons = new Persons({ battle: this.o.battle, ix: this.o.ix, heightAt: (x, z) => g.heightAt(x, z), toLocal: (la, ln) => g.toLocal(la, ln), facing: (x, z, side) => this.facing(x, z, side), shared: lightShared });
+    this.scene.add(this.persons.group);
+    this.owned.push(this.persons);
     let q: Quality = 'auto';
     try { const v = localStorage.getItem('cg-ground-quality'); if (v === 'high' || v === 'mid' || v === 'low') q = v; } catch { /* no storage */ }
     this.setQuality(q);
@@ -284,10 +422,76 @@ export class FieldView {
         }
         return yaw;
       };
-      const villages: Village[] = (this.plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, houses: 14, church: v.church, yaw: roadsNear(v.x, v.z) }));
-      const wg = buildWorks(g, works, villages), wm = worksMaterial(lightShared);
-      this.scene.add(new THREE.Mesh(wg, wm));
+      const villages: Village[] = (this.plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, houses: v.houses ?? 14, church: v.church, stone: v.stone, town: v.town, yaw: roadsNear(v.x, v.z) }));
+      this.villages = villages;
+      /* a fortress wall and its towers, where the plan's file lays them on this ground (Smolensk, the Kremlin) */
+      const wg = buildWorks(g, works, villages, this.plan?.masonry ?? null), wm = worksMaterial(lightShared);
+      this.worksGeo = wg;
+      const worksMesh = new THREE.Mesh(wg, wm);
+      worksMesh.layers.enable(CASTS);
+      this.scene.add(worksMesh);
+      /* a castle's dry moat: the land is cut away over it (field3d/ground.ts), the moat drawn below the street (field3d/works.ts) */
+      const cut = castleCut(this.plan?.masonry ?? null), tmu = this.terrainMat?.uniforms;
+      if (cut && tmu) {
+        const ct = new THREE.DataTexture(cut.data, cut.n, cut.n, THREE.RGBAFormat);
+        ct.magFilter = THREE.LinearFilter; ct.minFilter = THREE.LinearFilter; ct.generateMipmaps = false; ct.needsUpdate = true;
+        tmu.uCut!.value = ct; (tmu.uCutRect!.value as THREE.Vector4).set(cut.rect[0], cut.rect[1], cut.rect[2], cut.rect[3]); tmu.uCutOn!.value = 1;
+        this.owned.push(ct);
+      }
+      /* the town's heroes in high detail (field3d/landmarks.ts): one more mesh in the works' material */
+      const heroes = this.plan?.masonry ? buildLandmarks(g, this.plan.masonry) : null;
+      if (heroes) {
+        const hm = new THREE.Mesh(heroes.geometry, wm);
+        hm.layers.enable(CASTS);
+        this.scene.add(hm);
+        this.heroGeo = heroes.geometry;
+        this.owned.push(heroes.geometry);
+        const how = this.card.querySelector('.cg-g-how'), q = document.createElement('p');
+        q.textContent = `В большей подробности (${heroes.names.length}): ${heroes.names.join(', ')}. Место, имя и размеры — по файлу плана; ярусы, пропорции, узоры и цвета — реконструкция; касание здания открывает карточку с тем, что о нём известно.`;
+        how?.append(q);
+      }
       this.owned.push(wg, wm);
+      /* a town one walks in: its houses along the plan's quarters, its paving, its river (field3d/city.ts) */
+      if (this.plan?.city) {
+        const city = new City(g, this.plan.city, this.plan.masonry, wm, lightShared, this.plan.blazes);
+        this.city = city;
+        this.scene.add(city.group);
+        /* the houses cast (the river does not) */
+        const houses = city.group.children[0];
+        if (houses) houses.layers.enable(CASTS);
+        /* no grass through the cobbles: the town's ground is its paving and its trodden yards */
+        this.grass?.setShare(0);
+        this.owned.push(city);
+        /* the streets' life: a file beside the page when the ground's manifest names one, read when the town is up (none — the
+           streets stay as they are, and nothing is asked for) */
+        if (f.life) void fetch(this.o.textures + f.life).then((r) => (r.ok ? r.json() : null)).then((raw: unknown) => {
+          if (!raw || this.dead || !this.plan?.city) return;
+          const life = new Life(g, this.plan.city, raw as LifeFile, lightShared, this.o.battle.date.start, city.chimneys, (x, z) => city.solidAt(x, z), city.manors);
+          this.life = life; this.scene.add(life.group); this.owned.push(life);
+        }).catch(() => undefined);
+        g.plainWater();
+        const how = this.card.querySelector('.cg-g-how'), q = document.createElement('p');
+        q.textContent = city.note; how?.append(q);
+        const pv = this.plan.city.paving, tu = this.terrainMat!.uniforms;
+        if (pv) {
+          const tex = new THREE.TextureLoader().load(this.o.textures + pv.file, () => { if (!this.dead) tu.uCityOn!.value = 1; });
+          /* no mipmaps: seen along the ground a street of three texels would melt into the quarters' average */
+          tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearFilter; tex.flipY = false; tex.generateMipmaps = false;
+          tu.uCity!.value = tex; (tu.uCityRect!.value as THREE.Vector4).set(pv.rect[0], pv.rect[1], pv.rect[2], pv.rect[3]);
+          tu.uCityFade!.value = city.fringeMetres;
+          this.owned.push(tex);
+        }
+        /* the yards behind the houses: their earth, beds and orchards on the ground, the orchards' trees by the cover */
+        const ym = city.yardMask;
+        if (ym && pv) {
+          const yt = new THREE.DataTexture(ym.data, ym.n, ym.n, THREE.RGBAFormat);
+          yt.magFilter = THREE.LinearFilter; yt.minFilter = THREE.LinearFilter; yt.generateMipmaps = false; yt.needsUpdate = true;
+          tu.uYard!.value = yt; tu.uYardOn!.value = 1;
+          this.owned.push(yt);
+          this.cover?.setGardens(ym.data, ym.n, ym.rect);
+          this.trees?.setRadius(this.trees.radius);
+        }
+      }
       if (this.plan?.roads.length) {
         const rg = buildRoads(g, this.plan.roads.map((r) => ({ pts: r.pts, width: r.id.startsWith('new') ? 12 : 8 }))), rm = roadMaterial(lightShared);
         const roads = new THREE.Mesh(rg, rm);
@@ -297,6 +501,23 @@ export class FieldView {
       }
     }
     this.owned.push(this.trees, this.grass, this.post);
+    {
+      /* the contact shadow round what stands on the land: the works, the landmarks and the town's houses, blurred once */
+      const parts: ArrayLike<number>[] = [];
+      for (const geo of [this.worksGeo, this.heroGeo, (this.city?.group.children[0] as THREE.Mesh | undefined)?.geometry ?? null]) {
+        if (!geo) continue;
+        const ix = geo.getIndex(), p = geo.getAttribute('position').array;
+        if (!ix) { parts.push(p); continue; }
+        const flat = new Float32Array(ix.count * 3);
+        for (let k = 0; k < ix.count; k++) { const v = ix.array[k]! * 3; flat[k * 3] = p[v]!; flat[k * 3 + 1] = p[v + 1]!; flat[k * 3 + 2] = p[v + 2]!; }
+        parts.push(flat);
+      }
+      const n = parts.reduce((a, b) => a + b.length, 0), all = new Float32Array(n);
+      let o = 0;
+      for (const p of parts) { all.set(p as ArrayLike<number>, o); o += p.length; }
+      const ct = n ? contactTexture(builtFrom(all, null, g, 2)) : null, tu = this.terrainMat!.uniforms;
+      if (ct) { tu.uContact!.value = ct.tex; (tu.uContactRect!.value as THREE.Vector4).copy(ct.rect); tu.uContactK!.value = 0.32; this.owned.push(ct.tex); }
+    }
 
     /* the watercourses the land gathers water in; the roads and arrows of the units (rebuilt with the hour) */
     const lineMat = this.lineMaterial();
@@ -329,6 +550,7 @@ export class FieldView {
     this.setMinutes(this.minutes);
     this.fillViews();
     this.preset(0, true);
+    this.openLesson();
     this.layer.classList.add('cg-g-ready');
     this.raf = requestAnimationFrame(this.frame);
   }
@@ -343,24 +565,31 @@ export class FieldView {
     const b = this.o.battle;
     const day = dayOfYear(b.date.start) + Math.floor(m / 1440), hour = (((m % 1440) + 1440) % 1440) / 60;
     this.sunNow = localSun(g.m.origin.lat, g.m.origin.lng, day, hour);
-    const air = airOf(this.sunNow);
+    /* the air of the hour (the cartridge's spans) and the town's fire (its records) colour the light itself: the sun dims and
+       reddens through the smoke, the sky greys under the rain, the night over a burning town glows */
+    this.airNow = airAt(b, m);
+    this.fireNow = fireGlow(this.plan?.blazes ?? [], m);
+    const air = airOf(this.sunNow, { smoke: this.airNow.smoke, haze: this.airNow.haze, rain: this.airNow.rain, fire: this.fireNow.k });
+    this.lightNow = air;
     crowd.light(this.sunNow, air.sky, air.bounce, air.fog, 0.00011);
     (crowd.uniforms.uSunColour!.value as THREE.Color).copy(air.sunColour);
+    (crowd.uniforms.uFarAir!.value as THREE.Color).copy(air.far);
+    (crowd.uniforms.uFire!.value as THREE.Vector4).set(this.fireNow.x, this.fireNow.z, this.fireNow.r, this.fireNow.k * (0.3 + 0.7 * air.night));
     this.sky.set(air);
     this.scene.background = air.horizon;
-    /* the air of the hour, coloured by this hour's light: before sunrise the fog is the grey-blue of the sky, after it the low sun
-       lights it and glows through it on the sun's side */
-    this.airNow = airAt(b, m);
+    /* before sunrise the fog is the grey-blue of the sky, after it the low sun lights it and glows through it on the sun's side */
     const cu = crowd.uniforms, up = Math.max(0, this.sunNow.y), dawn = Math.min(1, Math.max(0, (this.sunNow.y + 0.12) / 0.3));
     (cu.uMist!.value as THREE.Vector4).z = this.airNow.fog;
     (cu.uHaze!.value as THREE.Vector4).z = Math.max(this.airNow.haze, this.airNow.smoke * 0.55);
     (cu.uMistColour!.value as THREE.Color).copy(air.horizon).lerp(PALE_MIST, 0.5).multiplyScalar(0.72 + 0.38 * dawn);
-    (cu.uHazeColour!.value as THREE.Color).copy(air.horizon).lerp(SMOKE, 0.45).multiplyScalar(0.72 + 0.3 * dawn);
+    /* the haze and the smoke take the cool side of the sky (the warm side comes in as the glow towards the sun, uMistGlow) */
+    (cu.uHazeColour!.value as THREE.Color).copy(air.anti).lerp(air.horizon, 0.3).lerp(SMOKE, 0.35).multiplyScalar(0.72 + 0.3 * dawn);
     (cu.uMistGlow!.value as THREE.Color).copy(air.sunColour).multiplyScalar(0.6 * Math.min(1, up * 10));
     (cu.uSunAir!.value as THREE.Vector3).copy(this.sunNow);
     this.drawAir();
-    this.units = unitsAt(b, this.sec / 60).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
-    /* the roads the units came by (dashed) and where they are going (an arrow), laid on the ground */
+    /* the roads the units came by (dashed) and where they are going (an arrow), laid on the ground — as of the minute, so the
+       lines are the same whether the clock jumped to it or played into it */
+    this.units = unitsAt(b, Math.floor(this.sec / 60)).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
     const lines: Line[] = [];
     for (const x of this.units) {
       const col = new THREE.Color(this.colourOf(x.u.side));
@@ -385,6 +614,10 @@ export class FieldView {
   }
 
   dispose(): void {
+    clearTimeout(this.tapTimer);
+    this.film?.dispose();
+    this.tactics?.dispose();
+    this.o.host.classList.remove('cg-clean');
     this.dead = true;
     cancelAnimationFrame(this.raf);
     this.o.renderer.info.autoReset = true;
@@ -393,8 +626,11 @@ export class FieldView {
     removeEventListener('keydown', this.onKeyDown, true); removeEventListener('keyup', this.onKeyUp); removeEventListener('blur', this.onBlur);
     if (this.trailMesh) this.trailMesh.geometry.dispose();
     for (const d of this.owned) d.dispose();
+    this.sunShadow?.dispose();
     this.sky.dispose();
     this.layer.remove();
+    /* the controls lent to the page's strips go with the view; its sheets the page takes away itself */
+    this.live.remove(); this.cleanButton.remove();
   }
 
   /* ───────── the frame ───────── */
@@ -416,8 +652,15 @@ export class FieldView {
     r.info.autoReset = false; r.info.reset();
     const size = r.getSize(this.size);
     const w = Math.max(1, size.x), h = Math.max(1, size.y), inset = this.o.inset();
+    /* the sheet and the strips cover part of the picture: its centre glides into the rest */
+    if (this.clean) { this.insetNow.x = 0; this.insetNow.y = 0; }   /* «Только поле»: nothing covers it, and nothing glides */
+    else {
+      const ease = 1 - Math.exp(-dt / 0.22);
+      this.insetNow.x += (((inset.right ?? 0) - inset.left) / 2 - this.insetNow.x) * ease;
+      this.insetNow.y += (inset.bottom / 2 - this.insetNow.y) * ease;
+    }
     this.camera.aspect = w / h;
-    this.camera.setViewOffset(w, h, -inset.left / 2, inset.bottom / 2, w, h);
+    this.camera.setViewOffset(w, h, this.insetNow.x, this.insetNow.y, w, h);
     this.steer(dt);
     const above = this.camera.position.y - g.heightAt(this.camera.position.x, this.camera.position.z);
     this.camera.near = Math.min(150, Math.max(0.25, above * 0.2));
@@ -434,11 +677,28 @@ export class FieldView {
         + haze.z * haze.x * Math.exp(-Math.max(-3, (flat - haze.w) / haze.y)) * 1500;
       this.sky.veil(1 - Math.exp(-inside), (mist.z >= haze.z ? crowd.uniforms.uMistColour!.value : crowd.uniforms.uHazeColour!.value) as THREE.Color);
     }
-    crowd.uniforms.uFogDensity!.value = 0.00012 * (1 - 0.7 * Math.min(1, Math.max(0, (above - 200) / 3500)));
+    crowd.uniforms.uFogDensity!.value = 0.00012 * (1 + 2.2 * (this.airNow?.rain ?? 0)) * (1 - 0.7 * Math.min(1, Math.max(0, (above - 200) / 3500)));
+    {
+      /* the town's fire on the low sky, in its direction from the eye; fainter from far off and by day */
+      const f = this.fireNow, cp = this.camera.position, dx = f.x - cp.x, dz = f.z - cp.z, dd = Math.hypot(dx, dz) || 1;
+      const night = this.lightNow?.night ?? 0;
+      this.sky.fire(this.tmpV.set(dx / dd, 0, dz / dd), f.k * (0.15 + 0.85 * night) * (0.35 + 0.65 * Math.exp(-Math.max(0, dd - f.r) / 6000)));
+    }
     crowd.set(this.batRow, this.battalion());
     const smokeNow = this.army!.update(this.sec, this.camera.position);
     this.smoke!.update(this.sec, smokeNow);
     this.fire!.update(this.sec, this.army!.shots, h / (2 * Math.tan((this.camera.fov * D2R) / 2)));
+    const anim = this.film ? this.film.cut.timeAt(this.sec / 60) : this.sec;
+    this.blaze?.update(this.sec, h / (2 * Math.tan((this.camera.fov * D2R) / 2)), this.sunNow.y, anim);
+    this.rain.update(this.camera.position, anim, this.airNow?.rain ?? 0, this.lightNow?.sky ?? this.tmpC);
+    this.city?.setMinute(this.sec / 60);
+    this.city?.near3d(this.camera.position, this.film ? this.film.eyesAhead() : []);
+    if (this.life) {
+      const film = this.film, wind = (this.plan?.blazes.find((q) => q.drift[0] || q.drift[1])?.drift ?? [0, 0]) as [number, number];
+      this.life.update(this.sec / 60, anim, film ? (t: number) => film.cut.minuteAt(t) : (t: number) => t / 60, this.camera.position, this.lightNow?.night ?? 0,
+        h / (2 * Math.tan((this.camera.fov * D2R) / 2)), wind);
+      if (this.city) this.city.material.uniforms.uWinLit!.value = this.life.windows(this.sec / 60, this.lightNow?.night ?? 0);
+    }
     this.units = unitsAt(this.o.battle, this.sec / 60).sort((x, y) => RANK[x.u.level] - RANK[y.u.level]);
     crowd.update(this.camera, this.sec);
     this.trees!.update(this.camera.position);
@@ -446,15 +706,74 @@ export class FieldView {
     this.shadow!.bake(r, this.sunNow);
     this.sky.mesh.position.copy(this.camera.position);
     this.post.cost(dt * 1000);
+    this.castShadows(r, above);
+    this.printLight();
     this.post.render(r, this.scene, this.camera, this.sec);
     this.narrator?.update(this.sec / 60, this.rate);
-    this.draw(w, h, above);
+    /* «Тактика сверху» first: its texts take their room, the names of the ground set themselves around them */
+    this.draw(w, h, above, this.tactics?.draw(this.camera, w, h, this.sec / 60) ?? []);
   };
+
+  /** The sun's shadows of what stands on the land (the top tier): a square round where the eye looks, wider the higher it is. */
+  private castShadows(r: THREE.WebGLRenderer, above: number): void {
+    const sh = this.sunShadow, crowd = this.crowd, sun = this.sunNow;
+    if (!sh || !crowd || !this.ground) return;
+    const now = this.airNow, k = Math.min(1, Math.max(0, (sun.y + 0.005) / 0.04)) * (1 - 0.85 * (now?.rain ?? 0)) * (1 - 0.5 * (now?.smoke ?? 0)) * 0.92;
+    /* at a man's height the square lies ahead of him; from the air it lies round what the camera looks at */
+    const cp = this.camera.position, c = this.tmpV;
+    let R: number;
+    if (above < 25) {
+      R = Math.max(75, above * 0.9 + 60);
+      const d = this.camera.getWorldDirection(this.tmpW), L = Math.hypot(d.x, d.z) || 1;
+      c.set(cp.x + (d.x / L) * R * 0.6, 0, cp.z + (d.z / L) * R * 0.6);
+    } else {
+      R = Math.min(700, Math.max(120, cp.distanceTo(this.look) * 0.6));
+      c.set(this.look.x, 0, this.look.z);
+    }
+    c.y = this.ground.heightAt(c.x, c.z);
+    const tu = this.trees?.uniforms.uTreeR, keep = tu?.value as number;
+    sh.update(r, this.scene, sun, c, R, crowd.uniforms, k, () => { if (tu) tu.value = 1e7; }, () => { if (tu) tu.value = keep; });
+  }
+
+  /** The print's light this frame: the exposure by the hour (the night lifted a little, so the eye reads it) and the rays of a
+   *  low sun through what the air holds — the sun's place on the screen, a function of the camera and the hour alone. */
+  private printLight(): void {
+    const air = this.lightNow, now = this.airNow, sun = this.sunNow, post = this.post;
+    post.exposure = exposureOf(air);
+    if (!air || !now || sun.y < -0.02) { post.sun.k = 0; return; }
+    const v = this.tmpV.copy(sun).multiplyScalar(20000).add(this.camera.position).project(this.camera);
+    const front = this.camera.getWorldDirection(this.tmpW).dot(sun);
+    const off = Math.max(Math.abs(v.x), Math.abs(v.y));
+    const elev = Math.asin(Math.min(1, sun.y)) / D2R;
+    const k = (0.3 + 0.9 * Math.min(1, now.haze + now.smoke + now.fog * 0.8)) * (1 - Math.min(1, Math.max(0, (elev - 8) / 30)))
+      * Math.min(1, Math.max(0, (1.7 - off) / 0.8)) * Math.min(1, Math.max(0, front * 3)) * (1 - 0.85 * now.rain);
+    post.sun.uv.set(v.x * 0.5 + 0.5, v.y * 0.5 + 0.5);
+    post.sun.colour.copy(air.sunColour);
+    post.sun.k = 0.55 * k;
+  }
 
   /* ───────── the camera ───────── */
   private steer(dt: number): void {
     const g = this.ground!, rig = this.rig;
     const want = this.want, at = this.at;
+    /* a scene after a painting opening: the shot's pose is the camera, exactly (it is already a smooth curve of its clock) */
+    const sp = this.shotPose;
+    if (sp) {
+      this.pos.set(sp.x, sp.y, sp.z); this.look.set(sp.lx, sp.ly, sp.lz);
+      this.camera.position.copy(this.pos); this.camera.lookAt(this.look);
+      return;
+    }
+    /* the film: the director's camera over the rig and its pace over the clock, while it holds the camera */
+    if (this.film) {
+      this.film.frame(this.sec, this.rate);
+      if (this.film.directing) {
+        if (this.rate > 0) this.rate = this.film.rate(this.sec / 60);
+        this.film.place(this.camera, this.sec, dt);
+        this.pos.copy(this.camera.position); this.look.copy(this.film.look);
+        return;
+      }
+    }
+    if (this.tactics) Object.assign(rig, { mode: 'orbit', pitch: 89.6, bearing: 0 });
     if (rig.mode === 'walk') {
       for (const k of this.keys) {
         const run = this.keys.has('shift') ? 5 : 1.6, b = rig.wb * D2R;
@@ -466,8 +785,10 @@ export class FieldView {
         if (k === 'arrowleft' || k === 'q') rig.wb -= 50 * dt;
         if (k === 'arrowright' || k === 'e') rig.wb += 50 * dt;
       }
+      /* the town's houses and walls: one does not walk through them (a raised eye — a belfry, a bridge — is not held) */
+      if (this.city && rig.eye < 4) { const q = this.city.collide(rig.wx, rig.wz, 0.45); rig.wx = q.x; rig.wz = q.z; }
       const b = rig.wb * D2R, t = rig.wt * D2R;
-      want.set(rig.wx, g.heightAt(rig.wx, rig.wz) + 1.7, rig.wz);
+      want.set(rig.wx, g.heightAt(rig.wx, rig.wz) + rig.eye, rig.wz);
       at.set(want.x + Math.sin(b) * Math.cos(t) * 60, want.y + Math.sin(t) * 60, want.z - Math.cos(b) * Math.cos(t) * 60);
     } else {
       const b = rig.bearing * D2R, e = rig.pitch * D2R;
@@ -482,6 +803,89 @@ export class FieldView {
     if (this.pos.y < floor) this.pos.y = floor;
     this.camera.position.copy(this.pos);
     this.camera.lookAt(this.look);
+  }
+
+  /** 2.3 — the lesson on the ground: whose eyes, what they see at this hour, the archive beside the reconstruction. */
+  private openLesson(): void {
+    const pkg = this.o.ix.pkg, b = this.o.battle;
+    const lesson: Lesson | undefined = (pkg.lessons ?? []).find((l) => l.kind === 'ground' && l.battleId === b.id);
+    if (!lesson?.perspectives?.length) return;
+    const sheets: ArchiveSheet[] = pkg.archive ?? [];
+    const g = this.ground!, at = battleClock(b);
+    const featurePoint = (id?: string): FieldFeature | undefined => b.features.find((f) => f.id === id && f.point);
+    this.groundLesson = new GroundLesson(lesson, sheets, {
+      stand: (p: LessonPerspective) => {
+        if (p.who) {
+          const recs = b.hq.filter((q) => q.who === p.who).sort((x, y) => at(x.time, x.date) - at(y.time, y.date));
+          const q = [...recs].reverse().find((r) => at(r.time, r.date) <= this.minutes) ?? recs[0];
+          if (!q) return null;
+          let l = g.toLocal(q.coord.lat, q.coord.lng);
+          /* an observation post stands on the top of its rise: the highest ground within the record's circle of error (100 m) */
+          let best = g.heightAt(l.x, l.z), top = l;
+          for (let dz = -100; dz <= 100; dz += 10) for (let dx = -100; dx <= 100; dx += 10) {
+            if (dx * dx + dz * dz > 10000) continue;
+            const hh = g.heightAt(l.x + dx, l.z + dz);
+            if (hh > best + 0.3) { best = hh; top = { x: l.x + dx, z: l.z + dz }; }
+          }
+          const moved = Math.round(Math.hypot(top.x - l.x, top.z - l.z));
+          l = top;
+          const side = q.personId ? this.o.ix.people.get(q.personId)?.side : undefined;
+          this.walkTo(l.x, l.z, this.facing(l.x, l.z, side) / D2R, p.eye);
+          return moved > 5 ? `${p.placed}; глаз — на вершине подъёма в ${moved} м от точки записи` : p.placed;
+        }
+        const f = featurePoint(p.featureId);
+        if (!f) return null;
+        const l = g.toLocal(f.point!.lat, f.point!.lng), face = this.facing(l.x, l.z), back = p.back ?? 0;
+        this.walkTo(l.x - Math.sin(face) * back, l.z + Math.cos(face) * back, face / D2R, p.eye);
+        return p.placed;
+      },
+      look: (eye: number): Seen[] => {
+        if (this.rig.mode !== 'walk') return [];
+        const ex = this.rig.wx, ez = this.rig.wz, c = this.cover, pl = this.plan, sv = pl?.survey ?? null;
+        /* the woods of 1812 where a document of the time covers the point (Neelov 1839, the French survey of 1812); elsewhere the
+           reconstruction. Today's canopy never hides anything a document leaves open */
+        const wood = c ? (x: number, z: number): number => {
+          const i = Math.round((x - g.x0) / g.dx), j = Math.round((z - g.z0) / g.dz);
+          if (i < 0 || j < 0 || i >= g.cols || j >= g.rows) return 0;
+          const k = j * g.cols + i;
+          const onPlan = !!pl?.covered[k], onSurvey = !!sv?.covered[k];
+          /* where both documents reach and disagree, the wood is uncertain and does not hide the view */
+          if (onPlan && onSurvey) return Math.min(pl!.wood[k] ?? 0, sv!.wood[k] ?? 0);
+          if (onPlan || onSurvey) return onPlan ? pl!.wood[k] ?? 0 : sv!.wood[k] ?? 0;
+          return c.wood[k] ?? 0;
+        } : null;
+        const out: Seen[] = [];
+        for (const f of b.features) {
+          if (!f.point || f.kind === 'road' || f.kind === 'river' || f.kind === 'stream') continue;
+          const l = g.toLocal(f.point.lat, f.point.lng);
+          if (Math.hypot(l.x - ex, l.z - ez) < 40) continue;
+          const lift = f.kind === 'village' || f.kind === 'town' ? 8 : f.kind === 'height' ? 1 : 2.5;
+          out.push({ name: f.name, kind: 'place', sight: sight(g, wood, ex, ez, eye, l.x, l.z, lift) });
+        }
+        for (const u of this.units) {
+          if (u.stale) continue;
+          const l = g.toLocal(u.lat, u.lng);
+          out.push({ name: u.u.name, kind: 'unit', engaged: u.state === 'attacking' || u.moving, sight: sight(g, wood, ex, ez, eye, l.x, l.z, u.u.arm === 'cavalry' || u.u.arm === 'cossacks' ? 3 : 2.2) });
+        }
+        return out;
+      },
+      hhmm: () => { const t = ((Math.floor(this.minutes) % 1440) + 1440) % 1440; return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; },
+      visit: (a: ArchiveSheet) => {
+        const v = this.plan?.city?.views.find((x) => x.sheet === a.id);
+        if (v) { this.visitView(v, a); return; }
+        const f = featurePoint(a.featureId);
+        if (!f) return;
+        const l = g.toLocal(f.point!.lat, f.point!.lng), face = this.facing(l.x, l.z);
+        /* 260 m in front of the place, looking at it: where the photographer stood is not known */
+        const x = l.x + Math.sin(face) * 260, z = l.z - Math.cos(face) * 260;
+        this.walkTo(x, z, (Math.atan2(l.x - x, -(l.z - z)) / D2R + 360) % 360, 1.6);
+      },
+      texture: (path: string) => this.o.textures + path,
+      link: (id: string) => this.o.onPerspective?.(id),
+    }, this.o.sheet ? null : this.layer, this.o.perspective);
+    this.layer.classList.add('cg-g-has-lesson');
+    this.groundLesson.choose(this.groundLesson.perspective);
+    this.steer(10);
   }
 
   /** A view: 0 the whole field from above; then the works on the ground, then the headquarters, at a man's height. */
@@ -505,13 +909,117 @@ export class FieldView {
       const side = q.personId ? this.o.ix.people.get(q.personId)?.side : undefined;
       out.push({ name: `${q.who}: ставка`, go: () => this.walkTo(p.x, p.z, this.facing(p.x, p.z, side) / D2R) });
     }
+    /* «тогда»: where the archive's photographs of this town were taken from */
+    for (const v of this.plan?.city?.views ?? []) {
+      const a = (this.o.ix.pkg.archive ?? []).find((x) => x.id === v.sheet);
+      if (a) out.push({ name: `Тогда: ${a.title} (${a.date})`, go: () => this.visitView(v, a) });
+    }
     return out;
   }
   private preset(i: number, snap = false): void {
     this.presets()[i]?.go();
     if (snap) { this.steer(10); }
   }
-  private walkTo(x: number, z: number, bearing: number): void { Object.assign(this.rig, { mode: 'walk', wx: x, wz: z, wb: bearing, wt: -1.5 }); }
+  private walkTo(x: number, z: number, bearing: number, eye = 1.7): void { Object.assign(this.rig, { mode: 'walk', wx: x, wz: z, wb: bearing, wt: -1.5, eye }); }
+  /** Stand where an archive photograph was taken from, looking where it looks, and show the sheet beside the reconstruction. */
+  private visitView(v: CityView, a: ArchiveSheet): void {
+    const g = this.ground!;
+    const bearing = (Math.atan2(v.look.x - v.from.x, -(v.look.z - v.from.z)) / D2R + 360) % 360;
+    const dist = Math.hypot(v.look.x - v.from.x, v.look.z - v.from.z) || 1;
+    /* the eye aims at the middle height of what the photograph looks at: the plan's building or tower there, else a man's height */
+    let tall = 6;
+    for (const b of this.plan?.masonry?.buildings ?? []) if (Math.hypot(b.x - v.look.x, b.z - v.look.z) < 30) tall = Math.max(tall, b.h * (b.kind === 'belltower' ? 0.42 : 0.7));
+    for (const t of this.plan?.masonry?.towers ?? []) if (Math.hypot(t.x - v.look.x, t.z - v.look.z) < 30) tall = Math.max(tall, (t.height + (t.tent ?? 0)) * 0.5);
+    const tilt = Math.atan2(g.heightAt(v.look.x, v.look.z) + tall - (g.heightAt(v.from.x, v.from.z) + v.eye), dist) / D2R;
+    this.walkTo(v.from.x, v.from.z, bearing, v.eye);
+    this.rig.wt = Math.max(-30, Math.min(24, tilt));
+    this.showThen(v, a);
+  }
+  private showThen(v: CityView, a: ArchiveSheet): void {
+    const f = this.thenBox;
+    f.className = 'cg-g-then'; f.hidden = false; f.classList.remove('cg-g-then-over');
+    f.replaceChildren();
+    const img = document.createElement('img');
+    img.src = this.o.textures + a.file; img.alt = `${a.title}. ${a.creator}, ${a.date}`; img.decoding = 'async';
+    img.title = 'Наложить на вид реконструкции или вернуть в угол';
+    img.addEventListener('click', () => f.classList.toggle('cg-g-then-over'));
+    const cap = document.createElement('figcaption');
+    const b = document.createElement('b'); b.textContent = `Тогда: ${a.title}`;
+    /* on the screen: the sheet, when it was taken, who took it and under what terms (CLAUDE.md, section 9); how it was dated, where
+       it was taken from, its call number and card — under «Источник» (решение автора проекта 8 декабря 2026 г.) */
+    const when = document.createElement('span'); when.textContent = a.shot.replace(/\s*\([^()]*(?:карточк|датировк)[^()]*\)/g, '');
+    const credit = document.createElement('small'); credit.textContent = `${a.creator}, ${a.date} · ${a.institution.replace(/\s*\([^()]*\)/g, '')} · ${a.rights}`;
+    const fold = document.createElement('details'), sum = document.createElement('summary');
+    fold.className = 'cg-src-fold'; sum.className = 'cg-src-btn'; sum.textContent = 'Источник';
+    const more = (t: string): HTMLElement => { const q = document.createElement('p'); q.textContent = t; return q; };
+    const card = document.createElement('a'); card.href = a.itemUrl; card.target = '_blank'; card.rel = 'noopener'; card.textContent = 'Карточка предмета';
+    fold.append(sum, more(a.shot), more(`Точка съёмки: ${v.placed}. Вокруг — реконструкция 1812 г. с той же точки.`), more(`${a.creator}, ${a.date} · ${a.institution} · ${a.callNumber} · ${a.rights}`), card);
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'cg-g-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Убрать лист');
+    x.addEventListener('click', () => { f.hidden = true; });
+    cap.append(b, when, credit, fold);
+    f.append(x, img, cap);
+    if (!f.isConnected) this.layer.append(f);
+  }
+  /** A touch on the town: the house, the plan's building, the street or the square under it — its card, or nothing. */
+  private cityPick(cx: number, cy: number): void {
+    const box = this.inspectBox;
+    if (!this.city || (!box.hidden && box.dataset.kind === 'figure')) return;
+    const r = this.layer.getBoundingClientRect(), ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1), this.camera);
+    /* a figure or a cart of the street's life first, then the town itself */
+    const lc = this.life?.pick(ray.ray.origin, ray.ray.direction);
+    if (lc) { this.showLifeCard(lc); return; }
+    const card = this.city.pick(ray.ray.origin, ray.ray.direction);
+    if (!card) return;
+    this.showCityCard(card);
+  }
+  private showCityCard(c: CityCard): void {
+    const box = this.inspectBox;
+    box.hidden = false; box.dataset.kind = 'city';
+    box.replaceChildren();
+    const k = document.createElement('p'); k.className = 'cg-g-kick'; k.textContent = c.kick;
+    const h = document.createElement('h4'), x = document.createElement('button');
+    h.textContent = c.title; x.type = 'button'; x.className = 'cg-g-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Закрыть');
+    x.addEventListener('click', () => { box.hidden = true; });
+    const dl = document.createElement('dl');
+    /* a landmark drawn in high detail: what of its look is reconstruction, what a source says changed after 1812 */
+    const look = landmarkNote(c.title);
+    const lines = look ? [...c.lines.filter((l) => l.head !== 'Облик'), { head: 'Облик в 1812 г.', text: look }] : c.lines;
+    const { story, more } = knowledge(lines);
+    for (const l of story) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.head; dd.textContent = l.text; dl.append(dt, dd); }
+    box.append(x, k, h, dl, this.evidenceFold(c.evidence, c.evidenceText, more));
+  }
+  /** A figure or a cart of the street (field3d/life.ts): one phrase to read in a few seconds, the rest under «подробнее». */
+  private showLifeCard(c: LifeCard): void {
+    const box = this.inspectBox;
+    box.hidden = false; box.dataset.kind = 'city';
+    box.replaceChildren();
+    const k = document.createElement('p'); k.className = 'cg-g-kick'; k.textContent = c.kick;
+    const h = document.createElement('h4'), x = document.createElement('button'), one = document.createElement('p');
+    h.textContent = c.title; x.type = 'button'; x.className = 'cg-g-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Закрыть');
+    x.addEventListener('click', () => { box.hidden = true; });
+    one.textContent = c.line;
+    const more = document.createElement('details'), sum = document.createElement('summary'), dl = document.createElement('dl');
+    sum.textContent = 'подробнее';
+    const split = knowledge(c.lines);
+    for (const l of split.story) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.head; dd.textContent = l.text; dl.append(dt, dd); }
+    more.append(sum, dl);
+    box.append(x, k, h, one, more, this.evidenceFold(c.evidence, c.evidenceText, split.more));
+  }
+  /** How firm a card's facts are: the layer of knowledge, folded under «Источник» (решение автора проекта 8 декабря 2026 г.). */
+  private evidenceFold(evidence: Evidence, text: string, more: { head: string; text: string }[] = []): HTMLElement {
+    const d = document.createElement('details'), sum = document.createElement('summary'), p = document.createElement('p');
+    d.className = 'cg-src-fold'; sum.className = 'cg-src-btn'; sum.textContent = 'Источник';
+    p.className = `cg-g-men cg-ev cg-ev-${evidence}`; p.textContent = `Достоверность: ${EVIDENCE_RU[evidence]} (${text}).`;
+    d.append(sum);
+    if (more.length) {
+      const dl = document.createElement('dl');
+      for (const l of more) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.head; dd.textContent = l.text; dl.append(dt, dd); }
+      d.append(dl);
+    }
+    d.append(p);
+    return d;
+  }
   /** The side a point belongs to: the side of the record that stands nearest it. */
   private sideAt(x: number, z: number): string {
     const g = this.ground!;
@@ -645,7 +1153,7 @@ export class FieldView {
   }
 
   /* ───────── the signs over the ground: places, units, headquarters ───────── */
-  private draw(w: number, h: number, above: number): void {
+  private draw(w: number, h: number, above: number, keep: readonly { x: number; y: number; w: number; h: number }[] = []): void {
     const g = this.ground!, b = this.o.battle, cam = this.camera;
     this.marks.setAttribute('viewBox', `0 0 ${w} ${h}`);
     const v = new THREE.Vector3();
@@ -661,7 +1169,7 @@ export class FieldView {
       const hit = g.pick(cam.position, to.normalize(), d);
       return !!hit && hit.distanceTo(cam.position) < d - 25;
     };
-    const taken: { x: number; y: number; w: number; h: number }[] = [];
+    const taken: { x: number; y: number; w: number; h: number }[] = [...keep];
     const free = (r: { x: number; y: number; w: number; h: number }): boolean => {
       if (taken.some((t) => r.x < t.x + t.w && t.x < r.x + r.w && r.y < t.y + t.h && t.y < r.y + r.h)) return false;
       taken.push(r);
@@ -669,6 +1177,10 @@ export class FieldView {
     };
     const out: string[] = [];
     const labels: string[] = [];
+    /* a name stands to the right of its sign, or to the left where the right edge of the screen would cut it; one that fits on
+       neither side is not written (unless its record is picked) */
+    const flip = (x0: number, tw: number): boolean => x0 + tw > w - 6;
+    const fits = (left: boolean, x0: number, xl: number, tw: number): boolean => (left ? xl - tw >= 6 && xl <= w - 6 : x0 >= 6 && x0 + tw <= w - 6);
     /* the lesson keeps at most five names: the commanders-in-chief, then the parts that are attacking at this hour, nearest
        the middle of the screen; no village and no work is named unless it is picked */
     const lesson = this.lessonOn;
@@ -683,11 +1195,14 @@ export class FieldView {
       if (!s) continue;
       const work = f.kind === 'fleche' || f.kind === 'battery' || f.kind === 'redoubt';
       const behind = hidden(q.x, y, q.z), on = pickedId === f.id;
+      /* in a town at the height of the eye the houses stand between the eye and a far place (the relief's own test does not see
+         them): a place more than 700 m off is not signed over the street unless it is picked */
+      if (!on && this.plan?.city && above < 60 && Math.hypot(q.x - cam.position.x, q.z - cam.position.z) > 700) continue;
       const cls = `cg-g-place${work ? ' cg-g-work' : ''}${behind ? ' cg-g-behind' : ''}${on ? ' cg-g-on' : ''}`;
       out.push(`<g class="${cls}" data-k="place:${esc(f.id)}">${work ? `<rect x="${(s[0] - 4).toFixed(1)}" y="${(s[1] - 4).toFixed(1)}" width="8" height="8"/>` : `<circle cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="3.2"/>`}`);
-      const name = short(f.name), tw = name.length * (work ? 6.6 : 7.4) + 6;
-      const box = { x: s[0] + 8, y: s[1] - 20, w: tw, h: 17 };
-      if (on || (!lesson && free(box))) labels.push(`<text class="${cls}" data-k="place:${esc(f.id)}" x="${(s[0] + 9).toFixed(1)}" y="${(s[1] - 9).toFixed(1)}">${esc(name)}</text>`);
+      const name = short(f.name), tw = name.length * (work ? 6.6 : 7.4) + 6, left = flip(s[0] + 9, tw);
+      const box = { x: left ? s[0] - 8 - tw : s[0] + 8, y: s[1] - 20, w: tw, h: 17 };
+      if (on || (!lesson && fits(left, s[0] + 9, s[0] - 9, tw) && free(box))) labels.push(`<text class="${cls}" data-k="place:${esc(f.id)}"${left ? ' text-anchor="end"' : ''} x="${(left ? s[0] - 9 : s[0] + 9).toFixed(1)}" y="${(s[1] - 9).toFixed(1)}">${esc(name)}</text>`);
       out.push('</g>');
     }
     /* units: a sign on a pole over the spot the record puts them at; the signs are reserved first, so no name covers one */
@@ -709,14 +1224,14 @@ export class FieldView {
       out.push(`<g class="${cls}" data-k="unit:${esc(x.u.id)}"><line x1="${s[0].toFixed(1)}" y1="${s[1].toFixed(1)}" x2="${s[0].toFixed(1)}" y2="${(top + 7).toFixed(1)}"/>`
         + `<circle class="cg-g-foot" cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="2"/>`
         + `<rect x="${(s[0] - 11).toFixed(1)}" y="${(top - 6).toFixed(1)}" width="22" height="12" fill="${col}"/>${sign}</g>`);
-      const name = short(x.u.name), tw = name.length * 6.2 + 6;
-      const box = { x: s[0] + 14, y: top - 9, w: tw, h: 15 };
-      const svg = `<text class="cg-g-uname${x.stale ? ' cg-g-stale' : ''}${on ? ' cg-g-on' : ''}" data-k="unit:${esc(x.u.id)}" x="${(s[0] + 15).toFixed(1)}" y="${(top + 0.5).toFixed(1)}">${esc(name)}</text>`;
+      const name = short(x.u.name), tw = name.length * 6.2 + 6, left = flip(s[0] + 15, tw);
+      const box = { x: left ? s[0] - 14 - tw : s[0] + 14, y: top - 9, w: tw, h: 15 };
+      const svg = `<text class="cg-g-uname${x.stale ? ' cg-g-stale' : ''}${on ? ' cg-g-on' : ''}" data-k="unit:${esc(x.u.id)}"${left ? ' text-anchor="end"' : ''} x="${(left ? s[0] - 15 : s[0] + 15).toFixed(1)}" y="${(top + 0.5).toFixed(1)}">${esc(name)}</text>`;
       if (lesson) {
         if (on) labels.push(svg);
         else if (x.state === 'attacking' && !behind) attackers.push({ d: Math.hypot(s[0] - w / 2, s[1] - h / 2), svg, box: { x: s[0] + 14, y: top - fs * 0.7, w: name.length * fs * 0.62 + 8, h: fs * 1.4 } });
       }
-      else if (on || (!behind && free(box))) labels.push(svg);
+      else if (on || (!behind && fits(left, s[0] + 15, s[0] - 15, tw) && free(box))) labels.push(svg);
     }
     /* headquarters: who stood where, by the latest record up to this hour */
     const at = battleClock(b);
@@ -728,21 +1243,29 @@ export class FieldView {
       const on = pickedId === `hq:${who}`;
       out.push(`<g class="cg-g-hq${on ? ' cg-g-on' : ''}" data-k="hq:${esc(who)}"><line x1="${s[0].toFixed(1)}" y1="${s[1].toFixed(1)}" x2="${s[0].toFixed(1)}" y2="${(s[1] - 46).toFixed(1)}"/><path d="M${s[0].toFixed(1)} ${(s[1] - 46).toFixed(1)} l15 5 l-15 5z"/></g>`);
       const chief = /Кутузов|Наполеон/.test(who);
-      if (on || ((!lesson || chief) && free({ x: s[0] + 18, y: s[1] - 52, w: who.length * 8 + 8, h: 17 }))) labels.push(`<text class="cg-g-who" data-k="hq:${esc(who)}" x="${(s[0] + 19).toFixed(1)}" y="${(s[1] - 39).toFixed(1)}">${esc(who)}</text>`);
+      const ww = who.length * 8 + 8, left = flip(s[0] + 19, ww);
+      if (on || ((!lesson || chief) && fits(left, s[0] + 19, s[0] - 5, ww) && free({ x: left ? s[0] - 6 - ww : s[0] + 18, y: s[1] - 52, w: ww, h: 17 }))) labels.push(`<text class="cg-g-who" data-k="hq:${esc(who)}"${left ? ' text-anchor="end"' : ''} x="${(left ? s[0] - 5 : s[0] + 19).toFixed(1)}" y="${(s[1] - 39).toFixed(1)}">${esc(who)}</text>`);
+    }
+    /* those the sources name beside a commander: their names from near by (field3d/persons.ts) */
+    if (!lesson && this.persons) for (const a of this.persons.at(this.sec / 60)) {
+      if (a.chief || Math.hypot(a.x - cam.position.x, a.z - cam.position.z) > 120) continue;
+      const s = project(a.x, a.y + a.tall + 0.25, a.z);
+      if (s && free({ x: s[0] - a.name.length * 3.4, y: s[1] - 14, w: a.name.length * 6.8, h: 15 })) labels.push(`<text class="cg-g-uname cg-g-suite" text-anchor="middle" data-k="hq:${esc(a.who)}" x="${s[0].toFixed(1)}" y="${(s[1] - 3).toFixed(1)}">${esc(a.name)}</text>`);
     }
     if (lesson) for (const a of attackers.sort((p, q) => p.d - q.d)) { if (labels.length >= 5) break; if (free(a.box)) labels.push(a.svg); }
     this.marks.innerHTML = out.join('') + labels.join('');
     if (lesson) this.drawLesson();
     this.drawVerse(lesson);
+    this.groundLesson?.update(this.rig.mode === 'walk' ? `${Math.round(this.rig.wx / 15)},${Math.round(this.rig.wz / 15)}` : 'air');
     /* the readout: where the eye looks, how high the ground is there */
     const ll = g.toLatLng(this.look.x, this.look.z);
     const alt = g.altitude(this.look.x, this.look.z);
-    const clock = this.card.querySelector('.cg-g-clock');
-    if (clock) {
-      const t = ((Math.floor(this.sec) % 86400) + 86400) % 86400, hh = Math.floor(t / 3600), mm = Math.floor((t % 3600) / 60), ss = t % 60;
-      const txt = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
-      if (clock.textContent !== txt) clock.textContent = txt;
+    /* the live clock's seconds, beside the hour on the page's strip */
+    if (this.o.seconds) {
+      const txt = `:${String(((Math.floor(this.sec) % 60) + 60) % 60).padStart(2, '0')}`;
+      if (this.o.seconds.textContent !== txt) this.o.seconds.textContent = txt;
     }
+    this.labelStand();
     this.readout.textContent = `${ll.lat.toFixed(4)}° с. ш. · ${ll.lng.toFixed(4)}° в. д. · земля ${alt.toFixed(0)} м над морем · глаз ${Math.max(0, above).toFixed(0)} м над землёй`;
     this.drawPick();
   }
@@ -795,14 +1318,11 @@ export class FieldView {
       const q = document.createElement('blockquote');
       v.l.text.split('\n').forEach((x, i) => { if (i) q.append(document.createElement('br')); q.append(x); });
       const cap = document.createElement('figcaption');
+      /* the poem is signed by its author and its work; the edition, the page and why it stands at this hour are its «Источник» */
       const who = document.createElement('span'); who.textContent = `${v.l.author}, ${v.l.work}, ${v.l.year}`;
-      const ed = document.createElement('small');
-      /* the edition by its own title up to the first long dash, then the place in it and the mark of the reading */
-      ed.textContent = src ? `${src.title.split(' — ')[0]}. ${src.citation_detail} · ${src.certainty}` : '';
-      const why = document.createElement('small'); why.className = 'cg-g-verse-why';
-      why.textContent = 'Литературный отклик, не свидетельство: час — по ходу стихотворения';
-      el.title = v.l.timing;
-      cap.append(who, ed, why);
+      cap.append(who);
+      if (src) cap.append(sourceButton(this.o.ix, { about: `${v.l.author}, ${v.l.work}`, provenance: [v.l.provenance], timing: v.l.timing,
+        note: 'Литературный отклик, не свидетельство: час — по ходу стихотворения.' }));
       el.replaceChildren(q, cap);
       el.lang = 'ru';
       el.hidden = false;
@@ -813,41 +1333,71 @@ export class FieldView {
 
   private drawPick(): void {
     const p = this.picked, el = this.pickCard;
-    if (!p) { el.hidden = true; return; }
+    if (!p) { if (!el.hidden) { el.hidden = true; el.dataset.key = ''; this.o.sheet?.(false); } return; }
     const prov = p.kind === 'place' ? p.f.provenance : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.provenance : p.prov;
-    const src = prov ? this.o.ix.provenance(prov) : null;
-    const key = p.kind === 'place' ? `p${p.f.id}` : p.kind === 'unit' ? `u${p.x.u.id}${p.x.record}` : `h${p.who}`;
+    const key = p.kind === 'place' ? `p${p.f.id}` : p.kind === 'unit' ? `u${p.x.u.id}${p.x.record}` : `h${p.who}${this.persons?.at(this.sec / 60).filter((a) => a.who === p.who).map((a) => a.from).join('.') ?? ''}`;
     if (el.dataset.key === key && !el.hidden) return;
     el.dataset.key = key;
     const title = p.kind === 'place' ? p.f.name : p.kind === 'unit' ? p.x.u.name : p.who;
     const placed = p.kind === 'place' ? p.f.placed : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.placed ?? '' : `${p.place}. ${p.placed}`;
     const km = p.kind === 'place' ? roughKm(p.f.placed) : p.kind === 'unit' ? roughKm(placed) : roughKm(p.placed);
-    el.innerHTML = `<button type="button" class="cg-g-x" aria-label="Закрыть">×</button><p class="cg-g-kick">${p.kind === 'unit' ? 'Часть по записи' : p.kind === 'hq' ? 'Ставка по записи' : 'Место по записи'}</p><h3></h3><p class="cg-g-placed"></p>${km ? `<p class="cg-g-km">Место приблизительно: круг на земле — ${km.toLocaleString('ru-RU')} км.</p>` : ''}<p class="cg-g-src"></p>`;
+    el.innerHTML = `<p class="cg-g-kick">${p.kind === 'unit' ? 'Часть по записи' : p.kind === 'hq' ? 'Ставка по записи' : 'Место по записи'}</p><h3></h3><p class="cg-g-placed"></p><p class="cg-g-src"></p>`;
     (el.querySelector('h3') as HTMLElement).textContent = title;
-    (el.querySelector('.cg-g-placed') as HTMLElement).textContent = placed;
-    (el.querySelector('.cg-g-src') as HTMLElement).textContent = src ? `${src.author_or_institution ? `${src.author_or_institution}. ` : ''}${src.title}. ${src.citation_detail} · ${src.certainty}` : '';
-    if (p.kind === 'place' && p.f.evidence) {
-      const ev = document.createElement('p');
-      ev.className = 'cg-g-men';
-      ev.textContent = `Достоверность места: ${EVIDENCE_RU[p.f.evidence]}.`;
-      el.querySelector('.cg-g-src')!.before(ev);
-    }
+    /* how the place was found (a figure of a study, a relief, a circle of error) is the layer of knowledge; on the screen only the
+       words of the record, where it has them */
+    const said = /«([^»]{8,})»/.exec(placed)?.[1];
+    (el.querySelector('.cg-g-placed') as HTMLElement).textContent = said ? `«${said}»` : p.kind === 'place' ? FEATURE_RU[p.f.kind] ?? '' : '';
+    /* the record's edition, page, marks, how firm its place is, the circle of its error and how its figures are drawn: one touch,
+       unfolding in the sheet (решение автора проекта 8 декабря 2026 г.) */
+    const ev = p.kind === 'place' ? p.f.evidence : p.kind === 'unit' ? p.x.u.positions[p.x.record]?.evidence : undefined;
     const au = p.kind === 'unit' ? this.army?.of(p.x.u.id) : undefined;
+    const notes: string[] = [`Как поставлено на землю: ${placed}`];
+    if (km) notes.push(`Место приблизительно: круг на земле — ${km.toLocaleString('ru-RU')} км.`);
     if (au) {
+      const n = au.men.toLocaleString('ru-RU');
+      notes.push(au.source ? `На земле ${n} фигур — по записи части: ${au.source.men.toLocaleString('ru-RU')} (${au.source.what}).` : `На земле ${n} фигур — условная схема: численности этой части в пакете нет.`);
+      if (au.guns) notes.push(`С нею ${au.guns} орудий и ${au.gunners} человек прислуги — схема (артиллерия части в пакете не расписана).`);
+      notes.push(au.plate ? `Форма — образец: «${au.plate.name}» (${au.plate.army}), не форма именно этой части.` : 'Форма не раскрашена: образца в альбоме пакета нет.');
+    }
+    const provs = [...(prov ? [prov] : []), ...(au?.source ? [au.source.provenance] : [])];
+    if (provs.length) (el.querySelector('.cg-g-src') as HTMLElement).append(sourceButton(this.o.ix, { about: title, provenance: provs, ...(ev ? { evidence: ev } : {}), ...(notes.length ? { note: notes.join(' ') } : {}) }));
+    if (au) {
+      /* on the screen: how many men, in a line */
       const men = document.createElement('p');
       men.className = 'cg-g-men';
-      const n = au.men.toLocaleString('ru-RU');
-      men.textContent = au.source
-        ? `На земле ${n} фигур — по записи части: ${au.source.men.toLocaleString('ru-RU')} (${au.source.what}; ${au.source.cite}).`
-        : `На земле ${n} фигур — условная схема: численности этой части в пакете нет.`;
-      if (au.guns) men.textContent += ` С нею ${au.guns} орудий и ${au.gunners} человек прислуги — схема (артиллерия части в пакете не расписана).`;
-      const dress = document.createElement('p');
-      dress.className = 'cg-g-men';
-      dress.textContent = au.plate ? `Форма — образец: «${au.plate.name}» (${au.plate.army}), не форма именно этой части.` : 'Форма не раскрашена: образца в альбоме пакета нет.';
-      el.querySelector('.cg-g-src')!.before(men, dress);
+      men.textContent = `${(au.source?.men ?? au.men).toLocaleString('ru-RU')} человек${au.guns ? `, ${au.guns} орудий` : ''}`;
+      el.querySelector('.cg-g-src')!.before(men);
     }
-    el.querySelector('.cg-g-x')!.addEventListener('click', () => { this.picked = null; this.ring(); this.drawPick(); });
+    el.setAttribute('aria-label', title);
+    const sum = p.kind === 'hq' ? this.persons?.summary(p.who, this.sec / 60) : null;
+    if (sum) {
+      /* the man himself: how he stands at this hour, what he wears part by part, who is beside him — each with its label and source */
+      const box = document.createElement('section');
+      box.className = 'cg-person-card';
+      const h = document.createElement('h4'); h.textContent = sum.rank ? `${sum.title} — ${sum.rank}` : sum.title;
+      box.append(h);
+      /* each line is the story; how firm it is and where it is read fold under one «Источник» at the card's foot */
+      const fold = document.createElement('details'), sum2 = document.createElement('summary');
+      fold.className = 'cg-src-fold'; sum2.className = 'cg-src-btn'; sum2.textContent = 'Источник';
+      fold.append(sum2);
+      for (const l of sum.lines) {
+        const row = document.createElement('p'); row.className = 'cg-g-men';
+        const b = document.createElement('b'); b.textContent = `${l.head}. `;
+        row.append(b, l.text);
+        box.append(row);
+        if (l.evidence || l.source) {
+          const q = document.createElement('p'); q.className = 'cg-g-men';
+          const hb = document.createElement('b'); hb.textContent = `${l.head}: `;
+          q.append(hb, [l.evidence ? evidenceRu(l.evidence) : '', l.source ?? ''].filter(Boolean).join(' — '));
+          fold.append(q);
+        }
+      }
+      if (fold.childElementCount > 1) box.append(fold);
+      el.querySelector('.cg-g-src')!.after(box);
+    }
     el.hidden = false;
+    /* the record is the page's one sheet while it is open: × or Esc there puts it away and unpicks it */
+    this.o.sheet?.(true);
   }
 
   /** The air of this hour in the card: what is in the air, how sure we are of it, and where it is read — the owner's evidence
@@ -899,8 +1449,7 @@ export class FieldView {
   private buildCard(): void {
     const o = this.o, c = this.card;
     c.className = 'cg-g-card';
-    c.innerHTML = `<p class="cg-g-kick">Земля 1:1 · рельеф по радарной съёмке</p><h3></h3>
-      <div class="cg-g-live" role="group" aria-label="Время боя"><span class="cg-g-clock"></span><button type="button" data-r="0" aria-pressed="false">пауза</button><button type="button" data-r="0.25" aria-pressed="false" title="Замедленно: полёт ядра и рикошеты">×¼</button><button type="button" data-r="1" aria-pressed="true">×1</button><button type="button" data-r="10" aria-pressed="false">×10</button><button type="button" data-r="60" aria-pressed="false">×60</button><button type="button" data-a="cine" aria-pressed="false" title="Урок: только поле, время и одна строка — читается с задней парты (клавиша H)">урок</button></div>
+    c.innerHTML = `<p class="cg-g-kick">Земля 1:1</p><h3></h3>
       <details class="cg-g-menu" open><summary>Куда смотреть</summary><div class="cg-g-views" role="group" aria-label="Виды"></div></details>
       <details class="cg-g-menu"><summary>Слои</summary>
         <div class="cg-g-toggles">
@@ -919,43 +1468,36 @@ export class FieldView {
       <div class="cg-g-air" aria-live="polite"></div>
       <details class="cg-g-how"><summary>Что здесь точно, а что — нет</summary></details>`;
     (c.querySelector('h3') as HTMLElement).textContent = o.ground.name;
-    /* on a phone the card folds to its name and views, so the field keeps the screen */
-    const more = document.createElement('button');
-    more.type = 'button'; more.className = 'cg-g-more'; more.textContent = 'ещё';
-    const fold = (on: boolean): void => { c.classList.toggle('cg-g-folded', on); more.setAttribute('aria-expanded', String(!on)); };
-    more.addEventListener('click', () => fold(!c.classList.contains('cg-g-folded')));
-    c.append(more);
-    fold(matchMedia('(max-width:760px),(max-aspect-ratio:4/5)').matches);
+    c.setAttribute('aria-label', 'Вид и слои');
     const how = c.querySelector('.cg-g-how') as HTMLElement;
     const m = o.ground;
+    /* a modern reservoir, when the ground's own record names one (its method), and nothing when it does not */
+    const reservoir = m.method.find((t) => /водохранил/i.test(t));
     const items = [
       `Рельеф измерен: ${m.source.title} — ${m.source.what}. Точки через ≈${m.grid.cellMetres[0].toFixed(0)}×${m.grid.cellMetres[1].toFixed(0)} м.`,
       `Современный лес, сады и постройки сняты оценкой (${Math.round(m.stats.coverShare * 100)} % суши): высота крон измерена на опушках (медиана ${m.stats.stepMedian ?? '—'} м) и вычтена; под большим лесом земля известна с точностью до нескольких метров — включите «где высота — оценка».`,
-      'Укрепления: батарея Раевского — люнет по размерам французского плана 1812 г. в разборе А. А. Парамоновой и А. Л. Александровского (2023, с. 132): фасы по 72 м, фланки по 19 м, горжа закрыта двойным бревенчатым палисадом, 18 орудий; угол на исходящем — реконструкция. Флеши и Шевардинский редут — пока схема в справочной точке (±1 км).',
-      'Покров 1812 года в рамке плана Неелова (1839) — леса, дороги и сёла с плана (привязка ±68 м); вне рамки и под ней — реконструкция. План Лабома (1814) — полевой набросок 5–6 сентября; к рельефу пока не привязан. Правила реконструкции: лес — где радарная съёмка видит полог сегодня (участки от гектара), но не у укреплений и не в деревнях; луга — на днищах долин, куда стекает утренний туман, и вдоль ручьёв; кусты — на крутых склонах оврагов; у деревень — дворы и огороды; остальное — пашня трёх полей полосами: рожь сжата (жнивьё), озимое поле вспахано и засеяно, овёс убирают (конец августа по старому стилю). Деревья в лесу — ель, берёза, сосна, осина, дуб в долях смешанного леса; трава и жнивьё у ног. Всё это — допущение, не съёмка 1812 года.',
-      'Синие линии — водотоки, найденные по стоку воды с рельефа, а не ручьи с карты 1812 года. Заштриховано — Можайское водохранилище (1960); долина под ним неизвестна.',
-      'Знаки частей стоят там, куда их ставят записи плана, между записями — по прямой. Шаг между записями — уставной, а не средний (реконструкция): в атаку часть выходит так, чтобы прийти ко времени записи, идёт обыкновенным шагом и последние 120 м бежит (конница — 200 м галопом); любое другое движение — сразу, шагом.',
-      'Войска на земле: каждая часть записей — батальоны по две линии (конница — эскадроны, казаки — сотни врассыпную) и батареи впереди. Численность — по записи части в пакете на день сражения, с источником; где её нет, — условная схема по уровню (корпус — 16 батальонов по 500, дивизия — 8), и карточка части это говорит. Строй и огонь — реконструкция по уставу: в атаку — колоннами, в обороне первая линия развёрнута; первая линия стоящей части даёт залп каждые 24 с, пока противник ближе километра; батареи — выстрел каждые 40 с, орудие за орудием (0–3 с между соседями); у каждого залпа и выстрела свой дым. Ядро летит по дуге, касается земли и рикошетит: там, где оно бьёт, взлетают комья и пыль; ближе 350 м орудие бьёт картечью веером. Темп «один-два выстрела в минуту» и полезная дальность «около 1000 м» — по карточке Музея армии (Париж), с. 2; скорость ядра у дула (400 м/с), сопротивление воздуха и потеря скорости на рикошете — реконструкция: таблиц стрельбы эпохи в пакете пока нет. Конница в атаку идёт шагом, с 600 м — рысью, с 250 м — галопом, последние 60 м — карьером; порядок аллюров — по строю эпохи, скорости — реконструкция. Кнопка «×¼» замедляет время боя: полёт ядра виден целиком. Форма — образец того же рода войск той же стороны из альбома пакета; где образца нет, сукно не раскрашено (штриховка).',
-      'Мерка — 500 человек в три шеренги, фронт ≈ 103 м: чтобы видеть размеры поля. Это не часть из источника; цвета сукна не раскрашены (штриховка).',
+      `Синие линии — водотоки, найденные по стоку воды с рельефа, а не ручьи со старой карты.${reservoir ? ` ${reservoir}` : ''}`,
+      ...ARMY_NOTES,
+      'Войска на земле: каждая часть записей — батальоны по две линии (конница — эскадроны, казаки — сотни врассыпную) и батареи впереди. Численность — по записи части в пакете на день сражения, с источником; где её нет, — условная схема по уровню (корпус — 16 батальонов по 500, дивизия — 8), и карточка части это говорит. У каждого залпа и выстрела свой дым; орудия батареи стреляют одно за другим (0–3 с между соседями). Ядро летит по дуге, касается земли и рикошетит: там, где оно бьёт, взлетают комья и пыль; ближе 350 м орудие бьёт картечью веером. Темп «один-два выстрела в минуту» и полезная дальность «около 1000 м» — по карточке Музея армии (Париж), с. 2; скорость ядра у дула (400 м/с), сопротивление воздуха и потеря скорости на рикошете — реконструкция: таблиц стрельбы эпохи в пакете пока нет. Кнопка «×¼» замедляет время боя: полёт ядра виден целиком. Форма — образец того же рода войск той же стороны из альбома пакета; где образца нет и где лист не называет цвет — нейтральный тон сукна, это реконструкция; масть коней в источниках не названа — кони гнедые разных оттенков.',
+      'Мерка — 500 человек в три шеренги, фронт ≈ 103 м: чтобы видеть размеры поля. Это не часть из источника; цвет сукна — нейтральный тон, реконструкция.',
       'Солнце — расчёт на этот час по местному солнечному времени. Туман, мгла, дым и дождь — по записям пакета: у каждого метка достоверности и источники со страницей (блок «Воздух этого часа»). Как густо и как долго — чтение слов источника, не измерение; ветра записи не дают — штиль.',
       `${m.source.notice}. ${m.source.disclaimer}.`,
     ];
     for (const t of items) { const p = document.createElement('p'); p.textContent = t; how.append(p); }
+    /* where the eye looks in degrees and metres: the layer of knowledge, inside «Что здесь точно, а что — нет» */
     this.readout.className = 'cg-g-readout';
-    c.append(this.readout);
+    how.append(this.readout);
     for (const i of c.querySelectorAll<HTMLInputElement>('input[data-t]')) i.addEventListener('change', () => {
       const t = i.dataset.t, u = this.terrainMat?.uniforms;
       if (t === 'contours' && u) u.uContours!.value = i.checked ? 1 : 0;
       if (t === 'cover' && u) u.uShowCover!.value = i.checked ? 1 : 0;
       if (t === 'bat') this.bat.on = i.checked;
     });
-    c.querySelector('[data-a="cine"]')!.addEventListener('click', () => { if (this.o.lesson) this.o.lesson(); else this.setLesson(!this.lessonOn); });
     for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-q]')) btn.addEventListener('click', () => this.setQuality(btn.dataset.q as Quality));
     for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-v]')) btn.addEventListener('click', () => {
       this.narrator?.set(btn.dataset.v as Voice);
       for (const o2 of c.querySelectorAll('[data-v]')) o2.setAttribute('aria-pressed', String(o2 === btn));
     });
-    for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-r]')) btn.addEventListener('click', () => this.setRate(Number(btn.dataset.r)));
     for (const btn of c.querySelectorAll<HTMLButtonElement>('[data-f]')) btn.addEventListener('click', () => {
       this.form(btn.dataset.f as Formation);
       for (const o2 of c.querySelectorAll('[data-f]')) o2.setAttribute('aria-pressed', String(o2 === btn));
@@ -982,14 +1524,109 @@ export class FieldView {
     for (const b of this.card.querySelectorAll('[data-q]')) b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.q === q));
     const touch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
     const tier = q === 'auto' ? (touch ? 'low' : 'high') : q;
+    /* the sun's shadows of buildings and trees: a depth pass on the top tier only */
+    if (tier === 'high' && !this.sunShadow) this.sunShadow = new SunShadow(2048);
+    if (tier !== 'high' && this.sunShadow) { this.sunShadow.dispose(); this.sunShadow = null; if (this.crowd) (this.crowd.uniforms.uSunShadowK!.value as THREE.Vector4).x = 0; }
     this.post.quality = q === 'auto' ? 'auto' : q;
+    /* the heavy part of the print (the rays through the smoke) only on the top tier */
+    this.post.raysOn = tier === 'high';
     if (q === 'auto') this.post.scale = touch ? 0.7 : 1;
-    const t = { high: { near: 2500, mid: 8000, far: 160000, trees: 1100, grass: 1 }, mid: { near: 1200, mid: 4000, far: 80000, trees: 800, grass: 0.5 },
-      low: { near: 400, mid: 1500, far: 30000, trees: 500, grass: 0 } }[tier];
+    /* the figures in full (about 1300 triangles a man) and simplified (about 300): field3d/crowd.ts */
+    const t = { high: { near: 1600, mid: 6000, far: 160000, trees: 1100, grass: 1 }, mid: { near: 700, mid: 2500, far: 80000, trees: 800, grass: 0.5 },
+      low: { near: 200, mid: 900, far: 30000, trees: 500, grass: 0 } }[tier];
     if (this.crowd) Object.assign(this.crowd.budget, { near: t.near, mid: t.mid, far: t.far });
     this.trees?.setRadius(t.trees);
     if (this.terrainMat) this.terrainMat.uniforms.uTreeR!.value = t.trees;
-    this.grass?.setShare(t.grass);
+    this.grass?.setShare(this.city ? 0 : t.grass);
+  }
+
+  /** The film of the battle (field3d/director.ts): «фильм» hands the camera and the pace of the clock to the director, who plays
+   *  the battle shot by shot by its phases; again, or «Выйти из фильма», hands them back where the film stood. `from: 'start'`
+   *  begins at the film's first minute; without it the film goes on from the hour on the clock. */
+  setFilm(on: boolean, from?: 'start'): void {
+    if (!on) {
+      if (!this.film) return;
+      this.film.dispose(); this.film = null;
+      this.camera.fov = 45;
+      this.rigFrom(this.camera.position, this.look);
+      this.live.querySelector('[data-a="film"]')?.setAttribute('aria-pressed', 'false');
+      this.o.onFilm?.(false);
+      return;
+    }
+    const g = this.ground, army = this.army, crowd = this.crowd;
+    if (this.film || !g || !army || !crowd) return;
+    /* a walled town (its plan lays walls and towers): the town's film (field3d/citycut.ts) — Moscow, Smolensk */
+    const town = this.plan?.masonry ? this.townCut(g, army, crowd) : null;
+    this.film = new Director({
+      ...(town ? { cut: town, title: 'Фильм города' } : {}),
+      host: this.o.host, layer: this.layer, ground: g, battle: this.o.battle, ix: this.o.ix, camera: this.camera, army, crowd,
+      villages: this.villages, narrator: this.narrator, cover: this.cover,
+      seek: (m) => { this.sec = m * 60; if (this.o.onMinute) this.o.onMinute(Math.floor(m)); else this.setMinutes(m); },
+      pause: () => this.setRate(0), play: () => this.setRate(1),
+      free: () => this.rigFrom(this.camera.position, this.look),
+      exit: () => this.setFilm(false),
+      ...(this.o.sameTime ? { sameTime: this.o.sameTime } : {}),
+    });
+    this.live.querySelector('[data-a="film"]')?.setAttribute('aria-pressed', 'true');
+    this.o.onFilm?.(true);
+    if (from === 'start') this.film.seek(this.film.cut.start);
+    this.setRate(1);
+  }
+  /** What stands on the ground for the town's film: the works and the landmarks together (the taller wins in a cell). */
+  private builtAll(g: Ground, pos: ArrayLike<number>, idx: ArrayLike<number> | null): ReturnType<typeof builtFrom> {
+    /* one box over the works and the landmarks: the two grids line up cell for cell */
+    const hp = this.heroGeo?.getAttribute('position');
+    let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
+    for (const a of hp ? [pos, hp.array] : [pos]) for (let k = 0; k + 2 < a.length; k += 3) { const x = a[k]!, z = a[k + 2]!; if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z; }
+    const box = { x0, z0, x1, z1 }, b = builtFrom(pos, idx, g, 3, box);
+    if (hp) { const h = builtFrom(hp.array, null, g, 3, box); for (let k = 0; k < b.h.length; k++) b.h[k] = Math.max(b.h[k]!, h.h[k]!); }
+    return b;
+  }
+  /** The town's cutting list: its walls and towers from the plan, its streets from what the works drew, its fire's seats. */
+  private townCut(g: Ground, army: Army, crowd: Crowd): CityCut {
+    const geo = this.worksGeo, pos = geo?.getAttribute('position'), idx = geo?.getIndex();
+    const cover = this.cover;
+    return new CityCut({
+      ground: g, battle: this.o.battle, ix: this.o.ix, masonry: this.plan?.masonry ?? null, blazes: this.plan?.blazes ?? [],
+      built: pos ? this.builtAll(g, pos.array, idx ? idx.array : null) : null,
+      wood: cover ? (x, z) => {
+        const i = Math.round((x - g.x0) / g.dx), j = Math.round((z - g.z0) / g.dz);
+        if (i < 0 || j < 0 || i >= g.cols || j >= g.rows) return 0;
+        const k = j * g.cols + i;
+        return cover.wood[k]! > 0.3 ? 1 : cover.yard[k]! > 0.5 ? 0.8 : cover.shrub[k]! > 0.6 ? 0.6 : 0;
+      } : null,
+      bodies: (sec) => { army.update(sec, this.camera.position); return bodiesOf(crowd.units, (r) => crowd.pose(r)); },
+      solid: this.city ? (x, z) => this.city!.solidAt(x, z) : null,
+    });
+  }
+  /** The ground's own hand takes the camera where it stands: at a man's height it walks, above it orbits what it looks at. */
+  private rigFrom(eye: THREE.Vector3, at: THREE.Vector3): void {
+    const g = this.ground;
+    if (!g) return;
+    const dx = at.x - eye.x, dz = at.z - eye.z, flat = Math.hypot(dx, dz) || 1, bearing = (Math.atan2(dx, -dz) / D2R + 360) % 360;
+    const above = eye.y - g.heightAt(eye.x, eye.z);
+    if (above < 6) { Object.assign(this.rig, { mode: 'walk', wx: eye.x, wz: eye.z, wb: bearing, wt: Math.min(40, Math.max(-60, Math.atan2(at.y - eye.y, flat) / D2R)), eye: Math.max(1.2, above) }); return; }
+    const d = Math.max(8, eye.distanceTo(at));
+    Object.assign(this.rig, { mode: 'orbit', tx: at.x, tz: at.z, dist: d, pitch: Math.min(88, Math.max(1, Math.asin(Math.min(1, (eye.y - at.y) / d)) / D2R)), bearing });
+    this.clamp();
+  }
+
+  /** «Тактика сверху»: on — the film stops, the eye goes straight up over the field's middle and looks down (a drag moves the
+   *  sheet, the wheel comes nearer); off — the camera goes back where it was. */
+  setTactics(on: boolean): void {
+    const g = this.ground;
+    if (on === !!this.tactics || !g) return;
+    if (!on) {
+      this.tactics!.dispose(); this.tactics = null;
+      if (this.rigBefore) Object.assign(this.rig, this.rigBefore);
+      this.rigBefore = null;
+      return;
+    }
+    this.setFilm(false);
+    this.rigBefore = { ...this.rig };
+    const b = this.o.battle, c = g.toLocal(b.centre.lat, b.centre.lng);
+    Object.assign(this.rig, { mode: 'orbit', tx: c.x, tz: c.z, dist: GroundTactics.height(b), pitch: 89.6, bearing: 0 });
+    this.tactics = new GroundTactics(this.layer, b, this.o.ix, g, (side) => this.colourOf(side));
   }
 
   /** The lesson: the page has put the panels away; the view keeps at most five names and writes the hour and the phase large. */
@@ -997,13 +1634,131 @@ export class FieldView {
     this.lessonOn = on;
     this.lessonKey = '';
     if (!this.o.lesson) this.o.host.classList.toggle('cg-lesson', on);
-    this.card.querySelector('[data-a="cine"]')?.setAttribute('aria-pressed', String(on));
   }
-  /** The speed of the battle's clock: 0 holds it. */
+  /** The speed of the battle's clock: 0 holds it. The speed chosen stays pressed while the clock holds; ▶ says whether it runs. */
   private setRate(r: number): void {
     this.rate = r;
+    if (r > 0) this.inspectBox.hidden = true;
     if (r > 0) this.lastRate = r;
-    for (const o2 of this.card.querySelectorAll('[data-r]')) o2.setAttribute('aria-pressed', String(Number((o2 as HTMLElement).dataset.r) === r));
+    for (const o2 of this.live.querySelectorAll('[data-r]')) o2.setAttribute('aria-pressed', String(Number((o2 as HTMLElement).dataset.r) === this.lastRate));
+    const one = this.live.querySelector('.cg-ts-rate');
+    if (one) { one.textContent = RATE_NAME[this.lastRate] ?? `×${this.lastRate}`; one.setAttribute('aria-label', `Скорость часов боя: ${RATE_HINT[this.lastRate] ?? ''}. Нажмите, чтобы сменить`); }
+    this.o.playing?.(r > 0);
+  }
+  /** ▶ on the page's strip, or the space bar: the clock holds, or runs on at the speed last chosen. */
+  toggleLive(): void { this.setRate(this.rate > 0 ? 0 : this.lastRate); }
+  /** A scene after a painting (ui/scene.ts): the eye where the artist stood, his lens; or round the scene's middle; the clock held. */
+  lookFrom(x: number, z: number, bearing: number, tilt: number, eye: number, fov: number): void {
+    if (this.film) this.setFilm(false);
+    this.walkTo(x, z, bearing, eye); this.rig.wt = tilt; this.lens(fov);
+  }
+  orbitAt(x: number, z: number, dist: number, pitch: number, bearing: number): void {
+    if (this.film) this.setFilm(false);
+    Object.assign(this.rig, { mode: 'orbit', tx: x, tz: z, dist, pitch, bearing }); this.lens(45);
+  }
+  lens(fov: number): void { this.camera.fov = fov; this.camera.updateProjectionMatrix(); }
+  /** «Глаз картины»: the camera at a pose of the scene's opening (field3d/sceneshot.ts), or — null — given back to the ground's own
+      hand where it stands, so the free orbit goes on from the curve's last pose without a jump. */
+  shoot(p: Pose | null, release = false): void {
+    if (p && release) { this.pos.set(p.x, p.y, p.z); this.look.set(p.lx, p.ly, p.lz); this.shotPose = p; p = null; }
+    if (p) {
+      if (this.film) this.setFilm(false);
+      this.shotPose = p;
+      if (Math.abs(this.camera.fov - p.fov) > 1e-3) this.lens(p.fov);
+      return;
+    }
+    if (!this.shotPose) return;
+    this.shotPose = null;
+    this.rigFrom(this.pos, this.look);
+  }
+  /** the camera's own: where it stands, what it looks at, its lens (a scene's opening run back to the sheet starts from it) */
+  get pose(): Pose { return { x: this.pos.x, y: this.pos.y, z: this.pos.z, lx: this.look.x, ly: this.look.y, lz: this.look.z, fov: this.camera.fov }; }
+  /** the screen's width over its height, as the camera sees it */
+  get aspect(): number { return this.camera.aspect; }
+  hold(): void { this.setRate(0); }
+  /** The record's sheet was put away by the page (× or Esc): nothing is picked. */
+  unpick(): void { this.picked = null; this.ring(); this.drawPick(); }
+  /** Hook for «Находки» and the questions on the ground (ui/finds.ts, ui/pause.ts): the ground's scene and camera for a layer another
+      module owns and disposes, a place of the map in the ground's metres (on its surface), and the measured relief itself. */
+  get world(): { scene: THREE.Scene; camera: THREE.Camera; relief: Ground | null; local(lat: number, lng: number): { x: number; y: number; z: number } | null; touch(clientX: number, clientY: number): { lat: number; lng: number } | null;
+    /* a scene after a painting (field3d/scene.ts): the ground's light and clock for its figures, a town's street and houses to stand clear of */
+    shared: Record<string, THREE.IUniform> | null; street(id: string): { x: number; z: number; bearing: number } | null; solid(x: number, z: number): boolean } {
+    return { scene: this.scene, camera: this.camera, relief: this.ground, shared: this.light,
+      street: (id) => this.city?.streetEye(id) ?? null, solid: (x, z) => this.city?.solidAt(x, z) ?? false, touch: (cx, cy) => {
+      /* the place of the land under a point of the screen (a touch as an answer) */
+      const g = this.ground, r = this.o.renderer.domElement.getBoundingClientRect();
+      if (!g || !r.width) return null;
+      const o = this.camera.getWorldPosition(new THREE.Vector3());
+      const d = new THREE.Vector3(((cx - r.left) / r.width) * 2 - 1, -(((cy - r.top) / r.height) * 2 - 1), 0.5).unproject(this.camera).sub(o).normalize();
+      const p = g.pick(o, d), u = g.toLocal(g.m.origin.lat + 0.01, g.m.origin.lng + 0.01);
+      return p ? { lat: g.m.origin.lat + (p.z * 0.01) / u.z, lng: g.m.origin.lng + (p.x * 0.01) / u.x } : null;
+    }, local: (lat, lng) => {
+      const g = this.ground; if (!g) return null;
+      const q = g.toLocal(lat, lng);
+      return g.contains(q.x, q.z) ? { x: q.x, y: g.heightAt(q.x, q.z), z: q.z } : null;
+    } };
+  }
+  /** The film's titles' corner, while a film plays: the page's ribbon «В это же время» goes there. */
+  get filmSlot(): HTMLElement | null { return this.film?.same ?? null; }
+  /** The view's sheets, for the page to frame (ui/dock.ts): the card «Вид и слои», a picked record, the lesson on the ground. */
+  get panels(): { card: HTMLElement; pick: HTMLElement; lesson: HTMLElement | null } {
+    return { card: this.card, pick: this.pickCard, lesson: this.groundLesson?.element ?? null };
+  }
+
+  /** The strip's own controls: the clock's speed (one button that steps through them on a phone) and the way down and up. */
+  private buildLive(): void {
+    const L = this.live;
+    L.className = 'cg-ts-ground';
+    const rates = document.createElement('span');
+    rates.className = 'cg-ts-rates'; rates.setAttribute('role', 'group'); rates.setAttribute('aria-label', 'Скорость часов боя');
+    for (const r of RATES) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.r = String(r); b.textContent = RATE_NAME[r]!; b.title = RATE_HINT[r]!;
+      b.addEventListener('click', () => this.setRate(r));
+      rates.append(b);
+    }
+    const one = document.createElement('button');
+    one.type = 'button'; one.className = 'cg-ts-rate';
+    one.addEventListener('click', () => { const i = RATES.indexOf(this.lastRate); this.setRate(RATES[(i + 1) % RATES.length]!); });
+    this.standButton.type = 'button'; this.standButton.className = 'cg-ts-stand';
+    this.standButton.addEventListener('click', () => this.stand());
+    /* «Фильм»: the battle told in shots (field3d/director.ts) */
+    const film = document.createElement('button');
+    film.type = 'button'; film.className = 'cg-g-film cg-ts-film'; film.dataset.a = 'film'; film.textContent = 'Фильм'; film.setAttribute('aria-pressed', 'false');
+    film.title = 'Фильм боя: камера ведёт по фазам сражения';
+    film.addEventListener('click', () => this.setFilm(!this.film));
+    L.append(rates, one, film, this.standButton);
+    this.setRate(this.rate);
+  }
+  /** The button says what it will do: down to a man's height, or back up. */
+  private labelStand(): void {
+    const m = this.rig.mode;
+    if (m === this.standMode) return;
+    this.standMode = m;
+    const walk = m === 'walk', b = this.standButton;
+    b.replaceChildren();
+    const long = document.createElement('span'), short = document.createElement('span');
+    long.className = 'cg-long'; short.className = 'cg-short';
+    long.textContent = walk ? 'Подняться' : 'Встать на землю';
+    short.textContent = walk ? 'Вверх' : 'Встать';
+    b.append(long, short);
+    b.title = walk ? 'Подняться над полем (или колесо назад, щипок)' : 'Встать на землю на высоте глаз там, куда смотрит камера (или двойное касание по земле)';
+    b.classList.toggle('cg-ts-stand-up', walk);
+  }
+  /** Down to a man's height where the camera looks, keeping the direction of the look; or up over the same spot. */
+  private stand(): void {
+    const rig = this.rig;
+    if (rig.mode === 'walk') {
+      const b = rig.wb * D2R;
+      Object.assign(rig, { mode: 'orbit', tx: rig.wx + Math.sin(b) * 120, tz: rig.wz - Math.cos(b) * 120, dist: 520, pitch: 28, bearing: rig.wb });
+      this.clamp();
+    } else this.walkTo(rig.tx, rig.tz, rig.bearing, 1.7);
+  }
+  /** A double tap on the ground: stand there, at the eye's height, looking on the way the camera looked. */
+  private standAt(p: THREE.Vector3): void {
+    const c = this.camera.position;
+    const bearing = (Math.atan2(p.x - c.x, -(p.z - c.z)) / D2R + 360) % 360;
+    this.walkTo(p.x, p.z, bearing, this.rig.mode === 'walk' ? this.rig.eye : 1.7);
   }
   private fillViews(): void {
     const box = this.card.querySelector('.cg-g-views') as HTMLElement;
@@ -1026,6 +1781,7 @@ export class FieldView {
     if (k === ' ' && !control) { e.stopPropagation(); e.preventDefault(); this.setRate(this.rate > 0 ? 0 : this.lastRate); return; }
     if (k === ' ' || k === 'home' || k === 'end') { e.stopPropagation(); if (!control) e.preventDefault(); return; }
     if ((e.target as HTMLElement)?.closest?.('input,textarea,select')) return;
+    if (k === 'escape' && this.clean) { e.stopPropagation(); e.preventDefault(); this.setClean(false); return; }
     if (k === 'h' || k === 'р' || (k === 'escape' && this.lessonOn)) {
       e.stopPropagation(); e.preventDefault();
       if (this.o.lesson) this.o.lesson(k === 'escape' ? false : undefined); else this.setLesson(k === 'escape' ? false : !this.lessonOn);
@@ -1050,21 +1806,27 @@ export class FieldView {
     /* in the capture phase: the ground's keys are taken before the film's (they check defaultPrevented) */
     addEventListener('keydown', this.onKeyDown, true); addEventListener('keyup', this.onKeyUp); addEventListener('blur', this.onBlur);
     L.addEventListener('pointerdown', (e) => {
-      if ((e.target as Element).closest('.cg-g-card,.cg-g-pick,.cg-g-credit')) return;
+      if ((e.target as Element).closest('.cg-g-card,.cg-g-pick,.cg-g-credit,.cg-g-inspect,.cg-person-card,.cg-g-then')) return;
       const k = (e.target as Element).closest('[data-k]')?.getAttribute('data-k');
       if (k) { this.select(k); return; }
       L.setPointerCapture(e.pointerId);
       this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      this.drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey, moved: 0 };
+      this.drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey || !!this.tactics, moved: 0 };
     });
     L.addEventListener('pointermove', (e) => {
       const d = this.drag;
       if (!d || !this.pointers.has(e.pointerId)) return;
       const was = this.pointers.get(e.pointerId)!;
       if (this.pointers.size === 2) {
+        /* two fingers: apart or together = nearer or farther; moved together over the field = the field slides (from above) */
         const other = [...this.pointers.entries()].find(([id]) => id !== e.pointerId)![1];
         const before = Math.hypot(was.x - other.x, was.y - other.y), after = Math.hypot(e.clientX - other.x, e.clientY - other.y);
         this.zoom(before / Math.max(1, after));
+        if (this.rig.mode === 'orbit') {
+          const rig = this.rig, b = rig.bearing * D2R, s = rig.dist / 650, mx = (e.clientX - was.x) / 2, my = (e.clientY - was.y) / 2;
+          rig.tx += (-Math.cos(b) * mx - Math.sin(b) * my) * s; rig.tz += (-Math.sin(b) * mx + Math.cos(b) * my) * s;
+          this.clamp();
+        }
         this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
         d.moved += 10;
         return;
@@ -1083,26 +1845,43 @@ export class FieldView {
     const end = (e: PointerEvent): void => {
       const d = this.drag;
       this.pointers.delete(e.pointerId);
-      if (this.pointers.size) return;
+      if (this.pointers.size) {
+        /* one finger of two lifted: the other goes on from where it is, not from where the second came down */
+        const [rest] = [...this.pointers.values()];
+        if (d && rest) { d.x = rest.x; d.y = rest.y; d.moved += 10; }
+        return;
+      }
       this.drag = null;
-      if (d && d.moved < 6 && this.bat.placing) {
+      if (!d || d.moved >= 6 || e.type === 'pointercancel') return;
+      if (this.bat.placing) {
         const hit = this.hit(e);
         if (hit) { this.bat.x = hit.x; this.bat.z = hit.z; this.bat.yaw = this.facing(hit.x, hit.z); if (this.bat.march >= 0) this.bat.march = this.drill; }
         this.bat.placing = false; this.layer.classList.remove('cg-g-placing');
+        return;
+      }
+      /* the clock held: a touch looks at the figure under it (field3d/army.ts) */
+      if (this.rate === 0) this.inspect(e);
+      /* a double tap (or a double click) on the ground: stand there at the eye's height */
+      if (d.pan) return;
+      const t = this.lastTap;
+      if (e.timeStamp - t.t < 320 && Math.hypot(e.clientX - t.x, e.clientY - t.y) < 30) {
+        this.lastTap = { t: -1e9, x: 0, y: 0 };
+        clearTimeout(this.tapTimer);
+        const hit = this.hit(e);
+        if (hit) this.standAt(hit);
+      } else {
+        this.lastTap = { t: e.timeStamp, x: e.clientX, y: e.clientY };
+        /* one touch on the town (not two): what is there */
+        if (this.city) { const cx = e.clientX, cy = e.clientY; clearTimeout(this.tapTimer); this.tapTimer = window.setTimeout(() => this.cityPick(cx, cy), 330); }
       }
     };
     L.addEventListener('pointerup', end); L.addEventListener('pointercancel', end);
     L.addEventListener('contextmenu', (e) => e.preventDefault());
-    L.addEventListener('dblclick', (e) => {
-      const hit = this.hit(e);
-      if (!hit) return;
-      const rig = this.rig;
-      if (rig.mode === 'walk') { rig.wx = hit.x; rig.wz = hit.z; return; }
-      rig.tx = hit.x; rig.tz = hit.z; rig.dist = Math.max(60, rig.dist * 0.55);
-    });
+    /* Safari's own pinch would zoom the page: the field takes the fingers */
+    L.addEventListener('gesturestart', (e) => e.preventDefault());
     L.addEventListener('wheel', (e) => {
       e.stopPropagation();                       /* the film's scroll does not see a wheel over the ground */
-      if ((e.target as Element).closest('.cg-g-card,.cg-g-pick')) return;
+      if ((e.target as Element).closest('.cg-g-card,.cg-g-pick,.cg-g-inspect,.cg-person-card')) return;
       e.preventDefault();
       if (this.rig.mode === 'walk') {
         if (e.deltaY > 0 && this.rig.wt > -50) { this.leaveWalk(); return; }
@@ -1115,7 +1894,12 @@ export class FieldView {
   }
   private zoom(f: number): void {
     const rig = this.rig;
-    if (rig.mode === 'walk') { if (f > 1.02) this.leaveWalk(); return; }
+    if (rig.mode === 'walk') {
+      if (f > 1.02) { this.leaveWalk(); return; }
+      /* fingers apart at a man's height: a few steps on, the way he looks */
+      if (f < 1) { const b = rig.wb * D2R, go = Math.min(8, (1 / f - 1) * 60); rig.wx += Math.sin(b) * go; rig.wz -= Math.cos(b) * go; }
+      return;
+    }
     rig.dist = Math.min(16000, Math.max(8, rig.dist * f));
   }
   /** From a man's height back up to the orbit, over the same spot. */
@@ -1128,6 +1912,26 @@ export class FieldView {
     if (!g) return;
     const [w0, n0, e0, s0] = g.bounds;
     this.rig.tx = Math.min(e0, Math.max(w0, this.rig.tx)); this.rig.tz = Math.min(s0, Math.max(n0, this.rig.tz));
+  }
+  /* the figure under the pointer on the paused field: a card with what the package says of it (or nothing, and the card goes) */
+  private inspect(e: MouseEvent): void {
+    const r = this.layer.getBoundingClientRect(), ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), this.camera);
+    const card = this.army?.inspect(ray.ray.origin, ray.ray.direction, this.sec) ?? null, box = this.inspectBox;
+    if (!card && box.dataset.kind === 'city') return;
+    box.hidden = !card;
+    box.replaceChildren();
+    if (!card) return;
+    box.dataset.kind = 'figure';
+    const h = document.createElement('h4'), x = document.createElement('button');
+    h.textContent = card.title; x.type = 'button'; x.className = 'cg-g-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Закрыть');
+    x.addEventListener('click', () => { box.hidden = true; });
+    const dl = document.createElement('dl');
+    for (const l of card.lines) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = l.label; dd.textContent = l.text; dl.append(dt, dd); }
+    /* the editions, pages, marks and what of the figure is ours: one touch away, under its lines */
+    const src = document.createElement('p'); src.className = 'cg-g-src';
+    src.append(sourceButton(this.o.ix, { about: card.title, provenance: card.provenance, note: card.note }));
+    box.append(x, h, dl, src);
   }
   private hit(e: MouseEvent): THREE.Vector3 | null {
     const g = this.ground;
@@ -1153,6 +1957,34 @@ export class FieldView {
 
 }
 
+/** The print's exposure by the light of the hour, as a cinematographer opens the lens at dusk: the less light falls from the sky
+ *  and the sun, the more the print is opened — by a fixed curve of the hour's light, so a frame is the same however it was reached.
+ *  The light itself stays the hour's (its colour and the ratio of sky to sun are untouched): the street at 18:30 in September reads
+ *  as the blue hour, not as a black frame. By day the print is as before (0.82); at full night it is opened as before (×1.7), the
+ *  fires' glow not burnt; in the hour between, up to about ×2.1. */
+export function exposureOf(air: Air | null | undefined): number {
+  if (!air) return 0.82;
+  const lum = (c: THREE.Color): number => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+  const light = lum(air.sky) + lum(air.bounce) + 0.6 * lum(air.sunColour), DAY = 1.6;
+  const open = Math.sqrt(DAY / Math.max(0.05, light));
+  return 0.82 * Math.min(1.7 + 0.45 * (1 - air.night), Math.max(1 + 0.7 * air.night, open));
+}
+const FEATURE_RU: Record<FieldFeature['kind'], string> = { village: 'Деревня', river: 'Река', stream: 'Ручей', road: 'Дорога', wood: 'Лес', height: 'Высота', redoubt: 'Редут', fleche: 'Флеши', battery: 'Батарея', bridge: 'Мост', ravine: 'Овраг', town: 'Город' };
+/** A card's lines parted into the story (on the screen) and the layer of knowledge (under «Источник», решение автора проекта
+    8 декабря 2026 г.): where a line was read, how firm it is, what of it is ours, how the plan was tied. */
+const KNOWLEDGE = /^(Откуда|Образец|Источник|Достоверность|Облик|Почему это имя|Мостовая|Привязка)/;
+function knowledge(lines: readonly { head: string; text: string }[]): { story: { head: string; text: string }[]; more: { head: string; text: string }[] } {
+  const story: { head: string; text: string }[] = [], more: { head: string; text: string }[] = [];
+  for (const l of lines) (KNOWLEDGE.test(l.head) || / · [VSU]$/.test(l.head) ? more : story).push(l);
+  return { story, more };
+}
+/** the town's paving texture before it loads (or on a ground without a town): one empty texel */
+const CITY_NONE = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THREE.RGBAFormat);
+CITY_NONE.needsUpdate = true;
+/* the speeds of the battle's clock on the strip */
+const RATES = [0.25, 1, 10, 60];
+const RATE_NAME: Record<number, string> = { 0.25: '×¼', 1: '×1', 10: '×10', 60: '×60' };
+const RATE_HINT: Record<number, string> = { 0.25: 'замедленно: виден полёт ядра и рикошеты', 1: 'как на самом деле: минута боя за минуту', 10: 'минута боя за шесть секунд', 60: 'час боя за минуту' };
 /* the evidence labels as the screen says them (схема 2.2, решение автора проекта 2 декабря 2026 г.) */
 const EVIDENCE_RU: Record<Evidence, string> = { documented: 'подтверждено', mentioned: 'упоминается', reconstruction: 'реконструкция' };
 const AIR_KIND_RU: Record<AtmosphereSpan['kind'], string> = { fog: 'Туман', haze: 'Мгла', smoke: 'Пороховой дым', rain: 'Дождь' };
@@ -1162,6 +1994,6 @@ const SMOKE = new THREE.Color(0.5, 0.47, 0.43);
 /** the air's uniforms of the figures' engine, shared by every material on the field */
 function airOfCrowd(u: Record<string, THREE.IUniform>): Record<string, THREE.IUniform> {
   const out: Record<string, THREE.IUniform> = {};
-  for (const k of ['uPool', 'uPoolGrid', 'uMist', 'uHaze', 'uMistColour', 'uHazeColour', 'uMistGlow', 'uSunAir', 'uCurveAir']) out[k] = u[k]!;
+  for (const k of ['uPool', 'uPoolGrid', 'uMist', 'uHaze', 'uMistColour', 'uHazeColour', 'uMistGlow', 'uSunAir', 'uCurveAir', 'uFarAir', 'uFire', 'uFireAir', 'uSunShadow', 'uSunShadowMat', 'uSunShadowK']) out[k] = u[k]!;
   return out;
 }

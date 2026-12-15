@@ -7,7 +7,13 @@
    scene's. The grain is a function of the battle's time, so a still frame is the same frame each time it is drawn.
 
    The resolution follows the frame's cost: when frames run long, the scene is drawn smaller (down to 0.6 of the screen) and
-   scaled up; it creeps back when there is room. Three settings the page may fix instead: 'high' (1), 'mid' (0.8), 'low' (0.6). */
+   scaled up; it creeps back when there is room. Three settings the page may fix instead: 'high' (1), 'mid' (0.8), 'low' (0.6).
+
+   The print is graded in the project's palette: the blacks lifted to the obsidian of the night (#07090D), the shadows a breath
+   of lazurite (#7FA6C9), the highlights a breath of gold (#D4AF37), the contrast soft and the loudest colours held back (an oil
+   painting, not a poster). On the top tier the low sun's light comes through the smoke and the fog in rays: the bright sky
+   round the sun is smeared towards it at a quarter of the resolution (one draw call), and only when the sun is on or near the
+   screen and the air holds something to light. */
 import * as THREE from 'three';
 
 const TRI = new THREE.BufferGeometry();
@@ -30,21 +36,43 @@ void main() {
   c += (texture(uSrc, vUv + uStep * 3.231).rgb + texture(uSrc, vUv - uStep * 3.231).rgb) * 0.070;
   gl_FragColor = vec4(c, 1.0);
 }`;
+/* the rays: from each pixel towards the sun, the bright sky behind what stands in the way, fading with the distance walked */
+const RAYS_FS = /* glsl */ `
+uniform sampler2D uSrc; uniform vec2 uSunUv; uniform float uAspect; varying vec2 vUv;
+float sky(vec2 u) { vec3 c = texture(uSrc, clamp(u, 0.0, 1.0)).rgb; float l = max(c.r, max(c.g, c.b)); return smoothstep(0.72, 1.25, l); }
+void main() {
+  vec2 dv = (uSunUv - vUv) * (1.0 / 32.0) * 0.92;
+  vec2 u = vUv; float w = 1.0, sum = 0.0;
+  for (int i = 0; i < 32; i++) { u += dv; sum += sky(u) * w; w *= 0.955; }
+  vec2 q = (vUv - uSunUv) * vec2(uAspect, 1.0);
+  gl_FragColor = vec4(vec3(sum / 14.0) * exp(-dot(q, q) * 1.6), 1.0);
+}`;
 const FINAL_FS = /* glsl */ `
 uniform sampler2D uScene; uniform sampler2D uBloom; uniform float uExposure; uniform float uBloomK; uniform float uTime; uniform float uGrain;
+uniform sampler2D uRays; uniform vec3 uRaysColour; uniform float uRaysK;
 varying vec2 vUv;
 vec3 aces(vec3 x) { return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 void main() {
   vec3 c = texture(uScene, vUv).rgb;
   vec3 lin = pow(max(c, vec3(0.0)), vec3(2.2)) + pow(texture(uBloom, vUv).rgb, vec3(2.2)) * uBloomK;
+  if (uRaysK > 0.0) lin += texture(uRays, vUv).r * uRaysColour * uRaysK;
   vec3 o = pow(aces(lin * uExposure), vec3(1.0 / 2.2));
   float l = dot(o, vec3(0.299, 0.587, 0.114));
-  /* the print: highlights a touch warm, shadows a touch cool */
-  o *= mix(vec3(0.975, 1.0, 1.03), vec3(1.03, 1.0, 0.955), smoothstep(0.15, 0.85, l));
+  /* soft contrast: a little of the curve's own S taken back (the toe and the shoulder eased towards the middle) */
+  o = mix(o, o * o * (3.0 - 2.0 * o), -0.12);
+  /* the loudest colours held back: chroma over a quarter is compressed by half, the quiet ones keep theirs */
+  vec3 ch = o - vec3(l); float cs = length(ch);
+  if (cs > 0.25) o = vec3(l) + ch * ((0.25 + (cs - 0.25) * 0.5) / cs);
+  /* the print in the palette: shadows a breath of lazurite, highlights a breath of gold */
+  l = dot(o, vec3(0.299, 0.587, 0.114));
+  o *= mix(vec3(0.85, 1.03, 1.24), vec3(1.0), 1.0 - 0.13 * (1.0 - smoothstep(0.0, 0.5, l)));
+  o *= mix(vec3(1.0), vec3(1.16, 1.01, 0.62), 0.07 * smoothstep(0.45, 1.0, l));
   /* the lens: corners a little darker */
   vec2 q = (vUv - 0.5) * vec2(1.0, 0.82);
   o *= 1.0 - dot(q, q) * 0.62;
+  /* the blacks: the obsidian of the night, never a dead black */
+  o = vec3(0.027, 0.035, 0.051) + o * (1.0 - vec3(0.027, 0.035, 0.051));
   /* grain: 24 frames a second of the battle's own time */
   float gr = hash(gl_FragCoord.xy + floor(uTime * 24.0) * vec2(37.0, 17.0)) + hash(gl_FragCoord.yx * 1.7 + floor(uTime * 24.0)) - 1.0;
   o += gr * uGrain * (1.0 - l * 0.7);
@@ -63,7 +91,15 @@ export class Post {
   private readonly bright: THREE.ShaderMaterial;
   private readonly blur: THREE.ShaderMaterial;
   private readonly final: THREE.ShaderMaterial;
+  private readonly rays: THREE.ShaderMaterial;
+  private r: THREE.WebGLRenderTarget;
   private readonly size = new THREE.Vector2();
+  /** the top tier draws the rays (the page sets it with the quality) */
+  raysOn = false;
+  /** the rays of this frame: the sun on the screen (uv), its colour, how strong (0: none) — set by the view each frame */
+  readonly sun = { uv: new THREE.Vector2(0.5, 0.5), colour: new THREE.Color(1, 0.8, 0.6), k: 0 };
+  /** the exposure of the print (the view eases it by the hour: the night a little lifted, so the eye reads it) */
+  exposure = 0.82;
   /** the share of the screen's pixels the scene is drawn at */
   scale = 1;
   quality: Quality = 'auto';
@@ -75,11 +111,16 @@ export class Post {
     this.scene = new THREE.WebGLRenderTarget(4, 4, { ...opts, samples: 4 });
     this.a = new THREE.WebGLRenderTarget(4, 4, { ...opts, depthBuffer: false });
     this.b = new THREE.WebGLRenderTarget(4, 4, { ...opts, depthBuffer: false });
+    this.r = new THREE.WebGLRenderTarget(4, 4, { ...opts, depthBuffer: false });
     const m = (fs: string, uniforms: Record<string, THREE.IUniform>): THREE.ShaderMaterial =>
       new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: fs, uniforms, depthTest: false, depthWrite: false });
     this.bright = m(BRIGHT_FS, { uSrc: { value: null }, uTexel: { value: new THREE.Vector2() } });
     this.blur = m(BLUR_FS, { uSrc: { value: null }, uStep: { value: new THREE.Vector2() } });
-    this.final = m(FINAL_FS, { uScene: { value: null }, uBloom: { value: null }, uExposure: { value: 0.82 }, uBloomK: { value: 0.55 }, uTime: { value: 0 }, uGrain: { value: 0.028 } });
+    this.rays = m(RAYS_FS, { uSrc: { value: null }, uSunUv: { value: new THREE.Vector2() }, uAspect: { value: 1 } });
+    this.final = m(FINAL_FS, {
+      uScene: { value: null }, uBloom: { value: null }, uExposure: { value: 0.82 }, uBloomK: { value: 0.55 }, uTime: { value: 0 }, uGrain: { value: 0.028 },
+      uRays: { value: null }, uRaysColour: { value: new THREE.Color() }, uRaysK: { value: 0 },
+    });
     this.quad = new THREE.Mesh(TRI, this.final);
     this.quad.frustumCulled = false;
     this.quadScene.add(this.quad);
@@ -100,6 +141,7 @@ export class Post {
       this.scene.setSize(w, h);
       this.a.setSize(Math.max(1, w >> 2), Math.max(1, h >> 2));
       this.b.setSize(Math.max(1, w >> 2), Math.max(1, h >> 2));
+      this.r.setSize(Math.max(1, w >> 2), Math.max(1, h >> 2));
     }
     const was = r.getRenderTarget();
     r.setRenderTarget(this.scene);
@@ -117,6 +159,19 @@ export class Post {
     this.blur.uniforms.uSrc!.value = this.b.texture;
     (this.blur.uniforms.uStep!.value as THREE.Vector2).set(0, 1 / this.a.height);
     r.setRenderTarget(this.a); r.render(this.quadScene, this.cam);
+    /* the rays through the smoke: the top tier, the sun on or near the screen, something in the air */
+    const rk = this.raysOn ? this.sun.k : 0;
+    if (rk > 0.002) {
+      this.quad.material = this.rays;
+      this.rays.uniforms.uSrc!.value = this.scene.texture;
+      (this.rays.uniforms.uSunUv!.value as THREE.Vector2).copy(this.sun.uv);
+      this.rays.uniforms.uAspect!.value = w / h;
+      r.setRenderTarget(this.r); r.render(this.quadScene, this.cam);
+    }
+    this.final.uniforms.uRays!.value = this.r.texture;
+    this.final.uniforms.uRaysK!.value = rk > 0.002 ? rk : 0;
+    (this.final.uniforms.uRaysColour!.value as THREE.Color).copy(this.sun.colour);
+    this.final.uniforms.uExposure!.value = this.exposure;
     /* the print */
     this.quad.material = this.final;
     this.final.uniforms.uScene!.value = this.scene.texture;
@@ -127,7 +182,7 @@ export class Post {
   }
 
   dispose(): void {
-    this.scene.dispose(); this.a.dispose(); this.b.dispose();
-    this.bright.dispose(); this.blur.dispose(); this.final.dispose();
+    this.scene.dispose(); this.a.dispose(); this.b.dispose(); this.r.dispose();
+    this.bright.dispose(); this.blur.dispose(); this.final.dispose(); this.rays.dispose();
   }
 }

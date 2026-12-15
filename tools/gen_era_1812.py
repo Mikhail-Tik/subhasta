@@ -69,9 +69,11 @@ ANCHORS = {
     (3, 'A'): {(24.0, 55.2): d_event('niemen')},
     (3, 'R'): {(24.1, 54.4): d_event('niemen-again')},
 }
-# Minard gives no dates for the column towards Riga. These two are places on the film's timeline (0–1), not dates: the column is out by
-# the end of the first chapter and comes back with the last days of the retreat.
-AT = {(3, 'A'): {(24.6, 55.8): 0.105}, (3, 'R'): {(24.6, 55.8): 0.85}}
+# Minard gives no dates for the column towards Riga. Until v54 these two were places on the film's timeline (0.105 and 0.85): the column
+# is out by the end of the first chapter and comes back with the last days of the retreat. When the frame of the cartridge widened (a
+# prologue from 1805, an epilogue to 1815) a place on the timeline stopped meaning a day of 1812, so they are the days that film showed
+# there (the flight out of the first chapter; the Berezina scene of 16 (28) November) — a rule of this file, not dates from a source.
+AT = {(3, 'A'): {(24.6, 55.8): '1812-07-22'}, (3, 'R'): {(24.6, 55.8): '1812-11-28'}}
 # A date on a point is the day the head leaves it: Minard's figure changes there. After Borodino that is the day after the battle — a
 # rule of this file, not a date from a source. Where the army came some days before it left (a battle, a crossing), the day it
 # came is put on a point of the same line just short of the node (nothing off the line is invented): the head stands there in
@@ -139,7 +141,7 @@ for g in (1, 2, 3):
             key = (lon, lat)
             node = {'key': key, 'pos': p, 'men': men}
             if key in anchors: node['date'] = anchors[key]
-            if key in AT.get((g, d), {}): node['at'] = AT[(g, d)][key]
+            if key in AT.get((g, d), {}): node['date'] = AT[(g, d)][key]
             if key in pins and g == 1: node['place'] = TOWN[pins[key]]['name']
             nodes.append(node)
             if key in pins or key in near: moved.append(km((lat, lon), (p[1], p[0])))

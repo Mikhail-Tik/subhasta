@@ -7,7 +7,9 @@ import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js
 import { clamp, llToVec, smoothstep } from '../core/math';
 import type { Theatre } from './earth';
 
-export interface RiverData { unit: number; rivers: { r: number; c: number[] }[] }
+export type { RiverData } from './riverpack';
+import type { RiverData } from './riverpack';
+
 
 const SUMMER = new THREE.Color(0x86aed2), WINTER = new THREE.Color(0xa9c6e2);
 

@@ -1,0 +1,664 @@
+{
+ "asof": "2026-12-08",
+ "what": "Петербург на земле 1:1: план 1776 г. (Рот; LOC 77695833), привязанный к рельефу Copernicus по воде Невы; кварталы и знаки плана, главные здания по легенде плана; записи о Петербурге 1812 г. — из пакета (синхрония), с теми же изданиями и страницами.",
+ "rules": "Место — по плану 1776 г. в пикселях скана (после привязки — с измеренной ошибкой). Имя здания — только по легенде плана (номер или буква на листе). План 1776 г.: что построено между 1776 и 1812 гг., на нём нет, и карточка так и говорит; облик зданий — реконструкция.",
+ "plans": {
+  "roth-1776": {
+   "title": "Новой план столичнаго города и крепости Санктпетербурга. Nouveau plan de la ville et de la forteresse de St. Pétersbourg",
+   "in": "Library of Congress, Geography and Map Division, G7064.S2 1776 .R6",
+   "item": "https://www.loc.gov/item/77695833/",
+   "scan": {
+    "url": "https://tile.loc.gov/storage-services/service/gmd/gmd7/g7064/g7064s/ct001468.jp2",
+    "size": [
+     8770,
+     6162
+    ],
+    "sha256": "33fa87c60430a3bf14fbd1d84f304a11b3b392ff82ee1d7287eee18213ed65c9"
+   },
+   "date": "1776 (на листе: «1776 году»); «Оригинальной чертёж сего плана находится в архиве главной Полиции» — надпись по карточке LOC",
+   "author": "Christoph Melchior Roth (ум. 1798), по карточке LOC",
+   "frame_px": [
+    1300,
+    320,
+    7420,
+    5500
+   ],
+   "rights": "The content of the Library of Congress Geography and Map Division digitized collections is free to use and reuse unless a Rights Advisory statement is present that indicates otherwise; Rights Advisory у предмета нет."
+  }
+ },
+ "editions": {},
+ "battle": {
+  "id": "petersburg",
+  "name": "Петербург",
+  "chapter": "eve",
+  "date_ns": "1810-12-31",
+  "date_os": "1810-12-19",
+  "date_end_ns": "1812-08-01",
+  "features": [
+   {
+    "id": "peter-paul-fortress",
+    "kind": "town",
+    "name": "Петропавловская крепость",
+    "px": [
+     4470,
+     2500
+    ],
+    "line_px": [
+     [
+      4300,
+      2470
+     ],
+     [
+      4405,
+      2455
+     ],
+     [
+      4425,
+      2380
+     ],
+     [
+      4500,
+      2385
+     ],
+     [
+      4600,
+      2385
+     ],
+     [
+      4625,
+      2380
+     ],
+     [
+      4640,
+      2460
+     ],
+     [
+      4700,
+      2500
+     ],
+     [
+      4640,
+      2530
+     ],
+     [
+      4600,
+      2545
+     ],
+     [
+      4565,
+      2600
+     ],
+     [
+      4500,
+      2600
+     ],
+     [
+      4440,
+      2600
+     ],
+     [
+      4330,
+      2625
+     ],
+     [
+      4290,
+      2630
+     ],
+     [
+      4245,
+      2600
+     ],
+     [
+      4260,
+      2520
+     ],
+     [
+      4235,
+      2495
+     ],
+     [
+      4300,
+      2470
+     ]
+    ],
+    "evidence": "documented",
+    "placed_extra": "красная линия крепости на листе прочитана на глаз и упрощена (±10 пикселей, ≈ ±20 м)",
+    "sources": [
+     {
+      "edition": "roth-1776",
+      "page": "лист плана; «Le principaux Batimens», список на левом поле листа, № 1",
+      "flag": "S",
+      "quote": "La Forteresse ou le Fort de St. Pierre"
+     }
+    ]
+   },
+   {
+    "id": "peter-paul-cathedral",
+    "kind": "town",
+    "name": "Петропавловский собор",
+    "px": [
+     4494,
+     2506
+    ],
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "roth-1776",
+      "page": "лист плана; «Le principaux Batimens», список на левом поле листа, № 2",
+      "flag": "S",
+      "quote": "Eglise Cathédrale de St. Pierre & St. Paul ou est la sepulture des Empereurs & Impératrices de Russie"
+     }
+    ]
+   },
+   {
+    "id": "admiralty",
+    "kind": "town",
+    "name": "Адмиралтейство",
+    "px": [
+     4165,
+     3215
+    ],
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "roth-1776",
+      "page": "лист плана; «Le principaux Batimens», список на левом поле листа, № 4",
+      "flag": "S",
+      "quote": "College de l'Amirauté & chantier pour la Construction des vaisseaux de Guerre & des Fregattes"
+     }
+    ]
+   },
+   {
+    "id": "winter-palace",
+    "kind": "town",
+    "name": "Зимний дворец",
+    "px": [
+     4353,
+     3065
+    ],
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "roth-1776",
+      "page": "лист плана; «Le principaux Batimens», список на левом поле листа, № 5",
+      "flag": "S",
+      "quote": "Le Nouveau Palais d'Hiver de S. M. Imperiale"
+     }
+    ]
+   },
+   {
+    "id": "senate",
+    "kind": "town",
+    "name": "Сенат",
+    "px": [
+     3905,
+     3283
+    ],
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "roth-1776",
+      "page": "лист плана; «Le principaux Batimens», список на левом поле листа, № 8",
+      "flag": "S",
+      "quote": "Le Senat"
+     }
+    ]
+   },
+   {
+    "id": "peter-monument-square",
+    "kind": "town",
+    "name": "Площадь для конной статуи Петра I",
+    "px": [
+     3975,
+     3240
+    ],
+    "evidence": "documented",
+    "placed_extra": "в 1776 г. площадь только назначена под статую; стояла ли статуя в 1812 г., источники пакета не говорят",
+    "sources": [
+     {
+      "edition": "roth-1776",
+      "page": "лист плана; «Le principaux Batimens», список на левом поле листа, № 9",
+      "flag": "S",
+      "quote": "Place, destinée à y placer la Statue Equestre de PIERRE le grand sur un Rochér transporté de Lachta 12 Verstes de Petersbourg"
+     }
+    ]
+   },
+   {
+    "id": "isaac-church",
+    "kind": "town",
+    "name": "Исаакиевская церковь",
+    "px": [
+     4080,
+     3422
+    ],
+    "evidence": "documented",
+    "placed_extra": "в 1776 г. церковь строится; какой она была в 1812 г., источники пакета не говорят",
+    "sources": [
+     {
+      "edition": "roth-1776",
+      "page": "лист плана; «Le principaux Batimens», список на левом поле листа, № 10",
+      "flag": "S",
+      "quote": "Nouvelles Eglise d'Isaac que fait bâtir l'Imperatrice"
+     }
+    ]
+   },
+   {
+    "id": "kazan-church",
+    "kind": "town",
+    "name": "Церковь Казанской Божией Матери",
+    "px": [
+     4659,
+     3444
+    ],
+    "evidence": "documented",
+    "placed_extra": "место — по плану 1776 г.; каким было здание в 1812 г., источники пакета не говорят",
+    "sources": [
+     {
+      "edition": "roth-1776",
+      "page": "лист плана; «Le principaux Batimens», список на левом поле листа, № 19",
+      "flag": "S",
+      "quote": "Eglise Grecque de la St. Vierge Marie de Kasan"
+     },
+     {
+      "edition": "stael-dix-annees",
+      "page": "265 электронного издания",
+      "flag": "S",
+      "note": "«l’église de Notre-Dame de Kazan» — сюда Кутузов идёт молиться перед отъездом к армии"
+     }
+    ]
+   },
+   {
+    "id": "stone-shops",
+    "kind": "town",
+    "name": "Новые каменные лавки для купцов",
+    "px": [
+     4873,
+     3525
+    ],
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "roth-1776",
+      "page": "лист плана; «Le principaux Batimens», список на левом поле листа, № 23",
+      "flag": "S",
+      "quote": "Nouvelles Boutiques de pierre pour les Marchands"
+     }
+    ]
+   }
+  ],
+  "units": [],
+  "hq": [],
+  "strengths": [],
+  "losses": [],
+  "phases": [
+   {
+    "date_ns": "1810-12-31",
+    "time": "12:00",
+    "time_label": "конец 1810 г.; день и час не названы",
+    "title": "Тариф 1810 года",
+    "text": "Континентальная система тяготит Россию. Её новый тариф вызывает неудовольствие Наполеона; он начинает готовиться к войне.",
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t3",
+      "page": "102–108",
+      "flag": "S",
+      "quote": "Континентальная система и переговоры о ней. Неудовольствие Наполеона по поводу тарифа 1810 года. Приготовления его к войне"
+     }
+    ]
+   },
+   {
+    "date_ns": "1812-04-05",
+    "time": "12:00",
+    "time_label": "24 марта (5 апреля) 1812 г.; час не назван",
+    "title": "Союз со Швецией",
+    "text": "Подписан союзный трактат России со Швецией — за три месяца до вторжения. Подписи — графа Румянцева и графа Левенгельма.",
+    "evidence": "documented",
+    "sources": [
+     {
+      "edition": "bogdanovich-alexander-t3",
+      "page": "155–161, прим. 11",
+      "flag": "S",
+      "note": "союзный трактат 24-го марта (5-го апреля) за подписью графа Румянцева и графа Левенгельма"
+     }
+    ]
+   },
+   {
+    "date_ns": "1812-08-01",
+    "time": "11:00",
+    "time_label": "август 1812 г., накануне отъезда Кутузова к армии; дня Сталь не называет",
+    "title": "Госпожа де Сталь у Кутузова",
+    "text": "Жермена де Сталь навещает Кутузова накануне его отъезда к армии: «старец с изящными манерами и живым лицом». «Не знаю, обнимала ли я победителя или мученика» (перевод редакции).",
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "stael-dix-annees",
+      "page": "264–265 электронного издания",
+      "flag": "S",
+      "quote": "J’allai le voir la veille de son départ"
+     }
+    ]
+   },
+   {
+    "date_ns": "1812-08-01",
+    "time": "12:00",
+    "time_label": "август 1812 г., перед отъездом Кутузова к армии; дня Сталь не называет",
+    "title": "Кутузов молится в Казанской церкви",
+    "text": "Перед отъездом Кутузов идёт молиться в церковь Казанской Божией Матери, и весь народ, идущий следом, кричит ему, чтобы он спас Россию (перевод редакции).",
+    "evidence": "mentioned",
+    "sources": [
+     {
+      "edition": "stael-dix-annees",
+      "page": "265 электронного издания",
+      "flag": "S",
+      "quote": "Avant de partir, le général Kutusow alla faire sa prière dans l’église de Notre-Dame de Kazan"
+     }
+    ]
+   }
+  ],
+  "method": "Это не сражение, а столица накануне войны: что решалось и что видели в Петербурге — по Богдановичу (1869) и запискам госпожи де Сталь. Главные здания — по списку и знакам плана 1776 г., привязанного к рельефу по воде Невы (±150 м); их облик и дома вдоль улиц — реконструкция. Что построено между 1776 и 1812 гг., план не показывает."
+ },
+ "tie": {
+  "plan": "roth-1776",
+  "kind": "relief",
+  "anchor_px": [
+   5109.6,
+   2513.8
+  ],
+  "anchor_ll": [
+   59.950638,
+   30.338213
+  ],
+  "scale_m_per_px": 1.8407,
+  "turn_deg": 5.215,
+  "error_m": 150,
+  "water_fit": {
+   "overlap_iou": 0.458,
+   "edge_median_m": 62,
+   "edge_p90_m": 149,
+   "edge_points": 15074,
+   "scale_bar_m_per_px": 1.8009,
+   "seeds_px": [
+    [
+     4700,
+     2650
+    ],
+    [
+     5733,
+     2517
+    ],
+    [
+     7133,
+     2633
+    ],
+    [
+     6900,
+     3800
+    ],
+    [
+     3440,
+     3360
+    ],
+    [
+     3200,
+     2400
+    ],
+    [
+     5100,
+     1840
+    ],
+    [
+     1600,
+     3920
+    ],
+    [
+     4100,
+     2350
+    ],
+    [
+     2600,
+     3900
+    ]
+   ],
+   "west_col_left_out": 110
+  },
+  "how": "план 1776 г. привязан к рельефу Copernicus по воде: Нева, её рукава и Невки, залитые на листе одним серым тоном, наложены на измеренную воду подобием — масштаб 1.841 м/пиксель (по линейке плана 1.801), поворот 5.2°; кромки воды расходятся: медиана 62 м, девять из десяти ближе 149 м; западный берег Васильевского острова и залив (намыв XX в.) в счёт не входят",
+  "placed": "по плану Петербурга 1776 г., привязанному к рельефу Copernicus по воде Невы и её рукавов: ±150 м (девять точек кромки воды из десяти; медиана 62 м)"
+ },
+ "editions_battle": {
+  "roth-1776": {
+   "source_type": "map_dataset",
+   "author_or_institution": "Х. М. Рот (Christoph Melchior Roth); экземпляр Библиотеки Конгресса",
+   "title": "Новой план столичнаго города и крепости Санктпетербурга. Nouveau plan de la ville et de la forteresse de St. Pétersbourg. 1776 (LOC 77695833)",
+   "read_url": "https://www.loc.gov/item/77695833/"
+  },
+  "bogdanovich-alexander-t3": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "М. И. Богданович",
+   "title": "История царствования императора Александра I и России в его время. Т. 3. СПб., 1869",
+   "read_url": "https://archive.org/details/istorijatsarstvovanijaimperatoraaleksand75"
+  },
+  "stael-dix-annees": {
+   "source_type": "memoir",
+   "author_or_institution": "Жермена де Сталь",
+   "title": "Dix années d’exil. Seconde partie, chap. XX. Электронное издание Institut Coppet (Париж)",
+   "read_url": "https://editions.institutcoppet.org/EL/Stael-Dix-annees.pdf"
+  }
+ },
+ "buildings": [
+  {
+   "kind": "spire",
+   "name": "Колокольня Петропавловского собора",
+   "px": [
+    4478,
+    2509
+   ],
+   "w": 16,
+   "h": 112,
+   "evidence": "reconstruction",
+   "placed": "по знаку собора (№ 2) на плане 1776 г.; высота и облик — допущение"
+  },
+  {
+   "kind": "hall",
+   "name": "Петропавловский собор",
+   "from_px": [
+    4482,
+    2508
+   ],
+   "to_px": [
+    4526,
+    2500
+   ],
+   "w": 30,
+   "h": 18,
+   "evidence": "reconstruction",
+   "placed": "по знаку собора (№ 2) на плане 1776 г.; облик — допущение"
+  },
+  {
+   "kind": "hall",
+   "name": "Адмиралтейство, главный корпус",
+   "from_px": [
+    4085,
+    3262
+   ],
+   "to_px": [
+    4255,
+    3190
+   ],
+   "w": 30,
+   "h": 16,
+   "evidence": "reconstruction",
+   "placed": "по контуру корпуса (№ 4) на плане 1776 г.; высота и облик — допущение"
+  },
+  {
+   "kind": "hall",
+   "name": "Адмиралтейство, западный корпус",
+   "from_px": [
+    4085,
+    3262
+   ],
+   "to_px": [
+    4050,
+    3200
+   ],
+   "w": 28,
+   "h": 16,
+   "evidence": "reconstruction",
+   "placed": "по контуру корпуса (№ 4) на плане 1776 г.; высота и облик — допущение"
+  },
+  {
+   "kind": "hall",
+   "name": "Адмиралтейство, восточный корпус",
+   "from_px": [
+    4255,
+    3190
+   ],
+   "to_px": [
+    4218,
+    3118
+   ],
+   "w": 28,
+   "h": 16,
+   "evidence": "reconstruction",
+   "placed": "по контуру корпуса (№ 4) на плане 1776 г.; высота и облик — допущение"
+  },
+  {
+   "kind": "spire",
+   "name": "Башня Адмиралтейства",
+   "px": [
+    4170,
+    3232
+   ],
+   "w": 18,
+   "h": 70,
+   "evidence": "reconstruction",
+   "placed": "середина главного корпуса (№ 4) на плане 1776 г.; высота и облик — допущение"
+  },
+  {
+   "kind": "hall",
+   "name": "Зимний дворец",
+   "from_px": [
+    4293,
+    3043
+   ],
+   "to_px": [
+    4370,
+    3000
+   ],
+   "w": 30,
+   "h": 22,
+   "evidence": "reconstruction",
+   "placed": "по контуру дворца (№ 5) на плане 1776 г.; облик — допущение"
+  },
+  {
+   "kind": "hall",
+   "name": "Зимний дворец",
+   "from_px": [
+    4370,
+    3000
+   ],
+   "to_px": [
+    4413,
+    3063
+   ],
+   "w": 30,
+   "h": 22,
+   "evidence": "reconstruction",
+   "placed": "по контуру дворца (№ 5) на плане 1776 г.; облик — допущение"
+  },
+  {
+   "kind": "hall",
+   "name": "Зимний дворец",
+   "from_px": [
+    4413,
+    3063
+   ],
+   "to_px": [
+    4340,
+    3127
+   ],
+   "w": 30,
+   "h": 22,
+   "evidence": "reconstruction",
+   "placed": "по контуру дворца (№ 5) на плане 1776 г.; облик — допущение"
+  },
+  {
+   "kind": "hall",
+   "name": "Зимний дворец",
+   "from_px": [
+    4340,
+    3127
+   ],
+   "to_px": [
+    4293,
+    3043
+   ],
+   "w": 30,
+   "h": 22,
+   "evidence": "reconstruction",
+   "placed": "по контуру дворца (№ 5) на плане 1776 г.; облик — допущение"
+  },
+  {
+   "kind": "hall",
+   "name": "Сенат",
+   "from_px": [
+    3830,
+    3300
+   ],
+   "to_px": [
+    3950,
+    3262
+   ],
+   "w": 24,
+   "h": 14,
+   "evidence": "reconstruction",
+   "placed": "по контуру здания (№ 8) на плане 1776 г.; облик — допущение"
+  },
+  {
+   "kind": "domed",
+   "name": "Исаакиевская церковь",
+   "px": [
+    4080,
+    3422
+   ],
+   "w": 40,
+   "l": 60,
+   "h": 20,
+   "yaw_from_px": [
+    [
+     4050,
+     3430
+    ],
+    [
+     4110,
+     3410
+    ]
+   ],
+   "evidence": "reconstruction",
+   "placed": "по знаку церкви (№ 10) на плане 1776 г.; какой она была в 1812 г., источники пакета не говорят — облик допущение"
+  },
+  {
+   "kind": "domed",
+   "name": "Церковь Казанской Божией Матери",
+   "px": [
+    4659,
+    3444
+   ],
+   "w": 28,
+   "l": 40,
+   "h": 14,
+   "yaw_from_px": [
+    [
+     4640,
+     3450
+    ],
+    [
+     4680,
+     3440
+    ]
+   ],
+   "evidence": "reconstruction",
+   "placed": "по знаку церкви (№ 19) на плане 1776 г.; каким было здание в 1812 г., источники пакета не говорят — облик допущение"
+  }
+ ]
+}

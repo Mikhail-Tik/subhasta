@@ -1301,7 +1301,285 @@ works' and the units' places from the plan (the plan draws the dispositions of 2
   `provenance`): built by `tools/gen_depth_1812.py` from `data/research/v49/literature_borodino.json` (V and S only); the ground draws
   the stanza in force as a captioned figure (opacity by the minute: five minutes in and out) and, in the lesson, as the lesson's line.
 
-## 43. ON VIEW (15 December 2026)
+
+## 43. v52: one terrain library for every ground; Smolensk from its plans; Moscow's fire by the day (6 December 2026)
+
+- `tools/terrain_dem.py`: `read_geotiff()` — TIFF/BigTIFF, either byte order, strips or tiles, none/LZW/deflate, predictors 1–3,
+  float or integer samples; the grid's points from ModelPixelScale, ModelTiepoint and the raster type (pixel-is-area moved half a step);
+  `cut_box()` by BBOX; `build(cfg)` runs `terrain_borodino.py`'s own `water`, `cover`, `take_off`, `streams`, `trace` (loaded from the
+  file), a through-river as the least-cost way between two edges (`river_way`, `river_band`), writes `<id>-ground.json`,
+  `<id>-streams.json` and merges its manifest entry (Borodino first; `terrain_borodino.py` merges too). Checked on the N55 E035 tile:
+  the whole tile and cut-outs in four TIFF flavours give Borodino's sha256 for heights, marks and files.
+- `tools/gen_depth_1812.py`: a v52 register with `plans`, `tie` and `battle` (features, units, phases, hq, strengths, losses, air in plan
+  pixels with sources) becomes a `TacticalBattle` through the tie and replaces the v40 record of the same id.
+- `tools/gen_lessons_1812.py`: reads `v52/moscow_1812.json` (fire records, their editions, a route lesson) after v51.
+- `globe/field.ts`: a `town` feature drawn by its outline is a wall (dark line with crenellation dashes).
+
+## 44. The battle's film on the ground and the doors into the film (6 December 2026)
+
+The owner, 6 December: «Непонятно, где у нас дремлет весь наш функционал… где всё наше кино… мы сначала попадаем на улицы,
+смотрим, что там происходит в этот конкретный момент.» The ground at 1:1 now plays its battle as a film, and the globe says on
+its first screen that the page is a film.
+
+- `field3d/cut.ts` — the cutting list, made once from the package: a scene for every phase of `battle.phases`, in the order of
+  their hours. A phase's place is the heaviest cluster of what it names (a place or a commander in its title weighs most; a
+  place early in its text more than one named in passing; a headquarters only while it stands; else the units recorded at its
+  hour). Names are matched in any case by `namePattern` (a stem and an ending that begins with a vowel: «Утица» finds «Утицу»,
+  not «Утицкого»). An attack a record ends in (`paceAlong` of core/battle.ts) goes to the phase that names its unit or a place
+  by its end, at or before its arrival; that scene opens ten minutes before the arrival. Shots: the wide view of the place
+  (the invader crossing the frame left to right: the axis from the two armies' middles), a man's eye at the unit the attack
+  comes at (inside its work behind the face that looks at the enemy, over its guns' crews; else behind its first line), the
+  track behind one column of the first line or beside a squadron (`slots`: the parts' `ox` from army.ts), the headquarters
+  (the post on the top of its rise, out of the trees by it, at the lowest of 6/14/22/32 m that sees the place over the relief
+  and the drawn trees — a post that sees nothing gives no shot). Two nights between phases (5–7 September, 20:30–00:45) are
+  crossed in the dark (3.6 s). Seconds a scene: the reading of its title and text at ~16 characters a second (6.5–15 s), a
+  track 12–13 s, a flight's own time added where it is long. The pace is a table of seconds a minute (0.1 min), smoothed in
+  the log where shots meet; the night runs 1/0.3 faster (the sun 12° under the horizon); a track spends 70 % of its seconds
+  on the last run or the charge (×6–×12 there, ×100–×700 over quiet hours). Flights: `damp` (the critically damped step with
+  a cubic that lands it at rest), the eye on a Bézier that rises with the distance; 1.8–5 s. The eye is kept over the ground
+  by a soft floor: 1.2 m, 3.7 m within 10 m of a rampart's trace, 8.5 m over a village's street, 30 m by a church, over the
+  heads of any body of men (`bodiesOf`: the crowd's rows as boxes by formation).
+- `field3d/director.ts` — the runtime: «фильм» in the ground's bar of time (`.cg-g-film`) or `FieldView.setFilm(true, 'start')`;
+  `steer()` takes the director's pose while it directs and `rate(m)` while the clock runs (pause, space, the remote work as
+  before). A jump of the clock is eased in over 0.9 s, then the frame is the minute's own. A drag, the wheel or the walking keys
+  take the camera (the film waits, paused; ▶ gives it back). Two black bands, the hour and the shot in the corner, one line of
+  the story (the phase's title and text, its hour as the source says it, the source), the run of the film with a tick a
+  phase. The narrator reads the scene on the screen (`Narrator.film`). Paused: «В это же время» on the battle's day.
+- Globe: `ui/entry.ts` — «Смотреть фильм» under the chapter's title at the film's beginning and end (flies to t = 0 and plays);
+  in a chapter whose battle has a measured ground, «На землю 1:1 — фильм боя» (`#film-<battle>` does the same from a link).
+  `tools/measure.mjs` counts the doors in the titles' share.
+- The room's day follows the battle's clock (main.ts `syncDay`); `Room` reads the date as the day's whole part (it read the
+  next date for afternoon hours) and redraws the day page when the date changes. `Trees` lists its trees by 140 m squares of
+  the eye's place, not by where the eye last stopped. The permanent link is rewritten at most twice a second.
+- Checks: 68 tests (6 new: the cut covers every phase in order, the camera is a function of the minute, never under the floor,
+  no jump frame by frame at the film's pace, the damped curve at rest at both ends). Page 2078 KB; ground frames in the film
+  16–24 draw calls. Open: a frame reached by a jump can differ in a few pixels from the played one where a battalion sits at
+  the crowd's level-of-detail threshold (crowd.ts keeps the detail a unit had on the way in).
+
+## 45. v53: the live army — drill stages, walked formations, rounded figures, the fallen (6–7 December 2026)
+
+- `chrono/src/core/battle.ts` — `DRILL`, `legPlan`, `paceAlong`: a leg between two records is cut into stages; `unitsAt` gives the
+  stage, the metres walked and the gait. Arrival at a record's minute is unchanged.
+- `chrono/src/field3d/crowd.ts` — one float-texture row a unit (8 texels), one instance a man. The vertex shaders find each man's
+  place (`slot`, an officer's `oslot`), walk him from the old formation to the new, solve his legs (`ik2`, `foot`), carry the
+  musket or the sword, move the horse by its gait. Detail by distance to the unit's nearest man, within budgets (hero 450, near
+  1600, mid 6000, sprites 160 000, then blocks), chosen afresh every frame. `roomFor()` works round three.js caching an instanced
+  geometry's largest count.
+- `chrono/src/field3d/drill.ts` — the same places on the CPU (`slotOf`), for the fallen and for inspection. Keep it in step with `slot()`.
+- `chrono/src/field3d/losses.ts` — exposure by the minute → fall times per part, under the side's ceiling.
+- `chrono/src/field3d/army.ts` — plans, poses by stage, skirmishers, volleys and guns, `ARMY_NOTES`, `ledgerNotes()`, `inspect()`.
+- `chrono/src/field3d/geometry.ts` — `Builder` and the exported part builders (`manLegs`, `manTrunk`, `manArms`, `manHead`,
+  `headgear`, `musket`, `sword`, `officer`, `horseBody`, `rider`, `gun`); palette parts `P` (20 columns).
+- `chrono/src/field3d/view.ts` — hooks only: the card's notes, trails by the minute, quality budgets, `.cg-g-inspect` on pause.
+- `chrono/tools/measure.mjs` — the row «the ground: a second jumped to = played to».
+
+## 45. v53: the men themselves — looks from the sources, figures at the headquarters, medallions and the person's card (7 December 2026)
+
+- Register `data/research/v53/persons_figures.json` → `tools/gen_depth_1812.py` (`cite53`, `stops53`, `look53`): new people, further stops,
+  `figure` and `realm`. The first source of a line is its provenance; the others are named in its citation.
+- Schema 2.4, a proposal: `Person.figure` (`drawing: UniformDrawing`, `over`, `sash`, `stars`, `carried`, `hair`, `build`, `horse`,
+  `postures[]` and `suite[]` by a battle's hours, `parts[]` with evidence and provenance) and `Person.realm` (title, realm, seat).
+  `core/validate.ts`: a colour needs a part with the source's words, a mounted posture a described horse, hours and battle must exist.
+- `field3d/persons.ts`: `lookOf()` maps a figure to colours by part (null → hatched, as uniforms without a plate); `manOnFoot()` and
+  `horseAndMan()` put a figure together from geometry.ts's exported pieces (legs, arms, the hero horse, the rider) and their own
+  (trunk without kit, redingote, bicorne en bataille with cockade, forage cap, sash, star, nagaika, stool, a head of rounded pieces);
+  poses are baked per bone on the CPU; every figure's hours are a vertex attribute and the shader folds away those not there; a head's
+  turn, a horse's nod and tail are functions of `uTime`. `Persons.at(minutes)`, `Persons.summary(who, minutes)`. Hook in `view.ts`:
+  construction after the trees, names of the suite within 120 m, the summary in the headquarters' pick card.
+- `globe/figures.ts` + `globe/personcard.ts`: a person with `realm` is marked from any height by a cameo drawn from his `figure`
+  (`cameo()`), scaled by the camera's distance, at his stop of the day or at the seat (class `cg-fig-seat`); a person's mark opens
+  `PersonCard` (today by record, the chronicle and headquarters of the day, role, look part by part, portrait record), which follows
+  the film's day and opens the room's page.
+
+## 45. v53: «Тактика сверху» — the tactics of a battle read off its records (7 December 2026)
+
+- `core/tactics.ts` — `readTactics(battle, ix)`: pure, no state. `moves` (unit, kind, from/to, start/end minute, the record, its
+  number in the order of the hours, its phase, the terms a source names), `stands` (a formation named for a unit that stands),
+  `lines` (each side's first places up to an hour after the first attack, and the last records of units recorded later; joined
+  along the front, broken where two neighbours are over 3 km apart), `sides` (chiefs from the headquarters' records, plans, moves,
+  terms, strengths, losses), `phases` (without plans and outcome), `outcome`. A move's phase is the one naming its commander
+  while it moves, else the last begun by its arrival. Terms come from a fixed list of words (columns, line, square, skirmishers,
+  grand battery, cavalry in mass, turning move, flank, bayonet; old orthography included) searched only inside the quotation of
+  the record's citation or the text of the phase that names the commander. No schema change: plans and outcome are `BattlePhase`
+  records titled «Замысел …» / «Итог …»; whose plan it is, is read from the commander named in the title.
+- `globe/tactics.ts` — `tacticsSvg(tactics, {project, colour, minutes, focus})`: one drawing for any projection. The plan
+  (`globe/field.ts`) draws it when `planTactics.on`, and then leaves out each unit's own trail, next-step arrow and name.
+  `field3d/tactics.ts` — `GroundTactics` projects the same marks from the relief through the ground's camera;
+  `FieldView.setTactics(on)` stops the film, keeps the rig at pitch 89.6°, bearing 0 over the field's middle (a drag pans),
+  and gives the camera back on closing.
+- `ui/tactics.ts` — `mountTactics(host, ix, {layer, focus, seek})` → `{element, open, available, set, toggle, update, sheet,
+  dispose}`. One page at a time: the summary (who, when, where, strengths, the outcome with its source), then «Замысел», «Ход»
+  (a phase picked moves the battle's clock and lights its arrows), «Сравнение» (formation, technique, strengths, losses side by
+  side, each line with edition, page and flag). `sheet()` returns the object a `Dock.add()` takes and puts the panel's own
+  button away.
+- Data: `tools/reg_v53.py` (the vocabulary) and `tools/reg_v53_<battle>.py` write `data/research/v53/*.json` in the v52 shape;
+  `tools/gen_depth_1812.py` reads v53 after v52 and merges `plans_1812.json`'s phases into battles already in the package.
+- Checks: 73 tests (5 new in `tests/tactics.test.ts`); page 2.3 MB of 2.5.
+
+## 46. v54: the assembly on the dock; the battles beside the page (7 December 2026)
+
+- **One frame for every panel.** `chrono/src/ui/dock.ts` owns the strip of tabs and the single sheet. A feature hands it a `Sheet`
+  (`id, label, short, panel, shown(), more(), order, transient`) and never positions itself: «Тактика» (`tactics.sheet()`), «Связи»
+  (`mountLinks(..., { launcher: false })`), the ground's «Вид и слои», «Урок», the picked record. Cards that live outside the sheet
+  (`.cg-g-inspect`, `.cg-person-card`) are dressed and closed by the dock as sheets (`OUTSIDE` selector, `cg-close` event).
+- **The page's cartridge is split.** `data/eras/page.ts` lists `PAGE_CARTRIDGES`: the cartridge without its heavy part plus
+  `rest: { battles: 'field/1812-battles.json' }`. `main.ts` fetches the rest beside the page, then starts; `tools/pack.mjs` writes
+  the file. No request leaves the build (section 9). Tests and tools import the whole cartridge from `data/eras/1812/index.ts`.
+- **The picture's centre.** The ground's camera offsets its view by what the sheet and strips cover (`inset()`), gliding; in
+  «Только поле» it snaps to zero, so the frame stays a function of time alone (the determinism row of `tools/measure.mjs`).
+- **Near the ground on the globe.** Ribbons: `scale = clamp(distanceKm / 1500, 0.006, 1.4)`; exposure × `1 + 0.75·smoothstep(500, 60, km)`.
+
+## 47. v57: the light, the air, the materials and the town's film (8 December 2026)
+
+- `field3d/common.ts` — `airOf(sun, weather)`: colour ramps by the sun's height (keys in degrees, eased): the sun, the sky's and
+  the ground's light, the dome's top, the horizon towards the sun (`horizon`) and away from it (`anti`), the near air (`fog`) and
+  the far air (`far`), `night`. `Weather` — smoke, haze, rain from `core/air.ts`, `fire` from the town's seats. The dome mixes
+  `anti`→`horizon` by azimuth (narrow and warm towards a low sun) and draws a fire's glow on the low sky in its direction.
+  `AIR_GLSL` adds `uFarAir`, `uFire` (x, z, radius, strength), `uFireAir`: the distance's air goes to `far` away from the sun and
+  `fog` towards it (`0.18x + 0.8x²`, x = density × distance); `fireAir` adds the glow of the smoke over a fire along the ray.
+- `field3d/post.ts` — the print: soft contrast, chroma over 0.25 compressed by half, a lazurite/gold split tone, blacks lifted to
+  #07090D after the vignette; `exposure` set by the view (night ×1.7); the rays (`RAYS_FS`, 32 taps towards the sun's screen
+  place at a quarter of the resolution, only when `raysOn` — the top tier — and the view's `sun.k` > 0).
+- `field3d/materials.ts` — `LAND_MATERIAL_GLSL` (`landMaterial`, `skyIn`, `riverWater`; `uRiver` from the manifest's method),
+  `SURFACE_GLSL` (`weathered`, `matt`): hooked into `ground.ts` and `works.ts` by a line each.
+- `field3d/rain.ts` — 5 200 streaks in a 90 m tile round the eye, one draw call, drawn while `airNow.rain` > 0.02.
+- `field3d/cut.ts` — `Reel`: scenes, shots, `finish()` (dark holds, flights, pace, leads), `pace`, `rate`, `timeAt`, `minuteAt`,
+  `shotAt`, `sceneAt`, `pose`, `keep`, `dark`; `flightMax`; a dark passage crosses between 24 % and 76 % of its seconds.
+  `CutScene.air` — a scene carried by a span of the air (the director shows the span's text, timing and first source).
+- `field3d/citycut.ts` — `CityCut extends Reel`; `builtFrom()` — the works' triangles to a 3 m height grid (streets are where
+  nothing over 0.6 m stands; the eye keeps over roofs and walls' walks); `fireGlow()`; shots `wide`, `street`, `wall`,
+  `panorama`; a phase naming a far place first opens there (`alt`); words of a height («с холма») take the panorama unnamed.
+  `FieldView.setFilm` builds it where the plan lays masonry; `Director` takes `cut` and `title`.
+- Globe: `EARTH_FRAG` terminator `smoothstep(-.22, .42)`, `AIR_FRAG` limb `pow(…, 2.3)`; `ribbons.ts` `hair` factor
+  (1 → 0.05 from 700 to 120 km) with a sub-pixel `uPad`; relief exposure lift ×2.05 under 60 km (from 900 km); `shell.ts` titles'
+  opacity eased and `--cg-in` lifting `.cg-title`/`.cg-cap` by up to half a rem.
+
+
+## 45. v57: a town one walks in; «тогда» at its places (8 December 2026)
+
+- `tools/blocks_moscow.py <scan>` / `tools/blocks_smolensk.py <scan>`: the plan's quarters (outline in scan pixels, the edges that face
+  a street as a string of 0/1), the streets' paper (one-bit PNG of the scan's window), the hatched rows (Moscow), the streets as lines
+  (Smolensk). Each checks the scan's sha256 against the register. `tools/plan_*.py` lay them through the tie into the plan file's
+  `city` (`blocks`, `rows`, `lanes`, `town`, `streets`, `squares`, `views`, `editions`, `paving` {file, rect}) and write the paving
+  raster in the ground's own frame (r street, g square, b inside a quarter).
+- `field3d/city.ts` — `City(g, plan.city, plan.masonry, worksMaterial, shared)`: one indexed mesh (bytes for normals and colours, the
+  works material's kinds), houses by `rnd(quarter, edge, lot)`; `collide(x, z, r)` against a 24-m grid of footprints, circles and wall
+  strips (no strip within 11 m of a gate tower); `pick(origin, dir)` marches the ray 0.8 m at a time; `place(x, z)` names a street or
+  square. `buildWater(g, shared)`: the river as one sheet (5 × 5 under each cell of the grid). Tests: `tests/city.test.ts`.
+- `field3d/view.ts`: the walk is held by `City.collide` (an eye over 4 m — a belfry — is not); a single touch on the town opens its card
+  after 330 ms unless a second touch makes it a double; `visitView()` stands at an archive sheet's point and shows `.cg-g-then`.
+
+## 48. v58: the landmarks and the sun's shadows (8 December 2026)
+
+- `field3d/landmarks.ts` — `Builder` (position, smooth normal, colour, kind — the works' attributes): `lathe` (smooth round its
+  axis, each band its own slope, a paint by face and band for the heads' patterns), `box`, `onion`, `helm`, `tent` (ribs,
+  dormers), `arches`, `kokoshniks`, `zakomaras`, `pilasters`, `windows`, `clocks`, `cross`, `finial`. `HEROES` by name;
+  `isLandmark` (works.ts skips them), `landmarkNote` (the card's «Облик в 1812 г.», view.ts showCityCard), `buildLandmarks(g,
+  masonry)` (one geometry; view.ts adds it with the works' material, layer 1). `PETERSBURG` names two models.
+- `field3d/sunshadow.ts` — `SunShadow`: a 2048² depth target, an orthographic camera along the sun over a square (75 m at a man's
+  height ahead of him, up to 700 m round the look point from the air), snapped to texels; during the pass the eye uniform stands
+  on the sun's side (the trees turn to it, their fade radius lifted) and the shadow sampler reads a 1×1 stand-in. AIR_GLSL:
+  `uSunShadow`, `uSunShadowMat`, `uSunShadowK`, `sunShadow(p)`; used in `matt()`, the trees, the grass, the figures, and the
+  land (`#define landMaterial(...) landMaterialLit(..., lit)` in LAND_MATERIAL_GLSL). `contactTexture(built)` — footprints
+  blurred into an R8 texture, `uContact*` on the land. `builtFrom` now spans the drawn box only.
+
+## 48. v58: the horizon and Petersburg (8 December 2026)
+
+- `tools/horizon.py` → `field/<id>-far.json` beside each ground: `{near, far}` grids (rows × cols, north/west/step in degrees), `base`,
+  packed uint16 (14 bits height in 0.5 m over `base`, 2 bits class: 0 land, 1 wood, 2 water, 3 town), `source`, `classes`, `note`.
+  `field3d/horizon.ts`: `readFar(raw)`, `sample(f, lat, lng)` (near grid first, then far), `new Horizon(ground, far, terrainUniforms)`
+  — one mesh (`aSeam` = offset from the square, fade; `aClass` = wood, water, town) with its own shader that reuses LAND_GLSL,
+  LAND_MATERIAL_GLSL and AIR_GLSL; `view.ts` loads it with the ground and falls back to `g.sides()` when the file is missing.
+- Petersburg: `tools/terrain_petersburg.py` → `tools/tie_petersburg.py <jp2> --write` (tie in the register) →
+  `tools/blocks_petersburg.py <jp2> --write` → `tools/plan_petersburg.py` → `tools/gen_depth_1812.py` (reads `data/research/v57/*_1812.json`
+  like v52). The register's `buildings` take `from_px`/`to_px` (a hall along its axis) or `px` + `yaw_from_px`; the plan file is the
+  same shape as Moscow's. `works.ts` kinds: `spire` (square shaft in tiers, cupola, gilt needle to `h`), `domed` (body, drum, low dome,
+  lantern).
+
+## 49. v59: the houses by the sheets, the near detail, the fire on the houses (8 December 2026)
+
+- `city.ts` `layout(L, st, seed)` — a stone front by the «Собрание фасадов» (1809): 'long', 'gate', 'small', 'pediment', 'plain';
+  `stoneHouse` and `stoneDetail` share it. `mezzanineHouse` — a wooden house with a mezzanine (reconstruction).
+- The near detail: `City.job(x, z, f)` files a house's detail builder in its 120 m tile; `City.near3d(eye)` builds a tile once when
+  the eye comes within 150 m (and the eye is under 260 m up) and shows only those tiles. Builders: `frameAt`, `drainpipe`,
+  `stoneDetail` (frames, risalits' pediments, rustication, quoins, cornice blocks; for a plain far house a front of windows),
+  `woodDetail` (shutters, woodpile, well, cart), `manorDetail`, `awning`.
+- The fire: `Geo.ctx` → attribute `aBurn` (catch minute, floor, height, wood); `cityMaterial` (the works' surfaces and light from
+  materials.ts, double-sided) sags and chars wood, soots stone, drops roofs, glows embers by `uMinute` (`City.setMinute`). The
+  minute a house catches: `burnAt` over the plan's blaze seats. blaze.ts fades its glow and flames near the eye.
+- `City.streetEye(id)` — the point on a street's line with houses nearest on both hands and the longest free way ahead.
+
+## 50. v60: the world on demand — a light first screen, the rest beside the page (8 December 2026)
+
+- **The page is the engine.** `docs/chrono/index.html` (2 KB) names one script and one stylesheet in `assets/`; Rolldown's
+  `codeSplitting` puts every module the first screen runs into that script, and `import()` brings the rest with its own styles
+  (`cssCodeSplit`): `field3d/view` (the ground's engine), `ui/tactics`, `ui/links`, `ui/pause`, `ui/finds` (after the first frame),
+  `field3d/bench`. `readGrounds` lives in `field3d/manifest.ts` so the first screen does not import the ground's engine.
+- **The cartridge in a core and shelves.** `core/shelves.ts` (`cutCartridge`, `inventoryOf`, `putShelf`) is the one definition of
+  the cut; `vite.config.ts` runs it through Vite's module runner at build and writes `era/<id>/core|<shelf>.<hash>.json`; the page
+  learns the files from `virtual:chrono-eras`. `core/load.ts` `openEra(core, read)` gives an index whose maps are filled in place
+  when `need(…)` brings a shelf; the inventory (`roster`, `events`, `fields`, `gridOf`) is whole from the core. A view that reads
+  records asks for its shelves first and shows one line meanwhile (`shell.wait`, `.cg-r-wait`, `.cg-c-wait`, `.cg-pc-wait`).
+- **The world's own layers** are files too: `world/rivers.<hash>.json` (`globe/riverpack.ts`).
+- **Grids of a ground** are PNG grid files: rows = byte planes of the layers, header in iTXt; heights as zig-zagged planar
+  differences. `field3d/gridfile.ts` inflates with `DecompressionStream`; integers only, so the land and every frame are unchanged.
+- **The budgets** (`tools/measure.mjs`): the first screen (page + whatever is asked for before `__chrono.firstFrame`, pictures of
+  the relief apart) ≤ 1500 KB, each part ≤ 1000 KB, the preview ≤ 200 files; the Moscow ground view is printed for the record.
+
+## 51. v60: scenes after paintings (8–9 December 2026)
+
+- **The layer, not the schema.** A scene is a record of `field/scenes-<eraId>.json` beside the page (`core/scenes.ts`), written by
+  `tools/gen_scenes_1812.py` from the register `data/research/v60/scenes_1812.json`; its painting is an archive sheet of the
+  cartridge (schema 2.3), so the cartridge's schema is unchanged. The generator resolves every reference — `pkg` (a battle's
+  feature, unit, phase or headquarters, a fire record, a chronicle event) to the package's own provenance, `ed` to an edition of the
+  register with its page — and stops on a missing record, a missing file or a file over 300 KB.
+- **The stage.** `field3d/scene.ts` `SceneStage` places the sheet's groups in metres east and north of an anchor (a feature's point,
+  or a street's best eye with the street ahead), at deterministic places in each group's ellipse, pushed out of the houses; figures
+  are posed from the army's builders (`geometry.ts`) by bone matrices, coloured from the package's plates or hatched where no source
+  names the colour; one mesh of figures, one of shadows, one of instanced smoke — three draw calls. Motion (a head, a horse's nod, the
+  charge's bob, the smoke) reads the ground's clock (`uTime`); `at(minute)` shows the people within 30 minutes of the scene's minute,
+  so a frame stays a function of the clock.
+- **The view.** `FieldView.lookFrom` (the artist's eye, bearing, tilt and lens through the walk rig's easing), `orbitAt`, `lens`, `hold`
+  (the clock held at the painting's minute). A scene without a ground opens its painting over the globe; the film goes to the scene's
+  day where the film reaches it, the free camera to its place.
+- **The sheet** (`ui/scene.ts`): presentation first — title, day, two lines, the people, four doors; the painting with author, year,
+  collection and terms; «Что верно, а что — нет» with a verdict (как в документах / расходится / только у художника / наше
+  допущение), the evidence label and who says so; the edition, the page, the call number and the marks under «Источник».
+- **Main scenes of a person** (`globe/personcard.ts`): the painted scenes, then the film's moments — chronicle events of a fight, a
+  treaty or a decision whose `personIds` name him or whose sides' commanders do (a sovereign by name and number, anyone else by
+  surname, with initials where two share it).
+
+## 52. v63: the yards; Paris on the ground, two moments on one file (9 December 2026)
+
+- **Yards** (`city.ts` `buildYards`, after every house): each lot (`YardLot`) runs from its house into the quarter to the quarter's middle
+  (ray-cast against the quarter's outline; no deeper than 60 m, a manor's 90). By the lot's kind and a fixed seed: a wing and services
+  behind a stone house, a shed (and a bath) behind a wooden one, a store behind shops, service wings behind a manor; fences on the lot's
+  side and back. A stone quarter's deep middle gets court blocks in jittered rows; other deep middles are orchards. `City.yardMask`
+  (RGBA 1024² over the paving's rectangle: r trodden yard, g beds, b orchard, a the lot's direction) → `uYard` in ground.ts;
+  `cover.setGardens` → fruit trees (trees.ts, kind 4) only inside orchards.
+- **Two moments on one file.** `readPlan(raw, g, on)` keeps only what stood on the ISO day `on` (`since`, `until` on walls, towers,
+  buildings, castles); view.ts passes the battle's date. Paris: the battle `bastille` (14 July 1789, chapter «Корни») and `paris`
+  (30–31 March 1814, chapter «Париж») share `paris-ground.png` and `paris-plan1812.json`.
+- **A castle** (`Masonry.castles`, works.ts): towers (lathes from the moat's floor), curtains to their height round open courts
+  (`ShapeUtils.triangulateShape`, the body set out so the courts lie inside), the dry moat (its floor; `castleCut` → `uCut*`: the land
+  is discarded over moat-less-body), the outer wall from the floor up past the street, the bastion with its garden, the drawbridge
+  (raised). city.ts adds the moat and the bastion as solids (no house, no walk) with the castle's card.
+- **Paris houses**: `CityLayer.style = 'paris'` — every lot a stone house 7.5–16 m wide, wall to wall in a close-built quarter, 4–5
+  storeys there and 2–4 in a quarter of gardens (`parisHouse`: shops or a carriage gate, tall windows, a balcony now and then, cornice,
+  `mansard` of slate or old tile with dormers, a stack on the party wall; far out the body, the mansard and dark bands); stone walls for
+  fences; the yards in the Paris palette. `CityLayer.heart` + `nearRadius`: where the houses are drawn whole (the Bastille, 600 m).
+- Paris tools: `tools/terrain_paris.py` → `tools/tie_paris.py` (de Fer 1705, LOC 2001620493, by the Seine: 0.995 m/px, turn −27.9°,
+  ±70 m) → `tools/blocks_paris.py <jp2> --write` (the engraving's quarters: stipple and hatch inside outlines, streets as the sheet's
+  clean paper with the names lifted off; today's water, the castle's moat and bastion with 30 m round them and three open grounds kept out; quarters cut by a box of the sheet dropped; 472 quarters) →
+  `tools/plan_paris.py` (the castle from the plan of 1789 laid on the sheet of 1705, buildings with `since`/`until`, the town, the
+  paving `paris-city1705.png` — the streets' paper, open ground within 15 m of a quarter, 40 m round the castle and the register's two
+  streets to it, the anchors of the scene «Взятие Бастилии» in the manifest entry `bastille`) → `tools/gen_depth_1812.py`
+  (reads `data/research/v63/*.json`). The manifest's `anchors` (entry `bastille`: the castle; entry `paris`: the places of 1814)
+  are written by `plan_paris.py`; `terrain_dem.merge_manifest` keeps them (and `files.life`) when a ground is surveyed again.
+- **A ground's life by its manifest**: `GroundManifest.files.life` (optional) names the streets' life file (`tools/gen_life_1812.py`
+  writes it for Moscow); view.ts asks for it only then — a ground without one asks for nothing.
+
+## 53. ON VIEW (15 December 2026)
 
 - `src/data_onview.js` holds two independent sources per confirmed record. Each sale carries the amount in whole
   units of its original currency, including buyer’s premium. A null `show` means that a public display after the sale

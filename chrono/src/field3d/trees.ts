@@ -117,7 +117,7 @@ void main() {
   vec3 bark = k > 1.5 && k < 2.5 ? mix(vec3(0.86, 0.85, 0.80), vec3(0.12, 0.11, 0.10), step(0.72, n2(vec2(x * 40.0, y * 70.0 + s * 9.0))))
             : k > 0.5 && k < 1.5 ? mix(vec3(0.33, 0.24, 0.17), vec3(0.62, 0.38, 0.22), smoothstep(0.3, 0.55, y)) : vec3(0.27, 0.24, 0.21);
   vec3 base = crown > 0.5 ? leaf : bark;
-  float lit = sunlit(vW.xz);
+  float lit = sunlit(vW.xz) * sunShadow(vW + uSun * 2.5);
   float sun = max(dot(n, uSun), 0.0);
   /* the low sun through the crown's edge, when the eye looks towards it */
   float through = pow(max(dot(-vTo, uSun), 0.0), 4.0) * (1.0 - clump) * crown * 0.8;
@@ -155,18 +155,21 @@ export class Trees {
   /** Sets how far from the eye trees stand as trees (the land raises the canopy beyond); lists them again. */
   setRadius(r: number): void { this.radius = r; this.uniforms.uTreeR!.value = r; this.at.set(1e9, 1e9); }
 
-  /** Lists the trees round the eye again when it has moved far enough. */
+  /** Lists the trees round the eye again when it crosses into another square of 140 m: the list is the square's, so the same
+   *  place of the eye always stands among the same trees, however the camera came there (a film rewound shows the same frame). */
   update(eye: THREE.Vector3): void {
     const g = this.g, c = this.cover, R = this.radius + 120;
-    if (Math.hypot(eye.x - this.at.x, eye.z - this.at.y) < 140) return;
-    this.at.set(eye.x, eye.z);
+    const ax = Math.round(eye.x / 140) * 140, az = Math.round(eye.z / 140) * 140;
+    if (ax === this.at.x && az === this.at.y) return;
+    this.at.set(ax, az);
+    const at = { x: ax, z: az };
     const out: number[] = [];
-    const i0 = Math.max(1, Math.floor((eye.x - R - g.x0) / g.dx)), i1 = Math.min(g.cols - 2, Math.ceil((eye.x + R - g.x0) / g.dx));
-    const j0 = Math.max(1, Math.floor((eye.z - R - g.z0) / g.dz)), j1 = Math.min(g.rows - 2, Math.ceil((eye.z + R - g.z0) / g.dz));
+    const i0 = Math.max(1, Math.floor((at.x - R - g.x0) / g.dx)), i1 = Math.min(g.cols - 2, Math.ceil((at.x + R - g.x0) / g.dx));
+    const j0 = Math.max(1, Math.floor((at.z - R - g.z0) / g.dz)), j1 = Math.min(g.rows - 2, Math.ceil((at.z + R - g.z0) / g.dz));
     const cell = g.dx * g.dz;
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
       const k = j * g.cols + i, cx = g.x0 + i * g.dx, cz = g.z0 + j * g.dz;
-      if (Math.hypot(cx - eye.x, cz - eye.z) > R) continue;
+      if (Math.hypot(cx - at.x, cz - at.z) > R) continue;
       const w = c.wood[k]!, sh = c.shrub[k]! * (1 - w), y = c.yard[k]!, m = c.meadow[k]! * (1 - w);
       /* trees in a wood about 6.5 m apart; bushes on the slopes; a few trees by the yards and the brooks */
       const nWood = w > 0.3 ? Math.round(Math.min(1, (w - 0.3) / 0.5) * (cell / 42)) : 0;
@@ -176,7 +179,9 @@ export class Trees {
       const nYoung = sh > 0.55 && thicket > 0.78 && y < 0.3 ? Math.round((thicket - 0.7) * 14 * sh) : 0;
       const nYard = hash(i, j * 3.1) < y * 0.45 ? 1 : 0;
       const nBrook = hash(i * 1.7, j) < m * 0.06 ? 1 : 0;
-      const total = nWood + nBush + nYoung + nYard + nBrook;
+      /* a town's orchard behind its houses (City.yardMask): two to four fruit trees a cell, low and round */
+      const gd = c.garden ? c.garden[k]! : 0, nGarden = gd > 0.5 ? 2 + Math.floor(hash(i * 2.3, j * 1.13) * 3) : 0;
+      const total = nWood + nBush + nYoung + nYard + nBrook + nGarden;
       if (!total) continue;
       const side = Math.ceil(Math.sqrt(Math.max(nWood, 1)));
       for (let t = 0; t < total; t++) {
@@ -190,6 +195,7 @@ export class Trees {
           height = [22, 24, 19, 21, 17][kind]! * (0.72 + 0.5 * hash(t, k * 0.11));
         } else if (t < nWood + nBush) { kind = 5; height = 2.4 + 2.8 * r3; }
         else if (t < nWood + nBush + nYoung) { kind = r3 < 0.65 ? 2 : 3; height = 6 + 5 * r3; }
+        else if (t >= total - nGarden) { if (!c.inOrchard(x, z)) continue; kind = 4; height = 5 + 3 * r3; }
         else { kind = r3 < 0.6 ? 2 : 5; height = kind === 2 ? 12 + 8 * r3 : 5 + 4 * r3; }
         out.push(x, z, height, kind + 0.01 + hash(k * 3.3, t) * 0.98);
       }
@@ -258,8 +264,14 @@ uniform vec4 uHRect;
 ${LIGHT_GLSL}
 varying vec3 vW; varying vec3 vC; varying float vT;
 void main() {
-  float lit = sunlit(vW.xz);
-  vec3 col = vC * (mix(uGround, uSky, 0.6) * (0.55 + 0.45 * vT) + uSunColour * (0.35 + 0.45 * vT) * lit);
+  float lit = sunlit(vW.xz) * sunShadow(vW + vec3(0.0, 0.2, 0.0));
+  /* no two tufts one paint: a little of each blade's own hue and value */
+  float hb = fract(sin(dot(floor(vW.xz * 2.7), vec2(41.3, 289.1))) * 43758.5453);
+  vec3 c = vC * mix(vec3(0.92, 0.97, 0.88), vec3(1.07, 1.02, 0.9), hb) * (0.9 + 0.2 * fract(hb * 7.1));
+  vec3 col = c * (mix(uGround, uSky, 0.6) * (0.55 + 0.45 * vT) + uSunColour * (0.35 + 0.45 * vT) * lit);
+  /* against a low sun the blades' tips glow: light through the leaf */
+  float back = pow(max(dot(normalize(vW - uEye), uSun), 0.0), 4.0) * vT * vT;
+  col += c * uSunColour * back * 0.9 * lit;
   col = inAir(col, vW, length(vW - uEye));
   gl_FragColor = vec4(col, 1.0);
 }`;
