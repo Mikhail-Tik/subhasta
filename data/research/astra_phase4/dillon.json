@@ -1,0 +1,500 @@
+{
+  "version": "1.0",
+  "module": "dillon",
+  "sources": [
+    {
+      "id": "dillon-src-life",
+      "title": "Русский музей. Диллон Мария Львовна (Мина Леонидовна)",
+      "url": "https://rusmuseumvrm.ru/reference/classifier/author/dillon_m_l/index.php?lang=ru",
+      "locator": "Биографическая справка. Обучение в Императорской Академии художеств, награда за скульптурную программу в 1888 году, модели для Каслинского завода.",
+      "access": "opened"
+    },
+    {
+      "id": "dillon-src-birds",
+      "title": "Русский музей. М. Л. Диллон. Птицы радости и печали Сирин и Алконост. Модель барельефа для Каслинского чугунного павильона",
+      "url": "https://rusmuseumvrm.ru/data/collections/sculpture/18_20/skpf-197/index.php?lang=ru",
+      "locator": "СК/ПФ-197. Паспорт предмета и строка поступления. Аннотация о переписке с архитектором, композиции среднего яруса и реставрации. В карточке дана отсылка к каталогу «Мария Диллон», СПб., 2009, с. 87.",
+      "access": "opened"
+    },
+    {
+      "id": "dillon-src-dragon",
+      "title": "Русский музей. М. Л. Диллон. Дракон. Модель декоративного фрагмента Каслинского чугунного павильона",
+      "url": "https://rusmuseumvrm.ru/data/collections/sculpture/18_20/skpf-279/index.php",
+      "locator": "СК/ПФ-279. Паспорт предмета и строка поступления. В аннотации о парных фигурах и парижском показе музей ссылается на каталог «Мария Диллон», СПб., 2009, с. 87, 15 и 17.",
+      "access": "opened"
+    },
+    {
+      "id": "dillon-src-catalogue",
+      "title": "Смоленский музей-заповедник. Библиотека виртуального филиала Русского музея. Мария Диллон",
+      "url": "https://www.smolensk-museum.ru/media-1/russkiy-muzey-virtualniy-filial/biblioteka/mariya_dillon/",
+      "locator": "Описание издания. Научный руководитель Е. Петрова. Статьи Е. Карповой и В. Рытиковой. СПб., Palace Editions, 2009. 96 с. Ссылки на отдельные страницы даны по карточкам ГРМ, постраничная сверка печатного издания не проводилась.",
+      "access": "opened"
+    },
+    {
+      "id": "dillon-src-vasnetsov",
+      "title": "Государственная Третьяковская галерея. В. М. Васнецов. Сирин и Алконост. Песнь радости и печали",
+      "url": "https://my.tretyakov.ru/app/masterpiece/8450",
+      "locator": "Инв.1017. Холст, масло, 1896. Карточка живописного прообраза, самостоятельного предмета собрания ГТГ. Сведения о даре в 1908 году относятся к картине.",
+      "access": "opened"
+    }
+  ],
+  "actors": [
+    {
+      "id": "dillon-maria",
+      "title": {
+        "ru": "Мария Львовна Диллон",
+        "en": "Maria Lvovna Dillon"
+      },
+      "text": {
+        "ru": "В Казани Диллон передала сосредоточенность Лобачевского наклоном головы. В работе для Каслей ей предстояло решить другую задачу. Как будет смотреться силуэт дракона высоко на углу павильона? В Академии художеств скульптор получила малую золотую медаль за «Андромеду» в 1888 году. К её работам для литейщиков можно подойти через две модели в Русском музее.",
+        "en": "In Kazan, Dillon conveyed Lobachevsky’s concentration with a tilt of the head. Kasli posed a different problem. How would a dragon’s silhouette read high on a corner of the pavilion? In 1888 the Academy of Arts awarded her a small gold medal for Andromeda. Two models in the Russian Museum offer a close look at her work for the foundry."
+      },
+      "grade": "S",
+      "sources": [
+        "dillon-src-life",
+        "region-src-dillon",
+        "dillon-src-birds",
+        "dillon-src-dragon",
+        "dillon-src-catalogue"
+      ],
+      "links": [
+        "art-petersburg",
+        "science-lobachevsky",
+        "region-bust",
+        "region-pavilion",
+        "dillon-birds",
+        "dillon-dragon",
+        "dillon-route"
+      ],
+      "role": "artist",
+      "life": {
+        "birth": {
+          "os": "1858-10-15",
+          "ns": "1858-10-27"
+        },
+        "death": {
+          "ns": "1932-06-14"
+        }
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "dillon-birds",
+      "title": {
+        "ru": "Птицы радости и печали Сирин и Алконост. Модель барельефа",
+        "en": "The Birds of Joy and Sorrow, Sirin and Alkonost. Bas-relief model"
+      },
+      "text": {
+        "ru": "Васнецов написал двух птиц в 1896 году. Диллон перенесла мотив в рельеф, который повторялся на среднем ярусе Каслинского павильона. Русский музей обосновывает авторство перепиской скульптора с Е. Е. Баумгартеном. Номер на этой карточке относится к чугунной модели.",
+        "en": "Vasnetsov painted the two birds in 1896. Dillon adapted the motif for a relief repeated around the middle tier of the Kasli pavilion. The Russian Museum cites the sculptor’s correspondence with E. E. Baumgarten for the attribution. This record identifies the cast-iron model."
+      },
+      "grade": "V",
+      "sources": [
+        "dillon-src-birds",
+        "dillon-src-vasnetsov"
+      ],
+      "links": [
+        "dillon-maria",
+        "inst-russian-museum",
+        "region-pavilion",
+        "dillon-trail-birds",
+        "dillon-route",
+        "inst-tretyakov",
+        "dillon-dragon"
+      ],
+      "date": {
+        "year": 1900
+      },
+      "dateBasis": "catalogue-object-date",
+      "scope": "museum-model",
+      "medium": "sculpture",
+      "creator": "dillon-maria",
+      "holder": "inst-russian-museum",
+      "inventory": "СК/ПФ-197",
+      "catalog": "dillon-src-birds",
+      "creation": null,
+      "material": {
+        "ru": "Чугун",
+        "en": "Cast iron"
+      },
+      "gaps": {
+        "ru": "Место изготовления и путь этого экземпляра до передачи Ф. Ф. Бухгольцем не установлены. Документа о его присутствии в Париже нет в приведённых источниках.",
+        "en": "The place of manufacture and the history of this particular object before F. F. Buchholz’s gift remain untraced. The sources cited here do not place it in Paris."
+      },
+      "display": {
+        "live": false,
+        "grade": "U",
+        "label": null,
+        "note": {
+          "ru": "Подтверждено собрание. Здание показа и зал не установлены.",
+          "en": "The collection is documented. The display building and room are unverified."
+        }
+      },
+      "dimensionsAsCataloguedCm": [
+        55,
+        51.5,
+        10
+      ]
+    },
+    {
+      "id": "dillon-dragon",
+      "title": {
+        "ru": "Дракон. Модель декоративного фрагмента павильона",
+        "en": "Dragon. Model for a decorative element of the pavilion"
+      },
+      "text": {
+        "ru": "Углы верхнего яруса Каслинского павильона украшали парные драконы. Размер музейной модели — 83 × 19 × 41 см. Как меняется силуэт, когда вы переводите взгляд с плоскости панно на угол здания?",
+        "en": "Paired dragons decorated the corners of the Kasli pavilion’s upper tier. The museum model measures 83 × 19 × 41 cm. How does the silhouette change as your eye moves from a relief panel to the corner of a building?"
+      },
+      "grade": "V",
+      "sources": [
+        "dillon-src-dragon"
+      ],
+      "links": [
+        "dillon-maria",
+        "inst-russian-museum",
+        "region-pavilion",
+        "dillon-trail-dragon",
+        "dillon-route",
+        "dillon-birds"
+      ],
+      "date": {
+        "year": 1900
+      },
+      "dateBasis": "catalogue-object-date",
+      "scope": "museum-model",
+      "medium": "sculpture",
+      "creator": "dillon-maria",
+      "holder": "inst-russian-museum",
+      "inventory": "СК/ПФ-279",
+      "catalog": "dillon-src-dragon",
+      "creation": null,
+      "material": {
+        "ru": "Чугун",
+        "en": "Cast iron"
+      },
+      "gaps": {
+        "ru": "Место изготовления и путь этого экземпляра до передачи Ф. Ф. Бухгольцем не установлены. Документа о его присутствии в Париже нет в приведённых источниках.",
+        "en": "The place of manufacture and the history of this particular object before F. F. Buchholz’s gift remain untraced. The sources cited here do not place it in Paris."
+      },
+      "display": {
+        "live": false,
+        "grade": "U",
+        "label": null,
+        "note": {
+          "ru": "Подтверждено собрание. Здание показа и зал не установлены.",
+          "en": "The collection is documented. The display building and room are unverified."
+        }
+      },
+      "dimensionsAsCataloguedCm": [
+        83,
+        19,
+        41
+      ]
+    }
+  ],
+  "provenance_trails": [
+    {
+      "id": "dillon-trail-birds",
+      "title": {
+        "ru": "СК/ПФ-197 · от датировки модели к дару",
+        "en": "СК/ПФ-197 · from the date of the model to a gift"
+      },
+      "text": {
+        "ru": "Откройте строку поступления. Две даты разделены 39 годами. Всё это время судьба конкретного экземпляра требует дополнительной проверки.",
+        "en": "Read the accession line. Its date falls 39 years after the date assigned to the model. The intervening history of this object still requires research."
+      },
+      "grade": "V",
+      "sources": [
+        "dillon-src-birds"
+      ],
+      "links": [
+        "dillon-birds",
+        "inst-russian-museum",
+        "dillon-maria"
+      ],
+      "artifact": "dillon-birds",
+      "gaps": {
+        "ru": "Место изготовления и путь этого экземпляра до передачи Ф. Ф. Бухгольцем не установлены. Документа о его присутствии в Париже нет в приведённых источниках.",
+        "en": "The place of manufacture and the history of this particular object before F. F. Buchholz’s gift remain untraced. The sources cited here do not place it in Paris."
+      },
+      "steps": [
+        {
+          "place": null,
+          "type": "catalogue-dating",
+          "date": {
+            "year": 1900
+          },
+          "title": {
+            "ru": "Музейная датировка",
+            "en": "Museum dating"
+          },
+          "text": {
+            "ru": "Музей датирует модель с птицами 1900 годом. Размер в каталоге — 55 × 51,5 × 10 см. Мастерская в записи не указана.",
+            "en": "The museum dates the bird model to 1900. Its dimensions are given as 55 × 51.5 × 10 cm. The record names no workshop."
+          },
+          "grade": "V",
+          "sources": [
+            "dillon-src-birds"
+          ],
+          "links": [
+            "dillon-maria"
+          ],
+          "placeRole": "unlocated"
+        },
+        {
+          "place": "inst-russian-museum",
+          "type": "gift",
+          "date": {
+            "year": 1939
+          },
+          "title": {
+            "ru": "Дар Ф. Ф. Бухгольца",
+            "en": "Gift of F. F. Buchholz"
+          },
+          "text": {
+            "ru": "Русский музей отмечает поступление модели в дар. Сверьте её номер СК/ПФ-197 на той же странице. Точка обозначает учреждение.",
+            "en": "The Russian Museum records the model as a gift. Check its number СК/ПФ-197 on the same page. The pin identifies the institution."
+          },
+          "grade": "V",
+          "sources": [
+            "dillon-src-birds"
+          ],
+          "links": [
+            "dillon-birds"
+          ],
+          "placeRole": "custodian"
+        }
+      ]
+    },
+    {
+      "id": "dillon-trail-dragon",
+      "title": {
+        "ru": "СК/ПФ-279 · от датировки модели к дару",
+        "en": "СК/ПФ-279 · from the date of the model to a gift"
+      },
+      "text": {
+        "ru": "Откройте строку поступления. Две даты разделены 39 годами. Всё это время судьба конкретного экземпляра требует дополнительной проверки.",
+        "en": "Read the accession line. Its date falls 39 years after the date assigned to the model. The intervening history of this object still requires research."
+      },
+      "grade": "V",
+      "sources": [
+        "dillon-src-dragon"
+      ],
+      "links": [
+        "dillon-dragon",
+        "inst-russian-museum",
+        "dillon-maria"
+      ],
+      "artifact": "dillon-dragon",
+      "gaps": {
+        "ru": "Место изготовления и путь этого экземпляра до передачи Ф. Ф. Бухгольцем не установлены. Документа о его присутствии в Париже нет в приведённых источниках.",
+        "en": "The place of manufacture and the history of this particular object before F. F. Buchholz’s gift remain untraced. The sources cited here do not place it in Paris."
+      },
+      "steps": [
+        {
+          "place": null,
+          "type": "catalogue-dating",
+          "date": {
+            "year": 1900
+          },
+          "title": {
+            "ru": "Музейная датировка",
+            "en": "Museum dating"
+          },
+          "text": {
+            "ru": "Русский музей датирует «Дракона» 1900 годом. Пара фигур упомянута в описании декора. Под данным номером представлена одна модель.",
+            "en": "The Russian Museum dates Dragon to 1900. The description of the decoration mentions pairs of figures. The record identifies a single model."
+          },
+          "grade": "V",
+          "sources": [
+            "dillon-src-dragon"
+          ],
+          "links": [
+            "dillon-maria"
+          ],
+          "placeRole": "unlocated"
+        },
+        {
+          "place": "inst-russian-museum",
+          "type": "gift",
+          "date": {
+            "year": 1939
+          },
+          "title": {
+            "ru": "Дар Ф. Ф. Бухгольца",
+            "en": "Gift of F. F. Buchholz"
+          },
+          "text": {
+            "ru": "Русский музей отмечает поступление модели в дар. Сверьте её номер СК/ПФ-279 на той же странице. Точка обозначает учреждение.",
+            "en": "The Russian Museum records the model as a gift. Check its number СК/ПФ-279 on the same page. The pin identifies the institution."
+          },
+          "grade": "V",
+          "sources": [
+            "dillon-src-dragon"
+          ],
+          "links": [
+            "dillon-dragon"
+          ],
+          "placeRole": "custodian"
+        }
+      ]
+    }
+  ],
+  "walking_routes": [
+    {
+      "id": "dillon-route",
+      "title": {
+        "ru": "Мария Диллон. Четыре города и две модели",
+        "en": "Maria Dillon. Four cities and two models"
+      },
+      "text": {
+        "ru": "Из Казани перенеситесь в Касли, затем в Париж и Петербург. У каждой точки определите, что здесь можно подтвердить — авторство, работу завода, выставку или поступление в музей. Линия связывает темы. Путь конкретных чугунных моделей до 1939 года неизвестен.",
+        "en": "Move from Kazan to Kasli, Paris and St Petersburg. At each stop decide what the evidence establishes about authorship, manufacture, exhibition or acquisition. This route connects topics. The individual cast-iron models’ movements before 1939 are unknown."
+      },
+      "grade": "U",
+      "sources": [
+        "region-src-dillon",
+        "dillon-src-life",
+        "region-src-pavilion",
+        "region-src-emii-address",
+        "dillon-src-birds",
+        "dillon-src-dragon",
+        "dillon-src-vasnetsov"
+      ],
+      "links": [
+        "dillon-maria",
+        "region-bust",
+        "region-kazan",
+        "region-kasli",
+        "region-pavilion",
+        "region-paris-show",
+        "art-paris",
+        "inst-russian-museum",
+        "dillon-birds",
+        "dillon-dragon",
+        "dillon-trail-birds",
+        "dillon-trail-dragon",
+        "region-inst-yekaterinburg",
+        "region-yekaterinburg"
+      ],
+      "mode": "journey",
+      "skill": "source",
+      "basis": "reconstruction",
+      "routing": "map-comparison",
+      "outcome": {
+        "ru": "Составьте две подписи с размерами, инвентарными номерами и дарителем. Подпишите отдельно годы проекта, изготовления отливок, парижского показа и музейного поступления.",
+        "en": "Write two labels giving dimensions, inventory numbers and donor. Separately date the design, castings, Paris display and museum accession."
+      },
+      "steps": [
+        {
+          "place": "region-square",
+          "type": "public-monument",
+          "date": {
+            "year": 1896
+          },
+          "title": {
+            "ru": "Казань. Найдите автора",
+            "en": "Kazan. Identify the artist"
+          },
+          "text": {
+            "ru": "У памятника Лобачевскому отделите скульптора от архитектора. По чему вы узнаёте в бюсте работу портретиста?",
+            "en": "Distinguish sculptor from architect in the Lobachevsky monument record. What tells you that the bust is the work of a portrait artist?"
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-dillon"
+          ],
+          "links": [
+            "dillon-maria",
+            "region-bust",
+            "science-lobachevsky"
+          ]
+        },
+        {
+          "place": "region-kasli",
+          "type": "production-context",
+          "date": {
+            "year": 1899
+          },
+          "title": {
+            "ru": "Касли. Проект, модели, отливки",
+            "en": "Kasli. Design, models and castings"
+          },
+          "text": {
+            "ru": "У ЕМИИ найдите проект 1898 года и отливки 1899-го. Почему эту дату нельзя переносить на две модели ГРМ, в карточках которых стоит 1900 год? Для восстановления павильона ЕМИИ приводит 1957 год, а в записи СК/ПФ-197 ГРМ упоминает реставрацию в 1958-м. Считать эти этапы одним пока нет оснований.",
+            "en": "The Ekaterinburg museum lists an 1898 design and castings of 1899. Why should the latter date not be transferred to two models catalogued under 1900 by the Russian Museum? The Ekaterinburg museum dates reconstruction to 1957, while the Russian Museum mentions restoration in 1958 in record СК/ПФ-197. We cannot assume these refer to one stage."
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-pavilion",
+            "dillon-src-life",
+            "dillon-src-birds",
+            "dillon-src-dragon"
+          ],
+          "links": [
+            "region-pavilion",
+            "region-inst-yekaterinburg",
+            "dillon-maria"
+          ]
+        },
+        {
+          "place": "art-paris",
+          "type": "exhibition-context",
+          "date": {
+            "year": 1900
+          },
+          "title": {
+            "ru": "Париж. Чьи силуэты на павильоне?",
+            "en": "Paris. Whose silhouettes are on the pavilion?"
+          },
+          "text": {
+            "ru": "Нарисуйте два яруса. На среднем расположите повторяющиеся панно с птицами, на углах верхнего — парные фигуры. Какие источники понадобятся, чтобы соотнести отливку на выставке с музейным экземпляром?",
+            "en": "Draw two tiers. Place repeating bird panels on the middle one and paired figures at the upper corners. What evidence would connect a casting at the fair to a specific museum object?"
+          },
+          "grade": "S",
+          "sources": [
+            "region-src-pavilion",
+            "dillon-src-birds",
+            "dillon-src-dragon"
+          ],
+          "links": [
+            "region-pavilion",
+            "region-paris-show"
+          ]
+        },
+        {
+          "place": "inst-russian-museum",
+          "type": "accession",
+          "date": {
+            "year": 1939
+          },
+          "title": {
+            "ru": "Ленинград. Один даритель, две записи",
+            "en": "Leningrad. One donor, two records"
+          },
+          "text": {
+            "ru": "Сверьте строки поступления в Русском музее. Какой номер принадлежит рельефу, какой — угловой фигуре? Что совпадает у обоих предметов помимо года поступления?",
+            "en": "Compare the accession entries. Which number identifies the relief, and which the corner figure? What else do the records share besides the year of accession?"
+          },
+          "grade": "V",
+          "sources": [
+            "dillon-src-birds",
+            "dillon-src-dragon"
+          ],
+          "links": [
+            "dillon-birds",
+            "dillon-dragon",
+            "dillon-trail-birds",
+            "dillon-trail-dragon"
+          ]
+        }
+      ],
+      "dateNote": {
+        "ru": "Для сверки с Екатеринбургом откройте обе музейные записи. ЕМИИ называет восстановление и отливки 1957 года, монтаж и реставрацию 1986-го. В аннотации ГРМ к СК/ПФ-197 реставрация павильона отнесена к 1958 году. Из этих формулировок нельзя установить, идёт ли речь об одном этапе. Ни одна из этих дат не меняет датировку двух моделей.",
+        "en": "Compare the two museums’ accounts. The Ekaterinburg museum dates reconstruction and castings to 1957 and installation and restoration to 1986. The Russian Museum’s entry for СК/ПФ-197 mentions restoration in 1958. Whether the institutions describe the same phase remains unresolved. These dates do not change the catalogued year of either model."
+      }
+    }
+  ]
+}

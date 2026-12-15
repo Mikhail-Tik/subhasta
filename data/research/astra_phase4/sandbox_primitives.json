@@ -1,0 +1,1095 @@
+{
+  "$schema": "./sandbox_primitives.schema.json",
+  "version": "1.0",
+  "module": "sandbox_primitives",
+  "sources": [],
+  "quest_hooks": [
+    {
+      "id": "sandbox-ivanov",
+      "title": {
+        "ru": "След одной картины. Из Рима в Москву",
+        "en": "Following one painting from Rome to Moscow"
+      },
+      "text": {
+        "ru": "Соберите четыре этикетки для картины Иванова. Выделите разными значками мастерскую, временный показ и передачу в собрание. Маршрут воображаемый, остановки сверяются с документами.",
+        "en": "Prepare four labels for Ivanov’s painting. Give the studio, a temporary display and a collection transfer different symbols. This is a virtual journey through documented stops."
+      },
+      "mode": "virtual-route",
+      "minutes": 30,
+      "age": "13+",
+      "timePrecision": "year-range",
+      "grade": "U",
+      "basis": "authored-scenario",
+      "outcome": {
+        "ru": "Карта с подписью к каждому переходу и открытым вопросом о перевозке.",
+        "en": "A map with captions for each move and an open question about transport."
+      },
+      "links": [
+        "art-ivanov",
+        "art-trail-appearance",
+        "art-rome",
+        "art-petersburg",
+        "art-appearance",
+        "inst-tretyakov",
+        "art-moscow",
+        "state-alexander-ii",
+        "inst-rsl"
+      ],
+      "sources": [
+        "art-src-appearance",
+        "art-src-rome",
+        "art-src-academy",
+        "art-src-gift",
+        "art-src-opening",
+        "art-src-heirs"
+      ],
+      "steps": [
+        {
+          "target": "art-rome",
+          "minutes": 7,
+          "prompt": {
+            "ru": "Найдите в каталоге начальный и последний годы работы над большим полотном. Сколько лет разделяет их?",
+            "en": "Find the first and last years of work on the large canvas. How far apart are they?"
+          },
+          "answer": {
+            "ru": "1837 и 1857 годы разделяют двадцать лет. Отметьте Рим и интервал, без вымышленного дня окончания.",
+            "en": "The interval from 1837 to 1857 is twenty years. Mark Rome and that span, leaving the precise completion day open."
+          },
+          "sources": [
+            "art-src-appearance",
+            "art-src-rome"
+          ]
+        },
+        {
+          "target": "art-petersburg",
+          "minutes": 7,
+          "prompt": {
+            "ru": "Зачем на пути в Москву понадобилась петербургская остановка? Найдите год и учреждение.",
+            "en": "Why does the route to Moscow include St Petersburg? Find a year and an institution."
+          },
+          "answer": {
+            "ru": "В 1858 году картину показывали в Академии художеств. Выставочная запись подтверждает публичный показ.",
+            "en": "The Academy of Arts exhibited the work in 1858. The exhibition record documents a public showing."
+          },
+          "sources": [
+            "art-src-academy"
+          ]
+        },
+        {
+          "target": "art-moscow",
+          "minutes": 8,
+          "prompt": {
+            "ru": "Что относится к 1861 году, что к 1862-му? Найдите, кому император подарил полотно и этюды.",
+            "en": "Which event belongs to 1861, and which to 1862? Identify the recipient of the imperial gift."
+          },
+          "answer": {
+            "ru": "В 1861 году появилось извещение о даре Александра II. В 1862-м полотно стало основой отдела живописи Московского публичного и Румянцевского музея.",
+            "en": "Notice of Alexander II’s gift appeared in 1861. At the Moscow Public and Rumyantsev Museum’s opening in 1862 the painting formed the nucleus of the painting department."
+          },
+          "sources": [
+            "art-src-gift",
+            "art-src-opening",
+            "art-src-heirs"
+          ]
+        },
+        {
+          "target": "inst-tretyakov",
+          "minutes": 8,
+          "prompt": {
+            "ru": "Какой год поступления и номер указать на этикетке Третьяковской галереи? Какой участок дороги требует дальнейших поисков?",
+            "en": "Which accession year and inventory number belong on the Tretyakov label? Which part of the journey still needs research?"
+          },
+          "answer": {
+            "ru": "1925 год, инв. 8016. Точный путь из Рима требует дальнейшей сверки. Соедините подтверждённые остановки пунктиром.",
+            "en": "1925, inventory 8016. The route out of Rome remains to be established. Connect the documented stops with a dashed line."
+          },
+          "sources": [
+            "art-src-appearance"
+          ]
+        }
+      ],
+      "estimatedDuration": true
+    },
+    {
+      "id": "sandbox-dostoevsky",
+      "title": {
+        "ru": "Петербург Достоевского за 45 минут",
+        "en": "Dostoevsky’s St Petersburg in 45 minutes"
+      },
+      "text": {
+        "ru": "Начните на Сенной. Группа идёт по общедоступным тротуарам, рассматривает фасады с улицы и держит открытым скан журнала. Для класса подойдёт та же прогулка на карте. Время включает переходы и зависит от темпа.",
+        "en": "Start on Sennaya Square. Use public pavements, look at façades from the street and keep the journal scan open. A classroom group can use the same map. The estimate includes walking time and varies with pace."
+      },
+      "mode": "walk",
+      "minutes": 45,
+      "age": "14+",
+      "timePrecision": "fiction-and-publication-year",
+      "grade": "U",
+      "basis": "authored-scenario",
+      "outcome": {
+        "ru": "Два слоя карты, наблюдения с улицы и предположения о героях.",
+        "en": "Two map layers, street observations and hypotheses about fictional characters."
+      },
+      "links": [
+        "letters-dostoevsky",
+        "letters-walk-45",
+        "letters-sennaya",
+        "letters-raskolnikov",
+        "letters-pawnbroker",
+        "inst-dostoevsky"
+      ],
+      "sources": [
+        "letters-src-crime",
+        "letters-src-map",
+        "letters-src-tour",
+        "letters-src-rask-map",
+        "letters-src-pawn-map",
+        "institutions-src-dostoevsky"
+      ],
+      "steps": [
+        {
+          "target": "letters-sennaya",
+          "minutes": 7,
+          "prompt": {
+            "ru": "Откройте с. 35 «Русского вестника» за 1866 год, скан 37. Названия каких двух городских объектов сокращены в первых строках?",
+            "en": "Open page 35 of the 1866 Russian Messenger, scan 37. Which kinds of places are abbreviated in the opening lines?"
+          },
+          "answer": {
+            "ru": "Переулок и мост. Выпишите их так, как они напечатаны. Пока оставьте расшифровку открытой.",
+            "en": "A lane and a bridge. Copy the abbreviations as printed and postpone expanding them."
+          },
+          "sources": [
+            "letters-src-crime",
+            "letters-src-map"
+          ]
+        },
+        {
+          "target": "letters-raskolnikov",
+          "minutes": 13,
+          "prompt": {
+            "ru": "На углу Гражданской, 19, и Столярного переулка зарисуйте фасад. Что можно проверить на улице и что остаётся версией?",
+            "en": "Sketch the corner at 19 Grazhdanskaya and Stolyarny Lane. What can the street confirm and what remains a hypothesis?"
+          },
+          "answer": {
+            "ru": "Номер, угол и видимые детали фасада доступны наблюдению. Связь дома с Раскольниковым предложена исследователями и экскурсоводами.",
+            "en": "The number, corner and visible features can be observed. Identifying the building with Raskolnikov is an interpretation."
+          },
+          "sources": [
+            "letters-src-tour",
+            "letters-src-rask-map"
+          ]
+        },
+        {
+          "target": "letters-pawnbroker",
+          "minutes": 17,
+          "prompt": {
+            "ru": "Дойдите до набережной канала Грибоедова, 104. Отметьте свой путь. Как проверить силу аргумента о 730 шагах?",
+            "en": "Continue to 104 Griboyedov Canal Embankment. Trace the route you took. How strong is the claim based on 730 steps?"
+          },
+          "answer": {
+            "ru": "Сравните два маршрута или шаги двух участников. Разная длина шага и выбор переходов меняют результат. Совпадение не устанавливает адрес.",
+            "en": "Compare two routes or two walkers. Stride length and choice of crossings alter the result. A matching count cannot identify the address."
+          },
+          "sources": [
+            "letters-src-tour",
+            "letters-src-pawn-map",
+            "letters-src-crime"
+          ]
+        },
+        {
+          "target": "inst-dostoevsky",
+          "minutes": 8,
+          "prompt": {
+            "ru": "Оставаясь у канала, откройте на карте музей в Кузнечном переулке. Почему ему нужен отдельный значок?",
+            "en": "Stay by the canal and open the Kuznechny Lane museum on the map. Why does it need a separate symbol?"
+          },
+          "answer": {
+            "ru": "Достоевский жил в этом доме в 1846 году и вновь с 1878-го. Это проверяемое место биографии. У двух домов героев другая степень уверенности.",
+            "en": "Dostoevsky lived in this building in 1846 and again from 1878. This is a biographical address. The two fictional homes carry a different degree of certainty."
+          },
+          "sources": [
+            "institutions-src-dostoevsky",
+            "letters-src-tour"
+          ],
+          "placeRole": "remote-reading"
+        }
+      ],
+      "estimatedDuration": true
+    },
+    {
+      "id": "sandbox-1869",
+      "title": {
+        "ru": "1869. Таблица и канал",
+        "en": "1869. A table and a canal"
+      },
+      "text": {
+        "ru": "На один экран поместятся лист Менделеева и медаль к открытию Суэцкого канала. Объясните, что каждая вещь позволяет увидеть сразу.",
+        "en": "Fit Mendeleev’s sheet and a Suez Canal medal onto one screen. Explain what each makes visible at a glance."
+      },
+      "mode": "synchrony",
+      "minutes": 30,
+      "age": "13+",
+      "timePrecision": "year",
+      "grade": "U",
+      "basis": "authored-scenario",
+      "outcome": {
+        "ru": "Две датированные карточки и подпись о том, что именно совпало во времени.",
+        "en": "Two dated cards and a caption defining the extent of the coincidence."
+      },
+      "links": [
+        "inst-spbu",
+        "inst-carnavalet",
+        "inst-loc",
+        "science-mendeleev",
+        "science-study",
+        "science-periodic-law",
+        "state-suez-medal",
+        "state-suez",
+        "state-suez-print",
+        "state-port-said"
+      ],
+      "sources": [
+        "science-src-mflat",
+        "science-src-mend",
+        "science-src-draft",
+        "state-src-suezdoc",
+        "state-src-suez",
+        "state-src-suezphoto"
+      ],
+      "steps": [
+        {
+          "target": "science-study",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Найдите здание в Петербурге. С какой точностью можно поставить метку у рабочего стола?",
+            "en": "Locate the building in St Petersburg. How precisely can you pin the desk?"
+          },
+          "answer": {
+            "ru": "Известно здание Двенадцати коллегий. Кабинет воссоздан по снимкам. Точное место стола в нужный день не установлено.",
+            "en": "The Twelve Collegia building is known. Photographs guided the reconstruction. The precise desk position that day remains open."
+          },
+          "sources": [
+            "science-src-mflat"
+          ]
+        },
+        {
+          "target": "science-periodic-law",
+          "minutes": 7,
+          "prompt": {
+            "ru": "Поставьте у листа две даты для одного дня. Что произошло и зачем в рассказе возникает 1871 год?",
+            "en": "Give the sheet two dates for a single day. What happened, and why does 1871 matter?"
+          },
+          "answer": {
+            "ru": "17 февраля по старому стилю и 1 марта по новому, 1869 год. Менделеев сдал вариант системы в набор. Позже он уточнял формулировку закона.",
+            "en": "17 February OS and 1 March NS, 1869. Mendeleev sent a version of the system to the printer. He later refined the formulation of the law."
+          },
+          "sources": [
+            "science-src-mend",
+            "science-src-draft"
+          ],
+          "place": "science-study",
+          "placeRole": "building"
+        },
+        {
+          "target": "state-suez-medal",
+          "minutes": 8,
+          "prompt": {
+            "ru": "Найдите на медали ND314 карту. Какую точность датировки допускает музей?",
+            "en": "Find the map on medal ND314. How precise is the museum’s date?"
+          },
+          "answer": {
+            "ru": "Карта помещена между портретом Лессепса и скарабеем. Музей датирует медаль приблизительно 1869 годом.",
+            "en": "The map lies between the portrait of Lesseps and the scarab. The museum dates the medal to about 1869."
+          },
+          "sources": [
+            "state-src-suezdoc"
+          ],
+          "place": "inst-carnavalet",
+          "placeRole": "custodian"
+        },
+        {
+          "target": "state-suez",
+          "minutes": 5,
+          "prompt": {
+            "ru": "В каком масштабе канал и первая таблица совпадают?",
+            "en": "At what time scale do the canal opening and the first table coincide?"
+          },
+          "answer": {
+            "ru": "На уровне года. Открытие канала состоялось 17 ноября 1869 года. Такое сопоставление не доказывает причинную связь.",
+            "en": "They coincide at year level. The canal opened on 17 November 1869. This comparison provides no evidence of a causal link."
+          },
+          "sources": [
+            "state-src-suez",
+            "science-src-mend"
+          ],
+          "place": "state-port-said",
+          "placeRole": "event"
+        },
+        {
+          "target": "state-suez-print",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Перенесите в календарь печатную страницу из Вашингтона. Почему она выпала из окна 1869 года?",
+            "en": "Place the printed page held in Washington on the timeline. Why is it outside the 1869 window?"
+          },
+          "answer": {
+            "ru": "Номер вышел 1 января 1870 года. На странице 268 показано открытие предыдущего года.",
+            "en": "The issue appeared on 1 January 1870. Page 268 depicts the previous year’s opening."
+          },
+          "sources": [
+            "state-src-suezphoto"
+          ],
+          "place": "inst-loc",
+          "placeRole": "custodian"
+        }
+      ],
+      "estimatedDuration": true
+    },
+    {
+      "id": "sandbox-voyage",
+      "title": {
+        "ru": "Кругосветка Крузенштерна. Два судна, две линии",
+        "en": "Krusenstern’s voyage. Two ships, two tracks"
+      },
+      "text": {
+        "ru": "Разделитесь на команды «Надежды» и «Невы». На общей карте отмечайте избранные заходы судов. Неизвестные участки пути оставляйте без точной линии.",
+        "en": "Split into the Nadezhda and Neva crews. Plot selected calls together. Leave the exact track open where evidence runs out."
+      },
+      "mode": "virtual-route",
+      "minutes": 40,
+      "age": "12+",
+      "timePrecision": "multi-year",
+      "grade": "U",
+      "basis": "authored-scenario",
+      "outcome": {
+        "ru": "Карта расхождения и встречи экипажей с подписями к датированным точкам.",
+        "en": "A map of the split and reunion with labels for dated stops."
+      },
+      "links": [
+        "science-circumnavigation",
+        "science-neva-route",
+        "science-kruzenshtern",
+        "science-lisyansky",
+        "science-kronstadt",
+        "science-hawaii",
+        "science-nagasaki",
+        "science-pearl",
+        "science-neva-book",
+        "inst-nlr"
+      ],
+      "sources": [
+        "science-src-kru",
+        "science-src-kru-split",
+        "science-src-kru-macao",
+        "science-src-lis-book"
+      ],
+      "steps": [
+        {
+          "target": "science-kronstadt",
+          "minutes": 7,
+          "prompt": {
+            "ru": "Какой день считать отправлением? Назовите каждого капитана и его судно.",
+            "en": "When did the ships depart? Match each captain to a ship."
+          },
+          "answer": {
+            "ru": "26 июля (7 августа) 1803 года. Крузенштерн командовал «Надеждой», Лисянский «Невой».",
+            "en": "26 July OS, 7 August NS, 1803. Krusenstern commanded Nadezhda and Lisyansky commanded Neva."
+          },
+          "sources": [
+            "science-src-kru"
+          ]
+        },
+        {
+          "target": "science-hawaii",
+          "minutes": 9,
+          "prompt": {
+            "ru": "Проведите общий участок через Копенгаген и Тенерифе. Где расходятся линии?",
+            "en": "Plot the shared leg through Copenhagen and Tenerife. Where do the lines diverge?"
+          },
+          "answer": {
+            "ru": "У Гавайев. «Нева» отправилась к Аляске, «Надежда» продолжила путь к Камчатке.",
+            "en": "At Hawaii. Neva headed towards Alaska while Nadezhda continued to Kamchatka."
+          },
+          "sources": [
+            "science-src-kru",
+            "science-src-kru-split"
+          ]
+        },
+        {
+          "target": "science-nagasaki",
+          "minutes": 8,
+          "prompt": {
+            "ru": "У кого на карте появится Нагасаки и зачем? Куда направилась вторая команда?",
+            "en": "Which crew plots Nagasaki, and why? Where did the other crew go?"
+          },
+          "answer": {
+            "ru": "«Надежда» доставила в Японию посольство 26 сентября (8 октября) 1804 года. Для «Невы» отметьте Кадьяк.",
+            "en": "Nadezhda brought a diplomatic mission to Japan on 26 September OS, 8 October NS, 1804. Mark Kodiak for Neva."
+          },
+          "sources": [
+            "science-src-kru",
+            "science-src-kru-split"
+          ]
+        },
+        {
+          "target": "science-pearl",
+          "minutes": 8,
+          "prompt": {
+            "ru": "Сверьте названия Макао и Кантон. Как показать их на обзорной карте без ложной точности?",
+            "en": "Compare the names Macao and Canton. How could a small-scale map show them without false precision?"
+          },
+          "answer": {
+            "ru": "Отметьте общий район дельты и подпишите оба названия отдельно. Встреча в Макао относится к концу 1805 года.",
+            "en": "Mark the wider delta and keep both place names. The reunion in Macao dates to late 1805."
+          },
+          "sources": [
+            "science-src-kru-macao",
+            "science-src-kru-split"
+          ]
+        },
+        {
+          "target": "science-neva-book",
+          "minutes": 8,
+          "prompt": {
+            "ru": "Что позволяет сказать экслибрис после возвращения в библиотеку?",
+            "en": "Back at the library, what can you conclude from the bookplate?"
+          },
+          "answer": {
+            "ru": "Экслибрис связывает экземпляр с Эрмитажной библиотекой. Версия об изготовлении для Александра I остаётся предположением.",
+            "en": "The bookplate connects this copy with the Hermitage Library. Its possible preparation for Alexander I remains a hypothesis."
+          },
+          "sources": [
+            "science-src-lis-book"
+          ],
+          "place": "inst-nlr",
+          "placeRole": "custodian"
+        }
+      ],
+      "estimatedDuration": true
+    },
+    {
+      "id": "sandbox-monet",
+      "title": {
+        "ru": "Вокзал на гастролях",
+        "en": "A station goes on tour"
+      },
+      "text": {
+        "ru": "Возьмите одну картину из серии Моне. Вы будете вести два журнала, для прав собственности и для временных выставок.",
+        "en": "Choose one painting from Monet’s series. Keep separate logs for ownership and temporary exhibitions."
+      },
+      "mode": "virtual-route",
+      "minutes": 35,
+      "age": "14+",
+      "timePrecision": "mixed",
+      "grade": "U",
+      "basis": "authored-scenario",
+      "outcome": {
+        "ru": "Две линии на карте и легенда, объясняющая три номера одного предмета.",
+        "en": "Two tracks and a key explaining three numbers for one object."
+      },
+      "links": [
+        "institutions-trail-rail",
+        "art-monet",
+        "inst-louvre",
+        "institutions-jeu",
+        "institutions-saint-lazare",
+        "institutions-rail",
+        "institutions-caillebotte",
+        "inst-pushkin-museum",
+        "inst-orsay",
+        "collectors-paris"
+      ],
+      "sources": [
+        "institutions-src-pushkin-museum-3",
+        "institutions-src-orsay"
+      ],
+      "steps": [
+        {
+          "target": "institutions-saint-lazare",
+          "minutes": 6,
+          "prompt": {
+            "ru": "С каким вокзалом можно спутать место работы Моне, если судить по адресу музея?",
+            "en": "Which station might you confuse with Monet’s workplace if you used the museum address?"
+          },
+          "answer": {
+            "ru": "Моне работал на Сен-Лазаре. Картина попала в Орсе, здание которого построили как вокзал для выставки 1900 года.",
+            "en": "Monet worked at Saint-Lazare. His painting went to Orsay, a station built for the 1900 fair."
+          },
+          "sources": [
+            "institutions-src-pushkin-museum-3",
+            "institutions-src-orsay"
+          ]
+        },
+        {
+          "target": "institutions-rail",
+          "minutes": 6,
+          "prompt": {
+            "ru": "Найдите номер 97 и дату подписи. Что они обозначают?",
+            "en": "Locate no. 97 and the date in the signature. What does each mean?"
+          },
+          "answer": {
+            "ru": "Номер 97 относится к третьей выставке импрессионистов 1877 года в Париже. На полотне тоже указан 1877 год.",
+            "en": "No. 97 identifies the work at the third Impressionist exhibition in Paris in 1877. The canvas also bears the year 1877."
+          },
+          "sources": [
+            "institutions-src-pushkin-museum-3"
+          ],
+          "place": "collectors-paris",
+          "placeRole": "exhibition-city"
+        },
+        {
+          "target": "institutions-caillebotte",
+          "minutes": 8,
+          "prompt": {
+            "ru": "Кто заплатил художнику 685 франков и когда государство приняло завещанное полотно?",
+            "en": "Who paid the painter 685 francs and when did the state accept the bequest?"
+          },
+          "answer": {
+            "ru": "Кайботт купил картину 10 марта 1878 года. Государство приняло её в 1896-м. Между сделкой и принятием дара прошло около восемнадцати лет.",
+            "en": "Caillebotte bought it on 10 March 1878. The state accepted it in 1896, about eighteen years later."
+          },
+          "sources": [
+            "institutions-src-pushkin-museum-3"
+          ]
+        },
+        {
+          "target": "inst-pushkin-museum",
+          "minutes": 8,
+          "prompt": {
+            "ru": "Обоснуйте, куда вписать Москву и номер 56.",
+            "en": "Decide which log should include Moscow and no. 56."
+          },
+          "answer": {
+            "ru": "В список выставок. В 1971 году ГМИИ показывал картину под номером 56. В строке хранителя в это время указана галерея Же-де-Пом в составе Лувра.",
+            "en": "Use the exhibitions log. The Pushkin Museum showed it as no. 56 in 1971. The custody record for this period names the Louvre’s Jeu de Paume gallery."
+          },
+          "sources": [
+            "institutions-src-pushkin-museum-3"
+          ]
+        },
+        {
+          "target": "inst-orsay",
+          "minutes": 7,
+          "prompt": {
+            "ru": "Какой номер указать на этикетке при запросе займа в Орсе? Что ещё нужно уточнить?",
+            "en": "Which number belongs in a loan enquiry to Orsay? What else would you need to confirm?"
+          },
+          "answer": {
+            "ru": "RF 2775. В музейной карточке есть и INV 363. Перед визитом отдельно проверьте экспонирование и зал.",
+            "en": "Use RF 2775. The museum record also lists INV 363. Confirm whether the painting is on view and in which room before visiting."
+          },
+          "sources": [
+            "institutions-src-pushkin-museum-3"
+          ]
+        }
+      ],
+      "estimatedDuration": true
+    },
+    {
+      "id": "sandbox-manuscript",
+      "title": {
+        "ru": "Одна книга в двух библиотеках?",
+        "en": "One book in two libraries?"
+      },
+      "text": {
+        "ru": "В читальный зал поступили два заказа на Остромирово Евангелие. Подготовьте отдельные требования на рукопись и на печатный экземпляр.",
+        "en": "Two readers ask for the Ostromir Gospel. Prepare separate requests for the manuscript and the printed edition."
+      },
+      "mode": "reading",
+      "minutes": 25,
+      "age": "13+",
+      "timePrecision": "multi-century",
+      "grade": "U",
+      "basis": "authored-scenario",
+      "outcome": {
+        "ru": "Две заявки с учреждениями, шифрами и годами создания.",
+        "en": "Two requests with institutions, shelfmarks and creation dates."
+      },
+      "links": [
+        "institutions-trail-codex",
+        "inst-nlr",
+        "inst-rsl",
+        "institutions-codex",
+        "institutions-print",
+        "art-moscow"
+      ],
+      "sources": [
+        "institutions-src-nlr-3",
+        "institutions-src-ostromir-unesco",
+        "institutions-src-ostromir",
+        "institutions-src-print"
+      ],
+      "steps": [
+        {
+          "target": "institutions-codex",
+          "minutes": 8,
+          "prompt": {
+            "ru": "Откройте последний лист. Кто оставил датирующую запись и за какие годы?",
+            "en": "Open the final leaf. Who left the dating note and what years does it span?"
+          },
+          "answer": {
+            "ru": "Диакон Григорий. В досье указаны обе стороны л. 294. Рукопись относится к 1056–1057 годам, РНБ, F.п.I.5.",
+            "en": "Deacon Gregory. The dossier cites both sides of folio 294. The manuscript dates to 1056–1057, NLR, F.п.I.5."
+          },
+          "sources": [
+            "institutions-src-nlr-3",
+            "institutions-src-ostromir-unesco"
+          ],
+          "place": "inst-nlr",
+          "placeRole": "custodian"
+        },
+        {
+          "target": "institutions-trail-codex",
+          "minutes": 8,
+          "prompt": {
+            "ru": "Где начинается документальная цепочка и что произошло с рукописью в 1806 году?",
+            "en": "Where does the documentary chain begin, and what happened in 1806?"
+          },
+          "answer": {
+            "ru": "В описи московской церкви 1701 года. В 1806 году рукопись поступила в Императорскую публичную библиотеку. Раннее хранение в Новгороде остаётся вероятным.",
+            "en": "It starts with a Moscow church inventory in 1701. In 1806 the manuscript entered the Imperial Public Library. Earlier custody in Novgorod remains probable."
+          },
+          "sources": [
+            "institutions-src-ostromir",
+            "institutions-src-ostromir-unesco"
+          ],
+          "place": "art-moscow",
+          "placeRole": "inventory-city"
+        },
+        {
+          "target": "institutions-print",
+          "minutes": 9,
+          "prompt": {
+            "ru": "Вам нужна грамматика Востокова. В какую библиотеку отправить второй запрос?",
+            "en": "You need Vostokov’s grammatical commentary. Where should the second request go?"
+          },
+          "answer": {
+            "ru": "В РГБ. Выберите один экземпляр издания 1843 года, например FB Z 31/38. У печатной книги собственная история хранения.",
+            "en": "Send it to the Russian State Library. Choose one copy of the 1843 edition, for example FB Z 31/38. The printed volume has its own history."
+          },
+          "sources": [
+            "institutions-src-print",
+            "institutions-src-ostromir-unesco"
+          ],
+          "place": "inst-rsl",
+          "placeRole": "custodian"
+        }
+      ],
+      "estimatedDuration": true
+    },
+    {
+      "id": "sandbox-chronicles",
+      "title": {
+        "ru": "Два счёта в летописях",
+        "en": "Two different counts in the chronicles"
+      },
+      "text": {
+        "ru": "Поставьте рядом две страницы о событиях на Чудском озере. Для каждого числа запишите, кого именно считал автор.",
+        "en": "Set two accounts of the events at Lake Peipus side by side. Identify who is included in each count."
+      },
+      "mode": "reading",
+      "minutes": 30,
+      "age": "14+",
+      "timePrecision": "calendar-comparison",
+      "grade": "U",
+      "basis": "authored-scenario",
+      "outcome": {
+        "ru": "Сопоставительная таблица с отдельными графами для даты, группы и показателя.",
+        "en": "A comparative table separating date, group and measure."
+      },
+      "links": [
+        "state-ice",
+        "state-nevsky",
+        "state-novgorod",
+        "state-livonian",
+        "state-peipus",
+        "inst-shm"
+      ],
+      "sources": [
+        "state-src-ice2",
+        "state-src-liv",
+        "state-src-icememo",
+        "state-src-icefield"
+      ],
+      "steps": [
+        {
+          "target": "state-novgorod",
+          "minutes": 8,
+          "prompt": {
+            "ru": "Проверьте оборот листа 129. Какой ориентир и какие две числовые оценки там упоминаются?",
+            "en": "Check folio 129 verso. Which landmark and two numerical estimates appear?"
+          },
+          "answer": {
+            "ru": "Вороний камень. Новгородский летописец сообщает о 400 погибших и 50 пленных из числа названных им немцами.",
+            "en": "Raven Stone. The Novgorod chronicler reports 400 dead and 50 captured among those he calls Germans."
+          },
+          "sources": [
+            "state-src-ice2"
+          ],
+          "place": "inst-shm",
+          "placeRole": "custodian"
+        },
+        {
+          "target": "state-livonian",
+          "minutes": 8,
+          "prompt": {
+            "ru": "Сверьте с. 31–32 перевода. О какой группе пишет второй автор?",
+            "en": "Compare pages 31–32 of the translation. Which group does the second writer count?"
+          },
+          "answer": {
+            "ru": "Указаны 20 погибших и шесть пленных братьев ордена. Группы различаются, складывать показатели нельзя.",
+            "en": "The passage counts 20 dead and six captured brothers of the order. The categories differ, so the figures cannot be added."
+          },
+          "sources": [
+            "state-src-liv"
+          ]
+        },
+        {
+          "target": "state-ice",
+          "minutes": 7,
+          "prompt": {
+            "ru": "Укажите день события на двух календарных шкалах. По какому тексту взята дата?",
+            "en": "Give the date on two calendars. Which account supplies the day?"
+          },
+          "answer": {
+            "ru": "5 апреля 1242 года по юлианскому календарю взято из новгородской традиции. 12 апреля является пересчётом по пролептическому григорианскому календарю.",
+            "en": "The Novgorod account supplies 5 April 1242 in the Julian calendar. The proleptic Gregorian equivalent is 12 April."
+          },
+          "sources": [
+            "state-src-ice2",
+            "state-src-icememo"
+          ]
+        },
+        {
+          "target": "state-peipus",
+          "minutes": 7,
+          "prompt": {
+            "ru": "Как отметить место на глобусе, если очертания берега изменились?",
+            "en": "How would you mark the site if the shoreline has changed?"
+          },
+          "answer": {
+            "ru": "Оставить район и подпись о спорной локализации. Два ориентира в тексте не дают точной точки на сегодняшней карте.",
+            "en": "Mark an area and label the location as disputed. Two textual landmarks do not settle an exact point on a modern map."
+          },
+          "sources": [
+            "state-src-icefield",
+            "state-src-ice2"
+          ]
+        }
+      ],
+      "estimatedDuration": true
+    },
+    {
+      "id": "sandbox-seagull",
+      "title": {
+        "ru": "Куда идти на «Чайку»?",
+        "en": "Which way to The Seagull?"
+      },
+      "text": {
+        "ru": "Подготовьте афишу к двум премьерам. Выделите отдельным цветом место, где Чехов дописал пьесу.",
+        "en": "Design a playbill for two premieres. Give the place where Chekhov finished the text its own colour."
+      },
+      "mode": "virtual-route",
+      "minutes": 25,
+      "age": "12+",
+      "timePrecision": "production-dates",
+      "grade": "U",
+      "basis": "authored-scenario",
+      "outcome": {
+        "ru": "Афиша с двумя театрами и картой трёх исторических адресов.",
+        "en": "A playbill with two theatres and a map of three historic sites."
+      },
+      "links": [
+        "letters-chekhov",
+        "letters-seagull",
+        "letters-stanislavsky",
+        "letters-nemirovich",
+        "letters-melikhovo",
+        "letters-seagull-first",
+        "letters-mht-stage",
+        "inst-mht"
+      ],
+      "sources": [
+        "letters-src-mel",
+        "letters-src-seagull",
+        "letters-src-garden",
+        "institutions-src-mht-2",
+        "institutions-src-mht"
+      ],
+      "steps": [
+        {
+          "target": "letters-melikhovo",
+          "minutes": 5,
+          "prompt": {
+            "ru": "В каком году в мелиховском флигеле завершилась работа над пьесой?",
+            "en": "When did Chekhov finish the play in the Melikhovo lodge?"
+          },
+          "answer": {
+            "ru": "Осенью 1895 года. Дата относится к рукописи.",
+            "en": "In autumn 1895. This is the date of the writing."
+          },
+          "sources": [
+            "letters-src-mel"
+          ]
+        },
+        {
+          "target": "letters-seagull-first",
+          "minutes": 6,
+          "prompt": {
+            "ru": "Какой театр поместить на первую афишу? Пересчитайте день премьеры.",
+            "en": "Which theatre belongs on the first playbill? Convert the opening date."
+          },
+          "answer": {
+            "ru": "Александринский театр, Петербург, 17 (29) октября 1896 года.",
+            "en": "Alexandrinsky Theatre, St Petersburg, 17 October OS or 29 October NS, 1896."
+          },
+          "sources": [
+            "letters-src-seagull"
+          ]
+        },
+        {
+          "target": "letters-mht-stage",
+          "minutes": 7,
+          "prompt": {
+            "ru": "Вы зритель московского спектакля 1898 года. Какой адрес выбрать на исторической карте?",
+            "en": "Imagine attending the 1898 Moscow production. Where should you go on the historical map?"
+          },
+          "answer": {
+            "ru": "Сад «Эрмитаж» в Каретном Ряду. Премьера в МХТ состоялась 17 (29) декабря 1898 года.",
+            "en": "Hermitage Garden on Karetny Ryad. The Moscow Art Theatre premiere was on 17 December OS, 29 December NS, 1898."
+          },
+          "sources": [
+            "letters-src-garden",
+            "institutions-src-mht-2"
+          ]
+        },
+        {
+          "target": "inst-mht",
+          "minutes": 7,
+          "prompt": {
+            "ru": "Уберите лишнюю точку с афиши. Когда театр переехал в Камергерский и кто оплатил работы?",
+            "en": "Remove the misleading pin from the playbill. When did the company move to Kamergersky Lane and who funded the work?"
+          },
+          "answer": {
+            "ru": "В 1902 году, на средства Саввы Тимофеевича Морозова. Этот адрес годится для более поздней прогулки.",
+            "en": "In 1902 with financial support from Savva Timofeyevich Morozov. Save this address for a later walk."
+          },
+          "sources": [
+            "institutions-src-mht"
+          ]
+        }
+      ],
+      "estimatedDuration": true
+    },
+    {
+      "id": "sandbox-lumiere",
+      "title": {
+        "ru": "Путь фильма. Лион и Париж",
+        "en": "A film’s journey from Lyon to Paris"
+      },
+      "text": {
+        "ru": "Составьте план небольшого киномузея. В первой витрине расскажите о съёмке, во второй о зрителях, в третьей об аппарате.",
+        "en": "Design a small cinema museum. Devote one case to shooting the film, one to its audience and one to the apparatus."
+      },
+      "mode": "virtual-route",
+      "minutes": 20,
+      "age": "12+",
+      "timePrecision": "production-screening-accession",
+      "grade": "U",
+      "basis": "authored-scenario",
+      "outcome": {
+        "ru": "Три этикетки, где разделены даты съёмки, показа и поступления в музей.",
+        "en": "Three labels separating filming, screening and acquisition dates."
+      },
+      "links": [
+        "science-louis-lumiere",
+        "science-auguste-lumiere",
+        "inst-cnam",
+        "inst-lumiere",
+        "science-grand-cafe",
+        "science-screening",
+        "science-cinematographe"
+      ],
+      "sources": [
+        "institutions-src-lumiere",
+        "science-src-lyon",
+        "science-src-grand-cafe",
+        "science-src-paris",
+        "science-src-cinema"
+      ],
+      "steps": [
+        {
+          "target": "inst-lumiere",
+          "minutes": 5,
+          "prompt": {
+            "ru": "В каком городе сняли выход рабочих с фабрики? Что случилось раньше, съёмка или создание института?",
+            "en": "Where was the factory exit filmed? Which came first, the filming or the institute?"
+          },
+          "answer": {
+            "ru": "В Лионе в 1895 году. Институт работает в этом квартале с 1982 года.",
+            "en": "In Lyon in 1895. The institute has been in the neighbourhood since 1982."
+          },
+          "sources": [
+            "institutions-src-lumiere",
+            "science-src-lyon"
+          ]
+        },
+        {
+          "target": "science-grand-cafe",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Найдите на карте место парижского сеанса 28 декабря 1895 года.",
+            "en": "Locate the Paris screening of 28 December 1895."
+          },
+          "answer": {
+            "ru": "Париж, бульвар Капуцинок, 14, Grand Café. На карте отмечено здание, место аппарата в зале не определено.",
+            "en": "Grand Café, 14 boulevard des Capucines. The pin marks the building. The projector’s precise position remains uncertain."
+          },
+          "sources": [
+            "science-src-grand-cafe",
+            "science-src-paris"
+          ]
+        },
+        {
+          "target": "science-screening",
+          "minutes": 5,
+          "prompt": {
+            "ru": "По билетным данным посчитайте выручку первого платного парижского сеанса братьев без учёта расходов.",
+            "en": "Use the ticket data to calculate gross receipts for the brothers’ first paid Paris screening."
+          },
+          "answer": {
+            "ru": "33 оплаченных входа по одному франку дают 33 франка. Для расчёта прибыли нужны расходы.",
+            "en": "Thirty-three paid admissions at one franc each give 33 francs in receipts. A profit calculation also requires costs."
+          },
+          "sources": [
+            "science-src-paris"
+          ],
+          "place": "science-grand-cafe",
+          "placeRole": "event"
+        },
+        {
+          "target": "science-cinematographe",
+          "minutes": 5,
+          "prompt": {
+            "ru": "Найдите в каталоге 16966-0000-. К какому событию относится 1926 год?",
+            "en": "Find 16966-0000- in the catalogue. What happened in 1926?"
+          },
+          "answer": {
+            "ru": "Поступление аппарата в музей. Производство датировано приблизительно 1894 годом, заявка на патент относится к февралю 1895-го.",
+            "en": "The apparatus entered the museum. Production is dated to about 1894 and the patent application to February 1895."
+          },
+          "sources": [
+            "science-src-cinema"
+          ],
+          "place": "inst-cnam",
+          "placeRole": "custodian"
+        }
+      ],
+      "estimatedDuration": true
+    },
+    {
+      "id": "sandbox-restoration",
+      "title": {
+        "ru": "Как вернуть имя владельца",
+        "en": "Restoring an owner’s name"
+      },
+      "text": {
+        "ru": "В отдел поступил черновик этикетки «Парка Монсо». В нём смешаны две версии картины. Проверьте спорные сведения по музейным записям и соберите историю возврата.",
+        "en": "A draft label for The Parc Monceau mixes up two versions. Use the museum records to check the claims and reconstruct the restitution."
+      },
+      "mode": "reading",
+      "minutes": 30,
+      "age": "15+",
+      "timePrecision": "ownership-intervals",
+      "grade": "U",
+      "basis": "authored-scenario",
+      "outcome": {
+        "ru": "Краткая этикетка, журнал смены статуса и один вопрос хранителю.",
+        "en": "A short label, a record of changes in status and one question for the curator."
+      },
+      "links": [
+        "art-monet",
+        "inst-met",
+        "institutions-monceau",
+        "institutions-parc",
+        "institutions-trail-parc",
+        "collectors-paris"
+      ],
+      "sources": [
+        "institutions-src-parc-diff",
+        "institutions-src-parc",
+        "institutions-src-parc-tour"
+      ],
+      "steps": [
+        {
+          "target": "institutions-monceau",
+          "minutes": 8,
+          "prompt": {
+            "ru": "В черновике сказано, что вид 1878 года экспонировался в 1877 году. Где возникла ошибка?",
+            "en": "The draft says the 1878 view was shown in 1877. Where did the error arise?"
+          },
+          "answer": {
+            "ru": "Совпали мотив и архитектурная деталь. В 1877 году показывали работу 1876 года, 59.206. Проверяемая версия 1878 года имеет № 59.142.",
+            "en": "Both works share a motif and a building. The 1877 exhibition included the 1876 version, 59.206. The 1878 painting is 59.142."
+          },
+          "sources": [
+            "institutions-src-parc-diff",
+            "institutions-src-parc"
+          ]
+        },
+        {
+          "target": "institutions-parc",
+          "minutes": 7,
+          "prompt": {
+            "ru": "Сверьте написание фамилии владельца. Как охарактеризовать парижскую запись 1940 года?",
+            "en": "Check both forms of the owner’s surname. How should the 1940 Paris entry be classified?"
+          },
+          "answer": {
+            "ru": "Альфред Линденбаум, позднее Линдон. Нацисты изъяли картину принудительно. В графу добровольных продаж эту запись включать нельзя.",
+            "en": "Alfred Lindenbaum, later Lindon. The Nazis seized the work. Exclude this entry from voluntary sales."
+          },
+          "sources": [
+            "institutions-src-parc"
+          ],
+          "place": "collectors-paris",
+          "placeRole": "seizure-city"
+        },
+        {
+          "target": "institutions-trail-parc",
+          "minutes": 8,
+          "prompt": {
+            "ru": "Что именно доказывает запись за 1946 год и какой промежуток остаётся открытым?",
+            "en": "What does the 1946 record establish and which interval still needs work?"
+          },
+          "answer": {
+            "ru": "В Риме 28 ноября 1946 года полотно приняла комиссия. К 4 декабря досье относит возврат семье. Для обмена 1942–1943 годов приводятся разные даты.",
+            "en": "The commission received the canvas in Rome on 28 November 1946. The dossier dates restitution to 4 December. It gives competing dates for the 1942–43 exchange."
+          },
+          "sources": [
+            "institutions-src-parc",
+            "painting-src-parc"
+          ],
+          "place": "inst-met",
+          "placeRole": "custodian"
+        },
+        {
+          "target": "inst-met",
+          "minutes": 7,
+          "prompt": {
+            "ru": "Назовите последний ориентир для посетителя и сформулируйте оговорку для печатной карты.",
+            "en": "Give the final visitor location and add a caveat for a printed map."
+          },
+          "answer": {
+            "ru": "В опубликованном маршруте Метрополитен-музея это остановка 10, зал 818. На день визита экспонирование нужно перепроверить у музея.",
+            "en": "The Met’s published itinerary lists stop 10, Gallery 818. Confirm the display with the museum for the day of the visit."
+          },
+          "sources": [
+            "institutions-src-parc-tour",
+            "institutions-src-parc"
+          ]
+        }
+      ],
+      "estimatedDuration": true
+    }
+  ]
+}
