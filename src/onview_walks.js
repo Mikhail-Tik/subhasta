@@ -310,6 +310,12 @@ function ovArrivalLabel(row){
     case 'venue-closed':return row.note?t(...row.note):t('Нет обычного входа','No general admission');
     case 'event-closed':return t('Выставка закрыта','Exhibition closed');
     case 'unconfirmed':return t('Программа на эту дату не подтверждена','Programme unconfirmed for this date');
+    case 'before-start':{
+      const next=row.starts?.find(at=>at>row.time);
+      return (row.starts?.length===1?t('Начало в ','Starts at '):t('Ближайший сеанс в ','Next performance at '))+next;
+    }
+    case 'at-start':return t('К началу в ','Starts at ')+row.time+t('. Запаса нет.','. No margin.');
+    case 'after-start':return t('После начала в ','Already started at ')+row.starts?.at(-1);
     case 'special':return row.note?t(...row.note):t('Сверьте начало сеанса','Check the session time');
     case 'outdoor':return t('На улице','Outdoors');
     default:return t('Уточните часы работы','Check opening hours');
@@ -341,9 +347,9 @@ function ovPlanNotices(p){
     const note=ovVisitNotice(v,row.day,ovStopProgramme(p,v.venueId));
     const alert=ovEntryRisk(row)||row.status==='before-open';
     const overnight=row.day!==p.when.slice(0,10);
-    if(!note&&!alert&&!overnight)return [];
+    if(!note&&!alert&&!overnight&&!row.starts)return [];
     const text=[ovVenueName(v),ovArrivalClock(row,p.when.slice(0,10)),note?.text];
-    if(!note||alert&&row.status!=='venue-closed'&&row.status!=='event-closed')text.push(ovArrivalLabel(row));
+    if(!note||row.starts||alert&&row.status!=='venue-closed'&&row.status!=='event-closed')text.push(ovArrivalLabel(row));
     return [text.filter(Boolean).join(' · ')];
   });
   if(notes.length)notes.unshift(ovText('Расчёт по времени ходьбы, без посещений и очередей.','Walking estimates exclude visits and queues.'));
@@ -361,7 +367,10 @@ function ovProgramLines(p){
     if(!e)return [];
     const label=ovProvisional(e)?t(' · Предварительный список',' · Provisional checklist'):
       e.bySchedule||p.when&&!ovOnDay(e,arrivals[i]?.day||p.when.slice(0,10))?t(' · Сеанс не подтверждён',' · Session unconfirmed'):'';
-    return ['0'+(i+1)+' · '+ovVenueName(ovVenue(id))+' · '+t(...e.title)+' · '+ovPeriod(e)+label];
+    const at=arrivals[i]?.day;
+    const times=at&&e.starts?.[at];
+    const period=times?ovDate(at)+' · '+times.join(' / '):ovPeriod(e);
+    return ['0'+(i+1)+' · '+ovVenueName(ovVenue(id))+' · '+t(...e.title)+' · '+period+label];
   });
   if(programme.length)lines.push(...programme,t('Уточните сеансы и билеты у организаторов.','Check times and tickets with each organiser.'));
   return lines;

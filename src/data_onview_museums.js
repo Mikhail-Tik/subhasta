@@ -36525,12 +36525,17 @@ const OV_EVENTS=[
         "The evening starts at 21:30 on 19 December with a tour led by Yekaterina Bespalova. Paintings, everyday objects and documents help place stage productions in their historical setting."
       ],
       [
-        "Актёры Александринского театра Олеся Соколова и Виктор Шуралёв проведут тренинг по движению и взаимодействию в пространстве. Ночная программа закончится 20 декабря в 10:00.",
-        "Alexandrinsky Theatre actors Olesya Sokolova and Viktor Shuralyov will lead a workshop on movement and interaction in space. The overnight programme ends at 10:00 on 20 December."
+        "Актёры Александринского театра Олеся Соколова и Виктор Шуралёв проведут тренинг по движению и взаимодействию в пространстве. Ночная программа закончится 20 декабря в 10:00. Участие с 18 лет, взнос 3 500 ₽. Срок подачи заявки до 23:00 15 декабря. Места ограничены.",
+        "Alexandrinsky Theatre actors Olesya Sokolova and Viktor Shuralyov will lead a workshop on movement and interaction in space. The overnight programme ends at 10:00 on 20 December. Ages 18 and over. The fee is ₽3,500, with limited places. The application deadline is 23:00 on 15 December."
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "21:30"
+      ]
+    }
   },
   {
     "venueId": "msk-pushkin-gallery",
@@ -37384,7 +37389,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-15": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-volkova-sibelius",
@@ -37408,7 +37418,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-16": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-pinkhasovich-mahler",
@@ -37432,7 +37447,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-17": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-favorin-sonatas",
@@ -37456,7 +37476,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-20": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-zakharova-repin",
@@ -37480,7 +37505,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-21": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-gerzmava-organ",
@@ -37504,7 +37534,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-22": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-berezovsky-scriabin",
@@ -37528,7 +37563,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-23": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-chizhevsky-rameau",
@@ -37552,7 +37592,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-24": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-mkhitaryan-avetisyan",
@@ -37576,7 +37621,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-25": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-lugansky-brahms",
@@ -37600,7 +37650,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-26": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-matsuev-jazz",
@@ -37624,7 +37679,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-27": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-moiseyev-winter",
@@ -37648,7 +37708,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-28": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-music-of-life",
@@ -37672,7 +37737,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-29": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-gergiev-shchedrin",
@@ -37696,7 +37766,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-30": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-bashmet-new-year",
@@ -37720,7 +37795,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-31": [
+        "18:00"
+      ]
+    }
   },
   {
     "id": "msk-dervoed-aranjuez",
@@ -37744,7 +37824,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-05": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-mechetina-pictures",
@@ -37768,7 +37853,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-06": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-husbands-wives",
@@ -37792,7 +37882,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-15": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-pooh-readings",
@@ -37816,7 +37911,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-15": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-kesha-letters",
@@ -37840,7 +37940,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-15": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-hamlet-goncharov",
@@ -37864,7 +37969,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-16": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-central-park-west",
@@ -37888,7 +37998,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-16": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-elder-son",
@@ -37912,7 +38027,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-16": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-stoyanov-gorodki",
@@ -37936,7 +38056,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-17": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-dust-tales",
@@ -37960,7 +38085,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-17": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-erdman-comedy",
@@ -37984,7 +38114,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-18": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-lady-dog",
@@ -38008,7 +38143,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-18": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-moliere-bulgakov",
@@ -38032,7 +38172,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-kolya-krasotkin",
@@ -38056,7 +38201,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-strindberg-autumn",
@@ -38080,7 +38230,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-far-rainbow",
@@ -38104,7 +38259,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-20": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-covid-summer",
@@ -38128,7 +38288,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-20": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-omon-ra",
@@ -38152,7 +38317,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-21": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-passing-goose",
@@ -38176,7 +38346,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-22": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-chukokkala",
@@ -38200,7 +38375,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-22": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-don-quixote",
@@ -38349,7 +38529,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-15": [
+        "18:00"
+      ]
+    }
   },
   {
     "id": "msk-zimovets-seasons",
@@ -38373,7 +38558,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-15": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-poetoria",
@@ -38397,7 +38587,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-16": [
+        "18:00"
+      ]
+    }
   },
   {
     "id": "msk-winter-dreams",
@@ -38421,7 +38616,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-17": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-benois-2025",
@@ -41500,7 +41700,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-15": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "spb-magic-flute",
@@ -41548,7 +41753,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-23": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "spb-bdt-heart",
@@ -42247,7 +42457,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-17": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "spb-rex",
@@ -42441,7 +42656,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-26": [
+        "20:00"
+      ]
+    }
   },
   {
     "id": "spb-yul",
@@ -42513,7 +42733,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-15": [
+        "20:00"
+      ]
+    }
   },
   {
     "id": "spb-island-mail",
@@ -42707,7 +42932,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-15": [
+        "20:00"
+      ]
+    }
   },
   {
     "id": "spb-fokine",
@@ -42827,7 +43057,13 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-19": [
+        "13:00",
+        "19:00"
+      ]
+    }
   },
   {
     "id": "spb-nutcracker-shemyakin",
@@ -42875,7 +43111,13 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-30": [
+        "13:00",
+        "19:00"
+      ]
+    }
   },
   {
     "id": "spb-magic-flute-mariinsky",
@@ -42899,7 +43141,13 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-31": [
+        "13:00",
+        "18:00"
+      ]
+    }
   },
   {
     "id": "spb-bach-christmas",
@@ -45570,7 +45818,33 @@ const OV_EVENTS=[
       "2027-01-06",
       "2027-01-07",
       "2027-01-08"
-    ]
+    ],
+    "starts": {
+      "2026-12-30": [
+        "19:00"
+      ],
+      "2026-12-31": [
+        "15:00"
+      ],
+      "2027-01-02": [
+        "19:00"
+      ],
+      "2027-01-03": [
+        "19:00"
+      ],
+      "2027-01-04": [
+        "15:00"
+      ],
+      "2027-01-06": [
+        "19:00"
+      ],
+      "2027-01-07": [
+        "19:00"
+      ],
+      "2027-01-08": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "ekb-christmas",
@@ -47278,7 +47552,12 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://mosconcert.moscow/meropriyatiya/klassika/muzykalnye-vechera-na-arbate-shubert-mendelson/"
+    "dateUrl": "https://mosconcert.moscow/meropriyatiya/klassika/muzykalnye-vechera-na-arbate-shubert-mendelson/",
+    "starts": {
+      "2027-01-12": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-scriabin-seasons",
@@ -47303,7 +47582,12 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://mosconcert.moscow/meropriyatiya/klassika/muzykalnye-vechera-na-arbate-vremena-goda-chaykovskiy-pyatstsolla/"
+    "dateUrl": "https://mosconcert.moscow/meropriyatiya/klassika/muzykalnye-vechera-na-arbate-vremena-goda-chaykovskiy-pyatstsolla/",
+    "starts": {
+      "2027-01-15": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-scriabin-new-year",
@@ -47328,7 +47612,12 @@ const OV_EVENTS=[
     ],
     "workIds": [],
     "checked": "2026-12-15",
-    "dateUrl": "https://nebesnyymost.ru/events/debyussi-brams-chaykovskiy-novogodniy-vecher-v-muzee-skryabina/"
+    "dateUrl": "https://nebesnyymost.ru/events/debyussi-brams-chaykovskiy-novogodniy-vecher-v-muzee-skryabina/",
+    "starts": {
+      "2026-12-24": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-berezovsky-pupils",
@@ -47352,7 +47641,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-26": [
+        "17:00"
+      ]
+    }
   },
   {
     "id": "msk-scriabin-vocal",
@@ -47376,7 +47670,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-17": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-scriabin-festivities",
@@ -47400,7 +47699,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-24": [
+        "18:00"
+      ]
+    }
   },
   {
     "id": "spb-brodsky-drinks",
@@ -47496,7 +47800,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-23": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "spb-integral-heliogabalus",
@@ -47520,7 +47829,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-24": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-mhat-seagull",
@@ -47544,7 +47858,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-23": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-mhat-duel",
@@ -47568,7 +47887,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-23": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-mhat-seryozha",
@@ -47592,7 +47916,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-30": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-mhat-viy",
@@ -47616,7 +47945,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-04": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-mhat-kuprin",
@@ -47640,7 +47974,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-10": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-mhat-sisters",
@@ -47664,7 +48003,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-14": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-mhat-sonnets",
@@ -47688,7 +48032,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-14": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-mhat-igor",
@@ -47712,7 +48061,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-22": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-mhat-overcoat",
@@ -47736,7 +48090,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-23": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-mhat-flight",
@@ -47760,7 +48119,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-27": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-mhat-school",
@@ -47784,7 +48148,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-29": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-mhat-cyrano",
@@ -47808,7 +48177,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2027-01-31": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-letov-mediation",
@@ -49619,7 +49993,18 @@ const OV_EVENTS=[
     "sessionDates": [
       "2026-12-27",
       "2026-12-30"
-    ]
+    ],
+    "starts": {
+      "2026-12-27": [
+        "18:00"
+      ],
+      "2026-12-30": [
+        "18:30"
+      ]
+    },
+    "startUrls": {
+      "2026-12-30": "https://scriabinmuseum.ru/poster/10224/"
+    }
   },
   {
     "id": "msk-ges2-devia",
@@ -49704,7 +50089,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-16": [
+        "16:00"
+      ]
+    }
   },
   {
     "id": "msk-zaryadye-rubalcaba",

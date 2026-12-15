@@ -53,6 +53,11 @@ function ovEventStatus(event){
 }
 /** @param {OnViewEvent} event */
 function ovPeriod(event){
+  if(event.starts){
+    const days=Object.keys(event.starts).sort();
+    const list=days.map(day=>ovDate(day)+' · '+event.starts?.[day].join(' / ')).join(' · ');
+    return days.at(-1)===event.to?list:list+ovText(' · окончание ',' · ends ')+ovDate(event.to);
+  }
   if(event.sessionDates)return event.sessionDates.map(d=>ovDate(d)).join(' · ');
   if(event.from===event.to)return ovDate(event.from);
   return ovDate(event.from,event.from.slice(0,4)===event.to.slice(0,4))+' — '+ovDate(event.to);

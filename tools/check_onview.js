@@ -288,6 +288,25 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
       const days=e.sessionDates;
       assert(Array.isArray(days)&&days.length>=2&&days[0]===e.from&&days.at(-1)===e.to&&days.every((d,i)=>isDay(d)&&(!i||d>days[i-1])),e.id+' session dates');
     }
+    if(e.starts!==undefined||e.startUrls!==undefined){
+      const starts=e.starts;
+      assert(starts&&typeof starts==='object'&&!Array.isArray(starts)&&!e.bySchedule&&
+        !e.sourceKind&&starts[e.from]&&(!e.sessionDates||e.sessionDates.every(day=>starts[day])),e.id+' start dates');
+      for(const [day,times] of Object.entries(starts)){
+        assert(isDay(day)&&e.from<=day&&day<=e.to&&(!e.sessionDates||e.sessionDates.includes(day))&&
+          Array.isArray(times)&&times.length&&times.every((time,i)=>typeof time==='string'&&
+          /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(time)&&(!i||times[i-1]<time)&&
+          ovInstants(buildings.get(e.venueId).city,day+'T'+time).length===1),e.id+' invalid local session');
+      }
+      if(e.startUrls!==undefined){
+        const urls=e.startUrls;
+        assert(urls&&typeof urls==='object'&&!Array.isArray(urls)&&Object.keys(urls).length,e.id+' start sources');
+        for(const [day,url] of Object.entries(urls)){
+          assert(isDay(day)&&starts[day]&&(url===e.dateUrl||url===e.url),e.id+' start source not linked');
+          institutional(url,programmeHosts);
+        }
+      }
+    }
     institutional(e.url,programmeHosts);
     if(e.sourceKind!==undefined){
       assert(e.sourceKind==='exhibitionHistory'&&e.category==='exhibition'&&e.workIds.length

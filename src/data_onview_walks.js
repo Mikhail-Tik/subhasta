@@ -422,7 +422,7 @@ function ovProvisional(event){
 }
 /** @param {OnViewEvent} event @param {string} day */
 function ovOnDay(event,day){
-  if(ovProvisional(event))return false;
+  if(ovProvisional(event)||event.starts&&!event.starts[day])return false;
   return event.from<=day&&event.to>=day&&!event.bySchedule&&!ovDayOff(event,day)&&(!event.sessionDates||event.sessionDates.includes(day));
 }
 /** @param {string} venueId @param {string} day */
@@ -436,7 +436,7 @@ function ovVisitOptions(venueId,day){
 const ovTaskSlots=length=>length===2?[0,1,1]:length===3?[0,1,2]:[1,2,3];
 
 /** @param {OvArrivalCheck} row */
-const ovEntryRisk=row=>['at-last-entry','after-last-entry','at-close','after-close','venue-closed','event-closed','unconfirmed'].includes(row.status);
+const ovEntryRisk=row=>['at-last-entry','after-last-entry','at-close','after-close','venue-closed','event-closed','unconfirmed','at-start','after-start'].includes(row.status);
 
 /** Project both stops to the same civil clock. Work in elapsed minutes so
  * offset changes and midnight are handled consistently with the invite.
@@ -650,9 +650,9 @@ const OV_EVENT_QUESTIONS=[
 
 // Meeting plus published walking estimates only. No time for visits, queues
 // or waiting until opening. A clock comparison never establishes admission.
-/** @typedef {{status:'outdoor'|'unknown'|'unconfirmed'|'special'|'venue-closed'|'event-closed'|
+/** @typedef {{status:'outdoor'|'unknown'|'unconfirmed'|'special'|'before-start'|'at-start'|'after-start'|'venue-closed'|'event-closed'|
  * 'before-open'|'within-hours'|'at-last-entry'|'after-last-entry'|'at-close'|'after-close',
- * hours?:NonNullable<OnViewCalendar['hours']>[number],url?:string,note?:OnViewText}} OvArrivalCheck */
+ * starts?:string[],hours?:NonNullable<OnViewCalendar['hours']>[number],url?:string,note?:OnViewText}} OvArrivalCheck */
 /** @typedef {OvArrivalCheck & {venueId:string,minutes:number,day:string,time:string}} OvArrival */
 /** Compare the civil time on the arrival date, including a change of day.
  * @param {OnViewVenue} v @param {string} day @param {string} time
@@ -663,6 +663,13 @@ function ovArrivalCheck(v,day,time,event){
   if(event&&event.venueId===v.venueId){
     if(ovProvisional(event)||event.bySchedule||day<event.from||day>event.to||event.sessionDates&&!event.sessionDates.includes(day))
       return {status:'unconfirmed',url:event.dateUrl||event.url};
+    if(event.starts){
+      const starts=event.starts[day],url=event.startUrls?.[day]||event.url;
+      if(!starts)return {status:'unconfirmed',url};
+      // A missed matinee does not rule out an advertised evening performance.
+      const next=starts.find(at=>at>=time);
+      return {status:!next?'after-start':next===time?'at-start':'before-start',starts,url};
+    }
     // A specific session, lecture or tour can have separate access.
     if(event.category!=='exhibition'||event.sessionDates||event.from===event.to)
       return {status:'special',url:event.url,note:exception?.url===event.url?exception.note:undefined};

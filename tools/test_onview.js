@@ -1184,3 +1184,40 @@ test('each walking start agrees with the individual venue and auction evidence r
       room.includes(w.sale.venueUrl)&&room.includes(','+w.sale.date+','+w.sale.lot+','),w.id);
   }
 });
+
+test('concerts, overnight starts and multiple local performances use the arrival clock',()=>{
+  const {ovArrivalCheck,ovWalkArrivals,ovVisitOptions}=require('./check_onview');
+  const at=(id,day,time)=>{
+    const e=events.find(e=>e.id===id);
+    return ovArrivalCheck(venues.find(v=>v.venueId===e.venueId),day,time,e);
+  };
+  const sample=events.filter(e=>e.starts);
+  assert(sample.length>=72);
+  assert(sample.flatMap(e=>Object.values(e.starts).flat()).length>=83);
+  const stops=['msk-pushkin-gallery','msk-scriabin'];
+  for(const [start,eta,kind] of [['16:40','16:59','before-start'],['16:41','17:00','at-start'],['16:45','17:04','after-start']]){
+    const row=ovWalkArrivals({stops,when:'2026-12-26T'+start,subject:'pushkin-food',programmes:['msk-berezovsky-pupils']})[1];
+    assert.equal(row.time,eta);assert.equal(row.status,kind);
+    assert.deepEqual([...row.starts],['17:00']);
+  }
+  const flute='spb-magic-flute-mariinsky';
+  for(const [time,status] of [['12:45','before-start'],['13:00','at-start'],['13:01','before-start'],['18:01','after-start']]){
+    const row=at(flute,'2026-12-31',time);
+    assert.equal(row.status,status);
+    assert.deepEqual([...row.starts],['13:00','18:00']);
+  }
+  const candles='msk-scriabin-candles';
+  assert.equal(at(candles,'2026-12-27','18:20').status,'after-start');
+  const later=at(candles,'2026-12-30','18:20');
+  assert.equal(later.status,'before-start');
+  assert.equal(later.url,events.find(e=>e.id===candles).dateUrl);
+  assert(!ovVisitOptions('spb-manege','2026-12-20').some(e=>e.id==='night-at-manege-2026'));
+  assert.equal(at('night-at-manege-2026','2026-12-20','09:00').status,'unconfirmed');
+});
+test('start fields reject wrong dates, duplicate times and unrelated documents',()=>{
+  const id='spb-magic-flute-mariinsky',day='2026-12-31';
+  for(const edit of [e=>e.starts={},e=>e.starts[day]=['19:00','18:00'],e=>e.starts[day]=['19:00','19:00'],
+    e=>e.starts[day]=['25:00'],e=>e.starts['2026-12-30']=['13:00'],e=>e.startUrls={[day]:'https://www.metmuseum.org/art'}]){
+    rejectMutation(data=>edit(data.events.find(e=>e.id===id)));
+  }
+});

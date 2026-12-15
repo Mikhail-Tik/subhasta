@@ -470,7 +470,7 @@ function ovFieldView(el){
     const p=s.route||ovFieldPlan(v.venueId,s);
     const bridge=ovBridge({...p,lensId:s.lensId},v.venueId);
     const arrival=ovWalkArrivals(p).find(row=>row.venueId===v.venueId);
-    if(arrival&&ovEntryRisk(arrival)){
+    if(arrival&&(ovEntryRisk(arrival)||arrival.starts)){
       $('#ol-arrival',el).textContent=t('По плану ','Planned ')+ovArrivalClock(arrival,p.when.slice(0,10))+' · '+ovArrivalLabel(arrival);
     }
     panel.innerHTML=`<article data-venue-id="${bridge.venueId}" data-route-id="${bridge.routeId}" data-lens-id="${bridge.lensId}" data-lat="${bridge.lat}" data-lon="${bridge.lon}">

@@ -362,6 +362,39 @@ async function audit(){
     assert.deepEqual(await get('.ow-arrival time').allTextContents(),['23:57','00:00','00:02']);
     assert((await get('.ow-arrival').nth(1).textContent()).includes('1 January 2027'));
     assert(await get('.ow-arrival').evaluateAll(els=>els.every(el=>el.scrollWidth<=el.clientWidth+2)));
+    // The time in the link is the meeting, while the second programme
+    // starts at 17:00 and the walk to the second venue takes 19 minutes.
+    await p.setViewportSize({width:390,height:844});
+    for(const lang of ['ru','en']){
+      if(await p.getAttribute('html','lang')!==lang)await click('#langBtn');
+      const label=lang==='ru'?'После начала в 17:00':'Already started at 17:00';
+      const example=base+'walk/msk-pushkin-gallery.msk-scriabin~books~4~2026-12-26T16:45~pushkin-food~p1:msk-berezovsky-pupils';
+      await p.goto(example);
+      await p.waitForSelector('.ow-arrival[data-arrival="after-start"]');
+      const late=get('.ow-arrival[data-arrival="after-start"]');
+      assert((await late.innerText()).includes(label));
+      assert.equal(await late.locator('time').innerText(),'17:04');
+      assert.equal(await late.locator('a').getAttribute('href'),OV_EVENTS.find(e=>e.id==='msk-berezovsky-pupils').url);
+      await click('[data-ow=share]');
+      const guest=await p.evaluate(()=>window.sent);
+      assert(guest.text.includes(label));
+      const [calendar]=await Promise.all([p.waitForEvent('download'),click('[data-ow=ical]')]);
+      const file=fs.readFileSync(await calendar.path(),'utf8').replaceAll('\r\n ','');
+      assert(file.includes(label)&&file.includes('DTSTART:20261226T134500Z'));
+      await p.goto(guest.url);
+      await p.waitForSelector('.ow-arrival[data-arrival="after-start"]');
+      assert((await late.innerText()).includes(label));
+      await click('.ol-enter');await click('[data-ol-next]');
+      await p.waitForSelector('#ol-arrival:not(:empty)');
+      assert((await get('#ol-arrival').innerText()).includes(label));
+      if(directory)await get('.ol-reticle').screenshot({path:directory+'/concert-'+lang+'.jpg',quality:92});
+      await p.goto(base+'events/spb-magic-flute-mariinsky');
+      await p.waitForSelector('#ov-feature .ov-dates');
+      assert.match(await get('#ov-feature .ov-dates').innerText(),/13:00 \/ 18:00/);
+      await p.goto(base+'walk/spb-mariinsky-2.spb-mariinsky~art~4~2026-12-31T13:01~spb-magic-flute-mariinsky');
+      await p.waitForSelector('[data-arrival="before-start"]',{state:'attached'});
+      assert.match(await get('[data-arrival="before-start"]').first().textContent(),/18:00/);
+    }
     assert.deepEqual(errors,[]);
     console.log('PASS · four programme pairs, invitation, QR view, calendar, guest, copy, reload, lens, dates, order, removal and malformed codes');
   }finally{await browser.close();}

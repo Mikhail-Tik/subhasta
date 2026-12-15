@@ -120,6 +120,8 @@ interface OnViewEvent {
   dateUrl?:string
   scheduleEntry?:{lang:'ru'|'en',text:string}
   sessionDates?:string[]
+  starts?:Record<string,string[]>
+  startUrls?:Record<string,string>
   bySchedule?:true
   title:OnViewText
   from:string
