@@ -181,11 +181,28 @@ async function audit(){
     await click('#ol-geo');
     await p.evaluate(()=>window.fix(55.727875,37.60164,5000));
     await get('[data-ol-id="msk-mamm"]').focus();
+    await p.evaluate(()=>window.fix(55.745668,37.605123,28));
+    assert.match(await get('#ol-precision').textContent(),/±15°/);
+    assert.match(await get('#ol-spread').getAttribute('d'),/A85 85/);
+    const cone=await get('#ol-spread').getAttribute('d');
+    await p.evaluate(()=>window.fix(55.745668,37.605123,7));
+    assert.match(await get('#ol-precision').textContent(),/±4°/);
+    assert.notEqual(await get('#ol-spread').getAttribute('d'),cone);
+    if(shots){
+      await p.setViewportSize({width:390,height:1150});
+      await p.evaluate(()=>window.scrollTo(0,0));
+      await get('.ol-scope').screenshot({path:shots+'/precision.jpg',quality:90});
+    }
     await p.evaluate(()=>window.fix(55.746668,37.605123,4));
     assert.equal(await get('#ol-list button').first().getAttribute('data-ol-id'),'msk-pushkin-gallery');
     assert.equal(await p.evaluate(()=>document.activeElement.dataset.olId),'msk-mamm');
     assert.equal(await get('#ol-pointer').evaluate(n=>n.style.visibility),'hidden');
     assert.match(p.url(),/event\/pushkin-fayet$/);
+    assert.equal(await get('#ol-spread').getAttribute('d'),null);
+    assert.match(await get('#ol-precision').textContent(),/табличкой|street number/);
+    await click('#ol-geo');
+    assert.equal(await get('#ol-precision').textContent(),'');
+    assert.equal(await get('#ol-spread').getAttribute('d'),null);
     await p.evaluate(()=>window.fix(NaN,0,-1));
     assert(!/NaN/.test(await get('#ol-origin').textContent()));
     await p.goto(url+'lens/saint-petersburg/books/spb-brodsky');
@@ -195,6 +212,28 @@ async function audit(){
     await p.waitForSelector('#ow-size');
     assert.equal(new URL(p.url()).hash,walkLink);
     assert.match(walkLink,/~books~/);
+    await p.goto(url+'lens/moscow/art/msk-ges-2');
+    await p.waitForSelector('#ol-compass');
+    await p.evaluate(()=>{
+      window.requests=0;
+      DeviceOrientationEvent.requestPermission=()=>new Promise(resolve=>{
+        window.requests++;window.grantCompass=()=>resolve('granted');
+      });
+    });
+    await click('#ol-compass');
+    assert.equal(await get('#ol-compass').getAttribute('aria-busy'),'true');
+    await click('#ol-compass');
+    const oldHeading=await get('#ol-heading').inputValue();
+    await p.evaluate(async()=>{
+      window.grantCompass();
+      await new Promise(r=>requestAnimationFrame(r));
+      window.dispatchEvent(new DeviceOrientationEvent('deviceorientationabsolute',{absolute:true,alpha:123}));
+      await new Promise(r=>requestAnimationFrame(r));
+    });
+    assert.equal(await p.evaluate(()=>window.requests),1);
+    assert.equal(await get('#ol-compass').getAttribute('aria-pressed'),'false');
+    assert.equal(await get('#ol-compass').getAttribute('aria-busy'),null);
+    assert.equal(await get('#ol-heading').inputValue(),oldHeading);
     const {OV_QUIZZES,OV_EVENTS,OV_WALKS}=require('./check_onview');
     let answered=0;
     for(const {routeId:slug,stops} of OV_WALKS){

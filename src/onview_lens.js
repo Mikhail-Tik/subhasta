@@ -148,13 +148,14 @@ function ovFieldView(el){
               </g>
               <g id="ol-cardinals"></g>
               <g id="ol-dots"></g>
-              <g id="ol-pointer"><path d="M0-86L6-70L0-73L-6-70Z" fill="currentColor"/><path d="M0 -67V-16" stroke-dasharray="2 3"/></g>
+              <g id="ol-pointer"><path id="ol-spread" fill="#efd09845" stroke="#efd09899" stroke-width=".75"/><path d="M0-86L6-70L0-73L-6-70Z" fill="currentColor"/><path d="M0 -67V-16" stroke-dasharray="2 3"/></g>
               <circle r="5" fill="#b8e4cf" stroke="none"/>
             </svg>
           </div>
           <div class="ol-target-nav"><button data-ol-step="-1" aria-label="${t('Предыдущая цель','Previous target')}">←</button><div id="ol-target"></div><button data-ol-step="1" aria-label="${t('Следующая цель','Next target')}">→</button></div>
           <div id="ol-leg" class="ow-row"></div>
           <div class="ow-row ol-readout"><span id="ol-angle"></span><strong id="ol-delta"></strong><span id="ol-range"></span></div>
+          <div id="ol-precision"></div>
           <label class="ol-heading">${t('Азимут','Heading')} <input id="ol-heading" type="range" min="0" max="359" step="1" value="${s.heading}"><output for="ol-heading"></output></label>
           <div class="ol-switches">
             <button id="ol-geo" aria-pressed="false">${t('Геопозиция','Location')}</button>
@@ -204,15 +205,32 @@ function ovFieldView(el){
     });
     const arrow=target?distance(target):null;
     const d=arrow?ovWrap(arrow.bearing-h):0;
-    const here=arrow&&arrow.metres<Math.max(5,accuracy);
+    const here=arrow&&arrow.metres<=Math.max(5,accuracy);
     pointer.style.visibility=arrow&&!here?'visible':'hidden';
     pointer.setAttribute('transform','rotate('+d+')');
     delta.textContent=!arrow?t('Нет точек','No stops'):here?t('В пределах точности','Within accuracy'):Math.abs(d)<4?t('Прямо','Ahead'):(d<0?'← ':'')+Math.round(Math.abs(d))+'°'+(d>0?' →':'');
     angle.textContent=arrow&&!here?directions[Math.round(arrow.bearing/45)%8]+' '+degrees(arrow.bearing):'';
-    range.textContent=arrow?ovLength(arrow.metres):'';
+    range.textContent=arrow?(accuracy?'≈ ':'')+ovLength(arrow.metres):'';
     $('#ol-mode',el).textContent=[accuracy?'GPS':t('Модель','Simulated'),headingSeen?t('компас','compass'):t('вручную','manual')].join(' · ');
   }
   function project(){
+    // Angle subtended by the reported location uncertainty on a local
+    // tangent plane. This is not a measurement of compass accuracy.
+    const cone=$('#ol-spread',el),caption=$('#ol-precision',el);
+    const metres=target?distance(target).metres:0;
+    cone.removeAttribute('d');caption.textContent='';
+    if(target&&accuracy){
+      if(metres<=Math.max(5,accuracy)){
+        caption.textContent=t('Точка в пределах погрешности. Сверьте адрес с табличкой на здании.',
+          'Inside the location margin. Check the street number on the building.');
+      }else if(metres<50000){
+        const spread=Math.asin(accuracy/metres),dx=85*Math.sin(spread),dy=-85*Math.cos(spread);
+        cone.setAttribute('d','M0 0 L'+(-dx)+' '+dy+' A85 85 0 0 1 '+dx+' '+dy+'Z');
+        const label='±'+Math.ceil(spread/ovRad)+'°';
+        caption.textContent=t('Разброс из-за GPS около ','Estimated GPS bearing margin ')+label+
+          t('. Погрешность компаса отдельно.',' · excludes compass error.');
+      }else caption.textContent=t('До цели больше 50 км. Проверьте город.','Target over 50 km away. Check the city.');
+    }
     const max=Math.max(1,...local.map(v=>distance(v).metres));
     dots.innerHTML=local.map(v=>{
       const {metres,bearing}=distance(v),r=80*Math.sqrt(metres/max);
@@ -440,7 +458,7 @@ function ovFieldView(el){
     const apple=event.webkitCompassHeading;
     const a=typeof apple==='number'&&(event.webkitCompassAccuracy??0)>=0?apple:
       event.absolute&&event.alpha!==null?360-event.alpha:NaN;
-    if(!Number.isFinite(a))return;
+    if(!Number.isFinite(a)||a<0||a>360)return;
     headingSeen=true;clearTimeout(compassTimer);
     s.heading=(a+(screen.orientation?.angle||0)+360)%360;
     if(!frame)frame=requestAnimationFrame(turn);
@@ -450,21 +468,23 @@ function ovFieldView(el){
     clearTimeout(compassTimer);cancelAnimationFrame(frame);frame=0;
     window.removeEventListener('deviceorientation',orient);
     window.removeEventListener('deviceorientationabsolute',/** @type {EventListener} */(orient));
-    pressed(compass,false);
+    pressed(compass,false);compass.removeAttribute('aria-busy');
   }
   function rejectCompass(){
     stopCompass();turn();notice.textContent=t('Нет абсолютного азимута. Поверните шкалу вручную.','No absolute heading. Use the slider.');
   }
   compass.onclick=async()=>{
     notice.textContent='';
-    if(usingCompass){stopCompass();turn();return;}
+    if(compass.getAttribute('aria-pressed')==='true'){stopCompass();turn();return;}
     const ticket=++compassEpoch;
+    pressed(compass,true);
+    compass.setAttribute('aria-busy','true');
     try{
       if(typeof DeviceOrientationEvent==='undefined')return rejectCompass();
       const api=/** @type {typeof DeviceOrientationEvent & {requestPermission?:(absolute?:boolean)=>Promise<string>}} */(DeviceOrientationEvent);
       if(api.requestPermission&&await api.requestPermission(true)!=='granted')throw Error();
       if(ticket!==compassEpoch||!available())return;
-      usingCompass=true;pressed(compass,true);
+      usingCompass=true;compass.removeAttribute('aria-busy');
       window.addEventListener('deviceorientation',orient);
       window.addEventListener('deviceorientationabsolute',/** @type {EventListener} */(orient));
       compassTimer=window.setTimeout(()=>{if(!headingSeen)rejectCompass();},4500);

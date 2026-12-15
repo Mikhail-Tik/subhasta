@@ -101,3 +101,7 @@
 .ow-quiz-doc a{display:inline-block;max-width:100%}
 
 #ov-feature .ov-event-lens{display:inline-block;align-self:flex-start;color:var(--ov-brass);font:14px/1.4 var(--ui);text-underline-offset:4px;margin:0 0 9px;padding-block:5px}
+
+#ol-precision{color:var(--ov-brass);font:14px/1.4 var(--ui);max-width:44ch;text-align:center;margin:0 auto}
+#ol-precision:empty{display:none}
+#ol-compass[aria-busy=true]{border-style:dashed}
