@@ -110,7 +110,7 @@ function ovAddress(v,subject='',walk=true){
 /** @param {OnViewEvent} e @param {boolean} [link] */
 function ovProgrammeTerms(e,link=false){
   if(!e.access)return '';
-  const proof=link?ovSource(e.url,ovText('Условия у организатора →','Organiser’s terms →')):'';
+  const proof=link?ovProgrammeSource(e,ovText('Условия у организатора →','Organiser’s terms →')):'';
   return `<small class="ov-terms" data-terms="${e.id}">${esc(ovText(...e.access))}${proof?' '+proof:''}</small>`;
 }
 /** A programme may use a side entrance. Never move the shared venue marker.
@@ -664,6 +664,7 @@ function ovCalendar(el){
 
 /** @param {OnViewEvent} e @param {string} primary */
 function ovProgrammeSource(e,primary){
+  if(e.url.startsWith('https://spbcult.ru/'))return ovSource(e.url,ovText('Афиша «Культуры Петербурга» →','St Petersburg city listings →'));
   return ovSource(e.url,e.sourceKind==='exhibitionHistory'?ovText('История выставок в каталоге →','Catalogue exhibition history →'):primary);
 }
 // Loans without a documented building cannot enter the visit planner.
@@ -717,7 +718,7 @@ function ovLinkedEvents(w){
           <div class="ov-stop">
             <div><span>${ovPeriod(e)}</span><b>${esc(city)}</b>${ovProvisional(e)?ovEventLabel(e):''}</div>
             <div><a href="#onview/events/${e.id}">${esc(t(...e.title))} →</a><small>${esc(ovVenueName(ovVenue(e.venueId)))}</small>
-            <div>${e.sourceKind?ovSource(w.collection.url,t('История выставок в каталоге','Catalogue exhibition history')):ovSource(e.url,t('Организатор','Organiser'))}${e.sourceKind&&e.dateUrl?ovSource(e.dateUrl,t('Реестр MoMA · № 1048, CSV','MoMA register · 1048, CSV')):''}${supplement?ovSource(supplement,supplement===w.collection.url?t('История выставок в каталоге','Catalogue exhibition history'):t('Документ о работе','Object documentation')):''}</div></div>
+            <div>${e.sourceKind?ovSource(w.collection.url,t('История выставок в каталоге','Catalogue exhibition history')):ovProgrammeSource(e,t('Организатор','Organiser'))}${e.sourceKind&&e.dateUrl?ovSource(e.dateUrl,t('Реестр MoMA · № 1048, CSV','MoMA register · 1048, CSV')):''}${supplement?ovSource(supplement,supplement===w.collection.url?t('История выставок в каталоге','Catalogue exhibition history'):t('Документ о работе','Object documentation')):''}</div></div>
             ${history.length>1&&!ovProvisional(e)?`<button data-ov-visit="${e.id}" aria-label="${esc(t('Показать на глобусе','Show on globe')+' · '+city+' · '+t(...e.title))}">${t('На глобусе','On globe')} →</button>`:''}
           </div>`;
       }).join('')}</section>`;

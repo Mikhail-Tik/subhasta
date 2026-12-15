@@ -4,7 +4,7 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const {server}=require('./audit_onview');
-const {ovQuizRoute,OV_LENSES,OV_QUIZZES,OV_EVENT_QUESTIONS,OV_EVENTS,ovFriendPairs,ovVisitOptions}=require('./check_onview');
+const {OV_FOOT,ovQuizRoute,OV_LENSES,OV_QUIZZES,OV_EVENT_QUESTIONS,OV_EVENTS,ovFriendPairs,ovVisitOptions}=require('./check_onview');
 const events=new Map(OV_EVENTS.map(e=>[e.id,e]));
 const questions=new Map();
 for(const q of [...Object.values(OV_QUIZZES).flat(),...OV_EVENT_QUESTIONS]){
@@ -53,6 +53,15 @@ function samples(){
     const code='ekb-yeltsin.ekb-fine-arts~art~4~'+e.from+'T09:30~~p1:'+e.id;
     plans.push({code,ids:[e.id]});
     seen.add(e.id);
+  }
+  // Include the archive and dated performances beyond the holiday sample.
+  const petersburg=["spb-rimsky-balakirev","spb-rimsky-festive-walk","spb-rimsky-christmas-angels","spb-dmitriev-chukovsky","spb-italian-community","spb-ice-sound","spb-m2-christmas-tale","spb-m2-aida","spb-m2-dead-souls","spb-m2-butterfly","spb-m2-boris","spb-hall-france","spb-hall-firebird","spb-hall-taurida","spb-hall-brahms","spb-hall-britten","spb-anna-trauma","spb-anna-water","spb-anna-trap","spb-anna-lost-adults","spb-anna-time-of-earth","spb-anna-seventh-heaven","spb-anna-open-storage","spb-anna-surprise","spb-anna-fox-fire","spb-anna-memory"];
+  for(const id of petersburg){
+    if(seen.has(id))continue;
+    const e=events.get(id),a=e.venueId;
+    const b=Object.keys(OV_FOOT[a]).find(x=>x!==a);
+    const code=a+'.'+b+'~art~4~'+e.from+'T09:30~~p1:'+id;
+    plans.push({code,ids:[id]});seen.add(id);
   }
   return plans;
 }
@@ -200,6 +209,13 @@ async function audit(){
           if(id==='ekb-clown-cabaret'&&process.env.OV_SHOTS){
             require('node:fs').mkdirSync(process.env.OV_SHOTS,{recursive:true});
             await get('[data-selected-event="ekb-clown-cabaret"]').screenshot({path:process.env.OV_SHOTS+'/ekb-clown-'+lang+'.jpg',quality:93});
+          }
+          if(id==='spb-m2-aida'){
+            const card=get('[data-selected-event="spb-m2-aida"]');
+            const evidence=card.locator('a[href^="https://spbcult.ru/"]');
+            assert.equal(await evidence.count(),2);
+            assert.match(await evidence.first().innerText(),/Культуры Петербурга|St Petersburg city listings/);
+            if(process.env.OV_SHOTS)await card.screenshot({path:process.env.OV_SHOTS+'/spb-aida-'+lang+'.jpg',quality:93});
           }
           const q=questions.get(id);
           assert(q,id);

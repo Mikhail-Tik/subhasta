@@ -1816,3 +1816,18 @@ test('The Snow Maiden has separate literary, musical and visual evidence',()=>{
   assert(OV_COLLECTION.find(w=>w.id===id));
 });
 require('./test_onview_hermitage_met');
+test('Petersburg winter listings separate a cast, city programme, rink schedule and gallery archive',()=>{
+  const {OV_EVENTS,ovVisitOptions,OV_EVENT_QUESTIONS}=require('./check_onview');
+  const ids=["spb-rimsky-balakirev","spb-rimsky-festive-walk","spb-rimsky-christmas-angels","spb-dmitriev-chukovsky","spb-italian-community","spb-ice-sound","spb-m2-christmas-tale","spb-m2-aida","spb-m2-dead-souls","spb-m2-butterfly","spb-m2-boris","spb-hall-france","spb-hall-firebird","spb-hall-taurida","spb-hall-brahms","spb-hall-britten","spb-anna-trauma","spb-anna-water","spb-anna-trap","spb-anna-lost-adults","spb-anna-time-of-earth","spb-anna-seventh-heaven","spb-anna-open-storage","spb-anna-surprise","spb-anna-fox-fire","spb-anna-memory"];
+  const data=ids.map(id=>OV_EVENTS.find(e=>e.id===id));
+  assert.equal(data.filter(e=>e.url.startsWith('https://spbcult.ru/')).length,10);
+  assert.equal(data.filter(e=>e.venueId==='spb-anna-nova'&&e.to<'2026-01-01').length,10);
+  const sessions=data.flatMap(e=>Object.entries(e.starts||{}).flatMap(([day,times])=>times.map(t=>[e,day,t])));
+  assert.equal(sessions.length,24);
+  for(const [e,day] of sessions)assert(ovVisitOptions(e.venueId,day).some(row=>row.id===e.id),e.id);
+  assert.equal(sessions.filter(([e,day,t])=>e.finishes?.[day]?.[t]?.at==='21:30').length,8);
+  assert.equal(OV_EVENT_QUESTIONS.filter(q=>ids.includes(q.events[0])).length,26);
+  const tour=data.find(e=>e.id==='spb-dmitriev-chukovsky');
+  assert.deepEqual(Object.keys(tour.starts),['2027-01-23','2027-01-30']);
+  assert(!ovVisitOptions(tour.venueId,'2027-01-24').some(e=>e.id===tour.id));
+});

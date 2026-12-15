@@ -70025,6 +70025,830 @@ const OV_EVENTS=[
       }
     },
     "from": "2027-01-10"
+  },
+  {
+    "id": "spb-rimsky-balakirev",
+    "venueId": "spb-rimsky-korsakov",
+    "category": "concert",
+    "title": [
+      "Великая русская классика. К юбилею Милия Балакирева",
+      "Russian Classics. A Tribute to Mily Balakirev"
+    ],
+    "description": [
+      [
+        "В квартире Римского-Корсакова солисты «Петербург-концерта» исполняют музыку композиторов «Могучей кучки».",
+        "Soloists from Petersburg Concert perform works by the group of composers known as The Five at Rimsky-Korsakov’s apartment."
+      ],
+      [
+        "В программе участвуют два певца, скрипачка Любовь Стекольщикова и пианист Сергей Форостяный. Прислушайтесь, как скрипка отвечает голосам.",
+        "Two singers share the programme with violinist Lyubov Stekolshchikova and pianist Sergei Forostyany. Listen for the violin’s replies to the voices."
+      ]
+    ],
+    "url": "https://theatremuseum.ru/page/newyearmuseum_2027#:~:text=%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B0%D1%8F%20%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B8%D0%BA%D0%B0",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2027-01-02",
+    "from": "2027-01-02",
+    "starts": {
+      "2027-01-02": [
+        "15:00"
+      ]
+    }
+  },
+  {
+    "id": "spb-rimsky-festive-walk",
+    "venueId": "spb-rimsky-korsakov",
+    "category": "lecture",
+    "title": [
+      "Без балов и карточных столов. Святочные вечера «Могучей кучки»",
+      "No Balls or Card Tables. Christmas with The Five"
+    ],
+    "description": [
+      [
+        "Лекция проходит во время прогулки по мемориальным комнатам. Участники узнают, как композиторы отмечали Святки в доме Римского-Корсакова.",
+        "The lecture takes place on a walk through the memorial rooms. The subject is how the composers spent the Christmas season at Rimsky-Korsakov’s home."
+      ],
+      [
+        "Зимний сезон петербургских балов здесь предстаёт глазами «Могучей кучки». В анонсе музея есть и два именинника.",
+        "The Five offer a different view of the Petersburg ball season. The museum also tells the story of two birthday celebrations."
+      ]
+    ],
+    "url": "https://theatremuseum.ru/page/newyearmuseum_2027#:~:text=3%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%2014%3A00",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2027-01-03",
+    "from": "2027-01-03",
+    "starts": {
+      "2027-01-03": [
+        "14:00"
+      ]
+    }
+  },
+  {
+    "id": "spb-rimsky-christmas-angels",
+    "venueId": "spb-rimsky-korsakov",
+    "category": "concert",
+    "title": [
+      "Ангелы Рождества",
+      "Angels of Christmas"
+    ],
+    "description": [
+      [
+        "В квартире композитора хор святой благоверной Анны Кашинской соединяет духовные песнопения и колядки. Руководит хором Наталья Медведева.",
+        "The St Anna of Kashin Choir brings sacred chants and carols together in the composer’s apartment. Natalia Medvedeva directs the choir."
+      ],
+      [
+        "Сравните звучание рождественского тропаря и знакомой колядки. В какой момент вы узнаёте мелодию по нескольким нотам?",
+        "Compare a Christmas troparion with a familiar carol. How many notes does it take to recognise the tune?"
+      ]
+    ],
+    "url": "https://theatremuseum.ru/page/newyearmuseum_2027#:~:text=%D0%90%D0%BD%D0%B3%D0%B5%D0%BB%D1%8B%20%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B0",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2027-01-03",
+    "from": "2027-01-03",
+    "starts": {
+      "2027-01-03": [
+        "15:00"
+      ]
+    }
+  },
+  {
+    "id": "spb-dmitriev-chukovsky",
+    "venueId": "spb-sheremetev-palace",
+    "category": "tour",
+    "title": [
+      "Дмитрий Чуковский о Владимире Дмитриеве. Авторская экскурсия",
+      "Dmitry Chukovsky on Vladimir Dmitriev. A Family Tour"
+    ],
+    "description": [
+      [
+        "Дмитрий Чуковский ведёт по выставке своего деда, сценографа Владимира Дмитриева. В Шереметевском дворце рядом с музейными работами показаны картины из семейной коллекции.",
+        "Dmitry Chukovsky leads a tour devoted to his grandfather, stage designer Vladimir Dmitriev. At Sheremetev Palace, paintings from the family collection hang alongside museum works."
+      ],
+      [
+        "В анонсе названы Булгаков, Шостакович и Мейерхольд. Отметьте, какие сведения вы нашли на этикетках, а какие услышали от внука художника.",
+        "The museum introduces Dmitriev through his links with Bulgakov, Shostakovich and Meyerhold. Compare what appears on the labels with what you hear from his grandson."
+      ]
+    ],
+    "url": "https://theatremuseum.ru/event/23012026ShDe",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2027-01-30",
+    "from": "2027-01-23",
+    "starts": {
+      "2027-01-23": [
+        "15:00"
+      ],
+      "2027-01-30": [
+        "15:00"
+      ]
+    },
+    "sessionDates": [
+      "2027-01-23",
+      "2027-01-30"
+    ],
+    "access": [
+      "Музей указывает возраст 12+ и продолжительность 1 час 30 минут.",
+      "The museum lists ages 12+ and a duration of 90 minutes."
+    ]
+  },
+  {
+    "id": "spb-italian-community",
+    "venueId": "spb-new-holland",
+    "category": "workshop",
+    "title": [
+      "Итальянский разговорный клуб. Сюрприз дня",
+      "Italian Conversation Club. Surprise of the Day"
+    ],
+    "description": [
+      [
+        "В пространстве «Сообщество» преподаватель и переводчик Мария Громыко ведёт встречу на итальянском языке.",
+        "Teacher and translator Maria Gromyko hosts a conversation in Italian at the Community space."
+      ],
+      [
+        "Тему подсказывает праздничный календарь. Придумайте, какой сюрприз вы бы спрятали за дверцей, и попробуйте описать его без названия.",
+        "A festive calendar sets the theme. Think of a surprise you might hide behind a door and describe it without naming it."
+      ]
+    ],
+    "url": "https://www.newhollandsp.ru/events/education/italian-speaking-club/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2026-12-18",
+    "from": "2026-12-18",
+    "starts": {
+      "2026-12-18": [
+        "19:00"
+      ]
+    },
+    "access": [
+      "Рекомендуют итальянский от A2. Нужны отдельная регистрация на встречу и дневной билет в «Сообщество» за 300 ₽.",
+      "Italian level A2 or above is recommended. Register separately for the meeting and buy a 300-rouble day ticket to the Community space."
+    ]
+  },
+  {
+    "id": "spb-ice-sound",
+    "venueId": "spb-new-holland",
+    "category": "date",
+    "title": [
+      "Музыкальные сеансы на катке Новой Голландии",
+      "Music Sessions on the New Holland Ice Rink"
+    ],
+    "description": [
+      [
+        "Плейлисты на льду меняются каждый вечер программы. 15 декабря звучат московская и ленинградская электроника 1980-х, 16-го — музыка Боуи, Игги Попа и Лу Рида.",
+        "Each evening has its own playlist. On 15 December the focus is on 1980s electronic music from Moscow and Leningrad. Bowie, Iggy Pop and Lou Reed follow on the 16th."
+      ],
+      [
+        "На следующей неделе в подборке соседствуют кино, вокальный хаус и джаз Эфиопии. В календарь включены восемь сеансов, для которых остров назвал тему и дату.",
+        "The following week brings film music, vocal house and Ethiopian jazz. The calendar includes the eight sessions for which the island published both a theme and a date."
+      ]
+    ],
+    "url": "https://www.newhollandsp.ru/events/concerts/special-music-session-2026-2027/",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2026-12-24",
+    "from": "2026-12-14",
+    "starts": {
+      "2026-12-14": [
+        "20:30"
+      ],
+      "2026-12-15": [
+        "20:30"
+      ],
+      "2026-12-16": [
+        "20:30"
+      ],
+      "2026-12-17": [
+        "20:30"
+      ],
+      "2026-12-21": [
+        "20:30"
+      ],
+      "2026-12-22": [
+        "20:30"
+      ],
+      "2026-12-23": [
+        "20:30"
+      ],
+      "2026-12-24": [
+        "20:30"
+      ]
+    },
+    "sessionDates": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24"
+    ],
+    "finishes": {
+      "2026-12-14": {
+        "20:30": {
+          "at": "21:30",
+          "url": "https://www.newhollandsp.ru/events/concerts/special-music-session-2026-2027/"
+        }
+      },
+      "2026-12-15": {
+        "20:30": {
+          "at": "21:30",
+          "url": "https://www.newhollandsp.ru/events/concerts/special-music-session-2026-2027/"
+        }
+      },
+      "2026-12-16": {
+        "20:30": {
+          "at": "21:30",
+          "url": "https://www.newhollandsp.ru/events/concerts/special-music-session-2026-2027/"
+        }
+      },
+      "2026-12-17": {
+        "20:30": {
+          "at": "21:30",
+          "url": "https://www.newhollandsp.ru/events/concerts/special-music-session-2026-2027/"
+        }
+      },
+      "2026-12-21": {
+        "20:30": {
+          "at": "21:30",
+          "url": "https://www.newhollandsp.ru/events/concerts/special-music-session-2026-2027/"
+        }
+      },
+      "2026-12-22": {
+        "20:30": {
+          "at": "21:30",
+          "url": "https://www.newhollandsp.ru/events/concerts/special-music-session-2026-2027/"
+        }
+      },
+      "2026-12-23": {
+        "20:30": {
+          "at": "21:30",
+          "url": "https://www.newhollandsp.ru/events/concerts/special-music-session-2026-2027/"
+        }
+      },
+      "2026-12-24": {
+        "20:30": {
+          "at": "21:30",
+          "url": "https://www.newhollandsp.ru/events/concerts/special-music-session-2026-2027/"
+        }
+      }
+    },
+    "access": [
+      "На музыкальных сеансах действуют обычные цены катка. В афише указаны только дни с опубликованной темой.",
+      "Regular rink prices apply. Only dates with a published theme are listed here."
+    ]
+  },
+  {
+    "id": "spb-m2-christmas-tale",
+    "venueId": "spb-mariinsky-2",
+    "category": "performance",
+    "title": [
+      "Рождественская сказка · опера Родиона Щедрина",
+      "A Christmas Tale · Rodion Shchedrin’s Opera"
+    ],
+    "description": [
+      [
+        "Действие начинается 31 декабря. В канун бала Замарашку посылают в зимний лес за фиалками. Там её ждут двенадцать месяцев.",
+        "The story opens on 31 December. On the eve of the ball a girl is sent into the winter forest to find violets. There she meets the twelve months."
+      ],
+      [
+        "В оркестре рядом с клавесином звучат домра и синтезатор. Попробуйте уловить переход от разговорных сцен к хоровым.",
+        "The orchestra brings together harpsichord, domra and synthesiser. Listen for the transition from spoken scenes to choral passages."
+      ]
+    ],
+    "url": "https://spbcult.ru/articles/gotovye-resheniya-kuda-poyti/inklyuzivnyy-peterburg-14-20-dekabrya-2026-goda/#:~:text=%C2%AB%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%C2%BB",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2026-12-14",
+    "from": "2026-12-14",
+    "starts": {
+      "2026-12-14": [
+        "19:00"
+      ]
+    },
+    "access": [
+      "6+. По городской афише идут русские и английские титры.",
+      "6+. The city programme lists Russian and English surtitles."
+    ]
+  },
+  {
+    "id": "spb-m2-aida",
+    "venueId": "spb-mariinsky-2",
+    "category": "performance",
+    "title": [
+      "Аида · опера Джузеппе Верди",
+      "Aida · Giuseppe Verdi’s Opera"
+    ],
+    "description": [
+      [
+        "В постановке Алексея Степанюка Аида и Радамес оказываются между любовью и долгом перед своими странами.",
+        "In Alexei Stepanyuk’s production, Aida and Radamès face a conflict between love and loyalty to their countries."
+      ],
+      [
+        "В праздничных и обрядовых сценах сравните, сколько пространства занимает хор и сколько остаётся двум героям.",
+        "Compare the space given to the chorus in ceremonial scenes with the space left to the two lovers."
+      ]
+    ],
+    "url": "https://spbcult.ru/articles/gotovye-resheniya-kuda-poyti/inklyuzivnyy-peterburg-14-20-dekabrya-2026-goda/#:~:text=%C2%AB%D0%90%D0%B8%D0%B4%D0%B0%C2%BB",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2026-12-15",
+    "from": "2026-12-15",
+    "starts": {
+      "2026-12-15": [
+        "19:00"
+      ]
+    },
+    "access": [
+      "12+. По городской афише идут русские и английские титры.",
+      "12+. The city programme lists Russian and English surtitles."
+    ]
+  },
+  {
+    "id": "spb-m2-dead-souls",
+    "venueId": "spb-mariinsky-2",
+    "category": "performance",
+    "title": [
+      "Мёртвые души · опера Родиона Щедрина",
+      "Dead Souls · Rodion Shchedrin’s Opera"
+    ],
+    "description": [
+      [
+        "Василий Бархатов ставит историю Чичикова по Гоголю сразу в нескольких эпохах. На сцене узнаются приметы крепостной, советской и постсоветской России.",
+        "Vasily Barkhatov stages Gogol’s story of Chichikov across different periods. The production draws on Russia under serfdom and on Soviet and post-Soviet life."
+      ],
+      [
+        "Послушайте, как Щедрин меняет характер пения при переходе от сатирических сцен к лирическим.",
+        "Listen for changes in the vocal writing as Shchedrin moves between satire and lyricism."
+      ]
+    ],
+    "url": "https://spbcult.ru/articles/gotovye-resheniya-kuda-poyti/inklyuzivnyy-peterburg-14-20-dekabrya-2026-goda/#:~:text=%C2%AB%D0%9C%D0%B5%D1%80%D1%82%D0%B2%D1%8B%D0%B5%20%D0%B4%D1%83%D1%88%D0%B8%C2%BB",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2026-12-16",
+    "from": "2026-12-16",
+    "starts": {
+      "2026-12-16": [
+        "19:00"
+      ]
+    },
+    "access": [
+      "12+. По городской афише идут русские и английские титры.",
+      "12+. The city programme lists Russian and English surtitles."
+    ]
+  },
+  {
+    "id": "spb-m2-butterfly",
+    "venueId": "spb-mariinsky-2",
+    "category": "performance",
+    "title": [
+      "Мадам Баттерфлай · опера Джакомо Пуччини",
+      "Madama Butterfly · Giacomo Puccini’s Opera"
+    ],
+    "description": [
+      [
+        "В центре оперы — судьба японской девушки и американского офицера. Спектакль идёт на итальянском языке.",
+        "The opera follows the lives of a Japanese woman and an American naval officer. The performance is sung in Italian."
+      ],
+      [
+        "В декорациях соединены природные и рукотворные формы. Проследите, как это сочетание продолжается в костюмах.",
+        "The set brings natural and crafted forms together. Look for echoes of that contrast in the costumes."
+      ]
+    ],
+    "url": "https://spbcult.ru/articles/gotovye-resheniya-kuda-poyti/inklyuzivnyy-peterburg-14-20-dekabrya-2026-goda/#:~:text=%C2%AB%D0%9C%D0%B0%D0%B4%D0%B0%D0%BC%20%D0%91%D0%B0%D1%82%D1%82%D0%B5%D1%80%D1%84%D0%BB%D0%B0%D0%B9%C2%BB",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2026-12-17",
+    "from": "2026-12-17",
+    "starts": {
+      "2026-12-17": [
+        "19:00"
+      ]
+    },
+    "access": [
+      "12+. По городской афише идут русские и английские титры.",
+      "12+. The city programme lists Russian and English surtitles."
+    ]
+  },
+  {
+    "id": "spb-m2-boris",
+    "venueId": "spb-mariinsky-2",
+    "category": "performance",
+    "title": [
+      "Борис Годунов · первая редакция",
+      "Boris Godunov · First Version"
+    ],
+    "description": [
+      [
+        "Орлин Анастасов выбрал первую редакцию оперы Мусоргского. Вместе с солистами на сцену выходят хор, пятьдесят детей и пятьдесят артистов миманса.",
+        "Orlin Anastasov chose the first version of Mussorgsky’s opera. The soloists are joined by a chorus, fifty children and fifty mime artists."
+      ],
+      [
+        "Спектакль идёт без антракта. Проследите, как видеопроекции помогают увидеть события глазами царя.",
+        "The performance runs without an interval. Watch how the projections present events through the tsar’s eyes."
+      ]
+    ],
+    "url": "https://spbcult.ru/articles/gotovye-resheniya-kuda-poyti/inklyuzivnyy-peterburg-14-20-dekabrya-2026-goda/#:~:text=%C2%AB%D0%91%D0%BE%D1%80%D0%B8%D1%81%20%D0%93%D0%BE%D0%B4%D1%83%D0%BD%D0%BE%D0%B2%C2%BB",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2026-12-20",
+    "from": "2026-12-20",
+    "starts": {
+      "2026-12-20": [
+        "19:00"
+      ]
+    },
+    "access": [
+      "12+. По городской афише идут русские и английские титры.",
+      "12+. The city programme lists Russian and English surtitles."
+    ]
+  },
+  {
+    "id": "spb-hall-france",
+    "venueId": "spb-philharmonia",
+    "category": "concert",
+    "title": [
+      "Уголок Франции · Владимир Спиваков",
+      "A Corner of France · Vladimir Spivakov"
+    ],
+    "description": [
+      [
+        "На фестивале «Площадь Искусств» Владимир Спиваков дирижирует Национальным филармоническим оркестром России.",
+        "Vladimir Spivakov conducts the National Philharmonic Orchestra of Russia at the Arts Square festival."
+      ],
+      [
+        "Сравните, как устроен танец в Паване Форе и «Болеро» Равеля. В программу также вошли «Кармен-сюита» Бизе — Щедрина и сюита Ибера.",
+        "Compare the dance rhythms in Fauré’s Pavane and Ravel’s Boléro. The programme also includes the Bizet–Shchedrin Carmen Suite and a suite by Ibert."
+      ]
+    ],
+    "url": "https://spbcult.ru/articles/gotovye-resheniya-kuda-poyti/inklyuzivnyy-peterburg-14-20-dekabrya-2026-goda/#:~:text=%D0%A3%D0%B3%D0%BE%D0%BB%D0%BE%D0%BA%20%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D0%B8",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2026-12-14",
+    "from": "2026-12-14",
+    "starts": {
+      "2026-12-14": [
+        "20:00"
+      ]
+    }
+  },
+  {
+    "id": "spb-hall-firebird",
+    "venueId": "spb-philharmonia",
+    "category": "concert",
+    "title": [
+      "Прокофьев. Концерт № 2. Стравинский. Жар-птица",
+      "Prokofiev’s Second Concerto and Stravinsky’s Firebird"
+    ],
+    "description": [
+      [
+        "Вадим Репин играет Второй скрипичный концерт Прокофьева. За пультом оркестра филармонии Карен Дургарян.",
+        "Vadim Repin plays Prokofiev’s Second Violin Concerto. Karen Durgaryan conducts the Philharmonic Orchestra."
+      ],
+      [
+        "Две балетные сюиты переносят в концертный зал музыку из «Жар-птицы» и «Дафниса и Хлои». Сравните оркестровые краски Стравинского и Равеля.",
+        "Two ballet suites bring The Firebird and Daphnis et Chloé into the concert hall. Compare the orchestral colours of Stravinsky and Ravel."
+      ]
+    ],
+    "url": "https://spbcult.ru/articles/gotovye-resheniya-kuda-poyti/inklyuzivnyy-peterburg-14-20-dekabrya-2026-goda/#:~:text=%D0%9F%D1%80%D0%BE%D0%BA%D0%BE%D1%84%D1%8C%D0%B5%D0%B2.%20%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%20%E2%84%96%202",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2026-12-15",
+    "from": "2026-12-15",
+    "starts": {
+      "2026-12-15": [
+        "20:00"
+      ]
+    }
+  },
+  {
+    "id": "spb-hall-taurida",
+    "venueId": "spb-philharmonia",
+    "category": "concert",
+    "title": [
+      "Концерт симфонического оркестра «Таврический»",
+      "Taurida Symphony Orchestra"
+    ],
+    "description": [
+      [
+        "Михаил Голиков дирижирует оркестром «Таврический». В программе польки Штраусов, увертюра к «Летучей мыши» и вальс «Конькобежцы».",
+        "Mikhail Golikov conducts the Taurida Symphony Orchestra in Strauss polkas, the overture to Die Fledermaus and The Skaters waltz."
+      ],
+      [
+        "Зимний пейзаж возникает и в музыке Свиридова, и во фрагментах «Щелкунчика» Чайковского. Как оркестр передаёт ощущение движения?",
+        "Winter scenes also emerge in music by Sviridov and excerpts from Tchaikovsky’s Nutcracker. How does the orchestra suggest movement?"
+      ]
+    ],
+    "url": "https://spbcult.ru/articles/gotovye-resheniya-kuda-poyti/inklyuzivnyy-peterburg-14-20-dekabrya-2026-goda/#:~:text=%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%20%D0%A1%D0%B8%D0%BC%D1%84%D0%BE%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%BE%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%D0%B0%20%C2%AB%D0%A2%D0%B0%D0%B2%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%C2%BB",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2026-12-18",
+    "from": "2026-12-18",
+    "starts": {
+      "2026-12-18": [
+        "17:30"
+      ]
+    }
+  },
+  {
+    "id": "spb-hall-brahms",
+    "venueId": "spb-philharmonia",
+    "category": "concert",
+    "title": [
+      "Брамс. Двойной концерт. Берг. Три пьесы для оркестра",
+      "Brahms’s Double Concerto and Berg’s Three Pieces for Orchestra"
+    ],
+    "description": [
+      [
+        "В Двойном концерте Брамса солируют Гайк Казазян и Борис Андрианов. Оркестром филармонии дирижирует Димитрис Ботинис.",
+        "Hayk Kazazyan and Boris Andrianov are the soloists in Brahms’s Double Concerto. Dimitris Botinis conducts the Philharmonic Orchestra."
+      ],
+      [
+        "В этот же вечер прозвучат «Весёлые проделки Тиля Уленшпигеля» Рихарда Штрауса и три оркестровые пьесы Берга.",
+        "The evening also features Richard Strauss’s Till Eulenspiegel’s Merry Pranks and Berg’s Three Pieces for Orchestra."
+      ]
+    ],
+    "url": "https://spbcult.ru/articles/gotovye-resheniya-kuda-poyti/inklyuzivnyy-peterburg-14-20-dekabrya-2026-goda/#:~:text=%D0%91%D1%80%D0%B0%D0%BC%D1%81.%20%D0%94%D0%B2%D0%BE%D0%B9%D0%BD%D0%BE%D0%B9%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2026-12-19",
+    "from": "2026-12-19",
+    "starts": {
+      "2026-12-19": [
+        "20:00"
+      ]
+    }
+  },
+  {
+    "id": "spb-hall-britten",
+    "venueId": "spb-philharmonia",
+    "category": "concert",
+    "title": [
+      "Бриттен и Шостакович. Два скрипичных концерта",
+      "Britten and Shostakovich. Two Violin Concertos"
+    ],
+    "description": [
+      [
+        "Александр Соловьёв дирижирует программой с двумя скрипачами. В афише названы Никита Борисоглебский и Моне Хаттори.",
+        "Alexander Solovyov conducts a programme with two violinists, Nikita Boriso-Glebsky and Mone Hattori."
+      ],
+      [
+        "В вечер вошли «Путеводитель по оркестру для юношества» и два концерта. Сначала выберите тембр, который будете узнавать в разных разделах оркестра.",
+        "The programme pairs The Young Person’s Guide to the Orchestra with two concertos. Choose an instrumental colour to follow across the orchestra."
+      ]
+    ],
+    "url": "https://spbcult.ru/articles/gotovye-resheniya-kuda-poyti/inklyuzivnyy-peterburg-14-20-dekabrya-2026-goda/#:~:text=%D0%91%D1%80%D0%B8%D1%82%D1%82%D0%B5%D0%BD.%20%D0%9F%D1%83%D1%82%D0%B5%D0%B2%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%20%D0%BF%D0%BE%20%D0%BE%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%D1%83",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2026-12-20",
+    "from": "2026-12-20",
+    "starts": {
+      "2026-12-20": [
+        "20:00"
+      ]
+    }
+  },
+  {
+    "id": "spb-anna-trauma",
+    "venueId": "spb-anna-nova",
+    "category": "exhibition",
+    "title": [
+      "Травма и перерождение",
+      "Trauma and Rebirth"
+    ],
+    "description": [
+      [
+        "На биеннале частных коллекций галерея показала российское и зарубежное современное искусство из одного собрания.",
+        "For the Biennale of Private Collections, the gallery presented Russian and international contemporary art from a single collection."
+      ],
+      [
+        "В архиве галерея называет эту выставку первым масштабным показом собрания. Рядом с описанием находится ссылка на публичную программу.",
+        "The gallery archive calls this the collection’s first large-scale exhibition. A link to its public programme sits beside the description."
+      ]
+    ],
+    "url": "https://www.annanova-gallery.ru/exhibitions/#:~:text=31%20%D0%90%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B0%20-%2012%20%D0%9E%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8F%202025",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2025-10-12",
+    "from": "2025-08-31"
+  },
+  {
+    "id": "spb-anna-water",
+    "venueId": "spb-anna-nova",
+    "category": "exhibition",
+    "title": [
+      "Денис Патракеев. Над водой",
+      "Denis Patrakeev. Above the Water"
+    ],
+    "description": [
+      [
+        "В персональном проекте «Над водой» Денис Патракеев обращается к собственному опыту создания работ.",
+        "In the solo project Above the Water, Denis Patrakeev reflects on his own experience of making art."
+      ],
+      [
+        "Художник задаёт два связанных вопроса. Какую роль играет искусство и какую часть этой работы берёт на себя его автор?",
+        "The artist poses two related questions. What role does art play, and what does its maker contribute?"
+      ]
+    ],
+    "url": "https://www.annanova-gallery.ru/exhibitions/#:~:text=6%20%D0%98%D1%8E%D0%BD%D1%8F%20-%2017%20%D0%90%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B0%202025",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2025-08-17",
+    "from": "2025-06-06"
+  },
+  {
+    "id": "spb-anna-trap",
+    "venueId": "spb-anna-nova",
+    "category": "exhibition",
+    "title": [
+      "Саша Кокачева. Это ловушка. Это место — нигде, и это навсегда",
+      "Sasha Kokacheva. It’s a Trap. This Place Is Nowhere and It Is Forever"
+    ],
+    "description": [
+      [
+        "Весенний проект Саши Кокачевой продолжил её исследование времени. Галерея представляла художницу на персональной выставке.",
+        "Sasha Kokacheva continued her exploration of time in this spring solo show at Anna Nova."
+      ],
+      [
+        "Прочитайте длинное название по частям. В какой момент вместо поисков места вы начинаете думать о длительности?",
+        "Read the long title one phrase at a time. When do you shift from trying to locate a place to thinking about duration?"
+      ]
+    ],
+    "url": "https://www.annanova-gallery.ru/exhibitions/#:~:text=28%20%D0%9C%D0%B0%D1%80%D1%82%D0%B0%20-%2018%20%D0%9C%D0%B0%D1%8F%202025",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2025-05-18",
+    "from": "2025-03-28"
+  },
+  {
+    "id": "spb-anna-lost-adults",
+    "venueId": "spb-anna-nova",
+    "category": "exhibition",
+    "title": [
+      "Михаил Левиус. City of Lost Adults",
+      "Mikhail Levius. City of Lost Adults"
+    ],
+    "description": [
+      [
+        "В проекте Михаила Левиуса у реального и вымышленного города проходит общая граница.",
+        "Mikhail Levius’s project traces the boundary between the real and the imagined."
+      ],
+      [
+        "Где в знакомом городе кончается ощущение уюта и появляется тревога?",
+        "Where does comfort end and unease begin in a familiar city?"
+      ]
+    ],
+    "url": "https://www.annanova-gallery.ru/exhibitions/#:~:text=24%20%D0%AF%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%20-%2016%20%D0%9C%D0%B0%D1%80%D1%82%D0%B0%202025",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2025-03-16",
+    "from": "2025-01-24"
+  },
+  {
+    "id": "spb-anna-time-of-earth",
+    "venueId": "spb-anna-nova",
+    "category": "exhibition",
+    "title": [
+      "Дима Филиппов. Время земли",
+      "Dima Filippov. Earth Time"
+    ],
+    "description": [
+      [
+        "Для Димы Филиппова отправной точкой становится ландшафт. Через него художник ставит вопрос о том, как искусство меняет восприятие территории.",
+        "Dima Filippov starts with landscape and asks how art shapes our understanding of a place."
+      ],
+      [
+        "Галерея начинает рассказ о художнике со степного города Горняка. Найдите на карте границу, которую упоминает куратор.",
+        "The gallery introduces the artist through the town of Gornyak in the steppe. Find the border mentioned in the gallery text on a map."
+      ]
+    ],
+    "url": "https://www.annanova-gallery.ru/exhibitions/#:~:text=15%20%D0%9D%D0%BE%D1%8F%D0%B1%D1%80%D1%8F%202024%20-%2012%20%D0%AF%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%202025",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2025-01-12",
+    "from": "2024-11-15"
+  },
+  {
+    "id": "spb-anna-seventh-heaven",
+    "venueId": "spb-anna-nova",
+    "category": "exhibition",
+    "title": [
+      "Дмитрий Марков. Седьмое небо",
+      "Dmitry Markov. Seventh Heaven"
+    ],
+    "description": [
+      [
+        "На двух этажах Anna Nova галерея представила фотографии Дмитрия Маркова за десять лет, с 2014 по 2023 год.",
+        "Anna Nova devoted two floors to photographs by Dmitry Markov spanning ten years, from 2014 to 2023."
+      ],
+      [
+        "Галерея назвала «Седьмое небо» первой посмертной выставкой фотографа. Архив различает годы создания снимков и даты их показа в 2024 году.",
+        "The gallery described Seventh Heaven as Markov’s first posthumous exhibition. The archive distinguishes the dates of the photographs from those of their display in 2024."
+      ]
+    ],
+    "url": "https://www.annanova-gallery.ru/exhibitions/#:~:text=16%20%D0%90%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B0%20-%2027%20%D0%9E%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8F%202024",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2024-10-27",
+    "from": "2024-08-16"
+  },
+  {
+    "id": "spb-anna-open-storage",
+    "venueId": "spb-anna-nova",
+    "category": "exhibition",
+    "title": [
+      "Открытое хранение",
+      "Open Storage"
+    ],
+    "description": [
+      [
+        "Летом 2024 года Anna Nova открыла для публики часть галерейного хранения. В списке участников есть Андрей Кузькин, Александра Гарт и Юлдус Бахтиозина.",
+        "In summer 2024 Anna Nova opened part of its storage to the public. The list of artists includes Andrey Kuzkin, Alexandra Gart and Uldus Bakhtiozina."
+      ],
+      [
+        "Большинство работ галерея показывала впервые. Сравните этот групповой список с именами на афишах персональных выставок.",
+        "The gallery announced that most of the works would be shown for the first time. Compare the group list with the names on its solo exhibition posters."
+      ]
+    ],
+    "url": "https://www.annanova-gallery.ru/exhibitions/#:~:text=6%20%D0%98%D1%8E%D0%BD%D1%8F%20-%2028%20%D0%98%D1%8E%D0%BB%D1%8F%202024",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2024-07-28",
+    "from": "2024-06-06"
+  },
+  {
+    "id": "spb-anna-surprise",
+    "venueId": "spb-anna-nova",
+    "category": "exhibition",
+    "title": [
+      "Анна Андржиевская. Сюрприз контейнер",
+      "Anna Andrzhievskaya. Surprise Container"
+    ],
+    "description": [
+      [
+        "Анна Андржиевская превратила пространство галереи в подобие лаборатории. По сюжету проекта её сотрудники распаковывают загадочную капсулу.",
+        "Anna Andrzhievskaya turned the gallery into a make-believe laboratory. In the project’s fictional story, its staff unpack a mysterious capsule."
+      ],
+      [
+        "Отделите придуманную историю находки от биографии работ. Галерея сообщает, что художница создала их после переезда в Барселону.",
+        "Separate the fictional discovery from the history of the works. The gallery says Andrzhievskaya made them after moving to Barcelona."
+      ]
+    ],
+    "url": "https://www.annanova-gallery.ru/exhibitions/#:~:text=15%20%D0%9C%D0%B0%D1%80%D1%82%D0%B0%20-%2026%20%D0%9C%D0%B0%D1%8F%202024",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2024-05-26",
+    "from": "2024-03-15"
+  },
+  {
+    "id": "spb-anna-fox-fire",
+    "venueId": "spb-anna-nova",
+    "category": "exhibition",
+    "title": [
+      "Фёдор Хиросигэ. Лисий огонь",
+      "Fyodor Hiroshige. Fox Fire"
+    ],
+    "description": [
+      [
+        "Фёдор Хиросигэ приглашает зрителя в придуманную им мифологию. В ней переплетаются русские и восточные культурные мотивы.",
+        "Fyodor Hiroshige draws on Russian and Eastern cultural traditions in a mythology of his own invention."
+      ],
+      [
+        "Огонь освещает героям дорогу и связывает разные измерения. Как меняется смысл названия, если прочесть его как указание пути?",
+        "Fire lights the characters’ path and connects different dimensions. How does the title change if you read it as a guide to their journey?"
+      ]
+    ],
+    "url": "https://www.annanova-gallery.ru/exhibitions/#:~:text=23%20%D0%94%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F%202023%20-%203%20%D0%9C%D0%B0%D1%80%D1%82%D0%B0%202024",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2024-03-03",
+    "from": "2023-12-23"
+  },
+  {
+    "id": "spb-anna-memory",
+    "venueId": "spb-anna-nova",
+    "category": "exhibition",
+    "title": [
+      "Андрей Кузькин. жить забыть жить забыть",
+      "Andrey Kuzkin. live forget live forget"
+    ],
+    "description": [
+      [
+        "В центре выставки Андрея Кузькина — память и забвение. В названии одна и та же пара глаголов повторяется дважды.",
+        "Andrey Kuzkin considers memory and forgetting. The title repeats the same pair of verbs twice."
+      ],
+      [
+        "В экспозиции встретились проект «Я ещё жив. Я ещё жива» и большая инсталляция. Прочтите обе фразы из названия проекта вслух и прислушайтесь к смене окончаний.",
+        "The exhibition paired a project with a large installation. The project’s Russian title repeats “I am still alive” in the masculine and feminine forms."
+      ]
+    ],
+    "url": "https://www.annanova-gallery.ru/exhibitions/#:~:text=14%20%D0%9E%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8F%20-%2010%20%D0%94%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F%202023",
+    "checked": "2026-12-15",
+    "workIds": [],
+    "to": "2023-12-10",
+    "from": "2023-10-14"
   }
 ];
 

@@ -1180,7 +1180,7 @@ function ovWalkView(el,p){
                 ${pinned===id?`<small>${fixed?t('Для замены выберите «Без закрепления».','Select “No fixed event” to change it.'):t('Для замены снимите отметку «Оставить событие».','Uncheck “Keep this event” to change it.')}</small>`:''}
                 <div>${menu.map(e=>`<div>
                   <button aria-pressed="${e===active}" ${e.access?'aria-describedby="access-'+tag+'-'+e.id+'" ':''}data-choose-event="${e.id}" ${pinned===id?'disabled':''}>${esc(t(...e.title))}</button>
-                  <small>${esc(ovPeriod(e))}${ovEventQuestionIndex.has(e.id)?t(' · Есть задание',' · Includes a question'):''} · ${ovSource(e.url,t('Организатор →','Organiser →'))}</small>
+                  <small>${esc(ovPeriod(e))}${ovEventQuestionIndex.has(e.id)?t(' · Есть задание',' · Includes a question'):''} · ${ovProgrammeSource(e,t('Организатор →','Organiser →'))}</small>
                   ${e.access?`<span id="access-${tag}-${e.id}">${ovProgrammeTerms(e)}</span>`:''}
                 </div>`).join('')}</div>
               </details><div class="ow-picked" aria-live="polite"></div>`:`<small>${t('В афише нет событий','No listings')}</small>`}</div>`;
@@ -1518,7 +1518,7 @@ function ovEventQuestions(plan,only){
     return `<div class="ow-question" data-check-event="${event.id}">
       <div><span class="ov-caption">0${i+1} · ${esc(ovVenueName(ovVenue(id)))}</span>
         <h4 id="ow-programme-${event.id}">${esc(t(...q.question))}</h4>
-        <div class="ow-quiz-doc">${ovSource(ovWalkDocument(plan,event).url,t('Документ организатора →','Organiser’s record →'))}
+        <div class="ow-quiz-doc">${ovProgrammeSource(ovWalkDocument(plan,event),t('Документ организатора →','Organiser’s record →'))}
         <a href="#onview/events/${event.id}">${esc(t(...event.title))} · ${esc(ovPeriod(event))} →</a></div>
       </div>
       <div role="group" aria-labelledby="ow-programme-${event.id}">${q.choices.map((a,j)=>`<button data-check-choice="${j}" aria-pressed="false">${esc(t(...a))}</button>`).join('')}
