@@ -5,7 +5,7 @@ const ovSession=new Map();
 let ovBudget=30;
 const ovWalkKey='subhasta.ov.walks.v1';
 // Preferences are a private draft. Only the chosen pair enters a new walk.
-/** @typedef {{first:string,second:string,open:boolean,friends:boolean,pinned:boolean,budget:number,choices:Record<string,string>}} OvMatchDraft */
+/** @typedef {{first:string,second:string,open:boolean,friends:boolean,pinned:boolean,budget:number,offset:number,choices:Record<string,string>}} OvMatchDraft */
 /** @type {Map<string,OvMatchDraft>} */
 const ovMatchDrafts=new Map();
 /** A small tab-local back stack. No calendar time, location or link
@@ -406,7 +406,7 @@ function ovWalkView(el,p){
   const entry=join?'join/'+code:code;
   const previous=join?undefined:ovMatchDrafts.get(code);
   /** @type {OvMatchDraft} */
-  const ovTaste=previous?{...previous,choices:{...previous.choices}}:{first:'art',second:'books',open:false,friends:false,pinned:true,budget:ovBudget,choices:{}};
+  const ovTaste=previous?{...previous,choices:{...previous.choices}}:{first:'art',second:'books',open:false,friends:false,pinned:true,budget:ovBudget,offset:0,choices:{}};
   const clone=join?ovEncode({...p,copyId:ovCopyId()}):'';
   const currentList=()=>ovLocal(ovWalkKey).filter(s=>ovDecode(s.replace(/^join\//,'')));
   const saved=currentList(),isSaved=saved.includes(entry);
@@ -601,7 +601,15 @@ function ovWalkView(el,p){
     function friends(results,budget){
       const event=ovEventIndex.get(p.subject);
       const pinned=pin?.checked?event?.venueId:'';
-      const {pairs,minimum}=ovFriendPairs(city,ovTaste.first,ovTaste.second,visit,budget,pinned);
+      const {pairs:all,minimum}=ovFriendPairs(city,ovTaste.first,ovTaste.second,visit,budget,pinned,true);
+      const offset=ovTaste.offset>=all.length?0:ovTaste.offset;
+      const pairs=all.slice(offset,offset+3);
+      ovTaste.offset=offset;
+      const pager=all.length<=3?'':`<div class="ow-pages" role="group" aria-label="${t('Страницы подбора','Results pages')}">
+        <button data-ow-page="-3" aria-label="${t('Предыдущие варианты','Previous options')}"${offset?'':' disabled'}>←</button>
+        <span>${t('Варианты','Options')} ${offset+1}–${offset+pairs.length} ${t('из','of')} ${all.length}</span>
+        <button data-ow-page="3" aria-label="${t('Следующие варианты','Next options')}"${offset+3<all.length?'':' disabled'}>→</button>
+      </div>`;
       if(!pairs.length){
         const next=[15,30,60].find(n=>n>=minimum);
         const hint=Number.isFinite(minimum)?
@@ -613,14 +621,25 @@ function ovWalkView(el,p){
       }
       /** @type {Map<string,OnViewPlan>} */
       const plans=new Map();
-      results.innerHTML=pairs.map(({stops:ids,leg})=>{
+      results.innerHTML=pager+pairs.map(({stops:ids,leg})=>{
         const tag=ids.join('.');
         const subject=event&&!ids.includes(event.venueId)?'':p.subject;
         /** @type {OnViewPlan} */
         const draft={...p,subject,stops:ids,lensId:ovTaste.first,copyId:ovCopyId()};
+        // A choice in a suggestion is not an agreement to reschedule it.
+        // Retain explicit programmes on the original walk and the pinned stop.
+        /** @type {Map<string,OnViewEvent>} */
+        const skipped=new Map();
         for(const id of ids){
-          const stored=ovTaste.choices[tag+'/'+id];
-          if(stored!==undefined&&id!==pinned)ovSetStopProgramme(draft,id,stored);
+          const key=tag+'/'+id;
+          const stored=ovTaste.choices[key+'/'+visit]??ovTaste.choices[key];
+          if(stored===undefined||id===pinned)continue;
+          const candidate=ovEventIndex.get(stored);
+          if(candidate&&!ovOnDay(candidate,visit)){
+            if(ovStopProgramme(draft,id)!==candidate)skipped.set(id,candidate);
+            continue;
+          }
+          if(!stored||candidate)ovSetStopProgramme(draft,id,stored);
         }
         plans.set(tag,draft);
         return `<article class="ow-pair">
@@ -629,19 +648,30 @@ function ovWalkView(el,p){
             const active=ovStopProgramme(draft,id);
             const entries=ovVisitOptions(id,visit);
             const menu=active&&!entries.includes(active)?[active,...entries]:entries;
+            const missed=skipped.get(id);
             return `<div><small>0${i+1} · ${esc(t(...ovLens(i?ovTaste.second:ovTaste.first).name))}</small>
               <span>${esc(ovVenueName(ovVenue(id)))}</span>
+              ${missed?`<small class="ow-omitted">${esc(t(...missed.title))} · ${t('На эту дату нет подтверждения. Программа не добавлена.','Not confirmed for this date. This option leaves the programme out.')}</small>`:''}
               ${menu.length?`<details class="ow-pick" data-pick-at="${id}">
                 <summary>${t('Афиша','Listings')} · ${entries.length}</summary>
                 ${pinned===id?`<small>${t('Для замены снимите отметку «Оставить событие».','Uncheck “Keep this event” to change it.')}</small>`:''}
                 <div>${menu.map(e=>`<div>
                   <button aria-pressed="${e===active}" data-choose-event="${e.id}" ${pinned===id?'disabled':''}>${esc(t(...e.title))}</button>
-                  <small>${esc(ovPeriod(e))} · ${ovSource(e.url,t('Организатор →','Organiser →'))}</small>
+                  <small>${esc(ovPeriod(e))}${ovEventQuestionIndex.has(e.id)?t(' · Есть задание',' · Includes a question'):''} · ${ovSource(e.url,t('Организатор →','Organiser →'))}</small>
                 </div>`).join('')}</div>
               </details><div class="ow-picked" aria-live="polite"></div>`:`<small>${t('В афише нет событий','No listings')}</small>`}</div>`;
           }).join('')}
           <a href="#onview/walk/${ovEncode(draft)}" data-friend-pair="${ids.join('.')}" aria-label="${t('Открыть новый план','Open new plan')} · ${esc(ids.map(id=>ovVenueName(ovVenue(id))).join(' → '))}">${t('Открыть новый план','Open new plan')} →</a></article>`;
       }).join('')+`<small>${t('В новый план перейдут время и размер группы. Линза заданий — ','The new plan keeps the time and group size. Challenge lens — ')}${esc(t(...ovLens(ovTaste.first).name))}. ${event&&!pinned?t('Событие сохранится, только если в паре есть его площадка.','The event stays only if the pair includes its venue.'):''}</small>`;
+      $$('[data-ow-page]',results).forEach(b=>b.onclick=()=>{
+        const next=offset+Number(b.dataset.owPage);
+        if(next<0||next>=all.length)return;
+        ovTaste.offset=next;
+        ovRememberMatch(code,ovTaste);
+        friends(results,budget);
+        const target=$('[data-ow-page="'+b.dataset.owPage+'"]:enabled',results)||$('[data-ow-page]:enabled',results);
+        if(target){focusEl(target);scrollToEl(target);}
+      });
       $$('.ow-pair',results).forEach(box=>{
         const link=/** @type {HTMLAnchorElement} */($('[data-friend-pair]',box));
         const tag=link.dataset.friendPair||'',draft=plans.get(tag);
@@ -661,6 +691,8 @@ function ovWalkView(el,p){
             const value=ovStopProgramme(draft,id)?.id===b.dataset.chooseEvent?'':b.dataset.chooseEvent||'';
             ovSetStopProgramme(draft,id,value);
             ovTaste.choices[tag+'/'+id]=value;
+            ovTaste.choices[tag+'/'+id+'/'+visit]=value;
+            picker.parentElement?.querySelector('.ow-omitted')?.remove();
             ovRememberMatch(code,ovTaste);
             paint();
           });
@@ -677,7 +709,7 @@ function ovWalkView(el,p){
     });
     [firstChoice,secondChoice,pin].forEach(input=>{
       if(input)input.onchange=()=>{
-        ovTaste.first=firstChoice.value;ovTaste.second=secondChoice.value;find(ovBudget);
+        ovTaste.offset=0;ovTaste.first=firstChoice.value;ovTaste.second=secondChoice.value;find(ovBudget);
       };
     });
     /** @param {number} budget */
@@ -697,7 +729,7 @@ function ovWalkView(el,p){
         p.stops=route.stops;p.lensId=route.lensId;update('#ow-template');
       });
     }
-    filters.forEach(b=>b.onclick=()=>find(Number(b.dataset.budget)));
+    filters.forEach(b=>b.onclick=()=>{ovTaste.offset=0;find(Number(b.dataset.budget));});
     find(ovTaste.budget);
   }
   $$('.ow select,.ow input',el).forEach(node=>{

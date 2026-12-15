@@ -4013,6 +4013,12 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
 .ow-change .ow-actions{border-top:1px solid var(--rule2);padding-top:18px;margin-top:18px}
 .ow-change button{flex:1 1 180px}
 
+.ow-pages{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:9px;scroll-margin-top:96px}
+.ow-pages span{font:16px/1.4 var(--ui);text-align:center;color:var(--ink)}
+.ow .ow-pages button{font:23px/1 var(--ui);min-width:46px;min-height:46px;padding:5px 12px;text-align:center;scroll-margin-top:100px;border:1px solid var(--rule2);color:var(--gilt)}
+.ow .ow-pages button:disabled{opacity:.45;cursor:default}
+.ow .ow-pages button:focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
+
 /* The camera, if enabled, is a local video behind the compass. */
 .ol-enter{display:block;padding:14px 16px;color:var(--gilt);border:1px solid var(--rule2);font:15px var(--ui);text-align:center}
 .ol .ow-bar{border-bottom:0}
@@ -55838,8 +55844,8 @@ const ovTaskSlots=length=>length===2?[0,1,1]:length===3?[0,1,2]:[1,2,3];
  * mirror pairs, since the street graph is directed. Programmes measure
  * coverage of the two stops, never popularity or ticket availability.
  * @param {string} city @param {string} first @param {string} second
- * @param {string} day @param {number} budget @param {string} [pinned] */
-function ovFriendPairs(city,first,second,day,budget,pinned=''){
+ * @param {string} day @param {number} budget @param {string} [pinned] @param {boolean} [complete] */
+function ovFriendPairs(city,first,second,day,budget,pinned='',complete=false){
   const places=OV_VENUES.filter(v=>v.city===city&&!v.outdoorStop&&!ovClosedDays.get(v.venueId)?.has(day));
   const programmes=new Set(OV_EVENTS.filter(e=>ovOnDay(e,day)).map(e=>e.venueId));
   const choices=[];
@@ -55863,7 +55869,7 @@ function ovFriendPairs(city,first,second,day,budget,pinned=''){
     if(seen.has(key))continue;
     seen.add(key);
     pairs.push(entry);
-    if(pairs.length===3)break;
+    if(!complete&&pairs.length===3)break;
   }
   return {pairs,minimum};
 }
@@ -55932,7 +55938,35 @@ const OV_EVENT_QUESTIONS=[
   {"works":[],"events":["ekb-under-the-dome"],"question":["После рассказа об истории ёлочных украшений участники переходят к росписи. Из чего сделана их игрушка?","After hearing the history of Christmas tree decorations, participants paint an ornament. What is it made of?"],"choices":[["Из дерева","Wood"],["Из керамики","Ceramic"],["Из стекла","Glass"]],"correct":1,"why":["Мастерская посвящена росписи керамической игрушки. Выберите один узор для пары украшений и предложите два варианта цвета.","The workshop involves painting a ceramic ornament. Choose a pattern for a pair of decorations and suggest two colour schemes."]},
   {"works":[],"events":["spb-bdt-japanese-tales"],"question":["В начале спектакля БДТ «Где свету конец» герои встречаются в одном месте. Во что оно превращается, по словам режиссёра?","At the start of the BDT’s Where the World Ends the characters meet in one place. What does the director say it becomes?"],"choices":[["В школу","A school"],["В театр","A theatre"],["В дом","A home"]],"correct":2,"why":["Глеб Пихлакас описывает, как место встречи становится домом. Придумайте по одному предмету, который подсказал бы зрителю эту перемену.","Gleb Pikhlakas describes a meeting place gradually becoming a home. Suggest one prop each to signal the change to an audience."]},
   {"works":[],"events":["spb-filippov-optics"],"question":["Для пейзажа Димы Филиппова уже нарисованы ломаные линии и вертикали руин. Какой знак повторяется рядами в тексте галереи?","You have drawn broken lines and upright ruins for a Dima Filippov landscape. Which symbol appears in rows in the gallery’s description?"],"choices":[["Окна","Windows"],["Солнца","Suns"],["Деревья","Trees"]],"correct":1,"why":["Галерея называет ряды солнц. Нарисуйте знакомое место тремя знаками и предложите напарнику его узнать.","The gallery mentions rows of suns. Sketch a familiar place with three symbols and ask your partner to identify it."]},
-  {"works":[],"events":["spb-erarta-schatz"],"question":["Готовите заметку о «Движущей силе» Говарда Шатца. Что можно указать по анонсу «Эрарты» на 15 декабря 2026 года?","You are writing about Howard Schatz’s Driving Force. What could you report from Erarta’s notice as of 15 December 2026?"],"choices":[["Этаж и крыло музея","The floor and museum wing"],["Снимок, давший название выставке","The photograph that gave the show its name"],["Число фотографий в зале","The number of photographs in the gallery"]],"correct":0,"why":["В анонсе указан четвёртый этаж выставочного крыла. Определить по нему состав экспозиции или источник названия нельзя.","The notice specifies the fourth floor of the exhibition wing. It gives no checklist or explanation of the title."]}
+  {"works":[],"events":["spb-erarta-schatz"],"question":["Готовите заметку о «Движущей силе» Говарда Шатца. Что можно указать по анонсу «Эрарты» на 15 декабря 2026 года?","You are writing about Howard Schatz’s Driving Force. What could you report from Erarta’s notice as of 15 December 2026?"],"choices":[["Этаж и крыло музея","The floor and museum wing"],["Снимок, давший название выставке","The photograph that gave the show its name"],["Число фотографий в зале","The number of photographs in the gallery"]],"correct":0,"why":["В анонсе указан четвёртый этаж выставочного крыла. Определить по нему состав экспозиции или источник названия нельзя.","The notice specifies the fourth floor of the exhibition wing. It gives no checklist or explanation of the title."]},
+  {"works":[],"events":["tretyakov-styles-avant-garde-2026"],"question":["У одного из вас подпись к «Весне» Ларионова, у другого — к «Композиции VII» Кандинского. На какой из них указан цикл «Времена года»?","Take one label each for Larionov’s Spring and Kandinsky’s Composition VII. Which label names the cycle The Seasons?"],"choices":[["На обеих","Both labels"],["На «Весне»","Spring"],["На «Композиции VII»","Composition VII"]],"correct":1,"why":["В галерее работ у «Весны» указаны цикл «Времена года» и 1912 год. «Композиция VII» датирована 1913 годом.","The gallery labels Spring as part of The Seasons and dates it to 1912. Composition VII dates to 1913."]},
+  {"works":[],"events":["garage-print-space"],"question":["Нарисуйте план «Пространства печати» в виде города. Куда поместить зины о самонаблюдении, а куда — отдельные исследования?","Draw The Space of Print as a city. Where do the zines on self-reflection and individual research projects belong, in that order?"],"choices":[["В переулок и на площадь","A side street and a square"],["На мост и во двор","A bridge and a courtyard"],["На площадь и в переулок","A square and a side street"]],"correct":2,"why":["Зины о самонаблюдении занимают площадь. Исследовательским сюжетам отведён переулок. Проведите на плане путь от одной темы к другой.","Zines on self-reflection occupy a square. Research projects have a side street. Trace a path between the two subjects on your map."]},
+  {"works":[],"events":["spb-rex"],"question":["Кому музей Римского-Корсакова доверил рассказывать от первого лица о жизни семьи и её питомцах?","Whose voice tells the first-person story of the household and its pets at the Rimsky-Korsakov Museum?"],"choices":[["Пойнтеру Рексу","Rex the pointer"],["Самому композитору","The composer himself"],["Одной из внучек композитора","One of the composer’s granddaughters"]],"correct":0,"why":["Рассказ ведётся от имени Рекса. Посмотрите на семейный снимок и предложите по одной детали, которую мог заметить пёс.","Rex narrates the story. Look at a family photograph and each pick out a detail the dog might have noticed."]},
+  {"works":[],"events":["gisich-ragimov-dream"],"question":["В разделе «Мечта: пыльца» ищите следы мастерской Рагимова 1990-х. На чём он часто писал и куда крепил эту основу?","Look for clues to Ragimov’s 1990s studio in Dream: Pollen. What did he often paint on, and where did he stretch it?"],"choices":[["На бумаге, закреплённой на доске","Paper fixed to a board"],["На ткани, натянутой на подрамник","Fabric stretched over a wooden frame"],["На бытовой ткани прямо на стене","Household fabric stretched directly on a wall"]],"correct":2,"why":["Художник растягивал бытовые ткани на стене. Представьте, какие следы мастерской могли остаться на обороте.","He stretched household fabrics directly on the wall. Imagine what traces of the studio might remain on the back."]},
+  {"works":[],"events":["stage-of-action-manege"],"question":["Что Манеж впервые показал в музее вместе с занавесом к «Маскараду» Мейерхольда по эскизам Головина?","What did Manege show in a museum for the first time alongside the curtain designed by Golovin for Meyerhold’s Masquerade?"],"choices":[["Верхнее обрамление сцены — арлекин","The valance across the top of the stage"],["Макет зрительного зала","A model of the auditorium"],["Боковые кулисы","The side wings"]],"correct":0,"why":["Занавес впервые выставили в музее вместе с арлекином. Покажите ладонями верхнюю границу сцены.","This was the first museum display of the curtain with its valance. Use your hands to mark the upper edge of the stage."]},
+  {"works":[],"events":["spb-zifergauz"],"question":["Восстановите географию выставки «Пока собирается мир» в Новой Голландии. На карте уже отмечены Россия и Сербия. Какие две страны добавить?","Map the exhibition While the World Comes Together at New Holland. Russia and Serbia are already marked. Which two countries should you add?"],"choices":[["Японию и Вьетнам","Japan and Vietnam"],["Южную Корею и Вьетнам","South Korea and Vietnam"],["Южную Корею и Японию","South Korea and Japan"]],"correct":1,"why":["В проекте Христины Отс собраны работы из России, Сербии, Южной Кореи и Вьетнама. Сравните стеклянную работу и ту, где изображение создаёт алгоритм.","Khristina Ots brings together work from Russia, Serbia, South Korea and Vietnam. Compare a glass piece with a generative work."]},
+  {"works":[],"events":["msk-lugansky-brahms"],"question":["В афише Луганского на 26 декабря 2026 года один из вас нашёл Первый концерт Брамса. Какую симфонию нужно вписать во вторую строку программы?","You have found Brahms’s First Piano Concerto in Lugansky’s programme for 26 December 2026. Which symphony belongs on the next line?"],"choices":[["Первую Брамса","Brahms’s First"],["Первую Бетховена","Beethoven’s First"],["Седьмую Бетховена","Beethoven’s Seventh"]],"correct":2,"why":["В афише стоят Первый фортепианный концерт Брамса и Седьмая симфония Бетховена. Сверяйте номер вместе с жанром и композитором.","The listing pairs Brahms’s First Piano Concerto with Beethoven’s Seventh Symphony. Read the number together with the genre and composer."]},
+  {"works":[],"events":["msk-matsuev-jazz"],"question":["Для новогоднего джазового вечера Мацуева распределите две партии. На чём играют Екатерина Мочалова и Аркадий Шилклопер соответственно?","Assign two parts in Matsuev’s New Year in Jazz. Which instruments do Ekaterina Mochalova and Arkady Shilkloper play, in that order?"],"choices":[["Валторна и домра","French horn and domra"],["Домра и валторна","Domra and French horn"],["Саксофон и контрабас","Saxophone and double bass"]],"correct":1,"why":["У Мочаловой в программе стоит домра, у Шилклопера — валторна. В списке есть и саксофон с контрабасом, их играют другие музыканты.","Mochalova plays the domra and Shilkloper the French horn. The saxophone and double bass are listed for other musicians."]},
+  {"works":[],"events":["msk-moiseyev-winter"],"question":["У ансамбля Моисеева началась сюита «День на корабле». Какой танец следует сразу за «Машинным отделением»?","The Moiseyev Ensemble has begun A Day on Board Ship. Which dance follows The Engine Room immediately?"],"choices":[["«Яблочко»","Yablochko"],["«Сиртаки»","Sirtaki"],["«Бульба»","Bulba"]],"correct":0,"why":["«Яблочко» идёт вторым эпизодом флотской сюиты. Попробуйте передать переход от работы машины к танцу моряков одним ритмом.","Yablochko is the second part of the naval suite. Try tapping a rhythm that takes you from the engines to the sailors’ dance."]},
+  {"works":[],"events":["msk-music-of-life"],"question":["Распределите голоса в программе «Музыки жизни». Кто из трёх участниц указан в афише как меццо-сопрано?","Match the voices in Music of Life. Which of these three performers is credited as a mezzo-soprano?"],"choices":[["Светлане Захаровой","Svetlana Zakharova"],["Хибле Герзмаве","Hibla Gerzmava"],["Агунде Кулаевой","Agunda Kulaeva"]],"correct":2,"why":["Меццо-сопрано — Агунда Кулаева. Герзмава поёт сопрано, а Захарова представляет балет.","Agunda Kulaeva is the mezzo-soprano. Gerzmava sings soprano and Zakharova represents ballet."]},
+  {"works":[],"events":["msk-gergiev-shchedrin"],"question":["По обе стороны от Первого фортепианного концерта Щедрина стоят балетные сюиты. Как расположить сказки по афише Гергиевых?","Ballet suites frame Shchedrin’s First Piano Concerto. How do the two stories appear in the Gergievs’ programme?"],"choices":[["«Конёк-Горбунок», затем «Золушка»","The Little Humpbacked Horse, then Cinderella"],["«Золушка», затем «Конёк-Горбунок»","Cinderella, then The Little Humpbacked Horse"],["«Золушка», затем «Щелкунчик»","Cinderella, then The Nutcracker"]],"correct":0,"why":["Вечер открывает сюита Щедрина о Коньке-Горбунке. За концертом следует сюита из «Золушки» Прокофьева.","Shchedrin’s Little Humpbacked Horse suite opens the evening. The suite from Prokofiev’s Cinderella follows the concerto."]},
+  {"works":[],"events":["spb-fledermaus"],"question":["В общей новогодней афише Мариинского найдите именно «Летучую мышь» 30 декабря 2026 года. Чьё имя и какое вечернее время стоят в этой строке?","Find Die Fledermaus on 30 December 2026 in the Mariinsky holiday listings. Which composer and evening start time appear on that line?"],"choices":[["Иоганн Штраус, 18:00","Johann Strauss, 18:00"],["Иоганн Штраус, 19:00","Johann Strauss, 19:00"],["Вольфганг Амадей Моцарт, 19:00","Wolfgang Amadeus Mozart, 19:00"]],"correct":1,"why":["Для оперетты Штрауса 30 декабря объявлены два начала — в 13:00 и в 19:00. Вечерний показ указан вторым.","The listing gives two start times for Strauss’s operetta on 30 December, 13:00 and 19:00. The second is the evening performance."]},
+  {"works":[],"events":["spb-magic-flute-mariinsky"],"question":["По афише Мариинского на 31 декабря один друг выбрал дневную «Волшебную флейту», другой — вечернюю. Сколько часов между началами спектаклей?","At the Mariinsky on 31 December, one friend chose the matinee of The Magic Flute and another the evening show. How far apart are the start times?"],"choices":[["Четыре часа","Four hours"],["Шесть часов","Six hours"],["Пять часов","Five hours"]],"correct":2,"why":["В афише оперы Моцарта стоят 13:00 и 18:00. Разница в пять часов относится ко времени начала. Продолжительность спектакля из неё не узнать.","The listing for Mozart’s opera gives 13:00 and 18:00. The five-hour gap between starts tells us nothing about the running time."]},
+  {"works":[],"events":["msk-mhat-viy"],"question":["В анонсе «Вия» МХТ предлагает вспомнить разные трактовки гоголевского героя. Чью историю переносит на Новую сцену Арсений Мещеряков?","The Moscow Art Theatre’s Viy looks back at different interpretations of a Gogol character. Whose story does Arseny Meshcheryakov bring to the New Stage?"],"choices":[["Хомы Брута","Khoma Brut’s"],["Акакия Башмачкина","Akaky Bashmachkin’s"],["Ивана Хлестакова","Ivan Khlestakov’s"]],"correct":0,"why":["Речь идёт о Хоме Бруте. Придумайте, как сыграть одну реплику героя сначала смешно, а затем пугающе.","The character is Khoma Brut. Imagine delivering one of his lines first for laughs and then to frighten the audience."]},
+  {"works":[],"events":["msk-blue-blue-bird"],"question":["В «Синей синей птице» Матильда отправляется на поиски брата. Кого она берёт с собой в дорогу?","In The Blue Blue Bird, Matilda sets out to find her brother. Who sets out with her?"],"choices":[["Синий павлин","The blue peacock"],["Медвежонок Тидель","Tidel the teddy bear"],["Оркестр обезьянок","The monkey orchestra"]],"correct":1,"why":["Матильда берёт Тиделя с собой. Синего павлина и оркестр заводных обезьянок они встречают в пути.","Matilda takes Tidel along. They meet the blue peacock and the orchestra of wind-up monkeys on their journey."]},
+  {"works":[],"events":["msk-dervoed-aranjuez"],"question":["Два каприччио соседствуют в афише с «Аранхуэсом» Родриго. Кто написал Испанское, а кто Итальянское?","Two capriccios share the programme with Rodrigo’s Aranjuez. Who wrote the Spanish one and who the Italian one, in that order?"],"choices":[["Чайковский и Римский-Корсаков","Tchaikovsky and Rimsky-Korsakov"],["Родриго и Чайковский","Rodrigo and Tchaikovsky"],["Римский-Корсаков и Чайковский","Rimsky-Korsakov and Tchaikovsky"]],"correct":2,"why":["«Испанское каприччио» написал Римский-Корсаков, «Итальянское» — Чайковский. Родриго в этой программе представлен гитарным концертом.","Rimsky-Korsakov wrote Capriccio Espagnol and Tchaikovsky wrote Capriccio Italien. Rodrigo’s work on this programme is the guitar concerto."]},
+  {"works":[],"events":["erarta-monakhov-city"],"question":["Вместо названия города у вас две приметы из описания картин Монахова. Какую пару подсказывает музей?","Identify Monakhov’s city using two clues from the museum text. Which pair does it suggest?"],"choices":[["Свет на глухой стене и цвет Невы","Light on a blank wall and the colour of the Neva"],["Отражение вывесок и огни трамвая","Reflected signs and tram lights"],["Дым над крышами и туман в порту","Smoke above roofs and fog in the port"]],"correct":0,"why":["Музей предлагает следить за светом на стенах и цветом Невы. Опишите друг другу свой город без названий улиц.","The museum draws attention to light on the walls and the colour of the Neva. Describe your own city to each other without naming a street."]},
+  {"works":[],"events":["spb-harley"],"question":["Выберите два силуэта для сравнения на выставке Harley-Davidson. Какую разницу между мотоциклами подчёркивает музей?","Pick two silhouettes to compare in the Harley-Davidson show. Which contrast between motorcycles does the museum highlight?"],"choices":[["Спортивные и туристические","Racing and touring bikes"],["Дорожные и внедорожные","Road and off-road bikes"],["Заводские и переделанные владельцами","Stock and owner-customised bikes"]],"correct":2,"why":["На выставке рядом стоят заводские и переделанные мотоциклы. Предложите напарнику найти след личного выбора владельца.","The display pairs stock motorcycles with customised ones. Ask your partner to spot a detail chosen by an owner."]},
+  {"works":[],"events":["spb-kim-shine"],"question":["В «Блеске» Ким Бёнхо предлагает зрителю войти в сад отражений. Какой зал музей называет частью замысла?","Kim Byoungho invites visitors into a garden of reflections in Shine. What shape is the gallery the museum describes?"],"choices":[["Квадратный","Square"],["Круглый","Circular"],["Треугольный","Triangular"]],"correct":1,"why":["Гладкие формы отражают друг друга в круглом зале. Сместитесь на шаг и проверьте, где заканчивается предмет и начинается отражение.","The polished forms occupy a circular gallery. Take one step sideways and look for the edge between an object and its reflection."]},
+  {"works":[],"events":["spb-threads"],"question":["У вас уже записаны ткачество и вышивка. Чем дополнить список техник и материалов по описанию «Переплетений»?","You already have weaving and embroidery on your list. Which pair completes the description of techniques and materials in the textile exhibition?"],"choices":[["Росписью по шёлку и батиком","Silk painting and batik"],["Войлоком и рисунками из натянутых нитей","Felt and string art"],["Макраме и печатью на ткани","Macramé and fabric printing"]],"correct":1,"why":["Музей упоминает войлок и стринг-арт. Найдите одну линию, которую художник провёл нитью.","The museum mentions felt and string art. Look for a line the artist has drawn with thread."]},
+  {"works":[],"events":["spb-vasin"],"question":["Вы хотите, чтобы напарник узнал рыбу у Васи Васина даже в почти абстрактной композиции. Какую форму стоит обвести рукой?","Help your partner recognise Vasin’s fish even in an almost abstract painting. What shape does the museum suggest tracing?"],"choices":[["Вытянутый силуэт","An elongated outline"],["Квадратную сетку","A square grid"],["Кольцо из точек","A ring of dots"]],"correct":0,"why":["От продолговатой формы рыбы художник переходит к сложной игре цвета. Повторите силуэт одним движением.","The elongated fish becomes part of a complex play of colour. Trace the outline in a single gesture."]},
+  {"works":[],"events":["spb-zaytsev"],"question":["Мысленно верните бетонную скульптуру Петра Зайцева туда, куда автор задумывал поместить большинство работ. Кто первым с ней встретится?","Imagine one of Zaytsev’s concrete figures where he intended most of them to stand. Who would encounter it there?"],"choices":[["Гость частной квартиры","A guest in a private flat"],["Зритель в театральной ложе","A spectator in a theatre box"],["Прохожий в городе","A passer-by in the city"]],"correct":2,"why":["Большинство скульптур создавалось для общественных пространств. Сравните, какой силуэт заметит прохожий издалека, а какой — вблизи.","Most sculptures were made for public spaces. Compare the silhouette a passer-by sees at a distance with the view up close."]},
+  {"works":[],"events":["spb-ponomarenko"],"question":["Современный предмет попал в фантастический пейзаж Пономаренко. Какую традицию живописи здесь предлагает распознать музей?","A modern object has found its way into a landscape by Ponomarenko. Which painting tradition does the museum invite you to recognise?"],"choices":[["Голландскую XVII века","Seventeenth-century Dutch"],["Французскую XIX века","Nineteenth-century French"],["Итальянскую XV века","Fifteenth-century Italian"]],"correct":0,"why":["Музей называет образцом голландский пейзаж XVII века. Выберите вещь, которая выдаёт время самого художника.","The museum points to seventeenth-century Dutch landscapes. Pick an object that gives away the artist’s own era."]},
+  {"works":[],"events":["spb-robino"],"question":["На тёмном фоне у Робино выступают линии, похожие на корни. Какой материал художник сочетает с масляной краской?","Robino’s raised lines look like roots against a dark ground. Which material does he combine with oil paint?"],"choices":[["Пчелиный воск","Beeswax"],["Термоплавкий пластик","Hot-melt plastic"],["Кварцевый песок","Quartz sand"]],"correct":1,"why":["Робино работает маслом и термоплавким пластиком. Проследите одну линию и сравните, где каждый из вас увидел разветвление.","Robino uses oil paint and hot-melt plastic. Follow one line and compare where each of you noticed it branch."]},
+  {"works":[],"events":["spb-pustovoit"],"question":["Русалки в картинах Даши Пустовойт смотрят на экраны. С чем художница сравнивает лесную чащу вокруг них?","Mermaids stare into screens in Dasha Pustovoit’s paintings. What does the artist compare the surrounding thicket to?"],"choices":[["С картой звёздного неба","A star chart"],["С театральными кулисами","Theatre wings"],["С цифровой сетью","A digital network"]],"correct":2,"why":["В густом лесу и в цифровой сети легко потерять дорогу. Покажите напарнику, какую тропу через картину вы выбрали бы.","It is easy to lose your way both in a forest and in a digital network. Show your partner the path you would take through the painting."]},
+  {"works":[],"events":["spb-golovkin"],"question":["Что можно уверенно сказать об Ане Тейлор-Джой и Одетт Павловой по тексту к «Фрагментам» Данила Головкина?","What does the text for Danil Golovkin’s Fragments establish about Anya Taylor-Joy and Odette Pavlova?"],"choices":[["Они позировали вдвоём для одного кадра","They posed together in one frame"],["Обе снимались у Головкина","Golovkin photographed both of them"],["Их снимали в один день","They were photographed on the same day"]],"correct":1,"why":["Музей упоминает Одетт Павлову и Аню Тейлор-Джой среди моделей фотографа. Из списка имён нельзя заключить, что они позировали в одном кадре.","The museum names Odette Pavlova and Anya Taylor-Joy among Golovkin’s models. The list alone cannot show whether they shared a frame."]},
+  {"works":[],"events":["spb-island-mail"],"question":["Вы нашли подарок по списку благотворительного фонда для «Новогодней почты». Кому, по сообщению Новой Голландии, поручена доставка адресату?","You picked a gift from a charity’s wish list for New Year Post. Who delivers it to the recipient under New Holland’s scheme?"],"choices":[["Самому дарителю","The donor"],["Сотрудникам почтового отделения","Post office staff"],["Волонтёрам","Volunteers"]],"correct":2,"why":["Фонды готовят списки пожеланий. Подарки собирают на острове, а до адресатов их довозят волонтёры.","Charities prepare the wish lists. Gifts are collected on the island and volunteers deliver them to recipients."]},
+  {"works":[],"events":["spb-petersburg-fair"],"question":["Вы хотите спросить мастера о рисунке, который повторился на чашке и в украшении. Где на «Петербургской ярмарке» авторы представляют свои вещи?","You want to ask a maker about a motif on both a cup and a piece of jewellery. Which space does the St Petersburg Fair list for meeting the makers?"],"choices":[["В Цехе","Tsekh"],["В Доме 12","House 12"],["В «Скайлайте»","Skylight Gallery"]],"correct":0,"why":["Ярмарка проходит в Цехе. Здесь можно поговорить с авторами керамики и украшений о том, как устроен их рисунок.","The fair takes place in Tsekh. You can ask the makers of ceramics and jewellery how they build a pattern."]}
 ]
 // Foot profile, routing.openstreetmap.de (OSRM) · 2026-12-15. Metres, minutes between network snaps.
 // Contains information from OpenStreetMap © contributors, ODbL 1.0 · https://www.openstreetmap.org/copyright
@@ -66508,7 +66542,7 @@ const ovSession=new Map();
 let ovBudget=30;
 const ovWalkKey='subhasta.ov.walks.v1';
 // Preferences are a private draft. Only the chosen pair enters a new walk.
-/** @typedef {{first:string,second:string,open:boolean,friends:boolean,pinned:boolean,budget:number,choices:Record<string,string>}} OvMatchDraft */
+/** @typedef {{first:string,second:string,open:boolean,friends:boolean,pinned:boolean,budget:number,offset:number,choices:Record<string,string>}} OvMatchDraft */
 /** @type {Map<string,OvMatchDraft>} */
 const ovMatchDrafts=new Map();
 /** A small tab-local back stack. No calendar time, location or link
@@ -66909,7 +66943,7 @@ function ovWalkView(el,p){
   const entry=join?'join/'+code:code;
   const previous=join?undefined:ovMatchDrafts.get(code);
   /** @type {OvMatchDraft} */
-  const ovTaste=previous?{...previous,choices:{...previous.choices}}:{first:'art',second:'books',open:false,friends:false,pinned:true,budget:ovBudget,choices:{}};
+  const ovTaste=previous?{...previous,choices:{...previous.choices}}:{first:'art',second:'books',open:false,friends:false,pinned:true,budget:ovBudget,offset:0,choices:{}};
   const clone=join?ovEncode({...p,copyId:ovCopyId()}):'';
   const currentList=()=>ovLocal(ovWalkKey).filter(s=>ovDecode(s.replace(/^join\//,'')));
   const saved=currentList(),isSaved=saved.includes(entry);
@@ -67104,7 +67138,15 @@ function ovWalkView(el,p){
     function friends(results,budget){
       const event=ovEventIndex.get(p.subject);
       const pinned=pin?.checked?event?.venueId:'';
-      const {pairs,minimum}=ovFriendPairs(city,ovTaste.first,ovTaste.second,visit,budget,pinned);
+      const {pairs:all,minimum}=ovFriendPairs(city,ovTaste.first,ovTaste.second,visit,budget,pinned,true);
+      const offset=ovTaste.offset>=all.length?0:ovTaste.offset;
+      const pairs=all.slice(offset,offset+3);
+      ovTaste.offset=offset;
+      const pager=all.length<=3?'':`<div class="ow-pages" role="group" aria-label="${t('Страницы подбора','Results pages')}">
+        <button data-ow-page="-3" aria-label="${t('Предыдущие варианты','Previous options')}"${offset?'':' disabled'}>←</button>
+        <span>${t('Варианты','Options')} ${offset+1}–${offset+pairs.length} ${t('из','of')} ${all.length}</span>
+        <button data-ow-page="3" aria-label="${t('Следующие варианты','Next options')}"${offset+3<all.length?'':' disabled'}>→</button>
+      </div>`;
       if(!pairs.length){
         const next=[15,30,60].find(n=>n>=minimum);
         const hint=Number.isFinite(minimum)?
@@ -67116,14 +67158,25 @@ function ovWalkView(el,p){
       }
       /** @type {Map<string,OnViewPlan>} */
       const plans=new Map();
-      results.innerHTML=pairs.map(({stops:ids,leg})=>{
+      results.innerHTML=pager+pairs.map(({stops:ids,leg})=>{
         const tag=ids.join('.');
         const subject=event&&!ids.includes(event.venueId)?'':p.subject;
         /** @type {OnViewPlan} */
         const draft={...p,subject,stops:ids,lensId:ovTaste.first,copyId:ovCopyId()};
+        // A choice in a suggestion is not an agreement to reschedule it.
+        // Retain explicit programmes on the original walk and the pinned stop.
+        /** @type {Map<string,OnViewEvent>} */
+        const skipped=new Map();
         for(const id of ids){
-          const stored=ovTaste.choices[tag+'/'+id];
-          if(stored!==undefined&&id!==pinned)ovSetStopProgramme(draft,id,stored);
+          const key=tag+'/'+id;
+          const stored=ovTaste.choices[key+'/'+visit]??ovTaste.choices[key];
+          if(stored===undefined||id===pinned)continue;
+          const candidate=ovEventIndex.get(stored);
+          if(candidate&&!ovOnDay(candidate,visit)){
+            if(ovStopProgramme(draft,id)!==candidate)skipped.set(id,candidate);
+            continue;
+          }
+          if(!stored||candidate)ovSetStopProgramme(draft,id,stored);
         }
         plans.set(tag,draft);
         return `<article class="ow-pair">
@@ -67132,19 +67185,30 @@ function ovWalkView(el,p){
             const active=ovStopProgramme(draft,id);
             const entries=ovVisitOptions(id,visit);
             const menu=active&&!entries.includes(active)?[active,...entries]:entries;
+            const missed=skipped.get(id);
             return `<div><small>0${i+1} · ${esc(t(...ovLens(i?ovTaste.second:ovTaste.first).name))}</small>
               <span>${esc(ovVenueName(ovVenue(id)))}</span>
+              ${missed?`<small class="ow-omitted">${esc(t(...missed.title))} · ${t('На эту дату нет подтверждения. Программа не добавлена.','Not confirmed for this date. This option leaves the programme out.')}</small>`:''}
               ${menu.length?`<details class="ow-pick" data-pick-at="${id}">
                 <summary>${t('Афиша','Listings')} · ${entries.length}</summary>
                 ${pinned===id?`<small>${t('Для замены снимите отметку «Оставить событие».','Uncheck “Keep this event” to change it.')}</small>`:''}
                 <div>${menu.map(e=>`<div>
                   <button aria-pressed="${e===active}" data-choose-event="${e.id}" ${pinned===id?'disabled':''}>${esc(t(...e.title))}</button>
-                  <small>${esc(ovPeriod(e))} · ${ovSource(e.url,t('Организатор →','Organiser →'))}</small>
+                  <small>${esc(ovPeriod(e))}${ovEventQuestionIndex.has(e.id)?t(' · Есть задание',' · Includes a question'):''} · ${ovSource(e.url,t('Организатор →','Organiser →'))}</small>
                 </div>`).join('')}</div>
               </details><div class="ow-picked" aria-live="polite"></div>`:`<small>${t('В афише нет событий','No listings')}</small>`}</div>`;
           }).join('')}
           <a href="#onview/walk/${ovEncode(draft)}" data-friend-pair="${ids.join('.')}" aria-label="${t('Открыть новый план','Open new plan')} · ${esc(ids.map(id=>ovVenueName(ovVenue(id))).join(' → '))}">${t('Открыть новый план','Open new plan')} →</a></article>`;
       }).join('')+`<small>${t('В новый план перейдут время и размер группы. Линза заданий — ','The new plan keeps the time and group size. Challenge lens — ')}${esc(t(...ovLens(ovTaste.first).name))}. ${event&&!pinned?t('Событие сохранится, только если в паре есть его площадка.','The event stays only if the pair includes its venue.'):''}</small>`;
+      $$('[data-ow-page]',results).forEach(b=>b.onclick=()=>{
+        const next=offset+Number(b.dataset.owPage);
+        if(next<0||next>=all.length)return;
+        ovTaste.offset=next;
+        ovRememberMatch(code,ovTaste);
+        friends(results,budget);
+        const target=$('[data-ow-page="'+b.dataset.owPage+'"]:enabled',results)||$('[data-ow-page]:enabled',results);
+        if(target){focusEl(target);scrollToEl(target);}
+      });
       $$('.ow-pair',results).forEach(box=>{
         const link=/** @type {HTMLAnchorElement} */($('[data-friend-pair]',box));
         const tag=link.dataset.friendPair||'',draft=plans.get(tag);
@@ -67164,6 +67228,8 @@ function ovWalkView(el,p){
             const value=ovStopProgramme(draft,id)?.id===b.dataset.chooseEvent?'':b.dataset.chooseEvent||'';
             ovSetStopProgramme(draft,id,value);
             ovTaste.choices[tag+'/'+id]=value;
+            ovTaste.choices[tag+'/'+id+'/'+visit]=value;
+            picker.parentElement?.querySelector('.ow-omitted')?.remove();
             ovRememberMatch(code,ovTaste);
             paint();
           });
@@ -67180,7 +67246,7 @@ function ovWalkView(el,p){
     });
     [firstChoice,secondChoice,pin].forEach(input=>{
       if(input)input.onchange=()=>{
-        ovTaste.first=firstChoice.value;ovTaste.second=secondChoice.value;find(ovBudget);
+        ovTaste.offset=0;ovTaste.first=firstChoice.value;ovTaste.second=secondChoice.value;find(ovBudget);
       };
     });
     /** @param {number} budget */
@@ -67200,7 +67266,7 @@ function ovWalkView(el,p){
         p.stops=route.stops;p.lensId=route.lensId;update('#ow-template');
       });
     }
-    filters.forEach(b=>b.onclick=()=>find(Number(b.dataset.budget)));
+    filters.forEach(b=>b.onclick=()=>{ovTaste.offset=0;find(Number(b.dataset.budget));});
     find(ovTaste.budget);
   }
   $$('.ow select,.ow input',el).forEach(node=>{

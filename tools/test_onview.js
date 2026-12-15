@@ -672,3 +672,34 @@ test('literary context cannot substitute for an explicit shared credit in a game
   role.contextWorkId=role.workId;
   assert.throws(()=>validatePeople([author]));
 });
+
+test('all winter page combinations have an individual source question at each stop',()=>{
+  const {OV_QUIZZES,OV_EVENT_QUESTIONS,ovFriendPairs,ovVisitOptions}=require('./check_onview');
+  const covered=new Set([...Object.values(OV_QUIZZES).flat(),...OV_EVENT_QUESTIONS]
+    .filter(q=>q.events?.length===1&&!q.works.length).map(q=>q.events[0]));
+  let pairs=0,entries=0;
+  for(let i=0;i<16;i++){
+    const day=new Date(Date.UTC(2026,11,26+i)).toISOString().slice(0,10);
+    for(const city of ['Moscow','Saint Petersburg']){
+      const seen=new Set();
+      for(const a of OV_LENSES)for(const b of OV_LENSES){
+        const args=[city,a.lensId,b.lensId,day,30];
+        const all=ovFriendPairs(...args,'',true).pairs;
+        assert.deepEqual(all.slice(0,3),ovFriendPairs(...args).pairs);
+        assert(all.some(p=>p.coverage===2));
+        for(const {stops,coverage} of all){
+          if(coverage!==2)continue;
+          const key=stops.slice().sort().join('.');
+          if(seen.has(key))continue;
+          const [first,second]=stops.map(id=>ovVisitOptions(id,day));
+          assert(first.length&&second.length);
+          for(const e of [...first,...second])assert(covered.has(e.id),day+' '+e.id);
+          pairs++;entries+=first.length*second.length;
+          seen.add(key);
+        }
+      }
+    }
+    if(i===0)assert(pairs>=115&&entries>=485);
+  }
+  assert(pairs>=1508&&entries>=5684);
+});

@@ -52,10 +52,61 @@ async function audit(){
           if(process.env.OV_SHOTS)await pane.screenshot({path:process.env.OV_SHOTS+'/'+[lang,theme,width].join('-')+'.jpg',quality:88});
           count++;
         }
+        await page.selectOption('#ow-first','art');
+        await page.selectOption('#ow-second','art');
+        const next=page.locator('[data-ow-page="3"]');
+        await next.click();
+        const option=page.locator('.ow-pick').first();
+        await option.locator('summary').click();
+        const choice=option.locator('button').first();
+        const id=await choice.getAttribute('data-choose-event');
+        if(await choice.getAttribute('aria-pressed')!=='true')await choice.click();
+        const marker=page.locator('.ow-pair').first();
+        const tag=await marker.locator('[data-friend-pair]').getAttribute('data-friend-pair');
+        await page.click('[data-ow-page="-3"]');
+        assert.notEqual(await marker.locator('[data-friend-pair]').getAttribute('data-friend-pair'),tag);
+        await next.focus();await page.keyboard.press('Enter');
+        assert.equal(await marker.locator('[data-friend-pair]').getAttribute('data-friend-pair'),tag);
+        assert.equal(await page.locator('[data-choose-event="'+id+'"][aria-pressed=true]').count(),1);
+        assert(await page.evaluate(()=>document.activeElement.hasAttribute('data-ow-page')));
+        await page.click('[data-budget="15"]');
+        assert(await page.locator('[data-ow-page="-3"]').isDisabled());
         const violations=await page.evaluate(async()=>(await axe.run({include:['.ow-find[open]']})).violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary]));
         if(violations.length)errors.push([lang,theme,violations]);
       }
     }
+    // An unconfirmed suggestion must never reach a new walk through
+    // an earlier date. The pinned subject and original choice survive.
+    await page.goto(base.replace('/plan/','/walk/')+'msk-pushkin-gallery.msk-pushkin-museum~art~4~2026-12-26T12:00~pushkin-food');
+    await page.waitForSelector('#ow-pin',{state:'attached'});
+    await page.locator('.ow-find').first().locator('summary').first().click();
+    await page.click('[data-find=friends]');
+    await page.selectOption('#ow-first','books');
+    await page.selectOption('#ow-second','history');
+    await page.click('[data-budget="30"]');
+    await page.click('[data-ow-page="3"]');
+    const card=page.locator('.ow-pair').filter({has:page.locator('[data-friend-pair="msk-pushkin-gallery.msk-scriabin"]')});
+    const option=card.locator('[data-pick-at="msk-scriabin"]');
+    const draft=card.locator('[data-friend-pair]');
+    await option.locator('summary').click();
+    await option.locator('[data-choose-event="msk-berezovsky-pupils"]').click();
+    assert.match(await draft.getAttribute('href'),/msk-berezovsky-pupils/);
+    const date=async day=>{
+      await page.fill('#ow-when',day+'T12:00');
+      await page.locator('#ow-when').blur();
+      await page.waitForFunction(d=>location.hash.includes(d),day);
+    };
+    await date('2026-12-27');
+    assert.equal(await card.locator('.ow-omitted').count(),1);
+    const revised=await draft.getAttribute('href');
+    assert(revised.includes('pushkin-food')&&!revised.includes('msk-berezovsky-pupils'));
+    if(process.env.OV_SHOTS){
+      await page.setViewportSize({width:1440,height:1700});
+      await page.locator('.ow-find').first().screenshot({path:process.env.OV_SHOTS+'/date.jpg',quality:90});
+    }
+    await date('2026-12-26');
+    assert.equal(await card.locator('.ow-omitted').count(),0);
+    assert.match(await draft.getAttribute('href'),/msk-berezovsky-pupils/);
     assert.deepEqual(errors,[]);
     console.log('PASS · '+count+' two-interest layouts, Moscow and Saint Petersburg, RU/EN, both themes, axe');
   }finally{await browser.close();}

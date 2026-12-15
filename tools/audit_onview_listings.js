@@ -4,17 +4,19 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const {server}=require('./audit_onview');
-const {OV_LENSES,OV_QUIZZES,OV_EVENT_QUESTIONS,OV_EVENTS,ovFriendPairs,ovVisitOptions}=require('./check_onview');
+const {ovQuizRoute,OV_LENSES,OV_QUIZZES,OV_EVENT_QUESTIONS,OV_EVENTS,ovFriendPairs,ovVisitOptions}=require('./check_onview');
 const events=new Map(OV_EVENTS.map(e=>[e.id,e]));
-const questions=new Map([...Object.values(OV_QUIZZES).flat(),...OV_EVENT_QUESTIONS]
-  .filter(q=>q.events?.length===1&&!q.works.length).map(q=>[q.events[0],q]));
+const questions=new Map();
+for(const q of [...Object.values(OV_QUIZZES).flat(),...OV_EVENT_QUESTIONS]){
+  if(q.events?.length===1&&!q.works.length&&!questions.has(q.events[0]))questions.set(q.events[0],q);
+}
 function samples(){
   const seen=new Set(),plans=[];
   for(let i=0;i<16;i++){
     const day=new Date(Date.UTC(2026,11,26+i)).toISOString().slice(0,10);
     for(const city of ['Moscow','Saint Petersburg']){
       const pairs=new Set(OV_LENSES.flatMap(a=>OV_LENSES.flatMap(b=>
-        ovFriendPairs(city,a.lensId,b.lensId,day,30).pairs.map(p=>p.stops.join('.')))));
+        ovFriendPairs(city,a.lensId,b.lensId,day,30,undefined,true).pairs.map(p=>p.stops.join('.')))));
       for(const pair of pairs){
         const [left,right]=pair.split('.').map(id=>ovVisitOptions(id,day));
         for(const a of left)for(const b of right){
@@ -44,7 +46,7 @@ async function audit(){
     const get=s=>page.locator(s);
     await page.goto(base+plans[0].code);
     await page.waitForSelector('.ow-attend');
-    let total=0;
+    let total=0,shared=0,mixed=0;
     for(const lang of ['ru','en']){
       if(await page.getAttribute('html','lang')!==lang)await page.click('#langBtn');
       await page.waitForSelector('html[lang='+lang+']');
@@ -54,13 +56,23 @@ async function audit(){
         await page.waitForFunction(pair=>[...document.querySelectorAll('[data-selected-event]')].map(e=>e.dataset.selectedEvent).join('.')===pair,ids.join('.'));
         for(const id of ids){
           if(done.has(id))continue;
-          const row=get('[data-check-event="'+id+'"]'),q=questions.get(id);
+          const q=questions.get(id);
           assert(q,id);
+          const core=ovQuizRoute(code.split('~')[0].split('.'));
+          const idx=core?OV_QUIZZES[core.routeId].indexOf(q):-1;
+          const listing=get('[data-check-event="'+id+'"]');
+          // A document already shown by the route is intentionally printed once.
+          const row=idx<0?listing:get('[data-question="'+idx+'"]');
+          if(idx>=0){
+            assert.equal(await listing.count(),0,id);
+            shared++;
+          }
+          const key=idx<0?'data-check-choice':'data-answer';
           assert.equal(await row.count(),1,id);
           assert.equal(await row.locator('h4').textContent(),q.question[index]);
           assert.equal(await row.locator('.ow-quiz-doc a').first().getAttribute('href'),events.get(id).url);
           for(const choice of [(q.correct+1)%q.choices.length,q.correct]){
-            await row.locator('[data-check-choice="'+choice+'"]').click();
+            await row.locator('['+key+'="'+choice+'"]').click();
             assert.equal(await row.locator('.right').count(),Number(choice===q.correct),id);
             assert((await row.locator('[role=status]').textContent()).includes(q.why[index]));
           }
@@ -68,6 +80,7 @@ async function audit(){
           done.add(id);
         }
         if(code.startsWith('msk-ovcharenko-winzavod.')){
+          mixed++;
           await page.click('[data-question="0"] [data-answer="0"]');
           assert.equal(await get('[data-check-event] .right').count(),2);
           await page.click('#ow-retry');
@@ -82,7 +95,7 @@ async function audit(){
           await page.waitForSelector('[data-selected-event]');
         }
       }
-      assert(done.size>=58);total+=done.size;
+      assert(done.size>=93);total+=done.size;
       for(const e of OV_EVENTS.filter(item=>item.scheduleEntry)){
         await page.goto(base.replace('/walk/','/events/')+e.id);
         await page.waitForFunction(text=>document.querySelector('.ov-dated-listing [lang]')?.textContent===text,e.scheduleEntry.text);
@@ -91,8 +104,9 @@ async function audit(){
         assert.equal(await get('#ov-feature .ov-end a').nth(1).getAttribute('href'),e.dateUrl);
       }
     }
+    assert(shared>=2&&mixed>=2);
     assert.deepEqual(errors,[]);
-    console.log('PASS ·',total,'programme question views, RU/EN, both answers, evidence, two quiz types in City Lens');
+    console.log('PASS ·',total,'programme question views,',shared,'shared with the route, RU/EN, both answers, evidence, two quiz types in City Lens');
   }finally{await browser.close();}
 }
 audit().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

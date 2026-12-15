@@ -232,3 +232,9 @@
 #v-onview .ow-change small{display:block;margin:10px 0 3px;color:var(--gilt);font:14px var(--ui)}
 .ow-change .ow-actions{border-top:1px solid var(--rule2);padding-top:18px;margin-top:18px}
 .ow-change button{flex:1 1 180px}
+
+.ow-pages{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:9px;scroll-margin-top:96px}
+.ow-pages span{font:16px/1.4 var(--ui);text-align:center;color:var(--ink)}
+.ow .ow-pages button{font:23px/1 var(--ui);min-width:46px;min-height:46px;padding:5px 12px;text-align:center;scroll-margin-top:100px;border:1px solid var(--rule2);color:var(--gilt)}
+.ow .ow-pages button:disabled{opacity:.45;cursor:default}
+.ow .ow-pages button:focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
