@@ -4988,50 +4988,10 @@
    "vf": "V"
   },
   {
-   "y": 1825,
-   "place": {
-    "en": "Chuquisaca (now Sucre), Bolivia",
-    "ru": "Чукисака (ныне Сукре), Боливия"
-   },
-   "ll": [
-    -19.0478,
-    -65.2596
-   ],
-   "region": "americas",
-   "t": {
-    "en": "On 6 August Bolivia becomes an independent republic, at Bolívar’s instigation.",
-    "ru": "6 августа по инициативе Боливара Боливия становится независимой республикой."
-   },
-   "src": [
-    [
-     "Wikipedia: 1825",
-     "https://en.wikipedia.org/wiki/1825"
-    ]
-   ],
-   "vf": "S"
+   "storyStepId": "chuquisaca-act-1825"
   },
   {
-   "y": 1825,
-   "place": {
-    "en": "Tegalrejo, Java",
-    "ru": "Тегалреджо, Ява"
-   },
-   "ll": [
-    -7.7833,
-    110.35
-   ],
-   "region": "asia",
-   "t": {
-    "en": "On 20 July a skirmish at Tegalrejo between Dutch-led troops and Javanese rebels starts the Java War.",
-    "ru": "20 июля стычка при Тегалреджо между войсками голландцев и яванскими повстанцами начинает Яванскую войну."
-   },
-   "src": [
-    [
-     "Wikipedia: 1825",
-     "https://en.wikipedia.org/wiki/1825"
-    ]
-   ],
-   "vf": "V"
+   "storyStepId": "tegalrejo-java-war-1825"
   },
   {
    "y": 1825,

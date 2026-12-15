@@ -117,12 +117,27 @@ L = load('literature.json') or {}
 R['curriculum'] = norm(L.get('curriculum') or {}, 'curriculum')
 R['authors'] = [norm(x, 'author:' + str(x.get('id'))) for x in (L.get('authors') or []) if isinstance(x, dict) and x.get('id') and x.get('n')]
 R['works'] = [norm(x, 'work:' + str(x.get('id'))) for x in (L.get('works') or []) if isinstance(x, dict) and x.get('id') and x.get('n')]
+shared_steps = {}
 for f in sorted({x.name for x in V.glob('stories_*.json')} | {x.name for x in V36.glob('stories_*.json')}):
     d = load(f) or {}
+    records = {r['id']: r for r in d.get('sourceRecords', [])}
     for x in d.get('stories') or []:
         if isinstance(x, dict) and x.get('id') and x.get('steps'):
             st = norm(x, f'{f}:{x["id"]}')
             st['steps'] = [s for s in st.get('steps', []) if isinstance(s, dict) and s.get('ll') and (s.get('h') or s.get('t'))]
+            if st.get('compareSteps'):
+                for step in st['steps']:
+                    sid = step['id']
+                    if sid in shared_steps:
+                        raise ValueError(f'{f}: duplicate synchrony step {sid}')
+                    links = []
+                    for ref in step['provenance']:
+                        url = records[ref['sourceId']]['url']
+                        if not ok_url(url):
+                            raise ValueError(f'{f}: invalid source URL for {sid}')
+                        links.append([ref['citationDetail'], url])
+                    step['src'] = links
+                    shared_steps[sid] = step
             if st['steps']: R['stories'].append(st)
             else: held.append((f, f'story {x["id"]}: no step with a place'))
 for f in sorted(x.name for x in V.glob('sources_*.json')):
@@ -157,6 +172,10 @@ pv = C.get('pastvu')
 if isinstance(pv, dict) and isinstance(pv.get('pattern'), str) and ok_url(pv.get('checked_url') or ''): R['pastvu'] = {'pattern': pv['pattern'], 'checked': pv['checked_url']}
 U = load('us.json') or {}
 R['us'] = norm({k: U[k] for k in ('declaration', 'signers', 'places', 'story', 'synchrony') if k in U}, 'us')
+# A global row may point to a step that is already normalised (including ll).
+if 'synchrony' in R['us']:
+    R['us']['synchrony'] = [shared_steps[row['storyStepId']] if 'storyStepId' in row else row
+                          for row in R['us']['synchrony']]
 if isinstance(R['us'].get('story'), dict) and R['us']['story'].get('steps'):
     st = R['us']['story']; st.setdefault('id', 'us-founding'); R['stories'].append(st)
 # the synchrony of the us file is shared by the stories (by year)

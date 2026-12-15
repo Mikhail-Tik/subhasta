@@ -53,6 +53,14 @@ characters, guided stories (presentations on the globe), primary sources, cities
   people?:[ruler or author ids], quote?:{ru, en, who, when, src}, src}], synchrony?:[{y, place, ll?, t, src}] (what happened
   elsewhere the same years), src}`
 
+A year comparison sets `compareSteps: true`. Each step has a stable, unique `id`; a row in `us.synchrony` may reference it
+as `{"storyStepId": "..."}`. The generator resolves the reference once and preserves the existing globe coordinate order.
+The file's `sourceRecords` are ChronoGlobe 2.2 `SourceRecord` entries. Each step's `provenance` lists the matching
+`sourceId`, a page or catalogue reference in `citationDetail`, and `certainty`. The terminal derives source links from these.
+`date` is the date of the event. `documentDate` uses the cartridge's `HistoricalDate` shape for the document's composition;
+`later` flags a retrospective document. The bilingual `note` explains what was consulted. These steps provide material
+for a future cartridge; its documentary excerpts require a separately checked original and translation.
+
 ### sources.json — `{asof, sources:[...], notes}` — primary sources
 - source: `{id, n, kind (chronicle|law|letter|memoir|diary|decree|manifesto|treaty|telegram|speech|declaration|travel|poem|
   petition), who, y, date?, place?, ll?, lang, text_url (a full text you opened: Wikisource, a library), excerpt?:{ru?, en?}
