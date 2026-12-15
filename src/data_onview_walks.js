@@ -228,3 +228,29 @@ function ovICalLine(line){
   }
   return out;
 }
+
+// Keep measured geometry only for directed pairs covered by an OSRM path.
+const ovStreetLegs=new Map();
+for(const r of OV_WALKS){
+  const path=OV_PATHS[r.routeId];
+  r.stops.slice(1).forEach((id,i)=>{
+    ovStreetLegs.set(r.stops[i]+'.'+id,path.line.slice(path.via[i],path.via[i+1]+1));
+  });
+}
+/** @param {string[]} ids @returns {(number[][]|undefined)[]} */
+const ovSections=ids=>ids.slice(1).map((id,i)=>ovStreetLegs.get(ids[i]+'.'+id));
+/** Preserve a whole quiz only when every original stop is still in order.
+ * @param {string[]} ids */
+function ovQuizRoute(ids){
+  return OV_WALKS.filter(r=>OV_QUIZZES[r.routeId]&&
+    r.stops.every((id,i)=>ids[ids.indexOf(r.stops[0])+i]===id))
+    .sort((a,b)=>b.stops.length-a.stops.length||ids.indexOf(a.stops[0])-ids.indexOf(b.stops[0]))[0];
+}
+/** @param {OnViewEvent} event @param {string} day */
+function ovOnDay(event,day){
+  return event.from<=day&&event.to>=day&&!event.bySchedule&&(!event.sessionDates||event.sessionDates.includes(day));
+}
+/** @param {string} venueId @param {string} day */
+function ovVisitOptions(venueId,day){
+  return OV_EVENTS.filter(e=>e.venueId===venueId&&ovOnDay(e,day));
+}

@@ -297,6 +297,20 @@ async function audit(){
     await click('.ol-enter');await click('[data-ol-next]');
     await page.waitForSelector('.ol-facts [href$="perm-mammoth"]');
     assert.match(await get('#ol-leg').textContent(),/387/);
+    await nav('walk/spb-mariinsky.spb-mariinsky-2.spb-mariinsky-concert~history~4~2026-12-19T19:00~','.ol-enter');
+    await click('.ol-enter');
+    await page.waitForSelector('.ol-facts [href$="spb-rossini-cinderella"]');
+    await nav('plan/volkhonka','#ow-add');
+    await click('[data-question="0"] [data-answer="1"]');
+    await get('#ow-add').selectOption('msk-voznesensky');
+    assert.equal(await get('.ow-question').count(),3);
+    assert.equal(await get('[data-question="0"] [data-answer="1"]').getAttribute('aria-pressed'),'true');
+    assert.equal(await get('.ow-chart .ow-trail').count(),2);
+    assert.equal(await get('.ow-chart .ow-guide').count(),1);
+    await click('.ol-enter');
+    await page.waitForSelector('#ol-map .ow-trail');
+    assert.equal(await get('#ol-map .ow-guide').count(),1);
+    await page.waitForSelector('.ol-quiz summary');
     assert.deepEqual(errors,[]);
     console.log('PASS · walk builder, reload, invite and RSVP, invalid hash, event and work entry, axe, '+samples+' layouts');
   }finally{await browser.close();}

@@ -150,7 +150,11 @@ function ovWalkingURL(p){
 /** @param {OnViewPlan} p */
 function ovTrailKey(p){
   const t=ovText;
-  return `<div class="ow-row ow-key"><span>${OV_PATHS[ovRouteId(p)]?t('Путь по улицам · пунктир до здания','Street path · dotted line to venue'):t('Схема остановок · без пути','Stops only · no street path')}</span>${ovSource('https://www.openstreetmap.org/copyright','OSRM · © OpenStreetMap')}</div>`;
+  const legs=ovSections(p.stops);
+  const key=legs.every(Boolean)?t('Путь по улицам · пунктир до здания','Street path · dotted line to venue'):
+    legs.some(Boolean)?t('Сплошная линия по улицам. Штрихами соединены точки без трека.','Solid street paths. Dashed sections only connect stops.'):
+    t('Схема остановок · без пути','Stops only · no street path');
+  return `<div class="ow-row ow-key"><span>${key}</span>${ovSource('https://www.openstreetmap.org/copyright','OSRM · © OpenStreetMap')}</div>`;
 }
 /** @param {OnViewPlan} p */
 function ovWalkMap(p){
@@ -211,8 +215,9 @@ function ovWalkView(el,p){
   const currentList=()=>ovLocal(ovWalkKey).filter(s=>ovDecode(s.replace(/^join\//,'')));
   const saved=currentList(),isSaved=saved.includes(entry);
   const progressKey=ovTaskKey(stops,p.lensId);
-  const quiz=OV_QUIZZES[ovRouteId(p)];
-  const quizKey=ovWalkKey+'.quiz.'+ovRouteId(p);
+  const core=ovQuizRoute(stops);
+  const quiz=core&&OV_QUIZZES[core.routeId];
+  const quizKey=ovWalkKey+'.quiz.'+core?.routeId;
   const done=ovObservations(progressKey);
   const legs=ovLegs(p),last=stops[stops.length-1];
   const list=ovNeighbours(last).filter(id=>!stops.includes(id));
@@ -230,7 +235,7 @@ function ovWalkView(el,p){
   const title=ovWalkTitle(p);
   const visit=p.when.slice(0,10)||day;
   const programme=OV_EVENTS.filter(e=>ovVenue(e.venueId).city===city&&ovOnDay(e,visit));
-  const onRoute=stops.flatMap(id=>programme.filter(e=>e.venueId===id));
+  const onRoute=stops.flatMap(id=>ovVisitOptions(id,visit));
   el.innerHTML=ovHeader()+`<div class="ow">
     ${ovTrip.invalid?`<p role="alert">${t('Ссылка повреждена. Открыт пример прогулки.','Invalid link. Showing a sample walk.')}</p>`:''}
     <div class="ow-bar"><span class="ov-caption">${join?t('Приглашение в группу','Group invitation'):t('Прогулки с друзьями','Walks with friends')}</span>
@@ -283,6 +288,7 @@ function ovWalkView(el,p){
     <section class="ow-play"><div class="ow-bar"><h3>${t('Задания на внимательность','Look closer')}</h3><span role="status" id="ow-score"></span></div>
       <div>${lens.prompts.map((prompt,i)=>btn('task',`<span>0${i+1}</span>${esc(t(...prompt))}`,`data-i="${i}" aria-pressed="${done.has(String(i))}"`)).join('')}</div>
     </section>
+    ${core&&core.stops.length<stops.length?`<p class="ow-note">${t('Вопросы и ответы сохранены для части маршрута «','Questions and answers follow the original walk “')}${esc(t(...core.title))}${t('».','”.')}</p>`:''}
     ${quiz?ovQuizMarkup(quiz):''}
     ${saved.length?`<div class="ow-saved"><h3>${t('Мои прогулки','My walks')}</h3>${saved.map(s=>{
       const incoming=s.startsWith('join/');

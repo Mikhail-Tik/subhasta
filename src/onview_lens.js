@@ -50,7 +50,8 @@ function ovFieldNote(v,plan){
   const order={current:0,scheduled:1,upcoming:2,ended:3};
   const picked=all.find(e=>e.id===plan?.subject);
   const visit=plan?.when.slice(0,10);
-  const e=picked||all.sort((a,b)=>order[ovEventStatus(a)]-order[ovEventStatus(b)]||(ovEventStatus(a)==='ended'?b.to.localeCompare(a.to):a.from.localeCompare(b.from)))[0];
+  const options=visit?ovVisitOptions(v.venueId,visit):[];
+  const e=picked||(visit?options[0]:all.sort((a,b)=>order[ovEventStatus(a)]-order[ovEventStatus(b)]||(ovEventStatus(a)==='ended'?b.to.localeCompare(a.to):a.from.localeCompare(b.from)))[0]);
   const linked=e?.workIds.map(id=>ovWorks.get(id)).find(w=>w?.collection&&w.show?.venueId===v.venueId);
   const match=linked||ovAll.find(w=>w.show?.venueId===v.venueId&&ovAvailable(w)&&w.collection)||
     ovAll.find(w=>w.collection?.venueId===v.venueId);
@@ -60,9 +61,12 @@ function ovFieldNote(v,plan){
       <p>${esc(t(...match.collection.provenance))}</p>${match.show?esc(ovCity(match.show.city))+' · '+esc(ovHall(match.show))+' · ':''}${ovBadge(match)}</div>`:''}
     ${e?`<div><span class="ov-caption">${ovEventLabel(e)} · ${ovPeriod(e)}</span>
       <a href="#onview/events/${e.id}">${esc(t(...e.title))} →</a>
-      ${picked?`<p>${t('В приглашении','Walk selection')}${visit?' · '+ovDate(visit)+' · '+(ovOnDay(e,visit)?t('В программе. Уточните время.','Listed. Check the time.'):t('Сеанс не подтверждён.','Session unconfirmed.')):''}</p>`:''}
+      ${picked||visit?`<p>${picked?t('Выбрано для прогулки','Walk selection'):t('В день встречи','Meeting day')}${visit?' · '+ovDate(visit)+' · '+(ovOnDay(e,visit)?t('В программе. Уточните время.','Listed. Check the time.'):t('Сеанс не подтверждён.','Session unconfirmed.')):''}</p>`:''}
       <p>${esc(t(...e.description[0]))}</p></div>`:''}
-    ${!match&&!e?`<p>${t('Программы с подтверждёнными датами пока нет. Сверьте время визита с площадкой.','No dated programme in this edition. Check visiting hours with the venue.')}</p>`:''}
+    ${visit&&options.some(x=>x!==e)?`<div><span class="ov-caption">${t('Ещё в день встречи','Also on the meeting day')} · ${ovDate(visit)}</span>
+      ${options.filter(x=>x!==e).map(x=>`<a href="#onview/events/${x.id}">${esc(t(...x.title))} →</a>`).join('')}</div>`:''}
+    ${visit&&!options.length?`<div>${ovDate(visit)} · ${t('Подтверждённых сеансов нет.','No confirmed sessions.')} ${ovSource(v.url,t('Сверить у площадки →','Check with the venue →'))}</div>`:''}
+    ${!visit&&!match&&!e?`<p>${t('Программы с подтверждёнными датами пока нет. Сверьте время визита с площадкой.','No dated programme in this edition. Check visiting hours with the venue.')}</p>`:''}
   </div>`;
 }
 /** @param {HTMLElement} el */
@@ -204,17 +208,19 @@ function ovFieldView(el){
       // The final stop always has the last prompt. For two stops the first
       // has one and the last has two. Four stops leave the meeting point free.
       const slots=ids.length===2?[0,1,1]:ids.length===3?[0,1,2]:[1,2,3];
-      const routeId=ovRouteId(s.route),quiz=OV_QUIZZES[routeId];
+      const core=ovQuizRoute(ids),routeId=core?.routeId,quiz=routeId?OV_QUIZZES[routeId]:undefined;
+      const stops=core?.stops||ids;
+      const questionSlots=stops.length===2?[0,1,1]:stops.length===3?[0,1,2]:[1,2,3];
       // An event question follows the venue that supplied the document.
       // Other questions follow the same three stops as the observation cards.
       const subset=quiz?.flatMap((q,i)=>{
-        const at=q.events?.[0]?ovEventIndex.get(q.events[0])?.venueId:ids[slots[i]];
+        const at=q.events?.[0]?ovEventIndex.get(q.events[0])?.venueId:stops[questionSlots[i]];
         return at===v.venueId?[i]:[];
       });
       tip.innerHTML=`<div class="ow-row"><span>${t('Наблюдения','Observations')}</span><output>${done.size} / 3</output></div>
         ${s.guest&&s.lensId!==s.route.lensId?`<p class="ol-personal">${t('Личная линза. Отметки останутся в дневнике. В приглашении выбрана линза «','Personal lens. Marks stay in your journal. The invitation uses “')}${esc(t(...ovLens(s.route.lensId).name))}${t('».','”.')}</p>`:''}
         ${slots.map((at,i)=>at!==idx?'':`<button data-ol-task="${i}" aria-pressed="${done.has(String(i))}"><span>0${i+1}</span> ${esc(t(...tasks[i]))}</button>`).join('')}
-        ${subset?.length?`<details class="ol-quiz"><summary>${t('Разобрать источник','Read the source')} · ${subset.length}</summary>${ovQuizMarkup(quiz,subset)}</details>`:''}
+        ${quiz&&subset?.length?`<details class="ol-quiz"><summary>${t('Разобрать источник','Read the source')} · ${subset.length}</summary>${ovQuizMarkup(quiz,subset)}</details>`:''}
         ${idx+1<ids.length?`<button data-ol-next>${t('Дальше','Next')} · ${esc(ovVenueName(ovVenue(ids[idx+1])))} · ${ovLeg(OV_FOOT[v.venueId][ids[idx+1]])} →</button>`:
           `<a href="#onview/${s.guest?'join':'walk'}/${ovEncode(s.route)}">${t('К заданиям прогулки','Back to challenges')} →</a>`}`;
       $$('[data-ol-task]',tip).forEach(b=>b.onclick=()=>{
@@ -223,7 +229,7 @@ function ovFieldView(el){
         syncTip?.(key);
       });
       const quizKey=ovWalkKey+'.quiz.'+routeId;
-      const syncQuiz=subset?.length?ovQuizBind(tip,quiz,quizKey,()=>{
+      const syncQuiz=quiz&&subset?.length?ovQuizBind(tip,quiz,quizKey,()=>{
         notice.textContent=t('Ответы сохранятся до перезагрузки.','Answers last until reload.');
       },()=>{}):undefined;
       syncTip=changed=>{

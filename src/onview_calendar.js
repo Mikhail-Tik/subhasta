@@ -41,10 +41,6 @@ const ovTitle=w=>ovText(w.titleRu||w.title,w.title);
 const ovShowName=x=>ovText(x.titleRu||x.title,x.title);
 /** @param {OnViewShow} x */
 const ovHall=x=>x.venueId?ovText(...ovVenue(x.venueId).name):ovText(x.venueRu||x.venue,x.venue);
-/** @param {OnViewEvent} event @param {string} day */
-function ovOnDay(event,day){
-  return event.from<=day&&event.to>=day&&!event.bySchedule&&(!event.sessionDates||event.sessionDates.includes(day));
-}
 /** @param {OnViewEvent} event */
 function ovEventStatus(event){
   const day=ovDays.get(ovOrigin(event))||NOW;
@@ -474,10 +470,13 @@ function ovMuseumRecord(el,w){
 function ovInset(ids,selected,live,route=false){
   if(ids.length<2)return '';
   const sites=ids.map(ovVenue),track=route?OV_PATHS[ovRouteId({stops:ids})]:undefined;
-  const line=track?.line||[],north=Math.max(...sites.map(v=>v.lat),...line.map(p=>p[1]));
+  const segments=route&&!track?ovSections(ids):[];
+  const line=track?.line||segments.flatMap(s=>s||[]),north=Math.max(...sites.map(v=>v.lat),...line.map(p=>p[1]));
   const west=Math.min(...sites.map(v=>v.lon),...line.map(p=>p[0]));
   const points=sites.map(v=>({id:v.venueId,x:(v.lon-west)*111.32*Math.cos(north*ovRad),y:(north-v.lat)*111.13}));
-  const path=line.map(([lon,lat])=>({x:(lon-west)*111.32*Math.cos(north*ovRad),y:(north-lat)*111.13}));
+  /** @param {number[]} pos */
+  const project=([lon,lat])=>({x:(lon-west)*111.32*Math.cos(north*ovRad),y:(north-lat)*111.13});
+  const path=line.map(project);
   const bounds=[...points,...path];
   const dx=Math.max(...bounds.map(p=>p.x)),dy=Math.max(...bounds.map(p=>p.y));
   const dense=points.length>12;
@@ -496,7 +495,13 @@ function ovInset(ids,selected,live,route=false){
   const xy=point=>[150+(point.x-dx/2)*k,cy+(point.y-dy/2)*k].map(n=>+n.toFixed(2)).join(',');
   const trail=track?`<polyline class="ow-trail" points="${path.map(xy).join(' ')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
     ${track.via.map((j,i)=>`<path d="M${xy(path[j])}L${xy(points[i])}" stroke="currentColor" stroke-dasharray="1 2"/>`).join('')}`:
-    route?`<polyline class="ow-guide" points="${points.map(xy).join(' ')}" fill="none" stroke="currentColor" stroke-dasharray="4 3" stroke-width="1.4"/>`:'';
+    segments.map((seg,i)=>{
+      const a=xy(points[i]),b=xy(points[i+1]);
+      if(!seg)return `<polyline class="ow-guide" points="${a} ${b}" fill="none" stroke="currentColor" stroke-dasharray="4 3" stroke-width="1.4"/>`;
+      const trace=seg.map(project).map(xy);
+      return `<polyline class="ow-trail" points="${trace.join(' ')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M${a}L${trace[0]}M${b}L${trace[trace.length-1]}" stroke="currentColor" stroke-dasharray="1 2"/>`;
+    }).join('');
   const labels=points.map(({x,y,id},i)=>{
     x=150+(x-dx/2)*k;y=cy+(y-dy/2)*k;
     let a=x,b=y;

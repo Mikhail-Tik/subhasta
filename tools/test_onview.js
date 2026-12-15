@@ -329,3 +329,32 @@ test('guest QR grids match independently decoded reference symbols at version bo
   }
   for(const invalid of ['','x'.repeat(551),'тест','https://example.org/\n'])assert.equal(qr(invalid),undefined);
 });
+
+test('all eligible extensions keep the directed street sections and the original quiz',()=>{
+  const {OV_WALKS,OV_FOOT,OV_QUIZZES,ovQuizRoute,ovSections}=require('./check_onview');
+  let count=0,withQuiz=0;
+  for(const r of OV_WALKS.filter(r=>r.stops.length<4)){
+    for(const end of Object.keys(OV_FOOT[r.stops.at(-1)])){
+      if(r.stops.includes(end))continue;
+      const stops=[...r.stops,end];
+      assert(ovSections(stops).slice(0,-1).every(segment=>segment?.length>=2));
+      if(OV_QUIZZES[r.routeId]){
+        assert.equal(ovQuizRoute(stops)?.routeId,r.routeId);
+        withQuiz++;
+      }
+      count++;
+    }
+  }
+  assert(count>=419&&withQuiz>=326);
+  assert(!ovQuizRoute(['msk-pushkin-gallery','msk-pushkin-museum','msk-ges-2']));
+  assert.equal(ovSections(['msk-ges-2','msk-voznesensky'])[0],undefined);
+});
+test('a dated walk uses only confirmed sessions in the venue calendar',()=>{
+  const {OV_VENUES,OV_EVENTS,ovVisitOptions}=require('./check_onview');
+  for(const day of ['2026-12-19','2027-01-15'])for(const {venueId} of OV_VENUES){
+    const expected=OV_EVENTS.filter(e=>e.venueId===venueId&&!e.bySchedule&&
+      (e.sessionDates?e.sessionDates.includes(day):e.from<=day&&e.to>=day)).map(e=>e.id);
+    assert.deepEqual(Array.from(ovVisitOptions(venueId,day),e=>e.id),expected);
+  }
+  assert(ovVisitOptions('spb-mariinsky','2026-12-19').some(e=>e.id==='spb-rossini-cinderella'));
+});
