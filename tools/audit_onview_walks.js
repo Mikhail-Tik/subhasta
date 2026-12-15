@@ -200,6 +200,33 @@ async function audit(){
     assert.equal(await get('#ov-event-city').inputValue(),'London');
     await click('[data-ov-layer="2"]');
     await page.waitForSelector('.ow');
+    // Only eligible local hosts, with new attendance and an immutable original.
+    await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('subhasta.ov.walks.')).forEach(k=>localStorage.removeItem(k)));
+    await nav('plan/three-doors','#ow-size');
+    await get('#ow-size').selectOption('6');
+    await get('#ow-when').fill('2030-06-05T16:30');
+    await click('[data-ow=plus]');await click('[data-ow=save]');
+    const original=page.url();
+    await nav('lens/moscow/art/msk-ges-2','.ol-links');
+    assert.equal(await get('.ow-extend').count(),1);
+    await nav('ru-vangogh-prison-courtyard','.ov-walk-link');
+    assert.match(await get('.ow-extend a').first().getAttribute('href'),/msk-pushkin-museum.+~ru-vangogh-prison-courtyard~/);
+    await nav('events/pushkin-fayet','#ov-feature .ow-extend');
+    await click('#ov-feature .ow-extend summary');
+    await click('#ov-feature .ow-extend a');
+    await page.waitForSelector('.ow-attend');
+    assert.match(page.url(),/msk-pushkin-gallery~art~6~2030-06-05T16:30~pushkin-fayet~[0-9a-f]{16}$/);
+    assert.equal(await get('.ow li').count(),4);
+    assert.equal(await get('.ow-attend output').textContent(),'1 / 6');
+    assert.equal(await get('.ow-saved a').evaluate(a=>a.href),original);
+    await click('[data-ow=save]');
+    await click('.ow-saved>div:last-child a');
+    await page.waitForURL(original);
+    assert.equal(await get('.ow-attend output').textContent(),'2 / 6');
+    await nav('events/pushkin-fayet','#ov-feature .ow-extend');
+    assert.equal(await get('#ov-feature .ow-extend a').count(),1);
+    await nav('lens/saint-petersburg/history/spb-mariinsky','.ol-links');
+    assert.equal(await get('.ow-extend').count(),0);
     assert.deepEqual(errors,[]);
     console.log('PASS · walk builder, reload, invite and RSVP, invalid hash, event and work entry, axe, '+samples+' layouts');
   }finally{await browser.close();}

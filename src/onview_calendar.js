@@ -283,7 +283,7 @@ function ovCalendar(el){
     }
     const v=ovVenue(e.venueId);
     panel.innerHTML=`<p class="ov-dates">${ovEventLabel(e)} · ${ovPeriod(e)}</p>
-      <h2>${esc(t(...e.title))}</h2><h3>${esc(ovVenueName(v))}</h3>${ovAddress(v,e.id)}
+      <h2>${esc(t(...e.title))}</h2><h3>${esc(ovVenueName(v))}</h3>${ovAddress(v,e.id)}${ovExtendWalk(v.venueId,e.id)}
       ${e.description.map(par=>`<p class="ov-blurb">${esc(t(...par))}</p>`).join('')}
       ${e.sourceKind?`<p class="ov-history-note">${t('Сверка по разделу Exhibition History в карточке каждой работы. Отдельной страницы этой выставки в нашей подборке нет.','Verified against the Exhibition History section of each object record. This edition has no separate exhibition page.')}</p>`:''}
       ${e.workIds.length?`<details class="ov-artlist"><summary>${t('Связанные работы','Related works')} · ${e.workIds.length}</summary>${ovConnections(e)}</details>`:''}

@@ -3786,6 +3786,13 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
 .ow-stamp strong{display:block;font:22px/1.2 var(--display);margin:6px 0}
 @media(max-width:690px){.ow-totals{grid-template-columns:repeat(2,1fr)}}
 
+.ow-extend{margin-block:12px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.ow-extend summary{cursor:pointer;padding:9px 0;color:var(--gilt)}
+.ow-extend a,.ow-extend span{display:block}
+.ow-extend a{margin-top:9px;padding:10px 0;border-top:1px solid var(--rule2);color:inherit}
+.ow-extend a span{font-size:13px;color:var(--ink2)}
+#ov-feature .ow-extend :is(summary,a span){color:var(--ov-brass)}
+
 /* The camera, if enabled, is a local video behind the compass. */
 .ol-enter{display:block;padding:14px 16px;color:var(--gilt);border:1px solid var(--rule2);font:15px var(--ui);text-align:center}
 .ol .ow-bar{border-bottom:0}
@@ -55263,7 +55270,7 @@ function ovCalendar(el){
     }
     const v=ovVenue(e.venueId);
     panel.innerHTML=`<p class="ov-dates">${ovEventLabel(e)} · ${ovPeriod(e)}</p>
-      <h2>${esc(t(...e.title))}</h2><h3>${esc(ovVenueName(v))}</h3>${ovAddress(v,e.id)}
+      <h2>${esc(t(...e.title))}</h2><h3>${esc(ovVenueName(v))}</h3>${ovAddress(v,e.id)}${ovExtendWalk(v.venueId,e.id)}
       ${e.description.map(par=>`<p class="ov-blurb">${esc(t(...par))}</p>`).join('')}
       ${e.sourceKind?`<p class="ov-history-note">${t('Сверка по разделу Exhibition History в карточке каждой работы. Отдельной страницы этой выставки в нашей подборке нет.','Verified against the Exhibition History section of each object record. This edition has no separate exhibition page.')}</p>`:''}
       ${e.workIds.length?`<details class="ov-artlist"><summary>${t('Связанные работы','Related works')} · ${e.workIds.length}</summary>${ovConnections(e)}</details>`:''}
@@ -55903,12 +55910,31 @@ function ovStart(arg){
   const stops=ovVenues.has(key)&&ovNeighbours(key).length?[key,ovNeighbours(key)[0]]:template.stops.slice();
   return {stops,lensId:template.lensId,capacity:4,when:'',subject:stops.includes(ovEventIndex.get(subject)?.venueId||'')||ovWorks.has(subject)?subject:''};
 }
+const ovCopyId=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('');
+/** Only append a documented venue to an editable host plan. A new copy gets
+ * its own attendance key. Do not silently change links already sent to guests.
+ * @param {string} venueId @param {string} [subject] */
+function ovExtendWalk(venueId,subject=''){
+  const t=ovText,venue=ovVenue(venueId);
+  const links=ovLocal(ovWalkKey).map(code=>{
+    const p=ovDecode(code);
+    if(!p||p.stops.length>=4||p.stops.includes(venueId)||ovVenue(p.stops[0]).city!==venue.city)return '';
+    const last=p.stops[p.stops.length-1],leg=OV_FOOT[last]?.[venueId];
+    if(!leg||ovMeetingIssue(p))return '';
+    const next=ovEncode({...p,stops:[...p.stops,venueId],subject:subject||p.subject,copyId:ovCopyId()});
+    return `<a href="#onview/walk/${next}">${esc(ovWalkTitle(p))} · ${esc(ovTime(p))}
+      <span>${esc(ovVenueName(ovVenue(last)))} → ${esc(ovVenueName(venue))} · +${ovLeg(leg)}</span></a>`;
+  }).join('');
+  return links?`<details class="ow-extend"><summary>${t('Добавить к сохранённой прогулке','Add to a saved walk')}</summary>
+    <span>${t('Откроется копия с прежним временем и размером группы. Сохраните её и пригласите друзей заново.','Opens a copy with the same time and group size. Save it and invite friends again.')}</span>${links}</details>`:'';
+}
 /** @param {OnViewItem} w */
 function ovWorkWalk(w){
   const match=OV_VENUES.find(v=>v.city===w.show?.city&&v.name[1]===w.show.venue);
-  const id=w.show?.venueId||w.collection?.venueId||match?.venueId||
+  const exact=w.show?.venueId||match?.venueId||w.collection?.venueId;
+  const id=exact||
     OV_VENUES.find(v=>v.city===(w.show?.city||ovOrigin(w)))?.venueId||'volkhonka';
-  return `<a class="ov-walk-link" href="#onview/plan/${id}~${w.id}">${ovText('Собрать прогулку по мотивам работы','Plan a walk inspired by this work')} →</a>`;
+  return `<a class="ov-walk-link" href="#onview/plan/${id}~${w.id}">${ovText('Собрать прогулку по мотивам работы','Plan a walk inspired by this work')} →</a>${exact?ovExtendWalk(exact,w.id):''}`;
 }
 /** @type {{plan?:OnViewPlan,invite:boolean,invalid:boolean}} */
 const ovTrip={invite:false,invalid:false};
@@ -56020,7 +56046,7 @@ function ovWalkView(el,p){
   const t=ovText,code=ovEncode(p),join=ovTrip.invite;
   const stops=p.stops,first=ovVenue(stops[0]),city=first.city,lens=ovLens(p.lensId);
   const entry=join?'join/'+code:code;
-  const clone=join?ovEncode({...p,copyId:Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('')}):'';
+  const clone=join?ovEncode({...p,copyId:ovCopyId()}):'';
   const currentList=()=>ovLocal(ovWalkKey).filter(s=>ovDecode(s.replace(/^join\//,'')));
   const saved=currentList(),isSaved=saved.includes(entry);
   const progressKey=ovTaskKey(stops,p.lensId);
@@ -56581,7 +56607,7 @@ function ovFieldView(el){
       <div class="ol-links"><a href="#onview/${s.guest?'join':'walk'}/${ovEncode(p)}" >${s.route?t('К прогулке','Back to walk'):t('Собрать прогулку','Plan a walk')} →</a>
         <button disabled>${t('На улицу 1:1 · Chrono · скоро','Street 1:1 · Chrono · soon')}</button>
         <button disabled>${t('Виртуальный зал · скоро','Virtual gallery · soon')}</button></div>
-      ${ovFieldNote(v)}
+      ${s.route?'':ovExtendWalk(v.venueId)}${ovFieldNote(v)}
     </article>`;
   }
   /** @param {string} id */

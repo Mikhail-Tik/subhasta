@@ -144,3 +144,10 @@
 .ow-stamp:hover,.ow-stamp[data-earned=true]{border-color:var(--gilt)}
 .ow-stamp strong{display:block;font:22px/1.2 var(--display);margin:6px 0}
 @media(max-width:690px){.ow-totals{grid-template-columns:repeat(2,1fr)}}
+
+.ow-extend{margin-block:12px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.ow-extend summary{cursor:pointer;padding:9px 0;color:var(--gilt)}
+.ow-extend a,.ow-extend span{display:block}
+.ow-extend a{margin-top:9px;padding:10px 0;border-top:1px solid var(--rule2);color:inherit}
+.ow-extend a span{font-size:13px;color:var(--ink2)}
+#ov-feature .ow-extend :is(summary,a span){color:var(--ov-brass)}

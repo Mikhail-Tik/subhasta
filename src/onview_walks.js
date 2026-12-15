@@ -52,12 +52,31 @@ function ovStart(arg){
   const stops=ovVenues.has(key)&&ovNeighbours(key).length?[key,ovNeighbours(key)[0]]:template.stops.slice();
   return {stops,lensId:template.lensId,capacity:4,when:'',subject:stops.includes(ovEventIndex.get(subject)?.venueId||'')||ovWorks.has(subject)?subject:''};
 }
+const ovCopyId=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('');
+/** Only append a documented venue to an editable host plan. A new copy gets
+ * its own attendance key. Do not silently change links already sent to guests.
+ * @param {string} venueId @param {string} [subject] */
+function ovExtendWalk(venueId,subject=''){
+  const t=ovText,venue=ovVenue(venueId);
+  const links=ovLocal(ovWalkKey).map(code=>{
+    const p=ovDecode(code);
+    if(!p||p.stops.length>=4||p.stops.includes(venueId)||ovVenue(p.stops[0]).city!==venue.city)return '';
+    const last=p.stops[p.stops.length-1],leg=OV_FOOT[last]?.[venueId];
+    if(!leg||ovMeetingIssue(p))return '';
+    const next=ovEncode({...p,stops:[...p.stops,venueId],subject:subject||p.subject,copyId:ovCopyId()});
+    return `<a href="#onview/walk/${next}">${esc(ovWalkTitle(p))} · ${esc(ovTime(p))}
+      <span>${esc(ovVenueName(ovVenue(last)))} → ${esc(ovVenueName(venue))} · +${ovLeg(leg)}</span></a>`;
+  }).join('');
+  return links?`<details class="ow-extend"><summary>${t('Добавить к сохранённой прогулке','Add to a saved walk')}</summary>
+    <span>${t('Откроется копия с прежним временем и размером группы. Сохраните её и пригласите друзей заново.','Opens a copy with the same time and group size. Save it and invite friends again.')}</span>${links}</details>`:'';
+}
 /** @param {OnViewItem} w */
 function ovWorkWalk(w){
   const match=OV_VENUES.find(v=>v.city===w.show?.city&&v.name[1]===w.show.venue);
-  const id=w.show?.venueId||w.collection?.venueId||match?.venueId||
+  const exact=w.show?.venueId||match?.venueId||w.collection?.venueId;
+  const id=exact||
     OV_VENUES.find(v=>v.city===(w.show?.city||ovOrigin(w)))?.venueId||'volkhonka';
-  return `<a class="ov-walk-link" href="#onview/plan/${id}~${w.id}">${ovText('Собрать прогулку по мотивам работы','Plan a walk inspired by this work')} →</a>`;
+  return `<a class="ov-walk-link" href="#onview/plan/${id}~${w.id}">${ovText('Собрать прогулку по мотивам работы','Plan a walk inspired by this work')} →</a>${exact?ovExtendWalk(exact,w.id):''}`;
 }
 /** @type {{plan?:OnViewPlan,invite:boolean,invalid:boolean}} */
 const ovTrip={invite:false,invalid:false};
@@ -169,7 +188,7 @@ function ovWalkView(el,p){
   const t=ovText,code=ovEncode(p),join=ovTrip.invite;
   const stops=p.stops,first=ovVenue(stops[0]),city=first.city,lens=ovLens(p.lensId);
   const entry=join?'join/'+code:code;
-  const clone=join?ovEncode({...p,copyId:Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('')}):'';
+  const clone=join?ovEncode({...p,copyId:ovCopyId()}):'';
   const currentList=()=>ovLocal(ovWalkKey).filter(s=>ovDecode(s.replace(/^join\//,'')));
   const saved=currentList(),isSaved=saved.includes(entry);
   const progressKey=ovTaskKey(stops,p.lensId);

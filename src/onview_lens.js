@@ -233,7 +233,7 @@ function ovFieldView(el){
       <div class="ol-links"><a href="#onview/${s.guest?'join':'walk'}/${ovEncode(p)}" >${s.route?t('К прогулке','Back to walk'):t('Собрать прогулку','Plan a walk')} →</a>
         <button disabled>${t('На улицу 1:1 · Chrono · скоро','Street 1:1 · Chrono · soon')}</button>
         <button disabled>${t('Виртуальный зал · скоро','Virtual gallery · soon')}</button></div>
-      ${ovFieldNote(v)}
+      ${s.route?'':ovExtendWalk(v.venueId)}${ovFieldNote(v)}
     </article>`;
   }
   /** @param {string} id */
