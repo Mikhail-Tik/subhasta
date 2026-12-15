@@ -224,7 +224,7 @@ function ovFilters(){
   if(ovAll.some(w=>ovStatus(w)==='snapshot'))pills.splice(3,0,['snapshot',ovLabel('snapshot')]);
   if(ovAll.some(w=>ovStatus(w)==='upcoming'))pills.splice(3,0,['upcoming',ovLabel('upcoming')]);
   return `<form class="ov-filters" role="search">
-    <div class="ov-pills">${pills.map(([key,title])=>`<button type="button" data-ov-filter="${key}">${title}</button>`).join('')}</div>
+    <div class="ov-pills"><a class="op-open" href="#onview/people/nikolai-gogol">${t('Люди и произведения','People & works')} →</a>${pills.map(([key,title])=>`<button type="button" data-ov-filter="${key}">${title}</button>`).join('')}</div>
     <div class="ov-line">
       <label>${ovIcon('find')}<input type="search" name="q" id="ov-q" value="${esc(ovState.q)}" aria-label="${t('Поиск','Search')}" placeholder="${t('Художник или название','Artist or title')}"></label>
       ${select('city',t('Город собрания, торгов или показа','Collection, sale or exhibition city'),[['',t('Все города','All cities')],...ovAllCities.map(c=>[c,ovCity(c)]).sort((a,b)=>a[1].localeCompare(b[1],L10N.lang))])}
@@ -474,7 +474,8 @@ function renderOnView(){
   ovRefreshDays();
   ovScene?.destroy();ovScene=undefined;
   const el=$('#v-onview');
-  if(ovPair)ovCompareView(el,ovPair);
+  if(ovPerson)ovPersonView(el,ovPerson.person,ovPerson.link);
+  else if(ovPair)ovCompareView(el,ovPair);
   else if(ovField.active)ovFieldView(el);
   else if(ovTrip.plan)ovWalkView(el,ovTrip.plan);
   else if(ovState.work?.collection)ovMuseumRecord(el,ovState.work);

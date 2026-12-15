@@ -144,3 +144,10 @@ interface OnViewQuiz {
   correct:number
   why:OnViewText
 }
+
+interface OnViewPerson {
+  id:string
+  name:OnViewText
+  role:OnViewText
+  links:{workId:string,kind:string,relation:OnViewText,url:string}[]
+}

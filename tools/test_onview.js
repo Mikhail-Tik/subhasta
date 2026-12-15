@@ -292,3 +292,15 @@ test('museum exhibition histories name the specific work and preserve the city o
   rejectMutation(d=>d.events.find(e=>e.id===fireworks.id).workIds.push('met-432705'));
   rejectMutation(d=>d.events.find(e=>e.id===fireworks.id).sourceKind='press');
 });
+
+test('a portrait sitter, critic or composer cannot be substituted for the artist',()=>{
+  const {validatePeople,OV_PEOPLE}=require('./check_onview');
+  validatePeople();
+  const gogol=OV_PEOPLE.find(p=>p.id==='nikolai-gogol');
+  assert.deepEqual(gogol.links.map(l=>l.kind).sort(),['critic','literary-author']);
+  for(const obj of [{kind:'artist'},{kind:'friend'},{url:gogol.links[1].url},{workId:'missing'}]){
+    const copy=structuredClone(gogol);
+    Object.assign(copy.links[0],obj);
+    assert.throws(()=>validatePeople([copy]));
+  }
+});

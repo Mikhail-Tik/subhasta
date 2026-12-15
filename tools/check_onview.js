@@ -4,8 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const source = ['data_onview.js','data_onview_museums.js','data_onview_walks.js','data_onview_foot.js'].map(f=>fs.readFileSync(path.join(__dirname,'../src',f),'utf8')).join('\n');
-const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt, ovICalLine,ovInstants,OV_PATHS,OV_QUIZZES, OV_LENSES, OV_WALKS, OV_FOOT } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt,ovICalLine,ovInstants,OV_PATHS,OV_QUIZZES,OV_LENSES,OV_WALKS,OV_FOOT})',{TextEncoder});
+const source = ['data_onview.js','data_onview_museums.js','data_onview_walks.js','data_onview_foot.js','data_onview_people.js'].map(f=>fs.readFileSync(path.join(__dirname,'../src',f),'utf8')).join('\n');
+const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt, ovICalLine,ovInstants,OV_PATHS,OV_QUIZZES, OV_LENSES, OV_WALKS, OV_FOOT } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt,ovICalLine,ovInstants,OV_PATHS,OV_QUIZZES,OV_LENSES,OV_WALKS,OV_FOOT})',{TextEncoder});
 
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s))
@@ -270,7 +270,25 @@ function validatePaths(paths=OV_PATHS){
     }
   }
 }
+function validatePeople(people=OV_PEOPLE){
+  const ids=new Set(),works=new Map(OV_COLLECTION.map(w=>[w.id,w]));
+  const types=new Set(['artist','designer','composer','literary-author','depicted','critic','monument','interpretation','namesake','theatre','backstage-access','exhibition-context','production-context']);
+  const bilingual=p=>Array.isArray(p)&&p.length===2&&p.every(nonempty);
+  for(const p of people){
+    assert(/^[a-z][a-z0-9-]*$/.test(p.id)&&!ids.has(p.id)&&bilingual(p.name)&&bilingual(p.role),'person identifier');
+    ids.add(p.id);
+    assert(p.links.length>=2&&new Set(p.links.map(l=>l.workId)).size===p.links.length,'distinct related works');
+    for(const l of p.links){
+      const w=works.get(l.workId);
+      assert(w&&types.has(l.kind)&&bilingual(l.relation),'person connection');
+      assert([w.collection.url,w.show?.extraUrl,w.show?.url].includes(l.url)&&nonempty(l.url),'connection source');
+      if(['artist','designer'].includes(l.kind))assert(p.name[0]===w.artistRu,'incorrect artist attribution');
+      institutional(l.url);
+    }
+  }
+}
 if (require.main === module) {
+  validatePeople();
   validatePaths();
   validateWalks();
   validateMuseums(OV_COLLECTION, OV_EVENTS, OV_VENUES);
@@ -278,5 +296,5 @@ if (require.main === module) {
   link(ON_VIEW_PILOT);
   console.log('ON VIEW · '+ON_VIEW.length+' lots, '+OV_COLLECTION.length+' collection records, '+OV_EVENTS.length+' events, '+OV_VENUES.length+' venues checked');
 }
-module.exports = {ovICalLine,ovInstants,validatePaths,validateWalks,validateMuseums,validate,ovDimensions,ovStatusAt,ovVenueDay,
-  ...structuredClone({ON_VIEW,ON_VIEW_PILOT,ON_VIEW_PLACES,OV_VENUES,OV_COLLECTION,OV_EVENTS,OV_QUIZZES,OV_PATHS,OV_LENSES,OV_WALKS,OV_FOOT})};
+module.exports = {validatePeople,ovICalLine,ovInstants,validatePaths,validateWalks,validateMuseums,validate,ovDimensions,ovStatusAt,ovVenueDay,
+  ...structuredClone({ON_VIEW,ON_VIEW_PILOT,ON_VIEW_PLACES,OV_VENUES,OV_COLLECTION,OV_EVENTS,OV_PEOPLE,OV_QUIZZES,OV_PATHS,OV_LENSES,OV_WALKS,OV_FOOT})};
