@@ -1,0 +1,724 @@
+{
+  "episodeId": "constitutions-1888-1889",
+  "title": {
+    "ru": "Империи, конституции и новые города",
+    "en": "Empires, constitutions and new cities"
+  },
+  "window": {
+    "start": "1888-01-01",
+    "end": "1889-12-31",
+    "precision": "year"
+  },
+  "editorialLanguages": [
+    "ru",
+    "en"
+  ],
+  "compatibleCartridgeSchemas": [
+    "2.2",
+    "2.4"
+  ],
+  "relatedTerminalEventIds": [
+    "meiji-1868"
+  ],
+  "opening": {
+    "ru": "В Рио подписи регента и министра стоят под двумя короткими статьями об отмене рабства. В Токио гравёр показывает, как участники конституционной церемонии расположились у ступеней трона. В каждом документе найдите строку о том, когда новые правила начинают действовать. По письму из Пати проверьте, какой вопрос закон оставил следующему поколению.",
+    "en": "In Rio, the regent and her minister signed two short articles abolishing slavery. In Tokyo a printmaker arranged the participants in a constitutional ceremony around the steps of a throne. Find where each document says its provisions take effect. Then use the letter from Paty to identify a question emancipation left to the next generation."
+  },
+  "connections": [
+    {
+      "sceneIds": [
+        "rio-golden-law-1888",
+        "tokyo-palace-constitution-1889"
+      ],
+      "reading": {
+        "ru": "Между двумя церемониями прошло 274 дня. В статье 1 бразильского закона и в преамбуле японской конституции найдите две разные формулы вступления в силу.",
+        "en": "The ceremonies were 274 days apart. Locate the two different commencement provisions in article 1 of Brazil’s law and in the preamble to Japan’s constitution."
+      }
+    },
+    {
+      "sceneIds": [
+        "tokyo-palace-constitution-1889",
+        "rio-republic-provisional-1889"
+      ],
+      "reading": {
+        "ru": "В феврале Япония обнародовала конституцию империи. В ноябре бразильский декрет объявил о республике. По документам видно, кто в каждом случае объявляет новую форму правления.",
+        "en": "Japan promulgated an imperial constitution in February. Brazil proclaimed a republic by decree in November. Each text identifies who claimed the authority to announce a political settlement."
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "rio-golden-law-1888",
+      "title": {
+        "ru": "Рио-де-Жанейро. Две статьи об отмене рабства",
+        "en": "Rio de Janeiro. Two articles abolish slavery"
+      },
+      "date": {
+        "start": "1888-05-13",
+        "precision": "day"
+      },
+      "place": {
+        "name": "Paço Imperial, Rio de Janeiro, Brasil",
+        "coord": {
+          "lat": -22.9035,
+          "lng": -43.1742
+        }
+      },
+      "locationNote": {
+        "ru": "Метка указывает на здание императорского дворца на нынешней площади XV Ноября. Место внутри дворца по этим данным не определяется.",
+        "en": "The pin locates the palace building on today’s Praça XV de Novembro. The records used here do not identify a particular room."
+      },
+      "ground": {
+        "ru": "Под коронованным гербом на пергаменте помещаются две короткие статьи. Первая упраздняет рабство в Бразилии со дня принятия закона. Вторая отменяет противоречащие ему положения. В нижней части листа стоят дата, 13 мая 1888 года, и подписи принцессы-регента Изабел и министра Родригу Аугусту да Силвы. Генеральное собрание уже одобрило закон. Регент утвердила его от имени Педру II. В официальной газете текст появился на следующий день, 14 мая, на первой странице.",
+        "en": "Below the crowned arms on the parchment are two short articles. The first ends slavery throughout Brazil from the date of the law. The second repeals provisions to the contrary. Near the foot of the sheet are the date, 13 May 1888, and the signatures of the Princess Regent Isabel and the minister Rodrigo Augusto da Silva. The General Assembly had passed the law. Isabel gave it assent in Pedro II’s name. The official gazette carried it on page one the next day, 14 May."
+      },
+      "global": {
+        "ru": "От дворца проследите на карте долину Параиба. Здесь на кофейных фазендах использовали труд порабощённых людей, как и на сахарных предприятиях северо-востока страны. Год спустя семь представителей освобождённых с фазенд у станции Пати написали Рую Барбозе. Они просили направить деньги фонда освобождения на образование их детей. Письмо датировано 19 апреля 1889 года и напечатано в Рио 24 апреля. Для этой группы вопрос о том, кому достанутся средства фонда и кто сможет учиться, оставался открытым после отмены рабства. В токийской сцене этого выпуска можно сопоставить язык закона с тем, как другая монархия сформулировала права своих подданных.",
+        "en": "From the palace, follow the Paraíba Valley on the map. Enslaved people worked on its coffee estates and in the sugar industry of Brazil’s northeast. The following year seven representatives of freed people from estates near Paty station wrote to Ruy Barbosa. They asked for money from the emancipation fund to pay for their children’s education. Their letter, dated 19 April 1889, appeared in a Rio newspaper on 24 April. For this group, access to schooling and control of the fund were still live questions after abolition. The Tokyo scene in this issue lets readers compare the language of the law with another monarchy’s account of its subjects’ rights."
+      },
+      "provenance": [
+        {
+          "sourceId": "br-lei-aurea-sheet",
+          "citationDetail": "Signed sheet, face: imperial arms, articles 1–2, place/date line, signatures below the text. Fundo Ministério da Agricultura, Comércio e Obras Públicas, BR_RJANRIO_4M_0_EIS_0001_d0001de0001. Direct archival JPEG inspected.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "br-lei-aurea-publication",
+          "citationDetail": "Articles 1–2, dating clause and signatures. The Câmara text transcribes the published law and specifies Diário Oficial, seção 1, 14 May 1888, p. 1.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "br-lei-aurea-context",
+          "citationDetail": "Paragraphs 2–3: forced labour in northeastern sugar production and the Paraíba Valley coffee estates; parchment, dimensions and illumination.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "br-paty-freedpeople",
+          "citationDetail": "Document 8A, PDF p. 16. Diário de Notícias, 24 April 1889, no. 1410: request to use the emancipation fund for schooling, seven names and dateline Estação do Paty, 19 April 1889. The university transcription of the printed letter was checked; manuscript and newspaper page unexamined.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "br-rio-paco-history",
+          "citationDetail": "Opening description and address, Praça XV de Novembro, 48, Rio de Janeiro. Identifies this palace with abolition.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "br-rio-paco-coordinates",
+          "citationDetail": "Location and coordinates fields; approximate building marker rounded to four decimal places.",
+          "certainty": "S"
+        }
+      ]
+    },
+    {
+      "id": "tokyo-palace-constitution-1889",
+      "title": {
+        "ru": "Токио. Документ у ступеней трона",
+        "en": "Tokyo. A document at the foot of the throne"
+      },
+      "date": {
+        "start": "1889-02-11",
+        "precision": "day"
+      },
+      "place": {
+        "name": "Императорский дворец, Токио / Imperial Palace, Tokyo",
+        "coord": {
+          "lat": 35.684,
+          "lng": 139.751
+        }
+      },
+      "locationNote": {
+        "ru": "Точка указывает дворцовый комплекс Тиёда в Токио. Место действия — парадный зал дворца Мэйдзи. Координаты обозначают комплекс с округлением примерно до 100 м.",
+        "en": "The pin marks the Chiyoda palace compound in Tokyo. The ceremony took place in the state chamber of the Meiji palace. Coordinates locate the compound, rounded to roughly 100 m."
+      },
+      "ground": {
+        "ru": "На среднем листе триптиха Адачи Гинко чиновник в мундире держит перед собой красную папку. Перед ним ступени, а наверху, под золотой хризантемой, стоит император. Художник показал придворных дам и иностранных дипломатов на боковых листах. Так читатель гравюры мог увидеть, кому отвели место в зале в день провозглашения конституции. Дата церемонии — 11 февраля 1889 года. Метрополитен-музей датирует сам оттиск 14 марта.",
+        "en": "On the middle sheet of Adachi Ginkō’s triptych, an official in uniform holds a red folder. Steps rise in front of him. Above, beneath a golden chrysanthemum, stands the emperor. Court women and foreign diplomats fill the outer sheets. A buyer could read the arrangement of the room to see who had a place at the proclamation. The ceremony took place on 11 February 1889. The Met dates the print to 14 March."
+      },
+      "global": {
+        "ru": "Что за правление закреплял текст в этой папке? Статья 4 закрепляла за императором верховную власть, а статья 5 требовала согласия парламента для осуществления законодательной власти. В парламенте создавались палата пэров и выборная палата представителей (ст. 33–35). Для газет и общественных объединений существенно уточнение в ст. 29: подданным предоставлялась свобода слова, печати и собраний в пределах закона. Между церемонией и действием этих правил прошёл почти год и десять месяцев. По преамбуле конституция вступала в силу с открытием первого парламента. Он открылся 29 ноября 1890 года. В Рио статья 1 Золотого закона отменила рабство с даты самого закона, 13 мая 1888 года. У этих двух документов существенная деталь помещена в разных местах: бразильская дата действия — в первой статье, японская — в преамбуле.",
+        "en": "What form of government did the document establish? Article 4 vested sovereignty in the emperor. Article 5 required the Diet’s consent for the exercise of legislative power. The Diet would have a House of Peers and an elected House of Representatives (arts. 33–35). For newspapers and associations, a qualification in article 29 mattered: subjects enjoyed freedom of speech, publication and assembly within limits set by law. Almost twenty-two months separated the ceremony and the start of these arrangements. Under the preamble, the constitution took effect when the first Diet opened, on 29 November 1890. In Rio, article 1 of the Golden Law abolished slavery from the date of the law itself, 13 May 1888. For a reader comparing these two documents, their timing is written into different places: Brazil’s first article and Japan’s preamble."
+      },
+      "provenance": [
+        {
+          "sourceId": "jp1889-text-ja",
+          "citationDetail": "Preamble, date 明治二十二年二月十一日, arts. 4–5, 29, 33–35. Japanese transcription.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "jp1889-text-en",
+          "citationDetail": "Preamble and chs. I–III, arts. 4–5, 29, 33–35. English rendering for comparison.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "jp1889-ginko",
+          "citationDetail": "JP3233, museum image and object record. The red folder and dais are visible in the middle sheet.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "jp1889-chronology",
+          "citationDetail": "Chronology, Meiji 22 and 23. First Imperial Diet, opening ceremony 29 November 1890.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "jp1889-palace-map",
+          "citationDetail": "Tokyo, Chiyoda. Locator centred on the palace compound, not a surveyed point inside the 1889 hall.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "br-lei-aurea-publication",
+          "citationDetail": "Lei n.º 3.353, art. 1º. Date of effect of abolition in Brazil, for comparison with the Japanese preamble.",
+          "certainty": "V"
+        }
+      ]
+    },
+    {
+      "id": "rio-republic-provisional-1889",
+      "title": {
+        "ru": "Рио. Кому подчиняется город после смены власти?",
+        "en": "Rio. Who governs the city after the change of regime?"
+      },
+      "date": {
+        "start": "1889-11-15",
+        "precision": "day"
+      },
+      "place": {
+        "name": "Campo de Santana (Praça da República), Rio de Janeiro",
+        "coord": {
+          "lat": -22.9065,
+          "lng": -43.1884
+        }
+      },
+      "locationNote": {
+        "ru": "Точка обозначает площадь. На неё выходил фасад тогдашнего городского совета, стоявшего на углу улицы Женерал-Камара. Здание снесли в 1943 году. Точка не обозначает место подписания национального декрета.",
+        "en": "The pin marks the square. The town hall of 1889 faced it at the corner of Rua General Câmara. The building was demolished in 1943. The pin locates the civic ceremony rather than the signing of the national decree."
+      },
+      "ground": {
+        "ru": "К концу дня 15 ноября 1889 года участники заседания в зале городского совета в Рио потребовали открытого провозглашения республики. Заседание вёл журналист и городской советник Жозе ду Патросиниу. На следующий день в том же зале члены Временного правительства принесли присягу. Запись от 16 ноября зафиксировала обязательство правительства перед горожанами. Что станет с полномочиями самого города, можно прочесть в другом документе, национальном декрете № 1 от 15 ноября.",
+        "en": "On the afternoon of 15 November 1889, the participants gathered in Rio’s council chamber called for an explicit proclamation of the republic. The councillor and journalist José do Patrocínio led the meeting. The following day members of the provisional government took an oath in the same chamber. The record of 16 November set down their undertaking before the city’s representatives. A separate document, national Decree No. 1 of 15 November, tells us what powers the city itself would have."
+      },
+      "global": {
+        "ru": "В первой статье декрета стоит слово provisoriamente («временно»). Провинции становились штатами федерации. До выборов в Учредительный конгресс страной управляло Временное правительство. Статья 10 подчиняла ему территорию столичного муниципалитета и временно делала Рио местопребыванием федеральной власти. Статья 5 обязывала штаты охранять свободу и права граждан. Эти слова устанавливают обязанность властей. Для ответа на вопрос, получили ли бывшие рабы равный доступ к образованию и политической жизни, нужны свидетельства об исполнении закона. Из Токио в том же году открывается другой вид на перемены в устройстве государства: там императорская власть закреплялась конституцией.",
+        "en": "The first article uses the word provisoriamente, provisionally. Provinces became states in a federation. A provisional government was to govern the country until elections for a constituent congress. Article 10 placed the capital municipality under its direct administration and provisionally made Rio the seat of federal power. Article 5 directed the states to protect citizens’ freedom and rights. To establish whether formerly enslaved people actually gained equal access to education and politics would take evidence of how these commitments worked in practice. Tokyo offers a comparison within the same year: there a constitution set out imperial power."
+      },
+      "provenance": [
+        {
+          "sourceId": "br-republic-decree",
+          "citationDetail": "Coleção de Leis do Brasil, 1889, vol. 1, starting on printed p. 1. Arts. 1, 2, 4, 5 and 10, dating clause and signatories. Verified in the official Portuguese transcription.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "br-rio-chamber-archive",
+          "citationDetail": "M. C. Fernandes, Arquivo da Cidade do Rio de Janeiro (2011), printed p. 91 on the two municipal sessions. Endnote 102 identifies the oath as Código 43-2-91, AGCRJ.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "br-rio-chamber-site",
+          "citationDetail": "Annotated edition, printed p. 330, PDF p. 331, caption to the Juan Gutierrez photograph in the Museu Histórico Nacional: the town hall faced today’s Praça da República at the corner of Rua General Câmara. Photograph dated only to the 1890s.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "br-rio-campo-pin",
+          "citationDetail": "Centro Histórico do Rio do Janeiro project, record 7619845, coordinates of the square, not a surviving building. Indexed record checked; direct access intermittent.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "br-rio-oath-edition",
+          "citationDetail": "Laemmert, 1890; the oath is reproduced on printed p. 191, PDF p. 206. This later printing is distinct from the municipal manuscript.",
+          "certainty": "S"
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "rio-lei-aurea-parchment",
+      "sceneId": "rio-golden-law-1888",
+      "title": {
+        "ru": "Золотой закон. Подписной пергаментный лист",
+        "en": "Lei Áurea. The signed parchment"
+      },
+      "creator": "Assembleia Geral do Império do Brasil; assent by Isabel, Princesa Imperial Regente; countersigned by Rodrigo Augusto da Silva. Scribe and illuminator unidentified in the cited records.",
+      "holding": "Arquivo Nacional (Brasil), Rio de Janeiro. Fundo Ministério da Agricultura, Comércio e Obras Públicas",
+      "identifier": "BR_RJANRIO_4M_0_EIS_0001_d0001de0001",
+      "date": {
+        "start": "1888-05-13",
+        "precision": "day"
+      },
+      "dateNote": {
+        "ru": "Дата удостоверения листа — 13 мая 1888 года. Официальная публикация — 14 мая. Дата изготовления цифровой копии не указана.",
+        "en": "The dated instrument was signed on 13 May 1888. The official publication followed on 14 May. The digital image carries no supplied date of capture."
+      },
+      "description": {
+        "ru": "Пергамент, 54 × 40 см. Под гербом видны заголовок и украшенная начальная буква. Ниже идут обе статьи, удостоверительная запись и подписи. Шифр относится к данному архивному листу. Номер 3353 — номер самого закона.",
+        "en": "Parchment, 54 × 40 cm. Below the arms are a heading and a decorated initial, followed by the two articles, the dating clause and the signatures. The archival identifier identifies this particular sheet. The number 3353 identifies the law."
+      },
+      "provenance": [
+        {
+          "sourceId": "br-lei-aurea-sheet",
+          "citationDetail": "Signed sheet, face: imperial arms, articles 1–2, place/date line, signatures below the text. Fundo Ministério da Agricultura, Comércio e Obras Públicas, BR_RJANRIO_4M_0_EIS_0001_d0001de0001. Direct archival JPEG inspected.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "br-lei-aurea-inventory",
+          "citationDetail": "List headed Documentos, first entry, gives the Ministry fonds and full item identifier. The opening paragraph links to the digitised sheet.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "br-lei-aurea-context",
+          "citationDetail": "Paragraphs 2–3: forced labour in northeastern sugar production and the Paraíba Valley coffee estates; parchment, dimensions and illumination.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "br-lei-aurea-publication",
+          "citationDetail": "Articles 1–2, dating clause and signatures. The Câmara text transcribes the published law and specifies Diário Oficial, seção 1, 14 May 1888, p. 1.",
+          "certainty": "V"
+        }
+      ],
+      "rights": {
+        "ru": "Ссылка на изображение Архива Бразилии. Лицензия на дальнейшее использование цифровой копии в описании предмета не установлена.",
+        "en": "Link to the Brazilian National Archives image. The cited item record does not establish a reuse licence for the digital copy."
+      }
+    },
+    {
+      "id": "ginko-meiji-palace-jp3233",
+      "sceneId": "tokyo-palace-constitution-1889",
+      "title": {
+        "ru": "Адачи Гинко. Церемония провозглашения конституции в парадном зале нового императорского дворца",
+        "en": "Adachi Ginkō. Illustration of the Issuing of the State Constitution in the State Chamber of the New Imperial Palace"
+      },
+      "creator": "安達吟光 / Adachi Ginkō",
+      "holding": "The Metropolitan Museum of Art, New York, Department of Asian Art",
+      "identifier": "JP3233 (Met object 55232)",
+      "date": {
+        "start": "1889-03-14",
+        "precision": "day"
+      },
+      "dateNote": {
+        "ru": "Дата оттиска в каталоге The Met. Изображённая церемония состоялась 11 февраля.",
+        "en": "The Met’s date for the print. The ceremony depicted took place on 11 February."
+      },
+      "description": {
+        "ru": "Три листа цветной ксилографии нисики-э, тушь и краски на бумаге. Придворное пространство построено вокруг фигуры императора на возвышении. Это печатная интерпретация церемонии. Известная точка в истории этого экземпляра — дар Линкольна Кёрстайна музею в 1959 году.",
+        "en": "Three woodblock sheets printed in ink and colour on paper in the nishiki-e technique. The composition orders the court around the emperor on a raised dais. It is a printed interpretation of the occasion. Lincoln Kirstein gave this impression to the museum in 1959."
+      },
+      "provenance": [
+        {
+          "sourceId": "jp1889-ginko",
+          "citationDetail": "JP3233. Object Information, image, Medium, Date and Credit Line. Digital image DP147644.",
+          "certainty": "V"
+        }
+      ],
+      "rights": "The Metropolitan Museum of Art, Public Domain (Open Access). Credit: Gift of Lincoln Kirstein, 1959."
+    },
+    {
+      "id": "kanpo-1889-02-11-constitution",
+      "sceneId": "tokyo-palace-constitution-1889",
+      "title": {
+        "ru": "«Кампо». Экстренный выпуск, в котором напечатана конституция",
+        "en": "Kanpō. Extraordinary issue publishing the constitution"
+      },
+      "creator": "大蔵省印刷局 / Ministry of Finance Printing Bureau, Tokyo",
+      "holding": "National Diet Library, Japan",
+      "identifier": "info:ndljp/pid/2944926 · DOI 10.11501/2944926",
+      "date": {
+        "start": "1889-02-11",
+        "precision": "day"
+      },
+      "dateNote": {
+        "ru": "Дата номера в каталоге NDL. Дата производства цифровой копии в той же записи — 31 марта 2011 года.",
+        "en": "Issue date in the NDL record. The record dates production of its digital surrogate to 31 March 2011."
+      },
+      "description": {
+        "ru": "В оглавлении экстренного номера следом за императорским обращением при провозглашении конституции идёт сам её текст. Архивная выставка воспроизводит обращение. Статью 5 можно отдельно прочитать в японской транскрипции NDL.",
+        "en": "In the extraordinary issue’s contents, the imperial address for the proclamation precedes the constitution itself. The National Archives exhibition reproduces the address. Article 5 can be read separately in the NDL’s Japanese transcription."
+      },
+      "provenance": [
+        {
+          "sourceId": "jp1889-kanpo",
+          "citationDetail": "NDL PID 2944926, contents (目次), items 憲法發布式勅語 and 大日本帝國憲法, and digital-surrogate metadata.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "jp1889-rescript",
+          "citationDetail": "類00386, photographs 01–02 of the imperial pronouncements; photograph 02 shows the seal and date line.",
+          "certainty": "V"
+        },
+        {
+          "sourceId": "jp1889-text-ja",
+          "citationDetail": "大日本帝国憲法, chapter I, article 5.",
+          "certainty": "V"
+        }
+      ],
+      "rights": "NDL catalogue records Public Domain Mark for PID 2944926; exhibition images have a separate host and rights statement."
+    },
+    {
+      "id": "rio-municipal-oath-1889",
+      "sceneId": "rio-republic-provisional-1889",
+      "title": {
+        "ru": "Запись о присяге Временного правительства перед городским советом",
+        "en": "Record of the provisional government’s oath before the town council"
+      },
+      "creator": "Câmara Municipal do Rio de Janeiro and members of the Governo Provisório",
+      "holding": "Arquivo Geral da Cidade do Rio de Janeiro (AGCRJ)",
+      "identifier": "43-2-91",
+      "date": {
+        "start": "1889-11-16",
+        "precision": "day"
+      },
+      "dateNote": {
+        "ru": "Присяга и её запись относятся к 16 ноября. Декрет вышел днём ранее. Печатное воспроизведение текста появилось в книге 1890 года.",
+        "en": "The oath and the municipal record are dated 16 November. The national decree is dated one day earlier. A transcription of the oath was printed in 1890."
+      },
+      "description": {
+        "ru": "В книге Вириаса А. да Силвейры на с. 191 воспроизведён текст присяги. Автор сообщает, что секретарь прочёл запись, а члены правительства и муниципальные советники подписали её. Архивный шифр сверён по исследованию хранителя. Изображение рукописи установить не удалось.",
+        "en": "Page 191 of Virias A. da Silveira’s book reproduces the oath and reports that the clerk read the entry aloud and that government members and councillors signed it. The archival identifier comes from the municipal archive’s history. A manuscript image remains unverified."
+      },
+      "provenance": [
+        {
+          "sourceId": "br-rio-chamber-archive",
+          "citationDetail": "M. C. Fernandes, Arquivo da Cidade do Rio de Janeiro (2011), printed p. 91 on the two municipal sessions. Endnote 102 identifies the oath as Código 43-2-91, AGCRJ.",
+          "certainty": "S"
+        },
+        {
+          "sourceId": "br-rio-oath-edition",
+          "citationDetail": "Laemmert, 1890; the oath is reproduced on printed p. 191, PDF p. 206. This later printing is distinct from the municipal manuscript.",
+          "certainty": "S"
+        }
+      ],
+      "rights": {
+        "ru": "Ссылка на издание. Изображение архивного листа в пакет не включено.",
+        "en": "Reference to a published version. No image of the archival sheet is supplied."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "br-lei-aurea-sheet",
+      "sourceType": "archival_doc",
+      "host": "facsimile",
+      "authorOrInstitution": "Arquivo Nacional (Brasil)",
+      "title": "Lei n. 3.353, de 13 de maio de 1888 (Rio de Janeiro). Signed parchment, BR_RJANRIO_4M_0_EIS_0001_d0001de0001",
+      "url": "https://www.gov.br/arquivonacional/pt-br/sites_eventos/sites-tematicos-1/brasil-oitocentista/temas-oitocentistas/escravizados-e-a-conquista-da-liberdade-na-justica-do-imperio/br_rjanrio_4m_0_eis_0001_d0001de0001.jpg",
+      "year": 1888
+    },
+    {
+      "id": "br-lei-aurea-inventory",
+      "sourceType": "museum_catalog",
+      "host": "state_archive",
+      "authorOrInstitution": "Arquivo Nacional (Brasil)",
+      "title": "Escravizados e a conquista da liberdade na Justiça do Império. Documentos: Lei Áurea",
+      "url": "https://www.gov.br/arquivonacional/pt-br/sites_eventos/sites-tematicos-1/brasil-oitocentista/temas-oitocentistas/escravizados-e-a-conquista-da-liberdade-na-justica-do-imperio",
+      "year": 2022
+    },
+    {
+      "id": "br-lei-aurea-context",
+      "sourceType": "museum_catalog",
+      "host": "state_archive",
+      "authorOrInstitution": "Arquivo Nacional (Brasil)",
+      "title": "Lei Áurea faz parte do acervo do Arquivo Nacional",
+      "url": "https://www.gov.br/arquivonacional/pt-br/canais_atendimento/imprensa/noticias/lei-aurea-faz-parte-do-acervo-do-arquivo-nacional",
+      "year": 2020
+    },
+    {
+      "id": "br-lei-aurea-publication",
+      "sourceType": "archival_doc",
+      "host": "official_site",
+      "authorOrInstitution": "Câmara dos Deputados (Brasil)",
+      "title": "Lei nº 3.353, de 13 de maio de 1888. Publicação original. Diário Oficial, seção 1, 14/5/1888, p. 1 (official transcription)",
+      "url": "https://www2.camara.leg.br/legin/fed/leimp/1824-1899/lei-3353-13-maio-1888-533138-publicacaooriginal-16269-pl.html",
+      "year": 1888
+    },
+    {
+      "id": "br-paty-freedpeople",
+      "sourceType": "archival_doc",
+      "host": "academic_edition",
+      "authorOrInstitution": "Comissão de libertos da estação do Paty / Diário de Notícias (Rio). Modern reproduction by Universidade de São Paulo, FFLCH, LEMAD",
+      "title": "Manifestação dos Libertos. Letter dated 19 April, printed 24 April 1889 in Diário de Notícias, no. 1410, p. 1. Teaching edition, document 8A, PDF p. 16",
+      "url": "https://cdn.fflch.usp.br/lemad/public/2019-12/O_negro_no_P%C3%B3s-Aboli%C3%A7%C3%A3o.pdf#page=16",
+      "year": 1889
+    },
+    {
+      "id": "br-rio-paco-coordinates",
+      "sourceType": "map_dataset",
+      "host": "museum",
+      "authorOrInstitution": "Museu da Língua Portuguesa (São Paulo)",
+      "title": "Paço Imperial, institutional name authority, place and coordinates",
+      "url": "https://acervo.museudalinguaportuguesa.org.br/en/references/organizations/6266/paco-imperial"
+    },
+    {
+      "id": "br-rio-paco-history",
+      "sourceType": "museum_catalog",
+      "host": "official_site",
+      "authorOrInstitution": "Instituto do Patrimônio Histórico e Artístico Nacional (IPHAN)",
+      "title": "Centro Cultural do Patrimônio Paço Imperial",
+      "url": "https://www.gov.br/iphan/pt-br/unidades-especiais/centro-cultural-paco-imperial"
+    },
+    {
+      "id": "jp1889-text-ja",
+      "sourceType": "archival_doc",
+      "host": "library",
+      "authorOrInstitution": "National Diet Library, Japan",
+      "title": "大日本帝国憲法 · The Constitution of the Empire of Japan, Japanese text",
+      "url": "https://www.ndl.go.jp/constitution/etc/j02.html",
+      "year": 1889
+    },
+    {
+      "id": "jp1889-text-en",
+      "sourceType": "archival_doc",
+      "host": "library",
+      "authorOrInstitution": "National Diet Library, Japan",
+      "title": "The Constitution of the Empire of Japan, English rendering",
+      "url": "https://www.ndl.go.jp/constitution/e/etc/c02.html",
+      "year": 1889
+    },
+    {
+      "id": "jp1889-kanpo",
+      "sourceType": "archival_doc",
+      "host": "library",
+      "authorOrInstitution": "大蔵省印刷局 (Ministry of Finance Printing Bureau), Tokyo · National Diet Library",
+      "title": "官報 1889年02月11日, 号外 · Official Gazette, extraordinary issue",
+      "url": "https://ndlsearch.ndl.go.jp/books/R100000039-I2944926",
+      "year": 1889
+    },
+    {
+      "id": "jp1889-ginko",
+      "sourceType": "museum_catalog",
+      "host": "museum",
+      "authorOrInstitution": "The Metropolitan Museum of Art",
+      "title": "Adachi Ginkō, Illustration of the Issuing of the State Constitution in the State Chamber of the New Imperial Palace, JP3233",
+      "url": "https://www.metmuseum.org/art/collection/search/55232",
+      "year": 1889
+    },
+    {
+      "id": "jp1889-chronology",
+      "sourceType": "museum_catalog",
+      "host": "library",
+      "authorOrInstitution": "National Diet Library, Japan",
+      "title": "Modern Japan in archives · Chronological Table",
+      "url": "https://www.ndl.go.jp/modern/e/utility/chronology.html"
+    },
+    {
+      "id": "jp1889-palace-map",
+      "sourceType": "map_dataset",
+      "host": "official_site",
+      "authorOrInstitution": "Geospatial Information Authority of Japan",
+      "title": "地理院地図 · GSI Maps, Tokyo Imperial Palace",
+      "url": "https://maps.gsi.go.jp/#16/35.684/139.751"
+    },
+    {
+      "id": "jp1889-rescript",
+      "sourceType": "archival_doc",
+      "host": "state_archive",
+      "authorOrInstitution": "National Archives of Japan",
+      "title": "大日本帝国憲法発布ノ御告文及勅語 · Imperial pronouncements on promulgation, exhibit reproductions",
+      "url": "https://www.archives.go.jp/ayumi/kobetsu/m22_1889_01.html",
+      "year": 1889
+    },
+    {
+      "id": "br-republic-decree",
+      "sourceType": "archival_doc",
+      "host": "official_site",
+      "authorOrInstitution": "Governo Provisório da República dos Estados Unidos do Brazil / Câmara dos Deputados",
+      "title": "Decreto nº 1, de 15 de novembro de 1889. Publicação Original",
+      "url": "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-1-15-novembro-1889-532625-publicacaooriginal-14906-pe.html",
+      "year": 1889
+    },
+    {
+      "id": "br-rio-chamber-archive",
+      "sourceType": "academic_monograph",
+      "host": "state_archive",
+      "authorOrInstitution": "Maria Celia Fernandes / Arquivo Geral da Cidade do Rio de Janeiro",
+      "title": "Arquivo da Cidade do Rio de Janeiro: a travessia da “arca grande e boa” na história carioca",
+      "url": "https://www.rio.rj.gov.br/dlstatic/10112/4204430/4101437/AGCRJ_NO_RIO_DE_JANEIRO.pdf#page=91",
+      "year": 2011
+    },
+    {
+      "id": "br-rio-chamber-site",
+      "sourceType": "museum_catalog",
+      "host": "library",
+      "authorOrInstitution": "Fundação Biblioteca Nacional (Brasil)",
+      "title": "Guia do viajante no Rio de Janeiro. Annotated edition, photograph and caption: Ilustríssima Câmara Municipal",
+      "url": "https://www.gov.br/bn/pt-br/central-de-conteudos/producao/publicacoes/colecoes/guia-do-viajante-no-rio-de-janeiro/guia-do-viajante_digital-final-1-_compressed-1-1-1-1-1.pdf/@@download/file#page=331"
+    },
+    {
+      "id": "br-rio-campo-pin",
+      "sourceType": "map_dataset",
+      "host": "academic_edition",
+      "authorOrInstitution": "Centro Histórico do Rio do Janeiro project / Vicon SAGA collaborative mapping platform",
+      "title": "Campo de Santana – Praça da República. Registro 7619845",
+      "url": "https://www.viconsaga.com.br/7619845",
+      "year": 2021
+    },
+    {
+      "id": "br-rio-oath-edition",
+      "sourceType": "archival_doc",
+      "host": "library",
+      "authorOrInstitution": "Virias A. da Silveira / Biblioteca Nacional (Brasil)",
+      "title": "Galeria historica da revolução brazileira de 15 de novembro de 1889. Rio de Janeiro, Typographia Universal de Laemmert & C., p. 191",
+      "url": "https://objdigital.bn.br/objdigital2/acervo_digital/div_obrasraras/bndigital0245/bndigital0245.pdf#page=206",
+      "year": 1890
+    }
+  ],
+  "synchronyByLanguage": {
+    "ru": [
+      {
+        "id": "rio-golden-law-1888",
+        "chapterId": "constitutions-1888-1889",
+        "regionId": "brazil",
+        "date": {
+          "start": "1888-05-13",
+          "precision": "day"
+        },
+        "lens": "geopolitics",
+        "kind": "context",
+        "form": "record",
+        "headline": "Рио-де-Жанейро. Две статьи об отмене рабства",
+        "context": "На подписном пергаменте две статьи. Первая объявляет об отмене рабства с даты закона.",
+        "place": {
+          "name": "Paço Imperial, Rio de Janeiro, Brasil",
+          "coord": {
+            "lat": -22.9035,
+            "lng": -43.1742
+          }
+        },
+        "provenance": {
+          "sourceId": "br-lei-aurea-sheet",
+          "citationDetail": "Signed sheet, face: imperial arms, articles 1–2, place/date line, signatures below the text. Fundo Ministério da Agricultura, Comércio e Obras Públicas, BR_RJANRIO_4M_0_EIS_0001_d0001de0001. Direct archival JPEG inspected.",
+          "certainty": "V"
+        }
+      },
+      {
+        "id": "tokyo-palace-constitution-1889",
+        "chapterId": "constitutions-1888-1889",
+        "regionId": "japan",
+        "date": {
+          "start": "1889-02-11",
+          "precision": "day"
+        },
+        "lens": "geopolitics",
+        "kind": "context",
+        "form": "record",
+        "headline": "Токио. Документ у ступеней трона",
+        "context": "Конституция обнародована в Токио. Статьи 4 и 5 позволяют проследить, как верховная власть императора сочеталась с участием парламента в законодательстве.",
+        "place": {
+          "name": "Императорский дворец, Токио / Imperial Palace, Tokyo",
+          "coord": {
+            "lat": 35.684,
+            "lng": 139.751
+          }
+        },
+        "provenance": {
+          "sourceId": "jp1889-text-ja",
+          "citationDetail": "Preamble, date 明治二十二年二月十一日, arts. 4–5, 29, 33–35. Japanese transcription.",
+          "certainty": "V"
+        }
+      },
+      {
+        "id": "rio-republic-provisional-1889",
+        "chapterId": "constitutions-1888-1889",
+        "regionId": "brazil",
+        "date": {
+          "start": "1889-11-15",
+          "precision": "day"
+        },
+        "lens": "geopolitics",
+        "kind": "context",
+        "form": "record",
+        "headline": "Рио. Кому подчиняется город после смены власти?",
+        "context": "Декрет № 1 объявляет федеративную республику и устанавливает временное правительство.",
+        "place": {
+          "name": "Campo de Santana (Praça da República), Rio de Janeiro",
+          "coord": {
+            "lat": -22.9065,
+            "lng": -43.1884
+          }
+        },
+        "provenance": {
+          "sourceId": "br-republic-decree",
+          "citationDetail": "Coleção de Leis do Brasil, 1889, vol. 1, starting on printed p. 1. Arts. 1, 2, 4, 5 and 10, dating clause and signatories. Verified in the official Portuguese transcription.",
+          "certainty": "V"
+        }
+      }
+    ],
+    "en": [
+      {
+        "id": "rio-golden-law-1888",
+        "chapterId": "constitutions-1888-1889",
+        "regionId": "brazil",
+        "date": {
+          "start": "1888-05-13",
+          "precision": "day"
+        },
+        "lens": "geopolitics",
+        "kind": "context",
+        "form": "record",
+        "headline": "Rio de Janeiro. Two articles abolish slavery",
+        "context": "The signed parchment has two articles. The first abolishes slavery from the date of the law.",
+        "place": {
+          "name": "Paço Imperial, Rio de Janeiro, Brasil",
+          "coord": {
+            "lat": -22.9035,
+            "lng": -43.1742
+          }
+        },
+        "provenance": {
+          "sourceId": "br-lei-aurea-sheet",
+          "citationDetail": "Signed sheet, face: imperial arms, articles 1–2, place/date line, signatures below the text. Fundo Ministério da Agricultura, Comércio e Obras Públicas, BR_RJANRIO_4M_0_EIS_0001_d0001de0001. Direct archival JPEG inspected.",
+          "certainty": "V"
+        }
+      },
+      {
+        "id": "tokyo-palace-constitution-1889",
+        "chapterId": "constitutions-1888-1889",
+        "regionId": "japan",
+        "date": {
+          "start": "1889-02-11",
+          "precision": "day"
+        },
+        "lens": "geopolitics",
+        "kind": "context",
+        "form": "record",
+        "headline": "Tokyo. A document at the foot of the throne",
+        "context": "The constitution is promulgated in Tokyo. Articles 4 and 5 show how the emperor’s sovereignty related to the Diet’s part in making laws.",
+        "place": {
+          "name": "Императорский дворец, Токио / Imperial Palace, Tokyo",
+          "coord": {
+            "lat": 35.684,
+            "lng": 139.751
+          }
+        },
+        "provenance": {
+          "sourceId": "jp1889-text-ja",
+          "citationDetail": "Preamble, date 明治二十二年二月十一日, arts. 4–5, 29, 33–35. Japanese transcription.",
+          "certainty": "V"
+        }
+      },
+      {
+        "id": "rio-republic-provisional-1889",
+        "chapterId": "constitutions-1888-1889",
+        "regionId": "brazil",
+        "date": {
+          "start": "1889-11-15",
+          "precision": "day"
+        },
+        "lens": "geopolitics",
+        "kind": "context",
+        "form": "record",
+        "headline": "Rio. Who governs the city after the change of regime?",
+        "context": "Decree No. 1 proclaims a federal republic and establishes a provisional government.",
+        "place": {
+          "name": "Campo de Santana (Praça da República), Rio de Janeiro",
+          "coord": {
+            "lat": -22.9065,
+            "lng": -43.1884
+          }
+        },
+        "provenance": {
+          "sourceId": "br-republic-decree",
+          "citationDetail": "Coleção de Leis do Brasil, 1889, vol. 1, starting on printed p. 1. Arts. 1, 2, 4, 5 and 10, dating clause and signatories. Verified in the official Portuguese transcription.",
+          "certainty": "V"
+        }
+      }
+    ]
+  }
+}
