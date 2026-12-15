@@ -68,7 +68,42 @@ async function audit(){
       await p.waitForURL(root+dest.split('/').pop());
       await p.waitForSelector('.ov-archive-stop');
     }
-    assert.equal(count,104);
+    assert.equal(count,2*loans.reduce((sum,e)=>sum+Object.keys(e.numbers).length,0));
+    await p.goto(root+'met-437900');
+    for(const lang of ['ru','en']){
+      if((await p.getAttribute('html','lang'))!==lang)await click('#langBtn');
+      await p.waitForSelector('html[lang='+lang+'] [data-ov-archive="met-royal-academy-citizens-2007"]');
+      for(const width of [390,1440]){
+        await p.setViewportSize({width,height:900});
+        for(const [slug,name] of [
+          ['tokyo-national-treasures-1972',/Токио|Tokyo/],['grand-palais-portraits-2006',/Париж|Paris/],
+          ['royal-academy-citizens-2007',/Лондон|London/],['tokyo-nact-european-2022',/Токио|Tokyo/]
+        ]){
+          const selector='[data-ov-archive="met-'+slug+'"]';
+          await click(selector);
+          assert.match(await get('.ov-mini p').textContent(),name);
+          assert.equal(await get('.ov-mini .ov-map').getAttribute('data-destination'),'');
+          assert.equal(await get('[data-ov-archive][aria-pressed=true]').count(),1);
+          assert.equal(await get(selector).getAttribute('aria-pressed'),'true');
+        }
+        assert(await get('.ov-history').evaluate(node=>node.scrollWidth<=node.clientWidth+1));
+        if(out&&width===390)await get('.ov-history').screenshot({path:out+'/world-'+lang+'.jpg',quality:93});
+      }
+    }
+    // The same multilingual index must work across language changes. This
+    // portrait travelled to three cities, none of them Moscow or Leningrad.
+    await p.goto(root.slice(0,-1));
+    await p.waitForSelector('#ov-list .ov-row');
+    for(const lang of ['ru','en']){
+      if(!(await p.getAttribute('html','lang')).startsWith(lang))await click('#langBtn');
+      await p.waitForSelector('html[lang|='+lang+'] #ov-q');
+      for(const [q,match] of [['Москва',false],['Leningrad',false],['Париж',true],['London',true],['Tokyo',true],['Токио',true]]){
+        await get('#ov-q').fill(q);
+        assert.equal(await get('#ov-list #ov-met-437900').count(),Number(match),lang+' '+q);
+      }
+      await get('#ov-q').fill('Ленинград');
+      assert.equal(await get('#ov-list #ov-met-437971').count(),1);
+    }
     assert.deepEqual(errors,[]);
     console.log('PASS ·',count,'archival stops in RU/EN, evidence, city focus, neighbouring works and return to collection');
   }finally{await browser.close();}

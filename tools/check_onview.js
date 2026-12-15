@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const source = ['data_onview.js','data_onview_museums.js','data_onview_walks.js','data_onview_foot.js','data_onview_people.js'].map(f=>fs.readFileSync(path.join(__dirname,'../src',f),'utf8')).join('\n');
-const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION_OWNERS, OV_COLLECTION, OV_EVENTS, OV_ARCHIVE_LOANS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt, ovICalLine,ovInstants,ovWalkArrivals,ovArrivalCheck,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,OV_ROLE_DECKS,ovVisitOptions,OV_PATHS,OV_LINK_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES, OV_LENSES, OV_WALKS, OV_FOOT } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION_OWNERS, OV_COLLECTION, OV_EVENTS, OV_ARCHIVE_LOANS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt,ovICalLine,ovInstants,ovWalkArrivals,ovArrivalCheck,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,OV_ROLE_DECKS,ovVisitOptions,OV_PATHS,OV_LINK_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_LENSES,OV_WALKS,OV_FOOT})',{TextEncoder});
+const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION_OWNERS, OV_COLLECTION, OV_EVENTS, OV_ARCHIVE_HOSTS, OV_ARCHIVE_LOANS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt, ovICalLine,ovInstants,ovWalkArrivals,ovArrivalCheck,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,OV_ROLE_DECKS,ovVisitOptions,OV_PATHS,OV_LINK_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES, OV_LENSES, OV_WALKS, OV_FOOT } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION_OWNERS, OV_COLLECTION, OV_EVENTS, OV_ARCHIVE_HOSTS, OV_ARCHIVE_LOANS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt,ovICalLine,ovInstants,ovWalkArrivals,ovArrivalCheck,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,OV_ROLE_DECKS,ovVisitOptions,OV_PATHS,OV_LINK_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_LENSES,OV_WALKS,OV_FOOT})',{TextEncoder});
 
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s))
@@ -670,7 +670,10 @@ function validateArchiveLoans(loans=OV_ARCHIVE_LOANS,works=OV_COLLECTION,events=
     const {id,receivingInstitution:host,title,from,to,numbers}=loan;
     assert(nonempty(id)&&/^[a-z0-9-]+$/.test(id)&&!ids.has(id),'duplicate or invalid archive ID');
     ids.add(id);
-    assert(['hermitage','pushkin'].includes(host)&&Object.hasOwn(OV_COLLECTION_OWNERS,host),id+' receiving institution');
+    assert(nonempty(host)&&Object.hasOwn(OV_ARCHIVE_HOSTS,host),id+' receiving institution');
+    const receiver=OV_ARCHIVE_HOSTS[host];
+    assert(Array.isArray(receiver.name)&&receiver.name.length===2&&receiver.name.every(nonempty),id+' host name');
+    checkCity(receiver.city,ON_VIEW_PLACES);
     assert(Array.isArray(title)&&title.length===2&&title.every(nonempty),id+' bilingual archive title');
     assert(isDay(from)&&isDay(to)&&from<=to&&to<day,id+' archive dates');
     const key=[host,from,to,title[1]].join('/');
@@ -709,4 +712,4 @@ if (require.main === module) {
   console.log('ON VIEW · '+ON_VIEW.length+' lots, '+OV_COLLECTION.length+' collection records, '+OV_EVENTS.length+' events, '+OV_VENUES.length+' venues checked');
 }
 module.exports = {validateArchiveLoans,validateRoles,validateListingQuestions,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,OV_ROLE_DECKS,ovVisitOptions,validatePeople,ovICalLine,ovInstants,ovWalkArrivals,ovArrivalCheck,validatePaths,validateWalks,validateMuseums,validate,ovDimensions,ovStatusAt,ovVenueDay,
-  ...structuredClone({ON_VIEW,ON_VIEW_PILOT,ON_VIEW_PLACES,OV_VENUES,OV_COLLECTION_OWNERS,OV_COLLECTION,OV_EVENTS,OV_ARCHIVE_LOANS,OV_PEOPLE,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_PATHS,OV_LINK_PATHS,OV_LENSES,OV_WALKS,OV_FOOT})};
+  ...structuredClone({ON_VIEW,ON_VIEW_PILOT,ON_VIEW_PLACES,OV_VENUES,OV_COLLECTION_OWNERS,OV_COLLECTION,OV_EVENTS,OV_ARCHIVE_HOSTS,OV_ARCHIVE_LOANS,OV_PEOPLE,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_PATHS,OV_LINK_PATHS,OV_LENSES,OV_WALKS,OV_FOOT})};

@@ -836,8 +836,8 @@ function ovProgrammeSource(e,primary){
 // Loans without a documented building cannot enter the visit planner.
 /** @param {OnViewItem} w */
 const ovLoansFor=w=>w.collection?OV_ARCHIVE_LOANS.filter(event=>Object.hasOwn(event.numbers,w.id)):[];
-/** @param {OnViewArchiveLoan} event */
-const ovLoanPlace=event=>OV_COLLECTION_OWNERS[event.receivingInstitution];
+/** @param {OnViewArchiveLoan} event @returns {Pick<OnViewInstitution,'city'|'name'>} */
+const ovLoanPlace=event=>OV_ARCHIVE_HOSTS[event.receivingInstitution];
 /** @param {OnViewArchiveLoan} event */
 const ovLoanCity=event=>ovLoanPlace(event).city==='Saint Petersburg'&&event.to<'1991-09-06'?
   ovText('Ленинград','Leningrad'):ovCity(ovLoanPlace(event).city);
@@ -850,7 +850,7 @@ function ovLoanStop(w,e){
   return `<div class="ov-stop ov-archive-stop" data-archive-id="${e.id}">
     <div><span>${ovLoanDates(e)}</span><b>${esc(city)}</b><small>${t('Архив','Archive')} · ${t('Кат. № ','Cat. no. ')}${esc(String(e.numbers[w.id]))}</small></div>
     <div><strong>${label}</strong><small>${esc(t(...ovLoanPlace(e).name))}</small>
-      <small>${t('Конкретный корпус в записи не указан.','The record does not specify a building.')}</small>
+      <small>${t('В архиве указан город. Адрес входа не подтверждён.','The archive identifies the city. It gives no visitor entrance.')}</small>
       <div>${ovSource(w.collection.url,t('История выставок в The Met','Exhibition history at The Met'))}</div>
       ${others.length?`<details><summary>${t('Ещё работы с этого показа','More from this show')} · ${others.length}</summary>
         ${others.map(key=>{

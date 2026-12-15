@@ -74075,6 +74075,26 @@ function ovVenueDay(city,at){
   return ['year','month','day'].map(k=>parts.find(p=>p.type===k)?.value).join('-');
 }
 
+// These names identify historical recipients at city level only. They
+// supply no street coordinates, walk stop, active programme or room.
+/** @satisfies {Record<string,Pick<OnViewInstitution,'city'|'name'>>} */
+const OV_ARCHIVE_HOSTS={
+  hermitage: OV_COLLECTION_OWNERS.hermitage,
+  pushkin: OV_COLLECTION_OWNERS.pushkin,
+  "grand-palais":{"city": "Paris", "name": ["Национальные галереи Гран-Пале", "Galeries nationales du Grand Palais"]},
+  "louvre":{"city": "Paris", "name": ["Лувр", "Musée du Louvre"]},
+  "national-gallery":{"city": "London", "name": ["Национальная галерея", "National Gallery"]},
+  "orangerie":{"city": "Paris", "name": ["Музей Оранжери", "Musée de l'Orangerie"]},
+  "orsay":{"city": "Paris", "name": ["Музей Орсе", "Musée d'Orsay"]},
+  "petit-palais":{"city": "Paris", "name": ["Малый дворец", "Petit Palais"]},
+  "royal-academy":{"city": "London", "name": ["Королевская академия художеств", "Royal Academy of Arts"]},
+  "tate-britain":{"city": "London", "name": ["Тейт Британия", "Tate Britain"]},
+  "tate-gallery":{"city": "London", "name": ["Галерея Тейт", "Tate Gallery"]},
+  "tate-modern":{"city": "London", "name": ["Тейт Модерн", "Tate Modern"]},
+  "tokyo-nact":{"city": "Tokyo", "name": ["Национальный художественный центр", "National Art Center"]},
+  "tokyo-national":{"city": "Tokyo", "name": ["Токийский национальный музей", "Tokyo National Museum"]}
+};
+
 // The Met records these dates in each work’s Exhibition History. The host
 // institution is known, the building is not. These are not live listings.
 /** @type {OnViewArchiveLoan[]} */
@@ -74092,6 +74112,7 @@ const OV_ARCHIVE_LOANS=[
       "met-437826": "4",
       "met-435853": "9",
       "met-436575": "29",
+      "met-437971": "30",
       "met-437869": "33",
       "met-436440": "41",
       "met-437854": "45",
@@ -74121,6 +74142,7 @@ const OV_ARCHIVE_LOANS=[
       "met-437826": "4",
       "met-435853": "9",
       "met-436575": "29",
+      "met-437971": "30",
       "met-437869": "33",
       "met-436440": "41",
       "met-437854": "45",
@@ -74213,6 +74235,1106 @@ const OV_ARCHIVE_LOANS=[
     "to": "1990-01-31",
     "numbers": {
       "met-435739": "18"
+    }
+  },
+  {
+    "id": "met-orangerie-degas-1937",
+    "receivingInstitution": "orangerie",
+    "title": [
+      "Дега",
+      "Degas"
+    ],
+    "from": "1937-03-01",
+    "to": "1937-05-20",
+    "numbers": {
+      "met-436121": "6",
+      "met-436155": "22"
+    }
+  },
+  {
+    "id": "met-orangerie-david-lautrec-1955",
+    "receivingInstitution": "orangerie",
+    "title": [
+      "От Давида до Тулуз-Лотрека. Шедевры из американских собраний",
+      "From David to Toulouse-Lautrec. Masterpieces from American Collections"
+    ],
+    "from": "1955-04-20",
+    "to": "1955-07-05",
+    "numbers": {
+      "met-436095": "16",
+      "met-436964": "38",
+      "met-437658": "51"
+    }
+  },
+  {
+    "id": "met-louvre-moreau-1961",
+    "receivingInstitution": "louvre",
+    "title": [
+      "Гюстав Моро",
+      "Gustave Moreau"
+    ],
+    "from": "1961-06-01",
+    "to": "1961-09-30",
+    "numbers": {
+      "met-437153": "10"
+    }
+  },
+  {
+    "id": "met-national-gallery-corot-1965",
+    "receivingInstitution": "national-gallery",
+    "title": [
+      "Коро",
+      "Corot"
+    ],
+    "from": "1965-10-01",
+    "to": "1965-11-07",
+    "numbers": {
+      "met-435962": "33"
+    }
+  },
+  {
+    "id": "met-louvre-rousseau-1967",
+    "receivingInstitution": "louvre",
+    "title": [
+      "Теодор Руссо, 1812–1867",
+      "Théodore Rousseau, 1812–1867"
+    ],
+    "from": "1967-11-29",
+    "to": "1968-02-12",
+    "numbers": {
+      "met-438816": "58"
+    }
+  },
+  {
+    "id": "met-petit-palais-baudelaire-1968",
+    "receivingInstitution": "petit-palais",
+    "title": [
+      "Бодлер",
+      "Baudelaire"
+    ],
+    "from": "1968-11-23",
+    "to": "1969-03-17",
+    "numbers": {
+      "met-436105": "156",
+      "met-438814": "189",
+      "met-436944": "579"
+    }
+  },
+  {
+    "id": "met-royal-academy-bicentenary-1968",
+    "receivingInstitution": "royal-academy",
+    "title": [
+      "Выставка к двухсотлетию Академии",
+      "Bicentenary Exhibition"
+    ],
+    "from": "1968-12-14",
+    "to": "1969-03-02",
+    "numbers": {
+      "met-436440": "151",
+      "met-437854": "164"
+    }
+  },
+  {
+    "id": "met-orangerie-goya-1970",
+    "receivingInstitution": "orangerie",
+    "title": [
+      "Гойя",
+      "Goya"
+    ],
+    "from": "1970-09-25",
+    "to": "1970-12-07",
+    "numbers": {
+      "met-436545": "10"
+    }
+  },
+  {
+    "id": "met-tokyo-national-treasures-1972",
+    "receivingInstitution": "tokyo-national",
+    "title": [
+      "Сокровища Метрополитен-музея",
+      "Treasured Masterpieces of The Metropolitan Museum of Art"
+    ],
+    "from": "1972-08-10",
+    "to": "1972-10-01",
+    "numbers": {
+      "met-436440": "84",
+      "met-436323": "85",
+      "met-437900": "86",
+      "met-436140": "97",
+      "met-438822": "105"
+    }
+  },
+  {
+    "id": "met-grand-palais-courbet-1977",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Гюстав Курбе, 1819–1877",
+      "Gustave Courbet, 1819–1877"
+    ],
+    "from": "1977-09-30",
+    "to": "1978-01-02",
+    "numbers": {
+      "met-436002": "96"
+    }
+  },
+  {
+    "id": "met-royal-academy-courbet-1978",
+    "receivingInstitution": "royal-academy",
+    "title": [
+      "Гюстав Курбе, 1819–1877",
+      "Gustave Courbet, 1819–1877"
+    ],
+    "from": "1978-01-19",
+    "to": "1978-03-19",
+    "numbers": {
+      "met-436002": "91"
+    }
+  },
+  {
+    "id": "met-grand-palais-chardin-1979",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Шарден, 1699–1779",
+      "Chardin: 1699–1779"
+    ],
+    "from": "1979-01-29",
+    "to": "1979-04-30",
+    "numbers": {
+      "met-435888": "61"
+    }
+  },
+  {
+    "id": "met-grand-palais-empire-1979",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Искусство Франции при Второй империи",
+      "Art in France under the Second Empire"
+    ],
+    "from": "1979-05-11",
+    "to": "1979-08-13",
+    "numbers": {
+      "met-436002": "198",
+      "met-437153": "261"
+    }
+  },
+  {
+    "id": "met-grand-palais-french-art-1982",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Французская живопись XVII века в американских собраниях",
+      "Seventeenth-Century French Painting in American Collections"
+    ],
+    "from": "1982-01-29",
+    "to": "1982-04-26",
+    "numbers": {
+      "met-436838": "39",
+      "met-437329": "90",
+      "met-437326": "94"
+    }
+  },
+  {
+    "id": "met-grand-palais-lorrain-1983",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Клод Желле, известный как Лоррен, 1600–1682",
+      "Claude Gellée, known as Claude Lorrain, 1600–1682"
+    ],
+    "from": "1983-02-15",
+    "to": "1983-05-16",
+    "numbers": {
+      "met-435908": "30"
+    }
+  },
+  {
+    "id": "met-grand-palais-manet-1983",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Мане, 1832–1883",
+      "Manet, 1832–1883"
+    ],
+    "from": "1983-04-22",
+    "to": "1983-08-01",
+    "numbers": {
+      "met-436944": "10",
+      "met-436964": "96",
+      "met-436947": "140"
+    }
+  },
+  {
+    "id": "met-tate-gallery-preraphaelites-1984",
+    "receivingInstitution": "tate-gallery",
+    "title": [
+      "Прерафаэлиты",
+      "The Pre-Raphaelites"
+    ],
+    "from": "1984-03-07",
+    "to": "1984-05-28",
+    "numbers": {
+      "met-435826": "149"
+    }
+  },
+  {
+    "id": "met-grand-palais-rousseau-1984",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Таможенник Руссо",
+      "Rousseau the Customs Officer"
+    ],
+    "from": "1984-09-14",
+    "to": "1985-01-07",
+    "numbers": {
+      "met-438822": "49"
+    }
+  },
+  {
+    "id": "met-grand-palais-watteau-1984",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Ватто, 1684–1721",
+      "Watteau, 1684–1721"
+    ],
+    "from": "1984-10-23",
+    "to": "1985-01-28",
+    "numbers": {
+      "met-437926": "49"
+    }
+  },
+  {
+    "id": "met-grand-palais-reynolds-1985",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Сэр Джошуа Рейнольдс, 1723–1792",
+      "Sir Joshua Reynolds 1723–1792"
+    ],
+    "from": "1985-10-07",
+    "to": "1985-12-16",
+    "numbers": {
+      "met-437447": "60"
+    }
+  },
+  {
+    "id": "met-royal-academy-reynolds-1986",
+    "receivingInstitution": "royal-academy",
+    "title": [
+      "Рейнольдс",
+      "Reynolds"
+    ],
+    "from": "1986-01-10",
+    "to": "1986-03-31",
+    "numbers": {
+      "met-437447": "130"
+    }
+  },
+  {
+    "id": "met-grand-palais-boucher-1986",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Франсуа Буше, 1703–1770",
+      "François Boucher, 1703–1770"
+    ],
+    "from": "1986-09-19",
+    "to": "1987-01-05",
+    "numbers": {
+      "met-435739": "60"
+    }
+  },
+  {
+    "id": "met-grand-palais-fragonard-1987",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Фрагонар",
+      "Fragonard"
+    ],
+    "from": "1987-09-24",
+    "to": "1988-01-04",
+    "numbers": {
+      "met-436323": "139"
+    }
+  },
+  {
+    "id": "met-grand-palais-zurbaran-1988",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Сурбаран",
+      "Zurbarán"
+    ],
+    "from": "1988-01-14",
+    "to": "1988-04-11",
+    "numbers": {
+      "met-437971": "47"
+    }
+  },
+  {
+    "id": "met-grand-palais-degas-1988",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Дега",
+      "Degas"
+    ],
+    "from": "1988-02-09",
+    "to": "1988-05-16",
+    "numbers": {
+      "met-436121": "60",
+      "met-436122": "66",
+      "met-436149": "87",
+      "met-436123": "103",
+      "met-436155": "124",
+      "met-438817": "130",
+      "met-436125": "140",
+      "met-436142": "209",
+      "met-436143": "210",
+      "met-436138": "239",
+      "met-436140": "293"
+    }
+  },
+  {
+    "id": "met-grand-palais-gauguin-1989",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Искусство Поля Гогена",
+      "The Art of Paul Gauguin"
+    ],
+    "from": "1989-01-10",
+    "to": "1989-04-20",
+    "numbers": {
+      "met-438821": "135"
+    }
+  },
+  {
+    "id": "met-louvre-david-1989",
+    "receivingInstitution": "louvre",
+    "title": [
+      "Жак Луи Давид, 1748–1825",
+      "Jacques-Louis David, 1748–1825"
+    ],
+    "from": "1989-10-26",
+    "to": "1990-02-12",
+    "numbers": {
+      "met-436106": "84"
+    }
+  },
+  {
+    "id": "met-royal-academy-monet-1990",
+    "receivingInstitution": "royal-academy",
+    "title": [
+      "Моне в 1890-е. Серии картин",
+      "Monet in the 90s: The Series Paintings"
+    ],
+    "from": "1990-09-07",
+    "to": "1990-12-09",
+    "numbers": {
+      "met-437127": "90"
+    }
+  },
+  {
+    "id": "met-grand-palais-seurat-1991",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Сёра, 1859–1891",
+      "Seurat, 1859–1891"
+    ],
+    "from": "1991-04-09",
+    "to": "1991-08-12",
+    "numbers": {
+      "met-437658": "139",
+      "met-437654": "198"
+    }
+  },
+  {
+    "id": "met-royal-academy-mantegna-1992",
+    "receivingInstitution": "royal-academy",
+    "title": [
+      "Андреа Мантенья",
+      "Andrea Mantegna"
+    ],
+    "from": "1992-01-17",
+    "to": "1992-04-05",
+    "numbers": {
+      "met-436966": "8"
+    }
+  },
+  {
+    "id": "met-grand-palais-impressionism-1994",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Истоки импрессионизма, 1859–1869",
+      "Impressionism. The Origins, 1859–1869"
+    ],
+    "from": "1994-04-19",
+    "to": "1994-08-08",
+    "numbers": {
+      "met-436002": "45",
+      "met-436121": "57",
+      "met-436122": "58",
+      "met-436964": "103",
+      "met-437133": "137",
+      "met-437299": "158"
+    }
+  },
+  {
+    "id": "met-grand-palais-poussin-1994",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Никола Пуссен, 1594–1665",
+      "Nicolas Poussin, 1594–1665"
+    ],
+    "from": "1994-09-27",
+    "to": "1995-01-02",
+    "numbers": {
+      "met-437326": "234"
+    }
+  },
+  {
+    "id": "met-royal-academy-poussin-1995",
+    "receivingInstitution": "royal-academy",
+    "title": [
+      "Никола Пуссен, 1594–1665",
+      "Nicolas Poussin, 1594–1665"
+    ],
+    "from": "1995-01-19",
+    "to": "1995-04-09",
+    "numbers": {
+      "met-437326": "84"
+    }
+  },
+  {
+    "id": "met-tate-gallery-cezanne-1996",
+    "receivingInstitution": "tate-gallery",
+    "title": [
+      "Сезанн",
+      "Cézanne"
+    ],
+    "from": "1996-02-08",
+    "to": "1996-04-28",
+    "numbers": {
+      "met-435876": "167"
+    }
+  },
+  {
+    "id": "met-grand-palais-corot-1996",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Коро, 1796–1875",
+      "Corot 1796–1875"
+    ],
+    "from": "1996-02-27",
+    "to": "1996-05-27",
+    "numbers": {
+      "met-435984": "142"
+    }
+  },
+  {
+    "id": "met-national-gallery-degas-1996",
+    "receivingInstitution": "national-gallery",
+    "title": [
+      "Дега за пределами импрессионизма",
+      "Degas, Beyond Impressionism"
+    ],
+    "from": "1996-05-22",
+    "to": "1996-08-26",
+    "numbers": {
+      "met-436136": "24",
+      "met-436140": "31"
+    }
+  },
+  {
+    "id": "met-national-gallery-baroque-1997",
+    "receivingInstitution": "national-gallery",
+    "title": [
+      "Открытие итальянского барокко. Собрание Дениса Мэхона",
+      "Discovering the Italian Baroque: The Denis Mahon Collection"
+    ],
+    "from": "1997-02-26",
+    "to": "1997-05-18",
+    "numbers": {
+      "met-435853": "8"
+    }
+  },
+  {
+    "id": "met-national-gallery-seurat-1997",
+    "receivingInstitution": "national-gallery",
+    "title": [
+      "Сёра и купальщики",
+      "Seurat and the Bathers"
+    ],
+    "from": "1997-07-02",
+    "to": "1997-09-28",
+    "numbers": {
+      "met-437658": "84"
+    }
+  },
+  {
+    "id": "met-grand-palais-tour-1997",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Жорж де Латур",
+      "Georges de La Tour"
+    ],
+    "from": "1997-10-03",
+    "to": "1998-01-26",
+    "numbers": {
+      "met-436838": "27"
+    }
+  },
+  {
+    "id": "met-orsay-havemeyer-1997",
+    "receivingInstitution": "orsay",
+    "title": [
+      "Коллекция Хавемайеров. Когда Америка открыла для себя импрессионизм…",
+      "The Havemeyer Collection. When America Discovered Impressionism…"
+    ],
+    "from": "1997-10-20",
+    "to": "1998-01-18",
+    "numbers": {
+      "met-436140": "1",
+      "met-436136": "2",
+      "met-436123": "5",
+      "met-435984": "10",
+      "met-436947": "20",
+      "met-436121": "30",
+      "met-436122": "33",
+      "met-436155": "34",
+      "met-436145": "36"
+    }
+  },
+  {
+    "id": "met-orsay-saint-lazare-1998",
+    "receivingInstitution": "orsay",
+    "title": [
+      "Мане, Моне и вокзал Сен-Лазар",
+      "Manet, Monet and the Gare Saint-Lazare"
+    ],
+    "from": "1998-02-09",
+    "to": "1998-05-17",
+    "numbers": {
+      "met-436964": "15"
+    }
+  },
+  {
+    "id": "met-national-gallery-utrecht-1998",
+    "receivingInstitution": "national-gallery",
+    "title": [
+      "Мастера света. Утрехтские живописцы Золотого века Голландии",
+      "Masters of Light: Dutch Painters in Utrecht During the Golden Age"
+    ],
+    "from": "1998-05-06",
+    "to": "1998-08-02",
+    "numbers": {
+      "met-435817": "8"
+    }
+  },
+  {
+    "id": "met-orsay-millet-1998",
+    "receivingInstitution": "orsay",
+    "title": [
+      "Милле и Ван Гог",
+      "Millet/Van Gogh"
+    ],
+    "from": "1998-09-14",
+    "to": "1999-01-03",
+    "numbers": {
+      "met-437097": "26"
+    }
+  },
+  {
+    "id": "met-grand-palais-moreau-1998",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Гюстав Моро. Между эпосом и сновидением",
+      "Gustave Moreau: Between Epic and Dream"
+    ],
+    "from": "1998-09-29",
+    "to": "1999-01-04",
+    "numbers": {
+      "met-437153": "28"
+    }
+  },
+  {
+    "id": "met-orsay-burne-jones-1999",
+    "receivingInstitution": "orsay",
+    "title": [
+      "Эдвард Бёрн-Джонс, 1833–1898",
+      "Edward Burne-Jones, 1833–1898"
+    ],
+    "from": "1999-03-01",
+    "to": "1999-06-06",
+    "numbers": {
+      "met-435826": "84"
+    }
+  },
+  {
+    "id": "met-grand-palais-chardin-1999",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Шарден",
+      "Chardin"
+    ],
+    "from": "1999-09-07",
+    "to": "1999-11-22",
+    "numbers": {
+      "met-435888": "42"
+    }
+  },
+  {
+    "id": "met-orsay-theo-1999",
+    "receivingInstitution": "orsay",
+    "title": [
+      "Тео ван Гог. Торговец картинами, коллекционер, брат Винсента",
+      "Theo van Gogh. Art Dealer, Collector and Vincent’s Brother"
+    ],
+    "from": "1999-09-27",
+    "to": "2000-01-09",
+    "numbers": {
+      "met-436121": "16"
+    }
+  },
+  {
+    "id": "met-grand-palais-daumier-1999",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Домье, 1808–1879",
+      "Daumier, 1808–1879"
+    ],
+    "from": "1999-10-05",
+    "to": "2000-01-03",
+    "numbers": {
+      "met-436095": "271"
+    }
+  },
+  {
+    "id": "met-royal-academy-chardin-2000",
+    "receivingInstitution": "royal-academy",
+    "title": [
+      "Шарден",
+      "Chardin"
+    ],
+    "from": "2000-03-09",
+    "to": "2000-05-28",
+    "numbers": {
+      "met-435888": "42"
+    }
+  },
+  {
+    "id": "met-national-gallery-vermeer-2001",
+    "receivingInstitution": "national-gallery",
+    "title": [
+      "Вермеер и делфтская школа",
+      "Vermeer and the Delft School"
+    ],
+    "from": "2001-06-20",
+    "to": "2001-09-16",
+    "numbers": {
+      "met-437881": "71"
+    }
+  },
+  {
+    "id": "met-national-gallery-drapery-2002",
+    "receivingInstitution": "national-gallery",
+    "title": [
+      "Ткань образа. Одежда и драпировки в живописи",
+      "Fabric of Vision: Dress and Drapery in Painting"
+    ],
+    "from": "2002-06-19",
+    "to": "2002-09-08",
+    "numbers": {
+      "met-437835": "50"
+    }
+  },
+  {
+    "id": "met-orsay-manet-2002",
+    "receivingInstitution": "orsay",
+    "title": [
+      "Мане и Веласкес. Испанская манера в XIX веке",
+      "Manet and Velázquez. The Spanish Manner in the Nineteenth Century"
+    ],
+    "from": "2002-09-16",
+    "to": "2003-01-12",
+    "numbers": {
+      "met-436944": "72"
+    }
+  },
+  {
+    "id": "met-national-gallery-pompadour-2002",
+    "receivingInstitution": "national-gallery",
+    "title": [
+      "Мадам де Помпадур. Образы фаворитки",
+      "Madame de Pompadour: Images of a Mistress"
+    ],
+    "from": "2002-10-16",
+    "to": "2003-01-12",
+    "numbers": {
+      "met-435739": "13"
+    }
+  },
+  {
+    "id": "met-grand-palais-tahiti-2003",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Гоген и Таити",
+      "Gauguin Tahiti"
+    ],
+    "from": "2003-09-30",
+    "to": "2004-01-19",
+    "numbers": {
+      "met-438821": "74"
+    }
+  },
+  {
+    "id": "met-national-gallery-greco-2004",
+    "receivingInstitution": "national-gallery",
+    "title": [
+      "Эль Греко",
+      "El Greco"
+    ],
+    "from": "2004-02-11",
+    "to": "2004-05-23",
+    "numbers": {
+      "met-436575": "66",
+      "met-436573": "80"
+    }
+  },
+  {
+    "id": "met-tate-britain-sickert-2005",
+    "receivingInstitution": "tate-britain",
+    "title": [
+      "Дега, Сикерт и Тулуз-Лотрек. Лондон и Париж, 1870–1910",
+      "Degas, Sickert and Toulouse-Lautrec: London and Paris, 1870–1910"
+    ],
+    "from": "2005-10-05",
+    "to": "2006-01-15",
+    "numbers": {
+      "met-436138": "43"
+    }
+  },
+  {
+    "id": "met-tate-modern-rousseau-2005",
+    "receivingInstitution": "tate-modern",
+    "title": [
+      "Анри Руссо. Джунгли в Париже",
+      "Henri Rousseau: Jungles in Paris"
+    ],
+    "from": "2005-11-03",
+    "to": "2006-02-05",
+    "numbers": {
+      "met-438822": "48"
+    }
+  },
+  {
+    "id": "met-louvre-ingres-2006",
+    "receivingInstitution": "louvre",
+    "title": [
+      "Энгр, 1780–1867",
+      "Ingres: 1780–1867"
+    ],
+    "from": "2006-02-24",
+    "to": "2006-05-15",
+    "numbers": {
+      "met-438818": "47"
+    }
+  },
+  {
+    "id": "met-orsay-pioneers-2006",
+    "receivingInstitution": "orsay",
+    "title": [
+      "Пионеры новой живописи. Сезанн и Писсарро, 1865–1885",
+      "Pioneering Modern Painting: Cézanne & Pissarro 1865–1885"
+    ],
+    "from": "2006-02-27",
+    "to": "2006-05-28",
+    "numbers": {
+      "met-437299": "90"
+    }
+  },
+  {
+    "id": "met-national-gallery-rebels-2006",
+    "receivingInstitution": "national-gallery",
+    "title": [
+      "Бунтари и мученики. Образ художника в XIX веке",
+      "Rebels and Martyrs: The Image of the Artist in the Nineteenth Century"
+    ],
+    "from": "2006-06-28",
+    "to": "2006-08-28",
+    "numbers": {
+      "met-436144": "43"
+    }
+  },
+  {
+    "id": "met-grand-palais-portraits-2006",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Парадные и частные портреты, 1770–1830",
+      "Public and Private Portraits, 1770–1830"
+    ],
+    "from": "2006-10-04",
+    "to": "2007-01-09",
+    "numbers": {
+      "met-437900": "29",
+      "met-436545": "48"
+    }
+  },
+  {
+    "id": "met-royal-academy-citizens-2007",
+    "receivingInstitution": "royal-academy",
+    "title": [
+      "Граждане и короли. Портреты эпохи революций, 1760–1830",
+      "Citizens and Kings: Portraits in the Age of Revolution, 1760–1830"
+    ],
+    "from": "2007-02-03",
+    "to": "2007-04-20",
+    "numbers": {
+      "met-437900": "27",
+      "met-436545": "102"
+    }
+  },
+  {
+    "id": "met-royal-academy-sea-2007",
+    "receivingInstitution": "royal-academy",
+    "title": [
+      "Импрессионисты у моря",
+      "Impressionists by the Sea"
+    ],
+    "from": "2007-07-07",
+    "to": "2007-09-30",
+    "numbers": {
+      "met-437430": "64"
+    }
+  },
+  {
+    "id": "met-grand-palais-courbet-2007",
+    "receivingInstitution": "grand-palais",
+    "title": [
+      "Гюстав Курбе",
+      "Gustave Courbet"
+    ],
+    "from": "2007-10-13",
+    "to": "2008-01-28",
+    "numbers": {
+      "met-436002": "179"
+    }
+  },
+  {
+    "id": "met-louvre-mantegna-2008",
+    "receivingInstitution": "louvre",
+    "title": [
+      "Мантенья, 1431–1506",
+      "Mantegna, 1431–1506"
+    ],
+    "from": "2008-09-26",
+    "to": "2009-01-05",
+    "numbers": {
+      "met-436966": "50"
+    }
+  },
+  {
+    "id": "met-royal-academy-ballet-2011",
+    "receivingInstitution": "royal-academy",
+    "title": [
+      "Дега и балет. Как изобразить движение",
+      "Degas and the Ballet: Picturing Movement"
+    ],
+    "from": "2011-09-17",
+    "to": "2011-12-11",
+    "numbers": {
+      "met-436138": "33"
+    }
+  },
+  {
+    "id": "met-orsay-fashion-2012",
+    "receivingInstitution": "orsay",
+    "title": [
+      "Импрессионизм и мода",
+      "Impressionism and Fashion"
+    ],
+    "from": "2012-09-25",
+    "to": "2013-01-20",
+    "numbers": {
+      "met-436964": "24",
+      "met-438815": "46",
+      "met-436149": "96"
+    }
+  },
+  {
+    "id": "met-national-gallery-veronese-2014",
+    "receivingInstitution": "national-gallery",
+    "title": [
+      "Веронезе. Великолепие Венеции эпохи Возрождения",
+      "Veronese: Magnificence in Renaissance Venice"
+    ],
+    "from": "2014-03-19",
+    "to": "2014-06-15",
+    "numbers": {
+      "met-437891": "32"
+    }
+  },
+  {
+    "id": "met-royal-academy-rubens-2015",
+    "receivingInstitution": "royal-academy",
+    "title": [
+      "Рубенс и его наследие. От Ван Дейка до Сезанна",
+      "Rubens and His Legacy: From Van Dyck to Cézanne"
+    ],
+    "from": "2015-01-24",
+    "to": "2015-04-10",
+    "numbers": {
+      "met-436323": "108"
+    }
+  },
+  {
+    "id": "met-louvre-poussin-2015",
+    "receivingInstitution": "louvre",
+    "title": [
+      "Пуссен и Бог",
+      "Poussin and God"
+    ],
+    "from": "2015-03-30",
+    "to": "2015-06-29",
+    "numbers": {
+      "met-437326": "94"
+    }
+  },
+  {
+    "id": "met-national-gallery-goya-2015",
+    "receivingInstitution": "national-gallery",
+    "title": [
+      "Гойя. Портреты",
+      "Goya: The Portraits"
+    ],
+    "from": "2015-10-07",
+    "to": "2016-01-10",
+    "numbers": {
+      "met-436545": "11"
+    }
+  },
+  {
+    "id": "met-louvre-valentin-2017",
+    "receivingInstitution": "louvre",
+    "title": [
+      "Валантен де Булонь. Заново изобретая Караваджо",
+      "Valentin de Boulogne. Reinventing Caravaggio"
+    ],
+    "from": "2017-02-22",
+    "to": "2017-05-22",
+    "numbers": {
+      "met-439933": "30"
+    }
+  },
+  {
+    "id": "met-louvre-delacroix-2018",
+    "receivingInstitution": "louvre",
+    "title": [
+      "Делакруа, 1798–1863",
+      "Delacroix, 1798–1863"
+    ],
+    "from": "2018-03-29",
+    "to": "2018-07-23",
+    "numbers": {
+      "met-438814": "147"
+    }
+  },
+  {
+    "id": "met-orsay-morisot-2019",
+    "receivingInstitution": "orsay",
+    "title": [
+      "Берта Моризо",
+      "Berthe Morisot"
+    ],
+    "from": "2019-06-18",
+    "to": "2019-09-22",
+    "numbers": {
+      "met-437160": "73"
+    }
+  },
+  {
+    "id": "met-orsay-opera-2019",
+    "receivingInstitution": "orsay",
+    "title": [
+      "Дега в Опере",
+      "Degas at the Opera"
+    ],
+    "from": "2019-09-24",
+    "to": "2020-01-19",
+    "numbers": {
+      "met-436123": "112"
+    }
+  },
+  {
+    "id": "met-orsay-cinema-2021",
+    "receivingInstitution": "orsay",
+    "title": [
+      "Наконец-то кино! Искусство, образы и зрелища во Франции, 1833–1907",
+      "At Last, Cinema! Arts, Images and Performances in France, 1833–1907"
+    ],
+    "from": "2021-09-27",
+    "to": "2022-01-16",
+    "numbers": {
+      "met-437310": "294"
+    }
+  },
+  {
+    "id": "met-tokyo-nact-european-2022",
+    "receivingInstitution": "tokyo-nact",
+    "title": [
+      "Европейские шедевры из Метрополитен-музея в Нью-Йорке",
+      "European Masterpieces from The Metropolitan Museum of Art, New York"
+    ],
+    "from": "2022-02-09",
+    "to": "2022-05-30",
+    "numbers": {
+      "met-437283": "7",
+      "met-436101": "9",
+      "met-436037": "14",
+      "met-437826": "17",
+      "met-437175": "24",
+      "met-435844": "26",
+      "met-436838": "27",
+      "met-437749": "38",
+      "met-435888": "39",
+      "met-436579": "40",
+      "met-437926": "41",
+      "met-435739": "42",
+      "met-437900": "44",
+      "met-436095": "53",
+      "met-437430": "56",
+      "met-436140": "59"
+    }
+  },
+  {
+    "id": "met-national-gallery-after-2023",
+    "receivingInstitution": "national-gallery",
+    "title": [
+      "После импрессионизма. Рождение современного искусства",
+      "After Impressionism: Inventing Modern Art"
+    ],
+    "from": "2023-03-25",
+    "to": "2023-08-13",
+    "numbers": {
+      "met-435876": "8"
+    }
+  },
+  {
+    "id": "met-royal-academy-entangled-2024",
+    "receivingInstitution": "royal-academy",
+    "title": [
+      "Переплетённые истории с 1768 года до наших дней. Искусство, колониализм и перемены",
+      "Entangled Pasts, 1768–Now: Art, Colonialism, and Change"
+    ],
+    "from": "2024-02-03",
+    "to": "2024-04-28",
+    "numbers": {
+      "met-437854": "85"
+    }
+  },
+  {
+    "id": "met-louvre-david-2025",
+    "receivingInstitution": "louvre",
+    "title": [
+      "Жак Луи Давид",
+      "Jacques-Louis David"
+    ],
+    "from": "2025-10-15",
+    "to": "2026-01-26",
+    "numbers": {
+      "met-436105": "17"
     }
   }
 ];

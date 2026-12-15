@@ -202,7 +202,7 @@ interface OnViewPerson {
 /** Historical display documented by the lender. No building or current access is implied. */
 interface OnViewArchiveLoan {
   id: string
-  receivingInstitution: 'hermitage' | 'pushkin'
+  receivingInstitution: keyof typeof OV_ARCHIVE_HOSTS
   title: OnViewText
   from: string
   to: string

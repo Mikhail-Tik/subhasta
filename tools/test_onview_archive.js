@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {OV_ARCHIVE_LOANS:loans,OV_COLLECTION:works,OV_EVENTS:events,validateArchiveLoans}=require('./check_onview');
+const {OV_ARCHIVE_HOSTS:hosts,OV_ARCHIVE_LOANS:loans,OV_COLLECTION:works,OV_EVENTS:events,validateArchiveLoans}=require('./check_onview');
 
 // This register uses one physical line per quotation. Fields can contain commas and doubled quotes.
 function fields(line){
@@ -11,13 +11,17 @@ function fields(line){
   assert.equal(parts.join(','),line,'invalid CSV quoting');
   return parts.map(x=>x.startsWith('"')?x.slice(1,-1).replaceAll('""','"'):x);
 }
-const lines=fs.readFileSync(path.join(__dirname,'../audit/on-view/evidence/met-tate-loans.csv'),'utf8').trimEnd().split(/\r?\n/);
-const columns=fields(lines.shift());
-const rows=lines.map(line=>{
-  const parts=fields(line);
-  assert.equal(columns.length,parts.length);
-  return Object.fromEntries(columns.map((key,i)=>[key,parts[i]]));
-});
+function csv(name){
+  const lines=fs.readFileSync(path.join(__dirname,'../audit/on-view/evidence/',name+'.csv'),'utf8').trimEnd().split(/\r?\n/);
+  const columns=fields(lines.shift());
+  return lines.map(line=>{
+    const parts=fields(line);
+    assert.equal(columns.length,parts.length);
+    return Object.fromEntries(columns.map((key,i)=>[key,parts[i]]));
+  });
+}
+const russian=csv('met-tate-loans'), international=csv('met-visits');
+const rows=[...russian,...international];
 function interval(a,b){
   const date=(str,year)=>new Date(str+'T00:00:00Z').toLocaleDateString('en-US',{
     timeZone:'UTC',month:'long',day:'numeric',year:year?'numeric':undefined
@@ -41,24 +45,32 @@ function checkRegister(records){
     assert.match(r.sha256,/^[0-9a-f]{64}$/);
     if(hashes.has(w.id))assert.equal(hashes.get(w.id),r.sha256);
     hashes.set(w.id,r.sha256);
+    const h=hosts[l.receivingInstitution];
     const host=l.receivingInstitution==='hermitage'?'Leningrad [St. Petersburg]. State Hermitage Museum.':
-      l.from.startsWith('1988')?'Moscow. Pushkin State Museum of Fine Arts.':'Moscow. State Pushkin Museum.';
-    assert.equal(r.excerpt,host+' "'+l.title[1]+'," '+interval(l.from,l.to)+', no. '+l.numbers[w.id]+'.');
+      l.receivingInstitution==='pushkin'?(l.from.startsWith('1988')?'Moscow. Pushkin State Museum of Fine Arts.':'Moscow. State Pushkin Museum.'):
+      l.receivingInstitution==='tokyo-national'?'Tokyo National Museum.':h.city+'. '+h.name[1]+'.';
+    if(!['hermitage','pushkin'].includes(l.receivingInstitution)){
+      assert.equal(r.receiver,host);
+      assert(r.originalTitle&&/^\d{4}$/.test(r.accessionYear)&&r.accessionYear<r.from.slice(0,4),'loan must follow accession');
+    }
+    assert.equal(r.excerpt,host+' "'+(r.originalTitle||l.title[1])+'," '+interval(l.from,l.to)+', no. '+l.numbers[w.id]+'.');
   }
   assert.equal(new Set(hashes.values()).size,hashes.size);
   for(const l of loans)for(const id of Object.keys(l.numbers))assert(seen.has(l.id+'/'+id),'missing proof');
 }
-test('52 historical mentions refer to 26 distinct works in seven dated catalogues',()=>{
+test('54 historical mentions refer to 27 distinct works in seven dated catalogues',()=>{
   validateArchiveLoans();
-  assert.equal(loans.length,7);
-  assert.equal(rows.length,52);
-  assert.equal(new Set(rows.map(r=>r.id)).size,26);
-  assert.equal(rows.filter(r=>r.receivingInstitution==='pushkin').length,26);
-  assert.equal(rows.filter(r=>r.receivingInstitution==='hermitage').length,26);
+  assert.equal(loans.filter(l=>['hermitage','pushkin'].includes(l.receivingInstitution)).length,7);
+  assert.equal(russian.length,54);
+  assert.equal(new Set(russian.map(r=>r.id)).size,27);
+  assert.equal(rows.filter(r=>r.receivingInstitution==='pushkin').length,27);
+  assert.equal(rows.filter(r=>r.receivingInstitution==='hermitage').length,27);
   checkRegister(rows);
 });
 test('the Pushkin entry for The Fortune Teller does not imply a Leningrad stop',()=>{
-  const which=id=>loans.filter(l=>Object.hasOwn(l.numbers,id)).map(l=>[l.id,l.numbers[id]]);
+  const which=id=>loans.filter(l=>['hermitage','pushkin'].includes(l.receivingInstitution)&&Object.hasOwn(l.numbers,id)).map(l=>[l.id,l.numbers[id]]);
+  assert.deepEqual(which('met-437971'),[['met-hermitage-1975','30'],['met-pushkin-1975','30']]);
+  assert.equal(works.find(w=>w.id==='met-437971').collection.inventory,'27.137');
   assert.deepEqual(which('met-436838'),[['met-pushkin-1975','47']]);
   assert.deepEqual(which('met-437430'),[['met-hermitage-1975','70'],['met-pushkin-1975','70'],
     ['met-hermitage-1988','23'],['met-pushkin-1988','23']]);
@@ -97,4 +109,57 @@ test('wrong lender URLs, unchecked objects and duplicate displays are rejected',
   assert.throws(()=>validateArchiveLoans([first,{...first,id:'again',receivingInstitution:'pushkin'}]),/overlapping work/);
   const duplicate={id:'new',title:first.title,workIds:[id],from:first.from,to:first.to};
   assert.throws(()=>validateArchiveLoans([first],works,[...events,duplicate]),/calendar display/);
+});
+
+test('80 international exhibitions bind 140 separate catalogue entries to 72 objects',()=>{
+  assert.equal(loans.length,87);
+  assert.equal(international.length,140);
+  assert.equal(new Set(international.map(r=>r.id)).size,72);
+  assert.equal(new Set(international.map(r=>r.loanId)).size,80);
+  assert.equal(new Set(rows.map(r=>r.id)).size,76);
+  const shared=international.filter(r=>russian.some(other=>other.id===r.id));
+  assert.equal(shared.length,53);
+  assert.equal(new Set(shared.map(r=>r.id)).size,23);
+  for(const [city,num] of [['Tokyo',21],['Paris',86],['London',33]])
+    assert.equal(international.filter(r=>hosts[r.receivingInstitution].city===city).length,num);
+  for(const h of new Set(international.map(r=>r.receivingInstitution))){
+    assert.deepEqual(Object.keys(hosts[h]).sort(),['city','name']);
+  }
+  const route=id=>loans.filter(l=>l.numbers[id]).sort((x,y)=>x.from.localeCompare(y.from))
+    .map(l=>[l.from,l.receivingInstitution,l.numbers[id]]);
+  assert.deepEqual(route('met-437971'),[
+    ['1975-05-22','hermitage','30'],['1975-08-28','pushkin','30'],['1988-01-14','grand-palais','47']
+  ]);
+  assert.deepEqual(route('met-437900'),[
+    ['1972-08-10','tokyo-national','86'],['2006-10-04','grand-palais','29'],
+    ['2007-02-03','royal-academy','27'],['2022-02-09','tokyo-nact','44']
+  ]);
+});
+test('Original show titles, hosts and pre-loan accession dates must accompany translated titles',()=>{
+  const sample=international.find(x=>x.originalTitle!==x.exhibition);
+  assert(sample);
+  for(const key of ['receiver','originalTitle','accessionYear']){
+    const changed=rows.map(r=>r===sample?{...r,[key]:key==='accessionYear'?r.from.slice(0,4):'x'}:r);
+    assert.throws(()=>checkRegister(changed));
+  }
+});
+test('search uses each receiving city in both languages and preserves the historical name',()=>{
+  const vm=require('node:vm');
+  const site=vm.createContext({L10N:{lang:'en'},NOW:'2026-12-15',norm:s=>s,
+    window:{addEventListener(){}},document:{addEventListener(){}},esc:String});
+  for(const key of ['data_onview','data_onview_museums','data_onview_foot','data_onview_walks','onview_calendar','onview']){
+    const file=path.join(__dirname,'../src',key+'.js');
+    vm.runInContext(fs.readFileSync(file,'utf8'),site,{filename:file});
+  }
+  const {ovIndex,ovWorks,ON_VIEW_PLACES}=vm.runInContext('({ovIndex,ovWorks,ON_VIEW_PLACES})',site);
+  const subject=ovIndex(ovWorks.get('met-437900'));
+  assert.doesNotMatch(subject,/Москва|Moscow|Ленинград|Leningrad/);
+  for(const e of loans){
+    const city=hosts[e.receivingInstitution].city;
+    for(const id of Object.keys(e.numbers)){
+      const index=ovIndex(ovWorks.get(id));
+      assert(index.includes(city)&&index.includes(ON_VIEW_PLACES[city].ru),id+' '+city);
+      if(city==='Saint Petersburg'&&e.to<'1991-09-06')assert(index.includes('Ленинград Leningrad'));
+    }
+  }
 });
