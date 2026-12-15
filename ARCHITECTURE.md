@@ -1308,8 +1308,15 @@ works' and the units' places from the plan (the plan draws the dispositions of 2
   has yet to be established. Timed shows include both boundary dates. A permanent display requires a museum record.
   `ovStatusAt` derives status from the dates and the site's local day. `checked` records the last editorial review.
 - `src/onview.js` renders `#onview` and `#onview/<id>` inside the app. Hammer links use the sale ID and validate
-  the artist, title, year and sale date. The separate Christie’s pilot leaves Hammer totals unchanged.
+  the artist, title, sale date and, where recorded, year. Explicit title or date variants stay attached to that lot ID.
+  The separate Christie’s pilot leaves Hammer totals unchanged.
   `#school/onview` opens a bilingual exercise in `src/school.js` backed by the Hockney record.
+- `src/onview_globe.js` shares the World’s Natural Earth data, orthographic projection conventions, engraved borders
+  and great-circle helpers. A separate Canvas camera rotates towards the selected events. City counts are unique per
+  work and reflect all filters except the city selection. When only a sale is known, the map draws one point.
+- `ovDimensions` reads height × width, optional depth and repeated panels from the catalogue’s centimetre notation.
+  The gallery takes locally credited images from `docs/img/onview/` or draws a measured frame. The image source,
+  licence and museum reference are separate from evidence of a post-sale exhibition.
 - `build.py` validates the records before writing the site. Run `npm run test:onview` for schema and date cases,
   then `npm run audit:onview` against the built site with Playwright Chromium or a local executable in `CHROME`.
-  [Source register, scope and checks](audit/on-view.md).
+  Run `npm run audit:onview -- --shots` to refresh the six [screenshots and source register](audit/on-view.md) illustrations.

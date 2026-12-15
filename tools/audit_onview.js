@@ -45,8 +45,62 @@ async function run() {
     await nav('#onview');
     await page.waitForSelector('.ov-row');
     assert.equal(await find('.ov-row').count(),ON_VIEW.length);
+    if(process.argv.includes('--shots')){
+      const directory=path.join(__dirname,'../audit/on-view');
+      fs.mkdirSync(directory,{recursive:true});
+      await page.setViewportSize({width:1440,height:1250});
+      await page.click('#langBtn');
+      await page.waitForSelector('html[lang="ru"] .ov-gallery');
+      const take=async(name,last)=>{
+        await page.mouse.move(3,15);
+        await page.evaluate(async()=>{
+          window.scrollTo(0,0);
+          await document.fonts.ready;
+          const images=[...document.querySelectorAll('#v-onview img')].slice(0,4);
+          await Promise.all(images.map(img=>img.decode()));
+        });
+        await page.waitForTimeout(500);
+        const bottom=await find(last).first().evaluate(el=>el.getBoundingClientRect().bottom);
+        await page.setViewportSize({width:page.viewportSize().width,height:Math.ceil(bottom)+18});
+        await page.waitForTimeout(380);
+        await page.screenshot({path:path.join(directory,name+'.jpg'),quality:93,animations:'disabled'});
+      };
+      await take('gallery-ru','#ov-list li');
+      await page.setViewportSize({width:412,height:1580});
+      await take('phone-ru','#ov-list li');
+      await page.setViewportSize({width:1440,height:1250});
+      await nav('#onview/hockney-pool');
+      await page.waitForSelector('#ov-record');
+      await take('hockney-ru','.ov-method');
+      await nav('#onview/monet-meules');
+      await page.waitForFunction(()=>document.querySelector('#ov-record h1')?.textContent==='Meules');
+      await take('monet-ru','.ov-method');
+      await nav('#onview');
+      await page.click('#langBtn');
+      await page.waitForSelector('html[lang="en"] .ov-gallery');
+      await page.click('#themeBtn');
+      await page.click('[data-ov-filter="current"]');
+      await take('museum-en','#ov-list li');
+      await page.click('[data-ov-filter="pilot"]');
+      await page.click('[data-ov-mode="1"]');
+      await take('pilot-en','#ov-list li:last-child');
+      assert.deepEqual(errors,[]);
+      console.log('Captured the gallery, mobile layout, Hockney, Monet, museum displays and pilot in '+directory);
+      return;
+    }
+
     const order=await find('#nav > button[data-v]').evaluateAll(els=>els.map(e=>e.dataset.v));
     assert.deepEqual(order,['world','floor','eye','school','ask','navigator','hammer','onview','walls']);
+    // Exercise an actual camera flight before switching to reduced motion for the bulk checks.
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    const startingCentre=await find('.ov-map canvas').getAttribute('data-center');
+    await page.click('[data-ov-step="1"]');
+    await page.waitForFunction(origin=>document.querySelector('.ov-map canvas').dataset.center!==origin,startingCentre);
+    const midway=await find('.ov-map canvas').getAttribute('data-center');
+    await page.waitForTimeout(750);
+    assert.notEqual(await find('.ov-map canvas').getAttribute('data-center'),midway);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.click('[data-ov-step="-1"]');
     for(const width of [1101,1280,1366,1440,1600]){
       await page.setViewportSize({width,height:900});
       await page.waitForTimeout(300);
@@ -56,33 +110,95 @@ async function run() {
     const headerLabel=await find('#nav').getAttribute('aria-label');
     await page.click('#langBtn');
     await page.waitForSelector('html[lang="ru"] .ov-filters');
-    await page.fill('#ov-q','хокни');
-    assert.equal(await find('.ov-row').count(),1);
-    await page.click('.ov-row');
+    // One scene for the whole catalogue, synchronised in both directions.
+    const map=find('.ov-map canvas');
+    const reset=()=>page.click('.ov-line [type=reset]');
+    const pill=key=>page.click('[data-ov-filter="'+key+'"]');
+    const city=name=>find('.ov-city-pin[data-ov-city="'+name+'"]');
+    const listed=()=>find('.ov-row').evaluateAll(rows=>rows.map(a=>a.dataset.ovWork));
+    const routes=async(a,b)=>{
+      const host=find('.ov-map');
+      assert.equal(await host.getAttribute('data-origin'),a);
+      assert.equal(await host.getAttribute('data-destination'),b);
+    };
+    await page.waitForFunction(()=>document.querySelector('.ov-map canvas')?.width>250);
+    await routes('New York','Paris');
+    const initial=await map.getAttribute('data-center');
+    const rect=await map.boundingBox();
+    await page.mouse.move(rect.x+rect.width*.45,rect.y+rect.height*.6);
+    await page.mouse.down();
+    await page.mouse.move(rect.x+rect.width*.68,rect.y+rect.height*.48,{steps:8});
+    await page.mouse.up();
+    assert.notEqual(await map.getAttribute('data-center'),initial);
+    await page.click('.ov-zoom [data-ov-move="+"]');
+    assert(Number(await map.getAttribute('data-zoom'))>1);
+    await page.click('.ov-zoom [data-ov-move="Home"]');
+    assert.equal(await map.getAttribute('data-center'),initial);
+    await city('Paris').focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await find('#ov-city').inputValue(),'Paris');
+    assert.deepEqual(await listed(),ON_VIEW.filter(w=>w.sale.city==='Paris'||w.show?.city==='Paris').map(w=>w.id));
+    assert(await city('Paris').evaluate(e=>document.activeElement===e),'lost city focus');
+    await page.click('[data-ov-step="1"]');
+    assert.equal(await city('Paris').getAttribute('aria-pressed'),'true');
+    await reset();
+    await city('New York').click();
+    assert.equal(await find('#ov-city').inputValue(),'New York');
+    await city('New York').click();
+    assert.equal(await find('#ov-city').inputValue(),'');
+    await page.hover('[data-ov-work="carrington-dagobert"]');
+    await routes('New York','Buenos Aires');
+    assert.notEqual(await map.getAttribute('data-center'),initial);
+    await page.mouse.move(1,1);
+    await page.fill('#ov-q','Хокни');
+    assert.equal((await listed()).length,ON_VIEW.filter(w=>w.artist==='David Hockney').length);
+    assert.equal(await city('New York').locator('b').textContent(),'1');
+    assert.equal(await city('Munich').isVisible(),false);
+    await page.click('[data-ov-mode="1"]');
+    assert.equal(await map.count(),0);
+    assert.equal(await find('#ov-q').inputValue(),'Хокни');
+    await page.click('[data-ov-mode="0"]');
+    await page.fill('#ov-q','9C');
+    await page.click('[data-ov-work="hockney-pool"]');
     await page.waitForSelector('#ov-record');
+    await routes('New York','Paris');
     assert.match(await find('#ov-record').innerText(),/90\s312\s500/);
     assert.match(await find('.ov-track').innerText(),/2018–2025/);
+    await page.click('[data-ov-event=sale]');
+    assert.match(await find('.ov-evidence').innerText(),/Christie’s/);
+    await page.click('[data-ov-event=show]');
+    assert.match(await find('.ov-evidence').innerText(),/Fondation Louis Vuitton/);
+    await page.click('[data-ov-event=gap]');
+    assert.match(await find('.ov-evidence').innerText(),/месте хранения/);
     await page.click('#ov-record summary');
     assert.match(await find('#ov-record .ov-method').innerText(),/A Bigger Splash/);
     await page.goBack();
     await page.waitForSelector('#ov-q');
-    assert.equal(await find('#ov-q').inputValue(),'хокни');
-    await page.click('.ov-tools [type=reset]');
-    await page.check('.ov-tools input');
-    assert.equal(await find('.ov-row').count(),10);
-    await page.uncheck('.ov-tools input');
-    await page.selectOption('#ov-status','current');
-    assert(await find('[href="#onview/carrington-dagobert"]').isVisible());
-    await page.selectOption('#ov-status','ended');
+    assert.equal(await find('#ov-q').inputValue(),'9C');
+    await reset();
+    await pill('pilot');
+    assert.deepEqual(await listed(),ON_VIEW.filter(w=>w.pilot).map(w=>w.id));
+    await page.click('.ov-row');
+    await page.waitForSelector('#ov-record');
+    await routes('New York','');
+    assert.equal(await find('[data-ov-event=show]').count(),0);
+    await page.click('#ov-record a[href="#onview"]');
+    await page.waitForSelector('#ov-q');
+    await pill('current');
+    assert(await find('[data-ov-work="carrington-dagobert"]').isVisible());
+    await pill('permanent');
+    assert.deepEqual(await listed(),ON_VIEW.filter(w=>w.show?.permanent).map(w=>w.id));
+    await pill('ended');
     await page.selectOption('#ov-city','Paris');
     await page.selectOption('#ov-house','Christie’s');
-    assert(await find('a[href="#onview/hockney-pool"]').isVisible());
-    await page.click('.ov-tools [type=reset]');
-    await page.selectOption('#ov-status','missing');
+    assert(await find('[data-ov-work="hockney-pool"]').isVisible());
+    await reset();
+    await pill('missing');
     assert.equal(await find('.ov-row').count(),ON_VIEW.filter(w=>!w.show).length);
     await page.fill('#ov-q','no results expected');
     assert(await find('.ov-empty').isVisible());
-    await page.click('.ov-tools [type=reset]');
+    await reset();
+
     await page.click('#nav [data-v=hammer]');
     await page.waitForSelector('a.ov-hammer');
     const lotLinks=await find('#rtbl a.ov-hammer').evaluateAll(links=>links.map(a=>[a.closest('[data-lot]').dataset.lot,a.hash]));
@@ -120,6 +236,19 @@ async function run() {
       await page.waitForTimeout(300);
       await nav('#onview');
       await page.waitForSelector('#ov-list');
+      await page.mouse.move(1,1);
+      await page.waitForFunction(()=>document.querySelector('.ov-map canvas')?.width>100);
+      const stats=await find('#v-onview').evaluate(root=>{
+        const box=el=>el.getBoundingClientRect();
+        const search=box(root.querySelector('#ov-q'));
+        const methods=box(root.querySelector('summary'));
+        const title=box(root.querySelector('h1'));
+        const controls=box(root.querySelector('.ov-zoom'));
+        const overlap=(a,b)=>Math.min(a.right,b.right)>Math.max(a.left,b.left)&&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top);
+        return {usable:search.width>95, title:!overlap(title,methods),
+          cities:[...root.querySelectorAll('.ov-city-pin:not([hidden])')].filter(e=>overlap(controls,box(e))).map(e=>e.textContent)};
+      });
+      assert.deepEqual(stats,{usable:true,title:true,cities:[]},'collision at '+width+JSON.stringify(stats));
       await page.click('#v-onview summary');
       await fit('catalogue '+width);
       for(const w of ON_VIEW){
@@ -132,6 +261,16 @@ async function run() {
         else assert.equal(await sections.last().locator('a').count(),0);
         assert.equal(await find('.ov-point').count(),w.show?1:0);
         assert.equal(await find('.ov-foot time').getAttribute('datetime'),w.checked);
+        await routes(w.sale.city,w.show?.city||'');
+        if(w.image){
+          const image=find('.ov-object img');
+          await image.evaluate(img=>img.decode());
+          assert(await image.evaluate(img=>img.naturalWidth>100));
+        } else {
+          const ratio=require('./check_onview').ovDimensions(w.size).ratio;
+          const frame=await find('.ov-object .ov-linen').boundingBox();
+          assert(frame.height>0&&Math.abs(frame.width/frame.height-ratio)<.02,w.id+' frame ratio');
+        }
         await fit(w.id+' '+width);
       }
       await nav('#school/onview');
@@ -164,7 +303,7 @@ async function run() {
       }
     }
     assert.deepEqual(errors,[]);
-    console.log('PASS · '+ON_VIEW.length+' cards × 4 widths, '+lotLinks.length+' Hammer links, RU/EN, filters, history, reload, axe in both themes, 3 questions, no console or page errors');
+    console.log('PASS · rotation, city filters, hover, plate ratios, image decoding, timeline, '+ON_VIEW.length+' cards × 4 widths, '+lotLinks.length+' Hammer links, RU/EN, filters, history, reload, axe in both themes, 3 questions, no console or page errors');
   } finally {await browser.close();}
 }
 run().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

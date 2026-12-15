@@ -66,7 +66,10 @@ nga_js = json.dumps(nga, ensure_ascii=False, separators=(',', ':')).replace('</'
 app = read(src / 'app.js')
 for ph, f in (('/*__UNDER__*/', 'under.js'), ('/*__PULSE__*/', 'pulse.js'), ('/*__ATLAS__*/', 'atlas.js'), ('/*__CLINIC__*/', 'clinic.js'), ('/*__GLOBE__*/', 'globe.js'), ('/*__CIRCLE__*/', 'circle.js'), ('/*__LAB__*/', 'lab.js'), ('/*__LABPROV__*/', 'lab_prov.js'), ('/*__LABHANDS__*/', 'lab_hands.js'), ('/*__TODAY__*/', 'today.js'), ('/*__MOVE__*/', 'move.js'), ('/*__ASK__*/', 'ask.js'), ('/*__I18N__*/', 'i18n.js'), ('/*__RELIEF__*/', 'relief.js'), ('/*__WORLD__*/', 'world.js'), ('/*__RUSSIA__*/', 'russia.js'), ('/*__FIELD__*/', 'field.js'), ('/*__LIBRARY__*/', 'library.js'), ('/*__COMPARE__*/', 'compare.js'), ('/*__NAV__*/', 'nav.js'), ('/*__SEASON__*/', 'season.js'), ('/*__DEAL__*/', 'deal.js'), ('/*__OCEAN__*/', 'ocean.js'), ('/*__BRIEF__*/', 'brief.js'), ('/*__EYE__*/', 'eye.js'), ('/*__SCHOOL__*/', 'school.js'), ('/*__ONVIEW__*/', 'onview.js')):
     assert app.count(ph) == 1, f'app.js must carry exactly one {ph}'
-    app = app.replace(ph, read(src / f))
+    engine = read(src / f)
+    if f == 'onview.js':
+        engine += '\n' + read(src / 'onview_globe.js')
+    app = app.replace(ph, engine)
 reel = read(src / 'reel.js')
 
 # ---- counts: evaluate the data in Node; fall back to regexes over the source text ----

@@ -16,7 +16,20 @@ type OnViewShow = OnViewSource & {title: string, venue: string} & (
   {from: string, to: string, permanent?: false} |
   {permanent: true, from?: never, to?: never}
 )
+type OnViewPoint = [longitude:number, latitude:number]
+interface OnViewImage {
+  file: string
+  caption?: OnViewText
+  credit: string
+  license: 'CC0' | 'Public Domain' | 'CC BY 4.0' | 'CC BY-SA 4.0' | 'CC BY-SA 3.0' | 'CC BY 2.0' | 'NoC-CR 1.0'
+  licenseUrl: string
+  url: string
+  rights: string
+}
 interface OnViewWork {
+  image?: OnViewImage
+  hammerYear?: string
+  hammerTitle?: string
   id: string
   artist: string
   artistRu: string
@@ -41,3 +54,11 @@ declare function esc(value: unknown): string
 declare function norm(value: unknown): string
 declare function $(selector: string, root?: Element): HTMLElement
 declare function focusEl(el: Element): void
+declare function $$(selector: string, root?: Element): HTMLElement[]
+declare function glbVec(lon: number, lat: number): [number,number,number]
+declare function glbArcPts(a:OnViewPoint,b:OnViewPoint,lift:number): [number,number,number][]|null
+declare function glbPlate(names:string[]): {H:unknown[],B:Float32Array[]}
+declare function glbPlateDraw(c:CanvasRenderingContext2D,theme:object,view:object,plate:object,project:(x:number,y:number,z:number,out:number[])=>number[],tint:boolean,options:object):void
+declare const GLOBE_COUNTRIES: string[]
+declare const NE_LAND: number[][]
+declare function rlUrl(style:string):string|null

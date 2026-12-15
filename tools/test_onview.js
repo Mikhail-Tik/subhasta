@@ -46,3 +46,47 @@ test('the opening and closing days are inclusive and an unknown show stays unkno
   assert.equal(ovStatusAt(null,'2025-09-02'),'missing');
   assert.equal(ovStatusAt(ON_VIEW.find(w=>w.show?.permanent).show,'2026-12-15'),'permanent');
 });
+
+test('globe requires a finite and bounded position for both cities', ()=>{
+  const {ON_VIEW_PLACES}=require('./check_onview');
+  for(const name of [anchor.sale.city,anchor.show.city]){
+    for(const ll of [[0,91], [-181,0], ['1',42], [NaN,12], [0], undefined]){
+      const places=structuredClone(ON_VIEW_PLACES);
+      places[name].ll=ll;
+      assert.throws(()=>validate([anchor],places),/coordinates/);
+    }
+  }
+  assert.throws(()=>validate([anchor],{}),/coordinates/);
+  assert.deepEqual([...ON_VIEW_PLACES.Paris.ll],[2.35,48.86]);
+});
+
+test('height, width, optional depth and panel count retain the catalogue proportions', ()=>{
+  const {ovDimensions}=require('./check_onview');
+  assert.equal(ovDimensions(anchor.size).ratio,304.8/213.36);
+  assert.equal(ovDimensions('3 × (198 × 147.5 cm)').ratio,3*147.5/198);
+  assert.equal(ovDimensions('104.1 × 48.3 × 30.5 cm').ratio,48.3/104.1);
+  for(const size of ['100 × 0 cm','-10 × 15 cm','2 × (5 × 5 cm','20 cm','7 × 7 in','× 8 cm','1 × 999 cm']){
+    assert.throws(()=>validate([{...anchor,size}]),/proportions/);
+  }
+});
+test('images require a local file, attribution, licence, museum and image source', ()=>{
+  const work=ON_VIEW.find(w=>w.image);
+  assert(work);
+  for(const field of ['file','credit','url','rights','license','licenseUrl']){
+    const image={...work.image};
+    delete image[field];
+    assert.throws(()=>validate([{...work,image}]),assert.AssertionError);
+  }
+  for(const file of ['../img.jpg','not-an-image.jpg','https://example.org/1.jpg']){
+    assert.throws(()=>validate([{...work,image:{...work.image,file}}]),assert.AssertionError);
+  }
+});
+test('auction results must belong to the house and negative findings need comparison records', ()=>{
+  const negative=ON_VIEW.find(w=>!w.show);
+  assert.throws(()=>validate([{...negative,comparisonUrl:undefined}]),/comparison/);
+  assert.throws(()=>validate([{...anchor,sale:{...anchor.sale,url:anchor.show.url}}]),/auction source/);
+  assert.throws(()=>validate([{...anchor,checked:'3000-01-01'}]),/check date/);
+  const museum=ON_VIEW.find(w=>w.show?.permanent);
+  assert.throws(()=>validate([{...museum,show:{...museum.show,url:''}}]),/source URL/);
+  assert.throws(()=>validate([{...museum,checked:undefined}]),/check date/);
+});
