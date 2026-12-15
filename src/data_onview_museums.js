@@ -1,3 +1,9 @@
+// A collection credit does not supply evidence of a building, a gallery
+// or a display. Institution-only works produce city counts but no street pin.
+/** @type {Record<string,OnViewInstitution>} */
+const OV_COLLECTION_OWNERS={
+  tretyakov:{catalogueHost:'my.tretyakov.ru',name:['Государственная Третьяковская галерея','State Tretyakov Gallery'],city:'Moscow',url:'https://www.tretyakovgallery.ru/'}
+};
 // ON VIEW · Catalogue evidence and city programmes. A holding never implies public access.
 
 /** @type {OnViewVenue[]} */
@@ -30212,6 +30218,569 @@ const OV_COLLECTION=[
     ],
     "checked": "2026-12-15",
     "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4242/index.php"
+  },
+  {
+    "id": "ru-shishkin-rye",
+    "artist": "Ivan Shishkin",
+    "artistRu": "Иван Шишкин",
+    "title": "Rye",
+    "titleRu": "Рожь",
+    "year": "1878",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "107.5 × 188 cm",
+    "collection": {
+      "inventory": "837",
+      "url": "https://my.tretyakov.ru/app/masterpiece/8401",
+      "provenance": [
+        "Приобретено П.М. Третьяковым у автора. 1878.",
+        "Acquired from the artist by Pavel Tretyakov in 1878."
+      ],
+      "venueId": "msk-tretyakov-lavrushinsky",
+      "extraUrl": "https://www.tretyakovgallery.ru/for-visitors/museums/istoricheskoe-zdanie/"
+    },
+    "show": null,
+    "note": [
+      "Сравните вертикали сосен с длинной линией хлебного поля. В описании исторического здания галерея упоминает «Рожь» рядом с «Утром в сосновом лесу».",
+      "Compare the upright pines with the long horizontal sweep of the field. The gallery’s account of its historic building mentions Rye alongside Morning in a Pine Forest."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-dubovskoy-vasnetsov",
+    "artist": "Nikolai Dubovskoy",
+    "artistRu": "Николай Дубовской",
+    "title": "Portrait of Apollinary Vasnetsov",
+    "titleRu": "Портрет А.М. Васнецова",
+    "year": "1886",
+    "medium": [
+      "Бумага, карандаш, тушь",
+      "pencil and ink on paper"
+    ],
+    "size": "54 × 36 cm",
+    "collection": {
+      "institutionId": "tretyakov",
+      "inventory": "МКВ ГР-339",
+      "url": "https://my.tretyakov.ru/app/masterpiece/8387",
+      "provenance": [
+        "Дар Е.К. Васнецовой. 1998.",
+        "Gift of Yekaterina K. Vasnetsova, 1998."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Два пейзажиста познакомились на выставках передвижников. Здесь один из них взялся за портрет другого, работая карандашом и тушью.",
+      "The two landscape painters met through the exhibitions of the Peredvizhniki. Here one drew a portrait of the other in pencil and ink."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-aivazovsky-rainbow",
+    "artist": "Ivan Aivazovsky",
+    "artistRu": "Иван Айвазовский",
+    "title": "Rainbow",
+    "titleRu": "Радуга",
+    "year": "1873",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "105 × 136 cm",
+    "collection": {
+      "institutionId": "tretyakov",
+      "inventory": "801",
+      "url": "https://my.tretyakov.ru/app/masterpiece/8397",
+      "provenance": [
+        "Приобретено П.М. Третьяковым у автора. До 1893.",
+        "Acquired from the artist by Pavel Tretyakov before 1893."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Первоначальное название «Восход солнца на Черном море» уточняет время действия. Найдите, над какой из шлюпок после бури появилась радуга.",
+      "The original title, Sunrise on the Black Sea, fixes the time of day. Look for the boat beneath the rainbow after the storm."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-polenov-overgrown-pond",
+    "artist": "Vasily Polenov",
+    "artistRu": "Василий Поленов",
+    "title": "Overgrown Pond",
+    "titleRu": "Заросший пруд",
+    "year": "1879",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "80 × 124.7 cm",
+    "collection": {
+      "institutionId": "tretyakov",
+      "inventory": "10460",
+      "url": "https://my.tretyakov.ru/app/masterpiece/8420",
+      "provenance": [
+        "Приобретено у Я.И. Ачаркана. 1928.",
+        "Acquired from Ya. I. Acharkan in 1928."
+      ],
+      "extraUrl": "https://my.tretyakov.ru/app/masterpiece/10774"
+    },
+    "show": null,
+    "note": [
+      "Поленов опирался на этюды 1877 года. Сравните пейзаж с «Заросшим прудом» Серова, написанным в Домотканове девять лет спустя.",
+      "Polenov worked from studies made in 1877. Compare the painting with Serov’s overgrown pond at Domotkanovo, painted nine years later."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-kramskoy-grief",
+    "artist": "Ivan Kramskoy",
+    "artistRu": "Иван Крамской",
+    "title": "Inconsolable Grief",
+    "titleRu": "Неутешное горе",
+    "year": "1884",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "233.5 × 143 cm",
+    "collection": {
+      "institutionId": "tretyakov",
+      "inventory": "679",
+      "url": "https://my.tretyakov.ru/app/masterpiece/8457",
+      "provenance": [
+        "Приобретено П.М. Третьяковым у автора. 1884.",
+        "Acquired from the artist by Pavel Tretyakov in 1884."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Галерея связывает замысел с гибелью двух младших сыновей Крамского. Обратите внимание, как вытянутый по вертикали холст подчёркивает прямую осанку женщины.",
+      "The gallery traces the painting to the deaths of Kramskoy’s two younger sons. Notice how the tall canvas echoes the woman’s upright bearing."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-perov-last-tavern",
+    "artist": "Vasily Perov",
+    "artistRu": "Василий Перов",
+    "title": "The Last Tavern at the Outpost",
+    "titleRu": "Последний кабак у заставы",
+    "year": "1868",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "51.5 × 65.8 cm",
+    "collection": {
+      "institutionId": "tretyakov",
+      "inventory": "367",
+      "url": "https://my.tretyakov.ru/app/masterpiece/8461",
+      "provenance": [
+        "Приобретено П.М. Третьяковым у В.В. Епишкина. 1883.",
+        "Acquired by Pavel Tretyakov from V. V. Yepishkin in 1883."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Вглядитесь в зимнюю дорогу и попробуйте определить, кто здесь ждёт. Между созданием картины и покупкой Третьякова прошло пятнадцать лет.",
+      "Look down the winter road and consider who is waiting. Fifteen years separate the painting’s creation from Tretyakov’s purchase."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-siemiradzki-dance",
+    "artist": "Henryk Siemiradzki",
+    "artistRu": "Генрих Семирадский",
+    "title": "Dance among Swords",
+    "titleRu": "Танец среди мечей",
+    "year": "1881",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "117 × 225 cm",
+    "collection": {
+      "institutionId": "tretyakov",
+      "inventory": "5263",
+      "url": "https://my.tretyakov.ru/app/masterpiece/8463",
+      "provenance": [
+        "Поступило из Румянцевского музея (собрание К.Т. Солдатенкова). 1925.",
+        "Transferred from the Rumyantsev Museum, K. T. Soldatenkov collection, in 1925."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Три музыкантши сопровождают танец. Попробуйте найти кифару, тибию и бубен. Впоследствии Семирадский работал над занавесами для театров Львова и Кракова.",
+      "Three musicians accompany the dance. Find the kithara, tibia and tambourine. Siemiradzki later designed curtains for theatres in Lviv and Kraków."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-nesterov-silence",
+    "artist": "Mikhail Nesterov",
+    "artistRu": "Михаил Нестеров",
+    "title": "Silence",
+    "titleRu": "Молчание",
+    "year": "1903",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "71.7 × 116 cm",
+    "collection": {
+      "institutionId": "tretyakov",
+      "inventory": "5831",
+      "url": "https://my.tretyakov.ru/app/masterpiece/8476",
+      "provenance": [
+        "Поступило из собрания П.И. и В.А. Харитоненко. 1924.",
+        "From the collection of P. I. and V. A. Kharitonenko, 1924."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Нестеров приехал на Соловки в 1901 году в поисках персонажей для «Святой Руси». Спустя два года впечатления от поездки легли в основу «Молчания».",
+      "Nesterov visited the Solovetsky Islands in 1901 to find models for Holy Rus. Two years later memories of the journey informed Silence."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-borisov-musatov-emerald",
+    "artist": "Viktor Borisov-Musatov",
+    "artistRu": "Виктор Борисов-Мусатов",
+    "title": "The Emerald Necklace",
+    "titleRu": "Изумрудное ожерелье",
+    "year": "1903–1904",
+    "medium": [
+      "Холст, масло, темпера",
+      "oil and tempera on canvas"
+    ],
+    "size": "125 × 214.5 cm",
+    "collection": {
+      "institutionId": "tretyakov",
+      "inventory": "3719",
+      "url": "https://my.tretyakov.ru/app/masterpiece/8488",
+      "provenance": [
+        "Приобретено Советом Третьяковской галереи у Е.В. Борисовой-Мусатовой. 1908.",
+        "Acquired by the Tretyakov Gallery Council from E. V. Borisova-Musatova in 1908."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Работа началась летом 1903 года в Черемшанах под Хвалынском. Вглядитесь в ритм женских фигур и проследите, где он повторяется в пейзаже.",
+      "Work began in the summer of 1903 at Cheremshany near Khvalynsk. Trace the rhythm of the women’s figures and look for echoes in the landscape."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-malevich-toilet-box",
+    "artist": "Kazimir Malevich",
+    "artistRu": "Казимир Малевич",
+    "title": "Dressing Table Casket",
+    "titleRu": "Туалетная шкатулка",
+    "year": "1913–1914",
+    "medium": [
+      "Дерево, масло",
+      "oil on wood"
+    ],
+    "size": "49 × 25.5 cm",
+    "collection": {
+      "institutionId": "tretyakov",
+      "inventory": "11927",
+      "url": "https://my.tretyakov.ru/app/masterpiece/8851",
+      "provenance": [
+        "Поступило из Музея живописной культуры. 1929.",
+        "Transferred from the Museum of Painterly Culture in 1929."
+      ]
+    },
+    "show": null,
+    "note": [
+      "На белом фоне можно разглядеть крючок, а слева — петлю. Эти две детали помогают узнать шкатулку среди геометрических форм кубистической композиции.",
+      "A hook stands out against white, with a hinge to the left. These details suggest the casket amid the geometric forms of the Cubist composition."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-larionov-dancing",
+    "artist": "Mikhail Larionov",
+    "artistRu": "Михаил Ларионов",
+    "title": "Dancers",
+    "titleRu": "Танцующие",
+    "year": "1909",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "66.5 × 96 cm",
+    "collection": {
+      "institutionId": "tretyakov",
+      "inventory": "8621",
+      "url": "https://my.tretyakov.ru/app/masterpiece/8889",
+      "provenance": [
+        "Поступило из Музея живописной культуры. 1929.",
+        "Transferred from the Museum of Painterly Culture in 1929."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Галерея относит сцену к трактирным сюжетам Ларионова. Картина упоминается среди работ на выставке «Золотое руно» в декабре 1909 года, без точных дат показа.",
+      "The gallery groups the scene with Larionov’s tavern subjects. It lists the painting in the Golden Fleece exhibition of December 1909 without giving exact dates."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-kustodiev-autumn",
+    "artist": "Boris Kustodiev",
+    "artistRu": "Борис Кустодиев",
+    "title": "Autumn in the Provinces",
+    "titleRu": "Осень в провинции",
+    "year": "1926",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "71 × 71 cm",
+    "collection": {
+      "institutionId": "tretyakov",
+      "inventory": "26673",
+      "url": "https://my.tretyakov.ru/app/masterpiece/8892",
+      "provenance": [
+        "Дар В.З. Лебедева. 1947.",
+        "Gift of V. Z. Lebedev, 1947."
+      ]
+    },
+    "show": null,
+    "note": [
+      "У полотна равные стороны, по 71 сантиметру. Посмотрите, как Кустодиев распределяет огненно-красные пятна осени внутри квадрата.",
+      "Both sides of the canvas measure 71 centimetres. Follow the fiery reds of autumn across Kustodiev’s square composition."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-surikov-menshikov-daughter",
+    "artist": "Vasily Surikov",
+    "artistRu": "Василий Суриков",
+    "title": "Menshikov’s Eldest Daughter. Study for Menshikov in Beryozovo",
+    "titleRu": "Старшая дочь Меншикова. Этюд к картине «Меншиков в Березове»",
+    "year": "1882",
+    "medium": [
+      "Бумага, акварель",
+      "watercolour on paper"
+    ],
+    "size": "34.2 × 25 cm",
+    "collection": {
+      "institutionId": "tretyakov",
+      "inventory": "Р-1390",
+      "url": "https://my.tretyakov.ru/app/masterpiece/9016",
+      "provenance": [
+        "Приобретено у наследников автора. 1971.",
+        "Acquired from the artist’s heirs in 1971."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Для акварели Сурикову позировала жена, Е. А. Шаре. Галерея рассматривает лист и как её портрет, и как подготовительный этюд к исторической картине.",
+      "Surikov’s wife, E. A. Share, sat for this watercolour. The gallery reads the sheet as both her portrait and a study for the history painting."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-petrov-vodkin-prism",
+    "artist": "Kuzma Petrov-Vodkin",
+    "artistRu": "Кузьма Петров-Водкин",
+    "title": "Glass Prism and Faces",
+    "titleRu": "Стеклянная призма и лица",
+    "year": "1920",
+    "medium": [
+      "Бумага, кисть, перо, тушь",
+      "brush, pen and ink on paper"
+    ],
+    "size": "38.4 × 31.4 cm",
+    "collection": {
+      "institutionId": "tretyakov",
+      "inventory": "РС-2126",
+      "url": "https://my.tretyakov.ru/app/masterpiece/9120",
+      "provenance": [
+        "Поступило от А.Е. Гитерман (Ленинград) с персональной выставки художника (Государственная Третьяковская галерея, 1966 г.). 1967.",
+        "Received from A. E. Giterman of Leningrad in 1967, following the artist’s 1966 solo exhibition at the Tretyakov Gallery."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Сопоставьте очертания двух голов и стекла на столе. В записи о поступлении галерея различает год персональной выставки, 1966-й, и год поступления листа, 1967-й.",
+      "Compare the outlines of the two heads with the glass on the table. The acquisition record distinguishes the 1966 solo exhibition from the sheet’s arrival in 1967."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-korovin-fish",
+    "artist": "Konstantin Korovin",
+    "artistRu": "Константин Коровин",
+    "title": "Fish",
+    "titleRu": "Рыбы",
+    "year": "1917",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "87.5 × 127 cm",
+    "collection": {
+      "institutionId": "tretyakov",
+      "inventory": "Ж-704",
+      "url": "https://my.tretyakov.ru/app/masterpiece/9875",
+      "provenance": [
+        "Приобретено у С.А. Пхакадзе. 1968.",
+        "Acquired from S. A. Pkhakadze in 1968."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Музей приводит воспоминания Коровина о рыбалке и о цветах чешуи. Проследите, как в натюрморте соседствуют серебристые и золотистые оттенки.",
+      "The gallery quotes Korovin’s fishing memories and his fascination with the colours of fish scales. Look for silver and gold tones in the still life."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-serov-domotkanovo-pond",
+    "artist": "Valentin Serov",
+    "artistRu": "Валентин Серов",
+    "title": "Overgrown Pond. Domotkanovo",
+    "titleRu": "Заросший пруд. Домотканово",
+    "year": "1888",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "72 × 90.5 cm",
+    "collection": {
+      "institutionId": "tretyakov",
+      "inventory": "5343",
+      "url": "https://my.tretyakov.ru/app/masterpiece/10774",
+      "provenance": [
+        "Поступило из собрания М.Ф. Якунчиковой. 1917.",
+        "From the collection of M. F. Yakunchikova, 1917."
+      ],
+      "extraUrl": "https://my.tretyakov.ru/app/masterpiece/8420"
+    },
+    "show": null,
+    "note": [
+      "Усадьба Домотканово в Тверской губернии принадлежала Владимиру фон Дервизу, другу Серова. Название места отличает этот вид от «Заросшего пруда» Поленова.",
+      "Domotkanovo in Tver province belonged to Serov’s friend Vladimir von Derviz. The place name distinguishes this view from Polenov’s Overgrown Pond."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-korovin-studio",
+    "artist": "Konstantin Korovin",
+    "artistRu": "Константин Коровин",
+    "title": "In the Artist’s Studio",
+    "titleRu": "В мастерской художника",
+    "year": "1892–1894",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "121 × 58 cm",
+    "collection": {
+      "institutionId": "tretyakov",
+      "inventory": "8635",
+      "url": "https://my.tretyakov.ru/app/masterpiece/10882",
+      "provenance": [
+        "Поступило из Государственного музейного фонда. 1927.",
+        "Transferred from the State Museum Fund in 1927."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В письмах из Парижа Коровин рассказывал Серову, как учит французский. Галерея предлагает сравнить узкий вертикальный формат этой картины с холстом на изображённом мольберте.",
+      "Writing from Paris, Korovin told Serov about learning French. The gallery invites a comparison between this tall, narrow painting and the canvas on the easel in the picture."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-kandinsky-troubled",
+    "artist": "Wassily Kandinsky",
+    "artistRu": "Василий Кандинский",
+    "title": "Troubled",
+    "titleRu": "Смутное",
+    "year": "1917",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "105 × 134 cm",
+    "collection": {
+      "institutionId": "tretyakov",
+      "inventory": "11923",
+      "url": "https://my.tretyakov.ru/app/masterpiece/10927",
+      "provenance": [
+        "Поступило из Музея живописной культуры. 1929.",
+        "Transferred from the Museum of Painterly Culture in 1929."
+      ]
+    },
+    "show": null,
+    "note": [
+      "За тонкими контурами можно разглядеть две обнявшиеся фигуры. Отыщите красное пятно между ними и сравните его с серыми участками холста.",
+      "Fine outlines suggest two figures embracing. Find the red patch between them and compare it with the grey areas of the canvas."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-kustodiev-beauty",
+    "artist": "Boris Kustodiev",
+    "artistRu": "Борис Кустодиев",
+    "title": "Beauty",
+    "titleRu": "Красавица",
+    "year": "1915",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "141 × 185.5 cm",
+    "collection": {
+      "institutionId": "tretyakov",
+      "inventory": "24718",
+      "url": "https://my.tretyakov.ru/app/masterpiece/11068",
+      "provenance": [
+        "Поступило от Ленинградской государственной закупочной комиссии. 1938.",
+        "Transferred from the Leningrad State Acquisitions Commission in 1938."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Моделью была актриса Московского Художественного театра Фаина Шевченко. Кустодиев создавал декорации и костюмы к спектаклю «Смерть Пазухина», где она играла Настасью.",
+      "The model was Faina Shevchenko of the Moscow Art Theatre. Kustodiev designed the sets and costumes for The Death of Pazukhin, in which she played Nastasya."
+    ],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "ru-goncharova-bouquet",
+    "artist": "Natalia Goncharova",
+    "artistRu": "Наталия Гончарова",
+    "title": "Bouquet and a Bottle of Paint",
+    "titleRu": "Букет и флакон красок",
+    "year": "1909",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "101 × 71.5 cm",
+    "collection": {
+      "institutionId": "tretyakov",
+      "inventory": "3861",
+      "url": "https://my.tretyakov.ru/app/masterpiece/77485",
+      "provenance": [
+        "Приобретено Советом галереи у автора. 1913.",
+        "Acquired by the gallery council from the artist in 1913."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Справа от белого кувшина видны флакон и тюбики красок. Слева за цветами Гончарова поместила фрагмент собственной картины о крестьянской жизни.",
+      "A bottle and paint tubes sit to the right of the white jug. Behind the flowers on the left Goncharova included part of her own painting of peasant life."
+    ],
+    "checked": "2026-12-15"
   }
 ];
 /** @type {OnViewEvent[]} */

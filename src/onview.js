@@ -195,7 +195,7 @@ function ovCredit(w,large=false){
   const t=ovText,img=w.image;
   if(img)return `<small class="ov-credit">${ovSource(img.rights,img.credit)} · ${ovSource(img.licenseUrl,img.license)}${img.caption?' · '+esc(t(...img.caption)):''}${large?' · '+ovSource(img.url,t('Музейная запись','Museum record')):''}</small>`;
   const model=t('Пропорции работы','Proportional model');
-  if(w.collection)return `<small class="ov-credit">${model} · ${ovSource(w.collection.url,large?t('Музейный каталог','Museum catalogue'):ovVenueName(ovVenue(w.collection.venueId)))}</small>`;
+  if(w.collection)return `<small class="ov-credit">${model} · ${ovSource(w.collection.url,large?t('Музейный каталог','Museum catalogue'):ovVenueName(ovCollectionOwner(w.collection)))}</small>`;
   const source=w.show?.url;
   return `<small class="ov-credit">${model} · ${large?ovSource(source||w.sale.url,
       source?t('Работа у организатора','Organiser’s record'):t('Аукционный каталог','Auction catalogue')):source?ovSource(source,w.show?.venue||''):esc(ovSize(w))}</small>`;
@@ -203,7 +203,7 @@ function ovCredit(w,large=false){
 /** @param {OnViewItem} w */
 function ovRow(w){
   const x=w.show;
-  const sale=w.collection?`${esc(ovVenueName(ovVenue(w.collection.venueId)))}<small>${esc(ovCity(ovOrigin(w)))} · ${esc(w.collection.inventory||ovSize(w))}</small>`:`${esc(w.sale.house)} · ${esc(ovLot(w.sale))}<small>${esc(ovCity(w.sale.city))} · ${w.sale.date.slice(0,4)}${w.pilot?ovText(' · Пилот',' · Pilot'):''}</small>`;
+  const sale=w.collection?`${esc(ovVenueName(ovCollectionOwner(w.collection)))}<small>${esc(ovCity(ovOrigin(w)))} · ${esc(w.collection.inventory||ovSize(w))}</small>`:`${esc(w.sale.house)} · ${esc(ovLot(w.sale))}<small>${esc(ovCity(w.sale.city))} · ${w.sale.date.slice(0,4)}${w.pilot?ovText(' · Пилот',' · Pilot'):''}</small>`;
   const status=`${ovBadge(w)}<small>${x?esc(ovCity(x.city))+' · '+esc(x.permanent?ovHall(x):x.galleryAsOf!==undefined?ovShowName(x):x.from.slice(0,4)):ovChecked(w)}</small>`;
   return `<li id="ov-${w.id}"><a class="ov-row" data-ov-work="${w.id}" href="#onview/${w.id}">
     ${ovState.catalogue?'':ovFrame(w)}
@@ -241,7 +241,7 @@ function ovIndex(w){
   const cached=ovTerms.get(w);
   if(cached)return cached;
   const text=norm([w.artist,w.artistRu,w.title,w.titleRu,w.year,...w.medium,w.sale?.lot,w.collection?.historicSale?.lot,w.show?.venue,w.show?.title,w.show?.titleRu,
-      w.collection?.inventory,...(w.collection?[...ovVenue(w.collection.venueId).name,...w.collection.provenance]:[])].join(' '));
+      w.collection?.inventory,...(w.collection?[...ovCollectionOwner(w.collection).name,...w.collection.provenance]:[])].join(' '));
   ovTerms.set(w,text);return text;
 }
 // Retain rows only for the lifetime of this list. Each search applies a

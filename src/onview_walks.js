@@ -137,6 +137,9 @@ function ovExtendWalk(venueId,subject=''){
 function ovWorkWalk(w){
   const match=OV_VENUES.find(v=>v.city===w.show?.city&&v.name[1]===w.show.venue);
   const exact=w.show?.venueId||match?.venueId||w.collection?.venueId;
+  // A thematic starting point is not a claim about the object's location.
+  if(!exact&&w.collection?.institutionId==='tretyakov')
+    return `<a class="ov-walk-link" href="#onview/plan/three-doors~${w.id}">${ovText('Тематическая прогулка по Третьяковке · без подтверждения показа','Tretyakov walk inspired by the work · display unconfirmed')} →</a>`;
   const id=exact||
     OV_VENUES.find(v=>v.city===(w.show?.city||ovOrigin(w)))?.venueId||'volkhonka';
   return `<a class="ov-walk-link" href="#onview/plan/${id}~${w.id}">${ovText('Собрать прогулку по мотивам работы','Plan a walk inspired by this work')} →</a>${exact?ovExtendWalk(exact,w.id):''}`;

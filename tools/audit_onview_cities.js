@@ -5,7 +5,7 @@ const path=require('node:path');
 const fs=require('node:fs');
 const {chromium}=require('playwright');
 const {server}=require('./audit_onview');
-const {OV_EVENTS,OV_VENUES,OV_COLLECTION,ON_VIEW_PLACES,ovStatusAt,ovVenueDay}=require('./check_onview');
+const {OV_EVENTS,OV_VENUES,OV_COLLECTION_OWNERS,OV_COLLECTION,ON_VIEW_PLACES,ovStatusAt,ovVenueDay}=require('./check_onview');
 const sizes=[[1920,1080],[1440,900],[834,1112],[390,844]];
 const cities={'moscow':'Moscow','saint-petersburg':'Saint Petersburg'};
 const shots=process.argv.includes('--shots')?path.resolve(process.env.OV_SHOTS||'audit/on-view/cities'):null;
@@ -37,7 +37,7 @@ async function audit(){
         [venue,e].some(item=>item.calendar?.closedDates.includes(day)))return false;
       return !e.bySchedule&&(!e.sessionDates||e.sessionDates.includes(day))&&ovStatusAt(e,day)==='current';
     };
-    const domestic=OV_COLLECTION.filter(w=>['Moscow','Saint Petersburg'].includes(OV_VENUES.find(v=>v.venueId===w.collection.venueId).city)||['Moscow','Saint Petersburg'].includes(w.show?.city));
+    const domestic=OV_COLLECTION.filter(w=>['Moscow','Saint Petersburg'].includes((w.collection.institutionId?OV_COLLECTION_OWNERS[w.collection.institutionId]:OV_VENUES.find(v=>v.venueId===w.collection.venueId)).city)||['Moscow','Saint Petersburg'].includes(w.show?.city));
     assert.equal(await find('.ov-row').count(),domestic.length);
     for(const mode of ['1','0']){
       await click('[data-ov-mode="'+mode+'"]');
@@ -250,6 +250,15 @@ async function audit(){
     const match=await find('.oc-pair').innerText();
     assert(match.includes('Ж-4303')&&match.includes('Ж-4304'));
     assert.match(await find('.oc-delta').innerText(),/0 cm.*0 cm/);
+    await nav('onview/ru-aivazovsky-rainbow','#ov-record .ov-owner-note');
+    assert.match(await find('.ov-owner-note').innerText(),/No building/);
+    assert.equal(await find('#ov-record .ov-address,#ov-record .ov-point').count(),0);
+    assert.equal(await find('#ov-record .ov-walk-link').getAttribute('href'),'#onview/plan/three-doors~ru-aivazovsky-rainbow');
+    await click('#ov-record .ov-walk-link');
+    await page.waitForSelector('.ow-subject a[href="#onview/ru-aivazovsky-rainbow"]');
+    assert.match(await find('.ow-subject').innerText(),/does not guarantee/);
+    await nav('onview/ru-shishkin-rye','#ov-record [data-ov-venue="msk-tretyakov-lavrushinsky"]');
+    assert.equal(await find('#ov-record .ov-point').count(),0);
     await nav('onview/ru-petrov-vodkin-noon','#ov-record');
     assert.equal(await find('.ov-history a[href="#onview/events/rm-petrov-vodkin-2018"]').count(),1);
     assert.deepEqual(errors,[]);

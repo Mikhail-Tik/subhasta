@@ -76,8 +76,8 @@ interface OnViewMuseum extends OnViewIdentity {
   titleRu: string
   collection: {
     historicSale?: {date:string, city:string, label:OnViewText, url:string, lot:string}
-    venueId:string, inventory?:string, url:string, provenance:OnViewText, extraUrl?:string
-  }
+    inventory?:string, url:string, provenance:OnViewText, extraUrl?:string
+  } & ({venueId:string,institutionId?:never}|{institutionId:string,venueId?:never})
 }
 type OnViewItem = OnViewWork | OnViewMuseum
 interface OnViewCalendar {
@@ -87,6 +87,12 @@ interface OnViewCalendar {
   hours?:{from:string,to:string,open:string,close:string,lastEntry?:string}[]
   url?:string
   exceptions?:{day:string,url:string,note:OnViewText}[]
+}
+interface OnViewInstitution {
+  catalogueHost:string
+  name:OnViewText
+  city:string
+  url:string
 }
 interface OnViewVenue {
   outdoorStop?:OnViewText

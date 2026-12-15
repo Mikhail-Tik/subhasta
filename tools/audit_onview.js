@@ -1,9 +1,9 @@
 'use strict';
 // Test the same HTTP build as Pages, including live files and the real Russian language pack.
 const {chromium} = require('playwright');
-const {ON_VIEW:lots, OV_COLLECTION, OV_VENUES} = require('./check_onview');
+const {ON_VIEW:lots, OV_COLLECTION, OV_COLLECTION_OWNERS, OV_VENUES} = require('./check_onview');
 const ON_VIEW=[...lots,...OV_COLLECTION];
-const ownerCity=w=>w.sale?.city||OV_VENUES.find(v=>v.venueId===w.collection.venueId).city;
+const ownerCity=w=>w.sale?.city||(w.collection.institutionId?OV_COLLECTION_OWNERS[w.collection.institutionId]:OV_VENUES.find(v=>v.venueId===w.collection.venueId)).city;
 const assert = require('node:assert/strict');
 const {createServer} = require('node:http');
 const fs = require('node:fs');

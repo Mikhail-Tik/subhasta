@@ -106,7 +106,7 @@ function ovCompareView(el,pair){
       <h2><a href="#onview/${w.id}">${esc(ovTitle(w))} →</a></h2>
       <p>${esc(ovYear(w))} · ${esc(t(...w.medium))}</p>
       <strong>${esc(ovSize(w))}</strong>
-      <p>${esc(ovVenueName(ovVenue(w.collection.venueId)))}${w.collection.inventory?' · '+esc(w.collection.inventory):''}</p>
+      <p>${esc(ovVenueName(ovCollectionOwner(w.collection)))}${w.collection.inventory?' · '+esc(w.collection.inventory):''}</p>
       <div>${ovSource(w.collection.url,t('Музейная запись','Museum record'))} · ${ovChecked(w)}</div>
       <p>${esc(t(...w.note))}</p>
     </section>`).join('')}</div>

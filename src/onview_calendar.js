@@ -20,12 +20,16 @@ const ovCategories={
   premiere:['Музейные премьеры','Museum premieres'],auction:['Аукционы и ярмарки','Auctions & fairs'],
   date:['Культурные и исторические даты','Cultural & historical dates'],lecture:['Лекции и симпозиумы','Lectures & symposia']
 };
+/** @param {OnViewMuseum["collection"]} collection */
+function ovCollectionOwner(collection){
+  return collection.institutionId!==undefined?OV_COLLECTION_OWNERS[collection.institutionId]:ovVenue(collection.venueId);
+}
 /** @param {OnViewPin|undefined} w */
 function ovOrigin(w){
   if(!w)return '';
   if('origin' in w)return w.origin;
   if('venueId' in w)return ovVenue(w.venueId).city;
-  return w.sale?w.sale.city:ovVenue(w.collection.venueId).city;
+  return w.sale?w.sale.city:ovCollectionOwner(w.collection).city;
 }
 // Historical lots can have three distinct places. The arc joins sale to
 // display. The collection city stays separately searchable and countable.
@@ -140,7 +144,7 @@ function ovHash(){
   const layer=ovState.calendar?'/events':ovState.russia?'/russia':slug?'/city':'';
   return 'onview'+layer+(layer&&slug?'/'+slug:'');
 }
-/** @param {OnViewVenue} v */
+/** @param {Pick<OnViewVenue,"name">} v */
 const ovVenueName=v=>ovText(...v.name);
 /** @param {string} city */
 function ovCities(city){
@@ -418,7 +422,7 @@ function ovLinkedEvents(w){
 }
 /** @param {OnViewMuseum} w */
 function ovMuseumStory(w){
-  const t=ovText,v=ovVenue(w.collection.venueId),x=w.show,sale=w.collection.historicSale;
+  const t=ovText,v=ovCollectionOwner(w.collection),x=w.show,sale=w.collection.historicSale;
   return `<h2>${esc(ovArtist(w))}</h2><p class="ov-feature-title"><i>${esc(ovTitle(w))}</i>, ${esc(ovYear(w))}</p>
     <div class="ov-journey"><div>${sale?`${esc(ovCity(sale.city))} <em>${sale.date.slice(0,4)}</em>
       <small>${esc(t(...sale.label))} · ${t('Лот ','Lot ')}${esc(sale.lot)}</small>`:
@@ -430,7 +434,7 @@ function ovMuseumStory(w){
 }
 /** @param {HTMLElement} el @param {OnViewMuseum} w */
 function ovMuseumRecord(el,w){
-  const t=ovText,x=w.show,m=w.collection,v=ovVenue(m.venueId),sale=m.historicSale;
+  const t=ovText,x=w.show,m=w.collection,v=ovCollectionOwner(m),sale=m.historicSale;
   const gap=t('В документах есть пробелы. Музейный адрес сам по себе не подтверждает, где работа находится сегодня.',
     'The record has gaps. A museum address alone does not establish the work’s whereabouts today.');
   const museum=esc(ovVenueName(v)),city=esc(ovCity(v.city));
@@ -457,10 +461,10 @@ function ovMuseumRecord(el,w){
       </div><p class="ov-evidence" role="status"></p></section>
     <div class="ov-docs">
       <section><h2 class="ov-caption">${t('Собрание и провенанс','Collection and provenance')}</h2>
-        <h3>${museum}, ${city}</h3>${ovAddress(v,'',false)}<p>${esc(t(...m.provenance))}</p>
+        <h3>${museum}, ${city}</h3>${m.venueId?ovAddress(ovVenue(m.venueId),'',false):`<p class="ov-owner-note">${t('В каталоге указано собрание. Корпус и зал для этой работы не подтверждены.','The catalogue identifies the collection. No building or gallery has been confirmed for this work.')}</p>`}<p>${esc(t(...m.provenance))}</p>
         ${sale?`<small>${t('Архивные торги','Historical sale')} · ${esc(t(...sale.label))} · ${t('Лот ','Lot ')}${sale.lot} · ${ovDate(sale.date)}. ${t('Сведения о комиссии отсутствуют.','Buyer’s premium undocumented.')}</small>`:''}
         <div>${ovSource(m.url,t('Музейный каталог','Museum record'))}
-          ${ovSource(v.url,t('Площадка и адрес','Venue and address'))}
+          ${ovSource(v.url,'venueId' in v?t('Площадка и адрес','Venue and address'):t('Музей','Museum'))}
           ${m.extraUrl?ovSource(m.extraUrl,w.id==='ru-serov-europa'?t('Для сравнения · этюд Sotheby’s','Compare · Sotheby’s study'):t('Дополнительный источник','Supporting record')):''}
           ${sale&&sale.url!==m.url?ovSource(sale.url,t(...sale.label)+' · '+t('Лот ','Lot ')+sale.lot):''}</div>
       </section>

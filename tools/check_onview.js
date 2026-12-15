@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const source = ['data_onview.js','data_onview_museums.js','data_onview_walks.js','data_onview_foot.js','data_onview_people.js'].map(f=>fs.readFileSync(path.join(__dirname,'../src',f),'utf8')).join('\n');
-const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt, ovICalLine,ovInstants,ovFriendPairs,ovSections,ovQuizRoute,ovVisitOptions,OV_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES, OV_LENSES, OV_WALKS, OV_FOOT } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION, OV_EVENTS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt,ovICalLine,ovInstants,ovFriendPairs,ovSections,ovQuizRoute,ovVisitOptions,OV_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_LENSES,OV_WALKS,OV_FOOT})',{TextEncoder});
+const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION_OWNERS, OV_COLLECTION, OV_EVENTS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt, ovICalLine,ovInstants,ovFriendPairs,ovSections,ovQuizRoute,ovVisitOptions,OV_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES, OV_LENSES, OV_WALKS, OV_FOOT } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION_OWNERS, OV_COLLECTION, OV_EVENTS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt,ovICalLine,ovInstants,ovFriendPairs,ovSections,ovQuizRoute,ovVisitOptions,OV_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_LENSES,OV_WALKS,OV_FOOT})',{TextEncoder});
 
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s))
@@ -162,7 +162,14 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
   for(const w of works){
     const {id,collection:m,show:x}=w;
     identity(w);
-    assert(!w.sale&&!w.hammerId&&!w.pilot&&m&&buildings.has(m.venueId),id+' collection venue');
+    assert(!w.sale&&!w.hammerId&&!w.pilot&&m,id+' museum record');
+    if('institutionId' in m){
+      assert(!('venueId' in m)&&typeof m.institutionId==='string'&&Object.hasOwn(OV_COLLECTION_OWNERS,m.institutionId),id+' owner scope');
+      const owner=OV_COLLECTION_OWNERS[m.institutionId];
+      bilingual(owner.name,id);checkCity(owner.city,places);institutional(owner.url,museumHosts,true);
+      assert(link(m.url)===owner.catalogueHost&&nonempty(m.inventory),id+' collection owner evidence');
+      assert(x===null||x?.venueId&&buildings.has(x.venueId)&&!x.permanent&&!x.galleryAsOf,id+' venue evidence missing');
+    }else assert(buildings.has(m.venueId),id+' collection venue');
     assert([w.artist,w.artistRu,w.year,w.title,w.titleRu].every(nonempty),id+' identity');
     [w.medium,w.note,m.provenance].forEach(pair=>bilingual(pair,id));
     if(w.image)checkImage(w.image);
@@ -171,7 +178,8 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     unique(objects,[w.artist,w.title,w.year,w.size].join('|').toLowerCase(),'object');
     if(m.inventory!==undefined){
       assert(nonempty(m.inventory),id+' inventory');
-      unique(objects,m.venueId+'/'+m.inventory,'inventory');
+      const issuer=m.venueId?.startsWith('msk-tretyakov-')?'tretyakov':m.institutionId||m.venueId;
+      unique(objects,issuer+'/'+m.inventory,'inventory');
     }
     if(w.comparisonUrl!==undefined)institutional(w.comparisonUrl);
     institutional(m.url);
@@ -362,4 +370,4 @@ if (require.main === module) {
   console.log('ON VIEW · '+ON_VIEW.length+' lots, '+OV_COLLECTION.length+' collection records, '+OV_EVENTS.length+' events, '+OV_VENUES.length+' venues checked');
 }
 module.exports = {validateListingQuestions,ovFriendPairs,ovSections,ovQuizRoute,ovVisitOptions,validatePeople,ovICalLine,ovInstants,validatePaths,validateWalks,validateMuseums,validate,ovDimensions,ovStatusAt,ovVenueDay,
-  ...structuredClone({ON_VIEW,ON_VIEW_PILOT,ON_VIEW_PLACES,OV_VENUES,OV_COLLECTION,OV_EVENTS,OV_PEOPLE,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_PATHS,OV_LENSES,OV_WALKS,OV_FOOT})};
+  ...structuredClone({ON_VIEW,ON_VIEW_PILOT,ON_VIEW_PLACES,OV_VENUES,OV_COLLECTION_OWNERS,OV_COLLECTION,OV_EVENTS,OV_PEOPLE,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_PATHS,OV_LENSES,OV_WALKS,OV_FOOT})};

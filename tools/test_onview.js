@@ -530,3 +530,19 @@ test('the Serovs of 1903 have the same dimensions and different museum identitie
     assert(record.show.extraUrl.includes('/vtours/petrov-vodkin/items/'));
   }
 });
+
+test('institution records carry an inventory, without assigning a street address or claiming a display',()=>{
+  const get=data=>data.works.find(w=>w.id==='ru-aivazovsky-rainbow');
+  const entries=works.filter(w=>w.collection.institutionId==='tretyakov');
+  assert(entries.length>=19);
+  const {collection:m,show}=get({works});
+  assert.equal(m.inventory,'801');
+  assert.equal(show,null);
+  assert(!('venueId' in m));
+  assert.equal(works.find(w=>w.id==='ru-shishkin-rye').collection.venueId,'msk-tretyakov-lavrushinsky');
+  for(const change of [{institutionId:'constructor'},{institutionId:'unknown'},{inventory:undefined},{inventory:'837'},
+    {venueId:'msk-tretyakov-lavrushinsky'},{url:'https://pushkinmuseum.art/collection/801'}]){
+    rejectMutation(data=>Object.assign(get(data).collection,change));
+  }
+  rejectMutation(data=>get(data).show=data.works.find(w=>w.show?.permanent).show);
+});
