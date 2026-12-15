@@ -14,6 +14,8 @@ async function audit(){
     const context=await browser.newContext({reducedMotion:'reduce',colorScheme:'light',viewport:{width:390,height:844}});
     const p=await context.newPage();
     p.setDefaultTimeout(8000);
+    // Keep short action deadlines, but allow the full static bundle to load during parallel audits.
+    p.setDefaultNavigationTimeout(30000);
     p.on('pageerror',e=>errors.push(e.message));
     p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
     await p.addInitScript(()=>{

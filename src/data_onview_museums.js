@@ -44678,7 +44678,12 @@ const OV_EVENTS=[
     "from": "2026-12-09",
     "to": "2026-12-09",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2026-12-09": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-melnikov-building",
@@ -44702,7 +44707,12 @@ const OV_EVENTS=[
     "from": "2026-12-15",
     "to": "2026-12-15",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2026-12-15": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-melnikov-restoration",
@@ -44726,7 +44736,12 @@ const OV_EVENTS=[
     "from": "2026-12-22",
     "to": "2026-12-22",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2026-12-22": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-vitberg-lodges",
@@ -44750,7 +44765,12 @@ const OV_EVENTS=[
     "from": "2026-12-19",
     "to": "2026-12-19",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2026-12-19": [
+        "16:00"
+      ]
+    }
   },
   {
     "id": "msk-vitberg-herzen",
@@ -44774,7 +44794,12 @@ const OV_EVENTS=[
     "from": "2027-01-19",
     "to": "2027-01-19",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2027-01-19": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-zotov-bread",
@@ -46603,7 +46628,12 @@ const OV_EVENTS=[
     "from": "2026-11-19",
     "to": "2026-11-19",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2026-11-19": [
+        "19:00"
+      ]
+    }
   },
   {
     "id": "msk-vitberg-fire",
@@ -46627,7 +46657,12 @@ const OV_EVENTS=[
     "from": "2026-11-29",
     "to": "2026-11-29",
     "checked": "2026-12-15",
-    "workIds": []
+    "workIds": [],
+    "starts": {
+      "2026-11-29": [
+        "17:00"
+      ]
+    }
   },
   {
     "id": "spb-harley",
@@ -48613,7 +48648,13 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-02-15": [
+        "13:00",
+        "19:00"
+      ]
+    }
   },
   {
     "id": "spb-nutcracker-jacobson",
@@ -49279,7 +49320,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-11-07": [
+        "15:00"
+      ]
+    }
   },
   {
     "id": "spb-uncertainty",
@@ -49327,7 +49373,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-06-27": [
+        "16:00"
+      ]
+    }
   },
   {
     "id": "spb-second-skin",
@@ -51466,6 +51517,14 @@ const OV_EVENTS=[
       "2026-12-15": [
         "19:00"
       ]
+    },
+    "finishes": {
+      "2026-12-15": {
+        "19:00": {
+          "at": "20:30",
+          "url": "https://yeltsin.ru/affair/vstrecha-s-fotografom-aleksandrom-zabrinym/?id=56590"
+        }
+      }
     }
   },
   {
@@ -52282,7 +52341,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-12-20": [
+        "15:00"
+      ]
+    }
   },
   {
     "id": "srn-kuindzhi",
@@ -54471,6 +54535,14 @@ const OV_EVENTS=[
       "2026-12-19": [
         "15:00"
       ]
+    },
+    "finishes": {
+      "2026-12-19": {
+        "15:00": {
+          "at": "16:00",
+          "url": "https://museumperm.ru/event/4223"
+        }
+      }
     }
   },
   {
@@ -54500,6 +54572,14 @@ const OV_EVENTS=[
       "2026-12-17": [
         "18:30"
       ]
+    },
+    "finishes": {
+      "2026-12-17": {
+        "18:30": {
+          "at": "20:00",
+          "url": "https://museumperm.ru/event/4248"
+        }
+      }
     }
   },
   {
@@ -54846,7 +54926,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-09-29": [
+        "16:00"
+      ]
+    }
   },
   {
     "id": "venice-fucina",
@@ -54928,6 +55013,14 @@ const OV_EVENTS=[
       "2026-12-20": [
         "15:00"
       ]
+    },
+    "finishes": {
+      "2026-12-20": {
+        "15:00": {
+          "at": "16:30",
+          "url": "https://www.guggenheim-venice.it/en/whats-on/events/kids-day-20-12-2026/"
+        }
+      }
     }
   },
   {
@@ -54957,6 +55050,14 @@ const OV_EVENTS=[
       "2026-12-27": [
         "15:00"
       ]
+    },
+    "finishes": {
+      "2026-12-27": {
+        "15:00": {
+          "at": "16:30",
+          "url": "https://www.guggenheim-venice.it/en/whats-on/events/kids-day-27-12-2026/"
+        }
+      }
     }
   },
   {
@@ -55465,6 +55566,14 @@ const OV_EVENTS=[
       "2027-01-23": [
         "18:00"
       ]
+    },
+    "finishes": {
+      "2027-01-23": {
+        "18:00": {
+          "at": "19:00",
+          "url": "https://www.soane.org/whats-on/twilight-tour-23-jan-2027"
+        }
+      }
     }
   },
   {
@@ -56518,6 +56627,20 @@ const OV_EVENTS=[
       "2026-12-27": [
         "17:00"
       ]
+    },
+    "finishes": {
+      "2026-12-20": {
+        "17:00": {
+          "at": "19:00",
+          "url": "https://yeltsin.ru/affair/pod-kupolom-muzeya-masterskaya-novogodnej-igrushki/?id=56584"
+        }
+      },
+      "2026-12-27": {
+        "17:00": {
+          "at": "19:00",
+          "url": "https://yeltsin.ru/affair/pod-kupolom-muzeya-masterskaya-novogodnej-igrushki/?id=56584"
+        }
+      }
     }
   },
   {
@@ -56566,7 +56689,12 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "starts": {
+      "2026-10-10": [
+        "13:00"
+      ]
+    }
   },
   {
     "id": "spb-erarta-schatz",

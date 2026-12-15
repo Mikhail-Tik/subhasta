@@ -10,13 +10,19 @@ const {OV_EVENTS,ovDayWalk:choose,ovDayStarts:starts,ovDecode,ovEncode,ovWalkArr
   vm.runInContext('({OV_EVENTS,ovDayWalk,ovDayStarts,ovDecode,ovEncode,ovWalkArrivals,ovDays,ovSlotText,ovDate})',site);
 const now=new Date('2026-11-01T00:00Z');
 test('every published start retains its event, civil date, session and independent rendezvous',t=>{
+  // Exercise each record as it would have appeared on the previous day.
+  // Archived sessions still need coverage, but remain unavailable to book today.
   let total=0,multiple=0,end=0;
+  const reference=site.NOW;
+  t.after(()=>{site.NOW=reference;});
   for(const e of OV_EVENTS)for(const [day,times] of Object.entries(e.starts||{})){
-    assert.deepEqual(starts(e,day),times);
+    const before=new Date(Date.parse(day)-86400000);
+    site.NOW=before.toISOString().slice(0,10);
+    assert.deepEqual(starts(e,day),times,e.id+' '+day);
     if(times.length>1)multiple++;
     for(const at of times){
       const time=at==='08:37'?'09:16':'08:37';
-      const result=choose(e,day,at,time,now);
+      const result=choose(e,day,at,time,before);
       assert.ok(result.plan,e.id+' '+day+' '+result.error);
       const code=ovEncode(result.plan);
       const p=ovDecode(code);
@@ -35,10 +41,13 @@ test('every published start retains its event, civil date, session and independe
       total++;
     }
   }
-  assert(total>=675&&multiple>=47&&end>=143);
+  assert(total>=689&&multiple>=48&&end>=151);
   t.diagnostic(total+' starts, '+multiple+' multiple-session days, '+end+' finishes');
 });
 test('no guessed time or silent substitution for a late meeting',()=>{
+  const archived=OV_EVENTS.find(x=>x.id==='spb-fokine');
+  assert.equal(starts(archived,'2026-02-15'),undefined);
+  assert(choose(archived,'2026-02-15','13:00','12:40',now).error);
   const e=OV_EVENTS.find(x=>x.id==='tul-prince'),day='2026-12-26';
   for(const [d,s,time] of [[day,'','10:40'],[day,'11:00',''],[day,'11:00','25:02'],[day,'12:00','10:40'],
     ['2026-12-28','11:00','10:40'],['2027-01-05','11:00','10:40']]){

@@ -1530,3 +1530,14 @@ test('Met floor records, dated prints and unlocated Tate holdings are distinct',
 require('./test_onview_next');
 require('./test_onview_archive');
 require('./test_onview_collectors');
+
+test('published hours for architectural lectures, ballets and timed tours',()=>{
+  const item=id=>events.find(e=>e.id===id);
+  assert.deepEqual(item('spb-fokine').starts['2026-02-15'],['13:00','19:00']);
+  assert.deepEqual(item('msk-vitberg-herzen').starts['2027-01-19'],['19:00']);
+  assert.deepEqual(item('msk-melnikov-building').starts['2026-12-15'],['19:00']);
+  assert.equal(item('london-soane-twilight').finishes['2027-01-23']['18:00'].at,'19:00');
+  for(const day of ['2026-12-20','2026-12-27']){
+    assert.equal(item('ekb-under-the-dome').finishes[day]['17:00'].at,'19:00');
+  }
+});
