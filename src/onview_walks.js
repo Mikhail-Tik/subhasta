@@ -190,6 +190,15 @@ function ovSubject(p){
   return '';
 }
 /** @param {OnViewPlan} p */
+function ovPlanNotices(p){
+  if(!p.when)return [];
+  const event=ovEventIndex.get(p.subject);
+  return p.stops.map(ovVenue).flatMap(v=>{
+    const note=ovClosure(v,p.when.slice(0,10),event);
+    return note?[ovVenueName(v)+' · '+note.text]:[];
+  });
+}
+/** @param {OnViewPlan} p */
 function ovInviteText(p){
   const v=ovVenue(p.stops[0]),t=ovText;
   const link=location.origin+location.pathname+'#onview/join/'+ovEncode({...p,copyId:undefined});
@@ -198,7 +207,7 @@ function ovInviteText(p){
     t(' · Проверьте сеанс. В этот день он не подтверждён.',' · Check the schedule. The session is unconfirmed.'):''):
     work?t('Тема прогулки, без гарантии показа','Walk theme, display not guaranteed')+' · '+ovArtist(work)+' · '+ovTitle(work):'';
   return {title:'ON VIEW · '+ovWalkTitle(p),text:[context,ovCity(v.city)+' · '+ovTime(p)+(p.when?' · '+OV_TIME_ZONES[v.city]:''),t(...v.address),p.stops.map(id=>ovVenueName(ovVenue(id))).join(' → '),...p.stops.map(ovVenue).flatMap(x=>x.outdoorStop?[ovVenueName(x)+' · '+t(...x.outdoorStop)]:[]),
-    ...p.stops.filter(id=>p.when&&ovClosedDays.get(id)?.has(p.when.slice(0,10))).map(id=>ovVenueName(ovVenue(id))+t(' · По расписанию выходной.',' · Scheduled closure.')),ovDistance(p)+' · '+t('до ','up to ')+p.capacity+t(' человек',' people'),t('Подтверди участие ответом в чат.','Reply in the chat to confirm.')].filter(Boolean).join('\n'),url:link};
+    ...ovPlanNotices(p),ovDistance(p)+' · '+t('до ','up to ')+p.capacity+t(' человек',' people'),t('Подтверди участие ответом в чат.','Reply in the chat to confirm.')].filter(Boolean).join('\n'),url:link};
 }
 // Volunteering is an unsent draft, specific to one invitation object.
 // It is separate from earned marks and never goes in a URL or storage.
@@ -313,7 +322,7 @@ function ovWalkView(el,p){
         <ol>${stops.map((id,i)=>{
           const v=ovVenue(id),name=ovVenueName(v);
           return `<li><b>0${i+1}</b><div>${ovSource(v.url,name+' →')}<small>${esc(t(...v.address))}</small>
-          ${p.when?ovVisitWarning(v,visit):''}
+          ${p.when?ovVisitWarning(v,visit,ovEventIndex.get(p.subject)):''}
           ${v.outdoorStop?`<small>${esc(t(...v.outdoorStop))}</small>`:''}
           ${i<legs.length?`<span class="ow-transfer">↓ ${ovLeg(legs[i])}</span>`:''}</div>
           ${join?'':`<div class="ow-edit">${i?btn('up','↑',`data-i="${i}" aria-label="${t('Поднять','Move up')} · ${esc(name)}"`):''}
@@ -581,7 +590,7 @@ function ovCalendarFile(p){
     'BEGIN:VEVENT','UID:'+start+'-'+p.stops.join('.')+'-'+p.subject+'@onview.subhasta',
     'DTSTAMP:'+date,'DTSTART:'+start,'SUMMARY:'+value(invite.title),
     'LOCATION:'+value([ovVenueName(first),ovText(...first.address),ovCity(first.city)].join(', ')),
-    'DESCRIPTION:'+value([first.outdoorStop?ovText(...first.outdoorStop):ovText('Встреча у входа','Meet at the entrance'),ovTime(p),ovCity(first.city),invite.url].join('\n')),
+    'DESCRIPTION:'+value([first.outdoorStop?ovText(...first.outdoorStop):ovText('Встреча у входа','Meet at the entrance'),ovTime(p),ovCity(first.city),...ovPlanNotices(p),invite.url].join('\n')),
     'URL:'+invite.url,'END:VEVENT','END:VCALENDAR'];
   const blob=new Blob([lines.map(ovICalLine).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'});
   const anchor=document.createElement('a');

@@ -294,7 +294,7 @@ function ovFieldView(el){
     panel.innerHTML=`<article data-venue-id="${bridge.venueId}" data-route-id="${bridge.routeId}" data-lens-id="${bridge.lensId}" data-lat="${bridge.lat}" data-lon="${bridge.lon}">
       <div class="ow-row"><span>${esc(ovCity(v.city))}</span><span>${bridge.lat.toFixed(5)}° · ${bridge.lon.toFixed(5)}°</span></div>
       <h2>${esc(ovVenueName(v))}</h2>${ovSource(v.url,t(...v.address)+' →')}
-      ${ovVisitWarning(v,p.when.slice(0,10)||ovDays.get(v.city)||NOW)}
+      ${ovVisitWarning(v,p.when.slice(0,10)||ovDays.get(v.city)||NOW,ovEventIndex.get(s.eventId||p.subject))}
       ${v.outdoorStop?`<p>${esc(t(...v.outdoorStop))}</p>`:''}
       <div class="ol-links"><a href="#onview/${s.guest?'join':'walk'}/${ovEncode(p)}" >${s.route?t('К прогулке','Back to walk'):t('Собрать прогулку','Plan a walk')} →</a>
         <button disabled>${t('На улицу 1:1 · Chrono · скоро','Street 1:1 · Chrono · soon')}</button>

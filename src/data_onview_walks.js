@@ -349,7 +349,7 @@ const ovClosedDays=new Map(OV_VENUES.map(v=>[v.venueId,new Set(v.calendar?.close
 /** @param {OnViewEvent} e @param {string} day */
 function ovDayOff(e,day){
   return e.category==='exhibition'&&e.from<e.to&&!e.sessionDates&&day>=e.from&&day<=e.to&&
-    !!ovClosedDays.get(e.venueId)?.has(day);
+    (!!ovClosedDays.get(e.venueId)?.has(day)||!!e.calendar?.closedDates.includes(day));
 }
 /** @param {OnViewEvent} event @param {string} day */
 function ovOnDay(event,day){

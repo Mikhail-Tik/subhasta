@@ -435,6 +435,28 @@ async function audit(){
     await click('#ol-route a');
     await get('#ow-when').fill('2026-12-30T13:00');
     assert.equal(await get('.ow li .ov-day-off').count(),0);
+    await page.clock.setFixedTime(new Date('2026-12-15T10:00:00Z'));
+    await nav('walk/msk-pushkin-museum.msk-pushkin-gallery~art~4~2026-12-18T19:00~pushkin-pompadour','.ow li .ov-day-off');
+    assert.equal(await get('.ow li .ov-day-off').count(),1);
+    assert.match(await get('.ow li .ov-day-off').innerText(),/19:00/);
+    assert.match(await get('.ow li .ov-day-off a').getAttribute('href'),/11_12/);
+    await click('[data-ow=share]');
+    assert.match(await page.evaluate(()=>window.shared.text),/билету на концерт|concert ticket/);
+    const [holiday]=await Promise.all([page.waitForEvent('download'),click('[data-ow=ical]')]);
+    const invitation=fs.readFileSync(await holiday.path(),'utf8').replaceAll('\r\n ','');
+    assert.match(invitation,/билету на концерт|concert ticket/);
+    assert.match(invitation,/DTSTART:20261218T160000Z/);
+
+    await click('.ol-enter');
+    await page.waitForSelector('#ol-place .ov-day-off');
+    assert.match(await get('#ol-place .ov-day-off').innerText(),/19:00/);
+    await click('#ol-route a');
+    await get('#ow-when').fill('2027-01-04T12:00');
+    assert.equal(await get('.ow li .ov-day-off').count(),0);
+    await nav('walk/spb-sheremetev-palace.spb-bdt-fontanka~art~4~2027-01-04T12:00~spb-dmitriev','.ow li .ov-day-off');
+    assert.match(await get('.ow li .ov-day-off').innerText(),/выставка закрыта|exhibition is closed/);
+    await nav('walk/spb-sheremetev-palace.spb-bdt-fontanka~art~4~2027-01-04T12:00~','#ow-start');
+    assert.equal(await get('.ow li .ov-day-off').count(),0);
     assert.deepEqual(errors,[]);
     console.log('PASS · walk builder, reload, invite and RSVP, invalid hash, event and work entry, axe, '+samples+' layouts');
   }finally{await browser.close();}

@@ -505,5 +505,5 @@
   .op-list-link{display:block;width:100%;margin:16px 0 8px;font:15px/1.4 var(--ui)}
 }
 
-#v-onview .ov-day-off{display:block;margin-block:8px;font:14px/1.45 var(--ui);color:var(--gilt)}
-#v-onview :is(#ov-feature,.ol) .ov-day-off{color:var(--ov-brass)}
+#v-onview .ov-day-off{display:block;margin-block:8px;font:14px/1.45 var(--ui);color:var(--ink2)}
+#v-onview #ov-feature .ov-day-off{color:var(--ov-brass)}

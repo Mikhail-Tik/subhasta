@@ -254,7 +254,17 @@ const OV_VENUES=[
       "art",
       "books",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28",
+        "2027-01-01"
+      ],
+      "url": "https://pushkinmuseum.art/news/archive/2026/12_/new_year/index.php?lang=ru"
+    }
   },
   {
     "venueId": "msk-pushkin-museum",
@@ -273,7 +283,28 @@ const OV_VENUES=[
     "lensIds": [
       "art",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-28",
+        "2027-01-01"
+      ],
+      "url": "https://pushkinmuseum.art/news/archive/2026/12_/new_year/index.php?lang=ru",
+      "exceptions": [
+        {
+          "day": "2026-12-18",
+          "url": "https://pushkinmuseum.art/news/archive/2026/12_/11_12/index.php?lang=ru",
+          "note": [
+            "Главное здание закрыто для обычного посещения. С 19:00 вход только по билету на концерт «Война буффонов». Он даёт доступ к выставке «Маркиза де Помпадур».",
+            "The main building is closed for general visits. From 19:00 only concert ticket holders may enter. Their ticket includes the Madame de Pompadour exhibition."
+          ]
+        }
+      ]
+    }
   },
   {
     "venueId": "spb-hermitage-general-staff",
@@ -1181,7 +1212,23 @@ const OV_VENUES=[
       "art",
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-15",
+        "2026-12-22",
+        "2026-12-25",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-05",
+        "2027-01-07"
+      ],
+      "url": "https://theatremuseum.ru/filial/sheremetevskiy_dvorec_muzey_muzyki"
+    }
   },
   {
     "venueId": "spb-rimsky-korsakov",
@@ -1200,7 +1247,26 @@ const OV_VENUES=[
     "lensIds": [
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-15",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07",
+        "2027-01-08"
+      ],
+      "url": "https://theatremuseum.ru/filial/memorialnyy_muzey_kvartira_rimskogo_korsakova"
+    }
   },
   {
     "venueId": "spb-myth-gallery",
@@ -1981,7 +2047,30 @@ const OV_VENUES=[
     "lensIds": [
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-15",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07",
+        "2027-01-08",
+        "2027-01-09",
+        "2027-01-10"
+      ],
+      "url": "https://pushkinmuseum.art/news/archive/2026/12_/new_year/index.php?lang=ru"
+    }
   },
   {
     "venueId": "spb-akhmatova",
@@ -35516,7 +35605,17 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28",
+        "2027-01-04"
+      ],
+      "url": "https://theatremuseum.ru/exposition/dmitriev"
+    }
   },
   {
     "id": "spb-music-collection",

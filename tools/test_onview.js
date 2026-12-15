@@ -414,3 +414,21 @@ test('winter closures and exceptional Tuesdays are bounded by the published prog
   assert(has('venice-rezzonico','venice-rubelli','2026-12-25'));
   rejectMutation(d=>{d.venues.find(v=>v.calendar).calendar.closedDates.push('2030-01-01');});
 });
+
+test('general admission, exhibition-only closures and dated tours have different scopes',()=>{
+  const {ovVisitOptions,OV_VENUES}=require('./check_onview');
+  const listed=(venue,date)=>Array.from(ovVisitOptions(venue,date),e=>e.id);
+  assert(!listed('msk-pushkin-museum','2026-12-18').includes('pushkin-pompadour'));
+  assert(listed('msk-pushkin-gallery','2026-12-18').includes('pushkin-fayet'));
+  assert(listed('msk-pushkin-museum','2027-01-04').includes('pushkin-japonism'));
+  assert.equal(listed('msk-pushkin-richter','2027-01-04').length,0);
+  const palace='spb-sheremetev-palace';
+  assert(listed(palace,'2026-12-18').includes('spb-dmitriev-walk'));
+  for(const day of ['2026-12-21','2026-12-28','2027-01-04']){
+    assert(!OV_VENUES.find(v=>v.venueId===palace).calendar.closedDates.includes(day));
+    assert(!listed(palace,day).includes('spb-dmitriev'));
+  }
+  assert(listed(palace,'2027-01-06').includes('spb-dmitriev'));
+  rejectMutation(d=>{d.events.find(e=>e.id==='spb-dmitriev').calendar.url='https://example.org/page';});
+  rejectMutation(d=>{d.venues.find(v=>v.calendar?.exceptions).calendar.exceptions[0].day='2027-01-10';});
+});

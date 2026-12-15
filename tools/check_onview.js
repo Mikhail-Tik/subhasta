@@ -118,6 +118,21 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
   function dates(o,id){
     assert(isDay(o.from)&&isDay(o.to)&&o.from<=o.to,id+' invalid date range');
   }
+  function calendar(schedule,key){
+    const {checked,through,closedDates,exceptions,url}=schedule;
+    assert(isDay(checked)&&isDay(through)&&checked<=new Date().toISOString().slice(0,10)&&through>=checked,key+' schedule window');
+    assert(Array.isArray(closedDates)&&closedDates.length&&closedDates.every((day,i)=>
+      isDay(day)&&day>=checked&&day<=through&&(!i||day>closedDates[i-1])),key+' closure dates');
+    if(url!==undefined)institutional(url,programmeHosts);
+    if(exceptions!==undefined){
+      assert(Array.isArray(exceptions)&&new Set(exceptions.map(x=>x.day)).size===exceptions.length,key+' duplicate exceptions');
+      for(const entry of exceptions){
+        assert(closedDates.includes(entry.day),key+' exception outside closure');
+        institutional(entry.url,programmeHosts);
+        bilingual(entry.note,key);
+      }
+    }
+  }
   for(const v of venues){
     const key=v.venueId;
     assert(nonempty(key)&&/^[a-z0-9-]+$/.test(key)&&!buildings.has(key),'invalid or duplicate venue ID');
@@ -128,12 +143,7 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     const [lon,lat]=places[v.city].ll;
     assert(Number.isFinite(v.lon)&&Number.isFinite(v.lat)&&Math.abs(v.lat)<=90&&Math.abs(v.lon)<=180
       &&Math.hypot((v.lon-lon)*Math.cos(lat*Math.PI/180),v.lat-lat)<.55,key+' invalid building coordinates');
-    if(v.calendar!==undefined){
-      const {checked,through,closedDates}=v.calendar;
-      assert(isDay(checked)&&isDay(through)&&checked<=new Date().toISOString().slice(0,10)&&through>=checked,key+' schedule window');
-      assert(Array.isArray(closedDates)&&closedDates.length&&closedDates.every((day,i)=>
-        isDay(day)&&day>=checked&&day<=through&&(!i||day>closedDates[i-1])),key+' closure dates');
-    }
+    if(v.calendar!==undefined)calendar(v.calendar,key);
     if(v.outdoorStop!==undefined)bilingual(v.outdoorStop,key);
     bilingual(v.name,key);bilingual(v.address,key);institutional(v.url,programmeHosts,true);
     buildings.set(key,v);
@@ -193,6 +203,11 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     assert(!['lat','lon','address','city'].some(k=>k in e),e.id+' use the venue address');
     assert(['exhibition','premiere','date','lecture','auction','performance','concert','tour','workshop'].includes(e.category),e.id+' event category');
     bilingual(e.title,e.id);dates(e,e.id);
+    if(e.calendar!==undefined){
+      calendar(e.calendar,e.id);
+      assert(e.category==='exhibition'&&!e.bySchedule&&!e.sessionDates&&e.calendar.url&&
+        !e.calendar.exceptions&&e.from<e.to&&e.calendar.closedDates.every(d=>d>=e.from&&d<=e.to),e.id+' invalid exhibition schedule');
+    }
     if(e.bySchedule!==undefined)assert(e.bySchedule===true&&!e.sessionDates,e.id+' schedule');
     if(e.sessionDates!==undefined){
       const days=e.sessionDates;

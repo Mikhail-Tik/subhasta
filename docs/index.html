@@ -3578,8 +3578,8 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
   .op-list-link{display:block;width:100%;margin:16px 0 8px;font:15px/1.4 var(--ui)}
 }
 
-#v-onview .ov-day-off{display:block;margin-block:8px;font:14px/1.45 var(--ui);color:var(--gilt)}
-#v-onview :is(#ov-feature,.ol) .ov-day-off{color:var(--ov-brass)}
+#v-onview .ov-day-off{display:block;margin-block:8px;font:14px/1.45 var(--ui);color:var(--ink2)}
+#v-onview #ov-feature .ov-day-off{color:var(--ov-brass)}
 
 /* The School · ON VIEW document exercise */
 :is(#sc-onview,#sc-onview-ru){
@@ -9777,7 +9777,17 @@ const OV_VENUES=[
       "art",
       "books",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28",
+        "2027-01-01"
+      ],
+      "url": "https://pushkinmuseum.art/news/archive/2026/12_/new_year/index.php?lang=ru"
+    }
   },
   {
     "venueId": "msk-pushkin-museum",
@@ -9796,7 +9806,28 @@ const OV_VENUES=[
     "lensIds": [
       "art",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-28",
+        "2027-01-01"
+      ],
+      "url": "https://pushkinmuseum.art/news/archive/2026/12_/new_year/index.php?lang=ru",
+      "exceptions": [
+        {
+          "day": "2026-12-18",
+          "url": "https://pushkinmuseum.art/news/archive/2026/12_/11_12/index.php?lang=ru",
+          "note": [
+            "Главное здание закрыто для обычного посещения. С 19:00 вход только по билету на концерт «Война буффонов». Он даёт доступ к выставке «Маркиза де Помпадур».",
+            "The main building is closed for general visits. From 19:00 only concert ticket holders may enter. Their ticket includes the Madame de Pompadour exhibition."
+          ]
+        }
+      ]
+    }
   },
   {
     "venueId": "spb-hermitage-general-staff",
@@ -10704,7 +10735,23 @@ const OV_VENUES=[
       "art",
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-15",
+        "2026-12-22",
+        "2026-12-25",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-05",
+        "2027-01-07"
+      ],
+      "url": "https://theatremuseum.ru/filial/sheremetevskiy_dvorec_muzey_muzyki"
+    }
   },
   {
     "venueId": "spb-rimsky-korsakov",
@@ -10723,7 +10770,26 @@ const OV_VENUES=[
     "lensIds": [
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-15",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07",
+        "2027-01-08"
+      ],
+      "url": "https://theatremuseum.ru/filial/memorialnyy_muzey_kvartira_rimskogo_korsakova"
+    }
   },
   {
     "venueId": "spb-myth-gallery",
@@ -11504,7 +11570,30 @@ const OV_VENUES=[
     "lensIds": [
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-15",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07",
+        "2027-01-08",
+        "2027-01-09",
+        "2027-01-10"
+      ],
+      "url": "https://pushkinmuseum.art/news/archive/2026/12_/new_year/index.php?lang=ru"
+    }
   },
   {
     "venueId": "spb-akhmatova",
@@ -45039,7 +45128,17 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28",
+        "2027-01-04"
+      ],
+      "url": "https://theatremuseum.ru/exposition/dmitriev"
+    }
   },
   {
     "id": "spb-music-collection",
@@ -52875,7 +52974,7 @@ const ovClosedDays=new Map(OV_VENUES.map(v=>[v.venueId,new Set(v.calendar?.close
 /** @param {OnViewEvent} e @param {string} day */
 function ovDayOff(e,day){
   return e.category==='exhibition'&&e.from<e.to&&!e.sessionDates&&day>=e.from&&day<=e.to&&
-    !!ovClosedDays.get(e.venueId)?.has(day);
+    (!!ovClosedDays.get(e.venueId)?.has(day)||!!e.calendar?.closedDates.includes(day));
 }
 /** @param {OnViewEvent} event @param {string} day */
 function ovOnDay(event,day){
@@ -61560,17 +61659,28 @@ function ovPeriod(event){
   if(event.from===event.to)return ovDate(event.from);
   return ovDate(event.from,event.from.slice(0,4)===event.to.slice(0,4))+' — '+ovDate(event.to);
 }
-/** @param {OnViewVenue} v @param {string} day */
-function ovVisitWarning(v,day){
-  if(!ovClosedDays.get(v.venueId)?.has(day))return '';
-  return `<small class="ov-day-off">${ovDate(day)} · ${ovText('По расписанию выходной.','Scheduled closure.')} ${ovSource(v.url,ovText('Часы работы →','Opening hours →'))}</small>`;
+/** @param {OnViewVenue} v @param {string} day @param {OnViewEvent} [event] */
+function ovClosure(v,day,event){
+  const t=ovText;
+  if(ovClosedDays.get(v.venueId)?.has(day)){
+    const special=v.calendar?.exceptions?.find(x=>x.day===day);
+    return special?{text:t(...special.note),url:special.url}:
+      {text:t('По расписанию выходной.','Scheduled closure.'),url:v.calendar?.url||v.url};
+  }
+  if(event?.venueId===v.venueId&&event.calendar?.closedDates.includes(day))
+    return {text:t('В этот день выставка закрыта. У других залов своё расписание.','This exhibition is closed on this date. Other galleries have separate hours.'),url:event.calendar.url||event.url};
+}
+/** @param {OnViewVenue} v @param {string} day @param {OnViewEvent} [event] */
+function ovVisitWarning(v,day,event){
+  const note=ovClosure(v,day,event);
+  return note?`<small class="ov-day-off">${ovDate(day)} · ${esc(note.text)} ${ovSource(note.url,ovText('Часы работы →','Opening hours →'))}</small>`:'';
 }
 const ovOpeningCaveat=()=>ovText('Указан период выставки. Проверьте часы работы и выходные у организатора.','Dates show the exhibition period. Check opening hours and closure days with the organiser.');
 /** @param {OnViewEvent} event */
 function ovEventLabel(event){
   const status=ovEventStatus(event);
   const closed=status==='scheduled'&&ovDayOff(event,ovDays.get(ovOrigin(event))||NOW);
-  const label=closed?ovText('Сегодня выходной','Closed today'):status==='scheduled'?ovText('По расписанию','Selected dates'):status==='current'?ovText('Идёт сейчас','On now'):status==='upcoming'?ovText('Впереди','Coming up'):ovText('Архив','Archive');
+  const label=closed?ovText('Нет обычного входа','No general admission'):status==='scheduled'?ovText('По расписанию','Selected dates'):status==='current'?ovText('Идёт сейчас','On now'):status==='upcoming'?ovText('Впереди','Coming up'):ovText('Архив','Archive');
   return `<span class="ov-badge ${status}">${label}</span>`;
 }
 /** @param {OnViewVenue} v */
@@ -61806,7 +61916,7 @@ function ovCalendar(el){
       <a class="ov-event-lens" href="#${ovEventLens(e)}">City Lens · ${t('Показать площадку','Show venue')} →</a>
       ${ovExtendWalk(v.venueId,e.id)}
       ${e.description.map(par=>`<p class="ov-blurb">${esc(t(...par))}</p>`).join('')}
-      ${ovDayOff(e,diary.day||ovDays.get(v.city)||NOW)?ovVisitWarning(v,diary.day||ovDays.get(v.city)||NOW):''}
+      ${ovDayOff(e,diary.day||ovDays.get(v.city)||NOW)?ovVisitWarning(v,diary.day||ovDays.get(v.city)||NOW,e):''}
       ${e.category==='exhibition'&&ovEventStatus(e)!=='ended'?`<p class="ov-history-note">${ovOpeningCaveat()}</p>`:''}
       ${e.sourceKind?`<p class="ov-history-note">${t('Сверка по разделу Exhibition History в карточке каждой работы. Отдельной страницы этой выставки в нашей подборке нет.','Verified against the Exhibition History section of each object record. This edition has no separate exhibition page.')}</p>`:''}
       ${e.workIds.length?`<details class="ov-artlist"><summary>${t('Связанные работы','Related works')} · ${e.workIds.length}</summary>${ovConnections(e)}</details>`:''}
@@ -62593,6 +62703,15 @@ function ovSubject(p){
   return '';
 }
 /** @param {OnViewPlan} p */
+function ovPlanNotices(p){
+  if(!p.when)return [];
+  const event=ovEventIndex.get(p.subject);
+  return p.stops.map(ovVenue).flatMap(v=>{
+    const note=ovClosure(v,p.when.slice(0,10),event);
+    return note?[ovVenueName(v)+' · '+note.text]:[];
+  });
+}
+/** @param {OnViewPlan} p */
 function ovInviteText(p){
   const v=ovVenue(p.stops[0]),t=ovText;
   const link=location.origin+location.pathname+'#onview/join/'+ovEncode({...p,copyId:undefined});
@@ -62601,7 +62720,7 @@ function ovInviteText(p){
     t(' · Проверьте сеанс. В этот день он не подтверждён.',' · Check the schedule. The session is unconfirmed.'):''):
     work?t('Тема прогулки, без гарантии показа','Walk theme, display not guaranteed')+' · '+ovArtist(work)+' · '+ovTitle(work):'';
   return {title:'ON VIEW · '+ovWalkTitle(p),text:[context,ovCity(v.city)+' · '+ovTime(p)+(p.when?' · '+OV_TIME_ZONES[v.city]:''),t(...v.address),p.stops.map(id=>ovVenueName(ovVenue(id))).join(' → '),...p.stops.map(ovVenue).flatMap(x=>x.outdoorStop?[ovVenueName(x)+' · '+t(...x.outdoorStop)]:[]),
-    ...p.stops.filter(id=>p.when&&ovClosedDays.get(id)?.has(p.when.slice(0,10))).map(id=>ovVenueName(ovVenue(id))+t(' · По расписанию выходной.',' · Scheduled closure.')),ovDistance(p)+' · '+t('до ','up to ')+p.capacity+t(' человек',' people'),t('Подтверди участие ответом в чат.','Reply in the chat to confirm.')].filter(Boolean).join('\n'),url:link};
+    ...ovPlanNotices(p),ovDistance(p)+' · '+t('до ','up to ')+p.capacity+t(' человек',' people'),t('Подтверди участие ответом в чат.','Reply in the chat to confirm.')].filter(Boolean).join('\n'),url:link};
 }
 // Volunteering is an unsent draft, specific to one invitation object.
 // It is separate from earned marks and never goes in a URL or storage.
@@ -62716,7 +62835,7 @@ function ovWalkView(el,p){
         <ol>${stops.map((id,i)=>{
           const v=ovVenue(id),name=ovVenueName(v);
           return `<li><b>0${i+1}</b><div>${ovSource(v.url,name+' →')}<small>${esc(t(...v.address))}</small>
-          ${p.when?ovVisitWarning(v,visit):''}
+          ${p.when?ovVisitWarning(v,visit,ovEventIndex.get(p.subject)):''}
           ${v.outdoorStop?`<small>${esc(t(...v.outdoorStop))}</small>`:''}
           ${i<legs.length?`<span class="ow-transfer">↓ ${ovLeg(legs[i])}</span>`:''}</div>
           ${join?'':`<div class="ow-edit">${i?btn('up','↑',`data-i="${i}" aria-label="${t('Поднять','Move up')} · ${esc(name)}"`):''}
@@ -62984,7 +63103,7 @@ function ovCalendarFile(p){
     'BEGIN:VEVENT','UID:'+start+'-'+p.stops.join('.')+'-'+p.subject+'@onview.subhasta',
     'DTSTAMP:'+date,'DTSTART:'+start,'SUMMARY:'+value(invite.title),
     'LOCATION:'+value([ovVenueName(first),ovText(...first.address),ovCity(first.city)].join(', ')),
-    'DESCRIPTION:'+value([first.outdoorStop?ovText(...first.outdoorStop):ovText('Встреча у входа','Meet at the entrance'),ovTime(p),ovCity(first.city),invite.url].join('\n')),
+    'DESCRIPTION:'+value([first.outdoorStop?ovText(...first.outdoorStop):ovText('Встреча у входа','Meet at the entrance'),ovTime(p),ovCity(first.city),...ovPlanNotices(p),invite.url].join('\n')),
     'URL:'+invite.url,'END:VEVENT','END:VCALENDAR'];
   const blob=new Blob([lines.map(ovICalLine).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'});
   const anchor=document.createElement('a');
@@ -63624,7 +63743,7 @@ function ovFieldView(el){
     panel.innerHTML=`<article data-venue-id="${bridge.venueId}" data-route-id="${bridge.routeId}" data-lens-id="${bridge.lensId}" data-lat="${bridge.lat}" data-lon="${bridge.lon}">
       <div class="ow-row"><span>${esc(ovCity(v.city))}</span><span>${bridge.lat.toFixed(5)}° · ${bridge.lon.toFixed(5)}°</span></div>
       <h2>${esc(ovVenueName(v))}</h2>${ovSource(v.url,t(...v.address)+' →')}
-      ${ovVisitWarning(v,p.when.slice(0,10)||ovDays.get(v.city)||NOW)}
+      ${ovVisitWarning(v,p.when.slice(0,10)||ovDays.get(v.city)||NOW,ovEventIndex.get(s.eventId||p.subject))}
       ${v.outdoorStop?`<p>${esc(t(...v.outdoorStop))}</p>`:''}
       <div class="ol-links"><a href="#onview/${s.guest?'join':'walk'}/${ovEncode(p)}" >${s.route?t('К прогулке','Back to walk'):t('Собрать прогулку','Plan a walk')} →</a>
         <button disabled>${t('На улицу 1:1 · Chrono · скоро','Street 1:1 · Chrono · soon')}</button>

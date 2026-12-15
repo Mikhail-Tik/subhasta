@@ -31,7 +31,10 @@ async function audit(){
     await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
     const instant=new Date();
     const now=e=>{
-      const day=ovVenueDay(OV_VENUES.find(v=>v.venueId===e.venueId).city,instant);
+      const venue=OV_VENUES.find(v=>v.venueId===e.venueId);
+      const day=ovVenueDay(venue.city,instant);
+      if(e.category==='exhibition'&&e.from!==e.to&&!e.sessionDates&&
+        [venue,e].some(item=>item.calendar?.closedDates.includes(day)))return false;
       return !e.bySchedule&&(!e.sessionDates||e.sessionDates.includes(day))&&ovStatusAt(e,day)==='current';
     };
     const domestic=OV_COLLECTION.filter(w=>['Moscow','Saint Petersburg'].includes(OV_VENUES.find(v=>v.venueId===w.collection.venueId).city)||['Moscow','Saint Petersburg'].includes(w.show?.city));
@@ -144,6 +147,12 @@ async function audit(){
     await page.selectOption('#ov-event-city','Moscow');
     await page.fill('#ov-event-day','2026-12-15');
     assert.equal(await find('[data-ov-programme="msk-ges2-masquerade"]').count(),0);
+    assert.equal(await find('[data-ov-programme="pushkin-neuhaus-richter-2026"]').count(),0);
+    await page.fill('#ov-event-day','2026-12-18');
+    assert.equal(await find('[data-ov-programme="pushkin-pompadour"]').count(),0);
+    assert.equal(await find('[data-ov-programme="pushkin-fayet"]').count(),1);
+    await page.fill('#ov-event-day','2027-01-04');
+    assert.equal(await find('[data-ov-programme="pushkin-pompadour"]').count(),1);
     await page.fill('#ov-event-day','2026-12-26');
     assert.equal(await find('[data-ov-programme="msk-ges2-masquerade"]').count(),1);
     await click('[data-ov-reset]');

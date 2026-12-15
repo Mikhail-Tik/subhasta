@@ -80,9 +80,16 @@ interface OnViewMuseum extends OnViewIdentity {
   }
 }
 type OnViewItem = OnViewWork | OnViewMuseum
+interface OnViewCalendar {
+  checked:string
+  through:string
+  closedDates:string[]
+  url?:string
+  exceptions?:{day:string,url:string,note:OnViewText}[]
+}
 interface OnViewVenue {
   outdoorStop?:OnViewText
-  calendar?:{checked:string,through:string,closedDates:string[]}
+  calendar?:OnViewCalendar
   lensIds?:string[]
   venueId:string
   city:string
@@ -93,6 +100,7 @@ interface OnViewVenue {
   url:string
 }
 interface OnViewEvent {
+  calendar?:OnViewCalendar
   sourceKind?:'exhibitionHistory'
   id:string
   venueId:string
