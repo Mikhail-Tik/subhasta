@@ -43158,20 +43158,30 @@ const OV_EVENTS=[
       "Starting on 1 January, I Promise…"
     ],
     "from": "2026-12-30",
-    "to": "2026-12-31",
+    "to": "2027-01-08",
     "url": "https://yeltsin.ru/affair/c-1-yanvarya-obeshayu-novogodnij-spektakl-dlya-vzroslyh/?id=56300",
     "description": [
       [
-        "Куликовы уже составили планы на новый год, когда в дверь постучал курьер. Екатерина Шихова поставила в кинозале комедию по пьесе Ольги Демидюк.",
+        "Куликовы уже составили планы на новый год, когда в дверь постучал курьер. Екатерина Шихова поставила в кинозале пьесу Ольги Демидюк.",
         "The Kulikovs have already made their resolutions when a courier knocks at the door. Ekaterina Shikhova directs Olga Demidyuk’s play in the cinema hall."
       ],
       [
-        "В афише спектакля для взрослых две декабрьские встречи. 30 декабря представление начнётся в 19:00, а 31 декабря в 15:00.",
-        "The adult production has two December performances. The first starts at 7 pm on 30 December, followed by a 3 pm matinee on New Year’s Eve."
+        "Для взрослых. 30 декабря, 2, 3, 6 и 7 января начало в 19:00. 31 декабря и 4 января в 15:00. 8 января в 19:00 спектакль покажут с переводом на русский жестовый язык.",
+        "For adults. The show starts at 7 pm on 30 December and 2, 3, 6 and 7 January, and at 3 pm on 31 December and 4 January. The 7 pm performance on 8 January has Russian Sign Language interpretation."
       ]
     ],
     "workIds": [],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "sessionDates": [
+      "2026-12-30",
+      "2026-12-31",
+      "2027-01-02",
+      "2027-01-03",
+      "2027-01-04",
+      "2027-01-06",
+      "2027-01-07",
+      "2027-01-08"
+    ]
   },
   {
     "id": "ekb-christmas",

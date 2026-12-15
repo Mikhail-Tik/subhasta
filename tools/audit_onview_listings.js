@@ -14,7 +14,7 @@ function samples(){
   const seen=new Set(),plans=[];
   for(let i=0;i<16;i++){
     const day=new Date(Date.UTC(2026,11,26+i)).toISOString().slice(0,10);
-    for(const city of ['Moscow','Saint Petersburg']){
+    for(const city of ['Moscow','Saint Petersburg','Kazan','Nizhny Novgorod','Perm','Yekaterinburg','Novosibirsk','Venice']){
       const pairs=new Set(OV_LENSES.flatMap(a=>OV_LENSES.flatMap(b=>
         ovFriendPairs(city,a.lensId,b.lensId,day,30,undefined,true).pairs.map(p=>p.stops.join('.')))));
       for(const pair of pairs){
@@ -95,7 +95,7 @@ async function audit(){
           await page.waitForSelector('[data-selected-event]');
         }
       }
-      assert(done.size>=93);total+=done.size;
+      assert(done.size>=125);total+=done.size;
       for(const e of OV_EVENTS.filter(item=>item.scheduleEntry)){
         await page.goto(base.replace('/walk/','/events/')+e.id);
         await page.waitForFunction(text=>document.querySelector('.ov-dated-listing [lang]')?.textContent===text,e.scheduleEntry.text);

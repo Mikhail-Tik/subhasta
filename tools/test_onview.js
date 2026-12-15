@@ -945,3 +945,33 @@ test('programme recommendations count the second venue on the local arrival day'
   assert(options.includes('msk-scriabin-candles')&&!options.includes('msk-berezovsky-pupils'));
   assert.equal(pair.coverage,2);
 });
+
+test('regional winter pairs have questions at both stops, including the eight Yeltsin Centre dates',()=>{
+  const {OV_QUIZZES,OV_EVENT_QUESTIONS,ovFriendPairs,ovVisitOptions}=require('./check_onview');
+  const covered=new Set([...Object.values(OV_QUIZZES).flat(),...OV_EVENT_QUESTIONS]
+    .filter(q=>!q.routeOnly&&q.events?.length===1&&!q.works.length).map(q=>q.events[0]));
+  const show=events.find(e=>e.id==='ekb-resolutions');
+  assert.equal(show.sessionDates.length,8);
+  assert(show.description[1][0].includes('8 января'));
+  for(const day of ['2027-01-01','2027-01-05','2027-01-09'])assert(!ovVisitOptions(show.venueId,day).some(e=>e.id===show.id));
+  let total=0,combinations=0;
+  for(let i=0;i<16;i++){
+    const day=new Date(Date.UTC(2026,11,26+i)).toISOString().slice(0,10);
+    for(const city of ['Kazan','Nizhny Novgorod','Perm','Yekaterinburg','Novosibirsk','Venice']){
+      const seen=new Set();
+      for(const a of OV_LENSES)for(const b of OV_LENSES){
+        for(const {stops,coverage} of ovFriendPairs(city,a.lensId,b.lensId,day,30,'',true).pairs){
+          if(coverage!==2)continue;
+          const key=stops.slice().sort().join('.');
+          if(seen.has(key))continue;
+          seen.add(key);
+          const [left,right]=stops.map(v=>ovVisitOptions(v,day));
+          for(const e of [...left,...right])assert(covered.has(e.id),day+' '+e.id);
+          total++;combinations+=left.length*right.length;
+        }
+      }
+    }
+    if(!i)assert(total>=23&&combinations>=59);
+  }
+  assert(total>=295&&combinations>=832);
+});
