@@ -273,6 +273,7 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
   }
 }
 function validateListingQuestions(questions=OV_EVENT_QUESTIONS){
+  const titles=[0,1].map(i=>new Set(Object.values(OV_QUIZZES).flat().map(q=>q.question[i].normalize('NFC').trim().toLowerCase())));
   const known=new Set(Object.values(OV_QUIZZES).flat().filter(q=>!q.works.length&&q.events?.length===1).map(q=>q.events[0]));
   for(const q of questions){
     const id=q.events?.[0];
@@ -282,6 +283,11 @@ function validateListingQuestions(questions=OV_EVENT_QUESTIONS){
     assert(Array.isArray(q.choices)&&q.choices.length===3&&Number.isInteger(q.correct)&&q.choices[q.correct],'listing question answer');
     assert([q.question,q.why,...q.choices].every(p=>Array.isArray(p)&&p.length===2&&p.every(nonempty))&&
       [0,1].every(i=>new Set(q.choices.map(p=>p[i])).size===3),'listing question text');
+    q.question.forEach((title,i)=>{
+      const key=title.normalize('NFC').trim().toLowerCase();
+      assert(!titles[i].has(key),'duplicate listing question');
+      titles[i].add(key);
+    });
   }
 }
 function validateWalks(routes=OV_WALKS,lenses=OV_LENSES,foot=OV_FOOT,quizzes=OV_QUIZZES){

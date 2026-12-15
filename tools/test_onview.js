@@ -510,6 +510,7 @@ test('a single listing question cannot borrow evidence or score from another sto
   check();
   assert(q.length>0);
   assert.throws(()=>check([q[0],q[0]]));
+  assert.throws(()=>check([q[0],{...q[1],question:[q[1].question[0],' '+q[0].question[1].toUpperCase()]}]));
   for(const patch of [{correct:4},{events:['missing']},{events:q[0].events.concat(q[1].events)},{works:['ru-benois-trianon']},{why:['why','']}]){
     assert.throws(()=>check([{...q[0],...patch}]));
   }
@@ -545,4 +546,26 @@ test('institution records carry an inventory, without assigning a street address
     rejectMutation(data=>Object.assign(get(data).collection,change));
   }
   rejectMutation(data=>get(data).show=data.works.find(w=>w.show?.permanent).show);
+});
+
+test('holiday walks with programmes at both stops have a question for each selection',()=>{
+  const {OV_LENSES,OV_QUIZZES,OV_EVENT_QUESTIONS,ovFriendPairs,ovVisitOptions}=require('./check_onview');
+  const covered=new Set([...Object.values(OV_QUIZZES).flat(),...OV_EVENT_QUESTIONS]
+    .filter(q=>q.events?.length===1&&!q.works.length).map(q=>q.events[0]));
+  let total=0;
+  for(let i=0;i<16;i++){
+    const day=new Date(Date.UTC(2026,11,26+i)).toISOString().slice(0,10);
+    for(const city of ['Moscow','Saint Petersburg']){
+      const pairs=new Set(OV_LENSES.flatMap(a=>OV_LENSES.flatMap(b=>
+        ovFriendPairs(city,a.lensId,b.lensId,day,30).pairs.map(p=>p.stops.join('.')))));
+      for(const pair of pairs){
+        const [left,right]=pair.split('.').map(id=>ovVisitOptions(id,day));
+        for(const a of left)for(const b of right){
+          total++;
+          assert(covered.has(a.id)&&covered.has(b.id),[day,a.id,b.id].join(' '));
+        }
+      }
+    }
+  }
+  assert(total>=1110);
 });

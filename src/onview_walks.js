@@ -515,7 +515,7 @@ function ovWalkView(el,p){
       <div>${lens.prompts.map((prompt,i)=>btn('task',`<span>0${i+1}</span>${esc(t(...prompt))}`,`data-i="${i}" aria-pressed="${done.has(String(i))}"`)).join('')}</div>
     </section>
     ${core&&core.stops.length<stops.length?`<p class="ow-note">${t('Вопросы и ответы сохранены для части маршрута «','Questions and answers follow the original walk “')}${esc(t(...core.title))}${t('».','”.')}</p>`:''}
-    ${quiz?ovQuizMarkup(quiz):ovEventQuestions(p)}
+    ${quiz?ovQuizMarkup(quiz):''}${ovEventQuestions(p)}
     ${saved.length?`<div class="ow-saved"><h3>${t('Мои прогулки','My walks')}</h3>${saved.map(s=>{
       const incoming=s.startsWith('join/');
       const a=/** @type {OnViewPlan} */(ovDecode(s.replace(/^join\//,'')));
@@ -576,7 +576,7 @@ function ovWalkView(el,p){
   }
   score();
   if(quiz)ovQuizBind(el,quiz,quizKey,fail,refresh);
-  else ovBindEventQuestions(el,fail);
+  ovBindEventQuestions(el,fail);
   if(!join){
     const routes=OV_WALKS.filter(r=>ovVenue(r.stops[0]).city===city).map(r=>{
       const plan=ovStart(r.routeId);
@@ -895,12 +895,14 @@ for(const q of [...Object.values(OV_QUIZZES).flat(),...OV_EVENT_QUESTIONS]){
 /** @param {OnViewPlan} plan @param {string} [only] */
 function ovEventQuestions(plan,only){
   const t=ovText;
+  const core=ovQuizRoute(plan.stops);
+  const existing=core?OV_QUIZZES[core.routeId]:undefined;
   const questions=plan.stops.map((id,i)=>{
     if(only&&only!==id)return '';
     const event=ovStopProgramme(plan,id);
     if(!event)return '';
     const q=/** @type {OnViewQuiz|undefined} */(ovEventQuestionIndex.get(event.id));
-    if(!q)return '';
+    if(!q||existing?.includes(q))return '';
     return `<div class="ow-question" data-check-event="${event.id}">
       <div><span class="ov-caption">0${i+1} · ${esc(ovVenueName(ovVenue(id)))}</span>
         <h4>${esc(t(...q.question))}</h4>
@@ -975,7 +977,7 @@ function ovQuizBind(el,quiz,key,fail,refresh){
   function show(){
     const answers=ovLocal(key);
     const score=quiz.filter((q,i)=>answers[i]===String(q.correct)).length;
-    $$('.ow-question',el).forEach(row=>{
+    $$('[data-question]',el).forEach(row=>{
       const i=Number(row.dataset.question),q=quiz[i],value=answers[i];
       const right=value===String(q.correct);
       $$('[data-answer]',row).forEach((b,j)=>{

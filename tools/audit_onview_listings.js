@@ -1,0 +1,91 @@
+'use strict';
+// Traverse the programmes offered to pairs of friends in the winter sample.
+// One row per programme in the UI even when the route also has a quiz.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const {server}=require('./audit_onview');
+const {OV_LENSES,OV_QUIZZES,OV_EVENT_QUESTIONS,OV_EVENTS,ovFriendPairs,ovVisitOptions}=require('./check_onview');
+const events=new Map(OV_EVENTS.map(e=>[e.id,e]));
+const questions=new Map([...Object.values(OV_QUIZZES).flat(),...OV_EVENT_QUESTIONS]
+  .filter(q=>q.events?.length===1&&!q.works.length).map(q=>[q.events[0],q]));
+function samples(){
+  const seen=new Set(),plans=[];
+  for(let i=0;i<16;i++){
+    const day=new Date(Date.UTC(2026,11,26+i)).toISOString().slice(0,10);
+    for(const city of ['Moscow','Saint Petersburg']){
+      const pairs=new Set(OV_LENSES.flatMap(a=>OV_LENSES.flatMap(b=>
+        ovFriendPairs(city,a.lensId,b.lensId,day,30).pairs.map(p=>p.stops.join('.')))));
+      for(const pair of pairs){
+        const [left,right]=pair.split('.').map(id=>ovVisitOptions(id,day));
+        for(const a of left)for(const b of right){
+          const ids=[a.id,b.id];
+          if(ids.every(id=>seen.has(id)))continue;
+          const code=pair+'~art~4~'+day+'T12:00~~p1:'+ids.join('.');
+          plans.push({code,ids});
+          ids.forEach(id=>seen.add(id));
+        }
+      }
+    }
+  }
+  return plans;
+}
+async function audit(){
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const base='http://127.0.0.1:'+server.address().port+'/index.html#onview/walk/';
+  const browser=await chromium.launch({executablePath:process.env.CHROME,headless:true});
+  const errors=[],plans=samples();
+  try{
+    const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+    page.setDefaultTimeout(8000);
+    await page.addInitScript(()=>localStorage.setItem('subhasta.seen','true'));
+    await page.clock.setFixedTime(new Date('2026-12-15T10:00:00Z'));
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+    const get=s=>page.locator(s);
+    await page.goto(base+plans[0].code);
+    await page.waitForSelector('.ow-attend');
+    let total=0;
+    for(const lang of ['ru','en']){
+      if(await page.getAttribute('html','lang')!==lang)await page.click('#langBtn');
+      await page.waitForSelector('html[lang='+lang+'] .ow');
+      const done=new Set(),index=lang==='ru'?0:1;
+      for(const {code,ids} of plans){
+        await page.goto(base+code);
+        await page.waitForFunction(pair=>[...document.querySelectorAll('[data-selected-event]')].map(e=>e.dataset.selectedEvent).join('.')===pair,ids.join('.'));
+        for(const id of ids){
+          if(done.has(id))continue;
+          const row=get('[data-check-event="'+id+'"]'),q=questions.get(id);
+          assert(q,id);
+          assert.equal(await row.count(),1,id);
+          assert.equal(await row.locator('h4').textContent(),q.question[index]);
+          assert.equal(await row.locator('.ow-quiz-doc a').first().getAttribute('href'),events.get(id).url);
+          for(const choice of [(q.correct+1)%q.choices.length,q.correct]){
+            await row.locator('[data-check-choice="'+choice+'"]').click();
+            assert.equal(await row.locator('.right').count(),Number(choice===q.correct),id);
+            assert((await row.locator('[role=status]').textContent()).includes(q.why[index]));
+          }
+          assert(await row.evaluate(e=>e.scrollWidth<=e.clientWidth+2),id);
+          done.add(id);
+        }
+        if(code.startsWith('msk-ovcharenko-winzavod.')){
+          await page.click('[data-question="0"] [data-answer="0"]');
+          assert.equal(await get('[data-check-event] .right').count(),2);
+          await page.click('#ow-retry');
+          assert.equal(await get('[data-check-event] .right').count(),2);
+          await page.click('.ol-enter');
+          await page.waitForSelector('#ol-tip .ol-listing');
+          assert.equal(await get('#ol-tip [data-check-event="'+ids[0]+'"] .right').count(),1);
+          assert.equal(await get('#ol-tip .ol-quiz:not(.ol-listing)').count(),1);
+          await page.click('[data-ol-next]');
+          assert.equal(await get('#ol-tip [data-check-event="'+ids[1]+'"] .right').count(),1);
+          await page.goto(base+code);
+          await page.waitForSelector('[data-selected-event]');
+        }
+      }
+      assert(done.size>=56);total+=done.size;
+    }
+    assert.deepEqual(errors,[]);
+    console.log('PASS ·',total,'programme question views, RU/EN, both answers, evidence, two quiz types in City Lens');
+  }finally{await browser.close();}
+}
+audit().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

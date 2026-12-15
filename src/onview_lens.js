@@ -159,7 +159,7 @@ function ovFieldView(el){
               <circle r="5" fill="#b8e4cf" stroke="none"/>
             </svg>
           </div>
-          <div class="ol-target-nav"><button data-ol-step="-1" aria-label="${t('Предыдущая цель','Previous target')}">←</button><div id="ol-target"></div><button data-ol-step="1" aria-label="${t('Следующая цель','Next target')}">→</button></div>
+          <div class="ol-target-nav"><button data-ol-step="-1" aria-label="${t('Предыдущая цель','Previous target')}">←</button><div id="ol-target" role="status" aria-atomic="true"></div><button data-ol-step="1" aria-label="${t('Следующая цель','Next target')}">→</button></div>
           <div id="ol-leg" class="ow-row"></div>
           <div class="ow-row ol-readout"><span id="ol-angle"></span><strong id="ol-delta"></strong><span id="ol-range"></span></div>
           <div id="ol-precision"></div>
@@ -287,7 +287,7 @@ function ovFieldView(el){
         const at=q.events?.[0]?ovEventIndex.get(q.events[0])?.venueId:stops[questionSlots[i]];
         return at===v.venueId?[i]:[];
       });
-      const listing=!quiz?ovEventQuestions(s.route,v.venueId):'';
+      const listing=ovEventQuestions(s.route,v.venueId);
       tip.innerHTML=`<div class="ow-row"><span>${t('Наблюдения','Observations')}</span><output>${done.size} / 3</output></div>
         ${slots.map((at,i)=>at!==idx?'':`<button data-ol-task="${i}" aria-pressed="${done.has(String(i))}"><span>0${i+1}</span> ${esc(t(...tasks[i]))}</button>`).join('')}
         ${quiz&&subset?.length?`<details class="ol-quiz"><summary>${t('Разобрать источник','Read the source')} · ${subset.length}</summary>${ovQuizMarkup(quiz,subset)}</details>`:''}
