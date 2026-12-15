@@ -20,10 +20,10 @@ const OV_FOOT={
   "perm-antiquities":{"perm-tyuz":[387,5],"perm-meshkov":[754,10],"perm-gallery":[1479,20]},
   "perm-meshkov":{"perm-tyuz":[995,13],"perm-antiquities":[754,10],"perm-gallery":[1037,14]},
   "perm-gallery":{"perm-tyuz":[1680,22],"perm-antiquities":[1479,20],"perm-meshkov":[1037,14]},
-  "paris-fondation-louis-vuitton":{"paris-jardin-acclimatation":[736,10],"paris-petit-palais":[4569,61],"paris-carnavalet":[8366,112]},
-  "paris-jardin-acclimatation":{"paris-fondation-louis-vuitton":[736,10],"paris-petit-palais":[4081,54],"paris-carnavalet":[7879,105]},
-  "paris-petit-palais":{"paris-fondation-louis-vuitton":[4569,61],"paris-jardin-acclimatation":[4081,54],"paris-carnavalet":[4174,56]},
-  "paris-carnavalet":{"paris-fondation-louis-vuitton":[8367,112],"paris-jardin-acclimatation":[7879,105],"paris-petit-palais":[4174,56]},
+  "paris-fondation-louis-vuitton":{"paris-jardin-acclimatation":[736,10],"paris-petit-palais":[4569,61],"paris-carnavalet":[8366,112],"par-cognacq-jay":[8342,111],"par-hugo-vosges":[8673,116]},
+  "paris-jardin-acclimatation":{"paris-fondation-louis-vuitton":[736,10],"paris-petit-palais":[4081,54],"paris-carnavalet":[7879,105],"par-cognacq-jay":[7854,105],"par-hugo-vosges":[8185,109]},
+  "paris-petit-palais":{"paris-fondation-louis-vuitton":[4569,61],"paris-jardin-acclimatation":[4081,54],"paris-carnavalet":[4174,56],"par-cognacq-jay":[4149,55],"par-hugo-vosges":[4480,60]},
+  "paris-carnavalet":{"paris-fondation-louis-vuitton":[8367,112],"paris-jardin-acclimatation":[7879,105],"paris-petit-palais":[4174,56],"par-cognacq-jay":[188,3],"par-hugo-vosges":[564,8]},
   "london-royal-academy":{"london-tate-modern":[3372,45],"london-tate-britain":[2877,38],"london-soane":[1940,26],"london-dickens":[2748,37],"london-foundling":[2811,37],"london-british-library":[3270,44],"london-wellcome":[2739,37]},
   "london-tate-modern":{"london-royal-academy":[3372,45],"london-tate-britain":[3402,45],"london-soane":[2288,31],"london-dickens":[2630,35],"london-foundling":[3277,44],"london-british-library":[3989,53],"london-wellcome":[3943,53]},
   "london-tate-britain":{"london-royal-academy":[2877,38],"london-tate-modern":[3402,45],"london-soane":[3408,45],"london-dickens":[4361,58],"london-foundling":[4424,59],"london-british-library":[4883,65],"london-wellcome":[4402,59]},
@@ -125,5 +125,7 @@ const OV_FOOT={
   "srn-erzia":{"srn-opera":[237,3],"srn-local":[1147,15]},
   "srn-opera":{"srn-erzia":[237,3],"srn-local":[1195,16]},
   "srn-local":{"srn-erzia":[1147,15],"srn-opera":[1195,16]},
-  "spb-samoilov":{"spb-akhmatova":[920,12],"spb-sheremetev-palace":[944,13],"spb-dom-radio-nevsky":[792,11],"spb-anna-nova":[1077,14],"spb-theatre-museum":[1157,15],"spb-rimsky-korsakov":[1144,15],"spb-bdt-fontanka":[1452,20],"spb-philharmonia":[1435,19],"spb-brodsky":[1519,20],"spb-rusmuseum-mikhailovsky":[1974,26],"spb-rusmuseum-engineers-castle":[1715,23],"spb-mikhailovsky":[1755,23],"spb-rusmuseum-benois":[1874,25],"spb-myth-gallery":[2360,31],"spb-hermitage-general-staff":[2266,30],"spb-rusmuseum-marble":[2797,37],"spb-hermitage-winter-palace":[2666,36],"spb-marina-gisich":[2773,37],"spb-manege":[3104,41],"spb-mariinsky":[3785,51],"spb-mariinsky-2":[4016,54],"spb-new-holland":[4274,57],"spb-mariinsky-concert":[4248,57],"spb-erarta":[6800,91],"spb-sevcable-port":[7889,105],"spb-bdt-kamenny":[8187,109]}
+  "spb-samoilov":{"spb-akhmatova":[920,12],"spb-sheremetev-palace":[944,13],"spb-dom-radio-nevsky":[792,11],"spb-anna-nova":[1077,14],"spb-theatre-museum":[1157,15],"spb-rimsky-korsakov":[1144,15],"spb-bdt-fontanka":[1452,20],"spb-philharmonia":[1435,19],"spb-brodsky":[1519,20],"spb-rusmuseum-mikhailovsky":[1974,26],"spb-rusmuseum-engineers-castle":[1715,23],"spb-mikhailovsky":[1755,23],"spb-rusmuseum-benois":[1874,25],"spb-myth-gallery":[2360,31],"spb-hermitage-general-staff":[2266,30],"spb-rusmuseum-marble":[2797,37],"spb-hermitage-winter-palace":[2666,36],"spb-marina-gisich":[2773,37],"spb-manege":[3104,41],"spb-mariinsky":[3785,51],"spb-mariinsky-2":[4016,54],"spb-new-holland":[4274,57],"spb-mariinsky-concert":[4248,57],"spb-erarta":[6800,91],"spb-sevcable-port":[7889,105],"spb-bdt-kamenny":[8187,109]},
+  "par-cognacq-jay":{"par-hugo-vosges":[705,9],"paris-carnavalet":[188,3],"paris-fondation-louis-vuitton":[8342,111],"paris-jardin-acclimatation":[7854,105],"paris-petit-palais":[4149,55]},
+  "par-hugo-vosges":{"par-cognacq-jay":[705,9],"paris-carnavalet":[564,8],"paris-fondation-louis-vuitton":[8673,116],"paris-jardin-acclimatation":[8185,109],"paris-petit-palais":[4480,60]}
 };

@@ -1380,3 +1380,24 @@ test('an explicit theatre schedule takes precedence for times while conflicting 
     assert(!e.starts);
   }
 });
+
+test('The Marais uses local time and real street lengths, with separate records for simultaneous tours',()=>{
+  const {OV_FOOT,OV_QUIZZES,OV_WALKS,OV_EVENT_QUESTIONS,ovVisitOptions,ovWalkArrivals}=require('./check_onview');
+  const {stops}=OV_WALKS.find(w=>w.routeId==='paris-marais');
+  const [a,b,c]=stops;
+  assert.equal(OV_QUIZZES['paris-marais'].length,3);
+  assert.deepEqual(OV_FOOT[a][b].map((v,i)=>v+OV_FOOT[b][c][i]),[752,11]);
+  const local=events.filter(e=>/^par-(hugo|car|cog)-/.test(e.id));
+  assert(local.length>=29);
+  for(const e of local)assert(OV_EVENT_QUESTIONS.some(q=>q.events[0]===e.id),e.id);
+  const day='2026-12-19';
+  assert(ovVisitOptions(b,day).some(e=>e.id==='par-car-villegle-tour'&&e.starts[day][0]==='10:00'));
+  assert(!ovVisitOptions(c,day).some(e=>e.id==='par-hugo-architecture'));
+  const same=ovVisitOptions(c,'2026-12-16').filter(e=>e.starts?.['2026-12-16']?.includes('16:00'));
+  assert.equal(same.length,2);
+  assert.notEqual(same[0].id,same[1].id);
+  const rows=ovWalkArrivals({stops,when:day+'T14:20',subject:'par-cog-art-vivre',programmes:['par-car-easy-read','par-hugo-life']});
+  assert.equal(rows[0].status,'before-start');
+  assert.equal(rows[2].time,'14:31');
+  assert.equal(rows[2].status,'after-start');
+});

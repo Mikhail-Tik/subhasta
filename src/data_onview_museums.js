@@ -3954,6 +3954,132 @@ const OV_VENUES=[
         }
       ]
     }
+  },
+  {
+    "venueId": "par-cognacq-jay",
+    "city": "Paris",
+    "name": [
+      "Музей Коньяк-Же",
+      "Musée Cognacq-Jay"
+    ],
+    "address": [
+      "Улица Эльзевир, 8",
+      "8 rue Elzévir, 75003 Paris"
+    ],
+    "lat": 48.858202,
+    "lon": 2.361468,
+    "url": "https://www.museecognacqjay.paris.fr/infos-pratiques/acces",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-25",
+        "2026-12-28",
+        "2027-01-01",
+        "2027-01-04"
+      ],
+      "url": "https://www.museecognacqjay.paris.fr/infos-pratiques/horaires",
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-20",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-23",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-24",
+          "to": "2026-12-24",
+          "open": "10:00",
+          "close": "17:00"
+        },
+        {
+          "from": "2026-12-26",
+          "to": "2026-12-27",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-29",
+          "to": "2026-12-30",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "open": "10:00",
+          "close": "17:00"
+        },
+        {
+          "from": "2027-01-02",
+          "to": "2027-01-03",
+          "open": "10:00",
+          "close": "18:00"
+        },
+        {
+          "from": "2027-01-05",
+          "to": "2027-01-10",
+          "open": "10:00",
+          "close": "18:00"
+        }
+      ]
+    }
+  },
+  {
+    "venueId": "par-hugo-vosges",
+    "city": "Paris",
+    "name": [
+      "Дом-музей Виктора Гюго",
+      "Maison de Victor Hugo"
+    ],
+    "address": [
+      "Площадь Вогезов, 6",
+      "6 place des Vosges, 75004 Paris"
+    ],
+    "lat": 48.854821,
+    "lon": 2.366132,
+    "url": "https://www.maisonsvictorhugo.paris.fr/paris/votre-visite/informations-pratiques",
+    "lensIds": [
+      "books",
+      "history",
+      "art"
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2026-12-23",
+      "closedDates": [
+        "2026-12-21"
+      ],
+      "url": "https://www.maisonsvictorhugo.paris.fr/paris/votre-visite/informations-pratiques",
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-20",
+          "open": "10:00",
+          "close": "18:00",
+          "lastEntry": "17:15"
+        },
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-23",
+          "open": "10:00",
+          "close": "18:00",
+          "lastEntry": "17:15"
+        }
+      ]
+    }
   }
 ];
 /** @type {OnViewMuseum[]} */
@@ -59222,6 +59348,1166 @@ const OV_EVENTS=[
     },
     "from": "2027-02-28",
     "to": "2027-02-28"
+  },
+  {
+    "id": "par-cog-merciers",
+    "venueId": "par-cognacq-jay",
+    "category": "tour",
+    "title": [
+      "Парижские торговцы и рождение роскоши",
+      "The merchants who made Parisian luxury"
+    ],
+    "description": [
+      [
+        "Французское название экскурсии сохраняет старое имя профессии — marchands merciers. Какую роль в создании предмета роскоши играл торговец?",
+        "The French title preserves the old name of a trade, marchands merciers. What part did a merchant play in creating a luxury object?"
+      ],
+      [
+        "На экскурсии присмотритесь к отделке одной вещи. Что в ней могло привлечь покупателя? Встреча для взрослых начнётся в 16:00 и продлится 90 минут.",
+        "Choose one object on the tour and look closely at its finish. What might have caught a buyer’s eye? This 90-minute tour for adults begins at 16:00."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.museecognacqjay.paris.fr/agenda/les-marchands-merciers-ou-la-fabrique-du-luxe",
+    "from": "2026-12-17",
+    "to": "2026-12-17",
+    "starts": {
+      "2026-12-17": [
+        "16:00"
+      ]
+    }
+  },
+  {
+    "id": "par-cog-art-vivre",
+    "venueId": "par-cognacq-jay",
+    "category": "tour",
+    "title": [
+      "Искусство жить в эпоху Просвещения",
+      "The art of living in the Enlightenment"
+    ],
+    "description": [
+      [
+        "Обзорная экскурсия по коллекциям Коньяк-Же знакомит с бытом XVIII века. Попробуйте представить, как одной из вещей в витрине пользовались дома.",
+        "This introduction to the Cognacq-Jay collections looks at everyday life in the 18th century. Imagine how someone might have used one of the objects on display at home."
+      ],
+      [
+        "Сравните следы работы мастера и возможные следы пользования. Экскурсия для взрослых начнётся в 14:30 и займёт 90 минут.",
+        "Can you tell the maker’s marks from signs of use? The 90-minute tour for adults starts at 14:30."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.museecognacqjay.paris.fr/agenda/lart-de-vivre-au-siecle-des-lumieres",
+    "from": "2026-12-19",
+    "to": "2026-12-19",
+    "starts": {
+      "2026-12-19": [
+        "14:30"
+      ]
+    }
+  },
+  {
+    "id": "par-cog-antoinette",
+    "venueId": "par-cognacq-jay",
+    "category": "lecture",
+    "title": [
+      "Мария-Антуанетта. Первые ноты королевской судьбы",
+      "Marie Antoinette and the first notes of a royal destiny"
+    ],
+    "description": [
+      [
+        "На «Ночах чтения» писательница Марианна Вурш представит музыкальный портрет Марии-Антуанетты. Рассказ начинается с детства эрцгерцогини во дворце Шёнбрунн.",
+        "For the Nuits de la lecture festival, author Marianne Vourch presents her musical portrait of Marie Antoinette. The story begins with the young archduchess at Schönbrunn Palace."
+      ],
+      [
+        "В рассказ о будущей королеве Франции вплетены музыкальные фрагменты. После встречи автор подпишет книги.",
+        "Musical excerpts punctuate the story of the future queen of France. Vourch will sign copies of her book after the talk."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.museecognacqjay.paris.fr/le-musee/ne-pas-manquer/nuits-de-la-lecture",
+    "from": "2027-01-20",
+    "to": "2027-01-20",
+    "starts": {
+      "2027-01-20": [
+        "16:00"
+      ]
+    }
+  },
+  {
+    "id": "par-hugo-life",
+    "venueId": "par-hugo-vosges",
+    "category": "tour",
+    "title": [
+      "Виктор Гюго. Жизнь и творчество",
+      "Victor Hugo, his life and work"
+    ],
+    "description": [
+      [
+        "В этой парижской квартире Виктор Гюго жил с 1832 по 1848 год. Маршрут по комнатам знакомит с биографией писателя.",
+        "Victor Hugo lived in this Paris apartment from 1832 to 1848. A tour of its rooms introduces visitors to his life and work."
+      ],
+      [
+        "Выберите одну деталь обстановки. Что она говорит о привычках жильца и для каких выводов понадобится биограф? На прогулку по квартире отведено полтора часа.",
+        "Choose a detail of the interior. What can it tell you about its occupant’s habits, and what would you have to ask a biographer? Allow 90 minutes for the tour."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.maisonsvictorhugo.paris.fr/paris/agenda?event=331",
+    "from": "2026-12-16",
+    "to": "2026-12-19",
+    "sessionDates": [
+      "2026-12-16",
+      "2026-12-19"
+    ],
+    "starts": {
+      "2026-12-16": [
+        "14:30"
+      ],
+      "2026-12-19": [
+        "14:30"
+      ]
+    }
+  },
+  {
+    "id": "par-hugo-comedie",
+    "venueId": "par-hugo-vosges",
+    "category": "lecture",
+    "title": [
+      "Виктор Гюго в архивах «Комеди Франсез»",
+      "Victor Hugo in the archives of the Comédie-Française"
+    ],
+    "description": [
+      [
+        "В 1829 году театр принял «Марион де Лорм», но спектакля тогда не было. В 1879 году в репертуар вошёл «Рюи Блаз». Между этими событиями полвека.",
+        "In 1829 the theatre accepted Marion de Lorme but did not stage it then. Half a century later, in 1879, Ruy Blas entered its repertoire."
+      ],
+      [
+        "На лекции в доме Гюго историю отношений драматурга и театра разбирают по архивным документам. Среди эпизодов — судебный спор 1837 года.",
+        "A talk at Hugo’s home draws on theatre records to trace the playwright’s dealings with the company, including a court dispute in 1837."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.maisonsvictorhugo.paris.fr/paris/agenda?event=563",
+    "dateUrl": "https://www.maisonsvictorhugo.paris.fr/paris/agenda?date=16-12-2026",
+    "from": "2026-12-16",
+    "to": "2026-12-16",
+    "starts": {
+      "2026-12-16": [
+        "16:00"
+      ]
+    }
+  },
+  {
+    "id": "par-hugo-women",
+    "venueId": "par-hugo-vosges",
+    "category": "tour",
+    "title": [
+      "Виктор Гюго и права женщин",
+      "Victor Hugo and women’s rights"
+    ],
+    "description": [
+      [
+        "Как менялись слова Гюго о правах женщин, когда он обращался к читателям или к политическим оппонентам? Один из вопросов экскурсии — право голоса.",
+        "How did Hugo’s language about women’s rights change when he addressed readers or political opponents? The tour takes up the question of voting rights."
+      ],
+      [
+        "В квартире писателя сопоставляют художественные тексты, полемические сочинения и политические речи. Проследите один аргумент в двух жанрах.",
+        "In the writer’s apartment, the guide brings together fiction, polemical writing and political speeches. Try following one argument across two genres."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.maisonsvictorhugo.paris.fr/paris/agenda?event=332",
+    "dateUrl": "https://www.maisonsvictorhugo.paris.fr/paris/agenda?date=16-12-2026",
+    "from": "2026-12-16",
+    "to": "2026-12-16",
+    "starts": {
+      "2026-12-16": [
+        "16:00"
+      ]
+    }
+  },
+  {
+    "id": "par-hugo-siesta",
+    "venueId": "par-hugo-vosges",
+    "category": "workshop",
+    "title": [
+      "Поэтическая сиеста в доме Гюго",
+      "A poetry siesta at Hugo’s home"
+    ],
+    "description": [
+      [
+        "Хореограф Оля Лумельски предлагает начать с нескольких мягких движений в зале музея. Во время короткой дремоты участники слушают стихотворение.",
+        "Choreographer Olia Lumelsky begins with gentle movements in a museum room. Participants listen to a poem as they drift into a short nap."
+      ],
+      [
+        "Для каждой встречи выбирают музейную работу, которую можно спокойно рассмотреть. На занятие в 17:40 просят прийти в свободной одежде и принести полотенце.",
+        "Each session centres on a work from the museum to look at slowly. For this 17:40 activity, wear loose clothing and bring a towel."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.maisonsvictorhugo.paris.fr/paris/agenda?event=553",
+    "from": "2026-12-16",
+    "to": "2027-06-09",
+    "sessionDates": [
+      "2026-12-16",
+      "2027-01-13",
+      "2027-02-17",
+      "2027-03-17",
+      "2027-04-14",
+      "2027-05-12",
+      "2027-06-09"
+    ],
+    "starts": {
+      "2026-12-16": [
+        "17:40"
+      ],
+      "2027-01-13": [
+        "17:40"
+      ],
+      "2027-02-17": [
+        "17:40"
+      ],
+      "2027-03-17": [
+        "17:40"
+      ],
+      "2027-04-14": [
+        "17:40"
+      ],
+      "2027-05-12": [
+        "17:40"
+      ],
+      "2027-06-09": [
+        "17:40"
+      ]
+    }
+  },
+  {
+    "id": "par-hugo-politics",
+    "venueId": "par-hugo-vosges",
+    "category": "tour",
+    "title": [
+      "Виктор Гюго как гражданин и политик",
+      "Victor Hugo as citizen and politician"
+    ],
+    "description": [
+      [
+        "Как политические убеждения Гюго связаны с его биографией? На этот вопрос отвечают во время обхода парижской квартиры писателя.",
+        "How did Hugo’s political commitments intersect with his personal history? The tour explores that question in his Paris apartment."
+      ],
+      [
+        "Выберите один поворот в его жизни и проследите, как о нём говорят в двух ролях — писателя и политика. Встреча рассчитана на посетителей от 12 лет.",
+        "Pick a turning point in Hugo’s life and listen for the two roles he played, writer and politician. The tour is open to visitors aged 12 and over."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.maisonsvictorhugo.paris.fr/paris/agenda?event=334",
+    "dateUrl": "https://www.maisonsvictorhugo.paris.fr/paris/agenda?date=19-12-2026",
+    "from": "2026-12-19",
+    "to": "2026-12-19",
+    "starts": {
+      "2026-12-19": [
+        "16:00"
+      ]
+    }
+  },
+  {
+    "id": "par-hugo-hernani",
+    "venueId": "par-hugo-vosges",
+    "category": "tour",
+    "title": [
+      "От «битвы за Эрнани» к театру Гюго",
+      "From the battle of Hernani to Hugo’s theatre"
+    ],
+    "description": [
+      [
+        "В 1827 году предисловие к «Кромвелю» оспорило классические правила драмы. В 1830-м разгорелась «битва за Эрнани».",
+        "In 1827 the preface to Cromwell challenged the classical rules of drama. In 1830 came the battle of Hernani."
+      ],
+      [
+        "Экскурсия продолжается в квартире, куда Гюго переехал позднее. Здесь речь пойдёт о том, как на одной сцене у него уживались трагическое и смешное.",
+        "The tour follows Hugo into the apartment where he lived in later years. Here the guide explores how tragedy and comedy shared the stage in his plays."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.maisonsvictorhugo.paris.fr/paris/agenda?event=559",
+    "from": "2027-01-06",
+    "to": "2027-02-27",
+    "sessionDates": [
+      "2027-01-06",
+      "2027-01-09",
+      "2027-01-16",
+      "2027-01-30",
+      "2027-02-03",
+      "2027-02-06",
+      "2027-02-13",
+      "2027-02-17",
+      "2027-02-24",
+      "2027-02-27"
+    ],
+    "starts": {
+      "2027-01-06": [
+        "16:00"
+      ],
+      "2027-01-09": [
+        "16:00"
+      ],
+      "2027-01-16": [
+        "16:00"
+      ],
+      "2027-01-30": [
+        "16:00"
+      ],
+      "2027-02-03": [
+        "16:00"
+      ],
+      "2027-02-06": [
+        "16:00"
+      ],
+      "2027-02-13": [
+        "16:00"
+      ],
+      "2027-02-17": [
+        "16:00"
+      ],
+      "2027-02-24": [
+        "16:00"
+      ],
+      "2027-02-27": [
+        "16:00"
+      ]
+    }
+  },
+  {
+    "id": "par-hugo-childhood",
+    "venueId": "par-hugo-vosges",
+    "category": "performance",
+    "title": [
+      "Детство. Мечтать, читать, расти",
+      "Childhood. Dreaming, reading, growing up"
+    ],
+    "description": [
+      [
+        "Ученики театрального отделения лицея Ламартина выбрали для «Ночей чтения» классические и современные тексты о детстве. В работе им помогала консерватория имени Нади и Лили Буланже.",
+        "Theatre students from the Lycée Lamartine chose classic and contemporary texts about childhood for the Nuits de la lecture festival. The Conservatoire Nadia et Lili Boulanger worked with them."
+      ],
+      [
+        "На вечернем чтении со сцены прозвучат истории о страхах, мечтах и открытиях. Спектакль начнётся в 19:00 и продлится час. Зрителей ждут с восьми лет.",
+        "The staged reading explores fears, dreams and discoveries. This hour-long performance starts at 19:00 and welcomes audiences aged eight and up."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.maisonsvictorhugo.paris.fr/paris/agenda?event=569",
+    "dateUrl": "https://www.maisonsvictorhugo.paris.fr/paris/agenda?date=23-01-2027",
+    "from": "2027-01-23",
+    "to": "2027-01-23",
+    "starts": {
+      "2027-01-23": [
+        "19:00"
+      ]
+    }
+  },
+  {
+    "id": "par-hugo-architecture",
+    "venueId": "par-hugo-vosges",
+    "category": "exhibition",
+    "title": [
+      "Гюго и архитектура. От камня к перу",
+      "Hugo and architecture. From stone to pen"
+    ],
+    "description": [
+      [
+        "Церкви и замки переходили со страниц записных книжек Гюго в его прозу. В 1825 году писатель выступил в защиту памятников с памфлетом «Война разрушителям».",
+        "Churches and castles made their way from Hugo’s notebooks into his prose. In 1825 he spoke out for architectural heritage in the pamphlet Guerre aux démolisseurs."
+      ],
+      [
+        "Куратор Александрин Ашиль проследила эту связь в рисунках и текстах. В романе «Собор Парижской Богоматери» Гюго сравнил слова с камнями, из которых строят здание.",
+        "Curator Alexandrine Achille traced these connections in drawings and texts. In Notre-Dame de Paris, Hugo compared words to stones used in construction."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.maisonsvictorhugo.paris.fr/paris/expositions/hugo-et-larchitecture",
+    "from": "2026-06-11",
+    "to": "2026-12-13"
+  },
+  {
+    "id": "par-car-hat",
+    "venueId": "paris-carnavalet",
+    "category": "tour",
+    "title": [
+      "Кто, что и где в Карнавале",
+      "Who, what and where at Carnavalet"
+    ],
+    "description": [
+      [
+        "В шляпе лежат бумажки с названиями музейных работ. Ребёнок вытягивает одну из них и тем самым выбирает следующую историю.",
+        "A hat holds slips of paper bearing the names of works in the museum. A child draws a slip and decides which story comes next."
+      ],
+      [
+        "У каждого рассказа есть свой предмет в залах Карнавале. Семейная встреча длится час, участвовать можно с пяти лет.",
+        "Each tale leads to an object in the galleries. This hour of family storytelling is for children aged five and up."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda/conte-jeune-public-qui-que-quoi-carnavalet?datetime=1797429600",
+    "from": "2026-12-16",
+    "to": "2027-02-17",
+    "sessionDates": [
+      "2026-12-16",
+      "2026-12-22",
+      "2026-12-23",
+      "2027-01-13",
+      "2027-01-27",
+      "2027-02-10",
+      "2027-02-17"
+    ],
+    "starts": {
+      "2026-12-16": [
+        "15:00"
+      ],
+      "2026-12-22": [
+        "14:00"
+      ],
+      "2026-12-23": [
+        "15:00"
+      ],
+      "2027-01-13": [
+        "15:00"
+      ],
+      "2027-01-27": [
+        "15:00"
+      ],
+      "2027-02-10": [
+        "15:00"
+      ],
+      "2027-02-17": [
+        "15:00"
+      ]
+    }
+  },
+  {
+    "id": "par-car-goose",
+    "venueId": "paris-carnavalet",
+    "category": "workshop",
+    "title": [
+      "Парижская настольная игра «Гусёк»",
+      "A Parisian Game of the Goose"
+    ],
+    "description": [
+      [
+        "Как уместить парижские округа на игровом поле? Художница знакомит детей с городскими памятниками и предлагает сделать несколько набросков в музее.",
+        "How do you fit the districts of Paris on a game board? An artist introduces children to the city’s monuments and helps them sketch works in the museum."
+      ],
+      [
+        "Рисунки станут частью собственной настольной игры «Гусёк». На экскурсию и мастерскую отведено два часа, возраст участников — от семи лет.",
+        "The drawings become part of the children’s own Game of the Goose. This two-hour tour and workshop is for ages seven and up."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/agenda/visite-atelier-jeu-de-loie?datetime=1797431400",
+    "from": "2026-12-16",
+    "to": "2027-02-24",
+    "sessionDates": [
+      "2026-12-16",
+      "2027-02-10",
+      "2027-02-17",
+      "2027-02-24"
+    ],
+    "starts": {
+      "2026-12-16": [
+        "15:30"
+      ],
+      "2027-02-10": [
+        "14:30"
+      ],
+      "2027-02-17": [
+        "14:30"
+      ],
+      "2027-02-24": [
+        "14:30"
+      ]
+    }
+  },
+  {
+    "id": "par-car-houses",
+    "venueId": "paris-carnavalet",
+    "category": "tour",
+    "title": [
+      "Как два особняка стали музеем",
+      "How two mansions became a museum"
+    ],
+    "description": [
+      [
+        "На фасаде спрятаны времена года, а по пути встречается ювелирная лавка. Обе подсказки ведут в прошлое двух парижских домов.",
+        "The seasons hide on a façade, and a jeweller’s shop beckons along the way. Both clues lead into the past of two Paris houses."
+      ],
+      [
+        "Семейная экскурсия со сказками проходит от двора к саду. За час дети узнают, как два особняка превратились в один музей.",
+        "This family storytelling tour takes visitors from courtyard to garden. Over the course of an hour, children discover how two mansions became one museum."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/agenda/conte-jeune-public-du-logis-au-musee-1?datetime=1797433200",
+    "from": "2026-12-16",
+    "to": "2027-01-27",
+    "sessionDates": [
+      "2026-12-16",
+      "2027-01-27"
+    ],
+    "starts": {
+      "2026-12-16": [
+        "16:00"
+      ],
+      "2027-01-27": [
+        "16:00"
+      ]
+    }
+  },
+  {
+    "id": "par-car-villegle-tour",
+    "venueId": "paris-carnavalet",
+    "category": "tour",
+    "title": [
+      "Жак Виллегле и уличное искусство с гидом Карнавале",
+      "Jacques Villeglé and urban art with a Carnavalet guide"
+    ],
+    "description": [
+      [
+        "Гид музея проводит экскурсию по выставке «Paris à l’arraché». В центре рассказа — Париж в работах Жака Виллегле.",
+        "A museum guide leads this visit to Paris à l’arraché, a look at the city through the work of Jacques Villeglé."
+      ],
+      [
+        "Попробуйте найти фрагмент, по которому ещё можно узнать улицу или прочитать слово. На утреннюю экскурсию отведено полтора часа.",
+        "Look for a fragment that still lets you recognise a street or read a word. The morning tour lasts 90 minutes."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda/visite-de-lexposition-paris-larrache-jacques-villegle-et-lart-urbain?datetime=1797670800",
+    "from": "2026-12-19",
+    "to": "2027-02-13",
+    "sessionDates": [
+      "2026-12-19",
+      "2026-12-26",
+      "2027-01-02",
+      "2027-01-09",
+      "2027-01-16",
+      "2027-01-23",
+      "2027-01-30",
+      "2027-02-06",
+      "2027-02-13"
+    ],
+    "starts": {
+      "2026-12-19": [
+        "10:00"
+      ],
+      "2026-12-26": [
+        "10:00"
+      ],
+      "2027-01-02": [
+        "10:00"
+      ],
+      "2027-01-09": [
+        "10:00"
+      ],
+      "2027-01-16": [
+        "10:00"
+      ],
+      "2027-01-23": [
+        "10:00"
+      ],
+      "2027-01-30": [
+        "10:00"
+      ],
+      "2027-02-06": [
+        "10:00"
+      ],
+      "2027-02-13": [
+        "10:00"
+      ]
+    }
+  },
+  {
+    "id": "par-car-origins",
+    "venueId": "paris-carnavalet",
+    "category": "tour",
+    "title": [
+      "У истоков Парижа",
+      "The origins of Paris"
+    ],
+    "description": [
+      [
+        "От первых поселений на берегу Сены до галло-римского города. Предметы Карнавале помогают выяснить, где жили первые парижане и какие следы они оставили.",
+        "From the earliest settlements on the Seine to a Gallo-Roman town, objects at Carnavalet reveal where the first Parisians lived and what they left behind."
+      ],
+      [
+        "Кем были паризии и как протекала жизнь в Лютеции? Семейная экскурсия для детей от семи лет длится полтора часа.",
+        "Who were the Parisii and what was daily life like in Lutetia? This 90-minute family tour is for children aged seven and up."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/agenda/visite-thematique-aux-origines-de-paris-1?datetime=1797677100",
+    "from": "2026-12-19",
+    "to": "2027-01-02",
+    "sessionDates": [
+      "2026-12-19",
+      "2027-01-02"
+    ],
+    "starts": {
+      "2026-12-19": [
+        "11:45"
+      ],
+      "2027-01-02": [
+        "11:45"
+      ]
+    }
+  },
+  {
+    "id": "par-car-easy-read",
+    "venueId": "paris-carnavalet",
+    "category": "tour",
+    "title": [
+      "Выставка Виллегле на простом языке",
+      "The Villeglé exhibition in Easy Read French"
+    ],
+    "description": [
+      [
+        "Для выставки «Paris à l’arraché» музей подготовил тексты на простом французском языке по методике FALC. С них начинается знакомство с работами Жака Виллегле.",
+        "The museum prepared Easy Read French texts for Paris à l’arraché using the FALC method. They introduce visitors to the work of Jacques Villeglé."
+      ],
+      [
+        "Музейный педагог оставляет время на разговор, творческие задания и знакомство с предметами на ощупь. Встреча длится час с четвертью.",
+        "A museum educator makes time for conversation, creative activities and handling objects. The session lasts 75 minutes."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda/paris-larrache-visite-active-simplifiee?datetime=1797687000",
+    "from": "2026-12-19",
+    "to": "2027-02-07",
+    "sessionDates": [
+      "2026-12-19",
+      "2027-01-10",
+      "2027-02-07"
+    ],
+    "starts": {
+      "2026-12-19": [
+        "14:30"
+      ],
+      "2027-01-10": [
+        "14:30"
+      ],
+      "2027-02-07": [
+        "14:30"
+      ]
+    }
+  },
+  {
+    "id": "par-car-signs",
+    "venueId": "paris-carnavalet",
+    "category": "workshop",
+    "title": [
+      "Вывески старого Парижа",
+      "Shop signs of old Paris"
+    ],
+    "description": [
+      [
+        "Деревянные, каменные и металлические вывески помогали прохожим ориентироваться в городе и найти нужную лавку. Что было видно издалека?",
+        "Signs made of wood, stone and metal helped passers-by find their way around Paris and spot the right shop. What could they see from a distance?"
+      ],
+      [
+        "После знакомства с ремёслами старого Парижа участники придумают собственную вывеску в мастерской. Попробуйте передать смысл одним силуэтом.",
+        "After exploring the trades of old Paris, visitors design their own sign in the workshop. Try getting the idea across with a single silhouette."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/agenda/visite-atelier-les-enseignes-de-paris?datetime=1797692400",
+    "from": "2026-12-19",
+    "to": "2026-12-19",
+    "starts": {
+      "2026-12-19": [
+        "16:00"
+      ]
+    }
+  },
+  {
+    "id": "par-car-frost",
+    "venueId": "paris-carnavalet",
+    "category": "tour",
+    "title": [
+      "Сказки о зимних праздниках и морозах",
+      "Tales of festivities and frost"
+    ],
+    "description": [
+      [
+        "На острове Сите ссорятся эльфы. В другой истории фея награждает за доброту, а из нескольких пшеничных зёрен получается целая лепёшка.",
+        "Elves quarrel on the Île de la Cité. Elsewhere a fairy rewards kindness, and a handful of grains of wheat becomes a galette."
+      ],
+      [
+        "Подсказки к зимним сказкам прячутся в вывесках, макетах и картинах Карнавале. На семейную встречу отведён час.",
+        "Shop signs, models and paintings at Carnavalet hold clues to these winter tales. The family session lasts an hour."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda/conte-des-fetes-et-des-frimas",
+    "from": "2026-12-22",
+    "to": "2026-12-24",
+    "sessionDates": [
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24"
+    ],
+    "starts": {
+      "2026-12-22": [
+        "10:00"
+      ],
+      "2026-12-23": [
+        "10:00"
+      ],
+      "2026-12-24": [
+        "10:00",
+        "11:00",
+        "14:30",
+        "15:30"
+      ]
+    }
+  },
+  {
+    "id": "par-car-english",
+    "venueId": "paris-carnavalet",
+    "category": "tour",
+    "title": [
+      "История Парижа на английском языке",
+      "Key pieces for a Parisian history"
+    ],
+    "description": [
+      [
+        "Знакомство с историей Парижа через знаковые предметы коллекции. Экскурсия на английском языке рассчитана на тех, кто впервые пришёл в Карнавале.",
+        "This English-language tour introduces first-time visitors to the history of Paris through a selection of key objects from the collection."
+      ],
+      [
+        "Взрослым и семьям предлагают полтора часа в залах. Запомните один предмет и попробуйте объяснить спутнику, почему с него удобно начать рассказ о городе.",
+        "Adults and families spend 90 minutes in the galleries. Pick one object and tell a companion why it would make a good opening to a story about the city."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/agenda/english-key-pieces-parisian-history?datetime=1797935400",
+    "from": "2026-12-22",
+    "to": "2027-02-23",
+    "sessionDates": [
+      "2026-12-22",
+      "2027-01-05",
+      "2027-01-12",
+      "2027-01-19",
+      "2027-01-26",
+      "2027-02-02",
+      "2027-02-09",
+      "2027-02-16",
+      "2027-02-23"
+    ],
+    "starts": {
+      "2026-12-22": [
+        "11:30"
+      ],
+      "2027-01-05": [
+        "11:30"
+      ],
+      "2027-01-12": [
+        "11:30"
+      ],
+      "2027-01-19": [
+        "11:30"
+      ],
+      "2027-01-26": [
+        "11:30"
+      ],
+      "2027-02-02": [
+        "11:30"
+      ],
+      "2027-02-09": [
+        "11:30"
+      ],
+      "2027-02-16": [
+        "11:30"
+      ],
+      "2027-02-23": [
+        "11:30"
+      ]
+    }
+  },
+  {
+    "id": "par-car-guardian",
+    "venueId": "paris-carnavalet",
+    "category": "tour",
+    "title": [
+      "Ангел-хранитель музея",
+      "The museum’s guardian angel"
+    ],
+    "description": [
+      [
+        "Смотрителю Карнавале некогда скучать. Стоит прислушаться, и музейные экспонаты сами начинают рассказывать свои истории.",
+        "A guard at Carnavalet never has time to get bored. Listen closely and the objects in the galleries begin to tell their own stories."
+      ],
+      [
+        "Сказочница ведёт семьи по музею в течение часа. Каким голосом мог бы заговорить ваш любимый предмет? Встреча для детей от пяти лет.",
+        "A storyteller leads families through the museum for an hour. What voice would suit your favourite object? The tour is for ages five and up."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda/conte-jeune-public-lange-gardien-du-musee?datetime=1797948000",
+    "from": "2026-12-22",
+    "to": "2027-02-17",
+    "sessionDates": [
+      "2026-12-22",
+      "2026-12-23",
+      "2027-02-17"
+    ],
+    "starts": {
+      "2026-12-22": [
+        "15:00"
+      ],
+      "2026-12-23": [
+        "14:00"
+      ],
+      "2027-02-17": [
+        "16:00"
+      ]
+    }
+  },
+  {
+    "id": "par-car-first",
+    "venueId": "paris-carnavalet",
+    "category": "tour",
+    "title": [
+      "Первый визит в Карнавале",
+      "A first visit to Carnavalet"
+    ],
+    "description": [
+      [
+        "Какие произведения выбрал бы гид для первого знакомства с музеем истории Парижа? В основе экскурсии — небольшая подборка ключевых работ.",
+        "Which works would a guide choose to introduce the museum of Paris history? This tour follows a selection of highlights from the collection."
+      ],
+      [
+        "За полтора часа попробуйте найти два предмета, которые рассказывают о городе с разных сторон. С какого вы начали бы собственную экскурсию?",
+        "During the 90-minute visit, look for two objects that tell different stories about the city. Which one would you put first on your own tour?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/agenda/visite-thematique-les-incontournables-du-musee-0?datetime=1798281900",
+    "from": "2026-12-26",
+    "to": "2027-02-28",
+    "sessionDates": [
+      "2026-12-26",
+      "2027-01-09",
+      "2027-01-23",
+      "2027-02-06",
+      "2027-02-20",
+      "2027-02-27",
+      "2027-02-28"
+    ],
+    "starts": {
+      "2026-12-26": [
+        "11:45"
+      ],
+      "2027-01-09": [
+        "11:45"
+      ],
+      "2027-01-23": [
+        "11:45"
+      ],
+      "2027-02-06": [
+        "11:45"
+      ],
+      "2027-02-20": [
+        "10:00"
+      ],
+      "2027-02-27": [
+        "10:00"
+      ],
+      "2027-02-28": [
+        "10:00"
+      ]
+    }
+  },
+  {
+    "id": "par-car-diary",
+    "venueId": "paris-carnavalet",
+    "category": "workshop",
+    "title": [
+      "Дневник очевидца Французской революции",
+      "Diary of a witness to the French Revolution"
+    ],
+    "description": [
+      [
+        "Письма, воспоминания и личные дневники вошли в повседневную жизнь XVIII века. На занятии школьники пробуют рассказать о Революции от первого лица.",
+        "Letters, memoirs and private diaries flourished in the 18th century. In this workshop children try telling the story of the Revolution in the first person."
+      ],
+      [
+        "После прогулки по залам каждый придумает дневник современника Французской революции. Записи дополнят собственными рисунками.",
+        "After a tour of the galleries, each child imagines a diary kept by someone living through the French Revolution and illustrates it with drawings."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/agenda/visite-atelier-journal-dun-revolutionnaire?datetime=1798297200",
+    "from": "2026-12-26",
+    "to": "2027-02-19",
+    "sessionDates": [
+      "2026-12-26",
+      "2027-01-02",
+      "2027-02-12",
+      "2027-02-19"
+    ],
+    "starts": {
+      "2026-12-26": [
+        "16:00"
+      ],
+      "2027-01-02": [
+        "16:00"
+      ],
+      "2027-02-12": [
+        "15:30"
+      ],
+      "2027-02-19": [
+        "15:30"
+      ]
+    }
+  },
+  {
+    "id": "par-car-toddlers",
+    "venueId": "paris-carnavalet",
+    "category": "tour",
+    "title": [
+      "Карнавале для малышей от 18 до 36 месяцев",
+      "Carnavalet for ages 18 to 36 months"
+    ],
+    "description": [
+      [
+        "Считалки, короткие истории и простые движения помогают самым маленьким познакомиться с предметами и интерьерами музея.",
+        "Rhymes, short stories and gentle movements introduce toddlers to the objects and interiors at Carnavalet."
+      ],
+      [
+        "На часовой встрече участвует один взрослый на каждого ребёнка. Возрастная группа этой программы — от полутора до трёх лет.",
+        "The museum admits one accompanying adult per child. This hour-long session is for toddlers aged 18 to 36 months."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/agenda/mon-petit-carnavalet-1836-mois?datetime=1798966800",
+    "from": "2027-01-03",
+    "to": "2027-02-07",
+    "sessionDates": [
+      "2027-01-03",
+      "2027-01-31",
+      "2027-02-07"
+    ],
+    "starts": {
+      "2027-01-03": [
+        "10:00"
+      ],
+      "2027-01-31": [
+        "10:00"
+      ],
+      "2027-02-07": [
+        "10:00"
+      ]
+    }
+  },
+  {
+    "id": "par-car-pocket",
+    "venueId": "paris-carnavalet",
+    "category": "workshop",
+    "title": [
+      "Музей в кармане",
+      "A museum in your pocket"
+    ],
+    "description": [
+      [
+        "В собрании Карнавале около 600 тысяч предметов. Как выбрать, какие из них поставить рядом, чтобы рассказать историю города?",
+        "Carnavalet holds some 600,000 objects. How do you decide which ones to put side by side to tell the city’s story?"
+      ],
+      [
+        "Разобравшись, как устроена экспозиция после обновления музея, дети создадут собственный музейный зал в миниатюре.",
+        "After looking at display choices in the renovated galleries, children design a miniature museum room of their own."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda/visite-atelier-le-musee-dans-ta-poche?datetime=1799245800",
+    "from": "2027-01-06",
+    "to": "2027-01-20",
+    "sessionDates": [
+      "2027-01-06",
+      "2027-01-20"
+    ],
+    "starts": {
+      "2027-01-06": [
+        "15:30"
+      ],
+      "2027-01-20": [
+        "15:30"
+      ]
+    }
+  },
+  {
+    "id": "par-car-geometry",
+    "venueId": "paris-carnavalet",
+    "category": "workshop",
+    "title": [
+      "Геометрия и фантазия Средневековья",
+      "Medieval geometry and invention"
+    ],
+    "description": [
+      [
+        "Как менялись вкусы средневековых парижан? На экскурсии дети от семи до четырнадцати лет рассмотрят предметы повседневного обихода.",
+        "What can everyday objects reveal about changing tastes in medieval Paris? Children aged seven to fourteen look for clues in the galleries."
+      ],
+      [
+        "Во второй половине встречи участников познакомят с выколоткой рельефа на металле — repoussé. На экскурсию и мастерскую отведено по 45 минут.",
+        "The second half introduces repoussé, a technique for raising designs in sheet metal. The gallery visit and the workshop each last 45 minutes."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/agenda/visite-atelier-geometries-et-fantaisies-medievales?datetime=1799491500",
+    "from": "2027-01-09",
+    "to": "2027-01-23",
+    "sessionDates": [
+      "2027-01-09",
+      "2027-01-23"
+    ],
+    "starts": {
+      "2027-01-09": [
+        "11:45"
+      ],
+      "2027-01-23": [
+        "16:00"
+      ]
+    }
+  },
+  {
+    "id": "par-car-little",
+    "venueId": "paris-carnavalet",
+    "category": "tour",
+    "title": [
+      "Карнавале для детей от трёх до пяти лет",
+      "Carnavalet for ages three to five"
+    ],
+    "description": [
+      [
+        "Как рассмотреть музейный зал в движении? В этой группе знакомство с обстановкой и произведениями чередуется с мини-йогой, считалками и рассказами.",
+        "How does moving around change the way a gallery looks? Children explore its furnishings and artworks through mini yoga, rhymes and stories."
+      ],
+      [
+        "Встреча длится час. С каждым ребёнком от трёх до пяти лет в музейную группу принимают одного взрослого.",
+        "The session lasts an hour. Each child aged three to five can bring one adult into the group."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/agenda/mon-petit-carnavalet-35-ans?datetime=1799571600",
+    "from": "2027-01-10",
+    "to": "2027-02-14",
+    "sessionDates": [
+      "2027-01-10",
+      "2027-02-14"
+    ],
+    "starts": {
+      "2027-01-10": [
+        "10:00"
+      ],
+      "2027-02-14": [
+        "10:00"
+      ]
+    }
+  },
+  {
+    "id": "par-car-tales",
+    "venueId": "paris-carnavalet",
+    "category": "tour",
+    "title": [
+      "Сказания средневекового Парижа",
+      "Tales of medieval Paris"
+    ],
+    "description": [
+      [
+        "Химеры собора Парижской Богоматери готовы поделиться секретами. Действие музейных историй разворачивается в средневековом Париже.",
+        "The chimeras of Notre-Dame are ready to tell their secrets. Medieval Paris sets the scene for this storytelling tour at the museum."
+      ],
+      [
+        "Легенды чередуются с фаблио — короткими комическими рассказами. Часовая программа рассчитана на семьи с детьми от пяти лет.",
+        "Legends alternate with fabliaux, short comic tales. The hour-long programme welcomes families with children aged five and over."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/agenda/conte-jeune-public-les-dits-de-la-cite?datetime=1799852400",
+    "from": "2027-01-13",
+    "to": "2027-01-13",
+    "starts": {
+      "2027-01-13": [
+        "16:00"
+      ]
+    }
+  },
+  {
+    "id": "par-car-craft",
+    "venueId": "paris-carnavalet",
+    "category": "tour",
+    "title": [
+      "Жизнь в Париже XVIII века. Идеи и ремёсла",
+      "Life in 18th-century Paris. Ideas and crafts"
+    ],
+    "description": [
+      [
+        "При Людовике XV и Людовике XVI Париж менялся прямо на глазах горожан. Как перестройка улиц отражалась на повседневной жизни?",
+        "Under Louis XV and Louis XVI the city changed before Parisians’ eyes. How did urban development affect everyday life?"
+      ],
+      [
+        "На полуторачасовой экскурсии перемены в облике столицы сопоставят с расцветом искусств и идей накануне Французской революции.",
+        "The 90-minute tour sets changes in the capital’s appearance alongside the growth of the arts and new ideas on the eve of the French Revolution."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "url": "https://www.carnavalet.paris.fr/agenda/visite-thematique-vivre-paris-au-18e-siecle-des-idees-et-des-savoir-faire?datetime=1800096300",
+    "from": "2027-01-16",
+    "to": "2027-02-20",
+    "sessionDates": [
+      "2027-01-16",
+      "2027-02-13",
+      "2027-02-20"
+    ],
+    "starts": {
+      "2027-01-16": [
+        "11:45"
+      ],
+      "2027-02-13": [
+        "11:45"
+      ],
+      "2027-02-20": [
+        "11:45"
+      ]
+    }
   }
 ];
 
