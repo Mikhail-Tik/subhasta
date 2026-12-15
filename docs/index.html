@@ -3879,6 +3879,18 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
 #v-onview .ow .ow-selected a{font:17px/1.35 var(--read);text-decoration:underline;text-underline-offset:3px}
 #v-onview .ow .ow-selected small a,.ow .ow-unconfirmed{font:14px/1.5 var(--ui);color:var(--gilt)}
 
+.ow-pick{margin-top:6px}
+.ow-pick summary{font:14px/1.4 var(--ui);padding:10px 0;color:var(--gilt)}
+.ow-pick>div{max-height:280px;overflow:auto;padding:3px;overscroll-behavior:contain}
+.ow-pick>div>div{margin-bottom:10px}
+.ow .ow-pick button{width:100%;padding:10px 11px;font:16px/1.35 var(--read)}
+.ow .ow-pick button[aria-pressed=true]{border-left:4px solid var(--gilt);color:var(--ink);opacity:1}
+.ow .ow-pick button[aria-pressed=true]::before{content:'✓ ';color:var(--gilt)}
+.ow-pick small a{font-size:14px;padding:0;white-space:nowrap}
+.ow-picked small{border-left:2px solid var(--gilt);padding:4px 8px;margin:6px 0}
+.ow-pick[open]+.ow-picked{display:none}
+.ow-pick button,.ow-pick summary{scroll-margin-block:96px 18px}
+
 /* The camera, if enabled, is a local video behind the compass. */
 .ol-enter{display:block;padding:14px 16px;color:var(--gilt);border:1px solid var(--rule2);font:15px var(--ui);text-align:center}
 .ol .ow-bar{border-bottom:0}
@@ -62912,7 +62924,7 @@ const ovSession=new Map();
 let ovBudget=30;
 const ovWalkKey='subhasta.ov.walks.v1';
 // Preferences are a private draft. Only the chosen pair enters a new walk.
-/** @typedef {{first:string,second:string,open:boolean,friends:boolean,pinned:boolean,budget:number}} OvMatchDraft */
+/** @typedef {{first:string,second:string,open:boolean,friends:boolean,pinned:boolean,budget:number,choices:Record<string,string>}} OvMatchDraft */
 /** @type {Map<string,OvMatchDraft>} */
 const ovMatchDrafts=new Map();
 /** A small tab-local back stack. No calendar time, location or link
@@ -62920,7 +62932,7 @@ const ovMatchDrafts=new Map();
  * @param {string} code @param {OvMatchDraft} state */
 function ovRememberMatch(code,state){
   ovMatchDrafts.delete(code);
-  ovMatchDrafts.set(code,{...state});
+  ovMatchDrafts.set(code,{...state,choices:{...state.choices}});
   if(ovMatchDrafts.size>24)ovMatchDrafts.delete([...ovMatchDrafts.keys()][0]);
 }
 // Do not replace a draft while a field is being edited. The action handlers
@@ -62970,6 +62982,16 @@ function ovProgrammeKeys(p){
 /** @param {OnViewPlan} p @param {string} id */
 function ovStopProgramme(p,id){
   return [p.subject,...(p.programmes||[])].map(k=>ovEventIndex.get(k)).find(e=>e?.venueId===id);
+}
+/** @param {OnViewPlan} p @param {string} stop @param {string} key */
+function ovSetStopProgramme(p,stop,key){
+  if(!p.stops.includes(stop)||key&&ovEventIndex.get(key)?.venueId!==stop)return;
+  if(ovEventIndex.get(p.subject)?.venueId===stop)p.subject=key;
+  else{
+    p.programmes=ovProgrammeKeys(p).filter(id=>ovEventIndex.get(id)?.venueId!==stop);
+    if(key)p.programmes.push(key);
+  }
+  p.programmes=ovProgrammeKeys(p);
 }
 /** @param {OnViewPlan} p */
 function ovProgramCode(p){
@@ -63234,7 +63256,8 @@ function ovWalkView(el,p){
   const stops=p.stops,first=ovVenue(stops[0]),city=first.city,lens=ovLens(p.lensId);
   const entry=join?'join/'+code:code;
   const previous=join?undefined:ovMatchDrafts.get(code);
-  const ovTaste=previous?{...previous}:{first:'art',second:'books',open:false,friends:false,pinned:true,budget:ovBudget};
+  /** @type {OvMatchDraft} */
+  const ovTaste=previous?{...previous,choices:{...previous.choices}}:{first:'art',second:'books',open:false,friends:false,pinned:true,budget:ovBudget,choices:{}};
   const clone=join?ovEncode({...p,copyId:ovCopyId()}):'';
   const currentList=()=>ovLocal(ovWalkKey).filter(s=>ovDecode(s.replace(/^join\//,'')));
   const saved=currentList(),isSaved=saved.includes(entry);
@@ -63291,7 +63314,7 @@ function ovWalkView(el,p){
       <div id="ow-friends" hidden>
         <div class="ow-controls">${(['first','second'].map((side,i)=>`<label>${i?t('Друг выбирает вторую остановку','Your friend’s second stop'):t('Я выбираю первую остановку','Your first stop')}
           <select id="ow-${side}" data-taste>${OV_LENSES.map(l=>opt(l.lensId,t(...l.name),i?ovTaste.second:ovTaste.first)).join('')}</select></label>`)).join('')}</div>
-        <small>${t('Подбор по профилю площадок. Сначала пары с афишей в обоих местах. Время сеансов и билеты уточните отдельно.','Matches use venue profiles. Pairs with listings at both stops come first. Check session times and tickets separately.')}</small>
+        <small>${t('Сначала пары с афишей в обоих местах. Откройте афишу и нажмите на название, чтобы добавить событие. Повторное нажатие снимет выбор. Уточните сеансы и билеты.','Pairs with listings at both stops come first. Open Listings and select a title to add it. Select again to remove it. Check times and tickets separately.')}</small>
         ${ovEventIndex.has(p.subject)?`<label class="ow-pin"><input type="checkbox" id="ow-pin" data-taste checked>${t('Оставить событие и его площадку','Keep this event and its venue')}</label>`:''}
       </div>
       <div class="ow-lenses">${[15,30,60,0].map(n=>`<button data-budget="${n}">${n?t('До '+n+' мин','Up to '+n+' min'):t('Любая длина','Any length')}</button>`).join('')}</div>
@@ -63425,19 +63448,62 @@ function ovWalkView(el,p){
           t('На эту дату в городе нет такой пары. Выберите другой интерес или дату.','No matching pair in this city on this date. Change an interest or date.');
         results.innerHTML=`<p>${esc(hint)}</p>`;return;
       }
+      /** @type {Map<string,OnViewPlan>} */
+      const plans=new Map();
       results.innerHTML=pairs.map(({stops:ids,leg})=>{
+        const tag=ids.join('.');
         const subject=event&&!ids.includes(event.venueId)?'':p.subject;
+        /** @type {OnViewPlan} */
         const draft={...p,subject,stops:ids,lensId:ovTaste.first,copyId:ovCopyId()};
+        for(const id of ids){
+          const stored=ovTaste.choices[tag+'/'+id];
+          if(stored!==undefined&&id!==pinned)ovSetStopProgramme(draft,id,stored);
+        }
+        plans.set(tag,draft);
         return `<article class="ow-pair">
           <div class="ow-row">${esc(ovLeg(leg))}</div>
           ${ids.map((id,i)=>{
+            const active=ovStopProgramme(draft,id);
             const entries=ovVisitOptions(id,visit);
+            const menu=active&&!entries.includes(active)?[active,...entries]:entries;
             return `<div><small>0${i+1} · ${esc(t(...ovLens(i?ovTaste.second:ovTaste.first).name))}</small>
               <span>${esc(ovVenueName(ovVenue(id)))}</span>
-              <small>${entries.length?t('В афише · ','Listings · ')+entries.length:t('В афише нет событий','No listings')}</small></div>`;
+              ${menu.length?`<details class="ow-pick" data-pick-at="${id}">
+                <summary>${t('Афиша','Listings')} · ${entries.length}</summary>
+                ${pinned===id?`<small>${t('Для замены снимите отметку «Оставить событие».','Uncheck “Keep this event” to change it.')}</small>`:''}
+                <div>${menu.map(e=>`<div>
+                  <button aria-pressed="${e===active}" data-choose-event="${e.id}" ${pinned===id?'disabled':''}>${esc(t(...e.title))}</button>
+                  <small>${esc(ovPeriod(e))} · ${ovSource(e.url,t('Организатор →','Organiser →'))}</small>
+                </div>`).join('')}</div>
+              </details><div class="ow-picked" aria-live="polite"></div>`:`<small>${t('В афише нет событий','No listings')}</small>`}</div>`;
           }).join('')}
           <a href="#onview/walk/${ovEncode(draft)}" data-friend-pair="${ids.join('.')}" aria-label="${t('Открыть новый план','Open new plan')} · ${esc(ids.map(id=>ovVenueName(ovVenue(id))).join(' → '))}">${t('Открыть новый план','Open new plan')} →</a></article>`;
       }).join('')+`<small>${t('В новый план перейдут время и размер группы. Линза заданий — ','The new plan keeps the time and group size. Challenge lens — ')}${esc(t(...ovLens(ovTaste.first).name))}. ${event&&!pinned?t('Событие сохранится, только если в паре есть его площадка.','The event stays only if the pair includes its venue.'):''}</small>`;
+      $$('.ow-pair',results).forEach(box=>{
+        const link=/** @type {HTMLAnchorElement} */($('[data-friend-pair]',box));
+        const tag=link.dataset.friendPair||'',draft=plans.get(tag);
+        if(!draft)return;
+        $$('.ow-pick',box).forEach(picker=>{
+          const id=picker.dataset.pickAt||'';
+          const caption=/** @type {HTMLElement} */(picker.nextElementSibling);
+          const buttons=$$('[data-choose-event]',picker);
+          const paint=()=>{
+            const selected=ovStopProgramme(draft,id);
+            buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.chooseEvent===selected?.id)));
+            caption.innerHTML=selected?`<small>${t('В плане','In this plan')} · ${esc(t(...selected.title))}
+              ${ovOnDay(selected,visit)?'':t(' · На эту дату не подтверждено',' · Not confirmed for this date')}</small>`:'';
+            link.href='#onview/walk/'+ovEncode(draft);
+          };
+          buttons.forEach(b=>b.onclick=()=>{
+            const value=ovStopProgramme(draft,id)?.id===b.dataset.chooseEvent?'':b.dataset.chooseEvent||'';
+            ovSetStopProgramme(draft,id,value);
+            ovTaste.choices[tag+'/'+id]=value;
+            ovRememberMatch(code,ovTaste);
+            paint();
+          });
+          paint();
+        });
+      });
     }
     if(pin)pin.checked=ovTaste.pinned;
     const modes=$$('[data-find]',el);
@@ -63479,11 +63545,7 @@ function ovWalkView(el,p){
       if(node.dataset.showAt&&!join){
         const stop=node.dataset.showAt;
         if(!stops.includes(stop)||key&&ovEventIndex.get(key)?.venueId!==stop)return;
-        if(ovEventIndex.get(p.subject)?.venueId===stop)p.subject=key;
-        else{
-          p.programmes=ovProgrammeKeys(p).filter(id=>ovEventIndex.get(id)?.venueId!==stop);
-          if(key)p.programmes.push(key);
-        }
+        ovSetStopProgramme(p,stop,key);
         update('#'+node.id);
         return;
       }

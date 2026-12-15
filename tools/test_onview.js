@@ -492,3 +492,15 @@ test('an exhibition scale pair must name two distinct documented objects in that
   assert.equal(events.find(e=>e.id==='rm-2010-benois-versailles').venueId,'spb-rusmuseum-mikhailovsky');
   assert.notEqual(trianon.show.venueId,'spb-rusmuseum-mikhailovsky');
 });
+
+test('a four-stop programme fits the canonical plan and guest QR size limits',()=>{
+  const {OV_LENSES,OV_VENUES,OV_COLLECTION,OV_EVENTS,ON_VIEW}=require('./check_onview');
+  const longest=ids=>Math.max(...ids.map(id=>id.length));
+  const stops=4*longest(OV_VENUES.map(v=>v.venueId))+3;
+  const event=longest(OV_EVENTS.map(e=>e.id));
+  const theme=longest([...OV_COLLECTION,...ON_VIEW].map(w=>w.id));
+  const extras='~p1:'.length+4*event+3;
+  const code=stops+longest(OV_LENSES.map(l=>l.lensId))+'~~10~2026-12-26T12:00~'.length+Math.max(event,theme)+extras;
+  assert(code+17<=480);
+  assert(code+'https://mikhail-tik.github.io/subhasta/#onview/join/'.length<=550);
+});

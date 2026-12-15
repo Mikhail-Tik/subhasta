@@ -209,3 +209,15 @@
 .ow-selected{margin-top:10px;border-left:2px solid var(--gilt);padding-left:11px}
 #v-onview .ow .ow-selected a{font:17px/1.35 var(--read);text-decoration:underline;text-underline-offset:3px}
 #v-onview .ow .ow-selected small a,.ow .ow-unconfirmed{font:14px/1.5 var(--ui);color:var(--gilt)}
+
+.ow-pick{margin-top:6px}
+.ow-pick summary{font:14px/1.4 var(--ui);padding:10px 0;color:var(--gilt)}
+.ow-pick>div{max-height:280px;overflow:auto;padding:3px;overscroll-behavior:contain}
+.ow-pick>div>div{margin-bottom:10px}
+.ow .ow-pick button{width:100%;padding:10px 11px;font:16px/1.35 var(--read)}
+.ow .ow-pick button[aria-pressed=true]{border-left:4px solid var(--gilt);color:var(--ink);opacity:1}
+.ow .ow-pick button[aria-pressed=true]::before{content:'✓ ';color:var(--gilt)}
+.ow-pick small a{font-size:14px;padding:0;white-space:nowrap}
+.ow-picked small{border-left:2px solid var(--gilt);padding:4px 8px;margin:6px 0}
+.ow-pick[open]+.ow-picked{display:none}
+.ow-pick button,.ow-pick summary{scroll-margin-block:96px 18px}

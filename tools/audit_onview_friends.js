@@ -33,6 +33,9 @@ async function audit(){
         await page.selectOption('#ow-first','books');
         await page.selectOption('#ow-second','hidden');
         await page.waitForSelector('[data-friend-pair]');
+        const pick=page.locator('.ow-pair').first().locator('.ow-pick').first();
+        await pick.locator('summary').click();
+        await pick.locator('button').first().click();
         for(const [width,height] of sizes){
           await page.setViewportSize({width,height});
           const issues=await pane.evaluate(async el=>{

@@ -97,6 +97,52 @@ async function audit(){
       }
       count++;
     }
+    await click('#langBtn');
+    await p.waitForSelector('html[lang=ru] .ow');
+    for(const [route,ids] of [
+      ['volkhonka',['tretyakov-bakst-2026','tretyakov-polenov-2026']],
+      ['spb-fontanka',['ru-great-women-mikhailovsky','ru-kandinsky-160-benois']]
+    ]){
+      await p.goto(base+'plan/'+route);
+      await p.waitForSelector('#ow-when');
+      await get('#ow-when').fill('2026-12-26T12:00');
+      await get('#ow-when').blur();
+      await click('.ow-find summary');await click('[data-find=friends]');
+      await get('#ow-first').selectOption('art');await get('#ow-second').selectOption('books');
+      const source=p.url();
+      const panel=get('.ow-pair').first();
+      for(const [i,id] of ids.entries()){
+        const pick=panel.locator('.ow-pick').nth(i);
+        await pick.locator('summary').click();
+        const button=pick.locator('[data-choose-event="'+id+'"]');
+        assert.equal(await button.getAttribute('aria-pressed'),'false');
+        const e=OV_EVENTS.find(event=>event.id===id);
+        assert.equal(await pick.locator('a[href="'+e.url+'"]').count(),1);
+        await button.click();
+        assert.equal(await button.getAttribute('aria-pressed'),'true');
+        assert.equal(p.url(),source);
+      }
+      assert.equal(await panel.locator('.ow-picked small').count(),2);
+      const link=panel.locator('a[data-friend-pair]');
+      assert((await link.getAttribute('href')).endsWith('~p1:'+ids.join('.')));
+      if(directory){
+        await p.setViewportSize({width:1440,height:1800});
+        await p.evaluate(()=>window.scrollTo(0,0));
+        await get('.ow-find').first().screenshot({path:directory+'/'+route+'.jpg',quality:90});
+        await p.setViewportSize({width:390,height:1850});
+        await panel.screenshot({path:directory+'/'+route+'-phone.jpg',quality:90});
+      }
+      await panel.locator('.ow-pick summary').first().click();
+      assert(await panel.locator('.ow-picked small').first().isVisible());
+      await p.setViewportSize({width:390,height:844});
+      await link.click();await p.waitForSelector('[data-selected-event]');
+      assert.deepEqual(await selected(),ids);
+      await p.goBack();await p.waitForSelector('.ow-picked small');
+      assert.equal(await panel.locator('.ow-picked small').count(),2);
+      await panel.locator('.ow-pick summary').first().click();
+      await panel.locator('[data-choose-event="'+ids[0]+'"]').click();
+      assert((await link.getAttribute('href')).endsWith('~p1:'+ids[1]));
+    }
     assert.deepEqual(errors,[]);
     console.log('PASS · four programme pairs, invitation, QR view, calendar, guest, copy, reload, lens, dates, order, removal and malformed codes');
   }finally{await browser.close();}
