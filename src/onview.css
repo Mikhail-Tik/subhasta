@@ -349,6 +349,7 @@
 #v-onview .ov-venues .live small{font-size:12px;color:var(--verd);margin-top:4px}
 .ov-venues .live small::before{content:"";display:inline-block;background:currentColor;width:6px;height:6px;border-radius:50%;margin-right:6px}
 .ov-plate.ov-inventory b{font-size:clamp(10px,10cqw,23px);text-align:center}
+.ov-plate.ov-inventory b:has(wbr){font-size:clamp(10px,7.4cqw,21px);text-wrap:balance}
 .ov-gallery li{content-visibility:auto;contain-intrinsic-size:auto 400px}
 @media(max-width:1009px){
   .ov-calendar{grid-template-columns:minmax(0,1fr) minmax(345px,1fr)}
@@ -437,6 +438,8 @@
 .oc-pair h2 a{text-decoration:none}
 .oc-pair h2 a:hover{text-decoration:underline}
 #v-onview .oc p{font:17px/1.46 var(--read);color:var(--ink2);margin:12px 0}
+#v-onview #ov-record .ov-size-note,#v-onview .oc .ov-size-note{margin:10px 0 16px;padding-left:12px;border-left:2px solid var(--rule2);max-width:70ch;color:var(--ink2);font:15px/1.5 var(--ui)}
+#v-onview .ov-size-note a{text-underline-offset:3px}
 #v-onview .oc .oc-delta{font:15px/1.5 var(--ui);color:var(--ink);text-align:center;margin:18px 0}
 .oc-pair strong{font:normal 25px/1.3 var(--display)}
 @media(max-width:670px){

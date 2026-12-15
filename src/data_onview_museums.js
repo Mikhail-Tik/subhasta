@@ -4677,6 +4677,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-kandinsky-composition-vii",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Wassily Kandinsky",
     "artistRu": "Василий Кандинский",
     "title": "Composition VII",
@@ -4715,6 +4716,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-polenov-moscow-courtyard",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Vasily Polenov",
     "artistRu": "Василий Поленов",
     "title": "Moscow Courtyard",
@@ -4754,6 +4756,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-polenov-grandmothers-garden",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Vasily Polenov",
     "artistRu": "Василий Поленов",
     "title": "Grandmother’s Garden",
@@ -4793,6 +4796,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-fedotov-major",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Pavel Fedotov",
     "artistRu": "Павел Федотов",
     "title": "The Major’s Marriage Proposal",
@@ -4831,6 +4835,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-bryullov-self-portrait",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Karl Bryullov",
     "artistRu": "Карл Брюллов",
     "title": "Self-Portrait",
@@ -4869,6 +4874,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-jacobi-court-jesters",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Valery Jacobi",
     "artistRu": "Валерий Якоби",
     "title": "Jesters at the Court of Empress Anna Ioannovna",
@@ -4907,6 +4913,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-ivanov-priam",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Alexander Ivanov",
     "artistRu": "Александр Иванов",
     "title": "Priam Begging Achilles for the Body of Hector",
@@ -4944,6 +4951,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-borovikovsky-lopukhina",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Vladimir Borovikovsky",
     "artistRu": "Владимир Боровиковский",
     "title": "Portrait of Maria Ivanovna Lopukhina",
@@ -4981,6 +4989,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-savrasov-rooks",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Alexei Savrasov",
     "artistRu": "Алексей Саврасов",
     "title": "The Rooks Have Arrived",
@@ -5019,6 +5028,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-levitan-eternal-peace",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Isaac Levitan",
     "artistRu": "Исаак Левитан",
     "title": "Above Eternal Peace",
@@ -6181,6 +6191,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-malevich-black-square",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Kazimir Malevich",
     "artistRu": "Казимир Малевич",
     "title": "Black Suprematist Square",
@@ -6256,6 +6267,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-ivanov-appearance-of-christ",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Alexander Ivanov",
     "artistRu": "Александр Иванов",
     "title": "The Appearance of Christ to the People (The Appearance of the Messiah)",
@@ -6872,6 +6884,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-dvornikov-sea",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Tit Dvornikov",
     "artistRu": "Тит Дворников",
     "title": "By the Sea",
@@ -6909,6 +6922,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-zhukovsky-autumn",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Stanislav Zhukovsky",
     "artistRu": "Станислав Жуковский",
     "title": "Autumn Forest",
@@ -6946,6 +6960,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-tarkhov-room",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Nikolai Tarkhov",
     "artistRu": "Николай Тархов",
     "title": "Mother’s Room in the Morning",
@@ -6984,6 +6999,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-shemyakin-hyacinths",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Mikhail Fyodorovich Shemyakin",
     "artistRu": "Михаил Шемякин",
     "title": "Hyacinths at Night",
@@ -7021,6 +7037,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-serov-window",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Valentin Serov",
     "artistRu": "Валентин Серов",
     "title": "Window",
@@ -7058,6 +7075,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-korovin-park",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Konstantin Korovin",
     "artistRu": "Константин Коровин",
     "title": "In the Park",
@@ -7095,6 +7113,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-bogdanov-belsky-summer",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Nikolai Bogdanov-Belsky",
     "artistRu": "Николай Богданов-Бельский",
     "title": "Summer",
@@ -7132,6 +7151,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-baranov-rossine-path",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Vladimir Baranov-Rossiné",
     "artistRu": "Владимир Баранов-Россине",
     "title": "Garden Path",
@@ -7883,6 +7903,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-vrubel-seated-demon",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Mikhail Vrubel",
     "artistRu": "Михаил Врубель",
     "title": "Seated Demon",
@@ -7921,6 +7942,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-vrubel-pearl",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Mikhail Vrubel",
     "artistRu": "Михаил Врубель",
     "title": "The Pearl",
@@ -7959,6 +7981,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-repin-unexpected-return",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Ilya Repin",
     "artistRu": "Илья Репин",
     "title": "They Did Not Expect Him",
@@ -7997,6 +8020,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-repin-baroness",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Ilya Repin",
     "artistRu": "Илья Репин",
     "title": "Portrait of Baroness V. I. Uexküll von Gyllenband",
@@ -8035,6 +8059,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-repin-alexander-iii",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Ilya Repin",
     "artistRu": "Илья Репин",
     "title": "Alexander III Receiving Rural District Elders in the Courtyard of the Petrovsky Palace in Moscow",
@@ -8619,6 +8644,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-serov-europa",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Valentin Serov",
     "artistRu": "Валентин Серов",
     "title": "The Rape of Europa",
@@ -8648,6 +8674,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-serov-girl-with-peaches",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Valentin Serov",
     "artistRu": "Валентин Серов",
     "title": "Girl with Peaches",
@@ -8676,6 +8703,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-serov-mika-morozov",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Valentin Serov",
     "artistRu": "Валентин Серов",
     "title": "Mika Morozov",
@@ -8704,6 +8732,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-vrubel-swan-princess",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Mikhail Vrubel",
     "artistRu": "Михаил Врубель",
     "title": "The Swan Princess",
@@ -8732,6 +8761,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-repin-ivan-the-terrible",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Ilya Repin",
     "artistRu": "Илья Репин",
     "title": "Ivan the Terrible and His Son Ivan on 16 November 1581",
@@ -8761,6 +8791,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-perov-dostoevsky",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Vasily Perov",
     "artistRu": "Василий Перов",
     "title": "Portrait of Fyodor Dostoevsky",
@@ -8789,6 +8820,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-perov-hunters",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Vasily Perov",
     "artistRu": "Василий Перов",
     "title": "Hunters at Rest",
@@ -8817,6 +8849,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-perov-troika",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Vasily Perov",
     "artistRu": "Василий Перов",
     "title": "Troika. Apprentices Hauling Water",
@@ -8845,6 +8878,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-shishkin-pine-forest",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Ivan Shishkin",
     "artistRu": "Иван Шишкин",
     "title": "Morning in a Pine Forest",
@@ -8874,6 +8908,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-shishkin-pine-forest-study",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Ivan Shishkin",
     "artistRu": "Иван Шишкин",
     "title": "Morning in a Pine Forest. Study for the Painting of the Same Name (1889, Tretyakov Gallery)",
@@ -8903,6 +8938,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-malevich-woman-with-rake",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Kazimir Malevich",
     "artistRu": "Казимир Малевич",
     "title": "Woman with a Rake",
@@ -8931,6 +8967,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-malevich-haymaking",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Kazimir Malevich",
     "artistRu": "Казимир Малевич",
     "title": "At the Haymaking",
@@ -8959,6 +8996,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-goncharova-peacock",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Natalia Goncharova",
     "artistRu": "Наталия Гончарова",
     "title": "Peacock in Bright Sunlight (Egyptian Style)",
@@ -8987,6 +9025,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-goncharova-haymaking",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Natalia Goncharova",
     "artistRu": "Наталия Гончарова",
     "title": "Haymaking",
@@ -9016,6 +9055,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-larionov-resting-soldier",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Mikhail Larionov",
     "artistRu": "Михаил Ларионов",
     "title": "Soldier at Rest",
@@ -9044,6 +9084,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-larionov-winter",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Mikhail Larionov",
     "artistRu": "Михаил Ларионов",
     "title": "Winter. The Seasons (New Primitivism)",
@@ -9073,6 +9114,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-kandinsky-white-oval",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Wassily Kandinsky",
     "artistRu": "Василий Кандинский",
     "title": "White Oval",
@@ -9101,6 +9143,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-kandinsky-cold-forms",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Wassily Kandinsky",
     "artistRu": "Василий Кандинский",
     "title": "Improvisation of Cold Forms",
@@ -9129,6 +9172,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-ovchinnikov-odysseus",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Vladimir Ovchinnikov",
     "artistRu": "Владимир Овчинников",
     "title": "Odysseus and Sirens",
@@ -9157,6 +9201,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-mikhailov-sisyphus",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Vyacheslav Mikhailov",
     "artistRu": "Вячеслав Михайлов",
     "title": "Legend of Sisyphus",
@@ -9185,6 +9230,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-yanovsky-walls",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Dmitry Yanovsky",
     "artistRu": "Дмитрий Яновский",
     "title": "From “The Walls” Series",
@@ -9213,6 +9259,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-khudyakov-farewell",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Konstantin Khudyakov",
     "artistRu": "Константин Худяков",
     "title": "Farewell of Slavianka",
@@ -9241,6 +9288,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-margolin-elizabeth",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Dmitry Margolin",
     "artistRu": "Дмитрий Марголин",
     "title": "Elizabeth",
@@ -9269,6 +9317,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-pesterev-rain-two",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Alexander Pesterev",
     "artistRu": "Александр Пестерев",
     "title": "Rain − 2",
@@ -9297,6 +9346,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-sopina-angel",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Yulia Sopina",
     "artistRu": "Юлия Сопина",
     "title": "Angel",
@@ -9325,6 +9375,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-savrasov-pioneer",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Evgeniy Savrasov",
     "artistRu": "Евгений Саврасов",
     "title": "Pioneer Girl",
@@ -9353,6 +9404,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-gorban-conscripts",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Pyotr Gorban",
     "artistRu": "Петр Горбань",
     "title": "Conscripts",
@@ -9381,6 +9433,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-nikiforov-repair",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Yuri Nikiforov",
     "artistRu": "Юрий Никифоров",
     "title": "Repairing the Destroyed Surface",
@@ -9409,6 +9462,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-rybakov-shore",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Nikolai Rybakov",
     "artistRu": "Николай Рыбаков",
     "title": "Melancholy at the Shore",
@@ -9437,6 +9491,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-zubkov-pier",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Gennady Zubkov",
     "artistRu": "Геннадий Зубков",
     "title": "By the Pier",
@@ -9465,6 +9520,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-volosenkov-venus",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Felix Volosenkov",
     "artistRu": "Феликс Волосенков",
     "title": "Venus of Sverdlovsk",
@@ -9493,6 +9549,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-chahal-popolo",
+    "sizeEvidence": "axes-unlabelled",
     "artist": "Gor Chahal",
     "artistRu": "Гор Чахал",
     "title": "Untitled",

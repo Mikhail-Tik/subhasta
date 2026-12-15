@@ -18,8 +18,32 @@ const ovChecked=w=>ovText('Проверено','Checked')+' '+w.checked.split('-
 /** @param {OnViewItem} w */
 const ovYear=w=>w.year==='XVIII'?ovText('XVIII век','18th century'):ovText(w.yearRu||w.year.replace(/^c\. /,'ок. '),w.year);
 /** @param {OnViewItem} w */
-const ovSize=w=>ovText(w.size.replaceAll('.',',').replaceAll('cm','см'),w.size)+
-  (w.collection&&w.sizeScope==='sight'?ovText(' в свету',' (sight size)'):'');
+const ovUnitUnprinted=w=>!!w.collection&&w.sizeEvidence==='unit-unprinted';
+/** @param {OnViewItem} w */
+function ovSize(w){
+  // The stored format keeps the numeric axes parsable. Print only documented units.
+  const value=ovUnitUnprinted(w)?w.size.replace(/ cm$/,''):w.size;
+  return ovText(value.replaceAll('.',',').replaceAll('cm','см'),value)+
+    (w.collection&&w.sizeScope==='sight'?ovText(' в свету',' (sight size)'):'');
+}
+/** @param {OnViewMuseum} w */
+function ovDimensionArchive(w){
+  const m=w.collection;
+  return ovUnitUnprinted(w)&&m.url.startsWith('https://www.rusimp.su/paints/')&&
+    m.extraUrl?.startsWith('https://web.archive.org/web/')?m.extraUrl:'';
+}
+/** @param {OnViewMuseum} w */
+function ovSizeNote(w){
+  const t=ovText;
+  if(!w.sizeEvidence)return '';
+  const message=w.sizeEvidence==='axes-unlabelled'?t(
+    'Музей приводит три размера без названий осей. Пропорции рамы рассчитаны по первым двум числам.',
+    'The museum lists three measurements without labelling the axes. The outline uses the first two values.'):
+    t('В каталоге единица измерения не указана. Рама передаёт пропорции работы.',
+      'The catalogue gives no unit of measurement. The outline preserves the proportions of the work.');
+  const archive=ovDimensionArchive(w);
+  return `<p class="ov-size-note">${message}${archive?' '+ovSource(archive,t('Размеры в архиве музея','Measurements in the museum archive')):''}</p>`;
+}
 /** @param {OnViewSale} s */
 const ovLot=s=>ovText('Лот ','Lot ')+s.lot;
 /** @type {Map<string,Intl.DateTimeFormat>} */
@@ -226,9 +250,9 @@ function ovFrame(w,hideArtist=false){
   const {panels,ratio}=dim;
   const label=esc(hideArtist?ovTitle(w):ovArtist(w)+' · '+ovTitle(w));
   const image=w.image?`<img alt="${label}" loading="lazy" decoding="async" src="img/onview/${w.image.file}">`:'';
-  const plate=w.collection?`<span class="ov-plate ov-inventory"><span>${esc(ovCity(ovOrigin(w)))}</span><b>${esc(w.collection.inventory||ovYear(w))}</b><span>${esc(ovSize(w))}</span></span>`:`<span class="ov-plate"><span>${esc(w.sale.house)}</span><b>${esc(ovLot(w.sale))}</b><span>${esc(ovSize(w))}</span></span>`;
+  const plate=w.collection?`<span class="ov-plate ov-inventory"><span>${esc(ovCity(ovOrigin(w)))}</span><b>${esc(w.collection.inventory||ovYear(w)).replaceAll('_','_<wbr>')}</b><span>${esc(ovSize(w))}</span></span>`:`<span class="ov-plate"><span>${esc(w.sale.house)}</span><b>${esc(ovLot(w.sale))}</b><span>${esc(ovSize(w))}</span></span>`;
   return `<span class="ov-room ${image?'ov-picture':'ov-model'}" style="--ratio:${ratio};--pieces:${panels}">
-    <span class="ov-frame">${image||`<span class="ov-linen" role="img" aria-label="${ovText('Макет в пропорциях работы','Scale model')} · ${esc(ovSize(w))}">
+    <span class="ov-frame">${image||`<span class="ov-linen" role="img" aria-label="${ovText('Макет в пропорциях работы',w.collection&&w.sizeEvidence?'Proportional outline':'Scale model')} · ${esc(ovSize(w))}">
       ${Array.from({length:panels},()=>'<span></span>').join('')}${plate}</span>`}</span>
   </span>`;
 }

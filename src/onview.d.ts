@@ -77,6 +77,7 @@ interface OnViewWork extends OnViewIdentity {
 }
 interface OnViewMuseum extends OnViewIdentity {
   sizeScope?:'sight'
+  sizeEvidence?:'unit-unprinted'|'axes-unlabelled'
   eventSources?:Record<string,string>
   sale?: never
   titleRu: string

@@ -744,6 +744,7 @@ function ovMuseumRecord(el,w){
       ${ovBadge(w)}</div>
       <p class="ov-caption">${esc(ovArtist(w))} · ${esc(ovYear(w))}</p>
       <h1>${esc(ovTitle(w))}</h1><p class="ov-medium">${esc(t(...w.medium))} · ${esc(ovSize(w))}${m.inventory?' · '+t('Инв. ','Inv. ')+esc(m.inventory):''}</p>
+      ${ovSizeNote(w)}
       ${site?`<a class="ov-work-lens" href="#${ovVenueLens(ovVenue(site))}/work/${w.id}">City Lens · ${exhibition?t('Адрес показа','Display venue'):t('Адрес собрания','Collection venue')} →</a>`:''}
     </header>
     <div class="ov-diptych">
@@ -769,7 +770,7 @@ function ovMuseumRecord(el,w){
           'On the museum page, open the image labelled “'+esc(w.titleRu)+'” to check the medium and measurements.')}</p>`:''}
         <div>${ovSource(m.url,t('Музейный каталог','Museum record'))}
           ${ovSource(v.url,'venueId' in v?t('Площадка и адрес','Venue and address'):t('Музей','Museum'))}
-          ${m.extraUrl?ovSource(m.extraUrl,w.id==='ru-serov-europa'?t('Для сравнения · этюд Sotheby’s','Compare · Sotheby’s study'):t('Дополнительный источник','Supporting record')):''}
+          ${m.extraUrl&&!ovDimensionArchive(w)?ovSource(m.extraUrl,w.id==='ru-serov-europa'?t('Для сравнения · этюд Sotheby’s','Compare · Sotheby’s study'):t('Дополнительный источник','Supporting record')):''}
           ${sale&&sale.url!==m.url?ovSource(sale.url,t(...sale.label)+' · '+t('Лот ','Lot ')+sale.lot):''}</div>
       </section>
       <section><h2 class="ov-caption">${t('Публичный показ','Public display')}</h2>

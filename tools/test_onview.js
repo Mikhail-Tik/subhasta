@@ -1696,3 +1696,4 @@ test('Yeltsin Centre slots follow each programme and its local date',()=>{
   const gifts=OV_EVENTS.find(e=>e.id==='ekb-little-gifts');
   assert.equal(gifts.finishes['2027-01-30']['14:00'].at,'15:00');
 });
+require('./test_onview_early_records');

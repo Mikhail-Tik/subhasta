@@ -209,6 +209,9 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     const shape=ovDimensions(w.size);
     assert(shape&&shape.ratio>=.03&&shape.ratio<=30&&Number.isFinite(shape.ratio),id+' invalid proportions');
     if(w.sizeScope!==undefined)assert(w.sizeScope==='sight'&&shape.panels===1&&!shape.depth,id+' measurement type');
+    if(w.sizeEvidence!==undefined)assert(shape.panels===1&&(
+      (w.sizeEvidence==='unit-unprinted'&&!shape.depth)||
+      (w.sizeEvidence==='axes-unlabelled'&&shape.depth&&!w.sizeScope)),id+' measurement evidence');
     // Only this documented pair may share the four identity fields.
     // Catalogue and exhibition label must independently identify each sheet.
     const sheet=id==='ru-roerich-kiss'?'1979':id==='ru-roerich-kiss-1982'?'1982':'';

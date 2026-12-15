@@ -3422,6 +3422,7 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
 #v-onview .ov-venues .live small{font-size:12px;color:var(--verd);margin-top:4px}
 .ov-venues .live small::before{content:"";display:inline-block;background:currentColor;width:6px;height:6px;border-radius:50%;margin-right:6px}
 .ov-plate.ov-inventory b{font-size:clamp(10px,10cqw,23px);text-align:center}
+.ov-plate.ov-inventory b:has(wbr){font-size:clamp(10px,7.4cqw,21px);text-wrap:balance}
 .ov-gallery li{content-visibility:auto;contain-intrinsic-size:auto 400px}
 @media(max-width:1009px){
   .ov-calendar{grid-template-columns:minmax(0,1fr) minmax(345px,1fr)}
@@ -3510,6 +3511,8 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
 .oc-pair h2 a{text-decoration:none}
 .oc-pair h2 a:hover{text-decoration:underline}
 #v-onview .oc p{font:17px/1.46 var(--read);color:var(--ink2);margin:12px 0}
+#v-onview #ov-record .ov-size-note,#v-onview .oc .ov-size-note{margin:10px 0 16px;padding-left:12px;border-left:2px solid var(--rule2);max-width:70ch;color:var(--ink2);font:15px/1.5 var(--ui)}
+#v-onview .ov-size-note a{text-underline-offset:3px}
 #v-onview .oc .oc-delta{font:15px/1.5 var(--ui);color:var(--ink);text-align:center;margin:18px 0}
 .oc-pair strong{font:normal 25px/1.3 var(--display)}
 @media(max-width:670px){
@@ -14744,6 +14747,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-kandinsky-composition-vii",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Wassily Kandinsky",
     "artistRu": "Василий Кандинский",
     "title": "Composition VII",
@@ -14782,6 +14786,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-polenov-moscow-courtyard",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Vasily Polenov",
     "artistRu": "Василий Поленов",
     "title": "Moscow Courtyard",
@@ -14821,6 +14826,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-polenov-grandmothers-garden",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Vasily Polenov",
     "artistRu": "Василий Поленов",
     "title": "Grandmother’s Garden",
@@ -14860,6 +14866,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-fedotov-major",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Pavel Fedotov",
     "artistRu": "Павел Федотов",
     "title": "The Major’s Marriage Proposal",
@@ -14898,6 +14905,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-bryullov-self-portrait",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Karl Bryullov",
     "artistRu": "Карл Брюллов",
     "title": "Self-Portrait",
@@ -14936,6 +14944,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-jacobi-court-jesters",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Valery Jacobi",
     "artistRu": "Валерий Якоби",
     "title": "Jesters at the Court of Empress Anna Ioannovna",
@@ -14974,6 +14983,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-ivanov-priam",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Alexander Ivanov",
     "artistRu": "Александр Иванов",
     "title": "Priam Begging Achilles for the Body of Hector",
@@ -15011,6 +15021,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-borovikovsky-lopukhina",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Vladimir Borovikovsky",
     "artistRu": "Владимир Боровиковский",
     "title": "Portrait of Maria Ivanovna Lopukhina",
@@ -15048,6 +15059,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-savrasov-rooks",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Alexei Savrasov",
     "artistRu": "Алексей Саврасов",
     "title": "The Rooks Have Arrived",
@@ -15086,6 +15098,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-levitan-eternal-peace",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Isaac Levitan",
     "artistRu": "Исаак Левитан",
     "title": "Above Eternal Peace",
@@ -16248,6 +16261,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-malevich-black-square",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Kazimir Malevich",
     "artistRu": "Казимир Малевич",
     "title": "Black Suprematist Square",
@@ -16323,6 +16337,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-ivanov-appearance-of-christ",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Alexander Ivanov",
     "artistRu": "Александр Иванов",
     "title": "The Appearance of Christ to the People (The Appearance of the Messiah)",
@@ -16939,6 +16954,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-dvornikov-sea",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Tit Dvornikov",
     "artistRu": "Тит Дворников",
     "title": "By the Sea",
@@ -16976,6 +16992,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-zhukovsky-autumn",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Stanislav Zhukovsky",
     "artistRu": "Станислав Жуковский",
     "title": "Autumn Forest",
@@ -17013,6 +17030,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-tarkhov-room",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Nikolai Tarkhov",
     "artistRu": "Николай Тархов",
     "title": "Mother’s Room in the Morning",
@@ -17051,6 +17069,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-shemyakin-hyacinths",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Mikhail Fyodorovich Shemyakin",
     "artistRu": "Михаил Шемякин",
     "title": "Hyacinths at Night",
@@ -17088,6 +17107,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-serov-window",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Valentin Serov",
     "artistRu": "Валентин Серов",
     "title": "Window",
@@ -17125,6 +17145,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-korovin-park",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Konstantin Korovin",
     "artistRu": "Константин Коровин",
     "title": "In the Park",
@@ -17162,6 +17183,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-bogdanov-belsky-summer",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Nikolai Bogdanov-Belsky",
     "artistRu": "Николай Богданов-Бельский",
     "title": "Summer",
@@ -17199,6 +17221,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-baranov-rossine-path",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Vladimir Baranov-Rossiné",
     "artistRu": "Владимир Баранов-Россине",
     "title": "Garden Path",
@@ -17950,6 +17973,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-vrubel-seated-demon",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Mikhail Vrubel",
     "artistRu": "Михаил Врубель",
     "title": "Seated Demon",
@@ -17988,6 +18012,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-vrubel-pearl",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Mikhail Vrubel",
     "artistRu": "Михаил Врубель",
     "title": "The Pearl",
@@ -18026,6 +18051,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-repin-unexpected-return",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Ilya Repin",
     "artistRu": "Илья Репин",
     "title": "They Did Not Expect Him",
@@ -18064,6 +18090,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-repin-baroness",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Ilya Repin",
     "artistRu": "Илья Репин",
     "title": "Portrait of Baroness V. I. Uexküll von Gyllenband",
@@ -18102,6 +18129,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-repin-alexander-iii",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Ilya Repin",
     "artistRu": "Илья Репин",
     "title": "Alexander III Receiving Rural District Elders in the Courtyard of the Petrovsky Palace in Moscow",
@@ -18686,6 +18714,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-serov-europa",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Valentin Serov",
     "artistRu": "Валентин Серов",
     "title": "The Rape of Europa",
@@ -18715,6 +18744,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-serov-girl-with-peaches",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Valentin Serov",
     "artistRu": "Валентин Серов",
     "title": "Girl with Peaches",
@@ -18743,6 +18773,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-serov-mika-morozov",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Valentin Serov",
     "artistRu": "Валентин Серов",
     "title": "Mika Morozov",
@@ -18771,6 +18802,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-vrubel-swan-princess",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Mikhail Vrubel",
     "artistRu": "Михаил Врубель",
     "title": "The Swan Princess",
@@ -18799,6 +18831,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-repin-ivan-the-terrible",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Ilya Repin",
     "artistRu": "Илья Репин",
     "title": "Ivan the Terrible and His Son Ivan on 16 November 1581",
@@ -18828,6 +18861,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-perov-dostoevsky",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Vasily Perov",
     "artistRu": "Василий Перов",
     "title": "Portrait of Fyodor Dostoevsky",
@@ -18856,6 +18890,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-perov-hunters",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Vasily Perov",
     "artistRu": "Василий Перов",
     "title": "Hunters at Rest",
@@ -18884,6 +18919,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-perov-troika",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Vasily Perov",
     "artistRu": "Василий Перов",
     "title": "Troika. Apprentices Hauling Water",
@@ -18912,6 +18948,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-shishkin-pine-forest",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Ivan Shishkin",
     "artistRu": "Иван Шишкин",
     "title": "Morning in a Pine Forest",
@@ -18941,6 +18978,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-shishkin-pine-forest-study",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Ivan Shishkin",
     "artistRu": "Иван Шишкин",
     "title": "Morning in a Pine Forest. Study for the Painting of the Same Name (1889, Tretyakov Gallery)",
@@ -18970,6 +19008,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-malevich-woman-with-rake",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Kazimir Malevich",
     "artistRu": "Казимир Малевич",
     "title": "Woman with a Rake",
@@ -18998,6 +19037,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-malevich-haymaking",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Kazimir Malevich",
     "artistRu": "Казимир Малевич",
     "title": "At the Haymaking",
@@ -19026,6 +19066,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-goncharova-peacock",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Natalia Goncharova",
     "artistRu": "Наталия Гончарова",
     "title": "Peacock in Bright Sunlight (Egyptian Style)",
@@ -19054,6 +19095,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-goncharova-haymaking",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Natalia Goncharova",
     "artistRu": "Наталия Гончарова",
     "title": "Haymaking",
@@ -19083,6 +19125,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-larionov-resting-soldier",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Mikhail Larionov",
     "artistRu": "Михаил Ларионов",
     "title": "Soldier at Rest",
@@ -19111,6 +19154,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-larionov-winter",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Mikhail Larionov",
     "artistRu": "Михаил Ларионов",
     "title": "Winter. The Seasons (New Primitivism)",
@@ -19140,6 +19184,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-kandinsky-white-oval",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Wassily Kandinsky",
     "artistRu": "Василий Кандинский",
     "title": "White Oval",
@@ -19168,6 +19213,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-kandinsky-cold-forms",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Wassily Kandinsky",
     "artistRu": "Василий Кандинский",
     "title": "Improvisation of Cold Forms",
@@ -19196,6 +19242,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-ovchinnikov-odysseus",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Vladimir Ovchinnikov",
     "artistRu": "Владимир Овчинников",
     "title": "Odysseus and Sirens",
@@ -19224,6 +19271,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-mikhailov-sisyphus",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Vyacheslav Mikhailov",
     "artistRu": "Вячеслав Михайлов",
     "title": "Legend of Sisyphus",
@@ -19252,6 +19300,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-yanovsky-walls",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Dmitry Yanovsky",
     "artistRu": "Дмитрий Яновский",
     "title": "From “The Walls” Series",
@@ -19280,6 +19329,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-khudyakov-farewell",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Konstantin Khudyakov",
     "artistRu": "Константин Худяков",
     "title": "Farewell of Slavianka",
@@ -19308,6 +19358,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-margolin-elizabeth",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Dmitry Margolin",
     "artistRu": "Дмитрий Марголин",
     "title": "Elizabeth",
@@ -19336,6 +19387,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-pesterev-rain-two",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Alexander Pesterev",
     "artistRu": "Александр Пестерев",
     "title": "Rain − 2",
@@ -19364,6 +19416,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-sopina-angel",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Yulia Sopina",
     "artistRu": "Юлия Сопина",
     "title": "Angel",
@@ -19392,6 +19445,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-savrasov-pioneer",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Evgeniy Savrasov",
     "artistRu": "Евгений Саврасов",
     "title": "Pioneer Girl",
@@ -19420,6 +19474,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-gorban-conscripts",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Pyotr Gorban",
     "artistRu": "Петр Горбань",
     "title": "Conscripts",
@@ -19448,6 +19503,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-nikiforov-repair",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Yuri Nikiforov",
     "artistRu": "Юрий Никифоров",
     "title": "Repairing the Destroyed Surface",
@@ -19476,6 +19532,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-rybakov-shore",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Nikolai Rybakov",
     "artistRu": "Николай Рыбаков",
     "title": "Melancholy at the Shore",
@@ -19504,6 +19561,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-zubkov-pier",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Gennady Zubkov",
     "artistRu": "Геннадий Зубков",
     "title": "By the Pier",
@@ -19532,6 +19590,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-volosenkov-venus",
+    "sizeEvidence": "unit-unprinted",
     "artist": "Felix Volosenkov",
     "artistRu": "Феликс Волосенков",
     "title": "Venus of Sverdlovsk",
@@ -19560,6 +19619,7 @@ const OV_COLLECTION=[
   },
   {
     "id": "ru-chahal-popolo",
+    "sizeEvidence": "axes-unlabelled",
     "artist": "Gor Chahal",
     "artistRu": "Гор Чахал",
     "title": "Untitled",
@@ -91541,8 +91601,32 @@ const ovChecked=w=>ovText('Проверено','Checked')+' '+w.checked.split('-
 /** @param {OnViewItem} w */
 const ovYear=w=>w.year==='XVIII'?ovText('XVIII век','18th century'):ovText(w.yearRu||w.year.replace(/^c\. /,'ок. '),w.year);
 /** @param {OnViewItem} w */
-const ovSize=w=>ovText(w.size.replaceAll('.',',').replaceAll('cm','см'),w.size)+
-  (w.collection&&w.sizeScope==='sight'?ovText(' в свету',' (sight size)'):'');
+const ovUnitUnprinted=w=>!!w.collection&&w.sizeEvidence==='unit-unprinted';
+/** @param {OnViewItem} w */
+function ovSize(w){
+  // The stored format keeps the numeric axes parsable. Print only documented units.
+  const value=ovUnitUnprinted(w)?w.size.replace(/ cm$/,''):w.size;
+  return ovText(value.replaceAll('.',',').replaceAll('cm','см'),value)+
+    (w.collection&&w.sizeScope==='sight'?ovText(' в свету',' (sight size)'):'');
+}
+/** @param {OnViewMuseum} w */
+function ovDimensionArchive(w){
+  const m=w.collection;
+  return ovUnitUnprinted(w)&&m.url.startsWith('https://www.rusimp.su/paints/')&&
+    m.extraUrl?.startsWith('https://web.archive.org/web/')?m.extraUrl:'';
+}
+/** @param {OnViewMuseum} w */
+function ovSizeNote(w){
+  const t=ovText;
+  if(!w.sizeEvidence)return '';
+  const message=w.sizeEvidence==='axes-unlabelled'?t(
+    'Музей приводит три размера без названий осей. Пропорции рамы рассчитаны по первым двум числам.',
+    'The museum lists three measurements without labelling the axes. The outline uses the first two values.'):
+    t('В каталоге единица измерения не указана. Рама передаёт пропорции работы.',
+      'The catalogue gives no unit of measurement. The outline preserves the proportions of the work.');
+  const archive=ovDimensionArchive(w);
+  return `<p class="ov-size-note">${message}${archive?' '+ovSource(archive,t('Размеры в архиве музея','Measurements in the museum archive')):''}</p>`;
+}
 /** @param {OnViewSale} s */
 const ovLot=s=>ovText('Лот ','Lot ')+s.lot;
 /** @type {Map<string,Intl.DateTimeFormat>} */
@@ -91749,9 +91833,9 @@ function ovFrame(w,hideArtist=false){
   const {panels,ratio}=dim;
   const label=esc(hideArtist?ovTitle(w):ovArtist(w)+' · '+ovTitle(w));
   const image=w.image?`<img alt="${label}" loading="lazy" decoding="async" src="img/onview/${w.image.file}">`:'';
-  const plate=w.collection?`<span class="ov-plate ov-inventory"><span>${esc(ovCity(ovOrigin(w)))}</span><b>${esc(w.collection.inventory||ovYear(w))}</b><span>${esc(ovSize(w))}</span></span>`:`<span class="ov-plate"><span>${esc(w.sale.house)}</span><b>${esc(ovLot(w.sale))}</b><span>${esc(ovSize(w))}</span></span>`;
+  const plate=w.collection?`<span class="ov-plate ov-inventory"><span>${esc(ovCity(ovOrigin(w)))}</span><b>${esc(w.collection.inventory||ovYear(w)).replaceAll('_','_<wbr>')}</b><span>${esc(ovSize(w))}</span></span>`:`<span class="ov-plate"><span>${esc(w.sale.house)}</span><b>${esc(ovLot(w.sale))}</b><span>${esc(ovSize(w))}</span></span>`;
   return `<span class="ov-room ${image?'ov-picture':'ov-model'}" style="--ratio:${ratio};--pieces:${panels}">
-    <span class="ov-frame">${image||`<span class="ov-linen" role="img" aria-label="${ovText('Макет в пропорциях работы','Scale model')} · ${esc(ovSize(w))}">
+    <span class="ov-frame">${image||`<span class="ov-linen" role="img" aria-label="${ovText('Макет в пропорциях работы',w.collection&&w.sizeEvidence?'Proportional outline':'Scale model')} · ${esc(ovSize(w))}">
       ${Array.from({length:panels},()=>'<span></span>').join('')}${plate}</span>`}</span>
   </span>`;
 }
@@ -92816,6 +92900,7 @@ function ovMuseumRecord(el,w){
       ${ovBadge(w)}</div>
       <p class="ov-caption">${esc(ovArtist(w))} · ${esc(ovYear(w))}</p>
       <h1>${esc(ovTitle(w))}</h1><p class="ov-medium">${esc(t(...w.medium))} · ${esc(ovSize(w))}${m.inventory?' · '+t('Инв. ','Inv. ')+esc(m.inventory):''}</p>
+      ${ovSizeNote(w)}
       ${site?`<a class="ov-work-lens" href="#${ovVenueLens(ovVenue(site))}/work/${w.id}">City Lens · ${exhibition?t('Адрес показа','Display venue'):t('Адрес собрания','Collection venue')} →</a>`:''}
     </header>
     <div class="ov-diptych">
@@ -92841,7 +92926,7 @@ function ovMuseumRecord(el,w){
           'On the museum page, open the image labelled “'+esc(w.titleRu)+'” to check the medium and measurements.')}</p>`:''}
         <div>${ovSource(m.url,t('Музейный каталог','Museum record'))}
           ${ovSource(v.url,'venueId' in v?t('Площадка и адрес','Venue and address'):t('Музей','Museum'))}
-          ${m.extraUrl?ovSource(m.extraUrl,w.id==='ru-serov-europa'?t('Для сравнения · этюд Sotheby’s','Compare · Sotheby’s study'):t('Дополнительный источник','Supporting record')):''}
+          ${m.extraUrl&&!ovDimensionArchive(w)?ovSource(m.extraUrl,w.id==='ru-serov-europa'?t('Для сравнения · этюд Sotheby’s','Compare · Sotheby’s study'):t('Дополнительный источник','Supporting record')):''}
           ${sale&&sale.url!==m.url?ovSource(sale.url,t(...sale.label)+' · '+t('Лот ','Lot ')+sale.lot):''}</div>
       </section>
       <section><h2 class="ov-caption">${t('Публичный показ','Public display')}</h2>
@@ -96144,6 +96229,14 @@ function ovOpenPair(path){
   const w=ovWorks.get(first),other=ovWorks.get(next);
   if(w?.collection&&other?.collection&&ovCounterparts(w).includes(other))ovPair=[w,other];
 }
+/** @param {[OnViewMuseum,OnViewMuseum]} pair */
+function ovScaleNote(pair){
+  const t=ovText;
+  const labels=pair.map((w,i)=>ovUnitUnprinted(w)?'0'+(i+1):'').filter(Boolean).join(t(' и ',' and '));
+  if(!labels)return '';
+  return `<p class="ov-size-note">* ${t('В каталоге не указана единица измерения для '+labels+'. Шкала и расчёты исходят из того, что размеры даны в сантиметрах.',
+    'No unit is given for '+labels+'. The scale and calculations assume centimetres.')}</p>`;
+}
 /** @param {OnViewMuseum[]} works @param {boolean} overlap */
 function ovSilhouettes(works,overlap){
   const t=ovText;
@@ -96151,7 +96244,9 @@ function ovSilhouettes(works,overlap){
   const widest=Math.max(...dims.map(d=>d.width)),tallest=Math.max(...dims.map(d=>d.height));
   const k=Math.min((overlap?550:278)/widest,242/tallest);
   const scale=[200,100,50,20,10,5,2,1,.5].find(n=>n*k<=110)||.1;
-  const title=t('Контуры произведений в общем масштабе','Outlines drawn to the same scale');
+  const assumed=works.some(ovUnitUnprinted);
+  const title=assumed?t('Общий масштаб при условии, что размеры даны в сантиметрах','Shared scale assuming measurements in centimetres'):
+    t('Контуры произведений в общем масштабе','Outlines drawn to the same scale');
   return `<svg class="oc-stage" viewBox="0 0 660 358" role="img" aria-label="${title}">
     <defs>
       <pattern id="oc-weave" width="4" height="4" patternUnits="userSpaceOnUse">
@@ -96175,14 +96270,14 @@ function ovSilhouettes(works,overlap){
       </g>`;
     }).join('')}
     <path d="M20 319v8h${scale*k}v-8" stroke="#f4d59a" stroke-width="2" fill="none"/>
-    <text x="${30+scale*k}" y="332" fill="#f4d59a">${scale} ${t('см','cm')}</text>
+    <text x="${30+scale*k}" y="332" fill="#f4d59a">${scale} ${t('см','cm')}${assumed?'*':''}</text>
     <text x="634" y="332" text-anchor="end" fill="#e8dec9">${t('Высота × ширина','Height × width')}</text>
   </svg>`;
 }
 /** @param {HTMLElement} el @param {[OnViewMuseum,OnViewMuseum]} pair */
 function ovCompareView(el,pair){
   const t=ovText,[a,b]=pair;
-  const alternatives=ovCounterparts(a);
+  const alternatives=ovCounterparts(a),scaleNote=ovScaleNote(pair);
   const common=ovScaleShows.filter(e=>e.scalePair?.includes(a.id)&&e.scalePair.includes(b.id));
   const ds=pair.map(w=>/** @type {NonNullable<ReturnType<typeof ovDimensions>>} */(ovDimensions(w.size)));
   /** @param {'width'|'height'} key */
@@ -96218,15 +96313,17 @@ function ovCompareView(el,pair){
       <button data-oc-mode="1" aria-pressed="false">${t('Наложить контуры','Overlay outlines')}</button></div>
       ${alternatives.length>1?`<label>${t('Вторая работа','Second work')}<select id="oc-other">${alternatives.map(o=>`<option value="${o.id}"${o===b?' selected':''}>${esc([ovYear(o),o.collection.inventory||ovSize(o),ovTitle(o),ovArtist(o)].join(' · '))}</option>`).join('')}</select></label>`:''}
     </div>
+    ${scaleNote}
     <div class="oc-figure">${ovSilhouettes(pair,false)}</div>
     <p class="oc-delta" role="status"></p>
     ${challenge}<div class="oc-pair">${pair.map((w,i)=>`<section>
       <div class="ov-caption">0${i+1} · ${esc(ovArtist(w))}</div>
       <h2><a href="#onview/${w.id}">${esc(ovTitle(w))}&nbsp;→</a></h2>
       <p>${esc(ovYear(w))} · ${esc(t(...w.medium))}</p>
-      <strong>${esc(ovSize(w))}</strong>
+      <strong>${esc(ovSize(w))}${ovUnitUnprinted(w)?'*':''}</strong>
       <p>${esc(ovVenueName(ovCollectionOwner(w.collection)))}${w.collection.inventory?' · '+esc(w.collection.inventory):''}</p>
       <div>${ovSource(w.collection.url,t('Музейная запись','Museum record'))} · ${ovChecked(w)}</div>
+      ${ovDimensionArchive(w)?ovSource(ovDimensionArchive(w),t('Размеры в архиве музея','Measurements in the museum archive')):''}
       ${common.map(e=>{
         const label=w.eventSources?.[e.id]||(e.url===w.show?.url?w.show.extraUrl:'');
         return label?ovSource(label,t('Выставочный документ','Exhibition record')+' · '+(w.collection.inventory||ovTitle(w))):'';
@@ -96240,7 +96337,7 @@ function ovCompareView(el,pair){
   /** @param {boolean} overlay */
   function describe(overlay){
     const legend=overlay?t('01 — сплошной контур, 02 — пунктир. ','01 is solid, 02 is dashed. '):'';
-    $('.oc-delta',el).textContent=legend+t('Разница по высоте ','Height difference ')+difference('height')+t(' · по ширине ',' · width difference ')+difference('width');
+    $('.oc-delta',el).textContent=legend+(scaleNote?t('Предполагаем, что размеры даны в сантиметрах. ','Assuming centimetres. '):'')+t('Разница по высоте ','Height difference ')+difference('height')+t(' · по ширине ',' · width difference ')+difference('width');
   }
   describe(false);
   const buttons=$$('[data-oc-guess]',el);
@@ -96249,7 +96346,7 @@ function ovCompareView(el,pair){
     const exact=Number(button.dataset.ocGuess)===total;
     const remaining=Math.max(0,wide-total*narrow);
     $('.oc-game [role=status]',el).textContent=(exact?t('Верно. ','Correct. '):t('Проверим. ','Let’s check. '))+
-      total+' × '+cm(narrow)+' = '+cm(total*narrow)+t(' из ',' out of ')+cm(wide)+'. '+
+      (scaleNote?t('Предполагаем, что размеры даны в сантиметрах. ','Assuming centimetres. '):'')+total+' × '+cm(narrow)+' = '+cm(total*narrow)+t(' из ',' out of ')+cm(wide)+'. '+
       (remaining>1e-8?t('Остаётся ','Left over ')+cm(remaining)+'.':t('Без остатка.','An exact fit.'));
   };
   $$('[data-oc-mode]',el).forEach(button=>button.onclick=()=>{

@@ -43,6 +43,14 @@ function ovOpenPair(path){
   const w=ovWorks.get(first),other=ovWorks.get(next);
   if(w?.collection&&other?.collection&&ovCounterparts(w).includes(other))ovPair=[w,other];
 }
+/** @param {[OnViewMuseum,OnViewMuseum]} pair */
+function ovScaleNote(pair){
+  const t=ovText;
+  const labels=pair.map((w,i)=>ovUnitUnprinted(w)?'0'+(i+1):'').filter(Boolean).join(t(' и ',' and '));
+  if(!labels)return '';
+  return `<p class="ov-size-note">* ${t('В каталоге не указана единица измерения для '+labels+'. Шкала и расчёты исходят из того, что размеры даны в сантиметрах.',
+    'No unit is given for '+labels+'. The scale and calculations assume centimetres.')}</p>`;
+}
 /** @param {OnViewMuseum[]} works @param {boolean} overlap */
 function ovSilhouettes(works,overlap){
   const t=ovText;
@@ -50,7 +58,9 @@ function ovSilhouettes(works,overlap){
   const widest=Math.max(...dims.map(d=>d.width)),tallest=Math.max(...dims.map(d=>d.height));
   const k=Math.min((overlap?550:278)/widest,242/tallest);
   const scale=[200,100,50,20,10,5,2,1,.5].find(n=>n*k<=110)||.1;
-  const title=t('Контуры произведений в общем масштабе','Outlines drawn to the same scale');
+  const assumed=works.some(ovUnitUnprinted);
+  const title=assumed?t('Общий масштаб при условии, что размеры даны в сантиметрах','Shared scale assuming measurements in centimetres'):
+    t('Контуры произведений в общем масштабе','Outlines drawn to the same scale');
   return `<svg class="oc-stage" viewBox="0 0 660 358" role="img" aria-label="${title}">
     <defs>
       <pattern id="oc-weave" width="4" height="4" patternUnits="userSpaceOnUse">
@@ -74,14 +84,14 @@ function ovSilhouettes(works,overlap){
       </g>`;
     }).join('')}
     <path d="M20 319v8h${scale*k}v-8" stroke="#f4d59a" stroke-width="2" fill="none"/>
-    <text x="${30+scale*k}" y="332" fill="#f4d59a">${scale} ${t('см','cm')}</text>
+    <text x="${30+scale*k}" y="332" fill="#f4d59a">${scale} ${t('см','cm')}${assumed?'*':''}</text>
     <text x="634" y="332" text-anchor="end" fill="#e8dec9">${t('Высота × ширина','Height × width')}</text>
   </svg>`;
 }
 /** @param {HTMLElement} el @param {[OnViewMuseum,OnViewMuseum]} pair */
 function ovCompareView(el,pair){
   const t=ovText,[a,b]=pair;
-  const alternatives=ovCounterparts(a);
+  const alternatives=ovCounterparts(a),scaleNote=ovScaleNote(pair);
   const common=ovScaleShows.filter(e=>e.scalePair?.includes(a.id)&&e.scalePair.includes(b.id));
   const ds=pair.map(w=>/** @type {NonNullable<ReturnType<typeof ovDimensions>>} */(ovDimensions(w.size)));
   /** @param {'width'|'height'} key */
@@ -117,15 +127,17 @@ function ovCompareView(el,pair){
       <button data-oc-mode="1" aria-pressed="false">${t('Наложить контуры','Overlay outlines')}</button></div>
       ${alternatives.length>1?`<label>${t('Вторая работа','Second work')}<select id="oc-other">${alternatives.map(o=>`<option value="${o.id}"${o===b?' selected':''}>${esc([ovYear(o),o.collection.inventory||ovSize(o),ovTitle(o),ovArtist(o)].join(' · '))}</option>`).join('')}</select></label>`:''}
     </div>
+    ${scaleNote}
     <div class="oc-figure">${ovSilhouettes(pair,false)}</div>
     <p class="oc-delta" role="status"></p>
     ${challenge}<div class="oc-pair">${pair.map((w,i)=>`<section>
       <div class="ov-caption">0${i+1} · ${esc(ovArtist(w))}</div>
       <h2><a href="#onview/${w.id}">${esc(ovTitle(w))}&nbsp;→</a></h2>
       <p>${esc(ovYear(w))} · ${esc(t(...w.medium))}</p>
-      <strong>${esc(ovSize(w))}</strong>
+      <strong>${esc(ovSize(w))}${ovUnitUnprinted(w)?'*':''}</strong>
       <p>${esc(ovVenueName(ovCollectionOwner(w.collection)))}${w.collection.inventory?' · '+esc(w.collection.inventory):''}</p>
       <div>${ovSource(w.collection.url,t('Музейная запись','Museum record'))} · ${ovChecked(w)}</div>
+      ${ovDimensionArchive(w)?ovSource(ovDimensionArchive(w),t('Размеры в архиве музея','Measurements in the museum archive')):''}
       ${common.map(e=>{
         const label=w.eventSources?.[e.id]||(e.url===w.show?.url?w.show.extraUrl:'');
         return label?ovSource(label,t('Выставочный документ','Exhibition record')+' · '+(w.collection.inventory||ovTitle(w))):'';
@@ -139,7 +151,7 @@ function ovCompareView(el,pair){
   /** @param {boolean} overlay */
   function describe(overlay){
     const legend=overlay?t('01 — сплошной контур, 02 — пунктир. ','01 is solid, 02 is dashed. '):'';
-    $('.oc-delta',el).textContent=legend+t('Разница по высоте ','Height difference ')+difference('height')+t(' · по ширине ',' · width difference ')+difference('width');
+    $('.oc-delta',el).textContent=legend+(scaleNote?t('Предполагаем, что размеры даны в сантиметрах. ','Assuming centimetres. '):'')+t('Разница по высоте ','Height difference ')+difference('height')+t(' · по ширине ',' · width difference ')+difference('width');
   }
   describe(false);
   const buttons=$$('[data-oc-guess]',el);
@@ -148,7 +160,7 @@ function ovCompareView(el,pair){
     const exact=Number(button.dataset.ocGuess)===total;
     const remaining=Math.max(0,wide-total*narrow);
     $('.oc-game [role=status]',el).textContent=(exact?t('Верно. ','Correct. '):t('Проверим. ','Let’s check. '))+
-      total+' × '+cm(narrow)+' = '+cm(total*narrow)+t(' из ',' out of ')+cm(wide)+'. '+
+      (scaleNote?t('Предполагаем, что размеры даны в сантиметрах. ','Assuming centimetres. '):'')+total+' × '+cm(narrow)+' = '+cm(total*narrow)+t(' из ',' out of ')+cm(wide)+'. '+
       (remaining>1e-8?t('Остаётся ','Left over ')+cm(remaining)+'.':t('Без остатка.','An exact fit.'));
   };
   $$('[data-oc-mode]',el).forEach(button=>button.onclick=()=>{
