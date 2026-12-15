@@ -3975,14 +3975,17 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
 .ow-resume>small{flex-basis:100%}
 @media(max-width:660px){.ow-resume .ow-continue{flex-basis:100%}.ow-resume{gap:5px 11px}}
 
-.ow-offer{margin:10px 0;border-block:1px solid var(--rule2);font:15px/1.45 var(--ui)}
-.ow-offer summary{cursor:pointer;color:var(--gilt);padding:12px 0}
-.ow-offer fieldset{padding:0 0 10px;min-width:0;margin:0;border:0}
-.ow-offer legend{font-size:14px;color:var(--ink2);padding:0 0 10px}
-.ow-offer label{cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:12px 6px;min-height:44px;border-top:1px solid var(--rule)}
-.ow .ow-offer input[type=radio]{appearance:auto;flex:none;min-height:18px;height:18px;width:18px;margin:2px 0 0;padding:0;accent-color:var(--gilt)}
-.ow-offer label:has(:checked){background:var(--paper2)}
-#v-onview .ow-offer small{margin-top:6px;line-height:1.45}
+.ow-roles{margin:10px 0;border-block:1px solid var(--rule2);font:15px/1.45 var(--ui)}
+.ow-roles summary{cursor:pointer;color:var(--gilt);padding:12px 0}
+.ow-roles fieldset{padding:0 0 10px;min-width:0;margin:0;border:0}
+.ow-roles legend{font-size:14px;color:var(--ink2);padding:0 0 10px}
+.ow-roles label{cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:12px 6px;min-height:44px;border-top:1px solid var(--rule)}
+.ow .ow-roles input:is([type=radio],[type=checkbox]){appearance:auto;flex:none;min-height:18px;height:18px;width:18px;margin:2px 0 0;padding:0;accent-color:var(--gilt)}
+.ow-roles label:has(:checked){background:var(--paper2)}
+#v-onview .ow-roles small{margin-top:6px;line-height:1.45}
+#v-onview .ow-roles .ow-lead-note:empty{display:none}
+#v-onview #ow-lens-note:not([hidden]){display:block;color:var(--ink2);margin:10px 0;font:14px/1.45 var(--ui)}
+#v-onview #ow-lens-note[hidden]{display:none}
 
 #ow-postcard .ow-zoom-qr{display:block;margin:0 auto 16px}
 .ow-scan{text-align:center;overflow-wrap:anywhere}
@@ -87729,6 +87732,13 @@ function ovRefreshWalk(){
   ovWalkView(view,ovTrip.plan);
 }
 window.addEventListener('storage',event=>{
+  if(event.key?.startsWith(ovWalkKey+'.leads.')){
+    // A host checking an item in another tab should never replace a guest
+    // reply, an open form, the current keyboard focus or an unsent draft.
+    const view=document.getElementById('v-onview');
+    if(view&&ovTrip.plan&&!ovTrip.invite)ovRefreshLeads(view,ovTrip.plan);
+    return;
+  }
   if(event.key===ovResumeKey){
     const panel=document.getElementById('ow-bookmark');
     if(panel&&ovTrip.plan)ovShowBookmark(panel,ovTrip.plan);
@@ -88200,40 +88210,69 @@ function ovInviteText(p){
   return {title:'ON VIEW · '+ovWalkTitle(p),text:[...ovProgramLines(p),ovCity(v.city)+' · '+ovTime(p)+(p.when?' · '+OV_TIME_ZONES[v.city]:''),t(...v.address),p.stops.map(id=>ovVenueName(ovVenue(id))).join(' → '),...p.stops.map(ovVenue).flatMap(x=>x.outdoorStop?[ovVenueName(x)+' · '+t(...x.outdoorStop)]:[]),
     ...ovPlanNotices(p),ovDistance(p)+' · '+t('до ','up to ')+p.capacity+t(' человек',' people'),t('Подтверди участие ответом в чат.','Reply in the chat to confirm.')].filter(Boolean).join('\n'),url:link};
 }
-// Volunteering is an unsent draft, specific to one invitation object.
-// It is separate from earned marks and never goes in a URL or storage.
-/** @type {WeakMap<OnViewPlan,number>} */
-const ovVolunteer=new WeakMap();
+// A return from City Lens or a work record decodes a fresh plan object.
+// Keep just the prompt index for the last 24 invitations edited in this tab.
+// No storage, URL field or host state. Just joining forgets the offer.
+/** @type {Map<string,number>} */
+const ovVolunteer=new Map();
+/** @param {OnViewPlan} p */
+const ovOfferChoice=p=>ovVolunteer.get('join/'+ovEncode(p));
+/** @param {OnViewPlan} p @param {number} choice */
+function ovChooseOffer(p,choice){
+  const key='join/'+ovEncode(p);
+  ovVolunteer.delete(key);
+  if(!Number.isInteger(choice)||choice<0||choice>2||p.copyId)return;
+  ovVolunteer.set(key,choice);
+  if(ovVolunteer.size>24)ovVolunteer.delete([...ovVolunteer.keys()][0]);
+}
 /** @param {OnViewPlan} p @param {number} i */
 function ovLeadLabel(p,i){
   const v=ovVenue(p.stops[ovTaskSlots(p.stops.length)[i]]);
   return '0'+(i+1)+' · '+ovVenueName(v);
 }
+// Only the public prompt selected by the guest belongs in a reply.
+/** @param {OnViewPlan} p */
+function ovReplyText(p){
+  const i=ovOfferChoice(p),lens=ovLens(p.lensId),t=ovText;
+  return [t('Я иду! Подтверди, пожалуйста, моё место.','I’m in! Please confirm my spot.'),
+    ovTime(p),ovSessionSummary(p),i===undefined?'':t('Могу провести наблюдение ','I can lead observation ')+
+      ovLeadLabel(p,i)+' · '+t(...lens.name)+'\n'+t(...lens.prompts[i])].filter(Boolean).join('\n');
+}
 /** @param {OnViewPlan} p */
 function ovOffer(p){
   const t=ovText;
-  const choice=ovVolunteer.get(p)??-1;
+  const choice=ovOfferChoice(p)??-1;
   const prompts=ovLens(p.lensId).prompts;
-  return `<details class="ow-offer"${choice>=0?' open':''}>
+  return `<details class="ow-offer ow-roles"${choice>=0?' open':''}>
     <summary>${t('Могу провести задание','Offer to lead an observation')}</summary>
-    <fieldset><legend>${t('По желанию. Выбор добавится только к ответу в чат.','Optional. Your offer goes only in your chat reply.')}</legend>
+    <fieldset><legend>${t('Предложение попадёт только в ответ в чате. Для сброса черновика в этой вкладке выберите «Просто приду».','Your offer goes only in your chat reply. Select “Just joining” to clear the draft in this tab.')}</legend>
     ${[-1,0,1,2].map(i=>`<label><input type="radio" name="ow-lead" value="${i}"${i===choice?' checked':''}>
       <span>${i<0?t('Просто приду','Just joining'):esc(ovLeadLabel(p,i))+`<small>${esc(t(...prompts[i]))}</small>`}</span>
     </label>`).join('')}</fieldset>
   </details>`;
 }
-/** @param {ShareData} data @param {HTMLElement} root */
-async function ovSend(data,root){
+// A copy fallback is also a draft. Changing the offer invalidates it.
+/** @param {HTMLElement} root */
+function ovResetReply(root){
+  const field=/** @type {HTMLTextAreaElement} */($('.ow-ticket textarea',root));
+  field.value='';field.hidden=true;
+  $('.ow-notice',root).textContent='';
+}
+/** @param {ShareData} data @param {HTMLElement} root @param {()=>boolean} [current] */
+async function ovSend(data,root,current=()=>true){
   const say=$('.ow-notice',root);
   if(navigator.share){
     try{await navigator.share(data);return;}catch(e){if(e instanceof Error&&e.name==='AbortError')return;}
   }
+  if(!say.isConnected||!current())return;
   const text=[data.title,data.text,data.url].filter(Boolean).join('\n');
   try{
     await navigator.clipboard.writeText(text);
+    if(!say.isConnected||!current())return;
     say.textContent=ovText('Текст и ссылка скопированы.','Text and link copied.');
   }catch{
-    const field=/** @type {HTMLTextAreaElement} */($('textarea',root));
+    if(!say.isConnected||!current())return;
+    const field=/** @type {HTMLTextAreaElement} */($('.ow-ticket textarea',root));
     field.value=text;field.hidden=false;field.select();
     say.textContent=ovText('Скопируйте выделенный текст.','Copy the selected text.');
   }
@@ -88264,7 +88303,42 @@ function ovShowBookmark(panel,p){
 /** A local headcount applies to one time, route, copy and programme.
  * Preserve existing storage keys, including those made before p1.
  * @param {OnViewPlan} p */
-const ovAttendanceKey=p=>ovWalkKey+'.group.'+[p.stops.join('.'),p.when,p.subject].join('~')+(p.copyId?'~'+p.copyId:'')+ovProgramCode(p)+ovSessionCode(p);
+const ovMeetingKey=p=>[p.stops.join('.'),p.when,p.subject].join('~')+(p.copyId?'~'+p.copyId:'')+ovProgramCode(p)+ovSessionCode(p);
+// Attendance is independent of lens and capacity. Leading an observation
+// applies to exactly this local meeting and lens, never to a shared link.
+/** @param {OnViewPlan} p */
+const ovAttendanceKey=p=>ovWalkKey+'.group.'+ovMeetingKey(p);
+/** @param {OnViewPlan} p */
+const ovLeadKey=p=>ovWalkKey+'.leads.'+ovMeetingKey(p)+'.'+p.lensId;
+/** @param {OnViewPlan} p */
+function ovHostLeads(p){
+  const t=ovText,lens=ovLens(p.lensId);
+  return `<details class="ow-host-leads ow-roles">
+    <summary>${t('Ведущие заданий','Observation leaders')} · <span role="status"></span></summary>
+    <fieldset><legend>${esc(t(...lens.name))} · ${t('Отметьте задания, у которых уже есть ведущий из чата. Отметки видны только в этом браузере. Участие и прогресс считаются отдельно.',
+      'Tick the prompts someone offered to lead in chat. Marks stay in this browser. Attendance and progress are separate.')}</legend>
+    ${lens.prompts.map((prompt,i)=>`<label><input type="checkbox" data-ow-led="${i}">
+      <span>${t('Есть ведущий','Leader agreed')} · ${esc(ovLeadLabel(p,i))}<small>${esc(t(...prompt))}</small></span>
+    </label>`).join('')}</fieldset>
+    <small class="ow-lead-note" role="status"></small>
+  </details>`;
+}
+/** @param {HTMLElement} el @param {OnViewPlan} p */
+function ovRefreshLeads(el,p){
+  const box=$('.ow-host-leads',el);
+  if(!box)return;
+  const key=ovLeadKey(p),marks=ovObservations(key);
+  $$('[data-ow-led]',box).forEach(input=>{
+    if(input instanceof HTMLInputElement)input.checked=marks.has(input.dataset.owLed||'');
+  });
+  $('summary span',box).textContent=marks.size+' / 3';
+  $('.ow-lead-note',box).textContent=ovSession.has(key)?
+    ovText('Хранилище недоступно. Отметки останутся в этой вкладке до перезагрузки.','Storage unavailable. Marks last in this tab until reload.'):'';
+  const tip=$('#ow-lens-note',el),picker=$('.ow-lenses[role=group]',el);
+  tip.hidden=!(Number(ovLocal(ovAttendanceKey(p))[0])>1||OV_LENSES.some(l=>ovObservations(ovLeadKey({...p,lensId:l.lensId})).size));
+  if(tip.hidden)picker.removeAttribute('aria-describedby');
+  else picker.setAttribute('aria-describedby',tip.id);
+}
 /** Show only the fields that changed. Nothing about answers or attendance
  * goes in the new link, and an old invitation must keep working as sent.
  * @param {HTMLElement} el @param {OnViewPlan} before @param {OnViewPlan} after
@@ -88420,7 +88494,9 @@ function ovWalkView(el,p){
       <section><div class="ow-row"><span>${t('Пешком','On foot')} · ${ovDistance(p)}</span><button class="ow-to-stops" data-ow="stops">${t('Остановки','Stops')} · 0${stops.length} ↓</button></div>
         <h2>${esc(title)}</h2>${ovSubject(p)}
         ${join?`<p>${esc(ovTime(p))} · ${t('До ','Up to ')}${p.capacity} ${t('чел.','people')} · ${t(...lens.name)}</p>`:
-          `<div class="ow-lenses">${OV_LENSES.map(l=>btn('lens',t(...l.name),`aria-pressed="${l===lens}" data-id="${l.lensId}"`)).join('')}</div>`}
+          `<div class="ow-lenses" role="group" aria-label="${t('Линза заданий','Observation lens')}">${OV_LENSES.map(l=>btn('lens',t(...l.name),`aria-pressed="${l===lens}" data-id="${l.lensId}"`)).join('')}</div>
+          <small id="ow-lens-note" hidden>${t('Смена линзы меняет задания. Число участников сохранится, а у каждой линзы свои ведущие. Согласуйте смену в чате. В старой ссылке останутся прежние задания.',
+          'Changing the lens changes the prompts. Attendance stays the same. Each lens has its own leaders. Check with your group in chat. The old link keeps the original prompts.')}</small>`}
         <ol>${stops.map((id,i)=>{
           const v=ovVenue(id),name=ovVenueName(v);
           return `<li><b>0${i+1}</b><div>${ovSource(v.url,name+' →')}<small>${esc(t(...v.address))}</small>
@@ -88454,7 +88530,7 @@ function ovWalkView(el,p){
           ${join?'':`<div class="ow-attend"><span>${t('Подтвердили в чате, со мной','Confirmed in chat, including me')}</span>${btn('minus','−','aria-label="'+t('На одного меньше','One fewer')+'"'+(confirmed<=1?' disabled':''))}<output>${confirmed} / ${p.capacity}</output>${btn('plus','+','aria-label="'+t('На одного больше','One more')+'"'+(confirmed>=p.capacity?' disabled':''))}</div>`}
           ${!join&&confirmed>p.capacity?`<p role="alert">${t('Ответов больше, чем мест. Увеличьте группу или уточните число участников.','More replies than places. Increase capacity or review the count.')}</p>`:''}
           ${!join&&confirmed===p.capacity?`<small>${t('Группа набрана. Счётчик доступен только вам.','Group full. Only you see this count.')}</small>`:''}
-          ${join?'':`<div id="ow-postcard" hidden></div>`}
+          ${join?'':ovHostLeads(p)+`<div id="ow-postcard" hidden></div>`}
           <p role="status" class="ow-notice"></p><textarea hidden readonly aria-label="${t('Приглашение','Invitation')}"></textarea>
         </div>
       </div>
@@ -88529,6 +88605,7 @@ function ovWalkView(el,p){
   if(quiz)ovQuizBind(el,quiz,quizKey,fail,refresh);
   ovBindEventQuestions(el,fail);
   if(!join){
+    ovRefreshLeads(el,p);
     const routes=OV_WALKS.filter(r=>ovVenue(r.stops[0]).city===city).map(r=>{
       const plan=ovStart(r.routeId);
       const mins=ovLegs(plan).reduce((sum,leg)=>sum+leg[1],0);
@@ -88741,10 +88818,13 @@ function ovWalkView(el,p){
         update('#'+node.id);
         return;
       }
+      if(node instanceof HTMLInputElement&&node.dataset.owLed!==undefined&&!join){
+        ovMark(ovLeadKey(p),node.dataset.owLed,node.checked);
+        ovRefreshLeads(el,p);return;
+      }
       if(node.name==='ow-lead'){
-        const choice=Number(key);
-        if(join&&Number.isInteger(choice)&&choice>=0&&choice<=2)ovVolunteer.set(p,choice);
-        else ovVolunteer.delete(p);
+        ovResetReply(el);
+        if(join)ovChooseOffer(p,Number(key));
         return;
       }
       if(!key&&node.id!=='ow-when')return;
@@ -88862,9 +88942,10 @@ function ovWalkView(el,p){
       if(ovMeetingIssue(p)||!join&&latestCount()>=p.capacity){update('[data-ow="save"]');return;}
       const data=ovInviteText(p);
       if(join){
-        const i=ovVolunteer.get(p);
-        data.text=[t('Я иду! Подтверди, пожалуйста, моё место.','I’m in! Please confirm my spot.'),
-          ovTime(p),ovSessionSummary(p),i===undefined?'':t('Могу провести наблюдение ','I can lead observation ')+ovLeadLabel(p,i)].filter(Boolean).join('\n');
+        const i=ovOfferChoice(p);
+        ovResetReply(el);
+        data.text=ovReplyText(p);
+        return ovSend(data,el,()=>ovOfferChoice(p)===i);
       }
       return ovSend(data,el);
     }

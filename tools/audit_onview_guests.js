@@ -32,6 +32,10 @@ async function audit(){
     await page.goto(base+'plan/volkhonka');
     await page.waitForSelector('#ow-size');
     await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+    const openOffer=async()=>{
+      const closed=page.locator('.ow-offer:not([open]) summary');
+      if(await closed.isVisible())await closed.click();
+    };
     for(const lang of ['en','ru']){
       if(lang==='ru'){await page.click('#langBtn');await page.waitForSelector('html[lang=ru] .ow');}
       for(const theme of ['light','dark']){
@@ -39,11 +43,11 @@ async function audit(){
         for(const route of ['ostozhenka','volkhonka','accademia-bridge']){
           const {stops}=OV_WALKS.find(p=>p.routeId===route);
           const slots=stops.length===2?[0,1,1]:stops.length===3?[0,1,2]:[1,2,3];
-          for(const {lensId} of OV_LENSES){
+          for(const {lensId,name,prompts} of OV_LENSES){
             const url=base+'join/'+stops.join('.')+'~'+lensId+'~6~2030-06-08T11:00~';
             await page.goto(url);
             await page.waitForFunction(id=>document.querySelector('.ow-offer')&&location.hash.includes('~'+id+'~'),lensId);
-            await page.locator('.ow-offer summary').click();
+            await openOffer();
             const result=await page.evaluate(async()=>{
               const share=document.querySelector('[data-ow=share]');
               const rows=[...document.querySelectorAll('.ow-offer input')];
@@ -68,7 +72,8 @@ async function audit(){
               const venue=OV_VENUES.find(v=>v.venueId===stops[slots[i]]);
               assert.equal(item.url,url);
               assert.equal(item.title,first.title);
-              assert.equal(item.text,first.text+'\n'+(lang==='ru'?'Могу провести наблюдение ':'I can lead observation ')+'0'+(i+1)+' · '+venue.name[lang==='ru'?0:1]);
+              const l=lang==='ru'?0:1;
+              assert.equal(item.text,first.text+'\n'+(l?'I can lead observation ':'Могу провести наблюдение ')+'0'+(i+1)+' · '+venue.name[l]+' · '+name[l]+'\n'+prompts[i][l]);
             }
             replies+=4;
             if(lensId==='books'&&route==='volkhonka'){
@@ -113,7 +118,7 @@ async function audit(){
     }
     if(dir)fs.writeFileSync(dir+'/scan.json',JSON.stringify(screens));
     await page.goto(guestLink);
-    await page.click('.ow-offer summary');
+    await openOffer();
     await page.locator('.ow-offer input[value="2"]').check();
     const send=()=>page.click('[data-ow=share]');
     await page.evaluate(()=>{window.failure='AbortError';});
@@ -127,6 +132,72 @@ async function audit(){
     await send();
     await page.waitForSelector('.ow-ticket textarea:visible');
     assert.equal(await page.locator('.ow-ticket textarea').inputValue(),fallback);
+    await page.check('.ow-offer input[value="-1"]');
+    assert(await page.locator('.ow-ticket textarea').isHidden());
+    assert.equal(await page.locator('.ow-ticket textarea').inputValue(),'');
+    assert.equal(await page.locator('.ow-host-leads').count(),0);
+    // Return from City Lens and a source card rebuilds the guest plan.
+    const code='msk-tretyakov-kadashi.msk-tretyakov-lavrushinsky.msk-tretyakov-engineering~art~4~2030-06-08T13:15~';
+    const guest=base+'join/'+code;
+    await page.goto(guest);
+    await page.waitForSelector('.ow-offer');
+    await openOffer();
+    const pick=i=>page.locator('.ow-offer input[value="'+i+'"]');
+    await page.evaluate(()=>{window.failure='';window.noCopy=false;});
+    const originalStore=await page.evaluate(()=>JSON.stringify(localStorage));
+    await pick(1).check();
+    assert.equal(await page.evaluate(()=>JSON.stringify(localStorage)),originalStore);
+    const verifyOffer=async()=>{
+      await page.waitForSelector('.ow-offer[open]');
+      assert.equal(page.url(),guest);
+      assert(await pick(1).isChecked());
+      const prompt=await page.locator('.ow-offer input:checked + span small').textContent();
+      const n=await page.evaluate(()=>window.sends.length);
+      await send();
+      const offer=await page.evaluate(i=>window.sends[i],n);
+      assert.equal(offer.url,guest);
+      assert(offer.text.includes('02 · ')&&offer.text.endsWith('\n'+prompt));
+    };
+    await page.click('.ol-enter');
+    await page.click('[data-ol-next]');
+    await page.waitForURL(u=>u.hash.includes('/msk-tretyakov-lavrushinsky/'));
+    await page.click('#ol-route a');
+    await verifyOffer();
+    await page.click('[data-question="1"] a[href="#onview/ru-korovin-chaliapin-tretyakov"]');
+    await page.waitForURL(base+'ru-korovin-chaliapin-tretyakov');
+    await page.goBack();
+    await verifyOffer();
+    await page.goto(guest.replace('~art~','~books~'));
+    await page.waitForSelector('.ow-offer:not([open])');
+    assert(await pick(-1).isChecked());
+    await page.goBack();
+    await verifyOffer();
+    await pick(-1).check();
+    await page.click('.ol-enter');
+    await page.click('#ol-route a');
+    await page.waitForSelector('.ow-offer:not([open])');
+    assert(await pick(-1).isChecked());
+    await send();
+    assert.equal(await page.evaluate(()=>window.sends.at(-1).text.split('\n').length),2);
+    await page.goto(base+'walk/tul-oktava.tul-drama~art~4~2030-06-08T11:00~');
+    await page.click('[data-ow=plus]');
+    await page.waitForSelector('#ow-lens-note');
+    await page.click('.ow-host-leads summary');
+    await page.check('[data-ow-led="0"]');
+    const original=page.url();
+    await page.click('[data-ow=lens][data-id=books]');
+    assert.equal(await page.locator('.ow-attend output').textContent(),'2 / 4');
+    assert.equal(await page.locator('.ow-host-leads :checked').count(),0);
+    await page.click('[data-ow=lens][data-id=art]');
+    assert.equal(page.url(),original);
+    assert.equal(await page.locator('.ow-host-leads :checked').count(),1);
+    assert.equal(await page.locator('#ow-score').textContent(),'0 / 3');
+    await page.click('.ow-host-leads summary');
+    await page.evaluate(()=>{Storage.prototype.setItem=()=>{throw new Error('Blocked');};});
+    await page.check('[data-ow-led="2"]');
+    await page.waitForSelector('.ow-lead-note:not(:empty)');
+    assert.equal(await page.locator('.ow-host-leads :checked').count(),2);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     assert.deepEqual(errors,[]);
     console.log('PASS · '+replies+' invitation replies, '+screens.length+' scan views, opt-in, unchanged URL and storage, accessibility, cancel, copy, manual fallback');
   }finally{await browser.close();}

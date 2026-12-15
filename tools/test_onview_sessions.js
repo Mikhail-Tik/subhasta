@@ -249,3 +249,80 @@ test('session identity follows the event through copy, theme, reordered stops an
   assert.equal(ov.ovWalkArrivals(p)[1].day,'2026-12-27');
   assert.equal(p.sessionChoice['tul-prince'],'2026-12-27T11:00');
 });
+
+test('offers identify the exact prompt and stop, without altering a link or recording participation',()=>{
+  const r=vm.runInContext('({OV_WALKS,OV_LENSES,ovChooseOffer,ovReplyText,ovVenue,ovSession})',site);
+  const storage=JSON.stringify([...r.ovSession]);
+  const previous=locale.lang;
+  for(const lang of ['ru','en']){
+    locale.lang=lang;
+    const l=lang==='ru'?0:1;
+    for(const slug of ['ostozhenka','volkhonka','accademia-bridge']){
+      const stops=r.OV_WALKS.find(x=>x.routeId===slug).stops;
+      const slots=stops.length===2?[0,1,1]:stops.length===3?[0,1,2]:[1,2,3];
+      for(const lens of r.OV_LENSES){
+        const code=stops.join('.')+'~'+lens.lensId+'~4~2030-06-08T11:00~';
+        const p=parse(code),invite=ov.ovInviteText(p),plainReply=r.ovReplyText(p);
+        assert.equal(plainReply.split('\n').length,2);
+        for(const [i,stop] of slots.entries()){
+          r.ovChooseOffer(p,i);
+          const heading='0'+(i+1)+' · '+r.ovVenue(stops[stop]).name[l]+' · '+lens.name[l];
+          assert.equal(r.ovReplyText(p),plainReply+'\n'+(l?'I can lead observation ':'Могу провести наблюдение ')+heading+'\n'+lens.prompts[i][l]);
+          assert.equal(r.ovReplyText(parse(code)),r.ovReplyText(p));
+          assert.deepEqual(ov.ovInviteText(p),invite);
+          assert.equal(ov.ovEncode(p),code);
+        }
+        r.ovChooseOffer(parse(code),-1);
+        assert.equal(r.ovReplyText(p),plainReply);
+      }
+    }
+  }
+  locale.lang=previous;
+  assert.equal(JSON.stringify([...r.ovSession]),storage);
+});
+
+test('a host tracks three local leaders per meeting and lens independently of headcount and earned progress',async()=>{
+  const r=vm.runInContext('({ovLeadKey,ovMark,ovObservations,ovLocal,ovSession})',site);
+  const p=parse(plain),key=r.ovLeadKey(p),groupKey=ov.ovAttendanceKey(p),invite=ov.ovInviteText(p);
+  assert.equal(ov.ovAttendanceKey({...p,lensId:'books'}),groupKey);
+  assert.equal(r.ovLeadKey({...p,capacity:9}),key);
+  // No localStorage in this context. The fallback is private to the tab.
+  for(const i of ['0','1','2'])assert.equal(r.ovMark(key,i,true),false);
+  assert.equal(r.ovMark(key,'1',false),false);
+  assert.deepEqual([...r.ovObservations(key)],['0','2']);
+  for(const code of [asP1,plain.replace('~art~','~books~'),plain+'~'+copy,plain+'~s1:2-20261231-1300',undated]){
+    assert.equal(r.ovObservations(r.ovLeadKey(parse(code))).size,0);
+  }
+  assert.equal(r.ovLocal(groupKey).length,0);
+  assert.equal(r.ovLocal(ov.ovTaskKey(p.stops,p.lensId)).length,0);
+  assert.deepEqual(ov.ovInviteText(p),invite);
+  assert.equal(sha(ov.ovQr(invite.url)),legacy[0][5]);
+  await calendar(p,originalStart,uid(plain,originalStart,flute),invite.url);
+  assert(!/leads\.|Могу провести наблюдение|I can lead observation/.test(await download.text()));
+  r.ovSession.delete(key);
+});
+
+test('the guest draft follows only the full join code and evicts old offers in this tab',()=>{
+  const {ovVolunteer,ovChooseOffer:pick,ovOfferChoice:read}=vm.runInContext(
+    '({ovVolunteer,ovChooseOffer,ovOfferChoice})',site);
+  const p=parse(plain);
+  const other=[asP1,plain.replace('~art~','~books~'),plain.replace('~4~','~5~'),plain+'~'+copy,
+    plain+'~s1:2-20261231-1300',plain.replace('12:56','12:57'),undated,empty];
+  pick(p,1);
+  assert.equal(read(checkGuest(guest(plain))),1);
+  for(const code of other)assert.equal(read(parse(code)),undefined);
+  pick(parse(plain+'~'+copy),2);
+  assert.equal(ovVolunteer.size,1);
+  pick(parse(plain),-1);
+  assert.equal(ovVolunteer.size,0);
+  const plans=Array.from({length:25},(_,i)=>parse(plain.replace('12:56','12:'+String(i).padStart(2,'0'))));
+  for(const v of plans.slice(0,24))pick(v,0);
+  pick(plans[0],2);
+  pick(plans[24],1);
+  assert.equal(ovVolunteer.size,24);
+  assert.equal(read(plans[0]),2);
+  assert.equal(read(plans[1]),undefined);
+  assert.equal(read(plans[24]),1);
+  for(const v of plans)pick(v,-1);
+  assert.equal(ovVolunteer.size,0);
+});
