@@ -2082,6 +2082,107 @@ const OV_VENUES=[
       "history",
       "books"
     ]
+  },
+  {
+    "venueId": "venice-palazzo-grassi",
+    "city": "Venice",
+    "name": [
+      "Палаццо Грасси · Коллекция Пино",
+      "Palazzo Grassi · Pinault Collection"
+    ],
+    "address": [
+      "Кампо-Сан-Самуэле, 3231",
+      "Campo San Samuele 3231"
+    ],
+    "lat": 45.4337824,
+    "lon": 12.3279526,
+    "url": "https://www.pinaultcollection.com/palazzograssi/en/practical-info",
+    "lensIds": [
+      "art",
+      "history"
+    ]
+  },
+  {
+    "venueId": "venice-accademia",
+    "city": "Venice",
+    "name": [
+      "Галереи Академии",
+      "Gallerie dell’Accademia"
+    ],
+    "address": [
+      "Кампо-делла-Карита, Дорсодуро, 1050",
+      "Campo della Carità, Dorsoduro 1050"
+    ],
+    "lat": 45.4313662,
+    "lon": 12.3280919,
+    "url": "https://www.gallerieaccademia.it/en/visit/how-to-get-here/",
+    "lensIds": [
+      "art",
+      "history"
+    ]
+  },
+  {
+    "venueId": "venice-guggenheim",
+    "city": "Venice",
+    "name": [
+      "Коллекция Пегги Гуггенхайм",
+      "Peggy Guggenheim Collection"
+    ],
+    "address": [
+      "Палаццо Веньер-деи-Леони, Дорсодуро, 701",
+      "Palazzo Venier dei Leoni, Dorsoduro 701"
+    ],
+    "lat": 45.4308025,
+    "lon": 12.3315406,
+    "url": "https://www.guggenheim-venice.it/en/visit/",
+    "lensIds": [
+      "art",
+      "hidden",
+      "history"
+    ]
+  },
+  {
+    "venueId": "venice-punta-dogana",
+    "outdoorStop": [
+      "Встреча снаружи, на набережной. Открытие залов объявлено на 21 марта 2027 года.",
+      "Meet outside on the waterfront. The announced reopening date is 21 March 2027."
+    ],
+    "city": "Venice",
+    "name": [
+      "Пунта-делла-Догана · Коллекция Пино",
+      "Punta della Dogana · Pinault Collection"
+    ],
+    "address": [
+      "Дорсодуро, 2",
+      "Dorsoduro 2"
+    ],
+    "lat": 45.4307399,
+    "lon": 12.336287,
+    "url": "https://www.pinaultcollection.com/palazzograssi/en/practical-info",
+    "lensIds": [
+      "art",
+      "history"
+    ]
+  },
+  {
+    "venueId": "venice-rezzonico",
+    "city": "Venice",
+    "name": [
+      "Ка-Реццонико · Музей Венеции XVIII века",
+      "Ca’ Rezzonico · Museum of 18th-Century Venice"
+    ],
+    "address": [
+      "Дорсодуро, 3136",
+      "Dorsoduro 3136"
+    ],
+    "lat": 45.4335413,
+    "lon": 12.3268051,
+    "url": "https://carezzonico.visitmuve.it/en/visitor-information/",
+    "lensIds": [
+      "art",
+      "history",
+      "hidden"
+    ]
   }
 ];
 /** @type {OnViewMuseum[]} */
@@ -39876,6 +39977,414 @@ const OV_EVENTS=[
     "checked": "2026-12-15",
     "from": "2018-05-24",
     "to": "2018-08-20"
+  },
+  {
+    "id": "venice-armitage",
+    "venueId": "venice-palazzo-grassi",
+    "category": "exhibition",
+    "title": [
+      "Майкл Армитидж. Обещание перемен",
+      "Michael Armitage. The Promise of Change"
+    ],
+    "from": "2026-03-29",
+    "to": "2027-01-10",
+    "url": "https://www.pinaultcollection.com/palazzograssi/en/michael-armitage-promise-change",
+    "description": [
+      [
+        "Палаццо Грасси собрал сорок пять картин Майкла Армитиджа и больше ста этюдов. Художник пишет маслом по материи из древесной коры, которую привозят из Уганды и Индонезии.",
+        "Palazzo Grassi brings together forty-five paintings by Michael Armitage and more than a hundred studies. The artist paints in oils on bark cloth sourced from Uganda and Indonesia."
+      ],
+      [
+        "Найдите складку или отверстие в основе картины. Попробуйте проследить, как художник продолжает этот излом линией фигуры или пейзажа.",
+        "Look for a crease or a hole in the bark cloth. Can you trace its shape into the outline of a figure or a stretch of landscape?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "venice-kanwar",
+    "venueId": "venice-palazzo-grassi",
+    "category": "exhibition",
+    "title": [
+      "Амар Канвар. Попутчики",
+      "Amar Kanwar. Co-travellers"
+    ],
+    "from": "2026-03-29",
+    "to": "2027-01-10",
+    "url": "https://www.pinaultcollection.com/palazzograssi/en/amar-kanwar-co-travellers",
+    "description": [
+      [
+        "На втором этаже палаццо встретились две инсталляции Амара Канвара. В «Павлиньем кладбище» пять коротких историй появляются на семи экранах под фортепианную рагу Утсава Лала.",
+        "Two installations by Amar Kanwar share the second floor of the palazzo. In The Peacock’s Graveyard, five short stories unfold across seven screens to a piano raga by Utsav Lal."
+      ],
+      [
+        "Оставьте на этот цикл 28 минут. Встаньте с другом у разных экранов и сравните, в какой момент каждый из вас заметил начало следующей истории.",
+        "Allow 28 minutes for the cycle. Stand at different screens with a friend and compare when each of you noticed the beginning of the next story."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "venice-ikemura",
+    "venueId": "venice-accademia",
+    "category": "exhibition",
+    "title": [
+      "Лейко Икэмура. TransLucent. Форма света",
+      "Leiko Ikemura. TransLucent — The Form of Light"
+    ],
+    "from": "2026-09-10",
+    "to": "2026-11-22",
+    "url": "https://www.gallerieaccademia.it/en/exhibition/leiko-ikemura-translucent-the-shape-of-light/",
+    "description": [
+      [
+        "Стеклянные скульптуры Лейко Икэмуры разместили в исторических залах Академии среди картин венецианских мастеров. Одну работу художница создала специально для Венеции вместе со стеклодувной мастерской Мурано.",
+        "Leiko Ikemura’s glass sculptures appeared among Venetian paintings in the historic galleries of the Accademia. The artist made one work especially for Venice with a glass workshop on Murano."
+      ],
+      [
+        "Сопоставьте в архиве фотографии «Маски» и «Кошки». Где свет очерчивает поверхность, а где позволяет увидеть толщину стекла?",
+        "Compare the photographs of Mask and Cat in the archive. Where does the light outline the surface, and where does it reveal the thickness of the glass?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "venice-heritage-days",
+    "venueId": "venice-accademia",
+    "category": "tour",
+    "title": [
+      "Европейские дни наследия в Галереях Академии",
+      "European Heritage Days at the Accademia"
+    ],
+    "from": "2026-09-26",
+    "to": "2026-09-27",
+    "url": "https://www.gallerieaccademia.it/en/news/giornate-europee-del-patrimonio-2026/",
+    "description": [
+      [
+        "В последние выходные сентября сотрудники Академии провели экскурсии о венецианской живописи и сохранении музейного собрания. Программа началась в субботу после полудня и продолжилась в воскресенье.",
+        "On the last weekend in September, museum staff led tours exploring Venetian painting and the care of the collection. The programme ran from Saturday afternoon through Sunday."
+      ],
+      [
+        "Сравните программы двух дней. Какой вопрос об одной и той же картине вы бы задали историку искусства, а какой — реставратору?",
+        "Compare the two daily programmes. Think of one question about a painting for an art historian and another for a conservator."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "venice-san-giobbe",
+    "venueId": "venice-accademia",
+    "category": "tour",
+    "title": [
+      "Реставрация алтаря Сан-Джоббе. Открытая мастерская",
+      "Restoring the San Giobbe Altarpiece. A Visit to the Worksite"
+    ],
+    "from": "2026-09-29",
+    "to": "2026-09-29",
+    "url": "https://www.gallerieaccademia.it/en/news/visite-guidate-al-cantiere-di-restauro-della-pala-di-san-giobbe/",
+    "description": [
+      [
+        "На 29 сентября в 16:00 Академия назначила заключительную встречу цикла о реставрации алтаря Сан-Джоббе. В проекте участвовали историк искусства, реставратор и архитектор.",
+        "The Accademia scheduled the final tour of its San Giobbe Altarpiece restoration series for 4 pm on 29 September. An art historian, a conservator and an architect contributed to the project."
+      ],
+      [
+        "По описанию проекта выберите два разных вопроса к специалистам. Как первоначальное место алтаря могло повлиять на решения в мастерской?",
+        "Use the project description to frame two questions for different specialists. How might the altarpiece’s original setting have influenced decisions in the studio?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "venice-fucina",
+    "venueId": "venice-guggenheim",
+    "category": "exhibition",
+    "title": [
+      "Фучина дельи Анджели. Пегги Гуггенхайм и художественное стекло XX века",
+      "Fucina degli Angeli. Peggy Guggenheim and 20th-Century Artistic Glass"
+    ],
+    "from": "2026-11-14",
+    "to": "2027-03-29",
+    "url": "https://www.guggenheim-venice.it/en/whats-on/exhibitions/fucina-degli-angeli-peggy-guggenheim-and-20th-century-artistic-glass/",
+    "description": [
+      [
+        "В 1955 году Эджидио Костантини открыл в Венеции галерею художественного стекла. Название предложил Жан Кокто. Выставка Кристины Бельтрами объединяет больше ста произведений.",
+        "Egidio Costantini opened a gallery of art glass in Venice in 1955. Jean Cocteau suggested the name. Cristina Beltrami’s exhibition brings together more than a hundred works."
+      ],
+      [
+        "Сопоставьте рисунок с предметом из стекла. Кому принадлежат замысел и исполнение? В подписях ищите также имя мастера, работавшего у печи.",
+        "Compare a drawing with an object in glass. Who designed the piece and who made it? Look on the label for the name of the craftsperson at the furnace."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "venice-after-hours",
+    "venueId": "venice-guggenheim",
+    "category": "tour",
+    "title": [
+      "Вечерняя экскурсия с Кароль Вейл",
+      "After-Hours Guided Tour with Karole P. B. Vail"
+    ],
+    "from": "2026-12-16",
+    "to": "2026-12-16",
+    "url": "https://www.guggenheim-venice.it/en/whats-on/events/guided-tour-with-karole-p-b-vail-director-of-the-peggy-guggenheim-collection-16-12-2027/",
+    "description": [
+      [
+        "В 18:30 директор музея Кароль Вейл проведёт экскурсию по постоянному собранию на английском языке. Участвуют только члены клуба музея, нужна предварительная запись.",
+        "At 6.30 pm museum director Karole P. B. Vail leads a tour of the permanent collection in English. The tour is for members only and requires advance booking."
+      ],
+      [
+        "В программе есть Кандинский, Пикассо, Грейс Хартиган и Джексон Поллок. Спросите, как директор выбирает соседей по залу для таких разных художников.",
+        "The programme includes Kandinsky, Picasso, Grace Hartigan and Jackson Pollock. Ask how the director decides which artists to hang together."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "venice-calder-mobile",
+    "venueId": "venice-guggenheim",
+    "category": "workshop",
+    "title": [
+      "Детский день. Равновесие в природе",
+      "Kids Day. The Balance of Nature"
+    ],
+    "from": "2026-12-20",
+    "to": "2026-12-20",
+    "url": "https://www.guggenheim-venice.it/en/whats-on/events/kids-day-20-12-2026/",
+    "description": [
+      [
+        "Мастерская для детей от 4 до 10 лет посвящена мобилям Александра Колдера. С 15:00 до 16:30 участники рассмотрят подвесные скульптуры и создадут свои.",
+        "Children aged 4 to 10 explore Alexander Calder’s mobiles in this workshop. From 3 to 4.30 pm they look at suspended sculptures and make their own."
+      ],
+      [
+        "Попробуйте уравновесить два листка разного размера. Как сдвинуть точку подвеса? Занятие на итальянском языке, участие бесплатное по записи.",
+        "Try balancing two leaves of different sizes. Where should the hanging point move? The workshop is in Italian and is free with advance booking."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "venice-picasso-views",
+    "venueId": "venice-guggenheim",
+    "category": "workshop",
+    "title": [
+      "Детский день. Со всех точек зрения",
+      "Kids Day. From All Points of View"
+    ],
+    "from": "2026-12-27",
+    "to": "2026-12-27",
+    "url": "https://www.guggenheim-venice.it/en/whats-on/events/kids-day-27-12-2026/",
+    "description": [
+      [
+        "С 15:00 до 16:30 дети от 4 до 10 лет изучат кубистические портреты Пикассо и превратят плоское изображение в скульптуру. Занятие на итальянском языке, участие бесплатное по записи.",
+        "From 3 to 4.30 pm children aged 4 to 10 explore Picasso’s Cubist portraits and turn a flat picture into a sculpture. The workshop is in Italian and is free with advance booking."
+      ],
+      [
+        "Обойдите готовую работу по кругу. Можно ли найти такую точку, откуда одновременно видны профиль и оба глаза?",
+        "Walk all the way around the finished piece. Can you find a spot where you see a profile and both eyes at once?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "venice-double-meaning",
+    "venueId": "venice-guggenheim",
+    "category": "tour",
+    "title": [
+      "Двойной смысл. Дом авангарда",
+      "Double Meaning. An Avant-Garde Home"
+    ],
+    "from": "2027-01-16",
+    "to": "2027-01-16",
+    "url": "https://www.guggenheim-venice.it/en/whats-on/events/double-meaning-16-01-2026/",
+    "description": [
+      [
+        "В 14:30 в бывшем доме Пегги Гуггенхайм начнётся тактильная экскурсия для незрячих, слабовидящих и зрячих посетителей. Участие бесплатное по предварительной записи.",
+        "At 2.30 pm a tactile tour begins in Peggy Guggenheim’s former home. Blind, partially sighted and sighted visitors are welcome. Participation is free with advance booking."
+      ],
+      [
+        "За экскурсией последует занятие со скульптором Феличе Тальяферри. Как передать равновесие в абстрактной композиции одними пропорциями?",
+        "A workshop with sculptor Felice Tagliaferri follows the tour. How could you convey balance in an abstract composition through proportion alone?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "venice-guggenheim-london",
+    "venueId": "venice-guggenheim",
+    "category": "exhibition",
+    "title": [
+      "Пегги Гуггенхайм в Лондоне. Венецианский показ",
+      "Peggy Guggenheim in London. The Venetian Exhibition"
+    ],
+    "from": "2026-04-25",
+    "to": "2026-10-19",
+    "url": "https://www.guggenheim-venice.it/en/whats-on/exhibitions/peggy-guggenheim-in-london-the-making-of-a-collector/",
+    "description": [
+      [
+        "Венецианская выставка о первой галерее Пегги Гуггенхайм завершилась 19 октября. В ноябре проект продолжился в лондонской Королевской академии художеств.",
+        "The Venice exhibition about Peggy Guggenheim’s first gallery closed on 19 October. In November the project continued at the Royal Academy of Arts in London."
+      ],
+      [
+        "В каталоге рядом с работами из показов 1938–1939 годов есть другие примеры того же времени. Какой документ понадобился бы, чтобы подтвердить участие одной картины в первой выставке?",
+        "The catalogue pairs works shown in 1938–39 with other examples from the same period. What document would you need to place one painting in the original exhibition?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "venice-ando",
+    "venueId": "venice-punta-dogana",
+    "category": "exhibition",
+    "title": [
+      "Тадао Андо и Моно-ха. Пять элементов",
+      "Tadao Ando and Mono-ha. The Five Elements"
+    ],
+    "from": "2027-03-21",
+    "to": "2027-11-21",
+    "url": "https://www.pinaultcollection.com/palazzograssi/en/tadao-ando-mono-ha",
+    "description": [
+      [
+        "Пунта-делла-Догана вновь откроется 21 марта 2027 года. Фотографии собственных построек Тадао Андо будут соседствовать с произведениями японских художников движения Моно-ха.",
+        "Punta della Dogana reopens on 21 March 2027. Tadao Ando’s photographs of his own buildings will be shown alongside works by Japanese artists associated with Mono-ha."
+      ],
+      [
+        "К воздуху, земле, воде и огню кураторы добавили бетон. Найдите на снимке границу двух материалов и сравните её с настоящим стыком в здании.",
+        "The curators add concrete to air, earth, water and fire. Find the boundary between two materials in a photograph and compare it with a real joint in the building."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "venice-simpson",
+    "venueId": "venice-punta-dogana",
+    "category": "exhibition",
+    "title": [
+      "Лорна Симпсон. Третье лицо",
+      "Lorna Simpson. Third Person"
+    ],
+    "from": "2026-03-29",
+    "to": "2026-11-22",
+    "url": "https://www.pinaultcollection.com/palazzograssi/en/lorna-simpson-third-person",
+    "description": [
+      [
+        "Вместе с нью-йоркским Метрополитен-музеем куратор Эмма Лавин подготовила венецианскую выставку живописи Лорны Симпсон. Арктические панорамы выросли из архивных материалов экспедиций.",
+        "Curator Emma Lavigne worked with the Metropolitan Museum of Art in New York on this Venetian exhibition of Lorna Simpson’s paintings. Arctic panoramas drew on expedition archives."
+      ],
+      [
+        "Сопоставьте на снимках выставки оттенки синего и серого. В какой точке линия горизонта исчезает и лёд становится похож на облако?",
+        "Compare the blues and greys in photographs of the installation. Where does the horizon disappear and the ice begin to look like a cloud?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "venice-nazareth",
+    "venueId": "venice-punta-dogana",
+    "category": "exhibition",
+    "title": [
+      "Паулу Назарет. Алгебра",
+      "Paulo Nazareth. Algebra"
+    ],
+    "from": "2026-03-29",
+    "to": "2026-11-22",
+    "url": "https://www.pinaultcollection.com/palazzograssi/en/paulo-nazareth-algebra",
+    "description": [
+      [
+        "Через все залы верхнего этажа бывшей таможни тянулась линия соли. В инсталляции бразильского художника Паулу Назарета она постепенно складывалась в контур невольничьего корабля.",
+        "A line of salt ran through the upper galleries of the former customs house. In Brazilian artist Paulo Nazareth’s installation it gradually traced the outline of a slave ship."
+      ],
+      [
+        "Сравните соляную линию на выставочных фотографиях с планом залов. Как архитектура мешала увидеть контур целиком из одной точки?",
+        "Compare the salt line in the exhibition photographs with the layout of the galleries. How did the architecture keep the full outline from view?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "venice-rubelli",
+    "venueId": "venice-rezzonico",
+    "category": "exhibition",
+    "title": [
+      "Под знаком Венеции. Дар Алессандро Фаваретто Рубелли",
+      "Nel segno di Venezia. The Alessandro Favaretto Rubelli Donation"
+    ],
+    "from": "2026-09-23",
+    "to": "2027-01-11",
+    "url": "https://carezzonico.visitmuve.it/en/exhibition/nel-segno-di-venezia/",
+    "description": [
+      [
+        "Алессандро Фаваретто Рубелли передал Венеции 29 рисунков старых мастеров. В парадном зале Ка-Реццонико листы XVI века соседствуют с работами последнего столетия Венецианской республики.",
+        "Alessandro Favaretto Rubelli gave Venice 29 drawings by Old Masters. In the portego of Ca’ Rezzonico, sixteenth-century sheets appear alongside works from the Venetian Republic’s final century."
+      ],
+      [
+        "В конце выставки найдите два видовых этюда Каналетто из альбома собрания Италико Брасса. Какой ориентир помог бы узнать место сегодня?",
+        "Look for two studies of views by Canaletto at the end of the exhibition. Both came from an album in the Italico Brass collection. What landmark might identify the spot today?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "venice-guardi",
+    "venueId": "venice-rezzonico",
+    "category": "exhibition",
+    "title": [
+      "Франческо Гварди из собрания Калуста Гюльбенкяна",
+      "Francesco Guardi from the Calouste Gulbenkian Collection"
+    ],
+    "from": "2026-03-07",
+    "to": "2026-06-08",
+    "url": "https://carezzonico.visitmuve.it/en/exhibition/guardi-gulbenkian/",
+    "description": [
+      [
+        "Лиссабонский Музей Гюльбенкяна привёз в Венецию картины Франческо Гварди. В зале Ка-Реццонико их сопоставили с рисунками из городского собрания.",
+        "Lisbon’s Gulbenkian Museum lent paintings by Francesco Guardi to Venice. At Ca’ Rezzonico the paintings were paired with drawings from the city’s collection."
+      ],
+      [
+        "В описании выставки кураторы говорят о подвижной перспективе. По какой линии фасада вы стали бы проверять пропорции на венецианском виде?",
+        "The curators describe a flexible use of perspective. Which line on a façade would you follow to test the proportions of a Venetian view?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "venice-cicognara",
+    "venueId": "venice-rezzonico",
+    "category": "exhibition",
+    "title": [
+      "Вкус неоклассицизма. Альбом Чиконьяры",
+      "Neoclassical Taste. The Cicognara Album"
+    ],
+    "from": "2025-09-26",
+    "to": "2026-02-23",
+    "url": "https://carezzonico.visitmuve.it/en/exhibition/album-cicognara/",
+    "description": [
+      [
+        "Леопольдо Чиконьяра, президент венецианской Академии художеств, собирал рисунки друзей. В его альбоме 81 лист, шесть рисунков принадлежат Антонио Канове.",
+        "Leopoldo Cicognara, president of the Venice Academy of Fine Arts, collected drawings by his friends. His album contains 81 sheets, including six drawings by Antonio Canova."
+      ],
+      [
+        "Альбом хранился в футляре с бронзовым фризом. Вспомните, как переплёт задаёт порядок просмотра. Что меняется, когда отдельные листы выставляют на стене?",
+        "The album had a case decorated with bronze friezes. Think about how a binding determines the order of viewing. What changes when individual sheets hang on a wall?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
   }
 ];
 

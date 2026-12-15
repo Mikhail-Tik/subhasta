@@ -1,7 +1,15 @@
 // Foot profile, routing.openstreetmap.de (OSRM) · 2026-12-15. Metres, minutes between network snaps.
 // Contains information from OpenStreetMap © contributors, ODbL 1.0 · https://www.openstreetmap.org/copyright
 /** @type {Record<string,Record<string,[number,number]>>} */
+// Venice pairs checked with walking-only steps via bridges. A default table can include ferries.
 const OV_FOOT={
+  "venice-giardini":{"venice-arsenale":[753,10],"venice-palazzo-grassi":[2730,36],"venice-accademia":[2745,37],"venice-guggenheim":[3023,40],"venice-punta-dogana":[3556,47],"venice-rezzonico":[3316,45]},
+  "venice-arsenale":{"venice-giardini":[753,10],"venice-palazzo-grassi":[2020,27],"venice-accademia":[2036,27],"venice-guggenheim":[2314,31],"venice-punta-dogana":[2847,38],"venice-rezzonico":[2607,35]},
+  "venice-palazzo-grassi":{"venice-giardini":[2730,36],"venice-arsenale":[2020,27],"venice-accademia":[455,6],"venice-guggenheim":[733,10],"venice-punta-dogana":[1266,17],"venice-rezzonico":[1026,14]},
+  "venice-accademia":{"venice-giardini":[2745,37],"venice-arsenale":[2036,27],"venice-palazzo-grassi":[455,6],"venice-guggenheim":[395,5],"venice-punta-dogana":[928,12],"venice-rezzonico":[597,8]},
+  "venice-guggenheim":{"venice-giardini":[3023,40],"venice-arsenale":[2314,31],"venice-palazzo-grassi":[733,10],"venice-accademia":[395,5],"venice-punta-dogana":[533,7],"venice-rezzonico":[973,13]},
+  "venice-punta-dogana":{"venice-giardini":[3556,47],"venice-arsenale":[2847,38],"venice-palazzo-grassi":[1266,17],"venice-accademia":[928,12],"venice-guggenheim":[533,7],"venice-rezzonico":[1506,20]},
+  "venice-rezzonico":{"venice-giardini":[3316,45],"venice-arsenale":[2607,35],"venice-palazzo-grassi":[1026,14],"venice-accademia":[597,8],"venice-guggenheim":[973,13],"venice-punta-dogana":[1506,20]},
   "perm-tyuz":{"perm-antiquities":[387,5],"perm-meshkov":[995,13],"perm-gallery":[1680,22]},
   "perm-antiquities":{"perm-tyuz":[387,5],"perm-meshkov":[754,10],"perm-gallery":[1479,20]},
   "perm-meshkov":{"perm-tyuz":[995,13],"perm-antiquities":[754,10],"perm-gallery":[1037,14]},
@@ -19,8 +27,6 @@ const OV_FOOT={
   "new-york-moma":{"new-york-met-fifth-avenue":[2484,33],"new-york-christies":[590,8],"new-york-isaw":[2745,37]},
   "basel-kunstmuseum":{"basel-tinguely":[1743,23]},
   "basel-tinguely":{"basel-kunstmuseum":[1743,23]},
-  "venice-giardini":{"venice-arsenale":[753,10]},
-  "venice-arsenale":{"venice-giardini":[753,10]},
   "tokyo-nmwa":{"tokyo-national-museum":[472,6]},
   "tokyo-national-museum":{"tokyo-nmwa":[472,6]},
   "msk-ton-centre":{"msk-ges-2":[6187,82],"msk-garage":[8195,109],"msk-sovcom":[2772,37],"msk-pushkin-gallery":[5930,79],"msk-pushkin-museum":[5866,78],"msk-tretyakov-lavrushinsky":[6020,80],"msk-tretyakov-krymsky":[7186,96],"msk-russian-impressionism":[7158,95],"msk-mamm":[6639,89],"msk-ekaterina":[3463,46],"msk-ovcharenko-winzavod":[3604,48],"msk-triumph":[4321,58],"msk-pop-off-art-winzavod":[3652,49],"msk-tchaikovsky-hall":[5157,69],"msk-mhat-chekhov":[4348,58],"msk-theatre-of-nations":[4095,55],"msk-stanislavsky-electrotheatre":[5125,68],"msk-fomenko-new":[10203,136],"msk-zaryadye-hall":[4575,61],"msk-bolshoi-historic":[4131,55],"msk-zotov":[7387,98],"msk-shchusev":[5312,71],"msk-melnikov-house":[6788,91],"msk-scriabin":[6564,88],"msk-voznesensky":[6498,87],"msk-bulgakov-flat":[5478,73],"msk-bulgakov-pirogovskaya":[9193,123],"msk-bulgakov-arbat":[6418,86],"msk-peredelkino":[29017,387],"msk-peredelkino-library":[29044,387],"msk-bulgakov-house":[5454,73],"msk-tretyakov-engineering":[6110,81],"msk-tretyakov-kadashi":[5873,78],"msk-pushkin-richter":[5434,72]},

@@ -332,6 +332,15 @@ async function audit(){
       await click('[data-ow=forget]');
       assert.equal(await get('.ow-continue').count(),0);
     }
+    await nav('plan/accademia-bridge','.ow-question');
+    assert.equal(await get('.ow li').count(),4);
+    assert.match(await get('.ow li').last().textContent(),/2027/);
+    await click('[data-ow=share]');
+    assert.match(await page.evaluate(()=>window.shared.text),/2027/);
+    await click('.ol-enter');
+    await page.waitForSelector('#ol-map .ow-trail');
+    await click('[data-ol-id=venice-punta-dogana]');
+    assert.match(await get('#ol-place').textContent(),/2027/);
     assert.deepEqual(errors,[]);
     console.log('PASS · walk builder, reload, invite and RSVP, invalid hash, event and work entry, axe, '+samples+' layouts');
   }finally{await browser.close();}

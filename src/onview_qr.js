@@ -181,7 +181,8 @@ function ovPostcard(p){
     const y=651+(i+.5)*step;
     if(i+1<p.stops.length)rect('#bba37d',110,y+28,2,step-56);
     label('0'+(i+1),92,y+11,64,32,brass,serif);
-    lines(ovVenueName(ovVenue(id)),185,y,812,p.stops.length===4?36:41);
+    const stop=ovVenue(id);
+    lines(ovVenueName(stop)+(stop.outdoorStop?t(" · снаружи"," · outside"):""),185,y,812,p.stops.length===4?36:41);
   });
   rect('#bba37d',76,1080,928,2);
   const unit=Math.floor(370/(qr.length+8)),side=unit*(qr.length+8);

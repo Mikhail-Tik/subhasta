@@ -91,7 +91,7 @@ function validate(records, places=ON_VIEW_PLACES) {
 const museumHosts = new Set(('newestmuseum.ru my.tretyakov.ru tretyakovgallery.ru pushkinmuseum.art '+
   'collection.pushkinmuseum.art morozov.pushkinmuseum.art rusmuseum.ru rusmuseumvrm.ru '+
   'fondationlouisvuitton.fr presse.fondationlouisvuitton.fr erarta.com rusimp.su garagemca.org ges-2.org izo-museum.ru tate.org.uk carnavalet.paris.fr petitpalais.paris.fr metmuseum.org isaw.nyu.edu moma.org cdn.sanity.io').split(' '));
-const programmeHosts=new Set([...museumHosts,...('permtuz.ru museumperm.ru permartmuseum.ru jardindacclimatation.fr tate.org.uk tinguely.ch tnm.jp chelopera.ru chelmusart.ru christies.com cosmoscow.com ekaterina-foundation.ru '+
+const programmeHosts=new Set([...museumHosts,...('permtuz.ru museumperm.ru permartmuseum.ru pinaultcollection.com gallerieaccademia.it guggenheim-venice.it carezzonico.visitmuve.it jardindacclimatation.fr tate.org.uk tinguely.ch tnm.jp chelopera.ru chelmusart.ru christies.com cosmoscow.com ekaterina-foundation.ru '+
   'arsenal-museum.art artmuseumnn.ru drama.nnov.ru kazan-kremlin.ru kazan-opera.ru yeltsin.ru uralopera.ru sgaf.ru i-z-o.art '+
   'nsartmuseum.ru novat.ru youmuseum.ru erzia-museum.ru muzteatr-saransk.ru mrkm.ru '+
   'data.cityofnewyork.us annanova-gallery.ru akhmatova.spb.ru mosconcert.moscow nebesnyymost.ru brodsky.online spbcult.ru bdt.spb.ru benois.theatre.ru bulgakovmuseum.ru centrezotov.ru dom.radio dombulgakova.ru electrotheatre.ru fomenki.ru '+
@@ -127,6 +127,7 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     const [lon,lat]=places[v.city].ll;
     assert(Number.isFinite(v.lon)&&Number.isFinite(v.lat)&&Math.abs(v.lat)<=90&&Math.abs(v.lon)<=180
       &&Math.hypot((v.lon-lon)*Math.cos(lat*Math.PI/180),v.lat-lat)<.55,key+' invalid building coordinates');
+    if(v.outdoorStop!==undefined)bilingual(v.outdoorStop,key);
     bilingual(v.name,key);bilingual(v.address,key);institutional(v.url,programmeHosts,true);
     buildings.set(key,v);
   }
