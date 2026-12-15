@@ -74061,9 +74061,17 @@ const OV_TIME_ZONES={
   Novosibirsk:'Asia/Novosibirsk',Saransk:'Europe/Moscow',
   Basel:'Europe/Zurich',Venice:'Europe/Rome',Tokyo:'Asia/Tokyo'
 };
+// A recorded exhibition can be in a city that has no walking venues.
+// These clocks must not add destinations to the route builder.
+/** @type {Record<string,string>} */
+const OV_DISPLAY_TIME_ZONES={
+  ...OV_TIME_ZONES,Potsdam:'Europe/Berlin','Los Angeles':'America/Los_Angeles',
+  Seattle:'America/Los_Angeles',Eugene:'America/Los_Angeles',Hakone:'Asia/Tokyo',
+  Riehen:'Europe/Zurich',Taipei:'Asia/Taipei',Toronto:'America/Toronto'
+};
 /** @param {string} city @param {Date} at */
 function ovVenueDay(city,at){
-  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:OV_TIME_ZONES[city],year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(at);
+  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:OV_DISPLAY_TIME_ZONES[city],year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(at);
   return ['year','month','day'].map(k=>parts.find(p=>p.type===k)?.value).join('-');
 }
 

@@ -9,9 +9,73 @@ const ovDays=new Map();
 let ovDayMinute=-1;
 function ovRefreshDays(){
   const at=new Date(),minute=Math.floor(+at/60000);
-  if(ovDayMinute===minute)return;
+  if(ovDayMinute===minute)return false;
   ovDayMinute=minute;
-  for(const city of Object.keys(OV_TIME_ZONES))ovDays.set(city,ovVenueDay(city,at));
+  let changed=false;
+  const dates=new Map();
+  for(const [city,zone] of Object.entries(OV_DISPLAY_TIME_ZONES)){
+    const day=dates.get(zone)||ovVenueDay(city,at);
+    dates.set(zone,day);
+    if(ovDays.get(city)!==day)changed=true;
+    ovDays.set(city,day);
+  }
+  return changed;
+}
+// One alarm per visible calendar, catalogue or detail screen. Reuse it for
+// the optional clock. Browser restoration and a normal tab wake share a path.
+let ovStopDayWatch=()=>{};
+/** @param {HTMLElement} anchor @param {()=>void} refresh @param {()=>void} [tick] */
+function ovWatchDays(anchor,refresh,tick){
+  ovStopDayWatch();
+  let timer=0;
+  const pause=()=>{clearTimeout(timer);timer=0;};
+  function schedule(){
+    // All current venues cross midnight on an integral UTC hour. The
+    // programme clock additionally needs to check every local minute.
+    const cadence=tick?60000:3600000;
+    if(!document.hidden)timer=window.setTimeout(wake,cadence+100-Date.now()%cadence);
+  }
+  function wake(){
+    pause();
+    if(!anchor.isConnected){ovStopDayWatch();return;}
+    if(document.hidden||!anchor.closest('#v-onview.on'))return;
+    if(ovRefreshDays())refresh();
+    else tick?.();
+    schedule();
+  }
+  window.addEventListener('pageshow',wake);
+  window.addEventListener('pagehide',pause);
+  document.addEventListener('visibilitychange',wake);
+  ovStopDayWatch=()=>{
+    pause();
+    window.removeEventListener('pageshow',wake);
+    window.removeEventListener('pagehide',pause);
+    document.removeEventListener('visibilitychange',wake);
+    ovStopDayWatch=()=>{};
+  };
+  schedule();
+}
+// Stable keys survive local-date resorting. Leave the search controls and
+// any surviving focus untouched. An expired session falls back to the date.
+/** @param {HTMLElement} el @param {()=>void} refresh */
+function ovRefreshListing(el,refresh){
+  const active=document.activeElement;
+  const event=ovDiary.event,feature=$('#ov-feature',el);
+  const panels=feature?$$('details',feature).map(p=>p.hasAttribute('open')):[];
+  const focused=active instanceof HTMLElement&&el.contains(active)?active:undefined;
+  const inside=focused?.closest('#ov-day-plan');
+  const attrs=['data-ov-work','data-ov-programme','data-ov-building','data-ov-meet','href','value'];
+  const attr=attrs.find(k=>focused?.hasAttribute(k));
+  const selector=focused?.id?'#'+CSS.escape(focused.id):focused&&attr?
+    '['+attr+'="'+CSS.escape(focused.getAttribute(attr)||'')+'"]':'';
+  const index=feature&&focused?$$('summary',feature).indexOf(focused):-1;
+  refresh();
+  if(feature&&event===ovDiary.event){
+    $$('details',feature).forEach((p,i)=>{if(i<panels.length)p.toggleAttribute('open',panels[i]);});
+  }
+  if(!focused||focused.isConnected||document.activeElement!==document.body)return;
+  const back=selector?$(selector,el):index>=0&&event===ovDiary.event?$$('summary',feature)[index]:null;
+  focusEl(back||$(inside?'#ov-event-day':'#ov-event-search,#ov-q',el));
 }
 /** @type {Record<string,OnViewText>} */
 const ovCategories={
@@ -507,15 +571,11 @@ function ovClockRow(row,day){
 function ovBindNext(el,matches,choose){
   const panel=/** @type {HTMLDetailsElement} */($('#ov-next',el));
   const body=$('.ov-next-list',panel),head=$('summary',panel),t=ovText;
-  let last='',timer=0;
+  let last='';
   function update(){
-    clearTimeout(timer);
-    document.removeEventListener('visibilitychange',update);
     const {city,day,venue,live}=ovDiary;
     panel.hidden=!city||!!live||!!day&&!Number.isFinite(Date.parse(day+'T00:00Z'));
     if(!panel.isConnected||panel.hidden||!panel.open)return;
-    document.addEventListener('visibilitychange',update);
-    timer=window.setTimeout(update,60100-Date.now()%60000);
     const candidates=OV_EVENTS.filter(e=>ovOrigin(e)===city&&(!venue||e.venueId===venue)&&matches(e));
     const result=ovClockSlots(city,day,candidates);
     const date=result.day,local=result.local;
@@ -755,6 +815,7 @@ function ovCalendar(el){
   });
   ovScene=ovMakeGlobe($('.ov-map',el),OV_EVENTS,name=>focusCity(name===diary.city?'':name));
   refresh();
+  ovWatchDays($('#ov-agenda',el),()=>ovRefreshListing(el,refresh),updateClock);
   if(!ovEventFocus&&editing instanceof HTMLInputElement&&editing.value===query.value){
     focusEl(query);
     query.setSelectionRange(editing.selectionStart,editing.selectionEnd);
@@ -843,6 +904,11 @@ function ovMuseumStory(w){
     </div>
     <div class="ov-end">${ovBadge(w)}<a href="#onview/${w.id}">${t('Открыть карточку','View work')} ${ovIcon('next')}</a></div>`;
 }
+/** @param {OnViewMuseum} w @param {OnViewShow} x */
+function ovDisplayAdvice(w,x){
+  const t=ovText;
+  return ovDisplayClosed(w)?ovDisplayLabel(w):ovCaution(w)?t(...w.note):x.galleryAsOf?t('Зал указан только на дату проверки. Уточните, где работа сегодня.','Gallery recorded only on the date checked. Verify the current display.'):x.permanent?t('Музей может временно снять работу с экспозиции. Проверьте зал перед визитом.','Works can be temporarily removed. Check the gallery before visiting.'):ovLabel(ovStatus(w));
+}
 /** @param {HTMLElement} el @param {OnViewMuseum} w */
 function ovMuseumRecord(el,w){
   const t=ovText,x=w.show,m=w.collection,v=ovCollectionOwner(m),sale=m.historicSale;
@@ -891,7 +957,7 @@ function ovMuseumRecord(el,w){
       </section>
       <section><h2 class="ov-caption">${t('Публичный показ','Public display')}</h2>
         ${x?`<h3>${esc(ovShowName(x))}</h3><p>${esc(ovHall(x))}, ${esc(ovCity(x.city))}</p>${address}
-          <p class="ov-range">${ovDates(x)}</p><small>${ovDisplayClosed(w)?ovDisplayLabel(w):ovCaution(w)?esc(t(...w.note)):x.galleryAsOf?t('Зал указан только на дату проверки. Уточните, где работа сегодня.','Gallery recorded only on the date checked. Verify the current display.'):x.permanent?t('Музей может временно снять работу с экспозиции. Проверьте зал перед визитом.','Works can be temporarily removed. Check the gallery before visiting.'):ovLabel(ovStatus(w))}</small>
+          <p class="ov-range">${ovDates(x)}</p><small>${esc(ovDisplayAdvice(w,x))}</small>
           <div>${ovSource(x.url,x.from&&x.url===m.url?t('Каталог музея · история выставок','Museum catalogue · exhibition history'):t('Сведения о показе','Display record'))}${x.extraUrl?ovSource(x.extraUrl,t('Материалы показа','Supporting documents')):''}</div>`:
           `<h3>${ovLabel('missing')}</h3><p>${t('Музей включил работу в каталог. Отдельного подтверждения показа в зале у нас пока нет.','The museum catalogues this work. We have yet to verify a gallery display.')}</p>`}
       </section>

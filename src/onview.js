@@ -329,6 +329,17 @@ const ovPreviousList=new WeakMap();
 function ovRows(list,items,render,empty){
   const stamp=L10N.lang+'|'+[...ovDays.values()].join('|');
   let cache=ovListCache.get(list);
+  if(cache&&cache.stamp!==stamp&&list.id==='ov-list'&&cache.stamp.startsWith(L10N.lang+'|')){
+    // Only the status varies by day in a work row. Keep its image and link.
+    for(const [id,row] of cache.rows){
+      const work=ovWorks.get(id),badge=row.querySelector('.ov-badge');
+      if(work&&badge){
+        const next=ovBadge(work);
+        if(badge.outerHTML!==next)badge.outerHTML=next;
+      }
+    }
+    cache.stamp=stamp;
+  }
   if(cache?.stamp!==stamp){
     cache={stamp,rows:new Map()};
     ovListCache.set(list,cache);
@@ -521,6 +532,7 @@ function ovCatalogue(el){
     list.addEventListener('focusin',select);
   }
   ovResults(!!ovState.city);
+  ovWatchDays(nextList,()=>ovRefreshListing(el,()=>ovResults(!!ovState.city)));
 }
 /** @param {OnViewWork} w */
 function ovTimeline(w){
@@ -589,7 +601,33 @@ function ovRecord(el,w){
   ovScene=ovMakeGlobe($('.ov-map',el),[w]);
   ovEvents(el,w);
 }
+// Refresh a dated record in place. Do not recreate its globe, change the
+// user's selected timeline point or collapse the verification disclosures.
+/** @param {HTMLElement} record @param {OnViewItem} w */
+function ovRefreshRecord(record,w){
+  const x=w.show;
+  if(x){
+    $('.ov-rail .ov-badge',record).outerHTML=ovBadge(w);
+    $('.ov-docs .ov-range + small',record).textContent=w.collection?ovDisplayAdvice(w,x):ovDisplayLabel(w);
+    if($('[data-ov-event="show"][aria-pressed="true"]',record)){
+      const display=w.collection?[ovShowName(x),ovHall(x)]:[x.title,x.venue];
+      $('.ov-evidence',record).textContent=[...display,ovDisplayLabel(w)].join(' · ');
+    }
+  }
+  const starts=$('#ow-work-starts',record);
+  if(!starts?.querySelector('[data-start-kind]'))return;
+  const fresh=document.createElement('div');
+  fresh.innerHTML=ovWorkWalk(w);
+  $$('[data-start-kind]',starts).forEach(row=>{
+    const match=$('[data-start-kind="'+row.dataset.startKind+'"]',fresh);
+    if(!match)return;
+    $('.ov-walk-link',row).textContent=$('.ov-walk-link',match).textContent;
+    const preview=$('.ow-leg-preview',row),next=$('.ow-leg-preview',match);
+    if(preview&&next&&preview.innerHTML!==next.innerHTML)preview.innerHTML=next.innerHTML;
+  });
+}
 function renderOnView(){
+  ovStopDayWatch();
   // An immediate return to EN can leave a translation frame queued after
   // the observer was disconnected. Only discard the defunct RU pass.
   if(L10N.lang==='en'&&L10N.obs===null&&L10N.raf){
@@ -612,6 +650,10 @@ function renderOnView(){
   else if(ovState.work)ovRecord(el,ovState.work);
   else ovCatalogue(el);
   const record=$('#ov-record',el);
-  if(record)ovBindWalkJump(record);
+  if(record){
+    ovBindWalkJump(record);
+    const work=ovState.work;
+    if(work)ovWatchDays(record,()=>ovRefreshRecord(record,work));
+  }
   if(list&&record&&typeof WeakRef==='function')ovPreviousList.set(record,new WeakRef(list));
 }

@@ -61,12 +61,19 @@ async function run(){
     await p.click('.ov-filters button[type=reset]');
     await verify(true,total,true);
     await save();
+    await p.clock.setFixedTime(new Date('2027-01-17T20:59:30Z'));
     await p.click('[data-ov-mode="1"]');
     await verify(false,total);
     await save();
     await open();
-    await p.clock.setFixedTime(new Date('2026-12-16T10:00:00Z'));
-    await back();await verify(false,total);
+    // The retained list crosses midnight in Moscow while a detail is open.
+    // All rows keep their identity, but stale status badges must be replaced.
+    const work='#ov-ru-polenov-moscow-courtyard';
+    assert(await p.evaluate(id=>window.refs.list.querySelector(id+' .ov-badge.current')!==null,work));
+    await p.clock.setFixedTime(new Date('2027-01-17T21:00:01Z'));
+    await back();await verify(true,total);
+    assert.equal(await p.locator(work+' .ov-badge.ended').count(),1);
+    assert.equal(await p.locator(work+' .ov-badge.current').count(),0);
     await save();
     await p.click('#langBtn');
     await p.waitForSelector('html[lang|=en] #ov-list .ov-row');
