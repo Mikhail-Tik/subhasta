@@ -140,6 +140,33 @@ function ovConnectionEntry(id){
   const to=choices.find(([dest])=>dest===examples[id])?.[0]||choices[0][0];
   return `<a class="on-path-open" href="#onview/connections/${id}/${to}">${ovText('Связи через произведения','Connections through works')} →</a>`;
 }
+// The path keeps one canonical proof. Other shared objects remain distinct records.
+/** @param {OvLinkStep} step @param {OnViewMuseum} current */
+function ovMoreProofs(step,current){
+  const other=(ovContacts().get(step.from)||[]).filter(e=>e.to===step.to&&e.workId!==step.workId);
+  if(!other.length)return '';
+  const t=ovText;
+  const pairs=ovCounterparts(current);
+  return `<details class="on-more"><summary>${t('Другие работы с обоими именами','Other works linking these names')} · ${other.length}</summary>
+    <ul>${other.map(edge=>{
+      const w=/** @type {OnViewMuseum} */(ovWorks.get(edge.workId));
+      const m=w.collection;
+      const docs=[step.from,step.to].map(id=>{
+        const p=ovPersonById(id);
+        const role=/** @type {OnViewConnection} */(p.links.find(l=>l.workId===w.id));
+        return `<a href="#onview/people/${p.id}/${w.id}">${esc(t(...p.name))} · ${t(...ovRelationLabels[role.kind])}</a>`;
+      });
+      return `<li data-on-other="${w.id}">
+        <div><h4><a href="#onview/${w.id}">${esc(ovTitle(w))} →</a></h4>
+          <p>${esc(ovArtist(w))} · ${esc(ovYear(w))} · ${esc(t(...w.medium))} · ${esc(ovSize(w))}</p>
+          <p>${esc(ovVenueName(ovCollectionOwner(m)))}${m.inventory?' · '+esc(m.inventory):''}</p>
+          ${ovSource(m.url,t('Каталог музея','Museum catalogue'))}
+        </div>
+        <div>${docs.join('')}${pairs.includes(w)?`<a class="on-same-scale" href="#onview/compare/${current.id}/${w.id}">${t('Сравнить в одном масштабе','Compare at the same scale')} →</a>`:''}</div>
+      </li>`;
+    }).join('')}</ul>
+  </details>`;
+}
 /** @param {HTMLElement} el @param {OnViewPerson} from @param {OnViewPerson} to @param {number} index */
 function ovConnectionView(el,from,to,index){
   const t=ovText;
@@ -201,6 +228,7 @@ function ovConnectionView(el,from,to,index){
       <small>${esc(ovVenueName(ovCollectionOwner(w.collection)))}${w.collection.inventory?' · '+esc(w.collection.inventory):''} · ${ovChecked(w)}</small>
     </header>
     <div class="on-docs">${parts[0]}<div class="on-object">${ovFrame(w)}${ovCredit(w)}</div>${parts[1]}</div>
+    ${ovMoreProofs(step,w)}
     <div class="on-actions">${at?`<a href="${link(at-1)}" data-on-index="${at-1}">← ${t('Назад','Previous')}</a>`:''}
       ${ovRoleLink(w.id)}${ovWorkWalk(w)}${at+1<route.length?`<a href="${link(at+1)}" data-on-index="${at+1}">${t('Дальше','Next')} →</a>`:''}</div>`;
     ovReturnToProof(el,link(at).slice(1));

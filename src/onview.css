@@ -686,3 +686,15 @@
 .ov-archive-stop details a{display:block;min-height:44px;box-sizing:border-box;padding:10px 0;border-top:1px solid var(--rule2);font:17px/1.45 var(--read)}
 .ov-archive-stop details span{display:inline-block;min-width:48px;margin-right:6px}
 .ov-archive-stop>div{min-width:0;overflow-wrap:anywhere}
+.on-more{margin-top:20px;border-top:1px solid #9d8f7569;padding-top:12px}
+.on-more summary{padding:6px 0;font:16px/1.5 var(--ui);color:#efd098;cursor:pointer}
+.on-more ul{list-style:none;padding:0;margin:0}
+.on-more li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:16px 32px;padding:18px 0 4px;overflow-wrap:anywhere}
+.on-more li+li{border-top:1px dotted #9d8f7569;margin-top:15px}
+#v-onview .on-more h4{margin:0 0 8px;font:normal 24px/1.15 var(--read);color:#fff7e8}
+#v-onview .on-more p{font:17px/1.45 var(--read);margin:4px 0;color:#f4ede0}
+.on-more h4 a{color:inherit;text-decoration:none}
+.on-more h4 a:hover{text-decoration:underline}
+.on-more div>a{display:block;width:fit-content;padding:5px 0;font:15px/1.45 var(--ui);color:#efd098}
+.on-more .on-same-scale{margin-top:8px}
+@media(max-width:740px){.on-more li{grid-template-columns:minmax(0,1fr);gap:6px}}

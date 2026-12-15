@@ -103,6 +103,58 @@ async function audit(){
       return bad;
     });
     assert.deepEqual(failures,[]);
+    const {OV_PEOPLE,OV_COLLECTION,ovConnection}=require('./check_onview');
+    const works=new Map(OV_COLLECTION.map(w=>[w.id,w]));
+    let pairs=0,proofs=0;
+    for(const left of OV_PEOPLE)for(const right of OV_PEOPLE){
+      if(left.id>=right.id)continue;
+      const ids=left.links.map(e=>e.workId).filter(id=>right.links.some(e=>e.workId===id));
+      if(ids.length<2)continue;
+      const [{workId}]=ovConnection(left.id,right.id);
+      const other=ids.filter(id=>id!==workId).sort();
+      await page.goto(base+'connections/'+left.id+'/'+right.id);
+      await page.waitForFunction(([a,b])=>document.querySelector('#on-first')?.value===a&&document.querySelector('#on-last')?.value===b,[left.id,right.id]);
+      assert.equal(await get('.on-proof h2 a').getAttribute('href'),'#onview/'+workId);
+      await get('.on-more summary').click();
+      const docs=await get('[data-on-other]').evaluateAll(nodes=>nodes.map(li=>({
+        id:li.dataset.onOther,url:li.querySelector('a[href^="https://"]').getAttribute('href'),
+        roles:[...li.querySelectorAll('a[href^="#onview/people/"]')].map(a=>a.getAttribute('href')),
+        fit:li.scrollWidth<=li.clientWidth+2
+      })));
+      assert.deepEqual(docs,other.map(id=>({id,url:works.get(id).collection.url,
+        roles:[left,right].map(p=>'#onview/people/'+p.id+'/'+id),fit:true})));
+      proofs+=docs.length;pairs++;
+    }
+    assert(pairs>=31&&proofs>=41);
+    for(const lang of ['en','ru']){
+      await page.goto(base+'connections/konstantin-korovin/feodor-chaliapin');
+      await page.waitForSelector('.on-proof h2 a[href$="/ru-korovin-chaliapin"]');
+      if(await page.getAttribute('html','lang')!==lang)await page.click('#langBtn');
+      await page.waitForSelector('html[lang='+lang+'] .on-more');
+      await page.setViewportSize({width:lang==='ru'?390:1440,height:1100});
+      await get('.on-more summary').focus();
+      await page.keyboard.press('Enter');
+      await page.waitForSelector('.on-more[open]');
+      assert.match(await get('.on-more li').innerText(),/9104/);
+      assert.match(await get('.on-more li').innerText(),/65 × 46[,.]1/);
+      const issues=await page.evaluate(async()=>(await axe.run({include:['.on-more']})).violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>v.id));
+      assert.deepEqual(issues,[]);
+      await get('.on-same-scale').scrollIntoViewIfNeeded();
+      assert(await get('.on-same-scale').evaluate(a=>{
+        const b=a.getBoundingClientRect();
+        return a.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2));
+      }));
+      if(dir){
+        await page.setViewportSize({width:lang==='ru'?390:1440,height:2800});
+        await page.evaluate(()=>window.scrollTo(0,0));
+        await get('.on-steps').screenshot({path:dir+'/chaliapin-'+lang+'.jpg',quality:92});
+      }
+      await get('.on-same-scale').click();
+      await page.waitForSelector('.oc-pair');
+      assert.match(await get('.oc-pair section').first().innerText(),/Ж-4332/);
+      assert.match(await get('.oc-pair section').last().innerText(),/9104/);
+    }
+    console.log('PASS ·',pairs,'pairs and',proofs,'additional joint records, source URLs, keyboard and comparison');
     assert.deepEqual(errors,[]);
     console.log('PASS ·',views,'connection layouts, documents, step selection, reverse, reload, former owners, bequests and axe');
   }finally{await browser.close();}
