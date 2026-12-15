@@ -89,8 +89,11 @@ function validate(records, places=ON_VIEW_PLACES) {
 // The Met publishes its digitised exhibition catalogues on this Sanity project.
 const museumHosts = new Set(('newestmuseum.ru my.tretyakov.ru tretyakovgallery.ru pushkinmuseum.art '+
   'collection.pushkinmuseum.art morozov.pushkinmuseum.art rusmuseum.ru rusmuseumvrm.ru '+
-  'fondationlouisvuitton.fr presse.fondationlouisvuitton.fr erarta.com rusimp.su garagemca.org cdn.sanity.io').split(' '));
+  'fondationlouisvuitton.fr presse.fondationlouisvuitton.fr erarta.com rusimp.su garagemca.org ges-2.org cdn.sanity.io').split(' '));
 const programmeHosts=new Set([...museumHosts,...('jardindacclimatation.fr tate.org.uk tinguely.ch tnm.jp chelopera.ru chelmusart.ru christies.com cosmoscow.com ekaterina-foundation.ru '+
+  'annanova-gallery.ru brodsky.online spbcult.ru bdt.spb.ru benois.theatre.ru bulgakovmuseum.ru centrezotov.ru dom.radio dombulgakova.ru electrotheatre.ru fomenki.ru '+
+  'meloman.ru mikhailovsky.ru muar.ru musicaeterna.org mxat.ru mythgallery.art newhollandsp.ru pro-peredelkino.org '+
+  'scriabinmuseum.ru sevcableport.ru theatremuseum.ru theatreofnations.ru voznesenskycenter.ru zaryadyehall.ru '+
   'ges-2.org gisich.com hermitageday.ru kunstmuseumbasel.ch labiennale.org mamm.art manege.spb.ru metmuseum.org '+
   'nmwa.go.jp ovcharenko.art popoffart.com royalacademy.org.uk sovcom.ru ton-center.ru triumph.gallery visit-petersburg.ru').split(' ')]);
 function institutional(url,hosts=museumHosts,venue=false){
@@ -164,9 +167,10 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     identity(e);
     assert(buildings.has(e.venueId),e.id+' event venue');
     assert(!['lat','lon','address','city'].some(k=>k in e),e.id+' use the venue address');
-    assert(['exhibition','premiere','date','lecture','auction'].includes(e.category),e.id+' event category');
+    assert(['exhibition','premiere','date','lecture','auction','performance','concert','tour','workshop'].includes(e.category),e.id+' event category');
     bilingual(e.title,e.id);dates(e,e.id);
     institutional(e.url,programmeHosts);
+    if(e.dateUrl!==undefined){institutional(e.dateUrl,programmeHosts);assert(e.dateUrl!==e.url,e.id+' duplicate date URL');}
     unique(programmes,[e.venueId,e.from,e.title[0]].join('|'),'event');
     assert(Array.isArray(e.description)&&e.description.length===2,e.id+' two paragraphs');
     e.description.forEach(p=>bilingual(p,e.id));

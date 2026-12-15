@@ -90,7 +90,8 @@ interface OnViewVenue {
 interface OnViewEvent {
   id:string
   venueId:string
-  category:'exhibition'|'premiere'|'auction'|'date'|'lecture'
+  category:'exhibition'|'premiere'|'auction'|'date'|'lecture'|'performance'|'concert'|'tour'|'workshop'
+  dateUrl?:string
   title:OnViewText
   from:string
   to:string

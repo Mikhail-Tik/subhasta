@@ -117,12 +117,20 @@ async function audit(){
     await click('[data-ov-focus="Saint Petersburg"]');
     assert.equal(await find('#ov-event-city').inputValue(),'Saint Petersburg');
     await click('[data-ov-focus=""]');
-    for(const category of ['lecture','date','premiere','auction','exhibition','all']){
+    for(const category of [...new Set(OV_EVENTS.map(e=>e.category)),'all']){
       await click('[data-ov-category="'+category+'"]');
       const listed=await find('[data-ov-programme]').evaluateAll(rows=>rows.map(e=>e.dataset.ovProgramme).sort());
       assert.deepEqual(listed,OV_EVENTS.filter(e=>category==='all'||e.category===category).map(e=>e.id).sort());
     }
     await page.selectOption('#ov-event-city','Moscow');
+    await page.fill('#ov-event-search','Береж');
+    await page.fill('#ov-event-search','ГЭС-2');
+    assert(await find('[data-ov-programme="msk-ges2-after-genre"]').count());
+    await page.fill('#ov-event-day','2027-04-26');
+    assert.equal(await find('[data-ov-programme="msk-ges2-after-genre"]').count(),0);
+    await page.fill('#ov-event-day','2027-04-25');
+    assert.equal(await find('[data-ov-programme="msk-ges2-after-genre"]').count(),1);
+    await click('[data-ov-reset]');
     await click('[data-ov-live]');
     assert.equal(await find('#ov-agenda li').count(),OV_EVENTS.filter(e=>now(e)&&OV_VENUES.find(v=>v.venueId===e.venueId).city==='Moscow').length);
     await click('[data-ov-live]');

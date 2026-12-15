@@ -105,7 +105,10 @@ test('the collection catalogue supplements all existing lots without assuming au
   assert(works.every(w=>!w.sale));
   assert.equal(works.find(w=>w.id==='ru-gauguin-nave-nave-moe').collection.historicSale.lot,'23');
   assert.equal(works.find(w=>w.id==='ru-serov-europa').collection.inventory,'1535');
-  assert.equal(new Set(events.map(e=>e.category)).size,5);
+  assert.deepEqual([...new Set(events.map(e=>e.category))].sort(),['auction','concert','date','exhibition','lecture','performance','premiere','tour','workshop']);
+  assert(events.length>=180);
+  assert(events.some(e=>e.dateUrl));
+  rejectMutation(d=>d.events[0].dateUrl='https://example.org/fake');
   for(const city of ['Moscow','Saint Petersburg','London','Basel','New York','Venice','Paris','Tokyo']){
     assert(events.some(e=>venues.some(v=>v.city===city&&e.venueId===v.venueId)),city);
   }
