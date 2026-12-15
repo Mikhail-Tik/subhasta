@@ -409,6 +409,15 @@ const OV_PEOPLE=[
         ],
         "kind": "theatre",
         "url": "https://my.tretyakov.ru/app/masterpiece/9067"
+      },
+      {
+        "workId": "ru-golovin-seville",
+        "relation": [
+          "Мейерхольд поставил «Кармен» в Мариинском театре. Головин придумал для первого действия улицу Севильи.",
+          "Meyerhold directed Carmen at the Mariinsky Theatre. Golovin designed a street in Seville for Act I."
+        ],
+        "kind": "production-context",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/golovin_a._ya._ulica_sevili._deystvie_i._1908._zh-4347/index.php"
       }
     ]
   },
@@ -881,6 +890,33 @@ const OV_PEOPLE=[
         ],
         "kind": "designer",
         "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/golovin_a._ya._stolovaya_u_don-zhuana._1910._zh-1934/index.php"
+      },
+      {
+        "workId": "ru-golovin-tavern",
+        "relation": [
+          "Для второго действия «Кармен» Головин изобразил кабачок Лилас-Пастья.",
+          "Golovin depicted Lillas Pastia’s tavern for Act II of Carmen."
+        ],
+        "kind": "designer",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/golovin_a._ya._kabachok_lilas-pastya._deystvie_2-e._1908._zh-1939/index.php"
+      },
+      {
+        "workId": "ru-golovin-commander",
+        "relation": [
+          "Головин создал эскиз «Могила командора» для третьего действия оперы Даргомыжского «Каменный гость».",
+          "Golovin designed The Commander’s Tomb for Act III of Dargomyzhsky’s opera The Stone Guest."
+        ],
+        "kind": "designer",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/golovin_a._ya._mogila_komandora._1917._zh-1940/index.php"
+      },
+      {
+        "workId": "ru-golovin-don-juan",
+        "relation": [
+          "В 1910 году Головин подготовил эскиз декораций к «Дон-Жуану» Мольера для Александринского театра.",
+          "In 1910 Golovin designed a set for Molière’s Don Juan at the Alexandrinsky Theatre."
+        ],
+        "kind": "designer",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/golovin_a._ya._eskiz_dekoraciy_k_komedii_zh._b._molera_don-zhuan_dlya_aleksandrinskogo_teatra._obsch/index.php"
       }
     ]
   },
@@ -988,6 +1024,15 @@ const OV_PEOPLE=[
         ],
         "kind": "artist",
         "url": "https://www.metmuseum.org/art/collection/search/436964"
+      },
+      {
+        "workId": "met-437160",
+        "relation": [
+          "В описании этой картины Моризо Метрополитен-музей сопоставляет её манеру письма с мазком Мане.",
+          "In its account of this painting by Morisot, The Met compares her handling of paint with Manet’s brushwork."
+        ],
+        "kind": "interpretation",
+        "url": "https://www.metmuseum.org/art/collection/search/437160"
       }
     ]
   },
@@ -1064,6 +1109,42 @@ const OV_PEOPLE=[
         ],
         "kind": "artist",
         "url": "https://www.metmuseum.org/art/collection/search/436155"
+      },
+      {
+        "workId": "met-436126",
+        "relation": [
+          "В пастели «У модистки» Дега изобразил покупательницу. Ему позировала Мэри Кассат.",
+          "For the customer in Degas’s pastel At the Milliner’s, Mary Cassatt posed as the model."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/436126"
+      },
+      {
+        "workId": "met-436149",
+        "relation": [
+          "Дега изобразил старшую сестру Берты Моризо в гостиной парижского дома её семьи. Портрет остался незавершённым.",
+          "Degas depicted Berthe Morisot’s eldest sister in the living room of her family’s Paris home. The portrait remains unfinished."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/436149"
+      },
+      {
+        "workId": "met-436142",
+        "relation": [
+          "В 1879 году Дега изобразил танцовщиц на шёлковой основе веера. Среди владельцев этой работы музей называет Мэри Кассат.",
+          "In 1879 Degas painted dancers on a silk fan mount. The Met names Mary Cassatt as one of its owners."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/436142"
+      },
+      {
+        "workId": "met-436139",
+        "relation": [
+          "В «Танцовщицах у станка» Дега повторил очертания лейки в позе танцовщицы справа.",
+          "In Dancers Practicing at the Barre, Degas echoed the shape of the watering can in the dancer on the right."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/436139"
       }
     ]
   },
@@ -1211,6 +1292,15 @@ const OV_PEOPLE=[
         ],
         "kind": "artist",
         "url": "https://www.metmuseum.org/art/collection/search/330120"
+      },
+      {
+        "workId": "met-437835",
+        "relation": [
+          "Тулуз-Лотрек изобразил английского художника Уильяма Тома Уорренера в «Мулен Руж» в 1892 году.",
+          "Toulouse-Lautrec portrayed the English painter William Tom Warrener at the Moulin Rouge in 1892."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/437835"
       }
     ]
   },
@@ -1367,6 +1457,33 @@ const OV_PEOPLE=[
         ],
         "kind": "critic",
         "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._son._1910._zhb-1242/index.php"
+      },
+      {
+        "workId": "ru-repin-tolstoy-barefoot",
+        "relation": [
+          "Репин написал «Льва Толстого босого» в 1901 году. В том же году портрет поступил от художника.",
+          "Repin painted Leo Tolstoy Barefoot in 1901. The portrait came from the artist that same year."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._lev_tolstoy_bosoy._1901._zh-4010/index.php"
+      },
+      {
+        "workId": "ru-repin-nordman-1905",
+        "relation": [
+          "Репин написал этот портрет Нордман-Северовой в 1905 году. Высота холста 96,5 см.",
+          "Repin painted this portrait of Nordman-Severova in 1905. The canvas is 96.5 cm high."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_natalii_nordman-severovoy._1905._zh-4078/index.php"
+      },
+      {
+        "workId": "ru-repin-nordman-1911",
+        "relation": [
+          "В 1911 году Репин снова написал Нордман-Северову. Высота этого холста 76 см.",
+          "Repin painted Nordman-Severova again in 1911. This canvas is 76 cm high."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_natalii_nordman-severovoy._1911._zh-5540/index.php"
       }
     ]
   },
@@ -1443,6 +1560,15 @@ const OV_PEOPLE=[
         ],
         "kind": "artist",
         "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov_vodkin_ks_polden_1917_zhb_1263/index.php"
+      },
+      {
+        "workId": "ru-petrov-vodkin-prism",
+        "relation": [
+          "Петров-Водкин создал рисунок «Стеклянная призма и лица» в 1920 году. Размер листа 38,4 × 31,4 см.",
+          "Petrov-Vodkin drew Glass Prism and Faces in 1920. The sheet measures 38.4 × 31.4 cm."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/9120"
       }
     ]
   },
@@ -1728,6 +1854,15 @@ const OV_PEOPLE=[
         ],
         "kind": "artist",
         "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/somov_ka_v_lesu_1914_zh_5516/index.php"
+      },
+      {
+        "workId": "ru-kandinsky-crinolines-canvas",
+        "relation": [
+          "Галерея сравнивает усадебную сцену на холсте Кандинского 1909 года с работами Сомова.",
+          "The gallery compares the estate scene on Kandinsky’s 1909 canvas to Somov’s work."
+        ],
+        "kind": "interpretation",
+        "url": "https://my.tretyakov.ru/app/masterpiece/10872"
       }
     ]
   },
@@ -1804,6 +1939,24 @@ const OV_PEOPLE=[
         ],
         "kind": "artist",
         "url": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-7088/index.php"
+      },
+      {
+        "workId": "ru-roerich-foreign-guests",
+        "relation": [
+          "Рерих написал «Иноземных гостей» маслом на холсте в 1901 году.",
+          "Roerich painted Overseas Guests in oil on canvas in 1901."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._inozemnie_gosti._1901._zh-1964/index.php"
+      },
+      {
+        "workId": "ru-roerich-dnieper",
+        "relation": [
+          "В 1905 году Рерих написал «Славян на Днепре» темперой на картоне.",
+          "In 1905 Roerich painted Slavs on the Dnieper in tempera on cardboard."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n.k._slavyane_na_dnepre._1905._zh-1975/index.php"
       }
     ]
   },
@@ -1920,6 +2073,15 @@ const OV_PEOPLE=[
         ],
         "kind": "artist",
         "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kustodiev_bm_balagani_1917_zh4357/index.php"
+      },
+      {
+        "workId": "ru-kustodiev-katerina",
+        "relation": [
+          "Кустодиев придумал костюм Катерины для «Грозы» Островского. Эту постановку не осуществили.",
+          "Kustodiev designed Katerina’s costume for a production of Ostrovsky’s The Storm that never reached the stage."
+        ],
+        "kind": "designer",
+        "url": "https://my.tretyakov.ru/app/masterpiece/9037"
       }
     ]
   },
@@ -2279,6 +2441,15 @@ const OV_PEOPLE=[
         ],
         "kind": "artist",
         "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zhb_1516/index.php"
+      },
+      {
+        "workId": "ru-filonov-german-war",
+        "relation": [
+          "Русский музей отмечает близость «Германской войны» Филонова к кубофутуристическим работам Малевича.",
+          "The Russian Museum compares Filonov’s German War to Malevich’s Cubo-Futurist works."
+        ],
+        "kind": "interpretation",
+        "url": "https://rusmuseumvrm.ru/data/vtours/mechty/items/filonov_pn_germanskaya_voyna_1915_zhb_987/index.php"
       }
     ]
   },
@@ -2310,6 +2481,33 @@ const OV_PEOPLE=[
         ],
         "kind": "artist",
         "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kandinskiy_vv_murnau_letniy_peyzazh_1909_zhb_1634/index.php"
+      },
+      {
+        "workId": "ru-kandinsky-crinolines-canvas",
+        "relation": [
+          "В 1909 году Кандинский написал «Дам в кринолинах» маслом на холсте. Его ширина 129,5 см.",
+          "In 1909 Kandinsky painted Ladies in Crinolines in oil on canvas. This version is 129.5 cm wide."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/10872"
+      },
+      {
+        "workId": "ru-kandinsky-crinolines-glass",
+        "relation": [
+          "Третьяковская галерея датирует этих «Дам в кринолинах» примерно 1918 годом. Кандинский выполнил рисунок на стекле.",
+          "The Tretyakov Gallery dates Kandinsky’s drawing Ladies in Crinolines on glass to around 1918."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8978"
+      },
+      {
+        "workId": "ru-kandinsky-smolensky",
+        "relation": [
+          "В пейзаже «Зимний день» Кандинский изобразил Смоленский бульвар. Галерея датирует работу примерно 1916 годом.",
+          "Kandinsky depicted Smolensky Boulevard in Winter Day. The gallery dates the work to around 1916."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/11025"
       }
     ]
   },
@@ -2359,6 +2557,15 @@ const OV_PEOPLE=[
         ],
         "kind": "artist",
         "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/filonov_pn_pir_koroley_1912_1913_zh_9575/index.php"
+      },
+      {
+        "workId": "ru-petrov-vodkin-prism",
+        "relation": [
+          "Третьяковская галерея предлагает сопоставить «Стеклянную призму и лица» Петрова-Водкина с аналитическим методом Филонова.",
+          "The Tretyakov Gallery invites a comparison between Petrov-Vodkin’s Glass Prism and Faces and Filonov’s analytical method."
+        ],
+        "kind": "interpretation",
+        "url": "https://my.tretyakov.ru/app/masterpiece/9120"
       }
     ]
   },
@@ -2399,6 +2606,15 @@ const OV_PEOPLE=[
         ],
         "kind": "artist",
         "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4304/index.php"
+      },
+      {
+        "workId": "ru-petrov-vodkin-akhmatova",
+        "relation": [
+          "В комментарии к портрету Ахматовой Русский музей передаёт слова Петрова-Водкина. Сам художник связывал приём укрупнения головы с влиянием Серова.",
+          "In its commentary on the portrait of Akhmatova, the Russian Museum reports that Petrov-Vodkin himself credited Serov with the idea of enlarging the head."
+        ],
+        "kind": "interpretation",
+        "url": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov_vodkin_ks_portret_aaahmatovoy_1922_zh_2407/index.php"
       }
     ]
   },
@@ -2466,6 +2682,798 @@ const OV_PEOPLE=[
         ],
         "kind": "donor",
         "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/filonov_p.n._udarniki_mastera_analiticheskogo_iskusstva._19341935._zh-9610/index.php"
+      }
+    ]
+  },
+  {
+    "id": "mikhail-larionov",
+    "name": [
+      "Михаил Ларионов",
+      "Mikhail Larionov"
+    ],
+    "role": [
+      "Художник и сценограф",
+      "Artist and stage designer"
+    ],
+    "links": [
+      {
+        "workId": "ru-larionov-matchmaker",
+        "relation": [
+          "Ларионов нарисовал костюм Свахи для балета Прокофьева «Шут». Эскиз датирован 1915 годом.",
+          "Larionov designed the Matchmaker’s costume for Prokofiev’s ballet Chout. The sketch dates to 1915."
+        ],
+        "kind": "designer",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8949"
+      },
+      {
+        "workId": "ru-larionov-soldier",
+        "relation": [
+          "Ларионов создал эскиз костюма Солдата в 1915 году. Парижская премьера «Шута» прошла в 1921-м.",
+          "Larionov designed the Soldier’s costume in 1915. Chout premiered in Paris in 1921."
+        ],
+        "kind": "designer",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8952"
+      },
+      {
+        "workId": "ru-larionov-twelve",
+        "relation": [
+          "В 1920 году Ларионов изобразил Ваньку и Катьку из поэмы Блока «Двенадцать» кистью и тушью.",
+          "In 1920 Larionov used brush and ink to depict Vanka and Katka from Blok’s poem The Twelve."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8950"
+      }
+    ]
+  },
+  {
+    "id": "a-k-larionova-tomilina",
+    "name": [
+      "А. К. Ларионова-Томилина",
+      "A. K. Larionova-Tomilina"
+    ],
+    "role": [
+      "Дарительница",
+      "Donor"
+    ],
+    "links": [
+      {
+        "workId": "ru-larionov-matchmaker",
+        "relation": [
+          "Третьяковская галерея указывает, что эскиз костюма Свахи поступил в 1989 году в дар от А. К. Ларионовой-Томилиной.",
+          "The Tretyakov Gallery records the Matchmaker costume design as a 1989 gift from A. K. Larionova-Tomilina."
+        ],
+        "kind": "donor",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8949"
+      },
+      {
+        "workId": "ru-larionov-soldier",
+        "relation": [
+          "В записи об эскизе костюма Солдата рядом с именем дарительницы А. К. Ларионовой-Томилиной стоит 1989 год.",
+          "The Tretyakov Gallery lists A. K. Larionova-Tomilina as the donor of the Soldier costume design and dates the gift to 1989."
+        ],
+        "kind": "donor",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8952"
+      },
+      {
+        "workId": "ru-larionov-twelve",
+        "relation": [
+          "В описи Третьяковской галереи иллюстрация «Ванька с Катькой» значится как дар А. К. Ларионовой-Томилиной 1989 года.",
+          "The Tretyakov Gallery catalogues the illustration Vanka and Katka as a 1989 gift from A. K. Larionova-Tomilina."
+        ],
+        "kind": "donor",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8950"
+      }
+    ]
+  },
+  {
+    "id": "viktor-vasnetsov",
+    "name": [
+      "Виктор Васнецов",
+      "Viktor Vasnetsov"
+    ],
+    "role": [
+      "Художник",
+      "Painter"
+    ],
+    "links": [
+      {
+        "workId": "ru-vasnetsov-snow-maiden",
+        "relation": [
+          "Васнецов написал «Снегурочку» по мотивам домашнего спектакля Абрамцевского кружка по пьесе Островского.",
+          "Vasnetsov based The Snow Maiden on the Abramtsevo circle’s private staging of Ostrovsky’s play."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/10898"
+      },
+      {
+        "workId": "ru-vasnetsov-bogatyrs",
+        "relation": [
+          "Третьяковская галерея датирует «Богатырей» Васнецова 1881–1898 годами. Ширина холста 446 см.",
+          "The Tretyakov Gallery dates Vasnetsov’s Bogatyrs to 1881–1898. The canvas is 446 cm wide."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8392"
+      },
+      {
+        "workId": "ru-vasnetsov-alyonushka",
+        "relation": [
+          "Васнецов написал «Алёнушку» в 1881 году. Совет галереи купил картину в 1900-м.",
+          "Vasnetsov painted Alyonushka in 1881. The gallery council bought it in 1900."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8402"
+      }
+    ]
+  },
+  {
+    "id": "ivan-kramskoy",
+    "name": [
+      "Иван Крамской",
+      "Ivan Kramskoy"
+    ],
+    "role": [
+      "Художник",
+      "Painter"
+    ],
+    "links": [
+      {
+        "workId": "ru-kramskoy-tolstoy",
+        "relation": [
+          "Крамской написал Льва Толстого в 1873 году. Третьяков купил этот портрет у художника год спустя.",
+          "Kramskoy painted Leo Tolstoy in 1873. Tretyakov bought this portrait from the artist a year later."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8459"
+      },
+      {
+        "workId": "ru-kramskoy-unknown",
+        "relation": [
+          "Крамской написал «Неизвестную» в 1883 году. В галерею картина поступила в 1925-м.",
+          "Kramskoy painted An Unknown Woman in 1883. The work entered the gallery in 1925."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8396"
+      },
+      {
+        "workId": "ru-kramskoy-tretyakov",
+        "relation": [
+          "В 1876 году Крамской написал Павла Третьякова. В том же году коллекционер купил свой портрет.",
+          "Kramskoy painted Pavel Tretyakov in 1876. The collector bought his portrait that year."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8440"
+      }
+    ]
+  },
+  {
+    "id": "konstantin-korovin",
+    "name": [
+      "Константин Коровин",
+      "Konstantin Korovin"
+    ],
+    "role": [
+      "Художник и сценограф",
+      "Painter and stage designer"
+    ],
+    "links": [
+      {
+        "workId": "ru-korovin-chaliapin-tretyakov",
+        "relation": [
+          "Для портрета Шаляпина 1905 года Коровин выбрал вертикальный холст размером 65 × 46,1 см.",
+          "Korovin chose a vertical canvas measuring 65 × 46.1 cm for his 1905 portrait of Chaliapin."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/10809"
+      },
+      {
+        "workId": "ru-korovin-chaliapin",
+        "relation": [
+          "В 1911 году Коровин написал Шаляпина на горизонтальном холсте размером 65 × 81 см.",
+          "In 1911 Korovin painted Chaliapin on a horizontal canvas measuring 65 × 81 cm."
+        ],
+        "kind": "artist",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/korovin_k._a._portret_artista_f._i._shalyapina._1911._zh-4332/index.php"
+      },
+      {
+        "workId": "ru-korovin-berendeys",
+        "relation": [
+          "Коровин придумал декорацию «Посад Берендеев» для оперы Римского-Корсакова «Снегурочка» в Большом театре.",
+          "Korovin designed the Berendeys’ settlement for Rimsky-Korsakov’s opera The Snow Maiden at the Bolshoi Theatre."
+        ],
+        "kind": "designer",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/korovin_k._a._posad_berendeev._1914._zh-2009/index.php"
+      },
+      {
+        "workId": "ru-korovin-paris-night",
+        "relation": [
+          "В 1908 году Коровин написал ночной Париж. В названии картины указан Итальянский бульвар.",
+          "Korovin painted Paris at night in 1908. The title identifies the Boulevard des Italiens."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8439"
+      }
+    ]
+  },
+  {
+    "id": "el-lissitzky",
+    "name": [
+      "Эль Лисицкий",
+      "El Lissitzky"
+    ],
+    "role": [
+      "Художник и дизайнер",
+      "Artist and designer"
+    ],
+    "links": [
+      {
+        "workId": "ru-lissitzky-stage-plan",
+        "relation": [
+          "Лисицкий начертил на кальке план сценической конструкции для задуманного в театре Мейерхольда спектакля «Хочу ребенка».",
+          "Lissitzky drew this plan on tracing paper for a proposed production of I Want a Child at Meyerhold’s theatre."
+        ],
+        "kind": "designer",
+        "url": "https://my.tretyakov.ru/app/masterpiece/9067"
+      },
+      {
+        "workId": "ru-lissitzky-tairov",
+        "relation": [
+          "Лисицкий создал эскиз обложки немецкого издания книги Таирова 1923 года. В печатной версии изменились цвет и пропорции центрального креста.",
+          "Lissitzky designed the cover for the 1923 German edition of Tairov’s book. The printed cover differs from this study in the colour and proportions of the central cross."
+        ],
+        "kind": "designer",
+        "url": "https://my.tretyakov.ru/app/masterpiece/9038"
+      },
+      {
+        "workId": "ru-lissitzky-nikitsky-gate",
+        "relation": [
+          "На рисунке 1925 года Лисицкий изобразил задуманный им небоскрёб у Никитских ворот со стороны Никитского бульвара.",
+          "In this 1925 drawing Lissitzky pictured his proposed skyscraper at Nikitsky Gate as seen from Nikitsky Boulevard."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/11161"
+      }
+    ]
+  },
+  {
+    "id": "george-costakis",
+    "name": [
+      "Г. Д. Костаки",
+      "George Costakis"
+    ],
+    "role": [
+      "Даритель",
+      "Donor"
+    ],
+    "links": [
+      {
+        "workId": "ru-kandinsky-crinolines-glass",
+        "relation": [
+          "В 1977 году Костаки подарил галерее «Дам в кринолинах» Кандинского на стекле.",
+          "Costakis gave the gallery Kandinsky’s Ladies in Crinolines on glass in 1977."
+        ],
+        "kind": "donor",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8978"
+      },
+      {
+        "workId": "ru-kandinsky-smolensky",
+        "relation": [
+          "Пейзаж Кандинского «Зимний день. Смоленский бульвар» поступил в дар от Костаки в 1977 году.",
+          "Kandinsky’s Winter Day. Smolensky Boulevard entered the gallery as a gift from Costakis in 1977."
+        ],
+        "kind": "donor",
+        "url": "https://my.tretyakov.ru/app/masterpiece/11025"
+      }
+    ]
+  },
+  {
+    "id": "viktor-borisov-musatov",
+    "name": [
+      "Виктор Борисов-Мусатов",
+      "Viktor Borisov-Musatov"
+    ],
+    "role": [
+      "Художник",
+      "Painter"
+    ],
+    "links": [
+      {
+        "workId": "ru-kandinsky-crinolines-canvas",
+        "relation": [
+          "В сцене у старинной усадьбы на картине Кандинского 1909 года галерея видит сходство с работами Борисова-Мусатова.",
+          "The gallery sees a parallel with Borisov-Musatov’s work in Kandinsky’s 1909 scene at a country estate."
+        ],
+        "kind": "interpretation",
+        "url": "https://my.tretyakov.ru/app/masterpiece/10872"
+      },
+      {
+        "workId": "ru-borisov-musatov-ghosts",
+        "relation": [
+          "Для «Призраков» Борисов-Мусатов выбрал пастель и темперу на холсте.",
+          "Borisov-Musatov used pastel and tempera on canvas for Ghosts."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8431"
+      },
+      {
+        "workId": "ru-borisov-musatov-emerald",
+        "relation": [
+          "В «Изумрудном ожерелье» Борисов-Мусатов соединил масляные краски и темперу.",
+          "Borisov-Musatov combined oil and tempera in The Emerald Necklace."
+        ],
+        "kind": "artist",
+        "url": "https://my.tretyakov.ru/app/masterpiece/8488"
+      }
+    ]
+  },
+  {
+    "id": "joseph-duveen",
+    "name": [
+      "Джозеф Дювин",
+      "Joseph Duveen"
+    ],
+    "role": [
+      "Арт-дилер и даритель",
+      "Art dealer and donor"
+    ],
+    "links": [
+      {
+        "workId": "met-335000",
+        "relation": [
+          "В 1922 году Дювин подарил Метрополитен-музею эскиз Бакста к костюму Нижинского в роли Искендера.",
+          "In 1922 Duveen gave The Met Bakst’s costume study for Nijinsky as Iksender."
+        ],
+        "kind": "donor",
+        "url": "https://www.metmuseum.org/art/collection/search/335000"
+      },
+      {
+        "workId": "met-335002",
+        "relation": [
+          "Эскиз Бакста к балету «Дафнис и Хлоя» поступил в Метрополитен-музей в дар от Дювина в 1922 году.",
+          "Bakst’s set design for Daphnis and Chloé entered The Met as a gift from Duveen in 1922."
+        ],
+        "kind": "donor",
+        "url": "https://www.metmuseum.org/art/collection/search/335002"
+      },
+      {
+        "workId": "paris-ppp746",
+        "relation": [
+          "В 1923 году Дювин подарил парижскому Малому дворцу пастель Моризо «В парке».",
+          "In 1923 Duveen gave Morisot’s pastel In the Park to the Petit Palais in Paris."
+        ],
+        "kind": "donor",
+        "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/dans-le-parc"
+      },
+      {
+        "workId": "paris-ppp693",
+        "relation": [
+          "Пейзаж Сислея «Опушка леса Фонтенбло» поступил в Малый дворец в дар от Дювина в 1921 году.",
+          "Sisley’s Edge of the Forest of Fontainebleau entered the Petit Palais as a gift from Duveen in 1921."
+        ],
+        "kind": "donor",
+        "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/lisiere-de-la-foret-de-fontainebleau"
+      }
+    ]
+  },
+  {
+    "id": "berthe-morisot",
+    "name": [
+      "Берта Моризо",
+      "Berthe Morisot"
+    ],
+    "role": [
+      "Художница",
+      "Painter"
+    ],
+    "links": [
+      {
+        "workId": "paris-ppp746",
+        "relation": [
+          "Около 1874 года Моризо создала пастель «В парке». Лист бумаги наклеен на картон.",
+          "Morisot made the pastel In the Park around 1874. Its paper support is mounted on cardboard."
+        ],
+        "kind": "artist",
+        "url": "https://www.petitpalais.paris.fr/explorer/collections/panorama-des-collections/xixe-siecle/dans-le-parc"
+      },
+      {
+        "workId": "met-437160",
+        "relation": [
+          "Моризо написала молодую женщину на диване в своей парижской квартире.",
+          "Morisot painted the young woman seated on a sofa in her Paris apartment."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/437160"
+      }
+    ]
+  },
+  {
+    "id": "mary-cassatt",
+    "name": [
+      "Мэри Кассат",
+      "Mary Cassatt"
+    ],
+    "role": [
+      "Художница",
+      "Painter"
+    ],
+    "links": [
+      {
+        "workId": "met-436126",
+        "relation": [
+          "В пастели Дега «У модистки» моделью для фигуры покупательницы стала художница Мэри Кассат.",
+          "Mary Cassatt modelled for the figure of the customer in Degas’s pastel At the Milliner’s."
+        ],
+        "kind": "depicted",
+        "url": "https://www.metmuseum.org/art/collection/search/436126"
+      },
+      {
+        "workId": "met-436149",
+        "relation": [
+          "Кассат сравнила портрет мадам Гобийяр кисти Дега с живописью Вермеера.",
+          "Cassatt compared Degas’s portrait of Madame Gobillard to a Vermeer."
+        ],
+        "kind": "critic",
+        "url": "https://www.metmuseum.org/art/collection/search/436149"
+      },
+      {
+        "workId": "met-436142",
+        "relation": [
+          "Кассат считала этот веер самым красивым из всех, что расписал Дега. В 1919 году она продала его Луизине Хавемайер.",
+          "Cassatt considered this the most beautiful fan Degas had painted. She sold it to Louisine Havemeyer in 1919."
+        ],
+        "kind": "critic",
+        "url": "https://www.metmuseum.org/art/collection/search/436142"
+      },
+      {
+        "workId": "met-436947",
+        "relation": [
+          "Кассат назвала картину Мане «В лодке» последним словом в живописи и посоветовала Хавемайерам её купить.",
+          "Cassatt called Manet’s Boating “the last word in painting” and recommended it to the Havemeyers."
+        ],
+        "kind": "critic",
+        "url": "https://www.metmuseum.org/art/collection/search/436947"
+      }
+    ]
+  },
+  {
+    "id": "adelaide-milton-de-groot",
+    "name": [
+      "Аделаида Милтон де Гроот",
+      "Adelaide Milton de Groot"
+    ],
+    "role": [
+      "Коллекционер",
+      "Collector"
+    ],
+    "links": [
+      {
+        "workId": "met-437835",
+        "relation": [
+          "«Англичанин в „Мулен Руж“» Тулуз-Лотрека поступил в Метрополитен-музей по завещанию Аделаиды Милтон де Гроот в 1967 году.",
+          "Toulouse-Lautrec’s The Englishman at the Moulin Rouge entered The Met through Adelaide Milton de Groot’s bequest in 1967."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/437835"
+      },
+      {
+        "workId": "met-436178",
+        "relation": [
+          "«Гамлет и его мать» Делакруа поступил в Метрополитен-музей по завещанию Аделаиды Милтон де Гроот в 1967 году.",
+          "Delacroix’s Hamlet and His Mother entered The Met through Adelaide Milton de Groot’s bequest in 1967."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436178"
+      },
+      {
+        "workId": "met-436532",
+        "relation": [
+          "«Автопортрет в соломенной шляпе» Ван Гога поступил в Метрополитен-музей по завещанию Аделаиды Милтон де Гроот в 1967 году.",
+          "Van Gogh’s Self-Portrait with a Straw Hat entered The Met through Adelaide Milton de Groot’s bequest in 1967."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436532"
+      }
+    ]
+  },
+  {
+    "id": "vincent-van-gogh",
+    "name": [
+      "Винсент ван Гог",
+      "Vincent van Gogh"
+    ],
+    "role": [
+      "Художник",
+      "Painter"
+    ],
+    "links": [
+      {
+        "workId": "met-436532",
+        "relation": [
+          "Ван Гог написал автопортрет в соломенной шляпе на обороте более раннего этюда «Чистильщик картофеля».",
+          "Van Gogh painted his self-portrait in a straw hat on the reverse of an earlier study, The Potato Peeler."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/436532"
+      },
+      {
+        "workId": "met-436528",
+        "relation": [
+          "В мае 1890 года Ван Гог написал четыре весенних букета. Два из них с ирисами, два с розами.",
+          "In May 1890 Van Gogh painted four spring bouquets, two of irises and two of roses."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/436528"
+      },
+      {
+        "workId": "met-436535",
+        "relation": [
+          "Ван Гог считал «Пшеничное поле с кипарисами» одним из лучших своих летних пейзажей. В сентябре он написал ещё два варианта в мастерской.",
+          "Van Gogh counted Wheat Field with Cypresses among his best summer landscapes. He made two more versions in the studio that September."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/436535"
+      }
+    ]
+  },
+  {
+    "id": "louisine-havemeyer",
+    "name": [
+      "Луизина Хавемайер",
+      "Louisine Havemeyer"
+    ],
+    "role": [
+      "Коллекционер",
+      "Collector"
+    ],
+    "links": [
+      {
+        "workId": "met-436573",
+        "relation": [
+          "В 1929 году Метрополитен-музей получил портрет кардинала кисти Эль Греко по завещанию Луизины Хавемайер.",
+          "In 1929 The Met received El Greco’s portrait of the cardinal through Louisine Havemeyer’s bequest."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436573"
+      },
+      {
+        "workId": "met-436575",
+        "relation": [
+          "В 1929 году Метрополитен-музей получил «Вид Толедо» Эль Греко по завещанию Луизины Хавемайер.",
+          "In 1929 The Met received El Greco’s View of Toledo through Louisine Havemeyer’s bequest."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436575"
+      },
+      {
+        "workId": "met-437127",
+        "relation": [
+          "В 1929 году Метрополитен-музей получил «Мост над прудом с кувшинками» Моне по завещанию Луизины Хавемайер.",
+          "In 1929 The Met received Monet’s Bridge over a Pond of Water Lilies through Louisine Havemeyer’s bequest."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/437127"
+      },
+      {
+        "workId": "met-437430",
+        "relation": [
+          "В 1929 году Метрополитен-музей получил картину Ренуара «У моря» по завещанию Луизины Хавемайер.",
+          "In 1929 The Met received Renoir’s By the Seashore through Louisine Havemeyer’s bequest."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/437430"
+      },
+      {
+        "workId": "met-436947",
+        "relation": [
+          "Кассат советовала Хавемайерам приобрести «В лодке» Мане. В 1929 году картина поступила в Метрополитен-музей по завещанию Луизины.",
+          "Cassatt advised the Havemeyers to buy Manet’s Boating. The painting entered The Met through Louisine’s bequest in 1929."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436947"
+      },
+      {
+        "workId": "met-436142",
+        "relation": [
+          "В 1919 году Луизина Хавемайер купила веер Дега у Кассат. Десять лет спустя он поступил в Метрополитен-музей по завещанию Хавемайер.",
+          "Louisine Havemeyer bought this fan by Degas from Cassatt in 1919. Ten years later it entered The Met through Havemeyer’s bequest."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436142"
+      },
+      {
+        "workId": "met-436139",
+        "relation": [
+          "В 1912 году на распродаже собрания Анри Руара Дюран-Рюэль купил «Танцовщиц у станка» Дега для Луизины Хавемайер. В 1929 году картина поступила в Метрополитен-музей по её завещанию.",
+          "At Henri Rouart’s estate sale in 1912, Durand-Ruel bought Degas’s Dancers Practicing at the Barre for Louisine Havemeyer. The painting entered The Met through her bequest in 1929."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436139"
+      },
+      {
+        "workId": "met-436126",
+        "relation": [
+          "Пастель Дега «У модистки» поступила в Метрополитен-музей по завещанию Луизины Хавемайер в 1929 году.",
+          "Degas’s pastel At the Milliner’s entered The Met through Louisine Havemeyer’s bequest in 1929."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436126"
+      },
+      {
+        "workId": "met-436149",
+        "relation": [
+          "В 1929 году Метрополитен-музей получил портрет мадам Теодор Гобийяр кисти Дега по завещанию Луизины Хавемайер.",
+          "In 1929 The Met received Degas’s portrait of Madame Théodore Gobillard through Louisine Havemeyer’s bequest."
+        ],
+        "kind": "bequest",
+        "url": "https://www.metmuseum.org/art/collection/search/436149"
+      }
+    ]
+  },
+  {
+    "id": "el-greco",
+    "name": [
+      "Эль Греко",
+      "El Greco"
+    ],
+    "role": [
+      "Художник",
+      "Painter"
+    ],
+    "links": [
+      {
+        "workId": "met-436573",
+        "relation": [
+          "По предположению Метрополитен-музея, Эль Греко написал кардинала Фернандо Ниньо де Гевару весной 1600 года.",
+          "The Met suggests El Greco painted Cardinal Fernando Niño de Guevara in the spring of 1600."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/436573"
+      },
+      {
+        "workId": "met-436575",
+        "relation": [
+          "В «Виде Толедо» Эль Греко изменил силуэт города. Обратите внимание на положение собора.",
+          "El Greco reimagined the skyline in View of Toledo. Look for the cathedral he moved."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/436575"
+      }
+    ]
+  },
+  {
+    "id": "claude-monet",
+    "name": [
+      "Клод Моне",
+      "Claude Monet"
+    ],
+    "role": [
+      "Художник",
+      "Painter"
+    ],
+    "links": [
+      {
+        "workId": "met-437127",
+        "relation": [
+          "Летом 1899 года Моне завершил двенадцать видов мостика над прудом в Живерни. Этот холст входит в их число.",
+          "Monet completed twelve views of the footbridge at Giverny in the summer of 1899. This is one of those canvases."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/437127"
+      },
+      {
+        "workId": "met-437133",
+        "relation": [
+          "В «Саду в Сент-Адрессе» Моне изобразил родных. Сидящий мужчина в панаме — его отец.",
+          "Monet enlisted his family as models for Garden at Sainte-Adresse. The seated man in a Panama hat is his father."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/437133"
+      }
+    ]
+  },
+  {
+    "id": "auguste-renoir",
+    "name": [
+      "Огюст Ренуар",
+      "Auguste Renoir"
+    ],
+    "role": [
+      "Художник",
+      "Painter"
+    ],
+    "links": [
+      {
+        "workId": "met-437430",
+        "relation": [
+          "По предположению Метрополитен-музея, Ренуар писал «У моря» в мастерской, опираясь в работе над фоном на этюды с побережья Нормандии.",
+          "The Met suggests Renoir painted By the Seashore in his studio, drawing on studies from the Normandy coast for the background."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/437430"
+      },
+      {
+        "workId": "met-438815",
+        "relation": [
+          "В портрете семьи Шарпантье Ренуар изобразил парижскую гостиную в японском стиле.",
+          "Renoir set his portrait of the Charpentier family in their Japanese-style sitting room in Paris."
+        ],
+        "kind": "artist",
+        "url": "https://www.metmuseum.org/art/collection/search/438815"
+      }
+    ]
+  },
+  {
+    "id": "aa-korovin",
+    "name": [
+      "А. А. Коровин",
+      "A. A. Korovin"
+    ],
+    "role": [
+      "Коллекционер",
+      "Collector"
+    ],
+    "links": [
+      {
+        "workId": "ru-dobuzhinsky-petersburg",
+        "relation": [
+          "В 1920 году Русский музей получил «Петербург» Добужинского из собрания А. А. Коровина.",
+          "In 1920 the Russian Museum received Dobuzhinsky’s Petersburg from A. A. Korovin’s collection."
+        ],
+        "kind": "former-collection",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/dobuzhinskiy_m._v._peterburg._1914._zh-2139/index.php"
+      },
+      {
+        "workId": "ru-repin-nordman-1911",
+        "relation": [
+          "В 1920 году Русский музей получил портрет Нордман-Северовой 1911 года кисти Репина из собрания А. А. Коровина.",
+          "In 1920 the Russian Museum received Repin’s 1911 portrait of Nordman-Severova from A. A. Korovin’s collection."
+        ],
+        "kind": "former-collection",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_natalii_nordman-severovoy._1911._zh-5540/index.php"
+      },
+      {
+        "workId": "ru-benois-comedy",
+        "relation": [
+          "В 1920 году Русский музей получил «Итальянскую комедию» Бенуа из собрания А. А. Коровина.",
+          "In 1920 the Russian Museum received Benois’s Italian Comedy from A. A. Korovin’s collection."
+        ],
+        "kind": "former-collection",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/benua_an_italyanskaya_komediya_1906_zh_2102/index.php"
+      },
+      {
+        "workId": "ru-roerich-foreign-guests",
+        "relation": [
+          "В 1920 году Русский музей получил «Иноземных гостей» Рериха из собрания А. А. Коровина.",
+          "In 1920 the Russian Museum received Roerich’s Overseas Guests from A. A. Korovin’s collection."
+        ],
+        "kind": "former-collection",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._inozemnie_gosti._1901._zh-1964/index.php"
+      },
+      {
+        "workId": "ru-somov-in-the-woods",
+        "relation": [
+          "В 1920 году Русский музей получил картину Сомова «В лесу» из собрания А. А. Коровина.",
+          "In 1920 the Russian Museum received Somov’s In the Woods from A. A. Korovin’s collection."
+        ],
+        "kind": "former-collection",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/somov_ka_v_lesu_1914_zh_5516/index.php"
+      },
+      {
+        "workId": "ru-grigoriev-meyerhold",
+        "relation": [
+          "Борис Григорьев написал Мейерхольда в 1916 году. Четыре года спустя портрет поступил в Русский музей из собрания А. А. Коровина.",
+          "Boris Grigoriev painted Meyerhold in 1916. Four years later the portrait came to the Russian Museum from A. A. Korovin’s collection."
+        ],
+        "kind": "former-collection",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_5823/index.php"
+      },
+      {
+        "workId": "ru-roerich-dnieper",
+        "relation": [
+          "В 1920 году «Славяне на Днепре» Рериха поступили в Русский музей из собрания А. А. Коровина.",
+          "In 1920 Roerich’s Slavs on the Dnieper entered the Russian Museum from A. A. Korovin’s collection."
+        ],
+        "kind": "former-collection",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n.k._slavyane_na_dnepre._1905._zh-1975/index.php"
       }
     ]
   }

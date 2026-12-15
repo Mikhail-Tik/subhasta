@@ -12,7 +12,8 @@ const ovRelationLabels={
   namesake:['В честь писателя','Namesake'],theatre:['Театр','Theatre'],
   'backstage-access':['За кулисами','Backstage'],'exhibition-context':['Контекст выставки','Exhibition context'],
   'production-context':['Контекст постановки','Production context'],
-  donor:['Дар музею','Museum gift']
+  donor:['Дар музею','Museum gift'],bequest:['По завещанию','Bequest'],
+  'former-collection':['Прежнее собрание','Former collection']
 };
 /** @param {string} path */
 function ovOpenPerson(path){
@@ -89,7 +90,7 @@ function ovPersonView(el,person,active){
         ${ovContextSource(edge)}
         <h2><a href="#onview/${w.id}">${esc(ovTitle(w))} →</a></h2>
         <small>${esc(ovArtist(w))} · ${esc(ovYear(w))} · ${esc(ovSize(w))}${w.collection.inventory?' · '+esc(w.collection.inventory):''}</small>
-        ${edge.kind==='donor'?`<blockquote class="op-gift">${esc(t(...w.collection.provenance))}</blockquote>`:''}
+        ${['donor','bequest','former-collection'].includes(edge.kind)?`<blockquote class="op-gift">${esc(t(...w.collection.provenance))}</blockquote>`:''}
         <div class="op-more">${ovPeopleLinks(w.id,person.id)}${ovCompareLink(w)}${ovRoleLink(w.id)}${ovWorkWalk(w)}</div>
       </div>`;
   }
@@ -130,7 +131,12 @@ function ovPersonById(id){
 function ovConnectionEntry(id){
   const choices=[...ovReachable(id)].sort((a,b)=>Math.abs(3-a[1].length)-Math.abs(3-b[1].length));
   if(!choices.length)return '';
-  const to=id==='igor-stravinsky'?'ivan-bilibin':choices[0][0];
+  const examples=/** @type {Record<string,string>} */({
+    'igor-stravinsky':'ivan-bilibin','vsevolod-meyerhold':'natalia-nordman',
+    'henri-de-toulouse-lautrec':'eugene-delacroix','el-greco':'claude-monet',
+    'sergei-prokofiev':'alexander-blok','leon-bakst':'berthe-morisot'
+  });
+  const to=choices.find(([dest])=>dest===examples[id])?.[0]||choices[0][0];
   return `<a class="on-path-open" href="#onview/connections/${id}/${to}">${ovText('Связи через произведения','Connections through works')} →</a>`;
 }
 /** @param {HTMLElement} el @param {OnViewPerson} from @param {OnViewPerson} to @param {number} index */
@@ -183,8 +189,9 @@ function ovConnectionView(el,from,to,index){
     const parts=[step.from,step.to].map(id=>{
       const role=/** @type {OnViewConnection} */(ovPersonById(id).links.find(edge=>edge.workId===w.id));
       return `<section><span>${t(...ovRelationLabels[role.kind])}</span>
-        <h3><a href="#onview/people/${id}/${w.id}">${name(id)} →</a></h3>
+        <h3><a href="#onview/people/${id}/${w.id}">${name(id)} →</a></h3>
         <p>${esc(t(...role.relation))}</p>
+        ${['donor','bequest','former-collection'].includes(role.kind)?`<details class="on-credit"><summary>${t('Как поступила работа','Acquisition record')}</summary><p>${esc(t(...w.collection.provenance))}</p></details>`:''}
         ${ovSource(role.url,role.url===w.collection.url?t('Каталог музея','Museum catalogue'):t('Документ выставки','Exhibition record'))}${ovContextSource(role)}
       </section>`;
     });

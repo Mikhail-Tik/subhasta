@@ -636,7 +636,7 @@ test('each path step names the same object on both sides and works in reverse',(
       total++;
     }
   }
-  assert(total>=1080);
+  assert(total>=5112);
   assert.equal(ovConnection('not-a-name','ivan-bilibin'),undefined);
   assert.equal(ovConnection('ivan-bilibin','ivan-bilibin'),undefined);
   const example=ovConnection('igor-stravinsky','ivan-bilibin');
@@ -727,4 +727,23 @@ test('linked walks use both existing pedestrian legs in order and keep original 
   }
   const variations=Object.values(OV_QUIZZES).flat().filter(q=>q.routeOnly);
   assert(variations.length>=3);
+});
+
+test('former collections and direct bequests do not imply gifts or a sale',()=>{
+  const {OV_PEOPLE,validatePeople,ovConnection}=require('./check_onview');
+  const person=id=>structuredClone(OV_PEOPLE.find(p=>p.id===id));
+  for(const [owner,kind] of [['aa-korovin','former-collection'],['louisine-havemeyer','bequest'],['adelaide-milton-de-groot','bequest']]){
+    const p=person(owner);
+    validatePeople([p]);
+    assert(p.links.every(l=>l.kind===kind));
+    assert.throws(()=>validatePeople([{...p,id:'ivan-bilibin'}]));
+    assert.throws(()=>validatePeople([{...p,name:['Другой человек','Different Person']}]));
+    p.links[0].kind='donor';
+    assert.throws(()=>validatePeople([p]));
+  }
+  const path=ovConnection('vsevolod-meyerhold','natalia-nordman');
+  assert.deepEqual(Array.from(path,e=>e.to),['aa-korovin','natalia-nordman']);
+  assert.deepEqual(Array.from(path,e=>e.workId),['ru-grigoriev-meyerhold','ru-repin-nordman-1911']);
+  const met=ovConnection('henri-de-toulouse-lautrec','eugene-delacroix');
+  assert.equal(met[0].to,'adelaide-milton-de-groot');
 });

@@ -38,8 +38,25 @@ async function audit(){
     await page.waitForFunction(()=>document.querySelector('#on-first')?.value==='ivan-bilibin');
     assert.equal(await get('.on-proof h2 a').getAttribute('href'),'#onview/'+ids[2]);
     await get('#on-last').selectOption('leo-tolstoy');
-    await page.waitForSelector('.on-unlinked');
-    assert.equal(await get('.on-docs').count(),0);
+    await page.waitForFunction(()=>document.querySelector('#on-last')?.value==='leo-tolstoy');
+    assert.equal(await get('.on-tabs a').count(),5);
+    await page.goto(base+'connections/vsevolod-meyerhold/natalia-nordman/1');
+    await page.waitForSelector('.on-credit');
+    for(const index of ['0','1']){
+      await page.click('.on-tabs [data-on-index="'+index+'"]');
+      await page.click('.on-credit summary');
+      assert.match(await get('.on-credit p').innerText(),/1920/);
+      assert.equal(await get('.on-docs a[href*="people/aa-korovin/"]').count(),1);
+    }
+    if(dir){
+      await page.setViewportSize({width:1440,height:1800});
+      await get('.on-path').screenshot({path:dir+'/korovin.jpg',quality:93});
+    }
+    await page.goto(base+'connections/el-greco/claude-monet/1');
+    await page.waitForSelector('.on-docs a[href*="people/louisine-havemeyer/"]');
+    await page.click('.on-credit summary');
+    assert.match(await get('.on-credit p').innerText(),/1929/);
+    if(dir)await get('.on-path').screenshot({path:dir+'/bequest.jpg',quality:93});
     await page.goto(base+link+'/2');
     await page.waitForSelector('.on-docs');
     await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
@@ -87,7 +104,7 @@ async function audit(){
     });
     assert.deepEqual(failures,[]);
     assert.deepEqual(errors,[]);
-    console.log('PASS ·',views,'connection layouts, documents, step selection, reverse, reload, unlinked names and axe');
+    console.log('PASS ·',views,'connection layouts, documents, step selection, reverse, reload, former owners, bequests and axe');
   }finally{await browser.close();}
 }
 audit().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

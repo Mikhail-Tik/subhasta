@@ -624,3 +624,7 @@
  .or-proof span{display:block;margin-top:4px}
  #v-onview #or-question{margin:9px 0 14px;font-size:24px}
 }
+
+.on-credit{margin:12px 0 15px}
+.on-credit summary{font:15px/1.4 var(--ui);color:#efd098;cursor:pointer}
+#v-onview .on-credit p{margin:8px 0 0;padding-left:15px;border-left:1px solid #ccb88e;font-style:italic}

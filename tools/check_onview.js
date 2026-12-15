@@ -380,7 +380,7 @@ function validatePaths(paths=OV_PATHS){
 }
 function validatePeople(people=OV_PEOPLE){
   const ids=new Set(),works=new Map(OV_COLLECTION.map(w=>[w.id,w]));
-  const types=new Set(['artist','designer','composer','literary-author','depicted','critic','monument','interpretation','namesake','theatre','backstage-access','exhibition-context','production-context','donor']);
+  const types=new Set(['artist','designer','composer','literary-author','depicted','critic','monument','interpretation','namesake','theatre','backstage-access','exhibition-context','production-context','donor','bequest','former-collection']);
   const bilingual=p=>Array.isArray(p)&&p.length===2&&p.every(nonempty);
   for(const p of people){
     assert(/^[a-z][a-z0-9-]*$/.test(p.id)&&!ids.has(p.id)&&bilingual(p.name)&&bilingual(p.role),'person identifier');
@@ -394,6 +394,22 @@ function validatePeople(people=OV_PEOPLE){
         assert(l.kind==='literary-author'&&l.workId!==l.contextWorkId&&
           p.links.some(ref=>ref.workId===l.contextWorkId&&ref.kind===l.kind&&!ref.contextWorkId&&
             ref.url===works.get(l.contextWorkId)?.collection.url),'literary context must have separate evidence');
+      }
+      const [ru,en]=w.collection.provenance;
+      if(l.kind==='bequest'){
+        // The Met distinguishes a direct bequest from an exchange,
+        // another family member's gift or a purchase made with a fund.
+        const credits=new Map([
+          ['louisine-havemeyer','H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929.'],
+          ['adelaide-milton-de-groot','Bequest of Miss Adelaide Milton de Groot (1876-1967), 1967.']
+        ]);
+        assert(l.url===w.collection.url&&en===credits.get(p.id)&&/завещание/i.test(ru)&&
+          en.includes(p.name[1].split(' ').at(-1)),'unsupported bequest');
+      }
+      if(l.kind==='former-collection'){
+        assert(l.url===w.collection.url&&p.id==='aa-korovin'&&p.name[1].includes('A. A. Korovin')&&
+          /A\. A\. Korovin/.test(en)&&en.includes('collection')&&en.includes('1920')&&
+          /из (собрания|коллекции) А\. А\. Коровина/.test(ru)&&ru.includes('1920'),'unsupported previous collection');
       }
       if(l.kind==='donor'){
         const surname=p.name[1].trim().split(/\s+/).at(-1);
