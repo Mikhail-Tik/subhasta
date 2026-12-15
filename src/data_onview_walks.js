@@ -364,3 +364,37 @@ function ovVisitOptions(venueId,day){
  * introductions. With two, the second stop hosts two observations.
  * @param {number} length */
 const ovTaskSlots=length=>length===2?[0,1,1]:length===3?[0,1,2]:[1,2,3];
+
+/** One stop per interest. Both directions must be scored before removing
+ * mirror pairs, since the street graph is directed. Programmes measure
+ * coverage of the two stops, never popularity or ticket availability.
+ * @param {string} city @param {string} first @param {string} second
+ * @param {string} day @param {number} budget @param {string} [pinned] */
+function ovFriendPairs(city,first,second,day,budget,pinned=''){
+  const places=OV_VENUES.filter(v=>v.city===city&&!v.outdoorStop&&!ovClosedDays.get(v.venueId)?.has(day));
+  const programmes=new Set(OV_EVENTS.filter(e=>ovOnDay(e,day)).map(e=>e.venueId));
+  const choices=[];
+  let minimum=Infinity;
+  for(const a of places.filter(v=>v.lensIds?.includes(first))){
+    for(const b of places){
+      if(a===b||!b.lensIds?.includes(second))continue;
+      if(pinned&&a.venueId!==pinned&&b.venueId!==pinned)continue;
+      const leg=OV_FOOT[a.venueId]?.[b.venueId];
+      if(!leg)continue;
+      minimum=Math.min(minimum,leg[1]);
+      if(budget&&leg[1]>budget)continue;
+      const stops=[a.venueId,b.venueId];
+      choices.push({stops,leg,coverage:stops.filter(id=>programmes.has(id)).length});
+    }
+  }
+  choices.sort((a,b)=>b.coverage-a.coverage||a.leg[1]-b.leg[1]||a.leg[0]-b.leg[0]);
+  const seen=new Set(),pairs=[];
+  for(const entry of choices){
+    const key=entry.stops.slice().sort().join('.');
+    if(seen.has(key))continue;
+    seen.add(key);
+    pairs.push(entry);
+    if(pairs.length===3)break;
+  }
+  return {pairs,minimum};
+}

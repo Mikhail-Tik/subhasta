@@ -178,3 +178,28 @@
 .ow-scan{text-align:center;overflow-wrap:anywhere}
 #v-onview .ow-scan h3{margin:8px 0}
 .ow-scan svg{display:block;width:min(100%,450px,60svh);height:auto;aspect-ratio:1;margin:16px auto}
+
+.ow-match-mode{display:flex;flex-wrap:wrap;margin-block:3px 12px;gap:4px}
+.ow .ow-match-mode button[aria-pressed=true]{color:var(--ground);background:var(--ink)}
+#ow-friends .ow-controls label{flex:1 1 245px}
+#ow-friends select{width:100%}
+#ow-friends small,.ow-results>small{display:block;grid-column:1/-1;color:var(--ink2);margin-block:8px;line-height:1.45}
+.ow-pin{display:flex;align-items:center;gap:10px;cursor:pointer;font:15px/1.45 var(--ui)}
+.ow .ow-pin input{width:18px;min-height:18px;accent-color:var(--gilt)}
+.ow-pair{display:flex;flex-direction:column;gap:12px;padding:17px;border:1px solid var(--rule2)}
+.ow-pair>div+div{border-top:1px solid var(--rule2);padding-top:10px}
+.ow-pair span{display:block;margin-block:4px}
+.ow-pair a{margin-top:auto;padding-block:11px;font:15px/1.45 var(--ui);color:var(--gilt)}
+/* The explanatory line spans all options. Keep the two stops aligned even
+   when a translated venue name takes another line. */
+.ow-results:has(.ow-pair){grid-template-columns:1fr}
+@media(min-width:810px){
+  .ow-results:has(.ow-pair){grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}
+  .ow-results:has(.ow-pair:nth-of-type(2):last-of-type){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ow-pair:only-of-type{grid-column:1/-1}
+  @supports(grid-template-rows:subgrid){
+    .ow-pair{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:14px}
+    .ow-pair>div:not(.ow-row){display:flex;flex-direction:column}
+    .ow-pair span{margin-bottom:auto;padding-bottom:5px}
+  }
+}

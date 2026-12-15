@@ -432,3 +432,36 @@ test('general admission, exhibition-only closures and dated tours have different
   rejectMutation(d=>{d.events.find(e=>e.id==='spb-dmitriev').calendar.url='https://example.org/page';});
   rejectMutation(d=>{d.venues.find(v=>v.calendar?.exceptions).calendar.exceptions[0].day='2027-01-10';});
 });
+
+test('two interests preserve direction, remove mirrors and respect closures, coverage and budget',()=>{
+  const {OV_VENUES,ovFriendPairs,ovVisitOptions}=require('./check_onview');
+  const date='2026-12-15';
+  const places=new Map(OV_VENUES.map(v=>[v.venueId,v]));
+  const counts=new Map(OV_VENUES.map(v=>[v.venueId,ovVisitOptions(v.venueId,date).length]));
+  for(const city of new Set(OV_VENUES.map(v=>v.city)))for(const {lensId:a} of OV_LENSES)
+  for(const {lensId:b} of OV_LENSES)for(const max of [15,30,60,0]){
+    const {pairs,minimum}=ovFriendPairs(city,a,b,date,max);
+    assert(pairs.length<=3);
+    assert.equal(pairs.length>0,Number.isFinite(minimum)&&(!max||minimum<=max));
+    if(['Moscow','Saint Petersburg'].includes(city))assert(pairs.length>0);
+    const keys=new Set();
+    for(const [i,{stops,leg,coverage}] of pairs.entries()){
+      const [x,y]=stops;
+      assert.notEqual(x,y);
+      assert(places.get(x).lensIds.includes(a)&&places.get(y).lensIds.includes(b));
+      assert(stops.every(id=>places.get(id).city===city&&!places.get(id).calendar?.closedDates.includes(date)));
+      assert.deepEqual([...leg],OV_FOOT[x][y]);
+      assert(!max||leg[1]<=max);
+      assert.equal(coverage,stops.filter(id=>counts.get(id)>0).length);
+      if(i)assert(pairs[i-1].coverage>=coverage);
+      keys.add(stops.slice().sort().join('/'));
+    }
+    assert.equal(keys.size,pairs.length);
+  }
+  assert.equal(ovFriendPairs('Basel','art','history',date,15).minimum,23);
+  assert.equal(ovFriendPairs('Tokyo','books','art',date,0).minimum,Infinity);
+  const pinned='msk-pushkin-gallery';
+  assert.equal(ovFriendPairs('Moscow','art','art','2027-01-01',0,pinned).pairs.length,0);
+  const choices=ovFriendPairs('Moscow','art','art',date,0,pinned).pairs;
+  assert(choices.length&&choices.every(p=>p.stops.includes(pinned)));
+});

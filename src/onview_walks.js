@@ -4,6 +4,8 @@
 const ovSession=new Map();
 let ovBudget=30;
 const ovWalkKey='subhasta.ov.walks.v1';
+// Preferences are a private draft. Only the chosen pair enters a new walk.
+const ovTaste={first:'art',second:'books'};
 // Do not replace a draft while a field is being edited. The action handlers
 // also read the latest list and group size at the time of the click.
 let ovPendingWalk=false;
@@ -308,7 +310,17 @@ function ovWalkView(el,p){
       ${join?`<a href="#onview/walk/${clone}">${t('Изменить копию','Edit a copy')} →</a>`:`<select id="ow-city" aria-label="${t('Город прогулки','Walk city')}">${available.sort((a,b)=>Number(ovRussia.includes(b))-Number(ovRussia.includes(a))).map(c=>opt(c,ovCity(c),city)).join('')}</select>
       <select id="ow-template" aria-label="${t('Готовые прогулки','Curated walks')}"><option value="">${t('Выбрать маршрут','Choose itinerary')} · ${OV_WALKS.length}</option>${OV_WALKS.map(r=>opt(r.routeId,ovCity(ovVenue(r.stops[0]).city)+' · '+t(...r.title),ovRouteId(p))).join('')}</select>`}
     </div>
-    ${join?'':`<details class="ow-find"><summary>${t('Выбрать по времени в пути','Find a walk by duration')} · ${esc(ovCity(city))}</summary>
+    ${join?'':`<details class="ow-find"><summary>${t('Подобрать по времени и интересам','Find a walk by time and interests')} · ${esc(ovCity(city))}</summary>
+      <div class="ow-match-mode">
+        <button data-find="routes" aria-pressed="true">${t('Готовые прогулки','Curated walks')}</button>
+        <button data-find="friends" aria-pressed="false">${t('Два интереса','Two interests')}</button>
+      </div>
+      <div id="ow-friends" hidden>
+        <div class="ow-controls">${(['first','second'].map((side,i)=>`<label>${i?t('Друг выбирает вторую остановку','Your friend’s second stop'):t('Я выбираю первую остановку','Your first stop')}
+          <select id="ow-${side}" data-taste>${OV_LENSES.map(l=>opt(l.lensId,t(...l.name),i?ovTaste.second:ovTaste.first)).join('')}</select></label>`)).join('')}</div>
+        <small>${t('Подбор по профилю площадок. Сначала пары с афишей в обоих местах. Время сеансов и билеты уточните отдельно.','Matches use venue profiles. Pairs with listings at both stops come first. Check session times and tickets separately.')}</small>
+        ${ovEventIndex.has(p.subject)?`<label class="ow-pin"><input type="checkbox" id="ow-pin" data-taste checked>${t('Оставить событие и его площадку','Keep this event and its venue')}</label>`:''}
+      </div>
       <div class="ow-lenses">${[15,30,60,0].map(n=>`<button data-budget="${n}">${n?t('До '+n+' мин','Up to '+n+' min'):t('Любая длина','Any length')}</button>`).join('')}</div>
       <small>${t('Только переходы пешком. Афиша на ','Walking time only. Listings for ')}${ovDate(visit)}</small><div class="ow-results" aria-live="polite"></div>
     </details>`}
@@ -402,11 +414,54 @@ function ovWalkView(el,p){
       return {r,plan,mins,count:programme.filter(e=>r.stops.includes(e.venueId)).length};
     }).sort((a,b)=>a.mins-b.mins);
     const filters=$$('[data-budget]',el);
+    const chooser=$('#ow-friends',el);
+    const firstChoice=/** @type {HTMLSelectElement} */($('#ow-first',el));
+    const secondChoice=/** @type {HTMLSelectElement} */($('#ow-second',el));
+    const pin=/** @type {HTMLInputElement|null} */($('#ow-pin',el));
+    /** @param {HTMLElement} results @param {number} budget */
+    function friends(results,budget){
+      const event=ovEventIndex.get(p.subject);
+      const pinned=pin?.checked?event?.venueId:'';
+      const {pairs,minimum}=ovFriendPairs(city,ovTaste.first,ovTaste.second,visit,budget,pinned);
+      if(!pairs.length){
+        const next=[15,30,60].find(n=>n>=minimum);
+        const hint=Number.isFinite(minimum)?
+          t('Самый короткий переход занимает '+minimum+' мин. ','The shortest walk takes '+minimum+' min. ')+
+          (next?t('Выберите лимит '+next+' мин.','Choose up to '+next+' min.'):t('Выберите «Любая длина».','Choose “Any length”.')):
+          pinned?t('С этой площадкой пары нет. Измените интерес или снимите отметку события.','No pair includes this venue. Change an interest or unpin the event.'):
+          t('На эту дату в городе нет такой пары. Выберите другой интерес или дату.','No matching pair in this city on this date. Change an interest or date.');
+        results.innerHTML=`<p>${esc(hint)}</p>`;return;
+      }
+      results.innerHTML=pairs.map(({stops:ids,leg})=>{
+        const subject=event&&!ids.includes(event.venueId)?'':p.subject;
+        const draft={...p,subject,stops:ids,lensId:ovTaste.first,copyId:ovCopyId()};
+        return `<article class="ow-pair">
+          <div class="ow-row">${esc(ovLeg(leg))}</div>
+          ${ids.map((id,i)=>{
+            const entries=ovVisitOptions(id,visit);
+            return `<div><small>0${i+1} · ${esc(t(...ovLens(i?ovTaste.second:ovTaste.first).name))}</small>
+              <span>${esc(ovVenueName(ovVenue(id)))}</span>
+              <small>${entries.length?t('В афише · ','Listings · ')+entries.length:t('В афише нет событий','No listings')}</small></div>`;
+          }).join('')}
+          <a href="#onview/walk/${ovEncode(draft)}" data-friend-pair="${ids.join('.')}" aria-label="${t('Открыть новый план','Open new plan')} · ${esc(ids.map(id=>ovVenueName(ovVenue(id))).join(' → '))}">${t('Открыть новый план','Open new plan')} →</a></article>`;
+      }).join('')+`<small>${t('В новый план перейдут время и размер группы. Линза заданий — ','The new plan keeps the time and group size. Challenge lens — ')}${esc(t(...ovLens(ovTaste.first).name))}. ${event&&!pinned?t('Событие сохранится, только если в паре есть его площадка.','The event stays only if the pair includes its venue.'):''}</small>`;
+    }
+    const modes=$$('[data-find]',el);
+    modes.forEach(b=>b.onclick=()=>{
+      chooser.hidden=b.dataset.find!=='friends';
+      modes.forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)));find(ovBudget);
+    });
+    [firstChoice,secondChoice,pin].forEach(input=>{
+      if(input)input.onchange=()=>{
+        ovTaste.first=firstChoice.value;ovTaste.second=secondChoice.value;find(ovBudget);
+      };
+    });
     /** @param {number} budget */
     function find(budget){
       ovBudget=budget;
       filters.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.budget)===budget)));
       const results=$('.ow-results',el);
+      if(!chooser.hidden){friends(results,budget);return;}
       results.innerHTML=routes.filter(a=>!budget||a.mins<=budget).map(({r,plan,mins,count})=>
         `<button data-itinerary="${r.routeId}" data-minutes="${mins}" aria-pressed="${r.routeId===ovRouteId(p)}">
           <span>${esc(t(...r.title))}</span><small>${ovDistance(plan)} · ${t(...ovLens(r.lensId).name)}${count?t(' · В афише ',' · Events ')+count:''}${OV_QUIZZES[r.routeId]?t(' · Сверка в паре',' · Pair quiz'):''}</small>
@@ -421,6 +476,7 @@ function ovWalkView(el,p){
   }
   $$('.ow select,.ow input',el).forEach(node=>{
     if(!(node instanceof HTMLInputElement||node instanceof HTMLSelectElement))return;
+    if(node.hasAttribute('data-taste'))return;
     node.onchange=()=>{
       const key=node.value;
       if(node.name==='ow-lead'){
