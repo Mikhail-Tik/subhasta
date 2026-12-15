@@ -363,7 +363,40 @@ const OV_VENUES=[
       "art",
       "books",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28",
+        "2026-12-31"
+      ],
+      "url": "https://www.tretyakovgallery.ru/news/rezhim-raboty-tretyakovskoy-galerei-v-novogodnie-prazdniki-27/",
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-30",
+          "open": "10:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "open": "14:00",
+          "close": "22:00",
+          "lastEntry": "21:00"
+        },
+        {
+          "from": "2027-01-02",
+          "to": "2027-01-10",
+          "open": "10:00",
+          "close": "22:00",
+          "lastEntry": "21:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "msk-tretyakov-krymsky",
@@ -383,7 +416,40 @@ const OV_VENUES=[
       "art",
       "books",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28",
+        "2026-12-31"
+      ],
+      "url": "https://www.tretyakovgallery.ru/news/rezhim-raboty-tretyakovskoy-galerei-v-novogodnie-prazdniki-27/",
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-30",
+          "open": "10:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "open": "14:00",
+          "close": "22:00",
+          "lastEntry": "21:00"
+        },
+        {
+          "from": "2027-01-02",
+          "to": "2027-01-10",
+          "open": "10:00",
+          "close": "22:00",
+          "lastEntry": "21:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "spb-rusmuseum-mikhailovsky",
@@ -1462,7 +1528,40 @@ const OV_VENUES=[
     "lensIds": [
       "art",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28",
+        "2026-12-31"
+      ],
+      "url": "https://www.tretyakovgallery.ru/news/rezhim-raboty-tretyakovskoy-galerei-v-novogodnie-prazdniki-27/",
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-30",
+          "open": "10:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "open": "14:00",
+          "close": "22:00",
+          "lastEntry": "21:00"
+        },
+        {
+          "from": "2027-01-02",
+          "to": "2027-01-10",
+          "open": "10:00",
+          "close": "22:00",
+          "lastEntry": "21:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "msk-tretyakov-kadashi",
@@ -1481,7 +1580,40 @@ const OV_VENUES=[
     "lensIds": [
       "art",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28",
+        "2026-12-31"
+      ],
+      "url": "https://www.tretyakovgallery.ru/news/rezhim-raboty-tretyakovskoy-galerei-v-novogodnie-prazdniki-27/",
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-30",
+          "open": "10:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "open": "14:00",
+          "close": "22:00",
+          "lastEntry": "21:00"
+        },
+        {
+          "from": "2027-01-02",
+          "to": "2027-01-10",
+          "open": "10:00",
+          "close": "22:00",
+          "lastEntry": "21:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "spb-rusmuseum-engineers-castle",
@@ -2331,7 +2463,29 @@ const OV_VENUES=[
       "history",
       "art",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-15",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07",
+        "2027-01-08",
+        "2027-01-09",
+        "2027-01-10"
+      ],
+      "url": "https://www.soane.org/your-visit"
+    }
   },
   {
     "venueId": "london-dickens",
@@ -2350,7 +2504,31 @@ const OV_VENUES=[
     "lensIds": [
       "books",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2027-01-01",
+        "2027-01-04",
+        "2027-01-05"
+      ],
+      "url": "https://dickensmuseum.com/pages/christmas-opening-hours",
+      "exceptions": [
+        {
+          "day": "2026-12-24",
+          "url": "https://dickensmuseum.com/blogs/all-events/christmas-eve-at-the-charles-dickens-museum",
+          "note": [
+            "Обычного входа нет. Билет на программу в сочельник включает выставку. Последний вход в 17:00.",
+            "No general admission. A Christmas Eve event ticket includes the exhibition. Last entry at 5 pm."
+          ]
+        }
+      ]
+    }
   },
   {
     "venueId": "london-foundling",
@@ -2370,7 +2548,23 @@ const OV_VENUES=[
       "history",
       "art",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-16",
+        "2026-12-21",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2027-01-01",
+        "2027-01-04"
+      ],
+      "url": "https://foundlingmuseum.org.uk/visit-us/"
+    }
   },
   {
     "venueId": "london-british-library",
@@ -2389,7 +2583,28 @@ const OV_VENUES=[
     "lensIds": [
       "books",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2027-01-01"
+      ],
+      "url": "https://www.bl.uk/visit",
+      "hours": [
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "open": "09:30",
+          "close": "17:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "london-wellcome",
@@ -2409,7 +2624,20 @@ const OV_VENUES=[
       "art",
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2027-01-01",
+        "2027-01-04"
+      ],
+      "url": "https://wellcomecollection.org/visit-us/opening-times"
+    }
   }
 ];
 /** @type {OnViewMuseum[]} */

@@ -196,7 +196,7 @@ function ovPlanNotices(p){
   if(!p.when)return [];
   const event=ovEventIndex.get(p.subject);
   return p.stops.map(ovVenue).flatMap(v=>{
-    const note=ovClosure(v,p.when.slice(0,10),event);
+    const note=ovVisitNotice(v,p.when.slice(0,10),event);
     return note?[ovVenueName(v)+' · '+note.text]:[];
   });
 }

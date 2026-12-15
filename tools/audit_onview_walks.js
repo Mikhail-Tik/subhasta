@@ -488,6 +488,22 @@ async function audit(){
     assert.match(await get('.ow-results p').textContent(),/другой интерес|Change an interest/);
     await nav('join/msk-pushkin-gallery.msk-pushkin-museum~art~7~2026-12-19T11:00~pushkin-fayet','.ow-offer');
     assert.equal(await get('[data-find=friends]').count(),0);
+    await nav('plan/three-doors','#ow-when');
+    await get('#ow-when').fill('2026-12-31T15:00');
+    assert.equal(await get('.ow li .ov-day-off').count(),3);
+    assert.equal(await get('.ow li .ov-special-hours').count(),0);
+    await get('#ow-when').fill('2027-01-01T13:00');
+    assert.equal(await get('.ow li .ov-special-hours').count(),3);
+    assert.match(await get('.ow li .ov-special-hours').first().innerText(),/14:00–22:00.*21:00/);
+    await get('#ow-when').fill('2027-01-04T12:00');
+    assert.match(await get('.ow li .ov-special-hours').first().innerText(),/10:00–22:00.*21:00/);
+    await nav('plan/bloomsbury','#ow-when');
+    await get('#ow-when').fill('2026-12-24T12:00');
+    assert.equal(await get('.ow li .ov-day-off').count(),4);
+    assert.match(await get('.ow li .ov-day-off').nth(1).innerText(),/сочельник|Christmas Eve/);
+    assert.equal(await get('.ow-agenda a[href$="london-dickens-christmas-eve"]').count(),1);
+    await get('#ow-when').fill('2026-12-31T12:00');
+    assert.match(await get('.ow li .ov-special-hours').innerText(),/09:30–17:00/);
     assert.deepEqual(errors,[]);
     console.log('PASS · walk builder, reload, invite and RSVP, invalid hash, event and work entry, axe, '+samples+' layouts');
   }finally{await browser.close();}

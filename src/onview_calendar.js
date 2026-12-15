@@ -54,7 +54,7 @@ function ovPeriod(event){
   return ovDate(event.from,event.from.slice(0,4)===event.to.slice(0,4))+' — '+ovDate(event.to);
 }
 /** @param {OnViewVenue} v @param {string} day @param {OnViewEvent} [event] */
-function ovClosure(v,day,event){
+function ovVisitNotice(v,day,event){
   const t=ovText;
   if(ovClosedDays.get(v.venueId)?.has(day)){
     const special=v.calendar?.exceptions?.find(x=>x.day===day);
@@ -63,11 +63,16 @@ function ovClosure(v,day,event){
   }
   if(event?.venueId===v.venueId&&event.calendar?.closedDates.includes(day))
     return {text:t('В этот день выставка закрыта. У других залов своё расписание.','This exhibition is closed on this date. Other galleries have separate hours.'),url:event.calendar.url||event.url};
+  const interval=v.calendar?.hours?.find(r=>r.from<=day&&day<=r.to);
+  if(interval&&(!event||v.venueId!==event.venueId||event.category==='exhibition')){
+    const entry=interval.lastEntry?t(' · вход до ',' · last entry ')+interval.lastEntry:'';
+    return {hours:true,text:t('Часы посещения ','Visiting hours ')+interval.open+'–'+interval.close+entry,url:v.calendar?.url||v.url};
+  }
 }
 /** @param {OnViewVenue} v @param {string} day @param {OnViewEvent} [event] */
 function ovVisitWarning(v,day,event){
-  const note=ovClosure(v,day,event);
-  return note?`<small class="ov-day-off">${ovDate(day)} · ${esc(note.text)} ${ovSource(note.url,ovText('Часы работы →','Opening hours →'))}</small>`:'';
+  const note=ovVisitNotice(v,day,event);
+  return note?`<small class="${note.hours?'ov-special-hours':'ov-day-off'}">${ovDate(day)} · ${esc(note.text)} ${ovSource(note.url,ovText('Часы работы →','Opening hours →'))}</small>`:'';
 }
 const ovOpeningCaveat=()=>ovText('Указан период выставки. Проверьте часы работы и выходные у организатора.','Dates show the exhibition period. Check opening hours and closure days with the organiser.');
 /** @param {OnViewEvent} event */
@@ -305,12 +310,13 @@ function ovCalendar(el){
       return;
     }
     const v=ovVenue(e.venueId);
+    const visit=diary.day||ovDays.get(v.city)||NOW;
     panel.innerHTML=`<p class="ov-dates">${ovEventLabel(e)} · ${ovPeriod(e)}</p>
       <h2>${esc(t(...e.title))}</h2><h3>${esc(ovVenueName(v))}</h3>${ovAddress(v,e.id)}
       <a class="ov-event-lens" href="#${ovEventLens(e)}">City Lens · ${t('Показать площадку','Show venue')} →</a>
       ${ovExtendWalk(v.venueId,e.id)}
       ${e.description.map(par=>`<p class="ov-blurb">${esc(t(...par))}</p>`).join('')}
-      ${ovDayOff(e,diary.day||ovDays.get(v.city)||NOW)?ovVisitWarning(v,diary.day||ovDays.get(v.city)||NOW,e):''}
+      ${visit>=e.from&&visit<=e.to?ovVisitWarning(v,visit,e):''}
       ${e.category==='exhibition'&&ovEventStatus(e)!=='ended'?`<p class="ov-history-note">${ovOpeningCaveat()}</p>`:''}
       ${e.sourceKind?`<p class="ov-history-note">${t('Сверка по разделу Exhibition History в карточке каждой работы. Отдельной страницы этой выставки в нашей подборке нет.','Verified against the Exhibition History section of each object record. This edition has no separate exhibition page.')}</p>`:''}
       ${e.workIds.length?`<details class="ov-artlist"><summary>${t('Связанные работы','Related works')} · ${e.workIds.length}</summary>${ovConnections(e)}</details>`:''}

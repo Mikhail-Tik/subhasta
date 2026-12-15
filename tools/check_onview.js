@@ -124,6 +124,17 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     assert(Array.isArray(closedDates)&&closedDates.length&&closedDates.every((day,i)=>
       isDay(day)&&day>=checked&&day<=through&&(!i||day>closedDates[i-1])),key+' closure dates');
     if(url!==undefined)institutional(url,programmeHosts);
+    if(schedule.hours!==undefined){
+      const time=s=>typeof s==='string'&&/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(s);
+      const ranges=schedule.hours;
+      assert(url&&Array.isArray(ranges)&&ranges.length,key+' hours require a source');
+      for(const [i,r] of ranges.entries()){
+        dates(r,key);
+        assert(r.from>=checked&&r.to<=through&&(!i||ranges[i-1].to<r.from),key+' hours window');
+        assert(time(r.open)&&time(r.close)&&r.open<r.close,key+' inconsistent hours');
+        if(r.lastEntry!==undefined)assert(time(r.lastEntry)&&r.open<=r.lastEntry&&r.lastEntry<=r.close,key+' last entry');
+      }
+    }
     if(exceptions!==undefined){
       assert(Array.isArray(exceptions)&&new Set(exceptions.map(x=>x.day)).size===exceptions.length,key+' duplicate exceptions');
       for(const entry of exceptions){
@@ -206,7 +217,7 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
     if(e.calendar!==undefined){
       calendar(e.calendar,e.id);
       assert(e.category==='exhibition'&&!e.bySchedule&&!e.sessionDates&&e.calendar.url&&
-        !e.calendar.exceptions&&e.from<e.to&&e.calendar.closedDates.every(d=>d>=e.from&&d<=e.to),e.id+' invalid exhibition schedule');
+        !e.calendar.exceptions&&!e.calendar.hours&&e.from<e.to&&e.calendar.closedDates.every(d=>d>=e.from&&d<=e.to),e.id+' invalid exhibition schedule');
     }
     if(e.bySchedule!==undefined)assert(e.bySchedule===true&&!e.sessionDates,e.id+' schedule');
     if(e.sessionDates!==undefined){

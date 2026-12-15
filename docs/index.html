@@ -3578,8 +3578,8 @@ span.lthumb-w{display:inline-block;background:var(--ground)}
   .op-list-link{display:block;width:100%;margin:16px 0 8px;font:15px/1.4 var(--ui)}
 }
 
-#v-onview .ov-day-off{display:block;margin-block:8px;font:14px/1.45 var(--ui);color:var(--ink2)}
-#v-onview #ov-feature .ov-day-off{color:var(--ov-brass)}
+#v-onview :is(.ov-day-off,.ov-special-hours){display:block;margin-block:8px;font:14px/1.45 var(--ui);color:var(--ink2)}
+#v-onview #ov-feature :is(.ov-day-off,.ov-special-hours){color:var(--ov-brass)}
 
 /* The School · ON VIEW document exercise */
 :is(#sc-onview,#sc-onview-ru){
@@ -9911,7 +9911,40 @@ const OV_VENUES=[
       "art",
       "books",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28",
+        "2026-12-31"
+      ],
+      "url": "https://www.tretyakovgallery.ru/news/rezhim-raboty-tretyakovskoy-galerei-v-novogodnie-prazdniki-27/",
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-30",
+          "open": "10:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "open": "14:00",
+          "close": "22:00",
+          "lastEntry": "21:00"
+        },
+        {
+          "from": "2027-01-02",
+          "to": "2027-01-10",
+          "open": "10:00",
+          "close": "22:00",
+          "lastEntry": "21:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "msk-tretyakov-krymsky",
@@ -9931,7 +9964,40 @@ const OV_VENUES=[
       "art",
       "books",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28",
+        "2026-12-31"
+      ],
+      "url": "https://www.tretyakovgallery.ru/news/rezhim-raboty-tretyakovskoy-galerei-v-novogodnie-prazdniki-27/",
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-30",
+          "open": "10:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "open": "14:00",
+          "close": "22:00",
+          "lastEntry": "21:00"
+        },
+        {
+          "from": "2027-01-02",
+          "to": "2027-01-10",
+          "open": "10:00",
+          "close": "22:00",
+          "lastEntry": "21:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "spb-rusmuseum-mikhailovsky",
@@ -11010,7 +11076,40 @@ const OV_VENUES=[
     "lensIds": [
       "art",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28",
+        "2026-12-31"
+      ],
+      "url": "https://www.tretyakovgallery.ru/news/rezhim-raboty-tretyakovskoy-galerei-v-novogodnie-prazdniki-27/",
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-30",
+          "open": "10:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "open": "14:00",
+          "close": "22:00",
+          "lastEntry": "21:00"
+        },
+        {
+          "from": "2027-01-02",
+          "to": "2027-01-10",
+          "open": "10:00",
+          "close": "22:00",
+          "lastEntry": "21:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "msk-tretyakov-kadashi",
@@ -11029,7 +11128,40 @@ const OV_VENUES=[
     "lensIds": [
       "art",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-28",
+        "2026-12-31"
+      ],
+      "url": "https://www.tretyakovgallery.ru/news/rezhim-raboty-tretyakovskoy-galerei-v-novogodnie-prazdniki-27/",
+      "hours": [
+        {
+          "from": "2026-12-15",
+          "to": "2026-12-30",
+          "open": "10:00",
+          "close": "21:00",
+          "lastEntry": "20:00"
+        },
+        {
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "open": "14:00",
+          "close": "22:00",
+          "lastEntry": "21:00"
+        },
+        {
+          "from": "2027-01-02",
+          "to": "2027-01-10",
+          "open": "10:00",
+          "close": "22:00",
+          "lastEntry": "21:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "spb-rusmuseum-engineers-castle",
@@ -11879,7 +12011,29 @@ const OV_VENUES=[
       "history",
       "art",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-15",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07",
+        "2027-01-08",
+        "2027-01-09",
+        "2027-01-10"
+      ],
+      "url": "https://www.soane.org/your-visit"
+    }
   },
   {
     "venueId": "london-dickens",
@@ -11898,7 +12052,31 @@ const OV_VENUES=[
     "lensIds": [
       "books",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2027-01-01",
+        "2027-01-04",
+        "2027-01-05"
+      ],
+      "url": "https://dickensmuseum.com/pages/christmas-opening-hours",
+      "exceptions": [
+        {
+          "day": "2026-12-24",
+          "url": "https://dickensmuseum.com/blogs/all-events/christmas-eve-at-the-charles-dickens-museum",
+          "note": [
+            "Обычного входа нет. Билет на программу в сочельник включает выставку. Последний вход в 17:00.",
+            "No general admission. A Christmas Eve event ticket includes the exhibition. Last entry at 5 pm."
+          ]
+        }
+      ]
+    }
   },
   {
     "venueId": "london-foundling",
@@ -11918,7 +12096,23 @@ const OV_VENUES=[
       "history",
       "art",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-16",
+        "2026-12-21",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2027-01-01",
+        "2027-01-04"
+      ],
+      "url": "https://foundlingmuseum.org.uk/visit-us/"
+    }
   },
   {
     "venueId": "london-british-library",
@@ -11937,7 +12131,28 @@ const OV_VENUES=[
     "lensIds": [
       "books",
       "history"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2027-01-01"
+      ],
+      "url": "https://www.bl.uk/visit",
+      "hours": [
+        {
+          "from": "2026-12-31",
+          "to": "2026-12-31",
+          "open": "09:30",
+          "close": "17:00"
+        }
+      ]
+    }
   },
   {
     "venueId": "london-wellcome",
@@ -11957,7 +12172,20 @@ const OV_VENUES=[
       "art",
       "history",
       "hidden"
-    ]
+    ],
+    "calendar": {
+      "checked": "2026-12-15",
+      "through": "2027-01-10",
+      "closedDates": [
+        "2026-12-21",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2027-01-01",
+        "2027-01-04"
+      ],
+      "url": "https://wellcomecollection.org/visit-us/opening-times"
+    }
   }
 ];
 /** @type {OnViewMuseum[]} */
@@ -61719,7 +61947,7 @@ function ovPeriod(event){
   return ovDate(event.from,event.from.slice(0,4)===event.to.slice(0,4))+' — '+ovDate(event.to);
 }
 /** @param {OnViewVenue} v @param {string} day @param {OnViewEvent} [event] */
-function ovClosure(v,day,event){
+function ovVisitNotice(v,day,event){
   const t=ovText;
   if(ovClosedDays.get(v.venueId)?.has(day)){
     const special=v.calendar?.exceptions?.find(x=>x.day===day);
@@ -61728,11 +61956,16 @@ function ovClosure(v,day,event){
   }
   if(event?.venueId===v.venueId&&event.calendar?.closedDates.includes(day))
     return {text:t('В этот день выставка закрыта. У других залов своё расписание.','This exhibition is closed on this date. Other galleries have separate hours.'),url:event.calendar.url||event.url};
+  const interval=v.calendar?.hours?.find(r=>r.from<=day&&day<=r.to);
+  if(interval&&(!event||v.venueId!==event.venueId||event.category==='exhibition')){
+    const entry=interval.lastEntry?t(' · вход до ',' · last entry ')+interval.lastEntry:'';
+    return {hours:true,text:t('Часы посещения ','Visiting hours ')+interval.open+'–'+interval.close+entry,url:v.calendar?.url||v.url};
+  }
 }
 /** @param {OnViewVenue} v @param {string} day @param {OnViewEvent} [event] */
 function ovVisitWarning(v,day,event){
-  const note=ovClosure(v,day,event);
-  return note?`<small class="ov-day-off">${ovDate(day)} · ${esc(note.text)} ${ovSource(note.url,ovText('Часы работы →','Opening hours →'))}</small>`:'';
+  const note=ovVisitNotice(v,day,event);
+  return note?`<small class="${note.hours?'ov-special-hours':'ov-day-off'}">${ovDate(day)} · ${esc(note.text)} ${ovSource(note.url,ovText('Часы работы →','Opening hours →'))}</small>`:'';
 }
 const ovOpeningCaveat=()=>ovText('Указан период выставки. Проверьте часы работы и выходные у организатора.','Dates show the exhibition period. Check opening hours and closure days with the organiser.');
 /** @param {OnViewEvent} event */
@@ -61970,12 +62203,13 @@ function ovCalendar(el){
       return;
     }
     const v=ovVenue(e.venueId);
+    const visit=diary.day||ovDays.get(v.city)||NOW;
     panel.innerHTML=`<p class="ov-dates">${ovEventLabel(e)} · ${ovPeriod(e)}</p>
       <h2>${esc(t(...e.title))}</h2><h3>${esc(ovVenueName(v))}</h3>${ovAddress(v,e.id)}
       <a class="ov-event-lens" href="#${ovEventLens(e)}">City Lens · ${t('Показать площадку','Show venue')} →</a>
       ${ovExtendWalk(v.venueId,e.id)}
       ${e.description.map(par=>`<p class="ov-blurb">${esc(t(...par))}</p>`).join('')}
-      ${ovDayOff(e,diary.day||ovDays.get(v.city)||NOW)?ovVisitWarning(v,diary.day||ovDays.get(v.city)||NOW,e):''}
+      ${visit>=e.from&&visit<=e.to?ovVisitWarning(v,visit,e):''}
       ${e.category==='exhibition'&&ovEventStatus(e)!=='ended'?`<p class="ov-history-note">${ovOpeningCaveat()}</p>`:''}
       ${e.sourceKind?`<p class="ov-history-note">${t('Сверка по разделу Exhibition History в карточке каждой работы. Отдельной страницы этой выставки в нашей подборке нет.','Verified against the Exhibition History section of each object record. This edition has no separate exhibition page.')}</p>`:''}
       ${e.workIds.length?`<details class="ov-artlist"><summary>${t('Связанные работы','Related works')} · ${e.workIds.length}</summary>${ovConnections(e)}</details>`:''}
@@ -62768,7 +63002,7 @@ function ovPlanNotices(p){
   if(!p.when)return [];
   const event=ovEventIndex.get(p.subject);
   return p.stops.map(ovVenue).flatMap(v=>{
-    const note=ovClosure(v,p.when.slice(0,10),event);
+    const note=ovVisitNotice(v,p.when.slice(0,10),event);
     return note?[ovVenueName(v)+' · '+note.text]:[];
   });
 }

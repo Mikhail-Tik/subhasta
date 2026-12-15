@@ -465,3 +465,18 @@ test('two interests preserve direction, remove mirrors and respect closures, cov
   const choices=ovFriendPairs('Moscow','art','art',date,0,pinned).pairs;
   assert(choices.length&&choices.every(p=>p.stops.includes(pinned)));
 });
+
+test('gallery hours and ticketed Christmas Eve are scoped to the correct building and date',()=>{
+  const {ovVisitOptions,OV_VENUES}=require('./check_onview');
+  for(const v of OV_VENUES.filter(v=>v.venueId.startsWith('msk-tretyakov-')&&v.calendar)){
+    assert.equal(ovVisitOptions(v.venueId,'2026-12-31').length,0);
+    assert(ovVisitOptions(v.venueId,'2027-01-04').length>0);
+    assert.equal(v.calendar.hours.find(r=>r.from==='2027-01-01').open,'14:00');
+  }
+  assert.deepEqual(Array.from(ovVisitOptions('london-dickens','2026-12-24'),e=>e.id),['london-dickens-christmas-eve']);
+  for(const day of ['2026-12-28','2026-12-29'])assert(ovVisitOptions('london-dickens',day).some(e=>e.id==='london-magic-lantern-city'));
+  assert.equal(ovVisitOptions('london-soane','2027-01-06').length,0);
+  assert(ovVisitOptions('london-wellcome','2026-12-28').length>0);
+  for(const mutate of [r=>r.lastEntry='23:30',r=>r.from='2026-01-01',r=>r.close='24:10',r=>r.open=r.close])
+    rejectMutation(d=>mutate(d.venues.find(v=>v.calendar?.hours).calendar.hours[0]));
+});
