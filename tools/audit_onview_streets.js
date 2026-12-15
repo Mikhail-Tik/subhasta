@@ -49,7 +49,14 @@ async function run(){
     const chart=find('.ow-chart');
     const points=await chart.locator('.ow-trail').evaluateAll(lines=>lines.map(line=>line.points.numberOfItems));
     const stops=ids.split('.'),legs=stops.slice(1).map((s,i)=>roads[stops[i]+'.'+s]);
-    assert.deepEqual(points,legs.filter(Boolean).map(Number),name);
+    // The named poster walk shares one vertex at the Ekaterina Foundation.
+    // Keep both original segment counts and the precise splice under test.
+    if(name==='triumph'){
+      const {line,via}=require('./check_onview').OV_PATHS['msk-stage-poster'];
+      assert.deepEqual(Array.from(via),[0,legs[0]-1,legs[0]+legs[1]-2]);
+      assert.equal(line.length,legs[0]+legs[1]-1);
+      assert.deepEqual(points,[line.length],name);
+    }else assert.deepEqual(points,legs.filter(Boolean).map(Number),name);
     assert.equal(await chart.locator('.ow-guide').count(),legs.filter(x=>!x).length);
     assert.equal(await chart.locator('a[href="https://www.openstreetmap.org/copyright"]').count(),1);
     assert.deepEqual(await chart.locator('[data-ov-marker]').evaluateAll(nodes=>nodes.map(node=>node.dataset.ovMarker)),stops);
