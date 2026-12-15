@@ -649,25 +649,59 @@ function ovCalendar(el){
 function ovProgrammeSource(e,primary){
   return ovSource(e.url,e.sourceKind==='exhibitionHistory'?ovText('История выставок в каталоге →','Catalogue exhibition history →'):primary);
 }
+// Loans without a documented building cannot enter the visit planner.
+/** @param {OnViewItem} w */
+const ovLoansFor=w=>w.collection?OV_ARCHIVE_LOANS.filter(event=>Object.hasOwn(event.numbers,w.id)):[];
+/** @param {OnViewArchiveLoan} event */
+const ovLoanPlace=event=>OV_COLLECTION_OWNERS[event.receivingInstitution];
+/** @param {OnViewArchiveLoan} event */
+const ovLoanCity=event=>ovLoanPlace(event).city==='Saint Petersburg'&&event.to<'1991-09-06'?
+  ovText('Ленинград','Leningrad'):ovCity(ovLoanPlace(event).city);
+/** @param {OnViewArchiveLoan} event */
+const ovLoanDates=event=>ovDate(event.from,event.from.slice(0,4)===event.to.slice(0,4))+' — '+ovDate(event.to);
+/** @param {OnViewMuseum} w @param {OnViewArchiveLoan} e */
+function ovLoanStop(w,e){
+  const t=ovText,city=ovLoanCity(e),label=esc(t(...e.title));
+  const others=Object.keys(e.numbers).filter(id=>id!==w.id).sort((a,b)=>Number(e.numbers[a])-Number(e.numbers[b]));
+  return `<div class="ov-stop ov-archive-stop" data-archive-id="${e.id}">
+    <div><span>${ovLoanDates(e)}</span><b>${esc(city)}</b><small>${t('Архив','Archive')} · ${t('Кат. № ','Cat. no. ')}${esc(String(e.numbers[w.id]))}</small></div>
+    <div><strong>${label}</strong><small>${esc(t(...ovLoanPlace(e).name))}</small>
+      <small>${t('Конкретный корпус в записи не указан.','The record does not specify a building.')}</small>
+      <div>${ovSource(w.collection.url,t('История выставок в The Met','Exhibition history at The Met'))}</div>
+      ${others.length?`<details><summary>${t('Ещё работы с этого показа','More from this show')} · ${others.length}</summary>
+        ${others.map(key=>{
+          const other=ovWorks.get(key);
+          return other?`<a href="#onview/${key}"><span>№ ${esc(String(e.numbers[key]))}</span>${esc(ovArtist(other))} · <i>${esc(ovTitle(other))}</i></a>`:'';
+        }).join('')}</details>`:''}
+    </div>
+    <button data-ov-archive="${e.id}" aria-pressed="false" aria-label="${t('На глобусе','On globe')+' · '+esc(city)+' · '+label}">${t('На глобусе','On globe')} →</button>
+  </div>`;
+}
 /** @param {OnViewItem} w */
 function ovLinkedEvents(w){
   const events=OV_EVENTS.filter(e=>e.workIds.includes(w.id)).sort((a,b)=>a.from.localeCompare(b.from));
-  if(!events.length)return '';
-  if(w.collection&&events.some(e=>e.category==='exhibition')){
+  const loans=ovLoansFor(w);
+  if(!events.length&&!loans.length)return '';
+  if(w.collection&&(loans.length||events.some(e=>e.category==='exhibition'))){
     const t=ovText;
+    const history=[...events,...loans].sort((a,b)=>a.from.localeCompare(b.from));
+    /** @param {OnViewEvent|OnViewArchiveLoan} item */
+    const checklist=item=>'venueId' in item&&ovProvisional(item);
     return `<section class="ov-related ov-history">
-      <h2 class="ov-caption">${t('В афише','In the calendar')} · ${events.length}</h2>
-      ${events.map((e,i)=>{
+      <h2 class="ov-caption">${loans.length?t('История показов и афиша','Exhibition history and calendar'):t('В афише','In the calendar')} · ${history.length}</h2>
+      ${history.map((e,i)=>{
+        const previous=history[i-1];
+        const gap=previous&&!checklist(previous)&&!checklist(e)&&Date.parse(e.from)-Date.parse(previous.to)>86400000;
+        const pause=gap?`<small class="ov-unknown">${t('Место хранения между показами не установлено','Whereabouts between shows unknown')}</small>`:'';
+        if('receivingInstitution' in e)return pause+ovLoanStop(w,e);
         const supplement=e.sourceKind?undefined:w.eventSources?.[e.id];
-        const previous=events[i-1];
-        const gap=previous&&!ovProvisional(previous)&&!ovProvisional(e)&&Date.parse(e.from)-Date.parse(previous.to)>86400000;
         const city=ovCity(ovOrigin(e));
-        return `${gap?`<small class="ov-unknown">${t('Место хранения между показами не установлено','Whereabouts between shows unknown')}</small>`:''}
+        return `${pause}
           <div class="ov-stop">
             <div><span>${ovPeriod(e)}</span><b>${esc(city)}</b>${ovProvisional(e)?ovEventLabel(e):''}</div>
             <div><a href="#onview/events/${e.id}">${esc(t(...e.title))} →</a><small>${esc(ovVenueName(ovVenue(e.venueId)))}</small>
             <div>${e.sourceKind?ovSource(w.collection.url,t('История выставок в каталоге','Catalogue exhibition history')):ovSource(e.url,t('Организатор','Organiser'))}${e.sourceKind&&e.dateUrl?ovSource(e.dateUrl,t('Реестр MoMA · № 1048, CSV','MoMA register · 1048, CSV')):''}${supplement?ovSource(supplement,supplement===w.collection.url?t('История выставок в каталоге','Catalogue exhibition history'):t('Документ о работе','Object documentation')):''}</div></div>
-            ${events.length>1&&!ovProvisional(e)?`<button data-ov-visit="${e.id}" aria-label="${esc(t('Показать на глобусе','Show on globe')+' · '+city+' · '+t(...e.title))}">${t('На глобусе','On globe')} →</button>`:''}
+            ${history.length>1&&!ovProvisional(e)?`<button data-ov-visit="${e.id}" aria-label="${esc(t('Показать на глобусе','Show on globe')+' · '+city+' · '+t(...e.title))}">${t('На глобусе','On globe')} →</button>`:''}
           </div>`;
       }).join('')}</section>`;
   }
@@ -743,7 +777,8 @@ function ovMuseumRecord(el,w){
   ovLensShortcut(el,w.id);
   const route=sale?{origin:sale.city,destination:x?.city||v.city}:w;
   const visits=OV_EVENTS.filter(e=>e.category==='exhibition'&&e.workIds.includes(w.id));
-  const scenes=[route,...visits.filter(e=>ovOrigin(e)!==ovDestination(route)).map(e=>({origin:v.city,destination:ovOrigin(e)}))];
+  const loans=ovLoansFor(w);
+  const scenes=[route,...loans.map(e=>({origin:ovLoanPlace(e).city,destination:''})),...visits.filter(e=>ovOrigin(e)!==ovDestination(route)).map(e=>({origin:v.city,destination:ovOrigin(e)}))];
   ovScene=ovMakeGlobe($('.ov-map',el),scenes);
   ovScene?.filter([route]);
   const mapNote=$('.ov-mini p',el),caption=mapNote.textContent;
@@ -751,17 +786,33 @@ function ovMuseumRecord(el,w){
   function select(step){
     mapNote.textContent=caption;
     ovScene?.filter([route]);
-    $$('[data-ov-visit]',el).forEach(b=>b.setAttribute('aria-pressed','false'));
+    $$('[data-ov-visit],[data-ov-archive]',el).forEach(b=>b.setAttribute('aria-pressed','false'));
     $$('[data-ov-event]',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ovEvent===step)));
     $('.ov-evidence',el).textContent=step==='source'?t(...m.provenance):step==='show'&&x?[ovShowName(x),ovHall(x),ovDisplayLabel(w)].join(' · '):gap;
     ovScene?.set(route,step==='source'?sale?.city||v.city:step==='show'&&x?x.city:'');
   }
   $$('[data-ov-event]',el).forEach(b=>b.onclick=()=>select(b.dataset.ovEvent||'gap'));
+  $$('[data-ov-archive]',el).forEach(b=>b.onclick=()=>{
+    const loan=loans.find(e=>e.id===b.dataset.ovArchive);
+    if(!loan)return;
+    const city=ovLoanPlace(loan).city;
+    const point={origin:city,destination:''};
+    $$('[data-ov-visit],[data-ov-event],[data-ov-archive]',el).forEach(other=>other.setAttribute('aria-pressed',String(other===b)));
+    const label=ovLoanCity(loan);
+    const place=label===ovCity(city)?label:label+' ('+ovCity(city)+')';
+    const text=place+' · '+t(...loan.title)+' · '+ovLoanDates(loan);
+    mapNote.textContent=text;
+    $('.ov-evidence',el).textContent=text+'. '+gap;
+    ovScene?.filter([point]);
+    ovScene?.set(point,city);
+    const box=$('.ov-mini',el);
+    box.tabIndex=-1;focusEl(box);scrollToEl(box);
+  });
   $$('[data-ov-visit]',el).forEach(b=>b.onclick=()=>{
     const e=visits.find(v=>v.id===b.dataset.ovVisit);
     if(!e)return;
     const destination=ovOrigin(e),point={origin:v.city,destination};
-    $$('[data-ov-visit],[data-ov-event]',el).forEach(other=>other.setAttribute('aria-pressed',String(other===b)));
+    $$('[data-ov-visit],[data-ov-event],[data-ov-archive]',el).forEach(other=>other.setAttribute('aria-pressed',String(other===b)));
     const text=ovCity(destination)+' · '+t(...e.title)+' · '+ovPeriod(e);
     mapNote.textContent=text;
     $('.ov-evidence',el).textContent=text+'. '+gap;

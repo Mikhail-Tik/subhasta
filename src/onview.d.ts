@@ -182,3 +182,14 @@ interface OnViewPerson {
   role:OnViewText
   links:{workId:string,kind:string,relation:OnViewText,url:string,contextWorkId?:string}[]
 }
+
+/** Historical display documented by the lender. No building or current access is implied. */
+interface OnViewArchiveLoan {
+  id: string
+  receivingInstitution: 'hermitage' | 'pushkin'
+  title: OnViewText
+  from: string
+  to: string
+  /** Work ID to number in this exhibition catalogue. The lender's inventory is separate. */
+  numbers: Record<string,string>
+}

@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const source = ['data_onview.js','data_onview_museums.js','data_onview_walks.js','data_onview_foot.js','data_onview_people.js'].map(f=>fs.readFileSync(path.join(__dirname,'../src',f),'utf8')).join('\n');
-const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION_OWNERS, OV_COLLECTION, OV_EVENTS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt, ovICalLine,ovInstants,ovWalkArrivals,ovArrivalCheck,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,OV_ROLE_DECKS,ovVisitOptions,OV_PATHS,OV_LINK_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES, OV_LENSES, OV_WALKS, OV_FOOT } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION_OWNERS, OV_COLLECTION, OV_EVENTS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt,ovICalLine,ovInstants,ovWalkArrivals,ovArrivalCheck,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,OV_ROLE_DECKS,ovVisitOptions,OV_PATHS,OV_LINK_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_LENSES,OV_WALKS,OV_FOOT})',{TextEncoder});
+const { ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION_OWNERS, OV_COLLECTION, OV_EVENTS, OV_ARCHIVE_LOANS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt, ovICalLine,ovInstants,ovWalkArrivals,ovArrivalCheck,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,OV_ROLE_DECKS,ovVisitOptions,OV_PATHS,OV_LINK_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES, OV_LENSES, OV_WALKS, OV_FOOT } = vm.runInNewContext(source + '\n;({ON_VIEW, ON_VIEW_PILOT, ON_VIEW_PLACES, OV_VENUES, OV_COLLECTION_OWNERS, OV_COLLECTION, OV_EVENTS, OV_ARCHIVE_LOANS, OV_PEOPLE, OV_TIME_ZONES, ovVenueDay, ovDimensions, ovStatusAt,ovICalLine,ovInstants,ovWalkArrivals,ovArrivalCheck,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,OV_ROLE_DECKS,ovVisitOptions,OV_PATHS,OV_LINK_PATHS,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_LENSES,OV_WALKS,OV_FOOT})',{TextEncoder});
 
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s))
@@ -544,15 +544,57 @@ function validateRoles(decks=OV_ROLE_DECKS,people=OV_PEOPLE){
     }
   }
 }
+// Lender records identify individual works and institutions, not buildings.
+// The separate register test verifies every title, number and date against a quotation.
+function validateArchiveLoans(loans=OV_ARCHIVE_LOANS,works=OV_COLLECTION,events=OV_EVENTS){
+  assert(Array.isArray(loans),'invalid loan archive');
+  const workById=new Map(works.map(w=>[w.id,w]));
+  const ids=new Set([...ON_VIEW,...works,...events].map(w=>w.id));
+  const hosts=new Set(), appearances=new Map(), inventories=new Map();
+  const overlap=(a,b)=>a.from<=b.to&&b.from<=a.to;
+  const day=new Date().toISOString().slice(0,10);
+  for(const loan of loans){
+    assert(loan&&Object.keys(loan).sort().join(',')==='from,id,numbers,receivingInstitution,title,to','archive fields');
+    const {id,receivingInstitution:host,title,from,to,numbers}=loan;
+    assert(nonempty(id)&&/^[a-z0-9-]+$/.test(id)&&!ids.has(id),'duplicate or invalid archive ID');
+    ids.add(id);
+    assert(['hermitage','pushkin'].includes(host)&&Object.hasOwn(OV_COLLECTION_OWNERS,host),id+' receiving institution');
+    assert(Array.isArray(title)&&title.length===2&&title.every(nonempty),id+' bilingual archive title');
+    assert(isDay(from)&&isDay(to)&&from<=to&&to<day,id+' archive dates');
+    const key=[host,from,to,title[1]].join('/');
+    assert(!hosts.has(key),id+' duplicate archive entry');
+    hosts.add(key);
+    assert(numbers&&typeof numbers==='object'&&!Array.isArray(numbers)&&Object.keys(numbers).length,id+' missing works');
+    const seen=new Set();
+    for(const [workId,number] of Object.entries(numbers)){
+      assert(typeof number==='string'&&/^[1-9]\d*$/.test(number)&&!seen.has(number),id+' catalogue number');
+      seen.add(number);
+      const w=workById.get(workId), c=w?.collection;
+      const match=/^met-([1-9]\d*)$/.exec(workId);
+      assert(match&&c&&(c.institutionId==='met'||c.venueId==='new-york-met-fifth-avenue')&&
+        c.url==='https://www.metmuseum.org/art/collection/search/'+match[1]&&nonempty(c.inventory),id+' lender record');
+      assert(isDay(w.checked)&&w.checked>=to&&w.checked<=day,id+' archive check date');
+      assert(!inventories.has(c.inventory)||inventories.get(c.inventory)===workId,id+' duplicate lender inventory');
+      inventories.set(c.inventory,workId);
+      const prior=appearances.get(workId)||[];
+      assert(!prior.some(item=>overlap(item,loan))&&!(w.show?.from&&overlap(w.show,loan)),id+' overlapping work display');
+      prior.push(loan);
+      appearances.set(workId,prior);
+      assert(!events.some(e=>overlap(e,loan)&&(e.workIds.includes(workId)||
+        e.from===from&&e.to===to&&e.title[1]===title[1])),id+' duplicate calendar display');
+    }
+  }
+}
 if (require.main === module) {
   validatePeople();
   validateRoles();
   validatePaths();
   validateWalks();
   validateMuseums(OV_COLLECTION, OV_EVENTS, OV_VENUES);
+  validateArchiveLoans();
   validate(ON_VIEW);
   link(ON_VIEW_PILOT);
   console.log('ON VIEW · '+ON_VIEW.length+' lots, '+OV_COLLECTION.length+' collection records, '+OV_EVENTS.length+' events, '+OV_VENUES.length+' venues checked');
 }
-module.exports = {validateRoles,validateListingQuestions,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,OV_ROLE_DECKS,ovVisitOptions,validatePeople,ovICalLine,ovInstants,ovWalkArrivals,ovArrivalCheck,validatePaths,validateWalks,validateMuseums,validate,ovDimensions,ovStatusAt,ovVenueDay,
-  ...structuredClone({ON_VIEW,ON_VIEW_PILOT,ON_VIEW_PLACES,OV_VENUES,OV_COLLECTION_OWNERS,OV_COLLECTION,OV_EVENTS,OV_PEOPLE,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_PATHS,OV_LINK_PATHS,OV_LENSES,OV_WALKS,OV_FOOT})};
+module.exports = {validateArchiveLoans,validateRoles,validateListingQuestions,ovFriendPairs,ovSections,ovQuizRoute,ovConnection,ovReachable,OV_ROLE_DECKS,ovVisitOptions,validatePeople,ovICalLine,ovInstants,ovWalkArrivals,ovArrivalCheck,validatePaths,validateWalks,validateMuseums,validate,ovDimensions,ovStatusAt,ovVenueDay,
+  ...structuredClone({ON_VIEW,ON_VIEW_PILOT,ON_VIEW_PLACES,OV_VENUES,OV_COLLECTION_OWNERS,OV_COLLECTION,OV_EVENTS,OV_ARCHIVE_LOANS,OV_PEOPLE,OV_EVENT_QUESTIONS,OV_QUIZZES,OV_PATHS,OV_LINK_PATHS,OV_LENSES,OV_WALKS,OV_FOOT})};

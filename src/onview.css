@@ -679,3 +679,10 @@
  #ov-next li>div:first-child{display:flex;align-items:baseline;gap:2px 10px;flex-wrap:wrap}
  #ov-next li>div:nth-child(2){font-size:18px}
 }
+
+.ov-archive-stop strong{font:21px/1.25 var(--read)}
+.ov-archive-stop summary{cursor:pointer;min-height:44px;box-sizing:border-box;padding:12px 0;color:var(--ink);font:14px/1.45 var(--ui)}
+.ov-archive-stop details{margin-top:6px;border-top:1px solid var(--rule2)}
+.ov-archive-stop details a{display:block;min-height:44px;box-sizing:border-box;padding:10px 0;border-top:1px solid var(--rule2);font:17px/1.45 var(--read)}
+.ov-archive-stop details span{display:inline-block;min-width:48px;margin-right:6px}
+.ov-archive-stop>div{min-width:0;overflow-wrap:anywhere}

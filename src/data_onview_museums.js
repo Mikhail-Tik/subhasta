@@ -64424,3 +64424,145 @@ function ovVenueDay(city,at){
   const parts=new Intl.DateTimeFormat('en-GB',{timeZone:OV_TIME_ZONES[city],year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(at);
   return ['year','month','day'].map(k=>parts.find(p=>p.type===k)?.value).join('-');
 }
+
+// The Met records these dates in each work’s Exhibition History. The host
+// institution is known, the building is not. These are not live listings.
+/** @type {OnViewArchiveLoan[]} */
+const OV_ARCHIVE_LOANS=[
+  {
+    "id": "met-hermitage-1975",
+    "receivingInstitution": "hermitage",
+    "title": [
+      "Сто картин из Метрополитен-музея",
+      "100 Paintings from the Metropolitan Museum"
+    ],
+    "from": "1975-05-22",
+    "to": "1975-07-27",
+    "numbers": {
+      "met-437826": "4",
+      "met-435853": "9",
+      "met-436575": "29",
+      "met-437869": "33",
+      "met-436440": "41",
+      "met-437854": "45",
+      "met-437326": "48",
+      "met-435908": "49",
+      "met-435888": "51",
+      "met-436323": "52",
+      "met-438818": "55",
+      "met-437097": "62",
+      "met-436964": "63",
+      "met-436141": "66",
+      "met-437133": "67",
+      "met-437430": "70",
+      "met-437658": "75"
+    }
+  },
+  {
+    "id": "met-pushkin-1975",
+    "receivingInstitution": "pushkin",
+    "title": [
+      "Сто картин из Метрополитен-музея",
+      "100 Paintings from the Metropolitan Museum"
+    ],
+    "from": "1975-08-28",
+    "to": "1975-11-02",
+    "numbers": {
+      "met-437826": "4",
+      "met-435853": "9",
+      "met-436575": "29",
+      "met-437869": "33",
+      "met-436440": "41",
+      "met-437854": "45",
+      "met-436838": "47",
+      "met-437326": "48",
+      "met-435908": "49",
+      "met-435888": "51",
+      "met-436323": "52",
+      "met-438818": "55",
+      "met-437097": "62",
+      "met-436964": "63",
+      "met-436141": "66",
+      "met-437133": "67",
+      "met-437430": "70",
+      "met-437658": "75"
+    }
+  },
+  {
+    "id": "met-hermitage-1988",
+    "receivingInstitution": "hermitage",
+    "title": [
+      "От Делакруа до Матисса",
+      "From Delacroix to Matisse"
+    ],
+    "from": "1988-03-15",
+    "to": "1988-05-10",
+    "numbers": {
+      "met-436095": "3",
+      "met-436002": "10",
+      "met-436947": "14",
+      "met-437430": "23",
+      "met-437299": "24",
+      "met-435868": "35",
+      "met-436528": "43"
+    }
+  },
+  {
+    "id": "met-pushkin-1988",
+    "receivingInstitution": "pushkin",
+    "title": [
+      "От Делакруа до Матисса",
+      "From Delacroix to Matisse"
+    ],
+    "from": "1988-06-10",
+    "to": "1988-07-30",
+    "numbers": {
+      "met-436095": "3",
+      "met-436002": "10",
+      "met-436947": "14",
+      "met-437430": "23",
+      "met-437299": "24",
+      "met-435868": "35",
+      "met-436528": "43"
+    }
+  },
+  {
+    "id": "met-pushkin-1989",
+    "receivingInstitution": "pushkin",
+    "title": [
+      "Гоген",
+      "Gauguin"
+    ],
+    "from": "1989-05-20",
+    "to": "1989-07-20",
+    "numbers": {
+      "met-438821": "22"
+    }
+  },
+  {
+    "id": "met-hermitage-gauguin-1989",
+    "receivingInstitution": "hermitage",
+    "title": [
+      "Гоген",
+      "Gauguin"
+    ],
+    "from": "1989-07-30",
+    "to": "1989-10-04",
+    "numbers": {
+      "met-438821": "22"
+    }
+  },
+  {
+    "id": "met-hermitage-western-1989",
+    "receivingInstitution": "hermitage",
+    "title": [
+      "Шедевры западноевропейской живописи XVI–XX веков из музеев стран Европы и США",
+      "Masterpieces of Western European Painting of the XVIth–XXth Centuries from the Museums of the European Countries and USA"
+    ],
+    "from": "1989-10-02",
+    "to": "1990-01-31",
+    "numbers": {
+      "met-435739": "18"
+    }
+  }
+];

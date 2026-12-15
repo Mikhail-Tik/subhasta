@@ -258,7 +258,8 @@ function ovIndex(w){
   const cached=ovTerms.get(w);
   if(cached)return cached;
   const text=norm([w.artist,w.artistRu,w.title,w.titleRu,w.year,w.yearRu,...w.medium,w.sale?.lot,w.collection?.historicSale?.lot,w.show?.venue,w.show?.title,w.show?.titleRu,
-      w.collection?.inventory,...(w.collection?[...ovCollectionOwner(w.collection).name,...w.collection.provenance]:[])].join(' '));
+      w.collection?.inventory,...ovLoansFor(w).flatMap(e=>[...e.title,...ovLoanPlace(e).name,e.from.slice(0,4),
+        ovLoanPlace(e).city==='Saint Petersburg'?'Ленинград Leningrad':'Москва Moscow']),...(w.collection?[...ovCollectionOwner(w.collection).name,...w.collection.provenance]:[])].join(' '));
   ovTerms.set(w,text);return text;
 }
 // Retain rows only for the lifetime of this list. Each search applies a
