@@ -44128,6 +44128,746 @@ const OV_COLLECTION=[
       ]
     },
     "yearRu": "около 1436–1438"
+  },
+  {
+    "id": "ru-bakst-menton",
+    "artist": "Léon Bakst",
+    "artistRu": "Лев Бакст",
+    "title": "View of Menton from the Russian Cemetery",
+    "titleRu": "Вид на город с русского кладбища в Ментоне",
+    "year": "1903",
+    "size": "6.8 × 13.3 cm",
+    "medium": [
+      "Бумага, акварель, графитный карандаш",
+      "watercolour and graphite pencil on paper"
+    ],
+    "collection": {
+      "institutionId": "tretyakov",
+      "inventory": "Р-2660",
+      "url": "https://my.tretyakov.ru/app/masterpiece/20284",
+      "provenance": [
+        "По музейной статье, акварель завещала галерее Марина Гриценко. Дата поступления в карточке не указана.",
+        "The catalogue essay names Marina Gritsenko as the person who bequeathed the watercolour to the gallery. The entry gives no accession date."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В феврале 1903 года Любовь Гриценко поехала с дочерью Мариной в Ментону. Бакст приехал в конце марта, чтобы написать портрет Любови. Небольшой вид города сохранила её дочь.",
+      "Lyubov Gritsenko travelled to Menton with her daughter Marina in February 1903. Bakst arrived in late March to paint Lyubov’s portrait. Marina kept this small view of the town."
+    ],
+    "checked": "2026-12-15",
+    "sizeEvidence": "unit-unprinted",
+    "comparisonUrl": "https://my.tretyakov.ru/app/masterpiece/20400"
+  },
+  {
+    "id": "ru-ugryumov-yan",
+    "artist": "Grigory Ugryumov",
+    "artistRu": "Григорий Угрюмов",
+    "title": "Testing Yan Usmar's Strength",
+    "titleRu": "Испытание силы Яна Усмаря",
+    "year": "1796 (1797?)",
+    "size": "283 × 404 cm",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-5052",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/18_19/zh-5052/index.php",
+      "provenance": [
+        "В 1923 году картина поступила из Академии художеств.",
+        "The painting came from the Academy of Arts in 1923."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В 1795 году Академия задала сюжет испытания силы. В поле даты картины музей приводит 1796 год и допускает 1797-й.",
+      "The Academy set the trial of strength as a subject in 1795. The catalogue dates the painting to 1796, possibly 1797."
+    ],
+    "checked": "2026-12-15",
+    "sizeEvidence": "unit-unprinted"
+  },
+  {
+    "id": "ru-fedotov-major-rm",
+    "artist": "Pavel Fedotov",
+    "artistRu": "Павел Федотов",
+    "title": "The Major Makes a Proposal (Inspecting a Bride in a Merchant’s House)",
+    "titleRu": "Сватовство майора (Смотрины в купеческом доме)",
+    "year": "c. 1851",
+    "size": "56 × 76 cm",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-4521",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/zh_4521/index.php",
+      "provenance": [
+        "В 1897 году работа поступила из Александровского дворца в Царском Селе. Среди прежних владельцев музей называет В. А. Кокорева.",
+        "Received in 1897 from the Alexander Palace at Tsarskoye Selo. The museum names V. A. Kokorev as an earlier owner."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В Третьяковской галерее хранится версия 1848 года под номером 5210. Сравните её с этой работой по размерам и второй части названия.",
+      "The Tretyakov Gallery lists the 1848 version as no. 5210. Compare its dimensions and the second part of the Russian Museum title."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "Около 1851",
+    "sizeEvidence": "unit-unprinted",
+    "comparisonUrl": "https://my.tretyakov.ru/app/masterpiece/8451"
+  },
+  {
+    "id": "ru-aivazovsky-moon-1849",
+    "artist": "Ivan Aivazovsky",
+    "artistRu": "Иван Айвазовский",
+    "title": "Moonlit Night",
+    "titleRu": "Лунная ночь",
+    "year": "1849",
+    "size": "123 × 192 cm",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-1788",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/zh_1788/index.php",
+      "provenance": [
+        "В 1913 году картина поступила от Е. А. Евреиновой из Санкт-Петербурга.",
+        "The painting came from E. A. Evreinova in Saint Petersburg in 1913."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Вид на крымское побережье близ Феодосии — предположение автора музейной статьи. В названии место не указано.",
+      "The catalogue suggests a view of the Crimean coast near Feodosia. The title gives no location."
+    ],
+    "checked": "2026-12-15",
+    "sizeEvidence": "unit-unprinted",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_6079/index.php"
+  },
+  {
+    "id": "ru-aivazovsky-shoreline",
+    "artist": "Ivan Aivazovsky",
+    "artistRu": "Иван Айвазовский",
+    "title": "Shoreline",
+    "titleRu": "Морской берег",
+    "year": "1851",
+    "size": "83 × 118.5 cm",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-6080",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_6080/index.php",
+      "provenance": [
+        "В 1929 году картина поступила из ГАИМК в Ленинграде. Ранее она входила в собрание великого князя Константина Константиновича в Мраморном дворце.",
+        "The museum received the painting from GAIMK in Leningrad in 1929. It had belonged to Grand Duke Konstantin Konstantinovich’s collection at the Marble Palace."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Сравните два морских вида 1851 года. У «Морского берега» номер Ж-6080, у более широкой «Бури» — Ж-7849.",
+      "Compare two seascapes from 1851. Shoreline is Ж-6080. The wider canvas, Storm, is Ж-7849."
+    ],
+    "checked": "2026-12-15",
+    "sizeEvidence": "unit-unprinted",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_7849/index.php"
+  },
+  {
+    "id": "ru-aivazovsky-storm-1851",
+    "artist": "Ivan Aivazovsky",
+    "artistRu": "Иван Айвазовский",
+    "title": "Storm",
+    "titleRu": "Буря",
+    "year": "1851",
+    "size": "112 × 183.3 cm",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-7849",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_7849/index.php",
+      "provenance": [
+        "В 1963 году картина поступила через финансовый отдел Октябрьского района Ленинграда. Предыдущее собрание неизвестно.",
+        "The painting entered the museum in 1963 through the Finance Department of the Oktyabrsky District of Leningrad. The earlier collection is unknown."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Музей осторожно связывает точность изображения судна с работой Айвазовского для Главного морского штаба. В статье упомянута и другая картина того же года — «Сигнал бури».",
+      "The museum suggests that Aivazovsky’s work for the naval staff may explain his precise rendering of the ship. It also mentions a different painting of the same year, Storm Signal."
+    ],
+    "checked": "2026-12-15",
+    "sizeEvidence": "unit-unprinted",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_6080/index.php"
+  },
+  {
+    "id": "ru-aivazovsky-kaznacheyev",
+    "artist": "Ivan Aivazovsky",
+    "artistRu": "Иван Айвазовский",
+    "title": "Portrait of Senator Alexander Kaznacheyev, Governor and Marshal of the Nobility of Tauride Province",
+    "titleRu": "Портрет А. И. Казначеева",
+    "year": "1848",
+    "size": "116.5 × 81.5 cm",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-1778",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_1778/index.php",
+      "provenance": [
+        "В 1923 году портрет поступил из МАХ. В этой записи музей даёт название учреждения сокращённо.",
+        "The portrait came from an institution identified in the Russian record by the initials МАХ in 1923."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В музейном описании портрет Александра Казначеева назван первым опытом Айвазовского в этом жанре.",
+      "The catalogue describes Alexander Kaznacheyev’s portrait as Aivazovsky’s first venture into portraiture."
+    ],
+    "checked": "2026-12-15",
+    "sizeEvidence": "unit-unprinted"
+  },
+  {
+    "id": "ru-aivazovsky-moon-sea",
+    "artist": "Ivan Aivazovsky",
+    "artistRu": "Иван Айвазовский",
+    "title": "Moonlit Night by the Sea",
+    "titleRu": "Лунная ночь на берегу моря",
+    "year": "1852",
+    "size": "121 × 188 cm",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-6079",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_6079/index.php",
+      "provenance": [
+        "Картина поступила в 1931 году из неизвестного собрания. После названия Ленинграда в записи стоит вопросительный знак.",
+        "Received in 1931 from an unidentified collection. The museum places a question mark after Leningrad."
+      ]
+    },
+    "show": null,
+    "note": [
+      "У этой картины 1852 года в названии прямо упомянуто море. В том же собрании есть «Лунная ночь» 1849 года, Ж-1788.",
+      "The title of this 1852 painting explicitly mentions the sea. The museum also owns Moonlit Night of 1849, Ж-1788."
+    ],
+    "checked": "2026-12-15",
+    "sizeEvidence": "unit-unprinted",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/zh_1788/index.php"
+  },
+  {
+    "id": "ru-aivazovsky-ship-1852",
+    "artist": "Ivan Aivazovsky",
+    "artistRu": "Иван Айвазовский",
+    "title": "Ship with 26 Cannons by the Shoreline",
+    "titleRu": "Двадцатишестипушечный корабль в виду берега",
+    "year": "1852",
+    "size": "95 × 141 cm",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-6746",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_6746/index.php",
+      "provenance": [
+        "В 1958 году полотно поступило из бывшего Естественнонаучного института имени П. Ф. Лесгафта в Ленинграде.",
+        "The painting came from the former P. F. Lesgaft Institute of Natural Sciences in Leningrad in 1958."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Число в заглавии помогает отличить этот вид от других приморских пейзажей. Заказ Главного морского штаба в статье назван предположительно.",
+      "The number in the title helps distinguish this scene from other coastal views. The catalogue suggests a possible commission from the naval staff."
+    ],
+    "checked": "2026-12-15",
+    "sizeEvidence": "unit-unprinted"
+  },
+  {
+    "id": "ru-ge-italian-woman",
+    "artist": "Nikolai Ge",
+    "artistRu": "Николай Ге",
+    "title": "Portrait of an Unknown Woman (Italian Woman)",
+    "titleRu": "Портрет неизвестной (Итальянка)",
+    "year": "1868",
+    "size": "55 × 43 cm",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-1129",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-1129/index.php",
+      "provenance": [
+        "Портрет поступил от М. С. Ростовцевой в конце 1920-х годов.",
+        "The museum received the portrait from M. S. Rostovtseva in the late 1920s."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Ростовцева названа в строке поступления. Имя изображённой женщины остаётся неизвестным.",
+      "Rostovtseva appears in the accession record. The sitter’s name remains unknown."
+    ],
+    "checked": "2026-12-15",
+    "sizeEvidence": "unit-unprinted"
+  },
+  {
+    "id": "ru-malevich-female-torso",
+    "artist": "Kazimir Malevich",
+    "artistRu": "Казимир Малевич",
+    "title": "Female Torso",
+    "titleRu": "Женский торс",
+    "year": "1928–1929",
+    "size": "58 × 48 cm",
+    "medium": [
+      "Фанера, масло",
+      "oil on plywood"
+    ],
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-9467",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_9467/index.php",
+      "provenance": [
+        "В 1936 году работа поступила от наследников художника в Ленинграде. Каталог также отмечает передачу в 1977 году с упоминанием МК СССР.",
+        "The work came from the artist’s heirs in Leningrad in 1936. The record also mentions the USSR Ministry of Culture in connection with a transfer in 1977."
+      ]
+    },
+    "show": null,
+    "note": [
+      "В записи о «Женском торсе» музей приводит слово Малевича «полуобразы». Фигура написана маслом на фанере.",
+      "The museum quotes Malevich’s term “half-images” when discussing Female Torso. The artist painted the figure in oil on plywood."
+    ],
+    "checked": "2026-12-15",
+    "sizeEvidence": "unit-unprinted"
+  },
+  {
+    "id": "ru-malevich-harvest",
+    "artist": "Kazimir Malevich",
+    "artistRu": "Казимир Малевич",
+    "title": "At Harvesting (Marfa and Vanka)",
+    "titleRu": "На жатву (Марфа и Ванька)",
+    "year": "1928–1929",
+    "size": "82 × 61 cm",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-9492",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_9492/index.php",
+      "provenance": [
+        "В 1936 году работа поступила от наследников художника в Ленинграде. В записи о передаче 1977 года упомянуто МК СССР.",
+        "The work came from the artist’s heirs in Leningrad in 1936. The 1977 transfer entry mentions the USSR Ministry of Culture."
+      ]
+    },
+    "show": null,
+    "note": [
+      "Марфа и Ванька названы в скобках. «Крестьянин в поле» того же периода написан на фанере, а здесь основой служит холст.",
+      "The title names Marfa and Vanka in parentheses. This painting is on canvas, while Peasant in a Field from the same period is on plywood."
+    ],
+    "checked": "2026-12-15",
+    "sizeEvidence": "unit-unprinted",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_9479/index.php"
+  },
+  {
+    "id": "ru-malevich-peasant-field",
+    "artist": "Kazimir Malevich",
+    "artistRu": "Казимир Малевич",
+    "title": "Peasant in a Field",
+    "titleRu": "Крестьянин в поле",
+    "year": "1928–1929",
+    "size": "71 × 44 cm",
+    "medium": [
+      "Фанера, масло",
+      "oil on plywood"
+    ],
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-9479",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_9479/index.php",
+      "provenance": [
+        "В 1936 году работа поступила от наследников в Ленинграде. В записи о передаче 1977 года упомянуто МК СССР.",
+        "The work came from the heirs in Leningrad in 1936. The 1977 transfer entry mentions the USSR Ministry of Culture."
+      ]
+    },
+    "show": null,
+    "note": [
+      "У «Крестьянина в поле» и «Женского торса» одна датировка и одна основа. По высоте их различить проще — в каталоге указаны 71 и 58 соответственно.",
+      "Peasant in a Field and Female Torso share the same date range and support. Their recorded heights distinguish them, 71 and 58 respectively."
+    ],
+    "checked": "2026-12-15",
+    "sizeEvidence": "unit-unprinted",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_9492/index.php"
+  },
+  {
+    "id": "ru-eriksen-catherine-attributed",
+    "artist": "Attributed to Vigilius Eriksen",
+    "artistRu": "Вигилиус Эриксен (?)",
+    "title": "Portrait of Empress Catherine II",
+    "titleRu": "Портрет императрицы Екатерины II",
+    "year": "1760s",
+    "size": "55.5 × 45 cm",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-5381",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/eriksen_v._._portret_imperatrici_ekaterini_ii._1760-e._zh-5381/index.php",
+      "provenance": [
+        "Русский музей, инв. Ж-5381. В карточке нет сведений о поступлении.",
+        "Russian Museum, inv. Ж-5381. The catalogue entry gives no accession details."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Catherine the Great at Home and Abroad",
+      "titleRu": "Екатерина Великая в стране и мире",
+      "url": "https://rusmuseum.ru/exhibitions/archive/catherine-the-great-in-the-country-and-the-world/",
+      "from": "2018-02-15",
+      "to": "2018-05-28",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/eriksen_v._._portret_imperatrici_ekaterini_ii._1760-e._zh-5381/index.php"
+    },
+    "note": [
+      "Атрибуция Эриксену дана с вопросительным знаком в каталоге и на этикетке зала 5. Второй портрет императрицы в подборке выполнен на картоне, этот — на холсте.",
+      "The catalogue and the Room 5 label both question the attribution to Eriksen. This portrait is on canvas. The other portrait of the empress in this selection is on cardboard."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "1760-е"
+  },
+  {
+    "id": "ru-lampi-catherine-4561",
+    "artist": "Johann Baptist Lampi the Elder",
+    "artistRu": "Иоганн Баптист Лампи Старший",
+    "title": "Portrait of Empress Catherine II",
+    "titleRu": "Портрет императрицы Екатерины II",
+    "year": "1793 (1794?)",
+    "size": "42.5 × 33 cm",
+    "medium": [
+      "Картон, масло",
+      "oil on cardboard"
+    ],
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-4561",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/lampi_starshiy_i._portret_imperatrici_ekaterini_ii._1793_4._zh-4561/index.php",
+      "provenance": [
+        "Русский музей, инв. Ж-4561. В карточке нет сведений о поступлении.",
+        "Russian Museum, inv. Ж-4561. The catalogue entry gives no accession details."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Catherine the Great at Home and Abroad",
+      "titleRu": "Екатерина Великая в стране и мире",
+      "url": "https://rusmuseum.ru/exhibitions/archive/catherine-the-great-in-the-country-and-the-world/",
+      "from": "2018-02-15",
+      "to": "2018-05-28",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/lampi_starshiy_i._portret_imperatrici_ekaterini_ii._1793_4._zh-4561/index.php"
+    },
+    "note": [
+      "В зале 5 показывали вариант на картоне, Ж-4561. В том же музее есть одноимённый портрет на холсте, Ж-4564. Для обоих оставлен выбор между 1793 и 1794 годами.",
+      "Room 5 featured the version on cardboard, Ж-4561. The same museum has another portrait on canvas, Ж-4564. The museum gives 1793 or possibly 1794 for both."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "1793 (4?)",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/lampi_starshiy_i._portret_imperatrici_ekaterini_ii._1793_4._zh-4564/index.php"
+  },
+  {
+    "id": "ru-grooth-peter",
+    "artist": "Georg Christoph Grooth",
+    "artistRu": "Георг Христоф Гроот",
+    "title": "Portrait of Grand Duke Pyotr Fyodorovich",
+    "titleRu": "Портрет великого князя Петра Федоровича",
+    "year": "1740s (?)",
+    "size": "91 × 74 cm",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-5342",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/groot_g.-k._portret_velikogo_knyazya_petra_fedorovicha._1740-e_._zh-5342/index.php",
+      "provenance": [
+        "Русский музей, инв. Ж-5342. В карточке нет сведений о поступлении.",
+        "Russian Museum, inv. Ж-5342. The catalogue entry gives no accession details."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Catherine the Great at Home and Abroad",
+      "titleRu": "Екатерина Великая в стране и мире",
+      "url": "https://rusmuseum.ru/exhibitions/archive/catherine-the-great-in-the-country-and-the-world/",
+      "from": "2018-02-15",
+      "to": "2018-05-28",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/groot_g.-k._portret_velikogo_knyazya_petra_fedorovicha._1740-e_._zh-5342/index.php"
+    },
+    "note": [
+      "На этикетке зала 2 будущий император Пётр III назван великим князем Петром Фёдоровичем. Датировка 1740-ми годами дана под вопросом.",
+      "The Room 2 label names the future Emperor Peter III as Grand Duke Pyotr Fyodorovich. The museum marks the dating to the 1740s as tentative."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "1740-е (?)"
+  },
+  {
+    "id": "ru-argunov-greig",
+    "artist": "Ivan Argunov",
+    "artistRu": "Иван Аргунов",
+    "title": "Portrait of Rear Admiral Samuel Greig",
+    "titleRu": "Портрет контр-адмирала С. К. Грейга",
+    "year": "1772 (1773?)",
+    "size": "135 × 98 cm",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "rusmuseum",
+      "inventory": "Ж-6295",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/argunov_i.p._portret_admirala_s.k._greyga._1772_3._zh-6295/index.php",
+      "provenance": [
+        "Русский музей, инв. Ж-6295. В карточке нет сведений о поступлении.",
+        "Russian Museum, inv. Ж-6295. The catalogue entry gives no accession details."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Catherine the Great at Home and Abroad",
+      "titleRu": "Екатерина Великая в стране и мире",
+      "url": "https://rusmuseum.ru/exhibitions/archive/catherine-the-great-in-the-country-and-the-world/",
+      "from": "2018-02-15",
+      "to": "2018-05-28",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/argunov_i.p._portret_admirala_s.k._greyga._1772_3._zh-6295/index.php"
+    },
+    "note": [
+      "В зале 7 были портреты Грейга и Сенявина. У работы Аргунова номер Ж-6295. Музей приводит 1772 год и допускает 1773-й.",
+      "Room 7 included portraits of Greig and Senyavin. Argunov’s work is Ж-6295. The museum gives 1772 and allows for 1773."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "1772 (3?)",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/argunov_i.p._portret_ekaterini_ii._1762._zh-14/index.php"
+  },
+  {
+    "id": "ru-bloemaert-elijah",
+    "artist": "Abraham Bloemaert",
+    "artistRu": "Абрахам Блумарт",
+    "title": "Landscape with the Prophet Elijah in the Desert",
+    "titleRu": "Пейзаж с пророком Илиёй в пустыне",
+    "year": "second decade of the 17th century",
+    "size": "72 × 97 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "6802",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=27",
+      "provenance": [
+        "До 1797 года картина поступила в Эрмитаж. В 1931 году она вернулась из Павловского дворца-музея.",
+        "The painting entered the Hermitage before 1797. It returned in 1931 from the Pavlovsk Palace Museum."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=27",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "В документе о торгах 1616 года упомянут такой же сюжет. Каталог не устанавливает тождество двух картин. Датировка опирается на сравнение с гравюрами.",
+      "A record of a 1616 sale mentions the same subject. The catalogue leaves the identification open and uses engravings to help date this landscape."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "второе десятилетие XVII века"
+  },
+  {
+    "id": "ru-hals-glove",
+    "artist": "Frans Hals",
+    "artistRu": "Франс Халс",
+    "title": "A Young Man Holding a Glove",
+    "titleRu": "Молодой человек с перчаткой",
+    "year": "1640s, dates vary",
+    "size": "80 × 66.5 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "982",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=46",
+      "provenance": [
+        "Картина поступила в Эрмитаж из берлинского собрания Гоцковского в 1764 году.",
+        "The Hermitage acquired the work in 1764 from the Gotskovsky collection in Berlin."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=46",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Боде датировал портрет 1640-ми, Слайв — приблизительно 1640 годом, Валентинер — 1645-м, Хофстеде де Грот — 1647-м. Каталог отмечает полосы холста, добавленные по бокам и сверху.",
+      "Bode suggested the 1640s, Slive about 1640, Valentiner 1645 and Hofstede de Groot 1647. The catalogue notes strips added to the sides and upper edge."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "1640-е, датировки расходятся"
+  },
+  {
+    "id": "ru-metsu-doctor",
+    "artist": "Gabriel Metsu",
+    "artistRu": "Габриел Метсю",
+    "title": "The Doctor’s Visit",
+    "titleRu": "Визит врача",
+    "year": "probably 1660s",
+    "size": "61 × 48 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "919",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=59",
+      "provenance": [
+        "Эрмитаж приобрёл картину в 1767 году на распродаже собрания Жана де Жюльена в Париже. Номер лота и цена в этой записи не названы.",
+        "The Hermitage acquired the painting at the 1767 sale of Jean de Julienne’s collection in Paris. The entry gives no lot number or price."
+      ],
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=62"
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=59",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Подпись G Metsu находится над дверью слева. Каталог передаёт мнение большинства исследователей о дате и сопоставляет врача с комическим персонажем театра масок.",
+      "The signature G Metsu is above the door at left. The catalogue reports the majority view on the date and compares the doctor with a comic figure in commedia dell’arte."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "вероятно, 1660-е"
+  },
+  {
+    "id": "ru-ruisdael-marsh",
+    "artist": "Jacob van Ruisdael",
+    "artistRu": "Якоб ван Рёйсдал",
+    "title": "The Marsh",
+    "titleRu": "Болото",
+    "year": "1660–1670 or 1665–1669",
+    "size": "72.5 × 99 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "934",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=87",
+      "provenance": [
+        "Картина поступила в Эрмитаж между 1763 и 1774 годами.",
+        "The Hermitage acquired the painting between 1763 and 1774."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=87",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "По Ваагену пейзаж создан между 1660 и 1670 годами. Розенберг предложил более узкий интервал, 1665–1669. Слева внизу сохранилась часть подписи.",
+      "Waagen dated the landscape to 1660–70. Rosenberg proposed a narrower range of 1665–69. Part of the signature survives at lower left."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "1660–1670 или 1665–1669"
+  },
+  {
+    "id": "ru-van-dyck-self",
+    "artist": "Anthony van Dyck",
+    "artistRu": "Антонис ван Дейк",
+    "title": "Self-portrait",
+    "titleRu": "Автопортрет",
+    "year": "no earlier than the late 1620s or early 1630s",
+    "size": "116.5 × 93.5 cm",
+    "medium": [
+      "холст, масло",
+      "oil on canvas"
+    ],
+    "collection": {
+      "institutionId": "hermitage",
+      "inventory": "548",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=109",
+      "provenance": [
+        "Эрмитаж приобрёл портрет в 1772 году из парижского собрания Кроза.",
+        "The Hermitage acquired the portrait in 1772 from the Crozat collection in Paris."
+      ]
+    },
+    "show": {
+      "title": "Dutch and Flemish Paintings from the Hermitage",
+      "city": "New York",
+      "venueId": "new-york-met-fifth-avenue",
+      "venue": "The Met Fifth Avenue",
+      "from": "1988-03-26",
+      "to": "1988-06-05",
+      "url": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=109",
+      "extraUrl": "https://cdn.sanity.io/files/cctd4ker/production/491977ded92dd72a2bc5f620b8142ef107627ee6.pdf#page=5",
+      "titleRu": "Голландская и фламандская живопись из Эрмитажа"
+    },
+    "note": [
+      "Каталог считает эрмитажный автопортрет наиболее поздней из трёх версий. Две другие находятся в Мюнхене и Нью-Йорке. Для этой версии указан лишь нижний предел датировки.",
+      "The catalogue identifies the Hermitage portrait as the latest of three versions. The others are in Munich and New York. The entry gives an earliest possible date for this version."
+    ],
+    "checked": "2026-12-15",
+    "yearRu": "не ранее конца 1620-х или начала 1630-х"
   }
 ];
 /** @type {OnViewEvent[]} */
@@ -45101,7 +45841,12 @@ const OV_EVENTS=[
       "ru-rubens-arch-ferdinand",
       "ru-rubens-arch-hercules",
       "ru-snyders-fruit",
-      "ru-sweerts-young-man"
+      "ru-sweerts-young-man",
+      "ru-bloemaert-elijah",
+      "ru-hals-glove",
+      "ru-metsu-doctor",
+      "ru-ruisdael-marsh",
+      "ru-van-dyck-self"
     ],
     "checked": "2026-12-15",
     "scalePair": [
@@ -57109,7 +57854,11 @@ const OV_EVENTS=[
       "ru-voille-vorontsov",
       "ru-fontebasso-catherine-accession",
       "ru-belsky-gatchina-gates",
-      "ru-rokotov-senyavin"
+      "ru-rokotov-senyavin",
+      "ru-eriksen-catherine-attributed",
+      "ru-lampi-catherine-4561",
+      "ru-grooth-peter",
+      "ru-argunov-greig"
     ],
     "checked": "2026-12-15",
     "from": "2018-02-15",
