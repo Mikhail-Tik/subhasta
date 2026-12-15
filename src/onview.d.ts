@@ -55,7 +55,7 @@ interface OnViewIdentity {
 }
 
 // Narrow interface to the host IIFE. The page supplies these before rendering ON VIEW.
-declare const L10N: {lang: 'ru' | 'en'}
+declare const L10N: {lang: 'ru' | 'en', obs?:MutationObserver|null, raf?:number, queued?:Set<Node>}
 declare const NOW: string
 declare function esc(value: unknown): string
 declare function norm(value: unknown): string

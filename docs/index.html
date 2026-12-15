@@ -91946,6 +91946,36 @@ function ovRows(list,items,render,empty){
     }
   }
 }
+// A direct visit with Russian selected starts while the shell is fetching
+// its language pack. The map, filters and complete search index stay live.
+// Avoid parsing an offscreen English list just before its Russian replacement.
+/** @param {HTMLElement} list @param {()=>void} render */
+function ovBootRows(list,render){
+  if(!('busy' in L10N&&L10N.busy)||document.body.classList.contains('booted')||
+      typeof IntersectionObserver==='undefined'){
+    render();return;
+  }
+  list.setAttribute('aria-busy','true');
+  list.innerHTML='<li class="ov-empty">Loading works…</li>';
+  const visible=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))ready();});
+  const started=performance.now();
+  let timer=0;
+  function ready(){
+    clearTimeout(timer);visible.disconnect();
+    window.removeEventListener('keydown',ready,true);
+    if(!list.isConnected||!list.hasAttribute('aria-busy'))return;
+    list.removeAttribute('aria-busy');
+    render();
+    if(ovState.pick)$('#ov-'+ovState.pick.id,list)?.classList.add('selected');
+  }
+  function check(){
+    if(!list.isConnected||!list.hasAttribute('aria-busy')||!('busy' in L10N&&L10N.busy)||performance.now()-started>=1200)ready();
+    else timer=window.setTimeout(check,80);
+  }
+  visible.observe(list);
+  window.addEventListener('keydown',ready,true);
+  check();
+}
 /** @param {boolean} [fromMap] */
 function ovResults(fromMap=false){
   ovRefreshDays();
@@ -91962,8 +91992,10 @@ function ovResults(fromMap=false){
   ovScene?.filter(matches,status==='current');
   $$('.ov-pills button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ovFilter===(pilot?'pilot':status))));
   $('#ov-count').textContent=ovText('Работ','Works')+' · '+ovVisible.length+' / '+ovAll.length;
-  ovRows($('#ov-list'),ovVisible,ovRow,`<li class="ov-empty">${ovText('Нет работ с такими условиями. Измените поиск или сбросьте фильтры.',
-    'No works match. Change your search or reset the filters.')}</li>`);
+  const list=$('#ov-list');
+  list.removeAttribute('aria-busy');
+  ovBootRows(list,()=>ovRows(list,ovVisible,ovRow,`<li class="ov-empty">${ovText('Нет работ с такими условиями. Измените поиск или сбросьте фильтры.',
+    'No works match. Change your search or reset the filters.')}</li>`));
   ovPick(ovVisible.find(w=>w===ovState.pick)||ovVisible[0],fromMap);
 }
 /** @param {HTMLElement} el */
@@ -92137,6 +92169,13 @@ function ovRecord(el,w){
   ovEvents(el,w);
 }
 function renderOnView(){
+  // An immediate return to EN can leave a translation frame queued after
+  // the observer was disconnected. Only discard the defunct RU pass.
+  if(L10N.lang==='en'&&L10N.obs===null&&L10N.raf){
+    cancelAnimationFrame(L10N.raf);
+    L10N.raf=0;
+    L10N.queued?.clear();
+  }
   ovField.stop?.();
   ovRefreshDays();
   ovScene?.destroy();ovScene=undefined;
