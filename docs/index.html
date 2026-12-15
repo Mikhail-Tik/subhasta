@@ -62061,12 +62061,16 @@ function ovBindLayers(el){
     if(ovField.active){
       const city=ovSlugs[ovField.city];
       if(ovField.eventId&&calendar){location.hash='onview/events/'+ovField.eventId;return;}
-      if(ovField.eventId&&b.dataset.ovLayer==='2'){
-        const p=ovStart(ovField.target+'~'+ovField.eventId);
-        location.hash='onview/walk/'+ovEncode({...p,lensId:ovField.lensId});return;
+      if(b.dataset.ovLayer==='2'){
+        if(ovField.route){
+          location.hash=(ovField.guest?'onview/join/':'onview/walk/')+ovEncode(ovField.route);
+        }else{
+          const id=ovField.target||OV_VENUES.find(v=>v.city===ovField.city)?.venueId||'volkhonka';
+          location.hash='onview/walk/'+ovEncode(ovFieldPlan(id));
+        }
+        return;
       }
-      location.hash=b.dataset.ovLayer==='2'?(ovField.route?(ovField.guest?'onview/join/':'onview/walk/')+ovEncode(ovField.route):'onview/plan/'+(ovField.target||OV_VENUES.find(v=>v.city===ovField.city)?.venueId)):
-        calendar?'onview/events/'+city:ovRussia.includes(ovField.city)?'onview/russia/'+city:ovAllCities.includes(ovField.city)?'onview/city/'+city:'onview';
+      location.hash=calendar?'onview/events/'+city:ovRussia.includes(ovField.city)?'onview/russia/'+city:ovAllCities.includes(ovField.city)?'onview/city/'+city:'onview';
       return;
     }
     if(b.dataset.ovLayer==='2'){
@@ -63844,6 +63848,10 @@ function ovEventLens(e){
   const lens=ovThrough(v,'art')?'art':v.lensIds?.[0]||'history';
   return 'onview/lens/'+ovSlugs[v.city]+'/'+lens+'/'+v.venueId+'/event/'+e.id;
 }
+/** @param {string} id */
+function ovFieldPlan(id){
+  return {...ovStart(id+'~'+(ovField.eventId||'')),lensId:ovField.lensId};
+}
 function ovFieldHash(){
   const s=ovField;
   return 'onview/lens/'+ovSlugs[s.city]+'/'+s.lensId+'/'+s.target+(s.route?'/'+ovEncode(s.route)+(s.guest?'/guest':''):s.eventId?'/event/'+s.eventId:'');
@@ -64087,7 +64095,7 @@ function ovFieldView(el){
       $('#ol-all',el).onclick=()=>changeLens('history');
       return;
     }
-    const p=s.route||{...ovStart(v.venueId+'~'+(s.eventId||'')),lensId:s.lensId};
+    const p=s.route||ovFieldPlan(v.venueId);
     const bridge=ovBridge({...p,lensId:s.lensId},v.venueId);
     panel.innerHTML=`<article data-venue-id="${bridge.venueId}" data-route-id="${bridge.routeId}" data-lens-id="${bridge.lensId}" data-lat="${bridge.lat}" data-lon="${bridge.lon}">
       <div class="ow-row"><span>${esc(ovCity(v.city))}</span><span>${bridge.lat.toFixed(5)}° · ${bridge.lon.toFixed(5)}°</span></div>
@@ -64159,11 +64167,15 @@ function ovFieldView(el){
   // Revoke late permission results as well as active tracks. The host hides
   // rather than unmounts inactive views, including on browser Back.
   const available=()=>alive&&!document.hidden&&el.classList.contains('on')&&s.active;
-  let geoEpoch=0,compassEpoch=0;
+  let geoEpoch=0,compassEpoch=0,located=false;
+  /** Only reorder real movements or a materially better fix. Small GPS
+   * changes must not pull a focused control away from a visitor.
+   * @type {{position:OvPosition,accuracy:number}|undefined} */
+  let ranked;
   function stopGeo(){
     geoEpoch++;
     if(watch!==-1)navigator.geolocation.clearWatch(watch);
-    watch=-1;accuracy=0;origin=site();pressed(geo,false);
+    watch=-1;accuracy=0;located=false;ranked=undefined;origin=site();pressed(geo,false);
   }
   function rejectGeo(){
     stopGeo();notice.textContent=t('Позиция недоступна. Включена симуляция.','Location unavailable. Using simulation.');populate();
@@ -64177,25 +64189,38 @@ function ovFieldView(el){
       pressed(geo,true);
       watch=navigator.geolocation.watchPosition(({coords})=>{
         if(ticket!==geoEpoch||!available())return;
-        origin={lat:coords.latitude,lon:coords.longitude};
-        const firstFix=!accuracy;accuracy=Math.max(1,Math.round(coords.accuracy));
-        if(firstFix&&!s.route){
-          // Select the nearest represented city only when the visitor is in it.
-          const nearest=OV_VENUES.reduce((a,b)=>distance(a).metres<distance(b).metres?a:b);
-          if(distance(nearest).metres<50000&&s.city!==nearest.city){
-            s.city=nearest.city;s.target='';populate();return;
+        const {latitude,longitude}=coords;
+        if(![latitude,longitude,coords.accuracy].every(Number.isFinite)||Math.abs(latitude)>90||
+           Math.abs(longitude)>180||coords.accuracy<0)return;
+        origin={lat:latitude,lon:longitude};
+        accuracy=Math.max(1,Math.ceil(coords.accuracy));
+        // Never discard a chosen programme or itinerary. A broad first fix
+        // cannot decide the city, even if its centre happens to be nearby.
+        if(!located&&!s.route&&accuracy<=1000){
+          located=true;
+          if(!s.eventId){
+            const nearest=OV_VENUES.reduce((a,b)=>distance(a).metres<distance(b).metres?a:b);
+            if(distance(nearest).metres+accuracy<50000&&s.city!==nearest.city){
+              s.city=nearest.city;s.target='';ranked={position:origin,accuracy};populate();return;
+            }
           }
         }
-        if(firstFix&&!s.route){
+        if(!s.route&&(!ranked||accuracy*2<ranked.accuracy||
+            ovBearing(ranked.position,origin).metres>Math.max(10,ranked.accuracy,accuracy))){
+          ranked={position:origin,accuracy};
           const list=$('#ol-list',el),focus=document.activeElement;
-          const elements=$$('[data-ol-id]',el);
+          const elements=new Map($$('[data-ol-id]',list).map(b=>[b.dataset.olId,b]));
+          const active=focus instanceof HTMLElement&&list.contains(focus)?focus:undefined;
+          const previous=local.slice();
           local.sort((a,b)=>distance(a).metres-distance(b).metres);
-          local.forEach((v,i)=>{
-            const b=elements.find(e=>e.dataset.olId===v.venueId);
-            if(b&&b.firstElementChild){b.firstElementChild.textContent=String(i+1).padStart(2,'0');list.append(b);}
-          });
-          if(focus instanceof HTMLElement&&list.contains(focus))focus.focus({preventScroll:true});
-          if(s.local)showMap();
+          if(local.some((v,i)=>v!==previous[i])){
+            local.forEach((v,i)=>{
+              const b=elements.get(v.venueId);
+              if(b&&b.firstElementChild){b.firstElementChild.textContent=String(i+1).padStart(2,'0');list.append(b);}
+            });
+            if(active){active.focus({preventScroll:true});active.scrollIntoView({block:'nearest'});}
+            if(s.local)showMap();
+          }
         }
         // Refresh just the readings. Preserve the target, focus and globe angle.
         $$('[data-ol-id]',el).forEach(b=>{

@@ -21,7 +21,8 @@ async function audit(){
       window.allow=false;
       Object.defineProperty(navigator,'geolocation',{value:{
         watchPosition(ok,err){
-          checks.geo++;setTimeout(()=>window.allow?ok({coords:{latitude:55.747,longitude:37.605,accuracy:9}}):err({}),20);
+          window.fix=(latitude,longitude,accuracy)=>ok({coords:{latitude,longitude,accuracy}});
+          checks.geo++;if(!window.manualFix)setTimeout(()=>window.allow?ok({coords:{latitude:55.747,longitude:37.605,accuracy:9}}):err({}),20);
           return 41;
         },
         clearWatch(id){if(id===41)checks.stopped++;}
@@ -162,6 +163,38 @@ async function audit(){
       await p.waitForSelector('#ow-score');
       assert.match(await get('#ow-score').textContent(),/3 \/ 3/);
     }
+    await p.evaluate(()=>{window.manualFix=true;});
+    await p.goto(url+'events/msk-bashmet-mozart');
+    await p.waitForSelector('#ov-feature .ov-event-lens');
+    await click('[data-ov-layer="3"]');
+    await p.waitForSelector('#ol-target');
+    await click('#ol-geo');
+    await p.evaluate(()=>window.fix(59.942744,30.350289,800000));
+    assert.equal(await get('#ol-city').inputValue(),'Moscow');
+    await p.evaluate(()=>window.fix(59.942744,30.350289,4));
+    assert.match(p.url(),/moscow.*event\/msk-bashmet-mozart$/);
+    await click('[data-ov-layer="1"]');
+    await p.waitForSelector('#ov-feature .ov-event-lens');
+    assert.match(p.url(),/events\/msk-bashmet-mozart$/);
+    await p.goto(url+'lens/moscow/art/msk-pushkin-gallery/event/pushkin-fayet');
+    await p.waitForSelector('#ol-list');
+    await click('#ol-geo');
+    await p.evaluate(()=>window.fix(55.727875,37.60164,5000));
+    await get('[data-ol-id="msk-mamm"]').focus();
+    await p.evaluate(()=>window.fix(55.746668,37.605123,4));
+    assert.equal(await get('#ol-list button').first().getAttribute('data-ol-id'),'msk-pushkin-gallery');
+    assert.equal(await p.evaluate(()=>document.activeElement.dataset.olId),'msk-mamm');
+    assert.equal(await get('#ol-pointer').evaluate(n=>n.style.visibility),'hidden');
+    assert.match(p.url(),/event\/pushkin-fayet$/);
+    await p.evaluate(()=>window.fix(NaN,0,-1));
+    assert(!/NaN/.test(await get('#ol-origin').textContent()));
+    await p.goto(url+'lens/saint-petersburg/books/spb-brodsky');
+    await p.waitForSelector('#ol-place [data-venue-id="spb-brodsky"]');
+    const walkLink=await get('.ol-links a').getAttribute('href');
+    await click('[data-ov-layer="2"]');
+    await p.waitForSelector('#ow-size');
+    assert.equal(new URL(p.url()).hash,walkLink);
+    assert.match(walkLink,/~books~/);
     const {OV_QUIZZES,OV_EVENTS,OV_WALKS}=require('./check_onview');
     let answered=0;
     for(const {routeId:slug,stops} of OV_WALKS){

@@ -168,12 +168,16 @@ function ovBindLayers(el){
     if(ovField.active){
       const city=ovSlugs[ovField.city];
       if(ovField.eventId&&calendar){location.hash='onview/events/'+ovField.eventId;return;}
-      if(ovField.eventId&&b.dataset.ovLayer==='2'){
-        const p=ovStart(ovField.target+'~'+ovField.eventId);
-        location.hash='onview/walk/'+ovEncode({...p,lensId:ovField.lensId});return;
+      if(b.dataset.ovLayer==='2'){
+        if(ovField.route){
+          location.hash=(ovField.guest?'onview/join/':'onview/walk/')+ovEncode(ovField.route);
+        }else{
+          const id=ovField.target||OV_VENUES.find(v=>v.city===ovField.city)?.venueId||'volkhonka';
+          location.hash='onview/walk/'+ovEncode(ovFieldPlan(id));
+        }
+        return;
       }
-      location.hash=b.dataset.ovLayer==='2'?(ovField.route?(ovField.guest?'onview/join/':'onview/walk/')+ovEncode(ovField.route):'onview/plan/'+(ovField.target||OV_VENUES.find(v=>v.city===ovField.city)?.venueId)):
-        calendar?'onview/events/'+city:ovRussia.includes(ovField.city)?'onview/russia/'+city:ovAllCities.includes(ovField.city)?'onview/city/'+city:'onview';
+      location.hash=calendar?'onview/events/'+city:ovRussia.includes(ovField.city)?'onview/russia/'+city:ovAllCities.includes(ovField.city)?'onview/city/'+city:'onview';
       return;
     }
     if(b.dataset.ovLayer==='2'){
