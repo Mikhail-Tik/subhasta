@@ -1,0 +1,8 @@
+routeId,origin,destination,metres,minutes,geometryMetres,vertices,startOffsetM,endOffsetM,source
+msk-pocket-show,msk-ges-2,msk-tretyakov-lavrushinsky,708,9,705.42,32,23.96,27.69,OV_LINK_PATHS msk-ges-2.msk-tretyakov-lavrushinsky
+msk-pocket-show,msk-tretyakov-lavrushinsky,msk-voznesensky,903,12,900.61,16,27.69,10.65,OV_LINK_PATHS msk-tretyakov-lavrushinsky.msk-voznesensky
+msk-arbat-fable,msk-bulgakov-arbat,msk-pushkin-museum,770,10,766.8,36,2.38,34.21,OV_LINK_PATHS msk-bulgakov-arbat.msk-pushkin-museum
+spb-gart-duet,spb-anna-nova,spb-samoilov,1077,14,1074.01,31,10.01,3.22,OV_LINK_PATHS spb-anna-nova.spb-samoilov
+spb-gart-duet,spb-samoilov,spb-akhmatova,920,12,917.77,16,3.22,3.46,OV_LINK_PATHS spb-samoilov.spb-akhmatova
+spb-suitcase,spb-bdt-fontanka,spb-theatre-museum,633,8,631.03,19,26.01,13.07,OV_LINK_PATHS spb-bdt-fontanka.spb-theatre-museum
+spb-poem-score,spb-dom-radio-nevsky,spb-sheremetev-palace,673,9,670.82,18,9.81,12.29,OV_LINK_PATHS spb-dom-radio-nevsky.spb-sheremetev-palace

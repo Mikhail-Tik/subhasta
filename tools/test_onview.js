@@ -802,7 +802,7 @@ test('winter suggestions use measured street lines without inferring a reverse p
     }
   }
   assert(sample>=160&&distinct.size>=44);
-  const key='spb-bdt-fontanka.spb-theatre-museum';
+  const key='spb-theatre-museum.spb-bdt-fontanka';
   const changed=structuredClone(OV_LINK_PATHS);
   assert.deepEqual(structuredClone(ovSections(key.split('.'))[0]),changed[key].line);
   changed[key].line.reverse();
@@ -1465,4 +1465,23 @@ test('regional listings and London talks distinguish reception from performance 
   const day='2026-12-20';
   assert.equal(ovArrivalCheck(v,day,'12:00',e).status,'before-start');
   assert.equal(ovArrivalCheck(v,day,'12:00',e,day+'T11:00').status,'after-start');
+});
+
+test('five document walks reuse the same street lines and preserve the general event questions',()=>{
+  const {OV_WALKS,OV_QUIZZES,OV_FOOT,ovSections,ovQuizRoute}=require('./check_onview');
+  const seen=new Set();
+  for(const [id,m,t] of [['msk-pocket-show',1611,21],['msk-arbat-fable',770,10],['spb-gart-duet',1997,26],['spb-suitcase',633,8],['spb-poem-score',673,9]]){
+    const {stops}=OV_WALKS.find(r=>r.routeId===id);
+    assert.equal(ovQuizRoute(stops).routeId,id);
+    const legs=stops.slice(1).map((v,i)=>OV_FOOT[stops[i]][v]);
+    assert.equal(ovSections(stops).length,legs.length);
+    assert.equal(legs.reduce((v,x)=>v+x[0],0),m);
+    assert.equal(legs.reduce((v,x)=>v+x[1],0),t);
+    for(const q of OV_QUIZZES[id]){
+      assert(q.routeOnly);
+      assert.equal(q.events.length,1);
+      seen.add(q.events[0]);
+    }
+  }
+  assert.equal(seen.size,15);
 });
