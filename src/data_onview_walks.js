@@ -931,7 +931,7 @@ function ovWalkArrivals(p){
 // Keep the original arrival day as the date of each document and selection.
 // Only a later bound is returned. No visit, queue or show duration is assumed.
 /** @typedef {{index:number,from:number,since:string,day:string,time:string,
- * delay:number,limit?:string,finish?:{start:string,url:string},status:OvArrivalCheck['status']}} OvVisitBound */
+ * delay:number,limit?:string,finish?:{start:string,url:string,day?:string},status:OvArrivalCheck['status']}} OvVisitBound */
 /** @param {Parameters<typeof ovWalkArrivals>[0]} p
  * @param {OvArrival[]} [rows] @returns {OvVisitBound[]} */
 function ovVisitBounds(p,rows=ovWalkArrivals(p)){
@@ -955,8 +955,8 @@ function ovVisitBounds(p,rows=ovWalkArrivals(p)){
     const arrival=row.minutes+delay;
     // A missing or repeated local time is not an unambiguous constraint.
     /** @param {string} at */
-    const instant=at=>{
-      const times=ovInstants(city,row.day+'T'+at);
+    const instant=(at,day=row.day)=>{
+      const times=ovInstants(city,day+'T'+at);
       return times.length===1?(times[0]-meeting[0])/60000:NaN;
     };
     /** @type {OvArrivalCheck['status']} */
@@ -979,13 +979,13 @@ function ovVisitBounds(p,rows=ovWalkArrivals(p)){
           let earliest=Infinity;
           for(const slot of slots){
             if(slot.minute<arrival)continue;
-            const end=row.finishes?.[slot.at],until=end?instant(end.at):NaN;
+            const end=row.finishes?.[slot.at],until=end?instant(end.at,end.day):NaN;
             const known=end&&until>slot.minute;
             const release=known?until:slot.minute;
             if(release>=earliest)continue;
             earliest=waitUntil=release;
             waitFor=known?end.at:slot.at;
-            attended=known?{start:slot.at,url:end.url}:undefined;
+            attended=known?{start:slot.at,url:end.url,day:end.day}:undefined;
           }
         }
       }

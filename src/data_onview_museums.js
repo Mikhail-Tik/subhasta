@@ -39391,6 +39391,15 @@ const OV_EVENTS=[
       "2026-12-19": [
         "21:30"
       ]
+    },
+    "finishes": {
+      "2026-12-19": {
+        "21:30": {
+          "at": "10:00",
+          "day": "2026-12-20",
+          "url": "https://manege.spb.ru/events/noch-v-manezhe-na-vystavke-sczena-dejstviya/"
+        }
+      }
     }
   },
   {
@@ -43234,6 +43243,26 @@ const OV_EVENTS=[
       "2026-12-18": [
         "17:00"
       ]
+    },
+    "finishes": {
+      "2026-12-04": {
+        "19:00": {
+          "at": "21:00",
+          "url": "https://ges-2.org/parts-of-a-whole-conversations-on-collecting"
+        }
+      },
+      "2026-12-11": {
+        "19:00": {
+          "at": "21:00",
+          "url": "https://ges-2.org/parts-of-a-whole-conversations-on-collecting"
+        }
+      },
+      "2026-12-18": {
+        "17:00": {
+          "at": "19:00",
+          "url": "https://ges-2.org/parts-of-a-whole-conversations-on-collecting"
+        }
+      }
     }
   },
   {
@@ -43295,6 +43324,20 @@ const OV_EVENTS=[
       "2026-12-26": [
         "12:30"
       ]
+    },
+    "finishes": {
+      "2026-12-12": {
+        "12:30": {
+          "at": "15:00",
+          "url": "https://ges-2.org/gentle-masquerade"
+        }
+      },
+      "2026-12-26": {
+        "12:30": {
+          "at": "15:00",
+          "url": "https://ges-2.org/gentle-masquerade"
+        }
+      }
     }
   },
   {
@@ -43460,6 +43503,26 @@ const OV_EVENTS=[
       "2027-02-07": [
         "11:00"
       ]
+    },
+    "finishes": {
+      "2027-01-17": {
+        "11:00": {
+          "at": "19:00",
+          "url": "https://garagemca.org/event/comics-jam-a-three-day-marathon-of-collaborative-comic-zine-creation"
+        }
+      },
+      "2027-01-24": {
+        "11:00": {
+          "at": "19:00",
+          "url": "https://garagemca.org/event/comics-jam-a-three-day-marathon-of-collaborative-comic-zine-creation"
+        }
+      },
+      "2027-02-07": {
+        "11:00": {
+          "at": "15:00",
+          "url": "https://garagemca.org/event/comics-jam-a-three-day-marathon-of-collaborative-comic-zine-creation"
+        }
+      }
     }
   },
   {
@@ -43489,6 +43552,14 @@ const OV_EVENTS=[
       "2026-12-20": [
         "19:00"
       ]
+    },
+    "finishes": {
+      "2026-12-20": {
+        "19:00": {
+          "at": "20:30",
+          "url": "https://garagemca.org/event/special-screening-through-fire-water-and-brass-pipes"
+        }
+      }
     }
   },
   {
@@ -43547,6 +43618,14 @@ const OV_EVENTS=[
       "2026-12-19": [
         "13:00"
       ]
+    },
+    "finishes": {
+      "2026-12-19": {
+        "13:00": {
+          "at": "14:30",
+          "url": "https://pro-peredelkino.org/events/masterskaya-ekslibrisa"
+        }
+      }
     }
   },
   {
@@ -43576,6 +43655,14 @@ const OV_EVENTS=[
       "2026-12-16": [
         "19:00"
       ]
+    },
+    "finishes": {
+      "2026-12-16": {
+        "19:00": {
+          "at": "21:00",
+          "url": "https://dombulgakova.ru/events/sobachie-serdce-21-06-26-347-627/"
+        }
+      }
     }
   },
   {
@@ -43605,6 +43692,14 @@ const OV_EVENTS=[
       "2026-12-17": [
         "19:00"
       ]
+    },
+    "finishes": {
+      "2026-12-17": {
+        "19:00": {
+          "at": "20:20",
+          "url": "https://dombulgakova.ru/events/karamazovy-21-03-25-952-711-573-441-254-328-288/"
+        }
+      }
     }
   },
   {
@@ -44090,6 +44185,14 @@ const OV_EVENTS=[
       "2026-12-20": [
         "17:00"
       ]
+    },
+    "finishes": {
+      "2026-12-20": {
+        "17:00": {
+          "at": "19:00",
+          "url": "https://pro-peredelkino.org/events/klub-chteniya-poezii"
+        }
+      }
     }
   },
   {
@@ -45784,6 +45887,14 @@ const OV_EVENTS=[
       "2026-12-17": [
         "17:00"
       ]
+    },
+    "finishes": {
+      "2026-12-17": {
+        "17:00": {
+          "at": "18:00",
+          "url": "https://theatremuseum.ru/event"
+        }
+      }
     }
   },
   {
@@ -45813,6 +45924,14 @@ const OV_EVENTS=[
       "2026-12-18": [
         "17:30"
       ]
+    },
+    "finishes": {
+      "2026-12-18": {
+        "17:30": {
+          "at": "18:30",
+          "url": "https://theatremuseum.ru/event"
+        }
+      }
     }
   },
   {
@@ -45978,6 +46097,14 @@ const OV_EVENTS=[
       "2026-12-17": [
         "19:00"
       ]
+    },
+    "finishes": {
+      "2026-12-17": {
+        "19:00": {
+          "at": "20:30",
+          "url": "https://theatremuseum.ru/event"
+        }
+      }
     }
   },
   {
@@ -49460,6 +49587,56 @@ const OV_EVENTS=[
       "2027-01-08": [
         "19:00"
       ]
+    },
+    "finishes": {
+      "2026-12-30": {
+        "19:00": {
+          "at": "20:30",
+          "url": "https://yeltsin.ru/affair/c-1-yanvarya-obeshayu-novogodnij-spektakl-dlya-vzroslyh/?id=56300"
+        }
+      },
+      "2026-12-31": {
+        "15:00": {
+          "at": "16:30",
+          "url": "https://yeltsin.ru/affair/c-1-yanvarya-obeshayu-novogodnij-spektakl-dlya-vzroslyh/?id=56300"
+        }
+      },
+      "2027-01-02": {
+        "19:00": {
+          "at": "20:30",
+          "url": "https://yeltsin.ru/affair/c-1-yanvarya-obeshayu-novogodnij-spektakl-dlya-vzroslyh/?id=56300"
+        }
+      },
+      "2027-01-03": {
+        "19:00": {
+          "at": "20:30",
+          "url": "https://yeltsin.ru/affair/c-1-yanvarya-obeshayu-novogodnij-spektakl-dlya-vzroslyh/?id=56300"
+        }
+      },
+      "2027-01-04": {
+        "15:00": {
+          "at": "16:30",
+          "url": "https://yeltsin.ru/affair/c-1-yanvarya-obeshayu-novogodnij-spektakl-dlya-vzroslyh/?id=56300"
+        }
+      },
+      "2027-01-06": {
+        "19:00": {
+          "at": "20:30",
+          "url": "https://yeltsin.ru/affair/c-1-yanvarya-obeshayu-novogodnij-spektakl-dlya-vzroslyh/?id=56300"
+        }
+      },
+      "2027-01-07": {
+        "19:00": {
+          "at": "20:30",
+          "url": "https://yeltsin.ru/affair/c-1-yanvarya-obeshayu-novogodnij-spektakl-dlya-vzroslyh/?id=56300"
+        }
+      },
+      "2027-01-08": {
+        "19:00": {
+          "at": "20:30",
+          "url": "https://yeltsin.ru/affair/c-1-yanvarya-obeshayu-novogodnij-spektakl-dlya-vzroslyh/?id=56300"
+        }
+      }
     }
   },
   {
@@ -51083,6 +51260,14 @@ const OV_EVENTS=[
       "2026-12-19": [
         "14:00"
       ]
+    },
+    "finishes": {
+      "2026-12-19": {
+        "14:00": {
+          "at": "16:00",
+          "url": "https://pro-peredelkino.org/events/lito-poeticheskij-dnevnik"
+        }
+      }
     }
   },
   {
@@ -53880,6 +54065,26 @@ const OV_EVENTS=[
       "2026-12-26": [
         "13:00"
       ]
+    },
+    "finishes": {
+      "2026-12-13": {
+        "17:00": {
+          "at": "19:00",
+          "url": "https://ges-2.org/deaf-art-de-via"
+        }
+      },
+      "2026-12-19": {
+        "19:00": {
+          "at": "21:00",
+          "url": "https://ges-2.org/deaf-art-de-via"
+        }
+      },
+      "2026-12-26": {
+        "13:00": {
+          "at": "15:00",
+          "url": "https://ges-2.org/deaf-art-de-via"
+        }
+      }
     }
   },
   {
@@ -53932,6 +54137,44 @@ const OV_EVENTS=[
       "2026-12-27": [
         "16:00"
       ]
+    },
+    "finishes": {
+      "2026-12-18": {
+        "16:00": {
+          "at": "17:30",
+          "url": "https://pro-peredelkino.org/events/masterskaya-linogravyury"
+        }
+      },
+      "2026-12-19": {
+        "15:00": {
+          "at": "16:30",
+          "url": "https://pro-peredelkino.org/events/masterskaya-linogravyury"
+        }
+      },
+      "2026-12-20": {
+        "16:00": {
+          "at": "17:30",
+          "url": "https://pro-peredelkino.org/events/masterskaya-linogravyury"
+        }
+      },
+      "2026-12-25": {
+        "16:00": {
+          "at": "17:30",
+          "url": "https://pro-peredelkino.org/events/masterskaya-linogravyury"
+        }
+      },
+      "2026-12-26": {
+        "15:00": {
+          "at": "16:30",
+          "url": "https://pro-peredelkino.org/events/masterskaya-linogravyury"
+        }
+      },
+      "2026-12-27": {
+        "16:00": {
+          "at": "17:30",
+          "url": "https://pro-peredelkino.org/events/masterskaya-linogravyury"
+        }
+      }
     }
   },
   {
@@ -56979,7 +57222,15 @@ const OV_EVENTS=[
       ]
     },
     "from": "2027-01-08",
-    "to": "2027-01-08"
+    "to": "2027-01-08",
+    "finishes": {
+      "2027-01-08": {
+        "19:00": {
+          "at": "20:30",
+          "url": "https://dombulgakova.ru/events/lection-232-253246-881-790-971-339-549-910-741-697/"
+        }
+      }
+    }
   },
   {
     "id": "msk-bulgakov-manuscripts",
@@ -57008,7 +57259,15 @@ const OV_EVENTS=[
       ]
     },
     "from": "2026-12-15",
-    "to": "2026-12-15"
+    "to": "2026-12-15",
+    "finishes": {
+      "2026-12-15": {
+        "19:00": {
+          "at": "21:00",
+          "url": "https://dombulgakova.ru/events/rukopisi-154556-25-882-752-243-214-678-592-511-973-237-967-859/"
+        }
+      }
+    }
   },
   {
     "id": "msk-bulgakov-life-zh",
@@ -57037,7 +57296,15 @@ const OV_EVENTS=[
       ]
     },
     "from": "2026-12-18",
-    "to": "2026-12-18"
+    "to": "2026-12-18",
+    "finishes": {
+      "2026-12-18": {
+        "19:00": {
+          "at": "21:10",
+          "url": "https://dombulgakova.ru/events/zhizn-zh-304/"
+        }
+      }
+    }
   },
   {
     "id": "spb-akhmatova-chest",
@@ -58949,7 +59216,15 @@ const OV_EVENTS=[
       ]
     },
     "from": "2026-12-18",
-    "to": "2026-12-18"
+    "to": "2026-12-18",
+    "finishes": {
+      "2026-12-18": {
+        "18:00": {
+          "at": "19:00",
+          "url": "https://theatremuseum.ru/index.php?p=event&list=2"
+        }
+      }
+    }
   },
   {
     "id": "spb-sheremetev-honey",
@@ -59104,7 +59379,15 @@ const OV_EVENTS=[
       ]
     },
     "from": "2026-12-20",
-    "to": "2026-12-20"
+    "to": "2026-12-20",
+    "finishes": {
+      "2026-12-20": {
+        "12:00": {
+          "at": "13:00",
+          "url": "https://theatremuseum.ru/index.php?p=event&list=2"
+        }
+      }
+    }
   },
   {
     "id": "spb-stage-directorate",
@@ -59133,7 +59416,15 @@ const OV_EVENTS=[
       ]
     },
     "from": "2026-12-20",
-    "to": "2026-12-20"
+    "to": "2026-12-20",
+    "finishes": {
+      "2026-12-20": {
+        "14:00": {
+          "at": "15:00",
+          "url": "https://theatremuseum.ru/index.php?p=event&list=2"
+        }
+      }
+    }
   },
   {
     "id": "spb-sheremetev-rhythms",
@@ -59162,7 +59453,15 @@ const OV_EVENTS=[
       ]
     },
     "from": "2026-12-20",
-    "to": "2026-12-20"
+    "to": "2026-12-20",
+    "finishes": {
+      "2026-12-20": {
+        "16:00": {
+          "at": "17:00",
+          "url": "https://theatremuseum.ru/index.php?p=event&list=2"
+        }
+      }
+    }
   },
   {
     "id": "spb-sheremetev-orchestra",
@@ -59191,7 +59490,15 @@ const OV_EVENTS=[
       ]
     },
     "from": "2026-12-20",
-    "to": "2026-12-20"
+    "to": "2026-12-20",
+    "finishes": {
+      "2026-12-20": {
+        "17:00": {
+          "at": "18:00",
+          "url": "https://theatremuseum.ru/index.php?p=event&list=2"
+        }
+      }
+    }
   },
   {
     "id": "spb-sheremetev-weiss",
@@ -59220,7 +59527,15 @@ const OV_EVENTS=[
       ]
     },
     "from": "2026-12-20",
-    "to": "2026-12-20"
+    "to": "2026-12-20",
+    "finishes": {
+      "2026-12-20": {
+        "17:00": {
+          "at": "18:00",
+          "url": "https://theatremuseum.ru/index.php?p=event&list=2"
+        }
+      }
+    }
   },
   {
     "id": "spb-stage-women",
@@ -59314,7 +59629,15 @@ const OV_EVENTS=[
       ]
     },
     "from": "2026-12-23",
-    "to": "2026-12-23"
+    "to": "2026-12-23",
+    "finishes": {
+      "2026-12-23": {
+        "16:00": {
+          "at": "17:30",
+          "url": "https://theatremuseum.ru/index.php?p=event&list=3"
+        }
+      }
+    }
   },
   {
     "id": "spb-samoilov-wednesday",
@@ -59343,7 +59666,15 @@ const OV_EVENTS=[
       ]
     },
     "from": "2026-12-23",
-    "to": "2026-12-23"
+    "to": "2026-12-23",
+    "finishes": {
+      "2026-12-23": {
+        "18:30": {
+          "at": "20:00",
+          "url": "https://theatremuseum.ru/index.php?p=event&list=3"
+        }
+      }
+    }
   },
   {
     "id": "spb-sheremetev-christmas",
@@ -59372,7 +59703,15 @@ const OV_EVENTS=[
       ]
     },
     "from": "2026-12-23",
-    "to": "2026-12-23"
+    "to": "2026-12-23",
+    "finishes": {
+      "2026-12-23": {
+        "19:00": {
+          "at": "20:30",
+          "url": "https://theatremuseum.ru/index.php?p=event&list=3"
+        }
+      }
+    }
   },
   {
     "id": "spb-sheremetev-gusli",
@@ -59401,7 +59740,15 @@ const OV_EVENTS=[
       ]
     },
     "from": "2026-12-23",
-    "to": "2026-12-23"
+    "to": "2026-12-23",
+    "finishes": {
+      "2026-12-23": {
+        "19:00": {
+          "at": "20:00",
+          "url": "https://theatremuseum.ru/index.php?p=event&list=3"
+        }
+      }
+    }
   },
   {
     "id": "spb-sheremetev-wings",
@@ -59478,7 +59825,15 @@ const OV_EVENTS=[
       ]
     },
     "from": "2026-12-24",
-    "to": "2026-12-24"
+    "to": "2026-12-24",
+    "finishes": {
+      "2026-12-24": {
+        "18:00": {
+          "at": "19:00",
+          "url": "https://theatremuseum.ru/index.php?p=event&list=3"
+        }
+      }
+    }
   },
   {
     "id": "spb-stage-lantern",
@@ -59508,7 +59863,15 @@ const OV_EVENTS=[
       ]
     },
     "from": "2026-12-24",
-    "to": "2026-12-24"
+    "to": "2026-12-24",
+    "finishes": {
+      "2026-12-24": {
+        "19:00": {
+          "at": "20:00",
+          "url": "https://theatremuseum.ru/index.php?p=event&list=3"
+        }
+      }
+    }
   },
   {
     "id": "spb-sheremetev-fir",
@@ -59549,7 +59912,21 @@ const OV_EVENTS=[
     "sessionDates": [
       "2026-12-26",
       "2026-12-27"
-    ]
+    ],
+    "finishes": {
+      "2026-12-26": {
+        "17:00": {
+          "at": "18:00",
+          "url": "https://theatremuseum.ru/index.php?p=event&list=3"
+        }
+      },
+      "2026-12-27": {
+        "17:00": {
+          "at": "18:00",
+          "url": "https://theatremuseum.ru/index.php?p=event&list=4"
+        }
+      }
+    }
   },
   {
     "id": "spb-samoilov-ball",
@@ -59578,7 +59955,15 @@ const OV_EVENTS=[
       ]
     },
     "from": "2026-12-27",
-    "to": "2026-12-27"
+    "to": "2026-12-27",
+    "finishes": {
+      "2026-12-27": {
+        "15:00": {
+          "at": "16:00",
+          "url": "https://theatremuseum.ru/index.php?p=event&list=4"
+        }
+      }
+    }
   },
   {
     "id": "spb-stage-book-club",
@@ -59636,7 +60021,15 @@ const OV_EVENTS=[
       ]
     },
     "from": "2026-12-27",
-    "to": "2026-12-27"
+    "to": "2026-12-27",
+    "finishes": {
+      "2026-12-27": {
+        "17:00": {
+          "at": "18:00",
+          "url": "https://theatremuseum.ru/index.php?p=event&list=4"
+        }
+      }
+    }
   },
   {
     "id": "spb-samoilov-visitor",
@@ -59724,7 +60117,15 @@ const OV_EVENTS=[
     },
     "from": "2026-12-31",
     "to": "2026-12-31",
-    "dateUrl": "https://theatremuseum.ru/index.php?p=event&list=4"
+    "dateUrl": "https://theatremuseum.ru/index.php?p=event&list=4",
+    "finishes": {
+      "2026-12-31": {
+        "17:00": {
+          "at": "19:00",
+          "url": "https://theatremuseum.ru/index.php?p=event&list=4"
+        }
+      }
+    }
   },
   {
     "id": "spb-sheremetev-magic",
@@ -59869,7 +60270,15 @@ const OV_EVENTS=[
       ]
     },
     "from": "2027-01-25",
-    "to": "2027-01-25"
+    "to": "2027-01-25",
+    "finishes": {
+      "2027-01-25": {
+        "19:00": {
+          "at": "21:00",
+          "url": "https://theatremuseum.ru/index.php?p=event&list=5"
+        }
+      }
+    }
   },
   {
     "id": "spb-sheremetev-winter",

@@ -182,6 +182,28 @@ async function audit(){
       await p.waitForSelector('#ol-arrival:not(:empty)');
       assert.match(await get('#ol-arrival').textContent(),/16:08/);
     }
+    const stage='spb-rimsky-korsakov.spb-samoilov~art~4~2026-12-23T15:40~spb-rimsky-colours~p1:spb-samoilov-wednesday';
+    for(const lang of ['ru','en']){
+      await p.goto(base+'join/'+stage);
+      await p.waitForSelector('.ow-arrivals .ow-later');
+      if(!(await p.getAttribute('html','lang')).startsWith(lang))await click('#langBtn');
+      await p.waitForSelector('html[lang|='+lang+'] .ow-arrivals .ow-later');
+      const panel=get('.ow-arrivals'),summary=panel.locator('summary');
+      assert.equal(await panel.evaluate(el=>el.open),false);
+      assert.match(await summary.innerText(),lang==='ru'?/Только пешком · 15:40 → 15:55/:/Walking only · 15:40 → 15:55/);
+      assert.match(await summary.locator('.ow-later').innerText(),lang==='ru'?/не раньше 17:45/:/no earlier than 17:45/);
+      for(const width of [320,390,834,1440]){
+        await p.setViewportSize({width,height:844});
+        assert(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+        if(directory&&width===390)await panel.screenshot({path:directory+'/samoilov-'+lang+'.jpg',quality:93});
+      }
+      await summary.click();
+      assert.match(await panel.locator('.ow-bound').textContent(),/16:00–17:30.*17:45/);
+    }
+    const overnight='spb-manege.spb-theatre-museum~art~4~2026-12-19T10:30~night-at-manege-2026~p1:spb-stage-magic';
+    await p.goto(base+'walk/'+overnight);
+    await p.waitForSelector('.ow-arrivals[open] .ow-later');
+    assert.match(await get('.ow-later').innerText(),/20 December 2026.*10:34/);
     assert.deepEqual(errors,[]);
     console.log('PASS · '+layouts+' performance layouts, RU/EN, axe, arrows, invitations, calendar, HUD, fork and reset');
   }finally{await browser.close();}

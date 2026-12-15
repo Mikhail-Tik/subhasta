@@ -388,7 +388,7 @@ function ovArrivalLabel(row,bound){
     default:return t('Уточните часы работы','Check opening hours');
   }
 }
-/** @param {OvArrival} row @param {string} day */
+/** @param {{day:string,time:string}} row @param {string} day */
 const ovArrivalClock=(row,day)=>(row.day!==day?ovDate(row.day)+' · ':'')+row.time;
 /** Keep time on foot and the earliest possible time after waiting distinct.
  * The recorded event date stays fixed even if the walk crosses midnight.
@@ -398,7 +398,7 @@ function ovWaitText(bound,rows){
   const next=bound.day!==origin.day?ovDate(bound.day)+' · ':'';
   const time=next+bound.time;
   const prefix=bound.finish?
-    t('Если остаться до конца сеанса ','If you stay for the full session ')+bound.finish.start+'–'+bound.since+
+    t('Если остаться до конца сеанса ','If you stay for the full session ')+bound.finish.start+'–'+(bound.finish.day?ovDate(bound.finish.day)+' · ':'')+bound.since+
       t(' в точке ',' at stop ')+'0'+(bound.from+1)+t(', здесь не раньше ',', here no earlier than ')+time:
     t('Если дождаться ','Waiting until ')+bound.since+t(' в точке ',' at stop ')+
     '0'+(bound.from+1)+t(', здесь не раньше ',', here no earlier than ')+time;
@@ -425,8 +425,14 @@ function ovArrivalPanel(plan,rows){
   const shift=bounds.some(b=>ovWaitShiftsSession(rows[b.index],b));
   const title=risk?t('Проверьте время входа','Check admission times'):shift?
     t('Сверьте сеанс после ожидания','Check the performance after waiting'):t('Время у каждой остановки','Arrival times');
+  const last=rows[rows.length-1];
+  const bound=bounds.find(b=>b.index===rows.length-1);
+  const later=bound&&ovArrivalClock(bound,rows[0].day);
+  const after=bound?.finish?t('Если остаться до конца сеанса','If you stay for the full session'):t('С учётом ожидания','With the wait');
   return `<details class="ow-arrivals"${risk||shift?' open':''}>
-    <summary>${title} · ${rows[0].time} → ${ovArrivalClock(rows[rows.length-1],rows[0].day)}</summary>
+    <summary>${title}
+      <span>${t('Только пешком','Walking only')} · ${rows[0].time} → ${ovArrivalClock(last,rows[0].day)}</span>
+      ${later?`<span class="ow-later">${after} · ${t('у последней точки не раньше ','at the final stop no earlier than ')}${later}</span>`:''}</summary>
     <p>${t('От встречи до каждого адреса только пешком. Добавьте время на залы, ожидание и очереди.','Walking from the meeting point only. Allow additional time for visits, waits and queues.')}</p>
     ${rows.map((row,i)=>`<div class="ow-arrival" data-arrival="${row.status}"${ovEntryRisk(row)||bounds.some(b=>b.index===i&&ovEntryRisk(b))?' data-risk':''}>
       <time datetime="${row.day}T${row.time}">${row.time}</time>

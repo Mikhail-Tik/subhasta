@@ -75,7 +75,11 @@ test('museum last entry and closing are separate documented cutoffs',()=>{
   const [x]=bounds({stops:['msk-tchaikovsky-hall','msk-pushkin-gallery'],subject:'msk-bashmet-mozart',programmes:['pushkin-fayet'],when:'2026-12-15T10:30'});
   assert.equal(x.status,'after-last-entry');assert.equal(x.time,'19:42');assert.equal(x.limit,'19:00');
   const [y]=bounds({stops:['spb-manege','spb-theatre-museum'],subject:'night-at-manege-2026',programmes:['spb-stage-magic'],when:'2026-12-19T10:30'});
-  assert.equal(y.status,'after-close');assert.equal(y.since,'21:30');assert.equal(y.time,'22:04');assert.equal(y.limit,'19:00');
+  assert.equal(y.status,'after-close');assert.equal(y.finish.start,'21:30');assert.equal(y.limit,'19:00');
+  assert.equal(y.since,'10:00');assert.equal(y.time,'10:34');assert.equal(y.day,'2026-12-20');
+  const night={stops:['spb-manege','spb-theatre-museum'],subject:'night-at-manege-2026',programmes:['spb-stage-magic'],when:'2026-12-19T10:30'};
+  const [r,s]=walk(night),[lower]=bounds(night,[{...r,finishes:undefined},s]);
+  assert.equal(lower.since,'21:30');assert.equal(lower.time,'22:04');
 });
 test('no inferred times without evidence and no fabricated entries from closing dates',()=>{
   const rows=walk(core);assert.equal(bounds(core,[{...rows[0],url:undefined},rows[1]]).length,0);

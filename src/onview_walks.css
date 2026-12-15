@@ -251,6 +251,8 @@
 
 .ow-arrivals{border-block:1px solid var(--rule2);margin:14px 0;font:15px/1.4 var(--ui)}
 .ow-arrivals summary{cursor:pointer;padding:12px 0;color:var(--gilt)}
+.ow-arrivals summary>span{display:block;margin-top:5px;color:var(--ink2);font:14px/1.5 var(--ui)}
+.ow-arrivals summary .ow-later{color:var(--ink)}
 .ow-arrivals p{margin:0 0 10px;font:14px/1.4 var(--ui);color:var(--ink2)}
 .ow-arrival{display:grid;grid-template-columns:minmax(5ch,22%) 1fr;gap:10px;padding:10px 0 10px 12px;border-left:2px solid var(--rule2)}
 .ow-arrival time{font:14px/1.45 var(--mono);white-space:nowrap}

@@ -1498,3 +1498,13 @@ test('explicit session finishes require an existing start, local time and organi
     mutate(e,e.finishes['2026-12-16']['15:00']);
   });
 });
+
+test('sessions that run past midnight require a published end date inside the programme',()=>{
+  const night=events.find(e=>e.id==='night-at-manege-2026');
+  assert.equal(night.finishes['2026-12-19']['21:30'].day,'2026-12-20');
+  for(const day of [undefined,'2026-12-19','2026-12-21','2026-12-99','']){
+    rejectMutation(data=>{data.events.find(e=>e.id===night.id).finishes['2026-12-19']['21:30'].day=day;});
+  }
+  const e=events.find(e=>e.id==='ekb-resolutions');
+  assert.equal(e.finishes['2026-12-30']['19:00'].at,'20:30');
+});

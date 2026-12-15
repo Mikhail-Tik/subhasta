@@ -55,14 +55,15 @@ function ovEventStatus(event){
 /** @param {OnViewEvent} event @param {string} day @param {string} at */
 function ovSlotText(event,day,at){
   const finish=event.finishes?.[day]?.[at];
-  return finish?at+'–'+finish.at:at;
+  return finish?at+'–'+(finish.day?ovDate(finish.day)+' · ':'')+finish.at:at;
 }
 /** @param {OnViewEvent} event */
 function ovPeriod(event){
   if(event.starts){
     const days=Object.keys(event.starts).sort();
     const list=days.map(day=>ovDate(day)+' · '+event.starts?.[day].map(at=>ovSlotText(event,day,at)).join(' / ')).join(' · ');
-    return days.at(-1)===event.to?list:list+ovText(' · окончание ',' · ends ')+ovDate(event.to);
+    const spans=Object.values(event.finishes||{}).some(times=>Object.values(times).some(end=>end.day===event.to));
+    return days.at(-1)===event.to||spans?list:list+ovText(' · окончание ',' · ends ')+ovDate(event.to);
   }
   if(event.sessionDates)return event.sessionDates.map(d=>ovDate(d)).join(' · ');
   if(event.from===event.to)return ovDate(event.from);

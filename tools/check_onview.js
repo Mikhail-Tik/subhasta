@@ -310,8 +310,12 @@ function validateMuseums(works,events,venues,places=ON_VIEW_PLACES){
           assert(isDay(day)&&starts[day]&&dict(items),e.id+' unknown finish date');
           for(const [start,entry] of Object.entries(items)){
             assert(starts[day].includes(start)&&dict(entry)&&typeof entry.at==='string'&&
-              /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(entry.at)&&entry.at>start&&
-              ovInstants(city,day+'T'+entry.at).length===1,e.id+' invalid session finish');
+              /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(entry.at),e.id+' invalid session finish');
+            const endDay=entry.day===undefined?day:entry.day;
+            assert(entry.day===undefined?entry.at>start:isDay(endDay)&&endDay<=e.to&&
+              Date.parse(endDay)-Date.parse(day)===86400000,e.id+' invalid overnight date');
+            const end=ovInstants(city,endDay+'T'+entry.at);
+            assert(end.length===1&&end[0]>ovInstants(city,day+'T'+start)[0],e.id+' invalid end instant');
             institutional(entry.url,programmeHosts);
             assert([e.url,e.dateUrl].some(url=>url&&new URL(url).origin===new URL(entry.url).origin),e.id+' finish source mismatch');
           }
