@@ -1831,3 +1831,22 @@ test('Petersburg winter listings separate a cast, city programme, rink schedule 
   assert.deepEqual(Object.keys(tour.starts),['2027-01-23','2027-01-30']);
   assert(!ovVisitOptions(tour.venueId,'2027-01-24').some(e=>e.id===tour.id));
 });
+test('walk excerpts follow the event and are backed by a dated quotation',()=>{
+  const {OV_QUIZZES,OV_EVENTS,validateWalks}=require('./check_onview');
+  const text=require('node:fs').readFileSync(require('node:path').join(__dirname,'../audit/on-view/evidence/walk-extracts.csv'),'utf8');
+  let count=0;
+  for(const [id,qs] of Object.entries(OV_QUIZZES)){
+    for(const [i,q] of qs.entries())for(const [event,quote,en]of q.extracts||[]){
+      const row=OV_EVENTS.find(e=>e.id===event);
+      const line=text.split('\n').find(x=>x.startsWith([id,i+1,event,row.url,row.checked].join(',')+','));
+      assert(line&&line.includes(quote.replaceAll('"','""'))&&line.includes(en.replaceAll('"','""')));
+      count++;
+    }
+  }
+  assert.equal(count,16);
+  for(const bad of [[],[['fake','цитата','source']],[['nn-leger','цитата','']],[['nn-leger','<br>','line']]]){
+    const edit=structuredClone(OV_QUIZZES);
+    edit['nn-original'][0].extracts=bad;
+    assert.throws(()=>validateWalks(undefined,undefined,undefined,edit),/extracts/);
+  }
+});

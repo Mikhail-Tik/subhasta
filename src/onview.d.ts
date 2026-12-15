@@ -177,6 +177,8 @@ interface OnViewBridge {
   lon:number
 }
 interface OnViewQuiz {
+  /** Event, original passage in Russian, editorial English translation. */
+  extracts?:[string,string,string][]
   routeOnly?:boolean
   events?:string[]
   works:string[]

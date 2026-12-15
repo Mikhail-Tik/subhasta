@@ -72,11 +72,20 @@ async function run(){
             assert.equal(await row.locator('h4').textContent(),q.question[l]);
             const quizGroup=row.getByRole('group',{name:q.question[l],exact:true});
             assert.equal(await quizGroup.getByRole('button').count(),q.choices.length);
-            const urls=await row.locator('a[href^="https://"]').evaluateAll(list=>list.map(x=>x.getAttribute('href')));
+            const urls=await row.locator('.ow-quiz-doc a[href^="https://"]').evaluateAll(list=>list.map(x=>x.getAttribute('href')));
             assert.deepEqual(urls,Array.from(q.events,key=>
               key==='spb-sheremetev-fir'&&day==='27'?'https://theatremuseum.ru/event/2712ShDK':OV_EVENTS.find(e=>e.id===key).url));
             await row.locator('[data-answer="'+q.correct+'"]').press('Enter');
             assert((await row.locator('.right').textContent()).includes(q.why[l]));
+            const excerpts=row.locator('.ow-extract');
+            assert.equal(await excerpts.count(),q.extracts?.length?1:0);
+            if(q.extracts?.length){
+              const sources=await excerpts.locator('figcaption a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+              assert.deepEqual(sources,Array.from(q.extracts,([key])=>OV_EVENTS.find(e=>e.id===key).url));
+              assert.deepEqual(await excerpts.locator('blockquote').allTextContents(),Array.from(q.extracts,x=>x[1]));
+              assert.deepEqual(await excerpts.locator('[lang=en]').allTextContents(),
+                l?Array.from(q.extracts,x=>'Editorial translation'+x[2]):[]);
+            }
           }
           if(!k)await page.click('[data-ol-next]');
         }

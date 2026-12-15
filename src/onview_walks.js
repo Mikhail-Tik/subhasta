@@ -1639,6 +1639,22 @@ function ovQuizBind(el,quiz,key,fail,refresh,round){
       const out=$('p',row);
       out.textContent=!value?'':right?t('Верно. ','Correct. ')+t(...q.why):t('Проверьте подпись ещё раз. ','Check the caption again. ')+t(...q.why);
       out.classList.toggle('right',right);
+      // No spoilers in a blank round, even in the disclosure's accessible text.
+      const revealed=$('.ow-extract',row);
+      if(!value)revealed?.remove();
+      else if(!revealed&&q.extracts?.length){
+        const label=q.extracts.length===1?t('Строка из документа','Read the source'):t('Сопоставить два фрагмента','Compare the two passages');
+        out.insertAdjacentHTML('afterend',`<details class="ow-extract"><summary>${label}</summary>
+          ${q.extracts.map(([id,original,translation])=>{
+            const e=ovEventIndex.get(id);
+            if(!e)return '';
+            return `<figure>
+              <figcaption>${ovSource(e.url,t(...e.title)+' →')}</figcaption>
+              <blockquote lang="ru">${esc(original)}</blockquote>
+              ${t('',`<div lang="en"><small>Editorial translation</small>${esc(translation)}</div>`)}
+            </figure>`;
+          }).join('')}</details>`);
+      }
     });
     $('#ow-quiz-score',el).textContent=score+' / 3'+(score===3?solved:'');
   }

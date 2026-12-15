@@ -322,3 +322,9 @@
 #v-onview #ow-round p{max-width:68ch;font:16px/1.55 var(--ui);color:var(--ink);margin:8px 0 0}
 #ow-round .ow-actions{margin:14px 0 0}
 #ow-round:focus-visible{outline:2px solid var(--gilt);outline-offset:3px}
+#v-onview .ow-extract{border-top:1px solid var(--rule);margin-top:10px;overflow-wrap:anywhere}
+#v-onview .ow-extract summary{cursor:pointer;min-height:44px;padding:11px 0;color:inherit;font:16px/1.4 var(--ui)}
+#v-onview .ow-extract figure{margin:0 0 18px;padding-left:14px;border-left:2px solid var(--gilt)}
+#v-onview .ow-extract figcaption a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;margin:0}
+#v-onview .ow-extract blockquote,#v-onview .ow-extract figure div{margin:4px 0;font:19px/1.4 var(--read);color:inherit}
+#v-onview .ow-extract small{display:block;font:14px/1.4 var(--ui);margin:10px 0 3px}

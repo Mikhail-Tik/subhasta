@@ -449,6 +449,12 @@ function validateWalks(routes=OV_WALKS,lenses=OV_LENSES,foot=OV_FOOT,quizzes=OV_
     assert([0,1].every(l=>new Set(qs.map(q=>q.question[l])).size===3),'three distinct quiz questions');
     for(const q of qs){
       assert(q.works.length||q.events?.length,'quiz requires evidence');
+      if(q.extracts!==undefined){
+        assert(Array.isArray(q.extracts)&&q.extracts.length>0&&q.extracts.length===q.events?.length&&
+          q.extracts.every((row,i)=>Array.isArray(row)&&row.length===3&&row[0]===q.events[i]&&
+          row.slice(1).every(txt=>nonempty(txt)&&txt.length<=220&&!/[<>\r\n]/.test(txt))),
+          'quiz extracts must follow the cited records');
+      }
       if(q.routeOnly!==undefined){
         const programmes=[...Object.values(quizzes).flat(),...OV_EVENT_QUESTIONS];
         assert(q.routeOnly===true&&!q.works.length&&q.events?.length===1&&programmes.some(item=>

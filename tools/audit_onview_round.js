@@ -21,6 +21,7 @@ async function exercise(page,root,lang){
   };
   const blank=async()=>{
     assert.equal(await get('#ow-round').count(),1);
+    assert.equal(await get('.ow-extract').count(),0);
     assert.equal(await get('#ow-quiz-score').innerText(),'0 / 3');
     assert.equal(await get('#ow-score').innerText(),'0 / 3');
     assert.equal(await get('.ow-question [aria-pressed=true],.ow-question p:not(:empty),.ow-stamp,.ow-saved,[data-open-listings],[data-ow=journal]').count(),0);
@@ -42,6 +43,23 @@ async function exercise(page,root,lang){
   await press('[data-ow=task][data-i="0"]');await press('[data-ow=save]');
   const before=await memory();
   await personal();
+  assert.equal(await get('.ow-extract').count(),3);
+  const pair=get('[data-question="1"] .ow-extract');
+  await pair.locator('summary').press('Enter');
+  const quotes=OV_QUIZZES['kzn-symbols'][1].extracts;
+  assert.deepEqual(await pair.locator('blockquote[lang=ru]').allTextContents(),quotes.map(x=>x[1]));
+  assert.equal(await pair.locator('figure [lang=en]').count(),l*2);
+  assert.equal(await pair.locator('figcaption a[href^=https]').count(),2);
+  if(l)for(const row of quotes)assert((await pair.innerText()).includes(row[2]));
+  for(const width of [320,390,834,1440]){
+    await page.setViewportSize({width,height:880});
+    assert(await pair.evaluate(el=>el.clientWidth+1>=el.scrollWidth&&el.clientWidth>0));
+    if(take&&width===390){
+      fs.mkdirSync(take,{recursive:true});
+      await pair.screenshot({path:take+'/extracts-'+lang+'.jpg',quality:93});
+    }
+  }
+  await page.setViewportSize(l?{width:1440,height:950}:{width:390,height:844});
   await page.goto(other);
   await page.waitForSelector('.ow-offer');
   const reply=await send();
@@ -66,11 +84,14 @@ async function exercise(page,root,lang){
   assert.equal(await get('#ol-tip [data-ol-task="2"][aria-pressed=true]').count(),1);
   assert.equal(await get('#ol-tip .ow-question .right').count(),0);
   await press('.ol-quiz:not(.ol-listing) summary');await answer(2);
+  assert.equal(await get('#ol-tip .ow-extract').count(),1);
+  await press('#ol-tip .ow-extract summary');
+  assert.equal(await get('#ol-tip .ow-extract[open] blockquote').innerText(),OV_QUIZZES['kzn-symbols'][2].extracts[0][1]);
   await press('#ol-tip > a');
   await page.waitForSelector('#ow-round');
   assert.equal(page.url(),other);
   assert.equal(await get('#ow-quiz-score').innerText(),'2 / 3');
-  await press('#ow-retry');assert.equal(await get('[data-check-event] .right').count(),1);
+  await press('#ow-retry');assert.equal(await get('.ow-extract').count(),0);assert.equal(await get('[data-check-event] .right').count(),1);
   await press('#ow-round [data-ow=fresh]');await blank();
   await page.goto(root+'join/'+reverse);await page.waitForSelector('[data-quiz-source]');
   await blank();await answer(2);
