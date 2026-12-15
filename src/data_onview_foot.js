@@ -2,6 +2,10 @@
 // Contains information from OpenStreetMap © contributors, ODbL 1.0 · https://www.openstreetmap.org/copyright
 /** @type {Record<string,Record<string,[number,number]>>} */
 const OV_FOOT={
+  "perm-tyuz":{"perm-antiquities":[387,5],"perm-meshkov":[995,13],"perm-gallery":[1680,22]},
+  "perm-antiquities":{"perm-tyuz":[387,5],"perm-meshkov":[754,10],"perm-gallery":[1479,20]},
+  "perm-meshkov":{"perm-tyuz":[995,13],"perm-antiquities":[754,10],"perm-gallery":[1037,14]},
+  "perm-gallery":{"perm-tyuz":[1680,22],"perm-antiquities":[1479,20],"perm-meshkov":[1037,14]},
   "paris-fondation-louis-vuitton":{"paris-jardin-acclimatation":[736,10],"paris-petit-palais":[4569,61],"paris-carnavalet":[8366,112]},
   "paris-jardin-acclimatation":{"paris-fondation-louis-vuitton":[736,10],"paris-petit-palais":[4081,54],"paris-carnavalet":[7879,105]},
   "paris-petit-palais":{"paris-fondation-louis-vuitton":[4569,61],"paris-jardin-acclimatation":[4081,54],"paris-carnavalet":[4174,56]},

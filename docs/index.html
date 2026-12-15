@@ -9458,6 +9458,7 @@ const ON_VIEW_PLACES={
   'Nizhny Novgorod':{ru:'Нижний Новгород',ll:[44.0065,56.3281]},Kazan:{ru:'Казань',ll:[49.1233,55.7963]},
   Yekaterinburg:{ru:'Екатеринбург',ll:[60.5975,56.8389]},Novosibirsk:{ru:'Новосибирск',ll:[82.920302,55.028706]},
   Saransk:{ru:'Саранск',ll:[45.179702,54.185195]},
+  Perm:{ru:'Пермь',ll:[56.245056,58.013894]},
   Chelyabinsk:{ru:'Челябинск',ll:[61.4,55.16]}, Moscow:{ru:'Москва',ll:[37.6176,55.7558]}, 'Saint Petersburg':{ru:'Санкт-Петербург',ll:[30.3159,59.9391]},
   Venice:{ru:'Венеция',ll:[12.335,45.438]}, Sydney:{ru:'Сидней',ll:[151.21,-33.87]},
   Basel:{ru:'Базель',ll:[7.59,47.56]}, Oxford:{ru:'Оксфорд',ll:[-1.26,51.75]}
@@ -11479,6 +11480,85 @@ const OV_VENUES=[
     "lat": 59.935955,
     "lon": 30.346791,
     "url": "https://spbcult.ru/places/muzey-anny-akhmatovoy-v-fontannom-dome/"
+  },
+  {
+    "venueId": "perm-tyuz",
+    "city": "Perm",
+    "name": [
+      "Пермский театр юного зрителя · основная сцена",
+      "Perm Theatre for Young Audiences · Main Stage"
+    ],
+    "address": [
+      "ул. Екатерининская, 68",
+      "68 Ekaterininskaya Street"
+    ],
+    "lat": 58.01149,
+    "lon": 56.246664,
+    "url": "https://permtuz.ru/contacts/",
+    "lensIds": [
+      "books",
+      "art",
+      "history"
+    ]
+  },
+  {
+    "venueId": "perm-antiquities",
+    "city": "Perm",
+    "name": [
+      "Музей пермских древностей",
+      "Museum of Permian Antiquities"
+    ],
+    "address": [
+      "ул. Сибирская, 15, 4-й этаж",
+      "15 Sibirskaya Street, fourth floor"
+    ],
+    "lat": 58.013894,
+    "lon": 56.245056,
+    "url": "https://museumperm.ru/branch/mpd",
+    "lensIds": [
+      "history",
+      "hidden"
+    ]
+  },
+  {
+    "venueId": "perm-meshkov",
+    "city": "Perm",
+    "name": [
+      "Пермский краеведческий музей · Дом Мешкова",
+      "Perm Regional Museum · Meshkov House"
+    ],
+    "address": [
+      "ул. Монастырская, 11",
+      "11 Monastyrskaya Street"
+    ],
+    "lat": 58.018771,
+    "lon": 56.246507,
+    "url": "https://museumperm.ru/branch/dommeshkova",
+    "lensIds": [
+      "history",
+      "books",
+      "hidden"
+    ]
+  },
+  {
+    "venueId": "perm-gallery",
+    "city": "Perm",
+    "name": [
+      "Пермская государственная художественная галерея",
+      "Perm State Art Gallery"
+    ],
+    "address": [
+      "ул. Советская, 1, корпус 5",
+      "1 Sovetskaya Street, building 5"
+    ],
+    "lat": 58.021235,
+    "lon": 56.258455,
+    "url": "https://permartmuseum.ru/page/visitation",
+    "lensIds": [
+      "art",
+      "history",
+      "books"
+    ]
   }
 ];
 /** @type {OnViewMuseum[]} */
@@ -13358,7 +13438,10 @@ const OV_COLLECTION=[
       "Музей называет полотно 1912 года в начале маршрута по обновлённым залам 1–14. Номер картины в собрании — Ж-375.",
       "The museum names the 1912 painting at the beginning of its route through galleries 1–14. Its inventory number is Ж-375."
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-petrov-vodkin-2018": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._kupanie_krasnogo_konya._1912._gtg/index.php"
+    }
   },
   {
     "id": "ru-ivanov-appearance-of-christ",
@@ -17967,12 +18050,25 @@ const OV_COLLECTION=[
         "The gallery purchased the painting from the artist in 1920."
       ]
     },
-    "show": null,
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Kuzma Petrov-Vodkin. The 140th Anniversary of His Birth",
+      "titleRu": "Кузьма Сергеевич Петров-Водкин. К 140-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._1918_god_v_petrograde._1920._gtg/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/kuzma-sergeevich-petrov-vodkin-to-the-140th-anniversary-of-the-birth/",
+      "from": "2018-05-24",
+      "to": "2018-08-20"
+    },
     "note": [
       "За спиной женщины с ребёнком найдите декреты на стенах и разбитые окна. 1918 год относится к сюжету, 1920-й — к созданию картины.",
       "Look beyond the woman and child for decrees on walls and broken windows. The scene is set in 1918. Petrov-Vodkin painted it in 1920."
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-petrov-vodkin-2018": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._1918_god_v_petrograde._1920._gtg/index.php"
+    }
   },
   {
     "id": "ru-petrov-vodkin-housewarming",
@@ -30005,7 +30101,11 @@ const OV_COLLECTION=[
       "Хлеб, картофель и селёдку Петров-Водкин написал на клеёнке. Сверьте основу в каталоге с этикеткой четвёртого зала.",
       "Petrov-Vodkin painted bread, potatoes and herring on oilcloth. Check the support against the room four label."
     ],
-    "checked": "2026-12-15"
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-petrov-vodkin-2018": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov_vodkin_ks_seledka_1918_zhb_1254/index.php",
+      "rm-dreams-2017": "https://rusmuseumvrm.ru/data/vtours/mechty/items/petrov_vodkin_ks_seledka_1918_zhb_1254/index.php"
+    }
   },
   {
     "id": "ru-pushkin-friedrich-giant-mountains",
@@ -34976,6 +35076,1896 @@ const OV_COLLECTION=[
       "rights": "https://www.metmuseum.org/hubs/open-access",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
+  },
+  {
+    "id": "ru-petrov-vodkin-akhmatova",
+    "artist": "Kuzma Petrov-Vodkin",
+    "artistRu": "Кузьма Петров-Водкин",
+    "title": "Portrait of Anna Akhmatova",
+    "titleRu": "Портрет А. А. Ахматовой",
+    "year": "1922",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "54.5 × 43.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-2407",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov_vodkin_ks_portret_aaahmatovoy_1922_zh_2407/index.php",
+      "provenance": [
+        "Музей приобрёл портрет у художника в 1933 году на выставке «Художники РСФСР за XV лет».",
+        "Purchased from the artist in 1933 at the exhibition marking fifteen years of art in the Russian republic."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Kuzma Petrov-Vodkin. The 140th Anniversary of His Birth",
+      "titleRu": "Кузьма Сергеевич Петров-Водкин. К 140-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov_vodkin_ks_portret_aaahmatovoy_1922_zh_2407/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/kuzma-sergeevich-petrov-vodkin-to-the-140th-anniversary-of-the-birth/",
+      "from": "2018-05-24",
+      "to": "2018-08-20"
+    },
+    "note": [
+      "Вспомните знакомый по рисункам профиль Ахматовой. Как Петров-Водкин меняет привычный ракурс? В подписи к портрету третьего зала музей разбирает этот выбор.",
+      "Think of Akhmatova’s familiar profile in drawings. How does Petrov-Vodkin change the angle? The room three label discusses his choice."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-petrov-vodkin-2018": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov_vodkin_ks_portret_aaahmatovoy_1922_zh_2407/index.php"
+    }
+  },
+  {
+    "id": "ru-petrov-vodkin-ehrenburg",
+    "artist": "Kuzma Petrov-Vodkin",
+    "artistRu": "Кузьма Петров-Водкин",
+    "title": "Portrait of L. M. Ehrenburg",
+    "titleRu": "Портрет Л.М. Эренбург",
+    "year": "1924",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "60 × 49.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-8789",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._portret_l.m._erenburg._1924._zh-8789_/index.php",
+      "provenance": [
+        "Поступил в 1971 году из собрания Б. А. Бланкштейна в Ленинграде.",
+        "From B. A. Blankstein’s collection in Leningrad in 1971."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Kuzma Petrov-Vodkin. The 140th Anniversary of His Birth",
+      "titleRu": "Кузьма Сергеевич Петров-Водкин. К 140-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._portret_l.m._erenburg._1924._zh-8789_/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/kuzma-sergeevich-petrov-vodkin-to-the-140th-anniversary-of-the-birth/",
+      "from": "2018-05-24",
+      "to": "2018-08-20"
+    },
+    "note": [
+      "Сравните с портретом Анны Ахматовой. Разница в ширине холстов всего шесть сантиметров. На каком из них лицо кажется ближе?",
+      "Compare the portrait of Anna Akhmatova. The canvases differ in width by only six centimetres. Which face feels closer?"
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-petrov-vodkin-2018": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._portret_l.m._erenburg._1924._zh-8789_/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov_vodkin_ks_portret_aaahmatovoy_1922_zh_2407/index.php"
+  },
+  {
+    "id": "ru-petrov-vodkin-self-1918",
+    "artist": "Kuzma Petrov-Vodkin",
+    "artistRu": "Кузьма Петров-Водкин",
+    "title": "Self-Portrait",
+    "titleRu": "Автопортрет",
+    "year": "1918",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "80.5 × 65 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-2400",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov_vodkin_ks_avtoportret_1918_zh_2400/index.php",
+      "provenance": [
+        "В 1924 году поступил из Государственного музейного фонда.",
+        "From the State Museum Fund in 1924."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Kuzma Petrov-Vodkin. The 140th Anniversary of His Birth",
+      "titleRu": "Кузьма Сергеевич Петров-Водкин. К 140-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov_vodkin_ks_avtoportret_1918_zh_2400/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/kuzma-sergeevich-petrov-vodkin-to-the-140th-anniversary-of-the-birth/",
+      "from": "2018-05-24",
+      "to": "2018-08-20"
+    },
+    "note": [
+      "Два автопортрета совпадают вплоть до миллиметра. В третьем зале искали бы Ж-2400, в четвёртом — Ж-2414. Сравните даты на этикетках.",
+      "Two self-portraits match to the millimetre. Look for Ж-2400 in room three and Ж-2414 in room four. Compare the dates on the labels."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-petrov-vodkin-2018": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov_vodkin_ks_avtoportret_1918_zh_2400/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._avtoportret._1926-1927._zh-2414/index.php"
+  },
+  {
+    "id": "ru-petrov-vodkin-self-1926",
+    "artist": "Kuzma Petrov-Vodkin",
+    "artistRu": "Кузьма Петров-Водкин",
+    "title": "Self-Portrait",
+    "titleRu": "Автопортрет",
+    "year": "1926–1927",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "80.5 × 65 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-2414",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._avtoportret._1926-1927._zh-2414/index.php",
+      "provenance": [
+        "В 1932 году портрет поступил из Академии художеств.",
+        "From the Academy of Arts in 1932."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Kuzma Petrov-Vodkin. The 140th Anniversary of His Birth",
+      "titleRu": "Кузьма Сергеевич Петров-Водкин. К 140-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._avtoportret._1926-1927._zh-2414/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/kuzma-sergeevich-petrov-vodkin-to-the-140th-anniversary-of-the-birth/",
+      "from": "2018-05-24",
+      "to": "2018-08-20"
+    },
+    "note": [
+      "В 1926–1927 годах художник вернулся к формату автопортрета 1918 года. Различить работы помогают годы поступления и номера в каталоге.",
+      "In 1926–1927 the artist returned to the format of his 1918 self-portrait. Accession years and inventory numbers distinguish the two canvases."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-petrov-vodkin-2018": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._avtoportret._1926-1927._zh-2414/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov_vodkin_ks_avtoportret_1918_zh_2400/index.php"
+  },
+  {
+    "id": "ru-petrov-vodkin-self-1929",
+    "artist": "Kuzma Petrov-Vodkin",
+    "artistRu": "Кузьма Петров-Водкин",
+    "title": "Self-Portrait",
+    "titleRu": "Автопортрет",
+    "year": "1929",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "47 × 37 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-2430",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._avtoportret._1929._zh-2430/index.php",
+      "provenance": [
+        "В 1945 году приобретён у вдовы художника М. Ф. Петровой-Водкиной в Ленинграде.",
+        "Purchased from the artist’s widow, M. F. Petrova-Vodkina, in Leningrad in 1945."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Kuzma Petrov-Vodkin. The 140th Anniversary of His Birth",
+      "titleRu": "Кузьма Сергеевич Петров-Водкин. К 140-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._avtoportret._1929._zh-2430/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/kuzma-sergeevich-petrov-vodkin-to-the-140th-anniversary-of-the-birth/",
+      "from": "2018-05-24",
+      "to": "2018-08-20"
+    },
+    "note": [
+      "Третий автопортрет гораздо меньше двух ранних. Его высота 47 см, а полотно 1918 года достигает 80,5 см. Как на таком формате меняется кадрирование лица?",
+      "The third self-portrait stands 47 cm high, compared with 80.5 cm for the 1918 canvas. How does the smaller format change the framing of the face?"
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-petrov-vodkin-2018": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._avtoportret._1929._zh-2430/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov_vodkin_ks_avtoportret_1918_zh_2400/index.php"
+  },
+  {
+    "id": "ru-petrov-vodkin-cluny",
+    "artist": "Kuzma Petrov-Vodkin",
+    "artistRu": "Кузьма Петров-Водкин",
+    "title": "View of the Cluny Museum in Paris",
+    "titleRu": "Вид музея Клюни в Париже",
+    "year": "1908",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "65 × 49 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "ЖБ-1241",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._vid_muzeya_klyuni_v_parizhe._1908._zhb-1241/index.php",
+      "provenance": [
+        "Приобретён у художника в Петрограде в 1920 году.",
+        "Purchased from the artist in Petrograd in 1920."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Kuzma Petrov-Vodkin. The 140th Anniversary of His Birth",
+      "titleRu": "Кузьма Сергеевич Петров-Водкин. К 140-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._vid_muzeya_klyuni_v_parizhe._1908._zhb-1241/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/kuzma-sergeevich-petrov-vodkin-to-the-140th-anniversary-of-the-birth/",
+      "from": "2018-05-24",
+      "to": "2018-08-20"
+    },
+    "note": [
+      "Париж появляется в двух залах. Музей Клюни Петров-Водкин написал в начале века, а к собору Парижской Богоматери обратился через шестнадцать лет.",
+      "Paris appears in two rooms. Petrov-Vodkin painted the Cluny Museum early in the century and turned to Notre-Dame sixteen years later."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-petrov-vodkin-2018": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._vid_muzeya_klyuni_v_parizhe._1908._zhb-1241/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._parizh._notr-dam._1924._zhb-1273/index.php"
+  },
+  {
+    "id": "ru-petrov-vodkin-notre-dame",
+    "artist": "Kuzma Petrov-Vodkin",
+    "artistRu": "Кузьма Петров-Водкин",
+    "title": "Paris. Notre-Dame",
+    "titleRu": "Париж. Нотр-Дам",
+    "year": "1924",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "60 × 50 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "ЖБ-1273",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._parizh._notr-dam._1924._zhb-1273/index.php",
+      "provenance": [
+        "В 1945 году приобретена у вдовы художника М. Ф. Петровой-Водкиной в Ленинграде.",
+        "Purchased from the artist’s widow, M. F. Petrova-Vodkina, in Leningrad in 1945."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Kuzma Petrov-Vodkin. The 140th Anniversary of His Birth",
+      "titleRu": "Кузьма Сергеевич Петров-Водкин. К 140-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._parizh._notr-dam._1924._zhb-1273/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/kuzma-sergeevich-petrov-vodkin-to-the-140th-anniversary-of-the-birth/",
+      "from": "2018-05-24",
+      "to": "2018-08-20"
+    },
+    "note": [
+      "Сравните два вида Парижа. «Нотр-Дам» шире «Вида музея Клюни» всего на сантиметр. Какая часть архитектуры вошла в каждый из вертикальных холстов?",
+      "Compare the two Paris views. Notre-Dame is just one centimetre wider than the view of Cluny. How much of each building fits into the upright canvas?"
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-petrov-vodkin-2018": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._parizh._notr-dam._1924._zhb-1273/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._vid_muzeya_klyuni_v_parizhe._1908._zhb-1241/index.php"
+  },
+  {
+    "id": "ru-petrov-vodkin-apples",
+    "artist": "Kuzma Petrov-Vodkin",
+    "artistRu": "Кузьма Петров-Водкин",
+    "title": "Apples",
+    "titleRu": "Яблоки",
+    "year": "1917",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "41.5 × 58 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-8014",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._yabloki._1917._zh-8014/index.php",
+      "provenance": [
+        "В 1964 году поступили из Эрмитажа. Ранее принадлежали Ф. Ф. Нотгафту.",
+        "Transferred from the Hermitage in 1964. Previously owned by F. F. Notgaft."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Kuzma Petrov-Vodkin. The 140th Anniversary of His Birth",
+      "titleRu": "Кузьма Сергеевич Петров-Водкин. К 140-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._yabloki._1917._zh-8014/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/kuzma-sergeevich-petrov-vodkin-to-the-140th-anniversary-of-the-birth/",
+      "from": "2018-05-24",
+      "to": "2018-08-20"
+    },
+    "note": [
+      "Сравните с «Яблоками и листьями» Репина. В седьмом зале выставки Петрова-Водкина подпись предлагает проследить отражения на округлой поверхности плода.",
+      "Compare Repin’s Apples and Leaves. The label in room seven of the Petrov-Vodkin exhibition draws attention to reflections on the round surface of the fruit."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-petrov-vodkin-2018": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._yabloki._1917._zh-8014/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._yabloki_i_listya._1879._zh-4046/index.php"
+  },
+  {
+    "id": "ru-petrov-vodkin-inkwell",
+    "artist": "Kuzma Petrov-Vodkin",
+    "artistRu": "Кузьма Петров-Водкин",
+    "title": "Still Life with an Inkwell",
+    "titleRu": "Натюрморт с чернильницей",
+    "year": "1934",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "48 × 37 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "ЖБ-1270",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._natyurmort__s_chernilnicey._1934._zhb-1270/index.php",
+      "provenance": [
+        "В 1935 году поступил с Первой выставки ленинградских художников через Ленсовет.",
+        "Received through the Leningrad City Soviet in 1935 from the First Exhibition of Leningrad Artists."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Kuzma Petrov-Vodkin. The 140th Anniversary of His Birth",
+      "titleRu": "Кузьма Сергеевич Петров-Водкин. К 140-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._natyurmort__s_chernilnicey._1934._zhb-1270/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/kuzma-sergeevich-petrov-vodkin-to-the-140th-anniversary-of-the-birth/",
+      "from": "2018-05-24",
+      "to": "2018-08-20"
+    },
+    "note": [
+      "Что связывает чернильницу с биографией художника? В третьем зале музей вспоминает, как Петров-Водкин на время оставил живопись и писал автобиографическую прозу.",
+      "What links the inkwell with the artist’s life? The room three text tells how Petrov-Vodkin set painting aside for a time and wrote autobiographical prose."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-petrov-vodkin-2018": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._natyurmort__s_chernilnicey._1934._zhb-1270/index.php"
+    }
+  },
+  {
+    "id": "ru-petrov-vodkin-workers",
+    "artist": "Kuzma Petrov-Vodkin",
+    "artistRu": "Кузьма Петров-Водкин",
+    "title": "Workers",
+    "titleRu": "Рабочие",
+    "year": "1926",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "97 × 106.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "ЖБ-1256",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._rabochie._1926._zhb-1256_/index.php",
+      "provenance": [
+        "В 1933 году поступила от автора с выставки «Художники РСФСР за 15 лет» в Ленинграде.",
+        "Received from the artist in 1933 at the exhibition in Leningrad marking fifteen years of art in the Russian republic."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Kuzma Petrov-Vodkin. The 140th Anniversary of His Birth",
+      "titleRu": "Кузьма Сергеевич Петров-Водкин. К 140-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._rabochie._1926._zhb-1256_/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/kuzma-sergeevich-petrov-vodkin-to-the-140th-anniversary-of-the-birth/",
+      "from": "2018-05-24",
+      "to": "2018-08-20"
+    },
+    "note": [
+      "В архивах двух выставок «Рабочие» числятся в пятом зале. Сверьте годы самих выставок и размер полотна. Номер зала случайно совпал.",
+      "Both exhibition records place Workers in room five. Compare the exhibition dates and the canvas dimensions. The room numbers happen to coincide."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-dreams-2017": "https://rusmuseumvrm.ru/data/vtours/mechty/items/petrov-vodkin_k.s._rabochie._1926._zhb-1256_/index.php",
+      "rm-petrov-vodkin-2018": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._rabochie._1926._zhb-1256_/index.php"
+    }
+  },
+  {
+    "id": "ru-petrov-vodkin-fantasy",
+    "artist": "Kuzma Petrov-Vodkin",
+    "artistRu": "Кузьма Петров-Водкин",
+    "title": "Fantasy",
+    "titleRu": "Фантазия",
+    "year": "1925",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "50 × 64.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "ЖБ-1262",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._fantaziya._1925._zhb-1262_/index.php",
+      "provenance": [
+        "Музей приобрёл картину у художника в 1933 году.",
+        "Purchased from the artist in 1933."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Kuzma Petrov-Vodkin. The 140th Anniversary of His Birth",
+      "titleRu": "Кузьма Сергеевич Петров-Водкин. К 140-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._fantaziya._1925._zhb-1262_/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/kuzma-sergeevich-petrov-vodkin-to-the-140th-anniversary-of-the-birth/",
+      "from": "2018-05-24",
+      "to": "2018-08-20"
+    },
+    "note": [
+      "Музей предлагает вспомнить «Купание красного коня». Между картинами тринадцать лет. Как меняется движение лошади в «Фантазии»?",
+      "The museum invites a comparison with Bathing the Red Horse, painted thirteen years earlier. How has the horse’s movement changed in Fantasy?"
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-dreams-2017": "https://rusmuseumvrm.ru/data/vtours/mechty/items/petrov-vodkin_k.s._fantaziya._1925._zhb-1262_/index.php",
+      "rm-petrov-vodkin-2018": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov-vodkin_k.s._fantaziya._1925._zhb-1262_/index.php"
+    },
+    "comparisonUrl": "https://my.tretyakov.ru/app/masterpiece/8399"
+  },
+  {
+    "id": "ru-petrov-vodkin-line-of-fire",
+    "artist": "Kuzma Petrov-Vodkin",
+    "artistRu": "Кузьма Петров-Водкин",
+    "title": "In the Line of Fire",
+    "titleRu": "На линии огня",
+    "year": "1916",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "196 × 275 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "ЖБ–1894",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/18_19/petrov_vodkin_ks_na_linii_ognya_1916_zhb1894/index.php",
+      "provenance": [
+        "В 1951 году картину подарили вдова и дочь художника в Ленинграде.",
+        "A gift from the artist’s widow and daughter in Leningrad in 1951."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Military Life in Russian Art from the 16th to the 20th Century",
+      "titleRu": "Картины военной жизни в отечественном искусстве XVI–XX веков",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/kart_voen_zhizni/items/zhb_1894/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/kartiny-voennoy-zhizni/",
+      "from": "2022-10-20",
+      "to": "2023-05-09"
+    },
+    "note": [
+      "Один холст можно проследить по трём выставкам. На самой ранней он числится в первом зале, в двух следующих — в пятом. Во всех трёх этикетках ширина равна 275 см.",
+      "Three exhibitions document this canvas. It appears in room one in the earliest record and room five in the next two. All three labels give its width as 275 cm."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-military-life-2022": "https://rusmuseumvrm.ru/data/vtours/kart_voen_zhizni/items/zhb_1894/index.php",
+      "rm-petrov-vodkin-2018": "https://rusmuseumvrm.ru/data/vtours/petrov-vodkin/items/petrov_vodkin_ks_na_linii_ognya_1916_zhb1894/index.php",
+      "rm-dreams-2017": "https://rusmuseumvrm.ru/data/vtours/mechty/items/petrov_vodkin_ks_na_linii_ognya_1916_zhb1894/index.php"
+    }
+  },
+  {
+    "id": "ru-repin-apples",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Apples and Leaves",
+    "titleRu": "Яблоки и листья",
+    "year": "1879",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "64 × 75.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4046",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._yabloki_i_listya._1879._zh-4046/index.php",
+      "provenance": [
+        "Поступили в дар в 1919 году в Петрограде. Ранее находились в собрании семьи Добычиных.",
+        "Received as a gift in Petrograd in 1919. Previously in the Dobychin family collection."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._yabloki_i_listya._1879._zh-4046/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "В третьем зале ретроспективы Репина нашлось место натюрморту. Сопоставьте его с «Яблоками» Петрова-Водкина, написанными через 38 лет.",
+      "Room three of the Repin retrospective included this still life. Compare it with Petrov-Vodkin’s Apples, painted 38 years later."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._yabloki_i_listya._1879._zh-4046/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/petrov-vodkin_k.s._yabloki._1917._zh-8014/index.php"
+  },
+  {
+    "id": "ru-repin-self-1878",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Self-Portrait",
+    "titleRu": "Автопортрет",
+    "year": "1878",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "60.5 × 49.6 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-mikhailovsky",
+      "inventory": "Ж-4063",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._avtoportret._1878._zh-4063/index.php",
+      "provenance": [
+        "В 1918 году поступил из собрания Н. Д. Ермакова в Петрограде.",
+        "From N. D. Ermakov’s Petrograd collection in 1918."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._avtoportret._1878._zh-4063/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "У первого зала хронологический подзаголовок «1864–1873». Он относится к учёбе в Академии. На этикетке самого автопортрета стоит 1878 год.",
+      "The dates 1864–1873 in the room one heading refer to studies at the Academy. The self-portrait’s own label gives 1878."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._avtoportret._1878._zh-4063/index.php"
+    }
+  },
+  {
+    "id": "ru-repin-bekhterev",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Portrait of Vladimir Bekhterev",
+    "titleRu": "Портрет Владимира Бехтерева",
+    "year": "1913",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "107 × 78 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-6545",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_vladimira_behtereva._1913._zh-6545/index.php",
+      "provenance": [
+        "В 1956 году поступил из Института физиологии имени И. П. Павлова в Ленинграде.",
+        "From the Pavlov Institute of Physiology in Leningrad in 1956."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_vladimira_behtereva._1913._zh-6545/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "В разделе «Пенаты» музей вспоминает беседы Репина с врачом Владимиром Бехтеревым. Найдите, где на портрете особенно заметен густой мазок.",
+      "The Penaty section recalls Repin’s conversations with physician Vladimir Bekhterev. Look for the thickest brushwork in the portrait."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_vladimira_behtereva._1913._zh-6545/index.php"
+    }
+  },
+  {
+    "id": "ru-repin-besieged-moscow",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "In Besieged Moscow",
+    "titleRu": "В осажденной Москве",
+    "year": "1912",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "88.5 × 124.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-2777",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._v_osazhdennoy_moskve._1912._zh-2777/index.php",
+      "provenance": [
+        "В 1918 году поступила из собрания Н. Д. Ермакова в Петрограде.",
+        "From N. D. Ermakov’s Petrograd collection in 1918."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._v_osazhdennoy_moskve._1912._zh-2777/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "В этикетке дважды встречается 1912 год. В скобках музей ссылается на другой вариант в Третьяковской галерее. Петербургский холст имеет номер Ж-2777.",
+      "The date 1912 appears twice on the label. The parentheses refer to another version in the Tretyakov Gallery. The St Petersburg canvas bears the number Ж-2777."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._v_osazhdennoy_moskve._1912._zh-2777/index.php"
+    }
+  },
+  {
+    "id": "ru-repin-vera",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Portrait of Vera Repina",
+    "titleRu": "Портрет Веры Репиной",
+    "year": "1876",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "59 × 49 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4086",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._portret_veri_repinoy._1876._zh-4086/index.php",
+      "provenance": [
+        "Музей получил портрет в 1937 году. Ранее он находился в собрании В. А. Фролова в Ленинграде.",
+        "Entered the museum in 1937. Previously in V. A. Frolov’s collection in Leningrad."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_veri_repinoy._1876._zh-4086/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "Репин писал жену в последний год своего парижского пребывания. Годом раньше он изобразил её вместе с дочерью в «Пикнике».",
+      "Repin painted his wife in the final year of his Paris stay. A year earlier he had pictured her with their daughter in Picnic."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._portret_veri_repinoy._1876._zh-4086/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._piknik._1875._zh-4073/index.php"
+  },
+  {
+    "id": "ru-repin-singing-peasant",
+    "artist": "Ilya Repin",
+    "artistRu": "Илья Репин",
+    "title": "Singing Peasant",
+    "titleRu": "Поющий крестьянин",
+    "year": "1879",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "28 × 24 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-6276",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/repin_i._e._poyuschiy_krestyanin._1879._zh-6276/index.php",
+      "provenance": [
+        "В 1924 году поступил из Академии художеств.",
+        "From the Academy of Arts in 1924."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Ilya Repin. The 175th Anniversary of His Birth",
+      "titleRu": "И. Е. Репин. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._poyuschiy_krestyanin._1879._zh-6276/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/i-e-repin-to-the-175th-anniversary-from-the-birthday/",
+      "from": "2019-10-03",
+      "to": "2020-03-09"
+    },
+    "note": [
+      "Интервал 1877–1924 в подписи относится к картине «Крестный ход в дубовом лесу. Явленная икона». Этюд певца Репин создал в 1879 году.",
+      "The dates 1877–1924 on the label refer to Religious Procession in an Oak Forest. The Revealed Icon. Repin made this study of a singer in 1879."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-repin-2019": "https://rusmuseumvrm.ru/data/vtours/repin/items/repin_i._e._poyuschiy_krestyanin._1879._zh-6276/index.php"
+    }
+  },
+  {
+    "id": "ru-roerich-heavens",
+    "artist": "Nicholas Roerich",
+    "artistRu": "Николай Рерих",
+    "title": "Battle in the Heavens",
+    "titleRu": "Небесный бой",
+    "year": "1912",
+    "medium": [
+      "Картон, темпера",
+      "tempera on cardboard"
+    ],
+    "size": "66 × 95 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-1978",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_1978/index.php",
+      "provenance": [
+        "В 1920 году поступил из собрания А. А. Коровина.",
+        "From A. A. Korovin’s collection in 1920."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh_1978/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "from": "2020-11-12",
+      "to": "2021-05-10"
+    },
+    "note": [
+      "В «Небесном бое» из второго зала найдите клубящиеся облака. Проверьте основу и формат — картон шириной 95 см.",
+      "Find the billowing clouds in Battle in the Heavens in room two. Check the support and format. Roerich painted on cardboard 95 cm wide."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-roerich-2020": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh_1978/index.php"
+    }
+  },
+  {
+    "id": "ru-roerich-uglich",
+    "artist": "Nicholas Roerich",
+    "artistRu": "Николай Рерих",
+    "title": "Resurrection Monastery in Uglich",
+    "titleRu": "Воскресенский монастырь в Угличе",
+    "year": "1904",
+    "medium": [
+      "Дерево, масло",
+      "oil on wood"
+    ],
+    "size": "46 × 83 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-1977",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-1977/index.php",
+      "provenance": [
+        "В 1920 году поступил из собрания Ж. Л. Румановой в Петрограде.",
+        "From Zh. L. Rumanova’s collection in Petrograd in 1920."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1977/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "from": "2020-11-12",
+      "to": "2021-05-10"
+    },
+    "note": [
+      "Во время поездок 1903–1904 годов Рерих посетил около сорока городов. Вид монастыря в Угличе художник написал маслом по дереву.",
+      "Roerich visited about forty towns on his travels in 1903–1904. He painted this view of the Uglich monastery in oils on wood."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-roerich-2020": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1977/index.php"
+    }
+  },
+  {
+    "id": "ru-roerich-ominous",
+    "artist": "Nicholas Roerich",
+    "artistRu": "Николай Рерих",
+    "title": "The Ominous Ones",
+    "titleRu": "Зловещие",
+    "year": "1901",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "104 × 233.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-1958",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-1958/index.php",
+      "provenance": [
+        "В 1902 году музей купил картину у Рериха на Весенней выставке Императорской Академии художеств.",
+        "Purchased from Roerich at the Imperial Academy of Arts Spring Exhibition in 1902."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1958/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "from": "2020-11-12",
+      "to": "2021-05-10"
+    },
+    "note": [
+      "В эскизе за птицами был город. По рассказу музея, после разговора с Архипом Куинджи Рерих убрал верхнюю часть композиции и оставил чёрных птиц главными героями.",
+      "A town stood behind the birds in the sketch. The museum recounts how Roerich removed the upper part after a conversation with Arkhip Kuindzhi, giving the black birds centre stage."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-roerich-2020": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1958/index.php"
+    }
+  },
+  {
+    "id": "ru-roerich-serpent",
+    "artist": "Nicholas Roerich",
+    "artistRu": "Николай Рерих",
+    "title": "The Serpent Maiden",
+    "titleRu": "Змиевна",
+    "year": "1906",
+    "medium": [
+      "Картон, темпера",
+      "tempera on cardboard"
+    ],
+    "size": "50 × 39 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-1962",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._zmievna._1906._zh-1962/index.php",
+      "provenance": [
+        "Дар М. К. Тенишевой в Петербурге в 1910 году.",
+        "A gift from M. K. Tenisheva in St Petersburg in 1910."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1962/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "from": "2020-11-12",
+      "to": "2021-05-10"
+    },
+    "note": [
+      "Во втором зале две работы на картоне связывает движение облаков. Сравните узкий вертикальный формат «Змиевны» с горизонталью «Небесного боя».",
+      "Moving clouds link two works on cardboard in room two. Compare the upright format of The Serpent Maiden with the horizontal sweep of Battle in the Heavens."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-roerich-2020": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1962/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_1978/index.php"
+  },
+  {
+    "id": "ru-roerich-nevsky",
+    "artist": "Nicholas Roerich",
+    "artistRu": "Николай Рерих",
+    "title": "Alexander Nevsky Defeats Jarl Birger",
+    "titleRu": "Александр Невский поражает ярла Биргера",
+    "year": "1904",
+    "medium": [
+      "Картон, гуашь",
+      "gouache on cardboard"
+    ],
+    "size": "28 × 45 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-1960",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/rerih_n._k._aleksandr_nevskiy_porazhaet_yarla_birgera._1904._zh-1960/index.php",
+      "provenance": [
+        "В 1910 году поступила от М. К. Тенишевой.",
+        "Received from M. K. Tenisheva in 1910."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Nicholas Roerich. In Search of Shambhala",
+      "titleRu": "Николай Рерих. В поисках Шамбалы",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1960/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/nikolay-rerikh-v-poiskakh-shambaly/",
+      "from": "2020-11-12",
+      "to": "2021-05-10"
+    },
+    "note": [
+      "В первом зале эту работу и вид монастыря в Угличе объединяет 1904 год. Для исторического сюжета Рерих выбрал гуашь и картон, для вида монастыря — масло и дерево.",
+      "Two works in room one share the date 1904. Roerich chose gouache on cardboard for this historical scene and oil on wood for his view of the Uglich monastery."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-roerich-2020": "https://rusmuseumvrm.ru/data/vtours/roerich/items/zh-1960/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-1977/index.php"
+  },
+  {
+    "id": "ru-surikov-boat",
+    "artist": "Vasily Surikov",
+    "artistRu": "Василий Суриков",
+    "title": "In a Boat",
+    "titleRu": "В лодке",
+    "year": "1891–1894",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "26 × 33.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4251",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4251/index.php",
+      "provenance": [
+        "Музей датирует поступление 1940 годом. Источник — Комитет по делам искусств в Москве.",
+        "Transferred by the Committee for Arts in Moscow in 1940."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Vasily Surikov. The 175th Anniversary Exhibition",
+      "titleRu": "Василий Суриков. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4251/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/vasiliy-surikov/",
+      "from": "2023-12-01",
+      "to": "2024-06-10"
+    },
+    "note": [
+      "У этюдов «В лодке» и «Казаки в лодке» совпадает диапазон дат. Ширина первого всего 33,5 см. Сверьте её с этикеткой второго в том же зале.",
+      "In a Boat and Cossacks in a Boat share a date range. The first study is just 33.5 cm wide. Check the other label in the same room."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "spb-surikov-175": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4251/index.php"
+    },
+    "yearRu": "Между 1891–1894",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4244/index.php"
+  },
+  {
+    "id": "ru-surikov-cossacks-boat",
+    "artist": "Vasily Surikov",
+    "artistRu": "Василий Суриков",
+    "title": "Cossacks in a Boat",
+    "titleRu": "Казаки в лодке",
+    "year": "1891–1894",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "65.5 × 99 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4244",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4244/index.php",
+      "provenance": [
+        "Поступили в 1937 году из Комитета по делам искусств в Москве.",
+        "Transferred by the Committee for Arts in Moscow in 1937."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Vasily Surikov. The 175th Anniversary Exhibition",
+      "titleRu": "Василий Суриков. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4244/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/vasiliy-surikov/",
+      "from": "2023-12-01",
+      "to": "2024-06-10"
+    },
+    "note": [
+      "Кто позировал художнику в образе казаков? В четвёртом зале музей называет красноярских чиновников братьев Гоголевых.",
+      "Who sat for the Cossacks? The text in room four identifies the Gogolev brothers, civil servants from Krasnoyarsk."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "spb-surikov-175": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4244/index.php"
+    },
+    "yearRu": "Между 1891–1894",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4251/index.php"
+  },
+  {
+    "id": "ru-surikov-rzhidin",
+    "artist": "Vasily Surikov",
+    "artistRu": "Василий Суриков",
+    "title": "Rzhidin, a Don Cossack",
+    "titleRu": "Донской казак Ржидин",
+    "year": "1891–1894",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "32 × 24 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4247",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4247/index.php",
+      "provenance": [
+        "Поступил в 1939 году. Среди прежних владельцев музей указывает И. П. Киселёва в Ленинграде.",
+        "Entered in 1939. The museum lists I. P. Kiselyov in Leningrad among the former owners."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Vasily Surikov. The 175th Anniversary Exhibition",
+      "titleRu": "Василий Суриков. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4247/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/vasiliy-surikov/",
+      "from": "2023-12-01",
+      "to": "2024-06-10"
+    },
+    "note": [
+      "Сопоставьте два этюда к «Покорению Сибири Ермаком». У портрета Ржидина вертикальный формат, у сцены в лодке — горизонтальный.",
+      "Compare two studies for The Conquest of Siberia by Yermak. Rzhidin’s portrait is upright and the boat scene is horizontal."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "spb-surikov-175": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4247/index.php"
+    },
+    "yearRu": "Между 1891–1894",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4244/index.php"
+  },
+  {
+    "id": "ru-surikov-dobrinskaya",
+    "artist": "Vasily Surikov",
+    "artistRu": "Василий Суриков",
+    "title": "Portrait of A. A. Dobrinskaya",
+    "titleRu": "Портрет А. А. Добринской",
+    "year": "1911",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "61 × 47.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4239",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4239/index.php",
+      "provenance": [
+        "В 1927 году поступил от К. Ф. Арнинг в Ленинграде.",
+        "Received from K. F. Arning in Leningrad in 1927."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Vasily Surikov. The 175th Anniversary Exhibition",
+      "titleRu": "Василий Суриков. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4239/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/vasiliy-surikov/",
+      "from": "2023-12-01",
+      "to": "2024-06-10"
+    },
+    "note": [
+      "Анастасия Добринская училась на медицинском факультете Высших женских курсов. В том же зале есть другой женский портрет 1911 года, модель которого осталась неизвестной.",
+      "Anastasia Dobrinskaya studied medicine at the Higher Courses for Women. The sitter in another 1911 portrait in this room remains unidentified."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "spb-surikov-175": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4239/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4243/index.php"
+  },
+  {
+    "id": "ru-surikov-yellow-ground",
+    "artist": "Vasily Surikov",
+    "artistRu": "Василий Суриков",
+    "title": "Portrait of an Unknown Woman against a Yellow Background",
+    "titleRu": "Портрет неизвестной на желтом фоне",
+    "year": "1911",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "51 × 44 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4243",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4243/index.php",
+      "provenance": [
+        "В 1926 году поступил от дочери художника О. В. Кончаловской в Москве.",
+        "Received from the artist’s daughter O. V. Konchalovskaya in Moscow in 1926."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Vasily Surikov. The 175th Anniversary Exhibition",
+      "titleRu": "Василий Суриков. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4243/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/vasiliy-surikov/",
+      "from": "2023-12-01",
+      "to": "2024-06-10"
+    },
+    "note": [
+      "Музей обращает внимание на профиль модели. С портретом Добринской совпадают автор и год. У портрета на жёлтом фоне высота на 10 см меньше.",
+      "The museum draws attention to the sitter’s profile. The work shares an artist and a date with the portrait of Dobrinskaya. The yellow portrait is 10 cm shorter."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "spb-surikov-175": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4243/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4239/index.php"
+  },
+  {
+    "id": "ru-surikov-injured-arm",
+    "artist": "Vasily Surikov",
+    "artistRu": "Василий Суриков",
+    "title": "Man with an Ailing Arm",
+    "titleRu": "Человек с больной рукой",
+    "year": "1913",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "68.5 × 53 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-4240",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-4240/index.php",
+      "provenance": [
+        "В 1928 году поступил от дочери художника О. В. Кончаловской в Москве.",
+        "Received from the artist’s daughter O. V. Konchalovskaya in Moscow in 1928."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Vasily Surikov. The 175th Anniversary Exhibition",
+      "titleRu": "Василий Суриков. К 175-летию со дня рождения",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4240/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/vasiliy-surikov/",
+      "from": "2023-12-01",
+      "to": "2024-06-10"
+    },
+    "note": [
+      "В пятом зале найдите зеленоватый фон и почти чёрный контур лица. Какие черты модели сильнее всего выделяет этот контраст?",
+      "Look for the greenish background and the almost black outline of the face in room five. Which features stand out most clearly against this contrast?"
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "spb-surikov-175": "https://rusmuseumvrm.ru/data/vtours/surikov/items/zh-4240/index.php"
+    }
+  },
+  {
+    "id": "ru-zaklikovskaya-composition",
+    "artist": "Sofia Zaklikovskaya",
+    "artistRu": "Софья Закликовская",
+    "title": "Composition",
+    "titleRu": "Композиция",
+    "year": "1926",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "90 × 136 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-11319",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-11319/index.php",
+      "provenance": [
+        "В 1978–1985 годах поступила от дочери художницы в Ленинграде.",
+        "Received from the artist’s daughter in Leningrad between 1978 and 1985."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-marble",
+      "venue": "State Russian Museum, Marble Palace",
+      "city": "Saint Petersburg",
+      "title": "The Filonov School",
+      "titleRu": "Школа Филонова",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/shkola_filonova/items/zh-11319/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/shkola-filonova/",
+      "from": "2023-10-06",
+      "to": "2024-04-14"
+    },
+    "note": [
+      "Две «Композиции» в Мраморном дворце принадлежат разным ученикам Филонова. У Закликовской работа горизонтальная, у Евграфова — вертикальная.",
+      "Two pupils of Filonov exhibited works titled Composition at the Marble Palace. Zaklikovskaya’s canvas is horizontal and Evgrafov’s is vertical."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-filonov-school-2023": "https://rusmuseumvrm.ru/data/vtours/shkola_filonova/items/zh-11319/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-10202/index.php"
+  },
+  {
+    "id": "ru-evgrafov-composition",
+    "artist": "Nikolai Evgrafov",
+    "artistRu": "Николай Евграфов",
+    "title": "Composition",
+    "titleRu": "Композиция",
+    "year": "1930s",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "296 × 200 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-10202",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-10202/index.php",
+      "provenance": [
+        "Дар вдовы художника А. Е. Мордвиновой в Ленинграде в 1980 году.",
+        "A gift from the artist’s widow A. E. Mordvinova in Leningrad in 1980."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-marble",
+      "venue": "State Russian Museum, Marble Palace",
+      "city": "Saint Petersburg",
+      "title": "The Filonov School",
+      "titleRu": "Школа Филонова",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/shkola_filonova/items/zh-10202/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/shkola-filonova/",
+      "from": "2023-10-06",
+      "to": "2024-04-14"
+    },
+    "note": [
+      "Все три работы Евграфова из этой подборки поступили от Мордвиновой. Самая крупная — «Композиция». До трёх метров в высоту ей не хватает четырёх сантиметров.",
+      "Mordvinova was the source of all three Evgrafov works in this selection. The largest, Composition, stands just four centimetres short of three metres."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-filonov-school-2023": "https://rusmuseumvrm.ru/data/vtours/shkola_filonova/items/zh-10202/index.php"
+    },
+    "yearRu": "1930-е",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-11319/index.php"
+  },
+  {
+    "id": "ru-torelli-catherine",
+    "artist": "Stefano Torelli",
+    "artistRu": "Стефано Торелли",
+    "title": "Portrait of Empress Catherine II",
+    "titleRu": "Портрет императрицы Екатерины II",
+    "year": "1763–1766",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "244 × 178 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-5808",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/torelli_s._portret_ekaterini_ii._mezhdu_1763_i_1766._zh-5808/index.php",
+      "provenance": [
+        "В 1918 году поступил из собрания Синода в Петрограде.",
+        "From the Synod collection in Petrograd in 1918."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Catherine the Great at Home and Abroad",
+      "titleRu": "Екатерина Великая в стране и мире",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/torelli_s._portret_ekaterini_ii._mezhdu_1763_i_1766._zh-5808/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/catherine-the-great-in-the-country-and-the-world/",
+      "from": "2018-02-15",
+      "to": "2018-05-28"
+    },
+    "note": [
+      "Музей называет портрет коронационным. Сравните с работой Аргунова из первого зала — её высота больше всего на сантиметр.",
+      "The museum describes this as a coronation portrait. Compare Argunov’s canvas in room one. It is just one centimetre taller."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-catherine-2018": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/torelli_s._portret_ekaterini_ii._mezhdu_1763_i_1766._zh-5808/index.php"
+    },
+    "yearRu": "Между 1763 и 1766",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/argunov_i.p._portret_ekaterini_ii._1762._zh-14/index.php"
+  },
+  {
+    "id": "ru-argunov-catherine",
+    "artist": "Ivan Argunov",
+    "artistRu": "Иван Аргунов",
+    "title": "Portrait of Catherine II",
+    "titleRu": "Портрет Екатерины II",
+    "year": "1762",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "245 × 176 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-14",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/argunov_i.p._portret_ekaterini_ii._1762._zh-14/index.php",
+      "provenance": [
+        "Русский музей, Ж-14. В записи каталога год поступления не указан.",
+        "Russian Museum, Ж-14. The catalogue gives no accession year."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Catherine the Great at Home and Abroad",
+      "titleRu": "Екатерина Великая в стране и мире",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/argunov_i.p._portret_ekaterini_ii._1762._zh-14/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/catherine-the-great-in-the-country-and-the-world/",
+      "from": "2018-02-15",
+      "to": "2018-05-28"
+    },
+    "note": [
+      "Почему рядом с именем Аргунова упомянут Пьетро Ротари? Его имя указывает на образец, которым пользовался автор портрета.",
+      "Why does Pietro Rotari’s name appear alongside Argunov’s? It identifies the model for the portrait’s composition."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-catherine-2018": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/argunov_i.p._portret_ekaterini_ii._1762._zh-14/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/torelli_s._portret_ekaterini_ii._mezhdu_1763_i_1766._zh-5808/index.php"
+  },
+  {
+    "id": "ru-torelli-minerva",
+    "artist": "Stefano Torelli",
+    "artistRu": "Стефано Торелли",
+    "title": "Catherine II as Minerva, Patroness of the Arts",
+    "titleRu": "Екатерина II в образе Минервы, покровительницы искусств",
+    "year": "1770",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "318 × 207 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-5490",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/torelli_s._ekaterina_ii_v_obraze_minervi_pokrovitelnici_iskusstv._1770._zh-5490/index.php",
+      "provenance": [
+        "В 1923 году поступила из Музея Академии художеств. В 1770 году картину передал туда И. Бецкой.",
+        "From the Academy of Arts Museum in 1923. Ivan Betskoy had transferred the painting there in 1770."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Catherine the Great at Home and Abroad",
+      "titleRu": "Екатерина Великая в стране и мире",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/torelli_s._ekaterina_ii_v_obraze_minervi_pokrovitelnici_iskusstv._1770._zh-5490/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/catherine-the-great-in-the-country-and-the-world/",
+      "from": "2018-02-15",
+      "to": "2018-05-28"
+    },
+    "note": [
+      "В четвёртом зале Торелли дважды изобразил императрицу. Как меняется масштаб при переходе от коронационного портрета к образу античной богини?",
+      "Torelli portrayed the empress twice in room four. How does the scale change between the coronation portrait and the image of the ancient goddess?"
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-catherine-2018": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/torelli_s._ekaterina_ii_v_obraze_minervi_pokrovitelnici_iskusstv._1770._zh-5490/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/torelli_s._portret_ekaterini_ii._mezhdu_1763_i_1766._zh-5808/index.php"
+  },
+  {
+    "id": "ru-eriksen-brilliant",
+    "artist": "Vigilius Eriksen",
+    "artistRu": "Вигилиус Эриксен",
+    "title": "Catherine II in Guards Uniform Riding Brilliant",
+    "titleRu": "Портрет Екатерины II в гвардейском мундире на коне Бриллианте",
+    "year": "1778",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "98 × 89 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-5378",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/eriksen_v._portret_ekaterini_ii_v_gvardeyskom_mundire_na_kone_brilliante._1778._zh-5378/index.php",
+      "provenance": [
+        "В 1930 году поступил из Елагиноостровского дворца-музея в Ленинграде.",
+        "Transferred from Yelagin Island Palace Museum in Leningrad in 1930."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Catherine the Great at Home and Abroad",
+      "titleRu": "Екатерина Великая в стране и мире",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/eriksen_v._portret_ekaterini_ii_v_gvardeyskom_mundire_na_kone_brilliante._1778._zh-5378/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/catherine-the-great-in-the-country-and-the-world/",
+      "from": "2018-02-15",
+      "to": "2018-05-28"
+    },
+    "note": [
+      "Бриллиант в названии — кличка коня. Сравните две работы Эриксена в пятом зале. Всадница написана за год до портрета у зеркала.",
+      "Brilliant in the title is the horse’s name. Compare the two paintings by Eriksen in room five. He painted the rider a year before the portrait at the mirror."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-catherine-2018": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/eriksen_v._portret_ekaterini_ii_v_gvardeyskom_mundire_na_kone_brilliante._1778._zh-5378/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/eriksen_v._portret_ekaterini_ii_pered_zerkalom._1779._zh-5380/index.php"
+  },
+  {
+    "id": "ru-alekseyev-bakhchisarai",
+    "artist": "Fyodor Alekseyev",
+    "artistRu": "Фёдор Алексеев",
+    "title": "View of Bakhchisarai",
+    "titleRu": "Вид города Бахчисарая",
+    "year": "1798–1800",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "197 × 178.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-mikhailovsky",
+      "inventory": "Ж-5046",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/18_19/alekseev_fya_vid_goroda_bahchisaraya__mezhdu_1798_i_1800_zh_5046/index.php",
+      "provenance": [
+        "В 1897 году поступил из Музея Академии художеств.",
+        "Transferred from the Academy of Arts Museum in 1897."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Catherine the Great at Home and Abroad",
+      "titleRu": "Екатерина Великая в стране и мире",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/alekseev_fya_vid_goroda_bahchisaraya__mezhdu_1798_i_1800_zh_5046/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/catherine-the-great-in-the-country-and-the-world/",
+      "from": "2018-02-15",
+      "to": "2018-05-28"
+    },
+    "note": [
+      "Между путешествием Екатерины в 1787 году и работой Алексеева прошло больше десяти лет. На этикетке выделены и годы натурных зарисовок — 1795–1797.",
+      "More than a decade separates Catherine’s journey in 1787 from Alekseyev’s painting. The label also dates his sketches from life to 1795–1797."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-catherine-2018": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/alekseev_fya_vid_goroda_bahchisaraya__mezhdu_1798_i_1800_zh_5046/index.php"
+    },
+    "yearRu": "Между 1798 и 1800",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/alekseev_f.ya._vid_goroda_nikolaeva._mezhdu_1798_i_1800._zh-5047/index.php"
+  },
+  {
+    "id": "ru-alekseyev-mykolaiv",
+    "artist": "Fyodor Alekseyev",
+    "artistRu": "Фёдор Алексеев",
+    "title": "View of Mykolaiv",
+    "titleRu": "Вид города Николаева",
+    "year": "1798–1800",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "196.5 × 177.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-5047",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/alekseev_f.ya._vid_goroda_nikolaeva._mezhdu_1798_i_1800._zh-5047/index.php",
+      "provenance": [
+        "По этикетке восьмого зала поступил в 1923 году из Академии художеств.",
+        "The room eight label records a transfer from the Academy of Arts in 1923."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-engineers-castle",
+      "venue": "State Russian Museum, St Michael’s Castle",
+      "city": "Saint Petersburg",
+      "title": "Catherine the Great at Home and Abroad",
+      "titleRu": "Екатерина Великая в стране и мире",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/alekseev_f.ya._vid_goroda_nikolaeva._mezhdu_1798_i_1800._zh-5047/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/catherine-the-great-in-the-country-and-the-world/",
+      "from": "2018-02-15",
+      "to": "2018-05-28"
+    },
+    "note": [
+      "У двух городских видов Алексеева соседние номера Ж-5046 и Ж-5047. Николаевский вид на сантиметр уже бахчисарайского.",
+      "Alekseyev’s two city views have consecutive numbers, Ж-5046 and Ж-5047. The Mykolaiv view is one centimetre narrower than the Bakhchisarai view."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-catherine-2018": "https://rusmuseumvrm.ru/data/vtours/ekaterina_velikaya/items/alekseev_f.ya._vid_goroda_nikolaeva._mezhdu_1798_i_1800._zh-5047/index.php"
+    },
+    "yearRu": "Между 1798 и 1800",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/18_19/alekseev_fya_vid_goroda_bahchisaraya__mezhdu_1798_i_1800_zh_5046/index.php"
+  },
+  {
+    "id": "ru-tropinin-maikov",
+    "artist": "Vasily Tropinin",
+    "artistRu": "Василий Тропинин",
+    "title": "Portrait of Nikolai Maikov",
+    "titleRu": "Портрет Н. А. Майкова",
+    "year": "1821",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "76.5 × 63.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-5222",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/tropinin_v._a._portret_n._a._maykova._1821._zh-5222/index.php",
+      "provenance": [
+        "Поступил в 1924 году из Общества поощрения художеств. Ранее принадлежал В. Г. Дружинину.",
+        "Transferred by the Society for the Encouragement of the Arts in 1924. Previously owned by V. G. Druzhinin."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Preserving History. A Century of Conservation at the Russian Museum",
+      "titleRu": "Сохраняя историю. Реставрационным мастерским Русского музея 100 лет",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/sohranyaya_istoriyu/items/zh-5222/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/sokhranyaya-istoriyu-restavratsionnym-masterskim-russkogo-muzeya-100-let/",
+      "from": "2022-04-21",
+      "to": "2022-09-12"
+    },
+    "note": [
+      "Кто здесь художник? Тропинин написал портрет, а Николай Майков, сын директора императорских театров, и сам занимался живописью.",
+      "Who is the painter here? Tropinin made the portrait, but his sitter Nikolai Maikov, son of the director of the Imperial Theatres, was also a painter."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-conservation-2022": "https://rusmuseumvrm.ru/data/vtours/sohranyaya_istoriyu/items/zh-5222/index.php"
+    }
+  },
+  {
+    "id": "ru-soroka-fishermen",
+    "artist": "Grigory Soroka",
+    "artistRu": "Григорий Сорока",
+    "title": "Fishermen",
+    "titleRu": "Рыбаки",
+    "year": "Second half of the 1840s",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "67 × 102 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-5184",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/soroka_g._v._ribaki._vtoraya_polovina_1840-h._zh-5184/index.php",
+      "provenance": [
+        "В 1929 году поступили из Тверского музея.",
+        "From the Tver Museum in 1929."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Preserving History. A Century of Conservation at the Russian Museum",
+      "titleRu": "Сохраняя историю. Реставрационным мастерским Русского музея 100 лет",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/sohranyaya_istoriyu/items/zh-5184/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/sokhranyaya-istoriyu-restavratsionnym-masterskim-russkogo-muzeya-100-let/",
+      "from": "2022-04-21",
+      "to": "2022-09-12"
+    },
+    "note": [
+      "Архив хранит запись о реставрации уже в 1930 году. В ней упомянуты промывка и удаление лака. Сравните эту дату с годом поступления картины.",
+      "A conservation record as early as 1930 mentions washing and varnish removal. Compare that date with the year the painting arrived at the museum."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-conservation-2022": "https://rusmuseumvrm.ru/data/vtours/sohranyaya_istoriyu/items/zh-5184/index.php"
+    },
+    "yearRu": "Вторая половина 1840-х"
+  },
+  {
+    "id": "ru-kuindzhi-ai-petri",
+    "artist": "Arkhip Kuindzhi",
+    "artistRu": "Архип Куинджи",
+    "title": "Ai-Petri. Crimea",
+    "titleRu": "Ай-Петри. Крым",
+    "year": "1890s",
+    "medium": [
+      "Бумага на холсте, масло",
+      "oil on paper mounted on canvas"
+    ],
+    "size": "39 × 53 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-1532",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/kuindzhi_a.i._ay-petri._krim._1890-e._zh-1532/index.php",
+      "provenance": [
+        "В 1930 году поступила из Общества имени Куинджи в Ленинграде.",
+        "From the Kuindzhi Society in Leningrad in 1930."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Preserving History. A Century of Conservation at the Russian Museum",
+      "titleRu": "Сохраняя историю. Реставрационным мастерским Русского музея 100 лет",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/sohranyaya_istoriyu/items/zh-1532/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/sokhranyaya-istoriyu-restavratsionnym-masterskim-russkogo-muzeya-100-let/",
+      "from": "2022-04-21",
+      "to": "2022-09-12"
+    },
+    "note": [
+      "У «Ай-Петри» два слоя основы. Этикетка первого зала поясняет, что Куинджи писал маслом на бумаге, а бумага закреплена на холсте.",
+      "Ai-Petri has a two-layer support. The room one label records oil on paper, with the paper mounted on canvas."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-conservation-2022": "https://rusmuseumvrm.ru/data/vtours/sohranyaya_istoriyu/items/zh-1532/index.php"
+    },
+    "yearRu": "1890-е"
+  },
+  {
+    "id": "ru-groot-catherine-fan",
+    "artist": "Georg Christoph Grooth",
+    "artistRu": "Георг Христоф Гроот",
+    "title": "Portrait of Grand Duchess Catherine Alexeyevna with a Fan",
+    "titleRu": "Портрет великой княгини Екатерины Алексеевны с веером в руке",
+    "year": "Second half of the 1740s (?)",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "161 × 117 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-5346",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/groot_g_k__portret_ekaterini_alekseevni_s_veerom_v_ruke_vtoraya_polovina_1740_h__zh_5346/index.php",
+      "provenance": [
+        "В 1930 году поступил из Эрмитажа.",
+        "Transferred from the Hermitage in 1930."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Preserving History. A Century of Conservation at the Russian Museum",
+      "titleRu": "Сохраняя историю. Реставрационным мастерским Русского музея 100 лет",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/sohranyaya_istoriyu/items/zh_5346/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/sokhranyaya-istoriyu-restavratsionnym-masterskim-russkogo-muzeya-100-let/",
+      "from": "2022-04-21",
+      "to": "2022-09-12"
+    },
+    "note": [
+      "Откуда взялись полосы по краям портрета? Реставраторы установили, что холст увеличивали с четырёх сторон. В карточке приведены музейные размеры.",
+      "Why are there strips along the edges? Conservators found that the canvas had been enlarged on all four sides. The dimensions here follow the museum record."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-conservation-2022": "https://rusmuseumvrm.ru/data/vtours/sohranyaya_istoriyu/items/zh_5346/index.php"
+    },
+    "yearRu": "Вторая половина 1740-х (?)",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/groot_g_k__portret_velikoy_knyagini_ekaterini_alekseevni_1740_e__zh_8380/index.php"
+  },
+  {
+    "id": "ru-groot-catherine",
+    "artist": "Georg Christoph Grooth",
+    "artistRu": "Георг Христоф Гроот",
+    "title": "Portrait of Grand Duchess Catherine Alexeyevna",
+    "titleRu": "Портрет великой княгини Екатерины Алексеевны",
+    "year": "1740s (?)",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "65 × 51 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-8380",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/groot_g_k__portret_velikoy_knyagini_ekaterini_alekseevni_1740_e__zh_8380/index.php",
+      "provenance": [
+        "В 1967 году поступил от Е. Г. Арендт.",
+        "Received from E. G. Arendt in 1967."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Preserving History. A Century of Conservation at the Russian Museum",
+      "titleRu": "Сохраняя историю. Реставрационным мастерским Русского музея 100 лет",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/sohranyaya_istoriyu/items/zh_8380/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/sokhranyaya-istoriyu-restavratsionnym-masterskim-russkogo-muzeya-100-let/",
+      "from": "2022-04-21",
+      "to": "2022-09-12"
+    },
+    "note": [
+      "У Гроота два портрета великой княгини с предположительной датировкой. Отдельный портрет с веером выше этого на 96 см.",
+      "Both portraits of the grand duchess by Grooth carry tentative dates. The separate portrait with a fan is 96 cm taller."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-conservation-2022": "https://rusmuseumvrm.ru/data/vtours/sohranyaya_istoriyu/items/zh_8380/index.php"
+    },
+    "yearRu": "1740-е (?)",
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/17_19/groot_g_k__portret_ekaterini_alekseevni_s_veerom_v_ruke_vtoraya_polovina_1740_h__zh_5346/index.php"
+  },
+  {
+    "id": "ru-groot-peter",
+    "artist": "Georg Christoph Grooth",
+    "artistRu": "Георг Христоф Гроот",
+    "title": "Portrait of Grand Duke Peter Fyodorovich",
+    "titleRu": "Портрет великого князя Петра Федоровича",
+    "year": "1740s (?)",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "125 × 102.5 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-5336",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/17_19/groot_g.-k._portret_velikogo_knyazya_petra_fedorovicha._1740-e_._zh-5336/index.php",
+      "provenance": [
+        "В 1910 году портрет поступил от С. П. Дягилева.",
+        "Received from Sergei Diaghilev in 1910."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Preserving History. A Century of Conservation at the Russian Museum",
+      "titleRu": "Сохраняя историю. Реставрационным мастерским Русского музея 100 лет",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/sohranyaya_istoriyu/items/zh-5336/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/sokhranyaya-istoriyu-restavratsionnym-masterskim-russkogo-muzeya-100-let/",
+      "from": "2022-04-21",
+      "to": "2022-09-12"
+    },
+    "note": [
+      "Этикетка называет петербургский холст повторением. Точная дата 1743 относится к портрету в Третьяковской галерее. Русский музей датирует свою работу предположительно 1740-ми годами.",
+      "The label describes this canvas as a repeat. The exact date 1743 belongs to a portrait in the Tretyakov Gallery. The Russian Museum tentatively dates its own work to the 1740s."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-conservation-2022": "https://rusmuseumvrm.ru/data/vtours/sohranyaya_istoriyu/items/zh-5336/index.php"
+    },
+    "yearRu": "1740-е (?)"
+  },
+  {
+    "id": "ru-savinov-victory-day",
+    "artist": "Gleb Savinov",
+    "artistRu": "Глеб Савинов",
+    "title": "Victory Day",
+    "titleRu": "День Победы",
+    "year": "1972–1975",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "199 × 187 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-9536",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/savinov_g._a._den_pobedi._19721975._zh-9536/index.php",
+      "provenance": [
+        "По этикетке выставки поступил в 1978 году от художника.",
+        "The exhibition label records receipt from the artist in 1978."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Military Life in Russian Art from the 16th to the 20th Century",
+      "titleRu": "Картины военной жизни в отечественном искусстве XVI–XX веков",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/kart_voen_zhizni/items/zh-9536/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/kartiny-voennoy-zhizni/",
+      "from": "2022-10-20",
+      "to": "2023-05-09"
+    },
+    "note": [
+      "Три поколения одной семьи собрались за столом. В восьмом зале есть и другая картина с таким названием. У Савинова формат вертикальный.",
+      "Three generations of one family gather at a table. Another painting in room eight has the same title. Savinov’s composition is vertical."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-military-life-2022": "https://rusmuseumvrm.ru/data/vtours/kart_voen_zhizni/items/zh-9536/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/sidorov_v._m._den_pobedi._1975._zh-10144/index.php"
+  },
+  {
+    "id": "ru-sidorov-victory-day",
+    "artist": "Valentin Sidorov",
+    "artistRu": "Валентин Сидоров",
+    "title": "Victory Day",
+    "titleRu": "День Победы",
+    "year": "1975",
+    "medium": [
+      "Холст, масло",
+      "oil on canvas"
+    ],
+    "size": "114 × 125 cm",
+    "collection": {
+      "venueId": "spb-rusmuseum-benois",
+      "inventory": "Ж-10144",
+      "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/sidorov_v._m._den_pobedi._1975._zh-10144/index.php",
+      "provenance": [
+        "По этикетке выставки в 1980 году поступил из фондов центра «Росизопропаганда».",
+        "The exhibition label records a transfer from the Rosizopropaganda centre in 1980."
+      ]
+    },
+    "show": {
+      "venueId": "spb-rusmuseum-benois",
+      "venue": "State Russian Museum, Benois Wing",
+      "city": "Saint Petersburg",
+      "title": "Military Life in Russian Art from the 16th to the 20th Century",
+      "titleRu": "Картины военной жизни в отечественном искусстве XVI–XX веков",
+      "extraUrl": "https://rusmuseumvrm.ru/data/vtours/kart_voen_zhizni/items/zh-10144/index.php",
+      "url": "https://rusmuseum.ru/exhibitions/archive/kartiny-voennoy-zhizni/",
+      "from": "2022-10-20",
+      "to": "2023-05-09"
+    },
+    "note": [
+      "Герой Сидорова выходит на дорогу, по которой вернулся домой. Сравните с семейной сценой Савинова из того же зала. Художники по-разному показывают один праздник.",
+      "Sidorov’s subject steps onto the road along which he returned home. Compare this scene with Savinov’s family gathering in the same room. The painters depict different ways to mark the day."
+    ],
+    "checked": "2026-12-15",
+    "eventSources": {
+      "rm-military-life-2022": "https://rusmuseumvrm.ru/data/vtours/kart_voen_zhizni/items/zh-10144/index.php"
+    },
+    "comparisonUrl": "https://rusmuseumvrm.ru/data/collections/painting/19_20/savinov_g._a._den_pobedi._19721975._zh-9536/index.php"
   }
 ];
 /** @type {OnViewEvent[]} */
@@ -42952,7 +44942,9 @@ const OV_EVENTS=[
       "ru-evgrafov-self-portrait",
       "ru-evgrafov-new-life",
       "ru-filonov-mosaic",
-      "ru-kuptsov-maxim-gorky"
+      "ru-kuptsov-maxim-gorky",
+      "ru-zaklikovskaya-composition",
+      "ru-evgrafov-composition"
     ],
     "checked": "2026-12-15"
   },
@@ -44902,7 +46894,13 @@ const OV_EVENTS=[
       "ru-surikov-razin",
       "ru-surikov-morozova-study",
       "ru-surikov-self-portrait",
-      "ru-surikov-belshazzar"
+      "ru-surikov-belshazzar",
+      "ru-surikov-boat",
+      "ru-surikov-cossacks-boat",
+      "ru-surikov-rzhidin",
+      "ru-surikov-dobrinskaya",
+      "ru-surikov-yellow-ground",
+      "ru-surikov-injured-arm"
     ],
     "checked": "2026-12-15"
   },
@@ -45813,7 +47811,12 @@ const OV_EVENTS=[
       "ru-roerich-procopius",
       "ru-roerich-boris-gleb",
       "ru-roerich-igor-campaign",
-      "ru-roerich-ilya"
+      "ru-roerich-ilya",
+      "ru-roerich-heavens",
+      "ru-roerich-uglich",
+      "ru-roerich-ominous",
+      "ru-roerich-serpent",
+      "ru-roerich-nevsky"
     ],
     "checked": "2026-12-15",
     "from": "2020-11-12",
@@ -45869,7 +47872,13 @@ const OV_EVENTS=[
       "ru-levitsky-catherine",
       "ru-rokotov-catherine",
       "ru-shibanov-catherine-travel",
-      "ru-eriksen-catherine-mirror"
+      "ru-eriksen-catherine-mirror",
+      "ru-torelli-catherine",
+      "ru-argunov-catherine",
+      "ru-torelli-minerva",
+      "ru-eriksen-brilliant",
+      "ru-alekseyev-bakhchisarai",
+      "ru-alekseyev-mykolaiv"
     ],
     "checked": "2026-12-15",
     "from": "2018-02-15",
@@ -45917,7 +47926,13 @@ const OV_EVENTS=[
       "ru-repin-gorky",
       "ru-repin-haulers-sketch",
       "ru-repin-expanse",
-      "ru-repin-october"
+      "ru-repin-october",
+      "ru-repin-apples",
+      "ru-repin-self-1878",
+      "ru-repin-bekhterev",
+      "ru-repin-besieged-moscow",
+      "ru-repin-vera",
+      "ru-repin-singing-peasant"
     ],
     "checked": "2026-12-15",
     "from": "2019-10-03",
@@ -45951,7 +47966,10 @@ const OV_EVENTS=[
       "ru-petrov-vodkin-herring",
       "ru-repin-expanse",
       "ru-repin-october",
-      "ru-kuptsov-maxim-gorky"
+      "ru-kuptsov-maxim-gorky",
+      "ru-petrov-vodkin-workers",
+      "ru-petrov-vodkin-fantasy",
+      "ru-petrov-vodkin-line-of-fire"
     ],
     "checked": "2026-12-15",
     "from": "2017-09-14",
@@ -45977,7 +47995,10 @@ const OV_EVENTS=[
       ]
     ],
     "workIds": [
-      "ru-kustodiev-milioti"
+      "ru-kustodiev-milioti",
+      "ru-petrov-vodkin-line-of-fire",
+      "ru-savinov-victory-day",
+      "ru-sidorov-victory-day"
     ],
     "checked": "2026-12-15",
     "from": "2022-10-20",
@@ -46006,7 +48027,13 @@ const OV_EVENTS=[
       "ru-sapunov-carousel",
       "ru-shchukin-paul",
       "ru-tropinin-morkov",
-      "ru-surikov-gardener"
+      "ru-surikov-gardener",
+      "ru-tropinin-maikov",
+      "ru-soroka-fishermen",
+      "ru-kuindzhi-ai-petri",
+      "ru-groot-catherine-fan",
+      "ru-groot-catherine",
+      "ru-groot-peter"
     ],
     "checked": "2026-12-15",
     "from": "2022-04-21",
@@ -46923,6 +48950,409 @@ const OV_EVENTS=[
     "from": "2016-01-26",
     "to": "2016-05-22",
     "sourceKind": "exhibitionHistory"
+  },
+  {
+    "id": "perm-imperial-russia",
+    "venueId": "perm-gallery",
+    "category": "exhibition",
+    "title": [
+      "Императорская Россия",
+      "Imperial Russia"
+    ],
+    "from": "2026-12-04",
+    "to": "2027-01-31",
+    "url": "https://permartmuseum.ru/event/1087",
+    "description": [
+      [
+        "Около 270 предметов из Государственного исторического музея распределены между двумя разделами — «Власть» и «Подданные». Некоторые вещи впервые показывают публике в Перми.",
+        "The State Historical Museum has lent around 270 objects for two sections, Power and Subjects. Some are on public display for the first time in Perm."
+      ],
+      [
+        "Отыщите государственную печать и парадный портрет. Какая деталь остаётся различимой и в маленьком оттиске, и на большом холсте?",
+        "Find a state seal and a formal portrait. Which detail remains legible both in a tiny impression and on a large canvas?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "perm-emotions",
+    "venueId": "perm-gallery",
+    "category": "exhibition",
+    "title": [
+      "Эмоции. Выставка для детей и их взрослых",
+      "Emotions. An Exhibition for Children and Their Grown-Ups"
+    ],
+    "from": "2026-12-13",
+    "to": "2028-11-30",
+    "url": "https://permartmuseum.ru/event/1116",
+    "description": [
+      [
+        "Ксения Зубакина и её команда выстроили в галерее лабиринт. В каждой комнате своя эмоция, а на стенах — репродукции картин из собрания и рисунки Артёма Кутергина.",
+        "Ksenia Zubakina and her team have built a maze in the gallery. Each room explores an emotion through reproductions of paintings in the collection and drawings by Artyom Kutergin."
+      ],
+      [
+        "Выберите с ребёнком одну репродукцию. Пусть каждый назовёт чувство, которое узнал по позе персонажа. Совпали ли ответы?",
+        "Choose a reproduction with a child. Each of you can name the feeling you read in a figure’s posture. Did your answers match?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "perm-tochka",
+    "venueId": "perm-gallery",
+    "category": "exhibition",
+    "title": [
+      "Видимо-невидимо. Школа дизайна «Точка»",
+      "Seen and Unseen. Tochka School of Design"
+    ],
+    "from": "2026-12-11",
+    "to": "2027-01-10",
+    "url": "https://permartmuseum.ru/event/1121",
+    "description": [
+      [
+        "В полутёмном зале постепенно проступают проекты учащихся «Точки». Выставка рассказывает, какие решения стоят за освещением, звуком и обыденными предметами.",
+        "Projects by students at Tochka gradually emerge in a dimly lit room. The exhibition explores decisions behind lighting, sound and familiar objects."
+      ],
+      [
+        "Сначала осмотрите предмет, затем найдите источник света. Что сильнее определяет его очертания — форма вещи или тень?",
+        "Look at an object first, then locate the light source. Which defines its outline more strongly, the shape itself or the shadow?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "perm-revitalisation",
+    "venueId": "perm-gallery",
+    "category": "lecture",
+    "title": [
+      "Опыт ревитализации территорий. Как изменить облик места?",
+      "Revitalising Urban Sites. How Can a Place Change?"
+    ],
+    "from": "2026-12-15",
+    "to": "2026-12-15",
+    "url": "https://permartmuseum.ru/event/1123",
+    "description": [
+      [
+        "В 19:00 историк архитектуры Александр Михайлов откроет лекционный цикл в новом здании галереи. Среди его примеров — города Скандинавии и Северной Америки.",
+        "Architectural historian Alexander Mikhailov opens a lecture series in the new gallery building at 7 pm. His examples include cities in Scandinavia and North America."
+      ],
+      [
+        "После лекции оглянитесь на территорию вокруг галереи. По какому фрагменту застройки вы бы догадались о прежнем назначении места?",
+        "After the lecture, look back at the buildings around the gallery. Which feature would help you guess what the site was once used for?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "perm-dorian-gray",
+    "venueId": "perm-gallery",
+    "category": "lecture",
+    "title": [
+      "Книжный клуб. Портрет Дориана Грея",
+      "Book Club. The Picture of Dorian Gray"
+    ],
+    "from": "2026-12-17",
+    "to": "2026-12-17",
+    "url": "https://permartmuseum.ru/event/1118",
+    "description": [
+      [
+        "Книжный клуб галереи завершает год разговором о единственном романе Оскара Уайльда. Участники встречи в 18:00 обсудят портретную живопись и викторианскую моду на красоту.",
+        "The gallery’s book club closes the year with Oscar Wilde’s only novel. The 6 pm meeting explores portrait painting and the Victorian cult of beauty."
+      ],
+      [
+        "Выберите описание портрета до и после одной из перемен Дориана. Какие слова могли бы перейти из романа на музейную этикетку?",
+        "Pick two descriptions of the portrait, one before and one after a change in Dorian. Which words could go straight onto a museum label?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "perm-sixteenth-century",
+    "venueId": "perm-gallery",
+    "category": "lecture",
+    "title": [
+      "На пороге Нового времени. XVI век — эпоха перемен",
+      "On the Threshold of the Modern Age. A Century of Change"
+    ],
+    "from": "2026-12-17",
+    "to": "2026-12-17",
+    "url": "https://permartmuseum.ru/event/1119",
+    "description": [
+      [
+        "В восьмой лекции «Двойной спирали» Евгений Ляхин сопоставит Реформацию в Европе с эпохой Ивана IV. Российская часть рассказа начинается с венчания на царство в 1547 году.",
+        "In the eighth Double Helix lecture, Evgeny Lyakhin sets the Reformation in Europe alongside the reign of Ivan IV. The Russian account opens with the coronation of 1547."
+      ],
+      [
+        "К встрече в 19:00 разделите лист на две колонки. Запишите в каждой, кто мог говорить от имени сословий и где проходили эти собрания.",
+        "For the 7 pm talk, divide a page into two columns. In each, note who could speak for the estates of the realm and where their assemblies met."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "perm-jianzhi",
+    "venueId": "perm-gallery",
+    "category": "lecture",
+    "title": [
+      "Цзяньчжи. Искусство ажурной новогодней китайской вырезки",
+      "Jianzhi. Chinese New Year Paper Cutting"
+    ],
+    "from": "2026-12-23",
+    "to": "2026-12-23",
+    "url": "https://permartmuseum.ru/event/1120",
+    "description": [
+      [
+        "В 18:00 заведующая библиотекой галереи Марина Шпакова расскажет, как в Китае украшают окна и двери вырезанными из бумаги узорами.",
+        "At 6 pm Marina Shpakova, head of the gallery library, explains how paper cuttings decorate windows and doors in China."
+      ],
+      [
+        "После лекции откроют альбомы китайской вырезки 1950–1960-х годов. Попробуйте прочесть одно новогоднее пожелание по орнаменту.",
+        "After the talk, visitors can look through Chinese albums of paper cuttings from the 1950s and 1960s. Try reading a New Year wish in one of the patterns."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "perm-meshkov-letters",
+    "venueId": "perm-meshkov",
+    "category": "tour",
+    "title": [
+      "Дом Мешкова. Тайны особняка и его владельца",
+      "Meshkov House. The Mansion and Its Owner"
+    ],
+    "from": "2026-12-19",
+    "to": "2026-12-19",
+    "url": "https://museumperm.ru/event/4223",
+    "description": [
+      [
+        "С 15:00 до 16:00 Лидия Цвирко проведёт гостей по особняку на набережной. Письма Николая Мешкова помогают восстановить расположение комнат в доме.",
+        "From 3 to 4 pm Lidia Tsvirko leads a tour of this riverside mansion. Nikolai Meshkov’s letters help reconstruct the arrangement of its rooms."
+      ],
+      [
+        "Наметьте план одного этажа. Какие подробности можно проверить по сохранившимся стенам, а какие известны только из писем?",
+        "Sketch the layout of a floor. Which details can you verify from the surviving walls, and which are known only from the letters?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "perm-family-rituals",
+    "venueId": "perm-meshkov",
+    "category": "lecture",
+    "title": [
+      "Традиционная обрядность русских Пермского края",
+      "Russian Family Rituals in the Perm Region"
+    ],
+    "from": "2026-12-17",
+    "to": "2026-12-17",
+    "url": "https://museumperm.ru/event/4248",
+    "description": [
+      [
+        "Историк Александр Черных расскажет о свадьбах, новоселье и рождении ребёнка. Лекция в Доме Мешкова начнётся в 18:30 и закончится в 20:00.",
+        "Historian Alexander Chernykh explores wedding customs, housewarmings and rituals around childbirth. The lecture at Meshkov House runs from 6.30 to 8 pm."
+      ],
+      [
+        "Сравните один обычай Прикамья с семейной историей, которую знаете сами. Что меняется от места к месту — предмет, слова или порядок действий?",
+        "Compare a custom from the Kama region with a story from your own family. What changes from place to place, the object, the words or the sequence of actions?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "perm-mammoth",
+    "venueId": "perm-antiquities",
+    "category": "tour",
+    "title": [
+      "Музей пермских древностей. Обзорная экскурсия",
+      "Museum of Permian Antiquities. A Guided Tour"
+    ],
+    "from": "2026-10-21",
+    "to": "2027-01-10",
+    "url": "https://museumperm.ru/event/4086",
+    "description": [
+      [
+        "В центре экскурсии — пермский мамонт и история находки его скелета. Экскурсовод объяснит, чем подлинные находки в залах отличаются от реконструкций и полноразмерных копий.",
+        "The tour centres on the Perm mammoth and the discovery of its skeleton. The guide explains how to distinguish original finds from reconstructions and full-size replicas in the galleries."
+      ],
+      [
+        "Сравните коренной зуб и бивень. Что о назначении каждого из них подсказывает форма? Даты охватывают серию экскурсий, время выберите в расписании музея.",
+        "Compare a molar and a tusk. What does each shape suggest about its use? The dates cover a series of tours. Check the museum schedule for individual times."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "perm-prehistoric-ornament",
+    "venueId": "perm-antiquities",
+    "category": "workshop",
+    "title": [
+      "Новогодняя игрушка. Древние обитатели планеты",
+      "A New Year Ornament. Prehistoric Creatures"
+    ],
+    "from": "2026-12-12",
+    "to": "2027-01-10",
+    "url": "https://museumperm.ru/event/4253",
+    "description": [
+      [
+        "У семейной мастерской несколько программ. На занятии 4 января из лёгкого пластилина можно вылепить аммонита, а 8 января участники соберут светильник с зимним пейзажем.",
+        "The family workshop offers several activities. On 4 January visitors can model an ammonite from lightweight clay. On 8 January they can make a lamp with a winter landscape."
+      ],
+      [
+        "Рассмотрите в музее спираль раковины. Как меняется расстояние между витками от середины к наружному краю? Для остальных дат сверьте программу на сайте.",
+        "Look closely at a spiral shell in the museum. How does the spacing of its coils change from the centre to the edge? Other dates have their own programmes."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "perm-minerals",
+    "venueId": "perm-antiquities",
+    "category": "workshop",
+    "title": [
+      "Браслет из минералов. Звонкий сувенир",
+      "A Mineral Bracelet. A Souvenir That Chimes"
+    ],
+    "from": "2027-01-02",
+    "to": "2027-01-10",
+    "url": "https://museumperm.ru/event/4002",
+    "description": [
+      [
+        "В январские каникулы музей проводит занятия о минералах. Участники соберут украшение из камней, среди которых в программе названы яшма, агат и кварц.",
+        "During the January holidays the museum runs workshops on minerals. Participants make jewellery from stones including jasper, agate and quartz."
+      ],
+      [
+        "Перед сборкой разложите бусины по прозрачности, затем по цвету. Какие пары остались рядом? Время отдельных встреч указано в расписании музея.",
+        "Before threading the beads, sort them by transparency and then by colour. Which pairs stay together? Check the museum timetable for individual sessions."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "perm-snowdrops",
+    "venueId": "perm-tyuz",
+    "category": "performance",
+    "title": [
+      "Волшебные подснежники",
+      "Magic Snowdrops"
+    ],
+    "from": "2026-12-18",
+    "to": "2026-12-18",
+    "url": "https://permtuz.ru/repertoire/childrens/volshebnye-podsnezhniki/",
+    "description": [
+      [
+        "В 18:00 в Пермском ТЮЗе состоится премьера семейного мюзикла по западнославянской сказке. Либретто Алексея Франдетти рассказывает о девочке, которую отправили зимой за подснежниками.",
+        "At 6 pm the Perm Theatre for Young Audiences premieres a family musical based on a West Slavic tale. Alexey Frandetti’s libretto follows a girl sent to gather snowdrops in winter."
+      ],
+      [
+        "В 1999 году в театре играли пьесу Самуила Маршака о тех же цветах. Выберите один эпизод и сравните его со знакомой версией сказки.",
+        "In 1999 the theatre staged Samuil Marshak’s play about the same flowers. Choose one scene to compare with the version of the tale you know."
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://permtuz.ru/afisha/"
+  },
+  {
+    "id": "perm-snow-queen",
+    "venueId": "perm-tyuz",
+    "category": "performance",
+    "title": [
+      "Снежная королева",
+      "The Snow Queen"
+    ],
+    "from": "2027-01-04",
+    "to": "2027-01-04",
+    "url": "https://permtuz.ru/repertoire/childrens/snezhnaya-koroleva-/",
+    "description": [
+      [
+        "Константин Яковлев поставил пьесу Евгения Шварца о путешествии Герды и сам подобрал музыку. На 4 января театр назначил два показа, в 14:00 и в 17:00.",
+        "Konstantin Yakovlev directed Yevgeny Schwartz’s play about Gerda’s journey and chose the music himself. The theatre has scheduled two performances on 4 January, at 2 and 5 pm."
+      ],
+      [
+        "Прислушайтесь к музыке при первой встрече Герды с новым персонажем. Что можно узнать о нём до того, как он заговорит?",
+        "Listen to the music as Gerda meets a new character. What can you tell about that person before they speak?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://permtuz.ru/afisha/january/"
+  },
+  {
+    "id": "perm-lapteva-reading",
+    "venueId": "perm-tyuz",
+    "category": "performance",
+    "title": [
+      "Пришла и говорю",
+      "I Came to Speak"
+    ],
+    "from": "2027-02-02",
+    "to": "2027-02-02",
+    "url": "https://permtuz.ru/repertoire/adults/prishla-i-govoryu/",
+    "description": [
+      [
+        "Валентина Лаптева читает тексты Александра Блока, Тэффи и других авторов под фортепиано. Литературный вечер в фойе основной сцены начнётся в 19:00.",
+        "Valentina Lapteva reads Alexander Blok, Teffi and other writers to piano accompaniment. The literary evening begins at 7 pm in the Main Stage foyer."
+      ],
+      [
+        "Отметьте, как актриса переходит от одной героини к другой. Что меняется раньше — ритм речи или поза?",
+        "Watch Lapteva move from one character to the next. Which changes first, her posture or the rhythm of her speech?"
+      ]
+    ],
+    "workIds": [],
+    "checked": "2026-12-15",
+    "dateUrl": "https://permtuz.ru/afisha/february/"
+  },
+  {
+    "id": "rm-petrov-vodkin-2018",
+    "venueId": "spb-rusmuseum-benois",
+    "category": "exhibition",
+    "title": [
+      "Кузьма Сергеевич Петров-Водкин. К 140-летию со дня рождения",
+      "Kuzma Petrov-Vodkin. The 140th Anniversary of His Birth"
+    ],
+    "url": "https://rusmuseum.ru/exhibitions/archive/kuzma-sergeevich-petrov-vodkin-to-the-140th-anniversary-of-the-birth/",
+    "description": [
+      [
+        "В корпусе Бенуа два красных коня оказались в разных залах. «Купание красного коня» приехало из Третьяковской галереи, «Фантазия» принадлежит Русскому музею.",
+        "In the Benois Wing two red horses appeared in different rooms. Bathing the Red Horse travelled from the Tretyakov Gallery. Fantasy belongs to the Russian Museum."
+      ],
+      [
+        "В третьем зале найдите Анну Ахматову. Сравните её портрет с автопортретом художника 1918 года. Какую часть каждого холста занимает лицо?",
+        "Look for Anna Akhmatova in room three. Compare her portrait with the artist’s self-portrait of 1918. How much of each canvas does the face occupy?"
+      ]
+    ],
+    "workIds": [
+      "ru-petrov-vodkin-red-horse",
+      "ru-petrov-vodkin-petrograd",
+      "ru-petrov-vodkin-herring",
+      "ru-petrov-vodkin-akhmatova",
+      "ru-petrov-vodkin-ehrenburg",
+      "ru-petrov-vodkin-self-1918",
+      "ru-petrov-vodkin-self-1926",
+      "ru-petrov-vodkin-self-1929",
+      "ru-petrov-vodkin-cluny",
+      "ru-petrov-vodkin-notre-dame",
+      "ru-petrov-vodkin-apples",
+      "ru-petrov-vodkin-inkwell",
+      "ru-petrov-vodkin-workers",
+      "ru-petrov-vodkin-fantasy",
+      "ru-petrov-vodkin-line-of-fire"
+    ],
+    "checked": "2026-12-15",
+    "from": "2018-05-24",
+    "to": "2018-08-20"
   }
 ];
 
@@ -46930,6 +49360,7 @@ const OV_EVENTS=[
 // can still be open after midnight in Moscow.
 /** @type {Record<string,string>} */
 const OV_TIME_ZONES={
+  Perm:'Asia/Yekaterinburg',
   Moscow:'Europe/Moscow','Saint Petersburg':'Europe/Moscow',Chelyabinsk:'Asia/Yekaterinburg',
   Paris:'Europe/Paris',London:'Europe/London','New York':'America/New_York',
   'Nizhny Novgorod':'Europe/Moscow',Kazan:'Europe/Moscow',Yekaterinburg:'Asia/Yekaterinburg',
@@ -46991,12 +49422,18 @@ const OV_WALKS=[
   {"routeId":"keys","title":["Две квартиры и рояль","Two apartments and a grand piano"],"lensId":"books","stops":["msk-bulgakov-flat","msk-pushkin-richter","msk-scriabin"]},
   {"routeId":"arbat","title":["Арбат в переулках","Lanes of the Arbat"],"lensId":"history","stops":["msk-melnikov-house","msk-scriabin","msk-bulgakov-arbat"]},
   {"routeId":"books-peredelkino","title":["Две двери Переделкина","Two doors in Peredelkino"],"lensId":"books","stops":["msk-peredelkino","msk-peredelkino-library"]},
+  {"routeId":"perm-kama","title":["Сцена, мамонт и письма","The stage, the mammoth and the letters"],"lensId":"history","stops":["perm-tyuz","perm-antiquities","perm-meshkov"]},
   {routeId:'spb-fontanka',title:['С Фонтанки к Новой Голландии','From the Fontanka to New Holland'],lensId:'history',stops:['spb-bdt-fontanka', 'spb-marina-gisich', 'spb-mariinsky', 'spb-new-holland']}
 ];
 
 // A document question stays attached to its sources, not to the visitor's location.
 /** @type {Record<string,OnViewQuiz[]>} */
 const OV_QUIZZES={
+  "perm-kama":[
+    {"works":[],"events":["perm-snowdrops"],"question":["На афише ТЮЗа знакомая сказка о подснежниках. По какому тексту сделан новый мюзикл?","The theatre poster features a familiar tale of snowdrops. Which text inspired the new musical?"],"choices":[["По пьесе Маршака","A play by Marshak"],["По западнославянской сказке","A West Slavic folk tale"]],"correct":1,"why":["Пьеса Маршака была в основе постановки 1999 года. Для премьеры 2026 года театр указывает народную сказку. Сравните две даты в программе.","The 1999 production used Marshak’s play. The theatre credits a folk tale for the 2026 premiere. Compare the two dates in the programme."]},
+    {"works":[],"events":["perm-mammoth"],"question":["Один из вас видит предмет в натуральную величину. Что ещё нужно найти, чтобы отличить подлинник от копии?","You see a life-size object. What else would let you distinguish a find from a copy?"],"choices":[["Сведения о находке или реконструкции","A record of the find or reconstruction"],["Только его высоту","Just its height"]],"correct":0,"why":["В музее есть находки, реконструкции и полноразмерные копии. Размер сам по себе ничего не говорит о подлинности. Поищите эти слова на этикетках.","The museum has finds, reconstructions and life-size replicas. Size alone cannot establish authenticity. Look for those words on the labels."]},
+    {"works":[],"events":["perm-meshkov-letters"],"question":["Какой документ помогает экскурсоводу восстановить расположение комнат?","Which document helps the guide reconstruct the layout of the rooms?"],"choices":[["Театральная программа","A theatre programme"],["Письма Николая Мешкова","Nikolai Meshkov’s letters"]],"correct":1,"why":["В описании экскурсии названы письма владельца. Выберите окно и попробуйте назвать две вещи, которые по фасаду установить нельзя.","The tour description cites the owner’s letters. Choose a window and name two things you cannot infer from the façade."]}
+  ],
   'poets-fontanka':[
     {"works":[],"events":["spb-aronzon"],"question":["В афише музея Бродского найдите две даты. Когда в Петербурге прозвучали доклады, из которых вырос сборник «Вслух читая Аронзона…»?","Find two dates in the Brodsky Museum notice. When were the papers behind Reading Aronzon Aloud first delivered in St Petersburg?"],"choices":[["22 декабря 2026 года","22 December 2026"],["21 марта 2026 года","21 March 2026"]],"correct":1,"why":["Первые Аронзоновские чтения прошли 21 марта. На 22 декабря музей назначил встречу с авторами и составителями уже готового сборника.","The first Aronzon Readings took place on 21 March. The museum scheduled the launch of the finished volume with its authors and editors for 22 December."]},
     {"works":[],"events":["spb-gart-native-soil"],"question":["У Фонтанного дома один читает биографию Гарт, другой — текст куратора. Какими цветами Пётр Белый точнее всего описывает «Родную землю»?","At the Fountain House, one of you reads Gart’s biography and the other the curator’s text. Which colours does Pyotr Bely settle on for Native Soil?"],"choices":[["Чёрный и серый","Black and grey"],["Чёрный и белый","Black and white"]],"correct":0,"why":["В биографии Гарт упомянута чёрно-белая гамма. Куратор сначала повторяет это сочетание, затем уточняет оттенок. Найдите вокруг два разных серых цвета и дайте им названия.","The biography mentions black and white. The curator starts with those colours, then revises white to grey. Find two shades of grey nearby and give each a name."]},
@@ -47108,6 +49545,7 @@ const OV_QUIZZES={
 // The indices are road network snaps. Venue coordinates remain independent.
 /** @type {Record<string,{via:number[],line:[number,number][]}>} */
 const OV_PATHS={
+  "perm-kama":{"via":[0,27,66],"line":[[56.24681,58.01158],[56.24656,58.01183],[56.24684,58.0119],[56.24683,58.01191],[56.2468,58.01195],[56.24673,58.01204],[56.24689,58.0121],[56.24675,58.01226],[56.24727,58.01241],[56.24721,58.01248],[56.24714,58.01255],[56.24692,58.01278],[56.24651,58.0132],[56.24646,58.01326],[56.2463,58.01343],[56.24627,58.01346],[56.24625,58.01347],[56.24622,58.0135],[56.24619,58.01353],[56.24616,58.01355],[56.24615,58.01357],[56.24614,58.01358],[56.24615,58.0136],[56.24618,58.01363],[56.24578,58.014],[56.24577,58.01401],[56.24511,58.01384],[56.24505,58.01389],[56.24511,58.01384],[56.24577,58.01401],[56.24499,58.01482],[56.24515,58.01486],[56.24533,58.01491],[56.24515,58.01511],[56.24515,58.01518],[56.24572,58.01534],[56.24573,58.01534],[56.24593,58.01539],[56.2461,58.01544],[56.24598,58.01556],[56.24646,58.01569],[56.24646,58.01579],[56.24647,58.01583],[56.2467,58.01589],[56.24652,58.01608],[56.2465,58.01609],[56.24634,58.01627],[56.24616,58.01647],[56.24631,58.01689],[56.24635,58.01695],[56.2464,58.01705],[56.24636,58.0171],[56.24631,58.01717],[56.24629,58.01719],[56.24605,58.01743],[56.24557,58.01795],[56.24542,58.01811],[56.24528,58.01826],[56.24511,58.01845],[56.24527,58.01849],[56.2454,58.01854],[56.24539,58.01857],[56.24542,58.0186],[56.24615,58.01882],[56.24618,58.01884],[56.24625,58.01877],[56.24631,58.01872]]},
   "poets-fontanka":{"via":[0,11,21],"line":[[30.35032,59.94274],[30.35029,59.94144],[30.34868,59.94145],[30.3485,59.93811],[30.34803,59.93811],[30.34794,59.93677],[30.34752,59.93677],[30.34752,59.93664],[30.34727,59.93664],[30.34726,59.93622],[30.34683,59.9362],[30.34676,59.93598],[30.34683,59.9362],[30.34726,59.93622],[30.34727,59.93664],[30.34752,59.93664],[30.34752,59.93677],[30.34794,59.93677],[30.34768,59.93288],[30.34115,59.93372],[30.33989,59.93384],[30.3399,59.93392]]},
   "keys":{"via":[0,20,71],"line":[[37.59384,55.76696],[37.59388,55.76697],[37.59358,55.76715],[37.59352,55.76712],[37.59317,55.7673],[37.5924,55.76675],[37.59356,55.76604],[37.59375,55.76597],[37.5941,55.76557],[37.59533,55.76439],[37.5954,55.76437],[37.59589,55.76386],[37.59659,55.76331],[37.59654,55.76328],[37.59666,55.76319],[37.5966,55.76315],[37.59902,55.76154],[37.59824,55.76077],[37.59836,55.76073],[37.59816,55.76054],[37.59737,55.76019],[37.59696,55.76002],[37.59685,55.76013],[37.59669,55.76008],[37.59671,55.76003],[37.59553,55.75951],[37.59544,55.75934],[37.59493,55.75909],[37.59507,55.75902],[37.59492,55.7589],[37.59497,55.75888],[37.59465,55.75855],[37.59448,55.75847],[37.59438,55.75824],[37.59412,55.75827],[37.59407,55.75813],[37.59469,55.75806],[37.5945,55.75735],[37.59461,55.75734],[37.59402,55.75686],[37.59393,55.75669],[37.59356,55.75634],[37.59348,55.75632],[37.59341,55.7562],[37.59304,55.75585],[37.59297,55.75584],[37.59252,55.75532],[37.59231,55.75517],[37.59219,55.75503],[37.59235,55.75499],[37.59235,55.75496],[37.59159,55.75398],[37.59108,55.75364],[37.59044,55.75328],[37.58952,55.75338],[37.58949,55.7533],[37.58944,55.7533],[37.58944,55.753],[37.5898,55.753],[37.5898,55.7528],[37.58994,55.75281],[37.58994,55.75275],[37.59015,55.75275],[37.59016,55.75247],[37.58996,55.75247],[37.58996,55.75243],[37.58957,55.75243],[37.58957,55.75221],[37.58976,55.75203],[37.58998,55.75142],[37.5899,55.7514],[37.5902,55.7508]]},
   "arbat":{"via":[0,9,32],"line":[[37.58918,55.74803],[37.58901,55.74798],[37.5892,55.74779],[37.59116,55.74841],[37.59087,55.74928],[37.59127,55.7494],[37.59111,55.74956],[37.591,55.74953],[37.59077,55.7498],[37.5902,55.7508],[37.59077,55.7498],[37.591,55.74953],[37.59111,55.74956],[37.59127,55.7494],[37.5921,55.74964],[37.59213,55.74934],[37.59267,55.74932],[37.59267,55.74928],[37.59288,55.74923],[37.59317,55.74924],[37.59351,55.74913],[37.59401,55.74904],[37.59467,55.74908],[37.5947,55.74895],[37.59485,55.74896],[37.59488,55.74885],[37.59552,55.74913],[37.5967,55.74917],[37.59672,55.74901],[37.59715,55.74902],[37.59722,55.74814],[37.5973,55.74815],[37.59731,55.74806]]},
@@ -47170,6 +49608,10 @@ function ovICalLine(line){
 // Contains information from OpenStreetMap © contributors, ODbL 1.0 · https://www.openstreetmap.org/copyright
 /** @type {Record<string,Record<string,[number,number]>>} */
 const OV_FOOT={
+  "perm-tyuz":{"perm-antiquities":[387,5],"perm-meshkov":[995,13],"perm-gallery":[1680,22]},
+  "perm-antiquities":{"perm-tyuz":[387,5],"perm-meshkov":[754,10],"perm-gallery":[1479,20]},
+  "perm-meshkov":{"perm-tyuz":[995,13],"perm-antiquities":[754,10],"perm-gallery":[1037,14]},
+  "perm-gallery":{"perm-tyuz":[1680,22],"perm-antiquities":[1479,20],"perm-meshkov":[1037,14]},
   "paris-fondation-louis-vuitton":{"paris-jardin-acclimatation":[736,10],"paris-petit-palais":[4569,61],"paris-carnavalet":[8366,112]},
   "paris-jardin-acclimatation":{"paris-fondation-louis-vuitton":[736,10],"paris-petit-palais":[4081,54],"paris-carnavalet":[7879,105]},
   "paris-petit-palais":{"paris-fondation-louis-vuitton":[4569,61],"paris-jardin-acclimatation":[4081,54],"paris-carnavalet":[4174,56]},

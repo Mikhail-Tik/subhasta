@@ -287,6 +287,16 @@ async function audit(){
     await get('#ow-when').fill('2027-01-12T18:30');
     await click('.ol-enter');
     await page.waitForSelector('.ol-facts [href$="msk-scriabin-schubert"]');
+    await nav('events/perm-mammoth','#ov-feature [href*="perm-antiquities"]');
+    await click('#ov-feature .ov-walk-link');
+    await page.waitForSelector('#ow-template');
+    assert.equal(await get('#ow-city').inputValue(),'Perm');
+    await get('#ow-template').selectOption('perm-kama');
+    assert.equal(await get('.ow-question').count(),3);
+    assert.equal(await get('.ow-chart .ow-trail').count(),1);
+    await click('.ol-enter');await click('[data-ol-next]');
+    await page.waitForSelector('.ol-facts [href$="perm-mammoth"]');
+    assert.match(await get('#ol-leg').textContent(),/387/);
     assert.deepEqual(errors,[]);
     console.log('PASS · walk builder, reload, invite and RSVP, invalid hash, event and work entry, axe, '+samples+' layouts');
   }finally{await browser.close();}
